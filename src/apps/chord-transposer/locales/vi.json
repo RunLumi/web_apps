@@ -1,0 +1,54 @@
+{
+  "name": "Dịch giọng hợp âm",
+  "title": "Dịch giọng hợp âm bài hát tăng giảm theo bán cung",
+  "summary": "Đổi tông hợp âm guitar, piano lên hoặc xuống theo bán cung.",
+  "description": "Dịch giọng bản hợp âm trên lời bài hát và định dạng ChordPro theo bán cung, chọn dấu thăng hoặc giáng, giữ nguyên căn lề và gợi ý ngăn kẹp capo.",
+  "keywords": "dịch giọng hợp âm đổi tông guitar bán cung capo thăng giáng chordpro đệm hát",
+  "steps": [
+    "Dán bản hợp âm đặt trên lời bài hát hoặc định dạng ChordPro [Hợp âm] vào ô nhập.",
+    "Nhấn các nút bước nhảy hoặc kéo thanh trượt (−11 đến +11 bán cung) và chọn kiểu dấu thăng/giáng.",
+    "Xem gợi ý ngăn kẹp capo và danh sách hợp âm mới, sau đó sao chép hoặc tải xuống."
+  ],
+  "example": "Khi dịch tăng +2 bán cung, các hợp âm G, D/F#, Em7, C chuyển thành A, E/G#, F#m7, D. Nếu dịch giảm −2 bán cung để đánh thế tay dễ hơn, công cụ gợi ý kẹp capo ở ngăn 2 để giữ nguyên cao độ gốc.",
+  "faqs": [
+    {
+      "q": "Gợi ý ngăn kẹp capo hoạt động thế nào?",
+      "a": "Khi muốn chuyển sang thế tay dễ bấm hơn mà vẫn hát đúng tông gốc, bạn hãy dịch hợp âm xuống N bán cung rồi kẹp capo ở ngăn N. Ví dụ, dịch −2 bán cung sẽ gợi ý kẹp capo ngăn 2."
+    },
+    {
+      "q": "Khi nào nên chọn dấu thăng (#) hay dấu giáng (b)?",
+      "a": "Chế độ Tự động giữ dấu giáng khi hợp âm gốc có giáng hoặc khi hạ tông, và dùng dấu thăng khi nâng tông. Bạn có thể chọn Thăng (#) hoặc Giáng (b) tùy theo giọng bài hát (ví dụ Bb thay cho A#)."
+    },
+    {
+      "q": "Lời bài hát và khoảng cách cột hợp âm có được giữ nguyên không?",
+      "a": "Có. Các dòng lời hát và nhãn đoạn như [Điệp khúc] hoặc [Verse 1] được giữ nguyên. Trên các dòng chỉ chứa hợp âm, khoảng trắng được tự động bù trừ để hợp âm luôn thẳng hàng với chữ bên dưới."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Bản hợp âm gốc",
+    "clear": "Xóa hết",
+    "loadExample": "Nạp ví dụ",
+    "placeholder": "Dán dòng hợp âm trên lời hoặc dạng [G]ChordPro [D/F#]vào đây...",
+    "sampleLyric1": "Chiều nay mưa rơi nhẹ trên phố quen",
+    "sampleLyric2": "Nhẹ bước qua ",
+    "sampleLyric3": "đây tìm ",
+    "sampleLyric4": "ánh nắng ",
+    "sampleLyric5": "mai",
+    "semitonesLabel": "Số bán cung",
+    "semitonesUnit": "bán cung",
+    "stepAriaPrefix": "Dịch",
+    "resetShiftAria": "Đặt mức dịch về 0 bán cung",
+    "accidentalLabel": "Cách viết dấu hóa",
+    "accidentalAuto": "Tự động theo chiều dịch",
+    "accidentalSharps": "Dấu thăng (#)",
+    "accidentalFlats": "Dấu giáng (b)",
+    "outputHeading": "Bản hợp âm đã dịch giọng",
+    "shiftSummaryLabel": "Mức dịch:",
+    "capoLabel": "Kẹp capo ngăn",
+    "capoNone": "Không cần capo",
+    "chordsChangedLabel": "hợp âm đã đổi",
+    "uniqueChordsHeading": "Các hợp âm sau khi dịch",
+    "emptyPrompt": "Nhập hoặc dán bản hợp âm ở khung bên trái để bắt đầu dịch giọng.",
+    "errorLimit": "Nội dung vượt quá giới hạn 200.000 ký tự."
+  }
+}

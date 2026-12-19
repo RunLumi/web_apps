@@ -1,0 +1,54 @@
+{
+  "name": "Chord transposer",
+  "title": "Transpose song chords up or down by semitones",
+  "summary": "Shift guitar and piano chord sheets to any key in seconds.",
+  "description": "Transpose chord-over-lyrics sheets and ChordPro brackets by semitones, choose sharps or flats, preserve spacing, and get instant capo fret suggestions.",
+  "keywords": "chord transposer transpose guitar chords semitones capo chordpro sharps flats key changer",
+  "steps": [
+    "Paste a chord-over-lyrics chart or ChordPro song sheet into the input box.",
+    "Use the semitone buttons or slider (−11 to +11) and pick auto, sharps, or flats.",
+    "Review the capo suggestion and unique chord list, then copy or download the transposed sheet."
+  ],
+  "example": "Transposing G, D/F#, Em7, and C up by +2 semitones produces A, E/G#, F#m7, and D. Transposing down by −2 semitones suggests placing a capo on fret 2 to keep the original pitch.",
+  "faqs": [
+    {
+      "q": "How does the capo suggestion work?",
+      "a": "If a song is too high or has tricky barre chords, transpose the chord shapes down by N semitones and place a capo on fret N. For example, transposing down −2 semitones gives Capo fret 2 so the shapes sound in the original key."
+    },
+    {
+      "q": "When should I choose sharps (#) vs. flats (b)?",
+      "a": "Auto mode keeps flat spellings when transposing flat chords or shifting down, and sharp spellings when shifting up. Switch to Sharps or Flats if your target key prefers one notation (such as Bb instead of A#)."
+    },
+    {
+      "q": "Are lyrics and column spacing preserved?",
+      "a": "Yes. Normal lyric lines and section headers like [Verse 1] stay untouched. Standalone chord lines adjust whitespace automatically when chord names grow or shrink so chords remain aligned above the right syllables."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Chord sheet input",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "placeholder": "Paste chord-over-lyrics lines or [G]ChordPro [D/F#]lyrics here...",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Semitones",
+    "semitonesUnit": "st",
+    "stepAriaPrefix": "Shift",
+    "resetShiftAria": "Reset shift to 0 semitones",
+    "accidentalLabel": "Accidental spelling",
+    "accidentalAuto": "Auto (match key direction)",
+    "accidentalSharps": "Sharps (#)",
+    "accidentalFlats": "Flats (b)",
+    "outputHeading": "Transposed chord sheet",
+    "shiftSummaryLabel": "Shift:",
+    "capoLabel": "Capo fret",
+    "capoNone": "No capo needed",
+    "chordsChangedLabel": "chords transposed",
+    "uniqueChordsHeading": "Unique chords",
+    "emptyPrompt": "Enter or paste a chord sheet on the left to transpose.",
+    "errorLimit": "The input exceeds the 200,000-character limit."
+  }
+}

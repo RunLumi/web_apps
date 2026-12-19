@@ -1,0 +1,65 @@
+{
+  "name": "Ma trận quyết định có trọng số",
+  "title": "Ma trận quyết định có trọng số & chấm điểm lựa chọn",
+  "summary": "Chấm điểm các phương án theo tiêu chí có trọng số, xếp hạng tự động và chia sẻ qua URL.",
+  "description": "So sánh tối đa 8 lựa chọn trên 10 tiêu chí có trọng số. Tự động tính tổng điểm, tỷ lệ phần trăm, xếp hạng đồng hạng, xuất file CSV và chia sẻ liên kết.",
+  "keywords": "ma trận quyết định trọng số so sánh phương án ưu nhược điểm xếp hạng csv",
+  "steps": [
+    "Thêm tối đa 10 tiêu chí đánh giá và đặt trọng số từ 1 đến 10 theo mức độ quan trọng.",
+    "Nhập tối đa 8 lựa chọn và chấm điểm từ 0 đến 10 cho từng tiêu chí.",
+    "Xem phương án dẫn đầu cùng tỷ lệ phần trăm trong bảng xếp hạng, rồi chép liên kết hoặc tải file CSV."
+  ],
+  "example": "Khi so sánh 3 mẫu laptop theo Giá cả hợp lý (trọng số 8), Hiệu năng (9), Thời lượng pin (7) và Tính di động (6), tổng điểm tối đa là 300. Ultrabook Mỏng nhẹ đạt lần lượt 7, 8, 9, 10 điểm, tổng 251 / 300 (83,7%), vượt qua Laptop Phổ thông với 217 / 300 (72,3%) và Máy trạm Pro với 194 / 300 (64,7%).",
+  "faqs": [
+    {
+      "q": "Tổng điểm và tỷ lệ phần trăm được tính như thế nào?",
+      "a": "Điểm của mỗi tiêu chí (0–10) được nhân với trọng số tương ứng (1–10) rồi cộng lại thành tổng điểm, sau đó chia cho điểm tối đa (tổng các trọng số × 10) để ra tỷ lệ phần trăm."
+    },
+    {
+      "q": "Nếu hai lựa chọn có tổng điểm bằng nhau thì sao?",
+      "a": "Các lựa chọn bằng điểm sẽ giữ cùng thứ hạng trong bảng xếp hạng, và mục kết quả sẽ báo đồng hạng nhất thay vì chọn ngẫu nhiên một phương án."
+    },
+    {
+      "q": "Dữ liệu có bị gửi lên máy chủ khi tạo liên kết chia sẻ không?",
+      "a": "Không. Toàn bộ tiêu chí, trọng số và điểm số được mã hóa trực tiếp vào phần # trên URL ngay trong trình duyệt của bạn."
+    }
+  ],
+  "ui": {
+    "sampleCrit1": "Giá cả hợp lý",
+    "sampleCrit2": "Hiệu năng",
+    "sampleCrit3": "Thời lượng pin",
+    "sampleCrit4": "Tính di động",
+    "sampleOpt1": "Ultrabook Mỏng nhẹ",
+    "sampleOpt2": "Máy trạm Pro",
+    "sampleOpt3": "Laptop Phổ thông",
+    "criteriaHeading": "Tiêu chí & trọng số (1–10)",
+    "criteriaCountLabel": "Tiêu chí",
+    "addCriterion": "Thêm tiêu chí",
+    "removeCriterion": "Xóa tiêu chí",
+    "criterionNameLabel": "Tên tiêu chí",
+    "criterionPlaceholder": "VD: Chi phí",
+    "weightLabel": "Trọng số",
+    "newCriterionDefault": "Tiêu chí mới",
+    "matrixHeading": "Lựa chọn & chấm điểm (0–10)",
+    "matrixHint": "Chấm từng lựa chọn từ 0 (kém nhất) đến 10 (tốt nhất) theo mỗi tiêu chí.",
+    "addOption": "Thêm lựa chọn",
+    "removeOption": "Xóa lựa chọn",
+    "optionNameLabel": "Tên lựa chọn",
+    "optionPlaceholder": "VD: Phương án A",
+    "newOptionDefault": "Phương án mới",
+    "resultsHeading": "Bảng xếp hạng",
+    "winnerLabel": "Lựa chọn tối ưu",
+    "tiedWinnerLabel": "Đồng hạng nhất",
+    "rankCol": "Hạng",
+    "optionCol": "Lựa chọn",
+    "scoreCol": "Tổng điểm",
+    "pctCol": "Tỷ lệ %",
+    "actionsCol": "Thao tác",
+    "maxScoreMeta": "Điểm tối đa",
+    "invalidLink": "Liên kết chia sẻ không hợp lệ hoặc quá dài. Đang hiển thị ma trận mặc định.",
+    "emptyNameError": "Mỗi tiêu chí và lựa chọn cần có tên (tối đa 60 ký tự).",
+    "labelTooLongError": "Tên không được vượt quá 60 ký tự.",
+    "weightRangeError": "Trọng số phải là số từ 1 đến 10.",
+    "scoreRangeError": "Điểm số phải là số từ 0 đến 10."
+  }
+}

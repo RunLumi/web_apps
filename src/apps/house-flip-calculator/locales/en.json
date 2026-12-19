@@ -1,0 +1,69 @@
+{
+  "name": "House flipping 70% rule calculator",
+  "title": "House flipping 70% rule, MAO & rehab profit calculator",
+  "summary": "Calculate Maximum Allowable Offer (70% rule), rehab budget, financing costs, net profit, cash-on-cash ROI, and break-even ARV.",
+  "description": "Estimate fix-and-flip real estate profit in your browser. Check the 70% rule MAO, model interest-only hard-money loans, points, holding and closing costs, cash required, annualized ROI, and export a CSV breakdown.",
+  "keywords": "house flipping calculator 70 percent rule mao fix and flip rehab profit roi hard money loan break even arv",
+  "steps": [
+    "Enter the estimated After Repair Value (ARV), target purchase price, and full rehab budget.",
+    "Set your holding period, monthly carrying costs, buying and selling closing percentages, and loan terms.",
+    "Check the 70% rule MAO status, net profit, cash required, ROI metrics, and export or copy the CSV breakdown."
+  ],
+  "example": "With a $400,000 ARV, $220,000 purchase price, and $55,000 rehab budget, the 70% rule MAO is $400,000 × 70% − $55,000 = $225,000 (passing by $5,000). Using an 80% loan ($176,000, $44,000 down) at 10% interest-only for 6 months ($8,800) plus 2 points ($3,520), $7,200 holding ($1,200/mo), 3% buy closing ($6,600), and 8% sell closing ($32,000), total project cost is $333,120 and cash required is $125,120—yielding $66,880 net profit, 20.08% total ROI, 53.45% cash-on-cash ROI (106.91% annualized), and a $327,304.35 break-even ARV.",
+  "faqs": [
+    {
+      "q": "What is the 70% rule in house flipping?",
+      "a": "The 70% rule states that an investor should pay no more than 70% of a property's After Repair Value (ARV) minus estimated repair costs. That 30% margin is designed to absorb buying and selling closing costs, holding expenses, financing charges, and profit."
+    },
+    {
+      "q": "How does the calculator model bridge or hard-money financing?",
+      "a": "Financing uses the interest-only standard common in fix-and-flip loans: interest equals loan amount × annual rate × (holding months / 12), plus upfront loan points based on the loan amount. Set the loan percentage to 0% to model an all-cash flip."
+    },
+    {
+      "q": "What is Break-even ARV and why does it matter?",
+      "a": "Break-even ARV is the minimum resale price needed to cover purchase, rehab, buy closing, holding, and financing costs after paying selling closing costs. Comparing your target ARV against the break-even ARV shows your downside safety cushion if the market softens."
+    }
+  ],
+  "ui": {
+    "dealRehabSection": "Deal & rehab",
+    "holdingClosingSection": "Holding & closing costs",
+    "financingSection": "Financing",
+    "analysisSummary": "Flip analysis summary",
+    "costBreakdown": "Cost & loan breakdown",
+    "arv": "After repair value (ARV)",
+    "purchasePrice": "Purchase price",
+    "rehabCost": "Rehab budget",
+    "holdingMonths": "Holding period (months)",
+    "monthlyHoldingCost": "Monthly holding cost",
+    "buyClosingPct": "Buy closing costs (%)",
+    "sellClosingPct": "Sell closing costs (% of ARV)",
+    "loanPct": "Loan (% of purchase)",
+    "interestRatePct": "Interest rate (% / yr)",
+    "loanPointsPct": "Loan points (%)",
+    "resetDefaults": "Reset defaults",
+    "errorInvalid": "Please enter valid values: ARV and purchase price from 1 to 1,000,000,000, holding period 1–60 months, buy/sell closing 0–25%, loan 0–100%, interest 0–50%, loan points 0–15%, and non-negative costs.",
+    "netProfit": "Estimated net profit",
+    "rule70Status": "70% rule status",
+    "passBadge": "Pass",
+    "overMaoBadge": "Over MAO",
+    "mao70": "70% rule MAO",
+    "vsMaoDelta": "Margin vs. MAO",
+    "cashRequired": "Total cash required",
+    "roiPct": "Total project ROI",
+    "cashOnCashRoiPct": "Cash-on-cash ROI",
+    "annualizedRoiPct": "Annualized ROI",
+    "breakEvenArv": "Break-even ARV",
+    "notApplicable": "N/A",
+    "costItem": "Line item",
+    "amount": "Amount",
+    "downPayment": "Down payment",
+    "loanAmount": "Loan amount",
+    "buyClosingCost": "Buy closing costs",
+    "sellClosingCost": "Sell closing costs",
+    "totalHoldingCost": "Total holding costs",
+    "totalInterestCost": "Loan interest (interest-only)",
+    "loanPointsCost": "Loan origination points",
+    "totalFinancingCost": "Total financing costs",
+    "totalProjectCost": "Total project cost"
+  }
+}

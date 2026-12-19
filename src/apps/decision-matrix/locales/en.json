@@ -1,0 +1,65 @@
+{
+  "name": "Weighted decision matrix",
+  "title": "Weighted Decision Matrix & Pros/Cons Scorer (Shareable)",
+  "summary": "Score options against weighted criteria, rank the winner, and share via URL.",
+  "description": "Compare up to 8 options across 10 weighted criteria in a fast pros-and-cons matrix. Compute ranked totals, export CSV, or share a compact URL link.",
+  "keywords": "weighted decision matrix pros cons scorer ranking comparison csv shareable",
+  "steps": [
+    "Add up to 10 decision criteria and assign each a weight from 1 to 10.",
+    "List up to 8 options and score every option from 0 to 10 on each criterion.",
+    "Review the ranked winner and percentages, then copy the shareable link or download CSV."
+  ],
+  "example": "Comparing 3 laptops across Price & value (weight 8), Performance (9), Battery life (7), and Portability (6) gives a max score of 300. Ultrabook Air scores 7, 8, 9, and 10 for 251 / 300 (83.7%), beating Budget Plus at 217 / 300 (72.3%) and Pro Workstation at 194 / 300 (64.7%).",
+  "faqs": [
+    {
+      "q": "How is the weighted score percentage calculated?",
+      "a": "Each criterion score (0–10) is multiplied by its weight (1–10), summed to get the weighted total, and divided by the maximum possible total (sum of weights × 10) to produce a percentage."
+    },
+    {
+      "q": "What happens when two options tie on total score?",
+      "a": "Tied options receive the exact same rank in the summary table, and the top choice banner notes the tie instead of arbitrarily picking one winner."
+    },
+    {
+      "q": "Is my decision matrix uploaded anywhere when I copy a link?",
+      "a": "No. The entire matrix is encoded into the # fragment of your link locally in your browser, so nothing is sent to a server."
+    }
+  ],
+  "ui": {
+    "sampleCrit1": "Price & value",
+    "sampleCrit2": "Performance",
+    "sampleCrit3": "Battery life",
+    "sampleCrit4": "Portability",
+    "sampleOpt1": "Ultrabook Air",
+    "sampleOpt2": "Pro Workstation",
+    "sampleOpt3": "Budget Plus",
+    "criteriaHeading": "Criteria & weights (1–10)",
+    "criteriaCountLabel": "Criteria",
+    "addCriterion": "Add criterion",
+    "removeCriterion": "Remove criterion",
+    "criterionNameLabel": "Criterion name",
+    "criterionPlaceholder": "e.g. Cost",
+    "weightLabel": "Weight",
+    "newCriterionDefault": "Criterion",
+    "matrixHeading": "Options & scores (0–10)",
+    "matrixHint": "Score each option from 0 (worst) to 10 (best) for every criterion.",
+    "addOption": "Add option",
+    "removeOption": "Remove option",
+    "optionNameLabel": "Option name",
+    "optionPlaceholder": "e.g. Option A",
+    "newOptionDefault": "Option",
+    "resultsHeading": "Ranked results",
+    "winnerLabel": "Top choice",
+    "tiedWinnerLabel": "Tied for 1st",
+    "rankCol": "Rank",
+    "optionCol": "Option",
+    "scoreCol": "Weighted score",
+    "pctCol": "Score %",
+    "actionsCol": "Action",
+    "maxScoreMeta": "Max possible",
+    "invalidLink": "Invalid or oversized share link. Showing the default matrix.",
+    "emptyNameError": "Every criterion and option needs a name (up to 60 characters).",
+    "labelTooLongError": "Names must be 60 characters or fewer.",
+    "weightRangeError": "Weights must be numbers between 1 and 10.",
+    "scoreRangeError": "Scores must be numbers between 0 and 10."
+  }
+}

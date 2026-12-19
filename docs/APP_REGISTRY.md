@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 15 |
+| Published apps | 20 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 15 |
-| Ideas without a mapped shipped app | 485 |
+| Ideas related to shipped apps | 20 |
+| Ideas without a mapped shipped app | 480 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -42,6 +42,11 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | CSS text shadow | [/css-text-shadow](https://runlumi.app/webapps/css-text-shadow) · [manifest](../src/apps/css-text-shadow/meta.ts) | Design & CSS | Published | EN, VI | [#244](#idea-244) |
 | Dedupe & sort lines | [/dedupe-sort-lines](https://runlumi.app/webapps/dedupe-sort-lines) · [manifest](../src/apps/dedupe-sort-lines/meta.ts) | Text & writing | Published | EN, VI | [#255](#idea-255) |
 | llms.txt formatter | [/llms-txt-generator](https://runlumi.app/webapps/llms-txt-generator) · [manifest](../src/apps/llms-txt-generator/meta.ts) | Developer & data | Published | EN, VI | [#300](#idea-300) |
+| Fraction calculator | [/fraction-calculator](https://runlumi.app/webapps/fraction-calculator) · [manifest](../src/apps/fraction-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#404](#idea-404) |
+| Chord transposer | [/chord-transposer](https://runlumi.app/webapps/chord-transposer) · [manifest](../src/apps/chord-transposer/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#142](#idea-142) |
+| Decision matrix | [/decision-matrix](https://runlumi.app/webapps/decision-matrix) · [manifest](../src/apps/decision-matrix/meta.ts) | Timers & productivity | Published | EN, VI | [#497](#idea-497) |
+| Citation generator | [/citation-generator](https://runlumi.app/webapps/citation-generator) · [manifest](../src/apps/citation-generator/meta.ts) | Text & writing | Published | EN, VI | [#431](#idea-431) |
+| House flip calculator | [/house-flip-calculator](https://runlumi.app/webapps/house-flip-calculator) · [manifest](../src/apps/house-flip-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#348](#idea-348) |
 
 ## Idea backlog
 
@@ -209,7 +214,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-139"></a>139 | Music Key & Scale Chord Finder (Interactive Piano) | Idea | Not built |
 | <a id="idea-140"></a>140 | Guitar Fretboard Scale & Chord Visualizer | Idea | Not built |
 | <a id="idea-141"></a>141 | Circle of Fifths Interactive Explorer | Idea | Not built |
-| <a id="idea-142"></a>142 | Transpose Song Chords Up/Down Semitones | Idea | Not built |
+| <a id="idea-142"></a>142 | Transpose Song Chords Up/Down Semitones | [Covered](../src/apps/chord-transposer/meta.ts) — Covered by the shipped Chord transposer | EN, VI in existing tool |
 | <a id="idea-143"></a>143 | Interval & Ear Training Audio Drill | Idea | Not built |
 | <a id="idea-144"></a>144 | Polyrhythm Visualizer & Audio Loop Player | Idea | Not built |
 | <a id="idea-145"></a>145 | Morse Code Audio Player & Flashing Light Translator | Idea | Not built |
@@ -435,7 +440,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-345"></a>345 | Subscription Audit & Annual Leak Calculator | Idea | Not built |
 | <a id="idea-346"></a>346 | Lease vs. Buy Car Total Cost Calculator | Idea | Not built |
 | <a id="idea-347"></a>347 | Rental Property Cash Flow, Cap Rate & Cash-on-Cash Calculator | [Covered](../src/apps/rental-property-calculator/meta.ts) — Covered by the shipped Rental Property Calculator | EN, VI in existing tool |
-| <a id="idea-348"></a>348 | House Flipping 70% Rule & Rehab Profit Estimator | Idea | Not built |
+| <a id="idea-348"></a>348 | House Flipping 70% Rule & Rehab Profit Estimator | [Covered](../src/apps/house-flip-calculator/meta.ts) — Covered by the shipped House flip calculator | EN, VI in existing tool |
 | <a id="idea-349"></a>349 | Net Worth Tracker with Local JSON Export | Idea | Not built |
 | <a id="idea-350"></a>350 | Simple Double-Entry Cashflow & Runway Sheet | Idea | Not built |
 
@@ -501,7 +506,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-401"></a>401 | Weighted Final Grade & "What Do I Need on the Final?" Calculator | Idea | Not built |
 | <a id="idea-402"></a>402 | College Semester & Cumulative GPA Calculator | Idea | Not built |
 | <a id="idea-403"></a>403 | Percentage Change, Increase & Reverse Percentage Calculator | Idea | Not built |
-| <a id="idea-404"></a>404 | Fraction Simplifier & Mixed-Number Calculator | Idea | Not built |
+| <a id="idea-404"></a>404 | Fraction Simplifier & Mixed-Number Calculator | [Covered](../src/apps/fraction-calculator/meta.ts) — Covered by the shipped Fraction calculator | EN, VI in existing tool |
 | <a id="idea-405"></a>405 | Ratio & Cross-Multiplication Proportion Solver | Idea | Not built |
 | <a id="idea-406"></a>406 | Quadratic Equation Solver with Step-by-Step Roots | Idea | Not built |
 | <a id="idea-407"></a>407 | Simultaneous Linear Equations (2x2 / 3x3) Solver | Idea | Not built |
@@ -528,7 +533,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-428"></a>428 | Projectile Motion Trajectory & Range Simulator | Idea | Not built |
 | <a id="idea-429"></a>429 | Punnett Square Genetics Cross Visualizer | Idea | Not built |
 | <a id="idea-430"></a>430 | DNA to RNA Transcription & Amino Acid Codon Translator | Idea | Not built |
-| <a id="idea-431"></a>431 | APA / MLA / Chicago Citation Generator (Manual Form) | Idea | Not built |
+| <a id="idea-431"></a>431 | APA / MLA / Chicago Citation Generator (Manual Form) | [Covered](../src/apps/citation-generator/meta.ts) — Covered by the shipped Citation generator | EN, VI in existing tool |
 | <a id="idea-432"></a>432 | BibTeX Formatter & Citation Key Cleaner | Idea | Not built |
 | <a id="idea-433"></a>433 | Local Spaced-Repetition Flashcard Deck (Import/Export CSV) | Idea | Not built |
 | <a id="idea-434"></a>434 | Cornell Notes Template Editor & PDF Printer | Idea | Not built |
@@ -599,7 +604,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-494"></a>494 | Minimalist Local-First Kanban Board (JSON Backup) | Idea | Not built |
 | <a id="idea-495"></a>495 | Habit Streak Calendar & Contribution Heatmap (LocalStorage) | Idea | Not built |
 | <a id="idea-496"></a>496 | Eisenhower Priority Matrix Drag-and-Drop Board | Idea | Not built |
-| <a id="idea-497"></a>497 | Weighted Decision Matrix (Pros/Cons Scorer — URL-Shareable) | Idea | Not built |
+| <a id="idea-497"></a>497 | Weighted Decision Matrix (Pros/Cons Scorer — URL-Shareable) | [Covered](../src/apps/decision-matrix/meta.ts) — Covered by the shipped Weighted decision matrix | EN, VI in existing tool |
 | <a id="idea-498"></a>498 | Offline Excalidraw-Style Quick Sketch & Whiteboard Pad | Idea | Not built |
 | <a id="idea-499"></a>499 | Local Browser Clipboard Scratchpad & Sticky Notes | Idea | Not built |
 | <a id="idea-500"></a>500 | Client-Side Text Encryptor/Decryptor (AES-GCM Shareable Link) | Idea | Not built |
