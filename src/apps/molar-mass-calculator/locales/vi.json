@@ -1,0 +1,79 @@
+{
+  "name": "Tính khối lượng mol (M)",
+  "title": "Tính khối lượng mol phân tử & thành phần phần trăm (118 nguyên tố)",
+  "summary": "Tính nhanh khối lượng mol (g/mol), công thức thực nghiệm, tổng số nguyên tử, phần trăm khối lượng từng nguyên tố và quy đổi gam ↔ mol theo chuẩn IUPAC cho đủ 118 nguyên tố hóa học.",
+  "description": "Công cụ tính khối lượng mol và phân tử khối miễn phí, hỗ trợ dấu ngoặc lồng nhau (), [], {}, hệ số nhân phía trước và tinh thể ngậm nước (như CuSO4·5H2O). Có biểu đồ tỷ lệ %, xuất file CSV và quy đổi nhanh gam ↔ mol.",
+  "keywords": "tính khối lượng mol tính phân tử khối công thức thực nghiệm phần trăm khối lượng nguyên tố quy đổi gam sang mol bảng tuần hoàn hóa học tinh thể ngậm nước",
+  "steps": [
+    "Nhập công thức hóa học (ví dụ H2O, Ca(OH)2, Fe4[Fe(CN)6]3 hoặc CuSO4·5H2O) hoặc bấm chọn một hợp chất mẫu có sẵn.",
+    "Xem khối lượng mol (g/mol), công thức thực nghiệm rút gọn, tổng số nguyên tử và bảng phân tích phần trăm khối lượng của từng nguyên tố.",
+    "Dùng bộ quy đổi nhanh gam ↔ mol theo khối lượng mol vừa tính, sau đó sao chép kết quả tóm tắt hoặc tải bảng chi tiết dưới dạng tệp CSV."
+  ],
+  "example": "Với nước (H2O): 2 × 1,008 (H) + 1 × 15,999 (O) = 18,015 g/mol (11,19% H, 88,81% O, 3 nguyên tử, công thức thực nghiệm H2O). Với glucose (C6H12O6): 6 × 12,011 (C) + 12 × 1,008 (H) + 6 × 15,999 (O) = 180,156 g/mol (40,00% C, 6,71% H, 53,28% O, 24 nguyên tử), rút gọn theo ƯCLN(6, 12, 6) = 6 cho công thức thực nghiệm CH2O.",
+  "faqs": [
+    {
+      "q": "Nhập công thức tinh thể ngậm nước và ngoặc lồng nhau như thế nào?",
+      "a": "Bạn có thể dùng ngoặc tròn (), ngoặc vuông [] hoặc ngoặc nhọn {} cho các nhóm lồng nhau như Al2(SO4)3 hay Fe4[Fe(CN)6]3. Với tinh thể ngậm nước, hãy phân tách phần nước bằng dấu chấm giữa (·), dấu chấm thường (.), dấu tròn (•) hoặc dấu sao (*), ví dụ CuSO4·5H2O, CuSO4.5H2O hoặc CuSO4*5H2O. Công cụ cũng nhận diện chỉ số dưới Unicode (như H₂O)."
+    },
+    {
+      "q": "Công cụ sử dụng bảng nguyên tử khối theo tiêu chuẩn nào?",
+      "a": "Mọi phép tính đều dùng nguyên tử khối chuẩn rút gọn của IUPAC/CIAAW (g/mol) cho đầy đủ 118 nguyên tố — ví dụ H = 1,008; C = 12,011; N = 14,007; O = 15,999; Na = 22,990; S = 32,06; Cl = 35,45; Cu = 63,546. Các nguyên tố phóng xạ không có nguyên tử khối chuẩn dùng số khối của đồng vị bền nhất."
+    },
+    {
+      "q": "Công thức phân tử khác công thức thực nghiệm ở điểm nào?",
+      "a": "Công thức phân tử cho biết số nguyên tử thực tế của mỗi nguyên tố trong phân tử (ví dụ C6H12O6 của glucose), còn công thức thực nghiệm rút gọn toàn bộ chỉ số bằng ước chung lớn nhất để ra tỷ lệ nguyên tối giản (CH2O). Công thức thực nghiệm được trình bày theo quy tắc Hill (C, rồi đến H, sau đó theo bảng chữ cái)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Nhập công thức",
+    "formulaLabel": "Công thức hóa học",
+    "formulaPlaceholder": "Ví dụ: H2O, Ca(OH)2, CuSO4·5H2O",
+    "formulaHint": "Hỗ trợ ngoặc (), [], {}, hệ số phía trước, chỉ số dưới Unicode và dấu ngậm nước (· . *).",
+    "presetsLabel": "Hợp chất mẫu",
+    "presetWater": "Nước (H2O)",
+    "presetGlucose": "Glucose (C6H12O6)",
+    "presetNacl": "Muối ăn (NaCl)",
+    "presetCalciumHydroxide": "Canxi hiđroxit (Ca(OH)2)",
+    "presetCopperSulfate": "Đồng sunfat ngậm 5 nước (CuSO4·5H2O)",
+    "presetSulfuricAcid": "Axit sunfuric (H2SO4)",
+    "presetCaffeine": "Caffeine (C8H10N4O2)",
+    "converterHeading": "Quy đổi gam ↔ mol",
+    "gramsLabel": "Khối lượng (g)",
+    "molesLabel": "Số mol (mol)",
+    "converterHint": "Sửa một trong hai ô để quy đổi tức thì theo khối lượng mol hiện tại.",
+    "converterError": "Vui lòng nhập số không âm hợp lệ để quy đổi giữa gam và mol.",
+    "resetDefaults": "Khôi phục mặc định",
+    "resultsHeading": "Khối lượng mol & thành phần",
+    "molarMassLabel": "Khối lượng mol",
+    "unitGPerMol": "g/mol",
+    "unitGrams": "g",
+    "unitMoles": "mol",
+    "unitPercent": "%",
+    "empiricalLabel": "Công thức thực nghiệm",
+    "totalAtomsLabel": "Tổng số nguyên tử",
+    "formulaNormalizedLabel": "Công thức đã phân tích",
+    "elementCountLabel": "Số nguyên tố khác nhau",
+    "breakdownHeading": "Thành phần nguyên tố",
+    "colSymbol": "Ký hiệu",
+    "colElement": "Nguyên tố",
+    "colCount": "Số lượng",
+    "colAtomicMass": "Nguyên tử khối (g/mol)",
+    "colSubtotal": "Tổng phần (g/mol)",
+    "colPercent": "% khối lượng",
+    "summaryTitle": "Tóm tắt khối lượng mol",
+    "copySummaryLabel": "Sao chép tóm tắt",
+    "csvFilename": "khoi-luong-mol.csv",
+    "errEmpty": "Vui lòng nhập công thức hóa học (ví dụ: H2O hoặc C6H12O6).",
+    "errTooLong": "Công thức quá dài (tối đa {detail} ký tự).",
+    "errEmptySegment": "Thiếu công thức hóa học cạnh dấu chấm ngậm nước hoặc sau hệ số nhân.",
+    "errUnknownElement": "Không tìm thấy ký hiệu nguyên tố: {detail}. Hãy kiểm tra chữ hoa/thường (ví dụ: Co khác CO).",
+    "errUnmatchedParen": "Dấu ngoặc chưa đóng/mở khớp ({detail}). Hãy kiểm tra lại các cặp ngoặc.",
+    "errMismatchedParen": "Cặp ngoặc không khớp ({detail}). Hãy dùng đúng cặp (), [] hoặc {}.",
+    "errEmptyGroup": "Không được để trống trong dấu ngoặc. Hãy nhập nguyên tố vào bên trong.",
+    "errZeroMultiplier": "Hệ số và chỉ số phải lớn hơn hoặc bằng 1 (giá trị nhập: {detail}).",
+    "errInvalidNumber": "Hệ số {detail} vượt quá phạm vi hỗ trợ (từ 1 đến 10.000).",
+    "errInvalidCharacter": "Ký tự \"{detail}\" không hợp lệ trong công thức. Chỉ dùng chữ cái, chữ số, (), [], {} và dấu ngậm nước.",
+    "errMaxDepth": "Độ sâu lồng ngoặc quá lớn (tối đa 32 cấp).",
+    "errOverflow": "Tổng số nguyên tử quá lớn để tính toán an toàn."
+  }
+}

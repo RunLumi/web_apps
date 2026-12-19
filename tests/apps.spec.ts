@@ -697,6 +697,74 @@ test('expense splitter settles $420 trip in 2 transfers and exports CSV', async 
   const file = await download(page, /Download .csv/);
   expect(file.toString()).toContain('Cara');
 });
+test('combinatorics calculator computes exact C(52,5) and P(52,5) with BigInt', async ({ page }) => {
+  await open(page, '/combinatorics-calculator');
+  await expect(page.locator('body')).toContainText('2,598,960');
+  await expect(page.locator('body')).toContainText('311,875,200');
+  await page.getByRole('button', { name: '6/49 Lottery (49, 6)', exact: true }).click();
+  await expect(page.locator('body')).toContainText('13,983,816');
+});
+test('JSON to Go/Rust generator switches to Rust Serde and exports .rs', async ({ page }) => {
+  await open(page, '/json-to-go-rust');
+  await expect(page.locator('pre.output')).toContainText('struct');
+  await page.getByRole('tab', { name: 'Rust Serde', exact: true }).click();
+  await expect(page.locator('pre.output')).toContainText('#[derive(');
+  const file = await download(page, /Download .rs/);
+  expect(file.toString()).toContain('Deserialize');
+});
+test('molar mass calculator computes H2O and C6H12O6 and exports CSV', async ({ page }) => {
+  await open(page, '/molar-mass-calculator');
+  await expect(page.locator('.stat')).toContainText('18.015');
+  await page.getByRole('button', { name: 'Glucose (C6H12O6)', exact: true }).click();
+  await expect(page.locator('.stat')).toContainText('180.156');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('Carbon');
+});
+test('PDF rotator loads a local PDF, rotates +90°, and downloads a valid PDF', async ({ page }) => {
+  const { PDFDocument } = await import('pdf-lib');
+  const doc = await PDFDocument.create();
+  doc.addPage([200, 300]);
+  const bytes = Buffer.from(await doc.save());
+  await open(page, '/pdf-rotator');
+  await page.locator('#pdf-rotate-input').setInputFiles({ name: 'scan.pdf', mimeType: 'application/pdf', buffer: bytes });
+  await expect(page.locator('.stat').first()).toContainText('1');
+  await page.getByRole('button', { name: '+90° CW', exact: true }).click();
+  await expect(page.locator('.stat').nth(1)).toContainText('1');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Rotate & download PDF', exact: true }).click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 5).toString()).toBe('%PDF-');
+});
+test('password strength checker scores weak vs 16-char mixed demos locally', async ({ page }) => {
+  await open(page, '/password-strength-checker');
+  await page.getByRole('button', { name: 'Common + digits', exact: true }).click();
+  await expect(page.locator('[role="progressbar"]')).toBeVisible();
+  await page.getByRole('button', { name: '16-char mixed', exact: true }).click();
+  await expect(page.locator('.stat').first()).toContainText('104');
+});
+test('timecard calculator totals 40h week and exports CSV', async ({ page }) => {
+  await open(page, '/timecard-calculator');
+  await expect(page.locator('.stat').first()).toContainText('40');
+  await expect(page.locator('.stat').nth(1)).toContainText('1,000');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('Mon');
+});
+test('DCA calculator compares Lump Sum vs DCA with SVG chart and exports CSV', async ({ page }) => {
+  await open(page, '/dca-calculator');
+  await expect(page.locator('.stat').first()).toContainText('25,907.10');
+  await expect(page.locator('.stat').nth(1)).toContainText('25,348.23');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('25907.10');
+});
+test('SVG color replacer detects 4 colors, converts to currentColor, and exports .svg', async ({ page }) => {
+  await open(page, '/svg-color-replacer');
+  await expect(page.locator('.stat').first()).toContainText('4');
+  await page.getByRole('button', { name: 'To currentColor', exact: true }).click();
+  await expect(page.locator('pre.output')).toContainText('currentColor');
+  const file = await download(page, /Download .svg/);
+  expect(file.toString()).toContain('currentColor');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

@@ -1,0 +1,79 @@
+{
+  "name": "Molar Mass Calculator",
+  "title": "Chemical Molar Mass & Formula Weight Calculator (118 Elements)",
+  "summary": "Calculate exact molar mass (g/mol), empirical formula, total atoms, element mass percentage, and grams-to-moles conversions using IUPAC standard atomic weights for all 118 elements.",
+  "description": "Free chemistry molar mass and molecular weight calculator supporting nested parentheses, brackets, leading coefficients, and hydrate dot notation (such as CuSO4·5H2O). Instant element breakdown, mass % bars, CSV export, and bidirectional grams ↔ moles converter.",
+  "keywords": "molar mass calculator molecular weight formula weight chemistry stoichiometry empirical formula mass percent grams to moles periodic table hydrate calculator",
+  "steps": [
+    "Type a chemical formula (for example H2O, Ca(OH)2, Fe4[Fe(CN)6]3, or CuSO4·5H2O) or click one of the preset compounds to load it instantly.",
+    "Inspect the calculated molar mass in g/mol, reduced empirical formula, total atom count, and the per-element mass percentage breakdown table.",
+    "Convert between grams and moles in either direction using the built-in stoichiometry converter, then copy the summary or download the breakdown as a CSV file."
+  ],
+  "example": "For water (H2O): 2 × 1.008 (H) + 1 × 15.999 (O) = 18.015 g/mol (11.19% H, 88.81% O, 3 atoms, empirical formula H2O). For glucose (C6H12O6): 6 × 12.011 (C) + 12 × 1.008 (H) + 6 × 15.999 (O) = 180.156 g/mol (40.00% C, 6.71% H, 53.28% O, 24 atoms), which reduces via GCD(6, 12, 6) = 6 to the empirical formula CH2O.",
+  "faqs": [
+    {
+      "q": "How do I enter hydrates and nested brackets?",
+      "a": "Use standard ASCII parentheses (), square brackets [], or curly braces {} for nested groups like Al2(SO4)3 and Fe4[Fe(CN)6]3. For hydrates, separate the water molecules with a middle dot (·), period (.), bullet (•), or asterisk (*), such as CuSO4·5H2O, CuSO4.5H2O, or CuSO4*5H2O. Pasted Unicode subscripts (like H₂O) are also accepted."
+    },
+    {
+      "q": "Which atomic weights does this calculator use?",
+      "a": "All calculations use abridged IUPAC/CIAAW standard atomic weights (g/mol) for elements 1 through 118—for example H = 1.008, C = 12.011, N = 14.007, O = 15.999, Na = 22.990, S = 32.06, Cl = 35.45, and Cu = 63.546. Radioactive elements without standard atomic weights use the mass number of their longest-lived isotope."
+    },
+    {
+      "q": "What is the difference between molecular formula and empirical formula?",
+      "a": "The molecular formula shows the actual number of each atom in a molecule (such as C6H12O6 for glucose), whereas the empirical formula divides all subscripts by their greatest common divisor to give the simplest whole-number ratio (CH2O for glucose). Results are displayed in standard Hill system order (C, then H, then alphabetical)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Formula input",
+    "formulaLabel": "Chemical formula",
+    "formulaPlaceholder": "e.g. H2O, Ca(OH)2, CuSO4·5H2O",
+    "formulaHint": "Supports (), [], {}, leading coefficients, Unicode subscripts, and hydrate dots (· . *).",
+    "presetsLabel": "Common compounds",
+    "presetWater": "Water (H2O)",
+    "presetGlucose": "Glucose (C6H12O6)",
+    "presetNacl": "Table salt (NaCl)",
+    "presetCalciumHydroxide": "Calcium hydroxide (Ca(OH)2)",
+    "presetCopperSulfate": "Copper sulfate pentahydrate (CuSO4·5H2O)",
+    "presetSulfuricAcid": "Sulfuric acid (H2SO4)",
+    "presetCaffeine": "Caffeine (C8H10N4O2)",
+    "converterHeading": "Grams ↔ Moles converter",
+    "gramsLabel": "Mass (g)",
+    "molesLabel": "Amount (mol)",
+    "converterHint": "Edit either value to convert instantly using the current molar mass.",
+    "converterError": "Enter a valid non-negative number to convert between grams and moles.",
+    "resetDefaults": "Reset defaults",
+    "resultsHeading": "Molar mass & composition",
+    "molarMassLabel": "Molar mass",
+    "unitGPerMol": "g/mol",
+    "unitGrams": "g",
+    "unitMoles": "mol",
+    "unitPercent": "%",
+    "empiricalLabel": "Empirical formula",
+    "totalAtomsLabel": "Total atoms",
+    "formulaNormalizedLabel": "Parsed formula",
+    "elementCountLabel": "Distinct elements",
+    "breakdownHeading": "Elemental composition",
+    "colSymbol": "Symbol",
+    "colElement": "Element",
+    "colCount": "Count",
+    "colAtomicMass": "Atomic mass (g/mol)",
+    "colSubtotal": "Subtotal (g/mol)",
+    "colPercent": "Mass %",
+    "summaryTitle": "Molar Mass Summary",
+    "copySummaryLabel": "Copy summary",
+    "csvFilename": "molar-mass-breakdown.csv",
+    "errEmpty": "Please enter a chemical formula (for example H2O or C6H12O6).",
+    "errTooLong": "Formula is too long (maximum {detail} characters).",
+    "errEmptySegment": "Missing chemical formula around a hydrate dot separator or coefficient.",
+    "errUnknownElement": "Unknown chemical element symbol: {detail}. Check capitalization (e.g. Co vs CO).",
+    "errUnmatchedParen": "Unmatched bracket ({detail}). Make sure every opening bracket has a closing match.",
+    "errMismatchedParen": "Mismatched bracket pair ({detail}). Match (), [], and {} properly.",
+    "errEmptyGroup": "Empty brackets are not allowed. Add elements inside the group.",
+    "errZeroMultiplier": "Multipliers and subscripts must be at least 1 (received {detail}).",
+    "errInvalidNumber": "Multiplier {detail} is out of the supported range (1 to 10,000).",
+    "errInvalidCharacter": "Unsupported character \"{detail}\" in formula. Use letters, numbers, (), [], {}, and hydrate dots.",
+    "errMaxDepth": "Bracket nesting is too deep (maximum 32 levels).",
+    "errOverflow": "Total atom count is too large to calculate safely."
+  }
+}
