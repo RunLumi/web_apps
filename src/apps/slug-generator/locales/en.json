@@ -1,0 +1,64 @@
+{
+  "name": "Text to URL Slug Bulk Generator",
+  "title": "Bulk URL slug generator with multilingual transliteration and deduplication",
+  "summary": "Convert lists of titles into clean, SEO-friendly URL slugs with Vietnamese, German, Polish, and Nordic transliteration offline.",
+  "description": "Batch-convert article titles, product names, or categories into URL-safe slugs with accent stripping, đ/ß/ł/ø/æ/œ transliteration, stop-word removal, smart truncation, collision deduplication, and CSV or Markdown export.",
+  "keywords": "url slug generator bulk permalink seo transliterate vietnamese german polish deduplicate csv markdown",
+  "steps": [
+    "Paste one title or phrase per line (up to 500 KB) into the input box, or load the built-in sample.",
+    "Choose a word separator, optional max length, prefix or suffix path, and toggles for lowercase, & expansion, stop words, numbers, and deduplication.",
+    "Switch between Slugs, CSV, or Markdown output tabs, review the mapping table, then copy or download the result."
+  ],
+  "example": "With the default options (hyphen separator, lowercase, & expanded), \"Hướng dẫn tối ưu SEO 2026\" becomes \"huong-dan-toi-uu-seo-2026\" (25 characters). Duplicate lines such as a repeated \"Tips & Tricks for Fast Web Apps\" become \"tips-and-tricks-for-fast-web-apps\" and \"tips-and-tricks-for-fast-web-apps-2\".",
+  "faqs": [
+    {
+      "q": "How are Vietnamese, German, Polish, and Nordic characters converted?",
+      "a": "Unicode NFD normalization strips combining accents first, while a built-in transliteration map converts letters that NFD leaves untouched: Vietnamese đ/Đ to d, German ß to ss, Polish ł to l, Nordic ø/æ/å to o/ae/a, and French œ to oe."
+    },
+    {
+      "q": "How does collision deduplication work with max length enabled?",
+      "a": "When two lines produce the same slug, the generator appends the active separator plus an incrementing number (-2, -3, and so on). If a max length is set, the base slug is shortened before adding the suffix so the final slug stays within your limit."
+    },
+    {
+      "q": "Does my text leave the browser?",
+      "a": "No. All transliteration, deduplication, and CSV or Markdown formatting happen locally in memory with zero network requests."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Titles or phrases (one per line)",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "placeholder": "Paste one title per line…",
+    "separatorLabel": "Word separator",
+    "separatorHyphen": "Hyphen (-)",
+    "separatorUnderscore": "Underscore (_)",
+    "separatorDot": "Dot (.)",
+    "maxLengthLabel": "Max slug length (0 = unlimited)",
+    "prefixLabel": "Path prefix (optional)",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "Path suffix (optional)",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "Convert to lowercase",
+    "expandAmpersandLabel": "Expand & to “and”",
+    "removeStopWordsLabel": "Remove English stop words",
+    "stripNumbersLabel": "Strip numbers",
+    "smartTrimLabel": "Smart word-boundary trim",
+    "deduplicateLabel": "Deduplicate collisions (-2, -3)",
+    "resetOptions": "Reset options",
+    "outputHeading": "Generated slugs",
+    "tabSlugs": "Slugs",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "Slugs",
+    "statDuplicates": "Duplicates",
+    "statAvgLength": "Avg length",
+    "emptyPrompt": "Enter one or more lines to generate URL slugs.",
+    "errorTooLarge": "Input exceeds the 500 KB limit. Remove some lines and try again.",
+    "tableHeading": "Original to slug mapping",
+    "colOriginal": "Original",
+    "colSlug": "Slug",
+    "colLength": "Length",
+    "duplicateBadge": "duplicate",
+    "emptySlug": "(empty)"
+  }
+}

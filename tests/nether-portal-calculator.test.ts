@@ -1,0 +1,197 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  buildWaypoint,
+  comparePortalDistance,
+  convertPortalCoords,
+  DEFAULT_COMPARE_COORDS,
+  DEFAULT_NETHER_COORDS,
+  DEFAULT_OVERWORLD_COORDS,
+  formatCoords,
+  formatTpCommand,
+  getNetherYStatus,
+  getRecommendedNetherY,
+  MAX_XZ,
+  MAX_Y,
+  MIN_XZ,
+  MIN_Y,
+} from '../src/apps/nether-portal-calculator/portal.ts';
+
+test('converts default Overworld worked example (800, 64, -400) to Nether (100, 64, -50)', () => {
+  const res = convertPortalCoords(DEFAULT_OVERWORLD_COORDS, 'overworld-to-nether');
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+
+  assert.deepEqual(res.value.output, DEFAULT_NETHER_COORDS);
+  assert.deepEqual(res.value.overworld, { x: 800, y: 64, z: -400 });
+  assert.deepEqual(res.value.nether, { x: 100, y: 64, z: -50 });
+  assert.equal(formatCoords(res.value.output), '100, 64, -50');
+  assert.equal(res.value.tpCommand, '/tp 100 64 -50');
+  assert.equal(res.value.tpOverworldCommand, '/tp 800 64 -400');
+  assert.equal(res.value.yStatus, 'safe');
+  assert.equal(res.value.recommendedNetherY, 64);
+});
+
+test('uses floor() toward negative infinity for negative Overworld coordinates', () => {
+  const res = convertPortalCoords({ x: -1, y: 64, z: -9 }, 'overworld-to-nether');
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+
+  assert.deepEqual(res.value.nether, { x: -1, y: 64, z: -2 });
+  assert.equal(res.value.tpCommand, '/tp -1 64 -2');
+
+  const edge = convertPortalCoords({ x: -8, y: 70, z: 7 }, 'overworld-to-nether');
+  assert.equal(edge.ok, true);
+  if (!edge.ok) return;
+  assert.deepEqual(edge.value.nether, { x: -1, y: 70, z: 0 });
+});
+
+test('converts Nether coordinates (100, 64, -50) back to Overworld (800, 64, -400)', () => {
+  const res = convertPortalCoords(DEFAULT_NETHER_COORDS, 'nether-to-overworld');
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+
+  assert.deepEqual(res.value.output, DEFAULT_OVERWORLD_COORDS);
+  assert.equal(formatCoords(res.value.output), '800, 64, -400');
+  assert.equal(res.value.tpCommand, '/tp 800 64 -400');
+  assert.equal(res.value.tpNetherCommand, '/tp 100 64 -50');
+});
+
+test('classifies Nether Y-level safety bands and recommends safe Y in 10..120', () => {
+  assert.equal(getNetherYStatus(-20), 'belowNether');
+  assert.equal(getRecommendedNetherY(-20), 10);
+
+  assert.equal(getNetherYStatus(0), 'lowBedrock');
+  assert.equal(getNetherYStatus(9), 'lowBedrock');
+  assert.equal(getRecommendedNetherY(5), 10);
+
+  assert.equal(getNetherYStatus(10), 'safe');
+  assert.equal(getNetherYStatus(64), 'safe');
+  assert.equal(getNetherYStatus(120), 'safe');
+  assert.equal(getRecommendedNetherY(64), 64);
+
+  assert.equal(getNetherYStatus(121), 'nearRoof');
+  assert.equal(getNetherYStatus(128), 'nearRoof');
+  assert.equal(getRecommendedNetherY(125), 120);
+
+  assert.equal(getNetherYStatus(129), 'aboveRoof');
+  assert.equal(getNetherYStatus(200), 'aboveRoof');
+  assert.equal(getRecommendedNetherY(200), 120);
+
+  const below = convertPortalCoords({ x: 80, y: -10, z: 80 }, 'overworld-to-nether');
+  assert.equal(below.ok, true);
+  if (below.ok) {
+    assert.equal(below.value.yStatus, 'belowNether');
+    assert.equal(below.value.recommendedNetherY, 10);
+  }
+
+  const above = convertPortalCoords({ x: 80, y: 150, z: 80 }, 'overworld-to-nether');
+  assert.equal(above.ok, true);
+  if (above.ok) {
+    assert.equal(above.value.yStatus, 'aboveRoof');
+    assert.equal(above.value.recommendedNetherY, 120);
+  }
+});
+
+test('computes Euclidean distance and portal-linking conflict accurately', () => {
+  // Worked example pair: (800, 64, -400) vs (920, 64, -380)
+  const conflictOw = comparePortalDistance(
+    DEFAULT_OVERWORLD_COORDS,
+    DEFAULT_COMPARE_COORDS,
+    'overworld',
+  );
+  assert.equal(conflictOw.ok, true);
+  if (!conflictOw.ok) return;
+
+  assert.ok(Math.abs(conflictOw.value.horizontalDistance - 121.6552506) < 1e-4);
+  assert.ok(Math.abs(conflictOw.value.netherDirectDistance - 15.206906) < 1e-4);
+  assert.equal(conflictOw.value.netherManhattanDistance, (120 + 20) / 8);
+  assert.equal(conflictOw.value.conflict, true);
+  assert.equal(conflictOw.value.overworldConflict, true);
+  assert.equal(conflictOw.value.netherConflict, true);
+
+  // Farther pair in Overworld: no conflict
+  const safeOw = comparePortalDistance(
+    { x: 0, y: 64, z: 0 },
+    { x: 200, y: 64, z: 0 },
+    'overworld',
+  );
+  assert.equal(safeOw.ok, true);
+  if (safeOw.ok) {
+    assert.equal(safeOw.value.horizontalDistance, 200);
+    assert.equal(safeOw.value.netherDirectDistance, 25);
+    assert.equal(safeOw.value.conflict, false);
+    assert.equal(safeOw.value.blocksSaved, 175);
+  }
+
+  // Exact boundary in Nether (16 blocks = conflict, 17 blocks = clear)
+  const boundaryNether = comparePortalDistance(
+    { x: 0, y: 64, z: 0 },
+    { x: 16, y: 64, z: 0 },
+    'nether',
+  );
+  assert.equal(boundaryNether.ok, true);
+  if (boundaryNether.ok) {
+    assert.equal(boundaryNether.value.conflict, true);
+    assert.equal(boundaryNether.value.overworldEquivalentDistance, 128);
+  }
+
+  const outsideNether = comparePortalDistance(
+    { x: 0, y: 64, z: 0 },
+    { x: 17, y: 64, z: 0 },
+    'nether',
+  );
+  assert.equal(outsideNether.ok, true);
+  if (outsideNether.ok) {
+    assert.equal(outsideNether.value.conflict, false);
+    assert.equal(outsideNether.value.overworldEquivalentDistance, 136);
+  }
+});
+
+test('formats /tp command and builds hub waypoints cleanly', () => {
+  assert.equal(formatTpCommand({ x: 100, y: 64, z: -50 }), '/tp 100 64 -50');
+
+  const wp = buildWaypoint(1, '  Spawn Base  ', { x: 800, y: 64, z: -400 }, 'overworld-to-nether');
+  assert.equal(wp.ok, true);
+  if (!wp.ok) return;
+
+  assert.equal(wp.value.name, 'Spawn Base');
+  assert.deepEqual(wp.value.overworld, { x: 800, y: 64, z: -400 });
+  assert.deepEqual(wp.value.nether, { x: 100, y: 64, z: -50 });
+  assert.equal(wp.value.tpNetherCommand, '/tp 100 64 -50');
+  assert.equal(wp.value.tpOverworldCommand, '/tp 800 64 -400');
+});
+
+test('rejects invalid numbers, world border violations, Y bounds, and Nether x8 overflow', () => {
+  const nanRes = convertPortalCoords({ x: Number.NaN, y: 64, z: 0 }, 'overworld-to-nether');
+  assert.equal(nanRes.ok, false);
+  if (!nanRes.ok) assert.equal(nanRes.error, 'invalidNumber');
+
+  const xzHigh = convertPortalCoords({ x: MAX_XZ + 1, y: 64, z: 0 }, 'overworld-to-nether');
+  assert.equal(xzHigh.ok, false);
+  if (!xzHigh.ok) assert.equal(xzHigh.error, 'xzOutOfBounds');
+
+  const xzLow = convertPortalCoords({ x: 0, y: 64, z: MIN_XZ - 1 }, 'overworld-to-nether');
+  assert.equal(xzLow.ok, false);
+  if (!xzLow.ok) assert.equal(xzLow.error, 'xzOutOfBounds');
+
+  const yLow = convertPortalCoords({ x: 0, y: MIN_Y - 1, z: 0 }, 'overworld-to-nether');
+  assert.equal(yLow.ok, false);
+  if (!yLow.ok) assert.equal(yLow.error, 'yOutOfBounds');
+
+  const yHigh = convertPortalCoords({ x: 0, y: MAX_Y + 1, z: 0 }, 'overworld-to-nether');
+  assert.equal(yHigh.ok, false);
+  if (!yHigh.ok) assert.equal(yHigh.error, 'yOutOfBounds');
+
+  const overflow = convertPortalCoords({ x: 4_000_000, y: 64, z: 0 }, 'nether-to-overworld');
+  assert.equal(overflow.ok, false);
+  if (!overflow.ok) assert.equal(overflow.error, 'overworldOutOfBounds');
+
+  const distErr = comparePortalDistance(
+    { x: 0, y: 64, z: 0 },
+    { x: MAX_XZ + 10, y: 64, z: 0 },
+    'overworld',
+  );
+  assert.equal(distErr.ok, false);
+  if (!distErr.ok) assert.equal(distErr.error, 'xzOutOfBounds');
+});

@@ -1,0 +1,73 @@
+{
+  "name": "Trình tạo quy tắc chuyển hướng 301 (.htaccess, Netlify, Cloudflare, Nginx)",
+  "title": "Tạo quy tắc chuyển hướng 301 cho .htaccess, Netlify, Cloudflare Pages và Nginx",
+  "summary": "Chuyển danh sách URL cũ sang URL mới thành cấu hình sẵn sàng triển khai, tự động phát hiện vòng lặp, chuỗi chuyển hướng, trùng lặp và giao thức không an toàn.",
+  "description": "Dán danh sách cặp URL cũ và mới một lần để xuất quy tắc chuyển hướng 301, 302, 307, 308 hoặc 410 cho Cloudflare Pages, Netlify, Apache .htaccess và Nginx kèm kiểm tra lỗi tự động.",
+  "keywords": "tao chuyen huong 301 htaccess netlify _redirects cloudflare pages nginx rewrite seo di chuyen url",
+  "steps": [
+    "Chọn nền tảng lưu trữ cần xuất cấu hình: Cloudflare Pages, Netlify, Apache .htaccess hoặc Nginx.",
+    "Dán các cặp URL cũ và mới theo dạng CSV, tab, dấu cách hoặc mũi tên (->), sau đó chọn mã trạng thái HTTP mặc định và các tùy chọn tương ứng.",
+    "Kiểm tra các cảnh báo vòng lặp, chuỗi chuyển hướng, đường dẫn trùng lặp hoặc giao thức nguy hiểm rồi sao chép hoặc tải về tệp cấu hình."
+  ],
+  "example": "Với hai cặp /old-blog -> /blog và /about.html -> /about ở mã mặc định 301: Cloudflare Pages và Netlify xuất '/old-blog /blog 301' và '/about.html /about 301'; Apache .htaccess tự động thoát dấu chấm thành 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; Nginx xuất 'location = /about.html { return 301 /about$is_args$args; }'. Nếu thêm /blog -> /news, công cụ sẽ cảnh báo chuỗi chuyển hướng: /old-blog → /blog → /news.",
+  "faqs": [
+    {
+      "q": "Mã 301, 302 và 308 khác nhau thế nào về mặt SEO?",
+      "a": "Mã 301 (Moved Permanently) và 308 (Permanent Redirect) báo cho công cụ tìm kiếm chuyển tín hiệu xếp hạng sang URL mới; 308 giữ nguyên phương thức HTTP gốc (như POST), còn 301 là chuẩn phổ biến nhất cho chuyển trang GET vĩnh viễn. Chỉ dùng 302 hoặc 307 cho chuyển hướng tạm thời để giữ nguyên chỉ mục của URL cũ."
+    },
+    {
+      "q": "Vì sao cần tránh chuỗi và vòng lặp chuyển hướng?",
+      "a": "Chuỗi chuyển hướng (/a → /b → /c) tạo thêm bước trung gian làm chậm tải trang, tốn ngân sách thu thập dữ liệu (crawl budget) và có thể làm giảm sức mạnh liên kết. Vòng lặp (/a → /b → /a hoặc /a → /a) khiến trình duyệt và bot bị kẹt lỗi. Hãy luôn trỏ URL cũ thẳng tới đích cuối cùng."
+    },
+    {
+      "q": "Đặt tệp _redirects ở đâu trên Cloudflare Pages và Netlify?",
+      "a": "Lưu tệp _redirects (không có phần mở rộng) vào thư mục xuất bản (thường là public/ hoặc static/ trong Astro, Vite, Hugo hoặc bản xuất tĩnh Next.js) để tệp nằm ngay ở thư mục gốc khi triển khai. Các quy tắc được xét từ trên xuống dưới, nên hãy đặt các đường dẫn cụ thể trước quy tắc đại diện."
+    }
+  ],
+  "ui": {
+    "platformLabel": "Nền tảng đích",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "Danh sách chuyển hướng",
+    "clear": "Xóa",
+    "loadExample": "Dùng ví dụ",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "Hỗ trợ CSV, tab, dấu cách hoặc mũi tên (->). Dòng bắt đầu bằng # sẽ bị bỏ qua. Có thể thêm mã trạng thái ở cuối mỗi dòng.",
+    "statusLabel": "Mã HTTP mặc định",
+    "status301": "301 — Chuyển vĩnh viễn",
+    "status302": "302 — Chuyển tạm thời",
+    "status307": "307 — Chuyển tạm thời (giữ method)",
+    "status308": "308 — Chuyển vĩnh viễn (giữ method)",
+    "status410": "410 — Đã gỡ bỏ (Gone)",
+    "optionTrailingSlash": "Khớp cả có và không có dấu gạch chéo cuối",
+    "optionPreserveQueryApache": "Giữ lại tham số truy vấn (cờ QSA)",
+    "optionPreserveQueryNginx": "Giữ lại tham số truy vấn ($is_args$args)",
+    "optionForceHttps": "Chèn đoạn bắt buộc HTTPS",
+    "optionNetlifyForce": "Ép chuyển hướng với cờ ! (ghi đè tệp hiện có)",
+    "outputHeading": "Quy tắc đã tạo",
+    "statRules": "Quy tắc hợp lệ",
+    "statIssues": "Cảnh báo / lỗi",
+    "issuesHeading": "Vấn đề phát hiện",
+    "colLine": "Dòng",
+    "colType": "Loại lỗi",
+    "colDetails": "Chi tiết",
+    "noIssues": "Không phát hiện vòng lặp, chuỗi chuyển hướng, trùng lặp hay lỗi cú pháp.",
+    "emptyPrompt": "Dán mỗi cặp chuyển hướng trên một dòng để tạo quy tắc.",
+    "cloudflare410Note": "Lưu ý: tệp _redirects của Cloudflare Pages không hỗ trợ gốc mã 410 Gone, nên các dòng 410 được chuyển thành chú thích kèm gợi ý dùng Pages Function hoặc Worker.",
+    "issueLoop": "Vòng lặp chuyển hướng (đã bỏ qua)",
+    "issueChain": "Chuỗi chuyển hướng",
+    "issueDuplicate": "Đường dẫn nguồn trùng (đã bỏ qua)",
+    "issueUnsafeProtocol": "Đã chặn giao thức không an toàn",
+    "issueInvalidLine": "Sai định dạng dòng",
+    "issueInvalidSource": "Đường dẫn nguồn không hợp lệ",
+    "issueInvalidDestination": "URL đích không hợp lệ",
+    "issueInvalidStatus": "Mã trạng thái không được hỗ trợ",
+    "issueNewlineInjection": "Đã chặn ký tự xuống dòng/điều khiển",
+    "errorInputLimit": "Dữ liệu vượt quá giới hạn (tối đa 500.000 ký tự).",
+    "errorTooManyRules": "Số dòng quy tắc vượt quá giới hạn (tối đa 2.000 dòng).",
+    "errorInvalidStatus": "Mã trạng thái HTTP đã chọn không được hỗ trợ.",
+    "errorNewlineInjection": "Đã từ chối ký tự xuống dòng hoặc ký tự null không an toàn."
+  }
+}

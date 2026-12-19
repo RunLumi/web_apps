@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 68 |
+| Published apps | 76 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 68 |
-| Ideas without a mapped shipped app | 432 |
+| Ideas related to shipped apps | 76 |
+| Ideas without a mapped shipped app | 424 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -95,6 +95,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | SVG organic blob generator | [/svg-blob-generator](https://runlumi.app/webapps/svg-blob-generator) · [manifest](../src/apps/svg-blob-generator/meta.ts) | Design & CSS | Published | EN, VI | [#228](#idea-228) |
 | Dual-language SRT merger | [/dual-subtitle-merger](https://runlumi.app/webapps/dual-subtitle-merger) · [manifest](../src/apps/dual-subtitle-merger/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#123](#idea-123) |
 | Sun position & golden hour | [/golden-hour-calculator](https://runlumi.app/webapps/golden-hour-calculator) · [manifest](../src/apps/golden-hour-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#449](#idea-449) |
+| PDF page extractor | [/pdf-page-extractor](https://runlumi.app/webapps/pdf-page-extractor) · [manifest](../src/apps/pdf-page-extractor/meta.ts) | PDF & documents | Published | EN, VI | [#3](#idea-3) |
+| Bulk slug generator | [/slug-generator](https://runlumi.app/webapps/slug-generator) · [manifest](../src/apps/slug-generator/meta.ts) | Text & writing | Published | EN, VI | [#265](#idea-265) |
+| Freelance rate calculator | [/freelance-rate-calculator](https://runlumi.app/webapps/freelance-rate-calculator) · [manifest](../src/apps/freelance-rate-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#317](#idea-317) |
+| Reverse proxy config generator | [/reverse-proxy-config](https://runlumi.app/webapps/reverse-proxy-config) · [manifest](../src/apps/reverse-proxy-config/meta.ts) | Developer & data | Published | EN, VI | [#183](#idea-183) |
+| UTM campaign link builder | [/utm-link-builder](https://runlumi.app/webapps/utm-link-builder) · [manifest](../src/apps/utm-link-builder/meta.ts) | Timers & productivity | Published | EN, VI | [#282](#idea-282) |
+| 301 redirect rule generator | [/redirect-rule-generator](https://runlumi.app/webapps/redirect-rule-generator) · [manifest](../src/apps/redirect-rule-generator/meta.ts) | Developer & data | Published | EN, VI | [#283](#idea-283) |
+| Nether portal calculator | [/nether-portal-calculator](https://runlumi.app/webapps/nether-portal-calculator) · [manifest](../src/apps/nether-portal-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#470](#idea-470) |
+| Group expense splitter | [/expense-splitter](https://runlumi.app/webapps/expense-splitter) · [manifest](../src/apps/expense-splitter/meta.ts) | Calculators & math | Published | EN, VI | [#342](#idea-342) |
 
 ## Idea backlog
 
@@ -113,7 +121,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ---: | --- | --- | --- |
 | <a id="idea-1"></a>1 | Merge PDF Offline (No Upload) | Idea | Not built |
 | <a id="idea-2"></a>2 | Split PDF by Page Range | Idea | Not built |
-| <a id="idea-3"></a>3 | Extract Single Pages from PDF | Idea | Not built |
+| <a id="idea-3"></a>3 | Extract Single Pages from PDF | [Covered](../src/apps/pdf-page-extractor/meta.ts) — Covered by the shipped local PDF page extractor (lazy `pdf-lib`, range/odd/even/all selection, clickable page chips & zero uploads). | EN, VI in existing tool |
 | <a id="idea-4"></a>4 | Delete Specific Pages from PDF | Idea | Not built |
 | <a id="idea-5"></a>5 | Reorder & Drag-and-Drop PDF Pages | Idea | Not built |
 | <a id="idea-6"></a>6 | Rotate PDF Pages Permanently | Idea | Not built |
@@ -308,7 +316,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-180"></a>180 | `.env` File Parser, Validator & Example Masker | Idea | Not built |
 | <a id="idea-181"></a>181 | `.gitignore` Stack File Generator | Idea | Not built |
 | <a id="idea-182"></a>182 | `docker-compose.yml` Visual Builder & Validator | Idea | Not built |
-| <a id="idea-183"></a>183 | Nginx / Caddy Reverse Proxy Config Generator | Idea | Not built |
+| <a id="idea-183"></a>183 | Nginx / Caddy Reverse Proxy Config Generator | [Covered](../src/apps/reverse-proxy-config/meta.ts) — Covered by the shipped Nginx & Caddy reverse proxy config generator (HTTPS/HSTS, WebSocket, security headers, extra routes & injection guards). | EN, VI in existing tool |
 | <a id="idea-184"></a>184 | Content-Security-Policy (CSP) Header Builder | Idea | Not built |
 | <a id="idea-185"></a>185 | CORS Header Debugger & Config Generator | Idea | Not built |
 | <a id="idea-186"></a>186 | SSL Certificate (PEM/X.509) Decoder (Client-Side) | Idea | Not built |
@@ -400,7 +408,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-262"></a>262 | Rich Text / Word Doc Paste to Clean Markdown Converter | Idea | Not built |
 | <a id="idea-263"></a>263 | Markdown to Clean HTML Previewer & Exporter | [Covered](../src/apps/markdown-to-html/meta.ts) — Covered by the shipped Markdown to Clean HTML tool | EN, VI in existing tool |
 | <a id="idea-264"></a>264 | Markdown Live Split-Screen Distraction-Free Editor | Idea | Not built |
-| <a id="idea-265"></a>265 | Text to URL-Friendly Slug Bulk Generator | Idea | Not built |
+| <a id="idea-265"></a>265 | Text to URL-Friendly Slug Bulk Generator | [Covered](../src/apps/slug-generator/meta.ts) — Covered by the shipped bulk slug generator (Vietnamese/German/Nordic transliteration, stop words, collision dedupe & CSV/Markdown export). | EN, VI in existing tool |
 | <a id="idea-266"></a>266 | Reverse Text, Upside-Down Text & Unicode Font Styler | Idea | Not built |
 | <a id="idea-267"></a>267 | Invisible Character & Zero-Width Space Detector/Remover | Idea | Not built |
 | <a id="idea-268"></a>268 | Smart Quotes to Straight Quotes Converter | [Covered](../src/apps/smart-quotes-converter/meta.ts) — Covered by the shipped bidirectional smart/straight quotes converter (EN/FR/DE styles, dashes, ellipses & NBSP cleanup). | EN, VI in existing tool |
@@ -417,8 +425,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-279"></a>279 | `robots.txt` Generator & Path Match Tester | Idea | Not built |
 | <a id="idea-280"></a>280 | XML Sitemap Generator from URL List | Idea | Not built |
 | <a id="idea-281"></a>281 | `hreflang` International SEO Tag Generator | Idea | Not built |
-| <a id="idea-282"></a>282 | UTM Campaign Link Builder & Bulk CSV Exporter | Idea | Not built |
-| <a id="idea-283"></a>283 | `.htaccess` / Netlify / Cloudflare 301 Redirect Rule Generator | Idea | Not built |
+| <a id="idea-282"></a>282 | UTM Campaign Link Builder & Bulk CSV Exporter | [Covered](../src/apps/utm-link-builder/meta.ts) — Covered by the shipped GA4 UTM campaign link builder (strict URL validation, `#hash` preservation, 5 presets & bulk CSV export). | EN, VI in existing tool |
+| <a id="idea-283"></a>283 | `.htaccess` / Netlify / Cloudflare 301 Redirect Rule Generator | [Covered](../src/apps/redirect-rule-generator/meta.ts) — Covered by the shipped 301/410 redirect rule generator (Cloudflare, Netlify, Apache `.htaccess`, Nginx, loop/chain diagnostics). | EN, VI in existing tool |
 | <a id="idea-284"></a>284 | Keyword Permutation & Long-Tail Combiner | Idea | Not built |
 | <a id="idea-285"></a>285 | Heading Hierarchy (`H1`–`H6`) Outline Extractor from HTML | Idea | Not built |
 | <a id="idea-286"></a>286 | Social Media Character Limit Checker (X, LinkedIn, Threads, Bluesky) | Idea | Not built |
@@ -457,7 +465,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-314"></a>314 | Stock Average Down / Cost Basis Calculator | Idea | Not built |
 | <a id="idea-315"></a>315 | Options Profit/Loss Payoff Diagram Calculator | Idea | Not built |
 | <a id="idea-316"></a>316 | Hourly Wage to Annual Salary Converter (with PTO/Holidays) | Idea | Not built |
-| <a id="idea-317"></a>317 | Freelance Day-Rate & Billable-Hour Calculator | Idea | Not built |
+| <a id="idea-317"></a>317 | Freelance Day-Rate & Billable-Hour Calculator | [Covered](../src/apps/freelance-rate-calculator/meta.ts) — Covered by the shipped freelance hourly/day-rate calculator (forward & reverse modes, utilization matrix & CSV export). | EN, VI in existing tool |
 | <a id="idea-318"></a>318 | Contractor vs. W-2 Full-Time Offer Comparator | Idea | Not built |
 | <a id="idea-319"></a>319 | Startup Equity, Vesting & Dilution Simulator | Idea | Not built |
 | <a id="idea-320"></a>320 | SAFE Note Post-Money Valuation & Cap Table Calculator | Idea | Not built |
@@ -482,7 +490,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-339"></a>339 | VAT / GST / Sales Tax Inclusive & Exclusive Calculator | Idea | Not built |
 | <a id="idea-340"></a>340 | Tip & Group Restaurant Bill Splitter (Tax + Itemized) | Idea | Not built |
 | <a id="idea-341"></a>341 | Roommate Rent Splitter by Room Size & Amenities | Idea | Not built |
-| <a id="idea-342"></a>342 | Trip & Group Expense Settlement Calculator (Who Owes Whom) | Idea | Not built |
+| <a id="idea-342"></a>342 | Trip & Group Expense Settlement Calculator (Who Owes Whom) | [Covered](../src/apps/expense-splitter/meta.ts) — Covered by the shipped cent-exact group expense splitter (subset splits, greedy minimum transfers & CSV summary). | EN, VI in existing tool |
 | <a id="idea-343"></a>343 | 50/30/20 Monthly Budget Allocator (LocalStorage) | Idea | Not built |
 | <a id="idea-344"></a>344 | Emergency Fund Target & Savings Timeline Calculator | [Covered](../src/apps/emergency-fund-calculator/meta.ts) — Covered by the shipped emergency fund target & savings timeline calculator (itemized essentials, APY compounding & milestones). | EN, VI in existing tool |
 | <a id="idea-345"></a>345 | Subscription Audit & Annual Leak Calculator | Idea | Not built |
@@ -625,7 +633,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-467"></a>467 | D&D / RPG Point-Buy & Ability Score Calculator | Idea | Not built |
 | <a id="idea-468"></a>468 | Card Shuffler & Custom Deck Probability (Hypergeometric) Calculator | [Covered](../src/apps/hypergeometric-calculator/meta.ts) — Covered by the shipped exact BigInt hypergeometric calculator & Fisher-Yates deck shuffler (presets, SVG distribution chart & custom decklists). | EN, VI in existing tool |
 | <a id="idea-469"></a>469 | Board Game Scorekeeper & Round Tally Sheet | Idea | Not built |
-| <a id="idea-470"></a>470 | Minecraft Portal Nether-to-Overworld Coordinate Calculator | Idea | Not built |
+| <a id="idea-470"></a>470 | Minecraft Portal Nether-to-Overworld Coordinate Calculator | [Covered](../src/apps/nether-portal-calculator/meta.ts) — Covered by the shipped Minecraft 8:1 Nether/Overworld portal calculator (linking conflict distance, `/tp` command & hub planner). | EN, VI in existing tool |
 | <a id="idea-471"></a>471 | Minecraft Circle, Dome & Pixel Sphere Block Planner | Idea | Not built |
 | <a id="idea-472"></a>472 | Elo Rating Change & Match Win-Probability Calculator | Idea | Not built |
 | <a id="idea-473"></a>473 | Single & Double Elimination Tournament Bracket Maker (URL-Shareable) | Idea | Not built |

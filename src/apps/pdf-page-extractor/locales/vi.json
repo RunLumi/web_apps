@@ -1,0 +1,72 @@
+{
+  "name": "Tách trang lẻ PDF",
+  "title": "Tách trang lẻ từ PDF trực tuyến (Riêng tư trên trình duyệt)",
+  "summary": "Chọn từng trang hoặc khoảng trang từ tệp PDF và tải xuống bản PDF mới ngay trên trình duyệt.",
+  "description": "Tách các trang lẻ hoặc khoảng trang từ tệp PDF trực tiếp trên trình duyệt mà không tải lên máy chủ. Hỗ trợ trang lẻ, chẵn, tất cả, đảo thứ tự, loại bỏ trùng lặp và chọn trang bằng nút bấm.",
+  "keywords": "tách trang pdf trích xuất trang pdf cắt pdf chọn khoảng trang pdf cục bộ riêng tư",
+  "steps": [
+    "Chọn hoặc kéo thả tệp PDF để đọc cục bộ trên trình duyệt và xem tổng số trang.",
+    "Nhập biểu thức trang như 1, 3-5, 8 (hoặc odd, even, all) hay bấm trực tiếp vào từng số trang để chọn.",
+    "Kiểm tra thứ tự trang xuất ra cùng tên tệp gợi ý, sau đó tách và tải về tệp PDF mới."
+  ],
+  "example": "Với tệp report.pdf gồm 10 trang, khi nhập 1, 3-5, 8 công cụ chọn ra 5 trang (1, 3, 4, 5 và 8) và tải về tệp report-pages-1-3-5-8.pdf.",
+  "faqs": [
+    {
+      "q": "Tệp PDF của tôi có bị tải lên máy chủ không?",
+      "a": "Không. Toàn bộ quá trình đọc, tách và tạo lại tệp PDF diễn ra ngay trong bộ nhớ trình duyệt của bạn. Không có dữ liệu nào được gửi đi và mọi thứ sẽ xóa sạch khi đóng tab."
+    },
+    {
+      "q": "Có tách được trang từ tệp PDF có mật khẩu không?",
+      "a": "Công cụ chưa hỗ trợ mở khóa trực tiếp PDF bị mã hóa hoặc đặt mật khẩu. Hãy gỡ mật khẩu bằng trình xem PDF trước rồi chọn lại bản đã mở khóa."
+    },
+    {
+      "q": "Hỗ trợ cú pháp chọn trang như thế nào?",
+      "a": "Ngăn cách các mục bằng dấu phẩy hoặc chấm phẩy. Bạn có thể nhập số trang lẻ (8), khoảng tăng dần (3-5), khoảng đảo ngược (5-3 khi giữ nguyên thứ tự) hoặc từ khóa: all, odd, even, first, last."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "Tệp PDF nguồn",
+    "dropHint": "Kéo thả tệp PDF vào đây hoặc chọn từ thiết bị. Tệp không bao giờ rời khỏi trình duyệt.",
+    "chooseFile": "Chọn tệp PDF",
+    "removeFile": "Xóa tệp",
+    "readingPdf": "Đang đọc số trang PDF…",
+    "largeFileWarning": "Tệp PDF này lớn hơn 50 MB. Mọi thao tác vẫn xử lý cục bộ nhưng có thể tốn thêm bộ nhớ.",
+    "pageRangeLabel": "Các trang cần tách",
+    "pageRangePlaceholder": "Ví dụ: 1, 3-5, 8 hoặc odd",
+    "quickSelectLabel": "Chọn nhanh",
+    "quickAll": "Tất cả",
+    "quickOdd": "Trang lẻ",
+    "quickEven": "Trang chẵn",
+    "quickFirst": "Trang đầu",
+    "quickLast": "Trang cuối",
+    "preserveOrder": "Giữ nguyên thứ tự đã nhập",
+    "removeDuplicates": "Loại bỏ trang trùng lặp",
+    "pageChipsLabel": "Bấm để chọn hoặc bỏ trang",
+    "chipCapNote": "Hiển thị nút chọn nhanh cho {limit} trang đầu trong tổng số {total} trang. Hãy nhập trực tiếp vào ô ở trên cho các trang lớn hơn.",
+    "previewTitle": "Xem trước kết quả tách",
+    "emptyState": "Hãy chọn một tệp PDF để xem tổng số trang, chọn nhanh bằng nút hoặc cú pháp khoảng rồi tải về bản PDF mới.",
+    "statSourcePages": "Trang gốc",
+    "statSelectedPages": "Trang đã chọn",
+    "compactRangeLabel": "Khoảng rút gọn",
+    "outputOrderLabel": "Thứ tự trang xuất ra",
+    "outputFilenameLabel": "Tên tệp xuất ra",
+    "morePagesNote": "+{count} trang nữa",
+    "extractAndDownload": "Tách & tải PDF",
+    "extracting": "Đang tách PDF…",
+    "extractedSuccess": "Đã tách {count} trang thành tệp {filename}.",
+    "privacyNote": "Xử lý 100% cục bộ trên trình duyệt, không tải tệp lên mạng.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Vui lòng chọn tệp .pdf hợp lệ.",
+    "errorEncrypted": "Tệp PDF này bị mã hóa hoặc bảo vệ bằng mật khẩu. Hãy mở khóa trước khi tách trang.",
+    "errorCorrupt": "Không thể đọc tệp PDF này. Tệp có thể bị lỗi hoặc không được hỗ trợ.",
+    "errorPdfFailed": "Đã xảy ra lỗi khi xử lý PDF. Vui lòng thử lại với tệp khác.",
+    "errorRangeEmpty": "Hãy nhập ít nhất một số trang, khoảng trang (như 3-5) hoặc từ khóa (all, odd, even).",
+    "errorRangeSyntax": "Cú pháp không hợp lệ tại \"{token}\". Hãy dùng số, khoảng (3-5) hoặc từ khóa (all, odd, even, first, last).",
+    "errorRangeOutOfRange": "Trang {page} nằm ngoài phạm vi. Vui lòng nhập từ 1 đến {total}.",
+    "errorRangeNoPages": "Lựa chọn này không khớp với trang nào trong tệp PDF.",
+    "errorRangeTooMany": "Số trang xuất ra vượt quá giới hạn {max} trang.",
+    "pageChipAria": "Trang {page}"
+  }
+}
