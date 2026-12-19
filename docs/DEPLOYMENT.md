@@ -1,6 +1,6 @@
 # Cloudflare deployment and rollback
 
-The main RunLumi site has its own Worker on `runlumi.app/*`. This repository configures a separate asset-only Worker named `runlumi-web-apps`. It has no bindings and no application server. GitHub Actions performs validation only.
+The main RunLumi site has its own Worker on `runlumi.app/*`. This repository configures a separate asset-only Worker named `runlumi-web-apps`. It has no bindings and no application server. GitHub Actions validates changes and deploys pushes to `main` after validation passes.
 
 | Entry | Expected behavior |
 | --- | --- |
@@ -13,6 +13,10 @@ The main RunLumi site has its own Worker on `runlumi.app/*`. This repository con
 Astro uses `base: '/webapps'` and writes to `dist/webapps`. Wrangler serves **dist** so the prefix is retained. The build places `_headers` at the asset root. Keep `html_handling` set to `drop-trailing-slash`. Do not add the root wildcard, a zone-wide custom domain, a SPA fallback or a root service worker.
 
 [Cloudflare matches the full URL and prefers the most specific route](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior). A query string on the exact entry, for example `/webapps?utm_source=demo`, reaches the parent wildcard. Use the clean directory link or tag a specific tool URL. If campaign links to that exact entry are essential, arrange a narrowly scoped redirect on the parent site to strip the query. Avoid `/webapps*` because it would also take sibling paths like `/webapps-old`.
+
+## GitHub Actions
+
+Configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` before enabling the production workflow. Use an API token scoped to the RunLumi account and `runlumi.app` zone with the permissions needed to deploy Workers and edit Worker routes. Pull requests run checks without deployment credentials. Pushes to `main` and manual runs on `main` deploy only after verification and Playwright pass. Production deployments are serialized.
 
 ## First launch
 

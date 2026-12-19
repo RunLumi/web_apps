@@ -1,6 +1,6 @@
 # Lumi Web Apps
 
-Eight browser tools in English and Vietnamese, built with Astro, React and strict TypeScript. Cloudflare Workers Static Assets serves the generated site under [runlumi.app/webapps](https://runlumi.app/webapps). This is the intended production address. A repository push runs checks only.
+Eight browser tools in English and Vietnamese, built with Astro, React and strict TypeScript. Cloudflare Workers Static Assets serves the generated site under [runlumi.app/webapps](https://runlumi.app/webapps). This is the intended production address. Pushes to `main` deploy after the verification and browser tests pass.
 
 ## Run locally
 
