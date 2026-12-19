@@ -1,0 +1,57 @@
+{
+  "name": "Trích xuất URL & tên miền",
+  "title": "Trích xuất toàn bộ URL và tên miền từ văn bản thô, nhật ký, HTML hoặc Markdown",
+  "summary": "Lọc nhanh các liên kết HTTP, HTTPS, FTP và www. từ văn bản, tự cắt dấu câu thừa, xóa tham số theo dõi UTM và xuất dạng văn bản, Markdown hoặc CSV.",
+  "description": "Tách và làm sạch danh sách URL cùng tên miền ngay trên trình duyệt. Giữ nguyên dấu ngoặc trong liên kết Wikipedia, lọc bỏ tham số UTM/quảng cáo, thống kê tần suất theo tên miền và sao chép hoặc tải về dưới dạng tệp TXT/CSV.",
+  "keywords": "trich xuat url tach ten mien loc link tu van ban xoa utm xuat csv markdown link",
+  "steps": [
+    "Dán văn bản thô, nhật ký hệ thống, mã HTML hoặc tài liệu Markdown (tối đa 500.000 ký tự) vào ô nhập liệu.",
+    "Tùy chỉnh lọc trùng, bỏ tiền tố www., xóa tham số theo dõi UTM và kiểu sắp xếp để làm sạch danh sách liên kết.",
+    "Chọn định dạng đầu ra (URLs, Tên miền, Markdown hoặc CSV), xem bảng thống kê theo tên miền rồi sao chép hoặc tải xuống."
+  ],
+  "example": "Với đoạn văn bản mẫu gồm 4 dòng và 5 lượt xuất hiện URL (có liên kết dạng www.example.com, một liên kết trùng nằm trong dấu ngoặc đơn, dấu câu ở cuối câu, liên kết Wikipedia có ngoặc tròn cân bằng và tham số UTM), chế độ lọc trùng mặc định trích xuất ra 4 URL duy nhất thuộc 3 tên miền (developer.mozilla.org, en.wikipedia.org, www.example.com). Khi bật \"Xóa tham số UTM / theo dõi\", hai liên kết MDN được gộp lại thành 3 URL duy nhất.",
+  "faqs": [
+    {
+      "q": "Công cụ xử lý dấu câu cuối câu và ngoặc tròn kiểu Wikipedia như thế nào?",
+      "a": "Các dấu câu cuối câu như dấu chấm, phẩy, chấm phẩy, hai chấm, chấm than, chấm hỏi và dấu ngoặc kép thừa ở cuối URL đều được cắt bỏ tự động. Các dấu ngoặc đóng ), ], } chỉ bị loại khi không cân bằng với ngoặc mở, nhờ vậy liên kết như https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) vẫn được giữ nguyên kể cả khi nằm trong cú pháp Markdown hay ngoặc đơn."
+    },
+    {
+      "q": "Những tham số theo dõi nào sẽ bị xóa khi bật lọc UTM?",
+      "a": "Công cụ loại bỏ toàn bộ tham số bắt đầu bằng utm_ (như utm_source, utm_medium, utm_campaign, utm_term, utm_content) cùng các mã theo dõi quảng cáo phổ biến gồm fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid và igshid. Các tham số chức năng như plan=pro hoặc page=2 vẫn được giữ lại đầy đủ."
+    },
+    {
+      "q": "Văn bản dán vào có bị gửi đi hay hiển thị dưới dạng liên kết bấm được không?",
+      "a": "Không. Toàn bộ quá trình phân tích diễn ra cục bộ ngay trên trình duyệt của bạn, không gửi dữ liệu qua mạng và không lưu trữ gì. Mọi URL trích xuất ra luôn hiển thị dưới dạng văn bản thuần, không thể bấm trực tiếp để tránh rủi ro nhấp nhầm vào liên kết độc hại hoặc lừa đảo."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Văn bản đầu vào",
+    "clear": "Xóa",
+    "loadSample": "Dùng mẫu",
+    "placeholder": "Dán văn bản thô, nhật ký, Markdown hoặc HTML chứa URL…",
+    "sortLabel": "Thứ tự sắp xếp",
+    "sortOriginal": "Thứ tự xuất hiện gốc",
+    "sortAlpha": "Bảng chữ cái (A → Z)",
+    "sortDomain": "Nhóm theo tên miền (A → Z)",
+    "dedupe": "Loại bỏ URL trùng lặp",
+    "stripWww": "Bỏ tiền tố www.",
+    "stripTracking": "Xóa tham số UTM / theo dõi",
+    "safetyNote": "Các URL được hiển thị dưới dạng văn bản thuần (không thể bấm) và không bao giờ rời khỏi trình duyệt của bạn.",
+    "outputHeading": "Kết quả trích xuất",
+    "outputModeLabel": "Định dạng đầu ra",
+    "modeUrls": "URLs",
+    "modeDomains": "Tên miền",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "tổng số tìm thấy",
+    "statUniqueUrls": "URL duy nhất",
+    "statUniqueDomains": "tên miền duy nhất",
+    "emptyPrompt": "Dán văn bản có chứa URL hoặc bấm Dùng mẫu để bắt đầu trích xuất.",
+    "noUrlsFound": "Không tìm thấy URL hợp lệ (HTTP, HTTPS, FTP hoặc www.) trong văn bản đầu vào.",
+    "errorLimit": "Dữ liệu vượt quá giới hạn 500.000 ký tự. Hãy rút gọn văn bản và thử lại.",
+    "domainTableHeading": "Thống kê theo tên miền",
+    "colDomain": "Tên miền",
+    "colTotalLinks": "Tổng liên kết",
+    "colUniqueUrls": "URL duy nhất"
+  }
+}

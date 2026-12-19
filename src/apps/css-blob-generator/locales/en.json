@@ -1,0 +1,76 @@
+{
+  "name": "CSS blob generator",
+  "title": "CSS 8-value border-radius blob generator",
+  "summary": "Sculpt organic CSS blob shapes with live preview, gradients, and instant code export.",
+  "description": "Create smooth organic blobs using full 8-value CSS border-radius syntax. Switch between 4-slider linked curves and 8-value freeform control, customize size and gradient fill, randomize shapes, and copy or download clean CSS.",
+  "keywords": "css blob generator fancy border-radius 8 value organic shape liquid gradient maker",
+  "steps": [
+    "Pick a preset such as Liquid drop or Cloud, or switch between Organic (4 sliders) and Freeform (8 values) mode.",
+    "Shape the curves, adjust the width and height, and toggle the bounding box guide or gradient fill preview.",
+    "Switch between the single declaration or full CSS snippet, then copy the rule or download blob.css."
+  ],
+  "example": "On a 240 × 240 px box, Liquid drop sets border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; — giving a 72 px horizontal radius and 72 px vertical radius on the top-left corner, paired with 168 px horizontal on the top-right corner so both curves meet seamlessly across 100% of the top edge.",
+  "faqs": [
+    {
+      "q": "How does the CSS border-radius slash (/) syntax work?",
+      "a": "The four percentages before the slash define each corner's horizontal radius in clockwise order (top-left, top-right, bottom-right, bottom-left). The four percentages after the slash define the corresponding vertical radii, letting you turn every corner into an independent elliptical curve."
+    },
+    {
+      "q": "What is the difference between Organic (4 sliders) and Freeform (8 values) mode?",
+      "a": "Organic mode links adjacent corners along each edge so they always total 100% (for example 30% and 70%), eliminating flat straight segments between curves. Freeform mode unlocks all eight values independently so you can build squircles, badges, and sharper geometric shapes."
+    },
+    {
+      "q": "How do CSS blobs compare to SVG blobs for performance?",
+      "a": "A CSS border-radius blob needs no extra DOM nodes, path parsing, or image downloads, and it scales crisply with any responsive width or aspect ratio. SVG blobs are better when you need concave indentations, multiple peaks, or complex clipped artwork."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Corner mode",
+    "modeSymmetric": "Organic (4 sliders)",
+    "modeFull": "Freeform (8 values)",
+    "symmetricHint": "Linked corners along each edge always sum to 100% for seamless curves.",
+    "presetsLabel": "Presets",
+    "presetLiquidDrop": "Liquid drop",
+    "presetPebble": "Pebble",
+    "presetSquircle": "Squircle",
+    "presetEgg": "Egg",
+    "presetLeaf": "Leaf",
+    "presetCloud": "Cloud",
+    "edgeTop": "Top edge",
+    "edgeRight": "Right edge",
+    "edgeBottom": "Bottom edge",
+    "edgeLeft": "Left edge",
+    "horizontalGroup": "Horizontal radii",
+    "verticalGroup": "Vertical radii",
+    "hTL": "Top left (H)",
+    "hTR": "Top right (H)",
+    "hBR": "Bottom right (H)",
+    "hBL": "Bottom left (H)",
+    "vTL": "Top left (V)",
+    "vTR": "Top right (V)",
+    "vBR": "Bottom right (V)",
+    "vBL": "Bottom left (V)",
+    "sizeGroup": "Dimensions",
+    "width": "Width",
+    "height": "Height",
+    "fillGroup": "Preview fill",
+    "fillSolid": "Solid",
+    "fillGradient": "Gradient",
+    "colorStart": "Start color",
+    "colorSolid": "Color",
+    "colorEnd": "End color",
+    "angle": "Angle",
+    "showGuide": "Show bounding box",
+    "randomize": "Randomize",
+    "outputGroup": "Generated CSS",
+    "outputRule": "Declaration only",
+    "outputSnippet": "Full snippet",
+    "selectorLabel": "CSS selector",
+    "selectorPlaceholder": ".blob",
+    "copyCss": "Copy CSS",
+    "previewLabel": "Live preview",
+    "symmetryBadgeSymmetric": "Symmetric",
+    "symmetryBadgeFreeform": "Freeform",
+    "errorSelector": "Enter a valid CSS selector such as .blob, #shape, or div."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Chuyển đổi dấu ngoặc kép thông minh",
+  "title": "Chuyển dấu ngoặc kép cong thành ngoặc thẳng ASCII trực tuyến",
+  "summary": "Làm thẳng dấu ngoặc cong, gạch ngang, dấu ba chấm và khoảng trắng không ngắt dòng — hoặc làm đẹp ngoặc ASCII theo chuẩn Anh, Pháp, Đức.",
+  "description": "Chuyển đổi dấu ngoặc kép thông minh (“ ” ‘ ’ „ « ») sang ngoặc thẳng ASCII (\" ') hoặc ngược lại theo kiểu Anh, Pháp, Đức ngay trên trình duyệt kèm số lượng thay thế chi tiết.",
+  "keywords": "chuyen doi dau ngoac kep cong thang smart quotes straight quotes ascii typography dau nhay don",
+  "steps": [
+    "Dán văn bản tối đa 500 KB vào ô nhập, hoặc bấm Tải ví dụ để thử ngay với đoạn văn mẫu.",
+    "Chọn chiều Cong → Thẳng để làm sạch dữ liệu cho code/JSON, hoặc Thẳng → Cong rồi chọn kiểu ngoặc Anh, Pháp hoặc Đức.",
+    "Bật/tắt tùy chọn gạch ngang, dấu ba chấm và khoảng trắng, xem bảng thống kê số lần thay thế rồi sao chép hoặc tải file .txt."
+  ],
+  "example": "Chuyển chuỗi “Hello, world!” — it’s a ‘test’… (có một khoảng trắng không ngắt dòng giữa “Hello,” và “world!”) ở chế độ Cong → Thẳng với mọi tùy chọn đang bật sẽ trả về \"Hello, world!\" -- it's a 'test'... với tổng cộng 8 thay thế: 2 dấu ngoặc kép, 3 dấu nháy đơn, 1 dấu gạch ngang, 1 dấu ba chấm và 1 khoảng trắng đặc biệt.",
+  "faqs": [
+    {
+      "q": "Vì sao dấu ngoặc kép cong (smart quotes) làm lỗi code, JSON và CSV?",
+      "a": "Ngôn ngữ lập trình, JSON, SQL và công cụ đọc CSV bắt buộc dùng ngoặc thẳng ASCII (\" và ') để đánh dấu chuỗi. Khi sao chép từ Word, email hoặc slide, ngoặc cong bị hiểu là ký tự Unicode lạ nên gây lỗi cú pháp hoặc làm hỏng dữ liệu."
+    },
+    {
+      "q": "Chế độ Thẳng → Cong xử lý từ rút gọn và dấu nháy đầu như ’90s ra sao?",
+      "a": "Khi chuyển sang ngoặc cong, dấu nháy trong từ (don't, it's, O'Brien) và các dạng lược bỏ đầu từ phổ biến ('90s, '00s, 'tis, 'em, 'n') sẽ thành dấu nháy đóng chuẩn (’) thay vì ngoặc mở (‘). Dấu ngoặc đứng sau khoảng trắng, đầu dòng hoặc ngoặc mở sẽ thành dấu ngoặc mở."
+    },
+    {
+      "q": "Công cụ hỗ trợ những kiểu dấu ngoặc vùng miền nào ở chế độ Thẳng → Cong?",
+      "a": "Kiểu Anh dùng ngoặc kép và đơn cong (“ ” và ‘ ’), kiểu Pháp dùng guillemet kèm khoảng trắng không ngắt dòng («\u00A0…\u00A0» và ‹\u00A0…\u00A0›), còn kiểu Đức dùng ngoặc thấp–cao („…“ và ‚…‘). Ở cả ba kiểu, dấu lược âm giữa từ vẫn luôn giữ dạng ’ chuẩn."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Văn bản gốc",
+    "clear": "Xóa",
+    "loadExample": "Tải ví dụ",
+    "placeholder": "Dán văn bản có dấu ngoặc cong hoặc thẳng vào đây…",
+    "modeLabel": "Chiều chuyển đổi",
+    "modeStraighten": "Cong → Thẳng",
+    "modeSmarten": "Thẳng → Cong",
+    "styleLabel": "Kiểu ngoặc typographic",
+    "styleEnglish": "Tiếng Anh (“ ” / ‘ ’)",
+    "styleFrench": "Tiếng Pháp («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Tiếng Đức („…“ / ‚…‘)",
+    "convertDashesStraighten": "Đổi dấu gạch ngang (– → -, — → --)",
+    "convertDashesSmarten": "Đổi dấu gạch ngang (-- / --- → —)",
+    "convertEllipsisStraighten": "Đổi dấu ba chấm (… → ...)",
+    "convertEllipsisSmarten": "Đổi dấu ba chấm (... → …)",
+    "convertSpaces": "Chuẩn hóa khoảng trắng NBSP và khoảng mỏng",
+    "outputHeading": "Kết quả chuyển đổi",
+    "totalLabel": "Tổng số thay thế",
+    "categoryHeading": "Loại ký tự",
+    "countHeading": "Số lượng",
+    "countDoubleQuotes": "Ngoặc kép",
+    "countSingleQuotes": "Nháy đơn / lược âm",
+    "countDashes": "Dấu gạch ngang",
+    "countEllipses": "Dấu ba chấm",
+    "countSpaces": "Khoảng trắng đặc biệt",
+    "emptyPrompt": "Dán văn bản để chuyển đổi dấu ngoặc và xem số lượng thay thế.",
+    "errorLimit": "Văn bản vượt quá giới hạn 500 KB. Hãy rút gọn và thử lại."
+  }
+}

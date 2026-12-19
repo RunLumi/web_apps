@@ -1,0 +1,54 @@
+{
+  "name": "Nhân chia khẩu phần công thức",
+  "title": "Công cụ nhân chia khẩu phần công thức theo phân số và gam",
+  "summary": "Tự động tăng giảm nguyên liệu theo số phần ăn, làm tròn phân số nhà bếp và ước tính khối lượng gam.",
+  "description": "Đổi khẩu phần mọi công thức nấu ăn và làm bánh chỉ với một lần nhập. Hỗ trợ số nguyên, số thập phân, hỗn số, phân số Unicode, khoảng số lượng và tiêu đề mục; xuất phân số dễ đong kèm quy đổi gam xấp xỉ cho cốc và thìa.",
+  "keywords": "nhân chia công thức nấu ăn đổi khẩu phần quy đổi cốc sang gam phân số làm bánh",
+  "steps": [
+    "Nhập số phần ăn gốc và số phần ăn muốn làm, hoặc bấm nhanh các hệ số (0.5×, 1×, 1.5×, 2×, 3×).",
+    "Dán danh sách nguyên liệu (mỗi dòng một mục), hỗ trợ phân số, phân số Unicode, khoảng số lượng và tiêu đề phần.",
+    "Chọn kiểu hiển thị (3/4, ¾ hoặc 0.75), bật/tắt ước tính gam cho đơn vị thể tích rồi sao chép hoặc tải file .txt."
+  ],
+  "example": "Khi tăng công thức từ 4 phần lên 6 phần (1.5×), 1 1/2 cups bột mì đa dụng thành 2 1/4 cups (~270 g), 2 tbsp đường thành 3 tbsp (~38 g), và 1 1/4 cups sữa thành 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Cơ chế làm tròn phân số nhà bếp hoạt động thế nào?",
+      "a": "Khi nhân chia ra các số thập phân lẻ như 0.333 hay 0.75, chế độ phân số tự động làm tròn về các mức chuẩn của cốc và thìa đong (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Những lượng rất nhỏ sẽ giữ ở dạng thập phân để không bị làm tròn thành 0 hoặc tăng vọt lên 1/8."
+    },
+    {
+      "q": "Vì sao làm bánh theo gam chính xác hơn đong bằng cup?",
+      "a": "Thể tích cup thay đổi khá nhiều tùy vào cách múc chặt hay nhẹ tay và độ rây của bột. Cân theo gam giúp độ ẩm và kết cấu bánh luôn ổn định khi chia đôi hay nhân đôi mẻ bánh. Công cụ dùng mức quy đổi chuẩn của US cup (như 120 g/cup bột mì, 200 g/cup đường, 227 g/cup bơ)."
+    },
+    {
+      "q": "Nên xử lý trứng và gia vị mạnh thế nào khi nhân đôi công thức?",
+      "a": "Nếu kết quả ra 1 1/2 quả trứng lớn, hãy đánh tan một quả trứng rồi lấy khoảng một nửa theo cân nặng hoặc thể tích (~25 g). Khi nhân đôi hoặc nhân ba công thức, hãy bắt đầu với lượng muối, ớt, tỏi và bột nở hơi ít hơn một chút so với tỷ lệ rồi nêm lại cho vừa miệng."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Khẩu phần & nguyên liệu",
+    "originalServingsLabel": "Số phần gốc",
+    "targetServingsLabel": "Số phần muốn làm",
+    "quickMultipliersLabel": "Hệ số nhanh",
+    "formatLabel": "Kiểu hiển thị số",
+    "formatAscii": "Phân số (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Thập phân (0.75)",
+    "showApproxGramsLabel": "Hiện gam xấp xỉ cho cup/tbsp/tsp",
+    "recipeLabel": "Danh sách nguyên liệu",
+    "recipePlaceholder": "Mỗi dòng một nguyên liệu, ví dụ: 1 1/2 cups flour hoặc Phần kem:",
+    "loadSampleButton": "Nạp mẫu",
+    "clearButton": "Xóa",
+    "errorServings": "Nhập số phần ăn hợp lệ từ 0.1 đến 1.000.",
+    "outputHeading": "Công thức đã quy đổi",
+    "multiplierLabel": "Hệ số nhân",
+    "parsedIngredientsLabel": "Số nguyên liệu",
+    "tableHeading": "Bảng chi tiết nguyên liệu",
+    "colOriginal": "Ban đầu",
+    "colScaled": "Sau quy đổi",
+    "colApproxGrams": "Gam xấp xỉ",
+    "colIngredient": "Nguyên liệu",
+    "gramsNote": "Khối lượng gam xấp xỉ dùng chuẩn US cup (1 cup = 16 tbsp = 48 tsp), ví dụ: 120 g/cup bột mì, 200 g/cup đường, 227 g/cup bơ. Thực tế có thể chênh lệch nhẹ tùy cách đong và độ ẩm.",
+    "emptyState": "Dán danh sách nguyên liệu ở bên trái để xem số lượng sau khi quy đổi.",
+    "notAvailable": "—"
+  }
+}

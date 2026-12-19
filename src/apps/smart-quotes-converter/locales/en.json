@@ -1,0 +1,56 @@
+{
+  "name": "Smart Quotes Converter",
+  "title": "Convert smart curly quotes to straight ASCII quotes online",
+  "summary": "Straighten curly quotes, dashes, ellipses, and non-breaking spaces — or smarten ASCII quotes into English, French, or German typography.",
+  "description": "Convert typographic smart quotes (“ ” ‘ ’ „ « ») to straight ASCII quotes (\" ') or smarten plain text into English, French, or German curly quotes offline with exact replacement counts.",
+  "keywords": "smart quotes to straight quotes curly quotes converter ascii typography straighten quotes apostrophe guillemets",
+  "steps": [
+    "Paste text up to 500 KB into the input box, or click Load example to test with sample punctuation.",
+    "Choose Smart → Straight to clean text for code and data, or Straight → Smart and pick English, French, or German quotation style.",
+    "Toggle dash, ellipsis, and space options, review the exact replacement counts, then copy or download the converted .txt file."
+  ],
+  "example": "Converting “Hello, world!” — it’s a ‘test’… (with a non-breaking space between “Hello,” and “world!”) in Smart → Straight mode with all toggles enabled outputs \"Hello, world!\" -- it's a 'test'... with 8 total replacements: 2 double quotes, 3 single quotes, 1 dash, 1 ellipsis, and 1 space.",
+  "faqs": [
+    {
+      "q": "Why do curly smart quotes break code, JSON, and CSV files?",
+      "a": "Programming languages, JSON parsers, SQL queries, and CSV tools require straight ASCII quotes (\" and ') as syntax delimiters. Curly quotes copied from word processors, emails, or slides are treated as unexpected Unicode characters and trigger syntax errors or corrupted strings."
+    },
+    {
+      "q": "How does Straight → Smart handle contractions and leading apostrophes like ’90s?",
+      "a": "When converting to smart quotes, apostrophes inside words (don't, it's, O'Brien) and common leading elisions ('90s, '00s, 'tis, 'em, 'n') become closing typographic apostrophes (’) instead of opening single quotes (‘). Quotes after spaces, start of line, or opening brackets become opening quotes."
+    },
+    {
+      "q": "Which regional quotation styles are supported in Straight → Smart mode?",
+      "a": "English uses double and single curly quotes (“ ” and ‘ ’), French uses guillemets with non-breaking spaces («\u00A0…\u00A0» and ‹\u00A0…\u00A0›), and German uses low-high quotes („…“ and ‚…‘). In all three styles, mid-word apostrophes stay as standard curly apostrophes (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Source text",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "placeholder": "Paste text with curly or straight quotes here…",
+    "modeLabel": "Conversion direction",
+    "modeStraighten": "Smart → Straight",
+    "modeSmarten": "Straight → Smart",
+    "styleLabel": "Typography quote style",
+    "styleEnglish": "English (“ ” / ‘ ’)",
+    "styleFrench": "French («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "German („…“ / ‚…‘)",
+    "convertDashesStraighten": "Convert dashes (– → -, — → --)",
+    "convertDashesSmarten": "Convert dashes (-- / --- → —)",
+    "convertEllipsisStraighten": "Convert ellipsis (… → ...)",
+    "convertEllipsisSmarten": "Convert ellipsis (... → …)",
+    "convertSpaces": "Normalize NBSP and thin spaces",
+    "outputHeading": "Converted text",
+    "totalLabel": "Total replacements",
+    "categoryHeading": "Category",
+    "countHeading": "Replaced",
+    "countDoubleQuotes": "Double quotes",
+    "countSingleQuotes": "Single quotes / apostrophes",
+    "countDashes": "Dashes",
+    "countEllipses": "Ellipses",
+    "countSpaces": "Special spaces",
+    "emptyPrompt": "Paste text to convert quotes and inspect replacement counts.",
+    "errorLimit": "Input exceeds the 500 KB limit. Shorten the text and try again."
+  }
+}

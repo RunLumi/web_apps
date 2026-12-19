@@ -1,0 +1,76 @@
+{
+  "name": "Tạo hình blob CSS",
+  "title": "Công cụ tạo hình blob CSS border-radius 8 giá trị",
+  "summary": "Nặn khối blob mềm mại bằng CSS border-radius, xem trước màu chuyển sắc và xuất mã ngay.",
+  "description": "Tạo các khối blob hữu cơ mượt mà với cú pháp CSS border-radius 8 giá trị. Chuyển nhanh giữa chế độ 4 thanh tự nhiên và 8 giá trị tự do, chỉnh kích thước, màu chuyển sắc, tạo ngẫu nhiên và sao chép hoặc tải tệp CSS.",
+  "keywords": "tao hinh blob css border-radius 8 gia tri khoi huu co chuyen sac thiet ke web",
+  "steps": [
+    "Chọn một mẫu có sẵn như Giọt nước hoặc Đám mây, hoặc chuyển giữa chế độ Tự nhiên (4 thanh) và Tự do (8 giá trị).",
+    "Kéo thanh trượt để uốn đường cong, chỉnh chiều rộng, chiều cao, bật khung giới hạn và chọn màu đơn hoặc màu chuyển sắc.",
+    "Chọn xuất riêng dòng border-radius hoặc cả khối CSS đầy đủ, sau đó sao chép hoặc tải xuống tệp blob.css."
+  ],
+  "example": "Với khung 240 × 240 px, mẫu Giọt nước tạo ra border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; — góc trên trái có bán kính ngang 72 px và dọc 72 px, góc trên phải có bán kính ngang 168 px. Hai đường cong nối liền mạch vừa khít 100% chiều ngang cạnh trên.",
+  "faqs": [
+    {
+      "q": "Cú pháp dấu gạch chéo (/) trong border-radius hoạt động thế nào?",
+      "a": "Bốn phần trăm trước dấu gạch chéo xác định bán kính ngang của từng góc theo chiều kim đồng hồ (trên trái, trên phải, dưới phải, dưới trái). Bốn phần trăm phía sau xác định bán kính dọc tương ứng, giúp mỗi góc uốn thành một đường elip độc lập."
+    },
+    {
+      "q": "Chế độ Tự nhiên (4 thanh) khác gì Tự do (8 giá trị)?",
+      "a": "Ở chế độ Tự nhiên, hai góc kề nhau trên mỗi cạnh luôn có tổng bằng 100% (ví dụ 30% và 70%), giúp triệt tiêu đoạn thẳng cứng và tạo đường cong liền mạch. Chế độ Tự do mở khóa cả 8 giá trị riêng lẻ để bạn tạo hình vuông bo mềm, huy hiệu hoặc khối hình học cá tính hơn."
+    },
+    {
+      "q": "Blob bằng CSS có lợi thế gì về hiệu năng so với SVG?",
+      "a": "Blob bằng CSS border-radius không cần thêm thẻ SVG, không tốn bước phân tích đường dẫn (path) hay tải ảnh, lại co giãn sắc nét theo kích thước màn hình. Tuy vậy, nếu cần các đường lõm sâu hoặc hình có nhiều đỉnh phức tạp thì SVG vẫn là lựa chọn phù hợp hơn."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Chế độ bo góc",
+    "modeSymmetric": "Tự nhiên (4 thanh)",
+    "modeFull": "Tự do (8 giá trị)",
+    "symmetricHint": "Hai góc kề nhau trên mỗi cạnh luôn cộng bằng 100% để đường cong nối liền mạch.",
+    "presetsLabel": "Mẫu có sẵn",
+    "presetLiquidDrop": "Giọt nước",
+    "presetPebble": "Viên sỏi",
+    "presetSquircle": "Vuông bo",
+    "presetEgg": "Quả trứng",
+    "presetLeaf": "Chiếc lá",
+    "presetCloud": "Đám mây",
+    "edgeTop": "Cạnh trên",
+    "edgeRight": "Cạnh phải",
+    "edgeBottom": "Cạnh dưới",
+    "edgeLeft": "Cạnh trái",
+    "horizontalGroup": "Bán kính ngang",
+    "verticalGroup": "Bán kính dọc",
+    "hTL": "Trên trái (ngang)",
+    "hTR": "Trên phải (ngang)",
+    "hBR": "Dưới phải (ngang)",
+    "hBL": "Dưới trái (ngang)",
+    "vTL": "Trên trái (dọc)",
+    "vTR": "Trên phải (dọc)",
+    "vBR": "Dưới phải (dọc)",
+    "vBL": "Dưới trái (dọc)",
+    "sizeGroup": "Kích thước",
+    "width": "Chiều rộng",
+    "height": "Chiều cao",
+    "fillGroup": "Màu nền xem trước",
+    "fillSolid": "Màu đơn",
+    "fillGradient": "Chuyển sắc",
+    "colorStart": "Màu đầu",
+    "colorSolid": "Màu nền",
+    "colorEnd": "Màu cuối",
+    "angle": "Góc xoay",
+    "showGuide": "Hiện khung giới hạn",
+    "randomize": "Tạo ngẫu nhiên",
+    "outputGroup": "Mã CSS",
+    "outputRule": "Chỉ dòng lệnh",
+    "outputSnippet": "Khối CSS đầy đủ",
+    "selectorLabel": "Bộ chọn CSS",
+    "selectorPlaceholder": ".blob",
+    "copyCss": "Chép CSS",
+    "previewLabel": "Xem trước trực tiếp",
+    "symmetryBadgeSymmetric": "Đối xứng",
+    "symmetryBadgeFreeform": "Tự do",
+    "errorSelector": "Hãy nhập bộ chọn CSS hợp lệ như .blob, #shape hoặc div."
+  }
+}

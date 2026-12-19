@@ -1,0 +1,54 @@
+{
+  "name": "Recipe serving scaler",
+  "title": "Recipe serving scaler with kitchen fractions and grams",
+  "summary": "Scale recipe ingredients between serving sizes with clean fractions and optional cup-to-gram estimates.",
+  "description": "Resize any recipe from original to target servings in one click. Parses whole numbers, decimals, mixed and Unicode fractions, ranges, and section headers, formats scaled amounts as kitchen fractions, and estimates grams for common baking cups and spoons.",
+  "keywords": "recipe scaler serving size calculator multiply recipe halve recipe baking fractions cups to grams",
+  "steps": [
+    "Enter the original servings and target servings, or tap a quick multiplier button (0.5×, 1×, 1.5×, 2×, 3×).",
+    "Paste your ingredient list with one item per line, including mixed fractions, Unicode fractions, ranges, or section headers.",
+    "Pick your preferred format (3/4, ¾, or 0.75), toggle approximate grams for volume units, and copy or download the scaled .txt recipe."
+  ],
+  "example": "Scaling a 4-serving recipe to 6 servings (1.5×) turns 1 1/2 cups all-purpose flour into 2 1/4 cups (~270 g), 2 tbsp sugar into 3 tbsp (~38 g), and 1 1/4 cups milk into 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "How does kitchen fraction snapping work?",
+      "a": "When scaling produces awkward decimals like 0.333 or 0.75, fraction mode snaps them to standard measuring cup and spoon increments (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Very tiny positive amounts stay decimal so seasoning is never accidentally rounded to zero or jumped up to 1/8."
+    },
+    {
+      "q": "Why does baking by weight in grams beat measuring by cups?",
+      "a": "Cup volume fluctuates heavily depending on whether flour or sugar is scooped, spooned, or sifted. Weighing in grams guarantees the same hydration and texture every time you halve or double a batch. The built-in estimates follow standard US cup weights (for example, 120 g/cup flour, 200 g/cup sugar, 227 g/cup butter)."
+    },
+    {
+      "q": "How should I handle eggs and strong seasonings when scaling?",
+      "a": "For fractional eggs like 1 1/2 large eggs, lightly whisk one egg in a bowl and add about half by weight or volume (~25 g for a large egg). When doubling or tripling recipes, start slightly under the scaled amount for salt, chili, garlic, and baking powder, then adjust to taste."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Servings & ingredients",
+    "originalServingsLabel": "Original servings",
+    "targetServingsLabel": "Target servings",
+    "quickMultipliersLabel": "Quick multipliers",
+    "formatLabel": "Quantity format",
+    "formatAscii": "Fractions (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Decimals (0.75)",
+    "showApproxGramsLabel": "Show approx. grams for cups/tbsp/tsp",
+    "recipeLabel": "Recipe ingredients",
+    "recipePlaceholder": "One ingredient per line, e.g. 1 1/2 cups flour or Frosting:",
+    "loadSampleButton": "Load sample",
+    "clearButton": "Clear",
+    "errorServings": "Enter valid servings between 0.1 and 1,000.",
+    "outputHeading": "Scaled recipe",
+    "multiplierLabel": "Scale factor",
+    "parsedIngredientsLabel": "Ingredients scaled",
+    "tableHeading": "Ingredient breakdown",
+    "colOriginal": "Original",
+    "colScaled": "Scaled",
+    "colApproxGrams": "Approx. grams",
+    "colIngredient": "Ingredient",
+    "gramsNote": "Approximate gram estimates use standard US cup weights (1 cup = 16 tbsp = 48 tsp), such as 120 g/cup flour, 200 g/cup sugar, and 227 g/cup butter. Actual weights vary by packing and humidity.",
+    "emptyState": "Paste ingredients on the left to calculate scaled amounts.",
+    "notAvailable": "—"
+  }
+}

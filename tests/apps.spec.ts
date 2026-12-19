@@ -524,6 +524,66 @@ test('tailwind color shades builds 11 OKLCH stops and exports @theme CSS', async
   const file = await download(page, /Download .json/);
   expect(file.toString()).toContain('"950"');
 });
+test('CSS blob generator outputs 8-value border-radius and exports .css', async ({ page }) => {
+  await open(page, '/css-blob-generator');
+  await expect(page.locator('code.output')).toContainText('30% 70% 70% 30% / 30% 30% 70% 70%');
+  await page.getByRole('button', { name: 'Pebble', exact: true }).click();
+  await expect(page.locator('code.output')).not.toContainText('30% 70% 70% 30% / 30% 30% 70% 70%');
+  const file = await download(page, /Download .css/);
+  expect(file.toString()).toContain('border-radius:');
+});
+test('URL extractor parses links, strips UTM params, and exports CSV', async ({ page }) => {
+  await open(page, '/url-extractor');
+  await expect(page.locator('.stat').first()).toContainText('5');
+  await page.getByRole('checkbox', { name: /Strip UTM/ }).check();
+  await expect(page.locator('.stat').nth(1)).toContainText('3');
+  await page.getByRole('button', { name: 'CSV', exact: true }).click();
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('Domain');
+});
+test('smart quotes converter straightens typography and counts replacements', async ({ page }) => {
+  await open(page, '/smart-quotes-converter');
+  await expect(page.locator('.stat')).toContainText('8');
+  await expect(page.locator('pre.output')).toContainText('"Hello, world!"');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toContain('"Hello, world!"');
+});
+test('lease vs buy car calculator compares 36-month net costs and exports CSV', async ({ page }) => {
+  await open(page, '/lease-vs-buy-car');
+  await expect(page.locator('.stat')).toContainText('553.26');
+  await expect(page.locator('.table-scroll table')).toBeVisible();
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('21450.49');
+});
+test('reading time calculator estimates reading and speaking durations', async ({ page }) => {
+  await open(page, '/reading-time-calculator');
+  await expect(page.locator('.stat').first()).toBeVisible();
+  await page.getByRole('button', { name: 'By word count', exact: true }).click();
+  await page.getByLabel('Word count', { exact: true }).fill('1500');
+  await expect(page.locator('.stat').nth(1)).toContainText('11');
+});
+test('word counter counts abbreviations safely and shows keyword density', async ({ page }) => {
+  await open(page, '/word-counter');
+  await page.getByLabel('Your text', { exact: true }).fill('Dr. Smith paid $3.14 for coffee and coffee today. Coffee helps.');
+  await expect(page.locator('.stat').first()).toContainText('11');
+  await expect(page.locator('.stat').nth(2)).toContainText('2');
+  await expect(page.locator('.table-scroll').last()).toContainText('coffee');
+});
+test('hypergeometric calculator computes 52-card Ace odds and renders SVG chart', async ({ page }) => {
+  await open(page, '/hypergeometric-calculator');
+  await expect(page.locator('.stat')).toContainText('29.95%');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  await page.getByRole('tab', { name: 'Deck shuffler & draw', exact: true }).click();
+  await page.getByRole('button', { name: 'Shuffle & draw', exact: true }).click();
+  await expect(page.locator('#panel-shuffler')).toBeVisible();
+});
+test('recipe scaler scales pancakes 4 to 6 servings with fractions and grams', async ({ page }) => {
+  await open(page, '/recipe-scaler');
+  await expect(page.locator('.stat').first()).toContainText('1.5×');
+  await expect(page.locator('pre.output')).toContainText('2 1/4 cups all-purpose flour (~270 g)');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toContain('2 1/4 cups');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

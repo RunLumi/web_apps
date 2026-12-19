@@ -1,0 +1,67 @@
+{
+  "name": "Word, Character & Sentence Counter",
+  "title": "Real-time word, character, sentence counter, and keyword density analyzer",
+  "summary": "Count Unicode words, characters, UTF-8 bytes, sentences, paragraphs, reading time, platform limits, and top keywords offline.",
+  "description": "Analyze writing live in your browser with Unicode-aware word, grapheme character, UTF-8 byte, sentence, and paragraph counts, reading and speaking time, SEO/social character limits, and top-10 keyword density.",
+  "keywords": "word counter character counter sentence count paragraph count utf8 bytes reading time keyword density seo meta length",
+  "steps": [
+    "Paste or type text up to 500,000 characters, or click Load sample to inspect realistic stats immediately.",
+    "Review live word, character, sentence, paragraph, UTF-8 byte, reading time, and speaking time metrics alongside platform limit gauges.",
+    "Toggle English stop words in the keyword density table or click Copy stats to share a clean summary."
+  ],
+  "example": "Analyzing \"Dr. Smith paid $3.14 for coffee and coffee today. Coffee helps.\" yields 11 words (9 unique), 2 sentences (ignoring \"Dr.\" and \"3.14\"), 63 characters with spaces (53 without spaces), 63 UTF-8 bytes, and 1 top keyword with stop words ignored: \"coffee\" (3 occurrences, 27.3%). It also exceeds the 60-character Meta Title gauge by 3 characters.",
+  "faqs": [
+    {
+      "q": "How does the counter avoid false sentence breaks on abbreviations and decimals?",
+      "a": "Before splitting sentences on periods, exclamation marks, question marks, or ellipses, the analyzer masks dots inside decimal numbers (such as 3.14) and common abbreviations (such as Mr., Dr., e.g., i.e., a.m., and p.m.). That prevents mid-sentence titles, references, and prices from inflating the sentence count."
+    },
+    {
+      "q": "Why can UTF-8 byte count be larger than the character count?",
+      "a": "Standard ASCII letters use 1 byte each in UTF-8, while accented characters (like Vietnamese or French letters) take 2 to 3 bytes and emojis use 4 or more bytes. Character counts track visible graphemes via Intl.Segmenter so a family emoji counts as 1 character, whereas UTF-8 bytes reflect actual storage or network payload size."
+    },
+    {
+      "q": "What does keyword density measure and why toggle stop words?",
+      "a": "Keyword density shows each word's share of total words as a percentage (up to the top 10 words). Ignoring common English stop words such as \"the\", \"and\", \"is\", and \"of\" surfaces the meaningful terms driving your topic; turning the toggle off reveals raw frequency across every word in the draft."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Your text",
+    "wordsUnit": "words",
+    "placeholder": "Type or paste your text here…",
+    "loadSample": "Load sample",
+    "clear": "Clear",
+    "copyStats": "Copy stats",
+    "errorLimit": "Text exceeds the 500,000-character limit. Shorten the input to continue.",
+    "overviewHeading": "Text metrics",
+    "words": "Words",
+    "characters": "Characters",
+    "charsWithSpaces": "Characters (with spaces)",
+    "sentences": "Sentences",
+    "paragraphs": "Paragraphs",
+    "charsWithoutSpaces": "Characters (no spaces)",
+    "bytesUtf8": "UTF-8 bytes",
+    "lines": "Lines (non-empty / total)",
+    "uniqueWords": "Unique words",
+    "avgWordLength": "Avg word length",
+    "avgWordsPerSentence": "Avg words / sentence",
+    "longestWord": "Longest word",
+    "readingTime": "Reading time (200 WPM)",
+    "speakingTime": "Speaking time (130 WPM)",
+    "minShort": "min",
+    "secShort": "sec",
+    "limitsHeading": "Platform character limits",
+    "platformMetaTitle": "Meta Title",
+    "platformMetaDescription": "Meta Description",
+    "platformSms": "SMS",
+    "platformX": "X / Twitter",
+    "platformLinkedin": "LinkedIn Post",
+    "charsLeft": "remaining",
+    "charsOver": "over limit",
+    "keywordsHeading": "Top 10 keyword density",
+    "ignoreStopWords": "Ignore English stop words",
+    "noKeywords": "Enter text with words to see keyword density.",
+    "colWord": "Word",
+    "colCount": "Count",
+    "colDensity": "Density"
+  }
+}
