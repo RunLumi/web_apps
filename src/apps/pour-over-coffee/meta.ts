@@ -11,7 +11,7 @@ export default {
     summary: 'Calculate water by weight and time each pour.',
     description:
       'Set your coffee dose and water ratio to get a four-pour recipe. Follow cumulative scale readings with a three-minute brew timer.',
-    keywords: 'v60 filter coffee brewing grams bloom ratio recipe',
+    keywords: 'timer pour over v60 filter coffee brewing grams bloom ratio recipe',
     steps: [
       'Weigh the dry coffee and enter the dose in grams.',
       'Choose grams of water per gram of coffee. Tare the scale with your brewer in place.',
@@ -29,7 +29,7 @@ export default {
     summary: 'Tính lượng nước và canh thời gian cho từng lần rót.',
     description:
       'Nhập lượng cà phê và tỉ lệ nước để chia thành bốn lần rót. Theo dõi số cân và đồng hồ pha ba phút.',
-    keywords: 'v60 pour over pha chế ủ cà phê lọc',
+    keywords: 'hẹn giờ v60 pour over pha chế ủ cà phê lọc',
     steps: [
       'Cân cà phê khô rồi nhập số gam.',
       'Chọn số gam nước cho mỗi gam cà phê. Đặt dụng cụ lên cân và trừ bì.',

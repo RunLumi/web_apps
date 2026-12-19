@@ -11,7 +11,7 @@ export default {
     summary: 'Flatten nested JSON into a spreadsheet-ready table.',
     description:
       'Paste a JSON object or array of records. Preview the columns and export CSV with commas or semicolons, all in this tab.',
-    keywords: 'spreadsheet excel nested objects flatten array table delimiter',
+    keywords: 'convert converter spreadsheet excel nested objects flatten array table delimiter',
     steps: [
       'Paste JSON up to 2 MB. Use one object or an array of objects.',
       'Choose a delimiter and check the first rows for nested columns.',
@@ -29,7 +29,7 @@ export default {
     summary: 'Chuyển JSON lồng nhau thành bảng dữ liệu.',
     description:
       'Dán một đối tượng hoặc mảng JSON, kiểm tra các cột rồi xuất CSV với dấu phẩy hoặc chấm phẩy ngay trong thẻ này.',
-    keywords: 'bảng tính excel chuyển đổi dữ liệu danh sách',
+    keywords: 'csv json bảng tính excel chuyển đổi dữ liệu danh sách',
     steps: [
       'Dán một đối tượng hoặc mảng đối tượng JSON tối đa 2 MB.',
       'Chọn dấu phân cách và kiểm tra các cột ở những dòng đầu.',

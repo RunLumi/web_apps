@@ -6,7 +6,7 @@ import { shift } from '../src/apps/subtitle-shifter/shift.ts';
 import { recipe } from '../src/apps/pour-over-coffee/recipe.ts';
 import { pace, mile } from '../src/apps/running-pace/pace.ts';
 import { teams } from '../src/apps/team-generator/teams.ts';
-import { directories, groupKeys, matches, pageSize, url } from '../src/lib/model.ts';
+import { directories, groupKeys, searchCards, pageSize, url } from '../src/lib/model.ts';
 import { time } from '../src/lib/time.ts';
 
 test('directory pagination covers every tool once per index and once per category', () => {
@@ -39,9 +39,29 @@ test('Vietnamese search folds marks, đ and slug separators', () => {
     summary: '',
     keywords: 'srt',
   } as const;
-  assert(matches(card, 'PHU de srt', 'vi'));
-  assert(matches(card, 'subtitle shifter', 'vi'));
-  assert(!matches(card, 'phu de MP3', 'vi'));
+  const timer = { ...card, slug: 'focus-timer', name: 'Hẹn giờ tập trung', keywords: 'phút đếm ngược' };
+  assert.deepEqual(searchCards([timer, card], 'phu de', 'vi'), [card]);
+  assert.deepEqual(searchCards([timer, card], 'PHU de srt', 'vi'), [card]);
+  assert.deepEqual(searchCards([card], 'subtitle shifter', 'vi'), [card]);
+  assert.deepEqual(searchCards([card], 'phu de MP3', 'vi'), []);
+});
+test('search puts names before keyword hits and keeps prefix matching', () => {
+  const focus = {
+    name: 'Focus timer',
+    summary: '',
+    group: 'work',
+    icon: 'clock',
+    slug: 'focus-timer',
+    keywords: '',
+  } as const;
+  const coffee = {
+    ...focus,
+    name: 'Pour-over coffee',
+    slug: 'pour-over-coffee',
+    keywords: 'timer brew',
+  };
+  assert.deepEqual(searchCards([coffee, focus], 'tim', 'en'), [focus, coffee]);
+  assert.deepEqual(searchCards([coffee, focus], 'brew tim', 'en'), [coffee]);
 });
 test('CSV preserves nested fields, dotted keys, embedded quotes, arrays, rows and Unicode', () => {
   const data = [{ 'a.b': 'A, "B"', a: { b: 2 }, n: null, arr: [1, 2] }, { more: 'Huế\nĐà Nẵng' }];

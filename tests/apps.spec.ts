@@ -54,6 +54,22 @@ test('keyboard search, saved apps, layout and navigation work across reloads', a
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
 });
+test('keyboard search in Vietnamese works at 320px with forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 720 });
+  await open(page, '/vi');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip')).toBeFocused();
+  await page.keyboard.press('/');
+  await page.keyboard.type('phu de');
+  await expect(page.locator('.card h2')).toHaveText('Chỉnh giờ phụ đề');
+  await page.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.mobile-categories nav')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('summary')).toBeFocused();
+  await expect(page.locator('.mobile-categories nav')).toBeHidden();
+});
 test('mobile categories and cross-category search lazy-load the matching catalog', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await open(page);

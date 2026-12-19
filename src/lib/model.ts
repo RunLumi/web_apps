@@ -55,20 +55,48 @@ export function directories<T extends { group: Group }>(tools: T[]) {
   });
 }
 
-export function normalize(s: string) {
+function normalize(s: string) {
   return s
     .toLowerCase()
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .replace(/đ/g, 'd')
-    .replace(/[-_/]/g, ' ');
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
 }
-export function matches(card: Card, q: string, lang: Lang) {
-  const haystack = normalize(
-    [card.name, card.summary, card.keywords, card.slug, groups[card.group][lang]].join(' '),
-  );
-  return normalize(q)
-    .trim()
-    .split(/\s+/)
-    .every((word) => haystack.includes(word));
+
+export function searchCards(cards: Card[], query: string, lang: Lang): Card[] {
+  const phrase = normalize(query);
+  if (!phrase) return cards;
+  const words = phrase.split(' ');
+  const last = words.pop()!;
+  const results: { card: Card; rank: number }[] = [];
+  for (const card of cards) {
+    const name = normalize(card.name);
+    const terms = normalize(
+      [name, card.slug, card.keywords, card.summary, groups[card.group][lang]].join(' '),
+    );
+    // Match completed short words exactly. "phu de" must not match "phút đếm".
+    // Keep prefix search for the word being typed and longer stems like "compress".
+    const tokens = terms.split(' ');
+    if (!tokens.some((t) => t.startsWith(last))) continue;
+    if (
+      !words.every((word) =>
+        word.length <= 3 ? tokens.includes(word) : tokens.some((t) => t.startsWith(word)),
+      )
+    )
+      continue;
+    const rank =
+      name === phrase
+        ? 0
+        : name.startsWith(phrase)
+          ? 1
+          : name.includes(' ' + phrase)
+            ? 2
+            : terms.includes(phrase)
+              ? 3
+              : 4;
+    results.push({ card, rank });
+  }
+  return results.sort((a, b) => a.rank - b.rank).map((result) => result.card);
 }

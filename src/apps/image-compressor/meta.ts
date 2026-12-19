@@ -11,7 +11,7 @@ export default {
     summary: 'Resize a photo and shrink its file size before sharing.',
     description:
       'Turn a JPEG, PNG or WebP image into a smaller file. Adjust the longest side and quality, then compare sizes before downloading.',
-    keywords: 'jpg photo image file size resize reduce png webp convert',
+    keywords: 'jpeg to jpg photo image file size resize reduce png webp convert',
     steps: [
       'Choose a still image up to 20 MB and 24 megapixels.',
       'Set the longest side in pixels and pick JPEG or WebP.',
@@ -29,7 +29,7 @@ export default {
     summary: 'Giảm dung lượng và đổi kích thước ảnh trước khi gửi.',
     description:
       'Nén ảnh JPEG, PNG hoặc WebP. Điều chỉnh cạnh dài và chất lượng, rồi so sánh dung lượng trước khi tải ảnh về.',
-    keywords: 'jpg hình ảnh dung lượng đổi cỡ thu nhỏ',
+    keywords: 'jpeg webp png sang jpg hình ảnh dung lượng đổi cỡ thu nhỏ',
     steps: [
       'Chọn một ảnh tĩnh tối đa 20 MB và 24 triệu điểm ảnh.',
       'Đặt giới hạn cho cạnh dài theo pixel rồi chọn JPEG hoặc WebP.',

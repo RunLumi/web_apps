@@ -19,7 +19,7 @@ import {
   browse,
   groups,
   local,
-  matches,
+  searchCards,
   pageSize,
   url,
   type Card,
@@ -108,7 +108,11 @@ export default function Directory({ lang, items, group, page, pages, categories,
   }, [filtering, index, error, lang]);
 
   const results = filtering
-    ? (index ?? []).filter((t) => (!onlySaved || saved.has(t.slug)) && matches(t, query, lang))
+    ? searchCards(
+        onlySaved ? (index ?? []).filter((t) => saved.has(t.slug)) : (index ?? []),
+        query,
+        lang,
+      )
     : items;
   function view(next: boolean) {
     setList(next);
@@ -130,6 +134,7 @@ export default function Directory({ lang, items, group, page, pages, categories,
           value={query}
           ref={search}
           autoComplete="off"
+          maxLength={160}
           spellCheck={false}
           placeholder={tr('Search apps or tasks…', 'Tìm tiện ích hoặc công việc…')}
           aria-label={searchLabel}
