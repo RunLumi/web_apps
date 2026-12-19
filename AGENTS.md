@@ -15,7 +15,7 @@ Deliver useful browser tools for specific tasks. The product is a directory of i
 - Use code-owned shadcn/ui components built on Base UI where they solve a real shared interaction. Configure and adapt components to Lumi's tokens and Tabler icons; do not replace accessible working controls merely to use a library. Components are added to `src/components/ui` as needed, not assumed to exist.
 - Before adding a dependency or utility, inspect `src/components`, `src/lib`, existing app modules and the lockfile. Reuse shared URL, locale, catalog, preferences, controls, validation and export code where applicable. Promote stable, genuinely repeated logic into a small documented shared module with tests; avoid importing all apps or heavy libraries into shared entry points. Lazy-load task-specific dependencies.
 - Use the pinned engines and integration rules in [docs/CLIENT_LIBRARIES.md](docs/CLIENT_LIBRARIES.md). Import them only in the app or worker that needs them; verify emitted chunks, worker and WASM paths, licenses, resource limits and browser behavior. Installing a package alone does not integrate it or improve performance.
-- Treat 500–10,000 tools and up to 86 locales as long-term portfolio capacity, not proven build capacity until measured. Measure builds, Cloudflare static-asset limits, sitemap limits, indexing and slow-device performance as the catalog grows. Do not claim universal build-speed gains or agent reliability without project-specific measurements.
+- Treat 500–10,000 tools and up to 86 target locales as a planning scenario and long-term portfolio capacity, not proven build capacity until measured. Measure builds, Cloudflare static-asset limits, sitemap limits, indexing and slow-device performance as the catalog grows. Do not claim universal build-speed gains or agent reliability without project-specific measurements.
 
 ## Agent model routing & token efficiency (10,000-app factory)
 
@@ -37,6 +37,8 @@ To ship up to **10,000 web apps** at the highest quality without burning budget 
 - **Never trade away quality gates for cheaper tokens:** Cost efficiency comes from model routing, tight context, and shared primitives—never from skipping input bounds, privacy isolation, natural intent-driven localization, real worked examples, or automated tests.
 
 ## Search and AI discovery (SEO / GEO)
+
+- When publishing or retiring a tool, check that each localized category promises only tasks available in that locale. For file tools, test the exported result in the intended destination and record any lost or altered content. See [the strategy](docs/STRATEGY.md).
 
 - Start with a distinct user task and useful, crawlable HTML: clear title and description, visible steps, an independently checked example, limitations and links to related tools. Write natural, accurate copy for each supported locale. Do not publish near-duplicate keyword pages or unreviewed translations.
 - Reuse `Site.astro`, catalog and URL helpers for canonical URLs, reciprocal language alternates, Open Graph metadata, structured data and the scoped sitemap. Keep structured data consistent with visible content and validate it; never invent reviews, ratings, claims or content to win snippets.

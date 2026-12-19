@@ -18,7 +18,7 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 
 - **Published** means the app manifest is marked `published: true`; its English and Vietnamese content exists. It is not a claim of native review or current production health.
 - **Idea** means no implementation or locale support is asserted. **Related** means a shipped tool handles part of the requested job; the remaining scope is not necessarily approved. **Covered** means the core stated task is present, not that every possible edge case is solved.
-- The idea category is the supplied thematic category; it is not necessarily the four-category production taxonomy. Choose the production group when implementing.
+- The idea category is the supplied thematic category; it is not necessarily the 12-category production taxonomy. Choose the production group when implementing.
 - All ideas have language support **not built**. English and Vietnamese are release targets under the project guidance, not claims of completed translations.
 - Keep the source ID stable. Update the row and link to a manifest or issue when work begins; add new ideas with new IDs. Avoid a new page when an existing tool can serve the same job.
 - Assess demand, input/output, alternatives, browser feasibility, accessibility, privacy, dependencies, limits, and independent examples before implementation. Mark high-stakes or security-sensitive ideas for domain review. Never assume a browser-only idea is feasible, safe, zero-cost, or offline without testing.
@@ -27,14 +27,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 
 | App | Live route | Production category | Progress | Languages | Related idea |
 | --- | --- | --- | --- | --- | --- |
-| Image compressor | [/image-compressor](https://runlumi.app/webapps/image-compressor) · [manifest](../src/apps/image-compressor/meta.ts) | Files & media | Published | EN, VI | [#51](#idea-51) |
-| JSON to CSV | [/json-to-csv](https://runlumi.app/webapps/json-to-csv) · [manifest](../src/apps/json-to-csv/meta.ts) | Code & design | Published | EN, VI | [#155](#idea-155) |
-| Focus timer | [/focus-timer](https://runlumi.app/webapps/focus-timer) · [manifest](../src/apps/focus-timer/meta.ts) | Productivity | Published | EN, VI | [#479](#idea-479) |
-| Pour-over coffee | [/pour-over-coffee](https://runlumi.app/webapps/pour-over-coffee) · [manifest](../src/apps/pour-over-coffee/meta.ts) | Everyday | Published | EN, VI | [#373](#idea-373) |
-| Subtitle shifter | [/subtitle-shifter](https://runlumi.app/webapps/subtitle-shifter) · [manifest](../src/apps/subtitle-shifter/meta.ts) | Files & media | Published | EN, VI | [#119](#idea-119) |
-| CSS box shadow | [/css-box-shadow](https://runlumi.app/webapps/css-box-shadow) · [manifest](../src/apps/css-box-shadow/meta.ts) | Code & design | Published | EN, VI | [#203](#idea-203) |
-| Random teams | [/team-generator](https://runlumi.app/webapps/team-generator) · [manifest](../src/apps/team-generator/meta.ts) | Productivity | Published | EN, VI | [#476](#idea-476) |
-| Running pace | [/running-pace](https://runlumi.app/webapps/running-pace) · [manifest](../src/apps/running-pace/meta.ts) | Everyday | Published | EN, VI | [#357](#idea-357) |
+| Image compressor | [/image-compressor](https://runlumi.app/webapps/image-compressor) · [manifest](../src/apps/image-compressor/meta.ts) | Images & graphics | Published | EN, VI | [#51](#idea-51) |
+| JSON to CSV | [/json-to-csv](https://runlumi.app/webapps/json-to-csv) · [manifest](../src/apps/json-to-csv/meta.ts) | Developer & data | Published | EN, VI | [#155](#idea-155) |
+| Focus timer | [/focus-timer](https://runlumi.app/webapps/focus-timer) · [manifest](../src/apps/focus-timer/meta.ts) | Timers & productivity | Published | EN, VI | [#479](#idea-479) |
+| Pour-over coffee | [/pour-over-coffee](https://runlumi.app/webapps/pour-over-coffee) · [manifest](../src/apps/pour-over-coffee/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#373](#idea-373) |
+| Subtitle shifter | [/subtitle-shifter](https://runlumi.app/webapps/subtitle-shifter) · [manifest](../src/apps/subtitle-shifter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#119](#idea-119) |
+| CSS box shadow | [/css-box-shadow](https://runlumi.app/webapps/css-box-shadow) · [manifest](../src/apps/css-box-shadow/meta.ts) | Design & CSS | Published | EN, VI | [#203](#idea-203) |
+| Random teams | [/team-generator](https://runlumi.app/webapps/team-generator) · [manifest](../src/apps/team-generator/meta.ts) | Timers & productivity | Published | EN, VI | [#476](#idea-476) |
+| Running pace | [/running-pace](https://runlumi.app/webapps/running-pace) · [manifest](../src/apps/running-pace/meta.ts) | Calculators & math | Published | EN, VI | [#357](#idea-357) |
 
 ## Idea backlog
 

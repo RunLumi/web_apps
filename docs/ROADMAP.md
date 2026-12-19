@@ -2,9 +2,11 @@
 
 A person should land on a working tool, complete one task and leave with the result. The build can accommodate a large directory. Demand for each tool remains an open question. The [app registry](APP_REGISTRY.md) tracks published tools and the uncommitted idea backlog.
 
+Read the [2026–2030 strategy](STRATEGY.md) for the proposed comparison, decision thresholds and engineering priorities.
+
 ## First week after launch
 
-Start with the subtitle shifter, JSON converter and coffee timer. These test three different reasons to visit, covering a file repair, a recurring work task and a daily habit.
+Test one workflow at a time. Start with subtitle repair. Keep the JSON converter and coffee timer as alternatives for recurring work and daily habits. The comparison in the strategy takes precedence for the subtitle pilot.
 
 1. Give five people per tool a task they already perform. Ask them to use their own device and keep private files there. Observe what they try first, whether the result works in the target application and what they would use instead.
 2. Fix any incorrect output or input loss before adding scope. For each tool, aim for at least four of five unassisted completions. Ask for a second use on another day. Two repeat users justify investigating the next related task. These are provisional decisions for a small sample.
