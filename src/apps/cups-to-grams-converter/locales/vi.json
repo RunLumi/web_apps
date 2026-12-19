@@ -1,0 +1,74 @@
+{
+  "name": "Quy đổi cup sang gam",
+  "title": "Quy đổi cup, ounce Mỹ sang gam cho nguyên liệu làm bánh",
+  "summary": "Đổi định lượng bột, đường, bơ, mật ong giữa cup Mỹ, muỗng, ounce và gam.",
+  "description": "Quy đổi chính xác 22 nguyên liệu nấu ăn và làm bánh phổ biến giữa cup Mỹ, muỗng canh, muỗng cà phê, fl oz, mL, gam, kg, ounce và pound theo khối lượng riêng từng loại.",
+  "keywords": "quy đổi cup sang gam làm bánh bột mì đường bơ ounce sang gam muỗng ml",
+  "steps": [
+    "Chọn loại nguyên liệu làm bánh hoặc nấu ăn trong danh sách.",
+    "Nhập số lượng hoặc bấm nhanh các mức phân số quen thuộc (1/4, 1/3, 1/2, 1, 2).",
+    "Chọn đơn vị gốc để xem ngay số gam cùng bảng quy đổi đầy đủ và sao chép hoặc tải file CSV."
+  ],
+  "example": "2 cup Mỹ bột mì đa dụng tương đương 240 g (8,47 oz hay 473,18 mL); trong khi 1 cup Mỹ đường cát trắng tương đương 200 g (7,05 oz hay 236,59 mL).",
+  "faqs": [
+    {
+      "q": "Vì sao cùng 1 cup nhưng bột mì và đường lại nặng khác nhau?",
+      "a": "Cup là đơn vị đo thể tích còn gam đo khối lượng. Mỗi nguyên liệu có độ xốp và khối lượng riêng khác nhau: 1 cup Mỹ bột mì đa dụng rây nhẹ nặng khoảng 120 g, trong khi đường cát trắng nặng 200 g và mật ong nặng tới 340 g."
+    },
+    {
+      "q": "Công cụ này tính theo chuẩn cup nào?",
+      "a": "Các phép tính dùng chuẩn cup Mỹ (US customary cup) bằng 236,588 mL, tương đương 16 muỗng canh, 48 muỗng cà phê hoặc 8 fl oz. Chuẩn cup ở Úc và New Zealand là 250 mL."
+    },
+    {
+      "q": "Làm sao đong bột bằng cup để sát với cân điện tử nhất?",
+      "a": "Nên xới tơi bột trước, dùng muỗng múc nhẹ vào cốc đong rồi gạt ngang miệng cốc bằng sống dao; tránh múc thẳng từ túi vì bột sẽ bị nén chặt, gây dư 20–30 g mỗi cup."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Nguyên liệu & định lượng",
+    "ingredientLabel": "Nguyên liệu",
+    "amountLabel": "Số lượng",
+    "quickAmountsLabel": "Mức chọn nhanh",
+    "unitLabel": "Đơn vị gốc",
+    "referenceLabel": "Khối lượng chuẩn",
+    "referenceUnit": "1 cup Mỹ",
+    "densityNote": "Tính theo chuẩn 1 cup Mỹ = 236,6 mL (16 muỗng canh). Khối lượng thực tế có thể chênh nhẹ tùy độ nén, rây bột hoặc độ ẩm.",
+    "errorRange": "Vui lòng nhập số lượng lớn hơn 0 và tối đa 100.000.",
+    "metricGramsHeading": "Khối lượng theo gam",
+    "allConversionsHeading": "Bảng quy đổi khối lượng & thể tích",
+    "colUnit": "Đơn vị",
+    "colValue": "Giá trị quy đổi",
+    "unit_cup": "Cup Mỹ (cup)",
+    "unit_tbsp": "Muỗng canh (tbsp)",
+    "unit_tsp": "Muỗng cà phê (tsp)",
+    "unit_floz": "Fluid ounce (fl oz)",
+    "unit_ml": "Mililít (mL)",
+    "unit_g": "Gam (g)",
+    "unit_kg": "Kilogam (kg)",
+    "unit_oz": "Ounce (oz)",
+    "unit_lb": "Pound (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "Bột mì đa dụng",
+    "ing_bread_flour": "Bột mì làm bánh mì (số 13)",
+    "ing_cake_flour": "Bột mì làm bánh ngọt (số 8)",
+    "ing_whole_wheat_flour": "Bột mì nguyên cám",
+    "ing_granulated_sugar": "Đường cát trắng",
+    "ing_brown_sugar": "Đường nâu (nén chặt)",
+    "ing_powdered_sugar": "Đường bột (đường xay)",
+    "ing_butter": "Bơ lạt",
+    "ing_water": "Nước lọc",
+    "ing_milk": "Sữa tươi nguyên kem",
+    "ing_heavy_cream": "Kem tươi (heavy cream)",
+    "ing_honey": "Mật ong",
+    "ing_maple_syrup": "Si-rô cây phong",
+    "ing_olive_oil": "Dầu ô liu",
+    "ing_cocoa_powder": "Bột ca cao nguyên chất",
+    "ing_rolled_oats": "Yến mạch cán dẹt",
+    "ing_white_rice": "Gạo trắng (chưa nấu)",
+    "ing_almond_flour": "Bột hạnh nhân",
+    "ing_peanut_butter": "Bơ đậu phộng",
+    "ing_fine_salt": "Muối tinh",
+    "ing_kosher_salt": "Muối hạt thô (kosher)",
+    "ing_chocolate_chips": "Sô-cô-la chip"
+  }
+}

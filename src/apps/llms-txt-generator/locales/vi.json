@@ -1,0 +1,65 @@
+{
+  "name": "Trình tạo tệp llms.txt",
+  "title": "Tạo và kiểm tra tệp Markdown llms.txt cho trang web",
+  "summary": "Sắp xếp tóm tắt trang web, tài liệu và liên kết tùy chọn thành tệp llms.txt chuẩn.",
+  "description": "Khởi tạo, kiểm tra tính hợp lệ hoặc định dạng lại tệp chỉ mục llms.txt cho trình thu thập AI và mô hình ngôn ngữ. Kiểm tra URL, tự động xếp mục Optional xuống cuối và tải xuống ngay trên trình duyệt.",
+  "keywords": "llms.txt trình tạo định dạng markdown ai seo chỉ mục trang web tài liệu",
+  "steps": [
+    "Nhập tên trang web, câu tóm tắt dạng trích dẫn và ghi chú ngữ cảnh cần thiết cho mô hình ngôn ngữ.",
+    "Thêm các mục liên kết kèm tiêu đề, URL https:// và mô tả ngắn—hoặc nhập tệp llms.txt có sẵn để chuẩn hóa lại.",
+    "Xem các cảnh báo kiểm tra, đảm bảo mục Optional nằm ở cuối rồi sao chép hoặc tải tệp llms.txt."
+  ],
+  "example": "Với tên trang \"Acme Docs\", tóm tắt \"Developer guides for Acme API.\", một liên kết trong Docs tới https://acme.dev/docs (\"5-minute setup\") và một liên kết trong Optional tới https://acme.dev/changelog, kết quả gồm 2 mục, 2 liên kết và 165 byte với mục Optional nằm sau cùng.",
+  "faqs": [
+    {
+      "q": "Tệp llms.txt là gì và nên đặt ở đâu?",
+      "a": "llms.txt là tệp chỉ mục Markdown đặt tại thư mục gốc của trang web (/llms.txt), giúp trợ lý AI và mô hình ngôn ngữ nhanh chóng nắm được các trang tài liệu quan trọng nhất."
+    },
+    {
+      "q": "Vì sao trình tạo luôn xếp các mục Optional xuống cuối tệp?",
+      "a": "Theo quy ước llms.txt, các liên kết trong mục Optional có thể được bỏ qua khi mô hình cần thu gọn ngữ cảnh, nên việc đặt chúng ở cuối giúp ưu tiên tài liệu cốt lõi."
+    },
+    {
+      "q": "Tôi có thể chuẩn hóa lại tệp llms.txt đã có không?",
+      "a": "Có. Bạn hãy bấm Nhập llms.txt để dán nội dung hiện có vào trình chỉnh sửa, rà soát URL lỗi hoặc mục trống, làm sạch ký tự xuống dòng rồi xuất lại tệp Markdown hoàn chỉnh."
+    }
+  ],
+  "ui": {
+    "editorHeading": "Cấu trúc trang web",
+    "clear": "Xóa hết",
+    "loadExample": "Dùng ví dụ",
+    "importToggle": "Nhập llms.txt",
+    "closeImport": "Đóng phần nhập",
+    "importLabel": "Dán nội dung llms.txt có sẵn",
+    "importPlaceholder": "# Tên trang\n\n> Tóm tắt ngắn\n\n## Tài liệu\n\n- [Hướng dẫn](https://example.com/docs): Bắt đầu nhanh",
+    "importApply": "Nạp vào trình chỉnh sửa",
+    "siteName": "Tên trang web",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "Tóm tắt",
+    "summaryPlaceholder": "Mô tả ngắn một câu hiển thị dưới dạng trích dẫn Markdown",
+    "details": "Thông tin bổ sung",
+    "detailsPlaceholder": "Ghi chú hoặc ngữ cảnh tùy chọn cho mô hình ngôn ngữ",
+    "sectionsHeading": "Các mục liên kết",
+    "addSection": "Thêm mục",
+    "removeSection": "Xóa mục",
+    "sectionTitle": "Tiêu đề mục",
+    "sectionTitlePlaceholder": "Docs",
+    "optionalSection": "Mục tùy chọn (xếp cuối tệp)",
+    "addLink": "Thêm liên kết",
+    "removeLink": "Xóa liên kết",
+    "linkTitle": "Tiêu đề liên kết",
+    "linkTitlePlaceholder": "Hướng dẫn nhanh",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "Mô tả",
+    "linkDescriptionPlaceholder": "Ghi chú ngắn về nội dung trang này",
+    "outputHeading": "Tệp llms.txt đầu ra",
+    "sectionsCount": "mục",
+    "linksCount": "liên kết",
+    "bytesUnit": "byte",
+    "emptyOutput": "Hãy nhập tên trang web hoặc thêm mục để xem trước llms.txt.",
+    "issueMissingTitle": "Cần nhập tên trang web cho tiêu đề H1 bắt buộc (# Tên trang).",
+    "issueInvalidUrl": "URL không hợp lệ (phải bắt đầu bằng http:// hoặc https://)",
+    "issueEmptySection": "Mục chưa có liên kết hợp lệ nào"
+  }
+}

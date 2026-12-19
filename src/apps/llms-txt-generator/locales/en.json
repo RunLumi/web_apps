@@ -1,0 +1,65 @@
+{
+  "name": "llms.txt File Formatter",
+  "title": "Build and validate an llms.txt Markdown file for your website",
+  "summary": "Structure your site summary, docs, and optional links into a clean llms.txt file.",
+  "description": "Create, validate, or reformat a standard llms.txt Markdown index for AI crawlers and language models. Check URLs, keep Optional sections at the end, and download llms.txt locally.",
+  "keywords": "llms.txt generator formatter markdown ai seo website index crawler documentation",
+  "steps": [
+    "Enter your site name, a short blockquote summary, and any helpful context for language models.",
+    "Add link sections with titles, https:// URLs, and optional descriptions—or import an existing llms.txt to clean it up.",
+    "Review validation warnings, verify Optional sections appear last, and copy or download llms.txt."
+  ],
+  "example": "Using site name \"Acme Docs\", summary \"Developer guides for Acme API.\", a Docs link to https://acme.dev/docs (\"5-minute setup\"), and an Optional link to https://acme.dev/changelog produces 2 sections, 2 links, and 165 bytes with Optional placed last.",
+  "faqs": [
+    {
+      "q": "What is llms.txt and where should I host it?",
+      "a": "llms.txt is a Markdown index placed at the root of your website (/llms.txt) that gives AI assistants and language models a concise map of your most useful documentation and pages."
+    },
+    {
+      "q": "Why does the formatter move Optional sections to the end?",
+      "a": "Per the llms.txt convention, links inside an Optional section can be skipped when an AI client needs a shorter context window, so placing them last keeps core documentation prioritized."
+    },
+    {
+      "q": "Can I clean up an existing llms.txt file?",
+      "a": "Yes. Use Import llms.txt to paste an existing file into the editor, inspect broken URLs or empty sections, sanitize line breaks, and export the cleaned Markdown."
+    }
+  ],
+  "ui": {
+    "editorHeading": "Website structure",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "importToggle": "Import llms.txt",
+    "closeImport": "Close import",
+    "importLabel": "Paste existing llms.txt",
+    "importPlaceholder": "# My Site\n\n> Short summary\n\n## Docs\n\n- [Guide](https://example.com/docs): Getting started",
+    "importApply": "Load into editor",
+    "siteName": "Site name",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "Summary",
+    "summaryPlaceholder": "One-sentence overview formatted as a Markdown blockquote",
+    "details": "Additional details",
+    "detailsPlaceholder": "Optional notes or context for language models",
+    "sectionsHeading": "Sections",
+    "addSection": "Add section",
+    "removeSection": "Remove section",
+    "sectionTitle": "Section heading",
+    "sectionTitlePlaceholder": "Docs",
+    "optionalSection": "Optional section (placed last)",
+    "addLink": "Add link",
+    "removeLink": "Remove link",
+    "linkTitle": "Link title",
+    "linkTitlePlaceholder": "Quickstart",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "Description",
+    "linkDescriptionPlaceholder": "Brief note on what this page covers",
+    "outputHeading": "Generated llms.txt",
+    "sectionsCount": "sections",
+    "linksCount": "links",
+    "bytesUnit": "bytes",
+    "emptyOutput": "Add a site name or section to preview llms.txt.",
+    "issueMissingTitle": "Add a site name for the required H1 heading (# Site Name).",
+    "issueInvalidUrl": "Invalid URL (must start with http:// or https://)",
+    "issueEmptySection": "Section has no valid links"
+  }
+}

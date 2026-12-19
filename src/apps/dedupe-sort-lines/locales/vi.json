@@ -1,0 +1,52 @@
+{
+  "name": "Lọc dòng trùng & sắp xếp danh sách",
+  "title": "Xóa dòng trùng lặp và sắp xếp danh sách theo bảng chữ cái trên trình duyệt",
+  "summary": "Lọc bỏ dòng trùng, cắt khoảng trắng thừa, bỏ dòng trống và sắp xếp theo chữ cái, số hoặc độ dài.",
+  "description": "Làm sạch danh sách văn bản ngay trên trình duyệt: xóa các dòng trùng lặp, loại bỏ khoảng trắng đầu cuối, ẩn dòng trống, thống kê tần suất lặp và sắp xếp theo thứ tự mong muốn.",
+  "keywords": "xoa dong trung lap loc dong trung sap xep danh sach bang chu cai lam sach van ban",
+  "steps": [
+    "Dán hoặc nhập danh sách các dòng văn bản (tối đa 1.000.000 ký tự hoặc 100.000 dòng).",
+    "Chọn kiểu sắp xếp và bật hoặc tắt các tùy chọn lọc trùng, phân biệt hoa thường, cắt khoảng trắng và xóa dòng trống.",
+    "Xem danh sách kết quả cùng bảng các dòng lặp nhiều nhất, sau đó sao chép hoặc tải xuống tệp văn bản."
+  ],
+  "example": "Với 6 dòng (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") khi bật cắt khoảng trắng, bỏ dòng trống, lọc trùng không phân biệt hoa thường và sắp xếp A→Z tự nhiên, công cụ xóa 1 dòng trống và 1 dòng trùng (\"apple\"), trả về 4 dòng: \"2 items\", \"10 items\", \"Apple\", \"banana\".",
+  "faqs": [
+    {
+      "q": "Khi lọc trùng không phân biệt chữ hoa và chữ thường, công cụ giữ lại dòng nào?",
+      "a": "Công cụ luôn giữ lại dòng xuất hiện đầu tiên. Chẳng hạn nếu \"Apple\" nằm ở dòng 1 và \"apple\" nằm ở dòng 3, hệ thống sẽ giữ \"Apple\" và loại bỏ \"apple\" phía sau."
+    },
+    {
+      "q": "Sắp xếp A→Z tự nhiên khác gì với sắp xếp theo giá trị số?",
+      "a": "Kiểu A→Z sắp xếp theo bảng chữ cái của ngôn ngữ hiện tại kết hợp đọc số tự nhiên (\"2 items\" đứng trước \"10 items\"). Còn sắp xếp theo giá trị số chỉ xét con số ở đầu dòng (gồm cả số âm và số thập phân) và đẩy các dòng không bắt đầu bằng số xuống cuối."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Danh sách đầu vào",
+    "clear": "Xóa",
+    "loadExample": "Dùng ví dụ",
+    "placeholder": "Dán mỗi mục trên một dòng…",
+    "sortLabel": "Thứ tự sắp xếp",
+    "sortNone": "Giữ nguyên thứ tự gốc",
+    "sortAsc": "Bảng chữ cái (A → Z)",
+    "sortDesc": "Ngược bảng chữ cái (Z → A)",
+    "sortLengthAsc": "Độ dài dòng (ngắn đến dài)",
+    "sortLengthDesc": "Độ dài dòng (dài đến ngắn)",
+    "sortNumericAsc": "Giá trị số (tăng dần)",
+    "sortNumericDesc": "Giá trị số (giảm dần)",
+    "dedupe": "Xóa các dòng trùng lặp",
+    "caseSensitive": "Phân biệt chữ hoa / chữ thường",
+    "trimLines": "Cắt khoảng trắng đầu và cuối dòng",
+    "removeEmpty": "Xóa các dòng trống",
+    "outputHeading": "Danh sách đã làm sạch",
+    "inputLines": "dòng đầu vào",
+    "outputLines": "dòng đầu ra",
+    "removedDuplicates": "dòng trùng đã xóa",
+    "removedEmpty": "dòng trống đã xóa",
+    "emptyPrompt": "Dán danh sách văn bản để lọc trùng và sắp xếp.",
+    "errorLimit": "Dữ liệu vượt quá giới hạn (tối đa 1.000.000 ký tự hoặc 100.000 dòng).",
+    "topDuplicatesHeading": "Các dòng lặp lại nhiều nhất",
+    "duplicateLineCol": "Nội dung dòng",
+    "duplicateCountCol": "Số lần",
+    "emptyLineLabel": "(dòng trống)"
+  }
+}

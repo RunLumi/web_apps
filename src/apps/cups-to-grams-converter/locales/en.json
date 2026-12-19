@@ -1,0 +1,74 @@
+{
+  "name": "Cups to grams",
+  "title": "US cups and ounces to metric grams ingredient converter",
+  "summary": "Convert baking and cooking ingredients between US cups, spoons, ounces, and grams.",
+  "description": "Convert flour, sugar, butter, honey, and 18 more kitchen staples between US cups, tablespoons, teaspoons, fluid ounces, milliliters, grams, kilograms, ounces, and pounds using ingredient-specific density.",
+  "keywords": "cups to grams converter baking flour sugar butter ounces to grams ml tablespoons teaspoons",
+  "steps": [
+    "Choose your baking or cooking ingredient from the list.",
+    "Enter an amount or tap a quick fraction button (1/4, 1/3, 1/2, 1, 2).",
+    "Pick the source unit to view metric grams and all weight or volume equivalents, then copy or download the CSV table."
+  ],
+  "example": "2 US cups of all-purpose flour equal 240 g (8.47 oz or 473.18 mL), while 1 US cup of granulated sugar equals 200 g (7.05 oz or 236.59 mL).",
+  "faqs": [
+    {
+      "q": "Why do 1 cup of flour and 1 cup of sugar have different gram weights?",
+      "a": "Cups measure volume while grams measure mass. Because ingredients have different densities, 1 US cup of spooned and leveled all-purpose flour weighs 120 g, whereas denser granulated sugar weighs 200 g and honey weighs 340 g."
+    },
+    {
+      "q": "Which cup standard does this converter use?",
+      "a": "All volume conversions use the standard US customary cup of 236.588 mL (16 tablespoons, 48 teaspoons, or 8 US fluid ounces). Metric cups used in Australia and New Zealand are 250 mL."
+    },
+    {
+      "q": "How can I make cup measurements match gram weights closely?",
+      "a": "For dry flours, fluff the flour first, spoon it lightly into the measuring cup, and level it off with a straight edge instead of scooping directly from the bag, which packs in extra weight."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ingredient & amount",
+    "ingredientLabel": "Ingredient",
+    "amountLabel": "Amount",
+    "quickAmountsLabel": "Quick amounts",
+    "unitLabel": "From unit",
+    "referenceLabel": "Standard density",
+    "referenceUnit": "1 US cup",
+    "densityNote": "Based on 1 US cup = 236.6 mL (16 tbsp). Actual weight varies slightly with packing, sifting, and humidity.",
+    "errorRange": "Enter a positive amount up to 100,000.",
+    "metricGramsHeading": "Metric grams",
+    "allConversionsHeading": "Weight & volume equivalents",
+    "colUnit": "Unit",
+    "colValue": "Equivalent",
+    "unit_cup": "US cups (cup)",
+    "unit_tbsp": "Tablespoons (tbsp)",
+    "unit_tsp": "Teaspoons (tsp)",
+    "unit_floz": "Fluid ounces (fl oz)",
+    "unit_ml": "Milliliters (mL)",
+    "unit_g": "Grams (g)",
+    "unit_kg": "Kilograms (kg)",
+    "unit_oz": "Ounces (oz)",
+    "unit_lb": "Pounds (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "All-purpose flour",
+    "ing_bread_flour": "Bread flour",
+    "ing_cake_flour": "Cake flour",
+    "ing_whole_wheat_flour": "Whole wheat flour",
+    "ing_granulated_sugar": "Granulated sugar",
+    "ing_brown_sugar": "Brown sugar (packed)",
+    "ing_powdered_sugar": "Powdered sugar",
+    "ing_butter": "Butter",
+    "ing_water": "Water",
+    "ing_milk": "Whole milk",
+    "ing_heavy_cream": "Heavy cream",
+    "ing_honey": "Honey",
+    "ing_maple_syrup": "Maple syrup",
+    "ing_olive_oil": "Olive oil",
+    "ing_cocoa_powder": "Cocoa powder",
+    "ing_rolled_oats": "Rolled oats",
+    "ing_white_rice": "White rice (uncooked)",
+    "ing_almond_flour": "Almond flour",
+    "ing_peanut_butter": "Peanut butter",
+    "ing_fine_salt": "Fine salt",
+    "ing_kosher_salt": "Kosher salt",
+    "ing_chocolate_chips": "Chocolate chips"
+  }
+}

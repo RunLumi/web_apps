@@ -1,0 +1,45 @@
+{
+  "name": "Bóng chữ & hiệu ứng neon CSS",
+  "title": "Trình tạo text-shadow & hiệu ứng chữ neon CSS trực quan",
+  "summary": "Xếp lớp bóng chữ hoặc phát sáng neon CSS rồi sao chép mã.",
+  "description": "Thiết kế hiệu ứng text-shadow nhiều lớp và chữ phát sáng neon CSS với bản xem trước trực tiếp. Tùy chỉnh độ lệch, độ mờ, độ đậm, màu sắc hoặc mẫu có sẵn.",
+  "keywords": "text-shadow css bóng chữ hiệu ứng neon phát sáng thiết kế typography",
+  "steps": [
+    "Chọn một mẫu có sẵn (Bóng mềm, Phát sáng neon, Cổ điển nét cứng hoặc Chữ nổi 3D) hoặc nhập chữ xem trước và đổi màu chữ, màu nền.",
+    "Thêm tối đa 6 lớp bóng và tinh chỉnh độ lệch ngang, độ lệch dọc, bán kính mờ, độ đậm và màu cho từng lớp.",
+    "Sao chép đoạn mã text-shadow CSS hoàn chỉnh hoặc chia sẻ cấu hình qua liên kết cài đặt."
+  ],
+  "example": "Xếp chồng hai lớp bóng lệch 0 px theo chiều ngang và dọc với độ mờ 6 px (#ffffff, độ đậm 95%) và 18 px (#22d3ee, độ đậm 85%) tạo ra: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Hiệu ứng chữ phát sáng neon bằng CSS text-shadow hoạt động thế nào?",
+      "a": "Hiệu ứng neon xếp chồng nhiều lớp bóng có độ lệch 0px theo cả hai chiều với bán kính mờ tăng dần: một lõi sáng gắt ở trong kết hợp cùng các quầng sáng rộng hơn ở ngoài."
+    },
+    {
+      "q": "Tôi có thể thêm và chia sẻ tối đa bao nhiêu lớp bóng?",
+      "a": "Bạn có thể kết hợp tối đa 6 lớp bóng độc lập. Khi bấm Sao chép liên kết thông số, màu chữ, màu nền và toàn bộ thông số từng lớp được lưu ngay sau dấu # trên URL mà không gửi dữ liệu lên máy chủ."
+    }
+  ],
+  "ui": {
+    "presets": "Mẫu có sẵn",
+    "presetSoft": "Bóng mềm",
+    "presetNeon": "Phát sáng neon",
+    "presetRetro": "Cổ điển nét cứng",
+    "presetExtrude": "Chữ nổi 3D",
+    "previewText": "Chữ xem trước",
+    "defaultPreviewText": "CHỮ NEON",
+    "textColor": "Màu chữ",
+    "bgColor": "Màu nền",
+    "layers": "Các lớp bóng",
+    "layer": "Lớp",
+    "addLayer": "Thêm lớp",
+    "removeLayer": "Xóa lớp",
+    "x": "Độ lệch ngang",
+    "y": "Độ lệch dọc",
+    "blur": "Bán kính mờ",
+    "alpha": "Độ đậm",
+    "layerColor": "Màu lớp bóng",
+    "invalidLink": "Liên kết cấu hình không hợp lệ. Đang hiển thị mặc định.",
+    "copyCss": "Chép CSS"
+  }
+}

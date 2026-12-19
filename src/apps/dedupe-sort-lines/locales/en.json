@@ -1,0 +1,52 @@
+{
+  "name": "Remove Duplicate Lines & Sort List",
+  "title": "Remove duplicate lines and sort text lists alphabetically in your browser",
+  "summary": "Deduplicate, trim whitespace, drop blank lines, and sort lists alphabetically, numerically, or by length.",
+  "description": "Clean up messy text lists offline: remove duplicate lines, trim spaces, skip blank entries, inspect repeat counts, and sort alphabetically, numerically, or by line length.",
+  "keywords": "remove duplicate lines sort list alphabetically deduplicate text cleaner unique lines numeric sort",
+  "steps": [
+    "Paste or type a list of lines (up to 1,000,000 characters or 100,000 lines).",
+    "Choose a sort order and toggle deduplication, case sensitivity, whitespace trimming, or blank-line removal.",
+    "Review the cleaned list and duplicate summary, then copy the result or download it as a text file."
+  ],
+  "example": "Given 6 lines (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") with trimming, blank-line removal, and case-insensitive A→Z natural sort enabled, the tool removes 1 blank line and 1 duplicate (\"apple\"), leaving 4 lines: \"2 items\", \"10 items\", \"Apple\", and \"banana\".",
+  "faqs": [
+    {
+      "q": "Which version of a duplicate line is kept when case-insensitive deduplication is on?",
+      "a": "The tool always preserves the first occurrence it encounters. For example, if \"Apple\" appears on line 1 and \"apple\" appears on line 3, \"Apple\" is kept and the later \"apple\" is removed."
+    },
+    {
+      "q": "How do A→Z natural sort and numeric sort differ?",
+      "a": "Alphabetical A→Z uses locale-aware natural collation, so \"2 items\" comes before \"10 items\" and accented letters sort in your language's order. Numeric sort ranks lines strictly by their leading number (including negatives and decimals) and places non-numeric lines at the end."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input lines",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "placeholder": "Paste one item per line…",
+    "sortLabel": "Sort order",
+    "sortNone": "Keep original order",
+    "sortAsc": "Alphabetical (A → Z)",
+    "sortDesc": "Reverse alphabetical (Z → A)",
+    "sortLengthAsc": "Line length (shortest first)",
+    "sortLengthDesc": "Line length (longest first)",
+    "sortNumericAsc": "Numeric value (lowest first)",
+    "sortNumericDesc": "Numeric value (highest first)",
+    "dedupe": "Remove duplicate lines",
+    "caseSensitive": "Case-sensitive matching",
+    "trimLines": "Trim leading and trailing spaces",
+    "removeEmpty": "Remove empty lines",
+    "outputHeading": "Cleaned list",
+    "inputLines": "input lines",
+    "outputLines": "output lines",
+    "removedDuplicates": "duplicates removed",
+    "removedEmpty": "empty removed",
+    "emptyPrompt": "Paste a list of lines to clean and sort.",
+    "errorLimit": "Input exceeds the limit (maximum 1,000,000 characters or 100,000 lines).",
+    "topDuplicatesHeading": "Most repeated lines",
+    "duplicateLineCol": "Line",
+    "duplicateCountCol": "Count",
+    "emptyLineLabel": "(empty line)"
+  }
+}
