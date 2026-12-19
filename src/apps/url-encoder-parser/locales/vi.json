@@ -1,0 +1,63 @@
+{
+  "name": "Mã hóa URL & Phân tích Query",
+  "title": "Mã hóa URL, giải mã phần trăm và phân tích query string",
+  "summary": "Mã hóa hoặc giải mã URL theo chuẩn phần trăm, đồng thời tách và chỉnh sửa tham số truy vấn ngay trên trình duyệt.",
+  "description": "Chuyển đổi chuỗi theo encodeURIComponent hoặc encodeURI, tùy chọn đổi dấu + thành khoảng trắng, hoặc phân tích URL đầy đủ để thêm, sửa và xóa tham số query string ngay tại máy của bạn.",
+  "keywords": "mã hóa url giải mã url percent encoding encodeURIComponent encodeURI phân tích query string tham số uri",
+  "steps": [
+    "Chọn Mã hóa / Giải mã để chuyển đổi văn bản thô hay chuỗi mã hóa phần trăm, hoặc chọn Phân tích & Sửa URL để tách một đường dẫn đầy đủ.",
+    "Chọn phạm vi encodeURIComponent cho từng giá trị tham số hoặc encodeURI cho cả địa chỉ web, kèm tùy chọn đổi dấu + thành khoảng trắng khi giải mã.",
+    "Xem kết quả giải mã, hoặc thêm, chỉnh sửa và xóa các tham số truy vấn kể cả khóa trùng lặp, rồi sao chép URL hoàn chỉnh đã dựng lại."
+  ],
+  "example": "Khi phân tích https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview, công cụ tách được giao thức https:, máy chủ runlumi.app, đường dẫn /webapps/json-to-csv, phần neo #preview và các tham số đã giải mã lang=vi, q=chào bạn, tag=csv. Chuỗi truy vấn dựng lại là ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv.",
+  "faqs": [
+    {
+      "q": "Khi nào nên dùng encodeURIComponent thay vì encodeURI?",
+      "a": "Hãy dùng encodeURIComponent cho một giá trị tham số hoặc đoạn đường dẫn riêng lẻ để các ký tự đặc biệt như &, =, ?, / và # được mã hóa an toàn. Dùng encodeURI cho cả URL khi bạn muốn giữ nguyên các dấu phân cách cấu trúc đó."
+    },
+    {
+      "q": "Vì sao giải mã đôi khi báo lỗi chuỗi phần trăm không hợp lệ?",
+      "a": "Mã hóa phần trăm yêu cầu mỗi ký tự % đi kèm hai chữ số thập lục phân tạo thành byte UTF-8 hợp lệ, ví dụ %C3%A0 cho chữ à. Ký tự % lẻ loi hoặc chuỗi bị cắt cụt như %E1%BA sẽ không thể giải mã an toàn."
+    },
+    {
+      "q": "Các tham số query trùng tên khóa có được giữ nguyên khi sửa không?",
+      "a": "Có. Tham số được lưu theo danh sách cặp khóa–giá trị có thứ tự thay vì object thông thường, nên những khóa lặp lại như tag=csv&tag=web vẫn được giữ nguyên đầy đủ khi bạn xem, chỉnh sửa và dựng lại URL."
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "Mã hóa / Giải mã",
+    "modeParseUrl": "Phân tích & Sửa URL",
+    "inputLabel": "Văn bản hoặc URL đầu vào",
+    "inputPlaceholder": "Dán văn bản hoặc URL đầy đủ (https://...)",
+    "clear": "Xóa",
+    "loadExample": "Tải ví dụ",
+    "scopeLabel": "Phạm vi mã hóa",
+    "scopeComponent": "Thành phần (encodeURIComponent)",
+    "scopeUri": "URI đầy đủ (encodeURI)",
+    "plusAsSpace": "Giải mã dấu + thành khoảng trắng",
+    "encodedHeading": "Kết quả mã hóa",
+    "decodedHeading": "Kết quả giải mã",
+    "partsHeading": "Các thành phần URL",
+    "partLabel": "Thành phần",
+    "valueLabel": "Giá trị",
+    "protocol": "Giao thức",
+    "host": "Máy chủ (host)",
+    "pathname": "Đường dẫn",
+    "hash": "Phần neo (hash)",
+    "none": "(trống)",
+    "paramsHeading": "Tham số query",
+    "paramKeyLabel": "Khóa tham số",
+    "paramValueLabel": "Giá trị tham số",
+    "paramKeyPlaceholder": "khóa",
+    "paramValuePlaceholder": "giá trị",
+    "addParam": "Thêm tham số",
+    "removeParam": "Xóa",
+    "noParams": "Chưa có tham số truy vấn nào.",
+    "rebuiltHeading": "URL đã dựng lại",
+    "charCount": "ký tự",
+    "emptyPrompt": "Dán một URL đầy đủ hoặc văn bản ở trên để bắt đầu.",
+    "errorLimit": "Nội dung vượt quá giới hạn 200.000 ký tự.",
+    "errorMalformed": "Phát hiện chuỗi mã hóa phần trăm không hợp lệ. Hãy kiểm tra dấu % bị lẻ hoặc chuỗi UTF-8 bị thiếu.",
+    "errorInvalidUrl": "URL không hợp lệ. Hãy bao gồm giao thức hợp lệ như https:// hoặc http://."
+  }
+}

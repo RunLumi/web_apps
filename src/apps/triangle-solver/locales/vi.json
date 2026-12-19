@@ -1,0 +1,76 @@
+{
+  "name": "Giải tam giác & Tính diện tích",
+  "title": "Giải tam giác SSS, SAS, ASA, AAS kèm diện tích & hình vẽ",
+  "summary": "Giải mọi tam giác bằng định lý sin, định lý cos và công thức Heron kèm hình SVG tỉ lệ.",
+  "description": "Tính nhanh cạnh, góc còn thiếu, diện tích, chu vi, đường cao, bán kính đường tròn nội tiếp, ngoại tiếp và phân loại tam giác từ dữ kiện SSS, SAS, ASA hoặc AAS.",
+  "keywords": "giải tam giác sss sas asa aas diện tích heron định lý sin định lý cos chu vi đường cao nội tiếp ngoại tiếp",
+  "steps": [
+    "Chọn chế độ giải tam giác (SSS, SAS, ASA hoặc AAS) tương ứng với ba dữ kiện bạn đã biết.",
+    "Nhập độ dài cạnh (tối đa 10.000.000) và góc theo độ (lớn hơn 0° và nhỏ hơn 180°), hoặc chọn nhanh một ví dụ có sẵn.",
+    "Xem diện tích, hình vẽ SVG tỉ lệ, các góc, đường cao, bán kính nội/ngoại tiếp, phân loại rồi sao chép kết quả."
+  ],
+  "example": "Với ba cạnh SSS là a = 3, b = 4 và c = 5: định lý cos cho các góc A = 36,87°, B = 53,13° và C = 90°. Dùng công thức Heron với nửa chu vi s = 6 ta được diện tích 6, chu vi 12, các đường cao ha = 4, hb = 3, hc = 2,4, bán kính nội tiếp r = 1 và ngoại tiếp R = 2,5 (tam giác vuông thường).",
+  "faqs": [
+    {
+      "q": "Công cụ hỗ trợ những trường hợp giải tam giác nào?",
+      "a": "Công cụ hỗ trợ đủ 4 trường hợp: SSS (biết ba cạnh), SAS (biết hai cạnh và góc xen giữa C), ASA (biết hai góc và cạnh kề chung c) và AAS (biết hai góc và cạnh đối diện a). Tất cả góc đều tính theo đơn vị độ."
+    },
+    {
+      "q": "Diện tích, bán kính nội tiếp và ngoại tiếp được tính như thế nào?",
+      "a": "Với chế độ SSS, diện tích dùng công thức Heron √(s(s−a)(s−b)(s−c)). Với SAS, ASA và AAS, diện tích dùng công thức ½ab·sin(C). Từ đó suy ra bán kính nội tiếp r = S / s, bán kính ngoại tiếp R = (a·b·c) / (4·S) và đường cao h = 2·S / cạnh tương ứng."
+    },
+    {
+      "q": "Vì sao dữ liệu nhập vào báo không tạo được tam giác?",
+      "a": "Ở chế độ SSS, tổng độ dài hai cạnh bất kỳ phải lớn hơn cạnh còn lại (bất đẳng thức tam giác). Ở chế độ ASA và AAS, tổng hai góc đã biết phải nhỏ hơn 180°. Mọi cạnh đều phải dương và không vượt quá 10.000.000."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Chế độ giải tam giác",
+    "modeSss": "SSS",
+    "modeSas": "SAS",
+    "modeAsa": "ASA",
+    "modeAas": "AAS",
+    "modeSssDesc": "Ba cạnh (a, b, c)",
+    "modeSasDesc": "Hai cạnh và góc xen giữa (a, ∠C, b)",
+    "modeAsaDesc": "Hai góc và cạnh xen giữa (∠A, c, ∠B)",
+    "modeAasDesc": "Hai góc và cạnh đối diện (∠A, ∠B, a)",
+    "presetsLabel": "Ví dụ nhanh",
+    "preset345": "3-4-5",
+    "preset555": "5-5-5",
+    "preset556": "5-5-6",
+    "inputsHeading": "Dữ kiện đã biết",
+    "sideA": "Cạnh a",
+    "sideB": "Cạnh b",
+    "sideC": "Cạnh c",
+    "angleA": "Góc A (°)",
+    "angleB": "Góc B (°)",
+    "angleC": "Góc C (°)",
+    "sideHint": "Số dương, tối đa 10.000.000",
+    "angleHint": "Độ, lớn hơn 0 và nhỏ hơn 180",
+    "resultHeading": "Kết quả",
+    "areaLabel": "Diện tích",
+    "diagramLabel": "Minh họa tam giác",
+    "diagramAlt": "Hình tam giác tỉ lệ với các cạnh a={a}, b={b}, c={c} và góc A={angleA}°, B={angleB}°, C={angleC}°",
+    "perimeterLabel": "Chu vi (P)",
+    "semiperimeterLabel": "Nửa chu vi (s)",
+    "heightALabel": "Đường cao ha",
+    "heightBLabel": "Đường cao hb",
+    "heightCLabel": "Đường cao hc",
+    "inradiusLabel": "Bán kính nội tiếp (r)",
+    "circumradiusLabel": "Bán kính ngoại tiếp (R)",
+    "classificationLabel": "Phân loại",
+    "classificationPattern": "Tam giác {angleType} {sideType}",
+    "sideEquilateral": "đều",
+    "sideIsosceles": "cân",
+    "sideScalene": "thường",
+    "angleAcute": "nhọn",
+    "angleRight": "vuông",
+    "angleObtuse": "tù",
+    "errorInvalidNumber": "Hãy nhập số dương hợp lệ cho cả ba ô dữ kiện.",
+    "errorBounds": "Cạnh phải nằm trong khoảng (0; 10.000.000] và góc phải lớn hơn 0°, nhỏ hơn 180°.",
+    "errorTriangleInequality": "Không phải tam giác hợp lệ: tổng hai cạnh bất kỳ phải lớn hơn cạnh còn lại.",
+    "errorAngleSum": "Không phải tam giác hợp lệ: tổng góc A và góc B phải nhỏ hơn 180°.",
+    "errorInvalidTriangle": "Không thể tạo thành tam giác hợp lệ với các giá trị này.",
+    "summaryTitle": "Kết quả giải tam giác"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "RPG Polyhedral Dice Roller",
+  "title": "RPG polyhedral dice roller (d4–d100, modifiers & history)",
+  "summary": "Roll d4 to d100 dice with kh/kl keep rules, modifiers, exact odds, and session history.",
+  "description": "Fair browser-based RPG dice roller using Web Crypto randomness. Roll d4, d6, d8, d10, d12, d20, d100, or custom notation like 4d6kh3 and 2d20kh1+5 with individual die chips, exact min/max/average stats, and in-memory roll history.",
+  "keywords": "dice roller rpg dnd polyhedral d4 d6 d8 d10 d12 d20 d100 advantage disadvantage 4d6kh3 random",
+  "steps": [
+    "Click any quick die button (d4–d100) for an instant single roll, or choose a preset such as 4d6kh3 or 2d20kh1.",
+    "Type a custom dice expression with modifiers or keep rules (for example, 2d20kh1+5 or 1d20+1d4-2) and press Roll dice.",
+    "Inspect the total, kept and dropped die chips, exact min/max/average values, copy the summary, or review up to 20 recent rolls in your session history."
+  ],
+  "example": "Rolling 4d6kh3 produces [6, 4, 2, 5]: the lowest die (2) is dropped, leaving 6 + 5 + 4 = 15 (min 3, max 18, exact average 12.245). Rolling 2d20kh1+5 with [14, 7] keeps 14 and adds 5 for 19 (min 6, max 25, exact average 18.825).",
+  "faqs": [
+    {
+      "q": "How does this roller guarantee fair, unbiased dice rolls?",
+      "a": "All rolls use your browser's cryptographically secure Web Crypto API (crypto.getRandomValues) with rejection sampling so every face from 1 to N has the exact same probability, with zero modulo bias and no server calls."
+    },
+    {
+      "q": "What notation syntax is supported?",
+      "a": "Combine up to 20 terms with + or −: standard dice like 2d6 or d100, keep-highest (kh) like 4d6kh3 or 2d20kh1 (advantage), keep-lowest (kl) like 2d20kl1 (disadvantage), and flat modifiers like +5 or -2. Limits are 1–100 dice per term and 2–10,000 sides."
+    },
+    {
+      "q": "Is my roll history saved or sent anywhere?",
+      "a": "No. Up to 20 recent rolls are kept strictly in your browser tab's memory and disappear when you reload the page or click Clear history. Nothing is stored in localStorage or sent over the network."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Quick roll",
+    "expressionLabel": "Dice expression",
+    "expressionPlaceholder": "e.g. 2d20kh1+5",
+    "expressionHint": "Supports NdS, kh/kl (keep highest/lowest), and +/- modifiers.",
+    "presetsLabel": "Presets",
+    "rollButton": "Roll dice",
+    "clearHistoryButton": "Clear history",
+    "resultHeading": "Roll result",
+    "totalLabel": "Total",
+    "breakdownLabel": "Dice breakdown",
+    "keptDie": "kept",
+    "droppedDie": "dropped",
+    "minLabel": "Min",
+    "maxLabel": "Max",
+    "avgLabel": "Avg",
+    "historyHeading": "Roll history",
+    "historyExpression": "Expression",
+    "historyBreakdown": "Rolls",
+    "historyTotal": "Total",
+    "historyEmpty": "No rolls yet. Click Roll dice or a quick die button to start.",
+    "errorInvalid": "Enter valid dice notation (1–100 dice per term, 2–10,000 sides, up to 20 terms, keep count within rolled dice).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, max {max}, avg {avg}",
+    "readyToRoll": "Click Roll dice to see individual die values."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "name": "Triangle Geometry Solver",
+  "title": "Triangle solver (SSS, SAS, ASA, AAS) with area & SVG diagram",
+  "summary": "Solve any triangle from sides or angles using Laws of Sines, Cosines, and Heron's formula.",
+  "description": "Compute missing triangle sides, angles, area, perimeter, altitudes, inradius, circumradius, and classification from SSS, SAS, ASA, or AAS inputs—complete with a live scaled SVG diagram.",
+  "keywords": "triangle solver sss sas asa aas area calculator law of sines cosines heron formula inradius circumradius geometry",
+  "steps": [
+    "Select a solving mode (SSS, SAS, ASA, or AAS) matching the three measurements you know.",
+    "Enter the side lengths (up to 10,000,000) and angles in degrees (between 0° and 180°), or choose a quick preset.",
+    "Review the calculated area, live SVG diagram, angles, heights, radii, and classification, then copy the summary."
+  ],
+  "example": "With SSS sides a = 3, b = 4, and c = 5: the Law of Cosines yields angles A = 36.87°, B = 53.13°, and C = 90°. Using semiperimeter s = 6, Heron's formula gives Area = 6, Perimeter = 12, altitudes ha = 4, hb = 3, hc = 2.4, Inradius r = 1, and Circumradius R = 2.5 (right scalene triangle).",
+  "faqs": [
+    {
+      "q": "Which triangle solving modes are supported?",
+      "a": "This solver supports SSS (three sides), SAS (two sides and the included angle C), ASA (two angles and the included side c), and AAS (two angles and a non-included side a). All angles are measured in degrees."
+    },
+    {
+      "q": "How are area, inradius, and circumradius calculated?",
+      "a": "For SSS, area is computed with Heron's formula √(s(s−a)(s−b)(s−c)). For SAS, ASA, and AAS, area uses ½ab·sin(C). From area and sides, inradius is r = Area / s, circumradius is R = (a·b·c) / (4·Area), and each altitude is h = 2·Area / side."
+    },
+    {
+      "q": "Why does an input show an invalid triangle alert?",
+      "a": "In SSS mode, any two sides must add up to strictly more than the third side (triangle inequality). In ASA and AAS modes, the two given angles must sum to strictly less than 180°. All sides must be positive and at most 10,000,000."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Solving mode",
+    "modeSss": "SSS",
+    "modeSas": "SAS",
+    "modeAsa": "ASA",
+    "modeAas": "AAS",
+    "modeSssDesc": "Three sides (a, b, c)",
+    "modeSasDesc": "Two sides and included angle (a, ∠C, b)",
+    "modeAsaDesc": "Two angles and included side (∠A, c, ∠B)",
+    "modeAasDesc": "Two angles and opposite side (∠A, ∠B, a)",
+    "presetsLabel": "Quick presets",
+    "preset345": "3-4-5",
+    "preset555": "5-5-5",
+    "preset556": "5-5-6",
+    "inputsHeading": "Known values",
+    "sideA": "Side a",
+    "sideB": "Side b",
+    "sideC": "Side c",
+    "angleA": "Angle A (°)",
+    "angleB": "Angle B (°)",
+    "angleC": "Angle C (°)",
+    "sideHint": "Positive number, up to 10,000,000",
+    "angleHint": "Degrees strictly between 0 and 180",
+    "resultHeading": "Solution",
+    "areaLabel": "Area",
+    "diagramLabel": "Triangle preview",
+    "diagramAlt": "Scaled triangle diagram with sides a={a}, b={b}, c={c} and angles A={angleA}°, B={angleB}°, C={angleC}°",
+    "perimeterLabel": "Perimeter (P)",
+    "semiperimeterLabel": "Semiperimeter (s)",
+    "heightALabel": "Height to side a (ha)",
+    "heightBLabel": "Height to side b (hb)",
+    "heightCLabel": "Height to side c (hc)",
+    "inradiusLabel": "Inradius (r)",
+    "circumradiusLabel": "Circumradius (R)",
+    "classificationLabel": "Classification",
+    "classificationPattern": "{angleType} {sideType} triangle",
+    "sideEquilateral": "equilateral",
+    "sideIsosceles": "isosceles",
+    "sideScalene": "scalene",
+    "angleAcute": "Acute",
+    "angleRight": "Right",
+    "angleObtuse": "Obtuse",
+    "errorInvalidNumber": "Enter valid positive numbers for all three fields.",
+    "errorBounds": "Sides must be between 0 and 10,000,000, and angles must be strictly between 0° and 180°.",
+    "errorTriangleInequality": "Invalid triangle: the sum of any two sides must be strictly greater than the third side.",
+    "errorAngleSum": "Invalid triangle: the sum of angles A and B must be strictly less than 180°.",
+    "errorInvalidTriangle": "Unable to form a valid triangle with these values.",
+    "summaryTitle": "Triangle Solution"
+  }
+}

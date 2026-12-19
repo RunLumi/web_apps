@@ -1,0 +1,58 @@
+{
+  "name": "Braille Visual Translator & Learning Chart",
+  "title": "Translate text to Grade 1 Unicode Braille with visual dot cells and A–Z chart",
+  "summary": "Convert Latin text and numbers to Unified English Braille (UEB) Grade 1, decode Braille back to text, and explore every raised dot visually.",
+  "description": "Free offline Unified English Braille Grade 1 translator with bidirectional text-to-Braille conversion, interactive 2×3 raised-dot SVG cell legends, and a printable A–Z Braille alphabet learning chart.",
+  "keywords": "braille translator unicode ueb grade 1 dots alphabet chart accessibility converter",
+  "steps": [
+    "Choose Text → Braille or Braille → Text mode and paste or type up to 50,000 characters.",
+    "In Text → Braille mode, toggle the capital indicator (⠠) to control whether uppercase letters include a dot-6 prefix.",
+    "Inspect the interactive 2×3 raised-dot legend cell by cell, browse the A–Z learning chart below, then copy or download braille.txt."
+  ],
+  "example": "Translating \"Hello 2026\" with capital indicators enabled outputs \"⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋\" (11 Braille cells): the capital sign ⠠ (dot 6) precedes H, and the number sign ⠼ (dots 3, 4, 5, 6) introduces the digits 2, 0, 2, 6.",
+  "faqs": [
+    {
+      "q": "What is Grade 1 Unified English Braille (UEB)?",
+      "a": "Grade 1 (uncontracted) Braille maps each letter, digit, and punctuation mark directly to standard 6-dot cells without word contractions. It is ideal for learning the alphabet, labeling items, and verifying exact Unicode Braille patterns."
+    },
+    {
+      "q": "Why do numbers start with the ⠼ indicator and reuse letters a–j?",
+      "a": "Six-dot Braille has 64 possible dot combinations, so digits 1–9 and 0 share the same cell patterns as letters a–j. The number indicator ⠼ (dots 3, 4, 5, 6) switches reading mode to digits until a space or non-digit cell ends the numeric run."
+    },
+    {
+      "q": "How does the Unicode Braille dot formula work?",
+      "a": "Unicode assigns Braille Patterns to U+2800–U+28FF. Starting at 0x2800, each raised dot d adds bit (1 << (d − 1)): dot 1 adds 1, dot 2 adds 2, dot 3 adds 4, dot 4 adds 8, dot 5 adds 16, and dot 6 adds 32."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Translation mode",
+    "modeTextToBraille": "Text → Braille",
+    "modeBrailleToText": "Braille → Text",
+    "inputHeading": "Input",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "placeholderText": "Type text, numbers, or punctuation…",
+    "placeholderBraille": "Paste Unicode Braille patterns (e.g. ⠠⠓⠑⠇⠇⠕)…",
+    "markCapitals": "Mark capital letters (⠠)",
+    "outputHeading": "Output",
+    "cellsLabel": "Braille cells",
+    "charactersLabel": "characters",
+    "emptyPrompt": "Enter text or Braille patterns to translate.",
+    "errorLimit": "Input is too long (maximum 50,000 characters).",
+    "legendHeading": "Visual dot breakdown",
+    "legendHint": "Hover or focus any cell to see its raised dot numbers.",
+    "legendTruncated": "Showing first",
+    "legendOf": "of",
+    "legendCells": "cells.",
+    "dotsLabel": "Dots",
+    "noDots": "blank",
+    "indicatorCapital": "Capital",
+    "indicatorNumber": "Number",
+    "indicatorLetter": "Letter",
+    "indicatorSpace": "Space",
+    "indicatorNewline": "Line break",
+    "selectedCell": "Selected cell",
+    "chartHeading": "A–Z Grade 1 Braille learning chart",
+    "chartHint": "Each card shows the letter, Unicode Braille glyph, 2×3 raised-dot pattern, and numbered dot positions."
+  }
+}

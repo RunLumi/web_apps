@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  MAX_URL_LENGTH,
+  buildQueryString,
+  decodeText,
+  encodeText,
+  parseUrlString,
+  rebuildUrl,
+} from '../src/apps/url-encoder-parser/url.ts';
+
+const SAMPLE_URL =
+  'https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview';
+
+test('encodeText encodes component vs uri scopes and enforces limit', () => {
+  assert.equal(MAX_URL_LENGTH, 200_000);
+  assert.equal(encodeText('chào bạn/1?a=b&c=d', 'component'), 'ch%C3%A0o%20b%E1%BA%A1n%2F1%3Fa%3Db%26c%3Dd');
+  assert.equal(
+    encodeText('https://runlumi.app/vi?q=chào bạn#top', 'uri'),
+    'https://runlumi.app/vi?q=ch%C3%A0o%20b%E1%BA%A1n#top',
+  );
+  assert.equal(encodeText('', 'component'), '');
+  assert.throws(() => encodeText('a'.repeat(MAX_URL_LENGTH + 1), 'component'), { message: 'limit' });
+  assert.throws(() => encodeText('a'.repeat(MAX_URL_LENGTH + 1), 'uri'), { message: 'limit' });
+});
+
+test('decodeText handles plusAsSpace, scope differences, and malformed percent sequences', () => {
+  assert.equal(decodeText('ch%C3%A0o%20b%E1%BA%A1n', 'component'), 'chào bạn');
+  assert.equal(decodeText('hello+world%21', 'component', false), 'hello+world!');
+  assert.equal(decodeText('hello+world%21', 'component', true), 'hello world!');
+  assert.equal(decodeText('a%2Fb', 'component'), 'a/b');
+  assert.equal(decodeText('a%2Fb', 'uri'), 'a%2Fb');
+  assert.equal(decodeText('100%', 'component'), null);
+  assert.equal(decodeText('%E1%BA', 'component'), null);
+  assert.equal(decodeText('%ZZ', 'uri'), null);
+  assert.equal(decodeText('a'.repeat(MAX_URL_LENGTH + 1), 'component'), null);
+});
+
+test('parseUrlString matches worked example and preserves duplicate keys', () => {
+  const parsed = parseUrlString(SAMPLE_URL);
+  assert.deepEqual(parsed, {
+    protocol: 'https:',
+    origin: 'https://runlumi.app',
+    host: 'runlumi.app',
+    pathname: '/webapps/json-to-csv',
+    search: '?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv',
+    hash: '#preview',
+    params: [
+      { key: 'lang', value: 'vi' },
+      { key: 'q', value: 'chào bạn' },
+      { key: 'tag', value: 'csv' },
+    ],
+  });
+
+  const duplicateParsed = parseUrlString('https://example.com/search?tag=csv&tag=web&tag=json');
+  assert.deepEqual(duplicateParsed?.params, [
+    { key: 'tag', value: 'csv' },
+    { key: 'tag', value: 'web' },
+    { key: 'tag', value: 'json' },
+  ]);
+
+  assert.equal(parseUrlString('not a valid url'), null);
+  assert.equal(parseUrlString('   '), null);
+  assert.equal(parseUrlString(`https://example.com/${'x'.repeat(MAX_URL_LENGTH)}`), null);
+});
+
+test('buildQueryString encodes pairs cleanly and rebuildUrl round-trips sample', () => {
+  const parsed = parseUrlString(SAMPLE_URL);
+  assert.ok(parsed);
+  assert.equal(buildQueryString(parsed.params), '?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv');
+  assert.equal(rebuildUrl(SAMPLE_URL, parsed.params), SAMPLE_URL);
+
+  assert.equal(buildQueryString([]), '');
+  assert.equal(buildQueryString([{ key: '', value: '' }]), '');
+  assert.equal(buildQueryString([{ key: 'flag', value: '' }]), '?flag=');
+  assert.equal(
+    buildQueryString([
+      { key: 'tag', value: 'csv' },
+      { key: 'tag', value: 'a b' },
+    ]),
+    '?tag=csv&tag=a%20b',
+  );
+  assert.equal(
+    rebuildUrl(SAMPLE_URL, [{ key: 'tag', value: 'csv' }, { key: 'tag', value: 'web' }]),
+    'https://runlumi.app/webapps/json-to-csv?tag=csv&tag=web#preview',
+  );
+  assert.equal(rebuildUrl('invalid', [{ key: 'a', value: '1' }]), null);
+});

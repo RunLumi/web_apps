@@ -1,0 +1,68 @@
+{
+  "name": "POD profit calculator",
+  "title": "Print-on-demand (POD) shirt & merch profit calculator",
+  "summary": "Calculate net profit per unit, margin, ROI, break-even price, and monthly income for print-on-demand apparel and merch.",
+  "description": "Estimate print-on-demand shirt and merch profitability directly in your browser. Compare Etsy, Shopify, Amazon Merch, or custom platform fees, factor in discounts and ad spend, find your break-even retail price, and export a CSV breakdown.",
+  "keywords": "print on demand profit calculator pod shirt merch margin etsy shopify amazon merch break even price",
+  "steps": [
+    "Select a marketplace preset (Etsy, Shopify, Amazon Merch, or Custom) to prefill typical transaction, payment, and listing fees.",
+    "Enter your retail price, shipping charged, product base cost, fulfillment shipping, discount, ad spend per order, and expected monthly units.",
+    "Review net profit per unit, margin, ROI, break-even retail price, and monthly projections, then copy or download the CSV breakdown."
+  ],
+  "example": "Selling a t-shirt on Etsy at $28.00 plus $4.99 shipping ($32.99 gross revenue) with an $11.50 base cost, $4.50 fulfillment shipping, 0% discount, 6.5% transaction fee ($2.14), 3.0% + $0.25 payment fee ($1.24), $0.20 listing fee, and $3.50 ad cost yields $3.58 total platform fees, $23.08 total cost, $9.91 net profit per unit, a 30.03% profit margin, 42.91% ROI, a $17.05 break-even retail price, and $990.60 monthly profit at 100 units.",
+  "faqs": [
+    {
+      "q": "How is the break-even retail price calculated?",
+      "a": "The calculator solves for the pre-discount, pre-shipping retail price where net profit equals zero after accounting for discounts, percentage transaction and payment fees, fixed fees, base cost, fulfillment shipping, and ad spend per order. If shipping charged already covers every cost and fee, the break-even retail price is 0.00."
+    },
+    {
+      "q": "Which marketplace fees are included in the presets?",
+      "a": "Etsy prefills 6.5% transaction, 3.0% + 0.25 payment processing, and 0.20 listing fee. Shopify prefills 0% transaction and 2.9% + 0.30 payment processing. Amazon Merch prefills a 15% platform fee. You can adjust any fee field directly whenever your plan, country, or niche uses different rates."
+    },
+    {
+      "q": "What is the difference between profit margin and ROI here?",
+      "a": "Profit margin divides net profit by gross revenue (what you keep out of every dollar collected from the buyer). ROI divides net profit by total cost including base cost, fulfillment, platform fees, and ads (your return on the money spent to produce and sell the order)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Pricing & costs",
+    "platformLabel": "Platform fee preset",
+    "presetEtsy": "Etsy",
+    "presetShopify": "Shopify",
+    "presetAmazonMerch": "Amazon Merch",
+    "presetCustom": "Custom",
+    "pricingHeading": "Order pricing & ads",
+    "retailPrice": "Retail price",
+    "shippingCharged": "Shipping charged",
+    "discountPct": "Discount (%)",
+    "adCostPerOrder": "Ad cost per order",
+    "costsHeading": "Production & fulfillment",
+    "baseCost": "Base product cost",
+    "fulfillmentShipping": "Fulfillment shipping",
+    "feesHeading": "Platform & payment fees",
+    "transactionPct": "Transaction fee (%)",
+    "paymentPct": "Payment fee (%)",
+    "paymentFixed": "Fixed payment fee",
+    "listingFee": "Listing fee",
+    "monthlyUnits": "Monthly units sold",
+    "resetDefaults": "Reset defaults",
+    "summaryHeading": "Profit summary",
+    "netProfitLabel": "Net profit per unit",
+    "profitMargin": "Profit margin",
+    "roi": "ROI (return on cost)",
+    "breakEvenPrice": "Break-even retail price",
+    "monthlyRevenue": "Monthly revenue",
+    "monthlyProfit": "Monthly net profit",
+    "breakdownHeading": "Per-order breakdown",
+    "metric": "Item",
+    "value": "Amount",
+    "discountedPrice": "Discounted retail price",
+    "grossRevenue": "Gross revenue per order",
+    "transactionFee": "Transaction fee",
+    "paymentFee": "Payment processing fee",
+    "totalFees": "Total platform fees",
+    "totalCost": "Total cost per order",
+    "netProfit": "Net profit per unit",
+    "errorInvalid": "Please enter valid non-negative numbers (retail price above 0, percentages from 0 to 99, and combined transaction + payment fees below 100%)."
+  }
+}
