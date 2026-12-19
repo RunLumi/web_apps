@@ -1,0 +1,74 @@
+{
+  "name": "Xem trước đoạn trích Google SERP",
+  "title": "Xem trước tiêu đề & mô tả meta Google SERP theo độ rộng pixel",
+  "summary": "Đo chính xác độ rộng pixel của thẻ title và meta description, mô phỏng kết quả Google trên máy tính/di động và chép mã HTML.",
+  "description": "Xem trước cách thẻ tiêu đề, đường dẫn breadcrumb và mô tả meta hiển thị trên Google máy tính và di động theo ngưỡng pixel Arial (tiêu đề 580 px, mô tả 920 px / 680 px), hỗ trợ tô đậm từ khóa và xuất mã HTML đã thoát ký tự.",
+  "keywords": "xem truoc serp google do rong pixel the title meta description kiem tra seo snippet may tinh di dong 580px 920px",
+  "steps": [
+    "Nhập thẻ tiêu đề (title), đường dẫn URL và mô tả meta — có thể thêm ngày xuất bản hoặc từ khóa chính để mô phỏng sát thực tế.",
+    "Chuyển đổi giữa Máy tính (tiêu đề 580 px, mô tả 920 px) và Di động (tiêu đề 580 px, mô tả 680 px), cùng nền Sáng hoặc Tối.",
+    "Điều chỉnh câu chữ cho đến khi cả hai thanh pixel nằm trong ngưỡng an toàn, rồi sao chép đoạn thẻ HTML đã thoát ký tự."
+  ],
+  "example": "Tiêu đề \"Free Image Compressor Online — Shrink PNG & JPG | Lumi\" dài 54 ký tự nhưng chiếm 540 px (93% giới hạn 580 px của Google), hiển thị trọn vẹn. Mô tả 132 ký tự chiếm 847 px (92% giới hạn 920 px trên máy tính), còn trên di động (680 px) bị cắt ở ranh giới từ còn 652 px và kết thúc bằng \"compare …\".",
+  "faqs": [
+    {
+      "q": "Vì sao đo theo pixel chính xác hơn đếm số ký tự cho thẻ tiêu đề SEO?",
+      "a": "Google hiển thị kết quả bằng font tỉ lệ (Arial 20 px cho tiêu đề, 14 px cho mô tả) chứ không phải font đồng rộng. Mười chữ \"W\" in hoa chiếm tới 189 px, trong khi mười chữ \"i\" thường chỉ có 44 px, nên hai tiêu đề cùng 55 ký tự vẫn có thể bị cắt khác hẳn nhau ở ngưỡng 580 px."
+    },
+    {
+      "q": "Tại sao đôi khi Google vẫn tự viết lại thẻ title hoặc mô tả meta?",
+      "a": "Ngay cả khi văn bản nằm gọn trong giới hạn pixel, Google vẫn có thể thay tiêu đề hoặc trích đoạn khác từ nội dung trang nếu thẻ title lặp từ quá mức, chưa khớp truy vấn tìm kiếm, lặp tên thương hiệu máy móc hoặc khác biệt lớn so với thẻ H1 chính."
+    },
+    {
+      "q": "Ký tự tiếng Trung, Nhật, Hàn (CJK) ảnh hưởng thế nào đến giới hạn pixel?",
+      "a": "Chữ Hán, Nhật, Hàn và dấu câu toàn độ rộng chiếm gần trọn 1 em (khoảng 20 px với tiêu đề 20 px và 14 px với mô tả 14 px) — rộng gần gấp đôi chữ cái Latin trung bình. Vì vậy chỉ khoảng 30 ký tự CJK là đã có thể chạm ngưỡng 580 px của Google."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Nội dung đoạn trích",
+    "titleLabel": "Thẻ tiêu đề (Title)",
+    "titlePlaceholder": "Nhập thẻ tiêu đề SEO của trang…",
+    "urlLabel": "Đường dẫn URL",
+    "urlPlaceholder": "https://example.com/danh-muc/bai-viet",
+    "descriptionLabel": "Mô tả meta",
+    "descriptionPlaceholder": "Viết tóm tắt ngắn gọn, rõ lợi ích để tăng tỉ lệ nhấp…",
+    "dateLabel": "Ngày xuất bản (tùy chọn)",
+    "datePlaceholder": "VD: 19 thg 4, 2026",
+    "dateHint": "Hiển thị trước mô tả và tính thẳng vào ngân sách pixel của đoạn trích.",
+    "keywordLabel": "Từ khóa chính (tùy chọn)",
+    "keywordPlaceholder": "VD: compress images",
+    "keywordHint": "Các từ khớp trong mô tả xem trước sẽ được tô đậm giống Google.",
+    "loadSample": "Nạp mẫu",
+    "clearAll": "Xóa hết",
+    "previewHeading": "Xem trước Google SERP",
+    "deviceGroupLabel": "Thiết bị xem trước",
+    "deviceDesktop": "Máy tính",
+    "deviceMobile": "Di động",
+    "themeGroupLabel": "Nền xem trước",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "titleBudgetLabel": "Độ rộng tiêu đề",
+    "descriptionBudgetLabel": "Độ rộng mô tả",
+    "desktopLimitNote": "Giới hạn máy tính",
+    "mobileLimitNote": "Giới hạn di động",
+    "charsUnit": "ký tự",
+    "pxUnit": "px",
+    "targetRangeLabel": "Mục tiêu",
+    "dateDeductionLabel": "Tiền tố ngày",
+    "statusEmpty": "Trống",
+    "statusShort": "Hơi ngắn",
+    "statusGood": "Vừa đẹp",
+    "statusOver": "Bị cắt",
+    "truncatedWarningTitle": "Tiêu đề vượt quá giới hạn pixel và đã bị cắt trong bản xem trước.",
+    "truncatedWarningDesc": "Mô tả vượt quá giới hạn pixel và đã bị cắt trong bản xem trước.",
+    "emptyTitlePreview": "Tiêu đề trang của bạn sẽ hiển thị tại đây",
+    "emptyDescPreview": "Đoạn mô tả meta sẽ hiển thị tại đây. Hãy nêu rõ giá trị chính và chèn từ khóa tự nhiên.",
+    "emptyUrlPreview": "example.com › trang-cua-ban",
+    "menuAriaLabel": "Tùy chọn kết quả",
+    "exportHeading": "Thẻ meta HTML",
+    "copyHtml": "Chép thẻ HTML",
+    "errUrlInvalid": "Hãy nhập URL http(s) hợp lệ (ví dụ https://runlumi.app/webapps/image-compressor).",
+    "errTitleTooLong": "Tiêu đề vượt quá độ dài nhập tối đa và đã được giới hạn lại.",
+    "errDescriptionTooLong": "Mô tả vượt quá độ dài nhập tối đa và đã được giới hạn lại."
+  }
+}

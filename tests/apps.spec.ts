@@ -765,6 +765,57 @@ test('SVG color replacer detects 4 colors, converts to currentColor, and exports
   const file = await download(page, /Download .svg/);
   expect(file.toString()).toContain('currentColor');
 });
+test('subnet CIDR calculator parses IPv4 /24, switches to IPv6 /48, and exports CSV', async ({ page }) => {
+  await open(page, '/subnet-cidr-calculator');
+  await expect(page.locator('.stat').first()).toContainText('192.168.1.0');
+  await expect(page.locator('.stat').nth(3)).toContainText('254');
+  await page.getByRole('button', { name: 'IPv6 site 2001:db8::/48', exact: true }).click();
+  await expect(page.locator('.stat').first()).toContainText('2001:db8::/48');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('2001:db8');
+});
+test('subtitle CPS checker flags Netflix sample issues and exports CSV QA report', async ({ page }) => {
+  await open(page, '/subtitle-cps-checker');
+  await expect(page.locator('.stat').first()).toContainText('60%');
+  await expect(page.locator('.stat').nth(4)).toContainText('23.3');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('CPS');
+});
+test('gitignore generator selects default stacks and downloads .gitignore', async ({ page }) => {
+  await open(page, '/gitignore-generator');
+  await expect(page.locator('.stat').first()).toContainText('4');
+  await expect(page.locator('pre.output')).toContainText('node_modules');
+  const file = await download(page, /Download .gitignore/);
+  expect(file.toString()).toContain('.env');
+});
+test('Bayes theorem calculator solves base-rate example with SVG diagram', async ({ page }) => {
+  await open(page, '/bayes-theorem-calculator');
+  await expect(page.locator('.stat').first()).toContainText('16.67%');
+  await expect(page.locator('.stat').nth(1)).toContainText('5.94%');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+});
+test('drip irrigation calculator computes 30-min runtime and exports CSV plan', async ({ page }) => {
+  await open(page, '/drip-irrigation-calculator');
+  await expect(page.locator('.stat')).toContainText('30');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('Vegetable Bed');
+});
+test('SERP snippet preview measures pixel width and exports escaped meta tags', async ({ page }) => {
+  await open(page, '/serp-snippet-preview');
+  await expect(page.locator('[role="progressbar"]').first()).toBeVisible();
+  await expect(page.locator('pre.output')).toContainText('<meta name="description"');
+});
+test('aquarium calculator computes 40 gal Breeder net volume, weight, and heater W', async ({ page }) => {
+  await open(page, '/aquarium-volume-calculator');
+  await expect(page.locator('.stat').first()).toContainText('34.41');
+  await expect(page.locator('.stat').nth(1)).toContainText('404.5');
+  await expect(page.locator('.stat').nth(2)).toContainText('150');
+});
+test('sourdough calculator computes 885 g loaf at exact 75% true hydration', async ({ page }) => {
+  await open(page, '/sourdough-calculator');
+  await expect(page.locator('.stat').first()).toContainText('885');
+  await expect(page.locator('.stat').nth(1)).toContainText('75');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

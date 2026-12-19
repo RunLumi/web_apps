@@ -1,0 +1,59 @@
+{
+  "name": "Trình tạo tệp .gitignore theo công nghệ",
+  "title": "Tạo tệp .gitignore cho Node.js, Python, Rust, Docker và IDE",
+  "summary": "Kết hợp 30 mẫu .gitignore chuẩn, tự lọc trùng lặp, thêm quy tắc riêng và tải xuống ngay.",
+  "description": "Tạo tệp .gitignore sạch gọn ngay trên trình duyệt từ 30 mẫu chọn lọc cho Node.js, TypeScript, Python, Go, Rust, Docker, Terraform, VS Code, JetBrains, macOS, Windows, Linux và tệp bí mật .env. Lọc quy tắc trùng lặp, chèn mẫu tùy chỉnh, sao chép hoặc tải trực tiếp tệp .gitignore.",
+  "keywords": "tao file gitignore mau gitignore nodejs python rust docker terraform vscode env bi mat git",
+  "steps": [
+    "Chọn một bộ mẫu nhanh hoặc tìm kiếm và bật/tắt bất kỳ mẫu nào trong 30 công nghệ thuộc 4 nhóm: ngôn ngữ, framework, IDE, hệ điều hành & bảo mật.",
+    "Nhập thêm các mẫu riêng của dự án vào ô quy tắc tùy chỉnh (nếu cần) và bật lọc trùng lặp để loại bỏ dòng lặp nhưng vẫn giữ tiêu đề từng mục.",
+    "Kiểm tra bản xem trước .gitignore cùng số lượng quy tắc, sau đó sao chép vào clipboard hoặc tải xuống tệp .gitignore."
+  ],
+  "example": "Khi chọn bộ mẫu Monorepo Full-Stack (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows và .env / Secrets), công cụ gộp 8 mẫu với tổng cộng 101 quy tắc gốc. Khi bật lọc trùng lặp, 10 dòng lặp (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log và *.pid) được loại bỏ nhưng vẫn giữ nguyên tiêu đề từng mục, còn lại 91 quy tắc duy nhất trên 106 dòng và giữ nguyên !.env.example ngay sau .env.*.",
+  "faqs": [
+    {
+      "q": "Đã thêm tệp vào .gitignore nhưng Git vẫn theo dõi tệp đó, xử lý thế nào?",
+      "a": "Quy tắc trong .gitignore chỉ áp dụng cho tệp chưa được Git theo dõi. Với tệp đã commit trước đó, hãy chạy `git rm --cached duong/dan/tep` (hoặc `git rm -r --cached duong/dan/thu-muc` cho thư mục) rồi commit lại. Tệp vẫn còn trên máy nhưng Git sẽ ngừng theo dõi các thay đổi tiếp theo."
+    },
+    {
+      "q": "Vì sao nên bỏ qua .env nhưng vẫn giữ lại .env.example?",
+      "a": "Tệp .env thường chứa khóa API, chuỗi kết nối cơ sở dữ liệu và mã bí mật tuyệt đối không nên đưa lên lịch sử Git. Ngược lại, .env.example chỉ chứa giá trị mẫu giúp đồng đội và CI/CD biết cần khai báo biến nào. Trình tạo luôn đặt !.env.example, !.env.sample và !.env.template ngay sau .env.* để giữ lại các tệp mẫu."
+    },
+    {
+      "q": "Nên đặt quy tắc trong .gitignore toàn cục hay .gitignore của repository?",
+      "a": "Các thư mục build, phụ thuộc và tệp sinh ra bởi framework (như node_modules/, dist/, __pycache__/, target/) nên nằm trong .gitignore của repository để cả nhóm dùng chung. Còn tệp rác của hệ điều hành hoặc cấu hình cá nhân từ trình soạn thảo (như .DS_Store, Thumbs.db, tệp swap của Vim) nên đưa vào tệp ignore toàn cục bằng lệnh `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Tìm kiếm công nghệ",
+    "searchPlaceholder": "Node, Python, VS Code, Docker...",
+    "presetsHeading": "Bộ mẫu nhanh",
+    "presetJsTsWeb": "Ứng dụng Web JS/TS",
+    "presetPythonDataApi": "Python Dữ liệu / API",
+    "presetRustCli": "Công cụ CLI Rust",
+    "presetFullstackMonorepo": "Monorepo Full-Stack",
+    "templatesHeading": "Chọn công nghệ",
+    "selectDefault": "Khôi phục mặc định",
+    "clearAll": "Bỏ chọn tất cả",
+    "noSearchMatches": "Không tìm thấy mẫu nào phù hợp.",
+    "groupLanguages": "Ngôn ngữ & Runtime",
+    "groupFrameworks": "Framework & Build",
+    "groupIdes": "IDE & Trình soạn thảo",
+    "groupOs": "Hệ điều hành & Bí mật",
+    "customRulesLabel": "Quy tắc tùy chỉnh (mỗi dòng một mẫu)",
+    "customRulesPlaceholder": "# Mẫu bỏ qua riêng cho dự án\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Hỗ trợ chú thích #, dấu / cuối cho thư mục và ! để giữ lại tệp.",
+    "deduplicateLabel": "Loại bỏ quy tắc trùng lặp",
+    "outputHeading": "Nội dung .gitignore",
+    "previewLabel": "Xem trước .gitignore",
+    "statTemplates": "Mẫu đã chọn",
+    "statRules": "Quy tắc",
+    "statDuplicates": "Trùng lặp đã lọc",
+    "statLines": "Tổng dòng",
+    "selectedHeading": "Đang chọn",
+    "noSelected": "Chưa chọn",
+    "emptyState": "Chọn ít nhất một công nghệ hoặc nhập quy tắc tùy chỉnh để tạo tệp .gitignore.",
+    "errorCustomTooLong": "Quy tắc tùy chỉnh vượt quá giới hạn 4.000 ký tự.",
+    "errorTooManyTemplates": "Chỉ có thể chọn tối đa 30 mẫu cùng lúc."
+  }
+}

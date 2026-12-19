@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 84 |
+| Published apps | 92 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 84 |
-| Ideas without a mapped shipped app | 416 |
+| Ideas related to shipped apps | 92 |
+| Ideas without a mapped shipped app | 408 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -111,6 +111,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Weekly timecard calculator | [/timecard-calculator](https://runlumi.app/webapps/timecard-calculator) · [manifest](../src/apps/timecard-calculator/meta.ts) | Timers & productivity | Published | EN, VI | [#488](#idea-488) |
 | DCA vs. lump sum simulator | [/dca-calculator](https://runlumi.app/webapps/dca-calculator) · [manifest](../src/apps/dca-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#311](#idea-311) |
 | SVG color replacer | [/svg-color-replacer](https://runlumi.app/webapps/svg-color-replacer) · [manifest](../src/apps/svg-color-replacer/meta.ts) | Images & graphics | Published | EN, VI | [#84](#idea-84) |
+| IPv4 / IPv6 subnet & CIDR | [/subnet-cidr-calculator](https://runlumi.app/webapps/subnet-cidr-calculator) · [manifest](../src/apps/subnet-cidr-calculator/meta.ts) | Developer & data | Published | EN, VI | [#176](#idea-176) |
+| Subtitle CPS QA checker | [/subtitle-cps-checker](https://runlumi.app/webapps/subtitle-cps-checker) · [manifest](../src/apps/subtitle-cps-checker/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#122](#idea-122) |
+| .gitignore stack generator | [/gitignore-generator](https://runlumi.app/webapps/gitignore-generator) · [manifest](../src/apps/gitignore-generator/meta.ts) | Developer & data | Published | EN, VI | [#181](#idea-181) |
+| Bayes' theorem calculator | [/bayes-theorem-calculator](https://runlumi.app/webapps/bayes-theorem-calculator) · [manifest](../src/apps/bayes-theorem-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#414](#idea-414) |
+| Drip irrigation calculator | [/drip-irrigation-calculator](https://runlumi.app/webapps/drip-irrigation-calculator) · [manifest](../src/apps/drip-irrigation-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#392](#idea-392) |
+| Google SERP snippet preview | [/serp-snippet-preview](https://runlumi.app/webapps/serp-snippet-preview) · [manifest](../src/apps/serp-snippet-preview/meta.ts) | Timers & productivity | Published | EN, VI | [#276](#idea-276) |
+| Aquarium volume & heater | [/aquarium-volume-calculator](https://runlumi.app/webapps/aquarium-volume-calculator) · [manifest](../src/apps/aquarium-volume-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#394](#idea-394) |
+| Sourdough hydration calculator | [/sourdough-calculator](https://runlumi.app/webapps/sourdough-calculator) · [manifest](../src/apps/sourdough-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#371](#idea-371) |
 
 ## Idea backlog
 
@@ -258,7 +266,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-119"></a>119 | SRT Subtitle Time Shifter & Sync Fixer | [Covered](../src/apps/subtitle-shifter/meta.ts) — Covered by the shipped SRT shifter | EN, VI in existing tool |
 | <a id="idea-120"></a>120 | SRT to VTT / TXT Subtitle Converter | Idea | Not built |
 | <a id="idea-121"></a>121 | VTT to SRT Converter | Idea | Not built |
-| <a id="idea-122"></a>122 | Subtitle Line Length & Reading Speed (CPS) Checker | Idea | Not built |
+| <a id="idea-122"></a>122 | Subtitle Line Length & Reading Speed (CPS) Checker | [Covered](../src/apps/subtitle-cps-checker/meta.ts) — Covered by the shipped SRT/VTT CPS & line-length QA checker (Netflix/BBC/YouTube presets, tag stripping & CSV report). | EN, VI in existing tool |
 | <a id="idea-123"></a>123 | Merge Two SRT Files into Dual-Language Subtitles | [Covered](../src/apps/dual-subtitle-merger/meta.ts) — Covered by the shipped dual-language SRT/VTT merger (overlap/timeline matching, offset shift, italic/color tags & local file import). | EN, VI in existing tool |
 | <a id="idea-124"></a>124 | Strip Timestamps from Subtitles to Clean Transcript | Idea | Not built |
 | <a id="idea-125"></a>125 | Podcast Chapter Timestamp Formatter | [Covered](../src/apps/podcast-chapter-formatter/meta.ts) — Covered by the shipped podcast chapter timestamp formatter (YouTube, Podcasting 2.0 JSON, Podlove XML, Markdown, offset & validation). | EN, VI in existing tool |
@@ -317,12 +325,12 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-173"></a>173 | HMAC Signature Generator & Verifier | [Covered](../src/apps/hmac-generator/meta.ts) — Covered by the shipped HMAC generator & verifier | EN, VI in existing tool |
 | <a id="idea-174"></a>174 | Bcrypt / Argon2 Hash Tester (WASM) | Idea | Not built |
 | <a id="idea-175"></a>175 | Unix Timestamp to Human Date & ISO-8601 Converter | Idea | Not built |
-| <a id="idea-176"></a>176 | IPv4 / IPv6 Subnet & CIDR Range Calculator | Idea | Not built |
+| <a id="idea-176"></a>176 | IPv4 / IPv6 Subnet & CIDR Range Calculator | [Covered](../src/apps/subnet-cidr-calculator/meta.ts) — Covered by the shipped IPv4 & 128-bit BigInt IPv6 CIDR calculator (RFC 3021, RFC 5952, subnet splitter & CSV export). | EN, VI in existing tool |
 | <a id="idea-177"></a>177 | Linux Chmod Permission Calculator (Symbolic & Octal) | Idea | Not built |
 | <a id="idea-178"></a>178 | HTTP Status Code Quick Lookup & Reference | Idea | Not built |
 | <a id="idea-179"></a>179 | cURL Command to Fetch / Axios / Python Requests Converter | Idea | Not built |
 | <a id="idea-180"></a>180 | `.env` File Parser, Validator & Example Masker | Idea | Not built |
-| <a id="idea-181"></a>181 | `.gitignore` Stack File Generator | Idea | Not built |
+| <a id="idea-181"></a>181 | `.gitignore` Stack File Generator | [Covered](../src/apps/gitignore-generator/meta.ts) — Covered by the shipped `.gitignore` generator (30 curated stacks, combo presets, dedupe & `.env.example`-safe rules). | EN, VI in existing tool |
 | <a id="idea-182"></a>182 | `docker-compose.yml` Visual Builder & Validator | Idea | Not built |
 | <a id="idea-183"></a>183 | Nginx / Caddy Reverse Proxy Config Generator | [Covered](../src/apps/reverse-proxy-config/meta.ts) — Covered by the shipped Nginx & Caddy reverse proxy config generator (HTTPS/HSTS, WebSocket, security headers, extra routes & injection guards). | EN, VI in existing tool |
 | <a id="idea-184"></a>184 | Content-Security-Policy (CSP) Header Builder | Idea | Not built |
@@ -427,7 +435,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-273"></a>273 | Lorem Ipsum & Niche Placeholder Text Generator | Idea | Not built |
 | <a id="idea-274"></a>274 | Roman Numeral to Arabic Number Converter | Idea | Not built |
 | <a id="idea-275"></a>275 | Number to English Words Speller (Check Writing Helper) | [Covered](../src/apps/number-to-words/meta.ts) — Covered by the shipped BigInt number-to-English-words speller (check writing, currency, cardinal & ordinal modes). | EN, VI in existing tool |
-| <a id="idea-276"></a>276 | Google SERP Title & Meta Description Pixel Width Previewer | Idea | Not built |
+| <a id="idea-276"></a>276 | Google SERP Title & Meta Description Pixel Width Previewer | [Covered](../src/apps/serp-snippet-preview/meta.ts) — Covered by the shipped Google SERP pixel-width previewer (desktop/mobile, light/dark, CJK-aware widths & escaped meta tags). | EN, VI in existing tool |
 | <a id="idea-277"></a>277 | Complete HTML Meta Tag & Open Graph Generator | Idea | Not built |
 | <a id="idea-278"></a>278 | JSON-LD Schema Markup Generator (FAQ, Article, Product, LocalBusiness) | Idea | Not built |
 | <a id="idea-279"></a>279 | `robots.txt` Generator & Path Match Tester | Idea | Not built |
@@ -532,7 +540,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-368"></a>368 | Baby Growth Percentile Reference Tracker | Idea | Not built |
 | <a id="idea-369"></a>369 | Dog & Cat Age to Human Years Calculator | Idea | Not built |
 | <a id="idea-370"></a>370 | Pet Daily Calorie & Kibble Portion Calculator | Idea | Not built |
-| <a id="idea-371"></a>371 | Sourdough Baker's Percentage & Hydration Calculator | Idea | Not built |
+| <a id="idea-371"></a>371 | Sourdough Baker's Percentage & Hydration Calculator | [Covered](../src/apps/sourdough-calculator/meta.ts) — Covered by the shipped sourdough baker's percentage calculator (starter flour/water accounting, blend split & levain build ratio). | EN, VI in existing tool |
 | <a id="idea-372"></a>372 | Pizza Dough Ball Weight & Fermentation Schedule Calculator | Idea | Not built |
 | <a id="idea-373"></a>373 | Pour-Over Coffee Ratio, Grind & Bloom Timer | [Related](../src/apps/pour-over-coffee/meta.ts) — Related; ratio and timer exist, grind guidance remains unverified | EN, VI in existing tool; remainder not built |
 | <a id="idea-374"></a>374 | Espresso Extraction Yield & Brew Ratio Calculator | Idea | Not built |
@@ -553,9 +561,9 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-389"></a>389 | Electricity Cost & Appliance kWh Usage Calculator | Idea | Not built |
 | <a id="idea-390"></a>390 | Solar Panel Array, Battery Bank & Inverter Sizer | Idea | Not built |
 | <a id="idea-391"></a>391 | Rainwater Harvesting Roof Catchment Estimator | Idea | Not built |
-| <a id="idea-392"></a>392 | Drip Irrigation Emitter Flow & Runtime Calculator | Idea | Not built |
+| <a id="idea-392"></a>392 | Drip Irrigation Emitter Flow & Runtime Calculator | [Covered](../src/apps/drip-irrigation-calculator/meta.ts) — Covered by the shipped drip irrigation flow & runtime calculator (imperial/metric, multi-group zones, pipe capacity warning & CSV). | EN, VI in existing tool |
 | <a id="idea-393"></a>393 | Garden Plant Spacing & Raised Bed Yield Planner | Idea | Not built |
-| <a id="idea-394"></a>394 | Aquarium Water Volume, Glass Weight & Heater Sizer | Idea | Not built |
+| <a id="idea-394"></a>394 | Aquarium Water Volume, Glass Weight & Heater Sizer | [Covered](../src/apps/aquarium-volume-calculator/meta.ts) — Covered by the shipped aquarium volume, floor-load weight & heater sizer (4 shapes, fresh/saltwater, substrate displacement). | EN, VI in existing tool |
 | <a id="idea-395"></a>395 | Tire Size Diameter & Speedometer Error Comparator | Idea | Not built |
 | <a id="idea-396"></a>396 | Fuel Economy (MPG / L per 100km) & Road Trip Gas Splitter | Idea | Not built |
 | <a id="idea-397"></a>397 | EV Charging Time & Cost per Mile Calculator | Idea | Not built |
@@ -580,7 +588,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-411"></a>411 | Confidence Interval & Margin of Error Calculator | Idea | Not built |
 | <a id="idea-412"></a>412 | Normal Distribution Bell Curve Visualizer | Idea | Not built |
 | <a id="idea-413"></a>413 | Permutation (nPr) & Combination (nCr) Calculator | [Covered](../src/apps/combinatorics-calculator/meta.ts) — Covered by the shipped exact BigInt combinatorics calculator (`C(n,r)`, `P(n,r)`, with/without repetition, factorials & steps up to `n=500`). | EN, VI in existing tool |
-| <a id="idea-414"></a>414 | Bayes' Theorem Interactive Probability Calculator | Idea | Not built |
+| <a id="idea-414"></a>414 | Bayes' Theorem Interactive Probability Calculator | [Covered](../src/apps/bayes-theorem-calculator/meta.ts) — Covered by the shipped Bayes' theorem calculator (natural frequency 2×2 table, PPV/NPV, LR+/LR− & SVG area diagram). | EN, VI in existing tool |
 | <a id="idea-415"></a>415 | Triangle Geometry Solver (SSS/SAS/ASA + Area) | [Covered](../src/apps/triangle-solver/meta.ts) — Covered by the shipped Triangle solver | EN, VI in existing tool |
 | <a id="idea-416"></a>416 | Circle Arc, Sector, Chord & Circumference Calculator | Idea | Not built |
 | <a id="idea-417"></a>417 | 3D Volume & Surface Area Calculator (Cylinder/Cone/Sphere) | Idea | Not built |

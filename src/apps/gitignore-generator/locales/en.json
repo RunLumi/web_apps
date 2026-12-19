@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore Stack File Generator",
+  "title": ".gitignore Generator for Node.js, Python, Rust, Docker, and IDEs",
+  "summary": "Combine 30 curated .gitignore templates with deduplication, custom rules, search, and instant download.",
+  "description": "Generate clean .gitignore files locally in your browser from 30 curated templates covering Node.js, TypeScript, Python, Go, Rust, Docker, Terraform, VS Code, JetBrains, macOS, Windows, Linux, and .env secrets. Deduplicate overlapping rules, append custom patterns, and copy or download your .gitignore.",
+  "keywords": "gitignore generator gitignore template nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Choose a quick combo preset or search and toggle any of the 30 curated templates across languages, frameworks, IDEs, operating systems, and secrets.",
+    "Optionally add project-specific rules in the custom patterns box and keep deduplication enabled to strip overlapping entries while preserving section headers.",
+    "Review the generated .gitignore preview and rule counts, then copy the output to your clipboard or download the .gitignore file directly."
+  ],
+  "example": "Selecting the Full-Stack Monorepo preset (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows, and .env / Secrets) combines 8 templates and 101 raw rules. With deduplication enabled, 10 overlapping entries (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log, and *.pid) are removed while preserving section headers, yielding 91 unique rules across 106 lines and keeping !.env.example tracked right after .env.*.",
+  "faqs": [
+    {
+      "q": "A file is listed in .gitignore, but Git still tracks it. How do I fix that?",
+      "a": "Adding a pattern to .gitignore only affects untracked files. To stop tracking a file that was already committed while keeping it on your disk, run `git rm --cached path/to/file` (or `git rm -r --cached path/to/dir` for a folder), then commit the change. Future edits to that file will be ignored."
+    },
+    {
+      "q": "Why should I ignore .env files while keeping .env.example committed?",
+      "a": "Real .env files often hold API keys, database URLs, and private tokens that must never enter Git history. Committing a sanitized .env.example with placeholder values documents every required variable for teammates and CI pipelines. This generator places !.env.example, !.env.sample, and !.env.template right after .env.* so your sample files stay tracked."
+    },
+    {
+      "q": "What should go in a global .gitignore versus a repository .gitignore?",
+      "a": "Put project-specific build artifacts, dependency folders, and shared framework outputs (like node_modules/, dist/, __pycache__/, and target/) in the repository's .gitignore so every contributor shares the same rules. Put personal editor files or OS noise (like .DS_Store, Thumbs.db, or Vim swap files) in a global ignore file configured via `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Search stacks",
+    "searchPlaceholder": "Node, Python, VS Code, Docker...",
+    "presetsHeading": "Quick presets",
+    "presetJsTsWeb": "JS/TS Web App",
+    "presetPythonDataApi": "Python Data/API",
+    "presetRustCli": "Rust CLI",
+    "presetFullstackMonorepo": "Full-Stack Monorepo",
+    "templatesHeading": "Stack templates",
+    "selectDefault": "Reset defaults",
+    "clearAll": "Clear all",
+    "noSearchMatches": "No templates match your search.",
+    "groupLanguages": "Languages & Runtimes",
+    "groupFrameworks": "Frameworks & Build",
+    "groupIdes": "IDEs & Editors",
+    "groupOs": "OS & Secrets",
+    "customRulesLabel": "Custom patterns (one per line)",
+    "customRulesPlaceholder": "# Project-specific ignores\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Supports # comments, trailing / for directories, and ! to re-include files.",
+    "deduplicateLabel": "Deduplicate overlapping rules",
+    "outputHeading": "Generated .gitignore",
+    "previewLabel": ".gitignore preview",
+    "statTemplates": "Templates",
+    "statRules": "Rules",
+    "statDuplicates": "Duplicates removed",
+    "statLines": "Lines",
+    "selectedHeading": "Selected",
+    "noSelected": "None",
+    "emptyState": "Select one or more stack templates or add custom patterns to generate your .gitignore file.",
+    "errorCustomTooLong": "Custom patterns exceed the 4,000-character limit.",
+    "errorTooManyTemplates": "You can select up to 30 templates at once."
+  }
+}
