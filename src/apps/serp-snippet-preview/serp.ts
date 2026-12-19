@@ -202,8 +202,8 @@ export function getCharWidthPx(char: string, font: SerpFont): number {
 
   const scale = font === 'title' ? 1 : SNIPPET_SCALE;
 
-  if (char === '\t') return ARIAL_20PX_WIDTH[' '] * 4 * scale;
-  if (char === '\r' || char === '\n') return ARIAL_20PX_WIDTH[' '] * scale;
+  if (char === '\t') return ARIAL_20PX_WIDTHS[' '] * 4 * scale;
+  if (char === '\r' || char === '\n') return ARIAL_20PX_WIDTHS[' '] * scale;
 
   const direct = ARIAL_20PX_WIDTHS[char];
   if (direct !== undefined) return direct * scale;

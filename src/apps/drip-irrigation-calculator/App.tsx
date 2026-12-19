@@ -683,9 +683,9 @@ export default function App({ lang, ui, common }: AppProps) {
               />
             </div>
           </div>
-        ) : (
+        ) : !outcome.ok ? (
           <p role="alert">{ui[errorMessageKey(outcome.error)]}</p>
-        )}
+        ) : null}
       </div>
     </div>
   );
