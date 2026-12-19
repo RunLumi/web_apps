@@ -7,7 +7,7 @@
   "steps": [
     "Mở tệp SRT dạng UTF-8 tối đa 1 MB hoặc dán nội dung.",
     "Nhập độ lệch theo mili giây. Dùng số âm để phụ đề hiện sớm hơn.",
-    "Kiểm tra vài dòng đầu, lưu tệp SRT rồi xem thử với video."
+    "Kiểm tra các dòng bị bỏ hoặc rút ngắn, tải tệp SRT rồi xem thử với video."
   ],
   "example": "Nếu phụ đề hiện lúc 00:00:03,250 nhưng lời thoại bắt đầu lúc 00:00:02,500, nhập −750 ms. Các dòng sẽ hiện sớm hơn 0,75 giây.",
   "faqs": [
@@ -28,6 +28,11 @@
     "offsetLabel": "Độ lệch (ms)",
     "shiftedHeading": "Phụ đề đã chỉnh",
     "cues": "dòng",
-    "removed": "dòng bị bỏ"
+    "removed": "dòng bị bỏ",
+    "clipped": "dòng bị rút ngắn",
+    "review": "Các thay đổi ở đầu video",
+    "dropped": "Đã bỏ",
+    "approve": "Áp dụng các thay đổi này cho tệp tải xuống",
+    "empty": "Không còn dòng phụ đề nào. Hãy điều chỉnh độ lệch âm về gần 0 hơn."
   }
 }

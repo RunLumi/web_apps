@@ -7,7 +7,7 @@
   "steps": [
     "Open a UTF-8 SRT file up to 1 MB or paste its contents.",
     "Enter a signed offset in milliseconds. Use a negative value to show subtitles earlier.",
-    "Check the first shifted cues, then save the SRT and test it with your video."
+    "Review any removed or shortened cues, download the SRT and check it with the video."
   ],
   "example": "If a cue starts at 00:00:03,250 but speech starts at 00:00:02,500, enter −750 ms. Every cue moves 0.75 seconds earlier.",
   "faqs": [
@@ -28,6 +28,11 @@
     "offsetLabel": "Offset (ms)",
     "shiftedHeading": "Shifted subtitles",
     "cues": "cues",
-    "removed": "removed"
+    "removed": "removed",
+    "clipped": "shortened",
+    "review": "Changes at the start of the video",
+    "dropped": "Removed",
+    "approve": "Apply these changes to the download",
+    "empty": "No subtitles remain. Reduce the negative offset."
   }
 }

@@ -20,18 +20,28 @@ export function shift(s: string, offset: number) {
   if (!Number.isInteger(offset) || Math.abs(offset) > 86400000) throw Error('offset');
   if (s.length > 1e6 || new TextEncoder().encode(s).length > 1e6) throw Error('size');
   const out: string[] = [];
+  const changes: { id: string; before: string; after: string | null }[] = [];
+  let position = 0;
   let removed = 0;
   for (const block of s
     .replace(/\r\n?/g, '\n')
     .trim()
     .split(/\n[ \t]*\n+/)) {
     const lines = block.split('\n');
-    if (/^\d+\s*$/.test(lines[0])) lines.shift();
+    position++;
+    const id = /^\d+\s*$/.test(lines[0]) ? lines.shift()!.trim() : String(position);
     const timing = /^(\S+)\s+-->\s+(\S+)(.*)$/.exec(lines.shift()?.trim() || '');
     if (!timing || !lines.length || lines.some((line) => line.includes('-->'))) throw Error('format');
     const start = parse(timing[1]) + offset;
     const end = parse(timing[2]) + offset;
     if (end <= start) throw Error('format');
+    if (start < 0) {
+      changes.push({
+        id,
+        before: timing[1] + ' – ' + timing[2],
+        after: end <= 0 ? null : format(0) + ' – ' + format(end),
+      });
+    }
     if (end <= 0) {
       removed++;
       continue;
@@ -45,6 +55,8 @@ export function shift(s: string, offset: number) {
     );
   }
   return {
+    changes,
+    clipped: changes.length - removed,
     removed,
     count: out.length,
     preview: out.slice(0, 3).join('\n\n').slice(0, 1200),

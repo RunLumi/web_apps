@@ -6,12 +6,7 @@ import { shift } from '../src/apps/subtitle-shifter/shift.ts';
 import { recipe } from '../src/apps/pour-over-coffee/recipe.ts';
 import { pace, mile } from '../src/apps/running-pace/pace.ts';
 import { teams } from '../src/apps/team-generator/teams.ts';
-import {
-  adsenseLocaleIds,
-  locales,
-  rtlLocaleIds,
-  tier4LocaleIds,
-} from '../src/lib/i18n/locales.ts';
+import { adsenseLocaleIds, locales, rtlLocaleIds, tier4LocaleIds } from '../src/lib/i18n/locales.ts';
 import {
   categoryIds,
   directories,
@@ -197,6 +192,15 @@ test('subtitles before zero drop and those crossing zero clip and renumber', () 
   const s = '1\n00:00:00,100 --> 00:00:00,500\nOne\n\n2\n00:00:00,700 --> 00:00:01,500\nTwo';
   const r = shift(s, -750);
   assert.equal(r.removed, 1);
+  assert.equal(r.clipped, 1);
+  assert.deepEqual(
+    r.changes.map((c) => [c.id, c.after]),
+    [
+      ['1', null],
+      ['2', '00:00:00,000 – 00:00:00,750'],
+    ],
+  );
+  assert.deepEqual(shift(s, -100).changes, []);
   assert.equal(r.text, '1\r\n00:00:00,000 --> 00:00:00,750\r\nTwo\r\n');
   assert.equal(shift(s, -2000).text, '');
   assert.throws(() => shift(s, 0.1), /offset/);
