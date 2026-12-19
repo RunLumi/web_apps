@@ -1,0 +1,78 @@
+{
+  "name": "Tính công suất điều hòa (BTU / HP)",
+  "title": "Tính công suất điều hòa BTU, HP (ngựa) & kW theo diện tích phòng",
+  "summary": "Tính nhanh công suất máy lạnh theo chuẩn ENERGY STAR dựa trên diện tích, chiều cao trần, hướng nắng, số người, phòng bếp và độ cách nhiệt.",
+  "description": "Công cụ chọn công suất điều hòa treo tường, âm trần hoặc di động theo mét (m) hoặc feet (ft). Trả về chính xác mức BTU/h, cỡ máy tiêu chuẩn đề xuất, kW lạnh, tấn lạnh và số ngựa (HP) phổ biến tại Việt Nam.",
+  "keywords": "tính công suất điều hòa tính btu máy lạnh chọn điều hòa theo diện tích phòng bao nhiêu ngựa hp quy đổi btu sang hp",
+  "steps": [
+    "Chọn hệ đơn vị Mét (m) hoặc Hệ Anh (ft), sau đó nhập chiều dài, chiều rộng, chiều cao trần và số người thường xuyên ở trong phòng.",
+    "Chọn mức độ đón nắng và khả năng cách nhiệt của tường/kính, rồi đánh dấu ô phòng bếp nếu khu vực có nấu nướng thường xuyên.",
+    "Xem cỡ máy điều hòa tiêu chuẩn đề xuất, đối chiếu các đơn vị BTU/h, kW, tấn lạnh, HP (ngựa) và sao chép bảng phân tích chi tiết."
+  ],
+  "example": "Với căn phòng 15 ft × 20 ft (300 sq ft / 27,9 m²), trần tiêu chuẩn 8 ft, nắng trung bình, 2 người sử dụng, không phải bếp và cách nhiệt trung bình: công suất nền theo chuẩn ENERGY STAR là 7.000 BTU/h, không phát sinh cộng trừ thêm nên tải lạnh tính toán đúng bằng 7.000 BTU/h (2,05 kW, 0,58 tấn lạnh, ~0,78 HP). Làm tròn lên cỡ máy thương mại gần nhất sẽ đề xuất điều hòa 8.000 BTU/h.",
+  "faqs": [
+    {
+      "q": "Tại Việt Nam quy đổi từ BTU sang HP (ngựa) như thế nào?",
+      "a": "Người dùng thường quy ước gần đúng 1 HP ≈ 9.000 BTU/h để dễ chọn máy treo tường dân dụng. Ví dụ, máy 1,5 HP tương ứng khoảng 12.000–13.500 BTU/h, máy 2 HP khoảng 18.000 BTU/h và máy 2,5 HP khoảng 24.000 BTU/h."
+    },
+    {
+      "q": "Vì sao nên làm tròn lên cỡ máy tiêu chuẩn gần nhất?",
+      "a": "Các hãng điều hòa chỉ sản xuất theo những mốc công suất cố định như 6.000, 8.000, 9.000, 12.000 hay 18.000 BTU/h. Làm tròn lên giúp máy làm mát nhanh vào những ngày nắng gắt mà không bị quá tải liên tục, đồng thời tránh mua máy quá dư công suất gây ẩm phòng và tốn điện."
+    },
+    {
+      "q": "Tại sao phòng bếp lại cần cộng thêm 4.000 BTU/h?",
+      "a": "Bếp nấu, lò nướng, tủ lạnh và hơi nước khi nấu ăn sinh ra lượng nhiệt ẩn rất lớn so với phòng ngủ thông thường. Theo khuyến nghị của ENERGY STAR, cộng thêm 4.000 BTU/h giúp không gian bếp vẫn mát dễ chịu khi hoạt động."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Thông số phòng",
+    "unitsLabel": "Hệ đơn vị",
+    "unitsImperial": "Hệ Anh (ft)",
+    "unitsMetric": "Hệ mét (m)",
+    "lengthLabel": "Chiều dài phòng",
+    "widthLabel": "Chiều rộng phòng",
+    "ceilingHeightLabel": "Chiều cao trần",
+    "occupantsLabel": "Số người sử dụng",
+    "sunLabel": "Mức độ đón nắng",
+    "sunShaded": "Ít nắng / râm mát (-10%)",
+    "sunAverage": "Nắng trung bình (0%)",
+    "sunSunny": "Rất nắng / hướng Tây (+10%)",
+    "insulationLabel": "Khả năng cách nhiệt",
+    "insulationGood": "Cách nhiệt tốt (-5%)",
+    "insulationAverage": "Cách nhiệt trung bình (0%)",
+    "insulationPoor": "Cách nhiệt kém (+15%)",
+    "kitchenLabel": "Là phòng bếp (+4.000 BTU)",
+    "resetDefaults": "Khôi phục mặc định",
+    "resultsHeading": "Kết quả ước tính",
+    "recommendedLabel": "Công suất điều hòa đề xuất",
+    "standardSizeNote": "Làm tròn lên cỡ máy tiêu chuẩn gần nhất",
+    "roomAreaLabel": "Diện tích phòng",
+    "exactBtuLabel": "BTU tính toán",
+    "kwCoolingLabel": "Công suất lạnh (kW)",
+    "tonsCoolingLabel": "Tấn lạnh (ton)",
+    "hpApproxLabel": "Mã lực ước tính (HP / ngựa)",
+    "breakdownHeading": "Chi tiết cộng/trừ BTU",
+    "colFactor": "Yếu tố",
+    "colAdjustment": "Mức điều chỉnh BTU",
+    "rowBaseBtu": "Công suất nền (theo diện tích)",
+    "rowHeightAdj": "Điều chỉnh chiều cao trần",
+    "rowSunAdj": "Điều chỉnh mức đón nắng",
+    "rowOccupantsAdj": "Thêm người (trên 2 người)",
+    "rowKitchenAdj": "Nhiệt lượng phòng bếp",
+    "rowInsulationAdj": "Điều chỉnh cách nhiệt",
+    "rowTotalBtu": "Tổng công suất tính toán",
+    "rowRecommendedBtu": "Cỡ máy tiêu chuẩn gần nhất",
+    "ceilingNoteStandard": "Trần tiêu chuẩn (≤ 8 ft / 2,44 m)",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "sq ft",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "ton",
+    "unitHp": "HP",
+    "summaryTitle": "Tóm tắt tính công suất điều hòa",
+    "copySummaryLabel": "Sao chép tóm tắt",
+    "errorInvalid": "Vui lòng nhập kích thước dương hợp lệ (dài và rộng tối đa 1.000, chiều cao trần tối đa 100) và số người là số nguyên từ 1 đến 500."
+  }
+}

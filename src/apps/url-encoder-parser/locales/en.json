@@ -1,0 +1,63 @@
+{
+  "name": "URL Encoder & Query Parser",
+  "title": "URL Percent Encoder, Decoder & Query String Parser",
+  "summary": "Percent-encode or decode text and inspect or edit URL query parameters locally.",
+  "description": "Encode or decode URL components and full URIs with optional plus-to-space handling, or split any URL into parts and edit its query parameters right in your browser.",
+  "keywords": "url encoder decoder percent encoding encodeURIComponent encodeURI query string parser parameters uri",
+  "steps": [
+    "Choose Encode / Decode to convert raw text or percent-encoded strings, or select Parse & Edit URL to inspect a full web address.",
+    "Pick between encodeURIComponent for parameter values and encodeURI for complete addresses, and toggle plus-to-space decoding for form-style queries.",
+    "Review the decoded output, or add, edit, and remove query parameters including duplicate keys, then copy the rebuilt URL."
+  ],
+  "example": "Parsing https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview splits protocol https:, host runlumi.app, pathname /webapps/json-to-csv, hash #preview, and decoded parameters lang=vi, q=chào bạn, tag=csv. Rebuilding produces ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv.",
+  "faqs": [
+    {
+      "q": "When should I use encodeURIComponent instead of encodeURI?",
+      "a": "Use encodeURIComponent for a single query value or path segment so reserved characters like &, =, ?, /, and # are encoded safely. Use encodeURI for a complete URL when you want those structural separators preserved."
+    },
+    {
+      "q": "Why does decoding sometimes show a malformed sequence error?",
+      "a": "Percent-encoding requires every % to be followed by two hexadecimal digits forming valid UTF-8 bytes, such as %C3%A0 for à. A stray % sign or truncated sequence like %E1%BA cannot be decoded safely."
+    },
+    {
+      "q": "Are duplicate query parameter keys preserved when editing?",
+      "a": "Yes. Parameters are stored as an ordered list of key-value pairs rather than a plain object, so repeated keys like tag=csv&tag=web stay intact when you inspect, edit, and rebuild the URL."
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "Encode / Decode",
+    "modeParseUrl": "Parse & Edit URL",
+    "inputLabel": "Input text or URL",
+    "inputPlaceholder": "Paste text or a full URL (https://...)",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "scopeLabel": "Encoding scope",
+    "scopeComponent": "Component (encodeURIComponent)",
+    "scopeUri": "Full URI (encodeURI)",
+    "plusAsSpace": "Decode + as space",
+    "encodedHeading": "Encoded output",
+    "decodedHeading": "Decoded output",
+    "partsHeading": "URL parts",
+    "partLabel": "Part",
+    "valueLabel": "Value",
+    "protocol": "Protocol",
+    "host": "Host",
+    "pathname": "Pathname",
+    "hash": "Hash",
+    "none": "(empty)",
+    "paramsHeading": "Query parameters",
+    "paramKeyLabel": "Parameter key",
+    "paramValueLabel": "Parameter value",
+    "paramKeyPlaceholder": "key",
+    "paramValuePlaceholder": "value",
+    "addParam": "Add parameter",
+    "removeParam": "Remove",
+    "noParams": "No query parameters yet.",
+    "rebuiltHeading": "Rebuilt URL",
+    "charCount": "characters",
+    "emptyPrompt": "Paste a full URL or text above to begin.",
+    "errorLimit": "Input exceeds the 200,000-character limit.",
+    "errorMalformed": "Malformed percent-encoding detected. Check for stray % signs or incomplete UTF-8 sequences.",
+    "errorInvalidUrl": "Invalid URL. Include a valid scheme such as https:// or http://."
+  }
+}

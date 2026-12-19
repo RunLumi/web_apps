@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 32 |
+| Published apps | 38 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 32 |
-| Ideas without a mapped shipped app | 468 |
+| Ideas related to shipped apps | 38 |
+| Ideas without a mapped shipped app | 462 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -59,6 +59,12 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | HMAC generator & verifier | [/hmac-generator](https://runlumi.app/webapps/hmac-generator) · [manifest](../src/apps/hmac-generator/meta.ts) | Security & privacy | Published | EN, VI | [#173](#idea-173) |
 | Ring size converter | [/ring-size-converter](https://runlumi.app/webapps/ring-size-converter) · [manifest](../src/apps/ring-size-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#400](#idea-400) |
 | Regex tester | [/regex-tester](https://runlumi.app/webapps/regex-tester) · [manifest](../src/apps/regex-tester/meta.ts) | Developer & data | Published | EN, VI | [#166](#idea-166) |
+| Triangle solver | [/triangle-solver](https://runlumi.app/webapps/triangle-solver) · [manifest](../src/apps/triangle-solver/meta.ts) | Calculators & math | Published | EN, VI | [#415](#idea-415) |
+| URL encoder & parser | [/url-encoder-parser](https://runlumi.app/webapps/url-encoder-parser) · [manifest](../src/apps/url-encoder-parser/meta.ts) | Developer & data | Published | EN, VI | [#164](#idea-164) |
+| AC BTU calculator | [/ac-btu-calculator](https://runlumi.app/webapps/ac-btu-calculator) · [manifest](../src/apps/ac-btu-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#388](#idea-388) |
+| RPG dice roller | [/dice-roller](https://runlumi.app/webapps/dice-roller) · [manifest](../src/apps/dice-roller/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#465](#idea-465) |
+| POD profit calculator | [/pod-profit-calculator](https://runlumi.app/webapps/pod-profit-calculator) · [manifest](../src/apps/pod-profit-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#332](#idea-332) |
+| Braille translator | [/braille-translator](https://runlumi.app/webapps/braille-translator) · [manifest](../src/apps/braille-translator/meta.ts) | Unit & time converters | Published | EN, VI | [#440](#idea-440) |
 
 ## Idea backlog
 
@@ -253,7 +259,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-161"></a>161 | SQL Formatter & Beautifier (Postgres/MySQL/SQLite) | Idea | Not built |
 | <a id="idea-162"></a>162 | JWT Decoder & Expiration Inspector (Offline) | Idea | Not built |
 | <a id="idea-163"></a>163 | Base64 Text & File Encoder / Decoder | Idea | Not built |
-| <a id="idea-164"></a>164 | URL Percent Encoder / Decoder & Query String Parser | Idea | Not built |
+| <a id="idea-164"></a>164 | URL Percent Encoder / Decoder & Query String Parser | [Covered](../src/apps/url-encoder-parser/meta.ts) — Covered by the shipped URL encoder & parser | EN, VI in existing tool |
 | <a id="idea-165"></a>165 | HTML Entity Encoder / Decoder | Idea | Not built |
 | <a id="idea-166"></a>166 | Interactive Regex Tester, Debugger & Cheatsheet | [Covered](../src/apps/regex-tester/meta.ts) — Covered by the shipped Regex tester | EN, VI in existing tool |
 | <a id="idea-167"></a>167 | Cron Expression Human-Readable Explainer & Next-Runs Preview | Idea | Not built |
@@ -436,7 +442,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-329"></a>329 | Etsy Listing, Transaction & Ad Fee Calculator | Idea | Not built |
 | <a id="idea-330"></a>330 | Shopify / Stripe / PayPal Processing Fee Reverse Calculator | Idea | Not built |
 | <a id="idea-331"></a>331 | eBay / Poshmark / Depop Seller Profit Calculator | Idea | Not built |
-| <a id="idea-332"></a>332 | Print-on-Demand (POD) Shirt & Merch Profit Calculator | Idea | Not built |
+| <a id="idea-332"></a>332 | Print-on-Demand (POD) Shirt & Merch Profit Calculator | [Covered](../src/apps/pod-profit-calculator/meta.ts) — Covered by the shipped POD profit calculator | EN, VI in existing tool |
 | <a id="idea-333"></a>333 | App Store / Google Play 15% vs. 30% Net Revenue Calculator | Idea | Not built |
 | <a id="idea-334"></a>334 | ROAS, CPA & Ad Spend Break-Even Calculator | Idea | Not built |
 | <a id="idea-335"></a>335 | CPM / CPC / CTR Marketing Funnel Calculator | [Covered](../src/apps/marketing-funnel-calculator/meta.ts) — Covered by the shipped Marketing funnel calculator | EN, VI in existing tool |
@@ -497,7 +503,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-385"></a>385 | Fence Post, Rail & Picket Material Estimator | Idea | Not built |
 | <a id="idea-386"></a>386 | Deck Board & Joist Spacing Calculator | Idea | Not built |
 | <a id="idea-387"></a>387 | Wallpaper Rolls Needed (with Pattern Repeat) Calculator | Idea | Not built |
-| <a id="idea-388"></a>388 | Air Conditioner BTU Room Size Calculator | Idea | Not built |
+| <a id="idea-388"></a>388 | Air Conditioner BTU Room Size Calculator | [Covered](../src/apps/ac-btu-calculator/meta.ts) — Covered by the shipped AC BTU calculator | EN, VI in existing tool |
 | <a id="idea-389"></a>389 | Electricity Cost & Appliance kWh Usage Calculator | Idea | Not built |
 | <a id="idea-390"></a>390 | Solar Panel Array, Battery Bank & Inverter Sizer | Idea | Not built |
 | <a id="idea-391"></a>391 | Rainwater Harvesting Roof Catchment Estimator | Idea | Not built |
@@ -529,7 +535,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-412"></a>412 | Normal Distribution Bell Curve Visualizer | Idea | Not built |
 | <a id="idea-413"></a>413 | Permutation (nPr) & Combination (nCr) Calculator | Idea | Not built |
 | <a id="idea-414"></a>414 | Bayes' Theorem Interactive Probability Calculator | Idea | Not built |
-| <a id="idea-415"></a>415 | Triangle Geometry Solver (SSS/SAS/ASA + Area) | Idea | Not built |
+| <a id="idea-415"></a>415 | Triangle Geometry Solver (SSS/SAS/ASA + Area) | [Covered](../src/apps/triangle-solver/meta.ts) — Covered by the shipped Triangle solver | EN, VI in existing tool |
 | <a id="idea-416"></a>416 | Circle Arc, Sector, Chord & Circumference Calculator | Idea | Not built |
 | <a id="idea-417"></a>417 | 3D Volume & Surface Area Calculator (Cylinder/Cone/Sphere) | Idea | Not built |
 | <a id="idea-418"></a>418 | Slope, Distance & Midpoint Coordinate Calculator | Idea | Not built |
@@ -554,7 +560,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-437"></a>437 | Mental Math Speed Drill (Customizable Operations) | Idea | Not built |
 | <a id="idea-438"></a>438 | Multiplication Table & Times-Table Quiz Trainer | Idea | Not built |
 | <a id="idea-439"></a>439 | Blind Map / Country & Capital Geography Quiz | Idea | Not built |
-| <a id="idea-440"></a>440 | Braille Visual Translator & Learning Chart | Idea | Not built |
+| <a id="idea-440"></a>440 | Braille Visual Translator & Learning Chart | [Covered](../src/apps/braille-translator/meta.ts) — Covered by the shipped Braille translator | EN, VI in existing tool |
 | <a id="idea-441"></a>441 | International Phonetic Alphabet (IPA) Keyboard & Chart | Idea | Not built |
 | <a id="idea-442"></a>442 | Kana (Hiragana/Katakana) & Hangul Character Trainer | Idea | Not built |
 | <a id="idea-443"></a>443 | Romanization / Diacritics Stripper for Multilingual Text | [Covered](../src/apps/diacritics-stripper/meta.ts) — Covered by the shipped Diacritics Stripper | EN, VI in existing tool |
@@ -584,7 +590,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-462"></a>462 | Screen Resolution, Viewport & Pixel Density (PPI) Detector | Idea | Not built |
 | <a id="idea-463"></a>463 | Browser Touch & Multi-Touch Digitizer Tester | Idea | Not built |
 | <a id="idea-464"></a>464 | Chess Clock / Two-Player Board Game Timer (Fischer/Bronstein) | Idea | Not built |
-| <a id="idea-465"></a>465 | RPG Polyhedral Dice Roller (d4–d100 + Modifiers & History) | Idea | Not built |
+| <a id="idea-465"></a>465 | RPG Polyhedral Dice Roller (d4–d100 + Modifiers & History) | [Covered](../src/apps/dice-roller/meta.ts) — Covered by the shipped RPG dice roller | EN, VI in existing tool |
 | <a id="idea-466"></a>466 | Tabletop Initiative & Combat Turn Tracker (LocalStorage) | Idea | Not built |
 | <a id="idea-467"></a>467 | D&D / RPG Point-Buy & Ability Score Calculator | Idea | Not built |
 | <a id="idea-468"></a>468 | Card Shuffler & Custom Deck Probability (Hypergeometric) Calculator | Idea | Not built |

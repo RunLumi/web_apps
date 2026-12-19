@@ -392,6 +392,41 @@ test('regex tester highlights ISO dates and extracts capture groups', async ({ p
   await expect(page.locator('mark')).toHaveCount(2);
   await expect(page.locator('.table-scroll').first().locator('tbody tr')).toHaveCount(2);
 });
+test('triangle solver solves 3-4-5 right triangle with SVG diagram', async ({ page }) => {
+  await open(page, '/triangle-solver');
+  await expect(page.locator('.stat')).toHaveText('6');
+  await expect(page.locator('.panel svg[role="img"]')).toBeVisible();
+  await page.getByRole('button', { name: '5-5-5', exact: true }).click();
+  await expect(page.locator('.stat')).toContainText('10.8');
+});
+test('URL encoder and parser parses duplicate query params', async ({ page }) => {
+  await open(page, '/url-encoder-parser');
+  await page.getByRole('button', { name: 'Parse & Edit URL', exact: true }).click();
+  await expect(page.locator('.panel input[value="chào bạn"]')).toBeVisible();
+  await expect(page.locator('.panel code.output')).toContainText('https://runlumi.app/webapps/json-to-csv');
+});
+test('AC BTU calculator recommends 8,000 BTU for default 300 sq ft room', async ({ page }) => {
+  await open(page, '/ac-btu-calculator');
+  await expect(page.locator('.stat')).toContainText('8,000');
+});
+test('dice roller rolls polyhedral expressions and records history', async ({ page }) => {
+  await open(page, '/dice-roller');
+  await expect(page.locator('.stat')).toBeVisible();
+  await page.getByRole('button', { name: 'Roll dice', exact: true }).click();
+  await expect(page.locator('.table-scroll tbody tr').first()).toBeVisible();
+});
+test('POD profit calculator computes net profit and exports CSV', async ({ page }) => {
+  await open(page, '/pod-profit-calculator');
+  await expect(page.locator('.stat')).toContainText('9.91');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('9.91');
+});
+test('braille translator converts text to Unicode Braille and exports txt', async ({ page }) => {
+  await open(page, '/braille-translator');
+  await expect(page.locator('pre')).toHaveText('⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toBe('⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

@@ -1,0 +1,52 @@
+{
+  "name": "Gieo xúc xắc RPG (d4–d100)",
+  "title": "Gieo xúc xắc RPG đa diện d4–d100, cộng hệ số và lịch sử",
+  "summary": "Gieo xúc xắc d4 đến d100 với luật kh/kl, hệ số +/-, thống kê xác suất và lịch sử phiên.",
+  "description": "Công cụ gieo xúc xắc RPG công bằng ngay trên trình duyệt bằng nguồn ngẫu nhiên Web Crypto. Hỗ trợ d4, d6, d8, d10, d12, d20, d100 và biểu thức tùy chỉnh như 4d6kh3 hay 2d20kh1+5 kèm từng viên xúc xắc, giá trị tối thiểu/tối đa/trung bình và lịch sử trong bộ nhớ.",
+  "keywords": "gieo xuc xac rpg dnd da dien d4 d6 d8 d10 d12 d20 d100 advantage disadvantage 4d6kh3 ngau nhien",
+  "steps": [
+    "Nhấn nút xúc xắc nhanh (d4–d100) để gieo ngay một viên, hoặc chọn mẫu quen thuộc như 4d6kh3 hay 2d20kh1.",
+    "Nhập biểu thức xúc xắc kèm hệ số hoặc luật giữ xúc xắc (ví dụ 2d20kh1+5 hoặc 1d20+1d4-2) rồi nhấn Gieo xúc xắc.",
+    "Xem tổng điểm, chi tiết viên được giữ và viên bị loại, thống kê tối thiểu/tối đa/trung bình, sao chép kết quả hoặc xem lại tối đa 20 lượt gieo gần nhất."
+  ],
+  "example": "Gieo 4d6kh3 ra [6, 4, 2, 5]: viên thấp nhất (2) bị loại, còn 6 + 5 + 4 = 15 (tối thiểu 3, tối đa 18, trung bình chính xác 12.245). Gieo 2d20kh1+5 ra [14, 7] sẽ giữ 14 rồi cộng 5 thành 19 (tối thiểu 6, tối đa 25, trung bình chính xác 18.825).",
+  "faqs": [
+    {
+      "q": "Làm sao để đảm bảo kết quả gieo hoàn toàn công bằng?",
+      "a": "Mọi lượt gieo đều dùng Web Crypto API (crypto.getRandomValues) kèm kỹ thuật rejection sampling nên mọi mặt từ 1 đến N có xác suất bằng nhau tuyệt đối, không bị lệch chia dư và không gửi dữ liệu ra máy chủ."
+    },
+    {
+      "q": "Công cụ hỗ trợ những cú pháp xúc xắc nào?",
+      "a": "Bạn có thể kết hợp tối đa 20 nhóm bằng dấu + hoặc −: xúc xắc thường như 2d6 hay d100, giữ cao nhất (kh) như 4d6kh3 hay 2d20kh1 (Advantage), giữ thấp nhất (kl) như 2d20kl1 (Disadvantage) và hệ số như +5 hoặc -2. Giới hạn mỗi nhóm từ 1–100 viên và 2–10.000 mặt."
+    },
+    {
+      "q": "Lịch sử gieo có được lưu lại hay gửi đi đâu không?",
+      "a": "Không. Tối đa 20 lượt gieo gần nhất chỉ được giữ tạm trong bộ nhớ của tab hiện tại và tự xóa khi tải lại trang hoặc nhấn Xóa lịch sử. Công cụ không dùng localStorage và không kết nối mạng."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Gieo nhanh",
+    "expressionLabel": "Biểu thức xúc xắc",
+    "expressionPlaceholder": "VD: 2d20kh1+5",
+    "expressionHint": "Hỗ trợ NdS, kh/kl (giữ cao nhất/thấp nhất) và hệ số +/-.",
+    "presetsLabel": "Mẫu nhanh",
+    "rollButton": "Gieo xúc xắc",
+    "clearHistoryButton": "Xóa lịch sử",
+    "resultHeading": "Kết quả gieo",
+    "totalLabel": "Tổng điểm",
+    "breakdownLabel": "Chi tiết từng xúc xắc",
+    "keptDie": "giữ lại",
+    "droppedDie": "loại bỏ",
+    "minLabel": "Tối thiểu",
+    "maxLabel": "Tối đa",
+    "avgLabel": "Trung bình",
+    "historyHeading": "Lịch sử gieo",
+    "historyExpression": "Biểu thức",
+    "historyBreakdown": "Chi tiết",
+    "historyTotal": "Tổng",
+    "historyEmpty": "Chưa có lượt gieo nào. Nhấn Gieo xúc xắc hoặc nút xúc xắc nhanh để bắt đầu.",
+    "errorInvalid": "Hãy nhập biểu thức xúc xắc hợp lệ (1–100 viên mỗi nhóm, 2–10.000 mặt, tối đa 20 nhóm, số viên giữ lại không vượt quá số viên gieo).",
+    "copySummary": "{expr} = {total} ({breakdown}) | tối thiểu {min}, tối đa {max}, trung bình {avg}",
+    "readyToRoll": "Nhấn Gieo xúc xắc để xem kết quả từng viên."
+  }
+}

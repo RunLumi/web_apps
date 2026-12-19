@@ -1,0 +1,78 @@
+{
+  "name": "AC BTU Room Size Calculator",
+  "title": "Air Conditioner BTU & Room Size Calculator (kW, Tons & HP)",
+  "summary": "Calculate the ideal air conditioner BTU capacity for any room using ENERGY STAR floor area guidelines plus ceiling height, sun exposure, occupants, kitchen heat, and insulation.",
+  "description": "Size your window, mini-split, or portable air conditioner in seconds. Supports feet or meters and outputs exact BTU/h, recommended standard unit size, kW, cooling tons, and approximate horsepower (HP).",
+  "keywords": "ac btu calculator air conditioner room size energy star cooling capacity kw tons hp mini split window ac sizing",
+  "steps": [
+    "Choose Imperial (ft) or Metric (m) units and enter the room length, width, ceiling height, and typical number of occupants.",
+    "Select the room sun exposure and wall/window insulation level, then check the kitchen option if cooking appliances run regularly.",
+    "Review the recommended standard AC size, compare exact BTU/h, kW, cooling tons, and HP, and inspect or copy the full adjustment breakdown."
+  ],
+  "example": "For a 15 ft × 20 ft room (300 sq ft / 27.9 m²) with an 8 ft standard ceiling, average sun exposure, 2 occupants, non-kitchen use, and average insulation: the ENERGY STAR base capacity is 7,000 BTU/h with 0 BTU in adjustments, so the exact load is 7,000 BTU/h (2.05 kW, 0.58 tons, ~0.78 HP). Rounding up to the nearest standard AC unit gives a recommended 8,000 BTU/h air conditioner.",
+  "faqs": [
+    {
+      "q": "Why should I round up to the nearest standard AC size?",
+      "a": "Manufacturers build residential air conditioners in fixed steps such as 6,000, 8,000, 9,000, 12,000, and 18,000 BTU/h. Rounding up slightly ensures the unit cools comfortably on peak summer days without running nonstop, while avoiding extreme oversizing that can leave the room humid."
+    },
+    {
+      "q": "How do BTU/h, kW, cooling tons, and HP relate to each other?",
+      "a": "1 kW of cooling equals 3,412.14 BTU/h, and 1 refrigeration ton equals 12,000 BTU/h. In many markets, residential units are also marketed in horsepower (HP), where 1 HP is approximated as 9,000 BTU/h (so 1.5 HP ≈ 12,000–13,500 BTU/h and 2 HP ≈ 18,000 BTU/h)."
+    },
+    {
+      "q": "Why does a kitchen require an extra 4,000 BTU/h?",
+      "a": "Ovens, stovetops, refrigerators, and dishwashers release sustained heat and moisture that an ordinary bedroom or living room does not produce. Following ENERGY STAR guidance, adding 4,000 BTU/h keeps kitchens comfortable while cooking."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Room details",
+    "unitsLabel": "Unit system",
+    "unitsImperial": "Imperial (ft)",
+    "unitsMetric": "Metric (m)",
+    "lengthLabel": "Room length",
+    "widthLabel": "Room width",
+    "ceilingHeightLabel": "Ceiling height",
+    "occupantsLabel": "Occupants",
+    "sunLabel": "Sun exposure",
+    "sunShaded": "Heavily shaded (-10%)",
+    "sunAverage": "Average sun (0%)",
+    "sunSunny": "Very sunny (+10%)",
+    "insulationLabel": "Insulation quality",
+    "insulationGood": "Good insulation (-5%)",
+    "insulationAverage": "Average insulation (0%)",
+    "insulationPoor": "Poor insulation (+15%)",
+    "kitchenLabel": "Room is a kitchen (+4,000 BTU)",
+    "resetDefaults": "Reset defaults",
+    "resultsHeading": "Sizing estimate",
+    "recommendedLabel": "Recommended AC size",
+    "standardSizeNote": "Rounded up to the nearest standard AC capacity",
+    "roomAreaLabel": "Room area",
+    "exactBtuLabel": "Calculated load",
+    "kwCoolingLabel": "Cooling power (kW)",
+    "tonsCoolingLabel": "Tons of cooling",
+    "hpApproxLabel": "Approx. horsepower (HP)",
+    "breakdownHeading": "BTU adjustment breakdown",
+    "colFactor": "Factor",
+    "colAdjustment": "BTU impact",
+    "rowBaseBtu": "Base capacity (room area)",
+    "rowHeightAdj": "Ceiling height adjustment",
+    "rowSunAdj": "Sun exposure adjustment",
+    "rowOccupantsAdj": "Extra occupants (> 2 people)",
+    "rowKitchenAdj": "Kitchen heat load",
+    "rowInsulationAdj": "Insulation adjustment",
+    "rowTotalBtu": "Total calculated load",
+    "rowRecommendedBtu": "Nearest standard AC unit",
+    "ceilingNoteStandard": "Standard (≤ 8 ft / 2.44 m)",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "sq ft",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "tons",
+    "unitHp": "HP",
+    "summaryTitle": "AC BTU Sizing Summary",
+    "copySummaryLabel": "Copy summary",
+    "errorInvalid": "Please enter valid positive dimensions (length and width up to 1,000, ceiling height up to 100) and a whole number of occupants between 1 and 500."
+  }
+}
