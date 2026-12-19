@@ -81,5 +81,20 @@
     "saveApp": "Lưu tiện ích",
     "removeFromSaved": "Bỏ lưu",
     "saveError": "Không lưu được. Hãy kiểm tra cài đặt lưu trữ của trình duyệt."
+  },
+  "footer": {
+    "tagline": "Tiện ích trình duyệt riêng tư chạy ngay trên máy bạn. Không cần tài khoản, không tải tệp lên.",
+    "toolsLabel": "tiện ích",
+    "languagesCountLabel": "ngôn ngữ",
+    "localOnly": "Xử lý tại chỗ",
+    "categoriesHeading": "Danh mục",
+    "popularHeading": "Tiện ích nổi bật",
+    "resourcesHeading": "Thông tin",
+    "languagesHeading": "Ngôn ngữ",
+    "moreLanguages": "Ngôn ngữ khác",
+    "sitemap": "Sơ đồ trang",
+    "localeSitemap": "Sơ đồ ngôn ngữ",
+    "lastBuilt": "Bản dựng mới nhất",
+    "copyright": "Lumi Web Apps"
   }
 }

@@ -1,5 +1,6 @@
 ---
 import { IconBookmark, IconLock, IconX } from '@tabler/icons-react';
+import Footer from '../components/Footer.astro';
 import LanguagePicker from '../components/LanguagePicker.astro';
 import { getSiteUi } from '../lib/i18n/ui';
 import { base, url, type LocaleId } from '../lib/model';
@@ -107,18 +108,7 @@ const graph = buildPageGraph({
     <main id="main" class="shell">
       <slot />
     </main>
-    <footer class="shell">
-      <a class="home-link" href="https://runlumi.app">
-        <img src={base + '/brand/lumi-logo.svg'} width="26" height="26" alt="" />
-        runlumi.app
-      </a>
-      <div class="actions">
-        <button class="plain" data-privacy>
-          {ui.privacyFooter}
-        </button>
-        <a href={base + '/notices.txt'}>{ui.licenses}</a>
-      </div>
-    </footer>
+    <Footer {lang} {path} {availableLocales} />
     <dialog id="privacy" aria-labelledby="privacy-title">
       <div class="row">
         <h2 id="privacy-title">{ui.privacyDialog.title}</h2>

@@ -84,6 +84,21 @@ export type SiteUiPack = {
     relatedApps: string;
   };
   controls: ControlsUi;
+  footer: {
+    tagline: string;
+    toolsLabel: string;
+    languagesCountLabel: string;
+    localOnly: string;
+    categoriesHeading: string;
+    popularHeading: string;
+    resourcesHeading: string;
+    languagesHeading: string;
+    moreLanguages: string;
+    sitemap: string;
+    localeSitemap: string;
+    lastBuilt: string;
+    copyright: string;
+  };
 };
 
 export type CategoryCopy = {

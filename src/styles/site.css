@@ -180,13 +180,11 @@ p {
 .pager,
 .icon-btn,
 .search,
-.card-foot,
-footer {
+.card-foot {
   display: flex;
   align-items: center;
 }
 .mast,
-footer,
 .row,
 .card-foot {
   justify-content: space-between;
@@ -545,19 +543,175 @@ kbd {
   justify-content: center;
   gap: 12px;
 }
-footer.shell {
-  padding: 24px 0;
-  margin-top: 64px;
+.site-footer {
+  padding-block: 44px 32px;
+  margin-top: 72px;
   border-top: 1px solid var(--strong);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+.foot-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
+}
+.foot-brand .home-link {
+  min-height: 36px;
+}
+.foot-tagline {
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 34ch;
+}
+.foot-badges {
+  display: flex;
   flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
 }
-footer .actions {
-  gap: 24px;
+.foot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #f9f7f2;
+  color: var(--navy);
+  font: 500 12px var(--mono);
 }
-footer a,
-footer .plain {
+.foot-heading {
+  font-size: 13px;
+  font-family: var(--mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.foot-col ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.foot-col a,
+.foot-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  font-size: 14px;
+  font-weight: 480;
   color: var(--slate);
+  text-align: start;
+}
+.foot-col a:hover,
+.foot-btn:hover,
+.foot-copy a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.foot-langs {
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.foot-langs-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--navy);
+  font: 600 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.foot-lang-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.foot-lang-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #f9f7f2;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 500;
+}
+.foot-lang-list a:hover,
+.foot-lang-list a[aria-current='page'] {
+  background: var(--soft);
+  border-color: var(--blue);
+  color: var(--blue);
+  text-decoration: none;
+}
+.foot-lang-code {
+  font: 500 11px var(--mono);
+  color: var(--slate);
+  text-transform: uppercase;
+}
+.foot-more-langs summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 550;
+  padding: 6px 0;
+  width: fit-content;
+}
+.foot-more-langs[open] .foot-lang-list {
+  margin-top: 10px;
+}
+.foot-meta {
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 13px;
+  color: var(--slate);
+}
+.foot-copy a {
+  color: var(--slate);
+}
+.foot-build {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font: 500 12px var(--mono);
+  color: var(--slate);
+}
+.foot-build time {
+  color: var(--navy);
+}
+.foot-sha {
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #f9f7f2;
+  color: var(--slate);
+  font: 500 11px var(--mono);
 }
 dialog {
   border: 1px solid var(--border);
@@ -672,6 +826,10 @@ dialog p {
   }
   .toolbar {
     margin-top: 40px;
+  }
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
 }
 @media (max-width: 760px) {
@@ -828,15 +986,10 @@ dialog p {
     width: 24px;
     height: 24px;
   }
-  footer.shell {
-    margin-top: 36px;
-  }
-  footer .actions {
-    gap: 14px;
-  }
-  footer a,
-  footer .plain {
-    font-size: 14px;
+  .site-footer {
+    margin-top: 44px;
+    padding-block: 32px 24px;
+    gap: 22px;
   }
 }
 @media (max-width: 580px) {
@@ -873,6 +1026,10 @@ dialog p {
   }
   .list .card > a {
     display: block;
+  }
+  .foot-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 }
 @media (max-width: 365px) {
