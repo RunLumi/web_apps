@@ -1,0 +1,81 @@
+{
+  "name": "Bảng Punnett Di Truyền",
+  "title": "Bảng Punnett lai di truyền & máy tính tỉ lệ kiểu gen, kiểu hình",
+  "summary": "Lập bảng lai đơn tính 2×2 và lưỡng tính 4×4 kèm tỉ lệ kiểu gen và kiểu hình.",
+  "description": "Trực quan hóa phép lai đơn tính (Aa × Aa) và lưỡng tính (AaBb × AaBb) trên bảng Punnett, tính chính xác tỉ lệ kiểu gen và kiểu hình Men-đen, hỗ trợ trội không hoàn toàn và sao chép tóm tắt ngay trên trình duyệt.",
+  "keywords": "bảng punnett lai di truyền phép lai đơn tính lưỡng tính tỉ lệ kiểu gen kiểu hình men-đen alen sinh học",
+  "steps": [
+    "Chọn chế độ Lai đơn tính (2×2) cho một cặp gen hoặc Lai lưỡng tính (4×4) cho hai cặp gen phân ly độc lập, rồi nhập kiểu gen bố mẹ hoặc chọn mẫu nhanh.",
+    "Với phép lai đơn tính, bạn có thể chuyển giữa trội hoàn toàn và trội không hoàn toàn, đồng thời đặt tên tính trạng tùy chọn để bảng kiểu hình dễ đọc hơn.",
+    "Xem lưới bảng Punnett tô màu phân biệt, bảng xác suất kiểu gen, kiểu hình, tỉ lệ rút gọn rồi sao chép bản tóm tắt."
+  ],
+  "example": "Trong phép lai đơn tính Aa × Aa, các giao tử A và a tổ hợp thành 4 ô: 1 AA (25%), 2 Aa (50%) và 1 aa (25%), cho tỉ lệ kiểu gen 1:2:1. Khi trội hoàn toàn, AA và Aa cùng biểu hiện kiểu hình trội nên cho 75% trội và 25% lặn (tỉ lệ kiểu hình 3:1). Với phép lai lưỡng tính AaBb × AaBb, 16 tổ hợp tạo nên tỉ lệ kiểu hình kinh điển 9:3:3:1 (56,25%, 18,75%, 18,75% và 6,25%).",
+  "faqs": [
+    {
+      "q": "Lai đơn tính và lai lưỡng tính khác nhau như thế nào?",
+      "a": "Lai đơn tính theo dõi một cặp gen gồm hai alen (ví dụ Aa × Aa) trên lưới 2×2 gồm 4 tổ hợp. Lai lưỡng tính theo dõi hai cặp gen phân ly độc lập (ví dụ AaBb × AaBb) trên lưới 4×4 gồm 16 tổ hợp."
+    },
+    {
+      "q": "Trội không hoàn toàn làm thay đổi tỉ lệ kiểu hình ra sao?",
+      "a": "Khi trội hoàn toàn, cá thể dị hợp (Aa) có cùng kiểu hình với đồng hợp trội (AA), nên phép lai Aa × Aa cho tỉ lệ kiểu hình 3:1. Khi trội không hoàn toàn, Aa biểu hiện tính trạng trung gian, nên tỉ lệ kiểu hình trùng với tỉ lệ kiểu gen 1:2:1."
+    },
+    {
+      "q": "Mọi tính trạng sinh học thực tế có tuân theo tỉ lệ bảng Punnett Men-đen không?",
+      "a": "Không. Rất nhiều tính trạng thực tế do đa gen quy định, đồng trội (cả hai alen cùng biểu hiện như nhóm máu ABO), liên kết giới tính, liên kết trên cùng một nhiễm sắc thể hoặc chịu ảnh hưởng từ môi trường. Bảng Punnett mô phỏng các trường hợp đơn gen và phân ly độc lập lý tưởng."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Loại phép lai",
+    "modeMonohybrid": "Lai đơn tính (2×2)",
+    "modeDihybrid": "Lai lưỡng tính (4×4)",
+    "presetsLabel": "Mẫu lai nhanh",
+    "parentsHeading": "Kiểu gen bố mẹ",
+    "parent1Label": "Bố / Mẹ 1 (P1)",
+    "parent2Label": "Bố / Mẹ 2 (P2)",
+    "parent1MonoPlaceholder": "vd. Aa",
+    "parent2MonoPlaceholder": "vd. Aa",
+    "parent1DiPlaceholder": "vd. AaBb",
+    "parent2DiPlaceholder": "vd. AaBb",
+    "swapParents": "Đổi chỗ P1 & P2",
+    "dominanceLabel": "Quy luật trội",
+    "dominanceComplete": "Trội hoàn toàn",
+    "dominanceIncomplete": "Trội không hoàn toàn",
+    "traitLabelsHeading": "Tên tính trạng (tùy chọn)",
+    "gene1DominantLabel": "Tính trạng trội (gen 1)",
+    "gene1RecessiveLabel": "Tính trạng lặn (gen 1)",
+    "gene1IntermediateLabel": "Tính trạng trung gian",
+    "gene2DominantLabel": "Tính trạng trội (gen 2)",
+    "gene2RecessiveLabel": "Tính trạng lặn (gen 2)",
+    "traitPlaceholderDom": "Trội",
+    "traitPlaceholderRec": "Lặn",
+    "traitPlaceholderInt": "Trung gian",
+    "traitPlaceholderDom1": "Trội gen 1",
+    "traitPlaceholderRec1": "Lặn gen 1",
+    "traitPlaceholderDom2": "Trội gen 2",
+    "traitPlaceholderRec2": "Lặn gen 2",
+    "resultHeading": "Kết quả phép lai",
+    "punnettHeading": "Bảng Punnett",
+    "gametesCaption": "Giao tử P1 (hàng) × Giao tử P2 (cột)",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "Tỉ lệ kiểu gen",
+    "phenotypeRatioLabel": "Tỉ lệ kiểu hình",
+    "totalOffspringLabel": "Tổng số tổ hợp",
+    "genotypesHeading": "Phân tích kiểu gen",
+    "phenotypesHeading": "Phân tích kiểu hình",
+    "colGenotype": "Kiểu gen",
+    "colPhenotype": "Kiểu hình",
+    "colCount": "Số lượng",
+    "colShare": "Xác suất",
+    "colRatio": "Tỉ lệ",
+    "phenoDominant": "Trội",
+    "phenoIntermediate": "Trung gian",
+    "phenoRecessive": "Lặn",
+    "summaryTitle": "Tóm tắt bảng Punnett",
+    "crossLabel": "Phép lai",
+    "errorEmptyInput": "Vui lòng nhập kiểu gen cho cả hai cá thể bố mẹ.",
+    "errorInvalidMono": "Nhập 2 chữ cái cùng một gen cho mỗi cá thể (ví dụ AA, Aa hoặc aa).",
+    "errorInvalidDi": "Nhập 4 chữ cái cho 2 cặp gen ở mỗi cá thể (ví dụ AaBb hoặc aabb).",
+    "errorLetterMismatch": "Cả hai cá thể bố mẹ phải sử dụng cùng ký hiệu gen.",
+    "errorDuplicateGene": "Vui lòng dùng hai ký hiệu gen khác nhau cho phép lai lưỡng tính (ví dụ A và B)."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "NATO Phonetic Alphabet Speller",
+  "title": "NATO & ICAO Phonetic Alphabet Speller, Decoder & Morse Code Reference",
+  "summary": "Spell text into official ICAO/NATO radio code words (Alfa to Zulu), decode phonetic messages back to plain text, and view Morse code equivalents.",
+  "description": "Free offline NATO and ICAO phonetic alphabet converter: spell callsigns, serial numbers, and names with Alfa/Juliett spellings, toggle Niner/Fife/Tree radio digits, decode Alpha variants, and browse the A–Z and 0–9 Morse reference table.",
+  "keywords": "nato phonetic alphabet speller icao radio alpha bravo juliett niner fife tree morse code decoder aviation",
+  "steps": [
+    "Choose Encode (Text → NATO) or Decode (NATO → Text), then type your callsign, serial number, or phonetic phrase—or click a quick preset like LUMI-42 or SOS.",
+    "In Encode mode, toggle ICAO radio digit pronunciations (Tree, Fower, Fife, Ait, Niner), Morse code display, uppercase output, punctuation skipping, and word separator (space, hyphen, or newline).",
+    "Copy the formatted readout or Morse line in one click, inspect the per-character breakdown grouped by word, and check the A–Z and 0–9 reference table below."
+  ],
+  "example": "Encoding \"LUMI-42\" in standard mode outputs \"Lima Uniform Mike India Dash Four Two\" (7 characters, 1 word). Enabling ICAO radio digit pronunciation changes \"Four\" to \"Fower\" (\"Lima Uniform Mike India Dash Fower Two\"), with Morse code \".-.. ..- -- .. -....- ....- ..---\".",
+  "faqs": [
+    {
+      "q": "Why are \"Alfa\" and \"Juliett\" spelled that way instead of \"Alpha\" and \"Juliet\"?",
+      "a": "ICAO and NATO standardized \"Alfa\" (with an f) so speakers whose languages do not pronounce \"ph\" as an /f/ sound read it consistently, and \"Juliett\" (with double t) so French speakers pronounce the final /t/ instead of leaving it silent."
+    },
+    {
+      "q": "Why does ICAO radio pronunciation use Niner, Fife, Tree, Fower, and Ait?",
+      "a": "Over noisy aviation and maritime radio channels, standard English digits can be confused—\"nine\" sounds like \"five\" or German \"nein\", and \"three\" is hard for non-native speakers. Saying \"Niner\", \"Fife\", \"Tree\", \"Fower\", and \"Ait\" keeps every digit distinct and clear."
+    },
+    {
+      "q": "Can the decoder read common spelling variants like Alpha, Juliet, or Xray?",
+      "a": "Yes. Decode mode is case-insensitive and accepts standard variants such as Alpha, Juliet, and Xray alongside official Alfa, Juliett, and X-ray, plus both standard digits (Three, Four, Five, Eight, Nine) and ICAO radio digits (Tree, Fower, Fife, Ait, Niner)."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Conversion mode",
+    "modeEncode": "Encode (Text → NATO)",
+    "modeDecode": "Decode (NATO → Text)",
+    "presetsLabel": "Quick presets",
+    "inputHeading": "Input",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "placeholderEncode": "Type text, callsign, serial number, or symbols…",
+    "placeholderDecode": "Paste NATO words separated by spaces, hyphens, or / for word breaks…",
+    "optionsHeading": "Options",
+    "radioDigitsLabel": "ICAO radio digits (Tree, Fower, Fife, Ait, Niner)",
+    "showMorseLabel": "Show Morse code",
+    "uppercaseLabel": "Uppercase phonetic words",
+    "skipPunctuationLabel": "Skip punctuation",
+    "separatorLabel": "Separator",
+    "separatorSpace": "Space",
+    "separatorHyphen": "Hyphen",
+    "separatorNewline": "Newline",
+    "outputHeading": "Output",
+    "morseHeading": "Morse code",
+    "charactersLabel": "characters",
+    "tokensLabel": "recognized",
+    "wordsLabel": "words",
+    "unknownLabel": "unrecognized",
+    "emptyPrompt": "Enter text or NATO phonetic words to convert.",
+    "errorLimit": "Input is too long (maximum 5,000 characters).",
+    "unknownWarning": "Unrecognized tokens:",
+    "breakdownHeading": "Character breakdown",
+    "breakdownHint": "Grouped by word with pronunciation cues.",
+    "breakdownTruncated": "Showing first",
+    "breakdownOf": "of",
+    "breakdownItems": "items.",
+    "unknownTokenBadge": "Unknown",
+    "referenceHeading": "NATO / ICAO alphabet reference (A–Z, 0–9)",
+    "referenceHint": "Official ICAO spellings, radio digits, pronunciation cues, and ITU Morse code.",
+    "showReference": "Show table",
+    "hideReference": "Hide table",
+    "filterAll": "All (36)",
+    "filterLetters": "Letters A–Z",
+    "filterDigits": "Digits 0–9",
+    "colChar": "Char",
+    "colWord": "NATO word",
+    "colRadio": "ICAO radio",
+    "colPronunciation": "Pronunciation",
+    "colMorse": "Morse"
+  }
+}

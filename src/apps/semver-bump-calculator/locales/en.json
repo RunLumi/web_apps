@@ -1,0 +1,81 @@
+{
+  "name": "Conventional Commit & SemVer Version Bump Calculator",
+  "title": "Conventional Commit and SemVer 2.0.0 version bump calculator with changelog generator",
+  "summary": "Parse Conventional Commits to compute the next SemVer version, 0.x pre-1.0 bump, prerelease tag, Markdown changelog, and git tag command.",
+  "description": "Analyze Conventional Commits 1.0.0 messages offline to determine major, minor, patch, or prerelease SemVer 2.0.0 bumps, enforce 0.y.z initial development rules, flag invalid commits, and generate Markdown changelogs and git tag commands.",
+  "keywords": "semver calculator conventional commits version bump changelog generator git tag semantic versioning 2.0.0 prerelease",
+  "steps": [
+    "Enter your current SemVer 2.0.0 version (with or without a leading v, optional prerelease, or build metadata) and pick an optional prerelease channel.",
+    "Paste one or more Conventional Commit messages—including optional scopes, ! breaking markers, or BREAKING CHANGE: footers—or load a quick preset.",
+    "Review the calculated next version and commit breakdown table, then copy the grouped Markdown changelog or git tag command."
+  ],
+  "example": "Starting at 1.4.2 with \"feat(auth): add OAuth2 login\", \"fix(api): handle empty query string\", and \"docs: update README\" yields a minor bump to 1.5.0. Adding a breaking commit such as \"feat(api)!: drop legacy v1 auth endpoints\" raises the recommendation to a major bump (2.0.0), or to 0.4.0 when starting from 0.3.1 with 0.x initial development mode enabled.",
+  "faqs": [
+    {
+      "q": "How do Conventional Commits map to SemVer version bumps?",
+      "a": "Under Conventional Commits 1.0.0, feat triggers a minor bump, fix (and optionally perf) triggers a patch bump, and any commit marked as breaking triggers a major bump. Other types such as docs, style, refactor, test, build, ci, chore, and revert do not bump the version on their own."
+    },
+    {
+      "q": "How does 0.y.z initial development mode change the bump?",
+      "a": "For pre-1.0 versions (major version 0), SemVer considers the public API unstable. With 0.x initial development mode enabled, breaking changes bump the minor version instead of major (for example 0.3.1 to 0.4.0), and feat commits bump the patch version instead of minor (0.3.1 to 0.3.2)."
+    },
+    {
+      "q": "What is the difference between using ! and a BREAKING CHANGE: footer?",
+      "a": "Both denote a breaking change in Conventional Commits 1.0.0 and trigger the same version bump. Placing ! right before the colon (such as feat(api)!: drop v1) is concise for the subject line, while a BREAKING CHANGE: or BREAKING-CHANGE: footer lets you include detailed migration notes in the changelog."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Version & commits",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "presetPatch": "Patch only",
+    "presetMinor": "Minor",
+    "presetMajor": "Breaking major",
+    "presetPre1": "0.x pre-1.0",
+    "currentVersionLabel": "Current version",
+    "currentVersionPlaceholder": "1.4.2 or v1.4.2-alpha.1",
+    "prereleaseLabel": "Prerelease channel",
+    "prereleaseNone": "None (stable)",
+    "prereleaseAlpha": "alpha",
+    "prereleaseBeta": "beta",
+    "prereleaseRc": "rc",
+    "commitsLabel": "Commit messages (Conventional Commits)",
+    "commitsPlaceholder": "feat(auth): add OAuth2 login\nfix(api): handle empty query string\ndocs: update README",
+    "initialDevToggle": "Apply 0.x initial development rules (breaking → minor, feat → patch)",
+    "includeVPrefixToggle": "Include leading v prefix in output & git tag",
+    "perfAsPatchToggle": "Treat perf commits as patch bumps",
+    "outputHeading": "Recommended release",
+    "nextVersionLabel": "Next version",
+    "bumpTypeLabel": "Bump type",
+    "bumpMajor": "MAJOR",
+    "bumpMinor": "MINOR",
+    "bumpPatch": "PATCH",
+    "bumpNone": "NONE",
+    "recognizedUnit": "parsed",
+    "breakingUnit": "breaking",
+    "unrecognizedUnit": "unrecognized",
+    "initialDevNotice": "0.x initial development rule applied: breaking changes bump minor and feat commits bump patch.",
+    "unrecognizedWarning": "Some lines did not match Conventional Commits 1.0.0 and are flagged in the table below without affecting the bump.",
+    "emptyCommitsNotice": "Paste commit messages on the left to calculate the next version bump.",
+    "noBumpNotice": "No version change is required for the current commits and settings.",
+    "colType": "Type",
+    "colScope": "Scope",
+    "colBump": "Bump",
+    "colBreaking": "Breaking",
+    "colSummary": "Summary",
+    "statusUnrecognized": "unrecognized",
+    "emptyCell": "—",
+    "yes": "Yes",
+    "no": "No",
+    "changelogHeading": "Markdown changelog",
+    "copyChangelog": "Copy changelog",
+    "gitTagHeading": "Git tag command",
+    "copyGitTag": "Copy command",
+    "errorEmptyVersion": "Enter a current SemVer version (for example 1.4.2 or v0.3.1).",
+    "errorVersionTooLong": "Version string exceeds the 128-character limit.",
+    "errorInvalidVersion": "Invalid SemVer 2.0.0 format. Expected major.minor.patch with optional v prefix, prerelease, or build metadata.",
+    "errorCommitsTooLong": "Commit log exceeds the 200,000-character limit.",
+    "errorTooManyLines": "Commit log exceeds the 2,000-line limit.",
+    "privacyNote": "All commit parsing and version calculation run locally in your browser with zero network requests or storage."
+  }
+}

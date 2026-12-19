@@ -1,0 +1,73 @@
+{
+  "name": "Định dạng mốc thời gian chương Podcast",
+  "title": "Chuẩn hóa mốc thời gian chương podcast sang YouTube, JSON và Podlove XML",
+  "summary": "Làm sạch ghi chú chapter lộn xộn, dịch thời gian khi chèn quảng cáo, kiểm tra chuẩn YouTube và xuất JSON Podcasting 2.0, Podlove XML hoặc Markdown.",
+  "description": "Phân tích ghi chú mốc thời gian podcast và video ngay trên trình duyệt, dịch chuyển thời gian khi thêm hoặc cắt đoạn mở đầu, kiểm tra điều kiện YouTube và xuất định dạng YouTube, Podcasting 2.0 JSON, Podlove Simple Chapters XML hoặc Markdown.",
+  "keywords": "dinh dang chuong podcast moc thoi gian youtube chapters podcasting 2.0 json podlove xml dich timestamp",
+  "steps": [
+    "Dán ghi chú chương theo bất kỳ kiểu phổ biến nào (như 0:00 Tiêu đề, [01:30] Chủ đề, (12:45) - Hỏi đáp, mốc thời gian ở cuối dòng hoặc ngăn cách bằng phím Tab).",
+    "Tùy chọn nhập tổng thời lượng tập, đặt độ lệch giây dương hoặc âm khi thêm/cắt đoạn intro, rồi chọn tự động sắp xếp, xử lý trùng lặp hoặc ép định dạng HH:MM:SS.",
+    "Kiểm tra các cảnh báo YouTube hoặc thời lượng chương hiển thị trực tiếp, chọn xuất YouTube, JSON, Podlove XML hoặc Markdown, sau đó sao chép hoặc tải xuống."
+  ],
+  "example": "Dán \"[00:00] Mở đầu\", \"(02:15) - Chủ đề chính\" và \"Hỏi đáp - 05:30\", sau đó đặt độ lệch +30 giây cho quảng cáo đầu tập. Công cụ dịch các mốc sang 00:30, 02:45 và 06:00, cảnh báo thiếu mốc 00:00; sau khi bấm thêm chương 00:00 Mở đầu (Intro), kết quả YouTube sạch là 00:00 Intro, 00:30 Mở đầu, 02:45 Chủ đề chính, 06:00 Hỏi đáp và tệp JSON Podcasting 2.0 có các giá trị startTime là 0, 30, 165 và 360.",
+  "faqs": [
+    {
+      "q": "Vì sao công cụ cảnh báo khi thiếu mốc 00:00 hoặc có ít hơn 3 chương?",
+      "a": "YouTube chỉ kích hoạt tính năng phân chương video khi danh sách bắt đầu bằng 00:00, có tối thiểu 3 chương theo thứ tự tăng dần và mỗi chương dài ít nhất 10 giây."
+    },
+    {
+      "q": "Nên dùng JSON Podcasting 2.0 hay Podlove Simple Chapters XML?",
+      "a": "Nên dùng Podcasting 2.0 JSON (phiên bản 1.2.0) cho các RSS feed hiện đại hỗ trợ thẻ podcast:chapters vì gọn nhẹ và dễ mở rộng dữ liệu. Chọn Podlove Simple Chapters XML (phiên bản 1.2) nếu nền tảng lưu trữ podcast hoặc trình phát cũ của bạn yêu cầu định dạng XML."
+    },
+    {
+      "q": "Làm sao cập nhật toàn bộ mốc thời gian sau khi chèn hoặc cắt quảng cáo đầu tập?",
+      "a": "Chỉ cần nhập số giây vào ô Độ lệch thời gian: nhập số dương (ví dụ +30) để đẩy toàn bộ chương lùi lại sau khi chèn quảng cáo, hoặc số âm (ví dụ -45) để kéo sớm lên sau khi cắt bớt intro. Các mốc bị âm sẽ tự động giới hạn về 00:00."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ghi chú các chương",
+    "clear": "Xóa",
+    "loadExample": "Nạp mẫu",
+    "placeholder": "[00:00] Mở đầu\n02:15 - Chủ đề chính\nHỏi đáp - 12:45",
+    "episodeDurationLabel": "Tổng thời lượng tập (tùy chọn)",
+    "episodeDurationPlaceholder": "vd: 42:30 hoặc 01:12:00",
+    "offsetLabel": "Độ lệch thời gian (giây)",
+    "offsetHint": "Nhập + để đẩy lùi (chèn quảng cáo) hoặc − để kéo sớm (cắt intro).",
+    "autoSort": "Tự động sắp xếp theo mốc thời gian",
+    "dedupeTimestamps": "Loại bỏ các mốc thời gian trùng nhau",
+    "forceHours": "Luôn hiển thị định dạng HH:MM:SS",
+    "errorInputLimit": "Dữ liệu vượt quá giới hạn (tối đa 100.000 ký tự hoặc 2.000 dòng).",
+    "errorOffsetInvalid": "Nhập độ lệch hợp lệ từ -86.400 đến 86.400 giây.",
+    "errorDurationInvalid": "Nhập thời lượng theo dạng MM:SS, HH:MM:SS hoặc tổng số giây.",
+    "outputHeading": "Danh sách chương đã định dạng",
+    "formatLabel": "Định dạng xuất",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "chương",
+    "episodeLengthLabel": "Thời lượng",
+    "dedupedLabel": "mốc trùng đã bỏ",
+    "clampedLabel": "đã giới hạn về 00:00",
+    "emptyPrompt": "Dán danh sách mốc thời gian ở bên trái để phân tích, kiểm tra và xuất file.",
+    "warningsHeading": "Kiểm tra tiêu chuẩn",
+    "warningsAllGood": "Đạt chuẩn YouTube & ứng dụng podcast — không có cảnh báo.",
+    "warnMissingStart": "Chương đầu tiên bắt đầu ở {ts} thay vì 00:00 (YouTube bắt buộc bắt đầu từ 00:00).",
+    "addZeroChapter": "Thêm 00:00 Intro",
+    "defaultIntroTitle": "Intro",
+    "warnTooFew": "YouTube yêu cầu tối thiểu 3 chương (hiện có {count}).",
+    "warnShortChapter": "Chương \"{title}\" ({ts}) chỉ dài {duration} giây, ngắn hơn mức tối thiểu 10 giây.",
+    "warnDuplicateTimestamp": "Dòng {line}: \"{title}\" bị trùng mốc thời gian {ts}.",
+    "warnClampedNegative": "Dòng {line}: \"{title}\" bị lùi dưới 00:00 và đã được giới hạn về 00:00.",
+    "warnAfterDuration": "Dòng {line}: \"{title}\" ({ts}) vượt quá tổng thời lượng tập.",
+    "parseIssuesHeading": "Các dòng bị bỏ qua",
+    "issueUnparseable": "Dòng {line}: không đọc được mốc thời gian từ \"{raw}\".",
+    "issueMissingTitle": "Dòng {line}: có mốc thời gian nhưng thiếu tiêu đề (\"{raw}\").",
+    "tableHeading": "Chi tiết từng chương",
+    "colIndex": "#",
+    "colTimestamp": "Mốc thời gian",
+    "colDuration": "Thời lượng",
+    "colTitle": "Tiêu đề",
+    "durationUnknown": "—"
+  }
+}

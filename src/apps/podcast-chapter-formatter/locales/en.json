@@ -1,0 +1,73 @@
+{
+  "name": "Podcast Chapter Timestamp Formatter",
+  "title": "Podcast chapter timestamp formatter for YouTube, JSON Chapters, and Podlove XML",
+  "summary": "Clean messy podcast timestamps, shift offsets for intro ads, validate YouTube rules, and export Podcasting 2.0 JSON, Podlove XML, or Markdown.",
+  "description": "Parse free-form podcast and video chapter notes offline, shift timestamps after adding or trimming intros, check YouTube chapter rules, and export YouTube text, Podcasting 2.0 JSON, Podlove Simple Chapters XML, or Markdown.",
+  "keywords": "podcast chapter formatter timestamp converter youtube chapters podcasting 2.0 json podlove xml shift timestamps",
+  "steps": [
+    "Paste free-form chapter notes with timestamps in any common style (such as 0:00 Title, [01:30] Topic, (12:45) - Q&A, trailing timestamps, or tab-separated lines).",
+    "Optionally enter total episode duration, apply a positive or negative second offset to adjust for intro ads, and choose auto-sort, duplicate handling, or HH:MM:SS formatting.",
+    "Fix any YouTube or duration warnings flagged in the live panel, pick YouTube, JSON, Podlove XML, or Markdown, and copy or download the finished file."
+  ],
+  "example": "Paste \"[00:00] Cold open\", \"(02:15) - Main topic\", and \"Q&A - 05:30\", then apply a +30 second offset for a pre-roll ad. The tool shifts the chapters to 00:30, 02:45, and 06:00, flags that 00:00 is missing, and after clicking to add a 00:00 Intro chapter exports clean YouTube text (00:00 Intro, 00:30 Cold open, 02:45 Main topic, 06:00 Q&A) and Podcasting 2.0 JSON with startTime values 0, 30, 165, and 360.",
+  "faqs": [
+    {
+      "q": "Why does the tool warn when 00:00 is missing or there are fewer than 3 chapters?",
+      "a": "YouTube only activates clickable video chapters when the timestamp list starts at 00:00, contains at least 3 chapters in ascending order, and gives every chapter a duration of at least 10 seconds."
+    },
+    {
+      "q": "When should I use Podcasting 2.0 JSON Chapters versus Podlove Simple Chapters XML?",
+      "a": "Use Podcasting 2.0 JSON (version 1.2.0) for modern RSS feeds using the podcast:chapters tag, which supports richer metadata and cleaner parsing. Use Podlove Simple Chapters XML (version 1.2) when your podcast host, player, or legacy feed specifically expects psc:chapters XML."
+    },
+    {
+      "q": "How do I update timestamps after adding or removing an intro ad?",
+      "a": "Enter the ad length in the Offset field — for example, +30 to push every chapter forward by 30 seconds after inserting an ad, or -45 to pull chapters earlier after trimming an intro. Timestamps that would fall below zero are safely clamped to 00:00."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Chapter notes",
+    "clear": "Clear",
+    "loadExample": "Load sample",
+    "placeholder": "[00:00] Welcome\n02:15 - Main topic\nQ&A - 12:45",
+    "episodeDurationLabel": "Episode duration (optional)",
+    "episodeDurationPlaceholder": "e.g. 42:30 or 01:12:00",
+    "offsetLabel": "Time offset (seconds)",
+    "offsetHint": "Use + to push later (added ad) or − to pull earlier (trimmed intro).",
+    "autoSort": "Sort chapters by timestamp",
+    "dedupeTimestamps": "Remove duplicate timestamps",
+    "forceHours": "Always use HH:MM:SS format",
+    "errorInputLimit": "Input exceeds the limit (maximum 100,000 characters or 2,000 lines).",
+    "errorOffsetInvalid": "Enter a valid offset between -86,400 and 86,400 seconds.",
+    "errorDurationInvalid": "Enter duration as MM:SS, HH:MM:SS, or total seconds.",
+    "outputHeading": "Formatted chapters",
+    "formatLabel": "Export format",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "chapters",
+    "episodeLengthLabel": "Duration",
+    "dedupedLabel": "duplicates removed",
+    "clampedLabel": "clamped to 00:00",
+    "emptyPrompt": "Paste chapter lines on the left to parse, validate, and export.",
+    "warningsHeading": "Validation checks",
+    "warningsAllGood": "Ready for YouTube & podcast apps — no warnings found.",
+    "warnMissingStart": "First chapter starts at {ts} instead of 00:00 (required by YouTube).",
+    "addZeroChapter": "Add 00:00 Intro",
+    "defaultIntroTitle": "Intro",
+    "warnTooFew": "YouTube requires at least 3 chapters (currently {count}).",
+    "warnShortChapter": "Chapter \"{title}\" ({ts}) lasts {duration}s, under the 10-second minimum.",
+    "warnDuplicateTimestamp": "Line {line}: \"{title}\" duplicates timestamp {ts}.",
+    "warnClampedNegative": "Line {line}: \"{title}\" shifted below 00:00 and was clamped to 00:00.",
+    "warnAfterDuration": "Line {line}: \"{title}\" ({ts}) starts after the episode duration.",
+    "parseIssuesHeading": "Skipped lines",
+    "issueUnparseable": "Line {line}: could not read a timestamp from \"{raw}\".",
+    "issueMissingTitle": "Line {line}: timestamp found, but title is missing (\"{raw}\").",
+    "tableHeading": "Chapter breakdown",
+    "colIndex": "#",
+    "colTimestamp": "Timestamp",
+    "colDuration": "Duration",
+    "colTitle": "Title",
+    "durationUnknown": "—"
+  }
+}

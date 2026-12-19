@@ -1,0 +1,81 @@
+{
+  "name": "Punnett Square Visualizer",
+  "title": "Punnett square genetics cross visualizer & Mendelian ratio calculator",
+  "summary": "Build 2×2 monohybrid and 4×4 dihybrid crosses with genotype and phenotype ratios.",
+  "description": "Visualize monohybrid (Aa × Aa) and dihybrid (AaBb × AaBb) Mendelian crosses in an interactive Punnett square, compute exact genotype and phenotype ratios, toggle incomplete dominance, and copy summaries locally.",
+  "keywords": "punnett square genetics cross visualizer monohybrid dihybrid mendelian ratio genotype phenotype alleles dna inheritance calculator",
+  "steps": [
+    "Choose Monohybrid (2×2) for one gene or Dihybrid (4×4) for two independent genes, then enter both parent genotypes or select a quick preset.",
+    "For monohybrid crosses, optionally switch between complete dominance and incomplete dominance, and add custom trait names for clearer phenotype labels.",
+    "Inspect the shaded Punnett square grid, genotype and phenotype probability tables, and simplified ratios, then copy the formatted summary."
+  ],
+  "example": "In a monohybrid cross of Aa × Aa, gametes A and a combine into 4 cells: 1 AA (25%), 2 Aa (50%), and 1 aa (25%), giving a 1:2:1 genotype ratio. Under complete dominance, AA and Aa share the dominant phenotype, producing 75% dominant and 25% recessive (a 3:1 phenotype ratio). In a dihybrid cross of AaBb × AaBb, 16 combinations yield the classic 9:3:3:1 phenotype ratio (56.25%, 18.75%, 18.75%, and 6.25%).",
+  "faqs": [
+    {
+      "q": "What is the difference between a monohybrid and a dihybrid cross?",
+      "a": "A monohybrid cross tracks inheritance of one gene with two alleles (such as Aa × Aa) in a 2×2 grid of 4 combinations. A dihybrid cross tracks two independently assorting genes (such as AaBb × AaBb) in a 4×4 grid of 16 combinations."
+    },
+    {
+      "q": "How does incomplete dominance change the phenotype ratio?",
+      "a": "Under complete dominance, heterozygous offspring (Aa) show the same phenotype as homozygous dominant offspring (AA), producing a 3:1 ratio in Aa × Aa. Under incomplete dominance, Aa displays an intermediate phenotype, so the phenotype ratio matches the 1:2:1 genotype ratio."
+    },
+    {
+      "q": "Do all real biological traits follow simple Mendelian Punnett square ratios?",
+      "a": "No. Many real traits are polygenic (controlled by multiple genes), codominant (both alleles expressed together, such as ABO blood types), sex-linked, genetically linked on the same chromosome, or strongly influenced by the environment. Punnett squares model idealized single-gene and independent-assortment cases."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Cross type",
+    "modeMonohybrid": "Monohybrid (2×2)",
+    "modeDihybrid": "Dihybrid (4×4)",
+    "presetsLabel": "Quick presets",
+    "parentsHeading": "Parent genotypes",
+    "parent1Label": "Parent 1",
+    "parent2Label": "Parent 2",
+    "parent1MonoPlaceholder": "e.g. Aa",
+    "parent2MonoPlaceholder": "e.g. Aa",
+    "parent1DiPlaceholder": "e.g. AaBb",
+    "parent2DiPlaceholder": "e.g. AaBb",
+    "swapParents": "Swap parents",
+    "dominanceLabel": "Dominance model",
+    "dominanceComplete": "Complete dominance",
+    "dominanceIncomplete": "Incomplete dominance",
+    "traitLabelsHeading": "Trait labels (optional)",
+    "gene1DominantLabel": "Gene 1 dominant trait",
+    "gene1RecessiveLabel": "Gene 1 recessive trait",
+    "gene1IntermediateLabel": "Intermediate trait",
+    "gene2DominantLabel": "Gene 2 dominant trait",
+    "gene2RecessiveLabel": "Gene 2 recessive trait",
+    "traitPlaceholderDom": "Dominant",
+    "traitPlaceholderRec": "Recessive",
+    "traitPlaceholderInt": "Intermediate",
+    "traitPlaceholderDom1": "Gene 1 dominant",
+    "traitPlaceholderRec1": "Gene 1 recessive",
+    "traitPlaceholderDom2": "Gene 2 dominant",
+    "traitPlaceholderRec2": "Gene 2 recessive",
+    "resultHeading": "Cross results",
+    "punnettHeading": "Punnett square",
+    "gametesCaption": "Parent 1 gametes (rows) × Parent 2 gametes (columns)",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "Genotype ratio",
+    "phenotypeRatioLabel": "Phenotype ratio",
+    "totalOffspringLabel": "Total combinations",
+    "genotypesHeading": "Genotype breakdown",
+    "phenotypesHeading": "Phenotype breakdown",
+    "colGenotype": "Genotype",
+    "colPhenotype": "Phenotype",
+    "colCount": "Count",
+    "colShare": "Probability",
+    "colRatio": "Ratio",
+    "phenoDominant": "Dominant",
+    "phenoIntermediate": "Intermediate",
+    "phenoRecessive": "Recessive",
+    "summaryTitle": "Punnett Square Summary",
+    "crossLabel": "Cross",
+    "errorEmptyInput": "Enter genotypes for both parents.",
+    "errorInvalidMono": "Enter 2 matching letters per parent (for example AA, Aa, or aa).",
+    "errorInvalidDi": "Enter 4 letters representing 2 gene pairs per parent (for example AaBb or aabb).",
+    "errorLetterMismatch": "Both parents must use the same gene letters.",
+    "errorDuplicateGene": "Use two distinct gene letters for a dihybrid cross (for example A and B)."
+  }
+}

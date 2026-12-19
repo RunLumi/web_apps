@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 38 |
+| Published apps | 44 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 38 |
-| Ideas without a mapped shipped app | 462 |
+| Ideas related to shipped apps | 44 |
+| Ideas without a mapped shipped app | 456 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -65,6 +65,12 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | RPG dice roller | [/dice-roller](https://runlumi.app/webapps/dice-roller) · [manifest](../src/apps/dice-roller/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#465](#idea-465) |
 | POD profit calculator | [/pod-profit-calculator](https://runlumi.app/webapps/pod-profit-calculator) · [manifest](../src/apps/pod-profit-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#332](#idea-332) |
 | Braille translator | [/braille-translator](https://runlumi.app/webapps/braille-translator) · [manifest](../src/apps/braille-translator/meta.ts) | Unit & time converters | Published | EN, VI | [#440](#idea-440) |
+| Punnett square visualizer | [/punnett-square](https://runlumi.app/webapps/punnett-square) · [manifest](../src/apps/punnett-square/meta.ts) | Calculators & math | Published | EN, VI | [#429](#idea-429) |
+| Email button generator | [/email-button-generator](https://runlumi.app/webapps/email-button-generator) · [manifest](../src/apps/email-button-generator/meta.ts) | Design & CSS | Published | EN, VI | [#240](#idea-240) |
+| Podcast chapter formatter | [/podcast-chapter-formatter](https://runlumi.app/webapps/podcast-chapter-formatter) · [manifest](../src/apps/podcast-chapter-formatter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#125](#idea-125) |
+| NATO phonetic speller | [/nato-phonetic-speller](https://runlumi.app/webapps/nato-phonetic-speller) · [manifest](../src/apps/nato-phonetic-speller/meta.ts) | Text & writing | Published | EN, VI | [#295](#idea-295) |
+| SemVer bump calculator | [/semver-bump-calculator](https://runlumi.app/webapps/semver-bump-calculator) · [manifest](../src/apps/semver-bump-calculator/meta.ts) | Developer & data | Published | EN, VI | [#200](#idea-200) |
+| Emergency fund calculator | [/emergency-fund-calculator](https://runlumi.app/webapps/emergency-fund-calculator) · [manifest](../src/apps/emergency-fund-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#344](#idea-344) |
 
 ## Idea backlog
 
@@ -215,7 +221,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-122"></a>122 | Subtitle Line Length & Reading Speed (CPS) Checker | Idea | Not built |
 | <a id="idea-123"></a>123 | Merge Two SRT Files into Dual-Language Subtitles | Idea | Not built |
 | <a id="idea-124"></a>124 | Strip Timestamps from Subtitles to Clean Transcript | Idea | Not built |
-| <a id="idea-125"></a>125 | Podcast Chapter Timestamp Formatter | Idea | Not built |
+| <a id="idea-125"></a>125 | Podcast Chapter Timestamp Formatter | [Covered](../src/apps/podcast-chapter-formatter/meta.ts) — Covered by the shipped podcast chapter timestamp formatter (YouTube, Podcasting 2.0 JSON, Podlove XML, Markdown, offset & validation). | EN, VI in existing tool |
 | <a id="idea-126"></a>126 | YouTube Description Timestamp Validator & Generator | Idea | Not built |
 | <a id="idea-127"></a>127 | Online Metronome with Subdivision & Accent Controls | Idea | Not built |
 | <a id="idea-128"></a>128 | Tap Tempo BPM Counter & Delay-ms Calculator | Idea | Not built |
@@ -295,7 +301,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-197"></a>197 | Mermaid.js Flowchart & Sequence Diagram Live Editor | Idea | Not built |
 | <a id="idea-198"></a>198 | PlantUML / DOT Graphviz Local Renderer | Idea | Not built |
 | <a id="idea-199"></a>199 | Markdown Table Generator & Alignment Formatter | Idea | Not built |
-| <a id="idea-200"></a>200 | Conventional Commit & SemVer Version Bump Calculator | Idea | Not built |
+| <a id="idea-200"></a>200 | Conventional Commit & SemVer Version Bump Calculator | [Covered](../src/apps/semver-bump-calculator/meta.ts) — Covered by the shipped Conventional Commit & SemVer bump calculator (0.x rules, prereleases, Markdown changelog & git tag). | EN, VI in existing tool |
 
 ### 5. CSS, UI & Frontend Design Generators (201–250)
 
@@ -340,7 +346,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-237"></a>237 | CSS Specificity Calculator & Selector Comparator | Idea | Not built |
 | <a id="idea-238"></a>238 | CSS Minifier & Unminifier / Beautifier | Idea | Not built |
 | <a id="idea-239"></a>239 | HTML Table to Responsive CSS Card Converter | Idea | Not built |
-| <a id="idea-240"></a>240 | Email-Safe Inline CSS Button Generator | Idea | Not built |
+| <a id="idea-240"></a>240 | Email-Safe Inline CSS Button Generator | [Covered](../src/apps/email-button-generator/meta.ts) — Covered by the shipped email-safe inline CSS button generator (bulletproof table + Outlook VML, WCAG contrast, HTML export). | EN, VI in existing tool |
 | <a id="idea-241"></a>241 | Favicon Dark/Light Mode Browser Tab Previewer | Idea | Not built |
 | <a id="idea-242"></a>242 | Accessible Focus Ring & Button State Tester | Idea | Not built |
 | <a id="idea-243"></a>243 | Material / iOS Elevation Shadow Reference Tool | Idea | Not built |
@@ -400,7 +406,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-292"></a>292 | Syllable Counter & Haiku Structure Checker | Idea | Not built |
 | <a id="idea-293"></a>293 | Acronym & Backronym Idea Combiner | Idea | Not built |
 | <a id="idea-294"></a>294 | Anagram & Palindrome Checker | Idea | Not built |
-| <a id="idea-295"></a>295 | NATO Phonetic Alphabet Speller | Idea | Not built |
+| <a id="idea-295"></a>295 | NATO Phonetic Alphabet Speller | [Covered](../src/apps/nato-phonetic-speller/meta.ts) — Covered by the shipped NATO/ICAO phonetic alphabet speller (encode/decode, radio digits, Morse code & reference table). | EN, VI in existing tool |
 | <a id="idea-296"></a>296 | Password Strength & Crack-Time Entropy Estimator | Idea | Not built |
 | <a id="idea-297"></a>297 | Diceware Passphrase Generator (Offline Crypto) | Idea | Not built |
 | <a id="idea-298"></a>298 | Strong Custom Password Bulk Generator | Idea | Not built |
@@ -454,7 +460,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-341"></a>341 | Roommate Rent Splitter by Room Size & Amenities | Idea | Not built |
 | <a id="idea-342"></a>342 | Trip & Group Expense Settlement Calculator (Who Owes Whom) | Idea | Not built |
 | <a id="idea-343"></a>343 | 50/30/20 Monthly Budget Allocator (LocalStorage) | Idea | Not built |
-| <a id="idea-344"></a>344 | Emergency Fund Target & Savings Timeline Calculator | Idea | Not built |
+| <a id="idea-344"></a>344 | Emergency Fund Target & Savings Timeline Calculator | [Covered](../src/apps/emergency-fund-calculator/meta.ts) — Covered by the shipped emergency fund target & savings timeline calculator (itemized essentials, APY compounding & milestones). | EN, VI in existing tool |
 | <a id="idea-345"></a>345 | Subscription Audit & Annual Leak Calculator | Idea | Not built |
 | <a id="idea-346"></a>346 | Lease vs. Buy Car Total Cost Calculator | Idea | Not built |
 | <a id="idea-347"></a>347 | Rental Property Cash Flow, Cap Rate & Cash-on-Cash Calculator | [Covered](../src/apps/rental-property-calculator/meta.ts) — Covered by the shipped Rental Property Calculator | EN, VI in existing tool |
@@ -549,7 +555,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-426"></a>426 | LED Series Resistor & Voltage Divider Calculator | Idea | Not built |
 | <a id="idea-427"></a>427 | Battery Life & mAh Runtime Calculator | Idea | Not built |
 | <a id="idea-428"></a>428 | Projectile Motion Trajectory & Range Simulator | Idea | Not built |
-| <a id="idea-429"></a>429 | Punnett Square Genetics Cross Visualizer | Idea | Not built |
+| <a id="idea-429"></a>429 | Punnett Square Genetics Cross Visualizer | [Covered](../src/apps/punnett-square/meta.ts) — Covered by the shipped Punnett square genetics cross visualizer (monohybrid 2×2, dihybrid 4×4, incomplete dominance & ratios). | EN, VI in existing tool |
 | <a id="idea-430"></a>430 | DNA to RNA Transcription & Amino Acid Codon Translator | Idea | Not built |
 | <a id="idea-431"></a>431 | APA / MLA / Chicago Citation Generator (Manual Form) | [Covered](../src/apps/citation-generator/meta.ts) — Covered by the shipped Citation generator | EN, VI in existing tool |
 | <a id="idea-432"></a>432 | BibTeX Formatter & Citation Key Cleaner | Idea | Not built |
