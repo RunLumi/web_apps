@@ -1,0 +1,78 @@
+{
+  "name": "Xoay trang PDF",
+  "title": "Xoay trang PDF vĩnh viễn trực tuyến (Riêng tư trên trình duyệt)",
+  "summary": "Xoay từng trang hoặc hàng loạt trang PDF theo góc 90°, 180°, 270° và lưu vĩnh viễn hướng trang ngay trên trình duyệt.",
+  "description": "Xoay vĩnh viễn các trang PDF trực tiếp trên trình duyệt mà không tải tệp lên máy chủ. Hỗ trợ xoay tất cả, trang lẻ, trang chẵn, khoảng trang tùy chọn hoặc từng trang với xem trước trực quan.",
+  "keywords": "xoay trang pdf xoay pdf vĩnh viễn chỉnh hướng trang pdf xoay 90 độ riêng tư cục bộ trình duyệt",
+  "steps": [
+    "Chọn hoặc kéo thả tệp PDF để đọc cục bộ số trang, kích thước và góc xoay hiện tại ngay trên trình duyệt.",
+    "Dùng bảng xoay hàng loạt (Tất cả, Trang lẻ, Trang chẵn hoặc khoảng trang) hay nút trên từng thẻ trang để xoay -90°, +90° hoặc 180°.",
+    "Kiểm tra biểu tượng hướng trang và góc xoay cuối cùng, sau đó bấm Xoay & tải PDF để lưu vĩnh viễn."
+  ],
+  "example": "Với tệp scan-notes.pdf gồm 4 trang (đều đang ở 0°), chọn Trang chẵn rồi bấm +90° (theo chiều kim đồng hồ), sau đó xoay riêng Trang 1 thêm 180°. Kết quả có 3 trang thay đổi (Trang 1 → 180°, Trang 2 → 90°, Trang 3 giữ 0°, Trang 4 → 90°) và tải về tệp scan-notes-rotated.pdf.",
+  "faqs": [
+    {
+      "q": "Góc xoay có được lưu vĩnh viễn hay chỉ đổi tạm khi xem?",
+      "a": "Được lưu vĩnh viễn. Công cụ cập nhật trực tiếp thông số /Rotate bên trong tệp PDF cho từng trang thay đổi, nên mọi phần mềm đọc PDF, trình duyệt, điện thoại hay máy in đều mở đúng hướng mới."
+    },
+    {
+      "q": "Tệp PDF của tôi có bị tải lên máy chủ không?",
+      "a": "Không. Toàn bộ quá trình đọc, xoay và xuất tệp đều diễn ra trong bộ nhớ trình duyệt mà không gửi bất kỳ dữ liệu nào qua mạng. Khi bạn đóng hoặc tải lại trang, dữ liệu sẽ biến mất."
+    },
+    {
+      "q": "Có xoay được tệp PDF đặt mật khẩu hoặc bị mã hóa không?",
+      "a": "Không. Công cụ chưa thể chỉnh sửa trực tiếp tệp PDF được mã hóa bằng mật khẩu. Bạn hãy mở khóa tệp trong trình xem PDF trước rồi chọn lại bản đã gỡ mật khẩu để xoay."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "Tệp PDF nguồn",
+    "dropHint": "Kéo thả tệp PDF vào đây hoặc chọn từ thiết bị. Tệp không bao giờ rời khỏi trình duyệt.",
+    "chooseFile": "Chọn tệp PDF",
+    "removeFile": "Xóa tệp",
+    "readingPdf": "Đang đọc thông tin trang PDF…",
+    "largeFileWarning": "Tệp PDF này lớn hơn 50 MB. Mọi thao tác vẫn xử lý cục bộ nhưng có thể tốn thêm bộ nhớ.",
+    "bulkTitle": "Xoay hàng loạt",
+    "targetLabel": "Phạm vi áp dụng",
+    "targetAll": "Tất cả trang",
+    "targetOdd": "Trang lẻ",
+    "targetEven": "Trang chẵn",
+    "targetRange": "Khoảng tùy chọn",
+    "rangeLabel": "Khoảng trang",
+    "rangePlaceholder": "Ví dụ: 1, 3-5, 8",
+    "rotateLeft": "-90° ngược chiều",
+    "rotateRight": "+90° xuôi chiều",
+    "rotate180": "180°",
+    "resetAll": "Đặt lại tất cả",
+    "previewTitle": "Xem trước trang & hướng xoay",
+    "emptyState": "Hãy chọn một tệp PDF để xem hướng hiện tại của từng trang, xoay từng trang hoặc hàng loạt rồi tải về bản PDF đã xoay vĩnh viễn.",
+    "statTotalPages": "Tổng số trang",
+    "statModifiedPages": "Trang đã xoay",
+    "outputFilenameLabel": "Tên tệp xuất ra",
+    "downloadButton": "Xoay & tải PDF",
+    "savingPdf": "Đang lưu tệp PDF…",
+    "noChangesHint": "Hãy xoay ít nhất một trang để tải về tệp mới.",
+    "savedSuccess": "Đã lưu {count} trang xoay vào tệp {filename}.",
+    "cardCapNote": "Hiển thị thẻ xoay nhanh cho {limit} trang đầu trong tổng số {total} trang. Thao tác xoay hàng loạt vẫn áp dụng cho toàn bộ trang khớp phạm vi.",
+    "pageLabel": "Trang {page}",
+    "pageExistingLabel": "{angle}°",
+    "pageAngleFlow": "{from}° → {to}°",
+    "pageRotateLeft": "-90°",
+    "pageRotateRight": "+90°",
+    "pageReset": "Đặt lại",
+    "pageRotateLeftAria": "Xoay trang {page} ngược chiều kim đồng hồ 90 độ",
+    "pageRotateRightAria": "Xoay trang {page} xuôi chiều kim đồng hồ 90 độ",
+    "pageResetAria": "Đặt lại góc xoay của trang {page}",
+    "privacyNote": "Xử lý 100% cục bộ trên trình duyệt, không tải tệp lên mạng.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Vui lòng chọn tệp .pdf hợp lệ.",
+    "errorEncrypted": "Tệp PDF này bị mã hóa hoặc bảo vệ bằng mật khẩu. Hãy mở khóa trước khi xoay trang.",
+    "errorCorrupt": "Không thể đọc tệp PDF này. Tệp có thể bị lỗi hoặc không được hỗ trợ.",
+    "errorPdfFailed": "Đã xảy ra lỗi khi xử lý PDF. Vui lòng thử lại với tệp khác.",
+    "errorRangeEmpty": "Hãy nhập ít nhất một số trang hoặc khoảng trang (ví dụ: 1, 3-5).",
+    "errorRangeSyntax": "Cú pháp không hợp lệ tại \"{token}\". Hãy dùng số trang, khoảng (3-5) hoặc từ khóa (all, odd, even, first, last).",
+    "errorRangeOutOfRange": "Trang {page} nằm ngoài phạm vi. Vui lòng nhập từ 1 đến {total}.",
+    "errorRangeNoPages": "Phạm vi này không khớp với trang nào trong tệp PDF."
+  }
+}

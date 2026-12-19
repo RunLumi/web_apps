@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 76 |
+| Published apps | 84 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 76 |
-| Ideas without a mapped shipped app | 424 |
+| Ideas related to shipped apps | 84 |
+| Ideas without a mapped shipped app | 416 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -103,6 +103,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | 301 redirect rule generator | [/redirect-rule-generator](https://runlumi.app/webapps/redirect-rule-generator) · [manifest](../src/apps/redirect-rule-generator/meta.ts) | Developer & data | Published | EN, VI | [#283](#idea-283) |
 | Nether portal calculator | [/nether-portal-calculator](https://runlumi.app/webapps/nether-portal-calculator) · [manifest](../src/apps/nether-portal-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#470](#idea-470) |
 | Group expense splitter | [/expense-splitter](https://runlumi.app/webapps/expense-splitter) · [manifest](../src/apps/expense-splitter/meta.ts) | Calculators & math | Published | EN, VI | [#342](#idea-342) |
+| Combinatorics (nPr / nCr) | [/combinatorics-calculator](https://runlumi.app/webapps/combinatorics-calculator) · [manifest](../src/apps/combinatorics-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#413](#idea-413) |
+| JSON to Go / Rust Struct | [/json-to-go-rust](https://runlumi.app/webapps/json-to-go-rust) · [manifest](../src/apps/json-to-go-rust/meta.ts) | Developer & data | Published | EN, VI | [#154](#idea-154) |
+| Chemical molar mass | [/molar-mass-calculator](https://runlumi.app/webapps/molar-mass-calculator) · [manifest](../src/apps/molar-mass-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#421](#idea-421) |
+| Rotate PDF pages | [/pdf-rotator](https://runlumi.app/webapps/pdf-rotator) · [manifest](../src/apps/pdf-rotator/meta.ts) | PDF & documents | Published | EN, VI | [#6](#idea-6) |
+| Password strength estimator | [/password-strength-checker](https://runlumi.app/webapps/password-strength-checker) · [manifest](../src/apps/password-strength-checker/meta.ts) | Security & privacy | Published | EN, VI | [#296](#idea-296) |
+| Weekly timecard calculator | [/timecard-calculator](https://runlumi.app/webapps/timecard-calculator) · [manifest](../src/apps/timecard-calculator/meta.ts) | Timers & productivity | Published | EN, VI | [#488](#idea-488) |
+| DCA vs. lump sum simulator | [/dca-calculator](https://runlumi.app/webapps/dca-calculator) · [manifest](../src/apps/dca-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#311](#idea-311) |
+| SVG color replacer | [/svg-color-replacer](https://runlumi.app/webapps/svg-color-replacer) · [manifest](../src/apps/svg-color-replacer/meta.ts) | Images & graphics | Published | EN, VI | [#84](#idea-84) |
 
 ## Idea backlog
 
@@ -124,7 +132,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-3"></a>3 | Extract Single Pages from PDF | [Covered](../src/apps/pdf-page-extractor/meta.ts) — Covered by the shipped local PDF page extractor (lazy `pdf-lib`, range/odd/even/all selection, clickable page chips & zero uploads). | EN, VI in existing tool |
 | <a id="idea-4"></a>4 | Delete Specific Pages from PDF | Idea | Not built |
 | <a id="idea-5"></a>5 | Reorder & Drag-and-Drop PDF Pages | Idea | Not built |
-| <a id="idea-6"></a>6 | Rotate PDF Pages Permanently | Idea | Not built |
+| <a id="idea-6"></a>6 | Rotate PDF Pages Permanently | [Covered](../src/apps/pdf-rotator/meta.ts) — Covered by the shipped local PDF rotator (lazy `pdf-lib`, bulk all/odd/even/range & per-page rotation with zero uploads). | EN, VI in existing tool |
 | <a id="idea-7"></a>7 | Compress PDF to Target Size (Under 1MB / 2MB) | Idea | Not built |
 | <a id="idea-8"></a>8 | PDF to JPG High-DPI Converter | Idea | Not built |
 | <a id="idea-9"></a>9 | PDF to PNG Transparent Background Extractor | Idea | Not built |
@@ -207,7 +215,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-81"></a>81 | SVG Optimizer & Metadata Cleaner (SVGO) | Idea | Not built |
 | <a id="idea-82"></a>82 | SVG to High-Res PNG / JPG Converter | Idea | Not built |
 | <a id="idea-83"></a>83 | Raster PNG / JPG to SVG Vector Tracer | Idea | Not built |
-| <a id="idea-84"></a>84 | SVG Color Replacer & Bulk Recolorer | Idea | Not built |
+| <a id="idea-84"></a>84 | SVG Color Replacer & Bulk Recolorer | [Covered](../src/apps/svg-color-replacer/meta.ts) — Covered by the shipped context-aware SVG color replacer (hex/RGB/named, `currentColor`, grayscale, invert, atomic swap & safe Blob preview). | EN, VI in existing tool |
 | <a id="idea-85"></a>85 | SVG Path Visualizer & Coordinate Simplifier | Idea | Not built |
 | <a id="idea-86"></a>86 | App Store & Play Store App Icon Pack Resizer | Idea | Not built |
 | <a id="idea-87"></a>87 | Chrome Extension Icon Set Generator | Idea | Not built |
@@ -287,7 +295,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-151"></a>151 | JSON Formatter, Validator & Tree Viewer | Idea | Not built |
 | <a id="idea-152"></a>152 | JSON Minifier & Escaper / Unescaper | Idea | Not built |
 | <a id="idea-153"></a>153 | JSON to TypeScript Interface / Zod Schema Generator | [Covered](../src/apps/json-to-typescript/meta.ts) — Covered by the shipped JSON to TypeScript & Zod schema generator (interface, type, Zod, optional/nullable array inference & `.ts` export). | EN, VI in existing tool |
-| <a id="idea-154"></a>154 | JSON to Go Struct / Rust Serde Struct Converter | Idea | Not built |
+| <a id="idea-154"></a>154 | JSON to Go Struct / Rust Serde Struct Converter | [Covered](../src/apps/json-to-go-rust/meta.ts) — Covered by the shipped JSON to Go struct & Rust Serde code generator (initialisms, `omitempty`, `serde(rename)`, `Option<T>` & `.go`/`.rs` export). | EN, VI in existing tool |
 | <a id="idea-155"></a>155 | JSON to CSV / Excel Table Converter | [Related](../src/apps/json-to-csv/meta.ts) — Related; CSV exists, native Excel export remains unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-156"></a>156 | CSV to JSON / SQL Insert Statement Converter | Idea | Not built |
 | <a id="idea-157"></a>157 | CSV Column Filter, Deduplicator & Sorter (Large Local Files) | Idea | Not built |
@@ -439,7 +447,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-293"></a>293 | Acronym & Backronym Idea Combiner | Idea | Not built |
 | <a id="idea-294"></a>294 | Anagram & Palindrome Checker | Idea | Not built |
 | <a id="idea-295"></a>295 | NATO Phonetic Alphabet Speller | [Covered](../src/apps/nato-phonetic-speller/meta.ts) — Covered by the shipped NATO/ICAO phonetic alphabet speller (encode/decode, radio digits, Morse code & reference table). | EN, VI in existing tool |
-| <a id="idea-296"></a>296 | Password Strength & Crack-Time Entropy Estimator | Idea | Not built |
+| <a id="idea-296"></a>296 | Password Strength & Crack-Time Entropy Estimator | [Covered](../src/apps/password-strength-checker/meta.ts) — Covered by the shipped local password entropy & crack-time estimator (pattern penalties, 4 attack models, zero storage/network). | EN, VI in existing tool |
 | <a id="idea-297"></a>297 | Diceware Passphrase Generator (Offline Crypto) | Idea | Not built |
 | <a id="idea-298"></a>298 | Strong Custom Password Bulk Generator | Idea | Not built |
 | <a id="idea-299"></a>299 | Privacy Policy & Terms of Service Static Template Generator | Idea | Not built |
@@ -459,7 +467,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-308"></a>308 | FIRE (Financial Independence, Retire Early) Calculator | Idea | Not built |
 | <a id="idea-309"></a>309 | Coast FIRE & Barista FIRE Calculator | Idea | Not built |
 | <a id="idea-310"></a>310 | 401(k) / Retirement Savings & Safe Withdrawal Rate Simulator | Idea | Not built |
-| <a id="idea-311"></a>311 | Dollar-Cost Averaging (DCA) vs. Lump Sum Simulator | Idea | Not built |
+| <a id="idea-311"></a>311 | Dollar-Cost Averaging (DCA) vs. Lump Sum Simulator | [Covered](../src/apps/dca-calculator/meta.ts) — Covered by the shipped DCA vs. lump sum simulator (4 deterministic market scenarios, cash APY, SVG dual-line chart & CSV export). | EN, VI in existing tool |
 | <a id="idea-312"></a>312 | Inflation Purchasing Power Calculator | Idea | Not built |
 | <a id="idea-313"></a>313 | Dividend Reinvestment (DRIP) Income Projector | Idea | Not built |
 | <a id="idea-314"></a>314 | Stock Average Down / Cost Basis Calculator | Idea | Not built |
@@ -571,7 +579,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-410"></a>410 | Standard Deviation, Variance & Z-Score Calculator | Idea | Not built |
 | <a id="idea-411"></a>411 | Confidence Interval & Margin of Error Calculator | Idea | Not built |
 | <a id="idea-412"></a>412 | Normal Distribution Bell Curve Visualizer | Idea | Not built |
-| <a id="idea-413"></a>413 | Permutation (nPr) & Combination (nCr) Calculator | Idea | Not built |
+| <a id="idea-413"></a>413 | Permutation (nPr) & Combination (nCr) Calculator | [Covered](../src/apps/combinatorics-calculator/meta.ts) — Covered by the shipped exact BigInt combinatorics calculator (`C(n,r)`, `P(n,r)`, with/without repetition, factorials & steps up to `n=500`). | EN, VI in existing tool |
 | <a id="idea-414"></a>414 | Bayes' Theorem Interactive Probability Calculator | Idea | Not built |
 | <a id="idea-415"></a>415 | Triangle Geometry Solver (SSS/SAS/ASA + Area) | [Covered](../src/apps/triangle-solver/meta.ts) — Covered by the shipped Triangle solver | EN, VI in existing tool |
 | <a id="idea-416"></a>416 | Circle Arc, Sector, Chord & Circumference Calculator | Idea | Not built |
@@ -579,7 +587,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-418"></a>418 | Slope, Distance & Midpoint Coordinate Calculator | Idea | Not built |
 | <a id="idea-419"></a>419 | Scientific Notation & Significant Figures Converter | [Covered](../src/apps/scientific-notation-converter/meta.ts) — Covered by the shipped Scientific notation converter | EN, VI in existing tool |
 | <a id="idea-420"></a>420 | Interactive Periodic Table with Electron Shells | Idea | Not built |
-| <a id="idea-421"></a>421 | Chemical Molar Mass & Formula Weight Calculator | Idea | Not built |
+| <a id="idea-421"></a>421 | Chemical Molar Mass & Formula Weight Calculator | [Covered](../src/apps/molar-mass-calculator/meta.ts) — Covered by the shipped chemical molar mass calculator (all 118 IUPAC elements, nested parens/hydrates, grams↔moles & CSV). | EN, VI in existing tool |
 | <a id="idea-422"></a>422 | Solution Molarity & Dilution ($C_1V_1 = C_2V_2$) Calculator | Idea | Not built |
 | <a id="idea-423"></a>423 | Ideal Gas Law ($PV = nRT$) Calculator | Idea | Not built |
 | <a id="idea-424"></a>424 | Ohm's Law & Electrical Power (V/I/R/W) Calculator | Idea | Not built |
@@ -651,7 +659,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-485"></a>485 | Add or Subtract Days/Weeks/Months Date Calculator | Idea | Not built |
 | <a id="idea-486"></a>486 | World Clock & Overlap Meeting Timezone Slider (URL-Shareable) | Idea | Not built |
 | <a id="idea-487"></a>487 | Shift Work & Rotating Schedule Calendar Generator | Idea | Not built |
-| <a id="idea-488"></a>488 | Timecard & Weekly Hours Worked Calculator (with Lunch Deductions) | Idea | Not built |
+| <a id="idea-488"></a>488 | Timecard & Weekly Hours Worked Calculator (with Lunch Deductions) | [Covered](../src/apps/timecard-calculator/meta.ts) — Covered by the shipped weekly timecard calculator (lunch breaks, overnight shifts, rounding, overtime 1.5× & CSV export). | EN, VI in existing tool |
 | <a id="idea-489"></a>489 | Static QR Code Generator (URL, Text, Email, SMS — SVG/PNG) | Idea | Not built |
 | <a id="idea-490"></a>490 | Printable Wi-Fi Login QR Code Card Maker | Idea | Not built |
 | <a id="idea-491"></a>491 | vCard Digital Contact QR Code Generator | Idea | Not built |

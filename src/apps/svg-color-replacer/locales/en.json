@@ -1,0 +1,71 @@
+{
+  "name": "SVG color replacer",
+  "title": "SVG color replacer & bulk palette recolorer",
+  "summary": "Detect every color in an SVG, swap palettes, convert fills to currentColor, grayscale, or invert safely offline.",
+  "description": "Upload or paste an SVG up to 500 KB to extract unique colors across fill, stroke, stop-color, and inline styles. Replace colors individually with pickers or hex codes, swap two colors atomically, or apply bulk actions like currentColor, grayscale, and invert without altering geometry, IDs, or gradients.",
+  "keywords": "svg color replacer bulk recolor svg palette swapper convert svg to currentcolor grayscale svg invert svg colors offline",
+  "steps": [
+    "Upload a local .svg file or paste SVG markup (up to 500 KB) into the editor to scan every fill, stroke, stop-color, and inline style color.",
+    "Adjust individual swatches with the color picker or hex input, swap two colors, or trigger bulk actions like To currentColor, Grayscale, or Invert.",
+    "Compare the live before-and-after previews, then copy the recolored SVG markup or download the updated .svg file."
+  ],
+  "example": "On the built-in 4-color badge sample (8 total occurrences: #06b6d4 × 2, #4f46e5 × 2, #f59e0b × 2, and #ffffff × 2), running Grayscale converts them using Rec. 709 luminance to #939393, #535353, #a6a6a6, and #ffffff (6 replaced occurrences, 3 changed colors), while Invert maps them to #f9492b, #b0b91a, #0a61f4, and #000000 (8 replaced occurrences, 4 changed colors). Geometry attributes, viewBox, gradient references like url(#badge-grad), and fill=\"none\" remain untouched.",
+  "faqs": [
+    {
+      "q": "Why should I convert icon fills and strokes to currentColor?",
+      "a": "Replacing hardcoded colors with currentColor lets an inline SVG automatically inherit the surrounding CSS text color. That way a single icon asset adapts effortlessly to light mode, dark mode, hover states, and button themes without exporting multiple color variants."
+    },
+    {
+      "q": "Is it safe to paste or upload untrusted SVG files here?",
+      "a": "Everything runs locally inside your browser with zero uploads. Rather than injecting raw SVG into the page DOM, the before-and-after previews render via isolated <img> Blob URLs with script tags, foreignObject blocks, inline event handlers, and javascript: links stripped defensively."
+    },
+    {
+      "q": "Will replacing colors break gradients, transparency, or SVG IDs?",
+      "a": "No. The scanner only edits color values inside color-bearing attributes (such as fill, stroke, and stop-color) and inline style declarations. Gradient URLs like url(#badge-grad), none, transparent, IDs, paths, and transforms stay untouched, and existing alpha channels on #rrggbbaa or rgba() colors are preserved automatically when you pick a solid hex replacement."
+    }
+  ],
+  "ui": {
+    "inputHeading": "SVG source",
+    "uploadLabel": "Upload .svg file",
+    "uploadHint": "Max 500 KB · Processed locally in your browser",
+    "loadSample": "Load sample",
+    "clearInput": "Clear",
+    "svgLabel": "SVG markup",
+    "svgPlaceholder": "Paste your <svg>...</svg> markup here",
+    "quickActionsHeading": "Bulk actions",
+    "actionCurrentColor": "To currentColor",
+    "actionGrayscale": "Grayscale",
+    "actionInvert": "Invert",
+    "actionResetColors": "Reset colors",
+    "swapHeading": "Swap two colors",
+    "swapFromLabel": "Color A",
+    "swapToLabel": "Color B",
+    "swapButton": "Swap colors",
+    "paletteHeading": "Detected colors",
+    "colOriginal": "Original",
+    "colCount": "Count",
+    "colReplacement": "Replacement",
+    "colActions": "Reset",
+    "colorPickerLabel": "Pick replacement color for",
+    "colorHexLabel": "Replacement hex or currentColor for",
+    "colorHexPlaceholder": "#rrggbb or currentColor",
+    "resetRow": "Reset",
+    "hasAlphaTag": "alpha",
+    "noColorsMessage": "No replaceable concrete colors found (only none, transparent, currentColor, or url() references).",
+    "previewBefore": "Original preview",
+    "previewAfter": "Recolored preview",
+    "previewEmpty": "Enter a valid SVG to preview.",
+    "statsColors": "Unique colors",
+    "statsOccurrences": "Color occurrences",
+    "statsReplaced": "Replaced matches",
+    "outputHeading": "Recolored SVG output",
+    "copySvg": "Copy SVG",
+    "errorEmpty": "Paste SVG markup or upload an .svg file to begin.",
+    "errorTooLarge": "SVG exceeds the 500 KB limit. Try optimizing or removing embedded raster images first.",
+    "errorInvalidSvg": "Input must contain a valid <svg> element.",
+    "errorFileType": "Please choose an .svg file.",
+    "errorColorValue": "Use a valid hex color (#rgb, #rrggbb, #rrggbbaa), rgb(), named color, or currentColor.",
+    "errorSameSwap": "Choose two different colors to swap.",
+    "unitKb": "KB"
+  }
+}

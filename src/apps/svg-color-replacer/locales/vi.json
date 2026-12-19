@@ -1,0 +1,71 @@
+{
+  "name": "Đổi màu SVG hàng loạt",
+  "title": "Công cụ thay thế màu SVG & đổi bảng màu vector hàng loạt",
+  "summary": "Quét toàn bộ màu trong tệp SVG, hoán đổi màu, chuyển sang currentColor, thang xám hoặc đảo ngược màu ngay trên trình duyệt.",
+  "description": "Tải lên hoặc dán mã SVG tối đa 500 KB để tách mọi màu xuất hiện trong fill, stroke, stop-color và style nội tuyến. Đổi từng màu bằng bảng chọn hoặc mã hex, hoán đổi hai màu cùng lúc, hoặc xử lý hàng loạt sang currentColor, xám, đảo màu mà không làm hỏng hình khối, ID hay gradient.",
+  "keywords": "doi mau svg thay the mau svg hang loat chuyen svg sang currentcolor dao mau svg chuyen svg sang xam chinh mau vector",
+  "steps": [
+    "Tải lên tệp .svg từ máy hoặc dán mã SVG (tối đa 500 KB) vào khung nhập để quét toàn bộ màu trong fill, stroke, stop-color và style nội tuyến.",
+    "Chỉnh từng màu bằng ô chọn màu hoặc nhập mã hex, hoán đổi hai màu bất kỳ, hoặc dùng các nút thao tác nhanh như Chuyển sang currentColor, Thang xám hay Đảo màu.",
+    "Đối chiếu bản xem trước trước và sau khi đổi, sau đó sao chép mã SVG mới hoặc tải xuống tệp .svg."
+  ],
+  "example": "Với mẫu huy hiệu 4 màu có sẵn (tổng cộng 8 vị trí màu: #06b6d4 × 2, #4f46e5 × 2, #f59e0b × 2 và #ffffff × 2), chế độ Thang xám tính theo độ sáng Rec. 709 sẽ đổi thành #939393, #535353, #a6a6a6 và #ffffff (thay 6 vị trí, đổi 3 màu). Còn chế độ Đảo màu chuyển toàn bộ sang #f9492b, #b0b91a, #0a61f4 và #000000 (thay 8 vị trí, đổi 4 màu). Toàn bộ đường nét hình học, viewBox, tham chiếu url(#badge-grad) và fill=\"none\" đều được giữ nguyên.",
+  "faqs": [
+    {
+      "q": "Vì sao nên chuyển fill và stroke của icon SVG sang currentColor?",
+      "a": "Khi thay mã màu cố định bằng currentColor, SVG nhúng trực tiếp sẽ tự động ăn theo màu chữ CSS xung quanh. Nhờ đó một tệp icon duy nhất có thể tự đổi màu cho giao diện sáng/tối, trạng thái rê chuột hoặc các nút bấm khác nhau mà không cần xuất nhiều phiên bản."
+    },
+    {
+      "q": "Dán hoặc tải tệp SVG lạ lên đây có an toàn không?",
+      "a": "Toàn bộ quá trình diễn ra cục bộ trong trình duyệt và không gửi tệp lên máy chủ. Thay vì chèn thẳng SVG vào DOM của trang, bản xem trước được hiển thị qua thẻ <img> dùng Blob URL cô lập, đồng thời chủ động lọc bỏ thẻ script, foreignObject, sự kiện on* và liên kết javascript:."
+    },
+    {
+      "q": "Đổi màu có làm hỏng dải chuyển sắc (gradient), độ trong suốt hay ID của SVG không?",
+      "a": "Không. Bộ phân tích chỉ chạm vào giá trị màu trong các thuộc tính màu (fill, stroke, stop-color) và khai báo style nội tuyến. Các tham chiếu như url(#badge-grad), none, transparent, ID, đường path và phép biến đổi hình học được giữ nguyên vẹn; độ trong suốt của mã #rrggbbaa hoặc rgba() cũng tự động được bảo toàn khi bạn chọn màu hex mới."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Mã nguồn SVG",
+    "uploadLabel": "Tải tệp .svg",
+    "uploadHint": "Tối đa 500 KB · Xử lý hoàn toàn trên trình duyệt",
+    "loadSample": "Dùng mẫu sẵn",
+    "clearInput": "Xóa",
+    "svgLabel": "Mã SVG",
+    "svgPlaceholder": "Dán mã <svg>...</svg> của bạn vào đây",
+    "quickActionsHeading": "Thao tác hàng loạt",
+    "actionCurrentColor": "Sang currentColor",
+    "actionGrayscale": "Thang xám",
+    "actionInvert": "Đảo màu",
+    "actionResetColors": "Đặt lại màu",
+    "swapHeading": "Hoán đổi hai màu",
+    "swapFromLabel": "Màu A",
+    "swapToLabel": "Màu B",
+    "swapButton": "Đổi chỗ",
+    "paletteHeading": "Bảng màu phát hiện",
+    "colOriginal": "Màu gốc",
+    "colCount": "Số lần",
+    "colReplacement": "Màu mới",
+    "colActions": "Đặt lại",
+    "colorPickerLabel": "Chọn màu thay thế cho",
+    "colorHexLabel": "Nhập mã hex hoặc currentColor cho",
+    "colorHexPlaceholder": "#rrggbb hoặc currentColor",
+    "resetRow": "Gốc",
+    "hasAlphaTag": "alpha",
+    "noColorsMessage": "Không tìm thấy màu cụ thể nào có thể thay thế (chỉ có none, transparent, currentColor hoặc tham chiếu url()).",
+    "previewBefore": "Xem trước gốc",
+    "previewAfter": "Xem trước sau đổi màu",
+    "previewEmpty": "Nhập mã SVG hợp lệ để xem trước.",
+    "statsColors": "Số màu riêng biệt",
+    "statsOccurrences": "Tổng vị trí màu",
+    "statsReplaced": "Vị trí đã đổi",
+    "outputHeading": "Mã SVG sau khi đổi màu",
+    "copySvg": "Chép SVG",
+    "errorEmpty": "Hãy dán mã SVG hoặc tải lên tệp .svg để bắt đầu.",
+    "errorTooLarge": "Tệp SVG vượt quá giới hạn 500 KB. Hãy tối ưu hoặc gỡ ảnh bitmap nhúng bên trong trước.",
+    "errorInvalidSvg": "Nội dung nhập vào cần chứa thẻ <svg> hợp lệ.",
+    "errorFileType": "Vui lòng chọn tệp có định dạng .svg.",
+    "errorColorValue": "Hãy nhập mã màu hex hợp lệ (#rgb, #rrggbb, #rrggbbaa), rgb(), tên màu CSS hoặc currentColor.",
+    "errorSameSwap": "Hãy chọn hai màu khác nhau để hoán đổi.",
+    "unitKb": "KB"
+  }
+}

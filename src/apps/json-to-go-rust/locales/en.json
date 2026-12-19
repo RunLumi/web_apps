@@ -1,0 +1,56 @@
+{
+  "name": "JSON to Go & Rust Structs",
+  "title": "JSON to Go Struct & Rust Serde Struct Converter",
+  "summary": "Generate idiomatic Go structs or Rust Serde structs from JSON payloads with smart field naming and nullable inference.",
+  "description": "Convert JSON objects and arrays into Go structs (with initialisms, json tags, omitempty, pointer nullables, and any/interface{}) or Rust Serde structs (with serde rename, keyword escaping, Option<T>, Vec<T>, and pub visibility) entirely in your browser.",
+  "keywords": "json to go struct converter json to rust serde struct golang rust codegen omitempty option serde rename",
+  "steps": [
+    "Paste a JSON payload (up to 500 KB) or keep the built-in API user sample loaded.",
+    "Switch between Go struct and Rust Serde tabs, set the root struct name, and adjust options like omitempty, inline nesting, any/interface{}, or pub fields.",
+    "Review the inferred struct statistics, copy the generated code, or download it as a .go or .rs file."
+  ],
+  "example": "Input {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} with root name Account produces Go structs Account (UserID int64, APIURL string, Type string, Posts []Post with json omitempty tags) and Post (ID int64, Summary *string). In Rust Serde mode, it emits pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) and pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "How are Go initialisms and Rust keywords handled?",
+      "a": "Go field names uppercase standard initialisms such as ID, URL, API, HTTP, JSON, and UUID (so api_url becomes APIURL and user_id becomes UserID). Rust field names use snake_case, add #[serde(rename = \"...\")] whenever the JSON key differs, and escape keywords like type, match, and ref as r#type, r#match, and r#ref."
+    },
+    {
+      "q": "How does the converter handle null values and mismatched array items?",
+      "a": "When scanning an array of objects, all keys are merged into a single struct. Fields that are null or missing from any element become pointers (*T) in Go or Option<T> in Rust. Mixed integers and decimals widen to float64 / f64, and empty or incompatible arrays fall back to any / interface{} or serde_json::Value."
+    },
+    {
+      "q": "Does this tool upload my JSON payload to a server?",
+      "a": "No. JSON parsing, depth validation, type inference, and code generation run completely inside your browser tab with zero network requests and no browser storage."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON input",
+    "inputPlaceholder": "Paste a JSON object or array here…",
+    "formatJson": "Format JSON",
+    "loadSample": "Load sample",
+    "clear": "Clear",
+    "rootNameLabel": "Root struct name",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Root struct name",
+    "jsonInputAria": "JSON input",
+    "targetLabel": "Output target",
+    "targetGo": "Go struct",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Options",
+    "omitEmptyToggle": "Add omitempty to json tags (Go)",
+    "inlineToggle": "Inline nested structs (Go)",
+    "useAnyToggle": "Use any instead of interface{} (Go)",
+    "pubFieldsToggle": "Add pub visibility to structs & fields (Rust)",
+    "outputHeading": "Generated code",
+    "emptyPrompt": "Paste JSON or click Load sample to generate structs.",
+    "statStructs": "Structs",
+    "statFields": "Fields",
+    "statNullable": "Nullable",
+    "statOptional": "Optional",
+    "errorTooLarge": "JSON exceeds the 500 KB limit. Trim the payload and try again.",
+    "errorMaxDepth": "JSON nesting exceeds the maximum depth of 32 levels.",
+    "errorInvalidJson": "Invalid JSON syntax.",
+    "errorLineColumn": "Line {line}, column {col}"
+  }
+}

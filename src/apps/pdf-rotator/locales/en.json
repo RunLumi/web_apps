@@ -1,0 +1,78 @@
+{
+  "name": "Rotate PDF pages",
+  "title": "Rotate PDF Pages Permanently (Private, In-Browser)",
+  "summary": "Rotate individual or bulk PDF pages by 90°, 180°, or 270° and save the new orientation permanently in your browser.",
+  "description": "Permanently rotate pages in any PDF directly inside your browser with zero uploads. Rotate all, odd, even, custom ranges, or single pages with live orientation previews.",
+  "keywords": "rotate pdf pages permanently fix upside down pdf turn pdf 90 degrees private local browser pdf rotator",
+  "steps": [
+    "Choose or drop a PDF file to read its pages, dimensions, and existing rotation angles locally in your browser.",
+    "Use bulk controls (All, Odd, Even, or a page range) or individual page cards to rotate pages by -90° CCW, +90° CW, or 180°.",
+    "Review the rotated page previews and final angles, then click Rotate & download PDF to save the changes permanently."
+  ],
+  "example": "On a 4-page PDF named scan-notes.pdf (all pages at 0°), select Even pages and click +90° CW, then rotate Page 1 by 180° on its card. Three pages are modified (Page 1 → 180°, Page 2 → 90°, Page 3 stays 0°, Page 4 → 90°), downloading scan-notes-rotated.pdf.",
+  "faqs": [
+    {
+      "q": "Is the rotation permanent or only for viewing?",
+      "a": "It is permanent. This tool updates each modified page's internal /Rotate angle directly inside the PDF file, so every PDF viewer, browser, mobile app, and printer opens the document in the new orientation."
+    },
+    {
+      "q": "Are my PDF files uploaded anywhere?",
+      "a": "No. Your document is read, rotated, and saved entirely in local browser memory with zero network requests. Closing or refreshing the tab clears all file data."
+    },
+    {
+      "q": "Can I rotate a password-protected or encrypted PDF?",
+      "a": "No. Encrypted or password-protected PDFs cannot be modified directly here. Remove the password in your PDF viewer first, then open the unlocked copy to rotate and save its pages."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "Source PDF file",
+    "dropHint": "Drop a PDF file here, or choose one from your device. Files never leave your browser.",
+    "chooseFile": "Choose PDF file",
+    "removeFile": "Remove file",
+    "readingPdf": "Reading PDF pages…",
+    "largeFileWarning": "This PDF is larger than 50 MB. Processing stays local in your browser and may use extra memory.",
+    "bulkTitle": "Bulk rotation",
+    "targetLabel": "Target pages",
+    "targetAll": "All pages",
+    "targetOdd": "Odd pages",
+    "targetEven": "Even pages",
+    "targetRange": "Custom range",
+    "rangeLabel": "Page range",
+    "rangePlaceholder": "e.g. 1, 3-5, 8",
+    "rotateLeft": "-90° CCW",
+    "rotateRight": "+90° CW",
+    "rotate180": "180°",
+    "resetAll": "Reset all",
+    "previewTitle": "Pages & orientation preview",
+    "emptyState": "Upload a PDF file to inspect each page's current orientation, rotate pages individually or in bulk, and download a permanently rotated PDF.",
+    "statTotalPages": "Total pages",
+    "statModifiedPages": "Modified pages",
+    "outputFilenameLabel": "Output filename",
+    "downloadButton": "Rotate & download PDF",
+    "savingPdf": "Saving rotated PDF…",
+    "noChangesHint": "Rotate at least one page to enable download.",
+    "savedSuccess": "Saved {count} rotated page(s) to {filename}.",
+    "cardCapNote": "Showing interactive cards for the first {limit} of {total} pages. Bulk rotation still applies to all matching pages.",
+    "pageLabel": "Page {page}",
+    "pageExistingLabel": "{angle}°",
+    "pageAngleFlow": "{from}° → {to}°",
+    "pageRotateLeft": "-90°",
+    "pageRotateRight": "+90°",
+    "pageReset": "Reset",
+    "pageRotateLeftAria": "Rotate page {page} 90 degrees counter-clockwise",
+    "pageRotateRightAria": "Rotate page {page} 90 degrees clockwise",
+    "pageResetAria": "Reset rotation for page {page}",
+    "privacyNote": "Processed 100% locally in your browser with zero uploads.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Please choose a valid .pdf file.",
+    "errorEncrypted": "This PDF is password-protected or encrypted. Unlock it in a PDF viewer before rotating pages.",
+    "errorCorrupt": "Could not read this PDF. The file may be corrupt or unsupported.",
+    "errorPdfFailed": "Something went wrong while processing the PDF. Please try another file.",
+    "errorRangeEmpty": "Enter at least one page number or range (for example: 1, 3-5).",
+    "errorRangeSyntax": "Invalid selection near \"{token}\". Use page numbers, ranges (3-5), or keywords (all, odd, even, first, last).",
+    "errorRangeOutOfRange": "Page {page} is out of range. Enter values from 1 to {total}.",
+    "errorRangeNoPages": "This target matches zero pages in your PDF."
+  }
+}
