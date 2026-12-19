@@ -467,14 +467,6 @@ export default function App({ lang, ui, common }: AppProps) {
                     width="100%"
                     style={{ display: 'block', maxWidth: '100%', height: 'auto', direction: 'ltr' }}
                   >
-                    <title>
-                      {fillTemplate(ui.chartAriaLabel, {
-                        N: String(calcResult.input.N),
-                        K: String(calcResult.input.K),
-                        n: String(calcResult.input.n),
-                        k: String(calcResult.input.k),
-                      })}
-                    </title>
                     {/* Horizontal gridlines and y-axis labels */}
                     {[0, 0.5, 1].map((frac) => {
                       const y = padTop + plotHeight * (1 - frac);
@@ -530,11 +522,8 @@ export default function App({ lang, ui, common }: AppProps) {
                             rx={barCount <= 30 ? 3 : 0}
                             fill={fill}
                             fillOpacity={fillOpacity}
-                          >
-                            <title>
-                              {`x=${row.x}: ${formatPercent(row.probability, lang, 2)}`}
-                            </title>
-                          </rect>
+                            aria-label={`x=${row.x}: ${formatPercent(row.probability, lang, 2)}`}
+                          />
                           {showLabel && (
                             <text
                               x={padLeft + idx * stepWidth + stepWidth / 2}
