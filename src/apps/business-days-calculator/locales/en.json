@@ -1,0 +1,63 @@
+{
+  "name": "Business Days Calculator",
+  "title": "Working & business days calculator between two dates",
+  "summary": "Count working days between dates or add and subtract business days, excluding weekends and holidays.",
+  "description": "Calculate working and business days between two calendar dates or find a target business date by adding or subtracting workdays, with custom weekend presets and holiday exclusions.",
+  "keywords": "business days calculator working days between two dates workday counter exclude weekends holidays add business days",
+  "steps": [
+    "Choose Count between dates or Add / subtract business days mode.",
+    "Enter your start date along with an end date (or workday offset), choose a weekend schedule, and toggle end-date inclusion if needed.",
+    "Add any custom holiday dates in YYYY-MM-DD format, then review the breakdown and copy the summary."
+  ],
+  "example": "Counting business days from 2026-01-01 to 2026-01-31 (inclusive) with a Saturday & Sunday weekend and 2026-01-01 listed as a holiday gives 31 calendar days, 9 weekend days, and 1 holiday excluded, leaving 21 business days.",
+  "faqs": [
+    {
+      "q": "What is the difference between inclusive and exclusive end dates?",
+      "a": "When Include end date is checked, both the start and end dates are counted (for example, Monday to Friday equals 5 business days). When unchecked, the end date is excluded (Monday to Friday equals 4 business days), matching standard elapsed-day differences."
+    },
+    {
+      "q": "What happens if a holiday falls on a weekend?",
+      "a": "Holidays that land on a scheduled weekend day are already counted under weekend days and are not subtracted a second time under holidays excluded."
+    },
+    {
+      "q": "Why does this calculator use UTC calendar arithmetic?",
+      "a": "Using pure UTC calendar-day math avoids local timezone shifts and Daylight Saving Time 23-hour or 25-hour day bugs, while strictly rejecting impossible dates such as 2026-02-30."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Calculator mode",
+    "modeCount": "Count between dates",
+    "modeAdd": "Add / subtract business days",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "offsetDays": "Business days offset",
+    "offsetHint": "Positive to add, negative to subtract (-10,000 to 10,000)",
+    "weekendPreset": "Weekend preset",
+    "weekendSatSun": "Saturday & Sunday",
+    "weekendFriSat": "Friday & Saturday",
+    "weekendSunOnly": "Sunday only",
+    "inclusiveEndDate": "Include end date",
+    "holidaysLabel": "Custom holidays (YYYY-MM-DD, one per line)",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "Result",
+    "businessDaysStat": "Business days",
+    "targetDateStat": "Target date",
+    "calendarDays": "Calendar days",
+    "calendarDaysElapsed": "Calendar days elapsed",
+    "weekendDays": "Weekend days",
+    "weekendDaysSkipped": "Weekend days skipped",
+    "holidaysExcluded": "Holidays excluded",
+    "holidaysSkipped": "Holidays skipped",
+    "directionLabel": "Date order",
+    "directionForward": "Forward (start to end)",
+    "directionReversed": "Reversed (start after end)",
+    "directionSame": "Same date",
+    "errorInvalidDate": "Enter valid calendar dates in YYYY-MM-DD format.",
+    "errorSpanTooLarge": "Date span cannot exceed 40,000 calendar days.",
+    "errorInvalidOffset": "Enter a whole number of business days between -10,000 and 10,000.",
+    "errorInvalidHolidays": "Ignored invalid holiday date(s): {list}",
+    "errorTooManyHolidays": "Only the first 500 holiday entries are applied.",
+    "summaryCountTitle": "Business days calculation",
+    "summaryAddTitle": "Target business date calculation"
+  }
+}

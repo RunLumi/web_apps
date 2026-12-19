@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 20 |
+| Published apps | 26 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 20 |
-| Ideas without a mapped shipped app | 480 |
+| Ideas related to shipped apps | 26 |
+| Ideas without a mapped shipped app | 474 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -47,6 +47,12 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Decision matrix | [/decision-matrix](https://runlumi.app/webapps/decision-matrix) · [manifest](../src/apps/decision-matrix/meta.ts) | Timers & productivity | Published | EN, VI | [#497](#idea-497) |
 | Citation generator | [/citation-generator](https://runlumi.app/webapps/citation-generator) · [manifest](../src/apps/citation-generator/meta.ts) | Text & writing | Published | EN, VI | [#431](#idea-431) |
 | House flip calculator | [/house-flip-calculator](https://runlumi.app/webapps/house-flip-calculator) · [manifest](../src/apps/house-flip-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#348](#idea-348) |
+| Scientific notation converter | [/scientific-notation-converter](https://runlumi.app/webapps/scientific-notation-converter) · [manifest](../src/apps/scientific-notation-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#419](#idea-419) |
+| Concrete calculator | [/concrete-calculator](https://runlumi.app/webapps/concrete-calculator) · [manifest](../src/apps/concrete-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#383](#idea-383) |
+| Business days calculator | [/business-days-calculator](https://runlumi.app/webapps/business-days-calculator) · [manifest](../src/apps/business-days-calculator/meta.ts) | Timers & productivity | Published | EN, VI | [#484](#idea-484) |
+| Duotone photo filter | [/duotone-photo-filter](https://runlumi.app/webapps/duotone-photo-filter) · [manifest](../src/apps/duotone-photo-filter/meta.ts) | Images & graphics | Published | EN, VI | [#77](#idea-77) |
+| Pixel art converter | [/pixel-art-converter](https://runlumi.app/webapps/pixel-art-converter) · [manifest](../src/apps/pixel-art-converter/meta.ts) | Images & graphics | Published | EN, VI | [#78](#idea-78) |
+| Printable calendar PDF | [/printable-calendar-generator](https://runlumi.app/webapps/printable-calendar-generator) · [manifest](../src/apps/printable-calendar-generator/meta.ts) | PDF & documents | Published | EN, VI | [#44](#idea-44) |
 
 ## Idea backlog
 
@@ -106,7 +112,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-41"></a>41 | Bill of Sale Form & PDF Generator | Idea | Not built |
 | <a id="idea-42"></a>42 | Non-Disclosure Agreement (NDA) Template Filler | Idea | Not built |
 | <a id="idea-43"></a>43 | Contractor W-9 / Simple Timesheet PDF Maker | Idea | Not built |
-| <a id="idea-44"></a>44 | Printable Calendar PDF Generator (Monthly/Yearly) | Idea | Not built |
+| <a id="idea-44"></a>44 | Printable Calendar PDF Generator (Monthly/Yearly) | [Covered](../src/apps/printable-calendar-generator/meta.ts) — Covered by the shipped Printable calendar PDF generator | EN, VI in existing tool |
 | <a id="idea-45"></a>45 | Custom Graph Paper & Dot Grid PDF Generator | Idea | Not built |
 | <a id="idea-46"></a>46 | Printable Music Staff / Guitar Tab Sheet Maker | Idea | Not built |
 | <a id="idea-47"></a>47 | Printable Daily Planner & Time-Blocking Sheet Maker | Idea | Not built |
@@ -144,8 +150,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-74"></a>74 | Image Eyedropper / Pixel Color Picker | Idea | Not built |
 | <a id="idea-75"></a>75 | Image to Base64 Data URI Converter | Idea | Not built |
 | <a id="idea-76"></a>76 | Base64 String to Downloadable Image Decoder | Idea | Not built |
-| <a id="idea-77"></a>77 | Black & White / Duotone Photo Filter Tool | Idea | Not built |
-| <a id="idea-78"></a>78 | Photo to Retro Pixel Art Converter | Idea | Not built |
+| <a id="idea-77"></a>77 | Black & White / Duotone Photo Filter Tool | [Covered](../src/apps/duotone-photo-filter/meta.ts) — Covered by the shipped Duotone photo filter | EN, VI in existing tool |
+| <a id="idea-78"></a>78 | Photo to Retro Pixel Art Converter | [Covered](../src/apps/pixel-art-converter/meta.ts) — Covered by the shipped Pixel art converter | EN, VI in existing tool |
 | <a id="idea-79"></a>79 | Image to ASCII Art Generator | Idea | Not built |
 | <a id="idea-80"></a>80 | Image to Printable Coloring Page (Line Art) Converter | Idea | Not built |
 | <a id="idea-81"></a>81 | SVG Optimizer & Metadata Cleaner (SVGO) | Idea | Not built |
@@ -480,7 +486,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-380"></a>380 | Cocktail Batch & Party Punch Scaler | Idea | Not built |
 | <a id="idea-381"></a>381 | Paint Gallons Needed by Wall Area & Coats Calculator | Idea | Not built |
 | <a id="idea-382"></a>382 | Flooring, Tile & Grout Area + Waste Calculator | Idea | Not built |
-| <a id="idea-383"></a>383 | Concrete Bags & Cubic Yards Slab Calculator | Idea | Not built |
+| <a id="idea-383"></a>383 | Concrete Bags & Cubic Yards Slab Calculator | [Covered](../src/apps/concrete-calculator/meta.ts) — Covered by the shipped Concrete calculator | EN, VI in existing tool |
 | <a id="idea-384"></a>384 | Mulch, Gravel & Topsoil Volume Calculator | Idea | Not built |
 | <a id="idea-385"></a>385 | Fence Post, Rail & Picket Material Estimator | Idea | Not built |
 | <a id="idea-386"></a>386 | Deck Board & Joist Spacing Calculator | Idea | Not built |
@@ -521,7 +527,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-416"></a>416 | Circle Arc, Sector, Chord & Circumference Calculator | Idea | Not built |
 | <a id="idea-417"></a>417 | 3D Volume & Surface Area Calculator (Cylinder/Cone/Sphere) | Idea | Not built |
 | <a id="idea-418"></a>418 | Slope, Distance & Midpoint Coordinate Calculator | Idea | Not built |
-| <a id="idea-419"></a>419 | Scientific Notation & Significant Figures Converter | Idea | Not built |
+| <a id="idea-419"></a>419 | Scientific Notation & Significant Figures Converter | [Covered](../src/apps/scientific-notation-converter/meta.ts) — Covered by the shipped Scientific notation converter | EN, VI in existing tool |
 | <a id="idea-420"></a>420 | Interactive Periodic Table with Electron Shells | Idea | Not built |
 | <a id="idea-421"></a>421 | Chemical Molar Mass & Formula Weight Calculator | Idea | Not built |
 | <a id="idea-422"></a>422 | Solution Molarity & Dilution ($C_1V_1 = C_2V_2$) Calculator | Idea | Not built |
@@ -591,7 +597,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-481"></a>481 | Multi-Stopwatch & Lap Split Recorder (CSV Export) | Idea | Not built |
 | <a id="idea-482"></a>482 | Visual Countdown Timer to Shareable URL Event Date | Idea | Not built |
 | <a id="idea-483"></a>483 | Age Calculator (Exact Years, Months, Days & Next Birthday) | Idea | Not built |
-| <a id="idea-484"></a>484 | Working / Business Days Between Two Dates Calculator | Idea | Not built |
+| <a id="idea-484"></a>484 | Working / Business Days Between Two Dates Calculator | [Covered](../src/apps/business-days-calculator/meta.ts) — Covered by the shipped Business days calculator | EN, VI in existing tool |
 | <a id="idea-485"></a>485 | Add or Subtract Days/Weeks/Months Date Calculator | Idea | Not built |
 | <a id="idea-486"></a>486 | World Clock & Overlap Meeting Timezone Slider (URL-Shareable) | Idea | Not built |
 | <a id="idea-487"></a>487 | Shift Work & Rotating Schedule Calendar Generator | Idea | Not built |

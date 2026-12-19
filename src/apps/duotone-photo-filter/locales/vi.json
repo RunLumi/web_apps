@@ -1,0 +1,55 @@
+{
+  "name": "Lọc ảnh Đen trắng & Duotone",
+  "title": "Lọc ảnh đen trắng và hai tông màu duotone trên máy",
+  "summary": "Chuyển ảnh sang đen trắng hoặc hai tông màu với tùy chọn màu vùng tối và vùng sáng.",
+  "description": "Biến ảnh JPEG, PNG hoặc WebP thành ảnh đen trắng sắc nét hoặc nghệ thuật hai tông màu duotone ngay trên trình duyệt. Tùy chỉnh màu vùng tối, vùng sáng, độ tương phản và độ phủ bộ lọc.",
+  "keywords": "lọc ảnh đen trắng duotone hai tông màu nâu cổ điển sepia cyanotype chỉnh màu ảnh",
+  "steps": [
+    "Kéo thả hoặc chọn ảnh JPEG, PNG hay WebP tối đa 20 MB và 24 triệu điểm ảnh.",
+    "Chọn nhanh bộ lọc mẫu như Đen trắng, Nâu cổ điển, Xanh lam ảnh hoặc tự chọn màu vùng tối và vùng sáng.",
+    "Chỉnh độ phủ bộ lọc và độ tương phản, chọn định dạng PNG hoặc JPEG rồi tải ảnh về."
+  ],
+  "example": "Với bộ lọc Nâu cổ điển (vùng tối #2b1d0e, vùng sáng #f6e7cb, tương phản +10%, độ phủ 100%), điểm ảnh RGB(51, 153, 204) có độ chói 0,5294, sau khi chỉnh tương phản thành 0,5323 và ánh xạ ra RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Độ chói đen trắng được tính như thế nào?",
+      "a": "Công cụ tính độ chói theo chuẩn Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B) giúp màu xanh lá sáng tự nhiên hơn xanh dương, sát với cảm nhận mắt người."
+    },
+    {
+      "q": "Xuất file PNG có giữ được nền trong suốt không?",
+      "a": "Có. Bộ xử lý giữ nguyên kênh alpha của từng điểm ảnh. Hãy chọn PNG để bảo toàn vùng trong suốt, hoặc chọn JPEG nếu muốn dung lượng nhẹ với nền trắng."
+    },
+    {
+      "q": "Ảnh có bị tải lên máy chủ không?",
+      "a": "Không. Toàn bộ quá trình giải mã, ánh xạ màu từng điểm ảnh và xuất ảnh đều diễn ra trực tiếp trên thiết bị của bạn."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Hãy chọn ảnh JPEG, PNG hoặc WebP tối đa 20 MB.",
+    "errorEncode": "Không thể xử lý ảnh này. Hãy thử ảnh khác dưới 24 triệu điểm ảnh.",
+    "dropPrompt": "Thả ảnh vào đây",
+    "replaceImage": "Đổi ảnh",
+    "chooseImage": "Chọn ảnh",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Bộ lọc mẫu",
+    "presetBw": "Đen trắng",
+    "presetSepia": "Nâu cổ điển",
+    "presetCyanotype": "Xanh lam ảnh",
+    "presetEmerald": "Xanh ngọc",
+    "presetSunset": "Hoàng hôn",
+    "presetPlum": "Tím mận",
+    "shadowColor": "Màu vùng tối",
+    "highlightColor": "Màu vùng sáng",
+    "intensity": "Độ phủ bộ lọc",
+    "contrast": "Độ tương phản",
+    "output": "Định dạng xuất",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Xem trước",
+    "outputAlt": "Ảnh sau khi lọc màu",
+    "downloadImage": "Tải ảnh về",
+    "clear": "Xóa ảnh",
+    "processing": "Đang xử lý…",
+    "emptyPrompt": "Chọn một ảnh để bắt đầu"
+  }
+}

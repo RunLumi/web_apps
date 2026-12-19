@@ -1,0 +1,43 @@
+{
+  "name": "Scientific Notation & Sig Figs Converter",
+  "title": "Scientific notation, E-notation, engineering notation & sig figs converter",
+  "summary": "Convert numbers between decimal, scientific, E-notation, and engineering formats with exact significant figure counting and rounding.",
+  "description": "Parse standard decimals, E-notation, or × 10^ expressions with exact string-based math, count significant figures accurately, round to 1–15 sig figs, and copy scientific or E-notation results.",
+  "keywords": "scientific notation converter significant figures sig figs e notation engineering notation rounding order of magnitude",
+  "steps": [
+    "Enter any number in standard decimal form (0.00450), E-notation (6.022e23), or × 10^ format (4.5 × 10^-3), or pick a quick example.",
+    "Optionally turn on significant-figure rounding and drag the slider between 1 and 15 significant digits.",
+    "Read the scientific notation, E-notation, engineering notation, decimal expansion, sig fig count, and order of magnitude, then copy the formatted result."
+  ],
+  "example": "Converting 0.00450 counts 3 significant figures (leading zeros are ignored, trailing zero after the decimal is kept) and yields 4.50 × 10^-3, 4.50e-3, and engineering notation 4.50 × 10^-3. Entering 299792458 and rounding to 3 significant figures gives 3.00 × 10^8 (3.00e8, engineering 300 × 10^6, decimal 300000000).",
+  "faqs": [
+    {
+      "q": "How are significant figures counted for zeros?",
+      "a": "Leading zeros before the first non-zero digit (such as 0.0045) are not significant. Captive zeros between non-zero digits (1005) and trailing zeros after a decimal point (0.00450 or 120.0) are significant. Trailing zeros in a whole number without a decimal point (1200) are not significant unless a trailing decimal point is written (1200.)."
+    },
+    {
+      "q": "What is the difference between scientific and engineering notation?",
+      "a": "Scientific notation normalizes the mantissa between 1 and 10 (such as 1.234 × 10^5), whereas engineering notation restricts the exponent to a multiple of 3 so the mantissa sits between 1 and 1000 (123.4 × 10^3), aligning directly with SI prefixes like kilo, mega, milli, and micro."
+    },
+    {
+      "q": "How does rounding handle carries like 9.99 to 2 significant figures?",
+      "a": "Rounding uses exact decimal string arithmetic with half-away-from-zero rules. When rounding carries past the leading digit—such as 9.99 rounded to 2 significant figures—the mantissa wraps to 1.0 and the exponent increments by 1 to give 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Number or scientific expression",
+    "inputPlaceholder": "e.g. 0.00450, 6.022e23, or 4.5 × 10^-3",
+    "presetsLabel": "Quick examples",
+    "roundToggle": "Round to significant figures",
+    "targetSigFigsLabel": "Significant figures",
+    "resultHeading": "Converted Formats",
+    "scientificLabel": "Scientific notation",
+    "eNotationLabel": "E-notation",
+    "engineeringLabel": "Engineering notation",
+    "decimalLabel": "Standard decimal",
+    "sigFigsLabel": "Significant figures",
+    "orderOfMagnitudeLabel": "Order of magnitude",
+    "copyENotation": "Copy E-notation",
+    "errorInvalidNumber": "Enter a valid number (decimal, E-notation, or × 10^ notation) with an exponent within ±300."
+  }
+}
