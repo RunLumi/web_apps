@@ -147,6 +147,8 @@ test('subtitle export and clipped cue feedback', async ({ page }) => {
   await expect(page.locator('pre')).toContainText('00:00:02,500');
   await page.getByLabel('Offset').fill('-5500');
   await expect(page.locator('.meta')).toContainText('1 removed');
+  await expect(page.getByRole('button', { name: /Download .srt/ })).toBeDisabled();
+  await page.getByRole('checkbox').check();
   const file = await download(page, /Download .srt/);
   expect(file.toString()).toContain('00:00:00,500 --> 00:00:03,000');
 });
@@ -234,3 +236,30 @@ for (const width of [320, 375, 768, 1440])
     }
     expect(errors).toEqual([]);
   });
+
+test('Vietnamese SRT review follows the current file and offset offline', async ({ page, context }) => {
+  await open(page, '/vi/subtitle-shifter');
+  await context.setOffline(true);
+  const dir = 'tests/fixtures/subtitles/';
+  const upload = page.locator('input[type=file]');
+  await upload.setInputFiles(dir + 'before.srt');
+  const approve = page.getByRole('checkbox');
+  const save = page.getByRole('button', { name: /\.srt/i });
+  const offset = page.getByRole('spinbutton');
+  await expect(page.locator('.meta')).toContainText('1 dòng bị bỏ · 1 dòng bị rút ngắn');
+  await expect(page.locator('pre').first()).toContainText('#12');
+  await approve.check();
+  await offset.fill('-800');
+  await expect(approve).not.toBeChecked();
+  await offset.fill('-750');
+  await approve.check();
+  await upload.setInputFiles(dir + 'before.srt');
+  await expect(approve).not.toBeChecked();
+  await expect(save).toBeDisabled();
+  await approve.check();
+  const file = await download(page, /\.srt/i);
+  expect(file.toString().replaceAll('\r\n', '\n')).toBe(await readFile(dir + 'expected.srt', 'utf8'));
+  await offset.fill('-8000');
+  await expect(page.getByRole('alert')).toContainText('Không còn');
+  await expect(save).toBeDisabled();
+});

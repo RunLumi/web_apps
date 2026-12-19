@@ -11,6 +11,7 @@ export default function App({ ui, common }: AppProps) {
       ui.sampleLine2,
   );
   const [offset, setOffset] = useState('-750');
+  const [approved, setApproved] = useState(false);
   const [fileError, setFileError] = useState(false);
 
   const out = useMemo(() => {
@@ -22,6 +23,10 @@ export default function App({ ui, common }: AppProps) {
     }
   }, [source, offset]);
 
+  function changeOffset(value: string) {
+    setApproved(false);
+    setOffset(value);
+  }
   const valid = typeof out === 'object' && out;
   const errors: Record<string, string> = {
     offset: ui.errorOffset,
@@ -41,6 +46,7 @@ export default function App({ ui, common }: AppProps) {
               const file = e.target.files?.[0];
               if (!file) return;
               e.target.value = '';
+              setApproved(false);
               setSource('');
               try {
                 if (file.size > 1e6) throw Error();
@@ -59,6 +65,7 @@ export default function App({ ui, common }: AppProps) {
             spellCheck={false}
             value={source}
             onChange={(e) => {
+              setApproved(false);
               setSource(e.target.value);
               setFileError(false);
             }}
@@ -66,11 +73,11 @@ export default function App({ ui, common }: AppProps) {
         </label>
         <label>
           {ui.offsetLabel}
-          <input type="number" value={offset} onChange={(e) => setOffset(e.target.value)} />
+          <input type="number" value={offset} onChange={(e) => changeOffset(e.target.value)} />
         </label>
         <div className="actions">
           {[-500, 0, 500].map((v) => (
-            <button key={v} className="btn" onClick={() => setOffset(String(v ? +offset + v : 0))}>
+            <button key={v} className="btn" onClick={() => changeOffset(String(v ? +offset + v : 0))}>
               {v ? (v > 0 ? '+' : '') + v + ' ms' : common.reset}
             </button>
           ))}
@@ -86,14 +93,43 @@ export default function App({ ui, common }: AppProps) {
           out && (
             <>
               <p className="meta">
-                {out.count} {ui.cues} · {out.removed} {ui.removed}
+                {out.count} {ui.cues} · {out.removed} {ui.removed} · {out.clipped} {ui.clipped}
               </p>
-              <pre>{out.preview}</pre>
+              {out.changes.length > 0 && (
+                <div className="stack">
+                  <strong>{ui.review}</strong>
+                  <pre tabIndex={0} dir="ltr" style={{ maxHeight: '12rem', overflow: 'auto' }}>
+                    {out.changes
+                      .map(
+                        ({ id, before, after }) =>
+                          '#' + id + '  ' + before + '\n→ ' + (after ?? ui.dropped),
+                      )
+                      .join('\n\n')}
+                  </pre>
+                  {out.count ? (
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={approved}
+                        onChange={(e) => setApproved(e.target.checked)}
+                      />
+                      {ui.approve}
+                    </label>
+                  ) : (
+                    <p role="alert">{ui.empty}</p>
+                  )}
+                </div>
+              )}
+              {out.count > 0 && <pre>{out.preview}</pre>}
             </>
           )
         )}
         <div>
-          <Download common={common} name="shifted.srt" text={valid ? valid.text : ''} />
+          <Download
+            common={common}
+            name="shifted.srt"
+            text={valid && (!valid.changes.length || approved) ? valid.text : ''}
+          />
         </div>
       </div>
     </div>
