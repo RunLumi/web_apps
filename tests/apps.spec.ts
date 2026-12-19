@@ -798,7 +798,7 @@ test('drip irrigation calculator computes 30-min runtime and exports CSV plan', 
   await open(page, '/drip-irrigation-calculator');
   await expect(page.locator('.stat')).toContainText('30');
   const file = await download(page, /Download .csv/);
-  expect(file.toString()).toContain('Vegetable Bed');
+  expect(file.toString()).toContain('Total emitters,20');
 });
 test('SERP snippet preview measures pixel width and exports escaped meta tags', async ({ page }) => {
   await open(page, '/serp-snippet-preview');
