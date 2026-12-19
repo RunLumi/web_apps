@@ -1,0 +1,598 @@
+# Web app registry
+
+A planning inventory of shipped tools and the 500 ideas supplied for consideration. This document does not create routes or publish apps. The application manifests in `src/apps/*/meta.ts` remain the source of truth for what is published.
+
+## Snapshot
+
+| Measure | Count |
+| --- | ---: |
+| Published apps | 8 |
+| Draft app manifests | 0 |
+| Submitted ideas | 500 |
+| Ideas related to shipped apps | 8 |
+| Ideas without a mapped shipped app | 492 |
+
+An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
+
+## How to maintain this registry
+
+- **Published** means the app manifest is marked `published: true`; its English and Vietnamese content exists. It is not a claim of native review or current production health.
+- **Idea** means no implementation or locale support is asserted. **Related** means a shipped tool handles part of the requested job; the remaining scope is not necessarily approved. **Covered** means the core stated task is present, not that every possible edge case is solved.
+- The idea category is the supplied thematic category; it is not necessarily the four-category production taxonomy. Choose the production group when implementing.
+- All ideas have language support **not built**. English and Vietnamese are release targets under the project guidance, not claims of completed translations.
+- Keep the source ID stable. Update the row and link to a manifest or issue when work begins; add new ideas with new IDs. Avoid a new page when an existing tool can serve the same job.
+- Assess demand, input/output, alternatives, browser feasibility, accessibility, privacy, dependencies, limits, and independent examples before implementation. Mark high-stakes or security-sensitive ideas for domain review. Never assume a browser-only idea is feasible, safe, zero-cost, or offline without testing.
+
+## Published apps
+
+| App | Live route | Production category | Progress | Languages | Related idea |
+| --- | --- | --- | --- | --- | --- |
+| Image compressor | [/image-compressor](https://runlumi.app/webapps/image-compressor) · [manifest](../src/apps/image-compressor/meta.ts) | Files & media | Published | EN, VI | [#51](#idea-51) |
+| JSON to CSV | [/json-to-csv](https://runlumi.app/webapps/json-to-csv) · [manifest](../src/apps/json-to-csv/meta.ts) | Code & design | Published | EN, VI | [#155](#idea-155) |
+| Focus timer | [/focus-timer](https://runlumi.app/webapps/focus-timer) · [manifest](../src/apps/focus-timer/meta.ts) | Productivity | Published | EN, VI | [#479](#idea-479) |
+| Pour-over coffee | [/pour-over-coffee](https://runlumi.app/webapps/pour-over-coffee) · [manifest](../src/apps/pour-over-coffee/meta.ts) | Everyday | Published | EN, VI | [#373](#idea-373) |
+| Subtitle shifter | [/subtitle-shifter](https://runlumi.app/webapps/subtitle-shifter) · [manifest](../src/apps/subtitle-shifter/meta.ts) | Files & media | Published | EN, VI | [#119](#idea-119) |
+| CSS box shadow | [/css-box-shadow](https://runlumi.app/webapps/css-box-shadow) · [manifest](../src/apps/css-box-shadow/meta.ts) | Code & design | Published | EN, VI | [#203](#idea-203) |
+| Random teams | [/team-generator](https://runlumi.app/webapps/team-generator) · [manifest](../src/apps/team-generator/meta.ts) | Productivity | Published | EN, VI | [#476](#idea-476) |
+| Running pace | [/running-pace](https://runlumi.app/webapps/running-pace) · [manifest](../src/apps/running-pace/meta.ts) | Everyday | Published | EN, VI | [#357](#idea-357) |
+
+## Idea backlog
+
+Each row retains its source number and title. Unless explicitly linked, the status is **Idea** and languages are **not built** (EN and VI are targets). A linked row has an existing related app; see its note for the unbuilt scope.
+
+### Review before implementation
+
+- PDF redaction and signing, legal forms, health, finance, security, accessibility, and hardware diagnostics need specific accuracy and safety review. A visual mask is not proof that PDF content was removed.
+- Currency, tax, platform fees, medical guidance, and platform-specific sizes can change; verify current sources and jurisdiction before release.
+- Browser capabilities, codecs, file sizes, compute limits, and offline behavior vary. Network requests and private data handling must be tested; no claim of zero operating cost is established.
+- Encryption and password-related tools require established libraries and careful design; a share link must not expose secrets unintentionally.
+
+### 1. PDF & Document Tools (1–50)
+
+| ID | Idea | Status / existing tool | Languages |
+| ---: | --- | --- | --- |
+| <a id="idea-1"></a>1 | Merge PDF Offline (No Upload) | Idea | Not built |
+| <a id="idea-2"></a>2 | Split PDF by Page Range | Idea | Not built |
+| <a id="idea-3"></a>3 | Extract Single Pages from PDF | Idea | Not built |
+| <a id="idea-4"></a>4 | Delete Specific Pages from PDF | Idea | Not built |
+| <a id="idea-5"></a>5 | Reorder & Drag-and-Drop PDF Pages | Idea | Not built |
+| <a id="idea-6"></a>6 | Rotate PDF Pages Permanently | Idea | Not built |
+| <a id="idea-7"></a>7 | Compress PDF to Target Size (Under 1MB / 2MB) | Idea | Not built |
+| <a id="idea-8"></a>8 | PDF to JPG High-DPI Converter | Idea | Not built |
+| <a id="idea-9"></a>9 | PDF to PNG Transparent Background Extractor | Idea | Not built |
+| <a id="idea-10"></a>10 | JPG / PNG / WebP to PDF Combiner | Idea | Not built |
+| <a id="idea-11"></a>11 | Add Page Numbers to PDF | Idea | Not built |
+| <a id="idea-12"></a>12 | Add Custom Text or Logo Watermark to PDF | Idea | Not built |
+| <a id="idea-13"></a>13 | Flatten PDF Form Fields | Idea | Not built |
+| <a id="idea-14"></a>14 | Redact & Black Out Sensitive Text in PDF | Idea | Not built |
+| <a id="idea-15"></a>15 | Crop PDF Margins (Single or Bulk) | Idea | Not built |
+| <a id="idea-16"></a>16 | Resize PDF to A4 / US Letter | Idea | Not built |
+| <a id="idea-17"></a>17 | Invert PDF Colors (Dark Mode for Printing/Reading) | Idea | Not built |
+| <a id="idea-18"></a>18 | Convert Color PDF to Grayscale / Black & White | Idea | Not built |
+| <a id="idea-19"></a>19 | Two-Up / N-Up PDF Booklet Imposition Maker | Idea | Not built |
+| <a id="idea-20"></a>20 | Side-by-Side PDF Visual Diff Checker | Idea | Not built |
+| <a id="idea-21"></a>21 | PDF Metadata Viewer & Stripper | Idea | Not built |
+| <a id="idea-22"></a>22 | Fill & Sign PDF Locally (Draw or Type Signature) | Idea | Not built |
+| <a id="idea-23"></a>23 | Extract All Embedded Images from PDF | Idea | Not built |
+| <a id="idea-24"></a>24 | Extract Plain Text from PDF Locally | Idea | Not built |
+| <a id="idea-25"></a>25 | Count Words & Characters in PDF | Idea | Not built |
+| <a id="idea-26"></a>26 | Combine Bank Statements into One PDF | Idea | Not built |
+| <a id="idea-27"></a>27 | Split Multi-Page Scanned Receipts into Individual PDFs | Idea | Not built |
+| <a id="idea-28"></a>28 | Posterize PDF (Tile One Page Across Multiple Sheets) | Idea | Not built |
+| <a id="idea-29"></a>29 | Add Blank Notes Pages Between PDF Slides | Idea | Not built |
+| <a id="idea-30"></a>30 | PDF Bookmark / Table of Contents Editor | Idea | Not built |
+| <a id="idea-31"></a>31 | Remove Password from User-Unlocked PDF | Idea | Not built |
+| <a id="idea-32"></a>32 | Client-Side PDF Encrypt / Password Protect | Idea | Not built |
+| <a id="idea-33"></a>33 | Free No-Signup Invoice PDF Generator | Idea | Not built |
+| <a id="idea-34"></a>34 | Freelance Estimate & Quote PDF Maker | Idea | Not built |
+| <a id="idea-35"></a>35 | Simple Cash Receipt Generator | Idea | Not built |
+| <a id="idea-36"></a>36 | Packing Slip & Shipping Label Creator | Idea | Not built |
+| <a id="idea-37"></a>37 | Purchase Order PDF Builder | Idea | Not built |
+| <a id="idea-38"></a>38 | Minimalist ATS Resume PDF Builder (Markdown/Form) | Idea | Not built |
+| <a id="idea-39"></a>39 | Clean Cover Letter Formatter & PDF Exporter | Idea | Not built |
+| <a id="idea-40"></a>40 | Printable Rent Receipt Generator | Idea | Not built |
+| <a id="idea-41"></a>41 | Bill of Sale Form & PDF Generator | Idea | Not built |
+| <a id="idea-42"></a>42 | Non-Disclosure Agreement (NDA) Template Filler | Idea | Not built |
+| <a id="idea-43"></a>43 | Contractor W-9 / Simple Timesheet PDF Maker | Idea | Not built |
+| <a id="idea-44"></a>44 | Printable Calendar PDF Generator (Monthly/Yearly) | Idea | Not built |
+| <a id="idea-45"></a>45 | Custom Graph Paper & Dot Grid PDF Generator | Idea | Not built |
+| <a id="idea-46"></a>46 | Printable Music Staff / Guitar Tab Sheet Maker | Idea | Not built |
+| <a id="idea-47"></a>47 | Printable Daily Planner & Time-Blocking Sheet Maker | Idea | Not built |
+| <a id="idea-48"></a>48 | Printable Checkbook Register / Budget Sheet Maker | Idea | Not built |
+| <a id="idea-49"></a>49 | HTML to Clean Print-Ready PDF Converter | Idea | Not built |
+| <a id="idea-50"></a>50 | Markdown to Styled PDF Exporter | Idea | Not built |
+
+### 2. Image, SVG & Visual Asset Tools (51–100)
+
+| ID | Idea | Status / existing tool | Languages |
+| ---: | --- | --- | --- |
+| <a id="idea-51"></a>51 | Bulk Image Compressor (JPG/PNG/WebP) | [Related](../src/apps/image-compressor/meta.ts) — Related; single-image JPEG/WebP export exists, batch remains unbuilt | EN, VI in existing tool; remainder not built |
+| <a id="idea-52"></a>52 | HEIC to JPG / PNG Offline Converter | Idea | Not built |
+| <a id="idea-53"></a>53 | WebP to PNG / JPG Batch Converter | Idea | Not built |
+| <a id="idea-54"></a>54 | AVIF to JPG / PNG Converter | Idea | Not built |
+| <a id="idea-55"></a>55 | PNG to Transparent ICO / Favicon Pack Generator | Idea | Not built |
+| <a id="idea-56"></a>56 | Bulk Image Resizer by Pixels or Percentage | Idea | Not built |
+| <a id="idea-57"></a>57 | Resize Image to Exact KB (e.g., Under 50KB / 200KB) | Idea | Not built |
+| <a id="idea-58"></a>58 | Passport & Visa Photo Cropper + 4x6 Print Sheet Maker | Idea | Not built |
+| <a id="idea-59"></a>59 | Circle Profile Picture (PFP) Cropper with Border | Idea | Not built |
+| <a id="idea-60"></a>60 | Instagram Carousel Seamless Image Splitter | Idea | Not built |
+| <a id="idea-61"></a>61 | Instagram 3x3 Grid Photo Splitter | Idea | Not built |
+| <a id="idea-62"></a>62 | Add Blurred Background (4:3 to 9:16 Vertical Converter) | Idea | Not built |
+| <a id="idea-63"></a>63 | Add White Polaroid / Gallery Frame to Photos | Idea | Not built |
+| <a id="idea-64"></a>64 | EXIF Metadata Viewer & Privacy Stripper | Idea | Not built |
+| <a id="idea-65"></a>65 | Batch Photo Watermark Adder | Idea | Not built |
+| <a id="idea-66"></a>66 | Blur Faces / Pixelate Sensitive Areas in Screenshots | Idea | Not built |
+| <a id="idea-67"></a>67 | Code & App Screenshot Beautifier (Background + Shadow) | Idea | Not built |
+| <a id="idea-68"></a>68 | Browser & Phone Frame Mockup Generator | Idea | Not built |
+| <a id="idea-69"></a>69 | Combine Multiple Images Vertically or Horizontally | Idea | Not built |
+| <a id="idea-70"></a>70 | Photo Collage Grid Maker (No Watermark) | Idea | Not built |
+| <a id="idea-71"></a>71 | Before / After Split Image Slider & Exporter | Idea | Not built |
+| <a id="idea-72"></a>72 | Flip, Mirror & Rotate Images in Bulk | Idea | Not built |
+| <a id="idea-73"></a>73 | Image Color Palette Extractor (Hex/RGB/HSL) | Idea | Not built |
+| <a id="idea-74"></a>74 | Image Eyedropper / Pixel Color Picker | Idea | Not built |
+| <a id="idea-75"></a>75 | Image to Base64 Data URI Converter | Idea | Not built |
+| <a id="idea-76"></a>76 | Base64 String to Downloadable Image Decoder | Idea | Not built |
+| <a id="idea-77"></a>77 | Black & White / Duotone Photo Filter Tool | Idea | Not built |
+| <a id="idea-78"></a>78 | Photo to Retro Pixel Art Converter | Idea | Not built |
+| <a id="idea-79"></a>79 | Image to ASCII Art Generator | Idea | Not built |
+| <a id="idea-80"></a>80 | Image to Printable Coloring Page (Line Art) Converter | Idea | Not built |
+| <a id="idea-81"></a>81 | SVG Optimizer & Metadata Cleaner (SVGO) | Idea | Not built |
+| <a id="idea-82"></a>82 | SVG to High-Res PNG / JPG Converter | Idea | Not built |
+| <a id="idea-83"></a>83 | Raster PNG / JPG to SVG Vector Tracer | Idea | Not built |
+| <a id="idea-84"></a>84 | SVG Color Replacer & Bulk Recolorer | Idea | Not built |
+| <a id="idea-85"></a>85 | SVG Path Visualizer & Coordinate Simplifier | Idea | Not built |
+| <a id="idea-86"></a>86 | App Store & Play Store App Icon Pack Resizer | Idea | Not built |
+| <a id="idea-87"></a>87 | Chrome Extension Icon Set Generator | Idea | Not built |
+| <a id="idea-88"></a>88 | Open Graph (OG) & Twitter Card Image Maker | Idea | Not built |
+| <a id="idea-89"></a>89 | YouTube Thumbnail Safe-Zone & Size Checker | Idea | Not built |
+| <a id="idea-90"></a>90 | YouTube Banner Cross-Device Safe Area Previewer | Idea | Not built |
+| <a id="idea-91"></a>91 | Twitch Emote & Badge Resizer (28/56/112px) | Idea | Not built |
+| <a id="idea-92"></a>92 | Discord Sticker & Server Icon Resizer | Idea | Not built |
+| <a id="idea-93"></a>93 | Meme Generator (Zero Watermark, Local Upload) | Idea | Not built |
+| <a id="idea-94"></a>94 | Tier List Maker (Export PNG + Save JSON) | Idea | Not built |
+| <a id="idea-95"></a>95 | Alignment Chart (3x3) Image Maker | Idea | Not built |
+| <a id="idea-96"></a>96 | Custom Bingo Card Image & PDF Generator | Idea | Not built |
+| <a id="idea-97"></a>97 | Printable Flashcard Sheet Image Maker | Idea | Not built |
+| <a id="idea-98"></a>98 | Stereogram / Halftone Dot Effect Image Generator | Idea | Not built |
+| <a id="idea-99"></a>99 | Sprite Sheet Packer & CSS Coordinate Generator | Idea | Not built |
+| <a id="idea-100"></a>100 | Sprite Sheet Slicer into Individual Frames | Idea | Not built |
+
+### 3. Audio, Video & Subtitle Micro-Tools (101–150)
+
+| ID | Idea | Status / existing tool | Languages |
+| ---: | --- | --- | --- |
+| <a id="idea-101"></a>101 | Browser Audio Trimmer & Cutter (MP3/WAV) | Idea | Not built |
+| <a id="idea-102"></a>102 | Audio Merger / Joiner (Concatenate Tracks) | Idea | Not built |
+| <a id="idea-103"></a>103 | WAV to MP3 / OGG / M4A Client-Side Converter | Idea | Not built |
+| <a id="idea-104"></a>104 | Audio Volume Booster & Peak Normalizer | Idea | Not built |
+| <a id="idea-105"></a>105 | Audio Speed & Pitch Changer (Without Distortion) | Idea | Not built |
+| <a id="idea-106"></a>106 | Audio Fade-In / Fade-Out Editor | Idea | Not built |
+| <a id="idea-107"></a>107 | Reverse Audio Clip Generator | Idea | Not built |
+| <a id="idea-108"></a>108 | Extract Audio Track (MP3/WAV) from Video File | Idea | Not built |
+| <a id="idea-109"></a>109 | Remove / Mute Audio Track from Video | Idea | Not built |
+| <a id="idea-110"></a>110 | MP4 to Animated GIF Converter (Custom FPS & Width) | Idea | Not built |
+| <a id="idea-111"></a>111 | GIF to MP4 / WebM Converter | Idea | Not built |
+| <a id="idea-112"></a>112 | GIF Frame Extractor & Speed Editor | Idea | Not built |
+| <a id="idea-113"></a>113 | Video Trimmer & Clip Cutter (WASM) | Idea | Not built |
+| <a id="idea-114"></a>114 | Video Compressor for Discord (Under 10MB / 25MB) | Idea | Not built |
+| <a id="idea-115"></a>115 | Video to Vertical 9:16 Cropper | Idea | Not built |
+| <a id="idea-116"></a>116 | Extract High-Res Still Frames from Video | Idea | Not built |
+| <a id="idea-117"></a>117 | Screen & Webcam Local Recorder (WebM/MP4 Export) | Idea | Not built |
+| <a id="idea-118"></a>118 | Voice Memo Recorder with Waveform & Trim | Idea | Not built |
+| <a id="idea-119"></a>119 | SRT Subtitle Time Shifter & Sync Fixer | [Covered](../src/apps/subtitle-shifter/meta.ts) — Covered by the shipped SRT shifter | EN, VI in existing tool |
+| <a id="idea-120"></a>120 | SRT to VTT / TXT Subtitle Converter | Idea | Not built |
+| <a id="idea-121"></a>121 | VTT to SRT Converter | Idea | Not built |
+| <a id="idea-122"></a>122 | Subtitle Line Length & Reading Speed (CPS) Checker | Idea | Not built |
+| <a id="idea-123"></a>123 | Merge Two SRT Files into Dual-Language Subtitles | Idea | Not built |
+| <a id="idea-124"></a>124 | Strip Timestamps from Subtitles to Clean Transcript | Idea | Not built |
+| <a id="idea-125"></a>125 | Podcast Chapter Timestamp Formatter | Idea | Not built |
+| <a id="idea-126"></a>126 | YouTube Description Timestamp Validator & Generator | Idea | Not built |
+| <a id="idea-127"></a>127 | Online Metronome with Subdivision & Accent Controls | Idea | Not built |
+| <a id="idea-128"></a>128 | Tap Tempo BPM Counter & Delay-ms Calculator | Idea | Not built |
+| <a id="idea-129"></a>129 | Chromatic Instrument Tuner (Guitar/Ukulele/Violin) | Idea | Not built |
+| <a id="idea-130"></a>130 | Pure Tone & Sine/Square/Sawtooth Frequency Generator | Idea | Not built |
+| <a id="idea-131"></a>131 | Binaural Beats & Isochronic Tone Mixer | Idea | Not built |
+| <a id="idea-132"></a>132 | Brown, Pink & White Noise Generator | Idea | Not built |
+| <a id="idea-133"></a>133 | Ambient Focus Soundscape Mixer (Rain/Cafe/Wind) | Idea | Not built |
+| <a id="idea-134"></a>134 | Speaker Left/Right Stereo & Bass Sub-Frequency Tester | Idea | Not built |
+| <a id="idea-135"></a>135 | Hearing Frequency Range Self-Test (20Hz–20kHz) | Idea | Not built |
+| <a id="idea-136"></a>136 | Microphone Input Test & Live Decibel Meter | Idea | Not built |
+| <a id="idea-137"></a>137 | Webcam Resolution, FPS & Lighting Checker | Idea | Not built |
+| <a id="idea-138"></a>138 | Audio Waveform / Spectrum Image Exporter | Idea | Not built |
+| <a id="idea-139"></a>139 | Music Key & Scale Chord Finder (Interactive Piano) | Idea | Not built |
+| <a id="idea-140"></a>140 | Guitar Fretboard Scale & Chord Visualizer | Idea | Not built |
+| <a id="idea-141"></a>141 | Circle of Fifths Interactive Explorer | Idea | Not built |
+| <a id="idea-142"></a>142 | Transpose Song Chords Up/Down Semitones | Idea | Not built |
+| <a id="idea-143"></a>143 | Interval & Ear Training Audio Drill | Idea | Not built |
+| <a id="idea-144"></a>144 | Polyrhythm Visualizer & Audio Loop Player | Idea | Not built |
+| <a id="idea-145"></a>145 | Morse Code Audio Player & Flashing Light Translator | Idea | Not built |
+| <a id="idea-146"></a>146 | DTMF Phone Keypad Tone Generator | Idea | Not built |
+| <a id="idea-147"></a>147 | Audio Bitrate & File Size Estimator | Idea | Not built |
+| <a id="idea-148"></a>148 | Video Bitrate & Storage Requirement Calculator | Idea | Not built |
+| <a id="idea-149"></a>149 | Film Frame Rate (24/30/60fps) & Timecode Calculator | Idea | Not built |
+| <a id="idea-150"></a>150 | Local Browser Speech-to-Text Dictation Pad | Idea | Not built |
+
+### 4. Developer, Data & Code Utilities (151–200)
+
+| ID | Idea | Status / existing tool | Languages |
+| ---: | --- | --- | --- |
+| <a id="idea-151"></a>151 | JSON Formatter, Validator & Tree Viewer | Idea | Not built |
+| <a id="idea-152"></a>152 | JSON Minifier & Escaper / Unescaper | Idea | Not built |
+| <a id="idea-153"></a>153 | JSON to TypeScript Interface / Zod Schema Generator | Idea | Not built |
+| <a id="idea-154"></a>154 | JSON to Go Struct / Rust Serde Struct Converter | Idea | Not built |
+| <a id="idea-155"></a>155 | JSON to CSV / Excel Table Converter | [Related](../src/apps/json-to-csv/meta.ts) — Related; CSV exists, native Excel export remains unbuilt | EN, VI in existing tool; remainder not built |
+| <a id="idea-156"></a>156 | CSV to JSON / SQL Insert Statement Converter | Idea | Not built |
+| <a id="idea-157"></a>157 | CSV Column Filter, Deduplicator & Sorter (Large Local Files) | Idea | Not built |
+| <a id="idea-158"></a>158 | YAML to JSON & JSON to YAML Converter | Idea | Not built |
+| <a id="idea-159"></a>159 | TOML to JSON / YAML Converter | Idea | Not built |
+| <a id="idea-160"></a>160 | XML to JSON Formatter & Validator | Idea | Not built |
+| <a id="idea-161"></a>161 | SQL Formatter & Beautifier (Postgres/MySQL/SQLite) | Idea | Not built |
+| <a id="idea-162"></a>162 | JWT Decoder & Expiration Inspector (Offline) | Idea | Not built |
+| <a id="idea-163"></a>163 | Base64 Text & File Encoder / Decoder | Idea | Not built |
+| <a id="idea-164"></a>164 | URL Percent Encoder / Decoder & Query String Parser | Idea | Not built |
+| <a id="idea-165"></a>165 | HTML Entity Encoder / Decoder | Idea | Not built |
+| <a id="idea-166"></a>166 | Interactive Regex Tester, Debugger & Cheatsheet | Idea | Not built |
+| <a id="idea-167"></a>167 | Cron Expression Human-Readable Explainer & Next-Runs Preview | Idea | Not built |
+| <a id="idea-168"></a>168 | Side-by-Side Text & Code Diff Checker | Idea | Not built |
+| <a id="idea-169"></a>169 | JSON Semantic Diff Viewer (Ignore Key Order) | Idea | Not built |
+| <a id="idea-170"></a>170 | UUID v4 / v7 & ULID Bulk Generator | Idea | Not built |
+| <a id="idea-171"></a>171 | NanoID & Random Cryptographic API Key Generator | Idea | Not built |
+| <a id="idea-172"></a>172 | SHA-256 / SHA-512 / MD5 File Checksum Verifier | Idea | Not built |
+| <a id="idea-173"></a>173 | HMAC Signature Generator & Verifier | Idea | Not built |
+| <a id="idea-174"></a>174 | Bcrypt / Argon2 Hash Tester (WASM) | Idea | Not built |
+| <a id="idea-175"></a>175 | Unix Timestamp to Human Date & ISO-8601 Converter | Idea | Not built |
+| <a id="idea-176"></a>176 | IPv4 / IPv6 Subnet & CIDR Range Calculator | Idea | Not built |
+| <a id="idea-177"></a>177 | Linux Chmod Permission Calculator (Symbolic & Octal) | Idea | Not built |
+| <a id="idea-178"></a>178 | HTTP Status Code Quick Lookup & Reference | Idea | Not built |
+| <a id="idea-179"></a>179 | cURL Command to Fetch / Axios / Python Requests Converter | Idea | Not built |
+| <a id="idea-180"></a>180 | `.env` File Parser, Validator & Example Masker | Idea | Not built |
+| <a id="idea-181"></a>181 | `.gitignore` Stack File Generator | Idea | Not built |
+| <a id="idea-182"></a>182 | `docker-compose.yml` Visual Builder & Validator | Idea | Not built |
+| <a id="idea-183"></a>183 | Nginx / Caddy Reverse Proxy Config Generator | Idea | Not built |
+| <a id="idea-184"></a>184 | Content-Security-Policy (CSP) Header Builder | Idea | Not built |
+| <a id="idea-185"></a>185 | CORS Header Debugger & Config Generator | Idea | Not built |
+| <a id="idea-186"></a>186 | SSL Certificate (PEM/X.509) Decoder (Client-Side) | Idea | Not built |
+| <a id="idea-187"></a>187 | Number Base Converter (Binary/Octal/Decimal/Hex) | Idea | Not built |
+| <a id="idea-188"></a>188 | IEEE 754 Floating-Point Binary Visualizer | Idea | Not built |
+| <a id="idea-189"></a>189 | Bitwise Operator Calculator (AND/OR/XOR/Shift) | Idea | Not built |
+| <a id="idea-190"></a>190 | ASCII / Unicode Character Inspector & Grapheme Counter | Idea | Not built |
+| <a id="idea-191"></a>191 | Emoji Shortcode & Unicode Codepoint Lookup | Idea | Not built |
+| <a id="idea-192"></a>192 | Mock JSON / CSV Fake Test Data Generator | Idea | Not built |
+| <a id="idea-193"></a>193 | GraphQL Query Formatter & Schema Explorer | Idea | Not built |
+| <a id="idea-194"></a>194 | OpenAPI / Swagger JSON-to-YAML & Viewer | Idea | Not built |
+| <a id="idea-195"></a>195 | SQLite Database Browser (WASM — Open `.db` Locally) | Idea | Not built |
+| <a id="idea-196"></a>196 | Parquet / Arrow File Local Viewer (WASM) | Idea | Not built |
+| <a id="idea-197"></a>197 | Mermaid.js Flowchart & Sequence Diagram Live Editor | Idea | Not built |
+| <a id="idea-198"></a>198 | PlantUML / DOT Graphviz Local Renderer | Idea | Not built |
+| <a id="idea-199"></a>199 | Markdown Table Generator & Alignment Formatter | Idea | Not built |
+| <a id="idea-200"></a>200 | Conventional Commit & SemVer Version Bump Calculator | Idea | Not built |
+
+### 5. CSS, UI & Frontend Design Generators (201–250)
+
+| ID | Idea | Status / existing tool | Languages |
+| ---: | --- | --- | --- |
+| <a id="idea-201"></a>201 | CSS Linear, Radial & Conic Gradient Builder | Idea | Not built |
+| <a id="idea-202"></a>202 | Mesh Gradient Wallpaper & CSS Exporter | Idea | Not built |
+| <a id="idea-203"></a>203 | Layered Smooth CSS Box-Shadow Generator | [Related](../src/apps/css-box-shadow/meta.ts) — Related; single shadow exists, layered shadows remain unbuilt | EN, VI in existing tool; remainder not built |
+| <a id="idea-204"></a>204 | Glassmorphism CSS Card Generator | Idea | Not built |
+| <a id="idea-205"></a>205 | Neumorphism Soft-UI Shadow Generator | Idea | Not built |
+| <a id="idea-206"></a>206 | CSS Grid Visual Layout & Bento Grid Builder | Idea | Not built |
+| <a id="idea-207"></a>207 | CSS Flexbox Interactive Playground & Code Generator | Idea | Not built |
+| <a id="idea-208"></a>208 | CSS `clamp()` Fluid Typography Calculator | Idea | Not built |
+| <a id="idea-209"></a>209 | Modular Type Scale Visualizer (rem/px) | Idea | Not built |
+| <a id="idea-210"></a>210 | PX to REM / EM / VW Unit Converter | Idea | Not built |
+| <a id="idea-211"></a>211 | WCAG Color Contrast Checker (AA / AAA) | Idea | Not built |
+| <a id="idea-212"></a>212 | Color Blindness Simulator (Protanopia/Deuteranopia/Tritanopia) | Idea | Not built |
+| <a id="idea-213"></a>213 | Hex / RGB / HSL / OKLCH Color Converter | Idea | Not built |
+| <a id="idea-214"></a>214 | Tailwind CSS Color Shade (50–950) Scale Generator | Idea | Not built |
+| <a id="idea-215"></a>215 | CSS-to-Tailwind Utility Class Converter | Idea | Not built |
+| <a id="idea-216"></a>216 | Harmonious Color Palette Generator (Analogous/Triadic/Split) | Idea | Not built |
+| <a id="idea-217"></a>217 | Dark Mode Palette Auto-Generator from Light Brand Colors | Idea | Not built |
+| <a id="idea-218"></a>218 | CSS Border-Radius Fancy 8-Value Blob Maker | Idea | Not built |
+| <a id="idea-219"></a>219 | CSS `clip-path` Polygon & Shape Editor | Idea | Not built |
+| <a id="idea-220"></a>220 | CSS Filter Playground (Blur/Sepia/Contrast/Hue) | Idea | Not built |
+| <a id="idea-221"></a>221 | CSS Cubic-Bezier Easing Curve Visualizer | Idea | Not built |
+| <a id="idea-222"></a>222 | CSS Spring Physics Animation Keyframe Generator | Idea | Not built |
+| <a id="idea-223"></a>223 | CSS Pure Loading Spinner & Skeleton Screen Builder | Idea | Not built |
+| <a id="idea-224"></a>224 | CSS Triangle & Tooltip Arrow Generator | Idea | Not built |
+| <a id="idea-225"></a>225 | CSS Scrollbar Styler Generator | Idea | Not built |
+| <a id="idea-226"></a>226 | CSS Striped & Repeating Background Pattern Maker | Idea | Not built |
+| <a id="idea-227"></a>227 | SVG Wave & Layered Section Divider Generator | Idea | Not built |
+| <a id="idea-228"></a>228 | SVG Organic Blob & Abstract Shape Generator | Idea | Not built |
+| <a id="idea-229"></a>229 | SVG Noise & Grain Texture Overlay Generator | Idea | Not built |
+| <a id="idea-230"></a>230 | Seamless Geometric Tile Pattern Maker | Idea | Not built |
+| <a id="idea-231"></a>231 | Google Fonts Pairing & Live Article Previewer | Idea | Not built |
+| <a id="idea-232"></a>232 | System Font Stack Previewer & Fallback Tester | Idea | Not built |
+| <a id="idea-233"></a>233 | Aspect Ratio Calculator & Visual Box Resizer (16:9, 4:5, 21:9) | Idea | Not built |
+| <a id="idea-234"></a>234 | Responsive Viewport Breakpoint Previewer | Idea | Not built |
+| <a id="idea-235"></a>235 | Golden Ratio Layout & Spacing Calculator | Idea | Not built |
+| <a id="idea-236"></a>236 | Design Token Exporter (CSS Variables / JSON / Tailwind) | Idea | Not built |
+| <a id="idea-237"></a>237 | CSS Specificity Calculator & Selector Comparator | Idea | Not built |
+| <a id="idea-238"></a>238 | CSS Minifier & Unminifier / Beautifier | Idea | Not built |
+| <a id="idea-239"></a>239 | HTML Table to Responsive CSS Card Converter | Idea | Not built |
+| <a id="idea-240"></a>240 | Email-Safe Inline CSS Button Generator | Idea | Not built |
+| <a id="idea-241"></a>241 | Favicon Dark/Light Mode Browser Tab Previewer | Idea | Not built |
+| <a id="idea-242"></a>242 | Accessible Focus Ring & Button State Tester | Idea | Not built |
+| <a id="idea-243"></a>243 | Material / iOS Elevation Shadow Reference Tool | Idea | Not built |
+| <a id="idea-244"></a>244 | CSS Text-Shadow & Neon Glow Generator | Idea | Not built |
+| <a id="idea-245"></a>245 | CSS Glass / Frost Blur Backdrop Tester | Idea | Not built |
+| <a id="idea-246"></a>246 | CSS Accordion & Pure-CSS Tabs Code Generator | Idea | Not built |
+| <a id="idea-247"></a>247 | Printable Grid / Wireframe Paper Generator | Idea | Not built |
+| <a id="idea-248"></a>248 | Isometric CSS Cube & 3D Transform Playground | Idea | Not built |
+| <a id="idea-249"></a>249 | Print CSS (`@media print`) Margin & Page-Break Simulator | Idea | Not built |
+| <a id="idea-250"></a>250 | Icon Stroke-Width & Visual Balance Comparator | Idea | Not built |
+
+### 6. Text, Writing & SEO Micro-Tools (251–300)
+
+| ID | Idea | Status / existing tool | Languages |
+| ---: | --- | --- | --- |
+| <a id="idea-251"></a>251 | Real-Time Word, Character & Sentence Counter | Idea | Not built |
+| <a id="idea-252"></a>252 | Reading Time & Speaking Time Estimator | Idea | Not built |
+| <a id="idea-253"></a>253 | Readability Score Checker (Flesch-Kincaid / Gunning Fog) | Idea | Not built |
+| <a id="idea-254"></a>254 | Case Converter (Title, Sentence, camelCase, snake_case, kebab-case) | Idea | Not built |
+| <a id="idea-255"></a>255 | Remove Duplicate Lines & Sort List Alphabetically | Idea | Not built |
+| <a id="idea-256"></a>256 | Remove Extra Spaces, Tabs & Blank Line Breaks | Idea | Not built |
+| <a id="idea-257"></a>257 | Find & Replace Text with Regex Support | Idea | Not built |
+| <a id="idea-258"></a>258 | Add Prefix / Suffix to Every Line in Bulk | Idea | Not built |
+| <a id="idea-259"></a>259 | Extract All Email Addresses from Raw Text | Idea | Not built |
+| <a id="idea-260"></a>260 | Extract All URLs & Domains from Raw Text | Idea | Not built |
+| <a id="idea-261"></a>261 | Strip HTML Tags to Clean Plain Text | Idea | Not built |
+| <a id="idea-262"></a>262 | Rich Text / Word Doc Paste to Clean Markdown Converter | Idea | Not built |
+| <a id="idea-263"></a>263 | Markdown to Clean HTML Previewer & Exporter | Idea | Not built |
+| <a id="idea-264"></a>264 | Markdown Live Split-Screen Distraction-Free Editor | Idea | Not built |
+| <a id="idea-265"></a>265 | Text to URL-Friendly Slug Bulk Generator | Idea | Not built |
+| <a id="idea-266"></a>266 | Reverse Text, Upside-Down Text & Unicode Font Styler | Idea | Not built |
+| <a id="idea-267"></a>267 | Invisible Character & Zero-Width Space Detector/Remover | Idea | Not built |
+| <a id="idea-268"></a>268 | Smart Quotes to Straight Quotes Converter | Idea | Not built |
+| <a id="idea-269"></a>269 | Compare Two Lists (Find Intersection, Union & Differences) | Idea | Not built |
+| <a id="idea-270"></a>270 | Column-to-Comma-Separated List Converter (for SQL `IN` Clauses) | Idea | Not built |
+| <a id="idea-271"></a>271 | Shuffle Lines & Random Line Picker | Idea | Not built |
+| <a id="idea-272"></a>272 | Word Frequency & N-Gram Density Analyzer | Idea | Not built |
+| <a id="idea-273"></a>273 | Lorem Ipsum & Niche Placeholder Text Generator | Idea | Not built |
+| <a id="idea-274"></a>274 | Roman Numeral to Arabic Number Converter | Idea | Not built |
+| <a id="idea-275"></a>275 | Number to English Words Speller (Check Writing Helper) | Idea | Not built |
+| <a id="idea-276"></a>276 | Google SERP Title & Meta Description Pixel Width Previewer | Idea | Not built |
+| <a id="idea-277"></a>277 | Complete HTML Meta Tag & Open Graph Generator | Idea | Not built |
+| <a id="idea-278"></a>278 | JSON-LD Schema Markup Generator (FAQ, Article, Product, LocalBusiness) | Idea | Not built |
+| <a id="idea-279"></a>279 | `robots.txt` Generator & Path Match Tester | Idea | Not built |
+| <a id="idea-280"></a>280 | XML Sitemap Generator from URL List | Idea | Not built |
+| <a id="idea-281"></a>281 | `hreflang` International SEO Tag Generator | Idea | Not built |
+| <a id="idea-282"></a>282 | UTM Campaign Link Builder & Bulk CSV Exporter | Idea | Not built |
+| <a id="idea-283"></a>283 | `.htaccess` / Netlify / Cloudflare 301 Redirect Rule Generator | Idea | Not built |
+| <a id="idea-284"></a>284 | Keyword Permutation & Long-Tail Combiner | Idea | Not built |
+| <a id="idea-285"></a>285 | Heading Hierarchy (`H1`–`H6`) Outline Extractor from HTML | Idea | Not built |
+| <a id="idea-286"></a>286 | Social Media Character Limit Checker (X, LinkedIn, Threads, Bluesky) | Idea | Not built |
+| <a id="idea-287"></a>287 | LinkedIn / Instagram Bold & Bullet Post Formatter | Idea | Not built |
+| <a id="idea-288"></a>288 | Email Subject Line Length & Spam-Word Checker | Idea | Not built |
+| <a id="idea-289"></a>289 | Cold Email Reading-Grade & Jargon Trimmer | Idea | Not built |
+| <a id="idea-290"></a>290 | Podcast / Video Script Word-Count-to-Minute Calculator | Idea | Not built |
+| <a id="idea-291"></a>291 | Novel / NaNoWriMo Daily Word Goal Pacer | Idea | Not built |
+| <a id="idea-292"></a>292 | Syllable Counter & Haiku Structure Checker | Idea | Not built |
+| <a id="idea-293"></a>293 | Acronym & Backronym Idea Combiner | Idea | Not built |
+| <a id="idea-294"></a>294 | Anagram & Palindrome Checker | Idea | Not built |
+| <a id="idea-295"></a>295 | NATO Phonetic Alphabet Speller | Idea | Not built |
+| <a id="idea-296"></a>296 | Password Strength & Crack-Time Entropy Estimator | Idea | Not built |
+| <a id="idea-297"></a>297 | Diceware Passphrase Generator (Offline Crypto) | Idea | Not built |
+| <a id="idea-298"></a>298 | Strong Custom Password Bulk Generator | Idea | Not built |
+| <a id="idea-299"></a>299 | Privacy Policy & Terms of Service Static Template Generator | Idea | Not built |
+| <a id="idea-300"></a>300 | `llms.txt` File Formatter for Websites | Idea | Not built |
+
+### 7. Finance, Business & Tax Calculators (301–350)
+
+| ID | Idea | Status / existing tool | Languages |
+| ---: | --- | --- | --- |
+| <a id="idea-301"></a>301 | Mortgage Payment & Full Amortization Schedule Calculator | Idea | Not built |
+| <a id="idea-302"></a>302 | Extra Mortgage Payment / Early Payoff Savings Calculator | Idea | Not built |
+| <a id="idea-303"></a>303 | Rent vs. Buy Home Break-Even Calculator | Idea | Not built |
+| <a id="idea-304"></a>304 | Auto Loan & Monthly Car Payment Calculator | Idea | Not built |
+| <a id="idea-305"></a>305 | Credit Card Debt Payoff (Snowball vs. Avalanche) Planner | Idea | Not built |
+| <a id="idea-306"></a>306 | Student Loan Repayment & Refinance Calculator | Idea | Not built |
+| <a id="idea-307"></a>307 | Compound Interest & Investment Growth Visualizer | Idea | Not built |
+| <a id="idea-308"></a>308 | FIRE (Financial Independence, Retire Early) Calculator | Idea | Not built |
+| <a id="idea-309"></a>309 | Coast FIRE & Barista FIRE Calculator | Idea | Not built |
+| <a id="idea-310"></a>310 | 401(k) / Retirement Savings & Safe Withdrawal Rate Simulator | Idea | Not built |
+| <a id="idea-311"></a>311 | Dollar-Cost Averaging (DCA) vs. Lump Sum Simulator | Idea | Not built |
+| <a id="idea-312"></a>312 | Inflation Purchasing Power Calculator | Idea | Not built |
+| <a id="idea-313"></a>313 | Dividend Reinvestment (DRIP) Income Projector | Idea | Not built |
+| <a id="idea-314"></a>314 | Stock Average Down / Cost Basis Calculator | Idea | Not built |
+| <a id="idea-315"></a>315 | Options Profit/Loss Payoff Diagram Calculator | Idea | Not built |
+| <a id="idea-316"></a>316 | Hourly Wage to Annual Salary Converter (with PTO/Holidays) | Idea | Not built |
+| <a id="idea-317"></a>317 | Freelance Day-Rate & Billable-Hour Calculator | Idea | Not built |
+| <a id="idea-318"></a>318 | Contractor vs. W-2 Full-Time Offer Comparator | Idea | Not built |
+| <a id="idea-319"></a>319 | Startup Equity, Vesting & Dilution Simulator | Idea | Not built |
+| <a id="idea-320"></a>320 | SAFE Note Post-Money Valuation & Cap Table Calculator | Idea | Not built |
+| <a id="idea-321"></a>321 | SaaS MRR, ARR, Churn & Runway Forecaster | Idea | Not built |
+| <a id="idea-322"></a>322 | SaaS LTV / CAC Ratio & Payback Period Calculator | Idea | Not built |
+| <a id="idea-323"></a>323 | Break-Even Point (Fixed vs. Variable Cost) Calculator | Idea | Not built |
+| <a id="idea-324"></a>324 | Gross Profit Margin vs. Markup Calculator | Idea | Not built |
+| <a id="idea-325"></a>325 | Unit Economics & Contribution Margin Calculator | Idea | Not built |
+| <a id="idea-326"></a>326 | Pricing Tier & Annual Discount Revenue Simulator | Idea | Not built |
+| <a id="idea-327"></a>327 | E-Commerce Landed Cost & Wholesale Margin Calculator | Idea | Not built |
+| <a id="idea-328"></a>328 | Amazon FBA Fee & Net Profit Calculator | Idea | Not built |
+| <a id="idea-329"></a>329 | Etsy Listing, Transaction & Ad Fee Calculator | Idea | Not built |
+| <a id="idea-330"></a>330 | Shopify / Stripe / PayPal Processing Fee Reverse Calculator | Idea | Not built |
+| <a id="idea-331"></a>331 | eBay / Poshmark / Depop Seller Profit Calculator | Idea | Not built |
+| <a id="idea-332"></a>332 | Print-on-Demand (POD) Shirt & Merch Profit Calculator | Idea | Not built |
+| <a id="idea-333"></a>333 | App Store / Google Play 15% vs. 30% Net Revenue Calculator | Idea | Not built |
+| <a id="idea-334"></a>334 | ROAS, CPA & Ad Spend Break-Even Calculator | Idea | Not built |
+| <a id="idea-335"></a>335 | CPM / CPC / CTR Marketing Funnel Calculator | Idea | Not built |
+| <a id="idea-336"></a>336 | A/B Test Statistical Significance & Sample Size Calculator | Idea | Not built |
+| <a id="idea-337"></a>337 | Email List ROI & Newsletter Sponsorship Rate Calculator | Idea | Not built |
+| <a id="idea-338"></a>338 | YouTube AdSense & Sponsorship Revenue Estimator | Idea | Not built |
+| <a id="idea-339"></a>339 | VAT / GST / Sales Tax Inclusive & Exclusive Calculator | Idea | Not built |
+| <a id="idea-340"></a>340 | Tip & Group Restaurant Bill Splitter (Tax + Itemized) | Idea | Not built |
+| <a id="idea-341"></a>341 | Roommate Rent Splitter by Room Size & Amenities | Idea | Not built |
+| <a id="idea-342"></a>342 | Trip & Group Expense Settlement Calculator (Who Owes Whom) | Idea | Not built |
+| <a id="idea-343"></a>343 | 50/30/20 Monthly Budget Allocator (LocalStorage) | Idea | Not built |
+| <a id="idea-344"></a>344 | Emergency Fund Target & Savings Timeline Calculator | Idea | Not built |
+| <a id="idea-345"></a>345 | Subscription Audit & Annual Leak Calculator | Idea | Not built |
+| <a id="idea-346"></a>346 | Lease vs. Buy Car Total Cost Calculator | Idea | Not built |
+| <a id="idea-347"></a>347 | Rental Property Cash Flow, Cap Rate & Cash-on-Cash Calculator | Idea | Not built |
+| <a id="idea-348"></a>348 | House Flipping 70% Rule & Rehab Profit Estimator | Idea | Not built |
+| <a id="idea-349"></a>349 | Net Worth Tracker with Local JSON Export | Idea | Not built |
+| <a id="idea-350"></a>350 | Simple Double-Entry Cashflow & Runway Sheet | Idea | Not built |
+
+### 8. Health, Fitness, Kitchen & Everyday Calculators (351–400)
+
+| ID | Idea | Status / existing tool | Languages |
+| ---: | --- | --- | --- |
+| <a id="idea-351"></a>351 | TDEE & Daily Calorie Maintenance Calculator | Idea | Not built |
+| <a id="idea-352"></a>352 | Macro Split Calculator (Protein/Carb/Fat for Cut/Bulk) | Idea | Not built |
+| <a id="idea-353"></a>353 | BMI & Waist-to-Height Ratio Calculator | Idea | Not built |
+| <a id="idea-354"></a>354 | US Navy Body Fat Percentage Estimator | Idea | Not built |
+| <a id="idea-355"></a>355 | One-Rep Max (1RM) & Training Percentage Table | Idea | Not built |
+| <a id="idea-356"></a>356 | Barbell Plate Loading Visualizer (lb & kg) | Idea | Not built |
+| <a id="idea-357"></a>357 | Running Pace, Split & Marathon Finish Time Predictor | [Related](../src/apps/running-pace/meta.ts) — Related; pace and splits exist, finish-time prediction remains unverified | EN, VI in existing tool; remainder not built |
+| <a id="idea-358"></a>358 | Treadmill Incline & Speed to Outdoor Pace Converter | Idea | Not built |
+| <a id="idea-359"></a>359 | Heart Rate Zones (Karvonen & Max HR) Calculator | Idea | Not built |
+| <a id="idea-360"></a>360 | VO2 Max Estimator (Cooper 12-Min Run / Walk Test) | Idea | Not built |
+| <a id="idea-361"></a>361 | Cycling FTP Power Zones & Watts/kg Calculator | Idea | Not built |
+| <a id="idea-362"></a>362 | Daily Water Intake & Hydration Calculator | Idea | Not built |
+| <a id="idea-363"></a>363 | Sleep Cycle & Ideal Wake-Up / Bedtime Calculator | Idea | Not built |
+| <a id="idea-364"></a>364 | Caffeine Half-Life & Cutoff Time Visualizer | Idea | Not built |
+| <a id="idea-365"></a>365 | Alcohol BAC Rough Estimator & Sober-Time Reference | Idea | Not built |
+| <a id="idea-366"></a>366 | Pregnancy Due Date & Trimester Milestone Calculator | Idea | Not built |
+| <a id="idea-367"></a>367 | Ovulation & Cycle Calendar (100% Local Private) | Idea | Not built |
+| <a id="idea-368"></a>368 | Baby Growth Percentile Reference Tracker | Idea | Not built |
+| <a id="idea-369"></a>369 | Dog & Cat Age to Human Years Calculator | Idea | Not built |
+| <a id="idea-370"></a>370 | Pet Daily Calorie & Kibble Portion Calculator | Idea | Not built |
+| <a id="idea-371"></a>371 | Sourdough Baker's Percentage & Hydration Calculator | Idea | Not built |
+| <a id="idea-372"></a>372 | Pizza Dough Ball Weight & Fermentation Schedule Calculator | Idea | Not built |
+| <a id="idea-373"></a>373 | Pour-Over Coffee Ratio, Grind & Bloom Timer | [Related](../src/apps/pour-over-coffee/meta.ts) — Related; ratio and timer exist, grind guidance remains unverified | EN, VI in existing tool; remainder not built |
+| <a id="idea-374"></a>374 | Espresso Extraction Yield & Brew Ratio Calculator | Idea | Not built |
+| <a id="idea-375"></a>375 | Recipe Serving Scaler (Fractions + Grams/Cups) | Idea | Not built |
+| <a id="idea-376"></a>376 | Baking Pan Size Substitution & Batter Scaling Converter | Idea | Not built |
+| <a id="idea-377"></a>377 | US Cups/Ounces to Metric Grams Ingredient Converter | Idea | Not built |
+| <a id="idea-378"></a>378 | Oven Temperature (F/C/Gas Mark) & Air Fryer Time Converter | Idea | Not built |
+| <a id="idea-379"></a>379 | Turkey / Roast Meat Thawing & Cooking Time Calculator | Idea | Not built |
+| <a id="idea-380"></a>380 | Cocktail Batch & Party Punch Scaler | Idea | Not built |
+| <a id="idea-381"></a>381 | Paint Gallons Needed by Wall Area & Coats Calculator | Idea | Not built |
+| <a id="idea-382"></a>382 | Flooring, Tile & Grout Area + Waste Calculator | Idea | Not built |
+| <a id="idea-383"></a>383 | Concrete Bags & Cubic Yards Slab Calculator | Idea | Not built |
+| <a id="idea-384"></a>384 | Mulch, Gravel & Topsoil Volume Calculator | Idea | Not built |
+| <a id="idea-385"></a>385 | Fence Post, Rail & Picket Material Estimator | Idea | Not built |
+| <a id="idea-386"></a>386 | Deck Board & Joist Spacing Calculator | Idea | Not built |
+| <a id="idea-387"></a>387 | Wallpaper Rolls Needed (with Pattern Repeat) Calculator | Idea | Not built |
+| <a id="idea-388"></a>388 | Air Conditioner BTU Room Size Calculator | Idea | Not built |
+| <a id="idea-389"></a>389 | Electricity Cost & Appliance kWh Usage Calculator | Idea | Not built |
+| <a id="idea-390"></a>390 | Solar Panel Array, Battery Bank & Inverter Sizer | Idea | Not built |
+| <a id="idea-391"></a>391 | Rainwater Harvesting Roof Catchment Estimator | Idea | Not built |
+| <a id="idea-392"></a>392 | Drip Irrigation Emitter Flow & Runtime Calculator | Idea | Not built |
+| <a id="idea-393"></a>393 | Garden Plant Spacing & Raised Bed Yield Planner | Idea | Not built |
+| <a id="idea-394"></a>394 | Aquarium Water Volume, Glass Weight & Heater Sizer | Idea | Not built |
+| <a id="idea-395"></a>395 | Tire Size Diameter & Speedometer Error Comparator | Idea | Not built |
+| <a id="idea-396"></a>396 | Fuel Economy (MPG / L per 100km) & Road Trip Gas Splitter | Idea | Not built |
+| <a id="idea-397"></a>397 | EV Charging Time & Cost per Mile Calculator | Idea | Not built |
+| <a id="idea-398"></a>398 | Moving Truck Size & Box Estimator | Idea | Not built |
+| <a id="idea-399"></a>399 | Clothing & Shoe Size International Converter (US/EU/UK/JP) | Idea | Not built |
+| <a id="idea-400"></a>400 | Ring Size Printable & Diameter Converter | Idea | Not built |
+
+### 9. Education, Math, Science & Reference Tools (401–450)
+
+| ID | Idea | Status / existing tool | Languages |
+| ---: | --- | --- | --- |
+| <a id="idea-401"></a>401 | Weighted Final Grade & "What Do I Need on the Final?" Calculator | Idea | Not built |
+| <a id="idea-402"></a>402 | College Semester & Cumulative GPA Calculator | Idea | Not built |
+| <a id="idea-403"></a>403 | Percentage Change, Increase & Reverse Percentage Calculator | Idea | Not built |
+| <a id="idea-404"></a>404 | Fraction Simplifier & Mixed-Number Calculator | Idea | Not built |
+| <a id="idea-405"></a>405 | Ratio & Cross-Multiplication Proportion Solver | Idea | Not built |
+| <a id="idea-406"></a>406 | Quadratic Equation Solver with Step-by-Step Roots | Idea | Not built |
+| <a id="idea-407"></a>407 | Simultaneous Linear Equations (2x2 / 3x3) Solver | Idea | Not built |
+| <a id="idea-408"></a>408 | Matrix Determinant, Inverse & Multiplication Calculator | Idea | Not built |
+| <a id="idea-409"></a>409 | Prime Factorization, GCD & LCM Calculator | Idea | Not built |
+| <a id="idea-410"></a>410 | Standard Deviation, Variance & Z-Score Calculator | Idea | Not built |
+| <a id="idea-411"></a>411 | Confidence Interval & Margin of Error Calculator | Idea | Not built |
+| <a id="idea-412"></a>412 | Normal Distribution Bell Curve Visualizer | Idea | Not built |
+| <a id="idea-413"></a>413 | Permutation (nPr) & Combination (nCr) Calculator | Idea | Not built |
+| <a id="idea-414"></a>414 | Bayes' Theorem Interactive Probability Calculator | Idea | Not built |
+| <a id="idea-415"></a>415 | Triangle Geometry Solver (SSS/SAS/ASA + Area) | Idea | Not built |
+| <a id="idea-416"></a>416 | Circle Arc, Sector, Chord & Circumference Calculator | Idea | Not built |
+| <a id="idea-417"></a>417 | 3D Volume & Surface Area Calculator (Cylinder/Cone/Sphere) | Idea | Not built |
+| <a id="idea-418"></a>418 | Slope, Distance & Midpoint Coordinate Calculator | Idea | Not built |
+| <a id="idea-419"></a>419 | Scientific Notation & Significant Figures Converter | Idea | Not built |
+| <a id="idea-420"></a>420 | Interactive Periodic Table with Electron Shells | Idea | Not built |
+| <a id="idea-421"></a>421 | Chemical Molar Mass & Formula Weight Calculator | Idea | Not built |
+| <a id="idea-422"></a>422 | Solution Molarity & Dilution ($C_1V_1 = C_2V_2$) Calculator | Idea | Not built |
+| <a id="idea-423"></a>423 | Ideal Gas Law ($PV = nRT$) Calculator | Idea | Not built |
+| <a id="idea-424"></a>424 | Ohm's Law & Electrical Power (V/I/R/W) Calculator | Idea | Not built |
+| <a id="idea-425"></a>425 | 4-Band & 5-Band Resistor Color Code Decoder | Idea | Not built |
+| <a id="idea-426"></a>426 | LED Series Resistor & Voltage Divider Calculator | Idea | Not built |
+| <a id="idea-427"></a>427 | Battery Life & mAh Runtime Calculator | Idea | Not built |
+| <a id="idea-428"></a>428 | Projectile Motion Trajectory & Range Simulator | Idea | Not built |
+| <a id="idea-429"></a>429 | Punnett Square Genetics Cross Visualizer | Idea | Not built |
+| <a id="idea-430"></a>430 | DNA to RNA Transcription & Amino Acid Codon Translator | Idea | Not built |
+| <a id="idea-431"></a>431 | APA / MLA / Chicago Citation Generator (Manual Form) | Idea | Not built |
+| <a id="idea-432"></a>432 | BibTeX Formatter & Citation Key Cleaner | Idea | Not built |
+| <a id="idea-433"></a>433 | Local Spaced-Repetition Flashcard Deck (Import/Export CSV) | Idea | Not built |
+| <a id="idea-434"></a>434 | Cornell Notes Template Editor & PDF Printer | Idea | Not built |
+| <a id="idea-435"></a>435 | Touch Typing Speed (WPM) & Accuracy Test | Idea | Not built |
+| <a id="idea-436"></a>436 | Code Typing Speed Test (JS/Python/Rust Snippets) | Idea | Not built |
+| <a id="idea-437"></a>437 | Mental Math Speed Drill (Customizable Operations) | Idea | Not built |
+| <a id="idea-438"></a>438 | Multiplication Table & Times-Table Quiz Trainer | Idea | Not built |
+| <a id="idea-439"></a>439 | Blind Map / Country & Capital Geography Quiz | Idea | Not built |
+| <a id="idea-440"></a>440 | Braille Visual Translator & Learning Chart | Idea | Not built |
+| <a id="idea-441"></a>441 | International Phonetic Alphabet (IPA) Keyboard & Chart | Idea | Not built |
+| <a id="idea-442"></a>442 | Kana (Hiragana/Katakana) & Hangul Character Trainer | Idea | Not built |
+| <a id="idea-443"></a>443 | Romanization / Diacritics Stripper for Multilingual Text | Idea | Not built |
+| <a id="idea-444"></a>444 | LaTeX Equation Live Previewer & PNG/SVG Exporter | Idea | Not built |
+| <a id="idea-445"></a>445 | Truth Table Generator for Boolean Logic Expressions | Idea | Not built |
+| <a id="idea-446"></a>446 | Venn Diagram (2-Set & 3-Set) SVG Maker | Idea | Not built |
+| <a id="idea-447"></a>447 | Unit Converter Suite (Length/Mass/Volume/Pressure/Torque/Energy) | Idea | Not built |
+| <a id="idea-448"></a>448 | Paper Size Comparator (A0–A8, B-Series, ANSI, Arch) | Idea | Not built |
+| <a id="idea-449"></a>449 | Sun Position, Golden Hour & Blue Hour Local Calculator | Idea | Not built |
+| <a id="idea-450"></a>450 | Moon Phase Calendar & Illumination Visualizer | Idea | Not built |
+
+### 10. Gaming, Hardware Tests, Time & Shareable Utilities (451–500)
+
+| ID | Idea | Status / existing tool | Languages |
+| ---: | --- | --- | --- |
+| <a id="idea-451"></a>451 | FPS Mouse Sensitivity Converter (Valorant, CS2, Apex, Overwatch) | Idea | Not built |
+| <a id="idea-452"></a>452 | eDPI & cm/360 Mouse Sensitivity Calculator | Idea | Not built |
+| <a id="idea-453"></a>453 | Custom FPS Crosshair Previewer & Code Exporter | Idea | Not built |
+| <a id="idea-454"></a>454 | Aim & Reaction Time (ms) Benchmark Test | Idea | Not built |
+| <a id="idea-455"></a>455 | Click Speed Test (CPS — 1s/5s/10s) | Idea | Not built |
+| <a id="idea-456"></a>456 | Mouse Double-Click Fault & Scroll Wheel Tester | Idea | Not built |
+| <a id="idea-457"></a>457 | Mouse Polling Rate (Hz) Live Checker | Idea | Not built |
+| <a id="idea-458"></a>458 | Mechanical Keyboard Key Rollover & Ghosting Tester | Idea | Not built |
+| <a id="idea-459"></a>459 | Gamepad / Controller Stick Drift & Deadzone Tester | Idea | Not built |
+| <a id="idea-460"></a>460 | Monitor Dead Pixel & Backlight Bleed Fullscreen Tester | Idea | Not built |
+| <a id="idea-461"></a>461 | Screen Refresh Rate (Hz) & Frame Skipping Visual Test | Idea | Not built |
+| <a id="idea-462"></a>462 | Screen Resolution, Viewport & Pixel Density (PPI) Detector | Idea | Not built |
+| <a id="idea-463"></a>463 | Browser Touch & Multi-Touch Digitizer Tester | Idea | Not built |
+| <a id="idea-464"></a>464 | Chess Clock / Two-Player Board Game Timer (Fischer/Bronstein) | Idea | Not built |
+| <a id="idea-465"></a>465 | RPG Polyhedral Dice Roller (d4–d100 + Modifiers & History) | Idea | Not built |
+| <a id="idea-466"></a>466 | Tabletop Initiative & Combat Turn Tracker (LocalStorage) | Idea | Not built |
+| <a id="idea-467"></a>467 | D&D / RPG Point-Buy & Ability Score Calculator | Idea | Not built |
+| <a id="idea-468"></a>468 | Card Shuffler & Custom Deck Probability (Hypergeometric) Calculator | Idea | Not built |
+| <a id="idea-469"></a>469 | Board Game Scorekeeper & Round Tally Sheet | Idea | Not built |
+| <a id="idea-470"></a>470 | Minecraft Portal Nether-to-Overworld Coordinate Calculator | Idea | Not built |
+| <a id="idea-471"></a>471 | Minecraft Circle, Dome & Pixel Sphere Block Planner | Idea | Not built |
+| <a id="idea-472"></a>472 | Elo Rating Change & Match Win-Probability Calculator | Idea | Not built |
+| <a id="idea-473"></a>473 | Single & Double Elimination Tournament Bracket Maker (URL-Shareable) | Idea | Not built |
+| <a id="idea-474"></a>474 | Round-Robin Match Schedule Generator | Idea | Not built |
+| <a id="idea-475"></a>475 | Random Spin-the-Wheel Decision Picker (URL-Shareable) | Idea | Not built |
+| <a id="idea-476"></a>476 | Random Team / Group Splitter (with "Keep Apart" Rules) | [Related](../src/apps/team-generator/meta.ts) — Related; balanced random teams exist, keep-apart rules remain unbuilt | EN, VI in existing tool; remainder not built |
+| <a id="idea-477"></a>477 | Secret Santa / Gift Exchange Pair Generator (Encrypted Links) | Idea | Not built |
+| <a id="idea-478"></a>478 | Fair Coin Flip, Lottery Number & Weighted Raffle Picker | Idea | Not built |
+| <a id="idea-479"></a>479 | Aesthetic Pomodoro Timer with Task List (LocalStorage) | [Related](../src/apps/focus-timer/meta.ts) — Related; focus/break timer exists, task list and persistence remain unbuilt | EN, VI in existing tool; remainder not built |
+| <a id="idea-480"></a>480 | HIIT / Tabata Interval Workout Timer with Beeps | Idea | Not built |
+| <a id="idea-481"></a>481 | Multi-Stopwatch & Lap Split Recorder (CSV Export) | Idea | Not built |
+| <a id="idea-482"></a>482 | Visual Countdown Timer to Shareable URL Event Date | Idea | Not built |
+| <a id="idea-483"></a>483 | Age Calculator (Exact Years, Months, Days & Next Birthday) | Idea | Not built |
+| <a id="idea-484"></a>484 | Working / Business Days Between Two Dates Calculator | Idea | Not built |
+| <a id="idea-485"></a>485 | Add or Subtract Days/Weeks/Months Date Calculator | Idea | Not built |
+| <a id="idea-486"></a>486 | World Clock & Overlap Meeting Timezone Slider (URL-Shareable) | Idea | Not built |
+| <a id="idea-487"></a>487 | Shift Work & Rotating Schedule Calendar Generator | Idea | Not built |
+| <a id="idea-488"></a>488 | Timecard & Weekly Hours Worked Calculator (with Lunch Deductions) | Idea | Not built |
+| <a id="idea-489"></a>489 | Static QR Code Generator (URL, Text, Email, SMS — SVG/PNG) | Idea | Not built |
+| <a id="idea-490"></a>490 | Printable Wi-Fi Login QR Code Card Maker | Idea | Not built |
+| <a id="idea-491"></a>491 | vCard Digital Contact QR Code Generator | Idea | Not built |
+| <a id="idea-492"></a>492 | Barcode Generator (UPC, EAN-13, Code128, ISBN) | Idea | Not built |
+| <a id="idea-493"></a>493 | Webcam & Uploaded Image QR / Barcode Scanner (Local) | Idea | Not built |
+| <a id="idea-494"></a>494 | Minimalist Local-First Kanban Board (JSON Backup) | Idea | Not built |
+| <a id="idea-495"></a>495 | Habit Streak Calendar & Contribution Heatmap (LocalStorage) | Idea | Not built |
+| <a id="idea-496"></a>496 | Eisenhower Priority Matrix Drag-and-Drop Board | Idea | Not built |
+| <a id="idea-497"></a>497 | Weighted Decision Matrix (Pros/Cons Scorer — URL-Shareable) | Idea | Not built |
+| <a id="idea-498"></a>498 | Offline Excalidraw-Style Quick Sketch & Whiteboard Pad | Idea | Not built |
+| <a id="idea-499"></a>499 | Local Browser Clipboard Scratchpad & Sticky Notes | Idea | Not built |
+| <a id="idea-500"></a>500 | Client-Side Text Encryptor/Decryptor (AES-GCM Shareable Link) | Idea | Not built |
