@@ -1,0 +1,59 @@
+{
+  "name": "SVG blob generator",
+  "title": "SVG organic blob & abstract vector shape generator",
+  "summary": "Generate smooth, seed-reproducible organic SVG blobs with solid, gradient, or outline styling.",
+  "description": "Design clean C1-smooth cubic Bezier SVG blobs from a reproducible seed. Tune points, organic wobble, inner radius floor, viewBox size, and fill style, then copy the standalone SVG markup or path data only, or download a ready-to-use .svg file.",
+  "keywords": "svg blob generator organic vector shape cubic bezier path seed gradient outline maker",
+  "steps": [
+    "Enter a seed number or click Randomize seed to lock in a reproducible organic silhouette.",
+    "Adjust Points, Organic wobble, Inner radius floor, and ViewBox size, then choose Solid, Gradient, or Outline styling with custom hex colors.",
+    "Toggle between Full SVG and Path data only, then copy the output or download the standalone .svg file."
+  ],
+  "example": "With seed 42, 8 points, 40% organic wobble, 50% inner radius floor, and a 400 × 400 viewBox (outer radius ceiling 160 units), the vertex radii stay inside the 128–160 band — specifically 133.6 to 155.7 units — yielding 8 closed cubic-Bezier segments starting at M 199.43 52.77 and ending with Z, filled by a 135° linear gradient from (14.6%, 14.6%) to (85.4%, 85.4%).",
+  "faqs": [
+    {
+      "q": "When should I use an SVG blob instead of a CSS border-radius blob?",
+      "a": "CSS border-radius blobs are great for lightweight rounded shapes with four corners, while SVG blobs support 4 to 16 vertices, smooth concave curves, stroke outlines, reusable path data for clip-path, and pixel-accurate export to Figma or Illustrator."
+    },
+    {
+      "q": "Why does the generator use a reproducible seed?",
+      "a": "Shapes are driven by the deterministic Mulberry32 PRNG, so reusing the same seed and sliders always reproduces the exact same vector path. That makes it easy for teams to regenerate, tweak, or recreate a brand blob later without storing large assets."
+    },
+    {
+      "q": "How does viewBox keep SVG blobs responsive?",
+      "a": "Because the exported SVG defines viewBox=\"0 0 size size\" instead of hardcoded pixel width and height attributes, the vector scales smoothly inside any container aspect ratio from small icons to full-bleed hero backgrounds with zero blur."
+    }
+  ],
+  "ui": {
+    "seedLabel": "Seed",
+    "seedPlaceholder": "42",
+    "randomizeSeed": "Randomize seed",
+    "shapeGroup": "Shape geometry",
+    "pointsLabel": "Points",
+    "pointsUnit": "pts",
+    "complexityLabel": "Organic wobble",
+    "contrastLabel": "Inner radius floor",
+    "sizeLabel": "ViewBox size",
+    "fillGroup": "Fill style",
+    "fillSolid": "Solid",
+    "fillGradient": "Gradient",
+    "fillOutline": "Outline",
+    "colorSolid": "Fill color",
+    "colorStart": "Start color",
+    "colorEnd": "End color",
+    "colorStroke": "Stroke color",
+    "color1HexLabel": "Primary color hex code",
+    "color2HexLabel": "Secondary color hex code",
+    "hexPlaceholder": "#6366f1",
+    "angleLabel": "Gradient angle",
+    "strokeWidthLabel": "Stroke width",
+    "previewLabel": "Live SVG preview",
+    "outputGroup": "Generated markup",
+    "outputSvg": "Full SVG",
+    "outputPath": "Path data only",
+    "copySvg": "Copy SVG",
+    "copyPath": "Copy path",
+    "errorSeed": "Enter a whole number seed within the valid range",
+    "errorHex": "Enter a valid hex color such as #6366f1 or #f0a."
+  }
+}

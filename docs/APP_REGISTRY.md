@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 60 |
+| Published apps | 68 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 60 |
-| Ideas without a mapped shipped app | 440 |
+| Ideas related to shipped apps | 68 |
+| Ideas without a mapped shipped app | 432 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -87,6 +87,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Word & character counter | [/word-counter](https://runlumi.app/webapps/word-counter) · [manifest](../src/apps/word-counter/meta.ts) | Text & writing | Published | EN, VI | [#251](#idea-251) |
 | Hypergeometric & deck shuffler | [/hypergeometric-calculator](https://runlumi.app/webapps/hypergeometric-calculator) · [manifest](../src/apps/hypergeometric-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#468](#idea-468) |
 | Recipe serving scaler | [/recipe-scaler](https://runlumi.app/webapps/recipe-scaler) · [manifest](../src/apps/recipe-scaler/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#375](#idea-375) |
+| Aspect ratio calculator | [/aspect-ratio-calculator](https://runlumi.app/webapps/aspect-ratio-calculator) · [manifest](../src/apps/aspect-ratio-calculator/meta.ts) | Design & CSS | Published | EN, VI | [#233](#idea-233) |
+| Cycling FTP power zones | [/cycling-ftp-zones](https://runlumi.app/webapps/cycling-ftp-zones) · [manifest](../src/apps/cycling-ftp-zones/meta.ts) | Calculators & math | Published | EN, VI | [#361](#idea-361) |
+| Final grade calculator | [/final-grade-calculator](https://runlumi.app/webapps/final-grade-calculator) · [manifest](../src/apps/final-grade-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#401](#idea-401) |
+| Auto loan calculator | [/auto-loan-calculator](https://runlumi.app/webapps/auto-loan-calculator) · [manifest](../src/apps/auto-loan-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#304](#idea-304) |
+| Tap tempo BPM & delay-ms | [/tap-tempo-bpm](https://runlumi.app/webapps/tap-tempo-bpm) · [manifest](../src/apps/tap-tempo-bpm/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#128](#idea-128) |
+| SVG organic blob generator | [/svg-blob-generator](https://runlumi.app/webapps/svg-blob-generator) · [manifest](../src/apps/svg-blob-generator/meta.ts) | Design & CSS | Published | EN, VI | [#228](#idea-228) |
+| Dual-language SRT merger | [/dual-subtitle-merger](https://runlumi.app/webapps/dual-subtitle-merger) · [manifest](../src/apps/dual-subtitle-merger/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#123](#idea-123) |
+| Sun position & golden hour | [/golden-hour-calculator](https://runlumi.app/webapps/golden-hour-calculator) · [manifest](../src/apps/golden-hour-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#449](#idea-449) |
 
 ## Idea backlog
 
@@ -235,12 +243,12 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-120"></a>120 | SRT to VTT / TXT Subtitle Converter | Idea | Not built |
 | <a id="idea-121"></a>121 | VTT to SRT Converter | Idea | Not built |
 | <a id="idea-122"></a>122 | Subtitle Line Length & Reading Speed (CPS) Checker | Idea | Not built |
-| <a id="idea-123"></a>123 | Merge Two SRT Files into Dual-Language Subtitles | Idea | Not built |
+| <a id="idea-123"></a>123 | Merge Two SRT Files into Dual-Language Subtitles | [Covered](../src/apps/dual-subtitle-merger/meta.ts) — Covered by the shipped dual-language SRT/VTT merger (overlap/timeline matching, offset shift, italic/color tags & local file import). | EN, VI in existing tool |
 | <a id="idea-124"></a>124 | Strip Timestamps from Subtitles to Clean Transcript | Idea | Not built |
 | <a id="idea-125"></a>125 | Podcast Chapter Timestamp Formatter | [Covered](../src/apps/podcast-chapter-formatter/meta.ts) — Covered by the shipped podcast chapter timestamp formatter (YouTube, Podcasting 2.0 JSON, Podlove XML, Markdown, offset & validation). | EN, VI in existing tool |
 | <a id="idea-126"></a>126 | YouTube Description Timestamp Validator & Generator | Idea | Not built |
 | <a id="idea-127"></a>127 | Online Metronome with Subdivision & Accent Controls | Idea | Not built |
-| <a id="idea-128"></a>128 | Tap Tempo BPM Counter & Delay-ms Calculator | Idea | Not built |
+| <a id="idea-128"></a>128 | Tap Tempo BPM Counter & Delay-ms Calculator | [Covered](../src/apps/tap-tempo-bpm/meta.ts) — Covered by the shipped tap tempo BPM counter & delay-ms/Hz calculator (Web Audio metronome, straight/dotted/triplet table & presets). | EN, VI in existing tool |
 | <a id="idea-129"></a>129 | Chromatic Instrument Tuner (Guitar/Ukulele/Violin) | Idea | Not built |
 | <a id="idea-130"></a>130 | Pure Tone & Sine/Square/Sawtooth Frequency Generator | Idea | Not built |
 | <a id="idea-131"></a>131 | Binaural Beats & Isochronic Tone Mixer | Idea | Not built |
@@ -350,12 +358,12 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-225"></a>225 | CSS Scrollbar Styler Generator | Idea | Not built |
 | <a id="idea-226"></a>226 | CSS Striped & Repeating Background Pattern Maker | Idea | Not built |
 | <a id="idea-227"></a>227 | SVG Wave & Layered Section Divider Generator | Idea | Not built |
-| <a id="idea-228"></a>228 | SVG Organic Blob & Abstract Shape Generator | Idea | Not built |
+| <a id="idea-228"></a>228 | SVG Organic Blob & Abstract Shape Generator | [Covered](../src/apps/svg-blob-generator/meta.ts) — Covered by the shipped seeded SVG organic blob generator (Catmull-Rom Bezier paths, solid/gradient/outline & `.svg` export). | EN, VI in existing tool |
 | <a id="idea-229"></a>229 | SVG Noise & Grain Texture Overlay Generator | Idea | Not built |
 | <a id="idea-230"></a>230 | Seamless Geometric Tile Pattern Maker | Idea | Not built |
 | <a id="idea-231"></a>231 | Google Fonts Pairing & Live Article Previewer | Idea | Not built |
 | <a id="idea-232"></a>232 | System Font Stack Previewer & Fallback Tester | Idea | Not built |
-| <a id="idea-233"></a>233 | Aspect Ratio Calculator & Visual Box Resizer (16:9, 4:5, 21:9) | Idea | Not built |
+| <a id="idea-233"></a>233 | Aspect Ratio Calculator & Visual Box Resizer (16:9, 4:5, 21:9) | [Covered](../src/apps/aspect-ratio-calculator/meta.ts) — Covered by the shipped aspect ratio calculator & visual box resizer (linked scaler, even-pixel rounding, crop/letterbox preview & CSS snippet). | EN, VI in existing tool |
 | <a id="idea-234"></a>234 | Responsive Viewport Breakpoint Previewer | Idea | Not built |
 | <a id="idea-235"></a>235 | Golden Ratio Layout & Spacing Calculator | Idea | Not built |
 | <a id="idea-236"></a>236 | Design Token Exporter (CSS Variables / JSON / Tailwind) | Idea | Not built |
@@ -436,7 +444,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-301"></a>301 | Mortgage Payment & Full Amortization Schedule Calculator | Idea | Not built |
 | <a id="idea-302"></a>302 | Extra Mortgage Payment / Early Payoff Savings Calculator | Idea | Not built |
 | <a id="idea-303"></a>303 | Rent vs. Buy Home Break-Even Calculator | Idea | Not built |
-| <a id="idea-304"></a>304 | Auto Loan & Monthly Car Payment Calculator | Idea | Not built |
+| <a id="idea-304"></a>304 | Auto Loan & Monthly Car Payment Calculator | [Covered](../src/apps/auto-loan-calculator/meta.ts) — Covered by the shipped cent-exact auto loan calculator (trade-in tax credit, extra payment savings, 36–84 mo comparison & CSV schedule). | EN, VI in existing tool |
 | <a id="idea-305"></a>305 | Credit Card Debt Payoff (Snowball vs. Avalanche) Planner | Idea | Not built |
 | <a id="idea-306"></a>306 | Student Loan Repayment & Refinance Calculator | Idea | Not built |
 | <a id="idea-307"></a>307 | Compound Interest & Investment Growth Visualizer | Idea | Not built |
@@ -498,7 +506,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-358"></a>358 | Treadmill Incline & Speed to Outdoor Pace Converter | Idea | Not built |
 | <a id="idea-359"></a>359 | Heart Rate Zones (Karvonen & Max HR) Calculator | Idea | Not built |
 | <a id="idea-360"></a>360 | VO2 Max Estimator (Cooper 12-Min Run / Walk Test) | Idea | Not built |
-| <a id="idea-361"></a>361 | Cycling FTP Power Zones & Watts/kg Calculator | Idea | Not built |
+| <a id="idea-361"></a>361 | Cycling FTP Power Zones & Watts/kg Calculator | [Covered](../src/apps/cycling-ftp-zones/meta.ts) — Covered by the shipped cycling FTP & 7-zone Coggan calculator (20-min/ramp/8-min tests, Sweet Spot, W/kg bands & CSV export). | EN, VI in existing tool |
 | <a id="idea-362"></a>362 | Daily Water Intake & Hydration Calculator | Idea | Not built |
 | <a id="idea-363"></a>363 | Sleep Cycle & Ideal Wake-Up / Bedtime Calculator | Idea | Not built |
 | <a id="idea-364"></a>364 | Caffeine Half-Life & Cutoff Time Visualizer | Idea | Not built |
@@ -543,7 +551,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
-| <a id="idea-401"></a>401 | Weighted Final Grade & "What Do I Need on the Final?" Calculator | Idea | Not built |
+| <a id="idea-401"></a>401 | Weighted Final Grade & "What Do I Need on the Final?" Calculator | [Covered](../src/apps/final-grade-calculator/meta.ts) — Covered by the shipped final grade & weighted average calculator (target matrix, dynamic rows & transfer to final-exam mode). | EN, VI in existing tool |
 | <a id="idea-402"></a>402 | College Semester & Cumulative GPA Calculator | Idea | Not built |
 | <a id="idea-403"></a>403 | Percentage Change, Increase & Reverse Percentage Calculator | Idea | Not built |
 | <a id="idea-404"></a>404 | Fraction Simplifier & Mixed-Number Calculator | [Covered](../src/apps/fraction-calculator/meta.ts) — Covered by the shipped Fraction calculator | EN, VI in existing tool |
@@ -591,7 +599,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-446"></a>446 | Venn Diagram (2-Set & 3-Set) SVG Maker | Idea | Not built |
 | <a id="idea-447"></a>447 | Unit Converter Suite (Length/Mass/Volume/Pressure/Torque/Energy) | Idea | Not built |
 | <a id="idea-448"></a>448 | Paper Size Comparator (A0–A8, B-Series, ANSI, Arch) | Idea | Not built |
-| <a id="idea-449"></a>449 | Sun Position, Golden Hour & Blue Hour Local Calculator | Idea | Not built |
+| <a id="idea-449"></a>449 | Sun Position, Golden Hour & Blue Hour Local Calculator | [Covered](../src/apps/golden-hour-calculator/meta.ts) — Covered by the shipped offline NOAA/Meeus sun position, golden hour & blue hour calculator (polar day/night safe, SVG elevation plot & hourly table). | EN, VI in existing tool |
 | <a id="idea-450"></a>450 | Moon Phase Calendar & Illumination Visualizer | Idea | Not built |
 
 ### 10. Gaming, Hardware Tests, Time & Shareable Utilities (451–500)

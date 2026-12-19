@@ -584,6 +584,58 @@ test('recipe scaler scales pancakes 4 to 6 servings with fractions and grams', a
   const file = await download(page, /Download .txt/);
   expect(file.toString()).toContain('2 1/4 cups');
 });
+test('aspect ratio calculator reduces 1920x1080 to 16:9 and renders CSS snippet', async ({ page }) => {
+  await open(page, '/aspect-ratio-calculator');
+  await expect(page.locator('.stat').first()).toContainText('16:9');
+  await expect(page.locator('code.output').first()).toContainText('aspect-ratio: 16 / 9;');
+  await expect(page.locator('.table-scroll table')).toContainText('1280');
+});
+test('cycling FTP zones computes 7 Coggan zones and exports CSV', async ({ page }) => {
+  await open(page, '/cycling-ftp-zones');
+  await expect(page.locator('.stat').first()).toContainText('250');
+  await expect(page.locator('.stat').nth(1)).toContainText('3.33');
+  await expect(page.locator('.table-scroll tbody tr')).toHaveCount(7);
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('Z2');
+});
+test('final grade calculator solves required exam score and displays matrix', async ({ page }) => {
+  await open(page, '/final-grade-calculator');
+  await expect(page.locator('.stat')).toContainText('99.33');
+  await expect(page.locator('code.output')).toContainText('(90 - 86');
+  await expect(page.locator('.table-scroll tbody tr').first()).toBeVisible();
+});
+test('auto loan calculator computes monthly payment and exports CSV schedule', async ({ page }) => {
+  await open(page, '/auto-loan-calculator');
+  await expect(page.locator('.stat')).toContainText('516.25');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('516.25');
+});
+test('tap tempo BPM shows 120 BPM delay durations in ms and Hz', async ({ page }) => {
+  await open(page, '/tap-tempo-bpm');
+  await expect(page.locator('.stat strong')).toContainText('120');
+  await expect(page.locator('.table-scroll table').first()).toContainText('500');
+  await page.getByRole('button', { name: '140 BPM (Trap/Dubstep)', exact: true }).click();
+  await expect(page.locator('.stat strong')).toContainText('140');
+});
+test('SVG blob generator builds organic Bezier path and exports .svg', async ({ page }) => {
+  await open(page, '/svg-blob-generator');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  await expect(page.locator('pre.output')).toContainText('<svg');
+  const file = await download(page, /Download .svg/);
+  expect(file.toString()).toContain('M 199.43 52.77');
+});
+test('dual subtitle merger combines bilingual SRT tracks and exports .srt', async ({ page }) => {
+  await open(page, '/dual-subtitle-merger');
+  await expect(page.locator('pre.output')).toContainText('-->');
+  const file = await download(page, /Download .srt/);
+  expect(file.toString()).toContain('-->');
+});
+test('golden hour calculator computes New York solstice sunrise, sunset, and SVG arc', async ({ page }) => {
+  await open(page, '/golden-hour-calculator');
+  await expect(page.locator('.stat').first()).toContainText('15h 06m');
+  await expect(page.locator('code.output').first()).toContainText('05:25');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
