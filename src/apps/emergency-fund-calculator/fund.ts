@@ -365,7 +365,7 @@ export function calculateEmergencyFund(input: FundInput): FundCalculation {
 
   const reachable = monthsToGoal !== null;
   const projectedDate =
-    reachable && startMonth ? addMonthsToYearMonth(startMonth, monthsToGoal) : null;
+    monthsToGoal !== null && startMonth ? addMonthsToYearMonth(startMonth, monthsToGoal) : null;
 
   const milestones = buildMilestones(
     input.currentSavings,

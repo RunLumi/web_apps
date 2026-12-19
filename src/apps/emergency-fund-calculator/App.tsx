@@ -521,9 +521,9 @@ export default function App({ lang, ui, common }: AppProps) {
 
             <p className="meta">{ui.disclaimer}</p>
           </div>
-        ) : (
+        ) : !calculation.ok ? (
           <p role="alert">{ui[ERROR_KEYS[calculation.error]]}</p>
-        )}
+        ) : null}
       </div>
     </div>
   );
