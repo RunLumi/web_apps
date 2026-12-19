@@ -1,0 +1,192 @@
+import { test, expect, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import sharp from 'sharp';
+
+const root = '/webapps';
+async function open(page: Page, path = '') {
+  const result = await page.goto(root + path);
+  expect(result?.status()).toBe(200);
+  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+}
+async function download(page: Page, name: RegExp) {
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name }).click();
+  return readFile(await (await pending).path());
+}
+test('Cloudflare serves only scoped assets with redirects, security headers and real 404s', async ({
+  request,
+}) => {
+  const entry = await request.get(root);
+  expect(entry.status()).toBe(200);
+  expect(entry.headers()['referrer-policy']).toBe('no-referrer');
+  expect(entry.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect((await request.get(root + '/running-pace/')).url()).toMatch(/\/webapps\/running-pace$/);
+  expect((await request.get(root + '/sitemap.xml')).headers()['content-type']).toContain('xml');
+  expect((await request.get(root + '/og/vi-running-pace.png')).status()).toBe(200);
+  const missing = await request.get(root + '/missing');
+  expect(missing.status()).toBe(404);
+  expect(await missing.text()).toContain('noindex');
+  expect((await request.get('/')).status()).toBe(404);
+});
+test('keyboard search, saved apps, layout and navigation work across reloads', async ({ page }) => {
+  await open(page);
+  await page.keyboard.press('/');
+  await expect(page.getByRole('searchbox')).toBeFocused();
+  await page.getByRole('searchbox').fill('csv');
+  await expect(page.locator('.card')).toHaveCount(1);
+  await page.locator('.card button').click();
+  await page.getByRole('link', { name: 'Saved apps' }).click();
+  await expect(page.locator('.result-head')).toContainText('Saved apps (1)');
+  await page.getByRole('button', { name: 'List view' }).click();
+  await page.reload();
+  await expect(page.locator('.cards.list .card')).toHaveCount(1);
+  await page.locator('.card a').click();
+  await expect(page.locator('.bookmark')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.bookmark').click();
+  await page.getByRole('link', { name: 'Saved apps' }).click();
+  await expect(page.locator('.empty')).toContainText('No saved apps yet');
+  await page.getByRole('link', { name: 'Tiếng Việt' }).click();
+  await page.getByRole('searchbox').fill('ca phe');
+  await expect(page.locator('.card h2')).toHaveText('Pha cà phê lọc');
+  await page.locator('header [data-privacy]').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+});
+test('mobile categories and cross-category search lazy-load the matching catalog', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await open(page);
+  await page.locator('summary').click();
+  await page.getByRole('link', { name: 'Files & media', exact: true }).click();
+  await expect(page).toHaveURL(/\/category\/files$/);
+  await page.getByRole('searchbox').fill('coffee');
+  await expect(page.locator('.card h2')).toHaveText('Pour-over coffee');
+});
+test('image compression produces a real resized JPEG with no uploads', async ({ page }) => {
+  await open(page, '/image-compressor');
+  const requests: string[] = [];
+  page.on('request', (req) => {
+    if (req.url().startsWith('http')) requests.push(req.url());
+  });
+  const input = await sharp({ create: { width: 200, height: 100, channels: 4, background: '#006093' } })
+    .png()
+    .toBuffer();
+  await page.getByLabel('Longest side').fill('80');
+  await page
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'private.png', mimeType: 'image/png', buffer: input });
+  await expect(page.locator('.preview img')).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download image' }).click();
+  const jpeg = await sharp(await (await pending).path()).metadata();
+  expect([jpeg.width, jpeg.height, jpeg.format]).toEqual([80, 40, 'jpeg']);
+  expect(requests.filter((u) => !u.includes('/_astro/'))).toEqual([]);
+  await page
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('invalid') });
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.locator('.preview img')).toHaveCount(0);
+});
+test('JSON worker validates, converts and exports local data', async ({ page }) => {
+  await open(page, '/json-to-csv');
+  await page.getByLabel('JSON', { exact: true }).fill('[{"name":"Lan","parent":{"id":123}}]');
+  await expect(page.locator('pre')).toContainText('parent.id');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('"Lan","123"');
+  await page.locator('textarea').fill('not JSON');
+  await expect(page.getByRole('alert')).toContainText('Invalid JSON');
+  await expect(page.getByRole('button', { name: 'Download .csv' })).toBeDisabled();
+});
+test('subtitle export and clipped cue feedback', async ({ page }) => {
+  await open(page, '/subtitle-shifter');
+  await expect(page.locator('pre')).toContainText('00:00:02,500');
+  await page.getByLabel('Offset').fill('-5500');
+  await expect(page.locator('.meta')).toContainText('1 removed');
+  const file = await download(page, /Download .srt/);
+  expect(file.toString()).toContain('00:00:00,500 --> 00:00:03,000');
+});
+test('CSS settings links round-trip and reject untrusted values', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await open(page, '/css-box-shadow');
+  await page.getByLabel('Inset').check();
+  await page.getByRole('button', { name: 'Copy settings link' }).click();
+  await expect(page.getByText('Copied', { exact: true })).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toMatch(/#0,12,28,-6,24,102a43,1$/);
+  await page.goto(root);
+  await page.goto(link);
+  await expect(page.locator('code')).toContainText('inset');
+  await page.goto(root + '/css-box-shadow#malformed');
+  await expect(page.getByRole('alert')).toBeVisible();
+});
+test('focus timer uses elapsed time and supports pause and break', async ({ page }) => {
+  await page.clock.install();
+  await open(page, '/focus-timer');
+  await page.getByLabel('Focus (min)').fill('1');
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.clock.fastForward(3000);
+  await expect(page.getByRole('timer')).toHaveText(/00:5[67]/);
+  await page.getByRole('button', { name: 'Pause' }).click();
+  const paused = await page.getByRole('timer').innerText();
+  await page.clock.fastForward(20000);
+  expect(await page.getByRole('timer').innerText()).toBe(paused);
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.clock.fastForward(61000);
+  await expect(page.getByRole('timer')).toHaveText('00:00');
+  await page.getByRole('button', { name: 'Switch to break' }).click();
+  await expect(page.getByRole('timer')).toHaveText('05:00');
+});
+test('coffee scale targets and timed pours update together', async ({ page }) => {
+  await page.clock.install();
+  await open(page, '/pour-over-coffee');
+  await page.getByLabel('Ground coffee').fill('15');
+  await expect(page.getByText('Pour to 45 g')).toBeVisible();
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.clock.fastForward(46000);
+  await expect(page.getByText('Pour to 120 g')).toBeVisible();
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.getByRole('timer')).toHaveText('00:00');
+});
+test('teams are downloadable without roster storage', async ({ page }) => {
+  await open(page, '/team-generator');
+  await page.locator('textarea').fill('Lan\nHoa\nAva\nSam\nYin');
+  await page.getByRole('button', { name: 'Generate teams' }).click();
+  await expect(page.locator('h3').first()).toContainText('Team 1 (3)');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toContain('Yin');
+  await page.reload();
+  await expect(page.locator('textarea')).toHaveValue('');
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('Yin');
+});
+test('pace planner exports the last fractional mile', async ({ page }) => {
+  await open(page, '/running-pace');
+  await page.getByLabel('Split every').selectOption('mi');
+  await expect(page.locator('tbody tr')).toHaveCount(7);
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toMatch(/,50:00$/);
+});
+for (const width of [320, 375, 768, 1440])
+  test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
+    test.setTimeout(120000);
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(m.text());
+    });
+    page.on('request', (r) => {
+      if (!/^(http:\/\/127\.0\.0\.1:8787\/webapps|blob:|data:)/.test(r.url()) || r.method() !== 'GET')
+        errors.push(r.url());
+    });
+    await page.setViewportSize({ width, height: 900 });
+    const entries = await (await request.get(root + '/catalog-en.json')).json();
+    for (const lang of ['', '/vi']) {
+      for (const path of ['', ...entries.slice(0, 8).map((t: { slug: string }) => '/' + t.slug)]) {
+        await open(page, lang + path);
+        await page.evaluate(() => document.fonts.ready);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+        expect(overflow, lang + path + ' overflows').toBe(false);
+      }
+    }
+    expect(errors).toEqual([]);
+  });

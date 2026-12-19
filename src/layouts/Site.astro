@@ -1,0 +1,177 @@
+---
+import { IconBookmark, IconLock, IconX } from '@tabler/icons-react';
+import { abs, base, languages, local, url, type Lang } from '../lib/model';
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/geist-mono/wght.css';
+import '../styles/site.css';
+type Props = {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+};
+const { lang, path, title, description, schema, noindex } = Astro.props;
+const tr = local(lang);
+const home = url(lang);
+const canonical = abs(url(lang, path));
+const image = abs(`${base}/og/${lang}-${path.replaceAll('/', '-') || 'index'}.png`);
+const publisher = { '@type': 'Organization', name: 'Lumi', url: 'https://runlumi.app' };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f0e8" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={base + '/brand/lumi-logo.svg'} />
+    {!noindex ? (
+      <>
+        <link rel="canonical" href={canonical} />
+        {languages.map((l) => (
+          <link rel="alternate" hreflang={l} href={abs(url(l, path))} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={abs(url('en', path))} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Lumi Web Apps" />
+        <meta property="og:locale" content={tr('en_US', 'vi_VN')} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': schema?.[0]?.['@type'] === 'ItemList' ? 'CollectionPage' : 'WebPage',
+                url: canonical,
+                name: title,
+                inLanguage: lang,
+                description,
+                publisher,
+                mainEntity: { '@id': canonical + '#main' },
+              },
+              ...(schema ?? []),
+            ],
+          }).replaceAll('<', '\\u003c')}
+        />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {tr('Skip to content', 'Đến nội dung')}
+    </a>
+    <header class="mast shell">
+      <a class="identity" href={home} aria-label={tr('Lumi Web Apps home', 'Trang chủ Lumi Web Apps')}>
+        <img src={base + '/brand/lumi-fulltext.svg'} alt="Lumi" width="88" height="45" />
+        <span>Web Apps</span>
+      </a>
+      <nav aria-label={tr('Navigation', 'Điều hướng')}>
+        <button class="plain privacy" data-privacy>
+          <IconLock size={18} aria-hidden="true" />
+          {tr('Privacy', 'Riêng tư')}
+        </button>
+        <a class="plain" href={home + '#saved'} data-saved aria-label={tr('Saved apps', 'Đã lưu')}>
+          <IconBookmark size={19} aria-hidden="true" />
+          <span>{tr('Saved', 'Đã lưu')}</span>
+        </a>
+        <div class="langs">
+          {languages.map((l) => (
+            <a
+              lang={l}
+              hreflang={l}
+              aria-label={l === 'vi' ? 'Tiếng Việt' : 'English'}
+              aria-current={lang === l ? 'page' : undefined}
+              href={url(l, path)}
+            >
+              {l.toUpperCase()}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="shell">
+      <slot />
+    </main>
+    <footer class="shell">
+      <a class="home-link" href="https://runlumi.app">
+        <img src={base + '/brand/lumi-logo.svg'} width="26" height="26" alt="" />
+        runlumi.app
+      </a>
+      <div class="actions">
+        <button class="plain" data-privacy>
+          {tr('Privacy', 'Quyền riêng tư')}
+        </button>
+        <a href={base + '/notices.txt'}>{tr('Licenses', 'Giấy phép')}</a>
+      </div>
+    </footer>
+    <dialog id="privacy" aria-labelledby="privacy-title">
+      <div class="row">
+        <h2 id="privacy-title">{tr('What stays here?', 'Dữ liệu của bạn')}</h2>
+        <button class="icon-btn" data-close aria-label={tr('Close', 'Đóng')}>
+          <IconX aria-hidden="true" />
+        </button>
+      </div>
+      <p>
+        {tr(
+          'Your files, text and calculations stay in this tab. Lumi serves the site through Cloudflare. Loading a page sends normal web requests, including your IP address and the page path.',
+          'Tệp, văn bản và phép tính chỉ được xử lý trong thẻ này. Lumi dùng Cloudflare để phục vụ trang web. Khi tải trang, trình duyệt gửi yêu cầu web thông thường, gồm địa chỉ IP và đường dẫn trang.',
+        )}
+      </p>
+      <p>
+        {tr(
+          'Only saved app IDs and the layout preference use local storage. Clear them by removing bookmarks and resetting the view, or clearing site data. Other pages on this domain share the same browser storage.',
+          'Trình duyệt chỉ lưu mã tiện ích bạn đánh dấu và cách hiển thị danh sách. Bạn có thể bỏ đánh dấu, đặt lại chế độ xem hoặc xóa dữ liệu trang. Các trang cùng tên miền dùng chung bộ nhớ này.',
+        )}
+      </p>
+      <p>
+        {tr(
+          'A shared settings link includes the displayed settings. Anyone with that link can read them. Clipboard copies and downloads stay under your control.',
+          'Liên kết chia sẻ chứa thông số hiển thị. Ai có liên kết đều có thể đọc các thông số đó. Bạn tự quản lý nội dung đã sao chép và tệp đã tải xuống.',
+        )}
+      </p>
+    </dialog>
+    <script>
+      document.addEventListener('click', (e) => {
+        const menu = document.querySelector<HTMLDetailsElement>('.mobile-categories[open]');
+        if (menu && !menu.contains(e.target as Node)) menu.open = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        const menu = document.querySelector<HTMLDetailsElement>('.mobile-categories[open]');
+        if (e.key === 'Escape' && menu) {
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
+      });
+      const dialog = document.querySelector<HTMLDialogElement>('#privacy')!;
+      document
+        .querySelectorAll('[data-privacy]')
+        .forEach((button) => button.addEventListener('click', () => dialog.showModal()));
+      dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        const box = dialog.getBoundingClientRect();
+        if (
+          event.clientX < box.left ||
+          event.clientX > box.right ||
+          event.clientY < box.top ||
+          event.clientY > box.bottom
+        )
+          dialog.close();
+      });
+    </script>
+  </body>
+</html>

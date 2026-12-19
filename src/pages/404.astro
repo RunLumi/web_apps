@@ -1,0 +1,22 @@
+---
+import Site from '../layouts/Site.astro';
+import { base } from '../lib/model';
+---
+
+<Site
+  lang="en"
+  title="App not found | Lumi"
+  path=""
+  description="Return to the Lumi Web Apps directory."
+  noindex
+>
+  <section class="empty">
+    <h1>App not found</h1>
+    <a class="btn primary" href={base}>
+      Browse all apps
+    </a>
+    <a class="btn" href={base + '/vi'} lang="vi">
+      Xem tất cả tiện ích
+    </a>
+  </section>
+</Site>

@@ -1,0 +1,8 @@
+dist
+node_modules
+.astro
+.wrangler
+public
+package-lock.json
+test-results
+playwright-report

@@ -1,0 +1,204 @@
+---
+import type { AstroInstance } from 'astro';
+import Site from '../layouts/Site.astro';
+import Blueprint from '../components/Blueprint.astro';
+import Directory from '../components/Directory';
+import Save from '../components/Save';
+import { card, sections, tools } from '../lib/catalog';
+import { languages, abs, base, browse, url, groupKeys, groups, local, type Lang } from '../lib/model';
+import { IconChevronRight, IconArrowRight, IconLock } from '@tabler/icons-react';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) => [
+    ...sections.map((section) => ({
+      params: { path: url(lang, section.path).slice(base.length + 1) || undefined },
+      props: { lang, section },
+    })),
+    ...tools.map((tool) => ({
+      params: { path: url(lang, tool.slug).slice(base.length + 1) },
+      props: { lang, tool },
+    })),
+  ]);
+}
+type Props = { lang: Lang; section?: (typeof sections)[number]; tool?: (typeof tools)[number] };
+const { lang, section, tool } = Astro.props;
+const tr = local(lang);
+const path = tool?.slug ?? section?.path ?? '';
+const canonical = abs(url(lang, path));
+const category = section?.group || tool?.group;
+const label = category ? groups[category][lang] : tr('All apps', 'Tất cả tiện ích');
+const copy = tool?.[lang];
+const heading = category ? label : tr('Everyday tools', 'Tiện ích hằng ngày');
+const titles = {
+  files: tr('Free file and media tools', 'Công cụ xử lý tệp và hình ảnh'),
+  daily: tr('Everyday calculators and timers', 'Tính toán và bấm giờ hằng ngày'),
+  build: tr('Browser tools for developers and designers', 'Công cụ lập trình và thiết kế'),
+  work: tr('Free productivity tools', 'Tiện ích cho công việc'),
+};
+const summary = {
+  files: tr(
+    'Compress photos and retime subtitles without uploading files.',
+    'Nén ảnh và chỉnh thời gian phụ đề ngay trên máy.',
+  ),
+  daily: tr(
+    'Plan a run or brew a cup of coffee with exact measurements.',
+    'Tính thời gian chạy bộ hoặc lượng nước cho một ly cà phê.',
+  ),
+  build: tr(
+    'Turn JSON into a spreadsheet or fine-tune a CSS shadow.',
+    'Đổi JSON sang bảng tính hoặc tinh chỉnh bóng đổ CSS.',
+  ),
+  work: tr(
+    'Time a focus session or split a group into balanced teams.',
+    'Hẹn giờ tập trung hoặc chia nhóm ngẫu nhiên đều người.',
+  ),
+};
+const tagline = category
+  ? summary[category]
+  : tr(
+      'Free web apps that run in your browser. No sign-up, no uploads.',
+      'Dùng miễn phí ngay trên trình duyệt. Không cần tài khoản hay tải tệp lên.',
+    );
+const suffix = section && section.pages > 1 ? tr(' · Page ', ' · Trang ') + section.page : '';
+const title =
+  (copy?.title ??
+    (category
+      ? titles[category]
+      : tr('Free browser tools for everyday tasks', 'Tiện ích miễn phí trên trình duyệt'))) +
+  suffix +
+  ' | Lumi Web Apps';
+const description =
+  copy?.description ??
+  tagline +
+    (category
+      ? tr(' Work locally in your browser for free.', ' Xử lý tại chỗ, miễn phí trên trình duyệt.')
+      : '') +
+    suffix;
+const schema =
+  tool && copy
+    ? [
+        {
+          '@type': 'WebApplication',
+          '@id': canonical + '#main',
+          name: copy.name,
+          url: canonical,
+          description,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Any',
+          browserRequirements: 'JavaScript',
+          inLanguage: lang,
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            [tr('All apps', 'Tất cả tiện ích'), ''],
+            [label, browse(tool.group)],
+            [copy.name, path],
+          ].map(([name, p], i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name,
+            item: abs(url(lang, p)),
+          })),
+        },
+      ]
+    : [
+        {
+          '@type': 'ItemList',
+          '@id': canonical + '#main',
+          name: heading,
+          itemListElement: section?.items.map((t, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: t[lang].name,
+            url: abs(url(lang, t.slug)),
+          })),
+        },
+      ];
+const views = import.meta.glob<AstroInstance['default']>('../apps/*/View.astro', { import: 'default' });
+const View = tool ? await views[`../apps/${tool.slug}/View.astro`]() : null;
+const related = tool
+  ? tools.filter((t) => t.group === tool.group && t.slug !== tool.slug).slice(0, 3)
+  : [];
+---
+
+<Site {lang} {path} {title} {description} {schema}>
+  {section && (
+    <>
+      <section class="intro">
+        <h1>
+          {heading}
+          <span>.</span>
+        </h1>
+        <p>{tagline}</p>
+        <Blueprint />
+      </section>
+      <Directory
+        client:load
+        {lang}
+        items={section.items.map((t) => card(t, lang))}
+        page={section.page}
+        pages={section.pages}
+        group={section.group}
+        count={tools.length}
+        categories={groupKeys.filter((g) => tools.some((t) => t.group === g))}
+      />
+    </>
+  )}
+  {tool && copy && View && (
+    <>
+      <nav class="crumbs" aria-label={tr('Breadcrumbs', 'Đường dẫn')}>
+        <a href={url(lang)}>{tr('All apps', 'Tất cả')}</a>
+        <IconChevronRight size={16} aria-hidden />
+        <a href={url(lang, browse(tool.group))}>{label}</a>
+      </nav>
+      <div class="tool-head row">
+        <div>
+          <h1>{copy.name}</h1>
+          <p>{copy.description}</p>
+        </div>
+        <Save client:load {lang} slug={tool.slug} name={copy.name} />
+      </div>
+      <noscript>
+        {tr('Enable JavaScript to use this app.', 'Bật JavaScript để dùng tiện ích này.')}
+      </noscript>
+      <section class="workbench" aria-label={copy.name}>
+        <View lang={lang} />
+      </section>
+      <div class="local">
+        <IconLock size={17} aria-hidden />
+        {tr('Processed on your device', 'Xử lý ngay trên thiết bị của bạn')}
+      </div>
+      <div class="notes">
+        <section>
+          <h2>{tr('How to use it', 'Cách dùng')}</h2>
+          <ol>
+            {copy.steps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+        </section>
+        <section>
+          <h2>{tr('Example', 'Ví dụ')}</h2>
+          <p>{copy.example}</p>
+          <h3>{copy.question}</h3>
+          <p>{copy.answer}</p>
+        </section>
+      </div>
+      {related.length > 0 && (
+        <section class="related">
+          <h2>{tr('Related apps', 'Tiện ích cùng nhóm')}</h2>
+          {related.map((t) => (
+            <a href={url(lang, t.slug)}>
+              <img src={base + '/icons/' + t.icon + '.svg'} width="24" height="24" alt="" />
+              {t[lang].name}
+              <IconArrowRight size={18} aria-hidden />
+            </a>
+          ))}
+        </section>
+      )}
+    </>
+  )}
+</Site>
