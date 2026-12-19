@@ -1,0 +1,45 @@
+{
+  "name": "Markdown to Clean HTML",
+  "title": "Convert Markdown to Clean, XSS-Safe HTML in Your Browser",
+  "summary": "Preview Markdown safely and export clean semantic HTML.",
+  "description": "Write or paste Markdown to preview rendered headings, task lists, code blocks, and GFM tables, then copy or download clean HTML with raw scripts escaped.",
+  "keywords": "markdown html converter previewer sanitize gfm table task list export",
+  "steps": [
+    "Paste or write Markdown up to 500,000 characters, including headings, lists, code blocks, and GFM pipe tables.",
+    "Choose whether to add slug IDs to headings or wrap the output in a standalone HTML5 document.",
+    "Inspect the live rendered preview or HTML source, then copy the markup or download a .html file."
+  ],
+  "example": "Inputting \"# Release Notes\" followed by \"Ship **safe** [docs](https://runlumi.app).\" with heading IDs enabled outputs <h1 id=\"release-notes\">Release Notes</h1> and <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 heading, 5 words).",
+  "faqs": [
+    {
+      "q": "How are raw HTML tags and unsafe links handled?",
+      "a": "All raw HTML characters (&, <, >, quotes) inside Markdown text are escaped into entities so <script>, <iframe>, or onerror attributes cannot execute. Links and images allow only https://, http://, mailto:, # fragments, and leading-/ relative paths—javascript:, data:, and vbscript: URLs are stripped."
+    },
+    {
+      "q": "Which Markdown and GFM features are supported?",
+      "a": "Headings (# to ######) with optional slug IDs, bold, italic, strikethrough, inline code, fenced code blocks, blockquotes, ordered and unordered lists, GFM task lists (- [x] and - [ ]), pipe tables with column alignment, and horizontal rules."
+    },
+    {
+      "q": "Does my Markdown leave this browser tab?",
+      "a": "No. Parsing, safe AST preview rendering, and HTML export run locally in your browser with zero network requests."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown source",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "placeholder": "# Heading\n\nWrite **Markdown** here...",
+    "headingIds": "Add heading id attributes",
+    "fullDocument": "Wrap in standalone HTML5 document",
+    "outputHeading": "HTML output",
+    "previewTab": "Rendered preview",
+    "htmlTab": "HTML source",
+    "headings": "headings",
+    "words": "words",
+    "bytes": "bytes",
+    "emptyPrompt": "Write or paste Markdown to preview and export clean HTML.",
+    "errorLimit": "Input exceeds the 500,000-character limit.",
+    "sample": "# Project Brief\n\nWrite **clean** and *readable* notes with [Lumi](https://runlumi.app).\n\n- [x] Escape raw HTML\n- [ ] Export standalone `.html`\n\n```ts\nconst safe = true;\n```\n\n| Feature | Status |\n| :--- | :---: |\n| Tables | Ready |\n| Links | Filtered |"
+  }
+}

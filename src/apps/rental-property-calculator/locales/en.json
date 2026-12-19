@@ -1,0 +1,74 @@
+{
+  "name": "Rental property calculator",
+  "title": "Rental property cash flow, cap rate & cash-on-cash calculator",
+  "summary": "Analyze monthly cash flow, NOI, cap rate, cash-on-cash return, DSCR, and GRM for a rental property.",
+  "description": "Evaluate any buy-and-hold real estate deal in your browser. Model mortgage payments, vacancy, operating expenses, NOI, cap rate, cash-on-cash return, DSCR, and export a CSV breakdown.",
+  "keywords": "rental property calculator cash flow cap rate cash on cash return noi dscr grm real estate investment",
+  "steps": [
+    "Enter the purchase price, down payment, loan interest rate, term, and upfront closing or rehab costs.",
+    "Add gross monthly rent along with expected vacancy, taxes, insurance, HOA fees, maintenance, and management rates.",
+    "Review monthly cash flow, cap rate, cash-on-cash return, DSCR, and download or copy the CSV breakdown."
+  ],
+  "example": "For a $300,000 property with 20% down ($60,000) at 6.5% over 30 years plus $9,000 closing and $6,000 rehab ($75,000 total cash invested), $2,600 monthly rent with 5% vacancy gives $2,470 effective income. After $727.60 in operating expenses ($300 tax, $100 insurance, $130 maintenance, $197.60 management), monthly NOI is $1,742.40 ($20,908.80/yr). Subtracting the $1,516.96 mortgage leaves $225.44/mo ($2,705.24/yr) cash flow, a 6.97% cap rate, 3.61% cash-on-cash return, and 1.15 DSCR.",
+  "faqs": [
+    {
+      "q": "What is the difference between cap rate and cash-on-cash return?",
+      "a": "Cap rate measures the unleveraged annual return based on Net Operating Income divided by the purchase price, ignoring financing. Cash-on-cash return divides annual pre-tax cash flow (after mortgage payments) by your total out-of-pocket cash invested (down payment, closing costs, and rehab)."
+    },
+    {
+      "q": "How is DSCR calculated and why do lenders check it?",
+      "a": "Debt Service Coverage Ratio (DSCR) equals monthly NOI divided by the monthly mortgage payment. A DSCR above 1.00 means the property generates enough operating income to cover its debt; many investment lenders look for 1.20 or higher. For an all-cash purchase with no loan, DSCR is not applicable."
+    },
+    {
+      "q": "How are maintenance and property management expenses computed?",
+      "a": "Maintenance is calculated as a percentage of gross monthly rent to reserve for repairs even during turnover, while property management is calculated as a percentage of effective collected rent after vacancy."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "Purchase & financing",
+    "rentExpenses": "Rent & operating expenses",
+    "analysisSummary": "Investment summary",
+    "monthlyAnnualBreakdown": "Monthly & annual breakdown",
+    "purchasePrice": "Purchase price",
+    "downPaymentPct": "Down payment (%)",
+    "interestRatePct": "Interest rate (% / yr)",
+    "loanTermYears": "Loan term (years)",
+    "closingCosts": "Closing costs",
+    "rehabCosts": "Rehab costs",
+    "monthlyRent": "Gross monthly rent",
+    "vacancyPct": "Vacancy (%)",
+    "annualTax": "Annual property tax",
+    "annualInsurance": "Annual insurance",
+    "monthlyHoa": "Monthly HOA",
+    "maintenancePct": "Maintenance (% of rent)",
+    "managementPct": "Management (% of collected rent)",
+    "resetDefaults": "Reset defaults",
+    "errorInvalid": "Please enter valid values: purchase price from 1 to 1,000,000,000, loan term 1–50 years, interest rate 0–50%, percentages 0–100%, and non-negative costs.",
+    "monthlyCashFlow": "Monthly cash flow",
+    "annualCashFlowLabel": "Annual cash flow",
+    "downPaymentAmount": "Down payment",
+    "loanAmount": "Loan amount",
+    "totalCashInvested": "Total cash invested",
+    "capRate": "Cap rate",
+    "cashOnCash": "Cash-on-cash",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "1% rule (rent / price)",
+    "notApplicable": "N/A",
+    "metric": "Line item",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "grossRent": "Gross rent",
+    "vacancyLoss": "Vacancy",
+    "effectiveIncome": "Effective income",
+    "propertyTax": "Property tax",
+    "insurance": "Insurance",
+    "hoa": "HOA",
+    "maintenance": "Maintenance",
+    "management": "Management",
+    "operatingExpenses": "Operating expenses",
+    "noi": "Net operating income (NOI)",
+    "mortgagePayment": "Mortgage (P&I)",
+    "cashFlow": "Cash flow"
+  }
+}

@@ -212,6 +212,34 @@ test('pace planner exports the last fractional mile', async ({ page }) => {
   const file = await download(page, /Download .csv/);
   expect(file.toString()).toMatch(/,50:00$/);
 });
+test('diacritics stripper cleans Vietnamese and German text and exports txt', async ({ page }) => {
+  await open(page, '/diacritics-stripper');
+  await page.getByLabel('Text to clean').fill('Đà Nẵng & Straße');
+  await expect(page.locator('pre')).toHaveText('Da Nang & Strasse');
+  await page.getByLabel('Output mode').selectOption('slug');
+  await expect(page.locator('pre')).toHaveText('da-nang-strasse');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toBe('da-nang-strasse');
+});
+test('rental property calculator updates cash flow and exports CSV', async ({ page }) => {
+  await open(page, '/rental-property-calculator');
+  await expect(page.locator('.stat')).toContainText('225.44');
+  await page.getByLabel('Gross monthly rent').fill('3000');
+  await expect(page.locator('.stat')).toContainText('555.04');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('3000.00');
+});
+test('markdown to HTML escapes XSS payloads and exports clean HTML', async ({ page }) => {
+  await open(page, '/markdown-to-html');
+  await page
+    .getByLabel('Markdown source')
+    .fill('# Title\n\n<script>alert(1)</script> [bad](javascript:alert(1))');
+  await page.getByRole('button', { name: 'HTML source' }).click();
+  await expect(page.locator('pre')).toContainText('&lt;script&gt;alert(1)&lt;/script&gt;');
+  await expect(page.locator('pre')).not.toContainText('javascript:');
+  const file = await download(page, /Download .html/);
+  expect(file.toString()).toContain('<h1 id="title">Title</h1>');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

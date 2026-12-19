@@ -1,0 +1,41 @@
+{
+  "name": "Bỏ dấu & chuyển chữ không dấu",
+  "title": "Bỏ dấu tiếng Việt, tách chữ ghép và tạo slug không dấu trên trình duyệt",
+  "summary": "Chuyển văn bản tiếng Việt, châu Âu, chữ Kirin và Hy Lạp sang chữ không dấu hoặc slug URL.",
+  "description": "Dán văn bản đa ngôn ngữ để bỏ dấu Unicode, đổi chữ đ/ł/ø, tách chữ ghép ß/æ/œ hoặc La-tinh hóa chữ Kirin và Hy Lạp thành ASCII hay slug URL ngay trên trình duyệt.",
+  "keywords": "bo dau tieng viet khong dau ascii slug unicode la tinh hoa",
+  "steps": [
+    "Dán hoặc nhập văn bản đa ngôn ngữ tối đa 500.000 ký tự.",
+    "Chọn chế độ xuất (Bỏ dấu thường, La-tinh hóa ASCII hoặc Slug URL) và bật/tắt tách chữ ghép, viết thường hay gộp khoảng trắng.",
+    "Sao chép văn bản đã xử lý hoặc tải về dưới dạng tệp văn bản thuần."
+  ],
+  "example": "Với chuỗi \"Đà Nẵng & Straße\" (16 ký tự), chế độ Bỏ dấu kèm tách chữ ghép cho ra \"Da Nang & Strasse\" (4 ký tự thay đổi, 17 ký tự xuất), còn chế độ Slug URL tạo ra \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Vì sao tách tổ hợp Unicode NFD thông thường không đổi được chữ đ, ł hay ø?",
+      "a": "Chuẩn hóa NFD chỉ tách các dấu thanh và dấu phụ khỏi chữ cái gốc. Những ký tự có nét gạch ngang hoặc chéo như đ tiếng Việt, ł tiếng Ba Lan hay ø Bắc Âu là ký tự đơn lập nên công cụ sẽ ánh xạ trực tiếp sang d, l và o."
+    },
+    {
+      "q": "Ba chế độ Bỏ dấu, ASCII và Slug URL khác nhau ở điểm nào?",
+      "a": "Chế độ Bỏ dấu giữ nguyên dấu câu, ký hiệu và các hệ chữ khác. Chế độ ASCII sẽ La-tinh hóa thêm chữ Kirin và Hy Lạp rồi loại bỏ các ký tự ngoài bảng ASCII. Chế độ Slug URL chuyển từng dòng thành chữ thường không dấu nối với nhau bằng dấu gạch ngang."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Văn bản gốc",
+    "clear": "Xóa",
+    "loadExample": "Dùng ví dụ",
+    "placeholder": "Dán văn bản đa ngôn ngữ vào đây…",
+    "modeLabel": "Chế độ xuất",
+    "modePlain": "Bỏ dấu (giữ ký tự đặc biệt)",
+    "modeAscii": "La-tinh hóa ASCII (gồm Kirin & Hy Lạp)",
+    "modeSlug": "Đường dẫn URL (slug chữ thường)",
+    "expandLigatures": "Tách chữ ghép (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Chuyển sang chữ thường",
+    "collapseSpaces": "Gộp khoảng trắng thừa",
+    "outputHeading": "Kết quả đã bỏ dấu",
+    "changedChars": "ký tự đã đổi",
+    "characters": "ký tự",
+    "emptyPrompt": "Dán văn bản để bắt đầu bỏ dấu.",
+    "errorLimit": "Văn bản quá dài (tối đa 500.000 ký tự)."
+  }
+}
