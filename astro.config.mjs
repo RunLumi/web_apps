@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://runlumi.app',
@@ -8,6 +9,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   integrations: [react()],
+  vite: { plugins: [tailwindcss()] },
   devToolbar: { enabled: false },
   markdown: { syntaxHighlight: false },
   security: {

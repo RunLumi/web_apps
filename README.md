@@ -1,6 +1,6 @@
 # Lumi Web Apps
 
-Eight browser tools in English and Vietnamese, built with Astro, React and strict TypeScript. Cloudflare Workers Static Assets serves the generated site under [runlumi.app/webapps](https://runlumi.app/webapps). This is the intended production address. Pushes to `main` deploy after the verification and browser tests pass.
+Eight browser tools in English and Vietnamese, built with Astro, React, Tailwind CSS and strict TypeScript. Shared UI can use code-owned shadcn/ui components backed by Base UI. Cloudflare Workers Static Assets serves the generated site under [runlumi.app/webapps](https://runlumi.app/webapps). This is the intended production address. Pushes to `main` deploy after the verification and browser tests pass.
 
 ## Run locally
 
@@ -66,4 +66,4 @@ npm run test:scale
 - The optional scale test builds 1,000 additional synthetic apps in a temporary checkout. It measures catalog and routing capacity. It does not model large media binaries, real user traffic or acquisition.
 - The site emits canonical and language alternates, Schema.org WebApplication and breadcrumb data, catalog ItemLists, 1200 × 630 branded social previews and a [scoped sitemap](https://runlumi.app/webapps/sitemap.xml).
 
-Read the [app registry](docs/APP_REGISTRY.md), [deployment and rollback](docs/DEPLOYMENT.md), [the roadmap](docs/ROADMAP.md) and [contributor guidance](AGENTS.md). The Lumi marks are owned by CLOUDJET SOLUTIONS PTE. LTD. See the [original notice](public/brand/NOTICE.md). Dependency license notices are bundled at `/webapps/notices.txt`.
+Read the [client-library guide](docs/CLIENT_LIBRARIES.md), [app registry](docs/APP_REGISTRY.md), [deployment and rollback](docs/DEPLOYMENT.md), [the roadmap](docs/ROADMAP.md) and [contributor guidance](AGENTS.md). The Lumi marks are owned by CLOUDJET SOLUTIONS PTE. LTD. See the [original notice](public/brand/NOTICE.md). Dependency license notices are bundled at `/webapps/notices.txt`.
