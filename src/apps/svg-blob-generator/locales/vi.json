@@ -1,0 +1,59 @@
+{
+  "name": "Tạo hình blob SVG",
+  "title": "Công cụ tạo hình blob hữu cơ và khối vector SVG ngẫu nhiên",
+  "summary": "Tạo khối blob SVG mượt mà có thể tái tạo bằng seed, tùy chọn màu đơn, chuyển sắc hoặc nét viền.",
+  "description": "Thiết kế hình blob SVG bằng đường cong cubic Bezier trơn mượt từ mã seed cố định. Tùy chỉnh số đỉnh, độ gợn hữu cơ, bán kính trong tối thiểu, kích thước viewBox và kiểu tô, sau đó sao chép mã SVG đầy đủ, chuỗi path riêng hoặc tải tệp .svg sạch.",
+  "keywords": "tao hinh blob svg khoi huu co vector duong cong bezier seed gradient vien outline",
+  "steps": [
+    "Nhập một con số seed hoặc bấm Đổi seed ngẫu nhiên để tạo dáng khối có thể lặp lại chính xác.",
+    "Điều chỉnh Số đỉnh, Độ gợn hữu cơ, Bán kính trong tối thiểu và Kích thước viewBox, rồi chọn kiểu Màu đơn, Chuyển sắc hoặc Đường viền cùng mã màu hex.",
+    "Chuyển giữa SVG đầy đủ và Chỉ dữ liệu path, sau đó sao chép mã hoặc tải xuống tệp .svg độc lập."
+  ],
+  "example": "Với seed 42, 8 đỉnh, độ gợn hữu cơ 40%, bán kính trong tối thiểu 50% và khung viewBox 400 × 400 (bán kính ngoài tối đa 160 đơn vị), bán kính các đỉnh luôn nằm trong khoảng 128–160 — cụ thể từ 133,6 đến 155,7 đơn vị — tạo thành 8 đoạn cubic-Bezier khép kín bắt đầu tại M 199.43 52.77 và kết thúc bằng Z, tô bằng dải chuyển sắc 135° từ (14,6%, 14,6%) tới (85,4%, 85,4%).",
+  "faqs": [
+    {
+      "q": "Khi nào nên dùng blob SVG thay vì blob CSS border-radius?",
+      "a": "Blob CSS border-radius phù hợp với hình tròn méo nhẹ chỉ có 4 góc. Ngược lại, blob SVG hỗ trợ từ 4 đến 16 đỉnh, tạo được đường lõm mềm, kiểu nét viền, xuất chuỗi path dùng cho clip-path và đưa thẳng vào Figma hoặc Illustrator không bị giảm chất lượng."
+    },
+    {
+      "q": "Vì sao công cụ dùng mã seed có thể tái tạo?",
+      "a": "Thuật toán dựa trên bộ sinh số giả ngẫu nhiên Mulberry32 cố định, nên cùng một mã seed và bộ thông số sẽ luôn cho ra đúng một đường path giống hệt nhau. Bạn có thể lưu vài con số để tái tạo hoặc tinh chỉnh lại hình khối thương hiệu bất cứ lúc nào."
+    },
+    {
+      "q": "Thuộc tính viewBox giúp blob SVG co giãn đáp ứng ra sao?",
+      "a": "Vì mã SVG xuất ra chỉ dùng viewBox=\"0 0 size size\" mà không khóa cứng thuộc tính width và height theo pixel, hình vector sẽ tự co giãn sắc nét trong mọi khung chứa từ biểu tượng nhỏ đến nền hero toàn màn hình."
+    }
+  ],
+  "ui": {
+    "seedLabel": "Mã seed",
+    "seedPlaceholder": "42",
+    "randomizeSeed": "Đổi seed ngẫu nhiên",
+    "shapeGroup": "Cấu trúc hình khối",
+    "pointsLabel": "Số đỉnh",
+    "pointsUnit": "đỉnh",
+    "complexityLabel": "Độ gợn hữu cơ",
+    "contrastLabel": "Bán kính trong tối thiểu",
+    "sizeLabel": "Kích thước viewBox",
+    "fillGroup": "Kiểu tô",
+    "fillSolid": "Màu đơn",
+    "fillGradient": "Chuyển sắc",
+    "fillOutline": "Đường viền",
+    "colorSolid": "Màu tô",
+    "colorStart": "Màu bắt đầu",
+    "colorEnd": "Màu kết thúc",
+    "colorStroke": "Màu viền",
+    "color1HexLabel": "Mã hex màu chính",
+    "color2HexLabel": "Mã hex màu phụ",
+    "hexPlaceholder": "#6366f1",
+    "angleLabel": "Góc chuyển sắc",
+    "strokeWidthLabel": "Độ dày viền",
+    "previewLabel": "Xem trước SVG trực tiếp",
+    "outputGroup": "Mã xuất ra",
+    "outputSvg": "SVG đầy đủ",
+    "outputPath": "Chỉ dữ liệu path",
+    "copySvg": "Chép SVG",
+    "copyPath": "Chép path",
+    "errorSeed": "Hãy nhập seed là số nguyên trong khoảng hợp lệ",
+    "errorHex": "Hãy nhập mã màu hex hợp lệ như #6366f1 hoặc #f0a."
+  }
+}
