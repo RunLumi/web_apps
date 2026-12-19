@@ -81,5 +81,20 @@
     "saveApp": "Save app",
     "removeFromSaved": "Remove from saved",
     "saveError": "Could not save. Check your browser’s storage settings."
+  },
+  "footer": {
+    "tagline": "Private, local-first browser tools that run directly in your tab. No sign-up, no file uploads.",
+    "toolsLabel": "tools",
+    "languagesCountLabel": "languages",
+    "localOnly": "Local-first",
+    "categoriesHeading": "Categories",
+    "popularHeading": "Featured tools",
+    "resourcesHeading": "Resources",
+    "languagesHeading": "Languages",
+    "moreLanguages": "More languages",
+    "sitemap": "Sitemap",
+    "localeSitemap": "Locale sitemap",
+    "lastBuilt": "Latest build",
+    "copyright": "Lumi Web Apps"
   }
 }

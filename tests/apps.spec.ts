@@ -38,7 +38,7 @@ test('keyboard search, saved apps, layout and navigation work across reloads', a
   await page.getByRole('searchbox').fill('csv');
   await expect(page.locator('.card')).toHaveCount(1);
   await page.locator('.card button').click();
-  await page.getByRole('link', { name: 'Saved apps' }).click();
+  await page.locator('header').getByRole('link', { name: 'Saved apps' }).click();
   await expect(page.locator('.result-head')).toContainText('Saved apps (1)');
   await page.getByRole('button', { name: 'List view' }).click();
   await page.reload();
@@ -46,15 +46,41 @@ test('keyboard search, saved apps, layout and navigation work across reloads', a
   await page.locator('.card a').click();
   await expect(page.locator('.bookmark')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('.bookmark').click();
-  await page.getByRole('link', { name: 'Saved apps' }).click();
+  await page.locator('header').getByRole('link', { name: 'Saved apps' }).click();
   await expect(page.locator('.empty')).toContainText('No saved apps yet');
-  await page.getByRole('link', { name: 'Tiếng Việt' }).click();
+  await page.locator('header').getByRole('link', { name: 'Tiếng Việt' }).click();
   await page.getByRole('searchbox').fill('ca phe');
   await expect(page.locator('.card h2')).toHaveText('Pha cà phê lọc');
   await page.locator('header [data-privacy]').click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
+});
+test('footer exposes categories, SEO language switcher, sitemaps and latest build time', async ({
+  page,
+}) => {
+  await open(page, '/json-to-csv');
+  const footer = page.locator('footer.site-footer');
+  await expect(footer.getByRole('link', { name: 'Developer & data' })).toHaveAttribute(
+    'href',
+    '/webapps/category/developer',
+  );
+  await expect(footer.getByRole('link', { name: 'Sitemap', exact: true })).toHaveAttribute(
+    'href',
+    '/webapps/sitemap.xml',
+  );
+  const buildTime = footer.locator('time[datetime]');
+  await expect(buildTime).toBeVisible();
+  const iso = await buildTime.getAttribute('datetime');
+  expect(iso && !Number.isNaN(Date.parse(iso))).toBe(true);
+  const viSwitch = footer.locator('.foot-lang-list a[hreflang="vi"]');
+  await expect(viSwitch).toHaveAttribute('href', '/webapps/vi/json-to-csv');
+  await viSwitch.click();
+  await expect(page).toHaveURL(/\/webapps\/vi\/json-to-csv$/);
+  await expect(page.locator('footer.site-footer .foot-lang-list a[hreflang="vi"]')).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
 });
 test('keyboard search in Vietnamese works at 320px with forced colors', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
@@ -76,7 +102,7 @@ test('mobile categories and cross-category search lazy-load the matching catalog
   await page.setViewportSize({ width: 320, height: 720 });
   await open(page);
   await page.locator('summary').click();
-  await page.getByRole('link', { name: 'Images & graphics', exact: true }).click();
+  await page.locator('.mobile-categories').getByRole('link', { name: 'Images & graphics', exact: true }).click();
   await expect(page).toHaveURL(/\/category\/images$/);
   await page.getByRole('searchbox').fill('coffee');
   await expect(page.locator('.card h2')).toHaveText('Pour-over coffee');

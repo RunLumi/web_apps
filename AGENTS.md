@@ -1,6 +1,6 @@
 # Working on Lumi Web Apps
 
-Deliver useful browser tools for specific tasks. The product is a directory of independent tools under `https://runlumi.app/webapps`. Treat 1,000 tools as capacity. A new page earns its place with a distinct task, a usable result and evidence that somebody needs it.
+Deliver useful browser tools for specific tasks. The product is a directory of independent tools under `https://runlumi.app/webapps`, positioned to scale toward **10,000 high-quality web apps** across up to 86 locales by balancing **quality, token cost, and shipping speed**. A new page earns its place with a distinct task, a usable result and evidence that somebody needs it.
 
 ## Before coding
 
@@ -15,7 +15,26 @@ Deliver useful browser tools for specific tasks. The product is a directory of i
 - Use code-owned shadcn/ui components built on Base UI where they solve a real shared interaction. Configure and adapt components to Lumi's tokens and Tabler icons; do not replace accessible working controls merely to use a library. Components are added to `src/components/ui` as needed, not assumed to exist.
 - Before adding a dependency or utility, inspect `src/components`, `src/lib`, existing app modules and the lockfile. Reuse shared URL, locale, catalog, preferences, controls, validation and export code where applicable. Promote stable, genuinely repeated logic into a small documented shared module with tests; avoid importing all apps or heavy libraries into shared entry points. Lazy-load task-specific dependencies.
 - Use the pinned engines and integration rules in [docs/CLIENT_LIBRARIES.md](docs/CLIENT_LIBRARIES.md). Import them only in the app or worker that needs them; verify emitted chunks, worker and WASM paths, licenses, resource limits and browser behavior. Installing a package alone does not integrate it or improve performance.
-- Treat 500 tools and 86 target locales as a planning scenario, not proven capacity or a publication target. Measure builds, assets, sitemap limits, indexing and slow-device performance as the catalog grows. Do not claim universal build-speed gains or agent reliability without project-specific measurements.
+- Treat 500–10,000 tools and up to 86 target locales as a planning scenario and long-term portfolio capacity, not proven build capacity until measured. Measure builds, Cloudflare static-asset limits, sitemap limits, indexing and slow-device performance as the catalog grows. Do not claim universal build-speed gains or agent reliability without project-specific measurements.
+
+## Agent model routing & token efficiency (10,000-app factory)
+
+To ship up to **10,000 web apps** at the highest quality without burning budget or stalling throughput, split work strictly between **Thinking/Planning models** and **Execution Workers**:
+
+| Role | Recommended Models | Scope & Responsibilities |
+| --- | --- | --- |
+| **Architect & Planner** *(high reasoning, low token volume)* | **Opus**, **Gemini Neon**, **Codex Astra**, **Sol** | Repo architecture, shared engine/worker design, category & 86-locale SEO strategy, high-stakes domain/security review (PDF redaction, crypto, finance, health), compact batch specs, and escalating root-cause fixes when a worker is stuck. |
+| **Core Builder Worker** *(balanced quality/speed/cost)* | **Sonnet**, **Luna** | Implement independent apps from a spec (`meta.ts`, `App.tsx`, `View.astro`, pure `<logic>.ts`, browser workers, unit + Playwright tests), craft search-intent SEO copy for Tier 1–2 locales, and fix CI/lint/a11y failures. |
+| **Fast Batch Worker** *(lowest cost, highest throughput)* | **Haiku** *(or equivalent fast worker)* | Run scaffolding (`npm run new`), mechanical refactors, boilerplate test cases, schema/format fixes, and high-volume `locales/<id>.json` pack translations against an approved glossary & intent brief. |
+
+### Token & cost rules for every agent
+
+- **Front-load a compact spec once, then fan out:** Have a frontier planner (`Opus` / `Gemini Neon` / `Codex Astra` / `Sol`) write a concise spec per app or vertical batch (slug, category, tags, algorithm/formula, input bounds, test oracle cases, shared modules to reuse) so `Sonnet` / `Haiku` / `Luna` workers execute in 1–2 turns with minimal rework.
+- **Keep context narrow and surgical:** Workers should read only `AGENTS.md`, `src/lib/model.ts`, **one** neighboring app in the same category, and the target app's files. Never dump all of `src/apps/`, `package-lock.json`, or the full `docs/APP_REGISTRY.md` into worker context.
+- **Exploit folder isolation for parallel workers:** Because every app is self-contained in `src/apps/<slug>/` (with its own `meta.ts` and `locales/<id>.json`) and auto-discovered via `import.meta.glob`, run multiple workers in parallel across distinct slugs/locales without editing central route files.
+- **Batch by vertical template:** Group 5–10 structurally related apps (e.g., PDF tools, unit converters, image utilities, text formatters) behind one shared pattern and library choice (`docs/CLIENT_LIBRARIES.md`) to amortize planning tokens across many shipped apps.
+- **Prefer deterministic checks over LLM self-debate:** Let `npm run check`, `npm test`, `npm run verify`, and `npm run test:e2e` catch errors cheaply. Escalate from a worker to a frontier planner only after 2 failed attempts or a genuine domain-accuracy/security question.
+- **Never trade away quality gates for cheaper tokens:** Cost efficiency comes from model routing, tight context, and shared primitives—never from skipping input bounds, privacy isolation, natural intent-driven localization, real worked examples, or automated tests.
 
 ## Search and AI discovery (SEO / GEO)
 

@@ -1,0 +1,179 @@
+---
+import { IconClock, IconLock, IconWorld } from '@tabler/icons-react';
+import { buildInfo, formatBuildTime } from '../lib/build-info';
+import {
+  activeLocales,
+  categoriesForLocale,
+  getToolCopy,
+  toolsForLocale,
+} from '../lib/catalog';
+import { formatNumber } from '../lib/i18n/format';
+import { getCategoryLabels, getSiteUi } from '../lib/i18n/ui';
+import {
+  base,
+  browse,
+  getLocale,
+  localeSitemapPath,
+  url,
+  type LocaleId,
+} from '../lib/model';
+
+type Props = {
+  lang: LocaleId;
+  path: string;
+  availableLocales: readonly LocaleId[];
+};
+
+const { lang, path, availableLocales } = Astro.props;
+const uiPack = getSiteUi(lang);
+const siteUi = uiPack.site;
+const footUi = uiPack.footer;
+const categoryLabels = getCategoryLabels(lang);
+
+const home = url(lang);
+const currentLocale = getLocale(lang);
+const localizedTools = toolsForLocale(lang);
+const activeCategories = categoriesForLocale(lang);
+const featuredTools = localizedTools.slice(0, 6);
+
+const localeDefs = availableLocales.map(getLocale);
+const showInlineAll = localeDefs.length <= 12;
+const primaryLocales = showInlineAll
+  ? localeDefs
+  : localeDefs.filter((l) => l.tier === 1 || l.id === lang);
+const extraLocales = showInlineAll
+  ? []
+  : localeDefs.filter((l) => l.tier > 1 && l.id !== lang);
+
+const builtLabel = formatBuildTime(lang);
+---
+
+<footer class="shell site-footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="home-link" href="https://runlumi.app">
+        <img src={base + '/brand/lumi-logo.svg'} width="26" height="26" alt="" />
+        <span>runlumi.app</span>
+      </a>
+      <p class="foot-tagline">{footUi.tagline}</p>
+      <div class="foot-badges">
+        <span class="foot-badge">
+          <IconLock size={14} aria-hidden="true" />
+          {footUi.localOnly}
+        </span>
+        <span class="foot-badge">
+          {formatNumber(lang, localizedTools.length)} {footUi.toolsLabel}
+        </span>
+        <span class="foot-badge">
+          {formatNumber(lang, activeLocales.length)} {footUi.languagesCountLabel}
+        </span>
+      </div>
+    </div>
+
+    <nav class="foot-col" aria-label={footUi.categoriesHeading}>
+      <h2 class="foot-heading">{footUi.categoriesHeading}</h2>
+      <ul>
+        <li>
+          <a href={home}>{uiPack.directory.allApps}</a>
+        </li>
+        {activeCategories.map((cat) => (
+          <li>
+            <a href={url(lang, browse(cat))}>{categoryLabels[cat]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="foot-col" aria-label={footUi.popularHeading}>
+      <h2 class="foot-heading">{footUi.popularHeading}</h2>
+      <ul>
+        {featuredTools.map((t) => (
+          <li>
+            <a href={url(lang, t.slug)}>{getToolCopy(t, lang).name}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="foot-col" aria-label={footUi.resourcesHeading}>
+      <h2 class="foot-heading">{footUi.resourcesHeading}</h2>
+      <ul>
+        <li>
+          <a href={home + '#saved'}>{siteUi.savedApps}</a>
+        </li>
+        <li>
+          <button class="foot-btn" data-privacy>{siteUi.privacyFooter}</button>
+        </li>
+        <li>
+          <a href={base + '/notices.txt'}>{siteUi.licenses}</a>
+        </li>
+        <li>
+          <a href={base + '/sitemap.xml'}>{footUi.sitemap}</a>
+        </li>
+        <li>
+          <a href={localeSitemapPath(lang)}>
+            {footUi.localeSitemap} ({currentLocale.code.toUpperCase()})
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <nav class="foot-langs" aria-label={footUi.languagesHeading}>
+    <div class="foot-langs-head">
+      <IconWorld size={16} aria-hidden="true" />
+      <span>{footUi.languagesHeading}</span>
+    </div>
+    <ul class="foot-lang-list">
+      {primaryLocales.map((def) => (
+        <li>
+          <a
+            href={url(def.id, path)}
+            lang={def.code}
+            hreflang={def.code}
+            dir={def.dir}
+            aria-current={lang === def.id ? 'page' : undefined}
+          >
+            <span>{def.nativeName}</span>
+            <span class="foot-lang-code">{def.code}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {extraLocales.length > 0 && (
+      <details class="foot-more-langs">
+        <summary>
+          {footUi.moreLanguages} (+{formatNumber(lang, extraLocales.length)})
+        </summary>
+        <ul class="foot-lang-list">
+          {extraLocales.map((def) => (
+            <li>
+              <a
+                href={url(def.id, path)}
+                lang={def.code}
+                hreflang={def.code}
+                dir={def.dir}
+                aria-current={lang === def.id ? 'page' : undefined}
+              >
+                <span>{def.nativeName}</span>
+                <span class="foot-lang-code">{def.code}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+  </nav>
+
+  <div class="foot-meta">
+    <p class="foot-copy">
+      © {buildInfo.year} {footUi.copyright} · <a href="https://runlumi.app">runlumi.app</a>
+    </p>
+    <p class="foot-build">
+      <IconClock size={14} aria-hidden="true" />
+      <span>{footUi.lastBuilt}:</span>
+      <time datetime={buildInfo.builtAtIso}>{builtLabel}</time>
+      {buildInfo.commitSha && <code class="foot-sha">{buildInfo.commitSha}</code>}
+    </p>
+  </div>
+</footer>

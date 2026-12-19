@@ -100,6 +100,12 @@ for (const lang of activeLocales) {
     };
 
     one('h1');
+    assert(
+      nodes.some(
+        (n) => n.tag === 'time' && n.attrs.datetime && !Number.isNaN(Date.parse(n.attrs.datetime)),
+      ),
+      canonical + ' missing valid <time datetime> build timestamp',
+    );
     const htmlNode = one('html');
     assert.equal(htmlNode.attrs.lang, locale.code, canonical + ' wrong <html lang>');
     assert.equal(htmlNode.attrs.dir, locale.dir, canonical + ' wrong <html dir>');
