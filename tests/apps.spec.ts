@@ -526,9 +526,9 @@ test('tailwind color shades builds 11 OKLCH stops and exports @theme CSS', async
 });
 test('CSS blob generator outputs 8-value border-radius and exports .css', async ({ page }) => {
   await open(page, '/css-blob-generator');
-  await expect(page.locator('code.output')).toContainText('30% 70% 70% 30% / 30% 30% 70% 70%');
+  await expect(page.locator('.output')).toContainText('30% 70% 70% 30% / 30% 30% 70% 70%');
   await page.getByRole('button', { name: 'Pebble', exact: true }).click();
-  await expect(page.locator('code.output')).not.toContainText('30% 70% 70% 30% / 30% 30% 70% 70%');
+  await expect(page.locator('.output')).not.toContainText('30% 70% 70% 30% / 30% 30% 70% 70%');
   const file = await download(page, /Download .css/);
   expect(file.toString()).toContain('border-radius:');
 });
