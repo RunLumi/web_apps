@@ -1,0 +1,4 @@
+/* Keep the existing reset and design tokens; prefix utilities to avoid collisions. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(tw);

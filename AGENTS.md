@@ -9,6 +9,21 @@ Deliver useful browser tools for specific tasks. The product is a directory of i
 - Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before adding locales or changing routing/SEO. All 86 locales live in `src/lib/i18n/locales.ts`, site UI/categories live in `src/i18n/`, and per-app translations live in `src/apps/<slug>/locales/<id>.json`. Never inject AdSense scripts on Tier 4 routes.
 - Use the [Lumi brand system](https://github.com/RunLumi/brand.runlumi/blob/main/DESIGN.md), the supplied marks and [their ownership notice](public/brand/NOTICE.md). Match the existing warm paper, white work surfaces, navy headings, blue actions, self-hosted Geist and intact Tabler Outline icons. Keep glass in navigation. Use purposeful layouts that fit the task.
 
+## Stack and shared code
+
+- Use Astro 7 static pages and React 19 islands. Tailwind CSS v4 is available through the Vite plugin; use the `tw:` prefix. Its Preflight reset is intentionally disabled to preserve the existing design. Keep `src/styles/site.css` and the Lumi tokens authoritative for existing UI.
+- Use code-owned shadcn/ui components built on Base UI where they solve a real shared interaction. Configure and adapt components to Lumi's tokens and Tabler icons; do not replace accessible working controls merely to use a library. Components are added to `src/components/ui` as needed, not assumed to exist.
+- Before adding a dependency or utility, inspect `src/components`, `src/lib`, existing app modules and the lockfile. Reuse shared URL, locale, catalog, preferences, controls, validation and export code where applicable. Promote stable, genuinely repeated logic into a small documented shared module with tests; avoid importing all apps or heavy libraries into shared entry points. Lazy-load task-specific dependencies.
+- Use the pinned engines and integration rules in [docs/CLIENT_LIBRARIES.md](docs/CLIENT_LIBRARIES.md). Import them only in the app or worker that needs them; verify emitted chunks, worker and WASM paths, licenses, resource limits and browser behavior. Installing a package alone does not integrate it or improve performance.
+- Treat 500 tools and 50 locales as a planning scenario, not proven capacity or a publication target. Measure builds, assets, sitemap limits, indexing and slow-device performance as the catalog grows. Do not claim universal build-speed gains or agent reliability without project-specific measurements.
+
+## Search and AI discovery (SEO / GEO)
+
+- Start with a distinct user task and useful, crawlable HTML: clear title and description, visible steps, an independently checked example, limitations and links to related tools. Write natural, accurate copy for each supported locale. Do not publish near-duplicate keyword pages or unreviewed translations.
+- Reuse `Site.astro`, catalog and URL helpers for canonical URLs, reciprocal language alternates, Open Graph metadata, structured data and the scoped sitemap. Keep structured data consistent with visible content and validate it; never invent reviews, ratings, claims or content to win snippets.
+- Make answers easy to understand and cite: name the task, inputs, output, method, boundaries and authoritative sources when facts need support. Do not promise search rankings or AI citations, or use hidden text, fabricated claims or crawler-specific tricks. Google does not require special AI markup for AI search features.
+- Check rendered HTML, indexability, internal links, localized URLs and sitemap entries using existing build verification; review Search Console evidence when available. Indexing, traffic and AI referrals are outcomes to measure, not assumed results.
+
 ## Implementation
 
 - Return useful static HTML and hydrate only the active tool. Keep heavy libraries inside the app, lazy-load them on demand and bound CPU, memory and output. Move expensive conversions to a browser worker.
