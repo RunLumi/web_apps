@@ -1,0 +1,79 @@
+{
+  "name": "Đọc số thành chữ tiếng Anh (Hỗ trợ viết séc)",
+  "title": "Đọc số thành chữ tiếng Anh chuẩn để viết séc, tiền tệ và số thứ tự",
+  "summary": "Chuyển đổi mọi con số lên đến 999 undecillion thành chữ tiếng Anh chuẩn, định dạng viết séc ngân hàng, đọc tiền tệ đầy đủ hoặc số thứ tự kèm bản xem trước.",
+  "description": "Công cụ đọc số thành chữ tiếng Anh hoạt động hoàn toàn ngoại tuyến bằng BigInt chính xác đến 10^39 − 1. Hỗ trợ định dạng viết séc có phần lẻ dạng phân số (56/100), tiền tệ USD/EUR/GBP/CAD/AUD, tùy chọn \"and\" kiểu Anh, kiểu chữ hoa/thường và số thứ tự.",
+  "keywords": "đọc số thành chữ tiếng anh viết séc chuyển số thành chữ tiền tệ usd eur gbp số thứ tự ordinal hóa đơn",
+  "steps": [
+    "Nhập hoặc dán con số cần đọc (hỗ trợ dấu phẩy, khoảng trắng, dấu trừ và ký hiệu $, €, £), hoặc chọn nhanh một mức mẫu.",
+    "Chọn định dạng đầu ra: Viết séc, Tiền tệ đầy đủ, Số đếm hoặc Số thứ tự, sau đó chỉnh loại tiền tệ, kiểu viết hoa và tùy chọn câu chữ.",
+    "Kiểm tra kết quả đọc bằng chữ (cùng bản xem trước tờ séc mẫu ở chế độ Viết séc) rồi sao chép chỉ với một lần bấm."
+  ],
+  "example": "Khi nhập 1234.56 ở chế độ Viết séc với USD và viết hoa đầu câu, kết quả là \"One thousand two hundred thirty-four and 56/100 dollars\" (ô số tiền: $1,234.56). Khi bật \"and\" kiểu Anh, kết quả đổi thành \"One thousand two hundred and thirty-four and 56/100 dollars\".",
+  "faqs": [
+    {
+      "q": "Vì sao khi viết séc ngân hàng phần xu thường ghi dạng phân số như 56/100?",
+      "a": "Cách ghi phần xu dưới dạng phân số hai chữ số trên 100 (ví dụ 56/100 hoặc 00/100 với số tròn) giúp dễ đọc nhanh và hạn chế bị sửa chữa số tiền. Ngân hàng sẽ đối chiếu dòng chữ với ô số và ưu tiên dòng chữ nếu hai bên không khớp."
+    },
+    {
+      "q": "Cách dùng từ \"and\" kiểu Mỹ và kiểu Anh khác nhau như thế nào?",
+      "a": "Tiếng Anh Mỹ thường lược bỏ từ \"and\" trong số nguyên, viết là \"one thousand two hundred thirty-four\". Tiếng Anh Anh thêm \"and\" trước hàng chục hoặc hàng đơn vị sau hàng trăm hoặc các bậc lớn hơn, viết là \"one thousand two hundred and thirty-four\" hoặc \"one thousand and one\"."
+    },
+    {
+      "q": "Công cụ xử lý các số rất lớn mà không bị sai số bằng cách nào?",
+      "a": "Bộ chuyển đổi tách trực tiếp chuỗi chữ số và tính toán phần nguyên bằng BigInt của JavaScript thay vì số thực dấu phẩy động. Nhờ đó, kết quả chính xác tuyệt đối đến 10^39 − 1 (999 undecillion) và làm tròn phần xu nửa lên cũng không bị lệch."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Nhập số",
+    "inputLabel": "Số tiền hoặc con số",
+    "inputPlaceholder": "Ví dụ: 1234.56, $1,000,000 hoặc -42",
+    "clear": "Xóa",
+    "loadExample": "Nạp ví dụ",
+    "presetsLabel": "Chọn nhanh",
+    "modeLabel": "Định dạng đầu ra",
+    "modeCheck": "Viết séc",
+    "modeCurrency": "Tiền tệ đầy đủ",
+    "modeCardinal": "Số đếm",
+    "modeOrdinal": "Số thứ tự",
+    "optionsHeading": "Tùy chọn định dạng",
+    "currencyLabel": "Loại tiền tệ",
+    "currencyUSD": "USD ($) — Đô la Mỹ",
+    "currencyEUR": "EUR (€) — Euro",
+    "currencyGBP": "GBP (£) — Bảng Anh",
+    "currencyCAD": "CAD (CA$) — Đô la Canada",
+    "currencyAUD": "AUD (A$) — Đô la Úc",
+    "casingLabel": "Kiểu viết hoa",
+    "caseSentence": "Hoa đầu câu",
+    "caseTitle": "Hoa Đầu Từ (Title Case)",
+    "caseLower": "chữ thường",
+    "caseUpper": "CHỮ IN HOA",
+    "useAndLabel": "Dùng \"and\" kiểu Anh (ví dụ: hundred and thirty-four)",
+    "addOnlyLabel": "Thêm \"only\" ở cuối câu",
+    "addGuardLabel": "Thêm dãy dấu sao chặn đuôi (*****)",
+    "roundDecimalsLabel": "Làm tròn quá 2 chữ số thập phân (half-up)",
+    "outputHeading": "Kết quả bằng chữ",
+    "wordsStat": "Số từ",
+    "charsStat": "Số ký tự",
+    "ordinalStat": "Dạng thứ tự",
+    "emptyPrompt": "Nhập một con số để chuyển thành chữ tiếng Anh.",
+    "errorEmpty": "Vui lòng nhập một con số để chuyển đổi.",
+    "errorInvalid": "Vui lòng nhập số hợp lệ (chữ số, dấu chấm thập phân, dấu phẩy, khoảng trắng, dấu trừ hoặc ký hiệu $, €, £ ở đầu).",
+    "errorTooLarge": "Con số vượt quá giới hạn hỗ trợ tối đa (999 undecillion / 10^39 − 1).",
+    "warnRounded": "Các chữ số sau 2 số thập phân đã được làm tròn nửa lên đến xu gần nhất.",
+    "warnTruncated": "Các chữ số sau 2 số thập phân đã được cắt bỏ mà không làm tròn.",
+    "warnDecimalsIgnored": "Chế độ số thứ tự bỏ qua phần thập phân.",
+    "warnNegativeCheck": "Số âm được hiển thị kèm \"minus\"; tờ séc ngân hàng thực tế chỉ chấp nhận số dương.",
+    "checkPreviewHeading": "Bản xem trước tờ séc mẫu",
+    "checkBankName": "NGÂN HÀNG MẪU",
+    "checkDateLabel": "NGÀY",
+    "checkDateSample": "MM / DD / YYYY",
+    "checkPayToLabel": "TRẢ CHO (PAY TO THE ORDER OF)",
+    "checkPayToPlaceholder": "Tên người nhận",
+    "checkMemoLabel": "GHI CHÚ (MEMO)",
+    "checkMemoSample": "Thanh toán hóa đơn",
+    "checkSignatureLabel": "CHỮ KÝ",
+    "checkGuardNote": "Dãy dấu sao ở cuối dòng giúp tránh người khác viết thêm vào số tiền.",
+    "checkDisclaimer": "Chỉ mang tính tham khảo bố cục — hãy kiểm tra quy định viết séc của ngân hàng trước khi phát hành séc thật."
+  }
+}

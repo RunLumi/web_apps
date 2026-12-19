@@ -1,0 +1,73 @@
+{
+  "name": "Bảng sắc độ màu Tailwind",
+  "title": "Tạo thang sắc độ màu Tailwind CSS (50–950) theo OKLCH",
+  "summary": "Tạo dải màu 50–950 cân đối bằng OKLCH kèm tỷ lệ tương phản WCAG và xuất mã Tailwind v4, v3, CSS hoặc JSON.",
+  "description": "Tạo bảng sắc độ Tailwind CSS 50–950 hài hòa từ bất kỳ mã hex nào bằng không gian màu OKLCH. Kiểm tra độ tương phản WCAG AA/AAA, xem trước giao diện mẫu và xuất Tailwind v4 @theme, Tailwind v3, biến CSS, OKLCH hoặc JSON.",
+  "keywords": "bảng màu tailwind tạo sắc độ 50-950 oklch tương phản wcag design token biến css",
+  "steps": [
+    "Chọn màu gốc, nhập mã hex 3 hoặc 6 ký tự hoặc chọn màu mẫu, sau đó đặt tên token (ví dụ: brand).",
+    "Chọn Mốc gần nhất để giữ nguyên mã hex gốc ở nấc sáng phù hợp nhất, hoặc Khóa tại 500 để đặt màu gốc vào giữa dải.",
+    "Nhấp vào từng ô màu để chép mã hex, kiểm tra mức tương phản WCAG rồi sao chép hoặc tải về bản xuất Tailwind v4, v3, CSS, OKLCH hay JSON."
+  ],
+  "example": "Với màu Indigo #4f46e5, tên token brand và chế độ Mốc gần nhất, mã màu gốc nằm đúng tại nấc 600 (tương phản 6.29:1 đạt AA trên nền trắng), tạo dải màu từ 50 (#f3f5ff) đến 950 (#11004f) sẵn sàng cho Tailwind v4 @theme { --color-brand-50: #f3f5ff; ... --color-brand-600: #4f46e5; ... --color-brand-950: #11004f; }.",
+  "faqs": [
+    {
+      "q": "Tailwind v4 @theme khác gì so với cấu hình Tailwind v3?",
+      "a": "Tailwind CSS v4 khai báo bảng màu trực tiếp trong CSS bằng khối @theme với các biến như --color-brand-600. Còn Tailwind v3 dùng đối tượng JavaScript trong theme.extend.colors của tệp tailwind.config.js."
+    },
+    {
+      "q": "Vì sao OKLCH tạo dải màu đẹp hơn so với chỉnh độ sáng HSL thông thường?",
+      "a": "HSL coi màu vàng sáng và xanh dương đậm có cùng độ sáng số học dù mắt người cảm nhận rất khác nhau. OKLCH đồng đều theo thị giác, nên các bước từ 50 đến 950 chuyển sáng đều đặn và giảm độ rực mượt mà ở hai đầu."
+    },
+    {
+      "q": "Nên đọc nhãn độ tương phản WCAG như thế nào?",
+      "a": "Chữ nội dung thông thường cần tối thiểu 4.5:1 (AA) hoặc 7:1 để dễ đọc hơn (AAA). Mức từ 3:1 đến 4.49:1 phù hợp với chữ lớn và thành phần giao diện (AA lớn), còn dưới 3:1 không nên dùng cho văn bản."
+    }
+  ],
+  "ui": {
+    "controlsHeading": "Thiết lập bảng màu",
+    "baseColor": "Màu gốc",
+    "hexInput": "Mã hex",
+    "hexPlaceholder": "#4f46e5",
+    "invalidHex": "Vui lòng nhập mã màu hex 3 hoặc 6 ký tự hợp lệ, ví dụ #4f46e5.",
+    "tokenName": "Tên token",
+    "tokenPlaceholder": "brand",
+    "tokenPreview": "Tiền tố biến CSS",
+    "presets": "Màu mẫu",
+    "presetIndigo": "Indigo",
+    "presetTeal": "Teal",
+    "presetAmber": "Amber",
+    "presetRose": "Rose",
+    "presetSlate": "Slate",
+    "lockBaseLabel": "Vị trí màu gốc",
+    "lockNearest": "Mốc gần nhất",
+    "lock500": "Khóa tại 500",
+    "paletteHeading": "Dải sắc độ đã tạo (50–950)",
+    "paletteHint": "Nhấp vào bất kỳ ô màu nào để chép mã hex.",
+    "baseBadge": "Gốc",
+    "copiedNotice": "Đã chép",
+    "copyFailed": "Không thể sao chép. Hãy chọn mã hex trong bảng bên dưới.",
+    "previewHeading": "Xem trước thành phần giao diện",
+    "previewBadge": "Mới",
+    "previewButton": "Thao tác chính",
+    "previewAlertTitle": "Nền thông báo dễ đọc",
+    "previewAlertBody": "Dùng 50 cho nền, 200 cho viền, 600 cho nút chính, 700 cho nhãn và 900 cho nội dung chữ.",
+    "contrastHeading": "Thông số màu & tương phản WCAG",
+    "colStop": "Mốc",
+    "colHex": "Hex",
+    "colOklch": "OKLCH",
+    "colHsl": "HSL",
+    "colVsWhite": "So với trắng",
+    "colVsBlack": "So với đen",
+    "wcagAAA": "AAA",
+    "wcagAA": "AA",
+    "wcagLarge": "AA lớn",
+    "wcagFail": "Chưa đạt",
+    "exportHeading": "Xuất token màu",
+    "formatTailwindV4": "Tailwind v4",
+    "formatTailwindV3": "Tailwind v3",
+    "formatCssVars": "Biến CSS",
+    "formatOklch": "OKLCH",
+    "formatJson": "JSON"
+  }
+}

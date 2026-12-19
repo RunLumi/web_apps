@@ -1,0 +1,79 @@
+{
+  "name": "Number to English Words Speller",
+  "title": "Spell numbers as English words for bank checks, currency, and ordinals",
+  "summary": "Convert any number up to 999 undecillion into standard English words, bank check-writing format, full currency wording, or ordinals with instant preview.",
+  "description": "Free offline English number-to-words speller with BigInt precision up to 10^39 − 1. Format bank checks with cents as fractions (56/100), spell out USD/EUR/GBP/CAD/AUD currency, toggle British \"and\", switch casing styles, and generate ordinals right in your browser.",
+  "keywords": "number to words check writing helper spell out numbers dollars cents fraction ordinal english currency invoice",
+  "steps": [
+    "Enter or paste any number (commas, spaces, minus signs, and currency symbols like $, €, or £ are supported), or pick a quick preset.",
+    "Choose your output mode: Check writing, Full currency, Cardinal words, or Ordinal words, then adjust currency, casing, and phrasing options.",
+    "Review the spelled-out result (and the live sample check preview in Check mode), then copy it with one click."
+  ],
+  "example": "Entering 1234.56 in Check mode with USD and sentence case outputs \"One thousand two hundred thirty-four and 56/100 dollars\" (numeric check box: $1,234.56). Enabling British \"and\" changes it to \"One thousand two hundred and thirty-four and 56/100 dollars\".",
+  "faqs": [
+    {
+      "q": "Why do bank checks write cents as a fraction like 56/100?",
+      "a": "Writing cents as a two-digit fraction over 100 (for example, 56/100 or 00/100 for whole amounts) makes the written amount quick to read and harder to alter. Banks compare the written legal line with the numeric courtesy box and rely on the written line if they differ."
+    },
+    {
+      "q": "What is the difference between US and British \"and\" phrasing?",
+      "a": "US English usually omits \"and\" inside whole numbers, writing \"one thousand two hundred thirty-four\". British English inserts \"and\" before tens or units after hundreds or higher scales, writing \"one thousand two hundred and thirty-four\" or \"one thousand and one\"."
+    },
+    {
+      "q": "How does this tool handle very large numbers without rounding errors?",
+      "a": "The converter parses digits directly and processes integer values with JavaScript BigInt instead of floating-point numbers. That guarantees exact spelling for amounts up to 10^39 − 1 (999 undecillion) and exact half-up rounding for fractional cents."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Number input",
+    "inputLabel": "Amount or number",
+    "inputPlaceholder": "e.g. 1234.56, $1,000,000, or -42",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "presetsLabel": "Quick presets",
+    "modeLabel": "Output format",
+    "modeCheck": "Check writing",
+    "modeCurrency": "Full currency",
+    "modeCardinal": "Cardinal words",
+    "modeOrdinal": "Ordinal words",
+    "optionsHeading": "Formatting options",
+    "currencyLabel": "Currency",
+    "currencyUSD": "USD ($) — US Dollar",
+    "currencyEUR": "EUR (€) — Euro",
+    "currencyGBP": "GBP (£) — British Pound",
+    "currencyCAD": "CAD (CA$) — Canadian Dollar",
+    "currencyAUD": "AUD (A$) — Australian Dollar",
+    "casingLabel": "Letter casing",
+    "caseSentence": "Sentence case",
+    "caseTitle": "Title Case",
+    "caseLower": "lowercase",
+    "caseUpper": "UPPERCASE",
+    "useAndLabel": "Use British \"and\" (e.g. hundred and thirty-four)",
+    "addOnlyLabel": "Append \"only\" at the end",
+    "addGuardLabel": "Append trailing guard stars (*****)",
+    "roundDecimalsLabel": "Round decimals beyond 2 places (half-up)",
+    "outputHeading": "Spelled-out result",
+    "wordsStat": "Words",
+    "charsStat": "Characters",
+    "ordinalStat": "Ordinal form",
+    "emptyPrompt": "Enter a number to spell it out in English words.",
+    "errorEmpty": "Please enter a number to convert.",
+    "errorInvalid": "Enter a valid number (digits, optional decimal point, commas, spaces, minus sign, or leading $, €, £).",
+    "errorTooLarge": "Number exceeds the maximum supported limit (999 undecillion / 10^39 − 1).",
+    "warnRounded": "More than two decimal places were rounded half-up to the nearest cent.",
+    "warnTruncated": "Extra digits beyond two decimal places were truncated without rounding.",
+    "warnDecimalsIgnored": "Decimal digits are ignored in ordinal mode.",
+    "warnNegativeCheck": "Negative amounts are shown with \"minus\"; standard bank checks only accept positive amounts.",
+    "checkPreviewHeading": "Sample check preview",
+    "checkBankName": "EXAMPLE BANK",
+    "checkDateLabel": "DATE",
+    "checkDateSample": "MM / DD / YYYY",
+    "checkPayToLabel": "PAY TO THE ORDER OF",
+    "checkPayToPlaceholder": "Recipient name",
+    "checkMemoLabel": "MEMO",
+    "checkMemoSample": "Invoice payment",
+    "checkSignatureLabel": "SIGNATURE",
+    "checkGuardNote": "Trailing guard stars help prevent anyone from adding words to the amount line.",
+    "checkDisclaimer": "Visual layout reference only — verify your bank's check-writing rules before issuing a real check."
+  }
+}

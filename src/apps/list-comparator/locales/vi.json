@@ -1,0 +1,83 @@
+{
+  "name": "So sánh hai danh sách",
+  "title": "So sánh hai danh sách để tìm phần chung, hợp và khác biệt trực tuyến",
+  "summary": "Tìm mục chung, mục riêng của từng danh sách, tập hợp gộp, hiệu đối xứng và độ tương đồng Jaccard.",
+  "description": "So sánh danh sách A và B hoàn toàn ngoại tuyến ngay trên trình duyệt. Hỗ trợ tách theo dòng, dấu phẩy, chấm phẩy hoặc tab, lọc trùng, sắp xếp và xuất tệp TXT hoặc báo cáo CSV.",
+  "keywords": "so sanh hai danh sach tim phan chung khac biet tap hop giao hop hieu doi xung loc trung csv jaccard",
+  "steps": [
+    "Dán dữ liệu vào Danh sách A và Danh sách B, sau đó chọn ký tự phân tách (xuống dòng, dấu phẩy, dấu chấm phẩy, tab hoặc tự nhận diện).",
+    "Tùy chỉnh cách so khớp và sắp xếp: cắt khoảng trắng thừa, bỏ dòng trống, phân biệt chữ hoa/thường và thứ tự đầu ra.",
+    "Chuyển qua các thẻ kết quả (Chỉ có ở A, Chỉ có ở B, Chung cả hai, Hợp, Hiệu đối xứng), rồi sao chép hoặc tải về tệp TXT/CSV."
+  ],
+  "example": "Khi so sánh Danh sách A (apple, banana, cherry, date, banana) với Danh sách B (banana, cherry, elderberry, fig), công cụ loại 1 mục trùng ở A (banana) và trả về: 2 mục chung (banana, cherry), 2 mục chỉ có ở A (apple, date), 2 mục chỉ có ở B (elderberry, fig), tập hợp gộp 6 mục, hiệu đối xứng 4 mục và độ tương đồng Jaccard là 33,3% (2 ÷ 6).",
+  "faqs": [
+    {
+      "q": "Phần giao, phần hợp, phần riêng và hiệu đối xứng có nghĩa là gì?",
+      "a": "Chung cả hai (A ∩ B) là các mục xuất hiện ở cả hai danh sách. Chỉ có ở A (A − B) và Chỉ có ở B (B − A) là các mục riêng của từng bên. Hợp (A ∪ B) gom toàn bộ các mục duy nhất từ cả hai phía. Hiệu đối xứng (A △ B) lấy các mục chỉ nằm ở một trong hai danh sách, còn chỉ số Jaccard đo mức độ trùng khớp theo công thức |A ∩ B| ÷ |A ∪ B|."
+    },
+    {
+      "q": "Công cụ xử lý mục trùng lặp và chữ hoa/thường như thế nào?",
+      "a": "Các mục bị lặp bên trong từng danh sách sẽ tự động được gộp lại và thống kê rõ số lượng đã loại bỏ. Khi tắt phân biệt chữ hoa/thường, \"Apple\" và \"apple\" được xem là giống nhau và công cụ sẽ giữ nguyên cách viết của lần xuất hiện đầu tiên."
+    },
+    {
+      "q": "Dữ liệu danh sách của tôi có bị gửi lên máy chủ không?",
+      "a": "Không. Toàn bộ việc tách mục, đối chiếu, sắp xếp và tạo báo cáo CSV diễn ra ngay trên bộ nhớ trình duyệt mà không gọi mạng hay lưu vào bộ nhớ cục bộ, giúp bảo vệ tuyệt đối các danh sách email, mã khách hàng hay mã sản phẩm nội bộ."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Danh sách đầu vào",
+    "listALabel": "Danh sách A",
+    "listBLabel": "Danh sách B",
+    "listAPlaceholder": "Dán các mục cho Danh sách A…",
+    "listBPlaceholder": "Dán các mục cho Danh sách B…",
+    "swapLists": "Hoán đổi A ↔ B",
+    "clearA": "Xóa A",
+    "clearB": "Xóa B",
+    "loadExample": "Dùng ví dụ",
+    "delimiterLabel": "Ký tự phân tách đầu vào",
+    "delimiterNewline": "Xuống dòng",
+    "delimiterComma": "Dấu phẩy (,)",
+    "delimiterSemicolon": "Dấu chấm phẩy (;)",
+    "delimiterTab": "Dấu tab",
+    "delimiterAuto": "Tự nhận diện",
+    "trimItems": "Cắt khoảng trắng thừa",
+    "ignoreEmpty": "Bỏ qua dòng trống",
+    "caseSensitive": "Phân biệt chữ hoa / thường",
+    "sortLabel": "Sắp xếp kết quả",
+    "sortNone": "Giữ nguyên thứ tự",
+    "sortAsc": "Bảng chữ cái (A → Z)",
+    "sortDesc": "Ngược lại (Z → A)",
+    "sortNumeric": "Theo số (tăng dần)",
+    "outputHeading": "Kết quả so sánh",
+    "outputFormatLabel": "Dấu nối đầu ra",
+    "formatNewline": "Mỗi mục một dòng",
+    "formatComma": "Ngăn cách bằng dấu phẩy",
+    "formatSemicolon": "Ngăn cách bằng dấu chấm phẩy",
+    "tabOnlyA": "Chỉ có ở A",
+    "tabOnlyB": "Chỉ có ở B",
+    "tabBoth": "Chung (A ∩ B)",
+    "tabUnion": "Hợp (A ∪ B)",
+    "tabSymmetricDiff": "Hiệu đối xứng",
+    "statOnlyA": "Chỉ có ở A",
+    "statOnlyB": "Chỉ có ở B",
+    "statBoth": "Chung",
+    "statUnion": "Hợp",
+    "statJaccard": "Jaccard",
+    "duplicatesSummaryA": "Mục trùng đã bỏ ở A",
+    "duplicatesSummaryB": "Mục trùng đã bỏ ở B",
+    "uniqueCountLabel": "mục duy nhất",
+    "duplicatesRemovedLabel": "mục trùng đã bỏ",
+    "detectedDelimiterLabel": "Nhận diện",
+    "emptyResult": "Không có mục nào thuộc nhóm này.",
+    "emptyPrompt": "Nhập dữ liệu vào Danh sách A và Danh sách B để bắt đầu so sánh.",
+    "errorCharsLimit": "Một trong hai danh sách vượt quá giới hạn 1.000.000 ký tự.",
+    "errorItemsLimit": "Một trong hai danh sách vượt quá giới hạn 100.000 mục.",
+    "csvCategoryHeader": "Nhóm",
+    "csvItemHeader": "Mục",
+    "csvOnlyA": "Chỉ có ở A",
+    "csvOnlyB": "Chỉ có ở B",
+    "csvBoth": "Chung",
+    "csvUnion": "Hợp",
+    "csvSymmetricDiff": "Hiệu đối xứng"
+  }
+}

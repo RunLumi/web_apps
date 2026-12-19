@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 44 |
+| Published apps | 52 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 44 |
-| Ideas without a mapped shipped app | 456 |
+| Ideas related to shipped apps | 52 |
+| Ideas without a mapped shipped app | 448 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -71,6 +71,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | NATO phonetic speller | [/nato-phonetic-speller](https://runlumi.app/webapps/nato-phonetic-speller) · [manifest](../src/apps/nato-phonetic-speller/meta.ts) | Text & writing | Published | EN, VI | [#295](#idea-295) |
 | SemVer bump calculator | [/semver-bump-calculator](https://runlumi.app/webapps/semver-bump-calculator) · [manifest](../src/apps/semver-bump-calculator/meta.ts) | Developer & data | Published | EN, VI | [#200](#idea-200) |
 | Emergency fund calculator | [/emergency-fund-calculator](https://runlumi.app/webapps/emergency-fund-calculator) · [manifest](../src/apps/emergency-fund-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#344](#idea-344) |
+| Projectile motion simulator | [/projectile-motion-simulator](https://runlumi.app/webapps/projectile-motion-simulator) · [manifest](../src/apps/projectile-motion-simulator/meta.ts) | Calculators & math | Published | EN, VI | [#428](#idea-428) |
+| JSON to TypeScript / Zod | [/json-to-typescript](https://runlumi.app/webapps/json-to-typescript) · [manifest](../src/apps/json-to-typescript/meta.ts) | Developer & data | Published | EN, VI | [#153](#idea-153) |
+| List comparator | [/list-comparator](https://runlumi.app/webapps/list-comparator) · [manifest](../src/apps/list-comparator/meta.ts) | Text & writing | Published | EN, VI | [#269](#idea-269) |
+| Margin vs. markup calculator | [/margin-markup-calculator](https://runlumi.app/webapps/margin-markup-calculator) · [manifest](../src/apps/margin-markup-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#324](#idea-324) |
+| Audio file size estimator | [/audio-filesize-calculator](https://runlumi.app/webapps/audio-filesize-calculator) · [manifest](../src/apps/audio-filesize-calculator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#147](#idea-147) |
+| eDPI sensitivity calculator | [/edpi-sensitivity-calculator](https://runlumi.app/webapps/edpi-sensitivity-calculator) · [manifest](../src/apps/edpi-sensitivity-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#452](#idea-452) |
+| Number to English words | [/number-to-words](https://runlumi.app/webapps/number-to-words) · [manifest](../src/apps/number-to-words/meta.ts) | Text & writing | Published | EN, VI | [#275](#idea-275) |
+| Tailwind color shades | [/tailwind-color-shades](https://runlumi.app/webapps/tailwind-color-shades) · [manifest](../src/apps/tailwind-color-shades/meta.ts) | Design & CSS | Published | EN, VI | [#214](#idea-214) |
 
 ## Idea backlog
 
@@ -243,7 +251,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-144"></a>144 | Polyrhythm Visualizer & Audio Loop Player | Idea | Not built |
 | <a id="idea-145"></a>145 | Morse Code Audio Player & Flashing Light Translator | Idea | Not built |
 | <a id="idea-146"></a>146 | DTMF Phone Keypad Tone Generator | Idea | Not built |
-| <a id="idea-147"></a>147 | Audio Bitrate & File Size Estimator | Idea | Not built |
+| <a id="idea-147"></a>147 | Audio Bitrate & File Size Estimator | [Covered](../src/apps/audio-filesize-calculator/meta.ts) — Covered by the shipped audio bitrate & file size estimator (WAV/FLAC/ALAC/MP3/AAC/Opus/OGG, reverse duration & CSV export). | EN, VI in existing tool |
 | <a id="idea-148"></a>148 | Video Bitrate & Storage Requirement Calculator | Idea | Not built |
 | <a id="idea-149"></a>149 | Film Frame Rate (24/30/60fps) & Timecode Calculator | Idea | Not built |
 | <a id="idea-150"></a>150 | Local Browser Speech-to-Text Dictation Pad | Idea | Not built |
@@ -254,7 +262,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ---: | --- | --- | --- |
 | <a id="idea-151"></a>151 | JSON Formatter, Validator & Tree Viewer | Idea | Not built |
 | <a id="idea-152"></a>152 | JSON Minifier & Escaper / Unescaper | Idea | Not built |
-| <a id="idea-153"></a>153 | JSON to TypeScript Interface / Zod Schema Generator | Idea | Not built |
+| <a id="idea-153"></a>153 | JSON to TypeScript Interface / Zod Schema Generator | [Covered](../src/apps/json-to-typescript/meta.ts) — Covered by the shipped JSON to TypeScript & Zod schema generator (interface, type, Zod, optional/nullable array inference & `.ts` export). | EN, VI in existing tool |
 | <a id="idea-154"></a>154 | JSON to Go Struct / Rust Serde Struct Converter | Idea | Not built |
 | <a id="idea-155"></a>155 | JSON to CSV / Excel Table Converter | [Related](../src/apps/json-to-csv/meta.ts) — Related; CSV exists, native Excel export remains unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-156"></a>156 | CSV to JSON / SQL Insert Statement Converter | Idea | Not built |
@@ -320,7 +328,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-211"></a>211 | WCAG Color Contrast Checker (AA / AAA) | Idea | Not built |
 | <a id="idea-212"></a>212 | Color Blindness Simulator (Protanopia/Deuteranopia/Tritanopia) | Idea | Not built |
 | <a id="idea-213"></a>213 | Hex / RGB / HSL / OKLCH Color Converter | Idea | Not built |
-| <a id="idea-214"></a>214 | Tailwind CSS Color Shade (50–950) Scale Generator | Idea | Not built |
+| <a id="idea-214"></a>214 | Tailwind CSS Color Shade (50–950) Scale Generator | [Covered](../src/apps/tailwind-color-shades/meta.ts) — Covered by the shipped Tailwind 50–950 color shade generator (OKLCH ramp, WCAG contrast & Tailwind v4/v3/CSS/JSON export). | EN, VI in existing tool |
 | <a id="idea-215"></a>215 | CSS-to-Tailwind Utility Class Converter | Idea | Not built |
 | <a id="idea-216"></a>216 | Harmonious Color Palette Generator (Analogous/Triadic/Split) | Idea | Not built |
 | <a id="idea-217"></a>217 | Dark Mode Palette Auto-Generator from Light Brand Colors | Idea | Not built |
@@ -380,13 +388,13 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-266"></a>266 | Reverse Text, Upside-Down Text & Unicode Font Styler | Idea | Not built |
 | <a id="idea-267"></a>267 | Invisible Character & Zero-Width Space Detector/Remover | Idea | Not built |
 | <a id="idea-268"></a>268 | Smart Quotes to Straight Quotes Converter | Idea | Not built |
-| <a id="idea-269"></a>269 | Compare Two Lists (Find Intersection, Union & Differences) | Idea | Not built |
+| <a id="idea-269"></a>269 | Compare Two Lists (Find Intersection, Union & Differences) | [Covered](../src/apps/list-comparator/meta.ts) — Covered by the shipped list comparator (A−B, B−A, intersection, union, symmetric diff, Jaccard & CSV export). | EN, VI in existing tool |
 | <a id="idea-270"></a>270 | Column-to-Comma-Separated List Converter (for SQL `IN` Clauses) | Idea | Not built |
 | <a id="idea-271"></a>271 | Shuffle Lines & Random Line Picker | Idea | Not built |
 | <a id="idea-272"></a>272 | Word Frequency & N-Gram Density Analyzer | Idea | Not built |
 | <a id="idea-273"></a>273 | Lorem Ipsum & Niche Placeholder Text Generator | Idea | Not built |
 | <a id="idea-274"></a>274 | Roman Numeral to Arabic Number Converter | Idea | Not built |
-| <a id="idea-275"></a>275 | Number to English Words Speller (Check Writing Helper) | Idea | Not built |
+| <a id="idea-275"></a>275 | Number to English Words Speller (Check Writing Helper) | [Covered](../src/apps/number-to-words/meta.ts) — Covered by the shipped BigInt number-to-English-words speller (check writing, currency, cardinal & ordinal modes). | EN, VI in existing tool |
 | <a id="idea-276"></a>276 | Google SERP Title & Meta Description Pixel Width Previewer | Idea | Not built |
 | <a id="idea-277"></a>277 | Complete HTML Meta Tag & Open Graph Generator | Idea | Not built |
 | <a id="idea-278"></a>278 | JSON-LD Schema Markup Generator (FAQ, Article, Product, LocalBusiness) | Idea | Not built |
@@ -440,7 +448,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-321"></a>321 | SaaS MRR, ARR, Churn & Runway Forecaster | Idea | Not built |
 | <a id="idea-322"></a>322 | SaaS LTV / CAC Ratio & Payback Period Calculator | Idea | Not built |
 | <a id="idea-323"></a>323 | Break-Even Point (Fixed vs. Variable Cost) Calculator | Idea | Not built |
-| <a id="idea-324"></a>324 | Gross Profit Margin vs. Markup Calculator | Idea | Not built |
+| <a id="idea-324"></a>324 | Gross Profit Margin vs. Markup Calculator | [Covered](../src/apps/margin-markup-calculator/meta.ts) — Covered by the shipped gross profit margin vs. markup calculator (3 solve modes, conversion table, batch totals & CSV). | EN, VI in existing tool |
 | <a id="idea-325"></a>325 | Unit Economics & Contribution Margin Calculator | Idea | Not built |
 | <a id="idea-326"></a>326 | Pricing Tier & Annual Discount Revenue Simulator | Idea | Not built |
 | <a id="idea-327"></a>327 | E-Commerce Landed Cost & Wholesale Margin Calculator | Idea | Not built |
@@ -554,7 +562,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-425"></a>425 | 4-Band & 5-Band Resistor Color Code Decoder | Idea | Not built |
 | <a id="idea-426"></a>426 | LED Series Resistor & Voltage Divider Calculator | Idea | Not built |
 | <a id="idea-427"></a>427 | Battery Life & mAh Runtime Calculator | Idea | Not built |
-| <a id="idea-428"></a>428 | Projectile Motion Trajectory & Range Simulator | Idea | Not built |
+| <a id="idea-428"></a>428 | Projectile Motion Trajectory & Range Simulator | [Covered](../src/apps/projectile-motion-simulator/meta.ts) — Covered by the shipped projectile motion simulator (metric/imperial, planet presets, SVG arc & checkpoints). | EN, VI in existing tool |
 | <a id="idea-429"></a>429 | Punnett Square Genetics Cross Visualizer | [Covered](../src/apps/punnett-square/meta.ts) — Covered by the shipped Punnett square genetics cross visualizer (monohybrid 2×2, dihybrid 4×4, incomplete dominance & ratios). | EN, VI in existing tool |
 | <a id="idea-430"></a>430 | DNA to RNA Transcription & Amino Acid Codon Translator | Idea | Not built |
 | <a id="idea-431"></a>431 | APA / MLA / Chicago Citation Generator (Manual Form) | [Covered](../src/apps/citation-generator/meta.ts) — Covered by the shipped Citation generator | EN, VI in existing tool |
@@ -583,7 +591,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
 | <a id="idea-451"></a>451 | FPS Mouse Sensitivity Converter (Valorant, CS2, Apex, Overwatch) | Idea | Not built |
-| <a id="idea-452"></a>452 | eDPI & cm/360 Mouse Sensitivity Calculator | Idea | Not built |
+| <a id="idea-452"></a>452 | eDPI & cm/360 Mouse Sensitivity Calculator | [Covered](../src/apps/edpi-sensitivity-calculator/meta.ts) — Covered by the shipped eDPI & cm/360 sensitivity calculator (8 FPS games, cross-game conversion & desk-pad scale). | EN, VI in existing tool |
 | <a id="idea-453"></a>453 | Custom FPS Crosshair Previewer & Code Exporter | Idea | Not built |
 | <a id="idea-454"></a>454 | Aim & Reaction Time (ms) Benchmark Test | Idea | Not built |
 | <a id="idea-455"></a>455 | Click Speed Test (CPS — 1s/5s/10s) | Idea | Not built |

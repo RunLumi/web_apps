@@ -1,0 +1,62 @@
+{
+  "name": "JSON sang TypeScript & Zod",
+  "title": "Tạo Interface TypeScript, Type và Schema Zod từ JSON",
+  "summary": "Suy luận interface TypeScript, type alias hoặc schema Zod sạch gọn từ dữ liệu JSON mẫu.",
+  "description": "Dán đối tượng hoặc mảng JSON để tạo interface TypeScript, type alias hoặc schema kiểm tra Zod với gộp trường tùy chọn/nullable, nhận diện ngày ISO và bọc dấu nháy tên khóa hợp lệ ngay trên trình duyệt.",
+  "keywords": "json sang typescript tao interface tao schema zod codegen suy luan kieu du lieu api optional nullable",
+  "steps": [
+    "Dán dữ liệu JSON (tối đa 500 KB) hoặc chọn một trong các mẫu API có sẵn.",
+    "Chọn đầu ra Interface, Type hoặc Zod, đặt tên kiểu gốc và bật tắt các tùy chọn export, readonly, lồng trực tiếp, tùy chọn tất cả hoặc nhận diện ngày ISO-8601.",
+    "Xem thống kê kiểu đã suy luận, sao chép mã nguồn hoặc tải xuống tệp .ts."
+  ],
+  "example": "Với đầu vào {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]} và tên gốc Root, công cụ tách interface Post gồm id: number, summary?: string (thiếu ở phần tử 2) và score: number | null (có null ở phần tử 2), cùng Root có user: string và posts: Post[]. Ở chế độ Zod, PostSchema dùng z.string().optional() và z.number().nullable(), kèm export type Root = z.infer<typeof RootSchema>;.",
+  "faqs": [
+    {
+      "q": "Trường tùy chọn và nullable được suy luận từ mảng đối tượng như thế nào?",
+      "a": "Công cụ duyệt qua mọi phần tử trong mảng và gộp tất cả các khóa thành một cấu trúc chung. Nếu một trường bị thiếu ở ít nhất một phần tử, nó được đánh dấu tùy chọn (? trong TypeScript, .optional() trong Zod). Nếu trường đó có giá trị null ở bất kỳ phần tử nào, nó được đánh dấu nullable (| null trong TypeScript, .nullable() trong Zod)."
+    },
+    {
+      "q": "Nên chọn Interface, Type hay Zod?",
+      "a": "Hãy chọn Interface khi làm việc với các đối tượng có thể mở rộng trong dự án TypeScript, chọn Type cho alias ngắn gọn hoặc mảng/union ở cấp gốc, và chọn Zod khi cần kiểm tra dữ liệu API lúc chạy (runtime) song song với kiểu tĩnh qua z.infer."
+    },
+    {
+      "q": "Dữ liệu JSON của tôi có bị gửi lên máy chủ không?",
+      "a": "Không. Toàn bộ quá trình phân tích cú pháp, suy luận kiểu và sinh mã diễn ra hoàn toàn trong thẻ trình duyệt hiện tại, không gọi mạng và không lưu vào bộ nhớ trình duyệt."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON đầu vào",
+    "inputPlaceholder": "Dán đối tượng hoặc mảng JSON tại đây…",
+    "presetsLabel": "Mẫu dữ liệu",
+    "presetUser": "Người dùng API",
+    "presetProducts": "Danh sách sản phẩm",
+    "presetConfig": "Cấu hình",
+    "formatJson": "Định dạng JSON",
+    "clear": "Xóa",
+    "rootNameLabel": "Tên kiểu gốc",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "Định dạng đầu ra",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "Tùy chọn",
+    "exportToggle": "Thêm từ khóa export",
+    "readonlyToggle": "Thuộc tính readonly (TypeScript)",
+    "inlineToggle": "Lồng trực tiếp đối tượng con",
+    "optionalAllToggle": "Đánh dấu mọi trường là tùy chọn",
+    "detectIsoDatesToggle": "Nhận diện ngày giờ ISO-8601",
+    "outputHeading": "Mã đã tạo",
+    "emptyPrompt": "Dán JSON hoặc chọn mẫu để tạo kiểu dữ liệu.",
+    "statTypes": "Kiểu",
+    "statKeys": "Trường",
+    "statOptional": "Tùy chọn",
+    "statNullable": "Có thể null",
+    "statIsoDates": "Ngày ISO",
+    "errorTooLarge": "JSON vượt quá giới hạn 500 KB. Hãy rút gọn dữ liệu rồi thử lại.",
+    "errorMaxDepth": "Độ lồng nhau của JSON vượt quá mức tối đa 32 cấp.",
+    "errorInvalidJson": "Cú pháp JSON không hợp lệ.",
+    "errorLineColumn": "Dòng {line}, cột {col}",
+    "rootTypeAria": "Tên kiểu gốc",
+    "jsonInputAria": "JSON đầu vào"
+  }
+}

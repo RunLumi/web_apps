@@ -1,0 +1,81 @@
+{
+  "name": "Tính biên lợi nhuận & markup",
+  "title": "Máy tính biên lợi nhuận gộp và tỷ lệ cộng giá (markup)",
+  "summary": "Tính nhanh lợi nhuận gộp, biên lợi nhuận %, markup %, giá bán, tổng lô hàng và quy đổi phần trăm bằng bảng tra cứu tức thì.",
+  "description": "So sánh biên lợi nhuận gộp (margin) và tỷ lệ cộng giá (markup) trực tiếp trên trình duyệt. Giải theo giá vốn & giá bán, biên mục tiêu hoặc markup mục tiêu, xem thanh phân bổ doanh thu, tổng lợi nhuận theo số lượng và xuất báo cáo CSV.",
+  "keywords": "biên lợi nhuận gộp markup tỷ lệ cộng giá tính giá bán giá vốn margin vs markup bán lẻ thương mại điện tử",
+  "steps": [
+    "Chọn chế độ tính: Giá vốn & giá bán để đo mức giá hiện tại, Giá vốn & biên % để tìm giá đạt biên mục tiêu, hoặc Giá vốn & markup % để cộng thêm phần trăm lên giá vốn.",
+    "Nhập giá vốn đơn vị, thông số thứ hai tương ứng với chế độ đã chọn và số lượng sản phẩm để tính tổng doanh thu, tổng giá vốn và tổng lợi nhuận gộp.",
+    "Xem kết quả so sánh biên lợi nhuận với markup, thanh phân bổ doanh thu và bảng quy đổi tham chiếu, sau đó sao chép hoặc tải xuống file CSV."
+  ],
+  "example": "Một sản phẩm có giá vốn 60,00 và giá bán 100,00 mang lại 40,00 lợi nhuận gộp mỗi đơn vị. Mức này tương ứng biên lợi nhuận gộp 40,00% (40 ÷ 100) nhưng tỷ lệ cộng giá (markup) là 66,67% (40 ÷ 60). Với 100 sản phẩm, tổng doanh thu đạt 10.000,00, tổng giá vốn là 6.000,00 và tổng lợi nhuận gộp đạt 4.000,00.",
+  "faqs": [
+    {
+      "q": "Biên lợi nhuận gộp (margin) khác gì với tỷ lệ cộng giá (markup)?",
+      "a": "Cả hai đều dùng lợi nhuận gộp (giá bán trừ giá vốn) nhưng chia cho hai mẫu số khác nhau. Biên lợi nhuận chia lợi nhuận cho giá bán (cho biết bạn giữ lại bao nhiêu trong mỗi đồng doanh thu), còn markup chia lợi nhuận cho giá vốn (phần cộng thêm so với số tiền bỏ ra mua/sản xuất)."
+    },
+    {
+      "q": "Vì sao biên lợi nhuận gộp không bao giờ đạt tới 100%?",
+      "a": "Vì biên lợi nhuận bằng lợi nhuận chia cho giá bán, muốn đạt 100% thì giá vốn phải bằng 0. Với mọi giá vốn dương, công thức giá bán = giá vốn ÷ (1 − biên lợi nhuận) sẽ chia cho 0 tại mức 100%, nên biên lợi nhuận luôn phải nhỏ hơn 100%."
+    },
+    {
+      "q": "Làm sao quy đổi markup 50% sang biên lợi nhuận gộp?",
+      "a": "Áp dụng công thức biên = markup ÷ (1 + markup). Với markup 50% (0,50), kết quả là 0,50 ÷ 1,50 = 33,33%. Ví dụ sản phẩm giá vốn 60 cộng giá 50% sẽ bán giá 90, lãi 30, tức chiếm 33,33% doanh thu."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Thông số định giá",
+    "modeLabel": "Chế độ tính",
+    "modeCostPrice": "Giá vốn & giá bán",
+    "modeCostMargin": "Giá vốn & biên %",
+    "modeCostMarkup": "Giá vốn & markup %",
+    "costLabel": "Giá vốn đơn vị",
+    "priceLabel": "Giá bán",
+    "targetMarginLabel": "Biên lợi nhuận mục tiêu (%)",
+    "targetMarkupLabel": "Tỷ lệ markup mục tiêu (%)",
+    "unitsLabel": "Số lượng (đơn vị)",
+    "resetDefaults": "Khôi phục mặc định",
+    "resultsHeading": "Biên lợi nhuận & markup",
+    "statusProfit": "Có lãi",
+    "statusLoss": "Đang lỗ",
+    "statusBreakEven": "Hòa vốn",
+    "grossMarginLabel": "Biên lợi nhuận gộp",
+    "markupLabel": "Tỷ lệ cộng giá (markup)",
+    "sellingPriceLabel": "Giá bán",
+    "unitCostLabel": "Giá vốn đơn vị",
+    "grossProfitUnit": "Lợi nhuận gộp / đơn vị",
+    "grossLossUnit": "Khoản lỗ gộp / đơn vị",
+    "costShareLabel": "Tỷ trọng giá vốn / doanh thu",
+    "notApplicable": "KXD",
+    "visualBarLabel": "Phân bổ doanh thu (giá vốn vs. lợi nhuận)",
+    "costBarSegment": "Giá vốn",
+    "profitBarSegment": "Lợi nhuận",
+    "lossBarNote": "Giá vốn cao hơn giá bán — sản phẩm đang bị lỗ gộp.",
+    "batchHeading": "Tổng theo số lượng",
+    "totalRevenue": "Tổng doanh thu",
+    "totalCost": "Tổng giá vốn",
+    "totalGrossProfit": "Tổng lợi nhuận gộp",
+    "referenceHeading": "Bảng quy đổi tham chiếu",
+    "referenceTabMarkup": "Markup → Biên",
+    "referenceTabMargin": "Biên → Markup",
+    "colMarkup": "Markup %",
+    "colMargin": "Biên gộp %",
+    "colMultiplier": "Hệ số giá",
+    "applyRow": "Áp dụng",
+    "csvSectionCalc": "Tóm tắt tính toán",
+    "csvSectionRefMarkup": "Bảng quy đổi markup sang biên lợi nhuận",
+    "csvSectionRefMargin": "Bảng quy đổi biên lợi nhuận sang markup",
+    "csvMetric": "Chỉ số",
+    "csvValue": "Giá trị",
+    "errorInvalidCost": "Vui lòng nhập giá vốn đơn vị không âm hợp lệ.",
+    "errorCostMustBePositive": "Giá vốn phải lớn hơn 0 khi tính ngược từ biên lợi nhuận hoặc markup mục tiêu.",
+    "errorInvalidPrice": "Vui lòng nhập giá bán lớn hơn 0.",
+    "errorInvalidMargin": "Vui lòng nhập biên lợi nhuận gộp hợp lệ (từ −1.000% trở lên).",
+    "errorMarginTooHigh": "Biên lợi nhuận gộp bắt buộc phải nhỏ hơn 100%.",
+    "errorInvalidMarkup": "Vui lòng nhập tỷ lệ markup hợp lệ (tối đa 10.000%).",
+    "errorMarkupTooLow": "Tỷ lệ markup phải lớn hơn −100% để giá bán lớn hơn 0.",
+    "errorInvalidUnits": "Vui lòng nhập số lượng không âm hợp lệ.",
+    "errorOverflow": "Kết quả vượt quá giới hạn tính toán an toàn. Vui lòng giảm giá trị đầu vào."
+  }
+}

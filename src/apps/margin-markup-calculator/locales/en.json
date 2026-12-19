@@ -1,0 +1,81 @@
+{
+  "name": "Margin vs. markup calculator",
+  "title": "Gross profit margin vs. markup calculator",
+  "summary": "Calculate gross profit, margin %, markup %, and selling price, view batch totals, and convert markup to margin with an instant reference table.",
+  "description": "Compare gross profit margin and markup directly in your browser. Solve from cost and selling price, target margin, or target markup, inspect the revenue breakdown bar and batch profit totals, use the conversion table, and export CSV.",
+  "keywords": "gross profit margin markup calculator pricing converter cost selling price ecommerce retail margin vs markup",
+  "steps": [
+    "Choose a solving mode: Cost & price to measure an existing price, Cost & margin % to hit a target margin, or Cost & markup % to add a fixed percentage on top of cost.",
+    "Enter your unit cost, the second pricing value for your selected mode, and the number of units to calculate batch revenue, total cost, and total gross profit.",
+    "Review the margin versus markup comparison, revenue breakdown bar, and reference conversion table, then copy or download the full CSV report."
+  ],
+  "example": "A product that costs $60.00 and sells for $100.00 earns $40.00 in gross profit per unit. That equals a 40.00% gross profit margin ($40 ÷ $100) versus a 66.67% markup ($40 ÷ $60). Across 100 units, total revenue is $10,000.00, total cost is $6,000.00, and total gross profit is $4,000.00.",
+  "faqs": [
+    {
+      "q": "What is the difference between gross profit margin and markup?",
+      "a": "Both measure gross profit (selling price minus cost), but they divide by different bases. Gross profit margin divides profit by the selling price (what you keep out of each revenue dollar), while markup divides profit by the cost (how much you added on top of what you paid)."
+    },
+    {
+      "q": "Why can gross profit margin never reach 100%?",
+      "a": "Because margin is profit divided by selling price, reaching 100% would require cost to be zero. For any positive cost, the formula selling price = cost ÷ (1 − margin) divides by zero at 100% margin, so margin must always stay strictly below 100%."
+    },
+    {
+      "q": "How do you convert a 50% markup into gross margin?",
+      "a": "Use the formula margin = markup ÷ (1 + markup). For a 50% markup (0.50), that gives 0.50 ÷ 1.50 = 33.33% gross margin. For example, a $60 item marked up 50% sells for $90, leaving $30 profit, which is 33.33% of $90."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Pricing inputs",
+    "modeLabel": "Solving mode",
+    "modeCostPrice": "Cost & price",
+    "modeCostMargin": "Cost & margin %",
+    "modeCostMarkup": "Cost & markup %",
+    "costLabel": "Unit cost",
+    "priceLabel": "Selling price",
+    "targetMarginLabel": "Target gross margin (%)",
+    "targetMarkupLabel": "Target markup (%)",
+    "unitsLabel": "Quantity (units)",
+    "resetDefaults": "Reset defaults",
+    "resultsHeading": "Margin vs. markup",
+    "statusProfit": "Profit",
+    "statusLoss": "Loss",
+    "statusBreakEven": "Break-even",
+    "grossMarginLabel": "Gross profit margin",
+    "markupLabel": "Markup",
+    "sellingPriceLabel": "Selling price",
+    "unitCostLabel": "Unit cost",
+    "grossProfitUnit": "Gross profit per unit",
+    "grossLossUnit": "Gross loss per unit",
+    "costShareLabel": "Cost % of revenue",
+    "notApplicable": "N/A",
+    "visualBarLabel": "Revenue breakdown (cost vs. profit)",
+    "costBarSegment": "Cost",
+    "profitBarSegment": "Profit",
+    "lossBarNote": "Cost exceeds selling price — this item is sold at a gross loss.",
+    "batchHeading": "Batch totals",
+    "totalRevenue": "Total revenue",
+    "totalCost": "Total cost",
+    "totalGrossProfit": "Total gross profit",
+    "referenceHeading": "Conversion reference table",
+    "referenceTabMarkup": "Markup → Margin",
+    "referenceTabMargin": "Margin → Markup",
+    "colMarkup": "Markup %",
+    "colMargin": "Gross margin %",
+    "colMultiplier": "Multiplier",
+    "applyRow": "Apply",
+    "csvSectionCalc": "Calculation summary",
+    "csvSectionRefMarkup": "Markup to margin reference",
+    "csvSectionRefMargin": "Margin to markup reference",
+    "csvMetric": "Metric",
+    "csvValue": "Value",
+    "errorInvalidCost": "Enter a valid non-negative unit cost.",
+    "errorCostMustBePositive": "Unit cost must be greater than 0 when solving from target margin or markup.",
+    "errorInvalidPrice": "Enter a selling price greater than 0.",
+    "errorInvalidMargin": "Enter a valid gross margin percentage (−1,000% or higher).",
+    "errorMarginTooHigh": "Gross profit margin must be strictly less than 100%.",
+    "errorInvalidMarkup": "Enter a valid markup percentage up to 10,000%.",
+    "errorMarkupTooLow": "Markup must be greater than −100% so selling price remains above 0.",
+    "errorInvalidUnits": "Enter a valid non-negative quantity of units.",
+    "errorOverflow": "The resulting numbers are too large to calculate safely. Please lower your inputs."
+  }
+}

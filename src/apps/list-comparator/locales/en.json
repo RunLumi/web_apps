@@ -1,0 +1,83 @@
+{
+  "name": "Compare Two Lists",
+  "title": "Compare two lists to find intersection, union, and differences online",
+  "summary": "Find common items, unique entries in each list, combined union, symmetric difference, and Jaccard similarity.",
+  "description": "Compare List A and List B offline in your browser. Parse lines, CSV, semicolons, or tabs, remove duplicates, sort results, inspect set math stats, and export TXT or CSV reports.",
+  "keywords": "compare two lists list diff intersection union symmetric difference deduplicate csv jaccard similarity",
+  "steps": [
+    "Paste items into List A and List B, then choose a delimiter (newline, comma, semicolon, tab, or auto-detect).",
+    "Adjust matching and sorting options such as whitespace trimming, ignoring blank entries, case sensitivity, and output order.",
+    "Switch between result tabs (Only in A, Only in B, In both, Union, Symmetric diff), then copy or download TXT/CSV output."
+  ],
+  "example": "Comparing List A (apple, banana, cherry, date, banana) with List B (banana, cherry, elderberry, fig) removes 1 duplicate in A (banana) and yields: 2 in both (banana, cherry), 2 only in A (apple, date), 2 only in B (elderberry, fig), 6 in the union, 4 in the symmetric difference, and 33.3% Jaccard similarity (2 ÷ 6).",
+  "faqs": [
+    {
+      "q": "What do intersection, union, difference, and symmetric difference mean?",
+      "a": "In both (A ∩ B) shows items present in both lists. Only in A (A − B) and Only in B (B − A) show entries unique to one side. Union (A ∪ B) combines every unique item across both lists. Symmetric difference (A △ B) keeps items that appear in either list but not both, and Jaccard similarity measures overlap as |A ∩ B| ÷ |A ∪ B|."
+    },
+    {
+      "q": "How are duplicate items and letter casing handled?",
+      "a": "Duplicates within each list are removed automatically and counted in the summary. When case-sensitive matching is off, values like \"Apple\" and \"apple\" are treated as identical while preserving the casing of the first occurrence encountered."
+    },
+    {
+      "q": "Are my lists uploaded or saved anywhere?",
+      "a": "No. Every parsing, comparison, sorting, and CSV export step runs entirely inside your browser memory with no network requests or browser storage, so sensitive email lists, customer IDs, or SKU catalogs stay private."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input lists",
+    "listALabel": "List A",
+    "listBLabel": "List B",
+    "listAPlaceholder": "Paste items for List A…",
+    "listBPlaceholder": "Paste items for List B…",
+    "swapLists": "Swap A ↔ B",
+    "clearA": "Clear A",
+    "clearB": "Clear B",
+    "loadExample": "Load example",
+    "delimiterLabel": "Input delimiter",
+    "delimiterNewline": "New line",
+    "delimiterComma": "Comma (,)",
+    "delimiterSemicolon": "Semicolon (;)",
+    "delimiterTab": "Tab",
+    "delimiterAuto": "Auto-detect",
+    "trimItems": "Trim whitespace",
+    "ignoreEmpty": "Ignore blank lines",
+    "caseSensitive": "Case-sensitive",
+    "sortLabel": "Sort output",
+    "sortNone": "Original order",
+    "sortAsc": "Alphabetical (A → Z)",
+    "sortDesc": "Reverse (Z → A)",
+    "sortNumeric": "Numeric (low → high)",
+    "outputHeading": "Comparison results",
+    "outputFormatLabel": "Output separator",
+    "formatNewline": "One per line",
+    "formatComma": "Comma-separated",
+    "formatSemicolon": "Semicolon-separated",
+    "tabOnlyA": "Only in A",
+    "tabOnlyB": "Only in B",
+    "tabBoth": "In both (A ∩ B)",
+    "tabUnion": "Union (A ∪ B)",
+    "tabSymmetricDiff": "Symmetric diff",
+    "statOnlyA": "Only in A",
+    "statOnlyB": "Only in B",
+    "statBoth": "In both",
+    "statUnion": "Union",
+    "statJaccard": "Jaccard",
+    "duplicatesSummaryA": "Duplicates removed in A",
+    "duplicatesSummaryB": "Duplicates removed in B",
+    "uniqueCountLabel": "unique",
+    "duplicatesRemovedLabel": "duplicates removed",
+    "detectedDelimiterLabel": "Detected",
+    "emptyResult": "No items match this category.",
+    "emptyPrompt": "Enter items in List A and List B to compare them.",
+    "errorCharsLimit": "One of the lists exceeds the limit of 1,000,000 characters.",
+    "errorItemsLimit": "One of the lists exceeds the limit of 100,000 items.",
+    "csvCategoryHeader": "Category",
+    "csvItemHeader": "Item",
+    "csvOnlyA": "Only in A",
+    "csvOnlyB": "Only in B",
+    "csvBoth": "In both",
+    "csvUnion": "Union",
+    "csvSymmetricDiff": "Symmetric diff"
+  }
+}
