@@ -16,7 +16,7 @@ Astro uses `base: '/webapps'` and writes to `dist/webapps`. Wrangler serves **di
 
 ## GitHub Actions
 
-Configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` before enabling the production workflow. Use an API token scoped to the RunLumi account and `runlumi.app` zone with the permissions needed to deploy Workers and edit Worker routes. Pull requests run checks without deployment credentials. Pushes to `main` and manual runs on `main` deploy only after verification and Playwright pass. Production deployments are serialized.
+Configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` before enabling the production workflow. Use an API token scoped to the RunLumi account and `runlumi.app` zone with the permissions needed to deploy Workers and edit Worker routes. Pull requests run checks without deployment credentials. Pushes to `main` and manual runs on `main` deploy only after verification and Playwright pass. Production deployments are serialized. Check the [Actions runs](https://github.com/RunLumi/web_apps/actions/workflows/verify.yml) for the verification and deployment results. After rotating the token, update the GitHub secret before the next deployment.
 
 ## First launch
 
