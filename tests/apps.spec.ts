@@ -311,7 +311,7 @@ test('scientific notation converter counts sig figs and rounds accurately', asyn
 });
 test('concrete calculator computes slab cubic yards and exports CSV', async ({ page }) => {
   await open(page, '/concrete-calculator');
-  await expect(page.locator('.stat')).toContainText('1.36');
+  await expect(page.locator('.stat')).toContainText('1.358');
   const file = await download(page, /Download .csv/);
   expect(file.toString()).toContain('62');
 });
@@ -340,7 +340,7 @@ test('pixel art converter quantizes a local PNG and downloads PNG', async ({ pag
   const input = await sharp({ create: { width: 48, height: 32, channels: 4, background: '#006093' } })
     .png()
     .toBuffer();
-  await page.getByLabel('Palette', { exact: true }).selectOption('gameboy');
+  await page.locator('.workbench select').selectOption('gameboy');
   await page
     .locator('input[type=file]')
     .setInputFiles({ name: 'sprite.png', mimeType: 'image/png', buffer: input });
