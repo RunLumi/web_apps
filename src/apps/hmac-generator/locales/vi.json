@@ -1,0 +1,59 @@
+{
+  "name": "Tạo & Xác minh chữ ký HMAC",
+  "title": "Tạo và xác minh chữ ký HMAC (SHA-256, SHA-512, SHA-384, SHA-1) trực tiếp trên trình duyệt",
+  "summary": "Tạo và kiểm tra chữ ký HMAC ở định dạng Hex, Base64 hoặc Base64URL hoàn toàn cục bộ bằng Web Crypto.",
+  "description": "Tính toán và đối chiếu hằng thời gian chữ ký HMAC-SHA256, HMAC-SHA512, HMAC-SHA384 và HMAC-SHA1 cho webhook, API ngay trong trình duyệt qua Web Crypto API—không lưu trữ và không gửi dữ liệu ra ngoài.",
+  "keywords": "tao chu ky hmac xac minh hmac sha256 sha512 webhook bao mat web crypto",
+  "steps": [
+    "Nhập hoặc dán nội dung thông điệp (tối đa 1.000.000 byte UTF-8) và khóa bí mật (mặc định được che và không bao giờ lưu lại).",
+    "Chọn thuật toán băm (SHA-256, SHA-512, SHA-384 hoặc SHA-1 cũ) và định dạng đầu ra (Hex, Base64 hoặc Base64URL).",
+    "Sao chép chữ ký HMAC vừa tạo, hoặc dán chữ ký cần kiểm tra để đối chiếu theo cơ chế hằng thời gian."
+  ],
+  "example": "Với thông điệp chuẩn \"The quick brown fox jumps over the lazy dog\", khóa bí mật \"key\", thuật toán SHA-256 và định dạng Hex, kết quả thu được là f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 ký tự hex).",
+  "faqs": [
+    {
+      "q": "HMAC là gì và được dùng để xác minh webhook như thế nào?",
+      "a": "HMAC (Mã xác thực thông điệp dựa trên hàm băm) kết hợp hàm băm mật mã như SHA-256 với một khóa bí mật dùng chung. Khi nhận webhook hoặc yêu cầu API, bên nhận tự tính lại chữ ký từ payload và khóa bí mật để đảm bảo dữ liệu đúng nguồn gốc và chưa bị chỉnh sửa."
+    },
+    {
+      "q": "Khóa bí mật và nội dung của tôi có bị lưu hay gửi đi đâu không?",
+      "a": "Không. Mọi phép tính đều chạy hoàn toàn trong bộ nhớ trình duyệt thông qua Web Crypto API (crypto.subtle). Khóa bí mật và thông điệp không bao giờ được ghi vào URL, localStorage, cookie hay gửi qua mạng."
+    },
+    {
+      "q": "Nên chọn thuật toán và định dạng nào, và vì sao SHA-1 bị gắn nhãn lỗi thời?",
+      "a": "Hãy dùng SHA-256 hoặc SHA-512 cho các hệ thống API và webhook hiện đại, kết hợp Hex cho header kiểu X-Hub-Signature-256 hoặc Base64/Base64URL cho JWT. SHA-1 chỉ giữ lại để tương thích với hệ thống cũ và không nên dùng cho tích hợp mới."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Dữ liệu & cấu hình",
+    "clear": "Xóa",
+    "loadExample": "Tải ví dụ",
+    "messageLabel": "Thông điệp / nội dung",
+    "messagePlaceholder": "Dán nội dung webhook, chuỗi API hoặc thông điệp…",
+    "secretLabel": "Khóa bí mật",
+    "secretPlaceholder": "Nhập khóa bí mật HMAC…",
+    "showSecret": "Hiện",
+    "hideSecret": "Ẩn",
+    "algorithmLabel": "Thuật toán băm",
+    "algoSha256": "SHA-256 (khuyên dùng)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (cũ / không khuyến nghị)",
+    "sha1Warning": "SHA-1 đã lỗi thời cho các tích hợp bảo mật mới; hãy ưu tiên SHA-256 hoặc SHA-512 trừ khi cần xác minh hệ thống cũ.",
+    "formatLabel": "Định dạng đầu ra",
+    "formatHex": "Hex (chữ thường)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (không đệm =)",
+    "verifyLabel": "Đối chiếu với chữ ký (tùy chọn)",
+    "verifyPlaceholder": "Dán chữ ký cần kiểm tra để đối chiếu…",
+    "outputHeading": "Chữ ký HMAC",
+    "verifyMatch": "Chữ ký khớp (đã xác minh hằng thời gian)",
+    "verifyMismatch": "Chữ ký không khớp",
+    "errorEmptySecret": "Vui lòng nhập khóa bí mật để tạo chữ ký HMAC.",
+    "errorLimit": "Dữ liệu vượt quá giới hạn (tối đa 1.000.000 byte UTF-8 cho thông điệp hoặc 65.536 byte cho khóa bí mật).",
+    "errorUnsupported": "Trình duyệt hiện tại không hỗ trợ Web Crypto API (crypto.subtle).",
+    "bitsUnit": "bit",
+    "charsUnit": "ký tự",
+    "privacyNote": "Chạy 100% cục bộ trong bộ nhớ qua Web Crypto API. Khóa bí mật không bao giờ được lưu vào URL, localStorage hay gửi qua mạng."
+  }
+}

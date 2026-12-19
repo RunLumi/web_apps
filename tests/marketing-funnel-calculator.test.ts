@@ -1,0 +1,193 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  buildFunnelCsv,
+  calculateFunnel,
+  DEFAULT_FUNNEL_INPUT,
+  MAX_FUNNEL_VALUE,
+  type FunnelInput,
+} from '../src/apps/marketing-funnel-calculator/funnel.ts';
+
+function assertClose(actual: number | null, expected: number, eps = 1e-6) {
+  assert.notEqual(actual, null);
+  assert(
+    Math.abs((actual as number) - expected) <= eps,
+    `Expected ${actual} to be within ${eps} of ${expected}`,
+  );
+}
+
+test('calculateFunnel matches worked default example exactly', () => {
+  const res = calculateFunnel(DEFAULT_FUNNEL_INPUT);
+  assert.notEqual(res, null);
+  if (!res) return;
+
+  assertClose(res.cpm, 12.5);
+  assertClose(res.ctrPct, 2);
+  assertClose(res.cpc, 0.625);
+  assertClose(res.cvrPct, 3);
+  assertClose(res.cpa, 2500 / 120);
+  assertClose(res.aov, 80);
+  assertClose(res.roas, 3.84);
+  assertClose(res.profit, 7100);
+  assertClose(res.roiPct, 284);
+  assertClose(res.revenuePerClick, 2.4);
+});
+
+test('handles zero denominators gracefully with null metrics', () => {
+  const allZero = calculateFunnel({
+    spend: 0,
+    impressions: 0,
+    clicks: 0,
+    conversions: 0,
+    revenue: 0,
+  });
+  assert.notEqual(allZero, null);
+  if (!allZero) return;
+
+  assert.equal(allZero.cpm, null);
+  assert.equal(allZero.ctrPct, null);
+  assert.equal(allZero.cpc, null);
+  assert.equal(allZero.cvrPct, null);
+  assert.equal(allZero.cpa, null);
+  assert.equal(allZero.roas, null);
+  assert.equal(allZero.roiPct, null);
+  assert.equal(allZero.aov, null);
+  assert.equal(allZero.revenuePerClick, null);
+  assert.equal(allZero.profit, 0);
+
+  const organicOnly = calculateFunnel({
+    spend: 0,
+    impressions: 10000,
+    clicks: 500,
+    conversions: 25,
+    revenue: 1500,
+  });
+  assert.notEqual(organicOnly, null);
+  if (!organicOnly) return;
+
+  assertClose(organicOnly.cpm, 0);
+  assertClose(organicOnly.ctrPct, 5);
+  assertClose(organicOnly.cpc, 0);
+  assertClose(organicOnly.cvrPct, 5);
+  assertClose(organicOnly.cpa, 0);
+  assertClose(organicOnly.aov, 60);
+  assertClose(organicOnly.revenuePerClick, 3);
+  assert.equal(organicOnly.roas, null);
+  assert.equal(organicOnly.roiPct, null);
+  assertClose(organicOnly.profit, 1500);
+});
+
+test('handles negative profit and negative ROI accurately', () => {
+  const loss = calculateFunnel({
+    spend: 1000,
+    impressions: 50000,
+    clicks: 500,
+    conversions: 5,
+    revenue: 400,
+  });
+  assert.notEqual(loss, null);
+  if (!loss) return;
+
+  assertClose(loss.roas, 0.4);
+  assertClose(loss.profit, -600);
+  assertClose(loss.roiPct, -60);
+  assertClose(loss.cpa, 200);
+  assertClose(loss.aov, 80);
+});
+
+test('accepts upper bound values up to MAX_FUNNEL_VALUE', () => {
+  const maxInput: FunnelInput = {
+    spend: MAX_FUNNEL_VALUE,
+    impressions: MAX_FUNNEL_VALUE,
+    clicks: MAX_FUNNEL_VALUE,
+    conversions: MAX_FUNNEL_VALUE,
+    revenue: MAX_FUNNEL_VALUE,
+  };
+  const res = calculateFunnel(maxInput);
+  assert.notEqual(res, null);
+  if (!res) return;
+
+  assertClose(res.cpm, 1000);
+  assertClose(res.ctrPct, 100);
+  assertClose(res.cpc, 1);
+  assertClose(res.cvrPct, 100);
+  assertClose(res.cpa, 1);
+  assertClose(res.roas, 1);
+  assertClose(res.profit, 0);
+  assertClose(res.roiPct, 0);
+});
+
+test('returns null for negative, fractional counts, NaN, Infinity, or out-of-bounds inputs', () => {
+  const invalidCases: Partial<FunnelInput>[] = [
+    { spend: -0.01 },
+    { impressions: -1 },
+    { clicks: -1 },
+    { conversions: -1 },
+    { revenue: -1 },
+    { impressions: 100.5 },
+    { clicks: 12.3 },
+    { conversions: 1.1 },
+    { spend: MAX_FUNNEL_VALUE + 1 },
+    { impressions: MAX_FUNNEL_VALUE + 1 },
+    { clicks: MAX_FUNNEL_VALUE + 1 },
+    { conversions: MAX_FUNNEL_VALUE + 1 },
+    { revenue: MAX_FUNNEL_VALUE + 1 },
+    { spend: Number.NaN },
+    { revenue: Number.POSITIVE_INFINITY },
+    { clicks: Number.NEGATIVE_INFINITY },
+  ];
+
+  for (const patch of invalidCases) {
+    assert.equal(
+      calculateFunnel({ ...DEFAULT_FUNNEL_INPUT, ...patch }),
+      null,
+      `Expected null for patch ${JSON.stringify(patch)}`,
+    );
+  }
+});
+
+test('buildFunnelCsv produces RFC-4180 CSV with escaping and N/A handling', () => {
+  const defaultMetrics = calculateFunnel(DEFAULT_FUNNEL_INPUT);
+  assert.notEqual(defaultMetrics, null);
+  if (!defaultMetrics) return;
+
+  const csvDefault = buildFunnelCsv(DEFAULT_FUNNEL_INPUT, defaultMetrics, {
+    metric: 'Metric, "Name"',
+    value: 'Value',
+    cpm: 'CPM',
+    ctr: 'CTR (%)',
+    cpc: 'CPC',
+    roas: 'ROAS',
+    profit: 'Net profit',
+    roi: 'ROI (%)',
+  });
+
+  const lines = csvDefault.split('\r\n');
+  assert.equal(lines[0], '"Metric, ""Name""",Value');
+  assert(lines.includes('CPM,12.50'));
+  assert(lines.includes('CTR (%),2.00'));
+  assert(lines.includes('CPC,0.625'));
+  assert(lines.includes('ROAS,3.84'));
+  assert(lines.includes('Net profit,7100.00'));
+  assert(lines.includes('ROI (%),284.00'));
+
+  const zeroInput: FunnelInput = {
+    spend: 0,
+    impressions: 0,
+    clicks: 0,
+    conversions: 0,
+    revenue: 0,
+  };
+  const zeroMetrics = calculateFunnel(zeroInput);
+  assert.notEqual(zeroMetrics, null);
+  if (!zeroMetrics) return;
+
+  const csvZero = buildFunnelCsv(zeroInput, zeroMetrics, {
+    cpm: 'CPM',
+    roas: 'ROAS',
+    notApplicable: 'N/A',
+  });
+  const zeroLines = csvZero.split('\r\n');
+  assert(zeroLines.includes('CPM,N/A'));
+  assert(zeroLines.includes('ROAS,N/A'));
+});

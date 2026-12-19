@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 26 |
+| Published apps | 32 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 26 |
-| Ideas without a mapped shipped app | 474 |
+| Ideas related to shipped apps | 32 |
+| Ideas without a mapped shipped app | 468 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -53,6 +53,12 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Duotone photo filter | [/duotone-photo-filter](https://runlumi.app/webapps/duotone-photo-filter) · [manifest](../src/apps/duotone-photo-filter/meta.ts) | Images & graphics | Published | EN, VI | [#77](#idea-77) |
 | Pixel art converter | [/pixel-art-converter](https://runlumi.app/webapps/pixel-art-converter) · [manifest](../src/apps/pixel-art-converter/meta.ts) | Images & graphics | Published | EN, VI | [#78](#idea-78) |
 | Printable calendar PDF | [/printable-calendar-generator](https://runlumi.app/webapps/printable-calendar-generator) · [manifest](../src/apps/printable-calendar-generator/meta.ts) | PDF & documents | Published | EN, VI | [#44](#idea-44) |
+| HTML tag stripper | [/html-tag-stripper](https://runlumi.app/webapps/html-tag-stripper) · [manifest](../src/apps/html-tag-stripper/meta.ts) | Text & writing | Published | EN, VI | [#261](#idea-261) |
+| Marketing funnel calculator | [/marketing-funnel-calculator](https://runlumi.app/webapps/marketing-funnel-calculator) · [manifest](../src/apps/marketing-funnel-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#335](#idea-335) |
+| Oven & air fryer converter | [/oven-temp-converter](https://runlumi.app/webapps/oven-temp-converter) · [manifest](../src/apps/oven-temp-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#378](#idea-378) |
+| HMAC generator & verifier | [/hmac-generator](https://runlumi.app/webapps/hmac-generator) · [manifest](../src/apps/hmac-generator/meta.ts) | Security & privacy | Published | EN, VI | [#173](#idea-173) |
+| Ring size converter | [/ring-size-converter](https://runlumi.app/webapps/ring-size-converter) · [manifest](../src/apps/ring-size-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#400](#idea-400) |
+| Regex tester | [/regex-tester](https://runlumi.app/webapps/regex-tester) · [manifest](../src/apps/regex-tester/meta.ts) | Developer & data | Published | EN, VI | [#166](#idea-166) |
 
 ## Idea backlog
 
@@ -249,14 +255,14 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-163"></a>163 | Base64 Text & File Encoder / Decoder | Idea | Not built |
 | <a id="idea-164"></a>164 | URL Percent Encoder / Decoder & Query String Parser | Idea | Not built |
 | <a id="idea-165"></a>165 | HTML Entity Encoder / Decoder | Idea | Not built |
-| <a id="idea-166"></a>166 | Interactive Regex Tester, Debugger & Cheatsheet | Idea | Not built |
+| <a id="idea-166"></a>166 | Interactive Regex Tester, Debugger & Cheatsheet | [Covered](../src/apps/regex-tester/meta.ts) — Covered by the shipped Regex tester | EN, VI in existing tool |
 | <a id="idea-167"></a>167 | Cron Expression Human-Readable Explainer & Next-Runs Preview | Idea | Not built |
 | <a id="idea-168"></a>168 | Side-by-Side Text & Code Diff Checker | Idea | Not built |
 | <a id="idea-169"></a>169 | JSON Semantic Diff Viewer (Ignore Key Order) | Idea | Not built |
 | <a id="idea-170"></a>170 | UUID v4 / v7 & ULID Bulk Generator | Idea | Not built |
 | <a id="idea-171"></a>171 | NanoID & Random Cryptographic API Key Generator | Idea | Not built |
 | <a id="idea-172"></a>172 | SHA-256 / SHA-512 / MD5 File Checksum Verifier | Idea | Not built |
-| <a id="idea-173"></a>173 | HMAC Signature Generator & Verifier | Idea | Not built |
+| <a id="idea-173"></a>173 | HMAC Signature Generator & Verifier | [Covered](../src/apps/hmac-generator/meta.ts) — Covered by the shipped HMAC generator & verifier | EN, VI in existing tool |
 | <a id="idea-174"></a>174 | Bcrypt / Argon2 Hash Tester (WASM) | Idea | Not built |
 | <a id="idea-175"></a>175 | Unix Timestamp to Human Date & ISO-8601 Converter | Idea | Not built |
 | <a id="idea-176"></a>176 | IPv4 / IPv6 Subnet & CIDR Range Calculator | Idea | Not built |
@@ -354,7 +360,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-258"></a>258 | Add Prefix / Suffix to Every Line in Bulk | Idea | Not built |
 | <a id="idea-259"></a>259 | Extract All Email Addresses from Raw Text | Idea | Not built |
 | <a id="idea-260"></a>260 | Extract All URLs & Domains from Raw Text | Idea | Not built |
-| <a id="idea-261"></a>261 | Strip HTML Tags to Clean Plain Text | Idea | Not built |
+| <a id="idea-261"></a>261 | Strip HTML Tags to Clean Plain Text | [Covered](../src/apps/html-tag-stripper/meta.ts) — Covered by the shipped HTML tag stripper | EN, VI in existing tool |
 | <a id="idea-262"></a>262 | Rich Text / Word Doc Paste to Clean Markdown Converter | Idea | Not built |
 | <a id="idea-263"></a>263 | Markdown to Clean HTML Previewer & Exporter | [Covered](../src/apps/markdown-to-html/meta.ts) — Covered by the shipped Markdown to Clean HTML tool | EN, VI in existing tool |
 | <a id="idea-264"></a>264 | Markdown Live Split-Screen Distraction-Free Editor | Idea | Not built |
@@ -433,7 +439,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-332"></a>332 | Print-on-Demand (POD) Shirt & Merch Profit Calculator | Idea | Not built |
 | <a id="idea-333"></a>333 | App Store / Google Play 15% vs. 30% Net Revenue Calculator | Idea | Not built |
 | <a id="idea-334"></a>334 | ROAS, CPA & Ad Spend Break-Even Calculator | Idea | Not built |
-| <a id="idea-335"></a>335 | CPM / CPC / CTR Marketing Funnel Calculator | Idea | Not built |
+| <a id="idea-335"></a>335 | CPM / CPC / CTR Marketing Funnel Calculator | [Covered](../src/apps/marketing-funnel-calculator/meta.ts) — Covered by the shipped Marketing funnel calculator | EN, VI in existing tool |
 | <a id="idea-336"></a>336 | A/B Test Statistical Significance & Sample Size Calculator | Idea | Not built |
 | <a id="idea-337"></a>337 | Email List ROI & Newsletter Sponsorship Rate Calculator | Idea | Not built |
 | <a id="idea-338"></a>338 | YouTube AdSense & Sponsorship Revenue Estimator | Idea | Not built |
@@ -481,7 +487,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-375"></a>375 | Recipe Serving Scaler (Fractions + Grams/Cups) | Idea | Not built |
 | <a id="idea-376"></a>376 | Baking Pan Size Substitution & Batter Scaling Converter | Idea | Not built |
 | <a id="idea-377"></a>377 | US Cups/Ounces to Metric Grams Ingredient Converter | [Covered](../src/apps/cups-to-grams-converter/meta.ts) — Covered by the shipped Cups to grams converter | EN, VI in existing tool |
-| <a id="idea-378"></a>378 | Oven Temperature (F/C/Gas Mark) & Air Fryer Time Converter | Idea | Not built |
+| <a id="idea-378"></a>378 | Oven Temperature (F/C/Gas Mark) & Air Fryer Time Converter | [Covered](../src/apps/oven-temp-converter/meta.ts) — Covered by the shipped Oven & air fryer converter | EN, VI in existing tool |
 | <a id="idea-379"></a>379 | Turkey / Roast Meat Thawing & Cooking Time Calculator | Idea | Not built |
 | <a id="idea-380"></a>380 | Cocktail Batch & Party Punch Scaler | Idea | Not built |
 | <a id="idea-381"></a>381 | Paint Gallons Needed by Wall Area & Coats Calculator | Idea | Not built |
@@ -503,7 +509,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-397"></a>397 | EV Charging Time & Cost per Mile Calculator | Idea | Not built |
 | <a id="idea-398"></a>398 | Moving Truck Size & Box Estimator | Idea | Not built |
 | <a id="idea-399"></a>399 | Clothing & Shoe Size International Converter (US/EU/UK/JP) | Idea | Not built |
-| <a id="idea-400"></a>400 | Ring Size Printable & Diameter Converter | Idea | Not built |
+| <a id="idea-400"></a>400 | Ring Size Printable & Diameter Converter | [Covered](../src/apps/ring-size-converter/meta.ts) — Covered by the shipped Ring size converter | EN, VI in existing tool |
 
 ### 9. Education, Math, Science & Reference Tools (401–450)
 

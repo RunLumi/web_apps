@@ -1,0 +1,63 @@
+{
+  "name": "Quy đổi size nhẫn quốc tế",
+  "title": "Quy đổi size nhẫn quốc tế theo đường kính & chu vi (US, UK, EU, JP)",
+  "summary": "Quy đổi đường kính trong hoặc chu vi ngón tay sang size nhẫn US, UK, EU/ISO và Nhật/Trung.",
+  "description": "Tra cứu nhanh size nhẫn chuẩn US, UK/AU, EU/ISO và Nhật Bản/Trung Quốc từ đường kính trong hoặc chu vi ngón tay theo milimét, kèm hướng dẫn đo bằng giấy và bảng quy đổi đầy đủ.",
+  "keywords": "quy đổi size nhẫn đường kính trong chu vi ngón tay size nhẫn US UK EU Nhật Bản bảng đo nhẫn mm",
+  "steps": [
+    "Chọn cách tra cứu theo đường kính trong của nhẫn (mm), chu vi ngón tay (mm) hoặc theo size US.",
+    "Nhập số đo milimét (đường kính 12–25 mm hoặc chu vi 38–80 mm) hoặc chọn size US muốn đối chiếu.",
+    "Xem ngay size US, UK, EU/ISO và Nhật/Trung tương ứng, đối chiếu dòng được tô sáng trong bảng và sao chép kết quả."
+  ],
+  "example": "Nhẫn có đường kính trong 17,3 mm tương ứng với chu vi 54,4 mm và quy đổi ra size US 7, UK N 1/2, EU 54 và Nhật/Trung 14.",
+  "faqs": [
+    {
+      "q": "Cách đo size nhẫn chính xác bằng dải giấy hoặc nhẫn có sẵn như thế nào?",
+      "a": "Để đo ngón tay, hãy cắt một dải giấy không co giãn rộng khoảng 5 mm, quấn vừa khít quanh gốc ngón tay, đánh dấu điểm giao nhau rồi đo chiều dài bằng thước milimét để lấy chu vi. Nếu có nhẫn vừa tay, đặt nhẫn lên thước và đo đường kính lọt lòng bên trong (không tính độ dày vỏ nhẫn)."
+    },
+    {
+      "q": "Vì sao không nên ướm trực tiếp nhẫn lên vòng tròn trên màn hình chưa hiệu chỉnh?",
+      "a": "Mỗi màn hình và máy in có mật độ điểm ảnh (DPI) và tỷ lệ thu phóng khác nhau, nên vòng tròn hiển thị có thể sai lệch 10–20% so với kích thước thật. Việc đo bằng thước milimét vật lý giúp tránh sai số tỷ lệ màn hình."
+    },
+    {
+      "q": "Nên chọn size nào nếu số đo nằm giữa hai cỡ nhẫn?",
+      "a": "Kích thước ngón tay thay đổi nhẹ theo nhiệt độ và thời điểm trong ngày, đồng thời nhẫn bản rộng (từ 6 mm trở lên) thường ôm chặt hơn nhẫn bản mảnh. Hãy đo vào cuối ngày ở nhiệt độ phòng, kiểm tra độ lọt qua khớp ngón tay và ưu tiên tăng thêm nửa size với nhẫn bản to."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Số đo & cách tra cứu",
+    "modeLabel": "Cách tra cứu",
+    "modeDiameter": "Theo đường kính trong (mm)",
+    "modeCircumference": "Theo chu vi trong (mm)",
+    "modeUs": "Theo size US",
+    "diameterLabel": "Đường kính trong (mm)",
+    "circumferenceLabel": "Chu vi trong (mm)",
+    "usSelectLabel": "Size nhẫn US / Canada",
+    "sizingNoteHeading": "Mẹo đo & lưu ý hiệu chỉnh DPI",
+    "sizingNotePaper": "Dùng thước milimét đo đường kính lọt lòng của chiếc nhẫn đang đeo vừa, hoặc quấn dải giấy quanh gốc ngón tay, đánh dấu điểm giao rồi đo chiều dài theo mm.",
+    "sizingNoteDpi": "Mật độ điểm ảnh (DPI) màn hình và tỷ lệ in ấn khác nhau tùy thiết bị—hãy luôn đối chiếu bằng thước milimét thật thay vì ướm trực tiếp lên màn hình chưa hiệu chỉnh.",
+    "errorDiameter": "Vui lòng nhập đường kính trong từ 12 đến 25 mm.",
+    "errorCircumference": "Vui lòng nhập chu vi trong từ 38 đến 80 mm.",
+    "errorUs": "Vui lòng chọn size US hợp lệ từ 3 đến 13.",
+    "resultHeading": "Size nhẫn quốc tế gần nhất",
+    "noMatchPrompt": "Hãy nhập số đo hợp lệ ở cột bên trái để xem size nhẫn quốc tế tương ứng.",
+    "measuredCalcLabel": "Quy đổi từ số đo bạn nhập (đường kính / chu vi)",
+    "labelDiameter": "Đường kính trong",
+    "labelCircumference": "Chu vi trong",
+    "labelUs": "US / Canada",
+    "labelUk": "UK / Úc",
+    "labelEu": "EU / ISO",
+    "labelJp": "Nhật / Trung",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "Bảng quy đổi size nhẫn quốc tế (US 3–13)",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "Nhật / Trung",
+    "colDiameter": "Đường kính (mm)",
+    "colCircumference": "Chu vi (mm)"
+  }
+}

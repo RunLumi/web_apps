@@ -1,0 +1,63 @@
+{
+  "name": "Ring size converter",
+  "title": "International ring size chart, diameter & circumference converter",
+  "summary": "Convert inside ring diameter or finger circumference into US, UK, EU/ISO, and JP/CN ring sizes.",
+  "description": "Find your exact US, UK/AU, EU/ISO, and Japan/China ring size from inside diameter or finger circumference in millimeters, with paper-strip sizing tips and a full international chart.",
+  "keywords": "ring size converter chart diameter circumference US UK EU ISO JP printable ring sizer mm",
+  "steps": [
+    "Choose whether to look up by inside ring diameter (mm), finger circumference (mm), or US size.",
+    "Enter your millimeter measurement (12–25 mm diameter or 38–80 mm circumference) or select a US size.",
+    "Read the closest US, UK, EU/ISO, and Japan/China sizes, check the highlighted reference row, and copy the summary."
+  ],
+  "example": "An inside ring diameter of 17.3 mm matches a 54.4 mm circumference and converts to US 7, UK N 1/2, EU 54, and JP 14.",
+  "faqs": [
+    {
+      "q": "How do I measure ring size accurately with a strip of paper or an existing ring?",
+      "a": "To measure a finger, wrap a non-stretchy 5 mm paper strip snugly around the base, mark where it overlaps, and measure the length in millimeters for circumference. To measure an existing ring, place it flat on a ruler and measure the inner edge-to-edge diameter without including the metal band."
+    },
+    {
+      "q": "Why should I not rely on uncalibrated on-screen printable ring circles?",
+      "a": "Screens and printers use different DPI scaling and zoom settings, so a circle displayed on screen can be 10–20% larger or smaller than true millimeters unless calibrated against a physical ruler or credit card. Measuring directly with a physical millimeter ruler avoids scaling errors."
+    },
+    {
+      "q": "What should I consider if my measurement falls between two sizes?",
+      "a": "Finger size fluctuates with temperature, hydration, and time of day, and wide bands (6 mm or more) fit tighter than thin bands. Measure at room temperature at the end of the day, make sure the ring clears your knuckle, and round up half a size for wider bands."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Measurement & lookup mode",
+    "modeLabel": "Lookup mode",
+    "modeDiameter": "By inside diameter (mm)",
+    "modeCircumference": "By inside circumference (mm)",
+    "modeUs": "By US size",
+    "diameterLabel": "Inside diameter (mm)",
+    "circumferenceLabel": "Inside circumference (mm)",
+    "usSelectLabel": "US / Canada ring size",
+    "sizingNoteHeading": "Quick sizing & calibration note",
+    "sizingNotePaper": "Measure an existing ring's inner edge-to-edge diameter with a millimeter ruler, or wrap a snug strip of paper around your finger and measure the marked length in mm.",
+    "sizingNoteDpi": "Screen DPI and printer scaling vary across devices—always verify physical measurements with a real millimeter ruler instead of guessing from an uncalibrated screen.",
+    "errorDiameter": "Enter an inside diameter between 12 and 25 mm.",
+    "errorCircumference": "Enter an inside circumference between 38 and 80 mm.",
+    "errorUs": "Select a valid US ring size between 3 and 13.",
+    "resultHeading": "Closest international ring size",
+    "noMatchPrompt": "Enter a valid measurement on the left to highlight the closest international ring size.",
+    "measuredCalcLabel": "Calculated from your input (diameter / circumference)",
+    "labelDiameter": "Inside diameter",
+    "labelCircumference": "Inside circumference",
+    "labelUs": "US / Canada",
+    "labelUk": "UK / Australia",
+    "labelEu": "EU / ISO",
+    "labelJp": "Japan / China",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "International ring size chart (US 3–13)",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "Diameter (mm)",
+    "colCircumference": "Circumference (mm)"
+  }
+}
