@@ -1,6 +1,6 @@
 # Growing a useful catalog
 
-A person should land on a working tool, complete one task and leave with the result. The build can accommodate a large directory. Demand for each tool remains an open question.
+A person should land on a working tool, complete one task and leave with the result. The build can accommodate a large directory. Demand for each tool remains an open question. The [app registry](APP_REGISTRY.md) tracks published tools and the uncommitted idea backlog.
 
 ## First week after launch
 

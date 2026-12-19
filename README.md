@@ -66,4 +66,4 @@ npm run test:scale
 - The optional scale test builds 1,000 additional synthetic apps in a temporary checkout. It measures catalog and routing capacity. It does not model large media binaries, real user traffic or acquisition.
 - The site emits canonical and language alternates, Schema.org WebApplication and breadcrumb data, catalog ItemLists, 1200 × 630 branded social previews and a [scoped sitemap](https://runlumi.app/webapps/sitemap.xml).
 
-Read [deployment and rollback](docs/DEPLOYMENT.md), [the roadmap](docs/ROADMAP.md) and [contributor guidance](AGENTS.md). The Lumi marks are owned by CLOUDJET SOLUTIONS PTE. LTD. See the [original notice](public/brand/NOTICE.md). Dependency license notices are bundled at `/webapps/notices.txt`.
+Read the [app registry](docs/APP_REGISTRY.md), [deployment and rollback](docs/DEPLOYMENT.md), [the roadmap](docs/ROADMAP.md) and [contributor guidance](AGENTS.md). The Lumi marks are owned by CLOUDJET SOLUTIONS PTE. LTD. See the [original notice](public/brand/NOTICE.md). Dependency license notices are bundled at `/webapps/notices.txt`.
