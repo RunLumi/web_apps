@@ -1,0 +1,81 @@
+{
+  "name": "Trình tạo trích dẫn APA / MLA / Chicago",
+  "title": "Tạo trích dẫn chuẩn APA 7, MLA 9, Chicago 17 và xuất BibTeX",
+  "summary": "Định dạng nguồn trang web, sách và bài báo khoa học sang APA 7, MLA 9, Chicago 17 và BibTeX.",
+  "description": "Tạo trích dẫn học thuật chuẩn xác ngay trên trình duyệt theo APA 7, MLA 9, Chicago 17 và BibTeX. Hỗ trợ tối đa 5 tác giả, số tập, số phát hành, số trang, DOI, xem trước trích dẫn trong bài và tải về tệp danh mục.",
+  "keywords": "tạo trích dẫn apa 7 mla 9 chicago 17 bibtex tài liệu tham khảo học thuật",
+  "steps": [
+    "Chọn loại nguồn (Trang web, Sách hoặc Bài báo tạp chí) rồi nhập tối đa 5 tác giả với tên và họ.",
+    "Điền tiêu đề, tên trang web hoặc tạp chí, năm xuất bản, tập/số/trang đối với bài báo cùng URL hoặc DOI.",
+    "Chuyển qua lại giữa APA 7, MLA 9, Chicago 17 và BibTeX để kiểm tra mục tham khảo lẫn trích dẫn trong bài rồi sao chép hoặc tải xuống."
+  ],
+  "example": "Khi trích dẫn bài báo năm 2024 \"Structured Prompting for Reliable Code Synthesis\" của Elena Rostova và Marcus Chen trên Journal of Applied Computing, tập 18, số 4, trang 210-224 (DOI 10.1145/3601234.3601299), chuẩn APA 7 cho ra \"Rostova, E., & Chen, M. (2024). Structured Prompting for Reliable Code Synthesis. Journal of Applied Computing, 18(4), 210-224. https://doi.org/10.1145/3601234.3601299\", trích dẫn trong bài \"(Rostova & Chen, 2024)\" và khóa BibTeX @article{rostova2024structured}.",
+  "faqs": [
+    {
+      "q": "Cách trình bày nhiều tác giả khác nhau thế nào giữa APA 7, MLA 9 và Chicago 17?",
+      "a": "APA 7 viết tắt tên kèm dấu & trước tác giả cuối trong danh mục tham khảo và dùng et al. từ 3 tác giả trở lên khi trích dẫn trong bài. MLA 9 viết đầy đủ họ tên và rút gọn bằng et al. từ 3 tác giả trở lên. Chicago 17 liệt kê toàn bộ tác giả trong mục tài liệu tham khảo với từ 'and' trước người cuối."
+    },
+    {
+      "q": "Nếu trang web hoặc báo cáo không ghi tên tác giả thì xử lý ra sao?",
+      "a": "Bạn chỉ cần xóa các dòng tác giả hoặc để trống. Công cụ sẽ tự động đưa tiêu đề lên đầu mục tham khảo và dùng tiêu đề rút gọn cho trích dẫn trong bài theo APA và MLA."
+    },
+    {
+      "q": "Tôi nên nhập mã DOI rút gọn hay đường dẫn DOI đầy đủ?",
+      "a": "Cả hai đều được. Dù bạn dán 10.1145/3601234.3601299 hay https://doi.org/10.1145/3601234.3601299, công cụ sẽ chuẩn hóa thành liên kết https://doi.org/... cho APA, MLA và Chicago, đồng thời giữ mã DOI gốc trong BibTeX."
+    }
+  ],
+  "ui": {
+    "formHeading": "Thông tin nguồn trích dẫn",
+    "loadExample": "Dùng ví dụ",
+    "clear": "Xóa hết",
+    "sourceType": "Loại nguồn",
+    "typeWebsite": "Trang web",
+    "typeBook": "Sách",
+    "typeJournal": "Bài báo tạp chí",
+    "authorsHeading": "Tác giả (tối đa 5)",
+    "addAuthor": "Thêm tác giả",
+    "removeAuthor": "Xóa",
+    "authorFirst": "Tên & tên đệm",
+    "authorFirstPlaceholder": "Elena",
+    "authorLast": "Họ",
+    "authorLastPlaceholder": "Rostova",
+    "authorsLimitNote": "Đã đạt tối đa 5 tác giả.",
+    "noAuthorsNote": "Chưa nhập tác giả—trích dẫn sẽ bắt đầu bằng tiêu đề.",
+    "titleLabel": "Tiêu đề",
+    "titlePlaceholder": "Structured Prompting for Reliable Code Synthesis",
+    "containerWebsite": "Tên trang web",
+    "containerBook": "Bộ sách hoặc tuyển tập (tùy chọn)",
+    "containerJournal": "Tên tạp chí",
+    "containerPlaceholderWebsite": "MDN Web Docs",
+    "containerPlaceholderBook": "Tủ sách Khoa học Máy tính",
+    "containerPlaceholderJournal": "Journal of Applied Computing",
+    "publisherLabel": "Nhà xuất bản",
+    "publisherPlaceholder": "NXB Giáo dục",
+    "yearLabel": "Năm",
+    "yearPlaceholder": "2024",
+    "monthDayLabel": "Tháng & ngày",
+    "monthDayPlaceholder": "May 14",
+    "volumeLabel": "Tập (Vol.)",
+    "volumePlaceholder": "18",
+    "issueLabel": "Số (Issue)",
+    "issuePlaceholder": "4",
+    "pagesLabel": "Trang",
+    "pagesPlaceholder": "210-224",
+    "urlLabel": "URL",
+    "urlPlaceholder": "https://example.org/article",
+    "doiLabel": "DOI",
+    "doiPlaceholder": "10.1145/3601234.3601299",
+    "accessedDateLabel": "Ngày truy cập",
+    "accessedDatePlaceholder": "October 12, 2024",
+    "outputHeading": "Kết quả trích dẫn",
+    "styleApa": "APA 7",
+    "styleMla": "MLA 9",
+    "styleChicago": "Chicago 17",
+    "styleBibtex": "BibTeX",
+    "referenceLabel": "Mục tài liệu tham khảo",
+    "inTextLabel": "Trích dẫn trong bài",
+    "emptyOutput": "Hãy nhập tiêu đề nguồn để tạo trích dẫn.",
+    "errorMissingTitle": "Cần nhập tiêu đề nguồn để tạo trích dẫn.",
+    "errorInvalidUrl": "URL nên bắt đầu bằng http:// hoặc https://."
+  }
+}

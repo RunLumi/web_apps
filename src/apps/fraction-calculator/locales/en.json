@@ -1,0 +1,65 @@
+{
+  "name": "Fraction Simplifier & Calculator",
+  "title": "Fraction simplifier, mixed-number converter & exact calculator",
+  "summary": "Reduce fractions by GCD, convert mixed numbers, and compute exact arithmetic.",
+  "description": "Simplify fractions to lowest terms, convert between improper fractions and mixed numbers, view decimal and percentage values, and add, subtract, multiply, or divide with exact BigInt precision.",
+  "keywords": "fraction simplifier mixed number calculator reduce fraction gcd lcd decimal percent arithmetic",
+  "steps": [
+    "Choose Simplify & Convert mode or Add / Subtract / Multiply / Divide mode.",
+    "Enter a numerator, denominator, and optional whole number—or pick a quick preset example.",
+    "Review the simplified fraction, mixed number, decimal, percentage, GCD, and step-by-step breakdown, then copy the summary."
+  ],
+  "example": "Simplifying 48/64 divides both terms by GCD = 16 to give 3/4 (0.75 or 75%). Converting 17/6 gives the mixed number 2 5/6. Adding 3/4 + 5/6 uses LCD = 12: 9/12 + 10/12 = 19/12 = 1 7/12.",
+  "faqs": [
+    {
+      "q": "How does this calculator keep fraction math exact?",
+      "a": "All fraction reductions and arithmetic use exact BigInt integer arithmetic up to ±1,000,000,000,000, avoiding floating-point rounding errors. Negative mixed numbers such as -2 1/3 correctly convert to -7/3."
+    },
+    {
+      "q": "When does a fraction convert to a mixed number?",
+      "a": "An improper fraction whose absolute numerator is greater than its denominator—and is not a whole integer—can be written as a mixed number. For example, 17 ÷ 6 = 2 remainder 5, so 17/6 = 2 5/6."
+    },
+    {
+      "q": "What is the difference between GCD and LCD?",
+      "a": "The Greatest Common Divisor (GCD) is the largest integer dividing both numerator and denominator, used to simplify a fraction. The Least Common Denominator (LCD) is the smallest shared denominator used to add or subtract two fractions."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Calculator mode",
+    "modeSimplify": "Simplify & Convert",
+    "modeArithmetic": "Add / Subtract / Multiply / Divide",
+    "presetsLabel": "Quick examples",
+    "inputFraction": "Fraction",
+    "fractionA": "Fraction A",
+    "fractionB": "Fraction B",
+    "wholeOptional": "Whole (optional)",
+    "wholePlaceholder": "0",
+    "numerator": "Numerator",
+    "denominator": "Denominator",
+    "operator": "Operation",
+    "opAdd": "+ Add",
+    "opSub": "− Subtract",
+    "opMul": "× Multiply",
+    "opDiv": "÷ Divide",
+    "resultHeading": "Result",
+    "simplifiedFraction": "Simplified fraction",
+    "mixedNumber": "Mixed number",
+    "decimal": "Decimal",
+    "percentage": "Percentage",
+    "gcdLabel": "Greatest common divisor (GCD)",
+    "lcdLabel": "Least common denominator (LCD)",
+    "stepsHeading": "Step-by-step",
+    "stepConvertMixed": "Convert mixed number {raw} to improper fraction {frac}.",
+    "stepSimplifyGcd": "Divide numerator and denominator of {raw} by GCD = {gcd} to get {reduced}.",
+    "stepAlreadyReduced": "{raw} is already in lowest terms (GCD = 1).",
+    "stepToMixed": "Convert improper fraction {reduced} to mixed number {mixed}.",
+    "stepCommonDen": "Rewrite {a} and {b} with common denominator LCD = {lcd}: {scaledA} {op} {scaledB} = {raw}.",
+    "stepMultiply": "Multiply numerators and denominators: {a} × {b} = {raw}.",
+    "stepDivide": "Multiply by the reciprocal of {b}: {a} × {recip} = {raw}.",
+    "stepIntegerNote": "The simplified value equals the integer {reduced}.",
+    "errorInvalidInteger": "Enter valid integers up to ±1,000,000,000,000.",
+    "errorZeroDen": "Denominator cannot be 0.",
+    "errorDivZero": "Cannot divide by zero.",
+    "errorOverflow": "Result exceeds the 1,000,000,000,000 limit."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Tính lợi nhuận lướt sóng nhà theo quy tắc 70%",
+  "title": "Tính giá mua tối đa (quy tắc 70%), chi phí sửa chữa & lợi nhuận lướt sóng nhà",
+  "summary": "Tính giá chào mua tối đa (MAO) theo quy tắc 70%, dự toán sửa chữa, chi phí vay, lợi nhuận ròng, Cash-on-Cash ROI và giá bán hòa vốn.",
+  "description": "Đánh giá thương vụ mua sửa bán lại bất động sản ngay trên trình duyệt. Kiểm tra quy tắc 70%, tính lãi vay ngắn hạn chỉ trả lãi, điểm phí vay, chi phí nắm giữ, vốn tự có cần chuẩn bị, ROI quy năm và xuất file CSV.",
+  "keywords": "lướt sóng nhà quy tắc 70 phần trăm mao mua sửa bán lại bất động sản roi chi phí sửa chữa giá hòa vốn arv",
+  "steps": [
+    "Nhập giá trị sau sửa chữa dự kiến (ARV), giá mua mục tiêu và ngân sách sửa chữa cải tạo.",
+    "Thiết lập thời gian nắm giữ, chi phí duy trì hàng tháng, tỷ lệ phí mua/bán và điều kiện khoản vay.",
+    "Xem trạng thái quy tắc 70%, lợi nhuận ròng, vốn mặt cần có, các chỉ số ROI rồi tải về hoặc sao chép bảng CSV."
+  ],
+  "example": "Với ARV $400.000, giá mua $220.000 và chi phí sửa chữa $55.000, mức giá mua tối đa (MAO) theo quy tắc 70% là $400.000 × 70% − $55.000 = $225.000 (đạt chuẩn, thấp hơn MAO $5.000). Nếu vay 80% ($176.000, trả trước $44.000) lãi suất 10%/năm trong 6 tháng ($8.800 tiền lãi) cộng 2% phí khởi tạo ($3.520), chi phí nắm giữ $7.200 ($1.200/tháng), phí mua 3% ($6.600) và phí bán 8% ($32.000), tổng chi phí dự án là $333.120 và vốn tiền mặt cần có là $125.120—cho lợi nhuận ròng $66.880, ROI tổng dự án 20,08%, Cash-on-Cash ROI 53,45% (quy năm 106,91%) và ARV hòa vốn $327.304,35.",
+  "faqs": [
+    {
+      "q": "Quy tắc 70% khi đầu tư mua sửa bán nhà là gì?",
+      "a": "Quy tắc 70% khuyên nhà đầu tư không nên trả giá mua vượt quá 70% giá trị sau sửa chữa (ARV) trừ đi chi phí cải tạo. Khoảng đệm 30% còn lại dùng để bù đắp phí giao dịch hai đầu, chi phí nắm giữ, lãi vay và biên lợi nhuận kỳ vọng."
+    },
+    {
+      "q": "Công cụ tính khoản vay ngắn hạn (bridge/hard-money) như thế nào?",
+      "a": "Công cụ áp dụng cách tính trả lãi định kỳ phổ biến cho vay sửa nhà: tiền lãi = số tiền vay × lãi suất năm × (số tháng nắm giữ / 12), cộng phí điểm vay tính trên dư nợ vay. Nếu bạn mua 100% bằng tiền mặt, chỉ cần đặt tỷ lệ vay về 0%."
+    },
+    {
+      "q": "ARV hòa vốn là gì và dùng để làm gì?",
+      "a": "ARV hòa vốn là mức giá bán lại tối thiểu giúp thu hồi đủ giá mua, chi phí sửa chữa, phí mua, chi phí nắm giữ và tài chính sau khi đã trừ phí bán nhà. So sánh ARV kỳ vọng với ARV hòa vốn giúp bạn đo lường vùng an toàn nếu thị trường biến động."
+    }
+  ],
+  "ui": {
+    "dealRehabSection": "Thương vụ & sửa chữa",
+    "holdingClosingSection": "Chi phí nắm giữ & giao dịch",
+    "financingSection": "Vay vốn tài trợ",
+    "analysisSummary": "Tóm tắt hiệu quả lướt sóng",
+    "costBreakdown": "Chi tiết chi phí & khoản vay",
+    "arv": "Giá trị sau sửa chữa (ARV)",
+    "purchasePrice": "Giá mua",
+    "rehabCost": "Ngân sách sửa chữa",
+    "holdingMonths": "Thời gian nắm giữ (tháng)",
+    "monthlyHoldingCost": "Chi phí nắm giữ / tháng",
+    "buyClosingPct": "Phí giao dịch khi mua (%)",
+    "sellClosingPct": "Phí bán nhà (% trên ARV)",
+    "loanPct": "Tỷ lệ vay (% giá mua)",
+    "interestRatePct": "Lãi suất (%/năm)",
+    "loanPointsPct": "Phí điểm vay (%)",
+    "resetDefaults": "Khôi phục mặc định",
+    "errorInvalid": "Vui lòng nhập giá trị hợp lệ: ARV và giá mua từ 1 đến 1.000.000.000, thời gian nắm giữ 1–60 tháng, phí mua/bán 0–25%, tỷ lệ vay 0–100%, lãi suất 0–50%, điểm vay 0–15% và các khoản chi phí không âm.",
+    "netProfit": "Lợi nhuận ròng dự kiến",
+    "rule70Status": "Trạng thái quy tắc 70%",
+    "passBadge": "Đạt chuẩn",
+    "overMaoBadge": "Vượt MAO",
+    "mao70": "Giá mua tối đa (MAO 70%)",
+    "vsMaoDelta": "Chênh lệch so với MAO",
+    "cashRequired": "Tổng tiền mặt cần chuẩn bị",
+    "roiPct": "ROI tổng dự án",
+    "cashOnCashRoiPct": "Cash-on-Cash ROI",
+    "annualizedRoiPct": "ROI quy năm",
+    "breakEvenArv": "ARV hòa vốn",
+    "notApplicable": "Không áp dụng",
+    "costItem": "Hạng mục",
+    "amount": "Số tiền",
+    "downPayment": "Tiền trả trước",
+    "loanAmount": "Số tiền vay",
+    "buyClosingCost": "Phí giao dịch khi mua",
+    "sellClosingCost": "Phí giao dịch khi bán",
+    "totalHoldingCost": "Tổng chi phí nắm giữ",
+    "totalInterestCost": "Tiền lãi vay (chỉ trả lãi)",
+    "loanPointsCost": "Phí khởi tạo khoản vay",
+    "totalFinancingCost": "Tổng chi phí tài chính",
+    "totalProjectCost": "Tổng chi phí dự án"
+  }
+}

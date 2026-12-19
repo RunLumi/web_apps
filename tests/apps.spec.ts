@@ -265,10 +265,42 @@ test('dedupe and sort lines removes duplicates and exports cleaned txt', async (
 });
 test('llms.txt generator formats structure and exports llms.txt', async ({ page }) => {
   await open(page, '/llms-txt-generator');
-  await page.getByLabel('Site name').fill('Acme Docs');
+  await page.getByLabel('Site name', { exact: true }).fill('Acme Docs');
   await expect(page.locator('pre')).toContainText('# Acme Docs');
   const file = await download(page, /Download .txt/);
   expect(file.toString()).toContain('# Acme Docs');
+});
+test('fraction calculator simplifies and computes exact arithmetic', async ({ page }) => {
+  await open(page, '/fraction-calculator');
+  await expect(page.locator('.stat')).toHaveText('3/4');
+  await page.getByRole('button', { name: '3/4 + 5/6', exact: true }).click();
+  await expect(page.locator('.stat')).toHaveText('19/12');
+});
+test('chord transposer shifts chords and exports txt', async ({ page }) => {
+  await open(page, '/chord-transposer');
+  await page.getByLabel('Chord sheet input', { exact: true }).fill('[G]Hello [D/F#]world');
+  await expect(page.locator('pre')).toContainText('[A]Hello [E/G#]world');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toContain('[A]Hello [E/G#]world');
+});
+test('decision matrix ranks options and exports CSV', async ({ page }) => {
+  await open(page, '/decision-matrix');
+  await expect(page.locator('.stat')).toContainText('Ultrabook Air');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('Ultrabook Air');
+});
+test('citation generator switches styles and exports citations.txt', async ({ page }) => {
+  await open(page, '/citation-generator');
+  await page.getByRole('button', { name: 'BibTeX', exact: true }).click();
+  await expect(page.locator('pre')).toContainText('@');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toContain('APA');
+});
+test('house flip calculator checks 70% rule and exports CSV', async ({ page }) => {
+  await open(page, '/house-flip-calculator');
+  await expect(page.locator('.stat')).toContainText('66,880.00');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('66880.00');
 });
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {

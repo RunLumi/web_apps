@@ -1,0 +1,65 @@
+{
+  "name": "Rút gọn & Tính phân số",
+  "title": "Rút gọn phân số, đổi hỗn số và tính toán chính xác",
+  "summary": "Rút gọn phân số bằng ƯCLN, đổi sang hỗn số và cộng trừ nhân chia chính xác.",
+  "description": "Rút gọn phân số về dạng tối giản, chuyển đổi giữa phân số và hỗn số, xem số thập phân và phần trăm, đồng thời thực hiện phép tính phân số chính xác.",
+  "keywords": "rút gọn phân số hỗn số ước chung lớn nhất mẫu số chung tính phân số thập phân phần trăm",
+  "steps": [
+    "Chọn chế độ Rút gọn & Đổi dạng hoặc Cộng / Trừ / Nhân / Chia.",
+    "Nhập tử số, mẫu số và phần nguyên (nếu là hỗn số), hoặc chọn nhanh một ví dụ có sẵn.",
+    "Xem phân số tối giản, hỗn số, số thập phân, phần trăm, ƯCLN và từng bước giải rồi sao chép kết quả."
+  ],
+  "example": "Rút gọn 48/64: chia cả tử và mẫu cho ƯCLN = 16 để được 3/4 (0,75 hay 75%). Đổi 17/6 thành hỗn số 2 5/6. Cộng 3/4 + 5/6 với mẫu số chung 12: 9/12 + 10/12 = 19/12 = 1 7/12.",
+  "faqs": [
+    {
+      "q": "Máy tính này xử lý số lớn và số âm như thế nào?",
+      "a": "Mọi phép tính phân số đều dùng số nguyên lớn chính xác (BigInt) lên đến ±1.000.000.000.000 nên không bị sai số dấu phẩy động. Với hỗn số âm như -2 1/3, phần nguyên âm áp dụng cho cả hỗn số để đổi đúng thành -7/3."
+    },
+    {
+      "q": "Khi nào một phân số viết được thành hỗn số?",
+      "a": "Khi giá trị tuyệt đối của tử số lớn hơn mẫu số và phân số không phải số nguyên. Ví dụ 17/6 cho phần nguyên là 2 và số dư 5, nên viết thành 2 5/6."
+    },
+    {
+      "q": "ƯCLN và mẫu số chung nhỏ nhất khác nhau ra sao?",
+      "a": "Ước chung lớn nhất (ƯCLN) là số lớn nhất chia hết cả tử và mẫu dùng để rút gọn phân số. Mẫu số chung nhỏ nhất (BCNN của các mẫu số) là mẫu số nhỏ nhất dùng để quy đồng khi cộng hoặc trừ hai phân số."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Chế độ tính",
+    "modeSimplify": "Rút gọn & Đổi dạng",
+    "modeArithmetic": "Cộng / Trừ / Nhân / Chia",
+    "presetsLabel": "Ví dụ nhanh",
+    "inputFraction": "Phân số",
+    "fractionA": "Phân số A",
+    "fractionB": "Phân số B",
+    "wholeOptional": "Phần nguyên (tuỳ chọn)",
+    "wholePlaceholder": "0",
+    "numerator": "Tử số",
+    "denominator": "Mẫu số",
+    "operator": "Phép tính",
+    "opAdd": "+ Cộng",
+    "opSub": "− Trừ",
+    "opMul": "× Nhân",
+    "opDiv": "÷ Chia",
+    "resultHeading": "Kết quả",
+    "simplifiedFraction": "Phân số tối giản",
+    "mixedNumber": "Hỗn số",
+    "decimal": "Số thập phân",
+    "percentage": "Phần trăm",
+    "gcdLabel": "Ước chung lớn nhất (ƯCLN)",
+    "lcdLabel": "Mẫu số chung nhỏ nhất (BCNN)",
+    "stepsHeading": "Các bước tính",
+    "stepConvertMixed": "Đổi hỗn số {raw} thành phân số {frac}.",
+    "stepSimplifyGcd": "Chia cả tử số và mẫu số của {raw} cho ƯCLN = {gcd} để được {reduced}.",
+    "stepAlreadyReduced": "{raw} đã ở dạng tối giản (ƯCLN = 1).",
+    "stepToMixed": "Đổi phân số {reduced} thành hỗn số {mixed}.",
+    "stepCommonDen": "Quy đồng {a} và {b} về mẫu số chung {lcd}: {scaledA} {op} {scaledB} = {raw}.",
+    "stepMultiply": "Nhân tử với tử, mẫu với mẫu: {a} × {b} = {raw}.",
+    "stepDivide": "Nhân với phân số nghịch đảo của {b}: {a} × {recip} = {raw}.",
+    "stepIntegerNote": "Kết quả tối giản là số nguyên {reduced}.",
+    "errorInvalidInteger": "Hãy nhập số nguyên hợp lệ trong phạm vi ±1.000.000.000.000.",
+    "errorZeroDen": "Mẫu số không được bằng 0.",
+    "errorDivZero": "Không thể chia cho 0.",
+    "errorOverflow": "Kết quả vượt quá giới hạn 1.000.000.000.000."
+  }
+}
