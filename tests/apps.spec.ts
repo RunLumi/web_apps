@@ -243,14 +243,14 @@ test('markdown to HTML escapes XSS payloads and exports clean HTML', async ({ pa
 test('cups to grams converts flour and sugar and exports CSV', async ({ page }) => {
   await open(page, '/cups-to-grams-converter');
   await expect(page.locator('.stat')).toContainText('120');
-  await page.getByLabel('Amount').fill('2');
+  await page.getByLabel('Amount', { exact: true }).fill('2');
   await expect(page.locator('.stat')).toContainText('240');
   const file = await download(page, /Download .csv/);
   expect(file.toString()).toContain('240');
 });
 test('CSS text-shadow switches presets and updates output rule', async ({ page }) => {
   await open(page, '/css-text-shadow');
-  await page.getByRole('button', { name: 'Neon glow' }).click();
+  await page.getByRole('button', { name: 'Neon glow', exact: true }).click();
   await expect(page.locator('code.output')).toContainText('text-shadow:');
   await page.getByRole('button', { name: 'Add layer' }).click();
   await expect(page.locator('code.output')).toContainText(',');
