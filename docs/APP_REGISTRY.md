@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 8 |
+| Published apps | 11 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 8 |
-| Ideas without a mapped shipped app | 492 |
+| Ideas related to shipped apps | 11 |
+| Ideas without a mapped shipped app | 489 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -35,6 +35,9 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | CSS box shadow | [/css-box-shadow](https://runlumi.app/webapps/css-box-shadow) · [manifest](../src/apps/css-box-shadow/meta.ts) | Design & CSS | Published | EN, VI | [#203](#idea-203) |
 | Random teams | [/team-generator](https://runlumi.app/webapps/team-generator) · [manifest](../src/apps/team-generator/meta.ts) | Timers & productivity | Published | EN, VI | [#476](#idea-476) |
 | Running pace | [/running-pace](https://runlumi.app/webapps/running-pace) · [manifest](../src/apps/running-pace/meta.ts) | Calculators & math | Published | EN, VI | [#357](#idea-357) |
+| Diacritics stripper | [/diacritics-stripper](https://runlumi.app/webapps/diacritics-stripper) · [manifest](../src/apps/diacritics-stripper/meta.ts) | Text & writing | Published | EN, VI | [#443](#idea-443) |
+| Rental property calculator | [/rental-property-calculator](https://runlumi.app/webapps/rental-property-calculator) · [manifest](../src/apps/rental-property-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#347](#idea-347) |
+| Markdown to Clean HTML | [/markdown-to-html](https://runlumi.app/webapps/markdown-to-html) · [manifest](../src/apps/markdown-to-html/meta.ts) | Text & writing | Published | EN, VI | [#263](#idea-263) |
 
 ## Idea backlog
 
@@ -338,7 +341,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-260"></a>260 | Extract All URLs & Domains from Raw Text | Idea | Not built |
 | <a id="idea-261"></a>261 | Strip HTML Tags to Clean Plain Text | Idea | Not built |
 | <a id="idea-262"></a>262 | Rich Text / Word Doc Paste to Clean Markdown Converter | Idea | Not built |
-| <a id="idea-263"></a>263 | Markdown to Clean HTML Previewer & Exporter | Idea | Not built |
+| <a id="idea-263"></a>263 | Markdown to Clean HTML Previewer & Exporter | [Covered](../src/apps/markdown-to-html/meta.ts) — Covered by the shipped Markdown to Clean HTML tool | EN, VI in existing tool |
 | <a id="idea-264"></a>264 | Markdown Live Split-Screen Distraction-Free Editor | Idea | Not built |
 | <a id="idea-265"></a>265 | Text to URL-Friendly Slug Bulk Generator | Idea | Not built |
 | <a id="idea-266"></a>266 | Reverse Text, Upside-Down Text & Unicode Font Styler | Idea | Not built |
@@ -427,7 +430,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-344"></a>344 | Emergency Fund Target & Savings Timeline Calculator | Idea | Not built |
 | <a id="idea-345"></a>345 | Subscription Audit & Annual Leak Calculator | Idea | Not built |
 | <a id="idea-346"></a>346 | Lease vs. Buy Car Total Cost Calculator | Idea | Not built |
-| <a id="idea-347"></a>347 | Rental Property Cash Flow, Cap Rate & Cash-on-Cash Calculator | Idea | Not built |
+| <a id="idea-347"></a>347 | Rental Property Cash Flow, Cap Rate & Cash-on-Cash Calculator | [Covered](../src/apps/rental-property-calculator/meta.ts) — Covered by the shipped Rental Property Calculator | EN, VI in existing tool |
 | <a id="idea-348"></a>348 | House Flipping 70% Rule & Rehab Profit Estimator | Idea | Not built |
 | <a id="idea-349"></a>349 | Net Worth Tracker with Local JSON Export | Idea | Not built |
 | <a id="idea-350"></a>350 | Simple Double-Entry Cashflow & Runway Sheet | Idea | Not built |
@@ -533,7 +536,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-440"></a>440 | Braille Visual Translator & Learning Chart | Idea | Not built |
 | <a id="idea-441"></a>441 | International Phonetic Alphabet (IPA) Keyboard & Chart | Idea | Not built |
 | <a id="idea-442"></a>442 | Kana (Hiragana/Katakana) & Hangul Character Trainer | Idea | Not built |
-| <a id="idea-443"></a>443 | Romanization / Diacritics Stripper for Multilingual Text | Idea | Not built |
+| <a id="idea-443"></a>443 | Romanization / Diacritics Stripper for Multilingual Text | [Covered](../src/apps/diacritics-stripper/meta.ts) — Covered by the shipped Diacritics Stripper | EN, VI in existing tool |
 | <a id="idea-444"></a>444 | LaTeX Equation Live Previewer & PNG/SVG Exporter | Idea | Not built |
 | <a id="idea-445"></a>445 | Truth Table Generator for Boolean Logic Expressions | Idea | Not built |
 | <a id="idea-446"></a>446 | Venn Diagram (2-Set & 3-Set) SVG Maker | Idea | Not built |

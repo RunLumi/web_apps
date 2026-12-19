@@ -1,0 +1,74 @@
+{
+  "name": "Tính dòng tiền bất động sản cho thuê",
+  "title": "Tính dòng tiền, Cap Rate và Cash-on-Cash bất động sản cho thuê",
+  "summary": "Phân tích dòng tiền hàng tháng, NOI, Cap Rate, tỷ suất sinh lời trên vốn tự có, DSCR và GRM.",
+  "description": "Đánh giá hiệu quả đầu tư bất động sản cho thuê ngay trên trình duyệt. Tính tiền trả góp, tỷ lệ trống phòng, chi phí vận hành, NOI, Cap Rate, Cash-on-Cash, DSCR và xuất bảng CSV.",
+  "keywords": "bất động sản cho thuê dòng tiền cap rate cash on cash noi dscr grm tính lãi vay đầu tư nhà đất",
+  "steps": [
+    "Nhập giá mua, tỷ lệ trả trước, lãi suất, kỳ hạn vay cùng chi phí sang tên và sửa chữa ban đầu.",
+    "Điền tiền thuê gộp hàng tháng, tỷ lệ trống phòng dự kiến, thuế, bảo hiểm, phí quản lý chung cư, bảo trì và vận hành.",
+    "Xem dòng tiền ròng hàng tháng, Cap Rate, Cash-on-Cash, DSCR rồi tải về hoặc sao chép bảng CSV."
+  ],
+  "example": "Với căn nhà giá $300.000, trả trước 20% ($60.000), vay lãi suất 6,5%/năm trong 30 năm, cộng $9.000 phí sang tên và $6.000 sửa chữa (tổng vốn tự có $75.000): tiền thuê $2.600/tháng với 5% trống phòng cho thu nhập thực thu $2.470. Trừ $727,60 chi phí vận hành ($300 thuế, $100 bảo hiểm, $130 bảo trì, $197,60 quản lý), NOI đạt $1.742,40/tháng ($20.908,80/năm). Sau khi trừ $1.516,96 tiền vay, dòng tiền ròng còn $225,44/tháng ($2.705,24/năm), Cap Rate 6,97%, Cash-on-Cash 3,61% và DSCR 1,15.",
+  "faqs": [
+    {
+      "q": "Cap Rate khác gì với tỷ suất Cash-on-Cash?",
+      "a": "Cap Rate đo lường tỷ suất sinh lời hàng năm trên toàn bộ giá mua dựa trên thu nhập hoạt động ròng (NOI) và không tính đòn bẩy vay. Trong khi đó, Cash-on-Cash lấy dòng tiền ròng sau khi trả nợ vay chia cho tổng vốn tiền mặt bạn thực bỏ ra (tiền trả trước, phí sang tên và sửa chữa)."
+    },
+    {
+      "q": "Chỉ số DSCR tính thế nào và vì sao ngân hàng quan tâm?",
+      "a": "DSCR (hệ số khả năng trả nợ) bằng NOI hàng tháng chia cho khoản trả nợ vay hàng tháng. DSCR lớn hơn 1,00 cho thấy tài sản tự tạo đủ tiền trả nợ; nhiều bên cho vay thường yêu cầu từ 1,20 trở lên. Nếu mua 100% tiền mặt không vay, DSCR không áp dụng."
+    },
+    {
+      "q": "Chi phí bảo trì và phí quản lý được tính theo cơ sở nào?",
+      "a": "Chi phí bảo trì được trích theo phần trăm tiền thuê gộp mỗi tháng để dự phòng sửa chữa định kỳ, còn phí quản lý vận hành được tính theo phần trăm trên tiền thuê thực thu sau khi trừ tỷ lệ trống phòng."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "Mua nhà & vay vốn",
+    "rentExpenses": "Tiền thuê & chi phí vận hành",
+    "analysisSummary": "Tóm tắt hiệu quả đầu tư",
+    "monthlyAnnualBreakdown": "Chi tiết theo tháng & năm",
+    "purchasePrice": "Giá mua",
+    "downPaymentPct": "Trả trước (%)",
+    "interestRatePct": "Lãi suất (%/năm)",
+    "loanTermYears": "Kỳ hạn vay (năm)",
+    "closingCosts": "Chi phí sang tên",
+    "rehabCosts": "Chi phí sửa chữa ban đầu",
+    "monthlyRent": "Tiền thuê gộp hàng tháng",
+    "vacancyPct": "Tỷ lệ trống phòng (%)",
+    "annualTax": "Thuế nhà đất mỗi năm",
+    "annualInsurance": "Bảo hiểm mỗi năm",
+    "monthlyHoa": "Phí chung cư (HOA) / tháng",
+    "maintenancePct": "Bảo trì (% tiền thuê)",
+    "managementPct": "Quản lý (% tiền thực thu)",
+    "resetDefaults": "Khôi phục mặc định",
+    "errorInvalid": "Vui lòng nhập giá trị hợp lệ: giá mua từ 1 đến 1.000.000.000, kỳ hạn vay 1–50 năm, lãi suất 0–50%, tỷ lệ phần trăm 0–100% và các khoản chi phí không âm.",
+    "monthlyCashFlow": "Dòng tiền ròng hàng tháng",
+    "annualCashFlowLabel": "Dòng tiền ròng hàng năm",
+    "downPaymentAmount": "Tiền trả trước",
+    "loanAmount": "Số tiền vay",
+    "totalCashInvested": "Tổng vốn tự có đầu tư",
+    "capRate": "Cap Rate",
+    "cashOnCash": "Cash-on-Cash",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "Quy tắc 1% (thuê / giá)",
+    "notApplicable": "Không áp dụng",
+    "metric": "Hạng mục",
+    "monthly": "Hàng tháng",
+    "annual": "Hàng năm",
+    "grossRent": "Tiền thuê gộp",
+    "vacancyLoss": "Hao hụt trống phòng",
+    "effectiveIncome": "Thu nhập thực thu",
+    "propertyTax": "Thuế nhà đất",
+    "insurance": "Bảo hiểm",
+    "hoa": "Phí HOA",
+    "maintenance": "Bảo trì",
+    "management": "Quản lý",
+    "operatingExpenses": "Tổng chi phí vận hành",
+    "noi": "Thu nhập hoạt động ròng (NOI)",
+    "mortgagePayment": "Trả nợ vay (gốc & lãi)",
+    "cashFlow": "Dòng tiền ròng"
+  }
+}

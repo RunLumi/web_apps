@@ -1,0 +1,41 @@
+{
+  "name": "Diacritics Stripper",
+  "title": "Strip diacritics, remove accents, and romanize text in your browser",
+  "summary": "Remove accents from Vietnamese, European, Cyrillic, and Greek text or build clean URL slugs.",
+  "description": "Strip Unicode diacritics, fold special Latin letters like đ and ł, expand ligatures like ß and æ, or romanize Cyrillic and Greek text to ASCII or URL slugs offline.",
+  "keywords": "remove accents strip diacritics vietnamese ascii romanize slug unicode normalize",
+  "steps": [
+    "Paste or type multilingual text up to 500,000 characters.",
+    "Pick a mode (Plain, ASCII romanization, or URL slug) and toggle ligature expansion, lowercase, or space collapsing.",
+    "Copy the cleaned output or download it as a plain text file."
+  ],
+  "example": "Inputting \"Đà Nẵng & Straße\" (16 characters) in Plain mode with ligatures expanded produces \"Da Nang & Strasse\" (4 changed characters, 17 total), and switching to URL slug mode outputs \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Why doesn't standard Unicode NFD strip đ, ł, or ø?",
+      "a": "Unicode NFD only separates combining accent marks from base letters. Barred or slashed letters such as Vietnamese đ, Polish ł, and Nordic ø are single codepoints, so this tool folds them explicitly to d, l, and o."
+    },
+    {
+      "q": "What is the difference between Plain, ASCII, and URL slug modes?",
+      "a": "Plain mode removes accents while keeping punctuation, symbols, and non-Latin scripts. ASCII mode also romanizes Cyrillic and Greek letters and drops remaining non-ASCII symbols. URL slug mode turns each line into lowercase alphanumeric words joined by hyphens."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Text to clean",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "placeholder": "Paste multilingual text here…",
+    "modeLabel": "Output mode",
+    "modePlain": "Strip diacritics (keep symbols)",
+    "modeAscii": "ASCII romanization (Latin + Cyrillic/Greek)",
+    "modeSlug": "URL slug (lowercase with hyphens)",
+    "expandLigatures": "Expand ligatures (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Convert to lowercase",
+    "collapseSpaces": "Collapse extra spaces",
+    "outputHeading": "Cleaned text",
+    "changedChars": "changed",
+    "characters": "characters",
+    "emptyPrompt": "Paste text to strip diacritics.",
+    "errorLimit": "Text is too long (maximum 500,000 characters)."
+  }
+}

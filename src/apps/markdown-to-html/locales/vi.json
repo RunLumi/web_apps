@@ -1,0 +1,45 @@
+{
+  "name": "Markdown sang HTML sạch",
+  "title": "Chuyển Markdown sang HTML sạch, an toàn trên trình duyệt",
+  "summary": "Xem trước Markdown an toàn và xuất mã HTML chuẩn.",
+  "description": "Dán hoặc soạn Markdown để xem trước tiêu đề, danh sách việc cần làm, khối mã và bảng GFM, rồi sao chép hoặc tải HTML sạch đã thoát mã độc.",
+  "keywords": "markdown sang html xem trước làm sạch bảng gfm danh sách công cụ viết",
+  "steps": [
+    "Nhập hoặc dán tối đa 500.000 ký tự Markdown gồm tiêu đề, danh sách, khối mã và bảng GFM.",
+    "Bật tùy chọn thêm id cho tiêu đề hoặc bọc kết quả trong khung tài liệu HTML5 hoàn chỉnh.",
+    "Kiểm tra bản xem trước trực quan hoặc mã nguồn HTML, sau đó sao chép hoặc tải tệp .html."
+  ],
+  "example": "Khi nhập \"# Release Notes\" cùng \"Ship **safe** [docs](https://runlumi.app).\" và bật id tiêu đề, kết quả tạo ra <h1 id=\"release-notes\">Release Notes</h1> và <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 tiêu đề, 5 từ).",
+  "faqs": [
+    {
+      "q": "Thẻ HTML thô và liên kết độc hại được xử lý ra sao?",
+      "a": "Mọi ký tự HTML đặc biệt (&, <, >, dấu ngoặc kép, dấu nháy đơn) trong văn bản Markdown đều được chuyển thành thực thể an toàn nên <script>, <iframe> hay thuộc tính onerror không thể chạy. Liên kết và ảnh chỉ cho phép https://, http://, mailto:, # hoặc đường dẫn bắt đầu bằng /; các URL javascript:, data: và vbscript: bị loại bỏ."
+    },
+    {
+      "q": "Công cụ hỗ trợ những cú pháp Markdown và GFM nào?",
+      "a": "Hỗ trợ tiêu đề (# đến ######) kèm id tùy chọn, in đậm, in nghiêng, gạch ngang, mã nội dòng, khối mã có hàng rào, trích dẫn, danh sách thường, danh sách đánh dấu (- [x], - [ ]), bảng GFM căn lề cột và đường kẻ ngang."
+    },
+    {
+      "q": "Nội dung Markdown có bị gửi ra ngoài trình duyệt không?",
+      "a": "Không. Toàn bộ quá trình phân tích cú pháp, dựng giao diện xem trước và xuất tệp HTML diễn ra cục bộ ngay trong thẻ trình duyệt này."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Mã nguồn Markdown",
+    "clear": "Xóa",
+    "loadExample": "Dùng ví dụ",
+    "placeholder": "# Tiêu đề\n\nNhập **Markdown** tại đây...",
+    "headingIds": "Thêm thuộc tính id cho tiêu đề",
+    "fullDocument": "Bọc trong tài liệu HTML5 hoàn chỉnh",
+    "outputHeading": "Kết quả HTML",
+    "previewTab": "Xem trước",
+    "htmlTab": "Mã HTML",
+    "headings": "tiêu đề",
+    "words": "từ",
+    "bytes": "byte",
+    "emptyPrompt": "Nhập hoặc dán Markdown để xem trước và xuất HTML sạch.",
+    "errorLimit": "Văn bản vượt quá giới hạn tối đa 500.000 ký tự.",
+    "sample": "# Tóm tắt dự án\n\nSoạn ghi chú **gọn gàng** và *dễ đọc* cùng [Lumi](https://runlumi.app).\n\n- [x] Thoát thẻ HTML thô\n- [ ] Xuất tệp `.html` độc lập\n\n```ts\nconst safe = true;\n```\n\n| Tính năng | Trạng thái |\n| :--- | :---: |\n| Bảng GFM | Sẵn sàng |\n| Liên kết | Đã lọc |"
+  }
+}
