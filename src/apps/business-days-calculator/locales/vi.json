@@ -1,0 +1,63 @@
+{
+  "name": "Tính ngày làm việc",
+  "title": "Công cụ đếm ngày làm việc giữa hai mốc thời gian",
+  "summary": "Đếm ngày làm việc giữa hai ngày hoặc cộng trừ ngày làm việc, tự động trừ cuối tuần và ngày lễ.",
+  "description": "Đếm chính xác số ngày làm việc giữa hai mốc ngày hoặc tìm ngày hoàn thành khi cộng trừ ngày làm việc, hỗ trợ tùy chọn cuối tuần và danh sách ngày lễ riêng.",
+  "keywords": "tính ngày làm việc đếm ngày làm việc giữa hai ngày trừ cuối tuần ngày lễ cộng trừ ngày làm việc",
+  "steps": [
+    "Chọn chế độ Đếm giữa hai ngày hoặc Cộng / trừ ngày làm việc.",
+    "Nhập ngày bắt đầu cùng ngày kết thúc (hoặc số ngày làm việc cần cộng trừ), chọn lịch cuối tuần và bật hoặc tắt tùy chọn tính cả ngày kết thúc.",
+    "Thêm danh sách ngày lễ riêng theo định dạng YYYY-MM-DD, sau đó xem chi tiết từng loại ngày và sao chép kết quả."
+  ],
+  "example": "Đếm ngày làm việc từ 2026-01-01 đến 2026-01-31 (tính cả ngày kết thúc) với cuối tuần Thứ Bảy & Chủ Nhật và ngày lễ 2026-01-01 cho ra 31 ngày dương lịch, trừ 9 ngày cuối tuần và 1 ngày lễ, còn đúng 21 ngày làm việc.",
+  "faqs": [
+    {
+      "q": "Tính cả ngày kết thúc khác gì với không tính ngày kết thúc?",
+      "a": "Khi bật Tính cả ngày kết thúc, cả ngày đầu và ngày cuối đều được tính (ví dụ Thứ Hai đến Thứ Sáu là 5 ngày làm việc). Khi tắt, ngày kết thúc được loại trừ (Thứ Hai đến Thứ Sáu là 4 ngày làm việc), phù hợp khi đo khoảng thời gian trôi qua."
+    },
+    {
+      "q": "Nếu ngày lễ trùng vào cuối tuần thì có bị trừ hai lần không?",
+      "a": "Không. Những ngày lễ rơi vào ngày cuối tuần đã chọn sẽ được tính vào nhóm ngày cuối tuần và không bị trừ thêm lần nữa ở mục ngày lễ."
+    },
+    {
+      "q": "Vì sao công cụ xử lý ngày theo lịch UTC thuần túy?",
+      "a": "Tính toán theo ngày lịch UTC thuần túy giúp tránh hoàn toàn lỗi lệch múi giờ địa phương hoặc giờ mùa hè (DST), đồng thời kiểm tra chặt chẽ để loại bỏ các ngày không tồn tại như 2026-02-30."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Chế độ tính",
+    "modeCount": "Đếm giữa hai ngày",
+    "modeAdd": "Cộng / trừ ngày làm việc",
+    "startDate": "Ngày bắt đầu",
+    "endDate": "Ngày kết thúc",
+    "offsetDays": "Số ngày làm việc cộng / trừ",
+    "offsetHint": "Nhập số dương để cộng, số âm để trừ (-10.000 đến 10.000)",
+    "weekendPreset": "Lịch nghỉ cuối tuần",
+    "weekendSatSun": "Thứ Bảy & Chủ Nhật",
+    "weekendFriSat": "Thứ Sáu & Thứ Bảy",
+    "weekendSunOnly": "Chỉ Chủ Nhật",
+    "inclusiveEndDate": "Tính cả ngày kết thúc",
+    "holidaysLabel": "Ngày lễ riêng (YYYY-MM-DD, mỗi ngày một dòng)",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "Kết quả",
+    "businessDaysStat": "Số ngày làm việc",
+    "targetDateStat": "Ngày kết quả",
+    "calendarDays": "Tổng ngày dương lịch",
+    "calendarDaysElapsed": "Số ngày dương lịch trôi qua",
+    "weekendDays": "Ngày cuối tuần",
+    "weekendDaysSkipped": "Ngày cuối tuần đã bỏ qua",
+    "holidaysExcluded": "Ngày lễ được trừ",
+    "holidaysSkipped": "Ngày lễ đã bỏ qua",
+    "directionLabel": "Thứ tự ngày",
+    "directionForward": "Thuận chiều (bắt đầu trước kết thúc)",
+    "directionReversed": "Ngược chiều (bắt đầu sau kết thúc)",
+    "directionSame": "Cùng một ngày",
+    "errorInvalidDate": "Vui lòng nhập ngày dương lịch hợp lệ theo định dạng YYYY-MM-DD.",
+    "errorSpanTooLarge": "Khoảng thời gian không được vượt quá 40.000 ngày dương lịch.",
+    "errorInvalidOffset": "Vui lòng nhập số nguyên ngày làm việc trong khoảng -10.000 đến 10.000.",
+    "errorInvalidHolidays": "Đã bỏ qua ngày lễ không hợp lệ: {list}",
+    "errorTooManyHolidays": "Chỉ áp dụng tối đa 500 dòng ngày lễ đầu tiên.",
+    "summaryCountTitle": "Kết quả đếm ngày làm việc",
+    "summaryAddTitle": "Kết quả cộng / trừ ngày làm việc"
+  }
+}

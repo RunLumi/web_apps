@@ -1,0 +1,53 @@
+{
+  "name": "Pixel art converter",
+  "title": "Photo to retro pixel art converter — Game Boy & PICO-8 palettes",
+  "summary": "Turn any photo into crisp 8-bit pixel art with retro color palettes and optional grid lines.",
+  "description": "Convert JPEG, PNG or WebP images into retro pixel art right in your browser. Adjust block size, snap colors to Game Boy, PICO-8, grayscale or sunset palettes, and download a crisp PNG.",
+  "keywords": "pixel art converter 8-bit retro photo pixelate gameboy pico8 palette sprite",
+  "steps": [
+    "Drop or choose a JPEG, PNG or WebP image up to 20 MB and 24 megapixels.",
+    "Adjust the pixel size slider, pick a retro color palette, and toggle the pixel grid if desired.",
+    "Inspect the crisp pixelated preview and block grid count, then download your PNG."
+  ],
+  "example": "A 1600 × 1200 photo converted at a 16 px pixel size with the Game Boy (4 colors) palette produces a 100 × 75 grid (7,500 blocks) mapped onto the four classic DMG green shades and exported as a sharp 1600 × 1200 PNG.",
+  "faqs": [
+    {
+      "q": "Why does the downloaded PNG keep the original pixel dimensions?",
+      "a": "Each retro block is rendered as a crisp N × N square of identical pixels so the artwork looks sharp on modern displays and in social shares without blurry upscaling."
+    },
+    {
+      "q": "How do the retro color palettes work?",
+      "a": "After averaging each block's visible pixels, the converter finds the closest color in the selected palette—such as 4-color Game Boy green, 16-color PICO-8, 4-shade grayscale, or 8-color retro sunset—using Euclidean RGB distance."
+    },
+    {
+      "q": "Are my photos uploaded to a server?",
+      "a": "No. Decoding, block downsampling, palette quantization, and PNG encoding all happen locally in your browser's canvas."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Drop a photo here",
+    "chooseImage": "Choose image",
+    "replaceImage": "Replace image",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Pixel size",
+    "pxUnit": " px",
+    "palette": "Palette",
+    "paletteFull": "Full color",
+    "paletteGameboy": "Game Boy (4 colors)",
+    "palettePico8": "PICO-8 (16 colors)",
+    "paletteGrayscale4": "4-Shade Grayscale",
+    "paletteSunset8": "Retro Sunset (8 colors)",
+    "showGrid": "Show pixel grid",
+    "gridHint": "Grid lines appear at pixel size 6 px or larger.",
+    "preview": "Preview",
+    "outputAlt": "Pixel art preview",
+    "blocksLabel": "blocks",
+    "downloadPng": "Download PNG",
+    "clear": "Clear",
+    "processing": "Processing…",
+    "emptyPrompt": "Choose a photo to begin",
+    "errorFormat": "Choose a JPEG, PNG or WebP image up to 20 MB.",
+    "errorDimensions": "Image exceeds the 24 megapixel limit.",
+    "errorDecode": "Cannot decode or export this image. Try another photo."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Printable calendar PDF",
+  "title": "Printable Calendar PDF Generator (Monthly & Yearly)",
+  "summary": "Generate clean monthly or 12-page yearly printable calendar PDFs in A4 or US Letter.",
+  "description": "Create printable monthly or full-year PDF calendars with A4 or US Letter sizing, landscape or portrait orientation, Monday or Sunday week start, ISO week numbers, and ruled notes.",
+  "keywords": "printable calendar pdf monthly yearly planner a4 us letter iso week schedule",
+  "steps": [
+    "Choose single-month or full-year (12 pages) layout, then pick the year and month.",
+    "Select A4 or US Letter paper, orientation, starting weekday, and optional ISO weeks or notes.",
+    "Review the live grid preview and download your vector PDF ready for printing."
+  ],
+  "example": "December 2026 starting on Monday builds a 31-day grid across 5 rows (with leading blank on Monday before Dec 1) covering ISO weeks 49–53.",
+  "faqs": [
+    {
+      "q": "Should I choose A4 or US Letter?",
+      "a": "Choose A4 (210 × 297 mm) for international standard printers and US Letter (8.5 × 11 in) for North American paper. The tool picks a default from your language region, and you can switch anytime."
+    },
+    {
+      "q": "How are ISO week numbers calculated?",
+      "a": "ISO-8601 weeks start on Monday, and week 1 is the week containing the first Thursday of the year. When Sunday start is selected, each row shows the ISO week of its first active day."
+    },
+    {
+      "q": "Are my calendar details uploaded anywhere?",
+      "a": "No. Both the preview grid and the vector PDF file are generated locally in your browser with zero network requests."
+    }
+  ],
+  "ui": {
+    "layout": "Layout",
+    "layoutMonthly": "Single month",
+    "layoutYearly": "Full year (12 pages)",
+    "year": "Year",
+    "month": "Month",
+    "paperSize": "Paper size",
+    "paperA4": "A4 (210 × 297 mm)",
+    "paperLetter": "US Letter (8.5 × 11 in)",
+    "orientation": "Orientation",
+    "orientationLandscape": "Landscape",
+    "orientationPortrait": "Portrait",
+    "weekStart": "Week starts on",
+    "monday": "Monday",
+    "sunday": "Sunday",
+    "showIsoWeeks": "Show ISO week numbers",
+    "includeNotes": "Include notes section",
+    "customTitle": "Custom title (optional)",
+    "customTitlePlaceholder": "e.g. Studio Schedule",
+    "preview": "Preview",
+    "yearlyPreviewNote": "Previewing January. Downloading exports all 12 months (12 pages).",
+    "weekShort": "Wk",
+    "notes": "Notes",
+    "pageSingle": "1 page",
+    "pageYearly": "12 pages",
+    "generating": "Generating PDF…",
+    "errorYear": "Enter a whole year from 1970 to 2100.",
+    "errorPdf": "Could not generate the PDF file. Please try again."
+  }
+}

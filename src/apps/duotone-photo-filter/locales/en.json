@@ -1,0 +1,55 @@
+{
+  "name": "Black & White / Duotone Filter",
+  "title": "Black & white and duotone photo filter in browser",
+  "summary": "Convert photos to monochrome or two-tone duotone with custom shadow and highlight colors.",
+  "description": "Turn any JPEG, PNG, or WebP photo into crisp black-and-white or two-tone duotone art locally on your device. Adjust shadow and highlight hues, contrast, and blend intensity.",
+  "keywords": "black and white photo filter duotone monochrome sepia cyanotype tint image editor canvas",
+  "steps": [
+    "Drop or select a JPEG, PNG, or WebP image up to 20 MB and 24 megapixels.",
+    "Pick a preset such as Black & white, Sepia, or Cyanotype, or choose custom shadow and highlight colors.",
+    "Fine-tune intensity and contrast, choose PNG or JPEG output, and download the filtered image."
+  ],
+  "example": "With the Sepia preset (#2b1d0e shadows, #f6e7cb highlights, +10% contrast, 100% intensity), a pixel at RGB(51, 153, 204) has luminance 0.5294, adjusted to 0.5323, and maps to RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "How is black-and-white luminance calculated?",
+      "a": "The filter uses Rec. 709 perceptual luminance (0.2126 × R + 0.7152 × G + 0.0722 × B) so greens appear naturally brighter than blues, matching human vision."
+    },
+    {
+      "q": "Does PNG output keep transparent backgrounds?",
+      "a": "Yes. The pixel processor leaves every pixel's alpha channel untouched. Choose PNG to preserve transparency, or JPEG if you want a smaller file with a white background."
+    },
+    {
+      "q": "Are my photos uploaded to a server?",
+      "a": "No. Decoding, pixel mapping, and image export all run locally inside your browser's Canvas API."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Choose a JPEG, PNG, or WebP image up to 20 MB.",
+    "errorEncode": "Cannot process this image. Try another photo under 24 megapixels.",
+    "dropPrompt": "Drop a photo here",
+    "replaceImage": "Replace image",
+    "chooseImage": "Choose image",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Presets",
+    "presetBw": "Black & white",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Cyanotype",
+    "presetEmerald": "Emerald",
+    "presetSunset": "Sunset",
+    "presetPlum": "Plum",
+    "shadowColor": "Shadow color",
+    "highlightColor": "Highlight color",
+    "intensity": "Intensity",
+    "contrast": "Contrast",
+    "output": "Output",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Preview",
+    "outputAlt": "Filtered photo preview",
+    "downloadImage": "Download image",
+    "clear": "Clear",
+    "processing": "Processing…",
+    "emptyPrompt": "Choose a photo to begin"
+  }
+}

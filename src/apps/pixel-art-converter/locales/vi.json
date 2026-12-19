@@ -1,0 +1,53 @@
+{
+  "name": "Chuyển ảnh sang pixel art",
+  "title": "Chuyển ảnh sang nghệ thuật pixel cổ điển — Bảng màu Game Boy & PICO-8",
+  "summary": "Biến ảnh chụp thành tranh pixel 8-bit sắc nét với bảng màu cổ điển và lưới ô tùy chọn.",
+  "description": "Chuyển ảnh JPEG, PNG hoặc WebP sang phong cách pixel art ngay trên trình duyệt. Tùy chỉnh kích thước ô pixel, áp dụng bảng màu Game Boy, PICO-8, đơn sắc hay hoàng hôn retro rồi tải file PNG.",
+  "keywords": "chuyển ảnh sang pixel art 8-bit cổ điển gameboy pico8 bảng màu retro",
+  "steps": [
+    "Kéo thả hoặc chọn ảnh JPEG, PNG hoặc WebP tối đa 20 MB và 24 triệu điểm ảnh.",
+    "Kéo thanh kích thước pixel, chọn bảng màu cổ điển và bật lưới pixel nếu muốn.",
+    "Kiểm tra bản xem trước sắc nét cùng số ô lưới, sau đó tải ảnh PNG về máy."
+  ],
+  "example": "Một bức ảnh 1600 × 1200 khi chuyển ở kích thước 16 px với bảng màu Game Boy (4 màu) sẽ tạo thành lưới 100 × 75 (7.500 ô pixel) phủ bốn sắc xanh DMG kinh điển và xuất ra tệp PNG 1600 × 1200 sắc nét.",
+  "faqs": [
+    {
+      "q": "Vì sao ảnh PNG tải về vẫn giữ nguyên kích thước điểm ảnh gốc?",
+      "a": "Mỗi ô pixel cổ điển được tô thành hình vuông N × N đồng màu nên tác phẩm luôn sắc nét khi đăng tải hoặc phóng to, không bị trình duyệt làm mờ."
+    },
+    {
+      "q": "Các bảng màu cổ điển hoạt động như thế nào?",
+      "a": "Sau khi tính trung bình màu các điểm ảnh hiển thị trong từng ô, công cụ tìm màu gần nhất trong bảng màu đã chọn — như Game Boy 4 sắc xanh, PICO-8 16 màu, 4 mức xám hoặc hoàng hôn retro 8 màu — theo khoảng cách RGB."
+    },
+    {
+      "q": "Ảnh của tôi có bị tải lên máy chủ không?",
+      "a": "Không. Toàn bộ quá trình giải mã ảnh, gộp ô pixel, khớp bảng màu và xuất PNG đều chạy trực tiếp trên trình duyệt của bạn."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Thả ảnh vào đây",
+    "chooseImage": "Chọn ảnh",
+    "replaceImage": "Đổi ảnh",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Kích thước pixel",
+    "pxUnit": " px",
+    "palette": "Bảng màu",
+    "paletteFull": "Đủ màu",
+    "paletteGameboy": "Game Boy (4 màu)",
+    "palettePico8": "PICO-8 (16 màu)",
+    "paletteGrayscale4": "4 mức xám",
+    "paletteSunset8": "Hoàng hôn Retro (8 màu)",
+    "showGrid": "Hiện lưới pixel",
+    "gridHint": "Đường lưới hiển thị khi kích thước pixel từ 6 px trở lên.",
+    "preview": "Xem trước",
+    "outputAlt": "Ảnh pixel art xem trước",
+    "blocksLabel": "ô",
+    "downloadPng": "Tải PNG",
+    "clear": "Xóa",
+    "processing": "Đang xử lý…",
+    "emptyPrompt": "Chọn ảnh để bắt đầu",
+    "errorFormat": "Chọn ảnh JPEG, PNG hoặc WebP tối đa 20 MB.",
+    "errorDimensions": "Ảnh vượt quá giới hạn 24 triệu điểm ảnh.",
+    "errorDecode": "Không thể giải mã hoặc xuất ảnh này. Hãy thử ảnh khác."
+  }
+}

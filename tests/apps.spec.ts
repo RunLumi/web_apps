@@ -302,6 +302,60 @@ test('house flip calculator checks 70% rule and exports CSV', async ({ page }) =
   const file = await download(page, /Download .csv/);
   expect(file.toString()).toContain('66880.00');
 });
+test('scientific notation converter counts sig figs and rounds accurately', async ({ page }) => {
+  await open(page, '/scientific-notation-converter');
+  await expect(page.locator('.stat')).toContainText('4.50');
+  await page.getByRole('button', { name: '299792458', exact: true }).click();
+  await page.getByLabel('Round to significant figures', { exact: true }).check();
+  await expect(page.locator('.stat')).toContainText('3.00');
+});
+test('concrete calculator computes slab cubic yards and exports CSV', async ({ page }) => {
+  await open(page, '/concrete-calculator');
+  await expect(page.locator('.stat')).toContainText('1.358');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('62');
+});
+test('business days calculator excludes weekends and custom holidays', async ({ page }) => {
+  await open(page, '/business-days-calculator');
+  await expect(page.locator('.stat')).toHaveText('21');
+  await page.getByRole('button', { name: 'Add / subtract business days', exact: true }).click();
+  await expect(page.locator('.stat')).toHaveText(/2026-/);
+});
+test('duotone photo filter processes a local PNG without uploads', async ({ page }) => {
+  await open(page, '/duotone-photo-filter');
+  const input = await sharp({ create: { width: 40, height: 30, channels: 4, background: '#3399cc' } })
+    .png()
+    .toBuffer();
+  await page
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'sample.png', mimeType: 'image/png', buffer: input });
+  await expect(page.locator('.preview img')).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download image', exact: true }).click();
+  const out = await sharp(await (await pending).path()).metadata();
+  expect([out.width, out.height, out.format]).toEqual([40, 30, 'png']);
+});
+test('pixel art converter quantizes a local PNG and downloads PNG', async ({ page }) => {
+  await open(page, '/pixel-art-converter');
+  const input = await sharp({ create: { width: 48, height: 32, channels: 4, background: '#006093' } })
+    .png()
+    .toBuffer();
+  await page.locator('.workbench select').selectOption('gameboy');
+  await page
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'sprite.png', mimeType: 'image/png', buffer: input });
+  await expect(page.locator('.preview img')).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download PNG', exact: true }).click();
+  const out = await sharp(await (await pending).path()).metadata();
+  expect([out.width, out.height, out.format]).toEqual([48, 32, 'png']);
+});
+test('printable calendar generator builds a valid local PDF file', async ({ page }) => {
+  await open(page, '/printable-calendar-generator');
+  await expect(page.locator('table')).toContainText('31');
+  const file = await download(page, /Download .pdf/);
+  expect(file.subarray(0, 5).toString()).toBe('%PDF-');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

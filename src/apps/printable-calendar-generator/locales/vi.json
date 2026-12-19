@@ -1,0 +1,56 @@
+{
+  "name": "Tạo lịch PDF in sẵn",
+  "title": "Tạo lịch PDF in sẵn theo tháng hoặc cả năm (A4 / Letter)",
+  "summary": "Xuất lịch PDF vector rõ nét cho 1 tháng hoặc trọn bộ 12 tháng trên khổ A4 hoặc US Letter.",
+  "description": "Tạo lịch PDF in sẵn theo tháng hoặc cả năm với khổ giấy A4 hoặc US Letter, hướng ngang hoặc dọc, tùy chọn ngày đầu tuần, số tuần ISO và dòng ghi chú.",
+  "keywords": "lịch pdf in sẵn lịch tháng lịch năm a4 letter số tuần iso kế hoạch",
+  "steps": [
+    "Chọn bố cục một tháng hoặc cả năm (12 trang), sau đó chọn năm và tháng cần in.",
+    "Chọn khổ giấy A4 hoặc US Letter, hướng giấy, ngày đầu tuần cùng tùy chọn số tuần ISO và mục ghi chú.",
+    "Kiểm tra lưới lịch xem trước rồi tải tệp PDF vector về máy để in ngay."
+  ],
+  "example": "Tháng 12 năm 2026 bắt đầu từ Thứ Hai có 31 ngày trải trên 5 hàng (ô trống đầu hàng trước ngày 1/12) và đi qua các tuần ISO từ 49 đến 53.",
+  "faqs": [
+    {
+      "q": "Nên chọn khổ giấy A4 hay US Letter?",
+      "a": "Chọn A4 (210 × 297 mm) cho máy in phổ biến tại Việt Nam và quốc tế, hoặc US Letter (8,5 × 11 in) nếu dùng giấy chuẩn Bắc Mỹ."
+    },
+    {
+      "q": "Số tuần ISO được tính như thế nào?",
+      "a": "Theo chuẩn ISO-8601, tuần bắt đầu vào Thứ Hai và tuần 1 là tuần chứa ngày Thứ Năm đầu tiên của năm. Khi chọn tuần bắt đầu từ Chủ Nhật, mỗi hàng hiển thị số tuần ISO của ngày đầu tiên trong tháng thuộc hàng đó."
+    },
+    {
+      "q": "Dữ liệu lịch có được gửi lên máy chủ không?",
+      "a": "Không. Toàn bộ lưới xem trước và tệp PDF vector được tạo trực tiếp trên trình duyệt của bạn, không gửi dữ liệu ra ngoài."
+    }
+  ],
+  "ui": {
+    "layout": "Bố cục",
+    "layoutMonthly": "Một tháng",
+    "layoutYearly": "Cả năm (12 trang)",
+    "year": "Năm",
+    "month": "Tháng",
+    "paperSize": "Khổ giấy",
+    "paperA4": "A4 (210 × 297 mm)",
+    "paperLetter": "US Letter (8,5 × 11 in)",
+    "orientation": "Hướng giấy",
+    "orientationLandscape": "Ngang",
+    "orientationPortrait": "Dọc",
+    "weekStart": "Ngày đầu tuần",
+    "monday": "Thứ Hai",
+    "sunday": "Chủ Nhật",
+    "showIsoWeeks": "Hiển thị số tuần ISO",
+    "includeNotes": "Thêm mục ghi chú",
+    "customTitle": "Tiêu đề tùy chỉnh (không bắt buộc)",
+    "customTitlePlaceholder": "Ví dụ: Lịch làm việc",
+    "preview": "Xem trước",
+    "yearlyPreviewNote": "Đang xem trước tháng 1. Tệp PDF tải về sẽ gồm đủ 12 tháng (12 trang).",
+    "weekShort": "Tuần",
+    "notes": "Ghi chú",
+    "pageSingle": "1 trang",
+    "pageYearly": "12 trang",
+    "generating": "Đang tạo PDF…",
+    "errorYear": "Nhập năm là số nguyên từ 1970 đến 2100.",
+    "errorPdf": "Không thể tạo tệp PDF. Vui lòng thử lại."
+  }
+}

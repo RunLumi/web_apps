@@ -1,0 +1,43 @@
+{
+  "name": "Đổi ký hiệu khoa học & Chữ số có nghĩa",
+  "title": "Đổi ký hiệu khoa học, ký hiệu E, ký hiệu kỹ thuật & đếm chữ số có nghĩa",
+  "summary": "Chuyển đổi qua lại giữa số thập phân, ký hiệu khoa học, ký hiệu E và ký hiệu kỹ thuật kèm đếm và làm tròn chữ số có nghĩa chính xác.",
+  "description": "Phân tích số thập phân chuẩn, ký hiệu E hoặc dạng × 10^ bằng phép toán chuỗi chính xác, đếm đúng chữ số có nghĩa, làm tròn từ 1 đến 15 chữ số có nghĩa và sao chép kết quả tức thì.",
+  "keywords": "ký hiệu khoa học chữ số có nghĩa ký hiệu e ký hiệu kỹ thuật làm tròn số bậc độ lớn chuyển đổi toán học",
+  "steps": [
+    "Nhập số ở dạng thập phân chuẩn (0.00450), ký hiệu E (6.022e23) hoặc dạng × 10^ (4.5 × 10^-3), hay chọn nhanh một ví dụ có sẵn.",
+    "Tuỳ chọn bật chế độ làm tròn theo chữ số có nghĩa và kéo thanh trượt từ 1 đến 15 chữ số.",
+    "Xem kết quả ở dạng ký hiệu khoa học, ký hiệu E, ký hiệu kỹ thuật, số thập phân đầy đủ, số chữ số có nghĩa và bậc độ lớn rồi sao chép."
+  ],
+  "example": "Chuyển đổi 0.00450 cho 3 chữ số có nghĩa (các số 0 ở đầu không có nghĩa, số 0 ở cuối sau dấu phẩy thập phân được tính) với kết quả 4.50 × 10^-3, 4.50e-3 và ký hiệu kỹ thuật 4.50 × 10^-3. Nhập 299792458 rồi làm tròn đến 3 chữ số có nghĩa cho 3.00 × 10^8 (3.00e8, ký hiệu kỹ thuật 300 × 10^6, thập phân 300000000).",
+  "faqs": [
+    {
+      "q": "Số 0 được tính vào chữ số có nghĩa như thế nào?",
+      "a": "Các số 0 đứng trước chữ số khác 0 đầu tiên (như 0.0045) không phải chữ số có nghĩa. Số 0 nằm giữa các chữ số khác 0 (1005) và số 0 ở cuối sau dấu chấm thập phân (0.00450 hoặc 120.0) đều có nghĩa. Số 0 ở cuối của số nguyên không có dấu chấm thập phân (1200) không có nghĩa, trừ khi có dấu chấm thập phân ở cuối (1200.)."
+    },
+    {
+      "q": "Ký hiệu khoa học và ký hiệu kỹ thuật khác nhau điểm nào?",
+      "a": "Ký hiệu khoa học đưa phần định trị về khoảng từ 1 đến dưới 10 (ví dụ 1.234 × 10^5), còn ký hiệu kỹ thuật giữ số mũ là bội số của 3 để phần định trị nằm từ 1 đến dưới 1000 (123.4 × 10^3), khớp trực tiếp với các tiền tố SI như kilo, mega, milli hay micro."
+    },
+    {
+      "q": "Khi làm tròn bị nhớ sang hàng tiếp theo như 9.99 thì xử lý ra sao?",
+      "a": "Công cụ dùng phép tính chuỗi thập phân chính xác với quy tắc làm tròn nửa ra xa số 0. Khi phần làm tròn nhớ lên vượt chữ số đầu—như 9.99 làm tròn còn 2 chữ số có nghĩa—phần định trị chuyển thành 1.0 và số mũ tăng thêm 1 để cho kết quả 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Số hoặc biểu thức ký hiệu khoa học",
+    "inputPlaceholder": "VD: 0.00450, 6.022e23 hoặc 4.5 × 10^-3",
+    "presetsLabel": "Ví dụ nhanh",
+    "roundToggle": "Làm tròn theo chữ số có nghĩa",
+    "targetSigFigsLabel": "Số chữ số có nghĩa",
+    "resultHeading": "Kết quả chuyển đổi",
+    "scientificLabel": "Ký hiệu khoa học",
+    "eNotationLabel": "Ký hiệu E",
+    "engineeringLabel": "Ký hiệu kỹ thuật",
+    "decimalLabel": "Số thập phân chuẩn",
+    "sigFigsLabel": "Chữ số có nghĩa",
+    "orderOfMagnitudeLabel": "Bậc độ lớn",
+    "copyENotation": "Sao chép ký hiệu E",
+    "errorInvalidNumber": "Hãy nhập số hợp lệ (thập phân, ký hiệu E hoặc dạng × 10^) có số mũ trong phạm vi ±300."
+  }
+}
