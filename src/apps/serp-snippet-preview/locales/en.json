@@ -1,0 +1,74 @@
+{
+  "name": "Google SERP snippet preview",
+  "title": "Google SERP title & meta description pixel width previewer",
+  "summary": "Measure exact title and meta description pixel widths, preview desktop and mobile Google snippets, and copy escaped HTML tags.",
+  "description": "Preview how your title tag, breadcrumb URL, and meta description appear in desktop and mobile Google search results using Arial pixel-width limits (580 px titles, 920 px / 680 px snippets), keyword highlighting, and clean HTML meta exports.",
+  "keywords": "google serp preview title tag pixel width meta description length checker snippet simulator seo tool 580px 920px mobile desktop",
+  "steps": [
+    "Enter your page title, URL, and meta description — optionally add a publication date or focus keyword to match real search snippets.",
+    "Toggle between Desktop (580 px title, 920 px description) and Mobile (580 px title, 680 px description), plus Light or Dark mode, to spot truncation.",
+    "Tune wording until both pixel meters stay in the safe range, then copy the escaped HTML title, meta description, and canonical tags."
+  ],
+  "example": "The title \"Free Image Compressor Online — Shrink PNG & JPG | Lumi\" is 54 characters and measures 540 px (93% of Google's 580 px budget), fitting without truncation. Its 132-character description measures 847 px (92% of the 920 px desktop limit), while on mobile (680 px) it truncates at a word boundary to 652 px ending in \"compare …\".",
+  "faqs": [
+    {
+      "q": "Why do pixel widths matter more than character counts for SEO titles?",
+      "a": "Google renders search results in proportional fonts (such as Arial at 20 px for titles and 14 px for snippets), not monospace characters. Ten uppercase \"W\" letters occupy 189 px, whereas ten lowercase \"i\" letters occupy only 44 px, so two 55-character titles can behave very differently at the 580 px truncation line."
+    },
+    {
+      "q": "Why does Google sometimes rewrite my title tag or meta description?",
+      "a": "Even when your tags fit within pixel limits, Google may rewrite a title or swap in a page snippet if the text looks overly repetitive, misses the user's query intent, repeats boilerplate brand wording, or differs sharply from the main H1 heading on the page."
+    },
+    {
+      "q": "How do CJK and fullwidth characters affect SERP pixel limits?",
+      "a": "Chinese, Japanese, Korean, and fullwidth punctuation glyphs consume roughly a full em width (around 20 px in a 20 px title and 14 px in a 14 px snippet) — about twice as wide as average Latin letters. Because of that, a 30-character CJK title can already reach Google's 580 px limit."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Snippet inputs",
+    "titleLabel": "Title tag",
+    "titlePlaceholder": "Enter your SEO title tag…",
+    "urlLabel": "Page URL",
+    "urlPlaceholder": "https://example.com/category/page",
+    "descriptionLabel": "Meta description",
+    "descriptionPlaceholder": "Write a concise summary that encourages clicks…",
+    "dateLabel": "Publication date (optional)",
+    "datePlaceholder": "e.g. Apr 19, 2026",
+    "dateHint": "Shown before the snippet and deducted from your description pixel budget.",
+    "keywordLabel": "Focus keyword (optional)",
+    "keywordPlaceholder": "e.g. compress images",
+    "keywordHint": "Matching terms are highlighted in bold inside the preview description.",
+    "loadSample": "Load sample",
+    "clearAll": "Clear",
+    "previewHeading": "Google SERP preview",
+    "deviceGroupLabel": "Preview device",
+    "deviceDesktop": "Desktop",
+    "deviceMobile": "Mobile",
+    "themeGroupLabel": "Preview background",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "titleBudgetLabel": "Title width",
+    "descriptionBudgetLabel": "Description width",
+    "desktopLimitNote": "Desktop limit",
+    "mobileLimitNote": "Mobile limit",
+    "charsUnit": "chars",
+    "pxUnit": "px",
+    "targetRangeLabel": "Target",
+    "dateDeductionLabel": "Date prefix",
+    "statusEmpty": "Empty",
+    "statusShort": "Short",
+    "statusGood": "Good fit",
+    "statusOver": "Truncated",
+    "truncatedWarningTitle": "Title exceeds the pixel limit and is truncated in the preview.",
+    "truncatedWarningDesc": "Description exceeds the pixel limit and is truncated in the preview.",
+    "emptyTitlePreview": "Your page title will appear here",
+    "emptyDescPreview": "Your meta description snippet will appear here. Aim for a clear benefit and natural keyword usage.",
+    "emptyUrlPreview": "example.com › your-page",
+    "menuAriaLabel": "Result options",
+    "exportHeading": "HTML meta tags",
+    "copyHtml": "Copy HTML tags",
+    "errUrlInvalid": "Enter a valid http(s) URL (for example https://runlumi.app/webapps/image-compressor).",
+    "errTitleTooLong": "Title input exceeded the maximum allowed length and was capped.",
+    "errDescriptionTooLong": "Description input exceeded the maximum allowed length and was capped."
+  }
+}
