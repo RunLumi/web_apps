@@ -1,0 +1,81 @@
+{
+  "name": "Tính phiên bản SemVer từ Conventional Commits",
+  "title": "Tính bước tăng phiên bản SemVer 2.0.0 từ Conventional Commits và tạo changelog",
+  "summary": "Phân tích Conventional Commits để xác định phiên bản SemVer kế tiếp, quy tắc 0.x trước bản 1.0, thẻ prerelease, changelog Markdown và lệnh git tag.",
+  "description": "Phân tích lịch sử commit theo chuẩn Conventional Commits 1.0.0 ngay trên trình duyệt để tính bước tăng major, minor, patch hoặc prerelease theo SemVer 2.0.0, áp dụng quy tắc 0.y.z, đánh dấu dòng sai cú pháp và xuất changelog Markdown kèm lệnh git tag.",
+  "keywords": "tinh phien ban semver conventional commits changelog markdown git tag semantic versioning 2.0.0 prerelease",
+  "steps": [
+    "Nhập phiên bản SemVer 2.0.0 hiện tại (có thể kèm tiền tố v, prerelease hoặc build metadata) và chọn kênh prerelease nếu cần.",
+    "Dán danh sách commit theo chuẩn Conventional Commits—bao gồm scope, dấu ! hoặc dòng chân trang BREAKING CHANGE:—hoặc chọn nhanh một mẫu có sẵn.",
+    "Xem phiên bản đề xuất cùng bảng phân tích từng commit, sau đó sao chép changelog Markdown hoặc lệnh git tag."
+  ],
+  "example": "Bắt đầu từ 1.4.2 với \"feat(auth): add OAuth2 login\", \"fix(api): handle empty query string\" và \"docs: update README\" sẽ đề xuất tăng minor lên 1.5.0. Nếu thêm commit phá vỡ tương thích như \"feat(api)!: drop legacy v1 auth endpoints\", phiên bản sẽ tăng major lên 2.0.0; còn khi bắt đầu từ 0.3.1 với chế độ 0.x được bật, kết quả là 0.4.0.",
+  "faqs": [
+    {
+      "q": "Conventional Commits ánh xạ sang bước tăng SemVer như thế nào?",
+      "a": "Theo chuẩn Conventional Commits 1.0.0, feat tăng minor, fix (và tùy chọn perf) tăng patch, còn mọi commit có thay đổi phá vỡ tương thích sẽ tăng major. Các loại khác như docs, style, refactor, test, build, ci, chore và revert không tự làm tăng số phiên bản."
+    },
+    {
+      "q": "Chế độ phát triển ban đầu 0.y.z thay đổi cách tăng phiên bản ra sao?",
+      "a": "Với phiên bản trước 1.0 (major bằng 0), SemVer coi API công khai chưa ổn định. Khi bật chế độ 0.x, thay đổi phá vỡ tương thích chỉ tăng minor thay vì major (ví dụ 0.3.1 lên 0.4.0), và commit feat chỉ tăng patch thay vì minor (0.3.1 lên 0.3.2)."
+    },
+    {
+      "q": "Dùng dấu ! khác gì so với ghi BREAKING CHANGE: ở phần chân trang?",
+      "a": "Cả hai đều biểu thị thay đổi phá vỡ tương thích trong Conventional Commits 1.0.0 và tạo ra cùng một bước tăng phiên bản. Dấu ! ngay trước dấu hai chấm (ví dụ feat(api)!: drop v1) giúp tiêu đề ngắn gọn, còn dòng BREAKING CHANGE: hoặc BREAKING-CHANGE: cho phép đính kèm ghi chú chuyển đổi chi tiết vào changelog."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Phiên bản & commit",
+    "clear": "Xóa",
+    "loadExample": "Tải ví dụ",
+    "presetPatch": "Chỉ sửa lỗi (Patch)",
+    "presetMinor": "Tính năng (Minor)",
+    "presetMajor": "Phá vỡ tương thích (Major)",
+    "presetPre1": "0.x trước 1.0",
+    "currentVersionLabel": "Phiên bản hiện tại",
+    "currentVersionPlaceholder": "1.4.2 hoặc v1.4.2-alpha.1",
+    "prereleaseLabel": "Kênh prerelease",
+    "prereleaseNone": "Không (bản ổn định)",
+    "prereleaseAlpha": "alpha",
+    "prereleaseBeta": "beta",
+    "prereleaseRc": "rc",
+    "commitsLabel": "Nội dung commit (Conventional Commits)",
+    "commitsPlaceholder": "feat(auth): add OAuth2 login\nfix(api): handle empty query string\ndocs: update README",
+    "initialDevToggle": "Áp dụng quy tắc phát triển 0.x (breaking → minor, feat → patch)",
+    "includeVPrefixToggle": "Thêm tiền tố v vào kết quả và lệnh git tag",
+    "perfAsPatchToggle": "Tính commit perf là bản vá (patch)",
+    "outputHeading": "Bản phát hành đề xuất",
+    "nextVersionLabel": "Phiên bản tiếp theo",
+    "bumpTypeLabel": "Loại cập nhật",
+    "bumpMajor": "MAJOR",
+    "bumpMinor": "MINOR",
+    "bumpPatch": "PATCH",
+    "bumpNone": "KHÔNG TĂNG",
+    "recognizedUnit": "hợp lệ",
+    "breakingUnit": "phá vỡ",
+    "unrecognizedUnit": "không nhận diện",
+    "initialDevNotice": "Đã áp dụng quy tắc 0.x: thay đổi phá vỡ tăng minor và commit feat tăng patch.",
+    "unrecognizedWarning": "Một số dòng không đúng chuẩn Conventional Commits 1.0.0 và đã được đánh dấu trong bảng bên dưới (không ảnh hưởng đến bước tăng).",
+    "emptyCommitsNotice": "Dán các dòng commit ở bên trái để tính bước tăng phiên bản tiếp theo.",
+    "noBumpNotice": "Các commit và tùy chọn hiện tại không làm thay đổi phiên bản.",
+    "colType": "Loại",
+    "colScope": "Phạm vi",
+    "colBump": "Mức tăng",
+    "colBreaking": "Phá vỡ",
+    "colSummary": "Tóm tắt",
+    "statusUnrecognized": "chưa đúng chuẩn",
+    "emptyCell": "—",
+    "yes": "Có",
+    "no": "Không",
+    "changelogHeading": "Changelog Markdown",
+    "copyChangelog": "Sao chép changelog",
+    "gitTagHeading": "Lệnh git tag",
+    "copyGitTag": "Sao chép lệnh",
+    "errorEmptyVersion": "Vui lòng nhập phiên bản SemVer hiện tại (ví dụ 1.4.2 hoặc v0.3.1).",
+    "errorVersionTooLong": "Chuỗi phiên bản vượt quá giới hạn 128 ký tự.",
+    "errorInvalidVersion": "Sai định dạng SemVer 2.0.0. Cần dạng major.minor.patch (tùy chọn tiền tố v, prerelease hoặc build metadata).",
+    "errorCommitsTooLong": "Nội dung commit vượt quá giới hạn 200.000 ký tự.",
+    "errorTooManyLines": "Nội dung commit vượt quá giới hạn 2.000 dòng.",
+    "privacyNote": "Toàn bộ việc phân tích commit và tính phiên bản chạy cục bộ trong trình duyệt, không gửi dữ liệu hay lưu trữ."
+  }
+}

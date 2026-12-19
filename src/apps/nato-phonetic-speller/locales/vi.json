@@ -1,0 +1,74 @@
+{
+  "name": "Đánh vần bảng chữ cái ngữ âm NATO",
+  "title": "Chuyển đổi & giải mã bảng chữ cái ngữ âm NATO/ICAO kèm mã Morse",
+  "summary": "Đánh vần văn bản thành từ mã vô tuyến chuẩn ICAO/NATO (Alfa đến Zulu), giải mã ngược về chữ thường và tra cứu mã Morse.",
+  "description": "Công cụ bảng chữ cái ngữ âm NATO và ICAO hoạt động ngoại tuyến: đánh vần tên gọi, mã số sê-ri theo chuẩn Alfa/Juliett, bật cách đọc số vô tuyến Niner/Fife/Tree, giải mã biến thể Alpha và tra cứu bảng Morse A–Z, 0–9.",
+  "keywords": "bảng chữ cái ngữ âm nato icao đánh vần vô tuyến alpha bravo juliett niner fife tree mã morse giải mã hàng không",
+  "steps": [
+    "Chọn chế độ Mã hóa (Chữ → NATO) hoặc Giải mã (NATO → Chữ), sau đó nhập mã định danh, số sê-ri hoặc chuỗi từ ngữ âm — hoặc bấm mẫu nhanh như LUMI-42 hay SOS.",
+    "Ở chế độ Mã hóa, tùy chỉnh bật cách đọc số vô tuyến ICAO (Tree, Fower, Fife, Ait, Niner), hiển thị mã Morse, viết hoa từ ngữ âm, bỏ qua dấu câu và ký tự phân cách (khoảng trắng, gạch nối hoặc xuống dòng).",
+    "Sao chép kết quả hoặc dòng mã Morse chỉ bằng một cú nhấp, xem phân tích từng ký tự theo từng từ và tra cứu bảng chuẩn A–Z, 0–9 ở bên dưới."
+  ],
+  "example": "Khi mã hóa \"LUMI-42\" ở chế độ chuẩn, kết quả là \"Lima Uniform Mike India Dash Four Two\" (7 ký tự, 1 từ). Nếu bật cách đọc số vô tuyến ICAO, \"Four\" đổi thành \"Fower\" (\"Lima Uniform Mike India Dash Fower Two\"), kèm mã Morse \".-.. ..- -- .. -....- ....- ..---\".",
+  "faqs": [
+    {
+      "q": "Vì sao \"Alfa\" và \"Juliett\" được viết như vậy thay vì \"Alpha\" và \"Juliet\"?",
+      "a": "ICAO và NATO quy định viết \"Alfa\" (chữ f) để người nói các ngôn ngữ không có âm \"ph\" vẫn đọc đúng âm /f/, và viết \"Juliett\" (hai chữ t) để người nói tiếng Pháp phát âm rõ phụ âm /t/ cuối thay vì âm câm."
+    },
+    {
+      "q": "Tại sao liên lạc vô tuyến ICAO lại đọc Niner, Fife, Tree, Fower và Ait?",
+      "a": "Trên kênh vô tuyến hàng không và hàng hải nhiều nhiễu, các số tiếng Anh thông thường dễ nhầm lẫn — chẳng hạn \"nine\" dễ nghe giống \"five\" hoặc từ \"nein\" tiếng Đức, còn âm \"th\" trong \"three\" khó nghe. Dùng \"Niner\", \"Fife\", \"Tree\", \"Fower\" và \"Ait\" giúp phân biệt rõ từng chữ số."
+    },
+    {
+      "q": "Chế độ giải mã có nhận diện các biến thể phổ biến như Alpha, Juliet hay Xray không?",
+      "a": "Có. Bộ giải mã không phân biệt chữ hoa chữ thường và chấp nhận các biến thể quen thuộc như Alpha, Juliet, Xray bên cạnh Alfa, Juliett, X-ray chuẩn, đồng thời nhận cả số thường (Three, Four, Five, Eight, Nine) lẫn số vô tuyến ICAO (Tree, Fower, Fife, Ait, Niner)."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Chế độ chuyển đổi",
+    "modeEncode": "Mã hóa (Chữ → NATO)",
+    "modeDecode": "Giải mã (NATO → Chữ)",
+    "presetsLabel": "Mẫu nhanh",
+    "inputHeading": "Nội dung đầu vào",
+    "clear": "Xóa",
+    "loadExample": "Nạp ví dụ",
+    "placeholderEncode": "Nhập văn bản, mã gọi, số sê-ri hoặc ký hiệu…",
+    "placeholderDecode": "Dán các từ NATO cách nhau bởi khoảng trắng, dấu gạch nối hoặc / để ngắt từ…",
+    "optionsHeading": "Tùy chọn",
+    "radioDigitsLabel": "Số vô tuyến ICAO (Tree, Fower, Fife, Ait, Niner)",
+    "showMorseLabel": "Hiển thị mã Morse",
+    "uppercaseLabel": "Viết hoa từ ngữ âm",
+    "skipPunctuationLabel": "Bỏ qua dấu câu",
+    "separatorLabel": "Phân cách",
+    "separatorSpace": "Khoảng trắng",
+    "separatorHyphen": "Gạch nối",
+    "separatorNewline": "Xuống dòng",
+    "outputHeading": "Kết quả",
+    "morseHeading": "Mã Morse",
+    "charactersLabel": "ký tự",
+    "tokensLabel": "từ nhận diện",
+    "wordsLabel": "từ",
+    "unknownLabel": "không nhận diện",
+    "emptyPrompt": "Nhập văn bản hoặc các từ ngữ âm NATO để chuyển đổi.",
+    "errorLimit": "Nội dung quá dài (tối đa 5.000 ký tự).",
+    "unknownWarning": "Từ chưa nhận diện:",
+    "breakdownHeading": "Phân tích từng ký tự",
+    "breakdownHint": "Nhóm theo từng từ kèm gợi ý phát âm.",
+    "breakdownTruncated": "Đang hiển thị",
+    "breakdownOf": "trên tổng",
+    "breakdownItems": "mục đầu tiên.",
+    "unknownTokenBadge": "Không rõ",
+    "referenceHeading": "Bảng tra cứu NATO / ICAO (A–Z, 0–9)",
+    "referenceHint": "Chính tả ICAO chuẩn, số vô tuyến, gợi ý phát âm và mã Morse ITU.",
+    "showReference": "Hiện bảng",
+    "hideReference": "Ẩn bảng",
+    "filterAll": "Tất cả (36)",
+    "filterLetters": "Chữ cái A–Z",
+    "filterDigits": "Chữ số 0–9",
+    "colChar": "Ký tự",
+    "colWord": "Từ NATO",
+    "colRadio": "Đọc vô tuyến",
+    "colPronunciation": "Phát âm",
+    "colMorse": "Morse"
+  }
+}

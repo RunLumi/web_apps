@@ -427,6 +427,48 @@ test('braille translator converts text to Unicode Braille and exports txt', asyn
   const file = await download(page, /Download .txt/);
   expect(file.toString()).toBe('⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋');
 });
+test('punnett square computes monohybrid 3:1 and dihybrid 9:3:3:1 ratios', async ({ page }) => {
+  await open(page, '/punnett-square');
+  await expect(page.locator('.stat').first()).toHaveText('3:1');
+  await expect(page.locator('.stat').nth(1)).toHaveText('1:2:1');
+  await page.getByRole('button', { name: 'Dihybrid (4×4)', exact: true }).click();
+  await expect(page.locator('.stat').first()).toHaveText('9:3:3:1');
+});
+test('email button generator renders WCAG contrast, VML HTML, and exports .html', async ({ page }) => {
+  await open(page, '/email-button-generator');
+  await expect(page.locator('.stat').first()).toContainText('5.17');
+  await expect(page.locator('pre.output')).toContainText('v:roundrect');
+  const file = await download(page, /Download .html/);
+  expect(file.toString()).toContain('Get started');
+});
+test('podcast chapter formatter switches to JSON and exports formatted chapters', async ({ page }) => {
+  await open(page, '/podcast-chapter-formatter');
+  await expect(page.locator('pre.output')).toContainText('00:00');
+  await page.getByRole('tab', { name: 'JSON', exact: true }).click();
+  await expect(page.locator('pre.output')).toContainText('"version": "1.2.0"');
+  const file = await download(page, /Download .json/);
+  expect(file.toString()).toContain('"chapters"');
+});
+test('NATO phonetic speller encodes LUMI-42 and supports ICAO radio digits', async ({ page }) => {
+  await open(page, '/nato-phonetic-speller');
+  await expect(page.locator('code.output').first()).toHaveText('Lima Uniform Mike India Dash Four Two');
+  await page.getByRole('checkbox', { name: /ICAO radio digits/ }).check();
+  await expect(page.locator('code.output').first()).toHaveText('Lima Uniform Mike India Dash Fower Two');
+});
+test('SemVer bump calculator computes minor and breaking major bumps', async ({ page }) => {
+  await open(page, '/semver-bump-calculator');
+  await expect(page.locator('.stat').first()).toContainText('1.5.0');
+  await expect(page.locator('.stat').nth(1)).toContainText('MINOR');
+  await page.getByRole('button', { name: 'Breaking major', exact: true }).click();
+  await expect(page.locator('.stat').first()).toContainText('2.0.0');
+  await expect(page.locator('pre.output')).toContainText('### Breaking Changes');
+});
+test('emergency fund calculator computes 6-month target and progress bar', async ({ page }) => {
+  await open(page, '/emergency-fund-calculator');
+  await expect(page.locator('.stat')).toContainText('18,000.00');
+  await expect(page.locator('[role="progressbar"]')).toBeVisible();
+  await expect(page.locator('table tbody tr').first()).toBeVisible();
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
