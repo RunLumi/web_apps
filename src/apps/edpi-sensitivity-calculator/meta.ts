@@ -5,6 +5,6 @@ export default {
   category: 'everyday',
   tags: ['edpi', 'sensitivity', 'cm-360', 'gaming', 'fps', 'valorant', 'cs2', 'mouse', 'dpi'],
   order: 500,
-  icon: 'sliders',
+  icon: 'ruler',
   schemaCategory: 'UtilitiesApplication',
 } satisfies Meta;
