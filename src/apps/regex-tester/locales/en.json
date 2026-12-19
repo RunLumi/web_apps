@@ -1,0 +1,83 @@
+{
+  "name": "Interactive Regex Tester, Debugger & Cheatsheet",
+  "title": "Test and debug JavaScript regular expressions with live highlights and capture groups",
+  "summary": "Match, highlight, debug capture groups, preview replacements, and check syntax offline in your browser.",
+  "description": "Interactive JavaScript regex tester and debugger running 100% locally: test patterns with g/i/m/s/u flags, inspect numbered and named capture groups, preview find-and-replace output, and browse a quick syntax cheatsheet.",
+  "keywords": "regex tester regular expression debugger capture groups replace cheatsheet javascript pattern matcher",
+  "steps": [
+    "Enter a regular expression pattern (or pick a quick preset such as Email, URL, ISO Date, or Hex Color) and toggle the g, i, m, s, or u flags.",
+    "Paste or type your test text (up to 200,000 characters) and optionally enter a replacement template using $1 or $<name> backreferences.",
+    "Inspect live highlighted matches, character ranges, numbered and named capture groups, and copy the matched values or replaced output."
+  ],
+  "example": "Testing pattern (\\d{4})-(\\d{2})-(\\d{2}) with the g flag against \"Launch: 2026-12-19, Review: 2027-01-15\" finds 2 matches: \"2026-12-19\" at range 8–18 ($1=\"2026\", $2=\"12\", $3=\"19\") and \"2027-01-15\" at range 28–38 ($1=\"2027\", $2=\"01\", $3=\"15\").",
+  "faqs": [
+    {
+      "q": "What do the g, i, m, s, and u regex flags do?",
+      "a": "g (global) finds all matches instead of stopping after the first; i (ignore case) matches uppercase and lowercase alike; m (multiline) makes ^ and $ match line starts and ends; s (dotAll) lets . match newline characters; u (unicode) enables full Unicode code point and property matching."
+    },
+    {
+      "q": "How are zero-length matches and large inputs protected?",
+      "a": "When a pattern matches an empty string (such as ^ or a*), the engine automatically advances its index to prevent infinite loops. Pattern length is capped at 1,000 characters, input text at 200,000 characters, and results at 500 matches."
+    },
+    {
+      "q": "Can I preview replacements with capture groups?",
+      "a": "Yes. Type a replacement string such as $3/$2/$1 for numbered groups or $<year> for named groups (?<year>\\d{4}) to see the live replaced text and copy it with one click."
+    }
+  ],
+  "ui": {
+    "patternHeading": "Pattern & test input",
+    "patternLabel": "Regular expression",
+    "patternPlaceholder": "e.g. (\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "Flags",
+    "flag_g": "Global",
+    "flag_i": "Ignore case",
+    "flag_m": "Multiline",
+    "flag_s": "DotAll",
+    "flag_u": "Unicode",
+    "presetsLabel": "Quick presets",
+    "preset_email": "Email",
+    "preset_url": "URL",
+    "preset_iso-date": "ISO Date",
+    "preset_hex-color": "Hex Color",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "Integer",
+    "textLabel": "Test text",
+    "textPlaceholder": "Paste or type text to test against…",
+    "replacementLabel": "Replacement (optional)",
+    "replacementPlaceholder": "e.g. $3/$2/$1",
+    "resultsHeading": "Matches & debugger",
+    "emptyPatternPrompt": "Enter a regular expression pattern or choose a preset to start matching.",
+    "errorLimit": "Input exceeds the safety limit (maximum 1,000 pattern characters or 200,000 text characters).",
+    "errorInvalid": "Invalid regular expression",
+    "matchSingular": "match",
+    "matchPlural": "matches",
+    "truncatedNotice": "Showing first 500 matches",
+    "highlightedHeading": "Highlighted preview",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "Enter test text to preview highlighted matches.",
+    "matchesHeading": "Matches & capture groups",
+    "noMatches": "No matches found.",
+    "colIndex": "#",
+    "colMatch": "Match",
+    "colRange": "Range",
+    "colGroups": "Capture groups",
+    "emptyMatchLabel": "(empty)",
+    "noGroups": "—",
+    "replacedHeading": "Replaced output",
+    "copyReplaced": "Copy replaced output",
+    "copyMatches": "Copy matches",
+    "cheatsheetHeading": "Regex syntax cheatsheet",
+    "colToken": "Token",
+    "colMeaning": "Meaning",
+    "cheat_dot": "Any character except newline (or any character with flag s)",
+    "cheat_classes": "Digit (0–9), word character (letters, digits, _), whitespace",
+    "cheat_anchors": "Start of string/line, end of string/line, word boundary",
+    "cheat_quantifiers": "0 or more, 1 or more, 0 or 1 (append ? for lazy)",
+    "cheat_braces": "Between n and m repetitions of the previous token",
+    "cheat_sets": "Character set matching a/b/c or negated set excluding a/b/c",
+    "cheat_groups": "Capturing group ($1, $2…) or non-capturing group",
+    "cheat_named": "Named capturing group accessed via $<name>",
+    "cheat_alternation": "Alternation: matches expression a or expression b",
+    "cheat_lookahead": "Positive lookahead or negative lookahead assertion"
+  }
+}

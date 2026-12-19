@@ -356,6 +356,42 @@ test('printable calendar generator builds a valid local PDF file', async ({ page
   const file = await download(page, /Download .pdf/);
   expect(file.subarray(0, 5).toString()).toBe('%PDF-');
 });
+test('HTML tag stripper removes scripts, decodes entities, and exports txt', async ({ page }) => {
+  await open(page, '/html-tag-stripper');
+  await expect(page.locator('pre')).toContainText('Visit Lumi (https://runlumi.app) & enjoy.');
+  await expect(page.locator('pre')).not.toContainText('alert(1)');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toContain('Hello');
+});
+test('marketing funnel calculator computes ROAS and exports CSV', async ({ page }) => {
+  await open(page, '/marketing-funnel-calculator');
+  await expect(page.locator('.stat')).toContainText('3.84');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('284.00');
+});
+test('oven temperature converter maps 350F to air fryer and Gas Mark 4', async ({ page }) => {
+  await open(page, '/oven-temp-converter');
+  await expect(page.locator('.stat')).toContainText('325');
+  await expect(page.locator('.stat')).toContainText('24');
+  await expect(page.locator('.panel')).toContainText('Gas Mark 4');
+});
+test('HMAC generator computes SHA-256 vector and verifies match', async ({ page }) => {
+  await open(page, '/hmac-generator');
+  const expected = 'f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8';
+  await expect(page.locator('code.output')).toHaveText(expected);
+  await page.getByLabel('Verify against signature (optional)', { exact: true }).fill(expected);
+  await expect(page.getByRole('status')).toContainText('matches');
+});
+test('ring size converter matches 17.3 mm to US 7 / EU 54 / UK N 1/2', async ({ page }) => {
+  await open(page, '/ring-size-converter');
+  await expect(page.locator('.stat')).toContainText('US 7');
+  await expect(page.locator('.stat')).toContainText('EU 54');
+});
+test('regex tester highlights ISO dates and extracts capture groups', async ({ page }) => {
+  await open(page, '/regex-tester');
+  await expect(page.locator('mark')).toHaveCount(2);
+  await expect(page.locator('.table-scroll').first().locator('tbody tr')).toHaveCount(2);
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

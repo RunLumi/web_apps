@@ -1,0 +1,54 @@
+{
+  "name": "Tính phễu marketing CPM / CPC / CTR",
+  "title": "Tính chỉ số phễu marketing CPM, CPC, CTR, CPA và ROAS",
+  "summary": "Tính nhanh CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, lợi nhuận ròng và ROI cho chiến dịch quảng cáo.",
+  "description": "Đo lường hiệu quả chiến dịch quảng cáo trực tiếp trên trình duyệt. Nhập chi phí, lượt hiển thị, lượt nhấp, chuyển đổi và doanh thu để tính CPM, CPC, CTR, CPA, ROAS, lợi nhuận ròng, ROI và xuất file CSV.",
+  "keywords": "tính cpm cpc ctr cpa roas roi phễu marketing quảng cáo hiệu quả chiến dịch",
+  "steps": [
+    "Nhập tổng chi phí quảng cáo cùng số lượt hiển thị, lượt nhấp, đơn chuyển đổi và doanh thu ghi nhận.",
+    "Xem nhanh chỉ số ROAS và lợi nhuận ròng ở phần tổng quan, sau đó đối chiếu từng tầng phễu từ CPM, CTR đến CPA và ROI.",
+    "Sao chép hoặc tải xuống bảng chỉ số dạng CSV để tổng hợp báo cáo chiến dịch."
+  ],
+  "example": "Chi 2.500 cho 200.000 lượt hiển thị, thu về 4.000 lượt nhấp, 120 chuyển đổi và 9.600 doanh thu sẽ cho CPM 12,50, CTR 2,00%, CPC 0,625, tỷ lệ chuyển đổi CVR 3,00%, CPA 20,83, giá trị đơn trung bình AOV 80,00, doanh thu mỗi nhấp EPC 2,40, ROAS 3,84×, lợi nhuận ròng 7.100,00 và ROI 284,00%.",
+  "faqs": [
+    {
+      "q": "ROAS khác gì so với ROI trong quảng cáo?",
+      "a": "ROAS (tỷ suất hoàn vốn trên chi phí quảng cáo) lấy tổng doanh thu chia cho chi phí quảng cáo (ví dụ 9.600 / 2.500 = 3,84×). Trong khi đó, ROI tính phần trăm lợi nhuận ròng sau khi trừ chi phí: (9.600 − 2.500) / 2.500 = 284,00%."
+    },
+    {
+      "q": "CPM, CPC và CPA liên kết với nhau như thế nào trong phễu?",
+      "a": "CPM là chi phí cho 1.000 lượt hiển thị, CPC là chi phí cho mỗi lượt nhấp và CPA là chi phí cho mỗi chuyển đổi. Khi CTR (tỷ lệ nhấp) và CVR (tỷ lệ chuyển đổi) tăng lên, CPC và CPA sẽ giảm xuống ngay cả khi CPM giữ nguyên."
+    },
+    {
+      "q": "Chỉ số EPC và AOV giúp phát hiện điểm nghẽn chiến dịch ra sao?",
+      "a": "EPC (doanh thu trung bình trên mỗi lượt nhấp) giúp bạn so sánh trực tiếp với CPC để biết mỗi lượt nhấp có mang lại lãi hay không. Còn AOV (giá trị đơn hàng trung bình) cho biết mức CPA mục tiêu tối đa mà chiến dịch có thể chịu được."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Thông số chiến dịch",
+    "summaryHeading": "Hiệu quả phễu marketing",
+    "tableHeading": "Bảng chỉ số chi tiết",
+    "spend": "Chi phí quảng cáo",
+    "impressions": "Lượt hiển thị",
+    "clicks": "Lượt nhấp",
+    "conversions": "Chuyển đổi",
+    "revenue": "Doanh thu",
+    "resetDefaults": "Khôi phục mặc định",
+    "roasLabel": "Hiệu quả chi tiêu quảng cáo (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Chỉ số",
+    "value": "Giá trị",
+    "cpm": "CPM (chi phí / 1.000 hiển thị)",
+    "ctr": "CTR (tỷ lệ nhấp)",
+    "cpc": "CPC (chi phí / lượt nhấp)",
+    "cvr": "CVR (tỷ lệ chuyển đổi)",
+    "cpa": "CPA (chi phí / chuyển đổi)",
+    "aov": "AOV (giá trị đơn trung bình)",
+    "epc": "EPC (doanh thu / lượt nhấp)",
+    "roas": "ROAS (doanh thu / chi phí)",
+    "profit": "Lợi nhuận ròng",
+    "roi": "ROI (tỷ suất lợi nhuận)",
+    "notApplicable": "Không áp dụng",
+    "errorInvalid": "Vui lòng nhập số không âm tối đa 1.000.000.000.000; lượt hiển thị, lượt nhấp và chuyển đổi phải là số nguyên."
+  }
+}

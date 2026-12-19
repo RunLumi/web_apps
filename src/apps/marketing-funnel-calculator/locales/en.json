@@ -1,0 +1,54 @@
+{
+  "name": "Marketing funnel calculator",
+  "title": "CPM, CPC, CTR, CPA & ROAS marketing funnel calculator",
+  "summary": "Calculate CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, net profit, and ROI across your ad funnel.",
+  "description": "Evaluate paid advertising performance in your browser. Enter ad spend, impressions, clicks, conversions, and revenue to compute CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, net profit, ROI, and export a CSV report.",
+  "keywords": "marketing funnel calculator cpm cpc ctr cvr cpa roas roi aov epc advertising metrics",
+  "steps": [
+    "Enter your total ad spend along with impressions, clicks, conversions, and attributed revenue.",
+    "Review ROAS and net profit in the summary, then inspect each funnel stage from CPM and CTR through CPA and ROI.",
+    "Copy or download the funnel metrics table as a CSV report for campaign reviews."
+  ],
+  "example": "Spending $2,500 on 200,000 impressions, 4,000 clicks, 120 conversions, and $9,600 in revenue produces a 12.50 CPM, 2.00% CTR, 0.625 CPC, 3.00% conversion rate, 20.83 CPA, 80.00 average order value, 2.40 earnings per click, 3.84× ROAS, 7,100.00 net profit, and 284.00% ROI.",
+  "faqs": [
+    {
+      "q": "What is the difference between ROAS and ROI?",
+      "a": "ROAS (Return on Ad Spend) divides gross attributed revenue by ad spend (for example, $9,600 / $2,500 = 3.84×). ROI (Return on Investment) subtracts ad spend first and expresses net profit as a percentage of spend: ($9,600 − $2,500) / $2,500 = 284.00%."
+    },
+    {
+      "q": "How do CPM, CPC, and CPA relate in a paid funnel?",
+      "a": "CPM is your cost per 1,000 ad impressions, CPC is your cost per click, and CPA is your cost per conversion or acquisition. As click-through rate (CTR) and conversion rate (CVR) improve, CPC and CPA drop even when CPM stays constant."
+    },
+    {
+      "q": "How can EPC and AOV help diagnose campaign performance?",
+      "a": "Earnings per click (EPC = revenue / clicks) shows how much revenue each visit generates, which you can compare directly against CPC to check click profitability. Average order value (AOV = revenue / conversions) tells you whether higher CPA can be supported by larger cart sizes."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Campaign inputs",
+    "summaryHeading": "Funnel performance",
+    "tableHeading": "Full funnel metrics",
+    "spend": "Ad spend",
+    "impressions": "Impressions",
+    "clicks": "Clicks",
+    "conversions": "Conversions",
+    "revenue": "Revenue",
+    "resetDefaults": "Reset defaults",
+    "roasLabel": "Return on ad spend (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Metric",
+    "value": "Value",
+    "cpm": "CPM (cost per 1,000 impressions)",
+    "ctr": "CTR (click-through rate)",
+    "cpc": "CPC (cost per click)",
+    "cvr": "CVR (conversion rate)",
+    "cpa": "CPA (cost per acquisition)",
+    "aov": "AOV (average order value)",
+    "epc": "EPC (revenue per click)",
+    "roas": "ROAS (return on ad spend)",
+    "profit": "Net profit",
+    "roi": "ROI (return on investment)",
+    "notApplicable": "N/A",
+    "errorInvalid": "Please enter non-negative numbers up to 1,000,000,000,000, with whole integers for impressions, clicks, and conversions."
+  }
+}

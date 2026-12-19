@@ -1,0 +1,44 @@
+{
+  "name": "HTML Tag Stripper",
+  "title": "Strip HTML tags, remove scripts, and extract clean plain text online",
+  "summary": "Convert raw HTML markup into clean plain text by stripping tags, comments, scripts, and decoding HTML entities.",
+  "description": "Paste HTML code to remove markup tags, comments, script/style/SVG blocks, preserve readable line breaks and safe link URLs, and decode HTML entities locally in your browser.",
+  "keywords": "strip html tags remove html markup html to plain text decode html entities clean text",
+  "steps": [
+    "Paste HTML markup up to 1,000,000 characters into the input box.",
+    "Toggle options for line breaks, HTML comments, script/style/SVG removal, entity decoding, and link URLs.",
+    "Review the tag, word, and character counts, then copy or download the plain text file."
+  ],
+  "example": "Pasting \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" with all options enabled removes 10 tags (including the script body) and outputs \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 words, 47 characters).",
+  "faqs": [
+    {
+      "q": "How does this tool handle script, style, and SVG blocks safely?",
+      "a": "Instead of executing HTML in the browser DOM or relying on fragile single-tag regexes, it scans markup with a pure character state-machine parser. Opening script, style, noscript, and svg blocks are discarded along with their inner code when enabled."
+    },
+    {
+      "q": "Which link URLs are kept when Keep link URLs is enabled?",
+      "a": "Only safe http://, https://, and mailto: links are appended in parentheses after the anchor text. Unsafe or non-navigable protocols such as javascript: or data: are ignored."
+    },
+    {
+      "q": "Are HTML entities decoded safely without double-unescaping?",
+      "a": "Yes. Named entities like &amp;, &nbsp;, and &mdash; plus decimal and hexadecimal numeric character references are decoded in a single pass, with surrogate and invalid code points skipped."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML input",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "placeholder": "Paste HTML markup here…",
+    "preserveLineBreaks": "Preserve line breaks and list bullets",
+    "removeComments": "Remove HTML comments",
+    "removeScriptsAndStyles": "Remove script, style, noscript, and SVG contents",
+    "decodeEntities": "Decode HTML entities (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Keep link URLs after link text",
+    "outputHeading": "Clean plain text",
+    "tagsRemoved": "tags removed",
+    "words": "words",
+    "chars": "characters",
+    "emptyPrompt": "Paste HTML markup to extract clean plain text.",
+    "errorLimit": "Input is too long (maximum 1,000,000 characters)."
+  }
+}

@@ -1,0 +1,116 @@
+export type FunnelInput = {
+  spend: number;
+  impressions: number;
+  clicks: number;
+  conversions: number;
+  revenue: number;
+};
+
+export type FunnelMetrics = {
+  cpm: number | null;
+  ctrPct: number | null;
+  cpc: number | null;
+  cvrPct: number | null;
+  cpa: number | null;
+  roas: number | null;
+  roiPct: number | null;
+  profit: number;
+  aov: number | null;
+  revenuePerClick: number | null;
+};
+
+export const MAX_FUNNEL_VALUE = 1e12;
+
+export const DEFAULT_FUNNEL_INPUT: FunnelInput = {
+  spend: 2500,
+  impressions: 200000,
+  clicks: 4000,
+  conversions: 120,
+  revenue: 9600,
+};
+
+function isValidNumber(value: number): boolean {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= MAX_FUNNEL_VALUE;
+}
+
+function isValidCount(value: number): boolean {
+  return isValidNumber(value) && Number.isInteger(value);
+}
+
+function isValidFunnelInput(input: FunnelInput): boolean {
+  return (
+    isValidNumber(input.spend) &&
+    isValidCount(input.impressions) &&
+    isValidCount(input.clicks) &&
+    isValidCount(input.conversions) &&
+    isValidNumber(input.revenue)
+  );
+}
+
+/**
+ * Calculates full-funnel advertising efficiency and return metrics
+ * (CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, Net Profit, ROI).
+ */
+export function calculateFunnel(input: FunnelInput): FunnelMetrics | null {
+  if (!isValidFunnelInput(input)) return null;
+
+  const { spend, impressions, clicks, conversions, revenue } = input;
+  const profit = revenue - spend;
+
+  return {
+    cpm: impressions > 0 ? (spend / impressions) * 1000 : null,
+    ctrPct: impressions > 0 ? (clicks / impressions) * 100 : null,
+    cpc: clicks > 0 ? spend / clicks : null,
+    cvrPct: clicks > 0 ? (conversions / clicks) * 100 : null,
+    cpa: conversions > 0 ? spend / conversions : null,
+    roas: spend > 0 ? revenue / spend : null,
+    roiPct: spend > 0 ? (profit / spend) * 100 : null,
+    profit,
+    aov: conversions > 0 ? revenue / conversions : null,
+    revenuePerClick: clicks > 0 ? revenue / clicks : null,
+  };
+}
+
+function escapeCsvCell(value: string): string {
+  if (/[",\r\n]/.test(value)) {
+    return '"' + value.replaceAll('"', '""') + '"';
+  }
+  return value;
+}
+
+function formatCsvDecimal(value: number | null, decimals: number, fallback: string): string {
+  return value === null ? fallback : value.toFixed(decimals);
+}
+
+/**
+ * Builds an RFC-4180 CSV summary of funnel inputs and calculated metrics.
+ */
+export function buildFunnelCsv(
+  input: FunnelInput,
+  metrics: FunnelMetrics,
+  labels: Record<string, string>,
+): string {
+  const label = (key: string, fallback: string) => labels[key] ?? fallback;
+  const na = label('notApplicable', 'N/A');
+
+  const rows: [string, string][] = [
+    [label('metric', 'Metric'), label('value', 'Value')],
+    [label('spend', 'Ad spend'), input.spend.toFixed(2)],
+    [label('impressions', 'Impressions'), String(input.impressions)],
+    [label('clicks', 'Clicks'), String(input.clicks)],
+    [label('conversions', 'Conversions'), String(input.conversions)],
+    [label('revenue', 'Revenue'), input.revenue.toFixed(2)],
+    [label('cpm', 'CPM (cost per 1,000 impressions)'), formatCsvDecimal(metrics.cpm, 2, na)],
+    [label('ctr', 'CTR (%)'), formatCsvDecimal(metrics.ctrPct, 2, na)],
+    [label('cpc', 'CPC (cost per click)'), formatCsvDecimal(metrics.cpc, 3, na)],
+    [label('cvr', 'CVR (%)'), formatCsvDecimal(metrics.cvrPct, 2, na)],
+    [label('cpa', 'CPA (cost per acquisition)'), formatCsvDecimal(metrics.cpa, 2, na)],
+    [label('aov', 'AOV (average order value)'), formatCsvDecimal(metrics.aov, 2, na)],
+    [label('epc', 'EPC (revenue per click)'), formatCsvDecimal(metrics.revenuePerClick, 2, na)],
+    [label('roas', 'ROAS (return on ad spend)'), formatCsvDecimal(metrics.roas, 2, na)],
+    [label('profit', 'Net profit'), metrics.profit.toFixed(2)],
+    [label('roi', 'ROI (%)'), formatCsvDecimal(metrics.roiPct, 2, na)],
+  ];
+
+  return rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+}

@@ -1,0 +1,492 @@
+export const MAX_HTML_LENGTH = 1_000_000;
+
+export type StripHtmlOptions = {
+  preserveLineBreaks: boolean;
+  removeComments: boolean;
+  removeScriptsAndStyles: boolean;
+  decodeEntities: boolean;
+  keepLinkUrls: boolean;
+};
+
+export type StripHtmlResult = {
+  text: string;
+  tagsRemoved: number;
+  words: number;
+  chars: number;
+};
+
+const RAW_TEXT_TAGS = new Set(['script', 'style', 'noscript', 'svg']);
+const BLOCK_CLOSE_BREAK_TAGS = new Set([
+  'p',
+  'div',
+  'li',
+  'tr',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'blockquote',
+]);
+const BLOCK_OPEN_BREAK_TAGS = new Set([
+  'p',
+  'div',
+  'li',
+  'tr',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'blockquote',
+  'hr',
+  'section',
+  'article',
+  'header',
+  'footer',
+  'main',
+  'aside',
+  'nav',
+  'pre',
+]);
+const VOID_TAGS = new Set([
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'param',
+  'source',
+  'track',
+  'wbr',
+]);
+
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: '&',
+  AMP: '&',
+  lt: '<',
+  LT: '<',
+  gt: '>',
+  GT: '>',
+  quot: '"',
+  QUOT: '"',
+  apos: "'",
+  nbsp: ' ',
+  NBSP: ' ',
+  mdash: '\u2014',
+  ndash: '\u2013',
+  hellip: '\u2026',
+  copy: '\u00a9',
+  COPY: '\u00a9',
+  reg: '\u00ae',
+  REG: '\u00ae',
+  trade: '\u2122',
+  lsquo: '\u2018',
+  rsquo: '\u2019',
+  ldquo: '\u201c',
+  rdquo: '\u201d',
+  bull: '\u2022',
+  middot: '\u00b7',
+};
+
+function isAsciiLetter(code: number): boolean {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function isTagNameChar(code: number): boolean {
+  return (
+    isAsciiLetter(code) ||
+    (code >= 48 && code <= 57) ||
+    code === 45 || // -
+    code === 58 // :
+  );
+}
+
+function isWhitespaceChar(ch: string): boolean {
+  return ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r' || ch === '\f' || ch === '\v';
+}
+
+function isSafeCodePoint(cp: number): boolean {
+  if (!Number.isInteger(cp) || cp < 1 || cp > 0x10ffff) return false;
+  if (cp >= 0xd800 && cp <= 0xdfff) return false;
+  if (cp < 0x20 && cp !== 0x09 && cp !== 0x0a && cp !== 0x0d) return false;
+  return true;
+}
+
+/**
+ * Decodes common named, decimal, and hex HTML entities in a single pass.
+ */
+function decodeHtmlEntities(text: string): string {
+  return text.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]*);/g, (full, body: string) => {
+    if (body[0] === '#') {
+      const isHex = body[1] === 'x' || body[1] === 'X';
+      const numStr = isHex ? body.slice(2) : body.slice(1);
+      const cp = Number.parseInt(numStr, isHex ? 16 : 10);
+      return isSafeCodePoint(cp) ? String.fromCodePoint(cp) : full;
+    }
+    return Object.hasOwn(NAMED_ENTITIES, body) ? NAMED_ENTITIES[body] : full;
+  });
+}
+
+function isSafeLinkUrl(rawHref: string, decodeEntities: boolean): string | null {
+  const decoded = (decodeEntities ? decodeHtmlEntities(rawHref) : rawHref).trim();
+  if (/^(https?:\/\/|mailto:)/i.test(decoded)) {
+    return decoded;
+  }
+  return null;
+}
+
+/**
+ * Extracts the `href` attribute value from an `<a ...>` attribute slice.
+ */
+function extractHrefAttribute(attrsSlice: string): string | null {
+  let i = 0;
+  const len = attrsSlice.length;
+
+  while (i < len) {
+    while (i < len && (isWhitespaceChar(attrsSlice[i]) || attrsSlice[i] === '/')) i++;
+    if (i >= len) break;
+
+    const nameStart = i;
+    while (
+      i < len &&
+      !isWhitespaceChar(attrsSlice[i]) &&
+      attrsSlice[i] !== '=' &&
+      attrsSlice[i] !== '/' &&
+      attrsSlice[i] !== '>'
+    ) {
+      i++;
+    }
+    const attrName = attrsSlice.slice(nameStart, i).toLowerCase();
+
+    while (i < len && isWhitespaceChar(attrsSlice[i])) i++;
+    let attrVal = '';
+    if (i < len && attrsSlice[i] === '=') {
+      i++;
+      while (i < len && isWhitespaceChar(attrsSlice[i])) i++;
+      if (i < len && (attrsSlice[i] === '"' || attrsSlice[i] === "'")) {
+        const quote = attrsSlice[i];
+        i++;
+        const valStart = i;
+        while (i < len && attrsSlice[i] !== quote) i++;
+        attrVal = attrsSlice.slice(valStart, i);
+        if (i < len && attrsSlice[i] === quote) i++;
+      } else {
+        const valStart = i;
+        while (i < len && !isWhitespaceChar(attrsSlice[i]) && attrsSlice[i] !== '>') i++;
+        attrVal = attrsSlice.slice(valStart, i);
+      }
+    }
+
+    if (attrName === 'href') {
+      return attrVal;
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Finds the matching closing tag for raw-text elements like script, style, noscript, or svg.
+ */
+function findClosingRawTag(
+  input: string,
+  startPos: number,
+  tagName: string,
+): { start: number; end: number } | null {
+  const len = input.length;
+  const targetLen = tagName.length;
+  let depth = 1;
+  let i = startPos;
+
+  while (i < len) {
+    const lt = input.indexOf('<', i);
+    if (lt === -1) return null;
+
+    // Track nested <svg> tags when stripping <svg>...</svg>
+    if (tagName === 'svg' && input[lt + 1] !== '/') {
+      const maybeOpen = input.slice(lt + 1, lt + 1 + targetLen).toLowerCase();
+      const afterOpen = input[lt + 1 + targetLen];
+      if (maybeOpen === 'svg' && (afterOpen === undefined || isWhitespaceChar(afterOpen) || afterOpen === '>' || afterOpen === '/')) {
+        const closeBracket = findTagCloseBracket(input, lt + 1 + targetLen);
+        if (closeBracket !== -1) {
+          const selfClosed = input[closeBracket - 1] === '/';
+          if (!selfClosed) depth++;
+          i = closeBracket + 1;
+          continue;
+        }
+      }
+    }
+
+    if (input[lt + 1] === '/') {
+      const candidate = input.slice(lt + 2, lt + 2 + targetLen).toLowerCase();
+      if (candidate === tagName) {
+        let p = lt + 2 + targetLen;
+        if (p === len || isWhitespaceChar(input[p]) || input[p] === '>' || input[p] === '/') {
+          while (p < len && input[p] !== '>') p++;
+          if (p < len && input[p] === '>') {
+            depth--;
+            if (depth === 0) {
+              return { start: lt, end: p + 1 };
+            }
+            i = p + 1;
+            continue;
+          }
+        }
+      }
+    }
+
+    i = lt + 1;
+  }
+
+  return null;
+}
+
+/**
+ * Scans forward from inside a tag to its closing `>`, respecting quoted attributes.
+ */
+function findTagCloseBracket(input: string, startPos: number): number {
+  const len = input.length;
+  let pos = startPos;
+  while (pos < len) {
+    const ch = input[pos];
+    if (ch === '"' || ch === "'") {
+      const quote = ch;
+      pos++;
+      while (pos < len && input[pos] !== quote) pos++;
+      if (pos >= len) return -1;
+      pos++;
+      continue;
+    }
+    if (ch === '>') return pos;
+    pos++;
+  }
+  return -1;
+}
+
+function appendBreakOrSpace(out: string[], preserveLineBreaks: boolean, forceNewline = false): void {
+  const last = out.length > 0 ? out[out.length - 1] : '';
+  if (preserveLineBreaks) {
+    if (forceNewline) {
+      out.push('\n');
+    } else if (last !== '' && !last.endsWith('\n') && last !== '- ') {
+      out.push('\n');
+    }
+  } else if (last !== '' && !isWhitespaceChar(last[last.length - 1]) && last !== '- ') {
+    out.push(' ');
+  }
+}
+
+function normalizeWhitespace(raw: string, preserveLineBreaks: boolean): string {
+  const normalizedNewlines = raw.replace(/\r\n?/g, '\n');
+
+  if (!preserveLineBreaks) {
+    return normalizedNewlines.replace(/\s+/g, ' ').trim();
+  }
+
+  const lines = normalizedNewlines.split('\n').map((line) =>
+    line.replace(/[ \t\f\v\u00a0]+/g, ' ').trim(),
+  );
+
+  const collapsed: string[] = [];
+  let consecutiveEmpty = 0;
+
+  for (const line of lines) {
+    if (line === '') {
+      if (collapsed.length === 0) continue;
+      consecutiveEmpty++;
+      if (consecutiveEmpty <= 1) {
+        collapsed.push('');
+      }
+    } else {
+      consecutiveEmpty = 0;
+      collapsed.push(line);
+    }
+  }
+
+  while (collapsed.length > 0 && collapsed[collapsed.length - 1] === '') {
+    collapsed.pop();
+  }
+
+  return collapsed.join('\n');
+}
+
+/**
+ * Strips HTML tags, comments, and optionally scripts/styles into clean plain text
+ * using a pure character state-machine parser (zero DOM usage).
+ */
+export function stripHtml(input: string, opts: StripHtmlOptions): StripHtmlResult {
+  if (input.length > MAX_HTML_LENGTH) {
+    throw new Error('limit');
+  }
+
+  const len = input.length;
+  const out: string[] = [];
+  const linkStack: (string | null)[] = [];
+  let tagsRemoved = 0;
+  let i = 0;
+  let textStart = 0;
+
+  const flushText = (end: number) => {
+    if (end > textStart) {
+      const slice = input.slice(textStart, end);
+      out.push(opts.decodeEntities ? decodeHtmlEntities(slice) : slice);
+    }
+  };
+
+  while (i < len) {
+    const lt = input.indexOf('<', i);
+    if (lt === -1) break;
+
+    // 1. HTML comment: <!-- ... -->
+    if (input.startsWith('<!--', lt)) {
+      flushText(lt);
+      const closeComment = input.indexOf('-->', lt + 4);
+      const end = closeComment === -1 ? len : closeComment + 3;
+      if (opts.removeComments) {
+        tagsRemoved++;
+      } else {
+        const rawComment = input.slice(lt, end);
+        out.push(opts.decodeEntities ? decodeHtmlEntities(rawComment) : rawComment);
+      }
+      i = end;
+      textStart = end;
+      continue;
+    }
+
+    // 2. CDATA section: <![CDATA[ ... ]]>
+    if (input.startsWith('<![CDATA[', lt)) {
+      flushText(lt);
+      const closeCdata = input.indexOf(']]>', lt + 9);
+      if (closeCdata === -1) {
+        out.push(input.slice(lt + 9));
+        tagsRemoved++;
+        i = len;
+        textStart = len;
+      } else {
+        out.push(input.slice(lt + 9, closeCdata));
+        tagsRemoved++;
+        i = closeCdata + 3;
+        textStart = i;
+      }
+      continue;
+    }
+
+    // 3. DOCTYPE / declaration / processing instruction: <!...> or <?...>
+    if (input[lt + 1] === '!' || input[lt + 1] === '?') {
+      const closeBracket = findTagCloseBracket(input, lt + 2);
+      if (closeBracket !== -1) {
+        flushText(lt);
+        tagsRemoved++;
+        i = closeBracket + 1;
+        textStart = i;
+        continue;
+      }
+      i = lt + 1;
+      continue;
+    }
+
+    // 4. Standard opening or closing tag: <tag ...> or </tag>
+    const isClosing = input[lt + 1] === '/';
+    const nameStart = isClosing ? lt + 2 : lt + 1;
+    if (nameStart >= len || !isAsciiLetter(input.charCodeAt(nameStart))) {
+      i = lt + 1;
+      continue;
+    }
+
+    let nameEnd = nameStart + 1;
+    while (nameEnd < len && isTagNameChar(input.charCodeAt(nameEnd))) {
+      nameEnd++;
+    }
+
+    // After tag name, expect whitespace, '>', or '/'
+    if (
+      nameEnd < len &&
+      !isWhitespaceChar(input[nameEnd]) &&
+      input[nameEnd] !== '>' &&
+      input[nameEnd] !== '/'
+    ) {
+      i = lt + 1;
+      continue;
+    }
+
+    const closeBracket = findTagCloseBracket(input, nameEnd);
+    if (closeBracket === -1) {
+      i = lt + 1;
+      continue;
+    }
+
+    flushText(lt);
+    tagsRemoved++;
+
+    const tagName = input.slice(nameStart, nameEnd).toLowerCase();
+    const selfClosing = !isClosing && (input[closeBracket - 1] === '/' || VOID_TAGS.has(tagName));
+    const afterTag = closeBracket + 1;
+
+    if (!isClosing && !selfClosing && opts.removeScriptsAndStyles && RAW_TEXT_TAGS.has(tagName)) {
+      const rawClose = findClosingRawTag(input, afterTag, tagName);
+      if (rawClose) {
+        tagsRemoved++;
+        i = rawClose.end;
+        textStart = rawClose.end;
+      } else {
+        i = len;
+        textStart = len;
+      }
+      continue;
+    }
+
+    if (tagName === 'br') {
+      appendBreakOrSpace(out, opts.preserveLineBreaks, true);
+    } else if (!isClosing) {
+      if (tagName === 'li') {
+        appendBreakOrSpace(out, opts.preserveLineBreaks, false);
+        if (opts.preserveLineBreaks) {
+          out.push('- ');
+        }
+      } else if (BLOCK_OPEN_BREAK_TAGS.has(tagName)) {
+        appendBreakOrSpace(out, opts.preserveLineBreaks, false);
+      } else if (tagName === 'a' && !selfClosing) {
+        const attrs = input.slice(nameEnd, closeBracket);
+        const href = extractHrefAttribute(attrs);
+        linkStack.push(href ? isSafeLinkUrl(href, opts.decodeEntities) : null);
+      }
+    } else {
+      if (tagName === 'a') {
+        const href = linkStack.length > 0 ? linkStack.pop() : null;
+        if (opts.keepLinkUrls && href) {
+          out.push(` (${href})`);
+        }
+      } else if (BLOCK_CLOSE_BREAK_TAGS.has(tagName)) {
+        appendBreakOrSpace(out, opts.preserveLineBreaks, false);
+      } else if (tagName === 'td' || tagName === 'th') {
+        const last = out.length > 0 ? out[out.length - 1] : '';
+        if (last !== '' && !isWhitespaceChar(last[last.length - 1])) {
+          out.push(' ');
+        }
+      }
+    }
+
+    i = afterTag;
+    textStart = afterTag;
+  }
+
+  flushText(len);
+
+  const text = normalizeWhitespace(out.join(''), opts.preserveLineBreaks);
+  const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+
+  return {
+    text,
+    tagsRemoved,
+    words,
+    chars: text.length,
+  };
+}

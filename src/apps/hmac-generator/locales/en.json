@@ -1,0 +1,59 @@
+{
+  "name": "HMAC Signature Generator & Verifier",
+  "title": "HMAC signature generator and verifier (SHA-256, SHA-512, SHA-384, SHA-1) offline",
+  "summary": "Generate and verify HMAC signatures in Hex, Base64, or Base64URL locally in your browser using Web Crypto.",
+  "description": "Compute and constant-time verify HMAC-SHA256, HMAC-SHA512, HMAC-SHA384, and legacy HMAC-SHA1 signatures for webhooks and APIs using your browser's Web Crypto API—with zero storage or network transmission.",
+  "keywords": "hmac generator hmac verifier sha256 sha512 webhook signature constant time compare web crypto",
+  "steps": [
+    "Enter or paste your message payload (up to 1,000,000 UTF-8 bytes) and secret key (kept masked by default and never saved).",
+    "Select the hash algorithm (SHA-256, SHA-512, SHA-384, or legacy SHA-1) and output encoding (Hex, Base64, or Base64URL).",
+    "Copy the computed HMAC signature, or paste an expected signature to run a constant-time match check."
+  ],
+  "example": "Using the standard test vector message \"The quick brown fox jumps over the lazy dog\" with secret key \"key\", algorithm SHA-256, and format Hex produces f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 hex characters).",
+  "faqs": [
+    {
+      "q": "What is HMAC and how is it used for webhook verification?",
+      "a": "HMAC (Hash-based Message Authentication Code) combines a cryptographic hash function such as SHA-256 with a shared secret key. APIs and webhook providers sign request payloads with the secret so the receiver can recompute the signature and confirm both authenticity and integrity."
+    },
+    {
+      "q": "Are my secret key and payload saved or sent anywhere?",
+      "a": "No. Signatures are computed strictly in memory using the browser's native Web Crypto API (crypto.subtle). Neither the secret key nor the message is written to URLs, localStorage, cookies, or transmitted over the network."
+    },
+    {
+      "q": "Which algorithm and format should I use, and why is SHA-1 marked legacy?",
+      "a": "Use SHA-256 or SHA-512 for modern APIs and webhooks, with Hex for headers like X-Hub-Signature-256 or Base64/Base64URL for JWTs and Slack/Stripe-style schemes. SHA-1 is included only for verifying legacy systems and is deprecated for new integrations."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input & configuration",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "messageLabel": "Message / payload",
+    "messagePlaceholder": "Paste a webhook payload, API string, or message…",
+    "secretLabel": "Secret key",
+    "secretPlaceholder": "Enter your HMAC secret key…",
+    "showSecret": "Show",
+    "hideSecret": "Hide",
+    "algorithmLabel": "Hash algorithm",
+    "algoSha256": "SHA-256 (recommended)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (legacy / deprecated)",
+    "sha1Warning": "SHA-1 is deprecated for new security integrations; prefer SHA-256 or SHA-512 unless verifying legacy systems.",
+    "formatLabel": "Output format",
+    "formatHex": "Hex (lowercase)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (unpadded)",
+    "verifyLabel": "Verify against signature (optional)",
+    "verifyPlaceholder": "Paste an expected signature to compare…",
+    "outputHeading": "HMAC signature",
+    "verifyMatch": "Signature matches (constant-time verified)",
+    "verifyMismatch": "Signature does not match",
+    "errorEmptySecret": "Enter a secret key to compute the HMAC signature.",
+    "errorLimit": "Input exceeds the limit (maximum 1,000,000 UTF-8 bytes for message or 65,536 bytes for secret key).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) is unavailable in this browser context.",
+    "bitsUnit": "bits",
+    "charsUnit": "chars",
+    "privacyNote": "Runs 100% locally in memory via Web Crypto API. Secrets are never stored in URLs, localStorage, or sent over the network."
+  }
+}

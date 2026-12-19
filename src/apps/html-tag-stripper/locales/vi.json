@@ -1,0 +1,44 @@
+{
+  "name": "Gỡ thẻ HTML thành văn bản thuần",
+  "title": "Gỡ thẻ HTML, lọc mã script và chuyển thành văn bản thuần trên trình duyệt",
+  "summary": "Chuyển mã nguồn HTML thành văn bản thuần túy bằng cách xóa thẻ, chú thích, mã script và giải mã thực thể HTML.",
+  "description": "Dán đoạn mã HTML để loại bỏ toàn bộ thẻ đánh dấu, chú thích ẩn, nội dung script/style/SVG, giữ lại xuống dòng và liên kết an toàn, đồng thời giải mã ký tự đặc biệt ngay trên trình duyệt.",
+  "keywords": "go the html xoa tag html chuyen html sang text giai ma thuc the html van ban sach",
+  "steps": [
+    "Dán mã HTML tối đa 1.000.000 ký tự vào ô nhập liệu.",
+    "Bật hoặc tắt các tùy chọn giữ xuống dòng, xóa chú thích, lọc nội dung script/style/SVG, giải mã thực thể và giữ URL liên kết.",
+    "Kiểm tra số thẻ đã xóa, số từ, số ký tự rồi sao chép hoặc tải xuống tệp văn bản thuần."
+  ],
+  "example": "Khi dán đoạn \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" và bật đầy đủ các tùy chọn, công cụ gỡ bỏ 10 thẻ (gồm cả nội dung thẻ script) để trả về \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 từ, 47 ký tự).",
+  "faqs": [
+    {
+      "q": "Công cụ lọc bỏ nội dung script, style và SVG như thế nào để đảm bảo an toàn?",
+      "a": "Thay vì chạy mã qua DOM trình duyệt hay dùng biểu thức chính quy đơn giản dễ sót lỗi, công cụ sử dụng bộ phân tích máy trạng thái ký tự thuần túy. Toàn bộ nội dung bên trong thẻ script, style, noscript và svg sẽ được loại bỏ sạch khi bật tùy chọn."
+    },
+    {
+      "q": "Những liên kết nào được giữ lại khi bật tùy chọn giữ URL?",
+      "a": "Chỉ các đường dẫn an toàn dùng giao thức http://, https:// hoặc mailto: mới được gắn trong ngoặc đơn ngay sau chữ liên kết. Các giao thức rủi ro như javascript: hay data: sẽ được bỏ qua."
+    },
+    {
+      "q": "Việc giải mã thực thể HTML có bị giải mã chồng hai lần không?",
+      "a": "Không. Các thực thể đặt tên như &amp;, &nbsp;, &mdash; cùng mã ký tự thập phân và thập lục phân được giải mã trong một lượt duy nhất, đồng thời bỏ qua các mã ký tự không hợp lệ."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Mã HTML đầu vào",
+    "clear": "Xóa",
+    "loadExample": "Dùng ví dụ",
+    "placeholder": "Dán mã nguồn HTML vào đây…",
+    "preserveLineBreaks": "Giữ xuống dòng và dấu đầu dòng danh sách",
+    "removeComments": "Xóa chú thích HTML (<!-- ... -->)",
+    "removeScriptsAndStyles": "Xóa nội dung thẻ script, style, noscript và svg",
+    "decodeEntities": "Giải mã thực thể HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Giữ URL sau nội dung liên kết",
+    "outputHeading": "Văn bản thuần sạch",
+    "tagsRemoved": "thẻ đã gỡ",
+    "words": "từ",
+    "chars": "ký tự",
+    "emptyPrompt": "Dán mã HTML để tách lấy văn bản thuần sạch.",
+    "errorLimit": "Nội dung quá dài (tối đa 1.000.000 ký tự)."
+  }
+}

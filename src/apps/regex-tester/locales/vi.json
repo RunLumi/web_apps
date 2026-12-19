@@ -1,0 +1,83 @@
+{
+  "name": "Kiểm tra, Gỡ lỗi & Tra cứu Regex Trực quan",
+  "title": "Kiểm tra biểu thức chính quy Regex, gỡ lỗi nhóm bắt và xem trước thay thế",
+  "summary": "Kiểm tra mẫu Regex, tô sáng kết quả khớp, xem nhóm bắt, thử thay thế chuỗi và tra cứu cú pháp ngay trên trình duyệt.",
+  "description": "Công cụ kiểm tra và gỡ lỗi biểu thức chính quy (Regex) JavaScript hoạt động hoàn toàn ngoại tuyến: hỗ trợ cờ g/i/m/s/u, hiển thị nhóm bắt đánh số và đặt tên, xem trước kết quả thay thế và bảng tra cứu nhanh.",
+  "keywords": "kiểm tra biểu thức chính quy regex tester gỡ lỗi nhóm bắt thay thế chuỗi javascript",
+  "steps": [
+    "Nhập mẫu biểu thức chính quy (hoặc chọn nhanh mẫu có sẵn như Email, URL, Ngày ISO, Mã màu Hex) và bật các cờ g, i, m, s, u.",
+    "Dán hoặc gõ văn bản cần kiểm tra (tối đa 200.000 ký tự) và tùy chọn nhập chuỗi thay thế dùng $1 hoặc $<tên>.",
+    "Xem ngay các đoạn khớp được tô sáng, vị trí ký tự, danh sách nhóm bắt và sao chép kết quả khớp hoặc văn bản đã thay thế."
+  ],
+  "example": "Khi kiểm tra mẫu (\\d{4})-(\\d{2})-(\\d{2}) với cờ g trên chuỗi \"Launch: 2026-12-19, Review: 2027-01-15\", công cụ tìm thấy 2 kết quả khớp: \"2026-12-19\" ở vị trí 8–18 ($1=\"2026\", $2=\"12\", $3=\"19\") và \"2027-01-15\" ở vị trí 28–38 ($1=\"2027\", $2=\"01\", $3=\"15\").",
+  "faqs": [
+    {
+      "q": "Các cờ g, i, m, s và u trong Regex có ý nghĩa gì?",
+      "a": "g (global) tìm tất cả kết quả thay vì dừng ở lần đầu; i (ignore case) không phân biệt chữ hoa và chữ thường; m (multiline) khiến ^ và $ khớp đầu/cuối từng dòng; s (dotAll) cho phép dấu chấm . khớp cả ký tự xuống dòng; u (unicode) bật chế độ xử lý mã Unicode đầy đủ."
+    },
+    {
+      "q": "Công cụ xử lý kết quả khớp rỗng và văn bản lớn như thế nào?",
+      "a": "Khi mẫu khớp chuỗi rỗng (như ^ hoặc a*), bộ máy tự động tăng vị trí chỉ mục để tránh vòng lặp vô hạn. Giới hạn an toàn gồm tối đa 1.000 ký tự cho mẫu, 200.000 ký tự cho văn bản và hiển thị tối đa 500 kết quả khớp."
+    },
+    {
+      "q": "Tôi có thể xem trước kết quả thay thế bằng nhóm bắt không?",
+      "a": "Có. Nhập mẫu thay thế như $3/$2/$1 cho nhóm đánh số hoặc $<year> cho nhóm đặt tên (?<year>\\d{4}) để xem văn bản sau khi thay thế và sao chép chỉ với một lần bấm."
+    }
+  ],
+  "ui": {
+    "patternHeading": "Mẫu Regex & văn bản kiểm tra",
+    "patternLabel": "Biểu thức chính quy",
+    "patternPlaceholder": "Ví dụ: (\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "Cờ tùy chọn",
+    "flag_g": "Toàn cục",
+    "flag_i": "Không phân biệt hoa thường",
+    "flag_m": "Đa dòng",
+    "flag_s": "Chấm khớp xuống dòng",
+    "flag_u": "Unicode",
+    "presetsLabel": "Mẫu gợi ý nhanh",
+    "preset_email": "Email",
+    "preset_url": "URL",
+    "preset_iso-date": "Ngày ISO",
+    "preset_hex-color": "Mã màu Hex",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "Số nguyên",
+    "textLabel": "Văn bản kiểm tra",
+    "textPlaceholder": "Dán hoặc nhập nội dung cần kiểm tra…",
+    "replacementLabel": "Chuỗi thay thế (tùy chọn)",
+    "replacementPlaceholder": "Ví dụ: $3/$2/$1",
+    "resultsHeading": "Kết quả & gỡ lỗi",
+    "emptyPatternPrompt": "Nhập mẫu biểu thức chính quy hoặc chọn một mẫu gợi ý để bắt đầu kiểm tra.",
+    "errorLimit": "Dữ liệu vượt quá giới hạn an toàn (tối đa 1.000 ký tự mẫu hoặc 200.000 ký tự văn bản).",
+    "errorInvalid": "Biểu thức chính quy không hợp lệ",
+    "matchSingular": "kết quả khớp",
+    "matchPlural": "kết quả khớp",
+    "truncatedNotice": "Đang hiển thị 500 kết quả đầu tiên",
+    "highlightedHeading": "Xem trước tô sáng",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "Nhập văn bản kiểm tra để xem các đoạn khớp được tô sáng.",
+    "matchesHeading": "Danh sách khớp & nhóm bắt",
+    "noMatches": "Không tìm thấy kết quả khớp nào.",
+    "colIndex": "#",
+    "colMatch": "Chuỗi khớp",
+    "colRange": "Vị trí",
+    "colGroups": "Nhóm bắt",
+    "emptyMatchLabel": "(rỗng)",
+    "noGroups": "—",
+    "replacedHeading": "Kết quả sau thay thế",
+    "copyReplaced": "Sao chép văn bản đã thay thế",
+    "copyMatches": "Sao chép các chuỗi khớp",
+    "cheatsheetHeading": "Bảng tra cứu cú pháp Regex",
+    "colToken": "Ký hiệu",
+    "colMeaning": "Ý nghĩa",
+    "cheat_dot": "Bất kỳ ký tự nào trừ xuống dòng (khớp cả xuống dòng khi bật cờ s)",
+    "cheat_classes": "Chữ số (0–9), ký tự từ (chữ, số, _), khoảng trắng",
+    "cheat_anchors": "Đầu chuỗi/dòng, cuối chuỗi/dòng, ranh giới từ",
+    "cheat_quantifiers": "0 hoặc nhiều lần, 1 hoặc nhiều lần, 0 hoặc 1 lần (thêm ? để khớp tối thiểu)",
+    "cheat_braces": "Lặp lại từ n đến m lần ký hiệu đứng trước",
+    "cheat_sets": "Tập ký tự khớp a/b/c hoặc tập phủ định loại trừ a/b/c",
+    "cheat_groups": "Nhóm bắt ($1, $2…) hoặc nhóm không bắt (?:abc)",
+    "cheat_named": "Nhóm bắt có tên, truy cập qua $<name>",
+    "cheat_alternation": "Hoặc: khớp biểu thức a hoặc biểu thức b",
+    "cheat_lookahead": "Kiểm tra nhìn trước khẳng định hoặc phủ định"
+  }
+}

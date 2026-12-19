@@ -1,0 +1,54 @@
+{
+  "name": "Quy đổi nhiệt độ lò nướng",
+  "title": "Quy đổi nhiệt độ lò nướng (°F, °C, Gas Mark) và nồi chiên không dầu",
+  "summary": "Đổi nhanh nhiệt độ °F, °C, số Gas Mark và tự động tính nhiệt độ, thời gian cho nồi chiên không dầu và lò quạt đối lưu.",
+  "description": "Quy đổi chính xác nhiệt độ làm bánh và nấu ăn giữa độ F (°F), độ C (°C) và thang Gas Mark của Anh, đồng thời tính ngay mức nhiệt và thời gian cho lò quạt đối lưu (fan) và nồi chiên không dầu (giảm 20°C / 25°F và rút ngắn 20% thời gian).",
+  "keywords": "quy đổi nhiệt độ lò nướng nồi chiên không dầu độ f sang độ c gas mark lò đối lưu làm bánh",
+  "steps": [
+    "Chọn thiết bị nguồn theo công thức gốc (lò nướng thường, lò quạt đối lưu hoặc nồi chiên không dầu).",
+    "Nhập nhiệt độ và chọn đơn vị °F hoặc °C, hoặc bấm nhanh các mức phổ biến (325°F–425°F).",
+    "Nhập thời gian nướng (tính bằng phút, nhập 0 nếu chỉ đổi nhiệt độ) để xem mức nhiệt, thời gian cho nồi chiên không dầu và số Gas Mark tương ứng."
+  ],
+  "example": "Công thức lò nướng thường ở 350°F (177°C) trong 30 phút tương đương lò quạt đối lưu ở 157°C (325°F) trong 30 phút, nồi chiên không dầu ở 157°C (325°F) trong 24 phút và mức Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Vì sao nồi chiên không dầu cần giảm cả nhiệt độ lẫn thời gian?",
+      "a": "Nồi chiên không dầu có khoang nhỏ và quạt thổi khí nóng tốc độ cao bao quanh thực phẩm, giúp truyền nhiệt nhanh hơn lò nướng thường. Quy tắc chuẩn là giảm khoảng 20°C (25°F) và rút ngắn 20% thời gian (nhân 0,80) để thức ăn chín đều mà không bị cháy mặt ngoài."
+    },
+    {
+      "q": "Lò quạt đối lưu (fan/convection) khác gì lò nướng thường (conventional)?",
+      "a": "Lò thường chỉ tỏa nhiệt từ thanh nhiệt trên dưới, còn lò đối lưu dùng thêm quạt tuần hoàn khí nóng nên nướng nhanh và đều hơn. Khi đổi từ lò thường sang lò quạt, bạn nên giảm 20°C (hoặc 25°F) và giữ nguyên thời gian, hoặc giữ nguyên nhiệt độ và giảm 15% thời gian."
+    },
+    {
+      "q": "Thang đo Gas Mark là gì?",
+      "a": "Gas Mark là thang chia nhiệt độ thường dùng trên lò nướng gas tại Anh và một số công thức làm bánh châu Âu, từ 1/4 (110°C / 225°F) đến 10 (260°C / 500°F). Ví dụ Gas Mark 4 tương ứng mức lò thường 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Thông số công thức",
+    "sourceModeLabel": "Thiết bị nguồn",
+    "mode_conventional": "Lò nướng thường (Conventional)",
+    "mode_fan": "Lò quạt đối lưu (Convection / Fan)",
+    "mode_airFryer": "Nồi chiên không dầu (Air Fryer)",
+    "tempLabel": "Nhiệt độ",
+    "unitLabel": "Đơn vị nhiệt độ",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Mức nhiệt độ phổ biến (°F)",
+    "minutesLabel": "Thời gian nấu (phút)",
+    "minutesHint": "Nhập 0 nếu bạn chỉ cần quy đổi nhiệt độ.",
+    "errorTempRange": "Vui lòng nhập nhiệt độ nấu hợp lệ (100°F–600°F hoặc 40°C–315°C).",
+    "errorMinutesRange": "Vui lòng nhập thời gian từ 0 đến 1.440 phút.",
+    "airFryerTargetHeading": "Mức cài đặt nồi chiên không dầu",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Cách khác cho lò quạt: giữ nguyên nhiệt độ lò thường và giảm 15% thời gian (× 0,85).",
+    "comparisonHeading": "Bảng quy đổi đầy đủ",
+    "colSetting": "Chế độ",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Thời gian",
+    "minShort": "phút",
+    "gasMarkTableHeading": "Bảng tra nhanh UK Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}
