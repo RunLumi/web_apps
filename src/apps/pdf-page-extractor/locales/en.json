@@ -1,0 +1,72 @@
+{
+  "name": "Extract PDF pages",
+  "title": "Extract Single Pages from PDF (Private, Browser-Local)",
+  "summary": "Pick individual pages or ranges from any PDF and download a new PDF right in your browser.",
+  "description": "Extract specific pages or page ranges from a PDF locally in your browser with zero uploads. Supports odd, even, all, reversed order, duplicate removal, and instant clickable page chips.",
+  "keywords": "extract pdf pages split pdf page range picker odd even private local browser pdf extractor",
+  "steps": [
+    "Choose or drop a PDF file to load it locally in your browser and inspect its page count.",
+    "Type a page selection such as 1, 3-5, 8 (or odd, even, all) or click page chips to toggle pages.",
+    "Check the output order and filename preview, then extract and download your new PDF."
+  ],
+  "example": "On a 10-page PDF named report.pdf, entering 1, 3-5, 8 selects 5 pages (1, 3, 4, 5, and 8) and downloads report-pages-1-3-5-8.pdf.",
+  "faqs": [
+    {
+      "q": "Is my PDF uploaded to a server?",
+      "a": "No. The file is read, parsed, and rebuilt entirely inside your browser using local memory. Nothing is sent over the network, and closing the tab clears everything."
+    },
+    {
+      "q": "Can I extract pages from a password-protected PDF?",
+      "a": "Encrypted or password-protected PDFs cannot be extracted directly in this tool. Remove the password in your PDF viewer first, then upload the unlocked copy to extract pages."
+    },
+    {
+      "q": "What page range syntax is supported?",
+      "a": "Separate selections with commas or semicolons. Use single numbers (8), ascending ranges (3-5), reversed ranges (5-3 when preserving order), or keywords: all, odd, even, first, and last."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "Source PDF file",
+    "dropHint": "Drop a PDF file here, or choose one from your device. Files never leave your browser.",
+    "chooseFile": "Choose PDF file",
+    "removeFile": "Remove file",
+    "readingPdf": "Reading PDF pages…",
+    "largeFileWarning": "This PDF is larger than 50 MB. Processing stays local in your browser and may use extra memory.",
+    "pageRangeLabel": "Pages to extract",
+    "pageRangePlaceholder": "e.g. 1, 3-5, 8 or odd",
+    "quickSelectLabel": "Quick select",
+    "quickAll": "All",
+    "quickOdd": "Odd",
+    "quickEven": "Even",
+    "quickFirst": "First page",
+    "quickLast": "Last page",
+    "preserveOrder": "Preserve typed order",
+    "removeDuplicates": "Remove duplicate pages",
+    "pageChipsLabel": "Click pages to toggle",
+    "chipCapNote": "Showing clickable chips for the first {limit} of {total} pages. Use the range box above for higher pages.",
+    "previewTitle": "Extraction preview",
+    "emptyState": "Upload a PDF file to view its total page count, pick pages with chips or ranges, and download a new extracted PDF.",
+    "statSourcePages": "Source pages",
+    "statSelectedPages": "Selected pages",
+    "compactRangeLabel": "Compact range",
+    "outputOrderLabel": "Output page order",
+    "outputFilenameLabel": "Output filename",
+    "morePagesNote": "+{count} more pages",
+    "extractAndDownload": "Extract & download PDF",
+    "extracting": "Extracting PDF…",
+    "extractedSuccess": "Extracted {count} page(s) to {filename}.",
+    "privacyNote": "Processed 100% locally in your browser with zero uploads.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Please choose a valid .pdf file.",
+    "errorEncrypted": "This PDF is password-protected or encrypted. Unlock it in a PDF viewer before extracting pages.",
+    "errorCorrupt": "Could not read this PDF. The file may be corrupt or unsupported.",
+    "errorPdfFailed": "Something went wrong while processing the PDF. Please try another file.",
+    "errorRangeEmpty": "Enter at least one page number, range (like 3-5), or keyword (all, odd, even).",
+    "errorRangeSyntax": "Invalid selection near \"{token}\". Use numbers, ranges (3-5), or keywords (all, odd, even, first, last).",
+    "errorRangeOutOfRange": "Page {page} is out of range. Enter values from 1 to {total}.",
+    "errorRangeNoPages": "This selection matches zero pages in your PDF.",
+    "errorRangeTooMany": "Selection exceeds the limit of {max} output pages.",
+    "pageChipAria": "Page {page}"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Tạo slug URL hàng loạt từ văn bản",
+  "title": "Công cụ tạo slug URL hàng loạt, chuyển tự tiếng Việt và chống trùng lặp",
+  "summary": "Chuyển danh sách tiêu đề thành slug URL chuẩn SEO với hỗ trợ chuyển tự tiếng Việt, Đức, Ba Lan, Bắc Âu ngay trên trình duyệt.",
+  "description": "Chuyển hàng loạt tiêu đề bài viết, tên sản phẩm hoặc danh mục sang slug thân thiện với URL: bỏ dấu, đổi đ/ß/ł/ø/æ/œ, lược từ dừng tiếng Anh, cắt theo ranh giới từ, tự đánh số chống trùng và xuất CSV/Markdown.",
+  "keywords": "tao slug url hang loat chuyen tu tieng viet chong trung lap seo permalink csv markdown",
+  "steps": [
+    "Dán mỗi tiêu đề hoặc cụm từ trên một dòng (tối đa 500 KB) vào ô nhập liệu, hoặc dùng dữ liệu mẫu có sẵn.",
+    "Chọn dấu phân cách, độ dài tối đa, tiền tố/hậu tố đường dẫn và các tùy chọn viết thường, đổi dấu &, bỏ từ dừng, bỏ số hay chống trùng.",
+    "Chuyển qua lại giữa các thẻ Slug, CSV và Markdown, kiểm tra bảng đối chiếu rồi sao chép hoặc tải tệp về máy."
+  ],
+  "example": "Với thiết lập mặc định (dấu gạch ngang, chữ thường, mở rộng dấu &), tiêu đề \"Hướng dẫn tối ưu SEO 2026\" tạo ra \"huong-dan-toi-uu-seo-2026\" (25 ký tự). Hai dòng trùng nhau \"Tips & Tricks for Fast Web Apps\" được tách thành \"tips-and-tricks-for-fast-web-apps\" và \"tips-and-tricks-for-fast-web-apps-2\".",
+  "faqs": [
+    {
+      "q": "Ký tự tiếng Việt, Đức, Ba Lan và Bắc Âu được chuyển đổi như thế nào?",
+      "a": "Công cụ chuẩn hóa Unicode NFD để bỏ dấu thanh, đồng thời dùng bảng ánh xạ riêng cho những chữ cái mà NFD không tự tách được như đ/Đ tiếng Việt → d, ß tiếng Đức → ss, ł tiếng Ba Lan → l, ø/æ/å Bắc Âu → o/ae/a và œ tiếng Pháp → oe."
+    },
+    {
+      "q": "Tính năng chống trùng lặp hoạt động ra sao khi đặt giới hạn độ dài?",
+      "a": "Khi hai dòng cho ra cùng một slug, công cụ tự thêm dấu phân cách kèm số thứ tự (-2, -3, ...). Nếu có giới hạn độ dài tối đa, phần slug gốc sẽ được rút gọn trước khi gắn hậu tố để kết quả không vượt quá mức cho phép."
+    },
+    {
+      "q": "Dữ liệu nhập vào có được gửi lên máy chủ không?",
+      "a": "Không. Toàn bộ quá trình chuyển tự, lọc trùng và xuất tệp CSV/Markdown diễn ra hoàn toàn cục bộ trên trình duyệt của bạn, không có bất kỳ kết nối mạng nào."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Danh sách tiêu đề (mỗi dòng một mục)",
+    "clear": "Xóa",
+    "loadExample": "Dùng mẫu",
+    "placeholder": "Dán mỗi tiêu đề trên một dòng…",
+    "separatorLabel": "Dấu phân cách từ",
+    "separatorHyphen": "Gạch ngang (-)",
+    "separatorUnderscore": "Gạch dưới (_)",
+    "separatorDot": "Dấu chấm (.)",
+    "maxLengthLabel": "Độ dài tối đa (0 = không giới hạn)",
+    "prefixLabel": "Tiền tố đường dẫn (tùy chọn)",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "Hậu tố đường dẫn (tùy chọn)",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "Chuyển sang chữ thường",
+    "expandAmpersandLabel": "Chuyển ký hiệu & thành “and”",
+    "removeStopWordsLabel": "Lược bỏ từ dừng tiếng Anh",
+    "stripNumbersLabel": "Loại bỏ chữ số",
+    "smartTrimLabel": "Cắt gọn theo ranh giới từ",
+    "deduplicateLabel": "Chống trùng lặp (-2, -3)",
+    "resetOptions": "Đặt lại tùy chọn",
+    "outputHeading": "Kết quả slug đã tạo",
+    "tabSlugs": "Slug",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "Số slug",
+    "statDuplicates": "Trùng lặp",
+    "statAvgLength": "Độ dài TB",
+    "emptyPrompt": "Nhập ít nhất một dòng để bắt đầu tạo slug URL.",
+    "errorTooLarge": "Nội dung vượt quá giới hạn 500 KB. Vui lòng bớt dòng và thử lại.",
+    "tableHeading": "Bảng đối chiếu văn bản gốc và slug",
+    "colOriginal": "Gốc",
+    "colSlug": "Slug",
+    "colLength": "Độ dài",
+    "duplicateBadge": "trùng",
+    "emptySlug": "(trống)"
+  }
+}

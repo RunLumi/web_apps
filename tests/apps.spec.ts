@@ -636,6 +636,67 @@ test('golden hour calculator computes New York solstice sunrise, sunset, and SVG
   await expect(page.locator('code.output').first()).toContainText('05:25');
   await expect(page.locator('svg[role="img"]')).toBeVisible();
 });
+test('PDF page extractor loads a local PDF, selects page 1, and downloads a valid PDF', async ({ page }) => {
+  const { PDFDocument } = await import('pdf-lib');
+  const doc = await PDFDocument.create();
+  doc.addPage([200, 200]);
+  doc.addPage([200, 200]);
+  const bytes = Buffer.from(await doc.save());
+  await open(page, '/pdf-page-extractor');
+  await page.locator('#pdf-file-input').setInputFiles({ name: 'sample.pdf', mimeType: 'application/pdf', buffer: bytes });
+  await expect(page.locator('.stat').first()).toContainText('2');
+  await page.locator('#page-range-input').fill('1');
+  await expect(page.locator('.stat').nth(1)).toContainText('1');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Extract & download PDF', exact: true }).click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 5).toString()).toBe('%PDF-');
+});
+test('bulk slug generator transliterates Vietnamese and deduplicates collisions', async ({ page }) => {
+  await open(page, '/slug-generator');
+  await expect(page.locator('pre.output')).toContainText('huong-dan-toi-uu-seo-2026');
+  await expect(page.locator('pre.output')).toContainText('tips-and-tricks-for-fast-web-apps-2');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toContain('huong-dan-toi-uu-seo-2026');
+});
+test('freelance rate calculator computes minimum hourly and day rates and exports CSV', async ({ page }) => {
+  await open(page, '/freelance-rate-calculator');
+  await expect(page.locator('.stat').first()).toContainText('122.32');
+  await expect(page.locator('.stat').nth(1)).toContainText('978.60');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('146300');
+});
+test('reverse proxy config generator renders Nginx and Caddy configs', async ({ page }) => {
+  await open(page, '/reverse-proxy-config');
+  await expect(page.locator('pre.output')).toContainText('server_name app.example.com;');
+  await page.getByRole('tab', { name: 'Caddy', exact: true }).click();
+  await expect(page.locator('pre.output')).toContainText('reverse_proxy');
+});
+test('UTM link builder constructs tagged URL and adds presets to bulk CSV', async ({ page }) => {
+  await open(page, '/utm-link-builder');
+  await expect(page.locator('code.output').first()).toContainText('utm_source=newsletter');
+  await page.getByRole('button', { name: 'Add all 5 presets', exact: true }).click();
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('utm_campaign=');
+});
+test('redirect rule generator outputs Cloudflare _redirects and Apache .htaccess', async ({ page }) => {
+  await open(page, '/redirect-rule-generator');
+  await expect(page.locator('pre.output')).toContainText('/old-blog /blog 301');
+  await page.getByRole('tab', { name: 'Apache .htaccess', exact: true }).click();
+  await expect(page.locator('pre.output')).toContainText('RewriteEngine On');
+});
+test('nether portal calculator converts Overworld 800, 64, -400 to Nether 100, 64, -50', async ({ page }) => {
+  await open(page, '/nether-portal-calculator');
+  await expect(page.locator('.stat')).toContainText('100, 64, -50');
+  await expect(page.locator('code.output').first()).toContainText('/tp 100 64 -50');
+});
+test('expense splitter settles $420 trip in 2 transfers and exports CSV', async ({ page }) => {
+  await open(page, '/expense-splitter');
+  await expect(page.locator('.stat').first()).toContainText('420.00');
+  await expect(page.locator('.stat').nth(1)).toHaveText('2');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('Cara');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

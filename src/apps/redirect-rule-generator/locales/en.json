@@ -1,0 +1,73 @@
+{
+  "name": "301 Redirect Rule Generator (.htaccess, Netlify, Cloudflare, Nginx)",
+  "title": "Generate 301 redirect rules for .htaccess, Netlify, Cloudflare Pages, and Nginx",
+  "summary": "Convert bulk URL migration pairs into ready-to-deploy redirect configs with automatic loop, chain, duplicate, and unsafe-protocol checks.",
+  "description": "Paste old-to-new URL pairs once and export clean 301, 302, 307, 308, or 410 redirect rules for Cloudflare Pages, Netlify, Apache .htaccess, and Nginx — with instant loop, chain, and duplicate diagnostics.",
+  "keywords": "301 redirect generator htaccess redirect rules netlify _redirects cloudflare pages nginx rewrite bulk redirect seo migration",
+  "steps": [
+    "Select your target hosting platform: Cloudflare Pages, Netlify, Apache .htaccess, or Nginx.",
+    "Paste old and new URL pairs using CSV, tab-separated, space-separated, or arrow (->) syntax, then choose a default HTTP status code and platform options.",
+    "Inspect any flagged redirect loops, chains, duplicates, or unsafe protocols, then copy the generated config or download the platform file."
+  ],
+  "example": "With the pairs /old-blog -> /blog and /about.html -> /about using default status 301: Cloudflare Pages and Netlify output '/old-blog /blog 301' and '/about.html /about 301'; Apache .htaccess regex-escapes the dot to 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; Nginx outputs 'location = /about.html { return 301 /about$is_args$args; }'. If you also add /blog -> /news, the tool warns of a redirect chain: /old-blog → /blog → /news.",
+  "faqs": [
+    {
+      "q": "How do 301, 302, and 308 redirects affect SEO?",
+      "a": "A 301 (Moved Permanently) and 308 (Permanent Redirect) tell search engines to transfer ranking signals to the new URL; 308 strictly preserves the original HTTP method (such as POST), while 301 is the long-standing default for GET page migrations. Use 302 (Found) or 307 (Temporary Redirect) only for short-term moves so search engines keep indexing the original URL."
+    },
+    {
+      "q": "Why should I avoid redirect chains and loops?",
+      "a": "Redirect chains (/a → /b → /c) add extra network round trips, slow down page loads, waste crawl budget, and risk losing link equity. Redirect loops (/a → /b → /a or /a → /a) trap browsers and crawlers in an error state. Always point every old URL directly to its final destination."
+    },
+    {
+      "q": "Where do I place the _redirects file on Cloudflare Pages and Netlify?",
+      "a": "Save the downloaded _redirects file (with no file extension) inside your site's publish/build output directory — typically public/ or static/ in frameworks like Astro, Next.js static export, Vite, or Hugo — so it lands at the root of the deployed bundle. Rules are evaluated from top to bottom, so place specific redirects before any wildcard rules."
+    }
+  ],
+  "ui": {
+    "platformLabel": "Target platform",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "Redirect pairs",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "Supports CSV, tab, space, or arrow (->). Lines starting with # are ignored. Add an optional status code at the end of any line.",
+    "statusLabel": "Default HTTP status",
+    "status301": "301 — Moved Permanently",
+    "status302": "302 — Found (Temporary)",
+    "status307": "307 — Temporary Redirect",
+    "status308": "308 — Permanent Redirect",
+    "status410": "410 — Gone (Removed)",
+    "optionTrailingSlash": "Match both with and without trailing slash",
+    "optionPreserveQueryApache": "Preserve query strings (QSA flag)",
+    "optionPreserveQueryNginx": "Preserve query strings ($is_args$args)",
+    "optionForceHttps": "Include Force HTTPS snippet",
+    "optionNetlifyForce": "Force redirect with ! flag (override existing files)",
+    "outputHeading": "Generated rules",
+    "statRules": "Active rules",
+    "statIssues": "Diagnostics",
+    "issuesHeading": "Issues detected",
+    "colLine": "Line",
+    "colType": "Issue",
+    "colDetails": "Details",
+    "noIssues": "No loops, chains, duplicates, or syntax errors detected.",
+    "emptyPrompt": "Paste one redirect pair per line to generate rules.",
+    "cloudflare410Note": "Note: Cloudflare Pages _redirects does not natively support HTTP 410 Gone, so 410 entries are commented out with guidance to use a Pages Function or Worker.",
+    "issueLoop": "Redirect loop (skipped)",
+    "issueChain": "Redirect chain",
+    "issueDuplicate": "Duplicate source (skipped)",
+    "issueUnsafeProtocol": "Unsafe protocol blocked",
+    "issueInvalidLine": "Invalid format",
+    "issueInvalidSource": "Invalid source path",
+    "issueInvalidDestination": "Invalid destination URL",
+    "issueInvalidStatus": "Unsupported status code",
+    "issueNewlineInjection": "Blocked control/newline characters",
+    "errorInputLimit": "Input exceeds the limit (maximum 500,000 characters).",
+    "errorTooManyRules": "Input exceeds the limit (maximum 2,000 redirect lines).",
+    "errorInvalidStatus": "Selected HTTP status code is not supported.",
+    "errorNewlineInjection": "Rejected unsafe newline or null characters in rule input."
+  }
+}
