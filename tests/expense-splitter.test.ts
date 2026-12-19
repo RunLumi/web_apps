@@ -37,8 +37,7 @@ function verifyTransfersSettleToZero(result: SettlementResult): void {
 
 test('default worked example: $420 trip settles in 2 transfers', () => {
   const res = calculateSettlement(DEFAULT_TRIP);
-  assert.equal(res.ok, true);
-  if (!res.ok) throw new Error(res.error);
+  if (!res.ok) assert.fail(res.error);
 
   const { data } = res;
   assert.equal(data.totalSpentCents, 42000);
@@ -97,8 +96,7 @@ test('indivisible cent split: $10.00 / 3 distributes exact 1000 cents', () => {
   };
 
   const res = calculateSettlement(trip);
-  assert.equal(res.ok, true);
-  if (!res.ok) throw new Error(res.error);
+  if (!res.ok) assert.fail(res.error);
 
   assert.equal(res.data.totalSpentCents, 1000);
   assert.equal(res.data.balances[0].totalShareCents, 334);
@@ -137,8 +135,7 @@ test('subset splits charge only selected participants and are deterministic', ()
   };
 
   const res = calculateSettlement(trip);
-  assert.equal(res.ok, true);
-  if (!res.ok) throw new Error(res.error);
+  if (!res.ok) assert.fail(res.error);
 
   const byId = new Map(res.data.balances.map((b) => [b.participantId, b]));
   assert.equal(byId.get('p-a')?.totalPaidCents, 1200);
@@ -165,8 +162,7 @@ test('already-settled group produces zero transfers', () => {
   };
 
   const res = calculateSettlement(equalTrip);
-  assert.equal(res.ok, true);
-  if (!res.ok) throw new Error(res.error);
+  if (!res.ok) assert.fail(res.error);
   assert.equal(res.data.isSettled, true);
   assert.equal(res.data.transfers.length, 0);
   verifyTransfersSettleToZero(res.data);
@@ -175,8 +171,7 @@ test('already-settled group produces zero transfers', () => {
     participants: equalTrip.participants,
     expenses: [],
   });
-  assert.equal(emptyExpensesRes.ok, true);
-  if (!emptyExpensesRes.ok) throw new Error(emptyExpensesRes.error);
+  if (!emptyExpensesRes.ok) assert.fail(emptyExpensesRes.error);
   assert.equal(emptyExpensesRes.data.totalSpentCents, 0);
   assert.equal(emptyExpensesRes.data.transfers.length, 0);
   assert.equal(emptyExpensesRes.data.isSettled, true);
@@ -200,8 +195,7 @@ test('greedy settlement handles 5-person offsetting balances in <= N-1 transfers
   };
 
   const res = calculateSettlement(trip);
-  assert.equal(res.ok, true);
-  if (!res.ok) throw new Error(res.error);
+  if (!res.ok) assert.fail(res.error);
   assert.ok(res.data.transfers.length <= trip.participants.length - 1);
   verifyTransfersSettleToZero(res.data);
 });
@@ -340,8 +334,7 @@ test('RFC-4180 CSV escaping and summary formatter work properly', () => {
   };
 
   const res = calculateSettlement(trip);
-  assert.equal(res.ok, true);
-  if (!res.ok) throw new Error(res.error);
+  if (!res.ok) assert.fail(res.error);
 
   const csv = buildSettlementCsv(res.data, {
     sectionBalances: 'Balances',
