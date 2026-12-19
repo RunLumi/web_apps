@@ -173,7 +173,7 @@ const builtLabel = formatBuildTime(lang);
       <IconClock size={14} aria-hidden="true" />
       <span>{footUi.lastBuilt}:</span>
       <time datetime={buildInfo.builtAtIso}>{builtLabel}</time>
-      {buildInfo.commitSha && <code class="foot-sha">{buildInfo.commitSha}</code>}
+      {buildInfo.commitSha && <span class="foot-sha">{buildInfo.commitSha}</span>}
     </p>
   </div>
 </footer>
