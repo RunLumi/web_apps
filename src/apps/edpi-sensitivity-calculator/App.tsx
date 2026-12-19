@@ -410,9 +410,9 @@ export default function App({ lang, ui, common }: AppProps) {
               </Copy>
             </div>
           </div>
-        ) : (
+        ) : !calculation.ok ? (
           <p role="alert">{getErrorMessage(ui, calculation.error)}</p>
-        )}
+        ) : null}
       </div>
     </div>
   );

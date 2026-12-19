@@ -382,7 +382,7 @@ function mergeArrays(arrays: ArrayNode[]): ArrayNode {
   if (nonUnknown.length === 0) {
     return { kind: 'array', element: { kind: 'unknown' } };
   }
-  const element = nonUnknown.reduce((acc, current) => mergeNodes(acc, current));
+  const element = nonUnknown.reduce<TypeNode>((acc, current) => mergeNodes(acc, current), nonUnknown[0]);
   return { kind: 'array', element };
 }
 
