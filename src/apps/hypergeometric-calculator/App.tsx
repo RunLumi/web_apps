@@ -465,8 +465,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     })}
                     viewBox={`0 0 ${chartWidth} ${chartHeight}`}
                     width="100%"
-                    style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
-                    dir="ltr"
+                    style={{ display: 'block', maxWidth: '100%', height: 'auto', direction: 'ltr' }}
                   >
                     <title>
                       {fillTemplate(ui.chartAriaLabel, {
@@ -602,9 +601,9 @@ export default function App({ lang, ui, common }: AppProps) {
                   </div>
                 </div>
               </div>
-            ) : (
+            ) : !calculation.ok ? (
               <p className="meta">{ui[calcErrorKey[calculation.error]]}</p>
-            )}
+            ) : null}
           </div>
         </div>
       ) : (

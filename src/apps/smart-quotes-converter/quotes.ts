@@ -41,7 +41,7 @@ const OPENING_BEFORE_RE = /[\s(\[{<\u2013\u2014\u201C\u2018\u201E\u201A\u00AB\u2
 const ELIDED_YEAR_RE = /^\d{2}s?(?![\p{L}\p{N}'])/iu;
 const ELIDED_WORD_RE =
   /^(?:tis|twas|twere|twill|twould|em|til|cause|bout|round|scuse|sup|allo|fraid|neath|gainst|mid|mongst)(?![\p{L}\p{N}])/iu;
-const N_CONTRACTION_RE = /^n'(?![\p{L}\p{N}])/i;
+const N_CONTRACTION_RE = /^n'(?![\p{L}\p{N}])/iu;
 
 type StylePair = {
   openDouble: string;

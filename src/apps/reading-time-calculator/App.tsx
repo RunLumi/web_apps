@@ -83,6 +83,7 @@ function paceRowLabel(
     case 'fast':
       return ui.paceSpeakingFast ?? '';
   }
+  return '';
 }
 
 function errorMessage(code: TimingErrorCode, ui: Record<string, string>): string {
