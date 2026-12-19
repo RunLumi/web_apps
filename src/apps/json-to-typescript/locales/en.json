@@ -1,0 +1,62 @@
+{
+  "name": "JSON to TypeScript & Zod",
+  "title": "JSON to TypeScript Interface, Type & Zod Schema Generator",
+  "summary": "Generate clean TypeScript interfaces, type aliases, or Zod schemas from sample JSON payloads.",
+  "description": "Paste a JSON object or array to infer TypeScript interfaces, type aliases, or Zod validation schemas with optional/nullable array merging, ISO date detection, and safe key quoting directly in your browser.",
+  "keywords": "json to typescript interface generator zod schema codegen infer types optional nullable api payload",
+  "steps": [
+    "Paste a JSON payload (up to 500 KB) or load one of the built-in API presets.",
+    "Choose Interface, Type, or Zod output, set the root type name, and toggle export, readonly, inline nesting, optionality, or ISO-8601 date detection.",
+    "Inspect the inferred type stats, copy the generated code, or download it as a .ts file."
+  ],
+  "example": "Input {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]} with root name Root outputs an extracted Post interface with id: number, summary?: string (missing in element 2), and score: number | null (nullable across elements), plus Root with user: string and posts: Post[]. In Zod mode, PostSchema uses z.string().optional() and z.number().nullable(), ending with export type Root = z.infer<typeof RootSchema>;.",
+  "faqs": [
+    {
+      "q": "How are optional and nullable fields inferred from arrays of objects?",
+      "a": "The generator scans every element in an array and merges all object keys into a single shape. If a property is omitted from at least one element, it becomes optional (? in TypeScript, .optional() in Zod). If a property appears with a null value in any element, it becomes nullable (| null in TypeScript, .nullable() in Zod)."
+    },
+    {
+      "q": "When should I choose Interface, Type, or Zod?",
+      "a": "Use Interface for extensible object shapes in TypeScript codebases, Type for concise aliases or top-level unions and arrays, and Zod when you also need runtime validation on untrusted API responses alongside static types via z.infer."
+    },
+    {
+      "q": "Is my JSON payload uploaded anywhere?",
+      "a": "No. Parsing, type inference, and code generation run entirely inside your browser tab with zero network requests and no browser storage. Your sample API payloads never leave your device."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON input",
+    "inputPlaceholder": "Paste a JSON object or array here…",
+    "presetsLabel": "Presets",
+    "presetUser": "API User",
+    "presetProducts": "Product List",
+    "presetConfig": "Config",
+    "formatJson": "Format JSON",
+    "clear": "Clear",
+    "rootNameLabel": "Root type name",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "Output format",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "Options",
+    "exportToggle": "Add export keyword",
+    "readonlyToggle": "Readonly properties (TypeScript)",
+    "inlineToggle": "Inline nested objects",
+    "optionalAllToggle": "Mark all fields optional",
+    "detectIsoDatesToggle": "Detect ISO-8601 dates",
+    "outputHeading": "Generated code",
+    "emptyPrompt": "Paste JSON or pick a preset to generate types.",
+    "statTypes": "Types",
+    "statKeys": "Keys",
+    "statOptional": "Optional",
+    "statNullable": "Nullable",
+    "statIsoDates": "ISO dates",
+    "errorTooLarge": "JSON exceeds the 500 KB limit. Trim the payload and try again.",
+    "errorMaxDepth": "JSON nesting exceeds the maximum depth of 32 levels.",
+    "errorInvalidJson": "Invalid JSON syntax.",
+    "errorLineColumn": "Line {line}, column {col}",
+    "rootTypeAria": "Root type name",
+    "jsonInputAria": "JSON input"
+  }
+}

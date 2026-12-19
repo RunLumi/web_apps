@@ -469,6 +469,61 @@ test('emergency fund calculator computes 6-month target and progress bar', async
   await expect(page.locator('[role="progressbar"]')).toBeVisible();
   await expect(page.locator('table tbody tr').first()).toBeVisible();
 });
+test('projectile motion simulator solves 45-degree launch and plots SVG trajectory', async ({ page }) => {
+  await open(page, '/projectile-motion-simulator');
+  await expect(page.locator('.stat').first()).toContainText('40.79');
+  await expect(page.locator('.stat').nth(1)).toContainText('10.20');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+});
+test('JSON to TypeScript generator switches to Zod and exports .ts file', async ({ page }) => {
+  await open(page, '/json-to-typescript');
+  await expect(page.locator('pre.output')).toContainText('export interface');
+  await page.getByRole('button', { name: 'Zod', exact: true }).click();
+  await expect(page.locator('pre.output')).toContainText('z.object(');
+  const file = await download(page, /Download .ts/);
+  expect(file.toString()).toContain("from 'zod'");
+});
+test('list comparator finds intersection, switches to union, and exports CSV', async ({ page }) => {
+  await open(page, '/list-comparator');
+  await expect(page.locator('pre.output')).toContainText('banana');
+  await page.getByRole('tab', { name: /Union/ }).click();
+  await expect(page.locator('pre.output')).toContainText('elderberry');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('apple');
+});
+test('margin vs markup calculator solves cost-price and exports CSV', async ({ page }) => {
+  await open(page, '/margin-markup-calculator');
+  await expect(page.locator('.stat').first()).toContainText('40');
+  await expect(page.locator('.stat').nth(1)).toContainText('66.67');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('60');
+});
+test('audio filesize calculator estimates 5-min CD WAV and exports CSV', async ({ page }) => {
+  await open(page, '/audio-filesize-calculator');
+  await expect(page.locator('.stat')).toContainText('52.92');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('MP3');
+});
+test('eDPI sensitivity calculator computes Valorant eDPI and cm/360', async ({ page }) => {
+  await open(page, '/edpi-sensitivity-calculator');
+  await expect(page.locator('.stat').first()).toContainText('280');
+  await expect(page.locator('.stat').nth(1)).toContainText('46.65');
+  await expect(page.locator('.table-scroll tbody tr')).toHaveCount(8);
+});
+test('number to words formats check-writing amount and switches to ordinal', async ({ page }) => {
+  await open(page, '/number-to-words');
+  await expect(page.locator('code.output')).toContainText('One thousand two hundred thirty-four and 56/100 dollars');
+  await page.getByRole('button', { name: 'Ordinal words', exact: true }).click();
+  await expect(page.locator('code.output')).toContainText('thirty-fourth');
+});
+test('tailwind color shades builds 11 OKLCH stops and exports @theme CSS', async ({ page }) => {
+  await open(page, '/tailwind-color-shades');
+  await expect(page.locator('pre.output')).toContainText('--color-brand-600: #4f46e5;');
+  await page.getByRole('tab', { name: 'JSON', exact: true }).click();
+  await expect(page.locator('pre.output')).toContainText('"50": "#f3f5ff"');
+  const file = await download(page, /Download .json/);
+  expect(file.toString()).toContain('"950"');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
