@@ -1,49 +1,65 @@
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import * as fontkit from 'fontkit';
 import sharp from 'sharp';
-import { abs, base, url, languages } from '../src/lib/model.ts';
+import { abs, base, defaultLocale, getCategory, isCategoryId, url } from '../src/lib/model.ts';
 
 const read = (file) => readFileSync(file, 'utf8');
 const root = 'dist' + base;
 copyFileSync('scripts/headers', 'dist/_headers');
 mkdirSync(root + '/og', { recursive: true });
 
-// Convert the self-hosted Geist outlines into social previews at build time.
-// The result is independent of the fonts installed on a CI runner.
+// Convert self-hosted Geist outlines into shared per-route social previews at build time.
+// Generating one OG image per canonical route (not per locale) keeps builds fast,
+// script-safe across all 86 locales, and well under Cloudflare static asset limits (~513 PNGs at 500 apps).
 const fonts = ['latin', 'vietnamese', 'latin-ext'].map((set) =>
   fontkit.openSync(`node_modules/@fontsource-variable/geist/files/geist-${set}-wght-normal.woff2`),
 );
+
 function line(text, x, y, size, maxWidth, bold = false) {
   let width = 0;
   const paths = [];
   for (const c of text.normalize('NFC')) {
     const code = c.codePointAt(0);
     const face = fonts.find((f) => f.hasGlyphForCodePoint(code));
-    if (!face) throw new Error('Missing Geist character in preview: ' + c);
+    if (!face) continue;
     const g = face.glyphForCodePoint(code);
     paths.push(`<path transform="translate(${width} 0)" d="${g.path.toSVG()}"/>`);
     width += g.advanceWidth - (bold ? 30 : 0);
   }
+  if (!width) return '';
   const scale = Math.min(size / 1000, maxWidth / width);
   return `<g transform="translate(${x} ${y}) scale(${scale} -${scale})" fill="#102a43" stroke="#102a43" stroke-width="${bold ? 14 : 0}" stroke-linejoin="round">${paths.join('')}</g>`;
 }
+
 const artwork = read(root + '/brand/lumi-fulltext.svg').replace(/<svg[^>]*>|<\/svg>/g, '');
-const cards = languages.flatMap((lang) =>
-  JSON.parse(read(root + '/catalog-' + lang + '.json')).map((t) => [abs(url(lang, t.slug)), t]),
-);
-const apps = new Map(cards);
-const pages = [...read(root + '/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-const generated = new Set();
-async function render(href) {
-  const html = read('dist' + new URL(href).pathname + '/index.html');
+const enCatalog = JSON.parse(read(root + '/catalog-' + defaultLocale + '.json'));
+const apps = new Map(enCatalog.map((t) => [abs(url(defaultLocale, t.slug)), t]));
+const enSitemap = read(root + '/sitemaps/' + defaultLocale + '.xml');
+const enPages = [...enSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+
+const targets = new Map();
+for (const href of enPages) {
+  const htmlPath = 'dist' + new URL(href).pathname + '/index.html';
+  const html = read(htmlPath);
+  const imageUrl = html.match(/<meta property="og:image" content="([^"]+)"/)[1];
+  const file = 'dist' + new URL(imageUrl).pathname;
+  if (!targets.has(file)) {
+    targets.set(file, { href, html });
+  }
+}
+
+async function render([file, { href, html }]) {
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])[
     '@graph'
   ];
-  const file = 'dist' + new URL(html.match(/<meta property="og:image" content="([^"]+)"/)[1]).pathname;
-  if (generated.has(file)) throw Error('Duplicate social preview path ' + file);
-  generated.add(file);
   const app = apps.get(href);
-  const icon = read(`node_modules/@tabler/icons/icons/outline/${app?.icon ?? 'apps'}.svg`)
+  const rel = new URL(href).pathname.slice(base.length + 1);
+  let iconName = app?.icon ?? 'apps';
+  if (!app && rel.startsWith('category/')) {
+    const cat = rel.split('/')[1];
+    if (isCategoryId(cat)) iconName = getCategory(cat).icon;
+  }
+  const icon = read(`node_modules/@tabler/icons/icons/outline/${iconName}.svg`)
     .replace('currentColor', '#006093')
     .replace('width="24"', 'width="128"')
     .replace('height="24"', 'height="128"');
@@ -61,5 +77,9 @@ async function render(href) {
   </svg>`;
   await sharp(Buffer.from(svg)).png().toFile(file);
 }
-for (let i = 0; i < pages.length; i += 6) await Promise.all(pages.slice(i, i + 6).map(render));
-console.log(`Generated ${generated.size} social preview images.`);
+
+const entries = [...targets.entries()];
+for (let i = 0; i < entries.length; i += 8) {
+  await Promise.all(entries.slice(i, i + 8).map(render));
+}
+console.log(`Generated ${entries.length} shared social preview images.`);

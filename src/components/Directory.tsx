@@ -1,47 +1,84 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  IconArrowRight,
+  IconApps,
   IconArrowLeft,
+  IconArrowRight,
+  IconArrowsExchange,
+  IconBookmark,
+  IconBriefcase,
+  IconCalculator,
+  IconChevronDown,
+  IconCode,
+  IconCoffee,
+  IconFileText,
+  IconFileTypePdf,
+  IconFolder,
   IconLayoutGrid,
   IconList,
-  IconSearch,
-  IconX,
-  IconBookmark,
-  IconApps,
+  IconMovie,
+  IconPalette,
   IconPhoto,
-  IconCoffee,
-  IconCode,
-  IconBriefcase,
-  IconChevronDown,
+  IconSearch,
+  IconShieldLock,
+  IconX,
 } from '@tabler/icons-react';
+import type { ControlsUi, DirectoryUi } from '../lib/i18n/ui';
 import {
   base,
   browse,
-  groups,
-  local,
-  searchCards,
+  catalogJsonPath,
   pageSize,
+  searchCards,
   url,
   type Card,
-  type Group,
-  type Lang,
+  type CategoryId,
+  type LocaleId,
 } from '../lib/model';
 import { useSaved } from '../lib/preferences';
 import { Bookmark, SaveError } from './Save';
 
 type Props = {
-  lang: Lang;
+  lang: LocaleId;
   items: Card[];
   page: number;
   pages: number;
-  group?: Group;
-  categories: Group[];
+  category?: CategoryId;
+  categories: CategoryId[];
   count: number;
+  ui: DirectoryUi;
+  common: ControlsUi;
+  categoryLabels: Record<CategoryId, string>;
 };
-const icons = { files: IconPhoto, daily: IconCoffee, build: IconCode, work: IconBriefcase };
+
+const icons: Record<CategoryId, typeof IconApps> = {
+  pdf: IconFileTypePdf,
+  images: IconPhoto,
+  'audio-video': IconMovie,
+  files: IconFolder,
+  text: IconFileText,
+  developer: IconCode,
+  design: IconPalette,
+  calculators: IconCalculator,
+  converters: IconArrowsExchange,
+  productivity: IconBriefcase,
+  security: IconShieldLock,
+  everyday: IconCoffee,
+};
+
 const layoutKey = 'lumi.webapps.list';
-export default function Directory({ lang, items, group, page, pages, categories, count }: Props) {
-  const tr = local(lang);
+
+export default function Directory({
+  lang,
+  items,
+  category,
+  page,
+  pages,
+  categories,
+  count,
+  ui,
+  common,
+  categoryLabels,
+}: Props) {
   const [query, setQuery] = useState('');
   const [onlySaved, setOnlySaved] = useState(false);
   const [list, setList] = useState(false);
@@ -92,10 +129,11 @@ export default function Directory({ lang, items, group, page, pages, categories,
       window.removeEventListener('keydown', shortcut);
     };
   }, []);
+
   useEffect(() => {
     if (!filtering || index || error) return;
     const controller = new AbortController();
-    fetch(`${base}/catalog-${lang}.json`, { signal: controller.signal })
+    fetch(catalogJsonPath(lang), { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error();
         return r.json();
@@ -112,8 +150,10 @@ export default function Directory({ lang, items, group, page, pages, categories,
         onlySaved ? (index ?? []).filter((t) => saved.has(t.slug)) : (index ?? []),
         query,
         lang,
+        categoryLabels,
       )
     : items;
+
   function view(next: boolean) {
     setList(next);
     try {
@@ -123,8 +163,7 @@ export default function Directory({ lang, items, group, page, pages, categories,
       /* optional */
     }
   }
-  const all = tr('All apps', 'Tất cả');
-  const searchLabel = tr('Search all apps', 'Tìm trong tất cả tiện ích');
+
   return (
     <>
       <div className="search" role="search">
@@ -136,8 +175,8 @@ export default function Directory({ lang, items, group, page, pages, categories,
           autoComplete="off"
           maxLength={160}
           spellCheck={false}
-          placeholder={tr('Search apps or tasks…', 'Tìm tiện ích hoặc công việc…')}
-          aria-label={searchLabel}
+          placeholder={ui.searchPlaceholder}
+          aria-label={ui.searchLabel}
           onChange={(e) => {
             setQuery(e.target.value);
             setLimit(pageSize);
@@ -146,7 +185,7 @@ export default function Directory({ lang, items, group, page, pages, categories,
         {query ? (
           <button
             className="icon-btn"
-            aria-label={tr('Clear search', 'Xóa tìm kiếm')}
+            aria-label={ui.clearSearch}
             onClick={() => {
               setQuery('');
               search.current?.focus();
@@ -162,93 +201,71 @@ export default function Directory({ lang, items, group, page, pages, categories,
         <details className="mobile-categories">
           <summary>
             <IconApps size={18} aria-hidden />
-            {group && !filtering ? groups[group][lang] : all}
+            {category && !filtering ? categoryLabels[category] : ui.allAppsShort}
             <IconChevronDown size={18} aria-hidden />
           </summary>
-          <nav aria-label={tr('Categories', 'Danh mục')}>
-            {[undefined, ...categories].map((g) => (
+          <nav aria-label={ui.categoriesAria}>
+            {[undefined, ...categories].map((c) => (
               <a
-                key={g || 'all'}
-                href={url(lang, browse(g))}
-                aria-current={!filtering && group === g ? 'page' : undefined}
+                key={c || 'all'}
+                href={url(lang, browse(c))}
+                aria-current={!filtering && category === c ? 'page' : undefined}
               >
-                {g ? groups[g][lang] : all}
+                {c ? categoryLabels[c] : ui.allAppsShort}
               </a>
             ))}
           </nav>
         </details>
-        <nav className="categories" aria-label={tr('Categories', 'Danh mục')}>
-          {[undefined, ...categories].map((g) => {
-            const Icon = g ? icons[g] : IconApps;
+        <nav className="categories" aria-label={ui.categoriesAria}>
+          {[undefined, ...categories].map((c) => {
+            const Icon = c ? icons[c] : IconApps;
             return (
               <a
-                key={g || 'all'}
-                href={url(lang, browse(g))}
-                aria-current={!filtering && group === g ? 'page' : undefined}
+                key={c || 'all'}
+                href={url(lang, browse(c))}
+                aria-current={!filtering && category === c ? 'page' : undefined}
               >
                 <Icon size={18} aria-hidden />
-                {g ? groups[g][lang] : all}
+                {c ? categoryLabels[c] : ui.allAppsShort}
               </a>
             );
           })}
         </nav>
         <div className="switch">
-          <button
-            aria-label={tr('Grid view', 'Dạng lưới')}
-            aria-pressed={!list}
-            onClick={() => view(false)}
-          >
+          <button aria-label={ui.gridView} aria-pressed={!list} onClick={() => view(false)}>
             <IconLayoutGrid size={20} />
           </button>
-          <button
-            aria-label={tr('List view', 'Dạng danh sách')}
-            aria-pressed={list}
-            onClick={() => view(true)}
-          >
+          <button aria-label={ui.listView} aria-pressed={list} onClick={() => view(true)}>
             <IconList size={21} />
           </button>
         </div>
       </div>
-      {failed && <SaveError lang={lang} />}
+      {failed && <SaveError common={common} />}
       {filtering && (
         <div className="row result-head" role="status">
           <span className="actions">
             {onlySaved && <IconBookmark size={18} />}
-            {onlySaved ? tr('Saved apps', 'Đã lưu') : tr('Search results', 'Kết quả tìm kiếm')}
+            {onlySaved ? ui.savedApps : ui.searchResults}
             {index ? ' (' + results.length + ')' : '…'}
           </span>
-          <a href={url(lang)}>{tr('Show all', 'Xem tất cả')}</a>
+          <a href={url(lang)}>{ui.showAll}</a>
         </div>
       )}
       {error && filtering && (
         <div className="empty" role="alert">
-          {tr('Cannot load the search index.', 'Không thể tải danh mục.')}{' '}
+          {ui.indexError}{' '}
           <button className="btn" onClick={() => setError(false)}>
-            {tr('Retry', 'Thử lại')}
+            {ui.retry}
           </button>
         </div>
       )}
       {index && !results.length && (
         <div className="empty">
-          <h2>
-            {onlySaved && !saved.size
-              ? tr('No saved apps yet', 'Chưa có tiện ích nào được lưu')
-              : tr('No matching apps', 'Không có kết quả phù hợp')}
-          </h2>
-          <p>
-            {onlySaved && !saved.size
-              ? tr(
-                  'Select a bookmark to keep an app on this browser.',
-                  'Chọn biểu tượng đánh dấu để lưu tiện ích trong trình duyệt này.',
-                )
-              : tr(
-                  'Try a shorter phrase or a file type.',
-                  'Thử tìm bằng cụm từ ngắn hơn hoặc loại tệp.',
-                )}
-          </p>
+          <h2>{onlySaved && !saved.size ? ui.noSavedTitle : ui.noResultsTitle}</h2>
+          <p>{onlySaved && !saved.size ? ui.noSavedBody : ui.noResultsBody}</p>
         </div>
       )}
-      <ul className={list ? 'cards list' : 'cards'} aria-label={tr('Apps', 'Tiện ích')}>
+      <ul className={list ? 'cards list' : 'cards'} aria-label={ui.appsAria}>
         {results.slice(0, limit).map((t) => (
           <li key={t.slug} className="card">
             <a href={url(lang, t.slug)}>
@@ -260,12 +277,12 @@ export default function Directory({ lang, items, group, page, pages, categories,
                 <p>{t.summary}</p>
               </div>
               <span className="card-foot">
-                <span>{groups[t.group][lang]}</span>
-                <IconArrowRight size={20} aria-hidden />
+                <span>{categoryLabels[t.category]}</span>
+                <IconArrowRight size={20} className="rtl-flip" aria-hidden />
               </span>
             </a>
             <Bookmark
-              lang={lang}
+              common={common}
               name={t.name}
               active={saved.has(t.slug)}
               onClick={() => toggle(t.slug)}
@@ -275,24 +292,24 @@ export default function Directory({ lang, items, group, page, pages, categories,
       </ul>
       {filtering && limit < results.length && (
         <button className="btn more" onClick={() => setLimit(limit + pageSize)}>
-          {tr('Show more', 'Xem thêm')}
+          {ui.showMore}
         </button>
       )}
       {!filtering && pages > 1 && (
         <nav className="pager">
           {page > 1 && (
-            <a className="btn" href={url(lang, browse(group, page - 1))} rel="prev">
-              <IconArrowLeft size={18} />
-              {tr('Back', 'Trước')}
+            <a className="btn" href={url(lang, browse(category, page - 1))} rel="prev">
+              <IconArrowLeft size={18} className="rtl-flip" />
+              {ui.prev}
             </a>
           )}
           <span>
             {page} / {pages}
           </span>
           {page < pages && (
-            <a className="btn" href={url(lang, browse(group, page + 1))} rel="next">
-              {tr('Next', 'Sau')}
-              <IconArrowRight size={18} />
+            <a className="btn" href={url(lang, browse(category, page + 1))} rel="next">
+              {ui.next}
+              <IconArrowRight size={18} className="rtl-flip" />
             </a>
           )}
         </nav>

@@ -1,13 +1,15 @@
 ---
 import Site from '../layouts/Site.astro';
-import { base } from '../lib/model';
+import { activeLocales } from '../lib/catalog';
+import { base, defaultLocale } from '../lib/model';
 ---
 
 <Site
-  lang="en"
+  lang={defaultLocale}
   title="App not found | Lumi"
   path=""
   description="Return to the Lumi Web Apps directory."
+  availableLocales={activeLocales}
   noindex
 >
   <section class="empty">

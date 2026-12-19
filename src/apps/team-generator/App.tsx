@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { IconArrowsShuffle } from '@tabler/icons-react';
 import { Copy, Download } from '../../components/Controls';
-import { local, type AppProps } from '../../lib/model';
+import type { AppProps } from '../../lib/model';
 import { teams } from './teams';
 
-export default function App({ lang }: AppProps) {
-  const tr = local(lang);
+export default function App({ ui, common }: AppProps) {
   const [source, setSource] = useState('');
   const [count, setCount] = useState('2');
   const [result, setResult] = useState<string[][]>([]);
@@ -18,14 +17,15 @@ export default function App({ lang }: AppProps) {
     Number.isInteger(+count) &&
     +count >= 2 &&
     +count <= Math.min(names.length, 50);
-  const name = (i: number) => tr('Team ', 'Đội ') + (i + 1);
+  const name = (i: number) => ui.teamPrefix + (i + 1);
   const text = result.map((group, i) => name(i) + '\n' + group.join('\n')).join('\n\n');
+
   return (
     <div className="split">
       <div className="stack">
         <div className="row">
           <h2>
-            {tr('People', 'Thành viên')} ({names.length})
+            {ui.people} ({names.length})
           </h2>
           <button
             className="btn"
@@ -34,11 +34,11 @@ export default function App({ lang }: AppProps) {
               setResult([]);
             }}
           >
-            {source ? tr('Clear', 'Xóa') : tr('Try example', 'Dùng ví dụ')}
+            {source ? ui.clear : ui.tryExample}
           </button>
         </div>
         <label>
-          {tr('One name per line', 'Mỗi người một dòng')}
+          {ui.onePerLine}
           <textarea
             rows={7}
             maxLength={100000}
@@ -52,11 +52,9 @@ export default function App({ lang }: AppProps) {
             }}
           />
         </label>
-        {names.length !== new Set(names).size && (
-          <p>{tr('Repeated names count separately.', 'Mỗi dòng trùng tên được tính riêng.')}</p>
-        )}
+        {names.length !== new Set(names).size && <p>{ui.repeatedNotice}</p>}
         <label>
-          {tr('Number of teams', 'Số đội')}
+          {ui.numberOfTeams}
           <input
             type="number"
             min={2}
@@ -68,25 +66,18 @@ export default function App({ lang }: AppProps) {
             }}
           />
         </label>
-        {!valid && names.length > 0 && (
-          <p role="alert">
-            {tr(
-              'Use 2–1,000 people and 2–50 teams. Each team needs at least one person.',
-              'Cần 2–1.000 người và 2–50 đội. Mỗi đội cần ít nhất một người.',
-            )}
-          </p>
-        )}
+        {!valid && names.length > 0 && <p role="alert">{ui.errorRange}</p>}
         <button
           className="btn primary"
           disabled={!valid}
           onClick={() => setResult(teams(names, +count))}
         >
           <IconArrowsShuffle size={20} />
-          {result.length ? tr('Shuffle again', 'Trộn lại') : tr('Generate teams', 'Chia đội')}
+          {result.length ? ui.shuffleAgain : ui.generateTeams}
         </button>
       </div>
       <div className="stack panel">
-        <h2>{tr('Teams', 'Danh sách đội')}</h2>
+        <h2>{ui.teamsHeading}</h2>
         {result.length ? (
           <>
             <div className="stack table-scroll" aria-live="polite">
@@ -100,17 +91,12 @@ export default function App({ lang }: AppProps) {
               ))}
             </div>
             <div className="actions">
-              <Copy lang={lang} text={text} />
-              <Download lang={lang} text={text} name="teams.txt" />
+              <Copy common={common} text={text} />
+              <Download common={common} text={text} name="teams.txt" />
             </div>
           </>
         ) : (
-          <p>
-            {tr(
-              'Enter names or try the example. Nothing is saved when you close this tab.',
-              'Nhập tên hoặc dùng ví dụ. Danh sách sẽ mất khi bạn đóng thẻ.',
-            )}
-          </p>
+          <p>{ui.emptyNote}</p>
         )}
       </div>
     </div>

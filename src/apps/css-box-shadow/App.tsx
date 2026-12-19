@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { IconStack2 } from '@tabler/icons-react';
 import { Copy, Range } from '../../components/Controls';
-import { local, type AppProps } from '../../lib/model';
+import type { AppProps } from '../../lib/model';
 import { css, dimensions, initial, parseHash, ranges, serialize } from './shadow';
 
-export default function App({ lang }: AppProps) {
-  const tr = local(lang);
+export default function App({ ui, common }: AppProps) {
   const [s, set] = useState(initial);
   const [invalid, setInvalid] = useState(false);
+
   useEffect(() => {
     function load() {
       if (!location.hash) return;
@@ -19,26 +19,21 @@ export default function App({ lang }: AppProps) {
     window.addEventListener('hashchange', load);
     return () => window.removeEventListener('hashchange', load);
   }, []);
+
   const labels = {
-    x: tr('Horizontal', 'Độ lệch ngang'),
-    y: tr('Vertical', 'Độ lệch dọc'),
-    blur: tr('Blur', 'Độ mờ'),
-    spread: tr('Spread', 'Độ lan'),
-    alpha: tr('Opacity', 'Độ đậm'),
+    x: ui.x,
+    y: ui.y,
+    blur: ui.blur,
+    spread: ui.spread,
+    alpha: ui.alpha,
   };
   const style = css(s);
   const code = 'box-shadow: ' + style + ';';
+
   return (
     <div className="split">
       <div className="stack">
-        {invalid && (
-          <p role="alert">
-            {tr(
-              'Invalid settings link. Showing defaults.',
-              'Liên kết không hợp lệ. Dùng cấu hình mặc định.',
-            )}
-          </p>
-        )}
+        {invalid && <p role="alert">{ui.invalidLink}</p>}
         {dimensions.map((k) => (
           <Range
             key={k}
@@ -52,7 +47,7 @@ export default function App({ lang }: AppProps) {
         ))}
         <div className="row">
           <label>
-            {tr('Color', 'Màu')}
+            {ui.color}
             <input type="color" value={s.color} onChange={(e) => set({ ...s, color: e.target.value })} />
           </label>
           <label className="check">
@@ -61,7 +56,7 @@ export default function App({ lang }: AppProps) {
               checked={s.inset}
               onChange={(e) => set({ ...s, inset: e.target.checked })}
             />
-            {tr('Inset', 'Bóng trong')}
+            {ui.inset}
           </label>
           <button
             className="btn"
@@ -71,7 +66,7 @@ export default function App({ lang }: AppProps) {
               history.replaceState(null, '', location.pathname);
             }}
           >
-            {tr('Reset', 'Đặt lại')}
+            {common.reset}
           </button>
         </div>
       </div>
@@ -81,12 +76,14 @@ export default function App({ lang }: AppProps) {
             <IconStack2 size={40} color="var(--blue)" aria-hidden />
           </div>
         </div>
-        <code className="output">{code}</code>
+        <code className="output" dir="ltr">
+          {code}
+        </code>
         <div className="actions">
-          <Copy lang={lang} text={code}>
-            {tr('Copy CSS', 'Chép CSS')}
+          <Copy common={common} text={code}>
+            {ui.copyCss}
           </Copy>
-          <Copy lang={lang} text={serialize(s)} link />
+          <Copy common={common} text={serialize(s)} link />
         </div>
       </div>
     </div>

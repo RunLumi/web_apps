@@ -8,20 +8,19 @@ import {
   IconPlayerPlay,
   IconRestore,
 } from '@tabler/icons-react';
-import { local, type Lang } from '../lib/model';
+import type { ControlsUi } from '../lib/i18n/ui';
 
 export function Copy({
   text,
-  lang,
+  common,
   link = false,
   children,
 }: {
   text: string;
-  lang: Lang;
+  common: ControlsUi;
   link?: boolean;
   children?: ReactNode;
 }) {
-  const tr = local(lang);
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   useEffect(() => {
     setState('idle');
@@ -50,26 +49,26 @@ export function Copy({
       >
         <Icon size={18} aria-hidden />
         {state === 'copied'
-          ? tr('Copied', 'Đã chép')
-          : children ||
-            (link ? tr('Copy settings link', 'Chép liên kết cấu hình') : tr('Copy', 'Sao chép'))}
+          ? common.copied
+          : children || (link ? common.copySettingsLink : common.copy)}
       </button>
       {state === 'failed' && (
         <label>
-          {tr('Copy manually', 'Sao chép thủ công')}
+          {common.copyManually}
           <textarea readOnly value={value()} onFocus={(e) => e.target.select()} />
         </label>
       )}
     </>
   );
 }
+
 export function Download({
-  lang,
+  common,
   text,
   name,
   type = 'text/plain',
 }: {
-  lang: Lang;
+  common: ControlsUi;
   text: string;
   name: string;
   type?: string;
@@ -87,10 +86,11 @@ export function Download({
       }}
     >
       <IconDownload size={18} aria-hidden />
-      {local(lang)('Download', 'Tải xuống')} .{name.split('.').pop()}
+      {common.download} .{name.split('.').pop()}
     </button>
   );
 }
+
 export function Range({
   label,
   value,
@@ -129,34 +129,30 @@ export function Range({
     </label>
   );
 }
+
 export function ClockControls({
-  lang,
+  common,
   running,
   done,
   toggle,
   reset,
 }: {
-  lang: Lang;
+  common: ControlsUi;
   running: boolean;
   done: boolean;
   toggle: () => void;
   reset: () => void;
 }) {
-  const tr = local(lang);
   const Icon = running ? IconPlayerPause : IconPlayerPlay;
   return (
     <div className="actions">
       <button className="btn primary" onClick={toggle}>
         <Icon size={19} aria-hidden />
-        {running
-          ? tr('Pause', 'Tạm dừng')
-          : done
-            ? tr('Start again', 'Bắt đầu lại')
-            : tr('Start', 'Bắt đầu')}
+        {running ? common.pause : done ? common.startAgain : common.start}
       </button>
       <button className="btn" onClick={reset}>
         <IconRestore size={19} aria-hidden />
-        {tr('Reset', 'Đặt lại')}
+        {common.reset}
       </button>
     </div>
   );

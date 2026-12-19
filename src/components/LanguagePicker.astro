@@ -1,0 +1,96 @@
+---
+import { IconWorld, IconX } from '@tabler/icons-react';
+import { getLocale, url, type LocaleId, type LocaleTier } from '../lib/model';
+import type { SiteUiPack } from '../lib/i18n/ui';
+
+type Props = {
+  lang: LocaleId;
+  path: string;
+  availableLocales: readonly LocaleId[];
+  siteUi: SiteUiPack['site'];
+};
+
+const { lang, path, availableLocales, siteUi } = Astro.props;
+const current = getLocale(lang);
+const inlineMode = availableLocales.length <= 3;
+
+const tiers: LocaleTier[] = [1, 2, 3, 4];
+const grouped = tiers
+  .map((tier) => ({
+    tier,
+    label: siteUi.tierLabels[String(tier) as '1' | '2' | '3' | '4'],
+    items: availableLocales.map(getLocale).filter((l) => l.tier === tier),
+  }))
+  .filter((g) => g.items.length > 0);
+---
+
+{inlineMode ? (
+  <div class="langs">
+    {availableLocales.map((id) => {
+      const def = getLocale(id);
+      return (
+        <a
+          lang={def.code}
+          hreflang={def.code}
+          aria-label={def.nativeName}
+          aria-current={lang === id ? 'page' : undefined}
+          href={url(id, path)}
+        >
+          {def.id.toUpperCase()}
+        </a>
+      );
+    })}
+  </div>
+) : (
+  <>
+    <button
+      class="plain lang-trigger"
+      data-lang-picker
+      aria-haspopup="dialog"
+      aria-label={`${siteUi.language}: ${current.nativeName}`}
+    >
+      <IconWorld size={19} aria-hidden="true" />
+      <span>{current.code.toUpperCase()}</span>
+    </button>
+    <dialog id="languages" class="lang-dialog" aria-labelledby="languages-title">
+      <div class="row">
+        <h2 id="languages-title">{siteUi.chooseLanguage}</h2>
+        <button class="icon-btn" data-close aria-label={siteUi.close}>
+          <IconX aria-hidden="true" />
+        </button>
+      </div>
+      {availableLocales.length > 8 && (
+        <input
+          type="search"
+          class="lang-search"
+          data-lang-filter
+          placeholder={siteUi.searchLanguages}
+          aria-label={siteUi.searchLanguages}
+          autocomplete="off"
+        />
+      )}
+      <div class="lang-groups">
+        {grouped.map((group) => (
+          <section class="lang-group" data-lang-group>
+            <h3>{group.label}</h3>
+            <div class="lang-grid">
+              {group.items.map((def) => (
+                <a
+                  href={url(def.id, path)}
+                  lang={def.code}
+                  hreflang={def.code}
+                  dir={def.dir}
+                  aria-current={lang === def.id ? 'page' : undefined}
+                  data-lang-item={`${def.nativeName} ${def.englishName} ${def.code} ${def.id}`.toLowerCase()}
+                >
+                  <span class="lang-native">{def.nativeName}</span>
+                  <span class="lang-code">{def.code}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </dialog>
+  </>
+)}

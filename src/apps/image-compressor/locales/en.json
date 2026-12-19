@@ -1,0 +1,37 @@
+{
+  "name": "Image compressor",
+  "title": "Compress images to JPEG or WebP locally",
+  "summary": "Resize a photo and shrink its file size before sharing.",
+  "description": "Turn a JPEG, PNG or WebP image into a smaller file. Adjust the longest side and quality, then compare sizes before downloading.",
+  "keywords": "jpeg to jpg photo image file size resize reduce png webp convert",
+  "steps": [
+    "Choose a still image up to 20 MB and 24 megapixels.",
+    "Set the longest side in pixels and pick JPEG or WebP.",
+    "Check the preview and byte count. Download the new file if it suits you."
+  ],
+  "example": "A 4032 × 3024 photo with a 1600 px limit becomes 1600 × 1200. A smaller original keeps its dimensions.",
+  "faqs": [
+    {
+      "q": "Why did the file get larger?",
+      "a": "Re-encoding a highly compressed image can increase its size. Try a lower quality or a smaller edge. JPEG fills transparent areas with white. Animated images lose motion."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Choose a JPEG, PNG or WebP up to 20 MB.",
+    "errorEncode": "Cannot encode this image. Try JPEG output or a photo under 24 megapixels.",
+    "errorEdge": "Use a whole number from 1 to 8192.",
+    "dropPrompt": "Drop a photo here",
+    "replaceImage": "Replace image",
+    "chooseImage": "Choose image",
+    "longestSide": "Longest side (px)",
+    "output": "Output",
+    "quality": "Quality",
+    "preview": "Preview",
+    "outputAlt": "Output preview",
+    "noSaving": "No size saving",
+    "downloadImage": "Download image",
+    "clear": "Clear",
+    "processing": "Processing…",
+    "emptyPrompt": "Choose a photo to begin"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "JSON sang CSV",
+  "title": "Đổi mảng JSON sang CSV trên trình duyệt",
+  "summary": "Chuyển JSON lồng nhau thành bảng dữ liệu.",
+  "description": "Dán một đối tượng hoặc mảng JSON, kiểm tra các cột rồi xuất CSV với dấu phẩy hoặc chấm phẩy ngay trong thẻ này.",
+  "keywords": "csv json bảng tính excel chuyển đổi dữ liệu danh sách",
+  "steps": [
+    "Dán một đối tượng hoặc mảng đối tượng JSON tối đa 2 MB.",
+    "Chọn dấu phân cách và kiểm tra các cột ở những dòng đầu.",
+    "Sao chép CSV hoặc tải tệp UTF-8. Giữ tùy chọn chặn công thức với văn bản lạ."
+  ],
+  "example": "Với {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]}, bảng có hai cột city.name và days. Danh sách nằm gọn trong một ô.",
+  "faqs": [
+    {
+      "q": "Dữ liệu có thể thay đổi thế nào?",
+      "a": "Giá trị thiếu và null thành ô trống. Dấu chấm trong tên khóa được thêm dấu gạch chéo ngược. Đặt mã dài trong ngoặc kép để giữ đủ số. Chức năng chặn công thức thêm dấu nháy đơn trước văn bản đáng ngờ. Nên nhập cột nhạy cảm dưới dạng văn bản."
+    }
+  ],
+  "ui": {
+    "clear": "Xóa",
+    "loadExample": "Dùng ví dụ",
+    "delimiter": "Dấu phân cách",
+    "comma": "Dấu phẩy",
+    "semicolon": "Dấu chấm phẩy",
+    "guardFormulas": "Chặn văn bản giống công thức",
+    "previewHeading": "Xem trước CSV",
+    "errorLimit": "Tối đa 2 MB, 20.000 dòng, 200 cột, 250.000 ô và 32 cấp lồng nhau.",
+    "errorShape": "Dùng các đối tượng có ít nhất một cột và số hữu hạn.",
+    "errorWorker": "Trình duyệt không khởi động được bộ chuyển đổi. Hãy tải lại trang.",
+    "errorInvalid": "JSON không hợp lệ. Kiểm tra dấu nháy, dấu phẩy và dấu ngoặc.",
+    "rows": "dòng",
+    "columns": "cột",
+    "firstFiveRows": "5 dòng đầu",
+    "converting": "Đang chuyển…",
+    "emptyPrompt": "Dán JSON để bắt đầu."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Pha cà phê lọc",
+  "title": "Tính tỉ lệ nước và hẹn giờ pha cà phê lọc",
+  "summary": "Tính lượng nước và canh thời gian cho từng lần rót.",
+  "description": "Nhập lượng cà phê và tỉ lệ nước để chia thành bốn lần rót. Theo dõi số cân và đồng hồ pha ba phút.",
+  "keywords": "hẹn giờ v60 pour over pha chế ủ cà phê lọc",
+  "steps": [
+    "Cân cà phê khô rồi nhập số gam.",
+    "Chọn số gam nước cho mỗi gam cà phê. Đặt dụng cụ lên cân và trừ bì.",
+    "Bấm giờ khi bắt đầu rót. Rót đến từng mức hiển thị và không trừ bì giữa các lần rót."
+  ],
+  "example": "Với 20 g cà phê theo tỉ lệ 1 trên 16, cần 320 g nước. Dừng ở các mốc 60 g, 160 g, 240 g rồi 320 g.",
+  "faqs": [
+    {
+      "q": "Ly cà phê thành phẩm nặng bao nhiêu?",
+      "a": "Các mốc đo lượng nước đã rót. Bã cà phê giữ lại một phần nước. Đây là công thức gợi ý. Thời gian nước chảy qua còn tùy độ xay, giấy lọc và cách rót."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Cà phê xay (g)",
+    "waterPerGram": "Nước cho mỗi gam cà phê (g)",
+    "water": "nước",
+    "time": "Mốc giờ",
+    "add": "Rót thêm",
+    "scale": "Số cân",
+    "errorRange": "Nhập từ 5 đến 100 gam.",
+    "brewTime": "Thời gian pha",
+    "drain": "Đợi nước chảy hết",
+    "pourTo": "Rót đến ",
+    "complete": "Đã pha xong",
+    "bloom": "Ủ cà phê",
+    "pourStep": "Lần rót "
+  }
+}

@@ -23,7 +23,9 @@ test('Cloudflare serves only scoped assets with redirects, security headers and 
   expect(entry.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
   expect((await request.get(root + '/running-pace/')).url()).toMatch(/\/webapps\/running-pace$/);
   expect((await request.get(root + '/sitemap.xml')).headers()['content-type']).toContain('xml');
-  expect((await request.get(root + '/og/vi-running-pace.png')).status()).toBe(200);
+  expect((await request.get(root + '/sitemaps/en.xml')).status()).toBe(200);
+  expect((await request.get(root + '/sitemaps/vi.xml')).status()).toBe(200);
+  expect((await request.get(root + '/og/running-pace.png')).status()).toBe(200);
   const missing = await request.get(root + '/missing');
   expect(missing.status()).toBe(404);
   expect(await missing.text()).toContain('noindex');
@@ -74,8 +76,8 @@ test('mobile categories and cross-category search lazy-load the matching catalog
   await page.setViewportSize({ width: 320, height: 720 });
   await open(page);
   await page.locator('summary').click();
-  await page.getByRole('link', { name: 'Files & media', exact: true }).click();
-  await expect(page).toHaveURL(/\/category\/files$/);
+  await page.getByRole('link', { name: 'Images & graphics', exact: true }).click();
+  await expect(page).toHaveURL(/\/category\/images$/);
   await page.getByRole('searchbox').fill('coffee');
   await expect(page.locator('.card h2')).toHaveText('Pour-over coffee');
 });

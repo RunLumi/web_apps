@@ -1,0 +1,33 @@
+{
+  "name": "Chia đội ngẫu nhiên",
+  "title": "Chia đội ngẫu nhiên cho lớp học và nhóm",
+  "summary": "Trộn danh sách và chia thành các đội đều người.",
+  "description": "Dán danh sách, chọn số đội và chia ngẫu nhiên trên máy. Kiểm tra sĩ số rồi sao chép kết quả. Tên không được lưu.",
+  "keywords": "tạo nhóm chia tổ lớp học trộn danh sách học sinh thể thao",
+  "steps": [
+    "Nhập mỗi người một dòng. Thêm ký hiệu riêng nếu trùng tên.",
+    "Chọn từ 2 đến 50 đội, tối đa bằng số người.",
+    "Chia đội rồi sao chép kết quả trước khi đóng thẻ."
+  ],
+  "example": "Với 11 người và 3 đội, hai đội có 4 thành viên và một đội có 3. Mỗi người xuất hiện đúng một lần.",
+  "faqs": [
+    {
+      "q": "Các đội có cân bằng trình độ không?",
+      "a": "Chỉ số lượng thành viên được cân bằng. Công cụ không xét kỹ năng, vai trò hay những lần chia trước. Mỗi dòng trùng tên vẫn được tính riêng."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Đội ",
+    "people": "Thành viên",
+    "clear": "Xóa",
+    "tryExample": "Dùng ví dụ",
+    "onePerLine": "Mỗi người một dòng",
+    "repeatedNotice": "Mỗi dòng trùng tên được tính riêng.",
+    "numberOfTeams": "Số đội",
+    "errorRange": "Cần 2–1.000 người và 2–50 đội. Mỗi đội cần ít nhất một người.",
+    "shuffleAgain": "Trộn lại",
+    "generateTeams": "Chia đội",
+    "teamsHeading": "Danh sách đội",
+    "emptyNote": "Nhập tên hoặc dùng ví dụ. Danh sách sẽ mất khi bạn đóng thẻ."
+  }
+}

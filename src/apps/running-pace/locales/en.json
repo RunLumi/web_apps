@@ -1,0 +1,31 @@
+{
+  "name": "Running pace",
+  "title": "Running pace calculator and race split planner",
+  "summary": "Turn a finish goal into kilometer or mile splits.",
+  "description": "Calculate the steady pace needed for a race time. Plan every kilometer or mile, including a partial final split, and download the table.",
+  "keywords": "running pace race 5k 10k half marathon miles km time split chart",
+  "steps": [
+    "Pick a race distance or enter a custom distance.",
+    "Enter your target time in hours, minutes and seconds.",
+    "Choose kilometers or miles, then download the split table or copy it."
+  ],
+  "example": "To finish 10 km in 50 minutes at even pace, run each kilometer in 5 minutes. The 7 km checkpoint falls at 35 minutes.",
+  "faqs": [
+    {
+      "q": "Why can splits differ by one second?",
+      "a": "Each checkpoint is rounded from the unrounded pace. This avoids accumulating rounding errors and keeps the final time equal to your goal."
+    }
+  ],
+  "ui": {
+    "split": "Split",
+    "elapsed": "Elapsed",
+    "raceGoal": "Race goal",
+    "distanceKm": "Distance (km)",
+    "goalTime": "Goal (hh:mm:ss)",
+    "splitEvery": "Split every",
+    "oneMile": "1 mile",
+    "targetPace": "Target pace",
+    "errorRange": "Use 0.1–500 km and a positive goal like 00:50:00, at least one second per split unit.",
+    "raceSplits": "Race splits"
+  }
+}

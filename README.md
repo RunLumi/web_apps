@@ -1,6 +1,6 @@
 # Lumi Web Apps
 
-Eight browser tools in English and Vietnamese, built with Astro, React and strict TypeScript. Cloudflare Workers Static Assets serves the generated site under [runlumi.app/webapps](https://runlumi.app/webapps). This is the intended production address. A repository push runs checks only.
+Browser tools built for **500+ apps across 86 target locales**, powered by Astro, React, and strict TypeScript. Cloudflare Workers Static Assets serves the generated site under [runlumi.app/webapps](https://runlumi.app/webapps). A repository push runs checks only.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:4321/webapps](http://localhost:4321/webapps) or [the Vietnamese directory](http://localhost:4321/webapps/vi). Astro dev includes drafts. To check redirects, production metadata, previews and headers, use the production build.
+Open [localhost:4321/webapps](http://localhost:4321/webapps) or [the Vietnamese directory](http://localhost:4321/webapps/vi). Astro dev includes drafts. To check redirects, production metadata, previews, sitemaps, and headers, use the production build:
 
 ```sh
 npm run verify
@@ -23,47 +23,58 @@ Open [127.0.0.1:8787/webapps](http://127.0.0.1:8787/webapps). Stop the preview b
 ## Start another tool
 
 ```sh
-npm run new -- print-photo-sheet files
+npm run new -- print-photo-sheet images
 ```
 
-This creates `src/apps/print-photo-sheet/`. A draft is visible during development. Production discovers only entries with `published: true`. Use `files`, `build`, `daily` or `work` for the initial category.
+This creates `src/apps/print-photo-sheet/` with `meta.ts`, `locales/en.json`, `locales/vi.json`, `View.astro`, and `App.tsx`. Production discovers only entries with `published: true`.
+
+Available categories (12 topical hubs designed for 500+ apps):
+`pdf`, `images`, `audio-video`, `files`, `text`, `developer`, `design`, `calculators`, `converters`, `productivity`, `security`, `everyday`.
 
 | File | Owns |
 | --- | --- |
-| `meta.ts` | Display order, Tabler Outline icon name, category, localized title, description, search aliases, instructions, example and limitation |
-| `App.tsx` | The interactive React component. Access browser APIs in event handlers or effects |
-| `View.astro` | The static entry and per-tool React hydration boundary |
+| `meta.ts` | Locale-independent manifest: `published`, `category`, `tags`, `order`, `icon`, optional `schemaCategory` |
+| `locales/<lang>.json` | Per-locale SEO & content pack: `name`, optional `h1`, `title`, `summary`, `description`, `keywords`, `steps`, `example`, `faqs`, and `ui` strings |
+| `App.tsx` | Interactive React component receiving only the active locale's `ui` and `common` props (zero cross-locale bundle bloat) |
+| `View.astro` | Static entry and per-tool React hydration boundary |
 | Local `*.ts` files | Testable conversion or calculation functions and optional browser workers |
 
-The directory discovers manifests, renders 24 cards per page, and links each category and pagination page in HTML. Search loads the language-specific index only when the current cards do not span the whole catalog. A detail page loads its own interactive module. No router bundle imports every app. Local storage holds only saved app IDs and list preference.
+## 86-Locale Support & Coverage
+
+All 86 target locales (51 AdSense-eligible locales across Tiers 1–3 + 35 AdSense-excluded Tier 4 locales, including 5 RTL languages) are registered in `src/lib/i18n/locales.ts`. Only locales with installed site packs (`src/i18n/ui/<id>.json` and `src/i18n/categories/<id>.json`) and verified app translations emit routes, per-locale sitemaps, and reciprocal `hreflang` alternates.
+
+Check translation progress anytime:
+
+```sh
+npm run i18n:status
+```
+
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full 500-app × 86-locale architecture, Sitemap Index design, RTL/multi-script typography, and Cloudflare asset budget.
 
 ## Included tools
 
-| Tool | Working result |
-| --- | --- |
-| [Image compressor](src/apps/image-compressor) | JPEG or WebP output, dimensions and size comparison |
-| [JSON to CSV](src/apps/json-to-csv) | CPU work in a browser worker, nested columns, formula guard and UTF-8 export |
-| [Focus timer](src/apps/focus-timer) | Custom work and break intervals, tab countdown and pause |
-| [Pour-over coffee](src/apps/pour-over-coffee) | Cumulative scale targets and a timed four-pour recipe |
-| [Subtitle shifter](src/apps/subtitle-shifter) | Millisecond adjustment, zero-time handling and SRT download |
-| [CSS box shadow](src/apps/css-box-shadow) | Live preview, CSS declaration and validated fragment links |
-| [Random teams](src/apps/team-generator) | Balanced teams with copy and text export |
-| [Running pace](src/apps/running-pace) | Kilometer or mile checkpoints and fractional split CSV |
-
-Files and calculations are handled in the tab. Page delivery still needs a connection. There is no service worker, account, analytics SDK, database or cloud sync. Closing or refreshing clears unsaved work.
+| Tool | Category | Working result |
+| --- | --- | --- |
+| [Image compressor](src/apps/image-compressor) | `images` | JPEG or WebP output, dimensions and size comparison |
+| [JSON to CSV](src/apps/json-to-csv) | `developer` | CPU work in a browser worker, nested columns, formula guard and UTF-8 export |
+| [Focus timer](src/apps/focus-timer) | `productivity` | Custom work and break intervals, tab countdown and pause |
+| [Pour-over coffee](src/apps/pour-over-coffee) | `everyday` | Cumulative scale targets and a timed four-pour recipe |
+| [Subtitle shifter](src/apps/subtitle-shifter) | `audio-video` | Millisecond adjustment, zero-time handling and SRT download |
+| [CSS box shadow](src/apps/css-box-shadow) | `design` | Live preview, CSS declaration and validated fragment links |
+| [Random teams](src/apps/team-generator) | `productivity` | Balanced teams with copy and text export |
+| [Running pace](src/apps/running-pace) | `calculators` | Kilometer or mile checkpoints and fractional split CSV |
 
 ## Checks
 
 ```sh
 npm run verify
+npm run i18n:status
 ./node_modules/.bin/playwright install chromium --only-shell
 npm run test:e2e
 npm run test:scale
 ```
 
-- `verify` runs Astro diagnostics, Node unit tests, a production build, metadata and internal link checks, and a Wrangler dry run.
-- Playwright runs real tasks against local Wrangler, including downloads, keyboard search, shared settings, timing and responsive layouts. Set `CHROMIUM_PATH` to use an existing Chromium binary.
-- The optional scale test builds 1,000 additional synthetic apps in a temporary checkout. It measures catalog and routing capacity. It does not model large media binaries, real user traffic or acquisition.
-- The site emits canonical and language alternates, Schema.org WebApplication and breadcrumb data, catalog ItemLists, 1200 × 630 branded social previews and a [scoped sitemap](https://runlumi.app/webapps/sitemap.xml).
+- `verify` runs Astro diagnostics, Node unit tests, a production build, Sitemap Index & per-locale sitemap validation, reciprocal `hreflang`, RTL/AdSense gate checks, JSON-LD checks, link/asset validation, and a Wrangler dry run.
+- `test:scale` builds 500 synthetic apps across 5 diverse locales (`en`, `vi`, `ja` [CJK], `ar` [RTL], `is` [Tier 4 AdSense-excluded]) in a temporary isolated checkout to prove 500-app multilingual capacity.
 
-Read [deployment and rollback](docs/DEPLOYMENT.md), [the roadmap](docs/ROADMAP.md) and [contributor guidance](AGENTS.md). The Lumi marks are owned by CLOUDJET SOLUTIONS PTE. LTD. See the [original notice](public/brand/NOTICE.md). Dependency license notices are bundled at `/webapps/notices.txt`.
+Read [deployment and rollback](docs/DEPLOYMENT.md), [architecture](docs/ARCHITECTURE.md), [the roadmap](docs/ROADMAP.md), and [contributor guidance](AGENTS.md). The Lumi marks are owned by CLOUDJET SOLUTIONS PTE. LTD. See the [original notice](public/brand/NOTICE.md). Dependency license notices are bundled at `/webapps/notices.txt`.

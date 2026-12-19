@@ -1,0 +1,33 @@
+{
+  "name": "Chỉnh giờ phụ đề",
+  "title": "Đồng bộ thời gian phụ đề SRT theo mili giây",
+  "summary": "Dịch toàn bộ phụ đề sớm hoặc muộn hơn.",
+  "description": "Sửa phụ đề SRT bị lệch đều. Xem trước giờ bắt đầu và kết thúc mới rồi tải tệp đã chỉnh.",
+  "keywords": "srt đồng bộ độ trễ phim chữ phụ đề dịch thời gian",
+  "steps": [
+    "Mở tệp SRT dạng UTF-8 tối đa 1 MB hoặc dán nội dung.",
+    "Nhập độ lệch theo mili giây. Dùng số âm để phụ đề hiện sớm hơn.",
+    "Kiểm tra vài dòng đầu, lưu tệp SRT rồi xem thử với video."
+  ],
+  "example": "Nếu phụ đề hiện lúc 00:00:03,250 nhưng lời thoại bắt đầu lúc 00:00:02,500, nhập −750 ms. Các dòng sẽ hiện sớm hơn 0,75 giây.",
+  "faqs": [
+    {
+      "q": "Nếu thời điểm bắt đầu âm thì sao?",
+      "a": "Dòng vắt qua mốc 0 sẽ bắt đầu từ 0. Các dòng kết thúc trước hoặc đúng mốc 0 bị bỏ và được đếm lại. Công cụ này không sửa được độ lệch tăng dần."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Chào buổi sáng.",
+    "sampleLine2": "Mình đi nhé?",
+    "errorOffset": "Nhập số mili giây nguyên trong khoảng ±24 giờ.",
+    "errorSize": "Nội dung lớn hơn 1 MB.",
+    "errorFormat": "Kiểm tra mốc giờ, thứ tự và dòng trống trong tệp SRT.",
+    "errorFile": "Chọn tệp UTF-8 tối đa 1 MB.",
+    "openSrt": "Mở tệp SRT",
+    "subtitleText": "Nội dung phụ đề",
+    "offsetLabel": "Độ lệch (ms)",
+    "shiftedHeading": "Phụ đề đã chỉnh",
+    "cues": "dòng",
+    "removed": "dòng bị bỏ"
+  }
+}

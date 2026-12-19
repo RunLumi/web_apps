@@ -1,18 +1,18 @@
 import { useMemo, useState } from 'react';
 import { shift } from './shift';
 import { Download } from '../../components/Controls';
-import { local, type AppProps } from '../../lib/model';
+import type { AppProps } from '../../lib/model';
 
-export default function App({ lang }: AppProps) {
-  const tr = local(lang);
+export default function App({ ui, common }: AppProps) {
   const [source, setSource] = useState(
     '1\n00:00:03,250 --> 00:00:05,000\n' +
-      tr('Good morning.', 'Chào buổi sáng.') +
+      ui.sampleLine1 +
       '\n\n2\n00:00:06,000 --> 00:00:08,500\n' +
-      tr('Shall we go?', 'Mình đi nhé?'),
+      ui.sampleLine2,
   );
   const [offset, setOffset] = useState('-750');
   const [fileError, setFileError] = useState(false);
+
   const out = useMemo(() => {
     if (!source.trim()) return null;
     try {
@@ -21,23 +21,19 @@ export default function App({ lang }: AppProps) {
       return (e as Error).message;
     }
   }, [source, offset]);
+
   const valid = typeof out === 'object' && out;
   const errors: Record<string, string> = {
-    offset: tr(
-      'Enter a whole number of milliseconds within ±24 hours.',
-      'Nhập số mili giây nguyên trong khoảng ±24 giờ.',
-    ),
-    size: tr('The 1 MB limit was exceeded.', 'Nội dung lớn hơn 1 MB.'),
-    format: tr(
-      'Check the SRT timestamps, cue order and blank lines.',
-      'Kiểm tra mốc giờ, thứ tự và dòng trống trong tệp SRT.',
-    ),
+    offset: ui.errorOffset,
+    size: ui.errorSize,
+    format: ui.errorFormat,
   };
+
   return (
     <div className="split">
       <div className="stack">
         <label>
-          {tr('Open SRT', 'Mở tệp SRT')}
+          {ui.openSrt}
           <input
             type="file"
             accept=".srt"
@@ -57,7 +53,7 @@ export default function App({ lang }: AppProps) {
           />
         </label>
         <label>
-          {tr('Subtitle text', 'Nội dung phụ đề')}
+          {ui.subtitleText}
           <textarea
             rows={8}
             spellCheck={false}
@@ -69,35 +65,35 @@ export default function App({ lang }: AppProps) {
           />
         </label>
         <label>
-          {tr('Offset (ms)', 'Độ lệch (ms)')}
+          {ui.offsetLabel}
           <input type="number" value={offset} onChange={(e) => setOffset(e.target.value)} />
         </label>
         <div className="actions">
           {[-500, 0, 500].map((v) => (
             <button key={v} className="btn" onClick={() => setOffset(String(v ? +offset + v : 0))}>
-              {v ? (v > 0 ? '+' : '') + v + ' ms' : tr('Reset', 'Đặt lại')}
+              {v ? (v > 0 ? '+' : '') + v + ' ms' : common.reset}
             </button>
           ))}
         </div>
       </div>
       <div className="panel stack" aria-live="polite">
-        <h2>{tr('Shifted subtitles', 'Phụ đề đã chỉnh')}</h2>
+        <h2>{ui.shiftedHeading}</h2>
         {fileError ? (
-          <p role="alert">{tr('Choose a UTF-8 file up to 1 MB.', 'Chọn tệp UTF-8 tối đa 1 MB.')}</p>
+          <p role="alert">{ui.errorFile}</p>
         ) : typeof out === 'string' ? (
           <p role="alert">{errors[out] || errors.format}</p>
         ) : (
           out && (
             <>
               <p className="meta">
-                {out.count} {tr('cues', 'dòng')} · {out.removed} {tr('removed', 'dòng bị bỏ')}
+                {out.count} {ui.cues} · {out.removed} {ui.removed}
               </p>
               <pre>{out.preview}</pre>
             </>
           )
         )}
         <div>
-          <Download lang={lang} name="shifted.srt" text={valid ? valid.text : ''} />
+          <Download common={common} name="shifted.srt" text={valid ? valid.text : ''} />
         </div>
       </div>
     </div>

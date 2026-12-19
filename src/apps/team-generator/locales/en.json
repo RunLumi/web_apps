@@ -1,0 +1,33 @@
+{
+  "name": "Random teams",
+  "title": "Random team generator for classes and groups",
+  "summary": "Shuffle a list of names into evenly sized groups.",
+  "description": "Paste a roster and choose how many teams you need. Shuffle locally, check group sizes and copy the result without storing names.",
+  "keywords": "random team generator people groups shuffle split class students sports",
+  "steps": [
+    "Enter one person per line. Use distinct labels for people with the same name.",
+    "Choose from 2 to 50 teams, up to the number of participants.",
+    "Generate teams and copy the result before closing this tab."
+  ],
+  "example": "With 11 people and 3 teams, two teams get four members and one gets three. Every person appears once.",
+  "faqs": [
+    {
+      "q": "Are teams matched by skill?",
+      "a": "The shuffle balances headcount only. It ignores ability, role and prior pairings. Repeated names count as separate entries."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Team ",
+    "people": "People",
+    "clear": "Clear",
+    "tryExample": "Try example",
+    "onePerLine": "One name per line",
+    "repeatedNotice": "Repeated names count separately.",
+    "numberOfTeams": "Number of teams",
+    "errorRange": "Use 2–1,000 people and 2–50 teams. Each team needs at least one person.",
+    "shuffleAgain": "Shuffle again",
+    "generateTeams": "Generate teams",
+    "teamsHeading": "Teams",
+    "emptyNote": "Enter names or try the example. Nothing is saved when you close this tab."
+  }
+}
