@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 52 |
+| Published apps | 60 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 52 |
-| Ideas without a mapped shipped app | 448 |
+| Ideas related to shipped apps | 60 |
+| Ideas without a mapped shipped app | 440 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -79,6 +79,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | eDPI sensitivity calculator | [/edpi-sensitivity-calculator](https://runlumi.app/webapps/edpi-sensitivity-calculator) · [manifest](../src/apps/edpi-sensitivity-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#452](#idea-452) |
 | Number to English words | [/number-to-words](https://runlumi.app/webapps/number-to-words) · [manifest](../src/apps/number-to-words/meta.ts) | Text & writing | Published | EN, VI | [#275](#idea-275) |
 | Tailwind color shades | [/tailwind-color-shades](https://runlumi.app/webapps/tailwind-color-shades) · [manifest](../src/apps/tailwind-color-shades/meta.ts) | Design & CSS | Published | EN, VI | [#214](#idea-214) |
+| CSS blob generator | [/css-blob-generator](https://runlumi.app/webapps/css-blob-generator) · [manifest](../src/apps/css-blob-generator/meta.ts) | Design & CSS | Published | EN, VI | [#218](#idea-218) |
+| URL & domain extractor | [/url-extractor](https://runlumi.app/webapps/url-extractor) · [manifest](../src/apps/url-extractor/meta.ts) | Text & writing | Published | EN, VI | [#260](#idea-260) |
+| Smart quotes converter | [/smart-quotes-converter](https://runlumi.app/webapps/smart-quotes-converter) · [manifest](../src/apps/smart-quotes-converter/meta.ts) | Text & writing | Published | EN, VI | [#268](#idea-268) |
+| Lease vs. buy car calculator | [/lease-vs-buy-car](https://runlumi.app/webapps/lease-vs-buy-car) · [manifest](../src/apps/lease-vs-buy-car/meta.ts) | Calculators & math | Published | EN, VI | [#346](#idea-346) |
+| Reading & speaking time | [/reading-time-calculator](https://runlumi.app/webapps/reading-time-calculator) · [manifest](../src/apps/reading-time-calculator/meta.ts) | Text & writing | Published | EN, VI | [#252](#idea-252) |
+| Word & character counter | [/word-counter](https://runlumi.app/webapps/word-counter) · [manifest](../src/apps/word-counter/meta.ts) | Text & writing | Published | EN, VI | [#251](#idea-251) |
+| Hypergeometric & deck shuffler | [/hypergeometric-calculator](https://runlumi.app/webapps/hypergeometric-calculator) · [manifest](../src/apps/hypergeometric-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#468](#idea-468) |
+| Recipe serving scaler | [/recipe-scaler](https://runlumi.app/webapps/recipe-scaler) · [manifest](../src/apps/recipe-scaler/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#375](#idea-375) |
 
 ## Idea backlog
 
@@ -332,7 +340,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-215"></a>215 | CSS-to-Tailwind Utility Class Converter | Idea | Not built |
 | <a id="idea-216"></a>216 | Harmonious Color Palette Generator (Analogous/Triadic/Split) | Idea | Not built |
 | <a id="idea-217"></a>217 | Dark Mode Palette Auto-Generator from Light Brand Colors | Idea | Not built |
-| <a id="idea-218"></a>218 | CSS Border-Radius Fancy 8-Value Blob Maker | Idea | Not built |
+| <a id="idea-218"></a>218 | CSS Border-Radius Fancy 8-Value Blob Maker | [Covered](../src/apps/css-blob-generator/meta.ts) — Covered by the shipped CSS 8-value border-radius blob generator (organic/freeform sliders, presets, gradients & `.css` export). | EN, VI in existing tool |
 | <a id="idea-219"></a>219 | CSS `clip-path` Polygon & Shape Editor | Idea | Not built |
 | <a id="idea-220"></a>220 | CSS Filter Playground (Blur/Sepia/Contrast/Hue) | Idea | Not built |
 | <a id="idea-221"></a>221 | CSS Cubic-Bezier Easing Curve Visualizer | Idea | Not built |
@@ -370,8 +378,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
-| <a id="idea-251"></a>251 | Real-Time Word, Character & Sentence Counter | Idea | Not built |
-| <a id="idea-252"></a>252 | Reading Time & Speaking Time Estimator | Idea | Not built |
+| <a id="idea-251"></a>251 | Real-Time Word, Character & Sentence Counter | [Covered](../src/apps/word-counter/meta.ts) — Covered by the shipped real-time word/character/sentence counter (UTF-8 bytes, keyword density & platform character gauges). | EN, VI in existing tool |
+| <a id="idea-252"></a>252 | Reading Time & Speaking Time Estimator | [Covered](../src/apps/reading-time-calculator/meta.ts) — Covered by the shipped reading & speaking time estimator (text & word-count modes, WPM sliders, target budget & comparison table). | EN, VI in existing tool |
 | <a id="idea-253"></a>253 | Readability Score Checker (Flesch-Kincaid / Gunning Fog) | Idea | Not built |
 | <a id="idea-254"></a>254 | Case Converter (Title, Sentence, camelCase, snake_case, kebab-case) | Idea | Not built |
 | <a id="idea-255"></a>255 | Remove Duplicate Lines & Sort List Alphabetically | [Covered](../src/apps/dedupe-sort-lines/meta.ts) — Covered by the shipped Dedupe & sort lines tool | EN, VI in existing tool |
@@ -379,7 +387,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-257"></a>257 | Find & Replace Text with Regex Support | Idea | Not built |
 | <a id="idea-258"></a>258 | Add Prefix / Suffix to Every Line in Bulk | Idea | Not built |
 | <a id="idea-259"></a>259 | Extract All Email Addresses from Raw Text | Idea | Not built |
-| <a id="idea-260"></a>260 | Extract All URLs & Domains from Raw Text | Idea | Not built |
+| <a id="idea-260"></a>260 | Extract All URLs & Domains from Raw Text | [Covered](../src/apps/url-extractor/meta.ts) — Covered by the shipped URL & domain extractor (UTM stripping, dedupe, domain stats & CSV/Markdown export). | EN, VI in existing tool |
 | <a id="idea-261"></a>261 | Strip HTML Tags to Clean Plain Text | [Covered](../src/apps/html-tag-stripper/meta.ts) — Covered by the shipped HTML tag stripper | EN, VI in existing tool |
 | <a id="idea-262"></a>262 | Rich Text / Word Doc Paste to Clean Markdown Converter | Idea | Not built |
 | <a id="idea-263"></a>263 | Markdown to Clean HTML Previewer & Exporter | [Covered](../src/apps/markdown-to-html/meta.ts) — Covered by the shipped Markdown to Clean HTML tool | EN, VI in existing tool |
@@ -387,7 +395,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-265"></a>265 | Text to URL-Friendly Slug Bulk Generator | Idea | Not built |
 | <a id="idea-266"></a>266 | Reverse Text, Upside-Down Text & Unicode Font Styler | Idea | Not built |
 | <a id="idea-267"></a>267 | Invisible Character & Zero-Width Space Detector/Remover | Idea | Not built |
-| <a id="idea-268"></a>268 | Smart Quotes to Straight Quotes Converter | Idea | Not built |
+| <a id="idea-268"></a>268 | Smart Quotes to Straight Quotes Converter | [Covered](../src/apps/smart-quotes-converter/meta.ts) — Covered by the shipped bidirectional smart/straight quotes converter (EN/FR/DE styles, dashes, ellipses & NBSP cleanup). | EN, VI in existing tool |
 | <a id="idea-269"></a>269 | Compare Two Lists (Find Intersection, Union & Differences) | [Covered](../src/apps/list-comparator/meta.ts) — Covered by the shipped list comparator (A−B, B−A, intersection, union, symmetric diff, Jaccard & CSV export). | EN, VI in existing tool |
 | <a id="idea-270"></a>270 | Column-to-Comma-Separated List Converter (for SQL `IN` Clauses) | Idea | Not built |
 | <a id="idea-271"></a>271 | Shuffle Lines & Random Line Picker | Idea | Not built |
@@ -470,7 +478,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-343"></a>343 | 50/30/20 Monthly Budget Allocator (LocalStorage) | Idea | Not built |
 | <a id="idea-344"></a>344 | Emergency Fund Target & Savings Timeline Calculator | [Covered](../src/apps/emergency-fund-calculator/meta.ts) — Covered by the shipped emergency fund target & savings timeline calculator (itemized essentials, APY compounding & milestones). | EN, VI in existing tool |
 | <a id="idea-345"></a>345 | Subscription Audit & Annual Leak Calculator | Idea | Not built |
-| <a id="idea-346"></a>346 | Lease vs. Buy Car Total Cost Calculator | Idea | Not built |
+| <a id="idea-346"></a>346 | Lease vs. Buy Car Total Cost Calculator | [Covered](../src/apps/lease-vs-buy-car/meta.ts) — Covered by the shipped lease vs. buy car total cost calculator (money factor/APR, tax modes, excess mileage & CSV report). | EN, VI in existing tool |
 | <a id="idea-347"></a>347 | Rental Property Cash Flow, Cap Rate & Cash-on-Cash Calculator | [Covered](../src/apps/rental-property-calculator/meta.ts) — Covered by the shipped Rental Property Calculator | EN, VI in existing tool |
 | <a id="idea-348"></a>348 | House Flipping 70% Rule & Rehab Profit Estimator | [Covered](../src/apps/house-flip-calculator/meta.ts) — Covered by the shipped House flip calculator | EN, VI in existing tool |
 | <a id="idea-349"></a>349 | Net Worth Tracker with Local JSON Export | Idea | Not built |
@@ -504,7 +512,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-372"></a>372 | Pizza Dough Ball Weight & Fermentation Schedule Calculator | Idea | Not built |
 | <a id="idea-373"></a>373 | Pour-Over Coffee Ratio, Grind & Bloom Timer | [Related](../src/apps/pour-over-coffee/meta.ts) — Related; ratio and timer exist, grind guidance remains unverified | EN, VI in existing tool; remainder not built |
 | <a id="idea-374"></a>374 | Espresso Extraction Yield & Brew Ratio Calculator | Idea | Not built |
-| <a id="idea-375"></a>375 | Recipe Serving Scaler (Fractions + Grams/Cups) | Idea | Not built |
+| <a id="idea-375"></a>375 | Recipe Serving Scaler (Fractions + Grams/Cups) | [Covered](../src/apps/recipe-scaler/meta.ts) — Covered by the shipped recipe serving scaler (mixed/Unicode fractions, kitchen fraction snapping & volume-to-grams estimates). | EN, VI in existing tool |
 | <a id="idea-376"></a>376 | Baking Pan Size Substitution & Batter Scaling Converter | Idea | Not built |
 | <a id="idea-377"></a>377 | US Cups/Ounces to Metric Grams Ingredient Converter | [Covered](../src/apps/cups-to-grams-converter/meta.ts) — Covered by the shipped Cups to grams converter | EN, VI in existing tool |
 | <a id="idea-378"></a>378 | Oven Temperature (F/C/Gas Mark) & Air Fryer Time Converter | [Covered](../src/apps/oven-temp-converter/meta.ts) — Covered by the shipped Oven & air fryer converter | EN, VI in existing tool |
@@ -607,7 +615,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-465"></a>465 | RPG Polyhedral Dice Roller (d4–d100 + Modifiers & History) | [Covered](../src/apps/dice-roller/meta.ts) — Covered by the shipped RPG dice roller | EN, VI in existing tool |
 | <a id="idea-466"></a>466 | Tabletop Initiative & Combat Turn Tracker (LocalStorage) | Idea | Not built |
 | <a id="idea-467"></a>467 | D&D / RPG Point-Buy & Ability Score Calculator | Idea | Not built |
-| <a id="idea-468"></a>468 | Card Shuffler & Custom Deck Probability (Hypergeometric) Calculator | Idea | Not built |
+| <a id="idea-468"></a>468 | Card Shuffler & Custom Deck Probability (Hypergeometric) Calculator | [Covered](../src/apps/hypergeometric-calculator/meta.ts) — Covered by the shipped exact BigInt hypergeometric calculator & Fisher-Yates deck shuffler (presets, SVG distribution chart & custom decklists). | EN, VI in existing tool |
 | <a id="idea-469"></a>469 | Board Game Scorekeeper & Round Tally Sheet | Idea | Not built |
 | <a id="idea-470"></a>470 | Minecraft Portal Nether-to-Overworld Coordinate Calculator | Idea | Not built |
 | <a id="idea-471"></a>471 | Minecraft Circle, Dome & Pixel Sphere Block Planner | Idea | Not built |

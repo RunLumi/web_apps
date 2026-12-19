@@ -1,0 +1,362 @@
+export type SortOrder = 'original' | 'alpha' | 'domain';
+export type OutputMode = 'urls' | 'domains' | 'markdown' | 'csv';
+
+export type ExtractOptions = {
+  dedupe: boolean;
+  stripWww: boolean;
+  stripTracking: boolean;
+  sortOrder: SortOrder;
+};
+
+export type ExtractedUrl = {
+  url: string;
+  domain: string;
+  protocol: string;
+  path: string;
+  query: string;
+  count: number;
+};
+
+export type DomainStat = {
+  domain: string;
+  count: number;
+  uniqueUrls: number;
+};
+
+export type ExtractResult = {
+  totalFound: number;
+  uniqueUrls: number;
+  uniqueDomains: number;
+  urls: ExtractedUrl[];
+  domains: DomainStat[];
+  duplicatesRemoved: number;
+};
+
+export const MAX_INPUT_LENGTH = 500_000;
+
+export const SAMPLE_TEXT = [
+  'Check out our docs at https://developer.mozilla.org/en-US/docs/Web/API/URL.',
+  'Read the overview on https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI), or visit www.example.com/pricing?utm_source=newsletter&plan=pro!',
+  'Backup link: https://developer.mozilla.org/en-US/docs/Web/API/URL?utm_medium=email',
+  'Full reference: (https://www.example.com/pricing?utm_source=newsletter&plan=pro).',
+].join('\n');
+
+const TRACKING_PARAMS: ReadonlySet<string> = new Set([
+  'fbclid',
+  'gclid',
+  'gclsrc',
+  'dclid',
+  'msclkid',
+  'yclid',
+  'mc_cid',
+  'mc_eid',
+  'igshid',
+]);
+
+const URL_PATTERN =
+  /((?:https?|ftp):\/\/[^\s<>"'`]+|(?<![a-z0-9@._/:+-])www\.[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{1,5})?(?:[/?#][^\s<>"'`]*)?)/gi;
+
+const ALWAYS_TRIM_CHARS: ReadonlySet<string> = new Set([
+  '.',
+  ',',
+  ';',
+  ':',
+  '!',
+  '?',
+  "'",
+  '"',
+  '`',
+  '\u201d',
+  '\u2019',
+  '\u00bb',
+  '\u203a',
+]);
+
+const PAIRED_CLOSERS: Readonly<Record<string, string>> = {
+  ')': '(',
+  ']': '[',
+  '}': '{',
+};
+
+function countChar(str: string, ch: string): number {
+  let count = 0;
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === ch) count++;
+  }
+  return count;
+}
+
+export function trimTrailingPunctuation(raw: string): string {
+  let s = raw;
+  while (s.length > 0) {
+    const last = s[s.length - 1];
+    if (ALWAYS_TRIM_CHARS.has(last)) {
+      s = s.slice(0, -1);
+      continue;
+    }
+    const opener = PAIRED_CLOSERS[last];
+    if (opener !== undefined) {
+      if (countChar(s, last) > countChar(s, opener)) {
+        s = s.slice(0, -1);
+        continue;
+      }
+    }
+    break;
+  }
+  return s;
+}
+
+function isTrackingParam(name: string): boolean {
+  const lower = name.toLowerCase();
+  return lower.startsWith('utm_') || TRACKING_PARAMS.has(lower);
+}
+
+function hasExplicitRootSlash(rawWithoutScheme: string): boolean {
+  const firstSlash = rawWithoutScheme.indexOf('/');
+  if (firstSlash === -1) return false;
+  const firstQuery = rawWithoutScheme.indexOf('?');
+  const firstHash = rawWithoutScheme.indexOf('#');
+  const firstDelim = Math.min(
+    firstQuery === -1 ? Infinity : firstQuery,
+    firstHash === -1 ? Infinity : firstHash,
+  );
+  return firstSlash < firstDelim;
+}
+
+function isValidHost(hostname: string): boolean {
+  if (!hostname) return false;
+  if (hostname === 'localhost') return true;
+  if (hostname.startsWith('[') && hostname.endsWith(']')) return true;
+  return hostname.includes('.') && !hostname.startsWith('.') && !hostname.endsWith('.');
+}
+
+type ParsedCandidate = {
+  url: string;
+  canonicalKey: string;
+  domain: string;
+  protocol: string;
+  path: string;
+  query: string;
+};
+
+function parseCandidate(rawMatch: string, options: ExtractOptions): ParsedCandidate | null {
+  const cleaned = trimTrailingPunctuation(rawMatch).replaceAll('&amp;', '&');
+  if (!cleaned) return null;
+
+  const isBareWww = /^www\./i.test(cleaned);
+  const withScheme = isBareWww ? `https://${cleaned}` : cleaned;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(withScheme);
+  } catch {
+    return null;
+  }
+
+  const protocol = parsed.protocol.replace(/:$/, '').toLowerCase();
+  if (protocol !== 'http' && protocol !== 'https' && protocol !== 'ftp') {
+    return null;
+  }
+
+  const rawHostname = parsed.hostname.toLowerCase();
+  if (!isValidHost(rawHostname)) {
+    return null;
+  }
+
+  const domain = options.stripWww ? rawHostname.replace(/^www\./, '') : rawHostname;
+  const rawHost = parsed.host.toLowerCase();
+  const displayHost = options.stripWww ? rawHost.replace(/^www\./, '') : rawHost;
+
+  let query = parsed.search;
+  if (options.stripTracking && query) {
+    const params = new URLSearchParams(query);
+    let changed = false;
+    for (const key of Array.from(params.keys())) {
+      if (isTrackingParam(key)) {
+        params.delete(key);
+        changed = true;
+      }
+    }
+    if (changed) {
+      const next = params.toString();
+      query = next ? `?${next}` : '';
+    }
+  }
+
+  const afterScheme = withScheme.slice(withScheme.indexOf('://') + 3);
+  const pathForUrl =
+    parsed.pathname === '/' && !hasExplicitRootSlash(afterScheme) ? '' : parsed.pathname;
+
+  const finalUrl = `${protocol}://${displayHost}${pathForUrl}${query}${parsed.hash}`;
+  const canonicalKey = `${protocol}://${displayHost}${parsed.pathname}${query}${parsed.hash}`;
+
+  return {
+    url: finalUrl,
+    canonicalKey,
+    domain,
+    protocol,
+    path: parsed.pathname,
+    query,
+  };
+}
+
+export function extractUrls(input: string, options: ExtractOptions): ExtractResult {
+  if (input.length > MAX_INPUT_LENGTH) {
+    throw new Error('INPUT_TOO_LARGE');
+  }
+
+  const empty: ExtractResult = {
+    totalFound: 0,
+    uniqueUrls: 0,
+    uniqueDomains: 0,
+    urls: [],
+    domains: [],
+    duplicatesRemoved: 0,
+  };
+
+  if (!input.trim()) return empty;
+
+  URL_PATTERN.lastIndex = 0;
+
+  type InternalEntry = ExtractedUrl & { order: number; key: string };
+  const allEntries: InternalEntry[] = [];
+  const uniqueMap = new Map<string, InternalEntry>();
+  const domainCounts = new Map<string, { count: number; uniqueKeys: Set<string> }>();
+
+  let match: RegExpExecArray | null;
+  let totalFound = 0;
+
+  while ((match = URL_PATTERN.exec(input)) !== null) {
+    const parsed = parseCandidate(match[0], options);
+    if (!parsed) continue;
+
+    totalFound++;
+
+    const domainEntry = domainCounts.get(parsed.domain);
+    if (domainEntry) {
+      domainEntry.count++;
+      domainEntry.uniqueKeys.add(parsed.canonicalKey);
+    } else {
+      domainCounts.set(parsed.domain, {
+        count: 1,
+        uniqueKeys: new Set([parsed.canonicalKey]),
+      });
+    }
+
+    const existing = uniqueMap.get(parsed.canonicalKey);
+    if (existing) {
+      existing.count++;
+    } else {
+      uniqueMap.set(parsed.canonicalKey, {
+        url: parsed.url,
+        domain: parsed.domain,
+        protocol: parsed.protocol,
+        path: parsed.path,
+        query: parsed.query,
+        count: 1,
+        order: uniqueMap.size,
+        key: parsed.canonicalKey,
+      });
+    }
+
+    if (!options.dedupe) {
+      allEntries.push({
+        url: parsed.url,
+        domain: parsed.domain,
+        protocol: parsed.protocol,
+        path: parsed.path,
+        query: parsed.query,
+        count: 1,
+        order: allEntries.length,
+        key: parsed.canonicalKey,
+      });
+    }
+  }
+
+  const chosen = options.dedupe ? Array.from(uniqueMap.values()) : allEntries;
+
+  if (options.sortOrder === 'alpha') {
+    chosen.sort((a, b) => a.url.localeCompare(b.url) || a.order - b.order);
+  } else if (options.sortOrder === 'domain') {
+    chosen.sort(
+      (a, b) =>
+        a.domain.localeCompare(b.domain) || a.url.localeCompare(b.url) || a.order - b.order,
+    );
+  }
+
+  const domains: DomainStat[] = Array.from(domainCounts.entries())
+    .map(([domain, info]) => ({
+      domain,
+      count: info.count,
+      uniqueUrls: info.uniqueKeys.size,
+    }))
+    .sort((a, b) => b.count - a.count || a.domain.localeCompare(b.domain));
+
+  const urls: ExtractedUrl[] = chosen.map(({ url, domain, protocol, path, query, count }) => ({
+    url,
+    domain,
+    protocol,
+    path,
+    query,
+    count,
+  }));
+
+  return {
+    totalFound,
+    uniqueUrls: uniqueMap.size,
+    uniqueDomains: domainCounts.size,
+    urls,
+    domains,
+    duplicatesRemoved: options.dedupe ? totalFound - uniqueMap.size : 0,
+  };
+}
+
+function escapeCsvField(value: string): string {
+  if (value.includes(',') || value.includes('"') || value.includes('\n') || value.includes('\r')) {
+    return `"${value.replaceAll('"', '""')}"`;
+  }
+  return value;
+}
+
+export function formatOutput(
+  result: ExtractResult,
+  mode: OutputMode,
+  sortOrder: SortOrder,
+): string {
+  if (result.urls.length === 0) return '';
+
+  if (mode === 'urls') {
+    return result.urls.map((item) => item.url).join('\n');
+  }
+
+  if (mode === 'domains') {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const item of result.urls) {
+      if (!seen.has(item.domain)) {
+        seen.add(item.domain);
+        list.push(item.domain);
+      }
+    }
+    if (sortOrder === 'alpha' || sortOrder === 'domain') {
+      list.sort((a, b) => a.localeCompare(b));
+    }
+    return list.join('\n');
+  }
+
+  if (mode === 'markdown') {
+    return result.urls.map((item) => `[${item.domain}](${item.url})`).join('\n');
+  }
+
+  const header = 'URL,Domain,Protocol,Path,Count';
+  const rows = result.urls.map((item) =>
+    [
+      escapeCsvField(item.url),
+      escapeCsvField(item.domain),
+      escapeCsvField(item.protocol),
+      escapeCsvField(item.path),
+      String(item.count),
+    ].join(','),
+  );
+  return [header, ...rows].join('\r\n');
+}

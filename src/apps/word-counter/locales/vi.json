@@ -1,0 +1,67 @@
+{
+  "name": "Đếm từ, ký tự & số câu",
+  "title": "Đếm từ, ký tự, số câu theo thời gian thực và phân tích mật độ từ khóa",
+  "summary": "Đếm chính xác từ Unicode, ký tự, byte UTF-8, câu, đoạn văn, thời gian đọc/nói, giới hạn nền tảng và mật độ từ khóa ngay trên trình duyệt.",
+  "description": "Phân tích văn bản tức thì với bộ đếm từ hỗ trợ tiếng Việt và đa ngôn ngữ, đếm ký tự grapheme, byte UTF-8, câu, đoạn văn, ước tính thời gian đọc/nói, thanh đo giới hạn SEO/mạng xã hội và bảng 10 từ khóa xuất hiện nhiều nhất.",
+  "keywords": "dem tu dem ky tu dem so cau mat do tu khoa thoi gian doc utf8 byte seo meta title",
+  "steps": [
+    "Dán hoặc nhập văn bản tối đa 500.000 ký tự, hoặc nhấn Dùng mẫu để xem thử ngay các số liệu thực tế.",
+    "Theo dõi trực tiếp số từ, ký tự, câu, đoạn văn, byte UTF-8, thời gian đọc/nói cùng thanh đo giới hạn cho từng nền tảng.",
+    "Bật/tắt lọc từ dừng tiếng Anh trong bảng mật độ từ khóa hoặc nhấn Sao chép thống kê để lưu báo cáo nhanh."
+  ],
+  "example": "Khi phân tích chuỗi \"Dr. Smith paid $3.14 for coffee and coffee today. Coffee helps.\", công cụ đếm được 11 từ (9 từ duy nhất), 2 câu (không ngắt nhầm tại \"Dr.\" và \"3.14\"), 63 ký tự tính cả dấu cách (53 ký tự không dấu cách), 63 byte UTF-8 và từ khóa dẫn đầu sau khi lọc từ dừng là \"coffee\" (3 lần, 27,3%). Chuỗi này cũng vượt giới hạn Meta Title 60 ký tự mất 3 ký tự.",
+  "faqs": [
+    {
+      "q": "Vì sao dấu chấm trong từ viết tắt và số thập phân không bị tính nhầm thành hết câu?",
+      "a": "Trước khi tách câu theo các dấu chấm, chấm than, chấm hỏi hay dấu ba chấm, công cụ sẽ tạm ẩn dấu chấm trong số thập phân (như 3.14) và các từ viết tắt phổ biến (như Mr., Dr., e.g., i.e., a.m., p.m.). Nhờ đó danh xưng, tham chiếu hay giá tiền không làm tăng sai số câu."
+    },
+    {
+      "q": "Tại sao số byte UTF-8 lại lớn hơn số ký tự hiển thị?",
+      "a": "Ký tự ASCII cơ bản chỉ tốn 1 byte trong UTF-8, còn chữ có dấu (như tiếng Việt, tiếng Pháp) tốn 2 đến 3 byte và emoji có thể tốn từ 4 byte trở lên. Bộ đếm ký tự dùng Intl.Segmenter theo cụm grapheme nên một emoji gia đình vẫn tính là 1 ký tự, trong khi byte UTF-8 phản ánh đúng dung lượng lưu trữ và truyền tải."
+    },
+    {
+      "q": "Mật độ từ khóa được tính thế nào và khi nào nên bật lọc từ dừng?",
+      "a": "Mật độ từ khóa là tỷ lệ phần trăm số lần xuất hiện của một từ so với tổng số từ (hiển thị tối đa 10 từ đứng đầu). Bật lọc từ dừng tiếng Anh như \"the\", \"and\", \"is\", \"of\" giúp làm nổi bật các từ khóa mang nội dung chính; tắt lọc sẽ hiện tần suất thô của toàn bộ từ trong văn bản."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Văn bản của bạn",
+    "wordsUnit": "từ",
+    "placeholder": "Nhập hoặc dán văn bản vào đây…",
+    "loadSample": "Dùng mẫu",
+    "clear": "Xóa",
+    "copyStats": "Sao chép thống kê",
+    "errorLimit": "Văn bản vượt quá giới hạn 500.000 ký tự. Vui lòng rút gọn nội dung để tiếp tục.",
+    "overviewHeading": "Chỉ số văn bản",
+    "words": "Số từ",
+    "characters": "Ký tự",
+    "charsWithSpaces": "Ký tự (có dấu cách)",
+    "sentences": "Số câu",
+    "paragraphs": "Đoạn văn",
+    "charsWithoutSpaces": "Ký tự (không dấu cách)",
+    "bytesUtf8": "Byte UTF-8",
+    "lines": "Số dòng (có chữ / tổng)",
+    "uniqueWords": "Từ duy nhất",
+    "avgWordLength": "Độ dài từ trung bình",
+    "avgWordsPerSentence": "Số từ / câu trung bình",
+    "longestWord": "Từ dài nhất",
+    "readingTime": "Thời gian đọc (200 từ/phút)",
+    "speakingTime": "Thời gian nói (130 từ/phút)",
+    "minShort": "phút",
+    "secShort": "giây",
+    "limitsHeading": "Giới hạn ký tự theo nền tảng",
+    "platformMetaTitle": "Tiêu đề Meta",
+    "platformMetaDescription": "Mô tả Meta",
+    "platformSms": "SMS",
+    "platformX": "X / Twitter",
+    "platformLinkedin": "Bài đăng LinkedIn",
+    "charsLeft": "còn lại",
+    "charsOver": "vượt giới hạn",
+    "keywordsHeading": "Top 10 mật độ từ khóa",
+    "ignoreStopWords": "Bỏ qua từ dừng tiếng Anh",
+    "noKeywords": "Nhập văn bản để xem mật độ từ khóa.",
+    "colWord": "Từ",
+    "colCount": "Số lần",
+    "colDensity": "Mật độ"
+  }
+}
