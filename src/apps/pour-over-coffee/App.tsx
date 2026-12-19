@@ -1,23 +1,24 @@
 import { useState } from 'react';
-import { local, type AppProps } from '../../lib/model';
+import type { AppProps } from '../../lib/model';
 import { ClockControls, Range } from '../../components/Controls';
 import { useClock } from '../../lib/clock';
 import { time } from '../../lib/time';
 import { recipe } from './recipe';
 
 const starts = [0, 45, 90, 135];
-export default function App({ lang }: AppProps) {
-  const tr = local(lang);
+
+export default function App({ ui, common }: AppProps) {
   const [grams, setGrams] = useState('20');
   const [ratio, setRatio] = useState(16);
   const targets = recipe(Number(grams), ratio);
   const clock = useClock(180000);
   const index = starts.findLastIndex((s) => clock.elapsed >= s * 1000);
+
   return (
     <div className="split">
       <div className="stack">
         <label>
-          {tr('Ground coffee (g)', 'Cà phê xay (g)')}
+          {ui.groundCoffee}
           <input
             type="number"
             min={5}
@@ -31,7 +32,7 @@ export default function App({ lang }: AppProps) {
           />
         </label>
         <Range
-          label={tr('Water per gram (g)', 'Nước cho mỗi gam cà phê (g)')}
+          label={ui.waterPerGram}
           value={ratio}
           min={10}
           max={22}
@@ -44,14 +45,14 @@ export default function App({ lang }: AppProps) {
         {targets ? (
           <>
             <h2>
-              {targets[3]} g {tr('water', 'nước')} · 1∶{ratio}
+              {targets[3]} g {ui.water} · 1∶{ratio}
             </h2>
             <table>
               <thead>
                 <tr>
-                  <th>{tr('Time', 'Mốc giờ')}</th>
-                  <th>{tr('Add', 'Rót thêm')}</th>
-                  <th>{tr('Scale', 'Số cân')}</th>
+                  <th>{ui.time}</th>
+                  <th>{ui.add}</th>
+                  <th>{ui.scale}</th>
                 </tr>
               </thead>
               <tbody>
@@ -66,12 +67,12 @@ export default function App({ lang }: AppProps) {
             </table>
           </>
         ) : (
-          <p role="alert">{tr('Enter 5 to 100 grams.', 'Nhập từ 5 đến 100 gam.')}</p>
+          <p role="alert">{ui.errorRange}</p>
         )}
       </div>
       <div className="panel timer">
         <div>
-          <p>{tr('Brew time', 'Thời gian pha')}</p>
+          <p>{ui.brewTime}</p>
           <span role="timer" className="stat">
             {time(Math.floor(clock.elapsed / 1000))}
           </span>
@@ -79,18 +80,16 @@ export default function App({ lang }: AppProps) {
         {targets && (
           <>
             <h2 aria-live="polite">
-              {clock.done
-                ? tr('Let the last drops drain', 'Đợi nước chảy hết')
-                : tr('Pour to ', 'Rót đến ') + targets[index] + ' g'}
+              {clock.done ? ui.drain : ui.pourTo + targets[index] + ' g'}
             </h2>
             <p>
               {clock.done
-                ? tr('Recipe complete', 'Đã pha xong')
+                ? ui.complete
                 : index === 0
-                  ? tr('Bloom the grounds', 'Ủ cà phê')
-                  : tr('Pour ', 'Lần rót ') + (index + 1) + ' / 4'}
+                  ? ui.bloom
+                  : ui.pourStep + (index + 1) + ' / 4'}
             </p>
-            <ClockControls lang={lang} {...clock} />
+            <ClockControls common={common} {...clock} />
           </>
         )}
       </div>

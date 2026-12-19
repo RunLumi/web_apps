@@ -1,28 +1,48 @@
 ---
 import { IconBookmark, IconLock, IconX } from '@tabler/icons-react';
-import { abs, base, languages, local, url, type Lang } from '../lib/model';
+import LanguagePicker from '../components/LanguagePicker.astro';
+import { getSiteUi } from '../lib/i18n/ui';
+import { base, url, type LocaleId } from '../lib/model';
+import { buildCanonicalSeo, buildPageGraph } from '../lib/seo';
 import '@fontsource-variable/geist/wght.css';
 import '@fontsource-variable/geist-mono/wght.css';
 import '../styles/tailwind.css';
 import '../styles/site.css';
+
 type Props = {
-  lang: Lang;
+  lang: LocaleId;
   title: string;
   description: string;
   path: string;
+  availableLocales: readonly LocaleId[];
   schema?: Record<string, unknown>[];
+  prevUrl?: string;
+  nextUrl?: string;
   noindex?: boolean;
 };
-const { lang, path, title, description, schema, noindex } = Astro.props;
-const tr = local(lang);
+
+const { lang, path, title, description, availableLocales, schema, prevUrl, nextUrl, noindex } =
+  Astro.props;
+const ui = getSiteUi(lang).site;
 const home = url(lang);
-const canonical = abs(url(lang, path));
-const image = abs(`${base}/og/${lang}-${path.replaceAll('/', '-') || 'index'}.png`);
-const publisher = { '@type': 'Organization', name: 'Lumi', url: 'https://runlumi.app' };
+const seo = buildCanonicalSeo(lang, path, availableLocales);
+const graph = buildPageGraph({
+  lang,
+  canonical: seo.canonical,
+  title,
+  description,
+  schema,
+});
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html
+  lang={seo.locale.code}
+  dir={seo.locale.dir}
+  data-script={seo.locale.script}
+  data-tier={seo.locale.tier}
+  data-adsense={seo.adsenseEligible ? 'eligible' : 'excluded'}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,18 +52,23 @@ const publisher = { '@type': 'Organization', name: 'Lumi', url: 'https://runlumi
     <link rel="icon" type="image/svg+xml" href={base + '/brand/lumi-logo.svg'} />
     {!noindex ? (
       <>
-        <link rel="canonical" href={canonical} />
-        {languages.map((l) => (
-          <link rel="alternate" hreflang={l} href={abs(url(l, path))} />
+        <link rel="canonical" href={seo.canonical} />
+        {seo.alternates.map((alt) => (
+          <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
         ))}
-        <link rel="alternate" hreflang="x-default" href={abs(url('en', path))} />
+        <link rel="alternate" hreflang="x-default" href={seo.xDefault} />
+        {prevUrl && <link rel="prev" href={prevUrl} />}
+        {nextUrl && <link rel="next" href={nextUrl} />}
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Lumi Web Apps" />
-        <meta property="og:locale" content={tr('en_US', 'vi_VN')} />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:image" content={image} />
+        <meta property="og:locale" content={seo.ogLocale} />
+        {seo.ogAlternateLocales.map((altLocale) => (
+          <meta property="og:locale:alternate" content={altLocale} />
+        ))}
+        <meta property="og:url" content={seo.canonical} />
+        <meta property="og:image" content={seo.ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={title} />
@@ -51,21 +76,7 @@ const publisher = { '@type': 'Organization', name: 'Lumi', url: 'https://runlumi
         <script
           type="application/ld+json"
           is:inline
-          set:html={JSON.stringify({
-            '@context': 'https://schema.org',
-            '@graph': [
-              {
-                '@type': schema?.[0]?.['@type'] === 'ItemList' ? 'CollectionPage' : 'WebPage',
-                url: canonical,
-                name: title,
-                inLanguage: lang,
-                description,
-                publisher,
-                mainEntity: { '@id': canonical + '#main' },
-              },
-              ...(schema ?? []),
-            ],
-          }).replaceAll('<', '\\u003c')}
+          set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')}
         />
       </>
     ) : (
@@ -74,35 +85,23 @@ const publisher = { '@type': 'Organization', name: 'Lumi', url: 'https://runlumi
   </head>
   <body>
     <a class="skip" href="#main">
-      {tr('Skip to content', 'Đến nội dung')}
+      {ui.skipToContent}
     </a>
     <header class="mast shell">
-      <a class="identity" href={home} aria-label={tr('Lumi Web Apps home', 'Trang chủ Lumi Web Apps')}>
+      <a class="identity" href={home} aria-label={ui.homeAria}>
         <img src={base + '/brand/lumi-fulltext.svg'} alt="Lumi" width="88" height="45" />
-        <span>Web Apps</span>
+        <span>{ui.brandSuffix}</span>
       </a>
-      <nav aria-label={tr('Navigation', 'Điều hướng')}>
+      <nav aria-label={ui.navAria}>
         <button class="plain privacy" data-privacy>
           <IconLock size={18} aria-hidden="true" />
-          {tr('Privacy', 'Riêng tư')}
+          {ui.privacy}
         </button>
-        <a class="plain" href={home + '#saved'} data-saved aria-label={tr('Saved apps', 'Đã lưu')}>
+        <a class="plain" href={home + '#saved'} data-saved aria-label={ui.savedApps}>
           <IconBookmark size={19} aria-hidden="true" />
-          <span>{tr('Saved', 'Đã lưu')}</span>
+          <span>{ui.saved}</span>
         </a>
-        <div class="langs">
-          {languages.map((l) => (
-            <a
-              lang={l}
-              hreflang={l}
-              aria-label={l === 'vi' ? 'Tiếng Việt' : 'English'}
-              aria-current={lang === l ? 'page' : undefined}
-              href={url(l, path)}
-            >
-              {l.toUpperCase()}
-            </a>
-          ))}
-        </div>
+        <LanguagePicker {lang} {path} {availableLocales} siteUi={ui} />
       </nav>
     </header>
     <main id="main" class="shell">
@@ -115,36 +114,21 @@ const publisher = { '@type': 'Organization', name: 'Lumi', url: 'https://runlumi
       </a>
       <div class="actions">
         <button class="plain" data-privacy>
-          {tr('Privacy', 'Quyền riêng tư')}
+          {ui.privacyFooter}
         </button>
-        <a href={base + '/notices.txt'}>{tr('Licenses', 'Giấy phép')}</a>
+        <a href={base + '/notices.txt'}>{ui.licenses}</a>
       </div>
     </footer>
     <dialog id="privacy" aria-labelledby="privacy-title">
       <div class="row">
-        <h2 id="privacy-title">{tr('What stays here?', 'Dữ liệu của bạn')}</h2>
-        <button class="icon-btn" data-close aria-label={tr('Close', 'Đóng')}>
+        <h2 id="privacy-title">{ui.privacyDialog.title}</h2>
+        <button class="icon-btn" data-close aria-label={ui.close}>
           <IconX aria-hidden="true" />
         </button>
       </div>
-      <p>
-        {tr(
-          'Your files, text and calculations stay in this tab. Lumi serves the site through Cloudflare. Loading a page sends normal web requests, including your IP address and the page path.',
-          'Tệp, văn bản và phép tính chỉ được xử lý trong thẻ này. Lumi dùng Cloudflare để phục vụ trang web. Khi tải trang, trình duyệt gửi yêu cầu web thông thường, gồm địa chỉ IP và đường dẫn trang.',
-        )}
-      </p>
-      <p>
-        {tr(
-          'Only saved app IDs and the layout preference use local storage. Clear them by removing bookmarks and resetting the view, or clearing site data. Other pages on this domain share the same browser storage.',
-          'Trình duyệt chỉ lưu mã tiện ích bạn đánh dấu và cách hiển thị danh sách. Bạn có thể bỏ đánh dấu, đặt lại chế độ xem hoặc xóa dữ liệu trang. Các trang cùng tên miền dùng chung bộ nhớ này.',
-        )}
-      </p>
-      <p>
-        {tr(
-          'A shared settings link includes the displayed settings. Anyone with that link can read them. Clipboard copies and downloads stay under your control.',
-          'Liên kết chia sẻ chứa thông số hiển thị. Ai có liên kết đều có thể đọc các thông số đó. Bạn tự quản lý nội dung đã sao chép và tệp đã tải xuống.',
-        )}
-      </p>
+      <p>{ui.privacyDialog.p1}</p>
+      <p>{ui.privacyDialog.p2}</p>
+      <p>{ui.privacyDialog.p3}</p>
     </dialog>
     <script>
       document.addEventListener('click', (e) => {
@@ -158,21 +142,48 @@ const publisher = { '@type': 'Organization', name: 'Lumi', url: 'https://runlumi
           menu.querySelector('summary')?.focus();
         }
       });
-      const dialog = document.querySelector<HTMLDialogElement>('#privacy')!;
-      document
-        .querySelectorAll('[data-privacy]')
-        .forEach((button) => button.addEventListener('click', () => dialog.showModal()));
-      dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (event) => {
-        const box = dialog.getBoundingClientRect();
-        if (
-          event.clientX < box.left ||
-          event.clientX > box.right ||
-          event.clientY < box.top ||
-          event.clientY > box.bottom
-        )
-          dialog.close();
-      });
+
+      function wireDialog(selector: string, triggerSelector: string) {
+        const dialog = document.querySelector<HTMLDialogElement>(selector);
+        if (!dialog) return;
+        document.querySelectorAll(triggerSelector).forEach((button) =>
+          button.addEventListener('click', () => {
+            dialog.showModal();
+            dialog.querySelector<HTMLInputElement>('[data-lang-filter]')?.focus();
+          }),
+        );
+        dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (event) => {
+          const box = dialog.getBoundingClientRect();
+          if (
+            event.clientX < box.left ||
+            event.clientX > box.right ||
+            event.clientY < box.top ||
+            event.clientY > box.bottom
+          ) {
+            dialog.close();
+          }
+        });
+      }
+
+      wireDialog('#privacy', '[data-privacy]');
+      wireDialog('#languages', '[data-lang-picker]');
+
+      const langFilter = document.querySelector<HTMLInputElement>('[data-lang-filter]');
+      if (langFilter) {
+        langFilter.addEventListener('input', () => {
+          const q = langFilter.value.trim().toLowerCase();
+          document.querySelectorAll<HTMLElement>('[data-lang-group]').forEach((group) => {
+            let visible = 0;
+            group.querySelectorAll<HTMLElement>('[data-lang-item]').forEach((item) => {
+              const match = !q || (item.dataset.langItem ?? '').includes(q);
+              item.hidden = !match;
+              if (match) visible++;
+            });
+            group.hidden = visible === 0;
+          });
+        });
+      }
     </script>
   </body>
 </html>

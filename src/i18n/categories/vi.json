@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF và tài liệu",
+    "h1": "PDF và tài liệu",
+    "title": "Công cụ PDF và tài liệu miễn phí trên máy",
+    "summary": "Ghép, tách, nén và kiểm tra tệp PDF mà không cần tải tệp lên.",
+    "description": "Chỉnh sửa, ghép, tách và tối ưu tệp PDF ngay trên trình duyệt. Không tải lên máy chủ, nhận kết quả ngay."
+  },
+  "images": {
+    "name": "Ảnh và đồ họa",
+    "h1": "Ảnh và đồ họa",
+    "title": "Công cụ xử lý ảnh miễn phí trên trình duyệt",
+    "summary": "Nén, đổi kích thước và chuyển định dạng ảnh ngay trên thiết bị.",
+    "description": "Nén, thu nhỏ và chuyển đổi ảnh JPEG, PNG, WebP ngay trên máy mà không gửi ảnh ra ngoài."
+  },
+  "audio-video": {
+    "name": "Âm thanh, video và phụ đề",
+    "h1": "Âm thanh, video và phụ đề",
+    "title": "Công cụ chỉnh phụ đề, âm thanh và video miễn phí",
+    "summary": "Chỉnh thời gian phụ đề và xử lý tệp phương tiện ngay trong thẻ này.",
+    "description": "Đồng bộ phụ đề SRT và xử lý tệp âm thanh, video trực tiếp trên trình duyệt, không cần tải tệp lên."
+  },
+  "files": {
+    "name": "Tệp và lưu trữ",
+    "h1": "Tệp và lưu trữ",
+    "title": "Tiện ích xử lý tệp và kho lưu trữ trên trình duyệt",
+    "summary": "Kiểm tra, tách và đóng gói tệp cục bộ ngay trên trình duyệt.",
+    "description": "Làm việc với tệp nén, mã kiểm tra và tệp dữ liệu một cách riêng tư trong trình duyệt."
+  },
+  "text": {
+    "name": "Văn bản và soạn thảo",
+    "h1": "Văn bản và soạn thảo",
+    "title": "Tiện ích xử lý văn bản và định dạng miễn phí",
+    "summary": "Đếm từ, làm sạch, so sánh và định dạng văn bản không theo dõi.",
+    "description": "Phân tích, làm sạch, đối chiếu và chuyển đổi văn bản thuần và Markdown ngay trên trình duyệt."
+  },
+  "developer": {
+    "name": "Lập trình và dữ liệu",
+    "h1": "Lập trình và dữ liệu",
+    "title": "Công cụ lập trình và chuyển đổi dữ liệu trên trình duyệt",
+    "summary": "Đổi JSON sang bảng tính CSV, định dạng và kiểm tra dữ liệu tại chỗ.",
+    "description": "Chuyển đổi JSON, CSV, mã hóa và gỡ lỗi dữ liệu lập trình riêng tư ngay trong thẻ trình duyệt."
+  },
+  "design": {
+    "name": "Thiết kế và CSS",
+    "h1": "Thiết kế và CSS",
+    "title": "Công cụ tạo CSS và thiết kế giao diện miễn phí",
+    "summary": "Tinh chỉnh bóng đổ CSS, màu sắc và bố cục với xem trước trực tiếp.",
+    "description": "Tạo mã box-shadow CSS, bảng màu và thông số giao diện trực quan ngay trên trình duyệt."
+  },
+  "calculators": {
+    "name": "Tính toán và số liệu",
+    "h1": "Tính toán và số liệu",
+    "title": "Công cụ tính toán và lập kế hoạch chặng chạy",
+    "summary": "Tính tốc độ chạy bộ, phần trăm và con số hằng ngày với công thức rõ ràng.",
+    "description": "Tính nhịp chạy bộ, chặng đua và các phép tính thực tế ngay trên máy với công thức minh bạch."
+  },
+  "converters": {
+    "name": "Đổi đơn vị và thời gian",
+    "h1": "Đổi đơn vị và thời gian",
+    "title": "Công cụ chuyển đổi đơn vị, đo lường và múi giờ miễn phí",
+    "summary": "Chuyển đổi đơn vị đo, múi giờ và hệ cơ số chính xác trên trình duyệt.",
+    "description": "Đổi nhanh đơn vị đo lường, ngày giờ và múi giờ chạy cục bộ theo chuẩn từng ngôn ngữ."
+  },
+  "productivity": {
+    "name": "Bấm giờ và công việc",
+    "h1": "Bấm giờ và công việc",
+    "title": "Tiện ích bấm giờ tập trung và công việc miễn phí",
+    "summary": "Hẹn giờ tập trung hoặc chia nhóm ngẫu nhiên đều người.",
+    "description": "Bấm giờ tập trung yên lặng, chia đội ngẫu nhiên và sắp xếp phiên làm việc không cần tài khoản."
+  },
+  "security": {
+    "name": "Bảo mật và riêng tư",
+    "h1": "Bảo mật và riêng tư",
+    "title": "Công cụ bảo mật và quyền riêng tư chạy trên máy",
+    "summary": "Tạo mật khẩu, mã băm và mã thông báo mà không gửi yêu cầu mạng.",
+    "description": "Tạo mật khẩu mạnh, tính mã băm tệp và xóa siêu dữ liệu hoàn toàn trên thiết bị của bạn."
+  },
+  "everyday": {
+    "name": "Đời sống hằng ngày",
+    "h1": "Đời sống hằng ngày",
+    "title": "Tiện ích đời sống và công thức pha chế hằng ngày",
+    "summary": "Tính lượng nước pha cà phê lọc và xử lý việc hằng ngày chính xác.",
+    "description": "Tính công thức pha cà phê lọc và hỗ trợ các thói quen hằng ngày ngay trên trình duyệt."
+  }
+}

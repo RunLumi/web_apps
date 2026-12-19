@@ -1,0 +1,30 @@
+{
+  "name": "CSS box shadow",
+  "title": "CSS box-shadow generator with live preview",
+  "summary": "Adjust a shadow, copy the CSS or share your settings.",
+  "description": "Design a CSS box-shadow with a live preview. Adjust offsets, blur, spread, color and opacity, then copy the rule or a settings link.",
+  "keywords": "stylesheet design ui blur inset color css generator",
+  "steps": [
+    "Set the horizontal and vertical offset in pixels.",
+    "Tune blur, spread, color and opacity. Select Inset for an inner shadow.",
+    "Copy the CSS declaration or send the settings link to a collaborator."
+  ],
+  "example": "A horizontal offset of 0 px, vertical offset of 12 px and blur of 28 px center a soft shadow below the element.",
+  "faqs": [
+    {
+      "q": "What is in a settings link?",
+      "a": "The part after # stores the six slider and color values plus the inset switch. Anyone who opens the link can inspect or change those values."
+    }
+  ],
+  "ui": {
+    "x": "Horizontal",
+    "y": "Vertical",
+    "blur": "Blur",
+    "spread": "Spread",
+    "alpha": "Opacity",
+    "invalidLink": "Invalid settings link. Showing defaults.",
+    "color": "Color",
+    "inset": "Inset",
+    "copyCss": "Copy CSS"
+  }
+}

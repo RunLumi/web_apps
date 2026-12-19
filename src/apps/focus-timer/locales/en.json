@@ -1,0 +1,30 @@
+{
+  "name": "Focus timer",
+  "title": "Focus timer with custom work and break lengths",
+  "summary": "Set a work interval and a short break with a quiet timer.",
+  "description": "Choose a work interval and break length, then start a quiet countdown. The tab title shows time remaining while you work.",
+  "keywords": "pomodoro study work rest productivity 25 minute timer",
+  "steps": [
+    "Set the minutes for focus and break time.",
+    "Press Start. Pause or reset the current interval whenever you need.",
+    "When the timer finishes, choose the next interval and start it."
+  ],
+  "example": "A 25-minute focus interval and a 5-minute break take half an hour if you start the break immediately.",
+  "faqs": [
+    {
+      "q": "Will it play an alarm?",
+      "a": "This timer is silent. It uses the clock to catch up when you return to a background tab. Closing or reloading the page clears the session."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Session length",
+    "focus": "Focus",
+    "break": "Break",
+    "min": "min",
+    "timesUp": "Time’s up",
+    "errorRange": "Use 1 to 180 whole minutes.",
+    "note": "Silent countdown. Keep this tab open. Reset to change a running interval.",
+    "switchToFocus": "Switch to focus",
+    "switchToBreak": "Switch to break"
+  }
+}

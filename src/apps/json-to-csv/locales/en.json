@@ -1,0 +1,37 @@
+{
+  "name": "JSON to CSV",
+  "title": "Convert a JSON array to CSV in your browser",
+  "summary": "Flatten nested JSON into a spreadsheet-ready table.",
+  "description": "Paste a JSON object or array of records. Preview the columns and export CSV with commas or semicolons, all in this tab.",
+  "keywords": "convert converter spreadsheet excel nested objects flatten array table delimiter",
+  "steps": [
+    "Paste JSON up to 2 MB. Use one object or an array of objects.",
+    "Choose a delimiter and check the first rows for nested columns.",
+    "Copy the CSV or download a UTF-8 file. Keep formula protection on for unfamiliar text."
+  ],
+  "example": "The object {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} produces two columns, city.name and days. The list stays in a single cell.",
+  "faqs": [
+    {
+      "q": "What can change during conversion?",
+      "a": "Missing values and nulls become blank cells. Literal dots in keys are escaped. Put long IDs in quotes to preserve digits. Formula protection prefixes risky text with an apostrophe. Import sensitive columns as text in your spreadsheet."
+    }
+  ],
+  "ui": {
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "delimiter": "Delimiter",
+    "comma": "Comma",
+    "semicolon": "Semicolon",
+    "guardFormulas": "Guard against spreadsheet formulas",
+    "previewHeading": "CSV preview",
+    "errorLimit": "Limit: 2 MB, 20,000 rows, 200 columns, 250,000 cells and 32 nested levels.",
+    "errorShape": "Use records with at least one column and finite numbers.",
+    "errorWorker": "The browser could not start the converter. Reload and try again.",
+    "errorInvalid": "Invalid JSON. Check quotes, commas and brackets.",
+    "rows": "rows",
+    "columns": "columns",
+    "firstFiveRows": "First 5 rows",
+    "converting": "Converting…",
+    "emptyPrompt": "Paste JSON to begin."
+  }
+}

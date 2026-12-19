@@ -1,0 +1,33 @@
+{
+  "name": "Subtitle shifter",
+  "title": "Shift SRT subtitle timing by milliseconds",
+  "summary": "Move every subtitle earlier or later in one pass.",
+  "description": "Fix a constant subtitle delay in an SRT file. Preview the new start and end times, then download the shifted subtitles.",
+  "keywords": "srt captions sync offset delay advance subtitles timing movies",
+  "steps": [
+    "Open a UTF-8 SRT file up to 1 MB or paste its contents.",
+    "Enter a signed offset in milliseconds. Use a negative value to show subtitles earlier.",
+    "Check the first shifted cues, then save the SRT and test it with your video."
+  ],
+  "example": "If a cue starts at 00:00:03,250 but speech starts at 00:00:02,500, enter −750 ms. Every cue moves 0.75 seconds earlier.",
+  "faqs": [
+    {
+      "q": "What if a subtitle goes below zero?",
+      "a": "A cue crossing zero starts at zero. Cues ending at or before zero are left out and counted. This tool cannot correct a delay that grows over time."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Good morning.",
+    "sampleLine2": "Shall we go?",
+    "errorOffset": "Enter a whole number of milliseconds within ±24 hours.",
+    "errorSize": "The 1 MB limit was exceeded.",
+    "errorFormat": "Check the SRT timestamps, cue order and blank lines.",
+    "errorFile": "Choose a UTF-8 file up to 1 MB.",
+    "openSrt": "Open SRT",
+    "subtitleText": "Subtitle text",
+    "offsetLabel": "Offset (ms)",
+    "shiftedHeading": "Shifted subtitles",
+    "cues": "cues",
+    "removed": "removed"
+  }
+}

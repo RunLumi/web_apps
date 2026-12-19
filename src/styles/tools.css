@@ -228,7 +228,7 @@ a.primary:hover,
   margin: 18px 0 6px;
 }
 .notes ol {
-  padding-left: 24px;
+  padding-inline-start: 24px;
   color: var(--slate);
 }
 .notes li + li {
@@ -245,7 +245,7 @@ a.primary:hover,
   display: inline-flex;
   min-height: 44px;
   color: var(--blue);
-  margin-right: 24px;
+  margin-inline-end: 24px;
   font-weight: 550;
 }
 .related a:hover {
@@ -258,7 +258,7 @@ a.primary:hover,
 table {
   width: 100%;
   border-collapse: collapse;
-  text-align: left;
+  text-align: start;
 }
 th {
   font-weight: 560;
@@ -331,7 +331,7 @@ input::file-selector-button {
   color: var(--blue);
   padding: 12px;
   cursor: pointer;
-  margin-right: 10px;
+  margin-inline-end: 10px;
 }
 .file-btn {
   position: relative;
@@ -387,7 +387,7 @@ input::file-selector-button {
   }
   .tool-head .bookmark {
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     top: -57px;
     width: 44px;
     padding: 0;
@@ -396,7 +396,7 @@ input::file-selector-button {
     display: none;
   }
   .crumbs {
-    padding-right: 50px;
+    padding-inline-end: 50px;
     min-height: 44px;
   }
   .workbench .actions {

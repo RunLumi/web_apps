@@ -1,0 +1,30 @@
+{
+  "name": "Bóng đổ CSS",
+  "title": "Tạo và xem trước thuộc tính box-shadow CSS",
+  "summary": "Chỉnh bóng đổ, chép CSS hoặc chia sẻ thông số.",
+  "description": "Xem trước bóng đổ CSS. Chỉnh độ lệch, độ mờ, độ lan, màu và độ đậm rồi sao chép mã hoặc liên kết cấu hình.",
+  "keywords": "giao diện màu sắc box shadow thiết kế css",
+  "steps": [
+    "Chọn độ lệch ngang và dọc theo pixel.",
+    "Chỉnh độ mờ, độ lan, màu và độ đậm. Bật Bóng trong nếu cần.",
+    "Sao chép thuộc tính CSS hoặc gửi liên kết thông số cho đồng nghiệp."
+  ],
+  "example": "Độ lệch ngang 0 px, độ lệch dọc 12 px và độ mờ 28 px tạo bóng mềm ngay bên dưới phần tử.",
+  "faqs": [
+    {
+      "q": "Liên kết chứa gì?",
+      "a": "Phần sau dấu # chứa sáu giá trị về kích thước, màu và độ đậm cùng trạng thái Bóng trong. Ai mở liên kết đều có thể xem và chỉnh các giá trị này."
+    }
+  ],
+  "ui": {
+    "x": "Độ lệch ngang",
+    "y": "Độ lệch dọc",
+    "blur": "Độ mờ",
+    "spread": "Độ lan",
+    "alpha": "Độ đậm",
+    "invalidLink": "Liên kết không hợp lệ. Dùng cấu hình mặc định.",
+    "color": "Màu",
+    "inset": "Bóng trong",
+    "copyCss": "Chép CSS"
+  }
+}

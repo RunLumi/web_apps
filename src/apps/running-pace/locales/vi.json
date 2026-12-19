@@ -1,0 +1,31 @@
+{
+  "name": "Tính tốc độ chạy",
+  "title": "Tính nhịp chạy và thời gian từng chặng",
+  "summary": "Chia thời gian mục tiêu theo từng km hoặc dặm.",
+  "description": "Tính nhịp chạy đều để về đích đúng giờ. Xem thời gian cho từng km hoặc dặm, kể cả đoạn lẻ cuối cùng, rồi tải bảng.",
+  "keywords": "chạy bộ pace marathon thời gian 5k 10k đích km dặm",
+  "steps": [
+    "Chọn cự ly có sẵn hoặc nhập quãng đường riêng.",
+    "Nhập thời gian mục tiêu theo giờ, phút và giây.",
+    "Chọn km hoặc dặm, rồi tải hoặc sao chép bảng thời gian."
+  ],
+  "example": "Để chạy 10 km trong 50 phút với tốc độ đều, mỗi km mất 5 phút. Bạn đến mốc 7 km sau 35 phút.",
+  "faqs": [
+    {
+      "q": "Vì sao đôi lúc các chặng lệch nhau một giây?",
+      "a": "Mỗi mốc được tính từ tốc độ chưa làm tròn. Nhờ vậy sai số không cộng dồn và thời gian cuối trùng với mục tiêu."
+    }
+  ],
+  "ui": {
+    "split": "Chặng",
+    "elapsed": "Tổng thời gian",
+    "raceGoal": "Mục tiêu",
+    "distanceKm": "Cự ly (km)",
+    "goalTime": "Đích (giờ:phút:giây)",
+    "splitEvery": "Chia theo",
+    "oneMile": "1 dặm",
+    "targetPace": "Nhịp mục tiêu",
+    "errorRange": "Nhập 0,1–500 km và thời gian như 00:50:00, tối thiểu một giây cho mỗi đơn vị cự ly.",
+    "raceSplits": "Từng chặng"
+  }
+}

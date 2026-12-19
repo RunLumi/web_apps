@@ -1,0 +1,85 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Đến nội dung",
+    "homeAria": "Trang chủ Lumi Web Apps",
+    "navAria": "Điều hướng",
+    "privacy": "Riêng tư",
+    "privacyFooter": "Quyền riêng tư",
+    "licenses": "Giấy phép",
+    "saved": "Đã lưu",
+    "savedApps": "Đã lưu",
+    "language": "Ngôn ngữ",
+    "chooseLanguage": "Chọn ngôn ngữ",
+    "searchLanguages": "Tìm ngôn ngữ…",
+    "close": "Đóng",
+    "tierLabels": {
+      "1": "Phổ biến toàn cầu",
+      "2": "Khu vực",
+      "3": "Toàn cầu",
+      "4": "Ngôn ngữ khác"
+    },
+    "privacyDialog": {
+      "title": "Dữ liệu của bạn",
+      "p1": "Tệp, văn bản và phép tính chỉ được xử lý trong thẻ này. Lumi dùng Cloudflare để phục vụ trang web. Khi tải trang, trình duyệt gửi yêu cầu web thông thường, gồm địa chỉ IP và đường dẫn trang.",
+      "p2": "Trình duyệt chỉ lưu mã tiện ích bạn đánh dấu và cách hiển thị danh sách. Bạn có thể bỏ đánh dấu, đặt lại chế độ xem hoặc xóa dữ liệu trang. Các trang cùng tên miền dùng chung bộ nhớ này.",
+      "p3": "Liên kết chia sẻ chứa thông số hiển thị. Ai có liên kết đều có thể đọc các thông số đó. Bạn tự quản lý nội dung đã sao chép và tệp đã tải xuống."
+    }
+  },
+  "home": {
+    "heading": "Tiện ích hằng ngày",
+    "title": "Tiện ích miễn phí trên trình duyệt",
+    "tagline": "Dùng miễn phí ngay trên trình duyệt. Không cần tài khoản hay tải tệp lên.",
+    "categorySuffix": " Xử lý tại chỗ, miễn phí trên trình duyệt.",
+    "pageSuffix": " · Trang "
+  },
+  "directory": {
+    "allApps": "Tất cả tiện ích",
+    "allAppsShort": "Tất cả",
+    "searchLabel": "Tìm trong tất cả tiện ích",
+    "searchPlaceholder": "Tìm tiện ích hoặc công việc…",
+    "clearSearch": "Xóa tìm kiếm",
+    "categoriesAria": "Danh mục",
+    "gridView": "Dạng lưới",
+    "listView": "Dạng danh sách",
+    "savedApps": "Đã lưu",
+    "searchResults": "Kết quả tìm kiếm",
+    "showAll": "Xem tất cả",
+    "indexError": "Không thể tải danh mục.",
+    "retry": "Thử lại",
+    "noSavedTitle": "Chưa có tiện ích nào được lưu",
+    "noSavedBody": "Chọn biểu tượng đánh dấu để lưu tiện ích trong trình duyệt này.",
+    "noResultsTitle": "Không có kết quả phù hợp",
+    "noResultsBody": "Thử tìm bằng cụm từ ngắn hơn hoặc loại tệp.",
+    "appsAria": "Tiện ích",
+    "showMore": "Xem thêm",
+    "prev": "Trước",
+    "next": "Sau"
+  },
+  "tool": {
+    "breadcrumbsAria": "Đường dẫn",
+    "allApps": "Tất cả",
+    "enableJs": "Bật JavaScript để dùng tiện ích này.",
+    "processedLocally": "Xử lý ngay trên thiết bị của bạn",
+    "howToUse": "Cách dùng",
+    "example": "Ví dụ",
+    "faq": "Câu hỏi thường gặp",
+    "relatedApps": "Tiện ích liên quan"
+  },
+  "controls": {
+    "copy": "Sao chép",
+    "copied": "Đã chép",
+    "copySettingsLink": "Chép liên kết cấu hình",
+    "copyManually": "Sao chép thủ công",
+    "download": "Tải xuống",
+    "start": "Bắt đầu",
+    "pause": "Tạm dừng",
+    "startAgain": "Bắt đầu lại",
+    "reset": "Đặt lại",
+    "save": "Lưu",
+    "saved": "Đã lưu",
+    "saveApp": "Lưu tiện ích",
+    "removeFromSaved": "Bỏ lưu",
+    "saveError": "Không lưu được. Hãy kiểm tra cài đặt lưu trữ của trình duyệt."
+  }
+}

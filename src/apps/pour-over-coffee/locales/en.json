@@ -1,0 +1,34 @@
+{
+  "name": "Pour-over coffee",
+  "title": "Pour-over coffee ratio calculator and brew timer",
+  "summary": "Calculate water by weight and time each pour.",
+  "description": "Set your coffee dose and water ratio to get a four-pour recipe. Follow cumulative scale readings with a three-minute brew timer.",
+  "keywords": "timer pour over v60 filter coffee brewing grams bloom ratio recipe",
+  "steps": [
+    "Weigh the dry coffee and enter the dose in grams.",
+    "Choose grams of water per gram of coffee. Tare the scale with your brewer in place.",
+    "Start the timer as you add water. Pour until the scale reaches each target without taring again."
+  ],
+  "example": "For 20 g of coffee at 1 to 16, use 320 g of water. Stop at 60 g, 160 g, 240 g and 320 g on the scale.",
+  "faqs": [
+    {
+      "q": "Does this predict the weight in my cup?",
+      "a": "The targets measure the water you add. Grounds retain some water. These timings are a starting recipe. Actual drawdown depends on grind size, filter and technique."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Ground coffee (g)",
+    "waterPerGram": "Water per gram (g)",
+    "water": "water",
+    "time": "Time",
+    "add": "Add",
+    "scale": "Scale",
+    "errorRange": "Enter 5 to 100 grams.",
+    "brewTime": "Brew time",
+    "drain": "Let the last drops drain",
+    "pourTo": "Pour to ",
+    "complete": "Recipe complete",
+    "bloom": "Bloom the grounds",
+    "pourStep": "Pour "
+  }
+}

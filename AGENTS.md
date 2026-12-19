@@ -5,7 +5,8 @@ Deliver useful browser tools for specific tasks. The product is a directory of i
 ## Before coding
 
 - Read [README.md](README.md), [the roadmap](docs/ROADMAP.md) and a neighboring app. State the user, the input, the output, the prior workaround and how to check the result. Extend a relevant app if a preset solves the same job.
-- Run `npm ci` on Node 24. Create a draft with `npm run new -- <slug> <files|daily|build|work>`. Keep slugs stable. No central route registration is needed.
+- Run `npm ci` on Node 24. Create a draft with `npm run new -- <slug> <pdf|images|audio-video|files|text|developer|design|calculators|converters|productivity|security|everyday>`. Keep slugs stable. No central route registration is needed.
+- Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before adding locales or changing routing/SEO. All 86 locales live in `src/lib/i18n/locales.ts`, site UI/categories live in `src/i18n/`, and per-app translations live in `src/apps/<slug>/locales/<id>.json`. Never inject AdSense scripts on Tier 4 routes.
 - Use the [Lumi brand system](https://github.com/RunLumi/brand.runlumi/blob/main/DESIGN.md), the supplied marks and [their ownership notice](public/brand/NOTICE.md). Match the existing warm paper, white work surfaces, navy headings, blue actions, self-hosted Geist and intact Tabler Outline icons. Keep glass in navigation. Use purposeful layouts that fit the task.
 
 ## Stack and shared code
@@ -29,7 +30,7 @@ Deliver useful browser tools for specific tasks. The product is a directory of i
 - No app backend, credentials, tracking pixels, third-party runtime resources or network transmission of user inputs. Treat pasted data, files, URL fragments and storage as untrusted. Avoid raw HTML rendering. Never read other applications’ storage, cookies or APIs on this shared origin.
 - Keep private content in memory by default. Save preferences under `lumi.webapps.`. Disclose any new persistence. A share link is public to whoever has it. Allowlist fields and validate limits. Provide user-initiated export before adding long-lived data.
 - Use the shared URL helpers. Keep the parent site, root robots file, other routes and Cloudflare resources untouched. This project manages only its own static assets and path-scoped Worker.
-- Keep English and natural Vietnamese aligned. Write the real method, an independently checked example and a boundary case. Never generate extra indexable routes by varying keywords. No fabricated traffic, testimonials, reviews or guarantees.
+- Keep English and every translated locale natural and search-intent localized (never ship untranslated English fallback pages under non-English routes). Write the real method, an independently checked example, and real FAQs. Never generate extra indexable routes by varying keywords. No fabricated traffic, testimonials, reviews or guarantees.
 
 ## Release checks
 

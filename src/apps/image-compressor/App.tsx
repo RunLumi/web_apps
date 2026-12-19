@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react';
 import { IconDownload, IconPhotoUp } from '@tabler/icons-react';
 import { Range } from '../../components/Controls';
-import { local, type AppProps } from '../../lib/model';
+import { formatBytes } from '../../lib/i18n/format';
+import type { AppProps } from '../../lib/model';
 
 type Result = { url: string; bytes: number; width: number; height: number; original: string };
-function size(n: number) {
-  return n >= 1000000 ? (n / 1000000).toFixed(2) + ' MB' : (n / 1000).toFixed(1) + ' kB';
-}
 
-export default function App({ lang }: AppProps) {
-  const tr = local(lang);
+export default function App({ lang, ui }: AppProps) {
   const [file, setFile] = useState<File>();
   const [over, setOver] = useState(false);
   const [format, setFormat] = useState('jpeg');
@@ -24,9 +21,7 @@ export default function App({ lang }: AppProps) {
     setError('');
     if (!file || !valid) return;
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 20000000) {
-      setError(
-        local(lang)('Choose a JPEG, PNG or WebP up to 20 MB.', 'Chọn JPEG, PNG hoặc WebP tối đa 20 MB.'),
-      );
+      setError(ui.errorFormat);
       return;
     }
     let cancelled = false;
@@ -59,13 +54,7 @@ export default function App({ lang }: AppProps) {
         output = URL.createObjectURL(blob);
         setResult({ url: output, bytes: blob.size, width, height, original });
       } catch {
-        if (!cancelled)
-          setError(
-            local(lang)(
-              'Cannot encode this image. Try JPEG output or a photo under 24 megapixels.',
-              'Không xử lý được ảnh. Thử xuất JPEG hoặc chọn ảnh dưới 24 triệu điểm ảnh.',
-            ),
-          );
+        if (!cancelled) setError(ui.errorEncode);
       } finally {
         bmp?.close();
       }
@@ -75,7 +64,7 @@ export default function App({ lang }: AppProps) {
       clearTimeout(timer);
       if (output) URL.revokeObjectURL(output);
     };
-  }, [file, format, quality, edge, lang, valid]);
+  }, [file, format, quality, edge, valid, ui.errorFormat, ui.errorEncode]);
 
   return (
     <div className="split">
@@ -94,10 +83,10 @@ export default function App({ lang }: AppProps) {
           }}
         >
           <IconPhotoUp size={34} color="var(--blue)" aria-hidden />
-          <p>{file?.name || tr('Drop a photo here', 'Thả ảnh vào đây')}</p>
+          <p>{file?.name || ui.dropPrompt}</p>
           <label>
             <span className="file-btn">
-              {file ? tr('Replace image', 'Đổi ảnh') : tr('Choose image', 'Chọn ảnh')}
+              {file ? ui.replaceImage : ui.chooseImage}
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
@@ -112,7 +101,7 @@ export default function App({ lang }: AppProps) {
         </div>
         <div className="pair">
           <label>
-            {tr('Longest side (px)', 'Cạnh dài (px)')}
+            {ui.longestSide}
             <input
               type="number"
               min={1}
@@ -122,7 +111,7 @@ export default function App({ lang }: AppProps) {
             />
           </label>
           <label>
-            {tr('Output', 'Định dạng')}
+            {ui.output}
             <select value={format} onChange={(e) => setFormat(e.target.value)}>
               <option value="jpeg">JPEG</option>
               <option value="webp">WebP</option>
@@ -130,7 +119,7 @@ export default function App({ lang }: AppProps) {
           </label>
         </div>
         <Range
-          label={tr('Quality', 'Chất lượng')}
+          label={ui.quality}
           min={1}
           max={100}
           value={quality}
@@ -139,26 +128,24 @@ export default function App({ lang }: AppProps) {
         />
       </div>
       <div className="stack panel" aria-live="polite">
-        <h2>{tr('Preview', 'Xem trước')}</h2>
+        <h2>{ui.preview}</h2>
         {!valid || error ? (
-          <p role="alert">
-            {!valid ? tr('Use a whole number from 1 to 8192.', 'Nhập số nguyên từ 1 đến 8192.') : error}
-          </p>
+          <p role="alert">{!valid ? ui.errorEdge : error}</p>
         ) : result && file ? (
           <>
             <div className="preview">
-              <img src={result.url} alt={tr('Output preview', 'Ảnh sau khi nén')} />
+              <img src={result.url} alt={ui.outputAlt} />
             </div>
             <p className="meta">
               {result.original} → {result.width} × {result.height} px
             </p>
             <div className="row">
               <strong>
-                {size(file.size)} → {size(result.bytes)}
+                {formatBytes(lang, file.size)} → {formatBytes(lang, result.bytes)}
               </strong>
               <span>
                 {result.bytes >= file.size
-                  ? tr('No size saving', 'Dung lượng không giảm')
+                  ? ui.noSaving
                   : '−' + Math.round(100 * (1 - result.bytes / file.size)) + '%'}
               </span>
             </div>
@@ -171,20 +158,16 @@ export default function App({ lang }: AppProps) {
                 }
               >
                 <IconDownload size={18} />
-                {tr('Download image', 'Tải ảnh')}
+                {ui.downloadImage}
               </a>
               <button className="btn" onClick={() => setFile(undefined)}>
-                {tr('Clear', 'Xóa')}
+                {ui.clear}
               </button>
             </div>
           </>
         ) : (
           <div className="preview">
-            <p>
-              {file
-                ? tr('Processing…', 'Đang xử lý…')
-                : tr('Choose a photo to begin', 'Chọn ảnh để bắt đầu')}
-            </p>
+            <p>{file ? ui.processing : ui.emptyPrompt}</p>
           </div>
         )}
       </div>

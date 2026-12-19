@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF & documents",
+    "h1": "PDF & documents",
+    "title": "Free local PDF and document tools",
+    "summary": "Merge, split, compress and inspect PDF documents without uploading files.",
+    "description": "Edit, merge, split and optimize PDF files directly in your browser. Zero uploads, instant results."
+  },
+  "images": {
+    "name": "Images & graphics",
+    "h1": "Images & graphics",
+    "title": "Free browser image and photo tools",
+    "summary": "Compress, resize and convert photos locally on your device.",
+    "description": "Compress, resize and convert JPEG, PNG and WebP images right in your browser without uploading a single photo."
+  },
+  "audio-video": {
+    "name": "Audio, video & subtitles",
+    "h1": "Audio, video & subtitles",
+    "title": "Free browser audio, video and subtitle tools",
+    "summary": "Retime subtitles and process media files locally in your tab.",
+    "description": "Sync SRT subtitles and inspect or edit audio and video files directly in your browser with no file uploads."
+  },
+  "files": {
+    "name": "Files & archives",
+    "h1": "Files & archives",
+    "title": "Free browser file and archive utilities",
+    "summary": "Inspect, split and package local files without leaving your browser.",
+    "description": "Work with archives, checksums and structured files privately inside your browser tab."
+  },
+  "text": {
+    "name": "Text & writing",
+    "h1": "Text & writing",
+    "title": "Free text, formatting and writing utilities",
+    "summary": "Count, clean, compare and format text locally with zero tracking.",
+    "description": "Analyze, clean, diff and transform plain text and Markdown right in your browser."
+  },
+  "developer": {
+    "name": "Developer & data",
+    "h1": "Developer & data",
+    "title": "Browser tools for developers and data workflows",
+    "summary": "Convert JSON to CSV, format data and test patterns locally.",
+    "description": "Convert structured data like JSON and CSV, encode values and debug developer formats privately in this tab."
+  },
+  "design": {
+    "name": "Design & CSS",
+    "h1": "Design & CSS",
+    "title": "Free CSS and UI design generators",
+    "summary": "Fine-tune shadows, colors and layout rules with live previews.",
+    "description": "Generate clean CSS box shadows, color palettes and visual tokens with instant live preview in your browser."
+  },
+  "calculators": {
+    "name": "Calculators & math",
+    "h1": "Calculators & math",
+    "title": "Free calculators and split planners",
+    "summary": "Plan race splits, finances and everyday numbers with clear formulas.",
+    "description": "Calculate running pace splits, percentages and practical figures locally with transparent formulas."
+  },
+  "converters": {
+    "name": "Unit & time converters",
+    "h1": "Unit & time converters",
+    "title": "Free unit, measurement and time converters",
+    "summary": "Convert units, timezones and number bases accurately in your browser.",
+    "description": "Fast, accurate unit, date and timezone conversions running locally with locale-aware formatting."
+  },
+  "productivity": {
+    "name": "Timers & productivity",
+    "h1": "Timers & productivity",
+    "title": "Free focus timers and group productivity tools",
+    "summary": "Time a focus session or split a group into balanced teams.",
+    "description": "Run silent focus timers, organize balanced teams and streamline daily sessions without accounts."
+  },
+  "security": {
+    "name": "Security & privacy",
+    "h1": "Security & privacy",
+    "title": "Free client-side security and privacy tools",
+    "summary": "Generate passwords, hashes and local tokens without network requests.",
+    "description": "Create strong passwords, compute file hashes and scrub metadata entirely on your own device."
+  },
+  "everyday": {
+    "name": "Everyday & lifestyle",
+    "h1": "Everyday & lifestyle",
+    "title": "Everyday helpers and recipe calculators",
+    "summary": "Brew pour-over coffee and handle practical daily tasks with exact measurements.",
+    "description": "Measure pour-over coffee recipes and simplify practical everyday routines directly in your browser."
+  }
+}
