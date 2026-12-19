@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 11 |
+| Published apps | 15 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 11 |
-| Ideas without a mapped shipped app | 489 |
+| Ideas related to shipped apps | 15 |
+| Ideas without a mapped shipped app | 485 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -38,6 +38,10 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Diacritics stripper | [/diacritics-stripper](https://runlumi.app/webapps/diacritics-stripper) · [manifest](../src/apps/diacritics-stripper/meta.ts) | Text & writing | Published | EN, VI | [#443](#idea-443) |
 | Rental property calculator | [/rental-property-calculator](https://runlumi.app/webapps/rental-property-calculator) · [manifest](../src/apps/rental-property-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#347](#idea-347) |
 | Markdown to Clean HTML | [/markdown-to-html](https://runlumi.app/webapps/markdown-to-html) · [manifest](../src/apps/markdown-to-html/meta.ts) | Text & writing | Published | EN, VI | [#263](#idea-263) |
+| Cups to grams | [/cups-to-grams-converter](https://runlumi.app/webapps/cups-to-grams-converter) · [manifest](../src/apps/cups-to-grams-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#377](#idea-377) |
+| CSS text shadow | [/css-text-shadow](https://runlumi.app/webapps/css-text-shadow) · [manifest](../src/apps/css-text-shadow/meta.ts) | Design & CSS | Published | EN, VI | [#244](#idea-244) |
+| Dedupe & sort lines | [/dedupe-sort-lines](https://runlumi.app/webapps/dedupe-sort-lines) · [manifest](../src/apps/dedupe-sort-lines/meta.ts) | Text & writing | Published | EN, VI | [#255](#idea-255) |
+| llms.txt formatter | [/llms-txt-generator](https://runlumi.app/webapps/llms-txt-generator) · [manifest](../src/apps/llms-txt-generator/meta.ts) | Developer & data | Published | EN, VI | [#300](#idea-300) |
 
 ## Idea backlog
 
@@ -317,7 +321,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-241"></a>241 | Favicon Dark/Light Mode Browser Tab Previewer | Idea | Not built |
 | <a id="idea-242"></a>242 | Accessible Focus Ring & Button State Tester | Idea | Not built |
 | <a id="idea-243"></a>243 | Material / iOS Elevation Shadow Reference Tool | Idea | Not built |
-| <a id="idea-244"></a>244 | CSS Text-Shadow & Neon Glow Generator | Idea | Not built |
+| <a id="idea-244"></a>244 | CSS Text-Shadow & Neon Glow Generator | [Covered](../src/apps/css-text-shadow/meta.ts) — Covered by the shipped CSS text shadow generator | EN, VI in existing tool |
 | <a id="idea-245"></a>245 | CSS Glass / Frost Blur Backdrop Tester | Idea | Not built |
 | <a id="idea-246"></a>246 | CSS Accordion & Pure-CSS Tabs Code Generator | Idea | Not built |
 | <a id="idea-247"></a>247 | Printable Grid / Wireframe Paper Generator | Idea | Not built |
@@ -333,7 +337,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-252"></a>252 | Reading Time & Speaking Time Estimator | Idea | Not built |
 | <a id="idea-253"></a>253 | Readability Score Checker (Flesch-Kincaid / Gunning Fog) | Idea | Not built |
 | <a id="idea-254"></a>254 | Case Converter (Title, Sentence, camelCase, snake_case, kebab-case) | Idea | Not built |
-| <a id="idea-255"></a>255 | Remove Duplicate Lines & Sort List Alphabetically | Idea | Not built |
+| <a id="idea-255"></a>255 | Remove Duplicate Lines & Sort List Alphabetically | [Covered](../src/apps/dedupe-sort-lines/meta.ts) — Covered by the shipped Dedupe & sort lines tool | EN, VI in existing tool |
 | <a id="idea-256"></a>256 | Remove Extra Spaces, Tabs & Blank Line Breaks | Idea | Not built |
 | <a id="idea-257"></a>257 | Find & Replace Text with Regex Support | Idea | Not built |
 | <a id="idea-258"></a>258 | Add Prefix / Suffix to Every Line in Bulk | Idea | Not built |
@@ -378,7 +382,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-297"></a>297 | Diceware Passphrase Generator (Offline Crypto) | Idea | Not built |
 | <a id="idea-298"></a>298 | Strong Custom Password Bulk Generator | Idea | Not built |
 | <a id="idea-299"></a>299 | Privacy Policy & Terms of Service Static Template Generator | Idea | Not built |
-| <a id="idea-300"></a>300 | `llms.txt` File Formatter for Websites | Idea | Not built |
+| <a id="idea-300"></a>300 | `llms.txt` File Formatter for Websites | [Covered](../src/apps/llms-txt-generator/meta.ts) — Covered by the shipped llms.txt formatter | EN, VI in existing tool |
 
 ### 7. Finance, Business & Tax Calculators (301–350)
 
@@ -465,7 +469,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-374"></a>374 | Espresso Extraction Yield & Brew Ratio Calculator | Idea | Not built |
 | <a id="idea-375"></a>375 | Recipe Serving Scaler (Fractions + Grams/Cups) | Idea | Not built |
 | <a id="idea-376"></a>376 | Baking Pan Size Substitution & Batter Scaling Converter | Idea | Not built |
-| <a id="idea-377"></a>377 | US Cups/Ounces to Metric Grams Ingredient Converter | Idea | Not built |
+| <a id="idea-377"></a>377 | US Cups/Ounces to Metric Grams Ingredient Converter | [Covered](../src/apps/cups-to-grams-converter/meta.ts) — Covered by the shipped Cups to grams converter | EN, VI in existing tool |
 | <a id="idea-378"></a>378 | Oven Temperature (F/C/Gas Mark) & Air Fryer Time Converter | Idea | Not built |
 | <a id="idea-379"></a>379 | Turkey / Roast Meat Thawing & Cooking Time Calculator | Idea | Not built |
 | <a id="idea-380"></a>380 | Cocktail Batch & Party Punch Scaler | Idea | Not built |

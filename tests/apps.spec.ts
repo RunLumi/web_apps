@@ -240,6 +240,36 @@ test('markdown to HTML escapes XSS payloads and exports clean HTML', async ({ pa
   const file = await download(page, /Download .html/);
   expect(file.toString()).toContain('<h1 id="title">Title</h1>');
 });
+test('cups to grams converts flour and sugar and exports CSV', async ({ page }) => {
+  await open(page, '/cups-to-grams-converter');
+  await expect(page.locator('.stat')).toContainText('120');
+  await page.getByLabel('Amount', { exact: true }).fill('2');
+  await expect(page.locator('.stat')).toContainText('240');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('240');
+});
+test('CSS text-shadow switches presets and updates output rule', async ({ page }) => {
+  await open(page, '/css-text-shadow');
+  await page.getByRole('button', { name: 'Neon glow', exact: true }).click();
+  await expect(page.locator('code.output')).toContainText('text-shadow:');
+  await page.getByRole('button', { name: 'Add layer' }).click();
+  await expect(page.locator('code.output')).toContainText(',');
+});
+test('dedupe and sort lines removes duplicates and exports cleaned txt', async ({ page }) => {
+  await open(page, '/dedupe-sort-lines');
+  await page.getByLabel('Input lines').fill('Banana\napple\nApple\n\nCherry');
+  await page.getByLabel('Sort order').selectOption('asc');
+  await expect(page.locator('pre')).toHaveText('apple\nBanana\nCherry');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toBe('apple\nBanana\nCherry');
+});
+test('llms.txt generator formats structure and exports llms.txt', async ({ page }) => {
+  await open(page, '/llms-txt-generator');
+  await page.getByLabel('Site name').fill('Acme Docs');
+  await expect(page.locator('pre')).toContainText('# Acme Docs');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toContain('# Acme Docs');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

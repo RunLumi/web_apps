@@ -1,0 +1,45 @@
+{
+  "name": "CSS text shadow & neon glow",
+  "title": "CSS text-shadow & neon glow generator with live preview",
+  "summary": "Layer CSS text shadows or neon glow effects and copy the rule.",
+  "description": "Build multi-layer CSS text-shadow and neon glow effects with a live preview. Customize offsets, blur, opacity, colors, or presets and copy the CSS or link.",
+  "keywords": "css text-shadow neon glow typography generator shadow layers design",
+  "steps": [
+    "Pick a preset (Soft, Neon glow, Hard retro, or 3D extrude) or edit the preview text and colors.",
+    "Add up to 6 shadow layers and tune each layer's horizontal offset, vertical offset, blur radius, opacity, and color.",
+    "Copy the generated text-shadow CSS rule or share your exact configuration with a settings link."
+  ],
+  "example": "Stacking two zero-offset layers—6 px blur in #ffffff at 95% opacity and 18 px blur in #22d3ee at 85% opacity—outputs: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "How do neon glow effects work in CSS text-shadow?",
+      "a": "A neon glow stacks multiple zero-offset shadow layers (0px horizontal, 0px vertical) with increasing blur radii—a bright inner core followed by wider saturated halos."
+    },
+    {
+      "q": "How many shadow layers can I add and share?",
+      "a": "You can combine up to 6 independent layers. Clicking Copy settings link encodes the text color, background color, and every layer into the URL fragment after # without sending data to any server."
+    }
+  ],
+  "ui": {
+    "presets": "Presets",
+    "presetSoft": "Soft",
+    "presetNeon": "Neon glow",
+    "presetRetro": "Hard retro",
+    "presetExtrude": "3D extrude",
+    "previewText": "Preview text",
+    "defaultPreviewText": "NEON GLOW",
+    "textColor": "Text color",
+    "bgColor": "Background",
+    "layers": "Shadow layers",
+    "layer": "Layer",
+    "addLayer": "Add layer",
+    "removeLayer": "Remove layer",
+    "x": "Horizontal offset",
+    "y": "Vertical offset",
+    "blur": "Blur radius",
+    "alpha": "Opacity",
+    "layerColor": "Layer color",
+    "invalidLink": "Invalid settings link. Showing defaults.",
+    "copyCss": "Copy CSS"
+  }
+}
