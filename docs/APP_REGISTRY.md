@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 196 |
+| Published apps | 204 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 196 |
-| Ideas without a mapped shipped app | 304 |
+| Ideas related to shipped apps | 204 |
+| Ideas without a mapped shipped app | 296 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -223,6 +223,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Polaroid & gallery frame maker | [/polaroid-gallery-frame-maker](https://runlumi.app/webapps/polaroid-gallery-frame-maker) · [manifest](../src/apps/polaroid-gallery-frame-maker/meta.ts) | Images & graphics | Published | EN, VI | [#63](#idea-63) |
 | Dark mode palette generator | [/dark-mode-palette-generator](https://runlumi.app/webapps/dark-mode-palette-generator) · [manifest](../src/apps/dark-mode-palette-generator/meta.ts) | Design & CSS | Published | EN, VI | [#217](#idea-217) |
 | EV charging time & cost calculator | [/ev-charging-cost-calculator](https://runlumi.app/webapps/ev-charging-cost-calculator) · [manifest](../src/apps/ev-charging-cost-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#397](#idea-397) |
+| 3D volume & surface area calculator | [/geometry-3d-volume-calculator](https://runlumi.app/webapps/geometry-3d-volume-calculator) · [manifest](../src/apps/geometry-3d-volume-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#417](#idea-417) |
+| Brown, pink & white noise generator | [/noise-color-generator](https://runlumi.app/webapps/noise-color-generator) · [manifest](../src/apps/noise-color-generator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#132](#idea-132) |
+| PDF metadata viewer & stripper | [/pdf-metadata-stripper](https://runlumi.app/webapps/pdf-metadata-stripper) · [manifest](../src/apps/pdf-metadata-stripper/meta.ts) | PDF & documents | Published | EN, VI | [#21](#idea-21) |
+| Inflation purchasing power calculator | [/inflation-purchasing-power-calculator](https://runlumi.app/webapps/inflation-purchasing-power-calculator) · [manifest](../src/apps/inflation-purchasing-power-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#312](#idea-312) |
+| LED series resistor & voltage divider | [/led-resistor-voltage-divider](https://runlumi.app/webapps/led-resistor-voltage-divider) · [manifest](../src/apps/led-resistor-voltage-divider/meta.ts) | Calculators & math | Published | EN, VI | [#426](#idea-426) |
+| Moon phase calendar & visualizer | [/moon-phase-calendar](https://runlumi.app/webapps/moon-phase-calendar) · [manifest](../src/apps/moon-phase-calendar/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#450](#idea-450) |
+| Print CSS margin & page-break simulator | [/print-css-page-simulator](https://runlumi.app/webapps/print-css-page-simulator) · [manifest](../src/apps/print-css-page-simulator/meta.ts) | Design & CSS | Published | EN, VI | [#249](#idea-249) |
+| Monitor dead pixel & bleed tester | [/monitor-pixel-bleed-tester](https://runlumi.app/webapps/monitor-pixel-bleed-tester) · [manifest](../src/apps/monitor-pixel-bleed-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#460](#idea-460) |
 
 ## Idea backlog
 
@@ -259,7 +267,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-18"></a>18 | Convert Color PDF to Grayscale / Black & White | Idea | Not built |
 | <a id="idea-19"></a>19 | Two-Up / N-Up PDF Booklet Imposition Maker | Idea | Not built |
 | <a id="idea-20"></a>20 | Side-by-Side PDF Visual Diff Checker | Idea | Not built |
-| <a id="idea-21"></a>21 | PDF Metadata Viewer & Stripper | Idea | Not built |
+| <a id="idea-21"></a>21 | PDF Metadata Viewer & Stripper | [Covered](../src/apps/pdf-metadata-stripper/meta.ts) — lazy pdf-lib Info/XMP viewer, risk auditor, editor & stripper | EN, VI |
 | <a id="idea-22"></a>22 | Fill & Sign PDF Locally (Draw or Type Signature) | Idea | Not built |
 | <a id="idea-23"></a>23 | Extract All Embedded Images from PDF | Idea | Not built |
 | <a id="idea-24"></a>24 | Extract Plain Text from PDF Locally | Idea | Not built |
@@ -380,7 +388,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-129"></a>129 | Chromatic Instrument Tuner (Guitar/Ukulele/Violin) | Idea | Not built |
 | <a id="idea-130"></a>130 | Pure Tone & Sine/Square/Sawtooth Frequency Generator | [Covered](../src/apps/tone-generator/meta.ts) — Covered by the shipped Web Audio tone generator (4 waveforms, hearing-safe 25% default, note/wavelength readouts, SVG preview & `.wav` export). | EN, VI in existing tool |
 | <a id="idea-131"></a>131 | Binaural Beats & Isochronic Tone Mixer | Idea | Not built |
-| <a id="idea-132"></a>132 | Brown, Pink & White Noise Generator | Idea | Not built |
+| <a id="idea-132"></a>132 | Brown, Pink & White Noise Generator | [Covered](../src/apps/noise-color-generator/meta.ts) — Web Audio 5-color mixer, filters, drift & seamless WAV export | EN, VI |
 | <a id="idea-133"></a>133 | Ambient Focus Soundscape Mixer (Rain/Cafe/Wind) | [Covered](../src/apps/ambient-soundscape-mixer/meta.ts) — 8 procedural Web Audio synth channels, 6 focus scenes, sleep fade timer, and `LUMI-MIX1:` snapshot codes | EN, VI |
 | <a id="idea-134"></a>134 | Speaker Left/Right Stereo & Bass Sub-Frequency Tester | [Covered](../src/apps/speaker-stereo-bass-tester/meta.ts) — L/R/Center/Phase polarity check, 20–250 Hz & log sweep, λ/2 room modes, and stereo WAV export | EN, VI |
 | <a id="idea-135"></a>135 | Hearing Frequency Range Self-Test (20Hz–20kHz) | Idea | Not built |
@@ -507,7 +515,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-246"></a>246 | CSS Accordion & Pure-CSS Tabs Code Generator | Idea | Not built |
 | <a id="idea-247"></a>247 | Printable Grid / Wireframe Paper Generator | Idea | Not built |
 | <a id="idea-248"></a>248 | Isometric CSS Cube & 3D Transform Playground | [Covered](../src/apps/css-3d-cube-playground/meta.ts) — pointer-drag 3D CSS box orbit, 8 presets, exact `matrix3d()` readout, explode faces, CSS/HTML export | EN, VI |
-| <a id="idea-249"></a>249 | Print CSS (`@media print`) Margin & Page-Break Simulator | Idea | Not built |
+| <a id="idea-249"></a>249 | Print CSS (`@media print`) Margin & Page-Break Simulator | [Covered](../src/apps/print-css-page-simulator/meta.ts) — A4/Letter pagination simulator with @page & @media print CSS | EN, VI |
 | <a id="idea-250"></a>250 | Icon Stroke-Width & Visual Balance Comparator | Idea | Not built |
 
 ### 6. Text, Writing & SEO Micro-Tools (251–300)
@@ -580,7 +588,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-309"></a>309 | Coast FIRE & Barista FIRE Calculator | Idea | Not built |
 | <a id="idea-310"></a>310 | 401(k) / Retirement Savings & Safe Withdrawal Rate Simulator | Idea | Not built |
 | <a id="idea-311"></a>311 | Dollar-Cost Averaging (DCA) vs. Lump Sum Simulator | [Covered](../src/apps/dca-calculator/meta.ts) — Covered by the shipped DCA vs. lump sum simulator (4 deterministic market scenarios, cash APY, SVG dual-line chart & CSV export). | EN, VI in existing tool |
-| <a id="idea-312"></a>312 | Inflation Purchasing Power Calculator | Idea | Not built |
+| <a id="idea-312"></a>312 | Inflation Purchasing Power Calculator | [Covered](../src/apps/inflation-purchasing-power-calculator/meta.ts) — 1913–2025 US CPI-U & forward projection with SVG curve | EN, VI |
 | <a id="idea-313"></a>313 | Dividend Reinvestment (DRIP) Income Projector | [Covered](../src/apps/drip-dividend-projector/meta.ts) — quarterly DRIP vs cash simulation, Yield-on-Cost, dividend crossover, dual SVG chart, CSV export | EN, VI |
 | <a id="idea-314"></a>314 | Stock Average Down / Cost Basis Calculator | Idea | Not built |
 | <a id="idea-315"></a>315 | Options Profit/Loss Payoff Diagram Calculator | [Covered](../src/apps/options-payoff-calculator/meta.ts) — exact piecewise-linear multi-leg payoff solver, 11 strategy presets, SVG diagram, breakevens, and CSV export | EN, VI |
@@ -695,7 +703,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-414"></a>414 | Bayes' Theorem Interactive Probability Calculator | [Covered](../src/apps/bayes-theorem-calculator/meta.ts) — Covered by the shipped Bayes' theorem calculator (natural frequency 2×2 table, PPV/NPV, LR+/LR− & SVG area diagram). | EN, VI in existing tool |
 | <a id="idea-415"></a>415 | Triangle Geometry Solver (SSS/SAS/ASA + Area) | [Covered](../src/apps/triangle-solver/meta.ts) — Covered by the shipped Triangle solver | EN, VI in existing tool |
 | <a id="idea-416"></a>416 | Circle Arc, Sector, Chord & Circumference Calculator | [Covered](../src/apps/circle-arc-sector-calculator/meta.ts) — 8 known-input pairs, deg/rad/gon + π-ratio, reflex arcs, formulas, and annotated SVG diagram | EN, VI |
-| <a id="idea-417"></a>417 | 3D Volume & Surface Area Calculator (Cylinder/Cone/Sphere) | Idea | Not built |
+| <a id="idea-417"></a>417 | 3D Volume & Surface Area Calculator (Cylinder/Cone/Sphere) | [Covered](../src/apps/geometry-3d-volume-calculator/meta.ts) — 7 solids, reverse solver, density weight & SVG wireframes | EN, VI |
 | <a id="idea-418"></a>418 | Slope, Distance & Midpoint Coordinate Calculator | Idea | Not built |
 | <a id="idea-419"></a>419 | Scientific Notation & Significant Figures Converter | [Covered](../src/apps/scientific-notation-converter/meta.ts) — Covered by the shipped Scientific notation converter | EN, VI in existing tool |
 | <a id="idea-420"></a>420 | Interactive Periodic Table with Electron Shells | Idea | Not built |
@@ -704,7 +712,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-423"></a>423 | Ideal Gas Law ($PV = nRT$) Calculator | Idea | Not built |
 | <a id="idea-424"></a>424 | Ohm's Law & Electrical Power (V/I/R/W) Calculator | [Covered](../src/apps/ohms-law-calculator/meta.ts) — 6-pair SI-prefix solver, 12-formula wheel SVG, LED resistor & E12/E24 series/parallel network solver | EN, VI |
 | <a id="idea-425"></a>425 | 4-Band & 5-Band Resistor Color Code Decoder | Idea | Not built |
-| <a id="idea-426"></a>426 | LED Series Resistor & Voltage Divider Calculator | Idea | Not built |
+| <a id="idea-426"></a>426 | LED Series Resistor & Voltage Divider Calculator | [Covered](../src/apps/led-resistor-voltage-divider/meta.ts) — E12/E24 matcher, 4-band resistor SVG & loaded divider sag | EN, VI |
 | <a id="idea-427"></a>427 | Battery Life & mAh Runtime Calculator | Idea | Not built |
 | <a id="idea-428"></a>428 | Projectile Motion Trajectory & Range Simulator | [Covered](../src/apps/projectile-motion-simulator/meta.ts) — Covered by the shipped projectile motion simulator (metric/imperial, planet presets, SVG arc & checkpoints). | EN, VI in existing tool |
 | <a id="idea-429"></a>429 | Punnett Square Genetics Cross Visualizer | [Covered](../src/apps/punnett-square/meta.ts) — Covered by the shipped Punnett square genetics cross visualizer (monohybrid 2×2, dihybrid 4×4, incomplete dominance & ratios). | EN, VI in existing tool |
@@ -728,7 +736,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-447"></a>447 | Unit Converter Suite (Length/Mass/Volume/Pressure/Torque/Energy) | Idea | Not built |
 | <a id="idea-448"></a>448 | Paper Size Comparator (A0–A8, B-Series, ANSI, Arch) | [Covered](../src/apps/paper-size-comparator/meta.ts) — 38 ISO/US/Arch/Photo sizes, proportional SVG overlay, DPI pixel & GSM weight calculator, CSV export | EN, VI |
 | <a id="idea-449"></a>449 | Sun Position, Golden Hour & Blue Hour Local Calculator | [Covered](../src/apps/golden-hour-calculator/meta.ts) — Covered by the shipped offline NOAA/Meeus sun position, golden hour & blue hour calculator (polar day/night safe, SVG elevation plot & hourly table). | EN, VI in existing tool |
-| <a id="idea-450"></a>450 | Moon Phase Calendar & Illumination Visualizer | Idea | Not built |
+| <a id="idea-450"></a>450 | Moon Phase Calendar & Illumination Visualizer | [Covered](../src/apps/moon-phase-calendar/meta.ts) — Meeus lunar engine, SVG terminator disc & monthly calendar | EN, VI |
 
 ### 10. Gaming, Hardware Tests, Time & Shareable Utilities (451–500)
 
@@ -743,7 +751,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-457"></a>457 | Mouse Polling Rate (Hz) Live Checker | Idea | Not built |
 | <a id="idea-458"></a>458 | Mechanical Keyboard Key Rollover & Ghosting Tester | Idea | Not built |
 | <a id="idea-459"></a>459 | Gamepad / Controller Stick Drift & Deadzone Tester | Idea | Not built |
-| <a id="idea-460"></a>460 | Monitor Dead Pixel & Backlight Bleed Fullscreen Tester | Idea | Not built |
+| <a id="idea-460"></a>460 | Monitor Dead Pixel & Backlight Bleed Fullscreen Tester | [Covered](../src/apps/monitor-pixel-bleed-tester/meta.ts) — 12-pattern fullscreen QA suite, 3×3 defect map & report export | EN, VI |
 | <a id="idea-461"></a>461 | Screen Refresh Rate (Hz) & Frame Skipping Visual Test | Idea | Not built |
 | <a id="idea-462"></a>462 | Screen Resolution, Viewport & Pixel Density (PPI) Detector | Idea | Not built |
 | <a id="idea-463"></a>463 | Browser Touch & Multi-Touch Digitizer Tester | Idea | Not built |
