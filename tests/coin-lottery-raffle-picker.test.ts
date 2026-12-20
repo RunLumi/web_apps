@@ -281,12 +281,13 @@ test('weighted raffle supports bulk lists, replacement modes, and rejects malfor
   }
 
   assert.equal(parseRaffleEntries(':3\nBob').ok, false);
-  assert.equal(
-    parseRaffleEntries(`${'X'.repeat(MAX_RAFFLE_LABEL_LENGTH + 1)}\nBob`).error,
-    'labelTooLong',
-  );
+  const tooLong = parseRaffleEntries(`${'X'.repeat(MAX_RAFFLE_LABEL_LENGTH + 1)}\nBob`);
+  assert.equal(tooLong.ok, false);
+  if (!tooLong.ok) assert.equal(tooLong.error, 'labelTooLong');
   const tooMany = Array.from({ length: MAX_RAFFLE_ENTRIES + 1 }, (_, i) => `P${i}`).join('\n');
-  assert.equal(parseRaffleEntries(tooMany).error, 'tooMany');
+  const tooManyRes = parseRaffleEntries(tooMany);
+  assert.equal(tooManyRes.ok, false);
+  if (!tooManyRes.ok) assert.equal(tooManyRes.error, 'tooMany');
 
   // Winner count errors
   assert.deepEqual(runWeightedRaffle(bulk.entries, 0, true), {

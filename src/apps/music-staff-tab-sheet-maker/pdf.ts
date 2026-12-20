@@ -71,7 +71,7 @@ export async function generateSheetPdf(
         end: { x: sx, y: py(box.nutY + box.height) },
         thickness: lineWidth,
         color: ink,
-        lineCap: LineCapStyle.Square,
+        lineCap: LineCapStyle.Projecting,
       });
     }
 
@@ -84,7 +84,7 @@ export async function generateSheetPdf(
         end: { x: box.x + box.width, y: py(fy) },
         thickness: isNut ? Math.max(1.6, lineWidth * 2.8) : lineWidth,
         color: ink,
-        lineCap: LineCapStyle.Square,
+        lineCap: LineCapStyle.Projecting,
       });
     }
   };
@@ -279,7 +279,7 @@ export async function generateSheetPdf(
             end: { x: sys.xEnd, y: py(ly) },
             thickness: lineWidth,
             color: ink,
-            lineCap: LineCapStyle.Square,
+            lineCap: LineCapStyle.Projecting,
           });
         }
       }
@@ -293,7 +293,7 @@ export async function generateSheetPdf(
           end: { x: sys.xStart, y: py(botLine) },
           thickness: Math.max(0.85, lineWidth * 1.4),
           color: ink,
-          lineCap: LineCapStyle.Square,
+          lineCap: LineCapStyle.Projecting,
         });
       }
 
@@ -305,7 +305,7 @@ export async function generateSheetPdf(
           end: { x: sys.xEnd, y: py(botLine) },
           thickness: Math.max(0.85, lineWidth * 1.4),
           color: ink,
-          lineCap: LineCapStyle.Square,
+          lineCap: LineCapStyle.Projecting,
         });
       }
 
