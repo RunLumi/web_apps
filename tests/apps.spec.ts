@@ -1607,7 +1607,7 @@ test('rpg point-buy calculator shows Standard Array match and radar SVG', async 
 test('date add subtract calculator renders milestone timeline SVG', async ({ page }) => {
   await open(page, '/date-add-subtract-calculator');
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
-  await page.getByRole('button', { name: /Business days/i }).first().click();
+  await page.getByRole('tab', { name: /Business days/i }).click();
   await expect(page.locator('body')).toContainText('Sat–Sun');
 });
 test('polaroid gallery frame maker renders canvas preview', async ({ page }) => {
@@ -1630,7 +1630,7 @@ test('geometry 3d volume calculator computes cylinder specs and renders wirefram
 }) => {
   await open(page, '/geometry-3d-volume-calculator');
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
-  await expect(page.locator('body')).toContainText('785.4');
+  await expect(page.locator('body')).toContainText('785.3982');
 });
 test('noise color generator renders spectral slope SVG and downloads WAV loop', async ({ page }) => {
   await open(page, '/noise-color-generator');
