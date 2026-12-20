@@ -1824,6 +1824,9 @@ test('svg optimizer cleaner optimizes bloated sample and shows savings', async (
 test('multi stopwatch lap recorder renders Runner A and split chart SVG', async ({ page }) => {
   await open(page, '/multi-stopwatch-lap-recorder');
   await expect(page.locator('body')).toContainText('Runner A');
+  await page.getByRole('button', { name: 'Start all' }).click();
+  await page.waitForTimeout(120);
+  await page.getByRole('button', { name: 'Lap all running' }).click();
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
 });
 test('seamless tile pattern maker renders blueprint SVG and downloads .svg', async ({ page }) => {
