@@ -1581,6 +1581,50 @@ test('fps sensitivity converter converts Valorant 0.35 to CS2 1.1136 and exports
   const file = await download(page, /Download \.csv/i);
   expect(file.toString()).toContain('Valorant');
 });
+test('json-ld schema generator renders valid script tag and switches to Product', async ({ page }) => {
+  await open(page, '/json-ld-schema-generator');
+  await expect(page.locator('pre').first()).toContainText('application/ld+json');
+  await page.getByRole('tab', { name: 'Product' }).click();
+  await expect(page.locator('pre').first()).toContainText('"@type": "Product"');
+});
+test('ssl certificate decoder parses sample PEM chain offline', async ({ page }) => {
+  await open(page, '/ssl-certificate-decoder');
+  await expect(page.locator('.stat').first()).toContainText('2');
+  await expect(page.locator('.stat').nth(1)).toContainText('PEM');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+});
+test('linear equations solver renders 2x2 SVG coordinate plot', async ({ page }) => {
+  await open(page, '/linear-equations-solver');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await page.getByRole('button', { name: /Gaussian/i }).first().click();
+  await expect(page.locator('body')).toContainText('RREF');
+});
+test('rpg point-buy calculator shows Standard Array match and radar SVG', async ({ page }) => {
+  await open(page, '/rpg-point-buy-calculator');
+  await expect(page.locator('body')).toContainText('Standard Array match');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+});
+test('date add subtract calculator renders milestone timeline SVG', async ({ page }) => {
+  await open(page, '/date-add-subtract-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await page.getByRole('button', { name: /Business days/i }).first().click();
+  await expect(page.locator('body')).toContainText('Sat–Sun');
+});
+test('polaroid gallery frame maker renders canvas preview', async ({ page }) => {
+  await open(page, '/polaroid-gallery-frame-maker');
+  await expect(page.locator('canvas').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Polaroid');
+});
+test('dark mode palette generator audits 15 WCAG pairs and exports CSS tokens', async ({ page }) => {
+  await open(page, '/dark-mode-palette-generator');
+  await expect(page.locator('.stat').first()).toContainText('15 / 15');
+  await expect(page.locator('pre').first()).toContainText('--surface-0');
+});
+test('ev charging cost calculator plots CC-CV taper curve SVG', async ({ page }) => {
+  await open(page, '/ev-charging-cost-calculator');
+  await expect(page.locator('.stat').first()).toContainText('25');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
