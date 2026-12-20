@@ -1221,7 +1221,7 @@ test('guitar fretboard visualizer shows A minor pentatonic and SVG fretboard', a
   await expect(page.locator('.stat').first()).toContainText('A:');
   await expect(page.locator('.stat').nth(1)).toContainText('5');
   await expect(page.locator('.stat').nth(3)).toContainText('42');
-  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  await expect(page.locator('svg[role="group"]')).toBeVisible();
 });
 test('mock data generator builds deterministic rows and downloads JSON', async ({ page }) => {
   await open(page, '/mock-data-generator');
