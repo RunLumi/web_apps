@@ -909,7 +909,7 @@ test('cubic-bezier generator renders draggable SVG handles and outputs CSS rules
 test('font stack previewer switches stacks and outputs CSS rule', async ({ page }) => {
   await open(page, '/font-stack-previewer');
   await expect(page.locator('pre.output')).toContainText('font-family:');
-  await page.getByRole('button', { name: 'Monospace Code', exact: true }).click();
+  await page.getByRole('button', { name: /Monospace Code/ }).click();
   await expect(page.locator('pre.output')).toContainText('monospace');
 });
 test('color blindness simulator evaluates red/green collapse under deuteranopia', async ({ page }) => {
