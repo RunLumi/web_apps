@@ -59,3 +59,7 @@ To ship up to **10,000 web apps** at the highest quality without burning budget 
 2. Set `published: true` only after both locales work. Run `npm run format`, `npm run verify` and `npm run test:e2e`. Review at 320, 375, 768 and 1440 px with keyboard and touch. Inspect network requests and local storage while processing a private example.
 3. After directory or routing changes, run `npm run test:scale`. Its fixtures are temporary. Never commit generated pages, local credentials or test outputs.
 4. Report the exact checks and distinguish repository changes, local proof and production results. Deployment and changes to other repositories need explicit direction. Follow [deployment notes](docs/DEPLOYMENT.md).
+
+## Mobile app and game portfolio rule: clever return nudges
+
+Every RunLumi **mobile app and game** is required to ship **very clever, smart, authentic — and, where fitting, unconventional — local return nudges** designed to invite users back naturally every few days (grounded in real local state, opt-in, capped, respecting quiet hours, zero AI slop or guilt). Pure stateless browser tools here are excluded; if a tool is promoted into a mobile app or game, it must include this nudge system.
