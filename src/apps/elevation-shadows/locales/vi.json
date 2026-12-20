@@ -1,0 +1,60 @@
+{
+  "name": "Hệ thống bóng đổ Elevation",
+  "title": "Bảng tra cứu bóng đổ Material, iOS & Tailwind v4",
+  "summary": "So sánh thang bóng đổ Material, iOS, Tailwind v4 và SaaS; chỉnh màu, độ đậm và xuất design token.",
+  "description": "Xem trước các thang bóng đổ chuẩn từ Material Design, Apple iOS/macOS, Tailwind CSS v4 và Minimal SaaS trên nền sáng hoặc tối. Tùy chỉnh màu bóng, hệ số độ đậm và viền sáng dark mode, sau đó sao chép từng quy tắc box-shadow hoặc xuất biến CSS, Tailwind @theme và JSON.",
+  "keywords": "bóng đổ elevation material design ios macos tailwind css v4 design token dark mode box shadow",
+  "steps": [
+    "Chọn hệ thống thiết kế (Material, iOS / macOS, Tailwind hoặc Minimal SaaS) và chuyển đổi giữa nền xem trước sáng hoặc tối.",
+    "Chỉnh màu nhuộm bóng, hệ số độ đậm (từ 0.5× đến 2.0×) và bật tùy chọn viền sáng trong cho chế độ tối nếu cần.",
+    "Nhấp vào bất kỳ thẻ nào để xem và sao chép đúng thuộc tính box-shadow, hoặc xuất toàn bộ thang bóng sang CSS variables, Tailwind v4 @theme hay JSON."
+  ],
+  "example": "Chọn mức Material 4 với màu Cool slate (#0f172a) và hệ số độ đậm 1.5× sẽ cho kết quả: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Vì sao các hệ thống thiết kế lại chồng nhiều lớp bóng chính và bóng môi trường?",
+      "a": "Một lớp bóng đơn lẻ thường trông phẳng và đục. Việc kết hợp bóng chính sắc hơn (từ nguồn sáng có hướng) với bóng môi trường mềm, lan rộng (ánh sáng khuếch tán) mô phỏng đúng cách vật thể ngoài đời đổ bóng và giữ độ sâu rõ ràng ở mọi cấp độ."
+    },
+    {
+      "q": "Nên xử lý độ cao (elevation) trong chế độ tối như thế nào?",
+      "a": "Bóng đen rất khó thấy trên nền tối nên dễ làm mất ranh giới giữa các lớp giao diện. Tùy chọn viền sáng dark mode sẽ thêm inset 0 0 0 1px rgba(255, 255, 255, 0.08) để tạo đường biên mảnh sắc nét, kết hợp cùng màu nền thẻ sáng hơn nền chính một chút."
+    },
+    {
+      "q": "Token bóng đổ @theme trong Tailwind v4 hoạt động ra sao?",
+      "a": "Với Tailwind CSS v4, mọi biến --shadow-* khai báo trong khối @theme sẽ tự động tạo ra lớp tiện ích shadow-* tương ứng. Bạn chỉ cần dán đoạn mã đã xuất vào tệp CSS chính để dùng ngay shadow-md hay shadow-material-4 trong giao diện."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Hệ thống thiết kế",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Màu bóng đổ",
+    "tintBlack": "Đen thuần",
+    "tintSlate": "Xám đá lạnh",
+    "tintIndigo": "Chàm đậm",
+    "tintMidnight": "Xanh đêm",
+    "tintHexLabel": "Mã màu hex tùy chỉnh",
+    "invalidTint": "Vui lòng nhập mã màu hex hợp lệ gồm 3 hoặc 6 ký tự (ví dụ: #0f172a).",
+    "opacityLabel": "Hệ số độ đậm",
+    "surfaceLabel": "Nền xem trước",
+    "surfaceLight": "Sáng",
+    "surfaceDark": "Tối",
+    "darkHighlight": "Viền sáng trong cho dark mode",
+    "darkHighlightHint": "Thêm cạnh mảnh tinh tế giúp thẻ nổi rõ hơn trên nền tối:",
+    "galleryTitle": "Bộ sưu tập mức nổi",
+    "galleryHint": "Chọn một thẻ bất kỳ để kiểm tra và sao chép đúng mã box-shadow.",
+    "layerSingular": "lớp",
+    "layerPlural": "lớp",
+    "layerNone": "phẳng",
+    "inspectorTitle": "Mức đang chọn",
+    "levelLabel": "Cấp độ",
+    "copyRule": "Chép box-shadow",
+    "exportTitle": "Xuất toàn bộ thang bóng",
+    "formatCss": "Biến CSS",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Chép thang bóng"
+  }
+}

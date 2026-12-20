@@ -872,6 +872,65 @@ test('CSS triangle generator outputs border trick and clip-path CSS', async ({ p
   const file = await download(page, /Download .css/);
   expect(file.toString()).toContain('clip-path:');
 });
+test('number base converter maps 255 to binary, octal, and hex with BigInt', async ({ page }) => {
+  await open(page, '/base-converter');
+  await expect(page.locator('code.output').first()).toContainText('1111 1111');
+  await expect(page.locator('body')).toContainText('377');
+  await expect(page.locator('body')).toContainText('FF');
+});
+test('salary to hourly converter computes $50/hr annual and effective rate', async ({ page }) => {
+  await open(page, '/salary-hourly-converter');
+  await expect(page.locator('.stat')).toContainText('104,000.00');
+  await expect(page.locator('body')).toContainText('55.32');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('104000');
+});
+test('PDF page numbers stamps a local 2-page PDF and downloads a valid PDF', async ({ page }) => {
+  const { PDFDocument } = await import('pdf-lib');
+  const doc = await PDFDocument.create();
+  doc.addPage([300, 400]);
+  doc.addPage([300, 400]);
+  const bytes = Buffer.from(await doc.save());
+  await open(page, '/pdf-page-numbers');
+  await page.locator('#pdf-number-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: bytes });
+  await expect(page.locator('.stat').first()).toContainText('2');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Add numbers & download PDF', exact: true }).click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 5).toString()).toBe('%PDF-');
+});
+test('cubic-bezier generator renders draggable SVG handles and outputs CSS rules', async ({ page }) => {
+  await open(page, '/cubic-bezier-generator');
+  await expect(page.locator('svg[role="group"]')).toBeVisible();
+  await expect(page.locator('code.output').first()).toContainText('cubic-bezier(');
+  await page.getByRole('button', { name: 'Ease Out Back', exact: true }).click();
+  await expect(page.locator('code.output').first()).toContainText('1.56');
+});
+test('font stack previewer switches stacks and outputs CSS rule', async ({ page }) => {
+  await open(page, '/font-stack-previewer');
+  await expect(page.locator('pre.output')).toContainText('font-family:');
+  await page.getByRole('button', { name: 'Monospace Code', exact: true }).click();
+  await expect(page.locator('pre.output')).toContainText('monospace');
+});
+test('color blindness simulator evaluates red/green collapse under deuteranopia', async ({ page }) => {
+  await open(page, '/color-blindness-simulator');
+  await expect(page.locator('pre.output')).toContainText('--color-');
+  await expect(page.locator('body')).toContainText('21.1');
+});
+test('elevation shadows switches scales and exports CSS custom properties', async ({ page }) => {
+  await open(page, '/elevation-shadows');
+  await expect(page.locator('code.output')).toContainText('box-shadow:');
+  await page.getByRole('tab', { name: 'Tailwind', exact: true }).click();
+  await expect(page.locator('pre.output')).toContainText('--shadow-');
+});
+test('prime factorization calculator factors 360 and solves GCD/LCM(12,18,24)', async ({ page }) => {
+  await open(page, '/prime-gcd-lcm-calculator');
+  await expect(page.locator('code.output').first()).toContainText('2³');
+  await expect(page.locator('.stat').nth(1)).toContainText('24');
+  await page.getByRole('tab', { name: 'GCD & LCM', exact: true }).click();
+  await expect(page.locator('.stat').first()).toContainText('6');
+  await expect(page.locator('.stat').nth(1)).toContainText('72');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

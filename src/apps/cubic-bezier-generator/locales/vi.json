@@ -1,0 +1,70 @@
+{
+  "name": "Trực quan hóa cubic-bezier CSS",
+  "title": "Công cụ trực quan hóa và tạo đường cong easing cubic-bezier CSS",
+  "summary": "Kéo điểm điều khiển để uốn đường cong CSS, xem trước độ nảy vượt ngưỡng so với chuyển động đều và chép mã.",
+  "description": "Tạo và trực quan hóa hàm thời gian cubic-bezier(x1, y1, x2, y2) trong CSS. Kéo tay cầm P1, P2, thử hiệu ứng nảy vượt đích trên đường đua trực tiếp, đảo ngược đường cong và sao chép mã CSS.",
+  "keywords": "css cubic-bezier easing đường cong chuyển động animation transition nảy overshoot trực quan",
+  "steps": [
+    "Chọn một mẫu có sẵn hoặc kéo hai điểm điều khiển P1, P2 (hoặc chỉnh bốn thanh trượt) để tạo dáng đường cong.",
+    "Đặt thời lượng chuyển động từ 150 đến 2000 ms rồi nhấn Chạy thử để so sánh trực tiếp với chuyển động tuyến tính.",
+    "Nhấn Đảo đường cong để lật đối xứng thông số, sau đó chép riêng hàm thời gian hoặc cả thuộc tính transition CSS."
+  ],
+  "example": "Mẫu Ease Out Back dùng cubic-bezier(0.34, 1.56, 0.64, 1). Ở mốc nửa thời gian (x = 0.5), y đạt 1.0874 và vọt lên cực đại 1.098 (vượt đích 9.8%) trước khi dừng tại 1. Khi đảo ngược sẽ thành cubic-bezier(0.36, 0, 0.66, -0.56).",
+  "faqs": [
+    {
+      "q": "Vì sao x1 và x2 phải nằm trong khoảng 0 đến 1 còn y1, y2 có thể vượt ngưỡng?",
+      "a": "Trong đặc tả CSS Easing Functions, trục ngang x đại diện cho thời gian trôi qua đã chuẩn hóa nên không thể quay ngược về quá khứ. Trục dọc y biểu thị tiến độ chuyển động, vì vậy giá trị lớn hơn 1 hoặc nhỏ hơn 0 tạo ra hiệu ứng vọt lố và bật nảy tự nhiên."
+    },
+    {
+      "q": "Đường cong cubic-bezier khác gì với vật lý lò xo (spring physics)?",
+      "a": "cubic-bezier luôn chạy trong một thời lượng cố định với tối đa hai điểm điều khiển, rất gọn nhẹ và dễ đoán cho hiệu ứng giao diện phổ biến. Vật lý lò xo mô phỏng độ cứng, độ cản và khối lượng nên chuyển động mượt hơn khi người dùng ngắt ngang giữa chừng."
+    },
+    {
+      "q": "Có cần hỗ trợ prefers-reduced-motion khi dùng đường cong easing không?",
+      "a": "Nên có. Các chuyển động bật nảy mạnh hoặc di chuyển quãng đường dài có thể gây khó chịu cho người nhạy cảm với chuyển động. Hãy bọc hiệu ứng nổi bật trong @media (prefers-reduced-motion: no-preference) hoặc rút ngắn thời lượng, chuyển sang mờ dần nhẹ nhàng khi người dùng bật giảm chuyển động."
+    }
+  ],
+  "ui": {
+    "graphLabel": "Biểu đồ đường cong easing cubic-bezier tương tác",
+    "p1HandleLabel": "Điểm điều khiển P1",
+    "p2HandleLabel": "Điểm điều khiển P2",
+    "axisTime": "Thời gian (x)",
+    "presetsLabel": "Mẫu có sẵn",
+    "presetEase": "ease",
+    "presetEaseIn": "ease-in",
+    "presetEaseOut": "ease-out",
+    "presetEaseInOut": "ease-in-out",
+    "presetLinear": "linear",
+    "presetEaseOutBack": "Ease Out Back",
+    "presetSnappyUi": "UI nhanh gọn",
+    "presetSmoothDecel": "Giảm tốc mượt",
+    "presetMaterialStandard": "Material chuẩn",
+    "x1Label": "x1 (thời gian)",
+    "y1Label": "y1 (tiến độ)",
+    "x2Label": "x2 (thời gian)",
+    "y2Label": "y2 (tiến độ)",
+    "durationLabel": "Thời lượng",
+    "msUnit": "ms",
+    "reverseBtn": "Đảo đường cong",
+    "previewLabel": "Xem trước chuyển động",
+    "customTrack": "Đường cong tùy chỉnh",
+    "linearTrack": "Mốc tuyến tính",
+    "playBtn": "Chạy thử",
+    "replayBtn": "Chạy lại",
+    "statusLabel": "Kiểu đường cong",
+    "statusStandard": "Tiêu chuẩn",
+    "statusOvershoot": "Vượt đích",
+    "minYLabel": "Y nhỏ nhất",
+    "maxYLabel": "Y lớn nhất",
+    "keywordLabel": "Mẫu khớp",
+    "keywordNone": "Tùy chỉnh",
+    "timingLabel": "Hàm thời gian",
+    "transitionLabel": "Thuộc tính transition",
+    "copyTiming": "Chép hàm timing",
+    "copyTransition": "Chép transition",
+    "errInvalidNumber": "Vui lòng nhập các số hữu hạn hợp lệ.",
+    "errXOutOfRange": "Tọa độ X phải nằm trong khoảng 0 đến 1.",
+    "errYOutOfRange": "Tọa độ Y phải nằm trong khoảng -0.6 đến 1.6.",
+    "errDurationOutOfRange": "Thời lượng phải nằm trong khoảng 150 đến 2000 ms."
+  }
+}

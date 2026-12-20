@@ -1,0 +1,60 @@
+{
+  "name": "Elevation shadows",
+  "title": "Material, iOS & Tailwind Elevation Shadow Reference",
+  "summary": "Compare Material, iOS, Tailwind v4, and SaaS shadow scales, tune tint and opacity, and export tokens.",
+  "description": "Browse curated Material Design, Apple iOS/macOS, Tailwind CSS v4, and Minimal SaaS elevation shadows on light or dark surfaces. Customize shadow tint, opacity multiplier, and dark-mode border highlight, then copy single rules or export CSS variables, Tailwind @theme tokens, and JSON.",
+  "keywords": "elevation shadows material design ios macos tailwind css v4 design tokens dark mode box shadow",
+  "steps": [
+    "Choose a design system scale (Material, iOS / macOS, Tailwind, or Minimal SaaS) and switch between light and dark preview surfaces.",
+    "Adjust the shadow tint color, opacity multiplier (0.5× to 2.0×), and optional dark-mode inset border highlight.",
+    "Click any elevated card to copy its exact box-shadow declaration, or export the full scale as CSS variables, Tailwind v4 @theme tokens, or JSON."
+  ],
+  "example": "Selecting Material level 4 with Cool slate (#0f172a) tint at 1.5× opacity produces: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Why do elevation systems layer key and ambient shadows?",
+      "a": "A single drop shadow often looks flat or muddy. Combining a tighter, darker key shadow (directional light) with a softer, wider ambient shadow (diffused room light) mimics how physical surfaces cast shadows and keeps depth legible across small and large elevation steps."
+    },
+    {
+      "q": "How should I handle elevation in dark mode?",
+      "a": "Dark shadows blend into near-black backgrounds and lose visual separation. Enabling the dark-mode border highlight appends inset 0 0 0 1px rgba(255, 255, 255, 0.08), giving elevated cards a crisp translucent edge alongside slightly lighter surface fills."
+    },
+    {
+      "q": "How do Tailwind v4 @theme shadow tokens work?",
+      "a": "In Tailwind CSS v4, defining --shadow-* variables inside an @theme block automatically generates matching shadow-* utility classes. Export the Tailwind v4 scale and paste it into your main stylesheet to use tokens like shadow-md or shadow-material-4 directly in markup."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Design system",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Shadow tint",
+    "tintBlack": "Pure black",
+    "tintSlate": "Cool slate",
+    "tintIndigo": "Deep indigo",
+    "tintMidnight": "Midnight blue",
+    "tintHexLabel": "Custom hex color",
+    "invalidTint": "Enter a valid 3- or 6-digit hex color (for example, #0f172a).",
+    "opacityLabel": "Opacity multiplier",
+    "surfaceLabel": "Preview surface",
+    "surfaceLight": "Light",
+    "surfaceDark": "Dark",
+    "darkHighlight": "Dark-mode border highlight",
+    "darkHighlightHint": "Adds a subtle inner edge so elevated cards stay crisp on dark backgrounds:",
+    "galleryTitle": "Elevation gallery",
+    "galleryHint": "Select any card to inspect and copy its exact box-shadow rule.",
+    "layerSingular": "layer",
+    "layerPlural": "layers",
+    "layerNone": "flat",
+    "inspectorTitle": "Selected elevation",
+    "levelLabel": "Level",
+    "copyRule": "Copy box-shadow",
+    "exportTitle": "Export full scale",
+    "formatCss": "CSS Vars",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Copy scale"
+  }
+}
