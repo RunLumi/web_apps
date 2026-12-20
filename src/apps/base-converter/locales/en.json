@@ -1,0 +1,81 @@
+{
+  "name": "Number Base Converter",
+  "title": "Number base converter — binary, octal, decimal, hex & two's complement",
+  "summary": "Convert integers of any size up to 512 bits between binary, octal, decimal, hexadecimal, and custom bases (2–36) with exact BigInt math and two's complement views.",
+  "description": "Free client-side radix converter using exact BigInt arithmetic with zero precision loss. Strips 0b/0o/0x prefixes and separators, groups nibbles, displays 8/16/32/64-bit signed two's complement bit patterns, and previews printable ASCII characters.",
+  "keywords": "number base converter binary octal decimal hexadecimal radix converter twos complement bigint 8-bit 16-bit 32-bit 64-bit ascii",
+  "steps": [
+    "Choose the input base (binary, octal, decimal, hexadecimal, or a custom radix from 2 to 36) and enter your integer—prefixes like 0x, 0b, or 0o and separators such as spaces or underscores are stripped automatically.",
+    "Optionally toggle digit grouping, uppercase or lowercase letters, or enable a custom output base between 2 and 36.",
+    "Read the exact BigInt conversions across all bases, inspect the 8/16/32/64-bit signed two's complement bit patterns and printable ASCII preview, and copy any output with one click."
+  ],
+  "example": "Converting decimal 255 produces binary 11111111 (grouped as 1111 1111), octal 377, and hexadecimal FF. In fixed 8-bit two's complement, those same bits represent 255 as an unsigned byte or -1 as a signed integer (0xFF).",
+  "faqs": [
+    {
+      "q": "Why does this converter avoid floating-point rounding errors on huge integers?",
+      "a": "Standard JavaScript numbers lose integer precision above 2^53 - 1 (9,007,199,254,740,991). This tool uses exact BigInt arithmetic up to 512 bits so 64-bit, 128-bit, 256-bit, and 512-bit integers convert without rounding a single bit."
+    },
+    {
+      "q": "How does two's complement represent negative numbers?",
+      "a": "For a fixed width of N bits, the highest bit acts as the sign bit with weight -2^(N-1). For example, in 8-bit two's complement, -1 is stored as 11111111 (0xFF)—the exact same bit pattern as unsigned 255."
+    },
+    {
+      "q": "Can I paste prefixed literals like 0xFF or underscored numbers like 0b1010_1010?",
+      "a": "Yes. Spaces and underscore separators are ignored automatically. Prefixes 0b, 0o, and 0x are stripped for their matching bases, and when pasted into the decimal field they are detected and parsed using base 2, 8, or 16."
+    }
+  ],
+  "ui": {
+    "inputBaseLabel": "Input base",
+    "baseBinary": "Binary (2)",
+    "baseOctal": "Octal (8)",
+    "baseDecimal": "Decimal (10)",
+    "baseHex": "Hexadecimal (16)",
+    "baseCustom": "Custom (2–36)",
+    "customInputBaseLabel": "Input radix (2–36)",
+    "valueLabel": "Integer value",
+    "valuePlaceholder": "e.g. 255, 0xFF, 0b1010_1010, or -1",
+    "prefixHint": "Prefixes 0b, 0o, 0x, spaces, and underscores (_) are stripped automatically.",
+    "detectedBaseNote": "Prefix detected — parsed as base {base}.",
+    "presetsLabel": "Quick presets",
+    "preset255": "255 (0xFF)",
+    "preset42": "42 (0x2A)",
+    "preset65535": "65535 (16-bit max)",
+    "presetInt32Max": "2147483647 (INT32 max)",
+    "presetNegOne": "-1 (signed)",
+    "optionsHeading": "Display options",
+    "groupToggle": "Group digits (4-bit nibbles, 4-char hex, decimal commas)",
+    "uppercaseToggle": "Uppercase letters (A–F, A–Z)",
+    "showCustomToggle": "Show custom output base",
+    "customOutputBaseLabel": "Custom output radix (2–36)",
+    "resultHeading": "Converted Values",
+    "bitLengthLabel": "Magnitude width",
+    "bitsUnit": "bits",
+    "colBase": "Base",
+    "colValue": "Value",
+    "colAction": "Action",
+    "rowBinary": "Binary (2)",
+    "rowOctal": "Octal (8)",
+    "rowDecimal": "Decimal (10)",
+    "rowHex": "Hexadecimal (16)",
+    "rowCustom": "Base {base}",
+    "twosHeading": "Signed / Two's Complement",
+    "twosNote": "Fixed-width bit patterns interpret the same bits as unsigned or signed two's complement.",
+    "colWidth": "Width",
+    "colUnsigned": "Unsigned",
+    "colSigned": "Signed",
+    "colBits": "Bit pattern",
+    "colHex": "Hex",
+    "widthLabel": "{bits}-bit",
+    "overflowLabel": "Out of range",
+    "asciiHeading": "ASCII / UTF-8 Preview",
+    "asciiCharLabel": "Character",
+    "asciiSpaceLabel": "Space",
+    "asciiCodeLabel": "Code point / UTF-8",
+    "asciiOutOfRange": "Outside printable ASCII range (32–126).",
+    "errorEmpty": "Enter an integer to convert across bases.",
+    "errorInvalidBase": "Choose an integer base between 2 and 36.",
+    "errorInvalidDigit": "Invalid digit for the selected base: {detail}.",
+    "errorTooLong": "Input exceeds the maximum length of {max} characters.",
+    "errorTooLarge": "Magnitude exceeds the supported {max}-bit BigInt limit."
+  }
+}

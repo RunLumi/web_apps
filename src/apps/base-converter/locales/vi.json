@@ -1,0 +1,81 @@
+{
+  "name": "Chuyển đổi hệ cơ số",
+  "title": "Đổi hệ cơ số nhị phân, bát phân, thập phân, thập lục phân & bù hai",
+  "summary": "Chuyển đổi số nguyên lên đến 512 bit giữa nhị phân, bát phân, thập phân, thập lục phân và hệ cơ số tùy chọn (2–36) bằng BigInt chính xác cùng bảng bù hai.",
+  "description": "Công cụ chuyển đổi cơ số chạy trực tiếp trên trình duyệt bằng phép toán BigInt chính xác tuyệt đối. Tự động bỏ tiền tố 0b/0o/0x và dấu phân cách, nhóm nibble 4-bit, xem biểu diễn bù hai 8/16/32/64-bit và ký tự ASCII in được.",
+  "keywords": "chuyển đổi hệ cơ số nhị phân bát phân thập phân thập lục phân hex binary octal decimal bù hai bigint ascii",
+  "steps": [
+    "Chọn hệ cơ số đầu vào (nhị phân, bát phân, thập phân, thập lục phân hoặc cơ số tùy chọn từ 2 đến 36) rồi nhập số nguyên—các tiền tố 0x, 0b, 0o cùng khoảng trắng hay dấu gạch dưới được tự động bỏ qua.",
+    "Tuỳ chọn bật/tắt nhóm chữ số, chữ in hoa/in thường hoặc hiển thị thêm một hệ cơ số đầu ra tùy chọn từ 2 đến 36.",
+    "Xem kết quả chuyển đổi chính xác trên mọi hệ cơ số, đối chiếu bảng số có dấu bù hai 8/16/32/64-bit và ký tự ASCII tương ứng rồi sao chép nhanh."
+  ],
+  "example": "Chuyển đổi số thập phân 255 cho kết quả nhị phân 11111111 (nhóm 1111 1111), bát phân 377 và thập lục phân FF. Ở dạng bù hai 8-bit cố định, cùng chuỗi bit đó biểu diễn 255 (không dấu) hoặc -1 (có dấu, 0xFF).",
+  "faqs": [
+    {
+      "q": "Vì sao công cụ này không bị sai số khi xử lý số nguyên rất lớn?",
+      "a": "Kiểu Number thông thường trong JavaScript mất độ chính xác với số nguyên lớn hơn 2^53 - 1 (9,007,199,254,740,991). Công cụ sử dụng số nguyên BigInt chính xác lên tới 512 bit nên mọi số 64-bit, 128-bit, 256-bit hay 512-bit đều được chuyển đổi chính xác từng bit."
+    },
+    {
+      "q": "Biểu diễn bù hai (two's complement) lưu số âm như thế nào?",
+      "a": "Với độ rộng cố định N bit, bit cao nhất đóng vai trò bit dấu có trọng số -2^(N-1). Ví dụ trong hệ bù hai 8-bit, số -1 được lưu là 11111111 (0xFF)—giống hệt chuỗi bit của số 255 không dấu."
+    },
+    {
+      "q": "Tôi có thể dán số có tiền tố như 0xFF hay dấu gạch dưới như 0b1010_1010 không?",
+      "a": "Có. Khoảng trắng và dấu gạch dưới được tự động bỏ qua. Tiền tố 0b, 0o và 0x được loại bỏ khi khớp hệ cơ số tương ứng, và nếu dán vào ô thập phân công cụ sẽ tự nhận diện cơ số 2, 8 hoặc 16."
+    }
+  ],
+  "ui": {
+    "inputBaseLabel": "Hệ cơ số đầu vào",
+    "baseBinary": "Nhị phân (2)",
+    "baseOctal": "Bát phân (8)",
+    "baseDecimal": "Thập phân (10)",
+    "baseHex": "Thập lục phân (16)",
+    "baseCustom": "Tùy chọn (2–36)",
+    "customInputBaseLabel": "Cơ số đầu vào (2–36)",
+    "valueLabel": "Giá trị số nguyên",
+    "valuePlaceholder": "VD: 255, 0xFF, 0b1010_1010 hoặc -1",
+    "prefixHint": "Tự động bỏ tiền tố 0b, 0o, 0x, khoảng trắng và dấu gạch dưới (_).",
+    "detectedBaseNote": "Đã nhận diện tiền tố — phân tích theo hệ {base}.",
+    "presetsLabel": "Giá trị mẫu nhanh",
+    "preset255": "255 (0xFF)",
+    "preset42": "42 (0x2A)",
+    "preset65535": "65535 (Tối đa 16-bit)",
+    "presetInt32Max": "2147483647 (Tối đa INT32)",
+    "presetNegOne": "-1 (Số có dấu)",
+    "optionsHeading": "Tùy chọn hiển thị",
+    "groupToggle": "Nhóm chữ số (4 bit, 4 ký tự hex, dấu phẩy thập phân)",
+    "uppercaseToggle": "Chữ in hoa (A–F, A–Z)",
+    "showCustomToggle": "Hiển thị hệ cơ số tùy chọn",
+    "customOutputBaseLabel": "Cơ số đầu ra tùy chọn (2–36)",
+    "resultHeading": "Kết quả chuyển đổi",
+    "bitLengthLabel": "Độ rộng độ lớn",
+    "bitsUnit": "bit",
+    "colBase": "Hệ cơ số",
+    "colValue": "Giá trị",
+    "colAction": "Thao tác",
+    "rowBinary": "Nhị phân (2)",
+    "rowOctal": "Bát phân (8)",
+    "rowDecimal": "Thập phân (10)",
+    "rowHex": "Thập lục phân (16)",
+    "rowCustom": "Hệ {base}",
+    "twosHeading": "Số có dấu / Bù hai",
+    "twosNote": "Biểu diễn độ rộng cố định đọc cùng chuỗi bit ở dạng không dấu hoặc bù hai có dấu.",
+    "colWidth": "Độ rộng",
+    "colUnsigned": "Không dấu",
+    "colSigned": "Có dấu",
+    "colBits": "Chuỗi bit",
+    "colHex": "Hex",
+    "widthLabel": "{bits}-bit",
+    "overflowLabel": "Vượt phạm vi",
+    "asciiHeading": "Xem trước ASCII / UTF-8",
+    "asciiCharLabel": "Ký tự",
+    "asciiSpaceLabel": "Khoảng trắng",
+    "asciiCodeLabel": "Mã Unicode / UTF-8",
+    "asciiOutOfRange": "Nằm ngoài phạm vi ASCII in được (32–126).",
+    "errorEmpty": "Hãy nhập một số nguyên để chuyển đổi.",
+    "errorInvalidBase": "Hãy chọn cơ số nguyên từ 2 đến 36.",
+    "errorInvalidDigit": "Chữ số không hợp lệ với hệ cơ số đã chọn: {detail}.",
+    "errorTooLong": "Chuỗi nhập vượt quá giới hạn tối đa {max} ký tự.",
+    "errorTooLarge": "Giá trị vượt quá giới hạn BigInt {max}-bit được hỗ trợ."
+  }
+}

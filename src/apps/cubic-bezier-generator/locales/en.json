@@ -1,0 +1,70 @@
+{
+  "name": "CSS cubic-bezier visualizer",
+  "title": "CSS cubic-bezier easing curve visualizer & generator",
+  "summary": "Drag control handles to shape CSS easing curves, preview overshoot motion against linear, and copy the rule.",
+  "description": "Visualize and craft CSS cubic-bezier(x1, y1, x2, y2) timing functions interactively. Drag P1 and P2 handles, test overshoot bounce curves on a live race track, invert curves, and copy ready-to-use CSS.",
+  "keywords": "css cubic-bezier easing curve animation transition timing function overshoot visualizer generator",
+  "steps": [
+    "Choose a built-in preset or drag the P1 and P2 handles (or adjust the four sliders) to sculpt the easing curve.",
+    "Set the transition duration between 150 and 2000 ms and press Play to compare your curve side by side with linear motion.",
+    "Click Reverse curve to mirror the timing mathematically, then copy either the timing-function or full transition CSS rule."
+  ],
+  "example": "Ease Out Back uses cubic-bezier(0.34, 1.56, 0.64, 1). At halfway progress (x = 0.5), y reaches 1.0874 and peaks at 1.098 (9.8% overshoot past the destination) before settling at 1. Reversing it yields cubic-bezier(0.36, 0, 0.66, -0.56).",
+  "faqs": [
+    {
+      "q": "Why must x1 and x2 stay between 0 and 1 while y1 and y2 can overshoot?",
+      "a": "In CSS Easing Functions, the horizontal x axis represents normalized elapsed time, which must move forward without looping back in time. The vertical y axis represents output progress, so values above 1 or below 0 create realistic overshoot and anticipation bounce effects."
+    },
+    {
+      "q": "How does a CSS cubic-bezier curve differ from spring physics?",
+      "a": "A cubic-bezier curve always runs for a fixed duration and has at most two control points, making it fast and predictable for standard UI transitions. Spring physics simulate stiffness, damping, and mass so motion can settle naturally over varying durations and react smoothly when interrupted mid-flight."
+    },
+    {
+      "q": "Should I still support prefers-reduced-motion when using easing curves?",
+      "a": "Yes. Overshoot and long-distance transitions can cause discomfort for users sensitive to motion. Wrap expressive animations in a @media (prefers-reduced-motion: no-preference) block or shorten durations and switch to subtle opacity fades when reduced motion is requested."
+    }
+  ],
+  "ui": {
+    "graphLabel": "Interactive cubic-bezier easing curve graph",
+    "p1HandleLabel": "Control point P1 handle",
+    "p2HandleLabel": "Control point P2 handle",
+    "axisTime": "Time (x)",
+    "presetsLabel": "Presets",
+    "presetEase": "ease",
+    "presetEaseIn": "ease-in",
+    "presetEaseOut": "ease-out",
+    "presetEaseInOut": "ease-in-out",
+    "presetLinear": "linear",
+    "presetEaseOutBack": "Ease Out Back",
+    "presetSnappyUi": "Snappy UI",
+    "presetSmoothDecel": "Smooth Decel",
+    "presetMaterialStandard": "Material Standard",
+    "x1Label": "x1 (time)",
+    "y1Label": "y1 (progress)",
+    "x2Label": "x2 (time)",
+    "y2Label": "y2 (progress)",
+    "durationLabel": "Duration",
+    "msUnit": "ms",
+    "reverseBtn": "Reverse curve",
+    "previewLabel": "Motion preview",
+    "customTrack": "Custom curve",
+    "linearTrack": "Linear reference",
+    "playBtn": "Play",
+    "replayBtn": "Replay",
+    "statusLabel": "Curve profile",
+    "statusStandard": "Standard",
+    "statusOvershoot": "Overshoot",
+    "minYLabel": "Min Y",
+    "maxYLabel": "Max Y",
+    "keywordLabel": "Matched preset",
+    "keywordNone": "Custom",
+    "timingLabel": "Timing function",
+    "transitionLabel": "Full transition",
+    "copyTiming": "Copy timing",
+    "copyTransition": "Copy transition",
+    "errInvalidNumber": "Please enter valid finite numbers.",
+    "errXOutOfRange": "X coordinates must stay between 0 and 1.",
+    "errYOutOfRange": "Y coordinates must stay between -0.6 and 1.6.",
+    "errDurationOutOfRange": "Duration must stay between 150 and 2000 ms."
+  }
+}

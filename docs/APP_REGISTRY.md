@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 100 |
+| Published apps | 108 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 100 |
-| Ideas without a mapped shipped app | 400 |
+| Ideas related to shipped apps | 108 |
+| Ideas without a mapped shipped app | 392 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -127,6 +127,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Chess clock (Fischer/Bronstein) | [/chess-clock](https://runlumi.app/webapps/chess-clock) · [manifest](../src/apps/chess-clock/meta.ts) | Timers & productivity | Published | EN, VI | [#464](#idea-464) |
 | CSS clamp() fluid typography | [/css-clamp-calculator](https://runlumi.app/webapps/css-clamp-calculator) · [manifest](../src/apps/css-clamp-calculator/meta.ts) | Design & CSS | Published | EN, VI | [#208](#idea-208) |
 | CSS triangle & tooltip arrow | [/css-triangle-generator](https://runlumi.app/webapps/css-triangle-generator) · [manifest](../src/apps/css-triangle-generator/meta.ts) | Design & CSS | Published | EN, VI | [#224](#idea-224) |
+| Number base converter (BigInt) | [/base-converter](https://runlumi.app/webapps/base-converter) · [manifest](../src/apps/base-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#187](#idea-187) |
+| Hourly to salary converter | [/salary-hourly-converter](https://runlumi.app/webapps/salary-hourly-converter) · [manifest](../src/apps/salary-hourly-converter/meta.ts) | Calculators & math | Published | EN, VI | [#316](#idea-316) |
+| Add page numbers to PDF | [/pdf-page-numbers](https://runlumi.app/webapps/pdf-page-numbers) · [manifest](../src/apps/pdf-page-numbers/meta.ts) | PDF & documents | Published | EN, VI | [#11](#idea-11) |
+| CSS cubic-bezier visualizer | [/cubic-bezier-generator](https://runlumi.app/webapps/cubic-bezier-generator) · [manifest](../src/apps/cubic-bezier-generator/meta.ts) | Design & CSS | Published | EN, VI | [#221](#idea-221) |
+| System font stack previewer | [/font-stack-previewer](https://runlumi.app/webapps/font-stack-previewer) · [manifest](../src/apps/font-stack-previewer/meta.ts) | Design & CSS | Published | EN, VI | [#232](#idea-232) |
+| Color blindness simulator | [/color-blindness-simulator](https://runlumi.app/webapps/color-blindness-simulator) · [manifest](../src/apps/color-blindness-simulator/meta.ts) | Images & graphics | Published | EN, VI | [#212](#idea-212) |
+| Material / iOS elevation shadows | [/elevation-shadows](https://runlumi.app/webapps/elevation-shadows) · [manifest](../src/apps/elevation-shadows/meta.ts) | Design & CSS | Published | EN, VI | [#243](#idea-243) |
+| Prime factorization, GCD & LCM | [/prime-gcd-lcm-calculator](https://runlumi.app/webapps/prime-gcd-lcm-calculator) · [manifest](../src/apps/prime-gcd-lcm-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#409](#idea-409) |
 
 ## Idea backlog
 
@@ -153,7 +161,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-8"></a>8 | PDF to JPG High-DPI Converter | Idea | Not built |
 | <a id="idea-9"></a>9 | PDF to PNG Transparent Background Extractor | Idea | Not built |
 | <a id="idea-10"></a>10 | JPG / PNG / WebP to PDF Combiner | Idea | Not built |
-| <a id="idea-11"></a>11 | Add Page Numbers to PDF | Idea | Not built |
+| <a id="idea-11"></a>11 | Add Page Numbers to PDF | [Covered](../src/apps/pdf-page-numbers/meta.ts) — Covered by the shipped local PDF page numbering tool (lazy `pdf-lib`, 6 positions, 6 formats incl. Roman, cover skip & zero uploads). | EN, VI in existing tool |
 | <a id="idea-12"></a>12 | Add Custom Text or Logo Watermark to PDF | Idea | Not built |
 | <a id="idea-13"></a>13 | Flatten PDF Form Fields | Idea | Not built |
 | <a id="idea-14"></a>14 | Redact & Black Out Sensitive Text in PDF | Idea | Not built |
@@ -344,7 +352,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-184"></a>184 | Content-Security-Policy (CSP) Header Builder | Idea | Not built |
 | <a id="idea-185"></a>185 | CORS Header Debugger & Config Generator | Idea | Not built |
 | <a id="idea-186"></a>186 | SSL Certificate (PEM/X.509) Decoder (Client-Side) | Idea | Not built |
-| <a id="idea-187"></a>187 | Number Base Converter (Binary/Octal/Decimal/Hex) | Idea | Not built |
+| <a id="idea-187"></a>187 | Number Base Converter (Binary/Octal/Decimal/Hex) | [Covered](../src/apps/base-converter/meta.ts) — Covered by the shipped BigInt number base converter (binary/octal/decimal/hex/custom 2–36, two's complement & ASCII preview). | EN, VI in existing tool |
 | <a id="idea-188"></a>188 | IEEE 754 Floating-Point Binary Visualizer | Idea | Not built |
 | <a id="idea-189"></a>189 | Bitwise Operator Calculator (AND/OR/XOR/Shift) | Idea | Not built |
 | <a id="idea-190"></a>190 | ASCII / Unicode Character Inspector & Grapheme Counter | Idea | Not built |
@@ -374,7 +382,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-209"></a>209 | Modular Type Scale Visualizer (rem/px) | Idea | Not built |
 | <a id="idea-210"></a>210 | PX to REM / EM / VW Unit Converter | Idea | Not built |
 | <a id="idea-211"></a>211 | WCAG Color Contrast Checker (AA / AAA) | Idea | Not built |
-| <a id="idea-212"></a>212 | Color Blindness Simulator (Protanopia/Deuteranopia/Tritanopia) | Idea | Not built |
+| <a id="idea-212"></a>212 | Color Blindness Simulator (Protanopia/Deuteranopia/Tritanopia) | [Covered](../src/apps/color-blindness-simulator/meta.ts) — Covered by the shipped CVD simulator (Machado/Viénot linear-RGB matrices, CIE ΔE*76 palette checker & local photo PNG export). | EN, VI in existing tool |
 | <a id="idea-213"></a>213 | Hex / RGB / HSL / OKLCH Color Converter | [Covered](../src/apps/color-converter/meta.ts) — Covered by the shipped universal color converter (HEX/RGB/HSL/HSV/OKLCH/CMYK, gamut warning, WCAG contrast & tints/shades). | EN, VI in existing tool |
 | <a id="idea-214"></a>214 | Tailwind CSS Color Shade (50–950) Scale Generator | [Covered](../src/apps/tailwind-color-shades/meta.ts) — Covered by the shipped Tailwind 50–950 color shade generator (OKLCH ramp, WCAG contrast & Tailwind v4/v3/CSS/JSON export). | EN, VI in existing tool |
 | <a id="idea-215"></a>215 | CSS-to-Tailwind Utility Class Converter | Idea | Not built |
@@ -383,7 +391,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-218"></a>218 | CSS Border-Radius Fancy 8-Value Blob Maker | [Covered](../src/apps/css-blob-generator/meta.ts) — Covered by the shipped CSS 8-value border-radius blob generator (organic/freeform sliders, presets, gradients & `.css` export). | EN, VI in existing tool |
 | <a id="idea-219"></a>219 | CSS `clip-path` Polygon & Shape Editor | Idea | Not built |
 | <a id="idea-220"></a>220 | CSS Filter Playground (Blur/Sepia/Contrast/Hue) | Idea | Not built |
-| <a id="idea-221"></a>221 | CSS Cubic-Bezier Easing Curve Visualizer | Idea | Not built |
+| <a id="idea-221"></a>221 | CSS Cubic-Bezier Easing Curve Visualizer | [Covered](../src/apps/cubic-bezier-generator/meta.ts) — Covered by the shipped interactive cubic-bezier visualizer (draggable SVG handles, overshoot, race-track animation & 9 presets). | EN, VI in existing tool |
 | <a id="idea-222"></a>222 | CSS Spring Physics Animation Keyframe Generator | Idea | Not built |
 | <a id="idea-223"></a>223 | CSS Pure Loading Spinner & Skeleton Screen Builder | Idea | Not built |
 | <a id="idea-224"></a>224 | CSS Triangle & Tooltip Arrow Generator | [Covered](../src/apps/css-triangle-generator/meta.ts) — Covered by the shipped 8-direction CSS triangle & tooltip `::after` generator (border trick & `clip-path`, isosceles/equilateral/scalene). | EN, VI in existing tool |
@@ -394,7 +402,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-229"></a>229 | SVG Noise & Grain Texture Overlay Generator | Idea | Not built |
 | <a id="idea-230"></a>230 | Seamless Geometric Tile Pattern Maker | Idea | Not built |
 | <a id="idea-231"></a>231 | Google Fonts Pairing & Live Article Previewer | Idea | Not built |
-| <a id="idea-232"></a>232 | System Font Stack Previewer & Fallback Tester | Idea | Not built |
+| <a id="idea-232"></a>232 | System Font Stack Previewer & Fallback Tester | [Covered](../src/apps/font-stack-previewer/meta.ts) — Covered by the shipped system font stack previewer (12 curated stacks, multilingual/Vietnamese specimens, side-by-side compare & Tailwind v4). | EN, VI in existing tool |
 | <a id="idea-233"></a>233 | Aspect Ratio Calculator & Visual Box Resizer (16:9, 4:5, 21:9) | [Covered](../src/apps/aspect-ratio-calculator/meta.ts) — Covered by the shipped aspect ratio calculator & visual box resizer (linked scaler, even-pixel rounding, crop/letterbox preview & CSS snippet). | EN, VI in existing tool |
 | <a id="idea-234"></a>234 | Responsive Viewport Breakpoint Previewer | Idea | Not built |
 | <a id="idea-235"></a>235 | Golden Ratio Layout & Spacing Calculator | Idea | Not built |
@@ -405,7 +413,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-240"></a>240 | Email-Safe Inline CSS Button Generator | [Covered](../src/apps/email-button-generator/meta.ts) — Covered by the shipped email-safe inline CSS button generator (bulletproof table + Outlook VML, WCAG contrast, HTML export). | EN, VI in existing tool |
 | <a id="idea-241"></a>241 | Favicon Dark/Light Mode Browser Tab Previewer | Idea | Not built |
 | <a id="idea-242"></a>242 | Accessible Focus Ring & Button State Tester | Idea | Not built |
-| <a id="idea-243"></a>243 | Material / iOS Elevation Shadow Reference Tool | Idea | Not built |
+| <a id="idea-243"></a>243 | Material / iOS Elevation Shadow Reference Tool | [Covered](../src/apps/elevation-shadows/meta.ts) — Covered by the shipped elevation shadow reference (Material/iOS/Tailwind/Minimal scales, tint/opacity controls, dark-mode highlight & token export). | EN, VI in existing tool |
 | <a id="idea-244"></a>244 | CSS Text-Shadow & Neon Glow Generator | [Covered](../src/apps/css-text-shadow/meta.ts) — Covered by the shipped CSS text shadow generator | EN, VI in existing tool |
 | <a id="idea-245"></a>245 | CSS Glass / Frost Blur Backdrop Tester | Idea | Not built |
 | <a id="idea-246"></a>246 | CSS Accordion & Pure-CSS Tabs Code Generator | Idea | Not built |
@@ -488,7 +496,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-313"></a>313 | Dividend Reinvestment (DRIP) Income Projector | Idea | Not built |
 | <a id="idea-314"></a>314 | Stock Average Down / Cost Basis Calculator | Idea | Not built |
 | <a id="idea-315"></a>315 | Options Profit/Loss Payoff Diagram Calculator | Idea | Not built |
-| <a id="idea-316"></a>316 | Hourly Wage to Annual Salary Converter (with PTO/Holidays) | Idea | Not built |
+| <a id="idea-316"></a>316 | Hourly Wage to Annual Salary Converter (with PTO/Holidays) | [Covered](../src/apps/salary-hourly-converter/meta.ts) — Covered by the shipped 7-period salary/hourly converter (unpaid/paid PTO, effective worked rate & CSV export). | EN, VI in existing tool |
 | <a id="idea-317"></a>317 | Freelance Day-Rate & Billable-Hour Calculator | [Covered](../src/apps/freelance-rate-calculator/meta.ts) — Covered by the shipped freelance hourly/day-rate calculator (forward & reverse modes, utilization matrix & CSV export). | EN, VI in existing tool |
 | <a id="idea-318"></a>318 | Contractor vs. W-2 Full-Time Offer Comparator | Idea | Not built |
 | <a id="idea-319"></a>319 | Startup Equity, Vesting & Dilution Simulator | Idea | Not built |
@@ -591,7 +599,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-406"></a>406 | Quadratic Equation Solver with Step-by-Step Roots | Idea | Not built |
 | <a id="idea-407"></a>407 | Simultaneous Linear Equations (2x2 / 3x3) Solver | Idea | Not built |
 | <a id="idea-408"></a>408 | Matrix Determinant, Inverse & Multiplication Calculator | Idea | Not built |
-| <a id="idea-409"></a>409 | Prime Factorization, GCD & LCM Calculator | Idea | Not built |
+| <a id="idea-409"></a>409 | Prime Factorization, GCD & LCM Calculator | [Covered](../src/apps/prime-gcd-lcm-calculator/meta.ts) — Covered by the shipped prime factorization & BigInt GCD/LCM calculator (divisors, totient, perfect check & step derivations). | EN, VI in existing tool |
 | <a id="idea-410"></a>410 | Standard Deviation, Variance & Z-Score Calculator | Idea | Not built |
 | <a id="idea-411"></a>411 | Confidence Interval & Margin of Error Calculator | Idea | Not built |
 | <a id="idea-412"></a>412 | Normal Distribution Bell Curve Visualizer | Idea | Not built |
