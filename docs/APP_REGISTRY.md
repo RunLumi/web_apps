@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 220 |
+| Published apps | 228 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 220 |
-| Ideas without a mapped shipped app | 280 |
+| Ideas related to shipped apps | 228 |
+| Ideas without a mapped shipped app | 272 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -247,6 +247,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Keyboard rollover & ghosting tester | [/keyboard-rollover-tester](https://runlumi.app/webapps/keyboard-rollover-tester) · [manifest](../src/apps/keyboard-rollover-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#458](#idea-458) |
 | Syllable counter & haiku checker | [/syllable-counter-haiku-checker](https://runlumi.app/webapps/syllable-counter-haiku-checker) · [manifest](../src/apps/syllable-counter-haiku-checker/meta.ts) | Text & writing | Published | EN, VI | [#292](#idea-292) |
 | Elo rating & win-probability | [/elo-rating-calculator](https://runlumi.app/webapps/elo-rating-calculator) · [manifest](../src/apps/elo-rating-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#472](#idea-472) |
+| Espresso extraction yield & ratio | [/espresso-extraction-calculator](https://runlumi.app/webapps/espresso-extraction-calculator) · [manifest](../src/apps/espresso-extraction-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#374](#idea-374) |
+| Battery life & mAh runtime | [/battery-life-runtime-calculator](https://runlumi.app/webapps/battery-life-runtime-calculator) · [manifest](../src/apps/battery-life-runtime-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#427](#idea-427) |
+| Exact age & milestone calculator | [/exact-age-calculator](https://runlumi.app/webapps/exact-age-calculator) · [manifest](../src/apps/exact-age-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#483](#idea-483) |
+| DNA/RNA codon translator | [/dna-rna-codon-translator](https://runlumi.app/webapps/dna-rna-codon-translator) · [manifest](../src/apps/dna-rna-codon-translator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#430](#idea-430) |
+| Mesh gradient wallpaper & CSS | [/mesh-gradient-generator](https://runlumi.app/webapps/mesh-gradient-generator) · [manifest](../src/apps/mesh-gradient-generator/meta.ts) | Design & CSS | Published | EN, VI | [#202](#idea-202) |
+| Roman numeral converter | [/roman-numeral-converter](https://runlumi.app/webapps/roman-numeral-converter) · [manifest](../src/apps/roman-numeral-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#274](#idea-274) |
+| Pizza dough & fermentation | [/pizza-dough-calculator](https://runlumi.app/webapps/pizza-dough-calculator) · [manifest](../src/apps/pizza-dough-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#372](#idea-372) |
+| Random spin-the-wheel picker | [/spin-wheel-picker](https://runlumi.app/webapps/spin-wheel-picker) · [manifest](../src/apps/spin-wheel-picker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#475](#idea-475) |
 
 ## Idea backlog
 
@@ -484,7 +492,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
 | <a id="idea-201"></a>201 | CSS Linear, Radial & Conic Gradient Builder | Idea | Not built |
-| <a id="idea-202"></a>202 | Mesh Gradient Wallpaper & CSS Exporter | Idea | Not built |
+| <a id="idea-202"></a>202 | Mesh Gradient Wallpaper & CSS Exporter | [Covered](../src/apps/mesh-gradient-generator/meta.ts) — draggable radial blobs, CSS/SVG blur & high-res PNG | EN, VI |
 | <a id="idea-203"></a>203 | Layered Smooth CSS Box-Shadow Generator | [Related](../src/apps/css-box-shadow/meta.ts) — Related; single shadow exists, layered shadows remain unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-204"></a>204 | Glassmorphism CSS Card Generator | Idea | Not built |
 | <a id="idea-205"></a>205 | Neumorphism Soft-UI Shadow Generator | Idea | Not built |
@@ -561,7 +569,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-271"></a>271 | Shuffle Lines & Random Line Picker | Idea | Not built |
 | <a id="idea-272"></a>272 | Word Frequency & N-Gram Density Analyzer | [Covered](../src/apps/word-frequency-analyzer/meta.ts) — Unicode 1–4 gram analyzer, EN/VI stop words, SEO density toggle, sortable table, and CSV/JSON export | EN, VI |
 | <a id="idea-273"></a>273 | Lorem Ipsum & Niche Placeholder Text Generator | [Covered](../src/apps/lorem-ipsum-generator/meta.ts) — 6 themes including Vietnamese Editorial, Mulberry32 seed reproducibility, plain/HTML/Markdown export | EN, VI |
-| <a id="idea-274"></a>274 | Roman Numeral to Arabic Number Converter | Idea | Not built |
+| <a id="idea-274"></a>274 | Roman Numeral to Arabic Number Converter | [Covered](../src/apps/roman-numeral-converter/meta.ts) — 1–3,999 + vinculum, lenient normalizer, dates & arithmetic | EN, VI |
 | <a id="idea-275"></a>275 | Number to English Words Speller (Check Writing Helper) | [Covered](../src/apps/number-to-words/meta.ts) — Covered by the shipped BigInt number-to-English-words speller (check writing, currency, cardinal & ordinal modes). | EN, VI in existing tool |
 | <a id="idea-276"></a>276 | Google SERP Title & Meta Description Pixel Width Previewer | [Covered](../src/apps/serp-snippet-preview/meta.ts) — Covered by the shipped Google SERP pixel-width previewer (desktop/mobile, light/dark, CJK-aware widths & escaped meta tags). | EN, VI in existing tool |
 | <a id="idea-277"></a>277 | Complete HTML Meta Tag & Open Graph Generator | Idea | Not built |
@@ -669,9 +677,9 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-369"></a>369 | Dog & Cat Age to Human Years Calculator | Idea | Not built |
 | <a id="idea-370"></a>370 | Pet Daily Calorie & Kibble Portion Calculator | Idea | Not built |
 | <a id="idea-371"></a>371 | Sourdough Baker's Percentage & Hydration Calculator | [Covered](../src/apps/sourdough-calculator/meta.ts) — Covered by the shipped sourdough baker's percentage calculator (starter flour/water accounting, blend split & levain build ratio). | EN, VI in existing tool |
-| <a id="idea-372"></a>372 | Pizza Dough Ball Weight & Fermentation Schedule Calculator | Idea | Not built |
+| <a id="idea-372"></a>372 | Pizza Dough Ball Weight & Fermentation Schedule Calculator | [Covered](../src/apps/pizza-dough-calculator/meta.ts) — 6 styles, baker's %, temp-aware yeast & reverse timeline | EN, VI |
 | <a id="idea-373"></a>373 | Pour-Over Coffee Ratio, Grind & Bloom Timer | [Related](../src/apps/pour-over-coffee/meta.ts) — Related; ratio and timer exist, grind guidance remains unverified | EN, VI in existing tool; remainder not built |
-| <a id="idea-374"></a>374 | Espresso Extraction Yield & Brew Ratio Calculator | Idea | Not built |
+| <a id="idea-374"></a>374 | Espresso Extraction Yield & Brew Ratio Calculator | [Covered](../src/apps/espresso-extraction-calculator/meta.ts) — EY%/TDS solver, control chart SVG & dial-in coach | EN, VI |
 | <a id="idea-375"></a>375 | Recipe Serving Scaler (Fractions + Grams/Cups) | [Covered](../src/apps/recipe-scaler/meta.ts) — Covered by the shipped recipe serving scaler (mixed/Unicode fractions, kitchen fraction snapping & volume-to-grams estimates). | EN, VI in existing tool |
 | <a id="idea-376"></a>376 | Baking Pan Size Substitution & Batter Scaling Converter | Idea | Not built |
 | <a id="idea-377"></a>377 | US Cups/Ounces to Metric Grams Ingredient Converter | [Covered](../src/apps/cups-to-grams-converter/meta.ts) — Covered by the shipped Cups to grams converter | EN, VI in existing tool |
@@ -729,10 +737,10 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-424"></a>424 | Ohm's Law & Electrical Power (V/I/R/W) Calculator | [Covered](../src/apps/ohms-law-calculator/meta.ts) — 6-pair SI-prefix solver, 12-formula wheel SVG, LED resistor & E12/E24 series/parallel network solver | EN, VI |
 | <a id="idea-425"></a>425 | 4-Band & 5-Band Resistor Color Code Decoder | Idea | Not built |
 | <a id="idea-426"></a>426 | LED Series Resistor & Voltage Divider Calculator | [Covered](../src/apps/led-resistor-voltage-divider/meta.ts) — E12/E24 matcher, 4-band resistor SVG & loaded divider sag | EN, VI |
-| <a id="idea-427"></a>427 | Battery Life & mAh Runtime Calculator | Idea | Not built |
+| <a id="idea-427"></a>427 | Battery Life & mAh Runtime Calculator | [Covered](../src/apps/battery-life-runtime-calculator/meta.ts) — constant draw, IoT duty cycle & power bank charges | EN, VI |
 | <a id="idea-428"></a>428 | Projectile Motion Trajectory & Range Simulator | [Covered](../src/apps/projectile-motion-simulator/meta.ts) — Covered by the shipped projectile motion simulator (metric/imperial, planet presets, SVG arc & checkpoints). | EN, VI in existing tool |
 | <a id="idea-429"></a>429 | Punnett Square Genetics Cross Visualizer | [Covered](../src/apps/punnett-square/meta.ts) — Covered by the shipped Punnett square genetics cross visualizer (monohybrid 2×2, dihybrid 4×4, incomplete dominance & ratios). | EN, VI in existing tool |
-| <a id="idea-430"></a>430 | DNA to RNA Transcription & Amino Acid Codon Translator | Idea | Not built |
+| <a id="idea-430"></a>430 | DNA to RNA Transcription & Amino Acid Codon Translator | [Covered](../src/apps/dna-rna-codon-translator/meta.ts) — 64-codon table, 6-frame ORF finder, GC%/Tm & AA chart | EN, VI |
 | <a id="idea-431"></a>431 | APA / MLA / Chicago Citation Generator (Manual Form) | [Covered](../src/apps/citation-generator/meta.ts) — Covered by the shipped Citation generator | EN, VI in existing tool |
 | <a id="idea-432"></a>432 | BibTeX Formatter & Citation Key Cleaner | Idea | Not built |
 | <a id="idea-433"></a>433 | Local Spaced-Repetition Flashcard Deck (Import/Export CSV) | Idea | Not built |
@@ -782,7 +790,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-472"></a>472 | Elo Rating Change & Match Win-Probability Calculator | [Covered](../src/apps/elo-rating-calculator/meta.ts) — single match, TPR binary search, Bo3–Bo9 & logistic SVG | EN, VI |
 | <a id="idea-473"></a>473 | Single & Double Elimination Tournament Bracket Maker (URL-Shareable) | Idea | Not built |
 | <a id="idea-474"></a>474 | Round-Robin Match Schedule Generator | Idea | Not built |
-| <a id="idea-475"></a>475 | Random Spin-the-Wheel Decision Picker (URL-Shareable) | Idea | Not built |
+| <a id="idea-475"></a>475 | Random Spin-the-Wheel Decision Picker (URL-Shareable) | [Covered](../src/apps/spin-wheel-picker/meta.ts) — CSPRNG weighted wheel SVG, elimination & #wheel= sharing | EN, VI |
 | <a id="idea-476"></a>476 | Random Team / Group Splitter (with "Keep Apart" Rules) | [Related](../src/apps/team-generator/meta.ts) — Related; balanced random teams exist, keep-apart rules remain unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-477"></a>477 | Secret Santa / Gift Exchange Pair Generator (Encrypted Links) | Idea | Not built |
 | <a id="idea-478"></a>478 | Fair Coin Flip, Lottery Number & Weighted Raffle Picker | Idea | Not built |
@@ -790,7 +798,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-480"></a>480 | HIIT / Tabata Interval Workout Timer with Beeps | Idea | Not built |
 | <a id="idea-481"></a>481 | Multi-Stopwatch & Lap Split Recorder (CSV Export) | Idea | Not built |
 | <a id="idea-482"></a>482 | Visual Countdown Timer to Shareable URL Event Date | Idea | Not built |
-| <a id="idea-483"></a>483 | Age Calculator (Exact Years, Months, Days & Next Birthday) | Idea | Not built |
+| <a id="idea-483"></a>483 | Age Calculator (Exact Years, Months, Days & Next Birthday) | [Covered](../src/apps/exact-age-calculator/meta.ts) — DST-proof Y/M/D, leap policy, 10k-day milestones & planets | EN, VI |
 | <a id="idea-484"></a>484 | Working / Business Days Between Two Dates Calculator | [Covered](../src/apps/business-days-calculator/meta.ts) — Covered by the shipped Business days calculator | EN, VI in existing tool |
 | <a id="idea-485"></a>485 | Add or Subtract Days/Weeks/Months Date Calculator | [Covered](../src/apps/date-add-subtract-calculator/meta.ts) — DST-proof compound, business days & multi-step chain calculator | EN, VI |
 | <a id="idea-486"></a>486 | World Clock & Overlap Meeting Timezone Slider (URL-Shareable) | [Covered](../src/apps/world-clock-meeting-planner/meta.ts) — 50 IANA cities, DST-safe 24h overlap heatmap, best-window finder, shareable URL query, and `.ics` export | EN, VI |
