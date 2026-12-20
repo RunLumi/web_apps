@@ -428,7 +428,10 @@ export function isValidColorString(raw: string): boolean {
   return false;
 }
 
-export function normalizeHex6(raw: string, fallback = DROP_SHADOW_BOUNDS.defaultColor): string {
+export function normalizeHex6(
+  raw: string,
+  fallback: string = DROP_SHADOW_BOUNDS.defaultColor,
+): string {
   const trimmed = raw.trim().toLowerCase();
   if (/^#[0-9a-f]{6}$/.test(trimmed)) return trimmed;
   if (/^#[0-9a-f]{3}$/.test(trimmed)) {
