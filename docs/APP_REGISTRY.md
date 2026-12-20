@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 140 |
+| Published apps | 148 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 140 |
-| Ideas without a mapped shipped app | 360 |
+| Ideas related to shipped apps | 148 |
+| Ideas without a mapped shipped app | 352 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -167,6 +167,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Anagram & palindrome checker | [/anagram-palindrome-checker](https://runlumi.app/webapps/anagram-palindrome-checker) · [manifest](../src/apps/anagram-palindrome-checker/meta.ts) | Text & writing | Published | EN, VI | [#294](#idea-294) |
 | Fuel economy & trip splitter | [/fuel-economy-trip-splitter](https://runlumi.app/webapps/fuel-economy-trip-splitter) · [manifest](../src/apps/fuel-economy-trip-splitter/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#396](#idea-396) |
 | Normal distribution bell curve | [/normal-distribution-visualizer](https://runlumi.app/webapps/normal-distribution-visualizer) · [manifest](../src/apps/normal-distribution-visualizer/meta.ts) | Calculators & math | Published | EN, VI | [#412](#idea-412) |
+| Reorder & organize PDF pages | [/pdf-page-reorder](https://runlumi.app/webapps/pdf-page-reorder) · [manifest](../src/apps/pdf-page-reorder/meta.ts) | PDF & documents | Published | EN, VI | [#5](#idea-5) |
+| Image to ASCII & Braille art | [/image-to-ascii-art](https://runlumi.app/webapps/image-to-ascii-art) · [manifest](../src/apps/image-to-ascii-art/meta.ts) | Images & graphics | Published | EN, VI | [#79](#idea-79) |
+| Subtitle to clean transcript | [/subtitle-to-transcript](https://runlumi.app/webapps/subtitle-to-transcript) · [manifest](../src/apps/subtitle-to-transcript/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#124](#idea-124) |
+| Guitar fretboard visualizer | [/guitar-fretboard-visualizer](https://runlumi.app/webapps/guitar-fretboard-visualizer) · [manifest](../src/apps/guitar-fretboard-visualizer/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#140](#idea-140) |
+| Mock JSON / CSV data generator | [/mock-data-generator](https://runlumi.app/webapps/mock-data-generator) · [manifest](../src/apps/mock-data-generator/meta.ts) | Developer & data | Published | EN, VI | [#192](#idea-192) |
+| SVG noise & grain generator | [/svg-noise-generator](https://runlumi.app/webapps/svg-noise-generator) · [manifest](../src/apps/svg-noise-generator/meta.ts) | Design & CSS | Published | EN, VI | [#229](#idea-229) |
+| Social media character limits | [/social-char-counter](https://runlumi.app/webapps/social-char-counter) · [manifest](../src/apps/social-char-counter/meta.ts) | Text & writing | Published | EN, VI | [#286](#idea-286) |
+| Paper size comparator | [/paper-size-comparator](https://runlumi.app/webapps/paper-size-comparator) · [manifest](../src/apps/paper-size-comparator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#448](#idea-448) |
 
 ## Idea backlog
 
@@ -187,7 +195,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-2"></a>2 | Split PDF by Page Range | Idea | Not built |
 | <a id="idea-3"></a>3 | Extract Single Pages from PDF | [Covered](../src/apps/pdf-page-extractor/meta.ts) — Covered by the shipped local PDF page extractor (lazy `pdf-lib`, range/odd/even/all selection, clickable page chips & zero uploads). | EN, VI in existing tool |
 | <a id="idea-4"></a>4 | Delete Specific Pages from PDF | Idea | Not built |
-| <a id="idea-5"></a>5 | Reorder & Drag-and-Drop PDF Pages | Idea | Not built |
+| <a id="idea-5"></a>5 | Reorder & Drag-and-Drop PDF Pages | [Covered](../src/apps/pdf-page-reorder/meta.ts) — drag-and-drop & keyboard PDF page reorder, rotate, duplicate, delete, undo, custom order parser, and lazy `pdf-lib` export | EN, VI |
 | <a id="idea-6"></a>6 | Rotate PDF Pages Permanently | [Covered](../src/apps/pdf-rotator/meta.ts) — Covered by the shipped local PDF rotator (lazy `pdf-lib`, bulk all/odd/even/range & per-page rotation with zero uploads). | EN, VI in existing tool |
 | <a id="idea-7"></a>7 | Compress PDF to Target Size (Under 1MB / 2MB) | Idea | Not built |
 | <a id="idea-8"></a>8 | PDF to JPG High-DPI Converter | Idea | Not built |
@@ -266,7 +274,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-76"></a>76 | Base64 String to Downloadable Image Decoder | Idea | Not built |
 | <a id="idea-77"></a>77 | Black & White / Duotone Photo Filter Tool | [Covered](../src/apps/duotone-photo-filter/meta.ts) — Covered by the shipped Duotone photo filter | EN, VI in existing tool |
 | <a id="idea-78"></a>78 | Photo to Retro Pixel Art Converter | [Covered](../src/apps/pixel-art-converter/meta.ts) — Covered by the shipped Pixel art converter | EN, VI in existing tool |
-| <a id="idea-79"></a>79 | Image to ASCII Art Generator | Idea | Not built |
+| <a id="idea-79"></a>79 | Image to ASCII Art Generator | [Covered](../src/apps/image-to-ascii-art/meta.ts) — Canvas ASCII & 2×4 Unicode Braille converter with ramp presets, brightness/contrast/invert, and TXT/HTML export | EN, VI |
 | <a id="idea-80"></a>80 | Image to Printable Coloring Page (Line Art) Converter | Idea | Not built |
 | <a id="idea-81"></a>81 | SVG Optimizer & Metadata Cleaner (SVGO) | Idea | Not built |
 | <a id="idea-82"></a>82 | SVG to High-Res PNG / JPG Converter | Idea | Not built |
@@ -316,7 +324,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-121"></a>121 | VTT to SRT Converter | Idea | Not built |
 | <a id="idea-122"></a>122 | Subtitle Line Length & Reading Speed (CPS) Checker | [Covered](../src/apps/subtitle-cps-checker/meta.ts) — Covered by the shipped SRT/VTT CPS & line-length QA checker (Netflix/BBC/YouTube presets, tag stripping & CSV report). | EN, VI in existing tool |
 | <a id="idea-123"></a>123 | Merge Two SRT Files into Dual-Language Subtitles | [Covered](../src/apps/dual-subtitle-merger/meta.ts) — Covered by the shipped dual-language SRT/VTT merger (overlap/timeline matching, offset shift, italic/color tags & local file import). | EN, VI in existing tool |
-| <a id="idea-124"></a>124 | Strip Timestamps from Subtitles to Clean Transcript | Idea | Not built |
+| <a id="idea-124"></a>124 | Strip Timestamps from Subtitles to Clean Transcript | [Covered](../src/apps/subtitle-to-transcript/meta.ts) — SRT/VTT/SBV/ASS parser, tag & sound-cue cleaner, rolling YouTube caption deduplicator, paragraph merger, TXT/MD export | EN, VI |
 | <a id="idea-125"></a>125 | Podcast Chapter Timestamp Formatter | [Covered](../src/apps/podcast-chapter-formatter/meta.ts) — Covered by the shipped podcast chapter timestamp formatter (YouTube, Podcasting 2.0 JSON, Podlove XML, Markdown, offset & validation). | EN, VI in existing tool |
 | <a id="idea-126"></a>126 | YouTube Description Timestamp Validator & Generator | [Covered](../src/apps/youtube-timestamp-validator/meta.ts) — validates YouTube chapter rules, timeline preview, auto-fix/shift/sort, and TXT/CSV export | EN, VI |
 | <a id="idea-127"></a>127 | Online Metronome with Subdivision & Accent Controls | Idea | Not built |
@@ -332,7 +340,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-137"></a>137 | Webcam Resolution, FPS & Lighting Checker | Idea | Not built |
 | <a id="idea-138"></a>138 | Audio Waveform / Spectrum Image Exporter | Idea | Not built |
 | <a id="idea-139"></a>139 | Music Key & Scale Chord Finder (Interactive Piano) | Idea | Not built |
-| <a id="idea-140"></a>140 | Guitar Fretboard Scale & Chord Visualizer | Idea | Not built |
+| <a id="idea-140"></a>140 | Guitar Fretboard Scale & Chord Visualizer | [Covered](../src/apps/guitar-fretboard-visualizer/meta.ts) — interactive SVG fretboard with 12 scales, 11 chords, 7 tunings, position windows, and Web Audio plucking | EN, VI |
 | <a id="idea-141"></a>141 | Circle of Fifths Interactive Explorer | Idea | Not built |
 | <a id="idea-142"></a>142 | Transpose Song Chords Up/Down Semitones | [Covered](../src/apps/chord-transposer/meta.ts) — Covered by the shipped Chord transposer | EN, VI in existing tool |
 | <a id="idea-143"></a>143 | Interval & Ear Training Audio Drill | [Covered](../src/apps/interval-ear-trainer/meta.ts) — 13 intervals with Web Audio playback, difficulty presets, song hints, session stats, and reference keyboard | EN, VI |
@@ -389,7 +397,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-189"></a>189 | Bitwise Operator Calculator (AND/OR/XOR/Shift) | [Covered](../src/apps/bitwise-operator-calculator/meta.ts) — BigInt 8/16/32/64-bit signed/unsigned bitwise ops, clickable bit strips, comparison table, multi-base readouts | EN, VI |
 | <a id="idea-190"></a>190 | ASCII / Unicode Character Inspector & Grapheme Counter | Idea | Not built |
 | <a id="idea-191"></a>191 | Emoji Shortcode & Unicode Codepoint Lookup | Idea | Not built |
-| <a id="idea-192"></a>192 | Mock JSON / CSV Fake Test Data Generator | Idea | Not built |
+| <a id="idea-192"></a>192 | Mock JSON / CSV Fake Test Data Generator | [Covered](../src/apps/mock-data-generator/meta.ts) — Mulberry32 deterministic 24-type schema builder using RFC-safe test values with JSON/CSV/TSV/SQL export | EN, VI |
 | <a id="idea-193"></a>193 | GraphQL Query Formatter & Schema Explorer | Idea | Not built |
 | <a id="idea-194"></a>194 | OpenAPI / Swagger JSON-to-YAML & Viewer | Idea | Not built |
 | <a id="idea-195"></a>195 | SQLite Database Browser (WASM — Open `.db` Locally) | Idea | Not built |
@@ -431,7 +439,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-226"></a>226 | CSS Striped & Repeating Background Pattern Maker | Idea | Not built |
 | <a id="idea-227"></a>227 | SVG Wave & Layered Section Divider Generator | Idea | Not built |
 | <a id="idea-228"></a>228 | SVG Organic Blob & Abstract Shape Generator | [Covered](../src/apps/svg-blob-generator/meta.ts) — Covered by the shipped seeded SVG organic blob generator (Catmull-Rom Bezier paths, solid/gradient/outline & `.svg` export). | EN, VI in existing tool |
-| <a id="idea-229"></a>229 | SVG Noise & Grain Texture Overlay Generator | Idea | Not built |
+| <a id="idea-229"></a>229 | SVG Noise & Grain Texture Overlay Generator | [Covered](../src/apps/svg-noise-generator/meta.ts) — `<feTurbulence>` grain generator with 7 presets, blend/opacity/contrast preview, CSS Data URI, Tailwind, and SVG export | EN, VI |
 | <a id="idea-230"></a>230 | Seamless Geometric Tile Pattern Maker | Idea | Not built |
 | <a id="idea-231"></a>231 | Google Fonts Pairing & Live Article Previewer | Idea | Not built |
 | <a id="idea-232"></a>232 | System Font Stack Previewer & Fallback Tester | [Covered](../src/apps/font-stack-previewer/meta.ts) — Covered by the shipped system font stack previewer (12 curated stacks, multilingual/Vietnamese specimens, side-by-side compare & Tailwind v4). | EN, VI in existing tool |
@@ -493,7 +501,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-283"></a>283 | `.htaccess` / Netlify / Cloudflare 301 Redirect Rule Generator | [Covered](../src/apps/redirect-rule-generator/meta.ts) — Covered by the shipped 301/410 redirect rule generator (Cloudflare, Netlify, Apache `.htaccess`, Nginx, loop/chain diagnostics). | EN, VI in existing tool |
 | <a id="idea-284"></a>284 | Keyword Permutation & Long-Tail Combiner | Idea | Not built |
 | <a id="idea-285"></a>285 | Heading Hierarchy (`H1`–`H6`) Outline Extractor from HTML | Idea | Not built |
-| <a id="idea-286"></a>286 | Social Media Character Limit Checker (X, LinkedIn, Threads, Bluesky) | Idea | Not built |
+| <a id="idea-286"></a>286 | Social Media Character Limit Checker (X, LinkedIn, Threads, Bluesky) | [Covered](../src/apps/social-char-counter/meta.ts) — 9-platform weighted counter (`t.co`, graphemes, SMS segments), entity extractor, and `1/N` thread splitter | EN, VI |
 | <a id="idea-287"></a>287 | LinkedIn / Instagram Bold & Bullet Post Formatter | Idea | Not built |
 | <a id="idea-288"></a>288 | Email Subject Line Length & Spam-Word Checker | Idea | Not built |
 | <a id="idea-289"></a>289 | Cold Email Reading-Grade & Jargon Trimmer | Idea | Not built |
@@ -670,7 +678,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-445"></a>445 | Truth Table Generator for Boolean Logic Expressions | Idea | Not built |
 | <a id="idea-446"></a>446 | Venn Diagram (2-Set & 3-Set) SVG Maker | Idea | Not built |
 | <a id="idea-447"></a>447 | Unit Converter Suite (Length/Mass/Volume/Pressure/Torque/Energy) | Idea | Not built |
-| <a id="idea-448"></a>448 | Paper Size Comparator (A0–A8, B-Series, ANSI, Arch) | Idea | Not built |
+| <a id="idea-448"></a>448 | Paper Size Comparator (A0–A8, B-Series, ANSI, Arch) | [Covered](../src/apps/paper-size-comparator/meta.ts) — 38 ISO/US/Arch/Photo sizes, proportional SVG overlay, DPI pixel & GSM weight calculator, CSV export | EN, VI |
 | <a id="idea-449"></a>449 | Sun Position, Golden Hour & Blue Hour Local Calculator | [Covered](../src/apps/golden-hour-calculator/meta.ts) — Covered by the shipped offline NOAA/Meeus sun position, golden hour & blue hour calculator (polar day/night safe, SVG elevation plot & hourly table). | EN, VI in existing tool |
 | <a id="idea-450"></a>450 | Moon Phase Calendar & Illumination Visualizer | Idea | Not built |
 

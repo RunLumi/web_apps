@@ -1,0 +1,76 @@
+{
+  "name": "Chuyển phụ đề thành bản chép lời sạch",
+  "title": "Xóa mốc thời gian phụ đề sang văn bản sạch (SRT, VTT, SBV, ASS)",
+  "summary": "Chuyển phụ đề SRT, WebVTT, YouTube SBV và ASS/SSA thành bản chép lời dễ đọc ngay trên trình duyệt — bỏ thẻ định dạng, lọc âm thanh, gộp dòng lặp YouTube và xuất .txt hoặc .md.",
+  "description": "Biến tệp phụ đề SRT, WebVTT (gồm cả khối STYLE/NOTE/REGION), YouTube SBV và ASS/SSA thành văn bản mạch lạc hoàn toàn ngoại tuyến. Tự động nhận diện định dạng, gỡ thẻ HTML/VTT/ASS, loại bỏ mô tả âm thanh như [music] hay (applause), khử lặp phụ đề cuộn YouTube, gộp đoạn theo khoảng nghỉ và sao chép hoặc tải xuống dạng .txt / .md.",
+  "keywords": "chuyen phu de thanh van ban xoa moc thoi gian srt sang txt vtt sbv ass trich xuat loi thoai phu de youtube chong lap ban chep loi",
+  "steps": [
+    "Dán nội dung phụ đề SRT, WebVTT, YouTube SBV hoặc ASS/SSA vào ô nhập, hoặc tải tệp từ máy (tối đa 2 MB). Mẫu 7 câu phụ đề có sẵn thẻ, âm thanh, tên người nói và dòng lặp sẽ nạp tự động.",
+    "Chọn kiểu xuất (Đoạn văn sạch, Mỗi dòng một câu hoặc Bản chép lời Markdown) rồi bật/tắt các quy tắc làm sạch: gỡ thẻ định dạng, xóa âm thanh nền, khử dòng lặp cuộn YouTube, giữ tên người nói, thêm mốc thời gian gọn và chỉnh ngưỡng khoảng nghỉ.",
+    "Xem định dạng nhận diện, số câu đã đọc, tổng số từ đầu ra và thời gian đọc ước tính ở tốc độ 200 từ/phút, sau đó sao chép hoặc tải tệp .txt / .md."
+  ],
+  "example": "Khi chuyển mẫu SRT 7 câu mặc định (gỡ thẻ, xóa âm thanh nền, khử dòng lặp cuộn, giữ tên người nói và gộp đoạn khi nghỉ quá 2,0 giây), công cụ đọc 7 câu, loại bỏ 3 câu rỗng/trùng cùng 3 dòng lặp lại và trả về 2 đoạn văn sạch: \"HOST: Welcome back to the audio lab. Today we are testing clean captions.\" và \"GUEST: Removing timestamps makes every episode easier to read and search. Thanks for listening!\" Thống kê ghi nhận 27 từ và thời gian đọc 8 giây (< 1 phút ở 200 từ/phút).",
+  "faqs": [
+    {
+      "q": "Công cụ hỗ trợ chuyển đổi những định dạng phụ đề nào?",
+      "a": "Công cụ tự động nhận diện và xử lý SRT (.srt), WebVTT (.vtt, hỗ trợ cả phần STYLE, NOTE, REGION, thông số căn chỉnh và thẻ giọng <v>), YouTube SBV (.sbv) cùng các dòng Dialogue: trong mục [Events] của tệp ASS/SSA (.ass/.ssa) kể cả khi thứ tự cột Format thay đổi. Bạn có thể dán trực tiếp hoặc tải tệp UTF-8 tối đa 2 MB."
+    },
+    {
+      "q": "Tính năng khử dòng lặp cuộn từ phụ đề tự động YouTube hoạt động ra sao?",
+      "a": "Phụ đề tự động của YouTube thường lặp lại nguyên dòng trước đó hoặc nối tiếp một phần câu giữa hai khung thời gian chồng lấp. Khi bật chế độ khử lặp, các dòng trùng hệt, câu mở rộng tích lũy và cụm từ giao nhau giữa hai câu liền kề sẽ được cắt gọn để mỗi câu chỉ xuất hiện một lần."
+    },
+    {
+      "q": "Tệp phụ đề hoặc kịch bản của tôi có bị gửi lên máy chủ không?",
+      "a": "Không. Toàn bộ việc nhận diện định dạng, gỡ thẻ, khử lặp, gộp đoạn, tính thời gian đọc và tạo tệp tải xuống đều chạy cục bộ ngay trong trình duyệt của bạn, không phát sinh bất kỳ yêu cầu mạng nào."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Dữ liệu phụ đề (SRT / VTT / SBV / ASS)",
+    "inputPlaceholder": "Dán nội dung phụ đề SRT, WebVTT, SBV hoặc ASS/SSA vào đây…",
+    "loadFile": "Tải tệp",
+    "loadSample": "Nạp mẫu",
+    "clear": "Xóa",
+    "optionsHeading": "Tùy chọn bản chép lời",
+    "outputModeHeading": "Định dạng đầu ra",
+    "modeParagraphs": "Đoạn văn sạch",
+    "modeLines": "Mỗi dòng một câu",
+    "modeMarkdown": "Bản chép lời Markdown",
+    "cleaningHeading": "Quy tắc làm sạch",
+    "optStripTags": "Gỡ thẻ định dạng HTML, VTT và ASS",
+    "optRemoveSoundCues": "Xóa ghi chú âm thanh ([music], (applause), ♪)",
+    "optDeduplicateRolling": "Khử dòng lặp cuộn của phụ đề tự động YouTube",
+    "optKeepSpeakers": "Giữ tên người nói (HOST:, >>)",
+    "optIncludeTimestamps": "Chèn mốc thời gian gọn đầu đoạn ([00:00])",
+    "optMergeParagraphs": "Gộp câu thành đoạn văn dễ đọc",
+    "optBreakOnSentence": "Tách đoạn mới khi kết thúc câu",
+    "pauseThresholdLabel": "Ngưỡng nghỉ tách đoạn",
+    "unitSec": "giây",
+    "unitMin": "phút",
+    "outputHeading": "Bản chép lời sạch",
+    "emptyPrompt": "Dán phụ đề hoặc tải tệp .srt, .vtt, .sbv, .ass hay .ssa lên để tạo bản chép lời sạch.",
+    "emptyOutput": "Không còn lời thoại nào sau khi áp dụng các quy tắc làm sạch hiện tại. Hãy thử tắt tùy chọn xóa ghi chú âm thanh.",
+    "statFormat": "Định dạng nhận diện",
+    "statCuesParsed": "Số câu đã đọc",
+    "statWords": "Số từ (đầu ra)",
+    "statReadingTime": "Thời gian đọc (200 từ/phút)",
+    "statCuesRemoved": "Câu đã loại bỏ",
+    "statDuplicatesRemoved": "Dòng lặp đã cắt",
+    "statParagraphs": "Số đoạn",
+    "readingTimeLessThanMin": "< 1 phút ({seconds} giây)",
+    "formatSrt": "SRT",
+    "formatVtt": "WebVTT",
+    "formatSbv": "SBV",
+    "formatAss": "ASS / SSA",
+    "warningHeading": "Khối bị bỏ qua",
+    "warningBlock": "Khối",
+    "warningMissingTiming": "Thiếu dòng mốc thời gian hợp lệ.",
+    "warningMalformedTimestamp": "Sai định dạng mốc thời gian.",
+    "warningInvalidRange": "Thời điểm kết thúc phải sau thời điểm bắt đầu.",
+    "warningEmptyCue": "Câu phụ đề không có nội dung.",
+    "errorEmptyInput": "Vui lòng nhập hoặc tải nội dung phụ đề trước khi chuyển đổi.",
+    "errorInputTooLarge": "Dung lượng phụ đề vượt quá giới hạn 2 MB.",
+    "errorNoValidCues": "Không tìm thấy câu SRT, WebVTT, SBV hoặc ASS hợp lệ nào.",
+    "errorInvalidPause": "Ngưỡng nghỉ tách đoạn phải là số từ 0 đến 60 giây.",
+    "errorFileRead": "Không thể đọc tệp đã chọn. Hãy dùng tệp phụ đề hoặc văn bản mã hóa UTF-8."
+  }
+}
