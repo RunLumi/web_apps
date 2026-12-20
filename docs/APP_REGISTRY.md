@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 124 |
+| Published apps | 132 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 124 |
-| Ideas without a mapped shipped app | 376 |
+| Ideas related to shipped apps | 132 |
+| Ideas without a mapped shipped app | 368 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -151,6 +151,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Find & replace text with regex | [/regex-find-replace](https://runlumi.app/webapps/regex-find-replace) · [manifest](../src/apps/regex-find-replace/meta.ts) | Text & writing | Published | EN, VI | [#257](#idea-257) |
 | Word frequency & n-gram analyzer | [/word-frequency-analyzer](https://runlumi.app/webapps/word-frequency-analyzer) · [manifest](../src/apps/word-frequency-analyzer/meta.ts) | Text & writing | Published | EN, VI | [#272](#idea-272) |
 | Options P/L payoff calculator | [/options-payoff-calculator](https://runlumi.app/webapps/options-payoff-calculator) · [manifest](../src/apps/options-payoff-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#315](#idea-315) |
+| Resize PDF to A4 / US Letter | [/pdf-page-resizer](https://runlumi.app/webapps/pdf-page-resizer) · [manifest](../src/apps/pdf-page-resizer/meta.ts) | PDF & documents | Published | EN, VI | [#16](#idea-16) |
+| Instagram carousel splitter | [/carousel-image-splitter](https://runlumi.app/webapps/carousel-image-splitter) · [manifest](../src/apps/carousel-image-splitter/meta.ts) | Images & graphics | Published | EN, VI | [#60](#idea-60) |
+| .env parser, validator & masker | [/env-file-validator](https://runlumi.app/webapps/env-file-validator) · [manifest](../src/apps/env-file-validator/meta.ts) | Developer & data | Published | EN, VI | [#180](#idea-180) |
+| CSS Grid & Bento layout builder | [/css-grid-builder](https://runlumi.app/webapps/css-grid-builder) · [manifest](../src/apps/css-grid-builder/meta.ts) | Design & CSS | Published | EN, VI | [#206](#idea-206) |
+| CSS Flexbox playground | [/css-flexbox-playground](https://runlumi.app/webapps/css-flexbox-playground) · [manifest](../src/apps/css-flexbox-playground/meta.ts) | Design & CSS | Published | EN, VI | [#207](#idea-207) |
+| Lorem Ipsum & niche generator | [/lorem-ipsum-generator](https://runlumi.app/webapps/lorem-ipsum-generator) · [manifest](../src/apps/lorem-ipsum-generator/meta.ts) | Text & writing | Published | EN, VI | [#273](#idea-273) |
+| Quadratic equation solver | [/quadratic-equation-solver](https://runlumi.app/webapps/quadratic-equation-solver) · [manifest](../src/apps/quadratic-equation-solver/meta.ts) | Calculators & math | Published | EN, VI | [#406](#idea-406) |
+| Minecraft circle & sphere planner | [/minecraft-circle-generator](https://runlumi.app/webapps/minecraft-circle-generator) · [manifest](../src/apps/minecraft-circle-generator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#471](#idea-471) |
 
 ## Idea backlog
 
@@ -182,7 +190,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-13"></a>13 | Flatten PDF Form Fields | Idea | Not built |
 | <a id="idea-14"></a>14 | Redact & Black Out Sensitive Text in PDF | Idea | Not built |
 | <a id="idea-15"></a>15 | Crop PDF Margins (Single or Bulk) | Idea | Not built |
-| <a id="idea-16"></a>16 | Resize PDF to A4 / US Letter | Idea | Not built |
+| <a id="idea-16"></a>16 | Resize PDF to A4 / US Letter | [Covered](../src/apps/pdf-page-resizer/meta.ts) — lazy `pdf-lib` page resizer supporting A4/Letter/Legal/A3/A5/Tabloid/B5/custom, fit modes, margins, and SVG preview | EN, VI |
 | <a id="idea-17"></a>17 | Invert PDF Colors (Dark Mode for Printing/Reading) | Idea | Not built |
 | <a id="idea-18"></a>18 | Convert Color PDF to Grayscale / Black & White | Idea | Not built |
 | <a id="idea-19"></a>19 | Two-Up / N-Up PDF Booklet Imposition Maker | Idea | Not built |
@@ -231,7 +239,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-57"></a>57 | Resize Image to Exact KB (e.g., Under 50KB / 200KB) | Idea | Not built |
 | <a id="idea-58"></a>58 | Passport & Visa Photo Cropper + 4x6 Print Sheet Maker | Idea | Not built |
 | <a id="idea-59"></a>59 | Circle Profile Picture (PFP) Cropper with Border | [Covered](../src/apps/circle-pfp-cropper/meta.ts) — interactive Canvas circular crop with zoom/pan/rotate/flip, solid/gradient/ring borders, social previews, and PNG/WebP export | EN, VI |
-| <a id="idea-60"></a>60 | Instagram Carousel Seamless Image Splitter | Idea | Not built |
+| <a id="idea-60"></a>60 | Instagram Carousel Seamless Image Splitter | [Covered](../src/apps/carousel-image-splitter/meta.ts) — Canvas seamless panorama splitter with aspect presets, cover/contain, seam overlap, live guides, and PNG/JPEG/WebP downloads | EN, VI |
 | <a id="idea-61"></a>61 | Instagram 3x3 Grid Photo Splitter | Idea | Not built |
 | <a id="idea-62"></a>62 | Add Blurred Background (4:3 to 9:16 Vertical Converter) | Idea | Not built |
 | <a id="idea-63"></a>63 | Add White Polaroid / Gallery Frame to Photos | Idea | Not built |
@@ -361,7 +369,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-177"></a>177 | Linux Chmod Permission Calculator (Symbolic & Octal) | Idea | Not built |
 | <a id="idea-178"></a>178 | HTTP Status Code Quick Lookup & Reference | Idea | Not built |
 | <a id="idea-179"></a>179 | cURL Command to Fetch / Axios / Python Requests Converter | Idea | Not built |
-| <a id="idea-180"></a>180 | `.env` File Parser, Validator & Example Masker | Idea | Not built |
+| <a id="idea-180"></a>180 | `.env` File Parser, Validator & Example Masker | [Covered](../src/apps/env-file-validator/meta.ts) — dotenv parser, linter, `.env.example` masker, JSON/Docker/Shell export, and template diff comparator | EN, VI |
 | <a id="idea-181"></a>181 | `.gitignore` Stack File Generator | [Covered](../src/apps/gitignore-generator/meta.ts) — Covered by the shipped `.gitignore` generator (30 curated stacks, combo presets, dedupe & `.env.example`-safe rules). | EN, VI in existing tool |
 | <a id="idea-182"></a>182 | `docker-compose.yml` Visual Builder & Validator | Idea | Not built |
 | <a id="idea-183"></a>183 | Nginx / Caddy Reverse Proxy Config Generator | [Covered](../src/apps/reverse-proxy-config/meta.ts) — Covered by the shipped Nginx & Caddy reverse proxy config generator (HTTPS/HSTS, WebSocket, security headers, extra routes & injection guards). | EN, VI in existing tool |
@@ -392,8 +400,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-203"></a>203 | Layered Smooth CSS Box-Shadow Generator | [Related](../src/apps/css-box-shadow/meta.ts) — Related; single shadow exists, layered shadows remain unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-204"></a>204 | Glassmorphism CSS Card Generator | Idea | Not built |
 | <a id="idea-205"></a>205 | Neumorphism Soft-UI Shadow Generator | Idea | Not built |
-| <a id="idea-206"></a>206 | CSS Grid Visual Layout & Bento Grid Builder | Idea | Not built |
-| <a id="idea-207"></a>207 | CSS Flexbox Interactive Playground & Code Generator | Idea | Not built |
+| <a id="idea-206"></a>206 | CSS Grid Visual Layout & Bento Grid Builder | [Covered](../src/apps/css-grid-builder/meta.ts) — interactive grid canvas, 6 bento/layout presets, overlap detection, CSS/HTML/Tailwind/named-areas export | EN, VI |
+| <a id="idea-207"></a>207 | CSS Flexbox Interactive Playground & Code Generator | [Covered](../src/apps/css-flexbox-playground/meta.ts) — live Flexbox stage, 7 presets, per-item controls, clean/verbose CSS, HTML, and Tailwind export | EN, VI |
 | <a id="idea-208"></a>208 | CSS `clamp()` Fluid Typography Calculator | [Covered](../src/apps/css-clamp-calculator/meta.ts) — Covered by the shipped CSS `clamp()` fluid typography calculator (WCAG 2.5× zoom check, SVG curve, viewport table & type scale). | EN, VI in existing tool |
 | <a id="idea-209"></a>209 | Modular Type Scale Visualizer (rem/px) | Idea | Not built |
 | <a id="idea-210"></a>210 | PX to REM / EM / VW Unit Converter | Idea | Not built |
@@ -464,7 +472,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-270"></a>270 | Column-to-Comma-Separated List Converter (for SQL `IN` Clauses) | Idea | Not built |
 | <a id="idea-271"></a>271 | Shuffle Lines & Random Line Picker | Idea | Not built |
 | <a id="idea-272"></a>272 | Word Frequency & N-Gram Density Analyzer | [Covered](../src/apps/word-frequency-analyzer/meta.ts) — Unicode 1–4 gram analyzer, EN/VI stop words, SEO density toggle, sortable table, and CSV/JSON export | EN, VI |
-| <a id="idea-273"></a>273 | Lorem Ipsum & Niche Placeholder Text Generator | Idea | Not built |
+| <a id="idea-273"></a>273 | Lorem Ipsum & Niche Placeholder Text Generator | [Covered](../src/apps/lorem-ipsum-generator/meta.ts) — 6 themes including Vietnamese Editorial, Mulberry32 seed reproducibility, plain/HTML/Markdown export | EN, VI |
 | <a id="idea-274"></a>274 | Roman Numeral to Arabic Number Converter | Idea | Not built |
 | <a id="idea-275"></a>275 | Number to English Words Speller (Check Writing Helper) | [Covered](../src/apps/number-to-words/meta.ts) — Covered by the shipped BigInt number-to-English-words speller (check writing, currency, cardinal & ordinal modes). | EN, VI in existing tool |
 | <a id="idea-276"></a>276 | Google SERP Title & Meta Description Pixel Width Previewer | [Covered](../src/apps/serp-snippet-preview/meta.ts) — Covered by the shipped Google SERP pixel-width previewer (desktop/mobile, light/dark, CJK-aware widths & escaped meta tags). | EN, VI in existing tool |
@@ -612,7 +620,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-403"></a>403 | Percentage Change, Increase & Reverse Percentage Calculator | Idea | Not built |
 | <a id="idea-404"></a>404 | Fraction Simplifier & Mixed-Number Calculator | [Covered](../src/apps/fraction-calculator/meta.ts) — Covered by the shipped Fraction calculator | EN, VI in existing tool |
 | <a id="idea-405"></a>405 | Ratio & Cross-Multiplication Proportion Solver | Idea | Not built |
-| <a id="idea-406"></a>406 | Quadratic Equation Solver with Step-by-Step Roots | Idea | Not built |
+| <a id="idea-406"></a>406 | Quadratic Equation Solver with Step-by-Step Roots | [Covered](../src/apps/quadratic-equation-solver/meta.ts) — Citardauq stable solver, complex/degenerate roots, completing-the-square steps, and SVG parabola graph | EN, VI |
 | <a id="idea-407"></a>407 | Simultaneous Linear Equations (2x2 / 3x3) Solver | Idea | Not built |
 | <a id="idea-408"></a>408 | Matrix Determinant, Inverse & Multiplication Calculator | [Covered](../src/apps/matrix-calculator/meta.ts) — Covered by the shipped 1×1–5×5 matrix calculator (det, inverse, trace, rank, RREF, transpose, A±B, A×B & CSV copy). | EN, VI in existing tool |
 | <a id="idea-409"></a>409 | Prime Factorization, GCD & LCM Calculator | [Covered](../src/apps/prime-gcd-lcm-calculator/meta.ts) — Covered by the shipped prime factorization & BigInt GCD/LCM calculator (divisors, totient, perfect check & step derivations). | EN, VI in existing tool |
@@ -682,7 +690,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-468"></a>468 | Card Shuffler & Custom Deck Probability (Hypergeometric) Calculator | [Covered](../src/apps/hypergeometric-calculator/meta.ts) — Covered by the shipped exact BigInt hypergeometric calculator & Fisher-Yates deck shuffler (presets, SVG distribution chart & custom decklists). | EN, VI in existing tool |
 | <a id="idea-469"></a>469 | Board Game Scorekeeper & Round Tally Sheet | Idea | Not built |
 | <a id="idea-470"></a>470 | Minecraft Portal Nether-to-Overworld Coordinate Calculator | [Covered](../src/apps/nether-portal-calculator/meta.ts) — Covered by the shipped Minecraft 8:1 Nether/Overworld portal calculator (linking conflict distance, `/tp` command & hub planner). | EN, VI in existing tool |
-| <a id="idea-471"></a>471 | Minecraft Circle, Dome & Pixel Sphere Block Planner | Idea | Not built |
+| <a id="idea-471"></a>471 | Minecraft Circle, Dome & Pixel Sphere Block Planner | [Covered](../src/apps/minecraft-circle-generator/meta.ts) — 2D/3D voxel rasterizer with layer scrubber, ghost overlay, stack counts, SVG/ASCII/CSV export | EN, VI |
 | <a id="idea-472"></a>472 | Elo Rating Change & Match Win-Probability Calculator | Idea | Not built |
 | <a id="idea-473"></a>473 | Single & Double Elimination Tournament Bracket Maker (URL-Shareable) | Idea | Not built |
 | <a id="idea-474"></a>474 | Round-Robin Match Schedule Generator | Idea | Not built |

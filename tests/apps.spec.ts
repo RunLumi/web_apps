@@ -1058,6 +1058,71 @@ test('options payoff calculator computes Bull Call Spread metrics and SVG diagra
   const file = await download(page, /Download \.csv/i);
   expect(file.toString()).toContain('104');
 });
+test('pdf page resizer creates sample PDF and exports resized A4 PDF', async ({ page }) => {
+  await open(page, '/pdf-page-resizer');
+  await page.getByRole('button', { name: /Create sample multi-size PDF/i }).click();
+  await expect(page.locator('.stat').first()).toContainText('4');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: /Resize & download PDF/i }).click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 5).toString()).toBe('%PDF-');
+});
+test('carousel image splitter renders sample panorama and exposes slide download', async ({ page }) => {
+  await open(page, '/carousel-image-splitter');
+  await expect(page.locator('.stat').first()).toContainText('3240');
+  await expect(page.locator('.stat').nth(2)).toContainText('3');
+  const link = page.getByRole('link', { name: /slide-01\.png/i });
+  await expect(link).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await link.click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+});
+test('env file validator parses sample env and downloads masked example', async ({ page }) => {
+  await open(page, '/env-file-validator');
+  await expect(page.locator('.stat').first()).toContainText('13');
+  await expect(page.locator('.stat').nth(1)).toContainText('1');
+  await expect(page.locator('.table-scroll table')).toBeVisible();
+  const file = await download(page, /Download \.example/i);
+  expect(file.length).toBeGreaterThan(20);
+});
+test('css grid builder displays Classic Bento 4x3 and downloads CSS', async ({ page }) => {
+  await open(page, '/css-grid-builder');
+  await expect(page.locator('.stat').first()).toContainText('4×3');
+  await expect(page.locator('.stat').nth(1)).toContainText('6');
+  await expect(page.locator('.stat').nth(2)).toContainText('0');
+  const file = await download(page, /Download \.css/i);
+  expect(file.toString()).toContain('display: grid');
+});
+test('css flexbox playground renders live stage and downloads CSS', async ({ page }) => {
+  await open(page, '/css-flexbox-playground');
+  await expect(page.locator('.stat').first()).toBeVisible();
+  await expect(page.locator('.stat').nth(1)).toContainText(/horizontal/i);
+  const file = await download(page, /Download \.css/i);
+  expect(file.toString()).toContain('display: flex');
+});
+test('lorem ipsum generator produces placeholder text and downloads .txt', async ({ page }) => {
+  await open(page, '/lorem-ipsum-generator');
+  await expect(page.locator('pre.output')).toContainText(/Lorem ipsum/i);
+  const file = await download(page, /Download \.txt/i);
+  expect(file.toString()).toContain('Lorem ipsum');
+});
+test('quadratic equation solver computes exact roots and renders SVG parabola', async ({ page }) => {
+  await open(page, '/quadratic-equation-solver');
+  await expect(page.locator('.stat').first()).toContainText('3');
+  await expect(page.locator('.stat').nth(1)).toContainText('1');
+  await expect(page.locator('.stat').nth(2)).toContainText('2.5');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+});
+test('minecraft circle generator plots 17x17 thin circle and downloads SVG', async ({ page }) => {
+  await open(page, '/minecraft-circle-generator');
+  await expect(page.locator('.stat').first()).toContainText('48');
+  await expect(page.locator('.stat').nth(3)).toContainText('17');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.svg/i);
+  expect(file.toString()).toContain('<svg');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

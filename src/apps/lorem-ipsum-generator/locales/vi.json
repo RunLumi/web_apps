@@ -1,0 +1,70 @@
+{
+  "name": "Trình tạo văn bản mẫu Lorem Ipsum & theo chủ đề",
+  "title": "Tạo văn bản mẫu lorem ipsum theo chủ đề, xuất HTML và Markdown",
+  "summary": "Sinh văn bản giả có thể tái lập theo sáu chủ đề chọn lọc—Latin cổ điển, SaaS, cà phê & bánh, startup, tạp chí thiết kế và tiếng Việt—hỗ trợ xuất văn bản thuần, HTML và Markdown.",
+  "description": "Tạo nội dung giữ chỗ theo đoạn văn, câu, từ hoặc danh sách bằng hạt giống Mulberry32 cố định. Chọn chủ đề Latin hoặc 5 chủ đề chuyên biệt, thêm tiêu đề phụ, xem thống kê thời gian đọc và tải file .txt, .html, .md ngoại tuyến.",
+  "keywords": "tao lorem ipsum van ban mau dummy text placeholder chu de tieng viet html markdown seed",
+  "steps": [
+    "Chọn chủ đề (Latin cổ điển, Sản phẩm SaaS, Cà phê & Tiệm bánh, Công nghệ & Startup, Tạp chí Thiết kế hoặc Tiếng Việt), chọn đơn vị (đoạn văn, câu, từ hoặc mục danh sách) và nhập số lượng cần tạo.",
+    "Tùy chỉnh độ dài, định dạng xuất (Văn bản thuần, HTML hoặc Markdown) cùng các ô chọn mở đầu bằng câu cổ điển và thêm tiêu đề phụ. Nhập hạt giống số để tái tạo chính xác kết quả hoặc bấm Tạo lại để đổi biến thể.",
+    "Kiểm tra thống kê số từ, ký tự, số câu và thời gian đọc ở tốc độ 200 từ/phút, sau đó sao chép hoặc tải file .txt, .html, .md."
+  ],
+  "example": "Khi tạo 1 đoạn ngắn chủ đề Latin cổ điển ở định dạng văn bản thuần, bật mở đầu \"Lorem ipsum…\", tắt tiêu đề phụ và dùng seed 42, kết quả thu được là: \"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ex enim non voluptas laborum lorem sint adipisci. Id sit ullamco adipiscing aliqua nesciunt.\" Đoạn văn có đúng 33 từ, 216 ký tự, 3 câu và thời gian đọc ước tính 10 giây (tính ở mức 200 từ/phút).",
+  "faqs": [
+    {
+      "q": "Vì sao nên dùng hạt giống số (seed) với thuật toán Mulberry32?",
+      "a": "Bộ sinh ngẫu nhiên có hạt giống Mulberry32 giúp văn bản mẫu luôn nhất quán. Khi gửi cùng một seed cho đồng nghiệp, bản thiết kế, buổi duyệt giao diện hoặc bài kiểm thử hình ảnh tự động sẽ luôn hiển thị đúng nội dung giống hệt nhau mà không cần lưu dữ liệu trên máy chủ."
+    },
+    {
+      "q": "Thẻ HTML hay ký hiệu Markdown có làm lệch số từ và ký tự không?",
+      "a": "Không. Bảng thống kê chỉ tính phần nội dung chữ thực tế gồm tiêu đề phụ, đoạn văn và mục danh sách, không tính các thẻ <p>, <li> hay tiền tố ## để bạn ước lượng dung lượng văn bản chính xác khi chuyển đổi định dạng."
+    },
+    {
+      "q": "Khi nào nên dùng chủ đề riêng thay cho Latin cổ điển?",
+      "a": "Latin cổ điển giúp người xem tập trung hoàn toàn vào bố cục. Trong khi đó, các chủ đề như SaaS, Cà phê & Tiệm bánh, Startup, Thiết kế biên tập và Tiếng Việt phản ánh chân thực cách xuống dòng, dấu tiếng Việt, viết hoa và giọng văn thực tế cho trang đích, bảng điều khiển và ấn phẩm."
+    }
+  ],
+  "ui": {
+    "settingsHeading": "Tùy chọn tạo văn bản",
+    "themeLabel": "Chủ đề",
+    "themeLatin": "Latin cổ điển",
+    "themeSaas": "Sản phẩm hiện đại / SaaS",
+    "themeCoffee": "Cà phê thủ công & Tiệm bánh",
+    "themeStartup": "Công nghệ & Startup",
+    "themeEditorial": "Thiết kế / Biên tập",
+    "themeVietnamese": "Biên tập tiếng Việt",
+    "unitLabel": "Đơn vị",
+    "unitParagraphs": "Đoạn văn",
+    "unitSentences": "Câu",
+    "unitWords": "Từ",
+    "unitList": "Mục danh sách",
+    "amountLabel": "Số lượng",
+    "amountSliderLabel": "Điều chỉnh số lượng",
+    "lengthLabel": "Độ dài",
+    "lengthShort": "Ngắn",
+    "lengthMedium": "Vừa",
+    "lengthLong": "Dài",
+    "formatLabel": "Định dạng xuất",
+    "formatPlain": "Văn bản thuần",
+    "formatHtml": "Thẻ HTML",
+    "formatMarkdown": "Markdown",
+    "startWithClassic": "Bắt đầu bằng \"Lorem ipsum dolor sit amet…\" (chủ đề Latin)",
+    "includeSubheadings": "Thêm tiêu đề phụ ngẫu nhiên",
+    "seedLabel": "Seed (tạo kết quả lặp lại)",
+    "seedPlaceholder": "ví dụ: 42",
+    "seedHint": "Dùng cùng số nguyên seed (0–4.294.967.295) để tạo lại chính xác văn bản cũ bất cứ lúc nào.",
+    "seedBadge": "Seed: {seed}",
+    "regenerateButton": "Tạo lại",
+    "outputHeading": "Văn bản đã tạo",
+    "statWords": "Số từ",
+    "statCharacters": "Số ký tự",
+    "statSentences": "Số câu",
+    "statReadingTime": "Thời gian đọc",
+    "readingSeconds": "{s} giây",
+    "readingMinutes": "{m} phút",
+    "readingMinutesSeconds": "{m} phút {s} giây",
+    "errorAmount": "Hãy nhập số nguyên từ {min} đến {max} cho đơn vị này.",
+    "errorSeed": "Hãy nhập số nguyên seed từ 0 đến {max}.",
+    "errorGeneric": "Không thể tạo văn bản với thiết lập hiện tại."
+  }
+}
