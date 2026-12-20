@@ -1,0 +1,73 @@
+{
+  "name": "Text Case Converter",
+  "title": "Convert Text Case: Title (AP/Chicago/APA), camelCase & snake_case",
+  "summary": "Transform headlines and code identifiers across 16 editorial and developer cases with acronym preservation, diacritic transliteration, batch line mode, and a live all-formats copy grid.",
+  "description": "Free offline Unicode case converter supporting AP, Chicago, and APA Title Case, Sentence case, camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, TRAIN-CASE, dot.case, and path/case with protected acronyms and Vietnamese-to-ASCII transliteration.",
+  "keywords": "case converter title case ap chicago apa sentence case camelcase pascalcase snake_case screaming_snake_case kebab-case train-case dot.case path/case acronym",
+  "steps": [
+    "Paste headlines, paragraphs, or variable names up to 500 KB into the source box, or edit the preloaded sample.",
+    "Pick one of 16 Editorial or Developer Identifier transforms and customize smart options like protected acronyms, ASCII transliteration, or per-line batch mode.",
+    "Review the converted output and character counts, copy or download the .txt file, or copy any other format straight from the live comparison grid."
+  ],
+  "example": "Converting \"the quick brown fox and the API guide for building fast web apps\" (13 words, 64 characters, 1 line) to Title Case (AP) with acronym preservation enabled returns \"The Quick Brown Fox and the API Guide for Building Fast Web Apps\" with 9 changed characters. Switching to camelCase outputs \"theQuickBrownFoxAndTheAPIGuideForBuildingFastWebApps\", and snake_case outputs \"the_quick_brown_fox_and_the_api_guide_for_building_fast_web_apps\".",
+  "faqs": [
+    {
+      "q": "What is the difference between AP, Chicago, and APA Title Case?",
+      "a": "All three capitalize the first and last words of a title (and the first word after a colon or sentence boundary). AP and APA capitalize prepositions of four letters or longer such as With, From, Into, and Through, while Chicago keeps prepositions lowercase regardless of length unless they are the first or last word."
+    },
+    {
+      "q": "How does acronym preservation work across editorial and code cases?",
+      "a": "Words matching your editable protected list (such as API, HTML, JSON, iOS, or GitHub) keep their exact casing in Title Case, Sentence case, and PascalCase, as well as non-initial tokens in camelCase (for example buildAPIGuide). Standard lowercase identifier formats like snake_case, kebab-case, dot.case, and path/case stay strictly lowercase."
+    },
+    {
+      "q": "Can I convert Vietnamese or accented names into clean ASCII code identifiers?",
+      "a": "Yes. Enable Transliterate diacritics to ASCII to fold accented Unicode letters and special characters (such as đ, ß, ł, and ø) into plain ASCII before converting. For example, \"Nguyễn Văn A\" becomes \"nguyen_van_a\" in snake_case and \"nguyenVanA\" in camelCase."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Source text",
+    "clear": "Clear",
+    "loadExample": "Load example",
+    "placeholder": "Paste text, headlines, or identifiers to convert…",
+    "groupEditorial": "Editorial",
+    "groupDeveloper": "Developer Identifiers",
+    "modeTitleAp": "Title Case (AP)",
+    "modeTitleChicago": "Title Case (Chicago)",
+    "modeTitleApa": "Title Case (APA)",
+    "modeSentence": "Sentence case",
+    "modeUpper": "UPPER CASE",
+    "modeLower": "lower case",
+    "modeAlternating": "Alternating cAsE",
+    "modeInverse": "iNVERSE cASE",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "Smart options",
+    "preserveAcronyms": "Preserve acronyms and brand casing",
+    "acronymsLabel": "Protected words (comma-separated)",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "Applied to Title Case, Sentence case, PascalCase, and non-leading camelCase words.",
+    "resetAcronyms": "Reset defaults",
+    "transliterate": "Transliterate diacritics to ASCII",
+    "perLine": "Convert each line independently",
+    "outputHeading": "Converted output",
+    "statWords": "Words",
+    "statCharacters": "Characters",
+    "statLines": "Lines",
+    "statActiveMode": "Active mode",
+    "changedCharsLabel": "Changed characters",
+    "emptyPrompt": "Enter text to convert across editorial and developer case formats.",
+    "cheatGridHeading": "All formats live preview",
+    "cheatGridNote": "Click a format name to switch the active mode, or copy any converted output directly.",
+    "colFormat": "Format",
+    "colPreview": "Preview",
+    "colAction": "Action",
+    "errorLimit": "Input exceeds the 500 KB limit. Shorten the text and try again.",
+    "errorTooManyAcronyms": "Protected list exceeds 200 entries. Remove some items and try again."
+  }
+}

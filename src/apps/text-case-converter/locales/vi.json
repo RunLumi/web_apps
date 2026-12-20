@@ -1,0 +1,73 @@
+{
+  "name": "Chuyển đổi kiểu chữ (Case Converter)",
+  "title": "Đổi kiểu chữ: Tiêu đề AP/Chicago/APA, camelCase & snake_case",
+  "summary": "Chuyển đổi tiêu đề bài viết và tên biến lập trình qua 16 định dạng chữ với tùy chọn giữ nguyên từ viết tắt, bỏ dấu tiếng Việt sang ASCII, xử lý từng dòng và bảng sao chép trực tiếp.",
+  "description": "Công cụ đổi kiểu chữ Unicode hoạt động hoàn toàn offline: hỗ trợ Title Case (AP, Chicago, APA), Sentence case, camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, TRAIN-CASE, dot.case và path/case kèm bảo toàn từ viết tắt và chuyển tiếng Việt không dấu.",
+  "keywords": "chuyen doi kieu chu hoa thuong title case ap chicago apa camelcase pascalcase snake_case kebab-case bo dau tieng viet",
+  "steps": [
+    "Dán tiêu đề, đoạn văn hoặc danh sách tên biến tối đa 500 KB vào ô nhập, hoặc thử ngay với câu mẫu có sẵn.",
+    "Chọn 1 trong 16 kiểu thuộc nhóm Biên tập hoặc Định danh lập trình, rồi bật tùy chọn giữ từ viết tắt, bỏ dấu sang ASCII hoặc xử lý độc lập từng dòng.",
+    "Xem kết quả và thống kê số ký tự thay đổi, sao chép hoặc tải file .txt, hay chép nhanh bất kỳ định dạng nào từ bảng xem trước bên dưới."
+  ],
+  "example": "Chuyển chuỗi \"the quick brown fox and the API guide for building fast web apps\" (13 từ, 64 ký tự, 1 dòng) sang Title Case (AP) khi bật giữ từ viết tắt sẽ cho \"The Quick Brown Fox and the API Guide for Building Fast Web Apps\" với 9 ký tự thay đổi. Chuyển sang camelCase ra \"theQuickBrownFoxAndTheAPIGuideForBuildingFastWebApps\", còn snake_case ra \"the_quick_brown_fox_and_the_api_guide_for_building_fast_web_apps\".",
+  "faqs": [
+    {
+      "q": "Title Case chuẩn AP, Chicago và APA khác nhau như thế nào?",
+      "a": "Cả ba đều viết hoa từ đầu, từ cuối và từ đứng sau dấu hai chấm hoặc kết thúc câu. Chuẩn AP và APA viết hoa các giới từ dài từ 4 chữ cái trở lên (như With, From, Into, Through), còn chuẩn Chicago giữ viết thường mọi giới từ bất kể độ dài nếu không đứng ở đầu hoặc cuối tiêu đề."
+    },
+    {
+      "q": "Tính năng giữ nguyên từ viết tắt hoạt động ở những kiểu nào?",
+      "a": "Những từ nằm trong danh sách bảo vệ (như API, HTML, JSON, iOS, GitHub) được giữ đúng dạng chữ hoa/thường khi chuyển sang Title Case, Sentence case, PascalCase và các từ sau từ đầu tiên của camelCase (ví dụ buildAPIGuide). Các định dạng thuần chữ thường như snake_case, kebab-case, dot.case và path/case vẫn giữ nguyên chữ thường theo đúng quy ước lập trình."
+    },
+    {
+      "q": "Có thể chuyển tên tiếng Việt có dấu thành tên biến ASCII sạch không?",
+      "a": "Có. Bật tùy chọn Bỏ dấu và chuyển ký tự sang ASCII để tự động chuyển chữ có dấu và ký tự đặc biệt (đ, ß, ł, ø) sang ASCII trước khi đổi kiểu. Ví dụ \"Nguyễn Văn A\" sẽ thành \"nguyen_van_a\" ở snake_case và \"nguyenVanA\" ở camelCase."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Văn bản gốc",
+    "clear": "Xóa",
+    "loadExample": "Tải ví dụ",
+    "placeholder": "Dán văn bản, tiêu đề hoặc tên biến cần chuyển đổi…",
+    "groupEditorial": "Biên tập văn bản",
+    "groupDeveloper": "Định danh lập trình",
+    "modeTitleAp": "Title Case (AP)",
+    "modeTitleChicago": "Title Case (Chicago)",
+    "modeTitleApa": "Title Case (APA)",
+    "modeSentence": "Viết hoa đầu câu",
+    "modeUpper": "CHỮ IN HOA",
+    "modeLower": "chữ thường",
+    "modeAlternating": "Xen kẽ cAsE",
+    "modeInverse": "đẢO NGƯỢC cASE",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "Tùy chọn thông minh",
+    "preserveAcronyms": "Giữ nguyên từ viết tắt và tên thương hiệu",
+    "acronymsLabel": "Danh sách từ bảo vệ (cách nhau bằng dấu phẩy)",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "Áp dụng cho Title Case, đầu câu, PascalCase và các từ sau từ đầu của camelCase.",
+    "resetAcronyms": "Khôi phục mặc định",
+    "transliterate": "Bỏ dấu và chuyển ký tự sang ASCII",
+    "perLine": "Chuyển đổi độc lập từng dòng",
+    "outputHeading": "Kết quả chuyển đổi",
+    "statWords": "Số từ",
+    "statCharacters": "Ký tự",
+    "statLines": "Số dòng",
+    "statActiveMode": "Kiểu đang chọn",
+    "changedCharsLabel": "Ký tự đã đổi",
+    "emptyPrompt": "Nhập văn bản để chuyển đổi qua các kiểu chữ biên tập và lập trình.",
+    "cheatGridHeading": "Xem trước tất cả định dạng",
+    "cheatGridNote": "Bấm tên định dạng để chọn làm kiểu chính, hoặc sao chép nhanh kết quả ở từng dòng.",
+    "colFormat": "Định dạng",
+    "colPreview": "Xem trước",
+    "colAction": "Thao tác",
+    "errorLimit": "Văn bản vượt quá giới hạn 500 KB. Hãy rút gọn và thử lại.",
+    "errorTooManyAcronyms": "Danh sách từ bảo vệ vượt quá 200 mục. Hãy bớt một số từ và thử lại."
+  }
+}
