@@ -1538,7 +1538,7 @@ test('speaker stereo bass tester displays 60 Hz 5.72 m and exports stereo WAV', 
 });
 test('base64 encoder decoder encodes UTF-8 emoji sample cleanly', async ({ page }) => {
   await open(page, '/base64-encoder-decoder');
-  await expect(page.locator('pre.output').first()).toContainText('SGVsbG8sIFJ1bkx1bWkhIPCfmoA=');
+  await expect(page.locator('code.output').first()).toContainText('SGVsbG8sIFJ1bkx1bWkhIPCfmoA=');
   await expect(page.locator('.stat').first()).toContainText('20');
   await expect(page.locator('.stat').nth(1)).toContainText('28');
 });
