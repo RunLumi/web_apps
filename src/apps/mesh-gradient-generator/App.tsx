@@ -6,7 +6,7 @@ import {
   IconPlus,
   IconRefresh,
   IconRestore,
-  IconShuffle,
+  IconArrowsExchange,
   IconTrash,
   IconWand,
 } from '@tabler/icons-react';
@@ -470,7 +470,7 @@ export default function App({ lang, ui, common }: AppProps) {
               {ui.generateBtn}
             </button>
             <button type="button" className="btn" onClick={handleShufflePositions}>
-              <IconShuffle size={16} aria-hidden />
+              <IconArrowsExchange size={16} aria-hidden />
               {ui.shuffleBtn}
             </button>
           </div>
