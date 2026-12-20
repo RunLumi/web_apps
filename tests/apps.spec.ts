@@ -1140,7 +1140,7 @@ test('packing slip creator computes sample totals and exports valid PDF', async 
 });
 test('morse code translator encodes SOS RUNLUMI and exports WAV', async ({ page }) => {
   await open(page, '/morse-code-translator');
-  await expect(page.locator('code.output')).toContainText('... --- ...');
+  await expect(page.locator('code.output').first()).toContainText('... --- ...');
   await expect(page.locator('.stat').first()).toContainText('60');
   const file = await download(page, /Download \.wav/i);
   expect(file.subarray(0, 4).toString()).toBe('RIFF');
