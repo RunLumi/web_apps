@@ -1,0 +1,76 @@
+{
+  "name": "Subtitle to Clean Transcript Converter",
+  "title": "Strip Timestamps from Subtitles to Clean Transcript (SRT, VTT, SBV, ASS)",
+  "summary": "Convert SRT, WebVTT, YouTube SBV, and ASS/SSA subtitles into a clean, readable transcript offline — strip tags, remove sound cues, deduplicate rolling captions, and export .txt or .md.",
+  "description": "Turn raw SRT, WebVTT (with STYLE/NOTE/REGION headers), YouTube SBV, and ASS/SSA subtitle files into clean prose directly in your browser. Automatically detect formats, strip HTML/VTT/ASS override tags, remove sound cues like [music] and (applause), deduplicate rolling YouTube auto-captions, merge cues into paragraphs by pause threshold, and copy or download as .txt or .md.",
+  "keywords": "subtitle to transcript strip timestamps srt to text vtt to transcript sbv converter ass dialogue extractor youtube auto caption deduplicator clean captions",
+  "steps": [
+    "Paste SRT, WebVTT, YouTube SBV, or ASS/SSA subtitle content into the editor, or upload a local file (up to 2 MB). The built-in 7-cue sample loads automatically with tags, sound cues, speaker labels, and rolling repeats.",
+    "Choose your output mode (Clean Paragraphs, One Cue per Line, or Markdown Transcript) and toggle cleaning rules such as tag stripping, sound cue removal, rolling caption deduplication, speaker labels, light timestamps, and pause threshold.",
+    "Check the detected format, parsed cue count, output word count, and reading time at 200 WPM, then copy the transcript or download it as a .txt or .md file."
+  ],
+  "example": "Converting the built-in 7-cue sample SRT with default settings (strip tags, remove sound cues, deduplicate rolling captions, keep speakers, merge paragraphs at a 2.0 s pause threshold) parses 7 cues, removes 3 empty/duplicate cues and 3 repeated lines, and produces 2 clean paragraphs: \"HOST: Welcome back to the audio lab. Today we are testing clean captions.\" and \"GUEST: Removing timestamps makes every episode easier to read and search. Thanks for listening!\" The summary reports 27 words and 8 seconds of reading time (< 1 min at 200 WPM).",
+  "faqs": [
+    {
+      "q": "Which subtitle formats can be converted to a transcript?",
+      "a": "This tool automatically detects and parses SRT (.srt), WebVTT (.vtt, including STYLE, NOTE, REGION blocks, cue settings, and <v> voice tags), YouTube SBV (.sbv), and ASS/SSA (.ass/.ssa) [Events] Dialogue lines with custom Format column order. You can paste raw text or upload any UTF-8 .srt, .vtt, .sbv, .ass, .ssa, or .txt file up to 2 MB."
+    },
+    {
+      "q": "How does YouTube rolling caption deduplication work?",
+      "a": "Auto-generated YouTube captions often repeat the previous line or extend the previous phrase across overlapping cues. When deduplication is enabled, exact repeated lines, cumulative prefix expansions, and overlapping word sequences between adjacent cues are trimmed so every sentence appears only once."
+    },
+    {
+      "q": "Are my subtitles or video scripts sent to a server?",
+      "a": "No. Format detection, tag stripping, deduplication, paragraph merging, reading-time estimation, and file downloads all run locally inside your browser with zero network requests."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Subtitle input (SRT / VTT / SBV / ASS)",
+    "inputPlaceholder": "Paste SRT, WebVTT, SBV, or ASS/SSA subtitle text here…",
+    "loadFile": "Load file",
+    "loadSample": "Load sample",
+    "clear": "Clear",
+    "optionsHeading": "Transcript options",
+    "outputModeHeading": "Output mode",
+    "modeParagraphs": "Clean paragraphs",
+    "modeLines": "One cue per line",
+    "modeMarkdown": "Markdown transcript",
+    "cleaningHeading": "Cleaning rules",
+    "optStripTags": "Strip HTML, VTT, and ASS formatting tags",
+    "optRemoveSoundCues": "Remove sound cues ([music], (applause), ♪)",
+    "optDeduplicateRolling": "Deduplicate rolling YouTube auto-captions",
+    "optKeepSpeakers": "Keep speaker prefixes (HOST:, >>)",
+    "optIncludeTimestamps": "Add light timestamps per paragraph ([00:00])",
+    "optMergeParagraphs": "Merge cues into readable paragraphs",
+    "optBreakOnSentence": "Start a new paragraph after sentence endings",
+    "pauseThresholdLabel": "Paragraph pause threshold",
+    "unitSec": "s",
+    "unitMin": "min",
+    "outputHeading": "Clean transcript",
+    "emptyPrompt": "Paste subtitles or upload a .srt, .vtt, .sbv, .ass, or .ssa file to generate a clean transcript.",
+    "emptyOutput": "No spoken text remained after applying the current cleaning rules. Try turning off sound cue removal.",
+    "statFormat": "Detected format",
+    "statCuesParsed": "Cues parsed",
+    "statWords": "Words (output)",
+    "statReadingTime": "Reading time (200 WPM)",
+    "statCuesRemoved": "Cues removed",
+    "statDuplicatesRemoved": "Repeated lines cut",
+    "statParagraphs": "Blocks",
+    "readingTimeLessThanMin": "< 1 min ({seconds} s)",
+    "formatSrt": "SRT",
+    "formatVtt": "WebVTT",
+    "formatSbv": "SBV",
+    "formatAss": "ASS / SSA",
+    "warningHeading": "Skipped blocks",
+    "warningBlock": "Block",
+    "warningMissingTiming": "Missing valid timing line.",
+    "warningMalformedTimestamp": "Invalid timestamp format.",
+    "warningInvalidRange": "End time must be later than start time.",
+    "warningEmptyCue": "Cue contains no text.",
+    "errorEmptyInput": "Enter or load subtitle content before converting.",
+    "errorInputTooLarge": "Subtitle input exceeds the 2 MB limit.",
+    "errorNoValidCues": "No valid SRT, WebVTT, SBV, or ASS cues were found.",
+    "errorInvalidPause": "Pause threshold must be a number between 0 and 60 seconds.",
+    "errorFileRead": "Could not read the selected file. Please use a UTF-8 subtitle or text file."
+  }
+}

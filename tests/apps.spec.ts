@@ -1186,6 +1186,72 @@ test('normal distribution visualizer shows 68.27% rule and SVG bell curve', asyn
   const file = await download(page, /Download \.csv/i);
   expect(file.length).toBeGreaterThan(50);
 });
+test('pdf page reorder creates sample 6-page PDF, reverses, and downloads valid PDF', async ({
+  page,
+}) => {
+  await open(page, '/pdf-page-reorder');
+  await page.getByRole('button', { name: /Create sample 6-page PDF/i }).click();
+  await expect(page.locator('.stat').first()).toContainText('6');
+  await expect(page.locator('.stat').nth(1)).toContainText('6');
+  await page.getByRole('button', { name: /Reverse order/i }).click();
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: /Export & download PDF/i }).click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 5).toString()).toBe('%PDF-');
+});
+test('image to ascii art renders sample canvas ASCII preview and downloads .txt', async ({
+  page,
+}) => {
+  await open(page, '/image-to-ascii-art');
+  await expect(page.locator('.stat').first()).toContainText('64');
+  await expect(page.locator('pre.output').first()).toBeVisible();
+  const file = await download(page, /Download \.txt/i);
+  expect(file.length).toBeGreaterThan(100);
+});
+test('subtitle to transcript cleans sample SRT and downloads .txt', async ({ page }) => {
+  await open(page, '/subtitle-to-transcript');
+  await expect(page.locator('.stat').first()).toContainText('SRT');
+  await expect(page.locator('.stat').nth(1)).toContainText('7');
+  await expect(page.locator('.stat').nth(2)).toContainText('27');
+  const file = await download(page, /Download \.txt/i);
+  expect(file.length).toBeGreaterThan(30);
+});
+test('guitar fretboard visualizer shows A minor pentatonic and SVG fretboard', async ({ page }) => {
+  await open(page, '/guitar-fretboard-visualizer');
+  await expect(page.locator('.stat').first()).toContainText('A:');
+  await expect(page.locator('.stat').nth(1)).toContainText('5');
+  await expect(page.locator('.stat').nth(3)).toContainText('42');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+});
+test('mock data generator builds deterministic rows and downloads JSON', async ({ page }) => {
+  await open(page, '/mock-data-generator');
+  await expect(page.locator('.stat').first()).toContainText('10');
+  await expect(page.locator('pre.output').first()).toBeVisible();
+  const file = await download(page, /Download \.json/i);
+  expect(file.toString()).toContain('example.');
+});
+test('svg noise generator builds fractalNoise markup and downloads .svg', async ({ page }) => {
+  await open(page, '/svg-noise-generator');
+  await expect(page.locator('.stat').first()).toContainText('fractalNoise');
+  await expect(page.locator('pre.output').first()).toContainText('feTurbulence');
+  const file = await download(page, /Download \.svg/i);
+  expect(file.toString()).toContain('<svg');
+});
+test('social char counter shows live multi-platform limits and thread splitter', async ({ page }) => {
+  await open(page, '/social-char-counter');
+  await expect(page.getByRole('progressbar', { name: /X \/ Twitter/i })).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: /Bluesky/i })).toBeVisible();
+  await page.getByRole('button', { name: /Thread splitter/i }).click();
+  await expect(page.getByRole('button', { name: /Copy thread/i })).toBeVisible();
+});
+test('paper size comparator compares A4 vs US Letter with SVG overlay and CSV', async ({ page }) => {
+  await open(page, '/paper-size-comparator');
+  await expect(page.locator('.stat').first()).toContainText('210');
+  await expect(page.locator('.stat').nth(2)).toContainText('96.7');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.toString()).toContain('A4');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
