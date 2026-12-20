@@ -567,8 +567,8 @@ export function mixNoiseStereo(
   }
 
   const filters = clampFilterPair(config.highPassHz, config.lowPassHz);
-  let filteredL = widenedL;
-  let filteredR = widenedR;
+  let filteredL: Float32Array = widenedL;
+  let filteredR: Float32Array = widenedR;
 
   if (filters.highPassHz > MIN_HIGH_PASS_HZ) {
     filteredL = applyBiquadHighPass(filteredL, filters.highPassHz, sampleRate);

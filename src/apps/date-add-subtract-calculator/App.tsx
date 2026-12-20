@@ -140,7 +140,7 @@ function getChainUnitMax(unit: ChainUnit): number {
 }
 
 function buildSummary(
-  lang: string,
+  lang: AppProps['lang'],
   ui: Record<string, string>,
   res: CalendarCompoundResult | BusinessDaysResult | ChainCalculationResult,
 ): string {
