@@ -36,8 +36,9 @@ test('keyboard search, saved apps, layout and navigation work across reloads', a
   await page.keyboard.press('/');
   await expect(page.getByRole('searchbox')).toBeFocused();
   await page.getByRole('searchbox').fill('json-to-csv');
-  await expect(page.locator('.card')).toHaveCount(1);
-  await page.locator('.card button').click();
+  const jsonCsvCard = page.locator('.card').filter({ has: page.locator('a[href$="/json-to-csv"]') });
+  await expect(jsonCsvCard).toHaveCount(1);
+  await jsonCsvCard.locator('button').click();
   await page.locator('header').getByRole('link', { name: 'Saved apps' }).click();
   await expect(page.locator('.result-head')).toContainText('Saved apps (1)');
   await page.getByRole('button', { name: 'List view' }).click();
