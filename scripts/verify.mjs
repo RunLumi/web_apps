@@ -188,6 +188,7 @@ for (const lang of activeLocales) {
         const ref = attrs[key];
         if (!ref || ref.startsWith('#') || ref === origin) continue;
         if (path === '' && tag === 'a' && key === 'href' && ref === 'https://policies.google.com/privacy') continue;
+        if (tag === 'img' && key === 'src' && ref.startsWith('data:image/svg+xml;charset=utf-8,')) continue;
         const target = new URL(ref, canonical);
         assert(
           target.origin === origin &&
