@@ -1,0 +1,83 @@
+{
+  "name": "SQL Formatter & Beautifier",
+  "title": "SQL Formatter & Beautifier for PostgreSQL, MySQL & SQLite",
+  "summary": "Format, minify, convert identifier quotes, and lint PostgreSQL, MySQL, and SQLite queries locally with full string, comment, and dollar-quote safety.",
+  "description": "Beautify complex CTEs, window functions, joins, and DDL schemas for PostgreSQL, MySQL, and SQLite right in your browser. Supports leading or trailing commas, keyword casing, minification, dialect quote conversion, and instant lint checks for missing WHERE clauses or unbalanced parentheses.",
+  "keywords": "sql formatter beautifier postgres postgresql mysql sqlite minify lint cte window function leading comma",
+  "steps": [
+    "Paste your SQL query or load one of the PostgreSQL CTE, MySQL multi-join, or SQLite DDL starter presets.",
+    "Choose the SQL dialect, keyword casing, indentation, leading or trailing commas, clause breaks, or single-line minify mode.",
+    "Review the formatted SQL, query stats, and lint warnings for SELECT *, missing WHERE clauses, or unclosed tokens, then copy or download the .sql file."
+  ],
+  "example": "Formatting \"select id, email from users where active = true and id = $1; delete from sessions;\" in PostgreSQL mode with UPPERCASE keywords, 2-space indent, and trailing commas outputs 8 neatly indented lines, reports 2 statements, 2 table/JOIN references, 1 parameter ($1), and 0 subqueries, and raises 1 warning because \"DELETE FROM sessions;\" has no WHERE clause.",
+  "faqs": [
+    {
+      "q": "Does formatting change text inside string literals, comments, or PostgreSQL $$ bodies?",
+      "a": "No. The tokenizer recognizes single-quoted strings with escaped quotes (including PostgreSQL E'...' strings), double-quoted/backtick/[bracket] identifiers, -- / # line comments, /* */ block comments (nested in PostgreSQL), and $$ or $tag$ dollar-quoted bodies so their contents remain untouched."
+    },
+    {
+      "q": "What is the difference between trailing commas and leading commas?",
+      "a": "Trailing commas place the comma at the end of each line (col_a, followed by col_b), matching most SQL guides. Leading commas place the comma at the start of the next line (, col_b), making it easy to spot missing separators or comment out individual columns during debugging."
+    },
+    {
+      "q": "How do the built-in SQL lint warnings protect my database?",
+      "a": "Before you paste a query into a production client, the linter scans the token stream for DELETE FROM or UPDATE statements without a top-level WHERE clause, flags SELECT * projections (while allowing COUNT(*)), and catches unbalanced parentheses or unclosed strings, comments, identifiers, and dollar-quoted blocks."
+    }
+  ],
+  "ui": {
+    "presetsLabel": "Starter presets",
+    "presetPostgres": "Postgres CTE + $$",
+    "presetMysql": "MySQL Joins",
+    "presetSqlite": "SQLite DDL",
+    "dialectLabel": "SQL dialect",
+    "dialectPostgres": "PostgreSQL",
+    "dialectMysql": "MySQL",
+    "dialectSqlite": "SQLite",
+    "keywordCaseLabel": "Keyword case",
+    "caseUpper": "UPPERCASE",
+    "caseLower": "lowercase",
+    "casePreserve": "Preserve",
+    "indentLabel": "Indentation",
+    "indent2": "2 spaces",
+    "indent4": "4 spaces",
+    "indentTab": "Tabs",
+    "commaStyleLabel": "Comma style",
+    "commaTrailing": "Trailing (a,)",
+    "commaLeading": "Leading (, b)",
+    "majorClauseNewlinesLabel": "Newline before major clauses",
+    "minifyLabel": "Minify to single line",
+    "blankLineLabel": "Blank line between statements",
+    "convertQuotesButton": "Convert quotes to dialect",
+    "clear": "Clear",
+    "inputLabel": "SQL input",
+    "inputPlaceholder": "Paste PostgreSQL, MySQL, or SQLite statements here...",
+    "privacyNote": "All tokenizing, formatting, quote conversion, and linting run locally in your browser with zero uploads.",
+    "statStatements": "Statements",
+    "statTables": "Tables / JOINs",
+    "statSubqueries": "Subqueries",
+    "statParams": "Parameters",
+    "statLines": "Lines (in → out)",
+    "outputHeading": "Formatted SQL",
+    "emptyPrompt": "Enter or paste SQL on the left to format and lint it.",
+    "useOutputButton": "Send Output → Input",
+    "lintHeading": "Quick SQL lint",
+    "lintClean": "No syntax or safety warnings detected.",
+    "lintIssuesCount": "{count} issue(s) found",
+    "lintColSeverity": "Level",
+    "lintColLocation": "Location",
+    "lintColMessage": "Message",
+    "severityError": "Error",
+    "severityWarning": "Warning",
+    "errorLimit": "Input exceeds the 200,000-character limit.",
+    "issueUnbalancedParenOpen": "Unclosed opening parenthesis '('.",
+    "issueUnbalancedParenClose": "Unexpected closing parenthesis ')'.",
+    "issueUnclosedString": "Unclosed single-quoted string literal.",
+    "issueUnclosedComment": "Unclosed block comment (/* ... */).",
+    "issueUnclosedIdent": "Unclosed quoted identifier.",
+    "issueUnclosedDollar": "Unclosed dollar-quoted body ($$ ... $$).",
+    "issueSelectStar": "Avoid SELECT *; list explicit columns instead.",
+    "issueDeleteWithoutWhere": "DELETE FROM statement has no WHERE clause.",
+    "issueUpdateWithoutWhere": "UPDATE statement has no WHERE clause.",
+    "locationFormat": "Line {line}:{col}"
+  }
+}

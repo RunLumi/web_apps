@@ -1,0 +1,83 @@
+{
+  "name": "Định dạng & Làm đẹp SQL",
+  "title": "Công cụ định dạng & làm đẹp SQL (PostgreSQL, MySQL, SQLite)",
+  "summary": "Định dạng, nén một dòng, chuyển dấu ngoặc định danh và kiểm tra lỗi nhanh cho truy vấn PostgreSQL, MySQL và SQLite ngay tại trình duyệt.",
+  "description": "Làm đẹp truy vấn CTE, hàm cửa sổ, JOIN và schema DDL cho PostgreSQL, MySQL và SQLite hoàn toàn ngoại tuyến. Hỗ trợ dấu phẩy đầu/cuối dòng, đổi kiểu chữ từ khóa, rút gọn SQL, chuyển đổi dấu trích dẫn và cảnh báo thiếu WHERE hoặc lệch ngoặc.",
+  "keywords": "định dạng sql format sql làm đẹp sql postgres postgresql mysql sqlite minify lint cte dấu phẩy đầu dòng",
+  "steps": [
+    "Dán câu lệnh SQL của bạn hoặc chọn nhanh một mẫu có sẵn: PostgreSQL CTE, MySQL Joins hoặc SQLite DDL.",
+    "Chọn hệ quản trị (dialect), kiểu chữ hoa/thường cho từ khóa, độ thụt lề, dấu phẩy cuối hoặc đầu dòng, ngắt mệnh đề chính hay nén thành một dòng.",
+    "Xem mã SQL đã làm đẹp, thống kê truy vấn và các cảnh báo như SELECT *, thiếu WHERE hoặc ngoặc chưa đóng, sau đó sao chép hoặc tải tệp .sql."
+  ],
+  "example": "Khi định dạng \"select id, email from users where active = true and id = $1; delete from sessions;\" ở chế độ PostgreSQL với từ khóa IN HOA, thụt lề 2 dấu cách và dấu phẩy cuối dòng, kết quả gồm 8 dòng gọn gàng, thống kê 2 câu lệnh, 2 tham chiếu bảng/JOIN, 1 tham số ($1), 0 truy vấn con và bật 1 cảnh báo vì \"DELETE FROM sessions;\" thiếu mệnh đề WHERE.",
+  "faqs": [
+    {
+      "q": "Việc định dạng có làm thay đổi nội dung bên trong chuỗi, chú thích hay khối $$ của PostgreSQL không?",
+      "a": "Không. Bộ tách token nhận diện chính xác chuỗi nháy đơn có ký tự thoát (kể cả E'...' của PostgreSQL), định danh bọc trong \", ` hoặc [ ], chú thích dòng -- / #, chú thích khối /* */ (hỗ trợ lồng nhau trong PostgreSQL) và thân hàm $$ hoặc $tag$, nên giữ nguyên toàn bộ nội dung bên trong."
+    },
+    {
+      "q": "Dấu phẩy cuối dòng (trailing) khác gì dấu phẩy đầu dòng (leading)?",
+      "a": "Dấu phẩy cuối dòng đặt dấu phẩy ngay sau mỗi cột (col_a, rồi xuống dòng col_b) theo thói quen phổ biến. Dấu phẩy đầu dòng đưa dấu phẩy sang đầu dòng kế tiếp (, col_b), giúp dễ phát hiện thiếu dấu phẩy và tiện chú thích tạm một cột khi gỡ lỗi."
+    },
+    {
+      "q": "Cảnh báo lint nhanh giúp tránh rủi ro gì cho cơ sở dữ liệu?",
+      "a": "Trước khi chạy truy vấn trên hệ thống thật, bộ kiểm tra sẽ phát hiện câu lệnh DELETE FROM hoặc UPDATE thiếu WHERE ở cấp cao nhất, nhắc nhở khi dùng SELECT * (vẫn cho phép COUNT(*)) và chỉ ra chính xác vị trí ngoặc lệch hoặc chuỗi, chú thích, định danh, khối $$ chưa đóng."
+    }
+  ],
+  "ui": {
+    "presetsLabel": "Mẫu khởi tạo",
+    "presetPostgres": "Postgres CTE + $$",
+    "presetMysql": "MySQL Joins",
+    "presetSqlite": "SQLite DDL",
+    "dialectLabel": "Hệ SQL (dialect)",
+    "dialectPostgres": "PostgreSQL",
+    "dialectMysql": "MySQL",
+    "dialectSqlite": "SQLite",
+    "keywordCaseLabel": "Kiểu chữ từ khóa",
+    "caseUpper": "IN HOA",
+    "caseLower": "chữ thường",
+    "casePreserve": "Giữ nguyên",
+    "indentLabel": "Thụt lề",
+    "indent2": "2 dấu cách",
+    "indent4": "4 dấu cách",
+    "indentTab": "Tab",
+    "commaStyleLabel": "Vị trí dấu phẩy",
+    "commaTrailing": "Cuối dòng (a,)",
+    "commaLeading": "Đầu dòng (, b)",
+    "majorClauseNewlinesLabel": "Xuống dòng trước mệnh đề chính",
+    "minifyLabel": "Nén gọn thành một dòng",
+    "blankLineLabel": "Dòng trống giữa các câu lệnh",
+    "convertQuotesButton": "Chuyển ngoặc theo hệ SQL",
+    "clear": "Xóa",
+    "inputLabel": "Mã SQL đầu vào",
+    "inputPlaceholder": "Dán câu lệnh PostgreSQL, MySQL hoặc SQLite vào đây...",
+    "privacyNote": "Toàn bộ quá trình tách token, định dạng, chuyển dấu ngoặc và kiểm tra lỗi diễn ra cục bộ trên trình duyệt, không gửi dữ liệu lên máy chủ.",
+    "statStatements": "Câu lệnh",
+    "statTables": "Bảng / JOIN",
+    "statSubqueries": "Truy vấn con",
+    "statParams": "Tham số",
+    "statLines": "Dòng (vào → ra)",
+    "outputHeading": "SQL đã định dạng",
+    "emptyPrompt": "Nhập hoặc dán mã SQL bên trái để làm đẹp và kiểm tra lỗi.",
+    "useOutputButton": "Đưa đầu ra → đầu vào",
+    "lintHeading": "Kiểm tra nhanh SQL",
+    "lintClean": "Không phát hiện lỗi cú pháp hay cảnh báo an toàn nào.",
+    "lintIssuesCount": "Phát hiện {count} vấn đề",
+    "lintColSeverity": "Mức độ",
+    "lintColLocation": "Vị trí",
+    "lintColMessage": "Chi tiết",
+    "severityError": "Lỗi",
+    "severityWarning": "Cảnh báo",
+    "errorLimit": "Dữ liệu vượt quá giới hạn 200.000 ký tự.",
+    "issueUnbalancedParenOpen": "Dấu ngoặc mở '(' chưa được đóng.",
+    "issueUnbalancedParenClose": "Thừa dấu ngoặc đóng ')'.",
+    "issueUnclosedString": "Chuỗi nháy đơn chưa được đóng.",
+    "issueUnclosedComment": "Chú thích khối (/* ... */) chưa được đóng.",
+    "issueUnclosedIdent": "Định danh có dấu trích dẫn chưa được đóng.",
+    "issueUnclosedDollar": "Khối dollar-quote ($$ ... $$) chưa được đóng.",
+    "issueSelectStar": "Nên tránh SELECT *; hãy liệt kê rõ các cột cần lấy.",
+    "issueDeleteWithoutWhere": "Câu lệnh DELETE FROM không có mệnh đề WHERE.",
+    "issueUpdateWithoutWhere": "Câu lệnh UPDATE không có mệnh đề WHERE.",
+    "locationFormat": "Dòng {line}:{col}"
+  }
+}

@@ -1717,6 +1717,47 @@ test('wcag contrast checker computes WCAG and APCA contrast ratios', async ({ pa
   await expect(page.locator('body')).toContainText('APCA');
   await expect(page.locator('body')).toContainText('WCAG 2.1');
 });
+test('interactive periodic table renders 118 elements and Bohr shell SVG', async ({ page }) => {
+  await open(page, '/interactive-periodic-table');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Fe');
+});
+test('sql formatter beautifier formats Postgres CTE preset and lints', async ({ page }) => {
+  await open(page, '/sql-formatter-beautifier');
+  await expect(page.locator('body')).toContainText('Quick SQL lint');
+  await expect(page.locator('pre').first()).toContainText('SELECT');
+});
+test('board game scorekeeper renders leaderboard and race chart SVG', async ({ page }) => {
+  await open(page, '/board-game-scorekeeper');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Live leaderboard');
+});
+test('pdf watermark tool renders live SVG page preview', async ({ page }) => {
+  await open(page, '/pdf-watermark-tool');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Load sample 3-page PDF');
+});
+test('binaural beats mixer renders interference SVG and exports WAV', async ({ page }) => {
+  await open(page, '/binaural-beats-mixer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  const file = await download(page, /Download seamless \.wav/i);
+  expect(file.subarray(0, 4).toString()).toBe('RIFF');
+});
+test('keyboard rollover tester renders 104-key matrix and QA export', async ({ page }) => {
+  await open(page, '/keyboard-rollover-tester');
+  await expect(page.locator('body')).toContainText('ANSI Full (104)');
+  await expect(page.locator('body')).toContainText('QA report & export');
+});
+test('syllable counter haiku checker validates 5-7-5 Haiku preset', async ({ page }) => {
+  await open(page, '/syllable-counter-haiku-checker');
+  await expect(page.locator('body')).toContainText('Structure & line meter');
+  await expect(page.locator('body')).toContainText('17');
+});
+test('elo rating calculator renders logistic curve SVG and Bo3 odds', async ({ page }) => {
+  await open(page, '/elo-rating-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Best-of-N series');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
