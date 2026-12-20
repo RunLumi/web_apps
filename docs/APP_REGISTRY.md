@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 116 |
+| Published apps | 124 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 116 |
-| Ideas without a mapped shipped app | 384 |
+| Ideas related to shipped apps | 124 |
+| Ideas without a mapped shipped app | 376 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -143,6 +143,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Pure tone & frequency generator | [/tone-generator](https://runlumi.app/webapps/tone-generator) · [manifest](../src/apps/tone-generator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#130](#idea-130) |
 | Graph paper & dot grid PDF | [/graph-paper-pdf](https://runlumi.app/webapps/graph-paper-pdf) · [manifest](../src/apps/graph-paper-pdf/meta.ts) | PDF & documents | Published | EN, VI | [#45](#idea-45) |
 | Garden plant spacing planner | [/garden-spacing-planner](https://runlumi.app/webapps/garden-spacing-planner) · [manifest](../src/apps/garden-spacing-planner/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#393](#idea-393) |
+| Simple cash receipt generator | [/cash-receipt-generator](https://runlumi.app/webapps/cash-receipt-generator) · [manifest](../src/apps/cash-receipt-generator/meta.ts) | Timers & productivity | Published | EN, VI | [#35](#idea-35) |
+| Circle profile picture cropper | [/circle-pfp-cropper](https://runlumi.app/webapps/circle-pfp-cropper) · [manifest](../src/apps/circle-pfp-cropper/meta.ts) | Images & graphics | Published | EN, VI | [#59](#idea-59) |
+| YouTube timestamp validator | [/youtube-timestamp-validator](https://runlumi.app/webapps/youtube-timestamp-validator) · [manifest](../src/apps/youtube-timestamp-validator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#126](#idea-126) |
+| Interval & ear training drill | [/interval-ear-trainer](https://runlumi.app/webapps/interval-ear-trainer) · [manifest](../src/apps/interval-ear-trainer/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#143](#idea-143) |
+| CSV to JSON / SQL converter | [/csv-to-json-sql](https://runlumi.app/webapps/csv-to-json-sql) · [manifest](../src/apps/csv-to-json-sql/meta.ts) | Unit & time converters | Published | EN, VI | [#156](#idea-156) |
+| Find & replace text with regex | [/regex-find-replace](https://runlumi.app/webapps/regex-find-replace) · [manifest](../src/apps/regex-find-replace/meta.ts) | Text & writing | Published | EN, VI | [#257](#idea-257) |
+| Word frequency & n-gram analyzer | [/word-frequency-analyzer](https://runlumi.app/webapps/word-frequency-analyzer) · [manifest](../src/apps/word-frequency-analyzer/meta.ts) | Text & writing | Published | EN, VI | [#272](#idea-272) |
+| Options P/L payoff calculator | [/options-payoff-calculator](https://runlumi.app/webapps/options-payoff-calculator) · [manifest](../src/apps/options-payoff-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#315](#idea-315) |
 
 ## Idea backlog
 
@@ -193,7 +201,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-32"></a>32 | Client-Side PDF Encrypt / Password Protect | Idea | Not built |
 | <a id="idea-33"></a>33 | Free No-Signup Invoice PDF Generator | Idea | Not built |
 | <a id="idea-34"></a>34 | Freelance Estimate & Quote PDF Maker | Idea | Not built |
-| <a id="idea-35"></a>35 | Simple Cash Receipt Generator | Idea | Not built |
+| <a id="idea-35"></a>35 | Simple Cash Receipt Generator | [Covered](../src/apps/cash-receipt-generator/meta.ts) — itemized receipt builder, number-to-words summary, tax/discount/change math, live preview, and client-side lazy `pdf-lib` export | EN, VI |
 | <a id="idea-36"></a>36 | Packing Slip & Shipping Label Creator | Idea | Not built |
 | <a id="idea-37"></a>37 | Purchase Order PDF Builder | Idea | Not built |
 | <a id="idea-38"></a>38 | Minimalist ATS Resume PDF Builder (Markdown/Form) | Idea | Not built |
@@ -222,7 +230,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-56"></a>56 | Bulk Image Resizer by Pixels or Percentage | Idea | Not built |
 | <a id="idea-57"></a>57 | Resize Image to Exact KB (e.g., Under 50KB / 200KB) | Idea | Not built |
 | <a id="idea-58"></a>58 | Passport & Visa Photo Cropper + 4x6 Print Sheet Maker | Idea | Not built |
-| <a id="idea-59"></a>59 | Circle Profile Picture (PFP) Cropper with Border | Idea | Not built |
+| <a id="idea-59"></a>59 | Circle Profile Picture (PFP) Cropper with Border | [Covered](../src/apps/circle-pfp-cropper/meta.ts) — interactive Canvas circular crop with zoom/pan/rotate/flip, solid/gradient/ring borders, social previews, and PNG/WebP export | EN, VI |
 | <a id="idea-60"></a>60 | Instagram Carousel Seamless Image Splitter | Idea | Not built |
 | <a id="idea-61"></a>61 | Instagram 3x3 Grid Photo Splitter | Idea | Not built |
 | <a id="idea-62"></a>62 | Add Blurred Background (4:3 to 9:16 Vertical Converter) | Idea | Not built |
@@ -294,7 +302,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-123"></a>123 | Merge Two SRT Files into Dual-Language Subtitles | [Covered](../src/apps/dual-subtitle-merger/meta.ts) — Covered by the shipped dual-language SRT/VTT merger (overlap/timeline matching, offset shift, italic/color tags & local file import). | EN, VI in existing tool |
 | <a id="idea-124"></a>124 | Strip Timestamps from Subtitles to Clean Transcript | Idea | Not built |
 | <a id="idea-125"></a>125 | Podcast Chapter Timestamp Formatter | [Covered](../src/apps/podcast-chapter-formatter/meta.ts) — Covered by the shipped podcast chapter timestamp formatter (YouTube, Podcasting 2.0 JSON, Podlove XML, Markdown, offset & validation). | EN, VI in existing tool |
-| <a id="idea-126"></a>126 | YouTube Description Timestamp Validator & Generator | Idea | Not built |
+| <a id="idea-126"></a>126 | YouTube Description Timestamp Validator & Generator | [Covered](../src/apps/youtube-timestamp-validator/meta.ts) — validates YouTube chapter rules, timeline preview, auto-fix/shift/sort, and TXT/CSV export | EN, VI |
 | <a id="idea-127"></a>127 | Online Metronome with Subdivision & Accent Controls | Idea | Not built |
 | <a id="idea-128"></a>128 | Tap Tempo BPM Counter & Delay-ms Calculator | [Covered](../src/apps/tap-tempo-bpm/meta.ts) — Covered by the shipped tap tempo BPM counter & delay-ms/Hz calculator (Web Audio metronome, straight/dotted/triplet table & presets). | EN, VI in existing tool |
 | <a id="idea-129"></a>129 | Chromatic Instrument Tuner (Guitar/Ukulele/Violin) | Idea | Not built |
@@ -311,7 +319,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-140"></a>140 | Guitar Fretboard Scale & Chord Visualizer | Idea | Not built |
 | <a id="idea-141"></a>141 | Circle of Fifths Interactive Explorer | Idea | Not built |
 | <a id="idea-142"></a>142 | Transpose Song Chords Up/Down Semitones | [Covered](../src/apps/chord-transposer/meta.ts) — Covered by the shipped Chord transposer | EN, VI in existing tool |
-| <a id="idea-143"></a>143 | Interval & Ear Training Audio Drill | Idea | Not built |
+| <a id="idea-143"></a>143 | Interval & Ear Training Audio Drill | [Covered](../src/apps/interval-ear-trainer/meta.ts) — 13 intervals with Web Audio playback, difficulty presets, song hints, session stats, and reference keyboard | EN, VI |
 | <a id="idea-144"></a>144 | Polyrhythm Visualizer & Audio Loop Player | Idea | Not built |
 | <a id="idea-145"></a>145 | Morse Code Audio Player & Flashing Light Translator | Idea | Not built |
 | <a id="idea-146"></a>146 | DTMF Phone Keypad Tone Generator | Idea | Not built |
@@ -329,7 +337,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-153"></a>153 | JSON to TypeScript Interface / Zod Schema Generator | [Covered](../src/apps/json-to-typescript/meta.ts) — Covered by the shipped JSON to TypeScript & Zod schema generator (interface, type, Zod, optional/nullable array inference & `.ts` export). | EN, VI in existing tool |
 | <a id="idea-154"></a>154 | JSON to Go Struct / Rust Serde Struct Converter | [Covered](../src/apps/json-to-go-rust/meta.ts) — Covered by the shipped JSON to Go struct & Rust Serde code generator (initialisms, `omitempty`, `serde(rename)`, `Option<T>` & `.go`/`.rs` export). | EN, VI in existing tool |
 | <a id="idea-155"></a>155 | JSON to CSV / Excel Table Converter | [Related](../src/apps/json-to-csv/meta.ts) — Related; CSV exists, native Excel export remains unbuilt | EN, VI in existing tool; remainder not built |
-| <a id="idea-156"></a>156 | CSV to JSON / SQL Insert Statement Converter | Idea | Not built |
+| <a id="idea-156"></a>156 | CSV to JSON / SQL Insert Statement Converter | [Covered](../src/apps/csv-to-json-sql/meta.ts) — RFC 4180 CSV/TSV parser, type inference, JSON array/matrix/keyed and multi-dialect SQL INSERT/DDL output | EN, VI |
 | <a id="idea-157"></a>157 | CSV Column Filter, Deduplicator & Sorter (Large Local Files) | Idea | Not built |
 | <a id="idea-158"></a>158 | YAML to JSON & JSON to YAML Converter | Idea | Not built |
 | <a id="idea-159"></a>159 | TOML to JSON / YAML Converter | Idea | Not built |
@@ -440,7 +448,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-254"></a>254 | Case Converter (Title, Sentence, camelCase, snake_case, kebab-case) | Idea | Not built |
 | <a id="idea-255"></a>255 | Remove Duplicate Lines & Sort List Alphabetically | [Covered](../src/apps/dedupe-sort-lines/meta.ts) — Covered by the shipped Dedupe & sort lines tool | EN, VI in existing tool |
 | <a id="idea-256"></a>256 | Remove Extra Spaces, Tabs & Blank Line Breaks | Idea | Not built |
-| <a id="idea-257"></a>257 | Find & Replace Text with Regex Support | Idea | Not built |
+| <a id="idea-257"></a>257 | Find & Replace Text with Regex Support | [Covered](../src/apps/regex-find-replace/meta.ts) — plain/regex find & replace, flags, multi-step rule chains, presets, safe match highlighting, and TXT export | EN, VI |
 | <a id="idea-258"></a>258 | Add Prefix / Suffix to Every Line in Bulk | Idea | Not built |
 | <a id="idea-259"></a>259 | Extract All Email Addresses from Raw Text | Idea | Not built |
 | <a id="idea-260"></a>260 | Extract All URLs & Domains from Raw Text | [Covered](../src/apps/url-extractor/meta.ts) — Covered by the shipped URL & domain extractor (UTM stripping, dedupe, domain stats & CSV/Markdown export). | EN, VI in existing tool |
@@ -455,7 +463,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-269"></a>269 | Compare Two Lists (Find Intersection, Union & Differences) | [Covered](../src/apps/list-comparator/meta.ts) — Covered by the shipped list comparator (A−B, B−A, intersection, union, symmetric diff, Jaccard & CSV export). | EN, VI in existing tool |
 | <a id="idea-270"></a>270 | Column-to-Comma-Separated List Converter (for SQL `IN` Clauses) | Idea | Not built |
 | <a id="idea-271"></a>271 | Shuffle Lines & Random Line Picker | Idea | Not built |
-| <a id="idea-272"></a>272 | Word Frequency & N-Gram Density Analyzer | Idea | Not built |
+| <a id="idea-272"></a>272 | Word Frequency & N-Gram Density Analyzer | [Covered](../src/apps/word-frequency-analyzer/meta.ts) — Unicode 1–4 gram analyzer, EN/VI stop words, SEO density toggle, sortable table, and CSV/JSON export | EN, VI |
 | <a id="idea-273"></a>273 | Lorem Ipsum & Niche Placeholder Text Generator | Idea | Not built |
 | <a id="idea-274"></a>274 | Roman Numeral to Arabic Number Converter | Idea | Not built |
 | <a id="idea-275"></a>275 | Number to English Words Speller (Check Writing Helper) | [Covered](../src/apps/number-to-words/meta.ts) — Covered by the shipped BigInt number-to-English-words speller (check writing, currency, cardinal & ordinal modes). | EN, VI in existing tool |
@@ -503,7 +511,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-312"></a>312 | Inflation Purchasing Power Calculator | Idea | Not built |
 | <a id="idea-313"></a>313 | Dividend Reinvestment (DRIP) Income Projector | Idea | Not built |
 | <a id="idea-314"></a>314 | Stock Average Down / Cost Basis Calculator | Idea | Not built |
-| <a id="idea-315"></a>315 | Options Profit/Loss Payoff Diagram Calculator | Idea | Not built |
+| <a id="idea-315"></a>315 | Options Profit/Loss Payoff Diagram Calculator | [Covered](../src/apps/options-payoff-calculator/meta.ts) — exact piecewise-linear multi-leg payoff solver, 11 strategy presets, SVG diagram, breakevens, and CSV export | EN, VI |
 | <a id="idea-316"></a>316 | Hourly Wage to Annual Salary Converter (with PTO/Holidays) | [Covered](../src/apps/salary-hourly-converter/meta.ts) — Covered by the shipped 7-period salary/hourly converter (unpaid/paid PTO, effective worked rate & CSV export). | EN, VI in existing tool |
 | <a id="idea-317"></a>317 | Freelance Day-Rate & Billable-Hour Calculator | [Covered](../src/apps/freelance-rate-calculator/meta.ts) — Covered by the shipped freelance hourly/day-rate calculator (forward & reverse modes, utilization matrix & CSV export). | EN, VI in existing tool |
 | <a id="idea-318"></a>318 | Contractor vs. W-2 Full-Time Offer Comparator | Idea | Not built |
