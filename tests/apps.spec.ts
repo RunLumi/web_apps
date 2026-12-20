@@ -1393,6 +1393,71 @@ test('world clock meeting planner renders 4-city overlap heatmap and exports .ic
   const file = await download(page, /Download \.ics/i);
   expect(file.toString()).toContain('BEGIN:VCALENDAR');
 });
+test('ats resume builder checks sample resume and exports valid PDF', async ({ page }) => {
+  await open(page, '/ats-resume-builder');
+  await expect(page.locator('.stat').first()).toContainText('359');
+  await expect(page.locator('.stat').nth(3)).toContainText('8 / 8');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 5).toString()).toBe('%PDF-');
+});
+test('ambient soundscape mixer loads Rainy Study scene and snapshot code', async ({ page }) => {
+  await open(page, '/ambient-soundscape-mixer');
+  await expect(page.locator('.stat').first()).toContainText('5/8');
+  await expect(page.locator('.stat').nth(2)).toContainText(/Rainy Study/i);
+  await expect(page.locator('code.output').first()).toContainText('LUMI-MIX1:');
+});
+test('email address extractor deduplicates sample emails and exports CSV', async ({ page }) => {
+  await open(page, '/email-address-extractor');
+  await expect(page.locator('.stat').first()).toContainText('7');
+  await expect(page.locator('.stat').nth(2)).toContainText('3');
+  await expect(page.locator('.stat').nth(3)).toContainText('4');
+  await page.getByRole('button', { name: /^CSV$/i }).click();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.toString()).toContain('@');
+});
+test('diceware passphrase generator creates 62-bit passphrases offline', async ({ page }) => {
+  await open(page, '/diceware-passphrase-generator');
+  await expect(page.locator('.stat').first()).toContainText('62.0');
+  await expect(page.locator('.stat').nth(1)).toContainText('1,296');
+  await page.locator('#dw-tab-manual').click();
+  await page.getByRole('button', { name: /Load 6 sample rolls/i }).click();
+  await expect(page.locator('#dw-output-panel')).toContainText('acorn');
+});
+test('compound interest visualizer computes $300,850.72 and renders SVG area chart', async ({
+  page,
+}) => {
+  await open(page, '/compound-interest-visualizer');
+  await expect(page.locator('.stat').first()).toContainText('300,850.72');
+  await expect(page.locator('.stat').nth(2)).toContainText('183,600.45');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.toString()).toContain('300850');
+});
+test('fire retirement calculator computes $1M FIRE target and SVG chart', async ({ page }) => {
+  await open(page, '/fire-retirement-calculator');
+  await expect(page.locator('.stat').first()).toContainText('1,000,000');
+  await expect(page.locator('.stat').nth(1)).toContainText('15.8');
+  await expect(page.locator('.stat').nth(2)).toContainText('50.0');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+});
+test('payment fee reverse calculator grosses up Stripe $100 to $103.30', async ({ page }) => {
+  await open(page, '/payment-fee-reverse-calculator');
+  await expect(page.locator('.stat').first()).toContainText('103.30');
+  await expect(page.locator('.stat').nth(1)).toContainText('3.30');
+  await expect(page.locator('.stat').nth(2)).toContainText('3.19');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+});
+test('solar system sizer calculates Weekend Cabin array and SVG diagram', async ({ page }) => {
+  await open(page, '/solar-system-sizer');
+  await expect(page.locator('.stat').first()).toContainText('1,445');
+  await expect(page.locator('.stat').nth(1)).toContainText('800');
+  await expect(page.locator('.stat').nth(2)).toContainText('3.61');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.length).toBeGreaterThan(50);
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

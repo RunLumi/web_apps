@@ -1,0 +1,75 @@
+{
+  "name": "Email Address Extractor",
+  "title": "Extract All Email Addresses from Raw Text, HTML, CSV, Logs, or Headers",
+  "summary": "Extract, decode obfuscated patterns, deduplicate, filter by domain or role, audit domain counts, and export clean email lists as TXT, CSV, or JSON offline.",
+  "description": "Pull valid email addresses from raw text, email headers, HTML, CSV, JSON, or log files directly in your browser. Decode [at]/[dot] obfuscation, strip duplicates, exclude role or disposable addresses, filter domains, inspect domain statistics, and export Outlook-ready semicolons, JSON, or CSV.",
+  "keywords": "email address extractor extract emails from text email parser deduplicate email list decode obfuscated email export emails csv json",
+  "steps": [
+    "Paste raw text, email headers, HTML, CSV, JSON, or server logs into the input box, or upload a local .txt, .csv, .log, or .html file.",
+    "Configure list-hygiene options: deduplication, lowercase normalization, [at]/[dot] decoding, role or disposable filtering, include/exclude domains, and sort order.",
+    "Choose an output format (lines, comma, Outlook-ready semicolon, JSON array, or CSV), review the domain breakdown table, and copy or download the clean list."
+  ],
+  "example": "With the built-in 7-line sample (email headers, mailto: links, mixed casing, duplicates, role addresses, and info [at] example [dot] org), default settings extract 7 unique emails from 10 total occurrences, removing 3 duplicates across 4 domains (example.com: 2 unique / 4 occurrences, acme.org: 2 / 3, devteam.io: 2 / 2, example.org: 1 / 1). Turning on Exclude role-based addresses narrows the list to 4 unique contacts (6 occurrences, 2 duplicates removed, 3 domains).",
+  "faqs": [
+    {
+      "q": "Which obfuscated email formats can the extractor decode?",
+      "a": "When obfuscation decoding is enabled, the parser recognizes bracketed, parenthesized, and braced tokens such as [at], (at), {at} and [dot], (dot), {dot}, plus spaced @ symbols (for example info [at] example [dot] org or team(at)mail.example(dot)org). Unbracketed prose words like \"at\" or \"dot\" are ignored to avoid false positives."
+    },
+    {
+      "q": "How do the role-based and disposable address filters work?",
+      "a": "Role-based detection flags shared inbox prefixes such as noreply, no-reply, admin, support, info, postmaster, mailer-daemon, and sales (including plus-tagged variants like support+billing@). Disposable detection flags known throwaway domains such as mailinator.com and yopmail.com, including their subdomains. Both types are labeled in the CSV export and can be excluded with one click."
+    },
+    {
+      "q": "Are extracted email addresses uploaded to a server or stored anywhere?",
+      "a": "No. Every step — parsing, file reading, deduplication, filtering, and export — runs 100% locally in your browser with zero network requests and no browser storage. Your contact lists never leave your device."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input text",
+    "uploadFile": "Upload file",
+    "clear": "Clear",
+    "loadSample": "Load sample",
+    "placeholder": "Paste raw text, email headers, HTML, CSV, JSON, or logs containing email addresses…",
+    "fileErrorType": "Unsupported file type. Upload a .txt, .csv, .log, .html, .htm, .eml, or .json file.",
+    "fileErrorSize": "File exceeds the 2 MB size limit. Trim the file and try again.",
+    "fileErrorRead": "Could not read the selected file. Try pasting its contents instead.",
+    "optionsHeading": "Extraction & hygiene options",
+    "sortLabel": "Sort order",
+    "sortOriginal": "Order found",
+    "sortAlpha": "Alphabetical (A → Z)",
+    "sortDomain": "By domain, then local part",
+    "dedupe": "Remove duplicate emails",
+    "lowercase": "Normalize to lowercase",
+    "caseSensitiveLocal": "Case-sensitive local part (before @)",
+    "decodeObfuscated": "Decode obfuscated [at] / (at) and [dot] / (dot)",
+    "excludeRole": "Exclude role-based addresses (noreply, admin, info…)",
+    "excludeDisposable": "Exclude disposable / temporary email domains",
+    "includeDomainsLabel": "Include domains only",
+    "includeDomainsPlaceholder": "e.g. example.com, acme.org",
+    "excludeDomainsLabel": "Exclude domains",
+    "excludeDomainsPlaceholder": "e.g. spam.test, mailinator.com",
+    "privacyNote": "100% client-side: pasted text and uploaded files are processed locally and never sent anywhere.",
+    "outputHeading": "Extracted emails",
+    "outputFormatLabel": "Output format",
+    "formatLines": "One per line",
+    "formatComma": "Comma (, )",
+    "formatSemicolon": "Semicolon (; )",
+    "formatJson": "JSON array",
+    "formatCsv": "CSV",
+    "statUnique": "unique emails",
+    "statTotal": "total found",
+    "statDuplicates": "duplicates removed",
+    "statDomains": "unique domains",
+    "statExcluded": "filtered out by active rules",
+    "emptyPrompt": "Paste text containing email addresses, upload a file, or load the sample to begin.",
+    "noEmailsFound": "No matching email addresses were found with the current filters.",
+    "errorLimit": "Input exceeds the limit of 500,000 characters. Trim the text and try again.",
+    "typeStandard": "Standard",
+    "typeRole": "Role",
+    "typeDisposable": "Disposable",
+    "domainTableHeading": "Domain breakdown",
+    "colDomain": "Domain",
+    "colUniqueEmails": "Unique emails",
+    "colOccurrences": "Occurrences"
+  }
+}
