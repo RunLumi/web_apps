@@ -1,0 +1,75 @@
+{
+  "name": "Trích xuất địa chỉ email",
+  "title": "Trích xuất toàn bộ địa chỉ email từ văn bản thô, HTML, CSV, nhật ký hoặc header",
+  "summary": "Lọc địa chỉ email từ văn bản thô, giải mã dạng ẩn [at]/[dot], loại trùng, lọc theo tên miền hoặc vai trò, thống kê tên miền và xuất TXT, CSV hoặc JSON ngay trên trình duyệt.",
+  "description": "Tách và làm sạch danh sách email từ văn bản, header thư, HTML, CSV, JSON hoặc tệp nhật ký hoàn toàn ngoại tuyến trên trình duyệt. Giải mã mẫu ẩn [at]/[dot], gộp email trùng, lọc bỏ địa chỉ dùng chung hoặc tạm thời, thống kê theo tên miền và xuất dấu chấm phẩy dùng ngay cho Outlook, JSON hoặc CSV.",
+  "keywords": "trich xuat email tach dia chi email tu van ban loc trung email giai ma email an xuat danh sach email csv json",
+  "steps": [
+    "Dán văn bản thô, header email, mã HTML, CSV, JSON hoặc tệp nhật ký vào ô nhập, hoặc tải lên tệp .txt, .csv, .log hay .html từ máy.",
+    "Tùy chỉnh các bộ lọc làm sạch: xóa trùng, chuẩn hóa chữ thường, giải mã [at]/[dot], loại bỏ email vai trò hoặc tên miền tạm, lọc chỉ giữ/loại trừ tên miền và thứ tự sắp xếp.",
+    "Chọn định dạng xuất (mỗi dòng một email, dấu phẩy, dấu chấm phẩy cho Outlook, mảng JSON hoặc CSV), xem bảng thống kê tên miền rồi sao chép hoặc tải về."
+  ],
+  "example": "Với đoạn văn bản mẫu 7 dòng (gồm header email, liên kết mailto:, chữ hoa/thường lẫn lộn, địa chỉ trùng, email vai trò và info [at] example [dot] org), thiết lập mặc định trích xuất 7 email duy nhất từ 10 lượt xuất hiện, loại bỏ 3 bản trùng thuộc 4 tên miền (example.com: 2 email / 4 lượt, acme.org: 2 / 3, devteam.io: 2 / 2, example.org: 1 / 1). Khi bật Loại bỏ email vai trò, kết quả còn 4 email duy nhất (6 lượt xuất hiện, loại 2 bản trùng, 3 tên miền).",
+  "faqs": [
+    {
+      "q": "Công cụ giải mã được những kiểu email bị ẩn nào?",
+      "a": "Khi bật tính năng giải mã, bộ phân tích nhận diện các ký hiệu nằm trong ngoặc như [at], (at), {at} và [dot], (dot), {dot}, cũng như dấu @ có khoảng trắng xung quanh (ví dụ info [at] example [dot] org hoặc team(at)mail.example(dot)org). Các từ \"at\" hay \"dot\" viết bình thường không có ngoặc sẽ được bỏ qua để tránh nhận diện nhầm."
+    },
+    {
+      "q": "Bộ lọc email vai trò và email tạm thời hoạt động ra sao?",
+      "a": "Email vai trò là các hộp thư dùng chung như noreply, no-reply, admin, support, info, postmaster, mailer-daemon và sales (kể cả biến thể có dấu cộng như support+billing@). Email tạm thời là các tên miền dùng một lần phổ biến như mailinator.com hay yopmail.com, bao gồm cả tên miền phụ. Cả hai loại đều được gắn nhãn rõ trong tệp CSV xuất ra và có thể loại bỏ chỉ bằng một thao tác."
+    },
+    {
+      "q": "Danh sách email có bị tải lên máy chủ hay lưu lại không?",
+      "a": "Không. Mọi bước từ đọc tệp, phân tích, lọc trùng đến xuất kết quả đều chạy 100% cục bộ ngay trên trình duyệt của bạn, không gửi yêu cầu mạng và không lưu trữ dữ liệu. Danh sách liên hệ luôn ở yên trên thiết bị của bạn."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Văn bản đầu vào",
+    "uploadFile": "Tải tệp lên",
+    "clear": "Xóa",
+    "loadSample": "Dùng mẫu",
+    "placeholder": "Dán văn bản thô, header email, HTML, CSV, JSON hoặc nhật ký có chứa địa chỉ email…",
+    "fileErrorType": "Định dạng tệp không được hỗ trợ. Hãy chọn tệp .txt, .csv, .log, .html, .htm, .eml hoặc .json.",
+    "fileErrorSize": "Tệp vượt quá giới hạn 2 MB. Hãy rút gọn tệp và thử lại.",
+    "fileErrorRead": "Không thể đọc tệp đã chọn. Bạn hãy thử dán trực tiếp nội dung tệp.",
+    "optionsHeading": "Tùy chọn trích xuất & làm sạch",
+    "sortLabel": "Thứ tự sắp xếp",
+    "sortOriginal": "Thứ tự xuất hiện",
+    "sortAlpha": "Bảng chữ cái (A → Z)",
+    "sortDomain": "Theo tên miền, sau đó phần trước @",
+    "dedupe": "Loại bỏ email trùng lặp",
+    "lowercase": "Chuẩn hóa về chữ thường",
+    "caseSensitiveLocal": "Phân biệt hoa/thường ở phần trước @",
+    "decodeObfuscated": "Giải mã dạng ẩn [at] / (at) và [dot] / (dot)",
+    "excludeRole": "Loại bỏ email vai trò (noreply, admin, info…)",
+    "excludeDisposable": "Loại bỏ tên miền email tạm thời / dùng một lần",
+    "includeDomainsLabel": "Chỉ giữ các tên miền",
+    "includeDomainsPlaceholder": "vd. example.com, acme.org",
+    "excludeDomainsLabel": "Loại trừ các tên miền",
+    "excludeDomainsPlaceholder": "vd. spam.test, mailinator.com",
+    "privacyNote": "Xử lý 100% tại trình duyệt: văn bản và tệp tải lên chỉ phân tích cục bộ, không gửi đi đâu.",
+    "outputHeading": "Email trích xuất được",
+    "outputFormatLabel": "Định dạng đầu ra",
+    "formatLines": "Mỗi dòng một email",
+    "formatComma": "Dấu phẩy (, )",
+    "formatSemicolon": "Dấu chấm phẩy (; )",
+    "formatJson": "Mảng JSON",
+    "formatCsv": "CSV",
+    "statUnique": "email duy nhất",
+    "statTotal": "tổng số tìm thấy",
+    "statDuplicates": "bản trùng đã loại",
+    "statDomains": "tên miền duy nhất",
+    "statExcluded": "lượt bị lọc theo quy tắc hiện tại",
+    "emptyPrompt": "Dán văn bản có chứa email, tải tệp lên hoặc bấm Dùng mẫu để bắt đầu.",
+    "noEmailsFound": "Không tìm thấy địa chỉ email nào phù hợp với bộ lọc hiện tại.",
+    "errorLimit": "Dữ liệu vượt quá giới hạn 500.000 ký tự. Hãy rút gọn văn bản và thử lại.",
+    "typeStandard": "Cá nhân",
+    "typeRole": "Vai trò",
+    "typeDisposable": "Tạm thời",
+    "domainTableHeading": "Thống kê theo tên miền",
+    "colDomain": "Tên miền",
+    "colUniqueEmails": "Email duy nhất",
+    "colOccurrences": "Số lần xuất hiện"
+  }
+}

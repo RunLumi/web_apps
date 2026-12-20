@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 164 |
+| Published apps | 172 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 164 |
-| Ideas without a mapped shipped app | 336 |
+| Ideas related to shipped apps | 172 |
+| Ideas without a mapped shipped app | 328 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -191,6 +191,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Fence material estimator | [/fence-material-estimator](https://runlumi.app/webapps/fence-material-estimator) · [manifest](../src/apps/fence-material-estimator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#385](#idea-385) |
 | Circle arc, sector & chord | [/circle-arc-sector-calculator](https://runlumi.app/webapps/circle-arc-sector-calculator) · [manifest](../src/apps/circle-arc-sector-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#416](#idea-416) |
 | World clock & meeting planner | [/world-clock-meeting-planner](https://runlumi.app/webapps/world-clock-meeting-planner) · [manifest](../src/apps/world-clock-meeting-planner/meta.ts) | Timers & productivity | Published | EN, VI | [#486](#idea-486) |
+| Minimalist ATS resume builder | [/ats-resume-builder](https://runlumi.app/webapps/ats-resume-builder) · [manifest](../src/apps/ats-resume-builder/meta.ts) | Timers & productivity | Published | EN, VI | [#38](#idea-38) |
+| Ambient focus soundscape mixer | [/ambient-soundscape-mixer](https://runlumi.app/webapps/ambient-soundscape-mixer) · [manifest](../src/apps/ambient-soundscape-mixer/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#133](#idea-133) |
+| Email address extractor | [/email-address-extractor](https://runlumi.app/webapps/email-address-extractor) · [manifest](../src/apps/email-address-extractor/meta.ts) | Text & writing | Published | EN, VI | [#259](#idea-259) |
+| Diceware passphrase generator | [/diceware-passphrase-generator](https://runlumi.app/webapps/diceware-passphrase-generator) · [manifest](../src/apps/diceware-passphrase-generator/meta.ts) | Security & privacy | Published | EN, VI | [#297](#idea-297) |
+| Compound interest visualizer | [/compound-interest-visualizer](https://runlumi.app/webapps/compound-interest-visualizer) · [manifest](../src/apps/compound-interest-visualizer/meta.ts) | Calculators & math | Published | EN, VI | [#307](#idea-307) |
+| FIRE retirement calculator | [/fire-retirement-calculator](https://runlumi.app/webapps/fire-retirement-calculator) · [manifest](../src/apps/fire-retirement-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#308](#idea-308) |
+| Payment fee reverse calculator | [/payment-fee-reverse-calculator](https://runlumi.app/webapps/payment-fee-reverse-calculator) · [manifest](../src/apps/payment-fee-reverse-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#330](#idea-330) |
+| Solar array & battery sizer | [/solar-system-sizer](https://runlumi.app/webapps/solar-system-sizer) · [manifest](../src/apps/solar-system-sizer/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#390](#idea-390) |
 
 ## Idea backlog
 
@@ -244,7 +252,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-35"></a>35 | Simple Cash Receipt Generator | [Covered](../src/apps/cash-receipt-generator/meta.ts) — itemized receipt builder, number-to-words summary, tax/discount/change math, live preview, and client-side lazy `pdf-lib` export | EN, VI |
 | <a id="idea-36"></a>36 | Packing Slip & Shipping Label Creator | [Covered](../src/apps/packing-slip-creator/meta.ts) — itemized packing slip & 4×6 thermal label creator with backorder tracking, weights, live preview, and lazy `pdf-lib` export | EN, VI |
 | <a id="idea-37"></a>37 | Purchase Order PDF Builder | Idea | Not built |
-| <a id="idea-38"></a>38 | Minimalist ATS Resume PDF Builder (Markdown/Form) | Idea | Not built |
+| <a id="idea-38"></a>38 | Minimalist ATS Resume PDF Builder (Markdown/Form) | [Covered](../src/apps/ats-resume-builder/meta.ts) — dual Form & Markdown editor, 8 concrete ATS checks, portable JSON drafts, live preview, and lazy `pdf-lib` single-column PDF | EN, VI |
 | <a id="idea-39"></a>39 | Clean Cover Letter Formatter & PDF Exporter | Idea | Not built |
 | <a id="idea-40"></a>40 | Printable Rent Receipt Generator | Idea | Not built |
 | <a id="idea-41"></a>41 | Bill of Sale Form & PDF Generator | Idea | Not built |
@@ -349,7 +357,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-130"></a>130 | Pure Tone & Sine/Square/Sawtooth Frequency Generator | [Covered](../src/apps/tone-generator/meta.ts) — Covered by the shipped Web Audio tone generator (4 waveforms, hearing-safe 25% default, note/wavelength readouts, SVG preview & `.wav` export). | EN, VI in existing tool |
 | <a id="idea-131"></a>131 | Binaural Beats & Isochronic Tone Mixer | Idea | Not built |
 | <a id="idea-132"></a>132 | Brown, Pink & White Noise Generator | Idea | Not built |
-| <a id="idea-133"></a>133 | Ambient Focus Soundscape Mixer (Rain/Cafe/Wind) | Idea | Not built |
+| <a id="idea-133"></a>133 | Ambient Focus Soundscape Mixer (Rain/Cafe/Wind) | [Covered](../src/apps/ambient-soundscape-mixer/meta.ts) — 8 procedural Web Audio synth channels, 6 focus scenes, sleep fade timer, and `LUMI-MIX1:` snapshot codes | EN, VI |
 | <a id="idea-134"></a>134 | Speaker Left/Right Stereo & Bass Sub-Frequency Tester | Idea | Not built |
 | <a id="idea-135"></a>135 | Hearing Frequency Range Self-Test (20Hz–20kHz) | Idea | Not built |
 | <a id="idea-136"></a>136 | Microphone Input Test & Live Decibel Meter | Idea | Not built |
@@ -490,7 +498,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-256"></a>256 | Remove Extra Spaces, Tabs & Blank Line Breaks | Idea | Not built |
 | <a id="idea-257"></a>257 | Find & Replace Text with Regex Support | [Covered](../src/apps/regex-find-replace/meta.ts) — plain/regex find & replace, flags, multi-step rule chains, presets, safe match highlighting, and TXT export | EN, VI |
 | <a id="idea-258"></a>258 | Add Prefix / Suffix to Every Line in Bulk | Idea | Not built |
-| <a id="idea-259"></a>259 | Extract All Email Addresses from Raw Text | Idea | Not built |
+| <a id="idea-259"></a>259 | Extract All Email Addresses from Raw Text | [Covered](../src/apps/email-address-extractor/meta.ts) — obfuscation decoder, role/disposable filters, domain breakdown table, and TXT/CSV/JSON export | EN, VI |
 | <a id="idea-260"></a>260 | Extract All URLs & Domains from Raw Text | [Covered](../src/apps/url-extractor/meta.ts) — Covered by the shipped URL & domain extractor (UTM stripping, dedupe, domain stats & CSV/Markdown export). | EN, VI in existing tool |
 | <a id="idea-261"></a>261 | Strip HTML Tags to Clean Plain Text | [Covered](../src/apps/html-tag-stripper/meta.ts) — Covered by the shipped HTML tag stripper | EN, VI in existing tool |
 | <a id="idea-262"></a>262 | Rich Text / Word Doc Paste to Clean Markdown Converter | Idea | Not built |
@@ -528,7 +536,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-294"></a>294 | Anagram & Palindrome Checker | [Covered](../src/apps/anagram-palindrome-checker/meta.ts) — Unicode NFD anagram diff, palindrome mirror/mismatch suggestions, and bulk anagram grouper with CSV export | EN, VI |
 | <a id="idea-295"></a>295 | NATO Phonetic Alphabet Speller | [Covered](../src/apps/nato-phonetic-speller/meta.ts) — Covered by the shipped NATO/ICAO phonetic alphabet speller (encode/decode, radio digits, Morse code & reference table). | EN, VI in existing tool |
 | <a id="idea-296"></a>296 | Password Strength & Crack-Time Entropy Estimator | [Covered](../src/apps/password-strength-checker/meta.ts) — Covered by the shipped local password entropy & crack-time estimator (pattern penalties, 4 attack models, zero storage/network). | EN, VI in existing tool |
-| <a id="idea-297"></a>297 | Diceware Passphrase Generator (Offline Crypto) | Idea | Not built |
+| <a id="idea-297"></a>297 | Diceware Passphrase Generator (Offline Crypto) | [Covered](../src/apps/diceware-passphrase-generator/meta.ts) — unbiased CSPRNG rejection sampler, 1,296-word 4-dice list, physical roll lookup, and entropy/crack-time math | EN, VI |
 | <a id="idea-298"></a>298 | Strong Custom Password Bulk Generator | Idea | Not built |
 | <a id="idea-299"></a>299 | Privacy Policy & Terms of Service Static Template Generator | Idea | Not built |
 | <a id="idea-300"></a>300 | `llms.txt` File Formatter for Websites | [Covered](../src/apps/llms-txt-generator/meta.ts) — Covered by the shipped llms.txt formatter | EN, VI in existing tool |
@@ -543,8 +551,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-304"></a>304 | Auto Loan & Monthly Car Payment Calculator | [Covered](../src/apps/auto-loan-calculator/meta.ts) — Covered by the shipped cent-exact auto loan calculator (trade-in tax credit, extra payment savings, 36–84 mo comparison & CSV schedule). | EN, VI in existing tool |
 | <a id="idea-305"></a>305 | Credit Card Debt Payoff (Snowball vs. Avalanche) Planner | [Covered](../src/apps/debt-payoff-calculator/meta.ts) — Covered by the shipped cent-exact debt payoff planner (Snowball vs. Avalanche vs. Minimums, rollover, SVG chart & CSV export). | EN, VI in existing tool |
 | <a id="idea-306"></a>306 | Student Loan Repayment & Refinance Calculator | Idea | Not built |
-| <a id="idea-307"></a>307 | Compound Interest & Investment Growth Visualizer | Idea | Not built |
-| <a id="idea-308"></a>308 | FIRE (Financial Independence, Retire Early) Calculator | Idea | Not built |
+| <a id="idea-307"></a>307 | Compound Interest & Investment Growth Visualizer | [Covered](../src/apps/compound-interest-visualizer/meta.ts) — real vs nominal growth, step-up & tax drag, ±2% bands, SVG stacked area chart, CSV export | EN, VI |
+| <a id="idea-308"></a>308 | FIRE (Financial Independence, Retire Early) Calculator | [Covered](../src/apps/fire-retirement-calculator/meta.ts) — Lean/Classic/Fat/Coast/Barista FIRE in real dollars, SVG crossover chart, and savings-rate table | EN, VI |
 | <a id="idea-309"></a>309 | Coast FIRE & Barista FIRE Calculator | Idea | Not built |
 | <a id="idea-310"></a>310 | 401(k) / Retirement Savings & Safe Withdrawal Rate Simulator | Idea | Not built |
 | <a id="idea-311"></a>311 | Dollar-Cost Averaging (DCA) vs. Lump Sum Simulator | [Covered](../src/apps/dca-calculator/meta.ts) — Covered by the shipped DCA vs. lump sum simulator (4 deterministic market scenarios, cash APY, SVG dual-line chart & CSV export). | EN, VI in existing tool |
@@ -566,7 +574,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-327"></a>327 | E-Commerce Landed Cost & Wholesale Margin Calculator | [Covered](../src/apps/ecommerce-landed-cost-calculator/meta.ts) — FOB/CIF duty engine, shrinkage, DTC & wholesale margins, target-margin solver, SVG waterfall, CSV export | EN, VI |
 | <a id="idea-328"></a>328 | Amazon FBA Fee & Net Profit Calculator | Idea | Not built |
 | <a id="idea-329"></a>329 | Etsy Listing, Transaction & Ad Fee Calculator | Idea | Not built |
-| <a id="idea-330"></a>330 | Shopify / Stripe / PayPal Processing Fee Reverse Calculator | Idea | Not built |
+| <a id="idea-330"></a>330 | Shopify / Stripe / PayPal Processing Fee Reverse Calculator | [Covered](../src/apps/payment-fee-reverse-calculator/meta.ts) — penny-verified reverse gross-up & forward modes across 7 editable processors, add-on surcharges, SVG bar, CSV | EN, VI |
 | <a id="idea-331"></a>331 | eBay / Poshmark / Depop Seller Profit Calculator | Idea | Not built |
 | <a id="idea-332"></a>332 | Print-on-Demand (POD) Shirt & Merch Profit Calculator | [Covered](../src/apps/pod-profit-calculator/meta.ts) — Covered by the shipped POD profit calculator | EN, VI in existing tool |
 | <a id="idea-333"></a>333 | App Store / Google Play 15% vs. 30% Net Revenue Calculator | Idea | Not built |
@@ -631,7 +639,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-387"></a>387 | Wallpaper Rolls Needed (with Pattern Repeat) Calculator | Idea | Not built |
 | <a id="idea-388"></a>388 | Air Conditioner BTU Room Size Calculator | [Covered](../src/apps/ac-btu-calculator/meta.ts) — Covered by the shipped AC BTU calculator | EN, VI in existing tool |
 | <a id="idea-389"></a>389 | Electricity Cost & Appliance kWh Usage Calculator | Idea | Not built |
-| <a id="idea-390"></a>390 | Solar Panel Array, Battery Bank & Inverter Sizer | Idea | Not built |
+| <a id="idea-390"></a>390 | Solar Panel Array, Battery Bank & Inverter Sizer | [Covered](../src/apps/solar-system-sizer/meta.ts) — AC/DC load audit, LiFePO4/AGM/Gel DoD, MPPT 1.25× sizing, surge check, SVG block diagram, CSV BOM | EN, VI |
 | <a id="idea-391"></a>391 | Rainwater Harvesting Roof Catchment Estimator | Idea | Not built |
 | <a id="idea-392"></a>392 | Drip Irrigation Emitter Flow & Runtime Calculator | [Covered](../src/apps/drip-irrigation-calculator/meta.ts) — Covered by the shipped drip irrigation flow & runtime calculator (imperial/metric, multi-group zones, pipe capacity warning & CSV). | EN, VI in existing tool |
 | <a id="idea-393"></a>393 | Garden Plant Spacing & Raised Bed Yield Planner | [Covered](../src/apps/garden-spacing-planner/meta.ts) — Covered by the shipped raised bed plant spacing planner (square vs. triangular staggered, 12 crops, soil bags, SVG bed map & CSV). | EN, VI in existing tool |
