@@ -219,7 +219,7 @@ function renderSvgBar(
 ) {
   let cursor = 0;
   const nodes: Array<{ key: string; x: number; w: number; color: string; opacity: number }> = [];
-  if (maxTotal <= 0) return nodes;
+  if (maxTotal <= 0) return null;
   for (const seg of segments) {
     if (seg.value <= 0) continue;
     const w = (seg.value / maxTotal) * barWidth;
