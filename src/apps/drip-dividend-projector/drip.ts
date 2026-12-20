@@ -846,7 +846,7 @@ export function buildDripCsv(
       fmtMoney(row.cashStockValue),
       fmtMoney(row.cashCumulativeNetDividends),
       fmtMoney(row.bonusPortfolioValue),
-      fmtMoney(row.bonusNetDividend),
+      fmtMoney(row.bonusAnnualNetDividend),
     ]
       .map(escapeCsvCell)
       .join(','),

@@ -299,7 +299,7 @@ export default function App({ lang, ui, common }: AppProps) {
           const osc = ctx.createOscillator();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(SWEEP_START_HZ, now);
-          osc.exponentialRampToValueAtTime(SWEEP_END_HZ, now + targetSweepSec);
+          osc.frequency.exponentialRampToValueAtTime(SWEEP_END_HZ, now + targetSweepSec);
           osc.connect(sourceBus);
           osc.start(now);
           source = osc;
