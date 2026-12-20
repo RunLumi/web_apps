@@ -1070,12 +1070,6 @@ function shouldBreakBeforeSpace(
     if (prev.type === 'rparen') return true;
     return true;
   }
-  if (curr.type === 'operator' && curr.raw === '*') {
-    if (prev.type === 'dot' || prev.type === 'lparen') return false;
-  }
-  if (prev.type === 'operator' && prev.raw === '*') {
-    if (curr.type === 'rparen') return false;
-  }
   return true;
 }
 
