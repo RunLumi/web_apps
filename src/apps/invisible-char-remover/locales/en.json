@@ -1,0 +1,76 @@
+{
+  "name": "Invisible Character & Zero-Width Space Remover",
+  "title": "Detect and remove zero-width spaces, BOM, NBSP, and hidden bidi Unicode characters",
+  "summary": "Reveal invisible Unicode traps like ZWSP, BOM, soft hyphens, non-breaking spaces, and Trojan Source bidi controls, then safely clean your text offline.",
+  "description": "Free client-side invisible character detector and sanitizer. Inspect revealed markers for zero-width spaces, BOM, NBSP, control codes, variation selectors, and Trojan Source bidi overrides while optionally preserving emoji ZWJ sequences.",
+  "keywords": "invisible character detector zero-width space remover zwsp bom nbsp bidi trojan source unicode sanitizer hidden text",
+  "steps": [
+    "Paste text, code, JSON, or copy-pasted web content (up to 500 KB) into the input box, or load the built-in sample.",
+    "Choose your cleanup rules—zero-width removal, emoji ZWJ preservation, bidi control stripping, soft hyphen/filler removal, ASCII controls, non-standard spaces, or tab normalization.",
+    "Switch between Cleaned text and Revealed markers, review the per-codepoint summary table, then copy or download the sanitized .txt output."
+  ],
+  "example": "Scanning the default sample \"\\uFEFFHello\\u200B \\u00A0World\\u00AD!\\u200E\" (25 bytes) detects 5 hidden characters: BOM (U+FEFF), ZWSP (U+200B), NBSP (U+00A0), SHY (U+00AD), and LRM (U+200E). With default cleanup rules, it reveals \"[BOM U+FEFF]Hello[ZWSP U+200B] [NBSP U+00A0]World[SHY U+00AD]![LRM U+200E]\", removes 4 characters, normalizes NBSP to a standard space, and outputs \"Hello  World!\" (13 bytes — 12 bytes saved).",
+  "faqs": [
+    {
+      "q": "How do zero-width spaces (ZWSP) and BOM characters break code and parsers?",
+      "a": "Invisible characters such as U+200B (ZWSP) and U+FEFF (BOM) occupy bytes without showing on screen. Inside JSON, CSV headers, SQL queries, URLs, or source identifiers, they cause syntax errors, mismatched keys, broken regexes, or duplicate-looking strings that fail equality checks."
+    },
+    {
+      "q": "What is the Trojan Source risk from bidi control characters?",
+      "a": "Bidirectional override and isolate controls (U+202A–U+202E and U+2066–U+2069) reorder how characters visually render while leaving the logical byte order unchanged. Attackers can disguise malicious logic or spoof file extensions during code review (CVE-2021-42574). Stripping untrusted bidi controls protects compilers and reviewers."
+    },
+    {
+      "q": "Can I remove hidden zero-width characters without breaking emoji?",
+      "a": "Yes. Multi-part emojis like 👩‍💻 or family emojis use U+200D (ZWJ) and U+FE0F (VS16) internally to combine glyphs. Keep \"Preserve emoji ZWJ sequences\" enabled to keep legitimate ZWJ and variation selectors adjacent to emojis while still stripping stray zero-width characters inside plain text."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input text",
+    "clear": "Clear",
+    "loadSample": "Load sample",
+    "placeholder": "Paste text or code to scan for invisible Unicode characters…",
+    "optionsHeading": "Cleanup options",
+    "optRemoveZeroWidth": "Remove zero-width characters (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
+    "optPreserveEmojiZwj": "Preserve emoji ZWJ sequences and emoji variation selectors",
+    "optRemoveBidi": "Remove bidi / Trojan Source directional controls",
+    "optRemoveSoftHyphens": "Remove soft hyphens, fillers & invisible variation selectors",
+    "optRemoveControls": "Remove ASCII control characters (keeps tabs & newlines)",
+    "optReplaceSpaces": "Normalize non-standard Unicode spaces (NBSP, thin, em, ideographic) to ASCII space",
+    "optReplaceTabs": "Replace tab characters (TAB U+0009) with ASCII space",
+    "outputHeading": "Sanitized result",
+    "statDetected": "Hidden found",
+    "statChanged": "Removed / normalized",
+    "statBytesSaved": "Bytes saved",
+    "bytesUnit": "B",
+    "bytesBreakdownBefore": "Before:",
+    "bytesBreakdownAfter": "After:",
+    "viewTabsLabel": "Output view",
+    "tabCleaned": "Cleaned text",
+    "tabRevealed": "Revealed markers",
+    "bidiAlertStrong": "Security warning (Trojan Source): bidirectional override or isolate controls detected. These characters can reorder displayed code and hide logic from reviewers.",
+    "bidiAlertMark": "Warning: bidirectional directional marks (LRM/RLM) were detected in this text. Verify they are intentional.",
+    "bidiDetectedCount": "Bidi controls found:",
+    "emptyPrompt": "Enter or paste text to detect invisible characters.",
+    "cleanStatus": "No invisible or suspicious Unicode characters found.",
+    "foundStatusPrefix": "Detected",
+    "foundStatusMiddle": "hidden character(s) across",
+    "foundStatusSuffix": "unique codepoint(s).",
+    "errorTooLarge": "Input exceeds the 500 KB limit. Please paste a smaller snippet.",
+    "tableHeading": "Detected codepoints",
+    "colCodepoint": "Codepoint",
+    "colName": "Name",
+    "colCategory": "Category",
+    "colCount": "Count",
+    "colAction": "Action",
+    "catZeroWidth": "Zero-width",
+    "catBidi": "Bidi control",
+    "catInvisibleFormat": "Invisible format",
+    "catSpecialSpace": "Special space",
+    "catControl": "ASCII control",
+    "catVariationSelector": "Variation selector",
+    "actRemoved": "Removed",
+    "actReplaced": "Replaced → space",
+    "actKept": "Kept",
+    "actMixed": "Mixed"
+  }
+}

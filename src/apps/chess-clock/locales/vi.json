@@ -1,0 +1,75 @@
+{
+  "name": "Đồng hồ cờ vua",
+  "title": "Đồng hồ cờ vua hai người chơi — chế độ Fischer, Bronstein và trễ giờ",
+  "summary": "Đồng hồ bấm giờ cờ vua và board game ngoại tuyến cho hai người chơi, hỗ trợ cộng giờ Fischer, trễ Bronstein, trễ đơn giản, bộ đếm nước đi và phím tắt.",
+  "description": "Sử dụng đồng hồ cờ vua chính xác ngay trên trình duyệt cho cờ siêu chớp, cờ chớp, cờ nhanh, cờ tiêu chuẩn và các trò chơi bàn cờ. Chuyển đổi linh hoạt giữa Fischer, Bronstein và Simple Delay, bấm hai vùng đồng hồ tương phản cao hoặc dùng Space/Enter để đổi lượt và xem phần mười giây khi còn dưới 20 giây.",
+  "keywords": "dong ho co vua dong ho board game fischer bronstein simple delay co chop co nhanh bam gio hai nguoi",
+  "steps": [
+    "Chọn nhanh một chế độ có sẵn như Cờ chớp 3+2 hoặc Cờ nhanh 15+10, hoặc tự nhập số phút, giây cộng/trễ và kiểu tính giờ.",
+    "Nhấn vào ô đồng hồ của một bên để bắt đầu chạy giờ cho đối thủ, giống hệt đồng hồ thi đấu thực tế.",
+    "Nhấn vào ô của bạn hoặc phím Space/Enter sau mỗi nước đi. Nhấn P để tạm dừng và Đặt lại khi có người rụng cờ hoặc khi bắt đầu ván mới."
+  ],
+  "example": "Bắt đầu với 03:00 (180 giây). Ở chế độ Fischer 3+2, nếu đi một nước mất 1 giây thì được cộng đủ 2 giây nên đồng hồ tăng lên 03:01 (181 giây); nước tiếp theo mất 6 giây thì còn 02:57 (177 giây). Ở chế độ Bronstein trễ 5 giây, nước đi mất 1 giây chỉ được hoàn lại 1 giây nên giữ nguyên 03:00 (180 giây)—không bao giờ vượt mốc trước nước đi; nước tiếp theo mất 6 giây được hoàn đủ 5 giây nên còn 02:59 (179 giây).",
+  "faqs": [
+    {
+      "q": "Fischer, Bronstein và Simple Delay khác nhau như thế nào?",
+      "a": "Cộng giờ Fischer cộng toàn bộ số giây thưởng sau mỗi nước đi nên quỹ giờ có thể tăng vượt mức ban đầu. Trễ Bronstein chỉ hoàn lại đúng phần thời gian đã dùng trong nước đó (tối đa bằng mức trễ), nên thời gian không bao giờ vượt mốc trước khi đi nước. Simple Delay giữ nguyên đồng hồ chính trong khoảng trễ đầu mỗi lượt rồi mới bắt đầu đếm ngược."
+    },
+    {
+      "q": "Công cụ hỗ trợ những phím tắt nào?",
+      "a": "Nhấn Space hoặc Enter để kết thúc lượt của người đang chạy giờ (hoặc bắt đầu ván với lượt Trắng). Nhấn P để tạm dừng hoặc tiếp tục. Phím tắt tự động tắt khi bạn đang nhập liệu trong ô số hoặc danh sách chọn."
+    },
+    {
+      "q": "Vì sao hiển thị phần mười giây khi dưới 20 giây?",
+      "a": "Giống đồng hồ cờ vua thi đấu, khi thời gian còn dưới 20,0 giây màn hình sẽ tự động hiện phần mười giây để hai người chơi theo dõi sát hơn trong giai đoạn cạn giờ cho tới khi về 00:00.0 và báo rụng cờ."
+    }
+  ],
+  "ui": {
+    "playerWhite": "Trắng · Người chơi 1",
+    "playerBlack": "Đen · Người chơi 2",
+    "whiteLabel": "Trắng",
+    "blackLabel": "Đen",
+    "statusReady": "Nhấn một trong hai ô để bắt đầu",
+    "statusTurn": "Đang tính giờ",
+    "statusWaiting": "Đang chờ",
+    "statusPaused": "Đã tạm dừng",
+    "statusFlagged": "Rụng cờ — đã hết giờ",
+    "statusWinner": "Thắng do đối thủ hết giờ",
+    "movesLabel": "Số nước",
+    "delayLabel": "Độ trễ",
+    "tapToEndTurn": "Nhấn hoặc bấm Space để kết thúc lượt",
+    "tapToStartOpponent": "Nhấn để chạy giờ đối thủ",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "reset": "Đặt lại",
+    "soundOn": "Bật âm",
+    "soundOff": "Tắt âm",
+    "keyboardHint": "Phím tắt: Space / Enter đổi lượt · P tạm dừng hoặc tiếp tục",
+    "presetsTitle": "Chế độ thời gian có sẵn",
+    "presetBullet10": "Siêu chớp 1+0",
+    "presetBlitz32": "Cờ chớp 3+2",
+    "presetBlitz50": "Cờ chớp 5+0",
+    "presetRapid100": "Cờ nhanh 10+0",
+    "presetRapid1510": "Cờ nhanh 15+10",
+    "presetClassical300": "Cờ tiêu chuẩn 30+0",
+    "settingsTitle": "Tùy chỉnh thời gian",
+    "modeLabel": "Kiểu tính giờ",
+    "modeFischer": "Cộng giờ Fischer",
+    "modeBronstein": "Trễ giờ Bronstein",
+    "modeSimpleDelay": "Trễ đơn giản (Simple Delay)",
+    "modeFischerDesc": "Cộng đủ số giây thưởng sau mỗi nước đi. Quỹ giờ có thể vượt mức ban đầu.",
+    "modeBronsteinDesc": "Hoàn lại thời gian đã dùng trong nước đi (tối đa bằng mức trễ). Quỹ giờ không vượt mốc trước nước.",
+    "modeSimpleDelayDesc": "Tạm dừng đồng hồ chính trong khoảng trễ đầu lượt rồi mới đếm ngược.",
+    "baseMinutesLabel": "Số phút mỗi người chơi",
+    "incrementSecondsLabel": "Cộng / trễ mỗi nước (giây)",
+    "applySettings": "Áp dụng & đặt lại",
+    "secondsShort": "g",
+    "errorBaseMinutes": "Nhập thời gian ban đầu từ 0,5 đến 180 phút.",
+    "errorIncrement": "Nhập số giây cộng hoặc trễ từ 0 đến 300.",
+    "lockedHint": "Đang trong ván — nhấn Áp dụng & đặt lại để áp dụng thay đổi.",
+    "lastDeltaPrefix": "Nước trước",
+    "turnAnnouncement": "Lượt hiện tại:",
+    "gameOverLabel": "Đã hết giờ:",
+    "activeControlLabel": "Thiết lập hiện tại"
+  }
+}

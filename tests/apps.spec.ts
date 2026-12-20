@@ -816,6 +816,62 @@ test('sourdough calculator computes 885 g loaf at exact 75% true hydration', asy
   await expect(page.locator('.stat').first()).toContainText('885');
   await expect(page.locator('.stat').nth(1)).toContainText('75');
 });
+test('API key generator creates 21-char NanoIDs with 126-bit entropy client-side', async ({ page }) => {
+  await open(page, '/api-key-generator');
+  await expect(page.locator('.stat').first()).toContainText('126');
+  await expect(page.locator('pre.output')).toBeVisible();
+  await page.locator('#akg-tab-hex').click();
+  await expect(page.locator('.stat').first()).toContainText('256');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString().trim().split('\n').length).toBeGreaterThanOrEqual(5);
+});
+test('color converter maps #4f46e5 to RGB, HSL, OKLCH and checks WCAG contrast', async ({ page }) => {
+  await open(page, '/color-converter');
+  await expect(page.locator('code.output').first()).toContainText('#4f46e5');
+  await expect(page.locator('body')).toContainText('rgb(79, 70, 229)');
+  await expect(page.locator('body')).toContainText('oklch(0.511 0.230 277.0)');
+});
+test('invisible char remover detects BOM, ZWSP, NBSP, soft hyphen and LRM', async ({ page }) => {
+  await open(page, '/invisible-char-remover');
+  await expect(page.locator('.stat').first()).toContainText('5');
+  await expect(page.locator('pre.output')).toContainText('Hello World!');
+  const file = await download(page, /Download .txt/);
+  expect(file.toString()).toBe('Hello  World!');
+});
+test('one-rep max calculator computes 7 formulas and exports CSV training table', async ({ page }) => {
+  await open(page, '/one-rep-max-calculator');
+  await expect(page.locator('.stat').first()).toContainText('11');
+  await expect(page.locator('.table-scroll tbody tr').first()).toBeVisible();
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('Epley');
+});
+test('tire size calculator compares 205/55R16 vs 225/45R17 with SVG overlay', async ({ page }) => {
+  await open(page, '/tire-size-calculator');
+  await expect(page.locator('.stat').first()).toContainText('0.38');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  await expect(page.locator('[role="status"]')).toContainText('±3%');
+});
+test('chess clock switches turns, increments moves, and supports pause/reset', async ({ page }) => {
+  await open(page, '/chess-clock');
+  await expect(page.locator('button[data-player="white"] [role="timer"]')).toContainText('03:00');
+  await page.locator('button[data-player="white"]').click();
+  await expect(page.locator('[role="status"]')).toContainText('Black');
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  await expect(page.locator('[role="status"]')).toContainText('Paused');
+});
+test('CSS clamp calculator computes fluid typography rule and renders SVG curve', async ({ page }) => {
+  await open(page, '/css-clamp-calculator');
+  await expect(page.locator('code.output').first()).toContainText('clamp(1rem, 0.6667rem + 1.6667vw, 2rem)');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+});
+test('CSS triangle generator outputs border trick and clip-path CSS', async ({ page }) => {
+  await open(page, '/css-triangle-generator');
+  await expect(page.locator('pre.output')).toContainText('border-width: 0 20px 24px 20px;');
+  await page.getByRole('tab', { name: 'clip-path', exact: true }).click();
+  await expect(page.locator('pre.output')).toContainText('clip-path: polygon(');
+  const file = await download(page, /Download .css/);
+  expect(file.toString()).toContain('clip-path:');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

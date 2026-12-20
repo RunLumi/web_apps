@@ -1,0 +1,75 @@
+{
+  "name": "Chess clock",
+  "title": "Chess clock — two-player timer with Fischer, Bronstein, and delay modes",
+  "summary": "Offline two-player chess and board game clock supporting Fischer increment, Bronstein delay, simple delay, presets, move counters, and keyboard shortcuts.",
+  "description": "Use this drift-free browser chess clock for blitz, rapid, classical, and tabletop games. Switch between Fischer increment, Bronstein delay, and simple delay, tap large high-contrast player pads or press Space/Enter to end a turn, and see tenths of a second below 20 seconds.",
+  "keywords": "chess clock board game timer fischer increment bronstein delay simple delay blitz rapid bullet clock",
+  "steps": [
+    "Choose a preset such as Blitz 3+2 or Rapid 15+10, or enter custom minutes, increment/delay seconds, and time-control mode.",
+    "Tap either player's clock pad to start the opponent's turn—just like a physical tournament clock.",
+    "Tap your pad or press Space/Enter after each move. Press P to pause, and press Reset when a player's flag falls or to start a new match."
+  ],
+  "example": "Start at 03:00 (180 s). Under Fischer 3+2, a 1 s move adds the full 2 s so the clock rises to 03:01 (181 s), and a following 6 s move drops it to 02:57 (177 s). Under Bronstein with a 5 s delay, a 1 s move refunds only 1 s so the clock stays at 03:00 (180 s)—never above pre-move time—and a 6 s move refunds the full 5 s so the clock lands at 02:59 (179 s).",
+  "faqs": [
+    {
+      "q": "What is the difference between Fischer, Bronstein, and Simple Delay?",
+      "a": "Fischer increment adds the full bonus seconds after every move, so a fast player's remaining time can grow above the starting time. Bronstein delay refunds only the time actually spent on that move up to the delay cap, so remaining time never rises above its pre-move balance. Simple Delay freezes the main countdown for the delay period at the start of each turn before ticking down."
+    },
+    {
+      "q": "Which keyboard shortcuts are supported?",
+      "a": "Press Space or Enter to end the active player's turn (or start the game with White's clock). Press P to pause or resume the running timer. Shortcuts are automatically ignored while you are typing inside input fields."
+    },
+    {
+      "q": "Why do tenths of a second appear under 20 seconds?",
+      "a": "Just like digital tournament clocks, the display switches to tenths of a second once a player drops below 20.0 seconds so both players can track time trouble accurately until the clock hits 00:00.0 and raises the flag."
+    }
+  ],
+  "ui": {
+    "playerWhite": "White · Player 1",
+    "playerBlack": "Black · Player 2",
+    "whiteLabel": "White",
+    "blackLabel": "Black",
+    "statusReady": "Tap either pad to start",
+    "statusTurn": "Active turn",
+    "statusWaiting": "Waiting",
+    "statusPaused": "Paused",
+    "statusFlagged": "Flag fallen — time expired",
+    "statusWinner": "Wins on time",
+    "movesLabel": "Moves",
+    "delayLabel": "Delay",
+    "tapToEndTurn": "Tap or press Space to end turn",
+    "tapToStartOpponent": "Tap to start opponent's clock",
+    "pause": "Pause",
+    "resume": "Resume",
+    "reset": "Reset",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "keyboardHint": "Shortcuts: Space / Enter switches turn · P pauses or resumes",
+    "presetsTitle": "Time control presets",
+    "presetBullet10": "Bullet 1+0",
+    "presetBlitz32": "Blitz 3+2",
+    "presetBlitz50": "Blitz 5+0",
+    "presetRapid100": "Rapid 10+0",
+    "presetRapid1510": "Rapid 15+10",
+    "presetClassical300": "Classical 30+0",
+    "settingsTitle": "Custom time control",
+    "modeLabel": "Time control mode",
+    "modeFischer": "Fischer increment",
+    "modeBronstein": "Bronstein delay",
+    "modeSimpleDelay": "Simple delay",
+    "modeFischerDesc": "Adds the full increment after each move. Remaining time can exceed the starting time.",
+    "modeBronsteinDesc": "Refunds time spent on the move up to the delay limit. Balance never exceeds pre-move time.",
+    "modeSimpleDelayDesc": "Freezes the main clock during the initial delay on each turn before counting down.",
+    "baseMinutesLabel": "Minutes per player",
+    "incrementSecondsLabel": "Increment / delay (seconds)",
+    "applySettings": "Apply & reset",
+    "secondsShort": "s",
+    "errorBaseMinutes": "Enter starting time between 0.5 and 180 minutes.",
+    "errorIncrement": "Enter increment or delay between 0 and 300 seconds.",
+    "lockedHint": "Changing settings mid-game requires clicking Apply & reset.",
+    "lastDeltaPrefix": "Last move",
+    "turnAnnouncement": "Active player:",
+    "gameOverLabel": "Time expired for",
+    "activeControlLabel": "Active control"
+  }
+}

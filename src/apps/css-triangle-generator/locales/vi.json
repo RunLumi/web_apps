@@ -1,0 +1,74 @@
+{
+  "name": "Tạo tam giác CSS",
+  "title": "Công cụ tạo tam giác và mũi tên tooltip CSS (border & clip-path)",
+  "summary": "Tạo tam giác CSS 8 hướng và mũi tên tooltip sắc nét bằng mẹo border kinh điển hoặc clip-path hiện đại.",
+  "description": "Sinh mã CSS tạo hình tam giác và mũi tên ::after cho tooltip theo đủ 8 hướng. Dễ dàng chuyển giữa kỹ thuật border không kích thước và clip-path polygon, chọn tam giác cân, đều hoặc thường, tùy chỉnh màu hex, kích thước, xem trước trực tiếp và sao chép hoặc tải tệp .css.",
+  "keywords": "tao tam giac css mui ten tooltip border hack clip-path polygon 8 huong khung hoi thoai",
+  "steps": [
+    "Bấm chọn một trong 8 hướng trên la bàn mũi tên, sau đó chọn kỹ thuật Mẹo border hoặc clip-path.",
+    "Chọn loại tam giác (Cân, Đều hoặc Thường), kéo thanh trượt kích thước và nhập mã màu hex.",
+    "Bật chế độ mũi tên Tooltip ::after nếu cần gắn vào hộp chú thích, rồi sao chép mã CSS hoặc tải tệp .css."
+  ],
+  "example": "Tam giác cân hướng lên trên với kích thước 40 × 24 px và màu #2563eb sẽ sinh ra width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; — cạnh đáy 40 px chia đều thành hai viền bên trong suốt mỗi bên 20 px, còn viền dưới 24 px tạo thành đỉnh mũi tên màu xanh.",
+  "faqs": [
+    {
+      "q": "Mẹo border kinh điển trong CSS vẽ hình tam giác bằng cách nào?",
+      "a": "Khi một phần tử có width: 0 và height: 0, bốn cạnh viền của nó sẽ gặp nhau tại các đường chéo sắc nét quanh tâm rỗng. Khi chỉ tô màu một cạnh và để các cạnh còn lại trong suốt (transparent), ba phần thừa bị ẩn đi và để lộ một hình tam giác rõ nét có đáy và chiều cao điều khiển trực tiếp qua border-width."
+    },
+    {
+      "q": "Nên chọn kỹ thuật border hay clip-path: polygon()?",
+      "a": "Hãy dùng mẹo border khi cần độ tương thích tối đa với trình duyệt cũ hoặc email HTML. Chọn clip-path: polygon() cho giao diện web hiện đại khi bạn muốn dùng màu chuyển sắc, ảnh nền, đổ bóng filter: drop-shadow() gọn gàng hoặc co giãn linh hoạt theo phần trăm."
+    },
+    {
+      "q": "Căn vị trí mũi tên tooltip bằng ::after thế nào cho khít?",
+      "a": "Đặt position: relative cho hộp tooltip, sau đó dùng content: \"\" và position: absolute cho .tooltip::after. Ví dụ với mũi tên hướng lên trên, thêm bottom: 100%; left: 50%; transform: translateX(-50%); để đáy tam giác bám sát mép trên và luôn nằm chính giữa."
+    }
+  ],
+  "ui": {
+    "directionLabel": "Hướng mũi tên",
+    "dirTop": "Lên trên",
+    "dirTopRight": "Trên phải",
+    "dirRight": "Sang phải",
+    "dirBottomRight": "Dưới phải",
+    "dirBottom": "Xuống dưới",
+    "dirBottomLeft": "Dưới trái",
+    "dirLeft": "Sang trái",
+    "dirTopLeft": "Trên trái",
+    "techniqueLabel": "Kỹ thuật CSS",
+    "techniqueBorder": "Mẹo border",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "Loại tam giác",
+    "shapeIsosceles": "Tam giác cân",
+    "shapeEquilateral": "Tam giác đều",
+    "shapeScalene": "Tam giác thường",
+    "dimensionsLabel": "Kích thước",
+    "sideLength": "Độ dài cạnh",
+    "width": "Chiều rộng",
+    "height": "Chiều cao",
+    "offsetLeft": "Lệch trái",
+    "offsetRight": "Lệch phải",
+    "offsetTop": "Lệch trên",
+    "offsetBottom": "Lệch dưới",
+    "computedHeight": "Chiều cao tự tính",
+    "computedTotalWidth": "Tổng chiều rộng",
+    "computedTotalHeight": "Tổng chiều cao",
+    "equilateralCornerNote": "Tam giác góc dùng hai cạnh góc vuông bằng nhau (45-45-90).",
+    "colorLabel": "Màu nền",
+    "colorPickerLabel": "Bảng chọn màu",
+    "hexLabel": "Mã màu hex",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "Xuất kèm quy tắc mũi tên tooltip ::after",
+    "selectorLabel": "Bộ chọn CSS",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "Xem trước trực tiếp",
+    "tooltipSampleText": "Chú thích nhanh",
+    "boxSizeMeta": "Khung bao",
+    "outputLabel": "Mã CSS sinh ra",
+    "copyCss": "Chép CSS",
+    "errorHex": "Hãy nhập mã màu hex 3 hoặc 6 ký tự hợp lệ, ví dụ #2563eb hoặc #fff.",
+    "errorDimension": "Kích thước phải nằm trong khoảng từ 4 px đến 400 px.",
+    "errorOffset": "Độ lệch phải từ 0 đến 400 px và tổng ít nhất 4 px.",
+    "errorSelector": "Hãy nhập bộ chọn CSS hợp lệ như .triangle hoặc .tooltip."
+  }
+}

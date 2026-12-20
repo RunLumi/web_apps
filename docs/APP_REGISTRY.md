@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 92 |
+| Published apps | 100 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 92 |
-| Ideas without a mapped shipped app | 408 |
+| Ideas related to shipped apps | 100 |
+| Ideas without a mapped shipped app | 400 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -119,6 +119,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Google SERP snippet preview | [/serp-snippet-preview](https://runlumi.app/webapps/serp-snippet-preview) · [manifest](../src/apps/serp-snippet-preview/meta.ts) | Timers & productivity | Published | EN, VI | [#276](#idea-276) |
 | Aquarium volume & heater | [/aquarium-volume-calculator](https://runlumi.app/webapps/aquarium-volume-calculator) · [manifest](../src/apps/aquarium-volume-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#394](#idea-394) |
 | Sourdough hydration calculator | [/sourdough-calculator](https://runlumi.app/webapps/sourdough-calculator) · [manifest](../src/apps/sourdough-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#371](#idea-371) |
+| NanoID & API key generator | [/api-key-generator](https://runlumi.app/webapps/api-key-generator) · [manifest](../src/apps/api-key-generator/meta.ts) | Security & privacy | Published | EN, VI | [#171](#idea-171) |
+| Color converter (HEX/RGB/HSL/OKLCH) | [/color-converter](https://runlumi.app/webapps/color-converter) · [manifest](../src/apps/color-converter/meta.ts) | Design & CSS | Published | EN, VI | [#213](#idea-213) |
+| Invisible char & ZWSP remover | [/invisible-char-remover](https://runlumi.app/webapps/invisible-char-remover) · [manifest](../src/apps/invisible-char-remover/meta.ts) | Text & writing | Published | EN, VI | [#267](#idea-267) |
+| One-rep max (1RM) calculator | [/one-rep-max-calculator](https://runlumi.app/webapps/one-rep-max-calculator) · [manifest](../src/apps/one-rep-max-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#355](#idea-355) |
+| Tire size & speedometer comparator | [/tire-size-calculator](https://runlumi.app/webapps/tire-size-calculator) · [manifest](../src/apps/tire-size-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#395](#idea-395) |
+| Chess clock (Fischer/Bronstein) | [/chess-clock](https://runlumi.app/webapps/chess-clock) · [manifest](../src/apps/chess-clock/meta.ts) | Timers & productivity | Published | EN, VI | [#464](#idea-464) |
+| CSS clamp() fluid typography | [/css-clamp-calculator](https://runlumi.app/webapps/css-clamp-calculator) · [manifest](../src/apps/css-clamp-calculator/meta.ts) | Design & CSS | Published | EN, VI | [#208](#idea-208) |
+| CSS triangle & tooltip arrow | [/css-triangle-generator](https://runlumi.app/webapps/css-triangle-generator) · [manifest](../src/apps/css-triangle-generator/meta.ts) | Design & CSS | Published | EN, VI | [#224](#idea-224) |
 
 ## Idea backlog
 
@@ -320,7 +328,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-168"></a>168 | Side-by-Side Text & Code Diff Checker | Idea | Not built |
 | <a id="idea-169"></a>169 | JSON Semantic Diff Viewer (Ignore Key Order) | Idea | Not built |
 | <a id="idea-170"></a>170 | UUID v4 / v7 & ULID Bulk Generator | Idea | Not built |
-| <a id="idea-171"></a>171 | NanoID & Random Cryptographic API Key Generator | Idea | Not built |
+| <a id="idea-171"></a>171 | NanoID & Random Cryptographic API Key Generator | [Covered](../src/apps/api-key-generator/meta.ts) — Covered by the shipped unbiased CSPRNG NanoID & API key generator (rejection sampling, hex/base64url/custom alphabets & collision estimates). | EN, VI in existing tool |
 | <a id="idea-172"></a>172 | SHA-256 / SHA-512 / MD5 File Checksum Verifier | Idea | Not built |
 | <a id="idea-173"></a>173 | HMAC Signature Generator & Verifier | [Covered](../src/apps/hmac-generator/meta.ts) — Covered by the shipped HMAC generator & verifier | EN, VI in existing tool |
 | <a id="idea-174"></a>174 | Bcrypt / Argon2 Hash Tester (WASM) | Idea | Not built |
@@ -362,12 +370,12 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-205"></a>205 | Neumorphism Soft-UI Shadow Generator | Idea | Not built |
 | <a id="idea-206"></a>206 | CSS Grid Visual Layout & Bento Grid Builder | Idea | Not built |
 | <a id="idea-207"></a>207 | CSS Flexbox Interactive Playground & Code Generator | Idea | Not built |
-| <a id="idea-208"></a>208 | CSS `clamp()` Fluid Typography Calculator | Idea | Not built |
+| <a id="idea-208"></a>208 | CSS `clamp()` Fluid Typography Calculator | [Covered](../src/apps/css-clamp-calculator/meta.ts) — Covered by the shipped CSS `clamp()` fluid typography calculator (WCAG 2.5× zoom check, SVG curve, viewport table & type scale). | EN, VI in existing tool |
 | <a id="idea-209"></a>209 | Modular Type Scale Visualizer (rem/px) | Idea | Not built |
 | <a id="idea-210"></a>210 | PX to REM / EM / VW Unit Converter | Idea | Not built |
 | <a id="idea-211"></a>211 | WCAG Color Contrast Checker (AA / AAA) | Idea | Not built |
 | <a id="idea-212"></a>212 | Color Blindness Simulator (Protanopia/Deuteranopia/Tritanopia) | Idea | Not built |
-| <a id="idea-213"></a>213 | Hex / RGB / HSL / OKLCH Color Converter | Idea | Not built |
+| <a id="idea-213"></a>213 | Hex / RGB / HSL / OKLCH Color Converter | [Covered](../src/apps/color-converter/meta.ts) — Covered by the shipped universal color converter (HEX/RGB/HSL/HSV/OKLCH/CMYK, gamut warning, WCAG contrast & tints/shades). | EN, VI in existing tool |
 | <a id="idea-214"></a>214 | Tailwind CSS Color Shade (50–950) Scale Generator | [Covered](../src/apps/tailwind-color-shades/meta.ts) — Covered by the shipped Tailwind 50–950 color shade generator (OKLCH ramp, WCAG contrast & Tailwind v4/v3/CSS/JSON export). | EN, VI in existing tool |
 | <a id="idea-215"></a>215 | CSS-to-Tailwind Utility Class Converter | Idea | Not built |
 | <a id="idea-216"></a>216 | Harmonious Color Palette Generator (Analogous/Triadic/Split) | Idea | Not built |
@@ -378,7 +386,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-221"></a>221 | CSS Cubic-Bezier Easing Curve Visualizer | Idea | Not built |
 | <a id="idea-222"></a>222 | CSS Spring Physics Animation Keyframe Generator | Idea | Not built |
 | <a id="idea-223"></a>223 | CSS Pure Loading Spinner & Skeleton Screen Builder | Idea | Not built |
-| <a id="idea-224"></a>224 | CSS Triangle & Tooltip Arrow Generator | Idea | Not built |
+| <a id="idea-224"></a>224 | CSS Triangle & Tooltip Arrow Generator | [Covered](../src/apps/css-triangle-generator/meta.ts) — Covered by the shipped 8-direction CSS triangle & tooltip `::after` generator (border trick & `clip-path`, isosceles/equilateral/scalene). | EN, VI in existing tool |
 | <a id="idea-225"></a>225 | CSS Scrollbar Styler Generator | Idea | Not built |
 | <a id="idea-226"></a>226 | CSS Striped & Repeating Background Pattern Maker | Idea | Not built |
 | <a id="idea-227"></a>227 | SVG Wave & Layered Section Divider Generator | Idea | Not built |
@@ -426,7 +434,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-264"></a>264 | Markdown Live Split-Screen Distraction-Free Editor | Idea | Not built |
 | <a id="idea-265"></a>265 | Text to URL-Friendly Slug Bulk Generator | [Covered](../src/apps/slug-generator/meta.ts) — Covered by the shipped bulk slug generator (Vietnamese/German/Nordic transliteration, stop words, collision dedupe & CSV/Markdown export). | EN, VI in existing tool |
 | <a id="idea-266"></a>266 | Reverse Text, Upside-Down Text & Unicode Font Styler | Idea | Not built |
-| <a id="idea-267"></a>267 | Invisible Character & Zero-Width Space Detector/Remover | Idea | Not built |
+| <a id="idea-267"></a>267 | Invisible Character & Zero-Width Space Detector/Remover | [Covered](../src/apps/invisible-char-remover/meta.ts) — Covered by the shipped invisible Unicode & Trojan Source bidi detector/cleaner (revealed markers, ZWJ emoji preserve & `.txt` export). | EN, VI in existing tool |
 | <a id="idea-268"></a>268 | Smart Quotes to Straight Quotes Converter | [Covered](../src/apps/smart-quotes-converter/meta.ts) — Covered by the shipped bidirectional smart/straight quotes converter (EN/FR/DE styles, dashes, ellipses & NBSP cleanup). | EN, VI in existing tool |
 | <a id="idea-269"></a>269 | Compare Two Lists (Find Intersection, Union & Differences) | [Covered](../src/apps/list-comparator/meta.ts) — Covered by the shipped list comparator (A−B, B−A, intersection, union, symmetric diff, Jaccard & CSV export). | EN, VI in existing tool |
 | <a id="idea-270"></a>270 | Column-to-Comma-Separated List Converter (for SQL `IN` Clauses) | Idea | Not built |
@@ -524,7 +532,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-352"></a>352 | Macro Split Calculator (Protein/Carb/Fat for Cut/Bulk) | Idea | Not built |
 | <a id="idea-353"></a>353 | BMI & Waist-to-Height Ratio Calculator | Idea | Not built |
 | <a id="idea-354"></a>354 | US Navy Body Fat Percentage Estimator | Idea | Not built |
-| <a id="idea-355"></a>355 | One-Rep Max (1RM) & Training Percentage Table | Idea | Not built |
+| <a id="idea-355"></a>355 | One-Rep Max (1RM) & Training Percentage Table | [Covered](../src/apps/one-rep-max-calculator/meta.ts) — Covered by the shipped 7-formula 1RM calculator (Epley/Brzycki/etc., plate rounding, training % table & CSV export). | EN, VI in existing tool |
 | <a id="idea-356"></a>356 | Barbell Plate Loading Visualizer (lb & kg) | Idea | Not built |
 | <a id="idea-357"></a>357 | Running Pace, Split & Marathon Finish Time Predictor | [Related](../src/apps/running-pace/meta.ts) — Related; pace and splits exist, finish-time prediction remains unverified | EN, VI in existing tool; remainder not built |
 | <a id="idea-358"></a>358 | Treadmill Incline & Speed to Outdoor Pace Converter | Idea | Not built |
@@ -564,7 +572,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-392"></a>392 | Drip Irrigation Emitter Flow & Runtime Calculator | [Covered](../src/apps/drip-irrigation-calculator/meta.ts) — Covered by the shipped drip irrigation flow & runtime calculator (imperial/metric, multi-group zones, pipe capacity warning & CSV). | EN, VI in existing tool |
 | <a id="idea-393"></a>393 | Garden Plant Spacing & Raised Bed Yield Planner | Idea | Not built |
 | <a id="idea-394"></a>394 | Aquarium Water Volume, Glass Weight & Heater Sizer | [Covered](../src/apps/aquarium-volume-calculator/meta.ts) — Covered by the shipped aquarium volume, floor-load weight & heater sizer (4 shapes, fresh/saltwater, substrate displacement). | EN, VI in existing tool |
-| <a id="idea-395"></a>395 | Tire Size Diameter & Speedometer Error Comparator | Idea | Not built |
+| <a id="idea-395"></a>395 | Tire Size Diameter & Speedometer Error Comparator | [Covered](../src/apps/tire-size-calculator/meta.ts) — Covered by the shipped tire size & speedometer calibration comparator (±3% badge, metric/imperial & concentric SVG wheel overlay). | EN, VI in existing tool |
 | <a id="idea-396"></a>396 | Fuel Economy (MPG / L per 100km) & Road Trip Gas Splitter | Idea | Not built |
 | <a id="idea-397"></a>397 | EV Charging Time & Cost per Mile Calculator | Idea | Not built |
 | <a id="idea-398"></a>398 | Moving Truck Size & Box Estimator | Idea | Not built |
@@ -643,7 +651,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-461"></a>461 | Screen Refresh Rate (Hz) & Frame Skipping Visual Test | Idea | Not built |
 | <a id="idea-462"></a>462 | Screen Resolution, Viewport & Pixel Density (PPI) Detector | Idea | Not built |
 | <a id="idea-463"></a>463 | Browser Touch & Multi-Touch Digitizer Tester | Idea | Not built |
-| <a id="idea-464"></a>464 | Chess Clock / Two-Player Board Game Timer (Fischer/Bronstein) | Idea | Not built |
+| <a id="idea-464"></a>464 | Chess Clock / Two-Player Board Game Timer (Fischer/Bronstein) | [Covered](../src/apps/chess-clock/meta.ts) — Covered by the shipped two-player chess clock (Fischer increment, Bronstein & Simple Delay, Web Audio click, keyboard shortcuts & 6 presets). | EN, VI in existing tool |
 | <a id="idea-465"></a>465 | RPG Polyhedral Dice Roller (d4–d100 + Modifiers & History) | [Covered](../src/apps/dice-roller/meta.ts) — Covered by the shipped RPG dice roller | EN, VI in existing tool |
 | <a id="idea-466"></a>466 | Tabletop Initiative & Combat Turn Tracker (LocalStorage) | Idea | Not built |
 | <a id="idea-467"></a>467 | D&D / RPG Point-Buy & Ability Score Calculator | Idea | Not built |

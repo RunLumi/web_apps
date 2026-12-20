@@ -1,0 +1,74 @@
+{
+  "name": "CSS triangle generator",
+  "title": "CSS triangle and tooltip arrow generator (border & clip-path)",
+  "summary": "Build crisp 8-direction CSS triangles and tooltip arrows using the classic border trick or modern clip-path.",
+  "description": "Generate pure CSS triangles and ready-to-paste tooltip ::after arrows in all 8 directions. Switch between the zero-box border trick and clip-path polygon, pick equilateral, isosceles, or scalene geometry, customize hex color and dimensions, preview live, and copy or download clean CSS.",
+  "keywords": "css triangle generator tooltip arrow css border trick clip-path polygon 8 directions speech bubble tail",
+  "steps": [
+    "Click one of the 8 compass arrows to aim your triangle or corner notch, then pick Border trick or clip-path.",
+    "Choose Isosceles, Equilateral, or Scalene geometry, drag the size sliders, and set a hex fill color.",
+    "Toggle Tooltip ::after mode if you need a speech-bubble arrow, then copy the CSS rule or download the .css file."
+  ],
+  "example": "A top-pointing isosceles triangle at 40 × 24 px with color #2563eb produces width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; — splitting the 40 px base into two 20 px transparent side borders while the 24 px bottom border forms the visible blue apex.",
+  "faqs": [
+    {
+      "q": "How does the classic CSS border trick draw a triangle?",
+      "a": "When an element has width: 0 and height: 0, its four borders meet at sharp angled seams inside a zero-sized content box. Giving one border a solid color and the adjacent borders transparent hides three wedges, leaving a single crisp triangle whose base and height are controlled directly by border-width."
+    },
+    {
+      "q": "Should I use the border trick or clip-path: polygon()?",
+      "a": "Use the border trick when you need maximum compatibility in older browsers or HTML email clients. Choose clip-path: polygon() for modern web UIs where you want gradients, background images, outlines, clean filter: drop-shadow() effects, or fluid percentage sizing."
+    },
+    {
+      "q": "How do I position a CSS tooltip arrow with ::after?",
+      "a": "Give the tooltip box position: relative, then apply content: \"\" and position: absolute to .tooltip::after. For a top arrow, set bottom: 100%; left: 50%; transform: translateX(-50%); so the arrow's flat base attaches flush to the top edge while remaining horizontally centered."
+    }
+  ],
+  "ui": {
+    "directionLabel": "Direction",
+    "dirTop": "Top",
+    "dirTopRight": "Top right",
+    "dirRight": "Right",
+    "dirBottomRight": "Bottom right",
+    "dirBottom": "Bottom",
+    "dirBottomLeft": "Bottom left",
+    "dirLeft": "Left",
+    "dirTopLeft": "Top left",
+    "techniqueLabel": "CSS technique",
+    "techniqueBorder": "Border trick",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "Triangle type",
+    "shapeIsosceles": "Isosceles",
+    "shapeEquilateral": "Equilateral",
+    "shapeScalene": "Scalene",
+    "dimensionsLabel": "Dimensions",
+    "sideLength": "Side length",
+    "width": "Width",
+    "height": "Height",
+    "offsetLeft": "Left offset",
+    "offsetRight": "Right offset",
+    "offsetTop": "Top offset",
+    "offsetBottom": "Bottom offset",
+    "computedHeight": "Calculated height",
+    "computedTotalWidth": "Total width",
+    "computedTotalHeight": "Total height",
+    "equilateralCornerNote": "Corner triangles use equal legs (45-45-90 right triangle).",
+    "colorLabel": "Fill color",
+    "colorPickerLabel": "Color picker",
+    "hexLabel": "Hex color",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "Include tooltip ::after arrow rule",
+    "selectorLabel": "CSS selector",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "Live preview",
+    "tooltipSampleText": "Helpful tooltip",
+    "boxSizeMeta": "Box size",
+    "outputLabel": "Generated CSS",
+    "copyCss": "Copy CSS",
+    "errorHex": "Enter a valid 3- or 6-digit hex color such as #2563eb or #fff.",
+    "errorDimension": "Size must be between 4 px and 400 px.",
+    "errorOffset": "Offsets must be between 0 and 400 px and sum to at least 4 px.",
+    "errorSelector": "Enter a valid CSS selector such as .triangle or .tooltip."
+  }
+}
