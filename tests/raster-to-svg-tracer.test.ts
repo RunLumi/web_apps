@@ -78,7 +78,6 @@ describe('validation & helpers', () => {
 
   it('validates image dimensions and downscales proportionally', () => {
     const valid = validateImageDimensions(1200, 800);
-    assert.equal(valid.ok, true);
     if (!valid.ok) assert.fail(valid.error);
     assert.deepEqual(valid.value, { width: 1200, height: 800 });
 
