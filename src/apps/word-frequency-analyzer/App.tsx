@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber, formatPercent } from '../../lib/i18n/format';
+import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   analyzeFrequencies,
@@ -133,7 +133,8 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const formatDensity = (ratio: number): string =>
-    formatPercent(lang, ratio, {
+    formatNumber(lang, ratio, {
+      style: 'percent',
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
     });
