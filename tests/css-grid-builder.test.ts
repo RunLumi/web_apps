@@ -20,6 +20,7 @@ import {
   sanitizeIdentifier,
   updateTile,
   validateCustomTemplate,
+  type GridConfig,
 } from '../src/apps/css-grid-builder/grid.ts';
 
 test('all presets are valid with zero overlaps and full coverage', () => {
@@ -124,7 +125,7 @@ test('findFirstOpenSlot scans row by row and returns null when full', () => {
 });
 
 test('addTile places in first open slot and enforces MAX_TILES limit', () => {
-  const empty = { ...getPresetConfig('feature-3col'), tiles: [] };
+  const empty: GridConfig = { ...getPresetConfig('feature-3col'), tiles: [] };
   const added = addTile(empty, 'Card A');
   if (!added.ok) assert.fail(added.error);
 
