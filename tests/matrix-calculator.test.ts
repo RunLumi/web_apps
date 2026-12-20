@@ -1,0 +1,368 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  DEFAULT_MATRIX_A,
+  DEFAULT_MATRIX_B,
+  MATRIX_PRESETS,
+  addMatrices,
+  cleanNumber,
+  determinant,
+  formatMatrixCsv,
+  formatMatrixText,
+  formatNumber,
+  inverse,
+  multiplyMatrices,
+  parseCellValue,
+  parseMatrixGrid,
+  parseScalarValue,
+  rank,
+  resizeGrid,
+  resizeMatrix,
+  rref,
+  scalarMultiply,
+  subtractMatrices,
+  trace,
+  transpose,
+  validateMatrix,
+  type Matrix,
+} from '../src/apps/matrix-calculator/matrix.ts';
+
+function assertMatricesEqual(actual: Matrix, expected: Matrix, eps = 1e-9) {
+  assert.equal(actual.length, expected.length, 'Row counts must match');
+  for (let r = 0; r < expected.length; r++) {
+    assert.equal(actual[r].length, expected[r].length, `Column counts must match on row ${r}`);
+    for (let c = 0; c < expected[r].length; c++) {
+      assert.ok(
+        Math.abs(actual[r][c] - expected[r][c]) <= eps,
+        `Cell (${r},${c}): expected ${expected[r][c]}, got ${actual[r][c]}`,
+      );
+    }
+  }
+}
+
+test('default 3x3 matrix worked example: det = -1, trace = 5, rank = 3, exact integer inverse', () => {
+  const detRes = determinant(DEFAULT_MATRIX_A);
+  if (!detRes.ok) assert.fail(detRes.error);
+  assert.equal(detRes.value, -1);
+
+  const traceRes = trace(DEFAULT_MATRIX_A);
+  if (!traceRes.ok) assert.fail(traceRes.error);
+  assert.equal(traceRes.value, 5);
+
+  const rankRes = rank(DEFAULT_MATRIX_A);
+  if (!rankRes.ok) assert.fail(rankRes.error);
+  assert.equal(rankRes.value, 3);
+
+  const invRes = inverse(DEFAULT_MATRIX_A);
+  if (!invRes.ok) assert.fail(invRes.error);
+  const expectedInv: Matrix = [
+    [0, 0, 1],
+    [-2, 1, 3],
+    [3, -1, -5],
+  ];
+  assertMatricesEqual(invRes.value, expectedInv, 0);
+
+  const prodRes = multiplyMatrices(DEFAULT_MATRIX_A, invRes.value);
+  if (!prodRes.ok) assert.fail(prodRes.error);
+  assertMatricesEqual(
+    prodRes.value,
+    [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ],
+    0,
+  );
+});
+
+test('singular 3x3 preset has det = 0, rank = 2, and inverse fails cleanly', () => {
+  const singular = MATRIX_PRESETS.find((p) => p.id === 'singular3');
+  assert.ok(singular);
+
+  const detRes = determinant(singular.matrix);
+  if (!detRes.ok) assert.fail(detRes.error);
+  assert.equal(detRes.value, 0);
+
+  const rankRes = rank(singular.matrix);
+  if (!rankRes.ok) assert.fail(rankRes.error);
+  assert.equal(rankRes.value, 2);
+
+  const traceRes = trace(singular.matrix);
+  if (!traceRes.ok) assert.fail(traceRes.error);
+  assert.equal(traceRes.value, 15);
+
+  const invRes = inverse(singular.matrix);
+  assert.equal(invRes.ok, false);
+  if (!invRes.ok) {
+    assert.equal(invRes.code, 'singular');
+  }
+});
+
+test('rotation 2D (90 deg) preset satisfies det = 1 and A^-1 = A^T', () => {
+  const rot = MATRIX_PRESETS.find((p) => p.id === 'rotation2d');
+  assert.ok(rot);
+
+  const detRes = determinant(rot.matrix);
+  if (!detRes.ok) assert.fail(detRes.error);
+  assert.equal(detRes.value, 1);
+
+  const invRes = inverse(rot.matrix);
+  if (!invRes.ok) assert.fail(invRes.error);
+
+  const tRes = transpose(rot.matrix);
+  if (!tRes.ok) assert.fail(tRes.error);
+
+  assertMatricesEqual(invRes.value, tRes.value, 0);
+  assertMatricesEqual(invRes.value, [
+    [0, 1],
+    [-1, 0],
+  ]);
+});
+
+test('1x1 matrix and zero matrix boundaries', () => {
+  const det1 = determinant([[7]]);
+  if (!det1.ok) assert.fail(det1.error);
+  assert.equal(det1.value, 7);
+
+  const inv1 = inverse([[4]]);
+  if (!inv1.ok) assert.fail(inv1.error);
+  assertMatricesEqual(inv1.value, [[0.25]]);
+
+  const zero1 = inverse([[0]]);
+  assert.equal(zero1.ok, false);
+  if (!zero1.ok) assert.equal(zero1.code, 'singular');
+
+  const zeroRank = rank([
+    [0, 0, 0],
+    [0, 0, 0],
+  ]);
+  if (!zeroRank.ok) assert.fail(zeroRank.error);
+  assert.equal(zeroRank.value, 0);
+});
+
+test('5x5 invertible matrix satisfies A * A^-1 = I', () => {
+  const m5: Matrix = [
+    [2, 1, 0, 0, 0],
+    [1, 3, 1, 0, 0],
+    [0, 1, 2, 1, 0],
+    [0, 0, 1, 4, 1],
+    [0, 0, 0, 1, 2],
+  ];
+  const invRes = inverse(m5);
+  if (!invRes.ok) assert.fail(invRes.error);
+
+  const prodRes = multiplyMatrices(m5, invRes.value);
+  if (!prodRes.ok) assert.fail(prodRes.error);
+
+  const identity5: Matrix = [
+    [1, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0],
+    [0, 0, 1, 0, 0],
+    [0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 1],
+  ];
+  assertMatricesEqual(prodRes.value, identity5, 1e-10);
+});
+
+test('transpose, rank, and RREF on rectangular matrices', () => {
+  const rect: Matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+  ];
+  const tRes = transpose(rect);
+  if (!tRes.ok) assert.fail(tRes.error);
+  assertMatricesEqual(tRes.value, [
+    [1, 4],
+    [2, 5],
+    [3, 6],
+  ]);
+
+  const rrefRes = rref(rect);
+  if (!rrefRes.ok) assert.fail(rrefRes.error);
+  assert.equal(rrefRes.value.rank, 2);
+  assert.deepEqual(rrefRes.value.pivotCols, [0, 1]);
+  assertMatricesEqual(rrefRes.value.matrix, [
+    [1, 0, -1],
+    [0, 1, 2],
+  ]);
+
+  const dep: Matrix = [
+    [1, 2, -1, -4],
+    [2, 3, -1, -11],
+    [-2, 0, -3, 22],
+  ];
+  const depRref = rref(dep);
+  if (!depRref.ok) assert.fail(depRref.error);
+  assert.equal(depRref.value.rank, 3);
+  assert.deepEqual(depRref.value.pivotCols, [0, 1, 2]);
+  assertMatricesEqual(depRref.value.matrix, [
+    [1, 0, 0, -8],
+    [0, 1, 0, 1],
+    [0, 0, 1, -2],
+  ]);
+});
+
+test('scalar multiplication cleans -0 and validates bounds', () => {
+  const res = scalarMultiply(
+    [
+      [0, -2],
+      [3, 1.5],
+    ],
+    -3,
+  );
+  if (!res.ok) assert.fail(res.error);
+  assert.ok(Object.is(res.value[0][0], 0));
+  assertMatricesEqual(res.value, [
+    [0, 6],
+    [-9, -4.5],
+  ]);
+
+  const bad = scalarMultiply([[1]], Number.NaN);
+  assert.equal(bad.ok, false);
+  if (!bad.ok) assert.equal(bad.code, 'invalidScalar');
+});
+
+test('A + B, A - B, and A * B including rectangular 2x3 * 3x2', () => {
+  const addRes = addMatrices(DEFAULT_MATRIX_A, DEFAULT_MATRIX_B);
+  if (!addRes.ok) assert.fail(addRes.error);
+  assertMatricesEqual(addRes.value, [
+    [3, 3, 1],
+    [1, 4, 5],
+    [3, 0, 1],
+  ]);
+
+  const subRes = subtractMatrices(DEFAULT_MATRIX_A, DEFAULT_MATRIX_B);
+  if (!subRes.ok) assert.fail(subRes.error);
+  assertMatricesEqual(subRes.value, [
+    [1, -1, 1],
+    [1, 2, -1],
+    [-1, 0, -1],
+  ]);
+
+  const mulSquare = multiplyMatrices(DEFAULT_MATRIX_A, DEFAULT_MATRIX_B);
+  if (!mulSquare.ok) assert.fail(mulSquare.error);
+  assertMatricesEqual(mulSquare.value, [
+    [4, 5, 4],
+    [5, 5, 11],
+    [1, 2, 0],
+  ]);
+
+  const a23: Matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+  ];
+  const b32: Matrix = [
+    [7, 8],
+    [9, 10],
+    [11, 12],
+  ];
+  const mulRect = multiplyMatrices(a23, b32);
+  if (!mulRect.ok) assert.fail(mulRect.error);
+  assertMatricesEqual(mulRect.value, [
+    [58, 64],
+    [139, 154],
+  ]);
+});
+
+test('dimension mismatch and non-square errors return proper discriminated codes', () => {
+  const m23: Matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+  ];
+  const m22: Matrix = [
+    [1, 0],
+    [0, 1],
+  ];
+
+  const detErr = determinant(m23);
+  assert.equal(detErr.ok, false);
+  if (!detErr.ok) assert.equal(detErr.code, 'notSquare');
+
+  const invErr = inverse(m23);
+  assert.equal(invErr.ok, false);
+  if (!invErr.ok) assert.equal(invErr.code, 'notSquare');
+
+  const traceErr = trace(m23);
+  assert.equal(traceErr.ok, false);
+  if (!traceErr.ok) assert.equal(traceErr.code, 'notSquare');
+
+  const addErr = addMatrices(m23, m22);
+  assert.equal(addErr.ok, false);
+  if (!addErr.ok) assert.equal(addErr.code, 'dimensionMismatchAdd');
+
+  const subErr = subtractMatrices(m23, m22);
+  assert.equal(subErr.ok, false);
+  if (!subErr.ok) assert.equal(subErr.code, 'dimensionMismatchSub');
+
+  const mulErr = multiplyMatrices(m23, m22);
+  assert.equal(mulErr.ok, false);
+  if (!mulErr.ok) assert.equal(mulErr.code, 'dimensionMismatchMul');
+});
+
+test('epsilon cleanup, parsing, bounds validation, resize, and formatting', () => {
+  assert.ok(Object.is(cleanNumber(-0), 0));
+  assert.ok(Object.is(cleanNumber(1e-12), 0));
+  assert.ok(Object.is(cleanNumber(-1e-13), 0));
+  assert.equal(cleanNumber(0.9999999999995), 1);
+
+  const okCell = parseCellValue(' -3.5 ');
+  if (!okCell.ok) assert.fail(okCell.error);
+  assert.equal(okCell.value, -3.5);
+
+  assert.equal(parseCellValue('').ok, false);
+  assert.equal(parseCellValue('abc').ok, false);
+  assert.equal(parseCellValue('0x10').ok, false);
+  assert.equal(parseCellValue('1e10').ok, false);
+  assert.equal(parseScalarValue('Infinity').ok, false);
+
+  const badSize = validateMatrix([]);
+  assert.equal(badSize.ok, false);
+  if (!badSize.ok) assert.equal(badSize.code, 'invalidSize');
+
+  const tooBig = validateMatrix(
+    Array.from({ length: 6 }, () => Array.from({ length: 2 }, () => 1)),
+  );
+  assert.equal(tooBig.ok, false);
+  if (!tooBig.ok) assert.equal(tooBig.code, 'invalidSize');
+
+  const ragged = validateMatrix([[1, 2], [3]]);
+  assert.equal(ragged.ok, false);
+  if (!ragged.ok) assert.equal(ragged.code, 'invalidSize');
+
+  const parsed = parseMatrixGrid([
+    ['1', '2'],
+    ['3', '4'],
+  ]);
+  if (!parsed.ok) assert.fail(parsed.error);
+  assertMatricesEqual(parsed.value, [
+    [1, 2],
+    [3, 4],
+  ]);
+
+  assertMatricesEqual(resizeMatrix([[1, 2]], 2, 3), [
+    [1, 2, 0],
+    [0, 0, 0],
+  ]);
+  assert.deepEqual(resizeGrid([['5']], 2, 2), [
+    ['5', '0'],
+    ['0', '0'],
+  ]);
+
+  assert.equal(formatNumber(-0), '0');
+  assert.equal(formatNumber(1.25), '1.25');
+  assert.equal(formatNumber(1 / 3, 4), '0.3333');
+  assert.equal(
+    formatMatrixText([
+      [1, -12],
+      [3, 4],
+    ]),
+    '[ 1  -12 ]\n[ 3    4 ]',
+  );
+  assert.equal(
+    formatMatrixCsv([
+      [1, -2],
+      [3, 4],
+    ]),
+    '1,-2\n3,4',
+  );
+});
