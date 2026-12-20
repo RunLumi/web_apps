@@ -1,0 +1,6 @@
+---
+import App from './App';
+import type { AppProps as Props } from '../../lib/model';
+---
+
+<App lang={Astro.props.lang} ui={Astro.props.ui} common={Astro.props.common} client:load />
