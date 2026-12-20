@@ -1,0 +1,77 @@
+{
+  "name": "Tạo API Key & NanoID",
+  "title": "Trình Tạo NanoID & API Key Mật Mã Ngẫu Nhiên — Chạy Cục Bộ",
+  "summary": "Tạo mã NanoID, API key có tiền tố, Hex, Base64URL và chuỗi ký tự tùy chỉnh không thiên lệch ngay trên trình duyệt bằng Web Crypto CSPRNG.",
+  "description": "Công cụ tạo khóa mật mã miễn phí chạy hoàn toàn offline. Tạo NanoID, API key kèm tiền tố (Base64URL, Base62, Hex), token Hex/Base64URL thô và mã theo bảng chữ cái tùy chỉnh kèm số bit entropy và ngưỡng va chạm 1% bằng Web Crypto.",
+  "keywords": "tạo api key, tạo nanoid, mã ngẫu nhiên bảo mật, tạo token base64url, api key base62, tạo secret hex, web crypto csprng, tính entropy, bảng chữ cái tùy chỉnh",
+  "steps": [
+    "Chọn tab định dạng mong muốn: NanoID, API Key (có thể gắn tiền tố và chọn kiểu mã hóa), Hex, Base64URL hoặc Tùy chỉnh.",
+    "Điều chỉnh độ dài ký tự hoặc số byte ngẫu nhiên, số lượng mỗi lượt (1–50), cùng tiền tố hoặc bảng ký tự riêng theo chuẩn hệ thống của bạn.",
+    "Kiểm tra số bit entropy, kích thước bảng ký tự và ngưỡng va chạm 1%, sau đó sao chép, tải file .txt hoặc tạo lại lô khóa mới."
+  ],
+  "example": "Một mã NanoID mặc định dài 21 ký tự dùng bảng 64 ký tự an toàn URL (_-0-9a-zA-Z), mang đúng 21 × log₂(64) = 126 bit entropy (khoảng 1,30 × 10^18 mã mới đạt xác suất va chạm 1%). Một token Base64URL 32 byte mã hóa 32 × 8 = 256 bit ngẫu nhiên thành 43 ký tự không đệm (khoảng 4,81 × 10^37 mã trước khi chạm ngưỡng va chạm 1%).",
+  "faqs": [
+    {
+      "q": "Vì sao nên dùng lấy mẫu loại bỏ (rejection sampling) thay vì phép chia lấy dư (%)?",
+      "a": "Mỗi byte ngẫu nhiên có 256 giá trị (0–255). Khi kích thước bảng ký tự không chia hết cho 256 (chẳng hạn Base62), phép byte % 62 sẽ gán 5 giá trị cho 8 ký tự đầu nhưng chỉ 4 giá trị cho 54 ký tự còn lại, gây thiên lệch modulo. Rejection sampling bỏ qua các byte lớn hơn hoặc bằng bội số lớn nhất của kích thước bảng không vượt quá 256 (248 với Base62), đảm bảo mọi ký tự đều có xác suất xuất hiện ngang nhau."
+    },
+    {
+      "q": "Tại sao không được dùng Math.random() để tạo API key hay session token?",
+      "a": "Math.random() là bộ sinh số giả ngẫu nhiên (PRNG) thông thường, ưu tiên tốc độ chứ không phục vụ bảo mật. Kẻ tấn công có thể suy ngược trạng thái nội bộ từ vài giá trị đầu ra rồi đoán trước các khóa tiếp theo. Công cụ này dùng crypto.getRandomValues() (CSPRNG lấy nguồn nhiễu từ hệ điều hành) để từng byte sinh ra đều khó đoán tuyệt đối."
+    },
+    {
+      "q": "Nên đặt tiền tố API key như sk_live_ thế nào cho chuẩn?",
+      "a": "Các tiền tố ngắn, rõ nghĩa (như sk_live_, sk_test_ hoặc pk_live_) giúp phân biệt môi trường chạy thật/thử nghiệm, dễ rà soát trong log và hỗ trợ công cụ quét bí mật phát hiện sớm khóa bị lộ. Tiền tố là thông tin công khai và không tăng thêm entropy, vì vậy luôn đi kèm phần bí mật đủ mạnh (thường 24–32 byte ngẫu nhiên, tức 192–256 bit) và không chứa khoảng trắng hay ký tự điều khiển."
+    }
+  ],
+  "ui": {
+    "privacyBanner": "Tạo hoàn toàn cục bộ — khóa được sinh ngay trên trình duyệt bằng Web Crypto (crypto.getRandomValues), không gửi lên máy chủ và không lưu vào bộ nhớ trình duyệt.",
+    "controlsHeading": "Cấu hình",
+    "formatLabel": "Định dạng khóa",
+    "formatNanoid": "NanoID",
+    "formatApiKey": "API Key",
+    "formatHex": "Hex",
+    "formatBase64url": "Base64URL",
+    "formatCustom": "Tùy chỉnh",
+    "encodingLabel": "Kiểu mã hóa",
+    "encodingBase64url": "Base64URL (không đệm)",
+    "encodingBase62": "Base62 (chữ và số)",
+    "encodingHex": "Hex (chữ thường)",
+    "lengthLabel": "Độ dài (ký tự)",
+    "lengthHint": "Nhập số nguyên từ {min} đến {max}.",
+    "bytesLabel": "Số byte ngẫu nhiên",
+    "bytesHint": "Nhập số nguyên từ {min} đến {max}. 32 byte = 256 bit.",
+    "countLabel": "Số lượng mỗi lượt",
+    "countHint": "Tạo từ {min} đến {max} khóa mỗi lần.",
+    "prefixLabel": "Tiền tố (tùy chọn)",
+    "prefixPlaceholder": "ví dụ sk_live_",
+    "prefixHint": "Tối đa {max} ký tự không chứa khoảng trắng. Tiền tố chỉ giúp dễ nhận diện, không tăng entropy.",
+    "clearPrefix": "Xóa tiền tố",
+    "customAlphabetLabel": "Bảng ký tự tùy chỉnh",
+    "customAlphabetPlaceholder": "Nhập 2–256 ký tự khác nhau",
+    "customAlphabetHint": "Các ký tự trùng lặp sẽ được tự động loại bỏ trước khi lấy mẫu.",
+    "dedupedNotice": "Đã loại bỏ {removed} ký tự trùng; kích thước bảng ký tự thực tế là {size}.",
+    "regenerate": "Tạo lại",
+    "outputHeading": "Danh sách khóa đã tạo",
+    "generatingPlaceholder": "Đang tạo khóa an toàn ngay trên trình duyệt…",
+    "entropyLabel": "Entropy bits",
+    "alphabetSizeLabel": "Kích thước bảng ký tự",
+    "secretLengthLabel": "Độ dài phần bí mật",
+    "collisionLabel": "Ngưỡng va chạm 1%",
+    "collisionNote": "Ước tính nghịch lý sinh nhật: cần khoảng {value} khóa để xác suất trùng chạm mức 1%.",
+    "bitsUnit": "bit",
+    "charsUnit": "ký tự",
+    "bytesUnit": "byte",
+    "keysGenerated": "Đã tạo {count} khóa",
+    "downloadFilename": "api-keys.txt",
+    "errorInvalidFormat": "Vui lòng chọn định dạng khóa hợp lệ.",
+    "errorInvalidEncoding": "Vui lòng chọn kiểu mã hóa API key hợp lệ.",
+    "errorInvalidLength": "Độ dài phải là số nguyên từ {min} đến {max}.",
+    "errorInvalidBytes": "Số byte phải là số nguyên từ {min} đến {max}.",
+    "errorInvalidCount": "Số lượng mỗi lượt phải là số nguyên từ {min} đến {max}.",
+    "errorInvalidPrefix": "Tiền tố tối đa {max} ký tự và không được chứa khoảng trắng hay ký tự điều khiển.",
+    "errorInvalidAlphabet": "Bảng ký tự tùy chỉnh phải có từ {min} đến {max} ký tự phân biệt.",
+    "errorRngUnavailable": "Trình duyệt hiện tại không hỗ trợ Web Crypto (crypto.getRandomValues).",
+    "errorRngFailed": "Không thể lấy byte ngẫu nhiên từ bộ sinh mật mã. Vui lòng thử lại."
+  }
+}

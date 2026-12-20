@@ -1,0 +1,76 @@
+{
+  "name": "Phát hiện & Xóa ký tự ẩn, khoảng trắng độ rộng 0",
+  "title": "Tìm và loại bỏ ký tự ẩn ZWSP, BOM, NBSP và mã điều khiển hướng bidi Unicode",
+  "summary": "Hiện rõ các ký tự Unicode vô hình như ZWSP, BOM, gạch nối mềm, NBSP và mã bidi gây rủi ro Trojan Source, rồi làm sạch văn bản an toàn ngay trên trình duyệt.",
+  "description": "Công cụ phát hiện và làm sạch ký tự ẩn chạy hoàn toàn ngoại tuyến. Đánh dấu trực quan khoảng trắng độ rộng 0, BOM, NBSP, mã điều khiển ASCII, bộ chọn biến thể và mã bidi Trojan Source, đồng thời hỗ trợ giữ nguyên chuỗi emoji ZWJ.",
+  "keywords": "xóa ký tự ẩn khoảng trắng độ rộng 0 zwsp bom nbsp bidi trojan source unicode làm sạch văn bản",
+  "steps": [
+    "Dán văn bản, mã nguồn, JSON hoặc nội dung sao chép từ web (tối đa 500 KB) vào ô nhập liệu, hoặc bấm nạp mẫu có sẵn.",
+    "Chọn các quy tắc làm sạch: xóa ký tự độ rộng 0, giữ chuỗi emoji ZWJ, loại bỏ mã điều khiển bidi, xóa gạch nối mềm/ký tự lấp chỗ, mã điều khiển ASCII, chuẩn hóa khoảng trắng đặc biệt hoặc thay phím Tab.",
+    "Chuyển qua lại giữa hai thẻ Văn bản đã làm sạch và Đánh dấu ký tự ẩn, xem bảng thống kê theo mã Unicode, sau đó sao chép hoặc tải xuống tệp .txt."
+  ],
+  "example": "Khi quét mẫu mặc định \"\\uFEFFHello\\u200B \\u00A0World\\u00AD!\\u200E\" (25 byte), công cụ phát hiện 5 ký tự ẩn: BOM (U+FEFF), ZWSP (U+200B), NBSP (U+00A0), SHY (U+00AD) và LRM (U+200E). Với thiết lập mặc định, bản đánh dấu là \"[BOM U+FEFF]Hello[ZWSP U+200B] [NBSP U+00A0]World[SHY U+00AD]![LRM U+200E]\", xóa 4 ký tự, chuẩn hóa NBSP thành dấu cách thường và trả về \"Hello  World!\" (13 byte — tiết kiệm 12 byte).",
+  "faqs": [
+    {
+      "q": "Ký tự độ rộng 0 (ZWSP) và BOM gây lỗi mã nguồn hoặc trình phân tích cú pháp như thế nào?",
+      "a": "Các ký tự vô hình như U+200B (ZWSP) và U+FEFF (BOM) vẫn chiếm byte nhưng không hiển thị trên màn hình. Trong JSON, tiêu đề cột CSV, truy vấn SQL, đường dẫn URL hay tên biến, chúng gây lỗi cú pháp, lệch khóa dữ liệu, hỏng regex hoặc khiến hai chuỗi trông giống hệt nhau nhưng so sánh không bằng."
+    },
+    {
+      "q": "Rủi ro Trojan Source từ các ký tự điều khiển hướng bidi là gì?",
+      "a": "Các mã ghi đè và cô lập hướng văn bản hai chiều (U+202A–U+202E và U+2066–U+2069) đảo thứ tự hiển thị ký tự trên màn hình nhưng giữ nguyên thứ tự byte thực tế. Kẻ tấn công có thể lợi dụng điều này để che giấu mã độc hoặc giả mạo phần mở rộng tệp khi duyệt mã (CVE-2021-42574). Xóa các mã bidi không tin cậy giúp bảo vệ cả trình biên dịch lẫn người kiểm tra mã."
+    },
+    {
+      "q": "Có thể xóa ký tự độ rộng 0 mà không làm hỏng emoji không?",
+      "a": "Có. Nhiều emoji ghép như 👩‍💻 hay emoji gia đình dùng U+200D (ZWJ) và U+FE0F (VS16) bên trong để nối các biểu tượng. Hãy giữ bật tùy chọn \"Giữ nguyên chuỗi emoji ZWJ\" để bảo toàn ZWJ và bộ chọn biến thể đi kèm emoji hợp lệ, trong khi vẫn xóa sạch ký tự độ rộng 0 lạc trong văn bản thường."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Văn bản đầu vào",
+    "clear": "Xóa",
+    "loadSample": "Nạp mẫu",
+    "placeholder": "Dán văn bản hoặc mã nguồn để quét ký tự Unicode ẩn…",
+    "optionsHeading": "Tùy chọn làm sạch",
+    "optRemoveZeroWidth": "Xóa ký tự độ rộng 0 (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
+    "optPreserveEmojiZwj": "Giữ nguyên chuỗi emoji ZWJ và bộ chọn biến thể emoji",
+    "optRemoveBidi": "Xóa mã điều khiển hướng bidi / Trojan Source",
+    "optRemoveSoftHyphens": "Xóa gạch nối mềm, ký tự lấp chỗ & bộ chọn biến thể ẩn",
+    "optRemoveControls": "Xóa mã điều khiển ASCII (giữ nguyên Tab và xuống dòng)",
+    "optReplaceSpaces": "Chuẩn hóa khoảng trắng Unicode đặc biệt (NBSP, thin, em, CJK) thành dấu cách thường",
+    "optReplaceTabs": "Thay ký tự Tab (TAB U+0009) bằng dấu cách ASCII",
+    "outputHeading": "Kết quả làm sạch",
+    "statDetected": "Ký tự ẩn tìm thấy",
+    "statChanged": "Đã xóa / chuẩn hóa",
+    "statBytesSaved": "Byte tiết kiệm",
+    "bytesUnit": "B",
+    "bytesBreakdownBefore": "Trước:",
+    "bytesBreakdownAfter": "Sau:",
+    "viewTabsLabel": "Chế độ xem kết quả",
+    "tabCleaned": "Văn bản đã làm sạch",
+    "tabRevealed": "Đánh dấu ký tự ẩn",
+    "bidiAlertStrong": "Cảnh báo bảo mật (Trojan Source): phát hiện mã ghi đè hoặc cô lập hướng hai chiều (bidi). Các ký tự này có thể đảo thứ tự hiển thị mã nguồn và che giấu logic khi duyệt mã.",
+    "bidiAlertMark": "Cảnh báo: phát hiện dấu định hướng hai chiều (LRM/RLM) trong văn bản. Hãy kiểm tra xem chúng có được chủ đích sử dụng hay không.",
+    "bidiDetectedCount": "Số mã bidi tìm thấy:",
+    "emptyPrompt": "Nhập hoặc dán văn bản để phát hiện ký tự ẩn.",
+    "cleanStatus": "Không tìm thấy ký tự Unicode ẩn hay đáng ngờ nào.",
+    "foundStatusPrefix": "Đã phát hiện",
+    "foundStatusMiddle": "ký tự ẩn thuộc",
+    "foundStatusSuffix": "mã Unicode khác nhau.",
+    "errorTooLarge": "Nội dung vượt quá giới hạn 500 KB. Vui lòng dán đoạn văn bản nhỏ hơn.",
+    "tableHeading": "Bảng mã ký tự ẩn phát hiện",
+    "colCodepoint": "Mã Unicode",
+    "colName": "Tên ký tự",
+    "colCategory": "Nhóm",
+    "colCount": "Số lượng",
+    "colAction": "Xử lý",
+    "catZeroWidth": "Độ rộng 0",
+    "catBidi": "Điều khiển bidi",
+    "catInvisibleFormat": "Định dạng ẩn",
+    "catSpecialSpace": "Khoảng trắng đặc biệt",
+    "catControl": "Điều khiển ASCII",
+    "catVariationSelector": "Bộ chọn biến thể",
+    "actRemoved": "Đã xóa",
+    "actReplaced": "Đổi → dấu cách",
+    "actKept": "Giữ lại",
+    "actMixed": "Kết hợp"
+  }
+}

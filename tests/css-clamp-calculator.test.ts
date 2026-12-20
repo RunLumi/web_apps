@@ -1,0 +1,217 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  buildTypeScale,
+  calculateClamp,
+  convertSizeValue,
+  DEFAULT_INPUT,
+  evaluateAtViewport,
+  formatPreferred,
+  parseNumericField,
+} from '../src/apps/css-clamp-calculator/clamp.ts';
+
+test('default input matches exact worked example clamp() rule and fallback', () => {
+  const res = calculateClamp(DEFAULT_INPUT);
+  if (!res.ok) assert.fail(res.error);
+
+  const out = res.value;
+  assert.equal(out.clampValue, 'clamp(1rem, 0.6667rem + 1.6667vw, 2rem)');
+  assert.equal(out.cssRule, 'font-size: clamp(1rem, 0.6667rem + 1.6667vw, 2rem);');
+  assert.equal(out.fallbackRule, 'font-size: 1rem;');
+  assert.equal(out.isInverted, false);
+  assert.equal(out.isFlat, false);
+  assert.equal(out.wcagRatio, 2);
+  assert.equal(out.wcagPass, true);
+});
+
+test('evaluates default clamp accurately at 240, 320, 800, 1280, and 1920px', () => {
+  const res = calculateClamp(DEFAULT_INPUT);
+  if (!res.ok) assert.fail(res.error);
+  const out = res.value;
+
+  const at240 = evaluateAtViewport(out, 240);
+  assert.equal(at240.valuePx, 16);
+  assert.equal(at240.valueRem, 1);
+  assert.equal(at240.zone, 'min');
+
+  const at320 = evaluateAtViewport(out, 320);
+  assert.ok(Math.abs(at320.valuePx - 16) < 1e-6);
+  assert.ok(Math.abs(at320.valueRem - 1) < 1e-6);
+  assert.equal(at320.zone, 'min');
+
+  const at800 = evaluateAtViewport(out, 800);
+  assert.ok(Math.abs(at800.valuePx - 24) < 1e-6);
+  assert.ok(Math.abs(at800.valueRem - 1.5) < 1e-6);
+  assert.equal(at800.zone, 'fluid');
+  assert.ok(Math.abs(at800.percentOfRange - 50) < 1e-6);
+
+  const at1280 = evaluateAtViewport(out, 1280);
+  assert.ok(Math.abs(at1280.valuePx - 32) < 1e-6);
+  assert.ok(Math.abs(at1280.valueRem - 2) < 1e-6);
+  assert.equal(at1280.zone, 'max');
+
+  const at1920 = evaluateAtViewport(out, 1920);
+  assert.equal(at1920.valuePx, 32);
+  assert.equal(at1920.valueRem, 2);
+  assert.equal(at1920.zone, 'max');
+  assert.ok(at1920.rawPx > 32);
+});
+
+test('supports rem inputs and custom root font size', () => {
+  const resSame = calculateClamp({
+    ...DEFAULT_INPUT,
+    unit: 'rem',
+    minSize: 1,
+    maxSize: 2,
+    rootFontSize: 16,
+  });
+  if (!resSame.ok) assert.fail(resSame.error);
+  assert.equal(resSame.value.clampValue, 'clamp(1rem, 0.6667rem + 1.6667vw, 2rem)');
+
+  const resRoot20 = calculateClamp({
+    ...DEFAULT_INPUT,
+    unit: 'rem',
+    minSize: 1,
+    maxSize: 2,
+    minViewport: 400,
+    maxViewport: 1200,
+    rootFontSize: 20,
+    property: 'value',
+  });
+  if (!resRoot20.ok) assert.fail(resRoot20.error);
+  assert.equal(resRoot20.value.minSizePx, 20);
+  assert.equal(resRoot20.value.maxSizePx, 40);
+  assert.equal(resRoot20.value.cssRule, resRoot20.value.clampValue);
+  assert.equal(resRoot20.value.fallbackRule, '1rem');
+
+  const mid = evaluateAtViewport(resRoot20.value, 800);
+  assert.ok(Math.abs(mid.valuePx - 30) < 1e-6);
+  assert.ok(Math.abs(mid.valueRem - 1.5) < 1e-6);
+});
+
+test('handles decreasing clamp (minSize > maxSize) with lower bound first and negative vw', () => {
+  const res = calculateClamp({
+    ...DEFAULT_INPUT,
+    minSize: 32,
+    maxSize: 16,
+    minViewport: 320,
+    maxViewport: 1280,
+    rootFontSize: 16,
+  });
+  if (!res.ok) assert.fail(res.error);
+
+  const out = res.value;
+  assert.equal(out.isInverted, true);
+  assert.equal(out.isFlat, false);
+  assert.ok(out.slopeVw < 0);
+  assert.equal(out.lowerRem, 1);
+  assert.equal(out.upperRem, 2);
+  assert.equal(out.clampValue, 'clamp(1rem, 2.3333rem - 1.6667vw, 2rem)');
+
+  assert.ok(Math.abs(evaluateAtViewport(out, 320).valuePx - 32) < 1e-6);
+  assert.ok(Math.abs(evaluateAtViewport(out, 800).valuePx - 24) < 1e-6);
+  assert.ok(Math.abs(evaluateAtViewport(out, 1280).valuePx - 16) < 1e-6);
+  assert.equal(evaluateAtViewport(out, 1920).valuePx, 16);
+});
+
+test('handles flat clamp when minSize equals maxSize', () => {
+  const res = calculateClamp({
+    ...DEFAULT_INPUT,
+    minSize: 20,
+    maxSize: 20,
+  });
+  if (!res.ok) assert.fail(res.error);
+
+  assert.equal(res.value.isFlat, true);
+  assert.equal(res.value.slopeVw, 0);
+  assert.equal(res.value.preferred, '1.25rem');
+  assert.equal(res.value.clampValue, 'clamp(1.25rem, 1.25rem, 1.25rem)');
+  assert.equal(res.value.wcagPass, true);
+  assert.equal(res.value.wcagRatio, 1);
+});
+
+test('WCAG 1.4.4 zoom check passes at <= 2.5x and warns above 2.5x or zero lower bound', () => {
+  const passBoundary = calculateClamp({ ...DEFAULT_INPUT, minSize: 16, maxSize: 40 });
+  if (!passBoundary.ok) assert.fail(passBoundary.error);
+  assert.equal(passBoundary.value.wcagRatio, 2.5);
+  assert.equal(passBoundary.value.wcagPass, true);
+
+  const warn = calculateClamp({ ...DEFAULT_INPUT, minSize: 16, maxSize: 48 });
+  if (!warn.ok) assert.fail(warn.error);
+  assert.equal(warn.value.wcagRatio, 3);
+  assert.equal(warn.value.wcagPass, false);
+
+  const zeroMin = calculateClamp({ ...DEFAULT_INPUT, minSize: 0, maxSize: 32 });
+  if (!zeroMin.ok) assert.fail(zeroMin.error);
+  assert.equal(zeroMin.value.wcagRatio, Infinity);
+  assert.equal(zeroMin.value.wcagPass, false);
+
+  const zeroBoth = calculateClamp({ ...DEFAULT_INPUT, minSize: 0, maxSize: 0 });
+  if (!zeroBoth.ok) assert.fail(zeroBoth.error);
+  assert.equal(zeroBoth.value.wcagRatio, 1);
+  assert.equal(zeroBoth.value.wcagPass, true);
+});
+
+test('rejects invalid input bounds with exact error codes and fields', () => {
+  const checks = [
+    { input: { ...DEFAULT_INPUT, rootFontSize: 0 }, error: 'root_non_positive', field: 'rootFontSize' },
+    { input: { ...DEFAULT_INPUT, rootFontSize: 201 }, error: 'root_too_large', field: 'rootFontSize' },
+    { input: { ...DEFAULT_INPUT, minViewport: 0 }, error: 'viewport_non_positive', field: 'minViewport' },
+    { input: { ...DEFAULT_INPUT, minViewport: 10001 }, error: 'viewport_too_large', field: 'minViewport' },
+    { input: { ...DEFAULT_INPUT, maxViewport: 0 }, error: 'viewport_non_positive', field: 'maxViewport' },
+    { input: { ...DEFAULT_INPUT, maxViewport: 10001 }, error: 'viewport_too_large', field: 'maxViewport' },
+    { input: { ...DEFAULT_INPUT, minViewport: 800, maxViewport: 800 }, error: 'viewport_order', field: 'maxViewport' },
+    { input: { ...DEFAULT_INPUT, minViewport: 1200, maxViewport: 600 }, error: 'viewport_order', field: 'maxViewport' },
+    { input: { ...DEFAULT_INPUT, minSize: -4 }, error: 'negative_size', field: 'minSize' },
+    { input: { ...DEFAULT_INPUT, maxSize: 10001 }, error: 'size_too_large', field: 'maxSize' },
+    { input: { ...DEFAULT_INPUT, unit: 'rem' as const, maxSize: 1000 }, error: 'size_too_large', field: 'maxSize' },
+  ];
+
+  for (const c of checks) {
+    const res = calculateClamp(c.input);
+    assert.equal(res.ok, false);
+    if (!res.ok) {
+      assert.equal(res.error, c.error);
+      assert.equal(res.field, c.field);
+    }
+  }
+});
+
+test('helper functions parseNumericField, convertSizeValue, formatPreferred, and buildTypeScale', () => {
+  const comma = parseNumericField('1,5', 'minSize');
+  if (!comma.ok) assert.fail(comma.error);
+  assert.equal(comma.value, 1.5);
+
+  const empty = parseNumericField('   ', 'minSize');
+  assert.equal(empty.ok, false);
+  if (!empty.ok) assert.equal(empty.error, 'empty');
+
+  const bad = parseNumericField('16px', 'minSize');
+  assert.equal(bad.ok, false);
+  if (!bad.ok) assert.equal(bad.error, 'invalid_number');
+
+  assert.equal(convertSizeValue(32, 'px', 'rem', 16), 2);
+  assert.equal(convertSizeValue(2, 'rem', 'px', 16), 32);
+  assert.equal(convertSizeValue(2, 'rem', 'rem', 16), 2);
+
+  assert.equal(formatPreferred(0, 2.5), '2.5vw');
+  assert.equal(formatPreferred(1.5, 0), '1.5rem');
+  assert.equal(formatPreferred(2, -1.25), '2rem - 1.25vw');
+
+  const scale = buildTypeScale({
+    minViewport: 320,
+    maxViewport: 1280,
+    rootFontSize: 16,
+    baseMinPx: 16,
+    baseMaxPx: 18,
+    minRatio: 1.2,
+    maxRatio: 1.25,
+  });
+  if (!scale.ok) assert.fail(scale.error);
+  assert.equal(scale.value.steps.length, 6);
+  assert.equal(scale.value.steps[0].token, 'small');
+  assert.equal(scale.value.steps[5].token, 'h1');
+  assert.ok(scale.value.snippet.startsWith(':root {\n'));
+  assert.ok(scale.value.snippet.includes('--text-body: clamp('));
+  assert.ok(scale.value.snippet.endsWith('\n}'));
+});
