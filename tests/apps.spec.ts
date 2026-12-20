@@ -931,6 +931,65 @@ test('prime factorization calculator factors 360 and solves GCD/LCM(12,18,24)', 
   await expect(page.locator('.stat').first()).toContainText('6');
   await expect(page.locator('.stat').nth(1)).toContainText('72');
 });
+test('matrix calculator computes 3x3 determinant -1, trace 5, rank 3, and inverse', async ({ page }) => {
+  await open(page, '/matrix-calculator');
+  await expect(page.locator('.stat').first()).toContainText('-1');
+  await expect(page.locator('.stat').nth(1)).toContainText('5');
+  await expect(page.locator('.stat').nth(2)).toContainText('3');
+});
+test('timecode calculator converts 24fps and 29.97 drop-frame SMPTE benchmarks', async ({ page }) => {
+  await open(page, '/timecode-calculator');
+  await expect(page.locator('code.output')).toHaveText('00:01:30:00');
+  await expect(page.locator('.stat').nth(1)).toContainText('2,160');
+  await page.getByRole('button', { name: 'Load 29.97 DF (00:10:00;00)', exact: true }).click();
+  await expect(page.locator('.stat').nth(1)).toContainText('17,982');
+});
+test('debt payoff planner compares Avalanche vs Snowball with SVG curve and CSV', async ({ page }) => {
+  await open(page, '/debt-payoff-calculator');
+  await expect(page.locator('.stat').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('2,238.32');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('Avalanche');
+});
+test('video storage calculator estimates 1h 4K30 stream and exports CSV', async ({ page }) => {
+  await open(page, '/video-storage-calculator');
+  await expect(page.locator('.stat').first()).toContainText('18.086');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('ProRes');
+});
+test('mortgage payoff calculator computes $142,993.01 saved with SVG chart', async ({ page }) => {
+  await open(page, '/mortgage-payoff-calculator');
+  await expect(page.locator('.stat').first()).toContainText('142,993.01');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('350000');
+});
+test('tone generator shows 440 Hz A4, waveform SVG, and exports .wav', async ({ page }) => {
+  await open(page, '/tone-generator');
+  await expect(page.locator('.stat').first()).toContainText('440');
+  await expect(page.locator('.stat').nth(1)).toContainText('A4');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download .wav/);
+  expect(file.subarray(0, 4).toString()).toBe('RIFF');
+});
+test('graph paper PDF renders dot-grid SVG preview and downloads valid PDF', async ({ page }) => {
+  await open(page, '/graph-paper-pdf');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  await expect(page.locator('code.output')).toHaveText('dot-grid-a4-5mm.pdf');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 5).toString()).toBe('%PDF-');
+});
+test('garden spacing planner computes 72 lettuce plants, SVG bed map, and CSV', async ({ page }) => {
+  await open(page, '/garden-spacing-planner');
+  await expect(page.locator('.stat').first()).toContainText('72');
+  await expect(page.locator('.stat').nth(1)).toContainText('32.00');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('72');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

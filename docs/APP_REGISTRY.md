@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 108 |
+| Published apps | 116 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 108 |
-| Ideas without a mapped shipped app | 392 |
+| Ideas related to shipped apps | 116 |
+| Ideas without a mapped shipped app | 384 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -135,6 +135,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Color blindness simulator | [/color-blindness-simulator](https://runlumi.app/webapps/color-blindness-simulator) · [manifest](../src/apps/color-blindness-simulator/meta.ts) | Images & graphics | Published | EN, VI | [#212](#idea-212) |
 | Material / iOS elevation shadows | [/elevation-shadows](https://runlumi.app/webapps/elevation-shadows) · [manifest](../src/apps/elevation-shadows/meta.ts) | Design & CSS | Published | EN, VI | [#243](#idea-243) |
 | Prime factorization, GCD & LCM | [/prime-gcd-lcm-calculator](https://runlumi.app/webapps/prime-gcd-lcm-calculator) · [manifest](../src/apps/prime-gcd-lcm-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#409](#idea-409) |
+| Matrix calculator | [/matrix-calculator](https://runlumi.app/webapps/matrix-calculator) · [manifest](../src/apps/matrix-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#408](#idea-408) |
+| SMPTE timecode & FPS calculator | [/timecode-calculator](https://runlumi.app/webapps/timecode-calculator) · [manifest](../src/apps/timecode-calculator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#149](#idea-149) |
+| Debt payoff (Snowball vs. Avalanche) | [/debt-payoff-calculator](https://runlumi.app/webapps/debt-payoff-calculator) · [manifest](../src/apps/debt-payoff-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#305](#idea-305) |
+| Video bitrate & storage estimator | [/video-storage-calculator](https://runlumi.app/webapps/video-storage-calculator) · [manifest](../src/apps/video-storage-calculator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#148](#idea-148) |
+| Extra mortgage payoff calculator | [/mortgage-payoff-calculator](https://runlumi.app/webapps/mortgage-payoff-calculator) · [manifest](../src/apps/mortgage-payoff-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#302](#idea-302) |
+| Pure tone & frequency generator | [/tone-generator](https://runlumi.app/webapps/tone-generator) · [manifest](../src/apps/tone-generator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#130](#idea-130) |
+| Graph paper & dot grid PDF | [/graph-paper-pdf](https://runlumi.app/webapps/graph-paper-pdf) · [manifest](../src/apps/graph-paper-pdf/meta.ts) | PDF & documents | Published | EN, VI | [#45](#idea-45) |
+| Garden plant spacing planner | [/garden-spacing-planner](https://runlumi.app/webapps/garden-spacing-planner) · [manifest](../src/apps/garden-spacing-planner/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#393](#idea-393) |
 
 ## Idea backlog
 
@@ -195,7 +203,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-42"></a>42 | Non-Disclosure Agreement (NDA) Template Filler | Idea | Not built |
 | <a id="idea-43"></a>43 | Contractor W-9 / Simple Timesheet PDF Maker | Idea | Not built |
 | <a id="idea-44"></a>44 | Printable Calendar PDF Generator (Monthly/Yearly) | [Covered](../src/apps/printable-calendar-generator/meta.ts) — Covered by the shipped Printable calendar PDF generator | EN, VI in existing tool |
-| <a id="idea-45"></a>45 | Custom Graph Paper & Dot Grid PDF Generator | Idea | Not built |
+| <a id="idea-45"></a>45 | Custom Graph Paper & Dot Grid PDF Generator | [Covered](../src/apps/graph-paper-pdf/meta.ts) — Covered by the shipped printable graph paper & dot grid PDF generator (lazy `pdf-lib`, 5 patterns incl. isometric/hex, A4/Letter/A5/Legal & live SVG preview). | EN, VI in existing tool |
 | <a id="idea-46"></a>46 | Printable Music Staff / Guitar Tab Sheet Maker | Idea | Not built |
 | <a id="idea-47"></a>47 | Printable Daily Planner & Time-Blocking Sheet Maker | Idea | Not built |
 | <a id="idea-48"></a>48 | Printable Checkbook Register / Budget Sheet Maker | Idea | Not built |
@@ -290,7 +298,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-127"></a>127 | Online Metronome with Subdivision & Accent Controls | Idea | Not built |
 | <a id="idea-128"></a>128 | Tap Tempo BPM Counter & Delay-ms Calculator | [Covered](../src/apps/tap-tempo-bpm/meta.ts) — Covered by the shipped tap tempo BPM counter & delay-ms/Hz calculator (Web Audio metronome, straight/dotted/triplet table & presets). | EN, VI in existing tool |
 | <a id="idea-129"></a>129 | Chromatic Instrument Tuner (Guitar/Ukulele/Violin) | Idea | Not built |
-| <a id="idea-130"></a>130 | Pure Tone & Sine/Square/Sawtooth Frequency Generator | Idea | Not built |
+| <a id="idea-130"></a>130 | Pure Tone & Sine/Square/Sawtooth Frequency Generator | [Covered](../src/apps/tone-generator/meta.ts) — Covered by the shipped Web Audio tone generator (4 waveforms, hearing-safe 25% default, note/wavelength readouts, SVG preview & `.wav` export). | EN, VI in existing tool |
 | <a id="idea-131"></a>131 | Binaural Beats & Isochronic Tone Mixer | Idea | Not built |
 | <a id="idea-132"></a>132 | Brown, Pink & White Noise Generator | Idea | Not built |
 | <a id="idea-133"></a>133 | Ambient Focus Soundscape Mixer (Rain/Cafe/Wind) | Idea | Not built |
@@ -308,8 +316,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-145"></a>145 | Morse Code Audio Player & Flashing Light Translator | Idea | Not built |
 | <a id="idea-146"></a>146 | DTMF Phone Keypad Tone Generator | Idea | Not built |
 | <a id="idea-147"></a>147 | Audio Bitrate & File Size Estimator | [Covered](../src/apps/audio-filesize-calculator/meta.ts) — Covered by the shipped audio bitrate & file size estimator (WAV/FLAC/ALAC/MP3/AAC/Opus/OGG, reverse duration & CSV export). | EN, VI in existing tool |
-| <a id="idea-148"></a>148 | Video Bitrate & Storage Requirement Calculator | Idea | Not built |
-| <a id="idea-149"></a>149 | Film Frame Rate (24/30/60fps) & Timecode Calculator | Idea | Not built |
+| <a id="idea-148"></a>148 | Video Bitrate & Storage Requirement Calculator | [Covered](../src/apps/video-storage-calculator/meta.ts) — Covered by the shipped video bitrate & storage calculator (size/bitrate/runtime modes, 7 codec presets, upload times & CSV export). | EN, VI in existing tool |
+| <a id="idea-149"></a>149 | Film Frame Rate (24/30/60fps) & Timecode Calculator | [Covered](../src/apps/timecode-calculator/meta.ts) — Covered by the shipped SMPTE timecode & frame-rate calculator (11 rates incl. 29.97/59.94 DF, add/sub/sum & cross-FPS CSV). | EN, VI in existing tool |
 | <a id="idea-150"></a>150 | Local Browser Speech-to-Text Dictation Pad | Idea | Not built |
 
 ### 4. Developer, Data & Code Utilities (151–200)
@@ -482,10 +490,10 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
 | <a id="idea-301"></a>301 | Mortgage Payment & Full Amortization Schedule Calculator | Idea | Not built |
-| <a id="idea-302"></a>302 | Extra Mortgage Payment / Early Payoff Savings Calculator | Idea | Not built |
+| <a id="idea-302"></a>302 | Extra Mortgage Payment / Early Payoff Savings Calculator | [Covered](../src/apps/mortgage-payoff-calculator/meta.ts) — Covered by the shipped cent-exact mortgage payoff calculator (monthly/yearly/lump-sum/biweekly extras, SVG curve & CSV schedule). | EN, VI in existing tool |
 | <a id="idea-303"></a>303 | Rent vs. Buy Home Break-Even Calculator | Idea | Not built |
 | <a id="idea-304"></a>304 | Auto Loan & Monthly Car Payment Calculator | [Covered](../src/apps/auto-loan-calculator/meta.ts) — Covered by the shipped cent-exact auto loan calculator (trade-in tax credit, extra payment savings, 36–84 mo comparison & CSV schedule). | EN, VI in existing tool |
-| <a id="idea-305"></a>305 | Credit Card Debt Payoff (Snowball vs. Avalanche) Planner | Idea | Not built |
+| <a id="idea-305"></a>305 | Credit Card Debt Payoff (Snowball vs. Avalanche) Planner | [Covered](../src/apps/debt-payoff-calculator/meta.ts) — Covered by the shipped cent-exact debt payoff planner (Snowball vs. Avalanche vs. Minimums, rollover, SVG chart & CSV export). | EN, VI in existing tool |
 | <a id="idea-306"></a>306 | Student Loan Repayment & Refinance Calculator | Idea | Not built |
 | <a id="idea-307"></a>307 | Compound Interest & Investment Growth Visualizer | Idea | Not built |
 | <a id="idea-308"></a>308 | FIRE (Financial Independence, Retire Early) Calculator | Idea | Not built |
@@ -578,7 +586,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-390"></a>390 | Solar Panel Array, Battery Bank & Inverter Sizer | Idea | Not built |
 | <a id="idea-391"></a>391 | Rainwater Harvesting Roof Catchment Estimator | Idea | Not built |
 | <a id="idea-392"></a>392 | Drip Irrigation Emitter Flow & Runtime Calculator | [Covered](../src/apps/drip-irrigation-calculator/meta.ts) — Covered by the shipped drip irrigation flow & runtime calculator (imperial/metric, multi-group zones, pipe capacity warning & CSV). | EN, VI in existing tool |
-| <a id="idea-393"></a>393 | Garden Plant Spacing & Raised Bed Yield Planner | Idea | Not built |
+| <a id="idea-393"></a>393 | Garden Plant Spacing & Raised Bed Yield Planner | [Covered](../src/apps/garden-spacing-planner/meta.ts) — Covered by the shipped raised bed plant spacing planner (square vs. triangular staggered, 12 crops, soil bags, SVG bed map & CSV). | EN, VI in existing tool |
 | <a id="idea-394"></a>394 | Aquarium Water Volume, Glass Weight & Heater Sizer | [Covered](../src/apps/aquarium-volume-calculator/meta.ts) — Covered by the shipped aquarium volume, floor-load weight & heater sizer (4 shapes, fresh/saltwater, substrate displacement). | EN, VI in existing tool |
 | <a id="idea-395"></a>395 | Tire Size Diameter & Speedometer Error Comparator | [Covered](../src/apps/tire-size-calculator/meta.ts) — Covered by the shipped tire size & speedometer calibration comparator (±3% badge, metric/imperial & concentric SVG wheel overlay). | EN, VI in existing tool |
 | <a id="idea-396"></a>396 | Fuel Economy (MPG / L per 100km) & Road Trip Gas Splitter | Idea | Not built |
@@ -598,7 +606,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-405"></a>405 | Ratio & Cross-Multiplication Proportion Solver | Idea | Not built |
 | <a id="idea-406"></a>406 | Quadratic Equation Solver with Step-by-Step Roots | Idea | Not built |
 | <a id="idea-407"></a>407 | Simultaneous Linear Equations (2x2 / 3x3) Solver | Idea | Not built |
-| <a id="idea-408"></a>408 | Matrix Determinant, Inverse & Multiplication Calculator | Idea | Not built |
+| <a id="idea-408"></a>408 | Matrix Determinant, Inverse & Multiplication Calculator | [Covered](../src/apps/matrix-calculator/meta.ts) — Covered by the shipped 1×1–5×5 matrix calculator (det, inverse, trace, rank, RREF, transpose, A±B, A×B & CSV copy). | EN, VI in existing tool |
 | <a id="idea-409"></a>409 | Prime Factorization, GCD & LCM Calculator | [Covered](../src/apps/prime-gcd-lcm-calculator/meta.ts) — Covered by the shipped prime factorization & BigInt GCD/LCM calculator (divisors, totient, perfect check & step derivations). | EN, VI in existing tool |
 | <a id="idea-410"></a>410 | Standard Deviation, Variance & Z-Score Calculator | Idea | Not built |
 | <a id="idea-411"></a>411 | Confidence Interval & Margin of Error Calculator | Idea | Not built |
