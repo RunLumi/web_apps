@@ -215,7 +215,8 @@ test('3x3 unique integer, fractional circuit, and zero-pivot row swap systems', 
   assert.equal(unique3.data.solution[1].fractionText, '3');
   assert.equal(unique3.data.solution[2].fractionText, '-1');
   for (let i = 0; i < 3; i++) {
-    const cv = unique3.data.cramer.variables[i].value;
+    const cv: typeof unique3.data.solution[number]['exact'] | null =
+      unique3.data.cramer.variables[i].value;
     assert.ok(cv);
     assert.equal(ratEq(cv, unique3.data.solution[i].exact), true);
   }
