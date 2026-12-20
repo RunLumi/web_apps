@@ -1521,6 +1521,66 @@ test('ohms law calculator solves 12V / 240 ohm = 50 mA with wheel SVG', async ({
   await expect(page.locator('.stat').nth(3)).toContainText('600');
   await expect(page.locator('svg[role="img"]')).toBeVisible();
 });
+test('image to base64 converter encodes sample badge and exposes Data URI', async ({ page }) => {
+  await open(page, '/image-to-base64-converter');
+  await expect(page.locator('pre.output').first()).toContainText('data:image/');
+  await expect(page.locator('.stat').first()).toBeVisible();
+  const file = await download(page, /Download \.txt/i);
+  expect(file.toString()).toContain('data:image/');
+});
+test('speaker stereo bass tester displays 60 Hz 5.72 m and exports stereo WAV', async ({ page }) => {
+  await open(page, '/speaker-stereo-bass-tester');
+  await expect(page.locator('.stat').nth(1)).toContainText('60');
+  await expect(page.locator('.stat').nth(2)).toContainText('5.72');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  const file = await download(page, /Download stereo \.wav/i);
+  expect(file.subarray(0, 4).toString()).toBe('RIFF');
+});
+test('base64 encoder decoder encodes UTF-8 emoji sample cleanly', async ({ page }) => {
+  await open(page, '/base64-encoder-decoder');
+  await expect(page.locator('code.output').first()).toContainText('SGVsbG8sIFJ1bkx1bWkhIPCfmoA=');
+  await expect(page.locator('.stat').first()).toContainText('20');
+  await expect(page.locator('.stat').nth(1)).toContainText('28');
+});
+test('http status code reference lists 64 codes and filters retryable codes', async ({ page }) => {
+  await open(page, '/http-status-code-reference');
+  await expect(page.locator('.stat').first()).toContainText('64 / 64');
+  await page.getByRole('button', { name: /Retryable/i }).click();
+  await expect(page.locator('.stat').first()).toContainText('6 / 64');
+});
+test('css spring generator solves Snappy UI physics and downloads CSS', async ({ page }) => {
+  await open(page, '/css-spring-generator');
+  await expect(page.locator('.stat').first()).toContainText('0.577');
+  await expect(page.locator('.stat').nth(2)).toContainText('818');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.css/i);
+  expect(file.toString()).toContain('linear(');
+});
+test('drip dividend projector computes YoC and renders SVG snowball chart', async ({ page }) => {
+  await open(page, '/drip-dividend-projector');
+  await expect(page.locator('.stat').first()).toContainText('15,116.05');
+  await expect(page.locator('.stat').nth(1)).toContainText('14.58');
+  await expect(page.locator('.stat').nth(2)).toContainText('396,466.39');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.length).toBeGreaterThan(100);
+});
+test('percentage calculator computes +25% change and reverse original', async ({ page }) => {
+  await open(page, '/percentage-calculator');
+  await expect(page.locator('.stat').first()).toContainText('25.00');
+  await page.getByRole('tab', { name: /Reverse original/i }).click();
+  await expect(page.locator('.stat').first()).toContainText('100.00');
+  await expect(page.locator('.stat').nth(1)).toContainText('150.00');
+});
+test('fps sensitivity converter converts Valorant 0.35 to CS2 1.1136 and exports CSV', async ({
+  page,
+}) => {
+  await open(page, '/fps-sensitivity-converter');
+  await expect(page.locator('.stat').first()).toContainText('1.1136');
+  await expect(page.locator('.stat').nth(1)).toContainText('46.65');
+  const file = await download(page, /Download \.csv/i);
+  expect(file.toString()).toContain('Valorant');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

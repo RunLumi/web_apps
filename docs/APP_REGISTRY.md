@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 180 |
+| Published apps | 188 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 180 |
-| Ideas without a mapped shipped app | 320 |
+| Ideas related to shipped apps | 188 |
+| Ideas without a mapped shipped app | 312 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -207,6 +207,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Startup equity & dilution simulator | [/startup-equity-simulator](https://runlumi.app/webapps/startup-equity-simulator) · [manifest](../src/apps/startup-equity-simulator/meta.ts) | Calculators & math | Published | EN, VI | [#319](#idea-319) |
 | SaaS MRR, churn & runway | [/saas-metrics-runway-calculator](https://runlumi.app/webapps/saas-metrics-runway-calculator) · [manifest](../src/apps/saas-metrics-runway-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#321](#idea-321) |
 | Ohm's law & resistor wheel | [/ohms-law-calculator](https://runlumi.app/webapps/ohms-law-calculator) · [manifest](../src/apps/ohms-law-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#424](#idea-424) |
+| Image to Base64 Data URI | [/image-to-base64-converter](https://runlumi.app/webapps/image-to-base64-converter) · [manifest](../src/apps/image-to-base64-converter/meta.ts) | Images & graphics | Published | EN, VI | [#75](#idea-75) |
+| Speaker stereo & bass tester | [/speaker-stereo-bass-tester](https://runlumi.app/webapps/speaker-stereo-bass-tester) · [manifest](../src/apps/speaker-stereo-bass-tester/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#134](#idea-134) |
+| Base64 text & file codec | [/base64-encoder-decoder](https://runlumi.app/webapps/base64-encoder-decoder) · [manifest](../src/apps/base64-encoder-decoder/meta.ts) | Developer & data | Published | EN, VI | [#163](#idea-163) |
+| HTTP status code reference | [/http-status-code-reference](https://runlumi.app/webapps/http-status-code-reference) · [manifest](../src/apps/http-status-code-reference/meta.ts) | Developer & data | Published | EN, VI | [#178](#idea-178) |
+| CSS spring physics generator | [/css-spring-generator](https://runlumi.app/webapps/css-spring-generator) · [manifest](../src/apps/css-spring-generator/meta.ts) | Design & CSS | Published | EN, VI | [#222](#idea-222) |
+| DRIP dividend projector | [/drip-dividend-projector](https://runlumi.app/webapps/drip-dividend-projector) · [manifest](../src/apps/drip-dividend-projector/meta.ts) | Calculators & math | Published | EN, VI | [#313](#idea-313) |
+| Percentage calculator (6 modes) | [/percentage-calculator](https://runlumi.app/webapps/percentage-calculator) · [manifest](../src/apps/percentage-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#403](#idea-403) |
+| FPS mouse sensitivity converter | [/fps-sensitivity-converter](https://runlumi.app/webapps/fps-sensitivity-converter) · [manifest](../src/apps/fps-sensitivity-converter/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#451](#idea-451) |
 
 ## Idea backlog
 
@@ -302,7 +310,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-72"></a>72 | Flip, Mirror & Rotate Images in Bulk | Idea | Not built |
 | <a id="idea-73"></a>73 | Image Color Palette Extractor (Hex/RGB/HSL) | [Covered](../src/apps/image-palette-extractor/meta.ts) — Median-Cut quantizer, WCAG 2.1 contrast matrix, CSS/Tailwind/JSON/SCSS/CSV export, and PNG swatch card | EN, VI |
 | <a id="idea-74"></a>74 | Image Eyedropper / Pixel Color Picker | Idea | Not built |
-| <a id="idea-75"></a>75 | Image to Base64 Data URI Converter | Idea | Not built |
+| <a id="idea-75"></a>75 | Image to Base64 Data URI Converter | [Covered](../src/apps/image-to-base64-converter/meta.ts) — Canvas pre-encode optimizer, 6 snippet tabs, 10/50 KB perf warnings, and reverse Data URI decoder | EN, VI |
 | <a id="idea-76"></a>76 | Base64 String to Downloadable Image Decoder | Idea | Not built |
 | <a id="idea-77"></a>77 | Black & White / Duotone Photo Filter Tool | [Covered](../src/apps/duotone-photo-filter/meta.ts) — Covered by the shipped Duotone photo filter | EN, VI in existing tool |
 | <a id="idea-78"></a>78 | Photo to Retro Pixel Art Converter | [Covered](../src/apps/pixel-art-converter/meta.ts) — Covered by the shipped Pixel art converter | EN, VI in existing tool |
@@ -366,7 +374,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-131"></a>131 | Binaural Beats & Isochronic Tone Mixer | Idea | Not built |
 | <a id="idea-132"></a>132 | Brown, Pink & White Noise Generator | Idea | Not built |
 | <a id="idea-133"></a>133 | Ambient Focus Soundscape Mixer (Rain/Cafe/Wind) | [Covered](../src/apps/ambient-soundscape-mixer/meta.ts) — 8 procedural Web Audio synth channels, 6 focus scenes, sleep fade timer, and `LUMI-MIX1:` snapshot codes | EN, VI |
-| <a id="idea-134"></a>134 | Speaker Left/Right Stereo & Bass Sub-Frequency Tester | Idea | Not built |
+| <a id="idea-134"></a>134 | Speaker Left/Right Stereo & Bass Sub-Frequency Tester | [Covered](../src/apps/speaker-stereo-bass-tester/meta.ts) — L/R/Center/Phase polarity check, 20–250 Hz & log sweep, λ/2 room modes, and stereo WAV export | EN, VI |
 | <a id="idea-135"></a>135 | Hearing Frequency Range Self-Test (20Hz–20kHz) | Idea | Not built |
 | <a id="idea-136"></a>136 | Microphone Input Test & Live Decibel Meter | Idea | Not built |
 | <a id="idea-137"></a>137 | Webcam Resolution, FPS & Lighting Checker | Idea | Not built |
@@ -400,7 +408,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-160"></a>160 | XML to JSON Formatter & Validator | Idea | Not built |
 | <a id="idea-161"></a>161 | SQL Formatter & Beautifier (Postgres/MySQL/SQLite) | Idea | Not built |
 | <a id="idea-162"></a>162 | JWT Decoder & Expiration Inspector (Offline) | Idea | Not built |
-| <a id="idea-163"></a>163 | Base64 Text & File Encoder / Decoder | Idea | Not built |
+| <a id="idea-163"></a>163 | Base64 Text & File Encoder / Decoder | [Covered](../src/apps/base64-encoder-decoder/meta.ts) — UTF-8 emoji-safe Base64/Base64URL, strict RFC 4648 validation, magic-byte sniffer, hex dump, file mode | EN, VI |
 | <a id="idea-164"></a>164 | URL Percent Encoder / Decoder & Query String Parser | [Covered](../src/apps/url-encoder-parser/meta.ts) — Covered by the shipped URL encoder & parser | EN, VI in existing tool |
 | <a id="idea-165"></a>165 | HTML Entity Encoder / Decoder | Idea | Not built |
 | <a id="idea-166"></a>166 | Interactive Regex Tester, Debugger & Cheatsheet | [Covered](../src/apps/regex-tester/meta.ts) — Covered by the shipped Regex tester | EN, VI in existing tool |
@@ -415,7 +423,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-175"></a>175 | Unix Timestamp to Human Date & ISO-8601 Converter | [Covered](../src/apps/unix-timestamp-converter/meta.ts) — live BigInt epoch ticker (`s`/`ms`/`µs`/`ns`), multi-TZ, Y2K38 checks, code snippets, and batch CSV/JSON converter | EN, VI |
 | <a id="idea-176"></a>176 | IPv4 / IPv6 Subnet & CIDR Range Calculator | [Covered](../src/apps/subnet-cidr-calculator/meta.ts) — Covered by the shipped IPv4 & 128-bit BigInt IPv6 CIDR calculator (RFC 3021, RFC 5952, subnet splitter & CSV export). | EN, VI in existing tool |
 | <a id="idea-177"></a>177 | Linux Chmod Permission Calculator (Symbolic & Octal) | Idea | Not built |
-| <a id="idea-178"></a>178 | HTTP Status Code Quick Lookup & Reference | Idea | Not built |
+| <a id="idea-178"></a>178 | HTTP Status Code Quick Lookup & Reference | [Covered](../src/apps/http-status-code-reference/meta.ts) — 64 RFC 9110/9111 codes, retryable/cacheable filters, 5 comparison groups, and 5 code snippets | EN, VI |
 | <a id="idea-179"></a>179 | cURL Command to Fetch / Axios / Python Requests Converter | Idea | Not built |
 | <a id="idea-180"></a>180 | `.env` File Parser, Validator & Example Masker | [Covered](../src/apps/env-file-validator/meta.ts) — dotenv parser, linter, `.env.example` masker, JSON/Docker/Shell export, and template diff comparator | EN, VI |
 | <a id="idea-181"></a>181 | `.gitignore` Stack File Generator | [Covered](../src/apps/gitignore-generator/meta.ts) — Covered by the shipped `.gitignore` generator (30 curated stacks, combo presets, dedupe & `.env.example`-safe rules). | EN, VI in existing tool |
@@ -464,7 +472,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-219"></a>219 | CSS `clip-path` Polygon & Shape Editor | [Covered](../src/apps/css-clip-path-editor/meta.ts) — draggable vertex editor, 14 presets, circle/ellipse/inset modes, Shoelace area %, CSS/Tailwind/SVG export | EN, VI |
 | <a id="idea-220"></a>220 | CSS Filter Playground (Blur/Sepia/Contrast/Hue) | [Covered](../src/apps/css-filter-playground/meta.ts) — 10 CSS filter functions, split before/after slider, 10 editorial presets, CSS parser, PNG & CSS export | EN, VI |
 | <a id="idea-221"></a>221 | CSS Cubic-Bezier Easing Curve Visualizer | [Covered](../src/apps/cubic-bezier-generator/meta.ts) — Covered by the shipped interactive cubic-bezier visualizer (draggable SVG handles, overshoot, race-track animation & 9 presets). | EN, VI in existing tool |
-| <a id="idea-222"></a>222 | CSS Spring Physics Animation Keyframe Generator | Idea | Not built |
+| <a id="idea-222"></a>222 | CSS Spring Physics Animation Keyframe Generator | [Covered](../src/apps/css-spring-generator/meta.ts) — analytical damped harmonic oscillator, CSS `linear()`, `@keyframes`, Framer/SwiftUI export, live replay stage | EN, VI |
 | <a id="idea-223"></a>223 | CSS Pure Loading Spinner & Skeleton Screen Builder | Idea | Not built |
 | <a id="idea-224"></a>224 | CSS Triangle & Tooltip Arrow Generator | [Covered](../src/apps/css-triangle-generator/meta.ts) — Covered by the shipped 8-direction CSS triangle & tooltip `::after` generator (border trick & `clip-path`, isosceles/equilateral/scalene). | EN, VI in existing tool |
 | <a id="idea-225"></a>225 | CSS Scrollbar Styler Generator | Idea | Not built |
@@ -565,7 +573,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-310"></a>310 | 401(k) / Retirement Savings & Safe Withdrawal Rate Simulator | Idea | Not built |
 | <a id="idea-311"></a>311 | Dollar-Cost Averaging (DCA) vs. Lump Sum Simulator | [Covered](../src/apps/dca-calculator/meta.ts) — Covered by the shipped DCA vs. lump sum simulator (4 deterministic market scenarios, cash APY, SVG dual-line chart & CSV export). | EN, VI in existing tool |
 | <a id="idea-312"></a>312 | Inflation Purchasing Power Calculator | Idea | Not built |
-| <a id="idea-313"></a>313 | Dividend Reinvestment (DRIP) Income Projector | Idea | Not built |
+| <a id="idea-313"></a>313 | Dividend Reinvestment (DRIP) Income Projector | [Covered](../src/apps/drip-dividend-projector/meta.ts) — quarterly DRIP vs cash simulation, Yield-on-Cost, dividend crossover, dual SVG chart, CSV export | EN, VI |
 | <a id="idea-314"></a>314 | Stock Average Down / Cost Basis Calculator | Idea | Not built |
 | <a id="idea-315"></a>315 | Options Profit/Loss Payoff Diagram Calculator | [Covered](../src/apps/options-payoff-calculator/meta.ts) — exact piecewise-linear multi-leg payoff solver, 11 strategy presets, SVG diagram, breakevens, and CSV export | EN, VI |
 | <a id="idea-316"></a>316 | Hourly Wage to Annual Salary Converter (with PTO/Holidays) | [Covered](../src/apps/salary-hourly-converter/meta.ts) — Covered by the shipped 7-period salary/hourly converter (unpaid/paid PTO, effective worked rate & CSV export). | EN, VI in existing tool |
@@ -665,7 +673,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ---: | --- | --- | --- |
 | <a id="idea-401"></a>401 | Weighted Final Grade & "What Do I Need on the Final?" Calculator | [Covered](../src/apps/final-grade-calculator/meta.ts) — Covered by the shipped final grade & weighted average calculator (target matrix, dynamic rows & transfer to final-exam mode). | EN, VI in existing tool |
 | <a id="idea-402"></a>402 | College Semester & Cumulative GPA Calculator | Idea | Not built |
-| <a id="idea-403"></a>403 | Percentage Change, Increase & Reverse Percentage Calculator | Idea | Not built |
+| <a id="idea-403"></a>403 | Percentage Change, Increase & Reverse Percentage Calculator | [Covered](../src/apps/percentage-calculator/meta.ts) — 6-mode toolkit incl. reverse tax/discount, symmetric diff, successive discounts stacker, SVG bar | EN, VI |
 | <a id="idea-404"></a>404 | Fraction Simplifier & Mixed-Number Calculator | [Covered](../src/apps/fraction-calculator/meta.ts) — Covered by the shipped Fraction calculator | EN, VI in existing tool |
 | <a id="idea-405"></a>405 | Ratio & Cross-Multiplication Proportion Solver | Idea | Not built |
 | <a id="idea-406"></a>406 | Quadratic Equation Solver with Step-by-Step Roots | [Covered](../src/apps/quadratic-equation-solver/meta.ts) — Citardauq stable solver, complex/degenerate roots, completing-the-square steps, and SVG parabola graph | EN, VI |
@@ -718,7 +726,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
-| <a id="idea-451"></a>451 | FPS Mouse Sensitivity Converter (Valorant, CS2, Apex, Overwatch) | Idea | Not built |
+| <a id="idea-451"></a>451 | FPS Mouse Sensitivity Converter (Valorant, CS2, Apex, Overwatch) | [Covered](../src/apps/fps-sensitivity-converter/meta.ts) — exact yaw conversion across 12 FPS titles, cross-DPI scaling, mousepad fit SVG, CSV export | EN, VI |
 | <a id="idea-452"></a>452 | eDPI & cm/360 Mouse Sensitivity Calculator | [Covered](../src/apps/edpi-sensitivity-calculator/meta.ts) — Covered by the shipped eDPI & cm/360 sensitivity calculator (8 FPS games, cross-game conversion & desk-pad scale). | EN, VI in existing tool |
 | <a id="idea-453"></a>453 | Custom FPS Crosshair Previewer & Code Exporter | Idea | Not built |
 | <a id="idea-454"></a>454 | Aim & Reaction Time (ms) Benchmark Test | Idea | Not built |
