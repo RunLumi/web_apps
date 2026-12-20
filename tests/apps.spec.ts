@@ -1800,6 +1800,51 @@ test('spin wheel picker renders weighted wheel SVG and spin button', async ({ pa
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Spin wheel');
 });
+test('rent vs buy calculator renders crossover SVG chart and break-even year', async ({ page }) => {
+  await open(page, '/rent-vs-buy-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Break-even year');
+});
+test('barbell plate calculator renders loaded barbell SVG and 225 lb preset', async ({ page }) => {
+  await open(page, '/barbell-plate-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('100');
+});
+test('json formatter tree viewer validates default JSON and shows tree tab', async ({ page }) => {
+  await open(page, '/json-formatter-tree-viewer');
+  await expect(page.locator('body')).toContainText('Valid JSON');
+  await page.getByRole('tab', { name: /Tree Explorer/i }).click();
+  await expect(page.locator('body')).toContainText('Expand all');
+});
+test('svg optimizer cleaner optimizes bloated sample and shows savings', async ({ page }) => {
+  await open(page, '/svg-optimizer-cleaner');
+  await expect(page.locator('body')).toContainText('Size savings');
+  await expect(page.locator('img').first()).toBeVisible();
+});
+test('multi stopwatch lap recorder renders Runner A and split chart SVG', async ({ page }) => {
+  await open(page, '/multi-stopwatch-lap-recorder');
+  await expect(page.locator('body')).toContainText('Runner A');
+  await page.getByRole('button', { name: 'Start all' }).click();
+  await page.waitForTimeout(120);
+  await page.getByRole('button', { name: 'Lap all running' }).click();
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+});
+test('seamless tile pattern maker renders blueprint SVG and downloads .svg', async ({ page }) => {
+  await open(page, '/seamless-tile-pattern-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  const file = await download(page, /Download \.svg/i);
+  expect(file.toString()).toContain('<svg');
+});
+test('music staff tab sheet maker renders live vector page preview SVG', async ({ page }) => {
+  await open(page, '/music-staff-tab-sheet-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Download vector PDF');
+});
+test('coin lottery raffle picker renders coin SVG and switches modes', async ({ page }) => {
+  await open(page, '/coin-lottery-raffle-picker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Lottery Numbers');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

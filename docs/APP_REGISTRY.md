@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 228 |
+| Published apps | 236 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 228 |
-| Ideas without a mapped shipped app | 272 |
+| Ideas related to shipped apps | 236 |
+| Ideas without a mapped shipped app | 264 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -255,6 +255,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Roman numeral converter | [/roman-numeral-converter](https://runlumi.app/webapps/roman-numeral-converter) · [manifest](../src/apps/roman-numeral-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#274](#idea-274) |
 | Pizza dough & fermentation | [/pizza-dough-calculator](https://runlumi.app/webapps/pizza-dough-calculator) · [manifest](../src/apps/pizza-dough-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#372](#idea-372) |
 | Random spin-the-wheel picker | [/spin-wheel-picker](https://runlumi.app/webapps/spin-wheel-picker) · [manifest](../src/apps/spin-wheel-picker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#475](#idea-475) |
+| Rent vs. buy break-even calculator | [/rent-vs-buy-calculator](https://runlumi.app/webapps/rent-vs-buy-calculator) · [manifest](../src/apps/rent-vs-buy-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#303](#idea-303) |
+| Barbell plate loading visualizer | [/barbell-plate-calculator](https://runlumi.app/webapps/barbell-plate-calculator) · [manifest](../src/apps/barbell-plate-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#356](#idea-356) |
+| JSON formatter, validator & tree | [/json-formatter-tree-viewer](https://runlumi.app/webapps/json-formatter-tree-viewer) · [manifest](../src/apps/json-formatter-tree-viewer/meta.ts) | Developer & data | Published | EN, VI | [#151](#idea-151) |
+| SVG optimizer & metadata cleaner | [/svg-optimizer-cleaner](https://runlumi.app/webapps/svg-optimizer-cleaner) · [manifest](../src/apps/svg-optimizer-cleaner/meta.ts) | Images & graphics | Published | EN, VI | [#81](#idea-81) |
+| Multi-stopwatch & lap recorder | [/multi-stopwatch-lap-recorder](https://runlumi.app/webapps/multi-stopwatch-lap-recorder) · [manifest](../src/apps/multi-stopwatch-lap-recorder/meta.ts) | Timers & productivity | Published | EN, VI | [#481](#idea-481) |
+| Seamless geometric tile pattern maker | [/seamless-tile-pattern-maker](https://runlumi.app/webapps/seamless-tile-pattern-maker) · [manifest](../src/apps/seamless-tile-pattern-maker/meta.ts) | Design & CSS | Published | EN, VI | [#230](#idea-230) |
+| Printable music staff & tab PDF | [/music-staff-tab-sheet-maker](https://runlumi.app/webapps/music-staff-tab-sheet-maker) · [manifest](../src/apps/music-staff-tab-sheet-maker/meta.ts) | PDF & documents | Published | EN, VI | [#46](#idea-46) |
+| Fair coin flip, lottery & raffle | [/coin-lottery-raffle-picker](https://runlumi.app/webapps/coin-lottery-raffle-picker) · [manifest](../src/apps/coin-lottery-raffle-picker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#478](#idea-478) |
 
 ## Idea backlog
 
@@ -316,7 +324,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-43"></a>43 | Contractor W-9 / Simple Timesheet PDF Maker | Idea | Not built |
 | <a id="idea-44"></a>44 | Printable Calendar PDF Generator (Monthly/Yearly) | [Covered](../src/apps/printable-calendar-generator/meta.ts) — Covered by the shipped Printable calendar PDF generator | EN, VI in existing tool |
 | <a id="idea-45"></a>45 | Custom Graph Paper & Dot Grid PDF Generator | [Covered](../src/apps/graph-paper-pdf/meta.ts) — Covered by the shipped printable graph paper & dot grid PDF generator (lazy `pdf-lib`, 5 patterns incl. isometric/hex, A4/Letter/A5/Legal & live SVG preview). | EN, VI in existing tool |
-| <a id="idea-46"></a>46 | Printable Music Staff / Guitar Tab Sheet Maker | Idea | Not built |
+| <a id="idea-46"></a>46 | Printable Music Staff / Guitar Tab Sheet Maker | [Covered](../src/apps/music-staff-tab-sheet-maker/meta.ts) — 8 vector PDF templates (Treble, Bass, Grand, TAB, Drum, Chords) | EN, VI |
 | <a id="idea-47"></a>47 | Printable Daily Planner & Time-Blocking Sheet Maker | Idea | Not built |
 | <a id="idea-48"></a>48 | Printable Checkbook Register / Budget Sheet Maker | Idea | Not built |
 | <a id="idea-49"></a>49 | HTML to Clean Print-Ready PDF Converter | Idea | Not built |
@@ -356,7 +364,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-78"></a>78 | Photo to Retro Pixel Art Converter | [Covered](../src/apps/pixel-art-converter/meta.ts) — Covered by the shipped Pixel art converter | EN, VI in existing tool |
 | <a id="idea-79"></a>79 | Image to ASCII Art Generator | [Covered](../src/apps/image-to-ascii-art/meta.ts) — Canvas ASCII & 2×4 Unicode Braille converter with ramp presets, brightness/contrast/invert, and TXT/HTML export | EN, VI |
 | <a id="idea-80"></a>80 | Image to Printable Coloring Page (Line Art) Converter | Idea | Not built |
-| <a id="idea-81"></a>81 | SVG Optimizer & Metadata Cleaner (SVGO) | Idea | Not built |
+| <a id="idea-81"></a>81 | SVG Optimizer & Metadata Cleaner (SVGO) | [Covered](../src/apps/svg-optimizer-cleaner/meta.ts) — 11 pure TS passes, XSS sanitizer, data-URI preview & byte stats | EN, VI |
 | <a id="idea-82"></a>82 | SVG to High-Res PNG / JPG Converter | [Covered](../src/apps/svg-to-png-converter/meta.ts) — safe sanitized SVG rasterizer with 1×–8× scale/custom dimensions, padding, PNG/JPG/WebP, and Data URL copy | EN, VI |
 | <a id="idea-83"></a>83 | Raster PNG / JPG to SVG Vector Tracer | [Covered](../src/apps/raster-to-svg-tracer/meta.ts) — sub-pixel Marching Squares, RDP simplification, Chaikin smoothing, monochrome & multi-layer color SVG tracing | EN, VI |
 | <a id="idea-84"></a>84 | SVG Color Replacer & Bulk Recolorer | [Covered](../src/apps/svg-color-replacer/meta.ts) — Covered by the shipped context-aware SVG color replacer (hex/RGB/named, `currentColor`, grayscale, invert, atomic swap & safe Blob preview). | EN, VI in existing tool |
@@ -436,7 +444,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
-| <a id="idea-151"></a>151 | JSON Formatter, Validator & Tree Viewer | Idea | Not built |
+| <a id="idea-151"></a>151 | JSON Formatter, Validator & Tree Viewer | [Covered](../src/apps/json-formatter-tree-viewer/meta.ts) — line/col diagnostics, auto-fix, sort & JSONPath tree explorer | EN, VI |
 | <a id="idea-152"></a>152 | JSON Minifier & Escaper / Unescaper | [Covered](../src/apps/json-minifier-escaper/meta.ts) — minify/prettify, deep sort, null/empty strip, escape & multi-pass unescape, NDJSON, line:col error locator | EN, VI |
 | <a id="idea-153"></a>153 | JSON to TypeScript Interface / Zod Schema Generator | [Covered](../src/apps/json-to-typescript/meta.ts) — Covered by the shipped JSON to TypeScript & Zod schema generator (interface, type, Zod, optional/nullable array inference & `.ts` export). | EN, VI in existing tool |
 | <a id="idea-154"></a>154 | JSON to Go Struct / Rust Serde Struct Converter | [Covered](../src/apps/json-to-go-rust/meta.ts) — Covered by the shipped JSON to Go struct & Rust Serde code generator (initialisms, `omitempty`, `serde(rename)`, `Option<T>` & `.go`/`.rs` export). | EN, VI in existing tool |
@@ -520,7 +528,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-227"></a>227 | SVG Wave & Layered Section Divider Generator | [Covered](../src/apps/svg-wave-divider-generator/meta.ts) — 6 seeded divider styles, layers & SVG/CSS/JSX export | EN, VI |
 | <a id="idea-228"></a>228 | SVG Organic Blob & Abstract Shape Generator | [Covered](../src/apps/svg-blob-generator/meta.ts) — Covered by the shipped seeded SVG organic blob generator (Catmull-Rom Bezier paths, solid/gradient/outline & `.svg` export). | EN, VI in existing tool |
 | <a id="idea-229"></a>229 | SVG Noise & Grain Texture Overlay Generator | [Covered](../src/apps/svg-noise-generator/meta.ts) — `<feTurbulence>` grain generator with 7 presets, blend/opacity/contrast preview, CSS Data URI, Tailwind, and SVG export | EN, VI |
-| <a id="idea-230"></a>230 | Seamless Geometric Tile Pattern Maker | Idea | Not built |
+| <a id="idea-230"></a>230 | Seamless Geometric Tile Pattern Maker | [Covered](../src/apps/seamless-tile-pattern-maker/meta.ts) — 10 geometric patterns, CSS data URI, SVG & 1×–4× PNG tiles | EN, VI |
 | <a id="idea-231"></a>231 | Google Fonts Pairing & Live Article Previewer | Idea | Not built |
 | <a id="idea-232"></a>232 | System Font Stack Previewer & Fallback Tester | [Covered](../src/apps/font-stack-previewer/meta.ts) — Covered by the shipped system font stack previewer (12 curated stacks, multilingual/Vietnamese specimens, side-by-side compare & Tailwind v4). | EN, VI in existing tool |
 | <a id="idea-233"></a>233 | Aspect Ratio Calculator & Visual Box Resizer (16:9, 4:5, 21:9) | [Covered](../src/apps/aspect-ratio-calculator/meta.ts) — Covered by the shipped aspect ratio calculator & visual box resizer (linked scaler, even-pixel rounding, crop/letterbox preview & CSS snippet). | EN, VI in existing tool |
@@ -603,7 +611,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ---: | --- | --- | --- |
 | <a id="idea-301"></a>301 | Mortgage Payment & Full Amortization Schedule Calculator | [Covered](../src/apps/mortgage-amortization-calculator/meta.ts) — full PITI, PMI auto-dropoff, extra principal & CSV | EN, VI |
 | <a id="idea-302"></a>302 | Extra Mortgage Payment / Early Payoff Savings Calculator | [Covered](../src/apps/mortgage-payoff-calculator/meta.ts) — Covered by the shipped cent-exact mortgage payoff calculator (monthly/yearly/lump-sum/biweekly extras, SVG curve & CSV schedule). | EN, VI in existing tool |
-| <a id="idea-303"></a>303 | Rent vs. Buy Home Break-Even Calculator | Idea | Not built |
+| <a id="idea-303"></a>303 | Rent vs. Buy Home Break-Even Calculator | [Covered](../src/apps/rent-vs-buy-calculator/meta.ts) — opportunity-cost simulation, break-even year & 5×5 matrix | EN, VI |
 | <a id="idea-304"></a>304 | Auto Loan & Monthly Car Payment Calculator | [Covered](../src/apps/auto-loan-calculator/meta.ts) — Covered by the shipped cent-exact auto loan calculator (trade-in tax credit, extra payment savings, 36–84 mo comparison & CSV schedule). | EN, VI in existing tool |
 | <a id="idea-305"></a>305 | Credit Card Debt Payoff (Snowball vs. Avalanche) Planner | [Covered](../src/apps/debt-payoff-calculator/meta.ts) — Covered by the shipped cent-exact debt payoff planner (Snowball vs. Avalanche vs. Minimums, rollover, SVG chart & CSV export). | EN, VI in existing tool |
 | <a id="idea-306"></a>306 | Student Loan Repayment & Refinance Calculator | Idea | Not built |
@@ -661,7 +669,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-353"></a>353 | BMI & Waist-to-Height Ratio Calculator | Idea | Not built |
 | <a id="idea-354"></a>354 | US Navy Body Fat Percentage Estimator | Idea | Not built |
 | <a id="idea-355"></a>355 | One-Rep Max (1RM) & Training Percentage Table | [Covered](../src/apps/one-rep-max-calculator/meta.ts) — Covered by the shipped 7-formula 1RM calculator (Epley/Brzycki/etc., plate rounding, training % table & CSV export). | EN, VI in existing tool |
-| <a id="idea-356"></a>356 | Barbell Plate Loading Visualizer (lb & kg) | Idea | Not built |
+| <a id="idea-356"></a>356 | Barbell Plate Loading Visualizer (lb & kg) | [Covered](../src/apps/barbell-plate-calculator/meta.ts) — IPF color-coded plates, inventory solver, SVG & %1RM ramp | EN, VI |
 | <a id="idea-357"></a>357 | Running Pace, Split & Marathon Finish Time Predictor | [Related](../src/apps/running-pace/meta.ts) — Related; pace and splits exist, finish-time prediction remains unverified | EN, VI in existing tool; remainder not built |
 | <a id="idea-358"></a>358 | Treadmill Incline & Speed to Outdoor Pace Converter | [Covered](../src/apps/treadmill-pace-converter/meta.ts) — ACSM run/walk equations, 12-3-30 & incline matrix | EN, VI |
 | <a id="idea-359"></a>359 | Heart Rate Zones (Karvonen & Max HR) Calculator | Idea | Not built |
@@ -793,10 +801,10 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-475"></a>475 | Random Spin-the-Wheel Decision Picker (URL-Shareable) | [Covered](../src/apps/spin-wheel-picker/meta.ts) — CSPRNG weighted wheel SVG, elimination & #wheel= sharing | EN, VI |
 | <a id="idea-476"></a>476 | Random Team / Group Splitter (with "Keep Apart" Rules) | [Related](../src/apps/team-generator/meta.ts) — Related; balanced random teams exist, keep-apart rules remain unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-477"></a>477 | Secret Santa / Gift Exchange Pair Generator (Encrypted Links) | Idea | Not built |
-| <a id="idea-478"></a>478 | Fair Coin Flip, Lottery Number & Weighted Raffle Picker | Idea | Not built |
+| <a id="idea-478"></a>478 | Fair Coin Flip, Lottery Number & Weighted Raffle Picker | [Covered](../src/apps/coin-lottery-raffle-picker/meta.ts) — zero-bias CSPRNG coin batch, lottery presets & weighted raffle | EN, VI |
 | <a id="idea-479"></a>479 | Aesthetic Pomodoro Timer with Task List (LocalStorage) | [Related](../src/apps/focus-timer/meta.ts) — Related; focus/break timer exists, task list and persistence remain unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-480"></a>480 | HIIT / Tabata Interval Workout Timer with Beeps | Idea | Not built |
-| <a id="idea-481"></a>481 | Multi-Stopwatch & Lap Split Recorder (CSV Export) | Idea | Not built |
+| <a id="idea-481"></a>481 | Multi-Stopwatch & Lap Split Recorder (CSV Export) | [Covered](../src/apps/multi-stopwatch-lap-recorder/meta.ts) — 8 monotonic stopwatches, lap stats, SVG chart & CSV | EN, VI |
 | <a id="idea-482"></a>482 | Visual Countdown Timer to Shareable URL Event Date | Idea | Not built |
 | <a id="idea-483"></a>483 | Age Calculator (Exact Years, Months, Days & Next Birthday) | [Covered](../src/apps/exact-age-calculator/meta.ts) — DST-proof Y/M/D, leap policy, 10k-day milestones & planets | EN, VI |
 | <a id="idea-484"></a>484 | Working / Business Days Between Two Dates Calculator | [Covered](../src/apps/business-days-calculator/meta.ts) — Covered by the shipped Business days calculator | EN, VI in existing tool |
