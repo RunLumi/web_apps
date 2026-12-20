@@ -1252,6 +1252,76 @@ test('paper size comparator compares A4 vs US Letter with SVG overlay and CSV', 
   const file = await download(page, /Download \.csv/i);
   expect(file.toString()).toContain('A4');
 });
+test('image palette extractor loads Twilight Bauhaus swatches and downloads CSS', async ({
+  page,
+}) => {
+  await open(page, '/image-palette-extractor');
+  await expect(page.locator('.stat').first()).toContainText('6');
+  await expect(page.locator('.stat').nth(1)).toContainText('#');
+  const file = await download(page, /Download \.css/i);
+  expect(file.toString()).toContain(':root');
+});
+test('svg to png converter rasterizes sample emblem and downloads PNG', async ({ page }) => {
+  await open(page, '/svg-to-png-converter');
+  await expect(page.locator('canvas[role="img"]')).toBeVisible();
+  const link = page.getByRole('link', { name: /Download \.png/i });
+  await expect(link).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await link.click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+});
+test('css clip path editor shows Hexagon area and downloads CSS', async ({ page }) => {
+  await open(page, '/css-clip-path-editor');
+  await expect(page.locator('.stat').first()).toContainText(/Polygon/i);
+  await expect(page.locator('.stat').nth(1)).toContainText('6');
+  await expect(page.locator('.stat').nth(2)).toContainText('64.5');
+  const file = await download(page, /Download \.css/i);
+  expect(file.toString()).toContain('clip-path:');
+});
+test('css filter playground renders Golden Hour split preview and downloads CSS', async ({
+  page,
+}) => {
+  await open(page, '/css-filter-playground');
+  await expect(page.locator('.stat').first()).toContainText('5');
+  await expect(page.locator('.stat').nth(1)).toContainText('filter');
+  const file = await download(page, /Download \.css/i);
+  expect(file.toString()).toContain('filter:');
+});
+test('robots txt generator validates default rules and downloads robots.txt', async ({ page }) => {
+  await open(page, '/robots-txt-generator');
+  await expect(page.locator('.stat').first()).toContainText('3');
+  await expect(page.locator('.stat').nth(1)).toContainText('9');
+  const file = await download(page, /Download robots\.txt|Download \.txt/i);
+  expect(file.toString()).toContain('User-agent:');
+});
+test('xml sitemap generator deduplicates sample URLs and downloads XML', async ({ page }) => {
+  await open(page, '/xml-sitemap-generator');
+  await expect(page.locator('.stat').first()).toContainText('6');
+  await expect(page.locator('.stat').nth(1)).toContainText('1');
+  const file = await download(page, /Download \.xml/i);
+  expect(file.toString()).toContain('<urlset');
+});
+test('paint calculator optimizes sample room cans to $116 and exports CSV', async ({ page }) => {
+  await open(page, '/paint-calculator');
+  await expect(page.locator('.stat').first()).toContainText('417');
+  await expect(page.locator('.stat').nth(1)).toContainText('2.29');
+  await expect(page.locator('.stat').nth(3)).toContainText('116.00');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.toString()).toContain('116');
+});
+test('confidence interval calculator computes 95% t-interval and renders SVG error bar', async ({
+  page,
+}) => {
+  await open(page, '/confidence-interval-calculator');
+  await expect(page.locator('.stat').first()).toContainText('93.8083');
+  await expect(page.locator('.stat').nth(1)).toContainText('6.1917');
+  await expect(page.locator('.stat').nth(3)).toContainText('2.0639');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.length).toBeGreaterThan(50);
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
