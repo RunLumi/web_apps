@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 188 |
+| Published apps | 196 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 188 |
-| Ideas without a mapped shipped app | 312 |
+| Ideas related to shipped apps | 196 |
+| Ideas without a mapped shipped app | 304 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -215,6 +215,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | DRIP dividend projector | [/drip-dividend-projector](https://runlumi.app/webapps/drip-dividend-projector) · [manifest](../src/apps/drip-dividend-projector/meta.ts) | Calculators & math | Published | EN, VI | [#313](#idea-313) |
 | Percentage calculator (6 modes) | [/percentage-calculator](https://runlumi.app/webapps/percentage-calculator) · [manifest](../src/apps/percentage-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#403](#idea-403) |
 | FPS mouse sensitivity converter | [/fps-sensitivity-converter](https://runlumi.app/webapps/fps-sensitivity-converter) · [manifest](../src/apps/fps-sensitivity-converter/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#451](#idea-451) |
+| JSON-LD schema markup generator | [/json-ld-schema-generator](https://runlumi.app/webapps/json-ld-schema-generator) · [manifest](../src/apps/json-ld-schema-generator/meta.ts) | Developer & data | Published | EN, VI | [#278](#idea-278) |
+| SSL certificate (PEM/X.509) decoder | [/ssl-certificate-decoder](https://runlumi.app/webapps/ssl-certificate-decoder) · [manifest](../src/apps/ssl-certificate-decoder/meta.ts) | Developer & data | Published | EN, VI | [#186](#idea-186) |
+| Linear equations solver (2×2 / 3×3) | [/linear-equations-solver](https://runlumi.app/webapps/linear-equations-solver) · [manifest](../src/apps/linear-equations-solver/meta.ts) | Calculators & math | Published | EN, VI | [#407](#idea-407) |
+| D&D / RPG point-buy calculator | [/rpg-point-buy-calculator](https://runlumi.app/webapps/rpg-point-buy-calculator) · [manifest](../src/apps/rpg-point-buy-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#467](#idea-467) |
+| Add/subtract date calculator | [/date-add-subtract-calculator](https://runlumi.app/webapps/date-add-subtract-calculator) · [manifest](../src/apps/date-add-subtract-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#485](#idea-485) |
+| Polaroid & gallery frame maker | [/polaroid-gallery-frame-maker](https://runlumi.app/webapps/polaroid-gallery-frame-maker) · [manifest](../src/apps/polaroid-gallery-frame-maker/meta.ts) | Images & graphics | Published | EN, VI | [#63](#idea-63) |
+| Dark mode palette generator | [/dark-mode-palette-generator](https://runlumi.app/webapps/dark-mode-palette-generator) · [manifest](../src/apps/dark-mode-palette-generator/meta.ts) | Design & CSS | Published | EN, VI | [#217](#idea-217) |
+| EV charging time & cost calculator | [/ev-charging-cost-calculator](https://runlumi.app/webapps/ev-charging-cost-calculator) · [manifest](../src/apps/ev-charging-cost-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#397](#idea-397) |
 
 ## Idea backlog
 
@@ -298,7 +306,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-60"></a>60 | Instagram Carousel Seamless Image Splitter | [Covered](../src/apps/carousel-image-splitter/meta.ts) — Canvas seamless panorama splitter with aspect presets, cover/contain, seam overlap, live guides, and PNG/JPEG/WebP downloads | EN, VI |
 | <a id="idea-61"></a>61 | Instagram 3x3 Grid Photo Splitter | Idea | Not built |
 | <a id="idea-62"></a>62 | Add Blurred Background (4:3 to 9:16 Vertical Converter) | Idea | Not built |
-| <a id="idea-63"></a>63 | Add White Polaroid / Gallery Frame to Photos | Idea | Not built |
+| <a id="idea-63"></a>63 | Add White Polaroid / Gallery Frame to Photos | [Covered](../src/apps/polaroid-gallery-frame-maker/meta.ts) — Polaroid, SX-70, Instax Mini & gallery mat frame compositor | EN, VI |
 | <a id="idea-64"></a>64 | EXIF Metadata Viewer & Privacy Stripper | Idea | Not built |
 | <a id="idea-65"></a>65 | Batch Photo Watermark Adder | Idea | Not built |
 | <a id="idea-66"></a>66 | Blur Faces / Pixelate Sensitive Areas in Screenshots | Idea | Not built |
@@ -431,7 +439,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-183"></a>183 | Nginx / Caddy Reverse Proxy Config Generator | [Covered](../src/apps/reverse-proxy-config/meta.ts) — Covered by the shipped Nginx & Caddy reverse proxy config generator (HTTPS/HSTS, WebSocket, security headers, extra routes & injection guards). | EN, VI in existing tool |
 | <a id="idea-184"></a>184 | Content-Security-Policy (CSP) Header Builder | Idea | Not built |
 | <a id="idea-185"></a>185 | CORS Header Debugger & Config Generator | [Covered](../src/apps/cors-header-debugger/meta.ts) — Fetch/CORS preflight verdict engine, 6 traps/presets, `curl` test command, and 6 server config generators | EN, VI |
-| <a id="idea-186"></a>186 | SSL Certificate (PEM/X.509) Decoder (Client-Side) | Idea | Not built |
+| <a id="idea-186"></a>186 | SSL Certificate (PEM/X.509) Decoder (Client-Side) | [Covered](../src/apps/ssl-certificate-decoder/meta.ts) — pure TS ASN.1 DER / PEM chain decoder with SHA-256/SHA-1 & SAN | EN, VI |
 | <a id="idea-187"></a>187 | Number Base Converter (Binary/Octal/Decimal/Hex) | [Covered](../src/apps/base-converter/meta.ts) — Covered by the shipped BigInt number base converter (binary/octal/decimal/hex/custom 2–36, two's complement & ASCII preview). | EN, VI in existing tool |
 | <a id="idea-188"></a>188 | IEEE 754 Floating-Point Binary Visualizer | [Covered](../src/apps/ieee754-float-visualizer/meta.ts) — Binary16/32/64 clickable bit grid, exact BigInt decimal output, rounding error, ULP, and endianness table | EN, VI |
 | <a id="idea-189"></a>189 | Bitwise Operator Calculator (AND/OR/XOR/Shift) | [Covered](../src/apps/bitwise-operator-calculator/meta.ts) — BigInt 8/16/32/64-bit signed/unsigned bitwise ops, clickable bit strips, comparison table, multi-base readouts | EN, VI |
@@ -467,7 +475,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-214"></a>214 | Tailwind CSS Color Shade (50–950) Scale Generator | [Covered](../src/apps/tailwind-color-shades/meta.ts) — Covered by the shipped Tailwind 50–950 color shade generator (OKLCH ramp, WCAG contrast & Tailwind v4/v3/CSS/JSON export). | EN, VI in existing tool |
 | <a id="idea-215"></a>215 | CSS-to-Tailwind Utility Class Converter | Idea | Not built |
 | <a id="idea-216"></a>216 | Harmonious Color Palette Generator (Analogous/Triadic/Split) | Idea | Not built |
-| <a id="idea-217"></a>217 | Dark Mode Palette Auto-Generator from Light Brand Colors | Idea | Not built |
+| <a id="idea-217"></a>217 | Dark Mode Palette Auto-Generator from Light Brand Colors | [Covered](../src/apps/dark-mode-palette-generator/meta.ts) — OKLCH dark palette generator with WCAG AA/AAA tuning | EN, VI |
 | <a id="idea-218"></a>218 | CSS Border-Radius Fancy 8-Value Blob Maker | [Covered](../src/apps/css-blob-generator/meta.ts) — Covered by the shipped CSS 8-value border-radius blob generator (organic/freeform sliders, presets, gradients & `.css` export). | EN, VI in existing tool |
 | <a id="idea-219"></a>219 | CSS `clip-path` Polygon & Shape Editor | [Covered](../src/apps/css-clip-path-editor/meta.ts) — draggable vertex editor, 14 presets, circle/ellipse/inset modes, Shoelace area %, CSS/Tailwind/SVG export | EN, VI |
 | <a id="idea-220"></a>220 | CSS Filter Playground (Blur/Sepia/Contrast/Hue) | [Covered](../src/apps/css-filter-playground/meta.ts) — 10 CSS filter functions, split before/after slider, 10 editorial presets, CSS parser, PNG & CSS export | EN, VI |
@@ -533,7 +541,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-275"></a>275 | Number to English Words Speller (Check Writing Helper) | [Covered](../src/apps/number-to-words/meta.ts) — Covered by the shipped BigInt number-to-English-words speller (check writing, currency, cardinal & ordinal modes). | EN, VI in existing tool |
 | <a id="idea-276"></a>276 | Google SERP Title & Meta Description Pixel Width Previewer | [Covered](../src/apps/serp-snippet-preview/meta.ts) — Covered by the shipped Google SERP pixel-width previewer (desktop/mobile, light/dark, CJK-aware widths & escaped meta tags). | EN, VI in existing tool |
 | <a id="idea-277"></a>277 | Complete HTML Meta Tag & Open Graph Generator | Idea | Not built |
-| <a id="idea-278"></a>278 | JSON-LD Schema Markup Generator (FAQ, Article, Product, LocalBusiness) | Idea | Not built |
+| <a id="idea-278"></a>278 | JSON-LD Schema Markup Generator (FAQ, Article, Product, LocalBusiness) | [Covered](../src/apps/json-ld-schema-generator/meta.ts) — 4-type JSON-LD generator, validator, importer & SERP preview | EN, VI |
 | <a id="idea-279"></a>279 | `robots.txt` Generator & Path Match Tester | [Covered](../src/apps/robots-txt-generator/meta.ts) — RFC 9309 parser, linter, longest-match path evaluator, 6-bot matrix, 5 presets, and TXT export | EN, VI |
 | <a id="idea-280"></a>280 | XML Sitemap Generator from URL List | [Covered](../src/apps/xml-sitemap-generator/meta.ts) — URL normalizer/deduper, Sitemap 0.9 XML, reciprocal `hreflang` clusters, index splitter, XML/TXT export | EN, VI |
 | <a id="idea-281"></a>281 | `hreflang` International SEO Tag Generator | Idea | Not built |
@@ -662,7 +670,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-394"></a>394 | Aquarium Water Volume, Glass Weight & Heater Sizer | [Covered](../src/apps/aquarium-volume-calculator/meta.ts) — Covered by the shipped aquarium volume, floor-load weight & heater sizer (4 shapes, fresh/saltwater, substrate displacement). | EN, VI in existing tool |
 | <a id="idea-395"></a>395 | Tire Size Diameter & Speedometer Error Comparator | [Covered](../src/apps/tire-size-calculator/meta.ts) — Covered by the shipped tire size & speedometer calibration comparator (±3% badge, metric/imperial & concentric SVG wheel overlay). | EN, VI in existing tool |
 | <a id="idea-396"></a>396 | Fuel Economy (MPG / L per 100km) & Road Trip Gas Splitter | [Covered](../src/apps/fuel-economy-trip-splitter/meta.ts) — road trip gas splitter, CO₂ estimate, exact economy converter, actual MPG log, and CSV export | EN, VI |
-| <a id="idea-397"></a>397 | EV Charging Time & Cost per Mile Calculator | Idea | Not built |
+| <a id="idea-397"></a>397 | EV Charging Time & Cost per Mile Calculator | [Covered](../src/apps/ev-charging-cost-calculator/meta.ts) — CC-CV taper simulator, AC/DC losses, gas parity & CO₂ delta | EN, VI |
 | <a id="idea-398"></a>398 | Moving Truck Size & Box Estimator | Idea | Not built |
 | <a id="idea-399"></a>399 | Clothing & Shoe Size International Converter (US/EU/UK/JP) | Idea | Not built |
 | <a id="idea-400"></a>400 | Ring Size Printable & Diameter Converter | [Covered](../src/apps/ring-size-converter/meta.ts) — Covered by the shipped Ring size converter | EN, VI in existing tool |
@@ -677,7 +685,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-404"></a>404 | Fraction Simplifier & Mixed-Number Calculator | [Covered](../src/apps/fraction-calculator/meta.ts) — Covered by the shipped Fraction calculator | EN, VI in existing tool |
 | <a id="idea-405"></a>405 | Ratio & Cross-Multiplication Proportion Solver | Idea | Not built |
 | <a id="idea-406"></a>406 | Quadratic Equation Solver with Step-by-Step Roots | [Covered](../src/apps/quadratic-equation-solver/meta.ts) — Citardauq stable solver, complex/degenerate roots, completing-the-square steps, and SVG parabola graph | EN, VI |
-| <a id="idea-407"></a>407 | Simultaneous Linear Equations (2x2 / 3x3) Solver | Idea | Not built |
+| <a id="idea-407"></a>407 | Simultaneous Linear Equations (2x2 / 3x3) Solver | [Covered](../src/apps/linear-equations-solver/meta.ts) — exact BigInt rational Cramer & RREF solver with 2D SVG plot | EN, VI |
 | <a id="idea-408"></a>408 | Matrix Determinant, Inverse & Multiplication Calculator | [Covered](../src/apps/matrix-calculator/meta.ts) — Covered by the shipped 1×1–5×5 matrix calculator (det, inverse, trace, rank, RREF, transpose, A±B, A×B & CSV copy). | EN, VI in existing tool |
 | <a id="idea-409"></a>409 | Prime Factorization, GCD & LCM Calculator | [Covered](../src/apps/prime-gcd-lcm-calculator/meta.ts) — Covered by the shipped prime factorization & BigInt GCD/LCM calculator (divisors, totient, perfect check & step derivations). | EN, VI in existing tool |
 | <a id="idea-410"></a>410 | Standard Deviation, Variance & Z-Score Calculator | Idea | Not built |
@@ -742,7 +750,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-464"></a>464 | Chess Clock / Two-Player Board Game Timer (Fischer/Bronstein) | [Covered](../src/apps/chess-clock/meta.ts) — Covered by the shipped two-player chess clock (Fischer increment, Bronstein & Simple Delay, Web Audio click, keyboard shortcuts & 6 presets). | EN, VI in existing tool |
 | <a id="idea-465"></a>465 | RPG Polyhedral Dice Roller (d4–d100 + Modifiers & History) | [Covered](../src/apps/dice-roller/meta.ts) — Covered by the shipped RPG dice roller | EN, VI in existing tool |
 | <a id="idea-466"></a>466 | Tabletop Initiative & Combat Turn Tracker (LocalStorage) | Idea | Not built |
-| <a id="idea-467"></a>467 | D&D / RPG Point-Buy & Ability Score Calculator | Idea | Not built |
+| <a id="idea-467"></a>467 | D&D / RPG Point-Buy & Ability Score Calculator | [Covered](../src/apps/rpg-point-buy-calculator/meta.ts) — 5e/PF/custom point-buy, origin bonuses, SVG radar & stat block | EN, VI |
 | <a id="idea-468"></a>468 | Card Shuffler & Custom Deck Probability (Hypergeometric) Calculator | [Covered](../src/apps/hypergeometric-calculator/meta.ts) — Covered by the shipped exact BigInt hypergeometric calculator & Fisher-Yates deck shuffler (presets, SVG distribution chart & custom decklists). | EN, VI in existing tool |
 | <a id="idea-469"></a>469 | Board Game Scorekeeper & Round Tally Sheet | Idea | Not built |
 | <a id="idea-470"></a>470 | Minecraft Portal Nether-to-Overworld Coordinate Calculator | [Covered](../src/apps/nether-portal-calculator/meta.ts) — Covered by the shipped Minecraft 8:1 Nether/Overworld portal calculator (linking conflict distance, `/tp` command & hub planner). | EN, VI in existing tool |
@@ -760,7 +768,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-482"></a>482 | Visual Countdown Timer to Shareable URL Event Date | Idea | Not built |
 | <a id="idea-483"></a>483 | Age Calculator (Exact Years, Months, Days & Next Birthday) | Idea | Not built |
 | <a id="idea-484"></a>484 | Working / Business Days Between Two Dates Calculator | [Covered](../src/apps/business-days-calculator/meta.ts) — Covered by the shipped Business days calculator | EN, VI in existing tool |
-| <a id="idea-485"></a>485 | Add or Subtract Days/Weeks/Months Date Calculator | Idea | Not built |
+| <a id="idea-485"></a>485 | Add or Subtract Days/Weeks/Months Date Calculator | [Covered](../src/apps/date-add-subtract-calculator/meta.ts) — DST-proof compound, business days & multi-step chain calculator | EN, VI |
 | <a id="idea-486"></a>486 | World Clock & Overlap Meeting Timezone Slider (URL-Shareable) | [Covered](../src/apps/world-clock-meeting-planner/meta.ts) — 50 IANA cities, DST-safe 24h overlap heatmap, best-window finder, shareable URL query, and `.ics` export | EN, VI |
 | <a id="idea-487"></a>487 | Shift Work & Rotating Schedule Calendar Generator | Idea | Not built |
 | <a id="idea-488"></a>488 | Timecard & Weekly Hours Worked Calculator (with Lunch Deductions) | [Covered](../src/apps/timecard-calculator/meta.ts) — Covered by the shipped weekly timecard calculator (lunch breaks, overnight shifts, rounding, overtime 1.5× & CSV export). | EN, VI in existing tool |
