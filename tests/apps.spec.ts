@@ -51,7 +51,12 @@ test('keyboard search, saved apps, layout and navigation work across reloads', a
   await expect(page.locator('.empty')).toContainText('No saved apps yet');
   await page.locator('header').getByRole('link', { name: 'Tiếng Việt' }).click();
   await page.getByRole('searchbox').fill('ca phe');
-  await expect(page.locator('.card h2')).toHaveText('Pha cà phê lọc');
+  await expect(
+    page
+      .locator('.card')
+      .filter({ has: page.locator('a[href$="/pour-over-coffee"]') })
+      .locator('h2'),
+  ).toHaveText('Pha cà phê lọc');
   await page.locator('header [data-privacy]').click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
