@@ -1322,6 +1322,77 @@ test('confidence interval calculator computes 95% t-interval and renders SVG err
   const file = await download(page, /Download \.csv/i);
   expect(file.length).toBeGreaterThan(50);
 });
+test('invoice pdf generator computes sample INV-2026-0108 totals and exports valid PDF', async ({
+  page,
+}) => {
+  await open(page, '/invoice-pdf-generator');
+  await expect(page.locator('.stat').first()).toContainText('2,100.00');
+  await expect(page.locator('.stat').nth(1)).toContainText('2,059.00');
+  await expect(page.locator('.stat').nth(2)).toContainText('1,559.00');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 5).toString()).toBe('%PDF-');
+});
+test('vtt to srt converter cleans sample WebVTT and downloads .srt', async ({ page }) => {
+  await open(page, '/vtt-to-srt-converter');
+  await expect(page.locator('.stat').first()).toContainText('WebVTT → SRT');
+  await expect(page.locator('.stat').nth(1)).toContainText('3');
+  await expect(page.locator('.stat').nth(2)).toContainText('18');
+  const file = await download(page, /Download \.srt/i);
+  expect(file.toString()).toContain('-->');
+});
+test('unix timestamp converter converts 1700000000 to ISO-8601 UTC', async ({ page }) => {
+  await open(page, '/unix-timestamp-converter');
+  await expect(
+    page.locator('.stat').filter({ hasText: '2023-11-14T22:13:20.000Z' }),
+  ).toHaveCount(1);
+  await expect(page.locator('.stat').filter({ hasText: 'Safe (Int32)' })).toHaveCount(1);
+});
+test('css glassmorphism generator renders frosted card preview and downloads CSS', async ({
+  page,
+}) => {
+  await open(page, '/css-glassmorphism-generator');
+  await expect(page.locator('.stat').first()).toBeVisible();
+  await expect(page.locator('pre.output').first()).toContainText('backdrop-filter');
+  const file = await download(page, /Download \.css/i);
+  expect(file.toString()).toContain('backdrop-filter');
+});
+test('ecommerce landed cost calculator computes $16.93 COGS and exports CSV', async ({ page }) => {
+  await open(page, '/ecommerce-landed-cost-calculator');
+  await expect(page.locator('.stat').first()).toContainText('16.93');
+  await expect(page.locator('.stat').nth(1)).toContainText('16,588.00');
+  await expect(page.locator('.stat').nth(2)).toContainText('65.5');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.length).toBeGreaterThan(50);
+});
+test('fence material estimator computes 14 posts / 24 bags and exports CSV', async ({ page }) => {
+  await open(page, '/fence-material-estimator');
+  await expect(page.locator('.stat').first()).toContainText('14');
+  await expect(page.locator('.stat').nth(1)).toContainText('40');
+  await expect(page.locator('.stat').nth(2)).toContainText('230');
+  await expect(page.locator('.stat').nth(3)).toContainText('24');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.toString()).toContain('14');
+});
+test('circle arc sector calculator solves r=10, 90° with SVG diagram', async ({ page }) => {
+  await open(page, '/circle-arc-sector-calculator');
+  await expect(page.locator('.stat').first()).toContainText('15.708');
+  await expect(page.locator('.stat').nth(1)).toContainText('78.5398');
+  await expect(page.locator('.stat').nth(2)).toContainText('14.1421');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+});
+test('world clock meeting planner renders 4-city overlap heatmap and exports .ics', async ({
+  page,
+}) => {
+  await open(page, '/world-clock-meeting-planner');
+  await expect(page.locator('.stat').first()).toContainText('4 / 10');
+  await expect(page.locator('.table-scroll table')).toBeVisible();
+  const file = await download(page, /Download \.ics/i);
+  expect(file.toString()).toContain('BEGIN:VCALENDAR');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 156 |
+| Published apps | 164 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 156 |
-| Ideas without a mapped shipped app | 344 |
+| Ideas related to shipped apps | 164 |
+| Ideas without a mapped shipped app | 336 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -183,6 +183,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | XML sitemap generator | [/xml-sitemap-generator](https://runlumi.app/webapps/xml-sitemap-generator) · [manifest](../src/apps/xml-sitemap-generator/meta.ts) | Developer & data | Published | EN, VI | [#280](#idea-280) |
 | Paint gallons & cost optimizer | [/paint-calculator](https://runlumi.app/webapps/paint-calculator) · [manifest](../src/apps/paint-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#381](#idea-381) |
 | Confidence interval calculator | [/confidence-interval-calculator](https://runlumi.app/webapps/confidence-interval-calculator) · [manifest](../src/apps/confidence-interval-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#411](#idea-411) |
+| Free invoice PDF generator | [/invoice-pdf-generator](https://runlumi.app/webapps/invoice-pdf-generator) · [manifest](../src/apps/invoice-pdf-generator/meta.ts) | Timers & productivity | Published | EN, VI | [#33](#idea-33) |
+| VTT to SRT converter | [/vtt-to-srt-converter](https://runlumi.app/webapps/vtt-to-srt-converter) · [manifest](../src/apps/vtt-to-srt-converter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#121](#idea-121) |
+| Unix timestamp converter | [/unix-timestamp-converter](https://runlumi.app/webapps/unix-timestamp-converter) · [manifest](../src/apps/unix-timestamp-converter/meta.ts) | Developer & data | Published | EN, VI | [#175](#idea-175) |
+| CSS glassmorphism generator | [/css-glassmorphism-generator](https://runlumi.app/webapps/css-glassmorphism-generator) · [manifest](../src/apps/css-glassmorphism-generator/meta.ts) | Design & CSS | Published | EN, VI | [#245](#idea-245) |
+| E-commerce landed cost calculator | [/ecommerce-landed-cost-calculator](https://runlumi.app/webapps/ecommerce-landed-cost-calculator) · [manifest](../src/apps/ecommerce-landed-cost-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#327](#idea-327) |
+| Fence material estimator | [/fence-material-estimator](https://runlumi.app/webapps/fence-material-estimator) · [manifest](../src/apps/fence-material-estimator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#385](#idea-385) |
+| Circle arc, sector & chord | [/circle-arc-sector-calculator](https://runlumi.app/webapps/circle-arc-sector-calculator) · [manifest](../src/apps/circle-arc-sector-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#416](#idea-416) |
+| World clock & meeting planner | [/world-clock-meeting-planner](https://runlumi.app/webapps/world-clock-meeting-planner) · [manifest](../src/apps/world-clock-meeting-planner/meta.ts) | Timers & productivity | Published | EN, VI | [#486](#idea-486) |
 
 ## Idea backlog
 
@@ -231,7 +239,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-30"></a>30 | PDF Bookmark / Table of Contents Editor | Idea | Not built |
 | <a id="idea-31"></a>31 | Remove Password from User-Unlocked PDF | Idea | Not built |
 | <a id="idea-32"></a>32 | Client-Side PDF Encrypt / Password Protect | Idea | Not built |
-| <a id="idea-33"></a>33 | Free No-Signup Invoice PDF Generator | Idea | Not built |
+| <a id="idea-33"></a>33 | Free No-Signup Invoice PDF Generator | [Covered](../src/apps/invoice-pdf-generator/meta.ts) — 3 PDF themes, per-line tax/discount/deposit math, portable JSON draft save/load, live preview, and lazy `pdf-lib` export | EN, VI |
 | <a id="idea-34"></a>34 | Freelance Estimate & Quote PDF Maker | Idea | Not built |
 | <a id="idea-35"></a>35 | Simple Cash Receipt Generator | [Covered](../src/apps/cash-receipt-generator/meta.ts) — itemized receipt builder, number-to-words summary, tax/discount/change math, live preview, and client-side lazy `pdf-lib` export | EN, VI |
 | <a id="idea-36"></a>36 | Packing Slip & Shipping Label Creator | [Covered](../src/apps/packing-slip-creator/meta.ts) — itemized packing slip & 4×6 thermal label creator with backorder tracking, weights, live preview, and lazy `pdf-lib` export | EN, VI |
@@ -329,7 +337,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-118"></a>118 | Voice Memo Recorder with Waveform & Trim | Idea | Not built |
 | <a id="idea-119"></a>119 | SRT Subtitle Time Shifter & Sync Fixer | [Covered](../src/apps/subtitle-shifter/meta.ts) — Covered by the shipped SRT shifter | EN, VI in existing tool |
 | <a id="idea-120"></a>120 | SRT to VTT / TXT Subtitle Converter | Idea | Not built |
-| <a id="idea-121"></a>121 | VTT to SRT Converter | Idea | Not built |
+| <a id="idea-121"></a>121 | VTT to SRT Converter | [Covered](../src/apps/vtt-to-srt-converter/meta.ts) — bidirectional WebVTT ↔ SRT converter stripping STYLE/NOTE/REGION blocks, cue settings, tags, time shifting, and BOM option | EN, VI |
 | <a id="idea-122"></a>122 | Subtitle Line Length & Reading Speed (CPS) Checker | [Covered](../src/apps/subtitle-cps-checker/meta.ts) — Covered by the shipped SRT/VTT CPS & line-length QA checker (Netflix/BBC/YouTube presets, tag stripping & CSV report). | EN, VI in existing tool |
 | <a id="idea-123"></a>123 | Merge Two SRT Files into Dual-Language Subtitles | [Covered](../src/apps/dual-subtitle-merger/meta.ts) — Covered by the shipped dual-language SRT/VTT merger (overlap/timeline matching, offset shift, italic/color tags & local file import). | EN, VI in existing tool |
 | <a id="idea-124"></a>124 | Strip Timestamps from Subtitles to Clean Transcript | [Covered](../src/apps/subtitle-to-transcript/meta.ts) — SRT/VTT/SBV/ASS parser, tag & sound-cue cleaner, rolling YouTube caption deduplicator, paragraph merger, TXT/MD export | EN, VI |
@@ -388,7 +396,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-172"></a>172 | SHA-256 / SHA-512 / MD5 File Checksum Verifier | Idea | Not built |
 | <a id="idea-173"></a>173 | HMAC Signature Generator & Verifier | [Covered](../src/apps/hmac-generator/meta.ts) — Covered by the shipped HMAC generator & verifier | EN, VI in existing tool |
 | <a id="idea-174"></a>174 | Bcrypt / Argon2 Hash Tester (WASM) | Idea | Not built |
-| <a id="idea-175"></a>175 | Unix Timestamp to Human Date & ISO-8601 Converter | Idea | Not built |
+| <a id="idea-175"></a>175 | Unix Timestamp to Human Date & ISO-8601 Converter | [Covered](../src/apps/unix-timestamp-converter/meta.ts) — live BigInt epoch ticker (`s`/`ms`/`µs`/`ns`), multi-TZ, Y2K38 checks, code snippets, and batch CSV/JSON converter | EN, VI |
 | <a id="idea-176"></a>176 | IPv4 / IPv6 Subnet & CIDR Range Calculator | [Covered](../src/apps/subnet-cidr-calculator/meta.ts) — Covered by the shipped IPv4 & 128-bit BigInt IPv6 CIDR calculator (RFC 3021, RFC 5952, subnet splitter & CSV export). | EN, VI in existing tool |
 | <a id="idea-177"></a>177 | Linux Chmod Permission Calculator (Symbolic & Octal) | Idea | Not built |
 | <a id="idea-178"></a>178 | HTTP Status Code Quick Lookup & Reference | Idea | Not built |
@@ -463,7 +471,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-242"></a>242 | Accessible Focus Ring & Button State Tester | Idea | Not built |
 | <a id="idea-243"></a>243 | Material / iOS Elevation Shadow Reference Tool | [Covered](../src/apps/elevation-shadows/meta.ts) — Covered by the shipped elevation shadow reference (Material/iOS/Tailwind/Minimal scales, tint/opacity controls, dark-mode highlight & token export). | EN, VI in existing tool |
 | <a id="idea-244"></a>244 | CSS Text-Shadow & Neon Glow Generator | [Covered](../src/apps/css-text-shadow/meta.ts) — Covered by the shipped CSS text shadow generator | EN, VI in existing tool |
-| <a id="idea-245"></a>245 | CSS Glass / Frost Blur Backdrop Tester | Idea | Not built |
+| <a id="idea-245"></a>245 | CSS Glass / Frost Blur Backdrop Tester | [Covered](../src/apps/css-glassmorphism-generator/meta.ts) — 8 presets, 5 backdrops + upload, WCAG composited text contrast check, CSS/`@supports`/Tailwind/HTML export | EN, VI |
 | <a id="idea-246"></a>246 | CSS Accordion & Pure-CSS Tabs Code Generator | Idea | Not built |
 | <a id="idea-247"></a>247 | Printable Grid / Wireframe Paper Generator | Idea | Not built |
 | <a id="idea-248"></a>248 | Isometric CSS Cube & 3D Transform Playground | Idea | Not built |
@@ -555,7 +563,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-324"></a>324 | Gross Profit Margin vs. Markup Calculator | [Covered](../src/apps/margin-markup-calculator/meta.ts) — Covered by the shipped gross profit margin vs. markup calculator (3 solve modes, conversion table, batch totals & CSV). | EN, VI in existing tool |
 | <a id="idea-325"></a>325 | Unit Economics & Contribution Margin Calculator | Idea | Not built |
 | <a id="idea-326"></a>326 | Pricing Tier & Annual Discount Revenue Simulator | Idea | Not built |
-| <a id="idea-327"></a>327 | E-Commerce Landed Cost & Wholesale Margin Calculator | Idea | Not built |
+| <a id="idea-327"></a>327 | E-Commerce Landed Cost & Wholesale Margin Calculator | [Covered](../src/apps/ecommerce-landed-cost-calculator/meta.ts) — FOB/CIF duty engine, shrinkage, DTC & wholesale margins, target-margin solver, SVG waterfall, CSV export | EN, VI |
 | <a id="idea-328"></a>328 | Amazon FBA Fee & Net Profit Calculator | Idea | Not built |
 | <a id="idea-329"></a>329 | Etsy Listing, Transaction & Ad Fee Calculator | Idea | Not built |
 | <a id="idea-330"></a>330 | Shopify / Stripe / PayPal Processing Fee Reverse Calculator | Idea | Not built |
@@ -618,7 +626,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-382"></a>382 | Flooring, Tile & Grout Area + Waste Calculator | Idea | Not built |
 | <a id="idea-383"></a>383 | Concrete Bags & Cubic Yards Slab Calculator | [Covered](../src/apps/concrete-calculator/meta.ts) — Covered by the shipped Concrete calculator | EN, VI in existing tool |
 | <a id="idea-384"></a>384 | Mulch, Gravel & Topsoil Volume Calculator | Idea | Not built |
-| <a id="idea-385"></a>385 | Fence Post, Rail & Picket Material Estimator | Idea | Not built |
+| <a id="idea-385"></a>385 | Fence Post, Rail & Picket Material Estimator | [Covered](../src/apps/fence-material-estimator/meta.ts) — multi-run perimeter & gates, cylinder-minus-post concrete bags, BOM pricing, SVG bay elevation, CSV export | EN, VI |
 | <a id="idea-386"></a>386 | Deck Board & Joist Spacing Calculator | Idea | Not built |
 | <a id="idea-387"></a>387 | Wallpaper Rolls Needed (with Pattern Repeat) Calculator | Idea | Not built |
 | <a id="idea-388"></a>388 | Air Conditioner BTU Room Size Calculator | [Covered](../src/apps/ac-btu-calculator/meta.ts) — Covered by the shipped AC BTU calculator | EN, VI in existing tool |
@@ -654,7 +662,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-413"></a>413 | Permutation (nPr) & Combination (nCr) Calculator | [Covered](../src/apps/combinatorics-calculator/meta.ts) — Covered by the shipped exact BigInt combinatorics calculator (`C(n,r)`, `P(n,r)`, with/without repetition, factorials & steps up to `n=500`). | EN, VI in existing tool |
 | <a id="idea-414"></a>414 | Bayes' Theorem Interactive Probability Calculator | [Covered](../src/apps/bayes-theorem-calculator/meta.ts) — Covered by the shipped Bayes' theorem calculator (natural frequency 2×2 table, PPV/NPV, LR+/LR− & SVG area diagram). | EN, VI in existing tool |
 | <a id="idea-415"></a>415 | Triangle Geometry Solver (SSS/SAS/ASA + Area) | [Covered](../src/apps/triangle-solver/meta.ts) — Covered by the shipped Triangle solver | EN, VI in existing tool |
-| <a id="idea-416"></a>416 | Circle Arc, Sector, Chord & Circumference Calculator | Idea | Not built |
+| <a id="idea-416"></a>416 | Circle Arc, Sector, Chord & Circumference Calculator | [Covered](../src/apps/circle-arc-sector-calculator/meta.ts) — 8 known-input pairs, deg/rad/gon + π-ratio, reflex arcs, formulas, and annotated SVG diagram | EN, VI |
 | <a id="idea-417"></a>417 | 3D Volume & Surface Area Calculator (Cylinder/Cone/Sphere) | Idea | Not built |
 | <a id="idea-418"></a>418 | Slope, Distance & Midpoint Coordinate Calculator | Idea | Not built |
 | <a id="idea-419"></a>419 | Scientific Notation & Significant Figures Converter | [Covered](../src/apps/scientific-notation-converter/meta.ts) — Covered by the shipped Scientific notation converter | EN, VI in existing tool |
@@ -729,7 +737,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-483"></a>483 | Age Calculator (Exact Years, Months, Days & Next Birthday) | Idea | Not built |
 | <a id="idea-484"></a>484 | Working / Business Days Between Two Dates Calculator | [Covered](../src/apps/business-days-calculator/meta.ts) — Covered by the shipped Business days calculator | EN, VI in existing tool |
 | <a id="idea-485"></a>485 | Add or Subtract Days/Weeks/Months Date Calculator | Idea | Not built |
-| <a id="idea-486"></a>486 | World Clock & Overlap Meeting Timezone Slider (URL-Shareable) | Idea | Not built |
+| <a id="idea-486"></a>486 | World Clock & Overlap Meeting Timezone Slider (URL-Shareable) | [Covered](../src/apps/world-clock-meeting-planner/meta.ts) — 50 IANA cities, DST-safe 24h overlap heatmap, best-window finder, shareable URL query, and `.ics` export | EN, VI |
 | <a id="idea-487"></a>487 | Shift Work & Rotating Schedule Calendar Generator | Idea | Not built |
 | <a id="idea-488"></a>488 | Timecard & Weekly Hours Worked Calculator (with Lunch Deductions) | [Covered](../src/apps/timecard-calculator/meta.ts) — Covered by the shipped weekly timecard calculator (lunch breaks, overnight shifts, rounding, overtime 1.5× & CSV export). | EN, VI in existing tool |
 | <a id="idea-489"></a>489 | Static QR Code Generator (URL, Text, Email, SMS — SVG/PNG) | Idea | Not built |
