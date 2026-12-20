@@ -479,7 +479,7 @@ test('projectile motion simulator solves 45-degree launch and plots SVG trajecto
   await open(page, '/projectile-motion-simulator');
   await expect(page.locator('.stat').first()).toContainText('40.79');
   await expect(page.locator('.stat').nth(1)).toContainText('10.20');
-  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  await expect(page.locator('svg[role="group"][aria-label]')).toBeVisible();
 });
 test('JSON to TypeScript generator switches to Zod and exports .ts file', async ({ page }) => {
   await open(page, '/json-to-typescript');
