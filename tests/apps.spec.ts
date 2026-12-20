@@ -1128,6 +1128,64 @@ test('minecraft circle generator plots 17x17 thin circle and downloads SVG', asy
   const file = await download(page, /Download \.svg/i);
   expect(file.toString()).toContain('<svg');
 });
+test('packing slip creator computes sample totals and exports valid PDF', async ({ page }) => {
+  await open(page, '/packing-slip-creator');
+  await expect(page.locator('.stat').first()).toContainText('9');
+  await expect(page.locator('.stat').nth(1)).toContainText('2');
+  await expect(page.locator('.stat').nth(2)).toContainText('2.10');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 5).toString()).toBe('%PDF-');
+});
+test('morse code translator encodes SOS RUNLUMI and exports WAV', async ({ page }) => {
+  await open(page, '/morse-code-translator');
+  await expect(page.locator('code.output')).toContainText('... --- ...');
+  await expect(page.locator('.stat').first()).toContainText('60');
+  const file = await download(page, /Download \.wav/i);
+  expect(file.subarray(0, 4).toString()).toBe('RIFF');
+});
+test('cron expression explainer parses weekday 9am schedule and exports CSV', async ({ page }) => {
+  await open(page, '/cron-expression-explainer');
+  await expect(page.locator('.stat').first()).toContainText(/Valid/i);
+  await expect(page.locator('.stat').nth(2)).toContainText('5');
+  const file = await download(page, /Download \.csv/i);
+  expect(file.length).toBeGreaterThan(20);
+});
+test('ieee754 float visualizer shows exact 0.1 binary32 hex and flips bits', async ({ page }) => {
+  await open(page, '/ieee754-float-visualizer');
+  await expect(page.locator('.stat').first()).toContainText(/Normal/i);
+  await expect(page.locator('.stat').nth(1)).toContainText('0x3dcccccd');
+  await page.locator('button[aria-label*="bit 0:"]').first().click();
+  await expect(page.locator('.stat').nth(1)).not.toContainText('0x3dcccccd');
+});
+test('bitwise operator calculator computes 170 & 204 = 136 (0x88)', async ({ page }) => {
+  await open(page, '/bitwise-operator-calculator');
+  await expect(page.locator('.stat').first()).toContainText('136');
+  await expect(page.locator('.stat').nth(1)).toContainText('0x88');
+  await expect(page.locator('.stat').nth(2)).toContainText('2');
+});
+test('anagram palindrome checker verifies Dormitory vs Dirty room and switches tabs', async ({ page }) => {
+  await open(page, '/anagram-palindrome-checker');
+  await expect(page.locator('.stat').first()).toContainText(/Exact anagram/i);
+  await page.getByRole('tab', { name: /Palindrome Checker/i }).click();
+  await expect(page.locator('.stat').first()).toContainText(/Palindrome/i);
+});
+test('fuel economy trip splitter computes $36 total / $9 per person and exports CSV', async ({ page }) => {
+  await open(page, '/fuel-economy-trip-splitter');
+  await expect(page.locator('.stat').first()).toContainText('10.00');
+  await expect(page.locator('.stat').nth(1)).toContainText('36.00');
+  await expect(page.locator('.stat').nth(2)).toContainText('9.00');
+  const file = await download(page, /Download \.csv/i);
+  expect(file.toString()).toContain('36');
+});
+test('normal distribution visualizer shows 68.27% rule and SVG bell curve', async ({ page }) => {
+  await open(page, '/normal-distribution-visualizer');
+  await expect(page.locator('.stat').first()).toContainText('68.27');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.length).toBeGreaterThan(50);
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
