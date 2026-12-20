@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 172 |
+| Published apps | 180 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 172 |
-| Ideas without a mapped shipped app | 328 |
+| Ideas related to shipped apps | 180 |
+| Ideas without a mapped shipped app | 320 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -199,6 +199,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | FIRE retirement calculator | [/fire-retirement-calculator](https://runlumi.app/webapps/fire-retirement-calculator) · [manifest](../src/apps/fire-retirement-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#308](#idea-308) |
 | Payment fee reverse calculator | [/payment-fee-reverse-calculator](https://runlumi.app/webapps/payment-fee-reverse-calculator) · [manifest](../src/apps/payment-fee-reverse-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#330](#idea-330) |
 | Solar array & battery sizer | [/solar-system-sizer](https://runlumi.app/webapps/solar-system-sizer) · [manifest](../src/apps/solar-system-sizer/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#390](#idea-390) |
+| Raster PNG / JPG to SVG tracer | [/raster-to-svg-tracer](https://runlumi.app/webapps/raster-to-svg-tracer) · [manifest](../src/apps/raster-to-svg-tracer/meta.ts) | Images & graphics | Published | EN, VI | [#83](#idea-83) |
+| JSON minifier & escaper | [/json-minifier-escaper](https://runlumi.app/webapps/json-minifier-escaper) · [manifest](../src/apps/json-minifier-escaper/meta.ts) | Developer & data | Published | EN, VI | [#152](#idea-152) |
+| CORS debugger & config generator | [/cors-header-debugger](https://runlumi.app/webapps/cors-header-debugger) · [manifest](../src/apps/cors-header-debugger/meta.ts) | Developer & data | Published | EN, VI | [#185](#idea-185) |
+| Isometric CSS 3D cube playground | [/css-3d-cube-playground](https://runlumi.app/webapps/css-3d-cube-playground) · [manifest](../src/apps/css-3d-cube-playground/meta.ts) | Design & CSS | Published | EN, VI | [#248](#idea-248) |
+| Case converter (16 modes) | [/text-case-converter](https://runlumi.app/webapps/text-case-converter) · [manifest](../src/apps/text-case-converter/meta.ts) | Text & writing | Published | EN, VI | [#254](#idea-254) |
+| Startup equity & dilution simulator | [/startup-equity-simulator](https://runlumi.app/webapps/startup-equity-simulator) · [manifest](../src/apps/startup-equity-simulator/meta.ts) | Calculators & math | Published | EN, VI | [#319](#idea-319) |
+| SaaS MRR, churn & runway | [/saas-metrics-runway-calculator](https://runlumi.app/webapps/saas-metrics-runway-calculator) · [manifest](../src/apps/saas-metrics-runway-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#321](#idea-321) |
+| Ohm's law & resistor wheel | [/ohms-law-calculator](https://runlumi.app/webapps/ohms-law-calculator) · [manifest](../src/apps/ohms-law-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#424](#idea-424) |
 
 ## Idea backlog
 
@@ -302,7 +310,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-80"></a>80 | Image to Printable Coloring Page (Line Art) Converter | Idea | Not built |
 | <a id="idea-81"></a>81 | SVG Optimizer & Metadata Cleaner (SVGO) | Idea | Not built |
 | <a id="idea-82"></a>82 | SVG to High-Res PNG / JPG Converter | [Covered](../src/apps/svg-to-png-converter/meta.ts) — safe sanitized SVG rasterizer with 1×–8× scale/custom dimensions, padding, PNG/JPG/WebP, and Data URL copy | EN, VI |
-| <a id="idea-83"></a>83 | Raster PNG / JPG to SVG Vector Tracer | Idea | Not built |
+| <a id="idea-83"></a>83 | Raster PNG / JPG to SVG Vector Tracer | [Covered](../src/apps/raster-to-svg-tracer/meta.ts) — sub-pixel Marching Squares, RDP simplification, Chaikin smoothing, monochrome & multi-layer color SVG tracing | EN, VI |
 | <a id="idea-84"></a>84 | SVG Color Replacer & Bulk Recolorer | [Covered](../src/apps/svg-color-replacer/meta.ts) — Covered by the shipped context-aware SVG color replacer (hex/RGB/named, `currentColor`, grayscale, invert, atomic swap & safe Blob preview). | EN, VI in existing tool |
 | <a id="idea-85"></a>85 | SVG Path Visualizer & Coordinate Simplifier | Idea | Not built |
 | <a id="idea-86"></a>86 | App Store & Play Store App Icon Pack Resizer | Idea | Not built |
@@ -381,7 +389,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
 | <a id="idea-151"></a>151 | JSON Formatter, Validator & Tree Viewer | Idea | Not built |
-| <a id="idea-152"></a>152 | JSON Minifier & Escaper / Unescaper | Idea | Not built |
+| <a id="idea-152"></a>152 | JSON Minifier & Escaper / Unescaper | [Covered](../src/apps/json-minifier-escaper/meta.ts) — minify/prettify, deep sort, null/empty strip, escape & multi-pass unescape, NDJSON, line:col error locator | EN, VI |
 | <a id="idea-153"></a>153 | JSON to TypeScript Interface / Zod Schema Generator | [Covered](../src/apps/json-to-typescript/meta.ts) — Covered by the shipped JSON to TypeScript & Zod schema generator (interface, type, Zod, optional/nullable array inference & `.ts` export). | EN, VI in existing tool |
 | <a id="idea-154"></a>154 | JSON to Go Struct / Rust Serde Struct Converter | [Covered](../src/apps/json-to-go-rust/meta.ts) — Covered by the shipped JSON to Go struct & Rust Serde code generator (initialisms, `omitempty`, `serde(rename)`, `Option<T>` & `.go`/`.rs` export). | EN, VI in existing tool |
 | <a id="idea-155"></a>155 | JSON to CSV / Excel Table Converter | [Related](../src/apps/json-to-csv/meta.ts) — Related; CSV exists, native Excel export remains unbuilt | EN, VI in existing tool; remainder not built |
@@ -414,7 +422,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-182"></a>182 | `docker-compose.yml` Visual Builder & Validator | Idea | Not built |
 | <a id="idea-183"></a>183 | Nginx / Caddy Reverse Proxy Config Generator | [Covered](../src/apps/reverse-proxy-config/meta.ts) — Covered by the shipped Nginx & Caddy reverse proxy config generator (HTTPS/HSTS, WebSocket, security headers, extra routes & injection guards). | EN, VI in existing tool |
 | <a id="idea-184"></a>184 | Content-Security-Policy (CSP) Header Builder | Idea | Not built |
-| <a id="idea-185"></a>185 | CORS Header Debugger & Config Generator | Idea | Not built |
+| <a id="idea-185"></a>185 | CORS Header Debugger & Config Generator | [Covered](../src/apps/cors-header-debugger/meta.ts) — Fetch/CORS preflight verdict engine, 6 traps/presets, `curl` test command, and 6 server config generators | EN, VI |
 | <a id="idea-186"></a>186 | SSL Certificate (PEM/X.509) Decoder (Client-Side) | Idea | Not built |
 | <a id="idea-187"></a>187 | Number Base Converter (Binary/Octal/Decimal/Hex) | [Covered](../src/apps/base-converter/meta.ts) — Covered by the shipped BigInt number base converter (binary/octal/decimal/hex/custom 2–36, two's complement & ASCII preview). | EN, VI in existing tool |
 | <a id="idea-188"></a>188 | IEEE 754 Floating-Point Binary Visualizer | [Covered](../src/apps/ieee754-float-visualizer/meta.ts) — Binary16/32/64 clickable bit grid, exact BigInt decimal output, rounding error, ULP, and endianness table | EN, VI |
@@ -482,7 +490,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-245"></a>245 | CSS Glass / Frost Blur Backdrop Tester | [Covered](../src/apps/css-glassmorphism-generator/meta.ts) — 8 presets, 5 backdrops + upload, WCAG composited text contrast check, CSS/`@supports`/Tailwind/HTML export | EN, VI |
 | <a id="idea-246"></a>246 | CSS Accordion & Pure-CSS Tabs Code Generator | Idea | Not built |
 | <a id="idea-247"></a>247 | Printable Grid / Wireframe Paper Generator | Idea | Not built |
-| <a id="idea-248"></a>248 | Isometric CSS Cube & 3D Transform Playground | Idea | Not built |
+| <a id="idea-248"></a>248 | Isometric CSS Cube & 3D Transform Playground | [Covered](../src/apps/css-3d-cube-playground/meta.ts) — pointer-drag 3D CSS box orbit, 8 presets, exact `matrix3d()` readout, explode faces, CSS/HTML export | EN, VI |
 | <a id="idea-249"></a>249 | Print CSS (`@media print`) Margin & Page-Break Simulator | Idea | Not built |
 | <a id="idea-250"></a>250 | Icon Stroke-Width & Visual Balance Comparator | Idea | Not built |
 
@@ -493,7 +501,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-251"></a>251 | Real-Time Word, Character & Sentence Counter | [Covered](../src/apps/word-counter/meta.ts) — Covered by the shipped real-time word/character/sentence counter (UTF-8 bytes, keyword density & platform character gauges). | EN, VI in existing tool |
 | <a id="idea-252"></a>252 | Reading Time & Speaking Time Estimator | [Covered](../src/apps/reading-time-calculator/meta.ts) — Covered by the shipped reading & speaking time estimator (text & word-count modes, WPM sliders, target budget & comparison table). | EN, VI in existing tool |
 | <a id="idea-253"></a>253 | Readability Score Checker (Flesch-Kincaid / Gunning Fog) | Idea | Not built |
-| <a id="idea-254"></a>254 | Case Converter (Title, Sentence, camelCase, snake_case, kebab-case) | Idea | Not built |
+| <a id="idea-254"></a>254 | Case Converter (Title, Sentence, camelCase, snake_case, kebab-case) | [Covered](../src/apps/text-case-converter/meta.ts) — 16 editorial & dev transforms, AP/Chicago/APA Title Case, acronym preservation, Vietnamese transliteration, batch mode | EN, VI |
 | <a id="idea-255"></a>255 | Remove Duplicate Lines & Sort List Alphabetically | [Covered](../src/apps/dedupe-sort-lines/meta.ts) — Covered by the shipped Dedupe & sort lines tool | EN, VI in existing tool |
 | <a id="idea-256"></a>256 | Remove Extra Spaces, Tabs & Blank Line Breaks | Idea | Not built |
 | <a id="idea-257"></a>257 | Find & Replace Text with Regex Support | [Covered](../src/apps/regex-find-replace/meta.ts) — plain/regex find & replace, flags, multi-step rule chains, presets, safe match highlighting, and TXT export | EN, VI |
@@ -563,9 +571,9 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-316"></a>316 | Hourly Wage to Annual Salary Converter (with PTO/Holidays) | [Covered](../src/apps/salary-hourly-converter/meta.ts) — Covered by the shipped 7-period salary/hourly converter (unpaid/paid PTO, effective worked rate & CSV export). | EN, VI in existing tool |
 | <a id="idea-317"></a>317 | Freelance Day-Rate & Billable-Hour Calculator | [Covered](../src/apps/freelance-rate-calculator/meta.ts) — Covered by the shipped freelance hourly/day-rate calculator (forward & reverse modes, utilization matrix & CSV export). | EN, VI in existing tool |
 | <a id="idea-318"></a>318 | Contractor vs. W-2 Full-Time Offer Comparator | Idea | Not built |
-| <a id="idea-319"></a>319 | Startup Equity, Vesting & Dilution Simulator | Idea | Not built |
+| <a id="idea-319"></a>319 | Startup Equity, Vesting & Dilution Simulator | [Covered](../src/apps/startup-equity-simulator/meta.ts) — 4-yr/1-yr-cliff vesting, multi-round dilution + pool refresh, exit waterfall, 2 SVG charts, CSV export | EN, VI |
 | <a id="idea-320"></a>320 | SAFE Note Post-Money Valuation & Cap Table Calculator | Idea | Not built |
-| <a id="idea-321"></a>321 | SaaS MRR, ARR, Churn & Runway Forecaster | Idea | Not built |
+| <a id="idea-321"></a>321 | SaaS MRR, ARR, Churn & Runway Forecaster | [Covered](../src/apps/saas-metrics-runway-calculator/meta.ts) — MRR/cash waterfall, GRR/NRR/LTV:CAC/Rule of 40, Default Alive runway, dual SVG chart, CSV export | EN, VI |
 | <a id="idea-322"></a>322 | SaaS LTV / CAC Ratio & Payback Period Calculator | Idea | Not built |
 | <a id="idea-323"></a>323 | Break-Even Point (Fixed vs. Variable Cost) Calculator | Idea | Not built |
 | <a id="idea-324"></a>324 | Gross Profit Margin vs. Markup Calculator | [Covered](../src/apps/margin-markup-calculator/meta.ts) — Covered by the shipped gross profit margin vs. markup calculator (3 solve modes, conversion table, batch totals & CSV). | EN, VI in existing tool |
@@ -678,7 +686,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-421"></a>421 | Chemical Molar Mass & Formula Weight Calculator | [Covered](../src/apps/molar-mass-calculator/meta.ts) — Covered by the shipped chemical molar mass calculator (all 118 IUPAC elements, nested parens/hydrates, grams↔moles & CSV). | EN, VI in existing tool |
 | <a id="idea-422"></a>422 | Solution Molarity & Dilution ($C_1V_1 = C_2V_2$) Calculator | Idea | Not built |
 | <a id="idea-423"></a>423 | Ideal Gas Law ($PV = nRT$) Calculator | Idea | Not built |
-| <a id="idea-424"></a>424 | Ohm's Law & Electrical Power (V/I/R/W) Calculator | Idea | Not built |
+| <a id="idea-424"></a>424 | Ohm's Law & Electrical Power (V/I/R/W) Calculator | [Covered](../src/apps/ohms-law-calculator/meta.ts) — 6-pair SI-prefix solver, 12-formula wheel SVG, LED resistor & E12/E24 series/parallel network solver | EN, VI |
 | <a id="idea-425"></a>425 | 4-Band & 5-Band Resistor Color Code Decoder | Idea | Not built |
 | <a id="idea-426"></a>426 | LED Series Resistor & Voltage Divider Calculator | Idea | Not built |
 | <a id="idea-427"></a>427 | Battery Life & mAh Runtime Calculator | Idea | Not built |

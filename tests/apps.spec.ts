@@ -1458,6 +1458,69 @@ test('solar system sizer calculates Weekend Cabin array and SVG diagram', async 
   const file = await download(page, /Download \.csv/i);
   expect(file.length).toBeGreaterThan(50);
 });
+test('raster to svg tracer traces botanical sample and downloads .svg', async ({ page }) => {
+  await open(page, '/raster-to-svg-tracer');
+  await expect(page.locator('.stat').first()).toBeVisible();
+  await expect(page.locator('pre.output').first()).toContainText('<svg');
+  const file = await download(page, /Download \.svg/i);
+  expect(file.toString()).toContain('<path');
+});
+test('json minifier escaper minifies default JSON and switches to escape tab', async ({ page }) => {
+  await open(page, '/json-minifier-escaper');
+  await expect(page.locator('.stat').first()).toBeVisible();
+  await expect(page.locator('pre.output').first()).toBeVisible();
+  await page.getByRole('tab', { name: /^Escape$/i }).click();
+  await expect(page.locator('pre.output').first()).toContainText('\\"');
+});
+test('cors header debugger flags wildcard credentials trap and generates Nginx config', async ({
+  page,
+}) => {
+  await open(page, '/cors-header-debugger');
+  await expect(page.locator('.stat').first()).toContainText(/BLOCKED/i);
+  await expect(page.locator('.stat').nth(1)).toContainText(/Preflight/i);
+  await page.getByRole('tab', { name: /Server Config Generator/i }).click();
+  await expect(page.locator('pre.output').first()).toContainText('Access-Control-Allow-Origin');
+});
+test('css 3d cube playground shows True Isometric dimensions and downloads CSS', async ({ page }) => {
+  await open(page, '/css-3d-cube-playground');
+  await expect(page.locator('.stat').first()).toContainText('140');
+  await expect(page.locator('.stat').nth(1)).toContainText('45');
+  const file = await download(page, /Download \.css/i);
+  expect(file.toString()).toContain('transform');
+});
+test('text case converter converts sample title case and lists all 16 formats', async ({ page }) => {
+  await open(page, '/text-case-converter');
+  await expect(page.locator('.stat').first()).toContainText('13');
+  await expect(page.locator('.table-scroll table')).toBeVisible();
+  const file = await download(page, /Download \.txt/i);
+  expect(file.toString()).toContain('API');
+});
+test('startup equity simulator models vesting dilution and renders two SVG charts', async ({
+  page,
+}) => {
+  await open(page, '/startup-equity-simulator');
+  await expect(page.locator('.stat').first()).toContainText('0.50');
+  await expect(page.locator('.stat').nth(1)).toContainText('0.29');
+  await expect(page.locator('.stat').nth(2)).toContainText('25,000');
+  await expect(page.locator('svg[role="img"]')).toHaveCount(2);
+});
+test('saas metrics runway calculator forecasts Seed Bootstrapped ARR and SVG chart', async ({
+  page,
+}) => {
+  await open(page, '/saas-metrics-runway-calculator');
+  await expect(page.locator('.stat').first()).toContainText('491,251');
+  await expect(page.locator('.stat').nth(1)).toContainText('16.0');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.length).toBeGreaterThan(100);
+});
+test('ohms law calculator solves 12V / 240 ohm = 50 mA with wheel SVG', async ({ page }) => {
+  await open(page, '/ohms-law-calculator');
+  await expect(page.locator('.stat').first()).toContainText('12');
+  await expect(page.locator('.stat').nth(1)).toContainText('50');
+  await expect(page.locator('.stat').nth(3)).toContainText('600');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
