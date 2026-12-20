@@ -120,7 +120,7 @@ function parseNonNegIntDraft(raw: string): number {
   return Number(trimmed);
 }
 
-function formatSignedDelta(lang: string, delta: number, unitShort: string): string {
+function formatSignedDelta(lang: AppProps['lang'], delta: number, unitShort: string): string {
   const absFormatted = formatNumber(lang, Math.abs(delta), { maximumFractionDigits: 0 });
   if (delta > 0) return `+${absFormatted} ${unitShort}`;
   if (delta < 0) return `−${absFormatted} ${unitShort}`;
@@ -140,7 +140,7 @@ function getChainUnitMax(unit: ChainUnit): number {
 }
 
 function buildSummary(
-  lang: string,
+  lang: AppProps['lang'],
   ui: Record<string, string>,
   res: CalendarCompoundResult | BusinessDaysResult | ChainCalculationResult,
 ): string {

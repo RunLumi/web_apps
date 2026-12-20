@@ -46,7 +46,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const [unit, setUnit] = useState<UnitSystem>('imperial');
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
   const [vehiclePreset, setVehiclePreset] = useState<VehiclePresetId | 'custom'>('suv');
-  const [chargerPreset, setChargerPreset] = useState<ChargerPresetId | 'custom'>('dc150');
+  const [chargerPreset, setChargerPreset] = useState<ChargerPresetId>('dc_150');
   const [input, setInput] = useState<EvInput>(DEFAULT_INPUT);
   const [scrubMinute, setScrubMinute] = useState<number | null>(null);
 
@@ -66,7 +66,7 @@ export default function App({ lang, ui, common }: AppProps) {
       ...prev,
       batteryKwh: found.batteryKwh,
       evEfficiencyMiPerKwh: found.efficiencyMiPerKwh,
-      vehicleMaxDcKw: found.maxDcKw,
+      vehicleMaxDcKw: found.maxDcPowerKw,
     }));
   };
 
@@ -80,7 +80,7 @@ export default function App({ lang, ui, common }: AppProps) {
       chargerPowerKw: found.powerKw,
       chargingEfficiencyPct: found.efficiencyPct,
       taperProfile: found.taperProfile,
-      electricityRate: found.defaultRate,
+      electricityRate: found.isDc ? prev.dcBenchmarkRate : prev.homeBenchmarkRate,
     }));
   };
 
@@ -88,7 +88,7 @@ export default function App({ lang, ui, common }: AppProps) {
     setUnit('imperial');
     setCurrency('USD');
     setVehiclePreset('suv');
-    setChargerPreset('dc150');
+    setChargerPreset('dc_150');
     setInput(DEFAULT_INPUT);
     setScrubMinute(null);
   };
@@ -196,13 +196,13 @@ export default function App({ lang, ui, common }: AppProps) {
         return ui.chargerL2_7;
       case 'l2_11':
         return ui.chargerL2_11;
-      case 'dc50':
+      case 'dc_50':
         return ui.chargerDc50;
-      case 'dc150':
+      case 'dc_150':
         return ui.chargerDc150;
-      case 'dc250':
+      case 'dc_250':
         return ui.chargerDc250;
-      case 'dc350':
+      case 'dc_350':
         return ui.chargerDc350;
       case 'custom':
         return ui.chargerCustom;

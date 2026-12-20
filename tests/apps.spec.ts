@@ -1607,7 +1607,7 @@ test('rpg point-buy calculator shows Standard Array match and radar SVG', async 
 test('date add subtract calculator renders milestone timeline SVG', async ({ page }) => {
   await open(page, '/date-add-subtract-calculator');
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
-  await page.getByRole('button', { name: /Business days/i }).first().click();
+  await page.getByRole('tab', { name: /Business days/i }).click();
   await expect(page.locator('body')).toContainText('Sat–Sun');
 });
 test('polaroid gallery frame maker renders canvas preview', async ({ page }) => {
@@ -1624,6 +1624,57 @@ test('ev charging cost calculator plots CC-CV taper curve SVG', async ({ page })
   await open(page, '/ev-charging-cost-calculator');
   await expect(page.locator('.stat').first()).toContainText('25');
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+});
+test('geometry 3d volume calculator computes cylinder specs and renders wireframe SVG', async ({
+  page,
+}) => {
+  await open(page, '/geometry-3d-volume-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('785.3982');
+});
+test('noise color generator renders spectral slope SVG and downloads WAV loop', async ({ page }) => {
+  await open(page, '/noise-color-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  const file = await download(page, /Download seamless \.wav/i);
+  expect(file.subarray(0, 4).toString()).toBe('RIFF');
+});
+test('pdf metadata stripper loads sample PDF and audits privacy risk', async ({ page }) => {
+  await open(page, '/pdf-metadata-stripper');
+  await page.getByRole('button', { name: /Load sample PDF/i }).click();
+  await expect(page.locator('body')).toContainText('100');
+});
+test('inflation purchasing power calculator shows 2000 to 2025 CPI result and SVG chart', async ({
+  page,
+}) => {
+  await open(page, '/inflation-purchasing-power-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('1,869.59');
+});
+test('led resistor voltage divider renders 4-band SVG and computes 160 ohm safe E24', async ({
+  page,
+}) => {
+  await open(page, '/led-resistor-voltage-divider');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('160');
+});
+test('moon phase calendar renders SVG moon disc and Strawberry Moon illumination', async ({
+  page,
+}) => {
+  await open(page, '/moon-phase-calendar');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Strawberry');
+});
+test('print css page simulator calculates A4 Report pagination and emits @page CSS', async ({
+  page,
+}) => {
+  await open(page, '/print-css-page-simulator');
+  await expect(page.locator('pre').first()).toContainText('@page');
+  await expect(page.locator('body')).toContainText('180');
+});
+test('monitor pixel bleed tester displays 12 patterns and 3x3 defect map', async ({ page }) => {
+  await open(page, '/monitor-pixel-bleed-tester');
+  await expect(page.locator('body')).toContainText('Start fullscreen test');
+  await expect(page.locator('body')).toContainText('3×3 panel defect map');
 });
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {

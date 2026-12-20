@@ -6,5 +6,5 @@ export default {
   tags: ['dnd', 'rpg', 'point-buy', 'ability-scores', 'character-builder'],
   order: 1920,
   icon: 'dice-5',
-  schemaCategory: 'EntertainmentApplication',
+  schemaCategory: 'LifestyleApplication',
 } satisfies Meta;

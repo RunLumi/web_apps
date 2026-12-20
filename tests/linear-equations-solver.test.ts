@@ -10,6 +10,7 @@ import {
   ratEq,
   ratIsZero,
   solveLinearSystem,
+  type Rational,
 } from '../src/apps/linear-equations-solver/solver.ts';
 
 test('parseRational handles integers, decimals, scientific notation, and fractions', () => {
@@ -215,7 +216,7 @@ test('3x3 unique integer, fractional circuit, and zero-pivot row swap systems', 
   assert.equal(unique3.data.solution[1].fractionText, '3');
   assert.equal(unique3.data.solution[2].fractionText, '-1');
   for (let i = 0; i < 3; i++) {
-    const cv = unique3.data.cramer.variables[i].value;
+    const cv: Rational | null = unique3.data.cramer.variables[i].value;
     assert.ok(cv);
     assert.equal(ratEq(cv, unique3.data.solution[i].exact), true);
   }

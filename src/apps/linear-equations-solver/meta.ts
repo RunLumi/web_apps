@@ -6,5 +6,5 @@ export default {
   tags: ['linear-equations', 'matrix', 'cramer', 'gaussian-elimination', 'algebra'],
   order: 1910,
   icon: 'math',
-  schemaCategory: 'EducationalApplication',
+  schemaCategory: 'UtilitiesApplication',
 } satisfies Meta;
