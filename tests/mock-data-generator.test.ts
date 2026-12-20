@@ -13,6 +13,7 @@ import {
   getPresetTableName,
   mulberry32,
   parseSeedInput,
+  type CellValue,
   type FieldConfig,
 } from '../src/apps/mock-data-generator/mock.ts';
 
@@ -137,7 +138,7 @@ test('all 24 field types satisfy safe synthetic format guarantees', () => {
   const postalRe = /^\d{5}$/u;
 
   for (let i = 0; i < res.records.length; i++) {
-    const rec = res.records[i]!;
+    const rec: Record<string, CellValue> = res.records[i]!;
     assert.equal(rec.col_id, i + 1);
     assert.match(String(rec.col_uuid), uuidRe);
     assert.ok(String(rec.col_fullName).includes(' '));

@@ -13,6 +13,7 @@ import {
   measureSms,
   splitIntoThread,
   WORKED_EXAMPLE_POST,
+  type ThreadPart,
 } from '../src/apps/social-char-counter/limits.ts';
 
 test('empty and whitespace-only inputs return zeroed stats and 9 platforms', () => {
@@ -215,7 +216,7 @@ test('thread splitter leaves fitting drafts untouched and splits long drafts saf
     if (!threaded.ok) assert.fail(threaded.error);
     assert.ok(threaded.parts.length >= 2);
     for (let i = 0; i < threaded.parts.length; i += 1) {
-      const part = threaded.parts[i];
+      const part: ThreadPart = threaded.parts[i];
       assert.equal(part.index, i + 1);
       assert.equal(part.total, threaded.parts.length);
       assert.ok(
