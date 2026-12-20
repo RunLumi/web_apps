@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 132 |
+| Published apps | 140 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 132 |
-| Ideas without a mapped shipped app | 368 |
+| Ideas related to shipped apps | 140 |
+| Ideas without a mapped shipped app | 360 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -159,6 +159,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Lorem Ipsum & niche generator | [/lorem-ipsum-generator](https://runlumi.app/webapps/lorem-ipsum-generator) · [manifest](../src/apps/lorem-ipsum-generator/meta.ts) | Text & writing | Published | EN, VI | [#273](#idea-273) |
 | Quadratic equation solver | [/quadratic-equation-solver](https://runlumi.app/webapps/quadratic-equation-solver) · [manifest](../src/apps/quadratic-equation-solver/meta.ts) | Calculators & math | Published | EN, VI | [#406](#idea-406) |
 | Minecraft circle & sphere planner | [/minecraft-circle-generator](https://runlumi.app/webapps/minecraft-circle-generator) · [manifest](../src/apps/minecraft-circle-generator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#471](#idea-471) |
+| Packing slip & shipping label | [/packing-slip-creator](https://runlumi.app/webapps/packing-slip-creator) · [manifest](../src/apps/packing-slip-creator/meta.ts) | Timers & productivity | Published | EN, VI | [#36](#idea-36) |
+| Morse code audio & light | [/morse-code-translator](https://runlumi.app/webapps/morse-code-translator) · [manifest](../src/apps/morse-code-translator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#145](#idea-145) |
+| Cron expression explainer | [/cron-expression-explainer](https://runlumi.app/webapps/cron-expression-explainer) · [manifest](../src/apps/cron-expression-explainer/meta.ts) | Developer & data | Published | EN, VI | [#167](#idea-167) |
+| IEEE 754 float visualizer | [/ieee754-float-visualizer](https://runlumi.app/webapps/ieee754-float-visualizer) · [manifest](../src/apps/ieee754-float-visualizer/meta.ts) | Developer & data | Published | EN, VI | [#188](#idea-188) |
+| Bitwise operator calculator | [/bitwise-operator-calculator](https://runlumi.app/webapps/bitwise-operator-calculator) · [manifest](../src/apps/bitwise-operator-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#189](#idea-189) |
+| Anagram & palindrome checker | [/anagram-palindrome-checker](https://runlumi.app/webapps/anagram-palindrome-checker) · [manifest](../src/apps/anagram-palindrome-checker/meta.ts) | Text & writing | Published | EN, VI | [#294](#idea-294) |
+| Fuel economy & trip splitter | [/fuel-economy-trip-splitter](https://runlumi.app/webapps/fuel-economy-trip-splitter) · [manifest](../src/apps/fuel-economy-trip-splitter/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#396](#idea-396) |
+| Normal distribution bell curve | [/normal-distribution-visualizer](https://runlumi.app/webapps/normal-distribution-visualizer) · [manifest](../src/apps/normal-distribution-visualizer/meta.ts) | Calculators & math | Published | EN, VI | [#412](#idea-412) |
 
 ## Idea backlog
 
@@ -210,7 +218,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-33"></a>33 | Free No-Signup Invoice PDF Generator | Idea | Not built |
 | <a id="idea-34"></a>34 | Freelance Estimate & Quote PDF Maker | Idea | Not built |
 | <a id="idea-35"></a>35 | Simple Cash Receipt Generator | [Covered](../src/apps/cash-receipt-generator/meta.ts) — itemized receipt builder, number-to-words summary, tax/discount/change math, live preview, and client-side lazy `pdf-lib` export | EN, VI |
-| <a id="idea-36"></a>36 | Packing Slip & Shipping Label Creator | Idea | Not built |
+| <a id="idea-36"></a>36 | Packing Slip & Shipping Label Creator | [Covered](../src/apps/packing-slip-creator/meta.ts) — itemized packing slip & 4×6 thermal label creator with backorder tracking, weights, live preview, and lazy `pdf-lib` export | EN, VI |
 | <a id="idea-37"></a>37 | Purchase Order PDF Builder | Idea | Not built |
 | <a id="idea-38"></a>38 | Minimalist ATS Resume PDF Builder (Markdown/Form) | Idea | Not built |
 | <a id="idea-39"></a>39 | Clean Cover Letter Formatter & PDF Exporter | Idea | Not built |
@@ -329,7 +337,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-142"></a>142 | Transpose Song Chords Up/Down Semitones | [Covered](../src/apps/chord-transposer/meta.ts) — Covered by the shipped Chord transposer | EN, VI in existing tool |
 | <a id="idea-143"></a>143 | Interval & Ear Training Audio Drill | [Covered](../src/apps/interval-ear-trainer/meta.ts) — 13 intervals with Web Audio playback, difficulty presets, song hints, session stats, and reference keyboard | EN, VI |
 | <a id="idea-144"></a>144 | Polyrhythm Visualizer & Audio Loop Player | Idea | Not built |
-| <a id="idea-145"></a>145 | Morse Code Audio Player & Flashing Light Translator | Idea | Not built |
+| <a id="idea-145"></a>145 | Morse Code Audio Player & Flashing Light Translator | [Covered](../src/apps/morse-code-translator/meta.ts) — bidirectional ITU-R M.1677 codec, Farnsworth timing, flashing lamp, Web Audio player, and PCM WAV export | EN, VI |
 | <a id="idea-146"></a>146 | DTMF Phone Keypad Tone Generator | Idea | Not built |
 | <a id="idea-147"></a>147 | Audio Bitrate & File Size Estimator | [Covered](../src/apps/audio-filesize-calculator/meta.ts) — Covered by the shipped audio bitrate & file size estimator (WAV/FLAC/ALAC/MP3/AAC/Opus/OGG, reverse duration & CSV export). | EN, VI in existing tool |
 | <a id="idea-148"></a>148 | Video Bitrate & Storage Requirement Calculator | [Covered](../src/apps/video-storage-calculator/meta.ts) — Covered by the shipped video bitrate & storage calculator (size/bitrate/runtime modes, 7 codec presets, upload times & CSV export). | EN, VI in existing tool |
@@ -356,7 +364,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-164"></a>164 | URL Percent Encoder / Decoder & Query String Parser | [Covered](../src/apps/url-encoder-parser/meta.ts) — Covered by the shipped URL encoder & parser | EN, VI in existing tool |
 | <a id="idea-165"></a>165 | HTML Entity Encoder / Decoder | Idea | Not built |
 | <a id="idea-166"></a>166 | Interactive Regex Tester, Debugger & Cheatsheet | [Covered](../src/apps/regex-tester/meta.ts) — Covered by the shipped Regex tester | EN, VI in existing tool |
-| <a id="idea-167"></a>167 | Cron Expression Human-Readable Explainer & Next-Runs Preview | Idea | Not built |
+| <a id="idea-167"></a>167 | Cron Expression Human-Readable Explainer & Next-Runs Preview | [Covered](../src/apps/cron-expression-explainer/meta.ts) — 5-field & `@macro` parser, visual builder, DOM+DOW quirk warning, timezone-aware next-N runs, TXT/CSV export | EN, VI |
 | <a id="idea-168"></a>168 | Side-by-Side Text & Code Diff Checker | Idea | Not built |
 | <a id="idea-169"></a>169 | JSON Semantic Diff Viewer (Ignore Key Order) | Idea | Not built |
 | <a id="idea-170"></a>170 | UUID v4 / v7 & ULID Bulk Generator | Idea | Not built |
@@ -377,8 +385,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-185"></a>185 | CORS Header Debugger & Config Generator | Idea | Not built |
 | <a id="idea-186"></a>186 | SSL Certificate (PEM/X.509) Decoder (Client-Side) | Idea | Not built |
 | <a id="idea-187"></a>187 | Number Base Converter (Binary/Octal/Decimal/Hex) | [Covered](../src/apps/base-converter/meta.ts) — Covered by the shipped BigInt number base converter (binary/octal/decimal/hex/custom 2–36, two's complement & ASCII preview). | EN, VI in existing tool |
-| <a id="idea-188"></a>188 | IEEE 754 Floating-Point Binary Visualizer | Idea | Not built |
-| <a id="idea-189"></a>189 | Bitwise Operator Calculator (AND/OR/XOR/Shift) | Idea | Not built |
+| <a id="idea-188"></a>188 | IEEE 754 Floating-Point Binary Visualizer | [Covered](../src/apps/ieee754-float-visualizer/meta.ts) — Binary16/32/64 clickable bit grid, exact BigInt decimal output, rounding error, ULP, and endianness table | EN, VI |
+| <a id="idea-189"></a>189 | Bitwise Operator Calculator (AND/OR/XOR/Shift) | [Covered](../src/apps/bitwise-operator-calculator/meta.ts) — BigInt 8/16/32/64-bit signed/unsigned bitwise ops, clickable bit strips, comparison table, multi-base readouts | EN, VI |
 | <a id="idea-190"></a>190 | ASCII / Unicode Character Inspector & Grapheme Counter | Idea | Not built |
 | <a id="idea-191"></a>191 | Emoji Shortcode & Unicode Codepoint Lookup | Idea | Not built |
 | <a id="idea-192"></a>192 | Mock JSON / CSV Fake Test Data Generator | Idea | Not built |
@@ -493,7 +501,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-291"></a>291 | Novel / NaNoWriMo Daily Word Goal Pacer | Idea | Not built |
 | <a id="idea-292"></a>292 | Syllable Counter & Haiku Structure Checker | Idea | Not built |
 | <a id="idea-293"></a>293 | Acronym & Backronym Idea Combiner | Idea | Not built |
-| <a id="idea-294"></a>294 | Anagram & Palindrome Checker | Idea | Not built |
+| <a id="idea-294"></a>294 | Anagram & Palindrome Checker | [Covered](../src/apps/anagram-palindrome-checker/meta.ts) — Unicode NFD anagram diff, palindrome mirror/mismatch suggestions, and bulk anagram grouper with CSV export | EN, VI |
 | <a id="idea-295"></a>295 | NATO Phonetic Alphabet Speller | [Covered](../src/apps/nato-phonetic-speller/meta.ts) — Covered by the shipped NATO/ICAO phonetic alphabet speller (encode/decode, radio digits, Morse code & reference table). | EN, VI in existing tool |
 | <a id="idea-296"></a>296 | Password Strength & Crack-Time Entropy Estimator | [Covered](../src/apps/password-strength-checker/meta.ts) — Covered by the shipped local password entropy & crack-time estimator (pattern penalties, 4 attack models, zero storage/network). | EN, VI in existing tool |
 | <a id="idea-297"></a>297 | Diceware Passphrase Generator (Offline Crypto) | Idea | Not built |
@@ -605,7 +613,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-393"></a>393 | Garden Plant Spacing & Raised Bed Yield Planner | [Covered](../src/apps/garden-spacing-planner/meta.ts) — Covered by the shipped raised bed plant spacing planner (square vs. triangular staggered, 12 crops, soil bags, SVG bed map & CSV). | EN, VI in existing tool |
 | <a id="idea-394"></a>394 | Aquarium Water Volume, Glass Weight & Heater Sizer | [Covered](../src/apps/aquarium-volume-calculator/meta.ts) — Covered by the shipped aquarium volume, floor-load weight & heater sizer (4 shapes, fresh/saltwater, substrate displacement). | EN, VI in existing tool |
 | <a id="idea-395"></a>395 | Tire Size Diameter & Speedometer Error Comparator | [Covered](../src/apps/tire-size-calculator/meta.ts) — Covered by the shipped tire size & speedometer calibration comparator (±3% badge, metric/imperial & concentric SVG wheel overlay). | EN, VI in existing tool |
-| <a id="idea-396"></a>396 | Fuel Economy (MPG / L per 100km) & Road Trip Gas Splitter | Idea | Not built |
+| <a id="idea-396"></a>396 | Fuel Economy (MPG / L per 100km) & Road Trip Gas Splitter | [Covered](../src/apps/fuel-economy-trip-splitter/meta.ts) — road trip gas splitter, CO₂ estimate, exact economy converter, actual MPG log, and CSV export | EN, VI |
 | <a id="idea-397"></a>397 | EV Charging Time & Cost per Mile Calculator | Idea | Not built |
 | <a id="idea-398"></a>398 | Moving Truck Size & Box Estimator | Idea | Not built |
 | <a id="idea-399"></a>399 | Clothing & Shoe Size International Converter (US/EU/UK/JP) | Idea | Not built |
@@ -626,7 +634,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-409"></a>409 | Prime Factorization, GCD & LCM Calculator | [Covered](../src/apps/prime-gcd-lcm-calculator/meta.ts) — Covered by the shipped prime factorization & BigInt GCD/LCM calculator (divisors, totient, perfect check & step derivations). | EN, VI in existing tool |
 | <a id="idea-410"></a>410 | Standard Deviation, Variance & Z-Score Calculator | Idea | Not built |
 | <a id="idea-411"></a>411 | Confidence Interval & Margin of Error Calculator | Idea | Not built |
-| <a id="idea-412"></a>412 | Normal Distribution Bell Curve Visualizer | Idea | Not built |
+| <a id="idea-412"></a>412 | Normal Distribution Bell Curve Visualizer | [Covered](../src/apps/normal-distribution-visualizer/meta.ts) — high-precision CDF & inverse-CDF, shaded SVG bell curve, empirical rule table, and CSV export | EN, VI |
 | <a id="idea-413"></a>413 | Permutation (nPr) & Combination (nCr) Calculator | [Covered](../src/apps/combinatorics-calculator/meta.ts) — Covered by the shipped exact BigInt combinatorics calculator (`C(n,r)`, `P(n,r)`, with/without repetition, factorials & steps up to `n=500`). | EN, VI in existing tool |
 | <a id="idea-414"></a>414 | Bayes' Theorem Interactive Probability Calculator | [Covered](../src/apps/bayes-theorem-calculator/meta.ts) — Covered by the shipped Bayes' theorem calculator (natural frequency 2×2 table, PPV/NPV, LR+/LR− & SVG area diagram). | EN, VI in existing tool |
 | <a id="idea-415"></a>415 | Triangle Geometry Solver (SSS/SAS/ASA + Area) | [Covered](../src/apps/triangle-solver/meta.ts) — Covered by the shipped Triangle solver | EN, VI in existing tool |
