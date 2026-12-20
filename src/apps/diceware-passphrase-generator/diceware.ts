@@ -308,7 +308,7 @@ export function getDefaultCryptoUint32Array(length: number): Uint32Array {
  * over the full 32-bit unsigned integer space [0, 2^32).
  */
 export function createUint32Sampler(getUint32s: GetUint32ArrayFn = getDefaultCryptoUint32Array) {
-  let buffer = new Uint32Array(0);
+  let buffer: Uint32Array = new Uint32Array(0);
   let cursor = 0;
   let rejectedSamples = 0;
   let totalSamplesDrawn = 0;
