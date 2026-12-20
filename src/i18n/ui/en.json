@@ -21,7 +21,7 @@
     },
     "privacyDialog": {
       "title": "What stays here?",
-      "p1": "Your files, text and calculations stay in this tab. Lumi serves the site through Cloudflare. Loading a page sends normal web requests, including your IP address and the page path. The /webapps/ landing page uses Google Analytics to count visits; tool pages do not load it. Google may process device and usage data.",
+      "p1": "Your files, text and calculations stay in this tab. Lumi serves the site through Cloudflare. Loading a page sends normal web requests, including your IP address and the page path. Every /webapps/ page uses Google Analytics to count visits. Analytics page URLs omit query and fragment values. Google may use cookies and process device and usage data.",
       "p2": "Only saved app IDs and the layout preference use local storage. Clear them by removing bookmarks and resetting the view, or clearing site data. Other pages on this domain share the same browser storage.",
       "p3": "A shared settings link includes the displayed settings. Anyone with that link can read them. Clipboard copies and downloads stay under your control."
     }

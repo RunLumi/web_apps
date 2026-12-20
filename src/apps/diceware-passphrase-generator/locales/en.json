@@ -25,7 +25,7 @@
     }
   ],
   "ui": {
-    "privacyBanner": "100% offline generation — passphrases are created locally via Web Crypto (crypto.getRandomValues) with unbiased rejection sampling. Zero network requests, zero tracking, zero browser storage.",
+    "privacyBanner": "Passphrases are created locally via Web Crypto (crypto.getRandomValues) with unbiased rejection sampling. The tool sends no passphrase input; this website separately uses Google Analytics to count visits.",
     "modeLabel": "Generator mode",
     "modeGenerate": "Generate Passphrases",
     "modeManual": "Manual Physical Dice",

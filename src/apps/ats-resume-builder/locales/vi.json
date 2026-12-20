@@ -137,7 +137,7 @@
     "copyPlainTextButton": "Sao chép văn bản thuần",
     "outputFilenameLabel": "Tên tệp PDF",
     "savedSuccess": "Đã tải xuống {filename}.",
-    "privacyNote": "Chạy 100% cục bộ trong bộ nhớ trình duyệt — không tải lên, không theo dõi, không localStorage.",
+    "privacyNote": "Nội dung hồ sơ được giữ trong bộ nhớ trình duyệt; công cụ không gửi nội dung và không lưu vào localStorage. Website dùng Google Analytics riêng để đếm lượt truy cập.",
     "errorInvalidFontFamily": "Vui lòng chọn Helvetica hoặc Times-Roman.",
     "errorInvalidFontSize": "Cỡ chữ phải nằm trong khoảng từ {min} pt đến {max} pt.",
     "errorInvalidMargin": "Lề trang phải nằm trong khoảng từ {min} in đến {max} in.",

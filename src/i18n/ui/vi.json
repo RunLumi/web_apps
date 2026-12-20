@@ -21,7 +21,7 @@
     },
     "privacyDialog": {
       "title": "Dữ liệu của bạn",
-      "p1": "Tệp, văn bản và phép tính chỉ được xử lý trong thẻ này. Lumi dùng Cloudflare để phục vụ trang web. Khi tải trang, trình duyệt gửi yêu cầu web thông thường, gồm địa chỉ IP và đường dẫn trang. Trang giới thiệu /webapps/ dùng Google Analytics để đếm lượt truy cập; các trang công cụ không tải công cụ này. Google có thể xử lý dữ liệu thiết bị và sử dụng.",
+      "p1": "Tệp, văn bản và phép tính chỉ được xử lý trong thẻ này. Lumi dùng Cloudflare để phục vụ trang web. Khi tải trang, trình duyệt gửi yêu cầu web thông thường, gồm địa chỉ IP và đường dẫn trang. Mọi trang /webapps/ đều dùng Google Analytics để đếm lượt truy cập. Địa chỉ trang gửi tới Analytics không kèm giá trị truy vấn hoặc mảnh URL. Google có thể dùng cookie và xử lý dữ liệu thiết bị, sử dụng.",
       "p2": "Trình duyệt chỉ lưu mã tiện ích bạn đánh dấu và cách hiển thị danh sách. Bạn có thể bỏ đánh dấu, đặt lại chế độ xem hoặc xóa dữ liệu trang. Các trang cùng tên miền dùng chung bộ nhớ này.",
       "p3": "Liên kết chia sẻ chứa thông số hiển thị. Ai có liên kết đều có thể đọc các thông số đó. Bạn tự quản lý nội dung đã sao chép và tệp đã tải xuống."
     }

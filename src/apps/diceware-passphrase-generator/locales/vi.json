@@ -25,7 +25,7 @@
     }
   ],
   "ui": {
-    "privacyBanner": "Tạo hoàn toàn offline — cụm mật khẩu được sinh ngay trên trình duyệt bằng Web Crypto (crypto.getRandomValues) với lấy mẫu loại bỏ không thiên lệch. Không gọi mạng, không theo dõi, không lưu vào bộ nhớ trình duyệt.",
+    "privacyBanner": "Cụm mật khẩu được tạo cục bộ bằng Web Crypto. Công cụ không gửi cụm mật khẩu; website này dùng Google Analytics riêng để đếm lượt truy cập.",
     "modeLabel": "Chế độ hoạt động",
     "modeGenerate": "Tạo cụm mật khẩu",
     "modeManual": "Nhập xúc xắc vật lý",
