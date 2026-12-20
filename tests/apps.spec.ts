@@ -990,6 +990,73 @@ test('garden spacing planner computes 72 lettuce plants, SVG bed map, and CSV', 
   const file = await download(page, /Download .csv/);
   expect(file.toString()).toContain('72');
 });
+test('cash receipt generator computes sample totals and exports valid PDF', async ({ page }) => {
+  await open(page, '/cash-receipt-generator');
+  await expect(page.locator('.stat').first()).toContainText('130.00');
+  await expect(page.locator('.stat').nth(1)).toContainText('122.85');
+  await expect(page.locator('.stat').nth(2)).toContainText('7.15');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 5).toString()).toBe('%PDF-');
+});
+test('circle PFP cropper renders sample portrait canvas and exposes PNG download', async ({ page }) => {
+  await open(page, '/circle-pfp-cropper');
+  await expect(page.locator('.stat').first()).toContainText('512');
+  const link = page.getByRole('link', { name: /Download \.png/i });
+  await expect(link).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await link.click();
+  const out = await readFile(await (await pending).path());
+  expect(out.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+});
+test('youtube timestamp validator validates chapters and exports .txt', async ({ page }) => {
+  await open(page, '/youtube-timestamp-validator');
+  await expect(page.locator('.stat').first()).toContainText('5');
+  await expect(page.locator('.stat').nth(1)).toContainText('Valid');
+  await expect(page.locator('.stat').nth(3)).toContainText('12:30');
+  const file = await download(page, /Download \.txt/i);
+  expect(file.toString()).toContain('0:00');
+});
+test('interval ear trainer switches between quiz and reference keyboard', async ({ page }) => {
+  await open(page, '/interval-ear-trainer');
+  await expect(page.locator('.stat').first()).toContainText('0 / 0');
+  await page.getByRole('tab', { name: /Reference keyboard/i }).click();
+  await expect(page.getByRole('button', { name: /P5/i }).first()).toBeVisible();
+});
+test('csv to json sql converts sample data and downloads output', async ({ page }) => {
+  await open(page, '/csv-to-json-sql');
+  await expect(page.locator('pre.output')).toBeVisible();
+  await expect(page.locator('.table-scroll table')).toBeVisible();
+  const file = await download(page, /Download \.(json|sql)/i);
+  expect(file.length).toBeGreaterThan(10);
+});
+test('regex find replace transforms sample lines and downloads .txt', async ({ page }) => {
+  await open(page, '/regex-find-replace');
+  await expect(page.locator('.stat').first()).toContainText('3');
+  await expect(page.locator('.stat').nth(1)).toContainText('3');
+  await page.getByRole('tab', { name: /Highlighted matches/i }).click();
+  await expect(page.locator('mark').first()).toBeVisible();
+  const file = await download(page, /Download \.txt/i);
+  expect(file.toString()).toContain('Lovelace, Ada');
+});
+test('word frequency analyzer counts n-grams and downloads CSV', async ({ page }) => {
+  await open(page, '/word-frequency-analyzer');
+  await expect(page.locator('.table-scroll table')).toBeVisible();
+  await page.getByRole('tab', { name: /2-grams/i }).click();
+  await expect(page.locator('.table-scroll table tbody tr').first()).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.toString()).toContain(',');
+});
+test('options payoff calculator computes Bull Call Spread metrics and SVG diagram', async ({ page }) => {
+  await open(page, '/options-payoff-calculator');
+  await expect(page.locator('.stat').first()).toContainText('600.00');
+  await expect(page.locator('.stat').nth(1)).toContainText('400.00');
+  await expect(page.locator('.stat').nth(2)).toContainText('104.00');
+  await expect(page.locator('svg[role="img"]')).toBeVisible();
+  const file = await download(page, /Download \.csv/i);
+  expect(file.toString()).toContain('104');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

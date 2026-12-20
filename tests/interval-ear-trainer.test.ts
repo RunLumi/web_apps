@@ -1,0 +1,277 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  DEFAULT_MAX_ROOT_MIDI,
+  DEFAULT_MIN_ROOT_MIDI,
+  INTERVALS,
+  INTERVAL_CODES,
+  MAX_NOTE_DURATION_SEC,
+  MAX_ROOT_MIDI,
+  MIN_NOTE_DURATION_SEC,
+  MIN_ROOT_MIDI,
+  PRESET_INTERVALS,
+  buildIntervalNotes,
+  computeMelodicGapSec,
+  createEmptyStats,
+  createSeededRng,
+  detectPreset,
+  generateQuestion,
+  getAccuracyPct,
+  getIntervalDef,
+  getPresetIntervals,
+  getRootNoteOptions,
+  getWaveformGainScale,
+  isBlackKeyMidi,
+  isIntervalCode,
+  midiToHz,
+  midiToNoteData,
+  recordAnswer,
+  resolvePlaybackDirection,
+  sortIntervals,
+  toggleIntervalInList,
+  validateNoteDuration,
+  validateRootRange,
+  type IntervalCode,
+} from '../src/apps/interval-ear-trainer/intervals.ts';
+
+test('defines all 13 unique standard intervals from P1 (0) to P8 (12)', () => {
+  assert.equal(INTERVALS.length, 13);
+  assert.equal(INTERVAL_CODES.length, 13);
+  assert.deepEqual(INTERVAL_CODES, [
+    'P1',
+    'm2',
+    'M2',
+    'm3',
+    'M3',
+    'P4',
+    'TT',
+    'P5',
+    'm6',
+    'M6',
+    'm7',
+    'M7',
+    'P8',
+  ]);
+  for (let i = 0; i < INTERVALS.length; i++) {
+    assert.equal(INTERVALS[i].semitones, i);
+  }
+  assert.equal(isIntervalCode('P5'), true);
+  assert.equal(isIntervalCode('TT'), true);
+  assert.equal(isIntervalCode('P9'), false);
+});
+
+test('difficulty presets contain exact expected intervals and detectPreset matches them', () => {
+  assert.deepEqual(PRESET_INTERVALS.beginner, ['m3', 'M3', 'P4', 'P5', 'P8']);
+  assert.equal(PRESET_INTERVALS.intermediate.length, 10);
+  assert.equal(PRESET_INTERVALS.all.length, 13);
+
+  assert.equal(detectPreset(getPresetIntervals('beginner')), 'beginner');
+  assert.equal(detectPreset(getPresetIntervals('intermediate')), 'intermediate');
+  assert.equal(detectPreset(getPresetIntervals('all')), 'all');
+  assert.equal(detectPreset(['P1', 'P5']), 'custom');
+  assert.equal(detectPreset(['P5', 'm3', 'M3', 'P4', 'P8']), 'beginner');
+});
+
+test('toggleIntervalInList maintains canonical order and enforces minimum interval count', () => {
+  const base = getPresetIntervals('beginner'); // m3, M3, P4, P5, P8
+  const withTT = toggleIntervalInList(base, 'TT', 2);
+  assert.deepEqual(withTT, ['m3', 'M3', 'P4', 'TT', 'P5', 'P8']);
+
+  const removed = toggleIntervalInList(withTT, 'm3', 2);
+  assert.deepEqual(removed, ['M3', 'P4', 'TT', 'P5', 'P8']);
+
+  const minPair: IntervalCode[] = ['P4', 'P5'];
+  const blockedRemove = toggleIntervalInList(minPair, 'P4', 2);
+  assert.deepEqual(blockedRemove, ['P4', 'P5']);
+
+  assert.deepEqual(sortIntervals(['P8', 'P1', 'P5', 'P5']), ['P1', 'P5', 'P8']);
+});
+
+test('midiToHz and midiToNoteData compute equal-temperament pitches accurately', () => {
+  assert.equal(Math.round(midiToHz(69) * 100) / 100, 440);
+  assert.equal(Math.round(midiToHz(60) * 100) / 100, 261.63);
+  assert.equal(Math.round(midiToHz(67) * 100) / 100, 392);
+  assert.equal(Math.round(midiToHz(72) * 100) / 100, 523.25);
+
+  const c3 = midiToNoteData(MIN_ROOT_MIDI);
+  assert.equal(c3.name, 'C3');
+  const c5 = midiToNoteData(MAX_ROOT_MIDI);
+  assert.equal(c5.name, 'C5');
+  assert.equal(getRootNoteOptions().length, 25); // C3..C5 inclusive
+
+  assert.equal(isBlackKeyMidi(60), false); // C4
+  assert.equal(isBlackKeyMidi(61), true); // C#4
+  assert.equal(isBlackKeyMidi(66), true); // F#4
+  assert.equal(isBlackKeyMidi(67), false); // G4
+});
+
+test('worked example verification: C4 -> G4 P5 and 4-question session stats', () => {
+  const pairRes = buildIntervalNotes(60, 'P5', 'ascending');
+  if (!pairRes.ok) assert.fail(pairRes.error);
+
+  assert.equal(pairRes.data.semitones, 7);
+  assert.equal(pairRes.data.first.name, 'C4');
+  assert.equal(pairRes.data.second.name, 'G4');
+  assert.equal(pairRes.data.first.midi, 60);
+  assert.equal(pairRes.data.second.midi, 67);
+  assert.equal(pairRes.data.first.hz.toFixed(2), '261.63');
+  assert.equal(pairRes.data.second.hz.toFixed(2), '392.00');
+  assert.equal(pairRes.data.ratio.toFixed(4), '1.4983');
+
+  let stats = createEmptyStats();
+  stats = recordAnswer(stats, 'P5', 'P5'); // hit -> streak 1
+  stats = recordAnswer(stats, 'm6', 'M6'); // miss -> streak 0
+  stats = recordAnswer(stats, 'M3', 'M3'); // hit -> streak 1
+  stats = recordAnswer(stats, 'P8', 'P8'); // hit -> streak 2
+
+  assert.equal(stats.correct, 3);
+  assert.equal(stats.total, 4);
+  assert.equal(getAccuracyPct(stats.correct, stats.total), 75);
+  assert.equal(stats.currentStreak, 2);
+  assert.equal(stats.bestStreak, 2);
+  assert.deepEqual(stats.byInterval.P5, { attempts: 1, correct: 1 });
+  assert.deepEqual(stats.byInterval.m6, { attempts: 1, correct: 0 });
+  assert.deepEqual(stats.byInterval.M3, { attempts: 1, correct: 1 });
+  assert.deepEqual(stats.byInterval.P8, { attempts: 1, correct: 1 });
+});
+
+test('buildIntervalNotes handles descending and harmonic playback ordering', () => {
+  const descRes = buildIntervalNotes(60, 'P5', 'descending');
+  if (!descRes.ok) assert.fail(descRes.error);
+  assert.equal(descRes.data.low.name, 'C4');
+  assert.equal(descRes.data.high.name, 'G4');
+  assert.equal(descRes.data.first.name, 'G4');
+  assert.equal(descRes.data.second.name, 'C4');
+
+  const harmRes = buildIntervalNotes(60, 'm3', 'harmonic');
+  if (!harmRes.ok) assert.fail(harmRes.error);
+  assert.equal(harmRes.data.direction, 'harmonic');
+  assert.equal(harmRes.data.first.name, 'C4');
+  assert.equal(harmRes.data.second.name, 'D#4');
+  assert.equal(harmRes.data.semitones, 3);
+});
+
+test('generateQuestion is deterministic with seeded RNG and avoids immediate repeats', () => {
+  const rngA = createSeededRng(42);
+  const rngB = createSeededRng(42);
+
+  const q1a = generateQuestion(
+    {
+      activeIntervals: getPresetIntervals('beginner'),
+      minRootMidi: DEFAULT_MIN_ROOT_MIDI,
+      maxRootMidi: DEFAULT_MAX_ROOT_MIDI,
+      playbackMode: 'random',
+      questionId: 1,
+    },
+    rngA,
+  );
+  const q1b = generateQuestion(
+    {
+      activeIntervals: getPresetIntervals('beginner'),
+      minRootMidi: DEFAULT_MIN_ROOT_MIDI,
+      maxRootMidi: DEFAULT_MAX_ROOT_MIDI,
+      playbackMode: 'random',
+      questionId: 1,
+    },
+    rngB,
+  );
+  if (!q1a.ok) assert.fail(q1a.error);
+  if (!q1b.ok) assert.fail(q1b.error);
+  assert.deepEqual(q1a.data, q1b.data);
+
+  let prev: IntervalCode | undefined;
+  const rng = createSeededRng(999);
+  const seenDirections = new Set<string>();
+  for (let i = 0; i < 40; i++) {
+    const q = generateQuestion(
+      {
+        activeIntervals: ['P4', 'P5'],
+        minRootMidi: MIN_ROOT_MIDI,
+        maxRootMidi: MAX_ROOT_MIDI,
+        playbackMode: 'random',
+        previousCode: prev,
+        questionId: i + 1,
+      },
+      rng,
+    );
+    if (!q.ok) assert.fail(q.error);
+    if (prev) {
+      assert.notEqual(q.data.code, prev);
+    }
+    assert.ok(q.data.low.midi >= MIN_ROOT_MIDI && q.data.low.midi <= MAX_ROOT_MIDI);
+    seenDirections.add(q.data.direction);
+    prev = q.data.code;
+  }
+  assert.equal(seenDirections.size, 3);
+});
+
+test('validation helpers and error paths reject invalid inputs cleanly', () => {
+  const tooFew = generateQuestion({
+    activeIntervals: ['P5'],
+    minRootMidi: 60,
+    maxRootMidi: 67,
+    playbackMode: 'ascending',
+  });
+  assert.equal(tooFew.ok, false);
+  if (!tooFew.ok) {
+    assert.equal(tooFew.error, 'too_few_intervals');
+  }
+
+  const badRange = generateQuestion({
+    activeIntervals: ['P4', 'P5'],
+    minRootMidi: 68,
+    maxRootMidi: 60,
+    playbackMode: 'ascending',
+  });
+  assert.equal(badRange.ok, false);
+  if (!badRange.ok) {
+    assert.equal(badRange.error, 'invalid_midi_range');
+  }
+
+  const outOfBoundsRange = validateRootRange(36, 72);
+  assert.equal(outOfBoundsRange.ok, false);
+
+  const badCode = buildIntervalNotes(60, 'P9' as IntervalCode, 'ascending');
+  assert.equal(badCode.ok, false);
+  if (!badCode.ok) {
+    assert.equal(badCode.error, 'invalid_interval');
+  }
+
+  const badDir = buildIntervalNotes(60, 'P5', 'sideways' as 'ascending');
+  assert.equal(badDir.ok, false);
+  if (!badDir.ok) {
+    assert.equal(badDir.error, 'invalid_direction');
+  }
+
+  const badMode = resolvePlaybackDirection('shuffle' as 'random');
+  assert.equal(badMode.ok, false);
+  if (!badMode.ok) {
+    assert.equal(badMode.error, 'invalid_playback_mode');
+  }
+
+  assert.equal(validateNoteDuration(MIN_NOTE_DURATION_SEC).ok, true);
+  assert.equal(validateNoteDuration(MAX_NOTE_DURATION_SEC).ok, true);
+  assert.equal(validateNoteDuration(0.1).ok, false);
+  assert.equal(validateNoteDuration(3).ok, false);
+  assert.equal(validateNoteDuration(Number.NaN).ok, false);
+});
+
+test('stats edge cases, melodic gap, waveform gain scales, and interval lookup', () => {
+  assert.equal(getAccuracyPct(0, 0), 0);
+  assert.equal(getAccuracyPct(5, 5), 100);
+  assert.equal(getAccuracyPct(10, 4), 100);
+  assert.equal(getAccuracyPct(-2, 4), 0);
+
+  let stats = createEmptyStats();
+  stats = recordAnswer(stats, 'P1', 'P1');
+  stats = recordAnswer(stats, 'M2', 'M2');
+  stats = recordAnswer(stats, 'm3', 'M3');
+  assert.equal(stats.bestStreak, 2);
+  assert.equal(stats.currentStreak, 0);
+
+  assert.equal(computeMelodicGapSec(0.25), 0.06);
+  assert.equal(computeMelodicGapSec(1.5), 0.18);
+  assert.ok(getWaveformGainScale('rhodes') < getWaveformGainScale('sine'));
+  assert.equal(getIntervalDef('TT').semitones, 6);
+  assert.equal(getIntervalDef('P8').ratioLabel, '2:1');
+});
