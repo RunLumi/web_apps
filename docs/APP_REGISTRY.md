@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 212 |
+| Published apps | 220 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 212 |
-| Ideas without a mapped shipped app | 288 |
+| Ideas related to shipped apps | 220 |
+| Ideas without a mapped shipped app | 280 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -239,6 +239,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Mortgage & full amortization schedule | [/mortgage-amortization-calculator](https://runlumi.app/webapps/mortgage-amortization-calculator) · [manifest](../src/apps/mortgage-amortization-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#301](#idea-301) |
 | Treadmill incline to outdoor pace | [/treadmill-pace-converter](https://runlumi.app/webapps/treadmill-pace-converter) · [manifest](../src/apps/treadmill-pace-converter/meta.ts) | Calculators & math | Published | EN, VI | [#358](#idea-358) |
 | WCAG color contrast checker | [/wcag-contrast-checker](https://runlumi.app/webapps/wcag-contrast-checker) · [manifest](../src/apps/wcag-contrast-checker/meta.ts) | Design & CSS | Published | EN, VI | [#211](#idea-211) |
+| Interactive periodic table | [/interactive-periodic-table](https://runlumi.app/webapps/interactive-periodic-table) · [manifest](../src/apps/interactive-periodic-table/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#420](#idea-420) |
+| SQL formatter & beautifier | [/sql-formatter-beautifier](https://runlumi.app/webapps/sql-formatter-beautifier) · [manifest](../src/apps/sql-formatter-beautifier/meta.ts) | Developer & data | Published | EN, VI | [#161](#idea-161) |
+| Board game scorekeeper | [/board-game-scorekeeper](https://runlumi.app/webapps/board-game-scorekeeper) · [manifest](../src/apps/board-game-scorekeeper/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#469](#idea-469) |
+| PDF text & logo watermark tool | [/pdf-watermark-tool](https://runlumi.app/webapps/pdf-watermark-tool) · [manifest](../src/apps/pdf-watermark-tool/meta.ts) | PDF & documents | Published | EN, VI | [#12](#idea-12) |
+| Binaural beats & isochronic mixer | [/binaural-beats-mixer](https://runlumi.app/webapps/binaural-beats-mixer) · [manifest](../src/apps/binaural-beats-mixer/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#131](#idea-131) |
+| Keyboard rollover & ghosting tester | [/keyboard-rollover-tester](https://runlumi.app/webapps/keyboard-rollover-tester) · [manifest](../src/apps/keyboard-rollover-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#458](#idea-458) |
+| Syllable counter & haiku checker | [/syllable-counter-haiku-checker](https://runlumi.app/webapps/syllable-counter-haiku-checker) · [manifest](../src/apps/syllable-counter-haiku-checker/meta.ts) | Text & writing | Published | EN, VI | [#292](#idea-292) |
+| Elo rating & win-probability | [/elo-rating-calculator](https://runlumi.app/webapps/elo-rating-calculator) · [manifest](../src/apps/elo-rating-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#472](#idea-472) |
 
 ## Idea backlog
 
@@ -266,7 +274,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-9"></a>9 | PDF to PNG Transparent Background Extractor | Idea | Not built |
 | <a id="idea-10"></a>10 | JPG / PNG / WebP to PDF Combiner | Idea | Not built |
 | <a id="idea-11"></a>11 | Add Page Numbers to PDF | [Covered](../src/apps/pdf-page-numbers/meta.ts) — Covered by the shipped local PDF page numbering tool (lazy `pdf-lib`, 6 positions, 6 formats incl. Roman, cover skip & zero uploads). | EN, VI in existing tool |
-| <a id="idea-12"></a>12 | Add Custom Text or Logo Watermark to PDF | Idea | Not built |
+| <a id="idea-12"></a>12 | Add Custom Text or Logo Watermark to PDF | [Covered](../src/apps/pdf-watermark-tool/meta.ts) — lazy pdf-lib text/logo watermark, diagonal/tiled/9-point & SVG preview | EN, VI |
 | <a id="idea-13"></a>13 | Flatten PDF Form Fields | Idea | Not built |
 | <a id="idea-14"></a>14 | Redact & Black Out Sensitive Text in PDF | Idea | Not built |
 | <a id="idea-15"></a>15 | Crop PDF Margins (Single or Bulk) | Idea | Not built |
@@ -395,7 +403,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-128"></a>128 | Tap Tempo BPM Counter & Delay-ms Calculator | [Covered](../src/apps/tap-tempo-bpm/meta.ts) — Covered by the shipped tap tempo BPM counter & delay-ms/Hz calculator (Web Audio metronome, straight/dotted/triplet table & presets). | EN, VI in existing tool |
 | <a id="idea-129"></a>129 | Chromatic Instrument Tuner (Guitar/Ukulele/Violin) | Idea | Not built |
 | <a id="idea-130"></a>130 | Pure Tone & Sine/Square/Sawtooth Frequency Generator | [Covered](../src/apps/tone-generator/meta.ts) — Covered by the shipped Web Audio tone generator (4 waveforms, hearing-safe 25% default, note/wavelength readouts, SVG preview & `.wav` export). | EN, VI in existing tool |
-| <a id="idea-131"></a>131 | Binaural Beats & Isochronic Tone Mixer | Idea | Not built |
+| <a id="idea-131"></a>131 | Binaural Beats & Isochronic Tone Mixer | [Covered](../src/apps/binaural-beats-mixer/meta.ts) — Web Audio binaural/isochronic + pink noise bed & WAV loop export | EN, VI |
 | <a id="idea-132"></a>132 | Brown, Pink & White Noise Generator | [Covered](../src/apps/noise-color-generator/meta.ts) — Web Audio 5-color mixer, filters, drift & seamless WAV export | EN, VI |
 | <a id="idea-133"></a>133 | Ambient Focus Soundscape Mixer (Rain/Cafe/Wind) | [Covered](../src/apps/ambient-soundscape-mixer/meta.ts) — 8 procedural Web Audio synth channels, 6 focus scenes, sleep fade timer, and `LUMI-MIX1:` snapshot codes | EN, VI |
 | <a id="idea-134"></a>134 | Speaker Left/Right Stereo & Bass Sub-Frequency Tester | [Covered](../src/apps/speaker-stereo-bass-tester/meta.ts) — L/R/Center/Phase polarity check, 20–250 Hz & log sweep, λ/2 room modes, and stereo WAV export | EN, VI |
@@ -430,7 +438,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-158"></a>158 | YAML to JSON & JSON to YAML Converter | Idea | Not built |
 | <a id="idea-159"></a>159 | TOML to JSON / YAML Converter | Idea | Not built |
 | <a id="idea-160"></a>160 | XML to JSON Formatter & Validator | Idea | Not built |
-| <a id="idea-161"></a>161 | SQL Formatter & Beautifier (Postgres/MySQL/SQLite) | Idea | Not built |
+| <a id="idea-161"></a>161 | SQL Formatter & Beautifier (Postgres/MySQL/SQLite) | [Covered](../src/apps/sql-formatter-beautifier/meta.ts) — 3-dialect tokenizer, CTE pretty printer, minifier & linter | EN, VI |
 | <a id="idea-162"></a>162 | JWT Decoder & Expiration Inspector (Offline) | Idea | Not built |
 | <a id="idea-163"></a>163 | Base64 Text & File Encoder / Decoder | [Covered](../src/apps/base64-encoder-decoder/meta.ts) — UTF-8 emoji-safe Base64/Base64URL, strict RFC 4648 validation, magic-byte sniffer, hex dump, file mode | EN, VI |
 | <a id="idea-164"></a>164 | URL Percent Encoder / Decoder & Query String Parser | [Covered](../src/apps/url-encoder-parser/meta.ts) — Covered by the shipped URL encoder & parser | EN, VI in existing tool |
@@ -571,7 +579,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-289"></a>289 | Cold Email Reading-Grade & Jargon Trimmer | Idea | Not built |
 | <a id="idea-290"></a>290 | Podcast / Video Script Word-Count-to-Minute Calculator | Idea | Not built |
 | <a id="idea-291"></a>291 | Novel / NaNoWriMo Daily Word Goal Pacer | Idea | Not built |
-| <a id="idea-292"></a>292 | Syllable Counter & Haiku Structure Checker | Idea | Not built |
+| <a id="idea-292"></a>292 | Syllable Counter & Haiku Structure Checker | [Covered](../src/apps/syllable-counter-haiku-checker/meta.ts) — EN dict + VI syllables, 6 poetic forms & Flesch metrics | EN, VI |
 | <a id="idea-293"></a>293 | Acronym & Backronym Idea Combiner | Idea | Not built |
 | <a id="idea-294"></a>294 | Anagram & Palindrome Checker | [Covered](../src/apps/anagram-palindrome-checker/meta.ts) — Unicode NFD anagram diff, palindrome mirror/mismatch suggestions, and bulk anagram grouper with CSV export | EN, VI |
 | <a id="idea-295"></a>295 | NATO Phonetic Alphabet Speller | [Covered](../src/apps/nato-phonetic-speller/meta.ts) — Covered by the shipped NATO/ICAO phonetic alphabet speller (encode/decode, radio digits, Morse code & reference table). | EN, VI in existing tool |
@@ -714,7 +722,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-417"></a>417 | 3D Volume & Surface Area Calculator (Cylinder/Cone/Sphere) | [Covered](../src/apps/geometry-3d-volume-calculator/meta.ts) — 7 solids, reverse solver, density weight & SVG wireframes | EN, VI |
 | <a id="idea-418"></a>418 | Slope, Distance & Midpoint Coordinate Calculator | Idea | Not built |
 | <a id="idea-419"></a>419 | Scientific Notation & Significant Figures Converter | [Covered](../src/apps/scientific-notation-converter/meta.ts) — Covered by the shipped Scientific notation converter | EN, VI in existing tool |
-| <a id="idea-420"></a>420 | Interactive Periodic Table with Electron Shells | Idea | Not built |
+| <a id="idea-420"></a>420 | Interactive Periodic Table with Electron Shells | [Covered](../src/apps/interactive-periodic-table/meta.ts) — 118 elements, 0–6,000 K phase slider & Bohr SVG | EN, VI |
 | <a id="idea-421"></a>421 | Chemical Molar Mass & Formula Weight Calculator | [Covered](../src/apps/molar-mass-calculator/meta.ts) — Covered by the shipped chemical molar mass calculator (all 118 IUPAC elements, nested parens/hydrates, grams↔moles & CSV). | EN, VI in existing tool |
 | <a id="idea-422"></a>422 | Solution Molarity & Dilution ($C_1V_1 = C_2V_2$) Calculator | Idea | Not built |
 | <a id="idea-423"></a>423 | Ideal Gas Law ($PV = nRT$) Calculator | Idea | Not built |
@@ -757,7 +765,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-455"></a>455 | Click Speed Test (CPS — 1s/5s/10s) | Idea | Not built |
 | <a id="idea-456"></a>456 | Mouse Double-Click Fault & Scroll Wheel Tester | Idea | Not built |
 | <a id="idea-457"></a>457 | Mouse Polling Rate (Hz) Live Checker | Idea | Not built |
-| <a id="idea-458"></a>458 | Mechanical Keyboard Key Rollover & Ghosting Tester | Idea | Not built |
+| <a id="idea-458"></a>458 | Mechanical Keyboard Key Rollover & Ghosting Tester | [Covered](../src/apps/keyboard-rollover-tester/meta.ts) — ANSI/TKL/60% matrix, NKRO/chatter detector & QA report | EN, VI |
 | <a id="idea-459"></a>459 | Gamepad / Controller Stick Drift & Deadzone Tester | Idea | Not built |
 | <a id="idea-460"></a>460 | Monitor Dead Pixel & Backlight Bleed Fullscreen Tester | [Covered](../src/apps/monitor-pixel-bleed-tester/meta.ts) — 12-pattern fullscreen QA suite, 3×3 defect map & report export | EN, VI |
 | <a id="idea-461"></a>461 | Screen Refresh Rate (Hz) & Frame Skipping Visual Test | Idea | Not built |
@@ -768,10 +776,10 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-466"></a>466 | Tabletop Initiative & Combat Turn Tracker (LocalStorage) | Idea | Not built |
 | <a id="idea-467"></a>467 | D&D / RPG Point-Buy & Ability Score Calculator | [Covered](../src/apps/rpg-point-buy-calculator/meta.ts) — 5e/PF/custom point-buy, origin bonuses, SVG radar & stat block | EN, VI |
 | <a id="idea-468"></a>468 | Card Shuffler & Custom Deck Probability (Hypergeometric) Calculator | [Covered](../src/apps/hypergeometric-calculator/meta.ts) — Covered by the shipped exact BigInt hypergeometric calculator & Fisher-Yates deck shuffler (presets, SVG distribution chart & custom decklists). | EN, VI in existing tool |
-| <a id="idea-469"></a>469 | Board Game Scorekeeper & Round Tally Sheet | Idea | Not built |
+| <a id="idea-469"></a>469 | Board Game Scorekeeper & Round Tally Sheet | [Covered](../src/apps/board-game-scorekeeper/meta.ts) — 2–10 players, portable JSON save, undo & race chart | EN, VI |
 | <a id="idea-470"></a>470 | Minecraft Portal Nether-to-Overworld Coordinate Calculator | [Covered](../src/apps/nether-portal-calculator/meta.ts) — Covered by the shipped Minecraft 8:1 Nether/Overworld portal calculator (linking conflict distance, `/tp` command & hub planner). | EN, VI in existing tool |
 | <a id="idea-471"></a>471 | Minecraft Circle, Dome & Pixel Sphere Block Planner | [Covered](../src/apps/minecraft-circle-generator/meta.ts) — 2D/3D voxel rasterizer with layer scrubber, ghost overlay, stack counts, SVG/ASCII/CSV export | EN, VI |
-| <a id="idea-472"></a>472 | Elo Rating Change & Match Win-Probability Calculator | Idea | Not built |
+| <a id="idea-472"></a>472 | Elo Rating Change & Match Win-Probability Calculator | [Covered](../src/apps/elo-rating-calculator/meta.ts) — single match, TPR binary search, Bo3–Bo9 & logistic SVG | EN, VI |
 | <a id="idea-473"></a>473 | Single & Double Elimination Tournament Bracket Maker (URL-Shareable) | Idea | Not built |
 | <a id="idea-474"></a>474 | Round-Robin Match Schedule Generator | Idea | Not built |
 | <a id="idea-475"></a>475 | Random Spin-the-Wheel Decision Picker (URL-Shareable) | Idea | Not built |
