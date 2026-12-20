@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 148 |
+| Published apps | 156 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 148 |
-| Ideas without a mapped shipped app | 352 |
+| Ideas related to shipped apps | 156 |
+| Ideas without a mapped shipped app | 344 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -175,6 +175,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | SVG noise & grain generator | [/svg-noise-generator](https://runlumi.app/webapps/svg-noise-generator) · [manifest](../src/apps/svg-noise-generator/meta.ts) | Design & CSS | Published | EN, VI | [#229](#idea-229) |
 | Social media character limits | [/social-char-counter](https://runlumi.app/webapps/social-char-counter) · [manifest](../src/apps/social-char-counter/meta.ts) | Text & writing | Published | EN, VI | [#286](#idea-286) |
 | Paper size comparator | [/paper-size-comparator](https://runlumi.app/webapps/paper-size-comparator) · [manifest](../src/apps/paper-size-comparator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#448](#idea-448) |
+| Image color palette extractor | [/image-palette-extractor](https://runlumi.app/webapps/image-palette-extractor) · [manifest](../src/apps/image-palette-extractor/meta.ts) | Images & graphics | Published | EN, VI | [#73](#idea-73) |
+| SVG to high-res PNG / JPG | [/svg-to-png-converter](https://runlumi.app/webapps/svg-to-png-converter) · [manifest](../src/apps/svg-to-png-converter/meta.ts) | Images & graphics | Published | EN, VI | [#82](#idea-82) |
+| CSS clip-path polygon editor | [/css-clip-path-editor](https://runlumi.app/webapps/css-clip-path-editor) · [manifest](../src/apps/css-clip-path-editor/meta.ts) | Design & CSS | Published | EN, VI | [#219](#idea-219) |
+| CSS filter playground | [/css-filter-playground](https://runlumi.app/webapps/css-filter-playground) · [manifest](../src/apps/css-filter-playground/meta.ts) | Design & CSS | Published | EN, VI | [#220](#idea-220) |
+| robots.txt generator & tester | [/robots-txt-generator](https://runlumi.app/webapps/robots-txt-generator) · [manifest](../src/apps/robots-txt-generator/meta.ts) | Developer & data | Published | EN, VI | [#279](#idea-279) |
+| XML sitemap generator | [/xml-sitemap-generator](https://runlumi.app/webapps/xml-sitemap-generator) · [manifest](../src/apps/xml-sitemap-generator/meta.ts) | Developer & data | Published | EN, VI | [#280](#idea-280) |
+| Paint gallons & cost optimizer | [/paint-calculator](https://runlumi.app/webapps/paint-calculator) · [manifest](../src/apps/paint-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#381](#idea-381) |
+| Confidence interval calculator | [/confidence-interval-calculator](https://runlumi.app/webapps/confidence-interval-calculator) · [manifest](../src/apps/confidence-interval-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#411](#idea-411) |
 
 ## Idea backlog
 
@@ -268,7 +276,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-70"></a>70 | Photo Collage Grid Maker (No Watermark) | Idea | Not built |
 | <a id="idea-71"></a>71 | Before / After Split Image Slider & Exporter | Idea | Not built |
 | <a id="idea-72"></a>72 | Flip, Mirror & Rotate Images in Bulk | Idea | Not built |
-| <a id="idea-73"></a>73 | Image Color Palette Extractor (Hex/RGB/HSL) | Idea | Not built |
+| <a id="idea-73"></a>73 | Image Color Palette Extractor (Hex/RGB/HSL) | [Covered](../src/apps/image-palette-extractor/meta.ts) — Median-Cut quantizer, WCAG 2.1 contrast matrix, CSS/Tailwind/JSON/SCSS/CSV export, and PNG swatch card | EN, VI |
 | <a id="idea-74"></a>74 | Image Eyedropper / Pixel Color Picker | Idea | Not built |
 | <a id="idea-75"></a>75 | Image to Base64 Data URI Converter | Idea | Not built |
 | <a id="idea-76"></a>76 | Base64 String to Downloadable Image Decoder | Idea | Not built |
@@ -277,7 +285,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-79"></a>79 | Image to ASCII Art Generator | [Covered](../src/apps/image-to-ascii-art/meta.ts) — Canvas ASCII & 2×4 Unicode Braille converter with ramp presets, brightness/contrast/invert, and TXT/HTML export | EN, VI |
 | <a id="idea-80"></a>80 | Image to Printable Coloring Page (Line Art) Converter | Idea | Not built |
 | <a id="idea-81"></a>81 | SVG Optimizer & Metadata Cleaner (SVGO) | Idea | Not built |
-| <a id="idea-82"></a>82 | SVG to High-Res PNG / JPG Converter | Idea | Not built |
+| <a id="idea-82"></a>82 | SVG to High-Res PNG / JPG Converter | [Covered](../src/apps/svg-to-png-converter/meta.ts) — safe sanitized SVG rasterizer with 1×–8× scale/custom dimensions, padding, PNG/JPG/WebP, and Data URL copy | EN, VI |
 | <a id="idea-83"></a>83 | Raster PNG / JPG to SVG Vector Tracer | Idea | Not built |
 | <a id="idea-84"></a>84 | SVG Color Replacer & Bulk Recolorer | [Covered](../src/apps/svg-color-replacer/meta.ts) — Covered by the shipped context-aware SVG color replacer (hex/RGB/named, `currentColor`, grayscale, invert, atomic swap & safe Blob preview). | EN, VI in existing tool |
 | <a id="idea-85"></a>85 | SVG Path Visualizer & Coordinate Simplifier | Idea | Not built |
@@ -429,8 +437,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-216"></a>216 | Harmonious Color Palette Generator (Analogous/Triadic/Split) | Idea | Not built |
 | <a id="idea-217"></a>217 | Dark Mode Palette Auto-Generator from Light Brand Colors | Idea | Not built |
 | <a id="idea-218"></a>218 | CSS Border-Radius Fancy 8-Value Blob Maker | [Covered](../src/apps/css-blob-generator/meta.ts) — Covered by the shipped CSS 8-value border-radius blob generator (organic/freeform sliders, presets, gradients & `.css` export). | EN, VI in existing tool |
-| <a id="idea-219"></a>219 | CSS `clip-path` Polygon & Shape Editor | Idea | Not built |
-| <a id="idea-220"></a>220 | CSS Filter Playground (Blur/Sepia/Contrast/Hue) | Idea | Not built |
+| <a id="idea-219"></a>219 | CSS `clip-path` Polygon & Shape Editor | [Covered](../src/apps/css-clip-path-editor/meta.ts) — draggable vertex editor, 14 presets, circle/ellipse/inset modes, Shoelace area %, CSS/Tailwind/SVG export | EN, VI |
+| <a id="idea-220"></a>220 | CSS Filter Playground (Blur/Sepia/Contrast/Hue) | [Covered](../src/apps/css-filter-playground/meta.ts) — 10 CSS filter functions, split before/after slider, 10 editorial presets, CSS parser, PNG & CSS export | EN, VI |
 | <a id="idea-221"></a>221 | CSS Cubic-Bezier Easing Curve Visualizer | [Covered](../src/apps/cubic-bezier-generator/meta.ts) — Covered by the shipped interactive cubic-bezier visualizer (draggable SVG handles, overshoot, race-track animation & 9 presets). | EN, VI in existing tool |
 | <a id="idea-222"></a>222 | CSS Spring Physics Animation Keyframe Generator | Idea | Not built |
 | <a id="idea-223"></a>223 | CSS Pure Loading Spinner & Skeleton Screen Builder | Idea | Not built |
@@ -494,8 +502,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-276"></a>276 | Google SERP Title & Meta Description Pixel Width Previewer | [Covered](../src/apps/serp-snippet-preview/meta.ts) — Covered by the shipped Google SERP pixel-width previewer (desktop/mobile, light/dark, CJK-aware widths & escaped meta tags). | EN, VI in existing tool |
 | <a id="idea-277"></a>277 | Complete HTML Meta Tag & Open Graph Generator | Idea | Not built |
 | <a id="idea-278"></a>278 | JSON-LD Schema Markup Generator (FAQ, Article, Product, LocalBusiness) | Idea | Not built |
-| <a id="idea-279"></a>279 | `robots.txt` Generator & Path Match Tester | Idea | Not built |
-| <a id="idea-280"></a>280 | XML Sitemap Generator from URL List | Idea | Not built |
+| <a id="idea-279"></a>279 | `robots.txt` Generator & Path Match Tester | [Covered](../src/apps/robots-txt-generator/meta.ts) — RFC 9309 parser, linter, longest-match path evaluator, 6-bot matrix, 5 presets, and TXT export | EN, VI |
+| <a id="idea-280"></a>280 | XML Sitemap Generator from URL List | [Covered](../src/apps/xml-sitemap-generator/meta.ts) — URL normalizer/deduper, Sitemap 0.9 XML, reciprocal `hreflang` clusters, index splitter, XML/TXT export | EN, VI |
 | <a id="idea-281"></a>281 | `hreflang` International SEO Tag Generator | Idea | Not built |
 | <a id="idea-282"></a>282 | UTM Campaign Link Builder & Bulk CSV Exporter | [Covered](../src/apps/utm-link-builder/meta.ts) — Covered by the shipped GA4 UTM campaign link builder (strict URL validation, `#hash` preservation, 5 presets & bulk CSV export). | EN, VI in existing tool |
 | <a id="idea-283"></a>283 | `.htaccess` / Netlify / Cloudflare 301 Redirect Rule Generator | [Covered](../src/apps/redirect-rule-generator/meta.ts) — Covered by the shipped 301/410 redirect rule generator (Cloudflare, Netlify, Apache `.htaccess`, Nginx, loop/chain diagnostics). | EN, VI in existing tool |
@@ -606,7 +614,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-378"></a>378 | Oven Temperature (F/C/Gas Mark) & Air Fryer Time Converter | [Covered](../src/apps/oven-temp-converter/meta.ts) — Covered by the shipped Oven & air fryer converter | EN, VI in existing tool |
 | <a id="idea-379"></a>379 | Turkey / Roast Meat Thawing & Cooking Time Calculator | Idea | Not built |
 | <a id="idea-380"></a>380 | Cocktail Batch & Party Punch Scaler | Idea | Not built |
-| <a id="idea-381"></a>381 | Paint Gallons Needed by Wall Area & Coats Calculator | Idea | Not built |
+| <a id="idea-381"></a>381 | Paint Gallons Needed by Wall Area & Coats Calculator | [Covered](../src/apps/paint-calculator/meta.ts) — room/custom-wall cutouts, texture coverage, primer, optimal can-mix cost optimizer, SVG elevation, CSV export | EN, VI |
 | <a id="idea-382"></a>382 | Flooring, Tile & Grout Area + Waste Calculator | Idea | Not built |
 | <a id="idea-383"></a>383 | Concrete Bags & Cubic Yards Slab Calculator | [Covered](../src/apps/concrete-calculator/meta.ts) — Covered by the shipped Concrete calculator | EN, VI in existing tool |
 | <a id="idea-384"></a>384 | Mulch, Gravel & Topsoil Volume Calculator | Idea | Not built |
@@ -641,7 +649,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-408"></a>408 | Matrix Determinant, Inverse & Multiplication Calculator | [Covered](../src/apps/matrix-calculator/meta.ts) — Covered by the shipped 1×1–5×5 matrix calculator (det, inverse, trace, rank, RREF, transpose, A±B, A×B & CSV copy). | EN, VI in existing tool |
 | <a id="idea-409"></a>409 | Prime Factorization, GCD & LCM Calculator | [Covered](../src/apps/prime-gcd-lcm-calculator/meta.ts) — Covered by the shipped prime factorization & BigInt GCD/LCM calculator (divisors, totient, perfect check & step derivations). | EN, VI in existing tool |
 | <a id="idea-410"></a>410 | Standard Deviation, Variance & Z-Score Calculator | Idea | Not built |
-| <a id="idea-411"></a>411 | Confidence Interval & Margin of Error Calculator | Idea | Not built |
+| <a id="idea-411"></a>411 | Confidence Interval & Margin of Error Calculator | [Covered](../src/apps/confidence-interval-calculator/meta.ts) — Student's t/z mean, Wilson/Wald/Agresti-Coull proportion, Welch's t, sample size planner, SVG error bars | EN, VI |
 | <a id="idea-412"></a>412 | Normal Distribution Bell Curve Visualizer | [Covered](../src/apps/normal-distribution-visualizer/meta.ts) — high-precision CDF & inverse-CDF, shaded SVG bell curve, empirical rule table, and CSV export | EN, VI |
 | <a id="idea-413"></a>413 | Permutation (nPr) & Combination (nCr) Calculator | [Covered](../src/apps/combinatorics-calculator/meta.ts) — Covered by the shipped exact BigInt combinatorics calculator (`C(n,r)`, `P(n,r)`, with/without repetition, factorials & steps up to `n=500`). | EN, VI in existing tool |
 | <a id="idea-414"></a>414 | Bayes' Theorem Interactive Probability Calculator | [Covered](../src/apps/bayes-theorem-calculator/meta.ts) — Covered by the shipped Bayes' theorem calculator (natural frequency 2×2 table, PPV/NPV, LR+/LR− & SVG area diagram). | EN, VI in existing tool |
