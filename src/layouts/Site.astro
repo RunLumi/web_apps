@@ -45,9 +45,7 @@ const graph = buildPageGraph({
   data-adsense={seo.adsenseEligible ? 'eligible' : 'excluded'}
 >
   <head>
-    {path === '' && !noindex && (
-      <script is:inline defer src={base + '/landing-analytics.js'}></script>
-    )}
+    <script is:inline defer src={base + '/landing-analytics.js'}></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4f0e8" />
@@ -110,7 +108,7 @@ const graph = buildPageGraph({
     </header>
     <main id="main" class="shell">
       <slot />
-    {path === '' && !noindex && <p class="landing-note">{lang === 'vi' ? <>Trang giới thiệu này dùng Google Analytics để đo lượt truy cập. Google có thể dùng cookie và xử lý dữ liệu thiết bị và sử dụng. <a href="https://policies.google.com/privacy">Chính sách quyền riêng tư của Google</a>.</> : <>This landing page uses Google Analytics to measure visits. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</>}</p>}
+    <p class="landing-note">{lang === 'vi' ? <>Mọi trang trên website này dùng Google Analytics để đo lượt truy cập. Địa chỉ trang được gửi không kèm giá trị truy vấn hoặc mảnh URL. Google có thể dùng cookie và xử lý dữ liệu thiết bị, sử dụng. <a href="https://policies.google.com/privacy">Chính sách quyền riêng tư của Google</a>.</> : <>This site uses Google Analytics on every page to count visits. Page URLs are sent without query or fragment values. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</>}</p>
     </main>
     <Footer {lang} {path} {availableLocales} />
     <dialog id="privacy" aria-labelledby="privacy-title">

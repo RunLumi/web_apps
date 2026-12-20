@@ -21,7 +21,7 @@
     },
     {
       "q": "Are customer addresses or PDFs uploaded to any server?",
-      "a": "No. Every calculation, live preview update, and PDF export runs 100% locally in your browser memory using lazy-loaded pdf-lib with zero uploads and zero tracking. Standard Helvetica PDF fonts use WinAnsi encoding, so unsupported characters like ₫ or stacked Vietnamese diacritics are cleanly transliterated in the PDF while remaining exact in the preview and copied text."
+      "a": "No. Every calculation, live preview update, and PDF export runs locally in your browser memory using lazy-loaded pdf-lib. The tool sends no order or address input; this website separately uses Google Analytics to count visits. Standard Helvetica PDF fonts use WinAnsi encoding, so unsupported characters like ₫ or stacked Vietnamese diacritics are cleanly transliterated in the PDF while remaining exact in the preview and copied text."
     }
   ],
   "ui": {

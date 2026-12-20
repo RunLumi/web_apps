@@ -139,7 +139,7 @@
     "generatingPdf": "Đang tạo PDF…",
     "copySummaryButton": "Sao chép tóm tắt",
     "savedSuccess": "Đã tải xuống {filename}.",
-    "privacyNote": "Xử lý 100% cục bộ trong bộ nhớ trình duyệt — không tải lên, không đăng ký, không localStorage.",
+    "privacyNote": "Dữ liệu hóa đơn được xử lý trong bộ nhớ trình duyệt; công cụ không gửi nội dung hoặc lưu vào localStorage. Website dùng Google Analytics riêng để đếm lượt truy cập.",
     "pdfPageOf": "Trang {page} / {total}",
     "errorInvalidTheme": "Vui lòng chọn mẫu PDF hợp lệ.",
     "errorInvalidPaperSize": "Vui lòng chọn khổ giấy Letter hoặc A4.",

@@ -16,7 +16,10 @@ import {
 const read = (path) => readFileSync(path, 'utf8');
 const dist = 'dist' + base;
 const analyticsScript = read(`${dist}/landing-analytics.js`);
-assert(analyticsScript.includes('G-V8Y0WNBFML'), 'landing analytics asset uses the shared measurement ID');
+assert(analyticsScript.includes('G-V8Y0WNBFML'), 'site analytics asset uses the shared measurement ID');
+assert(analyticsScript.includes('location.pathname') && !analyticsScript.includes('location.search'), 'analytics page URLs omit query values');
+const siteHeaders = read('scripts/headers');
+assert(siteHeaders.includes('https://www.googletagmanager.com') && siteHeaders.includes('https://www.google-analytics.com'), 'site CSP allows Google Analytics');
 const expected = new Set();
 const titles = new Set();
 const descriptions = new Set();
@@ -180,14 +183,15 @@ for (const lang of activeLocales) {
       assert(graph[1].itemListElement.length > 0, canonical);
     }
 
-    assert.equal(html.includes('landing-analytics.js'), path === '', canonical + ' analytics script must be limited to landing pages');
+    assert(html.includes('landing-analytics.js'), canonical + ' must load site analytics');
+    assert(html.includes('class="landing-note"'), canonical + ' must disclose site analytics inside main');
 
     const linked = [];
     for (const { tag, attrs } of nodes) {
       for (const key of ['href', 'src', 'component-url', 'renderer-url']) {
         const ref = attrs[key];
         if (!ref || ref.startsWith('#') || ref === origin) continue;
-        if (path === '' && tag === 'a' && key === 'href' && ref === 'https://policies.google.com/privacy') continue;
+        if (tag === 'a' && key === 'href' && ref === 'https://policies.google.com/privacy') continue;
         if (tag === 'img' && key === 'src' && ref.startsWith('data:image/svg+xml;charset=utf-8,')) continue;
         const target = new URL(ref, canonical);
         assert(

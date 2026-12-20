@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Do I need an account or server upload to create and save invoice drafts?",
-      "a": "No. Everything runs locally in your browser memory with zero network requests and zero localStorage tracking. To reuse an invoice later, download a portable .json draft file to your device and reload it anytime."
+      "a": "No. Invoice processing runs locally in your browser memory, and the tool sends no invoice content or writes it to localStorage. This website separately uses Google Analytics to count visits. To reuse an invoice later, download a portable .json draft file to your device and reload it anytime."
     },
     {
       "q": "How is tax calculated when some line items are tax-exempt and a discount is applied?",
@@ -139,7 +139,7 @@
     "generatingPdf": "Generating PDF…",
     "copySummaryButton": "Copy text summary",
     "savedSuccess": "Downloaded {filename}.",
-    "privacyNote": "Runs 100% locally in your browser memory — zero uploads, zero sign-up, zero localStorage.",
+    "privacyNote": "Invoice processing stays in browser memory; the tool does not send invoice content or store it in localStorage. The website separately uses Google Analytics to count visits.",
     "pdfPageOf": "Page {page} of {total}",
     "errorInvalidTheme": "Choose a valid PDF theme.",
     "errorInvalidPaperSize": "Choose either Letter or A4 paper size.",

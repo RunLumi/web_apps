@@ -137,7 +137,7 @@
     "copyPlainTextButton": "Copy plain text",
     "outputFilenameLabel": "PDF filename",
     "savedSuccess": "Downloaded {filename}.",
-    "privacyNote": "Runs 100% locally in your browser memory — zero uploads, zero tracking, zero localStorage.",
+    "privacyNote": "Resume content stays in browser memory; the tool sends no resume content and writes none to localStorage. This website separately uses Google Analytics to count visits.",
     "errorInvalidFontFamily": "Choose either Helvetica or Times-Roman.",
     "errorInvalidFontSize": "Font size must be between {min} pt and {max} pt.",
     "errorInvalidMargin": "Page margin must be between {min} in and {max} in.",

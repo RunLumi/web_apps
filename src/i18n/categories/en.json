@@ -31,7 +31,7 @@
     "name": "Text & writing",
     "h1": "Text & writing",
     "title": "Free text, formatting and writing utilities",
-    "summary": "Count, clean, compare and format text locally with zero tracking.",
+    "summary": "Count, clean, compare and format text locally. Site analytics counts page visits, not tool content.",
     "description": "Analyze, clean, diff and transform plain text and Markdown right in your browser."
   },
   "developer": {
