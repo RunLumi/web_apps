@@ -1,0 +1,70 @@
+{
+  "name": "Lorem Ipsum & Niche Placeholder Text Generator",
+  "title": "Lorem ipsum & themed placeholder text generator with HTML and Markdown",
+  "summary": "Generate reproducible dummy copy across six curated themes—Classic Latin, SaaS, coffee & bakery, startup, editorial design, and Vietnamese—with plain text, HTML, and Markdown exports.",
+  "description": "Create custom placeholder text in paragraphs, sentences, words, or list items using a deterministic Mulberry32 seed. Switch between Classic Latin and five niche themes, add subheadings, inspect reading stats, and download .txt, .html, or .md files offline.",
+  "keywords": "lorem ipsum generator placeholder text dummy copy html markdown seed mulberry32 vietnamese filler text",
+  "steps": [
+    "Choose a theme (Classic Latin, Modern SaaS, Artisan Coffee, Tech Startup, Editorial Design, or Vietnamese), pick the unit (paragraphs, sentences, words, or list items), and set the desired amount.",
+    "Adjust the length preset, output format (Plain text, HTML, or Markdown), and optional toggles for the classic opening sentence or subheadings. Enter a numeric seed to reproduce exact output or click Regenerate for a fresh variation.",
+    "Check the live word, character, sentence, and 200 WPM reading time stats, then copy the formatted output or download it as a .txt, .html, or .md file."
+  ],
+  "example": "Generating 1 short paragraph of Classic Latin in Plain text with Start with \"Lorem ipsum…\" enabled, subheadings off, and seed 42 outputs: \"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ex enim non voluptas laborum lorem sint adipisci. Id sit ullamco adipiscing aliqua nesciunt.\" That exact result contains 33 words, 216 characters, 3 sentences, and an estimated 10 s reading time at 200 WPM.",
+  "faqs": [
+    {
+      "q": "Why use a numeric seed with Mulberry32 when generating placeholder text?",
+      "a": "A seeded Mulberry32 pseudo-random generator makes dummy copy deterministic and repeatable. Sharing the same seed with teammates ensures mockups, design reviews, and automated visual regression tests receive identical paragraphs every time without storing anything on a server."
+    },
+    {
+      "q": "Do HTML tags or Markdown markers affect the word and character counts?",
+      "a": "No. The live stats measure only the generated prose content—headings, paragraphs, and list items—excluding markup such as <p>, <li>, or ## prefixes so your copy estimates stay accurate when switching formats."
+    },
+    {
+      "q": "When should I pick a niche theme instead of Classic Latin?",
+      "a": "Classic Latin keeps reviewers focused strictly on layout, while niche themes like Modern Product / SaaS, Artisan Coffee & Bakery, Tech & Startup, Design Studio, and Vietnamese Editorial reveal real-world line wrapping, capitalization, accents, and tone for dashboards, landing pages, and editorial templates."
+    }
+  ],
+  "ui": {
+    "settingsHeading": "Generator options",
+    "themeLabel": "Theme",
+    "themeLatin": "Classic Latin",
+    "themeSaas": "Modern Product / SaaS",
+    "themeCoffee": "Artisan Coffee & Bakery",
+    "themeStartup": "Tech & Startup",
+    "themeEditorial": "Design Studio / Editorial",
+    "themeVietnamese": "Vietnamese Editorial",
+    "unitLabel": "Unit",
+    "unitParagraphs": "Paragraphs",
+    "unitSentences": "Sentences",
+    "unitWords": "Words",
+    "unitList": "List items",
+    "amountLabel": "Amount",
+    "amountSliderLabel": "Adjust amount",
+    "lengthLabel": "Length preset",
+    "lengthShort": "Short",
+    "lengthMedium": "Medium",
+    "lengthLong": "Long",
+    "formatLabel": "Output format",
+    "formatPlain": "Plain text",
+    "formatHtml": "HTML tags",
+    "formatMarkdown": "Markdown",
+    "startWithClassic": "Start with \"Lorem ipsum dolor sit amet…\" (Latin theme)",
+    "includeSubheadings": "Include random subheadings",
+    "seedLabel": "Seed (reproducible output)",
+    "seedPlaceholder": "e.g. 42",
+    "seedHint": "Use the same integer seed (0–4,294,967,295) to recreate identical text anytime.",
+    "seedBadge": "Seed: {seed}",
+    "regenerateButton": "Regenerate",
+    "outputHeading": "Generated text",
+    "statWords": "Words",
+    "statCharacters": "Characters",
+    "statSentences": "Sentences",
+    "statReadingTime": "Reading time",
+    "readingSeconds": "{s} s",
+    "readingMinutes": "{m} min",
+    "readingMinutesSeconds": "{m} min {s} s",
+    "errorAmount": "Enter a whole number between {min} and {max} for this unit.",
+    "errorSeed": "Enter a whole number seed between 0 and {max}.",
+    "errorGeneric": "Unable to generate text with the current settings."
+  }
+}
