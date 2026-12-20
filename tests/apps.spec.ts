@@ -1676,6 +1676,47 @@ test('monitor pixel bleed tester displays 12 patterns and 3x3 defect map', async
   await expect(page.locator('body')).toContainText('Start fullscreen test');
   await expect(page.locator('body')).toContainText('3×3 panel defect map');
 });
+test('chmod permission calculator shows 755 and umask simulator', async ({ page }) => {
+  await open(page, '/chmod-permission-calculator');
+  await expect(page.locator('body')).toContainText('rwxr-xr-x');
+  await expect(page.locator('body')).toContainText('chmod');
+});
+test('svg wave divider generator renders layered SVG and downloads .svg', async ({ page }) => {
+  await open(page, '/svg-wave-divider-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  const file = await download(page, /Download \.svg/i);
+  expect(file.toString()).toContain('<svg');
+});
+test('vat gst tax calculator computes tax breakdown and renders chart SVG', async ({ page }) => {
+  await open(page, '/vat-gst-tax-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('20%');
+});
+test('online metronome renders beat pulse SVG and controls', async ({ page }) => {
+  await open(page, '/online-metronome');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Start metronome');
+});
+test('screenshot beautifier renders Canvas mockup preview', async ({ page }) => {
+  await open(page, '/screenshot-beautifier');
+  await expect(page.locator('canvas').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Download image');
+});
+test('mortgage amortization calculator renders PITI and balance SVG charts', async ({ page }) => {
+  await open(page, '/mortgage-amortization-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('2,022.62');
+});
+test('treadmill pace converter renders incline tradeoff SVG and race splits', async ({ page }) => {
+  await open(page, '/treadmill-pace-converter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('5K');
+});
+test('wcag contrast checker computes WCAG and APCA contrast ratios', async ({ page }) => {
+  await open(page, '/wcag-contrast-checker');
+  await expect(page.locator('body')).toContainText('APCA');
+  await expect(page.locator('body')).toContainText('WCAG 2.1');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

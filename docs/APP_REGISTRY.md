@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 204 |
+| Published apps | 212 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 204 |
-| Ideas without a mapped shipped app | 296 |
+| Ideas related to shipped apps | 212 |
+| Ideas without a mapped shipped app | 288 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -231,6 +231,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Moon phase calendar & visualizer | [/moon-phase-calendar](https://runlumi.app/webapps/moon-phase-calendar) · [manifest](../src/apps/moon-phase-calendar/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#450](#idea-450) |
 | Print CSS margin & page-break simulator | [/print-css-page-simulator](https://runlumi.app/webapps/print-css-page-simulator) · [manifest](../src/apps/print-css-page-simulator/meta.ts) | Design & CSS | Published | EN, VI | [#249](#idea-249) |
 | Monitor dead pixel & bleed tester | [/monitor-pixel-bleed-tester](https://runlumi.app/webapps/monitor-pixel-bleed-tester) · [manifest](../src/apps/monitor-pixel-bleed-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#460](#idea-460) |
+| Linux chmod permission calculator | [/chmod-permission-calculator](https://runlumi.app/webapps/chmod-permission-calculator) · [manifest](../src/apps/chmod-permission-calculator/meta.ts) | Developer & data | Published | EN, VI | [#177](#idea-177) |
+| SVG wave & layered divider generator | [/svg-wave-divider-generator](https://runlumi.app/webapps/svg-wave-divider-generator) · [manifest](../src/apps/svg-wave-divider-generator/meta.ts) | Design & CSS | Published | EN, VI | [#227](#idea-227) |
+| VAT / GST / sales tax calculator | [/vat-gst-tax-calculator](https://runlumi.app/webapps/vat-gst-tax-calculator) · [manifest](../src/apps/vat-gst-tax-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#339](#idea-339) |
+| Online metronome & rhythm trainer | [/online-metronome](https://runlumi.app/webapps/online-metronome) · [manifest](../src/apps/online-metronome/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#127](#idea-127) |
+| Code & app screenshot beautifier | [/screenshot-beautifier](https://runlumi.app/webapps/screenshot-beautifier) · [manifest](../src/apps/screenshot-beautifier/meta.ts) | Images & graphics | Published | EN, VI | [#67](#idea-67) |
+| Mortgage & full amortization schedule | [/mortgage-amortization-calculator](https://runlumi.app/webapps/mortgage-amortization-calculator) · [manifest](../src/apps/mortgage-amortization-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#301](#idea-301) |
+| Treadmill incline to outdoor pace | [/treadmill-pace-converter](https://runlumi.app/webapps/treadmill-pace-converter) · [manifest](../src/apps/treadmill-pace-converter/meta.ts) | Calculators & math | Published | EN, VI | [#358](#idea-358) |
+| WCAG color contrast checker | [/wcag-contrast-checker](https://runlumi.app/webapps/wcag-contrast-checker) · [manifest](../src/apps/wcag-contrast-checker/meta.ts) | Design & CSS | Published | EN, VI | [#211](#idea-211) |
 
 ## Idea backlog
 
@@ -318,7 +326,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-64"></a>64 | EXIF Metadata Viewer & Privacy Stripper | Idea | Not built |
 | <a id="idea-65"></a>65 | Batch Photo Watermark Adder | Idea | Not built |
 | <a id="idea-66"></a>66 | Blur Faces / Pixelate Sensitive Areas in Screenshots | Idea | Not built |
-| <a id="idea-67"></a>67 | Code & App Screenshot Beautifier (Background + Shadow) | Idea | Not built |
+| <a id="idea-67"></a>67 | Code & App Screenshot Beautifier (Background + Shadow) | [Covered](../src/apps/screenshot-beautifier/meta.ts) — Canvas mockup studio with Ctrl+V paste, chrome & 2× PNG | EN, VI |
 | <a id="idea-68"></a>68 | Browser & Phone Frame Mockup Generator | Idea | Not built |
 | <a id="idea-69"></a>69 | Combine Multiple Images Vertically or Horizontally | Idea | Not built |
 | <a id="idea-70"></a>70 | Photo Collage Grid Maker (No Watermark) | Idea | Not built |
@@ -383,7 +391,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-124"></a>124 | Strip Timestamps from Subtitles to Clean Transcript | [Covered](../src/apps/subtitle-to-transcript/meta.ts) — SRT/VTT/SBV/ASS parser, tag & sound-cue cleaner, rolling YouTube caption deduplicator, paragraph merger, TXT/MD export | EN, VI |
 | <a id="idea-125"></a>125 | Podcast Chapter Timestamp Formatter | [Covered](../src/apps/podcast-chapter-formatter/meta.ts) — Covered by the shipped podcast chapter timestamp formatter (YouTube, Podcasting 2.0 JSON, Podlove XML, Markdown, offset & validation). | EN, VI in existing tool |
 | <a id="idea-126"></a>126 | YouTube Description Timestamp Validator & Generator | [Covered](../src/apps/youtube-timestamp-validator/meta.ts) — validates YouTube chapter rules, timeline preview, auto-fix/shift/sort, and TXT/CSV export | EN, VI |
-| <a id="idea-127"></a>127 | Online Metronome with Subdivision & Accent Controls | Idea | Not built |
+| <a id="idea-127"></a>127 | Online Metronome with Subdivision & Accent Controls | [Covered](../src/apps/online-metronome/meta.ts) — lookahead Web Audio, swing, accent matrix & gap trainer | EN, VI |
 | <a id="idea-128"></a>128 | Tap Tempo BPM Counter & Delay-ms Calculator | [Covered](../src/apps/tap-tempo-bpm/meta.ts) — Covered by the shipped tap tempo BPM counter & delay-ms/Hz calculator (Web Audio metronome, straight/dotted/triplet table & presets). | EN, VI in existing tool |
 | <a id="idea-129"></a>129 | Chromatic Instrument Tuner (Guitar/Ukulele/Violin) | Idea | Not built |
 | <a id="idea-130"></a>130 | Pure Tone & Sine/Square/Sawtooth Frequency Generator | [Covered](../src/apps/tone-generator/meta.ts) — Covered by the shipped Web Audio tone generator (4 waveforms, hearing-safe 25% default, note/wavelength readouts, SVG preview & `.wav` export). | EN, VI in existing tool |
@@ -438,7 +446,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-174"></a>174 | Bcrypt / Argon2 Hash Tester (WASM) | Idea | Not built |
 | <a id="idea-175"></a>175 | Unix Timestamp to Human Date & ISO-8601 Converter | [Covered](../src/apps/unix-timestamp-converter/meta.ts) — live BigInt epoch ticker (`s`/`ms`/`µs`/`ns`), multi-TZ, Y2K38 checks, code snippets, and batch CSV/JSON converter | EN, VI |
 | <a id="idea-176"></a>176 | IPv4 / IPv6 Subnet & CIDR Range Calculator | [Covered](../src/apps/subnet-cidr-calculator/meta.ts) — Covered by the shipped IPv4 & 128-bit BigInt IPv6 CIDR calculator (RFC 3021, RFC 5952, subnet splitter & CSV export). | EN, VI in existing tool |
-| <a id="idea-177"></a>177 | Linux Chmod Permission Calculator (Symbolic & Octal) | Idea | Not built |
+| <a id="idea-177"></a>177 | Linux Chmod Permission Calculator (Symbolic & Octal) | [Covered](../src/apps/chmod-permission-calculator/meta.ts) — 3×3 matrix, special bits, umask & security audit | EN, VI |
 | <a id="idea-178"></a>178 | HTTP Status Code Quick Lookup & Reference | [Covered](../src/apps/http-status-code-reference/meta.ts) — 64 RFC 9110/9111 codes, retryable/cacheable filters, 5 comparison groups, and 5 code snippets | EN, VI |
 | <a id="idea-179"></a>179 | cURL Command to Fetch / Axios / Python Requests Converter | Idea | Not built |
 | <a id="idea-180"></a>180 | `.env` File Parser, Validator & Example Masker | [Covered](../src/apps/env-file-validator/meta.ts) — dotenv parser, linter, `.env.example` masker, JSON/Docker/Shell export, and template diff comparator | EN, VI |
@@ -477,7 +485,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-208"></a>208 | CSS `clamp()` Fluid Typography Calculator | [Covered](../src/apps/css-clamp-calculator/meta.ts) — Covered by the shipped CSS `clamp()` fluid typography calculator (WCAG 2.5× zoom check, SVG curve, viewport table & type scale). | EN, VI in existing tool |
 | <a id="idea-209"></a>209 | Modular Type Scale Visualizer (rem/px) | Idea | Not built |
 | <a id="idea-210"></a>210 | PX to REM / EM / VW Unit Converter | Idea | Not built |
-| <a id="idea-211"></a>211 | WCAG Color Contrast Checker (AA / AAA) | Idea | Not built |
+| <a id="idea-211"></a>211 | WCAG Color Contrast Checker (AA / AAA) | [Covered](../src/apps/wcag-contrast-checker/meta.ts) — WCAG 2.1 + APCA Lc, alpha compositing & OKLCH auto-fix | EN, VI |
 | <a id="idea-212"></a>212 | Color Blindness Simulator (Protanopia/Deuteranopia/Tritanopia) | [Covered](../src/apps/color-blindness-simulator/meta.ts) — Covered by the shipped CVD simulator (Machado/Viénot linear-RGB matrices, CIE ΔE*76 palette checker & local photo PNG export). | EN, VI in existing tool |
 | <a id="idea-213"></a>213 | Hex / RGB / HSL / OKLCH Color Converter | [Covered](../src/apps/color-converter/meta.ts) — Covered by the shipped universal color converter (HEX/RGB/HSL/HSV/OKLCH/CMYK, gamut warning, WCAG contrast & tints/shades). | EN, VI in existing tool |
 | <a id="idea-214"></a>214 | Tailwind CSS Color Shade (50–950) Scale Generator | [Covered](../src/apps/tailwind-color-shades/meta.ts) — Covered by the shipped Tailwind 50–950 color shade generator (OKLCH ramp, WCAG contrast & Tailwind v4/v3/CSS/JSON export). | EN, VI in existing tool |
@@ -493,7 +501,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-224"></a>224 | CSS Triangle & Tooltip Arrow Generator | [Covered](../src/apps/css-triangle-generator/meta.ts) — Covered by the shipped 8-direction CSS triangle & tooltip `::after` generator (border trick & `clip-path`, isosceles/equilateral/scalene). | EN, VI in existing tool |
 | <a id="idea-225"></a>225 | CSS Scrollbar Styler Generator | Idea | Not built |
 | <a id="idea-226"></a>226 | CSS Striped & Repeating Background Pattern Maker | Idea | Not built |
-| <a id="idea-227"></a>227 | SVG Wave & Layered Section Divider Generator | Idea | Not built |
+| <a id="idea-227"></a>227 | SVG Wave & Layered Section Divider Generator | [Covered](../src/apps/svg-wave-divider-generator/meta.ts) — 6 seeded divider styles, layers & SVG/CSS/JSX export | EN, VI |
 | <a id="idea-228"></a>228 | SVG Organic Blob & Abstract Shape Generator | [Covered](../src/apps/svg-blob-generator/meta.ts) — Covered by the shipped seeded SVG organic blob generator (Catmull-Rom Bezier paths, solid/gradient/outline & `.svg` export). | EN, VI in existing tool |
 | <a id="idea-229"></a>229 | SVG Noise & Grain Texture Overlay Generator | [Covered](../src/apps/svg-noise-generator/meta.ts) — `<feTurbulence>` grain generator with 7 presets, blend/opacity/contrast preview, CSS Data URI, Tailwind, and SVG export | EN, VI |
 | <a id="idea-230"></a>230 | Seamless Geometric Tile Pattern Maker | Idea | Not built |
@@ -577,7 +585,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
-| <a id="idea-301"></a>301 | Mortgage Payment & Full Amortization Schedule Calculator | Idea | Not built |
+| <a id="idea-301"></a>301 | Mortgage Payment & Full Amortization Schedule Calculator | [Covered](../src/apps/mortgage-amortization-calculator/meta.ts) — full PITI, PMI auto-dropoff, extra principal & CSV | EN, VI |
 | <a id="idea-302"></a>302 | Extra Mortgage Payment / Early Payoff Savings Calculator | [Covered](../src/apps/mortgage-payoff-calculator/meta.ts) — Covered by the shipped cent-exact mortgage payoff calculator (monthly/yearly/lump-sum/biweekly extras, SVG curve & CSV schedule). | EN, VI in existing tool |
 | <a id="idea-303"></a>303 | Rent vs. Buy Home Break-Even Calculator | Idea | Not built |
 | <a id="idea-304"></a>304 | Auto Loan & Monthly Car Payment Calculator | [Covered](../src/apps/auto-loan-calculator/meta.ts) — Covered by the shipped cent-exact auto loan calculator (trade-in tax credit, extra payment savings, 36–84 mo comparison & CSV schedule). | EN, VI in existing tool |
@@ -615,7 +623,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-336"></a>336 | A/B Test Statistical Significance & Sample Size Calculator | Idea | Not built |
 | <a id="idea-337"></a>337 | Email List ROI & Newsletter Sponsorship Rate Calculator | Idea | Not built |
 | <a id="idea-338"></a>338 | YouTube AdSense & Sponsorship Revenue Estimator | Idea | Not built |
-| <a id="idea-339"></a>339 | VAT / GST / Sales Tax Inclusive & Exclusive Calculator | Idea | Not built |
+| <a id="idea-339"></a>339 | VAT / GST / Sales Tax Inclusive & Exclusive Calculator | [Covered](../src/apps/vat-gst-tax-calculator/meta.ts) — Net↔Gross, presets, stacked tax & multi-line invoice CSV | EN, VI |
 | <a id="idea-340"></a>340 | Tip & Group Restaurant Bill Splitter (Tax + Itemized) | Idea | Not built |
 | <a id="idea-341"></a>341 | Roommate Rent Splitter by Room Size & Amenities | Idea | Not built |
 | <a id="idea-342"></a>342 | Trip & Group Expense Settlement Calculator (Who Owes Whom) | [Covered](../src/apps/expense-splitter/meta.ts) — Covered by the shipped cent-exact group expense splitter (subset splits, greedy minimum transfers & CSV summary). | EN, VI in existing tool |
@@ -639,7 +647,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-355"></a>355 | One-Rep Max (1RM) & Training Percentage Table | [Covered](../src/apps/one-rep-max-calculator/meta.ts) — Covered by the shipped 7-formula 1RM calculator (Epley/Brzycki/etc., plate rounding, training % table & CSV export). | EN, VI in existing tool |
 | <a id="idea-356"></a>356 | Barbell Plate Loading Visualizer (lb & kg) | Idea | Not built |
 | <a id="idea-357"></a>357 | Running Pace, Split & Marathon Finish Time Predictor | [Related](../src/apps/running-pace/meta.ts) — Related; pace and splits exist, finish-time prediction remains unverified | EN, VI in existing tool; remainder not built |
-| <a id="idea-358"></a>358 | Treadmill Incline & Speed to Outdoor Pace Converter | Idea | Not built |
+| <a id="idea-358"></a>358 | Treadmill Incline & Speed to Outdoor Pace Converter | [Covered](../src/apps/treadmill-pace-converter/meta.ts) — ACSM run/walk equations, 12-3-30 & incline matrix | EN, VI |
 | <a id="idea-359"></a>359 | Heart Rate Zones (Karvonen & Max HR) Calculator | Idea | Not built |
 | <a id="idea-360"></a>360 | VO2 Max Estimator (Cooper 12-Min Run / Walk Test) | Idea | Not built |
 | <a id="idea-361"></a>361 | Cycling FTP Power Zones & Watts/kg Calculator | [Covered](../src/apps/cycling-ftp-zones/meta.ts) — Covered by the shipped cycling FTP & 7-zone Coggan calculator (20-min/ramp/8-min tests, Sweet Spot, W/kg bands & CSV export). | EN, VI in existing tool |
