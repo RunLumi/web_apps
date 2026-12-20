@@ -110,8 +110,8 @@ const graph = buildPageGraph({
     </header>
     <main id="main" class="shell">
       <slot />
+    {path === '' && !noindex && <p class="landing-note">{lang === 'vi' ? <>Trang giới thiệu này dùng Google Analytics để đo lượt truy cập. Google có thể dùng cookie và xử lý dữ liệu thiết bị và sử dụng. <a href="https://policies.google.com/privacy">Chính sách quyền riêng tư của Google</a>.</> : <>This landing page uses Google Analytics to measure visits. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</>}</p>}
     </main>
-    {path === '' && !noindex && <p>{lang === 'vi' ? <>Trang giới thiệu này dùng Google Analytics để đo lượt truy cập. Google có thể dùng cookie và xử lý dữ liệu thiết bị và sử dụng. <a href="https://policies.google.com/privacy">Chính sách quyền riêng tư của Google</a>.</> : <>This landing page uses Google Analytics to measure visits. Google may use cookies and process device and usage data. <a href="https://policies.google.com/privacy">Google privacy policy</a>.</>}</p>}
     <Footer {lang} {path} {availableLocales} />
     <dialog id="privacy" aria-labelledby="privacy-title">
       <div class="row">

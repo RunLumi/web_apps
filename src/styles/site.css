@@ -1090,3 +1090,5 @@ dialog p {
     display: none;
   }
 }
+
+.landing-note{max-width:72ch;margin:1.25rem 0 0;font-size:.9rem;line-height:1.5}
