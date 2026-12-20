@@ -1758,6 +1758,48 @@ test('elo rating calculator renders logistic curve SVG and Bo3 odds', async ({ p
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Best-of-N series');
 });
+test('espresso extraction calculator renders control chart SVG and 20% EY', async ({ page }) => {
+  await open(page, '/espresso-extraction-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('20');
+});
+test('battery life runtime calculator renders discharge SVG and 3 modes', async ({ page }) => {
+  await open(page, '/battery-life-runtime-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('IoT Duty Cycle');
+});
+test('exact age calculator renders birthday progress SVG and milestones', async ({ page }) => {
+  await open(page, '/exact-age-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Planetary age table');
+});
+test('dna rna codon translator renders amino acid chart SVG and 6 frames', async ({ page }) => {
+  await open(page, '/dna-rna-codon-translator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('ORF');
+});
+test('mesh gradient generator renders draggable nodes and CSS radial-gradient', async ({ page }) => {
+  await open(page, '/mesh-gradient-generator');
+  await expect(page.locator('body')).toContainText('radial-gradient');
+  await expect(page.locator('body')).toContainText('Aurora Borealis');
+});
+test('roman numeral converter displays MCMXCIV for 1994', async ({ page }) => {
+  await open(page, '/roman-numeral-converter');
+  await expect(page.locator('#roman-numeral-input')).toHaveValue('MCMXCIV');
+  await expect(page.locator('#roman-arabic-input')).toHaveValue('1994');
+});
+test('pizza dough calculator computes Neapolitan 1000g dough and SVG formula bar', async ({
+  page,
+}) => {
+  await open(page, '/pizza-dough-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('606.1');
+});
+test('spin wheel picker renders weighted wheel SVG and spin button', async ({ page }) => {
+  await open(page, '/spin-wheel-picker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Spin wheel');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
