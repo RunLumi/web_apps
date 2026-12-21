@@ -2597,6 +2597,54 @@ test('Rich text to Markdown converter renders byte-anatomy SVG and samples', asy
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Google Docs Draft');
 });
+
+test('Chromatic instrument tuner renders needle gauge SVG and tuning presets', async ({ page }) => {
+  await open(page, '/chromatic-instrument-tuner');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Reference tone & demo');
+});
+
+test('Amazon FBA profit calculator renders waterfall SVG and FBA vs FBM comparison', async ({ page }) => {
+  await open(page, '/amazon-fba-profit-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Wireless Desk Lamp');
+});
+
+test('Unicode grapheme inspector renders showcase counts and security scan', async ({ page }) => {
+  await open(page, '/unicode-grapheme-inspector');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Strip hidden characters');
+});
+
+test('DTMF phone tone generator renders frequency matrix SVG and keypad', async ({ page }) => {
+  await open(page, '/dtmf-phone-tone-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Download .wav');
+});
+
+test('Blood alcohol BAC estimator renders clearance curve SVG and safety banner', async ({ page }) => {
+  await open(page, '/blood-alcohol-bac-estimator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Safety-first disclaimer');
+});
+
+test('Bulk line prefix & suffix renders delta SVG and SQL preset', async ({ page }) => {
+  await open(page, '/bulk-line-prefix-suffix');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText("SQL IN ('a', 'b')");
+});
+
+test('Cold email readability trimmer renders readiness gauge and jargon clinic', async ({ page }) => {
+  await open(page, '/cold-email-readability-trimmer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Auto-Trim Jargon');
+});
+
+test('Acronym & backronym generator renders cadence chart and starter presets', async ({ page }) => {
+  await open(page, '/acronym-backronym-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Backronym Builder');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

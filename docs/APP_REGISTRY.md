@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 372 |
+| Published apps | 380 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 372 |
-| Ideas without a mapped shipped app | 128 |
+| Ideas related to shipped apps | 380 |
+| Ideas without a mapped shipped app | 120 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -399,6 +399,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Mouse polling rate (Hz) live checker | [/mouse-polling-rate-checker](https://runlumi.app/webapps/mouse-polling-rate-checker) · [manifest](../src/apps/mouse-polling-rate-checker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#457](#idea-457) |
 | Two-up / N-up PDF booklet imposition maker | [/pdf-booklet-imposition-maker](https://runlumi.app/webapps/pdf-booklet-imposition-maker) · [manifest](../src/apps/pdf-booklet-imposition-maker/meta.ts) | PDF & documents | Published | EN, VI | [#19](#idea-19) |
 | Rich text / Word doc paste to clean Markdown converter | [/rich-text-to-markdown](https://runlumi.app/webapps/rich-text-to-markdown) · [manifest](../src/apps/rich-text-to-markdown/meta.ts) | Text & writing | Published | EN, VI | [#262](#idea-262) |
+| Chromatic instrument tuner | [/chromatic-instrument-tuner](https://runlumi.app/webapps/chromatic-instrument-tuner) · [manifest](../src/apps/chromatic-instrument-tuner/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#129](#idea-129) |
+| Amazon FBA fee & net profit calculator | [/amazon-fba-profit-calculator](https://runlumi.app/webapps/amazon-fba-profit-calculator) · [manifest](../src/apps/amazon-fba-profit-calculator/meta.ts) | Calculators | Published | EN, VI | [#328](#idea-328) |
+| ASCII / Unicode character inspector & grapheme counter | [/unicode-grapheme-inspector](https://runlumi.app/webapps/unicode-grapheme-inspector) · [manifest](../src/apps/unicode-grapheme-inspector/meta.ts) | Developer & data | Published | EN, VI | [#190](#idea-190) |
+| DTMF phone keypad tone generator | [/dtmf-phone-tone-generator](https://runlumi.app/webapps/dtmf-phone-tone-generator) · [manifest](../src/apps/dtmf-phone-tone-generator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#146](#idea-146) |
+| Alcohol BAC rough estimator & sober-time reference | [/blood-alcohol-bac-estimator](https://runlumi.app/webapps/blood-alcohol-bac-estimator) · [manifest](../src/apps/blood-alcohol-bac-estimator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#365](#idea-365) |
+| Add prefix / suffix to every line in bulk | [/bulk-line-prefix-suffix](https://runlumi.app/webapps/bulk-line-prefix-suffix) · [manifest](../src/apps/bulk-line-prefix-suffix/meta.ts) | Text & writing | Published | EN, VI | [#258](#idea-258) |
+| Cold email reading-grade & jargon trimmer | [/cold-email-readability-trimmer](https://runlumi.app/webapps/cold-email-readability-trimmer) · [manifest](../src/apps/cold-email-readability-trimmer/meta.ts) | Text & writing | Published | EN, VI | [#289](#idea-289) |
+| Acronym & backronym idea combiner | [/acronym-backronym-generator](https://runlumi.app/webapps/acronym-backronym-generator) · [manifest](../src/apps/acronym-backronym-generator/meta.ts) | Text & writing | Published | EN, VI | [#293](#idea-293) |
 
 ## Idea backlog
 
@@ -553,7 +561,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-126"></a>126 | YouTube Description Timestamp Validator & Generator | [Covered](../src/apps/youtube-timestamp-validator/meta.ts) — validates YouTube chapter rules, timeline preview, auto-fix/shift/sort, and TXT/CSV export | EN, VI |
 | <a id="idea-127"></a>127 | Online Metronome with Subdivision & Accent Controls | [Covered](../src/apps/online-metronome/meta.ts) — lookahead Web Audio, swing, accent matrix & gap trainer | EN, VI |
 | <a id="idea-128"></a>128 | Tap Tempo BPM Counter & Delay-ms Calculator | [Covered](../src/apps/tap-tempo-bpm/meta.ts) — Covered by the shipped tap tempo BPM counter & delay-ms/Hz calculator (Web Audio metronome, straight/dotted/triplet table & presets). | EN, VI in existing tool |
-| <a id="idea-129"></a>129 | Chromatic Instrument Tuner (Guitar/Ukulele/Violin) | Idea | Not built |
+| <a id="idea-129"></a>129 | Chromatic Instrument Tuner (Guitar/Ukulele/Violin) | [Covered](../src/apps/chromatic-instrument-tuner/meta.ts) — YIN pitch detector, 12 tunings, A4 calibration, needle gauge & history SVGs | EN, VI |
 | <a id="idea-130"></a>130 | Pure Tone & Sine/Square/Sawtooth Frequency Generator | [Covered](../src/apps/tone-generator/meta.ts) — Covered by the shipped Web Audio tone generator (4 waveforms, hearing-safe 25% default, note/wavelength readouts, SVG preview & `.wav` export). | EN, VI in existing tool |
 | <a id="idea-131"></a>131 | Binaural Beats & Isochronic Tone Mixer | [Covered](../src/apps/binaural-beats-mixer/meta.ts) — Web Audio binaural/isochronic + pink noise bed & WAV loop export | EN, VI |
 | <a id="idea-132"></a>132 | Brown, Pink & White Noise Generator | [Covered](../src/apps/noise-color-generator/meta.ts) — Web Audio 5-color mixer, filters, drift & seamless WAV export | EN, VI |
@@ -570,7 +578,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-143"></a>143 | Interval & Ear Training Audio Drill | [Covered](../src/apps/interval-ear-trainer/meta.ts) — 13 intervals with Web Audio playback, difficulty presets, song hints, session stats, and reference keyboard | EN, VI |
 | <a id="idea-144"></a>144 | Polyrhythm Visualizer & Audio Loop Player | [Covered](../src/apps/polyrhythm-visualizer-player/meta.ts) — Euclidean & regular polyrhythms, lookahead Web Audio, polygon ring & LCM step matrix | EN, VI |
 | <a id="idea-145"></a>145 | Morse Code Audio Player & Flashing Light Translator | [Covered](../src/apps/morse-code-translator/meta.ts) — bidirectional ITU-R M.1677 codec, Farnsworth timing, flashing lamp, Web Audio player, and PCM WAV export | EN, VI |
-| <a id="idea-146"></a>146 | DTMF Phone Keypad Tone Generator | Idea | Not built |
+| <a id="idea-146"></a>146 | DTMF Phone Keypad Tone Generator | [Covered](../src/apps/dtmf-phone-tone-generator/meta.ts) — ITU-T Q.23 keypad, pure-TS WAV export, Goertzel WAV decoder & frequency matrix SVG | EN, VI |
 | <a id="idea-147"></a>147 | Audio Bitrate & File Size Estimator | [Covered](../src/apps/audio-filesize-calculator/meta.ts) — Covered by the shipped audio bitrate & file size estimator (WAV/FLAC/ALAC/MP3/AAC/Opus/OGG, reverse duration & CSV export). | EN, VI in existing tool |
 | <a id="idea-148"></a>148 | Video Bitrate & Storage Requirement Calculator | [Covered](../src/apps/video-storage-calculator/meta.ts) — Covered by the shipped video bitrate & storage calculator (size/bitrate/runtime modes, 7 codec presets, upload times & CSV export). | EN, VI in existing tool |
 | <a id="idea-149"></a>149 | Film Frame Rate (24/30/60fps) & Timecode Calculator | [Covered](../src/apps/timecode-calculator/meta.ts) — Covered by the shipped SMPTE timecode & frame-rate calculator (11 rates incl. 29.97/59.94 DF, add/sub/sum & cross-FPS CSV). | EN, VI in existing tool |
@@ -619,7 +627,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-187"></a>187 | Number Base Converter (Binary/Octal/Decimal/Hex) | [Covered](../src/apps/base-converter/meta.ts) — Covered by the shipped BigInt number base converter (binary/octal/decimal/hex/custom 2–36, two's complement & ASCII preview). | EN, VI in existing tool |
 | <a id="idea-188"></a>188 | IEEE 754 Floating-Point Binary Visualizer | [Covered](../src/apps/ieee754-float-visualizer/meta.ts) — Binary16/32/64 clickable bit grid, exact BigInt decimal output, rounding error, ULP, and endianness table | EN, VI |
 | <a id="idea-189"></a>189 | Bitwise Operator Calculator (AND/OR/XOR/Shift) | [Covered](../src/apps/bitwise-operator-calculator/meta.ts) — BigInt 8/16/32/64-bit signed/unsigned bitwise ops, clickable bit strips, comparison table, multi-base readouts | EN, VI |
-| <a id="idea-190"></a>190 | ASCII / Unicode Character Inspector & Grapheme Counter | Idea | Not built |
+| <a id="idea-190"></a>190 | ASCII / Unicode Character Inspector & Grapheme Counter | [Covered](../src/apps/unicode-grapheme-inspector/meta.ts) — Grapheme/CP/UTF-16/UTF-8 breakdown, bidi/ZWSP/homoglyph scanner & NFC/NFD/NFKC diff | EN, VI |
 | <a id="idea-191"></a>191 | Emoji Shortcode & Unicode Codepoint Lookup | Idea | Not built |
 | <a id="idea-192"></a>192 | Mock JSON / CSV Fake Test Data Generator | [Covered](../src/apps/mock-data-generator/meta.ts) — Mulberry32 deterministic 24-type schema builder using RFC-safe test values with JSON/CSV/TSV/SQL export | EN, VI |
 | <a id="idea-193"></a>193 | GraphQL Query Formatter & Schema Explorer | [Covered](../src/apps/graphql-query-formatter/meta.ts) — Zero-dep GraphQL parser, minify/format, complexity lint, variables & SDL explorer | EN, VI |
@@ -697,7 +705,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-255"></a>255 | Remove Duplicate Lines & Sort List Alphabetically | [Covered](../src/apps/dedupe-sort-lines/meta.ts) — Covered by the shipped Dedupe & sort lines tool | EN, VI in existing tool |
 | <a id="idea-256"></a>256 | Remove Extra Spaces, Tabs & Blank Line Breaks | Idea | Not built |
 | <a id="idea-257"></a>257 | Find & Replace Text with Regex Support | [Covered](../src/apps/regex-find-replace/meta.ts) — plain/regex find & replace, flags, multi-step rule chains, presets, safe match highlighting, and TXT export | EN, VI |
-| <a id="idea-258"></a>258 | Add Prefix / Suffix to Every Line in Bulk | Idea | Not built |
+| <a id="idea-258"></a>258 | Add Prefix / Suffix to Every Line in Bulk | [Covered](../src/apps/bulk-line-prefix-suffix/meta.ts) — Template tokens, SQL/JS quote escaping, 8 presets, regex filter & delta SVG | EN, VI |
 | <a id="idea-259"></a>259 | Extract All Email Addresses from Raw Text | [Covered](../src/apps/email-address-extractor/meta.ts) — obfuscation decoder, role/disposable filters, domain breakdown table, and TXT/CSV/JSON export | EN, VI |
 | <a id="idea-260"></a>260 | Extract All URLs & Domains from Raw Text | [Covered](../src/apps/url-extractor/meta.ts) — Covered by the shipped URL & domain extractor (UTM stripping, dedupe, domain stats & CSV/Markdown export). | EN, VI in existing tool |
 | <a id="idea-261"></a>261 | Strip HTML Tags to Clean Plain Text | [Covered](../src/apps/html-tag-stripper/meta.ts) — Covered by the shipped HTML tag stripper | EN, VI in existing tool |
@@ -728,11 +736,11 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-286"></a>286 | Social Media Character Limit Checker (X, LinkedIn, Threads, Bluesky) | [Covered](../src/apps/social-char-counter/meta.ts) — 9-platform weighted counter (`t.co`, graphemes, SMS segments), entity extractor, and `1/N` thread splitter | EN, VI |
 | <a id="idea-287"></a>287 | LinkedIn / Instagram Bold & Bullet Post Formatter | Idea | Not built |
 | <a id="idea-288"></a>288 | Email Subject Line Length & Spam-Word Checker | [Covered](../src/apps/email-subject-spam-checker/meta.ts) — 4-client inbox preview, 148 spam triggers & A/B comparator | EN, VI |
-| <a id="idea-289"></a>289 | Cold Email Reading-Grade & Jargon Trimmer | Idea | Not built |
+| <a id="idea-289"></a>289 | Cold Email Reading-Grade & Jargon Trimmer | [Covered](../src/apps/cold-email-readability-trimmer/meta.ts) — 106 jargon rules, Flesch-Kincaid grade, spam check, auto-trim & reply-readiness SVG | EN, VI |
 | <a id="idea-290"></a>290 | Podcast / Video Script Word-Count-to-Minute Calculator | Idea | Not built |
 | <a id="idea-291"></a>291 | Novel / NaNoWriMo Daily Word Goal Pacer | [Covered](../src/apps/novel-word-goal-pacer/meta.ts) — 4 pacing strategies, catch-up math, rolling velocity, streaks, CSV & JSON backup | EN, VI |
 | <a id="idea-292"></a>292 | Syllable Counter & Haiku Structure Checker | [Covered](../src/apps/syllable-counter-haiku-checker/meta.ts) — EN dict + VI syllables, 6 poetic forms & Flesch metrics | EN, VI |
-| <a id="idea-293"></a>293 | Acronym & Backronym Idea Combiner | Idea | Not built |
+| <a id="idea-293"></a>293 | Acronym & Backronym Idea Combiner | [Covered](../src/apps/acronym-backronym-generator/meta.ts) — 780-word themed banks, pronounceability scorer, slot locks, shortlist & cadence SVG | EN, VI |
 | <a id="idea-294"></a>294 | Anagram & Palindrome Checker | [Covered](../src/apps/anagram-palindrome-checker/meta.ts) — Unicode NFD anagram diff, palindrome mirror/mismatch suggestions, and bulk anagram grouper with CSV export | EN, VI |
 | <a id="idea-295"></a>295 | NATO Phonetic Alphabet Speller | [Covered](../src/apps/nato-phonetic-speller/meta.ts) — Covered by the shipped NATO/ICAO phonetic alphabet speller (encode/decode, radio digits, Morse code & reference table). | EN, VI in existing tool |
 | <a id="idea-296"></a>296 | Password Strength & Crack-Time Entropy Estimator | [Covered](../src/apps/password-strength-checker/meta.ts) — Covered by the shipped local password entropy & crack-time estimator (pattern penalties, 4 attack models, zero storage/network). | EN, VI in existing tool |
@@ -772,7 +780,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-325"></a>325 | Unit Economics & Contribution Margin Calculator | Idea | Not built |
 | <a id="idea-326"></a>326 | Pricing Tier & Annual Discount Revenue Simulator | Idea | Not built |
 | <a id="idea-327"></a>327 | E-Commerce Landed Cost & Wholesale Margin Calculator | [Covered](../src/apps/ecommerce-landed-cost-calculator/meta.ts) — FOB/CIF duty engine, shrinkage, DTC & wholesale margins, target-margin solver, SVG waterfall, CSV export | EN, VI |
-| <a id="idea-328"></a>328 | Amazon FBA Fee & Net Profit Calculator | Idea | Not built |
+| <a id="idea-328"></a>328 | Amazon FBA Fee & Net Profit Calculator | [Covered](../src/apps/amazon-fba-profit-calculator/meta.ts) — Size-tier & dim weight classifier, FBA vs FBM curve, reverse price solver & CSV | EN, VI |
 | <a id="idea-329"></a>329 | Etsy Listing, Transaction & Ad Fee Calculator | [Covered](../src/apps/etsy-fee-profit-calculator/meta.ts) — 6 country fee presets, Offsite Ads cap, reverse price solver, monthly simulator & CSV | EN, VI |
 | <a id="idea-330"></a>330 | Shopify / Stripe / PayPal Processing Fee Reverse Calculator | [Covered](../src/apps/payment-fee-reverse-calculator/meta.ts) — penny-verified reverse gross-up & forward modes across 7 editable processors, add-on surcharges, SVG bar, CSV | EN, VI |
 | <a id="idea-331"></a>331 | eBay / Poshmark / Depop Seller Profit Calculator | [Covered](../src/apps/reseller-profit-fee-calculator/meta.ts) — 8-marketplace fee comparison, reverse target-profit solver & revenue SVG chart | EN, VI |
@@ -814,7 +822,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-362"></a>362 | Daily Water Intake & Hydration Calculator | [Covered](../src/apps/daily-water-intake-calculator/meta.ts) — NASEM/ACSM sweat & climate model, bottle pacing schedule, stack & fill-gauge SVGs | EN, VI |
 | <a id="idea-363"></a>363 | Sleep Cycle & Ideal Wake-Up / Bedtime Calculator | [Covered](../src/apps/sleep-cycle-calculator/meta.ts) — Wake/bed/now modes, caffeine half-life cutoff, wind-down timeline & .ics reminder | EN, VI |
 | <a id="idea-364"></a>364 | Caffeine Half-Life & Cutoff Time Visualizer | Idea | Not built |
-| <a id="idea-365"></a>365 | Alcohol BAC Rough Estimator & Sober-Time Reference | Idea | Not built |
+| <a id="idea-365"></a>365 | Alcohol BAC Rough Estimator & Sober-Time Reference | [Covered](../src/apps/blood-alcohol-bac-estimator/meta.ts) — Widmark & Watson TBW models, meal curve, legal limit table & clearance band SVG | EN, VI |
 | <a id="idea-366"></a>366 | Pregnancy Due Date & Trimester Milestone Calculator | [Covered](../src/apps/pregnancy-due-date-calculator/meta.ts) — LMP/Conception/IVF/Ultrasound modes, 15 milestones, fetal growth SVG & .ics export | EN, VI |
 | <a id="idea-367"></a>367 | Ovulation & Cycle Calendar (100% Local Private) | Idea | Not built |
 | <a id="idea-368"></a>368 | Baby Growth Percentile Reference Tracker | Idea | Not built |
