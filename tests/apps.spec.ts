@@ -2740,6 +2740,49 @@ test('wifi-qr-card-maker smoke', async ({ page }) => {
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Live Card Preview');
 });
+
+test('uuid-ulid-bulk-generator smoke', async ({ page }) => {
+  await open(page, '/uuid-ulid-bulk-generator');
+  await expect(page.locator('body')).toContainText('Generator settings');
+});
+
+test('css-minifier-beautifier smoke', async ({ page }) => {
+  await open(page, '/css-minifier-beautifier');
+  await expect(page.locator('body')).toContainText('Stats & savings');
+});
+
+test('vo2-max-estimator smoke', async ({ page }) => {
+  await open(page, '/vo2-max-estimator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Estimated Aerobic Fitness');
+});
+
+test('mulch-gravel-topsoil-calculator smoke', async ({ page }) => {
+  await open(page, '/mulch-gravel-topsoil-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Site bed diagram & depth profile');
+});
+
+test('privacy-terms-template-generator smoke', async ({ page }) => {
+  await open(page, '/privacy-terms-template-generator');
+  await expect(page.locator('body')).toContainText('Template only — not legal advice');
+});
+
+test('net-worth-tracker smoke', async ({ page }) => {
+  await open(page, '/net-worth-tracker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Net worth trajectory');
+});
+
+test('png-to-ico-favicon-generator smoke', async ({ page }) => {
+  await open(page, '/png-to-ico-favicon-generator');
+  await expect(page.locator('body')).toContainText('Multi-Size Live Preview');
+});
+
+test('pdf-page-splitter smoke', async ({ page }) => {
+  await open(page, '/pdf-page-splitter');
+  await expect(page.locator('body')).toContainText('Try 8-page demo PDF');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
