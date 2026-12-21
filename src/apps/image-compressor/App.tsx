@@ -31,9 +31,11 @@ export default function App({ lang, ui }: AppProps) {
     let output = '';
     const timer = setTimeout(async () => {
       let bmp: ImageBitmap | undefined;
+      let decoded = false;
       let tooLarge = false;
       try {
         bmp = await createImageBitmap(file);
+        decoded = true;
         if (cancelled) return;
         const original = bmp.width + ' × ' + bmp.height;
         tooLarge = bmp.width * bmp.height > maxPixels;
@@ -59,7 +61,10 @@ export default function App({ lang, ui }: AppProps) {
         output = URL.createObjectURL(blob);
         setResult({ url: output, bytes: blob.size, width, height, original });
       } catch {
-        if (!cancelled) setError(tooLarge ? ui.errorMegapixels : ui.errorEncode);
+        // A file the browser cannot decode is a format problem, not an encoding one.
+        if (!cancelled) {
+          setError(!decoded ? ui.errorFormat : tooLarge ? ui.errorMegapixels : ui.errorEncode);
+        }
       } finally {
         bmp?.close();
       }

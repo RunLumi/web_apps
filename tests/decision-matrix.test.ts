@@ -135,6 +135,40 @@ test('serializeMatrix and parseMatrix round-trip worked example, Unicode, and bo
   assert.deepEqual(parseMatrix(encodedUnicode), unicodeBoundary);
 });
 
+test('share links round-trip the largest form-valid matrix with long CJK names and decimals', () => {
+  // 3-byte UTF-8 names at the 60-unit limit, plus scores and weights with many decimal digits.
+  const heavy: MatrixState = {
+    criteria: Array.from({ length: MAX_CRITERIA }, (_, i) => ({
+      id: `c${i + 1}`,
+      name: '中'.repeat(MAX_LABEL),
+      weight: 1 + i * 0.9 + 1 / 3,
+    })),
+    options: Array.from({ length: MAX_OPTIONS }, (_, i) => ({
+      id: `o${i + 1}`,
+      name: '文'.repeat(MAX_LABEL),
+      scores: Array.from({ length: MAX_CRITERIA }, (_, j) =>
+        Math.min(MAX_SCORE, ((i + 1) * (j + 1)) / 9.7),
+      ),
+    })),
+  };
+
+  const encoded = serializeMatrix(heavy);
+  assert.ok(encoded.length <= MAX_HASH_LENGTH, `share link is ${encoded.length} characters`);
+  assert.deepEqual(parseMatrix(encoded), heavy);
+});
+
+test('serializeMatrix never cuts an emoji in half at the 60-unit name limit', () => {
+  const state: MatrixState = {
+    criteria: [{ id: 'c1', name: 'x'.repeat(MAX_LABEL - 1) + '😀', weight: 5 }],
+    options: [{ id: 'o1', name: '😀'.repeat(40), scores: [7] }],
+  };
+
+  const decoded = parseMatrix(serializeMatrix(state));
+  assert.ok(decoded);
+  assert.equal(decoded.criteria[0].name, 'x'.repeat(MAX_LABEL - 1));
+  assert.equal(decoded.options[0].name, '😀'.repeat(MAX_LABEL / 2));
+});
+
 test('serializeMatrix strips non-allowlisted properties from runtime objects', () => {
   const polluted = {
     criteria: [{ id: 'c1', name: 'Cost', weight: 5, extra: 'drop-me' }],

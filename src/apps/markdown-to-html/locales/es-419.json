@@ -1,0 +1,45 @@
+{
+  "name": "Markdown a HTML limpio",
+  "title": "Convierte Markdown en HTML limpio y seguro contra XSS en tu navegador",
+  "summary": "Previsualiza Markdown de forma segura y exporta HTML semántico y limpio.",
+  "description": "Escribe o pega Markdown para ver encabezados, listas de tareas, bloques de código y tablas GFM ya renderizados. Luego copia o descarga HTML limpio con los scripts sin procesar escapados.",
+  "keywords": "markdown html convertidor vista previa sanitizar gfm tabla lista de tareas exportar",
+  "steps": [
+    "Pega o escribe Markdown de hasta 500,000 caracteres, con encabezados, listas, bloques de código y tablas GFM con barras verticales.",
+    "Elige si quieres añadir ID a los encabezados o envolver la salida en un documento HTML5 independiente.",
+    "Revisa la vista previa renderizada o el código HTML, y luego copia el marcado o descarga un archivo .html."
+  ],
+  "example": "Si escribes \"# Notas del proyecto\" seguido de \"Envía **seguro** [docs](https://runlumi.app).\" con IDs de encabezado activados, la salida es <h1 id=\"notas-del-proyecto\">Notas del proyecto</h1> y <p>Envía <strong>seguro</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 encabezado, 6 palabras).",
+  "faqs": [
+    {
+      "q": "¿Cómo se gestionan las etiquetas HTML sin procesar y los enlaces no seguros?",
+      "a": "Todos los caracteres HTML sin procesar (&, <, >, comillas) dentro del texto Markdown se convierten en entidades, así que <script>, <iframe> o los atributos onerror no pueden ejecutarse. Los enlaces e imágenes solo permiten https://, http://, mailto:, fragmentos # y rutas relativas que empiezan con /. Las URL javascript:, data: y vbscript: se eliminan."
+    },
+    {
+      "q": "¿Qué funciones de Markdown y GFM son compatibles?",
+      "a": "Encabezados (# a ######) con ID opcionales, negrita, cursiva, tachado, código en línea, bloques de código delimitados, citas, listas ordenadas y no ordenadas, listas de tareas GFM (- [x] y - [ ]), tablas con alineación de columnas y líneas horizontales."
+    },
+    {
+      "q": "¿Mi Markdown sale de esta pestaña del navegador?",
+      "a": "No. El análisis, la vista previa segura del árbol de sintaxis y la exportación a HTML se ejecutan localmente en tu navegador, sin peticiones de red."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Código fuente de Markdown",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "# Encabezado\n\nEscribe **Markdown** aquí...",
+    "headingIds": "Añadir atributos id a los encabezados",
+    "fullDocument": "Envolver en un documento HTML5 independiente",
+    "outputHeading": "Salida HTML",
+    "previewTab": "Vista previa renderizada",
+    "htmlTab": "Código HTML",
+    "headings": "encabezados",
+    "words": "palabras",
+    "bytes": "bytes",
+    "emptyPrompt": "Escribe o pega Markdown para ver la vista previa y exportar HTML limpio.",
+    "errorLimit": "La entrada supera el límite de 500,000 caracteres.",
+    "sample": "# Resumen del proyecto\n\nEscribe notas **limpias** y *legibles* con [Lumi](https://runlumi.app).\n\n- [x] Escapar el HTML sin procesar\n- [ ] Exportar un `.html` independiente\n\n```ts\nconst safe = true;\n```\n\n| Función | Estado |\n| :--- | :---: |\n| Tablas | Listo |\n| Enlaces | Filtrados |"
+  }
+}

@@ -137,7 +137,7 @@ test('image compression produces a real resized JPEG with no uploads', async ({ 
   await page
     .locator('input[type=file]')
     .setInputFiles({ name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('invalid') });
-  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveText('Choose a JPEG, PNG or WebP up to 20 MB.');
   await expect(page.locator('.preview img')).toHaveCount(0);
 });
 test('JSON worker validates, converts and exports local data', async ({ page }) => {

@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Apps web",
+    "skipToContent": "Saltar al contenido",
+    "homeAria": "Inicio de Lumi Web Apps",
+    "navAria": "Navegación",
+    "privacy": "Privacidad",
+    "privacyFooter": "Privacidad",
+    "licenses": "Licencias",
+    "saved": "Guardadas",
+    "savedApps": "Apps guardadas",
+    "language": "Idioma",
+    "chooseLanguage": "Elige un idioma",
+    "searchLanguages": "Buscar idiomas…",
+    "close": "Cerrar",
+    "tierLabels": {
+      "1": "Principales globales",
+      "2": "Regionales",
+      "3": "Mundiales",
+      "4": "Más idiomas"
+    },
+    "privacyDialog": {
+      "title": "¿Qué se queda aquí?",
+      "p1": "Tus archivos, textos y cálculos se quedan en esta pestaña. Lumi sirve el sitio a través de Cloudflare. Al cargar una página se envían solicitudes web normales, incluida tu dirección IP y la ruta de la página. Cada página de /webapps/ usa Google Analytics para contar visitas, salvo que tu navegador envíe la señal Global Privacy Control (GPC) o Do Not Track (DNT). Las páginas que se envían a analíticas omiten los valores de consulta y de fragmento. Google puede usar cookies y procesar datos del dispositivo y de uso.",
+      "p2": "Solo los identificadores de las apps guardadas y la preferencia de diseño usan el almacenamiento local. Bórralos quitando marcadores y restableciendo la vista, o borrando los datos del sitio. Otras páginas de este dominio comparten el mismo almacenamiento del navegador.",
+      "p3": "Un enlace de configuración compartido incluye la configuración que se muestra. Cualquiera que tenga ese enlace puede leerla. Las copias al portapapeles y las descargas quedan bajo tu control."
+    }
+  },
+  "home": {
+    "heading": "Herramientas cotidianas",
+    "title": "Herramientas gratuitas en el navegador para tareas diarias",
+    "tagline": "Apps web gratuitas que funcionan en tu navegador. Sin registro y sin subir archivos.",
+    "categorySuffix": " Trabaja localmente en tu navegador, gratis.",
+    "pageSuffix": " · Página "
+  },
+  "directory": {
+    "allApps": "Todas las apps",
+    "allAppsShort": "Todas",
+    "searchLabel": "Buscar en todas las apps",
+    "searchPlaceholder": "Busca apps o tareas…",
+    "clearSearch": "Borrar búsqueda",
+    "categoriesAria": "Categorías",
+    "gridView": "Vista en cuadrícula",
+    "listView": "Vista en lista",
+    "savedApps": "Apps guardadas",
+    "searchResults": "Resultados de búsqueda",
+    "showAll": "Mostrar todas",
+    "indexError": "No se puede cargar el índice de búsqueda.",
+    "retry": "Reintentar",
+    "noSavedTitle": "Todavía no hay apps guardadas",
+    "noSavedBody": "Selecciona un marcador para guardar una app en este navegador.",
+    "noResultsTitle": "No hay apps que coincidan",
+    "noResultsBody": "Prueba con una frase más corta o con un tipo de archivo.",
+    "appsAria": "Apps",
+    "showMore": "Mostrar más",
+    "prev": "Atrás",
+    "next": "Siguiente"
+  },
+  "tool": {
+    "breadcrumbsAria": "Ruta de navegación",
+    "allApps": "Todas las apps",
+    "enableJs": "Activa JavaScript para usar esta app.",
+    "processedLocally": "Procesado en tu dispositivo",
+    "howToUse": "Cómo usarla",
+    "example": "Ejemplo",
+    "faq": "Preguntas frecuentes",
+    "relatedApps": "Apps relacionadas"
+  },
+  "controls": {
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copySettingsLink": "Copiar enlace de configuración",
+    "copyManually": "Copiar manualmente",
+    "download": "Descargar",
+    "start": "Iniciar",
+    "pause": "Pausar",
+    "startAgain": "Iniciar de nuevo",
+    "reset": "Restablecer",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "saveApp": "Guardar app",
+    "removeFromSaved": "Quitar de guardadas",
+    "saveError": "No se pudo guardar. Revisa la configuración de almacenamiento de tu navegador."
+  },
+  "footer": {
+    "tagline": "Herramientas privadas y locales que funcionan directamente en tu pestaña. Sin registro y sin subir archivos.",
+    "toolsLabel": "herramientas",
+    "languagesCountLabel": "idiomas",
+    "localOnly": "Primero local",
+    "categoriesHeading": "Categorías",
+    "popularHeading": "Herramientas destacadas",
+    "resourcesHeading": "Recursos",
+    "languagesHeading": "Idiomas",
+    "moreLanguages": "Más idiomas",
+    "sitemap": "Mapa del sitio",
+    "localeSitemap": "Mapa del sitio del idioma",
+    "lastBuilt": "Última compilación",
+    "copyright": "Lumi Web Apps"
+  }
+}
