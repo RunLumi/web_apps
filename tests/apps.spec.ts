@@ -2549,6 +2549,54 @@ test('Daily water intake calculator renders hydration stack and bottle gauge', a
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Drinking fluid needed');
 });
+
+test('Student loan refinance calculator renders trajectory chart and comparison', async ({ page }) => {
+  await open(page, '/student-loan-refinance-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Undergrad Federal Mix');
+});
+
+test('Ideal gas law calculator renders isotherm curves and gas solver', async ({ page }) => {
+  await open(page, '/ideal-gas-law-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Van der Waals real gas');
+});
+
+test('Shift work schedule generator renders shift mix SVG and calendar grid', async ({ page }) => {
+  await open(page, '/shift-work-schedule-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Full coverage');
+});
+
+test('Keyword permutation combiner renders scale chart and generated keywords', async ({ page }) => {
+  await open(page, '/keyword-permutation-combiner');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('SaaS SEO Long-Tail');
+});
+
+test('Hearing frequency range test renders spectrum SVG and safety notice', async ({ page }) => {
+  await open(page, '/hearing-frequency-range-test');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('NOT a medical audiogram');
+});
+
+test('Mouse polling rate checker renders time-series chart and demo traces', async ({ page }) => {
+  await open(page, '/mouse-polling-rate-checker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Gaming 1000 Hz');
+});
+
+test('PDF booklet imposition maker renders sheet preview SVG and duplex banner', async ({ page }) => {
+  await open(page, '/pdf-booklet-imposition-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Download Imposed PDF');
+});
+
+test('Rich text to Markdown converter renders byte-anatomy SVG and samples', async ({ page }) => {
+  await open(page, '/rich-text-to-markdown');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Google Docs Draft');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
