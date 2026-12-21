@@ -270,7 +270,7 @@ test('RS256 & ES256 SPKI PEM offline verification succeeds for valid signatures 
   const rsaSig = await crypto.subtle.sign(
     { name: 'RSASSA-PKCS1-v1_5' },
     rsaPair.privateKey,
-    utf8Encode(`${rsaHeader}.${rsaPayload}`),
+    new Uint8Array(utf8Encode(`${rsaHeader}.${rsaPayload}`)),
   );
   const rsaToken = `${rsaHeader}.${rsaPayload}.${base64UrlEncodeBytes(new Uint8Array(rsaSig))}`;
   const rsaOk = await verifyJwtSignature(parseJwt(rsaToken), {
@@ -291,7 +291,7 @@ test('RS256 & ES256 SPKI PEM offline verification succeeds for valid signatures 
   const ecSig = await crypto.subtle.sign(
     { name: 'ECDSA', hash: 'SHA-256' },
     ecPair.privateKey,
-    utf8Encode(`${ecHeader}.${ecPayload}`),
+    new Uint8Array(utf8Encode(`${ecHeader}.${ecPayload}`)),
   );
   const ecToken = `${ecHeader}.${ecPayload}.${base64UrlEncodeBytes(new Uint8Array(ecSig))}`;
   const ecOk = await verifyJwtSignature(parseJwt(ecToken), {
