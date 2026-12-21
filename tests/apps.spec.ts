@@ -3139,6 +3139,47 @@ test('voice-memo-recorder smoke', async ({ page }) => {
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Auto-Trim Silence');
 });
+
+test('pdf-text-extractor smoke', async ({ page }) => {
+  await open(page, '/pdf-text-extractor');
+  await expect(page.locator('body')).toContainText('Source PDF');
+});
+
+test('heic-to-jpg-png-converter smoke', async ({ page }) => {
+  await open(page, '/heic-to-jpg-png-converter');
+  await expect(page.locator('body')).toContainText('Generate Demo Sample Images');
+});
+
+test('video-mute-audio-remover smoke', async ({ page }) => {
+  await open(page, '/video-mute-audio-remover');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Container & Track Inspector');
+});
+
+test('video-frame-extractor smoke', async ({ page }) => {
+  await open(page, '/video-frame-extractor');
+  await expect(page.locator('body')).toContainText('Capture Current Frame');
+});
+
+test('screen-webcam-recorder smoke', async ({ page }) => {
+  await open(page, '/screen-webcam-recorder');
+  await expect(page.locator('body')).toContainText('Screen + Webcam PiP');
+});
+
+test('speech-to-text-dictation-pad smoke', async ({ page }) => {
+  await open(page, '/speech-to-text-dictation-pad');
+  await expect(page.locator('body')).toContainText('Dictation Setup');
+});
+
+test('latex-equation-previewer smoke', async ({ page }) => {
+  await open(page, '/latex-equation-previewer');
+  await expect(page.locator('body')).toContainText('Formula library');
+});
+
+test('qr-barcode-scanner smoke', async ({ page }) => {
+  await open(page, '/qr-barcode-scanner');
+  await expect(page.locator('body')).toContainText('Forensic Payload Inspector');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
