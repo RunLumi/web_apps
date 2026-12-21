@@ -2962,6 +2962,51 @@ test('cashflow-runway-sheet smoke', async ({ page }) => {
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Cash balance & runway curve');
 });
+
+test('clothing-shoe-size-converter smoke', async ({ page }) => {
+  await open(page, '/clothing-shoe-size-converter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('International equivalents');
+});
+
+test('coast-barista-fire-calculator smoke', async ({ page }) => {
+  await open(page, '/coast-barista-fire-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Coast FIRE number today');
+});
+
+test('chrome-extension-icon-generator smoke', async ({ page }) => {
+  await open(page, '/chrome-extension-icon-generator');
+  await expect(page.locator('body')).toContainText('Live Chrome Browser Mockups');
+});
+
+test('touch-typing-speed-test smoke', async ({ page }) => {
+  await open(page, '/touch-typing-speed-test');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('QWERTY Keyboard Error Heatmap');
+});
+
+test('image-target-kb-compressor smoke', async ({ page }) => {
+  await open(page, '/image-target-kb-compressor');
+  await expect(page.locator('body')).toContainText('Compression search log');
+});
+
+test('retirement-swr-simulator smoke', async ({ page }) => {
+  await open(page, '/retirement-swr-simulator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('4-Rate Safe Withdrawal Comparison');
+});
+
+test('avif-to-jpg-png-converter smoke', async ({ page }) => {
+  await open(page, '/avif-to-jpg-png-converter');
+  await expect(page.locator('body')).toContainText('Generate Demo Sample Images');
+});
+
+test('printable-flashcard-sheet-maker smoke', async ({ page }) => {
+  await open(page, '/printable-flashcard-sheet-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Spanish Travel Basics');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
