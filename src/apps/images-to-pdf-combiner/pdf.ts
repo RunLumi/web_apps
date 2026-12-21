@@ -314,7 +314,7 @@ export async function buildCombinedPdf(
           thickness: 0.5,
           color: ruleColor,
           lineCap: LineCapStyle.Butt,
-          borderDashArray: [2, 3],
+          dashArray: [2, 3],
         });
       }
       const counterRaw = labels.pageCounterTemplate

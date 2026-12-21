@@ -1279,7 +1279,7 @@ function buildPrintableSheetCanvas(
 }
 
 export default function App({ lang, ui, common }: AppProps) {
-  const dir = getLocale(lang).rtl ? 'rtl' : 'ltr';
+  const dir = getLocale(lang).dir;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const stageCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const stageWrapRef = useRef<HTMLDivElement | null>(null);
