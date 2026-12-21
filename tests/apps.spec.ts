@@ -2309,6 +2309,54 @@ test('SAFE note cap table calculator renders ownership charts and waterfall', as
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Typical YC Seed');
 });
+
+test('Flooring, tile & grout calculator renders scaled layout SVG and shopping list', async ({ page }) => {
+  await open(page, '/flooring-tile-grout-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Sanded grout');
+});
+
+test('YouTube thumbnail safe-zone checker renders live canvas and feed previews', async ({ page }) => {
+  await open(page, '/youtube-thumbnail-safe-zone');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Spec & quality audit');
+});
+
+test('Freelance quote PDF maker renders templates and optional add-ons', async ({ page }) => {
+  await open(page, '/freelance-quote-pdf-maker');
+  await expect(page.locator('body')).toContainText('Studio Minimal');
+  await expect(page.locator('body')).toContainText('Download PDF');
+});
+
+test('BMI & waist-to-height calculator renders spectrum gauge and risk matrix', async ({ page }) => {
+  await open(page, '/bmi-waist-height-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('WHO Asian-Pacific');
+});
+
+test('Browser & phone mockup generator renders live demo canvas and frames', async ({ page }) => {
+  await open(page, '/browser-phone-mockup-generator');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('macOS Browser (Light)');
+});
+
+test('Etsy fee & profit calculator renders revenue waterfall and break-even solver', async ({ page }) => {
+  await open(page, '/etsy-fee-profit-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Reverse target price solver');
+});
+
+test('HTML entity encoder/decoder renders distribution chart and reference sheet', async ({ page }) => {
+  await open(page, '/html-entity-encoder-decoder');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Reference Sheet (248)');
+});
+
+test('Photo collage grid maker renders demo bento canvas and layouts', async ({ page }) => {
+  await open(page, '/photo-collage-grid-maker');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Bento Editorial');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
