@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 236 |
+| Published apps | 244 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 236 |
-| Ideas without a mapped shipped app | 264 |
+| Ideas related to shipped apps | 244 |
+| Ideas without a mapped shipped app | 256 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -263,6 +263,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Seamless geometric tile pattern maker | [/seamless-tile-pattern-maker](https://runlumi.app/webapps/seamless-tile-pattern-maker) · [manifest](../src/apps/seamless-tile-pattern-maker/meta.ts) | Design & CSS | Published | EN, VI | [#230](#idea-230) |
 | Printable music staff & tab PDF | [/music-staff-tab-sheet-maker](https://runlumi.app/webapps/music-staff-tab-sheet-maker) · [manifest](../src/apps/music-staff-tab-sheet-maker/meta.ts) | PDF & documents | Published | EN, VI | [#46](#idea-46) |
 | Fair coin flip, lottery & raffle | [/coin-lottery-raffle-picker](https://runlumi.app/webapps/coin-lottery-raffle-picker) · [manifest](../src/apps/coin-lottery-raffle-picker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#478](#idea-478) |
+| Cornell notes editor & PDF printer | [/cornell-notes-pdf-generator](https://runlumi.app/webapps/cornell-notes-pdf-generator) · [manifest](../src/apps/cornell-notes-pdf-generator/meta.ts) | PDF & documents | Published | EN, VI | [#434](#idea-434) |
+| CSS specificity calculator & arena | [/css-specificity-calculator](https://runlumi.app/webapps/css-specificity-calculator) · [manifest](../src/apps/css-specificity-calculator/meta.ts) | Design & CSS | Published | EN, VI | [#237](#idea-237) |
+| Music key & scale chord finder | [/music-scale-chord-finder](https://runlumi.app/webapps/music-scale-chord-finder) · [manifest](../src/apps/music-scale-chord-finder/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#139](#idea-139) |
+| Email subject & spam-word checker | [/email-subject-spam-checker](https://runlumi.app/webapps/email-subject-spam-checker) · [manifest](../src/apps/email-subject-spam-checker/meta.ts) | Text & writing | Published | EN, VI | [#288](#idea-288) |
+| SVG path visualizer & simplifier | [/svg-path-visualizer-simplifier](https://runlumi.app/webapps/svg-path-visualizer-simplifier) · [manifest](../src/apps/svg-path-visualizer-simplifier/meta.ts) | Images & graphics | Published | EN, VI | [#85](#idea-85) |
+| IPA phonetic keyboard & chart | [/ipa-phonetic-keyboard-chart](https://runlumi.app/webapps/ipa-phonetic-keyboard-chart) · [manifest](../src/apps/ipa-phonetic-keyboard-chart/meta.ts) | Text & writing | Published | EN, VI | [#441](#idea-441) |
+| Printable grid & wireframe paper | [/printable-grid-wireframe-paper](https://runlumi.app/webapps/printable-grid-wireframe-paper) · [manifest](../src/apps/printable-grid-wireframe-paper/meta.ts) | PDF & documents | Published | EN, VI | [#247](#idea-247) |
+| Spaced-repetition flashcards (SM-2) | [/spaced-repetition-flashcards](https://runlumi.app/webapps/spaced-repetition-flashcards) · [manifest](../src/apps/spaced-repetition-flashcards/meta.ts) | Timers & productivity | Published | EN, VI | [#433](#idea-433) |
 
 ## Idea backlog
 
@@ -368,7 +376,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-82"></a>82 | SVG to High-Res PNG / JPG Converter | [Covered](../src/apps/svg-to-png-converter/meta.ts) — safe sanitized SVG rasterizer with 1×–8× scale/custom dimensions, padding, PNG/JPG/WebP, and Data URL copy | EN, VI |
 | <a id="idea-83"></a>83 | Raster PNG / JPG to SVG Vector Tracer | [Covered](../src/apps/raster-to-svg-tracer/meta.ts) — sub-pixel Marching Squares, RDP simplification, Chaikin smoothing, monochrome & multi-layer color SVG tracing | EN, VI |
 | <a id="idea-84"></a>84 | SVG Color Replacer & Bulk Recolorer | [Covered](../src/apps/svg-color-replacer/meta.ts) — Covered by the shipped context-aware SVG color replacer (hex/RGB/named, `currentColor`, grayscale, invert, atomic swap & safe Blob preview). | EN, VI in existing tool |
-| <a id="idea-85"></a>85 | SVG Path Visualizer & Coordinate Simplifier | Idea | Not built |
+| <a id="idea-85"></a>85 | SVG Path Visualizer & Coordinate Simplifier | [Covered](../src/apps/svg-path-visualizer-simplifier/meta.ts) — full SVG d parser, Bézier handles SVG, abs↔rel & RDP simplifier | EN, VI |
 | <a id="idea-86"></a>86 | App Store & Play Store App Icon Pack Resizer | Idea | Not built |
 | <a id="idea-87"></a>87 | Chrome Extension Icon Set Generator | Idea | Not built |
 | <a id="idea-88"></a>88 | Open Graph (OG) & Twitter Card Image Maker | Idea | Not built |
@@ -427,7 +435,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-136"></a>136 | Microphone Input Test & Live Decibel Meter | Idea | Not built |
 | <a id="idea-137"></a>137 | Webcam Resolution, FPS & Lighting Checker | Idea | Not built |
 | <a id="idea-138"></a>138 | Audio Waveform / Spectrum Image Exporter | Idea | Not built |
-| <a id="idea-139"></a>139 | Music Key & Scale Chord Finder (Interactive Piano) | Idea | Not built |
+| <a id="idea-139"></a>139 | Music Key & Scale Chord Finder (Interactive Piano) | [Covered](../src/apps/music-scale-chord-finder/meta.ts) — 2-octave playable piano SVG, 14 scales, chords & Circle of Fifths | EN, VI |
 | <a id="idea-140"></a>140 | Guitar Fretboard Scale & Chord Visualizer | [Covered](../src/apps/guitar-fretboard-visualizer/meta.ts) — interactive SVG fretboard with 12 scales, 11 chords, 7 tunings, position windows, and Web Audio plucking | EN, VI |
 | <a id="idea-141"></a>141 | Circle of Fifths Interactive Explorer | Idea | Not built |
 | <a id="idea-142"></a>142 | Transpose Song Chords Up/Down Semitones | [Covered](../src/apps/chord-transposer/meta.ts) — Covered by the shipped Chord transposer | EN, VI in existing tool |
@@ -535,7 +543,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-234"></a>234 | Responsive Viewport Breakpoint Previewer | Idea | Not built |
 | <a id="idea-235"></a>235 | Golden Ratio Layout & Spacing Calculator | Idea | Not built |
 | <a id="idea-236"></a>236 | Design Token Exporter (CSS Variables / JSON / Tailwind) | Idea | Not built |
-| <a id="idea-237"></a>237 | CSS Specificity Calculator & Selector Comparator | Idea | Not built |
+| <a id="idea-237"></a>237 | CSS Specificity Calculator & Selector Comparator | [Covered](../src/apps/css-specificity-calculator/meta.ts) — Selectors Level 4 parser, 12-rule arena & token breakdown | EN, VI |
 | <a id="idea-238"></a>238 | CSS Minifier & Unminifier / Beautifier | Idea | Not built |
 | <a id="idea-239"></a>239 | HTML Table to Responsive CSS Card Converter | Idea | Not built |
 | <a id="idea-240"></a>240 | Email-Safe Inline CSS Button Generator | [Covered](../src/apps/email-button-generator/meta.ts) — Covered by the shipped email-safe inline CSS button generator (bulletproof table + Outlook VML, WCAG contrast, HTML export). | EN, VI in existing tool |
@@ -545,7 +553,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-244"></a>244 | CSS Text-Shadow & Neon Glow Generator | [Covered](../src/apps/css-text-shadow/meta.ts) — Covered by the shipped CSS text shadow generator | EN, VI in existing tool |
 | <a id="idea-245"></a>245 | CSS Glass / Frost Blur Backdrop Tester | [Covered](../src/apps/css-glassmorphism-generator/meta.ts) — 8 presets, 5 backdrops + upload, WCAG composited text contrast check, CSS/`@supports`/Tailwind/HTML export | EN, VI |
 | <a id="idea-246"></a>246 | CSS Accordion & Pure-CSS Tabs Code Generator | Idea | Not built |
-| <a id="idea-247"></a>247 | Printable Grid / Wireframe Paper Generator | Idea | Not built |
+| <a id="idea-247"></a>247 | Printable Grid / Wireframe Paper Generator | [Covered](../src/apps/printable-grid-wireframe-paper/meta.ts) — 8 vector PDF templates (graph, dot, iso, hex, lined, wireframes) | EN, VI |
 | <a id="idea-248"></a>248 | Isometric CSS Cube & 3D Transform Playground | [Covered](../src/apps/css-3d-cube-playground/meta.ts) — pointer-drag 3D CSS box orbit, 8 presets, exact `matrix3d()` readout, explode faces, CSS/HTML export | EN, VI |
 | <a id="idea-249"></a>249 | Print CSS (`@media print`) Margin & Page-Break Simulator | [Covered](../src/apps/print-css-page-simulator/meta.ts) — A4/Letter pagination simulator with @page & @media print CSS | EN, VI |
 | <a id="idea-250"></a>250 | Icon Stroke-Width & Visual Balance Comparator | Idea | Not built |
@@ -591,7 +599,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-285"></a>285 | Heading Hierarchy (`H1`–`H6`) Outline Extractor from HTML | Idea | Not built |
 | <a id="idea-286"></a>286 | Social Media Character Limit Checker (X, LinkedIn, Threads, Bluesky) | [Covered](../src/apps/social-char-counter/meta.ts) — 9-platform weighted counter (`t.co`, graphemes, SMS segments), entity extractor, and `1/N` thread splitter | EN, VI |
 | <a id="idea-287"></a>287 | LinkedIn / Instagram Bold & Bullet Post Formatter | Idea | Not built |
-| <a id="idea-288"></a>288 | Email Subject Line Length & Spam-Word Checker | Idea | Not built |
+| <a id="idea-288"></a>288 | Email Subject Line Length & Spam-Word Checker | [Covered](../src/apps/email-subject-spam-checker/meta.ts) — 4-client inbox preview, 148 spam triggers & A/B comparator | EN, VI |
 | <a id="idea-289"></a>289 | Cold Email Reading-Grade & Jargon Trimmer | Idea | Not built |
 | <a id="idea-290"></a>290 | Podcast / Video Script Word-Count-to-Minute Calculator | Idea | Not built |
 | <a id="idea-291"></a>291 | Novel / NaNoWriMo Daily Word Goal Pacer | Idea | Not built |
@@ -751,15 +759,15 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-430"></a>430 | DNA to RNA Transcription & Amino Acid Codon Translator | [Covered](../src/apps/dna-rna-codon-translator/meta.ts) — 64-codon table, 6-frame ORF finder, GC%/Tm & AA chart | EN, VI |
 | <a id="idea-431"></a>431 | APA / MLA / Chicago Citation Generator (Manual Form) | [Covered](../src/apps/citation-generator/meta.ts) — Covered by the shipped Citation generator | EN, VI in existing tool |
 | <a id="idea-432"></a>432 | BibTeX Formatter & Citation Key Cleaner | Idea | Not built |
-| <a id="idea-433"></a>433 | Local Spaced-Repetition Flashcard Deck (Import/Export CSV) | Idea | Not built |
-| <a id="idea-434"></a>434 | Cornell Notes Template Editor & PDF Printer | Idea | Not built |
+| <a id="idea-433"></a>433 | Local Spaced-Repetition Flashcard Deck (Import/Export CSV) | [Covered](../src/apps/spaced-repetition-flashcards/meta.ts) — SM-2 scheduler, CSV/Anki TSV/JSON backup & 14-day forecast SVG | EN, VI |
+| <a id="idea-434"></a>434 | Cornell Notes Template Editor & PDF Printer | [Covered](../src/apps/cornell-notes-pdf-generator/meta.ts) — blank pack & typed notes editor with lazy vector pdf-lib export | EN, VI |
 | <a id="idea-435"></a>435 | Touch Typing Speed (WPM) & Accuracy Test | Idea | Not built |
 | <a id="idea-436"></a>436 | Code Typing Speed Test (JS/Python/Rust Snippets) | Idea | Not built |
 | <a id="idea-437"></a>437 | Mental Math Speed Drill (Customizable Operations) | Idea | Not built |
 | <a id="idea-438"></a>438 | Multiplication Table & Times-Table Quiz Trainer | Idea | Not built |
 | <a id="idea-439"></a>439 | Blind Map / Country & Capital Geography Quiz | Idea | Not built |
 | <a id="idea-440"></a>440 | Braille Visual Translator & Learning Chart | [Covered](../src/apps/braille-translator/meta.ts) — Covered by the shipped Braille translator | EN, VI in existing tool |
-| <a id="idea-441"></a>441 | International Phonetic Alphabet (IPA) Keyboard & Chart | Idea | Not built |
+| <a id="idea-441"></a>441 | International Phonetic Alphabet (IPA) Keyboard & Chart | [Covered](../src/apps/ipa-phonetic-keyboard-chart/meta.ts) — consonant/vowel trapezoid composer, Unicode & X-SAMPA converter | EN, VI |
 | <a id="idea-442"></a>442 | Kana (Hiragana/Katakana) & Hangul Character Trainer | Idea | Not built |
 | <a id="idea-443"></a>443 | Romanization / Diacritics Stripper for Multilingual Text | [Covered](../src/apps/diacritics-stripper/meta.ts) — Covered by the shipped Diacritics Stripper | EN, VI in existing tool |
 | <a id="idea-444"></a>444 | LaTeX Equation Live Previewer & PNG/SVG Exporter | Idea | Not built |

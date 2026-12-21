@@ -1845,6 +1845,46 @@ test('coin lottery raffle picker renders coin SVG and switches modes', async ({ 
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Lottery Numbers');
 });
+test('cornell notes pdf generator renders live SVG page preview', async ({ page }) => {
+  await open(page, '/cornell-notes-pdf-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Cornell');
+});
+test('css specificity calculator ranks selector arena and renders chart SVG', async ({ page }) => {
+  await open(page, '/css-specificity-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Winner');
+});
+test('music scale chord finder renders playable piano and circle of fifths', async ({ page }) => {
+  await open(page, '/music-scale-chord-finder');
+  await expect(page.locator('svg[role="group"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Circle of Fifths');
+});
+test('email subject spam checker renders 4-client inbox preview', async ({ page }) => {
+  await open(page, '/email-subject-spam-checker');
+  await expect(page.locator('body')).toContainText('Gmail');
+  await expect(page.locator('body')).toContainText('Outlook');
+});
+test('svg path visualizer simplifier renders anatomy SVG and byte stats', async ({ page }) => {
+  await open(page, '/svg-path-visualizer-simplifier');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Bounding');
+});
+test('ipa phonetic keyboard chart renders symbol composer and X-SAMPA', async ({ page }) => {
+  await open(page, '/ipa-phonetic-keyboard-chart');
+  await expect(page.locator('body')).toContainText('X-SAMPA');
+  await expect(page.locator('body')).toContainText('U+');
+});
+test('printable grid wireframe paper renders live SVG preview', async ({ page }) => {
+  await open(page, '/printable-grid-wireframe-paper');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('PDF');
+});
+test('spaced repetition flashcards renders SM-2 study deck and forecast SVG', async ({ page }) => {
+  await open(page, '/spaced-repetition-flashcards');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('SM-2');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
