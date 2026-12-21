@@ -168,7 +168,7 @@ describe('favicon-tab-previewer adaptive SVG & escaping', () => {
         assert.ok(svg.startsWith('<svg '));
         assert.ok(svg.endsWith('</svg>'));
         assert.ok(svg.includes('@media (prefers-color-scheme:dark)'));
-        assert.ok(svgToDataUri(svg).startsWith('data:image/svg+xml,'));
+        assert.ok(svgToDataUri(svg).startsWith('data:image/svg+xml;charset=utf-8,'));
       }
     }
   });

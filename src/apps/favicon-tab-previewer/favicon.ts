@@ -520,7 +520,7 @@ export function svgToDataUri(svg: string): string {
     .replaceAll('%3A', ':')
     .replaceAll('%2F', '/')
     .replaceAll('%22', "'");
-  return `data:image/svg+xml,${encoded}`;
+  return `data:image/svg+xml;charset=utf-8,${encoded}`;
 }
 
 export function invertColorForDark(hex: string): string {
