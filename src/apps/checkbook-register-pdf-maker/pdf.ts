@@ -767,6 +767,7 @@ export async function generateRegisterPdf(
       color: white,
     });
     drawTextRight(
+      page,
       truncateToWidth(labels.colPayment.toUpperCase(), cols.pay.w - 6, hs, true),
       cols.pay.x,
       cols.pay.w,
@@ -787,6 +788,7 @@ export async function generateRegisterPdf(
       white,
     );
     drawTextRight(
+      page,
       truncateToWidth(labels.colDeposit.toUpperCase(), cols.dep.w - 6, hs, true),
       cols.dep.x,
       cols.dep.w,
@@ -797,6 +799,7 @@ export async function generateRegisterPdf(
       4,
     );
     drawTextRight(
+      page,
       truncateToWidth(labels.colBalance.toUpperCase(), cols.bal.w - 6, hs, true),
       cols.bal.x,
       cols.bal.w,

@@ -551,7 +551,7 @@ function tokenizeHtml(input: string): { tokens: HtmlToken[]; strippedTagCount: n
   while (i < len) {
     const ch = input[i];
 
-    if (state === 'RAW_SKIP') {
+    if (rawSkipTag !== '') {
       if (ch === '<' && input[i + 1] === '/') {
         const closePrefix = `</${rawSkipTag}`;
         const slice = input.slice(i, i + closePrefix.length).toLowerCase();
