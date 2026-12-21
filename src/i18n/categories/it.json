@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF e documenti",
+    "h1": "PDF e documenti",
+    "title": "Strumenti gratuiti e locali per PDF e documenti",
+    "summary": "Unisci, dividi, comprimi e ispeziona i file PDF senza caricare nulla.",
+    "description": "Modifica, unisci, dividi e ottimizza i file PDF direttamente nel browser. Nessun caricamento e risultati immediati."
+  },
+  "images": {
+    "name": "Immagini e grafica",
+    "h1": "Immagini e grafica",
+    "title": "Strumenti gratuiti nel browser per immagini e foto",
+    "summary": "Comprimi, ridimensiona e converti le foto in locale, sul tuo dispositivo.",
+    "description": "Comprimi, ridimensiona e converti immagini JPEG, PNG e WebP direttamente nel browser, senza caricare nemmeno una foto."
+  },
+  "audio-video": {
+    "name": "Audio, video e sottotitoli",
+    "h1": "Audio, video e sottotitoli",
+    "title": "Strumenti gratuiti nel browser per audio, video e sottotitoli",
+    "summary": "Sincronizza i sottotitoli ed elabora i file multimediali in locale, nella scheda.",
+    "description": "Sincronizza i sottotitoli SRT e ispeziona o modifica file audio e video direttamente nel browser, senza caricamenti."
+  },
+  "files": {
+    "name": "File e archivi",
+    "h1": "File e archivi",
+    "title": "Utilità gratuite nel browser per file e archivi",
+    "summary": "Ispeziona, dividi e prepara file locali senza lasciare il browser.",
+    "description": "Lavora in privato con archivi, checksum e file strutturati all'interno della scheda del browser."
+  },
+  "text": {
+    "name": "Testo e scrittura",
+    "h1": "Testo e scrittura",
+    "title": "Strumenti gratuiti per testo, formattazione e scrittura",
+    "summary": "Conta, pulisci, confronta e formatta il testo in locale. Le statistiche del sito contano le visite alle pagine, non il contenuto degli strumenti.",
+    "description": "Analizza, pulisci, confronta e trasforma testo semplice e Markdown direttamente nel browser."
+  },
+  "developer": {
+    "name": "Sviluppo e dati",
+    "h1": "Sviluppo e dati",
+    "title": "Strumenti per sviluppatori e flussi di lavoro con i dati",
+    "summary": "Converti JSON in CSV, formatta i dati e verifica i pattern in locale.",
+    "description": "Converti dati strutturati come JSON e CSV, codifica i valori e analizza i formati per sviluppatori, in privato in questa scheda."
+  },
+  "design": {
+    "name": "Design e CSS",
+    "h1": "Design e CSS",
+    "title": "Generatori gratuiti di CSS e di elementi di design",
+    "summary": "Regola ombre, colori e regole di layout con anteprime in tempo reale.",
+    "description": "Genera box-shadow CSS pulite, palette di colori e token visivi con anteprima immediata nel browser."
+  },
+  "calculators": {
+    "name": "Calcolatori e matematica",
+    "h1": "Calcolatori e matematica",
+    "title": "Calcolatori gratuiti e pianificatori di split",
+    "summary": "Pianifica i passaggi di gara, le finanze e i numeri di tutti i giorni con formule chiare.",
+    "description": "Calcola il passo di corsa, gli split, le percentuali e altri dati pratici in locale, con formule trasparenti."
+  },
+  "converters": {
+    "name": "Convertitori di unità e tempo",
+    "h1": "Convertitori di unità e tempo",
+    "title": "Convertitori gratuiti di unità, misure e tempo",
+    "summary": "Converti unità, fusi orari e basi numeriche con precisione nel browser.",
+    "description": "Conversioni rapide e precise di unità, date e fusi orari, eseguite in locale con una formattazione adatta alla lingua."
+  },
+  "productivity": {
+    "name": "Timer e produttività",
+    "h1": "Timer e produttività",
+    "title": "Timer gratuiti per la concentrazione e strumenti di gruppo",
+    "summary": "Cronometra una sessione di concentrazione o dividi un gruppo in squadre equilibrate.",
+    "description": "Avvia timer silenziosi per la concentrazione, organizza squadre equilibrate e semplifica le giornate senza account."
+  },
+  "security": {
+    "name": "Sicurezza e privacy",
+    "h1": "Sicurezza e privacy",
+    "title": "Strumenti gratuiti di sicurezza e privacy lato client",
+    "summary": "Genera password, hash e token locali senza richieste di rete.",
+    "description": "Crea password robuste, calcola gli hash dei file e rimuovi i metadati interamente sul tuo dispositivo."
+  },
+  "everyday": {
+    "name": "Quotidiano e stile di vita",
+    "h1": "Quotidiano e stile di vita",
+    "title": "Aiuti quotidiani e calcolatori di ricette",
+    "summary": "Prepara il caffè pour-over e risolvi le attività di ogni giorno con misure precise.",
+    "description": "Misura le ricette del caffè pour-over e semplifica le piccole routine quotidiane direttamente nel browser."
+  }
+}

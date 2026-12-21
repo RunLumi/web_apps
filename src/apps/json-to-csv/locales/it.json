@@ -1,0 +1,37 @@
+{
+  "name": "Da JSON a CSV",
+  "title": "Converti un array JSON in CSV nel tuo browser",
+  "summary": "Appiattisci il JSON annidato in una tabella pronta per il foglio di calcolo.",
+  "description": "Incolla un oggetto JSON o un array di record. Visualizza in anteprima le colonne ed esporta il CSV con virgole o punti e virgola, tutto in questa scheda.",
+  "keywords": "json csv converti convertitore excel foglio di calcolo oggetti annidati appiattisci array tabella separatore",
+  "steps": [
+    "Incolla un JSON fino a 2 MB. Usa un oggetto o un array di oggetti.",
+    "Scegli il separatore e controlla le prime righe per individuare le colonne annidate.",
+    "Copia il CSV o scarica un file UTF-8. Mantieni attiva la protezione dalle formule per i testi di cui non sei sicuro."
+  ],
+  "example": "L'oggetto {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} produce due colonne, city.name e days. La lista resta in una sola cella.",
+  "faqs": [
+    {
+      "q": "Cosa può cambiare durante la conversione?",
+      "a": "I valori mancanti e i null diventano celle vuote. I punti letterali nelle chiavi vengono preceduti da una barra rovesciata. Racchiudi tra virgolette gli ID lunghi per conservarne tutte le cifre. La protezione dalle formule fa precedere il testo a rischio da un apostrofo. Importa le colonne sensibili come testo nel tuo foglio di calcolo."
+    }
+  ],
+  "ui": {
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "delimiter": "Separatore",
+    "comma": "Virgola",
+    "semicolon": "Punto e virgola",
+    "guardFormulas": "Proteggi dalle formule dei fogli di calcolo",
+    "previewHeading": "Anteprima CSV",
+    "errorLimit": "Limiti: 2 MB, 20.000 righe, 200 colonne, 250.000 celle e 32 livelli di annidamento.",
+    "errorShape": "Usa record con almeno una colonna e numeri finiti.",
+    "errorWorker": "Il browser non è riuscito ad avviare il convertitore. Ricarica la pagina e riprova.",
+    "errorInvalid": "JSON non valido. Controlla virgolette, virgole e parentesi.",
+    "rows": "righe",
+    "columns": "colonne",
+    "firstFiveRows": "Prime 5 righe",
+    "converting": "Conversione in corso…",
+    "emptyPrompt": "Incolla un JSON per iniziare."
+  }
+}

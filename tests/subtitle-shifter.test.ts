@@ -1,0 +1,30 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { shift } from '../src/apps/subtitle-shifter/shift.ts';
+
+const cue = '1\n00:00:01,000 --> 00:00:02,000\nHi';
+
+test('offsets accept exactly 24 hours in either direction and reject one millisecond more', () => {
+  assert.equal(shift(cue, 86_400_000).text, '1\r\n24:00:01,000 --> 24:00:02,000\r\nHi\r\n');
+  const dropped = shift(cue, -86_400_000);
+  assert.equal(dropped.removed, 1);
+  assert.equal(dropped.text, '');
+  assert.throws(() => shift(cue, 86_400_001), /offset/);
+  assert.throws(() => shift(cue, -86_400_001), /offset/);
+  assert.throws(() => shift(cue, Number.NaN), /offset/);
+});
+
+test('the 1 MB limit counts UTF-8 bytes, so 500,001 two-byte characters are rejected', () => {
+  assert.throws(() => shift('é'.repeat(500_001), 0), /size/);
+  assert.throws(() => shift('1\n00:00:01,000 --> 00:00:02,000\n' + 'a'.repeat(1_000_000), 0), /size/);
+});
+
+test('a cue that ends exactly at zero is removed, while one ending 1 ms later is clipped', () => {
+  const exact = shift(cue, -2000);
+  assert.equal(exact.removed, 1);
+  assert.equal(exact.clipped, 0);
+  const oneMoreMillisecond = shift(cue, -1999);
+  assert.equal(oneMoreMillisecond.removed, 0);
+  assert.equal(oneMoreMillisecond.clipped, 1);
+  assert.equal(oneMoreMillisecond.text, '1\r\n00:00:00,000 --> 00:00:00,001\r\nHi\r\n');
+});

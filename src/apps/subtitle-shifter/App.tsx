@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { shift } from './shift';
 import { Download } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
@@ -13,6 +13,7 @@ export default function App({ ui, common }: AppProps) {
   const [offset, setOffset] = useState('-750');
   const [approved, setApproved] = useState(false);
   const [fileError, setFileError] = useState(false);
+  const reviewId = useId();
 
   const out = useMemo(() => {
     if (!source.trim()) return null;
@@ -28,6 +29,7 @@ export default function App({ ui, common }: AppProps) {
     setOffset(value);
   }
   const valid = typeof out === 'object' && out;
+  const result = !fileError && valid ? valid : null;
   const errors: Record<string, string> = {
     offset: ui.errorOffset,
     size: ui.errorSize,
@@ -83,46 +85,57 @@ export default function App({ ui, common }: AppProps) {
           ))}
         </div>
       </div>
-      <div className="panel stack" aria-live="polite">
+      <div className="panel stack">
         <h2>{ui.shiftedHeading}</h2>
-        {fileError ? (
-          <p role="alert">{ui.errorFile}</p>
-        ) : typeof out === 'string' ? (
-          <p role="alert">{errors[out] || errors.format}</p>
-        ) : (
-          out && (
-            <>
+        {/* The live region stays small: only the summary or the error is announced, not the whole preview. */}
+        <div aria-live="polite">
+          {fileError ? (
+            <p role="alert">{ui.errorFile}</p>
+          ) : typeof out === 'string' ? (
+            <p role="alert">{errors[out] || errors.format}</p>
+          ) : (
+            result && (
               <p className="meta">
-                {out.count} {ui.cues} · {out.removed} {ui.removed} · {out.clipped} {ui.clipped}
+                {ui.cues}: {result.count} · {ui.removed}: {result.removed} · {ui.clipped}:{' '}
+                {result.clipped}
               </p>
-              {out.changes.length > 0 && (
-                <div className="stack">
-                  <strong>{ui.review}</strong>
-                  <pre tabIndex={0} dir="ltr" style={{ maxHeight: '12rem', overflow: 'auto' }}>
-                    {out.changes
-                      .map(
-                        ({ id, before, after }) =>
-                          '#' + id + '  ' + before + '\n→ ' + (after ?? ui.dropped),
-                      )
-                      .join('\n\n')}
-                  </pre>
-                  {out.count ? (
-                    <label className="check">
-                      <input
-                        type="checkbox"
-                        checked={approved}
-                        onChange={(e) => setApproved(e.target.checked)}
-                      />
-                      {ui.approve}
-                    </label>
-                  ) : (
-                    <p role="alert">{ui.empty}</p>
-                  )}
-                </div>
-              )}
-              {out.count > 0 && <pre>{out.preview}</pre>}
-            </>
-          )
+            )
+          )}
+        </div>
+        {result && (
+          <>
+            {result.changes.length > 0 && (
+              <div className="stack">
+                <strong id={reviewId}>{ui.review}</strong>
+                <pre
+                  aria-labelledby={reviewId}
+                  tabIndex={0}
+                  dir="ltr"
+                  style={{ maxHeight: '12rem', overflow: 'auto' }}
+                >
+                  {result.changes
+                    .map(
+                      ({ id, before, after }) =>
+                        '#' + id + '  ' + before + '\n→ ' + (after ?? ui.dropped),
+                    )
+                    .join('\n\n')}
+                </pre>
+                {result.count ? (
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={approved}
+                      onChange={(e) => setApproved(e.target.checked)}
+                    />
+                    {ui.approve}
+                  </label>
+                ) : (
+                  <p role="alert">{ui.empty}</p>
+                )}
+              </div>
+            )}
+            {result.count > 0 && <pre>{result.preview}</pre>}
+          </>
         )}
         <div>
           <Download

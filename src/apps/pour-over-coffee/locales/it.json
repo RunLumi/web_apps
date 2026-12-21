@@ -1,0 +1,34 @@
+{
+  "name": "Caffè pour-over",
+  "title": "Calcolatore del rapporto per il caffè pour-over e timer di estrazione",
+  "summary": "Calcola l'acqua in peso e il tempo di ogni versamento.",
+  "description": "Imposta la dose di caffè e il rapporto con l'acqua per ottenere una ricetta in quattro versamenti. Segui le letture cumulative della bilancia con un timer di estrazione di tre minuti.",
+  "keywords": "timer pour over v60 filtro caffè estrazione grammi bloom rapporto ricetta",
+  "steps": [
+    "Pesa il caffè macinato a secco e inserisci la dose in grammi.",
+    "Scegli i grammi d'acqua per ogni grammo di caffè. Azzera la bilancia con il dripper già posizionato.",
+    "Avvia il timer mentre versi l'acqua. Versa finché la bilancia non raggiunge ogni valore indicato, senza azzerarla di nuovo."
+  ],
+  "example": "Con 20 g di caffè e un rapporto 1 a 16, usa 320 g d'acqua. Fermati a 60 g, 160 g, 240 g e 320 g sulla bilancia.",
+  "faqs": [
+    {
+      "q": "Questo calcolo prevede il peso nella mia tazza?",
+      "a": "I valori indicati misurano l'acqua che aggiungi. Il caffè trattiene una parte dell'acqua. Questi tempi sono una ricetta di partenza. Lo scolamento reale dipende da macinatura, filtro e tecnica."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Caffè macinato (g)",
+    "waterPerGram": "Acqua per grammo (g)",
+    "water": "acqua",
+    "time": "Tempo",
+    "add": "Aggiungi",
+    "scale": "Bilancia",
+    "errorRange": "Inserisci da 5 a 100 grammi.",
+    "brewTime": "Tempo di estrazione",
+    "drain": "Lascia scolare le ultime gocce",
+    "pourTo": "Versa fino a ",
+    "complete": "Ricetta completata",
+    "bloom": "Bagna il caffè (bloom)",
+    "pourStep": "Versamento "
+  }
+}

@@ -2,17 +2,21 @@ import { useState } from 'react';
 import type { AppProps } from '../../lib/model';
 import { ClockControls, Range } from '../../components/Controls';
 import { useClock } from '../../lib/clock';
+import { formatNumber } from '../../lib/i18n/format';
 import { time } from '../../lib/time';
 import { recipe } from './recipe';
 
 const starts = [0, 45, 90, 135];
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
   const [grams, setGrams] = useState('20');
   const [ratio, setRatio] = useState(16);
   const targets = recipe(Number(grams), ratio);
   const clock = useClock(180000);
   const index = starts.findLastIndex((s) => clock.elapsed >= s * 1000);
+  // Weights and ratios follow the locale's separators, for example 16,5 in Italian or German.
+  const weight = (n: number) => formatNumber(lang, n);
+  const ratioText = (n: number) => formatNumber(lang, n, { maximumFractionDigits: 1 });
 
   return (
     <div className="split">
@@ -37,6 +41,7 @@ export default function App({ ui, common }: AppProps) {
           min={10}
           max={22}
           step={0.5}
+          format={ratioText}
           onChange={(n) => {
             setRatio(n);
             clock.reset();
@@ -45,7 +50,7 @@ export default function App({ ui, common }: AppProps) {
         {targets ? (
           <>
             <h2>
-              {targets[3]} g {ui.water} · 1∶{ratio}
+              {weight(targets[3])} g {ui.water} · 1∶{ratioText(ratio)}
             </h2>
             <table>
               <thead>
@@ -59,8 +64,8 @@ export default function App({ ui, common }: AppProps) {
                 {targets.map((n, i) => (
                   <tr key={i} className={!clock.done && i === index ? 'active' : ''}>
                     <td>{time(starts[i])}</td>
-                    <td>+{n - (targets[i - 1] || 0)} g</td>
-                    <td>{n} g</td>
+                    <td>+{weight(n - (targets[i - 1] || 0))} g</td>
+                    <td>{weight(n)} g</td>
                   </tr>
                 ))}
               </tbody>
@@ -80,7 +85,7 @@ export default function App({ ui, common }: AppProps) {
         {targets && (
           <>
             <h2 aria-live="polite">
-              {clock.done ? ui.drain : ui.pourTo + targets[index] + ' g'}
+              {clock.done ? ui.drain : ui.pourTo + weight(targets[index]) + ' g'}
             </h2>
             <p>
               {clock.done
