@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 292 |
+| Published apps | 300 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 292 |
-| Ideas without a mapped shipped app | 208 |
+| Ideas related to shipped apps | 300 |
+| Ideas without a mapped shipped app | 200 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -319,6 +319,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | NDA template PDF generator | [/nda-template-pdf-generator](https://runlumi.app/webapps/nda-template-pdf-generator) · [manifest](../src/apps/nda-template-pdf-generator/meta.ts) | PDF & documents | Published | EN, VI | [#42](#idea-42) |
 | Favicon dark/light tab previewer | [/favicon-tab-previewer](https://runlumi.app/webapps/favicon-tab-previewer) · [manifest](../src/apps/favicon-tab-previewer/meta.ts) | Design & CSS | Published | EN, VI | [#241](#idea-241) |
 | CSS scrollbar styler generator | [/css-scrollbar-styler-generator](https://runlumi.app/webapps/css-scrollbar-styler-generator) · [manifest](../src/apps/css-scrollbar-styler-generator/meta.ts) | Design & CSS | Published | EN, VI | [#225](#idea-225) |
+| Gamepad stick drift & deadzone tester | [/gamepad-stick-drift-tester](https://runlumi.app/webapps/gamepad-stick-drift-tester) · [manifest](../src/apps/gamepad-stick-drift-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#459](#idea-459) |
+| Docker Compose visual builder | [/docker-compose-visual-builder](https://runlumi.app/webapps/docker-compose-visual-builder) · [manifest](../src/apps/docker-compose-visual-builder/meta.ts) | Developer & data | Published | EN, VI | [#182](#idea-182) |
+| TOML to JSON / YAML converter | [/toml-json-yaml-converter](https://runlumi.app/webapps/toml-json-yaml-converter) · [manifest](../src/apps/toml-json-yaml-converter/meta.ts) | Developer & data | Published | EN, VI | [#159](#idea-159) |
+| Boolean truth table generator | [/boolean-truth-table-generator](https://runlumi.app/webapps/boolean-truth-table-generator) · [manifest](../src/apps/boolean-truth-table-generator/meta.ts) | Calculators | Published | EN, VI | [#445](#idea-445) |
+| Halftone dot & CMYK rosette studio | [/halftone-dot-effect-generator](https://runlumi.app/webapps/halftone-dot-effect-generator) · [manifest](../src/apps/halftone-dot-effect-generator/meta.ts) | Images & graphics | Published | EN, VI | [#98](#idea-98) |
+| Custom FPS crosshair generator | [/fps-crosshair-generator](https://runlumi.app/webapps/fps-crosshair-generator) · [manifest](../src/apps/fps-crosshair-generator/meta.ts) | Design & CSS | Published | EN, VI | [#453](#idea-453) |
+| HIIT / Tabata interval timer | [/hiit-tabata-interval-timer](https://runlumi.app/webapps/hiit-tabata-interval-timer) · [manifest](../src/apps/hiit-tabata-interval-timer/meta.ts) | Timers & productivity | Published | EN, VI | [#480](#idea-480) |
+| Readability score checker | [/readability-score-checker](https://runlumi.app/webapps/readability-score-checker) · [manifest](../src/apps/readability-score-checker/meta.ts) | Text & writing | Published | EN, VI | [#253](#idea-253) |
 
 ## Idea backlog
 
@@ -437,7 +445,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-95"></a>95 | Alignment Chart (3x3) Image Maker | Idea | Not built |
 | <a id="idea-96"></a>96 | Custom Bingo Card Image & PDF Generator | Idea | Not built |
 | <a id="idea-97"></a>97 | Printable Flashcard Sheet Image Maker | Idea | Not built |
-| <a id="idea-98"></a>98 | Stereogram / Halftone Dot Effect Image Generator | Idea | Not built |
+| <a id="idea-98"></a>98 | Stereogram / Halftone Dot Effect Image Generator | [Covered](../src/apps/halftone-dot-effect-generator/meta.ts) — Mono/duotone/4-plate CMYK rosette (15°/75°/0°/45°), Bayer dither & vector SVG | EN, VI |
 | <a id="idea-99"></a>99 | Sprite Sheet Packer & CSS Coordinate Generator | [Covered](../src/apps/sprite-sheet-packer-generator/meta.ts) — Guillotine/Shelf/Grid packer, POT sizing, edge extrude & CSS/SCSS/JSON atlas | EN, VI |
 | <a id="idea-100"></a>100 | Sprite Sheet Slicer into Individual Frames | Idea | Not built |
 
@@ -508,7 +516,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-156"></a>156 | CSV to JSON / SQL Insert Statement Converter | [Covered](../src/apps/csv-to-json-sql/meta.ts) — RFC 4180 CSV/TSV parser, type inference, JSON array/matrix/keyed and multi-dialect SQL INSERT/DDL output | EN, VI |
 | <a id="idea-157"></a>157 | CSV Column Filter, Deduplicator & Sorter (Large Local Files) | [Covered](../src/apps/csv-filter-dedupe-sorter/meta.ts) — RFC 4180 filter/dedupe/sort pipeline, column profiler, funnel SVG & 20 MB upload | EN, VI |
 | <a id="idea-158"></a>158 | YAML to JSON & JSON to YAML Converter | [Covered](../src/apps/yaml-json-converter/meta.ts) — Zero-dep YAML 1.2 parser/serializer, anchors/merges, Norway check & type-mix SVG | EN, VI |
-| <a id="idea-159"></a>159 | TOML to JSON / YAML Converter | Idea | Not built |
+| <a id="idea-159"></a>159 | TOML to JSON / YAML Converter | [Covered](../src/apps/toml-json-yaml-converter/meta.ts) — Zero-dep TOML v1.0.0 parser, JSON/YAML bidirectional, RFC 3339 dates & SVG chart | EN, VI |
 | <a id="idea-160"></a>160 | XML to JSON Formatter & Validator | [Covered](../src/apps/xml-json-formatter-validator/meta.ts) — Zero-dep XML 1.0 validator, XML↔JSON, minify/format & node-mix SVG chart | EN, VI |
 | <a id="idea-161"></a>161 | SQL Formatter & Beautifier (Postgres/MySQL/SQLite) | [Covered](../src/apps/sql-formatter-beautifier/meta.ts) — 3-dialect tokenizer, CTE pretty printer, minifier & linter | EN, VI |
 | <a id="idea-162"></a>162 | JWT Decoder & Expiration Inspector (Offline) | Idea | Not built |
@@ -531,7 +539,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-179"></a>179 | cURL Command to Fetch / Axios / Python Requests Converter | Idea | Not built |
 | <a id="idea-180"></a>180 | `.env` File Parser, Validator & Example Masker | [Covered](../src/apps/env-file-validator/meta.ts) — dotenv parser, linter, `.env.example` masker, JSON/Docker/Shell export, and template diff comparator | EN, VI |
 | <a id="idea-181"></a>181 | `.gitignore` Stack File Generator | [Covered](../src/apps/gitignore-generator/meta.ts) — Covered by the shipped `.gitignore` generator (30 curated stacks, combo presets, dedupe & `.env.example`-safe rules). | EN, VI in existing tool |
-| <a id="idea-182"></a>182 | `docker-compose.yml` Visual Builder & Validator | Idea | Not built |
+| <a id="idea-182"></a>182 | `docker-compose.yml` Visual Builder & Validator | [Covered](../src/apps/docker-compose-visual-builder/meta.ts) — Multi-service Compose builder, security linter, .env extractor & topology SVG | EN, VI |
 | <a id="idea-183"></a>183 | Nginx / Caddy Reverse Proxy Config Generator | [Covered](../src/apps/reverse-proxy-config/meta.ts) — Covered by the shipped Nginx & Caddy reverse proxy config generator (HTTPS/HSTS, WebSocket, security headers, extra routes & injection guards). | EN, VI in existing tool |
 | <a id="idea-184"></a>184 | Content-Security-Policy (CSP) Header Builder | Idea | Not built |
 | <a id="idea-185"></a>185 | CORS Header Debugger & Config Generator | [Covered](../src/apps/cors-header-debugger/meta.ts) — Fetch/CORS preflight verdict engine, 6 traps/presets, `curl` test command, and 6 server config generators | EN, VI |
@@ -612,7 +620,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ---: | --- | --- | --- |
 | <a id="idea-251"></a>251 | Real-Time Word, Character & Sentence Counter | [Covered](../src/apps/word-counter/meta.ts) — Covered by the shipped real-time word/character/sentence counter (UTF-8 bytes, keyword density & platform character gauges). | EN, VI in existing tool |
 | <a id="idea-252"></a>252 | Reading Time & Speaking Time Estimator | [Covered](../src/apps/reading-time-calculator/meta.ts) — Covered by the shipped reading & speaking time estimator (text & word-count modes, WPM sliders, target budget & comparison table). | EN, VI in existing tool |
-| <a id="idea-253"></a>253 | Readability Score Checker (Flesch-Kincaid / Gunning Fog) | Idea | Not built |
+| <a id="idea-253"></a>253 | Readability Score Checker (Flesch-Kincaid / Gunning Fog) | [Covered](../src/apps/readability-score-checker/meta.ts) — 6 readability formulas, Hemingway highlighter, Flesch gauge & rhythm SVGs | EN, VI |
 | <a id="idea-254"></a>254 | Case Converter (Title, Sentence, camelCase, snake_case, kebab-case) | [Covered](../src/apps/text-case-converter/meta.ts) — 16 editorial & dev transforms, AP/Chicago/APA Title Case, acronym preservation, Vietnamese transliteration, batch mode | EN, VI |
 | <a id="idea-255"></a>255 | Remove Duplicate Lines & Sort List Alphabetically | [Covered](../src/apps/dedupe-sort-lines/meta.ts) — Covered by the shipped Dedupe & sort lines tool | EN, VI in existing tool |
 | <a id="idea-256"></a>256 | Remove Extra Spaces, Tabs & Blank Line Breaks | Idea | Not built |
@@ -819,7 +827,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-442"></a>442 | Kana (Hiragana/Katakana) & Hangul Character Trainer | [Covered](../src/apps/kana-hangul-character-trainer/meta.ts) — Hiragana/Katakana/Hangul charts, canvas tracing, Unicode composer & mastery SVG | EN, VI |
 | <a id="idea-443"></a>443 | Romanization / Diacritics Stripper for Multilingual Text | [Covered](../src/apps/diacritics-stripper/meta.ts) — Covered by the shipped Diacritics Stripper | EN, VI in existing tool |
 | <a id="idea-444"></a>444 | LaTeX Equation Live Previewer & PNG/SVG Exporter | Idea | Not built |
-| <a id="idea-445"></a>445 | Truth Table Generator for Boolean Logic Expressions | Idea | Not built |
+| <a id="idea-445"></a>445 | Truth Table Generator for Boolean Logic Expressions | [Covered](../src/apps/boolean-truth-table-generator/meta.ts) — Quine-McCluskey SOP, Gray K-Map (2–4 vars), equivalence check & CSV/MD/LaTeX | EN, VI |
 | <a id="idea-446"></a>446 | Venn Diagram (2-Set & 3-Set) SVG Maker | Idea | Not built |
 | <a id="idea-447"></a>447 | Unit Converter Suite (Length/Mass/Volume/Pressure/Torque/Energy) | Idea | Not built |
 | <a id="idea-448"></a>448 | Paper Size Comparator (A0–A8, B-Series, ANSI, Arch) | [Covered](../src/apps/paper-size-comparator/meta.ts) — 38 ISO/US/Arch/Photo sizes, proportional SVG overlay, DPI pixel & GSM weight calculator, CSV export | EN, VI |
@@ -832,13 +840,13 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ---: | --- | --- | --- |
 | <a id="idea-451"></a>451 | FPS Mouse Sensitivity Converter (Valorant, CS2, Apex, Overwatch) | [Covered](../src/apps/fps-sensitivity-converter/meta.ts) — exact yaw conversion across 12 FPS titles, cross-DPI scaling, mousepad fit SVG, CSV export | EN, VI |
 | <a id="idea-452"></a>452 | eDPI & cm/360 Mouse Sensitivity Calculator | [Covered](../src/apps/edpi-sensitivity-calculator/meta.ts) — Covered by the shipped eDPI & cm/360 sensitivity calculator (8 FPS games, cross-game conversion & desk-pad scale). | EN, VI in existing tool |
-| <a id="idea-453"></a>453 | Custom FPS Crosshair Previewer & Code Exporter | Idea | Not built |
+| <a id="idea-453"></a>453 | Custom FPS Crosshair Previewer & Code Exporter | [Covered](../src/apps/fps-crosshair-generator/meta.ts) — 5-map contrast stage, CS2 share-code codec, Valorant profile & SVG overlay | EN, VI |
 | <a id="idea-454"></a>454 | Aim & Reaction Time (ms) Benchmark Test | [Covered](../src/apps/aim-reaction-time-benchmark/meta.ts) — Visual reaction ms + 30-target aim grid, log-normal bell SVG & CSV export | EN, VI |
 | <a id="idea-455"></a>455 | Click Speed Test (CPS — 1s/5s/10s) | [Covered](../src/apps/click-speed-cps-tester/meta.ts) — 1s–60s CPS/CPM/jitter/bounce analyzer, live ripple pad & CPS timeline SVG curve | EN, VI |
 | <a id="idea-456"></a>456 | Mouse Double-Click Fault & Scroll Wheel Tester | Idea | Not built |
 | <a id="idea-457"></a>457 | Mouse Polling Rate (Hz) Live Checker | Idea | Not built |
 | <a id="idea-458"></a>458 | Mechanical Keyboard Key Rollover & Ghosting Tester | [Covered](../src/apps/keyboard-rollover-tester/meta.ts) — ANSI/TKL/60% matrix, NKRO/chatter detector & QA report | EN, VI |
-| <a id="idea-459"></a>459 | Gamepad / Controller Stick Drift & Deadzone Tester | Idea | Not built |
+| <a id="idea-459"></a>459 | Gamepad / Controller Stick Drift & Deadzone Tester | [Covered](../src/apps/gamepad-stick-drift-tester/meta.ts) — Gamepad API + simulator, 8-sector circularity ring SVG, deadzone & rumble test | EN, VI |
 | <a id="idea-460"></a>460 | Monitor Dead Pixel & Backlight Bleed Fullscreen Tester | [Covered](../src/apps/monitor-pixel-bleed-tester/meta.ts) — 12-pattern fullscreen QA suite, 3×3 defect map & report export | EN, VI |
 | <a id="idea-461"></a>461 | Screen Refresh Rate (Hz) & Frame Skipping Visual Test | [Covered](../src/apps/screen-refresh-rate-tester/meta.ts) — rAF Hz/jitter/drop analyzer, canvas motion clarity bench & telemetry SVG graph | EN, VI |
 | <a id="idea-462"></a>462 | Screen Resolution, Viewport & Pixel Density (PPI) Detector | [Covered](../src/apps/viewport-ppi-resolution-detector/meta.ts) — Live viewport/DPR/gamut/breakpoint telemetry, Retina PPI math & frame comparison SVG | EN, VI |
@@ -859,7 +867,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-477"></a>477 | Secret Santa / Gift Exchange Pair Generator (Encrypted Links) | Idea | Not built |
 | <a id="idea-478"></a>478 | Fair Coin Flip, Lottery Number & Weighted Raffle Picker | [Covered](../src/apps/coin-lottery-raffle-picker/meta.ts) — zero-bias CSPRNG coin batch, lottery presets & weighted raffle | EN, VI |
 | <a id="idea-479"></a>479 | Aesthetic Pomodoro Timer with Task List (LocalStorage) | [Related](../src/apps/focus-timer/meta.ts) — Related; focus/break timer exists, task list and persistence remain unbuilt | EN, VI in existing tool; remainder not built |
-| <a id="idea-480"></a>480 | HIIT / Tabata Interval Workout Timer with Beeps | Idea | Not built |
+| <a id="idea-480"></a>480 | HIIT / Tabata Interval Workout Timer with Beeps | [Covered](../src/apps/hiit-tabata-interval-timer/meta.ts) — Drift-free ring & timeline SVGs, Web Audio beeps, 6 presets & JSON export | EN, VI |
 | <a id="idea-481"></a>481 | Multi-Stopwatch & Lap Split Recorder (CSV Export) | [Covered](../src/apps/multi-stopwatch-lap-recorder/meta.ts) — 8 monotonic stopwatches, lap stats, SVG chart & CSV | EN, VI |
 | <a id="idea-482"></a>482 | Visual Countdown Timer to Shareable URL Event Date | Idea | Not built |
 | <a id="idea-483"></a>483 | Age Calculator (Exact Years, Months, Days & Next Birthday) | [Covered](../src/apps/exact-age-calculator/meta.ts) — DST-proof Y/M/D, leap policy, 10k-day milestones & planets | EN, VI |

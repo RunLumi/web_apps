@@ -2131,6 +2131,47 @@ test('css scrollbar styler generator renders anatomy SVG and export tabs', async
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Cross-Browser CSS');
 });
+test('gamepad stick drift tester renders drift demo and circularity SVGs', async ({ page }) => {
+  await open(page, '/gamepad-stick-drift-tester');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Deadzone');
+});
+test('docker compose visual builder renders topology SVG and 100/100 stack', async ({ page }) => {
+  await open(page, '/docker-compose-visual-builder');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('compose.yaml');
+});
+test('toml json yaml converter renders live output and structure SVG', async ({ page }) => {
+  await open(page, '/toml-json-yaml-converter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('TOML');
+  await expect(page.locator('body')).toContainText('YAML');
+});
+test('boolean truth table generator renders K-Map and Quine-McCluskey SOP', async ({ page }) => {
+  await open(page, '/boolean-truth-table-generator');
+  await expect(page.locator('body')).toContainText('Karnaugh Map');
+  await expect(page.locator('body')).toContainText('Quine-McCluskey');
+});
+test('halftone dot effect generator renders poster demo canvas and CMYK mode', async ({ page }) => {
+  await open(page, '/halftone-dot-effect-generator');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('CMYK Rosette');
+});
+test('fps crosshair generator renders stage and CS2/Valorant exporters', async ({ page }) => {
+  await open(page, '/fps-crosshair-generator');
+  await expect(page.locator('body')).toContainText('CS2 Console Commands');
+  await expect(page.locator('body')).toContainText('Valorant Profile Code');
+});
+test('hiit tabata interval timer renders ring timer and Tabata preset', async ({ page }) => {
+  await open(page, '/hiit-tabata-interval-timer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Classic Tabata');
+});
+test('readability score checker renders Flesch gauge SVG and 6 formulas', async ({ page }) => {
+  await open(page, '/readability-score-checker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Flesch');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
