@@ -2090,6 +2090,47 @@ test('mental math speed drill renders setup controls and ready SVG chart', async
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Start drill');
 });
+test('eisenhower priority matrix renders 4 quadrants and focus SVG', async ({ page }) => {
+  await open(page, '/eisenhower-priority-matrix');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Do First');
+  await expect(page.locator('body')).toContainText('Schedule');
+});
+test('aim reaction time benchmark renders arena and distribution SVG', async ({ page }) => {
+  await open(page, '/aim-reaction-time-benchmark');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Visual Reaction');
+});
+test('xml json formatter validator validates SOAP preset and renders node mix SVG', async ({ page }) => {
+  await open(page, '/xml-json-formatter-validator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Well-formed XML 1.0');
+});
+test('og social card image maker renders canvas studio and meta tags', async ({ page }) => {
+  await open(page, '/og-social-card-image-maker');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('1200');
+});
+test('rainwater catchment calculator renders flow and 12-month SVGs', async ({ page }) => {
+  await open(page, '/rainwater-catchment-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('114,000');
+});
+test('nda template pdf generator renders live Mutual NDA preview', async ({ page }) => {
+  await open(page, '/nda-template-pdf-generator');
+  await expect(page.locator('body')).toContainText('Mutual NDA');
+  await expect(page.locator('body')).toContainText('Download PDF');
+});
+test('favicon tab previewer renders browser tabs and contrast audit', async ({ page }) => {
+  await open(page, '/favicon-tab-previewer');
+  await expect(page.locator('body')).toContainText('Adaptive badge');
+  await expect(page.locator('body')).toContainText('92');
+});
+test('css scrollbar styler generator renders anatomy SVG and export tabs', async ({ page }) => {
+  await open(page, '/css-scrollbar-styler-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Cross-Browser CSS');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
