@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 404 |
+| Published apps | 412 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 404 |
-| Ideas without a mapped shipped app | 96 |
+| Ideas related to shipped apps | 412 |
+| Ideas without a mapped shipped app | 88 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -431,6 +431,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Net worth tracker (JSON backup) | [/net-worth-tracker](https://runlumi.app/webapps/net-worth-tracker) · [manifest](../src/apps/net-worth-tracker/meta.ts) | Calculators & math | Published | EN, VI | [#349](#idea-349) |
 | PNG to ICO / favicon pack generator | [/png-to-ico-favicon-generator](https://runlumi.app/webapps/png-to-ico-favicon-generator) · [manifest](../src/apps/png-to-ico-favicon-generator/meta.ts) | Unit & time converters | Published | EN, VI | [#55](#idea-55) |
 | Split PDF by page range | [/pdf-page-splitter](https://runlumi.app/webapps/pdf-page-splitter) · [manifest](../src/apps/pdf-page-splitter/meta.ts) | PDF & documents | Published | EN, VI | [#2](#idea-2) |
+| Contractor vs. W-2 offer comparator | [/contractor-vs-w2-comparator](https://runlumi.app/webapps/contractor-vs-w2-comparator) · [manifest](../src/apps/contractor-vs-w2-comparator/meta.ts) | Calculators & math | Published | EN, VI | [#318](#idea-318) |
+| Ratio & proportion solver | [/ratio-proportion-solver](https://runlumi.app/webapps/ratio-proportion-solver) · [manifest](../src/apps/ratio-proportion-solver/meta.ts) | Calculators & math | Published | EN, VI | [#405](#idea-405) |
+| Multiplication table & quiz trainer | [/multiplication-table-trainer](https://runlumi.app/webapps/multiplication-table-trainer) · [manifest](../src/apps/multiplication-table-trainer/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#438](#idea-438) |
+| Pet daily calorie & kibble calculator | [/pet-calorie-kibble-calculator](https://runlumi.app/webapps/pet-calorie-kibble-calculator) · [manifest](../src/apps/pet-calorie-kibble-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#370](#idea-370) |
+| Whitespace & blank line cleaner | [/whitespace-line-cleaner](https://runlumi.app/webapps/whitespace-line-cleaner) · [manifest](../src/apps/whitespace-line-cleaner/meta.ts) | Text & writing | Published | EN, VI | [#256](#idea-256) |
+| Printable rent receipt generator | [/rent-receipt-generator](https://runlumi.app/webapps/rent-receipt-generator) · [manifest](../src/apps/rent-receipt-generator/meta.ts) | PDF & documents | Published | EN, VI | [#40](#idea-40) |
+| Audio volume booster & normalizer | [/audio-volume-normalizer](https://runlumi.app/webapps/audio-volume-normalizer) · [manifest](../src/apps/audio-volume-normalizer/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#104](#idea-104) |
+| Responsive viewport breakpoint previewer | [/viewport-breakpoint-previewer](https://runlumi.app/webapps/viewport-breakpoint-previewer) · [manifest](../src/apps/viewport-breakpoint-previewer/meta.ts) | Design & CSS | Published | EN, VI | [#234](#idea-234) |
 
 ## Idea backlog
 
@@ -486,7 +494,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-37"></a>37 | Purchase Order PDF Builder | [Covered](../src/apps/purchase-order-pdf-builder/meta.ts) — Multi-page vector pdf-lib POs, SKU line items, 4 themes, CSV export & 3 presets | EN, VI |
 | <a id="idea-38"></a>38 | Minimalist ATS Resume PDF Builder (Markdown/Form) | [Covered](../src/apps/ats-resume-builder/meta.ts) — dual Form & Markdown editor, 8 concrete ATS checks, portable JSON drafts, live preview, and lazy `pdf-lib` single-column PDF | EN, VI |
 | <a id="idea-39"></a>39 | Clean Cover Letter Formatter & PDF Exporter | [Covered](../src/apps/cover-letter-pdf-exporter/meta.ts) — 4 editorial templates, cliché & JD keyword checker, signature pad & lazy pdf-lib export | EN, VI |
-| <a id="idea-40"></a>40 | Printable Rent Receipt Generator | Idea | Not built |
+| <a id="idea-40"></a>40 | Printable Rent Receipt Generator | [Covered](../src/apps/rent-receipt-generator/meta.ts) — 1×/2× half-sheet duplicate PDF, line items & balance tracking, EN/VI amount in words, 3 styles, 7 currencies | EN, VI |
 | <a id="idea-41"></a>41 | Bill of Sale Form & PDF Generator | [Covered](../src/apps/bill-of-sale-pdf-generator/meta.ts) — 5 transaction templates, legal amount-to-words, canvas signatures & lazy vector pdf-lib | EN, VI |
 | <a id="idea-42"></a>42 | Non-Disclosure Agreement (NDA) Template Filler | [Covered](../src/apps/nda-template-pdf-generator/meta.ts) — Mutual/One-Way NDA clause builder, canvas signatures & lazy vector pdf-lib export | EN, VI |
 | <a id="idea-43"></a>43 | Contractor W-9 / Simple Timesheet PDF Maker | Idea | Not built |
@@ -560,7 +568,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-101"></a>101 | Browser Audio Trimmer & Cutter (MP3/WAV) | Idea | Not built |
 | <a id="idea-102"></a>102 | Audio Merger / Joiner (Concatenate Tracks) | Idea | Not built |
 | <a id="idea-103"></a>103 | WAV to MP3 / OGG / M4A Client-Side Converter | Idea | Not built |
-| <a id="idea-104"></a>104 | Audio Volume Booster & Peak Normalizer | Idea | Not built |
+| <a id="idea-104"></a>104 | Audio Volume Booster & Peak Normalizer | [Covered](../src/apps/audio-volume-normalizer/meta.ts) — local Web Audio peak/RMS/gain DSP, DC removal, soft-knee limiter, dual waveform SVG, A/B play, 16/24-bit WAV export | EN, VI |
 | <a id="idea-105"></a>105 | Audio Speed & Pitch Changer (Without Distortion) | Idea | Not built |
 | <a id="idea-106"></a>106 | Audio Fade-In / Fade-Out Editor | Idea | Not built |
 | <a id="idea-107"></a>107 | Reverse Audio Clip Generator | Idea | Not built |
@@ -700,7 +708,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-231"></a>231 | Google Fonts Pairing & Live Article Previewer | Idea | Not built |
 | <a id="idea-232"></a>232 | System Font Stack Previewer & Fallback Tester | [Covered](../src/apps/font-stack-previewer/meta.ts) — Covered by the shipped system font stack previewer (12 curated stacks, multilingual/Vietnamese specimens, side-by-side compare & Tailwind v4). | EN, VI in existing tool |
 | <a id="idea-233"></a>233 | Aspect Ratio Calculator & Visual Box Resizer (16:9, 4:5, 21:9) | [Covered](../src/apps/aspect-ratio-calculator/meta.ts) — Covered by the shipped aspect ratio calculator & visual box resizer (linked scaler, even-pixel rounding, crop/letterbox preview & CSS snippet). | EN, VI in existing tool |
-| <a id="idea-234"></a>234 | Responsive Viewport Breakpoint Previewer | Idea | Not built |
+| <a id="idea-234"></a>234 | Responsive Viewport Breakpoint Previewer | [Covered](../src/apps/viewport-breakpoint-previewer/meta.ts) — Tailwind v4/Bootstrap/M3/custom systems, 9 devices, ruler SVG, 4 live reflow templates, CSS snippet export | EN, VI |
 | <a id="idea-235"></a>235 | Golden Ratio Layout & Spacing Calculator | [Covered](../src/apps/golden-ratio-layout-calculator/meta.ts) — φ & 8 harmonic ratios, interactive Fibonacci spiral SVG, modular scale ladder, 2/3-col split simulator, CSS/Tailwind/JSON tokens | EN, VI |
 | <a id="idea-236"></a>236 | Design Token Exporter (CSS Variables / JSON / Tailwind) | [Covered](../src/apps/design-token-exporter/meta.ts) — Semantic alias editor, 8 export formats (W3C/CSS/Tailwind/Swift/Android), live preview & WCAG | EN, VI |
 | <a id="idea-237"></a>237 | CSS Specificity Calculator & Selector Comparator | [Covered](../src/apps/css-specificity-calculator/meta.ts) — Selectors Level 4 parser, 12-rule arena & token breakdown | EN, VI |
@@ -727,7 +735,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-253"></a>253 | Readability Score Checker (Flesch-Kincaid / Gunning Fog) | [Covered](../src/apps/readability-score-checker/meta.ts) — 6 readability formulas, Hemingway highlighter, Flesch gauge & rhythm SVGs | EN, VI |
 | <a id="idea-254"></a>254 | Case Converter (Title, Sentence, camelCase, snake_case, kebab-case) | [Covered](../src/apps/text-case-converter/meta.ts) — 16 editorial & dev transforms, AP/Chicago/APA Title Case, acronym preservation, Vietnamese transliteration, batch mode | EN, VI |
 | <a id="idea-255"></a>255 | Remove Duplicate Lines & Sort List Alphabetically | [Covered](../src/apps/dedupe-sort-lines/meta.ts) — Covered by the shipped Dedupe & sort lines tool | EN, VI in existing tool |
-| <a id="idea-256"></a>256 | Remove Extra Spaces, Tabs & Blank Line Breaks | Idea | Not built |
+| <a id="idea-256"></a>256 | Remove Extra Spaces, Tabs & Blank Line Breaks | [Covered](../src/apps/whitespace-line-cleaner/meta.ts) — 12-step toggleable pipeline, 5 presets, invisible glyph visualizer, paragraph unwrap, before/after KPIs | EN, VI |
 | <a id="idea-257"></a>257 | Find & Replace Text with Regex Support | [Covered](../src/apps/regex-find-replace/meta.ts) — plain/regex find & replace, flags, multi-step rule chains, presets, safe match highlighting, and TXT export | EN, VI |
 | <a id="idea-258"></a>258 | Add Prefix / Suffix to Every Line in Bulk | [Covered](../src/apps/bulk-line-prefix-suffix/meta.ts) — Template tokens, SQL/JS quote escaping, 8 presets, regex filter & delta SVG | EN, VI |
 | <a id="idea-259"></a>259 | Extract All Email Addresses from Raw Text | [Covered](../src/apps/email-address-extractor/meta.ts) — obfuscation decoder, role/disposable filters, domain breakdown table, and TXT/CSV/JSON export | EN, VI |
@@ -794,7 +802,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-315"></a>315 | Options Profit/Loss Payoff Diagram Calculator | [Covered](../src/apps/options-payoff-calculator/meta.ts) — exact piecewise-linear multi-leg payoff solver, 11 strategy presets, SVG diagram, breakevens, and CSV export | EN, VI |
 | <a id="idea-316"></a>316 | Hourly Wage to Annual Salary Converter (with PTO/Holidays) | [Covered](../src/apps/salary-hourly-converter/meta.ts) — Covered by the shipped 7-period salary/hourly converter (unpaid/paid PTO, effective worked rate & CSV export). | EN, VI in existing tool |
 | <a id="idea-317"></a>317 | Freelance Day-Rate & Billable-Hour Calculator | [Covered](../src/apps/freelance-rate-calculator/meta.ts) — Covered by the shipped freelance hourly/day-rate calculator (forward & reverse modes, utilization matrix & CSV export). | EN, VI in existing tool |
-| <a id="idea-318"></a>318 | Contractor vs. W-2 Full-Time Offer Comparator | Idea | Not built |
+| <a id="idea-318"></a>318 | Contractor vs. W-2 Full-Time Offer Comparator | [Covered](../src/apps/contractor-vs-w2-comparator/meta.ts) — Schedule SE, SS cap, QBI/health deductions, exact break-even hourly solver, waterfall & sensitivity SVGs | EN, VI |
 | <a id="idea-319"></a>319 | Startup Equity, Vesting & Dilution Simulator | [Covered](../src/apps/startup-equity-simulator/meta.ts) — 4-yr/1-yr-cliff vesting, multi-round dilution + pool refresh, exit waterfall, 2 SVG charts, CSV export | EN, VI |
 | <a id="idea-320"></a>320 | SAFE Note Post-Money Valuation & Cap Table Calculator | [Covered](../src/apps/safe-note-cap-table-calculator/meta.ts) — YC post-money vs pre-money SAFEs, MFN, option pool shuffle, exit waterfall & CSV | EN, VI |
 | <a id="idea-321"></a>321 | SaaS MRR, ARR, Churn & Runway Forecaster | [Covered](../src/apps/saas-metrics-runway-calculator/meta.ts) — MRR/cash waterfall, GRR/NRR/LTV:CAC/Rule of 40, Default Alive runway, dual SVG chart, CSV export | EN, VI |
@@ -851,7 +859,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-367"></a>367 | Ovulation & Cycle Calendar (100% Local Private) | Idea | Not built |
 | <a id="idea-368"></a>368 | Baby Growth Percentile Reference Tracker | Idea | Not built |
 | <a id="idea-369"></a>369 | Dog & Cat Age to Human Years Calculator | [Covered](../src/apps/pet-age-human-years-calculator/meta.ts) — AAHA size-adjusted dog, UCSD DNA formula, AAFP cat stages & aging curve SVGs | EN, VI |
-| <a id="idea-370"></a>370 | Pet Daily Calorie & Kibble Portion Calculator | Idea | Not built |
+| <a id="idea-370"></a>370 | Pet Daily Calorie & Kibble Portion Calculator | [Covered](../src/apps/pet-calorie-kibble-calculator/meta.ts) — AAHA/WSAVA RER/MER for dogs & cats, wet+dry mixer, 10% treat rule, cost/bag estimator, 7-day transition | EN, VI |
 | <a id="idea-371"></a>371 | Sourdough Baker's Percentage & Hydration Calculator | [Covered](../src/apps/sourdough-calculator/meta.ts) — Covered by the shipped sourdough baker's percentage calculator (starter flour/water accounting, blend split & levain build ratio). | EN, VI in existing tool |
 | <a id="idea-372"></a>372 | Pizza Dough Ball Weight & Fermentation Schedule Calculator | [Covered](../src/apps/pizza-dough-calculator/meta.ts) — 6 styles, baker's %, temp-aware yeast & reverse timeline | EN, VI |
 | <a id="idea-373"></a>373 | Pour-Over Coffee Ratio, Grind & Bloom Timer | [Related](../src/apps/pour-over-coffee/meta.ts) — Related; ratio and timer exist, grind guidance remains unverified | EN, VI in existing tool; remainder not built |
@@ -891,7 +899,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-402"></a>402 | College Semester & Cumulative GPA Calculator | [Covered](../src/apps/college-gpa-calculator/meta.ts) — 5 grading scales, repeat grade replacement, target GPA solver, honors standing, trend SVG, CSV & printable summary | EN, VI |
 | <a id="idea-403"></a>403 | Percentage Change, Increase & Reverse Percentage Calculator | [Covered](../src/apps/percentage-calculator/meta.ts) — 6-mode toolkit incl. reverse tax/discount, symmetric diff, successive discounts stacker, SVG bar | EN, VI |
 | <a id="idea-404"></a>404 | Fraction Simplifier & Mixed-Number Calculator | [Covered](../src/apps/fraction-calculator/meta.ts) — Covered by the shipped Fraction calculator | EN, VI in existing tool |
-| <a id="idea-405"></a>405 | Ratio & Cross-Multiplication Proportion Solver | Idea | Not built |
+| <a id="idea-405"></a>405 | Ratio & Cross-Multiplication Proportion Solver | [Covered](../src/apps/ratio-proportion-solver/meta.ts) — BigInt exact solver & verifier, GCD simplifier, N-way divider, ratio ladder, proportional bar SVGs | EN, VI |
 | <a id="idea-406"></a>406 | Quadratic Equation Solver with Step-by-Step Roots | [Covered](../src/apps/quadratic-equation-solver/meta.ts) — Citardauq stable solver, complex/degenerate roots, completing-the-square steps, and SVG parabola graph | EN, VI |
 | <a id="idea-407"></a>407 | Simultaneous Linear Equations (2x2 / 3x3) Solver | [Covered](../src/apps/linear-equations-solver/meta.ts) — exact BigInt rational Cramer & RREF solver with 2D SVG plot | EN, VI |
 | <a id="idea-408"></a>408 | Matrix Determinant, Inverse & Multiplication Calculator | [Covered](../src/apps/matrix-calculator/meta.ts) — Covered by the shipped 1×1–5×5 matrix calculator (det, inverse, trace, rank, RREF, transpose, A±B, A×B & CSV copy). | EN, VI in existing tool |
@@ -924,7 +932,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-435"></a>435 | Touch Typing Speed (WPM) & Accuracy Test | Idea | Not built |
 | <a id="idea-436"></a>436 | Code Typing Speed Test (JS/Python/Rust Snippets) | [Covered](../src/apps/code-typing-speed-test/meta.ts) — 18 curated snippets in 6 languages, auto-indent, WPM sparkline & weak-key heatmap | EN, VI |
 | <a id="idea-437"></a>437 | Mental Math Speed Drill (Customizable Operations) | [Covered](../src/apps/mental-math-speed-drill/meta.ts) — Seedable Zetamac-style arithmetic drill, auto-submit, weak-spot retry & SVG chart | EN, VI |
-| <a id="idea-438"></a>438 | Multiplication Table & Times-Table Quiz Trainer | Idea | Not built |
+| <a id="idea-438"></a>438 | Multiplication Table & Times-Table Quiz Trainer | [Covered](../src/apps/multiplication-table-trainer/meta.ts) — 1–20 heatmap explorer, dot-array SVG, print worksheet, timed/typed/MCQ quiz, missed-facts review | EN, VI |
 | <a id="idea-439"></a>439 | Blind Map / Country & Capital Geography Quiz | Idea | Not built |
 | <a id="idea-440"></a>440 | Braille Visual Translator & Learning Chart | [Covered](../src/apps/braille-translator/meta.ts) — Covered by the shipped Braille translator | EN, VI in existing tool |
 | <a id="idea-441"></a>441 | International Phonetic Alphabet (IPA) Keyboard & Chart | [Covered](../src/apps/ipa-phonetic-keyboard-chart/meta.ts) — consonant/vowel trapezoid composer, Unicode & X-SAMPA converter | EN, VI |
