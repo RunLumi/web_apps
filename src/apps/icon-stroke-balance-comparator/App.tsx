@@ -148,7 +148,7 @@ function renderSafePrimitives(
 ): ReactNode[] {
   return primitives.map((p, idx) => {
     const commonProps = {
-      fill: p.fill ?? 'none',
+      fill: 'fill' in p && p.fill ? p.fill : 'none',
       stroke: p.stroke ?? 'currentColor',
       strokeWidth,
       strokeLinecap: lineCap,
