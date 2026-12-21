@@ -5,7 +5,9 @@ export const MIN_WEIGHT = 1;
 export const MAX_WEIGHT = 10;
 export const MIN_SCORE = 0;
 export const MAX_SCORE = 10;
-export const MAX_HASH_LENGTH = 4096;
+// The share link must fit every matrix the form accepts: 10 criteria by 8 options with
+// 60-character CJK names and long decimal scores encodes to about 7,100 characters.
+export const MAX_HASH_LENGTH = 16384;
 
 export type Criterion = {
   id: string;
@@ -129,17 +131,27 @@ function hasExactKeys(obj: Record<string, unknown>, allowed: readonly string[]):
 }
 
 /**
+ * Cuts a name to MAX_LABEL UTF-16 units without leaving half of a surrogate pair behind,
+ * which would otherwise encode as a broken character.
+ */
+function clipLabel(name: string): string {
+  const clipped = name.slice(0, MAX_LABEL);
+  const last = clipped.charCodeAt(clipped.length - 1);
+  return last >= 0xd800 && last <= 0xdbff ? clipped.slice(0, -1) : clipped;
+}
+
+/**
  * Serializes a matrix state into a compact URL-safe base64url string containing only
  * allowlisted criteria and option fields.
  */
 export function serializeMatrix(state: MatrixState): string {
   const payload = {
     criteria: state.criteria.slice(0, MAX_CRITERIA).map((criterion) => ({
-      name: criterion.name.slice(0, MAX_LABEL),
+      name: clipLabel(criterion.name),
       weight: criterion.weight,
     })),
     options: state.options.slice(0, MAX_OPTIONS).map((option) => ({
-      name: option.name.slice(0, MAX_LABEL),
+      name: clipLabel(option.name),
       scores: option.scores.slice(0, state.criteria.length),
     })),
   };

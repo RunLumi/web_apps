@@ -1,0 +1,65 @@
+{
+  "name": "Simplificador y calculadora de fracciones",
+  "title": "Simplificador de fracciones, conversor de números mixtos y calculadora exacta",
+  "summary": "Reduce fracciones con el MCD, convierte números mixtos y calcula operaciones exactas.",
+  "description": "Simplifica fracciones a su mínima expresión, convierte entre fracciones impropias y números mixtos, consulta sus valores decimal y porcentual, y suma, resta, multiplica o divide con precisión exacta usando BigInt.",
+  "keywords": "simplificador de fracciones calculadora número mixto reducir fracción MCD mcm decimal porcentaje operaciones",
+  "steps": [
+    "Elige el modo Simplificar y convertir o el modo Sumar / Restar / Multiplicar / Dividir.",
+    "Escribe un numerador, un denominador y un entero opcional, o elige un ejemplo rápido.",
+    "Revisa la fracción simplificada, el número mixto, el decimal, el porcentaje, el MCD y el desglose paso a paso, y luego copia el resumen."
+  ],
+  "example": "Simplificar 48/64 divide ambos términos entre MCD = 16 y da 3/4 (0.75 o 75%). Convertir 17/6 da el número mixto 2 5/6. Sumar 3/4 + 5/6 usa mcm = 12: 9/12 + 10/12 = 19/12 = 1 7/12.",
+  "faqs": [
+    {
+      "q": "¿Cómo mantiene esta calculadora exactas las operaciones con fracciones?",
+      "a": "Todas las reducciones y operaciones usan aritmética exacta de enteros BigInt hasta ±1,000,000,000,000, lo que evita errores de redondeo de punto flotante. Los números mixtos negativos, como -2 1/3, se convierten correctamente en -7/3."
+    },
+    {
+      "q": "¿Cuándo se convierte una fracción en número mixto?",
+      "a": "Una fracción impropia cuyo numerador absoluto es mayor que su denominador, y que no es un entero exacto, puede escribirse como número mixto. Por ejemplo, 17 ÷ 6 = 2 con residuo 5, así que 17/6 = 2 5/6."
+    },
+    {
+      "q": "¿Cuál es la diferencia entre MCD y mcm?",
+      "a": "El máximo común divisor (MCD) es el entero más grande que divide al numerador y al denominador, y sirve para simplificar una fracción. El mínimo común múltiplo (mcm) de los denominadores es el denominador compartido más pequeño que se usa para sumar o restar dos fracciones."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de la calculadora",
+    "modeSimplify": "Simplificar y convertir",
+    "modeArithmetic": "Sumar / Restar / Multiplicar / Dividir",
+    "presetsLabel": "Ejemplos rápidos",
+    "inputFraction": "Fracción",
+    "fractionA": "Fracción A",
+    "fractionB": "Fracción B",
+    "wholeOptional": "Entero (opcional)",
+    "wholePlaceholder": "0",
+    "numerator": "Numerador",
+    "denominator": "Denominador",
+    "operator": "Operación",
+    "opAdd": "+ Sumar",
+    "opSub": "− Restar",
+    "opMul": "× Multiplicar",
+    "opDiv": "÷ Dividir",
+    "resultHeading": "Resultado",
+    "simplifiedFraction": "Fracción simplificada",
+    "mixedNumber": "Número mixto",
+    "decimal": "Decimal",
+    "percentage": "Porcentaje",
+    "gcdLabel": "Máximo común divisor (MCD)",
+    "lcdLabel": "Mínimo común denominador (mcm)",
+    "stepsHeading": "Paso a paso",
+    "stepConvertMixed": "Convierte el número mixto {raw} en la fracción impropia {frac}.",
+    "stepSimplifyGcd": "Divide el numerador y el denominador de {raw} entre MCD = {gcd} para obtener {reduced}.",
+    "stepAlreadyReduced": "{raw} ya está en su mínima expresión (MCD = 1).",
+    "stepToMixed": "Convierte la fracción impropia {reduced} en el número mixto {mixed}.",
+    "stepCommonDen": "Reescribe {a} y {b} con el denominador común mcm = {lcd}: {scaledA} {op} {scaledB} = {raw}.",
+    "stepMultiply": "Multiplica numeradores y denominadores: {a} × {b} = {raw}.",
+    "stepDivide": "Multiplica por el recíproco de {b}: {a} × {recip} = {raw}.",
+    "stepIntegerNote": "El valor simplificado es el entero {reduced}.",
+    "errorInvalidInteger": "Escribe enteros válidos de hasta ±1,000,000,000,000.",
+    "errorZeroDen": "El denominador no puede ser 0.",
+    "errorDivZero": "No se puede dividir entre cero.",
+    "errorOverflow": "El resultado supera el límite de 1,000,000,000,000."
+  }
+}

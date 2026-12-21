@@ -1,0 +1,30 @@
+{
+  "name": "Temporizador de concentración",
+  "title": "Temporizador de concentración con tiempos de trabajo y descanso",
+  "summary": "Define un intervalo de trabajo y un descanso corto con un temporizador silencioso.",
+  "description": "Elige la duración del trabajo y del descanso, y luego inicia una cuenta regresiva silenciosa. El título de la pestaña muestra el tiempo restante mientras trabajas.",
+  "keywords": "pomodoro estudio trabajo descanso productividad temporizador 25 minutos concentración",
+  "steps": [
+    "Define los minutos de concentración y de descanso.",
+    "Pulsa Iniciar. Pausa o reinicia el intervalo actual cuando lo necesites.",
+    "Cuando termine el temporizador, elige el siguiente intervalo e inícialo."
+  ],
+  "example": "Un intervalo de concentración de 25 minutos y un descanso de 5 minutos suman media hora si empiezas el descanso de inmediato.",
+  "faqs": [
+    {
+      "q": "¿Sonará una alarma?",
+      "a": "Este temporizador es silencioso. Usa el reloj para recuperar el tiempo transcurrido cuando vuelves a una pestaña en segundo plano. Cerrar o recargar la página borra la sesión."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Duración de la sesión",
+    "focus": "Concentración",
+    "break": "Descanso",
+    "min": "min",
+    "timesUp": "Se acabó el tiempo",
+    "errorRange": "Usa de 1 a 180 minutos enteros.",
+    "note": "Cuenta regresiva silenciosa. Mantén esta pestaña abierta. Restablece para cambiar un intervalo en curso.",
+    "switchToFocus": "Cambiar a concentración",
+    "switchToBreak": "Cambiar a descanso"
+  }
+}

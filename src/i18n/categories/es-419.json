@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF y documentos",
+    "h1": "PDF y documentos",
+    "title": "Herramientas PDF y de documentos gratuitas y locales",
+    "summary": "Combina, divide, comprime e inspecciona archivos PDF sin subir archivos.",
+    "description": "Edita, une, divide y optimiza archivos PDF directamente en tu navegador. Sin subidas y con resultados al instante."
+  },
+  "images": {
+    "name": "Imágenes y gráficos",
+    "h1": "Imágenes y gráficos",
+    "title": "Herramientas gratuitas de imágenes y fotos en el navegador",
+    "summary": "Comprime, redimensiona y convierte fotos de forma local en tu dispositivo.",
+    "description": "Comprime, redimensiona y convierte imágenes JPEG, PNG y WebP directamente en tu navegador, sin subir una sola foto."
+  },
+  "audio-video": {
+    "name": "Audio, video y subtítulos",
+    "h1": "Audio, video y subtítulos",
+    "title": "Herramientas gratuitas de audio, video y subtítulos en el navegador",
+    "summary": "Sincroniza subtítulos y procesa archivos multimedia de forma local en tu pestaña.",
+    "description": "Sincroniza subtítulos SRT e inspecciona o edita archivos de audio y video directamente en tu navegador, sin subir archivos."
+  },
+  "files": {
+    "name": "Archivos y comprimidos",
+    "h1": "Archivos y comprimidos",
+    "title": "Utilidades gratuitas de archivos y comprimidos en el navegador",
+    "summary": "Inspecciona, divide y empaqueta archivos locales sin salir de tu navegador.",
+    "description": "Trabaja con archivos comprimidos, sumas de verificación y archivos estructurados de forma privada dentro de tu pestaña."
+  },
+  "text": {
+    "name": "Texto y redacción",
+    "h1": "Texto y redacción",
+    "title": "Utilidades gratuitas de texto, formato y redacción",
+    "summary": "Cuenta, limpia, compara y da formato al texto de forma local. Las analíticas del sitio cuentan visitas a páginas, no el contenido de las herramientas.",
+    "description": "Analiza, limpia, compara y transforma texto plano y Markdown directamente en tu navegador."
+  },
+  "developer": {
+    "name": "Desarrollo y datos",
+    "h1": "Desarrollo y datos",
+    "title": "Herramientas del navegador para desarrolladores y datos",
+    "summary": "Convierte JSON a CSV, da formato a los datos y prueba patrones de forma local.",
+    "description": "Convierte datos estructurados como JSON y CSV, codifica valores y depura formatos para desarrolladores de forma privada en esta pestaña."
+  },
+  "design": {
+    "name": "Diseño y CSS",
+    "h1": "Diseño y CSS",
+    "title": "Generadores gratuitos de CSS y diseño de interfaces",
+    "summary": "Ajusta sombras, colores y reglas de diseño con vistas previas en vivo.",
+    "description": "Genera sombras CSS limpias, paletas de colores y tokens visuales con vista previa en vivo en tu navegador."
+  },
+  "calculators": {
+    "name": "Calculadoras y matemáticas",
+    "h1": "Calculadoras y matemáticas",
+    "title": "Calculadoras gratuitas y planificadores de parciales",
+    "summary": "Planifica parciales de carrera, finanzas y cifras cotidianas con fórmulas claras.",
+    "description": "Calcula parciales de carrera, porcentajes y cifras prácticas de forma local, con fórmulas transparentes."
+  },
+  "converters": {
+    "name": "Conversores de unidades y tiempo",
+    "h1": "Conversores de unidades y tiempo",
+    "title": "Conversores gratuitos de unidades, medidas y tiempo",
+    "summary": "Convierte unidades, zonas horarias y bases numéricas con precisión en tu navegador.",
+    "description": "Conversiones rápidas y precisas de unidades, fechas y zonas horarias que se ejecutan localmente con formato adaptado a tu idioma."
+  },
+  "productivity": {
+    "name": "Temporizadores y productividad",
+    "h1": "Temporizadores y productividad",
+    "title": "Temporizadores de concentración y herramientas de productividad en grupo",
+    "summary": "Cronometra una sesión de concentración o divide un grupo en equipos equilibrados.",
+    "description": "Usa temporizadores de concentración silenciosos, organiza equipos equilibrados y agiliza tus sesiones diarias sin cuentas."
+  },
+  "security": {
+    "name": "Seguridad y privacidad",
+    "h1": "Seguridad y privacidad",
+    "title": "Herramientas gratuitas de seguridad y privacidad en el navegador",
+    "summary": "Genera contraseñas, hashes y tokens locales sin peticiones de red.",
+    "description": "Crea contraseñas seguras, calcula hashes de archivos y elimina metadatos por completo en tu dispositivo."
+  },
+  "everyday": {
+    "name": "Vida diaria y estilo de vida",
+    "h1": "Vida diaria y estilo de vida",
+    "title": "Ayudas cotidianas y calculadoras de recetas",
+    "summary": "Prepara café de filtro (pour-over) y resuelve tareas diarias con medidas exactas.",
+    "description": "Mide recetas de café de filtro y simplifica rutinas cotidianas directamente en tu navegador."
+  }
+}
