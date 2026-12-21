@@ -419,7 +419,7 @@ export function computeOwnerValue(
     for (let k = 0; k < 16; k++) {
       iterKey[k] = rc4Key[k] ^ i;
     }
-    out = rc4(iterKey, out);
+    out = new Uint8Array(rc4(iterKey, out));
   }
   return out;
 }
@@ -453,7 +453,7 @@ export function computeUserValue(
     for (let k = 0; k < encryptionKey.length; k++) {
       iterKey[k] = encryptionKey[k] ^ i;
     }
-    out = rc4(iterKey, out);
+    out = new Uint8Array(rc4(iterKey, out));
   }
   const result = new Uint8Array(32);
   result.set(out.subarray(0, 16), 0);
@@ -512,7 +512,7 @@ export function authenticateOwnerPassword(
     for (let k = 0; k < 16; k++) {
       iterKey[k] = ownerRc4Key[k] ^ i;
     }
-    out = rc4(iterKey, out);
+    out = new Uint8Array(rc4(iterKey, out));
   }
   return authenticateUserPassword(out, ownerValue, userValue, permissionsInt, fileId);
 }

@@ -214,12 +214,12 @@ test('findOpaqueBounds, expandBoundsWithPadding, and cropRgbaBuffer handle empty
 });
 
 test('computeRenderScale and estimateEffectiveResolution enforce max pixel cap', () => {
-  const letterScale = computeRenderScale(144, 612, 792);
-  assert.ok(Math.abs(letterScale - 2) < 1e-9);
+  const letterScale = computeRenderScale(150, 612, 792);
+  assert.ok(Math.abs(letterScale - 150 / 72) < 1e-9);
 
-  const letterRes = estimateEffectiveResolution(144, 612, 792);
-  assert.equal(letterRes.widthPx, 1224);
-  assert.equal(letterRes.heightPx, 1584);
+  const letterRes = estimateEffectiveResolution(150, 612, 792);
+  assert.equal(letterRes.widthPx, 1275);
+  assert.equal(letterRes.heightPx, 1650);
   assert.equal(letterRes.capped, false);
 
   // Huge CAD sheet at 400 DPI hits MAX_RENDER_SIDE_PX (4200)

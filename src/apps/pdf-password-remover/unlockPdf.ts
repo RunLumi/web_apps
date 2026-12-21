@@ -688,7 +688,7 @@ export function verifyPasswordR3(
     for (let k = 0; k < rc4Key.length; k += 1) {
       tempKey[k] = rc4Key[k] ^ i;
     }
-    recoveredUser = rc4(tempKey, recoveredUser);
+    recoveredUser = new Uint8Array(rc4(tempKey, recoveredUser));
   }
 
   // Compute user file key using the recovered 32-byte padded user password.
