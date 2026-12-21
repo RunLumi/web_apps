@@ -1232,13 +1232,14 @@ function sortKeysDeep(value: TomlValue, sortKeys: boolean): TomlValue {
     return value.map((item) => sortKeysDeep(item, sortKeys));
   }
   if (isPlainObject(value)) {
-    const keys = Object.keys(value);
+    const obj = value as Record<string, TomlValue>;
+    const keys = Object.keys(obj);
     if (sortKeys) {
       keys.sort((a, b) => a.localeCompare(b, 'en'));
     }
     const out: TomlObject = Object.create(null) as TomlObject;
     for (const k of keys) {
-      out[k] = sortKeysDeep(value[k], sortKeys);
+      out[k] = sortKeysDeep(obj[k], sortKeys);
     }
     return out;
   }
@@ -1456,12 +1457,13 @@ export function serializeYaml(
       const lines: string[] = [];
       for (const item of node) {
         if (isPlainObject(item)) {
-          const keys = Object.keys(item);
+          const itemObj = item as Record<string, TomlValue>;
+          const keys = Object.keys(itemObj);
           if (keys.length === 0) {
             lines.push(`${indentStr}- {}`);
           } else {
             const firstKey = keys[0];
-            const firstVal = item[firstKey];
+            const firstVal = itemObj[firstKey];
             const formattedFirstKey = formatYamlKey(firstKey, quoteStyle);
             if (isPlainObject(firstVal) && Object.keys(firstVal).length > 0) {
               lines.push(`${indentStr}- ${formattedFirstKey}:\n${renderNode(firstVal, depth + 2)}`);
@@ -1472,7 +1474,7 @@ export function serializeYaml(
             }
             for (let i = 1; i < keys.length; i++) {
               const k = keys[i];
-              const v = item[k];
+              const v = itemObj[k];
               const fk = formatYamlKey(k, quoteStyle);
               const subIndent = padUnit.repeat(depth + 1);
               if (isPlainObject(v) && Object.keys(v).length > 0) {
@@ -1511,11 +1513,12 @@ export function serializeYaml(
     }
 
     if (isPlainObject(node)) {
-      const keys = Object.keys(node);
+      const nodeObj = node as Record<string, TomlValue>;
+      const keys = Object.keys(nodeObj);
       if (keys.length === 0) return '{}';
       const lines: string[] = [];
       for (const k of keys) {
-        const v = node[k];
+        const v = nodeObj[k];
         const fk = formatYamlKey(k, quoteStyle);
         if (isPlainObject(v) && Object.keys(v).length > 0) {
           lines.push(`${indentStr}${fk}:\n${renderNode(v, depth + 1)}`);
