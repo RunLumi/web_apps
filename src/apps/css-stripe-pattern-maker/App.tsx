@@ -232,25 +232,44 @@ function SingleTileDiagram({
   const numStyle: CSSProperties = { fontVariantNumeric: 'tabular-nums' };
 
   return (
-    <svg
-      viewBox="0 0 220 156"
-      role="img"
-      aria-label={alt}
+    <div
       style={{
-        display: 'block',
+        position: 'relative',
         width: '100%',
         maxWidth: 260,
-        height: 'auto',
+        aspectRatio: '220 / 156',
         borderRadius: 10,
         border: '1px solid rgba(100, 116, 139, 0.28)',
         background: 'rgba(148, 163, 184, 0.08)',
+        overflow: 'hidden',
       }}
     >
-      <defs>
-        <clipPath id="tile-preview-clip">
-          <rect x={originX} y={originY} width={drawW} height={drawH} rx={2} />
-        </clipPath>
-      </defs>
+      <img
+        src={svgDataUri}
+        alt=""
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          left: `${(originX / 220) * 100}%`,
+          top: `${(originY / 156) * 100}%`,
+          width: `${(drawW / 220) * 100}%`,
+          height: `${(drawH / 156) * 100}%`,
+          borderRadius: 2,
+          objectFit: 'fill',
+          pointerEvents: 'none',
+        }}
+      />
+      <svg
+        viewBox="0 0 220 156"
+        role="img"
+        aria-label={alt}
+        style={{
+          position: 'relative',
+          display: 'block',
+          width: '100%',
+          height: '100%',
+        }}
+      >
 
       <rect
         x={originX - 4}
@@ -262,16 +281,6 @@ function SingleTileDiagram({
         stroke="rgba(100, 116, 139, 0.45)"
         strokeWidth={1}
         strokeDasharray="4 3"
-      />
-
-      <image
-        href={svgDataUri}
-        x={originX}
-        y={originY}
-        width={drawW}
-        height={drawH}
-        preserveAspectRatio="none"
-        clipPath="url(#tile-preview-clip)"
       />
 
       <rect
@@ -374,7 +383,8 @@ function SingleTileDiagram({
       >
         {`${unitLabel}: ${tileWidth}×${tileHeight}${pxUnit} · ${angle}${degUnit}`}
       </text>
-    </svg>
+      </svg>
+    </div>
   );
 }
 
