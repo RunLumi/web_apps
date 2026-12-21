@@ -76,7 +76,7 @@
     "markerAdd": "+",
     "markerRemove": "−",
     "markerModify": "~",
-    "markerEqual": " ",
+    "markerEqual": "·",
     "markerAddAria": "Added line",
     "markerRemoveAria": "Removed line",
     "markerModifyAria": "Modified line",
