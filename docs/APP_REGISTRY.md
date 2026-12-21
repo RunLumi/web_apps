@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 396 |
+| Published apps | 404 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 396 |
-| Ideas without a mapped shipped app | 104 |
+| Ideas related to shipped apps | 404 |
+| Ideas without a mapped shipped app | 96 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -423,6 +423,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Image stitcher & combiner | [/image-stitcher-combiner](https://runlumi.app/webapps/image-stitcher-combiner) · [manifest](../src/apps/image-stitcher-combiner/meta.ts) | Images & graphics | Published | EN, VI | [#69](#idea-69) |
 | WebP to PNG / JPG batch converter | [/webp-batch-converter](https://runlumi.app/webapps/webp-batch-converter) · [manifest](../src/apps/webp-batch-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#53](#idea-53) |
 | Printable Wi-Fi QR card maker | [/wifi-qr-card-maker](https://runlumi.app/webapps/wifi-qr-card-maker) · [manifest](../src/apps/wifi-qr-card-maker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#490](#idea-490) |
+| UUID v4 / v7 & ULID bulk generator | [/uuid-ulid-bulk-generator](https://runlumi.app/webapps/uuid-ulid-bulk-generator) · [manifest](../src/apps/uuid-ulid-bulk-generator/meta.ts) | Developer & data | Published | EN, VI | [#170](#idea-170) |
+| CSS minifier & beautifier | [/css-minifier-beautifier](https://runlumi.app/webapps/css-minifier-beautifier) · [manifest](../src/apps/css-minifier-beautifier/meta.ts) | Developer & data | Published | EN, VI | [#238](#idea-238) |
+| VO2 max estimator | [/vo2-max-estimator](https://runlumi.app/webapps/vo2-max-estimator) · [manifest](../src/apps/vo2-max-estimator/meta.ts) | Calculators & math | Published | EN, VI | [#360](#idea-360) |
+| Mulch, gravel & topsoil calculator | [/mulch-gravel-topsoil-calculator](https://runlumi.app/webapps/mulch-gravel-topsoil-calculator) · [manifest](../src/apps/mulch-gravel-topsoil-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#384](#idea-384) |
+| Privacy policy & terms generator | [/privacy-terms-template-generator](https://runlumi.app/webapps/privacy-terms-template-generator) · [manifest](../src/apps/privacy-terms-template-generator/meta.ts) | Timers & productivity | Published | EN, VI | [#299](#idea-299) |
+| Net worth tracker (JSON backup) | [/net-worth-tracker](https://runlumi.app/webapps/net-worth-tracker) · [manifest](../src/apps/net-worth-tracker/meta.ts) | Calculators & math | Published | EN, VI | [#349](#idea-349) |
+| PNG to ICO / favicon pack generator | [/png-to-ico-favicon-generator](https://runlumi.app/webapps/png-to-ico-favicon-generator) · [manifest](../src/apps/png-to-ico-favicon-generator/meta.ts) | Unit & time converters | Published | EN, VI | [#55](#idea-55) |
+| Split PDF by page range | [/pdf-page-splitter](https://runlumi.app/webapps/pdf-page-splitter) · [manifest](../src/apps/pdf-page-splitter/meta.ts) | PDF & documents | Published | EN, VI | [#2](#idea-2) |
 
 ## Idea backlog
 
@@ -440,7 +448,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
 | <a id="idea-1"></a>1 | Merge PDF Offline (No Upload) | [Covered](../src/apps/merge-pdf-offline/meta.ts) — Multi-PDF queue, page ranges, duplex interleaving, bookmarks, assembly SVG & lazy pdf-lib | EN, VI |
-| <a id="idea-2"></a>2 | Split PDF by Page Range | Idea | Not built |
+| <a id="idea-2"></a>2 | Split PDF by Page Range | [Covered](../src/apps/pdf-page-splitter/meta.ts) — 4 split modes, semicolon/range parser, demo 8-page PDF, color-coded partition SVG, pure-TS stored ZIP export | EN, VI |
 | <a id="idea-3"></a>3 | Extract Single Pages from PDF | [Covered](../src/apps/pdf-page-extractor/meta.ts) — Covered by the shipped local PDF page extractor (lazy `pdf-lib`, range/odd/even/all selection, clickable page chips & zero uploads). | EN, VI in existing tool |
 | <a id="idea-4"></a>4 | Delete Specific Pages from PDF | Idea | Not built |
 | <a id="idea-5"></a>5 | Reorder & Drag-and-Drop PDF Pages | [Covered](../src/apps/pdf-page-reorder/meta.ts) — drag-and-drop & keyboard PDF page reorder, rotate, duplicate, delete, undo, custom order parser, and lazy `pdf-lib` export | EN, VI |
@@ -498,7 +506,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-52"></a>52 | HEIC to JPG / PNG Offline Converter | Idea | Not built |
 | <a id="idea-53"></a>53 | WebP to PNG / JPG Batch Converter | [Covered](../src/apps/webp-batch-converter/meta.ts) — local batch WebP/PNG/JPG converter, alpha matte flattening, 5 resize modes, pure-TS CRC-32 stored ZIP download | EN, VI |
 | <a id="idea-54"></a>54 | AVIF to JPG / PNG Converter | Idea | Not built |
-| <a id="idea-55"></a>55 | PNG to Transparent ICO / Favicon Pack Generator | Idea | Not built |
+| <a id="idea-55"></a>55 | PNG to Transparent ICO / Favicon Pack Generator | [Covered](../src/apps/png-to-ico-favicon-generator/meta.ts) — pure-TS multi-res PNG-in-ICO encoder, apple/android PNGs, webmanifest, HTML snippet, stored ZIP pack | EN, VI |
 | <a id="idea-56"></a>56 | Bulk Image Resizer by Pixels or Percentage | [Covered](../src/apps/bulk-image-resizer/meta.ts) — 6 resize modes, upscale guard, step-halving downscaler, savings SVG & pure-TS ZIP export | EN, VI |
 | <a id="idea-57"></a>57 | Resize Image to Exact KB (e.g., Under 50KB / 200KB) | Idea | Not built |
 | <a id="idea-58"></a>58 | Passport & Visa Photo Cropper + 4x6 Print Sheet Maker | [Covered](../src/apps/passport-photo-cropper-sheet/meta.ts) — 10 country/visa specs, biometric guide canvas & 300/600 DPI 4×6/A4 sheet packer | EN, VI |
@@ -623,7 +631,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-167"></a>167 | Cron Expression Human-Readable Explainer & Next-Runs Preview | [Covered](../src/apps/cron-expression-explainer/meta.ts) — 5-field & `@macro` parser, visual builder, DOM+DOW quirk warning, timezone-aware next-N runs, TXT/CSV export | EN, VI |
 | <a id="idea-168"></a>168 | Side-by-Side Text & Code Diff Checker | [Covered](../src/apps/text-code-diff-checker/meta.ts) — Myers O(ND) split/unified diff, intraline highlights, minimap SVG & git .patch export | EN, VI |
 | <a id="idea-169"></a>169 | JSON Semantic Diff Viewer (Ignore Key Order) | [Covered](../src/apps/json-semantic-diff-viewer/meta.ts) — Order-insensitive structural JSON diff, identity/multiset arrays & RFC 6902 patch | EN, VI |
-| <a id="idea-170"></a>170 | UUID v4 / v7 & ULID Bulk Generator | Idea | Not built |
+| <a id="idea-170"></a>170 | UUID v4 / v7 & ULID Bulk Generator | [Covered](../src/apps/uuid-ulid-bulk-generator/meta.ts) — RFC 9562 v4/v7 & monotonic ULID up to 5,000, custom UTC timestamps, bit inspector SVG, lossless converter | EN, VI |
 | <a id="idea-171"></a>171 | NanoID & Random Cryptographic API Key Generator | [Covered](../src/apps/api-key-generator/meta.ts) — Covered by the shipped unbiased CSPRNG NanoID & API key generator (rejection sampling, hex/base64url/custom alphabets & collision estimates). | EN, VI in existing tool |
 | <a id="idea-172"></a>172 | SHA-256 / SHA-512 / MD5 File Checksum Verifier | [Covered](../src/apps/file-checksum-verifier/meta.ts) — CRC-32/MD5/SHA-1/256/384/512 batch & text hashing, constant-time verify & .sha256sum manifests | EN, VI |
 | <a id="idea-173"></a>173 | HMAC Signature Generator & Verifier | [Covered](../src/apps/hmac-generator/meta.ts) — Covered by the shipped HMAC generator & verifier | EN, VI in existing tool |
@@ -696,7 +704,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-235"></a>235 | Golden Ratio Layout & Spacing Calculator | [Covered](../src/apps/golden-ratio-layout-calculator/meta.ts) — φ & 8 harmonic ratios, interactive Fibonacci spiral SVG, modular scale ladder, 2/3-col split simulator, CSS/Tailwind/JSON tokens | EN, VI |
 | <a id="idea-236"></a>236 | Design Token Exporter (CSS Variables / JSON / Tailwind) | [Covered](../src/apps/design-token-exporter/meta.ts) — Semantic alias editor, 8 export formats (W3C/CSS/Tailwind/Swift/Android), live preview & WCAG | EN, VI |
 | <a id="idea-237"></a>237 | CSS Specificity Calculator & Selector Comparator | [Covered](../src/apps/css-specificity-calculator/meta.ts) — Selectors Level 4 parser, 12-rule arena & token breakdown | EN, VI |
-| <a id="idea-238"></a>238 | CSS Minifier & Unminifier / Beautifier | Idea | Not built |
+| <a id="idea-238"></a>238 | CSS Minifier & Unminifier / Beautifier | [Covered](../src/apps/css-minifier-beautifier/meta.ts) — state-machine CSS tokenizer, `calc()`/custom-prop safe minify, beautify + property sort, LCS diff, syntax check | EN, VI |
 | <a id="idea-239"></a>239 | HTML Table to Responsive CSS Card Converter | [Covered](../src/apps/html-table-to-css-cards/meta.ts) — Pure table parser, data-label injector, @container/@media CSS & width simulator | EN, VI |
 | <a id="idea-240"></a>240 | Email-Safe Inline CSS Button Generator | [Covered](../src/apps/email-button-generator/meta.ts) — Covered by the shipped email-safe inline CSS button generator (bulletproof table + Outlook VML, WCAG contrast, HTML export). | EN, VI in existing tool |
 | <a id="idea-241"></a>241 | Favicon Dark/Light Mode Browser Tab Previewer | [Covered](../src/apps/favicon-tab-previewer/meta.ts) — 11-surface light/dark tab audit, adaptive SVG builder & PNG/webmanifest exports | EN, VI |
@@ -762,7 +770,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-296"></a>296 | Password Strength & Crack-Time Entropy Estimator | [Covered](../src/apps/password-strength-checker/meta.ts) — Covered by the shipped local password entropy & crack-time estimator (pattern penalties, 4 attack models, zero storage/network). | EN, VI in existing tool |
 | <a id="idea-297"></a>297 | Diceware Passphrase Generator (Offline Crypto) | [Covered](../src/apps/diceware-passphrase-generator/meta.ts) — unbiased CSPRNG rejection sampler, 1,296-word 4-dice list, physical roll lookup, and entropy/crack-time math | EN, VI |
 | <a id="idea-298"></a>298 | Strong Custom Password Bulk Generator | [Covered](../src/apps/bulk-password-generator/meta.ts) — CSPRNG random/pattern/CVC batch (1–500), exact DP entropy audit, crack times & CSV/TXT | EN, VI |
-| <a id="idea-299"></a>299 | Privacy Policy & Terms of Service Static Template Generator | Idea | Not built |
+| <a id="idea-299"></a>299 | Privacy Policy & Terms of Service Static Template Generator | [Covered](../src/apps/privacy-terms-template-generator/meta.ts) — Privacy/Terms/Cookie modes, GDPR/CCPA/CalOPPA/COPPA/Store modules, EN/VI output, MD/HTML/TXT export | EN, VI |
 | <a id="idea-300"></a>300 | `llms.txt` File Formatter for Websites | [Covered](../src/apps/llms-txt-generator/meta.ts) — Covered by the shipped llms.txt formatter | EN, VI in existing tool |
 
 ### 7. Finance, Business & Tax Calculators (301–350)
@@ -817,7 +825,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-346"></a>346 | Lease vs. Buy Car Total Cost Calculator | [Covered](../src/apps/lease-vs-buy-car/meta.ts) — Covered by the shipped lease vs. buy car total cost calculator (money factor/APR, tax modes, excess mileage & CSV report). | EN, VI in existing tool |
 | <a id="idea-347"></a>347 | Rental Property Cash Flow, Cap Rate & Cash-on-Cash Calculator | [Covered](../src/apps/rental-property-calculator/meta.ts) — Covered by the shipped Rental Property Calculator | EN, VI in existing tool |
 | <a id="idea-348"></a>348 | House Flipping 70% Rule & Rehab Profit Estimator | [Covered](../src/apps/house-flip-calculator/meta.ts) — Covered by the shipped House flip calculator | EN, VI in existing tool |
-| <a id="idea-349"></a>349 | Net Worth Tracker with Local JSON Export | Idea | Not built |
+| <a id="idea-349"></a>349 | Net Worth Tracker with Local JSON Export | [Covered](../src/apps/net-worth-tracker/meta.ts) — categorized balance sheet, 6-month snapshots, trajectory & donut SVGs, ratios, milestones, schema-validated JSON/CSV | EN, VI |
 | <a id="idea-350"></a>350 | Simple Double-Entry Cashflow & Runway Sheet | Idea | Not built |
 
 ### 8. Health, Fitness, Kitchen & Everyday Calculators (351–400)
@@ -833,7 +841,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-357"></a>357 | Running Pace, Split & Marathon Finish Time Predictor | [Related](../src/apps/running-pace/meta.ts) — Related; pace and splits exist, finish-time prediction remains unverified | EN, VI in existing tool; remainder not built |
 | <a id="idea-358"></a>358 | Treadmill Incline & Speed to Outdoor Pace Converter | [Covered](../src/apps/treadmill-pace-converter/meta.ts) — ACSM run/walk equations, 12-3-30 & incline matrix | EN, VI |
 | <a id="idea-359"></a>359 | Heart Rate Zones (Karvonen & Max HR) Calculator | [Covered](../src/apps/heart-rate-zones-calculator/meta.ts) — Karvonen (HRR), % Max HR, LTHR & MAF 180 across 5 Max HR formulas with SVG charts | EN, VI |
-| <a id="idea-360"></a>360 | VO2 Max Estimator (Cooper 12-Min Run / Walk Test) | Idea | Not built |
+| <a id="idea-360"></a>360 | VO2 Max Estimator (Cooper 12-Min Run / Walk Test) | [Covered](../src/apps/vo2-max-estimator/meta.ts) — Cooper/1.5-mi/Rockport/Uth–Sørensen protocols, ACSM norms, SVG gauge & age chart, VDOT race & pace zones | EN, VI |
 | <a id="idea-361"></a>361 | Cycling FTP Power Zones & Watts/kg Calculator | [Covered](../src/apps/cycling-ftp-zones/meta.ts) — Covered by the shipped cycling FTP & 7-zone Coggan calculator (20-min/ramp/8-min tests, Sweet Spot, W/kg bands & CSV export). | EN, VI in existing tool |
 | <a id="idea-362"></a>362 | Daily Water Intake & Hydration Calculator | [Covered](../src/apps/daily-water-intake-calculator/meta.ts) — NASEM/ACSM sweat & climate model, bottle pacing schedule, stack & fill-gauge SVGs | EN, VI |
 | <a id="idea-363"></a>363 | Sleep Cycle & Ideal Wake-Up / Bedtime Calculator | [Covered](../src/apps/sleep-cycle-calculator/meta.ts) — Wake/bed/now modes, caffeine half-life cutoff, wind-down timeline & .ics reminder | EN, VI |
@@ -857,7 +865,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-381"></a>381 | Paint Gallons Needed by Wall Area & Coats Calculator | [Covered](../src/apps/paint-calculator/meta.ts) — room/custom-wall cutouts, texture coverage, primer, optimal can-mix cost optimizer, SVG elevation, CSV export | EN, VI |
 | <a id="idea-382"></a>382 | Flooring, Tile & Grout Area + Waste Calculator | [Covered](../src/apps/flooring-tile-grout-calculator/meta.ts) — Multi-zone cutouts, 4 patterns, exact grout/mortar math, scaled layout SVG & CSV | EN, VI |
 | <a id="idea-383"></a>383 | Concrete Bags & Cubic Yards Slab Calculator | [Covered](../src/apps/concrete-calculator/meta.ts) — Covered by the shipped Concrete calculator | EN, VI in existing tool |
-| <a id="idea-384"></a>384 | Mulch, Gravel & Topsoil Volume Calculator | Idea | Not built |
+| <a id="idea-384"></a>384 | Mulch, Gravel & Topsoil Volume Calculator | [Covered](../src/apps/mulch-gravel-topsoil-calculator/meta.ts) — 5 bed shapes, 10 materials + custom density, bagged vs bulk break-even, site SVG diagram, CSV export | EN, VI |
 | <a id="idea-385"></a>385 | Fence Post, Rail & Picket Material Estimator | [Covered](../src/apps/fence-material-estimator/meta.ts) — multi-run perimeter & gates, cylinder-minus-post concrete bags, BOM pricing, SVG bay elevation, CSV export | EN, VI |
 | <a id="idea-386"></a>386 | Deck Board & Joist Spacing Calculator | [Covered](../src/apps/deck-board-joist-calculator/meta.ts) — Rect/L-shape deck board, joist, fastener & concrete BOM with scaled SVG blueprint | EN, VI |
 | <a id="idea-387"></a>387 | Wallpaper Rolls Needed (with Pattern Repeat) Calculator | [Covered](../src/apps/wallpaper-roll-calculator/meta.ts) — Straight/half-drop repeat strip math, multi-wall openings & elevation SVGs | EN, VI |
