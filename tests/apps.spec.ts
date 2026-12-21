@@ -2108,7 +2108,7 @@ test('xml json formatter validator validates SOAP preset and renders node mix SV
 });
 test('og social card image maker renders canvas studio and meta tags', async ({ page }) => {
   await open(page, '/og-social-card-image-maker');
-  await expect(page.locator('canvas').first()).toBeVisible();
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('1200');
 });
 test('rainwater catchment calculator renders flow and 12-month SVGs', async ({ page }) => {
