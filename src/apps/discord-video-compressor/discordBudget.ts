@@ -291,7 +291,7 @@ export function computeBitrateBudget(input: BitrateBudgetInput): BudgetResult {
       ? autoAudioRecommendedKbps
       : input.audioKbps;
 
-  let effectiveAudioKbps = requestedAudio;
+  let effectiveAudioKbps: number = requestedAudio;
   let audioStarved = false;
   if (!muted && requestedAudio > 0 && totalKbps - requestedAudio < MIN_USABLE_VIDEO_KBPS) {
     audioStarved = true;
