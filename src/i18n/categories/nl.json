@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF en documenten",
+    "h1": "PDF en documenten",
+    "title": "Gratis lokale pdf- en documenttools",
+    "summary": "Voeg pdf's samen, splits ze, comprimeer en controleer ze zonder bestanden te uploaden.",
+    "description": "Bewerk, voeg samen, splits en optimaliseer pdf-bestanden rechtstreeks in je browser. Geen uploads, direct resultaat."
+  },
+  "images": {
+    "name": "Afbeeldingen en graphics",
+    "h1": "Afbeeldingen en graphics",
+    "title": "Gratis afbeeldings- en fototools voor in de browser",
+    "summary": "Comprimeer, verklein en converteer foto's lokaal op je apparaat.",
+    "description": "Comprimeer, verklein en converteer JPEG-, PNG- en WebP-afbeeldingen direct in je browser, zonder één foto te uploaden."
+  },
+  "audio-video": {
+    "name": "Audio, video en ondertitels",
+    "h1": "Audio, video en ondertitels",
+    "title": "Gratis audio-, video- en ondertiteltools voor in de browser",
+    "summary": "Verschuif ondertitels en verwerk mediabestanden lokaal in je tabblad.",
+    "description": "Synchroniseer SRT-ondertitels en bekijk of bewerk audio- en videobestanden direct in je browser, zonder uploads."
+  },
+  "files": {
+    "name": "Bestanden en archieven",
+    "h1": "Bestanden en archieven",
+    "title": "Gratis browserhulpmiddelen voor bestanden en archieven",
+    "summary": "Controleer, splits en verpak lokale bestanden zonder je browser te verlaten.",
+    "description": "Werk privé met archieven, checksums en gestructureerde bestanden binnen je browsertabblad."
+  },
+  "text": {
+    "name": "Tekst en schrijven",
+    "h1": "Tekst en schrijven",
+    "title": "Gratis tools voor tekst, opmaak en schrijven",
+    "summary": "Tel, reinig, vergelijk en formatteer tekst lokaal. De sitestatistieken tellen paginabezoeken, niet de inhoud van de tools.",
+    "description": "Analyseer, reinig, vergelijk en transformeer platte tekst en Markdown direct in je browser."
+  },
+  "developer": {
+    "name": "Ontwikkeling en data",
+    "h1": "Ontwikkeling en data",
+    "title": "Browsertools voor ontwikkelaars en dataworkflows",
+    "summary": "Zet JSON om in CSV, formatteer data en test patronen lokaal.",
+    "description": "Zet gestructureerde data zoals JSON en CSV om, codeer waarden en analyseer ontwikkelformaten privé in dit tabblad."
+  },
+  "design": {
+    "name": "Design en CSS",
+    "h1": "Design en CSS",
+    "title": "Gratis generatoren voor CSS en UI-design",
+    "summary": "Stel schaduwen, kleuren en layoutregels precies af met live voorbeelden.",
+    "description": "Genereer nette CSS-box-shadows, kleurenpaletten en visuele tokens met een live voorbeeld in je browser."
+  },
+  "calculators": {
+    "name": "Rekenmachines en wiskunde",
+    "h1": "Rekenmachines en wiskunde",
+    "title": "Gratis rekenmachines en splitplanners",
+    "summary": "Plan wedstrijdsplits, financiën en dagelijkse getallen met duidelijke formules.",
+    "description": "Bereken hardlooptempo's, splits, procenten en praktische getallen lokaal, met transparante formules."
+  },
+  "converters": {
+    "name": "Eenheids- en tijdconverters",
+    "h1": "Eenheids- en tijdconverters",
+    "title": "Gratis converters voor eenheden, maten en tijd",
+    "summary": "Reken eenheden, tijdzones en getalstelsels nauwkeurig om in je browser.",
+    "description": "Snelle en nauwkeurige omrekeningen van eenheden, datums en tijdzones, lokaal uitgevoerd met opmaak die bij je taal past."
+  },
+  "productivity": {
+    "name": "Timers en productiviteit",
+    "h1": "Timers en productiviteit",
+    "title": "Gratis focustimers en tools voor groepen",
+    "summary": "Meet een focussessie of verdeel een groep in even grote teams.",
+    "description": "Start stille focustimers, stel evenwichtige teams samen en stroomlijn dagelijkse sessies zonder accounts."
+  },
+  "security": {
+    "name": "Beveiliging en privacy",
+    "h1": "Beveiliging en privacy",
+    "title": "Gratis beveiligings- en privacytools aan de clientzijde",
+    "summary": "Genereer wachtwoorden, hashes en lokale tokens zonder netwerkverzoeken.",
+    "description": "Maak sterke wachtwoorden, bereken bestandshashes en verwijder metadata volledig op je eigen apparaat."
+  },
+  "everyday": {
+    "name": "Dagelijks en levensstijl",
+    "h1": "Dagelijks en levensstijl",
+    "title": "Dagelijkse hulpjes en receptcalculators",
+    "summary": "Zet pour-overkoffie en regel praktische klusjes met exacte maten.",
+    "description": "Meet pour-overkoffierecepten af en vereenvoudig praktische dagelijkse routines direct in je browser."
+  }
+}

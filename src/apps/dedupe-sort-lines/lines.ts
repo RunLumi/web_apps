@@ -1,3 +1,5 @@
+import { canonicalLocale, leadingLocalizedNumber } from '../../lib/i18n/numbers.ts';
+
 export const MAX_TEXT_LENGTH = 1_000_000;
 export const MAX_LINES = 100_000;
 
@@ -33,15 +35,7 @@ export type LineResult = {
   topDuplicates: DuplicateEntry[];
 };
 
-const LEADING_NUMBER_RE = /^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))/;
 const MAX_TOP_DUPLICATES = 10;
-
-function extractNumber(line: string): number | null {
-  const match = LEADING_NUMBER_RE.exec(line);
-  if (!match) return null;
-  const parsed = Number(match[1]);
-  return Number.isFinite(parsed) ? parsed : null;
-}
 
 function createCollator(locale: string | undefined, caseSensitive: boolean): Intl.Collator {
   const options: Intl.CollatorOptions = {
@@ -55,7 +49,12 @@ function createCollator(locale: string | undefined, caseSensitive: boolean): Int
   }
 }
 
-function sortLines(lines: string[], sort: SortMode, collator: Intl.Collator): void {
+function sortLines(
+  lines: string[],
+  sort: SortMode,
+  collator: Intl.Collator,
+  locale: string | undefined,
+): void {
   if (sort === 'none' || lines.length <= 1) return;
 
   switch (sort) {
@@ -74,7 +73,7 @@ function sortLines(lines: string[], sort: SortMode, collator: Intl.Collator): vo
     case 'numeric-asc':
     case 'numeric-desc': {
       const desc = sort === 'numeric-desc';
-      const keyed = lines.map((line) => ({ line, num: extractNumber(line) }));
+      const keyed = lines.map((line) => ({ line, num: leadingLocalizedNumber(line, locale) }));
       keyed.sort((a, b) => {
         if (a.num !== null && b.num !== null) {
           const diff = desc ? b.num - a.num : a.num - b.num;
@@ -132,9 +131,11 @@ export function processLines(input: string, options: LineOptions): LineResult {
 
   const counts = new Map<string, DuplicateEntry>();
   const kept: string[] = [];
+  // Case folding follows the selected language (for example Turkish I/ı), not the browser's language.
+  const foldLocale = canonicalLocale(options.locale);
 
   for (const line of prepared) {
-    const key = options.caseSensitive ? line : line.toLocaleLowerCase();
+    const key = options.caseSensitive ? line : line.toLocaleLowerCase(foldLocale);
     const existing = counts.get(key);
     if (existing) {
       existing.count += 1;
@@ -161,7 +162,7 @@ export function processLines(input: string, options: LineOptions): LineResult {
   }
 
   const collator = createCollator(options.locale, options.caseSensitive);
-  sortLines(kept, options.sort, collator);
+  sortLines(kept, options.sort, collator, options.locale);
 
   return {
     output: kept.join('\n'),

@@ -1,0 +1,41 @@
+{
+  "name": "Rimuovi segni diacritici",
+  "title": "Rimuovere segni diacritici, accenti e romanizzare il testo nel browser",
+  "summary": "Rimuovi gli accenti da testi vietnamiti, europei, cirillici e greci oppure crea slug puliti per gli URL.",
+  "description": "Rimuovi i segni diacritici Unicode, normalizza le lettere latine speciali come đ e ł, espandi le legature come ß e æ oppure romanizza i testi cirillici e greci in ASCII o in slug per URL, il tutto offline.",
+  "keywords": "rimuovere accenti segni diacritici vietnamita ascii romanizzare slug unicode normalizzare",
+  "steps": [
+    "Incolla o digita un testo multilingue fino a 500.000 caratteri.",
+    "Scegli una modalità (Rimuovi segni diacritici, romanizzazione ASCII o slug per URL) e attiva o disattiva l'espansione delle legature, le minuscole o la riduzione degli spazi.",
+    "Copia il risultato pulito o scaricalo come file di testo semplice."
+  ],
+  "example": "Inserendo “Đà Nẵng & Straße” (16 caratteri) in modalità Rimuovi segni diacritici con le legature espanse, si ottiene “Da Nang & Strasse” (4 caratteri modificati su 17 totali); passando alla modalità slug per URL si ottiene “da-nang-strasse”.",
+  "faqs": [
+    {
+      "q": "Perché la normalizzazione Unicode NFD non rimuove đ, ł o ø?",
+      "a": "La normalizzazione NFD separa solo i segni diacritici combinanti dalla lettera di base. Le lettere barrate o tagliate, come la đ vietnamita, la ł polacca e la ø nordica, sono singoli punti di codice, quindi questo strumento le converte esplicitamente in d, l e o."
+    },
+    {
+      "q": "Qual è la differenza tra le modalità Rimuovi segni diacritici, ASCII e slug per URL?",
+      "a": "La modalità Rimuovi segni diacritici elimina gli accenti e mantiene punteggiatura, simboli e alfabeti non latini. La modalità ASCII romanizza anche le lettere cirilliche e greche ed elimina gli altri simboli non ASCII. La modalità slug per URL trasforma ogni riga in parole in minuscolo formate da lettere e numeri, unite da trattini."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Testo da pulire",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "placeholder": "Incolla qui un testo multilingue…",
+    "modeLabel": "Modalità di output",
+    "modePlain": "Rimuovi segni diacritici (mantieni i simboli)",
+    "modeAscii": "Romanizzazione ASCII (latino + cirillico/greco)",
+    "modeSlug": "Slug per URL (minuscolo con trattini)",
+    "expandLigatures": "Espandi le legature (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Converti in minuscolo",
+    "collapseSpaces": "Riduci gli spazi extra",
+    "outputHeading": "Testo pulito",
+    "changedChars": "modificati",
+    "characters": "caratteri",
+    "emptyPrompt": "Incolla un testo per rimuovere i segni diacritici.",
+    "errorLimit": "Il testo è troppo lungo (massimo 500.000 caratteri)."
+  }
+}

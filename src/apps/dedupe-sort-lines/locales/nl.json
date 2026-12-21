@@ -1,0 +1,52 @@
+{
+  "name": "Dubbele regels verwijderen en lijst sorteren",
+  "title": "Dubbele regels verwijderen en tekstlijsten alfabetisch sorteren in je browser",
+  "summary": "Ontdubbel, verwijder witruimte, laat lege regels weg en sorteer lijsten alfabetisch, numeriek of op lengte.",
+  "description": "Maak rommelige tekstlijsten offline schoon: verwijder dubbele regels, trim spaties, sla lege items over, bekijk hoe vaak regels voorkomen en sorteer alfabetisch, numeriek of op regellengte.",
+  "keywords": "dubbele regels verwijderen lijst sorteren alfabetisch ontdubbelen tekst opschonen unieke regels numeriek sorteren",
+  "steps": [
+    "Plak of typ een lijst met regels (tot 1.000.000 tekens of 100.000 regels).",
+    "Kies een sorteervolgorde en zet het verwijderen van dubbele regels, hoofdlettergevoeligheid, het bijsnijden van spaties of het verwijderen van lege regels aan of uit.",
+    "Bekijk de opgeschoonde lijst en het overzicht van dubbele regels, en kopieer het resultaat of download het als tekstbestand."
+  ],
+  "example": "Bij 6 regels („  Appel ”, „banaan”, „appel”, een lege regel, „10 stuks”, „2 stuks”), met het bijsnijden van spaties, het verwijderen van lege regels en natuurlijk sorteren van A tot Z zonder hoofdlettergevoeligheid, verwijdert de tool 1 lege regel en 1 dubbele regel („appel”). Er blijven 4 regels over: „2 stuks”, „10 stuks”, „Appel” en „banaan”.",
+  "faqs": [
+    {
+      "q": "Welke versie van een dubbele regel blijft over als hoofdletters worden genegeerd?",
+      "a": "De tool behoudt altijd de eerste keer dat een regel voorkomt. Staat „Appel” op regel 1 en „appel” op regel 3, dan blijft „Appel” staan en wordt de latere „appel” verwijderd."
+    },
+    {
+      "q": "Wat is het verschil tussen natuurlijk sorteren van A tot Z en numeriek sorteren?",
+      "a": "Alfabetisch sorteren gebruikt een natuurlijke, taalbewuste vergelijking, dus „2 stuks” komt voor „10 stuks” en geaccentueerde letters sorteren volgens de regels van je taal. Numeriek sorteren rangschikt regels op hun eerste getal, inclusief negatieve getallen en decimalen met het decimaalteken van je taal. Regels zonder getal komen aan het eind."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Invoerregels",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholder": "Plak één item per regel…",
+    "sortLabel": "Sorteervolgorde",
+    "sortNone": "Oorspronkelijke volgorde behouden",
+    "sortAsc": "Alfabetisch (A → Z)",
+    "sortDesc": "Omgekeerd alfabetisch (Z → A)",
+    "sortLengthAsc": "Regellengte (kortste eerst)",
+    "sortLengthDesc": "Regellengte (langste eerst)",
+    "sortNumericAsc": "Numerieke waarde (laagste eerst)",
+    "sortNumericDesc": "Numerieke waarde (hoogste eerst)",
+    "dedupe": "Dubbele regels verwijderen",
+    "caseSensitive": "Hoofdlettergevoelig vergelijken",
+    "trimLines": "Spaties vooraan en achteraan verwijderen",
+    "removeEmpty": "Lege regels verwijderen",
+    "outputHeading": "Opgeschoonde lijst",
+    "inputLines": "invoerregels",
+    "outputLines": "uitvoerregels",
+    "removedDuplicates": "dubbele verwijderd",
+    "removedEmpty": "lege verwijderd",
+    "emptyPrompt": "Plak een lijst met regels om op te schonen en te sorteren.",
+    "errorLimit": "De invoer is te groot (maximaal 1.000.000 tekens of 100.000 regels).",
+    "topDuplicatesHeading": "Meest herhaalde regels",
+    "duplicateLineCol": "Regel",
+    "duplicateCountCol": "Aantal",
+    "emptyLineLabel": "(lege regel)"
+  }
+}
