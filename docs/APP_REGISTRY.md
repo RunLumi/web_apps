@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 364 |
+| Published apps | 372 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 364 |
-| Ideas without a mapped shipped app | 136 |
+| Ideas related to shipped apps | 372 |
+| Ideas without a mapped shipped app | 128 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -391,6 +391,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Microphone input test & live decibel meter | [/microphone-decibel-meter](https://runlumi.app/webapps/microphone-decibel-meter) · [manifest](../src/apps/microphone-decibel-meter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#136](#idea-136) |
 | Harmonious color palette generator | [/color-harmony-palette-generator](https://runlumi.app/webapps/color-harmony-palette-generator) · [manifest](../src/apps/color-harmony-palette-generator/meta.ts) | Design & CSS | Published | EN, VI | [#216](#idea-216) |
 | Daily water intake & hydration calculator | [/daily-water-intake-calculator](https://runlumi.app/webapps/daily-water-intake-calculator) · [manifest](../src/apps/daily-water-intake-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#362](#idea-362) |
+| Student loan repayment & refinance calculator | [/student-loan-refinance-calculator](https://runlumi.app/webapps/student-loan-refinance-calculator) · [manifest](../src/apps/student-loan-refinance-calculator/meta.ts) | Calculators | Published | EN, VI | [#306](#idea-306) |
+| Ideal gas law (PV = nRT) calculator | [/ideal-gas-law-calculator](https://runlumi.app/webapps/ideal-gas-law-calculator) · [manifest](../src/apps/ideal-gas-law-calculator/meta.ts) | Calculators | Published | EN, VI | [#423](#idea-423) |
+| Shift work & rotating schedule calendar generator | [/shift-work-schedule-generator](https://runlumi.app/webapps/shift-work-schedule-generator) · [manifest](../src/apps/shift-work-schedule-generator/meta.ts) | Timers & productivity | Published | EN, VI | [#487](#idea-487) |
+| Keyword permutation & long-tail combiner | [/keyword-permutation-combiner](https://runlumi.app/webapps/keyword-permutation-combiner) · [manifest](../src/apps/keyword-permutation-combiner/meta.ts) | Text & writing | Published | EN, VI | [#284](#idea-284) |
+| Hearing frequency range self-test | [/hearing-frequency-range-test](https://runlumi.app/webapps/hearing-frequency-range-test) · [manifest](../src/apps/hearing-frequency-range-test/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#135](#idea-135) |
+| Mouse polling rate (Hz) live checker | [/mouse-polling-rate-checker](https://runlumi.app/webapps/mouse-polling-rate-checker) · [manifest](../src/apps/mouse-polling-rate-checker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#457](#idea-457) |
+| Two-up / N-up PDF booklet imposition maker | [/pdf-booklet-imposition-maker](https://runlumi.app/webapps/pdf-booklet-imposition-maker) · [manifest](../src/apps/pdf-booklet-imposition-maker/meta.ts) | PDF & documents | Published | EN, VI | [#19](#idea-19) |
+| Rich text / Word doc paste to clean Markdown converter | [/rich-text-to-markdown](https://runlumi.app/webapps/rich-text-to-markdown) · [manifest](../src/apps/rich-text-to-markdown/meta.ts) | Text & writing | Published | EN, VI | [#262](#idea-262) |
 
 ## Idea backlog
 
@@ -425,7 +433,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-16"></a>16 | Resize PDF to A4 / US Letter | [Covered](../src/apps/pdf-page-resizer/meta.ts) — lazy `pdf-lib` page resizer supporting A4/Letter/Legal/A3/A5/Tabloid/B5/custom, fit modes, margins, and SVG preview | EN, VI |
 | <a id="idea-17"></a>17 | Invert PDF Colors (Dark Mode for Printing/Reading) | Idea | Not built |
 | <a id="idea-18"></a>18 | Convert Color PDF to Grayscale / Black & White | Idea | Not built |
-| <a id="idea-19"></a>19 | Two-Up / N-Up PDF Booklet Imposition Maker | Idea | Not built |
+| <a id="idea-19"></a>19 | Two-Up / N-Up PDF Booklet Imposition Maker | [Covered](../src/apps/pdf-booklet-imposition-maker/meta.ts) — Saddle-stitch LTR/RTL, paper creep, signatures, 2–9 up grids, demo zine & lazy pdf-lib | EN, VI |
 | <a id="idea-20"></a>20 | Side-by-Side PDF Visual Diff Checker | Idea | Not built |
 | <a id="idea-21"></a>21 | PDF Metadata Viewer & Stripper | [Covered](../src/apps/pdf-metadata-stripper/meta.ts) — lazy pdf-lib Info/XMP viewer, risk auditor, editor & stripper | EN, VI |
 | <a id="idea-22"></a>22 | Fill & Sign PDF Locally (Draw or Type Signature) | Idea | Not built |
@@ -551,7 +559,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-132"></a>132 | Brown, Pink & White Noise Generator | [Covered](../src/apps/noise-color-generator/meta.ts) — Web Audio 5-color mixer, filters, drift & seamless WAV export | EN, VI |
 | <a id="idea-133"></a>133 | Ambient Focus Soundscape Mixer (Rain/Cafe/Wind) | [Covered](../src/apps/ambient-soundscape-mixer/meta.ts) — 8 procedural Web Audio synth channels, 6 focus scenes, sleep fade timer, and `LUMI-MIX1:` snapshot codes | EN, VI |
 | <a id="idea-134"></a>134 | Speaker Left/Right Stereo & Bass Sub-Frequency Tester | [Covered](../src/apps/speaker-stereo-bass-tester/meta.ts) — L/R/Center/Phase polarity check, 20–250 Hz & log sweep, λ/2 room modes, and stereo WAV export | EN, VI |
-| <a id="idea-135"></a>135 | Hearing Frequency Range Self-Test (20Hz–20kHz) | Idea | Not built |
+| <a id="idea-135"></a>135 | Hearing Frequency Range Self-Test (20Hz–20kHz) | [Covered](../src/apps/hearing-frequency-range-test/meta.ts) — Safety-capped Web Audio sine sweep, L/R ear pan, spectrum & age benchmark SVGs | EN, VI |
 | <a id="idea-136"></a>136 | Microphone Input Test & Live Decibel Meter | [Covered](../src/apps/microphone-decibel-meter/meta.ts) — Live mic + demo preview, dBFS VU & history SVGs, FFT spectrum, diagnostics & CSV log | EN, VI |
 | <a id="idea-137"></a>137 | Webcam Resolution, FPS & Lighting Checker | Idea | Not built |
 | <a id="idea-138"></a>138 | Audio Waveform / Spectrum Image Exporter | Idea | Not built |
@@ -693,7 +701,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-259"></a>259 | Extract All Email Addresses from Raw Text | [Covered](../src/apps/email-address-extractor/meta.ts) — obfuscation decoder, role/disposable filters, domain breakdown table, and TXT/CSV/JSON export | EN, VI |
 | <a id="idea-260"></a>260 | Extract All URLs & Domains from Raw Text | [Covered](../src/apps/url-extractor/meta.ts) — Covered by the shipped URL & domain extractor (UTM stripping, dedupe, domain stats & CSV/Markdown export). | EN, VI in existing tool |
 | <a id="idea-261"></a>261 | Strip HTML Tags to Clean Plain Text | [Covered](../src/apps/html-tag-stripper/meta.ts) — Covered by the shipped HTML tag stripper | EN, VI in existing tool |
-| <a id="idea-262"></a>262 | Rich Text / Word Doc Paste to Clean Markdown Converter | Idea | Not built |
+| <a id="idea-262"></a>262 | Rich Text / Word Doc Paste to Clean Markdown Converter | [Covered](../src/apps/rich-text-to-markdown/meta.ts) — XSS-safe HTML parser, Google Docs/Word mso-* cleaner, GFM tables & byte-anatomy SVG | EN, VI |
 | <a id="idea-263"></a>263 | Markdown to Clean HTML Previewer & Exporter | [Covered](../src/apps/markdown-to-html/meta.ts) — Covered by the shipped Markdown to Clean HTML tool | EN, VI in existing tool |
 | <a id="idea-264"></a>264 | Markdown Live Split-Screen Distraction-Free Editor | [Covered](../src/apps/markdown-live-split-editor/meta.ts) — XSS-safe live JSX split editor, task toggles, outline, word goal & HTML/MD export | EN, VI |
 | <a id="idea-265"></a>265 | Text to URL-Friendly Slug Bulk Generator | [Covered](../src/apps/slug-generator/meta.ts) — Covered by the shipped bulk slug generator (Vietnamese/German/Nordic transliteration, stop words, collision dedupe & CSV/Markdown export). | EN, VI in existing tool |
@@ -715,7 +723,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-281"></a>281 | `hreflang` International SEO Tag Generator | Idea | Not built |
 | <a id="idea-282"></a>282 | UTM Campaign Link Builder & Bulk CSV Exporter | [Covered](../src/apps/utm-link-builder/meta.ts) — Covered by the shipped GA4 UTM campaign link builder (strict URL validation, `#hash` preservation, 5 presets & bulk CSV export). | EN, VI in existing tool |
 | <a id="idea-283"></a>283 | `.htaccess` / Netlify / Cloudflare 301 Redirect Rule Generator | [Covered](../src/apps/redirect-rule-generator/meta.ts) — Covered by the shipped 301/410 redirect rule generator (Cloudflare, Netlify, Apache `.htaccess`, Nginx, loop/chain diagnostics). | EN, VI in existing tool |
-| <a id="idea-284"></a>284 | Keyword Permutation & Long-Tail Combiner | Idea | Not built |
+| <a id="idea-284"></a>284 | Keyword Permutation & Long-Tail Combiner | [Covered](../src/apps/keyword-permutation-combiner/meta.ts) — 4-column Cartesian product, PPC match types, negative filters, scale SVG & Google Ads CSV | EN, VI |
 | <a id="idea-285"></a>285 | Heading Hierarchy (`H1`–`H6`) Outline Extractor from HTML | [Covered](../src/apps/html-heading-outline-extractor/meta.ts) — Pure HTML/Markdown H1–H6 parser, SEO/WCAG audit score, TOC & JSON outline export | EN, VI |
 | <a id="idea-286"></a>286 | Social Media Character Limit Checker (X, LinkedIn, Threads, Bluesky) | [Covered](../src/apps/social-char-counter/meta.ts) — 9-platform weighted counter (`t.co`, graphemes, SMS segments), entity extractor, and `1/N` thread splitter | EN, VI |
 | <a id="idea-287"></a>287 | LinkedIn / Instagram Bold & Bullet Post Formatter | Idea | Not built |
@@ -742,7 +750,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-303"></a>303 | Rent vs. Buy Home Break-Even Calculator | [Covered](../src/apps/rent-vs-buy-calculator/meta.ts) — opportunity-cost simulation, break-even year & 5×5 matrix | EN, VI |
 | <a id="idea-304"></a>304 | Auto Loan & Monthly Car Payment Calculator | [Covered](../src/apps/auto-loan-calculator/meta.ts) — Covered by the shipped cent-exact auto loan calculator (trade-in tax credit, extra payment savings, 36–84 mo comparison & CSV schedule). | EN, VI in existing tool |
 | <a id="idea-305"></a>305 | Credit Card Debt Payoff (Snowball vs. Avalanche) Planner | [Covered](../src/apps/debt-payoff-calculator/meta.ts) — Covered by the shipped cent-exact debt payoff planner (Snowball vs. Avalanche vs. Minimums, rollover, SVG chart & CSV export). | EN, VI in existing tool |
-| <a id="idea-306"></a>306 | Student Loan Repayment & Refinance Calculator | Idea | Not built |
+| <a id="idea-306"></a>306 | Student Loan Repayment & Refinance Calculator | [Covered](../src/apps/student-loan-refinance-calculator/meta.ts) — Multi-loan portfolio, Avalanche/Snowball vs refi, fee break-even, trajectory SVGs & CSV | EN, VI |
 | <a id="idea-307"></a>307 | Compound Interest & Investment Growth Visualizer | [Covered](../src/apps/compound-interest-visualizer/meta.ts) — real vs nominal growth, step-up & tax drag, ±2% bands, SVG stacked area chart, CSV export | EN, VI |
 | <a id="idea-308"></a>308 | FIRE (Financial Independence, Retire Early) Calculator | [Covered](../src/apps/fire-retirement-calculator/meta.ts) — Lean/Classic/Fat/Coast/Barista FIRE in real dollars, SVG crossover chart, and savings-rate table | EN, VI |
 | <a id="idea-309"></a>309 | Coast FIRE & Barista FIRE Calculator | Idea | Not built |
@@ -869,7 +877,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-420"></a>420 | Interactive Periodic Table with Electron Shells | [Covered](../src/apps/interactive-periodic-table/meta.ts) — 118 elements, 0–6,000 K phase slider & Bohr SVG | EN, VI |
 | <a id="idea-421"></a>421 | Chemical Molar Mass & Formula Weight Calculator | [Covered](../src/apps/molar-mass-calculator/meta.ts) — Covered by the shipped chemical molar mass calculator (all 118 IUPAC elements, nested parens/hydrates, grams↔moles & CSV). | EN, VI in existing tool |
 | <a id="idea-422"></a>422 | Solution Molarity & Dilution ($C_1V_1 = C_2V_2$) Calculator | [Covered](../src/apps/molarity-dilution-calculator/meta.ts) — m=CVMW, C1V1=C2V2, serial dilutions, 28 reagents, safety alert & lab SVGs | EN, VI |
-| <a id="idea-423"></a>423 | Ideal Gas Law ($PV = nRT$) Calculator | Idea | Not built |
+| <a id="idea-423"></a>423 | Ideal Gas Law ($PV = nRT$) Calculator | [Covered](../src/apps/ideal-gas-law-calculator/meta.ts) — PV=nRT, Van der Waals real-gas deviation, Combined Gas Law, 8 gases & isotherm SVG | EN, VI |
 | <a id="idea-424"></a>424 | Ohm's Law & Electrical Power (V/I/R/W) Calculator | [Covered](../src/apps/ohms-law-calculator/meta.ts) — 6-pair SI-prefix solver, 12-formula wheel SVG, LED resistor & E12/E24 series/parallel network solver | EN, VI |
 | <a id="idea-425"></a>425 | 4-Band & 5-Band Resistor Color Code Decoder | [Covered](../src/apps/resistor-color-code-decoder/meta.ts) — 4/5/6-band IEC 60062 decoder, E12/E24/E96 reverse encoder, SMD/EIA-96 & axial SVG | EN, VI |
 | <a id="idea-426"></a>426 | LED Series Resistor & Voltage Divider Calculator | [Covered](../src/apps/led-resistor-voltage-divider/meta.ts) — E12/E24 matcher, 4-band resistor SVG & loaded divider sag | EN, VI |
@@ -908,7 +916,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-454"></a>454 | Aim & Reaction Time (ms) Benchmark Test | [Covered](../src/apps/aim-reaction-time-benchmark/meta.ts) — Visual reaction ms + 30-target aim grid, log-normal bell SVG & CSV export | EN, VI |
 | <a id="idea-455"></a>455 | Click Speed Test (CPS — 1s/5s/10s) | [Covered](../src/apps/click-speed-cps-tester/meta.ts) — 1s–60s CPS/CPM/jitter/bounce analyzer, live ripple pad & CPS timeline SVG curve | EN, VI |
 | <a id="idea-456"></a>456 | Mouse Double-Click Fault & Scroll Wheel Tester | Idea | Not built |
-| <a id="idea-457"></a>457 | Mouse Polling Rate (Hz) Live Checker | Idea | Not built |
+| <a id="idea-457"></a>457 | Mouse Polling Rate (Hz) Live Checker | [Covered](../src/apps/mouse-polling-rate-checker/meta.ts) — Coalesced pointermove capture, 125–8000 Hz traces, jitter histogram & time-series SVGs | EN, VI |
 | <a id="idea-458"></a>458 | Mechanical Keyboard Key Rollover & Ghosting Tester | [Covered](../src/apps/keyboard-rollover-tester/meta.ts) — ANSI/TKL/60% matrix, NKRO/chatter detector & QA report | EN, VI |
 | <a id="idea-459"></a>459 | Gamepad / Controller Stick Drift & Deadzone Tester | [Covered](../src/apps/gamepad-stick-drift-tester/meta.ts) — Gamepad API + simulator, 8-sector circularity ring SVG, deadzone & rumble test | EN, VI |
 | <a id="idea-460"></a>460 | Monitor Dead Pixel & Backlight Bleed Fullscreen Tester | [Covered](../src/apps/monitor-pixel-bleed-tester/meta.ts) — 12-pattern fullscreen QA suite, 3×3 defect map & report export | EN, VI |
@@ -938,7 +946,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-484"></a>484 | Working / Business Days Between Two Dates Calculator | [Covered](../src/apps/business-days-calculator/meta.ts) — Covered by the shipped Business days calculator | EN, VI in existing tool |
 | <a id="idea-485"></a>485 | Add or Subtract Days/Weeks/Months Date Calculator | [Covered](../src/apps/date-add-subtract-calculator/meta.ts) — DST-proof compound, business days & multi-step chain calculator | EN, VI |
 | <a id="idea-486"></a>486 | World Clock & Overlap Meeting Timezone Slider (URL-Shareable) | [Covered](../src/apps/world-clock-meeting-planner/meta.ts) — 50 IANA cities, DST-safe 24h overlap heatmap, best-window finder, shareable URL query, and `.ics` export | EN, VI |
-| <a id="idea-487"></a>487 | Shift Work & Rotating Schedule Calendar Generator | Idea | Not built |
+| <a id="idea-487"></a>487 | Shift Work & Rotating Schedule Calendar Generator | [Covered](../src/apps/shift-work-schedule-generator/meta.ts) — 8 rotation cycles, 4-crew gap detector, shift-mix SVG, RFC 5545 .ics & CSV export | EN, VI |
 | <a id="idea-488"></a>488 | Timecard & Weekly Hours Worked Calculator (with Lunch Deductions) | [Covered](../src/apps/timecard-calculator/meta.ts) — Covered by the shipped weekly timecard calculator (lunch breaks, overnight shifts, rounding, overtime 1.5× & CSV export). | EN, VI in existing tool |
 | <a id="idea-489"></a>489 | Static QR Code Generator (URL, Text, Email, SMS — SVG/PNG) | [Covered](../src/apps/qr-code-generator-svg-png/meta.ts) — Spec-exact ISO 18004 v1–15 encoder, 6 payload builders, WCAG check, logo & SVG/PNG | EN, VI |
 | <a id="idea-490"></a>490 | Printable Wi-Fi Login QR Code Card Maker | Idea | Not built |
