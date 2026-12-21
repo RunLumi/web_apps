@@ -192,8 +192,7 @@ function PagePartitionMapSvg({
                 });
 
           return (
-            <g key={page}>
-              <title>{tooltip}</title>
+            <g key={page} aria-label={tooltip}>
               <rect
                 x={x}
                 y={y}
@@ -268,8 +267,7 @@ function PagePartitionMapSvg({
         cursor += segW;
         const fill = GROUP_COLORS[group.colorIndex % GROUP_COLORS.length];
         return (
-          <g key={group.index}>
-            <title>{`${group.filename} (${group.rangeText})`}</title>
+          <g key={group.index} aria-label={`${group.filename} (${group.rangeText})`}>
             <rect x={x} y={pad} width={Math.max(0.5, segW - 1)} height={barH} rx={3} fill={fill} />
           </g>
         );
