@@ -3180,6 +3180,46 @@ test('qr-barcode-scanner smoke', async ({ page }) => {
   await open(page, '/qr-barcode-scanner');
   await expect(page.locator('body')).toContainText('Forensic Payload Inspector');
 });
+
+test('mermaid-diagram-editor smoke', async ({ page }) => {
+  await open(page, '/mermaid-diagram-editor');
+  await expect(page.locator('body')).toContainText('Live vector preview');
+});
+
+test('plantuml-dot-renderer smoke', async ({ page }) => {
+  await open(page, '/plantuml-dot-renderer');
+  await expect(page.locator('body')).toContainText('Live Diagnostics');
+});
+
+test('glassmorphism-card-studio smoke', async ({ page }) => {
+  await open(page, '/glassmorphism-card-studio');
+  await expect(page.locator('body')).toContainText('Interactive glass stage');
+});
+
+test('sqlite-database-browser smoke', async ({ page }) => {
+  await open(page, '/sqlite-database-browser');
+  await expect(page.locator('body')).toContainText('Load Sample Database');
+});
+
+test('parquet-arrow-viewer smoke', async ({ page }) => {
+  await open(page, '/parquet-arrow-viewer');
+  await expect(page.locator('body')).toContainText('Row Groups & Compression');
+});
+
+test('pdf-color-inverter smoke', async ({ page }) => {
+  await open(page, '/pdf-color-inverter');
+  await expect(page.locator('body')).toContainText('Load Sample 3-Page PDF');
+});
+
+test('pdf-grayscale-converter smoke', async ({ page }) => {
+  await open(page, '/pdf-grayscale-converter');
+  await expect(page.locator('body')).toContainText('Load Sample Color PDF');
+});
+
+test('pdf-visual-diff-checker smoke', async ({ page }) => {
+  await open(page, '/pdf-visual-diff-checker');
+  await expect(page.locator('body')).toContainText('Load Sample PDF Pair');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
