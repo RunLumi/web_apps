@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 300 |
+| Published apps | 308 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 300 |
-| Ideas without a mapped shipped app | 200 |
+| Ideas related to shipped apps | 308 |
+| Ideas without a mapped shipped app | 192 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -327,6 +327,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Custom FPS crosshair generator | [/fps-crosshair-generator](https://runlumi.app/webapps/fps-crosshair-generator) · [manifest](../src/apps/fps-crosshair-generator/meta.ts) | Design & CSS | Published | EN, VI | [#453](#idea-453) |
 | HIIT / Tabata interval timer | [/hiit-tabata-interval-timer](https://runlumi.app/webapps/hiit-tabata-interval-timer) · [manifest](../src/apps/hiit-tabata-interval-timer/meta.ts) | Timers & productivity | Published | EN, VI | [#480](#idea-480) |
 | Readability score checker | [/readability-score-checker](https://runlumi.app/webapps/readability-score-checker) · [manifest](../src/apps/readability-score-checker/meta.ts) | Text & writing | Published | EN, VI | [#253](#idea-253) |
+| CSP header builder & evaluator | [/csp-header-builder](https://runlumi.app/webapps/csp-header-builder) · [manifest](../src/apps/csp-header-builder/meta.ts) | Security & privacy | Published | EN, VI | [#184](#idea-184) |
+| cURL to Fetch / Axios / Python | [/curl-code-converter](https://runlumi.app/webapps/curl-code-converter) · [manifest](../src/apps/curl-code-converter/meta.ts) | Developer & data | Published | EN, VI | [#179](#idea-179) |
+| AES-256-GCM text encryptor | [/aes-gcm-text-encryptor](https://runlumi.app/webapps/aes-gcm-text-encryptor) · [manifest](../src/apps/aes-gcm-text-encryptor/meta.ts) | Security & privacy | Published | EN, VI | [#500](#idea-500) |
+| Molarity & dilution calculator | [/molarity-dilution-calculator](https://runlumi.app/webapps/molarity-dilution-calculator) · [manifest](../src/apps/molarity-dilution-calculator/meta.ts) | Calculators | Published | EN, VI | [#422](#idea-422) |
+| CSS-to-Tailwind converter | [/css-to-tailwind-converter](https://runlumi.app/webapps/css-to-tailwind-converter) · [manifest](../src/apps/css-to-tailwind-converter/meta.ts) | Design & CSS | Published | EN, VI | [#215](#idea-215) |
+| GraphQL formatter & SDL explorer | [/graphql-query-formatter](https://runlumi.app/webapps/graphql-query-formatter) · [manifest](../src/apps/graphql-query-formatter/meta.ts) | Developer & data | Published | EN, VI | [#193](#idea-193) |
+| HTML meta tag & OG generator | [/html-meta-tag-generator](https://runlumi.app/webapps/html-meta-tag-generator) · [manifest](../src/apps/html-meta-tag-generator/meta.ts) | Text & writing | Published | EN, VI | [#277](#idea-277) |
+| PDF slide notes interleaver | [/pdf-slide-notes-interleaver](https://runlumi.app/webapps/pdf-slide-notes-interleaver) · [manifest](../src/apps/pdf-slide-notes-interleaver/meta.ts) | PDF & documents | Published | EN, VI | [#29](#idea-29) |
 
 ## Idea backlog
 
@@ -371,7 +379,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-26"></a>26 | Combine Bank Statements into One PDF | Idea | Not built |
 | <a id="idea-27"></a>27 | Split Multi-Page Scanned Receipts into Individual PDFs | Idea | Not built |
 | <a id="idea-28"></a>28 | Posterize PDF (Tile One Page Across Multiple Sheets) | Idea | Not built |
-| <a id="idea-29"></a>29 | Add Blank Notes Pages Between PDF Slides | Idea | Not built |
+| <a id="idea-29"></a>29 | Add Blank Notes Pages Between PDF Slides | [Covered](../src/apps/pdf-slide-notes-interleaver/meta.ts) — Vector note interleaving & 2-up handouts, 6 styles, demo deck & lazy pdf-lib | EN, VI |
 | <a id="idea-30"></a>30 | PDF Bookmark / Table of Contents Editor | Idea | Not built |
 | <a id="idea-31"></a>31 | Remove Password from User-Unlocked PDF | Idea | Not built |
 | <a id="idea-32"></a>32 | Client-Side PDF Encrypt / Password Protect | Idea | Not built |
@@ -536,12 +544,12 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-176"></a>176 | IPv4 / IPv6 Subnet & CIDR Range Calculator | [Covered](../src/apps/subnet-cidr-calculator/meta.ts) — Covered by the shipped IPv4 & 128-bit BigInt IPv6 CIDR calculator (RFC 3021, RFC 5952, subnet splitter & CSV export). | EN, VI in existing tool |
 | <a id="idea-177"></a>177 | Linux Chmod Permission Calculator (Symbolic & Octal) | [Covered](../src/apps/chmod-permission-calculator/meta.ts) — 3×3 matrix, special bits, umask & security audit | EN, VI |
 | <a id="idea-178"></a>178 | HTTP Status Code Quick Lookup & Reference | [Covered](../src/apps/http-status-code-reference/meta.ts) — 64 RFC 9110/9111 codes, retryable/cacheable filters, 5 comparison groups, and 5 code snippets | EN, VI |
-| <a id="idea-179"></a>179 | cURL Command to Fetch / Axios / Python Requests Converter | Idea | Not built |
+| <a id="idea-179"></a>179 | cURL Command to Fetch / Axios / Python Requests Converter | [Covered](../src/apps/curl-code-converter/meta.ts) — POSIX cURL lexer & 8 idiomatic generators (fetch, Axios, Python, Go, Rust, PHP) | EN, VI |
 | <a id="idea-180"></a>180 | `.env` File Parser, Validator & Example Masker | [Covered](../src/apps/env-file-validator/meta.ts) — dotenv parser, linter, `.env.example` masker, JSON/Docker/Shell export, and template diff comparator | EN, VI |
 | <a id="idea-181"></a>181 | `.gitignore` Stack File Generator | [Covered](../src/apps/gitignore-generator/meta.ts) — Covered by the shipped `.gitignore` generator (30 curated stacks, combo presets, dedupe & `.env.example`-safe rules). | EN, VI in existing tool |
 | <a id="idea-182"></a>182 | `docker-compose.yml` Visual Builder & Validator | [Covered](../src/apps/docker-compose-visual-builder/meta.ts) — Multi-service Compose builder, security linter, .env extractor & topology SVG | EN, VI |
 | <a id="idea-183"></a>183 | Nginx / Caddy Reverse Proxy Config Generator | [Covered](../src/apps/reverse-proxy-config/meta.ts) — Covered by the shipped Nginx & Caddy reverse proxy config generator (HTTPS/HSTS, WebSocket, security headers, extra routes & injection guards). | EN, VI in existing tool |
-| <a id="idea-184"></a>184 | Content-Security-Policy (CSP) Header Builder | Idea | Not built |
+| <a id="idea-184"></a>184 | Content-Security-Policy (CSP) Header Builder | [Covered](../src/apps/csp-header-builder/meta.ts) — CSP Level 3 builder, paste-to-audit A+–F grader & 6 server config exports | EN, VI |
 | <a id="idea-185"></a>185 | CORS Header Debugger & Config Generator | [Covered](../src/apps/cors-header-debugger/meta.ts) — Fetch/CORS preflight verdict engine, 6 traps/presets, `curl` test command, and 6 server config generators | EN, VI |
 | <a id="idea-186"></a>186 | SSL Certificate (PEM/X.509) Decoder (Client-Side) | [Covered](../src/apps/ssl-certificate-decoder/meta.ts) — pure TS ASN.1 DER / PEM chain decoder with SHA-256/SHA-1 & SAN | EN, VI |
 | <a id="idea-187"></a>187 | Number Base Converter (Binary/Octal/Decimal/Hex) | [Covered](../src/apps/base-converter/meta.ts) — Covered by the shipped BigInt number base converter (binary/octal/decimal/hex/custom 2–36, two's complement & ASCII preview). | EN, VI in existing tool |
@@ -550,7 +558,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-190"></a>190 | ASCII / Unicode Character Inspector & Grapheme Counter | Idea | Not built |
 | <a id="idea-191"></a>191 | Emoji Shortcode & Unicode Codepoint Lookup | Idea | Not built |
 | <a id="idea-192"></a>192 | Mock JSON / CSV Fake Test Data Generator | [Covered](../src/apps/mock-data-generator/meta.ts) — Mulberry32 deterministic 24-type schema builder using RFC-safe test values with JSON/CSV/TSV/SQL export | EN, VI |
-| <a id="idea-193"></a>193 | GraphQL Query Formatter & Schema Explorer | Idea | Not built |
+| <a id="idea-193"></a>193 | GraphQL Query Formatter & Schema Explorer | [Covered](../src/apps/graphql-query-formatter/meta.ts) — Zero-dep GraphQL parser, minify/format, complexity lint, variables & SDL explorer | EN, VI |
 | <a id="idea-194"></a>194 | OpenAPI / Swagger JSON-to-YAML & Viewer | Idea | Not built |
 | <a id="idea-195"></a>195 | SQLite Database Browser (WASM — Open `.db` Locally) | Idea | Not built |
 | <a id="idea-196"></a>196 | Parquet / Arrow File Local Viewer (WASM) | Idea | Not built |
@@ -577,7 +585,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-212"></a>212 | Color Blindness Simulator (Protanopia/Deuteranopia/Tritanopia) | [Covered](../src/apps/color-blindness-simulator/meta.ts) — Covered by the shipped CVD simulator (Machado/Viénot linear-RGB matrices, CIE ΔE*76 palette checker & local photo PNG export). | EN, VI in existing tool |
 | <a id="idea-213"></a>213 | Hex / RGB / HSL / OKLCH Color Converter | [Covered](../src/apps/color-converter/meta.ts) — Covered by the shipped universal color converter (HEX/RGB/HSL/HSV/OKLCH/CMYK, gamut warning, WCAG contrast & tints/shades). | EN, VI in existing tool |
 | <a id="idea-214"></a>214 | Tailwind CSS Color Shade (50–950) Scale Generator | [Covered](../src/apps/tailwind-color-shades/meta.ts) — Covered by the shipped Tailwind 50–950 color shade generator (OKLCH ramp, WCAG contrast & Tailwind v4/v3/CSS/JSON export). | EN, VI in existing tool |
-| <a id="idea-215"></a>215 | CSS-to-Tailwind Utility Class Converter | Idea | Not built |
+| <a id="idea-215"></a>215 | CSS-to-Tailwind Utility Class Converter | [Covered](../src/apps/css-to-tailwind-converter/meta.ts) — 223-property CSS parser, CIE Lab ΔE palette match, Tailwind v3/v4 & audit table | EN, VI |
 | <a id="idea-216"></a>216 | Harmonious Color Palette Generator (Analogous/Triadic/Split) | Idea | Not built |
 | <a id="idea-217"></a>217 | Dark Mode Palette Auto-Generator from Light Brand Colors | [Covered](../src/apps/dark-mode-palette-generator/meta.ts) — OKLCH dark palette generator with WCAG AA/AAA tuning | EN, VI |
 | <a id="idea-218"></a>218 | CSS Border-Radius Fancy 8-Value Blob Maker | [Covered](../src/apps/css-blob-generator/meta.ts) — Covered by the shipped CSS 8-value border-radius blob generator (organic/freeform sliders, presets, gradients & `.css` export). | EN, VI in existing tool |
@@ -644,7 +652,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-274"></a>274 | Roman Numeral to Arabic Number Converter | [Covered](../src/apps/roman-numeral-converter/meta.ts) — 1–3,999 + vinculum, lenient normalizer, dates & arithmetic | EN, VI |
 | <a id="idea-275"></a>275 | Number to English Words Speller (Check Writing Helper) | [Covered](../src/apps/number-to-words/meta.ts) — Covered by the shipped BigInt number-to-English-words speller (check writing, currency, cardinal & ordinal modes). | EN, VI in existing tool |
 | <a id="idea-276"></a>276 | Google SERP Title & Meta Description Pixel Width Previewer | [Covered](../src/apps/serp-snippet-preview/meta.ts) — Covered by the shipped Google SERP pixel-width previewer (desktop/mobile, light/dark, CJK-aware widths & escaped meta tags). | EN, VI in existing tool |
-| <a id="idea-277"></a>277 | Complete HTML Meta Tag & Open Graph Generator | Idea | Not built |
+| <a id="idea-277"></a>277 | Complete HTML Meta Tag & Open Graph Generator | [Covered](../src/apps/html-meta-tag-generator/meta.ts) — Pixel-width SERP meters, 100-pt SEO audit, hreflang & Next.js/Astro/HTML export | EN, VI |
 | <a id="idea-278"></a>278 | JSON-LD Schema Markup Generator (FAQ, Article, Product, LocalBusiness) | [Covered](../src/apps/json-ld-schema-generator/meta.ts) — 4-type JSON-LD generator, validator, importer & SERP preview | EN, VI |
 | <a id="idea-279"></a>279 | `robots.txt` Generator & Path Match Tester | [Covered](../src/apps/robots-txt-generator/meta.ts) — RFC 9309 parser, linter, longest-match path evaluator, 6-bot matrix, 5 presets, and TXT export | EN, VI |
 | <a id="idea-280"></a>280 | XML Sitemap Generator from URL List | [Covered](../src/apps/xml-sitemap-generator/meta.ts) — URL normalizer/deduper, Sitemap 0.9 XML, reciprocal `hreflang` clusters, index splitter, XML/TXT export | EN, VI |
@@ -804,7 +812,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-419"></a>419 | Scientific Notation & Significant Figures Converter | [Covered](../src/apps/scientific-notation-converter/meta.ts) — Covered by the shipped Scientific notation converter | EN, VI in existing tool |
 | <a id="idea-420"></a>420 | Interactive Periodic Table with Electron Shells | [Covered](../src/apps/interactive-periodic-table/meta.ts) — 118 elements, 0–6,000 K phase slider & Bohr SVG | EN, VI |
 | <a id="idea-421"></a>421 | Chemical Molar Mass & Formula Weight Calculator | [Covered](../src/apps/molar-mass-calculator/meta.ts) — Covered by the shipped chemical molar mass calculator (all 118 IUPAC elements, nested parens/hydrates, grams↔moles & CSV). | EN, VI in existing tool |
-| <a id="idea-422"></a>422 | Solution Molarity & Dilution ($C_1V_1 = C_2V_2$) Calculator | Idea | Not built |
+| <a id="idea-422"></a>422 | Solution Molarity & Dilution ($C_1V_1 = C_2V_2$) Calculator | [Covered](../src/apps/molarity-dilution-calculator/meta.ts) — m=CVMW, C1V1=C2V2, serial dilutions, 28 reagents, safety alert & lab SVGs | EN, VI |
 | <a id="idea-423"></a>423 | Ideal Gas Law ($PV = nRT$) Calculator | Idea | Not built |
 | <a id="idea-424"></a>424 | Ohm's Law & Electrical Power (V/I/R/W) Calculator | [Covered](../src/apps/ohms-law-calculator/meta.ts) — 6-pair SI-prefix solver, 12-formula wheel SVG, LED resistor & E12/E24 series/parallel network solver | EN, VI |
 | <a id="idea-425"></a>425 | 4-Band & 5-Band Resistor Color Code Decoder | [Covered](../src/apps/resistor-color-code-decoder/meta.ts) — 4/5/6-band IEC 60062 decoder, E12/E24/E96 reverse encoder, SMD/EIA-96 & axial SVG | EN, VI |
@@ -887,4 +895,4 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-497"></a>497 | Weighted Decision Matrix (Pros/Cons Scorer — URL-Shareable) | [Covered](../src/apps/decision-matrix/meta.ts) — Covered by the shipped Weighted decision matrix | EN, VI in existing tool |
 | <a id="idea-498"></a>498 | Offline Excalidraw-Style Quick Sketch & Whiteboard Pad | Idea | Not built |
 | <a id="idea-499"></a>499 | Local Browser Clipboard Scratchpad & Sticky Notes | Idea | Not built |
-| <a id="idea-500"></a>500 | Client-Side Text Encryptor/Decryptor (AES-GCM Shareable Link) | Idea | Not built |
+| <a id="idea-500"></a>500 | Client-Side Text Encryptor/Decryptor (AES-GCM Shareable Link) | [Covered](../src/apps/aes-gcm-text-encryptor/meta.ts) — Web Crypto PBKDF2 + AES-256-GCM binary envelope, #enc= link & entropy meter | EN, VI |

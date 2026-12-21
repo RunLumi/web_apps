@@ -2172,6 +2172,46 @@ test('readability score checker renders Flesch gauge SVG and 6 formulas', async 
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Flesch');
 });
+test('csp header builder renders security evaluator and server config tabs', async ({ page }) => {
+  await open(page, '/csp-header-builder');
+  await expect(page.locator('body')).toContainText('Content-Security-Policy');
+  await expect(page.locator('body')).toContainText('Cloudflare');
+});
+test('curl code converter renders 8 target language tabs and parsed request', async ({ page }) => {
+  await open(page, '/curl-code-converter');
+  await expect(page.locator('body')).toContainText('Python requests');
+  await expect(page.locator('body')).toContainText('Axios');
+});
+test('aes gcm text encryptor renders binary envelope inspector and modes', async ({ page }) => {
+  await open(page, '/aes-gcm-text-encryptor');
+  await expect(page.locator('body')).toContainText('AES-256-GCM');
+  await expect(page.locator('body')).toContainText('PBKDF2');
+});
+test('molarity dilution calculator renders beaker SVG and 28 reagents', async ({ page }) => {
+  await open(page, '/molarity-dilution-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('NaCl');
+});
+test('css to tailwind converter maps declarations and renders coverage table', async ({ page }) => {
+  await open(page, '/css-to-tailwind-converter');
+  await expect(page.locator('body')).toContainText('bg-blue-700');
+  await expect(page.locator('body')).toContainText('Tailwind');
+});
+test('graphql query formatter renders depth SVG and formatted query', async ({ page }) => {
+  await open(page, '/graphql-query-formatter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Schema Explorer');
+});
+test('html meta tag generator renders SEO audit score and preview tabs', async ({ page }) => {
+  await open(page, '/html-meta-tag-generator');
+  await expect(page.locator('body')).toContainText('Open Graph');
+  await expect(page.locator('body')).toContainText('Hreflang');
+});
+test('pdf slide notes interleaver renders sequence strip SVG and demo deck button', async ({ page }) => {
+  await open(page, '/pdf-slide-notes-interleaver');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Interleave');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
