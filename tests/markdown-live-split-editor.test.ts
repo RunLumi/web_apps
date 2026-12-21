@@ -230,8 +230,8 @@ test('extractOutline, extractDocumentTitle, and computeStats match exact Product
   assert.equal(title, 'RFC: Offline Draft Sync Engine');
   assert.equal(outline.length, 5);
   assert.equal(stats.words, 150);
-  assert.equal(stats.chars, 1223);
-  assert.equal(stats.charsNoSpaces, 1003);
+  assert.equal(stats.chars, 1199);
+  assert.equal(stats.charsNoSpaces, 979);
   assert.equal(stats.sentences, 3);
   assert.equal(stats.paragraphs, 3);
   assert.equal(stats.headings, 5);

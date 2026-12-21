@@ -10,7 +10,7 @@
     "Write in Split Screen, Write Only, or Preview Only mode using the selection-aware toolbar to wrap, toggle, or insert headings, emphasis, quotes, lists, tasks, tables, links, and code blocks.",
     "Customize font, prose width, accent color, and word goal progress, toggle task checkboxes directly in the live preview, then copy or download clean .md or escaped standalone .html files."
   ],
-  "example": "Load the default Product Spec / RFC template (RFC: Offline Draft Sync Engine) with the default 500-word goal. Live statistics report exactly 150 words, 1,223 characters (1,003 without spaces), 3 sentences, 3 paragraphs, 5 headings in the outline drawer, 4 task items (2 completed), 1 min read time, 1 min speaking time, and 30% word goal progress. Clicking a task checkbox toggles [ ] to [x] right inside the source, and exporting saves rfc-offline-draft-sync-engine.md or escaped standalone rfc-offline-draft-sync-engine.html.",
+  "example": "Load the default Product Spec / RFC template (RFC: Offline Draft Sync Engine) with the default 500-word goal. Live statistics report exactly 150 words, 1,199 characters (979 without spaces), 3 sentences, 3 paragraphs, 5 headings in the outline drawer, 4 task items (2 completed), 1 min read time, 1 min speaking time, and 30% word goal progress. Clicking a task checkbox toggles [ ] to [x] right inside the source, and exporting saves rfc-offline-draft-sync-engine.md or escaped standalone rfc-offline-draft-sync-engine.html.",
   "faqs": [
     {
       "q": "Is the live Markdown preview safe against XSS scripts and tracking pixels?",

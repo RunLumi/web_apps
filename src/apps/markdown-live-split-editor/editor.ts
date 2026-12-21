@@ -1429,7 +1429,7 @@ A calm, local-first sync layer that keeps **long-form writing** fast on flaky ne
 - [x] Define immutable snapshot schema and version header
 - [x] Benchmark diff patching on 10,000-word drafts
 - [ ] Add end-to-end conflict recovery simulation
-- [ ] Publish migration notes on [internal docs](https://example.com/docs/sync-engine)
+- [ ] Publish migration notes on [internal docs](#core-design)
 
 ## Snapshot Envelope
 

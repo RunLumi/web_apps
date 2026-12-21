@@ -10,7 +10,7 @@
     "Viết ở chế độ Chia đôi màn hình, Chỉ viết hoặc Chỉ xem trước và dùng thanh công cụ để bọc, gỡ hoặc chèn tiêu đề, chữ đậm/nghiêng, trích dẫn, danh sách, đầu việc, bảng GFM, liên kết và khối mã.",
     "Tùy chỉnh phông chữ, độ rộng văn bản, màu nhấn và mục tiêu số từ, tích chọn ô công việc trực tiếp ở khung xem trước, rồi sao chép hoặc tải xuống tệp .md hay .html độc lập."
   ],
-  "example": "Mở mẫu mặc định Đặc tả / RFC (RFC: Offline Draft Sync Engine) với mục tiêu mặc định 500 từ. Thanh thống kê hiển thị chính xác 150 từ, 1.223 ký tự (1.003 ký tự không dấu cách), 3 câu, 3 đoạn văn, 5 tiêu đề trong khung mục lục, 4 đầu việc (đã xong 2), khoảng 1 phút đọc, 1 phút đọc thành tiếng và đạt 30% mục tiêu. Nhấn vào ô kiểm công việc sẽ đổi trực tiếp [ ] thành [x] trong mã nguồn, và khi xuất tệp sẽ lưu rfc-offline-draft-sync-engine.md hoặc rfc-offline-draft-sync-engine.html đã thoát mã an toàn.",
+  "example": "Mở mẫu mặc định Đặc tả / RFC (RFC: Offline Draft Sync Engine) với mục tiêu mặc định 500 từ. Thanh thống kê hiển thị chính xác 150 từ, 1.199 ký tự (979 ký tự không dấu cách), 3 câu, 3 đoạn văn, 5 tiêu đề trong khung mục lục, 4 đầu việc (đã xong 2), khoảng 1 phút đọc, 1 phút đọc thành tiếng và đạt 30% mục tiêu. Nhấn vào ô kiểm công việc sẽ đổi trực tiếp [ ] thành [x] trong mã nguồn, và khi xuất tệp sẽ lưu rfc-offline-draft-sync-engine.md hoặc rfc-offline-draft-sync-engine.html đã thoát mã an toàn.",
   "faqs": [
     {
       "q": "Bản xem trước Markdown trực tiếp có an toàn trước mã độc XSS và ảnh theo dõi không?",
