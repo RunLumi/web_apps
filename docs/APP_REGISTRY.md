@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 316 |
+| Published apps | 324 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 316 |
-| Ideas without a mapped shipped app | 184 |
+| Ideas related to shipped apps | 324 |
+| Ideas without a mapped shipped app | 176 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -343,6 +343,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Batch photo watermark adder | [/batch-photo-watermark-adder](https://runlumi.app/webapps/batch-photo-watermark-adder) · [manifest](../src/apps/batch-photo-watermark-adder/meta.ts) | Images & graphics | Published | EN, VI | [#65](#idea-65) |
 | Novel / NaNoWriMo daily word goal pacer | [/novel-word-goal-pacer](https://runlumi.app/webapps/novel-word-goal-pacer) · [manifest](../src/apps/novel-word-goal-pacer/meta.ts) | Timers & productivity | Published | EN, VI | [#291](#idea-291) |
 | Clean cover letter formatter & PDF exporter | [/cover-letter-pdf-exporter](https://runlumi.app/webapps/cover-letter-pdf-exporter) · [manifest](../src/apps/cover-letter-pdf-exporter/meta.ts) | PDF & documents | Published | EN, VI | [#39](#idea-39) |
+| TDEE & daily calorie maintenance calculator | [/tdee-calorie-calculator](https://runlumi.app/webapps/tdee-calorie-calculator) · [manifest](../src/apps/tdee-calorie-calculator/meta.ts) | Calculators | Published | EN, VI | [#351](#idea-351) |
+| Before / after split image slider & exporter | [/before-after-image-slider](https://runlumi.app/webapps/before-after-image-slider) · [manifest](../src/apps/before-after-image-slider/meta.ts) | Images & graphics | Published | EN, VI | [#71](#idea-71) |
+| BibTeX formatter & citation key cleaner | [/bibtex-formatter-cleaner](https://runlumi.app/webapps/bibtex-formatter-cleaner) · [manifest](../src/apps/bibtex-formatter-cleaner/meta.ts) | Text & writing | Published | EN, VI | [#432](#idea-432) |
+| Twitch emote & badge resizer | [/twitch-emote-badge-resizer](https://runlumi.app/webapps/twitch-emote-badge-resizer) · [manifest](../src/apps/twitch-emote-badge-resizer/meta.ts) | Images & graphics | Published | EN, VI | [#91](#idea-91) |
+| Code typing speed test | [/code-typing-speed-test](https://runlumi.app/webapps/code-typing-speed-test) · [manifest](../src/apps/code-typing-speed-test/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#436](#idea-436) |
+| OpenAPI / Swagger JSON-to-YAML & viewer | [/openapi-swagger-viewer](https://runlumi.app/webapps/openapi-swagger-viewer) · [manifest](../src/apps/openapi-swagger-viewer/meta.ts) | Developer & data | Published | EN, VI | [#194](#idea-194) |
+| Strong custom password bulk generator | [/bulk-password-generator](https://runlumi.app/webapps/bulk-password-generator) · [manifest](../src/apps/bulk-password-generator/meta.ts) | Security & privacy | Published | EN, VI | [#298](#idea-298) |
+| SAFE note post-money valuation & cap table calculator | [/safe-note-cap-table-calculator](https://runlumi.app/webapps/safe-note-cap-table-calculator) · [manifest](../src/apps/safe-note-cap-table-calculator/meta.ts) | Calculators | Published | EN, VI | [#320](#idea-320) |
 
 ## Idea backlog
 
@@ -434,7 +442,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-68"></a>68 | Browser & Phone Frame Mockup Generator | Idea | Not built |
 | <a id="idea-69"></a>69 | Combine Multiple Images Vertically or Horizontally | Idea | Not built |
 | <a id="idea-70"></a>70 | Photo Collage Grid Maker (No Watermark) | Idea | Not built |
-| <a id="idea-71"></a>71 | Before / After Split Image Slider & Exporter | Idea | Not built |
+| <a id="idea-71"></a>71 | Before / After Split Image Slider & Exporter | [Covered](../src/apps/before-after-image-slider/meta.ts) — Vertical/horizontal/diagonal wipe, diff heatmap, demo architectural pair & HTML/PNG exporters | EN, VI |
 | <a id="idea-72"></a>72 | Flip, Mirror & Rotate Images in Bulk | Idea | Not built |
 | <a id="idea-73"></a>73 | Image Color Palette Extractor (Hex/RGB/HSL) | [Covered](../src/apps/image-palette-extractor/meta.ts) — Median-Cut quantizer, WCAG 2.1 contrast matrix, CSS/Tailwind/JSON/SCSS/CSV export, and PNG swatch card | EN, VI |
 | <a id="idea-74"></a>74 | Image Eyedropper / Pixel Color Picker | Idea | Not built |
@@ -454,7 +462,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-88"></a>88 | Open Graph (OG) & Twitter Card Image Maker | [Covered](../src/apps/og-social-card-image-maker/meta.ts) — 6 editorial Canvas templates, 8 AAA palettes, safe zones & OG/Twitter meta tags | EN, VI |
 | <a id="idea-89"></a>89 | YouTube Thumbnail Safe-Zone & Size Checker | Idea | Not built |
 | <a id="idea-90"></a>90 | YouTube Banner Cross-Device Safe Area Previewer | Idea | Not built |
-| <a id="idea-91"></a>91 | Twitch Emote & Badge Resizer (28/56/112px) | Idea | Not built |
+| <a id="idea-91"></a>91 | Twitch Emote & Badge Resizer (28/56/112px) | [Covered](../src/apps/twitch-emote-badge-resizer/meta.ts) — 6 platform size packs, auto-trim, outline, live Twitch/Discord chat preview & ZIP export | EN, VI |
 | <a id="idea-92"></a>92 | Discord Sticker & Server Icon Resizer | Idea | Not built |
 | <a id="idea-93"></a>93 | Meme Generator (Zero Watermark, Local Upload) | Idea | Not built |
 | <a id="idea-94"></a>94 | Tier List Maker (Export PNG + Save JSON) | Idea | Not built |
@@ -567,7 +575,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-191"></a>191 | Emoji Shortcode & Unicode Codepoint Lookup | Idea | Not built |
 | <a id="idea-192"></a>192 | Mock JSON / CSV Fake Test Data Generator | [Covered](../src/apps/mock-data-generator/meta.ts) — Mulberry32 deterministic 24-type schema builder using RFC-safe test values with JSON/CSV/TSV/SQL export | EN, VI |
 | <a id="idea-193"></a>193 | GraphQL Query Formatter & Schema Explorer | [Covered](../src/apps/graphql-query-formatter/meta.ts) — Zero-dep GraphQL parser, minify/format, complexity lint, variables & SDL explorer | EN, VI |
-| <a id="idea-194"></a>194 | OpenAPI / Swagger JSON-to-YAML & Viewer | Idea | Not built |
+| <a id="idea-194"></a>194 | OpenAPI / Swagger JSON-to-YAML & Viewer | [Covered](../src/apps/openapi-swagger-viewer/meta.ts) — JSON↔YAML converter, $ref explorer, cURL/fetch/Python snippets & spec linter | EN, VI |
 | <a id="idea-195"></a>195 | SQLite Database Browser (WASM — Open `.db` Locally) | Idea | Not built |
 | <a id="idea-196"></a>196 | Parquet / Arrow File Local Viewer (WASM) | Idea | Not built |
 | <a id="idea-197"></a>197 | Mermaid.js Flowchart & Sequence Diagram Live Editor | Idea | Not built |
@@ -681,7 +689,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-295"></a>295 | NATO Phonetic Alphabet Speller | [Covered](../src/apps/nato-phonetic-speller/meta.ts) — Covered by the shipped NATO/ICAO phonetic alphabet speller (encode/decode, radio digits, Morse code & reference table). | EN, VI in existing tool |
 | <a id="idea-296"></a>296 | Password Strength & Crack-Time Entropy Estimator | [Covered](../src/apps/password-strength-checker/meta.ts) — Covered by the shipped local password entropy & crack-time estimator (pattern penalties, 4 attack models, zero storage/network). | EN, VI in existing tool |
 | <a id="idea-297"></a>297 | Diceware Passphrase Generator (Offline Crypto) | [Covered](../src/apps/diceware-passphrase-generator/meta.ts) — unbiased CSPRNG rejection sampler, 1,296-word 4-dice list, physical roll lookup, and entropy/crack-time math | EN, VI |
-| <a id="idea-298"></a>298 | Strong Custom Password Bulk Generator | Idea | Not built |
+| <a id="idea-298"></a>298 | Strong Custom Password Bulk Generator | [Covered](../src/apps/bulk-password-generator/meta.ts) — CSPRNG random/pattern/CVC batch (1–500), exact DP entropy audit, crack times & CSV/TXT | EN, VI |
 | <a id="idea-299"></a>299 | Privacy Policy & Terms of Service Static Template Generator | Idea | Not built |
 | <a id="idea-300"></a>300 | `llms.txt` File Formatter for Websites | [Covered](../src/apps/llms-txt-generator/meta.ts) — Covered by the shipped llms.txt formatter | EN, VI in existing tool |
 
@@ -708,7 +716,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-317"></a>317 | Freelance Day-Rate & Billable-Hour Calculator | [Covered](../src/apps/freelance-rate-calculator/meta.ts) — Covered by the shipped freelance hourly/day-rate calculator (forward & reverse modes, utilization matrix & CSV export). | EN, VI in existing tool |
 | <a id="idea-318"></a>318 | Contractor vs. W-2 Full-Time Offer Comparator | Idea | Not built |
 | <a id="idea-319"></a>319 | Startup Equity, Vesting & Dilution Simulator | [Covered](../src/apps/startup-equity-simulator/meta.ts) — 4-yr/1-yr-cliff vesting, multi-round dilution + pool refresh, exit waterfall, 2 SVG charts, CSV export | EN, VI |
-| <a id="idea-320"></a>320 | SAFE Note Post-Money Valuation & Cap Table Calculator | Idea | Not built |
+| <a id="idea-320"></a>320 | SAFE Note Post-Money Valuation & Cap Table Calculator | [Covered](../src/apps/safe-note-cap-table-calculator/meta.ts) — YC post-money vs pre-money SAFEs, MFN, option pool shuffle, exit waterfall & CSV | EN, VI |
 | <a id="idea-321"></a>321 | SaaS MRR, ARR, Churn & Runway Forecaster | [Covered](../src/apps/saas-metrics-runway-calculator/meta.ts) — MRR/cash waterfall, GRR/NRR/LTV:CAC/Rule of 40, Default Alive runway, dual SVG chart, CSV export | EN, VI |
 | <a id="idea-322"></a>322 | SaaS LTV / CAC Ratio & Payback Period Calculator | Idea | Not built |
 | <a id="idea-323"></a>323 | Break-Even Point (Fixed vs. Variable Cost) Calculator | Idea | Not built |
@@ -744,7 +752,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
-| <a id="idea-351"></a>351 | TDEE & Daily Calorie Maintenance Calculator | Idea | Not built |
+| <a id="idea-351"></a>351 | TDEE & Daily Calorie Maintenance Calculator | [Covered](../src/apps/tdee-calorie-calculator/meta.ts) — Mifflin/Harris-Benedict/Katch-McArdle BMR, macro split, 12-week SVG projection & CSV | EN, VI |
 | <a id="idea-352"></a>352 | Macro Split Calculator (Protein/Carb/Fat for Cut/Bulk) | Idea | Not built |
 | <a id="idea-353"></a>353 | BMI & Waist-to-Height Ratio Calculator | Idea | Not built |
 | <a id="idea-354"></a>354 | US Navy Body Fat Percentage Estimator | Idea | Not built |
@@ -830,11 +838,11 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-429"></a>429 | Punnett Square Genetics Cross Visualizer | [Covered](../src/apps/punnett-square/meta.ts) — Covered by the shipped Punnett square genetics cross visualizer (monohybrid 2×2, dihybrid 4×4, incomplete dominance & ratios). | EN, VI in existing tool |
 | <a id="idea-430"></a>430 | DNA to RNA Transcription & Amino Acid Codon Translator | [Covered](../src/apps/dna-rna-codon-translator/meta.ts) — 64-codon table, 6-frame ORF finder, GC%/Tm & AA chart | EN, VI |
 | <a id="idea-431"></a>431 | APA / MLA / Chicago Citation Generator (Manual Form) | [Covered](../src/apps/citation-generator/meta.ts) — Covered by the shipped Citation generator | EN, VI in existing tool |
-| <a id="idea-432"></a>432 | BibTeX Formatter & Citation Key Cleaner | Idea | Not built |
+| <a id="idea-432"></a>432 | BibTeX Formatter & Citation Key Cleaner | [Covered](../src/apps/bibtex-formatter-cleaner/meta.ts) — Hand-written lexer, smart key renamer, acronym protection, duplicate lint & APA/IEEE/MLA | EN, VI |
 | <a id="idea-433"></a>433 | Local Spaced-Repetition Flashcard Deck (Import/Export CSV) | [Covered](../src/apps/spaced-repetition-flashcards/meta.ts) — SM-2 scheduler, CSV/Anki TSV/JSON backup & 14-day forecast SVG | EN, VI |
 | <a id="idea-434"></a>434 | Cornell Notes Template Editor & PDF Printer | [Covered](../src/apps/cornell-notes-pdf-generator/meta.ts) — blank pack & typed notes editor with lazy vector pdf-lib export | EN, VI |
 | <a id="idea-435"></a>435 | Touch Typing Speed (WPM) & Accuracy Test | Idea | Not built |
-| <a id="idea-436"></a>436 | Code Typing Speed Test (JS/Python/Rust Snippets) | Idea | Not built |
+| <a id="idea-436"></a>436 | Code Typing Speed Test (JS/Python/Rust Snippets) | [Covered](../src/apps/code-typing-speed-test/meta.ts) — 18 curated snippets in 6 languages, auto-indent, WPM sparkline & weak-key heatmap | EN, VI |
 | <a id="idea-437"></a>437 | Mental Math Speed Drill (Customizable Operations) | [Covered](../src/apps/mental-math-speed-drill/meta.ts) — Seedable Zetamac-style arithmetic drill, auto-submit, weak-spot retry & SVG chart | EN, VI |
 | <a id="idea-438"></a>438 | Multiplication Table & Times-Table Quiz Trainer | Idea | Not built |
 | <a id="idea-439"></a>439 | Blind Map / Country & Capital Geography Quiz | Idea | Not built |

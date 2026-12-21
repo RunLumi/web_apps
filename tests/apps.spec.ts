@@ -2261,6 +2261,54 @@ test('Cover letter PDF exporter renders templates and keyword checker', async ({
   await expect(page.locator('body')).toContainText('Modern Sans Minimal');
   await expect(page.locator('body')).toContainText('Download PDF');
 });
+
+test('TDEE calorie calculator renders macro charts and BMR formula comparison', async ({ page }) => {
+  await open(page, '/tdee-calorie-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Mifflin-St Jeor');
+});
+
+test('Before/after image slider renders interactive demo canvas and modes', async ({ page }) => {
+  await open(page, '/before-after-image-slider');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Diff heatmap');
+});
+
+test('BibTeX formatter cleans sample entries and renders breakdown chart', async ({ page }) => {
+  await open(page, '/bibtex-formatter-cleaner');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Citation preview');
+});
+
+test('Twitch emote & badge resizer renders chat preview and platform packs', async ({ page }) => {
+  await open(page, '/twitch-emote-badge-resizer');
+  await expect(page.locator('body')).toContainText('Twitch Emote');
+  await expect(page.locator('body')).toContainText('Live chat readability preview');
+});
+
+test('Code typing speed test renders sparkline chart and language filters', async ({ page }) => {
+  await open(page, '/code-typing-speed-test');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('TS / JS');
+});
+
+test('OpenAPI / Swagger viewer renders endpoint explorer and methods chart', async ({ page }) => {
+  await open(page, '/openapi-swagger-viewer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('TaskFlow API');
+});
+
+test('Bulk password generator renders entropy chart and presets', async ({ page }) => {
+  await open(page, '/bulk-password-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Vault 24-char');
+});
+
+test('SAFE note cap table calculator renders ownership charts and waterfall', async ({ page }) => {
+  await open(page, '/safe-note-cap-table-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Typical YC Seed');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
