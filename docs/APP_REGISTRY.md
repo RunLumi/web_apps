@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 428 |
+| Published apps | 436 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 428 |
-| Ideas without a mapped shipped app | 72 |
+| Ideas related to shipped apps | 436 |
+| Ideas without a mapped shipped app | 64 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -455,6 +455,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Audio fade-in / fade-out editor | [/audio-fade-editor](https://runlumi.app/webapps/audio-fade-editor) · [manifest](../src/apps/audio-fade-editor/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#106](#idea-106) |
 | SRT to VTT / TXT subtitle converter | [/srt-to-vtt-converter](https://runlumi.app/webapps/srt-to-vtt-converter) · [manifest](../src/apps/srt-to-vtt-converter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#120](#idea-120) |
 | Base64 string to image decoder | [/base64-to-image-decoder](https://runlumi.app/webapps/base64-to-image-decoder) · [manifest](../src/apps/base64-to-image-decoder/meta.ts) | Unit & time converters | Published | EN, VI | [#76](#idea-76) |
+| Unit economics & contribution margin | [/unit-economics-calculator](https://runlumi.app/webapps/unit-economics-calculator) · [manifest](../src/apps/unit-economics-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#325](#idea-325) |
+| Pricing tier & annual discount simulator | [/pricing-tier-revenue-simulator](https://runlumi.app/webapps/pricing-tier-revenue-simulator) · [manifest](../src/apps/pricing-tier-revenue-simulator/meta.ts) | Calculators & math | Published | EN, VI | [#326](#idea-326) |
+| Moving truck size & box estimator | [/moving-truck-box-estimator](https://runlumi.app/webapps/moving-truck-box-estimator) · [manifest](../src/apps/moving-truck-box-estimator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#398](#idea-398) |
+| Delete specific pages from PDF | [/pdf-page-deleter](https://runlumi.app/webapps/pdf-page-deleter) · [manifest](../src/apps/pdf-page-deleter/meta.ts) | PDF & documents | Published | EN, VI | [#4](#idea-4) |
+| Instagram 3×3 grid photo splitter | [/instagram-grid-splitter](https://runlumi.app/webapps/instagram-grid-splitter) · [manifest](../src/apps/instagram-grid-splitter/meta.ts) | Images & graphics | Published | EN, VI | [#61](#idea-61) |
+| Habit streak calendar & heatmap | [/habit-streak-heatmap](https://runlumi.app/webapps/habit-streak-heatmap) · [manifest](../src/apps/habit-streak-heatmap/meta.ts) | Timers & productivity | Published | EN, VI | [#495](#idea-495) |
+| Tabletop initiative & combat tracker | [/tabletop-initiative-tracker](https://runlumi.app/webapps/tabletop-initiative-tracker) · [manifest](../src/apps/tabletop-initiative-tracker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#466](#idea-466) |
+| Double-entry cashflow & runway sheet | [/cashflow-runway-sheet](https://runlumi.app/webapps/cashflow-runway-sheet) · [manifest](../src/apps/cashflow-runway-sheet/meta.ts) | Calculators & math | Published | EN, VI | [#350](#idea-350) |
 
 ## Idea backlog
 
@@ -474,7 +482,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-1"></a>1 | Merge PDF Offline (No Upload) | [Covered](../src/apps/merge-pdf-offline/meta.ts) — Multi-PDF queue, page ranges, duplex interleaving, bookmarks, assembly SVG & lazy pdf-lib | EN, VI |
 | <a id="idea-2"></a>2 | Split PDF by Page Range | [Covered](../src/apps/pdf-page-splitter/meta.ts) — 4 split modes, semicolon/range parser, demo 8-page PDF, color-coded partition SVG, pure-TS stored ZIP export | EN, VI |
 | <a id="idea-3"></a>3 | Extract Single Pages from PDF | [Covered](../src/apps/pdf-page-extractor/meta.ts) — Covered by the shipped local PDF page extractor (lazy `pdf-lib`, range/odd/even/all selection, clickable page chips & zero uploads). | EN, VI in existing tool |
-| <a id="idea-4"></a>4 | Delete Specific Pages from PDF | Idea | Not built |
+| <a id="idea-4"></a>4 | Delete Specific Pages from PDF | [Covered](../src/apps/pdf-page-deleter/meta.ts) — dual-sync page grid & range parser, 10-page demo PDF, blank hint, partition strip SVG, mapping preview | EN, VI |
 | <a id="idea-5"></a>5 | Reorder & Drag-and-Drop PDF Pages | [Covered](../src/apps/pdf-page-reorder/meta.ts) — drag-and-drop & keyboard PDF page reorder, rotate, duplicate, delete, undo, custom order parser, and lazy `pdf-lib` export | EN, VI |
 | <a id="idea-6"></a>6 | Rotate PDF Pages Permanently | [Covered](../src/apps/pdf-rotator/meta.ts) — Covered by the shipped local PDF rotator (lazy `pdf-lib`, bulk all/odd/even/range & per-page rotation with zero uploads). | EN, VI in existing tool |
 | <a id="idea-7"></a>7 | Compress PDF to Target Size (Under 1MB / 2MB) | Idea | Not built |
@@ -536,7 +544,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-58"></a>58 | Passport & Visa Photo Cropper + 4x6 Print Sheet Maker | [Covered](../src/apps/passport-photo-cropper-sheet/meta.ts) — 10 country/visa specs, biometric guide canvas & 300/600 DPI 4×6/A4 sheet packer | EN, VI |
 | <a id="idea-59"></a>59 | Circle Profile Picture (PFP) Cropper with Border | [Covered](../src/apps/circle-pfp-cropper/meta.ts) — interactive Canvas circular crop with zoom/pan/rotate/flip, solid/gradient/ring borders, social previews, and PNG/WebP export | EN, VI |
 | <a id="idea-60"></a>60 | Instagram Carousel Seamless Image Splitter | [Covered](../src/apps/carousel-image-splitter/meta.ts) — Canvas seamless panorama splitter with aspect presets, cover/contain, seam overlap, live guides, and PNG/JPEG/WebP downloads | EN, VI |
-| <a id="idea-61"></a>61 | Instagram 3x3 Grid Photo Splitter | Idea | Not built |
+| <a id="idea-61"></a>61 | Instagram 3x3 Grid Photo Splitter | [Covered](../src/apps/instagram-grid-splitter/meta.ts) — 3×3/3×2/3×1/3×4 grids, 1:1/4:5/3:4 ratios, reverse upload order, gap preview, stored ZIP download | EN, VI |
 | <a id="idea-62"></a>62 | Add Blurred Background (4:3 to 9:16 Vertical Converter) | [Covered](../src/apps/blurred-background-vertical-crop/meta.ts) — 6 social aspect ratios, blurred/gradient/mat backdrops, safe-zone guides & batch export | EN, VI |
 | <a id="idea-63"></a>63 | Add White Polaroid / Gallery Frame to Photos | [Covered](../src/apps/polaroid-gallery-frame-maker/meta.ts) — Polaroid, SX-70, Instax Mini & gallery mat frame compositor | EN, VI |
 | <a id="idea-64"></a>64 | EXIF Metadata Viewer & Privacy Stripper | [Covered](../src/apps/exif-metadata-viewer-stripper/meta.ts) — Binary JPEG/PNG/WebP EXIF+GPS inspector, risk score & lossless metadata stripper | EN, VI |
@@ -825,8 +833,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-322"></a>322 | SaaS LTV / CAC Ratio & Payback Period Calculator | Idea | Not built |
 | <a id="idea-323"></a>323 | Break-Even Point (Fixed vs. Variable Cost) Calculator | [Covered](../src/apps/break-even-point-calculator/meta.ts) — Itemized fixed/variable costs, Margin of Safety, DOL, crossover & sensitivity SVGs | EN, VI |
 | <a id="idea-324"></a>324 | Gross Profit Margin vs. Markup Calculator | [Covered](../src/apps/margin-markup-calculator/meta.ts) — Covered by the shipped gross profit margin vs. markup calculator (3 solve modes, conversion table, batch totals & CSV). | EN, VI in existing tool |
-| <a id="idea-325"></a>325 | Unit Economics & Contribution Margin Calculator | Idea | Not built |
-| <a id="idea-326"></a>326 | Pricing Tier & Annual Discount Revenue Simulator | Idea | Not built |
+| <a id="idea-325"></a>325 | Unit Economics & Contribution Margin Calculator | [Covered](../src/apps/unit-economics-calculator/meta.ts) — CM1/CM2/CM3 waterfall, break-even volume curve SVGs, LTV:CAC, payback, 3 presets, CSV export | EN, VI |
+| <a id="idea-326"></a>326 | Pricing Tier & Annual Discount Revenue Simulator | [Covered](../src/apps/pricing-tier-revenue-simulator/meta.ts) — 2–5 tiers, what-if levers, elasticity warning, MRR/ARR/cash timing SVGs, Markdown/CSV export | EN, VI |
 | <a id="idea-327"></a>327 | E-Commerce Landed Cost & Wholesale Margin Calculator | [Covered](../src/apps/ecommerce-landed-cost-calculator/meta.ts) — FOB/CIF duty engine, shrinkage, DTC & wholesale margins, target-margin solver, SVG waterfall, CSV export | EN, VI |
 | <a id="idea-328"></a>328 | Amazon FBA Fee & Net Profit Calculator | [Covered](../src/apps/amazon-fba-profit-calculator/meta.ts) — Size-tier & dim weight classifier, FBA vs FBM curve, reverse price solver & CSV | EN, VI |
 | <a id="idea-329"></a>329 | Etsy Listing, Transaction & Ad Fee Calculator | [Covered](../src/apps/etsy-fee-profit-calculator/meta.ts) — 6 country fee presets, Offsite Ads cap, reverse price solver, monthly simulator & CSV | EN, VI |
@@ -850,7 +858,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-347"></a>347 | Rental Property Cash Flow, Cap Rate & Cash-on-Cash Calculator | [Covered](../src/apps/rental-property-calculator/meta.ts) — Covered by the shipped Rental Property Calculator | EN, VI in existing tool |
 | <a id="idea-348"></a>348 | House Flipping 70% Rule & Rehab Profit Estimator | [Covered](../src/apps/house-flip-calculator/meta.ts) — Covered by the shipped House flip calculator | EN, VI in existing tool |
 | <a id="idea-349"></a>349 | Net Worth Tracker with Local JSON Export | [Covered](../src/apps/net-worth-tracker/meta.ts) — categorized balance sheet, 6-month snapshots, trajectory & donut SVGs, ratios, milestones, schema-validated JSON/CSV | EN, VI |
-| <a id="idea-350"></a>350 | Simple Double-Entry Cashflow & Runway Sheet | Idea | Not built |
+| <a id="idea-350"></a>350 | Simple Double-Entry Cashflow & Runway Sheet | [Covered](../src/apps/cashflow-runway-sheet/meta.ts) — in-memory reconciled ledger, 12–36 mo forecast, Default Alive/Dead, runway & bar SVGs, JSON/CSV | EN, VI |
 
 ### 8. Health, Fitness, Kitchen & Everyday Calculators (351–400)
 
@@ -903,7 +911,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-395"></a>395 | Tire Size Diameter & Speedometer Error Comparator | [Covered](../src/apps/tire-size-calculator/meta.ts) — Covered by the shipped tire size & speedometer calibration comparator (±3% badge, metric/imperial & concentric SVG wheel overlay). | EN, VI in existing tool |
 | <a id="idea-396"></a>396 | Fuel Economy (MPG / L per 100km) & Road Trip Gas Splitter | [Covered](../src/apps/fuel-economy-trip-splitter/meta.ts) — road trip gas splitter, CO₂ estimate, exact economy converter, actual MPG log, and CSV export | EN, VI |
 | <a id="idea-397"></a>397 | EV Charging Time & Cost per Mile Calculator | [Covered](../src/apps/ev-charging-cost-calculator/meta.ts) — CC-CV taper simulator, AC/DC losses, gas parity & CO₂ delta | EN, VI |
-| <a id="idea-398"></a>398 | Moving Truck Size & Box Estimator | Idea | Not built |
+| <a id="idea-398"></a>398 | Moving Truck Size & Box Estimator | [Covered](../src/apps/moving-truck-box-estimator/meta.ts) — 5 home presets, 31-item room builder, boxes/supplies, 7 truck sizes, fill SVG, stairs time | EN, VI |
 | <a id="idea-399"></a>399 | Clothing & Shoe Size International Converter (US/EU/UK/JP) | Idea | Not built |
 | <a id="idea-400"></a>400 | Ring Size Printable & Diameter Converter | [Covered](../src/apps/ring-size-converter/meta.ts) — Covered by the shipped Ring size converter | EN, VI in existing tool |
 
@@ -981,7 +989,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-463"></a>463 | Browser Touch & Multi-Touch Digitizer Tester | [Covered](../src/apps/touch-digitizer-tester/meta.ts) — dead-zone grid (Bresenham), 12-pointer pinch tracker, ghost-touch monitor, Hz trail canvas, JSON report | EN, VI |
 | <a id="idea-464"></a>464 | Chess Clock / Two-Player Board Game Timer (Fischer/Bronstein) | [Covered](../src/apps/chess-clock/meta.ts) — Covered by the shipped two-player chess clock (Fischer increment, Bronstein & Simple Delay, Web Audio click, keyboard shortcuts & 6 presets). | EN, VI in existing tool |
 | <a id="idea-465"></a>465 | RPG Polyhedral Dice Roller (d4–d100 + Modifiers & History) | [Covered](../src/apps/dice-roller/meta.ts) — Covered by the shipped RPG dice roller | EN, VI in existing tool |
-| <a id="idea-466"></a>466 | Tabletop Initiative & Combat Turn Tracker (LocalStorage) | Idea | Not built |
+| <a id="idea-466"></a>466 | Tabletop Initiative & Combat Turn Tracker (LocalStorage) | [Covered](../src/apps/tabletop-initiative-tracker/meta.ts) — in-memory + JSON backup, 3 presets, d20 roll, Temp HP & undo, 12 conditions, turn log | EN, VI |
 | <a id="idea-467"></a>467 | D&D / RPG Point-Buy & Ability Score Calculator | [Covered](../src/apps/rpg-point-buy-calculator/meta.ts) — 5e/PF/custom point-buy, origin bonuses, SVG radar & stat block | EN, VI |
 | <a id="idea-468"></a>468 | Card Shuffler & Custom Deck Probability (Hypergeometric) Calculator | [Covered](../src/apps/hypergeometric-calculator/meta.ts) — Covered by the shipped exact BigInt hypergeometric calculator & Fisher-Yates deck shuffler (presets, SVG distribution chart & custom decklists). | EN, VI in existing tool |
 | <a id="idea-469"></a>469 | Board Game Scorekeeper & Round Tally Sheet | [Covered](../src/apps/board-game-scorekeeper/meta.ts) — 2–10 players, portable JSON save, undo & race chart | EN, VI |
@@ -1010,7 +1018,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-492"></a>492 | Barcode Generator (UPC, EAN-13, Code128, ISBN) | [Covered](../src/apps/barcode-generator-svg-png/meta.ts) — Zero-dep Code128/EAN-13/EAN-8/UPC-A/ISBN-13/Code39/ITF-14 SVG+PNG & batch sheet | EN, VI |
 | <a id="idea-493"></a>493 | Webcam & Uploaded Image QR / Barcode Scanner (Local) | Idea | Not built |
 | <a id="idea-494"></a>494 | Minimalist Local-First Kanban Board (JSON Backup) | [Covered](../src/apps/local-kanban-board/meta.ts) — In-memory WIP-limited Kanban, drag/keyboard moves, JSON backup & flow chart SVG | EN, VI |
-| <a id="idea-495"></a>495 | Habit Streak Calendar & Contribution Heatmap (LocalStorage) | Idea | Not built |
+| <a id="idea-495"></a>495 | Habit Streak Calendar & Contribution Heatmap (LocalStorage) | [Covered](../src/apps/habit-streak-heatmap/meta.ts) — in-memory + JSON/CSV backup, 52-week SVG heatmap, 6 palettes, streaks, weekday strength SVG | EN, VI |
 | <a id="idea-496"></a>496 | Eisenhower Priority Matrix Drag-and-Drop Board | [Covered](../src/apps/eisenhower-priority-matrix/meta.ts) — Drag/button Q1–Q4 matrix, focus-health donut SVG, undo/redo & JSON/MD/CSV backup | EN, VI |
 | <a id="idea-497"></a>497 | Weighted Decision Matrix (Pros/Cons Scorer — URL-Shareable) | [Covered](../src/apps/decision-matrix/meta.ts) — Covered by the shipped Weighted decision matrix | EN, VI in existing tool |
 | <a id="idea-498"></a>498 | Offline Excalidraw-Style Quick Sketch & Whiteboard Pad | [Covered](../src/apps/quick-sketch-whiteboard-pad/meta.ts) — 8 rough-ink vector tools, undo/redo, JSON backup, 23-element demo & SVG/2× PNG | EN, VI |
