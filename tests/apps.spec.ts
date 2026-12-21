@@ -2874,6 +2874,49 @@ test('country-capital-geography-quiz smoke', async ({ page }) => {
   await open(page, '/country-capital-geography-quiz');
   await expect(page.locator('body')).toContainText('Country → Capital');
 });
+
+test('discord-sticker-icon-resizer smoke', async ({ page }) => {
+  await open(page, '/discord-sticker-icon-resizer');
+  await expect(page.locator('body')).toContainText('Discord asset preset');
+});
+
+test('clipboard-sticky-scratchpad smoke', async ({ page }) => {
+  await open(page, '/clipboard-sticky-scratchpad');
+  await expect(page.locator('body')).toContainText('In-Memory Only');
+});
+
+test('turkey-roast-time-calculator smoke', async ({ page }) => {
+  await open(page, '/turkey-roast-time-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Backwards dinner countdown');
+});
+
+test('script-duration-calculator smoke', async ({ page }) => {
+  await open(page, '/script-duration-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Time-budget target solver');
+});
+
+test('emoji-shortcode-unicode-lookup smoke', async ({ page }) => {
+  await open(page, '/emoji-shortcode-unicode-lookup');
+  await expect(page.locator('body')).toContainText('U+1F680');
+});
+
+test('audio-fade-editor smoke', async ({ page }) => {
+  await open(page, '/audio-fade-editor');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Waveform & fade envelope overlay');
+});
+
+test('srt-to-vtt-converter smoke', async ({ page }) => {
+  await open(page, '/srt-to-vtt-converter');
+  await expect(page.locator('body')).toContainText('WEBVTT');
+});
+
+test('base64-to-image-decoder smoke', async ({ page }) => {
+  await open(page, '/base64-to-image-decoder');
+  await expect(page.locator('body')).toContainText('7716C6F7');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

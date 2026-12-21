@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 420 |
+| Published apps | 428 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 420 |
-| Ideas without a mapped shipped app | 80 |
+| Ideas related to shipped apps | 428 |
+| Ideas without a mapped shipped app | 72 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -447,6 +447,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Baby growth percentile tracker | [/baby-growth-percentile-tracker](https://runlumi.app/webapps/baby-growth-percentile-tracker) · [manifest](../src/apps/baby-growth-percentile-tracker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#368](#idea-368) |
 | Touch & multi-touch digitizer tester | [/touch-digitizer-tester](https://runlumi.app/webapps/touch-digitizer-tester) · [manifest](../src/apps/touch-digitizer-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#463](#idea-463) |
 | Country & capital geography quiz | [/country-capital-geography-quiz](https://runlumi.app/webapps/country-capital-geography-quiz) · [manifest](../src/apps/country-capital-geography-quiz/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#439](#idea-439) |
+| Discord sticker & server icon resizer | [/discord-sticker-icon-resizer](https://runlumi.app/webapps/discord-sticker-icon-resizer) · [manifest](../src/apps/discord-sticker-icon-resizer/meta.ts) | Images & graphics | Published | EN, VI | [#92](#idea-92) |
+| Clipboard scratchpad & sticky notes | [/clipboard-sticky-scratchpad](https://runlumi.app/webapps/clipboard-sticky-scratchpad) · [manifest](../src/apps/clipboard-sticky-scratchpad/meta.ts) | Timers & productivity | Published | EN, VI | [#499](#idea-499) |
+| Turkey & roast time calculator | [/turkey-roast-time-calculator](https://runlumi.app/webapps/turkey-roast-time-calculator) · [manifest](../src/apps/turkey-roast-time-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#379](#idea-379) |
+| Script word-count-to-minute calculator | [/script-duration-calculator](https://runlumi.app/webapps/script-duration-calculator) · [manifest](../src/apps/script-duration-calculator/meta.ts) | Text & writing | Published | EN, VI | [#290](#idea-290) |
+| Emoji shortcode & Unicode lookup | [/emoji-shortcode-unicode-lookup](https://runlumi.app/webapps/emoji-shortcode-unicode-lookup) · [manifest](../src/apps/emoji-shortcode-unicode-lookup/meta.ts) | Developer & data | Published | EN, VI | [#191](#idea-191) |
+| Audio fade-in / fade-out editor | [/audio-fade-editor](https://runlumi.app/webapps/audio-fade-editor) · [manifest](../src/apps/audio-fade-editor/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#106](#idea-106) |
+| SRT to VTT / TXT subtitle converter | [/srt-to-vtt-converter](https://runlumi.app/webapps/srt-to-vtt-converter) · [manifest](../src/apps/srt-to-vtt-converter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#120](#idea-120) |
+| Base64 string to image decoder | [/base64-to-image-decoder](https://runlumi.app/webapps/base64-to-image-decoder) · [manifest](../src/apps/base64-to-image-decoder/meta.ts) | Unit & time converters | Published | EN, VI | [#76](#idea-76) |
 
 ## Idea backlog
 
@@ -543,7 +551,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-73"></a>73 | Image Color Palette Extractor (Hex/RGB/HSL) | [Covered](../src/apps/image-palette-extractor/meta.ts) — Median-Cut quantizer, WCAG 2.1 contrast matrix, CSS/Tailwind/JSON/SCSS/CSV export, and PNG swatch card | EN, VI |
 | <a id="idea-74"></a>74 | Image Eyedropper / Pixel Color Picker | [Covered](../src/apps/image-eyedropper-color-picker/meta.ts) — 11×11 pixel loupe, area averaging, median-cut palette, WCAG/APCA & CVD simulation | EN, VI |
 | <a id="idea-75"></a>75 | Image to Base64 Data URI Converter | [Covered](../src/apps/image-to-base64-converter/meta.ts) — Canvas pre-encode optimizer, 6 snippet tabs, 10/50 KB perf warnings, and reverse Data URI decoder | EN, VI |
-| <a id="idea-76"></a>76 | Base64 String to Downloadable Image Decoder | Idea | Not built |
+| <a id="idea-76"></a>76 | Base64 String to Downloadable Image Decoder | [Covered](../src/apps/base64-to-image-decoder/meta.ts) — forgiving extractor, magic-byte PNG/JPG/GIF/WebP/BMP/ICO/AVIF/SVG header parser, CRC-32, 3 backdrops, download | EN, VI |
 | <a id="idea-77"></a>77 | Black & White / Duotone Photo Filter Tool | [Covered](../src/apps/duotone-photo-filter/meta.ts) — Covered by the shipped Duotone photo filter | EN, VI in existing tool |
 | <a id="idea-78"></a>78 | Photo to Retro Pixel Art Converter | [Covered](../src/apps/pixel-art-converter/meta.ts) — Covered by the shipped Pixel art converter | EN, VI in existing tool |
 | <a id="idea-79"></a>79 | Image to ASCII Art Generator | [Covered](../src/apps/image-to-ascii-art/meta.ts) — Canvas ASCII & 2×4 Unicode Braille converter with ramp presets, brightness/contrast/invert, and TXT/HTML export | EN, VI |
@@ -559,7 +567,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-89"></a>89 | YouTube Thumbnail Safe-Zone & Size Checker | [Covered](../src/apps/youtube-thumbnail-safe-zone/meta.ts) — Dynamic timestamp & UI overlays, 4 feed mockups, A/B compare, 2MB compression & audit PNG | EN, VI |
 | <a id="idea-90"></a>90 | YouTube Banner Cross-Device Safe Area Previewer | Idea | Not built |
 | <a id="idea-91"></a>91 | Twitch Emote & Badge Resizer (28/56/112px) | [Covered](../src/apps/twitch-emote-badge-resizer/meta.ts) — 6 platform size packs, auto-trim, outline, live Twitch/Discord chat preview & ZIP export | EN, VI |
-| <a id="idea-92"></a>92 | Discord Sticker & Server Icon Resizer | Idea | Not built |
+| <a id="idea-92"></a>92 | Discord Sticker & Server Icon Resizer | [Covered](../src/apps/discord-sticker-icon-resizer/meta.ts) — 6 official specs, die-cut border, dark/light Discord mockup, KB cap binary search, PNG/WebP/JPEG export | EN, VI |
 | <a id="idea-93"></a>93 | Meme Generator (Zero Watermark, Local Upload) | [Covered](../src/apps/meme-generator/meta.ts) — 6 procedural templates, draggable text layers, header caption bars & 2x local export | EN, VI |
 | <a id="idea-94"></a>94 | Tier List Maker (Export PNG + Save JSON) | [Covered](../src/apps/tier-list-maker/meta.ts) — Drag-and-drop & keyboard tier ranking, image/text cards, JSON backup & zero-watermark PNG | EN, VI |
 | <a id="idea-95"></a>95 | Alignment Chart (3x3) Image Maker | [Covered](../src/apps/alignment-chart-maker/meta.ts) — 2×2/3×3/5×5 grids, 6 themes, drag/swap mode, monogram/photo tiles, JSON & 2× PNG export | EN, VI |
@@ -578,7 +586,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-103"></a>103 | WAV to MP3 / OGG / M4A Client-Side Converter | Idea | Not built |
 | <a id="idea-104"></a>104 | Audio Volume Booster & Peak Normalizer | [Covered](../src/apps/audio-volume-normalizer/meta.ts) — local Web Audio peak/RMS/gain DSP, DC removal, soft-knee limiter, dual waveform SVG, A/B play, 16/24-bit WAV export | EN, VI |
 | <a id="idea-105"></a>105 | Audio Speed & Pitch Changer (Without Distortion) | Idea | Not built |
-| <a id="idea-106"></a>106 | Audio Fade-In / Fade-Out Editor | Idea | Not built |
+| <a id="idea-106"></a>106 | Audio Fade-In / Fade-Out Editor | [Covered](../src/apps/audio-fade-editor/meta.ts) — 5 fade curves, trim markers, envelope overlay SVG, A/B Web Audio play, 16/24-bit WAV export | EN, VI |
 | <a id="idea-107"></a>107 | Reverse Audio Clip Generator | Idea | Not built |
 | <a id="idea-108"></a>108 | Extract Audio Track (MP3/WAV) from Video File | Idea | Not built |
 | <a id="idea-109"></a>109 | Remove / Mute Audio Track from Video | Idea | Not built |
@@ -592,7 +600,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-117"></a>117 | Screen & Webcam Local Recorder (WebM/MP4 Export) | Idea | Not built |
 | <a id="idea-118"></a>118 | Voice Memo Recorder with Waveform & Trim | Idea | Not built |
 | <a id="idea-119"></a>119 | SRT Subtitle Time Shifter & Sync Fixer | [Covered](../src/apps/subtitle-shifter/meta.ts) — Covered by the shipped SRT shifter | EN, VI in existing tool |
-| <a id="idea-120"></a>120 | SRT to VTT / TXT Subtitle Converter | Idea | Not built |
+| <a id="idea-120"></a>120 | SRT to VTT / TXT Subtitle Converter | [Covered](../src/apps/srt-to-vtt-converter/meta.ts) — tolerant SRT parser, 5 output formats (VTT/TXT/Timestamped/CSV/JSON), tag strip, shift, CPS QA | EN, VI |
 | <a id="idea-121"></a>121 | VTT to SRT Converter | [Covered](../src/apps/vtt-to-srt-converter/meta.ts) — bidirectional WebVTT ↔ SRT converter stripping STYLE/NOTE/REGION blocks, cue settings, tags, time shifting, and BOM option | EN, VI |
 | <a id="idea-122"></a>122 | Subtitle Line Length & Reading Speed (CPS) Checker | [Covered](../src/apps/subtitle-cps-checker/meta.ts) — Covered by the shipped SRT/VTT CPS & line-length QA checker (Netflix/BBC/YouTube presets, tag stripping & CSV report). | EN, VI in existing tool |
 | <a id="idea-123"></a>123 | Merge Two SRT Files into Dual-Language Subtitles | [Covered](../src/apps/dual-subtitle-merger/meta.ts) — Covered by the shipped dual-language SRT/VTT merger (overlap/timeline matching, offset shift, italic/color tags & local file import). | EN, VI in existing tool |
@@ -668,7 +676,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-188"></a>188 | IEEE 754 Floating-Point Binary Visualizer | [Covered](../src/apps/ieee754-float-visualizer/meta.ts) — Binary16/32/64 clickable bit grid, exact BigInt decimal output, rounding error, ULP, and endianness table | EN, VI |
 | <a id="idea-189"></a>189 | Bitwise Operator Calculator (AND/OR/XOR/Shift) | [Covered](../src/apps/bitwise-operator-calculator/meta.ts) — BigInt 8/16/32/64-bit signed/unsigned bitwise ops, clickable bit strips, comparison table, multi-base readouts | EN, VI |
 | <a id="idea-190"></a>190 | ASCII / Unicode Character Inspector & Grapheme Counter | [Covered](../src/apps/unicode-grapheme-inspector/meta.ts) — Grapheme/CP/UTF-16/UTF-8 breakdown, bidi/ZWSP/homoglyph scanner & NFC/NFD/NFKC diff | EN, VI |
-| <a id="idea-191"></a>191 | Emoji Shortcode & Unicode Codepoint Lookup | Idea | Not built |
+| <a id="idea-191"></a>191 | Emoji Shortcode & Unicode Codepoint Lookup | [Covered](../src/apps/emoji-shortcode-unicode-lookup/meta.ts) — 270 emojis, full ZWJ/skin-tone decomposition, JS/CSS/HTML/Python/URL escapes, one-click copy | EN, VI |
 | <a id="idea-192"></a>192 | Mock JSON / CSV Fake Test Data Generator | [Covered](../src/apps/mock-data-generator/meta.ts) — Mulberry32 deterministic 24-type schema builder using RFC-safe test values with JSON/CSV/TSV/SQL export | EN, VI |
 | <a id="idea-193"></a>193 | GraphQL Query Formatter & Schema Explorer | [Covered](../src/apps/graphql-query-formatter/meta.ts) — Zero-dep GraphQL parser, minify/format, complexity lint, variables & SDL explorer | EN, VI |
 | <a id="idea-194"></a>194 | OpenAPI / Swagger JSON-to-YAML & Viewer | [Covered](../src/apps/openapi-swagger-viewer/meta.ts) — JSON↔YAML converter, $ref explorer, cURL/fetch/Python snippets & spec linter | EN, VI |
@@ -777,7 +785,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-287"></a>287 | LinkedIn / Instagram Bold & Bullet Post Formatter | Idea | Not built |
 | <a id="idea-288"></a>288 | Email Subject Line Length & Spam-Word Checker | [Covered](../src/apps/email-subject-spam-checker/meta.ts) — 4-client inbox preview, 148 spam triggers & A/B comparator | EN, VI |
 | <a id="idea-289"></a>289 | Cold Email Reading-Grade & Jargon Trimmer | [Covered](../src/apps/cold-email-readability-trimmer/meta.ts) — 106 jargon rules, Flesch-Kincaid grade, spam check, auto-trim & reply-readiness SVG | EN, VI |
-| <a id="idea-290"></a>290 | Podcast / Video Script Word-Count-to-Minute Calculator | Idea | Not built |
+| <a id="idea-290"></a>290 | Podcast / Video Script Word-Count-to-Minute Calculator | [Covered](../src/apps/script-duration-calculator/meta.ts) — section & `[PAUSE]` parser, 5 WPM presets, target solver, timeline SVG, filler check, teleprompter | EN, VI |
 | <a id="idea-291"></a>291 | Novel / NaNoWriMo Daily Word Goal Pacer | [Covered](../src/apps/novel-word-goal-pacer/meta.ts) — 4 pacing strategies, catch-up math, rolling velocity, streaks, CSV & JSON backup | EN, VI |
 | <a id="idea-292"></a>292 | Syllable Counter & Haiku Structure Checker | [Covered](../src/apps/syllable-counter-haiku-checker/meta.ts) — EN dict + VI syllables, 6 poetic forms & Flesch metrics | EN, VI |
 | <a id="idea-293"></a>293 | Acronym & Backronym Idea Combiner | [Covered](../src/apps/acronym-backronym-generator/meta.ts) — 780-word themed banks, pronounceability scorer, slot locks, shortlist & cadence SVG | EN, VI |
@@ -876,7 +884,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-376"></a>376 | Baking Pan Size Substitution & Batter Scaling Converter | [Covered](../src/apps/baking-pan-size-converter/meta.ts) — 23 pan presets, Bundt hole subtraction, fill-depth warnings, egg rounding & scaled SVG | EN, VI |
 | <a id="idea-377"></a>377 | US Cups/Ounces to Metric Grams Ingredient Converter | [Covered](../src/apps/cups-to-grams-converter/meta.ts) — Covered by the shipped Cups to grams converter | EN, VI in existing tool |
 | <a id="idea-378"></a>378 | Oven Temperature (F/C/Gas Mark) & Air Fryer Time Converter | [Covered](../src/apps/oven-temp-converter/meta.ts) — Covered by the shipped Oven & air fryer converter | EN, VI in existing tool |
-| <a id="idea-379"></a>379 | Turkey / Roast Meat Thawing & Cooking Time Calculator | Idea | Not built |
+| <a id="idea-379"></a>379 | Turkey / Roast Meat Thawing & Cooking Time Calculator | [Covered](../src/apps/turkey-roast-time-calculator/meta.ts) — 7 USDA cuts, fridge vs cold-water thaw, backwards dinner timeline SVG, printable cheat-sheet | EN, VI |
 | <a id="idea-380"></a>380 | Cocktail Batch & Party Punch Scaler | [Covered](../src/apps/cocktail-batch-party-scaler/meta.ts) — Pre-dilution ABV/Brix/acid math, bottle/citrus/ice prep lists & stacked dispenser SVG | EN, VI |
 | <a id="idea-381"></a>381 | Paint Gallons Needed by Wall Area & Coats Calculator | [Covered](../src/apps/paint-calculator/meta.ts) — room/custom-wall cutouts, texture coverage, primer, optimal can-mix cost optimizer, SVG elevation, CSV export | EN, VI |
 | <a id="idea-382"></a>382 | Flooring, Tile & Grout Area + Waste Calculator | [Covered](../src/apps/flooring-tile-grout-calculator/meta.ts) — Multi-zone cutouts, 4 patterns, exact grout/mortar math, scaled layout SVG & CSV | EN, VI |
@@ -1006,5 +1014,5 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-496"></a>496 | Eisenhower Priority Matrix Drag-and-Drop Board | [Covered](../src/apps/eisenhower-priority-matrix/meta.ts) — Drag/button Q1–Q4 matrix, focus-health donut SVG, undo/redo & JSON/MD/CSV backup | EN, VI |
 | <a id="idea-497"></a>497 | Weighted Decision Matrix (Pros/Cons Scorer — URL-Shareable) | [Covered](../src/apps/decision-matrix/meta.ts) — Covered by the shipped Weighted decision matrix | EN, VI in existing tool |
 | <a id="idea-498"></a>498 | Offline Excalidraw-Style Quick Sketch & Whiteboard Pad | [Covered](../src/apps/quick-sketch-whiteboard-pad/meta.ts) — 8 rough-ink vector tools, undo/redo, JSON backup, 23-element demo & SVG/2× PNG | EN, VI |
-| <a id="idea-499"></a>499 | Local Browser Clipboard Scratchpad & Sticky Notes | Idea | Not built |
+| <a id="idea-499"></a>499 | Local Browser Clipboard Scratchpad & Sticky Notes | [Covered](../src/apps/clipboard-sticky-scratchpad/meta.ts) — in-memory sticky wall, 6 colors, 9 text transforms, pin/archive/search, MD/TXT/JSON backup | EN, VI |
 | <a id="idea-500"></a>500 | Client-Side Text Encryptor/Decryptor (AES-GCM Shareable Link) | [Covered](../src/apps/aes-gcm-text-encryptor/meta.ts) — Web Crypto PBKDF2 + AES-256-GCM binary envelope, #enc= link & entropy meter | EN, VI |
