@@ -971,7 +971,8 @@ export function parseCurlCommand(
     i += 1;
   }
 
-  if (!urlArg) {
+  const resolvedUrl = urlArg as string | null;
+  if (!resolvedUrl) {
     return { ok: false, error: 'missing-url' };
   }
 
@@ -998,7 +999,7 @@ export function parseCurlCommand(
     : null;
 
   // Normalize URL & parse query params
-  let normalizedInputUrl = urlArg.trim();
+  let normalizedInputUrl = resolvedUrl.trim();
   if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(normalizedInputUrl)) {
     if (/^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/|$|\?)/i.test(normalizedInputUrl)) {
       normalizedInputUrl = `http://${normalizedInputUrl}`;
@@ -1011,7 +1012,7 @@ export function parseCurlCommand(
   try {
     parsedUrl = new URL(normalizedInputUrl);
   } catch {
-    warn('invalid-url', urlArg);
+    warn('invalid-url', resolvedUrl);
   }
 
   let finalUrl = normalizedInputUrl;
@@ -1127,8 +1128,9 @@ export function parseCurlCommand(
 
   // Detect auth
   let auth: CurlAuth = null;
-  if (basicAuth) {
-    auth = { type: 'basic', username: basicAuth.username, password: basicAuth.password };
+  const resolvedBasicAuth = basicAuth as { username: string; password: string } | null;
+  if (resolvedBasicAuth) {
+    auth = { type: 'basic', username: resolvedBasicAuth.username, password: resolvedBasicAuth.password };
   } else {
     const authHeader = getHeader(headers, 'authorization');
     if (authHeader) {

@@ -632,7 +632,8 @@ export async function interleavePdf(
       return;
     }
 
-    drawRuling(page, py, noteArea.style, noteArea.ruling, noteArea.outerBox);
+    const nonCornellStyle = noteArea.style === 'cornell' ? 'lined' : noteArea.style;
+    drawRuling(page, py, nonCornellStyle, noteArea.ruling, noteArea.outerBox);
   };
 
   const drawHeader = (

@@ -47,7 +47,7 @@ describe('CSP Header Builder pure logic', () => {
       'block-all-mixed-content',
       'report-to',
     ]) {
-      assert.ok(names.has(expected), `Missing directive ${expected}`);
+      assert.ok((names as Set<string>).has(expected), `Missing directive ${expected}`);
     }
   });
 

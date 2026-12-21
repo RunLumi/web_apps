@@ -433,9 +433,10 @@ function SvgNoteArea({
     );
   }
 
+  const nonCornellStyle = noteArea.style === 'cornell' ? 'lined' : noteArea.style;
   return (
     <SvgRuling
-      style={noteArea.style}
+      style={nonCornellStyle}
       ruling={noteArea.ruling}
       box={noteArea.outerBox}
       primaryHex={theme.primaryHex}
