@@ -3260,6 +3260,46 @@ test('pdf-password-protector smoke', async ({ page }) => {
   await open(page, '/pdf-password-protector');
   await expect(page.locator('body')).toContainText('Load Sample 2-Page PDF');
 });
+
+test('audio-format-converter smoke', async ({ page }) => {
+  await open(page, '/audio-format-converter');
+  await expect(page.locator('body')).toContainText('Load Sample Stereo WAV');
+});
+
+test('video-audio-extractor smoke', async ({ page }) => {
+  await open(page, '/video-audio-extractor');
+  await expect(page.locator('body')).toContainText('Extract & Export Audio');
+});
+
+test('mp4-to-gif-converter smoke', async ({ page }) => {
+  await open(page, '/mp4-to-gif-converter');
+  await expect(page.locator('body')).toContainText('Load Demo Animated Clip');
+});
+
+test('gif-to-mp4-converter smoke', async ({ page }) => {
+  await open(page, '/gif-to-mp4-converter');
+  await expect(page.locator('body')).toContainText('Load Demo Animated GIF');
+});
+
+test('gif-frame-speed-editor smoke', async ({ page }) => {
+  await open(page, '/gif-frame-speed-editor');
+  await expect(page.locator('body')).toContainText('Load Demo GIF');
+});
+
+test('video-trimmer-cutter smoke', async ({ page }) => {
+  await open(page, '/video-trimmer-cutter');
+  await expect(page.locator('body')).toContainText('Generate 8s Demo Video');
+});
+
+test('discord-video-compressor smoke', async ({ page }) => {
+  await open(page, '/discord-video-compressor');
+  await expect(page.locator('body')).toContainText('Load 6s Demo Clip');
+});
+
+test('vertical-video-cropper smoke', async ({ page }) => {
+  await open(page, '/vertical-video-cropper');
+  await expect(page.locator('body')).toContainText('Load demo 16:9 video');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

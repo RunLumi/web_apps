@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 492 |
+| Published apps | 500 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 492 |
-| Ideas without a mapped shipped app | 8 |
+| Ideas related to shipped apps | 500 |
+| Ideas without a mapped shipped app | 0 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -519,6 +519,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Split scanned receipts into individual PDFs | [/pdf-receipt-splitter](https://runlumi.app/webapps/pdf-receipt-splitter) · [manifest](../src/apps/pdf-receipt-splitter/meta.ts) | PDF & documents | Published | EN, VI | [#27](#idea-27) |
 | Remove password from user-unlocked PDF | [/pdf-password-remover](https://runlumi.app/webapps/pdf-password-remover) · [manifest](../src/apps/pdf-password-remover/meta.ts) | PDF & documents | Published | EN, VI | [#31](#idea-31) |
 | Client-side PDF encrypt / password protect | [/pdf-password-protector](https://runlumi.app/webapps/pdf-password-protector) · [manifest](../src/apps/pdf-password-protector/meta.ts) | PDF & documents | Published | EN, VI | [#32](#idea-32) |
+| WAV to MP3 / OGG / M4A client-side converter | [/audio-format-converter](https://runlumi.app/webapps/audio-format-converter) · [manifest](../src/apps/audio-format-converter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#103](#idea-103) |
+| Extract audio track from video file | [/video-audio-extractor](https://runlumi.app/webapps/video-audio-extractor) · [manifest](../src/apps/video-audio-extractor/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#108](#idea-108) |
+| MP4 to animated GIF converter | [/mp4-to-gif-converter](https://runlumi.app/webapps/mp4-to-gif-converter) · [manifest](../src/apps/mp4-to-gif-converter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#110](#idea-110) |
+| GIF to MP4 / WebM converter | [/gif-to-mp4-converter](https://runlumi.app/webapps/gif-to-mp4-converter) · [manifest](../src/apps/gif-to-mp4-converter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#111](#idea-111) |
+| GIF frame extractor & speed editor | [/gif-frame-speed-editor](https://runlumi.app/webapps/gif-frame-speed-editor) · [manifest](../src/apps/gif-frame-speed-editor/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#112](#idea-112) |
+| Video trimmer & clip cutter | [/video-trimmer-cutter](https://runlumi.app/webapps/video-trimmer-cutter) · [manifest](../src/apps/video-trimmer-cutter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#113](#idea-113) |
+| Video compressor for Discord (10MB / 25MB) | [/discord-video-compressor](https://runlumi.app/webapps/discord-video-compressor) · [manifest](../src/apps/discord-video-compressor/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#114](#idea-114) |
+| Video to vertical 9:16 cropper | [/vertical-video-cropper](https://runlumi.app/webapps/vertical-video-cropper) · [manifest](../src/apps/vertical-video-cropper/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#115](#idea-115) |
 
 ## Idea backlog
 
@@ -647,19 +655,19 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ---: | --- | --- | --- |
 | <a id="idea-101"></a>101 | Browser Audio Trimmer & Cutter (MP3/WAV) | [Covered](../src/apps/audio-trimmer-cutter/meta.ts) — Keep/Cut splice with crossfade, draggable waveform SVG, zero-crossing snap, 16/24-bit WAV export | EN, VI |
 | <a id="idea-102"></a>102 | Audio Merger / Joiner (Concatenate Tracks) | [Covered](../src/apps/audio-merger-joiner/meta.ts) — 3 demo stems, reorder/gain/fade, gap or equal-power crossfade, timeline SVG, 16/24-bit WAV | EN, VI |
-| <a id="idea-103"></a>103 | WAV to MP3 / OGG / M4A Client-Side Converter | Idea | Not built |
+| <a id="idea-103"></a>103 | WAV to MP3 / OGG / M4A Client-Side Converter | Covered: [/audio-format-converter](../src/apps/audio-format-converter/meta.ts) | EN, VI |
 | <a id="idea-104"></a>104 | Audio Volume Booster & Peak Normalizer | [Covered](../src/apps/audio-volume-normalizer/meta.ts) — local Web Audio peak/RMS/gain DSP, DC removal, soft-knee limiter, dual waveform SVG, A/B play, 16/24-bit WAV export | EN, VI |
 | <a id="idea-105"></a>105 | Audio Speed & Pitch Changer (Without Distortion) | [Covered](../src/apps/audio-speed-pitch-changer/meta.ts) — Linked tape & independent WSOLA tempo/pitch DSP, 7 presets, ratio bar SVG, 16/24-bit WAV | EN, VI |
 | <a id="idea-106"></a>106 | Audio Fade-In / Fade-Out Editor | [Covered](../src/apps/audio-fade-editor/meta.ts) — 5 fade curves, trim markers, envelope overlay SVG, A/B Web Audio play, 16/24-bit WAV export | EN, VI |
 | <a id="idea-107"></a>107 | Reverse Audio Clip Generator | [Covered](../src/apps/reverse-audio-clip-generator/meta.ts) — Reverse/Ping-Pong/Reverse-Pong, speed/de-click/L↔R swap, dual waveform SVGs, A/B play, WAV | EN, VI |
-| <a id="idea-108"></a>108 | Extract Audio Track (MP3/WAV) from Video File | Idea | Not built |
+| <a id="idea-108"></a>108 | Extract Audio Track (MP3/WAV) from Video File | Covered: [/video-audio-extractor](../src/apps/video-audio-extractor/meta.ts) | EN, VI |
 | <a id="idea-109"></a>109 | Remove / Mute Audio Track from Video | Covered: [/video-mute-audio-remover](../src/apps/video-mute-audio-remover/meta.ts) | EN, VI |
-| <a id="idea-110"></a>110 | MP4 to Animated GIF Converter (Custom FPS & Width) | Idea | Not built |
-| <a id="idea-111"></a>111 | GIF to MP4 / WebM Converter | Idea | Not built |
-| <a id="idea-112"></a>112 | GIF Frame Extractor & Speed Editor | Idea | Not built |
-| <a id="idea-113"></a>113 | Video Trimmer & Clip Cutter (WASM) | Idea | Not built |
-| <a id="idea-114"></a>114 | Video Compressor for Discord (Under 10MB / 25MB) | Idea | Not built |
-| <a id="idea-115"></a>115 | Video to Vertical 9:16 Cropper | Idea | Not built |
+| <a id="idea-110"></a>110 | MP4 to Animated GIF Converter (Custom FPS & Width) | Covered: [/mp4-to-gif-converter](../src/apps/mp4-to-gif-converter/meta.ts) | EN, VI |
+| <a id="idea-111"></a>111 | GIF to MP4 / WebM Converter | Covered: [/gif-to-mp4-converter](../src/apps/gif-to-mp4-converter/meta.ts) | EN, VI |
+| <a id="idea-112"></a>112 | GIF Frame Extractor & Speed Editor | Covered: [/gif-frame-speed-editor](../src/apps/gif-frame-speed-editor/meta.ts) | EN, VI |
+| <a id="idea-113"></a>113 | Video Trimmer & Clip Cutter (WASM) | Covered: [/video-trimmer-cutter](../src/apps/video-trimmer-cutter/meta.ts) | EN, VI |
+| <a id="idea-114"></a>114 | Video Compressor for Discord (Under 10MB / 25MB) | Covered: [/discord-video-compressor](../src/apps/discord-video-compressor/meta.ts) | EN, VI |
+| <a id="idea-115"></a>115 | Video to Vertical 9:16 Cropper | Covered: [/vertical-video-cropper](../src/apps/vertical-video-cropper/meta.ts) | EN, VI |
 | <a id="idea-116"></a>116 | Extract High-Res Still Frames from Video | Covered: [/video-frame-extractor](../src/apps/video-frame-extractor/meta.ts) | EN, VI |
 | <a id="idea-117"></a>117 | Screen & Webcam Local Recorder (WebM/MP4 Export) | Covered: [/screen-webcam-recorder](../src/apps/screen-webcam-recorder/meta.ts) | EN, VI |
 | <a id="idea-118"></a>118 | Voice Memo Recorder with Waveform & Trim | [Covered](../src/apps/voice-memo-recorder/meta.ts) — live mic + 5s demo cadence, auto-trim silence, 80 Hz HPF, normalize, multi-take WAV export | EN, VI |
