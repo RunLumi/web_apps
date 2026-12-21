@@ -2783,6 +2783,52 @@ test('pdf-page-splitter smoke', async ({ page }) => {
   await open(page, '/pdf-page-splitter');
   await expect(page.locator('body')).toContainText('Try 8-page demo PDF');
 });
+
+test('contractor-vs-w2-comparator smoke', async ({ page }) => {
+  await open(page, '/contractor-vs-w2-comparator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Break-even 1099 rate');
+});
+
+test('ratio-proportion-solver smoke', async ({ page }) => {
+  await open(page, '/ratio-proportion-solver');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Cross-multiplication proportion (A : B = C : D)');
+});
+
+test('multiplication-table-trainer smoke', async ({ page }) => {
+  await open(page, '/multiplication-table-trainer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Visual Fact Inspector');
+});
+
+test('pet-calorie-kibble-calculator smoke', async ({ page }) => {
+  await open(page, '/pet-calorie-kibble-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Daily feeding plan');
+});
+
+test('whitespace-line-cleaner smoke', async ({ page }) => {
+  await open(page, '/whitespace-line-cleaner');
+  await expect(page.locator('body')).toContainText('Clean Copied PDF Text');
+});
+
+test('rent-receipt-generator smoke', async ({ page }) => {
+  await open(page, '/rent-receipt-generator');
+  await expect(page.locator('body')).toContainText('RR-2026-05');
+});
+
+test('audio-volume-normalizer smoke', async ({ page }) => {
+  await open(page, '/audio-volume-normalizer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Before vs After waveform');
+});
+
+test('viewport-breakpoint-previewer smoke', async ({ page }) => {
+  await open(page, '/viewport-breakpoint-previewer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Interactive breakpoint ruler (0–1920px)');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
