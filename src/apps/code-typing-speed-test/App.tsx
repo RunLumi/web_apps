@@ -1626,7 +1626,7 @@ export default function App({ lang, ui, common }: AppProps) {
                         y={y + 16}
                         fontSize="11"
                         fill="#334155"
-                        fontVariantNumeric="tabular-nums"
+                        style={{ fontVariantNumeric: 'tabular-nums' }}
                       >
                         {formatInt(lang, item.errors)}× ({formatPercent(lang, item.errorRate)})
                       </text>
