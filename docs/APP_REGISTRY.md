@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 452 |
+| Published apps | 460 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 452 |
-| Ideas without a mapped shipped app | 48 |
+| Ideas related to shipped apps | 460 |
+| Ideas without a mapped shipped app | 40 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -479,6 +479,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Reverse audio clip generator | [/reverse-audio-clip-generator](https://runlumi.app/webapps/reverse-audio-clip-generator) · [manifest](../src/apps/reverse-audio-clip-generator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#107](#idea-107) |
 | Shuffle lines & random line picker | [/line-shuffler-random-picker](https://runlumi.app/webapps/line-shuffler-random-picker) · [manifest](../src/apps/line-shuffler-random-picker/meta.ts) | Text & writing | Published | EN, VI | [#271](#idea-271) |
 | App Store & Play icon pack resizer | [/app-store-icon-pack-resizer](https://runlumi.app/webapps/app-store-icon-pack-resizer) · [manifest](../src/apps/app-store-icon-pack-resizer/meta.ts) | Images & graphics | Published | EN, VI | [#86](#idea-86) |
+| Secret Santa pair generator (encrypted) | [/secret-santa-pair-generator](https://runlumi.app/webapps/secret-santa-pair-generator) · [manifest](../src/apps/secret-santa-pair-generator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#477](#idea-477) |
+| LinkedIn & IG bold/bullet post formatter | [/social-post-text-formatter](https://runlumi.app/webapps/social-post-text-formatter) · [manifest](../src/apps/social-post-text-formatter/meta.ts) | Text & writing | Published | EN, VI | [#287](#idea-287) |
+| YouTube banner safe area previewer | [/youtube-banner-safe-area](https://runlumi.app/webapps/youtube-banner-safe-area) · [manifest](../src/apps/youtube-banner-safe-area/meta.ts) | Images & graphics | Published | EN, VI | [#90](#idea-90) |
+| Google Fonts pairing & article previewer | [/font-pairing-previewer](https://runlumi.app/webapps/font-pairing-previewer) · [manifest](../src/apps/font-pairing-previewer/meta.ts) | Design & CSS | Published | EN, VI | [#231](#idea-231) |
+| Browser audio trimmer & cutter | [/audio-trimmer-cutter](https://runlumi.app/webapps/audio-trimmer-cutter) · [manifest](../src/apps/audio-trimmer-cutter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#101](#idea-101) |
+| Audio merger & joiner | [/audio-merger-joiner](https://runlumi.app/webapps/audio-merger-joiner) · [manifest](../src/apps/audio-merger-joiner/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#102](#idea-102) |
+| Audio speed & pitch changer | [/audio-speed-pitch-changer](https://runlumi.app/webapps/audio-speed-pitch-changer) · [manifest](../src/apps/audio-speed-pitch-changer/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#105](#idea-105) |
+| Flatten PDF form fields | [/pdf-form-flattener](https://runlumi.app/webapps/pdf-form-flattener) · [manifest](../src/apps/pdf-form-flattener/meta.ts) | PDF & documents | Published | EN, VI | [#13](#idea-13) |
 
 ## Idea backlog
 
@@ -507,7 +515,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-10"></a>10 | JPG / PNG / WebP to PDF Combiner | [Covered](../src/apps/images-to-pdf-combiner/meta.ts) — Multi-image reorder/rotate queue, 1/2/4-up packing, JPEG optimizer, preview SVG & lazy pdf-lib | EN, VI |
 | <a id="idea-11"></a>11 | Add Page Numbers to PDF | [Covered](../src/apps/pdf-page-numbers/meta.ts) — Covered by the shipped local PDF page numbering tool (lazy `pdf-lib`, 6 positions, 6 formats incl. Roman, cover skip & zero uploads). | EN, VI in existing tool |
 | <a id="idea-12"></a>12 | Add Custom Text or Logo Watermark to PDF | [Covered](../src/apps/pdf-watermark-tool/meta.ts) — lazy pdf-lib text/logo watermark, diagonal/tiled/9-point & SVG preview | EN, VI |
-| <a id="idea-13"></a>13 | Flatten PDF Form Fields | Idea | Not built |
+| <a id="idea-13"></a>13 | Flatten PDF Form Fields | [Covered](../src/apps/pdf-form-flattener/meta.ts) — AcroForm inspector & inline editor, 10-field demo PDF, `form.flatten()`, type distribution SVG | EN, VI |
 | <a id="idea-14"></a>14 | Redact & Black Out Sensitive Text in PDF | Idea | Not built |
 | <a id="idea-15"></a>15 | Crop PDF Margins (Single or Bulk) | [Covered](../src/apps/pdf-margin-cropper/meta.ts) — `pt`/`mm`/`in`/`%`, mirror odd/even gutters, 4-page demo PDF, CropBox/MediaBox modes, interactive SVG visualizer | EN, VI |
 | <a id="idea-16"></a>16 | Resize PDF to A4 / US Letter | [Covered](../src/apps/pdf-page-resizer/meta.ts) — lazy `pdf-lib` page resizer supporting A4/Letter/Legal/A3/A5/Tabloid/B5/custom, fit modes, margins, and SVG preview | EN, VI |
@@ -589,7 +597,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-87"></a>87 | Chrome Extension Icon Set Generator | [Covered](../src/apps/chrome-extension-icon-generator/meta.ts) — MV3 16–512 px + 96×96 Store guide, disabled grayscale icons, toolbar mockups, manifest & ZIP | EN, VI |
 | <a id="idea-88"></a>88 | Open Graph (OG) & Twitter Card Image Maker | [Covered](../src/apps/og-social-card-image-maker/meta.ts) — 6 editorial Canvas templates, 8 AAA palettes, safe zones & OG/Twitter meta tags | EN, VI |
 | <a id="idea-89"></a>89 | YouTube Thumbnail Safe-Zone & Size Checker | [Covered](../src/apps/youtube-thumbnail-safe-zone/meta.ts) — Dynamic timestamp & UI overlays, 4 feed mockups, A/B compare, 2MB compression & audit PNG | EN, VI |
-| <a id="idea-90"></a>90 | YouTube Banner Cross-Device Safe Area Previewer | Idea | Not built |
+| <a id="idea-90"></a>90 | YouTube Banner Cross-Device Safe Area Previewer | [Covered](../src/apps/youtube-banner-safe-area/meta.ts) — 2560×1440 studio, mobile/tablet/desktop/TV guides, drag pan, 4-device mockups, 6 MB check | EN, VI |
 | <a id="idea-91"></a>91 | Twitch Emote & Badge Resizer (28/56/112px) | [Covered](../src/apps/twitch-emote-badge-resizer/meta.ts) — 6 platform size packs, auto-trim, outline, live Twitch/Discord chat preview & ZIP export | EN, VI |
 | <a id="idea-92"></a>92 | Discord Sticker & Server Icon Resizer | [Covered](../src/apps/discord-sticker-icon-resizer/meta.ts) — 6 official specs, die-cut border, dark/light Discord mockup, KB cap binary search, PNG/WebP/JPEG export | EN, VI |
 | <a id="idea-93"></a>93 | Meme Generator (Zero Watermark, Local Upload) | [Covered](../src/apps/meme-generator/meta.ts) — 6 procedural templates, draggable text layers, header caption bars & 2x local export | EN, VI |
@@ -605,11 +613,11 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
-| <a id="idea-101"></a>101 | Browser Audio Trimmer & Cutter (MP3/WAV) | Idea | Not built |
-| <a id="idea-102"></a>102 | Audio Merger / Joiner (Concatenate Tracks) | Idea | Not built |
+| <a id="idea-101"></a>101 | Browser Audio Trimmer & Cutter (MP3/WAV) | [Covered](../src/apps/audio-trimmer-cutter/meta.ts) — Keep/Cut splice with crossfade, draggable waveform SVG, zero-crossing snap, 16/24-bit WAV export | EN, VI |
+| <a id="idea-102"></a>102 | Audio Merger / Joiner (Concatenate Tracks) | [Covered](../src/apps/audio-merger-joiner/meta.ts) — 3 demo stems, reorder/gain/fade, gap or equal-power crossfade, timeline SVG, 16/24-bit WAV | EN, VI |
 | <a id="idea-103"></a>103 | WAV to MP3 / OGG / M4A Client-Side Converter | Idea | Not built |
 | <a id="idea-104"></a>104 | Audio Volume Booster & Peak Normalizer | [Covered](../src/apps/audio-volume-normalizer/meta.ts) — local Web Audio peak/RMS/gain DSP, DC removal, soft-knee limiter, dual waveform SVG, A/B play, 16/24-bit WAV export | EN, VI |
-| <a id="idea-105"></a>105 | Audio Speed & Pitch Changer (Without Distortion) | Idea | Not built |
+| <a id="idea-105"></a>105 | Audio Speed & Pitch Changer (Without Distortion) | [Covered](../src/apps/audio-speed-pitch-changer/meta.ts) — Linked tape & independent WSOLA tempo/pitch DSP, 7 presets, ratio bar SVG, 16/24-bit WAV | EN, VI |
 | <a id="idea-106"></a>106 | Audio Fade-In / Fade-Out Editor | [Covered](../src/apps/audio-fade-editor/meta.ts) — 5 fade curves, trim markers, envelope overlay SVG, A/B Web Audio play, 16/24-bit WAV export | EN, VI |
 | <a id="idea-107"></a>107 | Reverse Audio Clip Generator | [Covered](../src/apps/reverse-audio-clip-generator/meta.ts) — Reverse/Ping-Pong/Reverse-Pong, speed/de-click/L↔R swap, dual waveform SVGs, A/B play, WAV | EN, VI |
 | <a id="idea-108"></a>108 | Extract Audio Track (MP3/WAV) from Video File | Idea | Not built |
@@ -745,7 +753,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-228"></a>228 | SVG Organic Blob & Abstract Shape Generator | [Covered](../src/apps/svg-blob-generator/meta.ts) — Covered by the shipped seeded SVG organic blob generator (Catmull-Rom Bezier paths, solid/gradient/outline & `.svg` export). | EN, VI in existing tool |
 | <a id="idea-229"></a>229 | SVG Noise & Grain Texture Overlay Generator | [Covered](../src/apps/svg-noise-generator/meta.ts) — `<feTurbulence>` grain generator with 7 presets, blend/opacity/contrast preview, CSS Data URI, Tailwind, and SVG export | EN, VI |
 | <a id="idea-230"></a>230 | Seamless Geometric Tile Pattern Maker | [Covered](../src/apps/seamless-tile-pattern-maker/meta.ts) — 10 geometric patterns, CSS data URI, SVG & 1×–4× PNG tiles | EN, VI |
-| <a id="idea-231"></a>231 | Google Fonts Pairing & Live Article Previewer | Idea | Not built |
+| <a id="idea-231"></a>231 | Google Fonts Pairing & Live Article Previewer | [Covered](../src/apps/font-pairing-previewer/meta.ts) — 12 offline-safe archetypes, 4 themes, WCAG contrast audit, 3 layouts, copyable CSS/link | EN, VI |
 | <a id="idea-232"></a>232 | System Font Stack Previewer & Fallback Tester | [Covered](../src/apps/font-stack-previewer/meta.ts) — Covered by the shipped system font stack previewer (12 curated stacks, multilingual/Vietnamese specimens, side-by-side compare & Tailwind v4). | EN, VI in existing tool |
 | <a id="idea-233"></a>233 | Aspect Ratio Calculator & Visual Box Resizer (16:9, 4:5, 21:9) | [Covered](../src/apps/aspect-ratio-calculator/meta.ts) — Covered by the shipped aspect ratio calculator & visual box resizer (linked scaler, even-pixel rounding, crop/letterbox preview & CSS snippet). | EN, VI in existing tool |
 | <a id="idea-234"></a>234 | Responsive Viewport Breakpoint Previewer | [Covered](../src/apps/viewport-breakpoint-previewer/meta.ts) — Tailwind v4/Bootstrap/M3/custom systems, 9 devices, ruler SVG, 4 live reflow templates, CSS snippet export | EN, VI |
@@ -806,7 +814,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-284"></a>284 | Keyword Permutation & Long-Tail Combiner | [Covered](../src/apps/keyword-permutation-combiner/meta.ts) — 4-column Cartesian product, PPC match types, negative filters, scale SVG & Google Ads CSV | EN, VI |
 | <a id="idea-285"></a>285 | Heading Hierarchy (`H1`–`H6`) Outline Extractor from HTML | [Covered](../src/apps/html-heading-outline-extractor/meta.ts) — Pure HTML/Markdown H1–H6 parser, SEO/WCAG audit score, TOC & JSON outline export | EN, VI |
 | <a id="idea-286"></a>286 | Social Media Character Limit Checker (X, LinkedIn, Threads, Bluesky) | [Covered](../src/apps/social-char-counter/meta.ts) — 9-platform weighted counter (`t.co`, graphemes, SMS segments), entity extractor, and `1/N` thread splitter | EN, VI |
-| <a id="idea-287"></a>287 | LinkedIn / Instagram Bold & Bullet Post Formatter | Idea | Not built |
+| <a id="idea-287"></a>287 | LinkedIn / Instagram Bold & Bullet Post Formatter | [Covered](../src/apps/social-post-text-formatter/meta.ts) — Math Unicode styles, Braille spacers, bullets, LI/IG/X fold previews, a11y note | EN, VI |
 | <a id="idea-288"></a>288 | Email Subject Line Length & Spam-Word Checker | [Covered](../src/apps/email-subject-spam-checker/meta.ts) — 4-client inbox preview, 148 spam triggers & A/B comparator | EN, VI |
 | <a id="idea-289"></a>289 | Cold Email Reading-Grade & Jargon Trimmer | [Covered](../src/apps/cold-email-readability-trimmer/meta.ts) — 106 jargon rules, Flesch-Kincaid grade, spam check, auto-trim & reply-readiness SVG | EN, VI |
 | <a id="idea-290"></a>290 | Podcast / Video Script Word-Count-to-Minute Calculator | [Covered](../src/apps/script-duration-calculator/meta.ts) — section & `[PAUSE]` parser, 5 WPM presets, target solver, timeline SVG, filler check, teleprompter | EN, VI |
@@ -1016,7 +1024,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-474"></a>474 | Round-Robin Match Schedule Generator | [Covered](../src/apps/round-robin-schedule-generator/meta.ts) — Circle-method fixtures (2–32 teams), BYEs, venue slots, standings, H2H SVG & .ics | EN, VI |
 | <a id="idea-475"></a>475 | Random Spin-the-Wheel Decision Picker (URL-Shareable) | [Covered](../src/apps/spin-wheel-picker/meta.ts) — CSPRNG weighted wheel SVG, elimination & #wheel= sharing | EN, VI |
 | <a id="idea-476"></a>476 | Random Team / Group Splitter (with "Keep Apart" Rules) | [Related](../src/apps/team-generator/meta.ts) — Related; balanced random teams exist, keep-apart rules remain unbuilt | EN, VI in existing tool; remainder not built |
-| <a id="idea-477"></a>477 | Secret Santa / Gift Exchange Pair Generator (Encrypted Links) | Idea | Not built |
+| <a id="idea-477"></a>477 | Secret Santa / Gift Exchange Pair Generator (Encrypted Links) | [Covered](../src/apps/secret-santa-pair-generator/meta.ts) — MRV exclusion solver, AES-256-GCM `#reveal` URL links, unwrap animation SVG, CSV/JSON | EN, VI |
 | <a id="idea-478"></a>478 | Fair Coin Flip, Lottery Number & Weighted Raffle Picker | [Covered](../src/apps/coin-lottery-raffle-picker/meta.ts) — zero-bias CSPRNG coin batch, lottery presets & weighted raffle | EN, VI |
 | <a id="idea-479"></a>479 | Aesthetic Pomodoro Timer with Task List (LocalStorage) | [Related](../src/apps/focus-timer/meta.ts) — Related; focus/break timer exists, task list and persistence remain unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-480"></a>480 | HIIT / Tabata Interval Workout Timer with Beeps | [Covered](../src/apps/hiit-tabata-interval-timer/meta.ts) — Drift-free ring & timeline SVGs, Web Audio beeps, 6 presets & JSON export | EN, VI |

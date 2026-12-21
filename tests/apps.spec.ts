@@ -3053,6 +3053,49 @@ test('app-store-icon-pack-resizer smoke', async ({ page }) => {
   await open(page, '/app-store-icon-pack-resizer');
   await expect(page.locator('body')).toContainText('Download app-store-icon-pack.zip');
 });
+
+test('secret-santa-pair-generator smoke', async ({ page }) => {
+  await open(page, '/secret-santa-pair-generator');
+  await expect(page.locator('body')).toContainText('Draw & Encrypt Links');
+});
+
+test('social-post-text-formatter smoke', async ({ page }) => {
+  await open(page, '/social-post-text-formatter');
+  await expect(page.locator('body')).toContainText('LinkedIn feed preview');
+});
+
+test('youtube-banner-safe-area smoke', async ({ page }) => {
+  await open(page, '/youtube-banner-safe-area');
+  await expect(page.locator('body')).toContainText('Live 4-Device Mockup Strip');
+});
+
+test('font-pairing-previewer smoke', async ({ page }) => {
+  await open(page, '/font-pairing-previewer');
+  await expect(page.locator('body')).toContainText('Playfair Display + Inter');
+});
+
+test('audio-trimmer-cutter smoke', async ({ page }) => {
+  await open(page, '/audio-trimmer-cutter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Interactive source waveform');
+});
+
+test('audio-merger-joiner smoke', async ({ page }) => {
+  await open(page, '/audio-merger-joiner');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Multi-track timeline');
+});
+
+test('audio-speed-pitch-changer smoke', async ({ page }) => {
+  await open(page, '/audio-speed-pitch-changer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Quick musical presets');
+});
+
+test('pdf-form-flattener smoke', async ({ page }) => {
+  await open(page, '/pdf-form-flattener');
+  await expect(page.locator('body')).toContainText('Load Demo Intake Form');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
