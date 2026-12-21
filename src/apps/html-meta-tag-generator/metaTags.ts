@@ -84,7 +84,7 @@ export type AuditCode =
   | 'canonical_invalid'
   | 'canonical_http'
   | 'canonical_https'
-  | 'robots_noindex'
+  | 'robots_no_index'
   | 'robots_nofollow'
   | 'robots_ok'
   | 'og_image_missing'
@@ -525,7 +525,7 @@ export function auditMetaTags(state: MetaTagState): AuditResult {
 
   // 4. Robots (10 pts)
   if (!state.robotsIndex) {
-    checks.push({ id: 'robots', status: 'fail', points: 0, maxPoints: 10, code: 'robots_noindex' });
+    checks.push({ id: 'robots', status: 'fail', points: 0, maxPoints: 10, code: 'robots_no_index' });
   } else if (!state.robotsFollow) {
     checks.push({ id: 'robots', status: 'warn', points: 5, maxPoints: 10, code: 'robots_nofollow' });
   } else {

@@ -9,7 +9,7 @@
     "Theo dõi thước đo độ rộng pixel trên Google SERP (~600px tiêu đề, ~920px desktop / ~680px mobile mô tả), xem trước trên 4 nền tảng và xử lý các mục bị nhắc nhở trong bảng kiểm SEO 0–100.",
     "Chuyển qua lại giữa các thẻ HTML <head> thô, Next.js App Router metadata và JSON / Kiểm toán để sao chép mã, sao chép Astro props hoặc tải về tệp .html."
   ],
-  "example": "Khi nạp mẫu Trang SaaS, tiêu đề \"RunLumi Web Apps — Fast Browser Tools, Zero Uploads\" dài 51 ký tự (512px so với ngưỡng 600px desktop) và mô tả 135 ký tự (802px — vừa khít 920px desktop, rút gọn sau 680px trên di động), đạt 100/100 điểm SEO qua cả 9 tiêu chí. Nếu bật noindex (-10 điểm) và xóa og:image:alt (-3 điểm), công cụ lập tức báo 1 lỗi và 1 cảnh báo, hạ điểm xuống 87/100.",
+  "example": "Khi nạp mẫu Trang SaaS, tiêu đề \"RunLumi Web Apps — Fast Browser Tools, Zero Uploads\" dài 51 ký tự (512px so với ngưỡng 600px desktop) và mô tả 135 ký tự (802px — vừa khít 920px desktop, rút gọn sau 680px trên di động), đạt 100/100 điểm SEO qua cả 9 tiêu chí. Nếu tắt lập chỉ mục (-10 điểm) và xóa og:image:alt (-3 điểm), công cụ lập tức báo 1 lỗi và 1 cảnh báo, hạ điểm xuống 87/100.",
   "faqs": [
     {
       "q": "Vì sao nên đo tiêu đề và mô tả theo pixel thay vì đếm ký tự?",
@@ -62,7 +62,7 @@
     "viewportPlaceholder": "width=device-width, initial-scale=1",
     "robotsHeading": "Chỉ thị robots",
     "robotsIndexLabel": "Cho phép lập chỉ mục (index)",
-    "robotsNoindexWarning": "Cảnh báo: noindex đang chặn trang này xuất hiện trên Google!",
+    "robotsNoindexWarning": "Cảnh báo: tắt lập chỉ mục đang chặn trang này xuất hiện trên Google!",
     "robotsFollowLabel": "Đi theo liên kết (follow)",
     "robotsNoarchiveLabel": "Không lưu bản sao đệm (noarchive)",
     "robotsNosnippetLabel": "Tắt đoạn trích mô tả (nosnippet)",
@@ -180,7 +180,7 @@
     "audit_canonical_invalid": "Canonical URL phải bắt đầu bằng https:// hoặc http:// và có tên miền hợp lệ.",
     "audit_canonical_http": "Canonical đang dùng HTTP thay vì HTTPS. Hãy nâng cấp lên HTTPS.",
     "audit_canonical_https": "Đã cấu hình URL canonical HTTPS hợp lệ.",
-    "audit_robots_noindex": "NGHIÊM TRỌNG: noindex đang bật — trang này sẽ bị loại khỏi kết quả tìm kiếm.",
+    "audit_robots_no_index": "NGHIÊM TRỌNG: đang tắt lập chỉ mục — trang này sẽ bị loại khỏi kết quả tìm kiếm.",
     "audit_robots_nofollow": "nofollow đang bật — trình thu thập sẽ không đi theo các liên kết trên trang.",
     "audit_robots_ok": "Trang được phép lập chỉ mục và theo liên kết (index, follow).",
     "audit_og_image_missing": "Nên thêm URL og:image (khuyến nghị 1200×630) để thẻ chia sẻ bắt mắt hơn.",

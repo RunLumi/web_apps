@@ -73,7 +73,7 @@ test('worked example matches documented SaaS preset metrics and broken score', (
   assert.equal(brokenAudit.grade, 'good');
   assert.equal(brokenAudit.failedCount, 1);
   assert.equal(brokenAudit.warningCount, 1);
-  assert.ok(brokenAudit.checks.some((c) => c.code === 'robots_noindex' && c.status === 'fail'));
+  assert.ok(brokenAudit.checks.some((c) => c.code === 'robots_no_index' && c.status === 'fail'));
   assert.ok(
     brokenAudit.checks.some((c) => c.code === 'og_image_incomplete' && c.status === 'warn'),
   );

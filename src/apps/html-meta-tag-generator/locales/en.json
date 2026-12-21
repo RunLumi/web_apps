@@ -9,7 +9,7 @@
     "Check the pixel-width meters for Google SERP truncation (~600px title, ~920px desktop / ~680px mobile description), review the 4 live mockups, and fix any issues flagged by the 0–100 SEO Audit.",
     "Switch between Raw HTML <head>, Next.js App Router metadata, and JSON Manifest / Audit tabs to copy tags, copy Astro props, or download a complete .html snippet file."
   ],
-  "example": "Loading the SaaS Landing Page preset sets the title \"RunLumi Web Apps — Fast Browser Tools, Zero Uploads\" (51 chars, 512px vs 600px desktop limit) and a 135-char description (802px — fits the 920px desktop limit, truncates past 680px on mobile), earning a 100/100 SEO audit score across all 9 checks. Switching robots to noindex (-10 points) and clearing og:image:alt (-3 points) immediately flags 1 failure and 1 warning, dropping the score to 87/100.",
+  "example": "Loading the SaaS Landing Page preset sets the title \"RunLumi Web Apps — Fast Browser Tools, Zero Uploads\" (51 chars, 512px vs 600px desktop limit) and a 135-char description (802px — fits the 920px desktop limit, truncates past 680px on mobile), earning a 100/100 SEO audit score across all 9 checks. Switching robots to no-index (-10 points) and clearing og:image:alt (-3 points) immediately flags 1 failure and 1 warning, dropping the score to 87/100.",
   "faqs": [
     {
       "q": "Why measure title and meta description width in pixels instead of character count?",
@@ -62,7 +62,7 @@
     "viewportPlaceholder": "width=device-width, initial-scale=1",
     "robotsHeading": "Robots directives",
     "robotsIndexLabel": "Allow indexing (index)",
-    "robotsNoindexWarning": "Caution: noindex blocks this page from search results!",
+    "robotsNoindexWarning": "Caution: de-indexing blocks this page from search results!",
     "robotsFollowLabel": "Follow links (follow)",
     "robotsNoarchiveLabel": "Prevent cached copy (noarchive)",
     "robotsNosnippetLabel": "Disable text snippet (nosnippet)",
@@ -180,7 +180,7 @@
     "audit_canonical_invalid": "Canonical URL must start with https:// or http:// and include a valid host.",
     "audit_canonical_http": "Canonical uses HTTP instead of HTTPS. Upgrade to HTTPS for security and trust.",
     "audit_canonical_https": "Valid HTTPS canonical URL configured.",
-    "audit_robots_noindex": "CRITICAL: noindex is active — search engines will exclude this page from results.",
+    "audit_robots_no_index": "CRITICAL: search-engine indexing is disabled — crawlers will exclude this page from results.",
     "audit_robots_nofollow": "nofollow is active — crawlers will not follow links on this page.",
     "audit_robots_ok": "Page is indexable and link-followable (index, follow).",
     "audit_og_image_missing": "Add an og:image URL (1200×630 recommended) for rich social sharing cards.",
