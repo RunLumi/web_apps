@@ -2693,6 +2693,53 @@ test('Alignment chart maker renders starter 3x3 grid and themes', async ({ page 
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Dark Parchment');
 });
+
+test('app-store-net-revenue-calculator smoke', async ({ page }) => {
+  await open(page, '/app-store-net-revenue-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Side-by-side net payout comparison');
+});
+
+test('golden-ratio-layout-calculator smoke', async ({ page }) => {
+  await open(page, '/golden-ratio-layout-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Golden Rectangle & Fibonacci Spiral');
+});
+
+test('focus-ring-button-state-tester smoke', async ({ page }) => {
+  await open(page, '/focus-ring-button-state-tester');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('All 5 button states side-by-side');
+});
+
+test('college-gpa-calculator smoke', async ({ page }) => {
+  await open(page, '/college-gpa-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Semester & Cumulative GPA Trend');
+});
+
+test('caffeine-half-life-calculator smoke', async ({ page }) => {
+  await open(page, '/caffeine-half-life-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('48-hour caffeine decay curve');
+});
+
+test('image-stitcher-combiner smoke', async ({ page }) => {
+  await open(page, '/image-stitcher-combiner');
+  await expect(page.locator('canvas[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Load Sample Trio');
+});
+
+test('webp-batch-converter smoke', async ({ page }) => {
+  await open(page, '/webp-batch-converter');
+  await expect(page.locator('body')).toContainText('Generate Demo WebP Samples');
+});
+
+test('wifi-qr-card-maker smoke', async ({ page }) => {
+  await open(page, '/wifi-qr-card-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Live Card Preview');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
