@@ -28,3 +28,20 @@ test('a cue that ends exactly at zero is removed, while one ending 1 ms later is
   assert.equal(oneMoreMillisecond.clipped, 1);
   assert.equal(oneMoreMillisecond.text, '1\r\n00:00:00,000 --> 00:00:00,001\r\nHi\r\n');
 });
+
+test('a zero-length cue is kept and shifted, while a reversed cue is still rejected', () => {
+  assert.equal(
+    shift('1\n00:00:05,000 --> 00:00:05,000\nHi', 1000).text,
+    '1\r\n00:00:06,000 --> 00:00:06,000\r\nHi\r\n',
+  );
+  assert.equal(shift('1\n00:00:00,500 --> 00:00:00,500\nHi', -500).removed, 1);
+  assert.throws(() => shift('1\n00:00:05,000 --> 00:00:04,000\nHi', 0), /format/);
+});
+
+test('the preview never ends with half of a surrogate pair', () => {
+  // The 1,200-unit preview cut falls between the two halves of an emoji in the cue text.
+  const long = '1\n00:00:01,000 --> 00:00:02,000\n' + 'a'.repeat(1165) + '😀' + 'b'.repeat(50);
+  const { preview } = shift(long, 0);
+  assert.equal(preview.length, 1199);
+  assert.doesNotMatch(preview, /[\uD800-\uDBFF]$/);
+});

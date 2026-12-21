@@ -49,3 +49,38 @@ test('invalid JSON and non-record shapes fail with the documented errors', () =>
   assert.throws(() => convert('[{"a":1}, 2]'), /shape/);
   assert.throws(() => convert('[{}]'), /shape/);
 });
+
+test('integers beyond 2^53 keep every digit in the CSV', () => {
+  assert.equal(
+    convert('[{"id": 12345678901234567890, "name": "x"}]').csv,
+    '"id","name"\r\n"12345678901234567890","x"',
+  );
+  assert.equal(convert('[{"id": -9007199254740993}]').csv, '"id"\r\n"-9007199254740993"');
+  assert.equal(
+    convert('[{"user": {"id": 18446744073709551615}}]').csv,
+    '"user.id"\r\n"18446744073709551615"',
+  );
+  assert.equal(
+    convert('[{"ids": [12345678901234567890, 1]}]').csv,
+    '"ids"\r\n"[12345678901234567890,1]"',
+  );
+});
+
+test('safe integers, decimals and exponents keep their ordinary number output', () => {
+  assert.equal(convert('[{"n": 9007199254740991}]').csv, '"n"\r\n"9007199254740991"');
+  assert.equal(convert('[{"n": 0.1}]').csv, '"n"\r\n"0.1"');
+  assert.equal(convert('[{"n": 1e21}]').csv, '"n"\r\n"1e+21"');
+});
+
+test('big integers keep formula protection off and stay exact in the preview', () => {
+  const { csv, preview } = convert('[{"id": -12345678901234567890}]');
+  assert.equal(csv, '"id"\r\n"-12345678901234567890"');
+  assert.equal(preview, '"id"\n"-12345678901234567890"');
+});
+
+test('the preview never ends with half of a surrogate pair', () => {
+  // The 2,000-unit preview cut falls between the two halves of an emoji in the text cell.
+  const { preview } = convert(JSON.stringify([{ x: 'a'.repeat(1994) + '😀' + 'b'.repeat(10) }]));
+  assert.equal(preview.length, 1999);
+  assert.doesNotMatch(preview, /[\uD800-\uDBFF]$/);
+});
