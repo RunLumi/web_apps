@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 324 |
+| Published apps | 332 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 324 |
-| Ideas without a mapped shipped app | 176 |
+| Ideas related to shipped apps | 332 |
+| Ideas without a mapped shipped app | 168 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -351,6 +351,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | OpenAPI / Swagger JSON-to-YAML & viewer | [/openapi-swagger-viewer](https://runlumi.app/webapps/openapi-swagger-viewer) · [manifest](../src/apps/openapi-swagger-viewer/meta.ts) | Developer & data | Published | EN, VI | [#194](#idea-194) |
 | Strong custom password bulk generator | [/bulk-password-generator](https://runlumi.app/webapps/bulk-password-generator) · [manifest](../src/apps/bulk-password-generator/meta.ts) | Security & privacy | Published | EN, VI | [#298](#idea-298) |
 | SAFE note post-money valuation & cap table calculator | [/safe-note-cap-table-calculator](https://runlumi.app/webapps/safe-note-cap-table-calculator) · [manifest](../src/apps/safe-note-cap-table-calculator/meta.ts) | Calculators | Published | EN, VI | [#320](#idea-320) |
+| Flooring, tile & grout area + waste calculator | [/flooring-tile-grout-calculator](https://runlumi.app/webapps/flooring-tile-grout-calculator) · [manifest](../src/apps/flooring-tile-grout-calculator/meta.ts) | Calculators | Published | EN, VI | [#382](#idea-382) |
+| YouTube thumbnail safe-zone & size checker | [/youtube-thumbnail-safe-zone](https://runlumi.app/webapps/youtube-thumbnail-safe-zone) · [manifest](../src/apps/youtube-thumbnail-safe-zone/meta.ts) | Images & graphics | Published | EN, VI | [#89](#idea-89) |
+| Freelance estimate & quote PDF maker | [/freelance-quote-pdf-maker](https://runlumi.app/webapps/freelance-quote-pdf-maker) · [manifest](../src/apps/freelance-quote-pdf-maker/meta.ts) | PDF & documents | Published | EN, VI | [#34](#idea-34) |
+| BMI & waist-to-height ratio calculator | [/bmi-waist-height-calculator](https://runlumi.app/webapps/bmi-waist-height-calculator) · [manifest](../src/apps/bmi-waist-height-calculator/meta.ts) | Calculators | Published | EN, VI | [#353](#idea-353) |
+| Browser & phone frame mockup generator | [/browser-phone-mockup-generator](https://runlumi.app/webapps/browser-phone-mockup-generator) · [manifest](../src/apps/browser-phone-mockup-generator/meta.ts) | Design & CSS | Published | EN, VI | [#68](#idea-68) |
+| Etsy listing, transaction & ad fee calculator | [/etsy-fee-profit-calculator](https://runlumi.app/webapps/etsy-fee-profit-calculator) · [manifest](../src/apps/etsy-fee-profit-calculator/meta.ts) | Calculators | Published | EN, VI | [#329](#idea-329) |
+| HTML entity encoder / decoder | [/html-entity-encoder-decoder](https://runlumi.app/webapps/html-entity-encoder-decoder) · [manifest](../src/apps/html-entity-encoder-decoder/meta.ts) | Developer & data | Published | EN, VI | [#165](#idea-165) |
+| Photo collage grid maker | [/photo-collage-grid-maker](https://runlumi.app/webapps/photo-collage-grid-maker) · [manifest](../src/apps/photo-collage-grid-maker/meta.ts) | Images & graphics | Published | EN, VI | [#70](#idea-70) |
 
 ## Idea backlog
 
@@ -400,7 +408,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-31"></a>31 | Remove Password from User-Unlocked PDF | Idea | Not built |
 | <a id="idea-32"></a>32 | Client-Side PDF Encrypt / Password Protect | Idea | Not built |
 | <a id="idea-33"></a>33 | Free No-Signup Invoice PDF Generator | [Covered](../src/apps/invoice-pdf-generator/meta.ts) — 3 PDF themes, per-line tax/discount/deposit math, portable JSON draft save/load, live preview, and lazy `pdf-lib` export | EN, VI |
-| <a id="idea-34"></a>34 | Freelance Estimate & Quote PDF Maker | Idea | Not built |
+| <a id="idea-34"></a>34 | Freelance Estimate & Quote PDF Maker | [Covered](../src/apps/freelance-quote-pdf-maker/meta.ts) — 3 editorial templates, optional add-ons, deposit & milestones, acceptance lines & lazy pdf-lib | EN, VI |
 | <a id="idea-35"></a>35 | Simple Cash Receipt Generator | [Covered](../src/apps/cash-receipt-generator/meta.ts) — itemized receipt builder, number-to-words summary, tax/discount/change math, live preview, and client-side lazy `pdf-lib` export | EN, VI |
 | <a id="idea-36"></a>36 | Packing Slip & Shipping Label Creator | [Covered](../src/apps/packing-slip-creator/meta.ts) — itemized packing slip & 4×6 thermal label creator with backorder tracking, weights, live preview, and lazy `pdf-lib` export | EN, VI |
 | <a id="idea-37"></a>37 | Purchase Order PDF Builder | [Covered](../src/apps/purchase-order-pdf-builder/meta.ts) — Multi-page vector pdf-lib POs, SKU line items, 4 themes, CSV export & 3 presets | EN, VI |
@@ -439,9 +447,9 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-65"></a>65 | Batch Photo Watermark Adder | [Covered](../src/apps/batch-photo-watermark-adder/meta.ts) — 9-point anchor & tiled proofing grid, text/logo modes, pill badge & 30-photo batch export | EN, VI |
 | <a id="idea-66"></a>66 | Blur Faces / Pixelate Sensitive Areas in Screenshots | [Covered](../src/apps/screenshot-redact-blur-tool/meta.ts) — Irreversible pixelate/box-blur/solid/scramble RGBA redaction & EXIF-free export | EN, VI |
 | <a id="idea-67"></a>67 | Code & App Screenshot Beautifier (Background + Shadow) | [Covered](../src/apps/screenshot-beautifier/meta.ts) — Canvas mockup studio with Ctrl+V paste, chrome & 2× PNG | EN, VI |
-| <a id="idea-68"></a>68 | Browser & Phone Frame Mockup Generator | Idea | Not built |
+| <a id="idea-68"></a>68 | Browser & Phone Frame Mockup Generator | [Covered](../src/apps/browser-phone-mockup-generator/meta.ts) — 6 device frames, 8 gradient backdrops, procedural UI demo & 1x/2x/3x local export | EN, VI |
 | <a id="idea-69"></a>69 | Combine Multiple Images Vertically or Horizontally | Idea | Not built |
-| <a id="idea-70"></a>70 | Photo Collage Grid Maker (No Watermark) | Idea | Not built |
+| <a id="idea-70"></a>70 | Photo Collage Grid Maker (No Watermark) | [Covered](../src/apps/photo-collage-grid-maker/meta.ts) — 14 layouts (2–6 photos), drag-to-pan cell editor, caption bar & 3000px watermark-free export | EN, VI |
 | <a id="idea-71"></a>71 | Before / After Split Image Slider & Exporter | [Covered](../src/apps/before-after-image-slider/meta.ts) — Vertical/horizontal/diagonal wipe, diff heatmap, demo architectural pair & HTML/PNG exporters | EN, VI |
 | <a id="idea-72"></a>72 | Flip, Mirror & Rotate Images in Bulk | Idea | Not built |
 | <a id="idea-73"></a>73 | Image Color Palette Extractor (Hex/RGB/HSL) | [Covered](../src/apps/image-palette-extractor/meta.ts) — Median-Cut quantizer, WCAG 2.1 contrast matrix, CSS/Tailwind/JSON/SCSS/CSV export, and PNG swatch card | EN, VI |
@@ -460,7 +468,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-86"></a>86 | App Store & Play Store App Icon Pack Resizer | Idea | Not built |
 | <a id="idea-87"></a>87 | Chrome Extension Icon Set Generator | Idea | Not built |
 | <a id="idea-88"></a>88 | Open Graph (OG) & Twitter Card Image Maker | [Covered](../src/apps/og-social-card-image-maker/meta.ts) — 6 editorial Canvas templates, 8 AAA palettes, safe zones & OG/Twitter meta tags | EN, VI |
-| <a id="idea-89"></a>89 | YouTube Thumbnail Safe-Zone & Size Checker | Idea | Not built |
+| <a id="idea-89"></a>89 | YouTube Thumbnail Safe-Zone & Size Checker | [Covered](../src/apps/youtube-thumbnail-safe-zone/meta.ts) — Dynamic timestamp & UI overlays, 4 feed mockups, A/B compare, 2MB compression & audit PNG | EN, VI |
 | <a id="idea-90"></a>90 | YouTube Banner Cross-Device Safe Area Previewer | Idea | Not built |
 | <a id="idea-91"></a>91 | Twitch Emote & Badge Resizer (28/56/112px) | [Covered](../src/apps/twitch-emote-badge-resizer/meta.ts) — 6 platform size packs, auto-trim, outline, live Twitch/Discord chat preview & ZIP export | EN, VI |
 | <a id="idea-92"></a>92 | Discord Sticker & Server Icon Resizer | Idea | Not built |
@@ -546,7 +554,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-162"></a>162 | JWT Decoder & Expiration Inspector (Offline) | Idea | Not built |
 | <a id="idea-163"></a>163 | Base64 Text & File Encoder / Decoder | [Covered](../src/apps/base64-encoder-decoder/meta.ts) — UTF-8 emoji-safe Base64/Base64URL, strict RFC 4648 validation, magic-byte sniffer, hex dump, file mode | EN, VI |
 | <a id="idea-164"></a>164 | URL Percent Encoder / Decoder & Query String Parser | [Covered](../src/apps/url-encoder-parser/meta.ts) — Covered by the shipped URL encoder & parser | EN, VI in existing tool |
-| <a id="idea-165"></a>165 | HTML Entity Encoder / Decoder | Idea | Not built |
+| <a id="idea-165"></a>165 | HTML Entity Encoder / Decoder | [Covered](../src/apps/html-entity-encoder-decoder/meta.ts) — 248 named entities, 6 encode modes, multi-pass decode, Win-1252 mapping & reference sheet | EN, VI |
 | <a id="idea-166"></a>166 | Interactive Regex Tester, Debugger & Cheatsheet | [Covered](../src/apps/regex-tester/meta.ts) — Covered by the shipped Regex tester | EN, VI in existing tool |
 | <a id="idea-167"></a>167 | Cron Expression Human-Readable Explainer & Next-Runs Preview | [Covered](../src/apps/cron-expression-explainer/meta.ts) — 5-field & `@macro` parser, visual builder, DOM+DOW quirk warning, timezone-aware next-N runs, TXT/CSV export | EN, VI |
 | <a id="idea-168"></a>168 | Side-by-Side Text & Code Diff Checker | [Covered](../src/apps/text-code-diff-checker/meta.ts) — Myers O(ND) split/unified diff, intraline highlights, minimap SVG & git .patch export | EN, VI |
@@ -725,7 +733,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-326"></a>326 | Pricing Tier & Annual Discount Revenue Simulator | Idea | Not built |
 | <a id="idea-327"></a>327 | E-Commerce Landed Cost & Wholesale Margin Calculator | [Covered](../src/apps/ecommerce-landed-cost-calculator/meta.ts) — FOB/CIF duty engine, shrinkage, DTC & wholesale margins, target-margin solver, SVG waterfall, CSV export | EN, VI |
 | <a id="idea-328"></a>328 | Amazon FBA Fee & Net Profit Calculator | Idea | Not built |
-| <a id="idea-329"></a>329 | Etsy Listing, Transaction & Ad Fee Calculator | Idea | Not built |
+| <a id="idea-329"></a>329 | Etsy Listing, Transaction & Ad Fee Calculator | [Covered](../src/apps/etsy-fee-profit-calculator/meta.ts) — 6 country fee presets, Offsite Ads cap, reverse price solver, monthly simulator & CSV | EN, VI |
 | <a id="idea-330"></a>330 | Shopify / Stripe / PayPal Processing Fee Reverse Calculator | [Covered](../src/apps/payment-fee-reverse-calculator/meta.ts) — penny-verified reverse gross-up & forward modes across 7 editable processors, add-on surcharges, SVG bar, CSV | EN, VI |
 | <a id="idea-331"></a>331 | eBay / Poshmark / Depop Seller Profit Calculator | [Covered](../src/apps/reseller-profit-fee-calculator/meta.ts) — 8-marketplace fee comparison, reverse target-profit solver & revenue SVG chart | EN, VI |
 | <a id="idea-332"></a>332 | Print-on-Demand (POD) Shirt & Merch Profit Calculator | [Covered](../src/apps/pod-profit-calculator/meta.ts) — Covered by the shipped POD profit calculator | EN, VI in existing tool |
@@ -754,7 +762,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ---: | --- | --- | --- |
 | <a id="idea-351"></a>351 | TDEE & Daily Calorie Maintenance Calculator | [Covered](../src/apps/tdee-calorie-calculator/meta.ts) — Mifflin/Harris-Benedict/Katch-McArdle BMR, macro split, 12-week SVG projection & CSV | EN, VI |
 | <a id="idea-352"></a>352 | Macro Split Calculator (Protein/Carb/Fat for Cut/Bulk) | Idea | Not built |
-| <a id="idea-353"></a>353 | BMI & Waist-to-Height Ratio Calculator | Idea | Not built |
+| <a id="idea-353"></a>353 | BMI & Waist-to-Height Ratio Calculator | [Covered](../src/apps/bmi-waist-height-calculator/meta.ts) — WHO Global & Asian-Pacific BMI, Trefethen New BMI, NICE WHtR, BRI & iso-ratio matrix SVG | EN, VI |
 | <a id="idea-354"></a>354 | US Navy Body Fat Percentage Estimator | Idea | Not built |
 | <a id="idea-355"></a>355 | One-Rep Max (1RM) & Training Percentage Table | [Covered](../src/apps/one-rep-max-calculator/meta.ts) — Covered by the shipped 7-formula 1RM calculator (Epley/Brzycki/etc., plate rounding, training % table & CSV export). | EN, VI in existing tool |
 | <a id="idea-356"></a>356 | Barbell Plate Loading Visualizer (lb & kg) | [Covered](../src/apps/barbell-plate-calculator/meta.ts) — IPF color-coded plates, inventory solver, SVG & %1RM ramp | EN, VI |
@@ -783,7 +791,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-379"></a>379 | Turkey / Roast Meat Thawing & Cooking Time Calculator | Idea | Not built |
 | <a id="idea-380"></a>380 | Cocktail Batch & Party Punch Scaler | [Covered](../src/apps/cocktail-batch-party-scaler/meta.ts) — Pre-dilution ABV/Brix/acid math, bottle/citrus/ice prep lists & stacked dispenser SVG | EN, VI |
 | <a id="idea-381"></a>381 | Paint Gallons Needed by Wall Area & Coats Calculator | [Covered](../src/apps/paint-calculator/meta.ts) — room/custom-wall cutouts, texture coverage, primer, optimal can-mix cost optimizer, SVG elevation, CSV export | EN, VI |
-| <a id="idea-382"></a>382 | Flooring, Tile & Grout Area + Waste Calculator | Idea | Not built |
+| <a id="idea-382"></a>382 | Flooring, Tile & Grout Area + Waste Calculator | [Covered](../src/apps/flooring-tile-grout-calculator/meta.ts) — Multi-zone cutouts, 4 patterns, exact grout/mortar math, scaled layout SVG & CSV | EN, VI |
 | <a id="idea-383"></a>383 | Concrete Bags & Cubic Yards Slab Calculator | [Covered](../src/apps/concrete-calculator/meta.ts) — Covered by the shipped Concrete calculator | EN, VI in existing tool |
 | <a id="idea-384"></a>384 | Mulch, Gravel & Topsoil Volume Calculator | Idea | Not built |
 | <a id="idea-385"></a>385 | Fence Post, Rail & Picket Material Estimator | [Covered](../src/apps/fence-material-estimator/meta.ts) — multi-run perimeter & gates, cylinder-minus-post concrete bags, BOM pricing, SVG bay elevation, CSV export | EN, VI |
