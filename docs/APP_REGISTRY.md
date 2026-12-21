@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 468 |
+| Published apps | 476 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 468 |
-| Ideas without a mapped shipped app | 32 |
+| Ideas related to shipped apps | 476 |
+| Ideas without a mapped shipped app | 24 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -495,6 +495,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Bcrypt / Argon2 hash tester (WASM) | [/bcrypt-argon2-hash-tester](https://runlumi.app/webapps/bcrypt-argon2-hash-tester) · [manifest](../src/apps/bcrypt-argon2-hash-tester/meta.ts) | Security & privacy | Published | EN, VI | [#174](#idea-174) |
 | Webcam resolution, FPS & lighting checker | [/webcam-resolution-fps-checker](https://runlumi.app/webapps/webcam-resolution-fps-checker) · [manifest](../src/apps/webcam-resolution-fps-checker/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#137](#idea-137) |
 | Voice memo recorder with waveform & trim | [/voice-memo-recorder](https://runlumi.app/webapps/voice-memo-recorder) · [manifest](../src/apps/voice-memo-recorder/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#118](#idea-118) |
+| Extract plain text from PDF locally | [/pdf-text-extractor](https://runlumi.app/webapps/pdf-text-extractor) · [manifest](../src/apps/pdf-text-extractor/meta.ts) | PDF & documents | Published | EN, VI | [#24](#idea-24) |
+| HEIC to JPG / PNG offline converter | [/heic-to-jpg-png-converter](https://runlumi.app/webapps/heic-to-jpg-png-converter) · [manifest](../src/apps/heic-to-jpg-png-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#52](#idea-52) |
+| Mute video & remove audio track | [/video-mute-audio-remover](https://runlumi.app/webapps/video-mute-audio-remover) · [manifest](../src/apps/video-mute-audio-remover/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#109](#idea-109) |
+| Extract high-res still frames from video | [/video-frame-extractor](https://runlumi.app/webapps/video-frame-extractor) · [manifest](../src/apps/video-frame-extractor/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#116](#idea-116) |
+| Screen & webcam local recorder | [/screen-webcam-recorder](https://runlumi.app/webapps/screen-webcam-recorder) · [manifest](../src/apps/screen-webcam-recorder/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#117](#idea-117) |
+| Speech-to-text dictation pad | [/speech-to-text-dictation-pad](https://runlumi.app/webapps/speech-to-text-dictation-pad) · [manifest](../src/apps/speech-to-text-dictation-pad/meta.ts) | Timers & productivity | Published | EN, VI | [#150](#idea-150) |
+| LaTeX equation live previewer & exporter | [/latex-equation-previewer](https://runlumi.app/webapps/latex-equation-previewer) · [manifest](../src/apps/latex-equation-previewer/meta.ts) | Developer & data | Published | EN, VI | [#444](#idea-444) |
+| QR & barcode scanner (local) | [/qr-barcode-scanner](https://runlumi.app/webapps/qr-barcode-scanner) · [manifest](../src/apps/qr-barcode-scanner/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#493](#idea-493) |
 
 ## Idea backlog
 
@@ -534,7 +542,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-21"></a>21 | PDF Metadata Viewer & Stripper | [Covered](../src/apps/pdf-metadata-stripper/meta.ts) — lazy pdf-lib Info/XMP viewer, risk auditor, editor & stripper | EN, VI |
 | <a id="idea-22"></a>22 | Fill & Sign PDF Locally (Draw or Type Signature) | [Covered](../src/apps/pdf-fill-and-sign/meta.ts) — draw/type/upload signatures, click-drag page visualizer, demo agreement PDF, stamps, `pdf-lib` export | EN, VI |
 | <a id="idea-23"></a>23 | Extract All Embedded Images from PDF | Idea | Not built |
-| <a id="idea-24"></a>24 | Extract Plain Text from PDF Locally | Idea | Not built |
+| <a id="idea-24"></a>24 | Extract Plain Text from PDF Locally | Covered: [/pdf-text-extractor](../src/apps/pdf-text-extractor/meta.ts) | EN, VI |
 | <a id="idea-25"></a>25 | Count Words & Characters in PDF | [Covered](../src/apps/pdf-word-counter/meta.ts) — pure-TS FlateDecode/CMap text extractor, 4-page demo PDF, per-page bar SVG, top keywords, CSV/TXT | EN, VI |
 | <a id="idea-26"></a>26 | Combine Bank Statements into One PDF | [Covered](../src/apps/combine-bank-statements-pdf/meta.ts) — filename date sort, 3 demo PDFs, cover TOC, duplex blank padding, missing-month detector | EN, VI |
 | <a id="idea-27"></a>27 | Split Multi-Page Scanned Receipts into Individual PDFs | Idea | Not built |
@@ -567,7 +575,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
 | <a id="idea-51"></a>51 | Bulk Image Compressor (JPG/PNG/WebP) | [Related](../src/apps/image-compressor/meta.ts) — Related; single-image JPEG/WebP export exists, batch remains unbuilt | EN, VI in existing tool; remainder not built |
-| <a id="idea-52"></a>52 | HEIC to JPG / PNG Offline Converter | Idea | Not built |
+| <a id="idea-52"></a>52 | HEIC to JPG / PNG Offline Converter | Covered: [/heic-to-jpg-png-converter](../src/apps/heic-to-jpg-png-converter/meta.ts) | EN, VI |
 | <a id="idea-53"></a>53 | WebP to PNG / JPG Batch Converter | [Covered](../src/apps/webp-batch-converter/meta.ts) — local batch WebP/PNG/JPG converter, alpha matte flattening, 5 resize modes, pure-TS CRC-32 stored ZIP download | EN, VI |
 | <a id="idea-54"></a>54 | AVIF to JPG / PNG Converter | [Covered](../src/apps/avif-to-jpg-png-converter/meta.ts) — ISOBMFF `ispe` parser, batch AVIF/PNG/JPG/WebP conversion, matte color, 5 resize modes, stored ZIP | EN, VI |
 | <a id="idea-55"></a>55 | PNG to Transparent ICO / Favicon Pack Generator | [Covered](../src/apps/png-to-ico-favicon-generator/meta.ts) — pure-TS multi-res PNG-in-ICO encoder, apple/android PNGs, webmanifest, HTML snippet, stored ZIP pack | EN, VI |
@@ -629,15 +637,15 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-106"></a>106 | Audio Fade-In / Fade-Out Editor | [Covered](../src/apps/audio-fade-editor/meta.ts) — 5 fade curves, trim markers, envelope overlay SVG, A/B Web Audio play, 16/24-bit WAV export | EN, VI |
 | <a id="idea-107"></a>107 | Reverse Audio Clip Generator | [Covered](../src/apps/reverse-audio-clip-generator/meta.ts) — Reverse/Ping-Pong/Reverse-Pong, speed/de-click/L↔R swap, dual waveform SVGs, A/B play, WAV | EN, VI |
 | <a id="idea-108"></a>108 | Extract Audio Track (MP3/WAV) from Video File | Idea | Not built |
-| <a id="idea-109"></a>109 | Remove / Mute Audio Track from Video | Idea | Not built |
+| <a id="idea-109"></a>109 | Remove / Mute Audio Track from Video | Covered: [/video-mute-audio-remover](../src/apps/video-mute-audio-remover/meta.ts) | EN, VI |
 | <a id="idea-110"></a>110 | MP4 to Animated GIF Converter (Custom FPS & Width) | Idea | Not built |
 | <a id="idea-111"></a>111 | GIF to MP4 / WebM Converter | Idea | Not built |
 | <a id="idea-112"></a>112 | GIF Frame Extractor & Speed Editor | Idea | Not built |
 | <a id="idea-113"></a>113 | Video Trimmer & Clip Cutter (WASM) | Idea | Not built |
 | <a id="idea-114"></a>114 | Video Compressor for Discord (Under 10MB / 25MB) | Idea | Not built |
 | <a id="idea-115"></a>115 | Video to Vertical 9:16 Cropper | Idea | Not built |
-| <a id="idea-116"></a>116 | Extract High-Res Still Frames from Video | Idea | Not built |
-| <a id="idea-117"></a>117 | Screen & Webcam Local Recorder (WebM/MP4 Export) | Idea | Not built |
+| <a id="idea-116"></a>116 | Extract High-Res Still Frames from Video | Covered: [/video-frame-extractor](../src/apps/video-frame-extractor/meta.ts) | EN, VI |
+| <a id="idea-117"></a>117 | Screen & Webcam Local Recorder (WebM/MP4 Export) | Covered: [/screen-webcam-recorder](../src/apps/screen-webcam-recorder/meta.ts) | EN, VI |
 | <a id="idea-118"></a>118 | Voice Memo Recorder with Waveform & Trim | [Covered](../src/apps/voice-memo-recorder/meta.ts) — live mic + 5s demo cadence, auto-trim silence, 80 Hz HPF, normalize, multi-take WAV export | EN, VI |
 | <a id="idea-119"></a>119 | SRT Subtitle Time Shifter & Sync Fixer | [Covered](../src/apps/subtitle-shifter/meta.ts) — Covered by the shipped SRT shifter | EN, VI in existing tool |
 | <a id="idea-120"></a>120 | SRT to VTT / TXT Subtitle Converter | [Covered](../src/apps/srt-to-vtt-converter/meta.ts) — tolerant SRT parser, 5 output formats (VTT/TXT/Timestamped/CSV/JSON), tag strip, shift, CPS QA | EN, VI |
@@ -670,7 +678,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-147"></a>147 | Audio Bitrate & File Size Estimator | [Covered](../src/apps/audio-filesize-calculator/meta.ts) — Covered by the shipped audio bitrate & file size estimator (WAV/FLAC/ALAC/MP3/AAC/Opus/OGG, reverse duration & CSV export). | EN, VI in existing tool |
 | <a id="idea-148"></a>148 | Video Bitrate & Storage Requirement Calculator | [Covered](../src/apps/video-storage-calculator/meta.ts) — Covered by the shipped video bitrate & storage calculator (size/bitrate/runtime modes, 7 codec presets, upload times & CSV export). | EN, VI in existing tool |
 | <a id="idea-149"></a>149 | Film Frame Rate (24/30/60fps) & Timecode Calculator | [Covered](../src/apps/timecode-calculator/meta.ts) — Covered by the shipped SMPTE timecode & frame-rate calculator (11 rates incl. 29.97/59.94 DF, add/sub/sum & cross-FPS CSV). | EN, VI in existing tool |
-| <a id="idea-150"></a>150 | Local Browser Speech-to-Text Dictation Pad | Idea | Not built |
+| <a id="idea-150"></a>150 | Local Browser Speech-to-Text Dictation Pad | Covered: [/speech-to-text-dictation-pad](../src/apps/speech-to-text-dictation-pad/meta.ts) | EN, VI |
 
 ### 4. Developer, Data & Code Utilities (151–200)
 
@@ -994,7 +1002,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-441"></a>441 | International Phonetic Alphabet (IPA) Keyboard & Chart | [Covered](../src/apps/ipa-phonetic-keyboard-chart/meta.ts) — consonant/vowel trapezoid composer, Unicode & X-SAMPA converter | EN, VI |
 | <a id="idea-442"></a>442 | Kana (Hiragana/Katakana) & Hangul Character Trainer | [Covered](../src/apps/kana-hangul-character-trainer/meta.ts) — Hiragana/Katakana/Hangul charts, canvas tracing, Unicode composer & mastery SVG | EN, VI |
 | <a id="idea-443"></a>443 | Romanization / Diacritics Stripper for Multilingual Text | [Covered](../src/apps/diacritics-stripper/meta.ts) — Covered by the shipped Diacritics Stripper | EN, VI in existing tool |
-| <a id="idea-444"></a>444 | LaTeX Equation Live Previewer & PNG/SVG Exporter | Idea | Not built |
+| <a id="idea-444"></a>444 | LaTeX Equation Live Previewer & PNG/SVG Exporter | Covered: [/latex-equation-previewer](../src/apps/latex-equation-previewer/meta.ts) | EN, VI |
 | <a id="idea-445"></a>445 | Truth Table Generator for Boolean Logic Expressions | [Covered](../src/apps/boolean-truth-table-generator/meta.ts) — Quine-McCluskey SOP, Gray K-Map (2–4 vars), equivalence check & CSV/MD/LaTeX | EN, VI |
 | <a id="idea-446"></a>446 | Venn Diagram (2-Set & 3-Set) SVG Maker | [Covered](../src/apps/venn-diagram-svg-maker/meta.ts) — 2/3-set Venn + proportional Euler solver, 6 palettes, set-theory stats & SVG/PNG export | EN, VI |
 | <a id="idea-447"></a>447 | Unit Converter Suite (Length/Mass/Volume/Pressure/Torque/Energy) | [Covered](../src/apps/engineering-unit-converter-suite/meta.ts) — 9 NIST SP 811 categories / 78 units, instant matrix, log-scale SVG & CSV | EN, VI |
@@ -1048,7 +1056,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-490"></a>490 | Printable Wi-Fi Login QR Code Card Maker | [Covered](../src/apps/wifi-qr-card-maker/meta.ts) — pure-TS ISO/IEC 18004 QR encoder, exact Wi-Fi URI escaping, 5 printable templates, 1×/2×/4× sheets, SVG/PNG export | EN, VI |
 | <a id="idea-491"></a>491 | vCard Digital Contact QR Code Generator | [Covered](../src/apps/vcard-qr-code-generator/meta.ts) — pure-TS ISO/IEC 18004 QR encoder (V1–15), vCard 3.0/4.0 escaping & folding, 5 card themes, `.vcf`/SVG/PNG | EN, VI |
 | <a id="idea-492"></a>492 | Barcode Generator (UPC, EAN-13, Code128, ISBN) | [Covered](../src/apps/barcode-generator-svg-png/meta.ts) — Zero-dep Code128/EAN-13/EAN-8/UPC-A/ISBN-13/Code39/ITF-14 SVG+PNG & batch sheet | EN, VI |
-| <a id="idea-493"></a>493 | Webcam & Uploaded Image QR / Barcode Scanner (Local) | Idea | Not built |
+| <a id="idea-493"></a>493 | Webcam & Uploaded Image QR / Barcode Scanner (Local) | Covered: [/qr-barcode-scanner](../src/apps/qr-barcode-scanner/meta.ts) | EN, VI |
 | <a id="idea-494"></a>494 | Minimalist Local-First Kanban Board (JSON Backup) | [Covered](../src/apps/local-kanban-board/meta.ts) — In-memory WIP-limited Kanban, drag/keyboard moves, JSON backup & flow chart SVG | EN, VI |
 | <a id="idea-495"></a>495 | Habit Streak Calendar & Contribution Heatmap (LocalStorage) | [Covered](../src/apps/habit-streak-heatmap/meta.ts) — in-memory + JSON/CSV backup, 52-week SVG heatmap, 6 palettes, streaks, weekday strength SVG | EN, VI |
 | <a id="idea-496"></a>496 | Eisenhower Priority Matrix Drag-and-Drop Board | [Covered](../src/apps/eisenhower-priority-matrix/meta.ts) — Drag/button Q1–Q4 matrix, focus-health donut SVG, undo/redo & JSON/MD/CSV backup | EN, VI |
