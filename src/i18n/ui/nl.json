@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Naar de inhoud",
+    "homeAria": "Startpagina van Lumi Web Apps",
+    "navAria": "Navigatie",
+    "privacy": "Privacy",
+    "privacyFooter": "Privacy",
+    "licenses": "Licenties",
+    "saved": "Opgeslagen",
+    "savedApps": "Opgeslagen apps",
+    "language": "Taal",
+    "chooseLanguage": "Kies een taal",
+    "searchLanguages": "Zoek talen…",
+    "close": "Sluiten",
+    "tierLabels": {
+      "1": "Wereldwijde kern",
+      "2": "Regionaal",
+      "3": "Wereldwijd",
+      "4": "Meer talen"
+    },
+    "privacyDialog": {
+      "title": "Wat blijft hier?",
+      "p1": "Je bestanden, tekst en berekeningen blijven in dit tabblad. Lumi levert de site via Cloudflare. Bij het laden van een pagina worden gewone webverzoeken verstuurd, inclusief je IP-adres en het paginapad. Elke /webapps/-pagina gebruikt Google Analytics om bezoeken te tellen, tenzij je browser Global Privacy Control (GPC) of Do Not Track (DNT) aangeeft. Analytics-URL's laten queryparameters en fragmenten weg. Google kan cookies gebruiken en apparaat- en gebruiksgegevens verwerken.",
+      "p2": "Alleen opgeslagen app-ID's en de weergavevoorkeur gebruiken lokale opslag. Wis ze door bladwijzers te verwijderen en de weergave te resetten, of door de sitegegevens te wissen. Andere pagina's op dit domein delen dezelfde browseropslag.",
+      "p3": "Een gedeelde instellingenlink bevat de getoonde instellingen. Iedereen met die link kan ze lezen. Kopieën naar het klembord en downloads blijven onder jouw controle."
+    }
+  },
+  "home": {
+    "heading": "Dagelijkse hulpmiddelen",
+    "title": "Gratis browsertools voor dagelijkse klusjes",
+    "tagline": "Gratis webapps die in je browser draaien. Geen registratie, geen uploads.",
+    "categorySuffix": " Werkt lokaal in je browser, gratis.",
+    "pageSuffix": " · Pagina "
+  },
+  "directory": {
+    "allApps": "Alle apps",
+    "allAppsShort": "Alle",
+    "searchLabel": "Zoek in alle apps",
+    "searchPlaceholder": "Zoek apps of taken…",
+    "clearSearch": "Zoekopdracht wissen",
+    "categoriesAria": "Categorieën",
+    "gridView": "Rasterweergave",
+    "listView": "Lijstweergave",
+    "savedApps": "Opgeslagen apps",
+    "searchResults": "Zoekresultaten",
+    "showAll": "Toon alles",
+    "indexError": "De zoekindex kan niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "noSavedTitle": "Nog geen opgeslagen apps",
+    "noSavedBody": "Selecteer een bladwijzer om een app in deze browser te bewaren.",
+    "noResultsTitle": "Geen passende apps",
+    "noResultsBody": "Probeer een kortere zin of een bestandstype.",
+    "appsAria": "Apps",
+    "showMore": "Toon meer",
+    "prev": "Terug",
+    "next": "Volgende"
+  },
+  "tool": {
+    "breadcrumbsAria": "Kruimelpad",
+    "allApps": "Alle apps",
+    "enableJs": "Schakel JavaScript in om deze app te gebruiken.",
+    "processedLocally": "Verwerkt op je apparaat",
+    "howToUse": "Zo gebruik je het",
+    "example": "Voorbeeld",
+    "faq": "Veelgestelde vragen",
+    "relatedApps": "Gerelateerde apps"
+  },
+  "controls": {
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "copySettingsLink": "Link naar instellingen kopiëren",
+    "copyManually": "Handmatig kopiëren",
+    "download": "Downloaden",
+    "start": "Start",
+    "pause": "Pauze",
+    "startAgain": "Opnieuw starten",
+    "reset": "Resetten",
+    "save": "Opslaan",
+    "saved": "Opgeslagen",
+    "saveApp": "App opslaan",
+    "removeFromSaved": "Verwijderen uit opgeslagen",
+    "saveError": "Kan niet opslaan. Controleer de opslaginstellingen van je browser."
+  },
+  "footer": {
+    "tagline": "Privé, lokaal werkende browsertools die direct in je tabblad draaien. Geen registratie en geen bestandsuploads.",
+    "toolsLabel": "tools",
+    "languagesCountLabel": "talen",
+    "localOnly": "Lokaal eerst",
+    "categoriesHeading": "Categorieën",
+    "popularHeading": "Uitgelichte tools",
+    "resourcesHeading": "Bronnen",
+    "languagesHeading": "Talen",
+    "moreLanguages": "Meer talen",
+    "sitemap": "Sitemap",
+    "localeSitemap": "Sitemap van de taal",
+    "lastBuilt": "Laatste build",
+    "copyright": "Lumi Web Apps"
+  }
+}

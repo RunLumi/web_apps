@@ -206,7 +206,8 @@ test('teams are downloadable without roster storage', async ({ page }) => {
   await open(page, '/team-generator');
   await page.locator('textarea').fill('Lan\nHoa\nAva\nSam\nYin');
   await page.getByRole('button', { name: 'Generate teams' }).click();
-  await expect(page.locator('h3').first()).toContainText('Team 1 (3)');
+  // The language picker also renders h3 tier headings before the results, so match the team heading by its text.
+  await expect(page.getByRole('heading', { name: 'Team 1 (3)' })).toBeVisible();
   const file = await download(page, /Download .txt/);
   expect(file.toString()).toContain('Yin');
   await page.reload();

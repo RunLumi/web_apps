@@ -32,6 +32,9 @@ const BASE_FOLDS: Record<string, string> = {
 };
 
 const LIGATURE_FOLDS: Record<string, string> = {
+  // Dutch IJ ligature: NFD does not split it, so it is folded here (U+0133 and U+0132).
+  ĳ: 'ij',
+  Ĳ: 'IJ',
   ß: 'ss',
   ẞ: 'SS',
   æ: 'ae',

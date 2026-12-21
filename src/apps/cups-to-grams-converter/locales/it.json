@@ -1,0 +1,74 @@
+{
+  "name": "Tazze in grammi",
+  "title": "Convertitore di ingredienti da tazze USA e once a grammi metrici",
+  "summary": "Converti ingredienti per dolci e cucina tra tazze USA, cucchiai, cucchiaini, once e grammi.",
+  "description": "Converti farina, zucchero, burro, miele e altri 18 ingredienti da cucina tra tazze USA, cucchiai, cucchiaini, once fluide, millilitri, grammi, chilogrammi, once e libbre, usando la densità specifica di ogni ingrediente.",
+  "keywords": "convertitore tazze in grammi farina zucchero burro once in grammi ml cucchiai cucchiaini ricette",
+  "steps": [
+    "Scegli dalla lista l'ingrediente per dolci o per cucina.",
+    "Inserisci una quantità oppure tocca un pulsante con una frazione rapida (1/4, 1/3, 1/2, 1, 2).",
+    "Seleziona l'unità di partenza per vedere i grammi metrici e tutti gli equivalenti in peso o volume, poi copia o scarica la tabella CSV."
+  ],
+  "example": "2 tazze USA di farina per tutti gli usi equivalgono a 240 g (8,47 oz o 473,18 mL), mentre 1 tazza USA di zucchero semolato equivale a 200 g (7,05 oz o 236,59 mL).",
+  "faqs": [
+    {
+      "q": "Perché 1 tazza di farina e 1 tazza di zucchero pesano grammi diversi?",
+      "a": "Le tazze misurano il volume, mentre i grammi misurano la massa. Poiché gli ingredienti hanno densità diverse, 1 tazza USA di farina per tutti gli usi, riempita con il cucchiaio e livellata, pesa 120 g, mentre lo zucchero semolato, più denso, pesa 200 g e il miele pesa 340 g."
+    },
+    {
+      "q": "Quale standard di tazza usa questo convertitore?",
+      "a": "Tutte le conversioni di volume usano la tazza standard USA da 236,588 mL (16 cucchiai, 48 cucchiaini o 8 once fluide USA). Le tazze metriche usate in Australia e Nuova Zelanda misurano 250 mL."
+    },
+    {
+      "q": "Come posso far corrispondere bene le misure in tazze ai grammi?",
+      "a": "Per le farine secche, prima smuovi la farina, poi versala leggermente nella tazza con un cucchiaio e livellala con un bordo dritto, invece di prenderla direttamente dal sacchetto: così non si compatta e non aggiunge peso in più."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ingrediente e quantità",
+    "ingredientLabel": "Ingrediente",
+    "amountLabel": "Quantità",
+    "quickAmountsLabel": "Quantità rapide",
+    "unitLabel": "Unità di partenza",
+    "referenceLabel": "Densità standard",
+    "referenceUnit": "1 tazza USA",
+    "densityNote": "Basato su 1 tazza USA = 236,6 mL (16 cucchiai). Il peso reale varia leggermente in base a come l'ingrediente viene compattato, setacciato e in base all'umidità.",
+    "errorRange": "Inserisci una quantità positiva fino a 100.000.",
+    "metricGramsHeading": "Grammi metrici",
+    "allConversionsHeading": "Equivalenti in peso e volume",
+    "colUnit": "Unità",
+    "colValue": "Equivalente",
+    "unit_cup": "Tazze USA (cup)",
+    "unit_tbsp": "Cucchiai (tbsp)",
+    "unit_tsp": "Cucchiaini (tsp)",
+    "unit_floz": "Once fluide (fl oz)",
+    "unit_ml": "Millilitri (mL)",
+    "unit_g": "Grammi (g)",
+    "unit_kg": "Chilogrammi (kg)",
+    "unit_oz": "Once (oz)",
+    "unit_lb": "Libbre (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "Farina per tutti gli usi",
+    "ing_bread_flour": "Farina Manitoba",
+    "ing_cake_flour": "Farina per dolci",
+    "ing_whole_wheat_flour": "Farina integrale",
+    "ing_granulated_sugar": "Zucchero semolato",
+    "ing_brown_sugar": "Zucchero di canna (pressato)",
+    "ing_powdered_sugar": "Zucchero a velo",
+    "ing_butter": "Burro",
+    "ing_water": "Acqua",
+    "ing_milk": "Latte intero",
+    "ing_heavy_cream": "Panna fresca da montare",
+    "ing_honey": "Miele",
+    "ing_maple_syrup": "Sciroppo d'acero",
+    "ing_olive_oil": "Olio d'oliva",
+    "ing_cocoa_powder": "Cacao in polvere",
+    "ing_rolled_oats": "Fiocchi d'avena",
+    "ing_white_rice": "Riso bianco (crudo)",
+    "ing_almond_flour": "Farina di mandorle",
+    "ing_peanut_butter": "Burro di arachidi",
+    "ing_fine_salt": "Sale fino",
+    "ing_kosher_salt": "Sale grosso (tipo kosher)",
+    "ing_chocolate_chips": "Gocce di cioccolato"
+  }
+}

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
-import type { AppProps } from '../../lib/model';
+import { parseLocalizedNumber } from '../../lib/i18n/numbers.ts';
+import { getLocale, type AppProps } from '../../lib/model';
 import {
   ALL_UNITS,
   INGREDIENTS,
-  MAX_AMOUNT,
   buildConversionCsv,
   convertIngredient,
   getIngredient,
@@ -48,7 +48,8 @@ export default function App({ lang, ui, common }: AppProps) {
   const [amount, setAmount] = useState('1');
   const [unit, setUnit] = useState<Unit>('cup');
 
-  const parsedAmount = amount.trim() === '' ? Number.NaN : Number(amount);
+  // Reads "1,5" as 1.5 in Italian or Dutch and "1.5" in English. Text such as "0x10" is rejected.
+  const parsedAmount = parseLocalizedNumber(amount, getLocale(lang).code) ?? Number.NaN;
   const result = convertIngredient(parsedAmount, unit, ingredientId);
   const ingredient = getIngredient(ingredientId);
   const ingredientName = ingredient ? ui[ingredient.uiKey] ?? '' : '';
@@ -90,10 +91,11 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {ui.amountLabel}
             <input
-              type="number"
-              min={0.01}
-              max={MAX_AMOUNT}
-              step="any"
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              spellCheck={false}
+              aria-invalid={result ? undefined : true}
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
             />
@@ -115,8 +117,15 @@ export default function App({ lang, ui, common }: AppProps) {
               key={item.label}
               type="button"
               className="btn"
-              aria-pressed={amount === item.value}
-              onClick={() => setAmount(item.value)}
+              aria-pressed={parsedAmount === Number(item.value)}
+              onClick={() =>
+                setAmount(
+                  formatNumber(lang, Number(item.value), {
+                    useGrouping: false,
+                    maximumFractionDigits: 6,
+                  }),
+                )
+              }
             >
               {item.label}
             </button>

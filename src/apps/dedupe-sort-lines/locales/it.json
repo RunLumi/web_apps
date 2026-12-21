@@ -1,0 +1,52 @@
+{
+  "name": "Rimuovi righe duplicate e ordina elenco",
+  "title": "Rimuovere righe duplicate e ordinare elenchi di testo in ordine alfabetico nel browser",
+  "summary": "Elimina i duplicati, rimuovi gli spazi, scarta le righe vuote e ordina gli elenchi in ordine alfabetico, numerico o per lunghezza.",
+  "description": "Pulisci offline gli elenchi di testo disordinati: rimuovi le righe duplicate, elimina gli spazi, salta le voci vuote, controlla quante volte si ripetono e ordina in ordine alfabetico, numerico o per lunghezza della riga.",
+  "keywords": "rimuovere righe duplicate ordinare elenco ordine alfabetico deduplicare testo pulizia testo righe uniche ordinamento numerico",
+  "steps": [
+    "Incolla o digita un elenco di righe (fino a 1.000.000 di caratteri o 100.000 righe).",
+    "Scegli un ordinamento e attiva o disattiva la rimozione dei duplicati, la distinzione tra maiuscole e minuscole, l'eliminazione degli spazi iniziali e finali o la rimozione delle righe vuote.",
+    "Controlla l'elenco pulito e il riepilogo dei duplicati, poi copia il risultato o scaricalo come file di testo."
+  ],
+  "example": "Con 6 righe (“  Mela ”, “banana”, “mela”, una riga vuota, “10 articoli”, “2 articoli”), con la rimozione degli spazi e delle righe vuote e l'ordinamento naturale A→Z senza distinzione tra maiuscole e minuscole, lo strumento elimina 1 riga vuota e 1 duplicato (“mela”), lasciando 4 righe: “2 articoli”, “10 articoli”, “banana” e “Mela”.",
+  "faqs": [
+    {
+      "q": "Quale versione di una riga duplicata viene mantenuta quando le maiuscole non contano?",
+      "a": "Lo strumento mantiene sempre la prima occorrenza che incontra. Per esempio, se “Mela” compare alla riga 1 e “mela” alla riga 3, resta “Mela” e la riga successiva “mela” viene rimossa."
+    },
+    {
+      "q": "In cosa differiscono l'ordinamento naturale A→Z e l'ordinamento numerico?",
+      "a": "L'ordinamento alfabetico A→Z usa la collazione naturale della tua lingua, quindi “2 articoli” viene prima di “10 articoli” e le lettere accentate seguono l'ordine della lingua. L'ordinamento numerico ordina le righe in base al primo numero, inclusi i valori negativi e i decimali con il separatore della tua lingua (la virgola in italiano), e mette in fondo le righe non numeriche."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Righe in ingresso",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "placeholder": "Incolla un elemento per riga…",
+    "sortLabel": "Ordinamento",
+    "sortNone": "Mantieni l'ordine originale",
+    "sortAsc": "Alfabetico (A → Z)",
+    "sortDesc": "Alfabetico inverso (Z → A)",
+    "sortLengthAsc": "Lunghezza della riga (dalla più corta)",
+    "sortLengthDesc": "Lunghezza della riga (dalla più lunga)",
+    "sortNumericAsc": "Valore numerico (dal più basso)",
+    "sortNumericDesc": "Valore numerico (dal più alto)",
+    "dedupe": "Rimuovi righe duplicate",
+    "caseSensitive": "Distingui maiuscole e minuscole",
+    "trimLines": "Elimina spazi iniziali e finali",
+    "removeEmpty": "Rimuovi righe vuote",
+    "outputHeading": "Elenco pulito",
+    "inputLines": "righe in ingresso",
+    "outputLines": "righe in uscita",
+    "removedDuplicates": "duplicati rimossi",
+    "removedEmpty": "vuote rimosse",
+    "emptyPrompt": "Incolla un elenco di righe da pulire e ordinare.",
+    "errorLimit": "L'input supera il limite (massimo 1.000.000 di caratteri o 100.000 righe).",
+    "topDuplicatesHeading": "Righe più ripetute",
+    "duplicateLineCol": "Riga",
+    "duplicateCountCol": "Conteggio",
+    "emptyLineLabel": "(riga vuota)"
+  }
+}
