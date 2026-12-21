@@ -49,7 +49,9 @@ test('keyboard search, saved apps, layout and navigation work across reloads', a
   await page.locator('.bookmark').click();
   await page.locator('header').getByRole('link', { name: 'Saved apps' }).click();
   await expect(page.locator('.empty')).toContainText('No saved apps yet');
-  await page.locator('header').getByRole('link', { name: 'Tiếng Việt' }).click();
+  // With four locales the header shows a language dialog instead of inline links.
+  await page.locator('header [data-lang-picker]').click();
+  await page.locator('#languages').getByRole('link', { name: 'Tiếng Việt' }).click();
   await page.getByRole('searchbox').fill('ca phe');
   await expect(
     page
