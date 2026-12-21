@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 484 |
+| Published apps | 492 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 484 |
-| Ideas without a mapped shipped app | 16 |
+| Ideas related to shipped apps | 492 |
+| Ideas without a mapped shipped app | 8 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -511,6 +511,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Invert PDF colors (dark mode) | [/pdf-color-inverter](https://runlumi.app/webapps/pdf-color-inverter) · [manifest](../src/apps/pdf-color-inverter/meta.ts) | PDF & documents | Published | EN, VI | [#17](#idea-17) |
 | Convert color PDF to grayscale / B&W | [/pdf-grayscale-converter](https://runlumi.app/webapps/pdf-grayscale-converter) · [manifest](../src/apps/pdf-grayscale-converter/meta.ts) | PDF & documents | Published | EN, VI | [#18](#idea-18) |
 | Side-by-side PDF visual diff checker | [/pdf-visual-diff-checker](https://runlumi.app/webapps/pdf-visual-diff-checker) · [manifest](../src/apps/pdf-visual-diff-checker/meta.ts) | PDF & documents | Published | EN, VI | [#20](#idea-20) |
+| Compress PDF to target size | [/pdf-target-size-compressor](https://runlumi.app/webapps/pdf-target-size-compressor) · [manifest](../src/apps/pdf-target-size-compressor/meta.ts) | PDF & documents | Published | EN, VI | [#7](#idea-7) |
+| PDF to JPG high-DPI converter | [/pdf-to-jpg-converter](https://runlumi.app/webapps/pdf-to-jpg-converter) · [manifest](../src/apps/pdf-to-jpg-converter/meta.ts) | PDF & documents | Published | EN, VI | [#8](#idea-8) |
+| PDF to PNG transparent background extractor | [/pdf-to-transparent-png](https://runlumi.app/webapps/pdf-to-transparent-png) · [manifest](../src/apps/pdf-to-transparent-png/meta.ts) | PDF & documents | Published | EN, VI | [#9](#idea-9) |
+| Redact & black out sensitive text in PDF | [/pdf-text-redactor](https://runlumi.app/webapps/pdf-text-redactor) · [manifest](../src/apps/pdf-text-redactor/meta.ts) | PDF & documents | Published | EN, VI | [#14](#idea-14) |
+| Extract all embedded images from PDF | [/pdf-embedded-image-extractor](https://runlumi.app/webapps/pdf-embedded-image-extractor) · [manifest](../src/apps/pdf-embedded-image-extractor/meta.ts) | PDF & documents | Published | EN, VI | [#23](#idea-23) |
+| Split scanned receipts into individual PDFs | [/pdf-receipt-splitter](https://runlumi.app/webapps/pdf-receipt-splitter) · [manifest](../src/apps/pdf-receipt-splitter/meta.ts) | PDF & documents | Published | EN, VI | [#27](#idea-27) |
+| Remove password from user-unlocked PDF | [/pdf-password-remover](https://runlumi.app/webapps/pdf-password-remover) · [manifest](../src/apps/pdf-password-remover/meta.ts) | PDF & documents | Published | EN, VI | [#31](#idea-31) |
+| Client-side PDF encrypt / password protect | [/pdf-password-protector](https://runlumi.app/webapps/pdf-password-protector) · [manifest](../src/apps/pdf-password-protector/meta.ts) | PDF & documents | Published | EN, VI | [#32](#idea-32) |
 
 ## Idea backlog
 
@@ -533,14 +541,14 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-4"></a>4 | Delete Specific Pages from PDF | [Covered](../src/apps/pdf-page-deleter/meta.ts) — dual-sync page grid & range parser, 10-page demo PDF, blank hint, partition strip SVG, mapping preview | EN, VI |
 | <a id="idea-5"></a>5 | Reorder & Drag-and-Drop PDF Pages | [Covered](../src/apps/pdf-page-reorder/meta.ts) — drag-and-drop & keyboard PDF page reorder, rotate, duplicate, delete, undo, custom order parser, and lazy `pdf-lib` export | EN, VI |
 | <a id="idea-6"></a>6 | Rotate PDF Pages Permanently | [Covered](../src/apps/pdf-rotator/meta.ts) — Covered by the shipped local PDF rotator (lazy `pdf-lib`, bulk all/odd/even/range & per-page rotation with zero uploads). | EN, VI in existing tool |
-| <a id="idea-7"></a>7 | Compress PDF to Target Size (Under 1MB / 2MB) | Idea | Not built |
-| <a id="idea-8"></a>8 | PDF to JPG High-DPI Converter | Idea | Not built |
-| <a id="idea-9"></a>9 | PDF to PNG Transparent Background Extractor | Idea | Not built |
+| <a id="idea-7"></a>7 | Compress PDF to Target Size (Under 1MB / 2MB) | Covered: [/pdf-target-size-compressor](../src/apps/pdf-target-size-compressor/meta.ts) | EN, VI |
+| <a id="idea-8"></a>8 | PDF to JPG High-DPI Converter | Covered: [/pdf-to-jpg-converter](../src/apps/pdf-to-jpg-converter/meta.ts) | EN, VI |
+| <a id="idea-9"></a>9 | PDF to PNG Transparent Background Extractor | Covered: [/pdf-to-transparent-png](../src/apps/pdf-to-transparent-png/meta.ts) | EN, VI |
 | <a id="idea-10"></a>10 | JPG / PNG / WebP to PDF Combiner | [Covered](../src/apps/images-to-pdf-combiner/meta.ts) — Multi-image reorder/rotate queue, 1/2/4-up packing, JPEG optimizer, preview SVG & lazy pdf-lib | EN, VI |
 | <a id="idea-11"></a>11 | Add Page Numbers to PDF | [Covered](../src/apps/pdf-page-numbers/meta.ts) — Covered by the shipped local PDF page numbering tool (lazy `pdf-lib`, 6 positions, 6 formats incl. Roman, cover skip & zero uploads). | EN, VI in existing tool |
 | <a id="idea-12"></a>12 | Add Custom Text or Logo Watermark to PDF | [Covered](../src/apps/pdf-watermark-tool/meta.ts) — lazy pdf-lib text/logo watermark, diagonal/tiled/9-point & SVG preview | EN, VI |
 | <a id="idea-13"></a>13 | Flatten PDF Form Fields | [Covered](../src/apps/pdf-form-flattener/meta.ts) — AcroForm inspector & inline editor, 10-field demo PDF, `form.flatten()`, type distribution SVG | EN, VI |
-| <a id="idea-14"></a>14 | Redact & Black Out Sensitive Text in PDF | Idea | Not built |
+| <a id="idea-14"></a>14 | Redact & Black Out Sensitive Text in PDF | Covered: [/pdf-text-redactor](../src/apps/pdf-text-redactor/meta.ts) | EN, VI |
 | <a id="idea-15"></a>15 | Crop PDF Margins (Single or Bulk) | [Covered](../src/apps/pdf-margin-cropper/meta.ts) — `pt`/`mm`/`in`/`%`, mirror odd/even gutters, 4-page demo PDF, CropBox/MediaBox modes, interactive SVG visualizer | EN, VI |
 | <a id="idea-16"></a>16 | Resize PDF to A4 / US Letter | [Covered](../src/apps/pdf-page-resizer/meta.ts) — lazy `pdf-lib` page resizer supporting A4/Letter/Legal/A3/A5/Tabloid/B5/custom, fit modes, margins, and SVG preview | EN, VI |
 | <a id="idea-17"></a>17 | Invert PDF Colors (Dark Mode for Printing/Reading) | Covered: [/pdf-color-inverter](../src/apps/pdf-color-inverter/meta.ts) | EN, VI |
@@ -549,16 +557,16 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-20"></a>20 | Side-by-Side PDF Visual Diff Checker | Covered: [/pdf-visual-diff-checker](../src/apps/pdf-visual-diff-checker/meta.ts) | EN, VI |
 | <a id="idea-21"></a>21 | PDF Metadata Viewer & Stripper | [Covered](../src/apps/pdf-metadata-stripper/meta.ts) — lazy pdf-lib Info/XMP viewer, risk auditor, editor & stripper | EN, VI |
 | <a id="idea-22"></a>22 | Fill & Sign PDF Locally (Draw or Type Signature) | [Covered](../src/apps/pdf-fill-and-sign/meta.ts) — draw/type/upload signatures, click-drag page visualizer, demo agreement PDF, stamps, `pdf-lib` export | EN, VI |
-| <a id="idea-23"></a>23 | Extract All Embedded Images from PDF | Idea | Not built |
+| <a id="idea-23"></a>23 | Extract All Embedded Images from PDF | Covered: [/pdf-embedded-image-extractor](../src/apps/pdf-embedded-image-extractor/meta.ts) | EN, VI |
 | <a id="idea-24"></a>24 | Extract Plain Text from PDF Locally | Covered: [/pdf-text-extractor](../src/apps/pdf-text-extractor/meta.ts) | EN, VI |
 | <a id="idea-25"></a>25 | Count Words & Characters in PDF | [Covered](../src/apps/pdf-word-counter/meta.ts) — pure-TS FlateDecode/CMap text extractor, 4-page demo PDF, per-page bar SVG, top keywords, CSV/TXT | EN, VI |
 | <a id="idea-26"></a>26 | Combine Bank Statements into One PDF | [Covered](../src/apps/combine-bank-statements-pdf/meta.ts) — filename date sort, 3 demo PDFs, cover TOC, duplex blank padding, missing-month detector | EN, VI |
-| <a id="idea-27"></a>27 | Split Multi-Page Scanned Receipts into Individual PDFs | Idea | Not built |
+| <a id="idea-27"></a>27 | Split Multi-Page Scanned Receipts into Individual PDFs | Covered: [/pdf-receipt-splitter](../src/apps/pdf-receipt-splitter/meta.ts) | EN, VI |
 | <a id="idea-28"></a>28 | Posterize PDF (Tile One Page Across Multiple Sheets) | [Covered](../src/apps/posterize-pdf-tiler/meta.ts) — Grid/scale/width tiling, overlap tabs, cut marks, cover map, blueprint SVG & lazy pdf-lib | EN, VI |
 | <a id="idea-29"></a>29 | Add Blank Notes Pages Between PDF Slides | [Covered](../src/apps/pdf-slide-notes-interleaver/meta.ts) — Vector note interleaving & 2-up handouts, 6 styles, demo deck & lazy pdf-lib | EN, VI |
 | <a id="idea-30"></a>30 | PDF Bookmark / Table of Contents Editor | [Covered](../src/apps/pdf-bookmark-toc-editor/meta.ts) — nested outline tree, real ISO 32000 `/Outlines` writer, printable TOC cover, 8-page demo PDF | EN, VI |
-| <a id="idea-31"></a>31 | Remove Password from User-Unlocked PDF | Idea | Not built |
-| <a id="idea-32"></a>32 | Client-Side PDF Encrypt / Password Protect | Idea | Not built |
+| <a id="idea-31"></a>31 | Remove Password from User-Unlocked PDF | Covered: [/pdf-password-remover](../src/apps/pdf-password-remover/meta.ts) | EN, VI |
+| <a id="idea-32"></a>32 | Client-Side PDF Encrypt / Password Protect | Covered: [/pdf-password-protector](../src/apps/pdf-password-protector/meta.ts) | EN, VI |
 | <a id="idea-33"></a>33 | Free No-Signup Invoice PDF Generator | [Covered](../src/apps/invoice-pdf-generator/meta.ts) — 3 PDF themes, per-line tax/discount/deposit math, portable JSON draft save/load, live preview, and lazy `pdf-lib` export | EN, VI |
 | <a id="idea-34"></a>34 | Freelance Estimate & Quote PDF Maker | [Covered](../src/apps/freelance-quote-pdf-maker/meta.ts) — 3 editorial templates, optional add-ons, deposit & milestones, acceptance lines & lazy pdf-lib | EN, VI |
 | <a id="idea-35"></a>35 | Simple Cash Receipt Generator | [Covered](../src/apps/cash-receipt-generator/meta.ts) — itemized receipt builder, number-to-words summary, tax/discount/change math, live preview, and client-side lazy `pdf-lib` export | EN, VI |
