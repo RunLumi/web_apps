@@ -2010,6 +2010,46 @@ test('click speed cps tester renders interactive pad and timeline SVG', async ({
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('CPS');
 });
+test('resistor color code decoder renders axial SVG and 4.7 kOhm preset', async ({ page }) => {
+  await open(page, '/resistor-color-code-decoder');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('4.7');
+});
+test('stddev variance zscore calculator renders bell curve SVG and stats', async ({ page }) => {
+  await open(page, '/stddev-variance-zscore-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Z-score');
+});
+test('sprite sheet packer generator renders atlas canvas and 10 demo sprites', async ({ page }) => {
+  await open(page, '/sprite-sheet-packer-generator');
+  await expect(page.locator('canvas').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('128');
+});
+test('html table to css cards renders simulator and data-label HTML tab', async ({ page }) => {
+  await open(page, '/html-table-to-css-cards');
+  await expect(page.locator('body')).toContainText('data-label');
+  await expect(page.locator('body')).toContainText('@container');
+});
+test('checkbook register pdf maker renders ledger balance and category SVG', async ({ page }) => {
+  await open(page, '/checkbook-register-pdf-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('3,519.55');
+});
+test('wallpaper roll calculator renders strip elevation SVG and order count', async ({ page }) => {
+  await open(page, '/wallpaper-roll-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Straight match');
+});
+test('unicode text styler reverser renders styled gallery and de-style mode', async ({ page }) => {
+  await open(page, '/unicode-text-styler-reverser');
+  await expect(page.locator('body')).toContainText('De-Style');
+  await expect(page.locator('body')).toContainText('All Styles');
+});
+test('viewport ppi resolution detector renders comparison SVG and breakpoints', async ({ page }) => {
+  await open(page, '/viewport-ppi-resolution-detector');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('PPI');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
