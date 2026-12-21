@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 356 |
+| Published apps | 364 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 356 |
-| Ideas without a mapped shipped app | 144 |
+| Ideas related to shipped apps | 364 |
+| Ideas without a mapped shipped app | 136 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -383,6 +383,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Dog & cat age to human years calculator | [/pet-age-human-years-calculator](https://runlumi.app/webapps/pet-age-human-years-calculator) · [manifest](../src/apps/pet-age-human-years-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#369](#idea-369) |
 | Design token exporter | [/design-token-exporter](https://runlumi.app/webapps/design-token-exporter) · [manifest](../src/apps/design-token-exporter/meta.ts) | Design & CSS | Published | EN, VI | [#236](#idea-236) |
 | CSS striped & repeating background pattern maker | [/css-stripe-pattern-maker](https://runlumi.app/webapps/css-stripe-pattern-maker) · [manifest](../src/apps/css-stripe-pattern-maker/meta.ts) | Design & CSS | Published | EN, VI | [#226](#idea-226) |
+| Merge PDF offline | [/merge-pdf-offline](https://runlumi.app/webapps/merge-pdf-offline) · [manifest](../src/apps/merge-pdf-offline/meta.ts) | PDF & documents | Published | EN, VI | [#1](#idea-1) |
+| Posterize PDF (tile one page across multiple sheets) | [/posterize-pdf-tiler](https://runlumi.app/webapps/posterize-pdf-tiler) · [manifest](../src/apps/posterize-pdf-tiler/meta.ts) | PDF & documents | Published | EN, VI | [#28](#idea-28) |
+| Add blurred background (4:3 to 9:16 vertical converter) | [/blurred-background-vertical-crop](https://runlumi.app/webapps/blurred-background-vertical-crop) · [manifest](../src/apps/blurred-background-vertical-crop/meta.ts) | Images & graphics | Published | EN, VI | [#62](#idea-62) |
+| Custom bingo card image & PDF generator | [/custom-bingo-card-generator](https://runlumi.app/webapps/custom-bingo-card-generator) · [manifest](../src/apps/custom-bingo-card-generator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#96](#idea-96) |
+| Sprite sheet slicer into individual frames | [/sprite-sheet-slicer](https://runlumi.app/webapps/sprite-sheet-slicer) · [manifest](../src/apps/sprite-sheet-slicer/meta.ts) | Images & graphics | Published | EN, VI | [#100](#idea-100) |
+| Microphone input test & live decibel meter | [/microphone-decibel-meter](https://runlumi.app/webapps/microphone-decibel-meter) · [manifest](../src/apps/microphone-decibel-meter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#136](#idea-136) |
+| Harmonious color palette generator | [/color-harmony-palette-generator](https://runlumi.app/webapps/color-harmony-palette-generator) · [manifest](../src/apps/color-harmony-palette-generator/meta.ts) | Design & CSS | Published | EN, VI | [#216](#idea-216) |
+| Daily water intake & hydration calculator | [/daily-water-intake-calculator](https://runlumi.app/webapps/daily-water-intake-calculator) · [manifest](../src/apps/daily-water-intake-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#362](#idea-362) |
 
 ## Idea backlog
 
@@ -399,7 +407,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
-| <a id="idea-1"></a>1 | Merge PDF Offline (No Upload) | Idea | Not built |
+| <a id="idea-1"></a>1 | Merge PDF Offline (No Upload) | [Covered](../src/apps/merge-pdf-offline/meta.ts) — Multi-PDF queue, page ranges, duplex interleaving, bookmarks, assembly SVG & lazy pdf-lib | EN, VI |
 | <a id="idea-2"></a>2 | Split PDF by Page Range | Idea | Not built |
 | <a id="idea-3"></a>3 | Extract Single Pages from PDF | [Covered](../src/apps/pdf-page-extractor/meta.ts) — Covered by the shipped local PDF page extractor (lazy `pdf-lib`, range/odd/even/all selection, clickable page chips & zero uploads). | EN, VI in existing tool |
 | <a id="idea-4"></a>4 | Delete Specific Pages from PDF | Idea | Not built |
@@ -426,7 +434,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-25"></a>25 | Count Words & Characters in PDF | Idea | Not built |
 | <a id="idea-26"></a>26 | Combine Bank Statements into One PDF | Idea | Not built |
 | <a id="idea-27"></a>27 | Split Multi-Page Scanned Receipts into Individual PDFs | Idea | Not built |
-| <a id="idea-28"></a>28 | Posterize PDF (Tile One Page Across Multiple Sheets) | Idea | Not built |
+| <a id="idea-28"></a>28 | Posterize PDF (Tile One Page Across Multiple Sheets) | [Covered](../src/apps/posterize-pdf-tiler/meta.ts) — Grid/scale/width tiling, overlap tabs, cut marks, cover map, blueprint SVG & lazy pdf-lib | EN, VI |
 | <a id="idea-29"></a>29 | Add Blank Notes Pages Between PDF Slides | [Covered](../src/apps/pdf-slide-notes-interleaver/meta.ts) — Vector note interleaving & 2-up handouts, 6 styles, demo deck & lazy pdf-lib | EN, VI |
 | <a id="idea-30"></a>30 | PDF Bookmark / Table of Contents Editor | Idea | Not built |
 | <a id="idea-31"></a>31 | Remove Password from User-Unlocked PDF | Idea | Not built |
@@ -465,7 +473,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-59"></a>59 | Circle Profile Picture (PFP) Cropper with Border | [Covered](../src/apps/circle-pfp-cropper/meta.ts) — interactive Canvas circular crop with zoom/pan/rotate/flip, solid/gradient/ring borders, social previews, and PNG/WebP export | EN, VI |
 | <a id="idea-60"></a>60 | Instagram Carousel Seamless Image Splitter | [Covered](../src/apps/carousel-image-splitter/meta.ts) — Canvas seamless panorama splitter with aspect presets, cover/contain, seam overlap, live guides, and PNG/JPEG/WebP downloads | EN, VI |
 | <a id="idea-61"></a>61 | Instagram 3x3 Grid Photo Splitter | Idea | Not built |
-| <a id="idea-62"></a>62 | Add Blurred Background (4:3 to 9:16 Vertical Converter) | Idea | Not built |
+| <a id="idea-62"></a>62 | Add Blurred Background (4:3 to 9:16 Vertical Converter) | [Covered](../src/apps/blurred-background-vertical-crop/meta.ts) — 6 social aspect ratios, blurred/gradient/mat backdrops, safe-zone guides & batch export | EN, VI |
 | <a id="idea-63"></a>63 | Add White Polaroid / Gallery Frame to Photos | [Covered](../src/apps/polaroid-gallery-frame-maker/meta.ts) — Polaroid, SX-70, Instax Mini & gallery mat frame compositor | EN, VI |
 | <a id="idea-64"></a>64 | EXIF Metadata Viewer & Privacy Stripper | [Covered](../src/apps/exif-metadata-viewer-stripper/meta.ts) — Binary JPEG/PNG/WebP EXIF+GPS inspector, risk score & lossless metadata stripper | EN, VI |
 | <a id="idea-65"></a>65 | Batch Photo Watermark Adder | [Covered](../src/apps/batch-photo-watermark-adder/meta.ts) — 9-point anchor & tiled proofing grid, text/logo modes, pill badge & 30-photo batch export | EN, VI |
@@ -499,11 +507,11 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-93"></a>93 | Meme Generator (Zero Watermark, Local Upload) | [Covered](../src/apps/meme-generator/meta.ts) — 6 procedural templates, draggable text layers, header caption bars & 2x local export | EN, VI |
 | <a id="idea-94"></a>94 | Tier List Maker (Export PNG + Save JSON) | [Covered](../src/apps/tier-list-maker/meta.ts) — Drag-and-drop & keyboard tier ranking, image/text cards, JSON backup & zero-watermark PNG | EN, VI |
 | <a id="idea-95"></a>95 | Alignment Chart (3x3) Image Maker | Idea | Not built |
-| <a id="idea-96"></a>96 | Custom Bingo Card Image & PDF Generator | Idea | Not built |
+| <a id="idea-96"></a>96 | Custom Bingo Card Image & PDF Generator | [Covered](../src/apps/custom-bingo-card-generator/meta.ts) — Custom words & 1–75/1–90 numbers, seeded decks, live caller, dab preview & lazy pdf-lib | EN, VI |
 | <a id="idea-97"></a>97 | Printable Flashcard Sheet Image Maker | Idea | Not built |
 | <a id="idea-98"></a>98 | Stereogram / Halftone Dot Effect Image Generator | [Covered](../src/apps/halftone-dot-effect-generator/meta.ts) — Mono/duotone/4-plate CMYK rosette (15°/75°/0°/45°), Bayer dither & vector SVG | EN, VI |
 | <a id="idea-99"></a>99 | Sprite Sheet Packer & CSS Coordinate Generator | [Covered](../src/apps/sprite-sheet-packer-generator/meta.ts) — Guillotine/Shelf/Grid packer, POT sizing, edge extrude & CSS/SCSS/JSON atlas | EN, VI |
-| <a id="idea-100"></a>100 | Sprite Sheet Slicer into Individual Frames | Idea | Not built |
+| <a id="idea-100"></a>100 | Sprite Sheet Slicer into Individual Frames | [Covered](../src/apps/sprite-sheet-slicer/meta.ts) — Cols/rows or px+margin slicing, pixel-art bot demo, FPS player, atlas.json & ZIP export | EN, VI |
 
 ### 3. Audio, Video & Subtitle Micro-Tools (101–150)
 
@@ -544,7 +552,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-133"></a>133 | Ambient Focus Soundscape Mixer (Rain/Cafe/Wind) | [Covered](../src/apps/ambient-soundscape-mixer/meta.ts) — 8 procedural Web Audio synth channels, 6 focus scenes, sleep fade timer, and `LUMI-MIX1:` snapshot codes | EN, VI |
 | <a id="idea-134"></a>134 | Speaker Left/Right Stereo & Bass Sub-Frequency Tester | [Covered](../src/apps/speaker-stereo-bass-tester/meta.ts) — L/R/Center/Phase polarity check, 20–250 Hz & log sweep, λ/2 room modes, and stereo WAV export | EN, VI |
 | <a id="idea-135"></a>135 | Hearing Frequency Range Self-Test (20Hz–20kHz) | Idea | Not built |
-| <a id="idea-136"></a>136 | Microphone Input Test & Live Decibel Meter | Idea | Not built |
+| <a id="idea-136"></a>136 | Microphone Input Test & Live Decibel Meter | [Covered](../src/apps/microphone-decibel-meter/meta.ts) — Live mic + demo preview, dBFS VU & history SVGs, FFT spectrum, diagnostics & CSV log | EN, VI |
 | <a id="idea-137"></a>137 | Webcam Resolution, FPS & Lighting Checker | Idea | Not built |
 | <a id="idea-138"></a>138 | Audio Waveform / Spectrum Image Exporter | Idea | Not built |
 | <a id="idea-139"></a>139 | Music Key & Scale Chord Finder (Interactive Piano) | [Covered](../src/apps/music-scale-chord-finder/meta.ts) — 2-octave playable piano SVG, 14 scales, chords & Circle of Fifths | EN, VI |
@@ -634,7 +642,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-213"></a>213 | Hex / RGB / HSL / OKLCH Color Converter | [Covered](../src/apps/color-converter/meta.ts) — Covered by the shipped universal color converter (HEX/RGB/HSL/HSV/OKLCH/CMYK, gamut warning, WCAG contrast & tints/shades). | EN, VI in existing tool |
 | <a id="idea-214"></a>214 | Tailwind CSS Color Shade (50–950) Scale Generator | [Covered](../src/apps/tailwind-color-shades/meta.ts) — Covered by the shipped Tailwind 50–950 color shade generator (OKLCH ramp, WCAG contrast & Tailwind v4/v3/CSS/JSON export). | EN, VI in existing tool |
 | <a id="idea-215"></a>215 | CSS-to-Tailwind Utility Class Converter | [Covered](../src/apps/css-to-tailwind-converter/meta.ts) — 223-property CSS parser, CIE Lab ΔE palette match, Tailwind v3/v4 & audit table | EN, VI |
-| <a id="idea-216"></a>216 | Harmonious Color Palette Generator (Analogous/Triadic/Split) | Idea | Not built |
+| <a id="idea-216"></a>216 | Harmonious Color Palette Generator (Analogous/Triadic/Split) | [Covered](../src/apps/color-harmony-palette-generator/meta.ts) — 7 harmony rules in OKLCH/HSL, interactive wheel SVG, CVD preview, WCAG matrix & exports | EN, VI |
 | <a id="idea-217"></a>217 | Dark Mode Palette Auto-Generator from Light Brand Colors | [Covered](../src/apps/dark-mode-palette-generator/meta.ts) — OKLCH dark palette generator with WCAG AA/AAA tuning | EN, VI |
 | <a id="idea-218"></a>218 | CSS Border-Radius Fancy 8-Value Blob Maker | [Covered](../src/apps/css-blob-generator/meta.ts) — Covered by the shipped CSS 8-value border-radius blob generator (organic/freeform sliders, presets, gradients & `.css` export). | EN, VI in existing tool |
 | <a id="idea-219"></a>219 | CSS `clip-path` Polygon & Shape Editor | [Covered](../src/apps/css-clip-path-editor/meta.ts) — draggable vertex editor, 14 presets, circle/ellipse/inset modes, Shoelace area %, CSS/Tailwind/SVG export | EN, VI |
@@ -795,7 +803,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-359"></a>359 | Heart Rate Zones (Karvonen & Max HR) Calculator | [Covered](../src/apps/heart-rate-zones-calculator/meta.ts) — Karvonen (HRR), % Max HR, LTHR & MAF 180 across 5 Max HR formulas with SVG charts | EN, VI |
 | <a id="idea-360"></a>360 | VO2 Max Estimator (Cooper 12-Min Run / Walk Test) | Idea | Not built |
 | <a id="idea-361"></a>361 | Cycling FTP Power Zones & Watts/kg Calculator | [Covered](../src/apps/cycling-ftp-zones/meta.ts) — Covered by the shipped cycling FTP & 7-zone Coggan calculator (20-min/ramp/8-min tests, Sweet Spot, W/kg bands & CSV export). | EN, VI in existing tool |
-| <a id="idea-362"></a>362 | Daily Water Intake & Hydration Calculator | Idea | Not built |
+| <a id="idea-362"></a>362 | Daily Water Intake & Hydration Calculator | [Covered](../src/apps/daily-water-intake-calculator/meta.ts) — NASEM/ACSM sweat & climate model, bottle pacing schedule, stack & fill-gauge SVGs | EN, VI |
 | <a id="idea-363"></a>363 | Sleep Cycle & Ideal Wake-Up / Bedtime Calculator | [Covered](../src/apps/sleep-cycle-calculator/meta.ts) — Wake/bed/now modes, caffeine half-life cutoff, wind-down timeline & .ics reminder | EN, VI |
 | <a id="idea-364"></a>364 | Caffeine Half-Life & Cutoff Time Visualizer | Idea | Not built |
 | <a id="idea-365"></a>365 | Alcohol BAC Rough Estimator & Sober-Time Reference | Idea | Not built |

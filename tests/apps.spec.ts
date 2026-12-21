@@ -2501,6 +2501,54 @@ test('CSS stripe pattern maker renders tile geometry SVG and pattern presets', a
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('SVG Data URI');
 });
+
+test('Merge PDF offline renders assembly strip SVG and demo queue', async ({ page }) => {
+  await open(page, '/merge-pdf-offline');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Merge & Download PDF');
+});
+
+test('Posterize PDF tiler renders blueprint SVG and sizing modes', async ({ page }) => {
+  await open(page, '/posterize-pdf-tiler');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Download Tiled PDF');
+});
+
+test('Blurred background vertical crop renders live canvas and safe-zone guides', async ({ page }) => {
+  await open(page, '/blurred-background-vertical-crop');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('9:16 Reel / TikTok');
+});
+
+test('Custom bingo card generator renders interactive deck and caller', async ({ page }) => {
+  await open(page, '/custom-bingo-card-generator');
+  await expect(page.locator('body')).toContainText('Interactive card deck');
+  await expect(page.locator('body')).toContainText('Download Printable PDF');
+});
+
+test('Sprite sheet slicer renders live animation canvas and export controls', async ({ page }) => {
+  await open(page, '/sprite-sheet-slicer');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Download ALL frames (.zip)');
+});
+
+test('Microphone decibel meter renders VU meter SVG and demo signal mode', async ({ page }) => {
+  await open(page, '/microphone-decibel-meter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Demo signal preview');
+});
+
+test('Color harmony palette generator renders interactive wheel and harmony rules', async ({ page }) => {
+  await open(page, '/color-harmony-palette-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Split-Complementary');
+});
+
+test('Daily water intake calculator renders hydration stack and bottle gauge', async ({ page }) => {
+  await open(page, '/daily-water-intake-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Drinking fluid needed');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
