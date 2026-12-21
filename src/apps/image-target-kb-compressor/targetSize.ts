@@ -241,8 +241,13 @@ export async function solveTargetFileSize<T>(
   const shouldAbort = options.shouldAbort;
 
   const attempts: CompressionAttempt[] = [];
-  let bestWithin: TrackedCandidate<T> | null = null;
-  let smallestOverall: TrackedCandidate<T> | null = null;
+  const state: {
+    bestWithin: TrackedCandidate<T> | null;
+    smallestOverall: TrackedCandidate<T> | null;
+  } = {
+    bestWithin: null,
+    smallestOverall: null,
+  };
   let lastWidth = -1;
   let lastHeight = -1;
   let stopAfterThisStep = false;
@@ -285,20 +290,21 @@ export async function solveTargetFileSize<T>(
       data: encoded.data,
     };
 
-    if (smallestOverall === null || bytes < smallestOverall.bytes) {
-      smallestOverall = candidate;
+    if (state.smallestOverall === null || bytes < state.smallestOverall.bytes) {
+      state.smallestOverall = candidate;
     }
 
     if (withinTarget) {
       if (
-        bestWithin === null ||
-        candidate.resizeStep < bestWithin.resizeStep ||
-        (candidate.resizeStep === bestWithin.resizeStep && candidate.quality > bestWithin.quality) ||
-        (candidate.resizeStep === bestWithin.resizeStep &&
-          candidate.quality === bestWithin.quality &&
-          candidate.bytes > bestWithin.bytes)
+        state.bestWithin === null ||
+        candidate.resizeStep < state.bestWithin.resizeStep ||
+        (candidate.resizeStep === state.bestWithin.resizeStep &&
+          candidate.quality > state.bestWithin.quality) ||
+        (candidate.resizeStep === state.bestWithin.resizeStep &&
+          candidate.quality === state.bestWithin.quality &&
+          candidate.bytes > state.bestWithin.bytes)
       ) {
-        bestWithin = candidate;
+        state.bestWithin = candidate;
       }
     }
 
@@ -377,13 +383,13 @@ export async function solveTargetFileSize<T>(
       }
     }
 
-    if (bestWithin !== null) {
+    if (state.bestWithin !== null) {
       break;
     }
     if (stopAfterThisStep) break;
   }
 
-  const chosen = bestWithin ?? smallestOverall;
+  const chosen = state.bestWithin ?? state.smallestOverall;
   if (!chosen) {
     throw new Error('No compression attempts were executed.');
   }
@@ -404,7 +410,7 @@ export async function solveTargetFileSize<T>(
       : null;
 
   return {
-    metTarget: bestWithin !== null,
+    metTarget: state.bestWithin !== null,
     targetBytes,
     quality: chosen.quality,
     width: chosen.width,
