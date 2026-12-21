@@ -1942,10 +1942,12 @@ test('yaml json converter renders live JSON output and type mix SVG', async ({ p
   await expect(page.locator('body')).toContainText('YAML');
   await expect(page.locator('body')).toContainText('JSON');
 });
-test('kana hangul character trainer renders chart explorer and mastery SVG', async ({ page }) => {
+test('kana hangul character trainer renders chart explorer and tracing canvas', async ({ page }) => {
   await open(page, '/kana-hangul-character-trainer');
-  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('canvas').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Hiragana');
+  await expect(page.locator('body')).toContainText('Katakana');
+  await expect(page.locator('body')).toContainText('Hangul');
 });
 test('icon stroke balance comparator renders keyline loupe and balance SVG', async ({ page }) => {
   await open(page, '/icon-stroke-balance-comparator');
