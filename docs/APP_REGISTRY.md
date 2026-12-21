@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 308 |
+| Published apps | 316 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 308 |
-| Ideas without a mapped shipped app | 192 |
+| Ideas related to shipped apps | 316 |
+| Ideas without a mapped shipped app | 184 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -335,6 +335,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | GraphQL formatter & SDL explorer | [/graphql-query-formatter](https://runlumi.app/webapps/graphql-query-formatter) · [manifest](../src/apps/graphql-query-formatter/meta.ts) | Developer & data | Published | EN, VI | [#193](#idea-193) |
 | HTML meta tag & OG generator | [/html-meta-tag-generator](https://runlumi.app/webapps/html-meta-tag-generator) · [manifest](../src/apps/html-meta-tag-generator/meta.ts) | Text & writing | Published | EN, VI | [#277](#idea-277) |
 | PDF slide notes interleaver | [/pdf-slide-notes-interleaver](https://runlumi.app/webapps/pdf-slide-notes-interleaver) · [manifest](../src/apps/pdf-slide-notes-interleaver/meta.ts) | PDF & documents | Published | EN, VI | [#29](#idea-29) |
+| Polyrhythm visualizer & audio loop player | [/polyrhythm-visualizer-player](https://runlumi.app/webapps/polyrhythm-visualizer-player) · [manifest](../src/apps/polyrhythm-visualizer-player/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#144](#idea-144) |
+| CSS pure loading spinner & skeleton screen builder | [/css-spinner-skeleton-builder](https://runlumi.app/webapps/css-spinner-skeleton-builder) · [manifest](../src/apps/css-spinner-skeleton-builder/meta.ts) | Design & CSS | Published | EN, VI | [#223](#idea-223) |
+| Sleep cycle & ideal wake-up calculator | [/sleep-cycle-calculator](https://runlumi.app/webapps/sleep-cycle-calculator) · [manifest](../src/apps/sleep-cycle-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#363](#idea-363) |
+| Heart rate zones calculator | [/heart-rate-zones-calculator](https://runlumi.app/webapps/heart-rate-zones-calculator) · [manifest](../src/apps/heart-rate-zones-calculator/meta.ts) | Calculators | Published | EN, VI | [#359](#idea-359) |
+| PX to REM / EM / VW unit converter | [/px-rem-em-vw-converter](https://runlumi.app/webapps/px-rem-em-vw-converter) · [manifest](../src/apps/px-rem-em-vw-converter/meta.ts) | Converters | Published | EN, VI | [#210](#idea-210) |
+| Batch photo watermark adder | [/batch-photo-watermark-adder](https://runlumi.app/webapps/batch-photo-watermark-adder) · [manifest](../src/apps/batch-photo-watermark-adder/meta.ts) | Images & graphics | Published | EN, VI | [#65](#idea-65) |
+| Novel / NaNoWriMo daily word goal pacer | [/novel-word-goal-pacer](https://runlumi.app/webapps/novel-word-goal-pacer) · [manifest](../src/apps/novel-word-goal-pacer/meta.ts) | Timers & productivity | Published | EN, VI | [#291](#idea-291) |
+| Clean cover letter formatter & PDF exporter | [/cover-letter-pdf-exporter](https://runlumi.app/webapps/cover-letter-pdf-exporter) · [manifest](../src/apps/cover-letter-pdf-exporter/meta.ts) | PDF & documents | Published | EN, VI | [#39](#idea-39) |
 
 ## Idea backlog
 
@@ -389,7 +397,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-36"></a>36 | Packing Slip & Shipping Label Creator | [Covered](../src/apps/packing-slip-creator/meta.ts) — itemized packing slip & 4×6 thermal label creator with backorder tracking, weights, live preview, and lazy `pdf-lib` export | EN, VI |
 | <a id="idea-37"></a>37 | Purchase Order PDF Builder | [Covered](../src/apps/purchase-order-pdf-builder/meta.ts) — Multi-page vector pdf-lib POs, SKU line items, 4 themes, CSV export & 3 presets | EN, VI |
 | <a id="idea-38"></a>38 | Minimalist ATS Resume PDF Builder (Markdown/Form) | [Covered](../src/apps/ats-resume-builder/meta.ts) — dual Form & Markdown editor, 8 concrete ATS checks, portable JSON drafts, live preview, and lazy `pdf-lib` single-column PDF | EN, VI |
-| <a id="idea-39"></a>39 | Clean Cover Letter Formatter & PDF Exporter | Idea | Not built |
+| <a id="idea-39"></a>39 | Clean Cover Letter Formatter & PDF Exporter | [Covered](../src/apps/cover-letter-pdf-exporter/meta.ts) — 4 editorial templates, cliché & JD keyword checker, signature pad & lazy pdf-lib export | EN, VI |
 | <a id="idea-40"></a>40 | Printable Rent Receipt Generator | Idea | Not built |
 | <a id="idea-41"></a>41 | Bill of Sale Form & PDF Generator | [Covered](../src/apps/bill-of-sale-pdf-generator/meta.ts) — 5 transaction templates, legal amount-to-words, canvas signatures & lazy vector pdf-lib | EN, VI |
 | <a id="idea-42"></a>42 | Non-Disclosure Agreement (NDA) Template Filler | [Covered](../src/apps/nda-template-pdf-generator/meta.ts) — Mutual/One-Way NDA clause builder, canvas signatures & lazy vector pdf-lib export | EN, VI |
@@ -420,7 +428,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-62"></a>62 | Add Blurred Background (4:3 to 9:16 Vertical Converter) | Idea | Not built |
 | <a id="idea-63"></a>63 | Add White Polaroid / Gallery Frame to Photos | [Covered](../src/apps/polaroid-gallery-frame-maker/meta.ts) — Polaroid, SX-70, Instax Mini & gallery mat frame compositor | EN, VI |
 | <a id="idea-64"></a>64 | EXIF Metadata Viewer & Privacy Stripper | [Covered](../src/apps/exif-metadata-viewer-stripper/meta.ts) — Binary JPEG/PNG/WebP EXIF+GPS inspector, risk score & lossless metadata stripper | EN, VI |
-| <a id="idea-65"></a>65 | Batch Photo Watermark Adder | Idea | Not built |
+| <a id="idea-65"></a>65 | Batch Photo Watermark Adder | [Covered](../src/apps/batch-photo-watermark-adder/meta.ts) — 9-point anchor & tiled proofing grid, text/logo modes, pill badge & 30-photo batch export | EN, VI |
 | <a id="idea-66"></a>66 | Blur Faces / Pixelate Sensitive Areas in Screenshots | [Covered](../src/apps/screenshot-redact-blur-tool/meta.ts) — Irreversible pixelate/box-blur/solid/scramble RGBA redaction & EXIF-free export | EN, VI |
 | <a id="idea-67"></a>67 | Code & App Screenshot Beautifier (Background + Shadow) | [Covered](../src/apps/screenshot-beautifier/meta.ts) — Canvas mockup studio with Ctrl+V paste, chrome & 2× PNG | EN, VI |
 | <a id="idea-68"></a>68 | Browser & Phone Frame Mockup Generator | Idea | Not built |
@@ -504,7 +512,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-141"></a>141 | Circle of Fifths Interactive Explorer | Idea | Not built |
 | <a id="idea-142"></a>142 | Transpose Song Chords Up/Down Semitones | [Covered](../src/apps/chord-transposer/meta.ts) — Covered by the shipped Chord transposer | EN, VI in existing tool |
 | <a id="idea-143"></a>143 | Interval & Ear Training Audio Drill | [Covered](../src/apps/interval-ear-trainer/meta.ts) — 13 intervals with Web Audio playback, difficulty presets, song hints, session stats, and reference keyboard | EN, VI |
-| <a id="idea-144"></a>144 | Polyrhythm Visualizer & Audio Loop Player | Idea | Not built |
+| <a id="idea-144"></a>144 | Polyrhythm Visualizer & Audio Loop Player | [Covered](../src/apps/polyrhythm-visualizer-player/meta.ts) — Euclidean & regular polyrhythms, lookahead Web Audio, polygon ring & LCM step matrix | EN, VI |
 | <a id="idea-145"></a>145 | Morse Code Audio Player & Flashing Light Translator | [Covered](../src/apps/morse-code-translator/meta.ts) — bidirectional ITU-R M.1677 codec, Farnsworth timing, flashing lamp, Web Audio player, and PCM WAV export | EN, VI |
 | <a id="idea-146"></a>146 | DTMF Phone Keypad Tone Generator | Idea | Not built |
 | <a id="idea-147"></a>147 | Audio Bitrate & File Size Estimator | [Covered](../src/apps/audio-filesize-calculator/meta.ts) — Covered by the shipped audio bitrate & file size estimator (WAV/FLAC/ALAC/MP3/AAC/Opus/OGG, reverse duration & CSV export). | EN, VI in existing tool |
@@ -580,7 +588,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-207"></a>207 | CSS Flexbox Interactive Playground & Code Generator | [Covered](../src/apps/css-flexbox-playground/meta.ts) — live Flexbox stage, 7 presets, per-item controls, clean/verbose CSS, HTML, and Tailwind export | EN, VI |
 | <a id="idea-208"></a>208 | CSS `clamp()` Fluid Typography Calculator | [Covered](../src/apps/css-clamp-calculator/meta.ts) — Covered by the shipped CSS `clamp()` fluid typography calculator (WCAG 2.5× zoom check, SVG curve, viewport table & type scale). | EN, VI in existing tool |
 | <a id="idea-209"></a>209 | Modular Type Scale Visualizer (rem/px) | Idea | Not built |
-| <a id="idea-210"></a>210 | PX to REM / EM / VW Unit Converter | Idea | Not built |
+| <a id="idea-210"></a>210 | PX to REM / EM / VW Unit Converter | [Covered](../src/apps/px-rem-em-vw-converter/meta.ts) — Bidirectional unit matrix, fluid CSS clamp() with WCAG zoom checks, bulk CSS & CSV scale | EN, VI |
 | <a id="idea-211"></a>211 | WCAG Color Contrast Checker (AA / AAA) | [Covered](../src/apps/wcag-contrast-checker/meta.ts) — WCAG 2.1 + APCA Lc, alpha compositing & OKLCH auto-fix | EN, VI |
 | <a id="idea-212"></a>212 | Color Blindness Simulator (Protanopia/Deuteranopia/Tritanopia) | [Covered](../src/apps/color-blindness-simulator/meta.ts) — Covered by the shipped CVD simulator (Machado/Viénot linear-RGB matrices, CIE ΔE*76 palette checker & local photo PNG export). | EN, VI in existing tool |
 | <a id="idea-213"></a>213 | Hex / RGB / HSL / OKLCH Color Converter | [Covered](../src/apps/color-converter/meta.ts) — Covered by the shipped universal color converter (HEX/RGB/HSL/HSV/OKLCH/CMYK, gamut warning, WCAG contrast & tints/shades). | EN, VI in existing tool |
@@ -593,7 +601,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-220"></a>220 | CSS Filter Playground (Blur/Sepia/Contrast/Hue) | [Covered](../src/apps/css-filter-playground/meta.ts) — 10 CSS filter functions, split before/after slider, 10 editorial presets, CSS parser, PNG & CSS export | EN, VI |
 | <a id="idea-221"></a>221 | CSS Cubic-Bezier Easing Curve Visualizer | [Covered](../src/apps/cubic-bezier-generator/meta.ts) — Covered by the shipped interactive cubic-bezier visualizer (draggable SVG handles, overshoot, race-track animation & 9 presets). | EN, VI in existing tool |
 | <a id="idea-222"></a>222 | CSS Spring Physics Animation Keyframe Generator | [Covered](../src/apps/css-spring-generator/meta.ts) — analytical damped harmonic oscillator, CSS `linear()`, `@keyframes`, Framer/SwiftUI export, live replay stage | EN, VI |
-| <a id="idea-223"></a>223 | CSS Pure Loading Spinner & Skeleton Screen Builder | Idea | Not built |
+| <a id="idea-223"></a>223 | CSS Pure Loading Spinner & Skeleton Screen Builder | [Covered](../src/apps/css-spinner-skeleton-builder/meta.ts) — 10 pure-CSS spinners, 6 skeletons, reduced-motion, Tailwind v4 & TSX export | EN, VI |
 | <a id="idea-224"></a>224 | CSS Triangle & Tooltip Arrow Generator | [Covered](../src/apps/css-triangle-generator/meta.ts) — Covered by the shipped 8-direction CSS triangle & tooltip `::after` generator (border trick & `clip-path`, isosceles/equilateral/scalene). | EN, VI in existing tool |
 | <a id="idea-225"></a>225 | CSS Scrollbar Styler Generator | [Covered](../src/apps/css-scrollbar-styler-generator/meta.ts) — W3C + WebKit + Tailwind v4 CSS, 8 presets, WCAG 3:1 contrast & anatomy SVG | EN, VI |
 | <a id="idea-226"></a>226 | CSS Striped & Repeating Background Pattern Maker | Idea | Not built |
@@ -666,7 +674,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-288"></a>288 | Email Subject Line Length & Spam-Word Checker | [Covered](../src/apps/email-subject-spam-checker/meta.ts) — 4-client inbox preview, 148 spam triggers & A/B comparator | EN, VI |
 | <a id="idea-289"></a>289 | Cold Email Reading-Grade & Jargon Trimmer | Idea | Not built |
 | <a id="idea-290"></a>290 | Podcast / Video Script Word-Count-to-Minute Calculator | Idea | Not built |
-| <a id="idea-291"></a>291 | Novel / NaNoWriMo Daily Word Goal Pacer | Idea | Not built |
+| <a id="idea-291"></a>291 | Novel / NaNoWriMo Daily Word Goal Pacer | [Covered](../src/apps/novel-word-goal-pacer/meta.ts) — 4 pacing strategies, catch-up math, rolling velocity, streaks, CSV & JSON backup | EN, VI |
 | <a id="idea-292"></a>292 | Syllable Counter & Haiku Structure Checker | [Covered](../src/apps/syllable-counter-haiku-checker/meta.ts) — EN dict + VI syllables, 6 poetic forms & Flesch metrics | EN, VI |
 | <a id="idea-293"></a>293 | Acronym & Backronym Idea Combiner | Idea | Not built |
 | <a id="idea-294"></a>294 | Anagram & Palindrome Checker | [Covered](../src/apps/anagram-palindrome-checker/meta.ts) — Unicode NFD anagram diff, palindrome mirror/mismatch suggestions, and bulk anagram grouper with CSV export | EN, VI |
@@ -744,11 +752,11 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-356"></a>356 | Barbell Plate Loading Visualizer (lb & kg) | [Covered](../src/apps/barbell-plate-calculator/meta.ts) — IPF color-coded plates, inventory solver, SVG & %1RM ramp | EN, VI |
 | <a id="idea-357"></a>357 | Running Pace, Split & Marathon Finish Time Predictor | [Related](../src/apps/running-pace/meta.ts) — Related; pace and splits exist, finish-time prediction remains unverified | EN, VI in existing tool; remainder not built |
 | <a id="idea-358"></a>358 | Treadmill Incline & Speed to Outdoor Pace Converter | [Covered](../src/apps/treadmill-pace-converter/meta.ts) — ACSM run/walk equations, 12-3-30 & incline matrix | EN, VI |
-| <a id="idea-359"></a>359 | Heart Rate Zones (Karvonen & Max HR) Calculator | Idea | Not built |
+| <a id="idea-359"></a>359 | Heart Rate Zones (Karvonen & Max HR) Calculator | [Covered](../src/apps/heart-rate-zones-calculator/meta.ts) — Karvonen (HRR), % Max HR, LTHR & MAF 180 across 5 Max HR formulas with SVG charts | EN, VI |
 | <a id="idea-360"></a>360 | VO2 Max Estimator (Cooper 12-Min Run / Walk Test) | Idea | Not built |
 | <a id="idea-361"></a>361 | Cycling FTP Power Zones & Watts/kg Calculator | [Covered](../src/apps/cycling-ftp-zones/meta.ts) — Covered by the shipped cycling FTP & 7-zone Coggan calculator (20-min/ramp/8-min tests, Sweet Spot, W/kg bands & CSV export). | EN, VI in existing tool |
 | <a id="idea-362"></a>362 | Daily Water Intake & Hydration Calculator | Idea | Not built |
-| <a id="idea-363"></a>363 | Sleep Cycle & Ideal Wake-Up / Bedtime Calculator | Idea | Not built |
+| <a id="idea-363"></a>363 | Sleep Cycle & Ideal Wake-Up / Bedtime Calculator | [Covered](../src/apps/sleep-cycle-calculator/meta.ts) — Wake/bed/now modes, caffeine half-life cutoff, wind-down timeline & .ics reminder | EN, VI |
 | <a id="idea-364"></a>364 | Caffeine Half-Life & Cutoff Time Visualizer | Idea | Not built |
 | <a id="idea-365"></a>365 | Alcohol BAC Rough Estimator & Sober-Time Reference | Idea | Not built |
 | <a id="idea-366"></a>366 | Pregnancy Due Date & Trimester Milestone Calculator | Idea | Not built |
