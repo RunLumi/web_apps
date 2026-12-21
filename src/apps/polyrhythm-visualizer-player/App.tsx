@@ -57,6 +57,7 @@ import {
 } from './rhythm';
 
 type AudioWindow = Window & {
+  AudioContext?: typeof AudioContext;
   webkitAudioContext?: typeof AudioContext;
 };
 
