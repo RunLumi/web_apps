@@ -284,7 +284,7 @@ test('Batch parser validates rows, enforces limit, and generates stacked SVG she
   assert.equal(mixed.validCount, 2);
   assert.equal(mixed.errorCount, 1);
 
-  const validItems = mixed.rows.filter((r) => r.result.ok).map((r) => r.result);
+  const validItems = mixed.rows.flatMap((r) => (r.result.ok ? [r.result] : []));
   const sheet = buildBatchSvgSheet(validItems, DEFAULT_RENDER_OPTIONS);
   assert.ok(sheet.includes('<g transform="translate('));
   assert.equal((sheet.match(/<g transform=/g) ?? []).length, 2);

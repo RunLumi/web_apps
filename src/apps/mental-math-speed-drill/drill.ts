@@ -453,8 +453,8 @@ export function generateProblem(
   config: DrillConfig,
   rng: () => number,
 ): DrillProblem {
-  const ops = config.operations.length > 0 ? config.operations : ['add'];
-  const op = ops[randomInt(rng, 0, ops.length - 1)];
+  const ops: readonly OperationId[] = config.operations.length > 0 ? config.operations : ['add'];
+  const op: OperationId = ops[randomInt(rng, 0, ops.length - 1)] ?? 'add';
 
   switch (op) {
     case 'add': {
