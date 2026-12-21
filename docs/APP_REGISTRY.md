@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 244 |
+| Published apps | 252 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 244 |
-| Ideas without a mapped shipped app | 256 |
+| Ideas related to shipped apps | 252 |
+| Ideas without a mapped shipped app | 248 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -271,6 +271,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | IPA phonetic keyboard & chart | [/ipa-phonetic-keyboard-chart](https://runlumi.app/webapps/ipa-phonetic-keyboard-chart) · [manifest](../src/apps/ipa-phonetic-keyboard-chart/meta.ts) | Text & writing | Published | EN, VI | [#441](#idea-441) |
 | Printable grid & wireframe paper | [/printable-grid-wireframe-paper](https://runlumi.app/webapps/printable-grid-wireframe-paper) · [manifest](../src/apps/printable-grid-wireframe-paper/meta.ts) | PDF & documents | Published | EN, VI | [#247](#idea-247) |
 | Spaced-repetition flashcards (SM-2) | [/spaced-repetition-flashcards](https://runlumi.app/webapps/spaced-repetition-flashcards) · [manifest](../src/apps/spaced-repetition-flashcards/meta.ts) | Timers & productivity | Published | EN, VI | [#433](#idea-433) |
+| Deck board & joist calculator | [/deck-board-joist-calculator](https://runlumi.app/webapps/deck-board-joist-calculator) · [manifest](../src/apps/deck-board-joist-calculator/meta.ts) | Calculators | Published | EN, VI | [#386](#idea-386) |
+| Text & code diff checker | [/text-code-diff-checker](https://runlumi.app/webapps/text-code-diff-checker) · [manifest](../src/apps/text-code-diff-checker/meta.ts) | Developer & data | Published | EN, VI | [#168](#idea-168) |
+| ROAS, CPA & break-even calculator | [/roas-cpa-breakeven-calculator](https://runlumi.app/webapps/roas-cpa-breakeven-calculator) · [manifest](../src/apps/roas-cpa-breakeven-calculator/meta.ts) | Calculators | Published | EN, VI | [#334](#idea-334) |
+| Cocktail batch & party scaler | [/cocktail-batch-party-scaler](https://runlumi.app/webapps/cocktail-batch-party-scaler) · [manifest](../src/apps/cocktail-batch-party-scaler/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#380](#idea-380) |
+| Neumorphism shadow generator | [/neumorphism-shadow-generator](https://runlumi.app/webapps/neumorphism-shadow-generator) · [manifest](../src/apps/neumorphism-shadow-generator/meta.ts) | Design & CSS | Published | EN, VI | [#205](#idea-205) |
+| HTML heading outline extractor | [/html-heading-outline-extractor](https://runlumi.app/webapps/html-heading-outline-extractor) · [manifest](../src/apps/html-heading-outline-extractor/meta.ts) | Text & writing | Published | EN, VI | [#285](#idea-285) |
+| Bill of sale PDF generator | [/bill-of-sale-pdf-generator](https://runlumi.app/webapps/bill-of-sale-pdf-generator) · [manifest](../src/apps/bill-of-sale-pdf-generator/meta.ts) | PDF & documents | Published | EN, VI | [#41](#idea-41) |
+| Screen refresh rate tester | [/screen-refresh-rate-tester](https://runlumi.app/webapps/screen-refresh-rate-tester) · [manifest](../src/apps/screen-refresh-rate-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#461](#idea-461) |
 
 ## Idea backlog
 
@@ -327,7 +335,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-38"></a>38 | Minimalist ATS Resume PDF Builder (Markdown/Form) | [Covered](../src/apps/ats-resume-builder/meta.ts) — dual Form & Markdown editor, 8 concrete ATS checks, portable JSON drafts, live preview, and lazy `pdf-lib` single-column PDF | EN, VI |
 | <a id="idea-39"></a>39 | Clean Cover Letter Formatter & PDF Exporter | Idea | Not built |
 | <a id="idea-40"></a>40 | Printable Rent Receipt Generator | Idea | Not built |
-| <a id="idea-41"></a>41 | Bill of Sale Form & PDF Generator | Idea | Not built |
+| <a id="idea-41"></a>41 | Bill of Sale Form & PDF Generator | [Covered](../src/apps/bill-of-sale-pdf-generator/meta.ts) — 5 transaction templates, legal amount-to-words, canvas signatures & lazy vector pdf-lib | EN, VI |
 | <a id="idea-42"></a>42 | Non-Disclosure Agreement (NDA) Template Filler | Idea | Not built |
 | <a id="idea-43"></a>43 | Contractor W-9 / Simple Timesheet PDF Maker | Idea | Not built |
 | <a id="idea-44"></a>44 | Printable Calendar PDF Generator (Monthly/Yearly) | [Covered](../src/apps/printable-calendar-generator/meta.ts) — Covered by the shipped Printable calendar PDF generator | EN, VI in existing tool |
@@ -469,7 +477,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-165"></a>165 | HTML Entity Encoder / Decoder | Idea | Not built |
 | <a id="idea-166"></a>166 | Interactive Regex Tester, Debugger & Cheatsheet | [Covered](../src/apps/regex-tester/meta.ts) — Covered by the shipped Regex tester | EN, VI in existing tool |
 | <a id="idea-167"></a>167 | Cron Expression Human-Readable Explainer & Next-Runs Preview | [Covered](../src/apps/cron-expression-explainer/meta.ts) — 5-field & `@macro` parser, visual builder, DOM+DOW quirk warning, timezone-aware next-N runs, TXT/CSV export | EN, VI |
-| <a id="idea-168"></a>168 | Side-by-Side Text & Code Diff Checker | Idea | Not built |
+| <a id="idea-168"></a>168 | Side-by-Side Text & Code Diff Checker | [Covered](../src/apps/text-code-diff-checker/meta.ts) — Myers O(ND) split/unified diff, intraline highlights, minimap SVG & git .patch export | EN, VI |
 | <a id="idea-169"></a>169 | JSON Semantic Diff Viewer (Ignore Key Order) | Idea | Not built |
 | <a id="idea-170"></a>170 | UUID v4 / v7 & ULID Bulk Generator | Idea | Not built |
 | <a id="idea-171"></a>171 | NanoID & Random Cryptographic API Key Generator | [Covered](../src/apps/api-key-generator/meta.ts) — Covered by the shipped unbiased CSPRNG NanoID & API key generator (rejection sampling, hex/base64url/custom alphabets & collision estimates). | EN, VI in existing tool |
@@ -511,7 +519,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-202"></a>202 | Mesh Gradient Wallpaper & CSS Exporter | [Covered](../src/apps/mesh-gradient-generator/meta.ts) — draggable radial blobs, CSS/SVG blur & high-res PNG | EN, VI |
 | <a id="idea-203"></a>203 | Layered Smooth CSS Box-Shadow Generator | [Related](../src/apps/css-box-shadow/meta.ts) — Related; single shadow exists, layered shadows remain unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-204"></a>204 | Glassmorphism CSS Card Generator | Idea | Not built |
-| <a id="idea-205"></a>205 | Neumorphism Soft-UI Shadow Generator | Idea | Not built |
+| <a id="idea-205"></a>205 | Neumorphism Soft-UI Shadow Generator | [Covered](../src/apps/neumorphism-shadow-generator/meta.ts) — OKLab-balanced soft-UI shadows, 360° light dial, WCAG contrast & CSS/Tailwind export | EN, VI |
 | <a id="idea-206"></a>206 | CSS Grid Visual Layout & Bento Grid Builder | [Covered](../src/apps/css-grid-builder/meta.ts) — interactive grid canvas, 6 bento/layout presets, overlap detection, CSS/HTML/Tailwind/named-areas export | EN, VI |
 | <a id="idea-207"></a>207 | CSS Flexbox Interactive Playground & Code Generator | [Covered](../src/apps/css-flexbox-playground/meta.ts) — live Flexbox stage, 7 presets, per-item controls, clean/verbose CSS, HTML, and Tailwind export | EN, VI |
 | <a id="idea-208"></a>208 | CSS `clamp()` Fluid Typography Calculator | [Covered](../src/apps/css-clamp-calculator/meta.ts) — Covered by the shipped CSS `clamp()` fluid typography calculator (WCAG 2.5× zoom check, SVG curve, viewport table & type scale). | EN, VI in existing tool |
@@ -596,7 +604,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-282"></a>282 | UTM Campaign Link Builder & Bulk CSV Exporter | [Covered](../src/apps/utm-link-builder/meta.ts) — Covered by the shipped GA4 UTM campaign link builder (strict URL validation, `#hash` preservation, 5 presets & bulk CSV export). | EN, VI in existing tool |
 | <a id="idea-283"></a>283 | `.htaccess` / Netlify / Cloudflare 301 Redirect Rule Generator | [Covered](../src/apps/redirect-rule-generator/meta.ts) — Covered by the shipped 301/410 redirect rule generator (Cloudflare, Netlify, Apache `.htaccess`, Nginx, loop/chain diagnostics). | EN, VI in existing tool |
 | <a id="idea-284"></a>284 | Keyword Permutation & Long-Tail Combiner | Idea | Not built |
-| <a id="idea-285"></a>285 | Heading Hierarchy (`H1`–`H6`) Outline Extractor from HTML | Idea | Not built |
+| <a id="idea-285"></a>285 | Heading Hierarchy (`H1`–`H6`) Outline Extractor from HTML | [Covered](../src/apps/html-heading-outline-extractor/meta.ts) — Pure HTML/Markdown H1–H6 parser, SEO/WCAG audit score, TOC & JSON outline export | EN, VI |
 | <a id="idea-286"></a>286 | Social Media Character Limit Checker (X, LinkedIn, Threads, Bluesky) | [Covered](../src/apps/social-char-counter/meta.ts) — 9-platform weighted counter (`t.co`, graphemes, SMS segments), entity extractor, and `1/N` thread splitter | EN, VI |
 | <a id="idea-287"></a>287 | LinkedIn / Instagram Bold & Bullet Post Formatter | Idea | Not built |
 | <a id="idea-288"></a>288 | Email Subject Line Length & Spam-Word Checker | [Covered](../src/apps/email-subject-spam-checker/meta.ts) — 4-client inbox preview, 148 spam triggers & A/B comparator | EN, VI |
@@ -650,7 +658,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-331"></a>331 | eBay / Poshmark / Depop Seller Profit Calculator | Idea | Not built |
 | <a id="idea-332"></a>332 | Print-on-Demand (POD) Shirt & Merch Profit Calculator | [Covered](../src/apps/pod-profit-calculator/meta.ts) — Covered by the shipped POD profit calculator | EN, VI in existing tool |
 | <a id="idea-333"></a>333 | App Store / Google Play 15% vs. 30% Net Revenue Calculator | Idea | Not built |
-| <a id="idea-334"></a>334 | ROAS, CPA & Ad Spend Break-Even Calculator | Idea | Not built |
+| <a id="idea-334"></a>334 | ROAS, CPA & Ad Spend Break-Even Calculator | [Covered](../src/apps/roas-cpa-breakeven-calculator/meta.ts) — DTC/SaaS break-even ROAS, max CPA, profit curve SVG & CVR×CPC sensitivity matrix | EN, VI |
 | <a id="idea-335"></a>335 | CPM / CPC / CTR Marketing Funnel Calculator | [Covered](../src/apps/marketing-funnel-calculator/meta.ts) — Covered by the shipped Marketing funnel calculator | EN, VI in existing tool |
 | <a id="idea-336"></a>336 | A/B Test Statistical Significance & Sample Size Calculator | Idea | Not built |
 | <a id="idea-337"></a>337 | Email List ROI & Newsletter Sponsorship Rate Calculator | Idea | Not built |
@@ -701,13 +709,13 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-377"></a>377 | US Cups/Ounces to Metric Grams Ingredient Converter | [Covered](../src/apps/cups-to-grams-converter/meta.ts) — Covered by the shipped Cups to grams converter | EN, VI in existing tool |
 | <a id="idea-378"></a>378 | Oven Temperature (F/C/Gas Mark) & Air Fryer Time Converter | [Covered](../src/apps/oven-temp-converter/meta.ts) — Covered by the shipped Oven & air fryer converter | EN, VI in existing tool |
 | <a id="idea-379"></a>379 | Turkey / Roast Meat Thawing & Cooking Time Calculator | Idea | Not built |
-| <a id="idea-380"></a>380 | Cocktail Batch & Party Punch Scaler | Idea | Not built |
+| <a id="idea-380"></a>380 | Cocktail Batch & Party Punch Scaler | [Covered](../src/apps/cocktail-batch-party-scaler/meta.ts) — Pre-dilution ABV/Brix/acid math, bottle/citrus/ice prep lists & stacked dispenser SVG | EN, VI |
 | <a id="idea-381"></a>381 | Paint Gallons Needed by Wall Area & Coats Calculator | [Covered](../src/apps/paint-calculator/meta.ts) — room/custom-wall cutouts, texture coverage, primer, optimal can-mix cost optimizer, SVG elevation, CSV export | EN, VI |
 | <a id="idea-382"></a>382 | Flooring, Tile & Grout Area + Waste Calculator | Idea | Not built |
 | <a id="idea-383"></a>383 | Concrete Bags & Cubic Yards Slab Calculator | [Covered](../src/apps/concrete-calculator/meta.ts) — Covered by the shipped Concrete calculator | EN, VI in existing tool |
 | <a id="idea-384"></a>384 | Mulch, Gravel & Topsoil Volume Calculator | Idea | Not built |
 | <a id="idea-385"></a>385 | Fence Post, Rail & Picket Material Estimator | [Covered](../src/apps/fence-material-estimator/meta.ts) — multi-run perimeter & gates, cylinder-minus-post concrete bags, BOM pricing, SVG bay elevation, CSV export | EN, VI |
-| <a id="idea-386"></a>386 | Deck Board & Joist Spacing Calculator | Idea | Not built |
+| <a id="idea-386"></a>386 | Deck Board & Joist Spacing Calculator | [Covered](../src/apps/deck-board-joist-calculator/meta.ts) — Rect/L-shape deck board, joist, fastener & concrete BOM with scaled SVG blueprint | EN, VI |
 | <a id="idea-387"></a>387 | Wallpaper Rolls Needed (with Pattern Repeat) Calculator | Idea | Not built |
 | <a id="idea-388"></a>388 | Air Conditioner BTU Room Size Calculator | [Covered](../src/apps/ac-btu-calculator/meta.ts) — Covered by the shipped AC BTU calculator | EN, VI in existing tool |
 | <a id="idea-389"></a>389 | Electricity Cost & Appliance kWh Usage Calculator | Idea | Not built |
@@ -792,7 +800,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-458"></a>458 | Mechanical Keyboard Key Rollover & Ghosting Tester | [Covered](../src/apps/keyboard-rollover-tester/meta.ts) — ANSI/TKL/60% matrix, NKRO/chatter detector & QA report | EN, VI |
 | <a id="idea-459"></a>459 | Gamepad / Controller Stick Drift & Deadzone Tester | Idea | Not built |
 | <a id="idea-460"></a>460 | Monitor Dead Pixel & Backlight Bleed Fullscreen Tester | [Covered](../src/apps/monitor-pixel-bleed-tester/meta.ts) — 12-pattern fullscreen QA suite, 3×3 defect map & report export | EN, VI |
-| <a id="idea-461"></a>461 | Screen Refresh Rate (Hz) & Frame Skipping Visual Test | Idea | Not built |
+| <a id="idea-461"></a>461 | Screen Refresh Rate (Hz) & Frame Skipping Visual Test | [Covered](../src/apps/screen-refresh-rate-tester/meta.ts) — rAF Hz/jitter/drop analyzer, canvas motion clarity bench & telemetry SVG graph | EN, VI |
 | <a id="idea-462"></a>462 | Screen Resolution, Viewport & Pixel Density (PPI) Detector | Idea | Not built |
 | <a id="idea-463"></a>463 | Browser Touch & Multi-Touch Digitizer Tester | Idea | Not built |
 | <a id="idea-464"></a>464 | Chess Clock / Two-Player Board Game Timer (Fischer/Bronstein) | [Covered](../src/apps/chess-clock/meta.ts) — Covered by the shipped two-player chess clock (Fischer increment, Bronstein & Simple Delay, Web Audio click, keyboard shortcuts & 6 presets). | EN, VI in existing tool |

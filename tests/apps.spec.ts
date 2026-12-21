@@ -1885,6 +1885,47 @@ test('spaced repetition flashcards renders SM-2 study deck and forecast SVG', as
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('SM-2');
 });
+test('deck board joist calculator renders blueprint SVG and framing BOM', async ({ page }) => {
+  await open(page, '/deck-board-joist-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Joist');
+});
+test('text code diff checker renders split diff view and minimap SVG', async ({ page }) => {
+  await open(page, '/text-code-diff-checker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Side-by-Side');
+});
+test('roas cpa breakeven calculator renders profit curve SVG and KPIs', async ({ page }) => {
+  await open(page, '/roas-cpa-breakeven-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('ROAS');
+});
+test('cocktail batch party scaler renders dispenser SVG and ABV readout', async ({ page }) => {
+  await open(page, '/cocktail-batch-party-scaler');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Margarita');
+  await expect(page.locator('body')).toContainText('ABV');
+});
+test('neumorphism shadow generator renders light vector SVG and CSS output', async ({ page }) => {
+  await open(page, '/neumorphism-shadow-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('box-shadow');
+});
+test('html heading outline extractor renders distribution SVG and TOC export', async ({ page }) => {
+  await open(page, '/html-heading-outline-extractor');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Markdown TOC');
+});
+test('bill of sale pdf generator renders legal words preview and vehicle sample', async ({ page }) => {
+  await open(page, '/bill-of-sale-pdf-generator');
+  await expect(page.locator('body')).toContainText('Twelve thousand four hundred fifty');
+  await expect(page.locator('body')).toContainText('Alex Morgan');
+});
+test('screen refresh rate tester renders telemetry SVG and canvas bench', async ({ page }) => {
+  await open(page, '/screen-refresh-rate-tester');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Hz');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
