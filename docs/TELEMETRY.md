@@ -4,9 +4,9 @@ Canonical portfolio telemetry checklist: <https://github.com/RunLumi/telemetry/b
 
 ## Current behavior in this repo
 
-- **Tool routes stay private:** No app backend, tracking pixels, third-party runtime resources, or network transmission of user inputs are allowed on tool routes.
-- **Directory landing page:** As documented in [AGENTS.md](../AGENTS.md), the `/webapps/` directory landing page may load the approved Google Analytics property (`G-V8Y0WNBFML`) for page views only, with a visible privacy disclosure. Never load it on tool routes.
-- **Browser privacy signals:** Honor Global Privacy Control (GPC) and Do Not Track (DNT).
+- **Inputs stay private:** No app backend or network transmission of tool inputs, files, or outputs. The approved Google Analytics property (`G-V8Y0WNBFML`) loads on every public HTML page under `/webapps/`, including tool routes, for page views only. The visible disclosure states that Google may use cookies and process device and usage data.
+- **Page data:** Analytics page locations and referrers omit query and fragment values. Do not send tool inputs, files, outputs, or custom usage events to Google Analytics.
+- **Browser privacy signals:** Do not load Google Analytics when Global Privacy Control (GPC) or Do Not Track (DNT) is enabled.
 
 ## If adopting RunLumi first-party telemetry
 
