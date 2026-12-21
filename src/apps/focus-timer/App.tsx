@@ -8,7 +8,9 @@ export default function App({ ui, common }: AppProps) {
   const [work, setWork] = useState('25');
   const [rest, setRest] = useState('5');
   const [pause, setPause] = useState(false);
-  const valid = [work, rest].every((n) => Number.isInteger(+n) && +n >= 1 && +n <= 180);
+  // A field is usable when it holds a whole number of minutes from 1 to 180.
+  const badMinutes = (n: string) => !(Number.isInteger(+n) && +n >= 1 && +n <= 180);
+  const valid = !badMinutes(work) && !badMinutes(rest);
   const duration = valid ? Number(pause ? rest : work) * 60000 : 60000;
   const clock = useClock(duration);
   const remaining = time(Math.ceil((duration - clock.elapsed) / 1000));
@@ -39,6 +41,8 @@ export default function App({ ui, common }: AppProps) {
                 max={180}
                 disabled={locked}
                 value={i ? rest : work}
+                aria-invalid={badMinutes(i ? rest : work)}
+                aria-describedby={badMinutes(i ? rest : work) ? 'session-error' : undefined}
                 onChange={(e) => {
                   clock.reset();
                   (i ? setRest : setWork)(e.target.value);
@@ -68,7 +72,11 @@ export default function App({ ui, common }: AppProps) {
             </button>
           ))}
         </div>
-        {!valid && <p role="alert">{ui.errorRange}</p>}
+        {!valid && (
+          <p id="session-error" role="alert">
+            {ui.errorRange}
+          </p>
+        )}
         <p>{ui.note}</p>
       </div>
       <div className="panel timer">

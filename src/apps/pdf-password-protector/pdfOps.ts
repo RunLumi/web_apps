@@ -5,6 +5,7 @@ import {
   type PdfPermissions,
   type VerifyPasswordResult,
 } from './encryptPdf';
+import { randomBytes16 } from './secureRandom.ts';
 
 export const SAMPLE_PDF_FILENAME = 'confidential-services-agreement-sample.pdf';
 
@@ -52,18 +53,6 @@ function classifyError(err: unknown): PdfOpsError {
     return new PdfOpsError('corrupt', 'PDF file appears invalid or corrupted.');
   }
   return new PdfOpsError('failed', 'Failed to process PDF.');
-}
-
-function randomBytes16(): Uint8Array {
-  const out = new Uint8Array(16);
-  if (typeof globalThis.crypto !== 'undefined' && globalThis.crypto.getRandomValues) {
-    globalThis.crypto.getRandomValues(out);
-    return out;
-  }
-  for (let i = 0; i < 16; i++) {
-    out[i] = Math.floor(Math.random() * 256);
-  }
-  return out;
 }
 
 export async function inspectPdfBytes(bytes: Uint8Array): Promise<PdfBasicInfo> {

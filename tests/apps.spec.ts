@@ -49,7 +49,9 @@ test('keyboard search, saved apps, layout and navigation work across reloads', a
   await page.locator('.bookmark').click();
   await page.locator('header').getByRole('link', { name: 'Saved apps' }).click();
   await expect(page.locator('.empty')).toContainText('No saved apps yet');
-  await page.locator('header').getByRole('link', { name: 'Tiếng Việt' }).click();
+  // With four locales the header shows a language dialog instead of inline links.
+  await page.locator('header [data-lang-picker]').click();
+  await page.locator('#languages').getByRole('link', { name: 'Tiếng Việt' }).click();
   await page.getByRole('searchbox').fill('ca phe');
   await expect(
     page
@@ -3367,5 +3369,6 @@ test('Italian coffee recipe prints half-step ratios with a decimal comma', async
   await open(page, '/it/pour-over-coffee');
   await page.getByLabel('Acqua per grammo (g)').focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('h2').first()).toContainText('1∶16,5');
+  // With four locales the header shows a language dialog first, so match the recipe heading by its ratio.
+  await expect(page.locator('h2', { hasText: '1∶16,5' })).toBeVisible();
 });
