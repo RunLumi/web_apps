@@ -2212,6 +2212,55 @@ test('pdf slide notes interleaver renders sequence strip SVG and demo deck butto
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Interleave');
 });
+
+test('Polyrhythm visualizer & audio loop player renders polygon ring and step matrix', async ({ page }) => {
+  await open(page, '/polyrhythm-visualizer-player');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Tap tempo');
+});
+
+test('CSS spinner & skeleton builder renders live preview and export tabs', async ({ page }) => {
+  await open(page, '/css-spinner-skeleton-builder');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Skeleton Screens (6)');
+});
+
+test('Sleep cycle calculator renders ideal sleep windows and cycle wave', async ({ page }) => {
+  await open(page, '/sleep-cycle-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Ideal sleep windows');
+});
+
+test('Heart rate zones calculator renders Karvonen and Max HR charts', async ({ page }) => {
+  await open(page, '/heart-rate-zones-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Karvonen (HRR)');
+});
+
+test('PX to REM/EM/VW converter switches to fluid clamp curve chart', async ({ page }) => {
+  await open(page, '/px-rem-em-vw-converter');
+  await page.getByRole('tab', { name: /Fluid clamp/i }).click();
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('clamp(');
+});
+
+test('Batch photo watermark adder renders preview canvas and presets', async ({ page }) => {
+  await open(page, '/batch-photo-watermark-adder');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Diagonal Proof Tile');
+});
+
+test('Novel word goal pacer renders forecast chart and presets', async ({ page }) => {
+  await open(page, '/novel-word-goal-pacer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('NaNoWriMo 50k');
+});
+
+test('Cover letter PDF exporter renders templates and keyword checker', async ({ page }) => {
+  await open(page, '/cover-letter-pdf-exporter');
+  await expect(page.locator('body')).toContainText('Modern Sans Minimal');
+  await expect(page.locator('body')).toContainText('Download PDF');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
