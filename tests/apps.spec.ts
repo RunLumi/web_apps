@@ -2645,6 +2645,54 @@ test('Acronym & backronym generator renders cadence chart and starter presets', 
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Backronym Builder');
 });
+
+test('Engineering unit converter suite renders magnitude chart and all-units matrix', async ({ page }) => {
+  await open(page, '/engineering-unit-converter-suite');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('All-units instant matrix');
+});
+
+test('Quick sketch whiteboard pad renders demo flow SVG and drawing tools', async ({ page }) => {
+  await open(page, '/quick-sketch-whiteboard-pad');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Hand-Drawn Rough');
+});
+
+test('Newsletter ROI & sponsor calculator renders pricing chart and rate card', async ({ page }) => {
+  await open(page, '/newsletter-roi-sponsor-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Creator Rate Card');
+});
+
+test('Electricity kWh calculator renders cost breakdown chart and wattage library', async ({ page }) => {
+  await open(page, '/electricity-appliance-kwh-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Typical 2BR Apartment');
+});
+
+test('Mouse double-click & scroll tester renders gap timeline and encoder pad', async ({ page }) => {
+  await open(page, '/mouse-double-click-scroll-tester');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Bounce Fault Threshold');
+});
+
+test('Audio waveform image exporter renders live canvas and waveform styles', async ({ page }) => {
+  await open(page, '/audio-waveform-image-exporter');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Radial Circular Ring');
+});
+
+test('Restaurant bill & tip splitter renders breakdown chart and itemized split', async ({ page }) => {
+  await open(page, '/restaurant-bill-tip-splitter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Friday Group Dinner');
+});
+
+test('Alignment chart maker renders starter 3x3 grid and themes', async ({ page }) => {
+  await open(page, '/alignment-chart-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Dark Parchment');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

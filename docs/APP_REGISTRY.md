@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 380 |
+| Published apps | 388 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 380 |
-| Ideas without a mapped shipped app | 120 |
+| Ideas related to shipped apps | 388 |
+| Ideas without a mapped shipped app | 112 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -407,6 +407,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Add prefix / suffix to every line in bulk | [/bulk-line-prefix-suffix](https://runlumi.app/webapps/bulk-line-prefix-suffix) · [manifest](../src/apps/bulk-line-prefix-suffix/meta.ts) | Text & writing | Published | EN, VI | [#258](#idea-258) |
 | Cold email reading-grade & jargon trimmer | [/cold-email-readability-trimmer](https://runlumi.app/webapps/cold-email-readability-trimmer) · [manifest](../src/apps/cold-email-readability-trimmer/meta.ts) | Text & writing | Published | EN, VI | [#289](#idea-289) |
 | Acronym & backronym idea combiner | [/acronym-backronym-generator](https://runlumi.app/webapps/acronym-backronym-generator) · [manifest](../src/apps/acronym-backronym-generator/meta.ts) | Text & writing | Published | EN, VI | [#293](#idea-293) |
+| Unit converter suite | [/engineering-unit-converter-suite](https://runlumi.app/webapps/engineering-unit-converter-suite) · [manifest](../src/apps/engineering-unit-converter-suite/meta.ts) | Converters | Published | EN, VI | [#447](#idea-447) |
+| Offline quick sketch & whiteboard pad | [/quick-sketch-whiteboard-pad](https://runlumi.app/webapps/quick-sketch-whiteboard-pad) · [manifest](../src/apps/quick-sketch-whiteboard-pad/meta.ts) | Design & CSS | Published | EN, VI | [#498](#idea-498) |
+| Email list ROI & newsletter sponsorship rate calculator | [/newsletter-roi-sponsor-calculator](https://runlumi.app/webapps/newsletter-roi-sponsor-calculator) · [manifest](../src/apps/newsletter-roi-sponsor-calculator/meta.ts) | Calculators | Published | EN, VI | [#337](#idea-337) |
+| Electricity cost & appliance kWh usage calculator | [/electricity-appliance-kwh-calculator](https://runlumi.app/webapps/electricity-appliance-kwh-calculator) · [manifest](../src/apps/electricity-appliance-kwh-calculator/meta.ts) | Calculators | Published | EN, VI | [#389](#idea-389) |
+| Mouse double-click fault & scroll wheel tester | [/mouse-double-click-scroll-tester](https://runlumi.app/webapps/mouse-double-click-scroll-tester) · [manifest](../src/apps/mouse-double-click-scroll-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#456](#idea-456) |
+| Audio waveform / spectrum image exporter | [/audio-waveform-image-exporter](https://runlumi.app/webapps/audio-waveform-image-exporter) · [manifest](../src/apps/audio-waveform-image-exporter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#138](#idea-138) |
+| Tip & group restaurant bill splitter | [/restaurant-bill-tip-splitter](https://runlumi.app/webapps/restaurant-bill-tip-splitter) · [manifest](../src/apps/restaurant-bill-tip-splitter/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#340](#idea-340) |
+| Alignment chart (3×3) image maker | [/alignment-chart-maker](https://runlumi.app/webapps/alignment-chart-maker) · [manifest](../src/apps/alignment-chart-maker/meta.ts) | Images & graphics | Published | EN, VI | [#95](#idea-95) |
 
 ## Idea backlog
 
@@ -522,7 +530,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-92"></a>92 | Discord Sticker & Server Icon Resizer | Idea | Not built |
 | <a id="idea-93"></a>93 | Meme Generator (Zero Watermark, Local Upload) | [Covered](../src/apps/meme-generator/meta.ts) — 6 procedural templates, draggable text layers, header caption bars & 2x local export | EN, VI |
 | <a id="idea-94"></a>94 | Tier List Maker (Export PNG + Save JSON) | [Covered](../src/apps/tier-list-maker/meta.ts) — Drag-and-drop & keyboard tier ranking, image/text cards, JSON backup & zero-watermark PNG | EN, VI |
-| <a id="idea-95"></a>95 | Alignment Chart (3x3) Image Maker | Idea | Not built |
+| <a id="idea-95"></a>95 | Alignment Chart (3x3) Image Maker | [Covered](../src/apps/alignment-chart-maker/meta.ts) — 2×2/3×3/5×5 grids, 6 themes, drag/swap mode, monogram/photo tiles, JSON & 2× PNG export | EN, VI |
 | <a id="idea-96"></a>96 | Custom Bingo Card Image & PDF Generator | [Covered](../src/apps/custom-bingo-card-generator/meta.ts) — Custom words & 1–75/1–90 numbers, seeded decks, live caller, dab preview & lazy pdf-lib | EN, VI |
 | <a id="idea-97"></a>97 | Printable Flashcard Sheet Image Maker | Idea | Not built |
 | <a id="idea-98"></a>98 | Stereogram / Halftone Dot Effect Image Generator | [Covered](../src/apps/halftone-dot-effect-generator/meta.ts) — Mono/duotone/4-plate CMYK rosette (15°/75°/0°/45°), Bayer dither & vector SVG | EN, VI |
@@ -570,7 +578,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-135"></a>135 | Hearing Frequency Range Self-Test (20Hz–20kHz) | [Covered](../src/apps/hearing-frequency-range-test/meta.ts) — Safety-capped Web Audio sine sweep, L/R ear pan, spectrum & age benchmark SVGs | EN, VI |
 | <a id="idea-136"></a>136 | Microphone Input Test & Live Decibel Meter | [Covered](../src/apps/microphone-decibel-meter/meta.ts) — Live mic + demo preview, dBFS VU & history SVGs, FFT spectrum, diagnostics & CSV log | EN, VI |
 | <a id="idea-137"></a>137 | Webcam Resolution, FPS & Lighting Checker | Idea | Not built |
-| <a id="idea-138"></a>138 | Audio Waveform / Spectrum Image Exporter | Idea | Not built |
+| <a id="idea-138"></a>138 | Audio Waveform / Spectrum Image Exporter | [Covered](../src/apps/audio-waveform-image-exporter/meta.ts) — 5 styles incl. radial ring, local audio decode, 3 demo tracks, SVG & 2× PNG export | EN, VI |
 | <a id="idea-139"></a>139 | Music Key & Scale Chord Finder (Interactive Piano) | [Covered](../src/apps/music-scale-chord-finder/meta.ts) — 2-octave playable piano SVG, 14 scales, chords & Circle of Fifths | EN, VI |
 | <a id="idea-140"></a>140 | Guitar Fretboard Scale & Chord Visualizer | [Covered](../src/apps/guitar-fretboard-visualizer/meta.ts) — interactive SVG fretboard with 12 scales, 11 chords, 7 tunings, position windows, and Web Audio plucking | EN, VI |
 | <a id="idea-141"></a>141 | Circle of Fifths Interactive Explorer | [Covered](../src/apps/circle-of-fifths-explorer/meta.ts) — 3-ring SVG wheel, diatonic wedge, Web Audio synth, piano keyboard & 6 chord progressions | EN, VI |
@@ -789,10 +797,10 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-334"></a>334 | ROAS, CPA & Ad Spend Break-Even Calculator | [Covered](../src/apps/roas-cpa-breakeven-calculator/meta.ts) — DTC/SaaS break-even ROAS, max CPA, profit curve SVG & CVR×CPC sensitivity matrix | EN, VI |
 | <a id="idea-335"></a>335 | CPM / CPC / CTR Marketing Funnel Calculator | [Covered](../src/apps/marketing-funnel-calculator/meta.ts) — Covered by the shipped Marketing funnel calculator | EN, VI in existing tool |
 | <a id="idea-336"></a>336 | A/B Test Statistical Significance & Sample Size Calculator | [Covered](../src/apps/ab-test-significance-calculator/meta.ts) — Frequentist Z-test, Bayesian P(B>A), Wilson CI, SRM alert, sample size planner & bell-curve SVGs | EN, VI |
-| <a id="idea-337"></a>337 | Email List ROI & Newsletter Sponsorship Rate Calculator | Idea | Not built |
+| <a id="idea-337"></a>337 | Email List ROI & Newsletter Sponsorship Rate Calculator | [Covered](../src/apps/newsletter-roi-sponsor-calculator/meta.ts) — Creator rate card w/ Apple MPP haircut, Sponsor ROI evaluator, 12m growth SVG & CSV | EN, VI |
 | <a id="idea-338"></a>338 | YouTube AdSense & Sponsorship Revenue Estimator | [Covered](../src/apps/youtube-revenue-estimator/meta.ts) — 12 niche RPM benchmarks, Shorts/sponsors/memberships, seasonality chart, goal solver & CSV | EN, VI |
 | <a id="idea-339"></a>339 | VAT / GST / Sales Tax Inclusive & Exclusive Calculator | [Covered](../src/apps/vat-gst-tax-calculator/meta.ts) — Net↔Gross, presets, stacked tax & multi-line invoice CSV | EN, VI |
-| <a id="idea-340"></a>340 | Tip & Group Restaurant Bill Splitter (Tax + Itemized) | Idea | Not built |
+| <a id="idea-340"></a>340 | Tip & Group Restaurant Bill Splitter (Tax + Itemized) | [Covered](../src/apps/restaurant-bill-tip-splitter/meta.ts) — Exact zero-drift BigInt allocation, itemized shared dishes, 7 currencies & breakdown SVG | EN, VI |
 | <a id="idea-341"></a>341 | Roommate Rent Splitter by Room Size & Amenities | [Covered](../src/apps/roommate-rent-splitter/meta.ts) — Hybrid/area/equal split, couple weighting, exact penny reconciliation & floor SVG | EN, VI |
 | <a id="idea-342"></a>342 | Trip & Group Expense Settlement Calculator (Who Owes Whom) | [Covered](../src/apps/expense-splitter/meta.ts) — Covered by the shipped cent-exact group expense splitter (subset splits, greedy minimum transfers & CSV summary). | EN, VI in existing tool |
 | <a id="idea-343"></a>343 | 50/30/20 Monthly Budget Allocator (LocalStorage) | Idea | Not built |
@@ -846,7 +854,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-386"></a>386 | Deck Board & Joist Spacing Calculator | [Covered](../src/apps/deck-board-joist-calculator/meta.ts) — Rect/L-shape deck board, joist, fastener & concrete BOM with scaled SVG blueprint | EN, VI |
 | <a id="idea-387"></a>387 | Wallpaper Rolls Needed (with Pattern Repeat) Calculator | [Covered](../src/apps/wallpaper-roll-calculator/meta.ts) — Straight/half-drop repeat strip math, multi-wall openings & elevation SVGs | EN, VI |
 | <a id="idea-388"></a>388 | Air Conditioner BTU Room Size Calculator | [Covered](../src/apps/ac-btu-calculator/meta.ts) — Covered by the shipped AC BTU calculator | EN, VI in existing tool |
-| <a id="idea-389"></a>389 | Electricity Cost & Appliance kWh Usage Calculator | Idea | Not built |
+| <a id="idea-389"></a>389 | Electricity Cost & Appliance kWh Usage Calculator | [Covered](../src/apps/electricity-appliance-kwh-calculator/meta.ts) — 27-item wattage library, standby & TOU tariffs, upgrade payback, CO₂e & SVGs | EN, VI |
 | <a id="idea-390"></a>390 | Solar Panel Array, Battery Bank & Inverter Sizer | [Covered](../src/apps/solar-system-sizer/meta.ts) — AC/DC load audit, LiFePO4/AGM/Gel DoD, MPPT 1.25× sizing, surge check, SVG block diagram, CSV BOM | EN, VI |
 | <a id="idea-391"></a>391 | Rainwater Harvesting Roof Catchment Estimator | [Covered](../src/apps/rainwater-catchment-calculator/meta.ts) — Roof plan-area physics, first-flush, 12-month cistern sim & 2 hydrology SVGs | EN, VI |
 | <a id="idea-392"></a>392 | Drip Irrigation Emitter Flow & Runtime Calculator | [Covered](../src/apps/drip-irrigation-calculator/meta.ts) — Covered by the shipped drip irrigation flow & runtime calculator (imperial/metric, multi-group zones, pipe capacity warning & CSV). | EN, VI in existing tool |
@@ -909,7 +917,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-444"></a>444 | LaTeX Equation Live Previewer & PNG/SVG Exporter | Idea | Not built |
 | <a id="idea-445"></a>445 | Truth Table Generator for Boolean Logic Expressions | [Covered](../src/apps/boolean-truth-table-generator/meta.ts) — Quine-McCluskey SOP, Gray K-Map (2–4 vars), equivalence check & CSV/MD/LaTeX | EN, VI |
 | <a id="idea-446"></a>446 | Venn Diagram (2-Set & 3-Set) SVG Maker | [Covered](../src/apps/venn-diagram-svg-maker/meta.ts) — 2/3-set Venn + proportional Euler solver, 6 palettes, set-theory stats & SVG/PNG export | EN, VI |
-| <a id="idea-447"></a>447 | Unit Converter Suite (Length/Mass/Volume/Pressure/Torque/Energy) | Idea | Not built |
+| <a id="idea-447"></a>447 | Unit Converter Suite (Length/Mass/Volume/Pressure/Torque/Energy) | [Covered](../src/apps/engineering-unit-converter-suite/meta.ts) — 9 NIST SP 811 categories / 78 units, instant matrix, log-scale SVG & CSV | EN, VI |
 | <a id="idea-448"></a>448 | Paper Size Comparator (A0–A8, B-Series, ANSI, Arch) | [Covered](../src/apps/paper-size-comparator/meta.ts) — 38 ISO/US/Arch/Photo sizes, proportional SVG overlay, DPI pixel & GSM weight calculator, CSV export | EN, VI |
 | <a id="idea-449"></a>449 | Sun Position, Golden Hour & Blue Hour Local Calculator | [Covered](../src/apps/golden-hour-calculator/meta.ts) — Covered by the shipped offline NOAA/Meeus sun position, golden hour & blue hour calculator (polar day/night safe, SVG elevation plot & hourly table). | EN, VI in existing tool |
 | <a id="idea-450"></a>450 | Moon Phase Calendar & Illumination Visualizer | [Covered](../src/apps/moon-phase-calendar/meta.ts) — Meeus lunar engine, SVG terminator disc & monthly calendar | EN, VI |
@@ -923,7 +931,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-453"></a>453 | Custom FPS Crosshair Previewer & Code Exporter | [Covered](../src/apps/fps-crosshair-generator/meta.ts) — 5-map contrast stage, CS2 share-code codec, Valorant profile & SVG overlay | EN, VI |
 | <a id="idea-454"></a>454 | Aim & Reaction Time (ms) Benchmark Test | [Covered](../src/apps/aim-reaction-time-benchmark/meta.ts) — Visual reaction ms + 30-target aim grid, log-normal bell SVG & CSV export | EN, VI |
 | <a id="idea-455"></a>455 | Click Speed Test (CPS — 1s/5s/10s) | [Covered](../src/apps/click-speed-cps-tester/meta.ts) — 1s–60s CPS/CPM/jitter/bounce analyzer, live ripple pad & CPS timeline SVG curve | EN, VI |
-| <a id="idea-456"></a>456 | Mouse Double-Click Fault & Scroll Wheel Tester | Idea | Not built |
+| <a id="idea-456"></a>456 | Mouse Double-Click Fault & Scroll Wheel Tester | [Covered](../src/apps/mouse-double-click-scroll-tester/meta.ts) — 5-button bounce detector, scroll glitch encoder test, demo traces & timeline SVGs | EN, VI |
 | <a id="idea-457"></a>457 | Mouse Polling Rate (Hz) Live Checker | [Covered](../src/apps/mouse-polling-rate-checker/meta.ts) — Coalesced pointermove capture, 125–8000 Hz traces, jitter histogram & time-series SVGs | EN, VI |
 | <a id="idea-458"></a>458 | Mechanical Keyboard Key Rollover & Ghosting Tester | [Covered](../src/apps/keyboard-rollover-tester/meta.ts) — ANSI/TKL/60% matrix, NKRO/chatter detector & QA report | EN, VI |
 | <a id="idea-459"></a>459 | Gamepad / Controller Stick Drift & Deadzone Tester | [Covered](../src/apps/gamepad-stick-drift-tester/meta.ts) — Gamepad API + simulator, 8-sector circularity ring SVG, deadzone & rumble test | EN, VI |
@@ -965,6 +973,6 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-495"></a>495 | Habit Streak Calendar & Contribution Heatmap (LocalStorage) | Idea | Not built |
 | <a id="idea-496"></a>496 | Eisenhower Priority Matrix Drag-and-Drop Board | [Covered](../src/apps/eisenhower-priority-matrix/meta.ts) — Drag/button Q1–Q4 matrix, focus-health donut SVG, undo/redo & JSON/MD/CSV backup | EN, VI |
 | <a id="idea-497"></a>497 | Weighted Decision Matrix (Pros/Cons Scorer — URL-Shareable) | [Covered](../src/apps/decision-matrix/meta.ts) — Covered by the shipped Weighted decision matrix | EN, VI in existing tool |
-| <a id="idea-498"></a>498 | Offline Excalidraw-Style Quick Sketch & Whiteboard Pad | Idea | Not built |
+| <a id="idea-498"></a>498 | Offline Excalidraw-Style Quick Sketch & Whiteboard Pad | [Covered](../src/apps/quick-sketch-whiteboard-pad/meta.ts) — 8 rough-ink vector tools, undo/redo, JSON backup, 23-element demo & SVG/2× PNG | EN, VI |
 | <a id="idea-499"></a>499 | Local Browser Clipboard Scratchpad & Sticky Notes | Idea | Not built |
 | <a id="idea-500"></a>500 | Client-Side Text Encryptor/Decryptor (AES-GCM Shareable Link) | [Covered](../src/apps/aes-gcm-text-encryptor/meta.ts) — Web Crypto PBKDF2 + AES-256-GCM binary envelope, #enc= link & entropy meter | EN, VI |
