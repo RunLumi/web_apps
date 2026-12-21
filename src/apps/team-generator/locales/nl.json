@@ -1,0 +1,33 @@
+{
+  "name": "Willekeurige teams",
+  "title": "Generator voor willekeurige teams voor klassen en groepen",
+  "summary": "Schud een lijst met namen in groepen van gelijke grootte.",
+  "description": "Plak een ledenlijst en kies hoeveel teams je nodig hebt. Schud lokaal, controleer de groepsgroottes en kopieer het resultaat zonder namen op te slaan.",
+  "keywords": "willekeurige teamgenerator personen groepen schudden verdelen klas leerlingen sport",
+  "steps": [
+    "Voer één persoon per regel in. Gebruik verschillende labels voor mensen met dezelfde naam.",
+    "Kies van 2 tot 50 teams, met maximaal het aantal deelnemers.",
+    "Genereer de teams en kopieer het resultaat voordat je dit tabblad sluit."
+  ],
+  "example": "Bij 11 personen en 3 teams krijgen twee teams vier leden en één team drie. Elke persoon komt precies één keer voor.",
+  "faqs": [
+    {
+      "q": "Worden teams samengesteld op basis van vaardigheid?",
+      "a": "Het schudden verdeelt alleen het aantal personen gelijk. Het houdt geen rekening met vaardigheid, rol of eerdere combinaties. Herhaalde namen tellen als afzonderlijke items."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Team ",
+    "people": "Personen",
+    "clear": "Wissen",
+    "tryExample": "Probeer het voorbeeld",
+    "onePerLine": "Eén naam per regel",
+    "repeatedNotice": "Herhaalde namen tellen apart mee.",
+    "numberOfTeams": "Aantal teams",
+    "errorRange": "Gebruik 2–1.000 personen en 2–50 teams. Elk team heeft minstens één persoon nodig.",
+    "shuffleAgain": "Opnieuw schudden",
+    "generateTeams": "Teams genereren",
+    "teamsHeading": "Teams",
+    "emptyNote": "Voer namen in of probeer het voorbeeld. Er wordt niets opgeslagen wanneer je dit tabblad sluit."
+  }
+}

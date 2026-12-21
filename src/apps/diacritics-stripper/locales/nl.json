@@ -1,0 +1,41 @@
+{
+  "name": "Diakritische tekens verwijderen",
+  "title": "Diakritische tekens en accenten verwijderen en tekst romaniseren in je browser",
+  "summary": "Verwijder accenten uit Vietnamese, Europese, Cyrillische en Griekse tekst of maak nette URL-slugs.",
+  "description": "Verwijder Unicode-diakritische tekens, vouw speciale Latijnse letters zoals đ en ł, breid ligaturen zoals ß, æ en ĳ uit, of romaniseer Cyrillische en Griekse tekst naar ASCII of URL-slugs, offline.",
+  "keywords": "accenten verwijderen diakritische tekens vietnamees ascii romaniseren slug unicode normaliseren",
+  "steps": [
+    "Plak of typ meertalige tekst tot 500.000 tekens.",
+    "Kies een modus (Diakritische tekens verwijderen, ASCII-romanisering of URL-slug) en zet het uitbreiden van ligaturen, kleine letters of het samenvoegen van spaties aan of uit.",
+    "Kopieer de opgeschoonde uitvoer of download die als platte tekstbestand."
+  ],
+  "example": "Als je „Đà Nẵng & Straße” (16 tekens) invoert in de modus Diakritische tekens verwijderen met uitgebreide ligaturen, ontstaat „Da Nang & Strasse” (4 gewijzigde tekens van 17 in totaal). Schakel je over naar de URL-slugmodus, dan wordt het „da-nang-strasse”.",
+  "faqs": [
+    {
+      "q": "Waarom verwijdert standaard Unicode NFD geen đ, ł of ø?",
+      "a": "Unicode NFD scheidt alleen combinerende accenttekens van de basisletter. Doorgestreepte of schuin doorgestreepte letters, zoals de Vietnamese đ, de Poolse ł en de Noorse ø, zijn één codepunt. Deze tool vouwt ze daarom expliciet naar d, l en o."
+    },
+    {
+      "q": "Wat is het verschil tussen de modi Diakritische tekens verwijderen, ASCII en URL-slug?",
+      "a": "De modus Diakritische tekens verwijderen haalt accenten weg, maar laat leestekens, symbolen en niet-Latijnse schriften staan. De ASCII-modus romaniseert ook Cyrillische en Griekse letters en verwijdert de overige niet-ASCII-symbolen. De URL-slugmodus maakt van elke regel kleine woorden met letters en cijfers, gescheiden door koppeltekens."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Te reinigen tekst",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholder": "Plak hier meertalige tekst…",
+    "modeLabel": "Uitvoermodus",
+    "modePlain": "Diakritische tekens verwijderen (symbolen behouden)",
+    "modeAscii": "ASCII-romanisering (Latijn + Cyrillisch/Grieks)",
+    "modeSlug": "URL-slug (kleine letters met koppeltekens)",
+    "expandLigatures": "Ligaturen uitbreiden (ß → ss, æ → ae, œ → oe, ĳ → ij)",
+    "lowercase": "Omzetten naar kleine letters",
+    "collapseSpaces": "Extra spaties samenvoegen",
+    "outputHeading": "Opgeschoonde tekst",
+    "changedChars": "gewijzigd",
+    "characters": "tekens",
+    "emptyPrompt": "Plak tekst om de diakritische tekens te verwijderen.",
+    "errorLimit": "De tekst is te lang (maximaal 500.000 tekens)."
+  }
+}

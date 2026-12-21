@@ -1,0 +1,74 @@
+{
+  "name": "Kopjes naar gram",
+  "title": "Amerikaanse kopjes en ons naar metrische grammen: omrekentool voor ingrediënten",
+  "summary": "Reken bak- en kookingrediënten om tussen Amerikaanse kopjes, eetlepels, theelepels, ons en gram.",
+  "description": "Reken bloem, suiker, boter, honing en 18 andere keukenbasics om tussen Amerikaanse kopjes, eetlepels, theelepels, vloeibare ons, milliliters, gram, kilogram, ons en pond, met de dichtheid per ingrediënt.",
+  "keywords": "kopjes naar gram omrekenen bakken bloem suiker boter ons naar gram ml eetlepels theelepels",
+  "steps": [
+    "Kies je bak- of kookingrediënt uit de lijst.",
+    "Voer een hoeveelheid in of tik op een snelknop met een breuk (1/4, 1/3, 1/2, 1, 2).",
+    "Kies de invoereenheid om de metrische grammen en alle gewichts- en volume-equivalenten te zien, en kopieer of download daarna de CSV-tabel."
+  ],
+  "example": "2 Amerikaanse kopjes bloem voor alle doeleinden zijn 240 g (8,47 oz of 473,18 mL), terwijl 1 Amerikaans kopje kristalsuiker 200 g is (7,05 oz of 236,59 mL).",
+  "faqs": [
+    {
+      "q": "Waarom wegen 1 kopje bloem en 1 kopje suiker een verschillend aantal gram?",
+      "a": "Kopjes meten volume, terwijl grammen massa meten. Omdat ingrediënten verschillende dichtheden hebben, weegt 1 Amerikaans kopje bloem voor alle doeleinden, met een lepel afgemeten en glad gestreken, 120 g. Dichtere kristalsuiker weegt 200 g en honing 340 g."
+    },
+    {
+      "q": "Welke kopmaat gebruikt deze omrekentool?",
+      "a": "Alle volumeomrekeningen gebruiken het Amerikaanse standaardkopje van 236,588 mL (16 eetlepels, 48 theelepels of 8 Amerikaanse vloeibare ons). Metrische kopjes die in Australië en Nieuw-Zeeland worden gebruikt, zijn 250 mL."
+    },
+    {
+      "q": "Hoe kan ik kopmaten zo goed mogelijk laten overeenkomen met gewichten in gram?",
+      "a": "Voor droge bloemsoorten: los de bloem eerst op, schep hem licht in het maatkopje en strijk hem glad met een rechte rand. Schep niet rechtstreeks uit de zak, want dan wordt de bloem aangedrukt en weegt hij te veel."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ingrediënt en hoeveelheid",
+    "ingredientLabel": "Ingrediënt",
+    "amountLabel": "Hoeveelheid",
+    "quickAmountsLabel": "Snelle hoeveelheden",
+    "unitLabel": "Van eenheid",
+    "referenceLabel": "Standaarddichtheid",
+    "referenceUnit": "1 Amerikaans kopje",
+    "densityNote": "Gebaseerd op 1 Amerikaans kopje = 236,6 mL (16 eetlepels). Het werkelijke gewicht verschilt iets door hoe stevig het ingrediënt is aangedrukt, of het gezeefd is en door de luchtvochtigheid.",
+    "errorRange": "Voer een positieve hoeveelheid in, tot 100.000.",
+    "metricGramsHeading": "Metrische grammen",
+    "allConversionsHeading": "Gewichts- en volume-equivalenten",
+    "colUnit": "Eenheid",
+    "colValue": "Omgerekend",
+    "unit_cup": "Amerikaanse kopjes (cup)",
+    "unit_tbsp": "Eetlepels (tbsp)",
+    "unit_tsp": "Theelepels (tsp)",
+    "unit_floz": "Vloeibare ons (fl oz)",
+    "unit_ml": "Milliliter (mL)",
+    "unit_g": "Gram (g)",
+    "unit_kg": "Kilogram (kg)",
+    "unit_oz": "Ons (oz)",
+    "unit_lb": "Pond (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "Bloem voor alle doeleinden",
+    "ing_bread_flour": "Broodbloem",
+    "ing_cake_flour": "Cakebloem",
+    "ing_whole_wheat_flour": "Volkorenbloem",
+    "ing_granulated_sugar": "Kristalsuiker",
+    "ing_brown_sugar": "Bruine suiker (aangedrukt)",
+    "ing_powdered_sugar": "Poedersuiker",
+    "ing_butter": "Boter",
+    "ing_water": "Water",
+    "ing_milk": "Volle melk",
+    "ing_heavy_cream": "Slagroom",
+    "ing_honey": "Honing",
+    "ing_maple_syrup": "Ahornsiroop",
+    "ing_olive_oil": "Olijfolie",
+    "ing_cocoa_powder": "Cacaopoeder",
+    "ing_rolled_oats": "Havermout",
+    "ing_white_rice": "Witte rijst (ongekookt)",
+    "ing_almond_flour": "Amandelmeel",
+    "ing_peanut_butter": "Pindakaas",
+    "ing_fine_salt": "Fijn zout",
+    "ing_kosher_salt": "Grof zout (koosjer)",
+    "ing_chocolate_chips": "Chocoladedruppels"
+  }
+}

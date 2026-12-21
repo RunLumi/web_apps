@@ -1,0 +1,33 @@
+{
+  "name": "Squadre casuali",
+  "title": "Generatore casuale di squadre per classi e gruppi",
+  "summary": "Mescola un elenco di nomi in gruppi di dimensioni uguali.",
+  "description": "Incolla l'elenco dei partecipanti e scegli quante squadre ti servono. Mescola in locale, controlla le dimensioni dei gruppi e copia il risultato senza salvare i nomi.",
+  "keywords": "generatore casuale squadre persone gruppi mescolare dividere classe studenti sport",
+  "steps": [
+    "Inserisci una persona per riga. Usa etichette diverse per le persone che hanno lo stesso nome.",
+    "Scegli da 2 a 50 squadre, fino al numero dei partecipanti.",
+    "Genera le squadre e copia il risultato prima di chiudere questa scheda."
+  ],
+  "example": "Con 11 persone e 3 squadre, due squadre hanno quattro membri e una ne ha tre. Ogni persona compare una sola volta.",
+  "faqs": [
+    {
+      "q": "Le squadre vengono composte in base alle capacità?",
+      "a": "Il mescolamento bilancia solo il numero di persone. Non tiene conto di abilità, ruoli o precedenti abbinamenti. I nomi ripetuti sono considerati voci separate."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Squadra ",
+    "people": "Persone",
+    "clear": "Cancella",
+    "tryExample": "Prova l'esempio",
+    "onePerLine": "Un nome per riga",
+    "repeatedNotice": "I nomi ripetuti sono conteggiati separatamente.",
+    "numberOfTeams": "Numero di squadre",
+    "errorRange": "Usa da 2 a 1.000 persone e da 2 a 50 squadre. Ogni squadra deve avere almeno una persona.",
+    "shuffleAgain": "Mescola di nuovo",
+    "generateTeams": "Genera squadre",
+    "teamsHeading": "Squadre",
+    "emptyNote": "Inserisci dei nomi o prova l'esempio. Quando chiudi questa scheda, nulla viene salvato."
+  }
+}
