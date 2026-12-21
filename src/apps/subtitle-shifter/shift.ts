@@ -1,3 +1,5 @@
+import { clipText } from '../../lib/text.ts';
+
 const stamp = /^(\d{2,4}):([0-5]\d):([0-5]\d)[,.](\d{3})$/;
 function parse(s: string) {
   const m = stamp.exec(s);
@@ -34,7 +36,8 @@ export function shift(s: string, offset: number) {
     if (!timing || !lines.length || lines.some((line) => line.includes('-->'))) throw Error('format');
     const start = parse(timing[1]) + offset;
     const end = parse(timing[2]) + offset;
-    if (end <= start) throw Error('format');
+    // Zero-length cues are valid SRT and are shifted like any other; only reversed cues are malformed.
+    if (end < start) throw Error('format');
     if (start < 0) {
       changes.push({
         id,
@@ -59,7 +62,7 @@ export function shift(s: string, offset: number) {
     clipped: changes.length - removed,
     removed,
     count: out.length,
-    preview: out.slice(0, 3).join('\n\n').slice(0, 1200),
+    preview: clipText(out.slice(0, 3).join('\n\n'), 1200),
     text: out.length ? out.join('\r\n\r\n') + '\r\n' : '',
   };
 }

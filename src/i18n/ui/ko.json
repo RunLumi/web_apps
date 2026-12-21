@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "웹 앱",
+    "skipToContent": "본문으로 건너뛰기",
+    "homeAria": "Lumi 웹 앱 홈",
+    "navAria": "탐색",
+    "privacy": "개인정보",
+    "privacyFooter": "개인정보",
+    "licenses": "라이선스",
+    "saved": "저장됨",
+    "savedApps": "저장한 앱",
+    "language": "언어",
+    "chooseLanguage": "언어 선택",
+    "searchLanguages": "언어 검색…",
+    "close": "닫기",
+    "tierLabels": {
+      "1": "주요 언어",
+      "2": "지역 언어",
+      "3": "국제 언어",
+      "4": "더 많은 언어"
+    },
+    "privacyDialog": {
+      "title": "무엇이 여기에 남나요?",
+      "p1": "파일, 텍스트, 계산 내용은 이 탭에만 남습니다. Lumi는 Cloudflare를 통해 사이트를 제공합니다. 페이지를 불러오면 IP 주소와 페이지 경로를 포함한 일반적인 웹 요청이 전송됩니다. 브라우저가 글로벌 개인정보 보호 제어(GPC) 또는 추적 금지(DNT) 신호를 보내지 않는 한, /webapps/의 모든 페이지는 Google Analytics로 방문을 집계합니다. 분석에 전달되는 페이지 URL에서는 쿼리 문자열과 프래그먼트 값을 제외합니다. Google은 쿠키를 사용하고 기기 및 사용 데이터를 처리할 수 있습니다.",
+      "p2": "로컬 저장소에는 저장한 앱 ID와 보기 방식 설정만 저장됩니다. 북마크를 해제하고 보기 설정을 초기화하거나 사이트 데이터를 지우면 삭제됩니다. 이 도메인의 다른 페이지도 같은 브라우저 저장소를 공유합니다.",
+      "p3": "공유 설정 링크에는 표시된 설정이 포함됩니다. 이 링크를 가진 사람은 누구나 설정을 볼 수 있습니다. 클립보드에 복사한 내용과 다운로드는 사용자가 직접 관리합니다."
+    }
+  },
+  "home": {
+    "heading": "일상 도구",
+    "title": "일상 작업을 위한 무료 브라우저 도구",
+    "tagline": "브라우저에서 바로 실행되는 무료 웹 앱입니다. 회원가입도, 업로드도 필요 없습니다.",
+    "categorySuffix": " 모든 작업은 무료로 내 브라우저에서 처리됩니다.",
+    "pageSuffix": " · 페이지 "
+  },
+  "directory": {
+    "allApps": "전체 앱",
+    "allAppsShort": "전체",
+    "searchLabel": "전체 앱 검색",
+    "searchPlaceholder": "앱 또는 작업 검색…",
+    "clearSearch": "검색어 지우기",
+    "categoriesAria": "카테고리",
+    "gridView": "격자 보기",
+    "listView": "목록 보기",
+    "savedApps": "저장한 앱",
+    "searchResults": "검색 결과",
+    "showAll": "모두 보기",
+    "indexError": "검색 색인을 불러올 수 없습니다.",
+    "retry": "다시 시도",
+    "noSavedTitle": "저장한 앱이 아직 없습니다",
+    "noSavedBody": "북마크를 선택하면 이 브라우저에 앱을 보관할 수 있습니다.",
+    "noResultsTitle": "일치하는 앱이 없습니다",
+    "noResultsBody": "더 짧은 검색어나 파일 형식을 입력해 보세요.",
+    "appsAria": "앱",
+    "showMore": "더 보기",
+    "prev": "이전",
+    "next": "다음"
+  },
+  "tool": {
+    "breadcrumbsAria": "경로 탐색",
+    "allApps": "전체 앱",
+    "enableJs": "이 앱을 사용하려면 자바스크립트를 켜세요.",
+    "processedLocally": "내 기기에서 처리됨",
+    "howToUse": "사용 방법",
+    "example": "예시",
+    "faq": "자주 묻는 질문",
+    "relatedApps": "관련 앱"
+  },
+  "controls": {
+    "copy": "복사",
+    "copied": "복사됨",
+    "copySettingsLink": "설정 링크 복사",
+    "copyManually": "직접 복사",
+    "download": "다운로드",
+    "start": "시작",
+    "pause": "일시정지",
+    "startAgain": "다시 시작",
+    "reset": "초기화",
+    "save": "저장",
+    "saved": "저장됨",
+    "saveApp": "앱 저장",
+    "removeFromSaved": "저장 목록에서 제거",
+    "saveError": "저장할 수 없습니다. 브라우저의 저장소 설정을 확인하세요."
+  },
+  "footer": {
+    "tagline": "브라우저 탭에서 바로 실행되는 개인정보 보호 중심의 로컬 우선 도구입니다. 회원가입도, 파일 업로드도 필요 없습니다.",
+    "toolsLabel": "도구",
+    "languagesCountLabel": "언어",
+    "localOnly": "로컬 우선",
+    "categoriesHeading": "카테고리",
+    "popularHeading": "추천 도구",
+    "resourcesHeading": "리소스",
+    "languagesHeading": "언어",
+    "moreLanguages": "더 많은 언어",
+    "sitemap": "사이트맵",
+    "localeSitemap": "언어별 사이트맵",
+    "lastBuilt": "최근 빌드",
+    "copyright": "Lumi Web Apps"
+  }
+}
