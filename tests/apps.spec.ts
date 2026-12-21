@@ -3220,6 +3220,46 @@ test('pdf-visual-diff-checker smoke', async ({ page }) => {
   await open(page, '/pdf-visual-diff-checker');
   await expect(page.locator('body')).toContainText('Load Sample PDF Pair');
 });
+
+test('pdf-target-size-compressor smoke', async ({ page }) => {
+  await open(page, '/pdf-target-size-compressor');
+  await expect(page.locator('body')).toContainText('Load Sample 4-Page PDF');
+});
+
+test('pdf-to-jpg-converter smoke', async ({ page }) => {
+  await open(page, '/pdf-to-jpg-converter');
+  await expect(page.locator('body')).toContainText('Load Sample 4-Page PDF');
+});
+
+test('pdf-to-transparent-png smoke', async ({ page }) => {
+  await open(page, '/pdf-to-transparent-png');
+  await expect(page.locator('body')).toContainText('Load Sample Stamp & Logo PDF');
+});
+
+test('pdf-text-redactor smoke', async ({ page }) => {
+  await open(page, '/pdf-text-redactor');
+  await expect(page.locator('body')).toContainText('Load Sample Confidential PDF');
+});
+
+test('pdf-embedded-image-extractor smoke', async ({ page }) => {
+  await open(page, '/pdf-embedded-image-extractor');
+  await expect(page.locator('body')).toContainText('Load Sample PDF with Images');
+});
+
+test('pdf-receipt-splitter smoke', async ({ page }) => {
+  await open(page, '/pdf-receipt-splitter');
+  await expect(page.locator('body')).toContainText('Load sample receipt scan PDF');
+});
+
+test('pdf-password-remover smoke', async ({ page }) => {
+  await open(page, '/pdf-password-remover');
+  await expect(page.locator('body')).toContainText('Load Sample Encrypted PDF');
+});
+
+test('pdf-password-protector smoke', async ({ page }) => {
+  await open(page, '/pdf-password-protector');
+  await expect(page.locator('body')).toContainText('Load Sample 2-Page PDF');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
