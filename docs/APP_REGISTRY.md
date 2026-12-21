@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 436 |
+| Published apps | 444 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 436 |
-| Ideas without a mapped shipped app | 64 |
+| Ideas related to shipped apps | 444 |
+| Ideas without a mapped shipped app | 56 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -463,6 +463,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Habit streak calendar & heatmap | [/habit-streak-heatmap](https://runlumi.app/webapps/habit-streak-heatmap) · [manifest](../src/apps/habit-streak-heatmap/meta.ts) | Timers & productivity | Published | EN, VI | [#495](#idea-495) |
 | Tabletop initiative & combat tracker | [/tabletop-initiative-tracker](https://runlumi.app/webapps/tabletop-initiative-tracker) · [manifest](../src/apps/tabletop-initiative-tracker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#466](#idea-466) |
 | Double-entry cashflow & runway sheet | [/cashflow-runway-sheet](https://runlumi.app/webapps/cashflow-runway-sheet) · [manifest](../src/apps/cashflow-runway-sheet/meta.ts) | Calculators & math | Published | EN, VI | [#350](#idea-350) |
+| Clothing & shoe size converter | [/clothing-shoe-size-converter](https://runlumi.app/webapps/clothing-shoe-size-converter) · [manifest](../src/apps/clothing-shoe-size-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#399](#idea-399) |
+| Coast FIRE & Barista FIRE calculator | [/coast-barista-fire-calculator](https://runlumi.app/webapps/coast-barista-fire-calculator) · [manifest](../src/apps/coast-barista-fire-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#309](#idea-309) |
+| Chrome extension icon set generator | [/chrome-extension-icon-generator](https://runlumi.app/webapps/chrome-extension-icon-generator) · [manifest](../src/apps/chrome-extension-icon-generator/meta.ts) | Images & graphics | Published | EN, VI | [#87](#idea-87) |
+| Touch typing speed (WPM) test | [/touch-typing-speed-test](https://runlumi.app/webapps/touch-typing-speed-test) · [manifest](../src/apps/touch-typing-speed-test/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#435](#idea-435) |
+| Resize image to exact KB | [/image-target-kb-compressor](https://runlumi.app/webapps/image-target-kb-compressor) · [manifest](../src/apps/image-target-kb-compressor/meta.ts) | Images & graphics | Published | EN, VI | [#57](#idea-57) |
+| 401(k) & SWR retirement simulator | [/retirement-swr-simulator](https://runlumi.app/webapps/retirement-swr-simulator) · [manifest](../src/apps/retirement-swr-simulator/meta.ts) | Calculators & math | Published | EN, VI | [#310](#idea-310) |
+| AVIF to JPG / PNG batch converter | [/avif-to-jpg-png-converter](https://runlumi.app/webapps/avif-to-jpg-png-converter) · [manifest](../src/apps/avif-to-jpg-png-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#54](#idea-54) |
+| Printable flashcard sheet maker | [/printable-flashcard-sheet-maker](https://runlumi.app/webapps/printable-flashcard-sheet-maker) · [manifest](../src/apps/printable-flashcard-sheet-maker/meta.ts) | Images & graphics | Published | EN, VI | [#97](#idea-97) |
 
 ## Idea backlog
 
@@ -537,10 +545,10 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-51"></a>51 | Bulk Image Compressor (JPG/PNG/WebP) | [Related](../src/apps/image-compressor/meta.ts) — Related; single-image JPEG/WebP export exists, batch remains unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-52"></a>52 | HEIC to JPG / PNG Offline Converter | Idea | Not built |
 | <a id="idea-53"></a>53 | WebP to PNG / JPG Batch Converter | [Covered](../src/apps/webp-batch-converter/meta.ts) — local batch WebP/PNG/JPG converter, alpha matte flattening, 5 resize modes, pure-TS CRC-32 stored ZIP download | EN, VI |
-| <a id="idea-54"></a>54 | AVIF to JPG / PNG Converter | Idea | Not built |
+| <a id="idea-54"></a>54 | AVIF to JPG / PNG Converter | [Covered](../src/apps/avif-to-jpg-png-converter/meta.ts) — ISOBMFF `ispe` parser, batch AVIF/PNG/JPG/WebP conversion, matte color, 5 resize modes, stored ZIP | EN, VI |
 | <a id="idea-55"></a>55 | PNG to Transparent ICO / Favicon Pack Generator | [Covered](../src/apps/png-to-ico-favicon-generator/meta.ts) — pure-TS multi-res PNG-in-ICO encoder, apple/android PNGs, webmanifest, HTML snippet, stored ZIP pack | EN, VI |
 | <a id="idea-56"></a>56 | Bulk Image Resizer by Pixels or Percentage | [Covered](../src/apps/bulk-image-resizer/meta.ts) — 6 resize modes, upscale guard, step-halving downscaler, savings SVG & pure-TS ZIP export | EN, VI |
-| <a id="idea-57"></a>57 | Resize Image to Exact KB (e.g., Under 50KB / 200KB) | Idea | Not built |
+| <a id="idea-57"></a>57 | Resize Image to Exact KB (e.g., Under 50KB / 200KB) | [Covered](../src/apps/image-target-kb-compressor/meta.ts) — binary-search JPEG/WebP quality + smart resize step-down, search log table, side-by-side preview | EN, VI |
 | <a id="idea-58"></a>58 | Passport & Visa Photo Cropper + 4x6 Print Sheet Maker | [Covered](../src/apps/passport-photo-cropper-sheet/meta.ts) — 10 country/visa specs, biometric guide canvas & 300/600 DPI 4×6/A4 sheet packer | EN, VI |
 | <a id="idea-59"></a>59 | Circle Profile Picture (PFP) Cropper with Border | [Covered](../src/apps/circle-pfp-cropper/meta.ts) — interactive Canvas circular crop with zoom/pan/rotate/flip, solid/gradient/ring borders, social previews, and PNG/WebP export | EN, VI |
 | <a id="idea-60"></a>60 | Instagram Carousel Seamless Image Splitter | [Covered](../src/apps/carousel-image-splitter/meta.ts) — Canvas seamless panorama splitter with aspect presets, cover/contain, seam overlap, live guides, and PNG/JPEG/WebP downloads | EN, VI |
@@ -570,7 +578,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-84"></a>84 | SVG Color Replacer & Bulk Recolorer | [Covered](../src/apps/svg-color-replacer/meta.ts) — Covered by the shipped context-aware SVG color replacer (hex/RGB/named, `currentColor`, grayscale, invert, atomic swap & safe Blob preview). | EN, VI in existing tool |
 | <a id="idea-85"></a>85 | SVG Path Visualizer & Coordinate Simplifier | [Covered](../src/apps/svg-path-visualizer-simplifier/meta.ts) — full SVG d parser, Bézier handles SVG, abs↔rel & RDP simplifier | EN, VI |
 | <a id="idea-86"></a>86 | App Store & Play Store App Icon Pack Resizer | Idea | Not built |
-| <a id="idea-87"></a>87 | Chrome Extension Icon Set Generator | Idea | Not built |
+| <a id="idea-87"></a>87 | Chrome Extension Icon Set Generator | [Covered](../src/apps/chrome-extension-icon-generator/meta.ts) — MV3 16–512 px + 96×96 Store guide, disabled grayscale icons, toolbar mockups, manifest & ZIP | EN, VI |
 | <a id="idea-88"></a>88 | Open Graph (OG) & Twitter Card Image Maker | [Covered](../src/apps/og-social-card-image-maker/meta.ts) — 6 editorial Canvas templates, 8 AAA palettes, safe zones & OG/Twitter meta tags | EN, VI |
 | <a id="idea-89"></a>89 | YouTube Thumbnail Safe-Zone & Size Checker | [Covered](../src/apps/youtube-thumbnail-safe-zone/meta.ts) — Dynamic timestamp & UI overlays, 4 feed mockups, A/B compare, 2MB compression & audit PNG | EN, VI |
 | <a id="idea-90"></a>90 | YouTube Banner Cross-Device Safe Area Previewer | Idea | Not built |
@@ -580,7 +588,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-94"></a>94 | Tier List Maker (Export PNG + Save JSON) | [Covered](../src/apps/tier-list-maker/meta.ts) — Drag-and-drop & keyboard tier ranking, image/text cards, JSON backup & zero-watermark PNG | EN, VI |
 | <a id="idea-95"></a>95 | Alignment Chart (3x3) Image Maker | [Covered](../src/apps/alignment-chart-maker/meta.ts) — 2×2/3×3/5×5 grids, 6 themes, drag/swap mode, monogram/photo tiles, JSON & 2× PNG export | EN, VI |
 | <a id="idea-96"></a>96 | Custom Bingo Card Image & PDF Generator | [Covered](../src/apps/custom-bingo-card-generator/meta.ts) — Custom words & 1–75/1–90 numbers, seeded decks, live caller, dab preview & lazy pdf-lib | EN, VI |
-| <a id="idea-97"></a>97 | Printable Flashcard Sheet Image Maker | Idea | Not built |
+| <a id="idea-97"></a>97 | Printable Flashcard Sheet Image Maker | [Covered](../src/apps/printable-flashcard-sheet-maker/meta.ts) — duplex long/short-edge mirror sheets, 4 grids, 5 themes, cut guides, 300 DPI PNG/SVG/print | EN, VI |
 | <a id="idea-98"></a>98 | Stereogram / Halftone Dot Effect Image Generator | [Covered](../src/apps/halftone-dot-effect-generator/meta.ts) — Mono/duotone/4-plate CMYK rosette (15°/75°/0°/45°), Bayer dither & vector SVG | EN, VI |
 | <a id="idea-99"></a>99 | Sprite Sheet Packer & CSS Coordinate Generator | [Covered](../src/apps/sprite-sheet-packer-generator/meta.ts) — Guillotine/Shelf/Grid packer, POT sizing, edge extrude & CSS/SCSS/JSON atlas | EN, VI |
 | <a id="idea-100"></a>100 | Sprite Sheet Slicer into Individual Frames | [Covered](../src/apps/sprite-sheet-slicer/meta.ts) — Cols/rows or px+margin slicing, pixel-art bot demo, FPS player, atlas.json & ZIP export | EN, VI |
@@ -817,8 +825,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-306"></a>306 | Student Loan Repayment & Refinance Calculator | [Covered](../src/apps/student-loan-refinance-calculator/meta.ts) — Multi-loan portfolio, Avalanche/Snowball vs refi, fee break-even, trajectory SVGs & CSV | EN, VI |
 | <a id="idea-307"></a>307 | Compound Interest & Investment Growth Visualizer | [Covered](../src/apps/compound-interest-visualizer/meta.ts) — real vs nominal growth, step-up & tax drag, ±2% bands, SVG stacked area chart, CSV export | EN, VI |
 | <a id="idea-308"></a>308 | FIRE (Financial Independence, Retire Early) Calculator | [Covered](../src/apps/fire-retirement-calculator/meta.ts) — Lean/Classic/Fat/Coast/Barista FIRE in real dollars, SVG crossover chart, and savings-rate table | EN, VI |
-| <a id="idea-309"></a>309 | Coast FIRE & Barista FIRE Calculator | Idea | Not built |
-| <a id="idea-310"></a>310 | 401(k) / Retirement Savings & Safe Withdrawal Rate Simulator | Idea | Not built |
+| <a id="idea-309"></a>309 | Coast FIRE & Barista FIRE Calculator | [Covered](../src/apps/coast-barista-fire-calculator/meta.ts) — Coast/Barista/Full FIRE milestones, real return, dual-curve trajectory SVG, 4 presets, CSV | EN, VI |
+| <a id="idea-310"></a>310 | 401(k) / Retirement Savings & Safe Withdrawal Rate Simulator | [Covered](../src/apps/retirement-swr-simulator/meta.ts) — IRS/catch-up caps, 2-tier match, 4-SWR fan curves SVG, contribution breakdown, ledger & CSV | EN, VI |
 | <a id="idea-311"></a>311 | Dollar-Cost Averaging (DCA) vs. Lump Sum Simulator | [Covered](../src/apps/dca-calculator/meta.ts) — Covered by the shipped DCA vs. lump sum simulator (4 deterministic market scenarios, cash APY, SVG dual-line chart & CSV export). | EN, VI in existing tool |
 | <a id="idea-312"></a>312 | Inflation Purchasing Power Calculator | [Covered](../src/apps/inflation-purchasing-power-calculator/meta.ts) — 1913–2025 US CPI-U & forward projection with SVG curve | EN, VI |
 | <a id="idea-313"></a>313 | Dividend Reinvestment (DRIP) Income Projector | [Covered](../src/apps/drip-dividend-projector/meta.ts) — quarterly DRIP vs cash simulation, Yield-on-Cost, dividend crossover, dual SVG chart, CSV export | EN, VI |
@@ -912,7 +920,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-396"></a>396 | Fuel Economy (MPG / L per 100km) & Road Trip Gas Splitter | [Covered](../src/apps/fuel-economy-trip-splitter/meta.ts) — road trip gas splitter, CO₂ estimate, exact economy converter, actual MPG log, and CSV export | EN, VI |
 | <a id="idea-397"></a>397 | EV Charging Time & Cost per Mile Calculator | [Covered](../src/apps/ev-charging-cost-calculator/meta.ts) — CC-CV taper simulator, AC/DC losses, gas parity & CO₂ delta | EN, VI |
 | <a id="idea-398"></a>398 | Moving Truck Size & Box Estimator | [Covered](../src/apps/moving-truck-box-estimator/meta.ts) — 5 home presets, 31-item room builder, boxes/supplies, 7 truck sizes, fill SVG, stairs time | EN, VI |
-| <a id="idea-399"></a>399 | Clothing & Shoe Size International Converter (US/EU/UK/JP) | Idea | Not built |
+| <a id="idea-399"></a>399 | Clothing & Shoe Size International Converter (US/EU/UK/JP) | [Covered](../src/apps/clothing-shoe-size-converter/meta.ts) — 8 apparel categories, US/UK/EU/IT/FR/JP/cm/in, dual ruler SVG, matrix table & copy card | EN, VI |
 | <a id="idea-400"></a>400 | Ring Size Printable & Diameter Converter | [Covered](../src/apps/ring-size-converter/meta.ts) — Covered by the shipped Ring size converter | EN, VI in existing tool |
 
 ### 9. Education, Math, Science & Reference Tools (401–450)
@@ -953,7 +961,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-432"></a>432 | BibTeX Formatter & Citation Key Cleaner | [Covered](../src/apps/bibtex-formatter-cleaner/meta.ts) — Hand-written lexer, smart key renamer, acronym protection, duplicate lint & APA/IEEE/MLA | EN, VI |
 | <a id="idea-433"></a>433 | Local Spaced-Repetition Flashcard Deck (Import/Export CSV) | [Covered](../src/apps/spaced-repetition-flashcards/meta.ts) — SM-2 scheduler, CSV/Anki TSV/JSON backup & 14-day forecast SVG | EN, VI |
 | <a id="idea-434"></a>434 | Cornell Notes Template Editor & PDF Printer | [Covered](../src/apps/cornell-notes-pdf-generator/meta.ts) — blank pack & typed notes editor with lazy vector pdf-lib export | EN, VI |
-| <a id="idea-435"></a>435 | Touch Typing Speed (WPM) & Accuracy Test | Idea | Not built |
+| <a id="idea-435"></a>435 | Touch Typing Speed (WPM) & Accuracy Test | [Covered](../src/apps/touch-typing-speed-test/meta.ts) — timed/quote prose packs, Net/Raw WPM/CV consistency, sparkline & QWERTY heatmap SVGs, weak-key drill | EN, VI |
 | <a id="idea-436"></a>436 | Code Typing Speed Test (JS/Python/Rust Snippets) | [Covered](../src/apps/code-typing-speed-test/meta.ts) — 18 curated snippets in 6 languages, auto-indent, WPM sparkline & weak-key heatmap | EN, VI |
 | <a id="idea-437"></a>437 | Mental Math Speed Drill (Customizable Operations) | [Covered](../src/apps/mental-math-speed-drill/meta.ts) — Seedable Zetamac-style arithmetic drill, auto-submit, weak-spot retry & SVG chart | EN, VI |
 | <a id="idea-438"></a>438 | Multiplication Table & Times-Table Quiz Trainer | [Covered](../src/apps/multiplication-table-trainer/meta.ts) — 1–20 heatmap explorer, dot-array SVG, print worksheet, timed/typed/MCQ quiz, missed-facts review | EN, VI |
