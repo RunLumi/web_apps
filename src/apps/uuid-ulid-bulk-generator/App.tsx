@@ -159,13 +159,13 @@ function SegmentDiagramSvg({
   const innerW = svgWidth - padX * 2;
 
   // Give tiny segments (2-bit variant, 4-bit version) enough visual width to remain legible.
-  const minWidths = inspection.segments.map((s) => {
+  const minWidths: number[] = inspection.segments.map((s) => {
     if (s.bitCount <= 2) return 38;
     if (s.bitCount <= 4) return 46;
     if (s.bitCount <= 12) return 76;
     return 0;
   });
-  const fixedSum = minWidths.reduce((a, b) => a + b, 0);
+  const fixedSum = minWidths.reduce((a: number, b: number) => a + b, 0);
   const flexBits = inspection.segments.reduce(
     (sum, s, i) => (minWidths[i] > 0 ? sum : sum + s.bitCount),
     0,
