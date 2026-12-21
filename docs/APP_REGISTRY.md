@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 348 |
+| Published apps | 356 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 348 |
-| Ideas without a mapped shipped app | 152 |
+| Ideas related to shipped apps | 356 |
+| Ideas without a mapped shipped app | 144 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -375,6 +375,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Meme generator | [/meme-generator](https://runlumi.app/webapps/meme-generator) · [manifest](../src/apps/meme-generator/meta.ts) | Images & graphics | Published | EN, VI | [#93](#idea-93) |
 | US Navy body fat percentage estimator | [/navy-body-fat-calculator](https://runlumi.app/webapps/navy-body-fat-calculator) · [manifest](../src/apps/navy-body-fat-calculator/meta.ts) | Calculators | Published | EN, VI | [#354](#idea-354) |
 | Flip, mirror & rotate images in bulk | [/bulk-image-flip-rotate](https://runlumi.app/webapps/bulk-image-flip-rotate) · [manifest](../src/apps/bulk-image-flip-rotate/meta.ts) | Images & graphics | Published | EN, VI | [#72](#idea-72) |
+| Break-even point calculator | [/break-even-point-calculator](https://runlumi.app/webapps/break-even-point-calculator) · [manifest](../src/apps/break-even-point-calculator/meta.ts) | Calculators | Published | EN, VI | [#323](#idea-323) |
+| Subscription audit & annual leak calculator | [/subscription-audit-calculator](https://runlumi.app/webapps/subscription-audit-calculator) · [manifest](../src/apps/subscription-audit-calculator/meta.ts) | Calculators | Published | EN, VI | [#345](#idea-345) |
+| Baking pan size substitution & batter converter | [/baking-pan-size-converter](https://runlumi.app/webapps/baking-pan-size-converter) · [manifest](../src/apps/baking-pan-size-converter/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#376](#idea-376) |
+| Bulk image resizer | [/bulk-image-resizer](https://runlumi.app/webapps/bulk-image-resizer) · [manifest](../src/apps/bulk-image-resizer/meta.ts) | Images & graphics | Published | EN, VI | [#56](#idea-56) |
+| Image eyedropper / pixel color picker | [/image-eyedropper-color-picker](https://runlumi.app/webapps/image-eyedropper-color-picker) · [manifest](../src/apps/image-eyedropper-color-picker/meta.ts) | Design & CSS | Published | EN, VI | [#74](#idea-74) |
+| Dog & cat age to human years calculator | [/pet-age-human-years-calculator](https://runlumi.app/webapps/pet-age-human-years-calculator) · [manifest](../src/apps/pet-age-human-years-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#369](#idea-369) |
+| Design token exporter | [/design-token-exporter](https://runlumi.app/webapps/design-token-exporter) · [manifest](../src/apps/design-token-exporter/meta.ts) | Design & CSS | Published | EN, VI | [#236](#idea-236) |
+| CSS striped & repeating background pattern maker | [/css-stripe-pattern-maker](https://runlumi.app/webapps/css-stripe-pattern-maker) · [manifest](../src/apps/css-stripe-pattern-maker/meta.ts) | Design & CSS | Published | EN, VI | [#226](#idea-226) |
 
 ## Idea backlog
 
@@ -451,7 +459,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-53"></a>53 | WebP to PNG / JPG Batch Converter | Idea | Not built |
 | <a id="idea-54"></a>54 | AVIF to JPG / PNG Converter | Idea | Not built |
 | <a id="idea-55"></a>55 | PNG to Transparent ICO / Favicon Pack Generator | Idea | Not built |
-| <a id="idea-56"></a>56 | Bulk Image Resizer by Pixels or Percentage | Idea | Not built |
+| <a id="idea-56"></a>56 | Bulk Image Resizer by Pixels or Percentage | [Covered](../src/apps/bulk-image-resizer/meta.ts) — 6 resize modes, upscale guard, step-halving downscaler, savings SVG & pure-TS ZIP export | EN, VI |
 | <a id="idea-57"></a>57 | Resize Image to Exact KB (e.g., Under 50KB / 200KB) | Idea | Not built |
 | <a id="idea-58"></a>58 | Passport & Visa Photo Cropper + 4x6 Print Sheet Maker | [Covered](../src/apps/passport-photo-cropper-sheet/meta.ts) — 10 country/visa specs, biometric guide canvas & 300/600 DPI 4×6/A4 sheet packer | EN, VI |
 | <a id="idea-59"></a>59 | Circle Profile Picture (PFP) Cropper with Border | [Covered](../src/apps/circle-pfp-cropper/meta.ts) — interactive Canvas circular crop with zoom/pan/rotate/flip, solid/gradient/ring borders, social previews, and PNG/WebP export | EN, VI |
@@ -469,7 +477,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-71"></a>71 | Before / After Split Image Slider & Exporter | [Covered](../src/apps/before-after-image-slider/meta.ts) — Vertical/horizontal/diagonal wipe, diff heatmap, demo architectural pair & HTML/PNG exporters | EN, VI |
 | <a id="idea-72"></a>72 | Flip, Mirror & Rotate Images in Bulk | [Covered](../src/apps/bulk-image-flip-rotate/meta.ts) — Batch 90°/flip/straighten ±45°, auto-crop inscribed box, demo cards & pure-TS ZIP export | EN, VI |
 | <a id="idea-73"></a>73 | Image Color Palette Extractor (Hex/RGB/HSL) | [Covered](../src/apps/image-palette-extractor/meta.ts) — Median-Cut quantizer, WCAG 2.1 contrast matrix, CSS/Tailwind/JSON/SCSS/CSV export, and PNG swatch card | EN, VI |
-| <a id="idea-74"></a>74 | Image Eyedropper / Pixel Color Picker | Idea | Not built |
+| <a id="idea-74"></a>74 | Image Eyedropper / Pixel Color Picker | [Covered](../src/apps/image-eyedropper-color-picker/meta.ts) — 11×11 pixel loupe, area averaging, median-cut palette, WCAG/APCA & CVD simulation | EN, VI |
 | <a id="idea-75"></a>75 | Image to Base64 Data URI Converter | [Covered](../src/apps/image-to-base64-converter/meta.ts) — Canvas pre-encode optimizer, 6 snippet tabs, 10/50 KB perf warnings, and reverse Data URI decoder | EN, VI |
 | <a id="idea-76"></a>76 | Base64 String to Downloadable Image Decoder | Idea | Not built |
 | <a id="idea-77"></a>77 | Black & White / Duotone Photo Filter Tool | [Covered](../src/apps/duotone-photo-filter/meta.ts) — Covered by the shipped Duotone photo filter | EN, VI in existing tool |
@@ -636,7 +644,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-223"></a>223 | CSS Pure Loading Spinner & Skeleton Screen Builder | [Covered](../src/apps/css-spinner-skeleton-builder/meta.ts) — 10 pure-CSS spinners, 6 skeletons, reduced-motion, Tailwind v4 & TSX export | EN, VI |
 | <a id="idea-224"></a>224 | CSS Triangle & Tooltip Arrow Generator | [Covered](../src/apps/css-triangle-generator/meta.ts) — Covered by the shipped 8-direction CSS triangle & tooltip `::after` generator (border trick & `clip-path`, isosceles/equilateral/scalene). | EN, VI in existing tool |
 | <a id="idea-225"></a>225 | CSS Scrollbar Styler Generator | [Covered](../src/apps/css-scrollbar-styler-generator/meta.ts) — W3C + WebKit + Tailwind v4 CSS, 8 presets, WCAG 3:1 contrast & anatomy SVG | EN, VI |
-| <a id="idea-226"></a>226 | CSS Striped & Repeating Background Pattern Maker | Idea | Not built |
+| <a id="idea-226"></a>226 | CSS Striped & Repeating Background Pattern Maker | [Covered](../src/apps/css-stripe-pattern-maker/meta.ts) — 12 geometric patterns, 10 palettes, tile SVG, UTF-8 data URI, Tailwind v4 & 512px PNG | EN, VI |
 | <a id="idea-227"></a>227 | SVG Wave & Layered Section Divider Generator | [Covered](../src/apps/svg-wave-divider-generator/meta.ts) — 6 seeded divider styles, layers & SVG/CSS/JSX export | EN, VI |
 | <a id="idea-228"></a>228 | SVG Organic Blob & Abstract Shape Generator | [Covered](../src/apps/svg-blob-generator/meta.ts) — Covered by the shipped seeded SVG organic blob generator (Catmull-Rom Bezier paths, solid/gradient/outline & `.svg` export). | EN, VI in existing tool |
 | <a id="idea-229"></a>229 | SVG Noise & Grain Texture Overlay Generator | [Covered](../src/apps/svg-noise-generator/meta.ts) — `<feTurbulence>` grain generator with 7 presets, blend/opacity/contrast preview, CSS Data URI, Tailwind, and SVG export | EN, VI |
@@ -646,7 +654,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-233"></a>233 | Aspect Ratio Calculator & Visual Box Resizer (16:9, 4:5, 21:9) | [Covered](../src/apps/aspect-ratio-calculator/meta.ts) — Covered by the shipped aspect ratio calculator & visual box resizer (linked scaler, even-pixel rounding, crop/letterbox preview & CSS snippet). | EN, VI in existing tool |
 | <a id="idea-234"></a>234 | Responsive Viewport Breakpoint Previewer | Idea | Not built |
 | <a id="idea-235"></a>235 | Golden Ratio Layout & Spacing Calculator | Idea | Not built |
-| <a id="idea-236"></a>236 | Design Token Exporter (CSS Variables / JSON / Tailwind) | Idea | Not built |
+| <a id="idea-236"></a>236 | Design Token Exporter (CSS Variables / JSON / Tailwind) | [Covered](../src/apps/design-token-exporter/meta.ts) — Semantic alias editor, 8 export formats (W3C/CSS/Tailwind/Swift/Android), live preview & WCAG | EN, VI |
 | <a id="idea-237"></a>237 | CSS Specificity Calculator & Selector Comparator | [Covered](../src/apps/css-specificity-calculator/meta.ts) — Selectors Level 4 parser, 12-rule arena & token breakdown | EN, VI |
 | <a id="idea-238"></a>238 | CSS Minifier & Unminifier / Beautifier | Idea | Not built |
 | <a id="idea-239"></a>239 | HTML Table to Responsive CSS Card Converter | [Covered](../src/apps/html-table-to-css-cards/meta.ts) — Pure table parser, data-label injector, @container/@media CSS & width simulator | EN, VI |
@@ -743,7 +751,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-320"></a>320 | SAFE Note Post-Money Valuation & Cap Table Calculator | [Covered](../src/apps/safe-note-cap-table-calculator/meta.ts) — YC post-money vs pre-money SAFEs, MFN, option pool shuffle, exit waterfall & CSV | EN, VI |
 | <a id="idea-321"></a>321 | SaaS MRR, ARR, Churn & Runway Forecaster | [Covered](../src/apps/saas-metrics-runway-calculator/meta.ts) — MRR/cash waterfall, GRR/NRR/LTV:CAC/Rule of 40, Default Alive runway, dual SVG chart, CSV export | EN, VI |
 | <a id="idea-322"></a>322 | SaaS LTV / CAC Ratio & Payback Period Calculator | Idea | Not built |
-| <a id="idea-323"></a>323 | Break-Even Point (Fixed vs. Variable Cost) Calculator | Idea | Not built |
+| <a id="idea-323"></a>323 | Break-Even Point (Fixed vs. Variable Cost) Calculator | [Covered](../src/apps/break-even-point-calculator/meta.ts) — Itemized fixed/variable costs, Margin of Safety, DOL, crossover & sensitivity SVGs | EN, VI |
 | <a id="idea-324"></a>324 | Gross Profit Margin vs. Markup Calculator | [Covered](../src/apps/margin-markup-calculator/meta.ts) — Covered by the shipped gross profit margin vs. markup calculator (3 solve modes, conversion table, batch totals & CSV). | EN, VI in existing tool |
 | <a id="idea-325"></a>325 | Unit Economics & Contribution Margin Calculator | Idea | Not built |
 | <a id="idea-326"></a>326 | Pricing Tier & Annual Discount Revenue Simulator | Idea | Not built |
@@ -765,7 +773,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-342"></a>342 | Trip & Group Expense Settlement Calculator (Who Owes Whom) | [Covered](../src/apps/expense-splitter/meta.ts) — Covered by the shipped cent-exact group expense splitter (subset splits, greedy minimum transfers & CSV summary). | EN, VI in existing tool |
 | <a id="idea-343"></a>343 | 50/30/20 Monthly Budget Allocator (LocalStorage) | Idea | Not built |
 | <a id="idea-344"></a>344 | Emergency Fund Target & Savings Timeline Calculator | [Covered](../src/apps/emergency-fund-calculator/meta.ts) — Covered by the shipped emergency fund target & savings timeline calculator (itemized essentials, APY compounding & milestones). | EN, VI in existing tool |
-| <a id="idea-345"></a>345 | Subscription Audit & Annual Leak Calculator | Idea | Not built |
+| <a id="idea-345"></a>345 | Subscription Audit & Annual Leak Calculator | [Covered](../src/apps/subscription-audit-calculator/meta.ts) — Leak isolation, work-hours & compound opportunity cost, JSON backup & category SVGs | EN, VI |
 | <a id="idea-346"></a>346 | Lease vs. Buy Car Total Cost Calculator | [Covered](../src/apps/lease-vs-buy-car/meta.ts) — Covered by the shipped lease vs. buy car total cost calculator (money factor/APR, tax modes, excess mileage & CSV report). | EN, VI in existing tool |
 | <a id="idea-347"></a>347 | Rental Property Cash Flow, Cap Rate & Cash-on-Cash Calculator | [Covered](../src/apps/rental-property-calculator/meta.ts) — Covered by the shipped Rental Property Calculator | EN, VI in existing tool |
 | <a id="idea-348"></a>348 | House Flipping 70% Rule & Rehab Profit Estimator | [Covered](../src/apps/house-flip-calculator/meta.ts) — Covered by the shipped House flip calculator | EN, VI in existing tool |
@@ -794,14 +802,14 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-366"></a>366 | Pregnancy Due Date & Trimester Milestone Calculator | [Covered](../src/apps/pregnancy-due-date-calculator/meta.ts) — LMP/Conception/IVF/Ultrasound modes, 15 milestones, fetal growth SVG & .ics export | EN, VI |
 | <a id="idea-367"></a>367 | Ovulation & Cycle Calendar (100% Local Private) | Idea | Not built |
 | <a id="idea-368"></a>368 | Baby Growth Percentile Reference Tracker | Idea | Not built |
-| <a id="idea-369"></a>369 | Dog & Cat Age to Human Years Calculator | Idea | Not built |
+| <a id="idea-369"></a>369 | Dog & Cat Age to Human Years Calculator | [Covered](../src/apps/pet-age-human-years-calculator/meta.ts) — AAHA size-adjusted dog, UCSD DNA formula, AAFP cat stages & aging curve SVGs | EN, VI |
 | <a id="idea-370"></a>370 | Pet Daily Calorie & Kibble Portion Calculator | Idea | Not built |
 | <a id="idea-371"></a>371 | Sourdough Baker's Percentage & Hydration Calculator | [Covered](../src/apps/sourdough-calculator/meta.ts) — Covered by the shipped sourdough baker's percentage calculator (starter flour/water accounting, blend split & levain build ratio). | EN, VI in existing tool |
 | <a id="idea-372"></a>372 | Pizza Dough Ball Weight & Fermentation Schedule Calculator | [Covered](../src/apps/pizza-dough-calculator/meta.ts) — 6 styles, baker's %, temp-aware yeast & reverse timeline | EN, VI |
 | <a id="idea-373"></a>373 | Pour-Over Coffee Ratio, Grind & Bloom Timer | [Related](../src/apps/pour-over-coffee/meta.ts) — Related; ratio and timer exist, grind guidance remains unverified | EN, VI in existing tool; remainder not built |
 | <a id="idea-374"></a>374 | Espresso Extraction Yield & Brew Ratio Calculator | [Covered](../src/apps/espresso-extraction-calculator/meta.ts) — EY%/TDS solver, control chart SVG & dial-in coach | EN, VI |
 | <a id="idea-375"></a>375 | Recipe Serving Scaler (Fractions + Grams/Cups) | [Covered](../src/apps/recipe-scaler/meta.ts) — Covered by the shipped recipe serving scaler (mixed/Unicode fractions, kitchen fraction snapping & volume-to-grams estimates). | EN, VI in existing tool |
-| <a id="idea-376"></a>376 | Baking Pan Size Substitution & Batter Scaling Converter | Idea | Not built |
+| <a id="idea-376"></a>376 | Baking Pan Size Substitution & Batter Scaling Converter | [Covered](../src/apps/baking-pan-size-converter/meta.ts) — 23 pan presets, Bundt hole subtraction, fill-depth warnings, egg rounding & scaled SVG | EN, VI |
 | <a id="idea-377"></a>377 | US Cups/Ounces to Metric Grams Ingredient Converter | [Covered](../src/apps/cups-to-grams-converter/meta.ts) — Covered by the shipped Cups to grams converter | EN, VI in existing tool |
 | <a id="idea-378"></a>378 | Oven Temperature (F/C/Gas Mark) & Air Fryer Time Converter | [Covered](../src/apps/oven-temp-converter/meta.ts) — Covered by the shipped Oven & air fryer converter | EN, VI in existing tool |
 | <a id="idea-379"></a>379 | Turkey / Roast Meat Thawing & Cooking Time Calculator | Idea | Not built |
