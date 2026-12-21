@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 476 |
+| Published apps | 484 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 476 |
-| Ideas without a mapped shipped app | 24 |
+| Ideas related to shipped apps | 484 |
+| Ideas without a mapped shipped app | 16 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -503,6 +503,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Speech-to-text dictation pad | [/speech-to-text-dictation-pad](https://runlumi.app/webapps/speech-to-text-dictation-pad) · [manifest](../src/apps/speech-to-text-dictation-pad/meta.ts) | Timers & productivity | Published | EN, VI | [#150](#idea-150) |
 | LaTeX equation live previewer & exporter | [/latex-equation-previewer](https://runlumi.app/webapps/latex-equation-previewer) · [manifest](../src/apps/latex-equation-previewer/meta.ts) | Developer & data | Published | EN, VI | [#444](#idea-444) |
 | QR & barcode scanner (local) | [/qr-barcode-scanner](https://runlumi.app/webapps/qr-barcode-scanner) · [manifest](../src/apps/qr-barcode-scanner/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#493](#idea-493) |
+| Mermaid diagram live editor | [/mermaid-diagram-editor](https://runlumi.app/webapps/mermaid-diagram-editor) · [manifest](../src/apps/mermaid-diagram-editor/meta.ts) | Developer & data | Published | EN, VI | [#197](#idea-197) |
+| PlantUML & DOT Graphviz renderer | [/plantuml-dot-renderer](https://runlumi.app/webapps/plantuml-dot-renderer) · [manifest](../src/apps/plantuml-dot-renderer/meta.ts) | Developer & data | Published | EN, VI | [#198](#idea-198) |
+| Glassmorphism CSS card studio | [/glassmorphism-card-studio](https://runlumi.app/webapps/glassmorphism-card-studio) · [manifest](../src/apps/glassmorphism-card-studio/meta.ts) | Design & CSS | Published | EN, VI | [#204](#idea-204) |
+| SQLite database browser (local) | [/sqlite-database-browser](https://runlumi.app/webapps/sqlite-database-browser) · [manifest](../src/apps/sqlite-database-browser/meta.ts) | Developer & data | Published | EN, VI | [#195](#idea-195) |
+| Parquet & Arrow file local viewer | [/parquet-arrow-viewer](https://runlumi.app/webapps/parquet-arrow-viewer) · [manifest](../src/apps/parquet-arrow-viewer/meta.ts) | Developer & data | Published | EN, VI | [#196](#idea-196) |
+| Invert PDF colors (dark mode) | [/pdf-color-inverter](https://runlumi.app/webapps/pdf-color-inverter) · [manifest](../src/apps/pdf-color-inverter/meta.ts) | PDF & documents | Published | EN, VI | [#17](#idea-17) |
+| Convert color PDF to grayscale / B&W | [/pdf-grayscale-converter](https://runlumi.app/webapps/pdf-grayscale-converter) · [manifest](../src/apps/pdf-grayscale-converter/meta.ts) | PDF & documents | Published | EN, VI | [#18](#idea-18) |
+| Side-by-side PDF visual diff checker | [/pdf-visual-diff-checker](https://runlumi.app/webapps/pdf-visual-diff-checker) · [manifest](../src/apps/pdf-visual-diff-checker/meta.ts) | PDF & documents | Published | EN, VI | [#20](#idea-20) |
 
 ## Idea backlog
 
@@ -535,10 +543,10 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-14"></a>14 | Redact & Black Out Sensitive Text in PDF | Idea | Not built |
 | <a id="idea-15"></a>15 | Crop PDF Margins (Single or Bulk) | [Covered](../src/apps/pdf-margin-cropper/meta.ts) — `pt`/`mm`/`in`/`%`, mirror odd/even gutters, 4-page demo PDF, CropBox/MediaBox modes, interactive SVG visualizer | EN, VI |
 | <a id="idea-16"></a>16 | Resize PDF to A4 / US Letter | [Covered](../src/apps/pdf-page-resizer/meta.ts) — lazy `pdf-lib` page resizer supporting A4/Letter/Legal/A3/A5/Tabloid/B5/custom, fit modes, margins, and SVG preview | EN, VI |
-| <a id="idea-17"></a>17 | Invert PDF Colors (Dark Mode for Printing/Reading) | Idea | Not built |
-| <a id="idea-18"></a>18 | Convert Color PDF to Grayscale / Black & White | Idea | Not built |
+| <a id="idea-17"></a>17 | Invert PDF Colors (Dark Mode for Printing/Reading) | Covered: [/pdf-color-inverter](../src/apps/pdf-color-inverter/meta.ts) | EN, VI |
+| <a id="idea-18"></a>18 | Convert Color PDF to Grayscale / Black & White | Covered: [/pdf-grayscale-converter](../src/apps/pdf-grayscale-converter/meta.ts) | EN, VI |
 | <a id="idea-19"></a>19 | Two-Up / N-Up PDF Booklet Imposition Maker | [Covered](../src/apps/pdf-booklet-imposition-maker/meta.ts) — Saddle-stitch LTR/RTL, paper creep, signatures, 2–9 up grids, demo zine & lazy pdf-lib | EN, VI |
-| <a id="idea-20"></a>20 | Side-by-Side PDF Visual Diff Checker | Idea | Not built |
+| <a id="idea-20"></a>20 | Side-by-Side PDF Visual Diff Checker | Covered: [/pdf-visual-diff-checker](../src/apps/pdf-visual-diff-checker/meta.ts) | EN, VI |
 | <a id="idea-21"></a>21 | PDF Metadata Viewer & Stripper | [Covered](../src/apps/pdf-metadata-stripper/meta.ts) — lazy pdf-lib Info/XMP viewer, risk auditor, editor & stripper | EN, VI |
 | <a id="idea-22"></a>22 | Fill & Sign PDF Locally (Draw or Type Signature) | [Covered](../src/apps/pdf-fill-and-sign/meta.ts) — draw/type/upload signatures, click-drag page visualizer, demo agreement PDF, stamps, `pdf-lib` export | EN, VI |
 | <a id="idea-23"></a>23 | Extract All Embedded Images from PDF | Idea | Not built |
@@ -728,10 +736,10 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-192"></a>192 | Mock JSON / CSV Fake Test Data Generator | [Covered](../src/apps/mock-data-generator/meta.ts) — Mulberry32 deterministic 24-type schema builder using RFC-safe test values with JSON/CSV/TSV/SQL export | EN, VI |
 | <a id="idea-193"></a>193 | GraphQL Query Formatter & Schema Explorer | [Covered](../src/apps/graphql-query-formatter/meta.ts) — Zero-dep GraphQL parser, minify/format, complexity lint, variables & SDL explorer | EN, VI |
 | <a id="idea-194"></a>194 | OpenAPI / Swagger JSON-to-YAML & Viewer | [Covered](../src/apps/openapi-swagger-viewer/meta.ts) — JSON↔YAML converter, $ref explorer, cURL/fetch/Python snippets & spec linter | EN, VI |
-| <a id="idea-195"></a>195 | SQLite Database Browser (WASM — Open `.db` Locally) | Idea | Not built |
-| <a id="idea-196"></a>196 | Parquet / Arrow File Local Viewer (WASM) | Idea | Not built |
-| <a id="idea-197"></a>197 | Mermaid.js Flowchart & Sequence Diagram Live Editor | Idea | Not built |
-| <a id="idea-198"></a>198 | PlantUML / DOT Graphviz Local Renderer | Idea | Not built |
+| <a id="idea-195"></a>195 | SQLite Database Browser (WASM — Open `.db` Locally) | Covered: [/sqlite-database-browser](../src/apps/sqlite-database-browser/meta.ts) | EN, VI |
+| <a id="idea-196"></a>196 | Parquet / Arrow File Local Viewer (WASM) | Covered: [/parquet-arrow-viewer](../src/apps/parquet-arrow-viewer/meta.ts) | EN, VI |
+| <a id="idea-197"></a>197 | Mermaid.js Flowchart & Sequence Diagram Live Editor | Covered: [/mermaid-diagram-editor](../src/apps/mermaid-diagram-editor/meta.ts) | EN, VI |
+| <a id="idea-198"></a>198 | PlantUML / DOT Graphviz Local Renderer | Covered: [/plantuml-dot-renderer](../src/apps/plantuml-dot-renderer/meta.ts) | EN, VI |
 | <a id="idea-199"></a>199 | Markdown Table Generator & Alignment Formatter | [Covered](../src/apps/markdown-table-generator/meta.ts) — Spreadsheet editor, CJK width padding, TSV/CSV/MD/JSON import & 6 export formats | EN, VI |
 | <a id="idea-200"></a>200 | Conventional Commit & SemVer Version Bump Calculator | [Covered](../src/apps/semver-bump-calculator/meta.ts) — Covered by the shipped Conventional Commit & SemVer bump calculator (0.x rules, prereleases, Markdown changelog & git tag). | EN, VI in existing tool |
 
@@ -742,7 +750,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-201"></a>201 | CSS Linear, Radial & Conic Gradient Builder | [Covered](../src/apps/css-gradient-builder/meta.ts) — CSS Color 4 OKLab/OKLCH interpolation, WCAG contrast audit, lightness curve SVG & PNG/SVG export | EN, VI |
 | <a id="idea-202"></a>202 | Mesh Gradient Wallpaper & CSS Exporter | [Covered](../src/apps/mesh-gradient-generator/meta.ts) — draggable radial blobs, CSS/SVG blur & high-res PNG | EN, VI |
 | <a id="idea-203"></a>203 | Layered Smooth CSS Box-Shadow Generator | [Related](../src/apps/css-box-shadow/meta.ts) — Related; single shadow exists, layered shadows remain unbuilt | EN, VI in existing tool; remainder not built |
-| <a id="idea-204"></a>204 | Glassmorphism CSS Card Generator | Idea | Not built |
+| <a id="idea-204"></a>204 | Glassmorphism CSS Card Generator | Covered: [/glassmorphism-card-studio](../src/apps/glassmorphism-card-studio/meta.ts) | EN, VI |
 | <a id="idea-205"></a>205 | Neumorphism Soft-UI Shadow Generator | [Covered](../src/apps/neumorphism-shadow-generator/meta.ts) — OKLab-balanced soft-UI shadows, 360° light dial, WCAG contrast & CSS/Tailwind export | EN, VI |
 | <a id="idea-206"></a>206 | CSS Grid Visual Layout & Bento Grid Builder | [Covered](../src/apps/css-grid-builder/meta.ts) — interactive grid canvas, 6 bento/layout presets, overlap detection, CSS/HTML/Tailwind/named-areas export | EN, VI |
 | <a id="idea-207"></a>207 | CSS Flexbox Interactive Playground & Code Generator | [Covered](../src/apps/css-flexbox-playground/meta.ts) — live Flexbox stage, 7 presets, per-item controls, clean/verbose CSS, HTML, and Tailwind export | EN, VI |
