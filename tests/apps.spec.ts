@@ -2453,6 +2453,54 @@ test('Bulk image flip & rotate renders demo cards and transform controls', async
   await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Flip H (Mirror)');
 });
+
+test('Break-even point calculator renders crossover chart and presets', async ({ page }) => {
+  await open(page, '/break-even-point-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Specialty Coffee Shop');
+});
+
+test('Subscription audit calculator renders category chart and leak simulator', async ({ page }) => {
+  await open(page, '/subscription-audit-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Personal Everyday Stack');
+});
+
+test('Baking pan size converter renders comparison SVG and scaled recipe', async ({ page }) => {
+  await open(page, '/baking-pan-size-converter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Quick substitution cheat sheet');
+});
+
+test('Bulk image resizer renders savings chart and preset controls', async ({ page }) => {
+  await open(page, '/bulk-image-resizer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Download all as .zip');
+});
+
+test('Image eyedropper color picker renders live canvas and palette chart', async ({ page }) => {
+  await open(page, '/image-eyedropper-color-picker');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Sunset Cliffside');
+});
+
+test('Pet age calculator renders aging curve chart and presets', async ({ page }) => {
+  await open(page, '/pet-age-human-years-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Golden Retriever');
+});
+
+test('Design token exporter renders breakdown chart and format tabs', async ({ page }) => {
+  await open(page, '/design-token-exporter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('W3C DTCG JSON');
+});
+
+test('CSS stripe pattern maker renders tile geometry SVG and pattern presets', async ({ page }) => {
+  await open(page, '/css-stripe-pattern-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('SVG Data URI');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
