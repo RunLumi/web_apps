@@ -820,7 +820,7 @@ export async function generateBillOfSalePdf(
         height: sealSize,
         borderColor: border,
         borderWidth: 0.7,
-        dashArray: [3, 2],
+        borderDashArray: [3, 2],
       });
       const sealLabel = sanitizeWinAnsi(labels.notarySealLabel);
       const sealW = fontRegular.widthOfTextAtSize(sealLabel, 6.2);
