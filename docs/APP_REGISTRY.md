@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 444 |
+| Published apps | 452 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 444 |
-| Ideas without a mapped shipped app | 56 |
+| Ideas related to shipped apps | 452 |
+| Ideas without a mapped shipped app | 48 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -471,6 +471,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | 401(k) & SWR retirement simulator | [/retirement-swr-simulator](https://runlumi.app/webapps/retirement-swr-simulator) · [manifest](../src/apps/retirement-swr-simulator/meta.ts) | Calculators & math | Published | EN, VI | [#310](#idea-310) |
 | AVIF to JPG / PNG batch converter | [/avif-to-jpg-png-converter](https://runlumi.app/webapps/avif-to-jpg-png-converter) · [manifest](../src/apps/avif-to-jpg-png-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#54](#idea-54) |
 | Printable flashcard sheet maker | [/printable-flashcard-sheet-maker](https://runlumi.app/webapps/printable-flashcard-sheet-maker) · [manifest](../src/apps/printable-flashcard-sheet-maker/meta.ts) | Images & graphics | Published | EN, VI | [#97](#idea-97) |
+| Macro split calculator | [/macro-split-calculator](https://runlumi.app/webapps/macro-split-calculator) · [manifest](../src/apps/macro-split-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#352](#idea-352) |
+| hreflang international SEO tag generator | [/hreflang-seo-tag-generator](https://runlumi.app/webapps/hreflang-seo-tag-generator) · [manifest](../src/apps/hreflang-seo-tag-generator/meta.ts) | Developer & data | Published | EN, VI | [#281](#idea-281) |
+| SaaS LTV / CAC & payback calculator | [/saas-ltv-cac-calculator](https://runlumi.app/webapps/saas-ltv-cac-calculator) · [manifest](../src/apps/saas-ltv-cac-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#322](#idea-322) |
+| 50/30/20 monthly budget allocator | [/budget-50-30-20-allocator](https://runlumi.app/webapps/budget-50-30-20-allocator) · [manifest](../src/apps/budget-50-30-20-allocator/meta.ts) | Calculators & math | Published | EN, VI | [#343](#idea-343) |
+| Slope, distance & midpoint calculator | [/coordinate-geometry-calculator](https://runlumi.app/webapps/coordinate-geometry-calculator) · [manifest](../src/apps/coordinate-geometry-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#418](#idea-418) |
+| Reverse audio clip generator | [/reverse-audio-clip-generator](https://runlumi.app/webapps/reverse-audio-clip-generator) · [manifest](../src/apps/reverse-audio-clip-generator/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#107](#idea-107) |
+| Shuffle lines & random line picker | [/line-shuffler-random-picker](https://runlumi.app/webapps/line-shuffler-random-picker) · [manifest](../src/apps/line-shuffler-random-picker/meta.ts) | Text & writing | Published | EN, VI | [#271](#idea-271) |
+| App Store & Play icon pack resizer | [/app-store-icon-pack-resizer](https://runlumi.app/webapps/app-store-icon-pack-resizer) · [manifest](../src/apps/app-store-icon-pack-resizer/meta.ts) | Images & graphics | Published | EN, VI | [#86](#idea-86) |
 
 ## Idea backlog
 
@@ -577,7 +585,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-83"></a>83 | Raster PNG / JPG to SVG Vector Tracer | [Covered](../src/apps/raster-to-svg-tracer/meta.ts) — sub-pixel Marching Squares, RDP simplification, Chaikin smoothing, monochrome & multi-layer color SVG tracing | EN, VI |
 | <a id="idea-84"></a>84 | SVG Color Replacer & Bulk Recolorer | [Covered](../src/apps/svg-color-replacer/meta.ts) — Covered by the shipped context-aware SVG color replacer (hex/RGB/named, `currentColor`, grayscale, invert, atomic swap & safe Blob preview). | EN, VI in existing tool |
 | <a id="idea-85"></a>85 | SVG Path Visualizer & Coordinate Simplifier | [Covered](../src/apps/svg-path-visualizer-simplifier/meta.ts) — full SVG d parser, Bézier handles SVG, abs↔rel & RDP simplifier | EN, VI |
-| <a id="idea-86"></a>86 | App Store & Play Store App Icon Pack Resizer | Idea | Not built |
+| <a id="idea-86"></a>86 | App Store & Play Store App Icon Pack Resizer | [Covered](../src/apps/app-store-icon-pack-resizer/meta.ts) — 11 iOS alpha-flattened + Play 512 + Android mipmaps/adaptive, Xcode `Contents.json`, mockups & ZIP | EN, VI |
 | <a id="idea-87"></a>87 | Chrome Extension Icon Set Generator | [Covered](../src/apps/chrome-extension-icon-generator/meta.ts) — MV3 16–512 px + 96×96 Store guide, disabled grayscale icons, toolbar mockups, manifest & ZIP | EN, VI |
 | <a id="idea-88"></a>88 | Open Graph (OG) & Twitter Card Image Maker | [Covered](../src/apps/og-social-card-image-maker/meta.ts) — 6 editorial Canvas templates, 8 AAA palettes, safe zones & OG/Twitter meta tags | EN, VI |
 | <a id="idea-89"></a>89 | YouTube Thumbnail Safe-Zone & Size Checker | [Covered](../src/apps/youtube-thumbnail-safe-zone/meta.ts) — Dynamic timestamp & UI overlays, 4 feed mockups, A/B compare, 2MB compression & audit PNG | EN, VI |
@@ -603,7 +611,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-104"></a>104 | Audio Volume Booster & Peak Normalizer | [Covered](../src/apps/audio-volume-normalizer/meta.ts) — local Web Audio peak/RMS/gain DSP, DC removal, soft-knee limiter, dual waveform SVG, A/B play, 16/24-bit WAV export | EN, VI |
 | <a id="idea-105"></a>105 | Audio Speed & Pitch Changer (Without Distortion) | Idea | Not built |
 | <a id="idea-106"></a>106 | Audio Fade-In / Fade-Out Editor | [Covered](../src/apps/audio-fade-editor/meta.ts) — 5 fade curves, trim markers, envelope overlay SVG, A/B Web Audio play, 16/24-bit WAV export | EN, VI |
-| <a id="idea-107"></a>107 | Reverse Audio Clip Generator | Idea | Not built |
+| <a id="idea-107"></a>107 | Reverse Audio Clip Generator | [Covered](../src/apps/reverse-audio-clip-generator/meta.ts) — Reverse/Ping-Pong/Reverse-Pong, speed/de-click/L↔R swap, dual waveform SVGs, A/B play, WAV | EN, VI |
 | <a id="idea-108"></a>108 | Extract Audio Track (MP3/WAV) from Video File | Idea | Not built |
 | <a id="idea-109"></a>109 | Remove / Mute Audio Track from Video | Idea | Not built |
 | <a id="idea-110"></a>110 | MP4 to Animated GIF Converter (Custom FPS & Width) | Idea | Not built |
@@ -782,7 +790,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-268"></a>268 | Smart Quotes to Straight Quotes Converter | [Covered](../src/apps/smart-quotes-converter/meta.ts) — Covered by the shipped bidirectional smart/straight quotes converter (EN/FR/DE styles, dashes, ellipses & NBSP cleanup). | EN, VI in existing tool |
 | <a id="idea-269"></a>269 | Compare Two Lists (Find Intersection, Union & Differences) | [Covered](../src/apps/list-comparator/meta.ts) — Covered by the shipped list comparator (A−B, B−A, intersection, union, symmetric diff, Jaccard & CSV export). | EN, VI in existing tool |
 | <a id="idea-270"></a>270 | Column-to-Comma-Separated List Converter (for SQL `IN` Clauses) | [Covered](../src/apps/column-to-csv-sql-in-converter/meta.ts) — Bidirectional SQL IN/Oracle chunking, dedupe, regex escape & reverse parser | EN, VI |
-| <a id="idea-271"></a>271 | Shuffle Lines & Random Line Picker | Idea | Not built |
+| <a id="idea-271"></a>271 | Shuffle Lines & Random Line Picker | [Covered](../src/apps/line-shuffler-random-picker/meta.ts) — Fisher–Yates, seeded & CSPRNG, weighted pick, N-group split, cleanup pipeline, draw history | EN, VI |
 | <a id="idea-272"></a>272 | Word Frequency & N-Gram Density Analyzer | [Covered](../src/apps/word-frequency-analyzer/meta.ts) — Unicode 1–4 gram analyzer, EN/VI stop words, SEO density toggle, sortable table, and CSV/JSON export | EN, VI |
 | <a id="idea-273"></a>273 | Lorem Ipsum & Niche Placeholder Text Generator | [Covered](../src/apps/lorem-ipsum-generator/meta.ts) — 6 themes including Vietnamese Editorial, Mulberry32 seed reproducibility, plain/HTML/Markdown export | EN, VI |
 | <a id="idea-274"></a>274 | Roman Numeral to Arabic Number Converter | [Covered](../src/apps/roman-numeral-converter/meta.ts) — 1–3,999 + vinculum, lenient normalizer, dates & arithmetic | EN, VI |
@@ -792,7 +800,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-278"></a>278 | JSON-LD Schema Markup Generator (FAQ, Article, Product, LocalBusiness) | [Covered](../src/apps/json-ld-schema-generator/meta.ts) — 4-type JSON-LD generator, validator, importer & SERP preview | EN, VI |
 | <a id="idea-279"></a>279 | `robots.txt` Generator & Path Match Tester | [Covered](../src/apps/robots-txt-generator/meta.ts) — RFC 9309 parser, linter, longest-match path evaluator, 6-bot matrix, 5 presets, and TXT export | EN, VI |
 | <a id="idea-280"></a>280 | XML Sitemap Generator from URL List | [Covered](../src/apps/xml-sitemap-generator/meta.ts) — URL normalizer/deduper, Sitemap 0.9 XML, reciprocal `hreflang` clusters, index splitter, XML/TXT export | EN, VI |
-| <a id="idea-281"></a>281 | `hreflang` International SEO Tag Generator | Idea | Not built |
+| <a id="idea-281"></a>281 | `hreflang` International SEO Tag Generator | [Covered](../src/apps/hreflang-seo-tag-generator/meta.ts) — 25 quick locales, BCP 47 auditor, reciprocal matrix SVG, HTML/XML Sitemap/HTTP Link outputs | EN, VI |
 | <a id="idea-282"></a>282 | UTM Campaign Link Builder & Bulk CSV Exporter | [Covered](../src/apps/utm-link-builder/meta.ts) — Covered by the shipped GA4 UTM campaign link builder (strict URL validation, `#hash` preservation, 5 presets & bulk CSV export). | EN, VI in existing tool |
 | <a id="idea-283"></a>283 | `.htaccess` / Netlify / Cloudflare 301 Redirect Rule Generator | [Covered](../src/apps/redirect-rule-generator/meta.ts) — Covered by the shipped 301/410 redirect rule generator (Cloudflare, Netlify, Apache `.htaccess`, Nginx, loop/chain diagnostics). | EN, VI in existing tool |
 | <a id="idea-284"></a>284 | Keyword Permutation & Long-Tail Combiner | [Covered](../src/apps/keyword-permutation-combiner/meta.ts) — 4-column Cartesian product, PPC match types, negative filters, scale SVG & Google Ads CSV | EN, VI |
@@ -838,7 +846,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-319"></a>319 | Startup Equity, Vesting & Dilution Simulator | [Covered](../src/apps/startup-equity-simulator/meta.ts) — 4-yr/1-yr-cliff vesting, multi-round dilution + pool refresh, exit waterfall, 2 SVG charts, CSV export | EN, VI |
 | <a id="idea-320"></a>320 | SAFE Note Post-Money Valuation & Cap Table Calculator | [Covered](../src/apps/safe-note-cap-table-calculator/meta.ts) — YC post-money vs pre-money SAFEs, MFN, option pool shuffle, exit waterfall & CSV | EN, VI |
 | <a id="idea-321"></a>321 | SaaS MRR, ARR, Churn & Runway Forecaster | [Covered](../src/apps/saas-metrics-runway-calculator/meta.ts) — MRR/cash waterfall, GRR/NRR/LTV:CAC/Rule of 40, Default Alive runway, dual SVG chart, CSV export | EN, VI |
-| <a id="idea-322"></a>322 | SaaS LTV / CAC Ratio & Payback Period Calculator | Idea | Not built |
+| <a id="idea-322"></a>322 | SaaS LTV / CAC Ratio & Payback Period Calculator | [Covered](../src/apps/saas-ltv-cac-calculator/meta.ts) — 4 stage presets, capped/expansion LTV, NRR, payback & retention SVGs, churn matrix, CSV | EN, VI |
 | <a id="idea-323"></a>323 | Break-Even Point (Fixed vs. Variable Cost) Calculator | [Covered](../src/apps/break-even-point-calculator/meta.ts) — Itemized fixed/variable costs, Margin of Safety, DOL, crossover & sensitivity SVGs | EN, VI |
 | <a id="idea-324"></a>324 | Gross Profit Margin vs. Markup Calculator | [Covered](../src/apps/margin-markup-calculator/meta.ts) — Covered by the shipped gross profit margin vs. markup calculator (3 solve modes, conversion table, batch totals & CSV). | EN, VI in existing tool |
 | <a id="idea-325"></a>325 | Unit Economics & Contribution Margin Calculator | [Covered](../src/apps/unit-economics-calculator/meta.ts) — CM1/CM2/CM3 waterfall, break-even volume curve SVGs, LTV:CAC, payback, 3 presets, CSV export | EN, VI |
@@ -859,7 +867,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-340"></a>340 | Tip & Group Restaurant Bill Splitter (Tax + Itemized) | [Covered](../src/apps/restaurant-bill-tip-splitter/meta.ts) — Exact zero-drift BigInt allocation, itemized shared dishes, 7 currencies & breakdown SVG | EN, VI |
 | <a id="idea-341"></a>341 | Roommate Rent Splitter by Room Size & Amenities | [Covered](../src/apps/roommate-rent-splitter/meta.ts) — Hybrid/area/equal split, couple weighting, exact penny reconciliation & floor SVG | EN, VI |
 | <a id="idea-342"></a>342 | Trip & Group Expense Settlement Calculator (Who Owes Whom) | [Covered](../src/apps/expense-splitter/meta.ts) — Covered by the shipped cent-exact group expense splitter (subset splits, greedy minimum transfers & CSV summary). | EN, VI in existing tool |
-| <a id="idea-343"></a>343 | 50/30/20 Monthly Budget Allocator (LocalStorage) | Idea | Not built |
+| <a id="idea-343"></a>343 | 50/30/20 Monthly Budget Allocator (LocalStorage) | [Covered](../src/apps/budget-50-30-20-allocator/meta.ts) — in-memory + JSON/CSV backup, 5 rule presets, bucket tracker, bar & donut SVGs, compound preview | EN, VI |
 | <a id="idea-344"></a>344 | Emergency Fund Target & Savings Timeline Calculator | [Covered](../src/apps/emergency-fund-calculator/meta.ts) — Covered by the shipped emergency fund target & savings timeline calculator (itemized essentials, APY compounding & milestones). | EN, VI in existing tool |
 | <a id="idea-345"></a>345 | Subscription Audit & Annual Leak Calculator | [Covered](../src/apps/subscription-audit-calculator/meta.ts) — Leak isolation, work-hours & compound opportunity cost, JSON backup & category SVGs | EN, VI |
 | <a id="idea-346"></a>346 | Lease vs. Buy Car Total Cost Calculator | [Covered](../src/apps/lease-vs-buy-car/meta.ts) — Covered by the shipped lease vs. buy car total cost calculator (money factor/APR, tax modes, excess mileage & CSV report). | EN, VI in existing tool |
@@ -873,7 +881,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
 | <a id="idea-351"></a>351 | TDEE & Daily Calorie Maintenance Calculator | [Covered](../src/apps/tdee-calorie-calculator/meta.ts) — Mifflin/Harris-Benedict/Katch-McArdle BMR, macro split, 12-week SVG projection & CSV | EN, VI |
-| <a id="idea-352"></a>352 | Macro Split Calculator (Protein/Carb/Fat for Cut/Bulk) | Idea | Not built |
+| <a id="idea-352"></a>352 | Macro Split Calculator (Protein/Carb/Fat for Cut/Bulk) | [Covered](../src/apps/macro-split-calculator/meta.ts) — Mifflin/Katch BMR, 6 goals, 6 diet templates, meal split, fiber/hydration, donut & bar SVGs | EN, VI |
 | <a id="idea-353"></a>353 | BMI & Waist-to-Height Ratio Calculator | [Covered](../src/apps/bmi-waist-height-calculator/meta.ts) — WHO Global & Asian-Pacific BMI, Trefethen New BMI, NICE WHtR, BRI & iso-ratio matrix SVG | EN, VI |
 | <a id="idea-354"></a>354 | US Navy Body Fat Percentage Estimator | [Covered](../src/apps/navy-body-fat-calculator/meta.ts) — Navy/Army 2023/YMCA/Deurenberg formulas, LBM/FFMI, goal solver & ACE spectrum SVGs | EN, VI |
 | <a id="idea-355"></a>355 | One-Rep Max (1RM) & Training Percentage Table | [Covered](../src/apps/one-rep-max-calculator/meta.ts) — Covered by the shipped 7-formula 1RM calculator (Epley/Brzycki/etc., plate rounding, training % table & CSV export). | EN, VI in existing tool |
@@ -944,7 +952,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-415"></a>415 | Triangle Geometry Solver (SSS/SAS/ASA + Area) | [Covered](../src/apps/triangle-solver/meta.ts) — Covered by the shipped Triangle solver | EN, VI in existing tool |
 | <a id="idea-416"></a>416 | Circle Arc, Sector, Chord & Circumference Calculator | [Covered](../src/apps/circle-arc-sector-calculator/meta.ts) — 8 known-input pairs, deg/rad/gon + π-ratio, reflex arcs, formulas, and annotated SVG diagram | EN, VI |
 | <a id="idea-417"></a>417 | 3D Volume & Surface Area Calculator (Cylinder/Cone/Sphere) | [Covered](../src/apps/geometry-3d-volume-calculator/meta.ts) — 7 solids, reverse solver, density weight & SVG wireframes | EN, VI |
-| <a id="idea-418"></a>418 | Slope, Distance & Midpoint Coordinate Calculator | Idea | Not built |
+| <a id="idea-418"></a>418 | Slope, Distance & Midpoint Coordinate Calculator | [Covered](../src/apps/coordinate-geometry-calculator/meta.ts) — BigInt exact slope/radicals, all line forms, bisector, interactive Cartesian SVG, derivations | EN, VI |
 | <a id="idea-419"></a>419 | Scientific Notation & Significant Figures Converter | [Covered](../src/apps/scientific-notation-converter/meta.ts) — Covered by the shipped Scientific notation converter | EN, VI in existing tool |
 | <a id="idea-420"></a>420 | Interactive Periodic Table with Electron Shells | [Covered](../src/apps/interactive-periodic-table/meta.ts) — 118 elements, 0–6,000 K phase slider & Bohr SVG | EN, VI |
 | <a id="idea-421"></a>421 | Chemical Molar Mass & Formula Weight Calculator | [Covered](../src/apps/molar-mass-calculator/meta.ts) — Covered by the shipped chemical molar mass calculator (all 118 IUPAC elements, nested parens/hydrates, grams↔moles & CSV). | EN, VI in existing tool |

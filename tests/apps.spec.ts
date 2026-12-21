@@ -3007,6 +3007,52 @@ test('printable-flashcard-sheet-maker smoke', async ({ page }) => {
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Spanish Travel Basics');
 });
+
+test('macro-split-calculator smoke', async ({ page }) => {
+  await open(page, '/macro-split-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Daily calorie & macro targets');
+});
+
+test('hreflang-seo-tag-generator smoke', async ({ page }) => {
+  await open(page, '/hreflang-seo-tag-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Reciprocal return-tag matrix');
+});
+
+test('saas-ltv-cac-calculator smoke', async ({ page }) => {
+  await open(page, '/saas-ltv-cac-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('3–5× Healthy Target');
+});
+
+test('budget-50-30-20-allocator smoke', async ({ page }) => {
+  await open(page, '/budget-50-30-20-allocator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Target vs actual by bucket');
+});
+
+test('coordinate-geometry-calculator smoke', async ({ page }) => {
+  await open(page, '/coordinate-geometry-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Interactive Cartesian plane');
+});
+
+test('reverse-audio-clip-generator smoke', async ({ page }) => {
+  await open(page, '/reverse-audio-clip-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Play Transformed');
+});
+
+test('line-shuffler-random-picker smoke', async ({ page }) => {
+  await open(page, '/line-shuffler-random-picker');
+  await expect(page.locator('body')).toContainText('Shuffle All Lines');
+});
+
+test('app-store-icon-pack-resizer smoke', async ({ page }) => {
+  await open(page, '/app-store-icon-pack-resizer');
+  await expect(page.locator('body')).toContainText('Download app-store-icon-pack.zip');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
