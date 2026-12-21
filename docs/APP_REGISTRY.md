@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 268 |
+| Published apps | 276 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 268 |
-| Ideas without a mapped shipped app | 232 |
+| Ideas related to shipped apps | 276 |
+| Ideas without a mapped shipped app | 224 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -295,6 +295,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Passport photo cropper & sheet | [/passport-photo-cropper-sheet](https://runlumi.app/webapps/passport-photo-cropper-sheet) · [manifest](../src/apps/passport-photo-cropper-sheet/meta.ts) | Images & graphics | Published | EN, VI | [#58](#idea-58) |
 | Markdown table generator | [/markdown-table-generator](https://runlumi.app/webapps/markdown-table-generator) · [manifest](../src/apps/markdown-table-generator/meta.ts) | Text & writing | Published | EN, VI | [#199](#idea-199) |
 | Click speed CPS tester | [/click-speed-cps-tester](https://runlumi.app/webapps/click-speed-cps-tester) · [manifest](../src/apps/click-speed-cps-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#455](#idea-455) |
+| Resistor color code decoder | [/resistor-color-code-decoder](https://runlumi.app/webapps/resistor-color-code-decoder) · [manifest](../src/apps/resistor-color-code-decoder/meta.ts) | Converters | Published | EN, VI | [#425](#idea-425) |
+| StdDev, variance & Z-score calculator | [/stddev-variance-zscore-calculator](https://runlumi.app/webapps/stddev-variance-zscore-calculator) · [manifest](../src/apps/stddev-variance-zscore-calculator/meta.ts) | Calculators | Published | EN, VI | [#410](#idea-410) |
+| Sprite sheet packer & CSS generator | [/sprite-sheet-packer-generator](https://runlumi.app/webapps/sprite-sheet-packer-generator) · [manifest](../src/apps/sprite-sheet-packer-generator/meta.ts) | Images & graphics | Published | EN, VI | [#99](#idea-99) |
+| HTML table to CSS cards converter | [/html-table-to-css-cards](https://runlumi.app/webapps/html-table-to-css-cards) · [manifest](../src/apps/html-table-to-css-cards/meta.ts) | Design & CSS | Published | EN, VI | [#239](#idea-239) |
+| Checkbook register PDF maker | [/checkbook-register-pdf-maker](https://runlumi.app/webapps/checkbook-register-pdf-maker) · [manifest](../src/apps/checkbook-register-pdf-maker/meta.ts) | PDF & documents | Published | EN, VI | [#48](#idea-48) |
+| Wallpaper roll calculator | [/wallpaper-roll-calculator](https://runlumi.app/webapps/wallpaper-roll-calculator) · [manifest](../src/apps/wallpaper-roll-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#387](#idea-387) |
+| Unicode text styler & reverser | [/unicode-text-styler-reverser](https://runlumi.app/webapps/unicode-text-styler-reverser) · [manifest](../src/apps/unicode-text-styler-reverser/meta.ts) | Text & writing | Published | EN, VI | [#266](#idea-266) |
+| Viewport & PPI resolution detector | [/viewport-ppi-resolution-detector](https://runlumi.app/webapps/viewport-ppi-resolution-detector) · [manifest](../src/apps/viewport-ppi-resolution-detector/meta.ts) | Developer & data | Published | EN, VI | [#462](#idea-462) |
 
 ## Idea backlog
 
@@ -358,7 +366,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-45"></a>45 | Custom Graph Paper & Dot Grid PDF Generator | [Covered](../src/apps/graph-paper-pdf/meta.ts) — Covered by the shipped printable graph paper & dot grid PDF generator (lazy `pdf-lib`, 5 patterns incl. isometric/hex, A4/Letter/A5/Legal & live SVG preview). | EN, VI in existing tool |
 | <a id="idea-46"></a>46 | Printable Music Staff / Guitar Tab Sheet Maker | [Covered](../src/apps/music-staff-tab-sheet-maker/meta.ts) — 8 vector PDF templates (Treble, Bass, Grand, TAB, Drum, Chords) | EN, VI |
 | <a id="idea-47"></a>47 | Printable Daily Planner & Time-Blocking Sheet Maker | Idea | Not built |
-| <a id="idea-48"></a>48 | Printable Checkbook Register / Budget Sheet Maker | Idea | Not built |
+| <a id="idea-48"></a>48 | Printable Checkbook Register / Budget Sheet Maker | [Covered](../src/apps/checkbook-register-pdf-maker/meta.ts) — Running-balance ledger, bank reconciliation, blank packs & lazy vector pdf-lib | EN, VI |
 | <a id="idea-49"></a>49 | HTML to Clean Print-Ready PDF Converter | Idea | Not built |
 | <a id="idea-50"></a>50 | Markdown to Styled PDF Exporter | [Covered](../src/apps/markdown-styled-pdf-exporter/meta.ts) — AST Markdown parser, 5 editorial themes, auto-TOC & lazy vector pdf-lib export | EN, VI |
 
@@ -414,7 +422,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-96"></a>96 | Custom Bingo Card Image & PDF Generator | Idea | Not built |
 | <a id="idea-97"></a>97 | Printable Flashcard Sheet Image Maker | Idea | Not built |
 | <a id="idea-98"></a>98 | Stereogram / Halftone Dot Effect Image Generator | Idea | Not built |
-| <a id="idea-99"></a>99 | Sprite Sheet Packer & CSS Coordinate Generator | Idea | Not built |
+| <a id="idea-99"></a>99 | Sprite Sheet Packer & CSS Coordinate Generator | [Covered](../src/apps/sprite-sheet-packer-generator/meta.ts) — Guillotine/Shelf/Grid packer, POT sizing, edge extrude & CSS/SCSS/JSON atlas | EN, VI |
 | <a id="idea-100"></a>100 | Sprite Sheet Slicer into Individual Frames | Idea | Not built |
 
 ### 3. Audio, Video & Subtitle Micro-Tools (101–150)
@@ -569,7 +577,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-236"></a>236 | Design Token Exporter (CSS Variables / JSON / Tailwind) | Idea | Not built |
 | <a id="idea-237"></a>237 | CSS Specificity Calculator & Selector Comparator | [Covered](../src/apps/css-specificity-calculator/meta.ts) — Selectors Level 4 parser, 12-rule arena & token breakdown | EN, VI |
 | <a id="idea-238"></a>238 | CSS Minifier & Unminifier / Beautifier | Idea | Not built |
-| <a id="idea-239"></a>239 | HTML Table to Responsive CSS Card Converter | Idea | Not built |
+| <a id="idea-239"></a>239 | HTML Table to Responsive CSS Card Converter | [Covered](../src/apps/html-table-to-css-cards/meta.ts) — Pure table parser, data-label injector, @container/@media CSS & width simulator | EN, VI |
 | <a id="idea-240"></a>240 | Email-Safe Inline CSS Button Generator | [Covered](../src/apps/email-button-generator/meta.ts) — Covered by the shipped email-safe inline CSS button generator (bulletproof table + Outlook VML, WCAG contrast, HTML export). | EN, VI in existing tool |
 | <a id="idea-241"></a>241 | Favicon Dark/Light Mode Browser Tab Previewer | Idea | Not built |
 | <a id="idea-242"></a>242 | Accessible Focus Ring & Button State Tester | Idea | Not built |
@@ -601,7 +609,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-263"></a>263 | Markdown to Clean HTML Previewer & Exporter | [Covered](../src/apps/markdown-to-html/meta.ts) — Covered by the shipped Markdown to Clean HTML tool | EN, VI in existing tool |
 | <a id="idea-264"></a>264 | Markdown Live Split-Screen Distraction-Free Editor | Idea | Not built |
 | <a id="idea-265"></a>265 | Text to URL-Friendly Slug Bulk Generator | [Covered](../src/apps/slug-generator/meta.ts) — Covered by the shipped bulk slug generator (Vietnamese/German/Nordic transliteration, stop words, collision dedupe & CSV/Markdown export). | EN, VI in existing tool |
-| <a id="idea-266"></a>266 | Reverse Text, Upside-Down Text & Unicode Font Styler | Idea | Not built |
+| <a id="idea-266"></a>266 | Reverse Text, Upside-Down Text & Unicode Font Styler | [Covered](../src/apps/unicode-text-styler-reverser/meta.ts) — Grapheme-safe reversers, 23 Unicode styles w/ BMP exceptions & ASCII de-styler | EN, VI |
 | <a id="idea-267"></a>267 | Invisible Character & Zero-Width Space Detector/Remover | [Covered](../src/apps/invisible-char-remover/meta.ts) — Covered by the shipped invisible Unicode & Trojan Source bidi detector/cleaner (revealed markers, ZWJ emoji preserve & `.txt` export). | EN, VI in existing tool |
 | <a id="idea-268"></a>268 | Smart Quotes to Straight Quotes Converter | [Covered](../src/apps/smart-quotes-converter/meta.ts) — Covered by the shipped bidirectional smart/straight quotes converter (EN/FR/DE styles, dashes, ellipses & NBSP cleanup). | EN, VI in existing tool |
 | <a id="idea-269"></a>269 | Compare Two Lists (Find Intersection, Union & Differences) | [Covered](../src/apps/list-comparator/meta.ts) — Covered by the shipped list comparator (A−B, B−A, intersection, union, symmetric diff, Jaccard & CSV export). | EN, VI in existing tool |
@@ -732,7 +740,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-384"></a>384 | Mulch, Gravel & Topsoil Volume Calculator | Idea | Not built |
 | <a id="idea-385"></a>385 | Fence Post, Rail & Picket Material Estimator | [Covered](../src/apps/fence-material-estimator/meta.ts) — multi-run perimeter & gates, cylinder-minus-post concrete bags, BOM pricing, SVG bay elevation, CSV export | EN, VI |
 | <a id="idea-386"></a>386 | Deck Board & Joist Spacing Calculator | [Covered](../src/apps/deck-board-joist-calculator/meta.ts) — Rect/L-shape deck board, joist, fastener & concrete BOM with scaled SVG blueprint | EN, VI |
-| <a id="idea-387"></a>387 | Wallpaper Rolls Needed (with Pattern Repeat) Calculator | Idea | Not built |
+| <a id="idea-387"></a>387 | Wallpaper Rolls Needed (with Pattern Repeat) Calculator | [Covered](../src/apps/wallpaper-roll-calculator/meta.ts) — Straight/half-drop repeat strip math, multi-wall openings & elevation SVGs | EN, VI |
 | <a id="idea-388"></a>388 | Air Conditioner BTU Room Size Calculator | [Covered](../src/apps/ac-btu-calculator/meta.ts) — Covered by the shipped AC BTU calculator | EN, VI in existing tool |
 | <a id="idea-389"></a>389 | Electricity Cost & Appliance kWh Usage Calculator | Idea | Not built |
 | <a id="idea-390"></a>390 | Solar Panel Array, Battery Bank & Inverter Sizer | [Covered](../src/apps/solar-system-sizer/meta.ts) — AC/DC load audit, LiFePO4/AGM/Gel DoD, MPPT 1.25× sizing, surge check, SVG block diagram, CSV BOM | EN, VI |
@@ -760,7 +768,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-407"></a>407 | Simultaneous Linear Equations (2x2 / 3x3) Solver | [Covered](../src/apps/linear-equations-solver/meta.ts) — exact BigInt rational Cramer & RREF solver with 2D SVG plot | EN, VI |
 | <a id="idea-408"></a>408 | Matrix Determinant, Inverse & Multiplication Calculator | [Covered](../src/apps/matrix-calculator/meta.ts) — Covered by the shipped 1×1–5×5 matrix calculator (det, inverse, trace, rank, RREF, transpose, A±B, A×B & CSV copy). | EN, VI in existing tool |
 | <a id="idea-409"></a>409 | Prime Factorization, GCD & LCM Calculator | [Covered](../src/apps/prime-gcd-lcm-calculator/meta.ts) — Covered by the shipped prime factorization & BigInt GCD/LCM calculator (divisors, totient, perfect check & step derivations). | EN, VI in existing tool |
-| <a id="idea-410"></a>410 | Standard Deviation, Variance & Z-Score Calculator | Idea | Not built |
+| <a id="idea-410"></a>410 | Standard Deviation, Variance & Z-Score Calculator | [Covered](../src/apps/stddev-variance-zscore-calculator/meta.ts) — Welford sample/pop stats, Tukey outliers, Z-score probe & bell/histogram SVGs | EN, VI |
 | <a id="idea-411"></a>411 | Confidence Interval & Margin of Error Calculator | [Covered](../src/apps/confidence-interval-calculator/meta.ts) — Student's t/z mean, Wilson/Wald/Agresti-Coull proportion, Welch's t, sample size planner, SVG error bars | EN, VI |
 | <a id="idea-412"></a>412 | Normal Distribution Bell Curve Visualizer | [Covered](../src/apps/normal-distribution-visualizer/meta.ts) — high-precision CDF & inverse-CDF, shaded SVG bell curve, empirical rule table, and CSV export | EN, VI |
 | <a id="idea-413"></a>413 | Permutation (nPr) & Combination (nCr) Calculator | [Covered](../src/apps/combinatorics-calculator/meta.ts) — Covered by the shipped exact BigInt combinatorics calculator (`C(n,r)`, `P(n,r)`, with/without repetition, factorials & steps up to `n=500`). | EN, VI in existing tool |
@@ -775,7 +783,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-422"></a>422 | Solution Molarity & Dilution ($C_1V_1 = C_2V_2$) Calculator | Idea | Not built |
 | <a id="idea-423"></a>423 | Ideal Gas Law ($PV = nRT$) Calculator | Idea | Not built |
 | <a id="idea-424"></a>424 | Ohm's Law & Electrical Power (V/I/R/W) Calculator | [Covered](../src/apps/ohms-law-calculator/meta.ts) — 6-pair SI-prefix solver, 12-formula wheel SVG, LED resistor & E12/E24 series/parallel network solver | EN, VI |
-| <a id="idea-425"></a>425 | 4-Band & 5-Band Resistor Color Code Decoder | Idea | Not built |
+| <a id="idea-425"></a>425 | 4-Band & 5-Band Resistor Color Code Decoder | [Covered](../src/apps/resistor-color-code-decoder/meta.ts) — 4/5/6-band IEC 60062 decoder, E12/E24/E96 reverse encoder, SMD/EIA-96 & axial SVG | EN, VI |
 | <a id="idea-426"></a>426 | LED Series Resistor & Voltage Divider Calculator | [Covered](../src/apps/led-resistor-voltage-divider/meta.ts) — E12/E24 matcher, 4-band resistor SVG & loaded divider sag | EN, VI |
 | <a id="idea-427"></a>427 | Battery Life & mAh Runtime Calculator | [Covered](../src/apps/battery-life-runtime-calculator/meta.ts) — constant draw, IoT duty cycle & power bank charges | EN, VI |
 | <a id="idea-428"></a>428 | Projectile Motion Trajectory & Range Simulator | [Covered](../src/apps/projectile-motion-simulator/meta.ts) — Covered by the shipped projectile motion simulator (metric/imperial, planet presets, SVG arc & checkpoints). | EN, VI in existing tool |
@@ -817,7 +825,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-459"></a>459 | Gamepad / Controller Stick Drift & Deadzone Tester | Idea | Not built |
 | <a id="idea-460"></a>460 | Monitor Dead Pixel & Backlight Bleed Fullscreen Tester | [Covered](../src/apps/monitor-pixel-bleed-tester/meta.ts) — 12-pattern fullscreen QA suite, 3×3 defect map & report export | EN, VI |
 | <a id="idea-461"></a>461 | Screen Refresh Rate (Hz) & Frame Skipping Visual Test | [Covered](../src/apps/screen-refresh-rate-tester/meta.ts) — rAF Hz/jitter/drop analyzer, canvas motion clarity bench & telemetry SVG graph | EN, VI |
-| <a id="idea-462"></a>462 | Screen Resolution, Viewport & Pixel Density (PPI) Detector | Idea | Not built |
+| <a id="idea-462"></a>462 | Screen Resolution, Viewport & Pixel Density (PPI) Detector | [Covered](../src/apps/viewport-ppi-resolution-detector/meta.ts) — Live viewport/DPR/gamut/breakpoint telemetry, Retina PPI math & frame comparison SVG | EN, VI |
 | <a id="idea-463"></a>463 | Browser Touch & Multi-Touch Digitizer Tester | Idea | Not built |
 | <a id="idea-464"></a>464 | Chess Clock / Two-Player Board Game Timer (Fischer/Bronstein) | [Covered](../src/apps/chess-clock/meta.ts) — Covered by the shipped two-player chess clock (Fischer increment, Bronstein & Simple Delay, Web Audio click, keyboard shortcuts & 6 presets). | EN, VI in existing tool |
 | <a id="idea-465"></a>465 | RPG Polyhedral Dice Roller (d4–d100 + Modifiers & History) | [Covered](../src/apps/dice-roller/meta.ts) — Covered by the shipped RPG dice roller | EN, VI in existing tool |
