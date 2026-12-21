@@ -20,6 +20,8 @@ const BASE = '/webapps';
 const MANIFEST = 'indexnow-manifest.json';
 const LIVE_MANIFEST = `${ORIGIN}${BASE}/${MANIFEST}`;
 const BATCH = 10_000; // IndexNow's limit per request
+const KEY_RETRIES = 5; // 403 retries per batch: 5 x 60 s covers the first verification of a new key file
+const KEY_RETRY_DELAY = 60_000;
 const PENDING = join(process.env.RUNNER_TEMP ?? tmpdir(), 'indexnow-pending.json');
 
 const root = new URL('../dist/webapps/', import.meta.url); // what wrangler deploys under /webapps
@@ -100,11 +102,20 @@ async function submit() {
 
   for (let i = 0; i < pending.length; i += BATCH) {
     const urlList = pending.slice(i, i + BATCH);
-    const res = await fetch('https://api.indexnow.org/indexnow', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ host: 'runlumi.app', key, keyLocation: `${ORIGIN}${BASE}/${keyFile}`, urlList }),
-    });
+    const post = () =>
+      fetch('https://api.indexnow.org/indexnow', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({ host: 'runlumi.app', key, keyLocation: `${ORIGIN}${BASE}/${keyFile}`, urlList }),
+      });
+    // 403 means IndexNow has not verified the key file yet, which happens right after the key is first deployed.
+    // Wait and retry the same batch before giving up.
+    let res = await post();
+    for (let attempt = 1; res.status === 403 && attempt <= KEY_RETRIES; attempt++) {
+      console.log(`indexnow: 403, key not verified yet; retry ${attempt} of ${KEY_RETRIES} in ${KEY_RETRY_DELAY / 1000} s`);
+      await sleep(KEY_RETRY_DELAY);
+      res = await post();
+    }
     // 200 and 202 mean accepted; anything else is reported but must not fail a deploy that already succeeded.
     console.log(`indexnow: ${res.status} for ${urlList.length} URLs`);
     if (![200, 202].includes(res.status)) console.log(`::warning::IndexNow returned ${res.status}: ${(await res.text()).slice(0, 300)}`);
