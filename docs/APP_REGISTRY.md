@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 276 |
+| Published apps | 284 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 276 |
-| Ideas without a mapped shipped app | 224 |
+| Ideas related to shipped apps | 284 |
+| Ideas without a mapped shipped app | 216 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -303,6 +303,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Wallpaper roll calculator | [/wallpaper-roll-calculator](https://runlumi.app/webapps/wallpaper-roll-calculator) · [manifest](../src/apps/wallpaper-roll-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#387](#idea-387) |
 | Unicode text styler & reverser | [/unicode-text-styler-reverser](https://runlumi.app/webapps/unicode-text-styler-reverser) · [manifest](../src/apps/unicode-text-styler-reverser/meta.ts) | Text & writing | Published | EN, VI | [#266](#idea-266) |
 | Viewport & PPI resolution detector | [/viewport-ppi-resolution-detector](https://runlumi.app/webapps/viewport-ppi-resolution-detector) · [manifest](../src/apps/viewport-ppi-resolution-detector/meta.ts) | Developer & data | Published | EN, VI | [#462](#idea-462) |
+| Barcode generator (SVG & PNG) | [/barcode-generator-svg-png](https://runlumi.app/webapps/barcode-generator-svg-png) · [manifest](../src/apps/barcode-generator-svg-png/meta.ts) | Developer & data | Published | EN, VI | [#492](#idea-492) |
+| Round-robin schedule generator | [/round-robin-schedule-generator](https://runlumi.app/webapps/round-robin-schedule-generator) · [manifest](../src/apps/round-robin-schedule-generator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#474](#idea-474) |
+| CSV filter, deduplicator & sorter | [/csv-filter-dedupe-sorter](https://runlumi.app/webapps/csv-filter-dedupe-sorter) · [manifest](../src/apps/csv-filter-dedupe-sorter/meta.ts) | Developer & data | Published | EN, VI | [#157](#idea-157) |
+| EXIF metadata viewer & stripper | [/exif-metadata-viewer-stripper](https://runlumi.app/webapps/exif-metadata-viewer-stripper) · [manifest](../src/apps/exif-metadata-viewer-stripper/meta.ts) | Images & graphics | Published | EN, VI | [#64](#idea-64) |
+| Daily planner & time-blocking PDF | [/daily-planner-pdf-maker](https://runlumi.app/webapps/daily-planner-pdf-maker) · [manifest](../src/apps/daily-planner-pdf-maker/meta.ts) | PDF & documents | Published | EN, VI | [#47](#idea-47) |
+| Stock average down & cost basis | [/stock-cost-basis-calculator](https://runlumi.app/webapps/stock-cost-basis-calculator) · [manifest](../src/apps/stock-cost-basis-calculator/meta.ts) | Calculators | Published | EN, VI | [#314](#idea-314) |
+| Markdown live split-screen editor | [/markdown-live-split-editor](https://runlumi.app/webapps/markdown-live-split-editor) · [manifest](../src/apps/markdown-live-split-editor/meta.ts) | Text & writing | Published | EN, VI | [#264](#idea-264) |
+| Mental math speed drill | [/mental-math-speed-drill](https://runlumi.app/webapps/mental-math-speed-drill) · [manifest](../src/apps/mental-math-speed-drill/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#437](#idea-437) |
 
 ## Idea backlog
 
@@ -365,7 +373,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-44"></a>44 | Printable Calendar PDF Generator (Monthly/Yearly) | [Covered](../src/apps/printable-calendar-generator/meta.ts) — Covered by the shipped Printable calendar PDF generator | EN, VI in existing tool |
 | <a id="idea-45"></a>45 | Custom Graph Paper & Dot Grid PDF Generator | [Covered](../src/apps/graph-paper-pdf/meta.ts) — Covered by the shipped printable graph paper & dot grid PDF generator (lazy `pdf-lib`, 5 patterns incl. isometric/hex, A4/Letter/A5/Legal & live SVG preview). | EN, VI in existing tool |
 | <a id="idea-46"></a>46 | Printable Music Staff / Guitar Tab Sheet Maker | [Covered](../src/apps/music-staff-tab-sheet-maker/meta.ts) — 8 vector PDF templates (Treble, Bass, Grand, TAB, Drum, Chords) | EN, VI |
-| <a id="idea-47"></a>47 | Printable Daily Planner & Time-Blocking Sheet Maker | Idea | Not built |
+| <a id="idea-47"></a>47 | Printable Daily Planner & Time-Blocking Sheet Maker | [Covered](../src/apps/daily-planner-pdf-maker/meta.ts) — 4 archetypes, 1–14 day auto-dated blank packs, SVG preview & lazy vector pdf-lib | EN, VI |
 | <a id="idea-48"></a>48 | Printable Checkbook Register / Budget Sheet Maker | [Covered](../src/apps/checkbook-register-pdf-maker/meta.ts) — Running-balance ledger, bank reconciliation, blank packs & lazy vector pdf-lib | EN, VI |
 | <a id="idea-49"></a>49 | HTML to Clean Print-Ready PDF Converter | Idea | Not built |
 | <a id="idea-50"></a>50 | Markdown to Styled PDF Exporter | [Covered](../src/apps/markdown-styled-pdf-exporter/meta.ts) — AST Markdown parser, 5 editorial themes, auto-TOC & lazy vector pdf-lib export | EN, VI |
@@ -387,7 +395,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-61"></a>61 | Instagram 3x3 Grid Photo Splitter | Idea | Not built |
 | <a id="idea-62"></a>62 | Add Blurred Background (4:3 to 9:16 Vertical Converter) | Idea | Not built |
 | <a id="idea-63"></a>63 | Add White Polaroid / Gallery Frame to Photos | [Covered](../src/apps/polaroid-gallery-frame-maker/meta.ts) — Polaroid, SX-70, Instax Mini & gallery mat frame compositor | EN, VI |
-| <a id="idea-64"></a>64 | EXIF Metadata Viewer & Privacy Stripper | Idea | Not built |
+| <a id="idea-64"></a>64 | EXIF Metadata Viewer & Privacy Stripper | [Covered](../src/apps/exif-metadata-viewer-stripper/meta.ts) — Binary JPEG/PNG/WebP EXIF+GPS inspector, risk score & lossless metadata stripper | EN, VI |
 | <a id="idea-65"></a>65 | Batch Photo Watermark Adder | Idea | Not built |
 | <a id="idea-66"></a>66 | Blur Faces / Pixelate Sensitive Areas in Screenshots | [Covered](../src/apps/screenshot-redact-blur-tool/meta.ts) — Irreversible pixelate/box-blur/solid/scramble RGBA redaction & EXIF-free export | EN, VI |
 | <a id="idea-67"></a>67 | Code & App Screenshot Beautifier (Background + Shadow) | [Covered](../src/apps/screenshot-beautifier/meta.ts) — Canvas mockup studio with Ctrl+V paste, chrome & 2× PNG | EN, VI |
@@ -490,7 +498,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-154"></a>154 | JSON to Go Struct / Rust Serde Struct Converter | [Covered](../src/apps/json-to-go-rust/meta.ts) — Covered by the shipped JSON to Go struct & Rust Serde code generator (initialisms, `omitempty`, `serde(rename)`, `Option<T>` & `.go`/`.rs` export). | EN, VI in existing tool |
 | <a id="idea-155"></a>155 | JSON to CSV / Excel Table Converter | [Related](../src/apps/json-to-csv/meta.ts) — Related; CSV exists, native Excel export remains unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-156"></a>156 | CSV to JSON / SQL Insert Statement Converter | [Covered](../src/apps/csv-to-json-sql/meta.ts) — RFC 4180 CSV/TSV parser, type inference, JSON array/matrix/keyed and multi-dialect SQL INSERT/DDL output | EN, VI |
-| <a id="idea-157"></a>157 | CSV Column Filter, Deduplicator & Sorter (Large Local Files) | Idea | Not built |
+| <a id="idea-157"></a>157 | CSV Column Filter, Deduplicator & Sorter (Large Local Files) | [Covered](../src/apps/csv-filter-dedupe-sorter/meta.ts) — RFC 4180 filter/dedupe/sort pipeline, column profiler, funnel SVG & 20 MB upload | EN, VI |
 | <a id="idea-158"></a>158 | YAML to JSON & JSON to YAML Converter | [Covered](../src/apps/yaml-json-converter/meta.ts) — Zero-dep YAML 1.2 parser/serializer, anchors/merges, Norway check & type-mix SVG | EN, VI |
 | <a id="idea-159"></a>159 | TOML to JSON / YAML Converter | Idea | Not built |
 | <a id="idea-160"></a>160 | XML to JSON Formatter & Validator | Idea | Not built |
@@ -607,7 +615,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-261"></a>261 | Strip HTML Tags to Clean Plain Text | [Covered](../src/apps/html-tag-stripper/meta.ts) — Covered by the shipped HTML tag stripper | EN, VI in existing tool |
 | <a id="idea-262"></a>262 | Rich Text / Word Doc Paste to Clean Markdown Converter | Idea | Not built |
 | <a id="idea-263"></a>263 | Markdown to Clean HTML Previewer & Exporter | [Covered](../src/apps/markdown-to-html/meta.ts) — Covered by the shipped Markdown to Clean HTML tool | EN, VI in existing tool |
-| <a id="idea-264"></a>264 | Markdown Live Split-Screen Distraction-Free Editor | Idea | Not built |
+| <a id="idea-264"></a>264 | Markdown Live Split-Screen Distraction-Free Editor | [Covered](../src/apps/markdown-live-split-editor/meta.ts) — XSS-safe live JSX split editor, task toggles, outline, word goal & HTML/MD export | EN, VI |
 | <a id="idea-265"></a>265 | Text to URL-Friendly Slug Bulk Generator | [Covered](../src/apps/slug-generator/meta.ts) — Covered by the shipped bulk slug generator (Vietnamese/German/Nordic transliteration, stop words, collision dedupe & CSV/Markdown export). | EN, VI in existing tool |
 | <a id="idea-266"></a>266 | Reverse Text, Upside-Down Text & Unicode Font Styler | [Covered](../src/apps/unicode-text-styler-reverser/meta.ts) — Grapheme-safe reversers, 23 Unicode styles w/ BMP exceptions & ASCII de-styler | EN, VI |
 | <a id="idea-267"></a>267 | Invisible Character & Zero-Width Space Detector/Remover | [Covered](../src/apps/invisible-char-remover/meta.ts) — Covered by the shipped invisible Unicode & Trojan Source bidi detector/cleaner (revealed markers, ZWJ emoji preserve & `.txt` export). | EN, VI in existing tool |
@@ -662,7 +670,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-311"></a>311 | Dollar-Cost Averaging (DCA) vs. Lump Sum Simulator | [Covered](../src/apps/dca-calculator/meta.ts) — Covered by the shipped DCA vs. lump sum simulator (4 deterministic market scenarios, cash APY, SVG dual-line chart & CSV export). | EN, VI in existing tool |
 | <a id="idea-312"></a>312 | Inflation Purchasing Power Calculator | [Covered](../src/apps/inflation-purchasing-power-calculator/meta.ts) — 1913–2025 US CPI-U & forward projection with SVG curve | EN, VI |
 | <a id="idea-313"></a>313 | Dividend Reinvestment (DRIP) Income Projector | [Covered](../src/apps/drip-dividend-projector/meta.ts) — quarterly DRIP vs cash simulation, Yield-on-Cost, dividend crossover, dual SVG chart, CSV export | EN, VI |
-| <a id="idea-314"></a>314 | Stock Average Down / Cost Basis Calculator | Idea | Not built |
+| <a id="idea-314"></a>314 | Stock Average Down / Cost Basis Calculator | [Covered](../src/apps/stock-cost-basis-calculator/meta.ts) — Multi-lot weighted avg basis, target solver, FIFO/LIFO/avg sale sim & 2 SVGs | EN, VI |
 | <a id="idea-315"></a>315 | Options Profit/Loss Payoff Diagram Calculator | [Covered](../src/apps/options-payoff-calculator/meta.ts) — exact piecewise-linear multi-leg payoff solver, 11 strategy presets, SVG diagram, breakevens, and CSV export | EN, VI |
 | <a id="idea-316"></a>316 | Hourly Wage to Annual Salary Converter (with PTO/Holidays) | [Covered](../src/apps/salary-hourly-converter/meta.ts) — Covered by the shipped 7-period salary/hourly converter (unpaid/paid PTO, effective worked rate & CSV export). | EN, VI in existing tool |
 | <a id="idea-317"></a>317 | Freelance Day-Rate & Billable-Hour Calculator | [Covered](../src/apps/freelance-rate-calculator/meta.ts) — Covered by the shipped freelance hourly/day-rate calculator (forward & reverse modes, utilization matrix & CSV export). | EN, VI in existing tool |
@@ -795,7 +803,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-434"></a>434 | Cornell Notes Template Editor & PDF Printer | [Covered](../src/apps/cornell-notes-pdf-generator/meta.ts) — blank pack & typed notes editor with lazy vector pdf-lib export | EN, VI |
 | <a id="idea-435"></a>435 | Touch Typing Speed (WPM) & Accuracy Test | Idea | Not built |
 | <a id="idea-436"></a>436 | Code Typing Speed Test (JS/Python/Rust Snippets) | Idea | Not built |
-| <a id="idea-437"></a>437 | Mental Math Speed Drill (Customizable Operations) | Idea | Not built |
+| <a id="idea-437"></a>437 | Mental Math Speed Drill (Customizable Operations) | [Covered](../src/apps/mental-math-speed-drill/meta.ts) — Seedable Zetamac-style arithmetic drill, auto-submit, weak-spot retry & SVG chart | EN, VI |
 | <a id="idea-438"></a>438 | Multiplication Table & Times-Table Quiz Trainer | Idea | Not built |
 | <a id="idea-439"></a>439 | Blind Map / Country & Capital Geography Quiz | Idea | Not built |
 | <a id="idea-440"></a>440 | Braille Visual Translator & Learning Chart | [Covered](../src/apps/braille-translator/meta.ts) — Covered by the shipped Braille translator | EN, VI in existing tool |
@@ -837,7 +845,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-471"></a>471 | Minecraft Circle, Dome & Pixel Sphere Block Planner | [Covered](../src/apps/minecraft-circle-generator/meta.ts) — 2D/3D voxel rasterizer with layer scrubber, ghost overlay, stack counts, SVG/ASCII/CSV export | EN, VI |
 | <a id="idea-472"></a>472 | Elo Rating Change & Match Win-Probability Calculator | [Covered](../src/apps/elo-rating-calculator/meta.ts) — single match, TPR binary search, Bo3–Bo9 & logistic SVG | EN, VI |
 | <a id="idea-473"></a>473 | Single & Double Elimination Tournament Bracket Maker (URL-Shareable) | [Covered](../src/apps/tournament-bracket-maker/meta.ts) — Single/double elimination (3–32 teams), BYEs, cascade clear, URL hash & SVG bracket | EN, VI |
-| <a id="idea-474"></a>474 | Round-Robin Match Schedule Generator | Idea | Not built |
+| <a id="idea-474"></a>474 | Round-Robin Match Schedule Generator | [Covered](../src/apps/round-robin-schedule-generator/meta.ts) — Circle-method fixtures (2–32 teams), BYEs, venue slots, standings, H2H SVG & .ics | EN, VI |
 | <a id="idea-475"></a>475 | Random Spin-the-Wheel Decision Picker (URL-Shareable) | [Covered](../src/apps/spin-wheel-picker/meta.ts) — CSPRNG weighted wheel SVG, elimination & #wheel= sharing | EN, VI |
 | <a id="idea-476"></a>476 | Random Team / Group Splitter (with "Keep Apart" Rules) | [Related](../src/apps/team-generator/meta.ts) — Related; balanced random teams exist, keep-apart rules remain unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-477"></a>477 | Secret Santa / Gift Exchange Pair Generator (Encrypted Links) | Idea | Not built |
@@ -855,7 +863,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-489"></a>489 | Static QR Code Generator (URL, Text, Email, SMS — SVG/PNG) | Idea | Not built |
 | <a id="idea-490"></a>490 | Printable Wi-Fi Login QR Code Card Maker | Idea | Not built |
 | <a id="idea-491"></a>491 | vCard Digital Contact QR Code Generator | Idea | Not built |
-| <a id="idea-492"></a>492 | Barcode Generator (UPC, EAN-13, Code128, ISBN) | Idea | Not built |
+| <a id="idea-492"></a>492 | Barcode Generator (UPC, EAN-13, Code128, ISBN) | [Covered](../src/apps/barcode-generator-svg-png/meta.ts) — Zero-dep Code128/EAN-13/EAN-8/UPC-A/ISBN-13/Code39/ITF-14 SVG+PNG & batch sheet | EN, VI |
 | <a id="idea-493"></a>493 | Webcam & Uploaded Image QR / Barcode Scanner (Local) | Idea | Not built |
 | <a id="idea-494"></a>494 | Minimalist Local-First Kanban Board (JSON Backup) | [Covered](../src/apps/local-kanban-board/meta.ts) — In-memory WIP-limited Kanban, drag/keyboard moves, JSON backup & flow chart SVG | EN, VI |
 | <a id="idea-495"></a>495 | Habit Streak Calendar & Contribution Heatmap (LocalStorage) | Idea | Not built |

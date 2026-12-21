@@ -2050,6 +2050,46 @@ test('viewport ppi resolution detector renders comparison SVG and breakpoints', 
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('PPI');
 });
+test('barcode generator svg png renders live barcode SVG and symbologies', async ({ page }) => {
+  await open(page, '/barcode-generator-svg-png');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Code 128');
+});
+test('round robin schedule generator renders fixtures and standings tabs', async ({ page }) => {
+  await open(page, '/round-robin-schedule-generator');
+  await expect(page.locator('body')).toContainText('Indoor Soccer');
+  await expect(page.locator('body')).toContainText('Standings');
+});
+test('csv filter dedupe sorter renders pipeline funnel SVG and CRM preset', async ({ page }) => {
+  await open(page, '/csv-filter-dedupe-sorter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('CRM Contacts');
+});
+test('exif metadata viewer stripper loads sample EXIF and risk controls', async ({ page }) => {
+  await open(page, '/exif-metadata-viewer-stripper');
+  await expect(page.locator('body')).toContainText('Load sample JPEG');
+  await expect(page.locator('body')).toContainText('ICC');
+});
+test('daily planner pdf maker renders scaled planner SVG preview', async ({ page }) => {
+  await open(page, '/daily-planner-pdf-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Classic Time-Block');
+});
+test('stock cost basis calculator renders lot charts SVG and default average', async ({ page }) => {
+  await open(page, '/stock-cost-basis-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('142.60');
+});
+test('markdown live split editor renders split view and export buttons', async ({ page }) => {
+  await open(page, '/markdown-live-split-editor');
+  await expect(page.locator('body')).toContainText('Split screen');
+  await expect(page.locator('body')).toContainText('Download .md');
+});
+test('mental math speed drill renders setup controls and ready SVG chart', async ({ page }) => {
+  await open(page, '/mental-math-speed-drill');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Start drill');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
