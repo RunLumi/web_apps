@@ -59,4 +59,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Find the pages this build changes (IndexNow)
+        run: node scripts/indexnow.mjs prepare
       - run: ./node_modules/.bin/wrangler deploy
+      - name: Tell search engines about the changed pages (IndexNow)
+        run: node scripts/indexnow.mjs submit
