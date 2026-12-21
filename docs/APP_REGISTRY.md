@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 332 |
+| Published apps | 340 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 332 |
-| Ideas without a mapped shipped app | 168 |
+| Ideas related to shipped apps | 340 |
+| Ideas without a mapped shipped app | 160 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -359,6 +359,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Etsy listing, transaction & ad fee calculator | [/etsy-fee-profit-calculator](https://runlumi.app/webapps/etsy-fee-profit-calculator) · [manifest](../src/apps/etsy-fee-profit-calculator/meta.ts) | Calculators | Published | EN, VI | [#329](#idea-329) |
 | HTML entity encoder / decoder | [/html-entity-encoder-decoder](https://runlumi.app/webapps/html-entity-encoder-decoder) · [manifest](../src/apps/html-entity-encoder-decoder/meta.ts) | Developer & data | Published | EN, VI | [#165](#idea-165) |
 | Photo collage grid maker | [/photo-collage-grid-maker](https://runlumi.app/webapps/photo-collage-grid-maker) · [manifest](../src/apps/photo-collage-grid-maker/meta.ts) | Images & graphics | Published | EN, VI | [#70](#idea-70) |
+| JPG / PNG / WebP to PDF combiner | [/images-to-pdf-combiner](https://runlumi.app/webapps/images-to-pdf-combiner) · [manifest](../src/apps/images-to-pdf-combiner/meta.ts) | PDF & documents | Published | EN, VI | [#10](#idea-10) |
+| Image to printable coloring page converter | [/image-to-coloring-page](https://runlumi.app/webapps/image-to-coloring-page) · [manifest](../src/apps/image-to-coloring-page/meta.ts) | Images & graphics | Published | EN, VI | [#80](#idea-80) |
+| Pregnancy due date & trimester milestone calculator | [/pregnancy-due-date-calculator](https://runlumi.app/webapps/pregnancy-due-date-calculator) · [manifest](../src/apps/pregnancy-due-date-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#366](#idea-366) |
+| A/B test statistical significance & sample size calculator | [/ab-test-significance-calculator](https://runlumi.app/webapps/ab-test-significance-calculator) · [manifest](../src/apps/ab-test-significance-calculator/meta.ts) | Calculators | Published | EN, VI | [#336](#idea-336) |
+| Circle of fifths interactive explorer | [/circle-of-fifths-explorer](https://runlumi.app/webapps/circle-of-fifths-explorer) · [manifest](../src/apps/circle-of-fifths-explorer/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#141](#idea-141) |
+| YouTube AdSense & sponsorship revenue estimator | [/youtube-revenue-estimator](https://runlumi.app/webapps/youtube-revenue-estimator) · [manifest](../src/apps/youtube-revenue-estimator/meta.ts) | Calculators | Published | EN, VI | [#338](#idea-338) |
+| Modular type scale visualizer | [/modular-type-scale-visualizer](https://runlumi.app/webapps/modular-type-scale-visualizer) · [manifest](../src/apps/modular-type-scale-visualizer/meta.ts) | Design & CSS | Published | EN, VI | [#209](#idea-209) |
+| CSS linear, radial & conic gradient builder | [/css-gradient-builder](https://runlumi.app/webapps/css-gradient-builder) · [manifest](../src/apps/css-gradient-builder/meta.ts) | Design & CSS | Published | EN, VI | [#201](#idea-201) |
 
 ## Idea backlog
 
@@ -384,7 +392,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-7"></a>7 | Compress PDF to Target Size (Under 1MB / 2MB) | Idea | Not built |
 | <a id="idea-8"></a>8 | PDF to JPG High-DPI Converter | Idea | Not built |
 | <a id="idea-9"></a>9 | PDF to PNG Transparent Background Extractor | Idea | Not built |
-| <a id="idea-10"></a>10 | JPG / PNG / WebP to PDF Combiner | Idea | Not built |
+| <a id="idea-10"></a>10 | JPG / PNG / WebP to PDF Combiner | [Covered](../src/apps/images-to-pdf-combiner/meta.ts) — Multi-image reorder/rotate queue, 1/2/4-up packing, JPEG optimizer, preview SVG & lazy pdf-lib | EN, VI |
 | <a id="idea-11"></a>11 | Add Page Numbers to PDF | [Covered](../src/apps/pdf-page-numbers/meta.ts) — Covered by the shipped local PDF page numbering tool (lazy `pdf-lib`, 6 positions, 6 formats incl. Roman, cover skip & zero uploads). | EN, VI in existing tool |
 | <a id="idea-12"></a>12 | Add Custom Text or Logo Watermark to PDF | [Covered](../src/apps/pdf-watermark-tool/meta.ts) — lazy pdf-lib text/logo watermark, diagonal/tiled/9-point & SVG preview | EN, VI |
 | <a id="idea-13"></a>13 | Flatten PDF Form Fields | Idea | Not built |
@@ -459,7 +467,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-77"></a>77 | Black & White / Duotone Photo Filter Tool | [Covered](../src/apps/duotone-photo-filter/meta.ts) — Covered by the shipped Duotone photo filter | EN, VI in existing tool |
 | <a id="idea-78"></a>78 | Photo to Retro Pixel Art Converter | [Covered](../src/apps/pixel-art-converter/meta.ts) — Covered by the shipped Pixel art converter | EN, VI in existing tool |
 | <a id="idea-79"></a>79 | Image to ASCII Art Generator | [Covered](../src/apps/image-to-ascii-art/meta.ts) — Canvas ASCII & 2×4 Unicode Braille converter with ramp presets, brightness/contrast/invert, and TXT/HTML export | EN, VI |
-| <a id="idea-80"></a>80 | Image to Printable Coloring Page (Line Art) Converter | Idea | Not built |
+| <a id="idea-80"></a>80 | Image to Printable Coloring Page (Line Art) Converter | [Covered](../src/apps/image-to-coloring-page/meta.ts) — 4 edge/sketch algorithms (XDoG/Sobel/Pencil/Stencil), speckle cleanup, split curtain & 200 DPI print sheet | EN, VI |
 | <a id="idea-81"></a>81 | SVG Optimizer & Metadata Cleaner (SVGO) | [Covered](../src/apps/svg-optimizer-cleaner/meta.ts) — 11 pure TS passes, XSS sanitizer, data-URI preview & byte stats | EN, VI |
 | <a id="idea-82"></a>82 | SVG to High-Res PNG / JPG Converter | [Covered](../src/apps/svg-to-png-converter/meta.ts) — safe sanitized SVG rasterizer with 1×–8× scale/custom dimensions, padding, PNG/JPG/WebP, and Data URL copy | EN, VI |
 | <a id="idea-83"></a>83 | Raster PNG / JPG to SVG Vector Tracer | [Covered](../src/apps/raster-to-svg-tracer/meta.ts) — sub-pixel Marching Squares, RDP simplification, Chaikin smoothing, monochrome & multi-layer color SVG tracing | EN, VI |
@@ -525,7 +533,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-138"></a>138 | Audio Waveform / Spectrum Image Exporter | Idea | Not built |
 | <a id="idea-139"></a>139 | Music Key & Scale Chord Finder (Interactive Piano) | [Covered](../src/apps/music-scale-chord-finder/meta.ts) — 2-octave playable piano SVG, 14 scales, chords & Circle of Fifths | EN, VI |
 | <a id="idea-140"></a>140 | Guitar Fretboard Scale & Chord Visualizer | [Covered](../src/apps/guitar-fretboard-visualizer/meta.ts) — interactive SVG fretboard with 12 scales, 11 chords, 7 tunings, position windows, and Web Audio plucking | EN, VI |
-| <a id="idea-141"></a>141 | Circle of Fifths Interactive Explorer | Idea | Not built |
+| <a id="idea-141"></a>141 | Circle of Fifths Interactive Explorer | [Covered](../src/apps/circle-of-fifths-explorer/meta.ts) — 3-ring SVG wheel, diatonic wedge, Web Audio synth, piano keyboard & 6 chord progressions | EN, VI |
 | <a id="idea-142"></a>142 | Transpose Song Chords Up/Down Semitones | [Covered](../src/apps/chord-transposer/meta.ts) — Covered by the shipped Chord transposer | EN, VI in existing tool |
 | <a id="idea-143"></a>143 | Interval & Ear Training Audio Drill | [Covered](../src/apps/interval-ear-trainer/meta.ts) — 13 intervals with Web Audio playback, difficulty presets, song hints, session stats, and reference keyboard | EN, VI |
 | <a id="idea-144"></a>144 | Polyrhythm Visualizer & Audio Loop Player | [Covered](../src/apps/polyrhythm-visualizer-player/meta.ts) — Euclidean & regular polyrhythms, lookahead Web Audio, polygon ring & LCM step matrix | EN, VI |
@@ -595,7 +603,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
-| <a id="idea-201"></a>201 | CSS Linear, Radial & Conic Gradient Builder | Idea | Not built |
+| <a id="idea-201"></a>201 | CSS Linear, Radial & Conic Gradient Builder | [Covered](../src/apps/css-gradient-builder/meta.ts) — CSS Color 4 OKLab/OKLCH interpolation, WCAG contrast audit, lightness curve SVG & PNG/SVG export | EN, VI |
 | <a id="idea-202"></a>202 | Mesh Gradient Wallpaper & CSS Exporter | [Covered](../src/apps/mesh-gradient-generator/meta.ts) — draggable radial blobs, CSS/SVG blur & high-res PNG | EN, VI |
 | <a id="idea-203"></a>203 | Layered Smooth CSS Box-Shadow Generator | [Related](../src/apps/css-box-shadow/meta.ts) — Related; single shadow exists, layered shadows remain unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-204"></a>204 | Glassmorphism CSS Card Generator | Idea | Not built |
@@ -603,7 +611,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-206"></a>206 | CSS Grid Visual Layout & Bento Grid Builder | [Covered](../src/apps/css-grid-builder/meta.ts) — interactive grid canvas, 6 bento/layout presets, overlap detection, CSS/HTML/Tailwind/named-areas export | EN, VI |
 | <a id="idea-207"></a>207 | CSS Flexbox Interactive Playground & Code Generator | [Covered](../src/apps/css-flexbox-playground/meta.ts) — live Flexbox stage, 7 presets, per-item controls, clean/verbose CSS, HTML, and Tailwind export | EN, VI |
 | <a id="idea-208"></a>208 | CSS `clamp()` Fluid Typography Calculator | [Covered](../src/apps/css-clamp-calculator/meta.ts) — Covered by the shipped CSS `clamp()` fluid typography calculator (WCAG 2.5× zoom check, SVG curve, viewport table & type scale). | EN, VI in existing tool |
-| <a id="idea-209"></a>209 | Modular Type Scale Visualizer (rem/px) | Idea | Not built |
+| <a id="idea-209"></a>209 | Modular Type Scale Visualizer (rem/px) | [Covered](../src/apps/modular-type-scale-visualizer/meta.ts) — 9 ratios, mobile/desktop fluid clamp(), optical metrics, growth curve SVG & CSS/Tailwind/W3C export | EN, VI |
 | <a id="idea-210"></a>210 | PX to REM / EM / VW Unit Converter | [Covered](../src/apps/px-rem-em-vw-converter/meta.ts) — Bidirectional unit matrix, fluid CSS clamp() with WCAG zoom checks, bulk CSS & CSV scale | EN, VI |
 | <a id="idea-211"></a>211 | WCAG Color Contrast Checker (AA / AAA) | [Covered](../src/apps/wcag-contrast-checker/meta.ts) — WCAG 2.1 + APCA Lc, alpha compositing & OKLCH auto-fix | EN, VI |
 | <a id="idea-212"></a>212 | Color Blindness Simulator (Protanopia/Deuteranopia/Tritanopia) | [Covered](../src/apps/color-blindness-simulator/meta.ts) — Covered by the shipped CVD simulator (Machado/Viénot linear-RGB matrices, CIE ΔE*76 palette checker & local photo PNG export). | EN, VI in existing tool |
@@ -740,9 +748,9 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-333"></a>333 | App Store / Google Play 15% vs. 30% Net Revenue Calculator | Idea | Not built |
 | <a id="idea-334"></a>334 | ROAS, CPA & Ad Spend Break-Even Calculator | [Covered](../src/apps/roas-cpa-breakeven-calculator/meta.ts) — DTC/SaaS break-even ROAS, max CPA, profit curve SVG & CVR×CPC sensitivity matrix | EN, VI |
 | <a id="idea-335"></a>335 | CPM / CPC / CTR Marketing Funnel Calculator | [Covered](../src/apps/marketing-funnel-calculator/meta.ts) — Covered by the shipped Marketing funnel calculator | EN, VI in existing tool |
-| <a id="idea-336"></a>336 | A/B Test Statistical Significance & Sample Size Calculator | Idea | Not built |
+| <a id="idea-336"></a>336 | A/B Test Statistical Significance & Sample Size Calculator | [Covered](../src/apps/ab-test-significance-calculator/meta.ts) — Frequentist Z-test, Bayesian P(B>A), Wilson CI, SRM alert, sample size planner & bell-curve SVGs | EN, VI |
 | <a id="idea-337"></a>337 | Email List ROI & Newsletter Sponsorship Rate Calculator | Idea | Not built |
-| <a id="idea-338"></a>338 | YouTube AdSense & Sponsorship Revenue Estimator | Idea | Not built |
+| <a id="idea-338"></a>338 | YouTube AdSense & Sponsorship Revenue Estimator | [Covered](../src/apps/youtube-revenue-estimator/meta.ts) — 12 niche RPM benchmarks, Shorts/sponsors/memberships, seasonality chart, goal solver & CSV | EN, VI |
 | <a id="idea-339"></a>339 | VAT / GST / Sales Tax Inclusive & Exclusive Calculator | [Covered](../src/apps/vat-gst-tax-calculator/meta.ts) — Net↔Gross, presets, stacked tax & multi-line invoice CSV | EN, VI |
 | <a id="idea-340"></a>340 | Tip & Group Restaurant Bill Splitter (Tax + Itemized) | Idea | Not built |
 | <a id="idea-341"></a>341 | Roommate Rent Splitter by Room Size & Amenities | [Covered](../src/apps/roommate-rent-splitter/meta.ts) — Hybrid/area/equal split, couple weighting, exact penny reconciliation & floor SVG | EN, VI |
@@ -775,7 +783,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-363"></a>363 | Sleep Cycle & Ideal Wake-Up / Bedtime Calculator | [Covered](../src/apps/sleep-cycle-calculator/meta.ts) — Wake/bed/now modes, caffeine half-life cutoff, wind-down timeline & .ics reminder | EN, VI |
 | <a id="idea-364"></a>364 | Caffeine Half-Life & Cutoff Time Visualizer | Idea | Not built |
 | <a id="idea-365"></a>365 | Alcohol BAC Rough Estimator & Sober-Time Reference | Idea | Not built |
-| <a id="idea-366"></a>366 | Pregnancy Due Date & Trimester Milestone Calculator | Idea | Not built |
+| <a id="idea-366"></a>366 | Pregnancy Due Date & Trimester Milestone Calculator | [Covered](../src/apps/pregnancy-due-date-calculator/meta.ts) — LMP/Conception/IVF/Ultrasound modes, 15 milestones, fetal growth SVG & .ics export | EN, VI |
 | <a id="idea-367"></a>367 | Ovulation & Cycle Calendar (100% Local Private) | Idea | Not built |
 | <a id="idea-368"></a>368 | Baby Growth Percentile Reference Tracker | Idea | Not built |
 | <a id="idea-369"></a>369 | Dog & Cat Age to Human Years Calculator | Idea | Not built |

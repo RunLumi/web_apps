@@ -2357,6 +2357,54 @@ test('Photo collage grid maker renders demo bento canvas and layouts', async ({ 
   await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Bento Editorial');
 });
+
+test('Images to PDF combiner renders demo plates and scaled preview SVG', async ({ page }) => {
+  await open(page, '/images-to-pdf-combiner');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Export PDF');
+});
+
+test('Image to coloring page converter renders live canvas and algorithms', async ({ page }) => {
+  await open(page, '/image-to-coloring-page');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Clean Coloring Book (XDoG)');
+});
+
+test('Pregnancy due date calculator renders trimester SVG and milestone timeline', async ({ page }) => {
+  await open(page, '/pregnancy-due-date-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('15 key medical & milestone dates');
+});
+
+test('A/B test significance calculator renders distributions and sample planner', async ({ page }) => {
+  await open(page, '/ab-test-significance-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Clear Winner Checkout');
+});
+
+test('Circle of fifths explorer renders interactive wheel and piano keyboard', async ({ page }) => {
+  await open(page, '/circle-of-fifths-explorer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Pop Axis');
+});
+
+test('YouTube revenue estimator renders revenue stack and seasonality chart', async ({ page }) => {
+  await open(page, '/youtube-revenue-estimator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Growing Tech Channel');
+});
+
+test('Modular type scale visualizer renders growth curve and export tabs', async ({ page }) => {
+  await open(page, '/modular-type-scale-visualizer');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Tailwind v4 @theme');
+});
+
+test('CSS gradient builder renders lightness curve and WCAG audit', async ({ page }) => {
+  await open(page, '/css-gradient-builder');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Aurora Veil');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
