@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 284 |
+| Published apps | 292 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 284 |
-| Ideas without a mapped shipped app | 216 |
+| Ideas related to shipped apps | 292 |
+| Ideas without a mapped shipped app | 208 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -311,6 +311,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Stock average down & cost basis | [/stock-cost-basis-calculator](https://runlumi.app/webapps/stock-cost-basis-calculator) · [manifest](../src/apps/stock-cost-basis-calculator/meta.ts) | Calculators | Published | EN, VI | [#314](#idea-314) |
 | Markdown live split-screen editor | [/markdown-live-split-editor](https://runlumi.app/webapps/markdown-live-split-editor) · [manifest](../src/apps/markdown-live-split-editor/meta.ts) | Text & writing | Published | EN, VI | [#264](#idea-264) |
 | Mental math speed drill | [/mental-math-speed-drill](https://runlumi.app/webapps/mental-math-speed-drill) · [manifest](../src/apps/mental-math-speed-drill/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#437](#idea-437) |
+| Eisenhower priority matrix | [/eisenhower-priority-matrix](https://runlumi.app/webapps/eisenhower-priority-matrix) · [manifest](../src/apps/eisenhower-priority-matrix/meta.ts) | Timers & productivity | Published | EN, VI | [#496](#idea-496) |
+| Aim & reaction time benchmark | [/aim-reaction-time-benchmark](https://runlumi.app/webapps/aim-reaction-time-benchmark) · [manifest](../src/apps/aim-reaction-time-benchmark/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#454](#idea-454) |
+| XML ↔ JSON formatter & validator | [/xml-json-formatter-validator](https://runlumi.app/webapps/xml-json-formatter-validator) · [manifest](../src/apps/xml-json-formatter-validator/meta.ts) | Developer & data | Published | EN, VI | [#160](#idea-160) |
+| OG & Twitter card image maker | [/og-social-card-image-maker](https://runlumi.app/webapps/og-social-card-image-maker) · [manifest](../src/apps/og-social-card-image-maker/meta.ts) | Images & graphics | Published | EN, VI | [#88](#idea-88) |
+| Rainwater catchment calculator | [/rainwater-catchment-calculator](https://runlumi.app/webapps/rainwater-catchment-calculator) · [manifest](../src/apps/rainwater-catchment-calculator/meta.ts) | Calculators | Published | EN, VI | [#391](#idea-391) |
+| NDA template PDF generator | [/nda-template-pdf-generator](https://runlumi.app/webapps/nda-template-pdf-generator) · [manifest](../src/apps/nda-template-pdf-generator/meta.ts) | PDF & documents | Published | EN, VI | [#42](#idea-42) |
+| Favicon dark/light tab previewer | [/favicon-tab-previewer](https://runlumi.app/webapps/favicon-tab-previewer) · [manifest](../src/apps/favicon-tab-previewer/meta.ts) | Design & CSS | Published | EN, VI | [#241](#idea-241) |
+| CSS scrollbar styler generator | [/css-scrollbar-styler-generator](https://runlumi.app/webapps/css-scrollbar-styler-generator) · [manifest](../src/apps/css-scrollbar-styler-generator/meta.ts) | Design & CSS | Published | EN, VI | [#225](#idea-225) |
 
 ## Idea backlog
 
@@ -368,7 +376,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-39"></a>39 | Clean Cover Letter Formatter & PDF Exporter | Idea | Not built |
 | <a id="idea-40"></a>40 | Printable Rent Receipt Generator | Idea | Not built |
 | <a id="idea-41"></a>41 | Bill of Sale Form & PDF Generator | [Covered](../src/apps/bill-of-sale-pdf-generator/meta.ts) — 5 transaction templates, legal amount-to-words, canvas signatures & lazy vector pdf-lib | EN, VI |
-| <a id="idea-42"></a>42 | Non-Disclosure Agreement (NDA) Template Filler | Idea | Not built |
+| <a id="idea-42"></a>42 | Non-Disclosure Agreement (NDA) Template Filler | [Covered](../src/apps/nda-template-pdf-generator/meta.ts) — Mutual/One-Way NDA clause builder, canvas signatures & lazy vector pdf-lib export | EN, VI |
 | <a id="idea-43"></a>43 | Contractor W-9 / Simple Timesheet PDF Maker | Idea | Not built |
 | <a id="idea-44"></a>44 | Printable Calendar PDF Generator (Monthly/Yearly) | [Covered](../src/apps/printable-calendar-generator/meta.ts) — Covered by the shipped Printable calendar PDF generator | EN, VI in existing tool |
 | <a id="idea-45"></a>45 | Custom Graph Paper & Dot Grid PDF Generator | [Covered](../src/apps/graph-paper-pdf/meta.ts) — Covered by the shipped printable graph paper & dot grid PDF generator (lazy `pdf-lib`, 5 patterns incl. isometric/hex, A4/Letter/A5/Legal & live SVG preview). | EN, VI in existing tool |
@@ -419,7 +427,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-85"></a>85 | SVG Path Visualizer & Coordinate Simplifier | [Covered](../src/apps/svg-path-visualizer-simplifier/meta.ts) — full SVG d parser, Bézier handles SVG, abs↔rel & RDP simplifier | EN, VI |
 | <a id="idea-86"></a>86 | App Store & Play Store App Icon Pack Resizer | Idea | Not built |
 | <a id="idea-87"></a>87 | Chrome Extension Icon Set Generator | Idea | Not built |
-| <a id="idea-88"></a>88 | Open Graph (OG) & Twitter Card Image Maker | Idea | Not built |
+| <a id="idea-88"></a>88 | Open Graph (OG) & Twitter Card Image Maker | [Covered](../src/apps/og-social-card-image-maker/meta.ts) — 6 editorial Canvas templates, 8 AAA palettes, safe zones & OG/Twitter meta tags | EN, VI |
 | <a id="idea-89"></a>89 | YouTube Thumbnail Safe-Zone & Size Checker | Idea | Not built |
 | <a id="idea-90"></a>90 | YouTube Banner Cross-Device Safe Area Previewer | Idea | Not built |
 | <a id="idea-91"></a>91 | Twitch Emote & Badge Resizer (28/56/112px) | Idea | Not built |
@@ -501,7 +509,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-157"></a>157 | CSV Column Filter, Deduplicator & Sorter (Large Local Files) | [Covered](../src/apps/csv-filter-dedupe-sorter/meta.ts) — RFC 4180 filter/dedupe/sort pipeline, column profiler, funnel SVG & 20 MB upload | EN, VI |
 | <a id="idea-158"></a>158 | YAML to JSON & JSON to YAML Converter | [Covered](../src/apps/yaml-json-converter/meta.ts) — Zero-dep YAML 1.2 parser/serializer, anchors/merges, Norway check & type-mix SVG | EN, VI |
 | <a id="idea-159"></a>159 | TOML to JSON / YAML Converter | Idea | Not built |
-| <a id="idea-160"></a>160 | XML to JSON Formatter & Validator | Idea | Not built |
+| <a id="idea-160"></a>160 | XML to JSON Formatter & Validator | [Covered](../src/apps/xml-json-formatter-validator/meta.ts) — Zero-dep XML 1.0 validator, XML↔JSON, minify/format & node-mix SVG chart | EN, VI |
 | <a id="idea-161"></a>161 | SQL Formatter & Beautifier (Postgres/MySQL/SQLite) | [Covered](../src/apps/sql-formatter-beautifier/meta.ts) — 3-dialect tokenizer, CTE pretty printer, minifier & linter | EN, VI |
 | <a id="idea-162"></a>162 | JWT Decoder & Expiration Inspector (Offline) | Idea | Not built |
 | <a id="idea-163"></a>163 | Base64 Text & File Encoder / Decoder | [Covered](../src/apps/base64-encoder-decoder/meta.ts) — UTF-8 emoji-safe Base64/Base64URL, strict RFC 4648 validation, magic-byte sniffer, hex dump, file mode | EN, VI |
@@ -571,7 +579,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-222"></a>222 | CSS Spring Physics Animation Keyframe Generator | [Covered](../src/apps/css-spring-generator/meta.ts) — analytical damped harmonic oscillator, CSS `linear()`, `@keyframes`, Framer/SwiftUI export, live replay stage | EN, VI |
 | <a id="idea-223"></a>223 | CSS Pure Loading Spinner & Skeleton Screen Builder | Idea | Not built |
 | <a id="idea-224"></a>224 | CSS Triangle & Tooltip Arrow Generator | [Covered](../src/apps/css-triangle-generator/meta.ts) — Covered by the shipped 8-direction CSS triangle & tooltip `::after` generator (border trick & `clip-path`, isosceles/equilateral/scalene). | EN, VI in existing tool |
-| <a id="idea-225"></a>225 | CSS Scrollbar Styler Generator | Idea | Not built |
+| <a id="idea-225"></a>225 | CSS Scrollbar Styler Generator | [Covered](../src/apps/css-scrollbar-styler-generator/meta.ts) — W3C + WebKit + Tailwind v4 CSS, 8 presets, WCAG 3:1 contrast & anatomy SVG | EN, VI |
 | <a id="idea-226"></a>226 | CSS Striped & Repeating Background Pattern Maker | Idea | Not built |
 | <a id="idea-227"></a>227 | SVG Wave & Layered Section Divider Generator | [Covered](../src/apps/svg-wave-divider-generator/meta.ts) — 6 seeded divider styles, layers & SVG/CSS/JSX export | EN, VI |
 | <a id="idea-228"></a>228 | SVG Organic Blob & Abstract Shape Generator | [Covered](../src/apps/svg-blob-generator/meta.ts) — Covered by the shipped seeded SVG organic blob generator (Catmull-Rom Bezier paths, solid/gradient/outline & `.svg` export). | EN, VI in existing tool |
@@ -587,7 +595,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-238"></a>238 | CSS Minifier & Unminifier / Beautifier | Idea | Not built |
 | <a id="idea-239"></a>239 | HTML Table to Responsive CSS Card Converter | [Covered](../src/apps/html-table-to-css-cards/meta.ts) — Pure table parser, data-label injector, @container/@media CSS & width simulator | EN, VI |
 | <a id="idea-240"></a>240 | Email-Safe Inline CSS Button Generator | [Covered](../src/apps/email-button-generator/meta.ts) — Covered by the shipped email-safe inline CSS button generator (bulletproof table + Outlook VML, WCAG contrast, HTML export). | EN, VI in existing tool |
-| <a id="idea-241"></a>241 | Favicon Dark/Light Mode Browser Tab Previewer | Idea | Not built |
+| <a id="idea-241"></a>241 | Favicon Dark/Light Mode Browser Tab Previewer | [Covered](../src/apps/favicon-tab-previewer/meta.ts) — 11-surface light/dark tab audit, adaptive SVG builder & PNG/webmanifest exports | EN, VI |
 | <a id="idea-242"></a>242 | Accessible Focus Ring & Button State Tester | Idea | Not built |
 | <a id="idea-243"></a>243 | Material / iOS Elevation Shadow Reference Tool | [Covered](../src/apps/elevation-shadows/meta.ts) — Covered by the shipped elevation shadow reference (Material/iOS/Tailwind/Minimal scales, tint/opacity controls, dark-mode highlight & token export). | EN, VI in existing tool |
 | <a id="idea-244"></a>244 | CSS Text-Shadow & Neon Glow Generator | [Covered](../src/apps/css-text-shadow/meta.ts) — Covered by the shipped CSS text shadow generator | EN, VI in existing tool |
@@ -752,7 +760,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-388"></a>388 | Air Conditioner BTU Room Size Calculator | [Covered](../src/apps/ac-btu-calculator/meta.ts) — Covered by the shipped AC BTU calculator | EN, VI in existing tool |
 | <a id="idea-389"></a>389 | Electricity Cost & Appliance kWh Usage Calculator | Idea | Not built |
 | <a id="idea-390"></a>390 | Solar Panel Array, Battery Bank & Inverter Sizer | [Covered](../src/apps/solar-system-sizer/meta.ts) — AC/DC load audit, LiFePO4/AGM/Gel DoD, MPPT 1.25× sizing, surge check, SVG block diagram, CSV BOM | EN, VI |
-| <a id="idea-391"></a>391 | Rainwater Harvesting Roof Catchment Estimator | Idea | Not built |
+| <a id="idea-391"></a>391 | Rainwater Harvesting Roof Catchment Estimator | [Covered](../src/apps/rainwater-catchment-calculator/meta.ts) — Roof plan-area physics, first-flush, 12-month cistern sim & 2 hydrology SVGs | EN, VI |
 | <a id="idea-392"></a>392 | Drip Irrigation Emitter Flow & Runtime Calculator | [Covered](../src/apps/drip-irrigation-calculator/meta.ts) — Covered by the shipped drip irrigation flow & runtime calculator (imperial/metric, multi-group zones, pipe capacity warning & CSV). | EN, VI in existing tool |
 | <a id="idea-393"></a>393 | Garden Plant Spacing & Raised Bed Yield Planner | [Covered](../src/apps/garden-spacing-planner/meta.ts) — Covered by the shipped raised bed plant spacing planner (square vs. triangular staggered, 12 crops, soil bags, SVG bed map & CSV). | EN, VI in existing tool |
 | <a id="idea-394"></a>394 | Aquarium Water Volume, Glass Weight & Heater Sizer | [Covered](../src/apps/aquarium-volume-calculator/meta.ts) — Covered by the shipped aquarium volume, floor-load weight & heater sizer (4 shapes, fresh/saltwater, substrate displacement). | EN, VI in existing tool |
@@ -825,7 +833,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-451"></a>451 | FPS Mouse Sensitivity Converter (Valorant, CS2, Apex, Overwatch) | [Covered](../src/apps/fps-sensitivity-converter/meta.ts) — exact yaw conversion across 12 FPS titles, cross-DPI scaling, mousepad fit SVG, CSV export | EN, VI |
 | <a id="idea-452"></a>452 | eDPI & cm/360 Mouse Sensitivity Calculator | [Covered](../src/apps/edpi-sensitivity-calculator/meta.ts) — Covered by the shipped eDPI & cm/360 sensitivity calculator (8 FPS games, cross-game conversion & desk-pad scale). | EN, VI in existing tool |
 | <a id="idea-453"></a>453 | Custom FPS Crosshair Previewer & Code Exporter | Idea | Not built |
-| <a id="idea-454"></a>454 | Aim & Reaction Time (ms) Benchmark Test | Idea | Not built |
+| <a id="idea-454"></a>454 | Aim & Reaction Time (ms) Benchmark Test | [Covered](../src/apps/aim-reaction-time-benchmark/meta.ts) — Visual reaction ms + 30-target aim grid, log-normal bell SVG & CSV export | EN, VI |
 | <a id="idea-455"></a>455 | Click Speed Test (CPS — 1s/5s/10s) | [Covered](../src/apps/click-speed-cps-tester/meta.ts) — 1s–60s CPS/CPM/jitter/bounce analyzer, live ripple pad & CPS timeline SVG curve | EN, VI |
 | <a id="idea-456"></a>456 | Mouse Double-Click Fault & Scroll Wheel Tester | Idea | Not built |
 | <a id="idea-457"></a>457 | Mouse Polling Rate (Hz) Live Checker | Idea | Not built |
@@ -867,7 +875,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-493"></a>493 | Webcam & Uploaded Image QR / Barcode Scanner (Local) | Idea | Not built |
 | <a id="idea-494"></a>494 | Minimalist Local-First Kanban Board (JSON Backup) | [Covered](../src/apps/local-kanban-board/meta.ts) — In-memory WIP-limited Kanban, drag/keyboard moves, JSON backup & flow chart SVG | EN, VI |
 | <a id="idea-495"></a>495 | Habit Streak Calendar & Contribution Heatmap (LocalStorage) | Idea | Not built |
-| <a id="idea-496"></a>496 | Eisenhower Priority Matrix Drag-and-Drop Board | Idea | Not built |
+| <a id="idea-496"></a>496 | Eisenhower Priority Matrix Drag-and-Drop Board | [Covered](../src/apps/eisenhower-priority-matrix/meta.ts) — Drag/button Q1–Q4 matrix, focus-health donut SVG, undo/redo & JSON/MD/CSV backup | EN, VI |
 | <a id="idea-497"></a>497 | Weighted Decision Matrix (Pros/Cons Scorer — URL-Shareable) | [Covered](../src/apps/decision-matrix/meta.ts) — Covered by the shipped Weighted decision matrix | EN, VI in existing tool |
 | <a id="idea-498"></a>498 | Offline Excalidraw-Style Quick Sketch & Whiteboard Pad | Idea | Not built |
 | <a id="idea-499"></a>499 | Local Browser Clipboard Scratchpad & Sticky Notes | Idea | Not built |
