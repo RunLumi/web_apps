@@ -2469,7 +2469,7 @@ test('Subscription audit calculator renders category chart and leak simulator', 
 test('Baking pan size converter renders comparison SVG and scaled recipe', async ({ page }) => {
   await open(page, '/baking-pan-size-converter');
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
-  await expect(page.locator('body')).toContainText('Smart egg rounding tip');
+  await expect(page.locator('body')).toContainText('Quick substitution cheat sheet');
 });
 
 test('Bulk image resizer renders savings chart and preset controls', async ({ page }) => {
