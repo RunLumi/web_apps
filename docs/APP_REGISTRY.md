@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 260 |
+| Published apps | 268 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 260 |
-| Ideas without a mapped shipped app | 240 |
+| Ideas related to shipped apps | 268 |
+| Ideas without a mapped shipped app | 232 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -287,6 +287,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Screenshot redactor & blur tool | [/screenshot-redact-blur-tool](https://runlumi.app/webapps/screenshot-redact-blur-tool) · [manifest](../src/apps/screenshot-redact-blur-tool/meta.ts) | Images & graphics | Published | EN, VI | [#66](#idea-66) |
 | Column to CSV / SQL IN converter | [/column-to-csv-sql-in-converter](https://runlumi.app/webapps/column-to-csv-sql-in-converter) · [manifest](../src/apps/column-to-csv-sql-in-converter/meta.ts) | Text & writing | Published | EN, VI | [#270](#idea-270) |
 | Local-first Kanban board | [/local-kanban-board](https://runlumi.app/webapps/local-kanban-board) · [manifest](../src/apps/local-kanban-board/meta.ts) | Timers & productivity | Published | EN, VI | [#494](#idea-494) |
+| Tournament bracket maker | [/tournament-bracket-maker](https://runlumi.app/webapps/tournament-bracket-maker) · [manifest](../src/apps/tournament-bracket-maker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#473](#idea-473) |
+| JSON semantic diff viewer | [/json-semantic-diff-viewer](https://runlumi.app/webapps/json-semantic-diff-viewer) · [manifest](../src/apps/json-semantic-diff-viewer/meta.ts) | Developer & data | Published | EN, VI | [#169](#idea-169) |
+| Reseller profit & fee calculator | [/reseller-profit-fee-calculator](https://runlumi.app/webapps/reseller-profit-fee-calculator) · [manifest](../src/apps/reseller-profit-fee-calculator/meta.ts) | Calculators | Published | EN, VI | [#331](#idea-331) |
+| CSS accordion & tabs generator | [/css-accordion-tabs-generator](https://runlumi.app/webapps/css-accordion-tabs-generator) · [manifest](../src/apps/css-accordion-tabs-generator/meta.ts) | Design & CSS | Published | EN, VI | [#246](#idea-246) |
+| Markdown to styled PDF exporter | [/markdown-styled-pdf-exporter](https://runlumi.app/webapps/markdown-styled-pdf-exporter) · [manifest](../src/apps/markdown-styled-pdf-exporter/meta.ts) | PDF & documents | Published | EN, VI | [#50](#idea-50) |
+| Passport photo cropper & sheet | [/passport-photo-cropper-sheet](https://runlumi.app/webapps/passport-photo-cropper-sheet) · [manifest](../src/apps/passport-photo-cropper-sheet/meta.ts) | Images & graphics | Published | EN, VI | [#58](#idea-58) |
+| Markdown table generator | [/markdown-table-generator](https://runlumi.app/webapps/markdown-table-generator) · [manifest](../src/apps/markdown-table-generator/meta.ts) | Text & writing | Published | EN, VI | [#199](#idea-199) |
+| Click speed CPS tester | [/click-speed-cps-tester](https://runlumi.app/webapps/click-speed-cps-tester) · [manifest](../src/apps/click-speed-cps-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#455](#idea-455) |
 
 ## Idea backlog
 
@@ -352,7 +360,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-47"></a>47 | Printable Daily Planner & Time-Blocking Sheet Maker | Idea | Not built |
 | <a id="idea-48"></a>48 | Printable Checkbook Register / Budget Sheet Maker | Idea | Not built |
 | <a id="idea-49"></a>49 | HTML to Clean Print-Ready PDF Converter | Idea | Not built |
-| <a id="idea-50"></a>50 | Markdown to Styled PDF Exporter | Idea | Not built |
+| <a id="idea-50"></a>50 | Markdown to Styled PDF Exporter | [Covered](../src/apps/markdown-styled-pdf-exporter/meta.ts) — AST Markdown parser, 5 editorial themes, auto-TOC & lazy vector pdf-lib export | EN, VI |
 
 ### 2. Image, SVG & Visual Asset Tools (51–100)
 
@@ -365,7 +373,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-55"></a>55 | PNG to Transparent ICO / Favicon Pack Generator | Idea | Not built |
 | <a id="idea-56"></a>56 | Bulk Image Resizer by Pixels or Percentage | Idea | Not built |
 | <a id="idea-57"></a>57 | Resize Image to Exact KB (e.g., Under 50KB / 200KB) | Idea | Not built |
-| <a id="idea-58"></a>58 | Passport & Visa Photo Cropper + 4x6 Print Sheet Maker | Idea | Not built |
+| <a id="idea-58"></a>58 | Passport & Visa Photo Cropper + 4x6 Print Sheet Maker | [Covered](../src/apps/passport-photo-cropper-sheet/meta.ts) — 10 country/visa specs, biometric guide canvas & 300/600 DPI 4×6/A4 sheet packer | EN, VI |
 | <a id="idea-59"></a>59 | Circle Profile Picture (PFP) Cropper with Border | [Covered](../src/apps/circle-pfp-cropper/meta.ts) — interactive Canvas circular crop with zoom/pan/rotate/flip, solid/gradient/ring borders, social previews, and PNG/WebP export | EN, VI |
 | <a id="idea-60"></a>60 | Instagram Carousel Seamless Image Splitter | [Covered](../src/apps/carousel-image-splitter/meta.ts) — Canvas seamless panorama splitter with aspect presets, cover/contain, seam overlap, live guides, and PNG/JPEG/WebP downloads | EN, VI |
 | <a id="idea-61"></a>61 | Instagram 3x3 Grid Photo Splitter | Idea | Not built |
@@ -486,7 +494,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-166"></a>166 | Interactive Regex Tester, Debugger & Cheatsheet | [Covered](../src/apps/regex-tester/meta.ts) — Covered by the shipped Regex tester | EN, VI in existing tool |
 | <a id="idea-167"></a>167 | Cron Expression Human-Readable Explainer & Next-Runs Preview | [Covered](../src/apps/cron-expression-explainer/meta.ts) — 5-field & `@macro` parser, visual builder, DOM+DOW quirk warning, timezone-aware next-N runs, TXT/CSV export | EN, VI |
 | <a id="idea-168"></a>168 | Side-by-Side Text & Code Diff Checker | [Covered](../src/apps/text-code-diff-checker/meta.ts) — Myers O(ND) split/unified diff, intraline highlights, minimap SVG & git .patch export | EN, VI |
-| <a id="idea-169"></a>169 | JSON Semantic Diff Viewer (Ignore Key Order) | Idea | Not built |
+| <a id="idea-169"></a>169 | JSON Semantic Diff Viewer (Ignore Key Order) | [Covered](../src/apps/json-semantic-diff-viewer/meta.ts) — Order-insensitive structural JSON diff, identity/multiset arrays & RFC 6902 patch | EN, VI |
 | <a id="idea-170"></a>170 | UUID v4 / v7 & ULID Bulk Generator | Idea | Not built |
 | <a id="idea-171"></a>171 | NanoID & Random Cryptographic API Key Generator | [Covered](../src/apps/api-key-generator/meta.ts) — Covered by the shipped unbiased CSPRNG NanoID & API key generator (rejection sampling, hex/base64url/custom alphabets & collision estimates). | EN, VI in existing tool |
 | <a id="idea-172"></a>172 | SHA-256 / SHA-512 / MD5 File Checksum Verifier | Idea | Not built |
@@ -516,7 +524,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-196"></a>196 | Parquet / Arrow File Local Viewer (WASM) | Idea | Not built |
 | <a id="idea-197"></a>197 | Mermaid.js Flowchart & Sequence Diagram Live Editor | Idea | Not built |
 | <a id="idea-198"></a>198 | PlantUML / DOT Graphviz Local Renderer | Idea | Not built |
-| <a id="idea-199"></a>199 | Markdown Table Generator & Alignment Formatter | Idea | Not built |
+| <a id="idea-199"></a>199 | Markdown Table Generator & Alignment Formatter | [Covered](../src/apps/markdown-table-generator/meta.ts) — Spreadsheet editor, CJK width padding, TSV/CSV/MD/JSON import & 6 export formats | EN, VI |
 | <a id="idea-200"></a>200 | Conventional Commit & SemVer Version Bump Calculator | [Covered](../src/apps/semver-bump-calculator/meta.ts) — Covered by the shipped Conventional Commit & SemVer bump calculator (0.x rules, prereleases, Markdown changelog & git tag). | EN, VI in existing tool |
 
 ### 5. CSS, UI & Frontend Design Generators (201–250)
@@ -568,7 +576,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-243"></a>243 | Material / iOS Elevation Shadow Reference Tool | [Covered](../src/apps/elevation-shadows/meta.ts) — Covered by the shipped elevation shadow reference (Material/iOS/Tailwind/Minimal scales, tint/opacity controls, dark-mode highlight & token export). | EN, VI in existing tool |
 | <a id="idea-244"></a>244 | CSS Text-Shadow & Neon Glow Generator | [Covered](../src/apps/css-text-shadow/meta.ts) — Covered by the shipped CSS text shadow generator | EN, VI in existing tool |
 | <a id="idea-245"></a>245 | CSS Glass / Frost Blur Backdrop Tester | [Covered](../src/apps/css-glassmorphism-generator/meta.ts) — 8 presets, 5 backdrops + upload, WCAG composited text contrast check, CSS/`@supports`/Tailwind/HTML export | EN, VI |
-| <a id="idea-246"></a>246 | CSS Accordion & Pure-CSS Tabs Code Generator | Idea | Not built |
+| <a id="idea-246"></a>246 | CSS Accordion & Pure-CSS Tabs Code Generator | [Covered](../src/apps/css-accordion-tabs-generator/meta.ts) — Zero-JS <details> accordions & radio tabs, reduced motion, WCAG & logical CSS | EN, VI |
 | <a id="idea-247"></a>247 | Printable Grid / Wireframe Paper Generator | [Covered](../src/apps/printable-grid-wireframe-paper/meta.ts) — 8 vector PDF templates (graph, dot, iso, hex, lined, wireframes) | EN, VI |
 | <a id="idea-248"></a>248 | Isometric CSS Cube & 3D Transform Playground | [Covered](../src/apps/css-3d-cube-playground/meta.ts) — pointer-drag 3D CSS box orbit, 8 presets, exact `matrix3d()` readout, explode faces, CSS/HTML export | EN, VI |
 | <a id="idea-249"></a>249 | Print CSS (`@media print`) Margin & Page-Break Simulator | [Covered](../src/apps/print-css-page-simulator/meta.ts) — A4/Letter pagination simulator with @page & @media print CSS | EN, VI |
@@ -663,7 +671,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-328"></a>328 | Amazon FBA Fee & Net Profit Calculator | Idea | Not built |
 | <a id="idea-329"></a>329 | Etsy Listing, Transaction & Ad Fee Calculator | Idea | Not built |
 | <a id="idea-330"></a>330 | Shopify / Stripe / PayPal Processing Fee Reverse Calculator | [Covered](../src/apps/payment-fee-reverse-calculator/meta.ts) — penny-verified reverse gross-up & forward modes across 7 editable processors, add-on surcharges, SVG bar, CSV | EN, VI |
-| <a id="idea-331"></a>331 | eBay / Poshmark / Depop Seller Profit Calculator | Idea | Not built |
+| <a id="idea-331"></a>331 | eBay / Poshmark / Depop Seller Profit Calculator | [Covered](../src/apps/reseller-profit-fee-calculator/meta.ts) — 8-marketplace fee comparison, reverse target-profit solver & revenue SVG chart | EN, VI |
 | <a id="idea-332"></a>332 | Print-on-Demand (POD) Shirt & Merch Profit Calculator | [Covered](../src/apps/pod-profit-calculator/meta.ts) — Covered by the shipped POD profit calculator | EN, VI in existing tool |
 | <a id="idea-333"></a>333 | App Store / Google Play 15% vs. 30% Net Revenue Calculator | Idea | Not built |
 | <a id="idea-334"></a>334 | ROAS, CPA & Ad Spend Break-Even Calculator | [Covered](../src/apps/roas-cpa-breakeven-calculator/meta.ts) — DTC/SaaS break-even ROAS, max CPA, profit curve SVG & CVR×CPC sensitivity matrix | EN, VI |
@@ -802,7 +810,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-452"></a>452 | eDPI & cm/360 Mouse Sensitivity Calculator | [Covered](../src/apps/edpi-sensitivity-calculator/meta.ts) — Covered by the shipped eDPI & cm/360 sensitivity calculator (8 FPS games, cross-game conversion & desk-pad scale). | EN, VI in existing tool |
 | <a id="idea-453"></a>453 | Custom FPS Crosshair Previewer & Code Exporter | Idea | Not built |
 | <a id="idea-454"></a>454 | Aim & Reaction Time (ms) Benchmark Test | Idea | Not built |
-| <a id="idea-455"></a>455 | Click Speed Test (CPS — 1s/5s/10s) | Idea | Not built |
+| <a id="idea-455"></a>455 | Click Speed Test (CPS — 1s/5s/10s) | [Covered](../src/apps/click-speed-cps-tester/meta.ts) — 1s–60s CPS/CPM/jitter/bounce analyzer, live ripple pad & CPS timeline SVG curve | EN, VI |
 | <a id="idea-456"></a>456 | Mouse Double-Click Fault & Scroll Wheel Tester | Idea | Not built |
 | <a id="idea-457"></a>457 | Mouse Polling Rate (Hz) Live Checker | Idea | Not built |
 | <a id="idea-458"></a>458 | Mechanical Keyboard Key Rollover & Ghosting Tester | [Covered](../src/apps/keyboard-rollover-tester/meta.ts) — ANSI/TKL/60% matrix, NKRO/chatter detector & QA report | EN, VI |
@@ -820,7 +828,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-470"></a>470 | Minecraft Portal Nether-to-Overworld Coordinate Calculator | [Covered](../src/apps/nether-portal-calculator/meta.ts) — Covered by the shipped Minecraft 8:1 Nether/Overworld portal calculator (linking conflict distance, `/tp` command & hub planner). | EN, VI in existing tool |
 | <a id="idea-471"></a>471 | Minecraft Circle, Dome & Pixel Sphere Block Planner | [Covered](../src/apps/minecraft-circle-generator/meta.ts) — 2D/3D voxel rasterizer with layer scrubber, ghost overlay, stack counts, SVG/ASCII/CSV export | EN, VI |
 | <a id="idea-472"></a>472 | Elo Rating Change & Match Win-Probability Calculator | [Covered](../src/apps/elo-rating-calculator/meta.ts) — single match, TPR binary search, Bo3–Bo9 & logistic SVG | EN, VI |
-| <a id="idea-473"></a>473 | Single & Double Elimination Tournament Bracket Maker (URL-Shareable) | Idea | Not built |
+| <a id="idea-473"></a>473 | Single & Double Elimination Tournament Bracket Maker (URL-Shareable) | [Covered](../src/apps/tournament-bracket-maker/meta.ts) — Single/double elimination (3–32 teams), BYEs, cascade clear, URL hash & SVG bracket | EN, VI |
 | <a id="idea-474"></a>474 | Round-Robin Match Schedule Generator | Idea | Not built |
 | <a id="idea-475"></a>475 | Random Spin-the-Wheel Decision Picker (URL-Shareable) | [Covered](../src/apps/spin-wheel-picker/meta.ts) — CSPRNG weighted wheel SVG, elimination & #wheel= sharing | EN, VI |
 | <a id="idea-476"></a>476 | Random Team / Group Splitter (with "Keep Apart" Rules) | [Related](../src/apps/team-generator/meta.ts) — Related; balanced random teams exist, keep-apart rules remain unbuilt | EN, VI in existing tool; remainder not built |

@@ -1969,6 +1969,47 @@ test('local kanban board renders columns, metrics, and flow SVG', async ({ page 
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Backlog');
 });
+test('tournament bracket maker renders interactive bracket SVG', async ({ page }) => {
+  await open(page, '/tournament-bracket-maker');
+  await expect(page.locator('svg[role="group"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Esports');
+});
+test('json semantic diff viewer detects semantic changes ignoring key order', async ({ page }) => {
+  await open(page, '/json-semantic-diff-viewer');
+  await expect(page.locator('body')).toContainText('DIFFERENT');
+  await expect(page.locator('body')).toContainText('RFC 6902');
+});
+test('reseller profit fee calculator renders breakdown SVG and 8 marketplaces', async ({ page }) => {
+  await open(page, '/reseller-profit-fee-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('eBay');
+  await expect(page.locator('body')).toContainText('Poshmark');
+});
+test('css accordion tabs generator renders live preview and code tabs', async ({ page }) => {
+  await open(page, '/css-accordion-tabs-generator');
+  await expect(page.locator('body')).toContainText('HTML');
+  await expect(page.locator('body')).toContainText('CSS');
+});
+test('markdown styled pdf exporter renders live paper preview and RFC stats', async ({ page }) => {
+  await open(page, '/markdown-styled-pdf-exporter');
+  await expect(page.locator('body')).toContainText('Technical RFC');
+  await expect(page.locator('body')).toContainText('PDF');
+});
+test('passport photo cropper sheet renders biometric canvas and presets', async ({ page }) => {
+  await open(page, '/passport-photo-cropper-sheet');
+  await expect(page.locator('canvas').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('US Passport');
+});
+test('markdown table generator renders grid editor and GFM output', async ({ page }) => {
+  await open(page, '/markdown-table-generator');
+  await expect(page.locator('body')).toContainText('Pretty GFM');
+  await expect(page.locator('body')).toContainText('Transpose');
+});
+test('click speed cps tester renders interactive pad and timeline SVG', async ({ page }) => {
+  await open(page, '/click-speed-cps-tester');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('CPS');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
