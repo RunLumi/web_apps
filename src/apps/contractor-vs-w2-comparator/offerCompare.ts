@@ -560,7 +560,7 @@ export function compareOffers(input: ComparatorInput): ComparisonResult {
   const totalCompHourly = w2.totalCompensation / W2_STANDARD_HOURS_PER_YEAR;
   const multiplierVsW2TotalComp = totalCompHourly > 0 ? breakEvenHourlyRate / totalCompHourly : 0;
 
-  const currentRateDelta = contractor.hourlyRate - breakEvenHourlyRate;
+  const currentRateDelta = input.contractor.hourlyRate - breakEvenHourlyRate;
   const annualAdvantage = contractor.trueNetWealth - w2.trueNetWealth;
   const monthlyAdvantage = annualAdvantage / 12;
   const winner: ComparisonResult['winner'] =
