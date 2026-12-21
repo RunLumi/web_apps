@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 460 |
+| Published apps | 468 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 460 |
-| Ideas without a mapped shipped app | 40 |
+| Ideas related to shipped apps | 468 |
+| Ideas without a mapped shipped app | 32 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -487,6 +487,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Audio merger & joiner | [/audio-merger-joiner](https://runlumi.app/webapps/audio-merger-joiner) · [manifest](../src/apps/audio-merger-joiner/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#102](#idea-102) |
 | Audio speed & pitch changer | [/audio-speed-pitch-changer](https://runlumi.app/webapps/audio-speed-pitch-changer) · [manifest](../src/apps/audio-speed-pitch-changer/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#105](#idea-105) |
 | Flatten PDF form fields | [/pdf-form-flattener](https://runlumi.app/webapps/pdf-form-flattener) · [manifest](../src/apps/pdf-form-flattener/meta.ts) | PDF & documents | Published | EN, VI | [#13](#idea-13) |
+| Fill & sign PDF locally | [/pdf-fill-and-sign](https://runlumi.app/webapps/pdf-fill-and-sign) · [manifest](../src/apps/pdf-fill-and-sign/meta.ts) | PDF & documents | Published | EN, VI | [#22](#idea-22) |
+| Combine bank statements into one PDF | [/combine-bank-statements-pdf](https://runlumi.app/webapps/combine-bank-statements-pdf) · [manifest](../src/apps/combine-bank-statements-pdf/meta.ts) | PDF & documents | Published | EN, VI | [#26](#idea-26) |
+| PDF bookmark & TOC editor | [/pdf-bookmark-toc-editor](https://runlumi.app/webapps/pdf-bookmark-toc-editor) · [manifest](../src/apps/pdf-bookmark-toc-editor/meta.ts) | PDF & documents | Published | EN, VI | [#30](#idea-30) |
+| HTML to clean print-ready PDF | [/html-to-print-pdf-converter](https://runlumi.app/webapps/html-to-print-pdf-converter) · [manifest](../src/apps/html-to-print-pdf-converter/meta.ts) | PDF & documents | Published | EN, VI | [#49](#idea-49) |
+| Count words & characters in PDF | [/pdf-word-counter](https://runlumi.app/webapps/pdf-word-counter) · [manifest](../src/apps/pdf-word-counter/meta.ts) | PDF & documents | Published | EN, VI | [#25](#idea-25) |
+| Bcrypt / Argon2 hash tester (WASM) | [/bcrypt-argon2-hash-tester](https://runlumi.app/webapps/bcrypt-argon2-hash-tester) · [manifest](../src/apps/bcrypt-argon2-hash-tester/meta.ts) | Security & privacy | Published | EN, VI | [#174](#idea-174) |
+| Webcam resolution, FPS & lighting checker | [/webcam-resolution-fps-checker](https://runlumi.app/webapps/webcam-resolution-fps-checker) · [manifest](../src/apps/webcam-resolution-fps-checker/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#137](#idea-137) |
+| Voice memo recorder with waveform & trim | [/voice-memo-recorder](https://runlumi.app/webapps/voice-memo-recorder) · [manifest](../src/apps/voice-memo-recorder/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#118](#idea-118) |
 
 ## Idea backlog
 
@@ -524,15 +532,15 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-19"></a>19 | Two-Up / N-Up PDF Booklet Imposition Maker | [Covered](../src/apps/pdf-booklet-imposition-maker/meta.ts) — Saddle-stitch LTR/RTL, paper creep, signatures, 2–9 up grids, demo zine & lazy pdf-lib | EN, VI |
 | <a id="idea-20"></a>20 | Side-by-Side PDF Visual Diff Checker | Idea | Not built |
 | <a id="idea-21"></a>21 | PDF Metadata Viewer & Stripper | [Covered](../src/apps/pdf-metadata-stripper/meta.ts) — lazy pdf-lib Info/XMP viewer, risk auditor, editor & stripper | EN, VI |
-| <a id="idea-22"></a>22 | Fill & Sign PDF Locally (Draw or Type Signature) | Idea | Not built |
+| <a id="idea-22"></a>22 | Fill & Sign PDF Locally (Draw or Type Signature) | [Covered](../src/apps/pdf-fill-and-sign/meta.ts) — draw/type/upload signatures, click-drag page visualizer, demo agreement PDF, stamps, `pdf-lib` export | EN, VI |
 | <a id="idea-23"></a>23 | Extract All Embedded Images from PDF | Idea | Not built |
 | <a id="idea-24"></a>24 | Extract Plain Text from PDF Locally | Idea | Not built |
-| <a id="idea-25"></a>25 | Count Words & Characters in PDF | Idea | Not built |
-| <a id="idea-26"></a>26 | Combine Bank Statements into One PDF | Idea | Not built |
+| <a id="idea-25"></a>25 | Count Words & Characters in PDF | [Covered](../src/apps/pdf-word-counter/meta.ts) — pure-TS FlateDecode/CMap text extractor, 4-page demo PDF, per-page bar SVG, top keywords, CSV/TXT | EN, VI |
+| <a id="idea-26"></a>26 | Combine Bank Statements into One PDF | [Covered](../src/apps/combine-bank-statements-pdf/meta.ts) — filename date sort, 3 demo PDFs, cover TOC, duplex blank padding, missing-month detector | EN, VI |
 | <a id="idea-27"></a>27 | Split Multi-Page Scanned Receipts into Individual PDFs | Idea | Not built |
 | <a id="idea-28"></a>28 | Posterize PDF (Tile One Page Across Multiple Sheets) | [Covered](../src/apps/posterize-pdf-tiler/meta.ts) — Grid/scale/width tiling, overlap tabs, cut marks, cover map, blueprint SVG & lazy pdf-lib | EN, VI |
 | <a id="idea-29"></a>29 | Add Blank Notes Pages Between PDF Slides | [Covered](../src/apps/pdf-slide-notes-interleaver/meta.ts) — Vector note interleaving & 2-up handouts, 6 styles, demo deck & lazy pdf-lib | EN, VI |
-| <a id="idea-30"></a>30 | PDF Bookmark / Table of Contents Editor | Idea | Not built |
+| <a id="idea-30"></a>30 | PDF Bookmark / Table of Contents Editor | [Covered](../src/apps/pdf-bookmark-toc-editor/meta.ts) — nested outline tree, real ISO 32000 `/Outlines` writer, printable TOC cover, 8-page demo PDF | EN, VI |
 | <a id="idea-31"></a>31 | Remove Password from User-Unlocked PDF | Idea | Not built |
 | <a id="idea-32"></a>32 | Client-Side PDF Encrypt / Password Protect | Idea | Not built |
 | <a id="idea-33"></a>33 | Free No-Signup Invoice PDF Generator | [Covered](../src/apps/invoice-pdf-generator/meta.ts) — 3 PDF themes, per-line tax/discount/deposit math, portable JSON draft save/load, live preview, and lazy `pdf-lib` export | EN, VI |
@@ -551,7 +559,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-46"></a>46 | Printable Music Staff / Guitar Tab Sheet Maker | [Covered](../src/apps/music-staff-tab-sheet-maker/meta.ts) — 8 vector PDF templates (Treble, Bass, Grand, TAB, Drum, Chords) | EN, VI |
 | <a id="idea-47"></a>47 | Printable Daily Planner & Time-Blocking Sheet Maker | [Covered](../src/apps/daily-planner-pdf-maker/meta.ts) — 4 archetypes, 1–14 day auto-dated blank packs, SVG preview & lazy vector pdf-lib | EN, VI |
 | <a id="idea-48"></a>48 | Printable Checkbook Register / Budget Sheet Maker | [Covered](../src/apps/checkbook-register-pdf-maker/meta.ts) — Running-balance ledger, bank reconciliation, blank packs & lazy vector pdf-lib | EN, VI |
-| <a id="idea-49"></a>49 | HTML to Clean Print-Ready PDF Converter | Idea | Not built |
+| <a id="idea-49"></a>49 | HTML to Clean Print-Ready PDF Converter | [Covered](../src/apps/html-to-print-pdf-converter/meta.ts) — safe AST HTML sanitizer, 4 print themes, vector `pdf-lib` & `@media print` dual export | EN, VI |
 | <a id="idea-50"></a>50 | Markdown to Styled PDF Exporter | [Covered](../src/apps/markdown-styled-pdf-exporter/meta.ts) — AST Markdown parser, 5 editorial themes, auto-TOC & lazy vector pdf-lib export | EN, VI |
 
 ### 2. Image, SVG & Visual Asset Tools (51–100)
@@ -630,7 +638,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-115"></a>115 | Video to Vertical 9:16 Cropper | Idea | Not built |
 | <a id="idea-116"></a>116 | Extract High-Res Still Frames from Video | Idea | Not built |
 | <a id="idea-117"></a>117 | Screen & Webcam Local Recorder (WebM/MP4 Export) | Idea | Not built |
-| <a id="idea-118"></a>118 | Voice Memo Recorder with Waveform & Trim | Idea | Not built |
+| <a id="idea-118"></a>118 | Voice Memo Recorder with Waveform & Trim | [Covered](../src/apps/voice-memo-recorder/meta.ts) — live mic + 5s demo cadence, auto-trim silence, 80 Hz HPF, normalize, multi-take WAV export | EN, VI |
 | <a id="idea-119"></a>119 | SRT Subtitle Time Shifter & Sync Fixer | [Covered](../src/apps/subtitle-shifter/meta.ts) — Covered by the shipped SRT shifter | EN, VI in existing tool |
 | <a id="idea-120"></a>120 | SRT to VTT / TXT Subtitle Converter | [Covered](../src/apps/srt-to-vtt-converter/meta.ts) — tolerant SRT parser, 5 output formats (VTT/TXT/Timestamped/CSV/JSON), tag strip, shift, CPS QA | EN, VI |
 | <a id="idea-121"></a>121 | VTT to SRT Converter | [Covered](../src/apps/vtt-to-srt-converter/meta.ts) — bidirectional WebVTT ↔ SRT converter stripping STYLE/NOTE/REGION blocks, cue settings, tags, time shifting, and BOM option | EN, VI |
@@ -649,7 +657,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-134"></a>134 | Speaker Left/Right Stereo & Bass Sub-Frequency Tester | [Covered](../src/apps/speaker-stereo-bass-tester/meta.ts) — L/R/Center/Phase polarity check, 20–250 Hz & log sweep, λ/2 room modes, and stereo WAV export | EN, VI |
 | <a id="idea-135"></a>135 | Hearing Frequency Range Self-Test (20Hz–20kHz) | [Covered](../src/apps/hearing-frequency-range-test/meta.ts) — Safety-capped Web Audio sine sweep, L/R ear pan, spectrum & age benchmark SVGs | EN, VI |
 | <a id="idea-136"></a>136 | Microphone Input Test & Live Decibel Meter | [Covered](../src/apps/microphone-decibel-meter/meta.ts) — Live mic + demo preview, dBFS VU & history SVGs, FFT spectrum, diagnostics & CSV log | EN, VI |
-| <a id="idea-137"></a>137 | Webcam Resolution, FPS & Lighting Checker | Idea | Not built |
+| <a id="idea-137"></a>137 | Webcam Resolution, FPS & Lighting Checker | [Covered](../src/apps/webcam-resolution-fps-checker/meta.ts) — live camera + SMPTE calibration card, 4K–480p probes, RGB/luma histogram SVG, JSON report | EN, VI |
 | <a id="idea-138"></a>138 | Audio Waveform / Spectrum Image Exporter | [Covered](../src/apps/audio-waveform-image-exporter/meta.ts) — 5 styles incl. radial ring, local audio decode, 3 demo tracks, SVG & 2× PNG export | EN, VI |
 | <a id="idea-139"></a>139 | Music Key & Scale Chord Finder (Interactive Piano) | [Covered](../src/apps/music-scale-chord-finder/meta.ts) — 2-octave playable piano SVG, 14 scales, chords & Circle of Fifths | EN, VI |
 | <a id="idea-140"></a>140 | Guitar Fretboard Scale & Chord Visualizer | [Covered](../src/apps/guitar-fretboard-visualizer/meta.ts) — interactive SVG fretboard with 12 scales, 11 chords, 7 tunings, position windows, and Web Audio plucking | EN, VI |
@@ -691,7 +699,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-171"></a>171 | NanoID & Random Cryptographic API Key Generator | [Covered](../src/apps/api-key-generator/meta.ts) — Covered by the shipped unbiased CSPRNG NanoID & API key generator (rejection sampling, hex/base64url/custom alphabets & collision estimates). | EN, VI in existing tool |
 | <a id="idea-172"></a>172 | SHA-256 / SHA-512 / MD5 File Checksum Verifier | [Covered](../src/apps/file-checksum-verifier/meta.ts) — CRC-32/MD5/SHA-1/256/384/512 batch & text hashing, constant-time verify & .sha256sum manifests | EN, VI |
 | <a id="idea-173"></a>173 | HMAC Signature Generator & Verifier | [Covered](../src/apps/hmac-generator/meta.ts) — Covered by the shipped HMAC generator & verifier | EN, VI in existing tool |
-| <a id="idea-174"></a>174 | Bcrypt / Argon2 Hash Tester (WASM) | Idea | Not built |
+| <a id="idea-174"></a>174 | Bcrypt / Argon2 Hash Tester (WASM) | [Covered](../src/apps/bcrypt-argon2-hash-tester/meta.ts) — lazy `hash-wasm` Bcrypt & Argon2id/i/d, PHC dissector, OWASP grading, latency timing | EN, VI |
 | <a id="idea-175"></a>175 | Unix Timestamp to Human Date & ISO-8601 Converter | [Covered](../src/apps/unix-timestamp-converter/meta.ts) — live BigInt epoch ticker (`s`/`ms`/`µs`/`ns`), multi-TZ, Y2K38 checks, code snippets, and batch CSV/JSON converter | EN, VI |
 | <a id="idea-176"></a>176 | IPv4 / IPv6 Subnet & CIDR Range Calculator | [Covered](../src/apps/subnet-cidr-calculator/meta.ts) — Covered by the shipped IPv4 & 128-bit BigInt IPv6 CIDR calculator (RFC 3021, RFC 5952, subnet splitter & CSV export). | EN, VI in existing tool |
 | <a id="idea-177"></a>177 | Linux Chmod Permission Calculator (Symbolic & Octal) | [Covered](../src/apps/chmod-permission-calculator/meta.ts) — 3×3 matrix, special bits, umask & security audit | EN, VI |

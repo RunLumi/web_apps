@@ -3096,6 +3096,49 @@ test('pdf-form-flattener smoke', async ({ page }) => {
   await open(page, '/pdf-form-flattener');
   await expect(page.locator('body')).toContainText('Load Demo Intake Form');
 });
+
+test('pdf-fill-and-sign smoke', async ({ page }) => {
+  await open(page, '/pdf-fill-and-sign');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Signature Studio');
+});
+
+test('combine-bank-statements-pdf smoke', async ({ page }) => {
+  await open(page, '/combine-bank-statements-pdf');
+  await expect(page.locator('body')).toContainText('Load 3 sample statements');
+});
+
+test('pdf-bookmark-toc-editor smoke', async ({ page }) => {
+  await open(page, '/pdf-bookmark-toc-editor');
+  await expect(page.locator('body')).toContainText('Load 8-Page Demo Handbook');
+});
+
+test('html-to-print-pdf-converter smoke', async ({ page }) => {
+  await open(page, '/html-to-print-pdf-converter');
+  await expect(page.locator('body')).toContainText('Product Release Memo: Print Studio v2.4');
+});
+
+test('pdf-word-counter smoke', async ({ page }) => {
+  await open(page, '/pdf-word-counter');
+  await expect(page.locator('body')).toContainText('Load Sample 4-Page PDF');
+});
+
+test('bcrypt-argon2-hash-tester smoke', async ({ page }) => {
+  await open(page, '/bcrypt-argon2-hash-tester');
+  await expect(page.locator('body')).toContainText('Generate Hash');
+});
+
+test('webcam-resolution-fps-checker smoke', async ({ page }) => {
+  await open(page, '/webcam-resolution-fps-checker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Live RGB + Luma histogram');
+});
+
+test('voice-memo-recorder smoke', async ({ page }) => {
+  await open(page, '/voice-memo-recorder');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Auto-Trim Silence');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
