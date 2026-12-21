@@ -2405,6 +2405,54 @@ test('CSS gradient builder renders lightness curve and WCAG audit', async ({ pag
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Aurora Veil');
 });
+
+test('JWT decoder inspector renders expiration timeline and claim table', async ({ page }) => {
+  await open(page, '/jwt-decoder-inspector');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Valid HS256');
+});
+
+test('Static QR code generator renders live SVG matrix and payload tabs', async ({ page }) => {
+  await open(page, '/qr-code-generator-svg-png');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('vCard Contact');
+});
+
+test('Tier list maker renders starter board and distribution chart', async ({ page }) => {
+  await open(page, '/tier-list-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Web Dev Stack');
+});
+
+test('File checksum verifier renders digest strength chart and sample hashes', async ({ page }) => {
+  await open(page, '/file-checksum-verifier');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824');
+});
+
+test('Venn diagram SVG maker renders interactive preview and presets', async ({ page }) => {
+  await open(page, '/venn-diagram-svg-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Proportional Euler');
+});
+
+test('Meme generator renders live canvas and procedural templates', async ({ page }) => {
+  await open(page, '/meme-generator');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Two-Panel Choice');
+});
+
+test('US Navy body fat calculator renders spectrum gauge and comparison table', async ({ page }) => {
+  await open(page, '/navy-body-fat-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('4-method body fat comparison');
+});
+
+test('Bulk image flip & rotate renders demo cards and transform controls', async ({ page }) => {
+  await open(page, '/bulk-image-flip-rotate');
+  await expect(page.locator('canvas:not([aria-hidden="true"])').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Flip H (Mirror)');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
