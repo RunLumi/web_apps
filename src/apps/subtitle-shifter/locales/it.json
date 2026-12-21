@@ -1,0 +1,38 @@
+{
+  "name": "Sposta sottotitoli",
+  "title": "Sposta i tempi dei sottotitoli SRT di millisecondi",
+  "summary": "Anticipa o posticipa tutti i sottotitoli in un'unica operazione.",
+  "description": "Correggi un ritardo costante dei sottotitoli in un file SRT. Visualizza in anteprima i nuovi orari di inizio e fine, poi scarica i sottotitoli spostati.",
+  "keywords": "srt sottotitoli didascalie sincronizza sfasamento ritardo anticipa tempi film caption",
+  "steps": [
+    "Apri un file SRT in UTF-8 fino a 1 MB oppure incollane il contenuto.",
+    "Inserisci uno sfasamento in millisecondi, con il segno. Usa un valore negativo per anticipare i sottotitoli.",
+    "Controlla i blocchi eliminati o accorciati, scarica l'SRT e verificalo con il video."
+  ],
+  "example": "Se un sottotitolo inizia alle 00:00:03,250 ma il parlato comincia alle 00:00:02,500, inserisci −750 ms. Ogni sottotitolo anticipa di 0,75 secondi.",
+  "faqs": [
+    {
+      "q": "Cosa succede se un sottotitolo va sotto lo zero?",
+      "a": "Un sottotitolo che attraversa lo zero inizia da zero. I sottotitoli che finiscono a zero o prima vengono esclusi e conteggiati. Questo strumento non può correggere un ritardo che aumenta nel tempo."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Buongiorno.",
+    "sampleLine2": "Andiamo?",
+    "errorOffset": "Inserisci un numero intero di millisecondi, entro ±24 ore.",
+    "errorSize": "È stato superato il limite di 1 MB.",
+    "errorFormat": "Controlla i timestamp SRT, l'ordine dei blocchi e le righe vuote.",
+    "errorFile": "Scegli un file UTF-8 di massimo 1 MB.",
+    "openSrt": "Apri SRT",
+    "subtitleText": "Testo dei sottotitoli",
+    "offsetLabel": "Sfasamento (ms)",
+    "shiftedHeading": "Sottotitoli spostati",
+    "cues": "Sottotitoli",
+    "removed": "Eliminati",
+    "clipped": "Accorciati",
+    "review": "Modifiche all'inizio del video",
+    "dropped": "Eliminato",
+    "approve": "Applica queste modifiche al file scaricato",
+    "empty": "Non resta nessun sottotitolo. Riduci lo sfasamento negativo."
+  }
+}

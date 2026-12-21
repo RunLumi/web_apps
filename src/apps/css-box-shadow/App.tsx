@@ -2,11 +2,16 @@ import { useEffect, useState } from 'react';
 import { IconStack2 } from '@tabler/icons-react';
 import { Copy, Range } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
-import { css, dimensions, initial, parseHash, ranges, serialize } from './shadow';
+import { css, dimensions, initial, parseHash, ranges, serialize, type Shadow } from './shadow';
 
 export default function App({ ui, common }: AppProps) {
   const [s, set] = useState(initial);
   const [invalid, setInvalid] = useState(false);
+  // Once someone edits the values, the warning about a broken link no longer describes what is shown.
+  const update = (next: Shadow) => {
+    setInvalid(false);
+    set(next);
+  };
 
   useEffect(() => {
     function load() {
@@ -42,19 +47,23 @@ export default function App({ ui, common }: AppProps) {
             max={ranges[k][1]}
             value={s[k]}
             unit={k === 'alpha' ? '%' : 'px'}
-            onChange={(v) => set({ ...s, [k]: v })}
+            onChange={(v) => update({ ...s, [k]: v })}
           />
         ))}
         <div className="row">
           <label>
             {ui.color}
-            <input type="color" value={s.color} onChange={(e) => set({ ...s, color: e.target.value })} />
+            <input
+              type="color"
+              value={s.color}
+              onChange={(e) => update({ ...s, color: e.target.value })}
+            />
           </label>
           <label className="check">
             <input
               type="checkbox"
               checked={s.inset}
-              onChange={(e) => set({ ...s, inset: e.target.checked })}
+              onChange={(e) => update({ ...s, inset: e.target.checked })}
             />
             {ui.inset}
           </label>

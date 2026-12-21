@@ -98,6 +98,7 @@ export function Range({
   max,
   step = 1,
   unit = '',
+  format = String,
   onChange,
 }: {
   label: string;
@@ -106,6 +107,7 @@ export function Range({
   max: number;
   step?: number;
   unit?: string;
+  format?: (value: number) => string;
   onChange: (value: number) => void;
 }) {
   return (
@@ -113,7 +115,7 @@ export function Range({
       <span className="row">
         {label}
         <strong>
-          {value}
+          {format(value)}
           {unit}
         </strong>
       </span>

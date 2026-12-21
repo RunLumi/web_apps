@@ -14,3 +14,10 @@ export function pace(km: number, goal: string, miles: boolean) {
   });
   return { per: time(perUnit), splits };
 }
+
+/** Joins rows into CSV text, quoting cells that hold the separator, a quote or a line break. */
+export function csvRows(rows: readonly (readonly string[])[], separator = ','): string {
+  const cell = (value: string) =>
+    /["\r\n]/.test(value) || value.includes(separator) ? '"' + value.replaceAll('"', '""') + '"' : value;
+  return rows.map((row) => row.map(cell).join(separator)).join('\r\n');
+}

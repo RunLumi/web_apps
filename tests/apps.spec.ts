@@ -152,7 +152,7 @@ test('subtitle export and clipped cue feedback', async ({ page }) => {
   await open(page, '/subtitle-shifter');
   await expect(page.locator('pre')).toContainText('00:00:02,500');
   await page.getByLabel('Offset').fill('-5500');
-  await expect(page.locator('.meta')).toContainText('1 removed');
+  await expect(page.locator('.meta')).toContainText('Removed: 1');
   await expect(page.getByRole('button', { name: /Download .srt/ })).toBeDisabled();
   await page.getByRole('checkbox').check();
   const file = await download(page, /Download .srt/);
@@ -3334,7 +3334,7 @@ test('Vietnamese SRT review follows the current file and offset offline', async 
   const approve = page.getByRole('checkbox');
   const save = page.getByRole('button', { name: /\.srt/i });
   const offset = page.getByRole('spinbutton');
-  await expect(page.locator('.meta')).toContainText('1 dòng bị bỏ · 1 dòng bị rút ngắn');
+  await expect(page.locator('.meta')).toContainText('Dòng bị bỏ: 1 · Dòng bị rút ngắn: 1');
   await expect(page.locator('pre').first()).toContainText('#12');
   await approve.check();
   await offset.fill('-800');
@@ -3346,8 +3346,26 @@ test('Vietnamese SRT review follows the current file and offset offline', async 
   await expect(save).toBeDisabled();
   await approve.check();
   const file = await download(page, /\.srt/i);
-  expect(file.toString().replaceAll('\r\n', '\n')).toBe(await readFile(dir + 'expected.srt', 'utf8'));
+  expect(file.toString().replaceAll('\r\n', '\n')).toBe(
+    (await readFile(dir + 'expected.srt', 'utf8')).replaceAll('\r\n', '\n'),
+  );
   await offset.fill('-8000');
   await expect(page.getByRole('alert')).toContainText('Không còn');
   await expect(save).toBeDisabled();
+});
+test('Italian pace planner exports a semicolon CSV with decimal commas', async ({ page }) => {
+  await open(page, '/it/running-pace');
+  await page.getByLabel('Distanza (km)').fill('5.5');
+  await expect(page.locator('tbody tr')).toHaveCount(6);
+  await expect(page.locator('tbody tr').last()).toContainText('5,5');
+  const file = await download(page, /Scarica .csv/);
+  const lines = file.toString().replace(/^\uFEFF/, '').split('\r\n');
+  expect(lines[0]).toBe('km;Passaggio;Tempo totale');
+  expect(lines.at(-1)).toMatch(/^5,5;\d\d:\d\d;50:00$/);
+});
+test('Italian coffee recipe prints half-step ratios with a decimal comma', async ({ page }) => {
+  await open(page, '/it/pour-over-coffee');
+  await page.getByLabel('Acqua per grammo (g)').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('h2').first()).toContainText('1∶16,5');
 });

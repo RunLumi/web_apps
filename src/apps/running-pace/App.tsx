@@ -1,16 +1,24 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
+import { formatNumber, localeDefaults } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
-import { pace } from './pace';
+import { csvRows, pace } from './pace';
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
   const [km, setKm] = useState('10');
   const [goal, setGoal] = useState('00:50:00');
   const [miles, setMiles] = useState(false);
   const plan = pace(+km, goal, miles);
   const unit = miles ? 'mi' : 'km';
   const headers = [unit, ui.split, ui.elapsed];
-  const csv = plan ? [headers, ...plan.splits].map((row) => row.join(',')).join('\r\n') : '';
+  // Distances use the locale's decimal separator, and the CSV uses the locale's delimiter, so both open correctly in local spreadsheets.
+  const rows =
+    plan?.splits.map(([distance, split, elapsed]) => [
+      formatNumber(lang, +distance, { maximumFractionDigits: 6, useGrouping: false }),
+      split,
+      elapsed,
+    ]) ?? [];
+  const csv = plan ? csvRows([headers, ...rows], localeDefaults(lang).csvDelimiter) : '';
 
   return (
     <div className="split">
@@ -78,7 +86,7 @@ export default function App({ ui, common }: AppProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  {plan.splits.map((row, i) => (
+                  {rows.map((row, i) => (
                     <tr key={i}>
                       {row.map((v, j) => (
                         <td key={j}>{v}</td>
