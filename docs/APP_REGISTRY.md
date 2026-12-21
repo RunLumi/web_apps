@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 340 |
+| Published apps | 348 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 340 |
-| Ideas without a mapped shipped app | 160 |
+| Ideas related to shipped apps | 348 |
+| Ideas without a mapped shipped app | 152 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -367,6 +367,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | YouTube AdSense & sponsorship revenue estimator | [/youtube-revenue-estimator](https://runlumi.app/webapps/youtube-revenue-estimator) · [manifest](../src/apps/youtube-revenue-estimator/meta.ts) | Calculators | Published | EN, VI | [#338](#idea-338) |
 | Modular type scale visualizer | [/modular-type-scale-visualizer](https://runlumi.app/webapps/modular-type-scale-visualizer) · [manifest](../src/apps/modular-type-scale-visualizer/meta.ts) | Design & CSS | Published | EN, VI | [#209](#idea-209) |
 | CSS linear, radial & conic gradient builder | [/css-gradient-builder](https://runlumi.app/webapps/css-gradient-builder) · [manifest](../src/apps/css-gradient-builder/meta.ts) | Design & CSS | Published | EN, VI | [#201](#idea-201) |
+| JWT decoder & expiration inspector | [/jwt-decoder-inspector](https://runlumi.app/webapps/jwt-decoder-inspector) · [manifest](../src/apps/jwt-decoder-inspector/meta.ts) | Security & privacy | Published | EN, VI | [#162](#idea-162) |
+| Static QR code generator | [/qr-code-generator-svg-png](https://runlumi.app/webapps/qr-code-generator-svg-png) · [manifest](../src/apps/qr-code-generator-svg-png/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#489](#idea-489) |
+| Tier list maker | [/tier-list-maker](https://runlumi.app/webapps/tier-list-maker) · [manifest](../src/apps/tier-list-maker/meta.ts) | Images & graphics | Published | EN, VI | [#94](#idea-94) |
+| SHA-256 / SHA-512 / MD5 file checksum verifier | [/file-checksum-verifier](https://runlumi.app/webapps/file-checksum-verifier) · [manifest](../src/apps/file-checksum-verifier/meta.ts) | Security & privacy | Published | EN, VI | [#172](#idea-172) |
+| Venn diagram SVG maker | [/venn-diagram-svg-maker](https://runlumi.app/webapps/venn-diagram-svg-maker) · [manifest](../src/apps/venn-diagram-svg-maker/meta.ts) | Design & CSS | Published | EN, VI | [#446](#idea-446) |
+| Meme generator | [/meme-generator](https://runlumi.app/webapps/meme-generator) · [manifest](../src/apps/meme-generator/meta.ts) | Images & graphics | Published | EN, VI | [#93](#idea-93) |
+| US Navy body fat percentage estimator | [/navy-body-fat-calculator](https://runlumi.app/webapps/navy-body-fat-calculator) · [manifest](../src/apps/navy-body-fat-calculator/meta.ts) | Calculators | Published | EN, VI | [#354](#idea-354) |
+| Flip, mirror & rotate images in bulk | [/bulk-image-flip-rotate](https://runlumi.app/webapps/bulk-image-flip-rotate) · [manifest](../src/apps/bulk-image-flip-rotate/meta.ts) | Images & graphics | Published | EN, VI | [#72](#idea-72) |
 
 ## Idea backlog
 
@@ -459,7 +467,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-69"></a>69 | Combine Multiple Images Vertically or Horizontally | Idea | Not built |
 | <a id="idea-70"></a>70 | Photo Collage Grid Maker (No Watermark) | [Covered](../src/apps/photo-collage-grid-maker/meta.ts) — 14 layouts (2–6 photos), drag-to-pan cell editor, caption bar & 3000px watermark-free export | EN, VI |
 | <a id="idea-71"></a>71 | Before / After Split Image Slider & Exporter | [Covered](../src/apps/before-after-image-slider/meta.ts) — Vertical/horizontal/diagonal wipe, diff heatmap, demo architectural pair & HTML/PNG exporters | EN, VI |
-| <a id="idea-72"></a>72 | Flip, Mirror & Rotate Images in Bulk | Idea | Not built |
+| <a id="idea-72"></a>72 | Flip, Mirror & Rotate Images in Bulk | [Covered](../src/apps/bulk-image-flip-rotate/meta.ts) — Batch 90°/flip/straighten ±45°, auto-crop inscribed box, demo cards & pure-TS ZIP export | EN, VI |
 | <a id="idea-73"></a>73 | Image Color Palette Extractor (Hex/RGB/HSL) | [Covered](../src/apps/image-palette-extractor/meta.ts) — Median-Cut quantizer, WCAG 2.1 contrast matrix, CSS/Tailwind/JSON/SCSS/CSV export, and PNG swatch card | EN, VI |
 | <a id="idea-74"></a>74 | Image Eyedropper / Pixel Color Picker | Idea | Not built |
 | <a id="idea-75"></a>75 | Image to Base64 Data URI Converter | [Covered](../src/apps/image-to-base64-converter/meta.ts) — Canvas pre-encode optimizer, 6 snippet tabs, 10/50 KB perf warnings, and reverse Data URI decoder | EN, VI |
@@ -480,8 +488,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-90"></a>90 | YouTube Banner Cross-Device Safe Area Previewer | Idea | Not built |
 | <a id="idea-91"></a>91 | Twitch Emote & Badge Resizer (28/56/112px) | [Covered](../src/apps/twitch-emote-badge-resizer/meta.ts) — 6 platform size packs, auto-trim, outline, live Twitch/Discord chat preview & ZIP export | EN, VI |
 | <a id="idea-92"></a>92 | Discord Sticker & Server Icon Resizer | Idea | Not built |
-| <a id="idea-93"></a>93 | Meme Generator (Zero Watermark, Local Upload) | Idea | Not built |
-| <a id="idea-94"></a>94 | Tier List Maker (Export PNG + Save JSON) | Idea | Not built |
+| <a id="idea-93"></a>93 | Meme Generator (Zero Watermark, Local Upload) | [Covered](../src/apps/meme-generator/meta.ts) — 6 procedural templates, draggable text layers, header caption bars & 2x local export | EN, VI |
+| <a id="idea-94"></a>94 | Tier List Maker (Export PNG + Save JSON) | [Covered](../src/apps/tier-list-maker/meta.ts) — Drag-and-drop & keyboard tier ranking, image/text cards, JSON backup & zero-watermark PNG | EN, VI |
 | <a id="idea-95"></a>95 | Alignment Chart (3x3) Image Maker | Idea | Not built |
 | <a id="idea-96"></a>96 | Custom Bingo Card Image & PDF Generator | Idea | Not built |
 | <a id="idea-97"></a>97 | Printable Flashcard Sheet Image Maker | Idea | Not built |
@@ -559,7 +567,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-159"></a>159 | TOML to JSON / YAML Converter | [Covered](../src/apps/toml-json-yaml-converter/meta.ts) — Zero-dep TOML v1.0.0 parser, JSON/YAML bidirectional, RFC 3339 dates & SVG chart | EN, VI |
 | <a id="idea-160"></a>160 | XML to JSON Formatter & Validator | [Covered](../src/apps/xml-json-formatter-validator/meta.ts) — Zero-dep XML 1.0 validator, XML↔JSON, minify/format & node-mix SVG chart | EN, VI |
 | <a id="idea-161"></a>161 | SQL Formatter & Beautifier (Postgres/MySQL/SQLite) | [Covered](../src/apps/sql-formatter-beautifier/meta.ts) — 3-dialect tokenizer, CTE pretty printer, minifier & linter | EN, VI |
-| <a id="idea-162"></a>162 | JWT Decoder & Expiration Inspector (Offline) | Idea | Not built |
+| <a id="idea-162"></a>162 | JWT Decoder & Expiration Inspector (Offline) | [Covered](../src/apps/jwt-decoder-inspector/meta.ts) — Offline Base64URL UTF-8 decoder, HS/RS/ES Web Crypto verify, audit linter & UTC timeline SVG | EN, VI |
 | <a id="idea-163"></a>163 | Base64 Text & File Encoder / Decoder | [Covered](../src/apps/base64-encoder-decoder/meta.ts) — UTF-8 emoji-safe Base64/Base64URL, strict RFC 4648 validation, magic-byte sniffer, hex dump, file mode | EN, VI |
 | <a id="idea-164"></a>164 | URL Percent Encoder / Decoder & Query String Parser | [Covered](../src/apps/url-encoder-parser/meta.ts) — Covered by the shipped URL encoder & parser | EN, VI in existing tool |
 | <a id="idea-165"></a>165 | HTML Entity Encoder / Decoder | [Covered](../src/apps/html-entity-encoder-decoder/meta.ts) — 248 named entities, 6 encode modes, multi-pass decode, Win-1252 mapping & reference sheet | EN, VI |
@@ -569,7 +577,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-169"></a>169 | JSON Semantic Diff Viewer (Ignore Key Order) | [Covered](../src/apps/json-semantic-diff-viewer/meta.ts) — Order-insensitive structural JSON diff, identity/multiset arrays & RFC 6902 patch | EN, VI |
 | <a id="idea-170"></a>170 | UUID v4 / v7 & ULID Bulk Generator | Idea | Not built |
 | <a id="idea-171"></a>171 | NanoID & Random Cryptographic API Key Generator | [Covered](../src/apps/api-key-generator/meta.ts) — Covered by the shipped unbiased CSPRNG NanoID & API key generator (rejection sampling, hex/base64url/custom alphabets & collision estimates). | EN, VI in existing tool |
-| <a id="idea-172"></a>172 | SHA-256 / SHA-512 / MD5 File Checksum Verifier | Idea | Not built |
+| <a id="idea-172"></a>172 | SHA-256 / SHA-512 / MD5 File Checksum Verifier | [Covered](../src/apps/file-checksum-verifier/meta.ts) — CRC-32/MD5/SHA-1/256/384/512 batch & text hashing, constant-time verify & .sha256sum manifests | EN, VI |
 | <a id="idea-173"></a>173 | HMAC Signature Generator & Verifier | [Covered](../src/apps/hmac-generator/meta.ts) — Covered by the shipped HMAC generator & verifier | EN, VI in existing tool |
 | <a id="idea-174"></a>174 | Bcrypt / Argon2 Hash Tester (WASM) | Idea | Not built |
 | <a id="idea-175"></a>175 | Unix Timestamp to Human Date & ISO-8601 Converter | [Covered](../src/apps/unix-timestamp-converter/meta.ts) — live BigInt epoch ticker (`s`/`ms`/`µs`/`ns`), multi-TZ, Y2K38 checks, code snippets, and batch CSV/JSON converter | EN, VI |
@@ -771,7 +779,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-351"></a>351 | TDEE & Daily Calorie Maintenance Calculator | [Covered](../src/apps/tdee-calorie-calculator/meta.ts) — Mifflin/Harris-Benedict/Katch-McArdle BMR, macro split, 12-week SVG projection & CSV | EN, VI |
 | <a id="idea-352"></a>352 | Macro Split Calculator (Protein/Carb/Fat for Cut/Bulk) | Idea | Not built |
 | <a id="idea-353"></a>353 | BMI & Waist-to-Height Ratio Calculator | [Covered](../src/apps/bmi-waist-height-calculator/meta.ts) — WHO Global & Asian-Pacific BMI, Trefethen New BMI, NICE WHtR, BRI & iso-ratio matrix SVG | EN, VI |
-| <a id="idea-354"></a>354 | US Navy Body Fat Percentage Estimator | Idea | Not built |
+| <a id="idea-354"></a>354 | US Navy Body Fat Percentage Estimator | [Covered](../src/apps/navy-body-fat-calculator/meta.ts) — Navy/Army 2023/YMCA/Deurenberg formulas, LBM/FFMI, goal solver & ACE spectrum SVGs | EN, VI |
 | <a id="idea-355"></a>355 | One-Rep Max (1RM) & Training Percentage Table | [Covered](../src/apps/one-rep-max-calculator/meta.ts) — Covered by the shipped 7-formula 1RM calculator (Epley/Brzycki/etc., plate rounding, training % table & CSV export). | EN, VI in existing tool |
 | <a id="idea-356"></a>356 | Barbell Plate Loading Visualizer (lb & kg) | [Covered](../src/apps/barbell-plate-calculator/meta.ts) — IPF color-coded plates, inventory solver, SVG & %1RM ramp | EN, VI |
 | <a id="idea-357"></a>357 | Running Pace, Split & Marathon Finish Time Predictor | [Related](../src/apps/running-pace/meta.ts) — Related; pace and splits exist, finish-time prediction remains unverified | EN, VI in existing tool; remainder not built |
@@ -868,7 +876,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-443"></a>443 | Romanization / Diacritics Stripper for Multilingual Text | [Covered](../src/apps/diacritics-stripper/meta.ts) — Covered by the shipped Diacritics Stripper | EN, VI in existing tool |
 | <a id="idea-444"></a>444 | LaTeX Equation Live Previewer & PNG/SVG Exporter | Idea | Not built |
 | <a id="idea-445"></a>445 | Truth Table Generator for Boolean Logic Expressions | [Covered](../src/apps/boolean-truth-table-generator/meta.ts) — Quine-McCluskey SOP, Gray K-Map (2–4 vars), equivalence check & CSV/MD/LaTeX | EN, VI |
-| <a id="idea-446"></a>446 | Venn Diagram (2-Set & 3-Set) SVG Maker | Idea | Not built |
+| <a id="idea-446"></a>446 | Venn Diagram (2-Set & 3-Set) SVG Maker | [Covered](../src/apps/venn-diagram-svg-maker/meta.ts) — 2/3-set Venn + proportional Euler solver, 6 palettes, set-theory stats & SVG/PNG export | EN, VI |
 | <a id="idea-447"></a>447 | Unit Converter Suite (Length/Mass/Volume/Pressure/Torque/Energy) | Idea | Not built |
 | <a id="idea-448"></a>448 | Paper Size Comparator (A0–A8, B-Series, ANSI, Arch) | [Covered](../src/apps/paper-size-comparator/meta.ts) — 38 ISO/US/Arch/Photo sizes, proportional SVG overlay, DPI pixel & GSM weight calculator, CSV export | EN, VI |
 | <a id="idea-449"></a>449 | Sun Position, Golden Hour & Blue Hour Local Calculator | [Covered](../src/apps/golden-hour-calculator/meta.ts) — Covered by the shipped offline NOAA/Meeus sun position, golden hour & blue hour calculator (polar day/night safe, SVG elevation plot & hourly table). | EN, VI in existing tool |
@@ -916,7 +924,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-486"></a>486 | World Clock & Overlap Meeting Timezone Slider (URL-Shareable) | [Covered](../src/apps/world-clock-meeting-planner/meta.ts) — 50 IANA cities, DST-safe 24h overlap heatmap, best-window finder, shareable URL query, and `.ics` export | EN, VI |
 | <a id="idea-487"></a>487 | Shift Work & Rotating Schedule Calendar Generator | Idea | Not built |
 | <a id="idea-488"></a>488 | Timecard & Weekly Hours Worked Calculator (with Lunch Deductions) | [Covered](../src/apps/timecard-calculator/meta.ts) — Covered by the shipped weekly timecard calculator (lunch breaks, overnight shifts, rounding, overtime 1.5× & CSV export). | EN, VI in existing tool |
-| <a id="idea-489"></a>489 | Static QR Code Generator (URL, Text, Email, SMS — SVG/PNG) | Idea | Not built |
+| <a id="idea-489"></a>489 | Static QR Code Generator (URL, Text, Email, SMS — SVG/PNG) | [Covered](../src/apps/qr-code-generator-svg-png/meta.ts) — Spec-exact ISO 18004 v1–15 encoder, 6 payload builders, WCAG check, logo & SVG/PNG | EN, VI |
 | <a id="idea-490"></a>490 | Printable Wi-Fi Login QR Code Card Maker | Idea | Not built |
 | <a id="idea-491"></a>491 | vCard Digital Contact QR Code Generator | Idea | Not built |
 | <a id="idea-492"></a>492 | Barcode Generator (UPC, EAN-13, Code128, ISBN) | [Covered](../src/apps/barcode-generator-svg-png/meta.ts) — Zero-dep Code128/EAN-13/EAN-8/UPC-A/ISBN-13/Code39/ITF-14 SVG+PNG & batch sheet | EN, VI |
