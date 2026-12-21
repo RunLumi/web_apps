@@ -432,12 +432,13 @@ export function buildStackChartSegments(
   const total = breakdown.totalWaterMl;
   if (total <= 0 || barWidth <= 0) return [];
 
-  const entries: Array<{ key: StackSegment['key']; ml: number }> = [
+  const rawEntries: Array<{ key: StackSegment['key']; ml: number }> = [
     { key: 'baseline', ml: breakdown.baselineDrinkingMl },
     { key: 'exercise', ml: breakdown.exerciseMl },
     { key: 'addons', ml: breakdown.addonsMl },
     { key: 'food', ml: breakdown.foodOffsetMl },
-  ].filter((item) => item.ml > 0);
+  ];
+  const entries = rawEntries.filter((item) => item.ml > 0);
 
   let cursor = barX;
   return entries.map((item, idx) => {
