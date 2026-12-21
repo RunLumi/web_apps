@@ -1926,6 +1926,49 @@ test('screen refresh rate tester renders telemetry SVG and canvas bench', async 
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Hz');
 });
+test('purchase order pdf builder renders sample PO preview and grand total', async ({ page }) => {
+  await open(page, '/purchase-order-pdf-builder');
+  await expect(page.locator('body')).toContainText('PO-2026-1042');
+  await expect(page.locator('body')).toContainText('12,562.40');
+});
+test('roommate rent splitter renders floor-block SVG and fair split totals', async ({ page }) => {
+  await open(page, '/roommate-rent-splitter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('1,514.95');
+});
+test('yaml json converter renders live JSON output and type mix SVG', async ({ page }) => {
+  await open(page, '/yaml-json-converter');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('YAML');
+  await expect(page.locator('body')).toContainText('JSON');
+});
+test('kana hangul character trainer renders chart explorer and tracing canvas', async ({ page }) => {
+  await open(page, '/kana-hangul-character-trainer');
+  await expect(page.locator('canvas').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Hiragana');
+  await expect(page.locator('body')).toContainText('Katakana');
+  await expect(page.locator('body')).toContainText('Hangul');
+});
+test('icon stroke balance comparator renders keyline loupe and balance SVG', async ({ page }) => {
+  await open(page, '/icon-stroke-balance-comparator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Balance');
+});
+test('screenshot redact blur tool renders interactive canvas and security notice', async ({ page }) => {
+  await open(page, '/screenshot-redact-blur-tool');
+  await expect(page.locator('canvas').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Pixelate');
+});
+test('column to csv sql in converter renders SQL IN output and pipeline stats', async ({ page }) => {
+  await open(page, '/column-to-csv-sql-in-converter');
+  await expect(page.locator('body')).toContainText('SQL IN');
+  await expect(page.locator('body')).toContainText('ORD-1042');
+});
+test('local kanban board renders columns, metrics, and flow SVG', async ({ page }) => {
+  await open(page, '/local-kanban-board');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Backlog');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

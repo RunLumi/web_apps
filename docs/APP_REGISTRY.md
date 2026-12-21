@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 252 |
+| Published apps | 260 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 252 |
-| Ideas without a mapped shipped app | 248 |
+| Ideas related to shipped apps | 260 |
+| Ideas without a mapped shipped app | 240 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -279,6 +279,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | HTML heading outline extractor | [/html-heading-outline-extractor](https://runlumi.app/webapps/html-heading-outline-extractor) · [manifest](../src/apps/html-heading-outline-extractor/meta.ts) | Text & writing | Published | EN, VI | [#285](#idea-285) |
 | Bill of sale PDF generator | [/bill-of-sale-pdf-generator](https://runlumi.app/webapps/bill-of-sale-pdf-generator) · [manifest](../src/apps/bill-of-sale-pdf-generator/meta.ts) | PDF & documents | Published | EN, VI | [#41](#idea-41) |
 | Screen refresh rate tester | [/screen-refresh-rate-tester](https://runlumi.app/webapps/screen-refresh-rate-tester) · [manifest](../src/apps/screen-refresh-rate-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#461](#idea-461) |
+| Purchase order PDF builder | [/purchase-order-pdf-builder](https://runlumi.app/webapps/purchase-order-pdf-builder) · [manifest](../src/apps/purchase-order-pdf-builder/meta.ts) | PDF & documents | Published | EN, VI | [#37](#idea-37) |
+| Roommate rent splitter | [/roommate-rent-splitter](https://runlumi.app/webapps/roommate-rent-splitter) · [manifest](../src/apps/roommate-rent-splitter/meta.ts) | Calculators | Published | EN, VI | [#341](#idea-341) |
+| YAML ↔ JSON converter | [/yaml-json-converter](https://runlumi.app/webapps/yaml-json-converter) · [manifest](../src/apps/yaml-json-converter/meta.ts) | Developer & data | Published | EN, VI | [#158](#idea-158) |
+| Kana & Hangul character trainer | [/kana-hangul-character-trainer](https://runlumi.app/webapps/kana-hangul-character-trainer) · [manifest](../src/apps/kana-hangul-character-trainer/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#442](#idea-442) |
+| Icon stroke balance comparator | [/icon-stroke-balance-comparator](https://runlumi.app/webapps/icon-stroke-balance-comparator) · [manifest](../src/apps/icon-stroke-balance-comparator/meta.ts) | Design & CSS | Published | EN, VI | [#250](#idea-250) |
+| Screenshot redactor & blur tool | [/screenshot-redact-blur-tool](https://runlumi.app/webapps/screenshot-redact-blur-tool) · [manifest](../src/apps/screenshot-redact-blur-tool/meta.ts) | Images & graphics | Published | EN, VI | [#66](#idea-66) |
+| Column to CSV / SQL IN converter | [/column-to-csv-sql-in-converter](https://runlumi.app/webapps/column-to-csv-sql-in-converter) · [manifest](../src/apps/column-to-csv-sql-in-converter/meta.ts) | Text & writing | Published | EN, VI | [#270](#idea-270) |
+| Local-first Kanban board | [/local-kanban-board](https://runlumi.app/webapps/local-kanban-board) · [manifest](../src/apps/local-kanban-board/meta.ts) | Timers & productivity | Published | EN, VI | [#494](#idea-494) |
 
 ## Idea backlog
 
@@ -331,7 +339,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-34"></a>34 | Freelance Estimate & Quote PDF Maker | Idea | Not built |
 | <a id="idea-35"></a>35 | Simple Cash Receipt Generator | [Covered](../src/apps/cash-receipt-generator/meta.ts) — itemized receipt builder, number-to-words summary, tax/discount/change math, live preview, and client-side lazy `pdf-lib` export | EN, VI |
 | <a id="idea-36"></a>36 | Packing Slip & Shipping Label Creator | [Covered](../src/apps/packing-slip-creator/meta.ts) — itemized packing slip & 4×6 thermal label creator with backorder tracking, weights, live preview, and lazy `pdf-lib` export | EN, VI |
-| <a id="idea-37"></a>37 | Purchase Order PDF Builder | Idea | Not built |
+| <a id="idea-37"></a>37 | Purchase Order PDF Builder | [Covered](../src/apps/purchase-order-pdf-builder/meta.ts) — Multi-page vector pdf-lib POs, SKU line items, 4 themes, CSV export & 3 presets | EN, VI |
 | <a id="idea-38"></a>38 | Minimalist ATS Resume PDF Builder (Markdown/Form) | [Covered](../src/apps/ats-resume-builder/meta.ts) — dual Form & Markdown editor, 8 concrete ATS checks, portable JSON drafts, live preview, and lazy `pdf-lib` single-column PDF | EN, VI |
 | <a id="idea-39"></a>39 | Clean Cover Letter Formatter & PDF Exporter | Idea | Not built |
 | <a id="idea-40"></a>40 | Printable Rent Receipt Generator | Idea | Not built |
@@ -365,7 +373,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-63"></a>63 | Add White Polaroid / Gallery Frame to Photos | [Covered](../src/apps/polaroid-gallery-frame-maker/meta.ts) — Polaroid, SX-70, Instax Mini & gallery mat frame compositor | EN, VI |
 | <a id="idea-64"></a>64 | EXIF Metadata Viewer & Privacy Stripper | Idea | Not built |
 | <a id="idea-65"></a>65 | Batch Photo Watermark Adder | Idea | Not built |
-| <a id="idea-66"></a>66 | Blur Faces / Pixelate Sensitive Areas in Screenshots | Idea | Not built |
+| <a id="idea-66"></a>66 | Blur Faces / Pixelate Sensitive Areas in Screenshots | [Covered](../src/apps/screenshot-redact-blur-tool/meta.ts) — Irreversible pixelate/box-blur/solid/scramble RGBA redaction & EXIF-free export | EN, VI |
 | <a id="idea-67"></a>67 | Code & App Screenshot Beautifier (Background + Shadow) | [Covered](../src/apps/screenshot-beautifier/meta.ts) — Canvas mockup studio with Ctrl+V paste, chrome & 2× PNG | EN, VI |
 | <a id="idea-68"></a>68 | Browser & Phone Frame Mockup Generator | Idea | Not built |
 | <a id="idea-69"></a>69 | Combine Multiple Images Vertically or Horizontally | Idea | Not built |
@@ -467,7 +475,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-155"></a>155 | JSON to CSV / Excel Table Converter | [Related](../src/apps/json-to-csv/meta.ts) — Related; CSV exists, native Excel export remains unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-156"></a>156 | CSV to JSON / SQL Insert Statement Converter | [Covered](../src/apps/csv-to-json-sql/meta.ts) — RFC 4180 CSV/TSV parser, type inference, JSON array/matrix/keyed and multi-dialect SQL INSERT/DDL output | EN, VI |
 | <a id="idea-157"></a>157 | CSV Column Filter, Deduplicator & Sorter (Large Local Files) | Idea | Not built |
-| <a id="idea-158"></a>158 | YAML to JSON & JSON to YAML Converter | Idea | Not built |
+| <a id="idea-158"></a>158 | YAML to JSON & JSON to YAML Converter | [Covered](../src/apps/yaml-json-converter/meta.ts) — Zero-dep YAML 1.2 parser/serializer, anchors/merges, Norway check & type-mix SVG | EN, VI |
 | <a id="idea-159"></a>159 | TOML to JSON / YAML Converter | Idea | Not built |
 | <a id="idea-160"></a>160 | XML to JSON Formatter & Validator | Idea | Not built |
 | <a id="idea-161"></a>161 | SQL Formatter & Beautifier (Postgres/MySQL/SQLite) | [Covered](../src/apps/sql-formatter-beautifier/meta.ts) — 3-dialect tokenizer, CTE pretty printer, minifier & linter | EN, VI |
@@ -564,7 +572,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-247"></a>247 | Printable Grid / Wireframe Paper Generator | [Covered](../src/apps/printable-grid-wireframe-paper/meta.ts) — 8 vector PDF templates (graph, dot, iso, hex, lined, wireframes) | EN, VI |
 | <a id="idea-248"></a>248 | Isometric CSS Cube & 3D Transform Playground | [Covered](../src/apps/css-3d-cube-playground/meta.ts) — pointer-drag 3D CSS box orbit, 8 presets, exact `matrix3d()` readout, explode faces, CSS/HTML export | EN, VI |
 | <a id="idea-249"></a>249 | Print CSS (`@media print`) Margin & Page-Break Simulator | [Covered](../src/apps/print-css-page-simulator/meta.ts) — A4/Letter pagination simulator with @page & @media print CSS | EN, VI |
-| <a id="idea-250"></a>250 | Icon Stroke-Width & Visual Balance Comparator | Idea | Not built |
+| <a id="idea-250"></a>250 | Icon Stroke-Width & Visual Balance Comparator | [Covered](../src/apps/icon-stroke-balance-comparator/meta.ts) — Optical stroke normalization, 4×/8× keyline loupe & SVG balance chart | EN, VI |
 
 ### 6. Text, Writing & SEO Micro-Tools (251–300)
 
@@ -589,7 +597,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-267"></a>267 | Invisible Character & Zero-Width Space Detector/Remover | [Covered](../src/apps/invisible-char-remover/meta.ts) — Covered by the shipped invisible Unicode & Trojan Source bidi detector/cleaner (revealed markers, ZWJ emoji preserve & `.txt` export). | EN, VI in existing tool |
 | <a id="idea-268"></a>268 | Smart Quotes to Straight Quotes Converter | [Covered](../src/apps/smart-quotes-converter/meta.ts) — Covered by the shipped bidirectional smart/straight quotes converter (EN/FR/DE styles, dashes, ellipses & NBSP cleanup). | EN, VI in existing tool |
 | <a id="idea-269"></a>269 | Compare Two Lists (Find Intersection, Union & Differences) | [Covered](../src/apps/list-comparator/meta.ts) — Covered by the shipped list comparator (A−B, B−A, intersection, union, symmetric diff, Jaccard & CSV export). | EN, VI in existing tool |
-| <a id="idea-270"></a>270 | Column-to-Comma-Separated List Converter (for SQL `IN` Clauses) | Idea | Not built |
+| <a id="idea-270"></a>270 | Column-to-Comma-Separated List Converter (for SQL `IN` Clauses) | [Covered](../src/apps/column-to-csv-sql-in-converter/meta.ts) — Bidirectional SQL IN/Oracle chunking, dedupe, regex escape & reverse parser | EN, VI |
 | <a id="idea-271"></a>271 | Shuffle Lines & Random Line Picker | Idea | Not built |
 | <a id="idea-272"></a>272 | Word Frequency & N-Gram Density Analyzer | [Covered](../src/apps/word-frequency-analyzer/meta.ts) — Unicode 1–4 gram analyzer, EN/VI stop words, SEO density toggle, sortable table, and CSV/JSON export | EN, VI |
 | <a id="idea-273"></a>273 | Lorem Ipsum & Niche Placeholder Text Generator | [Covered](../src/apps/lorem-ipsum-generator/meta.ts) — 6 themes including Vietnamese Editorial, Mulberry32 seed reproducibility, plain/HTML/Markdown export | EN, VI |
@@ -665,7 +673,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-338"></a>338 | YouTube AdSense & Sponsorship Revenue Estimator | Idea | Not built |
 | <a id="idea-339"></a>339 | VAT / GST / Sales Tax Inclusive & Exclusive Calculator | [Covered](../src/apps/vat-gst-tax-calculator/meta.ts) — Net↔Gross, presets, stacked tax & multi-line invoice CSV | EN, VI |
 | <a id="idea-340"></a>340 | Tip & Group Restaurant Bill Splitter (Tax + Itemized) | Idea | Not built |
-| <a id="idea-341"></a>341 | Roommate Rent Splitter by Room Size & Amenities | Idea | Not built |
+| <a id="idea-341"></a>341 | Roommate Rent Splitter by Room Size & Amenities | [Covered](../src/apps/roommate-rent-splitter/meta.ts) — Hybrid/area/equal split, couple weighting, exact penny reconciliation & floor SVG | EN, VI |
 | <a id="idea-342"></a>342 | Trip & Group Expense Settlement Calculator (Who Owes Whom) | [Covered](../src/apps/expense-splitter/meta.ts) — Covered by the shipped cent-exact group expense splitter (subset splits, greedy minimum transfers & CSV summary). | EN, VI in existing tool |
 | <a id="idea-343"></a>343 | 50/30/20 Monthly Budget Allocator (LocalStorage) | Idea | Not built |
 | <a id="idea-344"></a>344 | Emergency Fund Target & Savings Timeline Calculator | [Covered](../src/apps/emergency-fund-calculator/meta.ts) — Covered by the shipped emergency fund target & savings timeline calculator (itemized essentials, APY compounding & milestones). | EN, VI in existing tool |
@@ -776,7 +784,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-439"></a>439 | Blind Map / Country & Capital Geography Quiz | Idea | Not built |
 | <a id="idea-440"></a>440 | Braille Visual Translator & Learning Chart | [Covered](../src/apps/braille-translator/meta.ts) — Covered by the shipped Braille translator | EN, VI in existing tool |
 | <a id="idea-441"></a>441 | International Phonetic Alphabet (IPA) Keyboard & Chart | [Covered](../src/apps/ipa-phonetic-keyboard-chart/meta.ts) — consonant/vowel trapezoid composer, Unicode & X-SAMPA converter | EN, VI |
-| <a id="idea-442"></a>442 | Kana (Hiragana/Katakana) & Hangul Character Trainer | Idea | Not built |
+| <a id="idea-442"></a>442 | Kana (Hiragana/Katakana) & Hangul Character Trainer | [Covered](../src/apps/kana-hangul-character-trainer/meta.ts) — Hiragana/Katakana/Hangul charts, canvas tracing, Unicode composer & mastery SVG | EN, VI |
 | <a id="idea-443"></a>443 | Romanization / Diacritics Stripper for Multilingual Text | [Covered](../src/apps/diacritics-stripper/meta.ts) — Covered by the shipped Diacritics Stripper | EN, VI in existing tool |
 | <a id="idea-444"></a>444 | LaTeX Equation Live Previewer & PNG/SVG Exporter | Idea | Not built |
 | <a id="idea-445"></a>445 | Truth Table Generator for Boolean Logic Expressions | Idea | Not built |
@@ -833,7 +841,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-491"></a>491 | vCard Digital Contact QR Code Generator | Idea | Not built |
 | <a id="idea-492"></a>492 | Barcode Generator (UPC, EAN-13, Code128, ISBN) | Idea | Not built |
 | <a id="idea-493"></a>493 | Webcam & Uploaded Image QR / Barcode Scanner (Local) | Idea | Not built |
-| <a id="idea-494"></a>494 | Minimalist Local-First Kanban Board (JSON Backup) | Idea | Not built |
+| <a id="idea-494"></a>494 | Minimalist Local-First Kanban Board (JSON Backup) | [Covered](../src/apps/local-kanban-board/meta.ts) — In-memory WIP-limited Kanban, drag/keyboard moves, JSON backup & flow chart SVG | EN, VI |
 | <a id="idea-495"></a>495 | Habit Streak Calendar & Contribution Heatmap (LocalStorage) | Idea | Not built |
 | <a id="idea-496"></a>496 | Eisenhower Priority Matrix Drag-and-Drop Board | Idea | Not built |
 | <a id="idea-497"></a>497 | Weighted Decision Matrix (Pros/Cons Scorer — URL-Shareable) | [Covered](../src/apps/decision-matrix/meta.ts) — Covered by the shipped Weighted decision matrix | EN, VI in existing tool |
