@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { css, initial, parseHash, serialize } from '../src/apps/css-box-shadow/shadow.ts';
+import { css, initial, parseHash, serialize, stateFromHash } from '../src/apps/css-box-shadow/shadow.ts';
 
 const link = (
   x: string,
@@ -43,4 +43,13 @@ test('uppercase hex colors are accepted and the default settings round-trip', ()
   assert.equal(parseHash(link('0', '0', '0', '0', '0', 'AABBCC'))?.color, '#AABBCC');
   assert.deepEqual(parseHash(serialize(initial)), initial);
   assert.equal(css(initial), '0px 12px 28px -6px rgb(16 42 67 / 24%)');
+});
+
+test('an empty fragment restores the defaults and a malformed link is flagged', () => {
+  assert.deepEqual(stateFromHash(''), { shadow: initial, invalid: false });
+  assert.deepEqual(stateFromHash(link('5', '-6', '0', '0', '50', 'AABBCC', '1')), {
+    shadow: { x: 5, y: -6, blur: 0, spread: 0, alpha: 50, color: '#AABBCC', inset: true },
+    invalid: false,
+  });
+  assert.deepEqual(stateFromHash('0,12,28'), { shadow: initial, invalid: true });
 });

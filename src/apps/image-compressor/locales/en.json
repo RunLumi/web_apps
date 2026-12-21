@@ -20,6 +20,7 @@
     "errorFormat": "Choose a JPEG, PNG or WebP up to 20 MB.",
     "errorEncode": "Cannot encode this image. Try JPEG output or a photo under 24 megapixels.",
     "errorEdge": "Use a whole number from 1 to 8192.",
+    "errorMegapixels": "This photo has more than 24 megapixels. Choose a smaller photo.",
     "dropPrompt": "Drop a photo here",
     "replaceImage": "Replace image",
     "chooseImage": "Choose image",

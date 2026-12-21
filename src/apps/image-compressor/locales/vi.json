@@ -20,6 +20,7 @@
     "errorFormat": "Chọn JPEG, PNG hoặc WebP tối đa 20 MB.",
     "errorEncode": "Không xử lý được ảnh. Thử xuất JPEG hoặc chọn ảnh dưới 24 triệu điểm ảnh.",
     "errorEdge": "Nhập số nguyên từ 1 đến 8192.",
+    "errorMegapixels": "Ảnh này vượt quá 24 triệu điểm ảnh. Hãy chọn một ảnh nhỏ hơn.",
     "dropPrompt": "Thả ảnh vào đây",
     "replaceImage": "Đổi ảnh",
     "chooseImage": "Chọn ảnh",

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { IconStack2 } from '@tabler/icons-react';
 import { Copy, Range } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
-import { css, dimensions, initial, parseHash, ranges, serialize, type Shadow } from './shadow';
+import { css, dimensions, initial, ranges, serialize, stateFromHash, type Shadow } from './shadow';
 
 export default function App({ ui, common }: AppProps) {
   const [s, set] = useState(initial);
@@ -14,11 +14,11 @@ export default function App({ ui, common }: AppProps) {
   };
 
   useEffect(() => {
+    // Going back to a URL with no fragment restores the defaults, not the last link's values.
     function load() {
-      if (!location.hash) return;
-      const next = parseHash(location.hash.slice(1));
-      setInvalid(!next);
-      set(next || initial);
+      const next = stateFromHash(location.hash.slice(1));
+      setInvalid(next.invalid);
+      set(next.shadow);
     }
     load();
     window.addEventListener('hashchange', load);
