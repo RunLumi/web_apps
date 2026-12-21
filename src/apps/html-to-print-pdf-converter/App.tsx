@@ -180,10 +180,9 @@ function renderInlineRuns(
         );
       case 'link':
         return (
-          <a
+          <span
             key={key}
-            href={run.href}
-            rel="noopener noreferrer"
+            title={run.href}
             style={{
               color: accentHex,
               textDecoration: 'underline',
@@ -191,7 +190,7 @@ function renderInlineRuns(
             }}
           >
             {renderInlineRuns(run.children, theme, accentHex, key)}
-          </a>
+          </span>
         );
     }
   });
