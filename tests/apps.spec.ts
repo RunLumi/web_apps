@@ -1868,7 +1868,7 @@ test('email subject spam checker renders 4-client inbox preview', async ({ page 
 test('svg path visualizer simplifier renders anatomy SVG and byte stats', async ({ page }) => {
   await open(page, '/svg-path-visualizer-simplifier');
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
-  await expect(page.locator('body')).toContainText('viewBox');
+  await expect(page.locator('body')).toContainText('Bounding');
 });
 test('ipa phonetic keyboard chart renders symbol composer and X-SAMPA', async ({ page }) => {
   await open(page, '/ipa-phonetic-keyboard-chart');
