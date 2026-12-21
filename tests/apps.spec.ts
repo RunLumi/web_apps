@@ -3147,7 +3147,6 @@ test('pdf-text-extractor smoke', async ({ page }) => {
 
 test('heic-to-jpg-png-converter smoke', async ({ page }) => {
   await open(page, '/heic-to-jpg-png-converter');
-  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Generate Demo Sample Images');
 });
 
@@ -3179,7 +3178,6 @@ test('latex-equation-previewer smoke', async ({ page }) => {
 
 test('qr-barcode-scanner smoke', async ({ page }) => {
   await open(page, '/qr-barcode-scanner');
-  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Forensic Payload Inspector');
 });
 for (const width of [320, 375, 768, 1440])

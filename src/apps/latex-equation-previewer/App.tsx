@@ -1,4 +1,3 @@
-import 'katex/dist/katex.min.css';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   IconAdjustments,
@@ -244,10 +243,10 @@ export default function App({ lang, ui, common }: AppProps<Record<string, string
         throwOnError: false,
         strict: 'ignore',
         trust: false,
-        output: 'htmlAndMathml',
+        output: 'mathml',
       });
       const hasErrorNode = Boolean(container.querySelector('.katex-error'));
-      const mathEl = container.querySelector('.katex-mathml math');
+      const mathEl = container.querySelector('math');
       setMathml(mathEl ? mathEl.outerHTML : '');
       setPreviewStatus(hasErrorNode ? 'syntax-warn' : 'ready');
     } catch {
@@ -732,6 +731,7 @@ export default function App({ lang, ui, common }: AppProps<Record<string, string
                 ref={previewContainerRef}
                 style={{
                   fontSize: `${Math.round(BOUNDS.baseFontSizePx * style.scale)}px`,
+                  fontFamily: "'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, serif",
                   lineHeight: 1.45,
                   direction: 'ltr',
                   display: katexEngine && previewStatus !== 'fallback' ? 'block' : 'none',
