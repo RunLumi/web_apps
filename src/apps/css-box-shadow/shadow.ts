@@ -16,6 +16,12 @@ export function parseHash(hash: string): Shadow | null {
   }
   return s;
 }
+/** An empty fragment means the defaults. A malformed link shows the defaults and is flagged. */
+export function stateFromHash(hash: string): { shadow: Shadow; invalid: boolean } {
+  if (!hash) return { shadow: initial, invalid: false };
+  const shadow = parseHash(hash);
+  return shadow ? { shadow, invalid: false } : { shadow: initial, invalid: true };
+}
 export function css(s: Shadow) {
   const rgb = [1, 3, 5].map((i) => parseInt(s.color.slice(i, i + 2), 16)).join(' ');
   return (

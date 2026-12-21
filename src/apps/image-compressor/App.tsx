@@ -6,6 +6,9 @@ import type { AppProps } from '../../lib/model';
 
 type Result = { url: string; bytes: number; width: number; height: number; original: string };
 
+// Photos above this many pixels are refused before any canvas is allocated.
+const maxPixels = 24000000;
+
 export default function App({ lang, ui }: AppProps) {
   const [file, setFile] = useState<File>();
   const [over, setOver] = useState(false);
@@ -28,11 +31,13 @@ export default function App({ lang, ui }: AppProps) {
     let output = '';
     const timer = setTimeout(async () => {
       let bmp: ImageBitmap | undefined;
+      let tooLarge = false;
       try {
         bmp = await createImageBitmap(file);
         if (cancelled) return;
         const original = bmp.width + ' × ' + bmp.height;
-        if (bmp.width * bmp.height > 24000000) throw new Error();
+        tooLarge = bmp.width * bmp.height > maxPixels;
+        if (tooLarge) throw new Error();
         const scale = Math.min(1, +edge / Math.max(bmp.width, bmp.height));
         const canvas = document.createElement('canvas');
         const width = (canvas.width = Math.max(1, Math.round(bmp.width * scale)));
@@ -54,7 +59,7 @@ export default function App({ lang, ui }: AppProps) {
         output = URL.createObjectURL(blob);
         setResult({ url: output, bytes: blob.size, width, height, original });
       } catch {
-        if (!cancelled) setError(ui.errorEncode);
+        if (!cancelled) setError(tooLarge ? ui.errorMegapixels : ui.errorEncode);
       } finally {
         bmp?.close();
       }
@@ -64,7 +69,7 @@ export default function App({ lang, ui }: AppProps) {
       clearTimeout(timer);
       if (output) URL.revokeObjectURL(output);
     };
-  }, [file, format, quality, edge, valid, ui.errorFormat, ui.errorEncode]);
+  }, [file, format, quality, edge, valid, ui.errorFormat, ui.errorEncode, ui.errorMegapixels]);
 
   return (
     <div className="split">
