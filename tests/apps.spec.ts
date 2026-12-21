@@ -2917,6 +2917,51 @@ test('base64-to-image-decoder smoke', async ({ page }) => {
   await open(page, '/base64-to-image-decoder');
   await expect(page.locator('body')).toContainText('7716C6F7');
 });
+
+test('unit-economics-calculator smoke', async ({ page }) => {
+  await open(page, '/unit-economics-calculator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Per-unit Gross-to-CM3 waterfall');
+});
+
+test('pricing-tier-revenue-simulator smoke', async ({ page }) => {
+  await open(page, '/pricing-tier-revenue-simulator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Pricing tier matrix');
+});
+
+test('moving-truck-box-estimator smoke', async ({ page }) => {
+  await open(page, '/moving-truck-box-estimator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Truck & van load capacity visualizer');
+});
+
+test('pdf-page-deleter smoke', async ({ page }) => {
+  await open(page, '/pdf-page-deleter');
+  await expect(page.locator('body')).toContainText('Load 10-Page Demo PDF');
+});
+
+test('instagram-grid-splitter smoke', async ({ page }) => {
+  await open(page, '/instagram-grid-splitter');
+  await expect(page.locator('body')).toContainText('Instagram profile grid preview');
+});
+
+test('habit-streak-heatmap smoke', async ({ page }) => {
+  await open(page, '/habit-streak-heatmap');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('52-week combined heatmap');
+});
+
+test('tabletop-initiative-tracker smoke', async ({ page }) => {
+  await open(page, '/tabletop-initiative-tracker');
+  await expect(page.locator('body')).toContainText('Aria Stormwind');
+});
+
+test('cashflow-runway-sheet smoke', async ({ page }) => {
+  await open(page, '/cashflow-runway-sheet');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Cash balance & runway curve');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);
