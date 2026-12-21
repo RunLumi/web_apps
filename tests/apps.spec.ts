@@ -2829,6 +2829,51 @@ test('viewport-breakpoint-previewer smoke', async ({ page }) => {
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Interactive breakpoint ruler (0–1920px)');
 });
+
+test('pdf-margin-cropper smoke', async ({ page }) => {
+  await open(page, '/pdf-margin-cropper');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Live page box visualizer');
+});
+
+test('event-countdown-timer smoke', async ({ page }) => {
+  await open(page, '/event-countdown-timer');
+  await expect(page.locator('body')).toContainText('New Year 2027');
+});
+
+test('ovulation-cycle-calendar smoke', async ({ page }) => {
+  await open(page, '/ovulation-cycle-calendar');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('100% Private In-Memory Session');
+});
+
+test('contractor-timesheet-pdf-maker smoke', async ({ page }) => {
+  await open(page, '/contractor-timesheet-pdf-maker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('$4,423.75');
+});
+
+test('vcard-qr-code-generator smoke', async ({ page }) => {
+  await open(page, '/vcard-qr-code-generator');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('Maya Lin');
+});
+
+test('baby-growth-percentile-tracker smoke', async ({ page }) => {
+  await open(page, '/baby-growth-percentile-tracker');
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator('body')).toContainText('P58.5');
+});
+
+test('touch-digitizer-tester smoke', async ({ page }) => {
+  await open(page, '/touch-digitizer-tester');
+  await expect(page.locator('body')).toContainText('Dead-Zone Grid');
+});
+
+test('country-capital-geography-quiz smoke', async ({ page }) => {
+  await open(page, '/country-capital-geography-quiz');
+  await expect(page.locator('body')).toContainText('Country → Capital');
+});
 for (const width of [320, 375, 768, 1440])
   test('layout and hydration ' + width + 'px, both languages', async ({ page, request }) => {
     test.setTimeout(120000);

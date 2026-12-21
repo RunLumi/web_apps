@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 412 |
+| Published apps | 420 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 412 |
-| Ideas without a mapped shipped app | 88 |
+| Ideas related to shipped apps | 420 |
+| Ideas without a mapped shipped app | 80 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -439,6 +439,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Printable rent receipt generator | [/rent-receipt-generator](https://runlumi.app/webapps/rent-receipt-generator) · [manifest](../src/apps/rent-receipt-generator/meta.ts) | PDF & documents | Published | EN, VI | [#40](#idea-40) |
 | Audio volume booster & normalizer | [/audio-volume-normalizer](https://runlumi.app/webapps/audio-volume-normalizer) · [manifest](../src/apps/audio-volume-normalizer/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#104](#idea-104) |
 | Responsive viewport breakpoint previewer | [/viewport-breakpoint-previewer](https://runlumi.app/webapps/viewport-breakpoint-previewer) · [manifest](../src/apps/viewport-breakpoint-previewer/meta.ts) | Design & CSS | Published | EN, VI | [#234](#idea-234) |
+| Crop PDF margins (single or bulk) | [/pdf-margin-cropper](https://runlumi.app/webapps/pdf-margin-cropper) · [manifest](../src/apps/pdf-margin-cropper/meta.ts) | PDF & documents | Published | EN, VI | [#15](#idea-15) |
+| Visual event countdown timer | [/event-countdown-timer](https://runlumi.app/webapps/event-countdown-timer) · [manifest](../src/apps/event-countdown-timer/meta.ts) | Timers & productivity | Published | EN, VI | [#482](#idea-482) |
+| Ovulation & cycle calendar | [/ovulation-cycle-calendar](https://runlumi.app/webapps/ovulation-cycle-calendar) · [manifest](../src/apps/ovulation-cycle-calendar/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#367](#idea-367) |
+| Contractor timesheet PDF maker | [/contractor-timesheet-pdf-maker](https://runlumi.app/webapps/contractor-timesheet-pdf-maker) · [manifest](../src/apps/contractor-timesheet-pdf-maker/meta.ts) | PDF & documents | Published | EN, VI | [#43](#idea-43) |
+| vCard digital contact QR generator | [/vcard-qr-code-generator](https://runlumi.app/webapps/vcard-qr-code-generator) · [manifest](../src/apps/vcard-qr-code-generator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#491](#idea-491) |
+| Baby growth percentile tracker | [/baby-growth-percentile-tracker](https://runlumi.app/webapps/baby-growth-percentile-tracker) · [manifest](../src/apps/baby-growth-percentile-tracker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#368](#idea-368) |
+| Touch & multi-touch digitizer tester | [/touch-digitizer-tester](https://runlumi.app/webapps/touch-digitizer-tester) · [manifest](../src/apps/touch-digitizer-tester/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#463](#idea-463) |
+| Country & capital geography quiz | [/country-capital-geography-quiz](https://runlumi.app/webapps/country-capital-geography-quiz) · [manifest](../src/apps/country-capital-geography-quiz/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#439](#idea-439) |
 
 ## Idea backlog
 
@@ -469,7 +477,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-12"></a>12 | Add Custom Text or Logo Watermark to PDF | [Covered](../src/apps/pdf-watermark-tool/meta.ts) — lazy pdf-lib text/logo watermark, diagonal/tiled/9-point & SVG preview | EN, VI |
 | <a id="idea-13"></a>13 | Flatten PDF Form Fields | Idea | Not built |
 | <a id="idea-14"></a>14 | Redact & Black Out Sensitive Text in PDF | Idea | Not built |
-| <a id="idea-15"></a>15 | Crop PDF Margins (Single or Bulk) | Idea | Not built |
+| <a id="idea-15"></a>15 | Crop PDF Margins (Single or Bulk) | [Covered](../src/apps/pdf-margin-cropper/meta.ts) — `pt`/`mm`/`in`/`%`, mirror odd/even gutters, 4-page demo PDF, CropBox/MediaBox modes, interactive SVG visualizer | EN, VI |
 | <a id="idea-16"></a>16 | Resize PDF to A4 / US Letter | [Covered](../src/apps/pdf-page-resizer/meta.ts) — lazy `pdf-lib` page resizer supporting A4/Letter/Legal/A3/A5/Tabloid/B5/custom, fit modes, margins, and SVG preview | EN, VI |
 | <a id="idea-17"></a>17 | Invert PDF Colors (Dark Mode for Printing/Reading) | Idea | Not built |
 | <a id="idea-18"></a>18 | Convert Color PDF to Grayscale / Black & White | Idea | Not built |
@@ -497,7 +505,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-40"></a>40 | Printable Rent Receipt Generator | [Covered](../src/apps/rent-receipt-generator/meta.ts) — 1×/2× half-sheet duplicate PDF, line items & balance tracking, EN/VI amount in words, 3 styles, 7 currencies | EN, VI |
 | <a id="idea-41"></a>41 | Bill of Sale Form & PDF Generator | [Covered](../src/apps/bill-of-sale-pdf-generator/meta.ts) — 5 transaction templates, legal amount-to-words, canvas signatures & lazy vector pdf-lib | EN, VI |
 | <a id="idea-42"></a>42 | Non-Disclosure Agreement (NDA) Template Filler | [Covered](../src/apps/nda-template-pdf-generator/meta.ts) — Mutual/One-Way NDA clause builder, canvas signatures & lazy vector pdf-lib export | EN, VI |
-| <a id="idea-43"></a>43 | Contractor W-9 / Simple Timesheet PDF Maker | Idea | Not built |
+| <a id="idea-43"></a>43 | Contractor W-9 / Simple Timesheet PDF Maker | [Covered](../src/apps/contractor-timesheet-pdf-maker/meta.ts) — billing timesheet PDF (optional masked Tax ID note, not IRS W-9), ISO-week OT, daily hours SVG, CSV/print | EN, VI |
 | <a id="idea-44"></a>44 | Printable Calendar PDF Generator (Monthly/Yearly) | [Covered](../src/apps/printable-calendar-generator/meta.ts) — Covered by the shipped Printable calendar PDF generator | EN, VI in existing tool |
 | <a id="idea-45"></a>45 | Custom Graph Paper & Dot Grid PDF Generator | [Covered](../src/apps/graph-paper-pdf/meta.ts) — Covered by the shipped printable graph paper & dot grid PDF generator (lazy `pdf-lib`, 5 patterns incl. isometric/hex, A4/Letter/A5/Legal & live SVG preview). | EN, VI in existing tool |
 | <a id="idea-46"></a>46 | Printable Music Staff / Guitar Tab Sheet Maker | [Covered](../src/apps/music-staff-tab-sheet-maker/meta.ts) — 8 vector PDF templates (Treble, Bass, Grand, TAB, Drum, Chords) | EN, VI |
@@ -856,8 +864,8 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-364"></a>364 | Caffeine Half-Life & Cutoff Time Visualizer | [Covered](../src/apps/caffeine-half-life-calculator/meta.ts) — absorption-onset & bolus decay, 6 metabolizer profiles, 12 beverages, interactive 48h curve SVG, last-safe-cup solver | EN, VI |
 | <a id="idea-365"></a>365 | Alcohol BAC Rough Estimator & Sober-Time Reference | [Covered](../src/apps/blood-alcohol-bac-estimator/meta.ts) — Widmark & Watson TBW models, meal curve, legal limit table & clearance band SVG | EN, VI |
 | <a id="idea-366"></a>366 | Pregnancy Due Date & Trimester Milestone Calculator | [Covered](../src/apps/pregnancy-due-date-calculator/meta.ts) — LMP/Conception/IVF/Ultrasound modes, 15 milestones, fetal growth SVG & .ics export | EN, VI |
-| <a id="idea-367"></a>367 | Ovulation & Cycle Calendar (100% Local Private) | Idea | Not built |
-| <a id="idea-368"></a>368 | Baby Growth Percentile Reference Tracker | Idea | Not built |
+| <a id="idea-367"></a>367 | Ovulation & Cycle Calendar (100% Local Private) | [Covered](../src/apps/ovulation-cycle-calendar/meta.ts) — private in-memory UTC projection, multi-cycle average, phase wheel SVG, 3-mo calendar, discreet `.ics` export | EN, VI |
+| <a id="idea-368"></a>368 | Baby Growth Percentile Reference Tracker | [Covered](../src/apps/baby-growth-percentile-tracker/meta.ts) — WHO 0–24 mo LMS Z-score & percentiles, Boys/Girls weight/length/head, P3–P97 curve SVG, JSON/CSV backup | EN, VI |
 | <a id="idea-369"></a>369 | Dog & Cat Age to Human Years Calculator | [Covered](../src/apps/pet-age-human-years-calculator/meta.ts) — AAHA size-adjusted dog, UCSD DNA formula, AAFP cat stages & aging curve SVGs | EN, VI |
 | <a id="idea-370"></a>370 | Pet Daily Calorie & Kibble Portion Calculator | [Covered](../src/apps/pet-calorie-kibble-calculator/meta.ts) — AAHA/WSAVA RER/MER for dogs & cats, wet+dry mixer, 10% treat rule, cost/bag estimator, 7-day transition | EN, VI |
 | <a id="idea-371"></a>371 | Sourdough Baker's Percentage & Hydration Calculator | [Covered](../src/apps/sourdough-calculator/meta.ts) — Covered by the shipped sourdough baker's percentage calculator (starter flour/water accounting, blend split & levain build ratio). | EN, VI in existing tool |
@@ -933,7 +941,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-436"></a>436 | Code Typing Speed Test (JS/Python/Rust Snippets) | [Covered](../src/apps/code-typing-speed-test/meta.ts) — 18 curated snippets in 6 languages, auto-indent, WPM sparkline & weak-key heatmap | EN, VI |
 | <a id="idea-437"></a>437 | Mental Math Speed Drill (Customizable Operations) | [Covered](../src/apps/mental-math-speed-drill/meta.ts) — Seedable Zetamac-style arithmetic drill, auto-submit, weak-spot retry & SVG chart | EN, VI |
 | <a id="idea-438"></a>438 | Multiplication Table & Times-Table Quiz Trainer | [Covered](../src/apps/multiplication-table-trainer/meta.ts) — 1–20 heatmap explorer, dot-array SVG, print worksheet, timed/typed/MCQ quiz, missed-facts review | EN, VI |
-| <a id="idea-439"></a>439 | Blind Map / Country & Capital Geography Quiz | Idea | Not built |
+| <a id="idea-439"></a>439 | Blind Map / Country & Capital Geography Quiz | [Covered](../src/apps/country-capital-geography-quiz/meta.ts) — 96 countries / 6 continents, blind equirectangular pin SVG, fuzzy type-in & MCQ, missed review, atlas | EN, VI |
 | <a id="idea-440"></a>440 | Braille Visual Translator & Learning Chart | [Covered](../src/apps/braille-translator/meta.ts) — Covered by the shipped Braille translator | EN, VI in existing tool |
 | <a id="idea-441"></a>441 | International Phonetic Alphabet (IPA) Keyboard & Chart | [Covered](../src/apps/ipa-phonetic-keyboard-chart/meta.ts) — consonant/vowel trapezoid composer, Unicode & X-SAMPA converter | EN, VI |
 | <a id="idea-442"></a>442 | Kana (Hiragana/Katakana) & Hangul Character Trainer | [Covered](../src/apps/kana-hangul-character-trainer/meta.ts) — Hiragana/Katakana/Hangul charts, canvas tracing, Unicode composer & mastery SVG | EN, VI |
@@ -962,7 +970,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-460"></a>460 | Monitor Dead Pixel & Backlight Bleed Fullscreen Tester | [Covered](../src/apps/monitor-pixel-bleed-tester/meta.ts) — 12-pattern fullscreen QA suite, 3×3 defect map & report export | EN, VI |
 | <a id="idea-461"></a>461 | Screen Refresh Rate (Hz) & Frame Skipping Visual Test | [Covered](../src/apps/screen-refresh-rate-tester/meta.ts) — rAF Hz/jitter/drop analyzer, canvas motion clarity bench & telemetry SVG graph | EN, VI |
 | <a id="idea-462"></a>462 | Screen Resolution, Viewport & Pixel Density (PPI) Detector | [Covered](../src/apps/viewport-ppi-resolution-detector/meta.ts) — Live viewport/DPR/gamut/breakpoint telemetry, Retina PPI math & frame comparison SVG | EN, VI |
-| <a id="idea-463"></a>463 | Browser Touch & Multi-Touch Digitizer Tester | Idea | Not built |
+| <a id="idea-463"></a>463 | Browser Touch & Multi-Touch Digitizer Tester | [Covered](../src/apps/touch-digitizer-tester/meta.ts) — dead-zone grid (Bresenham), 12-pointer pinch tracker, ghost-touch monitor, Hz trail canvas, JSON report | EN, VI |
 | <a id="idea-464"></a>464 | Chess Clock / Two-Player Board Game Timer (Fischer/Bronstein) | [Covered](../src/apps/chess-clock/meta.ts) — Covered by the shipped two-player chess clock (Fischer increment, Bronstein & Simple Delay, Web Audio click, keyboard shortcuts & 6 presets). | EN, VI in existing tool |
 | <a id="idea-465"></a>465 | RPG Polyhedral Dice Roller (d4–d100 + Modifiers & History) | [Covered](../src/apps/dice-roller/meta.ts) — Covered by the shipped RPG dice roller | EN, VI in existing tool |
 | <a id="idea-466"></a>466 | Tabletop Initiative & Combat Turn Tracker (LocalStorage) | Idea | Not built |
@@ -981,7 +989,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-479"></a>479 | Aesthetic Pomodoro Timer with Task List (LocalStorage) | [Related](../src/apps/focus-timer/meta.ts) — Related; focus/break timer exists, task list and persistence remain unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-480"></a>480 | HIIT / Tabata Interval Workout Timer with Beeps | [Covered](../src/apps/hiit-tabata-interval-timer/meta.ts) — Drift-free ring & timeline SVGs, Web Audio beeps, 6 presets & JSON export | EN, VI |
 | <a id="idea-481"></a>481 | Multi-Stopwatch & Lap Split Recorder (CSV Export) | [Covered](../src/apps/multi-stopwatch-lap-recorder/meta.ts) — 8 monotonic stopwatches, lap stats, SVG chart & CSV | EN, VI |
-| <a id="idea-482"></a>482 | Visual Countdown Timer to Shareable URL Event Date | Idea | Not built |
+| <a id="idea-482"></a>482 | Visual Countdown Timer to Shareable URL Event Date | [Covered](../src/apps/event-countdown-timer/meta.ts) — countdown/count-up, URL hash sharing, radial rings/flip/poster styles, DST-safe IANA tz, `.ics` export | EN, VI |
 | <a id="idea-483"></a>483 | Age Calculator (Exact Years, Months, Days & Next Birthday) | [Covered](../src/apps/exact-age-calculator/meta.ts) — DST-proof Y/M/D, leap policy, 10k-day milestones & planets | EN, VI |
 | <a id="idea-484"></a>484 | Working / Business Days Between Two Dates Calculator | [Covered](../src/apps/business-days-calculator/meta.ts) — Covered by the shipped Business days calculator | EN, VI in existing tool |
 | <a id="idea-485"></a>485 | Add or Subtract Days/Weeks/Months Date Calculator | [Covered](../src/apps/date-add-subtract-calculator/meta.ts) — DST-proof compound, business days & multi-step chain calculator | EN, VI |
@@ -990,7 +998,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-488"></a>488 | Timecard & Weekly Hours Worked Calculator (with Lunch Deductions) | [Covered](../src/apps/timecard-calculator/meta.ts) — Covered by the shipped weekly timecard calculator (lunch breaks, overnight shifts, rounding, overtime 1.5× & CSV export). | EN, VI in existing tool |
 | <a id="idea-489"></a>489 | Static QR Code Generator (URL, Text, Email, SMS — SVG/PNG) | [Covered](../src/apps/qr-code-generator-svg-png/meta.ts) — Spec-exact ISO 18004 v1–15 encoder, 6 payload builders, WCAG check, logo & SVG/PNG | EN, VI |
 | <a id="idea-490"></a>490 | Printable Wi-Fi Login QR Code Card Maker | [Covered](../src/apps/wifi-qr-card-maker/meta.ts) — pure-TS ISO/IEC 18004 QR encoder, exact Wi-Fi URI escaping, 5 printable templates, 1×/2×/4× sheets, SVG/PNG export | EN, VI |
-| <a id="idea-491"></a>491 | vCard Digital Contact QR Code Generator | Idea | Not built |
+| <a id="idea-491"></a>491 | vCard Digital Contact QR Code Generator | [Covered](../src/apps/vcard-qr-code-generator/meta.ts) — pure-TS ISO/IEC 18004 QR encoder (V1–15), vCard 3.0/4.0 escaping & folding, 5 card themes, `.vcf`/SVG/PNG | EN, VI |
 | <a id="idea-492"></a>492 | Barcode Generator (UPC, EAN-13, Code128, ISBN) | [Covered](../src/apps/barcode-generator-svg-png/meta.ts) — Zero-dep Code128/EAN-13/EAN-8/UPC-A/ISBN-13/Code39/ITF-14 SVG+PNG & batch sheet | EN, VI |
 | <a id="idea-493"></a>493 | Webcam & Uploaded Image QR / Barcode Scanner (Local) | Idea | Not built |
 | <a id="idea-494"></a>494 | Minimalist Local-First Kanban Board (JSON Backup) | [Covered](../src/apps/local-kanban-board/meta.ts) — In-memory WIP-limited Kanban, drag/keyboard moves, JSON backup & flow chart SVG | EN, VI |
