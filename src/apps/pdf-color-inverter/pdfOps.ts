@@ -100,22 +100,21 @@ function classifyError(err: unknown): PdfOpsError {
   return new PdfOpsError('failed', 'Unable to process PDF.');
 }
 
-async function openPdfProxy(sourceBytes: Uint8Array): Promise<PdfjsDocumentProxy> {
+async function openPdfTask(sourceBytes: Uint8Array) {
   const pdfjsLib = await loadPdfjs();
   // Always clone bytes before handing them to PDF.js because worker transfer can detach the buffer.
   const cloned = new Uint8Array(sourceBytes);
-  const task = pdfjsLib.getDocument({
+  return pdfjsLib.getDocument({
     data: cloned,
     useSystemFonts: true,
-    isEvalSupported: false,
   });
-  return task.promise;
 }
 
 export async function inspectPdfBytes(sourceBytes: Uint8Array): Promise<LoadedPdfSummary> {
-  const holder: { doc: PdfjsDocumentProxy | null } = { doc: null };
+  const holder: { task: Awaited<ReturnType<typeof openPdfTask>> | null; doc: PdfjsDocumentProxy | null } = { task: null, doc: null };
   try {
-    holder.doc = await openPdfProxy(sourceBytes);
+    holder.task = await openPdfTask(sourceBytes);
+    holder.doc = await holder.task.promise;
     const pageCount = holder.doc.numPages;
     if (!Number.isInteger(pageCount) || pageCount < 1) {
       throw new PdfOpsError('corrupt', 'PDF contains no readable pages.');
@@ -135,9 +134,9 @@ export async function inspectPdfBytes(sourceBytes: Uint8Array): Promise<LoadedPd
   } catch (err) {
     throw classifyError(err);
   } finally {
-    if (holder.doc) {
+    if (holder.task) {
       try {
-        await holder.doc.destroy();
+        await holder.task.destroy();
       } catch {
         // Ignore cleanup errors.
       }
@@ -197,9 +196,10 @@ export async function renderPreviewPage(
   pageNumber: number,
   maxDimensionPx = 1040,
 ): Promise<RenderedPageBuffer> {
-  const holder: { doc: PdfjsDocumentProxy | null } = { doc: null };
+  const holder: { task: Awaited<ReturnType<typeof openPdfTask>> | null; doc: PdfjsDocumentProxy | null } = { task: null, doc: null };
   try {
-    holder.doc = await openPdfProxy(sourceBytes);
+    holder.task = await openPdfTask(sourceBytes);
+    holder.doc = await holder.task.promise;
     const clampedPage = Math.max(1, Math.min(holder.doc.numPages, Math.floor(pageNumber)));
     const page = await holder.doc.getPage(clampedPage);
     const baseViewport = page.getViewport({ scale: 1 });
@@ -209,9 +209,9 @@ export async function renderPreviewPage(
   } catch (err) {
     throw classifyError(err);
   } finally {
-    if (holder.doc) {
+    if (holder.task) {
       try {
-        await holder.doc.destroy();
+        await holder.task.destroy();
       } catch {
         // Ignore cleanup errors.
       }
@@ -276,9 +276,10 @@ export async function exportInvertedPdf(
   jpegQuality: number,
   onProgress?: (current: number, total: number, pageNumber: number) => void,
 ): Promise<ExportPdfResult> {
-  const holder: { doc: PdfjsDocumentProxy | null } = { doc: null };
+  const holder: { task: Awaited<ReturnType<typeof openPdfTask>> | null; doc: PdfjsDocumentProxy | null } = { task: null, doc: null };
   try {
-    holder.doc = await openPdfProxy(sourceBytes);
+    holder.task = await openPdfTask(sourceBytes);
+    holder.doc = await holder.task.promise;
     const { PDFDocument } = await import('pdf-lib');
     const outDoc = await PDFDocument.create();
 
@@ -353,9 +354,9 @@ export async function exportInvertedPdf(
   } catch (err) {
     throw classifyError(err);
   } finally {
-    if (holder.doc) {
+    if (holder.task) {
       try {
-        await holder.doc.destroy();
+        await holder.task.destroy();
       } catch {
         // Ignore cleanup errors.
       }

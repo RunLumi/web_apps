@@ -105,10 +105,9 @@ export async function renderPdfToPages(
     const loadingTask = pdfjs.getDocument({
       data: cloned,
       useSystemFonts: true,
-      isEvalSupported: false,
     });
+    docState.task = loadingTask;
     const pdfDoc = await loadingTask.promise;
-    docState.task = pdfDoc;
 
     const totalPages = pdfDoc.numPages;
     if (totalPages < 1) {

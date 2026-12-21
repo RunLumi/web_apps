@@ -100,18 +100,17 @@ export async function inspectPdfMetadata(bytes: Uint8Array): Promise<PdfDocument
   assertValidPdfHeader(bytes);
   const pdfjs = await loadPdfJs();
   const safeBytes = new Uint8Array(bytes);
-  const docState: { doc: Awaited<ReturnType<typeof pdfjs.getDocument>['promise']> | null } = {
-    doc: null,
+  const docState: { task: ReturnType<typeof pdfjs.getDocument> | null } = {
+    task: null,
   };
 
   try {
     const task = pdfjs.getDocument({
       data: safeBytes,
-      isEvalSupported: false,
       useSystemFonts: true,
     });
+    docState.task = task;
     const doc = await task.promise;
-    docState.doc = doc;
     if (doc.numPages <= 0) {
       throw new PdfOperationError('corrupt');
     }
@@ -129,8 +128,8 @@ export async function inspectPdfMetadata(bytes: Uint8Array): Promise<PdfDocument
   } catch (err) {
     throw classifyPdfJsError(err);
   } finally {
-    if (docState.doc) {
-      await docState.doc.destroy().catch(() => {});
+    if (docState.task) {
+      await docState.task.destroy().catch(() => {});
     }
   }
 }
@@ -144,18 +143,17 @@ export async function renderPdfPagesToColorBuffers(
   assertValidPdfHeader(bytes);
   const pdfjs = await loadPdfJs();
   const safeBytes = new Uint8Array(bytes);
-  const docState: { doc: Awaited<ReturnType<typeof pdfjs.getDocument>['promise']> | null } = {
-    doc: null,
+  const docState: { task: ReturnType<typeof pdfjs.getDocument> | null } = {
+    task: null,
   };
 
   try {
     const task = pdfjs.getDocument({
       data: safeBytes,
-      isEvalSupported: false,
       useSystemFonts: true,
     });
+    docState.task = task;
     const doc = await task.promise;
-    docState.doc = doc;
 
     const validNumbers = pageNumbers.filter((n) => n >= 1 && n <= doc.numPages);
     const rendered: RenderedColorPage[] = [];
@@ -212,8 +210,8 @@ export async function renderPdfPagesToColorBuffers(
   } catch (err) {
     throw classifyPdfJsError(err);
   } finally {
-    if (docState.doc) {
-      await docState.doc.destroy().catch(() => {});
+    if (docState.task) {
+      await docState.task.destroy().catch(() => {});
     }
   }
 }
