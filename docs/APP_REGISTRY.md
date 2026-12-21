@@ -6,11 +6,11 @@ A planning inventory of shipped tools and the 500 ideas supplied for considerati
 
 | Measure | Count |
 | --- | ---: |
-| Published apps | 388 |
+| Published apps | 396 |
 | Draft app manifests | 0 |
 | Submitted ideas | 500 |
-| Ideas related to shipped apps | 388 |
-| Ideas without a mapped shipped app | 112 |
+| Ideas related to shipped apps | 396 |
+| Ideas without a mapped shipped app | 104 |
 
 An idea is not a commitment or proof of demand. Eight related ideas are mapped below; only one is marked covered at its stated scope. The others are partial overlaps and require a scope check. Do not add the idea and app counts together as a count of distinct products.
 
@@ -415,6 +415,14 @@ An idea is not a commitment or proof of demand. Eight related ideas are mapped b
 | Audio waveform / spectrum image exporter | [/audio-waveform-image-exporter](https://runlumi.app/webapps/audio-waveform-image-exporter) · [manifest](../src/apps/audio-waveform-image-exporter/meta.ts) | Audio, video & subtitles | Published | EN, VI | [#138](#idea-138) |
 | Tip & group restaurant bill splitter | [/restaurant-bill-tip-splitter](https://runlumi.app/webapps/restaurant-bill-tip-splitter) · [manifest](../src/apps/restaurant-bill-tip-splitter/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#340](#idea-340) |
 | Alignment chart (3×3) image maker | [/alignment-chart-maker](https://runlumi.app/webapps/alignment-chart-maker) · [manifest](../src/apps/alignment-chart-maker/meta.ts) | Images & graphics | Published | EN, VI | [#95](#idea-95) |
+| App Store & Play net revenue calculator | [/app-store-net-revenue-calculator](https://runlumi.app/webapps/app-store-net-revenue-calculator) · [manifest](../src/apps/app-store-net-revenue-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#333](#idea-333) |
+| Golden ratio layout calculator | [/golden-ratio-layout-calculator](https://runlumi.app/webapps/golden-ratio-layout-calculator) · [manifest](../src/apps/golden-ratio-layout-calculator/meta.ts) | Design & CSS | Published | EN, VI | [#235](#idea-235) |
+| Accessible focus ring & button tester | [/focus-ring-button-state-tester](https://runlumi.app/webapps/focus-ring-button-state-tester) · [manifest](../src/apps/focus-ring-button-state-tester/meta.ts) | Design & CSS | Published | EN, VI | [#242](#idea-242) |
+| College semester & cumulative GPA | [/college-gpa-calculator](https://runlumi.app/webapps/college-gpa-calculator) · [manifest](../src/apps/college-gpa-calculator/meta.ts) | Calculators & math | Published | EN, VI | [#402](#idea-402) |
+| Caffeine half-life & cutoff visualizer | [/caffeine-half-life-calculator](https://runlumi.app/webapps/caffeine-half-life-calculator) · [manifest](../src/apps/caffeine-half-life-calculator/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#364](#idea-364) |
+| Image stitcher & combiner | [/image-stitcher-combiner](https://runlumi.app/webapps/image-stitcher-combiner) · [manifest](../src/apps/image-stitcher-combiner/meta.ts) | Images & graphics | Published | EN, VI | [#69](#idea-69) |
+| WebP to PNG / JPG batch converter | [/webp-batch-converter](https://runlumi.app/webapps/webp-batch-converter) · [manifest](../src/apps/webp-batch-converter/meta.ts) | Unit & time converters | Published | EN, VI | [#53](#idea-53) |
+| Printable Wi-Fi QR card maker | [/wifi-qr-card-maker](https://runlumi.app/webapps/wifi-qr-card-maker) · [manifest](../src/apps/wifi-qr-card-maker/meta.ts) | Everyday & lifestyle | Published | EN, VI | [#490](#idea-490) |
 
 ## Idea backlog
 
@@ -488,7 +496,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ---: | --- | --- | --- |
 | <a id="idea-51"></a>51 | Bulk Image Compressor (JPG/PNG/WebP) | [Related](../src/apps/image-compressor/meta.ts) — Related; single-image JPEG/WebP export exists, batch remains unbuilt | EN, VI in existing tool; remainder not built |
 | <a id="idea-52"></a>52 | HEIC to JPG / PNG Offline Converter | Idea | Not built |
-| <a id="idea-53"></a>53 | WebP to PNG / JPG Batch Converter | Idea | Not built |
+| <a id="idea-53"></a>53 | WebP to PNG / JPG Batch Converter | [Covered](../src/apps/webp-batch-converter/meta.ts) — local batch WebP/PNG/JPG converter, alpha matte flattening, 5 resize modes, pure-TS CRC-32 stored ZIP download | EN, VI |
 | <a id="idea-54"></a>54 | AVIF to JPG / PNG Converter | Idea | Not built |
 | <a id="idea-55"></a>55 | PNG to Transparent ICO / Favicon Pack Generator | Idea | Not built |
 | <a id="idea-56"></a>56 | Bulk Image Resizer by Pixels or Percentage | [Covered](../src/apps/bulk-image-resizer/meta.ts) — 6 resize modes, upscale guard, step-halving downscaler, savings SVG & pure-TS ZIP export | EN, VI |
@@ -504,7 +512,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-66"></a>66 | Blur Faces / Pixelate Sensitive Areas in Screenshots | [Covered](../src/apps/screenshot-redact-blur-tool/meta.ts) — Irreversible pixelate/box-blur/solid/scramble RGBA redaction & EXIF-free export | EN, VI |
 | <a id="idea-67"></a>67 | Code & App Screenshot Beautifier (Background + Shadow) | [Covered](../src/apps/screenshot-beautifier/meta.ts) — Canvas mockup studio with Ctrl+V paste, chrome & 2× PNG | EN, VI |
 | <a id="idea-68"></a>68 | Browser & Phone Frame Mockup Generator | [Covered](../src/apps/browser-phone-mockup-generator/meta.ts) — 6 device frames, 8 gradient backdrops, procedural UI demo & 1x/2x/3x local export | EN, VI |
-| <a id="idea-69"></a>69 | Combine Multiple Images Vertically or Horizontally | Idea | Not built |
+| <a id="idea-69"></a>69 | Combine Multiple Images Vertically or Horizontally | [Covered](../src/apps/image-stitcher-combiner/meta.ts) — local Canvas vertical/horizontal/grid stitcher, 5 sizing strategies, gap/padding/radius/dividers, PNG/JPEG/WebP export | EN, VI |
 | <a id="idea-70"></a>70 | Photo Collage Grid Maker (No Watermark) | [Covered](../src/apps/photo-collage-grid-maker/meta.ts) — 14 layouts (2–6 photos), drag-to-pan cell editor, caption bar & 3000px watermark-free export | EN, VI |
 | <a id="idea-71"></a>71 | Before / After Split Image Slider & Exporter | [Covered](../src/apps/before-after-image-slider/meta.ts) — Vertical/horizontal/diagonal wipe, diff heatmap, demo architectural pair & HTML/PNG exporters | EN, VI |
 | <a id="idea-72"></a>72 | Flip, Mirror & Rotate Images in Bulk | [Covered](../src/apps/bulk-image-flip-rotate/meta.ts) — Batch 90°/flip/straighten ±45°, auto-crop inscribed box, demo cards & pure-TS ZIP export | EN, VI |
@@ -685,14 +693,14 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-232"></a>232 | System Font Stack Previewer & Fallback Tester | [Covered](../src/apps/font-stack-previewer/meta.ts) — Covered by the shipped system font stack previewer (12 curated stacks, multilingual/Vietnamese specimens, side-by-side compare & Tailwind v4). | EN, VI in existing tool |
 | <a id="idea-233"></a>233 | Aspect Ratio Calculator & Visual Box Resizer (16:9, 4:5, 21:9) | [Covered](../src/apps/aspect-ratio-calculator/meta.ts) — Covered by the shipped aspect ratio calculator & visual box resizer (linked scaler, even-pixel rounding, crop/letterbox preview & CSS snippet). | EN, VI in existing tool |
 | <a id="idea-234"></a>234 | Responsive Viewport Breakpoint Previewer | Idea | Not built |
-| <a id="idea-235"></a>235 | Golden Ratio Layout & Spacing Calculator | Idea | Not built |
+| <a id="idea-235"></a>235 | Golden Ratio Layout & Spacing Calculator | [Covered](../src/apps/golden-ratio-layout-calculator/meta.ts) — φ & 8 harmonic ratios, interactive Fibonacci spiral SVG, modular scale ladder, 2/3-col split simulator, CSS/Tailwind/JSON tokens | EN, VI |
 | <a id="idea-236"></a>236 | Design Token Exporter (CSS Variables / JSON / Tailwind) | [Covered](../src/apps/design-token-exporter/meta.ts) — Semantic alias editor, 8 export formats (W3C/CSS/Tailwind/Swift/Android), live preview & WCAG | EN, VI |
 | <a id="idea-237"></a>237 | CSS Specificity Calculator & Selector Comparator | [Covered](../src/apps/css-specificity-calculator/meta.ts) — Selectors Level 4 parser, 12-rule arena & token breakdown | EN, VI |
 | <a id="idea-238"></a>238 | CSS Minifier & Unminifier / Beautifier | Idea | Not built |
 | <a id="idea-239"></a>239 | HTML Table to Responsive CSS Card Converter | [Covered](../src/apps/html-table-to-css-cards/meta.ts) — Pure table parser, data-label injector, @container/@media CSS & width simulator | EN, VI |
 | <a id="idea-240"></a>240 | Email-Safe Inline CSS Button Generator | [Covered](../src/apps/email-button-generator/meta.ts) — Covered by the shipped email-safe inline CSS button generator (bulletproof table + Outlook VML, WCAG contrast, HTML export). | EN, VI in existing tool |
 | <a id="idea-241"></a>241 | Favicon Dark/Light Mode Browser Tab Previewer | [Covered](../src/apps/favicon-tab-previewer/meta.ts) — 11-surface light/dark tab audit, adaptive SVG builder & PNG/webmanifest exports | EN, VI |
-| <a id="idea-242"></a>242 | Accessible Focus Ring & Button State Tester | Idea | Not built |
+| <a id="idea-242"></a>242 | Accessible Focus Ring & Button State Tester | [Covered](../src/apps/focus-ring-button-state-tester/meta.ts) — 5 live states, WCAG 2.2 SC 2.4.13 area/contrast checks, 4-backdrop checker, hue-preserving auto-fix, CSS export | EN, VI |
 | <a id="idea-243"></a>243 | Material / iOS Elevation Shadow Reference Tool | [Covered](../src/apps/elevation-shadows/meta.ts) — Covered by the shipped elevation shadow reference (Material/iOS/Tailwind/Minimal scales, tint/opacity controls, dark-mode highlight & token export). | EN, VI in existing tool |
 | <a id="idea-244"></a>244 | CSS Text-Shadow & Neon Glow Generator | [Covered](../src/apps/css-text-shadow/meta.ts) — Covered by the shipped CSS text shadow generator | EN, VI in existing tool |
 | <a id="idea-245"></a>245 | CSS Glass / Frost Blur Backdrop Tester | [Covered](../src/apps/css-glassmorphism-generator/meta.ts) — 8 presets, 5 backdrops + upload, WCAG composited text contrast check, CSS/`@supports`/Tailwind/HTML export | EN, VI |
@@ -793,7 +801,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-330"></a>330 | Shopify / Stripe / PayPal Processing Fee Reverse Calculator | [Covered](../src/apps/payment-fee-reverse-calculator/meta.ts) — penny-verified reverse gross-up & forward modes across 7 editable processors, add-on surcharges, SVG bar, CSV | EN, VI |
 | <a id="idea-331"></a>331 | eBay / Poshmark / Depop Seller Profit Calculator | [Covered](../src/apps/reseller-profit-fee-calculator/meta.ts) — 8-marketplace fee comparison, reverse target-profit solver & revenue SVG chart | EN, VI |
 | <a id="idea-332"></a>332 | Print-on-Demand (POD) Shirt & Merch Profit Calculator | [Covered](../src/apps/pod-profit-calculator/meta.ts) — Covered by the shipped POD profit calculator | EN, VI in existing tool |
-| <a id="idea-333"></a>333 | App Store / Google Play 15% vs. 30% Net Revenue Calculator | Idea | Not built |
+| <a id="idea-333"></a>333 | App Store / Google Play 15% vs. 30% Net Revenue Calculator | [Covered](../src/apps/app-store-net-revenue-calculator/meta.ts) — Apple/Google/Web comparison, $1M SBP crossover modeling, VAT-inclusive/exclusive, reverse target-net solver, waterfall & fee-curve SVGs | EN, VI |
 | <a id="idea-334"></a>334 | ROAS, CPA & Ad Spend Break-Even Calculator | [Covered](../src/apps/roas-cpa-breakeven-calculator/meta.ts) — DTC/SaaS break-even ROAS, max CPA, profit curve SVG & CVR×CPC sensitivity matrix | EN, VI |
 | <a id="idea-335"></a>335 | CPM / CPC / CTR Marketing Funnel Calculator | [Covered](../src/apps/marketing-funnel-calculator/meta.ts) — Covered by the shipped Marketing funnel calculator | EN, VI in existing tool |
 | <a id="idea-336"></a>336 | A/B Test Statistical Significance & Sample Size Calculator | [Covered](../src/apps/ab-test-significance-calculator/meta.ts) — Frequentist Z-test, Bayesian P(B>A), Wilson CI, SRM alert, sample size planner & bell-curve SVGs | EN, VI |
@@ -829,7 +837,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-361"></a>361 | Cycling FTP Power Zones & Watts/kg Calculator | [Covered](../src/apps/cycling-ftp-zones/meta.ts) — Covered by the shipped cycling FTP & 7-zone Coggan calculator (20-min/ramp/8-min tests, Sweet Spot, W/kg bands & CSV export). | EN, VI in existing tool |
 | <a id="idea-362"></a>362 | Daily Water Intake & Hydration Calculator | [Covered](../src/apps/daily-water-intake-calculator/meta.ts) — NASEM/ACSM sweat & climate model, bottle pacing schedule, stack & fill-gauge SVGs | EN, VI |
 | <a id="idea-363"></a>363 | Sleep Cycle & Ideal Wake-Up / Bedtime Calculator | [Covered](../src/apps/sleep-cycle-calculator/meta.ts) — Wake/bed/now modes, caffeine half-life cutoff, wind-down timeline & .ics reminder | EN, VI |
-| <a id="idea-364"></a>364 | Caffeine Half-Life & Cutoff Time Visualizer | Idea | Not built |
+| <a id="idea-364"></a>364 | Caffeine Half-Life & Cutoff Time Visualizer | [Covered](../src/apps/caffeine-half-life-calculator/meta.ts) — absorption-onset & bolus decay, 6 metabolizer profiles, 12 beverages, interactive 48h curve SVG, last-safe-cup solver | EN, VI |
 | <a id="idea-365"></a>365 | Alcohol BAC Rough Estimator & Sober-Time Reference | [Covered](../src/apps/blood-alcohol-bac-estimator/meta.ts) — Widmark & Watson TBW models, meal curve, legal limit table & clearance band SVG | EN, VI |
 | <a id="idea-366"></a>366 | Pregnancy Due Date & Trimester Milestone Calculator | [Covered](../src/apps/pregnancy-due-date-calculator/meta.ts) — LMP/Conception/IVF/Ultrasound modes, 15 milestones, fetal growth SVG & .ics export | EN, VI |
 | <a id="idea-367"></a>367 | Ovulation & Cycle Calendar (100% Local Private) | Idea | Not built |
@@ -872,7 +880,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | ID | Idea | Status / existing tool | Languages |
 | ---: | --- | --- | --- |
 | <a id="idea-401"></a>401 | Weighted Final Grade & "What Do I Need on the Final?" Calculator | [Covered](../src/apps/final-grade-calculator/meta.ts) — Covered by the shipped final grade & weighted average calculator (target matrix, dynamic rows & transfer to final-exam mode). | EN, VI in existing tool |
-| <a id="idea-402"></a>402 | College Semester & Cumulative GPA Calculator | Idea | Not built |
+| <a id="idea-402"></a>402 | College Semester & Cumulative GPA Calculator | [Covered](../src/apps/college-gpa-calculator/meta.ts) — 5 grading scales, repeat grade replacement, target GPA solver, honors standing, trend SVG, CSV & printable summary | EN, VI |
 | <a id="idea-403"></a>403 | Percentage Change, Increase & Reverse Percentage Calculator | [Covered](../src/apps/percentage-calculator/meta.ts) — 6-mode toolkit incl. reverse tax/discount, symmetric diff, successive discounts stacker, SVG bar | EN, VI |
 | <a id="idea-404"></a>404 | Fraction Simplifier & Mixed-Number Calculator | [Covered](../src/apps/fraction-calculator/meta.ts) — Covered by the shipped Fraction calculator | EN, VI in existing tool |
 | <a id="idea-405"></a>405 | Ratio & Cross-Multiplication Proportion Solver | Idea | Not built |
@@ -965,7 +973,7 @@ Each row retains its source number and title. Unless explicitly linked, the stat
 | <a id="idea-487"></a>487 | Shift Work & Rotating Schedule Calendar Generator | [Covered](../src/apps/shift-work-schedule-generator/meta.ts) — 8 rotation cycles, 4-crew gap detector, shift-mix SVG, RFC 5545 .ics & CSV export | EN, VI |
 | <a id="idea-488"></a>488 | Timecard & Weekly Hours Worked Calculator (with Lunch Deductions) | [Covered](../src/apps/timecard-calculator/meta.ts) — Covered by the shipped weekly timecard calculator (lunch breaks, overnight shifts, rounding, overtime 1.5× & CSV export). | EN, VI in existing tool |
 | <a id="idea-489"></a>489 | Static QR Code Generator (URL, Text, Email, SMS — SVG/PNG) | [Covered](../src/apps/qr-code-generator-svg-png/meta.ts) — Spec-exact ISO 18004 v1–15 encoder, 6 payload builders, WCAG check, logo & SVG/PNG | EN, VI |
-| <a id="idea-490"></a>490 | Printable Wi-Fi Login QR Code Card Maker | Idea | Not built |
+| <a id="idea-490"></a>490 | Printable Wi-Fi Login QR Code Card Maker | [Covered](../src/apps/wifi-qr-card-maker/meta.ts) — pure-TS ISO/IEC 18004 QR encoder, exact Wi-Fi URI escaping, 5 printable templates, 1×/2×/4× sheets, SVG/PNG export | EN, VI |
 | <a id="idea-491"></a>491 | vCard Digital Contact QR Code Generator | Idea | Not built |
 | <a id="idea-492"></a>492 | Barcode Generator (UPC, EAN-13, Code128, ISBN) | [Covered](../src/apps/barcode-generator-svg-png/meta.ts) — Zero-dep Code128/EAN-13/EAN-8/UPC-A/ISBN-13/Code39/ITF-14 SVG+PNG & batch sheet | EN, VI |
 | <a id="idea-493"></a>493 | Webcam & Uploaded Image QR / Barcode Scanner (Local) | Idea | Not built |
