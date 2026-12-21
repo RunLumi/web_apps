@@ -748,9 +748,10 @@ export function calculateAudit(
     computeFutureValueMonthly(leak.monthly, safeReturnPct, years),
   );
 
-  const yearlyGrowth: CompoundYearPoint[] = Array.from({ length: 11 }, (_, year) =>
-    computeFutureValueMonthly(leak.monthly, safeReturnPct, year),
-  );
+  const yearlyGrowth: CompoundYearPoint[] = Array.from({ length: 11 }, (_, year) => ({
+    year,
+    ...computeFutureValueMonthly(leak.monthly, safeReturnPct, year),
+  }));
 
   return {
     normalizedItems,

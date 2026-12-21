@@ -993,13 +993,13 @@ export default function App({ lang, ui, common }: AppProps) {
             className="panel stat"
             style={{
               gap: '0.25rem',
-              borderColor: kpi.highlight ? 'var(--accent, #2563eb)' : undefined,
+              borderColor: 'highlight' in kpi && kpi.highlight ? 'var(--accent, #2563eb)' : undefined,
             }}
           >
             <span className="meta">{kpi.label}</span>
             <strong
               style={{
-                fontSize: kpi.highlight ? '1.35rem' : '1.12rem',
+                fontSize: 'highlight' in kpi && kpi.highlight ? '1.35rem' : '1.12rem',
                 fontVariantNumeric: 'tabular-nums',
               }}
             >
