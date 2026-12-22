@@ -329,8 +329,29 @@ export function splitDuration(totalSeconds: number): {
   };
 }
 
+/**
+ * True when the text has more than MAX_TEXT_LENGTH Unicode code points. The limit counts
+ * code points rather than UTF-16 code units, so an emoji counts once, as it does in the
+ * Characters figure. A code point is never more than two UTF-16 units, so short text is
+ * accepted without scanning.
+ */
+export function exceedsMaxTextLength(text: string): boolean {
+  if (text.length <= MAX_TEXT_LENGTH) return false;
+  let codePoints = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const high = text.charCodeAt(i);
+    if (high >= 0xd800 && high <= 0xdbff && i + 1 < text.length) {
+      const low = text.charCodeAt(i + 1);
+      if (low >= 0xdc00 && low <= 0xdfff) i += 1;
+    }
+    codePoints += 1;
+    if (codePoints > MAX_TEXT_LENGTH) return true;
+  }
+  return false;
+}
+
 export function analyzeText(text: string, options: TextStatsOptions = {}): TextStats {
-  if (text.length > MAX_TEXT_LENGTH) {
+  if (exceedsMaxTextLength(text)) {
     throw new RangeError('MAX_TEXT_LENGTH_EXCEEDED');
   }
 

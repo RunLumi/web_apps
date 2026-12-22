@@ -97,6 +97,24 @@ describe('unix-timestamp-converter epoch logic', () => {
     assert.equal(msOverride.value.seconds, 1700000n);
   });
 
+  it('reads a fraction as part of the value, so 13 integer digits with a fraction are milliseconds', () => {
+    const fractionalMs = convertEpochInput('1700000000123.456', 'auto');
+    if (!fractionalMs.ok) assert.fail(fractionalMs.error.code);
+    assert.equal(fractionalMs.value.detectedUnit, 'ms');
+    assert.equal(fractionalMs.value.nanoseconds, 1700000000123456000n);
+    assert.equal(fractionalMs.value.calendar.year, 2023n);
+
+    const fractionalUs = convertEpochInput('1700000000123456.5', 'auto');
+    if (!fractionalUs.ok) assert.fail(fractionalUs.error.code);
+    assert.equal(fractionalUs.value.detectedUnit, 'us');
+    assert.equal(fractionalUs.value.nanoseconds, 1700000000123456500n);
+
+    // Nanoseconds cannot carry a fraction, so the detected unit makes this an error.
+    const fractionalNs = convertEpochInput('1700000000000000000.5', 'auto');
+    assert.equal(fractionalNs.ok, false);
+    if (!fractionalNs.ok) assert.equal(fractionalNs.error.code, 'fraction-not-allowed');
+  });
+
   it('supports commas, underscores, and decimal fractional seconds', () => {
     const grouped = convertEpochInput('1,700,000,000', 'auto');
     if (!grouped.ok) assert.fail(grouped.error.code);

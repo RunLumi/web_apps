@@ -490,7 +490,9 @@ export function convertEpochInput(
     return { ok: false, error: { code: 'invalid-number' } };
   }
 
-  const detectedUnit: ConcreteEpochUnit = fracStr ? 's' : detectEpochUnit(intCleaned);
+  // Detection reads the integer digits, so a fraction does not change the implied unit:
+  // 1700000000123.456 is milliseconds with a fractional millisecond.
+  const detectedUnit: ConcreteEpochUnit = detectEpochUnit(intCleaned);
   const effectiveUnit: ConcreteEpochUnit = unitOverride === 'auto' ? detectedUnit : unitOverride;
 
   if (fracStr && effectiveUnit === 'ns') {

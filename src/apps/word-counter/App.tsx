@@ -217,22 +217,24 @@ export default function App({ lang, ui, common }: AppProps) {
                   : item.ratio >= 0.9
                     ? 'var(--warning, #d97706)'
                     : 'var(--accent, #2563eb)';
+                const usageText = `${formatNumber(lang, item.used)} / ${formatNumber(lang, item.limit)} (${formatPercent(lang, item.ratio)})`;
+                const statusText = item.over
+                  ? `${formatNumber(lang, Math.abs(item.remaining))} ${ui.charsOver}`
+                  : `${formatNumber(lang, item.remaining)} ${ui.charsLeft}`;
 
                 return (
                   <div key={item.id} className="stack" style={{ gap: '0.3rem' }}>
                     <div className="row">
                       <span>{label}</span>
-                      <span className="meta">
-                        {formatNumber(lang, item.used)} / {formatNumber(lang, item.limit)} (
-                        {formatPercent(lang, item.ratio)})
-                      </span>
+                      <span className="meta">{usageText}</span>
                     </div>
                     <div
                       role="progressbar"
                       aria-label={label}
                       aria-valuemin={0}
                       aria-valuemax={item.limit}
-                      aria-valuenow={item.used}
+                      aria-valuenow={Math.min(item.used, item.limit)}
+                      aria-valuetext={`${usageText}, ${statusText}`}
                       style={{
                         width: '100%',
                         height: '0.5rem',
@@ -254,9 +256,7 @@ export default function App({ lang, ui, common }: AppProps) {
                       className="meta"
                       style={item.over ? { color: 'var(--danger, #dc2626)' } : undefined}
                     >
-                      {item.over
-                        ? `${formatNumber(lang, Math.abs(item.remaining))} ${ui.charsOver}`
-                        : `${formatNumber(lang, item.remaining)} ${ui.charsLeft}`}
+                      {statusText}
                     </span>
                   </div>
                 );

@@ -1,0 +1,73 @@
+{
+  "name": "Convertisseur de casse de texte",
+  "title": "Casse du texte : titre (AP/Chicago/APA), camelCase, snake_case",
+  "summary": "Transformez les titres et les identifiants de code selon 16 casses éditoriales et de développeur, avec préservation des acronymes, translittération des signes diacritiques, traitement ligne par ligne et aperçu en direct de tous les formats à copier.",
+  "description": "Convertisseur de casse Unicode gratuit et hors ligne prenant en charge la casse du titre (AP, Chicago et APA), la casse de phrase, camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, TRAIN-CASE, dot.case et path/case, avec acronymes protégés et translittération du vietnamien vers l’ASCII.",
+  "keywords": "convertisseur de casse majuscules minuscules casse du titre ap chicago apa casse de phrase camelcase pascalcase snake_case screaming_snake_case kebab-case train-case dot.case path/case acronyme",
+  "steps": [
+    "Collez des titres, des paragraphes ou des noms de variables (jusqu’à 500 Ko) dans la zone de texte source, ou modifiez l’exemple préchargé.",
+    "Choisissez l’une des 16 transformations (Éditorial ou Identifiants de développeur), puis personnalisez les options intelligentes, comme les acronymes protégés, la translittération ASCII ou le traitement ligne par ligne.",
+    "Vérifiez le texte converti et le nombre de caractères, copiez-le ou téléchargez le fichier .txt, ou copiez n’importe quel autre format directement depuis l’aperçu en direct de tous les formats."
+  ],
+  "example": "Si vous convertissez « the quick brown fox and the API guide for building fast web apps » (13 mots, 64 caractères, 1 ligne) en casse du titre (AP) avec la préservation des acronymes activée, vous obtenez « The Quick Brown Fox and the API Guide for Building Fast Web Apps » avec 9 caractères modifiés. Le passage en camelCase donne « theQuickBrownFoxAndTheAPIGuideForBuildingFastWebApps », et snake_case donne « the_quick_brown_fox_and_the_api_guide_for_building_fast_web_apps ».",
+  "faqs": [
+    {
+      "q": "Quelle est la différence entre la casse du titre AP, Chicago et APA ?",
+      "a": "Les trois styles mettent en majuscule le premier et le dernier mot d’un titre, ainsi que le premier mot après un deux-points ou une fin de phrase. AP et APA mettent en majuscule les prépositions de quatre lettres ou plus, comme With, From, Into et Through, alors que Chicago laisse les prépositions en minuscules quelle que soit leur longueur, sauf si ce sont le premier ou le dernier mot."
+    },
+    {
+      "q": "Comment fonctionne la préservation des acronymes avec les casses éditoriales et les casses de code ?",
+      "a": "Les mots figurant dans votre liste modifiable de mots protégés (par exemple API, HTML, JSON, iOS ou GitHub) conservent leur casse exacte en casse du titre, en casse de phrase et en PascalCase, ainsi que les segments non initiaux en camelCase (par exemple buildAPIGuide). Les formats d’identifiants standard en minuscules, comme snake_case, kebab-case, dot.case et path/case, restent strictement en minuscules."
+    },
+    {
+      "q": "Puis-je convertir des noms vietnamiens ou accentués en identifiants de code ASCII propres ?",
+      "a": "Oui. Activez l’option « Translittérer les signes diacritiques en ASCII » pour convertir les lettres Unicode accentuées et les caractères spéciaux (comme đ, ß, ł et ø) en ASCII simple avant la conversion. Par exemple, « Nguyễn Văn A » (nom vietnamien) devient « nguyen_van_a » en snake_case et « nguyenVanA » en camelCase."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texte source",
+    "clear": "Effacer",
+    "loadExample": "Charger l’exemple",
+    "placeholder": "Collez du texte, des titres ou des identifiants à convertir…",
+    "groupEditorial": "Éditorial",
+    "groupDeveloper": "Identifiants de développeur",
+    "modeTitleAp": "Casse du titre (AP)",
+    "modeTitleChicago": "Casse du titre (Chicago)",
+    "modeTitleApa": "Casse du titre (APA)",
+    "modeSentence": "Casse de phrase",
+    "modeUpper": "MAJUSCULES",
+    "modeLower": "minuscules",
+    "modeAlternating": "Casse alternée",
+    "modeInverse": "Casse inversée",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "Options intelligentes",
+    "preserveAcronyms": "Conserver les acronymes et la casse des marques",
+    "acronymsLabel": "Mots protégés (séparés par des virgules)",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "Appliqué aux casses du titre et de phrase, à PascalCase et aux mots camelCase non initiaux.",
+    "resetAcronyms": "Rétablir par défaut",
+    "transliterate": "Translittérer les signes diacritiques en ASCII",
+    "perLine": "Convertir chaque ligne séparément",
+    "outputHeading": "Texte converti",
+    "statWords": "Mots",
+    "statCharacters": "Caractères",
+    "statLines": "Lignes",
+    "statActiveMode": "Mode actif",
+    "changedCharsLabel": "Caractères modifiés",
+    "emptyPrompt": "Saisissez du texte à convertir dans les casses éditoriales et de développeur.",
+    "cheatGridHeading": "Aperçu en direct de tous les formats",
+    "cheatGridNote": "Cliquez sur un nom de format pour changer de mode actif, ou copiez directement un résultat converti.",
+    "colFormat": "Format",
+    "colPreview": "Aperçu",
+    "colAction": "Action",
+    "errorLimit": "La saisie dépasse la limite de 500 Ko. Raccourcissez le texte, puis réessayez.",
+    "errorTooManyAcronyms": "La liste de mots protégés dépasse 200 entrées. Supprimez quelques éléments, puis réessayez."
+  }
+}
