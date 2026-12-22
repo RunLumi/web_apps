@@ -1,0 +1,38 @@
+{
+  "name": "Compressor de imagens",
+  "title": "Comprima imagens para JPEG ou WebP no seu browser",
+  "summary": "Redimensione uma fotografia e reduza o tamanho do ficheiro antes de partilhar.",
+  "description": "Converta uma imagem JPEG, PNG ou WebP num ficheiro mais pequeno. Ajuste o lado maior e a qualidade e compare os tamanhos antes de transferir.",
+  "keywords": "jpeg para jpg fotografia imagem tamanho do ficheiro redimensionar reduzir png webp converter comprimir",
+  "steps": [
+    "Escolha uma imagem fixa até 20 MB e 24 megapíxeis.",
+    "Defina o lado maior em píxeis e escolha JPEG ou WebP.",
+    "Verifique a pré-visualização e o número de bytes. Transfira o novo ficheiro se lhe agradar."
+  ],
+  "example": "Uma fotografia de 4032 × 3024 com limite de 1600 px passa a 1600 × 1200. Um original mais pequeno mantém as dimensões.",
+  "faqs": [
+    {
+      "q": "Porque é que o ficheiro ficou maior?",
+      "a": "Recodificar uma imagem muito comprimida pode aumentar o tamanho. Experimente uma qualidade mais baixa ou um lado menor. O JPEG preenche as zonas transparentes com branco. As imagens animadas perdem o movimento."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Escolha um JPEG, PNG ou WebP até 20 MB.",
+    "errorEncode": "Não é possível codificar esta imagem. Experimente a saída em JPEG ou um lado mais curto.",
+    "errorEdge": "Use um número inteiro de 1 a 8192.",
+    "errorMegapixels": "Esta fotografia tem mais de 24 megapíxeis. Escolha uma fotografia mais pequena.",
+    "dropPrompt": "Largue uma fotografia aqui",
+    "replaceImage": "Substituir imagem",
+    "chooseImage": "Escolher imagem",
+    "longestSide": "Lado maior (px)",
+    "output": "Formato de saída",
+    "quality": "Qualidade",
+    "preview": "Pré-visualização",
+    "outputAlt": "Pré-visualização do resultado",
+    "noSaving": "Sem redução de tamanho",
+    "downloadImage": "Transferir imagem",
+    "clear": "Limpar",
+    "processing": "A processar…",
+    "emptyPrompt": "Escolha uma fotografia para começar"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Compactador de imagens",
+  "title": "Compactar imagens em JPEG ou WebP no seu navegador",
+  "summary": "Redimensione uma foto e reduza o tamanho do arquivo antes de compartilhar.",
+  "description": "Transforme uma imagem JPEG, PNG ou WebP em um arquivo menor. Ajuste o lado maior e a qualidade e compare os tamanhos antes de baixar.",
+  "keywords": "jpeg para jpg foto imagem tamanho do arquivo redimensionar reduzir png webp converter compactar",
+  "steps": [
+    "Escolha uma imagem fixa de até 20 MB e 24 megapixels.",
+    "Defina o lado maior em pixels e escolha JPEG ou WebP.",
+    "Confira a prévia e a contagem de bytes. Baixe o novo arquivo se ele atender você."
+  ],
+  "example": "Uma foto de 4032 × 3024 com limite de 1600 px vira 1600 × 1200. Uma imagem original menor mantém as dimensões.",
+  "faqs": [
+    {
+      "q": "Por que o arquivo ficou maior?",
+      "a": "Recodificar uma imagem muito compactada pode aumentar o tamanho. Tente uma qualidade menor ou um lado menor. O JPEG preenche áreas transparentes com branco. Imagens animadas perdem o movimento."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Escolha um JPEG, PNG ou WebP de até 20 MB.",
+    "errorEncode": "Não foi possível codificar esta imagem. Tente a saída em JPEG ou um lado mais curto.",
+    "errorEdge": "Use um número inteiro de 1 a 8192.",
+    "errorMegapixels": "Esta foto tem mais de 24 megapixels. Escolha uma foto menor.",
+    "dropPrompt": "Solte uma foto aqui",
+    "replaceImage": "Substituir imagem",
+    "chooseImage": "Escolher imagem",
+    "longestSide": "Lado maior (px)",
+    "output": "Saída",
+    "quality": "Qualidade",
+    "preview": "Prévia",
+    "outputAlt": "Prévia do resultado",
+    "noSaving": "Sem redução de tamanho",
+    "downloadImage": "Baixar imagem",
+    "clear": "Limpar",
+    "processing": "Processando…",
+    "emptyPrompt": "Escolha uma foto para começar"
+  }
+}

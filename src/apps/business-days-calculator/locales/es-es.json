@@ -1,0 +1,63 @@
+{
+  "name": "Calculadora de días laborables",
+  "title": "Calculadora de días laborables y hábiles entre dos fechas",
+  "summary": "Cuenta los días laborables entre fechas o suma y resta días hábiles, sin contar fines de semana ni festivos.",
+  "description": "Calcula los días laborables y hábiles entre dos fechas del calendario o busca una fecha objetivo sumando o restando días hábiles, con preajustes personalizados de fin de semana y exclusión de festivos.",
+  "keywords": "calculadora días laborables días hábiles entre dos fechas contador de días laborables excluir fines de semana festivos sumar días hábiles",
+  "steps": [
+    "Elige el modo Contar entre fechas o Sumar / restar días hábiles.",
+    "Introduce la fecha de inicio y la de fin (o el desplazamiento en días hábiles), elige el calendario de fin de semana y activa o desactiva la inclusión de la fecha de fin si lo necesitas.",
+    "Añade los festivos personalizados en formato AAAA-MM-DD, revisa el desglose y copia el resumen."
+  ],
+  "example": "Contar los días hábiles del 2026-01-01 al 2026-01-31 (con la fecha de fin incluida), con fin de semana de sábado y domingo y el 2026-01-01 como festivo, da 31 días naturales, 9 días de fin de semana y 1 festivo excluido, lo que deja 21 días hábiles.",
+  "faqs": [
+    {
+      "q": "¿Cuál es la diferencia entre fecha de fin incluida y excluida?",
+      "a": "Si marcas Incluir la fecha de fin, se cuentan tanto la fecha de inicio como la de fin (por ejemplo, de lunes a viernes son 5 días hábiles). Si la desmarcas, no se cuenta la fecha de fin (de lunes a viernes son 4 días hábiles), como en el cálculo habitual de diferencias de días."
+    },
+    {
+      "q": "¿Qué pasa si un festivo cae en fin de semana?",
+      "a": "Los festivos que caen en un día de fin de semana ya se cuentan como días de fin de semana y no se restan de nuevo en los festivos excluidos."
+    },
+    {
+      "q": "¿Por qué esta calculadora usa aritmética de días UTC?",
+      "a": "Usar solo días naturales en UTC evita los desfases de zona horaria y los errores de los días de 23 o 25 horas por el cambio de hora, y rechaza con rigor fechas imposibles como 2026-02-30."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de la calculadora",
+    "modeCount": "Contar entre fechas",
+    "modeAdd": "Sumar / restar días hábiles",
+    "startDate": "Fecha de inicio",
+    "endDate": "Fecha de fin",
+    "offsetDays": "Desplazamiento en días hábiles",
+    "offsetHint": "Positivo para sumar, negativo para restar (de -10 000 a 10 000)",
+    "weekendPreset": "Calendario de fin de semana",
+    "weekendSatSun": "Sábado y domingo",
+    "weekendFriSat": "Viernes y sábado",
+    "weekendSunOnly": "Solo domingo",
+    "inclusiveEndDate": "Incluir la fecha de fin",
+    "holidaysLabel": "Festivos personalizados (AAAA-MM-DD, uno por línea)",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "Resultado",
+    "businessDaysStat": "Días hábiles",
+    "targetDateStat": "Fecha objetivo",
+    "calendarDays": "Días naturales",
+    "calendarDaysElapsed": "Días naturales transcurridos",
+    "weekendDays": "Días de fin de semana",
+    "weekendDaysSkipped": "Días de fin de semana omitidos",
+    "holidaysExcluded": "Festivos excluidos",
+    "holidaysSkipped": "Festivos omitidos",
+    "directionLabel": "Orden de las fechas",
+    "directionForward": "Hacia delante (de inicio a fin)",
+    "directionReversed": "Invertido (inicio posterior al fin)",
+    "directionSame": "Misma fecha",
+    "errorInvalidDate": "Introduce fechas válidas en formato AAAA-MM-DD.",
+    "errorSpanTooLarge": "El intervalo de fechas no puede superar los 40 000 días naturales.",
+    "errorInvalidOffset": "Introduce un número entero de días hábiles entre -10 000 y 10 000.",
+    "errorInvalidHolidays": "Se ignoraron las fechas de festivo no válidas: {list}",
+    "errorTooManyHolidays": "Solo se aplican las primeras 500 entradas de festivos.",
+    "summaryCountTitle": "Cálculo de días hábiles",
+    "summaryAddTitle": "Cálculo de la fecha hábil objetivo"
+  }
+}

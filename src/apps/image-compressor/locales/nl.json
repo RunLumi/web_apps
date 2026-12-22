@@ -1,0 +1,38 @@
+{
+  "name": "Afbeeldingen comprimeren",
+  "title": "Afbeeldingen lokaal comprimeren naar JPEG of WebP",
+  "summary": "Verklein een foto en verminder de bestandsgrootte voordat je hem deelt.",
+  "description": "Maak van een JPEG-, PNG- of WebP-afbeelding een kleiner bestand. Stel de langste zijde en de kwaliteit in en vergelijk de groottes voordat je downloadt.",
+  "keywords": "jpeg naar jpg foto afbeelding bestandsgrootte verkleinen comprimeren png webp converteren",
+  "steps": [
+    "Kies een stilstaande afbeelding tot 20 MB en 24 megapixel.",
+    "Stel de langste zijde in pixels in en kies JPEG of WebP.",
+    "Controleer het voorbeeld en het aantal bytes. Download het nieuwe bestand als je tevreden bent."
+  ],
+  "example": "Een foto van 4032 × 3024 met een limiet van 1600 px wordt 1600 × 1200. Een kleiner origineel behoudt zijn afmetingen.",
+  "faqs": [
+    {
+      "q": "Waarom is het bestand groter geworden?",
+      "a": "Opnieuw coderen van een sterk gecomprimeerde afbeelding kan de grootte verhogen. Probeer een lagere kwaliteit of een kortere langste zijde. JPEG vult transparante gebieden met wit. Geanimeerde afbeeldingen verliezen hun beweging."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Kies een JPEG, PNG of WebP van maximaal 20 MB.",
+    "errorEncode": "Deze afbeelding kan niet worden gecodeerd. Probeer JPEG-uitvoer of een kortere langste zijde.",
+    "errorEdge": "Gebruik een geheel getal van 1 tot 8192.",
+    "errorMegapixels": "Deze foto heeft meer dan 24 megapixel. Kies een kleinere foto.",
+    "dropPrompt": "Zet hier een foto neer",
+    "replaceImage": "Afbeelding vervangen",
+    "chooseImage": "Afbeelding kiezen",
+    "longestSide": "Langste zijde (px)",
+    "output": "Uitvoer",
+    "quality": "Kwaliteit",
+    "preview": "Voorbeeld",
+    "outputAlt": "Voorbeeld van de uitvoer",
+    "noSaving": "Geen formaatbesparing",
+    "downloadImage": "Afbeelding downloaden",
+    "clear": "Wissen",
+    "processing": "Bezig met verwerken…",
+    "emptyPrompt": "Kies een foto om te beginnen"
+  }
+}
