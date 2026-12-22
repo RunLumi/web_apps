@@ -1,10 +1,4 @@
-export type ResizeMode =
-  | 'percent'
-  | 'width'
-  | 'height'
-  | 'long-edge'
-  | 'fit-box'
-  | 'exact';
+export type ResizeMode = 'percent' | 'width' | 'height' | 'long-edge' | 'fit-box' | 'exact';
 
 export type ExactFitStrategy = 'cover' | 'contain' | 'stretch';
 
@@ -75,8 +69,7 @@ export type DemoPhotoSpec = {
 };
 
 export type FileMetaResult =
-  | { ok: true; normalizedMime: ConcreteFormat }
-  | { ok: false; error: 'empty' | 'too_large' | 'type' };
+  { ok: true; normalizedMime: ConcreteFormat } | { ok: false; error: 'empty' | 'too_large' | 'type' };
 
 export type BatchAdmissionResult = {
   acceptedCount: number;
@@ -111,13 +104,7 @@ export type ZipEntry = {
   modifiedAt?: Date;
 };
 
-export type SettingsValidationIssue =
-  | 'percent'
-  | 'width'
-  | 'height'
-  | 'longEdge'
-  | 'quality'
-  | 'bgHex';
+export type SettingsValidationIssue = 'percent' | 'width' | 'height' | 'longEdge' | 'quality' | 'bgHex';
 
 export const MAX_BATCH_FILES = 50;
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
@@ -133,18 +120,9 @@ export const DEFAULT_BG_HEX = '#FFFFFF';
 export const DEFAULT_TEMPLATE = '{name}_{w}x{h}';
 export const DEFAULT_QUALITY_PCT = 85;
 
-export const ACCEPTED_MIMES: readonly ConcreteFormat[] = [
-  'image/png',
-  'image/jpeg',
-  'image/webp',
-];
+export const ACCEPTED_MIMES: readonly ConcreteFormat[] = ['image/png', 'image/jpeg', 'image/webp'];
 
-export const ACCEPTED_EXTENSIONS: readonly string[] = [
-  '.png',
-  '.jpg',
-  '.jpeg',
-  '.webp',
-];
+export const ACCEPTED_EXTENSIONS: readonly string[] = ['.png', '.jpg', '.jpeg', '.webp'];
 
 export const RESIZE_MODES: readonly ResizeMode[] = [
   'percent',
@@ -155,11 +133,7 @@ export const RESIZE_MODES: readonly ResizeMode[] = [
   'exact',
 ];
 
-export const FIT_STRATEGIES: readonly ExactFitStrategy[] = [
-  'cover',
-  'contain',
-  'stretch',
-];
+export const FIT_STRATEGIES: readonly ExactFitStrategy[] = ['cover', 'contain', 'stretch'];
 
 export const OUTPUT_FORMATS: readonly OutputFormat[] = [
   'original',
@@ -302,11 +276,7 @@ export function validateResizeSettings(settings: ResizeSettings): SettingsValida
   return issues;
 }
 
-export function validateFileMeta(
-  name: string,
-  mimeType: string,
-  sizeBytes: number,
-): FileMetaResult {
+export function validateFileMeta(name: string, mimeType: string, sizeBytes: number): FileMetaResult {
   if (!Number.isFinite(sizeBytes) || sizeBytes <= 0) {
     return { ok: false, error: 'empty' };
   }
@@ -347,10 +317,7 @@ export function validateBatchAdmission(
   };
 }
 
-export function resolveOutputFormat(
-  setting: OutputFormat,
-  sourceMime: ConcreteFormat,
-): ConcreteFormat {
+export function resolveOutputFormat(setting: OutputFormat, sourceMime: ConcreteFormat): ConcreteFormat {
   if (setting === 'original') return sourceMime;
   return setting;
 }
@@ -636,10 +603,7 @@ export function buildStepHalvingPlan(
   let curW = srcW;
   let curH = srcH;
 
-  while (
-    steps.length < MAX_STEP_HALVING_PASSES - 1 &&
-    (curW * 0.5 > dstW || curH * 0.5 > dstH)
-  ) {
+  while (steps.length < MAX_STEP_HALVING_PASSES - 1 && (curW * 0.5 > dstW || curH * 0.5 > dstH)) {
     const nextW = curW * 0.5 > dstW ? Math.max(dstW, Math.round(curW * 0.5)) : dstW;
     const nextH = curH * 0.5 > dstH ? Math.max(dstH, Math.round(curH * 0.5)) : dstH;
     if (nextW === curW && nextH === curH) break;
@@ -706,16 +670,30 @@ export function buildOutputFilename(
   return `${finalStem}.${ext}`;
 }
 
+/**
+ * Makes every output name unique. Collisions with names generated earlier are
+ * also caught: ["a.png", "a.png", "a-2.png"] becomes ["a.png", "a-2.png", "a-2-2.png"].
+ * The comparison ignores case, as most file systems do.
+ */
 export function dedupeFilenames(names: readonly string[]): string[] {
-  const seen = new Map<string, number>();
+  const used = new Set<string>();
   return names.map((name) => {
     const key = name.toLowerCase();
-    const count = seen.get(key) ?? 0;
-    seen.set(key, count + 1);
-    if (count === 0) return name;
+    if (!used.has(key)) {
+      used.add(key);
+      return name;
+    }
     const dotIdx = name.lastIndexOf('.');
-    if (dotIdx <= 0) return `${name}-${count + 1}`;
-    return `${name.slice(0, dotIdx)}-${count + 1}${name.slice(dotIdx)}`;
+    const stem = dotIdx <= 0 ? name : name.slice(0, dotIdx);
+    const ext = dotIdx <= 0 ? '' : name.slice(dotIdx);
+    let n = 2;
+    let candidate = `${stem}-${n}${ext}`;
+    while (used.has(candidate.toLowerCase())) {
+      n += 1;
+      candidate = `${stem}-${n}${ext}`;
+    }
+    used.add(candidate.toLowerCase());
+    return candidate;
   });
 }
 
@@ -773,8 +751,7 @@ export function computeBatchSavings(items: readonly BatchItemMetrics[]): BatchSa
       ? ((totalOriginalPixels - totalTargetPixels) / totalOriginalPixels) * 100
       : 0;
   const byteSavingsBytes = totalOriginalBytes - totalOutputBytes;
-  const byteSavingsPct =
-    totalOriginalBytes > 0 ? (byteSavingsBytes / totalOriginalBytes) * 100 : 0;
+  const byteSavingsPct = totalOriginalBytes > 0 ? (byteSavingsBytes / totalOriginalBytes) * 100 : 0;
 
   return {
     totalOriginalPixels,
@@ -795,7 +772,7 @@ const CRC32_TABLE: Uint32Array = (() => {
   for (let i = 0; i < 256; i++) {
     let c = i;
     for (let j = 0; j < 8; j++) {
-      c = (c & 1) !== 0 ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      c = (c & 1) !== 0 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
     }
     table[i] = c >>> 0;
   }
