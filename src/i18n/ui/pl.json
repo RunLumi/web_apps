@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Przejdź do treści",
+    "homeAria": "Strona główna Lumi Web Apps",
+    "navAria": "Nawigacja",
+    "privacy": "Prywatność",
+    "privacyFooter": "Prywatność",
+    "licenses": "Licencje",
+    "saved": "Zapisane",
+    "savedApps": "Zapisane narzędzia",
+    "language": "Język",
+    "chooseLanguage": "Wybierz język",
+    "searchLanguages": "Szukaj języków…",
+    "close": "Zamknij",
+    "tierLabels": {
+      "1": "Główne języki świata",
+      "2": "Regionalne",
+      "3": "Globalne",
+      "4": "Więcej języków"
+    },
+    "privacyDialog": {
+      "title": "Co zostaje tutaj?",
+      "p1": "Twoje pliki, tekst i obliczenia pozostają w tej karcie. Lumi udostępnia stronę przez Cloudflare. Wczytanie strony wysyła standardowe żądania sieciowe, w tym Twój adres IP i ścieżkę strony. Każda strona /webapps/ używa Google Analytics do zliczania odwiedzin. Adresy URL stron przesyłane do statystyk nie zawierają parametrów zapytania ani fragmentów. Google może używać plików cookie oraz przetwarzać dane o urządzeniu i sposobie korzystania ze strony.",
+      "p2": "Wyłącznie identyfikatory zapisanych narzędzi oraz preferencja układu korzystają z pamięci lokalnej. Możesz je wyczyścić, usuwając zakładki i resetując widok albo czyszcząc dane witryny. Inne strony w tej domenie współdzielą tę samą pamięć przeglądarki.",
+      "p3": "Udostępniony link z ustawieniami zawiera wyświetlone ustawienia. Każdy, kto ma ten link, może je odczytać. Zawartość schowka i pobierane pliki pozostają pod Twoją kontrolą."
+    }
+  },
+  "home": {
+    "heading": "Narzędzia na co dzień",
+    "title": "Darmowe narzędzia w przeglądarce do codziennych zadań",
+    "tagline": "Bezpłatne aplikacje internetowe działające w Twojej przeglądarce. Bez rejestracji, bez przesyłania plików.",
+    "categorySuffix": " Działaj lokalnie i za darmo w przeglądarce.",
+    "pageSuffix": " · Strona "
+  },
+  "directory": {
+    "allApps": "Wszystkie narzędzia",
+    "allAppsShort": "Wszystkie",
+    "searchLabel": "Szukaj we wszystkich narzędziach",
+    "searchPlaceholder": "Szukaj narzędzi lub zadań…",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "categoriesAria": "Kategorie",
+    "gridView": "Widok siatki",
+    "listView": "Widok listy",
+    "savedApps": "Zapisane narzędzia",
+    "searchResults": "Wyniki wyszukiwania",
+    "showAll": "Pokaż wszystkie",
+    "indexError": "Nie można wczytać indeksu wyszukiwania.",
+    "retry": "Spróbuj ponownie",
+    "noSavedTitle": "Brak zapisanych narzędzi",
+    "noSavedBody": "Zaznacz zakładkę, aby zachować narzędzie w tej przeglądarce.",
+    "noResultsTitle": "Brak pasujących narzędzi",
+    "noResultsBody": "Spróbuj krótszej frazy lub typu pliku.",
+    "appsAria": "Narzędzia",
+    "showMore": "Pokaż więcej",
+    "prev": "Wstecz",
+    "next": "Dalej"
+  },
+  "tool": {
+    "breadcrumbsAria": "Ścieżka nawigacyjna",
+    "allApps": "Wszystkie narzędzia",
+    "enableJs": "Włącz JavaScript, aby korzystać z tego narzędzia.",
+    "processedLocally": "Przetwarzane lokalnie na Twoim urządzeniu",
+    "howToUse": "Jak używać",
+    "example": "Przykład",
+    "faq": "Najczęściej zadawane pytania",
+    "relatedApps": "Powiązane narzędzia"
+  },
+  "controls": {
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "copySettingsLink": "Kopiuj link z ustawieniami",
+    "copyManually": "Kopiuj ręcznie",
+    "download": "Pobierz",
+    "start": "Start",
+    "pause": "Pauza",
+    "startAgain": "Zacznij od nowa",
+    "reset": "Resetuj",
+    "save": "Zapisz",
+    "saved": "Zapisano",
+    "saveApp": "Zapisz narzędzie",
+    "removeFromSaved": "Usuń z zapisanych",
+    "saveError": "Nie udało się zapisać. Sprawdź ustawienia pamięci przeglądarki."
+  },
+  "footer": {
+    "tagline": "Prywatne narzędzia przeglądarkowe działające lokalnie bezpośrednio w tej karcie. Bez konta, bez przesyłania plików.",
+    "toolsLabel": "narzędzi",
+    "languagesCountLabel": "języków",
+    "localOnly": "Lokalnie przede wszystkim",
+    "categoriesHeading": "Kategorie",
+    "popularHeading": "Polecane narzędzia",
+    "resourcesHeading": "Zasoby",
+    "languagesHeading": "Języki",
+    "moreLanguages": "Więcej języków",
+    "sitemap": "Mapa strony",
+    "localeSitemap": "Mapa strony dla języka",
+    "lastBuilt": "Ostatnia kompilacja",
+    "copyright": "Lumi Web Apps"
+  }
+}

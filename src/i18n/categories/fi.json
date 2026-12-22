@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF ja asiakirjat",
+    "h1": "PDF ja asiakirjat",
+    "title": "Ilmaiset paikalliset PDF- ja asiakirjatyökalut",
+    "summary": "Yhdistä, jaa, pakkaa ja tarkista PDF-asiakirjoja ilman tiedostojen lataamista.",
+    "description": "Muokkaa, yhdistä, jaa ja optimoi PDF-tiedostoja suoraan selaimessasi. Ei lähetyksiä, välittömät tulokset."
+  },
+  "images": {
+    "name": "Kuvat ja grafiikka",
+    "h1": "Kuvat ja grafiikka",
+    "title": "Ilmaiset kuva- ja valokuvatyökalut selaimessa",
+    "summary": "Pakkaa, muuta kokoa ja muunna valokuvia paikallisesti omalla laitteellasi.",
+    "description": "Pakkaa, skaalaa ja muunna JPEG-, PNG- ja WebP-kuvia suoraan selaimessasi ilman yhdenkään kuvan lähettämistä."
+  },
+  "audio-video": {
+    "name": "Ääni, video ja tekstitykset",
+    "h1": "Ääni, video ja tekstitykset",
+    "title": "Ilmaiset ääni-, video- ja tekstitystyökalut",
+    "summary": "Ajoita tekstitykset uudelleen ja käsittele mediatiedostoja paikallisesti välilehdessä.",
+    "description": "Synkronoi SRT-tekstityksiä sekä tarkastele tai muokkaa ääni- ja videotiedostoja suoraan selaimessasi ilman tiedostojen lähettämistä."
+  },
+  "files": {
+    "name": "Tiedostot ja arkistot",
+    "h1": "Tiedostot ja arkistot",
+    "title": "Ilmaiset tiedosto- ja arkistotyökalut selaimessa",
+    "summary": "Tarkastele, jaa ja pakkaa paikallisia tiedostoja poistumatta selaimesta.",
+    "description": "Käsittele arkistoja, tarkistussummia ja jäsenneltyjä tiedostoja yksityisesti oman selainvälilehtesi sisällä."
+  },
+  "text": {
+    "name": "Teksti ja kirjoittaminen",
+    "h1": "Teksti ja kirjoittaminen",
+    "title": "Ilmaiset teksti-, muotoilu- ja kirjoitustyökalut",
+    "summary": "Laske, siisti, vertaa ja muotoile tekstiä paikallisesti. Sivustoanalytiikka laskee sivukäynnit, ei työkalujen sisältöä.",
+    "description": "Analysoi, puhdista, vertaile eroja ja muunna pelkkää tekstiä sekä Markdownia suoraan selaimessasi."
+  },
+  "developer": {
+    "name": "Kehittäjät ja data",
+    "h1": "Kehittäjät ja data",
+    "title": "Selaintyökalut kehittäjille ja datatyöhön",
+    "summary": "Muunna JSON CSV-muotoon, jäsennä dataa ja testaa malleja paikallisesti.",
+    "description": "Muunna rakenteellista dataa, kuten JSON- ja CSV-tiedostoja, koodaa arvoja ja korjaa formaatteja yksityisesti tässä välilehdessä."
+  },
+  "design": {
+    "name": "Suunnittelu ja CSS",
+    "h1": "Suunnittelu ja CSS",
+    "title": "Ilmaiset CSS- ja käyttöliittymägeneraattorit",
+    "summary": "Viimeistele varjot, värit ja asettelusäännöt reaaliaikaisella esikatselulla.",
+    "description": "Luo siistiä CSS-koodia varjoille, väripaleteille ja visuaalisille tokeneille välittömällä selain­esikatselulla."
+  },
+  "calculators": {
+    "name": "Laskimet ja matematiikka",
+    "h1": "Laskimet ja matematiikka",
+    "title": "Ilmaiset laskimet ja väliaikojen suunnittelu",
+    "summary": "Suunnittele väliajat, talous ja arjen luvut selkeillä kaavoilla.",
+    "description": "Laske juoksuvauhdin väliaikoja, prosentteja ja käytännön lukuja paikallisesti läpinäkyvillä kaavoilla."
+  },
+  "converters": {
+    "name": "Yksikkö- ja aikamuuntimet",
+    "h1": "Yksikkö- ja aikamuuntimet",
+    "title": "Ilmaiset yksikkö-, mitta- ja aikamuuntimet",
+    "summary": "Muunna yksiköitä, aikavyöhykkeitä ja lukujärjestelmiä tarkasti selaimessasi.",
+    "description": "Nopeat ja tarkat yksikkö-, päivämäärä- ja aikavyöhykemuunnokset paikallisesti kielialueen mukaisella muotoilulla."
+  },
+  "productivity": {
+    "name": "Ajastimet ja tuottavuus",
+    "h1": "Ajastimet ja tuottavuus",
+    "title": "Ilmaiset keskittymisajastimet ja ryhmätyökalut",
+    "summary": "Ajoita keskittymisjakso tai jaa ryhmä tasapainoisiin joukkueisiin.",
+    "description": "Käytä äänettömiä keskittymisajastimia, kokoa tasaiset tiimit ja tehosta arjen hetkiä ilman tiliä."
+  },
+  "security": {
+    "name": "Turvallisuus ja yksityisyys",
+    "h1": "Turvallisuus ja yksityisyys",
+    "title": "Ilmaiset paikalliset turvallisuus- ja yksityisyystyökalut",
+    "summary": "Luo salasanoja, tiivisteitä ja paikallisia tunnisteita ilman verkkopyyntöjä.",
+    "description": "Luo vahvoja salasanoja, laske tiedostotiivisteitä ja poista metatietoja kokonaan omalla laitteellasi."
+  },
+  "everyday": {
+    "name": "Arki ja elämäntyyli",
+    "h1": "Arki ja elämäntyyli",
+    "title": "Arjen apuvälineet ja reseptilaskimet",
+    "summary": "Hauduta suodatinkahvia ja hoida arjen käytännön tehtävät tarkoilla mitoilla.",
+    "description": "Mittaa kaatokahvin reseptit ja helpota arjen rutiineja suoraan selaimessasi."
+  }
+}

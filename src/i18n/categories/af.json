@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF en dokumente",
+    "h1": "PDF en dokumente",
+    "title": "Gratis plaaslike PDF- en dokumentnutsmiddels",
+    "summary": "Voeg PDF-dokumente saam, verdeel, pers saam en inspekteer sonder om lêers op te laai.",
+    "description": "Redigeer, voeg saam, verdeel en optimaliseer PDF-lêers direk in jou blaaier. Geen oplaai nie, onmiddellike resultate."
+  },
+  "images": {
+    "name": "Beelde en grafika",
+    "h1": "Beelde en grafika",
+    "title": "Gratis blaaiernutsmiddels vir beelde en foto's",
+    "summary": "Pers saam, verander grootte en skakel foto's plaaslik op jou toestel om.",
+    "description": "Pers JPEG-, PNG- en WebP-beelde saam, pas die grootte aan en skakel om in jou blaaier sonder om ’n enkele foto op te laai."
+  },
+  "audio-video": {
+    "name": "Oudio, video en onderskrifte",
+    "h1": "Oudio, video en onderskrifte",
+    "title": "Gratis nutsmiddels vir oudio, video en onderskrifte",
+    "summary": "Herstel die tydsberekening van onderskrifte en verwerk medialêers plaaslik in jou oortjie.",
+    "description": "Sinchroniseer SRT-onderskrifte en inspekteer of redigeer oudio- en videolêers direk in jou blaaier sonder om lêers op te laai."
+  },
+  "files": {
+    "name": "Lêers en argiewe",
+    "h1": "Lêers en argiewe",
+    "title": "Gratis blaaiernutsmiddels vir lêers en argiewe",
+    "summary": "Inspekteer, verdeel en verpak plaaslike lêers sonder om jou blaaier te verlaat.",
+    "description": "Werk privaat met argiewe, kontrolesomme en gestruktureerde lêers direk binne jou blaaiersoortjie."
+  },
+  "text": {
+    "name": "Teks en skryfwerk",
+    "h1": "Teks en skryfwerk",
+    "title": "Gratis teks-, formaterings- en skryfnutsmiddels",
+    "summary": "Tel, maak skoon, vergelyk en formateer teks plaaslik. Werfanalitika tel bladsybesoeke, nie die inhoud van nutsmiddels nie.",
+    "description": "Ontleed, maak skoon, vergelyk verskille en transformeer gewone teks en Markdown direk in jou blaaier."
+  },
+  "developer": {
+    "name": "Ontwikkelaars en data",
+    "h1": "Ontwikkelaars en data",
+    "title": "Blaaiernutsmiddels vir ontwikkelaars en datawerkvloei",
+    "summary": "Skakel JSON na CSV om, formateer data en toets patrone plaaslik.",
+    "description": "Skakel gestruktureerde data soos JSON en CSV om, kodeer waardes en ontfout ontwikkelaarformate privaat in hierdie oortjie."
+  },
+  "design": {
+    "name": "Ontwerp en CSS",
+    "h1": "Ontwerp en CSS",
+    "title": "Gratis CSS- en UI-ontwerpgenerators",
+    "summary": "Verfyn skaduwees, kleure en uitlegreëls met regstreekse voorskoue.",
+    "description": "Genereer skoon CSS-skaduwees, kleurpalette en visuele tokens met onmiddellike regstreekse voorskou in jou blaaier."
+  },
+  "calculators": {
+    "name": "Sakrekenaars en wiskunde",
+    "h1": "Sakrekenaars en wiskunde",
+    "title": "Gratis sakrekenaars en wedloopskeidingbeplanners",
+    "summary": "Beplan wedloopskeidings, finansies en alledaagse getalle met duidelike formules.",
+    "description": "Bereken hardlooptempo's, persentasies en praktiese syfers plaaslik met deursigtige formules."
+  },
+  "converters": {
+    "name": "Eenheid- en tydomskakelaars",
+    "h1": "Eenheid- en tydomskakelaars",
+    "title": "Gratis eenheid-, maat- en tydomskakelaars",
+    "summary": "Skakel eenhede, tydsones en getallestelsels akkuraat in jou blaaier om.",
+    "description": "Vinnige, akkurate omskakeling van eenhede, datums en tydsones wat plaaslik met streekformatering werk."
+  },
+  "productivity": {
+    "name": "Tydhouers en produktiwiteit",
+    "h1": "Tydhouers en produktiwiteit",
+    "title": "Gratis fokustydhouers en groepproduktiwiteitnutsmiddels",
+    "summary": "Meet ’n fokussessie of verdeel ’n groep in gebalanseerde spanne.",
+    "description": "Gebruik stil fokustydhouers, organiseer gebalanseerde spanne en vereenvoudig daaglikse sessies sonder rekeninge."
+  },
+  "security": {
+    "name": "Sekuriteit en privaatheid",
+    "h1": "Sekuriteit en privaatheid",
+    "title": "Gratis sekuriteits- en privaatheidsnutsmiddels aan die kliëntkant",
+    "summary": "Genereer wagwoorde, kontrolekode en plaaslike tokens sonder netwerkversoeke.",
+    "description": "Skep sterk wagwoorde, bereken lêer-hashes en verwyder metadata heeltemal op jou eie toestel."
+  },
+  "everyday": {
+    "name": "Alledaags en leefstyl",
+    "h1": "Alledaags en leefstyl",
+    "title": "Alledaagse helpers en resepsakrekenaars",
+    "summary": "Brou opgietkoffie en hanteer praktiese daaglikse take met presiese mates.",
+    "description": "Meet opgietkoffie-resepte en vereenvoudig praktiese alledaagse roetines direk in jou blaaier."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "žiniatinklio programos",
+    "skipToContent": "Pereiti prie turinio",
+    "homeAria": "Lumi žiniatinklio programų pradžia",
+    "navAria": "Navigacija",
+    "privacy": "Privatumas",
+    "privacyFooter": "Privatumas",
+    "licenses": "Licencijos",
+    "saved": "Išsaugota",
+    "savedApps": "Išsaugotos programos",
+    "language": "Kalba",
+    "chooseLanguage": "Pasirinkti kalbą",
+    "searchLanguages": "Ieškoti kalbų…",
+    "close": "Uždaryti",
+    "tierLabels": {
+      "1": "Pagrindinės pasaulio",
+      "2": "Regioninės",
+      "3": "Pasaulinės",
+      "4": "Daugiau kalbų"
+    },
+    "privacyDialog": {
+      "title": "Kas lieka čia?",
+      "p1": "Jūsų failai, tekstas ir skaičiavimai lieka šioje kortelėje. „Lumi“ svetainę teikia per „Cloudflare“. Įkeliant puslapį siunčiamos įprastos žiniatinklio užklausos, įskaitant jūsų IP adresą ir puslapio kelią. Kiekviename /webapps/ puslapyje apsilankymams skaičiuoti naudojama „Google Analytics“. Analitikos puslapių URL adresuose neįtraukiami užklausos parametrai ir fragmentai. „Google“ gali naudoti slapukus ir tvarkyti įrenginio bei naudojimo duomenis.",
+      "p2": "Vietinėje saugykloje saugomi tik išsaugotų programų ID ir išdėstymo nustatymas. Juos galite ištrinti pašalinę žymes ir atstatę rodinį arba išvalę svetainės duomenis. Kiti šio domeno puslapiai naudoja tą pačią naršyklės saugyklą.",
+      "p3": "Bendrinamoje nustatymų nuorodoje yra rodomi nustatymai. Kiekvienas, turintis šią nuorodą, gali juos perskaityti. Kopijos iškarpinėje ir atsisiuntimai lieka jūsų žinioje."
+    }
+  },
+  "home": {
+    "heading": "Kasdieniai įrankiai",
+    "title": "Nemokami naršyklės įrankiai kasdieniams darbams",
+    "tagline": "Nemokamos žiniatinklio programos, veikiančios jūsų naršyklėje. Be registracijos ir failų įkėlimo.",
+    "categorySuffix": " Veikia vietoje jūsų naršyklėje nemokamai.",
+    "pageSuffix": " · Puslapis "
+  },
+  "directory": {
+    "allApps": "Visos programos",
+    "allAppsShort": "Visos",
+    "searchLabel": "Ieškoti visų programų",
+    "searchPlaceholder": "Ieškoti programų ar užduočių…",
+    "clearSearch": "Išvalyti paiešką",
+    "categoriesAria": "Kategorijos",
+    "gridView": "Tinklelio rodinys",
+    "listView": "Sąrašo rodinys",
+    "savedApps": "Išsaugotos programos",
+    "searchResults": "Paieškos rezultatai",
+    "showAll": "Rodyti visas",
+    "indexError": "Nepavyko įkelti paieškos indekso.",
+    "retry": "Bandyti dar kartą",
+    "noSavedTitle": "Dar nėra išsaugotų programų",
+    "noSavedBody": "Spustelėkite žymę, kad išsaugotumėte programą šioje naršyklėje.",
+    "noResultsTitle": "Atitinkančių programų nerasta",
+    "noResultsBody": "Pabandykite trumpesnę frazę arba failo tipą.",
+    "appsAria": "Programos",
+    "showMore": "Rodyti daugiau",
+    "prev": "Atgal",
+    "next": "Toliau"
+  },
+  "tool": {
+    "breadcrumbsAria": "Naršymo kelias",
+    "allApps": "Visos programos",
+    "enableJs": "Įjunkite JavaScript, kad galėtumėte naudoti šią programą.",
+    "processedLocally": "Apdorojama jūsų įrenginyje",
+    "howToUse": "Kaip naudotis",
+    "example": "Pavyzdys",
+    "faq": "Dažniausiai užduodami klausimai",
+    "relatedApps": "Susijusios programos"
+  },
+  "controls": {
+    "copy": "Kopijuoti",
+    "copied": "Nukopijuota",
+    "copySettingsLink": "Kopijuoti nustatymų nuorodą",
+    "copyManually": "Kopijuoti rankiniu būdu",
+    "download": "Atsisiųsti",
+    "start": "Pradėti",
+    "pause": "Pristabdyti",
+    "startAgain": "Pradėti iš naujo",
+    "reset": "Atstatyti",
+    "save": "Išsaugoti",
+    "saved": "Išsaugota",
+    "saveApp": "Išsaugoti programą",
+    "removeFromSaved": "Pašalinti iš išsaugotų",
+    "saveError": "Nepavyko išsaugoti. Patikrinkite naršyklės saugyklos nustatymus."
+  },
+  "footer": {
+    "tagline": "Privatūs, vietoje veikiantys naršyklės įrankiai tiesiog jūsų kortelėje. Be registracijos ir be failų siuntimo.",
+    "toolsLabel": "įrankiai",
+    "languagesCountLabel": "kalbos",
+    "localOnly": "Darbas vietoje",
+    "categoriesHeading": "Kategorijos",
+    "popularHeading": "Populiarūs įrankiai",
+    "resourcesHeading": "Ištekliai",
+    "languagesHeading": "Kalbos",
+    "moreLanguages": "Daugiau kalbų",
+    "sitemap": "Svetainės medis",
+    "localeSitemap": "Šios kalbos svetainės medis",
+    "lastBuilt": "Paskutinė versija",
+    "copyright": "Lumi Web Apps"
+  }
+}

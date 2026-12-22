@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Yeqela kokuqukethwe",
+    "homeAria": "Ikhaya le-Lumi Web Apps",
+    "navAria": "Ukuzulazula",
+    "privacy": "Ubumfihlo",
+    "privacyFooter": "Ubumfihlo",
+    "licenses": "Amalayisense",
+    "saved": "Okulondoloziwe",
+    "savedApps": "Izinhlelo ezilondoloziwe",
+    "language": "Ulimi",
+    "chooseLanguage": "Khetha ulimi",
+    "searchLanguages": "Sesha izilimi…",
+    "close": "Vala",
+    "tierLabels": {
+      "1": "Okuyinhloko emhlabeni",
+      "2": "Okwesifunda",
+      "3": "Okwomhlaba jikelele",
+      "4": "Ezinye izilimi"
+    },
+    "privacyDialog": {
+      "title": "Yini esala lapha?",
+      "p1": "Amafayela akho, umbhalo nezibalo zihlala kule thebhu kuphela. I-Lumi isebenzisa i-Cloudflare ukuhambisa le sayithi. Ukuvula ikhasi kuthumela izicelo zewebhu ezivamile, okuhlanganisa ikheli lakho le-IP nendlela yekhasi. Lonke ikhasi le-/webapps/ lisebenzisa i-Google Analytics ukubala ukuvakashelwa. Ama-URL amakhasi athunyelwa ku-Analytics awafaki amanani emibuzo noma izingcezu ze-URL. I-Google ingasebenzisa amakhukhi futhi icubungule idatha yedivayisi neyokusetshenziswa.",
+      "p2": "Ama-ID ezinhlelo ezilondoloziwe nokukhethwa kwesakhiwo kuphela okusebenzisa isitoreji sesiphequluli. Kusule ngokususa amabhukhimakhi nokusetha kabusha ukubuka, noma ukusula idatha yesayithi. Amanye amakhasi kule domini abelana ngesitoreji esifanayo sesiphequluli.",
+      "p3": "Isixhumanisi sezilungiselelo okwabelwana ngaso sihlanganisa izilungiselelo eziboniswayo. Noma ubani onaleso sixhumanisi angazifunda. Okukopishelwe ebhodini lokunameka nokulandwayo kuhlala ngaphansi kokulawula kwakho."
+    }
+  },
+  "home": {
+    "heading": "Amathuluzi ansuku zonke",
+    "title": "Amathuluzi esiphequluli amahhala emisebenzi yansuku zonke",
+    "tagline": "Izinhlelo zewebhu zamahhala ezisebenza kusiphequluli sakho. Akukho ukubhalisa, akukho ukulayisha amafayela.",
+    "categorySuffix": " Zisebenza mahhala ngqo kusiphequluli sakho.",
+    "pageSuffix": " · Ikhasi "
+  },
+  "directory": {
+    "allApps": "Zonke izinhlelo",
+    "allAppsShort": "Zonke",
+    "searchLabel": "Sesha zonke izinhlelo",
+    "searchPlaceholder": "Sesha izinhlelo noma imisebenzi…",
+    "clearSearch": "Sula ukusesha",
+    "categoriesAria": "Izigaba",
+    "gridView": "Ukubuka kwegridi",
+    "listView": "Ukubuka kohlu",
+    "savedApps": "Izinhlelo ezilondoloziwe",
+    "searchResults": "Imiphumela yokusesha",
+    "showAll": "Bonisa konke",
+    "indexError": "Ayikwazanga ukulayisha inkomba yokusesha.",
+    "retry": "Zama futhi",
+    "noSavedTitle": "Azikho izinhlelo ezilondoloziwe okwamanje",
+    "noSavedBody": "Khetha ibhukhimakhi ukuze ugcine uhlelo kulesi siphequluli.",
+    "noResultsTitle": "Azikho izinhlelo ezifanayo",
+    "noResultsBody": "Zama ibinzana elifushane noma uhlobo lwefayela.",
+    "appsAria": "Izinhlelo",
+    "showMore": "Bonisa okuningi",
+    "prev": "Emuva",
+    "next": "Okulandelayo"
+  },
+  "tool": {
+    "breadcrumbsAria": "Indlela yamakhasi",
+    "allApps": "Zonke izinhlelo",
+    "enableJs": "Nika amandla i-JavaScript ukuze usebenzise lolu hlelo.",
+    "processedLocally": "Kucutshungulwa kudivayisi yakho",
+    "howToUse": "Indlela yokukusebenzisa",
+    "example": "Isibonelo",
+    "faq": "Imibuzo evame ukubuzwa",
+    "relatedApps": "Izinhlelo ezihlobene"
+  },
+  "controls": {
+    "copy": "Kopisha",
+    "copied": "Kukopishiwe",
+    "copySettingsLink": "Kopisha isixhumanisi sezilungiselelo",
+    "copyManually": "Kopisha ngesandla",
+    "download": "Landa",
+    "start": "Qala",
+    "pause": "Misa isikhashana",
+    "startAgain": "Qala futhi",
+    "reset": "Setha kabusha",
+    "save": "Londoloza",
+    "saved": "Kulondoloziwe",
+    "saveApp": "Londoloza uhlelo",
+    "removeFromSaved": "Susa kokulondoloziwe",
+    "saveError": "Ayikwazanga ukulondoloza. Hlola izilungiselelo zesitoreji sesiphequluli sakho."
+  },
+  "footer": {
+    "tagline": "Amathuluzi esiphequluli ayimfihlo asebenza ngqo kuthebhu yakho. Akukho ukubhalisa, akukho ukulayisha amafayela.",
+    "toolsLabel": "amathuluzi",
+    "languagesCountLabel": "izilimi",
+    "localOnly": "Kudivayisi yakho",
+    "categoriesHeading": "Izigaba",
+    "popularHeading": "Amathuluzi adumile",
+    "resourcesHeading": "Izinsiza",
+    "languagesHeading": "Izilimi",
+    "moreLanguages": "Ezinye izilimi",
+    "sitemap": "Imephu yesayithi",
+    "localeSitemap": "Imephu yezilimi",
+    "lastBuilt": "Ukwakhiwa kwakamuva",
+    "copyright": "Lumi Web Apps"
+  }
+}

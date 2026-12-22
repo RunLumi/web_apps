@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Apps Web",
+    "skipToContent": "Aller au contenu",
+    "homeAria": "Accueil de Lumi Apps Web",
+    "navAria": "Navigation",
+    "privacy": "Confidentialité",
+    "privacyFooter": "Confidentialité",
+    "licenses": "Licences",
+    "saved": "Favoris",
+    "savedApps": "Apps enregistrées",
+    "language": "Langue",
+    "chooseLanguage": "Choisir la langue",
+    "searchLanguages": "Rechercher une langue…",
+    "close": "Fermer",
+    "tierLabels": {
+      "1": "Langues principales",
+      "2": "Régionales",
+      "3": "Internationales",
+      "4": "Autres langues"
+    },
+    "privacyDialog": {
+      "title": "Qu’est-ce qui reste ici ?",
+      "p1": "Vos fichiers, textes et calculs restent dans cet onglet. Lumi diffuse le site via Cloudflare. Le chargement d’une page envoie des requêtes web classiques, incluant votre adresse IP et le chemin de la page. Chaque page /webapps/ utilise Google Analytics pour comptabiliser les visites. Les URL transmises à l’outil de mesure omettent les paramètres de requête et les fragments. Google peut utiliser des cookies et traiter des données sur l’appareil et l’usage.",
+      "p2": "Seuls les identifiants des apps enregistrées et la préférence d’affichage utilisent le stockage local. Vous pouvez les effacer en retirant vos favoris et en réinitialisant la vue, ou en supprimant les données du site. D’autres pages de ce domaine partagent le même stockage navigateur.",
+      "p3": "Un lien de réglages partagé inclut les paramètres affichés. Toute personne disposant de ce lien peut les consulter. Les copies dans le presse-papiers et les téléchargements restent sous votre contrôle."
+    }
+  },
+  "home": {
+    "heading": "Outils du quotidien",
+    "title": "Outils en ligne gratuits dans le navigateur au quotidien",
+    "tagline": "Applications web gratuites exécutées dans votre navigateur. Sans inscription ni envoi de fichier.",
+    "categorySuffix": " À utiliser gratuitement en local dans votre navigateur.",
+    "pageSuffix": " · Page "
+  },
+  "directory": {
+    "allApps": "Toutes les apps",
+    "allAppsShort": "Toutes",
+    "searchLabel": "Rechercher dans toutes les apps",
+    "searchPlaceholder": "Rechercher une app ou une tâche…",
+    "clearSearch": "Effacer la recherche",
+    "categoriesAria": "Catégories",
+    "gridView": "Vue grille",
+    "listView": "Vue liste",
+    "savedApps": "Apps enregistrées",
+    "searchResults": "Résultats de recherche",
+    "showAll": "Tout afficher",
+    "indexError": "Impossible de charger l’index de recherche.",
+    "retry": "Réessayer",
+    "noSavedTitle": "Aucune app enregistrée",
+    "noSavedBody": "Cliquez sur le signet pour garder une app dans ce navigateur.",
+    "noResultsTitle": "Aucune app correspondante",
+    "noResultsBody": "Essayez un mot-clé plus court ou un type de fichier.",
+    "appsAria": "Apps",
+    "showMore": "Afficher plus",
+    "prev": "Précédent",
+    "next": "Suivant"
+  },
+  "tool": {
+    "breadcrumbsAria": "Fil d’Ariane",
+    "allApps": "Toutes les apps",
+    "enableJs": "Activez JavaScript pour utiliser cette app.",
+    "processedLocally": "Traité sur votre appareil",
+    "howToUse": "Comment l’utiliser",
+    "example": "Exemple",
+    "faq": "Questions fréquentes",
+    "relatedApps": "Apps associées"
+  },
+  "controls": {
+    "copy": "Copier",
+    "copied": "Copié",
+    "copySettingsLink": "Copier le lien des réglages",
+    "copyManually": "Copier manuellement",
+    "download": "Télécharger",
+    "start": "Démarrer",
+    "pause": "Pause",
+    "startAgain": "Recommencer",
+    "reset": "Réinitialiser",
+    "save": "Enregistrer",
+    "saved": "Enregistrée",
+    "saveApp": "Enregistrer l’app",
+    "removeFromSaved": "Retirer des favoris",
+    "saveError": "Enregistrement impossible. Vérifiez les réglages de stockage du navigateur."
+  },
+  "footer": {
+    "tagline": "Outils de navigateur privés et locaux, exécutés directement dans votre onglet. Sans compte ni téléversement.",
+    "toolsLabel": "outils",
+    "languagesCountLabel": "langues",
+    "localOnly": "Local d’abord",
+    "categoriesHeading": "Catégories",
+    "popularHeading": "Outils phares",
+    "resourcesHeading": "Ressources",
+    "languagesHeading": "Langues",
+    "moreLanguages": "Autres langues",
+    "sitemap": "Plan du site",
+    "localeSitemap": "Plan par langue",
+    "lastBuilt": "Dernière mise à jour",
+    "copyright": "Lumi Apps Web"
+  }
+}

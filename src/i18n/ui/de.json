@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web-Apps",
+    "skipToContent": "Zum Inhalt springen",
+    "homeAria": "Startseite von Lumi Web-Apps",
+    "navAria": "Navigation",
+    "privacy": "Datenschutz",
+    "privacyFooter": "Datenschutz",
+    "licenses": "Lizenzen",
+    "saved": "Gespeichert",
+    "savedApps": "Gespeicherte Apps",
+    "language": "Sprache",
+    "chooseLanguage": "Sprache wählen",
+    "searchLanguages": "Sprachen suchen…",
+    "close": "Schließen",
+    "tierLabels": {
+      "1": "Weltweit wichtigste",
+      "2": "Regional",
+      "3": "Global",
+      "4": "Weitere Sprachen"
+    },
+    "privacyDialog": {
+      "title": "Was bleibt auf Ihrem Gerät?",
+      "p1": "Ihre Dateien, Texte und Berechnungen bleiben in diesem Tab. Lumi stellt die Website über Cloudflare bereit. Beim Laden einer Seite werden normale Webanfragen einschließlich Ihrer IP-Adresse und des Seitenpfads gesendet. Jede /webapps/-Seite nutzt Google Analytics zur Besuchszählung. Dabei werden Abfrageparameter und Fragmente aus den URLs entfernt. Google kann Cookies verwenden sowie Geräte- und Nutzungsdaten verarbeiten.",
+      "p2": "Ausschließlich die IDs gespeicherter Apps und die Ansichtseinstellung werden lokal gespeichert. Sie können diese löschen, indem Sie Lesezeichen entfernen und die Ansicht zurücksetzen oder die Website-Daten löschen. Andere Seiten dieser Domain teilen denselben Browserspeicher.",
+      "p3": "Ein geteilter Einstellungslink enthält die angezeigten Einstellungen. Jede Person mit diesem Link kann sie lesen. Kopien in die Zwischenablage und Downloads bleiben vollständig unter Ihrer Kontrolle."
+    }
+  },
+  "home": {
+    "heading": "Alltags-Tools",
+    "title": "Kostenlose Browser-Tools für alltägliche Aufgaben",
+    "tagline": "Kostenlose Web-Apps direkt im Browser. Ohne Anmeldung und ohne Upload.",
+    "categorySuffix": " Kostenlos und lokal im Browser nutzen.",
+    "pageSuffix": " · Seite "
+  },
+  "directory": {
+    "allApps": "Alle Apps",
+    "allAppsShort": "Alle",
+    "searchLabel": "Alle Apps durchsuchen",
+    "searchPlaceholder": "Apps oder Aufgaben suchen…",
+    "clearSearch": "Suche leeren",
+    "categoriesAria": "Kategorien",
+    "gridView": "Kachelansicht",
+    "listView": "Listenansicht",
+    "savedApps": "Gespeicherte Apps",
+    "searchResults": "Suchergebnisse",
+    "showAll": "Alle anzeigen",
+    "indexError": "Der Suchindex konnte nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "noSavedTitle": "Noch keine Apps gespeichert",
+    "noSavedBody": "Wählen Sie das Lesezeichen, um eine App in diesem Browser zu merken.",
+    "noResultsTitle": "Keine passenden Apps",
+    "noResultsBody": "Versuchen Sie es mit einem kürzeren Begriff oder einem Dateityp.",
+    "appsAria": "Apps",
+    "showMore": "Mehr anzeigen",
+    "prev": "Zurück",
+    "next": "Weiter"
+  },
+  "tool": {
+    "breadcrumbsAria": "Brotkrumennavigation",
+    "allApps": "Alle Apps",
+    "enableJs": "Aktivieren Sie JavaScript, um diese App zu nutzen.",
+    "processedLocally": "Lokal auf Ihrem Gerät verarbeitet",
+    "howToUse": "So funktioniert’s",
+    "example": "Beispiel",
+    "faq": "Häufig gestellte Fragen",
+    "relatedApps": "Ähnliche Apps"
+  },
+  "controls": {
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copySettingsLink": "Einstellungslink kopieren",
+    "copyManually": "Manuell kopieren",
+    "download": "Herunterladen",
+    "start": "Starten",
+    "pause": "Pausieren",
+    "startAgain": "Neu starten",
+    "reset": "Zurücksetzen",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "saveApp": "App speichern",
+    "removeFromSaved": "Aus Gespeicherten entfernen",
+    "saveError": "Speichern fehlgeschlagen. Prüfen Sie die Speichereinstellungen Ihres Browsers."
+  },
+  "footer": {
+    "tagline": "Datenschutzfreundliche Local-First-Browser-Tools, die direkt in Ihrem Tab laufen. Ohne Registrierung, ohne Datei-Upload.",
+    "toolsLabel": "Tools",
+    "languagesCountLabel": "Sprachen",
+    "localOnly": "Local-First",
+    "categoriesHeading": "Kategorien",
+    "popularHeading": "Beliebte Tools",
+    "resourcesHeading": "Ressourcen",
+    "languagesHeading": "Sprachen",
+    "moreLanguages": "Weitere Sprachen",
+    "sitemap": "Sitemap",
+    "localeSitemap": "Sprach-Sitemap",
+    "lastBuilt": "Letzter Stand",
+    "copyright": "Lumi Web-Apps"
+  }
+}

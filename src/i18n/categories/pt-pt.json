@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF e documentos",
+    "h1": "PDF e documentos",
+    "title": "Utilitários PDF gratuitos no browser sem enviar ficheiros",
+    "summary": "Combine, divida, comprima e examine documentos PDF sem carregar ficheiros.",
+    "description": "Edite, junte, separe e otimize ficheiros PDF diretamente no browser. Sem carregamentos e com resultado imediato."
+  },
+  "images": {
+    "name": "Imagens e fotografia",
+    "h1": "Imagens e fotografia",
+    "title": "Ferramentas gratuitas para editar e comprimir fotografias",
+    "summary": "Comprima, redimensione e converta fotografias localmente no seu computador.",
+    "description": "Reduza o tamanho, redimensione e converta ficheiros JPEG, PNG e WebP no browser sem carregar nenhuma imagem."
+  },
+  "audio-video": {
+    "name": "Áudio, vídeo e legendas",
+    "h1": "Áudio, vídeo e legendas",
+    "title": "Ferramentas gratuitas de áudio, vídeo e legendas SRT locais",
+    "summary": "Acerte o tempo de legendas e processe ficheiros multimédia neste separador.",
+    "description": "Sincronize legendas SRT e inspecione ou edite ficheiros de áudio e vídeo no browser sem carregar nada."
+  },
+  "files": {
+    "name": "Ficheiros e arquivos comprimidos",
+    "h1": "Ficheiros e arquivos comprimidos",
+    "title": "Utilitários gratuitos para ficheiros e arquivos comprimidos",
+    "summary": "Verifique, parta e empacote ficheiros locais sem sair do browser.",
+    "description": "Trabalhe com arquivos comprimidos, somas de verificação e ficheiros estruturados de forma privada no separador."
+  },
+  "text": {
+    "name": "Texto e redação",
+    "h1": "Texto e redação",
+    "title": "Utilitários gratuitos para contar, limpar e formatar texto",
+    "summary": "Conte, limpe, compare e formate texto localmente. A analítica contabiliza visitas às páginas e não o conteúdo.",
+    "description": "Analise, limpe, compare e transforme texto simples e Markdown diretamente no seu browser."
+  },
+  "developer": {
+    "name": "Desenvolvimento e dados",
+    "h1": "Desenvolvimento e dados",
+    "title": "Utilitários web para programadores, JSON e ficheiros CSV",
+    "summary": "Transforme JSON em CSV, formate dados e teste expressões em local.",
+    "description": "Converta dados estruturados como JSON e CSV, codifique valores e depure formatos em privado neste separador."
+  },
+  "design": {
+    "name": "Design e CSS",
+    "h1": "Design e CSS",
+    "title": "Geradores gratuitos de código CSS e design de interfaces",
+    "summary": "Ajuste sombras, cores e regras de disposição com pré-visualização imediata.",
+    "description": "Produza sombras CSS limpas, paletas cromáticas e variáveis visuais com pré-visualização ao vivo no browser."
+  },
+  "calculators": {
+    "name": "Calculadoras e matemática",
+    "h1": "Calculadoras e matemática",
+    "title": "Calculadoras gratuitas de ritmos, parciais e despesas",
+    "summary": "Planeie parciais de corrida, orçamentos e contas correntes com fórmulas claras.",
+    "description": "Apure ritmos de corrida, percentagens e valores úteis localmente com fórmulas totalmente transparentes."
+  },
+  "converters": {
+    "name": "Conversores de unidades e horas",
+    "h1": "Conversores de unidades e horas",
+    "title": "Conversores gratuitos de medidas, unidades e fusos horários",
+    "summary": "Converta unidades, fusos horários e bases numéricas com rigor no browser.",
+    "description": "Conversões rápidas e precisas de unidades, datas e fusos horários efetuadas localmente segundo o idioma."
+  },
+  "productivity": {
+    "name": "Temporizadores e produtividade",
+    "h1": "Temporizadores e produtividade",
+    "title": "Temporizadores de concentração e equipas equilibradas",
+    "summary": "Cronometre sessões de trabalho ou distribua um grupo em equipas equilibradas.",
+    "description": "Ative temporizadores discretos, forme equipas justas e organize sessões diárias sem precisar de conta."
+  },
+  "security": {
+    "name": "Segurança e privacidade",
+    "h1": "Segurança e privacidade",
+    "title": "Ferramentas gratuitas de palavras-passe e privacidade local",
+    "summary": "Crie palavras-passe, hashes e tokens locais sem pedidos de rede.",
+    "description": "Gere palavras-passe robustas, calcule hashes de ficheiros e limpe metadados totalmente no seu dispositivo."
+  },
+  "everyday": {
+    "name": "Dia a dia e receitas",
+    "h1": "Dia a dia e receitas",
+    "title": "Ajudas diárias e calculadoras de receitas gratuitas",
+    "summary": "Prepare café de filtro e realize tarefas cotidianas com medidas exatas.",
+    "description": "Ajuste receitas de café de filtro e simplifique rotinas práticas diretamente a partir do seu browser."
+  }
+}

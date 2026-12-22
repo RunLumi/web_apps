@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Léim go dtí an t-ábhar",
+    "homeAria": "Baile Lumi Web Apps",
+    "navAria": "Nascleanúint",
+    "privacy": "Príobháideachas",
+    "privacyFooter": "Príobháideachas",
+    "licenses": "Ceadúnais",
+    "saved": "Sábháilte",
+    "savedApps": "Aipeanna sábháilte",
+    "language": "Teanga",
+    "chooseLanguage": "Roghnaigh teanga",
+    "searchLanguages": "Cuardaigh teangacha…",
+    "close": "Dún",
+    "tierLabels": {
+      "1": "Croí domhanda",
+      "2": "Réigiúnach",
+      "3": "Domhanda",
+      "4": "Tuilleadh teangacha"
+    },
+    "privacyDialog": {
+      "title": "Cad a fhanann anseo?",
+      "p1": "Fanann do chomhaid, do théacs agus do ríomhanna sa chluaisín seo. Seirbheálann Lumi an suíomh trí Cloudflare. Nuair a lódáltar leathanach seoltar gnáth-iarratais ghréasáin, lena n-áirítear do sheoladh IP agus conair an leathanaigh. Úsáideann gach leathanach /webapps/ Google Analytics chun cuairteanna a chomhaireamh. Fágann URLanna anailísíochta luachanna iarratais agus blúirí ar lár. Féadfaidh Google fianáin a úsáid agus sonraí gléis is úsáide a phróiseáil.",
+      "p2": "Ní úsáideann ach aitheantais aipeanna sábháilte agus rogha an leagain amach an stóras áitiúil. Glan iad trí leabharmharcanna a bhaint agus an amharc a athshocrú, nó trí shonraí an tsuímh a ghlanadh. Roinneann leathanaigh eile ar an bhfearann seo an stóras brabhsálaí céanna.",
+      "p3": "Áiríonn nasc socruithe roinnte na socruithe a thaispeántar. Is féidir le duine ar bith ag a bhfuil an nasc sin iad a léamh. Fanann cóipeanna gearrthaisce agus íoslódálacha faoi do smacht."
+    }
+  },
+  "home": {
+    "heading": "Uirlisí laethúla",
+    "title": "Uirlisí brabhsálaí saor in aisce do thascanna laethúla",
+    "tagline": "Aipeanna gréasáin saor in aisce a ritheann i do bhrabhsálaí. Gan clárú, gan uaslódáil.",
+    "categorySuffix": " Oibrigh go háitiúil i do bhrabhsálaí saor in aisce.",
+    "pageSuffix": " · Leathanach "
+  },
+  "directory": {
+    "allApps": "Gach aip",
+    "allAppsShort": "Gach aip",
+    "searchLabel": "Cuardaigh gach aip",
+    "searchPlaceholder": "Cuardaigh aipeanna nó tascanna…",
+    "clearSearch": "Glan an cuardach",
+    "categoriesAria": "Catagóirí",
+    "gridView": "Amharc greille",
+    "listView": "Amharc liosta",
+    "savedApps": "Aipeanna sábháilte",
+    "searchResults": "Torthaí cuardaigh",
+    "showAll": "Taispeáin gach ceann",
+    "indexError": "Ní féidir an t-innéacs cuardaigh a lódáil.",
+    "retry": "Bain triail eile as",
+    "noSavedTitle": "Níl aon aip sábháilte fós",
+    "noSavedBody": "Roghnaigh leabharmharc chun aip a choinneáil ar an mbrabhsálaí seo.",
+    "noResultsTitle": "Níl aon aip chomhoiriúnach ann",
+    "noResultsBody": "Bain triail as frása níos giorra nó cineál comhaid.",
+    "appsAria": "Aipeanna",
+    "showMore": "Taispeáin níos mó",
+    "prev": "Siar",
+    "next": "Ar aghaidh"
+  },
+  "tool": {
+    "breadcrumbsAria": "Grabhráin aráin",
+    "allApps": "Gach aip",
+    "enableJs": "Cumasaigh JavaScript chun an aip seo a úsáid.",
+    "processedLocally": "Próiseáilte ar do ghléas",
+    "howToUse": "Conas í a úsáid",
+    "example": "Sampla",
+    "faq": "Ceisteanna coitianta",
+    "relatedApps": "Aipeanna gaolmhara"
+  },
+  "controls": {
+    "copy": "Cóipeáil",
+    "copied": "Cóipeáilte",
+    "copySettingsLink": "Cóipeáil nasc na socruithe",
+    "copyManually": "Cóipeáil de láimh",
+    "download": "Íoslódáil",
+    "start": "Tosaigh",
+    "pause": "Cuir ar sos",
+    "startAgain": "Tosaigh arís",
+    "reset": "Athshocraigh",
+    "save": "Sábháil",
+    "saved": "Sábháilte",
+    "saveApp": "Sábháil an aip",
+    "removeFromSaved": "Bain ó na cinn sábháilte",
+    "saveError": "Níorbh fhéidir sábháil. Seiceáil socruithe stórála do bhrabhsálaí."
+  },
+  "footer": {
+    "tagline": "Uirlisí brabhsálaí príobháideacha, áitiúla ar dtús, a ritheann go díreach i do chluaisín. Gan clárú, gan uaslódáil comhad.",
+    "toolsLabel": "uirlis",
+    "languagesCountLabel": "teanga",
+    "localOnly": "Áitiúil ar dtús",
+    "categoriesHeading": "Catagóirí",
+    "popularHeading": "Uirlisí faoi thrácht",
+    "resourcesHeading": "Acmhainní",
+    "languagesHeading": "Teangacha",
+    "moreLanguages": "Tuilleadh teangacha",
+    "sitemap": "Léarscáil an tsuímh",
+    "localeSitemap": "Léarscáil na teanga",
+    "lastBuilt": "An tógáil is déanaí",
+    "copyright": "Lumi Web Apps"
+  }
+}

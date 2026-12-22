@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Hoppa till innehåll",
+    "homeAria": "Lumi Web Apps startsida",
+    "navAria": "Navigering",
+    "privacy": "Integritet",
+    "privacyFooter": "Integritet",
+    "licenses": "Licenser",
+    "saved": "Sparat",
+    "savedApps": "Sparade appar",
+    "language": "Språk",
+    "chooseLanguage": "Välj språk",
+    "searchLanguages": "Sök språk…",
+    "close": "Stäng",
+    "tierLabels": {
+      "1": "Globalt standardutbud",
+      "2": "Regionalt",
+      "3": "Globalt",
+      "4": "Fler språk"
+    },
+    "privacyDialog": {
+      "title": "Vad stannar här?",
+      "p1": "Dina filer, texter och beräkningar stannar i den här fliken. Lumi levererar webbplatsen via Cloudflare. När en sida laddas skickas vanliga webbförfrågningar, inklusive din IP-adress och sidans sökväg. Varje /webapps/-sida använder Google Analytics för att räkna besök. Sid-URL:er som skickas till analysverktyget utelämnar frågeparametrar och fragmentvärden. Google kan använda cookies och behandla enhets- och användningsdata.",
+      "p2": "Endast sparade app-ID:n och din layoutinställning använder lokal lagring. Rensa dem genom att ta bort bokmärken och återställa vyn, eller genom att rensa webbplatsdata. Andra sidor på den här domänen delar samma webbläsarlagring.",
+      "p3": "En delad inställningslänk innehåller de visade inställningarna. Alla med länken kan läsa dem. Urklipp och nedladdningar förblir under din kontroll."
+    }
+  },
+  "home": {
+    "heading": "Verktyg för vardagen",
+    "title": "Gratis webbläsarverktyg för vardagens uppgifter",
+    "tagline": "Gratis webbappar som körs i webbläsaren. Ingen registrering, ingen uppladdning.",
+    "categorySuffix": " Arbeta lokalt och gratis i webbläsaren.",
+    "pageSuffix": " · Sida "
+  },
+  "directory": {
+    "allApps": "Alla appar",
+    "allAppsShort": "Alla",
+    "searchLabel": "Sök bland alla appar",
+    "searchPlaceholder": "Sök appar eller uppgifter…",
+    "clearSearch": "Rensa sökning",
+    "categoriesAria": "Kategorier",
+    "gridView": "Rutnätsvy",
+    "listView": "Listvy",
+    "savedApps": "Sparade appar",
+    "searchResults": "Sökresultat",
+    "showAll": "Visa alla",
+    "indexError": "Det gick inte att läsa in sökindexet.",
+    "retry": "Försök igen",
+    "noSavedTitle": "Inga sparade appar än",
+    "noSavedBody": "Välj ett bokmärke för att spara en app i den här webbläsaren.",
+    "noResultsTitle": "Inga matchande appar",
+    "noResultsBody": "Prova en kortare fras eller en filtyp.",
+    "appsAria": "Appar",
+    "showMore": "Visa fler",
+    "prev": "Tillbaka",
+    "next": "Nästa"
+  },
+  "tool": {
+    "breadcrumbsAria": "Länkstig",
+    "allApps": "Alla appar",
+    "enableJs": "Aktivera JavaScript för att använda den här appen.",
+    "processedLocally": "Bearbetas lokalt på din enhet",
+    "howToUse": "Så använder du den",
+    "example": "Exempel",
+    "faq": "Vanliga frågor",
+    "relatedApps": "Relaterade appar"
+  },
+  "controls": {
+    "copy": "Kopiera",
+    "copied": "Kopierat",
+    "copySettingsLink": "Kopiera inställningslänk",
+    "copyManually": "Kopiera manuellt",
+    "download": "Ladda ner",
+    "start": "Starta",
+    "pause": "Pausa",
+    "startAgain": "Börja om",
+    "reset": "Återställ",
+    "save": "Spara",
+    "saved": "Sparad",
+    "saveApp": "Spara app",
+    "removeFromSaved": "Ta bort från sparade",
+    "saveError": "Kunde inte spara. Kontrollera webbläsarens lagringsinställningar."
+  },
+  "footer": {
+    "tagline": "Integritetsvänliga webbläsarverktyg som körs lokalt direkt i din flik. Ingen registrering, ingen filuppladdning.",
+    "toolsLabel": "verktyg",
+    "languagesCountLabel": "språk",
+    "localOnly": "Lokalt först",
+    "categoriesHeading": "Kategorier",
+    "popularHeading": "Utvalda verktyg",
+    "resourcesHeading": "Resurser",
+    "languagesHeading": "Språk",
+    "moreLanguages": "Fler språk",
+    "sitemap": "Webbplatskarta",
+    "localeSitemap": "Språkkarta",
+    "lastBuilt": "Senaste bygge",
+    "copyright": "Lumi Web Apps"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Aqbeż għall-kontenut",
+    "homeAria": "Paġna ewlenija ta' Lumi Web Apps",
+    "navAria": "Navigazzjoni",
+    "privacy": "Privatezza",
+    "privacyFooter": "Privatezza",
+    "licenses": "Liċenzji",
+    "saved": "Issejvjati",
+    "savedApps": "Apps issejvjati",
+    "language": "Lingwa",
+    "chooseLanguage": "Agħżel lingwa",
+    "searchLanguages": "Fittex il-lingwi…",
+    "close": "Agħlaq",
+    "tierLabels": {
+      "1": "Ewlenin globali",
+      "2": "Reġjonali",
+      "3": "Globali",
+      "4": "Iktar lingwi"
+    },
+    "privacyDialog": {
+      "title": "X'jibqa' hawn?",
+      "p1": "Il-fajls, it-test u l-kalkoli tiegħek jibqgħu f'din it-tab. Lumi jservi s-sit permezz ta' Cloudflare. Meta titgħabba paġna jintbagħtu talbiet normali tal-web, inkluż l-indirizz IP tiegħek u l-mogħdija tal-paġna. Kull paġna /webapps/ tuża Google Analytics biex tgħodd iż-żjarat. L-URLs tal-analitika jħallu barra l-valuri tal-mistoqsija u l-frammenti. Google jista' juża cookies u jipproċessa dejta dwar it-tagħmir u l-użu.",
+      "p2": "L-IDs tal-apps issejvjati u l-preferenza tad-dehra biss jużaw il-ħażna lokali. Tista' tneħħihom billi tneħħi l-bookmarks u tirrisettja d-dehra, jew billi tħassar id-dejta tas-sit. Paġni oħra fuq dan id-dominju jaqsmu l-istess ħażna tal-brawżer.",
+      "p3": "Ħolqa ta' settings maqsuma tinkludi s-settings murija. Kull min għandu dik il-ħolqa jista' jaqrahom. Il-kopji fil-clipboard u t-tniżżil jibqgħu taħt il-kontroll tiegħek."
+    }
+  },
+  "home": {
+    "heading": "Għodod ta' kuljum",
+    "title": "Għodod tal-brawżer bla ħlas għal xogħol ta' kuljum",
+    "tagline": "Apps tal-web bla ħlas li jaħdmu fil-brawżer tiegħek. Mingħajr reġistrazzjoni u mingħajr ma ttella' fajls.",
+    "categorySuffix": " Aħdem lokalment fil-brawżer tiegħek bla ħlas.",
+    "pageSuffix": " · Paġna "
+  },
+  "directory": {
+    "allApps": "L-apps kollha",
+    "allAppsShort": "Kollha",
+    "searchLabel": "Fittex l-apps kollha",
+    "searchPlaceholder": "Fittex apps jew kompiti…",
+    "clearSearch": "Ħassar it-tfittxija",
+    "categoriesAria": "Kategoriji",
+    "gridView": "Dehra f'grilja",
+    "listView": "Dehra f'lista",
+    "savedApps": "Apps issejvjati",
+    "searchResults": "Riżultati tat-tfittxija",
+    "showAll": "Uri kollox",
+    "indexError": "Ma setax jitgħabba l-indiċi tat-tfittxija.",
+    "retry": "Erġa' pprova",
+    "noSavedTitle": "Għad m'hemmx apps issejvjati",
+    "noSavedBody": "Agħżel bookmark biex iżżomm app fuq dan il-brawżer.",
+    "noResultsTitle": "Ebda app ma taqbel",
+    "noResultsBody": "Ipprova frażi iqsar jew tip ta' fajl.",
+    "appsAria": "Apps",
+    "showMore": "Uri iktar",
+    "prev": "Lura",
+    "next": "Li jmiss"
+  },
+  "tool": {
+    "breadcrumbsAria": "Mogħdija tan-navigazzjoni",
+    "allApps": "L-apps kollha",
+    "enableJs": "Attiva JavaScript biex tuża din l-app.",
+    "processedLocally": "Ipproċessat fuq it-tagħmir tiegħek",
+    "howToUse": "Kif tużaha",
+    "example": "Eżempju",
+    "faq": "Mistoqsijiet frekwenti",
+    "relatedApps": "Apps relatati"
+  },
+  "controls": {
+    "copy": "Ikkopja",
+    "copied": "Ikkopjat",
+    "copySettingsLink": "Ikkopja l-ħolqa tas-settings",
+    "copyManually": "Ikkopja manwalment",
+    "download": "Niżżel",
+    "start": "Ibda",
+    "pause": "Waqqaf",
+    "startAgain": "Erġa' ibda",
+    "reset": "Irrisettja",
+    "save": "Issejvja",
+    "saved": "Issejvjat",
+    "saveApp": "Issejvja l-app",
+    "removeFromSaved": "Neħħi mill-issejvjati",
+    "saveError": "Ma setax jiġi issejvjat. Iċċekkja s-settings tal-ħażna tal-brawżer tiegħek."
+  },
+  "footer": {
+    "tagline": "Għodod privati tal-brawżer li jaħdmu lokalment direttament fit-tab tiegħek. Mingħajr reġistrazzjoni u mingħajr uploads.",
+    "toolsLabel": "għodda",
+    "languagesCountLabel": "lingwa",
+    "localOnly": "Lokali l-ewwel",
+    "categoriesHeading": "Kategoriji",
+    "popularHeading": "Għodod ewlenin",
+    "resourcesHeading": "Riżorsi",
+    "languagesHeading": "Lingwi",
+    "moreLanguages": "Iktar lingwi",
+    "sitemap": "Mappa tas-sit",
+    "localeSitemap": "Mappa tal-lingwa",
+    "lastBuilt": "L-aħħar bini",
+    "copyright": "Lumi Web Apps"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "veb aplikacije",
+    "skipToContent": "Pređi na sadržaj",
+    "homeAria": "Početna stranica Lumi veb aplikacija",
+    "navAria": "Navigacija",
+    "privacy": "Privatnost",
+    "privacyFooter": "Privatnost",
+    "licenses": "Licence",
+    "saved": "Sačuvano",
+    "savedApps": "Sačuvane aplikacije",
+    "language": "Jezik",
+    "chooseLanguage": "Izaberite jezik",
+    "searchLanguages": "Pretraži jezike…",
+    "close": "Zatvori",
+    "tierLabels": {
+      "1": "Glavni svetski",
+      "2": "Regionalni",
+      "3": "Međunarodni",
+      "4": "Više jezika"
+    },
+    "privacyDialog": {
+      "title": "Šta ostaje ovde?",
+      "p1": "Vaši fajlovi, tekst i proračuni ostaju u ovoj kartici. Lumi isporučuje sajt putem servisa Cloudflare. Učitavanje stranice šalje uobičajene veb zahteve, uključujući vašu IP adresu i putanju stranice. Svaka /webapps/ stranica koristi Google Analytics za brojanje poseta. URL adrese za analitiku izostavljaju parametre upita i fragmente. Google može koristiti kolačiće i obrađivati podatke o uređaju i korišćenju.",
+      "p2": "Samo ID brojevi sačuvanih aplikacija i izbor prikaza koriste lokalno skladište. Obrišite ih uklanjanjem obeleživača i resetovanjem prikaza ili brisanjem podataka sajta. Ostale stranice na ovom domenu dele isto skladište pregledača.",
+      "p3": "Link za deljenje podešavanja sadrži prikazane vrednosti. Svako ko ima taj link može da ih pročita. Kopiranje u privremenu memoriju i preuzimanja ostaju pod vašom kontrolom."
+    }
+  },
+  "home": {
+    "heading": "Svakodnevni alati",
+    "title": "Besplatni alati u pregledaču za svaki dan",
+    "tagline": "Besplatne veb aplikacije koje rade u vašem pregledaču. Bez registracije i bez otpremanja fajlova.",
+    "categorySuffix": " Radite lokalno u pregledaču, potpuno besplatno.",
+    "pageSuffix": " · Stranica "
+  },
+  "directory": {
+    "allApps": "Sve aplikacije",
+    "allAppsShort": "Sve",
+    "searchLabel": "Pretraži sve aplikacije",
+    "searchPlaceholder": "Pretraži aplikacije ili zadatke…",
+    "clearSearch": "Obriši pretragu",
+    "categoriesAria": "Kategorije",
+    "gridView": "Prikaz mreže",
+    "listView": "Prikaz liste",
+    "savedApps": "Sačuvane aplikacije",
+    "searchResults": "Rezultati pretrage",
+    "showAll": "Prikaži sve",
+    "indexError": "Nije moguće učitati indeks pretrage.",
+    "retry": "Pokušaj ponovo",
+    "noSavedTitle": "Još nema sačuvanih aplikacija",
+    "noSavedBody": "Kliknite na ikonicu obeleživača da sačuvate aplikaciju u ovom pregledaču.",
+    "noResultsTitle": "Nema odgovarajućih aplikacija",
+    "noResultsBody": "Probajte kraći izraz ili tip fajla.",
+    "appsAria": "Aplikacije",
+    "showMore": "Prikaži više",
+    "prev": "Nazad",
+    "next": "Dalje"
+  },
+  "tool": {
+    "breadcrumbsAria": "Putanja stranice",
+    "allApps": "Sve aplikacije",
+    "enableJs": "Uključite JavaScript da biste koristili ovu aplikaciju.",
+    "processedLocally": "Obrađeno na vašem uređaju",
+    "howToUse": "Kako se koristi",
+    "example": "Primer",
+    "faq": "Često postavljana pitanja",
+    "relatedApps": "Srodne aplikacije"
+  },
+  "controls": {
+    "copy": "Kopiraj",
+    "copied": "Kopirano",
+    "copySettingsLink": "Kopiraj link podešavanja",
+    "copyManually": "Kopiraj ručno",
+    "download": "Preuzmi",
+    "start": "Pokreni",
+    "pause": "Pauziraj",
+    "startAgain": "Pokreni ponovo",
+    "reset": "Resetuj",
+    "save": "Sačuvaj",
+    "saved": "Sačuvano",
+    "saveApp": "Sačuvaj aplikaciju",
+    "removeFromSaved": "Ukloni iz sačuvanih",
+    "saveError": "Čuvanje nije uspelo. Proverite podešavanja skladišta u pregledaču."
+  },
+  "footer": {
+    "tagline": "Privatni alati u pregledaču koji rade lokalno u vašoj kartici. Bez registracije i bez slanja fajlova.",
+    "toolsLabel": "alata",
+    "languagesCountLabel": "jezika",
+    "localOnly": "Lokalna obrada",
+    "categoriesHeading": "Kategorije",
+    "popularHeading": "Izdvojeni alati",
+    "resourcesHeading": "Resursi",
+    "languagesHeading": "Jezici",
+    "moreLanguages": "Više jezika",
+    "sitemap": "Mapa sajta",
+    "localeSitemap": "Mapa sajta za ovaj jezik",
+    "lastBuilt": "Poslednja verzija",
+    "copyright": "Lumi Web Apps"
+  }
+}

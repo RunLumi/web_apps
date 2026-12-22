@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF a dokumenty",
+    "h1": "PDF a dokumenty",
+    "title": "Bezplatné lokální nástroje pro PDF a dokumenty",
+    "summary": "Slučujte, rozdělujte, komprimujte a kontrolujte dokumenty PDF bez nahrávání souborů.",
+    "description": "Upravujte, spojujte, rozdělujte a optimalizujte soubory PDF přímo v prohlížeči. Bez nahrávání a s okamžitými výsledky."
+  },
+  "images": {
+    "name": "Obrázky a grafika",
+    "h1": "Obrázky a grafika",
+    "title": "Bezplatné nástroje pro obrázky a fotky v prohlížeči",
+    "summary": "Komprimujte, měňte velikost a převádějte fotky lokálně na svém zařízení.",
+    "description": "Komprimujte, zmenšujte a převádějte obrázky JPEG, PNG a WebP přímo v prohlížeči bez nahrávání jediné fotky."
+  },
+  "audio-video": {
+    "name": "Audio, video a titulky",
+    "h1": "Audio, video a titulky",
+    "title": "Bezplatné nástroje pro audio, video a titulky",
+    "summary": "Přečasujte titulky a zpracovávejte mediální soubory lokálně v kartě.",
+    "description": "Synchronizujte titulky SRT a prohlížejte nebo upravujte audio a video soubory přímo v prohlížeči bez nahrávání."
+  },
+  "files": {
+    "name": "Soubory a archivy",
+    "h1": "Soubory a archivy",
+    "title": "Bezplatné nástroje pro soubory a archivy v prohlížeči",
+    "summary": "Prohlížejte, rozdělujte a balte lokální soubory, aniž byste opustili prohlížeč.",
+    "description": "Pracujte soukromě s archivy, kontrolními součty a strukturovanými soubory přímo uvnitř karty prohlížeče."
+  },
+  "text": {
+    "name": "Text a psaní",
+    "h1": "Text a psaní",
+    "title": "Bezplatné textové, formátovací a psací nástroje",
+    "summary": "Počítejte, čistěte, porovnávejte a formátujte text lokálně. Analytika webu počítá návštěvy stránek, nikoli obsah nástrojů.",
+    "description": "Analyzujte, upravujte, porovnávejte rozdíly a převádějte prostý text i Markdown přímo ve svém prohlížeči."
+  },
+  "developer": {
+    "name": "Vývojáři a data",
+    "h1": "Vývojáři a data",
+    "title": "Nástroje v prohlížeči pro vývojáře a práci s daty",
+    "summary": "Převádějte JSON na CSV, formátujte data a testujte vzory lokálně.",
+    "description": "Převádějte strukturovaná data jako JSON a CSV, kódujte hodnoty a laďte vývojářské formáty soukromě v této kartě."
+  },
+  "design": {
+    "name": "Design a CSS",
+    "h1": "Design a CSS",
+    "title": "Bezplatné generátory CSS a návrhu UI",
+    "summary": "Vylaďte stíny, barvy a pravidla rozvržení s živým náhledem.",
+    "description": "Generujte čisté stíny CSS, barevné palety a vizuální tokeny s okamžitým živým náhledem v prohlížeči."
+  },
+  "calculators": {
+    "name": "Kalkulačky a matematika",
+    "h1": "Kalkulačky a matematika",
+    "title": "Bezplatné kalkulačky a plánovače mezičasů",
+    "summary": "Plánujte mezičasy, finance i každodenní čísla s jasnými vzorci.",
+    "description": "Počítejte běžecké tempo, procenta a praktické hodnoty lokálně díky přehledným vzorcům."
+  },
+  "converters": {
+    "name": "Převodníky jednotek a času",
+    "h1": "Převodníky jednotek a času",
+    "title": "Bezplatné převodníky jednotek, měr a času",
+    "summary": "Převádějte jednotky, časová pásma a číselné soustavy přesně v prohlížeči.",
+    "description": "Rychlé a přesné převody jednotek, dat a časových pásem běžící lokálně s místním formátováním."
+  },
+  "productivity": {
+    "name": "Časovače a produktivita",
+    "h1": "Časovače a produktivita",
+    "title": "Bezplatné časovače soustředění a týmové nástroje",
+    "summary": "Měřte bloky soustředění nebo rozdělte skupinu do vyvážených týmů.",
+    "description": "Spouštějte tiché časovače soustředění, skládejte vyvážené týmy a zjednodušte denní bloky bez nutnosti účtu."
+  },
+  "security": {
+    "name": "Zabezpečení a soukromí",
+    "h1": "Zabezpečení a soukromí",
+    "title": "Bezplatné lokální nástroje pro bezpečnost a soukromí",
+    "summary": "Generujte hesla, hashe a lokální tokeny bez síťových požadavků.",
+    "description": "Vytvářejte silná hesla, počítejte otisky souborů a odstraňujte metadata kompletně na vlastním zařízení."
+  },
+  "everyday": {
+    "name": "Každodenní život",
+    "h1": "Každodenní život",
+    "title": "Každodenní pomocníci a kalkulačky receptů",
+    "summary": "Připravte si filtrovanou kávu a zvládněte běžné úkoly s přesnými poměry.",
+    "description": "Odměřte recepty na pour-over kávu a zjednodušte si praktické denní rutiny přímo v prohlížeči."
+  }
+}

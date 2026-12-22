@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF na akwụkwọ",
+    "h1": "PDF na akwụkwọ",
+    "title": "Ngwaọrụ PDF na akwụkwọ n'efu na ngwaọrụ gị",
+    "summary": "Jikọta, kewaa, pịakọta ma lelee akwụkwọ PDF n'ebuliteghị faịlụ.",
+    "description": "Dezie, jikọta, kewaa ma melite faịlụ PDF ozugbo n'ime ihe nchọgharị gị. Enweghị mbulite, nsonaazụ ozugbo."
+  },
+  "images": {
+    "name": "Onyonyo na eserese",
+    "h1": "Onyonyo na eserese",
+    "title": "Ngwaọrụ onyonyo na foto n'efu n'ime ihe nchọgharị",
+    "summary": "Pịakọta, gbanwee nha ma tụgharịa foto na ngwaọrụ gị.",
+    "description": "Pịakọta, gbanwee nha ma tụgharịa onyonyo JPEG, PNG na WebP n'ime ihe nchọgharị gị n'ebuliteghị foto ọ bụla."
+  },
+  "audio-video": {
+    "name": "Ọdịyo, vidiyo na ndepụta okwu",
+    "h1": "Ọdịyo, vidiyo na ndepụta okwu",
+    "title": "Ngwaọrụ ọdịyo, vidiyo na ndepụta okwu n'efu",
+    "summary": "Dozigharịa oge ndepụta okwu ma hazie faịlụ mgbasa ozi ozugbo na taabụ gị.",
+    "description": "Mekọrịta ndepụta okwu SRT ma lelee ma ọ bụ dezie faịlụ ọdịyo na vidiyo n'ime ihe nchọgharị gị n'ebuliteghị ha."
+  },
+  "files": {
+    "name": "Faịlụ na ebe nchekwa",
+    "h1": "Faịlụ na ebe nchekwa",
+    "title": "Ngwaọrụ faịlụ na ebe nchekwa n'efu n'ime ihe nchọgharị",
+    "summary": "Lelee, kewaa ma kwakọta faịlụ dị na ngwaọrụ gị n'apụghị n'ime ihe nchọgharị.",
+    "description": "Rụọ ọrụ na ebe nchekwa, checksums na faịlụ ahaziri ahazi na nzuzo n'ime taabụ ihe nchọgharị gị."
+  },
+  "text": {
+    "name": "Ederede na ide ihe",
+    "h1": "Ederede na ide ihe",
+    "title": "Ngwaọrụ ederede, nhazi na ide ihe n'efu",
+    "summary": "Gụta, hichaa, tụnyere ma hazie ederede na ngwaọrụ gị. Nnyocha saịtị na-agụta nleta ibe, ọ bụghị ọdịnaya ngwaọrụ.",
+    "description": "Nyochaa, hichaa, chọta ndịiche ma gbanwee ederede nkịtị na Markdown ozugbo n'ime ihe nchọgharị gị."
+  },
+  "developer": {
+    "name": "Ndị mmepe na data",
+    "h1": "Ndị mmepe na data",
+    "title": "Ngwaọrụ ihe nchọgharị maka ndị mmepe na data",
+    "summary": "Tụgharịa JSON gaa CSV, hazie data ma nwalee ụkpụrụ na ngwaọrụ gị.",
+    "description": "Tụgharịa data ahaziri ahazi dị ka JSON na CSV, koodu uru ma dozie usoro mmepe na nzuzo na taabụ a."
+  },
+  "design": {
+    "name": "Imewe na CSS",
+    "h1": "Imewe na CSS",
+    "title": "Ndị na-emepụta CSS na UI n'efu",
+    "summary": "Dozie onyinyo, agba na iwu nhazi site na nlele ozugbo.",
+    "description": "Mepụta onyinyo CSS dị ọcha, agba dị iche iche na akara ọhụụ site na nlele ozugbo n'ime ihe nchọgharị gị."
+  },
+  "calculators": {
+    "name": "Ihe mgbakọ na mgbakọ na mwepụ",
+    "h1": "Ihe mgbakọ na mgbakọ na mwepụ",
+    "title": "Ihe mgbakọ n'efu na atụmatụ ọsọ",
+    "summary": "Hazie nkewa ọsọ, ego na ọnụọgụ kwa ụbọchị site na usoro doro anya.",
+    "description": "Gbakọọ ọsọ ịgba ọsọ, pasentị na ọnụọgụ bara uru na ngwaọrụ gị site na usoro doro anya."
+  },
+  "converters": {
+    "name": "Ihe ntụgharị nkeji na oge",
+    "h1": "Ihe ntụgharị nkeji na oge",
+    "title": "Ihe ntụgharị nkeji, nha na oge n'efu",
+    "summary": "Tụgharịa nkeji, mpaghara oge na usoro ọnụọgụ n'ụzọ ziri ezi n'ime ihe nchọgharị gị.",
+    "description": "Ntụgharị nkeji, ụbọchị na mpaghara oge ngwa ngwa ma ziri ezi na-arụ ọrụ na ngwaọrụ gị n'ụdị asụsụ gị."
+  },
+  "productivity": {
+    "name": "Ngụ oge na arụmọrụ",
+    "h1": "Ngụ oge na arụmọrụ",
+    "title": "Ngụ oge ilekwasị anya na ngwaọrụ otu n'efu",
+    "summary": "Tụọ oge ilekwasị anya ma ọ bụ kewaa otu gaa n'ìgwè kwesịrị ekwesị.",
+    "description": "Jiri ngụ oge dị jụụ, hazie ìgwè kwesịrị ekwesị ma mee ka oge kwa ụbọchị dị mfe n'enweghị akaụntụ."
+  },
+  "security": {
+    "name": "Nchekwa na nzuzo",
+    "h1": "Nchekwa na nzuzo",
+    "title": "Ngwaọrụ nchekwa na nzuzo n'efu n'ime ihe nchọgharị",
+    "summary": "Mepụta okwuntughe, hash na token na ngwaọrụ gị n'ezigaghị arịrịọ netwọk.",
+    "description": "Mepụta okwuntughe siri ike, gbakọọ hash faịlụ ma hichapụ metadata kpamkpam na ngwaọrụ gị."
+  },
+  "everyday": {
+    "name": "Ndụ kwa ụbọchị",
+    "h1": "Ndụ kwa ụbọchị",
+    "title": "Ndị enyemaka kwa ụbọchị na mgbakọ nri",
+    "summary": "Mee kọfị a na-awụsa ma rụọ ọrụ kwa ụbọchị site na nha ziri ezi.",
+    "description": "Tụọ ntụziaka kọfị a na-awụsa ma mee ka ọrụ kwa ụbọchị dị mfe ozugbo n'ime ihe nchọgharị gị."
+  }
+}

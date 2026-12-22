@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Aplikasi Web",
+    "skipToContent": "Langsung ke konten",
+    "homeAria": "Beranda Lumi Web Apps",
+    "navAria": "Navigasi",
+    "privacy": "Privasi",
+    "privacyFooter": "Privasi",
+    "licenses": "Lisensi",
+    "saved": "Tersimpan",
+    "savedApps": "Aplikasi tersimpan",
+    "language": "Bahasa",
+    "chooseLanguage": "Pilih bahasa",
+    "searchLanguages": "Cari bahasa…",
+    "close": "Tutup",
+    "tierLabels": {
+      "1": "Utama global",
+      "2": "Regional",
+      "3": "Global",
+      "4": "Bahasa lainnya"
+    },
+    "privacyDialog": {
+      "title": "Apa saja yang tetap di sini?",
+      "p1": "File, teks, dan perhitungan Anda tetap berada di tab ini. Lumi menyajikan situs ini melalui Cloudflare. Saat halaman dimuat, browser mengirim permintaan web normal termasuk alamat IP dan jalur halaman. Setiap halaman /webapps/ memakai Google Analytics untuk menghitung kunjungan. URL halaman analitik tidak menyertakan parameter kueri maupun fragmen. Google dapat menggunakan cookie serta memproses data perangkat dan penggunaan.",
+      "p2": "Hanya ID aplikasi yang disimpan dan preferensi tata letak yang menggunakan penyimpanan lokal. Hapus keduanya dengan menghapus penanda dan mereset tampilan, atau membersihkan data situs. Halaman lain di domain ini berbagi penyimpanan browser yang sama.",
+      "p3": "Tautan pengaturan yang dibagikan memuat pengaturan yang sedang tampil. Siapa pun yang memiliki tautan itu dapat membacanya. Penyalinan ke papan klip dan pengunduhan tetap berada dalam kendali Anda."
+    }
+  },
+  "home": {
+    "heading": "Alat sehari-hari",
+    "title": "Alat browser gratis untuk kebutuhan harian",
+    "tagline": "Aplikasi web gratis yang berjalan di browser Anda. Tanpa daftar, tanpa unggah file.",
+    "categorySuffix": " Bekerja lokal di browser Anda secara gratis.",
+    "pageSuffix": " · Halaman "
+  },
+  "directory": {
+    "allApps": "Semua aplikasi",
+    "allAppsShort": "Semua",
+    "searchLabel": "Cari semua aplikasi",
+    "searchPlaceholder": "Cari aplikasi atau tugas…",
+    "clearSearch": "Hapus pencarian",
+    "categoriesAria": "Kategori",
+    "gridView": "Tampilan kisi",
+    "listView": "Tampilan daftar",
+    "savedApps": "Aplikasi tersimpan",
+    "searchResults": "Hasil pencarian",
+    "showAll": "Tampilkan semua",
+    "indexError": "Tidak dapat memuat indeks pencarian.",
+    "retry": "Coba lagi",
+    "noSavedTitle": "Belum ada aplikasi tersimpan",
+    "noSavedBody": "Pilih penanda untuk menyimpan aplikasi di browser ini.",
+    "noResultsTitle": "Tidak ada aplikasi yang cocok",
+    "noResultsBody": "Coba frasa yang lebih pendek atau ketik jenis file.",
+    "appsAria": "Aplikasi",
+    "showMore": "Tampilkan lebih banyak",
+    "prev": "Kembali",
+    "next": "Berikutnya"
+  },
+  "tool": {
+    "breadcrumbsAria": "Navigasi halaman",
+    "allApps": "Semua aplikasi",
+    "enableJs": "Aktifkan JavaScript untuk memakai aplikasi ini.",
+    "processedLocally": "Diproses di perangkat Anda",
+    "howToUse": "Cara menggunakan",
+    "example": "Contoh",
+    "faq": "Pertanyaan yang sering diajukan",
+    "relatedApps": "Aplikasi terkait"
+  },
+  "controls": {
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "copySettingsLink": "Salin tautan pengaturan",
+    "copyManually": "Salin secara manual",
+    "download": "Unduh",
+    "start": "Mulai",
+    "pause": "Jeda",
+    "startAgain": "Mulai lagi",
+    "reset": "Reset",
+    "save": "Simpan",
+    "saved": "Tersimpan",
+    "saveApp": "Simpan aplikasi",
+    "removeFromSaved": "Hapus dari tersimpan",
+    "saveError": "Tidak bisa menyimpan. Periksa pengaturan penyimpanan browser Anda."
+  },
+  "footer": {
+    "tagline": "Alat browser privat yang berjalan langsung di tab Anda. Tanpa daftar dan tanpa unggah file.",
+    "toolsLabel": "alat",
+    "languagesCountLabel": "bahasa",
+    "localOnly": "Lokal di perangkat",
+    "categoriesHeading": "Kategori",
+    "popularHeading": "Alat unggulan",
+    "resourcesHeading": "Sumber daya",
+    "languagesHeading": "Bahasa",
+    "moreLanguages": "Bahasa lainnya",
+    "sitemap": "Peta situs",
+    "localeSitemap": "Peta situs bahasa ini",
+    "lastBuilt": "Pembaruan terakhir",
+    "copyright": "Lumi Web Apps"
+  }
+}

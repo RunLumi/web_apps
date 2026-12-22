@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF na nyaraka",
+    "h1": "PDF na nyaraka",
+    "title": "Zana za bure za PDF na nyaraka kwenye kivinjari",
+    "summary": "Unganisha, gawanya, punguza ukubwa na kagua nyaraka za PDF bila kupakia faili.",
+    "description": "Hariri, unganisha, gawanya na boresha faili za PDF moja kwa moja kwenye kivinjari chako. Hakuna kupakia faili, matokeo ya papo hapo."
+  },
+  "images": {
+    "name": "Picha na michoro",
+    "h1": "Picha na michoro",
+    "title": "Zana za bure za picha na foto kwenye kivinjari",
+    "summary": "Punguza ukubwa, badilisha vipimo na ugeuze muundo wa picha moja kwa moja kwenye kifaa chako.",
+    "description": "Finyanga, badilisha ukubwa na ugeuze picha za JPEG, PNG na WebP ndani ya kivinjari chako bila kupakia picha hata moja."
+  },
+  "audio-video": {
+    "name": "Sauti, video na manukuu",
+    "h1": "Sauti, video na manukuu",
+    "title": "Zana za bure za sauti, video na manukuu",
+    "summary": "Rekebisha muda wa manukuu na uchakate faili za media moja kwa moja kwenye kichupo chako.",
+    "description": "Sawazisha manukuu ya SRT na ukague au uhariri faili za sauti na video kwenye kivinjari chako bila kuzipakia mtandaoni."
+  },
+  "files": {
+    "name": "Faili na kumbukumbu",
+    "h1": "Faili na kumbukumbu",
+    "title": "Zana za bure za faili na vifurushi vya kumbukumbu",
+    "summary": "Kagua, gawanya na ufunge faili za ndani bila kuondoka kwenye kivinjari chako.",
+    "description": "Fanya kazi na vifurushi vya kumbukumbu, thamani za uhakiki na faili zenye mpangilio kwa faragha ndani ya kichupo cha kivinjari."
+  },
+  "text": {
+    "name": "Maandishi na uandishi",
+    "h1": "Maandishi na uandishi",
+    "title": "Zana za bure za maandishi, uumbizaji na uandishi",
+    "summary": "Hesabu, safisha, linganisha na uumbize maandishi kwenye kifaa chako. Takwimu za tovuti zinahesabu matembeleo ya ukurasa, si maudhui ya zana.",
+    "description": "Chambua, safisha, linganisha tofauti na ugeuze maandishi ya kawaida na Markdown moja kwa moja kwenye kivinjari chako."
+  },
+  "developer": {
+    "name": "Wasanidi na data",
+    "h1": "Wasanidi na data",
+    "title": "Zana za kivinjari kwa wasanidi na kazi za data",
+    "summary": "Geuza JSON kwenda CSV, uumbize data na ujaribu ruwaza moja kwa moja kwenye kifaa.",
+    "description": "Badilisha data zenye muundo kama JSON na CSV, simba thamani na utatue miundo ya kiufundi kwa faragha katika kichupo hiki."
+  },
+  "design": {
+    "name": "Usanifu na CSS",
+    "h1": "Usanifu na CSS",
+    "title": "Viunda bure vya CSS na usanifu wa kiolesura",
+    "summary": "Rekebisha vivuli, rangi na kanuni za mpangilio kwa mwonekano wa moja kwa moja.",
+    "description": "Tengeneza vivuli safi vya CSS, mpangilio wa rangi na vipengele vya mwonekano vyenye hakikisho la papo hapo kwenye kivinjari chako."
+  },
+  "calculators": {
+    "name": "Vikokotoo na hisabati",
+    "h1": "Vikokotoo na hisabati",
+    "title": "Vikokotoo vya bure na mipango ya migawanyo",
+    "summary": "Panga migawanyo ya mbio, fedha na hesabu za kila siku kwa kanuni zilizo wazi.",
+    "description": "Kokotoa kasi ya kukimbia, asilimia na namba za kivitendo moja kwa moja kwenye kifaa chako kwa kanuni zilizo wazi."
+  },
+  "converters": {
+    "name": "Vigeuzi vya vipimo na muda",
+    "h1": "Vigeuzi vya vipimo na muda",
+    "title": "Vigeuzi vya bure vya vipimo, ukubwa na muda",
+    "summary": "Geuza vipimo, kanda za saa na mifumo ya namba kwa usahihi kwenye kivinjari chako.",
+    "description": "Ugeuzaji wa haraka na sahihi wa vipimo, tarehe na kanda za saa unaofanyika kwenye kifaa kulingana na lugha yako."
+  },
+  "productivity": {
+    "name": "Vipima muda na tija",
+    "h1": "Vipima muda na tija",
+    "title": "Vipima muda vya umakini na zana za vikundi",
+    "summary": "Pima muda wa umakini au ugawanye kikundi katika timu zenye usawa.",
+    "description": "Tumia vipima muda visivyo na kelele, panga timu zenye usawa na urahisishe vipindi vya kila siku bila akaunti."
+  },
+  "security": {
+    "name": "Usalama na faragha",
+    "h1": "Usalama na faragha",
+    "title": "Zana za bure za usalama na faragha kwenye kivinjari",
+    "summary": "Tengeneza nywila, alama za siri na tokeni bila kutuma maombi mtandaoni.",
+    "description": "Unda nywila imara, kokotoa hash za faili na ufute metadata kabisa kwenye kifaa chako mwenyewe."
+  },
+  "everyday": {
+    "name": "Maisha ya kila siku",
+    "h1": "Maisha ya kila siku",
+    "title": "Visaidizi vya kila siku na vikokotoo vya mapishi",
+    "summary": "Pika kahawa ya kuchuja na ufanye shughuli za kila siku kwa vipimo sahihi.",
+    "description": "Pima mapishi ya kahawa ya kuchuja na urahisishe shughuli za kivitendo za kila siku moja kwa moja kwenye kivinjari chako."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "דילוג לתוכן",
+    "homeAria": "דף הבית של Lumi Web Apps",
+    "navAria": "ניווט",
+    "privacy": "פרטיות",
+    "privacyFooter": "פרטיות",
+    "licenses": "רישיונות",
+    "saved": "שמורים",
+    "savedApps": "כלים שמורים",
+    "language": "שפה",
+    "chooseLanguage": "בחירת שפה",
+    "searchLanguages": "חיפוש שפות…",
+    "close": "סגירה",
+    "tierLabels": {
+      "1": "שפות ליבה עולמיות",
+      "2": "אזוריות",
+      "3": "עולמיות",
+      "4": "שפות נוספות"
+    },
+    "privacyDialog": {
+      "title": "מה נשאר כאן?",
+      "p1": "הקבצים, הטקסט והחישובים שלכם נשארים בלשונית הזו. Lumi מגיש את האתר דרך Cloudflare. טעינת עמוד שולחת בקשות רשת רגילות, כולל כתובת ה-IP ונתיב העמוד. כל עמוד תחת /webapps/ משתמש ב-Google Analytics כדי לספור ביקורים. כתובות ה-URL שנשלחות לניתוח משמיטות פרמטרי שאילתה ומקטעים. Google עשויה להשתמש בקובצי Cookie ולעבד נתוני מכשיר ושימוש.",
+      "p2": "רק מזהי הכלים השמורים והעדפת התצוגה נשמרים באחסון המקומי. אפשר לנקות אותם על ידי הסרת סימניות ואיפוס התצוגה, או מחיקת נתוני האתר. עמודים אחרים בדומיין הזה משתפים את אותו אחסון דפדפן.",
+      "p3": "קישור הגדרות משותף כולל את ההגדרות המוצגות, וכל מי שיש לו את הקישור יכול לקרוא אותן. העתקה ללוח והורדות נשארות בשליטתכם."
+    }
+  },
+  "home": {
+    "heading": "כלים לשימוש יומיומי",
+    "title": "כלים חינמיים בדפדפן למשימות יומיומיות",
+    "tagline": "יישומי רשת חינמיים שרצים ישירות בדפדפן. ללא הרשמה וללא העלאת קבצים.",
+    "categorySuffix": " עבודה מקומית ובחינם ישירות בדפדפן.",
+    "pageSuffix": " · עמוד "
+  },
+  "directory": {
+    "allApps": "כל הכלים",
+    "allAppsShort": "הכל",
+    "searchLabel": "חיפוש בכל הכלים",
+    "searchPlaceholder": "חפשו כלים או משימות…",
+    "clearSearch": "ניקוי חיפוש",
+    "categoriesAria": "קטגוריות",
+    "gridView": "תצוגת רשת",
+    "listView": "תצוגת רשימה",
+    "savedApps": "כלים שמורים",
+    "searchResults": "תוצאות חיפוש",
+    "showAll": "הצג הכל",
+    "indexError": "לא ניתן לטעון את אינדקס החיפוש.",
+    "retry": "נסו שוב",
+    "noSavedTitle": "אין עדיין כלים שמורים",
+    "noSavedBody": "בחרו סימנייה כדי לשמור כלי בדפדפן הזה.",
+    "noResultsTitle": "לא נמצאו כלים מתאימים",
+    "noResultsBody": "נסו ביטוי קצר יותר או סוג קובץ.",
+    "appsAria": "כלים",
+    "showMore": "הצג עוד",
+    "prev": "הקודם",
+    "next": "הבא"
+  },
+  "tool": {
+    "breadcrumbsAria": "ניווט פירורי לחם",
+    "allApps": "כל הכלים",
+    "enableJs": "הפעילו JavaScript כדי להשתמש בכלי הזה.",
+    "processedLocally": "מעובד מקומית במכשיר שלכם",
+    "howToUse": "איך משתמשים",
+    "example": "דוגמה",
+    "faq": "שאלות נפוצות",
+    "relatedApps": "כלים קשורים"
+  },
+  "controls": {
+    "copy": "העתקה",
+    "copied": "הועתק",
+    "copySettingsLink": "העתקת קישור הגדרות",
+    "copyManually": "העתקה ידנית",
+    "download": "הורדה",
+    "start": "התחלה",
+    "pause": "השהיה",
+    "startAgain": "התחלה מחדש",
+    "reset": "איפוס",
+    "save": "שמירה",
+    "saved": "נשמר",
+    "saveApp": "שמירת כלי",
+    "removeFromSaved": "הסרה מהשמורים",
+    "saveError": "לא ניתן לשמור. בדקו את הגדרות האחסון של הדפדפן."
+  },
+  "footer": {
+    "tagline": "כלי דפדפן פרטיים שפועלים מקומית ישירות בלשונית שלכם. ללא הרשמה, ללא העלאת קבצים.",
+    "toolsLabel": "כלים",
+    "languagesCountLabel": "שפות",
+    "localOnly": "מקומי קודם",
+    "categoriesHeading": "קטגוריות",
+    "popularHeading": "כלים נבחרים",
+    "resourcesHeading": "משאבים",
+    "languagesHeading": "שפות",
+    "moreLanguages": "שפות נוספות",
+    "sitemap": "מפת אתר",
+    "localeSitemap": "מפת אתר לשפה",
+    "lastBuilt": "בנייה אחרונה",
+    "copyright": "Lumi Web Apps"
+  }
+}

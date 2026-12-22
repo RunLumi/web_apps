@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "I-PDF namadokhumenti",
+    "h1": "I-PDF namadokhumenti",
+    "title": "Amathuluzi amahhala e-PDF namadokhumenti kusiphequluli",
+    "summary": "Hlanganisa, hlukanisa, cindezela futhi uhlole amadokhumenti e-PDF ngaphandle kokulayisha amafayela.",
+    "description": "Hlela, hlanganisa, hlukanisa futhi uthuthukise amafayela e-PDF ngqo kusiphequluli sakho. Akukho ukulayisha, imiphumela esheshayo."
+  },
+  "images": {
+    "name": "Izithombe nemidwebo",
+    "h1": "Izithombe nemidwebo",
+    "title": "Amathuluzi amahhala ezithombe kusiphequluli",
+    "summary": "Cindezela, shintsha usayizi futhi uguqule izithombe ngqo kudivayisi yakho.",
+    "description": "Cindezela, shintsha usayizi futhi uguqule izithombe ze-JPEG, PNG ne-WebP kusiphequluli sakho ngaphandle kokulayisha ngisho isithombe esisodwa."
+  },
+  "audio-video": {
+    "name": "Umsindo, ividiyo nemibhalo engezansi",
+    "h1": "Umsindo, ividiyo nemibhalo engezansi",
+    "title": "Amathuluzi amahhala omsindo, ividiyo nemibhalo engezansi",
+    "summary": "Lungisa isikhathi semibhalo engezansi futhi ucubungule amafayela emidiya kuthebhu yakho.",
+    "description": "Vumelanisa imibhalo engezansi ye-SRT futhi uhlole noma uhlele amafayela omsindo nevidiyo kusiphequluli sakho ngaphandle kokuwalayisha."
+  },
+  "files": {
+    "name": "Amafayela nezinqolobane",
+    "h1": "Amafayela nezinqolobane",
+    "title": "Amathuluzi amahhala amafayela nezinqolobane kusiphequluli",
+    "summary": "Hlola, hlukanisa futhi upakishe amafayela asendaweni ngaphandle kokuphuma kusiphequluli sakho.",
+    "description": "Sebenzisa izinqolobane, ama-checksum namafayela ahleliwe ngokuyimfihlo ngaphakathi kwethebhu yesiphequluli sakho."
+  },
+  "text": {
+    "name": "Umbhalo nokubhala",
+    "h1": "Umbhalo nokubhala",
+    "title": "Amathuluzi amahhala ombhalo, ukufometha nokubhala",
+    "summary": "Bala, hlanza, qhathanisa futhi ufomethe umbhalo kudivayisi yakho. Izibalo zesayithi zibala ukuvakashelwa kwamakhasi, hhayi okuqukethwe kwamathuluzi.",
+    "description": "Hlaziya, hlanza, qhathanisa umehluko futhi uguqule umbhalo ovamile ne-Markdown ngqo kusiphequluli sakho."
+  },
+  "developer": {
+    "name": "Abathuthukisi nedatha",
+    "h1": "Abathuthukisi nedatha",
+    "title": "Amathuluzi esiphequluli abathuthukisi nemisebenzi yedatha",
+    "summary": "Guqula i-JSON ibe yi-CSV, fometha idatha futhi uhlole amaphethini kudivayisi yakho.",
+    "description": "Guqula idatha ehleliwe njenge-JSON ne-CSV, faka ikhodi kumanani futhi ulungise amafomethi abathuthukisi ngokuyimfihlo kule thebhu."
+  },
+  "design": {
+    "name": "Idizayini ne-CSS",
+    "h1": "Idizayini ne-CSS",
+    "title": "Amathuluzi amahhala okukhiqiza i-CSS nedizayini ye-UI",
+    "summary": "Lungisa izithunzi, imibala nemithetho yesakhiwo ngokubuka kuqala okubukhoma.",
+    "description": "Khiqiza izithunzi ze-CSS ezihlanzekile, amaphalethi emibala namathokheni okubuka ngokubuka kuqala okusheshayo kusiphequluli sakho."
+  },
+  "calculators": {
+    "name": "Izinto zokubala nezibalo",
+    "h1": "Izinto zokubala nezibalo",
+    "title": "Izinto zokubala zamahhala nabahleli bokwahlukanisa imijaho",
+    "summary": "Hlela izigaba zomjaho, ezezimali nezinombolo zansuku zonke ngamafomula acacile.",
+    "description": "Bala ijubane lokugijima, amaphesenti nezinombolo eziwusizo kudivayisi yakho ngamafomula acacile."
+  },
+  "converters": {
+    "name": "Iziguquli zamayunithi nezikhathi",
+    "h1": "Iziguquli zamayunithi nezikhathi",
+    "title": "Iziguquli zamahhala zamayunithi, izilinganiso nezikhathi",
+    "summary": "Guqula amayunithi, izindawo zesikhathi nezinhlelo zezinombolo ngokunembile kusiphequluli sakho.",
+    "description": "Ukuguqulwa okusheshayo nokunembile kwamayunithi, izinsuku nezindawo zesikhathi okusebenza kudivayisi yakho ngefomethi yolimi lwakho."
+  },
+  "productivity": {
+    "name": "Izibali sikhathi nokukhiqiza",
+    "h1": "Izibali sikhathi nokukhiqiza",
+    "title": "Izibali sikhathi zokugxila namathuluzi eqembu amahhala",
+    "summary": "Kala isikhathi sokugxila noma uhlukanise iqembu libe amaqembu alinganayo.",
+    "description": "Sebenzisa izibali sikhathi ezithule, hlela amaqembu alinganayo futhi wenze imisebenzi yansuku zonke ibe lula ngaphandle kwama-akhawunti."
+  },
+  "security": {
+    "name": "Ukuphepha nobumfihlo",
+    "h1": "Ukuphepha nobumfihlo",
+    "title": "Amathuluzi amahhala okuphepha nobumfihlo kusiphequluli",
+    "summary": "Khiqiza amaphasiwedi, ama-hash namathokheni ngaphandle kokuthumela izicelo zenethiwekhi.",
+    "description": "Dala amaphasiwedi aqinile, bala ama-hash amafayela futhi usule imethadatha ngokuphelele kudivayisi yakho."
+  },
+  "everyday": {
+    "name": "Ansuku zonke nendlela yokuphila",
+    "h1": "Ansuku zonke nendlela yokuphila",
+    "title": "Abasizi bansuku zonke nezinto zokubala zeresiphi",
+    "summary": "Pheka ikhofi elihlungiwe futhi wenze imisebenzi yansuku zonke ngezilinganiso ezinembile.",
+    "description": "Kala amaresiphi ekhofi elihlungiwe futhi wenze imisebenzi yansuku zonke ibe lula ngqo kusiphequluli sakho."
+  }
+}

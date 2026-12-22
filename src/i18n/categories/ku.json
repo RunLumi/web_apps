@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF û belge",
+    "h1": "PDF û belge",
+    "title": "Alavên belaş ên PDF û belgeyan li ser gerokê",
+    "summary": "Belgeyên PDF bê barkirina pelan bike yek, parçe bike, biçûk bike û kontrol bike.",
+    "description": "Pelên PDF rasterast di geroka xwe de biguherîne, bike yek, dabeş bike û çêtir bike. Bê barkirin, encamên tavilê."
+  },
+  "images": {
+    "name": "Wêne û grafîk",
+    "h1": "Wêne û grafîk",
+    "title": "Alavên belaş ên wêne û fotografan di gerokê de",
+    "summary": "Wêneyan li ser cîhaza xwe bi awayê herêmî biçûk bike, mezinahiya wan biguherîne û veguherîne.",
+    "description": "Wêneyên JPEG, PNG û WebP rasterast di geroka xwe de bê barkirina tu fotografî bipestirîne, mezinahiya wan biguherîne û veguherîne."
+  },
+  "audio-video": {
+    "name": "Deng, vîdyo û jêrnivîs",
+    "h1": "Deng, vîdyo û jêrnivîs",
+    "title": "Alavên belaş ên deng, vîdyo û jêrnivîsan di gerokê de",
+    "summary": "Dema jêrnivîsan li hev bîne û pelên medyayê di tabelê de bi awayê herêmî bişixulîne.",
+    "description": "Jêrnivîsên SRT hevdem bike û pelên deng û vîdyoyê rasterast di geroka xwe de bê barkirina pelan kontrol bike an biguherîne."
+  },
+  "files": {
+    "name": "Pel û arşîv",
+    "h1": "Pel û arşîv",
+    "title": "Alavên belaş ên pel û arşîvan di gerokê de",
+    "summary": "Pelên herêmî bê ku ji geroka xwe derkevî kontrol bike, dabeş bike û pakêt bike.",
+    "description": "Bi arşîvan, kontrolsum û pelên rêzkirî re bi awayekî nepenî di hundirê tabela geroka xwe de bixebite."
+  },
+  "text": {
+    "name": "Nivîs û nivîsandin",
+    "h1": "Nivîs û nivîsandin",
+    "title": "Alavên belaş ên nivîs, formatkirin û nivîsandinê",
+    "summary": "Nivîsê bi awayê herêmî bijmêre, paqij bike, bide ber hev û format bike. Analîtîka malperê serdanên rûpelê dijmêre, ne naveroka alavê.",
+    "description": "Nivîsa sade û Markdown rasterast di geroka xwe de şîrove bike, paqij bike, cudahiyan bibîne û veguherîne."
+  },
+  "developer": {
+    "name": "Pêşdebir û dane",
+    "h1": "Pêşdebir û dane",
+    "title": "Alavên gerokê ji bo pêşdebir û karên daneyan",
+    "summary": "JSON veguherîne CSV, daneyan format bike û nimûneyan bi awayê herêmî biceribîne.",
+    "description": "Daneyên rêzkirî yên wekî JSON û CSV veguherîne, nirxan kod bike û formatên pêşdebiran di vê tabelê de bi nepenî çareser bike."
+  },
+  "design": {
+    "name": "Sêwiran û CSS",
+    "h1": "Sêwiran û CSS",
+    "title": "Çêkerên belaş ên CSS û sêwirana navrûyê",
+    "summary": "Sî, reng û rêzikên bicihkirinê bi pêşdîtina zindî baş mîheng bike.",
+    "description": "Sîyên qutîyên CSS yên paqij, paletên rengan û nîşaneyên dîtbarî bi pêşdîtina zindî ya tavilê di geroka xwe de biafirîne."
+  },
+  "calculators": {
+    "name": "Hesabker û matematîk",
+    "h1": "Hesabker û matematîk",
+    "title": "Hesabkerên belaş û plansazên dabeşkirinê",
+    "summary": "Dabeşên bezê, darayî û hejmarên rojane bi formulên zelal plan bike.",
+    "description": "Dabeşên leza bezê, rêjeyên sedî û hejmarên pratîkî bi formulên zelal û bi awayê herêmî hesab bike."
+  },
+  "converters": {
+    "name": "Veguherînerên yekîne û demê",
+    "h1": "Veguherînerên yekîne û demê",
+    "title": "Veguherînerên belaş ên yekîne, pîvan û demê",
+    "summary": "Yekîne, herêmên demjimêrê û bingehên hejmaran di geroka xwe de bi rastî veguherîne.",
+    "description": "Veguherînên bilez û rast ên yekîne, dîrok û herêmên demjimêrê bi formatkirina li gorî zimanê herêmî."
+  },
+  "productivity": {
+    "name": "Demjimêr û berhemdarî",
+    "h1": "Demjimêr û berhemdarî",
+    "title": "Demjimêrên belaş ên balkişandinê û alavên koma kar",
+    "summary": "Ji bo rûniştina balkişandinê demê bigire an komekê li tîmên hevseng dabeş bike.",
+    "description": "Demjimêrên balkişandinê yên bêdeng bixebitîne, tîmên hevseng saz bike û karên rojane bê hesab hêsan bike."
+  },
+  "security": {
+    "name": "Ewlehî û nepenî",
+    "h1": "Ewlehî û nepenî",
+    "title": "Alavên belaş ên ewlehî û nepeniyê li ser cîhazê",
+    "summary": "Şîfre, haş û nîşaneyên herêmî bê daxwazên torê biafirîne.",
+    "description": "Şîfreyên bihêz biafirîne, haşên pelan hesab bike û metadatayê bi tevahî li ser cîhaza xwe paqij bike."
+  },
+  "everyday": {
+    "name": "Jiyana rojane û şêwaz",
+    "h1": "Jiyana rojane û şêwaz",
+    "title": "Alîkarên rojane û hesabkerên tarîfan",
+    "summary": "Qehweya pour-over çêke û karên pratîkî yên rojane bi pîvanên rast bi rê ve bibe.",
+    "description": "Tarîfên qehweya pour-over bipîve û karên rojane yên pratîkî rasterast di geroka xwe de hêsan bike."
+  }
+}

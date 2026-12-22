@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF ve belgeler",
+    "h1": "PDF ve belgeler",
+    "title": "Ücretsiz yerel PDF sıkıştırma ve belge araçları",
+    "summary": "PDF belgelerini dosya yüklemeden birleştirin, bölün, sıkıştırın ve inceleyin.",
+    "description": "PDF dosyalarını doğrudan tarayıcınızda düzenleyin, birleştirin, ayırın ve küçültün. Yükleme yok, anında sonuç."
+  },
+  "images": {
+    "name": "Görseller ve grafikler",
+    "h1": "Görseller ve grafikler",
+    "title": "Ücretsiz tarayıcı fotoğraf ve görsel araçları",
+    "summary": "Fotoğrafları cihazınızda yerel olarak sıkıştırın, boyutlandırın ve dönüştürün.",
+    "description": "Tek bir fotoğraf bile yüklemeden JPEG, PNG ve WebP görsellerini tarayıcınızda sıkıştırın, yeniden boyutlandırın ve çevirin."
+  },
+  "audio-video": {
+    "name": "Ses, video ve altyazı",
+    "h1": "Ses, video ve altyazı",
+    "title": "Ücretsiz tarayıcı ses, video ve altyazı araçları",
+    "summary": "Altyazı zamanlamasını kaydırın ve medya dosyalarını sekmenizde yerel işleyin.",
+    "description": "SRT altyazılarını senkronize edin, ses ve video dosyalarını dosya yüklemeden doğrudan tarayıcıda düzenleyin veya inceleyin."
+  },
+  "files": {
+    "name": "Dosyalar ve arşivler",
+    "h1": "Dosyalar ve arşivler",
+    "title": "Ücretsiz tarayıcı dosya ve arşiv yardımcıları",
+    "summary": "Tarayıcıdan çıkmadan yerel dosyaları inceleyin, bölün ve paketleyin.",
+    "description": "Arşivler, sağlama toplamları ve yapılandırılmış dosyalarla tarayıcı sekmenizde gizlilikle çalışın."
+  },
+  "text": {
+    "name": "Metin ve yazım",
+    "h1": "Metin ve yazım",
+    "title": "Ücretsiz metin düzenleme, sayma ve biçimlendirme araçları",
+    "summary": "Metinleri yerel olarak sayın, temizleyin, karşılaştırın ve biçimlendirin. Site analitiği araç içeriğini değil sayfa ziyaretlerini sayar.",
+    "description": "Düz metin ve Markdown içeriklerini tarayıcınızda analiz edin, temizleyin, farklarını karşılaştırın ve dönüştürün."
+  },
+  "developer": {
+    "name": "Geliştirici ve veri",
+    "h1": "Geliştirici ve veri",
+    "title": "Geliştiriciler ve veri akışları için tarayıcı araçları",
+    "summary": "JSON verisini CSV'ye dönüştürün, biçimlendirin ve kalıpları yerel test edin.",
+    "description": "JSON ve CSV gibi yapılandırılmış verileri çevirin, değerleri kodlayın ve geliştirici formatlarını gizlice bu sekmede ayıklayın."
+  },
+  "design": {
+    "name": "Tasarım ve CSS",
+    "h1": "Tasarım ve CSS",
+    "title": "Ücretsiz CSS ve arayüz tasarım oluşturucuları",
+    "summary": "Gölgeleri, renkleri ve yerleşim kurallarını canlı önizlemeyle ayarlayın.",
+    "description": "Tarayıcınızda anlık canlı önizleme ile temiz CSS kutu gölgeleri, renk paletleri ve görsel belirteçler üretin."
+  },
+  "calculators": {
+    "name": "Hesap makineleri ve matematik",
+    "h1": "Hesap makineleri ve matematik",
+    "title": "Ücretsiz hesap makineleri ve koşu temposu planlayıcıları",
+    "summary": "Yarış ara sürelerini, finansı ve günlük hesapları net formüllerle planlayın.",
+    "description": "Koşu temposu bölünmelerini, yüzdeleri ve pratik rakamları anlaşılır formüllerle yerel olarak hesaplayın."
+  },
+  "converters": {
+    "name": "Birim ve zaman dönüştürücüler",
+    "h1": "Birim ve zaman dönüştürücüler",
+    "title": "Ücretsiz birim, ölçü ve saat dilimi dönüştürücüler",
+    "summary": "Birimleri, saat dilimlerini ve sayı tabanlarını tarayıcıda doğru dönüştürün.",
+    "description": "Yerel biçimlendirmeyle cihazınızda çalışan hızlı ve hassas birim, tarih ve saat dilimi dönüşümleri."
+  },
+  "productivity": {
+    "name": "Zamanlayıcılar ve üretkenlik",
+    "h1": "Zamanlayıcılar ve üretkenlik",
+    "title": "Ücretsiz odak zamanlayıcıları ve grup verimlilik araçları",
+    "summary": "Odaklanma oturumu başlatın veya bir grubu dengeli takımlara ayırın.",
+    "description": "Hesap açmadan sessiz odak zamanlayıcıları çalıştırın, adil ekipler kurun ve günlük oturumlarınızı düzenleyin."
+  },
+  "security": {
+    "name": "Güvenlik ve gizlilik",
+    "h1": "Güvenlik ve gizlilik",
+    "title": "Ücretsiz istemci taraflı güvenlik ve gizlilik araçları",
+    "summary": "Ağ isteği olmadan parola, özet değeri ve yerel belirteç oluşturun.",
+    "description": "Güçlü parolalar üretin, dosya özetlerini hesaplayın ve meta verileri tamamen kendi cihazınızda temizleyin."
+  },
+  "everyday": {
+    "name": "Günlük yaşam",
+    "h1": "Günlük yaşam",
+    "title": "Günlük yardımcılar ve tarif hesaplayıcıları",
+    "summary": "Pour-over kahve demleyin ve günlük pratik işleri tam ölçülerle yapın.",
+    "description": "Demleme kahve tariflerini ölçün ve günlük pratik rutinlerinizi doğrudan tarayıcınızda kolaylaştırın."
+  }
+}

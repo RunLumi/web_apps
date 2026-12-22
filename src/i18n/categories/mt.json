@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF u dokumenti",
+    "h1": "PDF u dokumenti",
+    "title": "Għodod lokali tal-PDF u dokumenti bla ħlas",
+    "summary": "Għaqqad, aqsam, ikkompressa u spezzjona dokumenti PDF mingħajr ma ttella' fajls.",
+    "description": "Editja, għaqqad, aqsam u ottimizza fajls PDF direttament fil-brawżer tiegħek. Mingħajr uploads u b'riżultati immedjati."
+  },
+  "images": {
+    "name": "Stampi u grafika",
+    "h1": "Stampi u grafika",
+    "title": "Għodod tal-brawżer bla ħlas għall-istampi u r-ritratti",
+    "summary": "Ikkompressa, biddel id-daqs u ikkonverti ritratti lokalment fuq it-tagħmir tiegħek.",
+    "description": "Ikkompressa, biddel id-daqs u ikkonverti stampi JPEG, PNG u WebP fil-brawżer tiegħek stess mingħajr ma ttella' ebda ritratt."
+  },
+  "audio-video": {
+    "name": "Awdjo, vidjo u sottotitli",
+    "h1": "Awdjo, vidjo u sottotitli",
+    "title": "Għodod bla ħlas għall-awdjo, vidjo u sottotitli SRT",
+    "summary": "Aġġusta l-ħin tas-sottotitli u pproċessa fajls tal-midja lokalment fit-tab tiegħek.",
+    "description": "Issinkronizza sottotitli SRT u spezzjona jew editja fajls tal-awdjo u l-vidjo direttament fil-brawżer tiegħek mingħajr uploads."
+  },
+  "files": {
+    "name": "Fajls u arkivji",
+    "h1": "Fajls u arkivji",
+    "title": "Utilitajiet tal-brawżer bla ħlas għal fajls u arkivji",
+    "summary": "Spezzjona, aqsam u ppakkja fajls lokali mingħajr ma toħroġ mill-brawżer.",
+    "description": "Aħdem b'arkivji, checksums u fajls strutturati b'mod privat ġewwa t-tab tal-brawżer tiegħek."
+  },
+  "text": {
+    "name": "Test u kitba",
+    "h1": "Test u kitba",
+    "title": "Għodod bla ħlas għat-test, l-ifformattjar u l-kitba",
+    "summary": "Għodd, naddaf, qabbel u ifformattja test lokalment. L-analitika tas-sit tgħodd iż-żjarat tal-paġni, mhux il-kontenut tal-għodod.",
+    "description": "Analizza, naddaf, qabbel id-differenzi u ttrasforma test sempliċi u Markdown direttament fil-brawżer tiegħek."
+  },
+  "developer": {
+    "name": "Żviluppaturi u dejta",
+    "h1": "Żviluppaturi u dejta",
+    "title": "Għodod tal-brawżer għall-iżviluppaturi u x-xogħol bid-dejta",
+    "summary": "Ikkonverti JSON għal CSV, ifformattja dejta u ittestja mudelli lokalment.",
+    "description": "Ikkonverti dejta strutturata bħal JSON u CSV, ikkodifika valuri u iddebuggja formati tal-iżviluppaturi b'mod privat f'din it-tab."
+  },
+  "design": {
+    "name": "Disinn u CSS",
+    "h1": "Disinn u CSS",
+    "title": "Ġeneraturi bla ħlas għal CSS u disinn UI",
+    "summary": "Irfina dellijiet, kuluri u regoli tat-tqassim b'previżjoni diretta.",
+    "description": "Oħloq dellijiet tal-kaxxa CSS nodfa, paletti tal-kuluri u tokens viżivi b'previżjoni diretta istantanja fil-brawżer tiegħek."
+  },
+  "calculators": {
+    "name": "Kalkulaturi u matematika",
+    "h1": "Kalkulaturi u matematika",
+    "title": "Kalkulaturi u ppjanar ta' ħinijiet bla ħlas",
+    "summary": "Ippjana splits tat-tiġrijiet, finanzi u numri ta' kuljum b'formuli ċari.",
+    "description": "Ikkalkula ritmu tal-ġiri, perċentwali u figuri prattiċi lokalment b'formuli trasparenti."
+  },
+  "converters": {
+    "name": "Konvertituri ta' unitajiet u ħin",
+    "h1": "Konvertituri ta' unitajiet u ħin",
+    "title": "Konvertituri bla ħlas ta' unitajiet, kejl u żoni tal-ħin",
+    "summary": "Ikkonverti unitajiet, żoni tal-ħin u bażijiet numeriċi bi preċiżjoni fil-brawżer.",
+    "description": "Konverżjonijiet veloċi u preċiżi ta' unitajiet, dati u żoni tal-ħin lokalment b'formattjar adattat għall-lingwa."
+  },
+  "productivity": {
+    "name": "Tajmers u produttività",
+    "h1": "Tajmers u produttività",
+    "title": "Tajmers tal-fokus u għodod ta' produttività għall-gruppi bla ħlas",
+    "summary": "Żomm il-ħin ta' sessjoni ta' fokus jew aqsam grupp f'timijiet bilanċjati.",
+    "description": "Uża tajmers siekta tal-fokus, organizza timijiet bilanċjati u issimplifika sessjonijiet ta' kuljum mingħajr kontijiet."
+  },
+  "security": {
+    "name": "Sigurtà u privatezza",
+    "h1": "Sigurtà u privatezza",
+    "title": "Għodod bla ħlas ta' sigurtà u privatezza fuq it-tagħmir tiegħek",
+    "summary": "Iġġenera passwords, hashes u tokens lokali mingħajr talbiet tan-netwerk.",
+    "description": "Oħloq passwords b'saħħithom, ikkalkula hashes tal-fajls u neħħi metadejta kollha fuq it-tagħmir tiegħek stess."
+  },
+  "everyday": {
+    "name": "Kuljum u stil ta' ħajja",
+    "h1": "Kuljum u stil ta' ħajja",
+    "title": "Għajnuniet ta' kuljum u kalkulaturi tar-riċetti",
+    "summary": "Lesti kafè pour-over u ġestixxi kompiti prattiċi ta' kuljum b'kejl eżatt.",
+    "description": "Kejjel riċetti tal-kafè pour-over u issimplifika rutini prattiċi ta' kuljum direttament fil-brawżer tiegħek."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF agus cáipéisí",
+    "h1": "PDF agus cáipéisí",
+    "title": "Uirlisí PDF agus cáipéisí áitiúla saor in aisce",
+    "summary": "Cumaisc, scoilt, comhbhrúigh agus scrúdaigh cáipéisí PDF gan comhaid a uaslódáil.",
+    "description": "Cuir in eagar, cumaisc, scoilt agus laghdaigh comhaid PDF go díreach i do bhrabhsálaí. Gan uaslódáil agus torthaí ar an bpointe."
+  },
+  "images": {
+    "name": "Íomhánna agus grafaicí",
+    "h1": "Íomhánna agus grafaicí",
+    "title": "Uirlisí íomhá agus grianghrafadóireachta saor in aisce sa bhrabhsálaí",
+    "summary": "Comhbhrúigh, athraigh méid agus tiontaigh grianghraif go háitiúil ar do ghléas.",
+    "description": "Comhbhrúigh, athraigh méid agus tiontaigh íomhánna JPEG, PNG agus WebP i do bhrabhsálaí féin gan grianghraf amháin a uaslódáil."
+  },
+  "audio-video": {
+    "name": "Fuaim, físeán agus fotheidil",
+    "h1": "Fuaim, físeán agus fotheidil",
+    "title": "Uirlisí fuaime, físeáin agus fotheideal SRT saor in aisce",
+    "summary": "Ath-amannaigh fotheidil agus próiseáil comhaid meán go háitiúil i do chluaisín.",
+    "description": "Sioncronaigh fotheidil SRT agus scrúdaigh nó cuir in eagar comhaid fuaime agus físeáin i do bhrabhsálaí gan uaslódáil."
+  },
+  "files": {
+    "name": "Comhaid agus cartlanna",
+    "h1": "Comhaid agus cartlanna",
+    "title": "Fóntais chomhad agus chartlann saor in aisce sa bhrabhsálaí",
+    "summary": "Scrúdaigh, scoilt agus pacáistigh comhaid áitiúla gan do bhrabhsálaí a fhágáil.",
+    "description": "Oibrigh le cartlanna, seicsuim agus comhaid struchtúrtha go príobháideach laistigh de chluaisín do bhrabhsálaí."
+  },
+  "text": {
+    "name": "Téacs agus scríbhneoireacht",
+    "h1": "Téacs agus scríbhneoireacht",
+    "title": "Uirlisí téacs, formáidithe agus scríbhneoireachta saor in aisce",
+    "summary": "Comhair, glan, cuir i gcomparáid agus formáidigh téacs go háitiúil. Comhaireann anailísíocht an tsuímh cuairteanna ar leathanaigh, ní ábhar uirlisí.",
+    "description": "Déan anailís, glan, aimsigh difríochtaí agus claochlaigh téacs simplí agus Markdown díreach i do bhrabhsálaí."
+  },
+  "developer": {
+    "name": "Forbróirí agus sonraí",
+    "h1": "Forbróirí agus sonraí",
+    "title": "Uirlisí brabhsálaí d'fhorbróirí agus do shreafaí sonraí",
+    "summary": "Tiontaigh JSON go CSV, formáidigh sonraí agus tástáil patrúin go háitiúil.",
+    "description": "Tiontaigh sonraí struchtúrtha cosúil le JSON agus CSV, ionchódaigh luachanna agus dífhabhtaigh formáidí forbróra go príobháideach sa chluaisín seo."
+  },
+  "design": {
+    "name": "Dearadh agus CSS",
+    "h1": "Dearadh agus CSS",
+    "title": "Gineadóirí CSS agus dearaidh UI saor in aisce",
+    "summary": "Mionchoigeartaigh scáthanna, dathanna agus rialacha leagain amach le réamhamharc beo.",
+    "description": "Cruthaigh scáthanna bosca CSS glana, pailéid dathanna agus comharthaí amhairc le réamhamharc beo láithreach i do bhrabhsálaí."
+  },
+  "calculators": {
+    "name": "Áireamháin agus matamaitic",
+    "h1": "Áireamháin agus matamaitic",
+    "title": "Áireamháin agus pleanálaithe scoilte saor in aisce",
+    "summary": "Pleanáil luasanna rása, airgeadas agus figiúirí laethúla le foirmlí soiléire.",
+    "description": "Ríomh luasanna reatha, céatadáin agus figiúirí praiticiúla go háitiúil le foirmlí trédhearcacha."
+  },
+  "converters": {
+    "name": "Tiontairí aonad agus ama",
+    "h1": "Tiontairí aonad agus ama",
+    "title": "Tiontairí aonad, tomhais agus criosanna ama saor in aisce",
+    "summary": "Tiontaigh aonaid, criosanna ama agus bunuimhreacha go cruinn i do bhrabhsálaí.",
+    "description": "Tiontuithe tapa cruinne ar aonaid, dátaí agus criosanna ama a ritheann go háitiúil le formáidiú atá oiriúnaithe don logchaighdeán."
+  },
+  "productivity": {
+    "name": "Amadóirí agus táirgiúlacht",
+    "h1": "Amadóirí agus táirgiúlacht",
+    "title": "Amadóirí fócais agus uirlisí táirgiúlachta grúpa saor in aisce",
+    "summary": "Tomhais seisiún fócais nó scoilt grúpa i bhfoirne cothroma.",
+    "description": "Rith amadóirí fócais ciúine, eagraigh foirne cothroma agus sruthlínigh seisiúin laethúla gan chuntais."
+  },
+  "security": {
+    "name": "Slándáil agus príobháideachas",
+    "h1": "Slándáil agus príobháideachas",
+    "title": "Uirlisí slándála agus príobháideachais ar thaobh an chliaint saor in aisce",
+    "summary": "Gin pasfhocail, haiseanna agus comharthaí áitiúla gan iarratais líonra.",
+    "description": "Cruthaigh pasfhocail láidre, ríomh haiseanna comhaid agus glan meiteashonraí go hiomlán ar do ghléas féin."
+  },
+  "everyday": {
+    "name": "Saol laethúil",
+    "h1": "Saol laethúil",
+    "title": "Cúntóirí laethúla agus áireamháin oidis",
+    "summary": "Grúdaigh caife scagtha agus láimhseáil tascanna laethúla le tomhais chruinne.",
+    "description": "Tomhais oidis caife scagtha agus simpligh gnáthaimh phraiticiúla laethúla go díreach i do bhrabhsálaí."
+  }
+}

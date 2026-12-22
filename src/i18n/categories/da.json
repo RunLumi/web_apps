@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF og dokumenter",
+    "h1": "PDF og dokumenter",
+    "title": "Gratis PDF-værktøjer lokalt i browseren",
+    "summary": "Flet, opdel, komprimer og undersøg PDF-dokumenter uden upload.",
+    "description": "Rediger, flet, del og optimer PDF-filer direkte i din browser. Uden upload og med øjeblikkelige resultater."
+  },
+  "images": {
+    "name": "Billeder og grafik",
+    "h1": "Billeder og grafik",
+    "title": "Gratis billedværktøjer og fotoværktøjer i browseren",
+    "summary": "Komprimer, tilpas størrelse og konverter fotos lokalt på din enhed.",
+    "description": "Komprimer, skaler og konverter JPEG-, PNG- og WebP-billeder lige i browseren uden at uploade et eneste foto."
+  },
+  "audio-video": {
+    "name": "Lyd, video og undertekster",
+    "h1": "Lyd, video og undertekster",
+    "title": "Gratis værktøjer til lyd, video og undertekster",
+    "summary": "Juster timing på undertekster og behandl mediefiler lokalt i fanen.",
+    "description": "Synkroniser SRT-undertekster, og undersøg eller rediger lyd- og videofiler direkte i browseren uden filupload."
+  },
+  "files": {
+    "name": "Filer og arkiver",
+    "h1": "Filer og arkiver",
+    "title": "Gratis fil- og arkivværktøjer i browseren",
+    "summary": "Undersøg, opdel og pak lokale filer uden at forlade browseren.",
+    "description": "Arbejd privat med arkiver, kontrolsummer og strukturerede filer inde i din browserfane."
+  },
+  "text": {
+    "name": "Tekst og skrivning",
+    "h1": "Tekst og skrivning",
+    "title": "Gratis tekst-, formaterings- og skriveværktøjer",
+    "summary": "Tæl, rens, sammenlign og formater tekst lokalt. Analyseværktøjet tæller sidebesøg, ikke indholdet i værktøjerne.",
+    "description": "Analyser, ryd op, sammenlign forskelle og omskriv ren tekst og Markdown direkte i din browser."
+  },
+  "developer": {
+    "name": "Udviklere og data",
+    "h1": "Udviklere og data",
+    "title": "Browserværktøjer til udviklere og dataflows",
+    "summary": "Konverter JSON til CSV, formater data og test mønstre lokalt.",
+    "description": "Konverter strukturerede data som JSON og CSV, kod værdier og fejlfind udviklerformater privat i denne fane."
+  },
+  "design": {
+    "name": "Design og CSS",
+    "h1": "Design og CSS",
+    "title": "Gratis generatorer til CSS og UI-design",
+    "summary": "Finjuster skygger, farver og layoutregler med live forhåndsvisning.",
+    "description": "Lav ren CSS til skygger, farvepaletter og visuelle tokens med øjeblikkelig forhåndsvisning i browseren."
+  },
+  "calculators": {
+    "name": "Lommeregnere og matematik",
+    "h1": "Lommeregnere og matematik",
+    "title": "Gratis lommeregnere og splitplanlæggere",
+    "summary": "Planlæg splittider, økonomi og hverdagstal med klare formler.",
+    "description": "Beregn løbetempo, procenter og praktiske tal lokalt med gennemskuelige formler."
+  },
+  "converters": {
+    "name": "Enheds- og tidsomregnere",
+    "h1": "Enheds- og tidsomregnere",
+    "title": "Gratis omregnere til enheder, mål og tid",
+    "summary": "Omregn enheder, tidszoner og talsystemer nøjagtigt i browseren.",
+    "description": "Hurtige og præcise omregninger af enheder, datoer og tidszoner lokalt med sprogtilpasset formatering."
+  },
+  "productivity": {
+    "name": "Timere og produktivitet",
+    "h1": "Timere og produktivitet",
+    "title": "Gratis fokustimere og værktøjer til holddeling",
+    "summary": "Tag tid på en fokussession, eller del en gruppe i afbalancerede hold.",
+    "description": "Kør lydløse fokustimere, lav balancerede hold og gør hverdagens sessioner nemmere uden konto."
+  },
+  "security": {
+    "name": "Sikkerhed og privatliv",
+    "h1": "Sikkerhed og privatliv",
+    "title": "Gratis sikkerheds- og privatlivsværktøjer lokalt",
+    "summary": "Generer adgangskoder, hashes og lokale tokens uden netværksanmodninger.",
+    "description": "Opret stærke adgangskoder, beregn filhashes og fjern metadata helt på din egen enhed."
+  },
+  "everyday": {
+    "name": "Hverdag og livsstil",
+    "h1": "Hverdag og livsstil",
+    "title": "Hverdagshjælpere og opskriftsberegnere",
+    "summary": "Bryg håndbrygget kaffe, og klar praktiske hverdagsopgaver med præcise mål.",
+    "description": "Afmål pour-over-kaffe og forenkl praktiske hverdagsrutiner direkte i din browser."
+  }
+}

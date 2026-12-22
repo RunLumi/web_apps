@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF i documents",
+    "h1": "PDF i documents",
+    "title": "Eines gratuïtes i locals per a PDF i documents",
+    "summary": "Fusiona, divideix, comprimeix i revisa documents PDF sense pujar fitxers.",
+    "description": "Edita, uneix, separa i optimitza fitxers PDF directament al navegador. Zero càrregues externes i resultats immediats."
+  },
+  "images": {
+    "name": "Imatges i gràfics",
+    "h1": "Imatges i gràfics",
+    "title": "Eines gratuïtes per a imatges i fotos al navegador",
+    "summary": "Comprimeix, redimensiona i converteix fotografies localment al teu dispositiu.",
+    "description": "Redueix el pes i converteix imatges JPEG, PNG i WebP directament al navegador sense pujar cap foto."
+  },
+  "audio-video": {
+    "name": "Àudio, vídeo i subtítols",
+    "h1": "Àudio, vídeo i subtítols",
+    "title": "Eines gratuïtes d'àudio, vídeo i subtítols al navegador",
+    "summary": "Ajusta el temps dels subtítols i processa fitxers multimèdia a la teva pestanya.",
+    "description": "Sincronitza subtítols SRT i edita o inspecciona fitxers d'àudio i vídeo al navegador sense pujar-los."
+  },
+  "files": {
+    "name": "Fitxers i arxius",
+    "h1": "Fitxers i arxius",
+    "title": "Utilitats gratuïtes de fitxers i arxius al navegador",
+    "summary": "Inspecciona, divideix i empaqueta fitxers locals sense sortir del navegador.",
+    "description": "Treballa amb arxius comprimits, sumes de verificació i fitxers estructurats amb privadesa dins la pestanya."
+  },
+  "text": {
+    "name": "Text i escriptura",
+    "h1": "Text i escriptura",
+    "title": "Utilitats gratuïtes de text, format i redacció",
+    "summary": "Compta, neteja, compara i dona format al text localment. L'analítica del lloc compta visites a les pàgines, no el contingut de les eines.",
+    "description": "Analitza, neteja, compara diferències i transforma text pla i Markdown directament al navegador."
+  },
+  "developer": {
+    "name": "Desenvolupadors i dades",
+    "h1": "Desenvolupadors i dades",
+    "title": "Eines de navegador per a desenvolupadors i dades",
+    "summary": "Converteix JSON a CSV, dona format a dades i prova patrons localment.",
+    "description": "Transforma dades estructurades com JSON i CSV, codifica valors i depura formats tècnics en privat en aquesta pestanya."
+  },
+  "design": {
+    "name": "Disseny i CSS",
+    "h1": "Disseny i CSS",
+    "title": "Generadors gratuïts de CSS i disseny d'interfícies",
+    "summary": "Ajusta ombres, colors i regles de disseny amb previsualització en directe.",
+    "description": "Genera ombres CSS netes, paletes de colors i fitxes visuals amb vista prèvia instantània al navegador."
+  },
+  "calculators": {
+    "name": "Calculadores i matemàtiques",
+    "h1": "Calculadores i matemàtiques",
+    "title": "Calculadores gratuïtes i planificadors de parcials",
+    "summary": "Calcula parcials de cursa, finances i xifres quotidianes amb fórmules clares.",
+    "description": "Planifica ritmes de cursa, percentatges i càlculs pràctics de manera local amb fórmules transparents."
+  },
+  "converters": {
+    "name": "Convertidors d'unitats i temps",
+    "h1": "Convertidors d'unitats i temps",
+    "title": "Convertidors gratuïts d'unitats, mesures i hora",
+    "summary": "Converteix unitats, fusos horaris i bases numèriques amb precisió al navegador.",
+    "description": "Conversions ràpides i precises d'unitats, dates i zones horàries executades localment amb format adaptat."
+  },
+  "productivity": {
+    "name": "Temporitzadors i productivitat",
+    "h1": "Temporitzadors i productivitat",
+    "title": "Temporitzadors de concentració i eines de grup gratis",
+    "summary": "Cronometra una sessió d'enfocament o reparteix un grup en equips equilibrats.",
+    "description": "Utilitza temporitzadors silenciosos, crea equips equilibrats i organitza sessions diàries sense crear comptes."
+  },
+  "security": {
+    "name": "Seguretat i privadesa",
+    "h1": "Seguretat i privadesa",
+    "title": "Eines gratuïtes de seguretat i privadesa locals",
+    "summary": "Genera contrasenyes, hash i testimonis locals sense peticions de xarxa.",
+    "description": "Crea contrasenyes segures, calcula resums de fitxers i elimina metadades íntegrament al teu dispositiu."
+  },
+  "everyday": {
+    "name": "Dia a dia i estil de vida",
+    "h1": "Dia a dia i estil de vida",
+    "title": "Ajudants quotidians i calculadores de receptes",
+    "summary": "Prepara cafè de filtre i resol tasques diàries pràctiques amb mesures exactes.",
+    "description": "Mesura receptes de cafè pour-over i simplifica les rutines pràctiques del dia a dia directament al navegador."
+  }
+}

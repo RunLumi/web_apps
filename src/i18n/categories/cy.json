@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF a dogfennau",
+    "h1": "PDF a dogfennau",
+    "title": "Offer PDF a dogfennau lleol am ddim",
+    "summary": "Cyfunwch, rhennwch, cywasgwch ac archwiliwch ddogfennau PDF heb lwytho ffeiliau i fyny.",
+    "description": "Golygwch, cyfunwch, rhennwch a lleihau maint ffeiliau PDF yn uniongyrchol yn eich porwr. Dim llwytho i fyny a chanlyniadau ar unwaith."
+  },
+  "images": {
+    "name": "Delweddau a graffeg",
+    "h1": "Delweddau a graffeg",
+    "title": "Offer delwedd a lluniau porwr am ddim",
+    "summary": "Cywasgwch, newidiwch faint a throsiwch luniau yn lleol ar eich dyfais.",
+    "description": "Cywasgwch, newidiwch faint a throsiwch ddelweddau JPEG, PNG a WebP yn uniongyrchol yn eich porwr heb lwytho un llun i fyny."
+  },
+  "audio-video": {
+    "name": "Sain, fideo ac isdeitlau",
+    "h1": "Sain, fideo ac isdeitlau",
+    "title": "Offer sain, fideo ac isdeitlau SRT am ddim yn y porwr",
+    "summary": "Ail-amserwch isdeitlau a phroseswch ffeiliau cyfryngau yn lleol yn eich tab.",
+    "description": "Cydamserwch isdeitlau SRT ac archwiliwch neu olygwch ffeiliau sain a fideo yn eich porwr heb lwytho ffeiliau i fyny."
+  },
+  "files": {
+    "name": "Ffeiliau ac archifau",
+    "h1": "Ffeiliau ac archifau",
+    "title": "Cyfleustodau ffeiliau ac archifau porwr am ddim",
+    "summary": "Archwiliwch, rhennwch a phecynnwch ffeiliau lleol heb adael eich porwr.",
+    "description": "Gweithiwch gydag archifau, symiau gwirio a ffeiliau strwythuredig yn breifat y tu mewn i dab eich porwr."
+  },
+  "text": {
+    "name": "Testun ac ysgrifennu",
+    "h1": "Testun ac ysgrifennu",
+    "title": "Offer testun, fformatio ac ysgrifennu am ddim",
+    "summary": "Cyfrifwch, glanhewch, cymharwch a fformatiwch destun yn lleol. Mae dadansoddeg y wefan yn cyfrif ymweliadau â thudalennau, nid cynnwys offer.",
+    "description": "Dadansoddwch, glanhewch, cymharwch a thrawsnewidiwch destun plaen a Markdown yn uniongyrchol yn eich porwr."
+  },
+  "developer": {
+    "name": "Datblygwyr a data",
+    "h1": "Datblygwyr a data",
+    "title": "Offer porwr ar gyfer datblygwyr a llifau gwaith data",
+    "summary": "Trosiwch JSON i CSV, fformatiwch ddata a phrofwch batrymau yn lleol.",
+    "description": "Trosiwch ddata strwythuredig fel JSON a CSV, amgodiwch werthoedd a dadfygiwch fformatau datblygwyr yn breifat yn y tab hwn."
+  },
+  "design": {
+    "name": "Dylunio a CSS",
+    "h1": "Dylunio a CSS",
+    "title": "Generaduron CSS a dylunio UI am ddim",
+    "summary": "Addaswch gysgodion, lliwiau a rheolau cynllun gyda rhagolygon byw.",
+    "description": "Crëwch gysgodion blwch CSS glân, paletau lliw a thocynnau gweledol gyda rhagolwg byw ar unwaith yn eich porwr."
+  },
+  "calculators": {
+    "name": "Cyfrifianellau a mathemateg",
+    "h1": "Cyfrifianellau a mathemateg",
+    "title": "Cyfrifianellau a chynllunwyr hollti am ddim",
+    "summary": "Cynlluniwch gyflymder rasys, cyllid a rhifau bob dydd gyda fformwlâu clir.",
+    "description": "Cyfrifwch gyflymder rhedeg, canrannau a ffigurau ymarferol yn lleol gyda fformwlâu tryloyw."
+  },
+  "converters": {
+    "name": "Trosyddion unedau ac amser",
+    "h1": "Trosyddion unedau ac amser",
+    "title": "Trosyddion unedau, mesuriadau a chylchfeydd amser am ddim",
+    "summary": "Trosiwch unedau, cylchfeydd amser a seiliau rhifol yn gywir yn eich porwr.",
+    "description": "Trosiadau unedau, dyddiadau a chylchfeydd amser cyflym a chywir sy'n rhedeg yn lleol gyda fformatio iaith-ymwybodol."
+  },
+  "productivity": {
+    "name": "Amseryddion a chynhyrchiant",
+    "h1": "Amseryddion a chynhyrchiant",
+    "title": "Amseryddion ffocws ac offer cynhyrchiant grŵp am ddim",
+    "summary": "Amserwch sesiwn ffocws neu rhennwch grŵp yn dimau cytbwys.",
+    "description": "Rhedwch amseryddion ffocws tawel, trefnwch dimau cytbwys a symleiddiwch sesiynau dyddiol heb gyfrifon."
+  },
+  "security": {
+    "name": "Diogelwch a phreifatrwydd",
+    "h1": "Diogelwch a phreifatrwydd",
+    "title": "Offer diogelwch a phreifatrwydd ochr y cleient am ddim",
+    "summary": "Crëwch gyfrineiriau, hashiau a thocynnau lleol heb geisiadau rhwydwaith.",
+    "description": "Crëwch gyfrineiriau cryf, cyfrifwch hashiau ffeiliau a glanhewch fetadata yn llwyr ar eich dyfais eich hun."
+  },
+  "everyday": {
+    "name": "Bob dydd a ffordd o fyw",
+    "h1": "Bob dydd a ffordd o fyw",
+    "title": "Cynorthwywyr bob dydd a chyfrifianellau ryseitiau",
+    "summary": "Paratowch goffi tywallt-drosodd ac ymdriniwch â thasgau dyddiol gyda mesuriadau union.",
+    "description": "Mesurwch ryseitiau coffi tywallt-drosodd a symleiddiwch arferion ymarferol bob dydd yn uniongyrchol yn eich porwr."
+  }
+}

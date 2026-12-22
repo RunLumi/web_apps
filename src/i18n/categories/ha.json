@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF da takardu",
+    "h1": "PDF da takardu",
+    "title": "Kayan aikin PDF da takardu kyauta a burauza",
+    "summary": "Haɗa, raba, matse kuma bincika takardun PDF ba tare da ɗora fayiloli ba.",
+    "description": "Gyara, haɗa, raba kuma inganta fayilolin PDF kai tsaye a cikin burauzarka. Babu ɗorawa, sakamako nan take."
+  },
+  "images": {
+    "name": "Hotuna da zane-zane",
+    "h1": "Hotuna da zane-zane",
+    "title": "Kayan aikin hoto da zanen burauza kyauta",
+    "summary": "Matse, canza girma kuma sauya hotuna kai tsaye a kan na'urarka.",
+    "description": "Matse, canza girma kuma sauya hotunan JPEG, PNG da WebP a cikin burauzarka ba tare da ɗora hoto ko ɗaya ba."
+  },
+  "audio-video": {
+    "name": "Sauti, bidiyo da rubutun ƙasa",
+    "h1": "Sauti, bidiyo da rubutun ƙasa",
+    "title": "Kayan aikin sauti, bidiyo da rubutun ƙasa kyauta",
+    "summary": "Daidaita lokacin rubutun ƙasan bidiyo kuma sarrafa fayilolin kafofin watsa labarai a cikin shafinka.",
+    "description": "Daidaita rubutun ƙasa na SRT kuma bincika ko gyara fayilolin sauti da bidiyo kai tsaye a burauzarka ba tare da ɗora su ba."
+  },
+  "files": {
+    "name": "Fayiloli da rumbun adanawa",
+    "h1": "Fayiloli da rumbun adanawa",
+    "title": "Kayan aikin fayiloli da rumbun adanawa kyauta",
+    "summary": "Bincika, raba kuma haɗa fayilolin gida ba tare da barin burauzarka ba.",
+    "description": "Yi aiki da rumbun fayiloli, lambobin tabbatarwa da tsararrun fayiloli cikin sirri a cikin shafin burauzarka."
+  },
+  "text": {
+    "name": "Rubutu da rubuce-rubuce",
+    "h1": "Rubutu da rubuce-rubuce",
+    "title": "Kayan aikin rubutu, tsarawa da rubuce-rubuce kyauta",
+    "summary": "Ƙirga, tsaftace, kwatanta kuma tsara rubutu a kan na'urarka. Ƙididdigar shafin tana ƙirga ziyarar shafi, ba abun cikin kayan aiki ba.",
+    "description": "Yi nazari, tsaftace, kwatanta bambance-bambance kuma sauya rubutu na yau da kullum da Markdown a cikin burauzarka."
+  },
+  "developer": {
+    "name": "Masu haɓakawa da bayanai",
+    "h1": "Masu haɓakawa da bayanai",
+    "title": "Kayan aikin burauza don masu haɓakawa da bayanai",
+    "summary": "Sauya JSON zuwa CSV, tsara bayanai kuma gwada samfura a kan na'urarka.",
+    "description": "Sauya tsararrun bayanai kamar JSON da CSV, ɓoye ƙimomi kuma gyara kuskuren tsarin masu haɓakawa cikin sirri a wannan shafi."
+  },
+  "design": {
+    "name": "Zane da CSS",
+    "h1": "Zane da CSS",
+    "title": "Masu ƙirƙirar CSS da zanen UI kyauta",
+    "summary": "Daidaita inuwa, launuka da ƙa'idodin tsari tare da samfoti na kai tsaye.",
+    "description": "Ƙirƙiri tsaftataccen inuwar CSS, jerin launuka da alamun gani tare da samfoti nan take a burauzarka."
+  },
+  "calculators": {
+    "name": "Na'urorin lissafi da ilimin lissafi",
+    "h1": "Na'urorin lissafi da ilimin lissafi",
+    "title": "Na'urorin lissafi kyauta da masu tsara rarraba lokaci",
+    "summary": "Tsara rarraba tseren gudu, kuɗi da lissafin yau da kullum da dabaru masu sauƙin ganewa.",
+    "description": "Lissafa saurin gudu, kashi dari da lambobin amfani a kan na'urarka ta amfani da bayyanannun dabaru."
+  },
+  "converters": {
+    "name": "Masu sauya ma'auni da lokaci",
+    "h1": "Masu sauya ma'auni da lokaci",
+    "title": "Masu sauya ma'auni, awo da lokaci kyauta",
+    "summary": "Sauya ma'auni, yankunan lokaci da tsarin lambobi daidai a cikin burauzarka.",
+    "description": "Sauyin ma'auni, kwanan wata da yankunan lokaci mai sauri da daidaito wanda ke gudana a na'urarka da tsarin harshenka."
+  },
+  "productivity": {
+    "name": "Masu ƙidayar lokaci da inganta aiki",
+    "h1": "Masu ƙidayar lokaci da inganta aiki",
+    "title": "Masu ƙidayar lokacin mai da hankali da kayan aikin ƙungiya kyauta",
+    "summary": "Ƙidaya lokacin mai da hankali ko raba ƙungiya zuwa ƙungiyoyi masu daidaito.",
+    "description": "Yi amfani da masu ƙidayar lokaci masu natsuwa, shirya ƙungiyoyi masu daidaito kuma sauƙaƙe ayyukan yau da kullum ba tare da asusu ba."
+  },
+  "security": {
+    "name": "Tsaro da sirri",
+    "h1": "Tsaro da sirri",
+    "title": "Kayan aikin tsaro da sirri kyauta a cikin burauza",
+    "summary": "Ƙirƙiri kalmomin sirri, hash da alamun gida ba tare da buƙatun yanar gizo ba.",
+    "description": "Ƙirƙiri kalmomin sirri masu ƙarfi, lissafa hash na fayil kuma cire metadata gaba ɗaya a kan na'urarka."
+  },
+  "everyday": {
+    "name": "Rayuwar yau da kullum",
+    "h1": "Rayuwar yau da kullum",
+    "title": "Mataimakan yau da kullum da lissafin girki",
+    "summary": "Dafa kofi mai tacewa kuma gudanar da ayyukan yau da kullum da ma'auni daidai.",
+    "description": "Auna girke-girken kofi mai tacewa kuma sauƙaƙe ayyukan yau da kullum masu amfani kai tsaye a cikin burauzarka."
+  }
+}

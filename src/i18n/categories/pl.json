@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF i dokumenty",
+    "h1": "PDF i dokumenty",
+    "title": "Darmowe lokalne narzędzia PDF i do dokumentów",
+    "summary": "Łącz, dziel, kompresuj i przeglądaj dokumenty PDF bez przesyłania plików.",
+    "description": "Edytuj, łącz, dziel i optymalizuj pliki PDF bezpośrednio w przeglądarce. Bez wysyłania na serwer, natychmiastowe efekty."
+  },
+  "images": {
+    "name": "Obrazy i grafika",
+    "h1": "Obrazy i grafika",
+    "title": "Darmowe narzędzia do obrazów i zdjęć w przeglądarce",
+    "summary": "Kompresuj, zmieniaj rozmiar i konwertuj zdjęcia lokalnie na swoim urządzeniu.",
+    "description": "Kompresuj, skaluj i konwertuj obrazy JPEG, PNG i WebP prosto w przeglądarce bez przesyłania ani jednego zdjęcia."
+  },
+  "audio-video": {
+    "name": "Audio, wideo i napisy",
+    "h1": "Audio, wideo i napisy",
+    "title": "Darmowe narzędzia do audio, wideo i napisów",
+    "summary": "Przesuwaj czas napisów i przetwarzaj pliki multimedialne lokalnie w karcie.",
+    "description": "Synchronizuj napisy SRT oraz sprawdzaj lub edytuj pliki audio i wideo bezpośrednio w przeglądarce bez przesyłania plików."
+  },
+  "files": {
+    "name": "Pliki i archiwa",
+    "h1": "Pliki i archiwa",
+    "title": "Darmowe narzędzia do plików i archiwów w przeglądarce",
+    "summary": "Przeglądaj, dziel i pakuj lokalne pliki bez opuszczania przeglądarki.",
+    "description": "Pracuj prywatnie z archiwami, sumami kontrolnymi i plikami strukturalnymi bezpośrednio w karcie przeglądarki."
+  },
+  "text": {
+    "name": "Tekst i pisanie",
+    "h1": "Tekst i pisanie",
+    "title": "Darmowe narzędzia do tekstu, formatowania i pisania",
+    "summary": "Zliczaj, czyść, porównuj i formatuj tekst lokalnie. Statystyki witryny zliczają odwiedziny stron, a nie zawartość narzędzi.",
+    "description": "Analizuj, porządkuj, porównuj różnice i przekształcaj zwykły tekst oraz Markdown prosto w przeglądarce."
+  },
+  "developer": {
+    "name": "Dla programistów i dane",
+    "h1": "Dla programistów i dane",
+    "title": "Narzędzia przeglądarkowe dla programistów i do pracy z danymi",
+    "summary": "Konwertuj JSON do CSV, formatuj dane i testuj wyrażenia lokalnie.",
+    "description": "Konwertuj dane strukturalne, takie jak JSON i CSV, koduj wartości i debuguj formaty prywatnie w tej karcie."
+  },
+  "design": {
+    "name": "Projektowanie i CSS",
+    "h1": "Projektowanie i CSS",
+    "title": "Darmowe generatory CSS i projektowania UI",
+    "summary": "Dopracuj cienie, kolory i reguły układu z podglądem na żywo.",
+    "description": "Twórz czyste cienie CSS, palety kolorów i tokeny wizualne z natychmiastowym podglądem na żywo w przeglądarce."
+  },
+  "calculators": {
+    "name": "Kalkulatory i matematyka",
+    "h1": "Kalkulatory i matematyka",
+    "title": "Darmowe kalkulatory i planery międzyczasów",
+    "summary": "Planuj międzyczasy biegowe, finanse i codzienne obliczenia z jasnymi wzorami.",
+    "description": "Obliczaj tempo biegu, procenty i praktyczne wartości lokalnie przy użyciu przejrzystych wzorów."
+  },
+  "converters": {
+    "name": "Przeliczniki jednostek i czasu",
+    "h1": "Przeliczniki jednostek i czasu",
+    "title": "Darmowe przeliczniki jednostek, miar i czasu",
+    "summary": "Dokładnie przeliczaj jednostki, strefy czasowe i systemy liczbowe w przeglądarce.",
+    "description": "Szybkie i precyzyjne konwersje jednostek, dat i stref czasowych działające lokalnie z dopasowanym formatowaniem."
+  },
+  "productivity": {
+    "name": "Timery i produktywność",
+    "h1": "Timery i produktywność",
+    "title": "Darmowe timery skupienia i narzędzia dla grup",
+    "summary": "Odmierzaj sesję skupienia lub podziel grupę na wyrównane drużyny.",
+    "description": "Uruchamiaj dyskretne timery skupienia, twórz zbalansowane zespoły i usprawniaj codzienne sesje bez zakładania konta."
+  },
+  "security": {
+    "name": "Bezpieczeństwo i prywatność",
+    "h1": "Bezpieczeństwo i prywatność",
+    "title": "Darmowe lokalne narzędzia bezpieczeństwa i prywatności",
+    "summary": "Generuj hasła, skróty i lokalne tokeny bez żadnych żądań sieciowych.",
+    "description": "Twórz silne hasła, obliczaj sumy kontrolne plików i usuwaj metadane całkowicie na własnym urządzeniu."
+  },
+  "everyday": {
+    "name": "Codzienność i styl życia",
+    "h1": "Codzienność i styl życia",
+    "title": "Codzienni pomocnicy i kalkulatory przepisów",
+    "summary": "Zaparzaj kawę przelewową i ogarniaj codzienne zadania z dokładnymi proporcjami.",
+    "description": "Odmierzaj przepisy na kawę przelewową i upraszczaj praktyczne rutyny bezpośrednio w przeglądarce."
+  }
+}

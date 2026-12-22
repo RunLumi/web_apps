@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF an Dokumenter",
+    "h1": "PDF an Dokumenter",
+    "title": "Gratis lokal PDF- an Dokument-Tools",
+    "summary": "Féiert PDF-Dokumenter zesummen, deelt se op, kompriméiert a kontrolléiert se ouni Fichieren eropzelueden.",
+    "description": "Beaarbecht, verbënnt, trennt an optiméiert PDF-Fichieren direkt an Ärem Browser. Ouni Uploads a mat direkte Resultater."
+  },
+  "images": {
+    "name": "Biller a Grafik",
+    "h1": "Biller a Grafik",
+    "title": "Gratis Browser-Tools fir Biller a Fotoen",
+    "summary": "Kompriméiert, ännert d'Gréisst a konvertéiert Fotoe lokal op Ärem Apparat.",
+    "description": "Kompriméiert, skaléiert a konvertéiert JPEG-, PNG- a WebP-Biller direkt am Browser ouni eng eenzeg Foto eropzelueden."
+  },
+  "audio-video": {
+    "name": "Audio, Video an Ënnertitelen",
+    "h1": "Audio, Video an Ënnertitelen",
+    "title": "Gratis Audio-, Video- an SRT-Ënnertitel-Tools am Browser",
+    "summary": "Synchroniséiert Ënnertitelen a veraarbecht Mediefichieren lokal an Ärem Tab.",
+    "description": "Passt SRT-Ënnertitelen un a kontrolléiert oder beaarbecht Audio- a Videofichieren am Browser ouni Uploads."
+  },
+  "files": {
+    "name": "Fichieren an Archiven",
+    "h1": "Fichieren an Archiven",
+    "title": "Gratis Browser-Helfer fir Fichieren an Archiven",
+    "summary": "Kontrolléiert, deelt a pakt lokal Fichieren ouni de Browser ze verloossen.",
+    "description": "Schafft mat Archiven, Préifzommen a strukturéierte Fichieren privat an Ärem Browser-Tab."
+  },
+  "text": {
+    "name": "Text a Schreiwen",
+    "h1": "Text a Schreiwen",
+    "title": "Gratis Tools fir Text, Formatéierung a Schreiwen",
+    "summary": "Zielt, botzt, vergläicht a formatéiert Texter lokal. D'Site-Analyse zielt Säitevisitten, net den Tool-Inhalt.",
+    "description": "Analyséiert, bereinegt, vergläicht an transforméiert normalen Text a Markdown direkt an Ärem Browser."
+  },
+  "developer": {
+    "name": "Entwéckler an Daten",
+    "h1": "Entwéckler an Daten",
+    "title": "Browser-Tools fir Entwéckler an Dateprozesser",
+    "summary": "Konvertéiert JSON a CSV, formatéiert Daten a test Musteren lokal.",
+    "description": "Konvertéiert strukturéiert Date wéi JSON a CSV, kodéiert Wäerter a debuggt Entwécklerformater privat an dësem Tab."
+  },
+  "design": {
+    "name": "Design a CSS",
+    "h1": "Design a CSS",
+    "title": "Gratis CSS- an UI-Design-Generatoren",
+    "summary": "Stëmmt Schied, Faarwen a Layoutreegele mat Live-Virschau of.",
+    "description": "Generéiert propper CSS-Schied, Faarfpaletten a visuell Tokens mat direkter Live-Virschau an Ärem Browser."
+  },
+  "calculators": {
+    "name": "Rechner a Mathematik",
+    "h1": "Rechner a Mathematik",
+    "title": "Gratis Rechner a Split-Planer",
+    "summary": "Planzt Lafzäiten, Finanzen an Alldagszuele mat kloere Formelen.",
+    "description": "Berechent Laftempo, Prozenter a praktesch Wäerter lokal mat transparente Formelen."
+  },
+  "converters": {
+    "name": "Eenheeten- an Zäitëmrechner",
+    "h1": "Eenheeten- an Zäitëmrechner",
+    "title": "Gratis Eenheeten-, Mooss- an Zäitzonen-Ëmrechner",
+    "summary": "Rechnet Eenheeten, Zäitzonen an Zuelesystemer präzis am Browser ëm.",
+    "description": "Séier a genee Ëmrechnunge vun Eenheeten, Datumen an Zäitzonen lokal a mat Sproocheformatéierung."
+  },
+  "productivity": {
+    "name": "Timeren a Produktivitéit",
+    "h1": "Timeren a Produktivitéit",
+    "title": "Gratis Fokus-Timeren a Gruppetools",
+    "summary": "Stoppt Fokus-Sessiounen oder deelt eng Grupp an ausgeglachen Ekippen op.",
+    "description": "Notzt roueg Fokus-Timeren, organiséiert fair Ekippen a vereinfacht alldeeglech Sessiounen ouni Kont."
+  },
+  "security": {
+    "name": "Sécherheet a Privatsphär",
+    "h1": "Sécherheet a Privatsphär",
+    "title": "Gratis lokal Sécherheets- a Dateschutz-Tools",
+    "summary": "Generéiert Passwierder, Hashes a lokal Tokens ouni Netzwierkufroen.",
+    "description": "Erstellt staark Passwierder, berechent Fichier-Hashes a läscht Metadate komplett op Ärem eegenen Apparat."
+  },
+  "everyday": {
+    "name": "Alldag a Liewensstil",
+    "h1": "Alldag a Liewensstil",
+    "title": "Alldagshelfer a Rezeptrechner",
+    "summary": "Brüht Pour-over-Kaffi a meeschtert alldeeglech Aufgabe mat geneeë Moossen.",
+    "description": "Moosst Pour-over-Kaffisrezepter an erliichtert praktesch Alldagsroutinen direkt an Ärem Browser."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF och dokument",
+    "h1": "PDF och dokument",
+    "title": "Gratis PDF-verktyg lokalt i webbläsaren",
+    "summary": "Slå samman, dela, komprimera och granska PDF-dokument utan uppladdning.",
+    "description": "Redigera, slå ihop, dela och optimera PDF-filer direkt i webbläsaren. Utan uppladdning och med snabba resultat."
+  },
+  "images": {
+    "name": "Bilder och grafik",
+    "h1": "Bilder och grafik",
+    "title": "Gratis bildverktyg och fotoverktyg i webbläsaren",
+    "summary": "Komprimera, ändra storlek och konvertera foton lokalt på din enhet.",
+    "description": "Komprimera, skala om och konvertera JPEG-, PNG- och WebP-bilder direkt i webbläsaren utan att ladda upp ett enda foto."
+  },
+  "audio-video": {
+    "name": "Ljud, video och undertexter",
+    "h1": "Ljud, video och undertexter",
+    "title": "Gratis verktyg för ljud, video och undertexter",
+    "summary": "Justera timing på undertexter och hantera mediafiler lokalt i fliken.",
+    "description": "Synka SRT-undertexter och granska eller redigera ljud- och videofiler direkt i webbläsaren utan filuppladdning."
+  },
+  "files": {
+    "name": "Filer och arkiv",
+    "h1": "Filer och arkiv",
+    "title": "Gratis fil- och arkivverktyg i webbläsaren",
+    "summary": "Granska, dela upp och paketera lokala filer utan att lämna webbläsaren.",
+    "description": "Arbeta privat med arkiv, kontrollsummor och strukturerade filer direkt i din webbläsarflik."
+  },
+  "text": {
+    "name": "Text och skrivande",
+    "h1": "Text och skrivande",
+    "title": "Gratis textverktyg för formatering och skrivande",
+    "summary": "Räkna, rensa, jämför och formatera text lokalt. Webbplatsanalysen räknar sidvisningar, inte innehållet i verktygen.",
+    "description": "Analysera, städa, jämför skillnader och omvandla vanlig text och Markdown direkt i webbläsaren."
+  },
+  "developer": {
+    "name": "Utvecklare och data",
+    "h1": "Utvecklare och data",
+    "title": "Webbläsarverktyg för utvecklare och dataflöden",
+    "summary": "Konvertera JSON till CSV, formatera data och testa mönster lokalt.",
+    "description": "Omvandla strukturerad data som JSON och CSV, koda värden och felsök format privat i den här fliken."
+  },
+  "design": {
+    "name": "Design och CSS",
+    "h1": "Design och CSS",
+    "title": "Gratis generatorer för CSS och gränssnittsdesign",
+    "summary": "Finjustera skuggor, färger och layoutregler med direkt förhandsgranskning.",
+    "description": "Skapa ren CSS för skuggor, färgpaletter och visuella tokens med omedelbar förhandsgranskning i webbläsaren."
+  },
+  "calculators": {
+    "name": "Kalkylatorer och matematik",
+    "h1": "Kalkylatorer och matematik",
+    "title": "Gratis kalkylatorer och mellantidsplanerare",
+    "summary": "Planera mellantider, ekonomi och vardagens beräkningar med tydliga formler.",
+    "description": "Räkna ut löptempo, procent och praktiska siffror lokalt med transparenta formler."
+  },
+  "converters": {
+    "name": "Enhets- och tidsomvandlare",
+    "h1": "Enhets- och tidsomvandlare",
+    "title": "Gratis omvandlare för enheter, mått och tid",
+    "summary": "Omvandla enheter, tidszoner och talsystem exakt i webbläsaren.",
+    "description": "Snabba och exakta konverteringar av enheter, datum och tidszoner lokalt med språkanpassad formatering."
+  },
+  "productivity": {
+    "name": "Timers och produktivitet",
+    "h1": "Timers och produktivitet",
+    "title": "Gratis fokustimers och verktyg för gruppindelning",
+    "summary": "Ta tid på ett fokuspass eller dela in en grupp i jämna lag.",
+    "description": "Kör tysta fokustimers, skapa balanserade lag och förenkla dagens arbetspass utan konto."
+  },
+  "security": {
+    "name": "Säkerhet och integritet",
+    "h1": "Säkerhet och integritet",
+    "title": "Gratis säkerhets- och integritetsverktyg lokalt",
+    "summary": "Generera lösenord, hashar och lokala token utan nätverksförfrågningar.",
+    "description": "Skapa starka lösenord, räkna ut filhashar och rensa metadata helt på din egen enhet."
+  },
+  "everyday": {
+    "name": "Vardag och livsstil",
+    "h1": "Vardag och livsstil",
+    "title": "Vardagshjälp och receptkalkylatorer",
+    "summary": "Brygg handbryggt kaffe och lös praktiska vardagsuppgifter med exakta mått.",
+    "description": "Mät upp pour-over-kaffe och förenkla praktiska vardagsrutiner direkt i webbläsaren."
+  }
+}

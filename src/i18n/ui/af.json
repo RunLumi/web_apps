@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Slaan oor na inhoud",
+    "homeAria": "Lumi Web Apps tuisblad",
+    "navAria": "Navigasie",
+    "privacy": "Privaatheid",
+    "privacyFooter": "Privaatheid",
+    "licenses": "Lisensies",
+    "saved": "Gestoor",
+    "savedApps": "Gestoorde toepassings",
+    "language": "Taal",
+    "chooseLanguage": "Kies taal",
+    "searchLanguages": "Soek tale…",
+    "close": "Sluit",
+    "tierLabels": {
+      "1": "Wêreldwyd kern",
+      "2": "Streeks",
+      "3": "Wêreldwyd",
+      "4": "Meer tale"
+    },
+    "privacyDialog": {
+      "title": "Wat bly hier?",
+      "p1": "Jou lêers, teks en berekeninge bly in hierdie oortjie. Lumi bedien die webwerf deur Cloudflare. Wanneer ’n bladsy gelaai word, stuur jou blaaier gewone webversoeke, insluitend jou IP-adres en die bladsypad. Elke /webapps/-bladsy gebruik Google Analytics om besoeke te tel. Analitiese bladsy-URL'e laat navraag- en fragmentwaardes weg. Google kan koekies gebruik en toestel- en gebruiksdata verwerk.",
+      "p2": "Slegs gestoorde toep-ID's en die uitlegvoorkeur gebruik plaaslike berging. Vee dit uit deur boekmerke te verwyder en die aansig terug te stel, of deur werfdata uit te vee. Ander bladsye op hierdie domein deel dieselfde blaaierberging.",
+      "p3": "’n Gedeelde instellingskakel sluit die vertoonde instellings in. Enigiemand met daardie skakel kan dit lees. Knipbordkopieë en aflaaie bly onder jou beheer."
+    }
+  },
+  "home": {
+    "heading": "Alledaagse nutsmiddels",
+    "title": "Gratis blaaiernutsmiddels vir daaglikse take",
+    "tagline": "Gratis webtoepassings wat in jou blaaier werk. Geen aanmelding, geen oplaai nie.",
+    "categorySuffix": " Werk gratis plaaslik in jou blaaier.",
+    "pageSuffix": " · Bladsy "
+  },
+  "directory": {
+    "allApps": "Alle toepassings",
+    "allAppsShort": "Alles",
+    "searchLabel": "Deursoek alle toepassings",
+    "searchPlaceholder": "Soek toepassings of take…",
+    "clearSearch": "Maak soektog skoon",
+    "categoriesAria": "Kategorieë",
+    "gridView": "Roosteraansig",
+    "listView": "Lysaansig",
+    "savedApps": "Gestoorde toepassings",
+    "searchResults": "Soekresultate",
+    "showAll": "Wys alles",
+    "indexError": "Kon nie die soekindeks laai nie.",
+    "retry": "Probeer weer",
+    "noSavedTitle": "Nog geen gestoorde toepassings nie",
+    "noSavedBody": "Kies ’n boekmerk om ’n toepassing in hierdie blaaier te hou.",
+    "noResultsTitle": "Geen bypassende toepassings nie",
+    "noResultsBody": "Probeer ’n korter frase of ’n lêertipe.",
+    "appsAria": "Toepassings",
+    "showMore": "Wys meer",
+    "prev": "Terug",
+    "next": "Volgende"
+  },
+  "tool": {
+    "breadcrumbsAria": "Broodkrummels",
+    "allApps": "Alle toepassings",
+    "enableJs": "Aktiveer JavaScript om hierdie toepassing te gebruik.",
+    "processedLocally": "Op jou toestel verwerk",
+    "howToUse": "Hoe om dit te gebruik",
+    "example": "Voorbeeld",
+    "faq": "Gereelde vrae",
+    "relatedApps": "Verwante toepassings"
+  },
+  "controls": {
+    "copy": "Kopieer",
+    "copied": "Gekopieer",
+    "copySettingsLink": "Kopieer instellingskakel",
+    "copyManually": "Kopieer handmatig",
+    "download": "Laai af",
+    "start": "Begin",
+    "pause": "Onderbreek",
+    "startAgain": "Begin oor",
+    "reset": "Stel terug",
+    "save": "Stoor",
+    "saved": "Gestoor",
+    "saveApp": "Stoor toep",
+    "removeFromSaved": "Verwyder uit gestoor",
+    "saveError": "Kon nie stoor nie. Gaan jou blaaier se bergingsinstellings na."
+  },
+  "footer": {
+    "tagline": "Privaat blaaiernutsmiddels wat direk in jou oortjie werk. Geen aanmelding, geen lêeroplaai nie.",
+    "toolsLabel": "nutsmiddels",
+    "languagesCountLabel": "tale",
+    "localOnly": "Plaaslik eerste",
+    "categoriesHeading": "Kategorieë",
+    "popularHeading": "Gewilde nutsmiddels",
+    "resourcesHeading": "Hulpbronne",
+    "languagesHeading": "Tale",
+    "moreLanguages": "Meer tale",
+    "sitemap": "Werfkaart",
+    "localeSitemap": "Taalwerfkaart",
+    "lastBuilt": "Nuutste weergawe",
+    "copyright": "Lumi Web Apps"
+  }
+}

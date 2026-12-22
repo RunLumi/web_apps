@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Sepanên Webê",
+    "skipToContent": "Derbasî naverokê bibe",
+    "homeAria": "Rûpela sereke ya Lumi Sepanên Webê",
+    "navAria": "Rêvebirin",
+    "privacy": "Nepenî",
+    "privacyFooter": "Nepenî",
+    "licenses": "Lîsans",
+    "saved": "Tomarkirî",
+    "savedApps": "Sepanên tomarkirî",
+    "language": "Ziman",
+    "chooseLanguage": "Ziman hilbijêre",
+    "searchLanguages": "Li zimanan bigere…",
+    "close": "Bigire",
+    "tierLabels": {
+      "1": "Bingehîn a cîhanî",
+      "2": "Herêmî",
+      "3": "Cîhanî",
+      "4": "Zimanên din"
+    },
+    "privacyDialog": {
+      "title": "Çi li vir dimîne?",
+      "p1": "Pel, nivîs û hesabên te di vê tabelê de dimînin. Lumi malperê bi rêya Cloudflare pêşkêş dike. Vekirina rûpelekê daxwazên webê yên asayî dişîne, tevî navnîşana IP û rêya rûpelê. Her rûpela /webapps/ Google Analytics ji bo hejmartina serdanan bi kar tîne. URLyên rûpelên analîtîkê nirxên lêpirsîn û perçeyan jê dibin. Google dikare çerezan bi kar bîne û daneyên cîhaz û bikaranînê bişixulîne.",
+      "p2": "Tenê nasnameyên sepanên tomarkirî û tercîha dîmenê depoya herêmî bi kar tînin. Bi rakirina nîşankiriyan û vegerandina dîmenê, an jî bi paqijkirina daneyên malperê wan jê bibe. Rûpelên din ên li ser vê domainê heman depoya gerokê parve dikin.",
+      "p3": "Girêdaneke parvekirî ya mîhengan mîhengên xuyakirî li xwe digire. Her kesê ku ew girêdan pê re hebe dikare wan bixwîne. Kopîkirinên panoyê û daxistin di bin kontrola te de dimînin."
+    }
+  },
+  "home": {
+    "heading": "Alavên rojane",
+    "title": "Alavên belaş ên gerokê ji bo karên rojane",
+    "tagline": "Sepanên webê yên belaş ên ku di geroka te de dixebitin. Bê qeydkirin, bê barkirin.",
+    "categorySuffix": " Li ser geroka xwe bêpere û bi awayê herêmî bixebitîne.",
+    "pageSuffix": " · Rûpel "
+  },
+  "directory": {
+    "allApps": "Hemû sepan",
+    "allAppsShort": "Hemû sepan",
+    "searchLabel": "Li hemû sepanan bigere",
+    "searchPlaceholder": "Li sepan an karan bigere…",
+    "clearSearch": "Lêgerînê paqij bike",
+    "categoriesAria": "Kategorî",
+    "gridView": "Dîmenê torê",
+    "listView": "Dîmenê lîsteyê",
+    "savedApps": "Sepanên tomarkirî",
+    "searchResults": "Encamên lêgerînê",
+    "showAll": "Hemûyan nîşan bide",
+    "indexError": "Indeksa lêgerînê nayê barkirin.",
+    "retry": "Dîsa biceribîne",
+    "noSavedTitle": "Hîn ti sepanên tomarkirî tunin",
+    "noSavedBody": "Nîşankirekê hilbijêre da ku sepanekê li ser vê gerokê biparêzî.",
+    "noResultsTitle": "Ti sepanên lihevhatî nehatin dîtin",
+    "noResultsBody": "Bi hevokeke kurttir an cureyekî pelê biceribîne.",
+    "appsAria": "Sepan",
+    "showMore": "Zêdetir nîşan bide",
+    "prev": "Paşde",
+    "next": "Pêşde"
+  },
+  "tool": {
+    "breadcrumbsAria": "Rêça rûpelê",
+    "allApps": "Hemû sepan",
+    "enableJs": "Ji bo bikaranîna vê sepanê JavaScript çalak bike.",
+    "processedLocally": "Li ser cîhaza te tê kirin",
+    "howToUse": "Çawa tê bikaranîn",
+    "example": "Mînak",
+    "faq": "Pirsên pir tên pirsîn",
+    "relatedApps": "Sepanên têkildar"
+  },
+  "controls": {
+    "copy": "Kopî bike",
+    "copied": "Hate kopîkirin",
+    "copySettingsLink": "Girêdana mîhengan kopî bike",
+    "copyManually": "Bi destan kopî bike",
+    "download": "Daxîne",
+    "start": "Dest pê bike",
+    "pause": "Rawestîne",
+    "startAgain": "Dîsa dest pê bike",
+    "reset": "Sifir bike",
+    "save": "Tomar bike",
+    "saved": "Tomarkirî",
+    "saveApp": "Sepanê tomar bike",
+    "removeFromSaved": "Ji tomarkiriyan rake",
+    "saveError": "Tomarkirin bi ser neket. Mîhengên depokirina geroka xwe kontrol bike."
+  },
+  "footer": {
+    "tagline": "Alavên gerokê yên nepenî û herêmî yên ku rasterast di tabelê de dixebitin. Bê qeydkirin, bê barkirina pelan.",
+    "toolsLabel": "alav",
+    "languagesCountLabel": "ziman",
+    "localOnly": "Herêmî-pêşîn",
+    "categoriesHeading": "Kategorî",
+    "popularHeading": "Alavên bijarte",
+    "resourcesHeading": "Çavkanî",
+    "languagesHeading": "Ziman",
+    "moreLanguages": "Zimanên din",
+    "sitemap": "Nexşeya malperê",
+    "localeSitemap": "Nexşeya malperê ya ziman",
+    "lastBuilt": "Avakirina dawî",
+    "copyright": "Lumi Sepanên Webê"
+  }
+}

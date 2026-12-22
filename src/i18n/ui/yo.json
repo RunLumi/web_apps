@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Fò lọ sí àkóónú",
+    "homeAria": "Ojú-ewé ilé Lumi Web Apps",
+    "navAria": "Ìtọ́sọ́nà",
+    "privacy": "Àṣírí",
+    "privacyFooter": "Àṣírí",
+    "licenses": "Ìwé àṣẹ",
+    "saved": "Tí a fipamọ́",
+    "savedApps": "Àwọn àpù tí a fipamọ́",
+    "language": "Èdè",
+    "chooseLanguage": "Yan èdè",
+    "searchLanguages": "Wá àwọn èdè…",
+    "close": "Tì í",
+    "tierLabels": {
+      "1": "Àgbáyé pàtàkì",
+      "2": "Agbègbè",
+      "3": "Àgbáyé",
+      "4": "Àwọn èdè míràn"
+    },
+    "privacyDialog": {
+      "title": "Kí ló wà níbí?",
+      "p1": "Àwọn fáìlì rẹ, ọ̀rọ̀ àti ìṣirò wà nínú tábù yìí nìkan. Lumi ń ṣàtìlẹyìn ojú-òpó yìí nípasẹ̀ Cloudflare. Ṣíṣí ojú-ewé ń fi ìbéèrè ayélujára déédé ránṣẹ́, títí kan àdírẹ́sì IP rẹ àti ọ̀nà ojú-ewé náà. Gbogbo ojú-ewé /webapps/ ń lo Google Analytics láti ka àwọn àbẹ̀wò. Àwọn URL ojú-ewé tí a fi ránṣẹ́ sí Analytics kò ní ìbéèrè àti àpín URL nínú. Google lè lo kúkì kí ó sì ṣiṣẹ́ lórí dátà ẹ̀rọ àti lílo.",
+      "p2": "Àwọn ID àpù tí a fipamọ́ àti ìyàn ìṣàfihàn nìkan ló ń lo ibi ìpamọ́ aṣàwákiri. Pa wọ́n rẹ́ nípa yíyọ àwọn àmì ìwé kúrò àti títún ìṣàfihàn ṣe, tàbí pípa dátà ojú-òpó rẹ́. Àwọn ojú-ewé míràn lórí dómeìnì yìí ń lo ibi ìpamọ́ aṣàwákiri kan náà.",
+      "p3": "Ìjápọ̀ ètò tí a pín ní àwọn ètò tí a fi hàn nínú. Ẹnikẹ́ni tó bá ní ìjápọ̀ náà lè kà wọ́n. Àwọn ẹ̀dà pátákó ìfipamọ́ àti ìgbàsílẹ̀ wà lábẹ́ àkóso rẹ."
+    }
+  },
+  "home": {
+    "heading": "Àwọn ohun èlò ojoojúmọ́",
+    "title": "Àwọn ohun èlò aṣàwákiri ọ̀fẹ́ fún iṣẹ́ ojoojúmọ́",
+    "tagline": "Àwọn àpù ayélujára ọ̀fẹ́ tí ń ṣiṣẹ́ nínú aṣàwákiri rẹ. Kò sí ìforúkọsílẹ̀, kò sí gbígbé fáìlì sókè.",
+    "categorySuffix": " Ń ṣiṣẹ́ lórí ẹ̀rọ rẹ nínú aṣàwákiri lọ́fẹ̀ẹ́.",
+    "pageSuffix": " · Ojú-ewé "
+  },
+  "directory": {
+    "allApps": "Gbogbo àpù",
+    "allAppsShort": "Gbogbo rẹ̀",
+    "searchLabel": "Wá gbogbo àwọn àpù",
+    "searchPlaceholder": "Wá àpù tàbí iṣẹ́…",
+    "clearSearch": "Pa àwárí rẹ́",
+    "categoriesAria": "Àwọn ẹ̀ka",
+    "gridView": "Ìṣàfihàn onígun",
+    "listView": "Ìṣàfihàn àtòjọ",
+    "savedApps": "Àwọn àpù tí a fipamọ́",
+    "searchResults": "Àwọn èsì àwárí",
+    "showAll": "Fi gbogbo rẹ̀ hàn",
+    "indexError": "Kò lè gbé àtọ́ka àwárí wọlé.",
+    "retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+    "noSavedTitle": "Kò sí àpù tí a fipamọ́ síbẹ̀",
+    "noSavedBody": "Yan àmì ìwé láti fi àpù kan pamọ́ sí aṣàwákiri yìí.",
+    "noResultsTitle": "Kò sí àpù tó bá a mu",
+    "noResultsBody": "Gbìyànjú gbólóhùn kúkúrú tàbí irú fáìlì.",
+    "appsAria": "Àwọn àpù",
+    "showMore": "Fi míràn hàn",
+    "prev": "Sẹ́yìn",
+    "next": "Tókàn"
+  },
+  "tool": {
+    "breadcrumbsAria": "Ọ̀nà ìtọ́sọ́nà",
+    "allApps": "Gbogbo àpù",
+    "enableJs": "Mú JavaScript ṣiṣẹ́ láti lo àpù yìí.",
+    "processedLocally": "A ṣiṣẹ́ lórí ẹ̀rọ rẹ",
+    "howToUse": "Bí a ṣe ń lò ó",
+    "example": "Àpẹẹrẹ",
+    "faq": "Àwọn ìbéèrè tí a sábà máa ń béèrè",
+    "relatedApps": "Àwọn àpù tó jọra"
+  },
+  "controls": {
+    "copy": "Da kọ",
+    "copied": "A ti da kọ",
+    "copySettingsLink": "Da ìjápọ̀ ètò kọ",
+    "copyManually": "Da kọ fúnra rẹ",
+    "download": "Gbà sílẹ̀",
+    "start": "Bẹ̀rẹ̀",
+    "pause": "Dá dúró díẹ̀",
+    "startAgain": "Bẹ̀rẹ̀ lẹ́ẹ̀kan sí i",
+    "reset": "Tún ṣe",
+    "save": "Fipamọ́",
+    "saved": "A ti fipamọ́",
+    "saveApp": "Fi àpù pamọ́",
+    "removeFromSaved": "Yọ kúrò nínú àwọn tí a fipamọ́",
+    "saveError": "Kò lè fipamọ́. Ṣàyẹ̀wò ètò ìpamọ́ aṣàwákiri rẹ."
+  },
+  "footer": {
+    "tagline": "Àwọn ohun èlò aṣàwákiri àṣírí tí ń ṣiṣẹ́ tààrà nínú tábù rẹ. Kò sí ìforúkọsílẹ̀, kò sí gbígbé fáìlì sókè.",
+    "toolsLabel": "àwọn ohun èlò",
+    "languagesCountLabel": "àwọn èdè",
+    "localOnly": "Lórí ẹ̀rọ rẹ",
+    "categoriesHeading": "Àwọn ẹ̀ka",
+    "popularHeading": "Àwọn ohun èlò tó gbajúmọ̀",
+    "resourcesHeading": "Àwọn orísun",
+    "languagesHeading": "Àwọn èdè",
+    "moreLanguages": "Àwọn èdè míràn",
+    "sitemap": "Àwòrán ojú-òpó",
+    "localeSitemap": "Àwòrán èdè",
+    "lastBuilt": "Ìkọ́lé tuntun",
+    "copyright": "Lumi Web Apps"
+  }
+}

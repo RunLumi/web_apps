@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Webové aplikácie",
+    "skipToContent": "Preskočiť na obsah",
+    "homeAria": "Domovská stránka Lumi Web Apps",
+    "navAria": "Navigácia",
+    "privacy": "Súkromie",
+    "privacyFooter": "Ochrana súkromia",
+    "licenses": "Licencie",
+    "saved": "Uložené",
+    "savedApps": "Uložené aplikácie",
+    "language": "Jazyk",
+    "chooseLanguage": "Vybrať jazyk",
+    "searchLanguages": "Hľadať jazyky…",
+    "close": "Zavrieť",
+    "tierLabels": {
+      "1": "Hlavné svetové",
+      "2": "Regionálne",
+      "3": "Svetové",
+      "4": "Ďalšie jazyky"
+    },
+    "privacyDialog": {
+      "title": "Čo zostáva v zariadení?",
+      "p1": "Vaše súbory, text a výpočty zostávajú na tejto karte prehliadača. Lumi prevádzkuje web prostredníctvom služby Cloudflare. Načítanie stránky odosiela bežné webové požiadavky vrátane vašej IP adresy a cesty stránky. Každá stránka /webapps/ používa Google Analytics na počítanie návštev. URL adresy v analytike neobsahujú parametre dotazu ani fragmenty. Google môže používať súbory cookie a spracúvať údaje o zariadení a používaní.",
+      "p2": "Lokálne úložisko prehliadača sa používa iba pre ID uložených aplikácií a predvoľbu rozloženia. Vymažete ich odstránením záložiek, obnovením zobrazenia alebo vymazaním údajov stránky. Ostatné stránky na tejto doméne zdieľajú rovnaké úložisko prehliadača.",
+      "p3": "Zdieľaný odkaz s nastaveniami obsahuje zobrazené hodnoty. Každý, kto má tento odkaz, si ich môže prečítať. Kopírovanie do schránky a sťahovanie súborov zostáva plne pod vašou kontrolou."
+    }
+  },
+  "home": {
+    "heading": "Každodenné nástroje",
+    "title": "Bezplatné nástroje v prehliadači na každý deň",
+    "tagline": "Bezplatné webové aplikácie priamo v prehliadači. Bez registrácie, bez nahrávania súborov.",
+    "categorySuffix": " Pracujte lokálne v prehliadači zadarmo.",
+    "pageSuffix": " · Strana "
+  },
+  "directory": {
+    "allApps": "Všetky aplikácie",
+    "allAppsShort": "Všetky",
+    "searchLabel": "Hľadať vo všetkých aplikáciách",
+    "searchPlaceholder": "Hľadať aplikácie alebo úlohy…",
+    "clearSearch": "Vymazať vyhľadávanie",
+    "categoriesAria": "Kategórie",
+    "gridView": "Zobrazenie mriežky",
+    "listView": "Zobrazenie zoznamu",
+    "savedApps": "Uložené aplikácie",
+    "searchResults": "Výsledky vyhľadávania",
+    "showAll": "Zobraziť všetko",
+    "indexError": "Vyhľadávací index sa nepodarilo načítať.",
+    "retry": "Skúsiť znova",
+    "noSavedTitle": "Zatiaľ žiadne uložené aplikácie",
+    "noSavedBody": "Kliknite na záložku a uložte si aplikáciu v tomto prehliadači.",
+    "noResultsTitle": "Žiadne zodpovedajúce aplikácie",
+    "noResultsBody": "Skúste kratší výraz alebo typ súboru.",
+    "appsAria": "Aplikácie",
+    "showMore": "Zobraziť viac",
+    "prev": "Späť",
+    "next": "Ďalej"
+  },
+  "tool": {
+    "breadcrumbsAria": "Navigačná cesta",
+    "allApps": "Všetky aplikácie",
+    "enableJs": "Na používanie tejto aplikácie povoľte JavaScript.",
+    "processedLocally": "Spracované priamo vo vašom zariadení",
+    "howToUse": "Ako používať",
+    "example": "Príklad",
+    "faq": "Často kladené otázky",
+    "relatedApps": "Súvisiace aplikácie"
+  },
+  "controls": {
+    "copy": "Kopírovať",
+    "copied": "Skopírované",
+    "copySettingsLink": "Kopírovať odkaz na nastavenia",
+    "copyManually": "Kopírovať manuálne",
+    "download": "Stiahnuť",
+    "start": "Spustiť",
+    "pause": "Pozastaviť",
+    "startAgain": "Spustiť znova",
+    "reset": "Obnoviť",
+    "save": "Uložiť",
+    "saved": "Uložené",
+    "saveApp": "Uložiť aplikáciu",
+    "removeFromSaved": "Odstrániť z uložených",
+    "saveError": "Nepodarilo sa uložiť. Skontrolujte nastavenia úložiska prehliadača."
+  },
+  "footer": {
+    "tagline": "Súkromné nástroje do prehliadača, ktoré fungujú priamo na vašej karte. Bez registrácie a bez nahrávania súborov.",
+    "toolsLabel": "nástrojov",
+    "languagesCountLabel": "jazykov",
+    "localOnly": "Lokálne spracovanie",
+    "categoriesHeading": "Kategórie",
+    "popularHeading": "Vybrané nástroje",
+    "resourcesHeading": "Zdroje",
+    "languagesHeading": "Jazyky",
+    "moreLanguages": "Ďalšie jazyky",
+    "sitemap": "Mapa webu",
+    "localeSitemap": "Mapa jazykovej verzie",
+    "lastBuilt": "Posledná aktualizácia",
+    "copyright": "Lumi Web Apps"
+  }
+}

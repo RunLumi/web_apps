@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF et documents",
+    "h1": "PDF et documents",
+    "title": "Compresser, fusionner et découper un PDF gratuitement sans envoi",
+    "summary": "Fusionnez, divisez, compressez et inspectez des documents PDF sans téléverser de fichiers.",
+    "description": "Modifiez, assemblez, coupez et compressez vos fichiers PDF directement dans votre navigateur. Aucun envoi, résultat immédiat."
+  },
+  "images": {
+    "name": "Images et graphismes",
+    "h1": "Images et graphismes",
+    "title": "Outils photo et image gratuits sans envoi sur serveur",
+    "summary": "Compressez, redimensionnez et convertissez vos photos localement sur votre appareil.",
+    "description": "Allégez, redimensionnez et convertissez vos images JPEG, PNG et WebP dans le navigateur sans envoyer la moindre photo."
+  },
+  "audio-video": {
+    "name": "Audio, vidéo et sous-titres",
+    "h1": "Audio, vidéo et sous-titres",
+    "title": "Outils gratuits audio, vidéo et sous-titres SRT en local",
+    "summary": "Recalez des sous-titres et traitez des fichiers multimédias directement dans l’onglet.",
+    "description": "Synchronisez des sous-titres SRT et inspectez ou éditez vos fichiers audio et vidéo dans le navigateur, sans envoi."
+  },
+  "files": {
+    "name": "Fichiers et archives",
+    "h1": "Fichiers et archives",
+    "title": "Utilitaires gratuits pour fichiers, archives et empreintes",
+    "summary": "Inspectez, fractionnez et regroupez vos fichiers locaux sans quitter le navigateur.",
+    "description": "Gérez archives, sommes de contrôle et fichiers structurés en toute confidentialité dans votre onglet."
+  },
+  "text": {
+    "name": "Texte et rédaction",
+    "h1": "Texte et rédaction",
+    "title": "Outils texte gratuits : compter, nettoyer et formater",
+    "summary": "Comptez, nettoyez, comparez et mettez en forme vos textes en local. La mesure d’audience compte les visites de page, jamais le contenu saisi.",
+    "description": "Analysez, nettoyez, comparez et transformez du texte brut et du Markdown directement dans votre navigateur."
+  },
+  "developer": {
+    "name": "Développement et données",
+    "h1": "Développement et données",
+    "title": "Outils développeur gratuits : JSON, CSV et formatage local",
+    "summary": "Convertissez du JSON en CSV, formatez des données et testez des motifs en local.",
+    "description": "Transformez des données structurées JSON et CSV, encodez des valeurs et déboguez vos formats en privé dans cet onglet."
+  },
+  "design": {
+    "name": "Design et CSS",
+    "h1": "Design et CSS",
+    "title": "Générateurs CSS gratuits et outils de design UI",
+    "summary": "Ajustez ombres, couleurs et règles de mise en page avec aperçu en direct.",
+    "description": "Générez des ombres CSS propres, des palettes chromatiques et des jetons visuels avec prévisualisation instantanée."
+  },
+  "calculators": {
+    "name": "Calculatrices et maths",
+    "h1": "Calculatrices et maths",
+    "title": "Calculatrices gratuites pour allures, budgets et calculs",
+    "summary": "Planifiez vos temps de passage, finances et calculs courants avec des formules claires.",
+    "description": "Calculez vos allures de course, pourcentages et chiffres pratiques en local avec des formules transparentes."
+  },
+  "converters": {
+    "name": "Convertisseurs d’unités et d’heure",
+    "h1": "Convertisseurs d’unités et d’heure",
+    "title": "Convertisseurs gratuits d’unités, mesures et fuseaux horaires",
+    "summary": "Convertissez unités, fuseaux horaires et bases numériques avec précision dans le navigateur.",
+    "description": "Conversions rapides et fiables d’unités, dates et fuseaux horaires exécutées en local au format de votre langue."
+  },
+  "productivity": {
+    "name": "Minuteurs et productivité",
+    "h1": "Minuteurs et productivité",
+    "title": "Minuteurs de concentration et outils de groupe gratuits",
+    "summary": "Chronométrez une session de travail ou répartissez un groupe en équipes équilibrées.",
+    "description": "Lancez des minuteurs silencieux, formez des équipes justes et organisez vos séances quotidiennes sans compte."
+  },
+  "security": {
+    "name": "Sécurité et confidentialité",
+    "h1": "Sécurité et confidentialité",
+    "title": "Outils gratuits de sécurité et confidentialité côté client",
+    "summary": "Créez mots de passe, hachages et jetons locaux sans aucune requête réseau.",
+    "description": "Générez des mots de passe robustes, calculez des hachages de fichiers et effacez les métadonnées sur votre appareil."
+  },
+  "everyday": {
+    "name": "Vie pratique et recettes",
+    "h1": "Vie pratique et recettes",
+    "title": "Aides du quotidien et calculateurs de recettes gratuits",
+    "summary": "Dosez votre café filtre et facilitez vos tâches quotidiennes avec des mesures exactes.",
+    "description": "Préparez des recettes de café filtre et simplifiez vos routines pratiques directement depuis votre navigateur."
+  }
+}

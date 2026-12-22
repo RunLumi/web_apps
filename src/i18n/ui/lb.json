@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Direkt bei den Inhalt sprangen",
+    "homeAria": "Lumi Web Apps Startsäit",
+    "navAria": "Navigatioun",
+    "privacy": "Dateschutz",
+    "privacyFooter": "Dateschutz",
+    "licenses": "Lizenzen",
+    "saved": "Gespäichert",
+    "savedApps": "Gespäichert Apps",
+    "language": "Sprooch",
+    "chooseLanguage": "Sprooch wielen",
+    "searchLanguages": "Sprooche sichen…",
+    "close": "Zoumaachen",
+    "tierLabels": {
+      "1": "Global Kärelementer",
+      "2": "Regional",
+      "3": "Global",
+      "4": "Méi Sproochen"
+    },
+    "privacyDialog": {
+      "title": "Wat bleift hei?",
+      "p1": "Är Fichieren, Texter a Berechnunge bleiwen an dësem Tab. Lumi liwwert de Site iwwer Cloudflare aus. Beim Luede vun enger Säit ginn normal Webufroe geschéckt, dorënner Är IP-Adress an de Säitepad. All /webapps/-Säit notzt Google Analytics fir Visitten ze zielen. D'Analyse-URLen loossen Ufro- a Fragmentwäerter ewech. Google kann Cookien notzen an Apparat- souwéi Notzungsdate veraarbechten.",
+      "p2": "Nëmme gespäichert App-IDen an d'Layout-Astellung notzen de lokale Späicher. Läscht se, indem Dir Lieszeechen ewechmaacht an d'Usiicht zrécksetzt, oder andeems Dir d'Sitedate läscht. Aner Säiten op dësem Domain deelen dee selwechte Browser-Späicher.",
+      "p3": "E gedeelte Link mat Astellungen enthält déi ugewisen Astellungen. Jidderee mat deem Link kann se liesen. Kopien an der Tëschenoflage an Downloads bleiwen ënner Ärer Kontroll."
+    }
+  },
+  "home": {
+    "heading": "Alldagstools",
+    "title": "Gratis Browser-Tools fir den Alldag",
+    "tagline": "Gratis Web-Apps, déi direkt an Ärem Browser lafen. Ouni Umeldung an ouni Eroplueden.",
+    "categorySuffix": " Schafft lokal a gratis an Ärem Browser.",
+    "pageSuffix": " · Säit "
+  },
+  "directory": {
+    "allApps": "All Apps",
+    "allAppsShort": "All",
+    "searchLabel": "All Apps duerchsichen",
+    "searchPlaceholder": "Apps oder Aufgabe sichen…",
+    "clearSearch": "Sich läschen",
+    "categoriesAria": "Kategorien",
+    "gridView": "Rasterusiicht",
+    "listView": "Lëschtenusiicht",
+    "savedApps": "Gespäichert Apps",
+    "searchResults": "Sichresultater",
+    "showAll": "All weisen",
+    "indexError": "De Sichindex konnt net geluede ginn.",
+    "retry": "Nach eng Kéier probéieren",
+    "noSavedTitle": "Nach keng Apps gespäichert",
+    "noSavedBody": "Wielt e Lieszeechen, fir eng App an dësem Browser ze behalen.",
+    "noResultsTitle": "Keng passend Apps fonnt",
+    "noResultsBody": "Probéiert e méi kuerze Begrëff oder e Fichierstyp.",
+    "appsAria": "Apps",
+    "showMore": "Méi weisen",
+    "prev": "Zréck",
+    "next": "Weider"
+  },
+  "tool": {
+    "breadcrumbsAria": "Navigatiounspad",
+    "allApps": "All Apps",
+    "enableJs": "Aktivéiert JavaScript, fir dës App ze notzen.",
+    "processedLocally": "Op Ärem Apparat veraarbecht",
+    "howToUse": "Sou geet et",
+    "example": "Beispill",
+    "faq": "Heefeg Froen",
+    "relatedApps": "Ähnlech Apps"
+  },
+  "controls": {
+    "copy": "Kopéieren",
+    "copied": "Kopéiert",
+    "copySettingsLink": "Astellungslink kopéieren",
+    "copyManually": "Manuell kopéieren",
+    "download": "Eroflueden",
+    "start": "Starten",
+    "pause": "Pauséieren",
+    "startAgain": "Nach eng Kéier starten",
+    "reset": "Zrécksetzen",
+    "save": "Späicheren",
+    "saved": "Gespäichert",
+    "saveApp": "App späicheren",
+    "removeFromSaved": "Aus Gespäichert läschen",
+    "saveError": "Konnt net gespäichert ginn. Kontrolléiert d'Späicherastellungen an Ärem Browser."
+  },
+  "footer": {
+    "tagline": "Privat Browser-Tools, déi lokal direkt an Ärem Tab lafen. Ouni Umeldung an ouni Fichiers-Uploads.",
+    "toolsLabel": "Tools",
+    "languagesCountLabel": "Sproochen",
+    "localOnly": "Lokal fir d'éischt",
+    "categoriesHeading": "Kategorien",
+    "popularHeading": "Beléiften Tools",
+    "resourcesHeading": "Ressourcen",
+    "languagesHeading": "Sproochen",
+    "moreLanguages": "Méi Sproochen",
+    "sitemap": "Sitemap",
+    "localeSitemap": "Sproochesitemap",
+    "lastBuilt": "Leschte Build",
+    "copyright": "Lumi Web Apps"
+  }
+}

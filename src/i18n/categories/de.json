@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF & Dokumente",
+    "h1": "PDF & Dokumente",
+    "title": "PDF verkleinern, zusammenfügen & teilen – kostenlos ohne Upload",
+    "summary": "PDF-Dokumente zusammenfügen, teilen, komprimieren und prüfen – ganz ohne Datei-Upload.",
+    "description": "PDF-Dateien direkt im Browser bearbeiten, zusammenfügen, teilen und verkleinern. Kein Upload, sofortige Ergebnisse."
+  },
+  "images": {
+    "name": "Bilder & Grafiken",
+    "h1": "Bilder & Grafiken",
+    "title": "Kostenlose Bild-Tools: Fotos komprimieren & umwandeln im Browser",
+    "summary": "Fotos lokal auf Ihrem Gerät komprimieren, zuschneiden und konvertieren.",
+    "description": "JPEG-, PNG- und WebP-Bilder direkt im Browser verkleinern, skalieren und umwandeln – ohne ein einziges Foto hochzuladen."
+  },
+  "audio-video": {
+    "name": "Audio, Video & Untertitel",
+    "h1": "Audio, Video & Untertitel",
+    "title": "Kostenlose Audio-, Video- und Untertitel-Tools ohne Upload",
+    "summary": "Untertitel zeitlich anpassen und Mediendateien lokal im Tab bearbeiten.",
+    "description": "SRT-Untertitel synchronisieren sowie Audio- und Videodateien direkt im Browser prüfen oder anpassen – ohne Datei-Upload."
+  },
+  "files": {
+    "name": "Dateien & Archive",
+    "h1": "Dateien & Archive",
+    "title": "Kostenlose Browser-Tools für Dateien, Archive & Prüfsummen",
+    "summary": "Lokale Dateien prüfen, aufteilen und verpacken, ohne den Browser zu verlassen.",
+    "description": "Archive, Prüfsummen und strukturierte Dateien privat und direkt in Ihrem Browser-Tab verarbeiten."
+  },
+  "text": {
+    "name": "Text & Schreiben",
+    "h1": "Text & Schreiben",
+    "title": "Kostenlose Text-Tools zum Zählen, Bereinigen & Formatieren",
+    "summary": "Texte lokal zählen, bereinigen, vergleichen und formatieren. Webanalyse zählt Seitenaufrufe, keine Tool-Inhalte.",
+    "description": "Klartext und Markdown direkt im Browser analysieren, säubern, vergleichen und umwandeln."
+  },
+  "developer": {
+    "name": "Entwickler & Daten",
+    "h1": "Entwickler & Daten",
+    "title": "Browser-Tools für Entwickler: JSON, CSV & Daten-Workflows",
+    "summary": "JSON in CSV umwandeln, Daten formatieren und Muster lokal testen.",
+    "description": "Strukturierte Daten wie JSON und CSV konvertieren, Werte kodieren und Entwicklerformate privat im Tab debuggen."
+  },
+  "design": {
+    "name": "Design & CSS",
+    "h1": "Design & CSS",
+    "title": "Kostenlose CSS-Generatoren und UI-Design-Tools",
+    "summary": "Schatten, Farben und Layout-Regeln mit Live-Vorschau feinjustieren.",
+    "description": "Saubere CSS-Box-Shadows, Farbpaletten und Design-Tokens mit sofortiger Live-Vorschau im Browser erstellen."
+  },
+  "calculators": {
+    "name": "Rechner & Mathematik",
+    "h1": "Rechner & Mathematik",
+    "title": "Kostenlose Rechner für Pace, Splits & Alltagsmathematik",
+    "summary": "Lauf-Splits, Finanzen und Alltagszahlen mit nachvollziehbaren Formeln planen.",
+    "description": "Lauftempo-Splits, Prozentsätze und praktische Werte lokal mit transparenten Formeln berechnen."
+  },
+  "converters": {
+    "name": "Einheiten- & Zeitumrechner",
+    "h1": "Einheiten- & Zeitumrechner",
+    "title": "Kostenlose Umrechner für Einheiten, Maße & Zeitzonen",
+    "summary": "Einheiten, Zeitzonen und Zahlensysteme präzise im Browser umrechnen.",
+    "description": "Schnelle und genaue Umrechnungen von Einheiten, Daten und Zeitzonen – lokal mit regionaler Formatierung."
+  },
+  "productivity": {
+    "name": "Timer & Produktivität",
+    "h1": "Timer & Produktivität",
+    "title": "Kostenlose Fokus-Timer und Tools für Gruppenarbeit",
+    "summary": "Fokusphasen stoppen oder Gruppen in ausgewogene Teams aufteilen.",
+    "description": "Lautlose Fokus-Timer starten, faire Teams bilden und tägliche Sitzungen ohne Konto strukturieren."
+  },
+  "security": {
+    "name": "Sicherheit & Datenschutz",
+    "h1": "Sicherheit & Datenschutz",
+    "title": "Kostenlose Sicherheits- und Datenschutz-Tools ohne Server",
+    "summary": "Passwörter, Hashes und lokale Tokens ohne Netzwerkanfragen erzeugen.",
+    "description": "Sichere Passwörter erstellen, Datei-Hashes berechnen und Metadaten vollständig auf dem eigenen Gerät entfernen."
+  },
+  "everyday": {
+    "name": "Alltag & Rezepte",
+    "h1": "Alltag & Rezepte",
+    "title": "Praktische Alltagshelfer und Rezeptrechner kostenlos",
+    "summary": "Handfilter-Kaffee exakt abmessen und alltägliche Aufgaben leicht lösen.",
+    "description": "Pour-Over-Kaffeerezepte berechnen und praktische Abläufe im Alltag direkt im Browser vereinfachen."
+  }
+}

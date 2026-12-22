@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "跳至主要內容",
+    "homeAria": "Lumi Web Apps 首頁",
+    "navAria": "導覽",
+    "privacy": "隱私權",
+    "privacyFooter": "隱私權",
+    "licenses": "授權條款",
+    "saved": "已儲存",
+    "savedApps": "已儲存工具",
+    "language": "語言",
+    "chooseLanguage": "選擇語言",
+    "searchLanguages": "搜尋語言…",
+    "close": "關閉",
+    "tierLabels": {
+      "1": "全球核心",
+      "2": "區域語言",
+      "3": "全球語言",
+      "4": "更多語言"
+    },
+    "privacyDialog": {
+      "title": "哪些資料會留在這裡？",
+      "p1": "您的檔案、文字與計算都會保留在此分頁中。Lumi 透過 Cloudflare 提供網站服務。載入頁面時會送出一般網頁請求，其中包含您的 IP 位址與頁面路徑。每個 /webapps/ 頁面都會使用 Google Analytics 統計造訪次數，但分析所用的頁面 URL 會省略查詢參數與片段值。Google 可能會使用 Cookie，並處理裝置與使用資料。",
+      "p2": "僅有已儲存的工具 ID 與版面配置偏好會使用本機儲存空間。您可以透過移除書籤並重設檢視模式，或清除網站資料來刪除這些記錄。此網域上的其他頁面會共用相同的瀏覽器儲存空間。",
+      "p3": "分享的設定連結會包含畫面上顯示的設定，任何擁有該連結的人都能讀取這些內容。剪貼簿複製與檔案下載皆完全由您自行掌控。"
+    }
+  },
+  "home": {
+    "heading": "日常實用工具",
+    "title": "免費線上工具，在瀏覽器本機處理日常工作",
+    "tagline": "直接在瀏覽器運作的免費網頁應用程式。免註冊、無需上傳檔案。",
+    "categorySuffix": "免費在瀏覽器本機處理。",
+    "pageSuffix": " · 第 "
+  },
+  "directory": {
+    "allApps": "所有工具",
+    "allAppsShort": "全部",
+    "searchLabel": "搜尋所有工具",
+    "searchPlaceholder": "搜尋工具或任務…",
+    "clearSearch": "清除搜尋",
+    "categoriesAria": "分類",
+    "gridView": "格狀檢視",
+    "listView": "清單檢視",
+    "savedApps": "已儲存工具",
+    "searchResults": "搜尋結果",
+    "showAll": "顯示全部",
+    "indexError": "無法載入搜尋索引。",
+    "retry": "重試",
+    "noSavedTitle": "尚未儲存任何工具",
+    "noSavedBody": "點選書籤圖示，即可將常用工具保留在此瀏覽器中。",
+    "noResultsTitle": "找不到符合的工具",
+    "noResultsBody": "請嘗試較簡短的關鍵字或檔案類型。",
+    "appsAria": "工具清單",
+    "showMore": "顯示更多",
+    "prev": "上一頁",
+    "next": "下一頁"
+  },
+  "tool": {
+    "breadcrumbsAria": "導覽路徑",
+    "allApps": "所有工具",
+    "enableJs": "請啟用 JavaScript 以使用此工具。",
+    "processedLocally": "於您的裝置本機處理",
+    "howToUse": "使用方式",
+    "example": "範例",
+    "faq": "常見問題",
+    "relatedApps": "相關工具"
+  },
+  "controls": {
+    "copy": "複製",
+    "copied": "已複製",
+    "copySettingsLink": "複製設定連結",
+    "copyManually": "手動複製",
+    "download": "下載",
+    "start": "開始",
+    "pause": "暫停",
+    "startAgain": "重新開始",
+    "reset": "重設",
+    "save": "儲存",
+    "saved": "已儲存",
+    "saveApp": "儲存工具",
+    "removeFromSaved": "從已儲存移除",
+    "saveError": "無法儲存，請檢查瀏覽器的儲存空間設定。"
+  },
+  "footer": {
+    "tagline": "注重隱私、本機優先的瀏覽器工具，直接在此分頁中運作。免註冊、無需上傳檔案。",
+    "toolsLabel": "款工具",
+    "languagesCountLabel": "種語言",
+    "localOnly": "本機優先",
+    "categoriesHeading": "工具分類",
+    "popularHeading": "精選工具",
+    "resourcesHeading": "資源",
+    "languagesHeading": "語言",
+    "moreLanguages": "更多語言",
+    "sitemap": "網站地圖",
+    "localeSitemap": "語言網站地圖",
+    "lastBuilt": "最新建置",
+    "copyright": "Lumi Web Apps"
+  }
+}
