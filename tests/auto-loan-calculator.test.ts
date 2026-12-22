@@ -296,3 +296,37 @@ test('invalid inputs return strict discriminated-union error codes', () => {
     }
   }
 });
+
+test('inclusive input limits pass at the edge and fail one step beyond it', () => {
+  // Zero down, trade-in and fees keep every edge price financeable on its own.
+  const edgeBase = { ...DEFAULT_INPUT, downPayment: 0, tradeInValue: 0, fees: 0 };
+
+  const atEdge: Array<Partial<typeof DEFAULT_INPUT>> = [
+    { vehiclePrice: 100 },
+    { vehiclePrice: 10_000_000 },
+    { aprPct: 0 },
+    { aprPct: 50 },
+    { salesTaxPct: 30 },
+    { loanTermMonths: 6 },
+    { loanTermMonths: 120 },
+    { extraMonthlyPayment: 100_000 },
+  ];
+  for (const change of atEdge) {
+    const res = calculateAutoLoan({ ...edgeBase, ...change });
+    assert.equal(res.ok, true, `expected a valid result for ${JSON.stringify(change)}`);
+  }
+
+  const beyondEdge: Array<[Partial<typeof DEFAULT_INPUT>, string]> = [
+    [{ vehiclePrice: 99.99 }, 'vehiclePriceRange'],
+    [{ vehiclePrice: 10_000_000.01 }, 'vehiclePriceRange'],
+    [{ aprPct: 50.01 }, 'aprRange'],
+    [{ salesTaxPct: 30.01 }, 'salesTaxRange'],
+    [{ loanTermMonths: 5 }, 'loanTermRange'],
+    [{ loanTermMonths: 121 }, 'loanTermRange'],
+    [{ extraMonthlyPayment: 100_000.01 }, 'extraPaymentRange'],
+  ];
+  for (const [change, error] of beyondEdge) {
+    const res = calculateAutoLoan({ ...edgeBase, ...change });
+    assert.deepEqual(res, { ok: false, error }, `expected ${error} for ${JSON.stringify(change)}`);
+  }
+});

@@ -1,0 +1,83 @@
+{
+  "name": "Probador interactivo de expresiones regulares, depurador y chuleta",
+  "title": "Prueba y depura expresiones regulares de JavaScript con resaltado en vivo y grupos de captura",
+  "summary": "Encuentra coincidencias, resáltalas, depura grupos de captura, previsualiza reemplazos y revisa la sintaxis sin conexión en tu navegador.",
+  "description": "Probador y depurador interactivo de expresiones regulares de JavaScript que funciona 100 % localmente: prueba patrones con las banderas g, i, m, s y u, inspecciona grupos de captura numerados y con nombre, previsualiza buscar y reemplazar, y consulta una chuleta rápida de sintaxis.",
+  "keywords": "probador de expresiones regulares regex depurador grupos de captura reemplazar chuleta javascript patrones coincidencias",
+  "steps": [
+    "Escribe un patrón de expresión regular (o elige un preajuste rápido como Correo, URL, Fecha ISO o Color hexadecimal) y activa las banderas g, i, m, s o u.",
+    "Pega o escribe tu texto de prueba (hasta 200,000 caracteres) y, si quieres, escribe una plantilla de reemplazo con referencias $1 o $<name>.",
+    "Revisa las coincidencias resaltadas en vivo, los rangos de caracteres y los grupos de captura numerados y con nombre, y copia los valores encontrados o el resultado reemplazado."
+  ],
+  "example": "Al probar el patrón (\\d{4})-(\\d{2})-(\\d{2}) con la bandera g sobre «Lanzamiento: 2026-12-19, Revisión: 2027-01-15», se encuentran 2 coincidencias: «2026-12-19» en el rango 13–23 ($1=«2026», $2=«12», $3=«19») y «2027-01-15» en el rango 35–45 ($1=«2027», $2=«01», $3=«15»).",
+  "faqs": [
+    {
+      "q": "¿Qué hacen las banderas g, i, m, s y u de las expresiones regulares?",
+      "a": "g (global) encuentra todas las coincidencias en lugar de detenerse en la primera. i (sin distinguir mayúsculas) hace que coincidan mayúsculas y minúsculas por igual. m (multilínea) hace que ^ y $ coincidan con el inicio y el final de cada línea. s (dotAll) permite que el punto coincida con saltos de línea. u (unicode) activa la coincidencia por puntos de código Unicode y propiedades."
+    },
+    {
+      "q": "¿Cómo se protegen las coincidencias de longitud cero y las entradas grandes?",
+      "a": "Cuando un patrón coincide con una cadena vacía (como ^ o a*), el motor avanza su índice automáticamente para evitar bucles infinitos. La longitud del patrón está limitada a 1,000 caracteres, el texto de entrada a 200,000 caracteres y los resultados a 500 coincidencias."
+    },
+    {
+      "q": "¿Puedo previsualizar reemplazos con grupos de captura?",
+      "a": "Sí. Escribe una cadena de reemplazo como $3/$2/$1 para grupos numerados o $<year> para grupos con nombre (?<year>\\d{4}), y verás el texto reemplazado en vivo, que puedes copiar con un clic."
+    }
+  ],
+  "ui": {
+    "patternHeading": "Patrón y texto de prueba",
+    "patternLabel": "Expresión regular",
+    "patternPlaceholder": "p. ej. (\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "Banderas",
+    "flag_g": "Global",
+    "flag_i": "Ignorar mayúsculas",
+    "flag_m": "Multilínea",
+    "flag_s": "DotAll",
+    "flag_u": "Unicode",
+    "presetsLabel": "Preajustes rápidos",
+    "preset_email": "Correo",
+    "preset_url": "URL",
+    "preset_iso-date": "Fecha ISO",
+    "preset_hex-color": "Color hexadecimal",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "Entero",
+    "textLabel": "Texto de prueba",
+    "textPlaceholder": "Pega o escribe el texto que quieres probar…",
+    "replacementLabel": "Reemplazo (opcional)",
+    "replacementPlaceholder": "p. ej. $3/$2/$1",
+    "resultsHeading": "Coincidencias y depurador",
+    "emptyPatternPrompt": "Escribe un patrón de expresión regular o elige un preajuste para empezar a buscar coincidencias.",
+    "errorLimit": "La entrada supera el límite de seguridad (máximo 1,000 caracteres de patrón o 200,000 de texto).",
+    "errorInvalid": "Expresión regular no válida",
+    "matchSingular": "coincidencia",
+    "matchPlural": "coincidencias",
+    "truncatedNotice": "Mostrando las primeras 500 coincidencias",
+    "highlightedHeading": "Vista previa resaltada",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "Escribe texto de prueba para ver las coincidencias resaltadas.",
+    "matchesHeading": "Coincidencias y grupos de captura",
+    "noMatches": "No se encontraron coincidencias.",
+    "colIndex": "#",
+    "colMatch": "Coincidencia",
+    "colRange": "Rango",
+    "colGroups": "Grupos de captura",
+    "emptyMatchLabel": "(vacía)",
+    "noGroups": "—",
+    "replacedHeading": "Resultado reemplazado",
+    "copyReplaced": "Copiar resultado reemplazado",
+    "copyMatches": "Copiar coincidencias",
+    "cheatsheetHeading": "Chuleta de sintaxis de expresiones regulares",
+    "colToken": "Token",
+    "colMeaning": "Significado",
+    "cheat_dot": "Cualquier carácter excepto salto de línea (o cualquier carácter con la bandera s)",
+    "cheat_classes": "Dígito (0–9), carácter de palabra (letras, dígitos, _), espacio en blanco",
+    "cheat_anchors": "Inicio o fin de cadena o línea, límite de palabra",
+    "cheat_quantifiers": "0 o más, 1 o más, 0 o 1 (añade ? para modo perezoso)",
+    "cheat_braces": "Entre n y m repeticiones del token anterior",
+    "cheat_sets": "Conjunto de caracteres que coincide con a/b/c, o conjunto negado que excluye a/b/c",
+    "cheat_groups": "Grupo de captura ($1, $2…) o grupo sin captura",
+    "cheat_named": "Grupo de captura con nombre al que se accede con $<name>",
+    "cheat_alternation": "Alternancia: coincide con la expresión a o con la expresión b",
+    "cheat_lookahead": "Anticipación positiva o negativa (lookahead)"
+  }
+}
