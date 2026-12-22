@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Copy } from '../../components/Controls';
+import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   computeTriangleDiagram,
@@ -100,7 +101,7 @@ function getAngleTypeLabel(ui: Record<string, string>, type: TriangleAngleType):
   return ui.angleAcute;
 }
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
   const [mode, setMode] = useState<TriangleMode>('sss');
   const [inputs, setInputs] = useState<readonly [string, string, string]>(['3', '4', '5']);
 
@@ -161,20 +162,28 @@ export default function App({ ui, common }: AppProps) {
 
   const diagram = solution ? computeTriangleDiagram(solution) : null;
 
-  const aText = solution ? formatTriangleNumber(solution.a, 4) : '';
-  const bText = solution ? formatTriangleNumber(solution.b, 4) : '';
-  const cText = solution ? formatTriangleNumber(solution.c, 4) : '';
-  const angleAText = solution ? formatTriangleNumber(solution.angleA, 2) : '';
-  const angleBText = solution ? formatTriangleNumber(solution.angleB, 2) : '';
-  const angleCText = solution ? formatTriangleNumber(solution.angleC, 2) : '';
-  const areaText = solution ? formatTriangleNumber(solution.area, 4) : '';
-  const perimeterText = solution ? formatTriangleNumber(solution.perimeter, 4) : '';
-  const semiperimeterText = solution ? formatTriangleNumber(solution.semiperimeter, 4) : '';
-  const heightAText = solution ? formatTriangleNumber(solution.heightA, 4) : '';
-  const heightBText = solution ? formatTriangleNumber(solution.heightB, 4) : '';
-  const heightCText = solution ? formatTriangleNumber(solution.heightC, 4) : '';
-  const inradiusText = solution ? formatTriangleNumber(solution.inradius, 4) : '';
-  const circumradiusText = solution ? formatTriangleNumber(solution.circumradius, 4) : '';
+  // Shows results with the page locale's separators; very large or small values stay exponential.
+  const format = (value: number, decimals: number) => {
+    const text = formatTriangleNumber(value, decimals);
+    return text.includes('e')
+      ? text
+      : formatNumber(lang, Number(text), { maximumFractionDigits: decimals });
+  };
+
+  const aText = solution ? format(solution.a, 4) : '';
+  const bText = solution ? format(solution.b, 4) : '';
+  const cText = solution ? format(solution.c, 4) : '';
+  const angleAText = solution ? format(solution.angleA, 2) : '';
+  const angleBText = solution ? format(solution.angleB, 2) : '';
+  const angleCText = solution ? format(solution.angleC, 2) : '';
+  const areaText = solution ? format(solution.area, 4) : '';
+  const perimeterText = solution ? format(solution.perimeter, 4) : '';
+  const semiperimeterText = solution ? format(solution.semiperimeter, 4) : '';
+  const heightAText = solution ? format(solution.heightA, 4) : '';
+  const heightBText = solution ? format(solution.heightB, 4) : '';
+  const heightCText = solution ? format(solution.heightC, 4) : '';
+  const inradiusText = solution ? format(solution.inradius, 4) : '';
+  const circumradiusText = solution ? format(solution.circumradius, 4) : '';
 
   const classificationText = solution
     ? fillTemplate(ui.classificationPattern, {

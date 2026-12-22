@@ -181,10 +181,23 @@ export function parseBigIntInput(raw: string, allowEmptyZero = false): bigint | 
 }
 
 /**
- * Formats a finite number up to 6 decimal places without trailing zeroes.
+ * Formats num/den with up to 6 decimal places (half away from zero), using integer
+ * arithmetic so large quotients do not pick up floating-point digits.
  */
-export function formatDecimal6(value: number): string {
-  if (!Number.isFinite(value)) return '0';
-  const fixed = value.toFixed(6).replace(/\.?0+$/, '');
-  return fixed === '-0' ? '0' : fixed;
+export function formatRatio6(num: bigint, den: bigint, separator = '.'): string {
+  if (den === 0n) return '0';
+  const d = absBigInt(den);
+  const scaled = (absBigInt(num) * 2_000_000n + d) / (2n * d);
+  if (scaled === 0n) return '0';
+  const sign = num < 0n !== den < 0n ? '-' : '';
+  const digits = (scaled % 1_000_000n).toString().padStart(6, '0').replace(/0+$/, '');
+  return `${sign}${scaled / 1_000_000n}${digits ? separator + digits : ''}`;
+}
+
+/**
+ * True for input such as "2 -1/3": a positive whole part with a negative fraction,
+ * which cannot be written as a mixed number.
+ */
+export function hasMisplacedSign(whole: bigint, num: bigint, den: bigint): boolean {
+  return whole > 0n && num !== 0n && num < 0n !== den < 0n;
 }

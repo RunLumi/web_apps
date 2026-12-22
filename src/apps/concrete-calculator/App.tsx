@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download, Range } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   BAG_YIELD_25KG_M3,
@@ -9,6 +9,7 @@ import {
   BAG_YIELD_80LB_CUFT,
   buildConcreteCsv,
   calculateConcrete,
+  convertDimension,
   DEFAULT_CONCRETE_INPUT,
   type ConcreteInput,
   type ConcreteShape,
@@ -20,6 +21,8 @@ type FormState = {
   units: UnitSystem;
   length: string;
   width: string;
+  /** Footing width is in inches or cm, so it is kept apart from the slab width in ft or m. */
+  footingWidth: string;
   thickness: string;
   diameter: string;
   height: string;
@@ -36,6 +39,7 @@ function toFormState(input: ConcreteInput): FormState {
     units: input.units,
     length: String(input.length),
     width: String(input.width),
+    footingWidth: String(input.width),
     thickness: String(input.thickness),
     diameter: String(input.diameter),
     height: String(input.height),
@@ -48,19 +52,12 @@ function parseField(raw: string): number {
   return raw.trim() === '' ? Number.NaN : Number(raw);
 }
 
-function convertDimension(raw: string, factor: number): string {
-  const num = parseField(raw);
-  if (!Number.isFinite(num) || num <= 0) return raw;
-  const converted = Math.round(num * factor * 100) / 100;
-  return String(converted > 0 ? converted : num * factor);
-}
-
 function toConcreteInput(form: FormState): ConcreteInput {
   return {
     shape: form.shape,
     units: form.units,
     length: parseField(form.length),
-    width: parseField(form.width),
+    width: parseField(form.shape === 'footing' ? form.footingWidth : form.width),
     thickness: parseField(form.thickness),
     diameter: parseField(form.diameter),
     height: parseField(form.height),
@@ -73,7 +70,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const [form, setForm] = useState<FormState>(() => toFormState(DEFAULT_CONCRETE_INPUT));
 
   const updateField =
-    (field: 'length' | 'width' | 'thickness' | 'diameter' | 'height' | 'quantity') =>
+    (field: 'length' | 'width' | 'footingWidth' | 'thickness' | 'diameter' | 'height' | 'quantity') =>
     (value: string) => {
       setForm((prev) => ({ ...prev, [field]: value }));
     };
@@ -87,13 +84,13 @@ export default function App({ lang, ui, common }: AppProps) {
       if (prev.units === nextUnits) return prev;
       const lenFactor = nextUnits === 'metric' ? METERS_PER_FOOT : 1 / METERS_PER_FOOT;
       const smallFactor = nextUnits === 'metric' ? CM_PER_INCH : 1 / CM_PER_INCH;
-      const widthFactor = prev.shape === 'footing' ? smallFactor : lenFactor;
 
       return {
         ...prev,
         units: nextUnits,
         length: convertDimension(prev.length, lenFactor),
-        width: convertDimension(prev.width, widthFactor),
+        width: convertDimension(prev.width, lenFactor),
+        footingWidth: convertDimension(prev.footingWidth, smallFactor),
         thickness: convertDimension(prev.thickness, smallFactor),
         diameter: convertDimension(prev.diameter, smallFactor),
         height: convertDimension(prev.height, lenFactor),
@@ -107,7 +104,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const parsedInput = toConcreteInput(form);
   const result = calculateConcrete(parsedInput);
-  const csv = result ? buildConcreteCsv(result, ui) : '';
+  const csv = result ? buildConcreteCsv(result, ui, csvLayoutFor(lang)) : '';
 
   const lenUnit = form.units === 'imperial' ? ui.unitFt : ui.unitM;
   const smallUnit = form.units === 'imperial' ? ui.unitIn : ui.unitCm;
@@ -275,8 +272,10 @@ export default function App({ lang, ui, common }: AppProps) {
                   min={0.01}
                   max={100000}
                   step="any"
-                  value={form.width}
-                  onChange={(e) => updateField('width')(e.target.value)}
+                  value={form.shape === 'footing' ? form.footingWidth : form.width}
+                  onChange={(e) =>
+                    updateField(form.shape === 'footing' ? 'footingWidth' : 'width')(e.target.value)
+                  }
                 />
               </label>
             </div>

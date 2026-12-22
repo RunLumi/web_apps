@@ -60,6 +60,7 @@
     "errorInvalidInteger": "Hãy nhập số nguyên hợp lệ trong phạm vi ±1.000.000.000.000.",
     "errorZeroDen": "Mẫu số không được bằng 0.",
     "errorDivZero": "Không thể chia cho 0.",
-    "errorOverflow": "Kết quả vượt quá giới hạn 1.000.000.000.000."
+    "errorOverflow": "Kết quả vượt quá giới hạn 1.000.000.000.000.",
+    "errorMixedSign": "Khi có phần nguyên, hãy đặt dấu trừ ở phần nguyên, không đặt ở phân số."
   }
 }

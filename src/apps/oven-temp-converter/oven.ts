@@ -73,6 +73,21 @@ export function isValidMinutes(minutes: number): boolean {
   return Number.isFinite(minutes) && minutes >= MIN_MINUTES && minutes <= MAX_MINUTES;
 }
 
+/** The values on both sides of the last unit switch, used to undo it without rounding drift. */
+export type UnitSwitch = { from: string; to: string };
+
+/**
+ * Returns the temperature input text after switching to `nextUnit`. Switching back an untouched
+ * value restores the original (350°F → 177 → 350, not 351). A valid value is always converted,
+ * even if the result is out of range, so the number never silently changes meaning.
+ */
+export function switchTempUnit(input: string, nextUnit: TempUnit, last: UnitSwitch | null): string {
+  if (last && last.to === input) return last.from;
+  const temp = input.trim() === '' ? Number.NaN : Number(input);
+  if (!isValidTemp(temp, nextUnit === 'C' ? 'F' : 'C')) return input;
+  return String(Math.round(nextUnit === 'C' ? fToC(temp) : cToF(temp)));
+}
+
 /** Finds the closest UK Gas Mark entry for a conventional oven temperature. */
 export function findClosestGasMark(temp: number, unit: TempUnit): GasMarkEntry {
   let closest = GAS_MARKS[0];

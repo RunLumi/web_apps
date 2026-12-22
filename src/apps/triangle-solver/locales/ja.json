@@ -1,0 +1,76 @@
+{
+  "name": "三角形の計算ツール",
+  "title": "三角形の計算ツール｜辺の長さ・角度・面積を自動計算（余弦定理・正弦定理）",
+  "summary": "正弦定理・余弦定理・ヘロンの公式を使い、辺と角度から三角形全体を計算します。",
+  "description": "3つの値を入力するだけで、三角形の残りの辺と角度、面積、周の長さ、高さ、内接円と外接円の半径、三角形の種類を図付きで求められます。",
+  "keywords": "三角形 計算, 三角形 角度 計算, 三角形 辺の長さ 計算, 三角形 面積, 余弦定理 計算, 正弦定理, ヘロンの公式, 内接円 半径, 外接円 半径",
+  "steps": [
+    "わかっている3つの値に合わせて、解き方（SSS・SAS・ASA・AAS）を選びます。",
+    "辺の長さ（10,000,000以下）と角度（0°より大きく180°未満）を入力するか、入力例を選びます。",
+    "面積、図、角度、高さ、半径、三角形の種類を確認し、結果をコピーします。"
+  ],
+  "example": "3辺が a = 3、b = 4、c = 5 の場合、余弦定理から角度は A = 36.87°、B = 53.13°、C = 90° になります。半周長 s = 6 を使うとヘロンの公式で面積は 6 となり、周の長さは 12、高さは ha = 4、hb = 3、hc = 2.4、内接円の半径は r = 1、外接円の半径は R = 2.5 です（直角不等辺三角形）。",
+  "faqs": [
+    {
+      "q": "どのような条件の三角形を計算できますか？",
+      "a": "SSS（3辺）、SAS（2辺とその間の角C）、ASA（2角とその間の辺c）、AAS（2角と角Aの対辺a）の4通りです。角度はすべて度（°）で入力します。"
+    },
+    {
+      "q": "面積や内接円・外接円の半径はどう計算していますか？",
+      "a": "SSSではヘロンの公式 √(s(s−a)(s−b)(s−c))、SAS・ASA・AASでは ½ab·sin(C) で面積を求めます。内接円の半径は r = 面積 / s、外接円の半径は R = (a·b·c) / (4·面積)、各高さは h = 2·面積 / 辺 です。"
+    },
+    {
+      "q": "「三角形が成り立ちません」と表示されるのはなぜですか？",
+      "a": "SSSでは、どの2辺の和も残りの1辺より大きくなければなりません（三角形の成立条件）。ASAとAASでは、2つの角の和が180°未満である必要があります。辺はすべて正の値で、10,000,000以下にしてください。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "解き方",
+    "modeSss": "SSS",
+    "modeSas": "SAS",
+    "modeAsa": "ASA",
+    "modeAas": "AAS",
+    "modeSssDesc": "3辺（a, b, c）",
+    "modeSasDesc": "2辺とその間の角（a, ∠C, b）",
+    "modeAsaDesc": "2角とその間の辺（∠A, c, ∠B）",
+    "modeAasDesc": "2角と対辺（∠A, ∠B, a）",
+    "presetsLabel": "入力例",
+    "preset345": "3-4-5",
+    "preset555": "5-5-5",
+    "preset556": "5-5-6",
+    "inputsHeading": "わかっている値",
+    "sideA": "辺a",
+    "sideB": "辺b",
+    "sideC": "辺c",
+    "angleA": "角A（°）",
+    "angleB": "角B（°）",
+    "angleC": "角C（°）",
+    "sideHint": "正の数（10,000,000以下）",
+    "angleHint": "0より大きく180未満の角度",
+    "resultHeading": "計算結果",
+    "areaLabel": "面積",
+    "diagramLabel": "三角形の図",
+    "diagramAlt": "辺 a={a}、b={b}、c={c}、角 A={angleA}°、B={angleB}°、C={angleC}° の三角形の縮尺図",
+    "perimeterLabel": "周の長さ (P)",
+    "semiperimeterLabel": "半周長 (s)",
+    "heightALabel": "辺aに対する高さ (ha)",
+    "heightBLabel": "辺bに対する高さ (hb)",
+    "heightCLabel": "辺cに対する高さ (hc)",
+    "inradiusLabel": "内接円の半径 (r)",
+    "circumradiusLabel": "外接円の半径 (R)",
+    "classificationLabel": "三角形の種類",
+    "classificationPattern": "{angleType}{sideType}三角形",
+    "sideEquilateral": "正",
+    "sideIsosceles": "二等辺",
+    "sideScalene": "不等辺",
+    "angleAcute": "鋭角",
+    "angleRight": "直角",
+    "angleObtuse": "鈍角",
+    "errorInvalidNumber": "3つの欄すべてに正しい正の数を入力してください。",
+    "errorBounds": "辺は0より大きく10,000,000以下、角度は0°より大きく180°未満にしてください。",
+    "errorTriangleInequality": "三角形が成り立ちません。どの2辺の和も残りの辺より大きくする必要があります。",
+    "errorAngleSum": "三角形が成り立ちません。角Aと角Bの和は180°未満にしてください。",
+    "errorInvalidTriangle": "この値では三角形を作れません。",
+    "summaryTitle": "三角形の計算結果"
+  }
+}

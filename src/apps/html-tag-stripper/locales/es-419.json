@@ -1,0 +1,44 @@
+{
+  "name": "Eliminador de etiquetas HTML",
+  "title": "Quitar etiquetas HTML y convertir a texto sin formato en línea",
+  "summary": "Convierte código HTML en texto limpio: quita etiquetas, comentarios y scripts, y decodifica las entidades.",
+  "description": "Pega tu código HTML y obtén solo el texto: quita etiquetas, comentarios y bloques de script, estilo y SVG, conserva saltos de línea y vínculos seguros. Todo en tu navegador.",
+  "keywords": "quitar etiquetas html eliminar código html convertir html a texto limpiar html decodificar entidades html texto sin formato",
+  "steps": [
+    "Pega en el cuadro de entrada tu código HTML, de hasta 1,000,000 de caracteres.",
+    "Activa o desactiva las opciones de saltos de línea, comentarios HTML, bloques de script, estilo y SVG, entidades y URL de los vínculos.",
+    "Revisa el conteo de etiquetas, palabras y caracteres y luego copia o descarga el texto como archivo."
+  ],
+  "example": "Si pegas \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" con todas las opciones activadas, se quitan 10 etiquetas (junto con el contenido del script) y el resultado es \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 palabras, 47 caracteres).",
+  "faqs": [
+    {
+      "q": "¿Cómo se tratan los bloques de script, estilo y SVG?",
+      "a": "La herramienta no ejecuta tu HTML ni lo carga en la página: lo recorre carácter por carácter como texto. Si la opción está activada, descarta las etiquetas script, style, noscript y svg junto con todo lo que contienen."
+    },
+    {
+      "q": "¿Qué URL se conservan al mantener los vínculos?",
+      "a": "Solo los vínculos que empiezan con http://, https:// o mailto: se agregan entre paréntesis después de su texto. Otros protocolos, como javascript: o data:, y las rutas relativas se ignoran."
+    },
+    {
+      "q": "¿Las entidades HTML se decodifican dos veces?",
+      "a": "No. Las entidades con nombre más comunes, como &amp;, &nbsp; y &mdash;, y las referencias numéricas decimales y hexadecimales se decodifican en una sola pasada. Los códigos no válidos se dejan como están."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML de entrada",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "Pega aquí tu código HTML…",
+    "preserveLineBreaks": "Conservar saltos de línea y viñetas de listas",
+    "removeComments": "Quitar comentarios HTML",
+    "removeScriptsAndStyles": "Quitar el contenido de script, style, noscript y SVG",
+    "decodeEntities": "Decodificar entidades HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Agregar la URL después del texto del vínculo",
+    "outputHeading": "Texto limpio sin formato",
+    "tagsRemoved": "etiquetas eliminadas",
+    "words": "palabras",
+    "chars": "caracteres",
+    "emptyPrompt": "Pega código HTML para extraer el texto limpio.",
+    "errorLimit": "El texto es demasiado largo (máximo 1,000,000 de caracteres)."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "HTML-Tag-Entferner",
+  "title": "HTML-Tags entfernen: HTML online in reinen Text umwandeln",
+  "summary": "HTML-Code in reinen Text umwandeln: Tags, Kommentare und Skripte entfernen und HTML-Entities dekodieren.",
+  "description": "HTML einfügen und reinen Text erhalten: Tags, Kommentare sowie Script-, Style- und SVG-Blöcke entfernen, Zeilenumbrüche und sichere Links behalten. Läuft lokal im Browser.",
+  "keywords": "html tags entfernen html in text umwandeln html code bereinigen reiner text aus html html entities dekodieren online",
+  "steps": [
+    "Füge bis zu 1.000.000 Zeichen HTML-Code in das Eingabefeld ein.",
+    "Lege fest, ob Zeilenumbrüche, HTML-Kommentare, Script-, Style- und SVG-Blöcke, Entities und Link-Adressen behalten, entfernt oder dekodiert werden.",
+    "Prüfe die Anzahl der Tags, Wörter und Zeichen und kopiere den Text oder lade ihn als Datei herunter."
+  ],
+  "example": "Fügst du \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" ein und aktivierst alle Optionen, werden 10 Tags entfernt (samt Skriptinhalt). Das Ergebnis lautet \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 Wörter, 47 Zeichen).",
+  "faqs": [
+    {
+      "q": "Was passiert mit Script-, Style- und SVG-Blöcken?",
+      "a": "Dein HTML wird weder ausgeführt noch in die Seite eingebaut, sondern Zeichen für Zeichen als Text gelesen. Ist die Option aktiv, werden script-, style-, noscript- und svg-Elemente mitsamt ihrem Inhalt verworfen."
+    },
+    {
+      "q": "Welche Link-Adressen bleiben erhalten?",
+      "a": "Nur Adressen, die mit http://, https:// oder mailto: beginnen, werden in Klammern hinter den Linktext gesetzt. javascript:, data: und andere Protokolle sowie relative Pfade werden weggelassen."
+    },
+    {
+      "q": "Werden HTML-Entities doppelt dekodiert?",
+      "a": "Nein. Gängige benannte Entities wie &amp;, &nbsp; und &mdash; sowie dezimale und hexadezimale Zeichenreferenzen werden in einem einzigen Durchlauf dekodiert. Ungültige Codes bleiben unverändert stehen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML-Eingabe",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholder": "HTML-Code hier einfügen…",
+    "preserveLineBreaks": "Zeilenumbrüche und Aufzählungszeichen behalten",
+    "removeComments": "HTML-Kommentare entfernen",
+    "removeScriptsAndStyles": "Inhalte von script, style, noscript und SVG entfernen",
+    "decodeEntities": "HTML-Entities dekodieren (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Link-Adressen hinter dem Linktext behalten",
+    "outputHeading": "Bereinigter reiner Text",
+    "tagsRemoved": "Tags entfernt",
+    "words": "Wörter",
+    "chars": "Zeichen",
+    "emptyPrompt": "Füge HTML-Code ein, um den reinen Text zu erhalten.",
+    "errorLimit": "Die Eingabe ist zu lang (höchstens 1.000.000 Zeichen)."
+  }
+}

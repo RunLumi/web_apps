@@ -10,13 +10,13 @@ import {
   MIN_TEMP_C,
   MIN_TEMP_F,
   QUICK_PRESETS_F,
-  cToF,
   convertOven,
-  fToC,
   isValidMinutes,
   isValidTemp,
+  switchTempUnit,
   type OvenMode,
   type TempUnit,
+  type UnitSwitch,
 } from './oven';
 
 export default function App({ ui, common }: AppProps) {
@@ -24,6 +24,7 @@ export default function App({ ui, common }: AppProps) {
   const [tempInput, setTempInput] = useState('350');
   const [unit, setUnit] = useState<TempUnit>('F');
   const [minutesInput, setMinutesInput] = useState('30');
+  const [lastSwitch, setLastSwitch] = useState<UnitSwitch | null>(null);
 
   const parsedTemp = tempInput.trim() === '' ? Number.NaN : Number(tempInput);
   const parsedMinutes = minutesInput.trim() === '' ? Number.NaN : Number(minutesInput);
@@ -34,18 +35,15 @@ export default function App({ ui, common }: AppProps) {
 
   const handleUnitChange = (nextUnit: TempUnit) => {
     if (nextUnit === unit) return;
-    if (tempValid) {
-      const converted =
-        nextUnit === 'C' ? Math.round(fToC(parsedTemp)) : Math.round(cToF(parsedTemp));
-      if (isValidTemp(converted, nextUnit)) {
-        setTempInput(String(converted));
-      }
-    }
+    const nextInput = switchTempUnit(tempInput, nextUnit, lastSwitch);
+    setLastSwitch({ from: tempInput, to: nextInput });
+    setTempInput(nextInput);
     setUnit(nextUnit);
   };
 
   const handlePresetClick = (presetF: number) => {
     setUnit('F');
+    setLastSwitch(null);
     setTempInput(String(presetF));
   };
 
@@ -94,7 +92,12 @@ export default function App({ ui, common }: AppProps) {
               max={unit === 'F' ? MAX_TEMP_F : MAX_TEMP_C}
               step="1"
               value={tempInput}
-              onChange={(e) => setTempInput(e.target.value)}
+              aria-invalid={!tempValid}
+              aria-describedby={tempValid ? undefined : 'oven-temp-error'}
+              onChange={(e) => {
+                setTempInput(e.target.value);
+                setLastSwitch(null);
+              }}
             />
           </label>
           <div>
@@ -143,13 +146,23 @@ export default function App({ ui, common }: AppProps) {
             max={MAX_MINUTES}
             step="1"
             value={minutesInput}
+            aria-invalid={!minutesValid}
+            aria-describedby={minutesValid ? undefined : 'oven-minutes-error'}
             onChange={(e) => setMinutesInput(e.target.value)}
           />
         </label>
         <p className="meta">{ui.minutesHint}</p>
 
-        {!tempValid && <p role="alert">{ui.errorTempRange}</p>}
-        {!minutesValid && <p role="alert">{ui.errorMinutesRange}</p>}
+        {!tempValid && (
+          <p id="oven-temp-error" role="alert">
+            {ui.errorTempRange}
+          </p>
+        )}
+        {!minutesValid && (
+          <p id="oven-minutes-error" role="alert">
+            {ui.errorMinutesRange}
+          </p>
+        )}
       </div>
 
       <div className="panel stack">

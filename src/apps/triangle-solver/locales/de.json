@@ -1,0 +1,76 @@
+{
+  "name": "Dreiecksrechner",
+  "title": "Dreieck berechnen: Seiten, Winkel und Fläche (SSS, SWS, WSW, SWW)",
+  "summary": "Berechne jedes Dreieck aus Seiten und Winkeln mit Sinussatz, Kosinussatz und der Formel von Heron.",
+  "description": "Fehlende Seiten und Winkel eines Dreiecks berechnen, dazu Fläche, Umfang, Höhen, Inkreis- und Umkreisradius sowie Dreiecksart, mit maßstäblicher Skizze.",
+  "keywords": "dreieck berechnen, dreiecksrechner, winkel berechnen, seite berechnen, kosinussatz, sinussatz, flächeninhalt dreieck, satz des heron, sss sws wsw sww",
+  "steps": [
+    "Wähle den Fall (SSS, SWS, WSW oder SWW), der zu deinen drei bekannten Größen passt.",
+    "Gib die Seitenlängen (bis 10.000.000) und die Winkel in Grad (zwischen 0° und 180°) ein oder wähle ein Beispiel.",
+    "Lies Fläche, Skizze, Winkel, Höhen, Radien und Dreiecksart ab und kopiere die Zusammenfassung."
+  ],
+  "example": "Für SSS mit a = 3, b = 4 und c = 5 ergibt der Kosinussatz die Winkel A = 36,87°, B = 53,13° und C = 90°. Mit dem halben Umfang s = 6 liefert die Formel von Heron die Fläche 6; der Umfang ist 12, die Höhen sind ha = 4, hb = 3 und hc = 2,4, der Inkreisradius r = 1 und der Umkreisradius R = 2,5 (rechtwinkliges, ungleichseitiges Dreieck).",
+  "faqs": [
+    {
+      "q": "Welche Kongruenzfälle kann der Rechner lösen?",
+      "a": "SSS (drei Seiten), SWS (zwei Seiten und der eingeschlossene Winkel C), WSW (zwei Winkel und die eingeschlossene Seite c) und SWW (zwei Winkel und die Seite a, die einem davon gegenüberliegt). Alle Winkel werden in Grad angegeben."
+    },
+    {
+      "q": "Wie werden Fläche, Inkreisradius und Umkreisradius berechnet?",
+      "a": "Bei SSS folgt die Fläche aus der Formel von Heron √(s(s−a)(s−b)(s−c)), bei SWS, WSW und SWW aus ½ab·sin(C). Daraus ergeben sich der Inkreisradius r = A / s, der Umkreisradius R = (a·b·c) / (4·A) und jede Höhe h = 2·A / Seite, wobei A die Fläche ist."
+    },
+    {
+      "q": "Warum wird mein Dreieck als ungültig angezeigt?",
+      "a": "Bei SSS müssen zwei Seiten zusammen stets länger sein als die dritte (Dreiecksungleichung). Bei WSW und SWW muss die Summe der beiden Winkel kleiner als 180° sein. Alle Seiten müssen positiv und höchstens 10.000.000 lang sein."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Berechnungsfall",
+    "modeSss": "SSS",
+    "modeSas": "SWS",
+    "modeAsa": "WSW",
+    "modeAas": "SWW",
+    "modeSssDesc": "Drei Seiten (a, b, c)",
+    "modeSasDesc": "Zwei Seiten und eingeschlossener Winkel (a, ∠C, b)",
+    "modeAsaDesc": "Zwei Winkel und eingeschlossene Seite (∠A, c, ∠B)",
+    "modeAasDesc": "Zwei Winkel und gegenüberliegende Seite (∠A, ∠B, a)",
+    "presetsLabel": "Beispiele",
+    "preset345": "3-4-5",
+    "preset555": "5-5-5",
+    "preset556": "5-5-6",
+    "inputsHeading": "Bekannte Werte",
+    "sideA": "Seite a",
+    "sideB": "Seite b",
+    "sideC": "Seite c",
+    "angleA": "Winkel A (°)",
+    "angleB": "Winkel B (°)",
+    "angleC": "Winkel C (°)",
+    "sideHint": "Positive Zahl, höchstens 10.000.000",
+    "angleHint": "Grad, größer als 0 und kleiner als 180",
+    "resultHeading": "Lösung",
+    "areaLabel": "Fläche",
+    "diagramLabel": "Skizze des Dreiecks",
+    "diagramAlt": "Maßstäbliches Dreieck mit den Seiten a={a}, b={b}, c={c} und den Winkeln A={angleA}°, B={angleB}°, C={angleC}°",
+    "perimeterLabel": "Umfang (P)",
+    "semiperimeterLabel": "Halber Umfang (s)",
+    "heightALabel": "Höhe auf Seite a (ha)",
+    "heightBLabel": "Höhe auf Seite b (hb)",
+    "heightCLabel": "Höhe auf Seite c (hc)",
+    "inradiusLabel": "Inkreisradius (r)",
+    "circumradiusLabel": "Umkreisradius (R)",
+    "classificationLabel": "Dreiecksart",
+    "classificationPattern": "{angleType}, {sideType} Dreieck",
+    "sideEquilateral": "gleichseitiges",
+    "sideIsosceles": "gleichschenkliges",
+    "sideScalene": "ungleichseitiges",
+    "angleAcute": "Spitzwinkliges",
+    "angleRight": "Rechtwinkliges",
+    "angleObtuse": "Stumpfwinkliges",
+    "errorInvalidNumber": "Gib in alle drei Felder gültige positive Zahlen ein.",
+    "errorBounds": "Seiten müssen größer als 0 und höchstens 10.000.000 sein, Winkel größer als 0° und kleiner als 180°.",
+    "errorTriangleInequality": "Ungültiges Dreieck: Zwei Seiten müssen zusammen länger als die dritte sein.",
+    "errorAngleSum": "Ungültiges Dreieck: Die Winkel A und B müssen zusammen kleiner als 180° sein.",
+    "errorInvalidTriangle": "Mit diesen Werten lässt sich kein gültiges Dreieck bilden.",
+    "summaryTitle": "Dreiecksberechnung"
+  }
+}

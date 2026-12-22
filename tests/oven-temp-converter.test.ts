@@ -8,6 +8,7 @@ import {
   GAS_MARKS,
   isValidMinutes,
   isValidTemp,
+  switchTempUnit,
 } from '../src/apps/oven-temp-converter/oven.ts';
 
 test('converts the worked example: 350F, 30 min conventional', () => {
@@ -60,4 +61,22 @@ test('validates bounds and allows 0 minutes for temperature-only conversion', ()
   assert.equal(convertOven(Number.NaN, 'F', 30, 'conventional'), null);
   assert.equal(convertOven(700, 'F', 30, 'conventional'), null);
   assert.equal(convertOven(350, 'F', -5, 'conventional'), null);
+});
+
+test('switching units and back restores the original value', () => {
+  const c = switchTempUnit('350', 'C', null);
+  assert.equal(c, '177');
+  assert.equal(switchTempUnit(c, 'F', { from: '350', to: c }), '350');
+});
+
+test('switching units converts boundary values even when they leave the range', () => {
+  assert.equal(switchTempUnit('100', 'C', null), '38');
+  assert.equal(switchTempUnit('600', 'C', null), '316');
+  assert.equal(switchTempUnit('316', 'F', { from: '600', to: '316' }), '600');
+});
+
+test('switching units leaves empty or invalid input untouched', () => {
+  assert.equal(switchTempUnit('', 'C', null), '');
+  assert.equal(switchTempUnit('700', 'C', null), '700');
+  assert.equal(switchTempUnit('abc', 'F', null), 'abc');
 });
