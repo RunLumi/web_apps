@@ -203,6 +203,39 @@ test('counts unspaced Chinese and Japanese words and full-width sentence ends', 
   assert.equal(analyzeText('안녕하세요 세계 글자 수 세기입니다.').words, 5);
 });
 
+test('dotted numbers and "No." do not split sentences, but "No." still ends one', () => {
+  // Dots between digits are not sentence ends: IP addresses, versions and section numbers.
+  assert.equal(countSentences('Server at 192.168.0.1 is down. Restart it.'), 2);
+  assert.equal(countSentences('Version 1.2.3 is out. Upgrade now.'), 2);
+  assert.equal(countSentences('Section 2.1.3 covers this. See 4.5 too.'), 2);
+  // "No." is a number abbreviation only before a figure.
+  assert.equal(countSentences('Do you agree? No. I disagree.'), 3);
+  assert.equal(countSentences('See No. 5 for details.'), 1);
+  assert.equal(countSentences('No. 5 wins. No. 6 loses.'), 2);
+});
+
+test('other scripts end sentences with their own marks', () => {
+  // Devanagari danda (।) and Arabic question mark (؟).
+  assert.equal(countSentences('यह एक वाक्य है। यह दूसरा है।'), 2);
+  assert.equal(countSentences('ما اسمك؟ أنا أحمد.'), 2);
+});
+
+test('keeps vowel signs and combining marks inside words for Indic, Thai and Arabic text', () => {
+  assert.deepEqual(extractWords('नमस्ते दुनिया'), ['नमस्ते', 'दुनिया']);
+  assert.deepEqual(extractWords('வணக்கம் உலகம்'), ['வணக்கம்', 'உலகம்']);
+  assert.equal(analyzeText('আমি বাংলায় কথা বলি।').words, 4);
+  // A stray combining mark with no letter before it is not a word.
+  assert.equal(analyzeText('\u0301 hello').words, 1);
+});
+
+test('measures word length in grapheme clusters on the Latin fast path and the segmenter path', () => {
+  // Precomposed Latin letters: one grapheme per code point.
+  assert.equal(analyzeText('café naïve').avgWordLength, 4.5);
+  assert.equal(analyzeText('Đà Nẵng').longestWord, 'Nẵng');
+  // Decomposed Hangul jamo form one syllable after NFC normalisation.
+  assert.equal(analyzeText('\u1100\u1161\u11A8').avgWordLength, 1);
+});
+
 test('throws RangeError when text exceeds MAX_TEXT_LENGTH', () => {
   const oversized = 'x'.repeat(MAX_TEXT_LENGTH + 1);
   assert.throws(() => analyzeText(oversized), RangeError);
