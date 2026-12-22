@@ -314,3 +314,40 @@ test('error handling rejects invalid dates, holidays, offsets, and full-week wee
   assert.equal(outOfRange.ok, false);
   if (!outOfRange.ok) assert.equal(outOfRange.error, 'dateOutOfRange');
 });
+
+test('calendar compound withholds the business-day span when the holiday list is invalid', () => {
+  const offset = {
+    startDate: '2025-01-01',
+    direction: 'add' as const,
+    years: 0,
+    months: 0,
+    weeks: 0,
+    days: 10,
+    monthEndMode: 'clamp' as const,
+  };
+
+  // 2025-01-01 + 10 days = Saturday 2025-01-11. Business days after the start, up to the end,
+  // on a Sat-Sun week: Jan 2, 3, 6, 7, 8, 9, 10 = 7.
+  const noHolidays = calculateCalendarCompound(offset, WEEKEND_PRESET_DAYS['sat-sun'], '');
+  assert.equal(noHolidays.ok, true);
+  if (noHolidays.ok) {
+    assert.equal(noHolidays.value.end.iso, '2025-01-11');
+    assert.equal(noHolidays.value.businessDaysBetween, 7);
+  }
+
+  const withHoliday = calculateCalendarCompound(offset, WEEKEND_PRESET_DAYS['sat-sun'], '2025-01-02');
+  assert.equal(withHoliday.ok, true);
+  if (withHoliday.ok) assert.equal(withHoliday.value.businessDaysBetween, 6);
+
+  // A malformed holiday entry must not produce a span that silently ignores the holidays.
+  const invalidHoliday = calculateCalendarCompound(
+    offset,
+    WEEKEND_PRESET_DAYS['sat-sun'],
+    '2025-01-02, 2025-02-30',
+  );
+  assert.equal(invalidHoliday.ok, true);
+  if (invalidHoliday.ok) {
+    assert.equal(invalidHoliday.value.end.iso, '2025-01-11');
+    assert.equal(invalidHoliday.value.businessDaysBetween, null);
+  }
+});

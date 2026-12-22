@@ -73,7 +73,8 @@ export type CalendarCompoundResult = {
   rolledOver: boolean;
   rolledOverDays: number;
   calendarDaysDelta: number;
-  businessDaysBetween: number;
+  /** null when the holiday list is invalid: no span is shown that would ignore those holidays. */
+  businessDaysBetween: number | null;
 };
 
 export type BusinessDaysInput = {
@@ -546,7 +547,6 @@ export function calculateCalendarCompound(
   if (!weekendRes.ok) return weekendRes;
 
   const holidayRes = parseHolidayList(holidaysRaw);
-  const holidaySet = holidayRes.ok ? holidayRes.value.isoSet : new Set<string>();
 
   const sign = input.direction === 'add' ? 1 : -1;
   const totalMonths = sign * (yearsRes.value * 12 + monthsRes.value);
@@ -566,12 +566,16 @@ export function calculateCalendarCompound(
   const afterYmBreakdown = buildDateBreakdown(monthRes.value.date);
   const endBreakdown = buildDateBreakdown(finalDate);
   const calendarDaysDelta = endBreakdown.epochDay - startBreakdown.epochDay;
-  const businessDaysBetween = countBusinessDaysBetween(
-    startBreakdown.epochDay,
-    endBreakdown.epochDay,
-    weekendRes.value,
-    holidaySet,
-  );
+  // Holidays only shape the business-day span. An invalid list yields null rather than a span
+  // that silently ignores the holidays the user typed (business and chain modes already reject it).
+  const businessDaysBetween = holidayRes.ok
+    ? countBusinessDaysBetween(
+        startBreakdown.epochDay,
+        endBreakdown.epochDay,
+        weekendRes.value,
+        holidayRes.value.isoSet,
+      )
+    : null;
 
   return {
     ok: true,

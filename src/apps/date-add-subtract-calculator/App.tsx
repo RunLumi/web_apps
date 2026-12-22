@@ -951,11 +951,13 @@ export default function App({ lang, ui, common }: AppProps) {
                     <div className="row">
                       <span className="meta">{ui.businessSpanLabel}</span>
                       <strong dir="ltr">
-                        {formatSignedDelta(
-                          lang,
-                          result.value.businessDaysBetween,
-                          ui.unitDaysShort,
-                        )}
+                        {result.value.businessDaysBetween === null
+                          ? '—'
+                          : formatSignedDelta(
+                              lang,
+                              result.value.businessDaysBetween,
+                              ui.unitDaysShort,
+                            )}
                       </strong>
                     </div>
                   )}
