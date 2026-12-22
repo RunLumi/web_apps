@@ -1,0 +1,38 @@
+{
+  "name": "Untertitel-Verschieber",
+  "title": "SRT-Untertitel um Millisekunden verschieben",
+  "summary": "Alle Untertitel in einem Durchgang früher oder später einblenden.",
+  "description": "Eine konstante Verzögerung in einer SRT-Datei korrigieren. Neue Start- und Endzeiten prüfen und die verschobenen Untertitel herunterladen.",
+  "keywords": "srt untertitel synchronisieren versatz verzögerung früher später filme zeitversatz",
+  "steps": [
+    "Eine SRT-Datei mit UTF-8-Kodierung bis 1 MB öffnen oder den Inhalt einfügen.",
+    "Einen Versatz in Millisekunden mit Vorzeichen eingeben. Ein negativer Wert lässt die Untertitel früher erscheinen.",
+    "Entfernte oder gekürzte Einträge prüfen, die SRT-Datei herunterladen und mit dem Video abgleichen."
+  ],
+  "example": "Wenn ein Untertitel bei 00:00:03,250 beginnt, die Stimme aber schon bei 00:00:02,500 einsetzt, gibt man −750 ms als Versatz ein. Jeder Untertitel erscheint dann 0,75 Sekunden früher.",
+  "faqs": [
+    {
+      "q": "Was passiert, wenn ein Untertitel vor den Videostart rutscht?",
+      "a": "Ein Eintrag, der über den Nullpunkt hinausreicht, beginnt bei null. Einträge, die bei null oder früher enden, werden ausgelassen und mitgezählt. Dieses Tool kann eine Verzögerung, die mit der Zeit wächst, nicht korrigieren."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Guten Morgen.",
+    "sampleLine2": "Sollen wir los?",
+    "errorOffset": "Eine ganze Zahl in Millisekunden innerhalb von ±24 Stunden eingeben.",
+    "errorSize": "Das Limit von 1 MB wurde überschritten.",
+    "errorFormat": "SRT-Zeitstempel, Reihenfolge der Einträge und Leerzeilen prüfen.",
+    "errorFile": "Eine UTF-8-Datei bis 1 MB auswählen.",
+    "openSrt": "SRT öffnen",
+    "subtitleText": "Untertiteltext",
+    "offsetLabel": "Versatz (ms)",
+    "shiftedHeading": "Verschobene Untertitel",
+    "cues": "Einträge",
+    "removed": "Entfernt",
+    "clipped": "Gekürzt",
+    "review": "Änderungen am Anfang des Videos",
+    "dropped": "Entfernt",
+    "approve": "Diese Änderungen für den Download übernehmen",
+    "empty": "Es bleiben keine Untertitel übrig. Den negativen Versatz verringern."
+  }
+}

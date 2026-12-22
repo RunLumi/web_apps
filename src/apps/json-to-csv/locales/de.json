@@ -1,0 +1,37 @@
+{
+  "name": "JSON zu CSV",
+  "title": "JSON-Array in CSV umwandeln – direkt im Browser",
+  "summary": "Verschachteltes JSON in eine Tabelle für Tabellenkalkulationen auflösen.",
+  "description": "JSON-Objekt oder Liste von Datensätzen einfügen, Spalten in der Vorschau prüfen und CSV mit Komma oder Semikolon exportieren. Alles bleibt in diesem Tab.",
+  "keywords": "umwandeln konverter tabellenkalkulation excel verschachtelte objekte auflösen array tabelle trennzeichen",
+  "steps": [
+    "JSON bis 2 MB einfügen. Ein Objekt oder ein Array aus Objekten verwenden.",
+    "Trennzeichen wählen und die ersten Zeilen auf verschachtelte Spalten prüfen.",
+    "CSV kopieren oder eine UTF-8-Datei herunterladen. Den Schutz vor Tabellenformeln bei unbekanntem Text eingeschaltet lassen."
+  ],
+  "example": "Das Objekt {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} ergibt zwei Spalten, city.name und days. Die Liste bleibt in einer einzigen Zelle.",
+  "faqs": [
+    {
+      "q": "Was kann bei der Umwandlung verändert werden?",
+      "a": "Fehlende Werte und null werden zu leeren Zellen. Wörtliche Punkte in Schlüsseln werden maskiert. Lange IDs in Anführungszeichen setzen, damit ihre Ziffern erhalten bleiben. Der Schutz vor Tabellenformeln stellt riskantem Text einen Apostroph voran. Sensible Spalten in der Tabellenkalkulation als Text importieren."
+    }
+  ],
+  "ui": {
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "delimiter": "Trennzeichen",
+    "comma": "Komma",
+    "semicolon": "Semikolon",
+    "guardFormulas": "Schutz vor Tabellenformeln",
+    "previewHeading": "CSV-Vorschau",
+    "errorLimit": "Limit: 2 MB, 20.000 Zeilen, 200 Spalten, 250.000 Zellen und 32 Verschachtelungsebenen.",
+    "errorShape": "Datensätze mit mindestens einer Spalte und endlichen Zahlen verwenden.",
+    "errorWorker": "Der Browser konnte den Konverter nicht starten. Seite neu laden und erneut versuchen.",
+    "errorInvalid": "Ungültiges JSON. Anführungszeichen, Kommas und Klammern prüfen.",
+    "rows": "Zeilen",
+    "columns": "Spalten",
+    "firstFiveRows": "Erste 5 Zeilen",
+    "converting": "Wird umgewandelt…",
+    "emptyPrompt": "JSON einfügen, um zu beginnen."
+  }
+}

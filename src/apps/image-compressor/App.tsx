@@ -3,6 +3,7 @@ import { IconDownload, IconPhotoUp } from '@tabler/icons-react';
 import { Range } from '../../components/Controls';
 import { formatBytes } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
+import { savingLabel } from './logic';
 
 type Result = { url: string; bytes: number; width: number; height: number; original: string };
 
@@ -128,14 +129,7 @@ export default function App({ lang, ui }: AppProps) {
             </select>
           </label>
         </div>
-        <Range
-          label={ui.quality}
-          min={1}
-          max={100}
-          value={quality}
-          unit="%"
-          onChange={setQuality}
-        />
+        <Range label={ui.quality} min={1} max={100} value={quality} unit="%" onChange={setQuality} />
       </div>
       <div className="stack panel" aria-live="polite">
         <h2>{ui.preview}</h2>
@@ -153,11 +147,7 @@ export default function App({ lang, ui }: AppProps) {
               <strong>
                 {formatBytes(lang, file.size)} → {formatBytes(lang, result.bytes)}
               </strong>
-              <span>
-                {result.bytes >= file.size
-                  ? ui.noSaving
-                  : '−' + Math.round(100 * (1 - result.bytes / file.size)) + '%'}
-              </span>
+              <span>{savingLabel(file.size, result.bytes, ui.noSaving)}</span>
             </div>
             <div className="actions">
               <a

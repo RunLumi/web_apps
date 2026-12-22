@@ -1,0 +1,30 @@
+{
+  "name": "Fokus-Timer",
+  "title": "Fokus-Timer mit eigenen Arbeits- und Pausenzeiten",
+  "summary": "Arbeitsintervall und kurze Pause mit einem lautlosen Timer festlegen.",
+  "description": "Arbeitsintervall und Pausenlänge wählen und dann einen lautlosen Countdown starten. Der Tab-Titel zeigt die Restzeit während der Arbeit.",
+  "keywords": "pomodoro timer lernen arbeit pause produktivität 25 minuten fokus konzentration",
+  "steps": [
+    "Minuten für Fokus und Pause festlegen.",
+    "Timer starten. Das aktuelle Intervall jederzeit pausieren oder zurücksetzen.",
+    "Wenn der Timer abläuft, das nächste Intervall wählen und starten."
+  ],
+  "example": "Ein Fokusintervall von 25 Minuten und eine Pause von 5 Minuten ergeben insgesamt eine halbe Stunde, wenn die Pause sofort folgt.",
+  "faqs": [
+    {
+      "q": "Gibt es einen Signalton?",
+      "a": "Dieser Timer ist lautlos. Er holt die verstrichene Zeit nach, wenn der Tab aus dem Hintergrund zurückkehrt. Ein Schließen oder Neuladen der Seite löscht die Sitzung."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Sitzungsdauer",
+    "focus": "Fokus",
+    "break": "Pause",
+    "min": "Min.",
+    "timesUp": "Zeit abgelaufen",
+    "errorRange": "Ganze Minuten von 1 bis 180 eingeben.",
+    "note": "Lautloser Countdown. Diesen Tab offen lassen. Zum Ändern eines laufenden Intervalls zurücksetzen.",
+    "switchToFocus": "Zu Fokus wechseln",
+    "switchToBreak": "Zu Pause wechseln"
+  }
+}

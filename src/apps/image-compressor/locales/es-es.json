@@ -1,0 +1,38 @@
+{
+  "name": "Compresor de imágenes",
+  "title": "Comprimir imágenes a JPEG o WebP en tu navegador",
+  "summary": "Cambia el tamaño de una foto y reduce su peso antes de compartirla.",
+  "description": "Convierte una imagen JPEG, PNG o WebP en un archivo más ligero. Ajusta el lado más largo y la calidad, y compara los tamaños antes de descargar.",
+  "keywords": "comprimir imagen jpeg a jpg foto reducir peso tamaño redimensionar png webp convertir",
+  "steps": [
+    "Elige una imagen fija de hasta 20 MB y 24 megapíxeles.",
+    "Define el lado más largo en píxeles y elige JPEG o WebP.",
+    "Revisa la vista previa y el número de bytes. Descarga el archivo nuevo si te sirve."
+  ],
+  "example": "Una foto de 4032 × 3024 con un límite de 1600 px pasa a medir 1600 × 1200. Una foto que ya es más pequeña que el límite conserva sus dimensiones.",
+  "faqs": [
+    {
+      "q": "¿Por qué ha aumentado el tamaño del archivo?",
+      "a": "Volver a codificar una imagen muy comprimida puede aumentar su tamaño. Prueba con una calidad más baja o un lado más pequeño. JPEG rellena de blanco las zonas transparentes. Las imágenes animadas pierden el movimiento."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Elige un JPEG, PNG o WebP de hasta 20 MB.",
+    "errorEncode": "No se puede codificar esta imagen. Prueba con salida JPEG o reduce el lado más largo.",
+    "errorEdge": "Usa un número entero del 1 al 8192.",
+    "errorMegapixels": "Esta foto tiene más de 24 megapíxeles. Elige una más pequeña.",
+    "dropPrompt": "Suelta una foto aquí",
+    "replaceImage": "Cambiar imagen",
+    "chooseImage": "Elegir imagen",
+    "longestSide": "Lado más largo (px)",
+    "output": "Formato de salida",
+    "quality": "Calidad",
+    "preview": "Vista previa",
+    "outputAlt": "Vista previa del resultado",
+    "noSaving": "Sin ahorro de peso",
+    "downloadImage": "Descargar imagen",
+    "clear": "Borrar",
+    "processing": "Procesando…",
+    "emptyPrompt": "Elige una foto para empezar"
+  }
+}

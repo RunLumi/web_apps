@@ -45,3 +45,34 @@ test('the preview never ends with half of a surrogate pair', () => {
   assert.equal(preview.length, 1199);
   assert.doesNotMatch(preview, /[\uD800-\uDBFF]$/);
 });
+
+test('a zero-length cue that lands exactly on zero is removed and listed for review', () => {
+  const landsOnZero = shift('1\n00:00:02,000 --> 00:00:02,000\nHi', -2000);
+  assert.equal(landsOnZero.removed, 1);
+  assert.equal(landsOnZero.clipped, 0);
+  assert.equal(landsOnZero.count, 0);
+  assert.deepEqual(landsOnZero.changes, [
+    { id: '1', before: '00:00:02,000 – 00:00:02,000', after: null },
+  ]);
+  assert.equal(landsOnZero.text, '');
+
+  const withSurvivor = shift(
+    '1\n00:00:02,000 --> 00:00:02,000\nHi\n\n2\n00:00:03,000 --> 00:00:04,000\nYo',
+    -2000,
+  );
+  assert.equal(withSurvivor.removed, 1);
+  assert.equal(withSurvivor.clipped, 0);
+  assert.equal(withSurvivor.changes.length, 1);
+  assert.equal(withSurvivor.text, '1\r\n00:00:01,000 --> 00:00:02,000\r\nYo\r\n');
+});
+
+test('whitespace-only lines next to blank lines still separate cues, and a malformed cue after them is rejected', () => {
+  const first = '1\n00:00:01,000 --> 00:00:02,000\nHi';
+  const second = '2\n00:00:03,000 --> 00:00:04,000\nYo';
+  assert.equal(
+    shift(first + '\n\n \n' + second, 0).text,
+    '1\r\n00:00:01,000 --> 00:00:02,000\r\nHi\r\n\r\n2\r\n00:00:03,000 --> 00:00:04,000\r\nYo\r\n',
+  );
+  assert.equal(shift(first + '\n \n\t\n' + second, 0).count, 2);
+  assert.throws(() => shift(first + '\n\n \n2\nnot a time\nYo', 0), /format/);
+});

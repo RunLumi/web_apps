@@ -1,0 +1,34 @@
+{
+  "name": "Pour-Over-Kaffee",
+  "title": "Pour-Over-Kaffee: Wasserverhältnis und Brühzeit-Timer",
+  "summary": "Berechnet das Wasser nach Gewicht und die Zeit für jeden Guss.",
+  "description": "Dosis und Wasserverhältnis eingeben, um ein Rezept mit vier Güssen zu erhalten. Das Gesamtgewicht auf der Waage mit einem Dreiminuten-Timer verfolgen.",
+  "keywords": "Pour-Over Kaffee Rechner V60 Wasserverhältnis Gramm Timer Brühzeit Aufblühen Rezept Filterkaffee",
+  "steps": [
+    "Den trockenen Kaffee wiegen und die Dosis in Gramm eingeben.",
+    "Gramm Wasser pro Gramm Kaffee wählen. Den Dripper auf die Waage stellen und die Waage tarieren.",
+    "Den Timer starten, sobald das Wasser fließt. Gießen, bis die Waage jedes Ziel erreicht, ohne erneut zu tarieren."
+  ],
+  "example": "Bei 20 g Kaffee und einem Verhältnis von 1 zu 16 ergeben sich 320 g Wasser. Bis 60 g, 160 g, 240 g und 320 g auf der Waage gießen.",
+  "faqs": [
+    {
+      "q": "Lässt sich damit das Gewicht in meiner Tasse vorhersagen?",
+      "a": "Die Zielwerte messen das zugegebene Wasser. Kaffeepulver bindet einen Teil des Wassers. Diese Zeiten sind nur ein Ausgangsrezept. Die tatsächliche Ablaufzeit hängt von Mahlgrad, Filter und Technik ab."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Gemahlener Kaffee (g)",
+    "waterPerGram": "Wasser pro Gramm (g)",
+    "water": "Wasser",
+    "time": "Zeit",
+    "add": "Zugabe",
+    "scale": "Waage",
+    "errorRange": "Bitte 5 bis 100 Gramm eingeben.",
+    "brewTime": "Brühzeit",
+    "drain": "Die letzten Tropfen abtropfen lassen",
+    "pourTo": "Gießen bis ",
+    "complete": "Rezept abgeschlossen",
+    "bloom": "Das Kaffeepulver aufblühen lassen",
+    "pourStep": "Guss "
+  }
+}
