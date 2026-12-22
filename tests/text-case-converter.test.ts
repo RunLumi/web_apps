@@ -281,3 +281,27 @@ test('convertCase and convertAllFormats reject oversized input and too many acro
     assert.equal(acronymErr.error, 'too_many_acronyms');
   }
 });
+
+test('dot-separated initialisms are not capitalised letter by letter', () => {
+  const run = (mode: CaseMode, text: string) => {
+    const result = convertCase(text, {
+      mode,
+      preserveAcronyms: true,
+      acronyms: DEFAULT_ACRONYMS,
+      transliterate: false,
+      perLine: false,
+    });
+    assert.equal(result.ok, true);
+    return result.ok ? result.value : null;
+  };
+
+  assert.equal(run('title-ap', 'e.g. this and i.e. that')?.output, 'E.g. This and i.e. That');
+  assert.equal(run('title-ap', 'the trip to the U.S. today')?.output, 'The Trip to the U.S. Today');
+  assert.equal(run('sentence', 'go to the U.S. today')?.output, 'Go to the U.S. today');
+  assert.equal(run('sentence', 'e.g. this works')?.output, 'E.g. this works');
+  assert.equal(
+    run('sentence', 'We woke at 6 a.m. Then we ran.')?.output,
+    'We woke at 6 a.m. Then we ran.',
+  );
+  assert.equal(run('sentence', 'Visit e.g. the U.S.A. and a.m. news.')?.stats.words, 7);
+});

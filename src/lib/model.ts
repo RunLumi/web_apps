@@ -141,6 +141,8 @@ export function ogImageKey(path = ''): string {
 
 export const ogImagePath = (path = ''): string => `${base}/og/${ogImageKey(path)}.png`;
 export const localeSitemapPath = (lang: LocaleId): string => `${base}/sitemaps/${lang}.xml`;
+/** The locale's own llms.txt: /webapps/llms.txt for English, /webapps/<locale>/llms.txt otherwise. */
+export const llmsTxtPath = (lang: LocaleId): string => url(lang, 'llms.txt');
 export const catalogJsonPath = (lang: LocaleId): string => `${base}/catalog-${lang}.json`;
 
 export function directories<T extends { category: CategoryId }>(tools: T[]): DirectorySection<T>[] {

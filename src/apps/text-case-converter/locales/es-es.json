@@ -1,0 +1,73 @@
+{
+  "name": "Conversor de mayúsculas y minúsculas",
+  "title": "Conversor de mayúsculas y minúsculas: título, camelCase y snake_case",
+  "summary": "Convierte titulares e identificadores en 16 formatos editoriales y de desarrollo, con siglas protegidas, transliteración a ASCII y vista previa.",
+  "description": "Conversor gratuito y sin conexión, con soporte Unicode: títulos AP, Chicago o APA, tipo oración, camelCase, PascalCase, snake_case, kebab-case, dot.case y más, con siglas protegidas y transliteración de diacríticos a ASCII.",
+  "keywords": "convertidor de mayúsculas y minúsculas convertir texto a mayúsculas capitalizar título convertir a camelcase camelcase snake_case kebab-case pascalcase tipo oración siglas",
+  "steps": [
+    "Pega titulares, párrafos o nombres de variables de hasta 500 KB en el cuadro de texto original, o edita el ejemplo precargado.",
+    "Elige una de las 16 conversiones editoriales o de identificadores para desarrolladores y ajusta las opciones inteligentes, como las siglas protegidas, la transliteración a ASCII o el modo por línea.",
+    "Revisa el resultado y el recuento de caracteres, copia o descarga el archivo .txt, o copia cualquier otro formato directamente desde la tabla de comparación en directo."
+  ],
+  "example": "Al convertir «PRECIO FINAL SIN IMPUESTOS» (4 palabras, 26 caracteres, 1 línea) a capitalización de oración se obtiene «Precio final sin impuestos» con 22 caracteres modificados. Si cambias a snake_case, el resultado es «precio_final_sin_impuestos».",
+  "faqs": [
+    {
+      "q": "¿Qué diferencia hay entre la capitalización de título AP, Chicago y APA?",
+      "a": "Las tres capitalizan la primera y la última palabra de un título, así como la primera palabra tras dos puntos o un límite de frase. AP y APA capitalizan las preposiciones de cuatro letras o más, como With, From, Into y Through, mientras que Chicago mantiene en minúscula las preposiciones, sin importar su longitud, salvo que sean la primera o la última palabra."
+    },
+    {
+      "q": "¿Cómo funciona la conservación de siglas en los formatos editoriales y de código?",
+      "a": "Las palabras de tu lista editable de palabras protegidas (como API, HTML, JSON, iOS o GitHub) mantienen su escritura exacta en la capitalización de título y de oración, en PascalCase y en los fragmentos de camelCase que no van al principio (por ejemplo, buildAPIGuide). Los formatos de identificadores en minúsculas, como snake_case, kebab-case, dot.case y path/case, se mantienen estrictamente en minúsculas."
+    },
+    {
+      "q": "¿Puedo convertir nombres vietnamitas o con acentos en identificadores de código ASCII limpios?",
+      "a": "Sí. Activa «Transliterar diacríticos a ASCII» para convertir las letras Unicode con acentos y los caracteres especiales (como đ, ß, ł y ø) en ASCII simple antes de convertir. Por ejemplo, «Nguyễn Văn A» se convierte en «nguyen_van_a» en snake_case y en «nguyenVanA» en camelCase."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto original",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "Pega texto, titulares o identificadores para convertirlos…",
+    "groupEditorial": "Editorial",
+    "groupDeveloper": "Identificadores para desarrolladores",
+    "modeTitleAp": "Capitalización de título (AP)",
+    "modeTitleChicago": "Capitalización de título (Chicago)",
+    "modeTitleApa": "Capitalización de título (APA)",
+    "modeSentence": "Capitalización de oración",
+    "modeUpper": "MAYÚSCULAS",
+    "modeLower": "minúsculas",
+    "modeAlternating": "Mayúsculas alternadas",
+    "modeInverse": "Mayúsculas invertidas",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "Opciones inteligentes",
+    "preserveAcronyms": "Conservar siglas y mayúsculas de marcas",
+    "acronymsLabel": "Palabras protegidas (separadas por comas)",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "Se aplica a la capitalización de título y de oración, a PascalCase y a las palabras de camelCase que no van al principio.",
+    "resetAcronyms": "Restablecer valores predeterminados",
+    "transliterate": "Transliterar diacríticos a ASCII",
+    "perLine": "Convertir cada línea por separado",
+    "outputHeading": "Resultado convertido",
+    "statWords": "Palabras",
+    "statCharacters": "Caracteres",
+    "statLines": "Líneas",
+    "statActiveMode": "Modo activo",
+    "changedCharsLabel": "Caracteres modificados",
+    "emptyPrompt": "Escribe un texto para convertirlo a formatos editoriales y de identificadores para desarrolladores.",
+    "cheatGridHeading": "Vista previa de todos los formatos en directo",
+    "cheatGridNote": "Haz clic en el nombre de un formato para cambiar el modo activo, o copia directamente cualquier resultado.",
+    "colFormat": "Formato",
+    "colPreview": "Vista previa",
+    "colAction": "Acción",
+    "errorLimit": "El texto supera el límite de 500 KB. Acórtalo e inténtalo de nuevo.",
+    "errorTooManyAcronyms": "La lista de palabras protegidas supera las 200 entradas. Quita algunas y vuelve a intentarlo."
+  }
+}

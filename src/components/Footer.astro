@@ -13,6 +13,7 @@ import {
   base,
   browse,
   getLocale,
+  llmsTxtPath,
   localeSitemapPath,
   url,
   type LocaleId,
@@ -114,6 +115,9 @@ const builtLabel = formatBuildTime(lang);
           <a href={localeSitemapPath(lang)}>
             {footUi.localeSitemap} ({currentLocale.code.toUpperCase()})
           </a>
+        </li>
+        <li>
+          <a href={llmsTxtPath(lang)}>llms.txt</a>
         </li>
       </ul>
     </nav>

@@ -1,0 +1,73 @@
+{
+  "name": "文字大小寫轉換器",
+  "title": "文字大小寫轉換：英文標題、camelCase 與 snake_case",
+  "summary": "以 16 種編輯與開發者格式轉換標題與程式變數名稱，支援保留縮寫、變音符號轉 ASCII、逐行批次模式，以及即時的全格式複製表。",
+  "description": "免費離線的 Unicode 大小寫轉換工具，支援 AP、Chicago、APA 英文標題、句首大寫、camelCase、PascalCase、snake_case、SCREAMING_SNAKE_CASE、kebab-case、TRAIN-CASE、dot.case 與 path/case，可保留指定縮寫，並將越南文等變音字母轉為 ASCII。",
+  "keywords": "大小寫轉換 英文大小寫 英文標題大寫 標題大小寫 AP Chicago APA 句首大寫 camelCase PascalCase snake_case kebab-case 駝峰式命名 底線命名 保留縮寫",
+  "steps": [
+    "把標題、段落或變數名稱貼到來源文字框中，上限為 500 KB，也可以直接編輯預先載入的範例。",
+    "從 16 種編輯或開發者命名格式中選擇一種，並自訂智慧選項，例如保護縮寫、轉換為 ASCII，或啟用逐行批次模式。",
+    "檢視轉換結果與字元數，複製或下載 .txt 檔案，或直接從即時比較表複製其他任一格式。"
+  ],
+  "example": "把「Python 入門 tutorial: how to build your first web app」（10 個詞、51 個字元、1 行）轉換為英文標題大寫（AP）並啟用保留縮寫功能，結果為「Python 入門 Tutorial: How to Build Your First Web App」，共變更 7 個字元。改用 kebab-case 時，會輸出「python-入門-tutorial-how-to-build-your-first-web-app」。",
+  "faqs": [
+    {
+      "q": "AP、Chicago 與 APA 英文標題大寫有什麼差別？",
+      "a": "三種格式都會把標題的第一個與最後一個單字大寫（冒號或句子界線後的第一個單字也會大寫）。AP 與 APA 會把四個字母以上的介系詞大寫，例如 With、From、Into 與 Through；Chicago 則不論長短都把介系詞小寫，除非它是第一個或最後一個單字。"
+    },
+    {
+      "q": "縮寫保留功能如何同時套用在編輯格式與程式命名格式？",
+      "a": "符合你可自行編輯之保護清單的單字（例如 API、HTML、JSON、iOS 或 GitHub），會在英文標題、句首大寫與 PascalCase 中保留原本的大小寫；camelCase 中非開頭的部分也會保留（例如 buildAPIGuide）。snake_case、kebab-case、dot.case 與 path/case 這類標準小寫命名格式，則會嚴格維持全部小寫。"
+    },
+    {
+      "q": "能否把越南文或帶有變音符號的名字轉成乾淨的 ASCII 程式命名？",
+      "a": "可以。啟用「將變音符號轉為 ASCII」後，轉換前會先把帶有變音符號的 Unicode 字母與特殊字元（例如 đ、ß、ł 與 ø）轉換為一般 ASCII 字元。例如「Nguyễn Văn A」在 snake_case 中會變成「nguyen_van_a」，在 camelCase 中則變成「nguyenVanA」。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "來源文字",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "placeholder": "貼上要轉換的文字、標題或名稱…",
+    "groupEditorial": "編輯格式",
+    "groupDeveloper": "開發者命名格式",
+    "modeTitleAp": "英文標題大寫（AP）",
+    "modeTitleChicago": "英文標題大寫（Chicago）",
+    "modeTitleApa": "英文標題大寫（APA）",
+    "modeSentence": "句首大寫",
+    "modeUpper": "全部大寫",
+    "modeLower": "全部小寫",
+    "modeAlternating": "交替大小寫（cAsE）",
+    "modeInverse": "反轉大小寫（iNVERSE cASE）",
+    "modeCamel": "駝峰式 camelCase",
+    "modePascal": "帕斯卡式 PascalCase",
+    "modeSnake": "底線式 snake_case",
+    "modeScreamingSnake": "全大寫底線 SCREAMING_SNAKE_CASE",
+    "modeKebab": "連字號式 kebab-case",
+    "modeTrain": "全大寫連字號 TRAIN-CASE",
+    "modeDot": "點號式 dot.case",
+    "modePath": "路徑式 path/case",
+    "optionsHeading": "智慧選項",
+    "preserveAcronyms": "保留縮寫與品牌大小寫",
+    "acronymsLabel": "保護字詞（以逗號分隔）",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "套用於英文標題、句首大寫、PascalCase，以及 camelCase 中非開頭的字詞。",
+    "resetAcronyms": "還原預設值",
+    "transliterate": "將變音符號轉為 ASCII",
+    "perLine": "逐行分別轉換",
+    "outputHeading": "轉換結果",
+    "statWords": "詞數",
+    "statCharacters": "字元數",
+    "statLines": "行數",
+    "statActiveMode": "目前模式",
+    "changedCharsLabel": "變更的字元數",
+    "emptyPrompt": "請輸入文字，以轉換成各種編輯與開發者大小寫格式。",
+    "cheatGridHeading": "全部格式即時預覽",
+    "cheatGridNote": "點擊格式名稱即可切換目前模式，或直接複製任何轉換結果。",
+    "colFormat": "格式",
+    "colPreview": "預覽",
+    "colAction": "操作",
+    "errorLimit": "輸入內容超過 500 KB 的上限，請縮短文字後再試一次。",
+    "errorTooManyAcronyms": "保護清單超過 200 筆，請移除部分項目後再試一次。"
+  }
+}

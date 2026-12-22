@@ -44,6 +44,7 @@ src/apps/<slug>/
 ## 4. SEO, Sitemaps & Asset Scaling
 
 - **Sitemap Index:** `/webapps/sitemap.xml` is a `<sitemapindex>` referencing per-locale sitemaps (`/webapps/sitemaps/<locale-id>.xml`). Each locale sitemap stays well below Google's 50,000 URL / 50 MB limit even at 500+ apps × 86 locales.
+- **Per-locale llms.txt (`src/lib/llms-txt.ts`):** each active locale publishes `/webapps/<locale-id>/llms.txt` (English: `/webapps/llms.txt`). It has an H1, the localized home tagline, the translated tools as absolute links grouped by category, links to every other active locale's llms.txt and to its own locale sitemap. Every page links it from the footer. Its strings come from the locale's site packs, never from English.
 - **Structured Data (`src/lib/seo.ts`):**
   - Tool pages emit `WebPage`, `WebApplication` (with accurate `applicationCategory`), `BreadcrumbList`, and `FAQPage`.
   - Directory & category pages emit `CollectionPage`, `ItemList`, and `BreadcrumbList` (plus `<link rel="prev">` / `<link rel="next">` for pagination).
