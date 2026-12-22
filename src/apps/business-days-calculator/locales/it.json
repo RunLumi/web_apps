@@ -1,0 +1,63 @@
+{
+  "name": "Calcolatore di giorni lavorativi",
+  "title": "Calcolatore di giorni lavorativi e feriali tra due date",
+  "summary": "Conta i giorni lavorativi tra due date oppure aggiungi e sottrai giorni lavorativi, escludendo weekend e festività.",
+  "description": "Calcola i giorni lavorativi tra due date del calendario oppure trova una data obiettivo aggiungendo o sottraendo giorni lavorativi, con preset personalizzati per il fine settimana ed esclusione delle festività.",
+  "keywords": "calcolatore giorni lavorativi calcolo giorni lavorativi tra due date contatore giorni lavorativi escludere weekend festività aggiungere giorni lavorativi giorni feriali",
+  "steps": [
+    "Scegli la modalità Conta tra due date oppure Aggiungi / sottrai giorni lavorativi.",
+    "Inserisci la data di inizio insieme alla data di fine (o allo scarto in giorni lavorativi), scegli il calendario del fine settimana e attiva l'inclusione della data di fine se necessario.",
+    "Aggiungi le date delle festività personalizzate nel formato AAAA-MM-GG, controlla il dettaglio e copia il riepilogo."
+  ],
+  "example": "Contando i giorni lavorativi dal 2026-01-01 al 2026-01-31 (inclusa la data di fine) con weekend di sabato e domenica e con il 2026-01-01 inserito come festività, si ottengono 31 giorni di calendario, 9 giorni di fine settimana e 1 festività esclusa, che lasciano 21 giorni lavorativi.",
+  "faqs": [
+    {
+      "q": "Qual è la differenza tra date di fine incluse ed escluse?",
+      "a": "Quando è selezionato Includi la data di fine, vengono conteggiate sia la data di inizio sia quella di fine (per esempio, da lunedì a venerdì fanno 5 giorni lavorativi). Quando è deselezionato, la data di fine non viene conteggiata (da lunedì a venerdì fanno 4 giorni lavorativi), come nelle normali differenze di giorni trascorsi."
+    },
+    {
+      "q": "Che cosa succede se una festività cade nel fine settimana?",
+      "a": "Le festività che cadono in un giorno di fine settimana previsto sono già conteggiate tra i giorni del fine settimana e non vengono sottratte una seconda volta tra le festività escluse."
+    },
+    {
+      "q": "Perché questo calcolatore usa l'aritmetica del calendario UTC?",
+      "a": "Usare solo il calcolo dei giorni di calendario in UTC evita gli spostamenti dovuti al fuso orario e gli errori dei giorni da 23 o 25 ore dell'ora legale, e rifiuta date impossibili come 2026-02-30."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modalità del calcolatore",
+    "modeCount": "Conta tra due date",
+    "modeAdd": "Aggiungi / sottrai giorni lavorativi",
+    "startDate": "Data di inizio",
+    "endDate": "Data di fine",
+    "offsetDays": "Scarto in giorni lavorativi",
+    "offsetHint": "Positivo per aggiungere, negativo per sottrarre (da -10,000 a 10,000)",
+    "weekendPreset": "Preset del fine settimana",
+    "weekendSatSun": "Sabato e domenica",
+    "weekendFriSat": "Venerdì e sabato",
+    "weekendSunOnly": "Solo domenica",
+    "inclusiveEndDate": "Includi la data di fine",
+    "holidaysLabel": "Festività personalizzate (AAAA-MM-GG, una per riga)",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "Risultato",
+    "businessDaysStat": "Giorni lavorativi",
+    "targetDateStat": "Data obiettivo",
+    "calendarDays": "Giorni di calendario",
+    "calendarDaysElapsed": "Giorni di calendario trascorsi",
+    "weekendDays": "Giorni di fine settimana",
+    "weekendDaysSkipped": "Giorni di fine settimana saltati",
+    "holidaysExcluded": "Festività escluse",
+    "holidaysSkipped": "Festività saltate",
+    "directionLabel": "Ordine delle date",
+    "directionForward": "In avanti (dall'inizio alla fine)",
+    "directionReversed": "Invertito (inizio dopo la fine)",
+    "directionSame": "Stessa data",
+    "errorInvalidDate": "Inserisci date di calendario valide nel formato AAAA-MM-GG.",
+    "errorSpanTooLarge": "L'intervallo di date non può superare i 40,000 giorni di calendario.",
+    "errorInvalidOffset": "Inserisci un numero intero di giorni lavorativi tra -10,000 e 10,000.",
+    "errorInvalidHolidays": "Date di festività non valide ignorate: {list}",
+    "errorTooManyHolidays": "Vengono applicate solo le prime 500 voci di festività.",
+    "summaryCountTitle": "Calcolo dei giorni lavorativi",
+    "summaryAddTitle": "Calcolo della data lavorativa obiettivo"
+  }
+}

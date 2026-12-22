@@ -1,0 +1,81 @@
+{
+  "name": "Convertitore di sistemi numerici",
+  "title": "Convertitore di sistemi numerici: binario, ottale, decimale, esadecimale e complemento a due",
+  "summary": "Converte interi di fino a 512 bit tra binario, ottale, decimale, esadecimale e basi personalizzate (2–36), con aritmetica BigInt esatta e viste in complemento a due.",
+  "description": "Convertitore di sistemi numerici gratuito lato client, con aritmetica BigInt esatta e nessuna perdita di precisione. Rimuove i prefissi 0b/0o/0x e i separatori, raggruppa le cifre, mostra i pattern di bit in complemento a due con segno a 8, 16, 32 e 64 bit e offre un'anteprima dei caratteri ASCII stampabili.",
+  "keywords": "convertitore sistemi numerici convertitore binario ottale decimale esadecimale convertitore di basi numeriche complemento a due bigint 8 bit 16 bit 32 bit 64 bit ascii",
+  "steps": [
+    "Scegli la base di input (binario, ottale, decimale, esadecimale o una base personalizzata da 2 a 36) e inserisci il numero intero: i prefissi come 0x, 0b o 0o e i separatori come spazi o trattini bassi vengono rimossi automaticamente.",
+    "Facoltativamente, attiva o disattiva il raggruppamento delle cifre e le lettere maiuscole o minuscole, oppure attiva una base di output personalizzata tra 2 e 36.",
+    "Consulta le conversioni esatte con BigInt in tutte le basi, controlla i pattern di complemento a due con segno a 8, 16, 32 e 64 bit e l'anteprima ASCII stampabile, e copia ogni risultato con un clic."
+  ],
+  "example": "Convertendo il decimale 255 si ottengono il binario 11111111 (raggruppato come 1111 1111), l'ottale 377 e l'esadecimale FF. In complemento a due a 8 bit fissi, gli stessi bit rappresentano 255 come byte senza segno oppure -1 come intero con segno (0xFF).",
+  "faqs": [
+    {
+      "q": "Perché questo convertitore evita gli errori di arrotondamento in virgola mobile con interi enormi?",
+      "a": "I numeri standard di JavaScript perdono precisione intera oltre 2^53 - 1 (9,007,199,254,740,991). Questo strumento usa l'aritmetica BigInt esatta fino a 512 bit, quindi gli interi a 64, 128, 256 e 512 bit vengono convertiti senza arrotondare nemmeno un bit."
+    },
+    {
+      "q": "Come rappresenta il complemento a due i numeri negativi?",
+      "a": "Con una larghezza fissa di N bit, il bit più alto funziona come bit di segno con peso -2^(N-1). Ad esempio, in complemento a due a 8 bit, -1 è memorizzato come 11111111 (0xFF), esattamente lo stesso pattern di bit del 255 senza segno."
+    },
+    {
+      "q": "Posso incollare letterali con prefisso come 0xFF o numeri con trattini bassi come 0b1010_1010?",
+      "a": "Sì. Gli spazi e i trattini bassi usati come separatori vengono ignorati automaticamente. I prefissi 0b, 0o e 0x vengono rimossi per le basi corrispondenti e, se incollati nel campo decimale, vengono riconosciuti e analizzati come base 2, 8 o 16."
+    }
+  ],
+  "ui": {
+    "inputBaseLabel": "Base di input",
+    "baseBinary": "Binario (2)",
+    "baseOctal": "Ottale (8)",
+    "baseDecimal": "Decimale (10)",
+    "baseHex": "Esadecimale (16)",
+    "baseCustom": "Personalizzata (2–36)",
+    "customInputBaseLabel": "Base di input (2–36)",
+    "valueLabel": "Valore intero",
+    "valuePlaceholder": "es. 255, 0xFF, 0b1010_1010 o -1",
+    "prefixHint": "I prefissi 0b, 0o, 0x, gli spazi e i trattini bassi (_) vengono rimossi automaticamente.",
+    "detectedBaseNote": "Prefisso rilevato: analizzato come base {base}.",
+    "presetsLabel": "Preset rapidi",
+    "preset255": "255 (0xFF)",
+    "preset42": "42 (0x2A)",
+    "preset65535": "65535 (massimo a 16 bit)",
+    "presetInt32Max": "2147483647 (massimo INT32)",
+    "presetNegOne": "-1 (con segno)",
+    "optionsHeading": "Opzioni di visualizzazione",
+    "groupToggle": "Raggruppa le cifre (nibble da 4 bit, hex a 4 caratteri, virgole decimali)",
+    "uppercaseToggle": "Lettere maiuscole (A–F, A–Z)",
+    "showCustomToggle": "Mostra la base di output personalizzata",
+    "customOutputBaseLabel": "Base di output personalizzata (2–36)",
+    "resultHeading": "Valori convertiti",
+    "bitLengthLabel": "Ampiezza del valore assoluto",
+    "bitsUnit": "bit",
+    "colBase": "Base",
+    "colValue": "Valore",
+    "colAction": "Azione",
+    "rowBinary": "Binario (2)",
+    "rowOctal": "Ottale (8)",
+    "rowDecimal": "Decimale (10)",
+    "rowHex": "Esadecimale (16)",
+    "rowCustom": "Base {base}",
+    "twosHeading": "Con segno / complemento a due",
+    "twosNote": "I pattern di bit a larghezza fissa interpretano gli stessi bit come complemento a due senza segno o con segno.",
+    "colWidth": "Larghezza",
+    "colUnsigned": "Senza segno",
+    "colSigned": "Con segno",
+    "colBits": "Pattern di bit",
+    "colHex": "Hex",
+    "widthLabel": "{bits} bit",
+    "overflowLabel": "Fuori intervallo",
+    "asciiHeading": "Anteprima ASCII / UTF-8",
+    "asciiCharLabel": "Carattere",
+    "asciiSpaceLabel": "Spazio",
+    "asciiCodeLabel": "Punto di codice / UTF-8",
+    "asciiOutOfRange": "Fuori dall'intervallo ASCII stampabile (32–126).",
+    "errorEmpty": "Inserisci un numero intero da convertire tra le basi.",
+    "errorInvalidBase": "Scegli una base intera tra 2 e 36.",
+    "errorInvalidDigit": "Cifra non valida per la base selezionata: {detail}.",
+    "errorTooLong": "L'input supera la lunghezza massima di {max} caratteri.",
+    "errorTooLarge": "Il valore assoluto supera il limite BigInt supportato di {max} bit."
+  }
+}
