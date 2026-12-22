@@ -11,25 +11,40 @@ const plainInteger = /^-?\d+$/;
  * text access keep ordinary numbers.
  */
 function parseExact(source: string): unknown {
-  return JSON.parse(source, (_key, value: unknown, context?: { source?: string }) =>
-    typeof value === 'number' &&
-    !Number.isSafeInteger(value) &&
-    typeof context?.source === 'string' &&
-    plainInteger.test(context.source)
-      ? BigInt(context.source)
-      : value,
-  );
+  try {
+    return JSON.parse(source, (_key, value: unknown, context?: { source?: string }) =>
+      typeof value === 'number' &&
+      !Number.isSafeInteger(value) &&
+      typeof context?.source === 'string' &&
+      plainInteger.test(context.source)
+        ? BigInt(context.source)
+        : value,
+    );
+  } catch (e) {
+    // The reviver recurses once per nesting level, so very deep input overflows the call stack.
+    if (e instanceof RangeError) throw Error('limit');
+    throw e;
+  }
 }
 
-/** Serializes a parsed value like JSON.stringify, but writes exact BigInts as bare digits. */
-function serialize(value: unknown): string {
+/**
+ * Serializes a parsed value like JSON.stringify, but writes exact BigInts as bare digits.
+ * Containers count toward the same 32-level limit as object keys, and non-finite numbers are
+ * rejected instead of being written as null.
+ */
+function serialize(value: unknown, level: number): string {
   if (typeof value === 'bigint') return value.toString();
-  if (Array.isArray(value)) return '[' + value.map(serialize).join(',') + ']';
+  if (typeof value === 'number' && !Number.isFinite(value)) throw Error('shape');
+  if (Array.isArray(value)) {
+    if (level > 32) throw Error('limit');
+    return '[' + value.map((item) => serialize(item, level + 1)).join(',') + ']';
+  }
   if (record(value)) {
+    if (level > 32) throw Error('limit');
     return (
       '{' +
       Object.entries(value)
-        .map(([key, item]) => JSON.stringify(key) + ':' + serialize(item))
+        .map(([key, item]) => JSON.stringify(key) + ':' + serialize(item, level + 1))
         .join(',') +
       '}'
     );
@@ -57,7 +72,10 @@ export function convert(source: string, separator = ',', safe = true) {
           keys.add(name);
           if (keys.size > 200 || keys.size * data.length > 250000) throw Error('limit');
           if (typeof value === 'number' && !Number.isFinite(value)) throw Error('shape');
-          cells.set(name, typeof value === 'object' && value !== null ? serialize(value) : value);
+          cells.set(
+            name,
+            typeof value === 'object' && value !== null ? serialize(value, next.length) : value,
+          );
         }
       }
     }

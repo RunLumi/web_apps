@@ -1,0 +1,30 @@
+{
+  "name": "Minuteur de concentration",
+  "title": "Minuteur de concentration avec durées personnalisées",
+  "summary": "Réglez une durée de travail et une courte pause avec un minuteur silencieux.",
+  "description": "Choisissez les durées de travail et de pause, puis lancez un compte à rebours silencieux. Le titre de l’onglet affiche le temps restant pendant le travail.",
+  "keywords": "pomodoro étude travail pause productivité minuteur 25 minutes concentration",
+  "steps": [
+    "Réglez les minutes de concentration et de pause.",
+    "Lancez le minuteur. Mettez en pause ou réinitialisez l’intervalle en cours quand vous le souhaitez.",
+    "Quand le minuteur se termine, choisissez l’intervalle suivant et lancez-le."
+  ],
+  "example": "Un intervalle de concentration de 25 minutes suivi d’une pause de 5 minutes dure une demi-heure si vous lancez la pause immédiatement.",
+  "faqs": [
+    {
+      "q": "Le minuteur émet-il un signal sonore\u00a0?",
+      "a": "Ce minuteur est silencieux. Il utilise l’horloge pour rattraper le temps écoulé lorsque vous revenez sur un onglet en arrière-plan. Fermer ou recharger la page efface la session."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Durée de la session",
+    "focus": "Concentration",
+    "break": "Pause",
+    "min": "min",
+    "timesUp": "Temps écoulé",
+    "errorRange": "Saisissez des minutes entières de 1 à 180.",
+    "note": "Compte à rebours silencieux. Gardez cet onglet ouvert. Réinitialisez pour modifier un intervalle en cours.",
+    "switchToFocus": "Passer à la concentration",
+    "switchToBreak": "Passer à la pause"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Ajustador de subtítulos",
+  "title": "Adelantar o retrasar subtítulos SRT en milisegundos",
+  "summary": "Mueve todos los subtítulos antes o después de una sola vez.",
+  "description": "Corrige un retraso constante en un archivo SRT. Revisa los nuevos tiempos de inicio y fin y descarga los subtítulos ajustados.",
+  "keywords": "srt subtítulos sincronizar desfase retraso adelantar películas sincronía",
+  "steps": [
+    "Abre un archivo SRT en UTF-8 de hasta 1 MB o pega su contenido.",
+    "Escribe un desplazamiento con signo en milisegundos. Usa un valor negativo para que los subtítulos aparezcan antes.",
+    "Revisa los subtítulos eliminados o acortados, descarga el SRT y compruébalo con el video."
+  ],
+  "example": "Si un subtítulo empieza en 00:00:03,250, pero el diálogo empieza en 00:00:02,500, escribe −750 ms. Cada subtítulo se adelanta 0.75 segundos.",
+  "faqs": [
+    {
+      "q": "¿Qué pasa si un subtítulo queda antes del inicio del video?",
+      "a": "Un subtítulo que cruza el inicio empieza en cero. Los que terminan en cero o antes se omiten y se cuentan. Esta herramienta no puede corregir un retraso que aumenta con el tiempo."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Buenos días.",
+    "sampleLine2": "¿Nos vamos?",
+    "errorOffset": "Escribe un número entero de milisegundos entre ±24 horas.",
+    "errorSize": "Se superó el límite de 1 MB.",
+    "errorFormat": "Revisa las marcas de tiempo SRT, el orden de los subtítulos y las líneas en blanco.",
+    "errorFile": "Elige un archivo UTF-8 de hasta 1 MB.",
+    "openSrt": "Abrir SRT",
+    "subtitleText": "Texto de los subtítulos",
+    "offsetLabel": "Desplazamiento (ms)",
+    "shiftedHeading": "Subtítulos desplazados",
+    "cues": "Subtítulos",
+    "removed": "Eliminados",
+    "clipped": "Acortados",
+    "review": "Cambios al inicio del video",
+    "dropped": "Eliminado",
+    "approve": "Aplicar estos cambios a la descarga",
+    "empty": "No queda ningún subtítulo. Reduce el desplazamiento negativo."
+  }
+}

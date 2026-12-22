@@ -18,7 +18,7 @@
   ],
   "ui": {
     "errorFormat": "Elige un JPEG, PNG o WebP de hasta 20 MB.",
-    "errorEncode": "No se puede codificar esta imagen. Prueba con salida JPEG o con una foto de menos de 24 megapíxeles.",
+    "errorEncode": "No se puede codificar esta imagen. Prueba con salida JPEG o reduce el lado más largo.",
     "errorEdge": "Usa un número entero del 1 al 8192.",
     "errorMegapixels": "Esta foto tiene más de 24 megapíxeles. Elige una foto más pequeña.",
     "dropPrompt": "Suelta una foto aquí",

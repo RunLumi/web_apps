@@ -1,0 +1,38 @@
+{
+  "name": "Compresseur d'images",
+  "title": "Compresser des images en JPEG ou WebP localement",
+  "summary": "Redimensionnez une photo et réduisez son poids avant de la partager.",
+  "description": "Transformez une image JPEG, PNG ou WebP en fichier plus léger. Réglez le plus grand côté et la qualité, puis comparez les tailles avant de télécharger.",
+  "keywords": "compresser image jpeg en jpg photo poids taille fichier redimensionner réduire png webp convertir",
+  "steps": [
+    "Choisissez une image fixe jusqu'à 20 MB et 24 mégapixels.",
+    "Définissez le plus grand côté en pixels et choisissez JPEG ou WebP.",
+    "Vérifiez l'aperçu et le nombre d'octets. Téléchargez le nouveau fichier s'il vous convient."
+  ],
+  "example": "Une photo de 4032 × 3024 avec une limite de 1600 px devient 1600 × 1200. Un original déjà plus petit conserve ses dimensions.",
+  "faqs": [
+    {
+      "q": "Pourquoi le fichier est-il devenu plus lourd\u00a0?",
+      "a": "Réencoder une image très compressée peut augmenter sa taille. Essayez une qualité plus basse ou une dimension maximale plus petite. JPEG remplit les zones transparentes en blanc. Les images animées perdent leur mouvement."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Choisissez un JPEG, PNG ou WebP de 20 MB au maximum.",
+    "errorEncode": "Impossible d'encoder cette image. Essayez une sortie en JPEG ou réduisez le plus grand côté.",
+    "errorEdge": "Saisissez un nombre entier de 1 à 8192.",
+    "errorMegapixels": "Cette photo dépasse 24 mégapixels. Choisissez une photo plus petite.",
+    "dropPrompt": "Déposez une photo ici",
+    "replaceImage": "Remplacer l'image",
+    "chooseImage": "Choisir une image",
+    "longestSide": "Plus grand côté (px)",
+    "output": "Format de sortie",
+    "quality": "Qualité",
+    "preview": "Aperçu",
+    "outputAlt": "Aperçu du résultat",
+    "noSaving": "Aucun gain de taille",
+    "downloadImage": "Télécharger l'image",
+    "clear": "Effacer",
+    "processing": "Traitement en cours…",
+    "emptyPrompt": "Choisissez une photo pour commencer"
+  }
+}

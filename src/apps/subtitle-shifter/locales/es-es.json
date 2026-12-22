@@ -1,0 +1,38 @@
+{
+  "name": "Corrector de desfase de subtítulos",
+  "title": "Corregir el desfase de subtítulos SRT en milisegundos",
+  "summary": "Adelanta o retrasa todos los subtítulos de una vez.",
+  "description": "Corrige un desfase constante en un archivo SRT. Revisa los nuevos tiempos de inicio y fin y descarga los subtítulos desplazados.",
+  "keywords": "srt subtítulos desfase sincronizar retrasar adelantar películas vídeo",
+  "steps": [
+    "Abre un archivo SRT en UTF-8 de hasta 1 MB o pega su texto.",
+    "Introduce un desfase con signo en milisegundos. Usa un valor negativo para que los subtítulos aparezcan antes.",
+    "Revisa los subtítulos eliminados o acortados, descarga el SRT y compruébalo con el vídeo."
+  ],
+  "example": "Si un subtítulo empieza en 00:00:03,250, pero el diálogo empieza en 00:00:02,500, introduce −750 ms. Cada subtítulo se adelanta 0,75 segundos.",
+  "faqs": [
+    {
+      "q": "¿Qué pasa si un subtítulo queda antes del inicio del vídeo?",
+      "a": "Un subtítulo que cruza el inicio empieza en cero. Los que terminan en cero o antes se omiten y se cuentan. Esta herramienta no puede corregir un desfase que aumenta con el tiempo."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Buenos días.",
+    "sampleLine2": "¿Nos vamos?",
+    "errorOffset": "Introduce un número entero de milisegundos entre ±24 horas.",
+    "errorSize": "Se ha superado el límite de 1 MB.",
+    "errorFormat": "Revisa las marcas de tiempo SRT, el orden de los subtítulos y las líneas en blanco.",
+    "errorFile": "Elige un archivo UTF-8 de hasta 1 MB.",
+    "openSrt": "Abrir SRT",
+    "subtitleText": "Texto de los subtítulos",
+    "offsetLabel": "Desfase (ms)",
+    "shiftedHeading": "Subtítulos desplazados",
+    "cues": "Subtítulos",
+    "removed": "Eliminados",
+    "clipped": "Acortados",
+    "review": "Cambios al inicio del vídeo",
+    "dropped": "Eliminado",
+    "approve": "Aplicar estos cambios a la descarga",
+    "empty": "No queda ningún subtítulo. Reduce el desfase negativo."
+  }
+}
