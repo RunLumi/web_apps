@@ -26,11 +26,7 @@ export function encodeText(input: string, mode: EncodeScope): string {
   return mode === 'uri' ? encodeURI(input) : encodeURIComponent(input);
 }
 
-export function decodeText(
-  input: string,
-  mode: EncodeScope,
-  plusAsSpace = false,
-): string | null {
+export function decodeText(input: string, mode: EncodeScope, plusAsSpace = false): string | null {
   if (input.length > MAX_URL_LENGTH) {
     return null;
   }
@@ -42,13 +38,30 @@ export function decodeText(
   }
 }
 
+// A typed host such as example.com/page or localhost:3000/api (dot-separated labels or localhost,
+// optional port, then a path, query, fragment or end of input). Scheme-less words like "tel:12345" do not match.
+const HOST_LIKE =
+  /^(?:localhost|[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]*[a-z\d])?)+)(?::\d{1,5})?(?=[/?#]|$)/i;
+const HAS_SCHEME_AUTHORITY = /^[a-z][a-z\d+.-]*:\/\//i;
+
+/**
+ * Adds https:// to a typed host so it can be parsed. Input that already has a scheme, contains
+ * whitespace, or is not host-like is returned unchanged. `assumed` tells the UI to say so.
+ */
+export function withAssumedScheme(trimmed: string): { value: string; assumed: boolean } {
+  if (/\s/.test(trimmed) || HAS_SCHEME_AUTHORITY.test(trimmed) || !HOST_LIKE.test(trimmed)) {
+    return { value: trimmed, assumed: false };
+  }
+  return { value: `https://${trimmed}`, assumed: true };
+}
+
 export function parseUrlString(raw: string): ParsedUrl | null {
   const trimmed = raw.trim();
   if (!trimmed || trimmed.length > MAX_URL_LENGTH) {
     return null;
   }
   try {
-    const parsed = new URL(trimmed);
+    const parsed = new URL(withAssumedScheme(trimmed).value);
     const params: QueryParam[] = [];
     for (const [key, value] of parsed.searchParams.entries()) {
       params.push({ key, value });
@@ -84,7 +97,7 @@ export function rebuildUrl(raw: string, params: QueryParam[]): string | null {
     return null;
   }
   try {
-    const next = new URL(trimmed);
+    const next = new URL(withAssumedScheme(trimmed).value);
     next.search = buildQueryString(params);
     return next.href;
   } catch {

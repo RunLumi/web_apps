@@ -22,6 +22,10 @@
     {
       "q": "Dữ liệu JSON có bị gửi lên máy chủ nào không?",
       "a": "Không. Toàn bộ việc phân tích cú pháp, nén, escape, unescape và chuyển đổi NDJSON đều chạy ngay trong trình duyệt của bạn, không gọi mạng và không lưu vào bộ nhớ trình duyệt."
+    },
+    {
+      "q": "Việc nén hoặc làm đẹp JSON có làm thay đổi số hoặc thứ tự khóa không?",
+      "a": "Không, khi không bật tùy chọn làm sạch nào. Nén, làm đẹp và Escape giữ nguyên từng số như được viết trong nguồn, nên các ID như 12345678901234567890 và số thập phân như 1.50 giữ nguyên nội dung, còn khóa của đối tượng giữ đúng thứ tự trong nguồn. Sắp xếp khóa đối tượng, Loại bỏ giá trị null và Loại bỏ giá trị rỗng sẽ viết lại tài liệu, có thể làm thay đổi cách ghi số và thứ tự khóa."
     }
   ],
   "ui": {

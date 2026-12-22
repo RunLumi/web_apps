@@ -58,6 +58,7 @@
     "emptyPrompt": "Dán một URL đầy đủ hoặc văn bản ở trên để bắt đầu.",
     "errorLimit": "Nội dung vượt quá giới hạn 200.000 ký tự.",
     "errorMalformed": "Phát hiện chuỗi mã hóa phần trăm không hợp lệ. Hãy kiểm tra dấu % bị lẻ hoặc chuỗi UTF-8 bị thiếu.",
-    "errorInvalidUrl": "URL không hợp lệ. Hãy bao gồm giao thức hợp lệ như https:// hoặc http://."
+    "errorInvalidUrl": "URL không hợp lệ. Hãy nhập địa chỉ đầy đủ, ví dụ https://example.com/trang?x=1, hoặc tên miền như example.com/trang.",
+    "schemeAssumedNote": "Bạn chưa nhập giao thức, nên đã mặc định dùng https:// để phân tích địa chỉ này."
   }
 }
