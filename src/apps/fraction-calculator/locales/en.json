@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "How does this calculator keep fraction math exact?",
-      "a": "All fraction reductions and arithmetic use exact BigInt integer arithmetic up to ±1,000,000,000,000, avoiding floating-point rounding errors. Negative mixed numbers such as -2 1/3 correctly convert to -7/3."
+      "a": "All fraction reductions and arithmetic use exact BigInt integer arithmetic up to ±1,000,000,000,000, avoiding floating-point rounding errors. Decimal and percentage values are rounded to 6 decimal places. Negative mixed numbers such as -2 1/3 correctly convert to -7/3."
     },
     {
       "q": "When does a fraction convert to a mixed number?",
@@ -60,6 +60,7 @@
     "errorInvalidInteger": "Enter valid integers up to ±1,000,000,000,000.",
     "errorZeroDen": "Denominator cannot be 0.",
     "errorDivZero": "Cannot divide by zero.",
-    "errorOverflow": "Result exceeds the 1,000,000,000,000 limit."
+    "errorOverflow": "Result exceeds the 1,000,000,000,000 limit.",
+    "errorMixedSign": "With a whole number, put the minus sign on the whole number, not on the fraction."
   }
 }

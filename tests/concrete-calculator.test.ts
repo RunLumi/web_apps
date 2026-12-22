@@ -3,16 +3,14 @@ import assert from 'node:assert/strict';
 import {
   buildConcreteCsv,
   calculateConcrete,
+  convertDimension,
   CUBIC_METERS_PER_CUBIC_FOOT,
   DEFAULT_CONCRETE_INPUT,
   type ConcreteInput,
 } from '../src/apps/concrete-calculator/concrete.ts';
 
 function assertClose(actual: number, expected: number, eps = 1e-6) {
-  assert(
-    Math.abs(actual - expected) <= eps,
-    `Expected ${actual} to be within ${eps} of ${expected}`,
-  );
+  assert(Math.abs(actual - expected) <= eps, `Expected ${actual} to be within ${eps} of ${expected}`);
 }
 
 test('calculateConcrete matches worked default slab example (10 ft x 10 ft x 4 in, 10% waste)', () => {
@@ -55,9 +53,9 @@ test('calculates imperial round column / sonotube with quantity multiplier', () 
   assertClose(res.netCubicFeet, expectedCuFt, 1e-9);
   assertClose(res.totalCubicFeet, expectedCuFt, 1e-9);
   assertClose(res.netCubicYards, expectedCuFt / 27, 1e-9);
-  assert.equal(res.bags80lb, Math.ceil(expectedCuFt / 0.60));
+  assert.equal(res.bags80lb, Math.ceil(expectedCuFt / 0.6));
   assert.equal(res.bags60lb, Math.ceil(expectedCuFt / 0.45));
-  assert.equal(res.bags40lb, Math.ceil(expectedCuFt / 0.30));
+  assert.equal(res.bags40lb, Math.ceil(expectedCuFt / 0.3));
 });
 
 test('calculates imperial footing / curb accurately', () => {
@@ -242,4 +240,35 @@ test('buildConcreteCsv produces RFC-4180 CSV with escaped headers and accurate r
   assert.equal(lines[0], '"Metric, ""Field""",Estimate');
   assert(lines.includes('Total cu yd,1.3580'));
   assert(lines.includes('80 lb bags,62'));
+});
+
+test('unit switching round-trips dimensions without drift', () => {
+  const meters = convertDimension('10', 0.3048);
+  assert.equal(meters, '3.048');
+  assert.equal(convertDimension(meters, 1 / 0.3048), '10');
+  assert.equal(convertDimension(convertDimension('12', 2.54), 1 / 2.54), '12');
+  assert.equal(convertDimension(convertDimension('3', 1 / 0.3048), 0.3048), '3');
+});
+
+test('convertDimension keeps tiny values positive and leaves invalid text alone', () => {
+  assert(Number(convertDimension('0.00001', 0.3048)) > 0);
+  for (const raw of ['', ' ', '0', '-2', 'abc']) {
+    assert.equal(convertDimension(raw, 0.3048), raw);
+  }
+});
+
+test('buildConcreteCsv follows a semicolon and decimal comma layout', () => {
+  const res = calculateConcrete(DEFAULT_CONCRETE_INPUT);
+  assert.notEqual(res, null);
+  if (!res) return;
+
+  const csv = buildConcreteCsv(
+    res,
+    { csvItem: 'Item; field', totalCubicYards: 'Total, cu yd' },
+    { delimiter: ';', decimal: ',' },
+  );
+  const lines = csv.split('\r\n');
+  assert.equal(lines[0], '"Item; field";Value');
+  assert(lines.includes('Total, cu yd;1,3580'));
+  assert(lines.includes('80 lb bags (0.60 cu ft);62'));
 });

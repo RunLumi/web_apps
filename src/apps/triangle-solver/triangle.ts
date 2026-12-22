@@ -42,14 +42,9 @@ export type TriangleDiagram = {
 
 export const MAX_SIDE = 1e7;
 const TOLERANCE = 1e-6;
+const SIDE_TOLERANCE = 1e-9;
 const DEG_TO_RAD = Math.PI / 180;
 const RAD_TO_DEG = 180 / Math.PI;
-
-function clampCos(value: number): number {
-  if (value > 1) return 1;
-  if (value < -1) return -1;
-  return value;
-}
 
 function isValidSide(value: number): boolean {
   return Number.isFinite(value) && value > 0 && value <= MAX_SIDE;
@@ -63,10 +58,26 @@ function isPositiveFinite(value: number): boolean {
   return Number.isFinite(value) && value > 0;
 }
 
+/** Relative comparison, so very small triangles are not all reported as equilateral. */
+function sameLength(x: number, y: number): boolean {
+  return Math.abs(x - y) <= SIDE_TOLERANCE * Math.max(x, y);
+}
+
+/** Kahan's rearrangement of Heron's formula, which stays accurate for needle-like triangles. */
+function areaFromSides(a: number, b: number, c: number): number {
+  const [x, y, z] = [a, b, c].sort((m, n) => n - m);
+  return Math.sqrt((x + (y + z)) * (z - (x - y)) * (z + (x - y)) * (x + (y - z))) / 4;
+}
+
+/** Angle opposite `opposite`, in degrees. Unlike acos, atan2 keeps precision near 0° and 180°. */
+function angleFromSides(opposite: number, p: number, q: number, area: number): number {
+  return Math.atan2(4 * area, q * q + (p - opposite) * (p + opposite)) * RAD_TO_DEG;
+}
+
 function classifyBySides(a: number, b: number, c: number): TriangleSideType {
-  const ab = Math.abs(a - b) <= TOLERANCE;
-  const bc = Math.abs(b - c) <= TOLERANCE;
-  const ca = Math.abs(c - a) <= TOLERANCE;
+  const ab = sameLength(a, b);
+  const bc = sameLength(b, c);
+  const ca = sameLength(c, a);
   if (ab && bc && ca) return 'equilateral';
   if (ab || bc || ca) return 'isosceles';
   return 'scalene';
@@ -160,14 +171,12 @@ export function solveTriangle(
     if (!isValidSide(a) || !isValidSide(b) || !isValidSide(c)) return null;
     if (a + b <= c || a + c <= b || b + c <= a) return null;
 
-    const s = (a + b + c) / 2;
-    const radicand = s * (s - a) * (s - b) * (s - c);
-    if (!Number.isFinite(radicand) || radicand <= 0) return null;
-    const area = Math.sqrt(radicand);
+    const area = areaFromSides(a, b, c);
+    if (!isPositiveFinite(area)) return null;
 
-    const angleA = Math.acos(clampCos((b * b + c * c - a * a) / (2 * b * c))) * RAD_TO_DEG;
-    const angleB = Math.acos(clampCos((a * a + c * c - b * b) / (2 * a * c))) * RAD_TO_DEG;
-    const angleC = 180 - angleA - angleB;
+    const angleA = angleFromSides(a, b, c, area);
+    const angleB = angleFromSides(b, a, c, area);
+    const angleC = angleFromSides(c, a, b, area);
 
     return buildSolution(a, b, c, angleA, angleB, angleC, area);
   }
@@ -179,13 +188,13 @@ export function solveTriangle(
     if (!isValidSide(a) || !isValidAngle(angleC) || !isValidSide(b)) return null;
 
     const radC = angleC * DEG_TO_RAD;
-    const cSq = a * a + b * b - 2 * a * b * Math.cos(radC);
-    if (!Number.isFinite(cSq) || cSq <= 0) return null;
-    const c = Math.sqrt(cSq);
+    // (a−b)² + 4ab·sin²(C/2) is the Law of Cosines without cancellation at small C.
+    const c = Math.hypot(a - b, 2 * Math.sqrt(a * b) * Math.sin(radC / 2));
     if (!isPositiveFinite(c)) return null;
 
-    const angleA = Math.acos(clampCos((b * b + c * c - a * a) / (2 * b * c))) * RAD_TO_DEG;
-    const angleB = 180 - angleA - angleC;
+    const sinC = Math.sin(radC);
+    const angleA = Math.atan2(a * sinC, b - a * Math.cos(radC)) * RAD_TO_DEG;
+    const angleB = Math.atan2(b * sinC, a - b * Math.cos(radC)) * RAD_TO_DEG;
     const area = 0.5 * a * b * Math.sin(radC);
 
     return buildSolution(a, b, c, angleA, angleB, angleC, area);

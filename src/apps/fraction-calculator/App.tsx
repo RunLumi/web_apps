@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Copy } from '../../components/Controls';
+import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
-  formatDecimal6,
   formatFraction,
   formatMixed,
+  formatRatio6,
   fromMixed,
   gcd,
+  hasMisplacedSign,
   operate,
   parseBigIntInput,
   simplify,
@@ -80,7 +82,8 @@ function formatRawMixed(whole: bigint, num: bigint, den: bigint): string {
   return `${whole} ${absNum}/${normDen}`;
 }
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
+  const separator = formatNumber(lang, 1.5).includes(',') ? ',' : '.';
   const [mode, setMode] = useState<Mode>('simplify');
   const [op, setOp] = useState<FractionOp>('add');
 
@@ -121,6 +124,8 @@ export default function App({ ui, common }: AppProps) {
     errorMsg = ui.errorInvalidInteger;
   } else if (parsedADen === 0n) {
     errorMsg = ui.errorZeroDen;
+  } else if (hasMisplacedSign(parsedAWhole, parsedANum, parsedADen)) {
+    errorMsg = ui.errorMixedSign;
   } else if (mode === 'simplify') {
     const absADen = parsedADen < 0n ? -parsedADen : parsedADen;
     const normANum = parsedADen < 0n ? -parsedANum : parsedANum;
@@ -142,8 +147,8 @@ export default function App({ ui, common }: AppProps) {
         parsedAWhole !== 0n ? formatRawMixed(parsedAWhole, parsedANum, parsedADen) : rawExpr;
       reducedText = formatFraction(simp.reduced);
       mixedText = formatMixed(simp.mixed);
-      decimalText = formatDecimal6(simp.decimal);
-      percentText = `${formatDecimal6(simp.percent)}%`;
+      decimalText = formatRatio6(simp.reduced.num, simp.reduced.den, separator);
+      percentText = `${formatRatio6(simp.reduced.num * 100n, simp.reduced.den, separator)}%`;
       gcdText = simp.gcd.toString();
 
       if (parsedAWhole !== 0n) {
@@ -195,6 +200,8 @@ export default function App({ ui, common }: AppProps) {
       errorMsg = ui.errorInvalidInteger;
     } else if (parsedBDen === 0n) {
       errorMsg = ui.errorZeroDen;
+    } else if (hasMisplacedSign(parsedBWhole, parsedBNum, parsedBDen)) {
+      errorMsg = ui.errorMixedSign;
     } else {
       const fracA = fromMixed(parsedAWhole, parsedANum, parsedADen);
       const fracB = fromMixed(parsedBWhole, parsedBNum, parsedBDen);
@@ -222,8 +229,8 @@ export default function App({ ui, common }: AppProps) {
           expressionText = `${aLabel} ${opSymbol} ${bLabel}`;
           reducedText = formatFraction(result.reduced);
           mixedText = formatMixed(result.mixed);
-          decimalText = formatDecimal6(result.decimal);
-          percentText = `${formatDecimal6(result.percent)}%`;
+          decimalText = formatRatio6(result.reduced.num, result.reduced.den, separator);
+          percentText = `${formatRatio6(result.reduced.num * 100n, result.reduced.den, separator)}%`;
           gcdText = result.gcd.toString();
           lcdText = lcd.toString();
 
@@ -383,7 +390,11 @@ export default function App({ ui, common }: AppProps) {
           </div>
         </div>
 
-        <div className="stack">
+        <div
+          className="stack"
+          role="group"
+          aria-label={mode === 'arith' ? ui.fractionA : ui.inputFraction}
+        >
           <h2>{mode === 'arith' ? ui.fractionA : ui.inputFraction}</h2>
           <label>
             {ui.wholeOptional}
@@ -432,7 +443,7 @@ export default function App({ ui, common }: AppProps) {
               </select>
             </label>
 
-            <div className="stack">
+            <div className="stack" role="group" aria-label={ui.fractionB}>
               <h2>{ui.fractionB}</h2>
               <label>
                 {ui.wholeOptional}

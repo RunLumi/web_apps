@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type ConcreteShape = 'slab' | 'column' | 'footing';
 export type UnitSystem = 'imperial' | 'metric';
 
@@ -163,8 +165,20 @@ export function calculateConcrete(input: ConcreteInput): ConcreteResult | null {
   };
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+/**
+ * Converts a typed dimension when the unit system changes. Four decimals keep exact factors
+ * such as 0.3048 m/ft intact, so switching units and back does not inflate the dimensions.
+ * Blank, non-numeric and non-positive text is returned unchanged.
+ */
+export function convertDimension(raw: string, factor: number): string {
+  const num = raw.trim() === '' ? Number.NaN : Number(raw);
+  if (!Number.isFinite(num) || num <= 0) return raw;
+  const converted = Math.round(num * factor * 10000) / 10000;
+  return String(converted > 0 ? converted : num * factor);
+}
+
+function escapeCsvCell(value: string, delimiter: string): string {
+  if (value.includes(delimiter) || /["\r\n]/.test(value)) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
@@ -176,6 +190,7 @@ function escapeCsvCell(value: string): string {
 export function buildConcreteCsv(
   result: ConcreteResult,
   labels: Record<string, string>,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
 ): string {
   const label = (key: string, fallback: string) => labels[key] ?? fallback;
 
@@ -191,25 +206,32 @@ export function buildConcreteCsv(
       ? label('unitsImperial', 'Imperial (ft / in)')
       : label('unitsMetric', 'Metric (m / cm)');
 
+  const fixed = (value: number, digits: number) => value.toFixed(digits).replace('.', layout.decimal);
+
   const rows: [string, string][] = [
     [label('csvItem', 'Item'), label('csvValue', 'Value')],
     [label('shapeLabel', 'Shape'), shapeLabel],
     [label('unitsLabel', 'Units'), unitLabel],
     [label('quantity', 'Quantity'), String(result.input.quantity)],
-    [label('wasteFactor', 'Waste allowance (%)'), String(result.input.wastePct)],
-    [label('netCubicYards', 'Net volume (cu yd)'), result.netCubicYards.toFixed(4)],
-    [label('netCubicFeet', 'Net volume (cu ft)'), result.netCubicFeet.toFixed(4)],
-    [label('netCubicMeters', 'Net volume (m3)'), result.netCubicMeters.toFixed(4)],
-    [label('totalCubicYards', 'Total with waste (cu yd)'), result.totalCubicYards.toFixed(4)],
-    [label('totalCubicFeet', 'Total with waste (cu ft)'), result.totalCubicFeet.toFixed(4)],
-    [label('totalCubicMeters', 'Total with waste (m3)'), result.totalCubicMeters.toFixed(4)],
+    [
+      label('wasteFactor', 'Waste allowance (%)'),
+      String(result.input.wastePct).replace('.', layout.decimal),
+    ],
+    [label('netCubicYards', 'Net volume (cu yd)'), fixed(result.netCubicYards, 4)],
+    [label('netCubicFeet', 'Net volume (cu ft)'), fixed(result.netCubicFeet, 4)],
+    [label('netCubicMeters', 'Net volume (m3)'), fixed(result.netCubicMeters, 4)],
+    [label('totalCubicYards', 'Total with waste (cu yd)'), fixed(result.totalCubicYards, 4)],
+    [label('totalCubicFeet', 'Total with waste (cu ft)'), fixed(result.totalCubicFeet, 4)],
+    [label('totalCubicMeters', 'Total with waste (m3)'), fixed(result.totalCubicMeters, 4)],
     [label('bag40lb', '40 lb bags (0.30 cu ft)'), String(result.bags40lb)],
     [label('bag60lb', '60 lb bags (0.45 cu ft)'), String(result.bags60lb)],
     [label('bag80lb', '80 lb bags (0.60 cu ft)'), String(result.bags80lb)],
     [label('bag25kg', '25 kg bags (0.0125 m3)'), String(result.bags25kg)],
-    [label('dryWeightLb', 'Estimated dry weight (lb)'), result.weightLb.toFixed(2)],
-    [label('dryWeightKg', 'Estimated dry weight (kg)'), result.weightKg.toFixed(2)],
+    [label('dryWeightLb', 'Estimated dry weight (lb)'), fixed(result.weightLb, 2)],
+    [label('dryWeightKg', 'Estimated dry weight (kg)'), fixed(result.weightKg, 2)],
   ];
 
-  return rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+  return rows
+    .map((row) => row.map((cell) => escapeCsvCell(cell, layout.delimiter)).join(layout.delimiter))
+    .join('\r\n');
 }

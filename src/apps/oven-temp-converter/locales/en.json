@@ -21,7 +21,7 @@
     },
     {
       "q": "What are UK Gas Mark temperatures?",
-      "a": "Gas Mark is a temperature scale used on gas ovens in the UK and Commonwealth countries, ranging from 1/4 (110°C / 225°F) to 10 (260°C / 500°F). Each whole step above Gas Mark 1 adds roughly 10–15°C (25°F), with Gas Mark 4 equal to 180°C (350°F)."
+      "a": "Gas Mark is a temperature scale used on gas ovens in the UK and Commonwealth countries, ranging from 1/4 (110°C / 225°F) to 10 (260°C / 500°F). From Gas Mark 1 upwards, each whole step adds 25°F (10–20°C), with Gas Mark 4 equal to 180°C (350°F)."
     }
   ],
   "ui": {

@@ -1,0 +1,44 @@
+{
+  "name": "HTMLタグ削除ツール",
+  "title": "HTMLタグ削除ツール｜HTMLをプレーンテキストに一括変換",
+  "summary": "HTMLソースからタグ、コメント、スクリプトを取り除き、文字参照をデコードしてテキストだけを抽出します。",
+  "description": "HTMLを貼り付けるだけでタグを削除してテキストを抽出。コメントやscript・style・SVGの中身も除去でき、改行と安全なリンクURLは残せます。処理はブラウザ内で完結します。",
+  "keywords": "HTMLタグ 削除 HTML テキスト抽出 HTML プレーンテキスト 変換 タグ除去 文字参照 デコード",
+  "steps": [
+    "入力欄にHTMLソースを貼り付けます（最大1,000,000文字）。",
+    "改行の保持、HTMLコメント、script・style・SVGの除去、文字参照のデコード、リンクURLの保持を必要に応じて切り替えます。",
+    "削除したタグ数、単語数、文字数を確認し、テキストをコピーするかファイルとしてダウンロードします。"
+  ],
+  "example": "すべてのオプションを有効にして\"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\"を貼り付けると、10個のタグが削除され（scriptの中身も除去）、\"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\"が出力されます（6単語、47文字）。",
+  "faqs": [
+    {
+      "q": "script、style、SVGのブロックはどう処理されますか？",
+      "a": "貼り付けたHTMLは実行もページへの挿入もされず、1文字ずつ文字列として解析されます。該当のオプションが有効な場合、script、style、noscript、svgの各要素は中身ごと削除されます。"
+    },
+    {
+      "q": "「リンクURLを残す」で保持されるのはどのURLですか？",
+      "a": "http://、https://、mailto: で始まるURLだけが、リンク文字列の後ろにかっこ書きで追加されます。javascript: や data: などのその他のスキームと相対パスは無視されます。"
+    },
+    {
+      "q": "文字参照が二重にデコードされることはありますか？",
+      "a": "ありません。&amp;、&nbsp;、&mdash; などの主な名前付き文字参照と、10進・16進の数値文字参照は1回の処理でデコードされます。無効なコードはそのまま残ります。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "入力HTML",
+    "clear": "クリア",
+    "loadExample": "サンプルを読み込む",
+    "placeholder": "ここにHTMLソースを貼り付け…",
+    "preserveLineBreaks": "改行と箇条書きの記号を残す",
+    "removeComments": "HTMLコメントを削除",
+    "removeScriptsAndStyles": "script・style・noscript・SVGの中身を削除",
+    "decodeEntities": "文字参照をデコード（&amp;、&nbsp;、&#39; など）",
+    "keepLinkUrls": "リンク文字列の後ろにURLを残す",
+    "outputHeading": "抽出したテキスト",
+    "tagsRemoved": "個のタグを削除",
+    "words": "単語",
+    "chars": "文字",
+    "emptyPrompt": "HTMLを貼り付けると、テキストだけを抽出します。",
+    "errorLimit": "入力が長すぎます（最大1,000,000文字）。"
+  }
+}

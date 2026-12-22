@@ -1,0 +1,54 @@
+{
+  "name": "Conversor para horno y freidora de aire",
+  "title": "Conversor de horno a freidora de aire: temperatura y tiempo",
+  "summary": "Pasa temperaturas de horneado entre °F, °C y Gas Mark británico y ajusta el tiempo para horno con ventilador y freidora de aire.",
+  "description": "Adapta recetas de horno a la air fryer o al horno con ventilador: grados, minutos y equivalencias en Fahrenheit y Gas Mark británico.",
+  "keywords": "conversor temperatura horno freidora de aire tiempo air fryer horno ventilador grados fahrenheit a celsius gas mark",
+  "steps": [
+    "Selecciona el electrodoméstico para el que está pensada tu receta: horno convencional, horno con ventilador o freidora de aire.",
+    "Introduce la temperatura y elige °F o °C, o pulsa uno de los valores habituales (325°F–425°F).",
+    "Introduce el tiempo de cocinado en minutos (pon 0 para convertir solo la temperatura) y verás el ajuste para freidora de aire, el equivalente con ventilador y el Gas Mark más próximo."
+  ],
+  "example": "Una receta de horno convencional a 200 °C durante 25 minutos equivale a 180 °C durante 25 minutos con ventilador, a 180 °C durante 20 minutos (25 × 0,80) en freidora de aire y a Gas Mark 6.",
+  "faqs": [
+    {
+      "q": "¿Cómo paso una receta de horno a la freidora de aire?",
+      "a": "La freidora de aire concentra el aire caliente en una cesta pequeña, por lo que cocina antes que un horno. Baja la temperatura 20 °C (25 °F), acorta el tiempo un 20 % (multiplica los minutos por 0,80) y comprueba el punto unos minutos antes."
+    },
+    {
+      "q": "¿En qué se diferencian el horno convencional y el de ventilador?",
+      "a": "El convencional calienta con las resistencias de arriba y abajo sin mover el aire; con ventilador, el calor se reparte de manera uniforme. Para adaptar la receta, baja 20 °C (25 °F) y mantén el tiempo, o conserva la temperatura y acorta el tiempo alrededor de un 15 %."
+    },
+    {
+      "q": "¿Qué temperaturas corresponden al Gas Mark?",
+      "a": "Gas Mark es la escala de los hornos de gas del Reino Unido y de países de la Commonwealth. Va del 1/4 (110 °C / 225 °F) al 10 (260 °C / 500 °F). Desde el Gas Mark 1, cada número entero añade 25 °F (entre 10 y 20 °C); el Gas Mark 4 equivale a 180 °C (350 °F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ajustes de la receta",
+    "sourceModeLabel": "Electrodoméstico de la receta",
+    "mode_conventional": "Horno convencional",
+    "mode_fan": "Horno con ventilador (convección)",
+    "mode_airFryer": "Freidora de aire",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Unidad de temperatura",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Valores rápidos en Fahrenheit",
+    "minutesLabel": "Tiempo de cocinado (minutos)",
+    "minutesHint": "Pon 0 si solo necesitas convertir la temperatura.",
+    "errorTempRange": "Introduce una temperatura de cocinado válida (100°F–600°F o 40°C–315°C).",
+    "errorMinutesRange": "Introduce un tiempo de cocinado entre 0 y 1440 minutos.",
+    "airFryerTargetHeading": "Ajuste para freidora de aire",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternativa con ventilador: mantén la temperatura convencional y reduce el tiempo un 15 % (× 0,85).",
+    "comparisonHeading": "Equivalencias en todos los hornos",
+    "colSetting": "Modo",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Tiempo",
+    "minShort": "min",
+    "gasMarkTableHeading": "Tabla rápida de Gas Mark británico",
+    "colGasMark": "Gas Mark"
+  }
+}

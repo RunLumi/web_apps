@@ -13,7 +13,8 @@ const EPS = 1e-6;
 function assertClose(actual: number, expected: number, eps = EPS, message?: string) {
   assert.ok(
     Math.abs(actual - expected) <= eps,
-    message ?? `Expected ${actual} to be within ${eps} of ${expected} (diff=${Math.abs(actual - expected)})`,
+    message ??
+      `Expected ${actual} to be within ${eps} of ${expected} (diff=${Math.abs(actual - expected)})`,
   );
 }
 
@@ -211,4 +212,23 @@ test('parseTriangleInput and formatTriangleNumber handle valid and invalid text'
   assert.equal(formatTriangleNumber(6, 4), '6');
   assert.equal(formatTriangleNumber(2.4, 4), '2.4');
   assert.equal(formatTriangleNumber(-0, 4), '0');
+});
+
+test('solves needle triangles that are valid but nearly degenerate', () => {
+  const sss = solveTriangle('sss', MAX_SIDE, MAX_SIDE, 0.001);
+  assert.ok(sss !== null);
+  assertClose(sss.area, 5000, 1e-6);
+  assert.ok(sss.angleC > 0 && sss.angleC < 1e-6);
+  assertClose(sss.angleA + sss.angleB + sss.angleC, 180);
+
+  const sas = solveTriangle('sas', 5, 1e-7, 5);
+  assert.ok(sas !== null);
+  assertClose(sas.c, 5 * 1e-7 * (Math.PI / 180), 1e-15);
+  assertClose(sas.angleA + sas.angleB + sas.angleC, 180);
+});
+
+test('classifies sides relative to their size', () => {
+  assert.equal(solveTriangle('sss', 2e-7, 3e-7, 4e-7)?.typeBySides, 'scalene');
+  assert.equal(solveTriangle('sss', 3e-7, 3e-7, 3e-7)?.typeBySides, 'equilateral');
+  assert.equal(solveTriangle('sss', 5, 5, 5.000001)?.typeBySides, 'isosceles');
 });

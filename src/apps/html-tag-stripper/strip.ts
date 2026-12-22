@@ -151,7 +151,8 @@ function extractHrefAttribute(attrsSlice: string): string | null {
   const len = attrsSlice.length;
 
   while (i < len) {
-    while (i < len && (isWhitespaceChar(attrsSlice[i]) || attrsSlice[i] === '/')) i++;
+    // A stray `>` (left over from a quoted attribute name) is skipped too, so the scan always advances.
+    while (i < len && (isWhitespaceChar(attrsSlice[i]) || '/>'.includes(attrsSlice[i]))) i++;
     if (i >= len) break;
 
     const nameStart = i;
@@ -200,6 +201,7 @@ function findClosingRawTag(
   input: string,
   startPos: number,
   tagName: string,
+  visited: Uint8Array,
 ): { start: number; end: number } | null {
   const len = input.length;
   const targetLen = tagName.length;
@@ -215,7 +217,7 @@ function findClosingRawTag(
       const maybeOpen = input.slice(lt + 1, lt + 1 + targetLen).toLowerCase();
       const afterOpen = input[lt + 1 + targetLen];
       if (maybeOpen === 'svg' && (afterOpen === undefined || isWhitespaceChar(afterOpen) || afterOpen === '>' || afterOpen === '/')) {
-        const closeBracket = findTagCloseBracket(input, lt + 1 + targetLen);
+        const closeBracket = findTagCloseBracket(input, lt + 1 + targetLen, visited);
         if (closeBracket !== -1) {
           const selfClosed = input[closeBracket - 1] === '/';
           if (!selfClosed) depth++;
@@ -230,15 +232,15 @@ function findClosingRawTag(
       if (candidate === tagName) {
         let p = lt + 2 + targetLen;
         if (p === len || isWhitespaceChar(input[p]) || input[p] === '>' || input[p] === '/') {
-          while (p < len && input[p] !== '>') p++;
-          if (p < len && input[p] === '>') {
-            depth--;
-            if (depth === 0) {
-              return { start: lt, end: p + 1 };
-            }
-            i = p + 1;
-            continue;
+          p = input.indexOf('>', p);
+          // No `>` left anywhere, so no later closing tag can complete either.
+          if (p === -1) return null;
+          depth--;
+          if (depth === 0) {
+            return { start: lt, end: p + 1 };
           }
+          i = p + 1;
+          continue;
         }
       }
     }
@@ -251,17 +253,20 @@ function findClosingRawTag(
 
 /**
  * Scans forward from inside a tag to its closing `>`, respecting quoted attributes.
+ *
+ * `visited` records unquoted positions already scanned. A later scan only reaches one if the
+ * earlier scan failed, so it can stop there: input with many unclosed tags stays linear.
  */
-function findTagCloseBracket(input: string, startPos: number): number {
+function findTagCloseBracket(input: string, startPos: number, visited: Uint8Array): number {
   const len = input.length;
   let pos = startPos;
   while (pos < len) {
+    if (visited[pos]) return -1;
+    visited[pos] = 1;
     const ch = input[pos];
     if (ch === '"' || ch === "'") {
-      const quote = ch;
-      pos++;
-      while (pos < len && input[pos] !== quote) pos++;
-      if (pos >= len) return -1;
+      pos = input.indexOf(ch, pos + 1);
+      if (pos === -1) return -1;
       pos++;
       continue;
     }
@@ -330,6 +335,7 @@ export function stripHtml(input: string, opts: StripHtmlOptions): StripHtmlResul
   const len = input.length;
   const out: string[] = [];
   const linkStack: (string | null)[] = [];
+  const visited = new Uint8Array(len);
   let tagsRemoved = 0;
   let i = 0;
   let textStart = 0;
@@ -381,7 +387,7 @@ export function stripHtml(input: string, opts: StripHtmlOptions): StripHtmlResul
 
     // 3. DOCTYPE / declaration / processing instruction: <!...> or <?...>
     if (input[lt + 1] === '!' || input[lt + 1] === '?') {
-      const closeBracket = findTagCloseBracket(input, lt + 2);
+      const closeBracket = findTagCloseBracket(input, lt + 2, visited);
       if (closeBracket !== -1) {
         flushText(lt);
         tagsRemoved++;
@@ -417,7 +423,7 @@ export function stripHtml(input: string, opts: StripHtmlOptions): StripHtmlResul
       continue;
     }
 
-    const closeBracket = findTagCloseBracket(input, nameEnd);
+    const closeBracket = findTagCloseBracket(input, nameEnd, visited);
     if (closeBracket === -1) {
       i = lt + 1;
       continue;
@@ -431,7 +437,7 @@ export function stripHtml(input: string, opts: StripHtmlOptions): StripHtmlResul
     const afterTag = closeBracket + 1;
 
     if (!isClosing && !selfClosing && opts.removeScriptsAndStyles && RAW_TEXT_TAGS.has(tagName)) {
-      const rawClose = findClosingRawTag(input, afterTag, tagName);
+      const rawClose = findClosingRawTag(input, afterTag, tagName, visited);
       if (rawClose) {
         tagsRemoved++;
         i = rawClose.end;
