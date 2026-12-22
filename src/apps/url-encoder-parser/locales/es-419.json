@@ -1,0 +1,64 @@
+{
+  "name": "Codificador y analizador de URL",
+  "title": "Codificar y decodificar URL y analizar query strings",
+  "summary": "Codifica o decodifica texto con percent-encoding e inspecciona o edita los parámetros de consulta de una URL de forma local.",
+  "description": "Codifica o decodifica componentes de URL y URI completas, con manejo opcional de + como espacio, o divide cualquier URL en sus partes y edita sus parámetros de consulta directamente en tu navegador.",
+  "keywords": "codificar url decodificar url encoder decoder percent encoding encodeURIComponent encodeURI analizador de query string parámetros uri",
+  "steps": [
+    "Elige Codificar / Decodificar para convertir texto normal o cadenas con percent-encoding, o selecciona Analizar y editar URL para inspeccionar una dirección web completa.",
+    "Elige entre encodeURIComponent para valores de parámetros y encodeURI para direcciones completas, y activa la decodificación de + como espacio para consultas tipo formulario.",
+    "Revisa el resultado decodificado, o agrega, edita y quita parámetros de consulta (incluidas claves duplicadas), y luego copia la URL reconstruida."
+  ],
+  "example": "Al analizar https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview se separan el protocolo https:, el host runlumi.app, el pathname /webapps/json-to-csv, el hash #preview y los parámetros decodificados lang=vi, q=chào bạn, tag=csv. Al reconstruirla se genera ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv.",
+  "faqs": [
+    {
+      "q": "¿Cuándo debo usar encodeURIComponent en lugar de encodeURI?",
+      "a": "Usa encodeURIComponent para un solo valor de consulta o segmento de ruta, para que los caracteres reservados como &, =, ?, / y # se codifiquen de forma segura. Usa encodeURI para una URL completa cuando quieras conservar esos separadores estructurales."
+    },
+    {
+      "q": "¿Por qué a veces al decodificar aparece un error de secuencia mal formada?",
+      "a": "El percent-encoding exige que cada % vaya seguido de dos dígitos hexadecimales que formen bytes UTF-8 válidos, como %C3%A0 para à. Un signo % suelto o una secuencia cortada como %E1%BA no se puede decodificar de forma segura."
+    },
+    {
+      "q": "¿Se conservan las claves de parámetros duplicadas al editar?",
+      "a": "Sí. Los parámetros se guardan como una lista ordenada de pares clave-valor y no como un objeto simple, así que las claves repetidas como tag=csv&tag=web se mantienen intactas al inspeccionar, editar y reconstruir la URL."
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "Codificar / Decodificar",
+    "modeParseUrl": "Analizar y editar URL",
+    "inputLabel": "Texto o URL de entrada",
+    "inputPlaceholder": "Pega un texto o una URL completa (https://...)",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "scopeLabel": "Alcance de la codificación",
+    "scopeComponent": "Componente (encodeURIComponent)",
+    "scopeUri": "URI completa (encodeURI)",
+    "plusAsSpace": "Decodificar + como espacio",
+    "encodedHeading": "Resultado codificado",
+    "decodedHeading": "Resultado decodificado",
+    "partsHeading": "Partes de la URL",
+    "partLabel": "Parte",
+    "valueLabel": "Valor",
+    "protocol": "Protocolo",
+    "host": "Host",
+    "pathname": "Ruta (pathname)",
+    "hash": "Hash",
+    "none": "(vacío)",
+    "paramsHeading": "Parámetros de consulta",
+    "paramKeyLabel": "Clave del parámetro",
+    "paramValueLabel": "Valor del parámetro",
+    "paramKeyPlaceholder": "clave",
+    "paramValuePlaceholder": "valor",
+    "addParam": "Agregar parámetro",
+    "removeParam": "Quitar",
+    "noParams": "Todavía no hay parámetros de consulta.",
+    "rebuiltHeading": "URL reconstruida",
+    "charCount": "caracteres",
+    "emptyPrompt": "Pega una URL completa o un texto arriba para empezar.",
+    "errorLimit": "La entrada supera el límite de 200,000 caracteres.",
+    "errorMalformed": "Se detectó un percent-encoding mal formado. Busca signos % sueltos o secuencias UTF-8 incompletas.",
+    "errorInvalidUrl": "URL no válida. Ingresa una dirección completa como https://example.com/page?x=1 o un host como example.com/page.",
+    "schemeAssumedNote": "No escribiste un esquema, así que se asumió https:// para analizar esta dirección."
+  }
+}

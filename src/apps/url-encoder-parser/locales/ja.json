@@ -1,0 +1,64 @@
+{
+  "name": "URL エンコード・デコードとクエリ解析",
+  "title": "URL エンコード・デコード＆クエリパラメータ解析ツール",
+  "summary": "テキストをパーセントエンコード・デコードし、URL のクエリパラメータをローカルで確認・編集します。",
+  "description": "URL の構成要素や URI 全体をエンコード・デコードできます（+ を空白に変換するオプション付き）。URL を分解して、クエリパラメータをブラウザ上で編集することもできます。",
+  "keywords": "url エンコード デコード パーセントエンコード encodeURIComponent encodeURI クエリ文字列 url パラメータ 解析 分解 uri",
+  "steps": [
+    "「エンコード・デコード」で生のテキストやパーセントエンコードされた文字列を変換するか、「URL を解析・編集」を選んで Web アドレス全体を確認します。",
+    "パラメータの値には encodeURIComponent、アドレス全体には encodeURI を選び、フォーム形式のクエリでは + を空白にデコードする設定を切り替えます。",
+    "デコード結果を確認するか、重複キーを含むクエリパラメータを追加・編集・削除して、再構築した URL をコピーします。"
+  ],
+  "example": "https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview を解析すると、プロトコル https:、ホスト runlumi.app、パス名 /webapps/json-to-csv、ハッシュ #preview、デコード済みパラメータ lang=vi、q=chào bạn、tag=csv に分解されます。再構築すると ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv になります。",
+  "faqs": [
+    {
+      "q": "encodeURI ではなく encodeURIComponent を使うのはどんなときですか？",
+      "a": "1つのクエリ値やパスのセグメントには encodeURIComponent を使うと、&、=、?、/、# などの予約文字が安全にエンコードされます。URL 全体で、こうした区切り文字をそのまま残したい場合は encodeURI を使います。"
+    },
+    {
+      "q": "デコードすると不正なシーケンスのエラーが出ることがあるのはなぜですか？",
+      "a": "パーセントエンコードでは、すべての % の後に16進数2桁が続き、有効な UTF-8 のバイト列になっている必要があります（à は %C3%A0）。余分な % 記号や、%E1%BA のように途中で切れたシーケンスは安全にデコードできません。"
+    },
+    {
+      "q": "編集しても、重複したクエリパラメータのキーは保持されますか？",
+      "a": "はい。パラメータは単純なオブジェクトではなく、キーと値の組の順序付きリストとして保持されます。そのため、tag=csv&tag=web のような繰り返しキーも、URL の確認、編集、再構築を通じてそのまま残ります。"
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "エンコード・デコード",
+    "modeParseUrl": "URL を解析・編集",
+    "inputLabel": "入力テキストまたは URL",
+    "inputPlaceholder": "テキストまたは完全な URL（https://...）を貼り付け",
+    "clear": "クリア",
+    "loadExample": "サンプルを読み込む",
+    "scopeLabel": "エンコードの範囲",
+    "scopeComponent": "構成要素（encodeURIComponent）",
+    "scopeUri": "URI 全体（encodeURI）",
+    "plusAsSpace": "+ を空白としてデコード",
+    "encodedHeading": "エンコード結果",
+    "decodedHeading": "デコード結果",
+    "partsHeading": "URL の構成",
+    "partLabel": "項目",
+    "valueLabel": "値",
+    "protocol": "プロトコル",
+    "host": "ホスト",
+    "pathname": "パス名",
+    "hash": "ハッシュ",
+    "none": "（なし）",
+    "paramsHeading": "クエリパラメータ",
+    "paramKeyLabel": "パラメータのキー",
+    "paramValueLabel": "パラメータの値",
+    "paramKeyPlaceholder": "キー",
+    "paramValuePlaceholder": "値",
+    "addParam": "パラメータを追加",
+    "removeParam": "削除",
+    "noParams": "クエリパラメータはまだありません。",
+    "rebuiltHeading": "再構築した URL",
+    "charCount": "文字",
+    "emptyPrompt": "上に完全な URL またはテキストを貼り付けて開始してください。",
+    "errorLimit": "入力が 200,000 文字の上限を超えています。",
+    "errorMalformed": "不正なパーセントエンコードが検出されました。余分な % 記号や不完全な UTF-8 シーケンスがないか確認してください。",
+    "errorInvalidUrl": "無効な URL です。https://example.com/page?x=1 のような完全なアドレス、または example.com/page のようなホストを入力してください。",
+    "schemeAssumedNote": "スキームが入力されていないため、https:// とみなしてこのアドレスを解析しました。"
+  }
+}

@@ -110,9 +110,7 @@ export type MortgagePayoffData = {
   yearlySchedule: YearlyRow[];
 };
 
-export type CalcResult =
-  | { ok: true; data: MortgagePayoffData }
-  | { ok: false; error: ErrorCode };
+export type CalcResult = { ok: true; data: MortgagePayoffData } | { ok: false; error: ErrorCode };
 
 export type CsvHeaders = {
   month: string;
@@ -174,11 +172,7 @@ function runAmortization(
     biweeklyMode: boolean;
   },
 ): ScheduleRun {
-  const basePaymentCents = computeBaseMonthlyPaymentCents(
-    principalCents,
-    monthlyRate,
-    termMonths,
-  );
+  const basePaymentCents = computeBaseMonthlyPaymentCents(principalCents, monthlyRate, termMonths);
   let balanceCents = principalCents;
   let totalInterestCents = 0;
   let totalExtraCents = 0;
@@ -187,8 +181,7 @@ function runAmortization(
 
   for (let month = 1; month <= termMonths && balanceCents > 0; month++) {
     const startingBalanceCents = balanceCents;
-    const interestCents =
-      monthlyRate === 0 ? 0 : Math.round(startingBalanceCents * monthlyRate);
+    const interestCents = monthlyRate === 0 ? 0 : Math.round(startingBalanceCents * monthlyRate);
 
     let scheduledExtraCents = extraOptions.extraMonthlyCents;
     if (extraOptions.extraYearlyCents > 0 && month % 12 === 0) {
@@ -327,16 +320,10 @@ function validateInput(input: MortgagePayoffInput): ErrorCode | null {
   if (nums.some((n) => typeof n !== 'number' || !Number.isFinite(n))) {
     return 'invalidNumber';
   }
-  if (
-    input.loanBalance < LIMITS.minLoanBalance ||
-    input.loanBalance > LIMITS.maxLoanBalance
-  ) {
+  if (input.loanBalance < LIMITS.minLoanBalance || input.loanBalance > LIMITS.maxLoanBalance) {
     return 'loanBalanceRange';
   }
-  if (
-    input.annualRatePct < LIMITS.minAnnualRatePct ||
-    input.annualRatePct > LIMITS.maxAnnualRatePct
-  ) {
+  if (input.annualRatePct < LIMITS.minAnnualRatePct || input.annualRatePct > LIMITS.maxAnnualRatePct) {
     return 'annualRateRange';
   }
   if (
@@ -346,22 +333,13 @@ function validateInput(input: MortgagePayoffInput): ErrorCode | null {
   ) {
     return 'remainingTermRange';
   }
-  if (
-    input.extraMonthly < LIMITS.minExtraMonthly ||
-    input.extraMonthly > LIMITS.maxExtraMonthly
-  ) {
+  if (input.extraMonthly < LIMITS.minExtraMonthly || input.extraMonthly > LIMITS.maxExtraMonthly) {
     return 'extraMonthlyRange';
   }
-  if (
-    input.extraYearly < LIMITS.minExtraYearly ||
-    input.extraYearly > LIMITS.maxExtraYearly
-  ) {
+  if (input.extraYearly < LIMITS.minExtraYearly || input.extraYearly > LIMITS.maxExtraYearly) {
     return 'extraYearlyRange';
   }
-  if (
-    input.extraOneTime < LIMITS.minExtraOneTime ||
-    input.extraOneTime > LIMITS.maxExtraOneTime
-  ) {
+  if (input.extraOneTime < LIMITS.minExtraOneTime || input.extraOneTime > LIMITS.maxExtraOneTime) {
     return 'extraOneTimeRange';
   }
   const termMonths = input.remainingTermYears * 12;
@@ -390,10 +368,7 @@ export function calculateMortgagePayoff(input: MortgagePayoffInput): CalcResult 
   const extraOneTimeCents = toCents(input.extraOneTime);
 
   const hasExtras =
-    extraMonthlyCents > 0 ||
-    extraYearlyCents > 0 ||
-    extraOneTimeCents > 0 ||
-    input.biweeklyMode;
+    extraMonthlyCents > 0 || extraYearlyCents > 0 || extraOneTimeCents > 0 || input.biweeklyMode;
 
   const standardRun = runAmortization(principalCents, monthlyRate, termMonths, {
     extraMonthlyCents: 0,
@@ -469,17 +444,32 @@ export function calculateMortgagePayoff(input: MortgagePayoffInput): CalcResult 
   };
 }
 
-function escapeCsvCell(value: string | number): string {
-  const str = String(value);
-  if (/[",\r\n]/.test(str)) {
-    return `"${str.replace(/"/g, '""')}"`;
+/** Field delimiter and decimal separator for the CSV. Spreadsheets that use ';' also expect decimal commas. */
+export type CsvLayout = {
+  delimiter: ',' | ';';
+  decimal: '.' | ',';
+};
+
+const COMMA_CSV_LAYOUT: CsvLayout = { delimiter: ',', decimal: '.' };
+
+function escapeCsvCell(value: string, delimiter: ',' | ';'): string {
+  if (value.includes(delimiter) || /["\r\n]/.test(value)) {
+    return `"${value.replace(/"/g, '""')}"`;
   }
-  return str;
+  return value;
 }
 
-export function buildScheduleCsv(rows: MonthlyRow[], headers: CsvHeaders): string {
+export function buildScheduleCsv(
+  rows: MonthlyRow[],
+  headers: CsvHeaders,
+  layout: CsvLayout = COMMA_CSV_LAYOUT,
+): string {
+  const money = (amount: number) => amount.toFixed(2).replace('.', layout.decimal);
+  const toLine = (cells: string[]) =>
+    cells.map((cell) => escapeCsvCell(cell, layout.delimiter)).join(layout.delimiter);
+
   const lines: string[] = [
-    [
+    toLine([
       headers.month,
       headers.year,
       headers.startingBalance,
@@ -489,26 +479,22 @@ export function buildScheduleCsv(rows: MonthlyRow[], headers: CsvHeaders): strin
       headers.principal,
       headers.interest,
       headers.endingBalance,
-    ]
-      .map(escapeCsvCell)
-      .join(','),
+    ]),
   ];
 
   for (const row of rows) {
     lines.push(
-      [
-        row.month,
-        row.year,
-        row.startingBalance.toFixed(2),
-        row.basePayment.toFixed(2),
-        row.extraPayment.toFixed(2),
-        row.totalPayment.toFixed(2),
-        row.principal.toFixed(2),
-        row.interest.toFixed(2),
-        row.endingBalance.toFixed(2),
-      ]
-        .map(escapeCsvCell)
-        .join(','),
+      toLine([
+        String(row.month),
+        String(row.year),
+        money(row.startingBalance),
+        money(row.basePayment),
+        money(row.extraPayment),
+        money(row.totalPayment),
+        money(row.principal),
+        money(row.interest),
+        money(row.endingBalance),
+      ]),
     );
   }
 
