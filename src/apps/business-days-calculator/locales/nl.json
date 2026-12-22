@@ -1,0 +1,63 @@
+{
+  "name": "Werkdagencalculator",
+  "title": "Werkdagen- en bedrijfsdagencalculator tussen twee datums",
+  "summary": "Tel werkdagen tussen datums of tel werkdagen op en af, met weekenden en feestdagen uitgesloten.",
+  "description": "Bereken werkdagen tussen twee kalenderdatums of zoek een doeldatum door werkdagen op te tellen of af te trekken, met aangepaste weekendinstellingen en uitgesloten feestdagen.",
+  "keywords": "werkdagen calculator werkdagen tussen twee datums bedrijfsdagen teller werkdagen tellen weekenden uitsluiten feestdagen werkdagen optellen aftrekken",
+  "steps": [
+    "Kies de modus Tellen tussen datums of Werkdagen optellen / aftrekken.",
+    "Voer de begindatum in samen met een einddatum (of het aantal werkdagen als verschil), kies het weekendschema en zet het meetellen van de einddatum aan als dat nodig is.",
+    "Voeg eigen feestdagen toe in het formaat JJJJ-MM-DD, bekijk het overzicht en kopieer de samenvatting."
+  ],
+  "example": "Werkdagen tellen van 2026-01-01 tot 2026-01-31 (inclusief) met een weekend van zaterdag en zondag en met 2026-01-01 als feestdag geeft 31 kalenderdagen, 9 weekenddagen en 1 uitgesloten feestdag, dus 21 werkdagen.",
+  "faqs": [
+    {
+      "q": "Wat is het verschil tussen een inclusieve en een exclusieve einddatum?",
+      "a": "Als Einddatum meetellen is aangevinkt, tellen zowel de begindatum als de einddatum mee (van maandag tot vrijdag zijn dat bijvoorbeeld 5 werkdagen). Als het vinkje weg is, telt de einddatum niet mee (van maandag tot vrijdag zijn dat 4 werkdagen), net als bij gebruikelijke verschillen in verstreken dagen."
+    },
+    {
+      "q": "Wat gebeurt er als een feestdag in het weekend valt?",
+      "a": "Feestdagen die op een ingestelde weekenddag vallen, tellen al mee als weekenddag en worden niet nog een keer afgetrokken bij de uitgesloten feestdagen."
+    },
+    {
+      "q": "Waarom gebruikt deze calculator UTC-kalenderrekenen?",
+      "a": "Met zuivere UTC-kalenderdagberekeningen voorkom je verschuivingen door tijdzones en fouten bij dagen van 23 of 25 uur door zomertijd. Onmogelijke datums zoals 2026-02-30 worden bovendien geweigerd."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Calculatormodus",
+    "modeCount": "Tellen tussen datums",
+    "modeAdd": "Werkdagen optellen / aftrekken",
+    "startDate": "Begindatum",
+    "endDate": "Einddatum",
+    "offsetDays": "Verschil in werkdagen",
+    "offsetHint": "Positief om op te tellen, negatief om af te trekken (-10,000 tot 10,000)",
+    "weekendPreset": "Weekendinstelling",
+    "weekendSatSun": "Zaterdag en zondag",
+    "weekendFriSat": "Vrijdag en zaterdag",
+    "weekendSunOnly": "Alleen zondag",
+    "inclusiveEndDate": "Einddatum meetellen",
+    "holidaysLabel": "Eigen feestdagen (JJJJ-MM-DD, één per regel)",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "Resultaat",
+    "businessDaysStat": "Werkdagen",
+    "targetDateStat": "Doeldatum",
+    "calendarDays": "Kalenderdagen",
+    "calendarDaysElapsed": "Verstreken kalenderdagen",
+    "weekendDays": "Weekenddagen",
+    "weekendDaysSkipped": "Overgeslagen weekenddagen",
+    "holidaysExcluded": "Uitgesloten feestdagen",
+    "holidaysSkipped": "Overgeslagen feestdagen",
+    "directionLabel": "Volgorde van de datums",
+    "directionForward": "Vooruit (begin naar eind)",
+    "directionReversed": "Omgekeerd (begin na eind)",
+    "directionSame": "Dezelfde datum",
+    "errorInvalidDate": "Voer geldige kalenderdatums in het formaat JJJJ-MM-DD in.",
+    "errorSpanTooLarge": "De periode mag niet langer zijn dan 40,000 kalenderdagen.",
+    "errorInvalidOffset": "Voer een geheel aantal werkdagen in tussen -10,000 en 10,000.",
+    "errorInvalidHolidays": "Ongeldige feestdagdatums genegeerd: {list}",
+    "errorTooManyHolidays": "Alleen de eerste 500 feestdagen worden toegepast.",
+    "summaryCountTitle": "Werkdagenberekening",
+    "summaryAddTitle": "Berekening van de doeldatum op werkdagen"
+  }
+}

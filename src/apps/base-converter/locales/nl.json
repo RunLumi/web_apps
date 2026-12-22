@@ -1,0 +1,81 @@
+{
+  "name": "Getalstelselomzetter",
+  "title": "Getalstelselomzetter: binair, octaal, decimaal, hexadecimaal en tweecomplement",
+  "summary": "Zet gehele getallen tot 512 bits om tussen binair, octaal, decimaal, hexadecimaal en eigen grondtallen (2–36), met exacte BigInt-rekenkunde en tweecomplementweergaven.",
+  "description": "Gratis omzetter voor getalstelsels die aan de clientkant draait, met exacte BigInt-rekenkunde zonder precisieverlies. Verwijdert de voorvoegsels 0b/0o/0x en scheidingstekens, groepeert de cijfers, toont tweecomplementbitpatronen met teken van 8, 16, 32 en 64 bits en geeft een voorbeeld van afdrukbare ASCII-tekens.",
+  "keywords": "omzetter getalstelsels binair octaal decimaal hexadecimaal grondtal omzetter tweecomplement bigint 8-bit 16-bit 32-bit 64-bit ascii",
+  "steps": [
+    "Kies het invoergrondtal (binair, octaal, decimaal, hexadecimaal of een eigen grondtal van 2 tot 36) en voer je geheel getal in. Voorvoegsels zoals 0x, 0b of 0o en scheidingstekens zoals spaties of underscores worden automatisch verwijderd.",
+    "Zet optioneel de cijfergroepering en de hoofdletters of kleine letters aan of uit, of schakel een eigen uitvoergrondtal tussen 2 en 36 in.",
+    "Bekijk de exacte BigInt-omzettingen voor alle grondtallen, controleer de tweecomplementbitpatronen met teken van 8, 16, 32 en 64 bits en het voorbeeld van afdrukbare ASCII, en kopieer elke uitvoer met één klik."
+  ],
+  "example": "Als je decimaal 255 omzet, krijg je binair 11111111 (gegroepeerd als 1111 1111), octaal 377 en hexadecimaal FF. In vast 8-bits tweecomplement stellen dezelfde bits 255 voor als byte zonder teken, of -1 als geheel getal met teken (0xFF).",
+  "faqs": [
+    {
+      "q": "Waarom vermijdt deze omzetter afrondingsfouten van drijvende komma bij enorme gehele getallen?",
+      "a": "Standaard JavaScript-getallen verliezen gehele precisie boven 2^53 - 1 (9,007,199,254,740,991). Deze tool gebruikt exacte BigInt-rekenkunde tot 512 bits, zodat gehele getallen van 64, 128, 256 en 512 bits worden omgezet zonder dat er ook maar één bit wordt afgerond."
+    },
+    {
+      "q": "Hoe stelt tweecomplement negatieve getallen voor?",
+      "a": "Bij een vaste breedte van N bits is de hoogste bit het tekenbit met waarde -2^(N-1). In 8-bits tweecomplement wordt -1 bijvoorbeeld opgeslagen als 11111111 (0xFF), precies hetzelfde bitpatroon als 255 zonder teken."
+    },
+    {
+      "q": "Kan ik voorvoegsels zoals 0xFF of getallen met underscores zoals 0b1010_1010 plakken?",
+      "a": "Ja. Spaties en underscores als scheidingsteken worden automatisch genegeerd. De voorvoegsels 0b, 0o en 0x worden verwijderd bij het bijbehorende grondtal, en als je ze in het decimale veld plakt, worden ze herkend en verwerkt als grondtal 2, 8 of 16."
+    }
+  ],
+  "ui": {
+    "inputBaseLabel": "Invoergrondtal",
+    "baseBinary": "Binair (2)",
+    "baseOctal": "Octaal (8)",
+    "baseDecimal": "Decimaal (10)",
+    "baseHex": "Hexadecimaal (16)",
+    "baseCustom": "Eigen (2–36)",
+    "customInputBaseLabel": "Invoergrondtal (2–36)",
+    "valueLabel": "Geheel getal",
+    "valuePlaceholder": "bijv. 255, 0xFF, 0b1010_1010 of -1",
+    "prefixHint": "Voorvoegsels 0b, 0o, 0x, spaties en underscores (_) worden automatisch verwijderd.",
+    "detectedBaseNote": "Voorvoegsel gedetecteerd: verwerkt als grondtal {base}.",
+    "presetsLabel": "Snelkeuzes",
+    "preset255": "255 (0xFF)",
+    "preset42": "42 (0x2A)",
+    "preset65535": "65535 (maximum van 16 bits)",
+    "presetInt32Max": "2147483647 (INT32-maximum)",
+    "presetNegOne": "-1 (met teken)",
+    "optionsHeading": "Weergaveopties",
+    "groupToggle": "Cijfers groeperen (4-bits nibbles, hex in blokken van 4, decimale komma's)",
+    "uppercaseToggle": "Hoofdletters (A–F, A–Z)",
+    "showCustomToggle": "Eigen uitvoergrondtal tonen",
+    "customOutputBaseLabel": "Eigen uitvoergrondtal (2–36)",
+    "resultHeading": "Omgezette waarden",
+    "bitLengthLabel": "Breedte van de absolute waarde",
+    "bitsUnit": "bits",
+    "colBase": "Grondtal",
+    "colValue": "Waarde",
+    "colAction": "Actie",
+    "rowBinary": "Binair (2)",
+    "rowOctal": "Octaal (8)",
+    "rowDecimal": "Decimaal (10)",
+    "rowHex": "Hexadecimaal (16)",
+    "rowCustom": "Grondtal {base}",
+    "twosHeading": "Met teken / tweecomplement",
+    "twosNote": "Bitpatronen met vaste breedte lezen dezelfde bits als getal zonder teken of als tweecomplement met teken.",
+    "colWidth": "Breedte",
+    "colUnsigned": "Zonder teken",
+    "colSigned": "Met teken",
+    "colBits": "Bitpatroon",
+    "colHex": "Hex",
+    "widthLabel": "{bits}-bits",
+    "overflowLabel": "Buiten bereik",
+    "asciiHeading": "ASCII- / UTF-8-voorbeeld",
+    "asciiCharLabel": "Teken",
+    "asciiSpaceLabel": "Spatie",
+    "asciiCodeLabel": "Codepunt / UTF-8",
+    "asciiOutOfRange": "Buiten het bereik van afdrukbare ASCII (32–126).",
+    "errorEmpty": "Voer een geheel getal in om het tussen grondtallen om te zetten.",
+    "errorInvalidBase": "Kies een geheel grondtal tussen 2 en 36.",
+    "errorInvalidDigit": "Ongeldig cijfer voor het gekozen grondtal: {detail}.",
+    "errorTooLong": "De invoer overschrijdt de maximale lengte van {max} tekens.",
+    "errorTooLarge": "De absolute waarde overschrijdt de ondersteunde BigInt-limiet van {max} bits."
+  }
+}

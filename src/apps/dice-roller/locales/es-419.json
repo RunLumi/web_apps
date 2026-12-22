@@ -1,0 +1,52 @@
+{
+  "name": "Lanzador de dados poliédricos para RPG",
+  "title": "Lanzador de dados poliédricos para RPG (d4–d100, modificadores e historial)",
+  "summary": "Lanza dados de d4 a d100 con reglas de conservar el mayor o el menor (kh/kl), modificadores, probabilidades exactas e historial de la sesión.",
+  "description": "Lanzador de dados para RPG gratuito en el navegador, con aleatoriedad de Web Crypto. Lanza d4, d6, d8, d10, d12, d20 o d100, o usa notación personalizada como 4d6kh3 o 2d20kh1+5, con fichas individuales de cada dado, estadísticas exactas de mínimo, máximo y promedio, e historial de tiradas en memoria.",
+  "keywords": "lanzador de dados rpg dados poliédricos dnd d4 d6 d8 d10 d12 d20 d100 ventaja desventaja 4d6kh3 aleatorio tirar dados",
+  "steps": [
+    "Haz clic en cualquier botón rápido de dado (d4–d100) para una tirada instantánea, o elige un preajuste como 4d6kh3 o 2d20kh1.",
+    "Escribe una expresión de dados personalizada con modificadores o reglas de conservación (por ejemplo, 2d20kh1+5 o 1d20+1d4-2) y presiona Lanzar dados.",
+    "Revisa el total, las fichas de los dados conservados y descartados, los valores exactos de mínimo, máximo y promedio, copia el resumen o consulta hasta 20 tiradas recientes en el historial de la sesión."
+  ],
+  "example": "Al lanzar 4d6kh3 salen [6, 4, 2, 5]: se descarta el dado más bajo (2) y quedan 6 + 5 + 4 = 15 (mínimo 3, máximo 18, promedio exacto 12.245). Al lanzar 2d20kh1+5 con [14, 7] se conserva el 14 y se suma 5 para dar 19 (mínimo 6, máximo 25, promedio exacto 18.825).",
+  "faqs": [
+    {
+      "q": "¿Cómo garantiza este lanzador tiradas justas y sin sesgo?",
+      "a": "Todas las tiradas usan la API Web Crypto de tu navegador (crypto.getRandomValues), con muestreo por rechazo para que cada cara de 1 a N tenga exactamente la misma probabilidad, sin sesgo por módulo y sin llamadas a un servidor."
+    },
+    {
+      "q": "¿Qué sintaxis de notación es compatible?",
+      "a": "Puedes combinar hasta 20 términos con + o −: dados estándar como 2d6 o d100, conservar el mayor (kh) como 4d6kh3 o 2d20kh1 (ventaja), conservar el menor (kl) como 2d20kl1 (desventaja), y modificadores fijos como +5 o -2. Los límites son de 1 a 100 dados por término y de 2 a 10,000 caras."
+    },
+    {
+      "q": "¿Se guarda o se envía a algún lugar el historial de tiradas?",
+      "a": "No. Hasta 20 tiradas recientes se guardan solo en la memoria de la pestaña de tu navegador y desaparecen al recargar la página o al presionar Borrar historial. No se guarda nada en localStorage ni se envía por la red."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Tirada rápida",
+    "expressionLabel": "Expresión de dados",
+    "expressionPlaceholder": "p. ej. 2d20kh1+5",
+    "expressionHint": "Admite NdS, kh/kl (conservar el mayor o el menor) y modificadores +/-.",
+    "presetsLabel": "Preajustes",
+    "rollButton": "Lanzar dados",
+    "clearHistoryButton": "Borrar historial",
+    "resultHeading": "Resultado de la tirada",
+    "totalLabel": "Total",
+    "breakdownLabel": "Desglose de dados",
+    "keptDie": "conservado",
+    "droppedDie": "descartado",
+    "minLabel": "Mín",
+    "maxLabel": "Máx",
+    "avgLabel": "Prom",
+    "historyHeading": "Historial de tiradas",
+    "historyExpression": "Expresión",
+    "historyBreakdown": "Tiradas",
+    "historyTotal": "Total",
+    "historyEmpty": "Todavía no hay tiradas. Haz clic en Lanzar dados o en un botón de dado rápido para empezar.",
+    "errorInvalid": "Ingresa una notación de dados válida (de 1 a 100 dados por término, de 2 a 10,000 caras, hasta 20 términos y un número de conservados que no supere los dados lanzados).",
+    "copySummary": "{expr} = {total} ({breakdown}) | mín {min}, máx {max}, prom {avg}",
+    "readyToRoll": "Haz clic en Lanzar dados para ver el valor de cada dado."
+  }
+}

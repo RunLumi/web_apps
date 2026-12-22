@@ -157,6 +157,25 @@ test('parseSymbolic handles ls -l uppercase S/T, 9-char strings, and chmod claus
   if (!bad3.ok) assert.equal(bad3.error, 'invalid-format');
 });
 
+test('symbolic X adds execute for directories and only for files that already have one', () => {
+  // GNU chmod: X sets execute when the target is a directory or already has an execute bit.
+  const dir = parseSymbolic('a+X', numericToMode(0o644), 'directory');
+  if (!dir.ok) assert.fail(dir.error);
+  assert.equal(modeToNumeric(dir.data.mode), 0o755);
+
+  const plainFile = parseSymbolic('a+X', numericToMode(0o644), 'file');
+  if (!plainFile.ok) assert.fail(plainFile.error);
+  assert.equal(modeToNumeric(plainFile.data.mode), 0o644);
+
+  const execFile = parseSymbolic('a+X', numericToMode(0o744), 'file');
+  if (!execFile.ok) assert.fail(execFile.error);
+  assert.equal(modeToNumeric(execFile.data.mode), 0o755);
+
+  const setDir = parseSymbolic('=X', numericToMode(0o600), 'directory');
+  if (!setDir.ok) assert.fail(setDir.error);
+  assert.equal(modeToNumeric(setDir.data.mode), 0o111);
+});
+
 test('simulateUmask matches POSIX bitwise masking including edge cases', () => {
   assert.deepEqual([...UMASK_PRESETS], ['022', '002', '027', '077']);
 

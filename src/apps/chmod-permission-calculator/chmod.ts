@@ -354,6 +354,7 @@ function applyClauseOperator(
 export function parseSymbolic(
   input: string,
   baseMode?: PermissionMode,
+  fileType: FileType = 'file',
 ): Result<ParsedSymbolic, SymbolicErrorCode> {
   const trimmed = input.trim();
   if (!trimmed) {
@@ -367,7 +368,9 @@ export function parseSymbolic(
 
   const clauses = trimmed.split(',');
   const base = baseMode ? cloneMode(baseMode) : numericToMode(0);
-  const baseExec = base.owner.execute || base.group.execute || base.others.execute;
+  // X adds execute for directories, and for files that already have an execute bit (GNU chmod).
+  const baseExec =
+    fileType === 'directory' || base.owner.execute || base.group.execute || base.others.execute;
   let current = cloneMode(base);
 
   for (const rawClause of clauses) {

@@ -1,0 +1,52 @@
+{
+  "name": "Poliedrische dobbelsteenroller voor RPG",
+  "title": "Poliedrische dobbelsteenroller voor RPG (d4–d100, modifiers en geschiedenis)",
+  "summary": "Gooi d4 tot d100 met behoud van hoogste of laagste (kh/kl), modifiers, exacte kansen en sessiegeschiedenis.",
+  "description": "Gratis rollenspel-dobbelsteenroller in de browser, met willekeur uit Web Crypto. Gooi d4, d6, d8, d10, d12, d20 of d100, of gebruik eigen notatie zoals 4d6kh3 of 2d20kh1+5, met losse dobbelsteenchips, exacte statistieken voor minimum, maximum en gemiddelde en een geschiedenis van worpen in het geheugen.",
+  "keywords": "dobbelsteenroller rpg rollenspel poliedrische dobbelstenen dnd d4 d6 d8 d10 d12 d20 d100 voordeel nadeel 4d6kh3 willekeurig dobbelen",
+  "steps": [
+    "Klik op een snelle dobbelsteenknop (d4–d100) voor een directe worp, of kies een voorinstelling zoals 4d6kh3 of 2d20kh1.",
+    "Typ een eigen dobbelsteenexpressie met modifiers of behoudregels (bijvoorbeeld 2d20kh1+5 of 1d20+1d4-2) en druk op Gooi de dobbelstenen.",
+    "Bekijk het totaal, de chips van behouden en weggegooide dobbelstenen, de exacte minimum-, maximum- en gemiddelde waarden, kopieer de samenvatting of bekijk tot 20 recente worpen in je sessiegeschiedenis."
+  ],
+  "example": "Met 4d6kh3 krijg je [6, 4, 2, 5]: de laagste worp (2) wordt weggegooid, wat 6 + 5 + 4 = 15 oplevert (minimum 3, maximum 18, exact gemiddelde 12.245). Met 2d20kh1+5 en [14, 7] wordt 14 behouden en komt er 5 bij, dus 19 (minimum 6, maximum 25, exact gemiddelde 18.825).",
+  "faqs": [
+    {
+      "q": "Hoe garandeert deze roller eerlijke, onbevooroordeelde worpen?",
+      "a": "Alle worpen gebruiken de cryptografisch veilige Web Crypto API van je browser (crypto.getRandomValues), met rejection sampling zodat elk vlak van 1 tot N exact dezelfde kans heeft, zonder modulo-bias en zonder serveraanroepen."
+    },
+    {
+      "q": "Welke notatiesyntaxis wordt ondersteund?",
+      "a": "Je kunt tot 20 termen combineren met + of −: standaarddobbelstenen zoals 2d6 of d100, behoud van de hoogste (kh) zoals 4d6kh3 of 2d20kh1 (voordeel), behoud van de laagste (kl) zoals 2d20kl1 (nadeel) en vaste modifiers zoals +5 of -2. De limieten zijn 1 tot 100 dobbelstenen per term en 2 tot 10,000 zijden."
+    },
+    {
+      "q": "Wordt mijn worpengeschiedenis opgeslagen of ergens naartoe gestuurd?",
+      "a": "Nee. Tot 20 recente worpen worden alleen in het geheugen van je browsertabblad bewaard en verdwijnen bij het herladen van de pagina of wanneer je op Geschiedenis wissen klikt. Er wordt niets opgeslagen in localStorage en niets over het netwerk verstuurd."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Snelle worp",
+    "expressionLabel": "Dobbelsteenexpressie",
+    "expressionPlaceholder": "bijv. 2d20kh1+5",
+    "expressionHint": "Ondersteunt NdS, kh/kl (hoogste of laagste behouden) en +/- modifiers.",
+    "presetsLabel": "Voorinstellingen",
+    "rollButton": "Gooi de dobbelstenen",
+    "clearHistoryButton": "Geschiedenis wissen",
+    "resultHeading": "Worpresultaat",
+    "totalLabel": "Totaal",
+    "breakdownLabel": "Dobbelsteenoverzicht",
+    "keptDie": "behouden",
+    "droppedDie": "weggegooid",
+    "minLabel": "Min",
+    "maxLabel": "Max",
+    "avgLabel": "Gem",
+    "historyHeading": "Worpgeschiedenis",
+    "historyExpression": "Expressie",
+    "historyBreakdown": "Worpen",
+    "historyTotal": "Totaal",
+    "historyEmpty": "Nog geen worpen. Klik op Gooi de dobbelstenen of op een snelle dobbelsteenknop om te beginnen.",
+    "errorInvalid": "Voer een geldige dobbelsteennotatie in (1 tot 100 dobbelstenen per term, 2 tot 10,000 zijden, maximaal 20 termen, en het aantal behouden dobbelstenen mag het aantal geworpen dobbelstenen niet overschrijden).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, max {max}, gem {avg}",
+    "readyToRoll": "Klik op Gooi de dobbelstenen om de waarde van elke dobbelsteen te zien."
+  }
+}

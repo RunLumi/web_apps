@@ -205,7 +205,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const handleSymbolicChange = (value: string): void => {
     setSymbolicText(value);
-    const res = parseSymbolic(value, mode);
+    const res = parseSymbolic(value, mode, fileType);
     if (!res.ok) {
       setSymbolicError(res.error);
       return;

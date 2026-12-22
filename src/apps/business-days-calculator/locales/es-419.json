@@ -1,0 +1,63 @@
+{
+  "name": "Calculadora de días hábiles",
+  "title": "Calculadora de días hábiles y laborables entre dos fechas",
+  "summary": "Cuenta días laborables entre fechas o suma y resta días hábiles, excluyendo fines de semana y feriados.",
+  "description": "Calcula los días laborables y hábiles entre dos fechas del calendario o encuentra una fecha objetivo sumando o restando días hábiles, con preajustes de fin de semana personalizados y exclusión de feriados.",
+  "keywords": "calculadora de días hábiles calculadora de días laborables días entre dos fechas contador de días hábiles excluir fines de semana feriados sumar días hábiles",
+  "steps": [
+    "Elige el modo Contar entre fechas o Sumar / restar días hábiles.",
+    "Ingresa la fecha de inicio junto con una fecha de fin (o el desplazamiento en días hábiles), elige el calendario de fin de semana y activa la inclusión de la fecha de fin si lo necesitas.",
+    "Agrega las fechas de feriados personalizados en formato AAAA-MM-DD, revisa el desglose y copia el resumen."
+  ],
+  "example": "Contar días hábiles del 2026-01-01 al 2026-01-31 (incluyendo ambas fechas) con fin de semana sábado y domingo y con el 2026-01-01 registrado como feriado da 31 días calendario, 9 días de fin de semana y 1 feriado excluido, lo que deja 21 días hábiles.",
+  "faqs": [
+    {
+      "q": "¿Cuál es la diferencia entre fechas de fin incluidas y excluidas?",
+      "a": "Cuando marcas Incluir fecha de fin, se cuentan tanto la fecha de inicio como la de fin (por ejemplo, de lunes a viernes son 5 días hábiles). Si la desmarcas, la fecha de fin no se cuenta (de lunes a viernes son 4 días hábiles), igual que en las diferencias habituales de días transcurridos."
+    },
+    {
+      "q": "¿Qué pasa si un feriado cae en fin de semana?",
+      "a": "Los feriados que caen en un día de fin de semana programado ya se cuentan como días de fin de semana y no se restan otra vez en los feriados excluidos."
+    },
+    {
+      "q": "¿Por qué esta calculadora usa aritmética de calendario en UTC?",
+      "a": "Usar solo el cálculo de días del calendario en UTC evita los cambios por zona horaria y los errores de días de 23 o 25 horas por el horario de verano, y además rechaza fechas imposibles como 2026-02-30."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de la calculadora",
+    "modeCount": "Contar entre fechas",
+    "modeAdd": "Sumar / restar días hábiles",
+    "startDate": "Fecha de inicio",
+    "endDate": "Fecha de fin",
+    "offsetDays": "Desplazamiento en días hábiles",
+    "offsetHint": "Positivo para sumar, negativo para restar (-10,000 a 10,000)",
+    "weekendPreset": "Preajuste de fin de semana",
+    "weekendSatSun": "Sábado y domingo",
+    "weekendFriSat": "Viernes y sábado",
+    "weekendSunOnly": "Solo domingo",
+    "inclusiveEndDate": "Incluir fecha de fin",
+    "holidaysLabel": "Feriados personalizados (AAAA-MM-DD, uno por línea)",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "Resultado",
+    "businessDaysStat": "Días hábiles",
+    "targetDateStat": "Fecha objetivo",
+    "calendarDays": "Días calendario",
+    "calendarDaysElapsed": "Días calendario transcurridos",
+    "weekendDays": "Días de fin de semana",
+    "weekendDaysSkipped": "Días de fin de semana omitidos",
+    "holidaysExcluded": "Feriados excluidos",
+    "holidaysSkipped": "Feriados omitidos",
+    "directionLabel": "Orden de las fechas",
+    "directionForward": "Hacia adelante (inicio a fin)",
+    "directionReversed": "Invertido (inicio posterior al fin)",
+    "directionSame": "Misma fecha",
+    "errorInvalidDate": "Ingresa fechas de calendario válidas en formato AAAA-MM-DD.",
+    "errorSpanTooLarge": "El intervalo de fechas no puede superar los 40,000 días calendario.",
+    "errorInvalidOffset": "Ingresa un número entero de días hábiles entre -10,000 y 10,000.",
+    "errorInvalidHolidays": "Se ignoraron las fechas de feriado no válidas: {list}",
+    "errorTooManyHolidays": "Solo se aplican las primeras 500 entradas de feriados.",
+    "summaryCountTitle": "Cálculo de días hábiles",
+    "summaryAddTitle": "Cálculo de la fecha hábil objetivo"
+  }
+}
