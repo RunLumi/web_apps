@@ -14,6 +14,7 @@ export default function App({ ui, common }: AppProps) {
   const [approved, setApproved] = useState(false);
   const [fileError, setFileError] = useState(false);
   const reviewId = useId();
+  const errorId = useId();
 
   const out = useMemo(() => {
     if (!source.trim()) return null;
@@ -75,7 +76,13 @@ export default function App({ ui, common }: AppProps) {
         </label>
         <label>
           {ui.offsetLabel}
-          <input type="number" value={offset} onChange={(e) => changeOffset(e.target.value)} />
+          <input
+            type="number"
+            value={offset}
+            aria-invalid={out === 'offset'}
+            aria-describedby={out === 'offset' ? errorId : undefined}
+            onChange={(e) => changeOffset(e.target.value)}
+          />
         </label>
         <div className="actions">
           {[-500, 0, 500].map((v) => (
@@ -92,7 +99,9 @@ export default function App({ ui, common }: AppProps) {
           {fileError ? (
             <p role="alert">{ui.errorFile}</p>
           ) : typeof out === 'string' ? (
-            <p role="alert">{errors[out] || errors.format}</p>
+            <p id={out === 'offset' ? errorId : undefined} role="alert">
+              {errors[out] || errors.format}
+            </p>
           ) : (
             result && (
               <p className="meta">

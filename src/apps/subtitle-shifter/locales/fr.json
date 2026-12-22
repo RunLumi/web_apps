@@ -1,0 +1,38 @@
+{
+  "name": "Décalage de sous-titres",
+  "title": "Décaler la synchronisation SRT en millisecondes",
+  "summary": "Avancez ou retardez chaque sous-titre en une seule opération.",
+  "description": "Corrigez un décalage constant dans un fichier SRT. Prévisualisez les nouveaux débuts et fins, puis téléchargez les sous-titres décalés.",
+  "keywords": "srt sous-titres synchronisation décalage retard avance captions films timing",
+  "steps": [
+    "Ouvrez un fichier SRT en UTF-8 de 1\u00a0Mo maximum ou collez son contenu.",
+    "Saisissez un décalage signé en millisecondes. Une valeur négative affiche les sous-titres plus tôt.",
+    "Vérifiez les sous-titres supprimés ou raccourcis, téléchargez le SRT et contrôlez-le avec la vidéo."
+  ],
+  "example": "Si un sous-titre commence à 00:00:03,250 mais que la parole commence à 00:00:02,500, saisissez −750\u00a0ms. Chaque sous-titre avance de 0,75 seconde.",
+  "faqs": [
+    {
+      "q": "Que se passe-t-il si un sous-titre passe avant zéro\u00a0?",
+      "a": "Un sous-titre qui franchit zéro commence à zéro. Les sous-titres qui se terminent à zéro ou avant sont retirés et comptés. Cet outil ne peut pas corriger un décalage qui augmente avec le temps."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Bonjour.",
+    "sampleLine2": "On y va\u00a0?",
+    "errorOffset": "Saisissez un nombre entier de millisecondes compris entre ±24\u00a0heures.",
+    "errorSize": "La limite de 1\u00a0Mo a été dépassée.",
+    "errorFormat": "Vérifiez les horodatages SRT, l’ordre des sous-titres et les lignes vides.",
+    "errorFile": "Choisissez un fichier UTF-8 de 1\u00a0Mo maximum.",
+    "openSrt": "Ouvrir un SRT",
+    "subtitleText": "Texte des sous-titres",
+    "offsetLabel": "Décalage (ms)",
+    "shiftedHeading": "Sous-titres décalés",
+    "cues": "Sous-titres",
+    "removed": "Supprimés",
+    "clipped": "Raccourcis",
+    "review": "Modifications au début de la vidéo",
+    "dropped": "Supprimé",
+    "approve": "Appliquer ces modifications au fichier téléchargé",
+    "empty": "Aucun sous-titre ne reste. Réduisez le décalage négatif."
+  }
+}

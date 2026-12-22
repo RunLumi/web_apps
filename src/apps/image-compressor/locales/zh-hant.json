@@ -1,0 +1,38 @@
+{
+  "name": "圖片壓縮器",
+  "title": "在瀏覽器中把圖片壓縮為 JPEG 或 WebP，無需上傳",
+  "summary": "調整照片的最長邊並縮小檔案大小，方便分享。",
+  "description": "將 JPEG、PNG 或 WebP 圖片轉換為更小的檔案。調整最長邊與品質，下載前比較檔案大小。",
+  "keywords": "jpeg jpg 照片 圖片 壓縮 檔案大小 縮小 調整尺寸 png webp 轉換",
+  "steps": [
+    "選擇不超過 20 MB、2400 萬像素的靜態圖片。",
+    "設定最長邊的像素值，並選擇 JPEG 或 WebP。",
+    "檢查預覽與位元組數，滿意後下載新檔案。"
+  ],
+  "example": "一張 4032 × 3024 的照片設定 1600 px 上限後會變成 1600 × 1200。原圖較小時會保留原尺寸。",
+  "faqs": [
+    {
+      "q": "為什麼檔案變大了？",
+      "a": "重新編碼已高度壓縮的圖片，可能會讓檔案變大。可以嘗試降低品質或縮小最長邊。JPEG 會把透明區域填成白色。動態圖會失去動態效果。"
+    }
+  ],
+  "ui": {
+    "errorFormat": "請選擇不超過 20 MB 的 JPEG、PNG 或 WebP 圖片。",
+    "errorEncode": "無法編碼此圖片。請嘗試 JPEG 輸出或縮小最長邊。",
+    "errorEdge": "請輸入 1 到 8192 之間的整數。",
+    "errorMegapixels": "此照片超過 2400 萬像素。請選擇較小的照片。",
+    "dropPrompt": "將照片拖放到這裡",
+    "replaceImage": "更換圖片",
+    "chooseImage": "選擇圖片",
+    "longestSide": "最長邊（px）",
+    "output": "輸出格式",
+    "quality": "品質",
+    "preview": "預覽",
+    "outputAlt": "輸出預覽",
+    "noSaving": "未減少檔案大小",
+    "downloadImage": "下載圖片",
+    "clear": "清除",
+    "processing": "處理中…",
+    "emptyPrompt": "請選擇一張照片開始"
+  }
+}
