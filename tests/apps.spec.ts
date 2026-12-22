@@ -99,17 +99,17 @@ test('keyboard search in Vietnamese works at 320px with forced colors', async ({
   await page.keyboard.press('/');
   await page.keyboard.type('phu de');
   await expect(page.locator('.card h2').first()).toHaveText('Chỉnh giờ phụ đề');
-  await page.locator('summary').focus();
+  await page.locator('.mobile-categories summary').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.mobile-categories nav')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('summary')).toBeFocused();
+  await expect(page.locator('.mobile-categories summary')).toBeFocused();
   await expect(page.locator('.mobile-categories nav')).toBeHidden();
 });
 test('mobile categories and cross-category search lazy-load the matching catalog', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await open(page);
-  await page.locator('summary').click();
+  await page.locator('.mobile-categories summary').click();
   await page.locator('.mobile-categories').getByRole('link', { name: 'Images & graphics', exact: true }).click();
   await expect(page).toHaveURL(/\/category\/images$/);
   await page.getByRole('searchbox').fill('pour-over coffee');
