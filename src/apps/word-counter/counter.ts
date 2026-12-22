@@ -195,7 +195,10 @@ const DECIMAL_PATTERN = /(\p{N})\.(\p{N})/gu;
 const WORD_PATTERN = /(?:\p{N}+(?:[.,]\p{N}+)+|[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*)/gu;
 const HAS_ALNUM_PATTERN = /[\p{L}\p{N}]/u;
 const WHITESPACE_ONLY_PATTERN = /^\s+$/u;
-const SENTENCE_TERMINATOR_PATTERN = /[.!?…]+["'”’)\]]*/g;
+// Full-width terminators (。！？) end Chinese and Japanese sentences.
+const SENTENCE_TERMINATOR_PATTERN = /[.!?…。！？]+["'”’)\]」』]*/g;
+const NO_SPACE_SCRIPT_PATTERN =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 
 const encoder = new TextEncoder();
 
@@ -234,11 +237,30 @@ export function countCharacters(text: string): {
   };
 }
 
+const wordSegmenter: Intl.Segmenter | null =
+  typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, { granularity: 'word' })
+    : null;
+
+/**
+ * Chinese, Japanese and Thai write words without spaces, so a run of those
+ * characters is split with the dictionary-based word segmenter. Other tokens
+ * keep the regex result unchanged, so spaced languages count as before.
+ */
+function splitUnspacedRun(token: string): string[] {
+  if (!wordSegmenter || !NO_SPACE_SCRIPT_PATTERN.test(token)) return [token];
+  const words: string[] = [];
+  for (const part of wordSegmenter.segment(token)) {
+    if (part.isWordLike) words.push(part.segment);
+  }
+  return words;
+}
+
 export function extractWords(text: string): string[] {
   if (!text) return [];
   const normalized = text.normalize('NFC');
   const matches = normalized.match(WORD_PATTERN);
-  return matches ? matches : [];
+  return matches ? matches.flatMap(splitUnspacedRun) : [];
 }
 
 function maskNonSentenceDots(text: string): string {

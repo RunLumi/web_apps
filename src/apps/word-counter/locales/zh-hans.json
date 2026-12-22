@@ -1,0 +1,67 @@
+{
+  "name": "字数、字符与句子统计器",
+  "title": "在线字数统计工具：实时统计字符、句子、段落与关键词密度",
+  "summary": "离线统计 Unicode 词数、字符数、UTF-8 字节数、句子数、段落数、阅读时间、各平台字符上限和高频关键词。",
+  "description": "在浏览器中实时分析文字，按 Unicode 统计词数、字符数（按可见字形计算）、UTF-8 字节数、句子数和段落数，并显示阅读时间、朗读时间、SEO 与社交平台字符上限，以及前 10 个关键词的密度。",
+  "keywords": "字数统计 在线字数统计 字符数统计 字数统计工具 句子数统计 段落数统计 UTF-8字节数 阅读时间 关键词密度 SEO字数限制 Meta描述长度 字数计算器",
+  "steps": [
+    "粘贴或输入最多 500,000 个字符的文本，也可以点击“加载示例”，立即查看统计结果。",
+    "实时查看词数、字符数、句子数、段落数、UTF-8 字节数、阅读时间和朗读时间，并参考各平台字符上限的进度条。",
+    "在关键词密度表中切换是否忽略英文停用词，或点击“复制统计数据”，分享简洁的统计摘要。"
+  ],
+  "example": "分析“Dr. Smith paid $3.14 for coffee and coffee today. Coffee helps.”得到 11 个词（9 个不重复词）、2 个句子（已忽略“Dr.”和“3.14”）、63 个字符（含空格）、53 个字符（不含空格）、63 个 UTF-8 字节，以及 1 个高频关键词（已忽略停用词）：“coffee”（出现 3 次，占 27.3%）。它还超出了 60 字符的 Meta 标题字数上限 3 个字符。",
+  "faqs": [
+    {
+      "q": "计数器如何避免把缩写和小数误判为句子结尾？",
+      "a": "在按句号、感叹号、问号或省略号切分句子之前，分析器会先屏蔽小数（如 3.14）和常见缩写（如 Mr.、Dr.、e.g.、i.e.、a.m. 和 p.m.）中的点号。这样，句中的称谓、引用和价格就不会虚增句子数。"
+    },
+    {
+      "q": "为什么 UTF-8 字节数可能比字符数多？",
+      "a": "在 UTF-8 中，标准 ASCII 字母各占 1 个字节，带重音符号的字母（如越南语或法语字母）占 2 到 3 个字节，表情符号通常占 4 个或更多字节。字符数通过 Intl.Segmenter 统计可见的字形，因此一个家庭组合表情符号只计为 1 个字符；而 UTF-8 字节数反映的是实际存储或网络传输的数据量。"
+    },
+    {
+      "q": "关键词密度衡量什么？为什么要切换停用词？",
+      "a": "关键词密度以百分比显示每个词在总词数中所占的比例（最多列出前 10 个词）。忽略 “the”、“and”、“is” 和 “of” 等常见英文停用词后，能突出体现文章主题的关键词；关闭该选项则会显示草稿中每个词的原始出现频率。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "你的文本",
+    "wordsUnit": "词",
+    "placeholder": "在此输入或粘贴文本…",
+    "loadSample": "加载示例",
+    "clear": "清除",
+    "copyStats": "复制统计数据",
+    "errorLimit": "文本超出 500,000 字符的上限，请缩短输入内容后继续。",
+    "overviewHeading": "文本统计",
+    "words": "词数",
+    "characters": "字符数",
+    "charsWithSpaces": "字符数（含空格）",
+    "sentences": "句子数",
+    "paragraphs": "段落数",
+    "charsWithoutSpaces": "字符数（不含空格）",
+    "bytesUtf8": "UTF-8 字节数",
+    "lines": "行数（非空行 / 总行数）",
+    "uniqueWords": "不重复词数",
+    "avgWordLength": "平均词长",
+    "avgWordsPerSentence": "平均每句词数",
+    "longestWord": "最长词",
+    "readingTime": "阅读时间（每分钟 200 词）",
+    "speakingTime": "朗读时间（每分钟 130 词）",
+    "minShort": "分钟",
+    "secShort": "秒",
+    "limitsHeading": "各平台字符上限",
+    "platformMetaTitle": "Meta 标题",
+    "platformMetaDescription": "Meta 描述",
+    "platformSms": "SMS",
+    "platformX": "X / Twitter",
+    "platformLinkedin": "LinkedIn 帖子",
+    "charsLeft": "字剩余",
+    "charsOver": "字超限",
+    "keywordsHeading": "前 10 个关键词密度",
+    "ignoreStopWords": "忽略英文停用词",
+    "noKeywords": "输入包含词语的文本，即可查看关键词密度。",
+    "colWord": "词",
+    "colCount": "出现次数",
+    "colDensity": "密度"
+  }
+}

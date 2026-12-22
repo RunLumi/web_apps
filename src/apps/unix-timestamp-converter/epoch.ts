@@ -66,13 +66,7 @@ export const COMMON_TIMEZONES: readonly string[] = [
   'Pacific/Auckland',
 ];
 
-export type LandmarkId =
-  | 'unixEpoch'
-  | 'billion'
-  | 'default1700'
-  | 'y2k38'
-  | 'y2k'
-  | 'moonLanding';
+export type LandmarkId = 'unixEpoch' | 'billion' | 'default1700' | 'y2k38' | 'y2k' | 'moonLanding';
 
 export type LandmarkPreset = {
   id: LandmarkId;
@@ -146,9 +140,7 @@ export type EpochConversion = {
   fitsUint32: boolean;
 };
 
-export type ConvertEpochResult =
-  | { ok: true; value: EpochConversion }
-  | { ok: false; error: EpochError };
+export type ConvertEpochResult = { ok: true; value: EpochConversion } | { ok: false; error: EpochError };
 
 export type RelativeDelta = {
   direction: 'past' | 'future' | 'now';
@@ -262,7 +254,7 @@ export function formatIsoYear(year: bigint): string {
 export function floorDiv(a: bigint, b: bigint): bigint {
   const q = a / b;
   const r = a % b;
-  if (r !== 0n && (r < 0n) !== (b < 0n)) {
+  if (r !== 0n && r < 0n !== b < 0n) {
     return q - 1n;
   }
   return q;
@@ -400,8 +392,7 @@ export function buildEpochConversion(
   const calendar = epochSecondsToCalendar(seconds);
   const inJsDateRange = milliseconds >= -JS_DATE_MAX_MS && milliseconds <= JS_DATE_MAX_MS;
   const inSafeIntegerMs =
-    milliseconds >= BigInt(Number.MIN_SAFE_INTEGER) &&
-    milliseconds <= BigInt(Number.MAX_SAFE_INTEGER);
+    milliseconds >= BigInt(Number.MIN_SAFE_INTEGER) && milliseconds <= BigInt(Number.MAX_SAFE_INTEGER);
 
   const yStr = formatIsoYear(calendar.year);
   const isoUtcDate = `${yStr}-${pad2(calendar.month)}-${pad2(calendar.day)}`;
@@ -599,11 +590,16 @@ export function formatOffsetMinutes(offsetMinutes: number): string {
   return `${sign}${pad2(hh)}:${pad2(mm)}`;
 }
 
-export function getTimeZoneOffsetMinutes(utcMs: number, timeZone: string): number {
+/** Exact zone offset in milliseconds. Pre-1900 local mean times can include seconds. */
+export function getTimeZoneOffsetMs(utcMs: number, timeZone: string): number {
   const parts = getNumericDateParts(new Date(utcMs), timeZone);
   const asUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
   const truncatedUtcMs = Math.floor(utcMs / 1000) * 1000;
-  return Math.round((asUtc - truncatedUtcMs) / 60000);
+  return asUtc - truncatedUtcMs;
+}
+
+export function getTimeZoneOffsetMinutes(utcMs: number, timeZone: string): number {
+  return Math.round(getTimeZoneOffsetMs(utcMs, timeZone) / 60000);
 }
 
 export function formatInTimeZone(ms: bigint, timeZone: string): TimeZoneDisplay {
@@ -667,10 +663,7 @@ const ISO_DATE_PATTERN =
 const RFC2822_PATTERN =
   /^(?:[A-Za-z]{3},\s+)?(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\s+(\d{2}):(\d{2})(?::(\d{2}))?\s+(GMT|UTC|Z|([+-])(\d{2}):?(\d{2}))$/i;
 
-export function parseDateInput(
-  rawInput: string,
-  assumedTimeZone: string = 'UTC',
-): ConvertEpochResult {
+export function parseDateInput(rawInput: string, assumedTimeZone: string = 'UTC'): ConvertEpochResult {
   const trimmed = rawInput.trim();
   if (!trimmed) {
     return { ok: false, error: { code: 'empty-input' } };
@@ -793,10 +786,11 @@ export function wallPartsToEpochNs(parts: WallDateTimeParts, timeZone: string): 
   }
 
   const guessMs = Number(wallMs);
-  const offset1 = getTimeZoneOffsetMinutes(guessMs, safeTz);
-  const candidate1 = guessMs - offset1 * 60000;
-  const offset2 = getTimeZoneOffsetMinutes(candidate1, safeTz);
-  const resolvedMs = guessMs - offset2 * 60000;
+  // Exact millisecond offsets, so historical zones with second-level offsets resolve correctly.
+  const offset1 = getTimeZoneOffsetMs(guessMs, safeTz);
+  const candidate1 = guessMs - offset1;
+  const offset2 = getTimeZoneOffsetMs(candidate1, safeTz);
+  const resolvedMs = guessMs - offset2;
 
   return BigInt(resolvedMs) * NS_PER_MS;
 }
@@ -881,10 +875,7 @@ export function convertBatch(
   for (let i = 0; i < slice.length; i += 1) {
     const line = slice[i];
     const kind: 'epoch' | 'date' = isEpochLikeInput(line) ? 'epoch' : 'date';
-    const res =
-      kind === 'epoch'
-        ? convertEpochInput(line, unitOverride)
-        : parseDateInput(line, safeTz);
+    const res = kind === 'epoch' ? convertEpochInput(line, unitOverride) : parseDateInput(line, safeTz);
 
     if (!res.ok) {
       errorCount += 1;

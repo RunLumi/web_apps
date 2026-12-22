@@ -1,0 +1,73 @@
+{
+  "name": "文本大小写转换器",
+  "title": "在线文本大小写转换：标题式（AP/Chicago/APA）、camelCase 与 snake_case",
+  "summary": "支持 16 种编辑和开发者命名格式，可转换标题与代码标识符，并提供缩写保留、变音符号转写、逐行批量模式以及实时的全格式复制表格。",
+  "description": "免费离线的 Unicode 大小写转换工具，支持 AP、Chicago 和 APA 标题式大小写、句首大写、camelCase、PascalCase、snake_case、SCREAMING_SNAKE_CASE、kebab-case、TRAIN-CASE、dot.case 和 path/case，可保护指定缩写，并可把越南语转写为 ASCII。",
+  "keywords": "大小写转换 文本大小写转换 在线大小写转换 标题式大小写 句首大写 camelcase pascalcase snake_case kebab-case 驼峰命名 下划线命名 缩写保护 大写转小写 变量命名转换",
+  "steps": [
+    "将标题、段落或变量名粘贴到源文本框中（最多 500 KB），也可以直接修改预先加载的示例。",
+    "从 16 种编辑格式或开发者标识符中选择一种转换方式，并自定义智能选项，例如保护缩写、ASCII 转写或逐行批量模式。",
+    "查看转换结果和字符数，复制或下载 .txt 文件，也可以直接从实时对比表格中复制任意其他格式。"
+  ],
+  "example": "将 “the quick brown fox and the API guide for building fast web apps”（13 个词、64 个字符、1 行）转换为 AP 标题式大小写并开启缩写保留后，输出 “The Quick Brown Fox and the API Guide for Building Fast Web Apps”，共改动 9 个字符。切换为 camelCase 时输出 “theQuickBrownFoxAndTheAPIGuideForBuildingFastWebApps”，切换为 snake_case 时输出 “the_quick_brown_fox_and_the_api_guide_for_building_fast_web_apps”。",
+  "faqs": [
+    {
+      "q": "AP、Chicago 和 APA 标题式大小写有什么区别？",
+      "a": "三者都会将标题的首尾单词以及冒号或句子边界之后的第一个单词大写。AP 和 APA 会将四个字母或更长的介词（如 With、From、Into 和 Through）大写，而 Chicago 无论介词长短都保持小写，除非它是首词或末词。"
+    },
+    {
+      "q": "缩写保留如何同时适用于编辑格式和代码格式？",
+      "a": "与可编辑的保护词列表匹配的单词（如 API、HTML、JSON、iOS 或 GitHub）会在标题式大小写、句首大写和 PascalCase 中保持原有大小写，在 camelCase 中则保持非首个片段的原有大小写（例如 buildAPIGuide）。像 snake_case、kebab-case、dot.case 和 path/case 这样的标准小写标识符格式会严格保持小写。"
+    },
+    {
+      "q": "能否把越南语或带重音的名字转换为干净的 ASCII 代码标识符？",
+      "a": "可以。开启“将变音符号转写为 ASCII”选项后，转换前会把带重音的 Unicode 字母和特殊字符（如 đ、ß、ł 和 ø）折叠为普通 ASCII 字符。例如，“Nguyễn Văn A”在 snake_case 中会变为 “nguyen_van_a”，在 camelCase 中会变为 “nguyenVanA”。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "源文本",
+    "clear": "清除",
+    "loadExample": "加载示例",
+    "placeholder": "粘贴需要转换的文本、标题或标识符…",
+    "groupEditorial": "编辑格式",
+    "groupDeveloper": "开发者标识符",
+    "modeTitleAp": "标题式大小写（AP）",
+    "modeTitleChicago": "标题式大小写（Chicago）",
+    "modeTitleApa": "标题式大小写（APA）",
+    "modeSentence": "句首大写",
+    "modeUpper": "全部大写",
+    "modeLower": "全部小写",
+    "modeAlternating": "交替大小写",
+    "modeInverse": "反转大小写",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "智能选项",
+    "preserveAcronyms": "保留缩写和品牌大小写",
+    "acronymsLabel": "受保护的词（用逗号分隔）",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "适用于标题式大小写、句首大写、PascalCase 以及 camelCase 中非首部的单词。",
+    "resetAcronyms": "重置默认值",
+    "transliterate": "将变音符号转写为 ASCII",
+    "perLine": "逐行独立转换",
+    "outputHeading": "转换结果",
+    "statWords": "词数",
+    "statCharacters": "字符数",
+    "statLines": "行数",
+    "statActiveMode": "当前模式",
+    "changedCharsLabel": "已修改的字符",
+    "emptyPrompt": "输入文本，即可按编辑格式和开发者格式进行大小写转换。",
+    "cheatGridHeading": "全部格式实时预览",
+    "cheatGridNote": "点击格式名称即可切换当前模式，也可以直接复制任意转换结果。",
+    "colFormat": "格式",
+    "colPreview": "预览",
+    "colAction": "操作",
+    "errorLimit": "输入内容超出 500 KB 上限，请缩短文本后重试。",
+    "errorTooManyAcronyms": "保护词列表超过 200 项，请删除部分项目后重试。"
+  }
+}
