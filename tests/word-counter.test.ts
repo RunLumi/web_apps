@@ -5,6 +5,7 @@ import {
   countCharacters,
   countSentences,
   DEFAULT_SAMPLE_TEXT,
+  exceedsMaxTextLength,
   extractWords,
   MAX_TEXT_LENGTH,
   splitDuration,
@@ -239,6 +240,17 @@ test('measures word length in grapheme clusters on the Latin fast path and the s
 test('throws RangeError when text exceeds MAX_TEXT_LENGTH', () => {
   const oversized = 'x'.repeat(MAX_TEXT_LENGTH + 1);
   assert.throws(() => analyzeText(oversized), RangeError);
+});
+
+test('the length limit counts code points, so 300,000 emoji (600,000 UTF-16 units) are accepted', () => {
+  // Each emoji is one code point and one character, but two UTF-16 code units.
+  const emoji = '\u{1F600}'.repeat(300_000);
+  assert.equal(exceedsMaxTextLength(emoji), false);
+  assert.equal(analyzeText(emoji).charsWithSpaces, 300_000);
+  // The boundary is exact: MAX_TEXT_LENGTH code points pass, one more fails.
+  assert.equal(exceedsMaxTextLength('\u{1F600}'.repeat(MAX_TEXT_LENGTH)), false);
+  assert.equal(exceedsMaxTextLength('\u{1F600}'.repeat(MAX_TEXT_LENGTH + 1)), true);
+  assert.throws(() => analyzeText('\u{1F600}'.repeat(MAX_TEXT_LENGTH + 1)), RangeError);
 });
 
 test('dot-separated initialisms such as e.g., U.S.A. and a.m. count as one word', () => {

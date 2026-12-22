@@ -1,0 +1,73 @@
+{
+  "name": "テキストケース変換ツール",
+  "title": "テキストのケースを変換：タイトルケース（AP/シカゴ/APA）、camelCase・snake_case",
+  "summary": "見出しやコードの識別子を、文章向けと開発者向けの16種類のケースに変換します。頭字語の保護、発音区別符号のASCII変換、行ごとの一括変換に対応し、すべての形式のライブプレビューからコピーできます。",
+  "description": "AP、シカゴ、APAのタイトルケース、文のケース、camelCase、PascalCase、snake_case、SCREAMING_SNAKE_CASE、kebab-case、TRAIN-CASE、dot.case、path/caseに対応した、無料でオフライン動作するUnicode対応のケース変換ツールです。保護された頭字語と、ベトナム語の文字をASCIIに変換する機能を備えています。",
+  "keywords": "ケース変換 大文字 小文字 タイトルケース ap シカゴ apa 文のケース キャメルケース パスカルケース スネークケース ケバブケース camelcase pascalcase snake_case screaming_snake_case kebab-case train-case dot.case path/case 頭字語",
+  "steps": [
+    "500 KB以内の見出し、段落、変数名を入力欄に貼り付けるか、あらかじめ入力されているサンプルを編集してください。",
+    "文章向けまたは開発者向け識別子の16種類の変換から1つ選び、保護する頭字語、ASCII変換、行ごとの一括変換などのスマートオプションを調整してください。",
+    "変換後の出力と文字数を確認し、結果をコピーするか、.txtファイルとしてダウンロードするか、ライブプレビューから他の形式をそのままコピーしてください。"
+  ],
+  "example": "「the quick brown fox and the API guide for building fast web apps」（13単語、64文字、1行）を、頭字語の保護を有効にしてタイトルケース（AP）に変換すると、「The Quick Brown Fox and the API Guide for Building Fast Web Apps」になり、変更された文字は9文字です。camelCaseに切り替えると「theQuickBrownFoxAndTheAPIGuideForBuildingFastWebApps」、snake_caseでは「the_quick_brown_fox_and_the_api_guide_for_building_fast_web_apps」になります。",
+  "faqs": [
+    {
+      "q": "AP、シカゴ、APAのタイトルケースの違いは何ですか？",
+      "a": "3つのスタイルはいずれも、タイトルの最初と最後の単語を大文字にします（コロンや文の区切りの後にくる最初の単語も大文字にします）。APとAPAは、4文字以上の前置詞（With、From、Into、Throughなど）を大文字にします。一方、シカゴでは、前置詞の長さに関係なく、最初または最後の単語でない限り小文字のままにします。"
+    },
+    {
+      "q": "文章向けのケースとコード向けのケースで、頭字語の保護はどのように機能しますか？",
+      "a": "保護する単語の一覧（API、HTML、JSON、iOS、GitHubなど）に一致する単語は、タイトルケース、文のケース、PascalCaseでは入力どおりの大文字と小文字の表記を保ちます。camelCase（2語目以降の先頭を大文字にする形式）では、先頭以外の語（例：buildAPIGuide）も同じように保たれます。snake_case（単語をアンダースコアでつなぐ形式）、kebab-case（単語をハイフンでつなぐ形式）、dot.case（ドットでつなぐ形式）、path/case（スラッシュでつなぐ形式）などの標準的な小文字の識別子形式は、すべて小文字のままです。"
+    },
+    {
+      "q": "ベトナム語やアクセント付きの名前を、きれいなASCIIのコード識別子に変換できますか？",
+      "a": "はい。「発音区別符号をASCIIに変換」を有効にすると、変換の前に、アクセント付きのUnicode文字や特殊文字（đ、ß、ł、øなど）が通常のASCII文字に変換されます。例えば、ベトナム語の名前「Nguyễn Văn A」は、snake_caseでは「nguyen_van_a」に、camelCaseでは「nguyenVanA」になります。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "入力テキスト",
+    "clear": "クリア",
+    "loadExample": "サンプルを読み込む",
+    "placeholder": "変換するテキスト、見出し、識別子を貼り付け…",
+    "groupEditorial": "文章向け",
+    "groupDeveloper": "開発者向け識別子",
+    "modeTitleAp": "タイトルケース（AP）",
+    "modeTitleChicago": "タイトルケース（シカゴ）",
+    "modeTitleApa": "タイトルケース（APA）",
+    "modeSentence": "文のケース",
+    "modeUpper": "すべて大文字",
+    "modeLower": "すべて小文字",
+    "modeAlternating": "大文字と小文字を交互に",
+    "modeInverse": "大文字と小文字を反転",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "スマートオプション",
+    "preserveAcronyms": "頭字語とブランドの表記を維持",
+    "acronymsLabel": "保護する単語（カンマ区切り）",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "タイトルケース、文のケース、PascalCase、先頭以外のcamelCaseの単語に適用されます。",
+    "resetAcronyms": "初期値に戻す",
+    "transliterate": "発音区別符号をASCIIに変換",
+    "perLine": "行ごとに個別に変換",
+    "outputHeading": "変換結果",
+    "statWords": "単語数",
+    "statCharacters": "文字数",
+    "statLines": "行数",
+    "statActiveMode": "現在のモード",
+    "changedCharsLabel": "変更された文字数",
+    "emptyPrompt": "テキストを入力すると、文章向けと開発者向けのケース形式に変換できます。",
+    "cheatGridHeading": "すべての形式のライブプレビュー",
+    "cheatGridNote": "形式名をクリックすると現在のモードを切り替え、変換結果をそのままコピーできます。",
+    "colFormat": "形式",
+    "colPreview": "プレビュー",
+    "colAction": "操作",
+    "errorLimit": "入力が500 KBの上限を超えています。テキストを短くして、もう一度お試しください。",
+    "errorTooManyAcronyms": "保護する単語のリストが200件を超えています。いくつか削除して、もう一度お試しください。"
+  }
+}
