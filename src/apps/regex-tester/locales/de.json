@@ -1,0 +1,83 @@
+{
+  "name": "Interaktiver Regex-Tester, Debugger und Spickzettel",
+  "title": "JavaScript-Regex testen und debuggen mit Live-Hervorhebung und Erfassungsgruppen",
+  "summary": "Treffer finden und hervorheben, Erfassungsgruppen debuggen, Ersetzungen in der Vorschau anzeigen und die Syntax offline im Browser prüfen.",
+  "description": "Interaktiver Regex-Tester und Debugger für JavaScript, der zu 100 % lokal läuft: Muster mit den Flags g/i/m/s/u testen, nummerierte und benannte Erfassungsgruppen prüfen, die Ausgabe von Suchen und Ersetzen in der Vorschau ansehen und einen kompakten Syntax-Spickzettel nutzen.",
+  "keywords": "regex tester regulärer ausdruck regex debugger erfassungsgruppen ersetzen spickzettel javascript muster treffer",
+  "steps": [
+    "Gib einen regulären Ausdruck ein (oder wähle eine Schnellvorlage wie E-Mail, URL, ISO-Datum oder Hex-Farbe) und aktiviere die Flags g, i, m, s oder u.",
+    "Füge deinen Testtext ein oder tippe ihn (bis zu 200.000 Zeichen) und gib optional eine Ersetzungsvorlage mit den Rückverweisen $1 oder $<name> an.",
+    "Prüfe die live hervorgehobenen Treffer, die Zeichenbereiche sowie die nummerierten und benannten Erfassungsgruppen und kopiere die gefundenen Werte oder die ersetzte Ausgabe."
+  ],
+  "example": "Beim Testen des Musters (\\d{4})-(\\d{2})-(\\d{2}) mit dem Flag g gegen „Start: 2026-12-19, Prüfung: 2027-01-15“ werden 2 Treffer gefunden: „2026-12-19“ im Bereich 7–17 ($1=„2026“, $2=„12“, $3=„19“) und „2027-01-15“ im Bereich 28–38 ($1=„2027“, $2=„01“, $3=„15“).",
+  "faqs": [
+    {
+      "q": "Was bewirken die Flags g, i, m, s und u bei regulären Ausdrücken?",
+      "a": "g (global) findet alle Treffer statt nur den ersten. i (ignore case) gleicht Groß- und Kleinschreibung gleichermaßen ab. m (multiline) lässt ^ und $ auf Zeilenanfang und Zeilenende passen. s (dotAll) lässt den Punkt auch Zeilenumbrüche treffen. u (unicode) aktiviert den Abgleich von Unicode-Codepunkten und Unicode-Eigenschaften."
+    },
+    {
+      "q": "Wie werden Treffer mit Länge null und große Eingaben abgesichert?",
+      "a": "Wenn ein Muster eine leere Zeichenkette trifft (etwa ^ oder a*), setzt die Engine ihren Index automatisch weiter, damit keine Endlosschleife entsteht. Die Musterlänge ist auf 1.000 Zeichen, der Testtext auf 200.000 Zeichen und die Ergebnisse auf 500 Treffer begrenzt."
+    },
+    {
+      "q": "Kann ich Ersetzungen mit Erfassungsgruppen in der Vorschau sehen?",
+      "a": "Ja. Gib eine Ersetzung wie $3/$2/$1 für nummerierte Gruppen oder $<year> für benannte Gruppen (?<year>\\d{4}) ein. Dann siehst du den live ersetzten Text und kannst ihn mit einem Klick kopieren."
+    }
+  ],
+  "ui": {
+    "patternHeading": "Muster und Testeingabe",
+    "patternLabel": "Regulärer Ausdruck",
+    "patternPlaceholder": "z. B. (\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "Flags",
+    "flag_g": "Global",
+    "flag_i": "Groß-/Kleinschreibung ignorieren",
+    "flag_m": "Mehrzeilig",
+    "flag_s": "DotAll",
+    "flag_u": "Unicode",
+    "presetsLabel": "Schnellvorlagen",
+    "preset_email": "E-Mail",
+    "preset_url": "URL",
+    "preset_iso-date": "ISO-Datum",
+    "preset_hex-color": "Hex-Farbe",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "Ganzzahl",
+    "textLabel": "Testtext",
+    "textPlaceholder": "Text zum Testen einfügen oder eingeben…",
+    "replacementLabel": "Ersetzung (optional)",
+    "replacementPlaceholder": "z. B. $3/$2/$1",
+    "resultsHeading": "Treffer und Debugger",
+    "emptyPatternPrompt": "Gib ein Muster ein oder wähle eine Vorlage, um mit dem Abgleich zu beginnen.",
+    "errorLimit": "Die Eingabe überschreitet das Sicherheitslimit (maximal 1.000 Zeichen im Muster oder 200.000 Zeichen im Text).",
+    "errorInvalid": "Ungültiger regulärer Ausdruck",
+    "matchSingular": "Treffer",
+    "matchPlural": "Treffer",
+    "truncatedNotice": "Es werden die ersten 500 Treffer angezeigt",
+    "highlightedHeading": "Hervorgehobene Vorschau",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "Gib Testtext ein, um die hervorgehobenen Treffer zu sehen.",
+    "matchesHeading": "Treffer und Erfassungsgruppen",
+    "noMatches": "Keine Treffer gefunden.",
+    "colIndex": "#",
+    "colMatch": "Treffer",
+    "colRange": "Bereich",
+    "colGroups": "Erfassungsgruppen",
+    "emptyMatchLabel": "(leer)",
+    "noGroups": "—",
+    "replacedHeading": "Ersetzte Ausgabe",
+    "copyReplaced": "Ersetzte Ausgabe kopieren",
+    "copyMatches": "Treffer kopieren",
+    "cheatsheetHeading": "Spickzettel zur Regex-Syntax",
+    "colToken": "Token",
+    "colMeaning": "Bedeutung",
+    "cheat_dot": "Jedes Zeichen außer Zeilenumbruch (mit Flag s auch Zeilenumbruch)",
+    "cheat_classes": "Ziffer (0–9), Wortzeichen (Buchstaben, Ziffern, _), Leerraumzeichen",
+    "cheat_anchors": "Anfang und Ende von Zeichenkette oder Zeile, Wortgrenze",
+    "cheat_quantifiers": "0 oder mehr, 1 oder mehr, 0 oder 1 (mit ? anhängen für faul)",
+    "cheat_braces": "Zwischen n und m Wiederholungen des vorherigen Tokens",
+    "cheat_sets": "Zeichenklasse für a/b/c oder negierte Klasse ohne a/b/c",
+    "cheat_groups": "Erfassungsgruppe ($1, $2…) oder nicht erfassende Gruppe",
+    "cheat_named": "Benannte Erfassungsgruppe, abrufbar über $<name>",
+    "cheat_alternation": "Alternative: passt auf Ausdruck a oder Ausdruck b",
+    "cheat_lookahead": "Positive oder negative Vorausschau (Lookahead)"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Lorem-Ipsum- und Platzhaltertext-Generator für Themen",
+  "title": "Lorem-Ipsum- und Themen-Blindtextgenerator mit HTML und Markdown",
+  "summary": "Erzeuge reproduzierbaren Blindtext in sechs kuratierten Themen (klassisches Latein, SaaS, Kaffee und Bäckerei, Startup, Editorial-Design und Vietnamesisch) mit Export als Klartext, HTML und Markdown.",
+  "description": "Erstelle Platzhaltertext als Absätze, Sätze, Wörter oder Listenpunkte mit einem deterministischen Mulberry32-Seed. Wechsle zwischen klassischem Latein und fünf Nischenthemen, füge Zwischenüberschriften hinzu, prüfe Lesestatistiken und lade .txt-, .html- oder .md-Dateien offline herunter.",
+  "keywords": "lorem ipsum generator blindtext platzhaltertext dummy text html markdown seed mulberry32 vietnamesisch fülltext",
+  "steps": [
+    "Wähle ein Thema (klassisches Latein, modernes SaaS-Produkt, Handwerkskaffee und Bäckerei, Tech-Startup, Design-Studio oder Vietnamesisch), die Einheit (Absätze, Sätze, Wörter oder Listenpunkte) und die gewünschte Menge.",
+    "Passe die Längenvorgabe, das Ausgabeformat (Klartext, HTML oder Markdown) und die optionalen Schalter für den klassischen Einstieg oder Zwischenüberschriften an. Gib einen ganzzahligen Seed ein, um exakt dieselbe Ausgabe zu erhalten, oder klicke auf Neu generieren für eine neue Variante.",
+    "Prüfe die Live-Statistiken für Wörter, Zeichen, Sätze und Lesezeit bei 200 Wörtern pro Minute und kopiere den formatierten Text oder lade ihn als .txt-, .html- oder .md-Datei herunter."
+  ],
+  "example": "Erzeugst du einen kurzen Absatz mit klassischem Latein als Klartext, mit aktiviertem Schalter „Mit „Lorem ipsum dolor sit amet…“ beginnen“, ohne Zwischenüberschriften und mit Seed 42, lautet die Ausgabe: „Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ex enim non voluptas laborum lorem sint adipisci. Id sit ullamco adipiscing aliqua nesciunt.“ Dieses Ergebnis enthält 33 Wörter, 216 Zeichen, 3 Sätze und eine geschätzte Lesezeit von 10 s bei 200 Wörtern pro Minute.",
+  "faqs": [
+    {
+      "q": "Warum einen numerischen Seed mit Mulberry32 für Platzhaltertext verwenden?",
+      "a": "Ein seed-basierter Mulberry32-Pseudozufallsgenerator macht den Blindtext deterministisch und wiederholbar. Wenn du denselben Seed mit dem Team teilst, erhalten Mockups, Design-Reviews und automatisierte visuelle Regressionstests jedes Mal identische Absätze, ohne dass irgendetwas auf einem Server gespeichert wird."
+    },
+    {
+      "q": "Beeinflussen HTML-Tags oder Markdown-Zeichen die Wort- und Zeichenzahl?",
+      "a": "Nein. Die Live-Statistiken messen nur den generierten Fließtext (Überschriften, Absätze und Listenpunkte) ohne Auszeichnungen wie <p>, <li> oder ##-Präfixe. So bleiben deine Textschätzungen beim Wechsel des Formats korrekt."
+    },
+    {
+      "q": "Wann lohnt sich ein Nischenthema statt klassischem Latein?",
+      "a": "Klassisches Latein lenkt Prüfende ganz auf das Layout. Nischenthemen wie modernes SaaS-Produkt, Handwerkskaffee und Bäckerei, Tech und Startup, Design-Studio oder vietnamesisches Editorial zeigen dagegen echte Zeilenumbrüche, Großschreibung, Akzente und Tonalität für Dashboards, Landingpages und Editorial-Vorlagen."
+    }
+  ],
+  "ui": {
+    "settingsHeading": "Generator-Optionen",
+    "themeLabel": "Thema",
+    "themeLatin": "Klassisches Latein",
+    "themeSaas": "Modernes Produkt / SaaS",
+    "themeCoffee": "Handwerkskaffee und Bäckerei",
+    "themeStartup": "Tech und Startup",
+    "themeEditorial": "Design-Studio / Editorial",
+    "themeVietnamese": "Vietnamesisches Editorial",
+    "unitLabel": "Einheit",
+    "unitParagraphs": "Absätze",
+    "unitSentences": "Sätze",
+    "unitWords": "Wörter",
+    "unitList": "Listenpunkte",
+    "amountLabel": "Menge",
+    "amountSliderLabel": "Menge anpassen",
+    "lengthLabel": "Längenvorgabe",
+    "lengthShort": "Kurz",
+    "lengthMedium": "Mittel",
+    "lengthLong": "Lang",
+    "formatLabel": "Ausgabeformat",
+    "formatPlain": "Klartext",
+    "formatHtml": "HTML-Tags",
+    "formatMarkdown": "Markdown",
+    "startWithClassic": "Mit „Lorem ipsum dolor sit amet…“ beginnen (lateinisches Thema)",
+    "includeSubheadings": "Zufällige Zwischenüberschriften einfügen",
+    "seedLabel": "Seed (reproduzierbare Ausgabe)",
+    "seedPlaceholder": "z. B. 42",
+    "seedHint": "Verwende dieselbe ganze Zahl (0–4.294.967.295), um jederzeit exakt denselben Text zu erzeugen.",
+    "seedBadge": "Seed: {seed}",
+    "regenerateButton": "Neu generieren",
+    "outputHeading": "Erzeugter Text",
+    "statWords": "Wörter",
+    "statCharacters": "Zeichen",
+    "statSentences": "Sätze",
+    "statReadingTime": "Lesezeit",
+    "readingSeconds": "{s} s",
+    "readingMinutes": "{m} Min.",
+    "readingMinutesSeconds": "{m} Min. {s} s",
+    "errorAmount": "Gib für diese Einheit eine ganze Zahl zwischen {min} und {max} ein.",
+    "errorSeed": "Gib einen ganzzahligen Seed zwischen 0 und {max} ein.",
+    "errorGeneric": "Mit den aktuellen Einstellungen kann kein Text erzeugt werden."
+  }
+}

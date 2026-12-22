@@ -1,0 +1,70 @@
+{
+  "name": "Generador de lorem ipsum y texto de relleno temático",
+  "title": "Generador de lorem ipsum y texto de relleno temático, con HTML y Markdown",
+  "summary": "Genera texto de relleno reproducible en seis temas (latín clásico, SaaS, café y pastelería, startups, diseño editorial y vietnamita), con exportación en texto plano, HTML y Markdown.",
+  "description": "Crea texto de relleno en párrafos, frases, palabras o elementos de lista con una semilla determinista Mulberry32. Cambia entre latín clásico y cinco temas de nicho, añade subtítulos, consulta estadísticas de lectura y descarga archivos .txt, .html o .md sin conexión.",
+  "keywords": "generador lorem ipsum texto de relleno texto de muestra texto ficticio html markdown semilla mulberry32 vietnamita",
+  "steps": [
+    "Elige un tema (latín clásico, SaaS moderno, café artesanal, startup tecnológica, diseño editorial o vietnamita), selecciona la unidad (párrafos, frases, palabras o elementos de lista) e indica la cantidad.",
+    "Ajusta el preajuste de longitud, el formato de salida (texto plano, HTML o Markdown) y las opciones de frase clásica de inicio o subtítulos. Escribe una semilla numérica para reproducir la salida exacta o pulsa Regenerar para obtener una variación nueva.",
+    "Consulta las estadísticas en directo de palabras, caracteres, frases y tiempo de lectura a 200 PPM, y después copia el texto con formato o descárgalo como .txt, .html o .md."
+  ],
+  "example": "Al generar 1 párrafo corto de latín clásico en texto plano, con «Empezar con “Lorem ipsum dolor sit amet…”» activado, sin subtítulos y con la semilla 42, la salida es: «Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ex enim non voluptas laborum lorem sint adipisci. Id sit ullamco adipiscing aliqua nesciunt.» Ese resultado exacto tiene 33 palabras, 216 caracteres, 3 frases y un tiempo de lectura estimado de 10 s a 200 PPM.",
+  "faqs": [
+    {
+      "q": "¿Por qué usar una semilla numérica con Mulberry32 para generar texto de relleno?",
+      "a": "Un generador pseudoaleatorio Mulberry32 con semilla hace que el texto de relleno sea determinista y repetible. Si compartes la misma semilla con tu equipo, las maquetas, las revisiones de diseño y las pruebas automáticas de regresión visual reciben párrafos idénticos cada vez, sin guardar nada en un servidor."
+    },
+    {
+      "q": "¿Las etiquetas HTML o los marcadores Markdown afectan al recuento de palabras y caracteres?",
+      "a": "No. Las estadísticas en directo miden solo el texto generado (títulos, párrafos y elementos de lista), sin contar el marcado como <p>, <li> o los prefijos ##. Así, las estimaciones de tu texto siguen siendo exactas al cambiar de formato."
+    },
+    {
+      "q": "¿Cuándo conviene elegir un tema de nicho en lugar del latín clásico?",
+      "a": "El latín clásico mantiene a quien revisa centrado solo en la maquetación. Los temas de nicho, como Producto moderno / SaaS, Café artesanal y pastelería, Tecnología y startups, Estudio de diseño o Editorial vietnamita, muestran saltos de línea, mayúsculas, acentos y tono reales para paneles, páginas de destino y plantillas editoriales."
+    }
+  ],
+  "ui": {
+    "settingsHeading": "Opciones del generador",
+    "themeLabel": "Tema",
+    "themeLatin": "Latín clásico",
+    "themeSaas": "Producto moderno / SaaS",
+    "themeCoffee": "Café artesanal y pastelería",
+    "themeStartup": "Tecnología y startups",
+    "themeEditorial": "Estudio de diseño / editorial",
+    "themeVietnamese": "Editorial vietnamita",
+    "unitLabel": "Unidad",
+    "unitParagraphs": "Párrafos",
+    "unitSentences": "Frases",
+    "unitWords": "Palabras",
+    "unitList": "Elementos de lista",
+    "amountLabel": "Cantidad",
+    "amountSliderLabel": "Ajustar cantidad",
+    "lengthLabel": "Preajuste de longitud",
+    "lengthShort": "Corto",
+    "lengthMedium": "Medio",
+    "lengthLong": "Largo",
+    "formatLabel": "Formato de salida",
+    "formatPlain": "Texto plano",
+    "formatHtml": "Etiquetas HTML",
+    "formatMarkdown": "Markdown",
+    "startWithClassic": "Empezar con “Lorem ipsum dolor sit amet…” (tema latino)",
+    "includeSubheadings": "Incluir subtítulos aleatorios",
+    "seedLabel": "Semilla (salida reproducible)",
+    "seedPlaceholder": "p. ej. 42",
+    "seedHint": "Usa la misma semilla entera (0–4.294.967.295) para recrear exactamente el mismo texto en cualquier momento.",
+    "seedBadge": "Semilla: {seed}",
+    "regenerateButton": "Regenerar",
+    "outputHeading": "Texto generado",
+    "statWords": "Palabras",
+    "statCharacters": "Caracteres",
+    "statSentences": "Frases",
+    "statReadingTime": "Tiempo de lectura",
+    "readingSeconds": "{s} s",
+    "readingMinutes": "{m} min",
+    "readingMinutesSeconds": "{m} min {s} s",
+    "errorAmount": "Introduce un número entero entre {min} y {max} para esta unidad.",
+    "errorSeed": "Introduce una semilla entera entre 0 y {max}.",
+    "errorGeneric": "No se puede generar el texto con la configuración actual."
+  }
+}

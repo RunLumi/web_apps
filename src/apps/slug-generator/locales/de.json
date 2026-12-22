@@ -1,0 +1,64 @@
+{
+  "name": "URL-Slug-Generator für Massenlisten",
+  "title": "Massen-Slug-Generator für URLs mit Transliteration und Deduplizierung",
+  "summary": "Wandle Listen von Titeln in saubere, SEO-freundliche URL-Slugs um, mit offline arbeitender Transliteration für Vietnamesisch, Deutsch, Polnisch und nordische Zeichen.",
+  "description": "Wandle Artikeltitel, Produktnamen oder Kategorien stapelweise in URL-sichere Slugs um: mit Entfernung von Akzenten, Transliteration von đ/ß/ł/ø/æ/œ, Entfernen von Stoppwörtern, intelligentem Kürzen, Auflösen von Kollisionen durch Nummerierung sowie Export als CSV oder Markdown.",
+  "keywords": "url slug generator massen permalink seo transliteration umlaute vietnamesisch deutsch polnisch deduplizierung csv markdown",
+  "steps": [
+    "Füge pro Zeile einen Titel oder eine Wortgruppe ein (bis zu 500 KB) oder lade das eingebaute Beispiel.",
+    "Wähle ein Wort-Trennzeichen, optional eine maximale Länge, ein Pfad-Präfix oder -Suffix und die Schalter für Kleinschreibung, &-Auflösung, Stoppwörter, Zahlen und Deduplizierung.",
+    "Wechsle zwischen den Ausgabe-Tabs Slugs, CSV und Markdown, prüfe die Zuordnungstabelle und kopiere oder lade danach das Ergebnis herunter."
+  ],
+  "example": "Mit den Standardoptionen (Bindestrich als Trennzeichen, Kleinschreibung, & aufgelöst) wird „Schnelle Web-Apps: Tipps und Tricks 2026“ zu „schnelle-web-apps-tipps-und-tricks-2026“ (39 Zeichen). Zwei identische Zeilen „Tipps und Tricks zu schnellen Web-Apps“ ergeben „tipps-und-tricks-zu-schnellen-web-apps“ und „tipps-und-tricks-zu-schnellen-web-apps-2“.",
+  "faqs": [
+    {
+      "q": "Wie werden vietnamesische, deutsche, polnische und nordische Zeichen umgewandelt?",
+      "a": "Zuerst entfernt die Unicode-NFD-Normalisierung die kombinierenden Akzente. Danach wandelt eine eingebaute Transliterationstabelle Buchstaben um, die NFD unverändert lässt: vietnamesisches đ/Đ zu d, deutsches ß zu ss, polnisches ł zu l, nordisches ø/æ/å zu o/ae/a und französisches œ zu oe."
+    },
+    {
+      "q": "Wie funktioniert die Auflösung von Kollisionen, wenn eine maximale Länge gesetzt ist?",
+      "a": "Wenn zwei Zeilen denselben Slug erzeugen, hängt der Generator das aktive Trennzeichen und eine fortlaufende Zahl an (-2, -3 und so weiter). Ist eine maximale Länge gesetzt, wird der Basis-Slug vor dem Anhängen gekürzt, sodass der fertige Slug innerhalb deines Limits bleibt."
+    },
+    {
+      "q": "Verlässt mein Text den Browser?",
+      "a": "Nein. Transliteration, Deduplizierung sowie die CSV- und Markdown-Formatierung laufen lokal im Speicher, ohne jede Netzwerkanfrage."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Titel oder Wortgruppen (eine pro Zeile)",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholder": "Füge pro Zeile einen Titel ein…",
+    "separatorLabel": "Wort-Trennzeichen",
+    "separatorHyphen": "Bindestrich (-)",
+    "separatorUnderscore": "Unterstrich (_)",
+    "separatorDot": "Punkt (.)",
+    "maxLengthLabel": "Maximale Slug-Länge (0 = unbegrenzt)",
+    "prefixLabel": "Pfad-Präfix (optional)",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "Pfad-Suffix (optional)",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "In Kleinbuchstaben umwandeln",
+    "expandAmpersandLabel": "& zu „and“ auflösen",
+    "removeStopWordsLabel": "Englische Stoppwörter entfernen",
+    "stripNumbersLabel": "Zahlen entfernen",
+    "smartTrimLabel": "Intelligentes Kürzen an Wortgrenzen",
+    "deduplicateLabel": "Kollisionen deduplizieren (-2, -3)",
+    "resetOptions": "Optionen zurücksetzen",
+    "outputHeading": "Erzeugte Slugs",
+    "tabSlugs": "Slugs",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "Slugs",
+    "statDuplicates": "Dubletten",
+    "statAvgLength": "Ø Länge",
+    "emptyPrompt": "Gib eine oder mehrere Zeilen ein, um URL-Slugs zu erzeugen.",
+    "errorTooLarge": "Die Eingabe überschreitet das Limit von 500 KB. Entferne einige Zeilen und versuche es erneut.",
+    "tableHeading": "Zuordnung Original zu Slug",
+    "colOriginal": "Original",
+    "colSlug": "Slug",
+    "colLength": "Länge",
+    "duplicateBadge": "Dublette",
+    "emptySlug": "(leer)"
+  }
+}

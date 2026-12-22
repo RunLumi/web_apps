@@ -100,6 +100,18 @@ function toRegexMatch(matchArray: RegExpExecArray): RegexMatch {
 }
 
 /**
+ * Returns the index to resume from after an empty match at `index`. With the u flag it steps
+ * over a whole surrogate pair, so lastIndex never lands inside an astral character. This is the
+ * same AdvanceStringIndex rule that String.prototype.matchAll and replace apply.
+ */
+function advanceAfterEmptyMatch(text: string, index: number, unicode: boolean): number {
+  if (unicode && (text.codePointAt(index) ?? 0) > 0xffff) {
+    return index + 2;
+  }
+  return index + 1;
+}
+
+/**
  * Compiles and executes a regular expression with length limits,
  * zero-length match loop protection, and a bounded match cap.
  */
@@ -131,6 +143,7 @@ export function runRegex(
       }
     } else {
       let m: RegExpExecArray | null;
+      const unicode = cleanFlags.includes('u');
       while ((m = re.exec(text)) !== null) {
         if (matches.length >= MAX_MATCHES) {
           truncated = true;
@@ -138,7 +151,7 @@ export function runRegex(
         }
         matches.push(toRegexMatch(m));
         if (m[0].length === 0) {
-          re.lastIndex += 1;
+          re.lastIndex = advanceAfterEmptyMatch(text, m.index, unicode);
         }
       }
     }
