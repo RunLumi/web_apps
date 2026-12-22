@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "ወደ ዋናው ይዘት ይለፉ",
+    "homeAria": "የLumi Web Apps መነሻ ገጽ",
+    "navAria": "አሰሳ",
+    "privacy": "ግላዊነት",
+    "privacyFooter": "ግላዊነት",
+    "licenses": "ፈቃዶች",
+    "saved": "የተቀመጡ",
+    "savedApps": "የተቀመጡ መተግበሪያዎች",
+    "language": "ቋንቋ",
+    "chooseLanguage": "ቋንቋ ይምረጡ",
+    "searchLanguages": "ቋንቋዎችን ይፈልጉ…",
+    "close": "ዝጋ",
+    "tierLabels": {
+      "1": "ዓለም አቀፍ ዋና",
+      "2": "አካባቢያዊ",
+      "3": "ዓለም አቀፍ",
+      "4": "ተጨማሪ ቋንቋዎች"
+    },
+    "privacyDialog": {
+      "title": "እዚህ የሚቆየው ምንድን ነው?",
+      "p1": "ፋይሎችዎ፣ ጽሑፎችዎ እና ስሌቶችዎ በዚህ ትር ውስጥ ብቻ ይቆያሉ። Lumi ድረ-ገጹን በCloudflare በኩል ያቀርባል። ገጽ ሲከፈት የIP አድራሻዎን እና የገጹን መንገድ ጨምሮ መደበኛ የድር ጥያቄዎች ይላካሉ። እያንዳንዱ የ/webapps/ ገጽ ጉብኝቶችን ለመቁጠር Google Analytics ይጠቀማል። ወደ Analytics የሚላኩ የገጽ URL አድራሻዎች የጥያቄ እና የቁርጥራጭ እሴቶችን አያካትቱም። Google ኩኪዎችን ሊጠቀም እንዲሁም የመሣሪያ እና የአጠቃቀም ውሂብን ሊያስኬድ ይችላል።",
+      "p2": "የተቀመጡ መተግበሪያ መለያዎች እና የእይታ ምርጫ ብቻ የአሳሽ ማከማቻን ይጠቀማሉ። ዕልባቶችን በማንሳት እና እይታውን ዳግም በማስጀመር ወይም የጣቢያ ውሂብን በማጽዳት ሊሰርዟቸው ይችላሉ። በዚህ ጎራ ላይ ያሉ ሌሎች ገጾች ተመሳሳዩን የአሳሽ ማከማቻ ይጋራሉ።",
+      "p3": "የተጋራ የቅንብሮች አገናኝ የሚታዩትን ቅንብሮች ያካትታል። ያ አገናኝ ያለው ማንኛውም ሰው ሊያነባቸው ይችላል። የቅንጥብ ሰሌዳ ቅጂዎች እና ውርዶች በእርስዎ ቁጥጥር ስር ይቆያሉ።"
+    }
+  },
+  "home": {
+    "heading": "የዕለት ተዕለት መሣሪያዎች",
+    "title": "ለዕለት ተዕለት ሥራዎች ነፃ የአሳሽ መሣሪያዎች",
+    "tagline": "በአሳሽዎ ውስጥ የሚሠሩ ነፃ የድር መተግበሪያዎች። ምዝገባ የለም፣ ፋይል መጫን የለም።",
+    "categorySuffix": " በአሳሽዎ ውስጥ በነፃ እና በመሣሪያዎ ላይ ይሠራሉ።",
+    "pageSuffix": " · ገጽ "
+  },
+  "directory": {
+    "allApps": "ሁሉም መተግበሪያዎች",
+    "allAppsShort": "ሁሉም",
+    "searchLabel": "ሁሉንም መተግበሪያዎች ይፈልጉ",
+    "searchPlaceholder": "መተግበሪያ ወይም ሥራ ይፈልጉ…",
+    "clearSearch": "ፍለጋውን አጽዳ",
+    "categoriesAria": "ምድቦች",
+    "gridView": "የፍርግርግ እይታ",
+    "listView": "የዝርዝር እይታ",
+    "savedApps": "የተቀመጡ መተግበሪያዎች",
+    "searchResults": "የፍለጋ ውጤቶች",
+    "showAll": "ሁሉንም አሳይ",
+    "indexError": "የፍለጋ ማውጫውን መጫን አልተቻለም።",
+    "retry": "እንደገና ሞክር",
+    "noSavedTitle": "ገና የተቀመጡ መተግበሪያዎች የሉም",
+    "noSavedBody": "መተግበሪያውን በዚህ አሳሽ ላይ ለማስቀመጥ የዕልባት ምልክቱን ይምረጡ።",
+    "noResultsTitle": "ተዛማጅ መተግበሪያዎች አልተገኙም",
+    "noResultsBody": "አጭር ሐረግ ወይም የፋይል ዓይነት ይሞክሩ።",
+    "appsAria": "መተግበሪያዎች",
+    "showMore": "ተጨማሪ አሳይ",
+    "prev": "ተመለስ",
+    "next": "ቀጣይ"
+  },
+  "tool": {
+    "breadcrumbsAria": "የአሰሳ መንገድ",
+    "allApps": "ሁሉም መተግበሪያዎች",
+    "enableJs": "ይህን መተግበሪያ ለመጠቀም JavaScript ያንቁ።",
+    "processedLocally": "በመሣሪያዎ ላይ ይከናወናል",
+    "howToUse": "እንዴት እንደሚጠቀሙ",
+    "example": "ምሳሌ",
+    "faq": "በተደጋጋሚ የሚጠየቁ ጥያቄዎች",
+    "relatedApps": "ተዛማጅ መተግበሪያዎች"
+  },
+  "controls": {
+    "copy": "ቅዳ",
+    "copied": "ተቀድቷል",
+    "copySettingsLink": "የቅንብሮች አገናኝ ቅዳ",
+    "copyManually": "በእጅ ቅዳ",
+    "download": "አውርድ",
+    "start": "ጀምር",
+    "pause": "ለጊዜው አቁም",
+    "startAgain": "እንደገና ጀምር",
+    "reset": "ዳግም አስጀምር",
+    "save": "አስቀምጥ",
+    "saved": "ተቀምጧል",
+    "saveApp": "መተግበሪያ አስቀምጥ",
+    "removeFromSaved": "ከተቀመጡት አስወግድ",
+    "saveError": "ማስቀመጥ አልተቻለም። የአሳሽዎን የማከማቻ ቅንብሮች ያረጋግጡ።"
+  },
+  "footer": {
+    "tagline": "በትርዎ ውስጥ በቀጥታ የሚሠሩ ግላዊ የአሳሽ መሣሪያዎች። ምዝገባ የለም፣ ፋይል መጫን የለም።",
+    "toolsLabel": "መሣሪያዎች",
+    "languagesCountLabel": "ቋንቋዎች",
+    "localOnly": "በመሣሪያ ላይ ብቻ",
+    "categoriesHeading": "ምድቦች",
+    "popularHeading": "ተወዳጅ መሣሪያዎች",
+    "resourcesHeading": "ግብዓቶች",
+    "languagesHeading": "ቋንቋዎች",
+    "moreLanguages": "ተጨማሪ ቋንቋዎች",
+    "sitemap": "የጣቢያ ካርታ",
+    "localeSitemap": "የቋንቋ ካርታ",
+    "lastBuilt": "የቅርብ ጊዜ ግንባታ",
+    "copyright": "Lumi Web Apps"
+  }
+}

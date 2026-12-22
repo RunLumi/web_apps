@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF y documentos",
+    "h1": "PDF y documentos",
+    "title": "Utilidades PDF gratuitas en el navegador sin subir ficheros",
+    "summary": "Combina, separa, comprime e inspecciona documentos PDF sin subir nada.",
+    "description": "Gestiona, une, divide y comprime ficheros PDF en tu ordenador desde el navegador. Sin envíos externos y al instante."
+  },
+  "images": {
+    "name": "Imágenes y fotografía",
+    "h1": "Imágenes y fotografía",
+    "title": "Utilidades gratuitas para comprimir y convertir fotos online",
+    "summary": "Optimiza, redimensiona y transforma imágenes en local desde tu equipo.",
+    "description": "Comprime, ajusta dimensiones y pasa fotos entre JPEG, PNG y WebP en el navegador sin subir ningún fichero."
+  },
+  "audio-video": {
+    "name": "Audio, vídeo y subtítulos",
+    "h1": "Audio, vídeo y subtítulos",
+    "title": "Utilidades de audio, vídeo y subtítulos SRT sin subidas",
+    "summary": "Reajusta subtítulos y trabaja con ficheros multimedia dentro de la pestaña.",
+    "description": "Sincroniza subtítulos SRT y consulta o edita ficheros de audio y vídeo directamente en tu navegador, en local."
+  },
+  "files": {
+    "name": "Ficheros y archivos comprimidos",
+    "h1": "Ficheros y archivos comprimidos",
+    "title": "Utilidades gratuitas para gestionar ficheros y archivos comprimidos",
+    "summary": "Revisa, parte y empaqueta ficheros locales sin salir del navegador.",
+    "description": "Trabaja con archivos comprimidos, sumas de comprobación y ficheros estructurados de manera privada en tu pestaña."
+  },
+  "text": {
+    "name": "Texto y escritura",
+    "h1": "Texto y escritura",
+    "title": "Herramientas online para contar, depurar y formatear textos",
+    "summary": "Cuenta, limpia, compara y formatea texto en local. La analítica mide visitas de página, nunca el contenido escrito.",
+    "description": "Revisa, depura, coteja y convierte texto plano y Markdown directamente desde el navegador web."
+  },
+  "developer": {
+    "name": "Programación y datos",
+    "h1": "Programación y datos",
+    "title": "Utilidades para desarrolladores, JSON, CSV y depuración local",
+    "summary": "Pasa JSON a CSV, da formato a datos y verifica patrones en local.",
+    "description": "Convierte datos estructurados JSON y CSV, codifica cadenas y depura formatos técnicos en privado en tu pestaña."
+  },
+  "design": {
+    "name": "Diseño web y CSS",
+    "h1": "Diseño web y CSS",
+    "title": "Generadores gratuitos de código CSS y estilos de interfaz",
+    "summary": "Perfila sombras, paletas de color y estilos de diseño con vista previa al momento.",
+    "description": "Genera sombras CSS, combinaciones de color y variables visuales con previsualización instantánea en el navegador."
+  },
+  "calculators": {
+    "name": "Calculadoras y cálculo",
+    "h1": "Calculadoras y cálculo",
+    "title": "Calculadoras gratuitas para parciales, finanzas y cifras",
+    "summary": "Planifica ritmos de carrera, presupuestos y cálculos habituales con fórmulas claras.",
+    "description": "Obtén parciales de carrera, porcentajes e importes prácticos en local con fórmulas totalmente verificables."
+  },
+  "converters": {
+    "name": "Conversores de unidades y hora",
+    "h1": "Conversores de unidades y hora",
+    "title": "Conversores gratuitos de medidas, husos horarios y bases",
+    "summary": "Pasa unidades, zonas horarias y sistemas numéricos con precisión en el navegador.",
+    "description": "Realiza conversiones precisas de unidades, fechas y husos horarios en local y con formato regional."
+  },
+  "productivity": {
+    "name": "Temporizadores y productividad",
+    "h1": "Temporizadores y productividad",
+    "title": "Temporizadores de concentración y utilidades para grupos",
+    "summary": "Cronometra bloques de concentración o reparte a un grupo en equipos equilibrados.",
+    "description": "Activa temporizadores silenciosos, crea equipos compensados y organiza tus sesiones sin registrarte."
+  },
+  "security": {
+    "name": "Seguridad y privacidad",
+    "h1": "Seguridad y privacidad",
+    "title": "Utilidades gratuitas de seguridad y privacidad en local",
+    "summary": "Crea contraseñas, hashes y tokens locales sin efectuar peticiones de red.",
+    "description": "Genera claves robustas, obtén resúmenes criptográficos y elimina metadatos íntegramente en tu ordenador."
+  },
+  "everyday": {
+    "name": "Día a día y cocina",
+    "h1": "Día a día y cocina",
+    "title": "Utilidades prácticas y calculadoras de recetas cotidianas",
+    "summary": "Calcula café de filtro y resuelve tareas diarias con medidas exactas.",
+    "description": "Ajusta recetas de café de filtro y agiliza rutinas domésticas y cotidianas desde el navegador."
+  }
+}

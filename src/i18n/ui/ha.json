@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Tsallaka zuwa abun ciki",
+    "homeAria": "Shafin gida na Lumi Web Apps",
+    "navAria": "Kewaya",
+    "privacy": "Sirri",
+    "privacyFooter": "Sirri",
+    "licenses": "Lasisi",
+    "saved": "An adana",
+    "savedApps": "Manhajoji da aka adana",
+    "language": "Harshe",
+    "chooseLanguage": "Zaɓi harshe",
+    "searchLanguages": "Nemi harsuna…",
+    "close": "Rufe",
+    "tierLabels": {
+      "1": "Manyan duniya",
+      "2": "Na yanki",
+      "3": "Na duniya",
+      "4": "Ƙarin harsuna"
+    },
+    "privacyDialog": {
+      "title": "Me yake zama a nan?",
+      "p1": "Fayilolinka, rubutunka da lissafinka suna zama a cikin wannan shafin burauza kawai. Lumi tana gabatar da shafin ta Cloudflare. Buɗe shafi yana aika buƙatun yanar gizo na yau da kullum, gami da adireshin IP ɗinka da hanyar shafin. Kowace shafin /webapps/ tana amfani da Google Analytics don ƙirga ziyara. Adiresoshin URL na shafi a Analytics suna cire ƙimar bincike da guntuwar URL. Google na iya amfani da kukis da sarrafa bayanan na'ura da amfani.",
+      "p2": "Lambobin manhajoji da aka adana da zaɓin tsarin kallo kaɗai ke amfani da ma'ajiyar burauza. Goge su ta cire alamomin shafi da sake saita kallo, ko goge bayanan shafin. Sauran shafuka a wannan yankin yanar gizo suna amfani da ma'ajiyar burauza guda ɗaya.",
+      "p3": "Hanyar haɗin saituna da aka raba ta haɗa da saitunan da aka nuna. Duk wanda ke da wannan hanyar haɗin zai iya karanta su. Kwafi a allo da abubuwan da aka sauke suna kasancewa ƙarƙashin ikonka."
+    }
+  },
+  "home": {
+    "heading": "Kayan aikin yau da kullum",
+    "title": "Kayan aikin burauza kyauta don ayyukan yau da kullum",
+    "tagline": "Manhajojin yanar gizo kyauta masu aiki cikin burauzarka. Babu rajista, babu ɗora fayiloli.",
+    "categorySuffix": " Suna aiki kyauta kai tsaye a cikin burauzarka.",
+    "pageSuffix": " · Shafi "
+  },
+  "directory": {
+    "allApps": "Duk manhajoji",
+    "allAppsShort": "Duka",
+    "searchLabel": "Bincika duk manhajoji",
+    "searchPlaceholder": "Nemi manhajoji ko ayyuka…",
+    "clearSearch": "Share bincike",
+    "categoriesAria": "Rukunai",
+    "gridView": "Kallon grid",
+    "listView": "Kallon jeri",
+    "savedApps": "Manhajoji da aka adana",
+    "searchResults": "Sakamakon bincike",
+    "showAll": "Nuna duka",
+    "indexError": "Ba a iya loda fihirisar bincike ba.",
+    "retry": "Sake gwadawa",
+    "noSavedTitle": "Babu manhajoji da aka adana tukuna",
+    "noSavedBody": "Zaɓi alamar shafi don ajiye manhaja a wannan burauzar.",
+    "noResultsTitle": "Babu manhajojin da suka dace",
+    "noResultsBody": "Gwada gajeriyar jumla ko nau'in fayil.",
+    "appsAria": "Manhajoji",
+    "showMore": "Nuna ƙari",
+    "prev": "Baya",
+    "next": "Gaba"
+  },
+  "tool": {
+    "breadcrumbsAria": "Hanyar shafuka",
+    "allApps": "Duk manhajoji",
+    "enableJs": "Kunna JavaScript don amfani da wannan manhaja.",
+    "processedLocally": "Ana sarrafawa a kan na'urarka",
+    "howToUse": "Yadda ake amfani",
+    "example": "Misali",
+    "faq": "Tambayoyin da aka saba yi",
+    "relatedApps": "Manhajoji masu alaƙa"
+  },
+  "controls": {
+    "copy": "Kwafi",
+    "copied": "An kwafi",
+    "copySettingsLink": "Kwafi hanyar haɗin saituna",
+    "copyManually": "Kwafi da hannu",
+    "download": "Sauke",
+    "start": "Fara",
+    "pause": "Dakata",
+    "startAgain": "Sake farawa",
+    "reset": "Sake saita",
+    "save": "Adana",
+    "saved": "An adana",
+    "saveApp": "Adana manhaja",
+    "removeFromSaved": "Cire daga waɗanda aka adana",
+    "saveError": "Ba a iya adanawa ba. Duba saitunan ma'ajiyar burauzarka."
+  },
+  "footer": {
+    "tagline": "Kayan aikin burauza masu sirri waɗanda ke aiki kai tsaye a shafinka. Babu rajista, babu ɗora fayiloli.",
+    "toolsLabel": "kayan aiki",
+    "languagesCountLabel": "harsuna",
+    "localOnly": "A kan na'ura kawai",
+    "categoriesHeading": "Rukunai",
+    "popularHeading": "Shahararrun kayan aiki",
+    "resourcesHeading": "Albarkatu",
+    "languagesHeading": "Harsuna",
+    "moreLanguages": "Ƙarin harsuna",
+    "sitemap": "Taswirar shafi",
+    "localeSitemap": "Taswirar harsuna",
+    "lastBuilt": "Ginin baya-bayan nan",
+    "copyright": "Lumi Web Apps"
+  }
+}

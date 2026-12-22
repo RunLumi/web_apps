@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF & dokumen",
+    "h1": "PDF & dokumen",
+    "title": "Alat PDF dan dokumen lokal gratis di browser",
+    "summary": "Gabung, pisah, kompres, dan periksa dokumen PDF tanpa unggah file.",
+    "description": "Edit, gabungkan, pisahkan, dan optimalkan file PDF langsung di browser Anda. Tanpa unggahan dan hasilnya instan."
+  },
+  "images": {
+    "name": "Gambar & grafis",
+    "h1": "Gambar & grafis",
+    "title": "Alat kompres dan ubah ukuran foto gratis di browser",
+    "summary": "Kompres, ubah ukuran, dan konversi foto secara lokal di perangkat Anda.",
+    "description": "Perkecil ukuran dan konversi gambar JPEG, PNG, serta WebP langsung di browser tanpa mengunggah satu foto pun."
+  },
+  "audio-video": {
+    "name": "Audio, video & subtitle",
+    "h1": "Audio, video & subtitle",
+    "title": "Alat audio, video, dan subtitle gratis di browser",
+    "summary": "Atur ulang waktu subtitle dan olah file media secara lokal di tab Anda.",
+    "description": "Sinkronkan subtitle SRT serta periksa atau sunting file audio dan video langsung di browser tanpa unggah file."
+  },
+  "files": {
+    "name": "File & arsip",
+    "h1": "File & arsip",
+    "title": "Utilitas file dan arsip lokal gratis di browser",
+    "summary": "Periksa, pecah, dan kemas file lokal tanpa keluar dari browser.",
+    "description": "Kelola arsip, checksum, dan file terstruktur secara privat langsung di dalam tab browser Anda."
+  },
+  "text": {
+    "name": "Teks & penulisan",
+    "h1": "Teks & penulisan",
+    "title": "Alat teks, pemformatan, dan penulisan gratis",
+    "summary": "Hitung, bersihkan, bandingkan, dan format teks secara lokal. Analitik situs hanya menghitung kunjungan halaman, bukan isi alat.",
+    "description": "Analisis, rapikan, bandingkan perbedaan, dan ubah teks biasa maupun Markdown langsung di browser."
+  },
+  "developer": {
+    "name": "Pengembang & data",
+    "h1": "Pengembang & data",
+    "title": "Alat browser untuk developer dan pengolahan data",
+    "summary": "Konversi JSON ke CSV, format data, dan uji pola secara lokal.",
+    "description": "Ubah data terstruktur seperti JSON dan CSV, lakukan encoding nilai, dan debug format developer secara privat di tab ini."
+  },
+  "design": {
+    "name": "Desain & CSS",
+    "h1": "Desain & CSS",
+    "title": "Generator CSS dan desain UI gratis",
+    "summary": "Atur bayangan, warna, dan tata letak dengan pratinjau langsung.",
+    "description": "Buat box shadow CSS rapi, palet warna, dan token visual dengan pratinjau langsung di browser Anda."
+  },
+  "calculators": {
+    "name": "Kalkulator & matematika",
+    "h1": "Kalkulator & matematika",
+    "title": "Kalkulator gratis dan perencana split lari",
+    "summary": "Hitung split lomba, keuangan, dan angka harian dengan rumus jelas.",
+    "description": "Hitung pace lari, persentase, dan angka praktis secara lokal dengan rumus yang transparan."
+  },
+  "converters": {
+    "name": "Konverter satuan & waktu",
+    "h1": "Konverter satuan & waktu",
+    "title": "Konverter satuan, ukuran, dan zona waktu gratis",
+    "summary": "Konversi satuan, zona waktu, dan basis angka secara akurat di browser.",
+    "description": "Konversi cepat dan akurat untuk satuan, tanggal, serta zona waktu yang berjalan lokal sesuai format setempat."
+  },
+  "productivity": {
+    "name": "Timer & produktivitas",
+    "h1": "Timer & produktivitas",
+    "title": "Timer fokus dan alat produktivitas tim gratis",
+    "summary": "Ukur sesi fokus atau bagi peserta ke dalam tim yang seimbang.",
+    "description": "Jalankan timer fokus hening, bentuk tim seimbang, dan rapikan sesi harian tanpa perlu membuat akun."
+  },
+  "security": {
+    "name": "Keamanan & privasi",
+    "h1": "Keamanan & privasi",
+    "title": "Alat keamanan dan privasi sisi klien gratis",
+    "summary": "Buat kata sandi, hash, dan token lokal tanpa permintaan jaringan.",
+    "description": "Ciptakan kata sandi kuat, hitung hash file, dan bersihkan metadata sepenuhnya di perangkat Anda sendiri."
+  },
+  "everyday": {
+    "name": "Harian & gaya hidup",
+    "h1": "Harian & gaya hidup",
+    "title": "Alat bantu harian dan kalkulator resep kopi",
+    "summary": "Seduh kopi pour-over dan selesaikan tugas harian dengan takaran akurat.",
+    "description": "Ukur resep seduh kopi pour-over dan permudah rutinitas harian praktis langsung di browser Anda."
+  }
+}

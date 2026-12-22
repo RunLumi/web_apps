@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF e documentos",
+    "h1": "PDF e documentos",
+    "title": "Ferramentas PDF gratuitas e locais sem enviar arquivos",
+    "summary": "Junte, divida, comprima e confira documentos PDF sem fazer upload.",
+    "description": "Edite, una, separe e otimize arquivos PDF diretamente no navegador. Zero envio e resultados na hora."
+  },
+  "images": {
+    "name": "Imagens e gráficos",
+    "h1": "Imagens e gráficos",
+    "title": "Ferramentas grátis para comprimir e converter imagens",
+    "summary": "Comprima, redimensione e converta fotos localmente no seu aparelho.",
+    "description": "Diminua o peso, ajuste o tamanho e converta imagens JPEG, PNG e WebP no navegador sem enviar nenhuma foto."
+  },
+  "audio-video": {
+    "name": "Áudio, vídeo e legendas",
+    "h1": "Áudio, vídeo e legendas",
+    "title": "Ferramentas grátis de áudio, vídeo e legendas SRT",
+    "summary": "Ajuste o tempo de legendas e processe mídias localmente nesta aba.",
+    "description": "Sincronize legendas SRT e analise ou edite arquivos de áudio e vídeo direto no navegador, sem upload."
+  },
+  "files": {
+    "name": "Arquivos e compactados",
+    "h1": "Arquivos e compactados",
+    "title": "Utilitários grátis para arquivos, compactados e checksums",
+    "summary": "Inspecione, divida e empacote arquivos locais sem sair do navegador.",
+    "description": "Trabalhe com pacotes compactados, somas de verificação e arquivos estruturados com privacidade na aba."
+  },
+  "text": {
+    "name": "Texto e escrita",
+    "h1": "Texto e escrita",
+    "title": "Ferramentas grátis para contar, limpar e formatar textos",
+    "summary": "Conte, limpe, compare e formate textos localmente. A análise do site conta visitas de página, nunca o conteúdo usado.",
+    "description": "Analise, limpe, compare diferenças e transforme texto simples e Markdown direto no navegador."
+  },
+  "developer": {
+    "name": "Programação e dados",
+    "h1": "Programação e dados",
+    "title": "Ferramentas de navegador para devs, JSON e CSV",
+    "summary": "Converta JSON para CSV, formate dados e teste padrões localmente.",
+    "description": "Converta dados estruturados como JSON e CSV, codifique valores e depure formatos com privacidade nesta aba."
+  },
+  "design": {
+    "name": "Design e CSS",
+    "h1": "Design e CSS",
+    "title": "Geradores grátis de CSS e design de interfaces",
+    "summary": "Ajuste sombras, cores e regras de layout com prévia em tempo real.",
+    "description": "Crie sombras CSS limpas, paletas de cores e tokens visuais com visualização imediata no navegador."
+  },
+  "calculators": {
+    "name": "Calculadoras e matemática",
+    "h1": "Calculadoras e matemática",
+    "title": "Calculadoras grátis para splits, ritmo e contas práticas",
+    "summary": "Planeje parciais de corrida, finanças e cálculos diários com fórmulas claras.",
+    "description": "Calcule ritmos de corrida, porcentagens e valores práticos localmente com fórmulas transparentes."
+  },
+  "converters": {
+    "name": "Conversores de unidades e hora",
+    "h1": "Conversores de unidades e hora",
+    "title": "Conversor grátis de unidades, medidas e fusos horários",
+    "summary": "Converta unidades, fusos horários e bases numéricas com precisão no navegador.",
+    "description": "Conversões rápidas e exatas de unidades, datas e fusos horários feitas localmente no padrão do seu idioma."
+  },
+  "productivity": {
+    "name": "Temporizadores e produtividade",
+    "h1": "Temporizadores e produtividade",
+    "title": "Temporizadores de foco e ferramentas para grupos grátis",
+    "summary": "Cronometre sessões de foco ou divida um grupo em equipes equilibradas.",
+    "description": "Use cronômetros silenciosos, monte times balanceados e agilize suas sessões diárias sem criar conta."
+  },
+  "security": {
+    "name": "Segurança e privacidade",
+    "h1": "Segurança e privacidade",
+    "title": "Ferramentas grátis de segurança e privacidade local",
+    "summary": "Gere senhas, hashes e tokens locais sem requisições de rede.",
+    "description": "Crie senhas fortes, calcule hashes de arquivos e remova metadados inteiramente no seu computador."
+  },
+  "everyday": {
+    "name": "Cotidiano e receitas",
+    "h1": "Cotidiano e receitas",
+    "title": "Ajuda prática e calculadoras de receitas para o dia a dia",
+    "summary": "Prepare café coado e resolva tarefas diárias com medidas exatas.",
+    "description": "Calcule receitas de café coado e simplifique rotinas práticas todos os dias direto no navegador."
+  }
+}

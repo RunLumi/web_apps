@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF àti àwọn ìwé",
+    "h1": "PDF àti àwọn ìwé",
+    "title": "Àwọn ohun èlò PDF àti ìwé ọ̀fẹ́ lórí ẹ̀rọ",
+    "summary": "Dàpọ̀, pín, fún pọ̀ kí o sì ṣàyẹ̀wò àwọn ìwé PDF láìgbé fáìlì sókè.",
+    "description": "Ṣàtúnṣe, dàpọ̀, pín kí o sì mú àwọn fáìlì PDF dára sí i tààrà nínú aṣàwákiri rẹ. Kò sí gbígbé sókè, èsì lẹ́sẹ̀kẹsẹ̀."
+  },
+  "images": {
+    "name": "Àwòrán àti ìyàwòrán",
+    "h1": "Àwòrán àti ìyàwòrán",
+    "title": "Àwọn ohun èlò àwòrán àti fọ́tò ọ̀fẹ́ lórí aṣàwákiri",
+    "summary": "Fún pọ̀, ṣàtúnṣe ìwọ̀n kí o sì yí àwọn fọ́tò padà lórí ẹ̀rọ rẹ.",
+    "description": "Fún pọ̀, ṣàtúnṣe ìwọ̀n kí o sì yí àwòrán JPEG, PNG àti WebP padà nínú aṣàwákiri rẹ láìgbé fọ́tò kan ṣoṣo sókè."
+  },
+  "audio-video": {
+    "name": "Ohùn, fídíò àti àkọlé abẹ́",
+    "h1": "Ohùn, fídíò àti àkọlé abẹ́",
+    "title": "Àwọn ohun èlò ohùn, fídíò àti àkọlé abẹ́ ọ̀fẹ́",
+    "summary": "Ṣàtúnṣe àkókò àkọlé abẹ́ kí o sì ṣiṣẹ́ lórí àwọn fáìlì orin àti fídíò nínú tábù rẹ.",
+    "description": "Ṣètò àkọlé abẹ́ SRT kí o sì ṣàyẹ̀wò tàbí ṣàtúnṣe fáìlì ohùn àti fídíò tààrà nínú aṣàwákiri rẹ láìgbé fáìlì sókè."
+  },
+  "files": {
+    "name": "Fáìlì àti àkójọ ìpamọ́",
+    "h1": "Fáìlì àti àkójọ ìpamọ́",
+    "title": "Àwọn ohun èlò fáìlì àti àkójọ ìpamọ́ ọ̀fẹ́",
+    "summary": "Ṣàyẹ̀wò, pín kí o sì dì àwọn fáìlì abẹ́lé láìkúrò nínú aṣàwákiri rẹ.",
+    "description": "Ṣiṣẹ́ pẹ̀lú àkójọ ìpamọ́, àmì ìdánilójú àti fáìlì alátòjọ ní àṣírí nínú tábù aṣàwákiri rẹ."
+  },
+  "text": {
+    "name": "Ọ̀rọ̀ àti ìkọ̀wé",
+    "h1": "Ọ̀rọ̀ àti ìkọ̀wé",
+    "title": "Àwọn ohun èlò ọ̀rọ̀, ìṣètò àti ìkọ̀wé ọ̀fẹ́",
+    "summary": "Kà, fọ̀ mọ́, fi wéra kí o sì ṣètò ọ̀rọ̀ lórí ẹ̀rọ rẹ. Ìṣírò ojú-òpó ń ka àbẹ̀wò ojú-ewé, kì í ṣe àkóónú ohun èlò.",
+    "description": "Ṣàyẹ̀wò, fọ̀ mọ́, wá ìyàtọ̀ kí o sì yí ọ̀rọ̀ lásán àti Markdown padà tààrà nínú aṣàwákiri rẹ."
+  },
+  "developer": {
+    "name": "Olùdàgbàsókè àti dátà",
+    "h1": "Olùdàgbàsókè àti dátà",
+    "title": "Àwọn ohun èlò aṣàwákiri fún olùdàgbàsókè àti dátà",
+    "summary": "Yí JSON sí CSV, ṣètò dátà kí o sì dán àwọn àpẹẹrẹ wò lórí ẹ̀rọ rẹ.",
+    "description": "Yí dátà alátòjọ bíi JSON àti CSV padà, kọ koodu ìyọrísí kí o sì ṣàtúnṣe àwọn ọ̀nà olùdàgbàsókè ní àṣírí nínú tábù yìí."
+  },
+  "design": {
+    "name": "Àwòrán àpẹẹrẹ àti CSS",
+    "h1": "Àwòrán àpẹẹrẹ àti CSS",
+    "title": "Àwọn olùpèsè àwòrán CSS àti UI ọ̀fẹ́",
+    "summary": "Ṣàtúnṣe òjìji, àwọ̀ àti òfin ìṣètò pẹ̀lú àwòkọ lẹ́sẹ̀kẹsẹ̀.",
+    "description": "Ṣẹ̀dá àwọn òjìji CSS mímọ́, àkójọ àwọ̀ àti àmì ìrísí pẹ̀lú àwòkọ lẹ́sẹ̀kẹsẹ̀ nínú aṣàwákiri rẹ."
+  },
+  "calculators": {
+    "name": "Ẹ̀rọ ìṣirò àti ìṣirò",
+    "h1": "Ẹ̀rọ ìṣirò àti ìṣirò",
+    "title": "Àwọn ẹ̀rọ ìṣirò ọ̀fẹ́ àti olùṣètò ìpín eré",
+    "summary": "Ṣètò ìpín eré, ìnáwó àti àwọn nọ́mbà ojoojúmọ́ pẹ̀lú àgbékalẹ̀ tó ṣe kedere.",
+    "description": "Ṣírò ìyára eré, ìdá ọgọ́rùn-ún àti àwọn nọ́mbà tó wúlò lórí ẹ̀rọ rẹ pẹ̀lú àgbékalẹ̀ tó yéni."
+  },
+  "converters": {
+    "name": "Olùyípadà ìwọ̀n àti àkókò",
+    "h1": "Olùyípadà ìwọ̀n àti àkókò",
+    "title": "Àwọn olùyípadà ìwọ̀n, òṣùwọ̀n àti àkókò ọ̀fẹ́",
+    "summary": "Yí àwọn ìwọ̀n, agbègbè àkókò àti ìṣètò nọ́mbà padà ní pàtó nínú aṣàwákiri rẹ.",
+    "description": "Ìyípadà kíákíá àti pàtó fún ìwọ̀n, ọjọ́ àti agbègbè àkókò tó ń ṣiṣẹ́ lórí ẹ̀rọ rẹ ní ìbámu pẹ̀lú èdè rẹ."
+  },
+  "productivity": {
+    "name": "Aago àkókò àti ìṣiṣẹ́dára",
+    "h1": "Aago àkókò àti ìṣiṣẹ́dára",
+    "title": "Aago ìdojúkọ àti àwọn ohun èlò ẹgbẹ́ ọ̀fẹ́",
+    "summary": "Wọn àkókò ìdojúkọ tàbí pín ẹgbẹ́ sí àwọn àwùjọ tó dọ́gba.",
+    "description": "Lo aago ìdojúkọ aláìpariwo, ṣètò àwọn ẹgbẹ́ tó dọ́gba kí o sì mú iṣẹ́ ojoojúmọ́ rọrùn láìní àkọọ́lẹ̀."
+  },
+  "security": {
+    "name": "Ààbò àti àṣírí",
+    "h1": "Ààbò àti àṣírí",
+    "title": "Àwọn ohun èlò ààbò àti àṣírí ọ̀fẹ́ lórí ẹ̀rọ",
+    "summary": "Ṣẹ̀dá ọ̀rọ̀ aṣínà, hash àti àmì àbẹ́lé láìfi ìbéèrè ayélujára ránṣẹ́.",
+    "description": "Ṣẹ̀dá ọ̀rọ̀ aṣínà tó lágbára, ṣírò hash fáìlì kí o sì pa metadata rẹ́ pátápátá lórí ẹ̀rọ rẹ."
+  },
+  "everyday": {
+    "name": "Ojoojúmọ́ àti ìgbésí ayé",
+    "h1": "Ojoojúmọ́ àti ìgbésí ayé",
+    "title": "Àwọn olùrànlọ́wọ́ ojoojúmọ́ àti ìṣirò oúnjẹ",
+    "summary": "Sè kọfí àfẹ́sẹ́ kí o sì ṣe àwọn iṣẹ́ ojoojúmọ́ pẹ̀lú ìwọ̀n pàtó.",
+    "description": "Wọn ìtọ́nisọ́nà kọfí àfẹ́sẹ́ kí o sì mú àwọn iṣẹ́ ojoojúmọ́ rọrùn tààrà nínú aṣàwákiri rẹ."
+  }
+}

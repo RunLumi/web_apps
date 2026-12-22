@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Spring til indhold",
+    "homeAria": "Lumi Web Apps forside",
+    "navAria": "Navigation",
+    "privacy": "Privatliv",
+    "privacyFooter": "Privatliv",
+    "licenses": "Licenser",
+    "saved": "Gemt",
+    "savedApps": "Gemte apps",
+    "language": "Sprog",
+    "chooseLanguage": "Vælg sprog",
+    "searchLanguages": "Søg sprog…",
+    "close": "Luk",
+    "tierLabels": {
+      "1": "Globale kernesprog",
+      "2": "Regionale",
+      "3": "Globale",
+      "4": "Flere sprog"
+    },
+    "privacyDialog": {
+      "title": "Hvad bliver her?",
+      "p1": "Dine filer, din tekst og dine beregninger bliver i denne fane. Lumi leverer websitet via Cloudflare. Når en side indlæses, sendes almindelige webanmodninger, herunder din IP-adresse og sidens sti. Hver /webapps/-side bruger Google Analytics til at tælle besøg. Side-URL'er til analyse udelader forespørgsels- og fragmentværdier. Google kan bruge cookies og behandle enheds- og brugsdata.",
+      "p2": "Kun gemte app-id'er og layoutpræferencen bruger lokal lagring. Ryd dem ved at fjerne bogmærker og nulstille visningen, eller ved at rydde webstedsdata. Andre sider på dette domæne deler den samme browserlagring.",
+      "p3": "Et delt indstillingslink indeholder de viste indstillinger. Alle med linket kan læse dem. Udklipsholder og downloads forbliver under din kontrol."
+    }
+  },
+  "home": {
+    "heading": "Værktøjer til hverdagen",
+    "title": "Gratis browserværktøjer til hverdagens opgaver",
+    "tagline": "Gratis webapps, der kører direkte i din browser. Ingen oprettelse, uden upload.",
+    "categorySuffix": " Arbejd lokalt og gratis i din browser.",
+    "pageSuffix": " · Side "
+  },
+  "directory": {
+    "allApps": "Alle apps",
+    "allAppsShort": "Alle",
+    "searchLabel": "Søg i alle apps",
+    "searchPlaceholder": "Søg apps eller opgaver…",
+    "clearSearch": "Ryd søgning",
+    "categoriesAria": "Kategorier",
+    "gridView": "Gittervisning",
+    "listView": "Listevisning",
+    "savedApps": "Gemte apps",
+    "searchResults": "Søgeresultater",
+    "showAll": "Vis alle",
+    "indexError": "Søgeindekset kunne ikke indlæses.",
+    "retry": "Prøv igen",
+    "noSavedTitle": "Ingen gemte apps endnu",
+    "noSavedBody": "Vælg et bogmærke for at gemme en app i denne browser.",
+    "noResultsTitle": "Ingen matchende apps",
+    "noResultsBody": "Prøv en kortere sætning eller en filtype.",
+    "appsAria": "Apps",
+    "showMore": "Vis flere",
+    "prev": "Tilbage",
+    "next": "Næste"
+  },
+  "tool": {
+    "breadcrumbsAria": "Brødkrummesti",
+    "allApps": "Alle apps",
+    "enableJs": "Aktivér JavaScript for at bruge denne app.",
+    "processedLocally": "Behandles lokalt på din enhed",
+    "howToUse": "Sådan bruger du den",
+    "example": "Eksempel",
+    "faq": "Ofte stillede spørgsmål",
+    "relatedApps": "Relaterede apps"
+  },
+  "controls": {
+    "copy": "Kopiér",
+    "copied": "Kopieret",
+    "copySettingsLink": "Kopiér indstillingslink",
+    "copyManually": "Kopiér manuelt",
+    "download": "Download",
+    "start": "Start",
+    "pause": "Pause",
+    "startAgain": "Start forfra",
+    "reset": "Nulstil",
+    "save": "Gem",
+    "saved": "Gemt",
+    "saveApp": "Gem app",
+    "removeFromSaved": "Fjern fra gemte",
+    "saveError": "Kunne ikke gemme. Tjek browserens lagringsindstillinger."
+  },
+  "footer": {
+    "tagline": "Privatlivsvenlige browserværktøjer, der kører lokalt direkte i din fane. Ingen oprettelse, ingen filupload.",
+    "toolsLabel": "værktøjer",
+    "languagesCountLabel": "sprog",
+    "localOnly": "Lokalt først",
+    "categoriesHeading": "Kategorier",
+    "popularHeading": "Udvalgte værktøjer",
+    "resourcesHeading": "Ressourcer",
+    "languagesHeading": "Sprog",
+    "moreLanguages": "Flere sprog",
+    "sitemap": "Sitemap",
+    "localeSitemap": "Sprog-sitemap",
+    "lastBuilt": "Seneste build",
+    "copyright": "Lumi Web Apps"
+  }
+}

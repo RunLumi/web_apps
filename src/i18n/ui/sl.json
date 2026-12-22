@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "spletne aplikacije",
+    "skipToContent": "Preskoči na vsebino",
+    "homeAria": "Domov – Lumi spletne aplikacije",
+    "navAria": "Navigacija",
+    "privacy": "Zasebnost",
+    "privacyFooter": "Zasebnost",
+    "licenses": "Licence",
+    "saved": "Shranjeno",
+    "savedApps": "Shranjene aplikacije",
+    "language": "Jezik",
+    "chooseLanguage": "Izberi jezik",
+    "searchLanguages": "Išči jezike…",
+    "close": "Zapri",
+    "tierLabels": {
+      "1": "Svetovni jedrni",
+      "2": "Regionalni",
+      "3": "Globalni",
+      "4": "Več jezikov"
+    },
+    "privacyDialog": {
+      "title": "Kaj ostane tukaj?",
+      "p1": "Vaše datoteke, besedilo in izračuni ostanejo v tem zavihku. Lumi spletno mesto streže prek storitve Cloudflare. Nalaganje strani pošlje običajne spletne zahtevke, vključno z vašim IP-naslovom in potjo strani. Vsaka stran /webapps/ uporablja Google Analytics za štetje obiskov. URL-ji v analitiki ne vsebujejo poizvedbenih parametrov in fragmentov. Google lahko uporablja piškotke ter obdeluje podatke o napravi in uporabi.",
+      "p2": "Samo identifikatorji shranjenih aplikacij in izbira postavitve uporabljajo lokalno shrambo. Izbrišete jih tako, da odstranite zaznamke in ponastavite pogled ali počistite podatke strani. Druge strani na tej domeni si delijo isto shrambo brskalnika.",
+      "p3": "Povezava za deljenje nastavitev vključuje prikazane nastavitve. Kdor ima to povezavo, jih lahko prebere. Kopiranje v odložišče in prenosi ostanejo pod vašim nadzorom."
+    }
+  },
+  "home": {
+    "heading": "Vsakdanja orodja",
+    "title": "Brezplačna spletna orodja za vsak dan",
+    "tagline": "Brezplačne spletne aplikacije, ki delujejo v brskalniku. Brez prijave in brez nalaganja datotek.",
+    "categorySuffix": " Deluje lokalno in brezplačno v vašem brskalniku.",
+    "pageSuffix": " · Stran "
+  },
+  "directory": {
+    "allApps": "Vse aplikacije",
+    "allAppsShort": "Vse",
+    "searchLabel": "Išči po vseh aplikacijah",
+    "searchPlaceholder": "Išči orodja ali naloge…",
+    "clearSearch": "Počisti iskanje",
+    "categoriesAria": "Kategorije",
+    "gridView": "Mrežni pogled",
+    "listView": "Pogled seznama",
+    "savedApps": "Shranjene aplikacije",
+    "searchResults": "Rezultati iskanja",
+    "showAll": "Prikaži vse",
+    "indexError": "Iskalnega kazala ni mogoče naložiti.",
+    "retry": "Poskusi znova",
+    "noSavedTitle": "Ni še shranjenih aplikacij",
+    "noSavedBody": "Izberite zaznamek, da aplikacijo shranite v tem brskalniku.",
+    "noResultsTitle": "Ni ujemajočih se aplikacij",
+    "noResultsBody": "Poskusite s krajšim izrazom ali vrsto datoteke.",
+    "appsAria": "Aplikacije",
+    "showMore": "Prikaži več",
+    "prev": "Nazaj",
+    "next": "Naprej"
+  },
+  "tool": {
+    "breadcrumbsAria": "Drobtinice",
+    "allApps": "Vse aplikacije",
+    "enableJs": "Omogočite JavaScript za uporabo te aplikacije.",
+    "processedLocally": "Obdelano na vaši napravi",
+    "howToUse": "Kako uporabljati",
+    "example": "Primer",
+    "faq": "Pogosta vprašanja",
+    "relatedApps": "Sorodne aplikacije"
+  },
+  "controls": {
+    "copy": "Kopiraj",
+    "copied": "Kopirano",
+    "copySettingsLink": "Kopiraj povezavo nastavitev",
+    "copyManually": "Kopiraj ročno",
+    "download": "Prenesi",
+    "start": "Začni",
+    "pause": "Premor",
+    "startAgain": "Začni znova",
+    "reset": "Ponastavi",
+    "save": "Shrani",
+    "saved": "Shranjeno",
+    "saveApp": "Shrani aplikacijo",
+    "removeFromSaved": "Odstrani iz shranjenih",
+    "saveError": "Shranjevanje ni uspelo. Preverite nastavitve shrambe v brskalniku."
+  },
+  "footer": {
+    "tagline": "Zasebna orodja v brskalniku, ki tečejo neposredno v vašem zavihku. Brez računa in brez pošiljanja datotek.",
+    "toolsLabel": "orodij",
+    "languagesCountLabel": "jezikov",
+    "localOnly": "Lokalna obdelava",
+    "categoriesHeading": "Kategorije",
+    "popularHeading": "Izbrana orodja",
+    "resourcesHeading": "Viri",
+    "languagesHeading": "Jeziki",
+    "moreLanguages": "Več jezikov",
+    "sitemap": "Zemljevid strani",
+    "localeSitemap": "Zemljevid strani za ta jezik",
+    "lastBuilt": "Zadnja različica",
+    "copyright": "Lumi Web Apps"
+  }
+}

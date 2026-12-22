@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Neidio i'r cynnwys",
+    "homeAria": "Hafan Lumi Web Apps",
+    "navAria": "Llywio",
+    "privacy": "Preifatrwydd",
+    "privacyFooter": "Preifatrwydd",
+    "licenses": "Trwyddedau",
+    "saved": "Wedi'u cadw",
+    "savedApps": "Apiau wedi'u cadw",
+    "language": "Iaith",
+    "chooseLanguage": "Dewis iaith",
+    "searchLanguages": "Chwilio ieithoedd…",
+    "close": "Cau",
+    "tierLabels": {
+      "1": "Craidd byd-eang",
+      "2": "Rhanbarthol",
+      "3": "Byd-eang",
+      "4": "Rhagor o ieithoedd"
+    },
+    "privacyDialog": {
+      "title": "Beth sy'n aros yma?",
+      "p1": "Mae eich ffeiliau, testun a chyfrifiadau yn aros yn y tab hwn. Mae Lumi yn darparu'r wefan trwy Cloudflare. Mae llwytho tudalen yn anfon ceisiadau gwe arferol, gan gynnwys eich cyfeiriad IP a llwybr y dudalen. Mae pob tudalen /webapps/ yn defnyddio Google Analytics i gyfrif ymweliadau. Mae URLau dadansoddi yn hepgor gwerthoedd ymholiad a darnau. Gall Google ddefnyddio cwcis a phrosesu data dyfais a defnydd.",
+      "p2": "Dim ond IDau apiau wedi'u cadw a dewis cynllun sy'n defnyddio storfa leol. Gallwch eu clirio trwy dynnu nodau tudalen ac ailosod y golwg, neu glirio data'r wefan. Mae tudalennau eraill ar y parth hwn yn rhannu'r un storfa porwr.",
+      "p3": "Mae dolen gosodiadau a rennir yn cynnwys y gosodiadau a ddangosir. Gall unrhyw un sydd â'r ddolen honno eu darllen. Mae copïau clipfwrdd a lawrlwythiadau yn aros dan eich rheolaeth."
+    }
+  },
+  "home": {
+    "heading": "Offer bob dydd",
+    "title": "Offer porwr am ddim ar gyfer tasgau bob dydd",
+    "tagline": "Apiau gwe am ddim sy'n rhedeg yn eich porwr. Dim cofrestru, dim llwytho i fyny.",
+    "categorySuffix": " Gweithio'n lleol yn eich porwr am ddim.",
+    "pageSuffix": " · Tudalen "
+  },
+  "directory": {
+    "allApps": "Pob ap",
+    "allAppsShort": "Pob ap",
+    "searchLabel": "Chwilio pob ap",
+    "searchPlaceholder": "Chwilio apiau neu dasgau…",
+    "clearSearch": "Clirio'r chwiliad",
+    "categoriesAria": "Categorïau",
+    "gridView": "Golwg grid",
+    "listView": "Golwg rhestr",
+    "savedApps": "Apiau wedi'u cadw",
+    "searchResults": "Canlyniadau chwilio",
+    "showAll": "Dangos y cyfan",
+    "indexError": "Methu llwytho'r mynegai chwilio.",
+    "retry": "Rhoi cynnig arall",
+    "noSavedTitle": "Dim apiau wedi'u cadw eto",
+    "noSavedBody": "Dewiswch nod tudalen i gadw ap ar y porwr hwn.",
+    "noResultsTitle": "Dim apiau sy'n cyfateb",
+    "noResultsBody": "Rhowch gynnig ar ymadrodd byrrach neu fath o ffeil.",
+    "appsAria": "Apiau",
+    "showMore": "Dangos mwy",
+    "prev": "Yn ôl",
+    "next": "Nesaf"
+  },
+  "tool": {
+    "breadcrumbsAria": "Briwsion bara",
+    "allApps": "Pob ap",
+    "enableJs": "Galluogwch JavaScript i ddefnyddio'r ap hwn.",
+    "processedLocally": "Wedi'i brosesu ar eich dyfais",
+    "howToUse": "Sut i'w ddefnyddio",
+    "example": "Enghraifft",
+    "faq": "Cwestiynau cyffredin",
+    "relatedApps": "Apiau cysylltiedig"
+  },
+  "controls": {
+    "copy": "Copïo",
+    "copied": "Wedi'i gopïo",
+    "copySettingsLink": "Copïo dolen gosodiadau",
+    "copyManually": "Copïo â llaw",
+    "download": "Lawrlwytho",
+    "start": "Dechrau",
+    "pause": "Oedi",
+    "startAgain": "Dechrau eto",
+    "reset": "Ailosod",
+    "save": "Cadw",
+    "saved": "Wedi'i gadw",
+    "saveApp": "Cadw ap",
+    "removeFromSaved": "Tynnu o'r rhai a gadwyd",
+    "saveError": "Methu cadw. Gwiriwch gosodiadau storfa eich porwr."
+  },
+  "footer": {
+    "tagline": "Offer porwr preifat, lleol-yn-gyntaf sy'n rhedeg yn uniongyrchol yn eich tab. Dim cofrestru, dim llwytho ffeiliau i fyny.",
+    "toolsLabel": "o offer",
+    "languagesCountLabel": "o ieithoedd",
+    "localOnly": "Lleol yn gyntaf",
+    "categoriesHeading": "Categorïau",
+    "popularHeading": "Offer dan sylw",
+    "resourcesHeading": "Adnoddau",
+    "languagesHeading": "Ieithoedd",
+    "moreLanguages": "Rhagor o ieithoedd",
+    "sitemap": "Map o'r safle",
+    "localeSitemap": "Map o'r safle iaith",
+    "lastBuilt": "Adail diweddaraf",
+    "copyright": "Lumi Web Apps"
+  }
+}

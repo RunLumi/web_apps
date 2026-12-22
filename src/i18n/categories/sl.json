@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF in dokumenti",
+    "h1": "PDF in dokumenti",
+    "title": "Brezplačna orodja za PDF in dokumente brez nalaganja",
+    "summary": "Združujte, razdelite, stisnite in preglejte dokumente PDF brez pošiljanja datotek.",
+    "description": "Urejajte, združujte, razdeljujte in optimizirajte datoteke PDF neposredno v brskalniku. Brez nalaganja, takojšnji rezultati."
+  },
+  "images": {
+    "name": "Slike in grafika",
+    "h1": "Slike in grafika",
+    "title": "Brezplačno stiskanje in urejanje slik v brskalniku",
+    "summary": "Stisnite, spremenite velikost in pretvorite fotografije lokalno na svoji napravi.",
+    "description": "Zmanjšajte, prilagodite in pretvorite slike JPEG, PNG ter WebP kar v brskalniku, ne da bi naložili eno samo fotografijo."
+  },
+  "audio-video": {
+    "name": "Zvok, video in podnapisi",
+    "h1": "Zvok, video in podnapisi",
+    "title": "Spletna orodja za zvok, video in podnapise",
+    "summary": "Uskladite čas podnapisov in obdelujte medijske datoteke lokalno v zavihku.",
+    "description": "Sinhronizirajte podnapise SRT ter pregledujte ali urejajte zvočne in video datoteke neposredno v brskalniku brez nalaganja."
+  },
+  "files": {
+    "name": "Datoteke in arhivi",
+    "h1": "Datoteke in arhivi",
+    "title": "Brezplačna orodja za arhive in pregled datotek",
+    "summary": "Pregledujte, delite in pakirajte lokalne datoteke, ne da bi zapustili brskalnik.",
+    "description": "Delajte z arhivi, kontrolnimi vsotami in strukturiranimi datotekami zasebno v zavihku svojega brskalnika."
+  },
+  "text": {
+    "name": "Besedilo in pisanje",
+    "h1": "Besedilo in pisanje",
+    "title": "Brezplačna orodja za besedilo, štetje in oblikovanje",
+    "summary": "Štejte, čistite, primerjajte in oblikujte besedilo lokalno. Analitika spletnega mesta šteje obiske strani, ne vsebine orodij.",
+    "description": "Analizirajte, čistite, primerjajte razlike in preoblikujte navadno besedilo ter Markdown neposredno v brskalniku."
+  },
+  "developer": {
+    "name": "Razvijalci in podatki",
+    "h1": "Razvijalci in podatki",
+    "title": "Orodja v brskalniku za razvijalce in JSON podatke",
+    "summary": "Pretvorite JSON v CSV, oblikujte podatke in preizkušajte vzorce lokalno.",
+    "description": "Pretvarjajte strukturirane podatke JSON in CSV, kodirajte vrednosti in odpravljajte napake zasebno v tem zavihku."
+  },
+  "design": {
+    "name": "Oblikovanje in CSS",
+    "h1": "Oblikovanje in CSS",
+    "title": "Brezplačni generatorji CSS in orodja za UI oblikovanje",
+    "summary": "Natančno nastavite sence, barve in postavitve s predogledom v živo.",
+    "description": "Ustvarite čisto kodo CSS za sence, barvne palete in vizualne elemente s takojšnjim predogledom v brskalniku."
+  },
+  "calculators": {
+    "name": "Kalkulatorji in matematika",
+    "h1": "Kalkulatorji in matematika",
+    "title": "Brezplačni kalkulatorji, odstotki in načrtovalci tempa",
+    "summary": "Načrtujte vmesne čase teka, finance in vsakdanje izračune z jasnimi formulami.",
+    "description": "Izračunajte tempo teka, odstotke in praktične vrednosti lokalno s preglednimi formulami."
+  },
+  "converters": {
+    "name": "Pretvorniki enot in časa",
+    "h1": "Pretvorniki enot in časa",
+    "title": "Brezplačni pretvorniki merskih enot in časovnih pasov",
+    "summary": "Natančno pretvarjajte enote, časovne pasove in številske sisteme v brskalniku.",
+    "description": "Hitra in zanesljiva pretvorba enot, datumov in časovnih pasov lokalno z lokaliziranim zapisom."
+  },
+  "productivity": {
+    "name": "Časovniki in produktivnost",
+    "h1": "Časovniki in produktivnost",
+    "title": "Časovniki za zbranost in orodja za delo v skupinah",
+    "summary": "Izmerite čas osredotočenosti ali razdelite skupino v enakovredne ekipe.",
+    "description": "Uporabite tihi časovnik za fokus, sestavite uravnotežene ekipe in olajšajte vsakodnevno delo brez prijave."
+  },
+  "security": {
+    "name": "Varnost in zasebnost",
+    "h1": "Varnost in zasebnost",
+    "title": "Brezplačni generator gesel in lokalna varnostna orodja",
+    "summary": "Ustvarjajte gesla, zgoščene vrednosti in žetone brez omrežnih zahtevkov.",
+    "description": "Generirajte močna gesla, izračunajte zgoščene vrednosti datotek in odstranite metapodatke izključno na svoji napravi."
+  },
+  "everyday": {
+    "name": "Vsakdan in življenjski slog",
+    "h1": "Vsakdan in življenjski slog",
+    "title": "Vsakdanji pomočniki in kalkulatorji receptov",
+    "summary": "Pripravite pour-over kavo in uredite praktična dnevna opravila z natančnimi merami.",
+    "description": "Izračunajte razmerja za pripravo pour-over kave in poenostavite vsakdanje naloge neposredno v brskalniku."
+  }
+}

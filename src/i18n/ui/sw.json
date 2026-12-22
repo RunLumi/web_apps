@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Ruka hadi maudhui",
+    "homeAria": "Ukurasa mkuu wa Lumi Web Apps",
+    "navAria": "Urambazaji",
+    "privacy": "Faragha",
+    "privacyFooter": "Faragha",
+    "licenses": "Leseni",
+    "saved": "Zilizohifadhiwa",
+    "savedApps": "Programu zilizohifadhiwa",
+    "language": "Lugha",
+    "chooseLanguage": "Chagua lugha",
+    "searchLanguages": "Tafuta lugha…",
+    "close": "Funga",
+    "tierLabels": {
+      "1": "Kuu duniani",
+      "2": "Za kikanda",
+      "3": "Za kimataifa",
+      "4": "Lugha zaidi"
+    },
+    "privacyDialog": {
+      "title": "Nini kinabaki hapa?",
+      "p1": "Faili zako, maandishi na hesabu vinabaki ndani ya kichupo hiki. Lumi inatoa tovuti hii kupitia Cloudflare. Kufungua ukurasa kunatuma maombi ya kawaida ya wavuti, ikiwa ni pamoja na anwani yako ya IP na njia ya ukurasa. Kila ukurasa wa /webapps/ unatumia Google Analytics kuhesabu idadi ya matembeleo. Viungo vya kurasa za takwimu havijumuishi hoja za URL wala sehemu za nanga. Google inaweza kutumia vidakuzi na kuchakata data ya kifaa na matumizi.",
+      "p2": "Vitambulisho vya programu zilizohifadhiwa na mpangilio wa mwonekano pekee ndivyo vinavyotumia hifadhi ya kivinjari. Vifute kwa kuondoa alamisho na kuweka upya mwonekano, au kufuta data ya tovuti. Kurasa nyingine kwenye kikoa hiki zinashiriki hifadhi sawa ya kivinjari.",
+      "p3": "Kiungo cha mipangilio kilichoshirikiwa kinajumuisha mipangilio inayoonekana. Mtu yeyote aliye na kiungo hicho anaweza kuisoma. Nakala za ubao wa kunakili na vipakuliwa vinasalia chini ya udhibiti wako."
+    }
+  },
+  "home": {
+    "heading": "Zana za kila siku",
+    "title": "Zana za bure za kivinjari kwa kazi za kila siku",
+    "tagline": "Programu za bure za wavuti zinazofanya kazi kwenye kivinjari chako. Hakuna kujisajili, hakuna kupakia faili.",
+    "categorySuffix": " Zinafanya kazi moja kwa moja kwenye kivinjari chako bure.",
+    "pageSuffix": " · Ukurasa "
+  },
+  "directory": {
+    "allApps": "Programu zote",
+    "allAppsShort": "Zote",
+    "searchLabel": "Tafuta programu zote",
+    "searchPlaceholder": "Tafuta programu au kazi…",
+    "clearSearch": "Futa utafutaji",
+    "categoriesAria": "Kategoria",
+    "gridView": "Mwonekano wa gridi",
+    "listView": "Mwonekano wa orodha",
+    "savedApps": "Programu zilizohifadhiwa",
+    "searchResults": "Matokeo ya utafutaji",
+    "showAll": "Onyesha zote",
+    "indexError": "Imeshindwa kupakia faharasa ya utafutaji.",
+    "retry": "Jaribu tena",
+    "noSavedTitle": "Hakuna programu zilizohifadhiwa bado",
+    "noSavedBody": "Chagua alamisho ili kuhifadhi programu kwenye kivinjari hiki.",
+    "noResultsTitle": "Hakuna programu zinazolingana",
+    "noResultsBody": "Jaribu maneno mafupi zaidi au aina ya faili.",
+    "appsAria": "Programu",
+    "showMore": "Onyesha zaidi",
+    "prev": "Nyuma",
+    "next": "Mbele"
+  },
+  "tool": {
+    "breadcrumbsAria": "Njia ya kurasa",
+    "allApps": "Programu zote",
+    "enableJs": "Washa JavaScript ili kutumia programu hii.",
+    "processedLocally": "Inachakatwa kwenye kifaa chako",
+    "howToUse": "Jinsi ya kutumia",
+    "example": "Mfano",
+    "faq": "Maswali yanayoulizwa mara kwa mara",
+    "relatedApps": "Programu zinazohusiana"
+  },
+  "controls": {
+    "copy": "Nakili",
+    "copied": "Imenakiliwa",
+    "copySettingsLink": "Nakili kiungo cha mipangilio",
+    "copyManually": "Nakili kwa mkono",
+    "download": "Pakua",
+    "start": "Anza",
+    "pause": "Sitisha",
+    "startAgain": "Anza tena",
+    "reset": "Weka upya",
+    "save": "Hifadhi",
+    "saved": "Imehifadhiwa",
+    "saveApp": "Hifadhi programu",
+    "removeFromSaved": "Ondoa kwenye zilizohifadhiwa",
+    "saveError": "Imeshindwa kuhifadhi. Kagua mipangilio ya hifadhi ya kivinjari chako."
+  },
+  "footer": {
+    "tagline": "Zana za kivinjari za faragha zinazofanya kazi moja kwa moja kwenye kichupo chako. Hakuna kujisajili, hakuna kupakia faili.",
+    "toolsLabel": "zana",
+    "languagesCountLabel": "lugha",
+    "localOnly": "Kwenye kifaa chako",
+    "categoriesHeading": "Kategoria",
+    "popularHeading": "Zana maarufu",
+    "resourcesHeading": "Rasilimali",
+    "languagesHeading": "Lugha",
+    "moreLanguages": "Lugha zaidi",
+    "sitemap": "Ramani ya tovuti",
+    "localeSitemap": "Ramani ya lugha",
+    "lastBuilt": "Toleo la hivi karibuni",
+    "copyright": "Lumi Web Apps"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Uygulamaları",
+    "skipToContent": "İçeriğe geç",
+    "homeAria": "Lumi Web Apps ana sayfası",
+    "navAria": "Gezinme",
+    "privacy": "Gizlilik",
+    "privacyFooter": "Gizlilik",
+    "licenses": "Lisanslar",
+    "saved": "Kaydedilenler",
+    "savedApps": "Kaydedilen uygulamalar",
+    "language": "Dil",
+    "chooseLanguage": "Dil seçin",
+    "searchLanguages": "Dil ara…",
+    "close": "Kapat",
+    "tierLabels": {
+      "1": "Küresel temel",
+      "2": "Bölgesel",
+      "3": "Küresel",
+      "4": "Diğer diller"
+    },
+    "privacyDialog": {
+      "title": "Burada neler kalır?",
+      "p1": "Dosyalarınız, metinleriniz ve hesaplamalarınız bu sekmede kalır. Lumi siteyi Cloudflare üzerinden sunar. Bir sayfa yüklendiğinde IP adresiniz ve sayfa yolu dahil olağan web istekleri gönderilir. Her /webapps/ sayfası ziyaretleri saymak için Google Analytics kullanır. Analitik sayfa URL'leri sorgu ve parça değerlerini içermez. Google çerez kullanabilir ve cihaz ile kullanım verilerini işleyebilir.",
+      "p2": "Yerel depolama yalnızca kaydedilen uygulama kimlikleri ve görünüm tercihi için kullanılır. Yer işaretlerini kaldırıp görünümü sıfırlayarak veya site verilerini temizleyerek bunları silebilirsiniz. Bu alan adındaki diğer sayfalar aynı tarayıcı depolamasını paylaşır.",
+      "p3": "Paylaşılan ayar bağlantısı görüntülenen ayarları içerir. Bu bağlantıya sahip herkes bu ayarları görebilir. Panoya kopyalama ve indirmeler tamamen sizin kontrolünüzdedir."
+    }
+  },
+  "home": {
+    "heading": "Günlük araçlar",
+    "title": "Günlük işler için ücretsiz tarayıcı araçları",
+    "tagline": "Doğrudan tarayıcınızda çalışan ücretsiz web uygulamaları. Kayıt yok, dosya yüklemeden.",
+    "categorySuffix": " Tarayıcınızda yerel ve ücretsiz çalışır.",
+    "pageSuffix": " · Sayfa "
+  },
+  "directory": {
+    "allApps": "Tüm uygulamalar",
+    "allAppsShort": "Tümü",
+    "searchLabel": "Tüm uygulamalarda ara",
+    "searchPlaceholder": "Uygulama veya görev ara…",
+    "clearSearch": "Aramayı temizle",
+    "categoriesAria": "Kategoriler",
+    "gridView": "Izgara görünümü",
+    "listView": "Liste görünümü",
+    "savedApps": "Kaydedilen uygulamalar",
+    "searchResults": "Arama sonuçları",
+    "showAll": "Tümünü göster",
+    "indexError": "Arama dizini yüklenemedi.",
+    "retry": "Tekrar dene",
+    "noSavedTitle": "Henüz kaydedilen uygulama yok",
+    "noSavedBody": "Bir uygulamayı bu tarayıcıda saklamak için yer işaretini seçin.",
+    "noResultsTitle": "Eşleşen uygulama bulunamadı",
+    "noResultsBody": "Daha kısa bir ifade veya dosya türü deneyin.",
+    "appsAria": "Uygulamalar",
+    "showMore": "Daha fazla göster",
+    "prev": "Geri",
+    "next": "İleri"
+  },
+  "tool": {
+    "breadcrumbsAria": "Sayfa yolu",
+    "allApps": "Tüm uygulamalar",
+    "enableJs": "Bu uygulamayı kullanmak için JavaScript'i etkinleştirin.",
+    "processedLocally": "Cihazınızda işlenir",
+    "howToUse": "Nasıl kullanılır",
+    "example": "Örnek",
+    "faq": "Sık sorulan sorular",
+    "relatedApps": "İlgili uygulamalar"
+  },
+  "controls": {
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "copySettingsLink": "Ayar bağlantısını kopyala",
+    "copyManually": "Elle kopyala",
+    "download": "İndir",
+    "start": "Başlat",
+    "pause": "Duraklat",
+    "startAgain": "Yeniden başlat",
+    "reset": "Sıfırla",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "saveApp": "Uygulamayı kaydet",
+    "removeFromSaved": "Kaydedilenlerden kaldır",
+    "saveError": "Kaydedilemedi. Tarayıcınızın depolama ayarlarını kontrol edin."
+  },
+  "footer": {
+    "tagline": "Doğrudan sekmenizde çalışan gizli ve yerel tarayıcı araçları. Kayıt yok, dosya yüklemeden.",
+    "toolsLabel": "araç",
+    "languagesCountLabel": "dil",
+    "localOnly": "Yerel işleme",
+    "categoriesHeading": "Kategoriler",
+    "popularHeading": "Öne çıkan araçlar",
+    "resourcesHeading": "Kaynaklar",
+    "languagesHeading": "Diller",
+    "moreLanguages": "Daha fazla dil",
+    "sitemap": "Site haritası",
+    "localeSitemap": "Bu dilin site haritası",
+    "lastBuilt": "Son derleme",
+    "copyright": "Lumi Web Apps"
+  }
+}

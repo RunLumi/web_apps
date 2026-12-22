@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF og dokumenter",
+    "h1": "PDF og dokumenter",
+    "title": "Gratis PDF-verktøy lokalt i nettleseren",
+    "summary": "Slå sammen, del, komprimer og sjekk PDF-dokumenter uten opplasting.",
+    "description": "Rediger, slå sammen, del og optimaliser PDF-filer direkte i nettleseren. Uten opplasting, med umiddelbare resultater."
+  },
+  "images": {
+    "name": "Bilder og grafikk",
+    "h1": "Bilder og grafikk",
+    "title": "Gratis bildeverktøy og fotoverktøy i nettleseren",
+    "summary": "Komprimer, endre størrelse og konverter bilder lokalt på enheten din.",
+    "description": "Komprimer, skaler og konverter JPEG-, PNG- og WebP-bilder rett i nettleseren uten å laste opp et eneste bilde."
+  },
+  "audio-video": {
+    "name": "Lyd, video og undertekster",
+    "h1": "Lyd, video og undertekster",
+    "title": "Gratis verktøy for lyd, video og undertekster",
+    "summary": "Juster undertekster i tid og behandle mediefiler lokalt i fanen.",
+    "description": "Synkroniser SRT-undertekster og undersøk eller rediger lyd- og videofiler direkte i nettleseren uten filopplasting."
+  },
+  "files": {
+    "name": "Filer og arkiver",
+    "h1": "Filer og arkiver",
+    "title": "Gratis fil- og arkivverktøy i nettleseren",
+    "summary": "Undersøk, del opp og pakk lokale filer uten å forlate nettleseren.",
+    "description": "Jobb privat med arkiver, kontrollsummer og strukturerte filer inne i nettleserfanen din."
+  },
+  "text": {
+    "name": "Tekst og skriving",
+    "h1": "Tekst og skriving",
+    "title": "Gratis tekst-, formaterings- og skriveverktøy",
+    "summary": "Tell, rydd, sammenlign og formater tekst lokalt. Nettstedsanalysen teller sidebesøk, ikke innholdet i verktøyene.",
+    "description": "Analyser, rens, sammenlign forskjeller og gjør om ren tekst og Markdown direkte i nettleseren."
+  },
+  "developer": {
+    "name": "Utviklere og data",
+    "h1": "Utviklere og data",
+    "title": "Nettleserverktøy for utviklere og dataflyt",
+    "summary": "Konverter JSON til CSV, formater data og test mønstre lokalt.",
+    "description": "Konverter strukturerte data som JSON og CSV, kod verdier og feilsøk utviklerformater privat i denne fanen."
+  },
+  "design": {
+    "name": "Design og CSS",
+    "h1": "Design og CSS",
+    "title": "Gratis CSS- og grensesnittgeneratorer",
+    "summary": "Finjuster skygger, farger og layoutregler med sanntidsforhåndsvisning.",
+    "description": "Lag ren CSS for skygger, fargepaletter og visuelle tokens med direkte forhåndsvisning i nettleseren."
+  },
+  "calculators": {
+    "name": "Kalkulatorer og matematikk",
+    "h1": "Kalkulatorer og matematikk",
+    "title": "Gratis kalkulatorer og splittplanleggere",
+    "summary": "Planlegg splittider, økonomi og hverdagstall med klare formler.",
+    "description": "Beregn løpstempo, prosenter og praktiske tall lokalt med oversiktlige og transparente formler."
+  },
+  "converters": {
+    "name": "Enhets- og tidskonverterere",
+    "h1": "Enhets- og tidskonverterere",
+    "title": "Gratis konverterere for enheter, mål og tid",
+    "summary": "Konverter enheter, tidssoner og tallsystemer nøyaktig i nettleseren.",
+    "description": "Raske og presise konverteringer av enheter, datoer og tidssoner lokalt med språktilpasset formatering."
+  },
+  "productivity": {
+    "name": "Tidtaker og produktivitet",
+    "h1": "Tidtaker og produktivitet",
+    "title": "Gratis fokustidtaker og gruppeverktøy",
+    "summary": "Ta tiden på en fokusøkt eller del en gruppe inn i jevne lag.",
+    "description": "Kjør stille fokustidtakere, sett sammen balanserte lag og forenkle øktene dine uten konto."
+  },
+  "security": {
+    "name": "Sikkerhet og personvern",
+    "h1": "Sikkerhet og personvern",
+    "title": "Gratis verktøy for sikkerhet og personvern lokalt",
+    "summary": "Lag passord, hasher og lokale tokener uten nettverksforespørsler.",
+    "description": "Opprett sterke passord, beregn filhasher og fjern metadata helt på din egen enhet."
+  },
+  "everyday": {
+    "name": "Hverdag og livsstil",
+    "h1": "Hverdag og livsstil",
+    "title": "Hverdagshjelpere og oppskriftskalkulatorer",
+    "summary": "Brygg håndbrygget kaffe og løs praktiske gjøremål med presise mål.",
+    "description": "Mål opp pour-over-kaffe og gjør praktiske hverdagsrutiner enklere rett i nettleseren."
+  }
+}

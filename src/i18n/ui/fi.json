@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Siirry sisältöön",
+    "homeAria": "Lumi Web Apps etusivu",
+    "navAria": "Navigointi",
+    "privacy": "Tietosuoja",
+    "privacyFooter": "Tietosuoja",
+    "licenses": "Lisenssit",
+    "saved": "Tallennetut",
+    "savedApps": "Tallennetut sovellukset",
+    "language": "Kieli",
+    "chooseLanguage": "Valitse kieli",
+    "searchLanguages": "Hae kieliä…",
+    "close": "Sulje",
+    "tierLabels": {
+      "1": "Keskeiset kielet",
+      "2": "Alueelliset",
+      "3": "Globaalit",
+      "4": "Lisää kieliä"
+    },
+    "privacyDialog": {
+      "title": "Mikä jää tähän välilehteen?",
+      "p1": "Tiedostosi, tekstisi ja laskelmasi pysyvät tässä välilehdessä. Lumi tarjoaa sivuston Cloudflaren kautta. Sivun lataaminen lähettää normaaleja verkkopyyntöjä, mukaan lukien IP-osoitteesi ja sivun polun. Jokainen /webapps/-sivu käyttää Google Analyticsia käyntimäärien laskemiseen. Analytiikan sivu-URL-osoitteista jätetään pois kysely- ja fragmenttiarvot. Google voi käyttää evästeitä sekä käsitellä laite- ja käyttötietoja.",
+      "p2": "Vain tallennettujen sovellusten tunnisteet ja asetteluvalinta käyttävät paikallista tallennustilaa. Voit tyhjentää ne poistamalla kirjanmerkit ja palauttamalla näkymän tai tyhjentämällä sivustotiedot. Muut tämän verkkotunnuksen sivut jakavat saman selaintallennustilan.",
+      "p3": "Jaettu asetuslinkki sisältää näkyvissä olevat asetukset. Jokainen linkin saanut voi lukea ne. Leikepöydän kopiot ja lataukset pysyvät omassa hallinnassasi."
+    }
+  },
+  "home": {
+    "heading": "Arjen työkalut",
+    "title": "Ilmaiset selaintyökalut arjen tehtäviin",
+    "tagline": "Ilmaiset verkkosovellukset suoraan selaimessasi. Ei rekisteröitymistä, ilman tiedostojen lataamista.",
+    "categorySuffix": " Työskentele paikallisesti ja ilmaiseksi selaimessasi.",
+    "pageSuffix": " · Sivu "
+  },
+  "directory": {
+    "allApps": "Kaikki sovellukset",
+    "allAppsShort": "Kaikki",
+    "searchLabel": "Hae kaikista sovelluksista",
+    "searchPlaceholder": "Hae sovelluksia tai tehtäviä…",
+    "clearSearch": "Tyhjennä haku",
+    "categoriesAria": "Kategoriat",
+    "gridView": "Ruudukkonäkymä",
+    "listView": "Luettelonäkymä",
+    "savedApps": "Tallennetut sovellukset",
+    "searchResults": "Hakutulokset",
+    "showAll": "Näytä kaikki",
+    "indexError": "Hakuhakemiston lataaminen epäonnistui.",
+    "retry": "Yritä uudelleen",
+    "noSavedTitle": "Ei tallennettuja sovelluksia vielä",
+    "noSavedBody": "Lisää kirjanmerkki, niin sovellus säilyy tässä selaimessa.",
+    "noResultsTitle": "Ei vastaavia sovelluksia",
+    "noResultsBody": "Kokeile lyhyempää hakusanaa tai tiedostotyyppiä.",
+    "appsAria": "Sovellukset",
+    "showMore": "Näytä lisää",
+    "prev": "Takaisin",
+    "next": "Seuraava"
+  },
+  "tool": {
+    "breadcrumbsAria": "Murupolku",
+    "allApps": "Kaikki sovellukset",
+    "enableJs": "Ota JavaScript käyttöön käyttääksesi tätä sovellusta.",
+    "processedLocally": "Käsitellään paikallisesti laitteellasi",
+    "howToUse": "Käyttöohje",
+    "example": "Esimerkki",
+    "faq": "Usein kysytyt kysymykset",
+    "relatedApps": "Aiheeseen liittyvät sovellukset"
+  },
+  "controls": {
+    "copy": "Kopioi",
+    "copied": "Kopioitu",
+    "copySettingsLink": "Kopioi asetuslinkki",
+    "copyManually": "Kopioi käsin",
+    "download": "Lataa",
+    "start": "Aloita",
+    "pause": "Keskeytä",
+    "startAgain": "Aloita alusta",
+    "reset": "Nollaa",
+    "save": "Tallenna",
+    "saved": "Tallennettu",
+    "saveApp": "Tallenna sovellus",
+    "removeFromSaved": "Poista tallennetuista",
+    "saveError": "Tallennus epäonnistui. Tarkista selaimen tallennusasetukset."
+  },
+  "footer": {
+    "tagline": "Yksityisyyttä suojaavat selaintyökalut, jotka toimivat paikallisesti suoraan välilehdessäsi. Ei rekisteröitymistä, ei tiedostojen lähettämistä.",
+    "toolsLabel": "työkalua",
+    "languagesCountLabel": "kieltä",
+    "localOnly": "Paikallisesti ensin",
+    "categoriesHeading": "Kategoriat",
+    "popularHeading": "Suositellut työkalut",
+    "resourcesHeading": "Resurssit",
+    "languagesHeading": "Kielet",
+    "moreLanguages": "Lisää kieliä",
+    "sitemap": "Sivukartta",
+    "localeSitemap": "Kielikohtainen sivukartta",
+    "lastBuilt": "Viimeisin koonti",
+    "copyright": "Lumi Web Apps"
+  }
+}

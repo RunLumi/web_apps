@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "ウェブアプリ",
+    "skipToContent": "本文へスキップ",
+    "homeAria": "Lumi ウェブアプリ ホーム",
+    "navAria": "ナビゲーション",
+    "privacy": "プライバシー",
+    "privacyFooter": "プライバシー",
+    "licenses": "ライセンス",
+    "saved": "保存済み",
+    "savedApps": "保存したアプリ",
+    "language": "言語",
+    "chooseLanguage": "言語を選択",
+    "searchLanguages": "言語を検索…",
+    "close": "閉じる",
+    "tierLabels": {
+      "1": "主要言語",
+      "2": "地域言語",
+      "3": "グローバル",
+      "4": "その他の言語"
+    },
+    "privacyDialog": {
+      "title": "データはどこに保存されますか？",
+      "p1": "ファイル、テキスト、計算結果はこのタブ内にとどまります。Lumi は Cloudflare 経由でサイトを配信しています。ページを読み込む際、IP アドレスやページパスを含む通常のウェブリクエストが送信されます。すべての /webapps/ ページでは訪問数の集計に Google Analytics を使用しています。計測用の URL からクエリやフラグメント値は除外されます。Google は Cookie を使用し、デバイス情報や利用データを処理する場合があります。",
+      "p2": "ローカルストレージに保存されるのは、ブックマークしたアプリ ID と表示レイアウト設定のみです。ブックマークを解除して表示をリセットするか、サイトデータを消去すると削除できます。同一ドメインの他のページもブラウザの保存領域を共有します。",
+      "p3": "共有した設定リンクには表示中の設定内容が含まれます。リンクを知る人は誰でも閲覧できます。クリップボードへのコピーやダウンロードは常にユーザー自身で管理されます。"
+    }
+  },
+  "home": {
+    "heading": "毎日使えるツール",
+    "title": "無料で使えるブラウザツール｜アップロード不要で日常作業",
+    "tagline": "ブラウザ上で完結する無料ウェブアプリ。登録不要・アップロード不要。",
+    "categorySuffix": " ブラウザ内で無料・ローカル処理できます。",
+    "pageSuffix": " ・ "
+  },
+  "directory": {
+    "allApps": "すべてのアプリ",
+    "allAppsShort": "すべて",
+    "searchLabel": "すべてのアプリを検索",
+    "searchPlaceholder": "アプリや作業を検索…",
+    "clearSearch": "検索をクリア",
+    "categoriesAria": "カテゴリー",
+    "gridView": "グリッド表示",
+    "listView": "リスト表示",
+    "savedApps": "保存したアプリ",
+    "searchResults": "検索結果",
+    "showAll": "すべて表示",
+    "indexError": "検索インデックスを読み込めませんでした。",
+    "retry": "再試行",
+    "noSavedTitle": "保存したアプリはありません",
+    "noSavedBody": "ブックマークを押すと、このブラウザにアプリを保存できます。",
+    "noResultsTitle": "一致するアプリがありません",
+    "noResultsBody": "短いキーワードやファイル形式で検索してみてください。",
+    "appsAria": "アプリ一覧",
+    "showMore": "さらに表示",
+    "prev": "戻る",
+    "next": "次へ"
+  },
+  "tool": {
+    "breadcrumbsAria": "パンくずリスト",
+    "allApps": "すべてのアプリ",
+    "enableJs": "このアプリを使用するには JavaScript を有効にしてください。",
+    "processedLocally": "お使いの端末内でローカル処理",
+    "howToUse": "使い方",
+    "example": "使用例",
+    "faq": "よくある質問",
+    "relatedApps": "関連アプリ"
+  },
+  "controls": {
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "copySettingsLink": "設定リンクをコピー",
+    "copyManually": "手動でコピー",
+    "download": "ダウンロード",
+    "start": "開始",
+    "pause": "一時停止",
+    "startAgain": "最初から",
+    "reset": "リセット",
+    "save": "保存",
+    "saved": "保存済み",
+    "saveApp": "アプリを保存",
+    "removeFromSaved": "保存を解除",
+    "saveError": "保存できませんでした。ブラウザのストレージ設定を確認してください。"
+  },
+  "footer": {
+    "tagline": "タブ内で直接動作するプライバシー重視のローカルファースト・ブラウザツール。登録不要・ファイル送信なし。",
+    "toolsLabel": "ツール",
+    "languagesCountLabel": "言語",
+    "localOnly": "ローカル処理",
+    "categoriesHeading": "カテゴリー",
+    "popularHeading": "注目のツール",
+    "resourcesHeading": "リソース",
+    "languagesHeading": "言語",
+    "moreLanguages": "その他の言語",
+    "sitemap": "サイトマップ",
+    "localeSitemap": "言語別サイトマップ",
+    "lastBuilt": "最終ビルド",
+    "copyright": "Lumi ウェブアプリ"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Gaa n'ọdịnaya",
+    "homeAria": "Ibe mbụ Lumi Web Apps",
+    "navAria": "Ndugharị",
+    "privacy": "Nzuzo",
+    "privacyFooter": "Nzuzo",
+    "licenses": "Akwụkwọ ikike",
+    "saved": "Echekwara",
+    "savedApps": "Ngwa echekwara",
+    "language": "Asụsụ",
+    "chooseLanguage": "Họrọ asụsụ",
+    "searchLanguages": "Chọọ asụsụ…",
+    "close": "Mechie",
+    "tierLabels": {
+      "1": "Isi ụwa",
+      "2": "Mpaghara",
+      "3": "Ụwa niile",
+      "4": "Asụsụ ndị ọzọ"
+    },
+    "privacyDialog": {
+      "title": "Gịnị na-anọ ebe a?",
+      "p1": "Faịlụ gị, ederede na mgbakọ gị na-anọ na taabụ a naanị. Lumi na-ewepụta saịtị a site na Cloudflare. Ịkpọpe ibe na-eziga arịrịọ weebụ nkịtị, gụnyere adreesị IP gị na ụzọ ibe ahụ. Ibe /webapps/ ọ bụla na-eji Google Analytics agụta nleta. URL ibe ezigara na Analytics anaghị agụnye uru ajụjụ ma ọ bụ iberibe URL. Google nwere ike iji kukis ma hazie data ngwaọrụ na ojiji.",
+      "p2": "Naanị NJ ngwa echekwara na nhọrọ nhazi ka na-eji nchekwa ihe nchọgharị. Hichapụ ha site n'iwepụ akara ibe ma tọgharịa nlele ahụ, ma ọ bụ hichapụ data saịtị. Ibe ndị ọzọ dị na ngalaba a na-ekerịta otu nchekwa ihe nchọgharị ahụ.",
+      "p3": "Njikọ ntọala ekerịtara gụnyere ntọala egosipụtara. Onye ọ bụla nwere njikọ ahụ nwere ike ịgụ ha. Ndepụtagharị klipbọọdụ na nbudata nọ n'okpuru njikwa gị."
+    }
+  },
+  "home": {
+    "heading": "Ngwaọrụ kwa ụbọchị",
+    "title": "Ngwaọrụ ihe nchọgharị n'efu maka ọrụ kwa ụbọchị",
+    "tagline": "Ngwa weebụ n'efu na-arụ ọrụ n'ime ihe nchọgharị gị. Enweghị ndebanye aha, enweghị mbulite faịlụ.",
+    "categorySuffix": " Na-arụ ọrụ n'efu na ngwaọrụ gị n'ime ihe nchọgharị.",
+    "pageSuffix": " · Ibe "
+  },
+  "directory": {
+    "allApps": "Ngwa niile",
+    "allAppsShort": "Niile",
+    "searchLabel": "Chọọ ngwa niile",
+    "searchPlaceholder": "Chọọ ngwa ma ọ bụ ọrụ…",
+    "clearSearch": "Hichapụ ọchụchọ",
+    "categoriesAria": "Ụdị",
+    "gridView": "Nlele grid",
+    "listView": "Nlele ndepụta",
+    "savedApps": "Ngwa echekwara",
+    "searchResults": "Nsonaazụ ọchụchọ",
+    "showAll": "Gosi niile",
+    "indexError": "Enweghị ike ibudata ndepụta ọchụchọ.",
+    "retry": "Nwaa ọzọ",
+    "noSavedTitle": "Enwebeghị ngwa echekwara",
+    "noSavedBody": "Họrọ akara ibe iji chekwaa ngwa n'ime ihe nchọgharị a.",
+    "noResultsTitle": "Enweghị ngwa dabara adaba",
+    "noResultsBody": "Nwaa obere nkebiokwu ma ọ bụ ụdị faịlụ.",
+    "appsAria": "Ngwa",
+    "showMore": "Gosi ndị ọzọ",
+    "prev": "Azụ",
+    "next": "Ọzọ"
+  },
+  "tool": {
+    "breadcrumbsAria": "Ụzọ ibe",
+    "allApps": "Ngwa niile",
+    "enableJs": "Gbanwuo JavaScript iji jiri ngwa a.",
+    "processedLocally": "A na-ahazi ya na ngwaọrụ gị",
+    "howToUse": "Otu esi eji ya",
+    "example": "Ihe atụ",
+    "faq": "Ajụjụ a na-ajụkarị",
+    "relatedApps": "Ngwa yiri ya"
+  },
+  "controls": {
+    "copy": "Detuo",
+    "copied": "Edetuola",
+    "copySettingsLink": "Detuo njikọ ntọala",
+    "copyManually": "Detuo n'aka",
+    "download": "Budata",
+    "start": "Malite",
+    "pause": "Kwụsịtụ",
+    "startAgain": "Malite ọzọ",
+    "reset": "Tọgharịa",
+    "save": "Chekwaa",
+    "saved": "Echekwara",
+    "saveApp": "Chekwaa ngwa",
+    "removeFromSaved": "Wepụ na ndị echekwara",
+    "saveError": "Enweghị ike ịchekwa. Lelee ntọala nchekwa ihe nchọgharị gị."
+  },
+  "footer": {
+    "tagline": "Ngwaọrụ ihe nchọgharị nzuzo na-arụ ọrụ ozugbo na taabụ gị. Enweghị ndebanye aha, enweghị mbulite faịlụ.",
+    "toolsLabel": "ngwaọrụ",
+    "languagesCountLabel": "asụsụ",
+    "localOnly": "Na ngwaọrụ gị",
+    "categoriesHeading": "Ụdị",
+    "popularHeading": "Ngwaọrụ ama ama",
+    "resourcesHeading": "Akụrụngwa",
+    "languagesHeading": "Asụsụ",
+    "moreLanguages": "Asụsụ ndị ọzọ",
+    "sitemap": "Maapụ saịtị",
+    "localeSitemap": "Maapụ asụsụ",
+    "lastBuilt": "Nrụ ọhụrụ",
+    "copyright": "Lumi Web Apps"
+  }
+}

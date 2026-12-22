@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Hopp til innhold",
+    "homeAria": "Lumi Web Apps forside",
+    "navAria": "Navigasjon",
+    "privacy": "Personvern",
+    "privacyFooter": "Personvern",
+    "licenses": "Lisenser",
+    "saved": "Lagret",
+    "savedApps": "Lagrede apper",
+    "language": "Språk",
+    "chooseLanguage": "Velg språk",
+    "searchLanguages": "Søk etter språk…",
+    "close": "Lukk",
+    "tierLabels": {
+      "1": "Globale kjernespråk",
+      "2": "Regionale",
+      "3": "Globale",
+      "4": "Flere språk"
+    },
+    "privacyDialog": {
+      "title": "Hva blir værende her?",
+      "p1": "Filene, teksten og beregningene dine blir i denne fanen. Lumi leverer nettstedet gjennom Cloudflare. Når du laster inn en side, sendes vanlige nettforespørsler, inkludert IP-adressen din og sidestien. Hver /webapps/-side bruker Google Analytics til å telle besøk. Side-URL-er til analyse utelater spørrings- og fragmentverdier. Google kan bruke informasjonskapsler og behandle enhets- og bruksdata.",
+      "p2": "Bare lagrede app-ID-er og visningspreferansen bruker lokal lagring. Fjern dem ved å slette bokmerker og tilbakestille visningen, eller ved å tømme nettstedsdata. Andre sider på dette domenet deler den samme nettleserlagringen.",
+      "p3": "En delt innstillingslenke inneholder innstillingene som vises. Alle med lenken kan lese dem. Kopier til utklippstavlen og nedlastinger forblir under din kontroll."
+    }
+  },
+  "home": {
+    "heading": "Verktøy for hverdagen",
+    "title": "Gratis nettleserverktøy for daglige oppgaver",
+    "tagline": "Gratis nettappar som kjører rett i nettleseren. Ingen registrering, uten opplasting.",
+    "categorySuffix": " Jobb lokalt og gratis i nettleseren.",
+    "pageSuffix": " · Side "
+  },
+  "directory": {
+    "allApps": "Alle apper",
+    "allAppsShort": "Alle",
+    "searchLabel": "Søk i alle apper",
+    "searchPlaceholder": "Søk etter apper eller oppgaver…",
+    "clearSearch": "Tøm søk",
+    "categoriesAria": "Kategorier",
+    "gridView": "Rutenettvisning",
+    "listView": "Listevisning",
+    "savedApps": "Lagrede apper",
+    "searchResults": "Søkeresultater",
+    "showAll": "Vis alle",
+    "indexError": "Kunne ikke laste inn søkeindeksen.",
+    "retry": "Prøv igjen",
+    "noSavedTitle": "Ingen lagrede apper ennå",
+    "noSavedBody": "Velg et bokmerke for å beholde en app i denne nettleseren.",
+    "noResultsTitle": "Ingen treff",
+    "noResultsBody": "Prøv et kortere søkeord eller en filtype.",
+    "appsAria": "Apper",
+    "showMore": "Vis flere",
+    "prev": "Tilbake",
+    "next": "Neste"
+  },
+  "tool": {
+    "breadcrumbsAria": "Brødsmulesti",
+    "allApps": "Alle apper",
+    "enableJs": "Aktiver JavaScript for å bruke denne appen.",
+    "processedLocally": "Behandles lokalt på enheten din",
+    "howToUse": "Slik bruker du den",
+    "example": "Eksempel",
+    "faq": "Ofte stilte spørsmål",
+    "relatedApps": "Relaterte apper"
+  },
+  "controls": {
+    "copy": "Kopier",
+    "copied": "Kopiert",
+    "copySettingsLink": "Kopier innstillingslenke",
+    "copyManually": "Kopier manuelt",
+    "download": "Last ned",
+    "start": "Start",
+    "pause": "Pause",
+    "startAgain": "Start på nytt",
+    "reset": "Tilbakestill",
+    "save": "Lagre",
+    "saved": "Lagret",
+    "saveApp": "Lagre app",
+    "removeFromSaved": "Fjern fra lagrede",
+    "saveError": "Kunne ikke lagre. Sjekk lagringsinnstillingene i nettleseren."
+  },
+  "footer": {
+    "tagline": "Personvernvennlige nettleserverktøy som kjører lokalt direkte i fanen din. Ingen registrering, uten filopplasting.",
+    "toolsLabel": "verktøy",
+    "languagesCountLabel": "språk",
+    "localOnly": "Lokalt først",
+    "categoriesHeading": "Kategorier",
+    "popularHeading": "Utvalgte verktøy",
+    "resourcesHeading": "Ressurser",
+    "languagesHeading": "Språk",
+    "moreLanguages": "Flere språk",
+    "sitemap": "Nettstedskart",
+    "localeSitemap": "Språkkart",
+    "lastBuilt": "Siste bygg",
+    "copyright": "Lumi Web Apps"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF ir dokumentai",
+    "h1": "PDF ir dokumentai",
+    "title": "Nemokami PDF ir dokumentų įrankiai be įkėlimo",
+    "summary": "Sujunkite, padalykite, suspauskite ir peržiūrėkite PDF dokumentus neįkeldami failų.",
+    "description": "Redaguokite, junkite, karpykite ir optimizuokite PDF failus tiesiog naršyklėje. Jokių įkėlimų, greitas rezultatas."
+  },
+  "images": {
+    "name": "Vaizdai ir grafika",
+    "h1": "Vaizdai ir grafika",
+    "title": "Nemokami paveikslėlių ir nuotraukų įrankiai naršyklėje",
+    "summary": "Suspauskite, keiskite dydį ir konvertuokite nuotraukas vietoje savo įrenginyje.",
+    "description": "Suspauskite, keiskite matmenis ir konvertuokite JPEG, PNG bei WebP paveikslėlius naršyklėje neįkeldami nė vienos nuotraukos."
+  },
+  "audio-video": {
+    "name": "Garsas, vaizdas ir subtitrai",
+    "h1": "Garsas, vaizdas ir subtitrai",
+    "title": "Nemokami garso, vaizdo ir subtitrų įrankiai",
+    "summary": "Pakoreguokite subtitrų laiką ir apdorokite medijos failus vietoje šioje kortelėje.",
+    "description": "Sinchronizuokite SRT subtitrus ir peržiūrėkite ar redaguokite garso bei vaizdo failus naršyklėje be failų siuntimo."
+  },
+  "files": {
+    "name": "Failai ir archyvai",
+    "h1": "Failai ir archyvai",
+    "title": "Nemokami failų ir archyvų įrankiai naršyklėje",
+    "summary": "Peržiūrėkite, dalinkite ir supakuokite vietinius failus neišeidami iš naršyklės.",
+    "description": "Dirbkite su archyvais, kontrolinėmis sumomis ir struktūrizuotais failais privačiai naršyklės kortelėje."
+  },
+  "text": {
+    "name": "Tekstas ir rašymas",
+    "h1": "Tekstas ir rašymas",
+    "title": "Nemokami teksto redagavimo ir formatavimo įrankiai",
+    "summary": "Skaičiuokite, valykite, lyginkite ir formatuokite tekstą vietoje. Svetainės analitika skaičiuoja puslapių apsilankymus, o ne įrankių turinį.",
+    "description": "Analizuokite, valykite, lyginkite ir pertvarkykite paprastą tekstą bei Markdown tiesiog naršyklėje."
+  },
+  "developer": {
+    "name": "Programuotojams ir duomenims",
+    "h1": "Programuotojams ir duomenims",
+    "title": "Naršyklės įrankiai kūrėjams, JSON ir duomenims",
+    "summary": "Konvertuokite JSON į CSV, formatuokite duomenis ir tikrinkite šablonus vietoje.",
+    "description": "Konvertuokite struktūrizuotus JSON ir CSV duomenis, koduokite reikšmes ir derinkite formatus privačiai šioje kortelėje."
+  },
+  "design": {
+    "name": "Dizainas ir CSS",
+    "h1": "Dizainas ir CSS",
+    "title": "Nemokami CSS ir UI dizaino generatoriai",
+    "summary": "Derinkite šešėlius, spalvas ir išdėstymo taisykles su peržiūra realiuoju laiku.",
+    "description": "Generuokite tvarkingą CSS šešėlių kodą, spalvų paletes ir dizaino parametrus su momentine peržiūra naršyklėje."
+  },
+  "calculators": {
+    "name": "Skaičiuotuvai ir matematika",
+    "h1": "Skaičiuotuvai ir matematika",
+    "title": "Nemokami skaičiuotuvai ir bėgimo tempo planuokliai",
+    "summary": "Planuokite bėgimo intervalus, finansus ir kasdienius skaičiavimus pagal aiškias formules.",
+    "description": "Skaičiuokite bėgimo tempą, procentus ir praktines reikšmes vietoje naudojant skaidrias formules."
+  },
+  "converters": {
+    "name": "Vienetų ir laiko konverteriai",
+    "h1": "Vienetų ir laiko konverteriai",
+    "title": "Nemokami matavimo vienetų ir laiko juostų konverteriai",
+    "summary": "Tiksliai konvertuokite vienetus, laiko juostas ir skaičių sistemas naršyklėje.",
+    "description": "Greitas ir tikslus vienetų, datų bei laiko juostų konvertavimas vietoje su pagal kalbą pritaikytu formatu."
+  },
+  "productivity": {
+    "name": "Laikmačiai ir produktyvumas",
+    "h1": "Laikmačiai ir produktyvumas",
+    "title": "Susikaupimo laikmačiai ir komandų skirstymo įrankiai",
+    "summary": "Matuokite susikaupimo seansus arba padalykite grupę į lygias komandas.",
+    "description": "Naudokite tylų fokusavimo laikmatį, kurkite subalansuotas komandas ir lengviau planuokite užduotis be paskyrų."
+  },
+  "security": {
+    "name": "Saugumas ir privatumas",
+    "h1": "Saugumas ir privatumas",
+    "title": "Nemokami vietiniai saugumo įrankiai ir slaptažodžių generatorius",
+    "summary": "Kurkite slaptažodžius, maišos reikšmes ir vietinius žetonus be tinklo užklausų.",
+    "description": "Generuokite stiprius slaptažodžius, skaičiuokite failų kontrolines sumas ir šalinkite metaduomenis tik savo įrenginyje."
+  },
+  "everyday": {
+    "name": "Kasdienybė ir gyvenimo būdas",
+    "h1": "Kasdienybė ir gyvenimo būdas",
+    "title": "Kasdieniai pagalbininkai ir receptų skaičiuotuvai",
+    "summary": "Ruoškite pour-over kavą ir atlikite praktiškas kasdienes užduotis su tiksliomis proporcijomis.",
+    "description": "Apskaičiuokite pour-over kavos recepto proporcijas ir palengvinkite kasdienes užduotis tiesiog naršyklėje."
+  }
+}

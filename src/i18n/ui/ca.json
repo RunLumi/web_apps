@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Aplicacions web",
+    "skipToContent": "Salta al contingut",
+    "homeAria": "Inici de Lumi Web Apps",
+    "navAria": "Navegació",
+    "privacy": "Privadesa",
+    "privacyFooter": "Privadesa",
+    "licenses": "Llicències",
+    "saved": "Desades",
+    "savedApps": "Aplicacions desades",
+    "language": "Idioma",
+    "chooseLanguage": "Tria l'idioma",
+    "searchLanguages": "Cerca idiomes…",
+    "close": "Tanca",
+    "tierLabels": {
+      "1": "Principals globals",
+      "2": "Regionals",
+      "3": "Globals",
+      "4": "Més idiomes"
+    },
+    "privacyDialog": {
+      "title": "Què es queda aquí?",
+      "p1": "Els teus fitxers, textos i càlculs es queden en aquesta pestanya. Lumi serveix el lloc mitjançant Cloudflare. Carregar una pàgina envia sol·licituds web habituals, inclosa la teva adreça IP i la ruta de la pàgina. Cada pàgina /webapps/ fa servir Google Analytics per comptar les visites. Les URL d'analítica ometen els valors de consulta i fragment. Google pot utilitzar galetes i processar dades del dispositiu i d'ús.",
+      "p2": "Només els identificadors de les aplicacions desades i la preferència de disseny fan servir l'emmagatzematge local. Pots esborrar-los eliminant els marcadors, restablint la vista o netejant les dades del lloc. Altres pàgines d'aquest domini comparteixen el mateix emmagatzematge del navegador.",
+      "p3": "Un enllaç de configuració compartit inclou els paràmetres que es mostren. Qualsevol persona amb aquest enllaç els pot llegir. Les còpies al porta-retalls i les baixades estan sempre sota el teu control."
+    }
+  },
+  "home": {
+    "heading": "Eines del dia a dia",
+    "title": "Eines gratuïtes al navegador per a tasques diàries",
+    "tagline": "Aplicacions web gratuïtes al navegador. Sense registre, sense pujar fitxers.",
+    "categorySuffix": " Treballa localment al navegador de franc.",
+    "pageSuffix": " · Pàgina "
+  },
+  "directory": {
+    "allApps": "Totes les aplicacions",
+    "allAppsShort": "Totes",
+    "searchLabel": "Cerca a totes les aplicacions",
+    "searchPlaceholder": "Cerca aplicacions o tasques…",
+    "clearSearch": "Esborra la cerca",
+    "categoriesAria": "Categories",
+    "gridView": "Vista de graella",
+    "listView": "Vista de llista",
+    "savedApps": "Aplicacions desades",
+    "searchResults": "Resultats de la cerca",
+    "showAll": "Mostra-ho tot",
+    "indexError": "No s'ha pogut carregar l'índex de cerca.",
+    "retry": "Torna-ho a provar",
+    "noSavedTitle": "Encara no tens aplicacions desades",
+    "noSavedBody": "Toca un marcador per guardar una aplicació en aquest navegador.",
+    "noResultsTitle": "Cap aplicació coincident",
+    "noResultsBody": "Prova una frase més curta o un tipus de fitxer.",
+    "appsAria": "Aplicacions",
+    "showMore": "Mostra'n més",
+    "prev": "Enrere",
+    "next": "Següent"
+  },
+  "tool": {
+    "breadcrumbsAria": "Fil d'Ariadna",
+    "allApps": "Totes les aplicacions",
+    "enableJs": "Activa JavaScript per fer servir aquesta aplicació.",
+    "processedLocally": "Processat al teu dispositiu",
+    "howToUse": "Com funciona",
+    "example": "Exemple",
+    "faq": "Preguntes freqüents",
+    "relatedApps": "Aplicacions relacionades"
+  },
+  "controls": {
+    "copy": "Copia",
+    "copied": "Copiat",
+    "copySettingsLink": "Copia l'enllaç de configuració",
+    "copyManually": "Copia manualment",
+    "download": "Baixa",
+    "start": "Inicia",
+    "pause": "Pausa",
+    "startAgain": "Torna a començar",
+    "reset": "Restableix",
+    "save": "Desa",
+    "saved": "Desada",
+    "saveApp": "Desa l'aplicació",
+    "removeFromSaved": "Elimina de desades",
+    "saveError": "No s'ha pogut desar. Comprova la configuració d'emmagatzematge del navegador."
+  },
+  "footer": {
+    "tagline": "Eines privades i locals que s'executen directament a la pestanya del navegador. Sense registre ni pujada de fitxers.",
+    "toolsLabel": "eines",
+    "languagesCountLabel": "idiomes",
+    "localOnly": "Processament local",
+    "categoriesHeading": "Categories",
+    "popularHeading": "Eines destacades",
+    "resourcesHeading": "Recursos",
+    "languagesHeading": "Idiomes",
+    "moreLanguages": "Més idiomes",
+    "sitemap": "Mapa del lloc",
+    "localeSitemap": "Mapa d'aquest idioma",
+    "lastBuilt": "Última compilació",
+    "copyright": "Lumi Web Apps"
+  }
+}
