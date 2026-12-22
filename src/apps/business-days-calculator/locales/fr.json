@@ -1,0 +1,63 @@
+{
+  "name": "Calculateur de jours ouvrés",
+  "title": "Calculateur de jours ouvrés et ouvrables entre deux dates",
+  "summary": "Comptez les jours ouvrés entre deux dates, ou ajoutez et retirez des jours ouvrés, en excluant les week-ends et les jours fériés.",
+  "description": "Calculez les jours ouvrés et ouvrables entre deux dates du calendrier, ou trouvez une date cible en ajoutant ou en retirant des jours ouvrés, avec des préréglages de week-end personnalisés et l’exclusion des jours fériés.",
+  "keywords": "calculateur jours ouvrés jours ouvrables entre deux dates compteur de jours ouvrés exclure week-ends jours fériés ajouter jours ouvrés",
+  "steps": [
+    "Choisissez le mode Compter entre des dates ou Ajouter / retirer des jours ouvrés.",
+    "Saisissez la date de début et la date de fin (ou le décalage en jours ouvrés), choisissez le calendrier de week-end et activez l’inclusion de la date de fin si nécessaire.",
+    "Ajoutez vos jours fériés au format AAAA-MM-JJ, consultez le détail, puis copiez le résumé."
+  ],
+  "example": "Compter les jours ouvrés du 2026-01-01 au 2026-01-31 (date de fin incluse) avec un week-end samedi-dimanche et le 2026-01-01 comme jour férié donne 31 jours calendaires, 9 jours de week-end et 1 jour férié exclu, soit 21 jours ouvrés.",
+  "faqs": [
+    {
+      "q": "Quelle différence y a-t-il entre une date de fin incluse et exclue ?",
+      "a": "Lorsque l’option Inclure la date de fin est cochée, la date de début et la date de fin sont toutes deux comptées (du lundi au vendredi, cela fait 5 jours ouvrés). Lorsqu’elle est décochée, la date de fin n’est pas comptée (du lundi au vendredi, cela fait 4 jours ouvrés), comme pour un calcul classique d’écart en jours."
+    },
+    {
+      "q": "Que se passe-t-il si un jour férié tombe un week-end ?",
+      "a": "Un jour férié tombant un jour de week-end est déjà compté dans les jours de week-end. Il n’est pas retranché une seconde fois dans les jours fériés exclus."
+    },
+    {
+      "q": "Pourquoi ce calculateur utilise-t-il un calcul calendaire en UTC ?",
+      "a": "Un calcul en jours calendaires UTC évite les décalages de fuseau horaire et les erreurs des journées de 23 ou 25 heures lors du passage à l’heure d’été, tout en refusant strictement les dates impossibles comme 2026-02-30."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Mode du calculateur",
+    "modeCount": "Compter entre des dates",
+    "modeAdd": "Ajouter / retirer des jours ouvrés",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "offsetDays": "Décalage en jours ouvrés",
+    "offsetHint": "Positif pour ajouter, négatif pour retirer (de -10 000 à 10 000)",
+    "weekendPreset": "Calendrier de week-end",
+    "weekendSatSun": "Samedi et dimanche",
+    "weekendFriSat": "Vendredi et samedi",
+    "weekendSunOnly": "Dimanche uniquement",
+    "inclusiveEndDate": "Inclure la date de fin",
+    "holidaysLabel": "Jours fériés personnalisés (AAAA-MM-JJ, un par ligne)",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "Résultat",
+    "businessDaysStat": "Jours ouvrés",
+    "targetDateStat": "Date cible",
+    "calendarDays": "Jours calendaires",
+    "calendarDaysElapsed": "Jours calendaires écoulés",
+    "weekendDays": "Jours de week-end",
+    "weekendDaysSkipped": "Jours de week-end ignorés",
+    "holidaysExcluded": "Jours fériés exclus",
+    "holidaysSkipped": "Jours fériés ignorés",
+    "directionLabel": "Ordre des dates",
+    "directionForward": "En avant (du début à la fin)",
+    "directionReversed": "Inversé (début après la fin)",
+    "directionSame": "Même date",
+    "errorInvalidDate": "Saisissez des dates calendaires valides au format AAAA-MM-JJ.",
+    "errorSpanTooLarge": "La période ne peut pas dépasser 40 000 jours calendaires.",
+    "errorInvalidOffset": "Saisissez un nombre entier de jours ouvrés entre -10 000 et 10 000.",
+    "errorInvalidHolidays": "Dates de jours fériés non valides ignorées : {list}",
+    "errorTooManyHolidays": "Seules les 500 premières entrées de jours fériés sont appliquées.",
+    "summaryCountTitle": "Calcul des jours ouvrés",
+    "summaryAddTitle": "Calcul de la date ouvrée cible"
+  }
+}

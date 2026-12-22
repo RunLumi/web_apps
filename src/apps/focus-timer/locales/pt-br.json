@@ -1,0 +1,30 @@
+{
+  "name": "Cronômetro de foco",
+  "title": "Cronômetro de foco com tempos personalizados de trabalho e pausa",
+  "summary": "Defina um intervalo de trabalho e uma pausa curta com um cronômetro silencioso.",
+  "description": "Escolha a duração do trabalho e da pausa e inicie uma contagem regressiva silenciosa. O título da aba mostra o tempo restante enquanto você trabalha.",
+  "keywords": "pomodoro estudo trabalho descanso produtividade cronômetro 25 minutos foco",
+  "steps": [
+    "Defina os minutos de foco e de pausa.",
+    "Clique em Iniciar. Pause ou reinicie o intervalo atual sempre que precisar.",
+    "Quando o cronômetro terminar, escolha o próximo intervalo e inicie-o."
+  ],
+  "example": "Um intervalo de foco de 25 minutos seguido de uma pausa de 5 minutos leva meia hora se você começar a pausa logo em seguida.",
+  "faqs": [
+    {
+      "q": "Ele toca algum alarme?",
+      "a": "Este cronômetro é silencioso. Ele usa o relógio para se recuperar quando você volta para uma aba em segundo plano. Fechar ou recarregar a página limpa a sessão."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Duração da sessão",
+    "focus": "Foco",
+    "break": "Pausa",
+    "min": "min",
+    "timesUp": "Tempo esgotado",
+    "errorRange": "Use de 1 a 180 minutos inteiros.",
+    "note": "Contagem silenciosa. Mantenha esta aba aberta. Reinicie para alterar um intervalo em andamento.",
+    "switchToFocus": "Mudar para foco",
+    "switchToBreak": "Mudar para pausa"
+  }
+}

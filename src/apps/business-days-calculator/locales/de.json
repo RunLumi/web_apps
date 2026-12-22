@@ -1,0 +1,63 @@
+{
+  "name": "Arbeitstage-Rechner",
+  "title": "Arbeitstage-Rechner: Werktage zwischen zwei Daten zählen oder addieren",
+  "summary": "Zählen Sie Arbeitstage zwischen zwei Daten oder addieren und subtrahieren Sie Geschäftstage, ohne Wochenenden und Feiertage.",
+  "description": "Berechnen Sie Arbeits- und Geschäftstage zwischen zwei Kalenderdaten oder finden Sie ein Zieldatum, indem Sie Werktage addieren oder subtrahieren. Dazu gibt es eigene Wochenendvorlagen und den Ausschluss von Feiertagen.",
+  "keywords": "arbeitstage rechner geschäftstage werktage zählen zwischen zwei daten werktagszähler wochenende feiertage ausschließen tage addieren",
+  "steps": [
+    "Wählen Sie den Modus Zählen zwischen Daten oder Geschäftstage addieren / subtrahieren.",
+    "Geben Sie Start- und Enddatum (oder den Versatz in Werktagen) ein, wählen Sie einen Wochenendplan und aktivieren Sie bei Bedarf das Enddatum.",
+    "Fügen Sie eigene Feiertage im Format JJJJ-MM-TT hinzu, prüfen Sie die Aufschlüsselung und kopieren Sie die Zusammenfassung."
+  ],
+  "example": "Zählt man die Geschäftstage vom 2026-01-01 bis zum 2026-01-31 (Enddatum eingeschlossen) mit Samstag und Sonntag als Wochenende und dem 2026-01-01 als Feiertag, ergeben sich 31 Kalendertage, 9 Wochenendtage und 1 ausgeschlossener Feiertag, also 21 Geschäftstage.",
+  "faqs": [
+    {
+      "q": "Was ist der Unterschied zwischen einschließendem und ausschließendem Enddatum?",
+      "a": "Ist Enddatum einschließen aktiviert, werden Start- und Enddatum mitgezählt (Montag bis Freitag ergibt 5 Geschäftstage). Ist die Option deaktiviert, wird das Enddatum nicht mitgezählt (Montag bis Freitag ergibt 4 Geschäftstage), wie bei der üblichen Differenz in Tagen."
+    },
+    {
+      "q": "Was passiert, wenn ein Feiertag auf ein Wochenende fällt?",
+      "a": "Feiertage, die auf einen geplanten Wochenendtag fallen, sind bereits unter Wochenendtage erfasst und werden unter ausgeschlossene Feiertage nicht noch einmal abgezogen."
+    },
+    {
+      "q": "Warum rechnet dieser Rechner mit UTC-Kalendertagen?",
+      "a": "Reine UTC-Kalendertage vermeiden Verschiebungen durch Zeitzonen sowie Fehler durch Sommerzeit-Tage mit 23 oder 25 Stunden und lehnen unmögliche Daten wie 2026-02-30 konsequent ab."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Rechnermodus",
+    "modeCount": "Zählen zwischen Daten",
+    "modeAdd": "Geschäftstage addieren / subtrahieren",
+    "startDate": "Startdatum",
+    "endDate": "Enddatum",
+    "offsetDays": "Versatz in Geschäftstagen",
+    "offsetHint": "Positiv zum Addieren, negativ zum Subtrahieren (-10.000 bis 10.000)",
+    "weekendPreset": "Wochenendvorlage",
+    "weekendSatSun": "Samstag & Sonntag",
+    "weekendFriSat": "Freitag & Samstag",
+    "weekendSunOnly": "Nur Sonntag",
+    "inclusiveEndDate": "Enddatum einschließen",
+    "holidaysLabel": "Eigene Feiertage (JJJJ-MM-TT, eine Zeile pro Datum)",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "Ergebnis",
+    "businessDaysStat": "Geschäftstage",
+    "targetDateStat": "Zieldatum",
+    "calendarDays": "Kalendertage",
+    "calendarDaysElapsed": "Vergangene Kalendertage",
+    "weekendDays": "Wochenendtage",
+    "weekendDaysSkipped": "Übersprungene Wochenendtage",
+    "holidaysExcluded": "Ausgeschlossene Feiertage",
+    "holidaysSkipped": "Übersprungene Feiertage",
+    "directionLabel": "Datumsreihenfolge",
+    "directionForward": "Vorwärts (Start bis Ende)",
+    "directionReversed": "Rückwärts (Start nach Ende)",
+    "directionSame": "Gleiches Datum",
+    "errorInvalidDate": "Geben Sie gültige Kalenderdaten im Format JJJJ-MM-TT ein.",
+    "errorSpanTooLarge": "Der Zeitraum darf 40.000 Kalendertage nicht überschreiten.",
+    "errorInvalidOffset": "Geben Sie eine ganze Zahl von Geschäftstagen zwischen -10.000 und 10.000 ein.",
+    "errorInvalidHolidays": "Ungültige Feiertagsdaten wurden ignoriert: {list}",
+    "errorTooManyHolidays": "Nur die ersten 500 Feiertagseinträge werden berücksichtigt.",
+    "summaryCountTitle": "Berechnung der Geschäftstage",
+    "summaryAddTitle": "Berechnung des Zielgeschäftstags"
+  }
+}

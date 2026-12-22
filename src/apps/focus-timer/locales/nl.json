@@ -1,0 +1,30 @@
+{
+  "name": "Focustimer",
+  "title": "Focustimer met eigen werk- en pauzelengtes",
+  "summary": "Stel een werkinterval en een korte pauze in met een stille timer.",
+  "description": "Kies de lengte van werk en pauze en start een stille aftelling. De titel van het tabblad toont de resterende tijd terwijl je werkt.",
+  "keywords": "pomodoro studie werk rust productiviteit 25 minuten timer focus",
+  "steps": [
+    "Stel de minuten voor focus en pauze in.",
+    "Druk op Start. Pauzeer of reset het huidige interval wanneer je wilt.",
+    "Wanneer de timer klaar is, kies je het volgende interval en start je het."
+  ],
+  "example": "Een focusinterval van 25 minuten en een pauze van 5 minuten duren een half uur als je de pauze meteen start.",
+  "faqs": [
+    {
+      "q": "Gaat er een alarm af?",
+      "a": "Deze timer is stil. Hij gebruikt de klok om de tijd bij te houden wanneer je terugkeert naar een tabblad op de achtergrond. Het sluiten of opnieuw laden van de pagina wist de sessie."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Sessieduur",
+    "focus": "Focus",
+    "break": "Pauze",
+    "min": "min",
+    "timesUp": "Tijd is om",
+    "errorRange": "Gebruik hele minuten van 1 tot 180.",
+    "note": "Stille aftelling. Houd dit tabblad open. Reset om een lopend interval te wijzigen.",
+    "switchToFocus": "Naar focus wisselen",
+    "switchToBreak": "Naar pauze wisselen"
+  }
+}

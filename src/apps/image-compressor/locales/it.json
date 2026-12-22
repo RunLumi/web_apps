@@ -1,0 +1,38 @@
+{
+  "name": "Compressore di immagini",
+  "title": "Comprimi immagini in JPEG o WebP direttamente nel browser",
+  "summary": "Ridimensiona una foto e riduci la dimensione del file prima di condividerla.",
+  "description": "Trasforma un’immagine JPEG, PNG o WebP in un file più leggero. Regola il lato più lungo e la qualità, poi confronta le dimensioni prima di scaricare.",
+  "keywords": "jpeg in jpg foto immagine dimensione file ridimensionare ridurre png webp convertire comprimere",
+  "steps": [
+    "Scegli un’immagine fissa fino a 20 MB e 24 megapixel.",
+    "Imposta il lato più lungo in pixel e scegli JPEG o WebP.",
+    "Controlla l’anteprima e il numero di byte. Scarica il nuovo file se ti soddisfa."
+  ],
+  "example": "Una foto di 4032 × 3024 con limite di 1600 px diventa 1600 × 1200. Un originale più piccolo mantiene le sue dimensioni.",
+  "faqs": [
+    {
+      "q": "Perché il file è diventato più grande?",
+      "a": "Ricodificare un’immagine molto compressa può aumentarne la dimensione. Prova una qualità più bassa o un lato più corto. Il JPEG riempie le aree trasparenti di bianco. Le immagini animate perdono il movimento."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Scegli un JPEG, PNG o WebP fino a 20 MB.",
+    "errorEncode": "Impossibile codificare questa immagine. Prova con l’output JPEG o con un lato più corto.",
+    "errorEdge": "Usa un numero intero da 1 a 8192.",
+    "errorMegapixels": "Questa foto supera i 24 megapixel. Scegline una più piccola.",
+    "dropPrompt": "Trascina qui una foto",
+    "replaceImage": "Sostituisci immagine",
+    "chooseImage": "Scegli immagine",
+    "longestSide": "Lato più lungo (px)",
+    "output": "Formato di output",
+    "quality": "Qualità",
+    "preview": "Anteprima",
+    "outputAlt": "Anteprima del risultato",
+    "noSaving": "Nessuna riduzione di dimensione",
+    "downloadImage": "Scarica immagine",
+    "clear": "Cancella",
+    "processing": "Elaborazione…",
+    "emptyPrompt": "Scegli una foto per iniziare"
+  }
+}

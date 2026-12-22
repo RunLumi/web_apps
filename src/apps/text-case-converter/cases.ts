@@ -225,6 +225,7 @@ const INITIALISM_REGEX = /^\p{L}(?:\.\p{L})+\.?$/u;
 const WORD_COUNT_REGEX =
   /\p{L}(?:\.\p{L})+(?:\.(?!\s+\p{Lu}))?(?![\p{L}\p{N}])|[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu;
 const LETTER_REGEX = /\p{L}/u;
+const WORD_CHAR_REGEX = /[\p{L}\p{N}]/u;
 const WORD_TOKEN_REGEX =
   /\p{L}(?:\.\p{L})+(?:\.(?!\s+\p{Lu}))?(?![\p{L}\p{N}])|[\p{L}\p{N}]+(?:['’\-–][\p{L}\p{N}]+)*/gu;
 const SENTENCE_RESET_REGEX = /[.!?\n]/;
@@ -302,17 +303,40 @@ function countLines(text: string): number {
   return text.split(/\r\n|\r|\n/).length;
 }
 
+/**
+ * Counts edits in one pass. A case change, a letter replaced by another letter, or a separator
+ * replaced by another separator counts once. A separator removed or inserted by a developer format
+ * counts once too, so "the quick brown" becomes "theQuickBrown" with 4 changes, not 12 shifted positions.
+ */
 function countChangedChars(original: string, converted: string): number {
   const a = Array.from(original);
   const b = Array.from(converted);
-  const maxLen = Math.max(a.length, b.length);
-  let diff = 0;
-  for (let i = 0; i < maxLen; i += 1) {
-    if (a[i] !== b[i]) {
-      diff += 1;
+  let i = 0;
+  let j = 0;
+  let changes = 0;
+  while (i < a.length && j < b.length) {
+    const x = a[i];
+    const y = b[j];
+    if (x === y) {
+      i += 1;
+      j += 1;
+    } else if (!WORD_CHAR_REGEX.test(x) && !WORD_CHAR_REGEX.test(y)) {
+      changes += 1;
+      i += 1;
+      j += 1;
+    } else if (!WORD_CHAR_REGEX.test(x)) {
+      changes += 1;
+      i += 1;
+    } else if (!WORD_CHAR_REGEX.test(y)) {
+      changes += 1;
+      j += 1;
+    } else {
+      changes += 1;
+      i += 1;
+      j += 1;
     }
   }
-  return diff;
+  return changes + (a.length - i) + (b.length - j);
 }
 
 export function computeStats(original: string, converted: string): TextStats {
@@ -324,18 +348,88 @@ export function computeStats(original: string, converted: string): TextStats {
   };
 }
 
+interface ProtectedSpan {
+  start: number;
+  end: number;
+  text: string;
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 /**
- * Unicode-aware identifier tokenizer.
- * Splits camelCase, PascalCase, acronyms like HTMLParser, and non-alphanumeric separators.
+ * Finds protected words such as iOS or GitHub, which the camelCase splitter would otherwise
+ * break apart. A match must not begin or end inside a longer word: "radios" does not carry
+ * "iOS", "IDEAL" does not carry "ID", and "userID" and "myGitHub" do carry theirs.
  */
-export function tokenizeWords(text: string, transliterate = false): string[] {
-  const source = transliterate ? transliterateToAscii(text) : text.normalize('NFC');
-  const cleaned = source
+function findProtectedSpans(source: string, protectedWords: readonly string[]): ProtectedSpan[] {
+  const words = Array.from(
+    new Set(
+      protectedWords.map((word) => word.normalize('NFC').trim()).filter((word) => word.length > 0),
+    ),
+  ).sort((a, b) => b.length - a.length);
+  if (words.length === 0) return [];
+
+  const pattern = new RegExp(words.map(escapeRegExp).join('|'), 'giu');
+  const spans: ProtectedSpan[] = [];
+  let match: RegExpExecArray | null = pattern.exec(source);
+  while (match !== null) {
+    const text = match[0];
+    const start = match.index;
+    const end = start + text.length;
+    const before = start > 0 ? source.charAt(start - 1) : '';
+    const after = end < source.length ? source.charAt(end) : '';
+    const beforeIsCamelBoundary = /^\p{Lu}/u.test(text) && /[\p{Ll}\p{N}]/u.test(before);
+    // A brand written with its exact casing and internal capitals ("iOS", "GitHub") may follow any letter.
+    const isBrand = words.includes(text) && /\p{Ll}/u.test(text) && /\p{Lu}/u.test(text.slice(1));
+    const startsAtBoundary =
+      before === '' || !WORD_CHAR_REGEX.test(before) || beforeIsCamelBoundary || isBrand;
+    let endsAtBoundary = true;
+    if (/\p{Ll}/u.test(after)) {
+      endsAtBoundary = false;
+    } else if (/\p{Lu}/u.test(after)) {
+      endsAtBoundary = /[\p{Ll}\p{N}]$/u.test(text) || /\p{Ll}/u.test(source.charAt(end + 1));
+    }
+    if (startsAtBoundary && endsAtBoundary) {
+      spans.push({ start, end, text });
+    } else {
+      pattern.lastIndex = start + 1;
+    }
+    match = pattern.exec(source);
+  }
+  return spans;
+}
+
+function splitIdentifierWords(text: string): string[] {
+  const cleaned = text
     .replace(/['’]/g, '')
     .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, '$1 $2')
     .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2');
   const matches = cleaned.match(/[\p{L}\p{N}]+/gu);
   return matches ? matches : [];
+}
+
+/**
+ * Unicode-aware identifier tokenizer.
+ * Splits camelCase, PascalCase, acronyms like HTMLParser, and non-alphanumeric separators.
+ * Protected words are kept whole, so "buildForiOS" with iOS protected yields "build", "For", "iOS".
+ */
+export function tokenizeWords(
+  text: string,
+  transliterate = false,
+  protectedWords: readonly string[] = [],
+): string[] {
+  const source = transliterate ? transliterateToAscii(text) : text.normalize('NFC');
+  const tokens: string[] = [];
+  let cursor = 0;
+  for (const span of findProtectedSpans(source, protectedWords)) {
+    for (const word of splitIdentifierWords(source.slice(cursor, span.start))) tokens.push(word);
+    tokens.push(span.text);
+    cursor = span.end;
+  }
+  for (const word of splitIdentifierWords(source.slice(cursor))) tokens.push(word);
+  return tokens;
 }
 
 function isMinorWord(word: string, style: 'title-ap' | 'title-chicago' | 'title-apa'): boolean {
@@ -519,19 +613,19 @@ function convertDeveloperLine(
   acronymMap: Map<string, string> | null,
   transliterate: boolean,
 ): string {
-  const words = tokenizeWords(text, transliterate);
+  const protectedWords = acronymMap ? Array.from(acronymMap.values()) : [];
+  const words = tokenizeWords(text, transliterate, protectedWords);
   if (words.length === 0) return '';
 
   if (mode === 'camel') {
     return words
       .map((word: string, idx: number) => {
+        const exact = acronymMap?.get(word.toLowerCase());
         if (idx === 0) {
-          return word.toLowerCase();
+          // The first camelCase word is lowercase, unless its protected spelling already starts lowercase ("iOS").
+          return exact !== undefined && /^\p{Ll}/u.test(exact) ? exact : word.toLowerCase();
         }
-        if (acronymMap) {
-          const exact = acronymMap.get(word.toLowerCase());
-          if (exact !== undefined) return exact;
-        }
+        if (exact !== undefined) return exact;
         return capitalizeWord(word);
       })
       .join('');
