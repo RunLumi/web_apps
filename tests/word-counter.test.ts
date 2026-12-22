@@ -28,7 +28,10 @@ test('empty and whitespace-only input return zeroed metrics', () => {
   assert.equal(empty.speakingTimeSec, 0);
   assert.equal(empty.keywords.length, 0);
   assert.equal(empty.platforms.length, 5);
-  assert.equal(empty.platforms.every((p) => p.used === 0 && !p.over), true);
+  assert.equal(
+    empty.platforms.every((p) => p.used === 0 && !p.over),
+    true,
+  );
 
   const spaces = analyzeText('   \n\t  ');
   assert.equal(spaces.words, 0);
@@ -120,7 +123,10 @@ test('keyword density respects stop-word toggle and limits to top 10', () => {
   assert.equal(withoutStops.keywords[0].word, 'cat');
   assert.equal(withoutStops.keywords[0].count, 2);
   assert.ok(Math.abs(withoutStops.keywords[0].share - 2 / 11) < 1e-9);
-  assert.equal(withoutStops.keywords.some((k) => k.word === 'the'), false);
+  assert.equal(
+    withoutStops.keywords.some((k) => k.word === 'the'),
+    false,
+  );
 
   const withStops = analyzeText(text, { ignoreStopWords: false });
   assert.equal(withStops.keywords[0].word, 'the');
@@ -180,6 +186,21 @@ test('verifies worked example and default sample text metrics', () => {
   assert.equal(def.paragraphs, 1);
   assert.ok(def.keywords.length > 0);
   assert.ok(def.charsWithSpaces < 300);
+});
+
+test('counts unspaced Chinese and Japanese words and full-width sentence ends', () => {
+  // Without segmentation a whole unspaced run would count as one word.
+  assert.deepEqual(extractWords('字数统计工具很好用。'), ['字数', '统计', '工具', '很好', '用']);
+  assert.deepEqual(extractWords('東京は晴れです。'), ['東京', 'は', '晴れ', 'です']);
+  assert.equal(countSentences('这是第一句。这是第二句！你好吗？'), 3);
+
+  const zh = analyzeText('字数统计工具很好用。这是第一句。这是第二句！你好吗？');
+  assert.equal(zh.words, 15);
+  assert.equal(zh.sentences, 4);
+  assert.equal(zh.readingTimeSec, Math.ceil((15 / 200) * 60));
+
+  // Spaced Korean still counts whitespace-separated words.
+  assert.equal(analyzeText('안녕하세요 세계 글자 수 세기입니다.').words, 5);
 });
 
 test('throws RangeError when text exceeds MAX_TEXT_LENGTH', () => {

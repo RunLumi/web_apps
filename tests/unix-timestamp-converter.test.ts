@@ -19,11 +19,13 @@ import {
   daysToCivil,
   detectEpochUnit,
   formatInTimeZone,
+  getTimeZoneOffsetMinutes,
   getY2k38Status,
   groupBigInt,
   isLeapYearBigInt,
   parseDateInput,
   resolveSafeTimeZone,
+  wallPartsToEpochNs,
 } from '../src/apps/unix-timestamp-converter/epoch.ts';
 
 describe('unix-timestamp-converter epoch logic', () => {
@@ -242,12 +244,25 @@ describe('unix-timestamp-converter epoch logic', () => {
     assert.equal(resolveSafeTimeZone('Invalid/Zone'), 'UTC');
   });
 
-  it('generates code snippets and relative deltas', () => {
-    const snippets = buildCodeSnippets(
-      1700000000n,
-      1700000000000n,
-      '2023-11-14T22:13:20.000Z',
+  it('uses exact historical offsets with seconds for pre-1900 wall times', () => {
+    // New York local mean time was -04:56:02 before 1883, so 12:00 local is 16:56:02 UTC.
+    const lmt = wallPartsToEpochNs(
+      { year: 1800, month: 1, day: 1, hour: 12, minute: 0, second: 0, ms: 0 },
+      'America/New_York',
     );
+    assert.equal(lmt, BigInt(Date.UTC(1800, 0, 1, 16, 56, 2)) * 1000000n);
+    assert.equal(getTimeZoneOffsetMinutes(Date.UTC(1800, 0, 1), 'America/New_York'), -296);
+
+    // Whole-minute zones keep their exact results: 22:13:20 in Tokyo is 13:13:20 UTC.
+    const tokyo = wallPartsToEpochNs(
+      { year: 2023, month: 11, day: 14, hour: 22, minute: 13, second: 20, ms: 0 },
+      'Asia/Tokyo',
+    );
+    assert.equal(tokyo, 1699967600n * 1000000000n);
+  });
+
+  it('generates code snippets and relative deltas', () => {
+    const snippets = buildCodeSnippets(1700000000n, 1700000000000n, '2023-11-14T22:13:20.000Z');
     assert.match(snippets.js, /1700000000000/);
     assert.match(snippets.python, /fromtimestamp\(1700000000/);
     assert.match(snippets.go, /time\.Unix\(1700000000, 0\)/);

@@ -1,0 +1,73 @@
+{
+  "name": "Convertidor de mayúsculas y minúsculas",
+  "title": "Convierte mayúsculas y minúsculas: títulos AP/Chicago/APA, camelCase y snake_case",
+  "summary": "Transforma titulares e identificadores de código en 16 formatos editoriales y de desarrollo, con conservación de siglas, transliteración de diacríticos, modo por lotes línea por línea y una cuadrícula en vivo para copiar cualquier formato.",
+  "description": "Convertidor de mayúsculas y minúsculas gratuito, sin conexión y con soporte Unicode para mayúsculas en títulos (AP, Chicago y APA), mayúscula inicial, camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, TRAIN-CASE, dot.case y path/case, con siglas protegidas y transliteración de vietnamita a ASCII.",
+  "keywords": "convertidor de mayúsculas y minúsculas mayúsculas en títulos ap chicago apa mayúscula inicial camelcase pascalcase snake_case screaming_snake_case kebab-case train-case dot.case path/case siglas",
+  "steps": [
+    "Pega titulares, párrafos o nombres de variables de hasta 500 KB en el cuadro de texto de origen, o edita el ejemplo precargado.",
+    "Elige una de las 16 transformaciones editoriales o de identificadores para desarrolladores, y ajusta las opciones inteligentes, como siglas protegidas, transliteración a ASCII o modo por lotes por línea.",
+    "Revisa el resultado convertido y el conteo de caracteres, copia o descarga el archivo .txt, o copia cualquier otro formato directamente desde la cuadrícula de comparación en vivo."
+  ],
+  "example": "Al convertir “the quick brown fox and the API guide for building fast web apps” (13 palabras, 64 caracteres, 1 línea) a mayúsculas en títulos (AP) con la conservación de siglas activada, se obtiene “The Quick Brown Fox and the API Guide for Building Fast Web Apps”, con 9 caracteres cambiados. Si cambias a camelCase, el resultado es “theQuickBrownFoxAndTheAPIGuideForBuildingFastWebApps”, y en snake_case, “the_quick_brown_fox_and_the_api_guide_for_building_fast_web_apps”.",
+  "faqs": [
+    {
+      "q": "¿Cuál es la diferencia entre mayúsculas en títulos de AP, Chicago y APA?",
+      "a": "Los tres estilos escriben en mayúscula la primera y la última palabra del título, así como la primera palabra después de dos puntos o de un punto final. AP y APA ponen en mayúscula las preposiciones de cuatro letras o más, como With, From, Into y Through, mientras que Chicago deja las preposiciones en minúscula sin importar su longitud, salvo que sean la primera o la última palabra."
+    },
+    {
+      "q": "¿Cómo funciona la conservación de siglas en los formatos editoriales y de código?",
+      "a": "Las palabras que coinciden con tu lista editable de siglas protegidas (como API, HTML, JSON, iOS o GitHub) conservan su escritura exacta en mayúsculas en títulos, mayúscula inicial y PascalCase, así como las partes de camelCase que no van al inicio (por ejemplo, buildAPIGuide). Los formatos de identificadores en minúsculas, como snake_case, kebab-case, dot.case y path/case, siempre se mantienen estrictamente en minúsculas."
+    },
+    {
+      "q": "¿Puedo convertir nombres vietnamitas o con acentos en identificadores de código ASCII limpios?",
+      "a": "Sí. Activa la opción Transliterar diacríticos a ASCII para convertir las letras Unicode con acento y los caracteres especiales (como đ, ß, ł y ø) en ASCII básico antes de convertir. Por ejemplo, “Nguyễn Văn A” se convierte en “nguyen_van_a” en snake_case y en “nguyenVanA” en camelCase."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto de origen",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "Pega texto, titulares o identificadores para convertir…",
+    "groupEditorial": "Estilo editorial",
+    "groupDeveloper": "Identificadores para desarrolladores",
+    "modeTitleAp": "Mayúsculas en títulos (AP)",
+    "modeTitleChicago": "Mayúsculas en títulos (Chicago)",
+    "modeTitleApa": "Mayúsculas en títulos (APA)",
+    "modeSentence": "Mayúscula inicial",
+    "modeUpper": "MAYÚSCULAS",
+    "modeLower": "minúsculas",
+    "modeAlternating": "Alternado cAsO",
+    "modeInverse": "iNVERSO cASO",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "Opciones inteligentes",
+    "preserveAcronyms": "Conservar siglas y mayúsculas de marcas",
+    "acronymsLabel": "Palabras protegidas (separadas por comas)",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "Se aplica a mayúsculas en títulos, mayúscula inicial, PascalCase y a las palabras de camelCase que no van al inicio.",
+    "resetAcronyms": "Restablecer valores",
+    "transliterate": "Transliterar diacríticos a ASCII",
+    "perLine": "Convertir cada línea por separado",
+    "outputHeading": "Resultado convertido",
+    "statWords": "Palabras",
+    "statCharacters": "Caracteres",
+    "statLines": "Líneas",
+    "statActiveMode": "Modo activo",
+    "changedCharsLabel": "Caracteres cambiados",
+    "emptyPrompt": "Escribe texto para convertirlo a los formatos editoriales y de desarrollo.",
+    "cheatGridHeading": "Vista previa en vivo de todos los formatos",
+    "cheatGridNote": "Haz clic en el nombre de un formato para cambiar el modo activo, o copia directamente cualquier resultado convertido.",
+    "colFormat": "Formato",
+    "colPreview": "Vista previa",
+    "colAction": "Acción",
+    "errorLimit": "La entrada supera el límite de 500 KB. Acorta el texto e inténtalo de nuevo.",
+    "errorTooManyAcronyms": "La lista protegida supera las 200 entradas. Quita algunos elementos e inténtalo de nuevo."
+  }
+}

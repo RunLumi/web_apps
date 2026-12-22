@@ -1,0 +1,73 @@
+{
+  "name": "텍스트 대소문자 변환기",
+  "title": "텍스트 대소문자 변환: 타이틀 케이스(AP/Chicago/APA), camelCase, snake_case",
+  "summary": "제목과 코드 식별자를 편집용·개발자용 16가지 형식으로 바꿔요. 약어 보존, 악센트 기호의 ASCII 변환, 줄 단위 일괄 변환, 모든 형식을 실시간으로 보고 복사할 수 있는 표를 제공해요.",
+  "description": "인터넷 연결 없이 쓰는 무료 유니코드 대소문자 변환기예요. AP, Chicago, APA 타이틀 케이스, 문장 케이스, camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, TRAIN-CASE, dot.case, path/case를 지원하고, 보호할 약어 목록과 악센트 글자의 ASCII 변환도 할 수 있어요.",
+  "keywords": "대소문자 변환 텍스트 대소문자 변환 타이틀 케이스 AP APA Chicago 문장 케이스 카멜 케이스 변환 camelCase snake_case kebab-case 파스칼 케이스 약어 유지",
+  "steps": [
+    "제목, 문단, 변수 이름을 최대 500 KB까지 원본 상자에 붙여넣거나, 미리 채워진 샘플을 수정하세요.",
+    "편집용 또는 개발자용 식별자 변환 16가지 중 하나를 고르고, 보호 약어, ASCII 변환, 줄별 일괄 변환 같은 스마트 옵션을 설정하세요.",
+    "변환 결과와 글자 수를 확인하고, 결과를 복사하거나 .txt 파일을 다운로드하세요. 다른 형식은 실시간 비교 표에서 바로 복사할 수 있어요."
+  ],
+  "example": "“the quick brown fox and the API guide for building fast web apps”(단어 13개, 글자 64자, 1줄)를 약어 보존을 켠 상태로 타이틀 케이스(AP)로 바꾸면 “The Quick Brown Fox and the API Guide for Building Fast Web Apps”가 되고, 바뀐 글자는 9자예요. camelCase로 바꾸면 “theQuickBrownFoxAndTheAPIGuideForBuildingFastWebApps”가, snake_case로 바꾸면 “the_quick_brown_fox_and_the_api_guide_for_building_fast_web_apps”가 나와요.",
+  "faqs": [
+    {
+      "q": "AP, Chicago, APA 타이틀 케이스는 어떻게 다른가요?",
+      "a": "세 가지 모두 제목의 첫 단어와 마지막 단어를 대문자로 쓰고, 콜론 뒤나 문장이 시작되는 첫 단어도 대문자로 써요. AP와 APA는 With, From, Into, Through처럼 네 글자 이상인 전치사를 대문자로 쓰지만, Chicago는 첫 단어나 마지막 단어가 아닌 한 길이와 상관없이 전치사를 소문자로 써요."
+    },
+    {
+      "q": "편집용 형식과 코드 형식에서 약어 보존은 어떻게 작동하나요?",
+      "a": "직접 편집할 수 있는 보호 목록과 일치하는 단어(예: API, HTML, JSON, iOS, GitHub)는 타이틀 케이스, 문장 케이스, PascalCase에서 원래 대소문자를 그대로 유지해요. camelCase에서는 맨 앞이 아닌 토큰도 같은 방식으로 유지돼요(예: buildAPIGuide). snake_case, kebab-case, dot.case, path/case처럼 기본적으로 소문자인 식별자 형식은 항상 소문자로만 써요."
+    },
+    {
+      "q": "베트남어나 악센트가 있는 이름을 깔끔한 ASCII 코드 식별자로 바꿀 수 있나요?",
+      "a": "네, 가능해요. ‘악센트 기호를 ASCII로 변환’ 옵션을 켜면 변환하기 전에 악센트가 있는 유니코드 글자와 특수 문자(예: đ, ß, ł, ø)를 일반 ASCII로 바꿔요. 예를 들어 “Nguyễn Văn A”는 snake_case에서 “nguyen_van_a”가, camelCase에서 “nguyenVanA”가 돼요."
+    }
+  ],
+  "ui": {
+    "inputHeading": "원본 텍스트",
+    "clear": "지우기",
+    "loadExample": "샘플 불러오기",
+    "placeholder": "변환할 텍스트, 제목, 식별자를 붙여넣으세요…",
+    "groupEditorial": "편집용",
+    "groupDeveloper": "개발자용 식별자",
+    "modeTitleAp": "타이틀 케이스 (AP)",
+    "modeTitleChicago": "타이틀 케이스 (Chicago)",
+    "modeTitleApa": "타이틀 케이스 (APA)",
+    "modeSentence": "문장 케이스",
+    "modeUpper": "모두 대문자",
+    "modeLower": "모두 소문자",
+    "modeAlternating": "번갈아 대소문자",
+    "modeInverse": "대소문자 반전",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "스마트 옵션",
+    "preserveAcronyms": "약어와 브랜드 대소문자 유지",
+    "acronymsLabel": "보호할 단어 (쉼표로 구분)",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "타이틀 케이스, 문장 케이스, PascalCase, 맨 앞이 아닌 camelCase 단어에 적용돼요.",
+    "resetAcronyms": "기본값으로 초기화",
+    "transliterate": "악센트 기호를 ASCII로 변환",
+    "perLine": "줄마다 따로 변환",
+    "outputHeading": "변환 결과",
+    "statWords": "단어 수",
+    "statCharacters": "글자 수",
+    "statLines": "줄 수",
+    "statActiveMode": "현재 모드",
+    "changedCharsLabel": "변경된 글자 수",
+    "emptyPrompt": "편집용과 개발자용 형식으로 변환할 텍스트를 입력하세요.",
+    "cheatGridHeading": "모든 형식 실시간 미리보기",
+    "cheatGridNote": "형식 이름을 클릭하면 현재 모드가 바뀌고, 변환 결과를 바로 복사할 수도 있어요.",
+    "colFormat": "형식",
+    "colPreview": "미리보기",
+    "colAction": "작업",
+    "errorLimit": "입력이 500 KB 제한을 넘었어요. 텍스트를 줄이고 다시 시도하세요.",
+    "errorTooManyAcronyms": "보호 목록이 200개 항목을 넘었어요. 일부 항목을 삭제하고 다시 시도하세요."
+  }
+}
