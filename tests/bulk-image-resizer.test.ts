@@ -268,6 +268,11 @@ test('filename templating, sanitization, deduplication, and format resolution', 
     'a-3.jpg',
     'b.png',
   ]);
+  // A generated name must not collide with a real name that appears later in the batch.
+  assert.deepEqual(dedupeFilenames(['a.png', 'a.png', 'a-2.png']), ['a.png', 'a-2.png', 'a-2-2.png']);
+  const crowded = dedupeFilenames(['x.jpg', 'x.jpg', 'x-2.jpg', 'x-2.jpg']);
+  assert.equal(new Set(crowded.map((name) => name.toLowerCase())).size, 4);
+  assert.deepEqual(dedupeFilenames(['README', 'README']), ['README', 'README-2']);
 });
 
 test('validation helpers enforce bounds, MIME types, batch limits, and hex colors', () => {
@@ -321,16 +326,7 @@ test('estimateOutputBytes scales downward with smaller dimensions and WebP forma
     'image/jpeg',
     85,
   );
-  const halfWebp = estimateOutputBytes(
-    2_000_000,
-    2400,
-    1600,
-    1200,
-    800,
-    'image/jpeg',
-    'image/webp',
-    80,
-  );
+  const halfWebp = estimateOutputBytes(2_000_000, 2400, 1600, 1200, 800, 'image/jpeg', 'image/webp', 80);
   assert.ok(halfWebp < sameJpeg * 0.4);
 });
 
