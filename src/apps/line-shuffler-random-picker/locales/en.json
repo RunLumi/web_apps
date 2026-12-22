@@ -1,7 +1,7 @@
 {
   "name": "Shuffle Lines & Random Line Picker",
   "h1": "Shuffle Lines & Random Line Picker",
-  "title": "Shuffle Lines & Random Line Picker — Fair Seeded & Weighted Draws | Lumi Web Apps",
+  "title": "Shuffle Lines & Random Line Picker — Fair Seeded & Weighted Draws",
   "summary": "Shuffle lists with Fisher–Yates, pick K random or weighted winners, and split entries into balanced groups with reproducible Mulberry32 seeds or Web Crypto randomness.",
   "description": "Free browser-based line shuffler and random picker with unbiased Fisher–Yates shuffling, Efraimidis–Spirakis weighted draws, balanced round-robin group splitting, duplicate cleanup, reproducible Mulberry32 seed verification, CSPRNG mode, draw history, and TXT/CSV export.",
   "keywords": "shuffle lines, random line picker, fisher-yates shuffle, weighted random picker, random group generator, raffle draw seed, mulberry32 prng, csprng list randomizer, remove duplicates, fair giveaway tool",

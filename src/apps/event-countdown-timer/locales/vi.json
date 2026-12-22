@@ -1,7 +1,7 @@
 {
   "name": "Đồng Hồ Đếm Ngược Sự Kiện",
   "h1": "Đồng Hồ Đếm Ngược Trực Quan & Chia Sẻ Liên Kết Sự Kiện",
-  "title": "Đồng Hồ Đếm Ngược Sự Kiện Trực Quan & Link Chia Sẻ | Lumi",
+  "title": "Đồng Hồ Đếm Ngược Sự Kiện Trực Quan & Link Chia Sẻ",
   "summary": "Tạo đồng hồ đếm ngược hoặc đếm xuôi sau sự kiện với vòng tròn tiến độ, đồng hồ lật số hoặc thẻ poster tối giản, chia sẻ qua đường dẫn URL, đếm ngày làm việc và xuất file lịch .ics.",
   "description": "Tạo đồng hồ đếm ngược trực tiếp trên trình duyệt tới bất kỳ ngày giờ và múi giờ IANA nào với vòng tròn tiến độ SVG, thẻ lật số hoặc poster tối giản. Chia sẻ cấu hình bằng URL hash, xem số ngày làm việc còn lại và tải file lịch .ics chuẩn RFC 5545 ngay trên máy mà không cần máy chủ.",
   "keywords": "đồng hồ đếm ngược sự kiện, tạo link đếm ngược, đếm ngược trực tuyến, đồng hồ lật số, đếm ngày làm việc, xuất file ics, đếm ngược múi giờ, bộ đếm ngày",

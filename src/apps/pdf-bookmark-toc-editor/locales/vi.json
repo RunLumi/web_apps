@@ -1,7 +1,7 @@
 {
   "name": "Trình Sửa Dấu Trang & Mục Lục PDF",
   "h1": "Trình Sửa Dấu Trang & Mục Lục PDF",
-  "title": "Sửa Dấu Trang & Mục Lục PDF — Tạo Outline Đa Cấp Trực Tiếp | Lumi",
+  "title": "Sửa Dấu Trang & Mục Lục PDF — Tạo Outline Đa Cấp Trực Tiếp",
   "summary": "Tạo, thụt lề, sắp xếp và nhập hàng loạt dấu trang (bookmark) PDF gốc, chèn trang Mục lục có liên kết bấm được và xuất tệp hoàn toàn trên trình duyệt.",
   "description": "Công cụ sửa dấu trang và tạo mục lục PDF miễn phí chạy cục bộ. Xây dựng cây /Outlines chuẩn ISO 32000 (cấp 0–3), dán nhanh cú pháp Markdown hoặc danh sách thụt lề, nhập/xuất JSON, chèn trang mục lục có đường chấm dẫn và tự động cộng +1 số trang, tải về riêng tư không cần tải lên máy chủ.",
   "keywords": "sửa bookmark pdf, tạo mục lục pdf, thêm dấu trang pdf, chỉnh sửa outline pdf, mục lục pdf tự động, chèn trang toc pdf, xuất mục lục json, công cụ pdf riêng tư",

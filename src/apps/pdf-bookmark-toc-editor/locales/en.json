@@ -1,7 +1,7 @@
 {
   "name": "PDF Bookmark & TOC Editor",
   "h1": "PDF Bookmark & Table of Contents Editor",
-  "title": "PDF Bookmark & TOC Editor — Add Nested Outlines Locally | Lumi",
+  "title": "PDF Bookmark & TOC Editor — Add Nested Outlines Locally",
   "summary": "Create, indent, reorder, and bulk-import native PDF bookmarks, prepend a clickable Table of Contents page, and export 100% locally in your browser.",
   "description": "Free client-side PDF bookmark and Table of Contents editor. Build nested ISO 32000 PDF /Outlines trees (levels 0–3), paste Markdown or indented lists, import/export JSON, prepend a formatted TOC cover page with dot leaders and auto-shifted page numbers, and download privately without uploading files.",
   "keywords": "pdf bookmark editor, pdf table of contents generator, add pdf outlines, pdf toc editor, edit pdf bookmarks locally, nested pdf bookmarks, pdf outline json, private pdf bookmark tool",
