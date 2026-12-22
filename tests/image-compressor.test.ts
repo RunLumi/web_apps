@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { savingLabel, savingPercent } from '../src/apps/image-compressor/logic.ts';
+import { imageDimensions, savingLabel, savingPercent } from '../src/apps/image-compressor/logic.ts';
 
 const NO_SAVING = 'No size saving';
-const TRANSLATED = ['es-es', 'de', 'ja', 'fr'];
+// Every locale pack except English, so a new pack is checked as soon as its file exists.
+const TRANSLATED = readdirSync(new URL('../src/apps/image-compressor/locales/', import.meta.url))
+  .map((file) => file.replace(/\.json$/, ''))
+  .filter((id) => id !== 'en')
+  .sort();
 
 const readText = (relPath: string): string => readFileSync(new URL(relPath, import.meta.url), 'utf8');
 const loadLocale = (id: string): any =>
@@ -25,6 +29,17 @@ function leaves(root: unknown): Map<string, string> {
   walk(root, '');
   return out;
 }
+
+// Header fields laid out the way each file format stores them.
+const ascii = (text: string) => [...text].map((ch) => ch.charCodeAt(0));
+const be16 = (n: number) => [n >> 8, n & 0xff];
+const be32 = (n: number) => [n >>> 24, (n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff];
+const le16 = (n: number) => [n & 0xff, n >> 8];
+const le24 = (n: number) => [n & 0xff, (n >> 8) & 0xff, n >> 16];
+const le32 = (n: number) => [n & 0xff, (n >> 8) & 0xff, (n >> 16) & 0xff, n >>> 24];
+const bytesOf = (...parts: number[][]) => new Uint8Array(parts.flat());
+const webp = (chunk: string, data: number[]) =>
+  bytesOf(ascii('RIFF'), le32(12 + data.length), ascii('WEBP'), ascii(chunk), le32(data.length), data);
 
 test('savingPercent rounds the saving and returns 0 for an empty original', () => {
   // Valid case: a 40% reduction
@@ -50,9 +65,88 @@ test('savingLabel never shows a minus zero percent', () => {
   assert.equal(savingLabel(0, 0, NO_SAVING), NO_SAVING);
 });
 
+test('imageDimensions reads a PNG size from its IHDR header', () => {
+  const png = (width: number, height: number) =>
+    bytesOf(
+      [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+      be32(13),
+      ascii('IHDR'),
+      be32(width),
+      be32(height),
+      [8, 6, 0, 0, 0],
+    );
+  // Valid case, and the 24-megapixel boundary itself: 6000 × 4000 is accepted by the tool.
+  assert.deepEqual(imageDimensions(png(6000, 4000)), { width: 6000, height: 4000 });
+  // Failure paths: a truncated header or a zero side is not trusted, so the caller decodes the file.
+  assert.equal(imageDimensions(png(6000, 4000).subarray(0, 20)), null);
+  assert.equal(imageDimensions(png(0, 4000)), null);
+});
+
+test('imageDimensions finds the frame header of a JPEG after its other segments', () => {
+  const app0 = [0xff, 0xe0, ...be16(16), ...ascii('JFIF'), 0, 1, 1, 0, 0, 1, 0, 1, 0, 0];
+  const dht = [0xff, 0xc4, ...be16(5), 0, 1, 2];
+  const frame = (width: number, height: number) => [
+    0xff,
+    0xc0,
+    ...be16(17),
+    8,
+    ...be16(height),
+    ...be16(width),
+    3,
+    1,
+    0x22,
+    0,
+    2,
+    0x11,
+    1,
+    3,
+    0x11,
+    1,
+  ];
+  // Valid case: APP0 and DHT segments are skipped before the frame header.
+  assert.deepEqual(imageDimensions(bytesOf([0xff, 0xd8], app0, dht, frame(4000, 3000))), {
+    width: 4000,
+    height: 3000,
+  });
+  // Failure paths: a scan starts before any frame header, or the frame header is truncated.
+  assert.equal(imageDimensions(bytesOf([0xff, 0xd8], [0xff, 0xda], be16(2))), null);
+  assert.equal(imageDimensions(bytesOf([0xff, 0xd8], frame(4000, 3000).slice(0, 7))), null);
+});
+
+test('imageDimensions reads lossy, lossless and extended WebP canvas sizes', () => {
+  // Valid cases. VP8: frame tag, start code 9d 01 2a, then 14-bit width and height.
+  assert.deepEqual(
+    imageDimensions(webp('VP8 ', [0x10, 0x02, 0x00, 0x9d, 0x01, 0x2a, ...le16(1920), ...le16(1080)])),
+    { width: 1920, height: 1080 },
+  );
+  // VP8L: signature 0x2f, then width-1 and height-1 packed into two 14-bit fields.
+  assert.deepEqual(imageDimensions(webp('VP8L', [0x2f, ...le32(1599 | (1199 << 14))])), {
+    width: 1600,
+    height: 1200,
+  });
+  // VP8X: canvas width-1 and height-1 as 24-bit little-endian numbers.
+  assert.deepEqual(imageDimensions(webp('VP8X', [0x10, 0, 0, 0, ...le24(4999), ...le24(2999)])), {
+    width: 5000,
+    height: 3000,
+  });
+  // Failure paths: an animation chunk, a non-image file and empty input have no size to read.
+  assert.equal(imageDimensions(webp('ANIM', [0, 0, 0, 0, 0, 0])), null);
+  assert.equal(imageDimensions(bytesOf(ascii('GIF89a'), new Array(30).fill(0))), null);
+  assert.equal(imageDimensions(new Uint8Array(0)), null);
+});
+
+test('App refuses a declared oversize photo before it decodes anything', () => {
+  const app = readText('../src/apps/image-compressor/App.tsx');
+  assert.match(app, /import \{ imageDimensions, savingLabel \} from '\.\/logic';/);
+  assert.ok(
+    app.indexOf('imageDimensions(head)') > 0 &&
+      app.indexOf('imageDimensions(head)') < app.indexOf('createImageBitmap(file)'),
+    'the header check must run before createImageBitmap',
+  );
+});
+
 test('App renders the size row through savingLabel', () => {
   const app = readText('../src/apps/image-compressor/App.tsx');
-  assert.match(app, /import \{ savingLabel \} from '\.\/logic';/);
   assert.match(app, /savingLabel\(file\.size, result\.bytes, ui\.noSaving\)/);
   assert.doesNotMatch(app, /Math\.round\(100 \* \(1 - result\.bytes/);
 });

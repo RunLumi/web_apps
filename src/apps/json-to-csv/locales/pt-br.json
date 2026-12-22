@@ -1,0 +1,37 @@
+{
+  "name": "JSON para CSV",
+  "title": "Converter JSON em CSV no seu navegador",
+  "summary": "Transforme JSON aninhado em uma tabela pronta para planilhas.",
+  "description": "Cole um objeto ou uma lista de registros em JSON. Confira as colunas e exporte o CSV com vírgulas ou ponto e vírgula, tudo nesta aba.",
+  "keywords": "converter conversor planilha excel objetos aninhados achatar lista tabela separador csv",
+  "steps": [
+    "Cole um JSON de até 2 MB. Use um objeto ou uma lista de objetos.",
+    "Escolha o separador e confira as primeiras linhas para encontrar colunas aninhadas.",
+    "Copie o CSV ou baixe um arquivo UTF-8. Mantenha a proteção contra fórmulas para textos desconhecidos."
+  ],
+  "example": "O objeto {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} gera duas colunas, city.name e days. A lista fica em uma única célula.",
+  "faqs": [
+    {
+      "q": "O que pode mudar durante a conversão?",
+      "a": "Valores ausentes e nulos viram células em branco. Pontos literais nas chaves são escapados. Coloque IDs longos entre aspas para preservar os dígitos. A proteção contra fórmulas coloca um apóstrofo antes de textos arriscados. Importe colunas sensíveis como texto na sua planilha."
+    }
+  ],
+  "ui": {
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "delimiter": "Separador",
+    "comma": "Vírgula",
+    "semicolon": "Ponto e vírgula",
+    "guardFormulas": "Proteger contra fórmulas de planilha",
+    "previewHeading": "Prévia do CSV",
+    "errorLimit": "Limite: 2 MB, 20.000 linhas, 200 colunas, 250.000 células e 32 níveis aninhados.",
+    "errorShape": "Use registros com pelo menos uma coluna e números finitos.",
+    "errorWorker": "O navegador não conseguiu iniciar o conversor. Recarregue a página e tente novamente.",
+    "errorInvalid": "JSON inválido. Verifique aspas, vírgulas e colchetes.",
+    "rows": "linhas",
+    "columns": "colunas",
+    "firstFiveRows": "Primeiras 5 linhas",
+    "converting": "Convertendo…",
+    "emptyPrompt": "Cole um JSON para começar."
+  }
+}

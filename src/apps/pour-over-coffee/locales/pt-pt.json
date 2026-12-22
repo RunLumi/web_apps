@@ -1,0 +1,34 @@
+{
+  "name": "Café pour-over",
+  "title": "Calculadora de café pour-over com cronómetro",
+  "summary": "Calcule, em gramas e em tempo, cada vertido de água.",
+  "description": "Defina a dose de café e a proporção de água para uma receita de quatro vertidos, com cronómetro de três minutos e balança.",
+  "keywords": "cronómetro pour over v60 filtro café coado gramas pré-infusão proporção receita extração",
+  "steps": [
+    "Pese o café moído e indique a dose em gramas.",
+    "Escolha os gramas de água por grama de café. Ponha a balança a zero com o filtro no lugar.",
+    "Inicie o cronómetro ao verter a água. Verta até cada marca na balança sem voltar a pôr a zero."
+  ],
+  "example": "Para 20 g de café na proporção 1 para 16, use 320 g de água. Pare em 60 g, 160 g, 240 g e 320 g na balança.",
+  "faqs": [
+    {
+      "q": "Isto prevê o peso na minha chávena?",
+      "a": "As marcas medem a água que adiciona. O café retém parte da água. Estes tempos são uma receita inicial. A extração real depende da moagem, do filtro e da técnica."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Café moído (g)",
+    "waterPerGram": "Água por grama (g)",
+    "water": "de água",
+    "time": "Tempo",
+    "add": "Adicionar",
+    "scale": "Balança",
+    "errorRange": "Indique de 5 a 100 gramas.",
+    "brewTime": "Tempo de extração",
+    "drain": "Deixe escorrer as últimas gotas",
+    "pourTo": "Verta até ",
+    "complete": "Receita concluída",
+    "bloom": "Deixe o café florescer",
+    "pourStep": "Passo "
+  }
+}

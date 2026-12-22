@@ -1,0 +1,34 @@
+{
+  "name": "Café pour-over",
+  "title": "Calculateur de ratio café pour-over et chronomètre",
+  "summary": "Calculez l’eau en grammes et le temps de chaque versement.",
+  "description": "Réglez la dose de café et le ratio d’eau pour une recette en quatre versements, puis suivez la balance avec un minuteur de trois minutes.",
+  "keywords": "minuteur pour over v60 filtre café infusion grammes fleur ratio recette chronomètre",
+  "steps": [
+    "Pesez le café moulu et saisissez la dose en grammes.",
+    "Choisissez les grammes d’eau par gramme de café. Tarez la balance avec le filtre en place.",
+    "Lancez le minuteur en versant l’eau. Versez jusqu’à chaque cible sans tarer à nouveau la balance."
+  ],
+  "example": "Pour 20\u00a0g de café à 1 pour 16, utilisez 320\u00a0g d’eau. Arrêtez-vous à 60\u00a0g, 160\u00a0g, 240\u00a0g et 320\u00a0g sur la balance.",
+  "faqs": [
+    {
+      "q": "Cela prédit-il le poids dans ma tasse\u00a0?",
+      "a": "Les cibles mesurent l’eau que vous ajoutez. Le café retient une partie de l’eau. Ces temps sont une recette de départ. L’écoulement réel dépend de la mouture, du filtre et de la technique."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Café moulu (g)",
+    "waterPerGram": "Eau par gramme (g)",
+    "water": "d’eau",
+    "time": "Temps",
+    "add": "Ajout",
+    "scale": "Balance",
+    "errorRange": "Saisissez entre 5 et 100 grammes.",
+    "brewTime": "Temps d’infusion",
+    "drain": "Laissez égoutter les dernières gouttes",
+    "pourTo": "Versez jusqu’à ",
+    "complete": "Recette terminée",
+    "bloom": "Faites fleurir la mouture",
+    "pourStep": "Versement "
+  }
+}
