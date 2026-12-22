@@ -240,3 +240,21 @@ test('throws RangeError when text exceeds MAX_TEXT_LENGTH', () => {
   const oversized = 'x'.repeat(MAX_TEXT_LENGTH + 1);
   assert.throws(() => analyzeText(oversized), RangeError);
 });
+
+test('dot-separated initialisms such as e.g., U.S.A. and a.m. count as one word', () => {
+  assert.deepEqual(extractWords('Visit e.g. the U.S.A. and a.m. news.'), [
+    'Visit',
+    'e.g.',
+    'the',
+    'U.S.A.',
+    'and',
+    'a.m.',
+    'news',
+  ]);
+  assert.equal(analyzeText('Visit e.g. the U.S.A. today.').words, 5);
+});
+
+test('a dot between two words still splits them, and versions and decimals stay whole', () => {
+  assert.deepEqual(extractWords('a.Hello end.Next'), ['a', 'Hello', 'end', 'Next']);
+  assert.deepEqual(extractWords('Version 2.0 and 3.14'), ['Version', '2.0', 'and', '3.14']);
+});

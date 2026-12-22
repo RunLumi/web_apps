@@ -8,6 +8,7 @@ import {
   directories,
   getLocale,
   isLocaleId,
+  llmsTxtPath,
   localeSitemapPath,
   origin,
   url,
@@ -65,6 +66,31 @@ for (const lang of activeLocales) {
   const expectedLocs = new Set(paths.map((p) => abs(url(lang, p))));
   assert.deepEqual(xmlLocs, expectedLocs, `Locale sitemap differs from catalog for ${lang}`);
 
+  // Each locale has its own llms.txt: an H1 and summary, every translated tool, its own
+  // sitemap, and links to the llms.txt of every other active locale.
+  const llmsFile = dist + (lang === defaultLocale ? '' : '/' + lang) + '/llms.txt';
+  assert(existsSync(llmsFile), 'Missing llms.txt for ' + lang);
+  const llms = read(llmsFile);
+  assert(
+    llms.startsWith('# Lumi Web Apps\n\n> '),
+    'llms.txt must open with an H1 and summary for ' + lang,
+  );
+  assert(
+    llms.includes(`(${abs(localeSitemapPath(lang))})`),
+    'llms.txt must link the locale sitemap for ' + lang,
+  );
+  for (const card of cards) {
+    assert(
+      llms.includes(`(${abs(url(lang, card.slug))})`),
+      `llms.txt for ${lang} is missing ${card.slug}`,
+    );
+  }
+  for (const other of activeLocales) {
+    if (other !== lang) {
+      assert(llms.includes(`(${abs(llmsTxtPath(other))})`), `llms.txt for ${lang} must link ${other}`);
+    }
+  }
+
   for (const t of cards) icons.add(t.icon);
   for (const p of paths) {
     allPages.add(abs(url(lang, p)));
@@ -97,6 +123,10 @@ for (const lang of activeLocales) {
       node.childNodes?.forEach(visit);
     }
     visit(parse(html));
+    assert(
+      nodes.some((n) => n.tag === 'a' && n.attrs.href === llmsTxtPath(lang)),
+      'Missing llms.txt footer link on ' + canonical,
+    );
 
     const one = (tag, key, value) => {
       const found = nodes.filter((n) => n.tag === tag && (!key || n.attrs[key] === value));

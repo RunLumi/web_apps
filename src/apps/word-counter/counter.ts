@@ -199,8 +199,10 @@ const NUMBER_NO_PATTERN = /\bno\.(?=\s*\p{N})/giu;
 // Combining marks (\p{M}) belong inside words: Devanagari, Bengali, Tamil, Thai and
 // Arabic vowel signs and diacritics would otherwise split one word into fragments.
 // A token must start with a letter or digit, so a stray mark is not counted as a word.
+// Dot-separated initialisms ("e.g.", "i.e.", "U.S.A.", "a.m.") are one word, as in word
+// processors. The lookahead keeps "a.Hello" and "end.Next" split into two words.
 const WORD_PATTERN =
-  /(?:\p{N}+(?:[.,]\p{N}+)+|(?=[\p{L}\p{N}])[\p{L}\p{M}\p{N}]+(?:['’\-][\p{L}\p{M}\p{N}]+)*)/gu;
+  /(?:\p{N}+(?:[.,]\p{N}+)+|\p{L}(?:\.\p{L})+\.?(?![\p{L}\p{M}\p{N}])|(?=[\p{L}\p{N}])[\p{L}\p{M}\p{N}]+(?:['’\-][\p{L}\p{M}\p{N}]+)*)/gu;
 const HAS_ALNUM_PATTERN = /[\p{L}\p{N}]/u;
 const WHITESPACE_ONLY_PATTERN = /^\s+$/u;
 // Full-width terminators (。！？) end Chinese and Japanese sentences. Other scripts

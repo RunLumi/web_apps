@@ -1,0 +1,67 @@
+{
+  "name": "Contador de palavras, caracteres e frases",
+  "title": "Contador de palavras, caracteres e frases em tempo real",
+  "summary": "Conte palavras em Unicode, caracteres, bytes UTF-8, frases, parágrafos, tempo de leitura, limites por plataforma e palavras-chave, offline.",
+  "description": "Analise a escrita em tempo real no browser: palavras, caracteres (grafemas), bytes UTF-8, frases, parágrafos, tempo de leitura e de fala, limites de caracteres para SEO e redes sociais e densidade das 10 palavras-chave principais.",
+  "keywords": "contador de palavras contar palavras contador de caracteres contar caracteres contar frases contar parágrafos bytes utf8 tempo de leitura densidade de palavras-chave limite de caracteres seo meta description",
+  "steps": [
+    "Cole ou escreva um texto com até 500 000 caracteres ou clique em Carregar exemplo para ver de imediato estatísticas realistas.",
+    "Consulte em tempo real as métricas de palavras, caracteres, frases, parágrafos, bytes UTF-8, tempo de leitura e tempo de fala, juntamente com os indicadores de limites por plataforma.",
+    "Marque ou desmarque a opção de palavras vazias em inglês na tabela de densidade de palavras-chave ou clique em Copiar estatísticas para partilhar um resumo claro."
+  ],
+  "example": "Analisar «O café da manhã é o melhor momento do dia. Eu bebo café sem açúcar e, à tarde, peço outro café.» resulta em 21 palavras (18 únicas), 2 frases, 95 caracteres com espaços (75 sem espaços), 104 bytes UTF-8 e 1 palavra-chave principal, com as palavras vazias em inglês ignoradas: «café» (3 ocorrências, 14,3%). Também excede em 35 caracteres o limite de 60 do indicador Meta title.",
+  "faqs": [
+    {
+      "q": "Como é que o contador evita divisões falsas de frases em abreviaturas e decimais?",
+      "a": "Antes de dividir o texto em frases (nos pontos finais, de exclamação e de interrogação, e nas reticências), o analisador oculta os pontos dentro de números decimais (como 3.14) e de abreviaturas comuns (como Mr., Dr., e.g., i.e., a.m. e p.m.). Assim, títulos, referências e preços a meio de uma frase não aumentam artificialmente a contagem de frases."
+    },
+    {
+      "q": "Porque é que a contagem de bytes UTF-8 pode ser maior do que a de caracteres?",
+      "a": "As letras ASCII comuns ocupam 1 byte cada em UTF-8, enquanto as letras acentuadas (como as do vietnamita ou do francês) ocupam 2 ou 3 bytes e os emojis ocupam 4 ou mais bytes. A contagem de caracteres acompanha os grafemas visíveis através de Intl.Segmenter, pelo que um emoji de família conta como 1 carácter, ao passo que os bytes UTF-8 refletem o tamanho real de armazenamento ou dos dados transmitidos pela rede."
+    },
+    {
+      "q": "O que mede a densidade de palavras-chave e porque é que se deve ignorar as palavras vazias?",
+      "a": "A densidade de palavras-chave mostra a parte de cada palavra no total de palavras, em percentagem (até às 10 mais frequentes). Ignorar palavras vazias do inglês, como «the», «and», «is» e «of», destaca os termos com significado que sustentam o tema; desmarcar a opção mostra a frequência bruta de todas as palavras do rascunho."
+    }
+  ],
+  "ui": {
+    "inputHeading": "O seu texto",
+    "wordsUnit": "palavras",
+    "placeholder": "Escreva ou cole aqui o seu texto…",
+    "loadSample": "Carregar exemplo",
+    "clear": "Limpar",
+    "copyStats": "Copiar estatísticas",
+    "errorLimit": "O texto excede o limite de 500 000 caracteres. Reduza-o para continuar.",
+    "overviewHeading": "Métricas do texto",
+    "words": "Palavras",
+    "characters": "Caracteres",
+    "charsWithSpaces": "Caracteres (com espaços)",
+    "sentences": "Frases",
+    "paragraphs": "Parágrafos",
+    "charsWithoutSpaces": "Caracteres (sem espaços)",
+    "bytesUtf8": "Bytes UTF-8",
+    "lines": "Linhas (não vazias / total)",
+    "uniqueWords": "Palavras únicas",
+    "avgWordLength": "Comprimento médio das palavras",
+    "avgWordsPerSentence": "Média de palavras por frase",
+    "longestWord": "Palavra mais longa",
+    "readingTime": "Tempo de leitura (200 palavras/min)",
+    "speakingTime": "Tempo de fala (130 palavras/min)",
+    "minShort": "min",
+    "secShort": "seg",
+    "limitsHeading": "Limites de caracteres por plataforma",
+    "platformMetaTitle": "Meta title",
+    "platformMetaDescription": "Meta description",
+    "platformSms": "SMS",
+    "platformX": "X / Twitter",
+    "platformLinkedin": "Publicação no LinkedIn",
+    "charsLeft": "restantes",
+    "charsOver": "acima do limite",
+    "keywordsHeading": "Densidade das 10 palavras-chave principais",
+    "ignoreStopWords": "Ignorar palavras vazias em inglês",
+    "noKeywords": "Escreva texto com palavras para ver a densidade de palavras-chave.",
+    "colWord": "Palavra",
+    "colCount": "Ocorrências",
+    "colDensity": "Densidade"
+  }
+}

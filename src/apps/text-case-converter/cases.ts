@@ -218,9 +218,15 @@ const CHICAGO_MINOR_WORDS: ReadonlySet<string> = new Set([
   ...LONG_PREPOSITIONS,
 ]);
 
-const WORD_COUNT_REGEX = /[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu;
+// Dot-separated initialisms ("e.g.", "i.e.", "U.S.A.", "a.m.") are one token, so their
+// letters are not capitalised one by one. The final dot is left out when a capital letter
+// follows ("at 6 a.m. Then"), so that sentence boundary still resets capitalisation.
+const INITIALISM_REGEX = /^\p{L}(?:\.\p{L})+\.?$/u;
+const WORD_COUNT_REGEX =
+  /\p{L}(?:\.\p{L})+(?:\.(?!\s+\p{Lu}))?(?![\p{L}\p{N}])|[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu;
 const LETTER_REGEX = /\p{L}/u;
-const WORD_TOKEN_REGEX = /[\p{L}\p{N}]+(?:['’\-–][\p{L}\p{N}]+)*/gu;
+const WORD_TOKEN_REGEX =
+  /\p{L}(?:\.\p{L})+(?:\.(?!\s+\p{Lu}))?(?![\p{L}\p{N}])|[\p{L}\p{N}]+(?:['’\-–][\p{L}\p{N}]+)*/gu;
 const SENTENCE_RESET_REGEX = /[.!?\n]/;
 const TITLE_RESET_REGEX = /[:.!?—\n]/;
 
@@ -273,6 +279,17 @@ function capitalizeWord(word: string): string {
   if (chars.length === 0) return '';
   const first = chars[0] ?? '';
   return first.toUpperCase() + chars.slice(1).join('').toLowerCase();
+}
+
+/**
+ * An initialism that already has capitals ("U.S.A.") keeps them. A lowercase one ("e.g.")
+ * stays lowercase, except at the start of a sentence or title, where only its first letter
+ * is capitalised ("E.g.").
+ */
+function applyInitialism(token: string, capitalise: boolean): string {
+  if (/\p{Lu}/u.test(token) || !capitalise) return token;
+  const chars = Array.from(token);
+  return (chars[0] ?? '').toUpperCase() + chars.slice(1).join('');
 }
 
 function countWords(text: string): number {
@@ -414,7 +431,11 @@ function convertTitleSegment(
       result += transformed;
     } else {
       const forceCap = isFirstAfterReset || isLastWord || isLastBeforeReset;
-      result += applyTitlePart(entry.text, style, forceCap, acronymMap);
+      if (INITIALISM_REGEX.test(entry.text)) {
+        result += acronymMap?.get(entry.text.toLowerCase()) ?? applyInitialism(entry.text, forceCap);
+      } else {
+        result += applyTitlePart(entry.text, style, forceCap, acronymMap);
+      }
     }
 
     cursor = entry.end;
@@ -447,6 +468,8 @@ function convertSentenceSegment(
     const exact = acronymMap ? acronymMap.get(text.toLowerCase()) : undefined;
     if (exact !== undefined) {
       result += exact;
+    } else if (INITIALISM_REGEX.test(text)) {
+      result += applyInitialism(text, expectCap);
     } else if (expectCap) {
       result += capitalizeWord(text);
     } else {

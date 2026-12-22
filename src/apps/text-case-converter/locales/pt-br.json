@@ -1,0 +1,73 @@
+{
+  "name": "Conversor de maiúsculas e minúsculas",
+  "title": "Conversor de maiúsculas e minúsculas: título, camelCase e snake_case",
+  "summary": "Transforme títulos e identificadores em 16 formatos editoriais e de desenvolvedor, com siglas protegidas, transliteração de acentos, modo por linha e grade de cópia ao vivo.",
+  "description": "Conversor gratuito e offline de maiúsculas e minúsculas com suporte a Unicode: iniciais (AP, Chicago, APA), caixa de frase, camelCase, PascalCase, snake_case, kebab-case e outros, com siglas protegidas e transliteração para ASCII.",
+  "keywords": "conversor de maiúsculas e minúsculas conversor de caixa alta e baixa iniciais maiúsculas ap chicago apa caixa de frase camelcase pascalcase snake_case screaming_snake_case kebab-case train-case dot.case path/case siglas acentos ascii",
+  "steps": [
+    "Cole títulos, parágrafos ou nomes de variáveis de até 500 KB na caixa de texto de origem, ou edite o exemplo pré-carregado.",
+    "Escolha uma das 16 conversões editoriais ou de identificadores para desenvolvedores e personalize as opções inteligentes, como siglas protegidas, transliteração para ASCII ou conversão linha por linha.",
+    "Confira o resultado convertido e a contagem de caracteres, copie ou baixe o arquivo .txt, ou copie qualquer outro formato direto da grade de comparação ao vivo."
+  ],
+  "example": "Ao converter “Lista De Tarefas Do Dia” (5 palavras, 23 caracteres, 1 linha) para Caixa de frase, o resultado é “Lista de tarefas do dia”, com 4 caracteres alterados. Em camelCase, a saída é “listaDeTarefasDoDia”, e em snake_case, “lista_de_tarefas_do_dia”.",
+  "faqs": [
+    {
+      "q": "Qual é a diferença entre as iniciais maiúsculas AP, Chicago e APA?",
+      "a": "Os três estilos seguem regras de títulos do inglês. Todos colocam em maiúscula a primeira e a última palavra do título, além da primeira palavra depois de dois-pontos ou de final de frase. AP e APA colocam em maiúscula as preposições de quatro letras ou mais, como With, From, Into e Through, enquanto Chicago mantém as preposições em minúsculas, independentemente do tamanho, a menos que sejam a primeira ou a última palavra."
+    },
+    {
+      "q": "Como funciona a preservação de siglas nos formatos editoriais e de código?",
+      "a": "As palavras que constam na sua lista editável de palavras protegidas (como API, HTML, JSON, iOS ou GitHub) mantêm a grafia exata em iniciais maiúsculas, caixa de frase e PascalCase, além das partes do camelCase que não ficam no início (por exemplo, buildAPIGuide). Os formatos de identificadores em minúsculas, como snake_case, kebab-case, dot.case e path/case, permanecem estritamente em minúsculas."
+    },
+    {
+      "q": "Posso converter nomes com acentos em identificadores de código ASCII limpos?",
+      "a": "Sim. Ative Transliterar acentos para ASCII para converter letras com acento e caracteres especiais (como đ, ß, ł e ø) em ASCII simples antes da conversão. Por exemplo, “José da Conceição” vira “jose_da_conceicao” em snake_case e “joseDaConceicao” em camelCase."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto de origem",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "placeholder": "Cole textos, títulos ou identificadores para converter…",
+    "groupEditorial": "Editorial",
+    "groupDeveloper": "Identificadores para desenvolvedores",
+    "modeTitleAp": "Iniciais maiúsculas (AP)",
+    "modeTitleChicago": "Iniciais maiúsculas (Chicago)",
+    "modeTitleApa": "Iniciais maiúsculas (APA)",
+    "modeSentence": "Caixa de frase",
+    "modeUpper": "MAIÚSCULAS",
+    "modeLower": "minúsculas",
+    "modeAlternating": "Caixa alternada (aLtErNaDa)",
+    "modeInverse": "Caixa invertida (iNVERTIDA)",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "Opções inteligentes",
+    "preserveAcronyms": "Preservar siglas e capitalização de marcas",
+    "acronymsLabel": "Palavras protegidas (separadas por vírgula)",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "Aplicado a iniciais maiúsculas, caixa de frase, PascalCase e às palavras de camelCase que não estão no início.",
+    "resetAcronyms": "Restaurar padrões",
+    "transliterate": "Transliterar acentos para ASCII",
+    "perLine": "Converter cada linha separadamente",
+    "outputHeading": "Resultado convertido",
+    "statWords": "Palavras",
+    "statCharacters": "Caracteres",
+    "statLines": "Linhas",
+    "statActiveMode": "Modo ativo",
+    "changedCharsLabel": "Caracteres alterados",
+    "emptyPrompt": "Digite um texto para converter entre os formatos editoriais e de identificadores para desenvolvedores.",
+    "cheatGridHeading": "Prévia de todos os formatos ao vivo",
+    "cheatGridNote": "Clique no nome de um formato para trocar o modo ativo ou copie qualquer resultado convertido diretamente.",
+    "colFormat": "Formato",
+    "colPreview": "Prévia",
+    "colAction": "Ação",
+    "errorLimit": "O texto excede o limite de 500 KB. Encurte o texto e tente novamente.",
+    "errorTooManyAcronyms": "A lista de palavras protegidas excede 200 entradas. Remova alguns itens e tente novamente."
+  }
+}
