@@ -1,6 +1,6 @@
 {
   "name": "Golden Ratio Layout & Spacing Calculator",
-  "title": "Golden Ratio Layout & Spacing Calculator — Modular Scale & Spiral | Lumi",
+  "title": "Golden Ratio Layout & Spacing Calculator — Modular Scale & Spiral",
   "summary": "Generate harmonic modular type scales, inspect true-geometry Fibonacci spirals, simulate golden split layouts, and export CSS, Tailwind v4, or JSON design tokens.",
   "description": "Compute Golden Ratio (φ = 1.618), Silver Ratio, and classic musical typographic scales with rounding and grid snaps. Explore an interactive Fibonacci spiral SVG, simulate 2- and 3-column responsive layouts, preview card aspect ratios, and copy CSS custom properties, Tailwind v4 @theme blocks, or JSON tokens privately in your browser.",
   "keywords": "golden ratio calculator, modular scale generator, fibonacci spiral svg, layout split calculator, design tokens, spacing rhythm, css custom properties, tailwind v4 theme",

@@ -1,7 +1,7 @@
 {
   "name": "Delete Specific Pages from PDF",
   "h1": "Delete Specific Pages from PDF",
-  "title": "Delete Specific Pages from PDF — Visual Grid & Range Sync | Lumi",
+  "title": "Delete Specific Pages from PDF — Visual Grid & Range Sync",
   "summary": "Remove unwanted pages from any PDF privately in your browser using a synced page grid, tolerant range syntax (like 2, 4-6, 9-end), and instant page remapping.",
   "description": "Free client-side PDF page deleter with dual grid and range input sync, quick odd/even/blank-hint presets, color-coded partition strip, metadata toggle, and live original-to-new page mapping.",
   "keywords": "delete pdf pages, remove pages from pdf, pdf page deleter, drop pdf pages, delete blank pdf page, remove pdf range, local pdf editor, private pdf remover",

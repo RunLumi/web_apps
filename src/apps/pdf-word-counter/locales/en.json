@@ -1,7 +1,7 @@
 {
   "name": "Count Words & Characters in PDF",
   "h1": "Count Words & Characters in PDF",
-  "title": "Count Words & Characters in PDF — Local Stream Parser & Analytics | Lumi",
+  "title": "Count Words & Characters in PDF — Local Stream Parser & Analytics",
   "summary": "Measure exact word counts, characters, unique vocabulary, reading time, per-page density, and top keywords from any PDF completely offline in your browser.",
   "description": "Free private PDF word counter with zero server uploads. Parses compressed FlateDecode streams locally for word and character totals, reading and speaking times, clickable per-page bar chart, stopword-filtered keyword table, and CSV or TXT exports.",
   "keywords": "pdf word counter, count words in pdf, pdf character counter, pdf reading time, pdf text extractor, words per page pdf, local pdf analytics, private pdf word count",

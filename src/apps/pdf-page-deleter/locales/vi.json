@@ -1,7 +1,7 @@
 {
   "name": "Xóa Trang PDF Chỉ Định",
   "h1": "Xóa Trang PDF Chỉ Định",
-  "title": "Xóa Trang PDF Chỉ Định — Đồng Bộ Lưới Trang & Dải Số | Lumi",
+  "title": "Xóa Trang PDF Chỉ Định — Đồng Bộ Lưới Trang & Dải Số",
   "summary": "Loại bỏ các trang thừa khỏi tệp PDF ngay trên trình duyệt bằng lưới trang trực quan, cú pháp dải trang linh hoạt (ví dụ 2, 4-6, 9-end) và bảng ánh xạ thứ tự trang mới.",
   "description": "Công cụ xóa trang PDF chạy hoàn toàn trên máy người dùng với lưới chọn trang đồng bộ ô nhập dải số, nút chọn nhanh trang lẻ/chẵn/nghi trống, thanh phân vùng màu sắc, tùy chọn giữ metadata và bản đồ trang cũ → mới.",
   "keywords": "xóa trang pdf, cắt bỏ trang pdf, loại bỏ trang trắng pdf, xóa theo dải trang pdf, chỉnh sửa pdf cục bộ, công cụ pdf riêng tư",

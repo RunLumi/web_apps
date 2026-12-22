@@ -1,7 +1,7 @@
 {
   "name": "Xáo trộn dòng & Chọn ngẫu nhiên",
   "h1": "Xáo trộn dòng & Chọn ngẫu nhiên",
-  "title": "Xáo trộn dòng & Chọn ngẫu nhiên — Quay số có seed & trọng số | Lumi Web Apps",
+  "title": "Xáo trộn dòng & Chọn ngẫu nhiên — Quay số có seed & trọng số",
   "summary": "Xáo trộn danh sách bằng Fisher–Yates, chọn K người thắng ngẫu nhiên hoặc theo trọng số, và chia nhóm cân bằng với seed Mulberry32 tái lập hoặc CSPRNG Web Crypto.",
   "description": "Công cụ xáo trộn dòng và bốc thăm ngẫu nhiên miễn phí ngay trên trình duyệt: thuật toán Fisher–Yates không thiên lệch, chọn theo trọng số Efraimidis–Spirakis, chia nhóm xen kẽ cân bằng, lọc trùng, seed Mulberry32 minh bạch, chế độ CSPRNG, lịch sử quay và xuất TXT/CSV.",
   "keywords": "xáo trộn dòng, chọn ngẫu nhiên, bốc thăm trúng thưởng, quay số công bằng, chia nhóm ngẫu nhiên, fisher-yates, chọn theo trọng số, seed mulberry32, lọc dòng trùng",

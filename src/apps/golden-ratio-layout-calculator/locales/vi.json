@@ -1,6 +1,6 @@
 {
   "name": "Máy tính Bố cục & Khoảng cách Tỷ lệ Vàng",
-  "title": "Máy tính Tỷ lệ Vàng — Thang chữ, Xoắn ốc Fibonacci & Design Token | Lumi",
+  "title": "Máy tính Tỷ lệ Vàng — Thang chữ, Xoắn ốc Fibonacci & Design Token",
   "summary": "Tạo thang chữ mô-đun theo tỷ lệ hài hòa, khám phá xoắn ốc Fibonacci chuẩn hình học, mô phỏng bố cục chia cột vàng và xuất token CSS, Tailwind v4 hoặc JSON.",
   "description": "Tính nhanh thang chữ và nhịp khoảng cách theo Tỷ lệ Vàng (φ = 1.618), Tỷ lệ Bạc và các quãng âm cổ điển kèm chế độ làm tròn bám lưới 4px/8px. Trực quan hóa hình chữ nhật vàng bằng SVG tương tác, mô phỏng bố cục 2–3 cột và sao chép token CSS, Tailwind v4 @theme hoặc JSON ngay trên trình duyệt.",
   "keywords": "tỷ lệ vàng, máy tính tỷ lệ vàng, thang chữ mô-đun, xoắn ốc fibonacci, chia cột bố cục, design token, nhịp khoảng cách, css custom properties, tailwind v4",
