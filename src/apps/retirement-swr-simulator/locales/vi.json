@@ -1,7 +1,7 @@
 {
   "name": "Mô phỏng 401(k) & Tỷ lệ Rút tiền An toàn",
   "h1": "Mô phỏng Tích lũy Hưu trí 401(k) & Tỷ lệ Rút tiền An toàn (SWR)",
-  "title": "Mô phỏng Tích lũy 401(k) & Tỷ lệ Rút tiền An toàn (SWR) — Lumi",
+  "title": "Mô phỏng Tích lũy 401(k) & Tỷ lệ Rút tiền An toàn (SWR)",
   "summary": "Dự phóng tăng trưởng quỹ 401(k) với mức đóng góp đối ứng theo bậc và giới hạn IRS, sau đó so sánh các tỷ lệ rút tiền 3,0%–4,5% đến tuổi 95.",
   "description": "Công cụ mô phỏng tích lũy 401(k) và rút tiền hưu trí chạy hoàn toàn trên trình duyệt. Hỗ trợ tính mức đối ứng của công ty theo bậc, trần đóng góp IRS và bổ sung từ tuổi 50+, quy đổi giá trị thực theo lạm phát, thu nhập hưu trí khác và so sánh tỷ lệ rút an toàn 3,0%–4,5% kèm xuất CSV.",
   "keywords": "tính 401k, mô phỏng hưu trí, tỷ lệ rút tiền an toàn, swr, quy tắc 4 phần trăm, đóng góp đối ứng, giới hạn irs, quỹ hưu trí, rút tiền nghỉ hưu",

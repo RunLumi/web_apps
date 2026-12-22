@@ -1,7 +1,7 @@
 {
   "name": "401(k) & SWR Retirement Simulator",
   "h1": "401(k) Retirement Savings & Safe Withdrawal Rate Simulator",
-  "title": "401(k) Retirement Savings & Safe Withdrawal Rate Simulator — Lumi",
+  "title": "401(k) Retirement Savings & Safe Withdrawal Rate Simulator",
   "summary": "Simulate 401(k) growth with tiered employer match and IRS catch-up caps, then compare 3.0%–4.5% safe withdrawal rates through age 95.",
   "description": "Free client-side 401(k) accumulation and retirement drawdown simulator. Model tiered employer matching, IRS annual and age 50+ catch-up limits, inflation-adjusted real dollars, Social Security income, and 3.0% to 4.5% safe withdrawal rate trajectories with CSV export.",
   "keywords": "401k calculator, retirement simulator, safe withdrawal rate, swr calculator, 4 percent rule, employer match, irs catch-up limit, retirement drawdown, nest egg calculator",
