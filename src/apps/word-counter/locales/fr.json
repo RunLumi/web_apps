@@ -1,0 +1,67 @@
+{
+  "name": "Compteur de mots, de caractères et de phrases",
+  "title": "Compteur de mots en ligne : mots, caractères, phrases et densité des mots-clés en temps réel",
+  "summary": "Comptez les mots Unicode, les caractères, les octets UTF-8, les phrases, les paragraphes, le temps de lecture, les limites de caractères des plateformes et les mots-clés les plus fréquents, hors ligne dans votre navigateur.",
+  "description": "Analysez votre texte en direct dans le navigateur : mots selon les règles Unicode, caractères (graphèmes visibles), octets UTF-8, phrases et paragraphes, temps de lecture et temps d’élocution, limites de caractères pour le référencement et les réseaux sociaux, et densité des dix mots-clés les plus fréquents.",
+  "keywords": "compteur de mots compteur de caractères compteur de phrases compter les paragraphes octets utf-8 temps de lecture densité de mots-clés seo longueur meta limite de caractères en ligne",
+  "steps": [
+    "Collez ou saisissez jusqu’à 500 000 caractères, ou cliquez sur « Charger un exemple » pour voir immédiatement des statistiques réalistes.",
+    "Suivez en direct les mots, caractères, phrases, paragraphes, octets UTF-8, temps de lecture et temps d’élocution, et comparez-les aux jauges de limites des plateformes.",
+    "Dans le tableau des mots-clés, activez ou désactivez les mots vides anglais, ou cliquez sur « Copier les statistiques » pour partager un résumé clair."
+  ],
+  "example": "L’analyse de « Dr. Smith paid $3.14 for coffee and coffee today. Coffee helps. » donne 11 mots (9 uniques), 2 phrases (sans « Dr. » ni « 3.14 »), 63 caractères avec espaces (53 sans espaces), 63 octets UTF-8 et, en ignorant les mots vides, 1 mot-clé principal : « coffee » (3 occurrences, 27,3 %). Le texte dépasse aussi de 3 caractères la limite de 60 caractères du méta-titre.",
+  "faqs": [
+    {
+      "q": "Comment le compteur évite-t-il les fausses fins de phrase avec les abréviations et les décimales ?",
+      "a": "Avant de découper les phrases après un point, un point d’exclamation, un point d’interrogation ou des points de suspension, l’analyseur masque les points des nombres décimaux (comme 3.14) et des abréviations courantes (comme Mr., Dr., e.g., i.e., a.m. et p.m.). Ainsi, les titres, les références et les prix ne gonflent pas le nombre de phrases."
+    },
+    {
+      "q": "Pourquoi le nombre d’octets UTF-8 peut-il être supérieur au nombre de caractères ?",
+      "a": "En UTF-8, les lettres ASCII courantes occupent chacune 1 octet, les lettres accentuées (comme celles du français ou du vietnamien) 2 à 3 octets, et les emojis 4 octets ou plus. Le compte de caractères repose sur les graphèmes visibles, calculés avec Intl.Segmenter : une icône famille compte donc pour 1 caractère, alors que les octets UTF-8 reflètent la taille réelle de stockage ou de transmission."
+    },
+    {
+      "q": "Que mesure la densité des mots-clés, et pourquoi exclure les mots vides ?",
+      "a": "La densité des mots-clés indique la part de chaque mot dans le nombre total de mots, en pourcentage (jusqu’aux dix mots les plus fréquents). Exclure les mots vides anglais courants comme « the », « and », « is » ou « of » fait ressortir les termes qui portent votre sujet. Désactiver cette option affiche la fréquence brute de tous les mots du brouillon."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Votre texte",
+    "wordsUnit": "mots",
+    "placeholder": "Saisissez ou collez votre texte ici…",
+    "loadSample": "Charger un exemple",
+    "clear": "Effacer",
+    "copyStats": "Copier les statistiques",
+    "errorLimit": "Le texte dépasse la limite de 500 000 caractères. Raccourcissez la saisie pour continuer.",
+    "overviewHeading": "Indicateurs du texte",
+    "words": "Mots",
+    "characters": "Caractères",
+    "charsWithSpaces": "Caractères (avec espaces)",
+    "sentences": "Phrases",
+    "paragraphs": "Paragraphes",
+    "charsWithoutSpaces": "Caractères (sans espaces)",
+    "bytesUtf8": "Octets UTF-8",
+    "lines": "Lignes (non vides / total)",
+    "uniqueWords": "Mots uniques",
+    "avgWordLength": "Longueur moyenne des mots",
+    "avgWordsPerSentence": "Mots par phrase (moy.)",
+    "longestWord": "Mot le plus long",
+    "readingTime": "Temps de lecture (200 mots/min)",
+    "speakingTime": "Temps d’élocution (130 mots/min)",
+    "minShort": "min",
+    "secShort": "s",
+    "limitsHeading": "Limites de caractères par plateforme",
+    "platformMetaTitle": "Méta-titre",
+    "platformMetaDescription": "Méta-description",
+    "platformSms": "SMS",
+    "platformX": "X / Twitter",
+    "platformLinkedin": "Publication LinkedIn",
+    "charsLeft": "restants",
+    "charsOver": "en trop",
+    "keywordsHeading": "Densité des dix mots-clés principaux",
+    "ignoreStopWords": "Ignorer les mots vides anglais",
+    "noKeywords": "Saisissez un texte contenant des mots pour voir la densité des mots-clés.",
+    "colWord": "Mot",
+    "colCount": "Occurrences",
+    "colDensity": "Densité"
+  }
+}

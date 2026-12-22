@@ -162,7 +162,6 @@ const SINGLE_WORD_ABBREVIATIONS: ReadonlySet<string> = new Set([
   'st',
   'vs',
   'etc',
-  'no',
   'fig',
   'inc',
   'ltd',
@@ -191,12 +190,23 @@ const SINGLE_WORD_ABBREVIATIONS: ReadonlySet<string> = new Set([
 
 const MULTI_DOT_ABBR_PATTERN = /\b(?:e\.g|i\.e|a\.m|p\.m|u\.s|u\.k)\.(?=\s|$|[),;:])/gi;
 const SINGLE_ABBR_PATTERN = /\b([\p{L}]+)\./gu;
-const DECIMAL_PATTERN = /(\p{N})\.(\p{N})/gu;
-const WORD_PATTERN = /(?:\p{N}+(?:[.,]\p{N}+)+|[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*)/gu;
+// Dots between digits (3.14, 192.168.0.1, 1.2.3). The lookahead leaves the next
+// digit unconsumed, so every dot in a run is masked, not every other one.
+const NUMERIC_DOT_PATTERN = /(\p{N})\.(?=\p{N})/gu;
+// "No." is a number abbreviation only before a figure ("No. 5"). As a sentence
+// ending ("Do you agree? No. I disagree.") it must still split.
+const NUMBER_NO_PATTERN = /\bno\.(?=\s*\p{N})/giu;
+// Combining marks (\p{M}) belong inside words: Devanagari, Bengali, Tamil, Thai and
+// Arabic vowel signs and diacritics would otherwise split one word into fragments.
+// A token must start with a letter or digit, so a stray mark is not counted as a word.
+const WORD_PATTERN =
+  /(?:\p{N}+(?:[.,]\p{N}+)+|(?=[\p{L}\p{N}])[\p{L}\p{M}\p{N}]+(?:['’\-][\p{L}\p{M}\p{N}]+)*)/gu;
 const HAS_ALNUM_PATTERN = /[\p{L}\p{N}]/u;
 const WHITESPACE_ONLY_PATTERN = /^\s+$/u;
-// Full-width terminators (。！？) end Chinese and Japanese sentences.
-const SENTENCE_TERMINATOR_PATTERN = /[.!?…。！？]+["'”’)\]」』]*/g;
+// Full-width terminators (。！？) end Chinese and Japanese sentences. Other scripts
+// also end sentences with their own marks: Devanagari danda (। ॥), Arabic question
+// mark and full stop (؟ ۔), Ethiopic (። ፧), Myanmar (။), Khmer (។ ៕), Armenian (։ ՞).
+const SENTENCE_TERMINATOR_PATTERN = /[.!?…。！？।॥؟۔።፧။។៕։՞]+["'”’)\]」』]*/g;
 const NO_SPACE_SCRIPT_PATTERN =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 
@@ -217,6 +227,16 @@ function toGraphemes(text: string): string[] {
     return out;
   }
   return Array.from(text);
+}
+
+// Latin letters, digits and word punctuation. Each code unit is one grapheme in
+// these tokens (after NFC normalisation), so the per-word segmenter call is skipped.
+// Other scripts, combining marks, joiners and emoji still use Intl.Segmenter.
+const PLAIN_LATIN_WORD_PATTERN =
+  /^[A-Za-z0-9'’\-.,\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF]+$/;
+
+function graphemeLength(token: string): number {
+  return PLAIN_LATIN_WORD_PATTERN.test(token) ? token.length : toGraphemes(token).length;
 }
 
 export function countCharacters(text: string): {
@@ -265,7 +285,8 @@ export function extractWords(text: string): string[] {
 
 function maskNonSentenceDots(text: string): string {
   return text
-    .replace(DECIMAL_PATTERN, '$1·$2')
+    .replace(NUMERIC_DOT_PATTERN, '$1·')
+    .replace(NUMBER_NO_PATTERN, (match) => match.replace('.', '·'))
     .replace(MULTI_DOT_ABBR_PATTERN, (match) => match.replaceAll('.', '·'))
     .replace(SINGLE_ABBR_PATTERN, (match, word: string) =>
       SINGLE_WORD_ABBREVIATIONS.has(word.toLowerCase()) ? word : match,
@@ -342,7 +363,7 @@ export function analyzeText(text: string, options: TextStatsOptions = {}): TextS
   let longestWordLen = 0;
 
   for (const token of wordTokens) {
-    const len = toGraphemes(token).length;
+    const len = graphemeLength(token);
     totalWordChars += len;
     if (len > longestWordLen) {
       longestWord = token;

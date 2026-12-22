@@ -1,0 +1,67 @@
+{
+  "name": "Wort-, Zeichen- & Satzzähler",
+  "title": "Wortzähler online: Wörter, Zeichen, Sätze und Keyword-Dichte in Echtzeit",
+  "summary": "Zählt Unicode-Wörter, Zeichen, UTF-8-Bytes, Sätze, Absätze, Lese- und Sprechzeit, Zeichenlimits der Plattformen und häufige Schlüsselwörter, offline im Browser.",
+  "description": "Analysieren Sie Ihren Text live im Browser: Wörter nach Unicode-Regeln, Zeichen als sichtbare Grapheme, UTF-8-Bytes, Sätze und Absätze, dazu Lese- und Sprechzeit, Zeichenlimits für SEO und soziale Netzwerke sowie die Keyword-Dichte der zehn häufigsten Wörter.",
+  "keywords": "wortzähler zeichenzähler satzzähler absätze zählen utf-8 bytes lesezeit keyword-dichte seo meta-länge zeichenlimit online",
+  "steps": [
+    "Fügen Sie bis zu 500.000 Zeichen ein oder tippen Sie Text direkt ein. Mit „Beispiel laden“ sehen Sie sofort realistische Werte.",
+    "Verfolgen Sie Wörter, Zeichen, Sätze, Absätze, UTF-8-Bytes sowie Lese- und Sprechzeit live und vergleichen Sie die Werte mit den Zeichenlimits der Plattformen.",
+    "Schalten Sie in der Keyword-Tabelle die englischen Stoppwörter ein oder aus, oder klicken Sie auf „Statistik kopieren“, um eine übersichtliche Zusammenfassung zu teilen."
+  ],
+  "example": "Die Analyse von „Dr. Smith paid $3.14 for coffee and coffee today. Coffee helps.“ ergibt 11 Wörter (9 verschiedene), 2 Sätze (ohne „Dr.“ und „3.14“), 63 Zeichen mit Leerzeichen (53 ohne Leerzeichen), 63 UTF-8-Bytes und ein Schlüsselwort, wenn Stoppwörter ignoriert werden: „coffee“ (3-mal, 27,3 %). Außerdem überschreitet der Text das Limit von 60 Zeichen für den Meta-Titel um 3 Zeichen.",
+  "faqs": [
+    {
+      "q": "Wie vermeidet der Zähler falsche Satzenden bei Abkürzungen und Dezimalzahlen?",
+      "a": "Vor dem Trennen nach Punkt, Ausrufezeichen, Fragezeichen oder Auslassungspunkten maskiert der Analysator Punkte in Dezimalzahlen (etwa 3.14) und in Zahlenfolgen wie IP-Adressen oder Versionsnummern. Ebenso werden gängige Abkürzungen wie Dr., Mr., z. B., d. h., a.m. und p.m. maskiert. So erhöhen Anreden, Quellenangaben und Preise die Satzzahl nicht."
+    },
+    {
+      "q": "Warum kann die Anzahl der UTF-8-Bytes größer sein als die Zeichenanzahl?",
+      "a": "Lateinische Buchstaben aus dem Standard-ASCII belegen in UTF-8 jeweils 1 Byte, akzentuierte Buchstaben (etwa im Französischen oder Vietnamesischen) 2 bis 3 Bytes und Emojis meist 4 oder mehr. Die Zeichenanzahl zählt sichtbare Grapheme über Intl.Segmenter, daher zählt ein Familien-Emoji als 1 Zeichen. Die UTF-8-Bytes geben dagegen die tatsächliche Speicher- oder Übertragungsgröße an."
+    },
+    {
+      "q": "Was misst die Keyword-Dichte, und warum Stoppwörter ausblenden?",
+      "a": "Die Keyword-Dichte zeigt den Anteil jedes Wortes an allen Wörtern in Prozent, und zwar für bis zu zehn Wörter. Wenn gängige englische Stoppwörter wie „the“, „and“, „is“ oder „of“ ausgeblendet werden, treten die inhaltlich wichtigen Begriffe hervor. Schalten Sie die Option aus, um die reine Häufigkeit aller Wörter im Entwurf zu sehen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ihr Text",
+    "wordsUnit": "Wörter",
+    "placeholder": "Text hier eingeben oder einfügen…",
+    "loadSample": "Beispiel laden",
+    "clear": "Leeren",
+    "copyStats": "Statistik kopieren",
+    "errorLimit": "Der Text überschreitet das Limit von 500.000 Zeichen. Kürzen Sie die Eingabe, um fortzufahren.",
+    "overviewHeading": "Textkennzahlen",
+    "words": "Wörter",
+    "characters": "Zeichen",
+    "charsWithSpaces": "Zeichen (mit Leerzeichen)",
+    "sentences": "Sätze",
+    "paragraphs": "Absätze",
+    "charsWithoutSpaces": "Zeichen (ohne Leerzeichen)",
+    "bytesUtf8": "UTF-8-Bytes",
+    "lines": "Zeilen (nicht leer / gesamt)",
+    "uniqueWords": "Verschiedene Wörter",
+    "avgWordLength": "Ø Wortlänge",
+    "avgWordsPerSentence": "Ø Wörter pro Satz",
+    "longestWord": "Längstes Wort",
+    "readingTime": "Lesezeit (200 Wörter/Min.)",
+    "speakingTime": "Sprechzeit (130 Wörter/Min.)",
+    "minShort": "Min.",
+    "secShort": "Sek.",
+    "limitsHeading": "Zeichenlimits der Plattformen",
+    "platformMetaTitle": "Meta-Titel",
+    "platformMetaDescription": "Meta-Beschreibung",
+    "platformSms": "SMS",
+    "platformX": "X / Twitter",
+    "platformLinkedin": "LinkedIn-Beitrag",
+    "charsLeft": "übrig",
+    "charsOver": "über dem Limit",
+    "keywordsHeading": "Keyword-Dichte (Top 10)",
+    "ignoreStopWords": "Englische Stoppwörter ignorieren",
+    "noKeywords": "Geben Sie Text mit Wörtern ein, um die Keyword-Dichte zu sehen.",
+    "colWord": "Wort",
+    "colCount": "Anzahl",
+    "colDensity": "Dichte"
+  }
+}
