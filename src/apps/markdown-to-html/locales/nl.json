@@ -1,0 +1,45 @@
+{
+  "name": "Markdown naar schone HTML",
+  "title": "Markdown omzetten naar schone, XSS-veilige HTML",
+  "summary": "Bekijk veilig een voorbeeld van je Markdown en exporteer schone, semantische HTML.",
+  "description": "Typ of plak Markdown, bekijk koppen, takenlijsten, codeblokken en GFM-tabellen en kopieer of download schone HTML waarin ruwe scripts zijn ge-escapet.",
+  "keywords": "markdown naar html converter voorbeeld opschonen gfm tabel takenlijst exporteren",
+  "steps": [
+    "Plak of typ maximaal 500.000 tekens Markdown, met koppen, lijsten, codeblokken en GFM-tabellen met verticale strepen.",
+    "Kies of je slug-ID's aan koppen wilt toevoegen of de uitvoer in een zelfstandig HTML5-document wilt plaatsen.",
+    "Controleer het live weergegeven voorbeeld of de HTML-broncode en kopieer daarna de opmaak of download een .html-bestand."
+  ],
+  "example": "Voer je \"# Release Notes\" in, gevolgd door \"Ship **safe** [docs](https://runlumi.app).\", met kop-ID's ingeschakeld, dan is de uitvoer <h1 id=\"release-notes\">Release Notes</h1> en <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 kop, 5 woorden).",
+  "faqs": [
+    {
+      "q": "Hoe worden ruwe HTML-tags en onveilige links behandeld?",
+      "a": "Alle tekens van ruwe HTML (&, <, >, aanhalingstekens) in Markdown-tekst worden omgezet in entiteiten, zodat <script>, <iframe> of onerror-attributen niet kunnen worden uitgevoerd. Links en afbeeldingen staan alleen https://, http://, mailto:, #-fragmenten en relatieve paden die met / beginnen toe; javascript:-, data:- en vbscript:-URL's worden verwijderd."
+    },
+    {
+      "q": "Welke functies van Markdown en GFM worden ondersteund?",
+      "a": "Koppen (# tot ######) met optionele slug-ID's, vet, cursief, doorhalen, inline code, omheinde codeblokken, citaatblokken, genummerde en ongenummerde lijsten, GFM-takenlijsten (- [x] en - [ ]), tabellen met verticale strepen en kolomuitlijning, en horizontale lijnen."
+    },
+    {
+      "q": "Verlaat mijn Markdown dit browsertabblad?",
+      "a": "Nee. Het parsen, de veilige weergave van het voorbeeld via een AST en de HTML-export gebeuren lokaal in je browser. Je Markdown wordt nooit naar een server gestuurd, opgeslagen of aan het paginaadres toegevoegd."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown-broncode",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholder": "# Kop\n\nSchrijf hier **Markdown**...",
+    "headingIds": "Id-attributen aan koppen toevoegen",
+    "fullDocument": "In een zelfstandig HTML5-document plaatsen",
+    "outputHeading": "HTML-uitvoer",
+    "previewTab": "Weergegeven voorbeeld",
+    "htmlTab": "HTML-broncode",
+    "headings": "koppen",
+    "words": "woorden",
+    "bytes": "bytes",
+    "emptyPrompt": "Typ of plak Markdown om een voorbeeld te bekijken en schone HTML te exporteren.",
+    "errorLimit": "De invoer is langer dan de limiet van 500.000 tekens.",
+    "sample": "# Projectoverzicht\n\nSchrijf **overzichtelijke** en *leesbare* notities met [Lumi](https://runlumi.app).\n\n- [x] Ruwe HTML escapen\n- [ ] Zelfstandige `.html` exporteren\n\n```ts\nconst safe = true;\n```\n\n| Functie | Status |\n| :--- | :---: |\n| Tabellen | Gereed |\n| Links | Gefilterd |"
+  }
+}

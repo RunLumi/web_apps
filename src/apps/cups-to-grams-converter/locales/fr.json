@@ -1,0 +1,74 @@
+{
+  "name": "Tasses en grammes",
+  "title": "Convertir des tasses US et onces en grammes en cuisine",
+  "summary": "Convertissez vos ingrédients de pâtisserie et de cuisine entre tasses US, cuillères, onces et grammes.",
+  "description": "Farine, sucre, beurre, miel et 18 autres : convertissez tasses US, c. à soupe, c. à café, fl oz, mL, g, kg, oz et lb selon la densité de chaque ingrédient.",
+  "keywords": "convertir tasse en grammes pâtisserie farine sucre beurre once en grammes ml cuillère à soupe cuillère à café",
+  "steps": [
+    "Choisissez votre ingrédient de pâtisserie ou de cuisine dans la liste.",
+    "Saisissez une quantité ou touchez un bouton de fraction rapide (1/4, 1/3, 1/2, 1, 2).",
+    "Sélectionnez l’unité de départ pour voir les grammes et toutes les équivalences de poids et de volume, puis copiez ou téléchargez le tableau CSV."
+  ],
+  "example": "2 tasses US de farine tout usage équivalent à 240 g (8,47 oz ou 473,18 mL), tandis que 1 tasse US de sucre semoule équivaut à 200 g (7,05 oz ou 236,59 mL).",
+  "faqs": [
+    {
+      "q": "Pourquoi 1 tasse de farine et 1 tasse de sucre n’ont-elles pas le même poids en grammes ?",
+      "a": "La tasse mesure un volume, le gramme une masse. Comme les ingrédients ont des densités différentes, 1 tasse US de farine tout usage remplie à la cuillère et arasée pèse 120 g, tandis que le sucre semoule, plus dense, pèse 200 g et le miel 340 g."
+    },
+    {
+      "q": "Quelle tasse de référence ce convertisseur utilise-t-il ?",
+      "a": "Toutes les conversions de volume utilisent la tasse américaine standard (US customary cup) de 236,588 mL (16 c. à soupe, 48 c. à café ou 8 onces liquides américaines). Les tasses métriques utilisées en Australie et en Nouvelle-Zélande contiennent 250 mL."
+    },
+    {
+      "q": "Comment mesurer en tasses pour se rapprocher du poids en grammes ?",
+      "a": "Pour les farines, aérez d’abord la farine, versez-la délicatement à la cuillère dans la tasse à mesurer, puis arasez avec un bord droit au lieu de puiser directement dans le paquet, ce qui tasse la farine et ajoute du poids."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ingrédient et quantité",
+    "ingredientLabel": "Ingrédient",
+    "amountLabel": "Quantité",
+    "quickAmountsLabel": "Quantités rapides",
+    "unitLabel": "Unité de départ",
+    "referenceLabel": "Densité de référence",
+    "referenceUnit": "1 tasse US",
+    "densityNote": "Sur la base de 1 tasse US = 236,6 mL (16 c. à soupe). Le poids réel varie légèrement selon le tassement, le tamisage et l’humidité.",
+    "errorRange": "Saisissez une quantité positive jusqu’à 100 000.",
+    "metricGramsHeading": "Grammes",
+    "allConversionsHeading": "Équivalences de poids et de volume",
+    "colUnit": "Unité",
+    "colValue": "Équivalence",
+    "unit_cup": "Tasses US (cup)",
+    "unit_tbsp": "Cuillères à soupe (c. à soupe)",
+    "unit_tsp": "Cuillères à café (c. à café)",
+    "unit_floz": "Onces liquides (fl oz)",
+    "unit_ml": "Millilitres (mL)",
+    "unit_g": "Grammes (g)",
+    "unit_kg": "Kilogrammes (kg)",
+    "unit_oz": "Onces (oz)",
+    "unit_lb": "Livres (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "Farine tout usage",
+    "ing_bread_flour": "Farine à pain",
+    "ing_cake_flour": "Farine à gâteau",
+    "ing_whole_wheat_flour": "Farine de blé complet",
+    "ing_granulated_sugar": "Sucre semoule",
+    "ing_brown_sugar": "Cassonade (tassée)",
+    "ing_powdered_sugar": "Sucre glace",
+    "ing_butter": "Beurre",
+    "ing_water": "Eau",
+    "ing_milk": "Lait entier",
+    "ing_heavy_cream": "Crème entière liquide",
+    "ing_honey": "Miel",
+    "ing_maple_syrup": "Sirop d’érable",
+    "ing_olive_oil": "Huile d’olive",
+    "ing_cocoa_powder": "Cacao en poudre",
+    "ing_rolled_oats": "Flocons d’avoine",
+    "ing_white_rice": "Riz blanc (cru)",
+    "ing_almond_flour": "Poudre d’amande",
+    "ing_peanut_butter": "Beurre de cacahuète",
+    "ing_fine_salt": "Sel fin",
+    "ing_kosher_salt": "Sel casher",
+    "ing_chocolate_chips": "Pépites de chocolat"
+  }
+}

@@ -29,6 +29,16 @@ test('duplicate non-Latin headings still get unique ids', () => {
   assert.ok(res.html.includes('<h2 id="시작-1">'), res.html);
 });
 
+test('relative links cannot point at another host', () => {
+  assert.equal(sanitizeUrl('/docs/start'), '/docs/start');
+  assert.equal(sanitizeUrl('//evil.example/path'), null);
+  assert.equal(sanitizeUrl('/\\evil.example'), null);
+  assert.equal(sanitizeUrl('/\\\\evil.example'), null);
+  const res = toHtml('[docs](/\\evil.example) and [start](/docs/start)');
+  assert.ok(!res.html.includes('evil.example'), res.html);
+  assert.ok(res.html.includes('href="/docs/start"'), res.html);
+});
+
 test('worked example matches exact output and stats', () => {
   const md = '# Release Notes\n\nShip **safe** [docs](https://runlumi.app).';
   const res = toHtml(md, { headingIds: true });

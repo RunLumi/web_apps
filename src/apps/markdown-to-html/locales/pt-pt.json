@@ -1,0 +1,45 @@
+{
+  "name": "Markdown para HTML limpo",
+  "title": "Conversor de Markdown para HTML limpo e protegido de XSS",
+  "summary": "Pré-visualize Markdown em segurança e exporte HTML semântico e limpo.",
+  "description": "Escreva ou cole Markdown, pré-visualize títulos, listas de tarefas, código e tabelas GFM e copie ou transfira HTML limpo, com scripts em bruto escapados.",
+  "keywords": "conversor markdown para html pré-visualizador higienizar gfm tabela lista de tarefas exportar",
+  "steps": [
+    "Cole ou escreva até 500 000 caracteres em Markdown, incluindo títulos, listas, blocos de código e tabelas GFM com barras verticais.",
+    "Escolha se pretende acrescentar IDs do tipo slug aos títulos ou envolver o resultado num documento HTML5 autónomo.",
+    "Verifique a pré-visualização em tempo real ou o código-fonte HTML e, em seguida, copie a marcação ou transfira um ficheiro .html."
+  ],
+  "example": "Ao introduzir \"# Release Notes\" seguido de \"Ship **safe** [docs](https://runlumi.app).\" com os IDs de título ativados, o resultado é <h1 id=\"release-notes\">Release Notes</h1> e <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 título, 5 palavras).",
+  "faqs": [
+    {
+      "q": "Como são tratadas as etiquetas HTML em bruto e as ligações inseguras?",
+      "a": "Todos os caracteres de HTML em bruto (&, <, >, aspas) no texto Markdown são escapados para entidades, pelo que <script>, <iframe> ou atributos onerror não podem ser executados. As ligações e imagens só permitem https://, http://, mailto:, fragmentos # e caminhos relativos começados por /; os URL javascript:, data: e vbscript: são removidos."
+    },
+    {
+      "q": "Que funcionalidades de Markdown e GFM são suportadas?",
+      "a": "Títulos (# a ######) com IDs slug opcionais, negrito, itálico, rasurado, código em linha, blocos de código delimitados, citações, listas ordenadas e não ordenadas, listas de tarefas GFM (- [x] e - [ ]), tabelas com barras verticais e alinhamento de colunas e linhas horizontais."
+    },
+    {
+      "q": "O meu Markdown sai deste separador do navegador?",
+      "a": "Não. A análise, a pré-visualização segura gerada a partir da AST e a exportação para HTML são executadas localmente no seu navegador. O seu Markdown nunca é enviado para um servidor, guardado nem acrescentado ao endereço da página."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Código-fonte Markdown",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "placeholder": "# Título\n\nEscreva em **Markdown** aqui...",
+    "headingIds": "Acrescentar atributos id aos títulos",
+    "fullDocument": "Envolver num documento HTML5 autónomo",
+    "outputHeading": "Resultado em HTML",
+    "previewTab": "Pré-visualização",
+    "htmlTab": "Código HTML",
+    "headings": "títulos",
+    "words": "palavras",
+    "bytes": "bytes",
+    "emptyPrompt": "Escreva ou cole Markdown para pré-visualizar e exportar HTML limpo.",
+    "errorLimit": "O texto introduzido excede o limite de 500 000 caracteres.",
+    "sample": "# Resumo do projeto\n\nEscreva notas **limpas** e *legíveis* com o [Lumi](https://runlumi.app).\n\n- [x] Escapar HTML em bruto\n- [ ] Exportar `.html` autónomo\n\n```ts\nconst safe = true;\n```\n\n| Funcionalidade | Estado |\n| :--- | :---: |\n| Tabelas | Pronto |\n| Ligações | Filtradas |"
+  }
+}

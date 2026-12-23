@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Vì sao cùng 1 cup nhưng bột mì và đường lại nặng khác nhau?",
-      "a": "Cup là đơn vị đo thể tích còn gam đo khối lượng. Mỗi nguyên liệu có độ xốp và khối lượng riêng khác nhau: 1 cup Mỹ bột mì đa dụng rây nhẹ nặng khoảng 120 g, trong khi đường cát trắng nặng 200 g và mật ong nặng tới 340 g."
+      "a": "Cup là đơn vị đo thể tích còn gam đo khối lượng. Mỗi nguyên liệu có độ xốp và khối lượng riêng khác nhau: 1 cup Mỹ bột mì đa dụng múc nhẹ rồi gạt phẳng nặng khoảng 120 g, trong khi đường cát trắng nặng 200 g và mật ong nặng tới 340 g."
     },
     {
       "q": "Công cụ này tính theo chuẩn cup nào?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Làm sao đong bột bằng cup để sát với cân điện tử nhất?",
-      "a": "Nên xới tơi bột trước, dùng muỗng múc nhẹ vào cốc đong rồi gạt ngang miệng cốc bằng sống dao; tránh múc thẳng từ túi vì bột sẽ bị nén chặt, gây dư 20–30 g mỗi cup."
+      "a": "Nên xới tơi bột trước, dùng muỗng múc nhẹ vào cốc đong rồi gạt ngang miệng cốc bằng sống dao; tránh múc thẳng từ túi vì bột sẽ bị nén chặt và nặng thêm."
     }
   ],
   "ui": {

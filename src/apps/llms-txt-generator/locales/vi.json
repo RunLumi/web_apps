@@ -9,7 +9,7 @@
     "Thêm các mục liên kết kèm tiêu đề, URL https:// và mô tả ngắn—hoặc nhập tệp llms.txt có sẵn để chuẩn hóa lại.",
     "Xem các cảnh báo kiểm tra, đảm bảo mục Optional nằm ở cuối rồi sao chép hoặc tải tệp llms.txt."
   ],
-  "example": "Với tên trang \"Acme Docs\", tóm tắt \"Developer guides for Acme API.\", một liên kết trong Docs tới https://acme.dev/docs (\"5-minute setup\") và một liên kết trong Optional tới https://acme.dev/changelog, kết quả gồm 2 mục, 2 liên kết và 165 byte với mục Optional nằm sau cùng.",
+  "example": "Với tên trang \"Acme Docs\", tóm tắt \"Developer guides for Acme API.\", một mục Docs có liên kết \"Quickstart\" tới https://acme.dev/docs với mô tả \"5-minute setup\", và một mục thứ hai tên \"Optional\" (đánh dấu tùy chọn) có liên kết \"Changelog\" tới https://acme.dev/changelog, kết quả gồm 2 mục, 2 liên kết và 165 byte với mục Optional nằm sau cùng.",
   "faqs": [
     {
       "q": "Tệp llms.txt là gì và nên đặt ở đâu?",

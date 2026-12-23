@@ -1,0 +1,45 @@
+{
+  "name": "Sombra de texto CSS y efecto neón",
+  "title": "Generador de text-shadow CSS y texto neón con vista previa",
+  "summary": "Combina capas de sombra de texto CSS o efectos de neón y copia la regla.",
+  "description": "Crea sombras de texto y efectos neón en CSS por capas, con vista previa en vivo. Ajusta desplazamiento, desenfoque, opacidad y color, y copia el CSS.",
+  "keywords": "text-shadow css efecto neón texto brillante generador de sombras tipografía capas diseño",
+  "steps": [
+    "Elige un estilo predefinido (Suave, Brillo neón, Retro marcado o Extrusión 3D) o edita el texto de prueba y los colores.",
+    "Agrega hasta 6 capas de sombra y ajusta en cada una el desplazamiento horizontal, el desplazamiento vertical, el radio de desenfoque, la opacidad y el color.",
+    "Copia la regla CSS text-shadow generada o comparte tu configuración exacta con un enlace de configuración."
+  ],
+  "example": "Al apilar dos capas sin desplazamiento (desenfoque de 6 px en #ffffff con 95% de opacidad y desenfoque de 18 px en #22d3ee con 85% de opacidad) se obtiene: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "¿Cómo funciona el efecto neón con text-shadow en CSS?",
+      "a": "El brillo neón apila varias capas de sombra sin desplazamiento (0px horizontal, 0px vertical) con radios de desenfoque cada vez mayores: un núcleo interior brillante seguido de halos más amplios y saturados."
+    },
+    {
+      "q": "¿Cuántas capas de sombra puedo agregar y compartir?",
+      "a": "Puedes combinar hasta 6 capas independientes. Al hacer clic en Copiar enlace de configuración, el color del texto, el color de fondo y todas las capas se codifican en el fragmento de la URL después de #, sin enviar datos a ningún servidor."
+    }
+  ],
+  "ui": {
+    "presets": "Estilos predefinidos",
+    "presetSoft": "Suave",
+    "presetNeon": "Brillo neón",
+    "presetRetro": "Retro marcado",
+    "presetExtrude": "Extrusión 3D",
+    "previewText": "Texto de prueba",
+    "defaultPreviewText": "BRILLO NEÓN",
+    "textColor": "Color del texto",
+    "bgColor": "Fondo",
+    "layers": "Capas de sombra",
+    "layer": "Capa",
+    "addLayer": "Agregar capa",
+    "removeLayer": "Quitar capa",
+    "x": "Desplazamiento horizontal",
+    "y": "Desplazamiento vertical",
+    "blur": "Radio de desenfoque",
+    "alpha": "Opacidad",
+    "layerColor": "Color de la capa",
+    "invalidLink": "Enlace de configuración no válido. Se muestran los valores predeterminados.",
+    "copyCss": "Copiar CSS"
+  }
+}

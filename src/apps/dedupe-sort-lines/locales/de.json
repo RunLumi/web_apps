@@ -1,0 +1,52 @@
+{
+  "name": "Doppelte Zeilen entfernen & Liste sortieren",
+  "title": "Doppelte Zeilen entfernen und Listen alphabetisch sortieren",
+  "summary": "Duplikate entfernen, Leerzeichen kürzen, Leerzeilen löschen und Listen alphabetisch, numerisch oder nach Länge sortieren.",
+  "description": "Textlisten bereinigen: doppelte Zeilen löschen, Leerzeichen kürzen, Leerzeilen überspringen, Häufigkeiten prüfen, alphabetisch, numerisch, nach Länge sortieren.",
+  "keywords": "doppelte zeilen entfernen liste alphabetisch sortieren duplikate löschen text bereinigen eindeutige zeilen numerisch sortieren",
+  "steps": [
+    "Füge eine Liste mit Zeilen ein oder tippe sie ein (bis zu 1.000.000 Zeichen oder 100.000 Zeilen).",
+    "Wähle eine Sortierreihenfolge und schalte das Entfernen von Duplikaten, die Beachtung der Groß-/Kleinschreibung, das Kürzen von Leerzeichen oder das Löschen von Leerzeilen ein oder aus.",
+    "Prüfe die bereinigte Liste und die Duplikatübersicht, dann kopiere das Ergebnis oder lade es als Textdatei herunter."
+  ],
+  "example": "Bei 6 Zeilen (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") mit aktiviertem Kürzen der Leerzeichen, Löschen von Leerzeilen und natürlicher A→Z-Sortierung ohne Beachtung der Groß-/Kleinschreibung entfernt das Tool 1 Leerzeile und 1 Duplikat (\"apple\"). Übrig bleiben 4 Zeilen: \"2 items\", \"10 items\", \"Apple\" und \"banana\".",
+  "faqs": [
+    {
+      "q": "Welche Variante einer doppelten Zeile bleibt erhalten, wenn die Groß-/Kleinschreibung beim Entfernen von Duplikaten ignoriert wird?",
+      "a": "Das Tool behält immer das erste Vorkommen. Steht zum Beispiel \"Apple\" in Zeile 1 und \"apple\" in Zeile 3, bleibt \"Apple\" erhalten und das spätere \"apple\" wird entfernt."
+    },
+    {
+      "q": "Worin unterscheiden sich die natürliche A→Z-Sortierung und die numerische Sortierung?",
+      "a": "Die alphabetische A→Z-Sortierung nutzt eine natürliche, sprachabhängige Vergleichsregel: \"2 items\" steht vor \"10 items\", und Buchstaben mit Akzenten werden nach den Regeln deiner Sprache einsortiert. Die numerische Sortierung ordnet Zeilen streng nach der Zahl am Zeilenanfang (auch negative Zahlen und Dezimalzahlen) und stellt Zeilen ohne Zahl ans Ende."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Eingabezeilen",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholder": "Einen Eintrag pro Zeile einfügen…",
+    "sortLabel": "Sortierung",
+    "sortNone": "Ursprüngliche Reihenfolge beibehalten",
+    "sortAsc": "Alphabetisch (A → Z)",
+    "sortDesc": "Umgekehrt alphabetisch (Z → A)",
+    "sortLengthAsc": "Zeilenlänge (kürzeste zuerst)",
+    "sortLengthDesc": "Zeilenlänge (längste zuerst)",
+    "sortNumericAsc": "Zahlenwert (kleinste zuerst)",
+    "sortNumericDesc": "Zahlenwert (größte zuerst)",
+    "dedupe": "Doppelte Zeilen entfernen",
+    "caseSensitive": "Groß-/Kleinschreibung beachten",
+    "trimLines": "Leerzeichen am Anfang und Ende entfernen",
+    "removeEmpty": "Leere Zeilen entfernen",
+    "outputHeading": "Bereinigte Liste",
+    "inputLines": "Eingabezeilen",
+    "outputLines": "Ausgabezeilen",
+    "removedDuplicates": "Duplikate entfernt",
+    "removedEmpty": "Leerzeilen entfernt",
+    "emptyPrompt": "Füge eine Liste ein, um sie zu bereinigen und zu sortieren.",
+    "errorLimit": "Die Eingabe überschreitet das Limit (maximal 1.000.000 Zeichen oder 100.000 Zeilen).",
+    "topDuplicatesHeading": "Am häufigsten wiederholte Zeilen",
+    "duplicateLineCol": "Zeile",
+    "duplicateCountCol": "Anzahl",
+    "emptyLineLabel": "(leere Zeile)"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "CSS-Textschatten & Neon-Effekt",
+  "title": "CSS-text-shadow-Generator für Neon-Text mit Live-Vorschau",
+  "summary": "CSS-Textschatten oder Neon-Effekte in Ebenen aufbauen und die Regel kopieren.",
+  "description": "Textschatten und Neon-Leuchten in CSS mit mehreren Ebenen und Live-Vorschau erstellen. Versatz, Weichzeichnung, Deckkraft und Farben anpassen.",
+  "keywords": "css text-shadow neon effekt leuchtschrift textschatten generator typografie schattenebenen design",
+  "steps": [
+    "Wähle eine Vorlage (Weich, Neonleuchten, Hartes Retro oder 3D-Extrusion) oder ändere den Vorschautext und die Farben.",
+    "Füge bis zu 6 Schattenebenen hinzu und stelle für jede Ebene horizontalen Versatz, vertikalen Versatz, Unschärferadius, Deckkraft und Farbe ein.",
+    "Kopiere die erzeugte CSS-Regel text-shadow oder teile deine genaue Konfiguration über einen Einstellungslink."
+  ],
+  "example": "Zwei übereinandergelegte Ebenen ohne Versatz – 6 px Unschärfe in #ffffff mit 95% Deckkraft und 18 px Unschärfe in #22d3ee mit 85% Deckkraft – ergeben: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Wie funktioniert ein Neon-Effekt mit text-shadow in CSS?",
+      "a": "Für das Neonleuchten werden mehrere Schattenebenen ohne Versatz (0px horizontal, 0px vertikal) mit wachsendem Unschärferadius übereinandergelegt: ein heller innerer Kern, gefolgt von breiteren, satten Lichthöfen."
+    },
+    {
+      "q": "Wie viele Schattenebenen kann ich hinzufügen und teilen?",
+      "a": "Du kannst bis zu 6 unabhängige Ebenen kombinieren. Ein Klick auf „Einstellungslink kopieren“ kodiert Textfarbe, Hintergrundfarbe und alle Ebenen in das URL-Fragment nach dem #, ohne Daten an einen Server zu senden."
+    }
+  ],
+  "ui": {
+    "presets": "Vorlagen",
+    "presetSoft": "Weich",
+    "presetNeon": "Neonleuchten",
+    "presetRetro": "Hartes Retro",
+    "presetExtrude": "3D-Extrusion",
+    "previewText": "Vorschautext",
+    "defaultPreviewText": "NEONLICHT",
+    "textColor": "Textfarbe",
+    "bgColor": "Hintergrund",
+    "layers": "Schattenebenen",
+    "layer": "Ebene",
+    "addLayer": "Ebene hinzufügen",
+    "removeLayer": "Ebene entfernen",
+    "x": "Horizontaler Versatz",
+    "y": "Vertikaler Versatz",
+    "blur": "Unschärferadius",
+    "alpha": "Deckkraft",
+    "layerColor": "Ebenenfarbe",
+    "invalidLink": "Ungültiger Einstellungslink. Standardwerte werden angezeigt.",
+    "copyCss": "CSS kopieren"
+  }
+}
