@@ -34,6 +34,7 @@
     "dropped": "Verwijderd",
     "approve": "Deze wijzigingen toepassen op de download",
     "empty": "Er blijven geen ondertitels over. Verklein de negatieve offset.",
+    "emptyDrift": "Er blijven geen ondertitels over. Controleer de twee synchronisatiepunten.",
     "errorTimestamp": "Voer tijdstempels in als HH:MM:SS,mmm (of met een punt).",
     "errorSyncOrder": "Het tweede synchronisatiepunt moet voor zowel ondertitel als video na het eerste liggen.",
     "errorSyncRange": "De snelheidsfactor moet tussen 0,5× en 2,0× blijven.",

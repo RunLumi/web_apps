@@ -34,6 +34,7 @@
     "dropped": "Đã bỏ",
     "approve": "Áp dụng các thay đổi này cho tệp tải xuống",
     "empty": "Không còn dòng phụ đề nào. Hãy điều chỉnh độ lệch âm về gần 0 hơn.",
+    "emptyDrift": "Không còn dòng phụ đề nào. Hãy kiểm tra hai điểm đồng bộ hóa.",
     "errorTimestamp": "Nhập mốc giờ theo dạng HH:MM:SS,mmm (hoặc dùng dấu chấm).",
     "errorSyncOrder": "Mốc đồng bộ thứ hai phải sau mốc thứ nhất ở cả phụ đề lẫn video.",
     "errorSyncRange": "Hệ số tốc độ phải nằm trong khoảng 0,5× đến 2,0×.",

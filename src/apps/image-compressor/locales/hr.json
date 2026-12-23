@@ -1,0 +1,38 @@
+{
+  "name": "Kompresor slika",
+  "title": "Komprimirajte slike u JPEG ili WebP lokalno",
+  "summary": "Promijenite veličinu fotografije i smanjite joj datoteku prije dijeljenja.",
+  "description": "Pretvorite JPEG, PNG ili WebP sliku u manju datoteku. Podesite najdulju stranicu i kvalitetu, zatim usporedite veličine prije preuzimanja.",
+  "keywords": "jpeg jpg webp png kompresija slika smanjenje datoteke promjena veličine fotografije pretvorba",
+  "steps": [
+    "Odaberite nepomičnu sliku do 20 MB i 24 megapiksela.",
+    "Postavite najdulju stranicu u pikselima i odaberite JPEG ili WebP.",
+    "Provjerite pregled i broj bajtova. Preuzmite novu datoteku ako vam odgovara."
+  ],
+  "example": "Fotografija od 4032 × 3024 s ograničenjem od 1600 px postaje 1600 × 1200. Manja izvorna slika zadržava svoje dimenzije.",
+  "faqs": [
+    {
+      "q": "Zašto je datoteka postala veća?",
+      "a": "Ponovno kodiranje jako komprimirane slike može povećati njezinu veličinu. Pokušajte s nižom kvalitetom ili manjom najduljom stranicom. JPEG ispunjava prozirna područja bijelom bojom. Animirane slike gube pokret."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Odaberite JPEG, PNG ili WebP do 20 MB.",
+    "errorEncode": "Ovu sliku nije moguće kodirati. Pokušajte s JPEG izlazom ili manjom najduljom stranicom.",
+    "errorEdge": "Upišite cijeli broj od 1 do 8192.",
+    "errorMegapixels": "Ova fotografija ima više od 24 megapiksela. Odaberite manju fotografiju.",
+    "dropPrompt": "Ovdje ispustite fotografiju",
+    "replaceImage": "Zamijeni sliku",
+    "chooseImage": "Odaberite sliku",
+    "longestSide": "Najdulja stranica (px)",
+    "output": "Format",
+    "quality": "Kvaliteta",
+    "preview": "Pregled",
+    "outputAlt": "Pregled rezultata",
+    "noSaving": "Nema uštede veličine",
+    "downloadImage": "Preuzmi sliku",
+    "clear": "Očisti",
+    "processing": "Obrada…",
+    "emptyPrompt": "Odaberite fotografiju za početak"
+  }
+}

@@ -34,6 +34,7 @@
     "dropped": "已移除",
     "approve": "將這些變更套用到下載檔案",
     "empty": "沒有剩下任何字幕。請縮小負偏移量。",
+    "emptyDrift": "沒有剩下任何字幕。請檢查兩個同步點。",
     "errorTimestamp": "請按 HH:MM:SS,mmm（或小數點）格式輸入時間戳。",
     "errorSyncOrder": "第二個同步點在字幕和影片時間上都必須晚於第一個。",
     "errorSyncRange": "速度倍率必須維持在 0.5× 到 2.0× 之間。",

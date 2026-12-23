@@ -1,0 +1,30 @@
+{
+  "name": "Tajmer fokusa",
+  "title": "Tajmer fokusa s prilagođenim trajanjem rada i pauze",
+  "summary": "Postavite interval rada i kratku pauzu uz tihi tajmer.",
+  "description": "Odaberite trajanje rada i pauze, zatim pokrenite tihi odbrojavač. Naslov kartice pokazuje preostalo vrijeme dok radite.",
+  "keywords": "pomodoro učenje rad odmor produktivnost 25 minuta tajmer fokus pauza",
+  "steps": [
+    "Postavite minute za fokus i za pauzu.",
+    "Pritisnite Pokreni. Pauzirajte ili ponovno postavite trenutni interval kad god želite.",
+    "Kad tajmer završi, odaberite sljedeći interval i pokrenite ga."
+  ],
+  "example": "Interval fokusa od 25 minuta i pauza od 5 minuta traju pola sata ako pauzu započnete odmah.",
+  "faqs": [
+    {
+      "q": "Hoće li svirati alarm?",
+      "a": "Ovaj tajmer je tih. Koristi sat da nadoknadi vrijeme kad se vratite na karticu u pozadini. Zatvaranje ili ponovno učitavanje stranice briše sesiju."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Trajanje sesije",
+    "focus": "Fokus",
+    "break": "Pauza",
+    "min": "min.",
+    "timesUp": "Vrijeme je isteklo",
+    "errorRange": "Upišite cijeli broj minuta od 1 do 180.",
+    "note": "Tihi odbrojavač. Ostavite ovu karticu otvorenom. Ponovno postavite da biste promijenili interval koji je u tijeku.",
+    "switchToFocus": "Prijeđi na fokus",
+    "switchToBreak": "Prijeđi na pauzu"
+  }
+}

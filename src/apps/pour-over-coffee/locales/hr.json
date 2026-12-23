@@ -1,0 +1,34 @@
+{
+  "name": "Kava iz filtera",
+  "title": "Kalkulator omjera za kavu iz filtera i tajmer kuhanja",
+  "summary": "Izračunajte vodu po težini i vrijeme svakog prelijevanja.",
+  "description": "Odredite količinu kave i omjer vode da dobijete recept s četiri prelijevanja. Pratite kumulativna očitanja vage uz tajmer od tri minute.",
+  "keywords": "tajmer prelijevanje v60 filter kava kuhanje grami bloom omjer recept",
+  "steps": [
+    "Izvažite suhu kavu i unesite količinu u gramima.",
+    "Odaberite grame vode po gramu kave. Tarirajte vagu s dripperom na njoj.",
+    "Pokrenite tajmer kad počnete dodavati vodu. Lijte dok vaga ne dosegne svaku ciljanu vrijednost, bez ponovnog tariranja."
+  ],
+  "example": "Za 20 g kave pri omjeru 1 prema 16 upotrijebite 320 g vode. Zaustavite se na 60 g, 160 g, 240 g i 320 g na vagi.",
+  "faqs": [
+    {
+      "q": "Predviđa li ovo težinu u mojoj šalici?",
+      "a": "Ciljevi mjere vodu koju dodajete. Mljevena kava zadržava dio vode. Ta vremena su polazni recept. Stvarno vrijeme ocjeđivanja ovisi o finoći mljevenja, filteru i tehnici."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Mljevena kava (g)",
+    "waterPerGram": "Voda po gramu (g)",
+    "water": "vode",
+    "time": "Vrijeme",
+    "add": "Dodaj",
+    "scale": "Vaga",
+    "errorRange": "Upišite od 5 do 100 grama.",
+    "brewTime": "Vrijeme kuhanja",
+    "drain": "Pustite da kane zadnja kap",
+    "pourTo": "Lijte do ",
+    "complete": "Recept je dovršen",
+    "bloom": "Natopite kavu",
+    "pourStep": "Lijevanje "
+  }
+}

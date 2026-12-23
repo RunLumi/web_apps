@@ -34,6 +34,7 @@
     "dropped": "Eliminado",
     "approve": "Aplicar estos cambios a la descarga",
     "empty": "No queda ningún subtítulo. Reduce el desfase negativo.",
+    "emptyDrift": "No queda ningún subtítulo. Revisa los dos puntos de sincronización.",
     "errorTimestamp": "Introduce marcas de tiempo como HH:MM:SS,mmm (o con punto).",
     "errorSyncOrder": "El segundo punto debe ser posterior al primero tanto en subtítulos como en vídeo.",
     "errorSyncRange": "El factor de velocidad debe estar entre 0,5× y 2,0×.",

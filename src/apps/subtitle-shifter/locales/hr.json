@@ -1,0 +1,50 @@
+{
+  "name": "Pomak titlova",
+  "title": "Pomaknite vrijeme SRT titlova i ispravite pomak",
+  "summary": "Pomaknite sve titlove ranije ili kasnije ili ispravite linearni pomak s dvije točke.",
+  "description": "Ispravite stalno kašnjenje ili postupni pomak titlova u SRT datoteci. Pregledajte nova vremena početka i kraja, zatim preuzmite sinkronizirane titlove.",
+  "keywords": "srt titlovi sinkronizacija pomak kašnjenje ranije fps brzina sličica vrijeme filmovi",
+  "steps": [
+    "Otvorite SRT datoteku u kodiranju UTF-8 do 1 MB ili zalijepite njezin sadržaj.",
+    "Odaberite Konstantni pomak da unesete milisekunde ili Pomak u dvije točke da poravnate rani i kasni vremenski žig titla s videom.",
+    "Pregledajte uklonjene ili skraćene titlove, preuzmite SRT i provjerite ga s videom."
+  ],
+  "example": "Ako titl počinje u 00:00:03,250, a govor počinje u 00:00:02,500, unesite −750 ms. Za postupni pomak (na primjer 24 na 25 fps) prijeđite na Pomak u dvije točke i poravnajte dva titla blizu početka i kraja.",
+  "faqs": [
+    {
+      "q": "Što ako titl padne ispod nule?",
+      "a": "Titl koji prelazi nulu počinje od nule. Titlovi koji završavaju na nuli ili prije nje se izostavljaju i broje. Upotrijebite Pomak u dvije točke da ispravite kašnjenje koje se tijekom vremena stalno povećava."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Dobro jutro.",
+    "sampleLine2": "Idemo?",
+    "errorOffset": "Upišite cijeli broj milisekundi unutar ±24 sata.",
+    "errorSize": "Premašeno je ograničenje od 1 MB.",
+    "errorFormat": "Provjerite vremenske oznake SRT-a, redoslijed titlova i prazne retke.",
+    "errorFile": "Odaberite UTF-8 datoteku do 1 MB.",
+    "errorTimestamp": "Upišite vremenske oznake kao HH:MM:SS,mmm (ili s točkom).",
+    "errorSyncOrder": "Druga točka sinkronizacije mora biti nakon prve i za vrijeme titla i za vrijeme videa.",
+    "errorSyncRange": "Faktor brzine mora ostati između 0,5× i 2,0×.",
+    "openSrt": "Otvori SRT",
+    "subtitleText": "Tekst titla",
+    "modeLabel": "Način sinkronizacije",
+    "modeOffset": "Konstantni pomak",
+    "modeDrift": "Pomak u dvije točke",
+    "offsetLabel": "Pomak (ms)",
+    "syncSource1": "Vrijeme titla 1",
+    "syncTarget1": "Vrijeme videa 1",
+    "syncSource2": "Vrijeme titla 2",
+    "syncTarget2": "Vrijeme videa 2",
+    "speedLabel": "Brzina",
+    "shiftedHeading": "Pomaknuti titlovi",
+    "cues": "Titlovi",
+    "removed": "Uklonjeno",
+    "clipped": "Skraćeno",
+    "review": "Promjene na početku videa",
+    "dropped": "Uklonjeno",
+    "approve": "Primijeni ove promjene na preuzimanje",
+    "empty": "Nema preostalih titlova. Smanjite negativni pomak.",
+    "emptyDrift": "Nema preostalih titlova. Provjerite dvije točke sinkronizacije."
+  }
+}

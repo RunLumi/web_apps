@@ -34,6 +34,7 @@
     "dropped": "Entfernt",
     "approve": "Diese Änderungen für den Download übernehmen",
     "empty": "Es bleiben keine Untertitel übrig. Den negativen Versatz verringern.",
+    "emptyDrift": "Es bleiben keine Untertitel übrig. Die beiden Synchronisationspunkte prüfen.",
     "errorTimestamp": "Geben Sie Zeitstempel im Format HH:MM:SS,mmm (oder mit Punkt) ein.",
     "errorSyncOrder": "Der zweite Synchronpunkt muss bei Untertitel- und Videozeit nach dem ersten liegen.",
     "errorSyncRange": "Der Geschwindigkeitsfaktor muss zwischen 0,5× und 2,0× liegen.",

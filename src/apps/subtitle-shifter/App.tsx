@@ -282,7 +282,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     {ui.approve}
                   </label>
                 ) : (
-                  <p role="alert">{ui.empty}</p>
+                  <p role="alert">{mode === 'drift' ? ui.emptyDrift : ui.empty}</p>
                 )}
               </div>
             )}

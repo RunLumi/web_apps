@@ -44,6 +44,7 @@
     "review": "Modificări la începutul videoclipului",
     "dropped": "Eliminată",
     "approve": "Aplică aceste modificări la descărcare",
-    "empty": "Nu mai rămâne nicio subtitrare. Redu decalajul negativ."
+    "empty": "Nu mai rămâne nicio subtitrare. Redu decalajul negativ.",
+    "emptyDrift": "Nu mai rămâne nicio subtitrare. Verifică cele două puncte de sincronizare."
   }
 }
