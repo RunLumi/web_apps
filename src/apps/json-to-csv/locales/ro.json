@@ -1,0 +1,37 @@
+{
+  "name": "JSON în CSV",
+  "title": "Convertor JSON în CSV pentru tablouri, direct în browser",
+  "summary": "Transformă JSON cu obiecte imbricate într-un tabel gata pentru foaia de calcul.",
+  "description": "Lipește un obiect JSON sau un tablou de înregistrări. Previzualizează coloanele și exportă CSV cu virgule sau cu punct și virgulă, totul în această filă.",
+  "keywords": "convertor json csv excel foaie de calcul obiecte imbricate aplatizare tablou tabel separator",
+  "steps": [
+    "Lipește JSON de până la 2 MB. Folosește un obiect sau un tablou de obiecte.",
+    "Alege separatorul și verifică primele rânduri pentru coloanele imbricate.",
+    "Copiază CSV-ul sau descarcă un fișier UTF-8. Păstrează protecția la formule activată pentru textele necunoscute."
+  ],
+  "example": "Obiectul {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} produce două coloane, city.name și days. Lista rămâne într-o singură celulă.",
+  "faqs": [
+    {
+      "q": "Ce se poate modifica în timpul conversiei?",
+      "a": "Valorile lipsă și null devin celule goale. Punctele din numele cheilor primesc o bară oblică inversă (\\.), ca să nu fie confundate cu nivelurile imbricate. Pune ID-urile lungi între ghilimele ca să păstrezi cifrele. Protecția la formule pune un apostrof în fața textului riscant. Importă coloanele sensibile ca text în foaia de calcul."
+    }
+  ],
+  "ui": {
+    "clear": "Șterge",
+    "loadExample": "Încarcă exemplul",
+    "delimiter": "Separator",
+    "comma": "Virgulă",
+    "semicolon": "Punct și virgulă",
+    "guardFormulas": "Protejează împotriva formulelor din foaia de calcul",
+    "previewHeading": "Previzualizare CSV",
+    "errorLimit": "Limită: 2 MB, 20.000 de rânduri, 200 de coloane, 250.000 de celule și 32 de niveluri imbricate.",
+    "errorShape": "Folosește înregistrări cu cel puțin o coloană și numere finite.",
+    "errorWorker": "Browserul nu a putut porni convertorul. Reîncarcă pagina și încearcă din nou.",
+    "errorInvalid": "JSON invalid. Verifică ghilimelele, virgulele și parantezele.",
+    "rows": "rânduri",
+    "columns": "coloane",
+    "firstFiveRows": "Primele 5 rânduri",
+    "converting": "Se convertește…",
+    "emptyPrompt": "Lipește JSON ca să începi."
+  }
+}

@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from 'react';
-import { drift, shift } from './shift';
+import { drift, formatSpeedFactor, shift } from './shift';
 import { Download } from '../../components/Controls';
+import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 
 type Mode = 'offset' | 'drift';
@@ -15,7 +16,7 @@ function formatSignedMs(ms: number) {
   return (ms > 0 ? '+' : '') + ms + ' ms';
 }
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
   const [source, setSource] = useState(
     '1\n00:00:03,250 --> 00:00:05,000\n' +
       ui.sampleLine1 +
@@ -231,13 +232,13 @@ export default function App({ ui, common }: AppProps) {
           ) : (
             result && (
               <p className="meta">
-                {ui.cues}: {result.count} · {ui.removed}: {result.removed} · {ui.clipped}:{' '}
-                {result.clipped}
+                {ui.cues}: {formatNumber(lang, result.count)} · {ui.removed}:{' '}
+                {formatNumber(lang, result.removed)} · {ui.clipped}: {formatNumber(lang, result.clipped)}
                 {isDriftResult(result) && (
                   <>
                     {' '}
-                    · {ui.speedLabel}: {result.scale.toFixed(4)}× ({formatSignedMs(result.startOffsetMs)}{' '}
-                    → {formatSignedMs(result.endOffsetMs)})
+                    · {ui.speedLabel}: {formatSpeedFactor(lang, result.scale)} (
+                    {formatSignedMs(result.startOffsetMs)} → {formatSignedMs(result.endOffsetMs)})
                   </>
                 )}
               </p>

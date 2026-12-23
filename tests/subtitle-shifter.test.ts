@@ -1,8 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { drift, resolveDrift, shift } from '../src/apps/subtitle-shifter/shift.ts';
+import { drift, formatSpeedFactor, resolveDrift, shift } from '../src/apps/subtitle-shifter/shift.ts';
 
 const cue = '1\n00:00:01,000 --> 00:00:02,000\nHi';
+
+test('the drift speed factor keeps four decimals with the locale decimal separator', () => {
+  assert.equal(formatSpeedFactor('en', 1.04), '1.0400×');
+  assert.equal(formatSpeedFactor('de', 1.04), '1,0400×');
+  assert.equal(formatSpeedFactor('ro', 0.5), '0,5000×');
+  assert.equal(formatSpeedFactor('ja', 2), '2.0000×');
+});
 
 test('offsets accept exactly 24 hours in either direction and reject one millisecond more', () => {
   assert.equal(shift(cue, 86_400_000).text, '1\r\n24:00:01,000 --> 24:00:02,000\r\nHi\r\n');

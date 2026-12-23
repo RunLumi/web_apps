@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Aplicații web",
+    "skipToContent": "Treci la conținut",
+    "homeAria": "Pagina de pornire a aplicațiilor web Lumi",
+    "navAria": "Navigare",
+    "privacy": "Confidențialitate",
+    "privacyFooter": "Confidențialitate",
+    "licenses": "Licențe",
+    "saved": "Salvate",
+    "savedApps": "Aplicații salvate",
+    "language": "Limbă",
+    "chooseLanguage": "Alege limba",
+    "searchLanguages": "Caută limbi…",
+    "close": "Închide",
+    "tierLabels": {
+      "1": "Nucleu global",
+      "2": "Regional",
+      "3": "Global",
+      "4": "Mai multe limbi"
+    },
+    "privacyDialog": {
+      "title": "Ce rămâne aici?",
+      "p1": "Fișierele, textul și calculele tale rămân în această filă. Lumi servește site-ul prin Cloudflare. Încărcarea unei pagini trimite cereri web obișnuite, inclusiv adresa IP și calea paginii. Fiecare pagină /webapps/ folosește Google Analytics ca să numere vizitele, cu excepția cazului în care browserul semnalează Global Privacy Control (GPC) sau Do Not Track (DNT). Adresele paginilor trimise la analiză omit valorile parametrilor de interogare și ale fragmentelor. Google poate folosi cookie-uri și poate prelucra date despre dispozitiv și utilizare.",
+      "p2": "Doar ID-urile aplicațiilor salvate și preferința de aspect folosesc stocarea locală. Șterge-le eliminând marcajele și resetând vizualizarea sau golind datele site-ului. Celelalte pagini de pe acest domeniu folosesc același spațiu de stocare al browserului.",
+      "p3": "Un link cu setările partajate include setările afișate. Oricine are linkul le poate citi. Copiile din clipboard și descărcările rămân sub controlul tău."
+    }
+  },
+  "home": {
+    "heading": "Instrumente de zi cu zi",
+    "title": "Instrumente gratuite în browser pentru sarcini de zi cu zi",
+    "tagline": "Aplicații web gratuite care rulează în browserul tău. Fără înregistrare, fără încărcări de fișiere.",
+    "categorySuffix": " Lucrează local, în browserul tău, gratuit.",
+    "pageSuffix": " · Pagina "
+  },
+  "directory": {
+    "allApps": "Toate aplicațiile",
+    "allAppsShort": "Toate",
+    "searchLabel": "Caută în toate aplicațiile",
+    "searchPlaceholder": "Caută aplicații sau sarcini…",
+    "clearSearch": "Șterge căutarea",
+    "categoriesAria": "Categorii",
+    "gridView": "Vizualizare grilă",
+    "listView": "Vizualizare listă",
+    "savedApps": "Aplicații salvate",
+    "searchResults": "Rezultatele căutării",
+    "showAll": "Afișează tot",
+    "indexError": "Indexul de căutare nu poate fi încărcat.",
+    "retry": "Încearcă din nou",
+    "noSavedTitle": "Nu ai încă aplicații salvate",
+    "noSavedBody": "Apasă butonul de salvare ca să păstrezi o aplicație în acest browser.",
+    "noResultsTitle": "Nicio aplicație potrivită",
+    "noResultsBody": "Încearcă o expresie mai scurtă sau un tip de fișier.",
+    "appsAria": "Aplicații",
+    "showMore": "Afișează mai multe",
+    "prev": "Anterior",
+    "next": "Următor"
+  },
+  "tool": {
+    "breadcrumbsAria": "Traseu de navigare",
+    "allApps": "Toate aplicațiile",
+    "enableJs": "Activează JavaScript ca să folosești această aplicație.",
+    "processedLocally": "Procesat pe dispozitivul tău",
+    "howToUse": "Cum se folosește",
+    "example": "Exemplu",
+    "faq": "Întrebări frecvente",
+    "relatedApps": "Aplicații similare"
+  },
+  "controls": {
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "copySettingsLink": "Copiază linkul cu setările",
+    "copyManually": "Copiază manual",
+    "download": "Descarcă",
+    "start": "Pornește",
+    "pause": "Pauză",
+    "startAgain": "Pornește din nou",
+    "reset": "Resetează",
+    "save": "Salvează",
+    "saved": "Salvat",
+    "saveApp": "Salvează aplicația",
+    "removeFromSaved": "Elimină din salvate",
+    "saveError": "Nu s-a putut salva. Verifică setările de stocare ale browserului tău."
+  },
+  "footer": {
+    "tagline": "Instrumente private, cu procesare locală, care rulează direct în filă. Fără înregistrare și fără încărcări de fișiere.",
+    "toolsLabel": "instrumente",
+    "languagesCountLabel": "limbi",
+    "localOnly": "Procesare locală",
+    "categoriesHeading": "Categorii",
+    "popularHeading": "Instrumente recomandate",
+    "resourcesHeading": "Resurse",
+    "languagesHeading": "Limbi",
+    "moreLanguages": "Mai multe limbi",
+    "sitemap": "Harta site-ului",
+    "localeSitemap": "Harta site-ului pentru limbă",
+    "lastBuilt": "Ultima actualizare",
+    "copyright": "Aplicații web Lumi"
+  }
+}

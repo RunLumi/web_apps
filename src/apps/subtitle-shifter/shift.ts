@@ -1,3 +1,5 @@
+import { formatNumber } from '../../lib/i18n/format.ts';
+import type { LocaleId } from '../../lib/i18n/locales.ts';
 import { clipText } from '../../lib/text.ts';
 
 const stamp = /^(\d{2,4}):([0-5]\d):([0-5]\d)[,.](\d{3})$/;
@@ -40,6 +42,11 @@ export function formatTimestamp(t: number): string {
     ',' +
     String(t % 1000).padStart(3, '0')
   );
+}
+
+// Speed factor for the drift summary, with the locale's decimal separator (1,0400 in German).
+export function formatSpeedFactor(lang: LocaleId, scale: number): string {
+  return formatNumber(lang, scale, { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + '×';
 }
 
 export function resolveDrift(a: SyncPoint, b: SyncPoint): DriftParams {
