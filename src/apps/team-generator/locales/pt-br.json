@@ -1,0 +1,33 @@
+{
+  "name": "Times aleatórios",
+  "title": "Sorteador de times aleatórios para turmas e grupos",
+  "summary": "Embaralhe uma lista de nomes e forme grupos de tamanho equilibrado.",
+  "description": "Cole a lista de nomes e escolha quantos times quer. Sorteie no seu aparelho, confira o tamanho dos grupos e copie o resultado sem armazenar os nomes.",
+  "keywords": "sorteador de times aleatórios sorteio de equipes grupos pessoas embaralhar dividir turma alunos esportes",
+  "steps": [
+    "Digite uma pessoa por linha. Use identificações diferentes para pessoas com o mesmo nome.",
+    "Escolha de 2 a 50 times, até o número de participantes.",
+    "Gere os times e copie o resultado antes de fechar esta aba."
+  ],
+  "example": "Com 11 pessoas e 3 times, dois times ficam com quatro integrantes e um fica com três. Cada pessoa aparece uma única vez.",
+  "faqs": [
+    {
+      "q": "Os times são equilibrados por habilidade?",
+      "a": "O sorteio equilibra apenas a quantidade de pessoas. Ele ignora habilidade, função e duplas anteriores. Nomes repetidos contam como entradas separadas."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Time ",
+    "people": "Pessoas",
+    "clear": "Limpar",
+    "tryExample": "Testar exemplo",
+    "onePerLine": "Um nome por linha",
+    "repeatedNotice": "Nomes repetidos são contados separadamente.",
+    "numberOfTeams": "Número de times",
+    "errorRange": "Use 2–1.000 pessoas e 2–50 times. Cada time precisa de pelo menos uma pessoa.",
+    "shuffleAgain": "Sortear novamente",
+    "generateTeams": "Gerar times",
+    "teamsHeading": "Times",
+    "emptyNote": "Digite nomes ou teste o exemplo. Nada é salvo quando você fecha esta aba."
+  }
+}

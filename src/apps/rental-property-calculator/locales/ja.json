@@ -1,0 +1,74 @@
+{
+  "name": "賃貸物件投資計算ツール",
+  "title": "不動産投資シミュレーション｜賃貸のキャッシュフロー・キャップレート計算",
+  "summary": "賃貸物件の月間キャッシュフロー、NOI、cap rate（キャップレート）、cash-on-cashリターン、DSCR、GRMを分析できます。",
+  "description": "長期保有（バイ・アンド・ホールド）の賃貸不動産投資をブラウザで試算できます。ローン返済、空室、運営費、NOI、cap rate、cash-on-cashリターン、DSCRを計算し、内訳をCSVファイルで出力できます。",
+  "keywords": "不動産投資 シミュレーション 賃貸経営 収支計算 キャッシュフロー キャップレート cap rate cash on cash noi dscr grm 利回り 計算",
+  "steps": [
+    "購入価格、頭金、ローン金利、返済期間、購入時の諸費用と改修費を入力します。",
+    "月額の総家賃に加えて、想定空室率、税金、保険料、管理組合費（HOA）、修繕費率、管理委託料率を入力します。",
+    "月間キャッシュフロー、cap rate、cash-on-cashリターン、DSCRを確認し、CSVの内訳をダウンロードまたはコピーします。"
+  ],
+  "example": "$300,000の物件を頭金20%（$60,000）、金利6.5%、30年で購入し、諸費用$9,000と改修費$6,000を加える場合（自己資金の総投資額$75,000）、月額家賃$2,600で空室率5%なら実効収入は$2,470です。運営費$727.60（税金$300、保険$100、修繕費$130、管理委託料$197.60）を差し引くと、月間NOIは$1,742.40（年間$20,908.80）になります。そこからローン返済額$1,516.96を引くと、キャッシュフローは月$225.44（年$2,705.24）、cap rateは6.97%、cash-on-cashリターンは3.61%、DSCRは1.15です。",
+  "faqs": [
+    {
+      "q": "cap rateとcash-on-cashリターンの違いは何ですか？",
+      "a": "cap rate（キャップレート）は、純営業収益（NOI）を購入価格で割った、レバレッジを考慮しない年間利回りで、借入は考慮しません。cash-on-cashリターンは、税引前の年間キャッシュフロー（ローン返済後）を、自己資金の総投資額（頭金、諸費用、改修費）で割ったものです。"
+    },
+    {
+      "q": "DSCRはどのように計算し、金融機関はなぜ確認するのですか？",
+      "a": "DSCR（Debt Service Coverage Ratio）は、月間NOIを毎月のローン返済額で割った値です。DSCRが1.00を超えていれば、物件の営業収益で返済をまかなえることを意味します。投資用ローンの貸し手の多くは1.20以上を求めます。借入のない現金購入の場合、DSCRは適用されません。"
+    },
+    {
+      "q": "修繕費と物件の管理委託料はどのように計算しますか？",
+      "a": "修繕費は、入居者の入れ替え時も含めた修理に備えて、月額総家賃に対する割合で計算します。一方、管理委託料は、空室分を差し引いた実際の回収家賃に対する割合で計算します。"
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "購入と資金調達",
+    "rentExpenses": "家賃と運営費",
+    "analysisSummary": "投資の概要",
+    "monthlyAnnualBreakdown": "月間・年間の内訳",
+    "purchasePrice": "購入価格",
+    "downPaymentPct": "頭金（%）",
+    "interestRatePct": "金利（年%）",
+    "loanTermYears": "返済期間（年）",
+    "closingCosts": "購入諸費用",
+    "rehabCosts": "改修費",
+    "monthlyRent": "月額総家賃",
+    "vacancyPct": "空室率（%）",
+    "annualTax": "年間固定資産税",
+    "annualInsurance": "年間保険料",
+    "monthlyHoa": "月額管理組合費（HOA）",
+    "maintenancePct": "修繕費（家賃比%）",
+    "managementPct": "管理委託料（回収家賃比%）",
+    "resetDefaults": "初期値に戻す",
+    "errorInvalid": "有効な値を入力してください。購入価格は1から1,000,000,000まで、返済期間は1–50年、金利は0–50%、割合は0–100%、費用は0以上です。",
+    "monthlyCashFlow": "月間キャッシュフロー",
+    "annualCashFlowLabel": "年間キャッシュフロー",
+    "downPaymentAmount": "頭金",
+    "loanAmount": "借入額",
+    "totalCashInvested": "自己資金の総投資額",
+    "capRate": "キャップレート（cap rate）",
+    "cashOnCash": "自己資金利回り（Cash-on-cash）",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "1%ルール（家賃 / 価格）",
+    "notApplicable": "該当なし",
+    "metric": "項目",
+    "monthly": "月間",
+    "annual": "年間",
+    "grossRent": "総家賃",
+    "vacancyLoss": "空室損",
+    "effectiveIncome": "実効収入",
+    "propertyTax": "固定資産税",
+    "insurance": "保険料",
+    "hoa": "管理組合費（HOA）",
+    "maintenance": "修繕費",
+    "management": "管理委託料",
+    "operatingExpenses": "運営費",
+    "noi": "純営業収益（NOI）",
+    "mortgagePayment": "ローン返済（P&I）",
+    "cashFlow": "キャッシュフロー"
+  }
+}

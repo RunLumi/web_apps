@@ -1,0 +1,30 @@
+{
+  "name": "CSS box-shadow",
+  "title": "CSS box-shadow generator met live voorbeeld",
+  "summary": "Stel een schaduw in, kopieer de CSS of deel je instellingen.",
+  "description": "Ontwerp een CSS box-shadow met live voorbeeld. Pas verschuiving, vervaging, spreiding, kleur en dekking aan en kopieer de regel of een instellingenlink.",
+  "keywords": "stylesheet ontwerp design ui vervaging blur inset kleur schaduw css generator box-shadow",
+  "steps": [
+    "Stel de horizontale en verticale verschuiving in pixels in.",
+    "Regel vervaging, spreiding, kleur en dekking. Vink Inset (binnenschaduw) aan voor een schaduw aan de binnenkant.",
+    "Kopieer de CSS-declaratie of stuur de instellingenlink naar een collega."
+  ],
+  "example": "Een horizontale verschuiving van 0 px, een verticale verschuiving van 12 px en een vervaging van 28 px centreren een zachte schaduw onder het element.",
+  "faqs": [
+    {
+      "q": "Wat staat er in een instellingenlink?",
+      "a": "Het deel na # bevat de zes waarden van de schuifregelaars en de kleur, plus de inset-schakelaar. Iedereen die de link opent, kan die waarden bekijken of wijzigen."
+    }
+  ],
+  "ui": {
+    "x": "Horizontaal",
+    "y": "Verticaal",
+    "blur": "Vervaging",
+    "spread": "Spreiding",
+    "alpha": "Dekking",
+    "invalidLink": "Ongeldige instellingenlink. De standaardwaarden worden getoond.",
+    "color": "Kleur",
+    "inset": "Inset (binnenschaduw)",
+    "copyCss": "CSS kopiëren"
+  }
+}

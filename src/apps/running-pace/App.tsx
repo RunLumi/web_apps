@@ -27,7 +27,7 @@ export default function App({ lang, ui, common }: AppProps) {
         <div className="actions">
           {['5', '10', '21.0975', '42.195'].map((n) => (
             <button key={n} className="btn" onClick={() => setKm(n)} aria-pressed={n === km}>
-              {n} km
+              {formatNumber(lang, +n, { maximumFractionDigits: 4 })} km
             </button>
           ))}
         </div>

@@ -1,0 +1,74 @@
+{
+  "name": "Mietimmobilien-Rechner",
+  "title": "Mietimmobilie berechnen: Cashflow, Cap Rate und Cash-on-Cash",
+  "summary": "Monatlichen Cashflow, NOI, Cap Rate, Cash-on-Cash-Rendite, DSCR und GRM einer Mietimmobilie analysieren.",
+  "description": "Kapitalanlage-Immobilie im Browser prüfen: Kreditrate, Leerstand, Betriebskosten, NOI, Cap Rate, Cash-on-Cash-Rendite, DSCR und CSV-Export.",
+  "keywords": "mietimmobilie rechner cashflow immobilie cap rate cash on cash rendite noi dscr grm kapitalanlage renditerechner",
+  "steps": [
+    "Kaufpreis, Anzahlung, Sollzins, Laufzeit sowie anfängliche Kaufneben- oder Sanierungskosten eingeben.",
+    "Monatliche Bruttomiete ergänzen, dazu erwarteten Leerstand, Steuern, Versicherung, Hausgeld (HOA) und die Sätze für Instandhaltung und Verwaltung.",
+    "Monatlichen Cashflow, Cap Rate, Cash-on-Cash-Rendite und DSCR prüfen und die CSV-Aufstellung herunterladen oder kopieren."
+  ],
+  "example": "Bei einer Immobilie für 300.000 $ mit 20 % Anzahlung (60.000 $), 6,5 % Zins über 30 Jahre sowie 9.000 $ Kaufnebenkosten und 6.000 $ Sanierung (75.000 $ eingesetztes Eigenkapital insgesamt) ergeben 2.600 $ Monatsmiete bei 5 % Leerstand effektive Einnahmen von 2.470 $. Nach 727,60 $ Betriebskosten (300 $ Steuer, 100 $ Versicherung, 130 $ Instandhaltung, 197,60 $ Verwaltung) beträgt der monatliche NOI 1.742,40 $ (20.908,80 $ pro Jahr). Nach Abzug der Kreditrate von 1.516,96 $ bleiben 225,44 $ Cashflow pro Monat (2.705,24 $ pro Jahr), eine Cap Rate von 6,97 %, eine Cash-on-Cash-Rendite von 3,61 % und ein DSCR von 1,15.",
+  "faqs": [
+    {
+      "q": "Was ist der Unterschied zwischen Cap Rate und Cash-on-Cash-Rendite?",
+      "a": "Die Cap Rate (Kapitalisierungsrate) misst die jährliche Rendite ohne Fremdkapitalhebel: Nettobetriebsergebnis (NOI) geteilt durch den Kaufpreis, die Finanzierung bleibt unberücksichtigt. Die Cash-on-Cash-Rendite teilt den jährlichen Cashflow vor Steuern (nach den Kreditraten) durch das gesamte selbst eingesetzte Kapital (Anzahlung, Kaufnebenkosten und Sanierung)."
+    },
+    {
+      "q": "Wie wird der DSCR berechnet und warum prüfen Kreditgeber ihn?",
+      "a": "Der Schuldendienstdeckungsgrad (DSCR) entspricht dem monatlichen NOI geteilt durch die monatliche Kreditrate. Ein DSCR über 1,00 bedeutet, dass die Immobilie genug Betriebsergebnis erwirtschaftet, um ihren Schuldendienst zu decken; viele Kreditgeber für Anlageimmobilien erwarten 1,20 oder mehr. Bei einem Kauf ohne Kredit ist der DSCR nicht anwendbar."
+    },
+    {
+      "q": "Wie werden die Kosten für Instandhaltung und Hausverwaltung berechnet?",
+      "a": "Die Instandhaltung wird als Prozentsatz der monatlichen Bruttomiete berechnet, um auch bei Mieterwechseln Rücklagen für Reparaturen zu bilden. Die Verwaltung wird dagegen als Prozentsatz der tatsächlich eingenommenen Miete nach Abzug des Leerstands berechnet."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "Kauf und Finanzierung",
+    "rentExpenses": "Miete und Betriebskosten",
+    "analysisSummary": "Investitionsübersicht",
+    "monthlyAnnualBreakdown": "Monatliche und jährliche Aufstellung",
+    "purchasePrice": "Kaufpreis",
+    "downPaymentPct": "Anzahlung (%)",
+    "interestRatePct": "Zinssatz (% / Jahr)",
+    "loanTermYears": "Kreditlaufzeit (Jahre)",
+    "closingCosts": "Kaufnebenkosten",
+    "rehabCosts": "Sanierungskosten",
+    "monthlyRent": "Monatliche Bruttomiete",
+    "vacancyPct": "Leerstand (%)",
+    "annualTax": "Grundsteuer pro Jahr",
+    "annualInsurance": "Versicherung pro Jahr",
+    "monthlyHoa": "Hausgeld (HOA) pro Monat",
+    "maintenancePct": "Instandhaltung (% der Miete)",
+    "managementPct": "Verwaltung (% der eingenommenen Miete)",
+    "resetDefaults": "Standardwerte wiederherstellen",
+    "errorInvalid": "Bitte gültige Werte eingeben: Kaufpreis von 1 bis 1.000.000.000, Kreditlaufzeit 1–50 Jahre, Zinssatz 0–50 %, Prozentwerte 0–100 % und keine negativen Kosten.",
+    "monthlyCashFlow": "Monatlicher Cashflow",
+    "annualCashFlowLabel": "Jährlicher Cashflow",
+    "downPaymentAmount": "Anzahlung",
+    "loanAmount": "Darlehensbetrag",
+    "totalCashInvested": "Eingesetztes Kapital gesamt",
+    "capRate": "Cap Rate",
+    "cashOnCash": "Cash-on-Cash",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "1-%-Regel (Miete / Kaufpreis)",
+    "notApplicable": "k. A.",
+    "metric": "Posten",
+    "monthly": "Monatlich",
+    "annual": "Jährlich",
+    "grossRent": "Bruttomiete",
+    "vacancyLoss": "Leerstand",
+    "effectiveIncome": "Effektive Einnahmen",
+    "propertyTax": "Grundsteuer",
+    "insurance": "Versicherung",
+    "hoa": "Hausgeld (HOA)",
+    "maintenance": "Instandhaltung",
+    "management": "Verwaltung",
+    "operatingExpenses": "Betriebskosten",
+    "noi": "Nettobetriebsergebnis (NOI)",
+    "mortgagePayment": "Kreditrate (P&I)",
+    "cashFlow": "Cashflow"
+  }
+}

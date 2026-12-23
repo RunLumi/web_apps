@@ -1,0 +1,41 @@
+{
+  "name": "Eliminador de diacríticos",
+  "title": "Quitar acentos y diacríticos de un texto en el navegador",
+  "summary": "Quitar acentos de textos en vietnamita, idiomas europeos, cirílico y griego, o crear slugs de URL limpios.",
+  "description": "Quitar diacríticos Unicode, convertir letras como đ y ł, expandir ligaduras como ß y æ, o romanizar cirílico y griego a ASCII o slug de URL, sin conexión.",
+  "keywords": "quitar acentos eliminar tildes diacríticos vietnamita ascii romanizar slug url unicode normalizar texto",
+  "steps": [
+    "Pegar o escribir texto multilingüe de hasta 500,000 caracteres.",
+    "Elegir un modo (simple, romanización ASCII o slug de URL) y activar o desactivar la expansión de ligaduras, las minúsculas o la reducción de espacios.",
+    "Copiar el resultado limpio o descargarlo como archivo de texto sin formato."
+  ],
+  "example": "Al ingresar \"Đà Nẵng & Straße\" (16 caracteres) en modo simple con las ligaduras expandidas se obtiene \"Da Nang & Strasse\" (4 caracteres modificados, 17 en total), y al cambiar al modo slug de URL el resultado es \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "¿Por qué la normalización Unicode NFD estándar no quita los trazos de đ, ł u ø?",
+      "a": "Unicode NFD solo separa de las letras base las marcas de acento combinantes. Las letras con barra o tachadas, como la đ vietnamita, la ł polaca y la ø nórdica, son un solo punto de código, por lo que esta herramienta las convierte explícitamente en d, l y o."
+    },
+    {
+      "q": "¿Qué diferencia hay entre los modos simple, ASCII y slug de URL?",
+      "a": "El modo simple quita los acentos y conserva la puntuación, los símbolos y las escrituras no latinas. El modo ASCII además romaniza las letras cirílicas y griegas y elimina los demás símbolos que no son ASCII. El modo slug de URL convierte cada línea en palabras alfanuméricas en minúsculas unidas por guiones."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto para limpiar",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "Pegar aquí texto multilingüe…",
+    "modeLabel": "Modo de salida",
+    "modePlain": "Quitar diacríticos (conservar símbolos)",
+    "modeAscii": "Romanización ASCII (latino + cirílico/griego)",
+    "modeSlug": "Slug de URL (minúsculas con guiones)",
+    "expandLigatures": "Expandir ligaduras (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Convertir a minúsculas",
+    "collapseSpaces": "Reducir espacios sobrantes",
+    "outputHeading": "Texto limpio",
+    "changedChars": "modificados",
+    "characters": "caracteres",
+    "emptyPrompt": "Pegar texto para quitar los diacríticos.",
+    "errorLimit": "El texto es demasiado largo (máximo 500,000 caracteres)."
+  }
+}

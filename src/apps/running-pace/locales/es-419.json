@@ -1,0 +1,31 @@
+{
+  "name": "Ritmo de carrera",
+  "title": "Calculadora de ritmo para correr y parciales de carrera",
+  "summary": "Convertir una meta de tiempo en parciales por kilómetro o por milla.",
+  "description": "Calcular el ritmo constante necesario para un tiempo de carrera. Planear cada kilómetro o milla, incluso un último parcial incompleto, y descargar la tabla.",
+  "keywords": "calculadora de ritmo para correr carrera 5k 10k medio maratón millas km tiempo tabla de parciales",
+  "steps": [
+    "Elegir una distancia de carrera o ingresar una distancia personalizada.",
+    "Ingresar el tiempo objetivo en horas, minutos y segundos.",
+    "Elegir kilómetros o millas y luego descargar la tabla de parciales o copiarla."
+  ],
+  "example": "Para terminar 10 km en 50 minutos a ritmo constante, hay que correr cada kilómetro en 5 minutos. El punto de control de los 7 km se alcanza a los 35 minutos.",
+  "faqs": [
+    {
+      "q": "¿Por qué los parciales pueden diferir en un segundo?",
+      "a": "Cada punto de control se redondea a partir del ritmo sin redondear. Así se evita acumular errores de redondeo y el tiempo final coincide con la meta."
+    }
+  ],
+  "ui": {
+    "split": "Parcial",
+    "elapsed": "Tiempo acumulado",
+    "raceGoal": "Meta de carrera",
+    "distanceKm": "Distancia (km)",
+    "goalTime": "Meta (hh:mm:ss)",
+    "splitEvery": "Parcial cada",
+    "oneMile": "1 milla",
+    "targetPace": "Ritmo objetivo",
+    "errorRange": "Usar una distancia de 0.1–500 km y una meta positiva como 00:50:00, con al menos un segundo por cada unidad de parcial.",
+    "raceSplits": "Parciales de la carrera"
+  }
+}

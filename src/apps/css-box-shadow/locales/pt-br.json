@@ -1,0 +1,30 @@
+{
+  "name": "Sombra CSS box-shadow",
+  "title": "Gerador de box-shadow CSS com visualização ao vivo",
+  "summary": "Ajuste uma sombra, copie o CSS ou compartilhe suas configurações.",
+  "description": "Crie um box-shadow CSS com visualização ao vivo. Ajuste deslocamentos, desfoque, propagação, cor e opacidade e copie a regra ou um link de configurações.",
+  "keywords": "folha de estilo design interface ui desfoque inset cor sombra css gerador box-shadow",
+  "steps": [
+    "Defina o deslocamento horizontal e vertical em pixels.",
+    "Ajuste o desfoque, a propagação, a cor e a opacidade. Marque Inset (sombra interna) para criar uma sombra interna.",
+    "Copie a declaração CSS ou envie o link de configurações a um colaborador."
+  ],
+  "example": "Um deslocamento horizontal de 0 px, um deslocamento vertical de 12 px e um desfoque de 28 px centralizam uma sombra suave abaixo do elemento.",
+  "faqs": [
+    {
+      "q": "O que há em um link de configurações?",
+      "a": "A parte depois de # armazena os seis valores dos controles deslizantes e da cor, além da opção inset. Qualquer pessoa que abrir o link pode ver ou alterar esses valores."
+    }
+  ],
+  "ui": {
+    "x": "Horizontal",
+    "y": "Vertical",
+    "blur": "Desfoque",
+    "spread": "Propagação",
+    "alpha": "Opacidade",
+    "invalidLink": "Link de configurações inválido. Exibindo os valores padrão.",
+    "color": "Cor",
+    "inset": "Inset (sombra interna)",
+    "copyCss": "Copiar CSS"
+  }
+}

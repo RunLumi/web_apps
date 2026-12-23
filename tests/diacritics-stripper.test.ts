@@ -102,6 +102,26 @@ describe('diacritics-stripper', () => {
     assert.equal(res.output, 'Ha Noi Y');
   });
 
+  it('keeps Thai, Devanagari and Hangul text exactly as written in plain mode', () => {
+    for (const text of ['ที่ ภาษาไทย', 'हिन्दी', 'कृपया', '한국어 텍스트']) {
+      const res = stripDiacritics(text, defaults);
+      assert.equal(res.output, text);
+      assert.equal(res.changedChars, 0);
+    }
+  });
+
+  it('removes Greek tonos in plain mode and keeps the Greek letters', () => {
+    const greek = stripDiacritics('Ελληνικά ά', defaults);
+    assert.equal(greek.output, 'Ελληνικα α');
+    assert.equal(greek.changedChars, 2);
+  });
+
+  it('removes an accent that has no base letter in plain mode', () => {
+    const res = stripDiacritics('a \u0301b', defaults);
+    assert.equal(res.output, 'a b');
+    assert.equal(res.changedChars, 1);
+  });
+
   it('handles empty input and whitespace-only input', () => {
     const empty = stripDiacritics('', defaults);
     assert.deepEqual(empty, {

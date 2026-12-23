@@ -1,0 +1,33 @@
+{
+  "name": "Équipes aléatoires",
+  "title": "Générateur d’équipes aléatoires pour classes et groupes",
+  "summary": "Mélangez une liste de noms pour former des groupes de taille équilibrée.",
+  "description": "Collez une liste et choisissez le nombre d’équipes. Tirage au sort local, vérification de la taille des groupes et copie du résultat sans enregistrer les noms.",
+  "keywords": "générateur d’équipes aléatoires tirage au sort groupes personnes mélanger répartir classe élèves sport",
+  "steps": [
+    "Saisissez une personne par ligne. Utilisez des libellés différents pour les personnes qui portent le même nom.",
+    "Choisissez de 2 à 50 équipes, sans dépasser le nombre de participants.",
+    "Générez les équipes et copiez le résultat avant de fermer cet onglet."
+  ],
+  "example": "Avec 11 personnes et 3 équipes, deux équipes comptent quatre membres et une en compte trois. Chaque personne apparaît une seule fois.",
+  "faqs": [
+    {
+      "q": "Les équipes sont-elles équilibrées selon le niveau ?",
+      "a": "Le tirage au sort équilibre uniquement les effectifs. Il ne tient pas compte du niveau, du rôle ni des binômes précédents. Les noms répétés comptent comme des entrées distinctes."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Équipe ",
+    "people": "Personnes",
+    "clear": "Effacer",
+    "tryExample": "Essayer un exemple",
+    "onePerLine": "Un nom par ligne",
+    "repeatedNotice": "Les noms répétés sont comptés séparément.",
+    "numberOfTeams": "Nombre d’équipes",
+    "errorRange": "Indiquez 2–1 000 personnes et 2–50 équipes. Chaque équipe doit compter au moins une personne.",
+    "shuffleAgain": "Mélanger à nouveau",
+    "generateTeams": "Générer les équipes",
+    "teamsHeading": "Équipes",
+    "emptyNote": "Saisissez des noms ou essayez l’exemple. Rien n’est enregistré lorsque vous fermez cet onglet."
+  }
+}

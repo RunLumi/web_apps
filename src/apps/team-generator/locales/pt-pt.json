@@ -1,0 +1,33 @@
+{
+  "name": "Equipas aleatórias",
+  "title": "Gerador de equipas aleatórias para turmas e grupos",
+  "summary": "Baralhe uma lista de nomes e forme grupos de tamanho equilibrado.",
+  "description": "Cole a lista de nomes e escolha quantas equipas quer. Faça o sorteio no seu dispositivo, verifique o tamanho dos grupos e copie sem guardar os nomes.",
+  "keywords": "gerador de equipas aleatórias sorteio de grupos pessoas baralhar dividir turma alunos desporto",
+  "steps": [
+    "Introduza uma pessoa por linha. Use identificações diferentes para pessoas com o mesmo nome.",
+    "Escolha entre 2 e 50 equipas, até ao número de participantes.",
+    "Gere as equipas e copie o resultado antes de fechar este separador."
+  ],
+  "example": "Com 11 pessoas e 3 equipas, duas equipas ficam com quatro elementos e uma fica com três. Cada pessoa aparece uma única vez.",
+  "faqs": [
+    {
+      "q": "As equipas são equilibradas por nível de competência?",
+      "a": "O sorteio equilibra apenas o número de pessoas. Ignora a competência, a função e os pares anteriores. Os nomes repetidos contam como entradas separadas."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Equipa ",
+    "people": "Pessoas",
+    "clear": "Limpar",
+    "tryExample": "Experimentar exemplo",
+    "onePerLine": "Um nome por linha",
+    "repeatedNotice": "Os nomes repetidos são contados separadamente.",
+    "numberOfTeams": "Número de equipas",
+    "errorRange": "Utilize 2–1000 pessoas e 2–50 equipas. Cada equipa precisa de, pelo menos, uma pessoa.",
+    "shuffleAgain": "Baralhar novamente",
+    "generateTeams": "Gerar equipas",
+    "teamsHeading": "Equipas",
+    "emptyNote": "Introduza nomes ou experimente o exemplo. Nada é guardado quando fechar este separador."
+  }
+}
