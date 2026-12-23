@@ -1,11 +1,11 @@
 {
   "name": "Pildi tihendaja",
-  "title": "Tihenda pilte JPEG- või WebP-vormingus kohapeal",
+  "title": "Tihenda pilte kohapeal JPEG- või WebP-vormingusse",
   "summary": "Muuda foto suurust ja vähenda failimahtu enne jagamist.",
   "description": "Muuda JPEG-, PNG- või WebP-pilt väiksemaks failiks. Reguleeri pikemat külge ja kvaliteeti ning võrdle suurusi enne allalaadimist.",
   "keywords": "jpeg jpg foto pilt pildi maht pildi suurus suuruse muutmine vähenda tihenda png webp teisenda",
   "steps": [
-    "Vali pilt, mis on kuni 20 MB ja 24 megapikslit.",
+    "Vali staatiline pilt, mis on kuni 20 MB ja 24 megapikslit.",
     "Määra pikem külg pikslites ning vali JPEG või WebP.",
     "Vaata eelvaadet ja baitide arvu. Kui uus fail sobib, laadi see alla."
   ],

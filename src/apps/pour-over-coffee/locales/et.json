@@ -1,12 +1,12 @@
 {
   "name": "Pour-over kohv",
   "title": "Pour-over kohvi kalkulaator ja valmistamise taimer",
-  "summary": "Arvuta vesi kaalu järgi ning iga valamise aeg.",
+  "summary": "Arvuta vee kogus kaalu järgi ning iga valamise aeg.",
   "description": "Määra kohvikogus ja vee vahekord, et saada nelja valamisega retsept. Järgi kumuleeruvaid kaalunäite ja kolme minuti pikkust valmistamistaimerit.",
-  "keywords": "taimer valamine v60 filter kohv valmistamine grammid bloom vahekord retsept",
+  "keywords": "taimer valamine v60 filter kohv valmistamine grammid niisutamine bloom vahekord retsept",
   "steps": [
     "Kaalu kuiv kohv ja sisesta kogus grammides.",
-    "Vali grammid vett grammi kohvi kohta. Nulli kaal, kui kohvikeetja on paigas.",
+    "Vali grammid vett grammi kohvi kohta. Nulli kaal, kui kohvitilguti on paigas.",
     "Käivita taimer, kui hakkad vett lisama. Vala, kuni kaal jõuab igale sihtmärgile, ilma kaalu uuesti nullimata."
   ],
   "example": "20 g kohvi korral vahekorras 1:16 kasuta 320 g vett. Kaalul peatu näitudel 60 g, 160 g, 240 g ja 320 g.",

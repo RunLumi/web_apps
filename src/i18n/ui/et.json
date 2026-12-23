@@ -21,7 +21,7 @@
     },
     "privacyDialog": {
       "title": "Mis jääb siia?",
-      "p1": "Sinu failid, tekst ja arvutused jäävad sellesse vahelehte. Lumi edastab lehed Cloudflare’i kaudu. Lehe laadimisel saadetakse tavalised veebipäringud, sealhulgas sinu IP-aadress ja lehe tee. Iga /webapps/ leht kasutab külastuste lugemiseks Google Analyticsit, välja arvatud juhul, kui sinu brauser annab märku Global Privacy Controlist (GPC) või Do Not Trackist (DNT). Analüütikas ei salvestata lehe aadressi päringu- ega fragmendiväärtusi. Google võib kasutada küpsiseid ning töödelda seadme- ja kasutusandmeid.",
+      "p1": "Sinu failid, tekst ja arvutused jäävad sellesse vahelehte. Lumi edastab lehed Cloudflare’i kaudu. Lehe laadimisel saadetakse tavalised veebipäringud, sealhulgas sinu IP-aadress ja lehe tee. Iga /webapps/ leht kasutab külastuste loendamiseks Google Analyticsit, välja arvatud juhul, kui sinu brauser annab märku Global Privacy Controlist (GPC) või Do Not Trackist (DNT). Analüütikasse saadetavatest lehe aadressidest jäetakse päringu- ja fragmendiväärtused välja. Google võib kasutada küpsiseid ning töödelda seadme- ja kasutusandmeid.",
       "p2": "Kohalikku salvestusruumi kasutavad ainult salvestatud rakenduste ID-d ja paigutuse eelistus. Neid saab kustutada, eemaldades järjehoidjad ja lähtestades vaate või tühjendades saidi andmed. Selle domeeni teised lehed kasutavad sama brauseri salvestusruumi.",
       "p3": "Jagatud seadete link sisaldab kuvatud seadeid. Igaüks, kellel see link on, saab need lugeda. Lõikelauale kopeeritud tekst ja allalaadimised jäävad sinu kontrolli alla."
     }
@@ -83,10 +83,10 @@
     "saveError": "Salvestamine ei õnnestunud. Kontrolli oma brauseri salvestusruumi seadeid."
   },
   "footer": {
-    "tagline": "Privaatsed, esmalt kohalikud brauseritööriistad, mis töötavad otse sinu vahelehel. Registreerumist ega failide üleslaadimist pole vaja.",
+    "tagline": "Privaatsed ja kohalikud brauseritööriistad, mis töötavad otse sinu vahelehel. Registreerumist ega failide üleslaadimist pole vaja.",
     "toolsLabel": "tööriista",
     "languagesCountLabel": "keelt",
-    "localOnly": "Esmalt kohalik",
+    "localOnly": "Kohalik esmajoones",
     "categoriesHeading": "Kategooriad",
     "popularHeading": "Esiletõstetud tööriistad",
     "resourcesHeading": "Ressursid",
@@ -94,7 +94,7 @@
     "moreLanguages": "Veel keeli",
     "sitemap": "Saidikaart",
     "localeSitemap": "Keele saidikaart",
-    "lastBuilt": "Viimane versioon",
+    "lastBuilt": "Viimati koostatud",
     "copyright": "Lumi veebirakendused"
   }
 }

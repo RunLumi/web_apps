@@ -30,7 +30,7 @@
   "text": {
     "name": "Tekst ja kirjutamine",
     "h1": "Tekst ja kirjutamine",
-    "title": "Tasuta tekstitööriistad, vormindamine ja kirjutamine",
+    "title": "Tasuta teksti vormindus- ja kirjutustööriistad",
     "summary": "Loenda, puhasta, võrdle ja vorminda teksti kohapeal. Saidianalüütika loeb lehevisiite, mitte tööriistade sisu.",
     "description": "Analüüsi, puhasta, võrdle ja teisenda lihtteksti ning Markdowni otse oma brauseris."
   },
@@ -38,7 +38,7 @@
     "name": "Arendaja ja andmed",
     "h1": "Arendaja ja andmed",
     "title": "Brauseritööriistad arendajatele ja andmetöötlusele",
-    "summary": "Teisenda JSON CSV-ks, vorminda andmeid ja testi mustreid kohapeal.",
+    "summary": "Teisenda JSON CSV-ks, vorminda andmeid ja testi regulaaravaldisi kohapeal.",
     "description": "Teisenda struktureeritud andmeid, nagu JSON ja CSV, kodeeri väärtusi ja silu arendajavorminguid privaatselt selles vahelehes."
   },
   "design": {
@@ -52,7 +52,7 @@
     "name": "Kalkulaatorid ja matemaatika",
     "h1": "Kalkulaatorid ja matemaatika",
     "title": "Tasuta kalkulaatorid ja vahedaegade planeerijad",
-    "summary": "Planeeri jooksu vahedaegu, rahaasju ja igapäevaseid arvutusi selgete valemitega.",
+    "summary": "Planeeri jooksu vahedaegu, rahandust ja igapäevaseid arvutusi selgete valemitega.",
     "description": "Arvuta jooksu tempot ja vahedaegu, protsente ning praktilisi arve kohapeal läbipaistvate valemitega."
   },
   "converters": {

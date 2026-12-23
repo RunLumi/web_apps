@@ -1,19 +1,19 @@
 {
-  "name": "Subtiitrite nihutaja",
-  "title": "Nihuta SRT-subtiitrite ajastust ja paranda ajatriivi",
-  "summary": "Nihuta iga subtiitrit varasemaks või hilisemaks või paranda lineaarne triiv kahe sünkroonimispunktiga.",
-  "description": "Paranda SRT-subtiitrite püsiv viivitus või järkjärguline triiv. Vaata uusi algus- ja lõppaegu eelvaates ning laadi sünkroonitud subtiitrid alla.",
-  "keywords": "srt subtiitrid sünkroonimine nihe viivitus ettepoole triiv kaadrisagedus ajastus filmid",
+  "name": "Subtiitrite sünkroonija",
+  "title": "Nihuta SRT-subtiitreid ja paranda sünkroonimist",
+  "summary": "Nihuta iga subtiitrit varem või hiljem või paranda lineaarne ajastusviga kahe sünkroonimispunktiga.",
+  "description": "Paranda SRT-subtiitrite püsiv viivitus või järkjärguline ajastusviga. Vaata uusi algus- ja lõppaegu eelvaates ning laadi sünkroonitud subtiitrid alla.",
+  "keywords": "srt subtiitrid sünkroonimine nihe viivitus ettepoole triiv ajastusviga kaadrisagedus ajastus filmid",
   "steps": [
     "Ava kuni 1 MB suurune UTF-8 SRT-fail või kleebi selle sisu.",
-    "Vali Püsiv nihe, et sisestada millisekundid, või Kahepunktiline triiv, et joondada varajane ja hiline subtiitri ajatempel videoga.",
+    "Vali Püsiv nihe, et sisestada millisekundid, või Kahepunktiline sünkroonimine, et joondada varajane ja hiline subtiitri ajatempel videoga.",
     "Vaata üle eemaldatud või lühendatud subtiitrikirjed, laadi SRT alla ja kontrolli seda videoga."
   ],
-  "example": "Kui kirje algab ajal 00:00:03,250, kuid kõne algab ajal 00:00:02,500, sisesta −750 ms. Järkjärgulise triivi korral (näiteks 24 kuni 25 kaadrit sekundis) lülitu režiimile Kahepunktiline triiv ja joonda kaks kirjet alguse ja lõpu lähedal.",
+  "example": "Kui kirje algab ajal 00:00:03,250, kuid kõne algab ajal 00:00:02,500, sisesta −750 ms. Järkjärgulise ajastusvea korral (näiteks 24 kuni 25 kaadrit sekundis) lülitu režiimile Kahepunktiline sünkroonimine ja joonda kaks kirjet alguse ja lõpu lähedal.",
   "faqs": [
     {
       "q": "Mis juhtub, kui subtiitri aeg läheb alla nulli?",
-      "a": "Nullit ületav kirje algab nullist. Kirjed, mis lõppevad nulli või enne seda, jäetakse välja ja loetakse kokku. Ajast aja kasvava viivituse parandamiseks kasuta režiimi Kahepunktiline triiv."
+      "a": "Nullit ületav kirje algab nullist. Kirjed, mis lõppevad nulli või enne seda, jäetakse välja ja loendatakse. Ajapikku kasvava viivituse parandamiseks kasuta režiimi Kahepunktiline sünkroonimine."
     }
   ],
   "ui": {
@@ -30,7 +30,7 @@
     "subtitleText": "Subtiitri tekst",
     "modeLabel": "Sünkroonimisrežiim",
     "modeOffset": "Püsiv nihe",
-    "modeDrift": "Kahepunktiline triiv",
+    "modeDrift": "Kahepunktiline sünkroonimine",
     "offsetLabel": "Nihe (ms)",
     "syncSource1": "1. kirje subtiitri aeg",
     "syncTarget1": "1. kirje videoaeg",
