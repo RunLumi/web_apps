@@ -25,7 +25,7 @@
     "guardFormulas": "Protektahan laban sa mga formula ng spreadsheet",
     "previewHeading": "Preview ng CSV",
     "errorLimit": "Limit: 2 MB, 20,000 na row, 200 na column, 250,000 na cell at 32 na antas ng nesting.",
-    "errorShape": "Gumamit ng mga record na may kahit isang column at mga numerong may hangganan.",
+    "errorShape": "Gumamit ng mga record na may kahit isang column at mga finite na numero.",
     "errorWorker": "Hindi masimulan ng browser ang converter. I-reload at subukan muli.",
     "errorInvalid": "Hindi valid na JSON. Suriin ang mga quote, kuwit at bracket.",
     "rows": "Mga row",

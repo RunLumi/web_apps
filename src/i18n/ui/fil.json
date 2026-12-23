@@ -84,9 +84,9 @@
   },
   "footer": {
     "tagline": "Pribado at local-first na mga tool sa browser na tumatakbo mismo sa iyong tab. Walang sign-up at walang pag-upload ng file.",
-    "toolsLabel": "kasangkapan",
-    "languagesCountLabel": "wika",
-    "localOnly": "Lokal muna",
+    "toolsLabel": "na kasangkapan",
+    "languagesCountLabel": "na wika",
+    "localOnly": "Lokal na proseso",
     "categoriesHeading": "Mga kategorya",
     "popularHeading": "Mga itinatampok na tool",
     "resourcesHeading": "Mga mapagkukunan",

@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Mag-a-alarm ba ito?",
-      "a": "Tahimik ang timer na ito. Ginagamit nito ang orasan para makahabol kapag bumalik ka sa background tab. Kapag isinara o nire-reload ang pahina, nabubura ang sesyon."
+      "a": "Tahimik ang timer na ito. Ginagamit nito ang orasan para makahabol kapag bumalik ka sa background tab. Kapag isinara o ni-reload ang pahina, nabubura ang sesyon."
     }
   ],
   "ui": {
@@ -22,7 +22,7 @@
     "break": "Pahinga",
     "min": "minuto",
     "timesUp": "Tapos na ang oras",
-    "errorRange": "Gumamit ng 1 hanggang 180 buong minuto.",
+    "errorRange": "Gumamit ng buong minuto mula 1 hanggang 180.",
     "note": "Tahimik na countdown. Panatilihing bukas ang tab na ito. I-reset para baguhin ang tumatakbong interval.",
     "switchToFocus": "Lumipat sa pokus",
     "switchToBreak": "Lumipat sa pahinga"

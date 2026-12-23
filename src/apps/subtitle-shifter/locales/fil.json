@@ -2,11 +2,11 @@
   "name": "Pang-shift ng subtitle",
   "title": "I-shift ang timing ng SRT subtitle at ayusin ang drift",
   "summary": "Ilipat ang bawat subtitle nang mas maaga o mas huli, o ayusin ang linear na drift gamit ang dalawang sync point.",
-  "description": "Ayusin ang pare-parehong delay o unti-unting drift ng subtitle sa SRT file. Tingnan ang bagong oras, saka i-download ang naka-sync na subtitle.",
+  "description": "Ayusin ang pare-parehong delay o unti-unting drift sa SRT file. Tingnan ang bagong oras ng simula at katapusan, saka i-download ang naka-sync na subtitle.",
   "keywords": "srt captions sync offset delay advance drift framerate subtitles timing pelikula movies subtitle sync",
   "steps": [
     "Buksan ang UTF-8 na SRT file na hanggang 1 MB o i-paste ang laman nito.",
-    "Piliin ang Pare-parehong offset para maglagay ng millisecond, o ang Drift sa dalawang punto para i-align ang isang maagang at isang huling timestamp ng subtitle sa video.",
+    "Piliin ang Pare-parehong offset para maglagay ng millisecond, o ang Drift sa dalawang punto para i-align ang isang timestamp malapit sa simula at isa malapit sa dulo ng subtitle sa video.",
     "Suriin ang anumang inalis o pinaikling cue, i-download ang SRT at tingnan ito kasama ang video."
   ],
   "example": "Kung nagsisimula ang isang cue sa 00:00:03,250 pero nagsisimula ang pagsasalita sa 00:00:02,500, maglagay ng −750 ms. Para sa unti-unting drift (tulad ng 24 papuntang 25 fps), lumipat sa drift sa dalawang punto at i-align ang dalawang cue malapit sa simula at dulo.",
@@ -31,7 +31,7 @@
     "modeLabel": "Uri ng sync",
     "modeOffset": "Pare-parehong offset",
     "modeDrift": "Drift sa dalawang punto",
-    "offsetLabel": "Agwat (ms)",
+    "offsetLabel": "Halaga ng offset (ms)",
     "syncSource1": "Oras ng subtitle ng cue 1",
     "syncTarget1": "Oras ng video ng cue 1",
     "syncSource2": "Oras ng subtitle ng cue 2",

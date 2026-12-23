@@ -2,7 +2,7 @@
   "name": "Pang-compress ng larawan",
   "title": "I-compress ang larawan sa JPEG o WebP nang lokal",
   "summary": "I-resize ang litrato at paliitin ang laki ng file bago ibahagi.",
-  "description": "Gawing mas maliit na file ang larawang JPEG, PNG o WebP. Ayusin ang pinakamahabang gilid at kalidad, pagkatapos ihambing ang mga laki bago mag-download.",
+  "description": "Gawing mas maliit na file ang larawang JPEG, PNG o WebP. Ayusin ang pinakamahabang gilid at kalidad, saka ihambing ang mga laki bago mag-download.",
   "keywords": "jpeg to jpg larawan litrato laki ng file resize paliitin png webp convert compress image photo",
   "steps": [
     "Pumili ng static na larawan na hanggang 20 MB at 24 megapixel.",
@@ -27,7 +27,7 @@
     "longestSide": "Pinakamahabang gilid (px)",
     "output": "Resulta",
     "quality": "Kalidad",
-    "preview": "Tingnan",
+    "preview": "Paunang tingin",
     "outputAlt": "Preview ng output",
     "noSaving": "Walang natipid sa laki",
     "downloadImage": "I-download ang larawan",
