@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { recipe } from '../src/apps/pour-over-coffee/recipe.ts';
@@ -32,4 +33,10 @@ test('half-step ratios print with the locale decimal separator', () => {
   assert.equal(formatNumber('it', 16.5, { maximumFractionDigits: 1 }), '16,5');
   assert.equal(formatNumber('en', 16.5, { maximumFractionDigits: 1 }), '16.5');
   assert.equal(formatNumber('it', 16, { maximumFractionDigits: 1 }), '16');
+});
+
+test('the active pour row is announced as the current step, not only highlighted', () => {
+  // The highlight class only paints the row; aria-current tells assistive technology which pour is current.
+  const app = readFileSync(new URL('../src/apps/pour-over-coffee/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /aria-current=\{!clock\.done && i === index \? 'step' : undefined\}/);
 });

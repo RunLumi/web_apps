@@ -3,7 +3,7 @@ import { IconDownload, IconPhotoUp } from '@tabler/icons-react';
 import { Range } from '../../components/Controls';
 import { formatBytes } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
-import { imageDimensions, isLongestSide, savingLabel } from './logic';
+import { fitSize, imageDimensions, isLongestSide, savingLabel } from './logic';
 
 type Result = { url: string; bytes: number; width: number; height: number; original: string };
 
@@ -52,10 +52,10 @@ export default function App({ lang, ui }: AppProps) {
         const original = bmp.width + ' × ' + bmp.height;
         tooLarge = bmp.width * bmp.height > maxPixels;
         if (tooLarge) throw new Error();
-        const scale = Math.min(1, +edge / Math.max(bmp.width, bmp.height));
+        const { width, height } = fitSize(bmp.width, bmp.height, +edge);
         const canvas = document.createElement('canvas');
-        const width = (canvas.width = Math.max(1, Math.round(bmp.width * scale)));
-        const height = (canvas.height = Math.max(1, Math.round(bmp.height * scale)));
+        canvas.width = width;
+        canvas.height = height;
         const ctx = canvas.getContext('2d')!;
         if (format === 'jpeg') {
           ctx.fillStyle = '#fff';

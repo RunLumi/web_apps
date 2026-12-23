@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { convert } from '../src/apps/json-to-csv/convert.ts';
@@ -120,4 +121,25 @@ test('array nesting inside a value counts toward the 32-level limit', () => {
 test('input too deep for the parser reports the limit instead of invalid JSON', () => {
   const deep = '[{"a": ' + '['.repeat(50_000) + ']'.repeat(50_000) + '}]';
   assert.throws(() => convert(deep), /limit/);
+});
+
+test('the English worked example produces the two columns and the single list cell it describes', () => {
+  const en = JSON.parse(
+    readFileSync(new URL('../src/apps/json-to-csv/locales/en.json', import.meta.url), 'utf8'),
+  );
+  const object = '{"city":{"name":"Huế"},"days":[1,2]}';
+  assert.ok(en.example.includes(object), 'the English example quotes this object');
+  const out = convert(object);
+  assert.equal(out.rows, 1);
+  assert.equal(out.columns, 2);
+  assert.equal(out.csv, '"city.name","days"\r\n"Huế","[1,2]"');
+});
+
+test('every translated example quotes the same JSON object, so its columns can be checked', () => {
+  const dir = new URL('../src/apps/json-to-csv/locales/', import.meta.url);
+  const object = '{"city":{"name":"Huế"},"days":[1,2]}';
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const pack = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(pack.example.includes(object), `${file} example keeps the JSON object`);
+  }
 });
