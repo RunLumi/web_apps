@@ -16,7 +16,7 @@
       "a": "Raw charset-pool entropy (length × log₂(pool size)) assumes every character was chosen purely at random, which wildly overestimates human patterns like \"password123\" or \"Summer2024!\". Our effective entropy subtracts realistic penalties for common breached words, leet substitutions, keyboard walks, straight sequences, repeats, years, and short length. Average crack time is modeled as 2^(H − 1) ÷ guesses/sec."
     },
     {
-      "q": "Why does an offline fast GPU crack passwords billions of times faster than bcrypt or Argon2?",
+      "q": "Why does an offline fast GPU crack passwords millions of times faster than bcrypt or Argon2?",
       "a": "When a database leaks, attackers can test guesses offline at their own hardware speed. Fast hashes like SHA-256 or NTLM allow GPU rigs to reach roughly 100 billion (10¹¹) guesses per second, whereas memory-hard, intentionally slow password hashes like Argon2 or bcrypt limit attacks to roughly 10,000 guesses per second (or fewer) on comparable hardware."
     },
     {

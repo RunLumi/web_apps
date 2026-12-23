@@ -16,7 +16,7 @@
       "a": "Die rohe Entropie des Zeichenpools (Länge × log₂(Poolgröße)) geht davon aus, dass jedes Zeichen rein zufällig gewählt wurde. Dadurch werden menschliche Muster wie „password123“ oder „Summer2024!“ stark überschätzt. Die effektive Entropie zieht realistische Abzüge ab, etwa für häufige, geleakte Wörter, Leet-Ersetzungen, Tastaturmuster, einfache Zeichenfolgen, Wiederholungen, Jahreszahlen und kurze Länge. Die durchschnittliche Knackzeit wird als 2^(H − 1) ÷ Versuche pro Sekunde modelliert."
     },
     {
-      "q": "Warum knackt eine schnelle GPU Passwörter offline Milliarden Mal schneller als bcrypt oder Argon2?",
+      "q": "Warum knackt eine schnelle GPU Passwörter offline Millionen Mal schneller als bcrypt oder Argon2?",
       "a": "Wenn eine Datenbank geleakt wird, können Angreifer Vermutungen offline mit der Geschwindigkeit ihrer eigenen Hardware testen. Schnelle Hashes wie SHA-256 oder NTLM erlauben GPU-Systemen etwa 100 Milliarden (10¹¹) Versuche pro Sekunde. Speicherintensive, absichtlich langsame Passwort-Hashes wie Argon2 oder bcrypt begrenzen Angriffe dagegen auf etwa 10.000 Versuche pro Sekunde (oder weniger) mit vergleichbarer Hardware."
     },
     {

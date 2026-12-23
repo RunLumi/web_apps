@@ -149,3 +149,28 @@ test('rejects inputs exceeding MAX_PASSWORD_LENGTH', () => {
   assert.equal(exact.length, MAX_PASSWORD_LENGTH);
   assert.equal(exact.tier, 'very-strong');
 });
+
+test('an emoji counts as one character, so its entropy is per character, not per UTF-16 unit', () => {
+  // Four emoji are four characters (each one is two UTF-16 units). The Unicode pool is 64,
+  // so the raw estimate is 4 × log2(64) = 24 bits, not 8 × log2(64) = 48 bits.
+  const res = analyzePassword('😀😀😀😀');
+  assert.equal(res.length, 4);
+  assert.equal(res.poolSize, 64);
+  assert.ok(Math.abs(res.rawEntropyBits - 24) < 1e-9);
+  assert.ok(res.penalties.some((p) => p.code === 'short-length'));
+  assert.ok(res.penalties.some((p) => p.code === 'repeated-chars'));
+});
+
+test('a repeated-pattern detail is made of whole characters', () => {
+  const res = analyzePassword('😀a😀a');
+  const repeated = res.penalties.find((p) => p.code === 'repeated-pattern');
+  assert.ok(repeated);
+  assert.equal(repeated.detail, '😀a');
+  assert.equal(Array.from(repeated.detail ?? '').join(''), repeated.detail);
+});
+
+test('ASCII passwords keep their length and entropy', () => {
+  const res = analyzePassword('Abcd1234!');
+  assert.equal(res.length, 9);
+  assert.ok(Math.abs(res.rawEntropyBits - 9 * Math.log2(94)) < 1e-9);
+});

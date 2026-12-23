@@ -16,7 +16,7 @@
       "a": "Entropy thô (độ dài × log₂(kích thước tập ký tự)) giả định mọi ký tự đều được chọn hoàn toàn ngẫu nhiên, nên thường đánh giá quá cao những mẫu quen thuộc như \"password123\" hay \"Summer2024!\". Entropy thực tế sẽ trừ điểm các mật khẩu từng rò rỉ, kiểu thay thế leet, dãy phím liên tiếp, ký tự lặp lại, năm và độ dài ngắn. Thời gian bẻ khóa trung bình được tính bằng 2^(H − 1) ÷ số lần thử/giây."
     },
     {
-      "q": "Vì sao tấn công ngoại tuyến bằng GPU nhanh hơn hàng tỷ lần so với bcrypt hoặc Argon2?",
+      "q": "Vì sao tấn công ngoại tuyến bằng GPU nhanh hơn hàng triệu lần so với bcrypt hoặc Argon2?",
       "a": "Khi cơ sở dữ liệu bị rò rỉ, kẻ tấn công có thể thử đoán ngoại tuyến bằng phần cứng của riêng họ. Các hàm băm nhanh như SHA-256 hay NTLM cho phép dàn GPU thử khoảng 100 tỷ (10¹¹) lần mỗi giây, trong khi hàm băm mật khẩu chậm có chủ đích như Argon2 hoặc bcrypt giới hạn tốc độ xuống khoảng 10.000 lần mỗi giây (hoặc thấp hơn) trên cùng mức phần cứng."
     },
     {
