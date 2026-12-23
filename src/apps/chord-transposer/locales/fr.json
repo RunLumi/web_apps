@@ -1,0 +1,54 @@
+{
+  "name": "Transposeur d'accords",
+  "title": "Transposer les accords d'une chanson en demi-tons",
+  "summary": "Changez en quelques secondes la tonalité de vos feuilles d'accords pour guitare ou piano.",
+  "description": "Transposez paroles avec accords et formats ChordPro en demi-tons, choisissez dièses ou bémols, conservez l'espacement et obtenez la case du capodastre conseillée.",
+  "keywords": "transposeur accords transposer guitare accords demi-tons capodastre chordpro dièses bémols changement tonalité",
+  "steps": [
+    "Collez des paroles avec accords ou une feuille ChordPro dans la zone de saisie.",
+    "Utilisez les boutons de demi-ton ou le curseur (−11 à +11) et choisissez automatique, dièses ou bémols.",
+    "Vérifiez la suggestion de capodastre et la liste des accords distincts, puis copiez ou téléchargez la feuille transposée."
+  ],
+  "example": "Transposer G, D/F#, Em7 et C de +2 demi-tons donne A, E/G#, F#m7 et D. Transposer vers le bas de −2 demi-tons suggère de placer le capodastre sur la case 2 pour conserver la tonalité d'origine.",
+  "faqs": [
+    {
+      "q": "Comment fonctionne la suggestion de capodastre\u00a0?",
+      "a": "Si un morceau est trop aigu ou comporte des accords barrés difficiles, transposez les formes d'accords vers le bas de N demi-tons et placez le capodastre sur la case N. Par exemple, une transposition de −2 demi-tons conduit à placer le capodastre sur la case 2, pour que les formes sonnent dans la tonalité d'origine."
+    },
+    {
+      "q": "Quand choisir les dièses (#) ou les bémols (b)\u00a0?",
+      "a": "Le mode automatique garde l'écriture en bémols pour les accords avec bémol et lors des transpositions vers le bas, et l'écriture en dièses lors des transpositions vers le haut. Choisissez Dièses ou Bémols si votre tonalité cible préfère une notation, par exemple Bb plutôt que A#."
+    },
+    {
+      "q": "Les paroles et l'espacement des colonnes sont-ils conservés\u00a0?",
+      "a": "Oui. Les lignes de paroles ordinaires et les titres de section, comme [Verse 1], restent intacts. Les lignes ne contenant que des accords ajustent automatiquement les espaces lorsque les noms d'accords s'allongent ou raccourcissent, afin que les accords restent alignés au-dessus des bonnes syllabes."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Saisie de la feuille d'accords",
+    "clear": "Effacer",
+    "loadExample": "Charger l'exemple",
+    "placeholder": "Collez des lignes d'accords au-dessus des paroles ou du format [G]ChordPro [D/F#]paroles ici...",
+    "sampleLyric1": "Grâce infinie, quel son si doux",
+    "sampleLyric2": "J'étais ",
+    "sampleLyric3": "perdu, mais ",
+    "sampleLyric4": "maintenant je suis ",
+    "sampleLyric5": "retrouvé",
+    "semitonesLabel": "Demi-tons",
+    "semitonesUnit": "demi-tons",
+    "stepAriaPrefix": "Transposer",
+    "resetShiftAria": "Remettre la transposition à 0 demi-ton",
+    "accidentalLabel": "Écriture des altérations",
+    "accidentalAuto": "Automatique (selon le sens de la transposition)",
+    "accidentalSharps": "Dièses (#)",
+    "accidentalFlats": "Bémols (b)",
+    "outputHeading": "Feuille d'accords transposée",
+    "shiftSummaryLabel": "Transposition\u00a0:",
+    "capoLabel": "Capodastre, case",
+    "capoNone": "Aucun capodastre nécessaire",
+    "chordsChangedLabel": "accords transposés",
+    "uniqueChordsHeading": "Accords distincts",
+    "emptyPrompt": "Saisissez ou collez une feuille d'accords à gauche pour la transposer.",
+    "errorLimit": "Le texte dépasse la limite de 200\u00a0000 caractères."
+  }
+}

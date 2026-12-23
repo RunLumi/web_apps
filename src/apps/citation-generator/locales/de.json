@@ -1,0 +1,81 @@
+{
+  "name": "Zitatgenerator APA / MLA / Chicago",
+  "title": "Zitatgenerator für APA, MLA und Chicago mit BibTeX-Export",
+  "summary": "Formatiert Websites, Bücher und Zeitschriftenartikel als Zitate nach APA 7, MLA 9, Chicago 17 und BibTeX.",
+  "description": "Erstellt Zitate im Browser nach APA 7, MLA 9, Chicago 17 und BibTeX. Bis zu fünf Autoren eingeben, Textzitate prüfen, Literaturverzeichnis kopieren oder herunterladen.",
+  "keywords": "zitatgenerator apa 7 mla 9 chicago 17 bibtex literaturverzeichnis quellenangaben zitate erstellen",
+  "steps": [
+    "Quellentyp wählen (Website, Buch oder Zeitschriftenartikel) und bis zu fünf Autoren mit Vor- und Nachnamen eingeben.",
+    "Titel, Name der Website, Reihe oder Zeitschrift, Erscheinungsdatum, bei Zeitschriften Jahrgang, Heft und Seiten sowie gegebenenfalls URL oder DOI eintragen.",
+    "Zwischen APA 7, MLA 9, Chicago 17 und BibTeX wechseln, um die Literaturangabe und das Zitat im Text zu prüfen, und anschließend kopieren oder herunterladen."
+  ],
+  "example": "Der Zeitschriftenartikel „Structured Prompting for Reliable Code Synthesis“ von Elena Rostova und Marcus Chen aus dem Jahr 2024 im Journal of Applied Computing, vol. 18, no. 4, pp. 210-224 (DOI 10.1145/3601234.3601299) ergibt in APA 7 „Rostova, E., & Chen, M. (2024). Structured Prompting for Reliable Code Synthesis. Journal of Applied Computing, 18(4), 210-224. https://doi.org/10.1145/3601234.3601299“, das Zitat im Text „(Rostova & Chen, 2024)“ und den BibTeX-Schlüssel @article{rostova2024structured}.",
+  "faqs": [
+    {
+      "q": "Wie werden mehrere Autoren in APA 7, MLA 9 und Chicago 17 formatiert?",
+      "a": "APA 7 verwendet Initialen und setzt vor den letzten Autor im Literaturverzeichnis das Et-Zeichen (&); im Text steht bei drei oder mehr Autoren et al. MLA 9 schreibt die Vornamen vollständig aus und verwendet et al. bei drei oder mehr Autoren, sowohl im Eintrag Works Cited als auch im Zitat im Text. Chicago 17 führt im Literaturverzeichnis alle eingegebenen Autoren auf, wobei vor dem letzten 'and' steht."
+    },
+    {
+      "q": "Was passiert, wenn eine Website oder ein Bericht keinen Autor nennt?",
+      "a": "Entfernen Sie die Autorenzeilen oder lassen Sie sie leer. Der Generator stellt den Titel automatisch an den Anfang des Eintrags und verwendet für Zitate im Text nach APA und MLA einen gekürzten Titel."
+    },
+    {
+      "q": "Soll ich einen vollständigen DOI-Link oder nur die DOI-Kennung eingeben?",
+      "a": "Beides funktioniert. Ganz gleich, ob Sie 10.1145/3601234.3601299 oder https://doi.org/10.1145/3601234.3601299 einfügen: Das Tool wandelt die Eingabe für APA, MLA und Chicago in den einheitlichen Link https://doi.org/... um und behält in BibTeX die reine DOI-Kennung bei."
+    }
+  ],
+  "ui": {
+    "formHeading": "Angaben zur Quelle",
+    "loadExample": "Beispiel laden",
+    "clear": "Leeren",
+    "sourceType": "Quellentyp",
+    "typeWebsite": "Website",
+    "typeBook": "Buch",
+    "typeJournal": "Zeitschriftenartikel",
+    "authorsHeading": "Autoren (maximal 5)",
+    "addAuthor": "Autor hinzufügen",
+    "removeAuthor": "Entfernen",
+    "authorFirst": "Vorname",
+    "authorFirstPlaceholder": "Elena",
+    "authorLast": "Nachname",
+    "authorLastPlaceholder": "Rostova",
+    "authorsLimitNote": "Die Höchstzahl von 5 Autoren ist erreicht.",
+    "noAuthorsNote": "Keine Autoren eingetragen: Das Zitat beginnt mit dem Titel.",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Structured Prompting for Reliable Code Synthesis",
+    "containerWebsite": "Name der Website",
+    "containerBook": "Reihe oder Sammelwerk (optional)",
+    "containerJournal": "Name der Zeitschrift",
+    "containerPlaceholderWebsite": "MDN Web Docs",
+    "containerPlaceholderBook": "Informatik-Reihe",
+    "containerPlaceholderJournal": "Journal of Applied Computing",
+    "publisherLabel": "Verlag",
+    "publisherPlaceholder": "MIT Press",
+    "yearLabel": "Jahr",
+    "yearPlaceholder": "2024",
+    "monthDayLabel": "Monat und Tag",
+    "monthDayPlaceholder": "May 14",
+    "volumeLabel": "Jahrgang",
+    "volumePlaceholder": "18",
+    "issueLabel": "Heft",
+    "issuePlaceholder": "4",
+    "pagesLabel": "Seiten",
+    "pagesPlaceholder": "210-224",
+    "urlLabel": "URL",
+    "urlPlaceholder": "https://example.org/article",
+    "doiLabel": "DOI",
+    "doiPlaceholder": "10.1145/3601234.3601299",
+    "accessedDateLabel": "Zugriffsdatum",
+    "accessedDatePlaceholder": "October 12, 2024",
+    "outputHeading": "Formatiertes Zitat",
+    "styleApa": "APA 7",
+    "styleMla": "MLA 9",
+    "styleChicago": "Chicago 17",
+    "styleBibtex": "BibTeX",
+    "referenceLabel": "Eintrag im Literaturverzeichnis",
+    "inTextLabel": "Zitat im Text",
+    "emptyOutput": "Geben Sie einen Quellentitel ein, um Zitate zu erstellen.",
+    "errorMissingTitle": "Für ein Zitat ist ein Titel erforderlich.",
+    "errorInvalidUrl": "Die URL sollte mit http:// oder https:// beginnen."
+  }
+}

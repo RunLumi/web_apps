@@ -1,0 +1,65 @@
+{
+  "name": "Matrice de décision pondérée",
+  "title": "Matrice de décision pondérée\u00a0: évaluez et comparez vos options",
+  "summary": "Notez les options selon des critères pondérés, désignez la gagnante et partagez la matrice via un lien de partage.",
+  "description": "Comparez jusqu’à 8 options selon 10 critères pondérés dans une matrice rapide pour et contre. Obtenez un classement, exportez en CSV ou créez un lien de partage compact.",
+  "keywords": "matrice de décision pondérée pour contre notation classement comparaison csv partage",
+  "steps": [
+    "Ajoutez jusqu’à 10 critères de décision et attribuez à chacun un poids de 1 à 10.",
+    "Saisissez jusqu’à 8 options et notez chaque option de 0 à 10 pour chaque critère.",
+    "Consultez l’option gagnante et les pourcentages, puis copiez le lien de partage ou téléchargez le fichier CSV."
+  ],
+  "example": "En comparant 3 ordinateurs portables selon Rapport qualité-prix (poids 8), Performances (9), Autonomie de la batterie (7) et Portabilité (6), le score maximal est de 300. Ultrabook léger obtient 7, 8, 9 et 10 points, soit 251 / 300 (83,7\u00a0%), devant Économique Plus avec 217 / 300 (72,3\u00a0%) et Station de travail Pro avec 194 / 300 (64,7\u00a0%).",
+  "faqs": [
+    {
+      "q": "Comment le pourcentage du score pondéré est-il calculé\u00a0?",
+      "a": "Chaque note de critère (0–10) est multipliée par son poids (1–10), les résultats sont additionnés pour obtenir le total pondéré, puis ce total est divisé par le total maximal possible (somme des poids × 10) afin d’obtenir un pourcentage."
+    },
+    {
+      "q": "Que se passe-t-il si deux options ont le même total\u00a0?",
+      "a": "Les options à égalité reçoivent le même rang dans le tableau récapitulatif, et la bannière de la meilleure option signale l’égalité au lieu de désigner arbitrairement un seul gagnant."
+    },
+    {
+      "q": "Ma matrice de décision est-elle envoyée quelque part quand je copie un lien\u00a0?",
+      "a": "Non. La matrice entière est encodée dans la partie après le # de votre lien, directement dans votre navigateur, et n’est donc envoyée à aucun serveur."
+    }
+  ],
+  "ui": {
+    "sampleCrit1": "Rapport qualité-prix",
+    "sampleCrit2": "Performances",
+    "sampleCrit3": "Autonomie de la batterie",
+    "sampleCrit4": "Portabilité",
+    "sampleOpt1": "Ultrabook léger",
+    "sampleOpt2": "Station de travail Pro",
+    "sampleOpt3": "Économique Plus",
+    "criteriaHeading": "Critères et pondérations (1–10)",
+    "criteriaCountLabel": "Critères",
+    "addCriterion": "Ajouter un critère",
+    "removeCriterion": "Supprimer le critère",
+    "criterionNameLabel": "Nom du critère",
+    "criterionPlaceholder": "ex.\u00a0: Coût",
+    "weightLabel": "Poids",
+    "newCriterionDefault": "Nouveau critère",
+    "matrixHeading": "Options et notes (0–10)",
+    "matrixHint": "Notez chaque option de 0 (la pire) à 10 (la meilleure) pour chaque critère.",
+    "addOption": "Ajouter une option",
+    "removeOption": "Supprimer l’option",
+    "optionNameLabel": "Nom de l’option",
+    "optionPlaceholder": "ex.\u00a0: Option A",
+    "newOptionDefault": "Nouvelle option",
+    "resultsHeading": "Résultats classés",
+    "winnerLabel": "Meilleur choix",
+    "tiedWinnerLabel": "Ex æquo en 1re place",
+    "rankCol": "Rang",
+    "optionCol": "Option",
+    "scoreCol": "Score pondéré",
+    "pctCol": "Score en\u00a0%",
+    "actionsCol": "Action",
+    "maxScoreMeta": "Maximum possible",
+    "invalidLink": "Lien de partage invalide ou trop long. Affichage de la matrice par défaut.",
+    "emptyNameError": "Chaque critère et chaque option doit avoir un nom (60 caractères maximum).",
+    "labelTooLongError": "Les noms doivent comporter 60 caractères au maximum.",
+    "weightRangeError": "Les poids doivent être des nombres compris entre 1 et 10.",
+    "scoreRangeError": "Les notes doivent être des nombres compris entre 0 et 10."
+  }
+}

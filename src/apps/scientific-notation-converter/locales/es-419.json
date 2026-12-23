@@ -1,0 +1,43 @@
+{
+  "name": "Convertidor de notación científica y cifras significativas",
+  "title": "Convertidor de notación científica, E y cifras significativas",
+  "summary": "Convierte números entre decimal, notación científica, notación E y notación de ingeniería, con conteo y redondeo exactos de cifras significativas.",
+  "description": "Convierte números entre notación E, × 10^ y decimal con cálculo exacto, cuenta sus cifras significativas, redondea de 1 a 15 y copia los resultados.",
+  "keywords": "convertidor notación científica calculadora cifras significativas redondeo notación e notación de ingeniería orden de magnitud notación científica a decimal",
+  "steps": [
+    "Ingresa cualquier número en decimal estándar (0.00450), en notación E (6.022e23) o en formato × 10^ (4.5 × 10^-3), o elige un ejemplo rápido.",
+    "De forma opcional, activa el redondeo a cifras significativas y desliza el control entre 1 y 15 cifras significativas.",
+    "Revisa la notación científica, la notación E, la notación de ingeniería, el decimal estándar, el conteo de cifras significativas y el orden de magnitud, y copia el resultado formateado."
+  ],
+  "example": "Al convertir 0.00450 se cuentan 3 cifras significativas (los ceros a la izquierda se ignoran, pero sí se cuenta el cero final después del punto decimal) y se obtiene 4.50 × 10^-3, 4.50e-3 y, en notación de ingeniería, 4.50 × 10^-3. Al ingresar 299792458 y redondear a 3 cifras significativas se obtiene 3.00 × 10^8 (3.00e8, en notación de ingeniería 300 × 10^6, en decimal 300000000).",
+  "faqs": [
+    {
+      "q": "¿Cómo se cuentan los ceros como cifras significativas?",
+      "a": "Los ceros a la izquierda del primer dígito distinto de cero (como en 0.0045) no son significativos. Los ceros entre dígitos distintos de cero (1005) y los ceros finales después del punto decimal (0.00450 o 120.0) sí lo son. Los ceros finales de un entero sin punto decimal (1200) no son significativos, a menos que se escriba un punto decimal al final (1200.)."
+    },
+    {
+      "q": "¿Cuál es la diferencia entre notación científica y notación de ingeniería?",
+      "a": "La notación científica normaliza la mantisa entre 1 y 10 (por ejemplo, 1.234 × 10^5), mientras que la notación de ingeniería restringe el exponente a un múltiplo de 3 para que la mantisa quede entre 1 y 1000 (123.4 × 10^3). Así coincide directamente con los prefijos del SI, como kilo, mega, mili y micro."
+    },
+    {
+      "q": "¿Cómo maneja el redondeo los acarreos, por ejemplo 9.99 a 2 cifras significativas?",
+      "a": "El redondeo usa aritmética exacta con cadenas decimales y, cuando la cifra queda justo a la mitad, redondea alejándose de cero. Si el redondeo produce un acarreo que supera la cifra principal, como ocurre con 9.99 a 2 cifras significativas, la mantisa pasa a 1.0 y el exponente aumenta en 1, con lo que resulta 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Número o expresión científica",
+    "inputPlaceholder": "Ej.: 0.00450, 6.022e23 o 4.5 × 10^-3",
+    "presetsLabel": "Ejemplos rápidos",
+    "roundToggle": "Redondear a cifras significativas",
+    "targetSigFigsLabel": "Cifras significativas",
+    "resultHeading": "Formatos convertidos",
+    "scientificLabel": "Notación científica",
+    "eNotationLabel": "Notación E",
+    "engineeringLabel": "Notación de ingeniería",
+    "decimalLabel": "Decimal estándar",
+    "sigFigsLabel": "Número de cifras significativas",
+    "orderOfMagnitudeLabel": "Orden de magnitud",
+    "copyENotation": "Copiar notación E",
+    "errorInvalidNumber": "Ingresa un número válido (decimal, notación E o notación × 10^) con un exponente entre ±300."
+  }
+}

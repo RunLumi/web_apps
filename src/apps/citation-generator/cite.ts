@@ -83,11 +83,39 @@ function normalizeDoi(rawDoi: string): string {
   return clean(rawDoi).replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i, '');
 }
 
+// Letters with no Unicode decomposition: NFD cannot reduce them to a base letter, so they
+// are mapped first. Without this, "Łukasiewicz" would lose its first letter in BibTeX keys.
+const NON_DECOMPOSING_LETTERS: Record<string, string> = {
+  đ: 'd',
+  Đ: 'D',
+  ð: 'd',
+  Ð: 'D',
+  ħ: 'h',
+  Ħ: 'H',
+  ı: 'i',
+  ł: 'l',
+  Ł: 'L',
+  ŋ: 'n',
+  Ŋ: 'N',
+  ø: 'o',
+  Ø: 'O',
+  œ: 'oe',
+  Œ: 'OE',
+  æ: 'ae',
+  Æ: 'AE',
+  ß: 'ss',
+  ẞ: 'SS',
+  þ: 'th',
+  Þ: 'TH',
+  ŧ: 't',
+  Ŧ: 'T',
+};
+
 function toAsciiSlug(value: string): string {
   return value
+    .replace(/[đĐðÐħĦıłŁŋŊøØœŒæÆßẞþÞŧŦ]/g, (letter) => NON_DECOMPOSING_LETTERS[letter] ?? letter)
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
-    .replace(/đ/gi, 'd')
     .toLowerCase()
     .replace(/[^a-z0-9]/g, '');
 }

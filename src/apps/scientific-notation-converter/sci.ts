@@ -29,6 +29,10 @@ type ParsedNumber = {
 const MANTISSA_PATTERN = /^([+-])?(?:(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d*))?|\.(\d+))$/;
 const E_NOTATION_PATTERN = /^(.+?)[eE]([+-]?\d+)$/;
 const POW10_NOTATION_PATTERN = /^(.+?)\s*[*xX×]\s*10\^\s*\(?([+-]?\d+)\)?$/;
+// "1,234" and "12,345,678" are thousands groups. Any other comma between digits is a decimal
+// comma, so "3,5" reads as 3.5 and "0,001" as 0.001 (a leading zero never starts a group).
+const THOUSANDS_GROUPS_PATTERN = /^[+-]?[1-9]\d{0,2}(?:,\d{3})+$/;
+const DECIMAL_COMMA_PATTERN = /^[+-]?\d+,\d+$/;
 
 function parseMantissa(rawMantissa: string): {
   sign: '' | '-';
@@ -37,7 +41,9 @@ function parseMantissa(rawMantissa: string): {
   hasDecimalPoint: boolean;
   cleanMantissa: string;
 } | null {
-  const match = MANTISSA_PATTERN.exec(rawMantissa);
+  const isDecimalComma =
+    DECIMAL_COMMA_PATTERN.test(rawMantissa) && !THOUSANDS_GROUPS_PATTERN.test(rawMantissa);
+  const match = MANTISSA_PATTERN.exec(isDecimalComma ? rawMantissa.replace(',', '.') : rawMantissa);
   if (!match) return null;
 
   const sign: '' | '-' = match[1] === '-' ? '-' : '';

@@ -1,0 +1,65 @@
+{
+  "name": "Gewichtete Entscheidungsmatrix",
+  "title": "Gewichtete Entscheidungsmatrix online: Optionen vergleichen",
+  "summary": "Optionen anhand gewichteter Kriterien bewerten, die beste Option ermitteln und die Matrix per Link teilen.",
+  "description": "Vergleichen Sie bis zu 8 Optionen anhand von 10 gewichteten Kriterien in einer schnellen Pro-und-Contra-Matrix. Mit Rangliste, CSV-Export und kompaktem Teilen-Link.",
+  "keywords": "gewichtete entscheidungsmatrix nutzwertanalyse entscheidungshilfe pro contra vergleich rangliste csv teilen",
+  "steps": [
+    "Fügen Sie bis zu 10 Entscheidungskriterien hinzu und weisen Sie jedem ein Gewicht von 1 bis 10 zu.",
+    "Erfassen Sie bis zu 8 Optionen und bewerten Sie jede Option bei jedem Kriterium mit 0 bis 10.",
+    "Prüfen Sie die bestplatzierte Option und die Prozentwerte und kopieren Sie dann den Teilen-Link oder laden Sie die CSV-Datei herunter."
+  ],
+  "example": "Beim Vergleich von 3 Laptops anhand von Preis-Leistung (Gewicht 8), Leistung (9), Akkulaufzeit (7) und Tragbarkeit (6) ergibt sich eine maximale Punktzahl von 300. Leichtes Ultrabook erzielt 7, 8, 9 und 10 Punkte, kommt auf 251 / 300 (83,7\u00a0%) und schlägt Budget Plus mit 217 / 300 (72,3\u00a0%) und Profi-Workstation mit 194 / 300 (64,7\u00a0%).",
+  "faqs": [
+    {
+      "q": "Wie wird der Prozentwert der gewichteten Punktzahl berechnet?",
+      "a": "Jede Kriterienbewertung (0–10) wird mit ihrem Gewicht (1–10) multipliziert, die Ergebnisse werden zur gewichteten Gesamtpunktzahl addiert, und diese Summe wird durch die maximal mögliche Gesamtpunktzahl (Summe der Gewichte × 10) geteilt, um den Prozentwert zu erhalten."
+    },
+    {
+      "q": "Was passiert, wenn zwei Optionen dieselbe Gesamtpunktzahl haben?",
+      "a": "Gleichauf liegende Optionen erhalten in der Übersichtstabelle exakt denselben Rang, und der Hinweis bei der besten Option vermerkt das Unentschieden, statt willkürlich einen einzigen Sieger zu bestimmen."
+    },
+    {
+      "q": "Wird meine Entscheidungsmatrix beim Kopieren eines Links irgendwo hochgeladen?",
+      "a": "Nein. Die gesamte Matrix wird lokal in Ihrem Browser in den Fragmentteil (nach dem #) Ihres Links kodiert, daher wird die Matrix an keinen Server gesendet."
+    }
+  ],
+  "ui": {
+    "sampleCrit1": "Preis-Leistung",
+    "sampleCrit2": "Leistung",
+    "sampleCrit3": "Akkulaufzeit",
+    "sampleCrit4": "Tragbarkeit",
+    "sampleOpt1": "Leichtes Ultrabook",
+    "sampleOpt2": "Profi-Workstation",
+    "sampleOpt3": "Budget Plus",
+    "criteriaHeading": "Kriterien und Gewichtung (1–10)",
+    "criteriaCountLabel": "Kriterien",
+    "addCriterion": "Kriterium hinzufügen",
+    "removeCriterion": "Kriterium entfernen",
+    "criterionNameLabel": "Name des Kriteriums",
+    "criterionPlaceholder": "z. B. Kosten",
+    "weightLabel": "Gewicht",
+    "newCriterionDefault": "Neues Kriterium",
+    "matrixHeading": "Optionen und Bewertungen (0–10)",
+    "matrixHint": "Bewerten Sie jede Option bei jedem Kriterium von 0 (schlechtester Wert) bis 10 (bester Wert).",
+    "addOption": "Option hinzufügen",
+    "removeOption": "Option entfernen",
+    "optionNameLabel": "Name der Option",
+    "optionPlaceholder": "z. B. Option A",
+    "newOptionDefault": "Neue Option",
+    "resultsHeading": "Rangliste",
+    "winnerLabel": "Beste Option",
+    "tiedWinnerLabel": "Geteilter 1. Platz",
+    "rankCol": "Rang",
+    "optionCol": "Option",
+    "scoreCol": "Gewichtete Punktzahl",
+    "pctCol": "Punktzahl in %",
+    "actionsCol": "Aktion",
+    "maxScoreMeta": "Maximal möglich",
+    "invalidLink": "Der Link ist ungültig oder zu lang. Es wird die Standardmatrix angezeigt.",
+    "emptyNameError": "Jedes Kriterium und jede Option braucht einen Namen (bis zu 60 Zeichen).",
+    "labelTooLongError": "Namen dürfen höchstens 60 Zeichen lang sein.",
+    "weightRangeError": "Gewichte müssen Zahlen zwischen 1 und 10 sein.",
+    "scoreRangeError": "Bewertungen müssen Zahlen zwischen 0 und 10 sein."
+  }
+}

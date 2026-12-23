@@ -1,6 +1,6 @@
 {
   "name": "Matriz de decisión ponderada",
-  "title": "Matriz de decisión ponderada y evaluador de pros y contras (compartible)",
+  "title": "Matriz de decisión ponderada y pros y contras (compartible)",
   "summary": "Califica opciones con criterios ponderados, ordena al ganador y compártelo por URL.",
   "description": "Compara hasta 8 opciones con 10 criterios ponderados en una matriz rápida de pros y contras. Calcula totales ordenados, exporta a CSV o comparte un enlace compacto.",
   "keywords": "matriz de decisión ponderada pros contras evaluador ranking comparación csv compartible",
@@ -21,7 +21,7 @@
     },
     {
       "q": "¿Mi matriz de decisión se sube a algún sitio cuando copio un enlace?",
-      "a": "No. Toda la matriz se codifica localmente en el fragmento # de tu enlace, dentro de tu navegador, así que nada se envía a un servidor."
+      "a": "No. Toda la matriz se codifica localmente en el fragmento # de tu enlace, dentro de tu navegador, así que la matriz nunca se envía a un servidor."
     }
   ],
   "ui": {

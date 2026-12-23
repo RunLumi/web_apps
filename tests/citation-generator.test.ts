@@ -207,6 +207,29 @@ test('normalizes full DOI URLs and sanitizes Unicode BibTeX keys', () => {
   assert.ok(out.bibtex.includes('title = {Vietnamese NLP Benchmarks \\{v2\\}}'));
 });
 
+test('keeps BibTeX keys from losing letters that do not decompose (Ł, Ø, Æ, ß, Þ)', () => {
+  const bibKey = (last: string) => {
+    const out = formatCitations({
+      ...EMPTY_CITATION_INPUT,
+      type: 'book',
+      authors: [{ first: 'Jan', last }],
+      title: 'Elements of Logic',
+      publisher: 'Oxford',
+      year: '1957',
+    });
+    assert.ok(out);
+    return out.bibtex.split('\n')[0];
+  };
+  assert.equal(bibKey('Łukasiewicz'), '@book{lukasiewicz1957elements,');
+  assert.equal(bibKey('Ørsted'), '@book{orsted1957elements,');
+  assert.equal(bibKey('Æsop'), '@book{aesop1957elements,');
+  assert.equal(bibKey('Straße'), '@book{strasse1957elements,');
+  assert.equal(bibKey('Þórðarson'), '@book{thordarson1957elements,');
+  assert.equal(bibKey('Đorđević'), '@book{dordevic1957elements,');
+  // Failure path: a surname with no Latin letters falls back to "anon".
+  assert.equal(bibKey('王'), '@book{anon1957elements,');
+});
+
 test('validates HTTP/HTTPS URLs accurately', () => {
   assert.equal(isValidHttpUrl(''), true);
   assert.equal(isValidHttpUrl('https://example.com/paper'), true);
