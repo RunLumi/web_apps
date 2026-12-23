@@ -295,3 +295,23 @@ test('parseLlmsTxt handles URLs with parentheses, asterisk bullets, and detail b
     },
   ]);
 });
+
+test('reports a titled link without a URL instead of dropping it silently', () => {
+  const result = validateAndFormatLlmsTxt({
+    siteName: 'Demo',
+    summary: '',
+    details: '',
+    sections: [
+      {
+        name: 'Links',
+        links: [
+          { title: 'Pricing', url: '  ', description: 'Plans and limits' },
+          { title: 'Home', url: 'https://example.com', description: '' },
+        ],
+      },
+    ],
+  });
+  assert.deepEqual(result.issues, [{ code: 'invalid-url', detail: 'Pricing' }]);
+  assert.equal(result.linkCount, 1);
+  assert.equal(result.text, '# Demo\n\n## Links\n\n- [Home](https://example.com)');
+});

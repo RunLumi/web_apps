@@ -1,0 +1,66 @@
+{
+  "name": "分數約分與計算機",
+  "title": "分數計算機：約分化簡、帶分數換算與精確四則運算",
+  "summary": "用最大公因數約分、換算帶分數，並進行精確的分數運算。",
+  "description": "將分數約分成最簡分數，在假分數與帶分數之間互相換算，查看小數與百分比，並以 BigInt 精度對分數做精確的加、減、乘、除運算。",
+  "keywords": "分數計算機 分數化簡 約分計算機 帶分數 假分數 互換 分數加減乘除 通分 最大公因數 最小公分母 分數換小數 百分比",
+  "steps": [
+    "選擇「化簡與換算」模式或「加 / 減 / 乘 / 除」模式。",
+    "輸入分子、分母和整數部分（可不填），或點選一個快速範例。",
+    "查看最簡分數、帶分數、小數、百分比、最大公因數與逐步解題過程，然後複製摘要。"
+  ],
+  "example": "化簡 48/64 時，分子和分母同除以最大公因數（GCD = 16），得到 3/4（0.75 或 75%）。把 17/6 換算後得到帶分數 2 5/6。計算 3/4 + 5/6 時使用最小公分母（LCD = 12）：9/12 + 10/12 = 19/12 = 1 7/12。",
+  "faqs": [
+    {
+      "q": "這個計算機如何讓分數運算保持精確？",
+      "a": "所有約分和四則運算都使用 BigInt 整數進行精確計算，支援範圍為 ±1,000,000,000,000，不會產生浮點數捨入誤差。小數和百分比數值四捨五入至小數點後 6 位。像 -2 1/3 這樣的負帶分數也能正確換算為 -7/3。"
+    },
+    {
+      "q": "分數在什麼情況下可以換成帶分數？",
+      "a": "如果假分數分子的絕對值大於分母，而且它的值不是整數，就可以寫成帶分數。例如，17 ÷ 6 = 2 餘 5，所以 17/6 = 2 5/6。"
+    },
+    {
+      "q": "最大公因數（GCD）和最小公分母（LCD）有什麼不同？",
+      "a": "最大公因數（GCD）是能同時整除分子和分母的最大整數，用來將分數約分。最小公分母（LCD）是兩個分數可以共用的最小分母，用於分數的加法和減法。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "計算機模式",
+    "modeSimplify": "化簡與換算",
+    "modeArithmetic": "加 / 減 / 乘 / 除",
+    "presetsLabel": "快速範例",
+    "inputFraction": "分數",
+    "fractionA": "分數 A",
+    "fractionB": "分數 B",
+    "wholeOptional": "整數部分（選填）",
+    "wholePlaceholder": "0",
+    "numerator": "分子",
+    "denominator": "分母",
+    "operator": "運算",
+    "opAdd": "+ 加",
+    "opSub": "− 減",
+    "opMul": "× 乘",
+    "opDiv": "÷ 除",
+    "resultHeading": "結果",
+    "simplifiedFraction": "最簡分數",
+    "mixedNumber": "帶分數",
+    "decimal": "小數",
+    "percentage": "百分比",
+    "gcdLabel": "最大公因數（GCD）",
+    "lcdLabel": "最小公分母（LCD）",
+    "stepsHeading": "逐步解題",
+    "stepConvertMixed": "將帶分數 {raw} 化為假分數 {frac}。",
+    "stepSimplifyGcd": "將 {raw} 的分子和分母同除以最大公因數（GCD = {gcd}），得到 {reduced}。",
+    "stepAlreadyReduced": "{raw} 已經是最簡分數（GCD = 1）。",
+    "stepToMixed": "將假分數 {reduced} 化為帶分數 {mixed}。",
+    "stepCommonDen": "以最小公分母（LCD = {lcd}）將 {a} 和 {b} 通分：{scaledA} {op} {scaledB} = {raw}。",
+    "stepMultiply": "分子乘分子，分母乘分母：{a} × {b} = {raw}。",
+    "stepDivide": "乘以 {b} 的倒數：{a} × {recip} = {raw}。",
+    "stepIntegerNote": "化簡後的值等於整數 {reduced}。",
+    "errorInvalidInteger": "請輸入 ±1,000,000,000,000 範圍內的有效整數。",
+    "errorZeroDen": "分母不能為 0。",
+    "errorDivZero": "不能除以零。",
+    "errorOverflow": "結果超出 1,000,000,000,000 的上限。",
+    "errorMixedSign": "有整數部分時，請將負號加在整數部分，不要加在分數上。"
+  }
+}

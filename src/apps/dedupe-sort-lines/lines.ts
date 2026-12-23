@@ -37,6 +37,20 @@ export type LineResult = {
 
 const MAX_TOP_DUPLICATES = 10;
 
+// "Line length" counts visible characters. A plain .length counts an emoji such as U+1F600 as two
+// UTF-16 units, so grapheme clusters are used when the browser supports Intl.Segmenter.
+const graphemeSegmenter =
+  typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+    : null;
+
+function visibleLength(line: string): number {
+  if (graphemeSegmenter) {
+    return Array.from(graphemeSegmenter.segment(line)).length;
+  }
+  return Array.from(line).length;
+}
+
 function createCollator(locale: string | undefined, caseSensitive: boolean): Intl.Collator {
   const options: Intl.CollatorOptions = {
     numeric: true,
@@ -65,11 +79,15 @@ function sortLines(
       lines.sort((a, b) => collator.compare(b, a));
       break;
     case 'length-asc':
-      lines.sort((a, b) => a.length - b.length);
+    case 'length-desc': {
+      const desc = sort === 'length-desc';
+      const keyed = lines.map((line) => ({ line, len: visibleLength(line) }));
+      keyed.sort((a, b) => (desc ? b.len - a.len : a.len - b.len));
+      for (let i = 0; i < keyed.length; i += 1) {
+        lines[i] = keyed[i].line;
+      }
       break;
-    case 'length-desc':
-      lines.sort((a, b) => b.length - a.length);
-      break;
+    }
     case 'numeric-asc':
     case 'numeric-desc': {
       const desc = sort === 'numeric-desc';

@@ -1,0 +1,65 @@
+{
+  "name": "llms.txt 文件格式化工具",
+  "title": "llms.txt 生成器：在线创建与校验网站 Markdown 文件",
+  "summary": "将站点摘要、文档和可选链接整理成一份清晰的 llms.txt 文件。",
+  "description": "为 AI 爬虫和语言模型创建、校验或重新整理标准的 llms.txt Markdown 索引。检查 URL，将可选章节（Optional）保留在末尾，并把 llms.txt 下载到本地。",
+  "keywords": "llms.txt 生成器 llms.txt 制作 llms.txt 校验 格式化 Markdown AI SEO 网站索引 AI 爬虫 文档",
+  "steps": [
+    "输入站点名称、一段引用块形式的简短摘要，以及对语言模型有帮助的背景信息。",
+    "添加链接章节，填写标题、https:// 网址和可选描述；也可以导入现有的 llms.txt 进行整理。",
+    "查看校验警告，确认可选章节（Optional）排在最后，然后复制或下载 llms.txt。"
+  ],
+  "example": "使用站点名称 \"Acme Docs\"、摘要 \"Developer guides for Acme API.\"，在 Docs 章节中添加指向 https://acme.dev/docs 的 \"Quickstart\" 链接（描述为 \"5-minute setup\"），再添加名为 \"Optional\" 的第二个章节（标记为可选），其中包含指向 https://acme.dev/changelog 的 \"Changelog\" 链接，最终生成 2 个章节、2 个链接，共 165 字节，且 Optional 排在最后。",
+  "faqs": [
+    {
+      "q": "llms.txt 是什么？应该放在哪里？",
+      "a": "llms.txt 是放在网站根目录（/llms.txt）的 Markdown 索引，为 AI 助手和语言模型提供一份简明的指引，列出你最有用的文档和页面。"
+    },
+    {
+      "q": "为什么格式化工具会把可选章节移到末尾？",
+      "a": "按照 llms.txt 的约定，当 AI 客户端需要更短的上下文时，可以跳过可选章节（Optional）中的链接，因此把它们放在最后可以让核心文档保持优先。"
+    },
+    {
+      "q": "可以整理现有的 llms.txt 文件吗？",
+      "a": "可以。使用“导入 llms.txt”将现有文件粘贴到编辑器中，检查无效的 URL 或空章节，清理换行，然后导出整理好的 Markdown。"
+    }
+  ],
+  "ui": {
+    "editorHeading": "网站结构",
+    "clear": "清空",
+    "loadExample": "加载示例",
+    "importToggle": "导入 llms.txt",
+    "closeImport": "关闭导入",
+    "importLabel": "粘贴现有的 llms.txt",
+    "importPlaceholder": "# 我的网站\n\n> 简短摘要\n\n## 文档\n\n- [指南](https://example.com/docs): 快速入门",
+    "importApply": "载入编辑器",
+    "siteName": "站点名称",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "摘要",
+    "summaryPlaceholder": "一句话概述，将格式化为 Markdown 引用块",
+    "details": "补充说明",
+    "detailsPlaceholder": "给语言模型的备注或背景信息（可选）",
+    "sectionsHeading": "章节",
+    "addSection": "添加章节",
+    "removeSection": "删除章节",
+    "sectionTitle": "章节标题",
+    "sectionTitlePlaceholder": "文档",
+    "optionalSection": "可选章节（排在最后）",
+    "addLink": "添加链接",
+    "removeLink": "删除链接",
+    "linkTitle": "链接标题",
+    "linkTitlePlaceholder": "快速入门",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "描述",
+    "linkDescriptionPlaceholder": "简要说明该页面的内容",
+    "outputHeading": "生成的 llms.txt",
+    "sectionsCount": "个章节",
+    "linksCount": "个链接",
+    "bytesUnit": "字节",
+    "emptyOutput": "添加站点名称或章节即可预览 llms.txt。",
+    "issueMissingTitle": "请填写站点名称，用于必需的 H1 标题（# 站点名称）。",
+    "issueInvalidUrl": "URL 无效（必须以 http:// 或 https:// 开头）",
+    "issueEmptySection": "章节中没有有效链接"
+  }
+}

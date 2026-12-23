@@ -1,0 +1,65 @@
+{
+  "name": "llms.txt 파일 정리 도구",
+  "title": "llms.txt 생성기: 웹사이트용 마크다운 파일 작성 및 검사",
+  "summary": "사이트 요약, 문서, 선택 링크를 정리해 깔끔한 llms.txt 파일로 만드세요.",
+  "description": "AI 크롤러와 언어 모델을 위한 표준 llms.txt 마크다운 색인을 만들고, 검사하고, 다시 정리하세요. URL을 확인하고 선택 섹션(Optional)은 끝에 배치해 llms.txt를 내 기기에 다운로드합니다.",
+  "keywords": "llms.txt 생성기 llms.txt 만들기 llms.txt 검사 마크다운 AI SEO 웹사이트 색인 AI 크롤러 문서",
+  "steps": [
+    "사이트 이름, 인용문 형식의 짧은 요약, 언어 모델에 도움이 되는 설명을 입력합니다.",
+    "제목, https:// URL, 선택 사항인 설명을 넣어 링크 섹션을 추가하거나, 기존 llms.txt를 가져와 정리합니다.",
+    "검사 경고를 확인하고 선택 섹션(Optional)이 맨 끝에 있는지 확인한 다음 llms.txt를 복사하거나 다운로드합니다."
+  ],
+  "example": "사이트 이름 \"Acme Docs\", 요약 \"Developer guides for Acme API.\"를 입력하고, Docs 섹션에 https://acme.dev/docs로 연결되는 \"Quickstart\" 링크(설명 \"5-minute setup\")를 넣은 뒤, \"Optional\"이라는 이름의 두 번째 섹션(선택 섹션으로 표시)에 https://acme.dev/changelog로 연결되는 \"Changelog\" 링크를 추가하면 섹션 2개, 링크 2개, 165바이트의 결과가 나오며 Optional은 맨 끝에 배치됩니다.",
+  "faqs": [
+    {
+      "q": "llms.txt란 무엇이며 어디에 올려야 하나요?",
+      "a": "llms.txt는 웹사이트의 루트(/llms.txt)에 두는 마크다운 색인으로, AI 어시스턴트와 언어 모델에게 가장 유용한 문서와 페이지를 간결하게 안내합니다."
+    },
+    {
+      "q": "선택 섹션(Optional)을 끝으로 옮기는 이유는 무엇인가요?",
+      "a": "llms.txt 규칙에 따르면 AI 클라이언트가 더 짧은 컨텍스트를 필요로 할 때 선택 섹션(Optional)의 링크는 건너뛸 수 있습니다. 따라서 끝에 배치하면 핵심 문서가 우선됩니다."
+    },
+    {
+      "q": "기존 llms.txt 파일을 정리할 수 있나요?",
+      "a": "네. llms.txt 가져오기를 눌러 기존 파일을 편집기에 붙여 넣고, 잘못된 URL이나 빈 섹션을 살펴보고, 줄바꿈을 정돈한 뒤, 정리된 마크다운을 내보내면 됩니다."
+    }
+  ],
+  "ui": {
+    "editorHeading": "웹사이트 구조",
+    "clear": "지우기",
+    "loadExample": "예시 불러오기",
+    "importToggle": "llms.txt 가져오기",
+    "closeImport": "가져오기 닫기",
+    "importLabel": "기존 llms.txt 붙여넣기",
+    "importPlaceholder": "# 내 사이트\n\n> 짧은 요약\n\n## 문서\n\n- [가이드](https://example.com/docs): 시작하기",
+    "importApply": "편집기에 불러오기",
+    "siteName": "사이트 이름",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "요약",
+    "summaryPlaceholder": "마크다운 인용문으로 표시되는 한 문장 개요",
+    "details": "추가 설명",
+    "detailsPlaceholder": "언어 모델을 위한 참고 사항이나 맥락(선택 사항)",
+    "sectionsHeading": "섹션",
+    "addSection": "섹션 추가",
+    "removeSection": "섹션 삭제",
+    "sectionTitle": "섹션 제목",
+    "sectionTitlePlaceholder": "문서",
+    "optionalSection": "선택 섹션(Optional, 맨 끝에 배치)",
+    "addLink": "링크 추가",
+    "removeLink": "링크 삭제",
+    "linkTitle": "링크 제목",
+    "linkTitlePlaceholder": "빠른 시작",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "설명",
+    "linkDescriptionPlaceholder": "이 페이지에서 다루는 내용을 간단히 입력",
+    "outputHeading": "생성된 llms.txt",
+    "sectionsCount": "섹션",
+    "linksCount": "링크",
+    "bytesUnit": "바이트",
+    "emptyOutput": "사이트 이름이나 섹션을 추가하면 llms.txt를 미리 볼 수 있습니다.",
+    "issueMissingTitle": "필수 H1 제목(# 사이트 이름)에 사용할 사이트 이름을 입력하세요.",
+    "issueInvalidUrl": "잘못된 URL입니다(http:// 또는 https://로 시작해야 함)",
+    "issueEmptySection": "섹션에 유효한 링크가 없습니다"
+  }
+}

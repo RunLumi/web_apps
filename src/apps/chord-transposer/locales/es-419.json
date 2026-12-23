@@ -1,0 +1,54 @@
+{
+  "name": "Transportador de acordes",
+  "title": "Transportar acordes: sube o baja el tono por semitonos",
+  "summary": "Cambia de tono tus acordes de guitarra y piano en segundos.",
+  "description": "Transporta acordes sobre la letra y corchetes ChordPro por semitonos, elige sostenidos o bemoles, conserva los espacios y ve al instante en qué traste poner el capo.",
+  "keywords": "transportar acordes cambiar de tono canciones acordes de guitarra semitonos capo chordpro sostenidos bemoles transportador de tonalidad",
+  "steps": [
+    "Pega en el cuadro de entrada una canción con los acordes sobre la letra o en formato ChordPro.",
+    "Usa los botones de semitonos o el control deslizante (−11 a +11) y elige automático, sostenidos o bemoles.",
+    "Revisa la sugerencia de capo y la lista de acordes únicos; luego copia o descarga la hoja transportada."
+  ],
+  "example": "Al transportar G, D/F#, Em7 y C +2 semitonos hacia arriba se obtiene A, E/G#, F#m7 y D. Al transportar −2 semitonos hacia abajo, se sugiere poner el capo en el traste 2 para conservar el tono original.",
+  "faqs": [
+    {
+      "q": "¿Cómo funciona la sugerencia de capo?",
+      "a": "Si una canción queda muy alta o tiene cejillas difíciles, transporta las posiciones de los acordes N semitonos hacia abajo y pon el capo en el traste N. Por ejemplo, al transportar −2 semitonos aparece el capo en el traste 2 para que las posiciones suenen en el tono original."
+    },
+    {
+      "q": "¿Cuándo conviene elegir sostenidos (#) o bemoles (b)?",
+      "a": "El modo automático mantiene la escritura con bemoles al transportar acordes con bemol o al bajar el tono, y con sostenidos al subirlo. Cambia a Sostenidos o Bemoles si la tonalidad de destino prefiere una notación (por ejemplo, Bb en lugar de A#)."
+    },
+    {
+      "q": "¿Se conservan la letra y la alineación de las columnas?",
+      "a": "Sí. Las líneas normales de letra y los encabezados de sección como [Verse 1] no se modifican. En las líneas que solo tienen acordes, los espacios se ajustan automáticamente cuando los nombres se alargan o se acortan, para que cada acorde siga sobre la sílaba correcta."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Acordes y letra originales",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "Pega aquí líneas de acordes sobre la letra o [G]letra [D/F#]en ChordPro...",
+    "sampleLyric1": "Sublime gracia, dulce son",
+    "sampleLyric2": "Perdido ",
+    "sampleLyric3": "fui y ",
+    "sampleLyric4": "me ",
+    "sampleLyric5": "halló",
+    "semitonesLabel": "Semitonos",
+    "semitonesUnit": "semitonos",
+    "stepAriaPrefix": "Transportar",
+    "resetShiftAria": "Restablecer el transporte a 0 semitonos",
+    "accidentalLabel": "Escritura de alteraciones",
+    "accidentalAuto": "Automático (según la dirección)",
+    "accidentalSharps": "Sostenidos (#)",
+    "accidentalFlats": "Bemoles (b)",
+    "outputHeading": "Acordes transportados",
+    "shiftSummaryLabel": "Cambio:",
+    "capoLabel": "Capo en el traste",
+    "capoNone": "No necesitas capo",
+    "chordsChangedLabel": "acordes transportados",
+    "uniqueChordsHeading": "Acordes únicos",
+    "emptyPrompt": "Escribe o pega acordes y letra a la izquierda para transportarlos.",
+    "errorLimit": "El texto supera el límite de 200,000 caracteres."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "CSS tekstschaduw & neongloed",
+  "title": "CSS text-shadow generator voor neongloed met live voorbeeld",
+  "summary": "Stapel CSS-tekstschaduwen of neongloedeffecten en kopieer de regel.",
+  "description": "Maak gelaagde CSS text-shadow- en neongloedeffecten met live voorbeeld. Pas verschuiving, vervaging, dekking, kleuren of presets aan en kopieer de CSS of link.",
+  "keywords": "css tekstschaduw generator, text-shadow maken, neongloed tekst css, neon tekst effect, schaduwlagen, typografie ontwerpen",
+  "steps": [
+    "Kies een preset (Zacht, Neongloed, Harde retro of 3D-extrusie) of pas de voorbeeldtekst en kleuren aan.",
+    "Voeg maximaal 6 schaduwlagen toe en stel per laag de horizontale verschuiving, verticale verschuiving, vervagingsstraal, dekking en kleur in.",
+    "Kopieer de gegenereerde CSS-regel voor text-shadow of deel je exacte configuratie met een link naar de instellingen."
+  ],
+  "example": "Stapel je twee lagen zonder verschuiving (6 px vervaging in #ffffff met 95% dekking en 18 px vervaging in #22d3ee met 85% dekking), dan is de uitvoer: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Hoe werken neongloedeffecten met CSS text-shadow?",
+      "a": "Een neongloed stapelt meerdere schaduwlagen zonder verschuiving (0px horizontaal, 0px verticaal) met een steeds grotere vervagingsstraal: een heldere kern met daaromheen bredere, verzadigde halo's."
+    },
+    {
+      "q": "Hoeveel schaduwlagen kan ik toevoegen en delen?",
+      "a": "Je kunt maximaal 6 afzonderlijke lagen combineren. Als je op Link naar instellingen kopiëren klikt, worden de tekstkleur, de achtergrondkleur en elke laag gecodeerd in het URL-fragment na #, zonder gegevens naar een server te sturen."
+    }
+  ],
+  "ui": {
+    "presets": "Presets",
+    "presetSoft": "Zacht",
+    "presetNeon": "Neongloed",
+    "presetRetro": "Harde retro",
+    "presetExtrude": "3D-extrusie",
+    "previewText": "Voorbeeldtekst",
+    "defaultPreviewText": "NEONGLOED",
+    "textColor": "Tekstkleur",
+    "bgColor": "Achtergrond",
+    "layers": "Schaduwlagen",
+    "layer": "Laag",
+    "addLayer": "Laag toevoegen",
+    "removeLayer": "Laag verwijderen",
+    "x": "Horizontale verschuiving",
+    "y": "Verticale verschuiving",
+    "blur": "Vervagingsstraal",
+    "alpha": "Dekking",
+    "layerColor": "Laagkleur",
+    "invalidLink": "Ongeldige link naar instellingen. De standaardwaarden worden getoond.",
+    "copyCss": "CSS kopiëren"
+  }
+}

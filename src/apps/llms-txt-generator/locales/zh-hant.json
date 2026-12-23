@@ -1,0 +1,65 @@
+{
+  "name": "llms.txt 檔案格式化工具",
+  "title": "llms.txt 產生器：線上建立與驗證網站 Markdown 檔案",
+  "summary": "將網站摘要、文件和選用連結整理成一份清楚的 llms.txt 檔案。",
+  "description": "為 AI 爬蟲和語言模型建立、驗證或重新整理標準的 llms.txt Markdown 索引。檢查 URL，將選用章節（Optional）保留在最後，並把 llms.txt 下載到本機。",
+  "keywords": "llms.txt 產生器 llms.txt 製作 llms.txt 驗證 格式化 Markdown AI SEO 網站索引 AI 爬蟲 文件",
+  "steps": [
+    "輸入網站名稱、一段引言區塊形式的簡短摘要，以及對語言模型有幫助的背景資訊。",
+    "新增連結章節，填寫標題、https:// 網址和選填的說明；也可以匯入現有的 llms.txt 來整理。",
+    "查看驗證警告，確認選用章節（Optional）排在最後，然後複製或下載 llms.txt。"
+  ],
+  "example": "使用網站名稱 \"Acme Docs\"、摘要 \"Developer guides for Acme API.\"，在 Docs 章節中加入指向 https://acme.dev/docs 的 \"Quickstart\" 連結（說明為 \"5-minute setup\"），再新增名為 \"Optional\" 的第二個章節（標示為選用），其中包含指向 https://acme.dev/changelog 的 \"Changelog\" 連結，最後會產生 2 個章節、2 個連結，共 165 位元組，且 Optional 排在最後。",
+  "faqs": [
+    {
+      "q": "什麼是 llms.txt？應該放在哪裡？",
+      "a": "llms.txt 是放在網站根目錄（/llms.txt）的 Markdown 索引，為 AI 助理和語言模型提供一份簡明的導覽，列出你最實用的文件和頁面。"
+    },
+    {
+      "q": "為什麼格式化工具會把選用章節移到最後？",
+      "a": "依照 llms.txt 的慣例，當 AI 用戶端需要較短的上下文時，可以略過選用章節（Optional）中的連結，因此把它們放在最後，可讓核心文件維持優先。"
+    },
+    {
+      "q": "可以整理現有的 llms.txt 檔案嗎？",
+      "a": "可以。使用「匯入 llms.txt」將現有檔案貼到編輯器中，檢查無效的 URL 或空白章節，清理換行，再匯出整理好的 Markdown。"
+    }
+  ],
+  "ui": {
+    "editorHeading": "網站結構",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "importToggle": "匯入 llms.txt",
+    "closeImport": "關閉匯入",
+    "importLabel": "貼上現有的 llms.txt",
+    "importPlaceholder": "# 我的網站\n\n> 簡短摘要\n\n## 文件\n\n- [指南](https://example.com/docs): 快速入門",
+    "importApply": "載入編輯器",
+    "siteName": "網站名稱",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "摘要",
+    "summaryPlaceholder": "一句話概述，會格式化為 Markdown 引言區塊",
+    "details": "補充說明",
+    "detailsPlaceholder": "給語言模型的備註或背景資訊（選填）",
+    "sectionsHeading": "章節",
+    "addSection": "新增章節",
+    "removeSection": "移除章節",
+    "sectionTitle": "章節標題",
+    "sectionTitlePlaceholder": "文件",
+    "optionalSection": "選用章節（排在最後）",
+    "addLink": "新增連結",
+    "removeLink": "移除連結",
+    "linkTitle": "連結標題",
+    "linkTitlePlaceholder": "快速入門",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "說明",
+    "linkDescriptionPlaceholder": "簡述這個頁面的內容",
+    "outputHeading": "產生的 llms.txt",
+    "sectionsCount": "個章節",
+    "linksCount": "個連結",
+    "bytesUnit": "位元組",
+    "emptyOutput": "新增網站名稱或章節即可預覽 llms.txt。",
+    "issueMissingTitle": "請填寫網站名稱，用於必要的 H1 標題（# 網站名稱）。",
+    "issueInvalidUrl": "URL 無效（必須以 http:// 或 https:// 開頭）",
+    "issueEmptySection": "章節中沒有有效的連結"
+  }
+}
