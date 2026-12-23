@@ -5,7 +5,7 @@
   "description": "Messen Sie die reale Passwortstärke privat in Ihrem Browser – mit Entropie des Zeichenpools und Abzügen für Muster (häufige Passwörter, Leetspeak, Wiederholungen, Zeichenfolgen, Jahreszahlen). Dazu kommen Knackzeit-Schätzungen für Online-Angriffe, bcrypt/Argon2 und schnelle GPU-Angriffe.",
   "keywords": "passwortstärke prüfen passwort entropie rechner knackzeit schätzen passwort checker bcrypt argon2 sha256 passphrase passwortsicherheit offline",
   "steps": [
-    "Geben Sie ein Passwort in das verdeckte Eingabefeld ein oder klicken Sie auf eine beschriftete Muster-Demo. Nichts wird gespeichert, protokolliert oder über das Netzwerk gesendet.",
+    "Geben Sie ein Passwort in das verdeckte Eingabefeld ein oder klicken Sie auf eine beschriftete Muster-Demo. Ihr Passwort wird niemals gespeichert, protokolliert oder über das Netzwerk gesendet.",
     "Vergleichen Sie die rohe Entropie des Zeichenpools mit der realistischen, um Muster bereinigten Schätzung, der Stärkestufe und den erkannten Musterwarnungen.",
     "Prüfen Sie die Knackzeiten für alle vier Angriffsgeschwindigkeiten und folgen Sie den Tipps der Checkliste, um schwache Zugangsdaten zu verlängern oder abwechslungsreicher zu gestalten."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "Ist es sicher, mein Passwort hier einzugeben? Wird etwas gespeichert oder gesendet?",
-      "a": "Die Analyse läuft zu 100% lokal im Arbeitsspeicher Ihres Browsers, ohne Netzwerkanfragen, ohne Cookies, ohne localStorage und ohne Zustand in der URL. Betrachten Sie dieses Werkzeug trotzdem nur als Lernhilfe zur Schätzung und geben Sie Ihr wichtigstes aktives Bank- oder E-Mail-Passwort nicht in eine Webseite ein. Testen Sie lieber ähnliche Muster oder nutzen Sie einen seriösen Passwort-Manager."
+      "a": "Die Analyse läuft lokal im Arbeitsspeicher Ihres Browsers. Ihr Passwort wird niemals über das Netzwerk gesendet, in Cookies oder im localStorage gespeichert oder der URL hinzugefügt. Betrachten Sie dieses Werkzeug trotzdem nur als Lernhilfe zur Schätzung und geben Sie Ihr wichtigstes aktives Bank- oder E-Mail-Passwort nicht in eine Webseite ein. Testen Sie lieber ähnliche Muster oder nutzen Sie einen seriösen Passwort-Manager."
     }
   ],
   "ui": {
@@ -36,7 +36,7 @@
     "demoLeet": "Leet-Wort",
     "demoPassphrase": "Passphrase",
     "demoMixed16": "16 Zeichen gemischt",
-    "privacyBanner": "100% lokal und ohne Speicherung: läuft ausschließlich im Arbeitsspeicher des Browsers. Nichts wird übertragen, protokolliert, im localStorage gespeichert oder der URL hinzugefügt.",
+    "privacyBanner": "Läuft ausschließlich im Arbeitsspeicher des Browsers: Ihr Passwort wird niemals übertragen, protokolliert, im localStorage gespeichert oder der URL hinzugefügt.",
     "estimateDisclaimer": "Nur eine Schätzung: Die tatsächliche Widerstandsfähigkeit hängt vom Hash-Algorithmus, der Einzigartigkeit, dem Salt und davon ab, ob das Passwort in Listen bekannter Datenlecks vorkommt.",
     "errorTooLong": "Die Eingabe überschreitet die maximale Länge von 256 Zeichen.",
     "outputHeading": "Stärke- und Entropie-Schätzung",

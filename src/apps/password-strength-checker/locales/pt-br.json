@@ -5,7 +5,7 @@
   "description": "Meça a força real de suas senhas com privacidade, no navegador: entropia, penalidades por padrões e tempo de quebra (online, bcrypt/Argon2, GPU).",
   "keywords": "verificador força senha calculadora entropia senha tempo de quebra senha estimador bcrypt argon2 sha256 frase-senha segurança de senhas offline",
   "steps": [
-    "Digite uma senha (ou clique em um exemplo de padrão identificado) no campo mascarado. Nada é salvo, registrado ou enviado pela rede.",
+    "Digite uma senha (ou clique em um exemplo de padrão identificado) no campo mascarado. Sua senha nunca é salva, registrada ou enviada pela rede.",
     "Compare a entropia bruta do conjunto de caracteres com a estimativa realista ajustada por penalidades, o nível de força e os avisos de padrões fracos detectados.",
     "Veja os tempos de quebra para as quatro velocidades de ataque e siga as dicas da lista de verificação para aumentar ou diversificar credenciais fracas."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "É seguro digitar minha senha aqui? Algo é armazenado ou enviado?",
-      "a": "A análise roda 100% localmente, na memória do seu navegador, sem nenhuma requisição de rede, nenhum cookie, nenhum localStorage e nenhum dado na URL. Ainda assim, trate esta ferramenta como um estimador educativo e evite colar em qualquer página a senha principal e ativa do seu banco ou do seu e-mail. Teste padrões parecidos ou use um gerenciador de senhas confiável."
+      "a": "A análise roda localmente, na memória do seu navegador. Sua senha nunca é enviada pela rede, salva em cookies ou no localStorage, nem adicionada à URL. Ainda assim, trate esta ferramenta como um estimador educativo e evite colar em qualquer página a senha principal e ativa do seu banco ou do seu e-mail. Teste padrões parecidos ou use um gerenciador de senhas confiável."
     }
   ],
   "ui": {
@@ -36,7 +36,7 @@
     "demoLeet": "Palavra leet",
     "demoPassphrase": "Frase-senha",
     "demoMixed16": "16 caracteres mistos",
-    "privacyBanner": "100% local e zero armazenamento: roda estritamente na memória do navegador. Nada é transmitido, registrado, salvo no localStorage nem adicionado à URL.",
+    "privacyBanner": "Roda somente na memória do navegador: sua senha nunca é transmitida, registrada, salva no localStorage nem adicionada à URL.",
     "estimateDisclaimer": "Apenas estimativa: a resistência real depende do algoritmo de hash, da exclusividade, do salt e de a senha constar em listas de vazamentos.",
     "errorTooLong": "A entrada excede o tamanho máximo de 256 caracteres.",
     "outputHeading": "Estimativa de força e entropia",

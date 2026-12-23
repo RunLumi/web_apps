@@ -147,6 +147,17 @@ describe('slug-generator', () => {
     );
   });
 
+  it('escapes Markdown label characters and percent-encodes unsafe link destinations', () => {
+    const res = generateSlugs('Save *now* & <later> [draft] snake_case', { prefix: '/my blog (2026)/' });
+    assert.equal(res.ok, true);
+    if (!res.ok) return;
+    assert.equal(
+      res.outputs.markdown,
+      '- [Save \\*now\\* \\& \\<later\\> \\[draft\\] snake\\_case](/my%20blog%20%282026%29/save-now-and-later-draft-snake-case)',
+    );
+    assert.equal(res.outputs.plain, '/my blog (2026)/save-now-and-later-draft-snake-case');
+  });
+
   it('escapes RFC-4180 CSV fields properly', () => {
     assert.equal(escapeCsvField('simple'), 'simple');
     assert.equal(escapeCsvField('a, b'), '"a, b"');

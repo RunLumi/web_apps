@@ -5,7 +5,7 @@
   "description": "Measure real-world password strength privately in your browser using both charset-pool entropy and pattern penalties (common passwords, leet speech, repeats, sequences, years), with crack-time estimates for online, bcrypt/Argon2, and fast GPU attacks.",
   "keywords": "password strength checker password entropy calculator crack time estimator bcrypt argon2 sha256 passphrase security offline",
   "steps": [
-    "Type a password (or click a labeled pattern demo) into the masked input. Nothing is saved, logged, or sent over the network.",
+    "Type a password (or click a labeled pattern demo) into the masked input. Your password is never saved, logged, or sent over the network.",
     "Compare raw charset-pool entropy with the pattern-penalized realistic estimate, strength tier, and detected pattern warnings.",
     "Review crack times across all four attack speeds and follow the checklist tips to lengthen or diversify weak credentials."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "Is it safe to type my password here? Is anything stored or sent?",
-      "a": "Analysis runs 100% locally in your browser memory with zero network requests, zero cookies, zero localStorage, and zero URL state. Even so, treat this tool as an educational estimator and avoid pasting your primary live bank or email password into any web page—test similar patterns or use a reputable password manager instead."
+      "a": "Analysis runs locally in your browser memory. Your password is never sent over the network, saved in cookies or localStorage, or added to the URL. Even so, treat this tool as an educational estimator and avoid pasting your primary live bank or email password into any web page—test similar patterns or use a reputable password manager instead."
     }
   ],
   "ui": {
@@ -36,7 +36,7 @@
     "demoLeet": "Leet word",
     "demoPassphrase": "Passphrase",
     "demoMixed16": "16-char mixed",
-    "privacyBanner": "100% local & zero storage: runs strictly in browser memory. Nothing is transmitted, logged, stored in localStorage, or added to the URL.",
+    "privacyBanner": "Runs only in browser memory: your password is never transmitted, logged, stored in localStorage, or added to the URL.",
     "estimateDisclaimer": "Estimate only: actual resistance depends on hashing algorithm, uniqueness, salt, and whether the password appears in leaked breach lists.",
     "errorTooLong": "Input exceeds the maximum length of 256 characters.",
     "outputHeading": "Strength & entropy estimate",

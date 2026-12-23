@@ -2,7 +2,7 @@
   "name": "HEX / RGB / HSL / OKLCH カラー変換ツール",
   "title": "カラーコード変換ツール｜HEX・RGB・HSL・OKLCH・CMYK・WCAGコントラスト確認",
   "summary": "HEX、RGB、HSL、HSV、OKLCH、CMYKの相互変換ツールです。アルファ（透明度）に対応し、色域外の警告、明るい色と暗い色の階調、WCAGコントラストのバッジを表示します。",
-  "description": "CSSの色表記（#rrggbbaa、rgb()、hsl()、hsv()、oklch()、CSS色名など）を読み取り、HEX・RGB・HSL・OKLCH・CMYKに変換。WCAG 2.1のコントラスト比を白と黒に対して確認し、整形した値をコピーできます。",
+  "description": "HEX（#rgb、#rgba、#rrggbb、#rrggbbaa）、rgb()、hsl()、hsv()、oklch()、CSS色名を読み取ります。HEX・RGB・HSL・OKLCH・CMYKに変換できます。WCAG 2.1のコントラスト比を白と黒に対して確認し、整形した値をコピーできます。",
   "keywords": "カラーコンバーター カラーコード変換 16進数 HEX RGB HSL HSV OKLCH CMYK WCAG コントラスト比 コントラストチェック 透明度 アルファ CSS色名 色の階調 明るい色 暗い色 カラーピッカー",
   "steps": [
     "HEX、RGB、HSL、HSV、OKLCH、CSS色名のいずれかの色の値を入力または貼り付けるか、カラーピッカーで色を選ぶか、クイックプリセットから選びます。",

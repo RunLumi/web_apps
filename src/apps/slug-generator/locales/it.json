@@ -1,0 +1,64 @@
+{
+  "name": "Generatore di slug URL in blocco da testo",
+  "title": "Generatore di slug URL in blocco con traslitterazione",
+  "summary": "Trasforma elenchi di titoli in slug URL puliti e adatti alla SEO, con traslitterazione offline di vietnamita, tedesco, polacco e lingue nordiche.",
+  "description": "Converti in blocco titoli di articoli, nomi di prodotti o categorie in slug sicuri per gli URL: rimozione degli accenti, traslitterazione di đ/ß/ł/ø/æ/œ, eliminazione delle stop word, troncamento intelligente, gestione dei duplicati ed esportazione in CSV o Markdown.",
+  "keywords": "generatore slug url in blocco permalink seo traslitterazione vietnamita tedesco polacco rimuovere duplicati csv markdown",
+  "steps": [
+    "Incolla nella casella di inserimento un titolo o una frase per riga (fino a 500 KB), oppure carica l’esempio incluso.",
+    "Scegli il separatore tra le parole, la lunghezza massima facoltativa, un percorso come prefisso o suffisso e le opzioni per minuscole, espansione di &, stop word, numeri e duplicati.",
+    "Passa tra le schede di output Slug, CSV o Markdown, controlla la tabella di corrispondenza, poi copia o scarica il risultato."
+  ],
+  "example": "Con le opzioni predefinite (separatore trattino, minuscole, & espansa), “Hướng dẫn tối ưu SEO 2026” diventa “huong-dan-toi-uu-seo-2026” (25 caratteri). Le righe duplicate, per esempio “Tips & Tricks for Fast Web Apps” ripetuta, diventano “tips-and-tricks-for-fast-web-apps” e “tips-and-tricks-for-fast-web-apps-2”.",
+  "faqs": [
+    {
+      "q": "Come vengono convertiti i caratteri vietnamiti, tedeschi, polacchi e nordici?",
+      "a": "La normalizzazione Unicode NFD rimuove prima gli accenti combinanti, mentre una mappa di traslitterazione integrata converte le lettere che NFD lascia invariate: il vietnamita đ/Đ in d, il tedesco ß in ss, il polacco ł in l, le nordiche ø/æ/å in o/ae/a e il francese œ in oe."
+    },
+    {
+      "q": "Come funziona la gestione dei duplicati con la lunghezza massima attiva?",
+      "a": "Quando due righe producono lo stesso slug, il generatore aggiunge il separatore attivo seguito da un numero progressivo (-2, -3 e così via). Se è impostata una lunghezza massima, lo slug di base viene accorciato prima di aggiungere il suffisso, così lo slug finale resta entro il limite."
+    },
+    {
+      "q": "Il mio testo esce dal browser?",
+      "a": "No. Traslitterazione, gestione dei duplicati e formattazione CSV o Markdown avvengono tutte localmente in memoria, senza alcuna richiesta di rete."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Titoli o frasi (uno per riga)",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "placeholder": "Incolla un titolo per riga…",
+    "separatorLabel": "Separatore tra le parole",
+    "separatorHyphen": "Trattino (-)",
+    "separatorUnderscore": "Trattino basso (_)",
+    "separatorDot": "Punto (.)",
+    "maxLengthLabel": "Lunghezza massima dello slug (0 = illimitata)",
+    "prefixLabel": "Prefisso del percorso (facoltativo)",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "Suffisso del percorso (facoltativo)",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "Converti in minuscolo",
+    "expandAmpersandLabel": "Sostituisci & con “and”",
+    "removeStopWordsLabel": "Rimuovi le stop word inglesi",
+    "stripNumbersLabel": "Rimuovi i numeri",
+    "smartTrimLabel": "Taglio intelligente tra le parole",
+    "deduplicateLabel": "Numera i duplicati (-2, -3)",
+    "resetOptions": "Ripristina opzioni",
+    "outputHeading": "Slug generati",
+    "tabSlugs": "Slug",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "Slug",
+    "statDuplicates": "Duplicati",
+    "statAvgLength": "Lunghezza media",
+    "emptyPrompt": "Inserisci una o più righe per generare gli slug URL.",
+    "errorTooLarge": "Il testo supera il limite di 500 KB. Rimuovi alcune righe e riprova.",
+    "tableHeading": "Corrispondenza tra originale e slug",
+    "colOriginal": "Originale",
+    "colSlug": "Slug",
+    "colLength": "Lunghezza",
+    "duplicateBadge": "duplicato",
+    "emptySlug": "(vuoto)"
+  }
+}

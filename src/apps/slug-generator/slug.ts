@@ -277,8 +277,22 @@ export function escapeCsvField(field: string): string {
   return field;
 }
 
+// Escapes the characters that would change how a Markdown link label renders: brackets, emphasis
+// and code markers, backslashes, angle brackets (raw HTML) and ampersands (entity references).
 function escapeMarkdownLabel(label: string): string {
-  return label.replace(/([[\]])/g, '\\$1');
+  return label.replace(/[\\`*_[\]<>&]/g, '\\$&');
+}
+
+// A link destination cannot contain spaces, control characters, angle brackets, backslashes or
+// unbalanced parentheses. Percent-encode only those characters so the rest of the path stays readable.
+// encodeURIComponent leaves parentheses unencoded, so they are mapped explicitly.
+const DESTINATION_ESCAPES: Partial<Record<string, string>> = { '(': '%28', ')': '%29' };
+
+function markdownDestination(url: string): string {
+  return url.replace(
+    /[\s()<>\\\u0000-\u001f\u007f]/g,
+    (char) => DESTINATION_ESCAPES[char] ?? encodeURIComponent(char),
+  );
 }
 
 function applyDeduplication(
@@ -381,7 +395,7 @@ export function generateSlugs(
 
   const plain = entries.map((entry) => entry.fullSlug).join('\n');
   const markdown = entries
-    .map((entry) => `- [${escapeMarkdownLabel(entry.original)}](${entry.fullSlug})`)
+    .map((entry) => `- [${escapeMarkdownLabel(entry.original)}](${markdownDestination(entry.fullSlug)})`)
     .join('\n');
   const csvRows = [
     'original,slug,length',

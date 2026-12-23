@@ -2,7 +2,7 @@
   "name": "Farbkonverter: HEX, RGB, HSL, OKLCH",
   "title": "Farbkonverter für HEX, RGB, HSL, OKLCH und CMYK mit WCAG-Kontrastprüfung",
   "summary": "Konvertiere Farben zwischen HEX, RGB, HSL, HSV, OKLCH und CMYK mit Transparenz, Hinweisen zum Farbraum, Tints, Shades und WCAG-Kontrastabzeichen.",
-  "description": "Verarbeitet jede CSS-Farbschreibweise wie #rrggbbaa, rgb(), hsl(), hsv(), oklch() und benannte Farben. Zeigt Live-Farbfelder, erklärt die Abbildung außerhalb des sRGB-Farbraums, prüft WCAG-2.1-Kontrastverhältnisse gegen Weiß und Schwarz und kopiert formatierte Werte.",
+  "description": "Liest HEX (#rgb, #rgba, #rrggbb, #rrggbbaa), rgb(), hsl(), hsv(), oklch() und benannte CSS-Farben. Zeigt Live-Farbfelder, erklärt die Abbildung außerhalb des sRGB-Farbraums, prüft WCAG-2.1-Kontrastverhältnisse gegen Weiß und Schwarz und kopiert formatierte Werte.",
   "keywords": "farbkonverter hex rgb hsl hsv oklch cmyk wcag kontrastverhältnis alpha rrggbbaa css farbnamen tints shades",
   "steps": [
     "Gib einen beliebigen Farbwert ein oder füge ihn ein (HEX, RGB, HSL, HSV, OKLCH oder CSS-Farbname), wähle ihn visuell aus oder nimm eine der Schnellvorlagen.",

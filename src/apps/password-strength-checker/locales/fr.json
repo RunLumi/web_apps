@@ -5,7 +5,7 @@
   "description": "Mesurez en privé, dans le navigateur, la robustesse de vos mots de passe : entropie, pénalités de motifs et temps de craquage en ligne, bcrypt/Argon2 et GPU.",
   "keywords": "testeur robustesse mot de passe calculateur entropie mot de passe temps de craquage estimateur bcrypt argon2 sha256 phrase de passe sécurité hors ligne",
   "steps": [
-    "Saisissez un mot de passe (ou cliquez sur un exemple de motif étiqueté) dans le champ masqué. Rien n’est enregistré, journalisé ni envoyé sur le réseau.",
+    "Saisissez un mot de passe (ou cliquez sur un exemple de motif étiqueté) dans le champ masqué. Votre mot de passe n’est jamais enregistré, journalisé ni envoyé sur le réseau.",
     "Comparez l’entropie brute du jeu de caractères avec l’estimation réaliste corrigée des pénalités, le niveau de force et les alertes de motifs détectés.",
     "Consultez les temps de craquage pour les quatre vitesses d’attaque, puis suivez les conseils de la liste de contrôle pour allonger ou diversifier les identifiants faibles."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "Est-il sûr de saisir mon mot de passe ici ? Quelque chose est-il stocké ou envoyé ?",
-      "a": "L’analyse s’exécute à 100 % localement, dans la mémoire de votre navigateur, sans aucune requête réseau, aucun cookie, aucun localStorage et aucune donnée dans l’URL. Ceci dit, considérez cet outil comme un estimateur pédagogique : évitez de coller dans une page web le mot de passe principal et actif de votre banque ou de votre messagerie. Testez plutôt des schémas similaires, ou utilisez un gestionnaire de mots de passe réputé."
+      "a": "L’analyse s’exécute localement, dans la mémoire de votre navigateur. Votre mot de passe n’est jamais envoyé sur le réseau, enregistré dans des cookies ou dans localStorage, ni ajouté à l’URL. Ceci dit, considérez cet outil comme un estimateur pédagogique : évitez de coller dans une page web le mot de passe principal et actif de votre banque ou de votre messagerie. Testez plutôt des schémas similaires, ou utilisez un gestionnaire de mots de passe réputé."
     }
   ],
   "ui": {
@@ -36,7 +36,7 @@
     "demoLeet": "Mot en leet",
     "demoPassphrase": "Phrase de passe",
     "demoMixed16": "16 caractères mixtes",
-    "privacyBanner": "100 % local et aucun stockage : traitement strictement dans la mémoire du navigateur. Rien n’est transmis, journalisé, enregistré dans localStorage ni ajouté à l’URL.",
+    "privacyBanner": "Fonctionne uniquement dans la mémoire du navigateur : votre mot de passe n’est jamais transmis, journalisé, enregistré dans localStorage ni ajouté à l’URL.",
     "estimateDisclaimer": "Estimation uniquement : la résistance réelle dépend de l’algorithme de hachage, de l’unicité, du sel et de la présence du mot de passe dans des listes de fuites.",
     "errorTooLong": "La saisie dépasse la longueur maximale de 256 caractères.",
     "outputHeading": "Estimation de la force et de l’entropie",
