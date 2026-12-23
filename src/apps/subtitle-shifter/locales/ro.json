@@ -1,0 +1,49 @@
+{
+  "name": "Sincronizare subtitrări",
+  "title": "Sincronizare subtitrări SRT: decalare și corectare derivă",
+  "summary": "Mută fiecare subtitrare mai devreme sau mai târziu sau corectează deriva liniară cu două puncte de sincronizare.",
+  "description": "Corectează o întârziere constantă sau o derivă progresivă dintr-un fișier SRT. Previzualizează noii timpi de început și de sfârșit, apoi descarcă fișierul.",
+  "keywords": "srt subtitrări sincronizare decalaj întârziere avans derivă rată de cadre fps filme",
+  "steps": [
+    "Deschide un fișier SRT UTF-8 de până la 1 MB sau lipește conținutul lui.",
+    "Alege Decalaj constant ca să introduci milisecunde sau Derivă în două puncte ca să aliniezi o subtitrare de la început și una de la sfârșit cu videoclipul.",
+    "Verifică subtitrările eliminate sau scurtate, descarcă fișierul SRT și verifică-l cu videoclipul."
+  ],
+  "example": "Dacă o subtitrare începe la 00:00:03,250, dar vorbirea începe la 00:00:02,500, introdu −750 ms. Pentru o derivă progresivă (de exemplu, de la 24 la 25 fps), comută la Derivă în două puncte și aliniază două subtitrări aproape de început și de sfârșit.",
+  "faqs": [
+    {
+      "q": "Ce se întâmplă dacă o subtitrare trece sub zero?",
+      "a": "O subtitrare care trece de zero începe la zero. Subtitrările care se termină înainte de zero sau chiar la zero sunt omise și numărate. Folosește Derivă în două puncte pentru o întârziere care crește constant în timp."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Bună dimineața.",
+    "sampleLine2": "Mergem?",
+    "errorOffset": "Introdu un număr întreg de milisecunde, în intervalul ±24 de ore.",
+    "errorSize": "Ai depășit limita de 1 MB.",
+    "errorFormat": "Verifică marcajele de timp SRT, ordinea subtitrărilor și liniile goale.",
+    "errorFile": "Alege un fișier UTF-8 de până la 1 MB.",
+    "errorTimestamp": "Introdu marcajele de timp ca HH:MM:SS,mmm (sau cu punct).",
+    "errorSyncOrder": "Al doilea punct de sincronizare trebuie să vină după primul, atât la timpii subtitrării, cât și la cei din videoclip.",
+    "errorSyncRange": "Factorul de viteză trebuie să rămână între 0,5× și 2,0×.",
+    "openSrt": "Deschide SRT",
+    "subtitleText": "Textul subtitrărilor",
+    "modeLabel": "Mod de sincronizare",
+    "modeOffset": "Decalaj constant",
+    "modeDrift": "Derivă în două puncte",
+    "offsetLabel": "Decalaj (ms)",
+    "syncSource1": "Momentul subtitrării 1",
+    "syncTarget1": "Momentul din videoclip 1",
+    "syncSource2": "Momentul subtitrării 2",
+    "syncTarget2": "Momentul din videoclip 2",
+    "speedLabel": "Viteză",
+    "shiftedHeading": "Subtitrări decalate",
+    "cues": "Subtitrări",
+    "removed": "Eliminate",
+    "clipped": "Scurtate",
+    "review": "Modificări la începutul videoclipului",
+    "dropped": "Eliminată",
+    "approve": "Aplică aceste modificări la descărcare",
+    "empty": "Nu mai rămâne nicio subtitrare. Redu decalajul negativ."
+  }
+}

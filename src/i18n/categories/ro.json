@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF și documente",
+    "h1": "PDF și documente",
+    "title": "Instrumente gratuite PDF și documente, procesate local",
+    "summary": "Unește, împarte, comprimă și inspectează documente PDF fără să încarci fișiere.",
+    "description": "Editează, unește, împarte și optimizează fișiere PDF direct în browser. Fără încărcări, rezultate imediate."
+  },
+  "images": {
+    "name": "Imagini și grafică",
+    "h1": "Imagini și grafică",
+    "title": "Instrumente gratuite în browser pentru imagini și fotografii",
+    "summary": "Comprimă, redimensionează și convertește fotografii local, pe dispozitivul tău.",
+    "description": "Comprimă, redimensionează și convertește imagini JPEG, PNG și WebP direct în browser, fără să încarci nicio fotografie."
+  },
+  "audio-video": {
+    "name": "Audio, video și subtitrări",
+    "h1": "Audio, video și subtitrări",
+    "title": "Instrumente gratuite în browser pentru audio, video și subtitrări",
+    "summary": "Resincronizează subtitrările și procesează fișiere media local, în filă.",
+    "description": "Sincronizează subtitrările SRT și inspectează sau editează fișiere audio și video direct în browser, fără încărcări de fișiere."
+  },
+  "files": {
+    "name": "Fișiere și arhive",
+    "h1": "Fișiere și arhive",
+    "title": "Utilitare gratuite în browser pentru fișiere și arhive",
+    "summary": "Inspectează, împarte și împachetează fișiere locale fără să părăsești browserul.",
+    "description": "Lucrează cu arhive, sume de control și fișiere structurate, în mod privat, în fila browserului."
+  },
+  "text": {
+    "name": "Text și scriere",
+    "h1": "Text și scriere",
+    "title": "Utilitare gratuite pentru text, formatare și scriere",
+    "summary": "Numără, curăță, compară și formatează text local. Analiza site-ului numără vizitele paginilor, nu conținutul instrumentelor.",
+    "description": "Analizează, curăță, compară și transformă text simplu și Markdown direct în browser."
+  },
+  "developer": {
+    "name": "Dezvoltatori și date",
+    "h1": "Dezvoltatori și date",
+    "title": "Instrumente în browser pentru dezvoltatori și fluxuri de date",
+    "summary": "Convertește JSON în CSV, formatează date și testează șabloane local.",
+    "description": "Convertește date structurate, precum JSON și CSV, codifică valori și depanează formate pentru dezvoltatori, în mod privat, în această filă."
+  },
+  "design": {
+    "name": "Design și CSS",
+    "h1": "Design și CSS",
+    "title": "Generatoare gratuite de CSS și design pentru interfețe",
+    "summary": "Reglează umbrele, culorile și regulile de aspect cu previzualizări live.",
+    "description": "Generează umbre CSS curate, palete de culori și token-uri vizuale, cu previzualizare live în browser."
+  },
+  "calculators": {
+    "name": "Calculatoare și matematică",
+    "h1": "Calculatoare și matematică",
+    "title": "Calculatoare gratuite și planificatoare de ritm",
+    "summary": "Planifică ritmul la alergare, finanțele și cifrele de zi cu zi, cu formule clare.",
+    "description": "Calculează ritmul la alergare, procentele și cifre practice local, cu formule transparente."
+  },
+  "converters": {
+    "name": "Convertoare de unități și timp",
+    "h1": "Convertoare de unități și timp",
+    "title": "Convertoare gratuite de unități, măsuri și timp",
+    "summary": "Convertește unități, fusuri orare și baze de numerație cu precizie, în browser.",
+    "description": "Conversii rapide și precise de unități, date și fusuri orare, care rulează local, cu formatare adaptată limbii."
+  },
+  "productivity": {
+    "name": "Cronometre și productivitate",
+    "h1": "Cronometre și productivitate",
+    "title": "Cronometre gratuite de concentrare și instrumente de productivitate",
+    "summary": "Cronometrează o sesiune de concentrare sau împarte un grup în echipe echilibrate.",
+    "description": "Rulează cronometre de concentrare silențioase, organizează echipe echilibrate și simplifică sesiunile zilnice, fără conturi."
+  },
+  "security": {
+    "name": "Securitate și confidențialitate",
+    "h1": "Securitate și confidențialitate",
+    "title": "Instrumente gratuite de securitate și confidențialitate",
+    "summary": "Generează parole, hash-uri și token-uri local, fără ca datele introduse să fie trimise.",
+    "description": "Creează parole puternice, calculează sume hash ale fișierelor și elimină metadatele, în întregime pe dispozitivul tău."
+  },
+  "everyday": {
+    "name": "Zi cu zi și stil de viață",
+    "h1": "Zi cu zi și stil de viață",
+    "title": "Instrumente utile de zi cu zi și calculatoare pentru rețete",
+    "summary": "Prepară cafea filtru (pour-over) și rezolvă sarcini practice cu măsurători exacte.",
+    "description": "Calculează cantitățile pentru cafea filtru (pour-over) și simplifică treburile de zi cu zi, direct în browser."
+  }
+}

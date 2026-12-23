@@ -1,0 +1,38 @@
+{
+  "name": "Compresor de imagini",
+  "title": "Comprimă imagini în JPEG sau WebP direct în browser",
+  "summary": "Redimensionează o fotografie și reduce dimensiunea fișierului înainte de a o trimite.",
+  "description": "Transformă o imagine JPEG, PNG sau WebP într-un fișier mai mic. Ajustează latura cea mai lungă și calitatea, apoi compară dimensiunile.",
+  "keywords": "jpeg în jpg fotografie imagine dimensiune fișier redimensionare micșorare png webp convertire",
+  "steps": [
+    "Alege o imagine statică de până la 20 MB și 24 de megapixeli.",
+    "Stabilește latura cea mai lungă în pixeli și alege JPEG sau WebP.",
+    "Verifică previzualizarea și numărul de octeți. Descarcă fișierul nou dacă ți se potrivește."
+  ],
+  "example": "O fotografie de 4032 × 3024 cu limita de 1600 px devine 1600 × 1200. O imagine originală mai mică își păstrează dimensiunile.",
+  "faqs": [
+    {
+      "q": "De ce a crescut fișierul?",
+      "a": "Recodificarea unei imagini deja foarte comprimate poate mări dimensiunea. Încearcă o calitate mai mică sau o latură mai mică. JPEG umple zonele transparente cu alb. Imaginile animate pierd mișcarea."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Alege un JPEG, PNG sau WebP de până la 20 MB.",
+    "errorEncode": "Imaginea nu poate fi codificată. Încearcă ieșirea JPEG sau o latură mai mică.",
+    "errorEdge": "Folosește un număr întreg între 1 și 8192.",
+    "errorMegapixels": "Fotografia are mai mult de 24 de megapixeli. Alege o fotografie mai mică.",
+    "dropPrompt": "Trage o fotografie aici",
+    "replaceImage": "Înlocuiește imaginea",
+    "chooseImage": "Alege imaginea",
+    "longestSide": "Latura cea mai lungă (px)",
+    "output": "Format",
+    "quality": "Calitate",
+    "preview": "Previzualizare",
+    "outputAlt": "Previzualizarea rezultatului",
+    "noSaving": "Fără reducere de dimensiune",
+    "downloadImage": "Descarcă imaginea",
+    "clear": "Șterge",
+    "processing": "Se procesează…",
+    "emptyPrompt": "Alege o fotografie ca să începi"
+  }
+}

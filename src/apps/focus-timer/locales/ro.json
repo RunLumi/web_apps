@@ -1,0 +1,30 @@
+{
+  "name": "Cronometru de concentrare",
+  "title": "Cronometru de concentrare: lucru și pauză personalizate",
+  "summary": "Stabilește un interval de lucru și o pauză scurtă cu un cronometru discret.",
+  "description": "Alege durata intervalului de lucru și a pauzei, apoi pornește o numărătoare inversă discretă. Titlul filei arată timpul rămas cât lucrezi.",
+  "keywords": "pomodoro studiu lucru pauză productivitate cronometru 25 de minute tehnica pomodoro",
+  "steps": [
+    "Stabilește minutele pentru concentrare și pentru pauză.",
+    "Apasă Pornește. Pune pe pauză sau resetează intervalul curent oricând ai nevoie.",
+    "Când cronometrul se termină, alege intervalul următor și pornește-l."
+  ],
+  "example": "Un interval de concentrare de 25 de minute și o pauză de 5 minute durează o jumătate de oră dacă începi pauza imediat.",
+  "faqs": [
+    {
+      "q": "Va scoate un semnal sonor?",
+      "a": "Acest cronometru este silențios. Folosește ceasul dispozitivului ca să țină cont de timpul scurs când revii la o filă din fundal. Închiderea sau reîncărcarea paginii șterge sesiunea."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Durata sesiunii",
+    "focus": "Concentrare",
+    "break": "Pauză",
+    "min": "min",
+    "timesUp": "Timpul a expirat",
+    "errorRange": "Introdu un număr întreg de minute, între 1 și 180.",
+    "note": "Numărătoare inversă silențioasă. Păstrează această filă deschisă. Resetează ca să schimbi un interval în curs.",
+    "switchToFocus": "Treci la concentrare",
+    "switchToBreak": "Treci la pauză"
+  }
+}

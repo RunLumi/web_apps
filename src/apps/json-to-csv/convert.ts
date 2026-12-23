@@ -53,6 +53,8 @@ function serialize(value: unknown, level: number): string {
 }
 
 export function convert(source: string, separator = ',', safe = true) {
+  // Semicolon files are for spreadsheets in decimal-comma regions, so their decimals use a comma too.
+  const decimalComma = separator === ';';
   if (source.length > 2_000_000 || new TextEncoder().encode(source).length > 2_000_000)
     throw Error('limit');
   const parsed = parseExact(source);
@@ -84,7 +86,9 @@ export function convert(source: string, separator = ',', safe = true) {
   });
   if (!keys.size) throw Error('shape');
   function quote(value: unknown) {
-    let cell = String(value ?? '');
+    // Only top-level numbers follow the decimal layout. Nested JSON text keeps its JSON syntax.
+    let cell =
+      typeof value === 'number' && decimalComma ? String(value).replace('.', ',') : String(value ?? '');
     if (safe && typeof value === 'string' && /^(?:\s*[=+\-@＝＋－＠]|[\t\r\n])/.test(cell))
       cell = "'" + cell;
     return '"' + cell.replaceAll('"', '""') + '"';

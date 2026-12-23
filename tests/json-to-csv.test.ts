@@ -72,6 +72,14 @@ test('safe integers, decimals and exponents keep their ordinary number output', 
   assert.equal(convert('[{"n": 1e21}]').csv, '"n"\r\n"1e+21"');
 });
 
+test('semicolon CSV writes top-level decimals with commas and leaves text and nested JSON alone', () => {
+  assert.equal(convert('[{"price": 3.5, "qty": 2}]', ';').csv, '"price";"qty"\r\n"3,5";"2"');
+  assert.equal(convert('[{"price": 3.5}]', ',').csv, '"price"\r\n"3.5"');
+  assert.equal(convert('[{"n": -0.25, "t": "1.5"}]', ';').csv, '"n";"t"\r\n"-0,25";"1.5"');
+  assert.equal(convert('[{"a": {"b": [1.5]}}]', ';').csv, '"a.b"\r\n"[1.5]"');
+  assert.equal(convert('[{"id": 12345678901234567890}]', ';').csv, '"id"\r\n"12345678901234567890"');
+});
+
 test('big integers keep formula protection off and stay exact in the preview', () => {
   const { csv, preview } = convert('[{"id": -12345678901234567890}]');
   assert.equal(csv, '"id"\r\n"-12345678901234567890"');

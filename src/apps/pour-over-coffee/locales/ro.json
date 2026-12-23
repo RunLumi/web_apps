@@ -1,0 +1,34 @@
+{
+  "name": "Cafea pour-over",
+  "title": "Calculator de raport și cronometru pentru cafea pour-over",
+  "summary": "Calculează apa în grame și cronometrează fiecare turnare.",
+  "description": "Stabilește doza și raportul de apă pentru patru turnări. Urmărește citirile cumulative de pe cântar cu un cronometru de extracție de trei minute.",
+  "keywords": "cronometru pour over v60 cafea filtru extracție grame bloom preinfuzare raport rețetă",
+  "steps": [
+    "Cântărește cafeaua uscată și introdu doza în grame.",
+    "Alege câte grame de apă revin pe un gram de cafea. Pune cântarul la zero cu dispozitivul de filtrare așezat pe el.",
+    "Pornește cronometrul când adaugi apa. Toarnă până ajungi la fiecare țintă, fără să mai pui cântarul la zero."
+  ],
+  "example": "Pentru 20 g de cafea la raportul 1 la 16, folosește 320 g de apă. Oprește-te la 60 g, 160 g, 240 g și 320 g pe cântar.",
+  "faqs": [
+    {
+      "q": "Rețeta prezice greutatea din ceașca mea?",
+      "a": "Țintele măsoară apa pe care o adaugi. Cafeaua măcinată reține o parte din apă. Duratele acestea sunt o rețetă de pornire. Scurgerea reală depinde de mărimea măcinăturii, de filtru și de tehnică."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Cafea măcinată (g)",
+    "waterPerGram": "Apă la gram (g)",
+    "water": "apă",
+    "time": "Timp",
+    "add": "Adaugă",
+    "scale": "Cântar",
+    "errorRange": "Introdu între 5 și 100 de grame.",
+    "brewTime": "Timp de extracție",
+    "drain": "Lasă să se scurgă ultimele picături",
+    "pourTo": "Toarnă până la ",
+    "complete": "Rețeta este completă",
+    "bloom": "Udă cafeaua măcinată (bloom)",
+    "pourStep": "Turnarea "
+  }
+}
