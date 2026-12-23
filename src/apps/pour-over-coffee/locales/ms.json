@@ -1,0 +1,34 @@
+{
+  "name": "Kopi pour-over",
+  "title": "Kalkulator nisbah kopi pour-over dan pemasa seduhan",
+  "summary": "Kira air mengikut berat dan masa setiap tuangan.",
+  "description": "Tetapkan dos kopi dan nisbah air untuk mendapatkan resipi empat tuangan. Ikuti bacaan penimbang terkumpul dengan pemasa seduhan tiga minit.",
+  "keywords": "pemasa pour over v60 turas kopi seduh gram bloom nisbah resipi",
+  "steps": [
+    "Timbang kopi kering dan masukkan dos dalam gram.",
+    "Pilih gram air bagi setiap gram kopi. Tetapkan semula penimbang ke sifar dengan pembancuh anda di tempatnya.",
+    "Mulakan pemasa semasa anda menambah air. Tuang sehingga penimbang mencapai setiap sasaran tanpa menetapkan semula ke sifar."
+  ],
+  "example": "Untuk 20 g kopi pada nisbah 1 hingga 16, gunakan 320 g air. Berhenti pada 60 g, 160 g, 240 g dan 320 g pada penimbang.",
+  "faqs": [
+    {
+      "q": "Adakah ini meramalkan berat dalam cawan saya?",
+      "a": "Sasaran mengukur air yang anda tambah. Serbuk kopi menyerap sebahagian air. Masa ini ialah resipi permulaan. Aliran keluar sebenar bergantung pada saiz kisar, turas dan teknik."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Kopi kisar (g)",
+    "waterPerGram": "Air setiap gram (g)",
+    "water": "air",
+    "time": "Masa",
+    "add": "Tambah",
+    "scale": "Penimbang",
+    "errorRange": "Masukkan 5 hingga 100 gram.",
+    "brewTime": "Masa seduhan",
+    "drain": "Biarkan titisan terakhir menitis",
+    "pourTo": "Tuang sehingga ",
+    "complete": "Resipi selesai",
+    "bloom": "Kembangkan serbuk kopi",
+    "pourStep": "Tuang "
+  }
+}

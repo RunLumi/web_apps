@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF & dokumen",
+    "h1": "PDF & dokumen",
+    "title": "Alat PDF dan dokumen setempat percuma",
+    "summary": "Gabung, pisah, mampatkan dan periksa dokumen PDF tanpa memuat naik fail.",
+    "description": "Sunting, gabung, pisah dan optimumkan fail PDF terus dalam penyemak imbas anda. Tiada muat naik, hasil serta-merta."
+  },
+  "images": {
+    "name": "Imej & grafik",
+    "h1": "Imej & grafik",
+    "title": "Alat imej dan foto penyemak imbas percuma",
+    "summary": "Mampatkan, ubah saiz dan tukar foto secara setempat pada peranti anda.",
+    "description": "Mampatkan, ubah saiz dan tukar imej JPEG, PNG dan WebP terus dalam penyemak imbas anda tanpa memuat naik satu foto pun."
+  },
+  "audio-video": {
+    "name": "Audio, video & sari kata",
+    "h1": "Audio, video & sari kata",
+    "title": "Alat audio, video dan sari kata penyemak imbas percuma",
+    "summary": "Laraskan masa sari kata dan proses fail media secara setempat dalam tab anda.",
+    "description": "Segerakkan sari kata SRT dan periksa atau sunting fail audio serta video terus dalam penyemak imbas anda tanpa muat naik fail."
+  },
+  "files": {
+    "name": "Fail & arkib",
+    "h1": "Fail & arkib",
+    "title": "Utiliti fail dan arkib penyemak imbas percuma",
+    "summary": "Periksa, pisah dan pakejkan fail setempat tanpa meninggalkan penyemak imbas anda.",
+    "description": "Bekerja dengan arkib, jumlah semak dan fail berstruktur secara persendirian dalam tab penyemak imbas anda."
+  },
+  "text": {
+    "name": "Teks & penulisan",
+    "h1": "Teks & penulisan",
+    "title": "Utiliti teks, pemformatan dan penulisan percuma",
+    "summary": "Kira, bersihkan, bandingkan dan formatkan teks secara setempat. Analitik laman web mengira lawatan halaman, bukan kandungan alat.",
+    "description": "Analisis, bersihkan, bandingkan dan ubah teks biasa serta Markdown terus dalam penyemak imbas anda."
+  },
+  "developer": {
+    "name": "Pembangun & data",
+    "h1": "Pembangun & data",
+    "title": "Alat penyemak imbas untuk pembangun dan aliran kerja data",
+    "summary": "Tukar JSON kepada CSV, formatkan data dan uji corak secara setempat.",
+    "description": "Tukar data berstruktur seperti JSON dan CSV, enkodkan nilai dan nyahpepijat format pembangun secara persendirian dalam tab ini."
+  },
+  "design": {
+    "name": "Reka bentuk & CSS",
+    "h1": "Reka bentuk & CSS",
+    "title": "Penjana CSS dan reka bentuk UI percuma",
+    "summary": "Laraskan bayang, warna dan peraturan reka letak dengan pratonton langsung.",
+    "description": "Jana bayang kotak CSS, palet warna dan token visual yang kemas dengan pratonton langsung dalam penyemak imbas anda."
+  },
+  "calculators": {
+    "name": "Kalkulator & matematik",
+    "h1": "Kalkulator & matematik",
+    "title": "Kalkulator percuma dan perancang split larian",
+    "summary": "Rancang pembahagian larian, kewangan dan nombor harian dengan formula yang jelas.",
+    "description": "Kira pembahagian kelajuan larian, peratusan dan angka praktikal secara setempat dengan formula yang telus."
+  },
+  "converters": {
+    "name": "Penukar unit & masa",
+    "h1": "Penukar unit & masa",
+    "title": "Penukar unit, ukuran dan masa percuma",
+    "summary": "Tukar unit, zon waktu dan asas nombor dengan tepat dalam penyemak imbas anda.",
+    "description": "Penukaran unit, tarikh dan zon waktu yang pantas dan tepat, dijalankan secara setempat dengan pemformatan mengikut bahasa."
+  },
+  "productivity": {
+    "name": "Pemasa & produktiviti",
+    "h1": "Pemasa & produktiviti",
+    "title": "Pemasa fokus dan alat produktiviti kumpulan percuma",
+    "summary": "Tetapkan masa sesi fokus atau bahagikan kumpulan kepada pasukan yang seimbang.",
+    "description": "Jalankan pemasa fokus senyap, atur pasukan yang seimbang dan permudah sesi harian tanpa akaun."
+  },
+  "security": {
+    "name": "Keselamatan & privasi",
+    "h1": "Keselamatan & privasi",
+    "title": "Alat keselamatan dan privasi sisi-klien percuma",
+    "summary": "Jana kata laluan, cincang dan token setempat tanpa menghantar input anda.",
+    "description": "Buat kata laluan yang kukuh, kira cincang fail dan bersihkan metadata sepenuhnya pada peranti anda sendiri."
+  },
+  "everyday": {
+    "name": "Harian & gaya hidup",
+    "h1": "Harian & gaya hidup",
+    "title": "Pembantu harian dan kalkulator resipi",
+    "summary": "Bancuh kopi pour-over dan uruskan tugas harian praktikal dengan sukatan yang tepat.",
+    "description": "Ukur resipi kopi pour-over dan permudah rutin harian praktikal terus dalam penyemak imbas anda."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Pemasa fokus",
+  "title": "Pemasa fokus dengan tempoh kerja dan rehat tersuai",
+  "summary": "Tetapkan sesi kerja dan rehat pendek dengan pemasa yang senyap.",
+  "description": "Pilih tempoh kerja dan rehat, kemudian mulakan kiraan detik senyap. Tajuk tab menunjukkan masa yang berbaki semasa anda bekerja.",
+  "keywords": "pomodoro belajar kerja rehat produktiviti pemasa 25 minit",
+  "steps": [
+    "Tetapkan minit untuk masa fokus dan masa rehat.",
+    "Tekan Mula. Jeda atau tetapkan semula sesi semasa bila-bila masa anda perlukan.",
+    "Apabila pemasa tamat, pilih sesi seterusnya dan mulakannya."
+  ],
+  "example": "Sesi fokus 25 minit dan rehat 5 minit mengambil masa setengah jam jika anda memulakan rehat dengan segera.",
+  "faqs": [
+    {
+      "q": "Adakah ia akan memainkan penggera?",
+      "a": "Pemasa ini senyap. Ia menggunakan jam untuk mengejar masa apabila anda kembali ke tab latar belakang. Menutup atau memuat semula halaman akan memadamkan sesi."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Tempoh sesi",
+    "focus": "Fokus",
+    "break": "Rehat",
+    "min": "minit",
+    "timesUp": "Masa tamat",
+    "errorRange": "Gunakan 1 hingga 180 minit penuh.",
+    "note": "Kiraan detik senyap. Biarkan tab ini terbuka. Tetapkan semula untuk menukar sesi yang sedang berjalan.",
+    "switchToFocus": "Tukar kepada fokus",
+    "switchToBreak": "Tukar kepada rehat"
+  }
+}
