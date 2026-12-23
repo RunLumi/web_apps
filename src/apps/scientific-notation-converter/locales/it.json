@@ -1,0 +1,43 @@
+{
+  "name": "Convertitore di notazione scientifica e cifre significative",
+  "title": "Convertitore di notazione scientifica e cifre significative",
+  "summary": "Converti numeri tra forma decimale, notazione scientifica, notazione E e notazione ingegneristica, con cifre significative esatte.",
+  "description": "Converti numeri decimali, in notazione E o × 10^, conta le cifre significative, arrotonda da 1 a 15 cifre e copia il risultato.",
+  "keywords": "convertitore notazione scientifica calcolo cifre significative arrotondamento notazione e notazione esponenziale notazione ingegneristica ordine di grandezza mantissa esponente",
+  "steps": [
+    "Inserisci un numero in forma decimale (0.00450), in notazione E (6.022e23) o nel formato × 10^ (4.5 × 10^-3), oppure scegli un esempio rapido.",
+    "Se vuoi, attiva l’arrotondamento alle cifre significative e sposta il cursore tra 1 e 15 cifre significative.",
+    "Leggi la notazione scientifica, la notazione E, la notazione ingegneristica, la forma decimale, il numero di cifre significative e l’ordine di grandezza, poi copia il risultato formattato."
+  ],
+  "example": "La conversione di 0.00450 conta 3 cifre significative (gli zeri iniziali vengono ignorati, lo zero finale dopo il punto decimale viene mantenuto) e restituisce 4.50 × 10^-3, 4.50e-3 e, in notazione ingegneristica, 4.50 × 10^-3. Inserendo 299792458 e arrotondando a 3 cifre significative si ottiene 3.00 × 10^8 (3.00e8, notazione ingegneristica 300 × 10^6, forma decimale 300000000).",
+  "faqs": [
+    {
+      "q": "Come si contano gli zeri nelle cifre significative?",
+      "a": "Gli zeri iniziali prima della prima cifra diversa da zero (come in 0.0045) non sono significativi. Gli zeri compresi tra cifre diverse da zero (1005) e gli zeri finali dopo il punto decimale (0.00450 o 120.0) sono significativi. Gli zeri finali di un numero intero senza punto decimale (1200) non sono significativi, a meno che non si scriva un punto decimale alla fine (1200.)."
+    },
+    {
+      "q": "Qual è la differenza tra notazione scientifica e notazione ingegneristica?",
+      "a": "La notazione scientifica normalizza la mantissa tra 1 e 10 (come 1.234 × 10^5), mentre la notazione ingegneristica limita l’esponente a un multiplo di 3, così che la mantissa sia compresa tra 1 e 1000 (123.4 × 10^3). In questo modo corrisponde direttamente ai prefissi del SI, come kilo, mega, milli e micro."
+    },
+    {
+      "q": "Come gestisce l’arrotondamento i riporti, per esempio 9.99 a 2 cifre significative?",
+      "a": "L’arrotondamento usa un’aritmetica esatta sulla stringa decimale e, nei casi a metà, arrotonda allontanandosi dallo zero. Quando il riporto supera la prima cifra, come per 9.99 arrotondato a 2 cifre significative, la mantissa torna a 1.0 e l’esponente aumenta di 1, dando 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Numero o espressione scientifica",
+    "inputPlaceholder": "es. 0.00450, 6.022e23 o 4.5 × 10^-3",
+    "presetsLabel": "Esempi rapidi",
+    "roundToggle": "Arrotonda alle cifre significative",
+    "targetSigFigsLabel": "Cifre significative",
+    "resultHeading": "Formati convertiti",
+    "scientificLabel": "Notazione scientifica",
+    "eNotationLabel": "Notazione E",
+    "engineeringLabel": "Notazione ingegneristica",
+    "decimalLabel": "Forma decimale",
+    "sigFigsLabel": "Numero di cifre significative",
+    "orderOfMagnitudeLabel": "Ordine di grandezza",
+    "copyENotation": "Copia notazione E",
+    "errorInvalidNumber": "Inserisci un numero valido (decimale, notazione E o notazione × 10^) con un esponente entro ±300."
+  }
+}

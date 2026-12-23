@@ -196,4 +196,23 @@ describe('chord-transposer', () => {
       message: 'semitones',
     });
   });
+
+  it('keeps chord lines transposing around N.C., repeat markers, parentheses and attached barlines', () => {
+    assert.equal(transposeSheet('G  C  N.C.  D', 2).output, 'A  D  N.C.  E');
+    assert.equal(transposeSheet('G C D x2', 2).output, 'A D E x2');
+    assert.equal(transposeSheet('(G) % C', 2).output, '(A) % D');
+    assert.equal(transposeSheet('|G  C|D', 2).output, '|A  D|E');
+    // A line with no chord to move, and a lyric line, stay exactly as they were.
+    assert.equal(transposeSheet('N.C.', 2).output, 'N.C.');
+    assert.equal(transposeSheet('x2', 2).output, 'x2');
+    assert.equal(transposeSheet('Amazing grace, how sweet', 2).output, 'Amazing grace, how sweet');
+  });
+
+  it('rejects over-long chord-like tokens quickly instead of backtracking', () => {
+    const junk = `C${'b9'.repeat(25)}!`;
+    const started = Date.now();
+    assert.equal(transposeChord(junk, 2), null);
+    assert.equal(transposeSheet(junk, 2).output, junk);
+    assert.ok(Date.now() - started < 1000);
+  });
 });

@@ -1,0 +1,54 @@
+{
+  "name": "Akkoorden transponeren",
+  "title": "Akkoorden transponeren: nummers halve tonen hoger of lager",
+  "summary": "Zet akkoordenschema's voor gitaar en piano in seconden in elke toonsoort.",
+  "description": "Transponeer akkoorden boven songteksten en ChordPro-haken per halve toon, kies kruizen of mollen, behoud de uitlijning en zie direct een capotip.",
+  "keywords": "akkoorden transponeren gitaarakkoorden transponeren toonsoort veranderen halve tonen capo chordpro kruizen mollen",
+  "steps": [
+    "Plak een schema met akkoorden boven de tekst of een ChordPro-songblad in het invoerveld.",
+    "Gebruik de knoppen of de schuifregelaar voor halve tonen (−11 tot +11) en kies automatisch, kruizen of mollen.",
+    "Bekijk de capotip en de lijst met gebruikte akkoorden en kopieer of download daarna het getransponeerde blad."
+  ],
+  "example": "Als je G, D/F#, Em7 en C +2 halve tonen omhoog transponeert, krijg je A, E/G#, F#m7 en D. Transponeer je −2 halve tonen omlaag, dan wordt een capo op fret 2 voorgesteld om de oorspronkelijke toonhoogte te behouden.",
+  "faqs": [
+    {
+      "q": "Hoe werkt de capotip?",
+      "a": "Is een nummer te hoog of zitten er lastige barré-akkoorden in, transponeer de akkoordgrepen dan N halve tonen omlaag en zet een capo op fret N. Transponeer je bijvoorbeeld −2 halve tonen omlaag, dan krijg je capo op fret 2, zodat de grepen in de oorspronkelijke toonsoort klinken."
+    },
+    {
+      "q": "Wanneer kies ik kruizen (#) en wanneer mollen (b)?",
+      "a": "De automatische stand houdt de schrijfwijze met mollen aan als je akkoorden met mollen transponeert of omlaag gaat, en gebruikt kruizen als je omhoog gaat. Kies Kruizen of Mollen als de doeltoonsoort de voorkeur geeft aan één notatie (bijvoorbeeld Bb in plaats van A#)."
+    },
+    {
+      "q": "Blijven de songtekst en de kolomafstanden behouden?",
+      "a": "Ja. Gewone tekstregels en sectiekoppen zoals [Verse 1] blijven ongewijzigd. In losse akkoordregels wordt de witruimte automatisch aangepast wanneer akkoordnamen langer of korter worden, zodat de akkoorden boven de juiste lettergrepen blijven staan."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Akkoordenschema invoeren",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholder": "Plak hier regels met akkoorden boven de tekst of [G]ChordPro-[D/F#]songtekst...",
+    "sampleLyric1": "Wonderbare genade, hoe zoet de klank",
+    "sampleLyric2": "Ik was eens ",
+    "sampleLyric3": "verloren, maar ",
+    "sampleLyric4": "nu ben ik ",
+    "sampleLyric5": "gevonden",
+    "semitonesLabel": "Halve tonen",
+    "semitonesUnit": "ht",
+    "stepAriaPrefix": "Verschuiven met",
+    "resetShiftAria": "Verschuiving terugzetten naar 0 halve tonen",
+    "accidentalLabel": "Notatie van voortekens",
+    "accidentalAuto": "Automatisch (volgt de richting)",
+    "accidentalSharps": "Kruizen (#)",
+    "accidentalFlats": "Mollen (b)",
+    "outputHeading": "Getransponeerd akkoordenschema",
+    "shiftSummaryLabel": "Verschuiving:",
+    "capoLabel": "Capo op fret",
+    "capoNone": "Geen capo nodig",
+    "chordsChangedLabel": "akkoorden getransponeerd",
+    "uniqueChordsHeading": "Gebruikte akkoorden",
+    "emptyPrompt": "Typ of plak links een akkoordenschema om het te transponeren.",
+    "errorLimit": "De invoer is langer dan de limiet van 200.000 tekens."
+  }
+}

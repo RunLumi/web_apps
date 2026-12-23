@@ -1,0 +1,54 @@
+{
+  "name": "和弦移调器",
+  "title": "和弦移调：按半音升高或降低歌曲和弦",
+  "summary": "几秒钟就能把吉他和钢琴和弦谱移到任意调。",
+  "description": "按半音移调歌词上方和弦与 ChordPro 方括号和弦，可选升号或降号，保留间距，并即时给出变调夹品位建议。",
+  "keywords": "和弦移调 转调 吉他和弦移调 半音 变调夹 chordpro 升号 降号 换调工具",
+  "steps": [
+    "把歌词上方标和弦的和弦谱或 ChordPro 歌谱粘贴到输入框。",
+    "使用半音按钮或滑块（−11 到 +11），并选择自动、升号或降号。",
+    "查看变调夹建议和所用和弦列表，然后复制或下载移调后的和弦谱。"
+  ],
+  "example": "把 G、D/F#、Em7 和 C 升高 +2 个半音，会得到 A、E/G#、F#m7 和 D。降低 −2 个半音时，会建议在第 2 品夹变调夹，以保持原来的音高。",
+  "faqs": [
+    {
+      "q": "变调夹建议是怎么得出的？",
+      "a": "如果歌曲音太高，或有难按的横按和弦，可以把和弦指型降低 N 个半音，再把变调夹夹在第 N 品。例如降低 −2 个半音，会显示变调夹夹第 2 品，这样弹出来的声音仍是原调。"
+    },
+    {
+      "q": "什么时候该选升号（#），什么时候该选降号（b）？",
+      "a": "自动模式在移调降号和弦或向下移调时保留降号写法，向上移调时使用升号写法。如果目标调更习惯某一种记法（例如用 Bb 而不是 A#），请切换为升号或降号。"
+    },
+    {
+      "q": "歌词和列间距会保留吗？",
+      "a": "会。普通歌词行和 [Verse 1] 之类的段落标题保持原样。单独的和弦行会在和弦名变长或变短时自动调整空格，让和弦仍对齐在正确的音节上方。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "输入和弦谱",
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "placeholder": "在此粘贴歌词上方标和弦的内容，或 [G]ChordPro [D/F#]歌词……",
+    "sampleLyric1": "奇异恩典，何等甘甜",
+    "sampleLyric2": "我曾经 ",
+    "sampleLyric3": "迷失，如今 ",
+    "sampleLyric4": "我已被 ",
+    "sampleLyric5": "寻回",
+    "semitonesLabel": "半音",
+    "semitonesUnit": "半音",
+    "stepAriaPrefix": "移调",
+    "resetShiftAria": "将移调重置为 0 个半音",
+    "accidentalLabel": "变音记号写法",
+    "accidentalAuto": "自动（随移调方向）",
+    "accidentalSharps": "升号（#）",
+    "accidentalFlats": "降号（b）",
+    "outputHeading": "移调后的和弦谱",
+    "shiftSummaryLabel": "移调：",
+    "capoLabel": "变调夹品位",
+    "capoNone": "无需变调夹",
+    "chordsChangedLabel": "个和弦已移调",
+    "uniqueChordsHeading": "所用和弦",
+    "emptyPrompt": "在左侧输入或粘贴和弦谱即可移调。",
+    "errorLimit": "输入内容超过了 200,000 个字符的上限。"
+  }
+}

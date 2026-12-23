@@ -1,0 +1,69 @@
+{
+  "name": "Calculateur de flip immobilier (règle des 70 %)",
+  "title": "Calculateur flip immobilier : règle des 70 %, MAO et profit",
+  "summary": "Calculez l’offre maximale (MAO, règle des 70 %), les travaux, le financement, le profit net, le ROI cash-on-cash et l’ARV d’équilibre.",
+  "description": "Estimez le profit d’un achat-revente dans votre navigateur : MAO 70 %, prêt hard money, points, frais de portage, apport, ROI annualisé et export CSV.",
+  "keywords": "calculateur flip immobilier règle des 70 % mao achat revente travaux profit roi cash-on-cash prêt relais hard money arv seuil de rentabilité",
+  "steps": [
+    "Saisissez la valeur après travaux estimée (ARV, after-repair value), le prix d’achat visé et le budget travaux complet.",
+    "Indiquez la durée de détention, les frais de portage mensuels, les pourcentages de frais à l’achat et à la vente, et les conditions du prêt.",
+    "Vérifiez le statut de la MAO selon la règle des 70 %, le profit net, les fonds propres requis et les indicateurs de ROI, puis exportez ou copiez le détail CSV."
+  ],
+  "example": "Avec une ARV de 400 000 $, un prix d’achat de 220 000 $ et un budget travaux de 55 000 $, la MAO selon la règle des 70 % est de 400 000 $ × 70 % − 55 000 $ = 225 000 $ (critère respecté, avec 5 000 $ de marge). Avec un prêt à 80 % (176 000 $, soit 44 000 $ d’apport) à 10 % en intérêts seuls pendant 6 mois (8 800 $), plus 2 points (3 520 $), 7 200 $ de frais de portage (1 200 $ par mois), 3 % de frais d’achat (6 600 $) et 8 % de frais de vente (32 000 $), le coût total du projet est de 333 120 $ et les fonds propres requis de 125 120 $. Il en résulte un profit net de 66 880 $, un ROI total de 20,08 %, un ROI cash-on-cash de 53,45 % (106,91 % annualisé) et une ARV d’équilibre de 327 304,35 $.",
+  "faqs": [
+    {
+      "q": "Qu’est-ce que la règle des 70 % dans le flip immobilier ?",
+      "a": "La règle des 70 % veut qu’un investisseur ne paie pas plus de 70 % de la valeur après travaux (ARV) d’un bien, moins le coût estimé des réparations. La marge de 30 % est destinée à absorber les frais à l’achat et à la vente, les frais de portage, les charges de financement et le profit."
+    },
+    {
+      "q": "Comment le calculateur modélise-t-il un prêt relais ou un prêt hard money ?",
+      "a": "Le financement suit le modèle à intérêts seuls, courant pour les prêts d’achat-revente : intérêts = montant du prêt × taux annuel × (mois de détention / 12), plus les points de prêt payés d’avance et calculés sur le montant emprunté. Réglez le pourcentage du prêt sur 0 % pour simuler un flip entièrement payé comptant."
+    },
+    {
+      "q": "Qu’est-ce que l’ARV d’équilibre et pourquoi est-elle importante ?",
+      "a": "L’ARV d’équilibre (break-even ARV) est le prix de revente minimal nécessaire pour couvrir l’achat, les travaux, les frais d’achat, le portage et le financement, une fois les frais de vente payés. Comparer votre ARV visée à l’ARV d’équilibre montre votre marge de sécurité à la baisse si le marché se tasse."
+    }
+  ],
+  "ui": {
+    "dealRehabSection": "Opération et travaux",
+    "holdingClosingSection": "Frais de portage et de transaction",
+    "financingSection": "Financement",
+    "analysisSummary": "Synthèse de l’analyse du flip",
+    "costBreakdown": "Détail des coûts et du prêt",
+    "arv": "Valeur après travaux (ARV)",
+    "purchasePrice": "Prix d’achat",
+    "rehabCost": "Budget travaux",
+    "holdingMonths": "Durée de détention (mois)",
+    "monthlyHoldingCost": "Frais de portage mensuels",
+    "buyClosingPct": "Frais à l’achat (%)",
+    "sellClosingPct": "Frais de vente (% de l’ARV)",
+    "loanPct": "Prêt (% du prix d’achat)",
+    "interestRatePct": "Taux d’intérêt (% par an)",
+    "loanPointsPct": "Points de prêt (%)",
+    "resetDefaults": "Réinitialiser les valeurs",
+    "errorInvalid": "Veuillez saisir des valeurs valides : ARV et prix d’achat de 1 à 1 000 000 000, durée de détention de 1 à 60 mois, frais d’achat et de vente de 0 à 25 %, prêt de 0 à 100 %, intérêt de 0 à 50 %, points de 0 à 15 % et aucun coût négatif.",
+    "netProfit": "Profit net estimé",
+    "rule70Status": "Statut de la règle des 70 %",
+    "passBadge": "Respectée",
+    "overMaoBadge": "Au-dessus de la MAO",
+    "mao70": "MAO (règle des 70 %)",
+    "vsMaoDelta": "Marge par rapport à la MAO",
+    "cashRequired": "Fonds propres totaux requis",
+    "roiPct": "ROI total du projet",
+    "cashOnCashRoiPct": "ROI cash-on-cash",
+    "annualizedRoiPct": "ROI annualisé",
+    "breakEvenArv": "ARV d’équilibre",
+    "notApplicable": "N/D",
+    "costItem": "Poste",
+    "amount": "Montant",
+    "downPayment": "Apport",
+    "loanAmount": "Montant du prêt",
+    "buyClosingCost": "Frais à l’achat",
+    "sellClosingCost": "Frais de vente",
+    "totalHoldingCost": "Frais de portage totaux",
+    "totalInterestCost": "Intérêts du prêt (intérêts seuls)",
+    "loanPointsCost": "Points de prêt (frais de dossier)",
+    "totalFinancingCost": "Coût total du financement",
+    "totalProjectCost": "Coût total du projet"
+  }
+}

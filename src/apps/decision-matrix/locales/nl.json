@@ -1,0 +1,65 @@
+{
+  "name": "Gewogen beslissingsmatrix",
+  "title": "Gewogen beslissingsmatrix online: opties vergelijken",
+  "summary": "Beoordeel opties op gewogen criteria, bekijk de rangschikking en deel je matrix via een link.",
+  "description": "Vergelijk tot 8 opties op 10 gewogen criteria in een snelle matrix met voor- en nadelen. Bereken de rangschikking, exporteer als CSV of deel een compacte link.",
+  "keywords": "gewogen beslissingsmatrix keuzematrix voordelen nadelen opties vergelijken criteria weging score rangschikking csv delen",
+  "steps": [
+    "Voeg tot 10 beslissingscriteria toe en geef elk een gewicht van 1 tot 10.",
+    "Noteer tot 8 opties en geef elke optie per criterium een score van 0 tot 10.",
+    "Bekijk de winnaar in de rangschikking en de percentages en kopieer daarna de deellink of download de CSV."
+  ],
+  "example": "Als je 3 laptops vergelijkt op Prijs-kwaliteit (gewicht 8), Prestaties (9), Accuduur (7) en Draagbaarheid (6), is de maximale score 300. Lichte ultrabook scoort 7, 8, 9 en 10, goed voor 251 / 300 (83,7%), en verslaat Budget Plus met 217 / 300 (72,3%) en Pro-werkstation met 194 / 300 (64,7%).",
+  "faqs": [
+    {
+      "q": "Hoe wordt het percentage van de gewogen score berekend?",
+      "a": "De score per criterium (0–10) wordt vermenigvuldigd met het gewicht (1–10); de uitkomsten worden opgeteld tot het gewogen totaal, dat wordt gedeeld door het maximaal haalbare totaal (som van de gewichten × 10) om een percentage te krijgen."
+    },
+    {
+      "q": "Wat gebeurt er als twee opties dezelfde totaalscore hebben?",
+      "a": "Opties met een gelijke score krijgen precies dezelfde positie in de overzichtstabel, en de melding bij de beste keuze vermeldt de gelijke stand in plaats van willekeurig één winnaar te kiezen."
+    },
+    {
+      "q": "Wordt mijn beslissingsmatrix ergens geüpload als ik een link kopieer?",
+      "a": "Nee. De hele matrix wordt lokaal in je browser gecodeerd in het #-fragment van je link, dus de matrix wordt nooit naar een server gestuurd."
+    }
+  ],
+  "ui": {
+    "sampleCrit1": "Prijs-kwaliteit",
+    "sampleCrit2": "Prestaties",
+    "sampleCrit3": "Accuduur",
+    "sampleCrit4": "Draagbaarheid",
+    "sampleOpt1": "Lichte ultrabook",
+    "sampleOpt2": "Pro-werkstation",
+    "sampleOpt3": "Budget Plus",
+    "criteriaHeading": "Criteria en gewichten (1–10)",
+    "criteriaCountLabel": "Criteria",
+    "addCriterion": "Criterium toevoegen",
+    "removeCriterion": "Criterium verwijderen",
+    "criterionNameLabel": "Naam van het criterium",
+    "criterionPlaceholder": "bijv. Kosten",
+    "weightLabel": "Gewicht",
+    "newCriterionDefault": "Criterium",
+    "matrixHeading": "Opties en scores (0–10)",
+    "matrixHint": "Geef elke optie voor ieder criterium een score van 0 (slechtst) tot 10 (best).",
+    "addOption": "Optie toevoegen",
+    "removeOption": "Optie verwijderen",
+    "optionNameLabel": "Naam van de optie",
+    "optionPlaceholder": "bijv. Optie A",
+    "newOptionDefault": "Optie",
+    "resultsHeading": "Rangschikking",
+    "winnerLabel": "Beste keuze",
+    "tiedWinnerLabel": "Gedeelde 1e plaats",
+    "rankCol": "Positie",
+    "optionCol": "Optie",
+    "scoreCol": "Gewogen score",
+    "pctCol": "Score %",
+    "actionsCol": "Actie",
+    "maxScoreMeta": "Maximaal haalbaar",
+    "invalidLink": "Ongeldige of te grote deellink. De standaardmatrix wordt getoond.",
+    "emptyNameError": "Elk criterium en elke optie heeft een naam nodig (maximaal 60 tekens).",
+    "labelTooLongError": "Namen mogen maximaal 60 tekens lang zijn.",
+    "weightRangeError": "Gewichten moeten getallen tussen 1 en 10 zijn.",
+    "scoreRangeError": "Scores moeten getallen tussen 0 en 10 zijn."
+  }
+}

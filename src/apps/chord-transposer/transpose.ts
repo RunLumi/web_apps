@@ -69,6 +69,12 @@ const CHORD_REGEX = new RegExp(
 );
 
 const BARLINE_REGEX = /^(?:\|+|[/-])$/;
+// "N.C." (no chord), repeat counts such as "x2" or "×4", and the "%" repeat sign belong on a
+// chord line without being chords, so they pass through untouched.
+const NO_CHORD_MARKER_REGEX = /^(?:N\.C\.?|[x×]\d{1,2}|%)$/i;
+// Real chord symbols are far shorter. The cap stops the nested optional groups in SUFFIX_PATTERN
+// from backtracking exponentially on pasted junk such as "Cb9b9b9...!".
+const MAX_CHORD_TOKEN_LENGTH = 32;
 const CHORDPRO_REGEX = /\[([^\[\]\s]+)\]/g;
 
 function normalizeSemitones(semitones: number): number {
@@ -118,7 +124,7 @@ export function transposeChord(
   semitones: number,
   pref: AccidentalPreference = 'auto',
 ): string | null {
-  if (!chord) return null;
+  if (!chord || chord.length > MAX_CHORD_TOKEN_LENGTH) return null;
   const match = CHORD_REGEX.exec(chord);
   if (!match) return null;
 
@@ -147,7 +153,8 @@ interface LineToken {
 
 function tokenizeWithOffsets(line: string): LineToken[] {
   const tokens: LineToken[] = [];
-  const regex = /\S+/g;
+  // Pipes are tokens of their own, so "|G" and "C|D" split into barlines and chords.
+  const regex = /\|+|[^\s|]+/g;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(line)) !== null) {
     tokens.push({
@@ -194,6 +201,31 @@ function transposeChordProLine(
   return { text, hadChord };
 }
 
+interface LinePiece {
+  text: string;
+  from: string | null;
+  to: string | null;
+}
+
+// Classifies one token of a standalone chord line. Barlines and no-chord markers pass through; a
+// chord, bare or in parentheses, is transposed. Anything else returns null, which marks the line
+// as lyrics.
+function transposeLineToken(
+  text: string,
+  semitones: number,
+  pref: AccidentalPreference,
+): LinePiece | null {
+  if (BARLINE_REGEX.test(text) || NO_CHORD_MARKER_REGEX.test(text)) {
+    return { text, from: null, to: null };
+  }
+  const wrapped = /^\((.+)\)$/.exec(text);
+  const inner = wrapped?.[1];
+  const chord = inner ?? text;
+  const next = transposeChord(chord, semitones, pref);
+  if (!next) return null;
+  return { text: inner === undefined ? next : `(${next})`, from: chord, to: next };
+}
+
 function transposeChordOnlyLine(
   line: string,
   semitones: number,
@@ -205,21 +237,17 @@ function transposeChordOnlyLine(
   const tokens = tokenizeWithOffsets(line);
   if (tokens.length === 0) return line;
 
-  const transposedTokens: (string | null)[] = [];
+  const transposedTokens: LinePiece[] = [];
   let chordCount = 0;
 
   for (const token of tokens) {
-    if (BARLINE_REGEX.test(token.text)) {
-      transposedTokens.push(token.text);
-      continue;
-    }
-    const next = transposeChord(token.text, semitones, pref);
-    if (!next) {
+    const piece = transposeLineToken(token.text, semitones, pref);
+    if (!piece) {
       // Not a standalone chord line — preserve lyrics untouched.
       return line;
     }
-    chordCount += 1;
-    transposedTokens.push(next);
+    if (piece.to !== null) chordCount += 1;
+    transposedTokens.push(piece);
   }
 
   if (chordCount === 0) return line;
@@ -229,22 +257,23 @@ function transposeChordOnlyLine(
 
   for (let i = 0; i < tokens.length; i += 1) {
     const orig = tokens[i];
-    const nextText = transposedTokens[i]!;
-    if (!BARLINE_REGEX.test(orig.text)) {
-      recordChord(orig.text, nextText, uniqueSet, uniqueChords, counters);
+    const piece = transposedTokens[i]!;
+    if (piece.from !== null && piece.to !== null) {
+      recordChord(piece.from, piece.to, uniqueSet, uniqueChords, counters);
     }
 
-    out += nextText;
-    curCol += nextText.length;
+    out += piece.text;
+    curCol += piece.text.length;
 
     if (i < tokens.length - 1) {
       const nextOrig = tokens[i + 1];
       const origGap = line.slice(orig.end, nextOrig.start);
       const targetSpaces = nextOrig.start - curCol;
-      if (targetSpaces === origGap.length) {
+      // Attached pieces such as "|G" keep touching, so no space is invented between them.
+      if (origGap.length > 0 && targetSpaces === origGap.length) {
         out += origGap;
         curCol += origGap.length;
-      } else {
+      } else if (origGap.length > 0) {
         const count = Math.max(1, targetSpaces);
         out += ' '.repeat(count);
         curCol += count;

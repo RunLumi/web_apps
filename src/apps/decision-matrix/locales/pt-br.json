@@ -1,0 +1,65 @@
+{
+  "name": "Matriz de decisão ponderada",
+  "title": "Matriz de decisão ponderada online: compare opções",
+  "summary": "Avalie opções com critérios ponderados, veja a classificação e compartilhe a matriz por link.",
+  "description": "Compare até 8 opções em 10 critérios ponderados numa matriz rápida de prós e contras. Calcule a classificação, exporte em CSV ou compartilhe um link compacto.",
+  "keywords": "matriz de decisão ponderada prós e contras comparar opções critérios pesos pontuação classificação csv compartilhar",
+  "steps": [
+    "Adicione até 10 critérios de decisão e atribua a cada um um peso de 1 a 10.",
+    "Liste até 8 opções e dê a cada uma uma nota de 0 a 10 em cada critério.",
+    "Confira a opção vencedora na classificação e as porcentagens, depois copie o link de compartilhamento ou baixe o CSV."
+  ],
+  "example": "Ao comparar 3 notebooks em Custo-benefício (peso 8), Desempenho (9), Duração da bateria (7) e Portabilidade (6), a pontuação máxima é 300. Ultrabook leve recebe 7, 8, 9 e 10, totalizando 251 / 300 (83,7%), e supera Budget Plus, com 217 / 300 (72,3%), e Estação de trabalho Pro, com 194 / 300 (64,7%).",
+  "faqs": [
+    {
+      "q": "Como é calculada a porcentagem da pontuação ponderada?",
+      "a": "A nota de cada critério (0–10) é multiplicada pelo seu peso (1–10); os resultados são somados para obter o total ponderado, que é dividido pelo total máximo possível (soma dos pesos × 10) para gerar uma porcentagem."
+    },
+    {
+      "q": "O que acontece quando duas opções empatam na pontuação total?",
+      "a": "As opções empatadas recebem exatamente a mesma posição na tabela de resumo, e o destaque da melhor opção informa o empate em vez de escolher arbitrariamente uma vencedora."
+    },
+    {
+      "q": "Minha matriz de decisão é enviada para algum lugar quando copio um link?",
+      "a": "Não. A matriz inteira é codificada localmente, no seu navegador, no fragmento # do link, portanto a matriz nunca é enviada a um servidor."
+    }
+  ],
+  "ui": {
+    "sampleCrit1": "Custo-benefício",
+    "sampleCrit2": "Desempenho",
+    "sampleCrit3": "Duração da bateria",
+    "sampleCrit4": "Portabilidade",
+    "sampleOpt1": "Ultrabook leve",
+    "sampleOpt2": "Estação de trabalho Pro",
+    "sampleOpt3": "Budget Plus",
+    "criteriaHeading": "Critérios e pesos (1–10)",
+    "criteriaCountLabel": "Critérios",
+    "addCriterion": "Adicionar critério",
+    "removeCriterion": "Remover critério",
+    "criterionNameLabel": "Nome do critério",
+    "criterionPlaceholder": "ex.: Custo",
+    "weightLabel": "Peso",
+    "newCriterionDefault": "Critério",
+    "matrixHeading": "Opções e notas (0–10)",
+    "matrixHint": "Dê a cada opção uma nota de 0 (pior) a 10 (melhor) em cada critério.",
+    "addOption": "Adicionar opção",
+    "removeOption": "Remover opção",
+    "optionNameLabel": "Nome da opção",
+    "optionPlaceholder": "ex.: Opção A",
+    "newOptionDefault": "Opção",
+    "resultsHeading": "Classificação",
+    "winnerLabel": "Melhor opção",
+    "tiedWinnerLabel": "Empate em 1º lugar",
+    "rankCol": "Posição",
+    "optionCol": "Opção",
+    "scoreCol": "Pontuação ponderada",
+    "pctCol": "Pontuação %",
+    "actionsCol": "Ação",
+    "maxScoreMeta": "Máximo possível",
+    "invalidLink": "Link de compartilhamento inválido ou grande demais. Exibindo a matriz padrão.",
+    "emptyNameError": "Todo critério e toda opção precisam de um nome (até 60 caracteres).",
+    "labelTooLongError": "Os nomes devem ter no máximo 60 caracteres.",
+    "weightRangeError": "Os pesos devem ser números entre 1 e 10.",
+    "scoreRangeError": "As notas devem ser números entre 0 e 10."
+  }
+}

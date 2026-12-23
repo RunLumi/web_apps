@@ -235,3 +235,22 @@ test('buildFlipCsv outputs RFC-4180 CSV with escaping and N/A handling', () => {
     assert(lines.some((line) => line === 'Annualized ROI,N/A'));
   }
 });
+
+test('a deal priced exactly at the 70% rule passes despite binary rounding', () => {
+  const exact = calculateFlip({
+    ...DEFAULT_FLIP_INPUT,
+    arv: 90000,
+    purchasePrice: 63000,
+    rehabCost: 0,
+  });
+  assert.notEqual(exact, null);
+  if (exact) {
+    assert.equal(exact.mao70, 63000);
+    assert.equal(exact.vsMaoDelta, 0);
+    assert.equal(exact.passes70Rule, true);
+  }
+});
+
+test('returns null instead of an Infinity result when a holding cost overflows', () => {
+  assert.equal(calculateFlip({ ...DEFAULT_FLIP_INPUT, monthlyHoldingCost: 1e308 }), null);
+});
