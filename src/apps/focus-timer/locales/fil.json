@@ -1,0 +1,30 @@
+{
+  "name": "Timer para sa focus",
+  "title": "Focus timer na may custom na haba ng trabaho at pahinga",
+  "summary": "Magtakda ng work interval at maikling pahinga gamit ang tahimik na timer.",
+  "description": "Pumili ng haba ng trabaho at pahinga, saka simulan ang tahimik na countdown. Ipinapakita ng pamagat ng tab ang natitirang oras habang nagtatrabaho ka.",
+  "keywords": "pomodoro pag-aaral trabaho pahinga productivity 25 minutong timer study work rest focus",
+  "steps": [
+    "Itakda ang mga minuto para sa focus at pahinga.",
+    "Pindutin ang Start. I-pause o i-reset ang kasalukuyang interval kapag kailangan.",
+    "Kapag natapos ang timer, pumili ng susunod na interval at simulan ito."
+  ],
+  "example": "Ang 25 minutong focus interval at 5 minutong pahinga ay aabot ng kalahating oras kung sisimulan agad ang pahinga.",
+  "faqs": [
+    {
+      "q": "Mag-a-alarm ba ito?",
+      "a": "Tahimik ang timer na ito. Ginagamit nito ang orasan para makahabol kapag bumalik ka sa background tab. Kapag isinara o nire-reload ang pahina, nabubura ang sesyon."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Haba ng sesyon",
+    "focus": "Pokus",
+    "break": "Pahinga",
+    "min": "minuto",
+    "timesUp": "Tapos na ang oras",
+    "errorRange": "Gumamit ng 1 hanggang 180 buong minuto.",
+    "note": "Tahimik na countdown. Panatilihing bukas ang tab na ito. I-reset para baguhin ang tumatakbong interval.",
+    "switchToFocus": "Lumipat sa pokus",
+    "switchToBreak": "Lumipat sa pahinga"
+  }
+}

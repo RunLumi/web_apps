@@ -2,7 +2,9 @@
 // no saving. A zero or invalid original size returns 0 instead of NaN.
 export function savingPercent(originalBytes: number, outputBytes: number): number {
   if (!(originalBytes > 0) || !Number.isFinite(outputBytes)) return 0;
-  return Math.round(100 * (1 - outputBytes / originalBytes));
+  const percent = Math.round(100 * (1 - outputBytes / originalBytes));
+  // Only an empty output is a full saving. A non-empty output is capped at 99% so the label never implies a zero-byte file.
+  return outputBytes > 0 ? Math.min(percent, 99) : percent;
 }
 
 // Size-row label. A saving that rounds to 0% (or an output that grows) shows the

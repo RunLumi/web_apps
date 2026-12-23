@@ -1,0 +1,38 @@
+{
+  "name": "Pang-compress ng larawan",
+  "title": "I-compress ang larawan sa JPEG o WebP nang lokal",
+  "summary": "I-resize ang litrato at paliitin ang laki ng file bago ibahagi.",
+  "description": "Gawing mas maliit na file ang larawang JPEG, PNG o WebP. Ayusin ang pinakamahabang gilid at kalidad, pagkatapos ihambing ang mga laki bago mag-download.",
+  "keywords": "jpeg to jpg larawan litrato laki ng file resize paliitin png webp convert compress image photo",
+  "steps": [
+    "Pumili ng static na larawan na hanggang 20 MB at 24 megapixel.",
+    "Itakda ang pinakamahabang gilid sa pixel, at piliin ang JPEG o WebP.",
+    "Suriin ang preview at bilang ng byte. I-download ang bagong file kung angkop ito sa iyo."
+  ],
+  "example": "Ang litratong 4032 × 3024 na may limit na 1600 px ay magiging 1600 × 1200. Ang mas maliit na orihinal ay nananatili sa sarili nitong sukat.",
+  "faqs": [
+    {
+      "q": "Bakit lumaki ang file?",
+      "a": "Maaaring lumaki ang file kapag muling in-encode ang lubos nang na-compress na larawan. Subukan ang mas mababang kalidad o mas maliit na gilid. Pinupuno ng puti ang mga transparent na bahagi sa JPEG. Nawawala ang galaw ng mga animated na larawan."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Pumili ng JPEG, PNG o WebP na hanggang 20 MB.",
+    "errorEncode": "Hindi ma-encode ang larawang ito. Subukan ang JPEG na output o mas maliit na pinakamahabang gilid.",
+    "errorEdge": "Gumamit ng buong numero mula 1 hanggang 8192.",
+    "errorMegapixels": "Higit sa 24 megapixel ang litratong ito. Pumili ng mas maliit na litrato.",
+    "dropPrompt": "I-drop ang litrato dito",
+    "replaceImage": "Palitan ang larawan",
+    "chooseImage": "Pumili ng larawan",
+    "longestSide": "Pinakamahabang gilid (px)",
+    "output": "Resulta",
+    "quality": "Kalidad",
+    "preview": "Tingnan",
+    "outputAlt": "Preview ng output",
+    "noSaving": "Walang natipid sa laki",
+    "downloadImage": "I-download ang larawan",
+    "clear": "I-clear",
+    "processing": "Pinoproseso…",
+    "emptyPrompt": "Pumili ng litrato para magsimula"
+  }
+}

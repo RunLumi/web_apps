@@ -1,0 +1,49 @@
+{
+  "name": "Pang-shift ng subtitle",
+  "title": "I-shift ang timing ng SRT subtitle at ayusin ang drift",
+  "summary": "Ilipat ang bawat subtitle nang mas maaga o mas huli, o ayusin ang linear na drift gamit ang dalawang sync point.",
+  "description": "Ayusin ang pare-parehong delay o unti-unting drift ng subtitle sa SRT file. Tingnan ang bagong oras, saka i-download ang naka-sync na subtitle.",
+  "keywords": "srt captions sync offset delay advance drift framerate subtitles timing pelikula movies subtitle sync",
+  "steps": [
+    "Buksan ang UTF-8 na SRT file na hanggang 1 MB o i-paste ang laman nito.",
+    "Piliin ang Pare-parehong offset para maglagay ng millisecond, o ang Drift sa dalawang punto para i-align ang isang maagang at isang huling timestamp ng subtitle sa video.",
+    "Suriin ang anumang inalis o pinaikling cue, i-download ang SRT at tingnan ito kasama ang video."
+  ],
+  "example": "Kung nagsisimula ang isang cue sa 00:00:03,250 pero nagsisimula ang pagsasalita sa 00:00:02,500, maglagay ng −750 ms. Para sa unti-unting drift (tulad ng 24 papuntang 25 fps), lumipat sa drift sa dalawang punto at i-align ang dalawang cue malapit sa simula at dulo.",
+  "faqs": [
+    {
+      "q": "Paano kung mapunta sa ilalim ng zero ang isang subtitle?",
+      "a": "Ang cue na tumatawid sa zero ay nagsisimula sa zero. Ang mga cue na nagtatapos sa zero o bago pa rito ay inaalis at binibilang. Gamitin ang drift sa dalawang punto para ayusin ang delay na unti-unting lumalaki sa paglipas ng panahon."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Magandang umaga.",
+    "sampleLine2": "Tara na?",
+    "errorOffset": "Maglagay ng buong bilang ng millisecond sa loob ng ±24 na oras.",
+    "errorSize": "Nalampasan ang limit na 1 MB.",
+    "errorFormat": "Suriin ang mga SRT timestamp, ayos ng cue at mga blankong linya.",
+    "errorFile": "Pumili ng UTF-8 na file na hanggang 1 MB.",
+    "errorTimestamp": "Maglagay ng timestamp sa anyong HH:MM:SS,mmm (o may tuldok).",
+    "errorSyncOrder": "Dapat mas huli ang ikalawang sync point kaysa sa una, sa oras ng subtitle at ng video.",
+    "errorSyncRange": "Dapat nasa pagitan ng 0.5× at 2.0× ang speed factor.",
+    "openSrt": "Buksan ang SRT",
+    "subtitleText": "Teksto ng subtitle",
+    "modeLabel": "Uri ng sync",
+    "modeOffset": "Pare-parehong offset",
+    "modeDrift": "Drift sa dalawang punto",
+    "offsetLabel": "Agwat (ms)",
+    "syncSource1": "Oras ng subtitle ng cue 1",
+    "syncTarget1": "Oras ng video ng cue 1",
+    "syncSource2": "Oras ng subtitle ng cue 2",
+    "syncTarget2": "Oras ng video ng cue 2",
+    "speedLabel": "Bilis",
+    "shiftedHeading": "Mga nailipat na subtitle",
+    "cues": "Mga cue",
+    "removed": "Inalis",
+    "clipped": "Pinaikli",
+    "review": "Mga pagbabago sa simula ng video",
+    "dropped": "Inalis",
+    "approve": "Ilapat ang mga pagbabagong ito sa download",
+    "empty": "Wala nang natitirang subtitle. Bawasan ang negatibong offset."
+  }
+}
