@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Lumaktaw sa nilalaman",
+    "homeAria": "Pangunahing pahina ng Lumi Web Apps",
+    "navAria": "Nabigasyon",
+    "privacy": "Pagkapribado",
+    "privacyFooter": "Pagkapribado",
+    "licenses": "Mga lisensya",
+    "saved": "Naka-save",
+    "savedApps": "Mga naka-save na app",
+    "language": "Wika",
+    "chooseLanguage": "Pumili ng wika",
+    "searchLanguages": "Maghanap ng wika…",
+    "close": "Isara",
+    "tierLabels": {
+      "1": "Pangunahing pandaigdig",
+      "2": "Panrehiyon",
+      "3": "Pandaigdig",
+      "4": "Higit pang wika"
+    },
+    "privacyDialog": {
+      "title": "Ano ang nananatili rito?",
+      "p1": "Nananatili sa tab na ito ang iyong mga file, teksto at kalkulasyon. Inihahatid ng Lumi ang site sa pamamagitan ng Cloudflare. Ang pagbubukas ng pahina ay nagpapadala ng karaniwang web request, kasama ang iyong IP address at path ng pahina. Gumagamit ang bawat pahina ng /webapps/ ng Google Analytics para bilangin ang mga bisita, maliban kung ipinapahiwatig ng iyong browser ang Global Privacy Control (GPC) o Do Not Track (DNT). Hindi kasama sa mga URL ng pahina sa analytics ang mga value ng query at fragment. Maaaring gumamit ang Google ng cookies at magproseso ng datos tungkol sa device at paggamit.",
+      "p2": "Ang mga ID ng naka-save na app at ang kagustuhan sa layout lang ang gumagamit ng local storage. Burahin ang mga ito sa pamamagitan ng pag-alis ng mga bookmark at pag-reset ng view, o sa pag-clear ng site data. Nagbabahagi ng parehong storage ng browser ang iba pang pahina sa domain na ito.",
+      "p3": "Kasama sa shared settings link ang mga setting na nakikita. Sinumang may hawak ng link na iyon ay mababasa ang mga ito. Nananatili sa iyong kontrol ang mga clipboard copy at download."
+    }
+  },
+  "home": {
+    "heading": "Mga pang-araw-araw na kasangkapan",
+    "title": "Libreng browser tool para sa pang-araw-araw na gawain",
+    "tagline": "Libreng web app na tumatakbo sa iyong browser. Walang sign-up, walang upload.",
+    "categorySuffix": " Gumagana nang lokal sa iyong browser nang libre.",
+    "pageSuffix": " · Pahina "
+  },
+  "directory": {
+    "allApps": "Lahat ng app",
+    "allAppsShort": "Lahat",
+    "searchLabel": "Maghanap sa lahat ng app",
+    "searchPlaceholder": "Maghanap ng app o gawain…",
+    "clearSearch": "I-clear ang paghahanap",
+    "categoriesAria": "Mga kategorya",
+    "gridView": "Pagtingin sa grid",
+    "listView": "Pagtingin sa listahan",
+    "savedApps": "Mga naka-save na app",
+    "searchResults": "Mga resulta ng paghahanap",
+    "showAll": "Ipakita lahat",
+    "indexError": "Hindi ma-load ang search index.",
+    "retry": "Subukan muli",
+    "noSavedTitle": "Wala pang naka-save na app",
+    "noSavedBody": "Pumili ng bookmark para mapanatili ang app sa browser na ito.",
+    "noResultsTitle": "Walang tugmang app",
+    "noResultsBody": "Subukan ang mas maikling parirala o uri ng file.",
+    "appsAria": "Mga app",
+    "showMore": "Magpakita pa",
+    "prev": "Bumalik",
+    "next": "Susunod"
+  },
+  "tool": {
+    "breadcrumbsAria": "Breadcrumb",
+    "allApps": "Lahat ng app",
+    "enableJs": "I-enable ang JavaScript para magamit ang app na ito.",
+    "processedLocally": "Pinoproseso sa iyong device",
+    "howToUse": "Paano ito gamitin",
+    "example": "Halimbawa",
+    "faq": "Mga madalas itanong",
+    "relatedApps": "Mga kaugnay na app"
+  },
+  "controls": {
+    "copy": "Kopyahin",
+    "copied": "Nakopya",
+    "copySettingsLink": "Kopyahin ang link ng mga setting",
+    "copyManually": "Kopyahin nang manu-mano",
+    "download": "I-download",
+    "start": "Simulan",
+    "pause": "I-pause",
+    "startAgain": "Simulan muli",
+    "reset": "I-reset",
+    "save": "I-save",
+    "saved": "Naka-save",
+    "saveApp": "I-save ang app",
+    "removeFromSaved": "Alisin sa mga naka-save",
+    "saveError": "Hindi ma-save. Tingnan ang mga setting ng storage ng iyong browser."
+  },
+  "footer": {
+    "tagline": "Pribado at local-first na mga tool sa browser na tumatakbo mismo sa iyong tab. Walang sign-up at walang pag-upload ng file.",
+    "toolsLabel": "na kasangkapan",
+    "languagesCountLabel": "na wika",
+    "localOnly": "Lokal na proseso",
+    "categoriesHeading": "Mga kategorya",
+    "popularHeading": "Mga itinatampok na tool",
+    "resourcesHeading": "Mga mapagkukunan",
+    "languagesHeading": "Mga wika",
+    "moreLanguages": "Higit pang wika",
+    "sitemap": "Mapa ng site",
+    "localeSitemap": "Sitemap ng wika",
+    "lastBuilt": "Pinakabagong build",
+    "copyright": "Lumi Web Apps"
+  }
+}

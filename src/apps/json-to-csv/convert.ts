@@ -57,7 +57,8 @@ export function convert(source: string, separator = ',', safe = true) {
   const decimalComma = separator === ';';
   if (source.length > 2_000_000 || new TextEncoder().encode(source).length > 2_000_000)
     throw Error('limit');
-  const parsed = parseExact(source);
+  // A byte-order mark from a UTF-8 file is not JSON whitespace, so drop one leading U+FEFF first.
+  const parsed = parseExact(source.replace(/^\uFEFF/, ''));
   const data = Array.isArray(parsed) ? parsed : [parsed];
   if (data.length > 20_000) throw Error('limit');
   if (!data.length || !data.every(record)) throw Error('shape');

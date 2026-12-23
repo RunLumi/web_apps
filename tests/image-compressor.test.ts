@@ -65,6 +65,14 @@ test('savingLabel never shows a minus zero percent', () => {
   assert.equal(savingLabel(0, 0, NO_SAVING), NO_SAVING);
 });
 
+test('savingPercent never reports a full saving for a non-empty output', () => {
+  // Valid case: 10 MB down to 3 KB is 99.97%, shown as 99% rather than 100%
+  assert.equal(savingPercent(10_000_000, 3000), 99);
+  assert.equal(savingLabel(10_000_000, 3000, NO_SAVING), '\u221299%');
+  // Boundary: only an empty output is a full saving
+  assert.equal(savingPercent(1000, 0), 100);
+});
+
 test('imageDimensions reads a PNG size from its IHDR header', () => {
   const png = (width: number, height: number) =>
     bytesOf(

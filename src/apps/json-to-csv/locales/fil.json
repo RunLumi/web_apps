@@ -1,0 +1,37 @@
+{
+  "name": "JSON sa CSV",
+  "title": "I-convert ang JSON array sa CSV sa iyong browser",
+  "summary": "Gawing flat na table na handa para sa spreadsheet ang nested na JSON.",
+  "description": "I-paste ang JSON object o array ng mga record. Tingnan ang mga column at i-export ang CSV na may kuwit o semicolon, lahat sa tab na ito.",
+  "keywords": "convert converter spreadsheet excel nested objects flatten array table delimiter json sa csv",
+  "steps": [
+    "I-paste ang JSON na hanggang 2 MB. Gumamit ng isang object o array ng mga object.",
+    "Pumili ng delimiter at suriin ang unang mga row para sa nested na column.",
+    "Kopyahin ang CSV o i-download ang UTF-8 na file. Panatilihing naka-on ang proteksyon sa formula para sa hindi pamilyar na teksto."
+  ],
+  "example": "Ang object na {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} ay gagawa ng dalawang column, city.name at days. Nananatili sa iisang cell ang listahan.",
+  "faqs": [
+    {
+      "q": "Ano ang maaaring magbago habang nagko-convert?",
+      "a": "Nagiging blankong cell ang mga nawawalang value at null. Ang tuldok sa key ay nagiging \\. para hindi ito mabasa bilang nesting. Ilagay sa quotes ang mahahabang ID para hindi mawala ang mga digit. Ang proteksyon sa formula ay naglalagay ng apostrophe sa unahan ng mapanganib na teksto. I-import bilang teksto sa iyong spreadsheet ang mga sensitibong column."
+    }
+  ],
+  "ui": {
+    "clear": "I-clear",
+    "loadExample": "I-load ang halimbawa",
+    "delimiter": "Pampaghiwalay",
+    "comma": "Kuwit",
+    "semicolon": "Tuldok-kuwit",
+    "guardFormulas": "Protektahan laban sa mga formula ng spreadsheet",
+    "previewHeading": "Preview ng CSV",
+    "errorLimit": "Limit: 2 MB, 20,000 na row, 200 na column, 250,000 na cell at 32 na antas ng nesting.",
+    "errorShape": "Gumamit ng mga record na may kahit isang column at mga finite na numero.",
+    "errorWorker": "Hindi masimulan ng browser ang converter. I-reload at subukan muli.",
+    "errorInvalid": "Hindi valid na JSON. Suriin ang mga quote, kuwit at bracket.",
+    "rows": "Mga row",
+    "columns": "Mga column",
+    "firstFiveRows": "Unang 5 row",
+    "converting": "Nagko-convert…",
+    "emptyPrompt": "I-paste ang JSON para magsimula."
+  }
+}

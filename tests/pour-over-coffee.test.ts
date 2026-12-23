@@ -22,6 +22,12 @@ test('the worked example in en.json matches the recipe output', () => {
   assert.deepEqual(recipe(20, 16), [60, 160, 240, 320]);
 });
 
+test('a water total that is exactly half a gram rounds up despite float error', () => {
+  // 8.2 g × 12.5 and 16.9 g × 15 are exact halves, but binary floats store the products just below .5
+  assert.deepEqual(recipe(8.2, 12.5), [25, 52, 77, 103]);
+  assert.deepEqual(recipe(16.9, 15), [51, 127, 191, 254]);
+});
+
 test('half-step ratios print with the locale decimal separator', () => {
   assert.equal(formatNumber('it', 16.5, { maximumFractionDigits: 1 }), '16,5');
   assert.equal(formatNumber('en', 16.5, { maximumFractionDigits: 1 }), '16.5');

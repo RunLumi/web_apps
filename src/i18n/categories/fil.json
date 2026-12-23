@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF at dokumento",
+    "h1": "PDF at dokumento",
+    "title": "Libreng lokal na tool para sa PDF at dokumento",
+    "summary": "I-merge, hatiin, i-compress at suriin ang mga PDF nang hindi nag-a-upload ng file.",
+    "description": "I-edit, i-merge, hatiin at i-optimize ang mga PDF file direkta sa iyong browser. Walang upload, agarang resulta."
+  },
+  "images": {
+    "name": "Larawan at graphics",
+    "h1": "Larawan at graphics",
+    "title": "Libreng tool sa larawan at litrato sa browser",
+    "summary": "I-compress, i-resize at i-convert ang mga litrato nang lokal sa iyong device.",
+    "description": "I-compress, i-resize at i-convert ang JPEG, PNG at WebP na larawan sa iyong browser nang hindi ina-upload ang kahit isang litrato."
+  },
+  "audio-video": {
+    "name": "Audio, video at subtitle",
+    "h1": "Audio, video at subtitle",
+    "title": "Libreng tool sa audio, video at subtitle sa browser",
+    "summary": "I-retime ang mga subtitle at iproseso ang media file nang lokal sa iyong tab.",
+    "description": "I-sync ang SRT subtitle at suriin o i-edit ang audio at video file direkta sa iyong browser nang walang upload ng file."
+  },
+  "files": {
+    "name": "File at archive",
+    "h1": "File at archive",
+    "title": "Libreng browser tool para sa file at archive",
+    "summary": "Siyasatin, hatiin at i-package ang mga lokal na file nang hindi umaalis sa browser.",
+    "description": "Magtrabaho nang pribado sa iyong browser tab gamit ang mga archive, checksum at structured na file."
+  },
+  "text": {
+    "name": "Teksto at pagsulat",
+    "h1": "Teksto at pagsulat",
+    "title": "Libreng tool sa teksto, format at pagsulat",
+    "summary": "Magbilang, maglinis, maghambing at mag-format ng teksto nang lokal. Binibilang ng site analytics ang pagbisita sa pahina, hindi ang nilalaman ng tool.",
+    "description": "Suriin, linisin, ihambing at baguhin ang plain text at Markdown direkta sa iyong browser."
+  },
+  "developer": {
+    "name": "Developer at data",
+    "h1": "Developer at data",
+    "title": "Libreng browser tool para sa developer at data",
+    "summary": "I-convert ang JSON sa CSV, i-format ang data at subukan ang mga pattern nang lokal.",
+    "description": "I-convert ang structured na data tulad ng JSON at CSV, i-encode ang mga value at i-debug ang mga format ng developer nang pribado sa tab na ito."
+  },
+  "design": {
+    "name": "Disenyo at CSS",
+    "h1": "Disenyo at CSS",
+    "title": "Libreng CSS at UI design generator",
+    "summary": "I-fine-tune ang mga shadow, kulay at layout rule gamit ang live preview.",
+    "description": "Gumawa ng malinis na CSS box shadow, color palette at visual token na may agarang live preview sa iyong browser."
+  },
+  "calculators": {
+    "name": "Calculator at matematika",
+    "h1": "Calculator at matematika",
+    "title": "Libreng calculator at tagaplano ng split",
+    "summary": "Planuhin ang race split, pananalapi at pang-araw-araw na numero gamit ang malinaw na formula.",
+    "description": "Kalkulahin nang lokal ang running pace split, porsyento at praktikal na bilang gamit ang malinaw na formula."
+  },
+  "converters": {
+    "name": "Converter ng unit at oras",
+    "h1": "Converter ng unit at oras",
+    "title": "Libreng converter ng unit, sukat at oras",
+    "summary": "I-convert nang tumpak ang unit, timezone at number base sa iyong browser.",
+    "description": "Mabilis at tumpak na conversion ng unit, petsa at timezone na tumatakbo nang lokal, na may format ayon sa wika."
+  },
+  "productivity": {
+    "name": "Timer at produktibidad",
+    "h1": "Timer at produktibidad",
+    "title": "Libreng focus timer at tool sa produktibidad ng grupo",
+    "summary": "Orasan ang focus session o hatiin ang grupo sa balanseng koponan.",
+    "description": "Magpatakbo ng tahimik na focus timer, bumuo ng balanseng koponan at gawing mas maayos ang araw-araw na sesyon nang walang account."
+  },
+  "security": {
+    "name": "Seguridad at privacy",
+    "h1": "Seguridad at privacy",
+    "title": "Libreng client-side na tool sa seguridad at privacy",
+    "summary": "Gumawa ng password, hash at lokal na token nang hindi ipinapadala ang input sa server.",
+    "description": "Gumawa ng malalakas na password, kalkulahin ang file hash at burahin ang metadata nang buo sa iyong device."
+  },
+  "everyday": {
+    "name": "Pang-araw-araw at pamumuhay",
+    "h1": "Pang-araw-araw at pamumuhay",
+    "title": "Pang-araw-araw na pantulong at calculator ng recipe",
+    "summary": "Mag-brew ng pour-over na kape at harapin ang praktikal na gawain sa araw-araw na may eksaktong sukat.",
+    "description": "Sukatin ang recipe ng pour-over na kape at pasimplehin ang praktikal na gawain sa araw-araw direkta sa iyong browser."
+  }
+}

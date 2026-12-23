@@ -1,0 +1,34 @@
+{
+  "name": "Pour-over na kape",
+  "title": "Calculator ng ratio ng pour-over na kape at brew timer",
+  "summary": "Kalkulahin ang tubig ayon sa timbang at orasan ang bawat pagbuhos.",
+  "description": "Itakda ang dosis ng kape at ratio ng tubig para sa apat na pagbuhos. Sundan ang pinagsama-samang basa ng timbangan gamit ang tatlong minutong timer.",
+  "keywords": "timer pour over v60 filter kape brewing gramo bloom ratio recipe pour-over",
+  "steps": [
+    "Timbangin ang tuyong kape at ilagay ang dosis sa gramo.",
+    "Pumili ng gramo ng tubig kada gramo ng kape. I-tare ang scale habang nakalagay ang brewer.",
+    "Simulan ang timer habang nagdaragdag ng tubig. Magbuhos hanggang maabot ng scale ang bawat target nang hindi muling nagta-tare."
+  ],
+  "example": "Para sa 20 g na kape sa ratio na 1 hanggang 16, gumamit ng 320 g na tubig. Huminto sa 60 g, 160 g, 240 g at 320 g sa scale.",
+  "faqs": [
+    {
+      "q": "Mahuhulaan ba nito ang bigat sa tasa ko?",
+      "a": "Sinusukat ng mga target ang tubig na idinadagdag mo. Sumisipsip ng kaunting tubig ang giniling na kape. Panimulang recipe lang ang mga oras na ito. Nakadepende ang aktwal na drawdown sa laki ng giling, filter at teknik."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Giniling na kape (g)",
+    "waterPerGram": "Tubig kada gramo (g)",
+    "water": "tubig",
+    "time": "Oras",
+    "add": "Idagdag",
+    "scale": "Timbangan",
+    "errorRange": "Maglagay ng 5 hanggang 100 gramo.",
+    "brewTime": "Oras ng brew",
+    "drain": "Hayaang tumulo ang huling patak",
+    "pourTo": "Magbuhos hanggang ",
+    "complete": "Kumpleto na ang recipe",
+    "bloom": "Basain muna ang giniling",
+    "pourStep": "Pagbuhos "
+  }
+}

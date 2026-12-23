@@ -5,6 +5,13 @@ import { convert } from '../src/apps/json-to-csv/convert.ts';
 const record = (columns: number) =>
   Object.fromEntries(Array.from({ length: columns }, (_, i) => ['c' + i, i]));
 
+test('a leading byte-order mark from a UTF-8 file is ignored', () => {
+  assert.equal(convert('\uFEFF[{"a":1}]').csv, '"a"\r\n"1"');
+  assert.equal(convert('\uFEFF{"a":1}').rows, 1);
+  // Only one mark is removed, so a second one is still invalid JSON
+  assert.throws(() => convert('\uFEFF\uFEFF[{"a":1}]'));
+});
+
 test('row limit accepts exactly 20,000 records and rejects one more', () => {
   const rows = Array.from({ length: 20_000 }, (_, i) => ({ id: i }));
   assert.equal(convert(JSON.stringify(rows)).rows, 20_000);
