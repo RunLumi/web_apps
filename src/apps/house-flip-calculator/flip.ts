@@ -79,7 +79,9 @@ function isValidFlipInput(input: FlipInput): boolean {
 export function calculateFlip(input: FlipInput): FlipResult | null {
   if (!isValidFlipInput(input)) return null;
 
-  const mao70 = input.arv * 0.7 - input.rehabCost;
+  // Rounded to cents: 0.7 has no exact binary form, so 90000 * 0.7 is 62999.99999999999 and a
+  // price of exactly 63000 would wrongly fail the rule.
+  const mao70 = Math.round((input.arv * 0.7 - input.rehabCost) * 100) / 100;
   const vsMaoDelta = mao70 - input.purchasePrice;
   const passes70Rule = input.purchasePrice <= mao70;
 
@@ -123,6 +125,11 @@ export function calculateFlip(input: FlipInput): FlipResult | null {
       totalHoldingCost +
       totalFinancingCost) /
     (1 - input.sellClosingPct / 100);
+
+  const finiteChecks = [totalProjectCost, netProfit, breakEvenArv, mao70, vsMaoDelta, cashRequired];
+  // Inputs are bounded, but a very large holding cost can still overflow to Infinity: report it
+  // as invalid instead of showing infinite profit.
+  if (!finiteChecks.every((value) => Number.isFinite(value))) return null;
 
   return {
     mao70,

@@ -1,0 +1,69 @@
+{
+  "name": "Calculadora de house flipping (regra dos 70%)",
+  "title": "Calculadora de house flipping: regra dos 70%, MAO e lucro",
+  "summary": "Calcule a oferta máxima (MAO, regra dos 70%), reforma, financiamento, lucro líquido, ROI cash-on-cash e ARV de equilíbrio.",
+  "description": "Estime no navegador o lucro de um flip de imóvel: MAO dos 70%, empréstimo hard money, pontos, custos de manutenção, ROI anualizado e CSV.",
+  "keywords": "calculadora house flipping regra dos 70% mao comprar reformar vender imóvel lucro reforma roi cash-on-cash empréstimo ponte hard money arv break even",
+  "steps": [
+    "Informe o valor estimado após a reforma (ARV, after-repair value), o preço de compra pretendido e o orçamento total da reforma.",
+    "Defina o prazo de posse, os custos mensais de manutenção, os percentuais de custos de fechamento na compra e na venda e as condições do empréstimo.",
+    "Confira o status da MAO pela regra dos 70%, o lucro líquido, o capital próprio necessário e os indicadores de ROI, e exporte ou copie o detalhamento em CSV."
+  ],
+  "example": "Com um ARV de US$ 400.000, preço de compra de US$ 220.000 e orçamento de reforma de US$ 55.000, a MAO pela regra dos 70% é US$ 400.000 × 70% − US$ 55.000 = US$ 225.000 (aprovado, com folga de US$ 5.000). Usando um empréstimo de 80% (US$ 176.000, entrada de US$ 44.000) a 10% com pagamento só de juros por 6 meses (US$ 8.800), mais 2 pontos (US$ 3.520), US$ 7.200 de manutenção (US$ 1.200 por mês), 3% de custos de fechamento na compra (US$ 6.600) e 8% na venda (US$ 32.000), o custo total do projeto é de US$ 333.120 e o capital próprio necessário é de US$ 125.120, resultando em US$ 66.880 de lucro líquido, ROI total de 20,08%, ROI cash-on-cash de 53,45% (106,91% anualizado) e ARV de equilíbrio de US$ 327.304,35.",
+  "faqs": [
+    {
+      "q": "O que é a regra dos 70% no house flipping?",
+      "a": "A regra dos 70% diz que o investidor não deve pagar mais do que 70% do valor do imóvel após a reforma (ARV) menos o custo estimado dos reparos. Essa margem de 30% serve para absorver os custos de fechamento na compra e na venda, as despesas de manutenção, os encargos de financiamento e o lucro."
+    },
+    {
+      "q": "Como a calculadora modela um empréstimo-ponte ou hard money?",
+      "a": "O financiamento segue o padrão de pagamento só de juros, comum em empréstimos para flip: os juros são o valor do empréstimo × taxa anual × (meses de posse / 12), mais os pontos do empréstimo pagos antecipadamente sobre o valor emprestado. Defina o percentual do empréstimo como 0% para simular um flip pago totalmente à vista."
+    },
+    {
+      "q": "O que é o ARV de equilíbrio (break-even) e por que ele importa?",
+      "a": "O ARV de equilíbrio é o preço mínimo de revenda necessário para cobrir compra, reforma, custos de fechamento da compra, manutenção e financiamento depois de pagar os custos de fechamento da venda. Comparar o seu ARV projetado com o ARV de equilíbrio mostra a sua margem de segurança caso o mercado enfraqueça."
+    }
+  ],
+  "ui": {
+    "dealRehabSection": "Negócio e reforma",
+    "holdingClosingSection": "Custos de manutenção e de fechamento",
+    "financingSection": "Financiamento",
+    "analysisSummary": "Resumo da análise do flip",
+    "costBreakdown": "Detalhamento de custos e empréstimo",
+    "arv": "Valor após a reforma (ARV)",
+    "purchasePrice": "Preço de compra",
+    "rehabCost": "Orçamento da reforma",
+    "holdingMonths": "Prazo de posse (meses)",
+    "monthlyHoldingCost": "Custo mensal de manutenção",
+    "buyClosingPct": "Custos de fechamento na compra (%)",
+    "sellClosingPct": "Custos de fechamento na venda (% do ARV)",
+    "loanPct": "Empréstimo (% da compra)",
+    "interestRatePct": "Taxa de juros (% ao ano)",
+    "loanPointsPct": "Pontos do empréstimo (%)",
+    "resetDefaults": "Restaurar valores padrão",
+    "errorInvalid": "Informe valores válidos: ARV e preço de compra de 1 a 1.000.000.000, prazo de posse de 1 a 60 meses, custos de fechamento de compra e venda de 0 a 25%, empréstimo de 0 a 100%, juros de 0 a 50%, pontos de 0 a 15% e nenhum custo negativo.",
+    "netProfit": "Lucro líquido estimado",
+    "rule70Status": "Status da regra dos 70%",
+    "passBadge": "Aprovado",
+    "overMaoBadge": "Acima da MAO",
+    "mao70": "MAO pela regra dos 70%",
+    "vsMaoDelta": "Margem em relação à MAO",
+    "cashRequired": "Capital próprio total necessário",
+    "roiPct": "ROI total do projeto",
+    "cashOnCashRoiPct": "ROI cash-on-cash",
+    "annualizedRoiPct": "ROI anualizado",
+    "breakEvenArv": "ARV de equilíbrio",
+    "notApplicable": "N/D",
+    "costItem": "Item",
+    "amount": "Valor",
+    "downPayment": "Entrada",
+    "loanAmount": "Valor do empréstimo",
+    "buyClosingCost": "Custos de fechamento na compra",
+    "sellClosingCost": "Custos de fechamento na venda",
+    "totalHoldingCost": "Total de custos de manutenção",
+    "totalInterestCost": "Juros do empréstimo (só juros)",
+    "loanPointsCost": "Pontos de originação do empréstimo",
+    "totalFinancingCost": "Total de custos de financiamento",
+    "totalProjectCost": "Custo total do projeto"
+  }
+}

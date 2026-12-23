@@ -1,0 +1,65 @@
+{
+  "name": "Matrice decisionale ponderata",
+  "title": "Matrice decisionale ponderata online: confronta le opzioni",
+  "summary": "Valuta le opzioni in base a criteri ponderati, scopri la classifica e condividi la matrice tramite link.",
+  "description": "Confronta fino a 8 opzioni su 10 criteri ponderati in una rapida matrice di pro e contro. Calcola la classifica, esporta in CSV o condividi un link compatto.",
+  "keywords": "matrice decisionale ponderata pro e contro confronto opzioni criteri pesi punteggio classifica csv condividere",
+  "steps": [
+    "Aggiungi fino a 10 criteri di decisione e assegna a ciascuno un peso da 1 a 10.",
+    "Elenca fino a 8 opzioni e assegna a ognuna un punteggio da 0 a 10 per ogni criterio.",
+    "Controlla l'opzione vincente in classifica e le percentuali, poi copia il link da condividere o scarica il CSV."
+  ],
+  "example": "Confrontando 3 portatili in base a Rapporto qualità-prezzo (peso 8), Prestazioni (9), Durata della batteria (7) e Portabilità (6), il punteggio massimo è 300. Ultrabook leggero ottiene 7, 8, 9 e 10, per un totale di 251 / 300 (83,7%), e supera Budget Plus con 217 / 300 (72,3%) e Workstation Pro con 194 / 300 (64,7%).",
+  "faqs": [
+    {
+      "q": "Come si calcola la percentuale del punteggio ponderato?",
+      "a": "Il punteggio di ogni criterio (0–10) viene moltiplicato per il suo peso (1–10); i risultati vengono sommati per ottenere il totale ponderato, che viene diviso per il totale massimo possibile (somma dei pesi × 10) per ricavare una percentuale."
+    },
+    {
+      "q": "Cosa succede se due opzioni hanno lo stesso punteggio totale?",
+      "a": "Le opzioni a pari merito ricevono esattamente la stessa posizione nella tabella riepilogativa e il riquadro della scelta migliore segnala la parità invece di scegliere arbitrariamente un vincitore."
+    },
+    {
+      "q": "La mia matrice decisionale viene caricata da qualche parte quando copio un link?",
+      "a": "No. L'intera matrice viene codificata localmente nel tuo browser nel frammento # del link, quindi la matrice non viene mai inviata a un server."
+    }
+  ],
+  "ui": {
+    "sampleCrit1": "Rapporto qualità-prezzo",
+    "sampleCrit2": "Prestazioni",
+    "sampleCrit3": "Durata della batteria",
+    "sampleCrit4": "Portabilità",
+    "sampleOpt1": "Ultrabook leggero",
+    "sampleOpt2": "Workstation Pro",
+    "sampleOpt3": "Budget Plus",
+    "criteriaHeading": "Criteri e pesi (1–10)",
+    "criteriaCountLabel": "Criteri",
+    "addCriterion": "Aggiungi criterio",
+    "removeCriterion": "Rimuovi criterio",
+    "criterionNameLabel": "Nome del criterio",
+    "criterionPlaceholder": "es. Costo",
+    "weightLabel": "Peso",
+    "newCriterionDefault": "Criterio",
+    "matrixHeading": "Opzioni e punteggi (0–10)",
+    "matrixHint": "Assegna a ogni opzione un punteggio da 0 (peggiore) a 10 (migliore) per ciascun criterio.",
+    "addOption": "Aggiungi opzione",
+    "removeOption": "Rimuovi opzione",
+    "optionNameLabel": "Nome dell'opzione",
+    "optionPlaceholder": "es. Opzione A",
+    "newOptionDefault": "Opzione",
+    "resultsHeading": "Classifica",
+    "winnerLabel": "Scelta migliore",
+    "tiedWinnerLabel": "Pari merito al 1º posto",
+    "rankCol": "Posizione",
+    "optionCol": "Opzione",
+    "scoreCol": "Punteggio ponderato",
+    "pctCol": "Punteggio %",
+    "actionsCol": "Azione",
+    "maxScoreMeta": "Massimo possibile",
+    "invalidLink": "Link di condivisione non valido o troppo grande. Viene mostrata la matrice predefinita.",
+    "emptyNameError": "Ogni criterio e opzione deve avere un nome (fino a 60 caratteri).",
+    "labelTooLongError": "I nomi possono avere al massimo 60 caratteri.",
+    "weightRangeError": "I pesi devono essere numeri compresi tra 1 e 10.",
+    "scoreRangeError": "I punteggi devono essere numeri compresi tra 0 e 10."
+  }
+}

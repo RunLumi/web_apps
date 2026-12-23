@@ -80,7 +80,7 @@ function quotedTitle(title: string): string {
 }
 
 function normalizeDoi(rawDoi: string): string {
-  return clean(rawDoi).replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i, '');
+  return clean(rawDoi).replace(/^(?:(?:https?:\/\/)?(?:dx\.|www\.)?doi\.org\/|doi:\s*)/i, '');
 }
 
 // Letters with no Unicode decomposition: NFD cannot reduce them to a base letter, so they
@@ -121,19 +121,19 @@ function toAsciiSlug(value: string): string {
 }
 
 function formatInitials(first: string): string {
-  return first
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((part) => {
-      if (part.includes('-')) {
-        return part
-          .split('-')
-          .filter(Boolean)
-          .map((seg) => `${seg[0].toUpperCase()}.`)
-          .join('-');
-      }
-      return `${part[0].toUpperCase()}.`;
-    })
+  // Each run of letters (with combining marks) is one name, so "J.K." and "J. K." both give
+  // "J. K.", while a hyphen or apostrophe inside a name is kept ("Jean-Luc" gives "J.-L.").
+  const names = first.match(/[\p{L}\p{M}]+(?:['’-][\p{L}\p{M}]+)*/gu) ?? [];
+  return names
+    .map((name) =>
+      name
+        .split('-')
+        .map((seg) => {
+          const [initial = ''] = seg;
+          return `${initial.toUpperCase()}.`;
+        })
+        .join('-'),
+    )
     .join(' ');
 }
 
@@ -385,8 +385,23 @@ function buildBibtexKey(authors: Author[], year: string, title: string): string 
   return `${authorPart}${yearPart}${meaningful}`;
 }
 
+// LaTeX specials. Escaping runs in one pass, so the braces written inside "\textbackslash{}"
+// are not escaped a second time.
+const BIBTEX_ESCAPES: Record<string, string> = {
+  '\\': '\\textbackslash{}',
+  '{': '\\{',
+  '}': '\\}',
+  '&': '\\&',
+  '%': '\\%',
+  '#': '\\#',
+  $: '\\$',
+  _: '\\_',
+  '^': '\\textasciicircum{}',
+  '~': '\\textasciitilde{}',
+};
+
 function escapeBibtexValue(value: string): string {
-  return value.replace(/\\/g, '\\textbackslash{}').replace(/([{}])/g, '\\$1');
+  return value.replace(/[\\{}&%#$_^~]/g, (char) => BIBTEX_ESCAPES[char] ?? char);
 }
 
 function formatBibtex(
@@ -435,7 +450,15 @@ function formatBibtex(
   if (doi) fields.push(['doi', doi]);
   if (url) fields.push(['url', url]);
 
-  const lines = fields.map(([name, val]) => `  ${name} = {${escapeBibtexValue(val)}}`);
+  // URLs and DOIs keep their characters because they are read as links; only braces, which would
+  // unbalance the entry, are percent-encoded.
+  const lines = fields.map(([name, val]) => {
+    const value =
+      name === 'url' || name === 'doi'
+        ? val.replace(/\{/g, '%7B').replace(/\}/g, '%7D')
+        : escapeBibtexValue(val);
+    return `  ${name} = {${value}}`;
+  });
   return `@${entryType}{${key},\n${lines.join(',\n')}\n}`;
 }
 

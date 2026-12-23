@@ -1,0 +1,81 @@
+{
+  "name": "Generatore di citazioni APA / MLA / Chicago",
+  "title": "Generatore di citazioni APA, MLA, Chicago con export BibTeX",
+  "summary": "Formatta siti web, libri e articoli di rivista in citazioni APA 7, MLA 9, Chicago 17 e BibTeX.",
+  "description": "Crea citazioni in locale in APA 7, MLA 9, Chicago 17 e BibTeX: fino a cinque autori, volume e DOI, citazione nel testo, copia o download della bibliografia.",
+  "keywords": "generatore di citazioni apa 7 mla 9 chicago 17 bibtex bibliografia riferimenti bibliografici formattazione",
+  "steps": [
+    "Scegli il tipo di fonte (sito web, libro o articolo di rivista) e inserisci fino a cinque autori con nome e cognome.",
+    "Compila il titolo, il nome del sito, della collana o della rivista, la data di pubblicazione, volume, fascicolo e pagine per le riviste ed eventualmente URL o DOI.",
+    "Passa tra APA 7, MLA 9, Chicago 17 e BibTeX per controllare il riferimento e la citazione nel testo, poi copia o scarica."
+  ],
+  "example": "Citando l’articolo del 2024 \"Structured Prompting for Reliable Code Synthesis\" di Elena Rostova e Marcus Chen nel Journal of Applied Computing, vol. 18, n. 4, pp. 210-224 (DOI 10.1145/3601234.3601299) si ottiene in APA 7 \"Rostova, E., & Chen, M. (2024). Structured Prompting for Reliable Code Synthesis. Journal of Applied Computing, 18(4), 210-224. https://doi.org/10.1145/3601234.3601299\", la citazione nel testo \"(Rostova & Chen, 2024)\" e la chiave BibTeX @article{rostova2024structured}.",
+  "faqs": [
+    {
+      "q": "Come vengono formattati più autori in APA 7, MLA 9 e Chicago 17?",
+      "a": "APA 7 usa le iniziali, con la e commerciale (&) prima dell’ultimo autore nell’elenco dei riferimenti, ed et al. nel testo da tre autori in su. MLA 9 scrive i nomi per esteso e usa et al. da tre autori in su, sia nell’elenco Works Cited sia nella citazione nel testo. Chicago 17 riporta in bibliografia tutti gli autori inseriti, con \"and\" prima dell’ultimo."
+    },
+    {
+      "q": "Cosa succede se un sito web o un report non indica l’autore?",
+      "a": "Rimuovi le righe degli autori o lasciale vuote. Il generatore sposta automaticamente il titolo all’inizio del riferimento e usa un titolo abbreviato per le citazioni nel testo in APA e MLA."
+    },
+    {
+      "q": "Devo inserire il link DOI completo o solo l’identificativo DOI?",
+      "a": "Vanno bene entrambi. Che tu incolli 10.1145/3601234.3601299 o https://doi.org/10.1145/3601234.3601299, lo strumento lo normalizza in un link canonico https://doi.org/... per APA, MLA e Chicago, mantenendo il DOI semplice in BibTeX."
+    }
+  ],
+  "ui": {
+    "formHeading": "Dati della fonte",
+    "loadExample": "Carica esempio",
+    "clear": "Cancella",
+    "sourceType": "Tipo di fonte",
+    "typeWebsite": "Sito web",
+    "typeBook": "Libro",
+    "typeJournal": "Articolo di rivista",
+    "authorsHeading": "Autori (fino a 5)",
+    "addAuthor": "Aggiungi autore",
+    "removeAuthor": "Rimuovi",
+    "authorFirst": "Nome",
+    "authorFirstPlaceholder": "Elena",
+    "authorLast": "Cognome",
+    "authorLastPlaceholder": "Rostova",
+    "authorsLimitNote": "Raggiunto il massimo di 5 autori.",
+    "noAuthorsNote": "Nessun autore inserito: la citazione inizierà con il titolo.",
+    "titleLabel": "Titolo",
+    "titlePlaceholder": "Structured Prompting for Reliable Code Synthesis",
+    "containerWebsite": "Nome del sito web",
+    "containerBook": "Serie o collana (facoltativo)",
+    "containerJournal": "Nome della rivista",
+    "containerPlaceholderWebsite": "MDN Web Docs",
+    "containerPlaceholderBook": "Collana di Informatica",
+    "containerPlaceholderJournal": "Journal of Applied Computing",
+    "publisherLabel": "Editore",
+    "publisherPlaceholder": "MIT Press",
+    "yearLabel": "Anno",
+    "yearPlaceholder": "2024",
+    "monthDayLabel": "Mese e giorno",
+    "monthDayPlaceholder": "14 maggio",
+    "volumeLabel": "Volume",
+    "volumePlaceholder": "18",
+    "issueLabel": "Fascicolo",
+    "issuePlaceholder": "4",
+    "pagesLabel": "Pagine",
+    "pagesPlaceholder": "210-224",
+    "urlLabel": "URL",
+    "urlPlaceholder": "https://example.org/article",
+    "doiLabel": "DOI",
+    "doiPlaceholder": "10.1145/3601234.3601299",
+    "accessedDateLabel": "Data di accesso",
+    "accessedDatePlaceholder": "12 ottobre 2024",
+    "outputHeading": "Citazione formattata",
+    "styleApa": "APA 7",
+    "styleMla": "MLA 9",
+    "styleChicago": "Chicago 17",
+    "styleBibtex": "BibTeX",
+    "referenceLabel": "Voce dell’elenco dei riferimenti",
+    "inTextLabel": "Citazione nel testo",
+    "emptyOutput": "Inserisci il titolo di una fonte per generare le citazioni.",
+    "errorMissingTitle": "Il titolo è obbligatorio per generare una citazione.",
+    "errorInvalidUrl": "L’URL deve iniziare con http:// o https://."
+  }
+}

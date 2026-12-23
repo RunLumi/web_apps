@@ -1,0 +1,69 @@
+{
+  "name": "Calcolatore house flipping (regola del 70%)",
+  "title": "Calcolatore house flipping: regola del 70%, MAO e profitto",
+  "summary": "Calcola l’offerta massima (MAO, regola del 70%), ristrutturazione, finanziamento, utile netto, ROI cash-on-cash e ARV di pareggio.",
+  "description": "Stima nel browser il profitto di un flip immobiliare: MAO al 70%, prestito hard money, punti, costi di mantenimento, ROI annualizzato ed export CSV.",
+  "keywords": "calcolatore house flipping regola del 70% mao comprare ristrutturare rivendere casa profitto roi cash-on-cash prestito ponte hard money arv break even",
+  "steps": [
+    "Inserisci il valore stimato dopo la ristrutturazione (ARV, after-repair value), il prezzo di acquisto previsto e il budget completo dei lavori.",
+    "Imposta il periodo di detenzione, i costi mensili di mantenimento, le percentuali dei costi accessori di acquisto e di vendita e le condizioni del prestito.",
+    "Controlla l’esito della MAO secondo la regola del 70%, l’utile netto, il capitale proprio richiesto e gli indicatori di ROI, poi esporta o copia il dettaglio in CSV."
+  ],
+  "example": "Con un ARV di 400.000 $, un prezzo di acquisto di 220.000 $ e un budget lavori di 55.000 $, la MAO secondo la regola del 70% è 400.000 $ × 70% − 55.000 $ = 225.000 $ (rispettata, con un margine di 5.000 $). Con un prestito dell’80% (176.000 $, anticipo di 44.000 $) al 10% con soli interessi per 6 mesi (8.800 $), più 2 punti (3.520 $), 7.200 $ di costi di mantenimento (1.200 $ al mese), il 3% di costi di acquisto (6.600 $) e l’8% di costi di vendita (32.000 $), il costo totale del progetto è di 333.120 $ e il capitale proprio richiesto è di 125.120 $, con un utile netto di 66.880 $, un ROI totale del 20,08%, un ROI cash-on-cash del 53,45% (106,91% annualizzato) e un ARV di pareggio di 327.304,35 $.",
+  "faqs": [
+    {
+      "q": "Che cos’è la regola del 70% nell’house flipping?",
+      "a": "La regola del 70% stabilisce che un investitore non dovrebbe pagare più del 70% del valore dell’immobile dopo la ristrutturazione (ARV) meno i costi stimati di riparazione. Quel margine del 30% serve ad assorbire i costi accessori di acquisto e di vendita, le spese di mantenimento, gli oneri di finanziamento e il profitto."
+    },
+    {
+      "q": "Come modella il calcolatore un prestito ponte o hard money?",
+      "a": "Il finanziamento segue lo schema a soli interessi, comune nei prestiti per operazioni di flipping: gli interessi sono importo del prestito × tasso annuo × (mesi di detenzione / 12), più i punti iniziali calcolati sull’importo del prestito. Imposta la percentuale del prestito a 0% per simulare un flip pagato interamente in contanti."
+    },
+    {
+      "q": "Che cos’è l’ARV di pareggio (break-even) e perché è importante?",
+      "a": "L’ARV di pareggio è il prezzo di rivendita minimo necessario per coprire acquisto, ristrutturazione, costi di acquisto, mantenimento e finanziamento dopo aver pagato i costi di vendita. Confrontare il tuo ARV obiettivo con l’ARV di pareggio mostra il margine di sicurezza al ribasso se il mercato si indebolisce."
+    }
+  ],
+  "ui": {
+    "dealRehabSection": "Operazione e ristrutturazione",
+    "holdingClosingSection": "Costi di mantenimento e accessori",
+    "financingSection": "Finanziamento",
+    "analysisSummary": "Riepilogo dell’analisi del flip",
+    "costBreakdown": "Dettaglio di costi e prestito",
+    "arv": "Valore dopo la ristrutturazione (ARV)",
+    "purchasePrice": "Prezzo di acquisto",
+    "rehabCost": "Budget di ristrutturazione",
+    "holdingMonths": "Periodo di detenzione (mesi)",
+    "monthlyHoldingCost": "Costo mensile di mantenimento",
+    "buyClosingPct": "Costi accessori di acquisto (%)",
+    "sellClosingPct": "Costi di vendita (% dell’ARV)",
+    "loanPct": "Prestito (% del prezzo di acquisto)",
+    "interestRatePct": "Tasso d’interesse (% annuo)",
+    "loanPointsPct": "Punti del prestito (%)",
+    "resetDefaults": "Ripristina valori predefiniti",
+    "errorInvalid": "Inserisci valori validi: ARV e prezzo di acquisto da 1 a 1.000.000.000, periodo di detenzione da 1 a 60 mesi, costi di acquisto e di vendita da 0 a 25%, prestito da 0 a 100%, interesse da 0 a 50%, punti da 0 a 15% e nessun costo negativo.",
+    "netProfit": "Utile netto stimato",
+    "rule70Status": "Esito della regola del 70%",
+    "passBadge": "Rispettata",
+    "overMaoBadge": "Oltre la MAO",
+    "mao70": "MAO con regola del 70%",
+    "vsMaoDelta": "Margine rispetto alla MAO",
+    "cashRequired": "Capitale proprio totale richiesto",
+    "roiPct": "ROI totale del progetto",
+    "cashOnCashRoiPct": "ROI cash-on-cash",
+    "annualizedRoiPct": "ROI annualizzato",
+    "breakEvenArv": "ARV di pareggio",
+    "notApplicable": "N/D",
+    "costItem": "Voce",
+    "amount": "Importo",
+    "downPayment": "Anticipo",
+    "loanAmount": "Importo del prestito",
+    "buyClosingCost": "Costi accessori di acquisto",
+    "sellClosingCost": "Costi di vendita",
+    "totalHoldingCost": "Costi di mantenimento totali",
+    "totalInterestCost": "Interessi del prestito (soli interessi)",
+    "loanPointsCost": "Punti di istruttoria del prestito",
+    "totalFinancingCost": "Costi di finanziamento totali",
+    "totalProjectCost": "Costo totale del progetto"
+  }
+}

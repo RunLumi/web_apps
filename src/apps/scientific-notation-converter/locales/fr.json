@@ -1,0 +1,43 @@
+{
+  "name": "Convertisseur de notation scientifique et chiffres significatifs",
+  "title": "Convertisseur notation scientifique et chiffres significatifs",
+  "summary": "Convertissez des nombres entre écriture décimale, notation scientifique, notation E et notation ingénieur, avec chiffres significatifs exacts.",
+  "description": "Convertissez des nombres décimaux, en notation E ou × 10^, comptez les chiffres significatifs, arrondissez de 1 à 15 chiffres et copiez le résultat.",
+  "keywords": "convertisseur notation scientifique écriture scientifique chiffres significatifs calculatrice notation e notation ingénieur arrondi ordre de grandeur mantisse exposant",
+  "steps": [
+    "Saisissez un nombre en écriture décimale (0.00450), en notation E (6.022e23) ou au format × 10^ (4.5 × 10^-3), ou choisissez un exemple rapide.",
+    "Si vous le souhaitez, activez l’arrondi aux chiffres significatifs et faites glisser le curseur entre 1 et 15 chiffres significatifs.",
+    "Lisez la notation scientifique, la notation E, la notation ingénieur, l’écriture décimale, le nombre de chiffres significatifs et l’ordre de grandeur, puis copiez le résultat mis en forme."
+  ],
+  "example": "La conversion de 0.00450 compte 3 chiffres significatifs (les zéros de tête sont ignorés, le zéro final après le point décimal est conservé) et donne 4.50 × 10^-3, 4.50e-3 et, en notation ingénieur, 4.50 × 10^-3. En saisissant 299792458 et en arrondissant à 3 chiffres significatifs, on obtient 3.00 × 10^8 (3.00e8, notation ingénieur 300 × 10^6, écriture décimale 300000000).",
+  "faqs": [
+    {
+      "q": "Comment les zéros sont-ils comptés dans les chiffres significatifs ?",
+      "a": "Les zéros placés avant le premier chiffre non nul (comme dans 0.0045) ne sont pas significatifs. Les zéros situés entre des chiffres non nuls (1005) et les zéros en fin de nombre après un point décimal (0.00450 ou 120.0) sont significatifs. Les zéros à la fin d’un nombre entier sans point décimal (1200) ne sont pas significatifs, sauf si un point décimal est écrit à la fin (1200.)."
+    },
+    {
+      "q": "Quelle est la différence entre la notation scientifique et la notation ingénieur ?",
+      "a": "La notation scientifique normalise la mantisse entre 1 et 10 (par exemple 1.234 × 10^5), tandis que la notation ingénieur limite l’exposant à un multiple de 3, de sorte que la mantisse se situe entre 1 et 1000 (123.4 × 10^3). Elle correspond ainsi directement aux préfixes du SI comme kilo, méga, milli et micro."
+    },
+    {
+      "q": "Comment l’arrondi gère-t-il les retenues, par exemple 9.99 à 2 chiffres significatifs ?",
+      "a": "L’arrondi utilise une arithmétique exacte sur la chaîne décimale et, à mi-chemin, arrondit en s’éloignant de zéro. Lorsque la retenue dépasse le premier chiffre, comme pour 9.99 arrondi à 2 chiffres significatifs, la mantisse revient à 1.0 et l’exposant augmente de 1, ce qui donne 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Nombre ou expression scientifique",
+    "inputPlaceholder": "ex. 0.00450, 6.022e23 ou 4.5 × 10^-3",
+    "presetsLabel": "Exemples rapides",
+    "roundToggle": "Arrondir aux chiffres significatifs",
+    "targetSigFigsLabel": "Chiffres significatifs",
+    "resultHeading": "Formats convertis",
+    "scientificLabel": "Notation scientifique",
+    "eNotationLabel": "Notation E",
+    "engineeringLabel": "Notation ingénieur",
+    "decimalLabel": "Écriture décimale",
+    "sigFigsLabel": "Nombre de chiffres significatifs",
+    "orderOfMagnitudeLabel": "Ordre de grandeur",
+    "copyENotation": "Copier la notation E",
+    "errorInvalidNumber": "Saisissez un nombre valide (décimal, notation E ou notation × 10^) avec un exposant dans la plage ±300."
+  }
+}

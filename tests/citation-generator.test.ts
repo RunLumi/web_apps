@@ -237,3 +237,28 @@ test('validates HTTP/HTTPS URLs accurately', () => {
   assert.equal(isValidHttpUrl('ftp://example.com/file'), false);
   assert.equal(isValidHttpUrl('not a url'), false);
 });
+
+test('escapes LaTeX specials in BibTeX values and keeps URL characters', () => {
+  const out = formatCitations({
+    ...EMPTY_CITATION_INPUT,
+    type: 'book',
+    authors: [{ first: 'J.K.', last: 'Rowling' }],
+    title: 'R&D at 50% of $5 #1 with_x ^ ~ \\ {v2}',
+    publisher: 'Press & Co',
+    year: '2024',
+    url: 'https://example.org/a?b=1&c=2',
+    doi: 'doi.org/10.1145/3601234',
+  });
+  assert.ok(out);
+  assert.ok(out.apa.startsWith('Rowling, J. K. (2024).'));
+  assert.ok(out.apa.includes('https://doi.org/10.1145/3601234'));
+  assert.ok(!out.apa.includes('doi.org/doi.org'));
+  assert.ok(
+    out.bibtex.includes(
+      'title = {R\\&D at 50\\% of \\$5 \\#1 with\\_x \\textasciicircum{} \\textasciitilde{} \\textbackslash{} \\{v2\\}}',
+    ),
+  );
+  assert.ok(out.bibtex.includes('publisher = {Press \\& Co}'));
+  assert.ok(out.bibtex.includes('url = {https://example.org/a?b=1&c=2}'));
+  assert.ok(out.bibtex.includes('doi = {10.1145/3601234}'));
+});

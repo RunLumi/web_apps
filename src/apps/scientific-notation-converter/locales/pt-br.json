@@ -1,0 +1,43 @@
+{
+  "name": "Conversor de notação científica e algarismos significativos",
+  "title": "Conversor de notação científica e algarismos significativos",
+  "summary": "Converta números entre forma decimal, notação científica, notação E e notação de engenharia, com contagem e arredondamento exatos.",
+  "description": "Converta números decimais, em notação E ou × 10^, conte algarismos significativos, arredonde de 1 a 15 algarismos e copie o resultado.",
+  "keywords": "conversor de notação científica calculadora de algarismos significativos arredondamento notação e notação de engenharia ordem de grandeza mantissa expoente",
+  "steps": [
+    "Digite qualquer número na forma decimal padrão (0.00450), em notação E (6.022e23) ou no formato × 10^ (4.5 × 10^-3), ou escolha um exemplo rápido.",
+    "Se quiser, ative o arredondamento por algarismos significativos e arraste o controle deslizante entre 1 e 15 algarismos significativos.",
+    "Veja a notação científica, a notação E, a notação de engenharia, a forma decimal, a quantidade de algarismos significativos e a ordem de grandeza e copie o resultado formatado."
+  ],
+  "example": "A conversão de 0.00450 conta 3 algarismos significativos (os zeros à esquerda são ignorados e o zero final depois do ponto decimal é mantido) e resulta em 4.50 × 10^-3, 4.50e-3 e, em notação de engenharia, 4.50 × 10^-3. Ao digitar 299792458 e arredondar para 3 algarismos significativos, obtém-se 3.00 × 10^8 (3.00e8, notação de engenharia 300 × 10^6, forma decimal 300000000).",
+  "faqs": [
+    {
+      "q": "Como os zeros são contados nos algarismos significativos?",
+      "a": "Os zeros à esquerda do primeiro dígito diferente de zero (como em 0.0045) não são significativos. Os zeros entre dígitos diferentes de zero (1005) e os zeros finais depois do ponto decimal (0.00450 ou 120.0) são significativos. Os zeros finais de um número inteiro sem ponto decimal (1200) não são significativos, a menos que se escreva um ponto decimal no final (1200.)."
+    },
+    {
+      "q": "Qual é a diferença entre notação científica e notação de engenharia?",
+      "a": "A notação científica normaliza a mantissa entre 1 e 10 (como 1.234 × 10^5), enquanto a notação de engenharia restringe o expoente a um múltiplo de 3, de modo que a mantissa fique entre 1 e 1000 (123.4 × 10^3). Assim, ela corresponde diretamente aos prefixos do SI, como quilo, mega, mili e micro."
+    },
+    {
+      "q": "Como o arredondamento trata o vai-um, por exemplo 9.99 com 2 algarismos significativos?",
+      "a": "O arredondamento usa aritmética exata sobre a sequência de dígitos decimais e, nos empates, arredonda para longe do zero. Quando o vai-um ultrapassa o primeiro dígito, como em 9.99 arredondado para 2 algarismos significativos, a mantissa volta para 1.0 e o expoente aumenta em 1, resultando em 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Número ou expressão científica",
+    "inputPlaceholder": "ex.: 0.00450, 6.022e23 ou 4.5 × 10^-3",
+    "presetsLabel": "Exemplos rápidos",
+    "roundToggle": "Arredondar para algarismos significativos",
+    "targetSigFigsLabel": "Algarismos significativos",
+    "resultHeading": "Formatos convertidos",
+    "scientificLabel": "Notação científica",
+    "eNotationLabel": "Notação E",
+    "engineeringLabel": "Notação de engenharia",
+    "decimalLabel": "Forma decimal",
+    "sigFigsLabel": "Quantidade de algarismos significativos",
+    "orderOfMagnitudeLabel": "Ordem de grandeza",
+    "copyENotation": "Copiar notação E",
+    "errorInvalidNumber": "Digite um número válido (decimal, notação E ou notação × 10^) com expoente dentro de ±300."
+  }
+}
