@@ -5,7 +5,7 @@
   "description": "Đánh giá độ mạnh mật khẩu hoàn toàn riêng tư trong trình duyệt bằng cả entropy tập ký tự lẫn mức phạt cho mẫu dễ đoán (mật khẩu phổ biến, thay chữ kiểu leet, lặp ký tự, dãy liên tiếp, năm sinh), kèm ước tính thời gian bẻ khóa trực tuyến, bcrypt/Argon2 và GPU tốc độ cao.",
   "keywords": "kiem tra do manh mat khau tinh entropy mat khau thoi gian be khoa mat khau bcrypt argon2 sha256 bao mat ngoai tuyen",
   "steps": [
-    "Nhập mật khẩu cần kiểm tra (hoặc chọn một mẫu minh họa có gắn nhãn) vào ô được che ký tự. Dữ liệu không được lưu, ghi nhật ký hay gửi qua mạng.",
+    "Nhập mật khẩu cần kiểm tra (hoặc chọn một mẫu minh họa có gắn nhãn) vào ô được che ký tự. Mật khẩu của bạn không bao giờ bị lưu, ghi nhật ký hay gửi qua mạng.",
     "So sánh entropy thô theo tập ký tự với entropy thực tế sau khi trừ điểm, xem mức độ mạnh và các cảnh báo mẫu dễ đoán.",
     "Xem thời gian bẻ khóa ước tính ở cả 4 tốc độ tấn công và làm theo danh sách kiểm tra để cải thiện độ dài hoặc độ ngẫu nhiên."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "Nhập mật khẩu vào đây có an toàn không? Có lưu hay gửi dữ liệu đi đâu không?",
-      "a": "Mọi phép tính chạy 100% cục bộ trong bộ nhớ trình duyệt: không gửi mạng, không cookie, không localStorage và không ghi lên URL. Dù vậy, hãy coi đây là công cụ ước tính phục vụ học tập và tránh dán mật khẩu email hoặc ngân hàng đang dùng thực tế vào bất kỳ trang web nào—nên thử bằng cấu trúc tương tự hoặc dùng trình quản lý mật khẩu uy tín."
+      "a": "Việc phân tích chạy cục bộ trong bộ nhớ trình duyệt của bạn. Mật khẩu của bạn không bao giờ bị gửi qua mạng, lưu vào cookie hay localStorage, hoặc thêm vào URL. Dù vậy, hãy coi đây là công cụ ước tính phục vụ học tập và tránh dán mật khẩu email hoặc ngân hàng đang dùng thực tế vào bất kỳ trang web nào—nên thử bằng cấu trúc tương tự hoặc dùng trình quản lý mật khẩu uy tín."
     }
   ],
   "ui": {
@@ -36,7 +36,7 @@
     "demoLeet": "Kiểu leet",
     "demoPassphrase": "Cụm từ",
     "demoMixed16": "16 ký tự pha trộn",
-    "privacyBanner": "100% cục bộ & không lưu trữ: chạy hoàn toàn trong bộ nhớ trình duyệt. Không gửi qua mạng, không ghi nhật ký, không lưu vào localStorage hay URL.",
+    "privacyBanner": "Chỉ chạy trong bộ nhớ trình duyệt: mật khẩu của bạn không bao giờ bị truyền đi, ghi nhật ký, lưu vào localStorage hay thêm vào URL.",
     "estimateDisclaimer": "Chỉ mang tính ước tính: độ an toàn thực tế còn phụ thuộc vào thuật toán băm, salt, tính duy nhất và việc mật khẩu có từng nằm trong danh sách rò rỉ hay không.",
     "errorTooLong": "Độ dài vượt quá giới hạn tối đa 256 ký tự.",
     "outputHeading": "Đánh giá độ mạnh & entropy",

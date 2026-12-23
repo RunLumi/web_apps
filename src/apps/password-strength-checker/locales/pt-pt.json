@@ -5,7 +5,7 @@
   "description": "Meça em privado a força real das suas palavras-passe no navegador: entropia, penalizações por padrões e tempos de craqueamento (online, bcrypt/Argon2, GPU).",
   "keywords": "verificar robustez palavra-passe calculadora entropia palavra-passe tempo de craqueamento estimador bcrypt argon2 sha256 frase-passe segurança de palavras-passe offline",
   "steps": [
-    "Introduza uma palavra-passe (ou clique num exemplo de padrão identificado) no campo com máscara. Nada é guardado, registado nem enviado pela rede.",
+    "Introduza uma palavra-passe (ou clique num exemplo de padrão identificado) no campo com máscara. A sua palavra-passe nunca é guardada, registada nem enviada pela rede.",
     "Compare a entropia bruta do conjunto de caracteres com a estimativa realista ajustada por penalizações, o nível de robustez e os avisos de padrões fracos detetados.",
     "Consulte os tempos de craqueamento para as quatro velocidades de ataque e siga as sugestões da lista de controlo para alongar ou diversificar credenciais fracas."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "É seguro escrever a minha palavra-passe aqui? Fica alguma coisa guardada ou enviada?",
-      "a": "A análise decorre 100% localmente, na memória do seu navegador, sem qualquer pedido de rede, sem cookies, sem localStorage e sem dados no URL. Ainda assim, trate esta ferramenta como um estimador educativo e evite colar numa página web a palavra-passe principal e ativa do seu banco ou do seu correio eletrónico. Experimente padrões semelhantes ou utilize um gestor de palavras-passe de confiança."
+      "a": "A análise decorre localmente, na memória do seu navegador. A sua palavra-passe nunca é enviada pela rede, guardada em cookies ou no localStorage, nem acrescentada ao URL. Ainda assim, trate esta ferramenta como um estimador educativo e evite colar numa página web a palavra-passe principal e ativa do seu banco ou do seu correio eletrónico. Experimente padrões semelhantes ou utilize um gestor de palavras-passe de confiança."
     }
   ],
   "ui": {
@@ -36,7 +36,7 @@
     "demoLeet": "Palavra leet",
     "demoPassphrase": "Frase-passe",
     "demoMixed16": "16 caracteres mistos",
-    "privacyBanner": "100% local e sem qualquer armazenamento: funciona estritamente na memória do navegador. Nada é transmitido, registado, guardado no localStorage nem acrescentado ao URL.",
+    "privacyBanner": "Funciona apenas na memória do navegador: a sua palavra-passe nunca é transmitida, registada, guardada no localStorage nem acrescentada ao URL.",
     "estimateDisclaimer": "Apenas estimativa: a resistência real depende do algoritmo de hash, da unicidade, do salt e de a palavra-passe constar em listas de fugas de dados.",
     "errorTooLong": "A entrada excede o comprimento máximo de 256 caracteres.",
     "outputHeading": "Estimativa de robustez e entropia",

@@ -2,7 +2,7 @@
   "name": "Convertidor de colores HEX, RGB, HSL y OKLCH",
   "title": "Convertidor de colores HEX, RGB, HSL, OKLCH y CMYK con verificación de contraste WCAG",
   "summary": "Convierte colores entre HEX, RGB, HSL, HSV, OKLCH y CMYK con soporte de transparencia, avisos de gama, tintes, sombras e insignias de contraste WCAG.",
-  "description": "Interpreta cualquier notación de color CSS, como #rrggbbaa, rgb(), hsl(), hsv(), oklch() y nombres de color. Previsualiza muestras en vivo, revisa la conversión de colores fuera de la gama sRGB, comprueba las proporciones de contraste WCAG 2.1 contra blanco y negro, y copia los valores con formato.",
+  "description": "Interpreta HEX (#rgb, #rgba, #rrggbb, #rrggbbaa), rgb(), hsl(), hsv(), oklch() y nombres de color CSS. Previsualiza muestras en vivo, revisa la conversión de colores fuera de la gama sRGB, comprueba las proporciones de contraste WCAG 2.1 contra blanco y negro, y copia los valores con formato.",
   "keywords": "convertidor de colores hex rgb hsl hsv oklch cmyk wcag contraste proporción transparencia alfa rrggbbaa nombres de color css tintes sombras",
   "steps": [
     "Escribe o pega cualquier valor de color (HEX, RGB, HSL, HSV, OKLCH o nombre de color CSS), elígelo visualmente o selecciona uno de los preajustes rápidos.",

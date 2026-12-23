@@ -1,0 +1,64 @@
+{
+  "name": "URL-slugs in bulk maken van tekst",
+  "title": "URL-slug generator voor bulklijsten, met transliteratie",
+  "summary": "Zet lijsten met titels om in nette, SEO-vriendelijke URL-slugs, met offline transliteratie van Vietnamees, Duits, Pools en Noordse talen.",
+  "description": "Zet artikeltitels, productnamen of categorieën in bulk om in URL-veilige slugs, met verwijdering van accenten, transliteratie van đ/ß/ł/ø/æ/œ, filtering van stopwoorden, slim inkorten, afhandeling van dubbele slugs en export naar CSV of Markdown.",
+  "keywords": "url slug generator bulk permalink maken seo transliteratie vietnamees duits pools dubbele verwijderen csv markdown",
+  "steps": [
+    "Plak één titel of zin per regel (tot 500 KB) in het invoerveld, of laad het ingebouwde voorbeeld.",
+    "Kies een woordscheidingsteken, eventueel een maximale lengte, een pad als voorvoegsel of achtervoegsel en de opties voor kleine letters, het uitschrijven van &, stopwoorden, cijfers en dubbele slugs.",
+    "Wissel tussen de uitvoertabbladen Slugs, CSV en Markdown, controleer de overzichtstabel en kopieer of download daarna het resultaat."
+  ],
+  "example": "Met de standaardopties (koppelteken als scheidingsteken, kleine letters, & uitgeschreven) wordt “Hướng dẫn tối ưu SEO 2026” omgezet in “huong-dan-toi-uu-seo-2026” (25 tekens). Dubbele regels, zoals een herhaalde “Tips & Tricks for Fast Web Apps”, worden “tips-and-tricks-for-fast-web-apps” en “tips-and-tricks-for-fast-web-apps-2”.",
+  "faqs": [
+    {
+      "q": "Hoe worden Vietnamese, Duitse, Poolse en Noordse tekens omgezet?",
+      "a": "Unicode NFD-normalisatie verwijdert eerst de combinerende accenten, terwijl een ingebouwde transliteratietabel de letters omzet die NFD ongemoeid laat: Vietnamese đ/Đ naar d, Duitse ß naar ss, Poolse ł naar l, Noordse ø/æ/å naar o/ae/a en Franse œ naar oe."
+    },
+    {
+      "q": "Hoe werkt de afhandeling van dubbele slugs als er een maximale lengte is ingesteld?",
+      "a": "Als twee regels dezelfde slug opleveren, voegt de generator het actieve scheidingsteken toe met een oplopend nummer (-2, -3, enzovoort). Is er een maximale lengte ingesteld, dan wordt de basisslug ingekort voordat het nummer wordt toegevoegd, zodat de uiteindelijke slug binnen je limiet blijft."
+    },
+    {
+      "q": "Verlaat mijn tekst de browser?",
+      "a": "Nee. Alle transliteratie, afhandeling van dubbele slugs en opmaak als CSV of Markdown gebeurt lokaal in het geheugen, zonder enig netwerkverzoek."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Titels of zinnen (één per regel)",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholder": "Plak één titel per regel…",
+    "separatorLabel": "Woordscheidingsteken",
+    "separatorHyphen": "Koppelteken (-)",
+    "separatorUnderscore": "Liggend streepje (_)",
+    "separatorDot": "Punt (.)",
+    "maxLengthLabel": "Maximale sluglengte (0 = onbeperkt)",
+    "prefixLabel": "Padvoorvoegsel (optioneel)",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "Padachtervoegsel (optioneel)",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "Omzetten naar kleine letters",
+    "expandAmpersandLabel": "& vervangen door “and”",
+    "removeStopWordsLabel": "Engelse stopwoorden verwijderen",
+    "stripNumbersLabel": "Cijfers verwijderen",
+    "smartTrimLabel": "Slim inkorten op woordgrenzen",
+    "deduplicateLabel": "Dubbele slugs nummeren (-2, -3)",
+    "resetOptions": "Opties herstellen",
+    "outputHeading": "Gegenereerde slugs",
+    "tabSlugs": "Slugs",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "Slugs",
+    "statDuplicates": "Duplicaten",
+    "statAvgLength": "Gem. lengte",
+    "emptyPrompt": "Voer een of meer regels in om URL-slugs te genereren.",
+    "errorTooLarge": "De invoer is groter dan de limiet van 500 KB. Verwijder enkele regels en probeer het opnieuw.",
+    "tableHeading": "Van origineel naar slug",
+    "colOriginal": "Origineel",
+    "colSlug": "Slug",
+    "colLength": "Lengte",
+    "duplicateBadge": "dubbel",
+    "emptySlug": "(leeg)"
+  }
+}

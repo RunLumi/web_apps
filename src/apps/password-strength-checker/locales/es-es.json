@@ -5,7 +5,7 @@
   "description": "Mide la fortaleza real de tus contraseñas de forma privada en el navegador, combinando la entropía del conjunto de caracteres con penalizaciones por patrones (contraseñas comunes, sustituciones leet, repeticiones, secuencias y años), y estima el tiempo de descifrado para ataques en línea, contra bcrypt/Argon2 y con GPU rápidas.",
   "keywords": "comprobar fortaleza de contraseña medidor de seguridad de contraseñas calculadora de entropía de contraseñas tiempo de descifrar contraseña estimador bcrypt argon2 sha256 frase de contraseña seguridad sin conexión",
   "steps": [
-    "Escribe una contraseña (o pulsa uno de los ejemplos de patrón con etiqueta) en el campo oculto. No se guarda, no se registra y no se envía nada por la red.",
+    "Escribe una contraseña (o pulsa uno de los ejemplos de patrón con etiqueta) en el campo oculto. Tu contraseña nunca se guarda, se registra ni se envía por la red.",
     "Compara la entropía bruta del conjunto de caracteres con la estimación realista penalizada por patrones, el nivel de fortaleza y las advertencias de patrones detectados.",
     "Revisa los tiempos de descifrado con las cuatro velocidades de ataque y sigue los consejos de la lista para alargar o diversificar las credenciales débiles."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "¿Es seguro escribir mi contraseña aquí? ¿Se guarda o se envía algo?",
-      "a": "El análisis se ejecuta al 100 % en local, en la memoria de tu navegador, sin peticiones de red, sin cookies, sin localStorage y sin estado en la URL. Aun así, trata esta herramienta como un estimador educativo y evita pegar la contraseña de tu banco o de tu correo principal en ninguna página web: prueba patrones parecidos o usa un gestor de contraseñas de confianza."
+      "a": "El análisis se ejecuta en local, en la memoria de tu navegador. Tu contraseña nunca se envía por la red, se guarda en cookies o en localStorage ni se añade a la URL. Aun así, trata esta herramienta como un estimador educativo y evita pegar la contraseña de tu banco o de tu correo principal en ninguna página web: prueba patrones parecidos o usa un gestor de contraseñas de confianza."
     }
   ],
   "ui": {
@@ -36,7 +36,7 @@
     "demoLeet": "Palabra leet",
     "demoPassphrase": "Frase de contraseña",
     "demoMixed16": "Mixta de 16 caracteres",
-    "privacyBanner": "100 % en local y sin almacenamiento: se ejecuta solo en la memoria del navegador. No se transmite, registra, guarda en localStorage ni añade nada a la URL.",
+    "privacyBanner": "Se ejecuta solo en la memoria del navegador: tu contraseña nunca se transmite, se registra, se guarda en localStorage ni se añade a la URL.",
     "estimateDisclaimer": "Solo es una estimación: la resistencia real depende del algoritmo de hash, de que la contraseña sea única, de la sal y de si aparece en listas de filtraciones.",
     "errorTooLong": "La entrada supera la longitud máxima de 256 caracteres.",
     "outputHeading": "Estimación de fortaleza y entropía",

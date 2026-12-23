@@ -1,0 +1,64 @@
+{
+  "name": "文本批量生成 URL Slug 工具",
+  "title": "URL Slug 批量生成器：支持多语言转写与去重",
+  "summary": "把标题列表批量转换为简洁、利于 SEO 的 URL Slug，离线转写越南语、德语、波兰语和北欧字母。",
+  "description": "批量将文章标题、产品名称或分类转换为可安全用于 URL 的 Slug，支持去除声调符号、转写 đ/ß/ł/ø/æ/œ、移除停用词、智能截断、重复项处理，并可导出 CSV 或 Markdown。",
+  "keywords": "url slug 生成器 批量生成 固定链接 seo 转写 越南语 德语 波兰语 去重 csv markdown",
+  "steps": [
+    "在输入框中粘贴标题或短语，每行一个（最多 500 KB），也可以载入内置示例。",
+    "选择单词分隔符、可选的最大长度、路径前缀或后缀，并设置小写、展开 &、停用词、数字和去重等选项。",
+    "在 Slug、CSV、Markdown 输出标签页之间切换，查看对照表，然后复制或下载结果。"
+  ],
+  "example": "使用默认选项（连字符分隔、小写、展开 &）时，“Hướng dẫn tối ưu SEO 2026”会变成“huong-dan-toi-uu-seo-2026”（25 个字符）。重复的行，例如再次出现的“Tips & Tricks for Fast Web Apps”，会分别变成“tips-and-tricks-for-fast-web-apps”和“tips-and-tricks-for-fast-web-apps-2”。",
+  "faqs": [
+    {
+      "q": "越南语、德语、波兰语和北欧字符是如何转换的？",
+      "a": "先用 Unicode NFD 规范化去除组合声调符号，再由内置的转写对照表处理 NFD 无法改变的字母：越南语 đ/Đ 转为 d，德语 ß 转为 ss，波兰语 ł 转为 l，北欧字母 ø/æ/å 转为 o/ae/a，法语 œ 转为 oe。"
+    },
+    {
+      "q": "设置了最大长度后，重复项如何处理？",
+      "a": "当两行生成相同的 Slug 时，生成器会追加当前分隔符和递增的数字（-2、-3，依此类推）。如果设置了最大长度，会先缩短基础 Slug 再添加后缀，使最终的 Slug 不超过限制。"
+    },
+    {
+      "q": "我的文本会离开浏览器吗？",
+      "a": "不会。所有转写、去重以及 CSV 或 Markdown 格式化都在本地内存中完成，不发送任何网络请求。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "标题或短语（每行一个）",
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "placeholder": "每行粘贴一个标题…",
+    "separatorLabel": "单词分隔符",
+    "separatorHyphen": "连字符（-）",
+    "separatorUnderscore": "下划线（_）",
+    "separatorDot": "点号（.）",
+    "maxLengthLabel": "Slug 最大长度（0 = 不限）",
+    "prefixLabel": "路径前缀（可选）",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "路径后缀（可选）",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "转换为小写",
+    "expandAmpersandLabel": "将 & 展开为“and”",
+    "removeStopWordsLabel": "移除英文停用词",
+    "stripNumbersLabel": "去除数字",
+    "smartTrimLabel": "按单词边界智能截断",
+    "deduplicateLabel": "为重复项编号（-2、-3）",
+    "resetOptions": "重置选项",
+    "outputHeading": "生成的 Slug",
+    "tabSlugs": "Slug 列表",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "Slug 数",
+    "statDuplicates": "重复项",
+    "statAvgLength": "平均长度",
+    "emptyPrompt": "输入一行或多行内容即可生成 URL Slug。",
+    "errorTooLarge": "输入内容超过 500 KB 限制。请删除部分行后重试。",
+    "tableHeading": "原文与 Slug 对照表",
+    "colOriginal": "原文",
+    "colSlug": "Slug",
+    "colLength": "长度",
+    "duplicateBadge": "重复",
+    "emptySlug": "（空）"
+  }
+}

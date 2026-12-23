@@ -2,7 +2,7 @@
   "name": "Chuyển đổi mã màu Hex / RGB / HSL / OKLCH",
   "title": "Chuyển đổi màu Hex, RGB, HSL, OKLCH, CMYK & kiểm tra tương phản WCAG",
   "summary": "Chuyển đổi linh hoạt giữa HEX, RGB, HSL, HSV, OKLCH và CMYK kèm kênh alpha, cảnh báo vượt gam sRGB, dải sắc độ sáng/tối và điểm tương phản WCAG.",
-  "description": "Phân tích mọi cú pháp màu CSS như #rrggbbaa, rgb(), hsl(), hsv(), oklch() và tên màu chuẩn. Xem trực tiếp mẫu màu, kiểm tra vượt gam màu sRGB, đo tương phản WCAG 2.1 với trắng/đen và sao chép nhanh từng định dạng.",
+  "description": "Phân tích HEX (#rgb, #rgba, #rrggbb, #rrggbbaa), rgb(), hsl(), hsv(), oklch() và tên màu CSS. Xem trực tiếp mẫu màu, kiểm tra vượt gam màu sRGB, đo tương phản WCAG 2.1 với trắng/đen và sao chép nhanh từng định dạng.",
   "keywords": "chuyen doi ma mau hex rgb hsl hsv oklch cmyk wcag do tuong phan alpha rrggbbaa ten mau css tints shades",
   "steps": [
     "Nhập hoặc dán mã màu bất kỳ (HEX, RGB, HSL, HSV, OKLCH hoặc tên màu CSS), dùng ô chọn màu trực quan hoặc bấm một màu mẫu.",
