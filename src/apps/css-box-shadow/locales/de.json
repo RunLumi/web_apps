@@ -1,0 +1,30 @@
+{
+  "name": "CSS-Boxschatten",
+  "title": "CSS-box-shadow-Generator mit Live-Vorschau",
+  "summary": "Passen Sie einen Schatten an, kopieren Sie das CSS oder teilen Sie Ihre Einstellungen.",
+  "description": "Gestalten Sie einen CSS box-shadow mit Live-Vorschau. Passen Sie Versatz, Weichzeichnung, Ausbreitung, Farbe und Deckkraft an und kopieren Sie die Regel oder einen Einstellungslink.",
+  "keywords": "css box-shadow generator schatten erstellen boxschatten stylesheet webdesign ui weichzeichnen inset farbe",
+  "steps": [
+    "Legen Sie den horizontalen und vertikalen Versatz in Pixeln fest.",
+    "Stimmen Sie Weichzeichnung, Ausbreitung, Farbe und Deckkraft ab. Wählen Sie „Innen (inset)“ für einen inneren Schatten.",
+    "Kopieren Sie die CSS-Deklaration oder senden Sie den Einstellungslink an jemanden, mit dem Sie zusammenarbeiten."
+  ],
+  "example": "Ein horizontaler Versatz von 0 px, ein vertikaler Versatz von 12 px und eine Weichzeichnung von 28 px zentrieren einen weichen Schatten unter dem Element.",
+  "faqs": [
+    {
+      "q": "Was steckt in einem Einstellungslink?",
+      "a": "Der Teil nach # speichert die sechs Werte der Schieberegler und der Farbe sowie den inset-Schalter. Wer den Link öffnet, kann diese Werte einsehen oder ändern."
+    }
+  ],
+  "ui": {
+    "x": "Horizontal",
+    "y": "Vertikal",
+    "blur": "Weichzeichnung",
+    "spread": "Ausbreitung",
+    "alpha": "Deckkraft",
+    "invalidLink": "Ungültiger Einstellungslink. Die Standardwerte werden angezeigt.",
+    "color": "Farbe",
+    "inset": "Innen (inset)",
+    "copyCss": "CSS kopieren"
+  }
+}

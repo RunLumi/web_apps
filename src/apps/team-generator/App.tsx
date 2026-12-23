@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { IconArrowsShuffle } from '@tabler/icons-react';
 import { Copy, Download } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
@@ -12,11 +12,16 @@ export default function App({ ui, common }: AppProps) {
     .split(/\r?\n/)
     .map((n) => n.trim())
     .filter(Boolean);
-  const valid =
-    names.length <= 1000 &&
-    Number.isInteger(+count) &&
-    +count >= 2 &&
-    +count <= Math.min(names.length, 50);
+  const tooMany = names.length > 1000;
+  const badCount = !Number.isInteger(+count) || +count < 2 || +count > Math.min(names.length, 50);
+  const valid = !tooMany && !badCount;
+  const showError = !valid && names.length > 0;
+  const errorId = useId();
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  // Focus the new teams so a screen reader reads the heading and the user can reach the list.
+  useEffect(() => {
+    if (result.length) resultHeading.current?.focus();
+  }, [result]);
   const name = (i: number) => ui.teamPrefix + (i + 1);
   const text = result.map((group, i) => name(i) + '\n' + group.join('\n')).join('\n\n');
 
@@ -42,6 +47,8 @@ export default function App({ ui, common }: AppProps) {
           <textarea
             rows={7}
             maxLength={100000}
+            aria-invalid={showError && tooMany}
+            aria-describedby={showError ? errorId : undefined}
             value={source}
             autoComplete="off"
             spellCheck={false}
@@ -59,6 +66,8 @@ export default function App({ ui, common }: AppProps) {
             type="number"
             min={2}
             max={Math.min(50, Math.max(2, names.length))}
+            aria-invalid={showError && badCount}
+            aria-describedby={showError ? errorId : undefined}
             value={count}
             onChange={(e) => {
               setCount(e.target.value);
@@ -66,7 +75,11 @@ export default function App({ ui, common }: AppProps) {
             }}
           />
         </label>
-        {!valid && names.length > 0 && <p role="alert">{ui.errorRange}</p>}
+        {showError && (
+          <p id={errorId} role="alert">
+            {ui.errorRange}
+          </p>
+        )}
         <button
           className="btn primary"
           disabled={!valid}
@@ -77,10 +90,12 @@ export default function App({ ui, common }: AppProps) {
         </button>
       </div>
       <div className="stack panel">
-        <h2>{ui.teamsHeading}</h2>
+        <h2 ref={resultHeading} tabIndex={-1}>
+          {ui.teamsHeading}
+        </h2>
         {result.length ? (
           <>
-            <div className="stack table-scroll" aria-live="polite">
+            <div className="stack table-scroll">
               {result.map((g, i) => (
                 <section key={i}>
                   <h3>

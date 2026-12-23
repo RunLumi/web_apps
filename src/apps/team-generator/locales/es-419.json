@@ -1,0 +1,33 @@
+{
+  "name": "Equipos al azar",
+  "title": "Generador de equipos aleatorios para clases y grupos",
+  "summary": "Mezcla una lista de nombres y repártelos en grupos parejos.",
+  "description": "Pega tu lista de participantes y elige cuántos equipos necesitas. Mezcla en tu dispositivo, revisa el tamaño de cada grupo y copia el resultado sin guardar nombres.",
+  "keywords": "generador de equipos aleatorios al azar armar grupos personas sortear dividir mezclar clase estudiantes deportes",
+  "steps": [
+    "Escribe una persona por línea. Usa etiquetas distintas para quienes tengan el mismo nombre.",
+    "Elige de 2 a 50 equipos, sin superar la cantidad de participantes.",
+    "Genera los equipos y copia el resultado antes de cerrar esta pestaña."
+  ],
+  "example": "Con 11 personas y 3 equipos, dos equipos quedan con cuatro integrantes y uno con tres. Cada persona aparece una sola vez.",
+  "faqs": [
+    {
+      "q": "¿Los equipos se arman según el nivel de cada persona?",
+      "a": "El sorteo solo equilibra la cantidad de personas. No toma en cuenta habilidades, roles ni cómo se agruparon antes. Los nombres repetidos cuentan como entradas separadas."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Equipo ",
+    "people": "Personas",
+    "clear": "Borrar",
+    "tryExample": "Probar ejemplo",
+    "onePerLine": "Un nombre por línea",
+    "repeatedNotice": "Los nombres repetidos cuentan por separado.",
+    "numberOfTeams": "Cantidad de equipos",
+    "errorRange": "Usa de 2 a 1000 personas y de 2 a 50 equipos. Cada equipo necesita al menos una persona.",
+    "shuffleAgain": "Mezclar de nuevo",
+    "generateTeams": "Generar equipos",
+    "teamsHeading": "Equipos",
+    "emptyNote": "Escribe nombres o prueba el ejemplo. No se guarda nada cuando cierras esta pestaña."
+  }
+}

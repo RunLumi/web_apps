@@ -82,6 +82,8 @@ test('footer exposes categories, SEO language switcher, sitemaps and latest buil
   const iso = await buildTime.getAttribute('datetime');
   expect(iso && !Number.isNaN(Date.parse(iso))).toBe(true);
   const viSwitch = footer.locator('.foot-lang-list a[hreflang="vi"]');
+  // Above 12 live locales the footer keeps non-Tier-1 locales in a collapsed "More languages" list.
+  if (!(await viSwitch.isVisible())) await footer.locator('.foot-more-langs > summary').click();
   await expect(viSwitch).toHaveAttribute('href', '/webapps/vi/json-to-csv');
   await viSwitch.click();
   await expect(page).toHaveURL(/\/webapps\/vi\/json-to-csv$/);

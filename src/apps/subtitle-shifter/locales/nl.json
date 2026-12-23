@@ -1,0 +1,38 @@
+{
+  "name": "Ondertitels verschuiven",
+  "title": "SRT-ondertiteltiming verschuiven in milliseconden",
+  "summary": "Zet alle ondertitels in één keer eerder of later.",
+  "description": "Herstel een constante vertraging van ondertitels in een SRT-bestand. Bekijk de nieuwe begin- en eindtijden en download daarna de verschoven ondertitels.",
+  "keywords": "srt ondertitels ondertiteling synchroniseren offset vertraging eerder later verschuiven timing films",
+  "steps": [
+    "Open een UTF-8 SRT-bestand van maximaal 1 MB of plak de inhoud.",
+    "Voer een offset met plus- of minteken in milliseconden in. Gebruik een negatieve waarde om ondertitels eerder te tonen.",
+    "Controleer eventuele verwijderde of ingekorte ondertitels, download het SRT-bestand en controleer het met de video."
+  ],
+  "example": "Als een ondertitel begint op 00:00:03,250, maar de spraak al op 00:00:02,500 begint, voer dan −750 ms in. Elke ondertitel verschijnt 0,75 seconde eerder.",
+  "faqs": [
+    {
+      "q": "Wat als een ondertitel onder nul uitkomt?",
+      "a": "Een ondertitel die nul kruist, begint op nul. Ondertitels die op of vóór nul eindigen, worden weggelaten en geteld. Deze tool kan geen vertraging corrigeren die in de loop van de tijd oploopt."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Goedemorgen.",
+    "sampleLine2": "Zullen we gaan?",
+    "errorOffset": "Voer een heel aantal milliseconden in binnen ±24 uur.",
+    "errorSize": "De limiet van 1 MB is overschreden.",
+    "errorFormat": "Controleer de SRT-tijdcodes, de volgorde van de ondertitels en de lege regels.",
+    "errorFile": "Kies een UTF-8-bestand van maximaal 1 MB.",
+    "openSrt": "SRT openen",
+    "subtitleText": "Ondertiteltekst",
+    "offsetLabel": "Offset (ms)",
+    "shiftedHeading": "Verschoven ondertitels",
+    "cues": "Ondertitels",
+    "removed": "Verwijderd",
+    "clipped": "Ingekort",
+    "review": "Wijzigingen aan het begin van de video",
+    "dropped": "Verwijderd",
+    "approve": "Deze wijzigingen toepassen op de download",
+    "empty": "Er blijven geen ondertitels over. Verklein de negatieve offset."
+  }
+}
