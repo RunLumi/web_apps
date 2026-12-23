@@ -1,0 +1,41 @@
+{
+  "name": "Diakritika-Entferner",
+  "title": "Akzente und diakritische Zeichen aus Text entfernen",
+  "summary": "Akzente aus vietnamesischem, europäischem, kyrillischem und griechischem Text entfernen oder saubere URL-Slugs erstellen.",
+  "description": "Unicode-Diakritika entfernen, Zeichen wie đ und ł umwandeln, Ligaturen wie ß und æ auflösen oder Kyrillisch und Griechisch offline als ASCII oder URL-Slug romanisieren.",
+  "keywords": "akzente entfernen diakritische zeichen entfernen sonderzeichen umwandeln vietnamesisch ascii romanisieren url slug unicode normalisieren",
+  "steps": [
+    "Mehrsprachigen Text mit bis zu 500.000 Zeichen einfügen oder eintippen.",
+    "Einen Modus wählen (Einfach, ASCII-Romanisierung oder URL-Slug) und das Auflösen von Ligaturen, die Kleinschreibung oder das Zusammenfassen von Leerzeichen ein- oder ausschalten.",
+    "Den bereinigten Text kopieren oder als reine Textdatei herunterladen."
+  ],
+  "example": "Die Eingabe \"Đà Nẵng & Straße\" (16 Zeichen) ergibt im Modus „Einfach“ mit aufgelösten Ligaturen \"Da Nang & Strasse\" (4 geänderte Zeichen, 17 insgesamt), und nach dem Wechsel in den URL-Slug-Modus lautet die Ausgabe \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Warum entfernt die normale Unicode-Normalisierung NFD die Striche bei đ, ł oder ø nicht?",
+      "a": "Unicode NFD trennt nur kombinierende Akzentzeichen von Grundbuchstaben. Buchstaben mit Quer- oder Schrägstrich wie das vietnamesische đ, das polnische ł und das nordische ø sind einzelne Codepunkte, deshalb wandelt dieses Tool sie ausdrücklich in d, l und o um."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen den Modi Einfach, ASCII und URL-Slug?",
+      "a": "Der einfache Modus entfernt Akzente und behält Satzzeichen, Symbole und nicht lateinische Schriften bei. Der ASCII-Modus romanisiert zusätzlich kyrillische und griechische Buchstaben und entfernt die übrigen Nicht-ASCII-Symbole. Der URL-Slug-Modus macht aus jeder Zeile kleingeschriebene alphanumerische Wörter, die mit Bindestrichen verbunden sind."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Zu bereinigender Text",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholder": "Mehrsprachigen Text hier einfügen…",
+    "modeLabel": "Ausgabemodus",
+    "modePlain": "Diakritika entfernen (Symbole behalten)",
+    "modeAscii": "ASCII-Romanisierung (Latein + Kyrillisch/Griechisch)",
+    "modeSlug": "URL-Slug (Kleinbuchstaben mit Bindestrichen)",
+    "expandLigatures": "Ligaturen auflösen (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "In Kleinbuchstaben umwandeln",
+    "collapseSpaces": "Überflüssige Leerzeichen zusammenfassen",
+    "outputHeading": "Bereinigter Text",
+    "changedChars": "geändert",
+    "characters": "Zeichen",
+    "emptyPrompt": "Text einfügen, um diakritische Zeichen zu entfernen.",
+    "errorLimit": "Der Text ist zu lang (maximal 500.000 Zeichen)."
+  }
+}

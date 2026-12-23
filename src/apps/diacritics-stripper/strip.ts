@@ -178,6 +178,21 @@ const GREEK_FOLDS: Record<string, string> = {
 
 const COMBINING_MARKS = /\p{M}/gu;
 const NON_ASCII = /[^\x00-\x7F]/g;
+// Accent marks only. Thai, Indic, Hebrew, Arabic and Hangul marks belong to their letters and are kept.
+const ACCENT_MARKS = /[\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE20-\uFE2F]/gu;
+const HAS_ACCENT_MARK = /[\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE20-\uFE2F]/u;
+const LATIN_GREEK_CYRILLIC = /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]*$/u;
+
+/**
+ * Plain mode removes accents from Latin, Greek and Cyrillic letters.
+ * Letters from other scripts, such as Thai, Devanagari and Hangul, come back exactly as written.
+ */
+function stripAccents(ch: string): string {
+  const decomposed = ch.normalize('NFD');
+  if (!HAS_ACCENT_MARK.test(decomposed)) return ch;
+  const base = decomposed.replace(ACCENT_MARKS, '');
+  return LATIN_GREEK_CYRILLIC.test(base) ? base : ch;
+}
 
 /**
  * Romanize a single NFC codepoint according to mode and options.
@@ -192,7 +207,8 @@ function mapCodepoint(cp: string, options: StripOptions): string {
     ch = CYRILLIC_FOLDS[ch];
   }
 
-  ch = ch.normalize('NFD').replace(COMBINING_MARKS, '');
+  // Romanizing modes remove every combining mark, because the output must be ASCII anyway.
+  ch = romanize ? ch.normalize('NFD').replace(COMBINING_MARKS, '') : stripAccents(ch);
 
   if (romanize) {
     let greekOut = '';

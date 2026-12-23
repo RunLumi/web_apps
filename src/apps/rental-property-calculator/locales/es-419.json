@@ -1,0 +1,74 @@
+{
+  "name": "Calculadora de propiedades en renta",
+  "title": "Calculadora de rentabilidad de propiedades en renta y cap rate",
+  "summary": "Analiza el flujo de efectivo mensual, NOI, cap rate, rentabilidad cash-on-cash, DSCR y GRM de una propiedad en renta.",
+  "description": "Evalúa en tu navegador una inversión inmobiliaria para rentar: hipoteca, vacancia, gastos operativos, NOI, cap rate, cash-on-cash, DSCR y desglose en CSV.",
+  "keywords": "calculadora de propiedades en renta flujo de efectivo cap rate tasa de capitalización rentabilidad cash on cash noi dscr grm inversión inmobiliaria",
+  "steps": [
+    "Ingresar el precio de compra, el pago inicial, la tasa de interés del préstamo, el plazo y los costos iniciales de cierre o remodelación.",
+    "Agregar la renta mensual bruta, además de la vacancia prevista, los impuestos, el seguro, las cuotas de HOA (asociación de propietarios) y los porcentajes de mantenimiento y administración.",
+    "Revisar el flujo de efectivo mensual, el cap rate, la rentabilidad cash-on-cash y el DSCR, y descargar o copiar el desglose en CSV."
+  ],
+  "example": "Para una propiedad de $300,000 con un pago inicial de 20% ($60,000), al 6.5% a 30 años, más $9,000 de gastos de cierre y $6,000 de remodelación ($75,000 de efectivo total invertido), una renta mensual de $2,600 con 5% de vacancia da un ingreso efectivo de $2,470. Después de $727.60 en gastos operativos ($300 de impuestos, $100 de seguro, $130 de mantenimiento y $197.60 de administración), el NOI mensual es de $1,742.40 ($20,908.80 al año). Al restar la hipoteca de $1,516.96 queda un flujo de efectivo de $225.44 al mes ($2,705.24 al año), un cap rate de 6.97%, una rentabilidad cash-on-cash de 3.61% y un DSCR de 1.15.",
+  "faqs": [
+    {
+      "q": "¿Cuál es la diferencia entre el cap rate y la rentabilidad cash-on-cash?",
+      "a": "El cap rate (tasa de capitalización) mide la rentabilidad anual sin apalancamiento: el ingreso operativo neto (NOI) dividido entre el precio de compra, sin tomar en cuenta el financiamiento. La rentabilidad cash-on-cash divide el flujo de efectivo anual antes de impuestos (después de los pagos de la hipoteca) entre el total de efectivo propio invertido (pago inicial, gastos de cierre y remodelación)."
+    },
+    {
+      "q": "¿Cómo se calcula el DSCR y por qué lo revisan los prestamistas?",
+      "a": "El índice de cobertura del servicio de la deuda (DSCR) es igual al NOI mensual dividido entre el pago mensual de la hipoteca. Un DSCR superior a 1.00 significa que la propiedad genera suficiente ingreso operativo para cubrir su deuda; muchos prestamistas de inversión buscan 1.20 o más. En una compra al contado, sin préstamo, el DSCR no aplica."
+    },
+    {
+      "q": "¿Cómo se calculan los gastos de mantenimiento y de administración de la propiedad?",
+      "a": "El mantenimiento se calcula como un porcentaje de la renta mensual bruta, a fin de reservar dinero para reparaciones incluso durante el cambio de inquilinos, mientras que la administración de la propiedad se calcula como un porcentaje de la renta efectivamente cobrada después de la vacancia."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "Compra y financiamiento",
+    "rentExpenses": "Renta y gastos operativos",
+    "analysisSummary": "Resumen de la inversión",
+    "monthlyAnnualBreakdown": "Desglose mensual y anual",
+    "purchasePrice": "Precio de compra",
+    "downPaymentPct": "Pago inicial (%)",
+    "interestRatePct": "Tasa de interés (% anual)",
+    "loanTermYears": "Plazo del préstamo (años)",
+    "closingCosts": "Gastos de cierre",
+    "rehabCosts": "Costos de remodelación",
+    "monthlyRent": "Renta mensual bruta",
+    "vacancyPct": "Vacancia (%)",
+    "annualTax": "Impuesto predial anual",
+    "annualInsurance": "Seguro anual",
+    "monthlyHoa": "Cuota HOA mensual",
+    "maintenancePct": "Mantenimiento (% de la renta)",
+    "managementPct": "Administración (% de la renta cobrada)",
+    "resetDefaults": "Restablecer valores",
+    "errorInvalid": "Ingresa valores válidos: precio de compra de 1 a 1,000,000,000, plazo del préstamo de 1–50 años, tasa de interés de 0–50%, porcentajes de 0–100% y costos no negativos.",
+    "monthlyCashFlow": "Flujo de efectivo mensual",
+    "annualCashFlowLabel": "Flujo de efectivo anual",
+    "downPaymentAmount": "Pago inicial",
+    "loanAmount": "Monto del préstamo",
+    "totalCashInvested": "Efectivo total invertido",
+    "capRate": "Cap rate",
+    "cashOnCash": "Cash-on-cash",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "Regla del 1% (renta / precio)",
+    "notApplicable": "N/A",
+    "metric": "Concepto",
+    "monthly": "Mensual",
+    "annual": "Anual",
+    "grossRent": "Renta bruta",
+    "vacancyLoss": "Vacancia",
+    "effectiveIncome": "Ingreso efectivo",
+    "propertyTax": "Impuesto predial",
+    "insurance": "Seguro",
+    "hoa": "HOA",
+    "maintenance": "Mantenimiento",
+    "management": "Administración",
+    "operatingExpenses": "Gastos operativos",
+    "noi": "Ingreso operativo neto (NOI)",
+    "mortgagePayment": "Hipoteca (P&I)",
+    "cashFlow": "Flujo de efectivo"
+  }
+}

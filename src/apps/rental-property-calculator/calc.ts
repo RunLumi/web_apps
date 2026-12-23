@@ -157,26 +157,35 @@ export function calculateRental(input: RentalInput): RentalResult | null {
   };
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+function escapeCsvCell(value: string, delimiter: string): string {
+  if (value.includes(delimiter) || /["\r\n]/.test(value)) {
     return '"' + value.replaceAll('"', '""') + '"';
   }
   return value;
 }
 
-function fmtCsvNum(value: number | null, fallback: string): string {
-  return value === null ? fallback : value.toFixed(2);
-}
+export type CsvOptions = {
+  /** Field separator: ',' by default, ';' in most European locales. */
+  delimiter?: string;
+  /** Formats one amount or ratio. Defaults to two decimals with a point. */
+  formatNumber?: (value: number) => string;
+};
 
 /**
  * Builds an RFC-4180 CSV summary of monthly/annual cash flow and key ratios.
+ * Pass the locale's delimiter and number format so the file opens correctly in local spreadsheets.
  */
 export function buildRentalCsv(
   result: RentalResult,
   labels: Record<string, string>,
+  options: CsvOptions = {},
 ): string {
+  const delimiter = options.delimiter ?? ',';
+  const format = options.formatNumber ?? ((value: number) => value.toFixed(2));
   const label = (key: string, fallback: string) => labels[key] ?? fallback;
   const na = label('notApplicable', 'N/A');
+  const fmtCsvNum = (value: number | null, fallback: string) =>
+    value === null ? fallback : format(value);
 
   const rows: [string, string, string][] = [
     [label('metric', 'Metric'), label('monthly', 'Monthly'), label('annual', 'Annual')],
@@ -250,5 +259,7 @@ export function buildRentalCsv(
     [label('rentToPrice', 'Rent-to-Price (%)'), fmtCsvNum(result.rentToPricePct, na), ''],
   ];
 
-  return rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+  return rows
+    .map((row) => row.map((cell) => escapeCsvCell(cell, delimiter)).join(delimiter))
+    .join('\r\n');
 }

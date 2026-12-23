@@ -1,0 +1,30 @@
+{
+  "name": "Sombra CSS box-shadow",
+  "title": "Gerador de sombras CSS (box-shadow) com pré-visualização",
+  "summary": "Ajuste uma sombra, copie o CSS ou partilhe as suas definições.",
+  "description": "Crie um box-shadow em CSS com pré-visualização em direto. Ajuste desvios, desfoque, expansão, cor e opacidade e copie a regra ou uma ligação de definições.",
+  "keywords": "folha de estilos design interface ui desfoque inset cor sombra css gerador box-shadow",
+  "steps": [
+    "Defina o desvio horizontal e vertical em píxeis.",
+    "Afine o desfoque, a expansão, a cor e a opacidade. Selecione Inset (sombra interior) para obter uma sombra interior.",
+    "Copie a declaração CSS ou envie a ligação de definições a um colaborador."
+  ],
+  "example": "Um desvio horizontal de 0 px, um desvio vertical de 12 px e um desfoque de 28 px centram uma sombra suave por baixo do elemento.",
+  "faqs": [
+    {
+      "q": "O que contém uma ligação de definições?",
+      "a": "A parte a seguir a # guarda os seis valores dos controlos deslizantes e da cor, além da opção inset. Qualquer pessoa que abra a ligação pode consultar ou alterar esses valores."
+    }
+  ],
+  "ui": {
+    "x": "Horizontal",
+    "y": "Vertical",
+    "blur": "Desfoque",
+    "spread": "Expansão",
+    "alpha": "Opacidade",
+    "invalidLink": "Ligação de definições inválida. São apresentados os valores predefinidos.",
+    "color": "Cor",
+    "inset": "Inset (sombra interior)",
+    "copyCss": "Copiar CSS"
+  }
+}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { formatNumber, localeDefaults } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildRentalCsv,
@@ -63,7 +63,18 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const result = calculateRental(toRentalInput(form));
-  const csv = result ? buildRentalCsv(result, ui) : '';
+  // Use the locale's CSV delimiter and decimal separator so spreadsheets read the amounts correctly.
+  const csv = result
+    ? buildRentalCsv(result, ui, {
+        delimiter: localeDefaults(lang).csvDelimiter,
+        formatNumber: (value) =>
+          formatNumber(lang, value, {
+            useGrouping: false,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }),
+      })
+    : '';
 
   const formatMoney = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });

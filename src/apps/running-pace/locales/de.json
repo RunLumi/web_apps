@@ -1,0 +1,31 @@
+{
+  "name": "Lauftempo",
+  "title": "Pace-Rechner fürs Laufen mit Tabelle der Zwischenzeiten",
+  "summary": "Aus einer Zielzeit Zwischenzeiten pro Kilometer oder Meile berechnen.",
+  "description": "Gleichmäßige Pace für eine Wettkampfzeit berechnen. Jeden Kilometer oder jede Meile planen, auch ein kürzeres letztes Teilstück, und Tabelle herunterladen.",
+  "keywords": "pace rechner laufen wettkampf 5k 10k halbmarathon meilen km zeit zwischenzeiten tabelle",
+  "steps": [
+    "Eine Wettkampfdistanz wählen oder eine eigene Distanz eingeben.",
+    "Die Zielzeit in Stunden, Minuten und Sekunden eingeben.",
+    "Kilometer oder Meilen wählen und dann die Zwischenzeitentabelle herunterladen oder kopieren."
+  ],
+  "example": "Um 10 km bei gleichmäßigem Tempo in 50 Minuten zu schaffen, läuft man jeden Kilometer in 5 Minuten. Der Kontrollpunkt bei 7 km wird nach 35 Minuten erreicht.",
+  "faqs": [
+    {
+      "q": "Warum können sich die Abschnittszeiten um eine Sekunde unterscheiden?",
+      "a": "Jeder Kontrollpunkt wird aus der ungerundeten Pace berechnet und erst dann gerundet. So summieren sich keine Rundungsfehler, und die Endzeit entspricht genau dem Ziel."
+    }
+  ],
+  "ui": {
+    "split": "Abschnittszeit",
+    "elapsed": "Gesamtzeit",
+    "raceGoal": "Wettkampfziel",
+    "distanceKm": "Distanz (km)",
+    "goalTime": "Zielzeit (hh:mm:ss)",
+    "splitEvery": "Abschnitt je",
+    "oneMile": "1 Meile",
+    "targetPace": "Zielpace",
+    "errorRange": "Bitte 0,1–500 km und eine positive Zielzeit wie 00:50:00 verwenden, mit mindestens einer Sekunde pro Abschnittseinheit.",
+    "raceSplits": "Zwischenzeiten"
+  }
+}

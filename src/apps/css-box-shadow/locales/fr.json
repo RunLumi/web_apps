@@ -1,0 +1,30 @@
+{
+  "name": "Ombre CSS box-shadow",
+  "title": "Générateur CSS box-shadow avec aperçu en direct",
+  "summary": "Réglez une ombre, copiez le CSS ou partagez vos réglages.",
+  "description": "Créez une ombre CSS box-shadow avec aperçu en direct. Réglez décalages, flou, étalement, couleur et opacité, puis copiez la règle ou un lien de réglages.",
+  "keywords": "feuille de style design interface ui flou inset couleur ombre css générateur box-shadow",
+  "steps": [
+    "Définissez le décalage horizontal et vertical en pixels.",
+    "Ajustez le flou, l’étalement, la couleur et l’opacité. Cochez Inset (ombre intérieure) pour obtenir une ombre intérieure.",
+    "Copiez la déclaration CSS ou envoyez le lien de réglages à un collaborateur."
+  ],
+  "example": "Un décalage horizontal de 0 px, un décalage vertical de 12 px et un flou de 28 px centrent une ombre douce sous l’élément.",
+  "faqs": [
+    {
+      "q": "Que contient un lien de réglages ?",
+      "a": "La partie située après # enregistre les six valeurs des curseurs et de la couleur, ainsi que l’option inset. Toute personne qui ouvre le lien peut consulter ou modifier ces valeurs."
+    }
+  ],
+  "ui": {
+    "x": "Horizontal",
+    "y": "Vertical",
+    "blur": "Flou",
+    "spread": "Étalement",
+    "alpha": "Opacité",
+    "invalidLink": "Lien de réglages non valide. Les valeurs par défaut sont affichées.",
+    "color": "Couleur",
+    "inset": "Inset (ombre intérieure)",
+    "copyCss": "Copier le CSS"
+  }
+}

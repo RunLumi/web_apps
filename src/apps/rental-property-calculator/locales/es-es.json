@@ -1,0 +1,74 @@
+{
+  "name": "Calculadora de inmuebles en alquiler",
+  "title": "Calculadora de rentabilidad de alquiler: cash flow y cap rate",
+  "summary": "Analiza el flujo de caja mensual, NOI, cap rate, rentabilidad cash-on-cash, DSCR y GRM de un inmueble en alquiler.",
+  "description": "Evalúa en el navegador una inversión para alquilar: hipoteca, desocupación, gastos operativos, NOI, cap rate, cash-on-cash, DSCR y desglose en CSV.",
+  "keywords": "calculadora rentabilidad alquiler vivienda flujo de caja cap rate rentabilidad cash on cash noi dscr grm inversión inmobiliaria",
+  "steps": [
+    "Introducir el precio de compra, la entrada, el tipo de interés del préstamo, el plazo y los gastos iniciales de compraventa o reforma.",
+    "Añadir el alquiler mensual bruto, junto con la desocupación prevista, los impuestos, el seguro, la cuota de comunidad y los porcentajes de mantenimiento y gestión.",
+    "Revisar el flujo de caja mensual, el cap rate, la rentabilidad cash-on-cash y el DSCR, y descargar o copiar el desglose en CSV."
+  ],
+  "example": "Para un inmueble de 300.000 $ con una entrada del 20 % (60.000 $), al 6,5 % a 30 años, más 9000 $ de gastos de compraventa y 6000 $ de reforma (75.000 $ de capital total invertido), un alquiler mensual de 2600 $ con un 5 % de desocupación da unos ingresos efectivos de 2470 $. Tras 727,60 $ de gastos operativos (300 $ de impuestos, 100 $ de seguro, 130 $ de mantenimiento y 197,60 $ de gestión), el NOI mensual es de 1742,40 $ (20.908,80 $ al año). Al restar la hipoteca de 1516,96 $ queda un flujo de caja de 225,44 $ al mes (2705,24 $ al año), un cap rate del 6,97 %, una rentabilidad cash-on-cash del 3,61 % y un DSCR de 1,15.",
+  "faqs": [
+    {
+      "q": "¿Qué diferencia hay entre el cap rate y la rentabilidad cash-on-cash?",
+      "a": "El cap rate (tasa de capitalización) mide la rentabilidad anual sin apalancamiento: los ingresos operativos netos (NOI) divididos entre el precio de compra, sin tener en cuenta la financiación. La rentabilidad cash-on-cash divide el flujo de caja anual antes de impuestos (después de pagar la hipoteca) entre el total de capital propio invertido (entrada, gastos de compraventa y reforma)."
+    },
+    {
+      "q": "¿Cómo se calcula el DSCR y por qué lo revisan los prestamistas?",
+      "a": "El ratio de cobertura del servicio de la deuda (DSCR) es igual al NOI mensual dividido entre la cuota mensual de la hipoteca. Un DSCR superior a 1,00 significa que el inmueble genera ingresos operativos suficientes para cubrir su deuda; muchos prestamistas de inversión buscan 1,20 o más. En una compra al contado, sin préstamo, el DSCR no es aplicable."
+    },
+    {
+      "q": "¿Cómo se calculan los gastos de mantenimiento y de gestión del alquiler?",
+      "a": "El mantenimiento se calcula como un porcentaje del alquiler mensual bruto, para reservar dinero para reparaciones incluso durante el cambio de inquilinos, mientras que la gestión del inmueble se calcula como un porcentaje del alquiler efectivamente cobrado tras la desocupación."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "Compra y financiación",
+    "rentExpenses": "Alquiler y gastos operativos",
+    "analysisSummary": "Resumen de la inversión",
+    "monthlyAnnualBreakdown": "Desglose mensual y anual",
+    "purchasePrice": "Precio de compra",
+    "downPaymentPct": "Entrada (%)",
+    "interestRatePct": "Tipo de interés (% anual)",
+    "loanTermYears": "Plazo del préstamo (años)",
+    "closingCosts": "Gastos de compraventa",
+    "rehabCosts": "Gastos de reforma",
+    "monthlyRent": "Alquiler mensual bruto",
+    "vacancyPct": "Desocupación (%)",
+    "annualTax": "IBI anual",
+    "annualInsurance": "Seguro anual",
+    "monthlyHoa": "Cuota de comunidad mensual",
+    "maintenancePct": "Mantenimiento (% del alquiler)",
+    "managementPct": "Gestión (% del alquiler cobrado)",
+    "resetDefaults": "Restablecer valores",
+    "errorInvalid": "Introduce valores válidos: precio de compra de 1 a 1.000.000.000, plazo del préstamo de 1–50 años, tipo de interés del 0–50 %, porcentajes del 0–100 % y gastos no negativos.",
+    "monthlyCashFlow": "Flujo de caja mensual",
+    "annualCashFlowLabel": "Flujo de caja anual",
+    "downPaymentAmount": "Entrada",
+    "loanAmount": "Importe del préstamo",
+    "totalCashInvested": "Capital total invertido",
+    "capRate": "Cap rate",
+    "cashOnCash": "Cash-on-cash",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "Regla del 1 % (alquiler / precio)",
+    "notApplicable": "N/A",
+    "metric": "Concepto",
+    "monthly": "Mensual",
+    "annual": "Anual",
+    "grossRent": "Alquiler bruto",
+    "vacancyLoss": "Desocupación",
+    "effectiveIncome": "Ingresos efectivos",
+    "propertyTax": "IBI",
+    "insurance": "Seguro",
+    "hoa": "Cuota de comunidad",
+    "maintenance": "Mantenimiento",
+    "management": "Gestión",
+    "operatingExpenses": "Gastos operativos",
+    "noi": "Ingresos operativos netos (NOI)",
+    "mortgagePayment": "Hipoteca (P&I)",
+    "cashFlow": "Flujo de caja"
+  }
+}

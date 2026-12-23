@@ -199,3 +199,23 @@ test('buildRentalCsv outputs RFC-4180 CSV with escaping and N/A handling', () =>
   assert(lines.some((line) => line === 'Gross rent,2600.00,31200.00'));
   assert(lines.some((line) => line === 'DSCR,N/A,'));
 });
+
+test('buildRentalCsv uses the locale delimiter and decimal separator', () => {
+  const res = calculateRental(DEFAULT_RENTAL_INPUT);
+  assert.notEqual(res, null);
+  if (!res) return;
+
+  const csv = buildRentalCsv(
+    res,
+    { metric: 'Posten; Betrag', monthly: 'Monatlich', annual: 'Jährlich', grossRent: 'Bruttomiete' },
+    {
+      delimiter: ';',
+      formatNumber: (value) => value.toFixed(2).replace('.', ','),
+    },
+  );
+
+  const lines = csv.split('\r\n');
+  assert.equal(lines[0], '"Posten; Betrag";Monatlich;Jährlich');
+  assert(lines.some((line) => line === 'Bruttomiete;2600,00;31200,00'));
+  assert(lines.some((line) => line === 'Cash Flow;225,44;2705,24'));
+});
