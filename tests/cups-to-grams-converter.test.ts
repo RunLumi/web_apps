@@ -135,6 +135,22 @@ describe('cups-to-grams-converter', () => {
     assert.equal(convertIngredient(1, 'stone' as Unit, 'ap-flour'), null);
   });
 
+  it('uses the locale field separator and quotes cells that contain it', () => {
+    const csv = buildConversionCsv(
+      'Mehl; Typ 405',
+      [
+        { unitLabel: 'Gramm (g)', value: '120' },
+        { unitLabel: 'Unzen (oz)', value: '4,23' },
+      ],
+      ['Einheit', 'Wert'],
+      ';',
+    );
+    assert.equal(
+      csv,
+      ['"Mehl; Typ 405";', 'Einheit;Wert', 'Gramm (g);120', 'Unzen (oz);4,23'].join('\r\n'),
+    );
+  });
+
   it('builds RFC-4180 CSV with proper quoting and CRLF line endings', () => {
     const csv = buildConversionCsv(
       'Sugar, "granulated"',

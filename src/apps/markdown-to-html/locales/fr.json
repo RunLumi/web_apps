@@ -1,0 +1,45 @@
+{
+  "name": "Markdown vers HTML propre",
+  "title": "Convertir du Markdown en HTML propre et sûr contre XSS dans votre navigateur",
+  "summary": "Prévisualisez le Markdown en toute sécurité et exportez un HTML sémantique et propre.",
+  "description": "Saisissez ou collez du Markdown pour prévisualiser les titres, les listes de tâches, les blocs de code et les tableaux GFM rendus, puis copiez ou téléchargez un HTML propre dont les scripts bruts sont échappés.",
+  "keywords": "markdown en html convertisseur aperçu assainir gfm tableau liste de tâches exporter",
+  "steps": [
+    "Collez ou saisissez du Markdown jusqu’à 500\u00a0000 caractères, avec titres, listes, blocs de code et tableaux GFM à barres verticales.",
+    "Choisissez d’ajouter des identifiants slug aux titres ou d’envelopper la sortie dans un document HTML5 autonome.",
+    "Vérifiez l’aperçu rendu en direct ou la source HTML, puis copiez le balisage ou téléchargez un fichier .html."
+  ],
+  "example": "Si vous saisissez «\u00a0# Notes de version\u00a0» suivi de «\u00a0Publiez **en toute sécurité** la [documentation](https://runlumi.app).\u00a0», avec les identifiants de titre activés, la sortie est <h1 id=\"notes-de-version\">Notes de version</h1> et <p>Publiez <strong>en toute sécurité</strong> la <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">documentation</a>.</p> (1\u00a0titre, 9\u00a0mots).",
+  "faqs": [
+    {
+      "q": "Comment sont traitées les balises HTML brutes et les liens non sûrs\u00a0?",
+      "a": "Tous les caractères HTML bruts (&, <, >, guillemets) présents dans le texte Markdown sont échappés sous forme d’entités, afin que les balises <script>, <iframe> ou les attributs onerror ne puissent pas être exécutés. Les liens et les images n’autorisent que https://, http://, mailto:, les fragments # et les chemins relatifs commençant par /. Les URL javascript:, data: et vbscript: sont supprimées."
+    },
+    {
+      "q": "Quelles fonctionnalités Markdown et GFM sont prises en charge\u00a0?",
+      "a": "Titres (# à ######) avec identifiants slug facultatifs, gras, italique, barré, code en ligne, blocs de code délimités, citations, listes ordonnées et non ordonnées, listes de tâches GFM (- [x] et - [ ]), tableaux à barres verticales avec alignement des colonnes, et séparateurs horizontaux."
+    },
+    {
+      "q": "Mon Markdown quitte-t-il cet onglet du navigateur\u00a0?",
+      "a": "Non. L’analyse, le rendu sécurisé de l’aperçu à partir de l’arbre syntaxique abstrait (AST) et l’exportation HTML s’exécutent localement dans votre navigateur."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Source Markdown",
+    "clear": "Effacer",
+    "loadExample": "Charger un exemple",
+    "placeholder": "# Titre\n\nÉcrivez **Markdown** ici…",
+    "headingIds": "Ajouter des attributs id aux titres",
+    "fullDocument": "Envelopper dans un document HTML5 autonome",
+    "outputHeading": "Résultat HTML",
+    "previewTab": "Aperçu rendu",
+    "htmlTab": "Source HTML",
+    "headings": "titres",
+    "words": "mots",
+    "bytes": "octets",
+    "emptyPrompt": "Saisissez ou collez du Markdown pour prévisualiser et exporter un HTML propre.",
+    "errorLimit": "La saisie dépasse la limite de 500\u00a0000 caractères.",
+    "sample": "# Résumé du projet\n\nRédigez des notes **propres** et *lisibles* avec [Lumi](https://runlumi.app).\n\n- [x] Échapper le HTML brut\n- [ ] Exporter un `.html` autonome\n\n```ts\nconst safe = true;\n```\n\n| Fonctionnalité | État |\n| :--- | :---: |\n| Tableaux | Prêt |\n| Liens | Filtrés |"
+  }
+}

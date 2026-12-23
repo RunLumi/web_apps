@@ -1,0 +1,74 @@
+{
+  "name": "出租房产计算器",
+  "title": "出租房产现金流、资本化率与现金回报率计算器",
+  "summary": "分析出租房产的月现金流、净营业收入（NOI）、资本化率、现金回报率、偿债覆盖率（DSCR）和毛租金乘数（GRM）。",
+  "description": "在浏览器中评估任何长期持有型房地产投资项目。可模拟房贷还款、空置率、运营费用、NOI、资本化率、现金回报率和 DSCR，并导出 CSV 明细。",
+  "keywords": "出租房产计算器 现金流 资本化率 现金回报率 NOI DSCR GRM 房地产投资 租金收益率 房贷计算器",
+  "steps": [
+    "输入购买价格、首付、贷款利率、贷款期限，以及前期的交易费用或翻修费用。",
+    "添加月毛租金，并填写预计空置率、房产税、保险、月物业费（HOA）、维修费和管理费比例。",
+    "查看月现金流、资本化率、现金回报率和 DSCR，然后下载或复制 CSV 明细。"
+  ],
+  "example": "购买价格为 $300,000 的房产，首付 20%（$60,000），贷款利率 6.5%，期限 30 年，另加 $9,000 交易费用和 $6,000 翻修费用（总投入现金 $75,000）。月租金 $2,600、空置率 5%，有效租金收入为 $2,470。扣除 $727.60 运营费用（$300 房产税、$100 保险、$130 维修费、$197.60 管理费）后，月 NOI 为 $1,742.40（年 $20,908.80）。再减去 $1,516.96 的房贷月供，每月现金流为 $225.44（年度 $2,705.24），资本化率 6.97%，现金回报率 3.61%，DSCR 为 1.15。",
+  "faqs": [
+    {
+      "q": "资本化率与现金回报率有什么区别？",
+      "a": "资本化率衡量的是不考虑融资的年度无杠杆回报，即净营业收入（NOI）除以购买价格。现金回报率则是把年度税前现金流（扣除房贷月供后）除以你实际投入的全部现金（首付、交易费用和翻修费用）。"
+    },
+    {
+      "q": "DSCR 如何计算？为什么贷款方要检查它？",
+      "a": "偿债覆盖率（DSCR）等于月净营业收入（NOI）除以月房贷还款额。DSCR 高于 1.00 意味着房产产生的营业收入足以覆盖其债务；许多投资类贷款机构通常要求达到 1.20 或更高。若全款购买、没有贷款，则 DSCR 不适用。"
+    },
+    {
+      "q": "维修费和管理费是如何计算的？",
+      "a": "维修费按月毛租金的一定比例计算，用于在租客更替期间也能预留维修资金；管理费则按扣除空置后的实收租金的一定比例计算。"
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "购买与融资",
+    "rentExpenses": "租金与运营费用",
+    "analysisSummary": "投资概要",
+    "monthlyAnnualBreakdown": "月度与年度明细",
+    "purchasePrice": "购买价格",
+    "downPaymentPct": "首付比例（%）",
+    "interestRatePct": "贷款利率（年利率 %）",
+    "loanTermYears": "贷款期限（年）",
+    "closingCosts": "交易费用",
+    "rehabCosts": "翻修费用",
+    "monthlyRent": "月毛租金",
+    "vacancyPct": "空置率（%）",
+    "annualTax": "年房产税",
+    "annualInsurance": "年保险费",
+    "monthlyHoa": "月物业费（HOA）",
+    "maintenancePct": "维修费（占租金 %）",
+    "managementPct": "管理费（占实收租金 %）",
+    "resetDefaults": "恢复默认值",
+    "errorInvalid": "请输入有效值：购买价格为 1 至 1,000,000,000，贷款期限为 1–50 年，利率为 0–50%，百分比为 0–100%，费用不能为负数。",
+    "monthlyCashFlow": "月现金流",
+    "annualCashFlowLabel": "年现金流",
+    "downPaymentAmount": "首付",
+    "loanAmount": "贷款金额",
+    "totalCashInvested": "总投入现金",
+    "capRate": "资本化率（Cap rate）",
+    "cashOnCash": "现金回报率（Cash-on-cash）",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "1% 法则（租金 / 价格）",
+    "notApplicable": "N/A",
+    "metric": "项目",
+    "monthly": "月度",
+    "annual": "年度",
+    "grossRent": "毛租金",
+    "vacancyLoss": "空置损失",
+    "effectiveIncome": "有效租金收入",
+    "propertyTax": "房产税",
+    "insurance": "保险",
+    "hoa": "物业费（HOA）",
+    "maintenance": "维修费",
+    "management": "管理费",
+    "operatingExpenses": "运营费用",
+    "noi": "净营业收入（NOI）",
+    "mortgagePayment": "房贷（本息，P&I）",
+    "cashFlow": "现金流"
+  }
+}

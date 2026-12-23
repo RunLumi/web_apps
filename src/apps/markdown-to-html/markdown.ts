@@ -73,14 +73,17 @@ export function sanitizeUrl(rawUrl: string): string | null {
 }
 
 export function slugifyHeading(text: string): string {
-  const normalized = text
+  const slug = text
     .normalize('NFD')
-    .replace(/\p{M}/gu, '')
+    // Remove accents from Latin letters only, so Japanese dakuten and Indic vowel signs stay intact.
+    .replace(/(\p{Script=Latin})\p{M}+/gu, '$1')
     .replace(/đ/gi, 'd')
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return normalized || 'section';
+    // Keep letters, marks and digits from every script, so Japanese, Korean, Cyrillic and Greek headings get readable ids.
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
+    .replace(/^-+|-+$/g, '')
+    .normalize('NFC');
+  return /[\p{L}\p{N}]/u.test(slug) ? slug : 'section';
 }
 
 function inlinesToPlainText(inlines: Inline[]): string {

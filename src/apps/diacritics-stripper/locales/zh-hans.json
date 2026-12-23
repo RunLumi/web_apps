@@ -1,0 +1,41 @@
+{
+  "name": "变音符号去除工具",
+  "title": "去除变音符号和重音符号，并在浏览器中转为拉丁字母",
+  "summary": "去除越南语、欧洲语言、西里尔字母和希腊字母文本中的重音符号，或生成干净的 URL Slug。",
+  "description": "去除 Unicode 变音符号，将 đ、ł 等特殊拉丁字母转换为基本字母，展开 ß、æ 等连字，或把西里尔字母和希腊字母文本转写为 ASCII 或 URL Slug。",
+  "keywords": "去除重音符号 去除变音符号 越南语 ascii 转写 slug unicode 规范化",
+  "steps": [
+    "粘贴或输入多语言文本，最多 500,000 个字符。",
+    "选择一种模式（基础模式、ASCII 转写或 URL Slug），并切换展开连字、转为小写或合并多余空格的选项。",
+    "复制清理后的输出内容，或将其下载为纯文本文件。"
+  ],
+  "example": "在基础模式且展开连字时，输入“Đà Nẵng & Straße”（16 个字符）会输出“Da Nang & Strasse”（变更 4 个字符，总计 17 个字符），切换到 URL Slug 模式则输出“da-nang-strasse”。",
+  "faqs": [
+    {
+      "q": "为什么标准的 Unicode NFD 无法去除 đ、ł 或 ø？",
+      "a": "Unicode NFD 只会把组合重音符号与基本字母分开。带横杠或斜线的字母（例如越南语的 đ、波兰语的 ł 和北欧字母 ø）都是单个码位，因此本工具会明确地把它们转换为 d、l 和 o。"
+    },
+    {
+      "q": "基础模式、ASCII 模式和 URL Slug 模式有什么区别？",
+      "a": "基础模式会去除重音符号，同时保留标点、符号和非拉丁文字。ASCII 模式还会把西里尔字母和希腊字母转写，并去掉其余的非 ASCII 符号。URL Slug 模式会把每一行转换为小写的字母数字单词，并用连字符连接。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "待清理的文本",
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "placeholder": "在此粘贴多语言文本…",
+    "modeLabel": "输出模式",
+    "modePlain": "去除变音符号（保留符号）",
+    "modeAscii": "ASCII 转写（拉丁字母 + 西里尔字母/希腊字母）",
+    "modeSlug": "URL Slug（小写，用连字符分隔）",
+    "expandLigatures": "展开连字（ß → ss、æ → ae、œ → oe）",
+    "lowercase": "转换为小写",
+    "collapseSpaces": "合并多余空格",
+    "outputHeading": "清理后的文本",
+    "changedChars": "已变更",
+    "characters": "字符",
+    "emptyPrompt": "粘贴文本，即可去除变音符号。",
+    "errorLimit": "文本过长（最多 500,000 个字符）。"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Tazas a gramos",
+  "title": "Convertidor de tazas de EE. UU. y onzas a gramos de ingredientes",
+  "summary": "Convierte ingredientes para repostería y cocina entre tazas de EE. UU., cucharas, onzas y gramos.",
+  "description": "Convierte harina, azúcar, mantequilla, miel y otros 18 ingredientes básicos de cocina entre tazas de EE. UU., cucharadas, cucharaditas, onzas líquidas, mililitros, gramos, kilogramos, onzas y libras con la densidad específica de cada ingrediente.",
+  "keywords": "tazas a gramos convertidor repostería harina azúcar mantequilla onzas a gramos ml cucharadas cucharaditas",
+  "steps": [
+    "Elige el ingrediente para repostería o cocina de la lista.",
+    "Ingresa una cantidad o toca un botón de fracción rápida (1/4, 1/3, 1/2, 1, 2).",
+    "Elige la unidad de origen para ver los gramos y todas las equivalencias de peso o volumen, y luego copia o descarga la tabla CSV."
+  ],
+  "example": "2 tazas de EE. UU. de harina todo uso equivalen a 240 g (8.47 oz o 473.18 mL), mientras que 1 taza de EE. UU. de azúcar granulada equivale a 200 g (7.05 oz o 236.59 mL).",
+  "faqs": [
+    {
+      "q": "¿Por qué 1 taza de harina y 1 taza de azúcar pesan distinto en gramos?",
+      "a": "Las tazas miden volumen y los gramos miden masa. Como cada ingrediente tiene una densidad distinta, 1 taza de EE. UU. de harina todo uso, medida con cuchara y nivelada, pesa 120 g, mientras que 1 taza de EE. UU. de azúcar granulada, que es más densa, pesa 200 g y la miel pesa 340 g."
+    },
+    {
+      "q": "¿Qué estándar de taza usa este convertidor?",
+      "a": "Todas las conversiones de volumen usan la taza estándar de EE. UU. de 236.588 mL (16 cucharadas, 48 cucharaditas u 8 onzas líquidas). Las tazas métricas que se usan en Australia y Nueva Zelanda miden 250 mL."
+    },
+    {
+      "q": "¿Cómo hago para que las medidas en tazas coincidan más con los gramos?",
+      "a": "Para las harinas secas, ahueca primero la harina, viértela con cuchara en la taza medidora sin apretarla y nivélala con un utensilio de borde recto, en lugar de meter la taza directamente en la bolsa, porque así la harina se compacta y pesa de más."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ingrediente y cantidad",
+    "ingredientLabel": "Ingrediente",
+    "amountLabel": "Cantidad",
+    "quickAmountsLabel": "Cantidades rápidas",
+    "unitLabel": "Unidad de origen",
+    "referenceLabel": "Densidad estándar",
+    "referenceUnit": "1 taza de EE. UU.",
+    "densityNote": "Con base en 1 taza de EE. UU. = 236.6 mL (16 tbsp). El peso real varía un poco según el compactado, el tamizado y la humedad.",
+    "errorRange": "Ingresa una cantidad positiva de hasta 100,000.",
+    "metricGramsHeading": "Gramos (sistema métrico)",
+    "allConversionsHeading": "Equivalencias de peso y volumen",
+    "colUnit": "Unidad",
+    "colValue": "Equivalente",
+    "unit_cup": "Tazas de EE. UU. (cup)",
+    "unit_tbsp": "Cucharadas (tbsp)",
+    "unit_tsp": "Cucharaditas (tsp)",
+    "unit_floz": "Onzas líquidas (fl oz)",
+    "unit_ml": "Mililitros (mL)",
+    "unit_g": "Gramos (g)",
+    "unit_kg": "Kilogramos (kg)",
+    "unit_oz": "Onzas (oz)",
+    "unit_lb": "Libras (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "Harina todo uso",
+    "ing_bread_flour": "Harina para pan",
+    "ing_cake_flour": "Harina para pastel",
+    "ing_whole_wheat_flour": "Harina de trigo integral",
+    "ing_granulated_sugar": "Azúcar granulada",
+    "ing_brown_sugar": "Azúcar morena (compactada)",
+    "ing_powdered_sugar": "Azúcar en polvo",
+    "ing_butter": "Mantequilla",
+    "ing_water": "Agua",
+    "ing_milk": "Leche entera",
+    "ing_heavy_cream": "Crema para batir",
+    "ing_honey": "Miel",
+    "ing_maple_syrup": "Jarabe de arce",
+    "ing_olive_oil": "Aceite de oliva",
+    "ing_cocoa_powder": "Cacao en polvo",
+    "ing_rolled_oats": "Avena en hojuelas",
+    "ing_white_rice": "Arroz blanco (crudo)",
+    "ing_almond_flour": "Harina de almendras",
+    "ing_peanut_butter": "Mantequilla de maní",
+    "ing_fine_salt": "Sal fina",
+    "ing_kosher_salt": "Sal kosher",
+    "ing_chocolate_chips": "Chispas de chocolate"
+  }
+}

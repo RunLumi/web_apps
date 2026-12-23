@@ -21,7 +21,7 @@
     },
     {
       "q": "Does my Markdown leave this browser tab?",
-      "a": "No. Parsing, safe AST preview rendering, and HTML export run locally in your browser with zero network requests."
+      "a": "No. Parsing, safe AST preview rendering, and HTML export run locally in your browser. Your Markdown is never sent to a server, stored, or added to the page address."
     }
   ],
   "ui": {

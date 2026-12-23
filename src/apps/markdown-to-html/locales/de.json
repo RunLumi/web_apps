@@ -1,0 +1,45 @@
+{
+  "name": "Markdown zu sauberem HTML",
+  "title": "Markdown in sauberes, XSS-sicheres HTML im Browser umwandeln",
+  "summary": "Markdown sicher in der Vorschau anzeigen und sauberes, semantisches HTML exportieren.",
+  "description": "Geben Sie Markdown ein oder fügen Sie es ein, um gerenderte Überschriften, Aufgabenlisten, Codeblöcke und GFM-Tabellen in der Vorschau zu sehen. Danach kopieren oder laden Sie sauberes HTML herunter, in dem rohe Skripte maskiert sind.",
+  "keywords": "markdown html umwandeln konverter vorschau sanitizer gfm tabelle aufgabenliste export",
+  "steps": [
+    "Fügen Sie Markdown mit bis zu 500.000 Zeichen ein oder tippen Sie es direkt ein, mit Überschriften, Listen, Codeblöcken und GFM-Pipe-Tabellen.",
+    "Wählen Sie, ob Überschriften Slug-IDs erhalten oder ob die Ausgabe in ein eigenständiges HTML5-Dokument eingebettet wird.",
+    "Prüfen Sie die Live-Vorschau oder den HTML-Quelltext und kopieren Sie danach den Code oder laden Sie eine .html-Datei herunter."
+  ],
+  "example": "Die Eingabe von „# Versionshinweise“, gefolgt von „Veröffentliche **sicher** die [Dokumentation](https://runlumi.app).“, ergibt bei aktivierten Überschrift-IDs <h1 id=\"versionshinweise\">Versionshinweise</h1> und <p>Veröffentliche <strong>sicher</strong> die <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">Dokumentation</a>.</p> (1 Überschrift, 5 Wörter).",
+  "faqs": [
+    {
+      "q": "Wie werden rohe HTML-Tags und unsichere Links behandelt?",
+      "a": "Alle rohen HTML-Zeichen (&, <, >, Anführungszeichen) im Markdown-Text werden in Entitäten umgewandelt, sodass <script>, <iframe> oder onerror-Attribute nicht ausgeführt werden können. Links und Bilder erlauben nur https://, http://, mailto:, #-Fragmente und relative Pfade, die mit / beginnen. URLs mit javascript:, data: und vbscript: werden entfernt."
+    },
+    {
+      "q": "Welche Markdown- und GFM-Funktionen werden unterstützt?",
+      "a": "Überschriften (# bis ######) mit optionalen Slug-IDs, fett, kursiv, durchgestrichen, Inline-Code, eingezäunte Codeblöcke, Blockzitate, geordnete und ungeordnete Listen, GFM-Aufgabenlisten (- [x] und - [ ]), Pipe-Tabellen mit Spaltenausrichtung sowie horizontale Trennlinien."
+    },
+    {
+      "q": "Verlässt mein Markdown diesen Browser-Tab?",
+      "a": "Nein. Das Parsen, die sichere AST-Vorschau und der HTML-Export laufen lokal in Ihrem Browser."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown-Quelltext",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholder": "# Überschrift\n\nSchreiben Sie **Markdown** hier…",
+    "headingIds": "ID-Attribute für Überschriften hinzufügen",
+    "fullDocument": "In ein eigenständiges HTML5-Dokument einbetten",
+    "outputHeading": "HTML-Ausgabe",
+    "previewTab": "Gerenderte Vorschau",
+    "htmlTab": "HTML-Quelltext",
+    "headings": "Überschriften",
+    "words": "Wörter",
+    "bytes": "Bytes",
+    "emptyPrompt": "Markdown eingeben oder einfügen, um die Vorschau zu sehen und sauberes HTML zu exportieren.",
+    "errorLimit": "Die Eingabe überschreitet das Limit von 500.000 Zeichen.",
+    "sample": "# Projektübersicht\n\nSchreiben Sie **saubere** und *lesbare* Notizen mit [Lumi](https://runlumi.app).\n\n- [x] Rohes HTML maskieren\n- [ ] Ein eigenständiges `.html` exportieren\n\n```ts\nconst safe = true;\n```\n\n| Funktion | Status |\n| :--- | :---: |\n| Tabellen | Bereit |\n| Links | Gefiltert |"
+  }
+}
