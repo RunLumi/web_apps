@@ -1,0 +1,45 @@
+{
+  "name": "Ombre de texte CSS et effet néon",
+  "title": "Générateur text-shadow CSS et effet néon avec aperçu direct",
+  "summary": "Superposez des ombres de texte CSS ou des effets néon et copiez la règle.",
+  "description": "Créez des ombres de texte et des effets néon en CSS à plusieurs couches avec aperçu en direct. Réglez décalages, flou, opacité et couleurs, puis copiez le code.",
+  "keywords": "css text-shadow ombre texte effet néon générateur typographie couches design",
+  "steps": [
+    "Choisissez un préréglage (Doux, Néon lumineux, Rétro net ou Extrusion 3D) ou modifiez le texte d’aperçu et les couleurs.",
+    "Ajoutez jusqu’à 6 couches d’ombre et réglez pour chacune le décalage horizontal, le décalage vertical, le rayon de flou, l’opacité et la couleur.",
+    "Copiez la règle CSS text-shadow générée ou partagez votre configuration exacte avec un lien de réglages."
+  ],
+  "example": "En superposant deux couches sans décalage (flou de 6 px en #ffffff à 95% d’opacité et flou de 18 px en #22d3ee à 85% d’opacité), on obtient\u00a0: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Comment créer un effet néon avec text-shadow en CSS\u00a0?",
+      "a": "Un effet néon superpose plusieurs couches d’ombre sans décalage (0px à l’horizontale, 0px à la verticale) avec des rayons de flou croissants\u00a0: un cœur lumineux à l’intérieur, entouré de halos plus larges et saturés."
+    },
+    {
+      "q": "Combien de couches d’ombre puis-je ajouter et partager\u00a0?",
+      "a": "Vous pouvez combiner jusqu’à 6 couches indépendantes. Un clic sur «\u00a0Copier le lien des réglages\u00a0» encode la couleur du texte, la couleur de fond et toutes les couches dans le fragment d’URL après le #, sans envoyer de données à un serveur."
+    }
+  ],
+  "ui": {
+    "presets": "Préréglages",
+    "presetSoft": "Doux",
+    "presetNeon": "Néon lumineux",
+    "presetRetro": "Rétro net",
+    "presetExtrude": "Extrusion 3D",
+    "previewText": "Texte d’aperçu",
+    "defaultPreviewText": "LUEUR NÉON",
+    "textColor": "Couleur du texte",
+    "bgColor": "Arrière-plan",
+    "layers": "Couches d’ombre",
+    "layer": "Couche",
+    "addLayer": "Ajouter une couche",
+    "removeLayer": "Supprimer la couche",
+    "x": "Décalage horizontal",
+    "y": "Décalage vertical",
+    "blur": "Rayon de flou",
+    "alpha": "Opacité",
+    "layerColor": "Couleur de la couche",
+    "invalidLink": "Lien de réglages non valide. Valeurs par défaut affichées.",
+    "copyCss": "Copier le CSS"
+  }
+}

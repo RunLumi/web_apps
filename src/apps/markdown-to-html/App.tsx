@@ -31,6 +31,7 @@ function renderInlineNodes(inlines: Inline[]): ReactNode[] {
           <a
             key={index}
             href={safeUrl}
+            title={node.title}
             target={isExternal ? '_blank' : undefined}
             rel={isExternal ? 'noopener noreferrer' : undefined}
           >
@@ -48,6 +49,7 @@ function renderInlineNodes(inlines: Inline[]): ReactNode[] {
             key={index}
             src={safeUrl}
             alt={node.alt}
+            title={node.title}
             loading="lazy"
             style={{ maxWidth: '100%', height: 'auto' }}
           />

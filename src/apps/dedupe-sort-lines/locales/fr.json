@@ -1,0 +1,52 @@
+{
+  "name": "Supprimer les lignes en double et trier une liste",
+  "title": "Supprimer les doublons d’une liste et la trier en ligne",
+  "summary": "Dédoublonnez, supprimez les espaces superflus et les lignes vides, puis triez vos listes par ordre alphabétique, numérique ou par longueur.",
+  "description": "Nettoyez vos listes de texte\u00a0: supprimez les doublons, les espaces et les lignes vides, comptez les répétitions et triez par ordre A-Z, nombre ou longueur.",
+  "keywords": "supprimer doublons liste lignes en double trier par ordre alphabétique dédoublonner nettoyer texte tri numérique",
+  "steps": [
+    "Collez ou saisissez une liste de lignes (jusqu’à 1\u00a0000\u00a0000 de caractères ou 100\u00a0000 lignes).",
+    "Choisissez un ordre de tri et activez ou désactivez la suppression des doublons, le respect de la casse, la suppression des espaces superflus ou celle des lignes vides.",
+    "Vérifiez la liste nettoyée et le récapitulatif des doublons, puis copiez le résultat ou téléchargez-le en fichier texte."
+  ],
+  "example": "Avec 6 lignes (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") et en activant la suppression des espaces, la suppression des lignes vides et le tri naturel A→Z sans respect de la casse, l’outil retire 1 ligne vide et 1 doublon (\"apple\"). Il reste 4 lignes\u00a0: \"2 items\", \"10 items\", \"Apple\" et \"banana\".",
+  "faqs": [
+    {
+      "q": "Quelle version d’une ligne en double est conservée lorsque la casse est ignorée\u00a0?",
+      "a": "L’outil conserve toujours la première occurrence rencontrée. Par exemple, si \"Apple\" figure à la ligne 1 et \"apple\" à la ligne 3, \"Apple\" est gardé et le \"apple\" suivant est supprimé."
+    },
+    {
+      "q": "Quelle est la différence entre le tri naturel A→Z et le tri numérique\u00a0?",
+      "a": "Le tri alphabétique A→Z applique un classement naturel adapté à la langue\u00a0: \"2 items\" passe avant \"10 items\" et les lettres accentuées sont classées selon l’ordre de votre langue. Le tri numérique classe les lignes uniquement d’après le nombre placé au début (y compris les nombres négatifs et décimaux) et place les lignes sans nombre à la fin."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Lignes à traiter",
+    "clear": "Effacer",
+    "loadExample": "Charger l’exemple",
+    "placeholder": "Collez un élément par ligne…",
+    "sortLabel": "Ordre de tri",
+    "sortNone": "Conserver l’ordre d’origine",
+    "sortAsc": "Alphabétique (A → Z)",
+    "sortDesc": "Alphabétique inversé (Z → A)",
+    "sortLengthAsc": "Longueur de ligne (plus courtes d’abord)",
+    "sortLengthDesc": "Longueur de ligne (plus longues d’abord)",
+    "sortNumericAsc": "Valeur numérique (ordre croissant)",
+    "sortNumericDesc": "Valeur numérique (ordre décroissant)",
+    "dedupe": "Supprimer les lignes en double",
+    "caseSensitive": "Respecter la casse",
+    "trimLines": "Supprimer les espaces en début et fin de ligne",
+    "removeEmpty": "Supprimer les lignes vides",
+    "outputHeading": "Liste nettoyée",
+    "inputLines": "lignes en entrée",
+    "outputLines": "lignes en sortie",
+    "removedDuplicates": "doublons supprimés",
+    "removedEmpty": "lignes vides supprimées",
+    "emptyPrompt": "Collez une liste de lignes à nettoyer et à trier.",
+    "errorLimit": "Le texte dépasse la limite (1\u00a0000\u00a0000 de caractères ou 100\u00a0000 lignes au maximum).",
+    "topDuplicatesHeading": "Lignes les plus répétées",
+    "duplicateLineCol": "Ligne",
+    "duplicateCountCol": "Occurrences",
+    "emptyLineLabel": "(ligne vide)"
+  }
+}

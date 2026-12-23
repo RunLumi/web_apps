@@ -1,0 +1,66 @@
+{
+  "name": "Calculadora de frações",
+  "title": "Simplificar frações e calcular com números mistos",
+  "summary": "Reduza frações com o m.d.c., converta numerais mistos e calcule sem erros de arredondamento.",
+  "description": "Reduza frações à forma irredutível, passe de fração imprópria a numeral misto, veja decimal e percentagem e efetue as quatro operações com valores exatos.",
+  "keywords": "simplificar frações fração irredutível numeral misto fração imprópria m.d.c. m.m.c. adição de frações calculadora de frações percentagem",
+  "steps": [
+    "Escolha o modo Simplificar e converter ou o modo Adicionar / Subtrair / Multiplicar / Dividir.",
+    "Introduza o numerador, o denominador e, opcionalmente, a parte inteira, ou selecione um exemplo rápido.",
+    "Verifique a fração simplificada, o numeral misto, o número decimal, a percentagem, o m.d.c. e a resolução passo a passo e, depois, copie o resumo."
+  ],
+  "example": "Ao simplificar 48/64, dividem-se ambos os termos pelo m.d.c. = 16, obtendo-se 3/4 (0,75 ou 75%). A conversão de 17/6 dá o numeral misto 2 5/6. Para adicionar 3/4 + 5/6, utiliza-se o m.m.c. = 12: 9/12 + 10/12 = 19/12 = 1 7/12.",
+  "faqs": [
+    {
+      "q": "Como é que esta calculadora garante contas exatas com frações?",
+      "a": "Todas as simplificações e operações com frações recorrem a aritmética inteira exata com BigInt até ±1.000.000.000.000, evitando erros de arredondamento de vírgula flutuante. Os valores decimais e percentuais são arredondados a 6 casas decimais. Os numerais mistos negativos, como -2 1/3, são convertidos corretamente em -7/3."
+    },
+    {
+      "q": "Quando é que uma fração se converte em numeral misto?",
+      "a": "Uma fração imprópria cujo numerador, em valor absoluto, é superior ao denominador, e que não representa um número inteiro, pode ser escrita como numeral misto. Por exemplo, 17 ÷ 6 = 2 com resto 5, pelo que 17/6 = 2 5/6."
+    },
+    {
+      "q": "Qual é a diferença entre o m.d.c. e o menor denominador comum?",
+      "a": "O máximo divisor comum (m.d.c.) é o maior número inteiro que divide o numerador e o denominador e serve para simplificar uma fração. O menor denominador comum (o m.m.c. dos denominadores) é o menor denominador partilhado, usado para adicionar ou subtrair duas frações."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de cálculo",
+    "modeSimplify": "Simplificar e converter",
+    "modeArithmetic": "Adicionar / Subtrair / Multiplicar / Dividir",
+    "presetsLabel": "Exemplos rápidos",
+    "inputFraction": "Fração",
+    "fractionA": "Fração A",
+    "fractionB": "Fração B",
+    "wholeOptional": "Parte inteira (opcional)",
+    "wholePlaceholder": "0",
+    "numerator": "Numerador",
+    "denominator": "Denominador",
+    "operator": "Operação",
+    "opAdd": "+ Adicionar",
+    "opSub": "− Subtrair",
+    "opMul": "× Multiplicar",
+    "opDiv": "÷ Dividir",
+    "resultHeading": "Resultado",
+    "simplifiedFraction": "Fração simplificada",
+    "mixedNumber": "Numeral misto",
+    "decimal": "Número decimal",
+    "percentage": "Percentagem",
+    "gcdLabel": "Máximo divisor comum (m.d.c.)",
+    "lcdLabel": "Menor denominador comum (m.m.c.)",
+    "stepsHeading": "Passo a passo",
+    "stepConvertMixed": "Converter o numeral misto {raw} na fração imprópria {frac}.",
+    "stepSimplifyGcd": "Dividir o numerador e o denominador de {raw} pelo m.d.c. = {gcd} para obter {reduced}.",
+    "stepAlreadyReduced": "{raw} já é uma fração irredutível (m.d.c. = 1).",
+    "stepToMixed": "Converter a fração imprópria {reduced} no numeral misto {mixed}.",
+    "stepCommonDen": "Reescrever {a} e {b} com o denominador comum m.m.c. = {lcd}: {scaledA} {op} {scaledB} = {raw}.",
+    "stepMultiply": "Multiplicar os numeradores e os denominadores: {a} × {b} = {raw}.",
+    "stepDivide": "Multiplicar pelo inverso de {b}: {a} × {recip} = {raw}.",
+    "stepIntegerNote": "O valor simplificado é igual ao número inteiro {reduced}.",
+    "errorInvalidInteger": "Introduza números inteiros válidos até ±1.000.000.000.000.",
+    "errorZeroDen": "O denominador não pode ser 0.",
+    "errorDivZero": "Não é possível dividir por zero.",
+    "errorOverflow": "O resultado excede o limite de 1.000.000.000.000.",
+    "errorMixedSign": "Num numeral misto, coloque o sinal menos na parte inteira e não na fração."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Formatador de arquivo llms.txt",
+  "title": "Gerador de llms.txt: crie e valide o arquivo do seu site",
+  "summary": "Organize o resumo do site, a documentação e os links opcionais em um arquivo llms.txt limpo.",
+  "description": "Crie, valide ou reformate um índice llms.txt em Markdown para robôs de IA e modelos de linguagem. Confira URLs, deixe Optional no fim e baixe o arquivo.",
+  "keywords": "gerador llms.txt criar arquivo markdown ia seo site índice rastreador documentação",
+  "steps": [
+    "Digite o nome do seu site, um resumo curto em bloco de citação e o contexto útil para os modelos de linguagem.",
+    "Adicione seções de links com títulos, URLs https:// e descrições opcionais, ou importe um llms.txt já existente para organizá-lo.",
+    "Revise os avisos de validação, confira se as seções Optional aparecem por último e copie ou baixe o llms.txt."
+  ],
+  "example": "Usando o nome de site \"Acme Docs\", o resumo \"Developer guides for Acme API.\", uma seção Docs com um link \"Quickstart\" para https://acme.dev/docs descrito como \"5-minute setup\" e uma segunda seção chamada \"Optional\" (marcada como opcional) com um link \"Changelog\" para https://acme.dev/changelog, o resultado são 2 seções, 2 links e 165 bytes, com Optional em último lugar.",
+  "faqs": [
+    {
+      "q": "O que é o llms.txt e onde devo hospedá-lo?",
+      "a": "O llms.txt é um índice em Markdown colocado na raiz do seu site (/llms.txt) que oferece a assistentes de IA e modelos de linguagem um mapa conciso das suas páginas e documentações mais úteis."
+    },
+    {
+      "q": "Por que o formatador move as seções Optional para o final?",
+      "a": "Pela convenção llms.txt, os links de uma seção Optional podem ser ignorados quando um cliente de IA precisa de uma janela de contexto menor; por isso, deixá-los por último mantém a documentação principal em prioridade."
+    },
+    {
+      "q": "Posso limpar um arquivo llms.txt que já existe?",
+      "a": "Sim. Use Importar llms.txt para colar um arquivo existente no editor, verificar URLs quebradas ou seções vazias, higienizar as quebras de linha e exportar o Markdown limpo."
+    }
+  ],
+  "ui": {
+    "editorHeading": "Estrutura do site",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "importToggle": "Importar llms.txt",
+    "closeImport": "Fechar importação",
+    "importLabel": "Cole um llms.txt existente",
+    "importPlaceholder": "# Meu site\n\n> Resumo curto\n\n## Documentação\n\n- [Guia](https://example.com/docs): Primeiros passos",
+    "importApply": "Carregar no editor",
+    "siteName": "Nome do site",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "Resumo",
+    "summaryPlaceholder": "Visão geral em uma frase, formatada como bloco de citação em Markdown",
+    "details": "Detalhes adicionais",
+    "detailsPlaceholder": "Observações ou contexto opcionais para modelos de linguagem",
+    "sectionsHeading": "Seções",
+    "addSection": "Adicionar seção",
+    "removeSection": "Remover seção",
+    "sectionTitle": "Título da seção",
+    "sectionTitlePlaceholder": "Documentação",
+    "optionalSection": "Seção Optional (fica por último)",
+    "addLink": "Adicionar link",
+    "removeLink": "Remover link",
+    "linkTitle": "Título do link",
+    "linkTitlePlaceholder": "Início rápido",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "Descrição",
+    "linkDescriptionPlaceholder": "Breve nota sobre o que esta página aborda",
+    "outputHeading": "llms.txt gerado",
+    "sectionsCount": "seções",
+    "linksCount": "links",
+    "bytesUnit": "bytes",
+    "emptyOutput": "Adicione um nome de site ou uma seção para visualizar o llms.txt.",
+    "issueMissingTitle": "Adicione um nome de site para o título H1 obrigatório (# Nome do site).",
+    "issueInvalidUrl": "URL inválida (deve começar com http:// ou https://)",
+    "issueEmptySection": "A seção não tem links válidos"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Formatador de ficheiros llms.txt",
+  "title": "Criar um ficheiro llms.txt e validar o Markdown do site",
+  "summary": "Estruture o resumo do sítio, a documentação e as ligações facultativas num ficheiro llms.txt bem organizado.",
+  "description": "Crie, valide ou volte a formatar um índice llms.txt em Markdown para rastreadores de IA. Verifique os URL, mantenha Optional no fim e guarde o ficheiro.",
+  "keywords": "gerador llms.txt criar ficheiro markdown ia seo sítio web índice rastreador documentação",
+  "steps": [
+    "Introduza o nome do seu sítio, um resumo curto em bloco de citação e o contexto útil para os modelos de linguagem.",
+    "Acrescente secções de ligações com títulos, URL https:// e descrições facultativas, ou importe um llms.txt já existente para o arrumar.",
+    "Reveja os avisos de validação, confirme que as secções Optional surgem em último lugar e copie ou transfira o llms.txt."
+  ],
+  "example": "Com o nome de sítio \"Acme Docs\", o resumo \"Developer guides for Acme API.\", uma secção Docs com uma ligação \"Quickstart\" para https://acme.dev/docs descrita como \"5-minute setup\" e uma segunda secção chamada \"Optional\" (assinalada como opcional) com uma ligação \"Changelog\" para https://acme.dev/changelog, obtêm-se 2 secções, 2 ligações e 165 bytes, ficando Optional em último lugar.",
+  "faqs": [
+    {
+      "q": "O que é o llms.txt e onde o devo alojar?",
+      "a": "O llms.txt é um índice em Markdown colocado na raiz do seu sítio web (/llms.txt), que dá aos assistentes de IA e aos modelos de linguagem um mapa conciso das páginas e da documentação mais úteis."
+    },
+    {
+      "q": "Porque é que o formatador passa as secções Optional para o fim?",
+      "a": "Segundo a convenção llms.txt, as ligações de uma secção Optional podem ser ignoradas quando um cliente de IA precisa de uma janela de contexto mais curta, pelo que colocá-las no fim mantém a documentação essencial em primeiro plano."
+    },
+    {
+      "q": "Posso arrumar um ficheiro llms.txt que já tenho?",
+      "a": "Sim. Utilize Importar llms.txt para colar um ficheiro existente no editor, detetar URL com erros ou secções vazias, corrigir as quebras de linha e exportar o Markdown limpo."
+    }
+  ],
+  "ui": {
+    "editorHeading": "Estrutura do sítio web",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "importToggle": "Importar llms.txt",
+    "closeImport": "Fechar importação",
+    "importLabel": "Cole um llms.txt existente",
+    "importPlaceholder": "# O meu sítio\n\n> Resumo breve\n\n## Documentação\n\n- [Guia](https://example.com/docs): Primeiros passos",
+    "importApply": "Carregar no editor",
+    "siteName": "Nome do sítio",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "Resumo",
+    "summaryPlaceholder": "Apresentação numa só frase, formatada como bloco de citação em Markdown",
+    "details": "Informações adicionais",
+    "detailsPlaceholder": "Notas ou contexto facultativos para modelos de linguagem",
+    "sectionsHeading": "Secções",
+    "addSection": "Adicionar secção",
+    "removeSection": "Remover secção",
+    "sectionTitle": "Título da secção",
+    "sectionTitlePlaceholder": "Documentação",
+    "optionalSection": "Secção Optional (fica no fim)",
+    "addLink": "Adicionar ligação",
+    "removeLink": "Remover ligação",
+    "linkTitle": "Título da ligação",
+    "linkTitlePlaceholder": "Guia rápido",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "Descrição",
+    "linkDescriptionPlaceholder": "Breve nota sobre o conteúdo desta página",
+    "outputHeading": "llms.txt gerado",
+    "sectionsCount": "secções",
+    "linksCount": "ligações",
+    "bytesUnit": "bytes",
+    "emptyOutput": "Adicione um nome de sítio ou uma secção para pré-visualizar o llms.txt.",
+    "issueMissingTitle": "Indique um nome de sítio para o título H1 obrigatório (# Nome do sítio).",
+    "issueInvalidUrl": "URL inválido (tem de começar por http:// ou https://)",
+    "issueEmptySection": "A secção não tem ligações válidas"
+  }
+}

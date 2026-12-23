@@ -1,0 +1,45 @@
+{
+  "name": "Ombra del testo CSS ed effetto neon",
+  "title": "Generatore text-shadow CSS ed effetto neon con anteprima",
+  "summary": "Sovrapponi ombre del testo o effetti neon in CSS e copia la regola.",
+  "description": "Crea ombre del testo ed effetti neon in CSS a più livelli con anteprima in tempo reale. Regola scostamenti, sfocatura, opacità e colori, poi copia CSS o link.",
+  "keywords": "css text-shadow ombra testo effetto neon generatore tipografia livelli design",
+  "steps": [
+    "Scegli un preset (Morbido, Bagliore neon, Retrò netto o Estrusione 3D) oppure modifica il testo di anteprima e i colori.",
+    "Aggiungi fino a 6 livelli di ombra e regola per ciascuno scostamento orizzontale, scostamento verticale, raggio di sfocatura, opacità e colore.",
+    "Copia la regola CSS text-shadow generata o condividi la tua configurazione esatta con un link alle impostazioni."
+  ],
+  "example": "Sovrapponendo due livelli senza scostamento (sfocatura di 6 px in #ffffff con opacità al 95% e sfocatura di 18 px in #22d3ee con opacità all’85%) si ottiene: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Come si crea un effetto neon con text-shadow in CSS?",
+      "a": "Il bagliore neon sovrappone più livelli di ombra senza scostamento (0px in orizzontale, 0px in verticale) con raggi di sfocatura crescenti: un nucleo interno luminoso seguito da aloni più ampi e saturi."
+    },
+    {
+      "q": "Quanti livelli di ombra posso aggiungere e condividere?",
+      "a": "Puoi combinare fino a 6 livelli indipendenti. Facendo clic su “Copia link impostazioni”, il colore del testo, il colore di sfondo e tutti i livelli vengono codificati nel frammento dell’URL dopo il #, senza inviare dati a nessun server."
+    }
+  ],
+  "ui": {
+    "presets": "Preset",
+    "presetSoft": "Morbido",
+    "presetNeon": "Bagliore neon",
+    "presetRetro": "Retrò netto",
+    "presetExtrude": "Estrusione 3D",
+    "previewText": "Testo di anteprima",
+    "defaultPreviewText": "LUCE AL NEON",
+    "textColor": "Colore del testo",
+    "bgColor": "Sfondo",
+    "layers": "Livelli di ombra",
+    "layer": "Livello",
+    "addLayer": "Aggiungi livello",
+    "removeLayer": "Rimuovi livello",
+    "x": "Scostamento orizzontale",
+    "y": "Scostamento verticale",
+    "blur": "Raggio di sfocatura",
+    "alpha": "Opacità",
+    "layerColor": "Colore del livello",
+    "invalidLink": "Link delle impostazioni non valido. Vengono mostrati i valori predefiniti.",
+    "copyCss": "Copia CSS"
+  }
+}

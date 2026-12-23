@@ -6,8 +6,8 @@ export type Inline =
   | { type: 'strong'; children: Inline[] }
   | { type: 'em'; children: Inline[] }
   | { type: 'del'; children: Inline[] }
-  | { type: 'link'; url: string; children: Inline[] }
-  | { type: 'image'; url: string; alt: string };
+  | { type: 'link'; url: string; title?: string; children: Inline[] }
+  | { type: 'image'; url: string; alt: string; title?: string };
 
 export type TableAlign = 'left' | 'center' | 'right' | null;
 
@@ -70,6 +70,25 @@ export function sanitizeUrl(rawUrl: string): string | null {
     return trimmed;
   }
   return null;
+}
+
+/**
+ * Splits a link or image destination into its URL and optional title: `url`, `<url>`, `url "title"`,
+ * `url 'title'` or `url (title)`. Returns null when the text after the URL is not a valid title.
+ */
+function parseLinkDestination(raw: string): { url: string; title?: string } | null {
+  const text = raw.trim();
+  const match = text.startsWith('<')
+    ? /^<([^>]*)>\s*([\s\S]*)$/.exec(text)
+    : /^(\S*)\s*([\s\S]*)$/.exec(text);
+  if (!match) return null;
+  const url = match[1];
+  const rest = match[2].trim();
+  if (rest === '') return { url };
+  const titled = /^(?:"([^"]*)"|'([^']*)'|\(([^()]*)\))$/.exec(rest);
+  if (!titled) return null;
+  const title = titled[1] ?? titled[2] ?? titled[3];
+  return title ? { url, title } : { url };
 }
 
 export function slugifyHeading(text: string): string {
@@ -320,10 +339,13 @@ export function parseInlines(input: string, depth = 0): Inline[] {
         const closeParen = findClosingParen(input, closeBracket + 1);
         if (closeParen !== -1) {
           const alt = input.slice(i + 2, closeBracket);
-          const rawUrl = input.slice(closeBracket + 2, closeParen);
-          const safeUrl = sanitizeUrl(rawUrl);
+          const destination = parseLinkDestination(input.slice(closeBracket + 2, closeParen));
+          const safeUrl = destination ? sanitizeUrl(destination.url) : null;
           if (safeUrl) {
-            nodes.push({ type: 'image', url: safeUrl, alt });
+            const title = destination?.title;
+            nodes.push(
+              title ? { type: 'image', url: safeUrl, alt, title } : { type: 'image', url: safeUrl, alt },
+            );
           } else {
             pushText(nodes, alt);
           }
@@ -340,11 +362,16 @@ export function parseInlines(input: string, depth = 0): Inline[] {
         const closeParen = findClosingParen(input, closeBracket + 1);
         if (closeParen !== -1) {
           const label = input.slice(i + 1, closeBracket);
-          const rawUrl = input.slice(closeBracket + 2, closeParen);
-          const safeUrl = sanitizeUrl(rawUrl);
+          const destination = parseLinkDestination(input.slice(closeBracket + 2, closeParen));
+          const safeUrl = destination ? sanitizeUrl(destination.url) : null;
           const children = parseInlines(label, depth + 1);
           if (safeUrl) {
-            nodes.push({ type: 'link', url: safeUrl, children });
+            const title = destination?.title;
+            nodes.push(
+              title
+                ? { type: 'link', url: safeUrl, title, children }
+                : { type: 'link', url: safeUrl, children },
+            );
           } else {
             for (const child of children) {
               if (child.type === 'text') pushText(nodes, child.value);
@@ -694,18 +721,20 @@ function parseBlocks(lines: string[], depth = 0): Block[] {
   return blocks;
 }
 
-function assignUniqueHeadingSlugs(blocks: Block[], seen = new Map<string, number>()): void {
+function assignUniqueHeadingSlugs(blocks: Block[], used = new Set<string>()): void {
   for (const block of blocks) {
     if (block.type === 'heading') {
+      // Skip every id already handed out, including suffixed ids such as "intro-1" taken by an earlier heading.
       const base = block.slug || 'section';
-      const count = seen.get(base) ?? 0;
-      seen.set(base, count + 1);
-      block.slug = count === 0 ? base : `${base}-${count}`;
+      let candidate = base;
+      for (let n = 1; used.has(candidate); n++) candidate = `${base}-${n}`;
+      used.add(candidate);
+      block.slug = candidate;
     } else if (block.type === 'blockquote') {
-      assignUniqueHeadingSlugs(block.children, seen);
+      assignUniqueHeadingSlugs(block.children, used);
     } else if (block.type === 'list') {
       for (const item of block.items) {
-        assignUniqueHeadingSlugs(item.children, seen);
+        assignUniqueHeadingSlugs(item.children, used);
       }
     }
   }
@@ -748,7 +777,8 @@ function renderInlinesHtml(inlines: Inline[]): string {
         } else {
           const isExternal = /^https?:\/\//i.test(safeUrl);
           const relAttr = isExternal ? ' rel="noopener noreferrer"' : '';
-          out += `<a href="${escapeHtml(safeUrl)}"${relAttr}>${inner}</a>`;
+          const titleAttr = node.title ? ` title="${escapeHtml(node.title)}"` : '';
+          out += `<a href="${escapeHtml(safeUrl)}"${titleAttr}${relAttr}>${inner}</a>`;
         }
         break;
       }
@@ -757,7 +787,8 @@ function renderInlinesHtml(inlines: Inline[]): string {
         if (!safeUrl) {
           out += escapeHtml(node.alt);
         } else {
-          out += `<img src="${escapeHtml(safeUrl)}" alt="${escapeHtml(node.alt)}">`;
+          const titleAttr = node.title ? ` title="${escapeHtml(node.title)}"` : '';
+          out += `<img src="${escapeHtml(safeUrl)}" alt="${escapeHtml(node.alt)}"${titleAttr}>`;
         }
         break;
       }
