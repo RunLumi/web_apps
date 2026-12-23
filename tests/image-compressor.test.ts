@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { imageDimensions, savingLabel, savingPercent } from '../src/apps/image-compressor/logic.ts';
+import {
+  imageDimensions,
+  isLongestSide,
+  savingLabel,
+  savingPercent,
+} from '../src/apps/image-compressor/logic.ts';
 
 const NO_SAVING = 'No size saving';
 // Every locale pack except English, so a new pack is checked as soon as its file exists.
@@ -40,6 +45,25 @@ const le32 = (n: number) => [n & 0xff, (n >> 8) & 0xff, (n >> 16) & 0xff, n >>> 
 const bytesOf = (...parts: number[][]) => new Uint8Array(parts.flat());
 const webp = (chunk: string, data: number[]) =>
   bytesOf(ascii('RIFF'), le32(12 + data.length), ascii('WEBP'), ascii(chunk), le32(data.length), data);
+
+test('the longest side accepts whole pixels from 1 to 8192 and rejects the rest', () => {
+  // Valid boundary cases at both ends of the range.
+  assert.equal(isLongestSide('1'), true);
+  assert.equal(isLongestSide('8192'), true);
+  // Failure paths: one step outside, fractions, an empty field and text.
+  assert.equal(isLongestSide('0'), false);
+  assert.equal(isLongestSide('8193'), false);
+  assert.equal(isLongestSide('1.5'), false);
+  assert.equal(isLongestSide(''), false);
+  assert.equal(isLongestSide('wide'), false);
+});
+
+test('the longest-side field names its error only while the value is invalid', () => {
+  const app = readText('../src/apps/image-compressor/App.tsx');
+  assert.match(app, /aria-invalid=\{!valid\}/);
+  assert.match(app, /aria-describedby=\{valid \? undefined : edgeErrorId\}/);
+  assert.match(app, /<p role="alert" id=\{!valid \? edgeErrorId : undefined\}>/);
+});
 
 test('savingPercent rounds the saving and returns 0 for an empty original', () => {
   // Valid case: a 40% reduction
@@ -145,7 +169,7 @@ test('imageDimensions reads lossy, lossless and extended WebP canvas sizes', () 
 
 test('App refuses a declared oversize photo before it decodes anything', () => {
   const app = readText('../src/apps/image-compressor/App.tsx');
-  assert.match(app, /import \{ imageDimensions, savingLabel \} from '\.\/logic';/);
+  assert.match(app, /import \{ imageDimensions, isLongestSide, savingLabel \} from '\.\/logic';/);
   assert.ok(
     app.indexOf('imageDimensions(head)') > 0 &&
       app.indexOf('imageDimensions(head)') < app.indexOf('createImageBitmap(file)'),

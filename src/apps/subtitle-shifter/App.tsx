@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react';
-import { drift, formatSpeedFactor, shift } from './shift';
+import { drift, formatSpeedFactor, malformedStamps, shift } from './shift';
 import { Download } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -76,6 +76,10 @@ export default function App({ lang, ui, common }: AppProps) {
     syncRange: ui.errorSyncRange,
   };
   const isDriftInputError = out === 'timestamp' || out === 'syncOrder' || out === 'syncRange';
+  // Only a timestamp that fails to parse marks its own field; order and speed errors cover all four.
+  const syncValues = [syncSource1, syncTarget1, syncSource2, syncTarget2];
+  const badSync =
+    out === 'timestamp' ? malformedStamps(syncValues) : syncValues.map(() => isDriftInputError);
   const safeBaseOffset = offset.trim() !== '' && Number.isFinite(+offset) ? Math.trunc(+offset) : 0;
 
   return (
@@ -169,8 +173,8 @@ export default function App({ lang, ui, common }: AppProps) {
                   spellCheck={false}
                   placeholder="00:00:03,250"
                   value={syncSource1}
-                  aria-invalid={isDriftInputError}
-                  aria-describedby={isDriftInputError ? driftErrorId : undefined}
+                  aria-invalid={badSync[0]}
+                  aria-describedby={badSync[0] ? driftErrorId : undefined}
                   onChange={(e) => updateSync(setSyncSource1, e.target.value)}
                 />
               </label>
@@ -182,8 +186,8 @@ export default function App({ lang, ui, common }: AppProps) {
                   spellCheck={false}
                   placeholder="00:00:02,500"
                   value={syncTarget1}
-                  aria-invalid={isDriftInputError}
-                  aria-describedby={isDriftInputError ? driftErrorId : undefined}
+                  aria-invalid={badSync[1]}
+                  aria-describedby={badSync[1] ? driftErrorId : undefined}
                   onChange={(e) => updateSync(setSyncTarget1, e.target.value)}
                 />
               </label>
@@ -197,8 +201,8 @@ export default function App({ lang, ui, common }: AppProps) {
                   spellCheck={false}
                   placeholder="00:00:06,000"
                   value={syncSource2}
-                  aria-invalid={isDriftInputError}
-                  aria-describedby={isDriftInputError ? driftErrorId : undefined}
+                  aria-invalid={badSync[2]}
+                  aria-describedby={badSync[2] ? driftErrorId : undefined}
                   onChange={(e) => updateSync(setSyncSource2, e.target.value)}
                 />
               </label>
@@ -210,8 +214,8 @@ export default function App({ lang, ui, common }: AppProps) {
                   spellCheck={false}
                   placeholder="00:00:05,500"
                   value={syncTarget2}
-                  aria-invalid={isDriftInputError}
-                  aria-describedby={isDriftInputError ? driftErrorId : undefined}
+                  aria-invalid={badSync[3]}
+                  aria-describedby={badSync[3] ? driftErrorId : undefined}
                   onChange={(e) => updateSync(setSyncTarget2, e.target.value)}
                 />
               </label>

@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { IconDownload, IconPhotoUp } from '@tabler/icons-react';
 import { Range } from '../../components/Controls';
 import { formatBytes } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
-import { imageDimensions, savingLabel } from './logic';
+import { imageDimensions, isLongestSide, savingLabel } from './logic';
 
 type Result = { url: string; bytes: number; width: number; height: number; original: string };
 
@@ -20,7 +20,8 @@ export default function App({ lang, ui }: AppProps) {
   const [result, setResult] = useState<Result>();
   const [error, setError] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
-  const valid = Number.isInteger(+edge) && +edge >= 1 && +edge <= 8192;
+  const valid = isLongestSide(edge);
+  const edgeErrorId = useId();
 
   useEffect(() => {
     setResult(undefined);
@@ -129,6 +130,8 @@ export default function App({ lang, ui }: AppProps) {
               min={1}
               max={8192}
               value={edge}
+              aria-invalid={!valid}
+              aria-describedby={valid ? undefined : edgeErrorId}
               onChange={(e) => setEdge(e.target.value)}
             />
           </label>
@@ -145,7 +148,9 @@ export default function App({ lang, ui }: AppProps) {
       <div className="stack panel" aria-live="polite">
         <h2>{ui.preview}</h2>
         {!valid || error ? (
-          <p role="alert">{!valid ? ui.errorEdge : error}</p>
+          <p role="alert" id={!valid ? edgeErrorId : undefined}>
+            {!valid ? ui.errorEdge : error}
+          </p>
         ) : result && file ? (
           <>
             <div className="preview">
