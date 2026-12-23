@@ -187,6 +187,20 @@ test('subtitle offset flags a fractional value to assistive technology', async (
   await offset.fill('-750');
   await expect(offset).toHaveAttribute('aria-invalid', 'false');
 });
+test('subtitle two-point drift aligns timestamps and validates anchor order', async ({ page }) => {
+  await open(page, '/subtitle-shifter');
+  await page.getByRole('button', { name: 'Two-point drift' }).click();
+  await expect(page.locator('.meta')).toContainText('Speed: 1.0909×');
+  await expect(page.locator('pre')).toContainText('00:00:02,500 --> 00:00:04,409');
+  await expect(page.locator('pre')).toContainText('00:00:05,500 --> 00:00:08,227');
+  const file = await download(page, /Download .srt/);
+  expect(file.toString()).toContain('00:00:02,500 --> 00:00:04,409');
+  await page.getByLabel('Cue 2 subtitle time').fill('00:00:01,000');
+  await expect(page.getByRole('alert')).toContainText(
+    'The second sync point must come after the first for both subtitle and video times.',
+  );
+  await expect(page.getByRole('button', { name: 'Download .srt' })).toBeDisabled();
+});
 test('CSS settings links round-trip and reject untrusted values', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await open(page, '/css-box-shadow');

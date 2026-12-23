@@ -33,6 +33,17 @@
     "review": "Alterações no início do vídeo",
     "dropped": "Removida",
     "approve": "Aplicar estas alterações ao ficheiro transferido",
-    "empty": "Não resta nenhuma legenda. Reduza o desfasamento negativo."
+    "empty": "Não resta nenhuma legenda. Reduza o desfasamento negativo.",
+    "errorTimestamp": "Introduza as marcas de tempo como HH:MM:SS,mmm (ou com ponto).",
+    "errorSyncOrder": "O segundo ponto deve ser posterior ao primeiro tanto nas legendas como no vídeo.",
+    "errorSyncRange": "O fator de velocidade deve ficar entre 0,5× e 2,0×.",
+    "modeLabel": "Modo de sincronização",
+    "modeOffset": "Desvio constante",
+    "modeDrift": "Deriva de dois pontos",
+    "syncSource1": "Tempo da legenda 1",
+    "syncTarget1": "Tempo do vídeo 1",
+    "syncSource2": "Tempo da legenda 2",
+    "syncTarget2": "Tempo do vídeo 2",
+    "speedLabel": "Velocidade"
   }
 }

@@ -33,6 +33,17 @@
     "review": "Wijzigingen aan het begin van de video",
     "dropped": "Verwijderd",
     "approve": "Deze wijzigingen toepassen op de download",
-    "empty": "Er blijven geen ondertitels over. Verklein de negatieve offset."
+    "empty": "Er blijven geen ondertitels over. Verklein de negatieve offset.",
+    "errorTimestamp": "Voer tijdstempels in als HH:MM:SS,mmm (of met een punt).",
+    "errorSyncOrder": "Het tweede synchronisatiepunt moet voor zowel ondertitel als video na het eerste liggen.",
+    "errorSyncRange": "De snelheidsfactor moet tussen 0,5× en 2,0× blijven.",
+    "modeLabel": "Synchronisatiemodus",
+    "modeOffset": "Constante verschuiving",
+    "modeDrift": "Tweepuntsdrift",
+    "syncSource1": "Ondertiteltijd 1",
+    "syncTarget1": "Videotijd 1",
+    "syncSource2": "Ondertiteltijd 2",
+    "syncTarget2": "Videotijd 2",
+    "speedLabel": "Snelheid"
   }
 }

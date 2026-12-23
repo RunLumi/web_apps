@@ -33,6 +33,17 @@
     "review": "Alterações no início do vídeo",
     "dropped": "Removida",
     "approve": "Aplicar essas alterações ao download",
-    "empty": "Nenhuma legenda restou. Reduza o deslocamento negativo."
+    "empty": "Nenhuma legenda restou. Reduza o deslocamento negativo.",
+    "errorTimestamp": "Informe os carimbos de tempo como HH:MM:SS,mmm (ou com ponto).",
+    "errorSyncOrder": "O segundo ponto deve vir depois do primeiro tanto na legenda quanto no vídeo.",
+    "errorSyncRange": "O fator de velocidade deve ficar entre 0,5× e 2,0×.",
+    "modeLabel": "Modo de sincronização",
+    "modeOffset": "Deslocamento constante",
+    "modeDrift": "Deriva de dois pontos",
+    "syncSource1": "Tempo da legenda 1",
+    "syncTarget1": "Tempo do vídeo 1",
+    "syncSource2": "Tempo da legenda 2",
+    "syncTarget2": "Tempo do vídeo 2",
+    "speedLabel": "Velocidade"
   }
 }

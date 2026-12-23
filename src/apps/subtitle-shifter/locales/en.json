@@ -1,19 +1,19 @@
 {
   "name": "Subtitle shifter",
-  "title": "Shift SRT subtitle timing by milliseconds",
-  "summary": "Move every subtitle earlier or later in one pass.",
-  "description": "Fix a constant subtitle delay in an SRT file. Preview the new start and end times, then download the shifted subtitles.",
-  "keywords": "srt captions sync offset delay advance subtitles timing movies",
+  "title": "Shift SRT subtitle timing & fix drift",
+  "summary": "Move every subtitle earlier or later, or fix linear drift with two sync points.",
+  "description": "Fix a constant subtitle delay or progressive timing drift in an SRT file. Preview the new start and end times, then download the synced subtitles.",
+  "keywords": "srt captions sync offset delay advance drift framerate subtitles timing movies",
   "steps": [
     "Open a UTF-8 SRT file up to 1 MB or paste its contents.",
-    "Enter a signed offset in milliseconds. Use a negative value to show subtitles earlier.",
+    "Choose Constant offset to enter milliseconds, or Two-point drift to align an early and a late subtitle timestamp with the video.",
     "Review any removed or shortened cues, download the SRT and check it with the video."
   ],
-  "example": "If a cue starts at 00:00:03,250 but speech starts at 00:00:02,500, enter −750 ms. Every cue moves 0.75 seconds earlier.",
+  "example": "If a cue starts at 00:00:03,250 but speech starts at 00:00:02,500, enter −750 ms. For progressive drift (such as 24 to 25 fps), switch to Two-point drift and align two cues near the start and end.",
   "faqs": [
     {
       "q": "What if a subtitle goes below zero?",
-      "a": "A cue crossing zero starts at zero. Cues ending at or before zero are left out and counted. This tool cannot correct a delay that grows over time."
+      "a": "A cue crossing zero starts at zero. Cues ending at or before zero are left out and counted. Use Two-point drift to fix a delay that grows steadily over time."
     }
   ],
   "ui": {
@@ -23,9 +23,20 @@
     "errorSize": "The 1 MB limit was exceeded.",
     "errorFormat": "Check the SRT timestamps, cue order and blank lines.",
     "errorFile": "Choose a UTF-8 file up to 1 MB.",
+    "errorTimestamp": "Enter timestamps as HH:MM:SS,mmm (or with a dot).",
+    "errorSyncOrder": "The second sync point must come after the first for both subtitle and video times.",
+    "errorSyncRange": "The speed factor must stay between 0.5× and 2.0×.",
     "openSrt": "Open SRT",
     "subtitleText": "Subtitle text",
+    "modeLabel": "Sync mode",
+    "modeOffset": "Constant offset",
+    "modeDrift": "Two-point drift",
     "offsetLabel": "Offset (ms)",
+    "syncSource1": "Cue 1 subtitle time",
+    "syncTarget1": "Cue 1 video time",
+    "syncSource2": "Cue 2 subtitle time",
+    "syncTarget2": "Cue 2 video time",
+    "speedLabel": "Speed",
     "shiftedHeading": "Shifted subtitles",
     "cues": "Cues",
     "removed": "Removed",

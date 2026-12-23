@@ -33,6 +33,17 @@
     "review": "動画冒頭の変更点",
     "dropped": "削除",
     "approve": "この変更をダウンロードに反映する",
-    "empty": "残っている字幕がありません。マイナスのずれを小さくしてください。"
+    "empty": "残っている字幕がありません。マイナスのずれを小さくしてください。",
+    "errorTimestamp": "タイムスタンプは HH:MM:SS,mmm（またはピリオド区切り）で入力してください。",
+    "errorSyncOrder": "2つ目の同期点は字幕・映像ともに1つ目より後である必要があります。",
+    "errorSyncRange": "速度倍率は 0.5×〜2.0× の範囲で指定してください。",
+    "modeLabel": "同期モード",
+    "modeOffset": "一定オフセット",
+    "modeDrift": "2点ドリフト補正",
+    "syncSource1": "字幕時刻 1",
+    "syncTarget1": "映像時刻 1",
+    "syncSource2": "字幕時刻 2",
+    "syncTarget2": "映像時刻 2",
+    "speedLabel": "速度"
   }
 }
