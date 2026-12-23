@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import {
   drift,
   formatSpeedFactor,
@@ -245,4 +246,56 @@ test('two-point drift rejects malformed, equal, or reversed anchor timestamps', 
       ),
     /syncOrder/,
   );
+});
+
+const LOCALE_DIR = new URL('../src/apps/subtitle-shifter/locales/', import.meta.url);
+const loadPack = (file: string) => JSON.parse(readFileSync(new URL(file, LOCALE_DIR), 'utf8'));
+const packFiles = () => readdirSync(LOCALE_DIR).filter((file) => file.endsWith('.json'));
+
+test('the English worked example: -750 ms moves a cue from 00:00:03,250 to 00:00:02,500', () => {
+  // The offset field starts at -750, the same number the example tells people to enter.
+  assert.equal(
+    shift('1\n00:00:03,250 --> 00:00:04,000\nSpeech', -750).text,
+    '1\r\n00:00:02,500 --> 00:00:03,250\r\nSpeech\r\n',
+  );
+});
+
+test('two-point drift keeps nothing when every cue lands before zero', () => {
+  // Failure path behind the "No subtitles remain" message: the cue is removed and listed.
+  const res = drift(
+    '1\n00:00:00,500 --> 00:00:01,500\nEarly',
+    { source: '00:00:02,000', target: '00:00:00,000' },
+    { source: '00:00:10,000', target: '00:00:08,000' },
+  );
+  assert.equal(res.count, 0);
+  assert.equal(res.removed, 1);
+  assert.equal(res.text, '');
+});
+
+test('every locale pack has a drift-specific empty line that differs from the offset line', () => {
+  for (const file of packFiles()) {
+    const { ui } = loadPack(file);
+    assert.equal(typeof ui.emptyDrift, 'string', file + ' has no emptyDrift');
+    assert.ok(ui.emptyDrift.trim().length > 0, file + ' emptyDrift is blank');
+    assert.notEqual(ui.emptyDrift, ui.empty, file + ' repeats the offset message');
+  }
+});
+
+test('every locale keeps subtitle-shifter titles within 60 and descriptions within 155 characters', () => {
+  for (const file of packFiles()) {
+    const { title, description } = loadPack(file);
+    assert.ok(
+      title.length > 0 && title.length <= 60,
+      file + ' title has ' + title.length + ' characters',
+    );
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      file + ' description has ' + description.length + ' characters',
+    );
+  }
+});
+
+test('the app shows the drift message only in two-point mode', () => {
+  const app = readFileSync(new URL('../src/apps/subtitle-shifter/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /mode === 'drift' \? ui\.emptyDrift : ui\.empty/);
 });

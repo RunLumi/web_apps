@@ -44,6 +44,7 @@
     "review": "Perubahan pada permulaan video",
     "dropped": "Dibuang",
     "approve": "Gunakan perubahan ini pada muat turun",
-    "empty": "Tiada sari kata tinggal. Kurangkan anjakan negatif."
+    "empty": "Tiada sari kata tinggal. Kurangkan anjakan negatif.",
+    "emptyDrift": "Tiada sari kata tinggal. Semak dua titik penyegerakan."
   }
 }

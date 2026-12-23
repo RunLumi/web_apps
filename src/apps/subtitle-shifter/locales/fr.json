@@ -34,6 +34,7 @@
     "dropped": "Supprimé",
     "approve": "Appliquer ces modifications au fichier téléchargé",
     "empty": "Aucun sous-titre ne reste. Réduisez le décalage négatif.",
+    "emptyDrift": "Aucun sous-titre ne reste. Vérifiez les deux points de synchronisation.",
     "errorTimestamp": "Saisissez les repères au format HH:MM:SS,mmm (ou avec un point).",
     "errorSyncOrder": "Le second point doit être postérieur au premier pour les sous-titres et la vidéo.",
     "errorSyncRange": "Le facteur de vitesse doit rester compris entre 0,5× et 2,0×.",

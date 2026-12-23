@@ -44,6 +44,7 @@
     "review": "Changes at the start of the video",
     "dropped": "Removed",
     "approve": "Apply these changes to the download",
-    "empty": "No subtitles remain. Reduce the negative offset."
+    "empty": "No subtitles remain. Reduce the negative offset.",
+    "emptyDrift": "No subtitles remain. Check the two sync points."
   }
 }

@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF i dokumenti",
+    "h1": "PDF i dokumenti",
+    "title": "Besplatni lokalni alati za PDF i dokumente",
+    "summary": "Spajajte, dijelite, komprimirajte i pregledavajte PDF dokumente bez učitavanja datoteka.",
+    "description": "Uređujte, spajajte, dijelite i optimizirajte PDF datoteke izravno u pregledniku. Bez učitavanja, odmah rezultati."
+  },
+  "images": {
+    "name": "Slike i grafika",
+    "h1": "Slike i grafika",
+    "title": "Besplatni alati za slike i fotografije u pregledniku",
+    "summary": "Komprimirajte, promijenite veličinu i pretvorite fotografije lokalno na svom uređaju.",
+    "description": "Komprimirajte, promijenite veličinu i pretvorite JPEG, PNG i WebP slike izravno u pregledniku bez učitavanja nijedne fotografije."
+  },
+  "audio-video": {
+    "name": "Zvuk, video i titlovi",
+    "h1": "Zvuk, video i titlovi",
+    "title": "Besplatni alati za zvuk, video i titlove u pregledniku",
+    "summary": "Pomičite titlove i obrađujte medijske datoteke lokalno u svojoj kartici.",
+    "description": "Sinkronizirajte SRT titlove i pregledavajte ili uređujte audio i video datoteke izravno u pregledniku bez učitavanja datoteka."
+  },
+  "files": {
+    "name": "Datoteke i arhive",
+    "h1": "Datoteke i arhive",
+    "title": "Besplatni alati za datoteke i arhive u pregledniku",
+    "summary": "Pregledavajte, dijelite i pakirajte lokalne datoteke bez napuštanja preglednika.",
+    "description": "Radite s arhivama, kontrolnim zbrojevima i strukturiranim datotekama privatno u kartici preglednika."
+  },
+  "text": {
+    "name": "Tekst i pisanje",
+    "h1": "Tekst i pisanje",
+    "title": "Besplatni alati za tekst, oblikovanje i pisanje",
+    "summary": "Brojite, čistite, uspoređujte i oblikujte tekst lokalno. Analitika stranice broji posjete stranici, a ne sadržaj alata.",
+    "description": "Analizirajte, čistite, uspoređujte i pretvarajte obični tekst i Markdown izravno u pregledniku."
+  },
+  "developer": {
+    "name": "Programiranje i podaci",
+    "h1": "Programiranje i podaci",
+    "title": "Alati za preglednik za programere i tijekove rada s podacima",
+    "summary": "Pretvarajte JSON u CSV, oblikujte podatke i testirajte regularne izraze lokalno.",
+    "description": "Pretvarajte strukturirane podatke poput JSON-a i CSV-a, kodirajte vrijednosti i otklanjajte greške u formatima privatno u ovoj kartici."
+  },
+  "design": {
+    "name": "Dizajn i CSS",
+    "h1": "Dizajn i CSS",
+    "title": "Besplatni generatori CSS-a i korisničkog sučelja",
+    "summary": "Podesite sjene, boje i pravila rasporeda uz pregled uživo.",
+    "description": "Generirajte čiste CSS sjene kutija, palete boja i vizualne tokene uz trenutni pregled u pregledniku."
+  },
+  "calculators": {
+    "name": "Kalkulatori i matematika",
+    "h1": "Kalkulatori i matematika",
+    "title": "Besplatni kalkulatori i planeri međuvremena",
+    "summary": "Planirajte međuvremena za utrke, financije i svakodnevne brojke jasnim formulama.",
+    "description": "Izračunajte međuvremena za trčanje, postotke i praktične brojke lokalno uz transparentne formule."
+  },
+  "converters": {
+    "name": "Pretvarači jedinica i vremena",
+    "h1": "Pretvarači jedinica i vremena",
+    "title": "Besplatni pretvarači jedinica, mjera i vremena",
+    "summary": "Točno pretvarajte mjerne jedinice, vremenske zone i brojevne sustave u pregledniku.",
+    "description": "Brze i točne pretvorbe jedinica, datuma i vremenskih zona koje rade lokalno uz oblikovanje prema postavkama jezika."
+  },
+  "productivity": {
+    "name": "Tajmeri i produktivnost",
+    "h1": "Tajmeri i produktivnost",
+    "title": "Besplatni tajmeri fokusa i alati za timsku produktivnost",
+    "summary": "Mjerite sesiju fokusa ili podijelite grupu u uravnotežene timove.",
+    "description": "Pokrenite tihe tajmere fokusa, organizirajte uravnotežene timove i pojednostavnite dnevne sesije bez računa."
+  },
+  "security": {
+    "name": "Sigurnost i privatnost",
+    "h1": "Sigurnost i privatnost",
+    "title": "Besplatni alati za sigurnost i privatnost u pregledniku",
+    "summary": "Generirajte lozinke, hash vrijednosti i lokalne tokene bez slanja unosa.",
+    "description": "Stvarajte jake lozinke, izračunavajte hash vrijednosti datoteka i uklanjajte metapodatke potpuno na vlastitom uređaju."
+  },
+  "everyday": {
+    "name": "Svakodnevno i stil života",
+    "h1": "Svakodnevno i stil života",
+    "title": "Svakodnevni pomoćnici i kalkulatori recepata",
+    "summary": "Pripremajte kavu iz filtera i obavljajte praktične dnevne zadatke s točnim mjerama.",
+    "description": "Mjerite recepte za kavu iz filtera i pojednostavnite praktične svakodnevne rutine izravno u pregledniku."
+  }
+}

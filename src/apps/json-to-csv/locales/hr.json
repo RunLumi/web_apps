@@ -1,0 +1,37 @@
+{
+  "name": "JSON u CSV",
+  "title": "Pretvorite JSON niz u CSV u pregledniku",
+  "summary": "Izravnajte ugniježđeni JSON u tablicu spremnu za tablični kalkulator.",
+  "description": "Zalijepite JSON objekt ili niz zapisa. Pregledajte stupce i izvezite CSV sa zarezima ili točka-zarezima, sve u ovoj kartici.",
+  "keywords": "pretvorba pretvarač tablični kalkulator excel ugniježđeni objekti izravnavanje niz tablica graničnik",
+  "steps": [
+    "Zalijepite JSON do 2 MB. Upotrijebite jedan objekt ili niz objekata.",
+    "Odaberite graničnik i provjerite prvih nekoliko redaka za ugniježđene stupce.",
+    "Kopirajte CSV ili preuzmite datoteku u kodiranju UTF-8. Za nepoznati tekst ostavite zaštitu od formula uključenu."
+  ],
+  "example": "Objekt {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} daje dva stupca, city.name i days. Popis ostaje u jednoj ćeliji.",
+  "faqs": [
+    {
+      "q": "Što se može promijeniti tijekom pretvorbe?",
+      "a": "Nedostajuće vrijednosti i null postaju prazne ćelije. Točka u ključu postaje \\. pa se ne čita kao ugniježđivanje. Dugačke ID-ove stavite u navodnike da se zadrže sve znamenke. Zaštita od formula ispred rizičnog teksta dodaje apostrof. Osjetljive stupce u tablici uvezite kao tekst."
+    }
+  ],
+  "ui": {
+    "clear": "Očisti",
+    "loadExample": "Učitaj primjer",
+    "delimiter": "Graničnik",
+    "comma": "Zarez",
+    "semicolon": "Točka-zarez",
+    "guardFormulas": "Zaštita od formula u tablici",
+    "previewHeading": "Pregled CSV-a",
+    "errorLimit": "Ograničenja: 2 MB, 20.000 redaka, 200 stupaca, 250.000 ćelija i 32 razine ugnježđivanja.",
+    "errorShape": "Upotrijebite zapise s barem jednim stupcem i konačnim brojevima.",
+    "errorWorker": "Preglednik nije mogao pokrenuti pretvarač. Ponovno učitajte stranicu i pokušajte opet.",
+    "errorInvalid": "Neispravan JSON. Provjerite navodnike, zareze i zagrade.",
+    "rows": "Redovi",
+    "columns": "Stupci",
+    "firstFiveRows": "Prvih 5 redaka",
+    "converting": "Pretvaranje…",
+    "emptyPrompt": "Zalijepite JSON za početak."
+  }
+}

@@ -34,6 +34,7 @@
     "dropped": "Removida",
     "approve": "Aplicar essas alterações ao download",
     "empty": "Nenhuma legenda restou. Reduza o deslocamento negativo.",
+    "emptyDrift": "Nenhuma legenda restou. Verifique os dois pontos de sincronização.",
     "errorTimestamp": "Informe os carimbos de tempo como HH:MM:SS,mmm (ou com ponto).",
     "errorSyncOrder": "O segundo ponto deve vir depois do primeiro tanto na legenda quanto no vídeo.",
     "errorSyncRange": "O fator de velocidade deve ficar entre 0,5× e 2,0×.",

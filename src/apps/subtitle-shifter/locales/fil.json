@@ -44,6 +44,7 @@
     "review": "Mga pagbabago sa simula ng video",
     "dropped": "Inalis",
     "approve": "Ilapat ang mga pagbabagong ito sa download",
-    "empty": "Wala nang natitirang subtitle. Bawasan ang negatibong offset."
+    "empty": "Wala nang natitirang subtitle. Bawasan ang negatibong offset.",
+    "emptyDrift": "Wala nang natitirang subtitle. Suriin ang dalawang sync point."
   }
 }

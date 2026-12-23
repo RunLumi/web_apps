@@ -34,6 +34,7 @@
     "dropped": "Eliminato",
     "approve": "Applica queste modifiche al file scaricato",
     "empty": "Non resta nessun sottotitolo. Riduci lo sfasamento negativo.",
+    "emptyDrift": "Non resta nessun sottotitolo. Controlla i due punti di sincronizzazione.",
     "errorTimestamp": "Inserisci i timestamp nel formato HH:MM:SS,mmm (o con il punto).",
     "errorSyncOrder": "Il secondo punto deve seguire il primo sia nei sottotitoli sia nel video.",
     "errorSyncRange": "Il fattore di velocità deve essere compreso tra 0,5× e 2,0×.",
