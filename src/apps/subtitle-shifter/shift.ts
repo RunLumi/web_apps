@@ -25,6 +25,18 @@ export function parseTimestamp(s: string): number {
   return ((+m[1] * 60 + +m[2]) * 60 + +m[3]) * 1000 + +m[4];
 }
 
+// Flags each drift timestamp (source 1, target 1, source 2, target 2) that does not parse.
+export function malformedStamps(values: string[]): boolean[] {
+  return values.map((value) => {
+    try {
+      parseTimestamp(value);
+      return false;
+    } catch {
+      return true;
+    }
+  });
+}
+
 function parseCueTimestamp(s: string): number {
   const m = stamp.exec(s);
   if (!m) throw Error('format');

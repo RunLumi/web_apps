@@ -1,8 +1,31 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { drift, formatSpeedFactor, resolveDrift, shift } from '../src/apps/subtitle-shifter/shift.ts';
+import {
+  drift,
+  formatSpeedFactor,
+  malformedStamps,
+  resolveDrift,
+  shift,
+} from '../src/apps/subtitle-shifter/shift.ts';
 
 const cue = '1\n00:00:01,000 --> 00:00:02,000\nHi';
+
+test('drift form flags only the timestamps that fail to parse', () => {
+  // Valid cases: a comma, a dot and surrounding spaces all parse.
+  assert.deepEqual(malformedStamps(['00:00:03,250', '00:00:02.500 ', ' 00:00:06,000', '00:00:05,500']), [
+    false,
+    false,
+    false,
+    false,
+  ]);
+  // Failure paths: seconds of 61, text, and a missing millisecond field each fail on their own.
+  assert.deepEqual(malformedStamps(['00:00:03,250', '00:00:61,000', 'soon', '00:00:05']), [
+    false,
+    true,
+    true,
+    true,
+  ]);
+});
 
 test('the drift speed factor keeps four decimals with the locale decimal separator', () => {
   assert.equal(formatSpeedFactor('en', 1.04), '1.0400×');

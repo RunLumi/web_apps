@@ -1,3 +1,8 @@
+// The longest side must be a whole number of pixels from 1 to 8192, the largest canvas the tool draws.
+export function isLongestSide(value: string): boolean {
+  return Number.isInteger(+value) && +value >= 1 && +value <= 8192;
+}
+
 // Whole-number percentage of bytes removed by a re-encode. Zero or less means
 // no saving. A zero or invalid original size returns 0 instead of NaN.
 export function savingPercent(originalBytes: number, outputBytes: number): number {
