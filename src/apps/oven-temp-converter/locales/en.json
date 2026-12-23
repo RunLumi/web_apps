@@ -9,7 +9,7 @@
     "Enter the temperature and choose °F or °C, or tap a common preset (325°F–425°F).",
     "Enter the cooking time in minutes (use 0 to convert temperature only) to view the air fryer target, fan equivalent, and closest UK Gas Mark."
   ],
-  "example": "A conventional recipe at 350°F (177°C) for 30 minutes converts to a convection fan oven at 157°C (325°F) for 30 minutes, an air fryer at 157°C (325°F) for 24 minutes, and UK Gas Mark 4.",
+  "example": "A conventional recipe at 350°F (177°C) for 30 minutes converts to a convection fan oven at 163°C (325°F) for 30 minutes, an air fryer at 163°C (325°F) for 24 minutes, and UK Gas Mark 4.",
   "faqs": [
     {
       "q": "How do you convert a conventional oven recipe to an air fryer?",

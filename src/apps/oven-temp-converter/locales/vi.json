@@ -9,7 +9,7 @@
     "Nhập nhiệt độ và chọn đơn vị °F hoặc °C, hoặc bấm nhanh các mức phổ biến (325°F–425°F).",
     "Nhập thời gian nướng (tính bằng phút, nhập 0 nếu chỉ đổi nhiệt độ) để xem mức nhiệt, thời gian cho nồi chiên không dầu và số Gas Mark tương ứng."
   ],
-  "example": "Công thức lò nướng thường ở 350°F (177°C) trong 30 phút tương đương lò quạt đối lưu ở 157°C (325°F) trong 30 phút, nồi chiên không dầu ở 157°C (325°F) trong 24 phút và mức Gas Mark 4.",
+  "example": "Công thức lò nướng thường ở 350°F (177°C) trong 30 phút tương đương lò quạt đối lưu ở 163°C (325°F) trong 30 phút, nồi chiên không dầu ở 163°C (325°F) trong 24 phút và mức Gas Mark 4.",
   "faqs": [
     {
       "q": "Vì sao nồi chiên không dầu cần giảm cả nhiệt độ lẫn thời gian?",

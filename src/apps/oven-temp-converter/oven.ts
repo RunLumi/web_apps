@@ -117,21 +117,31 @@ export function convertOven(
     return null;
   }
 
-  const tempOffsetF = fromMode === 'conventional' ? 0 : FAN_TEMP_OFFSET_F;
-  const tempOffsetC = fromMode === 'conventional' ? 0 : FAN_TEMP_OFFSET_C;
+  const isFanMode = fromMode !== 'conventional';
+  const value = Math.round(temp);
 
-  const convF =
-    unit === 'F' ? Math.round(temp) + tempOffsetF : Math.round(cToF(Math.round(temp) + tempOffsetC));
-  const convC =
-    unit === 'C' ? Math.round(temp) + tempOffsetC : Math.round(fToC(convF));
+  // Each unit applies its own usual convection offset (-25°F or -20°C) to the value that was
+  // entered, and the other unit is derived from that result, so every row's °C and °F describe
+  // the same oven setting (a 325°F convection setting is 163°C).
+  let convF: number;
+  let convC: number;
+  let fanF: number;
+  let fanC: number;
+  if (unit === 'F') {
+    convF = value + (isFanMode ? FAN_TEMP_OFFSET_F : 0);
+    convC = Math.round(fToC(convF));
+    fanF = convF - FAN_TEMP_OFFSET_F;
+    fanC = Math.round(fToC(fanF));
+  } else {
+    convC = value + (isFanMode ? FAN_TEMP_OFFSET_C : 0);
+    convF = Math.round(cToF(convC));
+    fanC = convC - FAN_TEMP_OFFSET_C;
+    fanF = Math.round(cToF(fanC));
+  }
 
   const convMin =
-    fromMode === 'air-fryer'
-      ? Math.round(minutes / AIR_FRYER_TIME_FACTOR)
-      : Math.round(minutes);
+    fromMode === 'air-fryer' ? Math.round(minutes / AIR_FRYER_TIME_FACTOR) : Math.round(minutes);
 
-  const fanC = convC - FAN_TEMP_OFFSET_C;
-  const fanF = convF - FAN_TEMP_OFFSET_F;
   const airFryerMin =
     fromMode === 'air-fryer' ? Math.round(minutes) : Math.round(convMin * AIR_FRYER_TIME_FACTOR);
 

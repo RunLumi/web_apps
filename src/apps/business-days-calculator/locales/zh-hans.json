@@ -1,0 +1,63 @@
+{
+  "name": "工作日计算器",
+  "title": "两个日期之间的工作日与营业日计算器",
+  "summary": "计算两个日期之间的工作日，或按工作日加减日期，并自动排除周末与节假日。",
+  "description": "计算两个日历日期之间的工作日与营业日，或通过加减工作日找出目标营业日，支持自定义周末规则和节假日排除。",
+  "keywords": "工作日计算器 两日期之间工作日 营业日 工作日天数 排除周末 节假日 加减工作日",
+  "steps": [
+    "选择“计算两个日期之间”或“加减营业日”模式。",
+    "输入开始日期以及结束日期（或工作日偏移量），选择周末安排；如有需要，切换是否包含结束日。",
+    "以 YYYY-MM-DD 格式每行添加一个自定义节假日，然后查看明细并复制摘要。"
+  ],
+  "example": "从 2026-01-01 到 2026-01-31（包含结束日），周六和周日为周末，并把 2026-01-01 设为节假日，共 31 个日历日、9 个周末日、排除 1 个节假日，因此为 21 个工作日。",
+  "faqs": [
+    {
+      "q": "包含结束日与不包含结束日有什么区别？",
+      "a": "勾选“包含结束日”时，开始日和结束日都会计入（例如周一到周五为 5 个工作日）。取消勾选时结束日不计入（周一到周五为 4 个工作日），与常见的日期相差天数一致。"
+    },
+    {
+      "q": "节假日恰好落在周末时会怎样？",
+      "a": "落在既定周末的节假日已经计入周末天数，不会再从“排除的节假日”中扣除一次。"
+    },
+    {
+      "q": "为什么这个计算器使用 UTC 日历计算？",
+      "a": "纯 UTC 日历天数计算可以避免本地时区造成的日期偏移，也不会出现夏令时带来的 23 小时或 25 小时的一天；同时会严格拒绝 2026-02-30 这类不存在的日期。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "计算模式",
+    "modeCount": "计算两个日期之间",
+    "modeAdd": "加减营业日",
+    "startDate": "开始日期",
+    "endDate": "结束日期",
+    "offsetDays": "营业日偏移量",
+    "offsetHint": "正数表示加，负数表示减（-10,000 到 10,000）",
+    "weekendPreset": "周末设置",
+    "weekendSatSun": "周六和周日",
+    "weekendFriSat": "周五和周六",
+    "weekendSunOnly": "仅周日",
+    "inclusiveEndDate": "包含结束日",
+    "holidaysLabel": "自定义节假日（YYYY-MM-DD，每行一个）",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "结果",
+    "businessDaysStat": "工作日",
+    "targetDateStat": "目标日期",
+    "calendarDays": "日历天数",
+    "calendarDaysElapsed": "经过的日历天数",
+    "weekendDays": "周末天数",
+    "weekendDaysSkipped": "跳过的周末天数",
+    "holidaysExcluded": "排除的节假日",
+    "holidaysSkipped": "跳过的节假日",
+    "directionLabel": "日期顺序",
+    "directionForward": "正向（开始 → 结束）",
+    "directionReversed": "反向（开始晚于结束）",
+    "directionSame": "同一天",
+    "errorInvalidDate": "请输入 YYYY-MM-DD 格式的有效日历日期。",
+    "errorSpanTooLarge": "日期跨度不能超过 40,000 个日历日。",
+    "errorInvalidOffset": "请输入 -10,000 到 10,000 之间的整数工作日数。",
+    "errorInvalidHolidays": "已忽略无效的节假日日期：{list}",
+    "errorTooManyHolidays": "仅应用前 500 条节假日记录。",
+    "summaryCountTitle": "工作日计算结果",
+    "summaryAddTitle": "目标营业日计算结果"
+  }
+}

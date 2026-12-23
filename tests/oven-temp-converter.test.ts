@@ -15,9 +15,46 @@ test('converts the worked example: 350F, 30 min conventional', () => {
   const res = convertOven(350, 'F', 30, 'conventional');
   assert.ok(res);
   assert.deepEqual(res.conventional, { c: 177, f: 350, min: 30 });
-  assert.deepEqual(res.fan, { c: 157, f: 325, min: 30 });
-  assert.deepEqual(res.airFryer, { c: 157, f: 325, min: 24 });
+  assert.deepEqual(res.fan, { c: 163, f: 325, min: 30 });
+  assert.deepEqual(res.airFryer, { c: 163, f: 325, min: 24 });
   assert.equal(res.gasMark, '4');
+});
+
+test('convection rows use -25°F for Fahrenheit input and -20°C for Celsius input', () => {
+  const fromFahrenheitFan = convertOven(325, 'F', 0, 'fan');
+  assert.ok(fromFahrenheitFan);
+  assert.deepEqual(fromFahrenheitFan.conventional, { c: 177, f: 350, min: 0 });
+  assert.deepEqual(fromFahrenheitFan.fan, { c: 163, f: 325, min: 0 });
+
+  const fromCelsius = convertOven(177, 'C', 0, 'conventional');
+  assert.ok(fromCelsius);
+  assert.deepEqual(fromCelsius.conventional, { c: 177, f: 351, min: 0 });
+  assert.deepEqual(fromCelsius.fan, { c: 157, f: 315, min: 0 });
+});
+
+test('every row shows one oven setting in both °C and °F', () => {
+  const samples = [
+    [350, 'F'],
+    [325, 'F'],
+    [177, 'C'],
+    [157, 'C'],
+  ] as const;
+  for (const [temp, unit] of samples) {
+    for (const mode of ['conventional', 'fan', 'air-fryer'] as const) {
+      const res = convertOven(temp, unit, 30, mode);
+      assert.ok(res, `${temp}${unit} ${mode} should convert`);
+      for (const row of [res.conventional, res.fan, res.airFryer]) {
+        assert.ok(
+          Math.abs(cToF(row.c) - row.f) <= 1,
+          `${temp}${unit} ${mode}: ${row.c}°C is not ${row.f}°F`,
+        );
+        assert.ok(
+          Math.abs(fToC(row.f) - row.c) <= 1,
+          `${temp}${unit} ${mode}: ${row.f}°F is not ${row.c}°C`,
+        );
+      }
+    }
+  }
 });
 
 test('converts from fan and air-fryer modes back to conventional equivalent', () => {
