@@ -13,15 +13,15 @@
   "faqs": [
     {
       "q": "Comment les caractères vietnamiens, allemands, polonais et nordiques sont-ils convertis\u00a0?",
-      "a": "La normalisation Unicode NFD supprime d’abord les accents combinés, puis une table de translittération intégrée convertit les lettres que NFD laisse intactes\u00a0: vietnamien đ/Đ en d, allemand ß en ss, polonais ł en l, nordique ø/æ/å en o/ae/a, et français œ en oe."
+      "a": "Une table de translittération intégrée convertit d’abord certaines lettres en leurs formes latines de base : vietnamien đ/Đ en d, allemand ß en ss, polonais ł en l, nordique ø/æ/å en o/ae/a et français œ en oe. La normalisation Unicode NFD sépare ensuite les autres lettres accentuées, comme é, en une lettre de base et un accent combinant, et ces accents sont supprimés."
     },
     {
       "q": "Comment fonctionne le dédoublonnage des collisions lorsque la longueur maximale est activée\u00a0?",
-      "a": "Lorsque deux lignes produisent le même slug, le générateur ajoute le séparateur actif suivi d’un numéro croissant (-2, -3, et ainsi de suite). Si une longueur maximale est définie, le slug de base est raccourci avant l’ajout du suffixe afin que le slug final reste dans votre limite."
+      "a": "Lorsque deux lignes produisent le même slug, le générateur ajoute le séparateur actif suivi d’un numéro croissant (-2, -3, et ainsi de suite). Si une longueur maximale est définie, le slug de base est raccourci avant l’ajout du numéro, afin que le slug numéroté reste dans votre limite. La limite ne s’applique qu’au slug lui-même : le préfixe et le suffixe du chemin sont ajoutés en dehors de celle-ci, si bien que le chemin complet peut dépasser la limite."
     },
     {
       "q": "Mon texte quitte-t-il le navigateur\u00a0?",
-      "a": "Non. Toute la translittération, le dédoublonnage et la mise en forme CSV ou Markdown s’effectuent localement, en mémoire, sans aucune requête réseau."
+      "a": "Non. Votre texte n’est jamais envoyé sur le réseau, n’est pas enregistré et n’est pas ajouté à l’adresse de la page. La translittération, le dédoublonnage et la mise en forme CSV ou Markdown s’effectuent dans la mémoire de votre navigateur."
     }
   ],
   "ui": {
@@ -33,7 +33,7 @@
     "separatorHyphen": "Tiret (-)",
     "separatorUnderscore": "Tiret bas (_)",
     "separatorDot": "Point (.)",
-    "maxLengthLabel": "Longueur max. du slug (0 = illimitée)",
+    "maxLengthLabel": "Longueur max. du slug, hors préfixe et suffixe (0 = illimitée)",
     "prefixLabel": "Préfixe de chemin (facultatif)",
     "prefixPlaceholder": "/blog/",
     "suffixLabel": "Suffixe de chemin (facultatif)",

@@ -13,15 +13,15 @@
   "faqs": [
     {
       "q": "Wie werden vietnamesische, deutsche, polnische und nordische Zeichen umgewandelt?",
-      "a": "Zuerst entfernt die Unicode-NFD-Normalisierung die kombinierenden Akzente. Danach wandelt eine eingebaute Transliterationstabelle Buchstaben um, die NFD unverändert lässt: vietnamesisches đ/Đ zu d, deutsches ß zu ss, polnisches ł zu l, nordisches ø/æ/å zu o/ae/a und französisches œ zu oe."
+      "a": "Eine eingebaute Transliterationstabelle wandelt zuerst bestimmte Buchstaben in ihre lateinischen Grundformen um: vietnamesisches đ/Đ zu d, deutsches ß zu ss, polnisches ł zu l, nordisches ø/æ/å zu o/ae/a und französisches œ zu oe. Danach zerlegt die Unicode-NFD-Normalisierung die übrigen akzentuierten Buchstaben, etwa é, in einen Grundbuchstaben und einen kombinierenden Akzent, und diese Akzente werden entfernt."
     },
     {
       "q": "Wie funktioniert die Auflösung von Kollisionen, wenn eine maximale Länge gesetzt ist?",
-      "a": "Wenn zwei Zeilen denselben Slug erzeugen, hängt der Generator das aktive Trennzeichen und eine fortlaufende Zahl an (-2, -3 und so weiter). Ist eine maximale Länge gesetzt, wird der Basis-Slug vor dem Anhängen gekürzt, sodass der fertige Slug innerhalb deines Limits bleibt."
+      "a": "Wenn zwei Zeilen denselben Slug erzeugen, hängt der Generator das aktive Trennzeichen und eine fortlaufende Zahl an (-2, -3 und so weiter). Ist eine maximale Länge gesetzt, wird der Basis-Slug vor dem Anhängen der Zahl gekürzt, sodass der Slug mit Zahl innerhalb deines Limits bleibt. Das Limit gilt nur für den Slug selbst: Präfix und Suffix des Pfads kommen außerhalb davon hinzu, der vollständige Pfad kann also länger als das Limit sein."
     },
     {
       "q": "Verlässt mein Text den Browser?",
-      "a": "Nein. Transliteration, Deduplizierung sowie die CSV- und Markdown-Formatierung laufen lokal im Speicher, ohne jede Netzwerkanfrage."
+      "a": "Nein. Dein Text wird nie über das Netzwerk gesendet, nicht gespeichert und nicht in die Adresse der Seite geschrieben. Transliteration, Deduplizierung sowie die CSV- oder Markdown-Formatierung laufen im Speicher deines Browsers."
     }
   ],
   "ui": {
@@ -33,7 +33,7 @@
     "separatorHyphen": "Bindestrich (-)",
     "separatorUnderscore": "Unterstrich (_)",
     "separatorDot": "Punkt (.)",
-    "maxLengthLabel": "Maximale Slug-Länge (0 = unbegrenzt)",
+    "maxLengthLabel": "Maximale Slug-Länge ohne Präfix und Suffix (0 = unbegrenzt)",
     "prefixLabel": "Pfad-Präfix (optional)",
     "prefixPlaceholder": "/blog/",
     "suffixLabel": "Pfad-Suffix (optional)",

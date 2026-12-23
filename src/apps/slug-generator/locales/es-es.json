@@ -13,15 +13,15 @@
   "faqs": [
     {
       "q": "¿Cómo se convierten los caracteres vietnamitas, alemanes, polacos y nórdicos?",
-      "a": "Primero, la normalización Unicode NFD elimina los acentos combinados. Después, un mapa de transliteración integrado convierte las letras que NFD no separa: đ/Đ a d, ß a ss, ł a l, ø/æ/å a o/ae/a, y œ a oe en francés."
+      "a": "Primero, un mapa de transliteración integrado convierte letras concretas en sus formas base latinas: đ/Đ en d, ß en ss, ł en l, ø/æ/å en o/ae/a y œ en oe. Después, la normalización Unicode NFD separa el resto de letras acentuadas, como la é, en una letra base y un acento combinado, y esos acentos se eliminan."
     },
     {
       "q": "¿Cómo funciona la eliminación de duplicados cuando hay una longitud máxima?",
-      "a": "Cuando dos líneas generan el mismo slug, el generador añade el separador activo y un número correlativo (-2, -3, etc.). Si defines una longitud máxima, el slug base se acorta antes de añadir el sufijo, de modo que el resultado final respeta el límite."
+      "a": "Cuando dos líneas generan el mismo slug, el generador añade el separador activo y un número correlativo (-2, -3, etc.). Si defines una longitud máxima, el slug base se acorta antes de añadir el número, de modo que el slug con su número respeta el límite. El límite se aplica solo al slug: el prefijo o el sufijo de la ruta se añaden fuera de él, así que la ruta completa puede ser más larga."
     },
     {
       "q": "¿Mi texto sale del navegador?",
-      "a": "No. La transliteración, la eliminación de duplicados y el formato CSV o Markdown se realizan en local, en memoria, sin ninguna petición de red."
+      "a": "No. Tu texto nunca se envía por red, no se guarda y no se añade a la dirección de la página. La transliteración, la eliminación de duplicados y el formato CSV o Markdown se realizan en la memoria de tu navegador."
     }
   ],
   "ui": {
@@ -33,7 +33,7 @@
     "separatorHyphen": "Guion (-)",
     "separatorUnderscore": "Guion bajo (_)",
     "separatorDot": "Punto (.)",
-    "maxLengthLabel": "Longitud máxima del slug (0 = sin límite)",
+    "maxLengthLabel": "Longitud máxima del slug, sin prefijo ni sufijo (0 = sin límite)",
     "prefixLabel": "Prefijo de ruta (opcional)",
     "prefixPlaceholder": "/blog/",
     "suffixLabel": "Sufijo de ruta (opcional)",

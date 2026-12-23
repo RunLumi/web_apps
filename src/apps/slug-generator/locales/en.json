@@ -13,15 +13,15 @@
   "faqs": [
     {
       "q": "How are Vietnamese, German, Polish, and Nordic characters converted?",
-      "a": "Unicode NFD normalization strips combining accents first, while a built-in transliteration map converts letters that NFD leaves untouched: Vietnamese đ/Đ to d, German ß to ss, Polish ł to l, Nordic ø/æ/å to o/ae/a, and French œ to oe."
+      "a": "A built-in transliteration map first converts specific letters to their Latin base forms: Vietnamese đ/Đ to d, German ß to ss, Polish ł to l, Nordic ø/æ/å to o/ae/a, and French œ to oe. Unicode NFD normalization then splits the other accented letters, such as é, into a base letter and a combining accent, and those accents are removed."
     },
     {
       "q": "How does collision deduplication work with max length enabled?",
-      "a": "When two lines produce the same slug, the generator appends the active separator plus an incrementing number (-2, -3, and so on). If a max length is set, the base slug is shortened before adding the suffix so the final slug stays within your limit."
+      "a": "When two lines produce the same slug, the generator appends the active separator plus an incrementing number (-2, -3, and so on). If a max length is set, the base slug is shortened before the number is added, so the slug with its number stays within your limit. The limit applies only to the slug itself: a path prefix or suffix is added outside it, so the full path can be longer than the limit."
     },
     {
       "q": "Does my text leave the browser?",
-      "a": "No. All transliteration, deduplication, and CSV or Markdown formatting happen locally in memory with zero network requests."
+      "a": "No. Your text is never sent over the network, saved, or added to the page address. Transliteration, deduplication, and CSV or Markdown formatting run in your browser's memory."
     }
   ],
   "ui": {
@@ -33,7 +33,7 @@
     "separatorHyphen": "Hyphen (-)",
     "separatorUnderscore": "Underscore (_)",
     "separatorDot": "Dot (.)",
-    "maxLengthLabel": "Max slug length (0 = unlimited)",
+    "maxLengthLabel": "Max slug length, excluding prefix and suffix (0 = unlimited)",
     "prefixLabel": "Path prefix (optional)",
     "prefixPlaceholder": "/blog/",
     "suffixLabel": "Path suffix (optional)",

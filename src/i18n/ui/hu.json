@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Web Apps",
+    "skipToContent": "Ugrás a tartalomhoz",
+    "homeAria": "Lumi Web Apps főoldala",
+    "navAria": "Navigáció",
+    "privacy": "Adatvédelem",
+    "privacyFooter": "Adatvédelem",
+    "licenses": "Licencek",
+    "saved": "Mentve",
+    "savedApps": "Mentett alkalmazások",
+    "language": "Nyelv",
+    "chooseLanguage": "Nyelv kiválasztása",
+    "searchLanguages": "Nyelvek keresése…",
+    "close": "Bezárás",
+    "tierLabels": {
+      "1": "Fő nyelvek",
+      "2": "Regionális nyelvek",
+      "3": "Nagy nyelvek",
+      "4": "További nyelvek"
+    },
+    "privacyDialog": {
+      "title": "Mi marad itt?",
+      "p1": "A fájljaid, szövegeid és számításaid ebben a lapon maradnak. A Lumi a Cloudflare-en keresztül szolgálja ki az oldalt. Az oldal betöltése szokásos webes kéréseket küld, amelyek tartalmazzák az IP-címedet és az oldal elérési útját. Minden /webapps/ oldal a Google Analyticset használja a látogatások számlálására, kivéve, ha a böngésződ a Global Privacy Control (GPC) vagy a Do Not Track (DNT) jelzést küldi. Az elemzésnek küldött oldalcímekből kimaradnak a lekérdezési paraméterek és a # utáni rész. A Google cookie-kat használhat, és eszköz- és használati adatokat dolgozhat fel.",
+      "p2": "Csak a mentett alkalmazásazonosítók és az elrendezési beállítás használ helyi tárolót. Ezeket a könyvjelzők eltávolításával és a nézet visszaállításával, vagy a webhely adatainak törlésével ürítheted ki. Ugyanezen a domainen lévő többi oldal ugyanazt a böngészőtárolót használja.",
+      "p3": "A megosztott beállítási hivatkozás a megjelenített beállításokat tartalmazza, és aki ismeri a hivatkozást, el tudja olvasni őket. A vágólapra másolt szöveg és a letöltések a te irányításod alatt maradnak."
+    }
+  },
+  "home": {
+    "heading": "Mindennapi eszközök",
+    "title": "Ingyenes böngészőeszközök mindennapi feladatokhoz",
+    "tagline": "Ingyenes webalkalmazások, amelyek a böngésződben futnak. Regisztráció nélkül, feltöltés nélkül.",
+    "categorySuffix": " Dolgozz helyben, a böngésződben, ingyenesen.",
+    "pageSuffix": " · Oldal "
+  },
+  "directory": {
+    "allApps": "Minden alkalmazás",
+    "allAppsShort": "Összes",
+    "searchLabel": "Keresés minden alkalmazásban",
+    "searchPlaceholder": "Alkalmazások vagy feladatok keresése…",
+    "clearSearch": "Keresés törlése",
+    "categoriesAria": "Kategóriák",
+    "gridView": "Rácsnézet",
+    "listView": "Listanézet",
+    "savedApps": "Mentett alkalmazások",
+    "searchResults": "Keresési találatok",
+    "showAll": "Mind megjelenítése",
+    "indexError": "A keresőindex nem tölthető be.",
+    "retry": "Újra",
+    "noSavedTitle": "Még nincs mentett alkalmazás",
+    "noSavedBody": "Kattints a könyvjelző ikonra, hogy az alkalmazás ebben a böngészőben maradjon.",
+    "noResultsTitle": "Nincs találat",
+    "noResultsBody": "Próbálj meg rövidebb kifejezést vagy fájltípust.",
+    "appsAria": "Alkalmazások",
+    "showMore": "Továbbiak megjelenítése",
+    "prev": "Vissza",
+    "next": "Tovább"
+  },
+  "tool": {
+    "breadcrumbsAria": "Navigációs útvonal",
+    "allApps": "Minden alkalmazás",
+    "enableJs": "Az alkalmazás használatához engedélyezd a JavaScriptet.",
+    "processedLocally": "A feldolgozás a saját eszközödön történik",
+    "howToUse": "Használati útmutató",
+    "example": "Példa",
+    "faq": "Gyakori kérdések",
+    "relatedApps": "Kapcsolódó alkalmazások"
+  },
+  "controls": {
+    "copy": "Másolás",
+    "copied": "Másolva",
+    "copySettingsLink": "Beállítási hivatkozás másolása",
+    "copyManually": "Másolás kézzel",
+    "download": "Letöltés",
+    "start": "Indítás",
+    "pause": "Szünet",
+    "startAgain": "Újraindítás",
+    "reset": "Visszaállítás",
+    "save": "Mentés",
+    "saved": "Mentve",
+    "saveApp": "Alkalmazás mentése",
+    "removeFromSaved": "Eltávolítás a mentettek közül",
+    "saveError": "Nem sikerült menteni. Ellenőrizd a böngésző tárolási beállításait."
+  },
+  "footer": {
+    "tagline": "Privát, helyi működésű böngészőeszközök, amelyek közvetlenül a lapodon futnak. Regisztráció és fájlfeltöltés nélkül.",
+    "toolsLabel": "eszköz",
+    "languagesCountLabel": "nyelv",
+    "localOnly": "Helyi működés",
+    "categoriesHeading": "Kategóriák",
+    "popularHeading": "Kiemelt eszközök",
+    "resourcesHeading": "Források",
+    "languagesHeading": "Nyelvek",
+    "moreLanguages": "További nyelvek",
+    "sitemap": "Oldaltérkép",
+    "localeSitemap": "Nyelvi oldaltérkép",
+    "lastBuilt": "Legutóbbi frissítés",
+    "copyright": "Lumi Web Apps"
+  }
+}

@@ -21,7 +21,7 @@
     },
     {
       "q": "Sind Herzschläge, Atemzüge und chinesische Sternzeichen exakt?",
-      "a": "Nein. Herzschläge (ca. 72 pro Minute) und Atemzüge (ca. 16 pro Minute) sind unterhaltsame Schätzungen auf Basis typischer Ruhewerte Erwachsener und unterscheiden sich je nach Alter und Aktivität deutlich. Das chinesische Sternzeichen nutzt das gregorianische Geburtsjahr als Näherung; Menschen, die im Januar oder Anfang Februar geboren wurden, gehören womöglich zum vorherigen Mondjahr."
+      "a": "Nein. Herzschläge (ca. 72 pro Minute) und Atemzüge (ca. 16 pro Minute) sind unterhaltsame Schätzungen auf Basis typischer Ruhewerte Erwachsener und unterscheiden sich je nach Alter und Aktivität deutlich. Das chinesische Sternzeichen nutzt das gregorianische Geburtsjahr als Näherung; Menschen, die zwischen dem 1. Januar und dem 20. Februar geboren wurden, gehören womöglich zum vorherigen Mondjahr, denn das Mondneujahr fällt auf einen Tag zwischen dem 21. Januar und dem 20. Februar."
     }
   ],
   "ui": {
@@ -78,7 +78,7 @@
     "westernZodiacLabel": "Westliches Sternzeichen",
     "chineseZodiacLabel": "Chinesisches Sternzeichen",
     "chineseZodiacApproxNote": "Näherung des Mondjahres auf Basis des gregorianischen Geburtsjahres.",
-    "chineseZodiacNearLnyNote": "Im Januar oder Anfang Februar geboren: Prüfe das genaue Datum des Mondneujahrs, da dein Mondzeichen zum Vorjahr gehören könnte.",
+    "chineseZodiacNearLnyNote": "Zwischen dem 1. Januar und dem 20. Februar geboren: Prüfe das genaue Datum des Mondneujahrs, da dein Mondzeichen zum Vorjahr gehören könnte.",
     "generationLabel": "Generationskohorte",
     "milestonesHeading": "Lebensmeilensteine (Daten)",
     "colMilestone": "Meilenstein",

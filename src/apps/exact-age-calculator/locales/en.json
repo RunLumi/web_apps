@@ -21,7 +21,7 @@
     },
     {
       "q": "Are heartbeats, breaths, and Chinese zodiac signs exact?",
-      "a": "No. Heartbeats (~72 beats/min) and breaths (~16 breaths/min) are fun approximate estimates based on typical resting adult averages and vary widely by age and activity. The Chinese zodiac uses the Gregorian birth year as an approximation; people born in January or early February may belong to the previous lunar year."
+      "a": "No. Heartbeats (~72 beats/min) and breaths (~16 breaths/min) are fun approximate estimates based on typical resting adult averages and vary widely by age and activity. The Chinese zodiac uses the Gregorian birth year as an approximation; people born between January 1 and February 20 may belong to the previous lunar year, because the Lunar New Year falls between January 21 and February 20."
     }
   ],
   "ui": {
@@ -78,7 +78,7 @@
     "westernZodiacLabel": "Western zodiac",
     "chineseZodiacLabel": "Chinese zodiac",
     "chineseZodiacApproxNote": "Lunar-year approximation based on Gregorian birth year.",
-    "chineseZodiacNearLnyNote": "Born in Jan or early Feb: verify the exact Lunar New Year date, as your lunar zodiac may be the previous year.",
+    "chineseZodiacNearLnyNote": "Born between January 1 and February 20: verify the exact Lunar New Year date, as your lunar zodiac may be the previous year.",
     "generationLabel": "Generation cohort",
     "milestonesHeading": "Life milestone dates",
     "colMilestone": "Milestone",

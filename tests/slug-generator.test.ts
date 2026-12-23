@@ -129,6 +129,22 @@ describe('slug-generator', () => {
     assert.ok(res.entries[1].slug.length <= 14);
   });
 
+  it('limits the slug only; a path prefix and suffix are added outside maxLength', () => {
+    const res = generateSlugs('Long Article Title', {
+      maxLength: 14,
+      smartTrim: true,
+      prefix: '/blog/',
+      suffix: '.html',
+    });
+    assert.equal(res.ok, true);
+    if (!res.ok) return;
+    assert.equal(res.entries[0].slug, 'long-article');
+    assert.ok(res.entries[0].slug.length <= 14);
+    assert.equal(res.outputs.plain, '/blog/long-article.html');
+    assert.equal(res.entries[0].length, '/blog/long-article.html'.length);
+    assert.ok(res.entries[0].length > 14);
+  });
+
   it('applies prefix and suffix consistently across plain, markdown, and csv outputs', () => {
     const res = generateSlugs('Hello World\nHello World', {
       prefix: '/blog/',

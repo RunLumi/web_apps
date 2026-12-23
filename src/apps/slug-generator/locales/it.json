@@ -13,15 +13,15 @@
   "faqs": [
     {
       "q": "Come vengono convertiti i caratteri vietnamiti, tedeschi, polacchi e nordici?",
-      "a": "La normalizzazione Unicode NFD rimuove prima gli accenti combinanti, mentre una mappa di traslitterazione integrata converte le lettere che NFD lascia invariate: il vietnamita đ/Đ in d, il tedesco ß in ss, il polacco ł in l, le nordiche ø/æ/å in o/ae/a e il francese œ in oe."
+      "a": "Una mappa di traslitterazione integrata converte prima alcune lettere nelle loro forme latine di base: il vietnamita đ/Đ in d, il tedesco ß in ss, il polacco ł in l, le nordiche ø/æ/å in o/ae/a e il francese œ in oe. Poi la normalizzazione Unicode NFD separa le altre lettere accentate, come é, in una lettera base e un accento combinante, e questi accenti vengono rimossi."
     },
     {
       "q": "Come funziona la gestione dei duplicati con la lunghezza massima attiva?",
-      "a": "Quando due righe producono lo stesso slug, il generatore aggiunge il separatore attivo seguito da un numero progressivo (-2, -3 e così via). Se è impostata una lunghezza massima, lo slug di base viene accorciato prima di aggiungere il suffisso, così lo slug finale resta entro il limite."
+      "a": "Quando due righe producono lo stesso slug, il generatore aggiunge il separatore attivo seguito da un numero progressivo (-2, -3 e così via). Se è impostata una lunghezza massima, lo slug di base viene accorciato prima di aggiungere il numero, così lo slug con il numero resta entro il limite. Il limite vale solo per lo slug: prefisso e suffisso del percorso vengono aggiunti al di fuori, quindi il percorso completo può superare il limite."
     },
     {
       "q": "Il mio testo esce dal browser?",
-      "a": "No. Traslitterazione, gestione dei duplicati e formattazione CSV o Markdown avvengono tutte localmente in memoria, senza alcuna richiesta di rete."
+      "a": "No. Il tuo testo non viene mai inviato in rete, non viene salvato e non finisce nell’indirizzo della pagina. Traslitterazione, gestione dei duplicati e formattazione CSV o Markdown avvengono nella memoria del browser."
     }
   ],
   "ui": {
@@ -33,7 +33,7 @@
     "separatorHyphen": "Trattino (-)",
     "separatorUnderscore": "Trattino basso (_)",
     "separatorDot": "Punto (.)",
-    "maxLengthLabel": "Lunghezza massima dello slug (0 = illimitata)",
+    "maxLengthLabel": "Lunghezza massima dello slug, senza prefisso né suffisso (0 = illimitata)",
     "prefixLabel": "Prefisso del percorso (facoltativo)",
     "prefixPlaceholder": "/blog/",
     "suffixLabel": "Suffisso del percorso (facoltativo)",

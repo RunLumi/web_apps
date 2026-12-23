@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF és dokumentumok",
+    "h1": "PDF és dokumentumok",
+    "title": "Ingyenes helyi PDF- és dokumentumeszközök",
+    "summary": "PDF-dokumentumok egyesítése, szétbontása, tömörítése és vizsgálata fájlfeltöltés nélkül.",
+    "description": "PDF-fájlok szerkesztése, egyesítése, szétbontása és optimalizálása közvetlenül a böngésződben. Nincs feltöltés, azonnali eredmény."
+  },
+  "images": {
+    "name": "Képek és grafika",
+    "h1": "Képek és grafika",
+    "title": "Ingyenes, böngészőben futó kép- és fotóeszközök",
+    "summary": "Fotók tömörítése, átméretezése és átalakítása helyben, az eszközödön.",
+    "description": "JPEG-, PNG- és WebP-képek tömörítése, átméretezése és konvertálása közvetlenül a böngésződben, egyetlen fotó feltöltése nélkül."
+  },
+  "audio-video": {
+    "name": "Hang, videó és feliratok",
+    "h1": "Hang, videó és feliratok",
+    "title": "Ingyenes böngészőeszközök hanghoz, videóhoz és feliratokhoz",
+    "summary": "Feliratok időzítésének igazítása és médiafájlok helyi feldolgozása a lapodon.",
+    "description": "SRT-feliratok szinkronizálása, valamint hang- és videófájlok vizsgálata vagy szerkesztése közvetlenül a böngésződben, fájlfeltöltés nélkül."
+  },
+  "files": {
+    "name": "Fájlok és archívumok",
+    "h1": "Fájlok és archívumok",
+    "title": "Ingyenes böngészőből használható fájl- és archívumeszközök",
+    "summary": "Helyi fájlok vizsgálata, szétbontása és csomagolása a böngésző elhagyása nélkül.",
+    "description": "Archívumokkal, ellenőrző összegekkel és strukturált fájlokkal dolgozhatsz privátan a böngészőlapon belül."
+  },
+  "text": {
+    "name": "Szöveg és írás",
+    "h1": "Szöveg és írás",
+    "title": "Ingyenes szöveg-, formázó- és íráseszközök",
+    "summary": "Szöveg számolása, tisztítása, összehasonlítása és formázása helyben. A webhely-elemzés az oldalmegtekintéseket számolja, a szöveges eszközök tartalmát nem.",
+    "description": "Egyszerű szöveget és Markdownt elemezhetsz, tisztíthatsz, összehasonlíthatsz és alakíthatsz közvetlenül a böngésződben."
+  },
+  "developer": {
+    "name": "Fejlesztés és adatok",
+    "h1": "Fejlesztés és adatok",
+    "title": "Böngészőeszközök fejlesztőknek és adatfolyamatokhoz",
+    "summary": "JSON átalakítása CSV-vé, adatok formázása és minták tesztelése helyben.",
+    "description": "Strukturált adatokat, például JSON- és CSV-fájlokat alakíthatsz át, értékeket kódolhatsz, és fejlesztői formátumokat hibakereshetsz privátan ezen a lapon."
+  },
+  "design": {
+    "name": "Dizájn és CSS",
+    "h1": "Dizájn és CSS",
+    "title": "Ingyenes CSS- és felületdizájn-generátorok",
+    "summary": "Árnyékok, színek és elrendezési szabályok finomhangolása élő előnézettel.",
+    "description": "Tiszta CSS-doboz-árnyékokat, színpalettákat és vizuális tokeneket generálhatsz azonnali élő előnézettel a böngésződben."
+  },
+  "calculators": {
+    "name": "Számológépek és matematika",
+    "h1": "Számológépek és matematika",
+    "title": "Ingyenes számológépek és tempótervezők",
+    "summary": "Futás tempótervének, pénzügyeknek és mindennapi számoknak tervezése átlátható képletekkel.",
+    "description": "Futás köridőinek, százalékoknak és gyakorlati értékeknek helyi kiszámítása átlátható képletekkel."
+  },
+  "converters": {
+    "name": "Mértékegység- és időátváltók",
+    "h1": "Mértékegység- és időátváltók",
+    "title": "Ingyenes mértékegység-, mérték- és időátváltók",
+    "summary": "Mértékegységek, időzónák és számrendszerek pontos átváltása a böngésződben.",
+    "description": "Gyors és pontos mértékegység-, dátum- és időzóna-átváltások helyben, a nyelvi beállításokhoz igazított formázással."
+  },
+  "productivity": {
+    "name": "Időzítők és termelékenység",
+    "h1": "Időzítők és termelékenység",
+    "title": "Ingyenes fókuszidőzítők és csoportos termelékenységi eszközök",
+    "summary": "Időzíthetsz egy fókuszmunkamenetet, vagy kiegyensúlyozott csapatokra oszthatsz egy csoportot.",
+    "description": "Csendes fókuszidőzítők futtatása, kiegyensúlyozott csapatok szervezése és a napi munkamenetek egyszerűsítése fiók nélkül."
+  },
+  "security": {
+    "name": "Biztonság és adatvédelem",
+    "h1": "Biztonság és adatvédelem",
+    "title": "Ingyenes, kliensoldali biztonsági és adatvédelmi eszközök",
+    "summary": "Jelszavak, hash-ek és helyi tokenek létrehozása úgy, hogy az adataid nem kerülnek elküldésre.",
+    "description": "Erős jelszavakat hozhatsz létre, fájlok hash-értékeit számíthatod ki, és metaadatokat törölhetsz teljesen a saját eszközödön."
+  },
+  "everyday": {
+    "name": "Mindennapi és életmód",
+    "h1": "Mindennapi és életmód",
+    "title": "Mindennapi segédeszközök és receptkalkulátorok",
+    "summary": "Filteres kávét főzhetsz pontos mérésekkel, és egyszerűsítheted a mindennapi teendőket.",
+    "description": "Filteres kávé receptjeit mérheted, és egyszerűsítheted a mindennapi rutinokat közvetlenül a böngésződben."
+  }
+}

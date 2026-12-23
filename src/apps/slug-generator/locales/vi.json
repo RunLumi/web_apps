@@ -13,15 +13,15 @@
   "faqs": [
     {
       "q": "Ký tự tiếng Việt, Đức, Ba Lan và Bắc Âu được chuyển đổi như thế nào?",
-      "a": "Công cụ chuẩn hóa Unicode NFD để bỏ dấu thanh, đồng thời dùng bảng ánh xạ riêng cho những chữ cái mà NFD không tự tách được như đ/Đ tiếng Việt → d, ß tiếng Đức → ss, ł tiếng Ba Lan → l, ø/æ/å Bắc Âu → o/ae/a và œ tiếng Pháp → oe."
+      "a": "Trước hết, bảng chuyển tự tích hợp đổi một số chữ cái sang dạng Latin cơ bản: đ/Đ tiếng Việt → d, ß tiếng Đức → ss, ł tiếng Ba Lan → l, ø/æ/å Bắc Âu → o/ae/a và œ tiếng Pháp → oe. Sau đó, chuẩn hóa Unicode NFD tách các chữ có dấu còn lại, ví dụ é, thành chữ gốc và dấu kết hợp, rồi bỏ các dấu đó."
     },
     {
       "q": "Tính năng chống trùng lặp hoạt động ra sao khi đặt giới hạn độ dài?",
-      "a": "Khi hai dòng cho ra cùng một slug, công cụ tự thêm dấu phân cách kèm số thứ tự (-2, -3, ...). Nếu có giới hạn độ dài tối đa, phần slug gốc sẽ được rút gọn trước khi gắn hậu tố để kết quả không vượt quá mức cho phép."
+      "a": "Khi hai dòng cho ra cùng một slug, công cụ thêm dấu phân cách đang dùng kèm số thứ tự tăng dần (-2, -3, ...). Nếu có giới hạn độ dài tối đa, phần slug gốc được rút gọn trước khi thêm số, để slug có số vẫn nằm trong giới hạn. Giới hạn chỉ áp dụng cho chính slug: tiền tố và hậu tố đường dẫn được thêm bên ngoài giới hạn này, nên toàn bộ đường dẫn có thể dài hơn."
     },
     {
       "q": "Dữ liệu nhập vào có được gửi lên máy chủ không?",
-      "a": "Không. Toàn bộ quá trình chuyển tự, lọc trùng và xuất tệp CSV/Markdown diễn ra hoàn toàn cục bộ trên trình duyệt của bạn, không có bất kỳ kết nối mạng nào."
+      "a": "Không. Văn bản bạn dán không bao giờ được gửi qua mạng, không được lưu lại và không được thêm vào địa chỉ trang. Việc chuyển tự, lọc trùng và xuất CSV hoặc Markdown diễn ra hoàn toàn trong bộ nhớ của trình duyệt."
     }
   ],
   "ui": {
@@ -33,7 +33,7 @@
     "separatorHyphen": "Gạch ngang (-)",
     "separatorUnderscore": "Gạch dưới (_)",
     "separatorDot": "Dấu chấm (.)",
-    "maxLengthLabel": "Độ dài tối đa (0 = không giới hạn)",
+    "maxLengthLabel": "Độ dài tối đa của slug, không tính tiền tố và hậu tố (0 = không giới hạn)",
     "prefixLabel": "Tiền tố đường dẫn (tùy chọn)",
     "prefixPlaceholder": "/blog/",
     "suffixLabel": "Hậu tố đường dẫn (tùy chọn)",
