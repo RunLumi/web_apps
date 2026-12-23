@@ -1,0 +1,65 @@
+{
+  "name": "Formateador de ficheros llms.txt",
+  "title": "Generar y validar un archivo llms.txt para tu web",
+  "summary": "Ordena el resumen de tu web, la documentación y los enlaces opcionales en un archivo llms.txt limpio.",
+  "description": "Crea, valida o reformatea un llms.txt en Markdown para rastreadores de IA y modelos de lenguaje. Comprueba URL, deja Optional al final y descárgalo.",
+  "keywords": "generador llms.txt formateador markdown ia seo página web índice rastreador documentación",
+  "steps": [
+    "Introduce el nombre de tu web, un breve resumen en formato de cita y el contexto que resulte útil a los modelos de lenguaje.",
+    "Añade secciones de enlaces con títulos, URL https:// y descripciones opcionales, o importa un llms.txt existente para depurarlo.",
+    "Revisa los avisos de validación, comprueba que las secciones Optional estén al final y copia o descarga llms.txt."
+  ],
+  "example": "Con el nombre de sitio \"Acme Docs\", el resumen \"Developer guides for Acme API.\", una sección Docs con un enlace \"Quickstart\" a https://acme.dev/docs descrito como \"5-minute setup\" y una segunda sección llamada \"Optional\" (marcada como opcional) con un enlace \"Changelog\" a https://acme.dev/changelog, se obtienen 2 secciones, 2 enlaces y 165 bytes, con Optional en último lugar.",
+  "faqs": [
+    {
+      "q": "¿Qué es llms.txt y dónde tengo que alojarlo?",
+      "a": "llms.txt es un índice en Markdown que se sitúa en la raíz de tu web (/llms.txt) y proporciona a los asistentes de IA y a los modelos de lenguaje un mapa conciso de tu documentación y tus páginas más útiles."
+    },
+    {
+      "q": "¿Por qué el formateador lleva las secciones Optional al final?",
+      "a": "Según la convención de llms.txt, los enlaces de una sección Optional pueden omitirse cuando un cliente de IA necesita una ventana de contexto más corta, por lo que colocarlos al final da prioridad a la documentación esencial."
+    },
+    {
+      "q": "¿Puedo depurar un archivo llms.txt que ya tengo?",
+      "a": "Sí. Usa Importar llms.txt para pegar un archivo existente en el editor, revisar las URL rotas o las secciones vacías, sanear los saltos de línea y exportar el Markdown limpio."
+    }
+  ],
+  "ui": {
+    "editorHeading": "Estructura de la web",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "importToggle": "Importar llms.txt",
+    "closeImport": "Cerrar importación",
+    "importLabel": "Pega un llms.txt existente",
+    "importPlaceholder": "# Mi web\n\n> Resumen breve\n\n## Documentación\n\n- [Guía](https://example.com/docs): Primeros pasos",
+    "importApply": "Cargar en el editor",
+    "siteName": "Nombre del sitio",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "Resumen",
+    "summaryPlaceholder": "Descripción general en una frase, con formato de cita Markdown",
+    "details": "Información adicional",
+    "detailsPlaceholder": "Notas o contexto opcionales para los modelos de lenguaje",
+    "sectionsHeading": "Secciones",
+    "addSection": "Añadir sección",
+    "removeSection": "Eliminar sección",
+    "sectionTitle": "Título de la sección",
+    "sectionTitlePlaceholder": "Documentación",
+    "optionalSection": "Sección Optional (al final)",
+    "addLink": "Añadir enlace",
+    "removeLink": "Eliminar enlace",
+    "linkTitle": "Título del enlace",
+    "linkTitlePlaceholder": "Guía rápida",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "Descripción",
+    "linkDescriptionPlaceholder": "Breve nota sobre lo que trata esta página",
+    "outputHeading": "llms.txt generado",
+    "sectionsCount": "secciones",
+    "linksCount": "enlaces",
+    "bytesUnit": "bytes",
+    "emptyOutput": "Añade un nombre de sitio o una sección para previsualizar llms.txt.",
+    "issueMissingTitle": "Añade un nombre de sitio para el encabezado H1 obligatorio (# Nombre del sitio).",
+    "issueInvalidUrl": "URL no válida (debe empezar por http:// o https://)",
+    "issueEmptySection": "La sección no tiene enlaces válidos"
+  }
+}

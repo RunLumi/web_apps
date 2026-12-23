@@ -1,0 +1,65 @@
+{
+  "name": "llms.txtファイル整形ツール",
+  "title": "llms.txtの作成・検証ツール｜サイト用Markdownを生成",
+  "summary": "サイトの概要、ドキュメント、任意のリンクを整理して、すっきりしたllms.txtファイルにまとめます。",
+  "description": "AIクローラーや言語モデル向けの標準的なllms.txt（Markdown形式の索引）を作成・検証・再整形。URLを確認し、Optionalセクションを末尾に配置して、llms.txtをローカルに保存できます。",
+  "keywords": "llms.txt 作成 生成 整形 markdown ai seo サイト 索引 クローラー ドキュメント",
+  "steps": [
+    "サイト名、引用ブロック形式の短い概要、言語モデルに役立つ補足情報を入力します。",
+    "タイトル、https:// で始まるURL、任意の説明を付けてリンクのセクションを追加します。既存のllms.txtを読み込んで整えることもできます。",
+    "検証の警告を確認し、Optionalセクションが末尾にあることを確かめて、llms.txtをコピーまたはダウンロードします。"
+  ],
+  "example": "サイト名を「Acme Docs」、概要を「Developer guides for Acme API.」とし、Docsセクションに https://acme.dev/docs への「Quickstart」リンク（説明は「5-minute setup」）を追加します。さらに「Optional」という名前の別のセクション（任意に指定）に https://acme.dev/changelog への「Changelog」リンクを追加すると、2セクション、2リンク、165バイトになり、Optionalは末尾に配置されます。",
+  "faqs": [
+    {
+      "q": "llms.txtとは何ですか？どこに設置すればよいですか？",
+      "a": "llms.txtは、Webサイトのルート（/llms.txt）に置くMarkdown形式の索引です。AIアシスタントや言語モデルに、特に役立つドキュメントやページの簡潔な案内図を示します。"
+    },
+    {
+      "q": "Optionalセクションが末尾に移動されるのはなぜですか？",
+      "a": "llms.txtの慣例では、AIクライアントがコンテキストを短くする必要がある場合、Optionalセクション内のリンクは省略できます。末尾に置くことで、中心となるドキュメントが優先されます。"
+    },
+    {
+      "q": "既存のllms.txtファイルを整えることはできますか？",
+      "a": "はい。「llms.txtを読み込む」から既存のファイルをエディターに貼り付け、リンク切れのURLや空のセクションを確認し、改行を整えて、整形後のMarkdownを書き出せます。"
+    }
+  ],
+  "ui": {
+    "editorHeading": "サイトの構成",
+    "clear": "クリア",
+    "loadExample": "例を読み込む",
+    "importToggle": "llms.txtを読み込む",
+    "closeImport": "読み込みを閉じる",
+    "importLabel": "既存のllms.txtを貼り付け",
+    "importPlaceholder": "# マイサイト\n\n> 短い概要\n\n## ドキュメント\n\n- [ガイド](https://example.com/docs): はじめに",
+    "importApply": "エディターに反映",
+    "siteName": "サイト名",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "概要",
+    "summaryPlaceholder": "Markdownの引用ブロックになる1文の概要",
+    "details": "詳細情報",
+    "detailsPlaceholder": "言語モデル向けの補足や背景情報（任意）",
+    "sectionsHeading": "セクション",
+    "addSection": "セクションを追加",
+    "removeSection": "セクションを削除",
+    "sectionTitle": "セクションの見出し",
+    "sectionTitlePlaceholder": "ドキュメント",
+    "optionalSection": "Optionalセクション（末尾に配置）",
+    "addLink": "リンクを追加",
+    "removeLink": "リンクを削除",
+    "linkTitle": "リンクのタイトル",
+    "linkTitlePlaceholder": "クイックスタート",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "説明",
+    "linkDescriptionPlaceholder": "このページの内容を簡単に説明",
+    "outputHeading": "生成されたllms.txt",
+    "sectionsCount": "セクション",
+    "linksCount": "リンク",
+    "bytesUnit": "バイト",
+    "emptyOutput": "サイト名かセクションを追加すると、llms.txtのプレビューが表示されます。",
+    "issueMissingTitle": "必須のH1見出し（# サイト名）に使うサイト名を入力してください。",
+    "issueInvalidUrl": "無効なURLです（http:// または https:// で始まる必要があります）",
+    "issueEmptySection": "セクションに有効なリンクがありません"
+  }
+}

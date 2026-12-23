@@ -52,7 +52,7 @@ export function escapeHtml(value: string): string {
 
 /**
  * Allows only https://, http://, mailto:, #fragment, or single-leading-/ relative URLs.
- * Rejects control characters and blocks javascript:, data:, vbscript:, and protocol-relative //.
+ * Rejects control characters and blocks javascript:, data:, vbscript:, protocol-relative //, and /\ (browsers read a backslash as a slash).
  */
 export function sanitizeUrl(rawUrl: string): string | null {
   let trimmed = rawUrl.trim();
@@ -66,7 +66,7 @@ export function sanitizeUrl(rawUrl: string): string | null {
   // Reject ASCII control characters (prevents obfuscated schemes like java\tscript:)
   if (/[\u0000-\u001f\u007f]/.test(trimmed)) return null;
 
-  if (/^(?:https?:\/\/|mailto:|#|\/(?!\/))/i.test(trimmed)) {
+  if (/^(?:https?:\/\/|mailto:|#|\/(?![\/\\]))/i.test(trimmed)) {
     return trimmed;
   }
   return null;

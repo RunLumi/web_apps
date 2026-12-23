@@ -1,0 +1,52 @@
+{
+  "name": "Quitar líneas duplicadas y ordenar listas",
+  "title": "Quitar líneas repetidas y ordenar listas alfabéticamente",
+  "summary": "Quita duplicados, recorta espacios, borra líneas en blanco y ordena listas por orden alfabético, numérico o por longitud.",
+  "description": "Limpia listas de texto: quita líneas duplicadas, recorta espacios, omite líneas en blanco, revisa repeticiones y ordena de la A a la Z, por número o longitud.",
+  "keywords": "quitar líneas duplicadas ordenar lista alfabéticamente eliminar repetidos limpiar texto líneas únicas orden numérico",
+  "steps": [
+    "Pega o escribe una lista de líneas (hasta 1.000.000 de caracteres o 100.000 líneas).",
+    "Elige el tipo de ordenación y activa o desactiva la eliminación de duplicados, la distinción de mayúsculas, el recorte de espacios o el borrado de líneas en blanco.",
+    "Revisa la lista limpia y el resumen de duplicados y, después, copia el resultado o descárgalo como archivo de texto."
+  ],
+  "example": "Con 6 líneas (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") y activados el recorte de espacios, el borrado de líneas en blanco y la ordenación natural A→Z sin distinguir mayúsculas, la herramienta quita 1 línea en blanco y 1 duplicado (\"apple\"), y quedan 4 líneas: \"2 items\", \"10 items\", \"Apple\" y \"banana\".",
+  "faqs": [
+    {
+      "q": "¿Qué versión de una línea duplicada se conserva cuando no se distinguen mayúsculas y minúsculas?",
+      "a": "La herramienta siempre conserva la primera aparición que encuentra. Por ejemplo, si \"Apple\" aparece en la línea 1 y \"apple\" en la línea 3, se mantiene \"Apple\" y se elimina el \"apple\" posterior."
+    },
+    {
+      "q": "¿En qué se diferencian la ordenación natural A→Z y la numérica?",
+      "a": "La ordenación alfabética A→Z utiliza una comparación natural adaptada al idioma, de modo que \"2 items\" va antes que \"10 items\" y las letras acentuadas se ordenan según las reglas de tu idioma. La ordenación numérica clasifica las líneas estrictamente por el número con el que empiezan (incluidos negativos y decimales) y coloca al final las líneas sin número."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Líneas de entrada",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "Pega un elemento en cada línea…",
+    "sortLabel": "Ordenación",
+    "sortNone": "Mantener el orden original",
+    "sortAsc": "Alfabético (A → Z)",
+    "sortDesc": "Alfabético inverso (Z → A)",
+    "sortLengthAsc": "Longitud de línea (primero las más cortas)",
+    "sortLengthDesc": "Longitud de línea (primero las más largas)",
+    "sortNumericAsc": "Valor numérico (de menor a mayor)",
+    "sortNumericDesc": "Valor numérico (de mayor a menor)",
+    "dedupe": "Quitar líneas duplicadas",
+    "caseSensitive": "Distinguir mayúsculas de minúsculas",
+    "trimLines": "Recortar espacios iniciales y finales",
+    "removeEmpty": "Borrar líneas vacías",
+    "outputHeading": "Lista depurada",
+    "inputLines": "líneas de entrada",
+    "outputLines": "líneas de salida",
+    "removedDuplicates": "duplicados quitados",
+    "removedEmpty": "líneas vacías borradas",
+    "emptyPrompt": "Pega una lista de líneas para limpiarla y ordenarla.",
+    "errorLimit": "El texto supera el límite (máximo 1.000.000 de caracteres o 100.000 líneas).",
+    "topDuplicatesHeading": "Líneas más repetidas",
+    "duplicateLineCol": "Línea",
+    "duplicateCountCol": "Repeticiones",
+    "emptyLineLabel": "(línea vacía)"
+  }
+}

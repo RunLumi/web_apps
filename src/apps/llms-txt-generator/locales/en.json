@@ -9,7 +9,7 @@
     "Add link sections with titles, https:// URLs, and optional descriptions—or import an existing llms.txt to clean it up.",
     "Review validation warnings, verify Optional sections appear last, and copy or download llms.txt."
   ],
-  "example": "Using site name \"Acme Docs\", summary \"Developer guides for Acme API.\", a Docs link to https://acme.dev/docs (\"5-minute setup\"), and an Optional link to https://acme.dev/changelog produces 2 sections, 2 links, and 165 bytes with Optional placed last.",
+  "example": "Using site name \"Acme Docs\", summary \"Developer guides for Acme API.\", a Docs section with a \"Quickstart\" link to https://acme.dev/docs described as \"5-minute setup\", and a second section named \"Optional\" (marked optional) with a \"Changelog\" link to https://acme.dev/changelog produces 2 sections, 2 links, and 165 bytes with Optional placed last.",
   "faqs": [
     {
       "q": "What is llms.txt and where should I host it?",

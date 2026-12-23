@@ -1,0 +1,74 @@
+{
+  "name": "Xícaras para gramas",
+  "title": "Conversor de xícaras e onças para gramas em receitas",
+  "summary": "Converta ingredientes de confeitaria e culinária entre xícaras americanas, colheres, onças e gramas.",
+  "description": "Converta farinha, açúcar, manteiga, mel e mais 18 ingredientes entre xícaras americanas, colheres, fl oz, mL, g, kg, oz e lb, pela densidade de cada um.",
+  "keywords": "converter xícara para gramas receita farinha açúcar manteiga onças em gramas ml colher de sopa colher de chá",
+  "steps": [
+    "Escolha na lista o ingrediente da sua receita.",
+    "Digite uma quantidade ou toque em um botão de fração rápida (1/4, 1/3, 1/2, 1, 2).",
+    "Selecione a unidade de origem para ver os gramas e todas as equivalências de peso e volume, depois copie ou baixe a tabela em CSV."
+  ],
+  "example": "2 xícaras americanas de farinha de trigo equivalem a 240 g (8,47 oz ou 473,18 mL), enquanto 1 xícara americana de açúcar refinado equivale a 200 g (7,05 oz ou 236,59 mL).",
+  "faqs": [
+    {
+      "q": "Por que 1 xícara de farinha e 1 xícara de açúcar têm pesos diferentes em gramas?",
+      "a": "A xícara mede volume, enquanto o grama mede massa. Como os ingredientes têm densidades diferentes, 1 xícara americana de farinha de trigo colocada às colheradas e nivelada pesa 120 g, já o açúcar refinado, mais denso, pesa 200 g e o mel pesa 340 g."
+    },
+    {
+      "q": "Qual padrão de xícara este conversor usa?",
+      "a": "Todas as conversões de volume usam a xícara padrão americana (US customary cup) de 236,588 mL (16 colheres de sopa, 48 colheres de chá ou 8 onças fluidas americanas). As xícaras métricas usadas na Austrália e na Nova Zelândia têm 250 mL."
+    },
+    {
+      "q": "Como medir em xícaras chegando perto do peso em gramas?",
+      "a": "No caso das farinhas secas, primeiro afofe a farinha, coloque-a na xícara medidora com uma colher, sem apertar, e nivele com uma borda reta, em vez de mergulhar a xícara direto no pacote, o que compacta a farinha e acrescenta peso."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ingrediente e quantidade",
+    "ingredientLabel": "Ingrediente",
+    "amountLabel": "Quantidade",
+    "quickAmountsLabel": "Quantidades rápidas",
+    "unitLabel": "Unidade de origem",
+    "referenceLabel": "Densidade padrão",
+    "referenceUnit": "1 xícara americana",
+    "densityNote": "Com base em 1 xícara americana = 236,6 mL (16 colheres de sopa). O peso real varia um pouco conforme a compactação, o peneiramento e a umidade.",
+    "errorRange": "Digite uma quantidade positiva de até 100.000.",
+    "metricGramsHeading": "Gramas",
+    "allConversionsHeading": "Equivalências de peso e volume",
+    "colUnit": "Unidade",
+    "colValue": "Equivalência",
+    "unit_cup": "Xícaras americanas (cup)",
+    "unit_tbsp": "Colheres de sopa",
+    "unit_tsp": "Colheres de chá",
+    "unit_floz": "Onças fluidas (fl oz)",
+    "unit_ml": "Mililitros (mL)",
+    "unit_g": "Gramas (g)",
+    "unit_kg": "Quilogramas (kg)",
+    "unit_oz": "Onças (oz)",
+    "unit_lb": "Libras (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "Farinha de trigo (tradicional)",
+    "ing_bread_flour": "Farinha de trigo para pão",
+    "ing_cake_flour": "Farinha de trigo para bolo",
+    "ing_whole_wheat_flour": "Farinha de trigo integral",
+    "ing_granulated_sugar": "Açúcar refinado",
+    "ing_brown_sugar": "Açúcar mascavo (compactado)",
+    "ing_powdered_sugar": "Açúcar de confeiteiro",
+    "ing_butter": "Manteiga",
+    "ing_water": "Água",
+    "ing_milk": "Leite integral",
+    "ing_heavy_cream": "Creme de leite fresco",
+    "ing_honey": "Mel",
+    "ing_maple_syrup": "Xarope de bordo (maple)",
+    "ing_olive_oil": "Azeite de oliva",
+    "ing_cocoa_powder": "Cacau em pó",
+    "ing_rolled_oats": "Aveia em flocos",
+    "ing_white_rice": "Arroz branco (cru)",
+    "ing_almond_flour": "Farinha de amêndoas",
+    "ing_peanut_butter": "Pasta de amendoim",
+    "ing_fine_salt": "Sal fino",
+    "ing_kosher_salt": "Sal kosher",
+    "ing_chocolate_chips": "Gotas de chocolate"
+  }
+}

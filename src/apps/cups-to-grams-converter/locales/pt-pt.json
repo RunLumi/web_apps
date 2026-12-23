@@ -1,0 +1,74 @@
+{
+  "name": "Chávenas para gramas",
+  "title": "Converter chávenas e onças em gramas na cozinha",
+  "summary": "Converta ingredientes de pastelaria e cozinha entre chávenas americanas, colheres, onças e gramas.",
+  "description": "Converta farinha, açúcar, manteiga, mel e mais 18 ingredientes entre chávenas americanas, colheres, fl oz, mL, g, kg, oz e lb, segundo a densidade de cada um.",
+  "keywords": "converter chávenas em gramas receitas farinha açúcar manteiga onças para gramas ml colher de sopa colher de chá",
+  "steps": [
+    "Escolha na lista o ingrediente de pastelaria ou de cozinha.",
+    "Introduza uma quantidade ou toque num botão de fração rápida (1/4, 1/3, 1/2, 1, 2).",
+    "Selecione a unidade de origem para ver os gramas e todas as equivalências de peso e volume e, depois, copie ou transfira a tabela em CSV."
+  ],
+  "example": "2 chávenas americanas de farinha de trigo sem fermento equivalem a 240 g (8,47 oz ou 473,18 mL), enquanto 1 chávena americana de açúcar granulado equivale a 200 g (7,05 oz ou 236,59 mL).",
+  "faqs": [
+    {
+      "q": "Porque é que 1 chávena de farinha e 1 chávena de açúcar têm pesos diferentes em gramas?",
+      "a": "A chávena mede volume, ao passo que o grama mede massa. Como os ingredientes têm densidades diferentes, 1 chávena americana de farinha de trigo sem fermento, deitada às colheradas e rasada, pesa 120 g, enquanto o açúcar granulado, mais denso, pesa 200 g e o mel pesa 340 g."
+    },
+    {
+      "q": "Que padrão de chávena utiliza este conversor?",
+      "a": "Todas as conversões de volume utilizam a chávena padrão americana (US customary cup) de 236,588 mL (16 colheres de sopa, 48 colheres de chá ou 8 onças líquidas americanas). As chávenas métricas usadas na Austrália e na Nova Zelândia têm 250 mL."
+    },
+    {
+      "q": "Como medir em chávenas e ficar próximo do peso em gramas?",
+      "a": "No caso das farinhas secas, solte primeiro a farinha, deite-a na chávena medidora com uma colher, sem calcar, e rase com um utensílio de borda direita, em vez de encher a chávena diretamente do pacote, o que compacta a farinha e acrescenta peso."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ingrediente e quantidade",
+    "ingredientLabel": "Ingrediente",
+    "amountLabel": "Quantidade",
+    "quickAmountsLabel": "Quantidades rápidas",
+    "unitLabel": "Unidade de partida",
+    "referenceLabel": "Densidade de referência",
+    "referenceUnit": "1 chávena americana",
+    "densityNote": "Com base em 1 chávena americana = 236,6 mL (16 colheres de sopa). O peso real varia ligeiramente com a compactação, a peneiração e a humidade.",
+    "errorRange": "Introduza uma quantidade positiva até 100 000.",
+    "metricGramsHeading": "Gramas",
+    "allConversionsHeading": "Equivalências de peso e volume",
+    "colUnit": "Unidade",
+    "colValue": "Equivalência",
+    "unit_cup": "Chávenas americanas (cup)",
+    "unit_tbsp": "Colheres de sopa",
+    "unit_tsp": "Colheres de chá",
+    "unit_floz": "Onças líquidas (fl oz)",
+    "unit_ml": "Mililitros (mL)",
+    "unit_g": "Gramas (g)",
+    "unit_kg": "Quilogramas (kg)",
+    "unit_oz": "Onças (oz)",
+    "unit_lb": "Libras (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "Farinha de trigo sem fermento",
+    "ing_bread_flour": "Farinha para pão",
+    "ing_cake_flour": "Farinha para bolos",
+    "ing_whole_wheat_flour": "Farinha de trigo integral",
+    "ing_granulated_sugar": "Açúcar granulado",
+    "ing_brown_sugar": "Açúcar mascavado (calcado)",
+    "ing_powdered_sugar": "Açúcar em pó",
+    "ing_butter": "Manteiga",
+    "ing_water": "Água",
+    "ing_milk": "Leite gordo",
+    "ing_heavy_cream": "Natas para bater",
+    "ing_honey": "Mel",
+    "ing_maple_syrup": "Xarope de ácer",
+    "ing_olive_oil": "Azeite",
+    "ing_cocoa_powder": "Cacau em pó",
+    "ing_rolled_oats": "Flocos de aveia",
+    "ing_white_rice": "Arroz branco (cru)",
+    "ing_almond_flour": "Farinha de amêndoa",
+    "ing_peanut_butter": "Manteiga de amendoim",
+    "ing_fine_salt": "Sal fino",
+    "ing_kosher_salt": "Sal kosher",
+    "ing_chocolate_chips": "Pepitas de chocolate"
+  }
+}

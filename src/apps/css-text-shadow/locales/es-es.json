@@ -1,0 +1,45 @@
+{
+  "name": "Sombra de texto CSS y brillo de neón",
+  "title": "Generador CSS text-shadow: sombras de texto y efecto neón",
+  "summary": "Superpón sombras de texto o efectos de neón en CSS y copia la regla.",
+  "description": "Diseña efectos text-shadow y de neón en CSS con varias capas y vista previa en directo. Personaliza desplazamientos, desenfoque, opacidad y colores.",
+  "keywords": "text-shadow css efecto neón letras luminosas generador de sombras tipografía capas diseño",
+  "steps": [
+    "Elige un ajuste predefinido (Suave, Resplandor neón, Retro duro o Extrusión 3D) o modifica el texto de muestra y los colores.",
+    "Añade hasta 6 capas de sombra y ajusta en cada una el desplazamiento horizontal, el desplazamiento vertical, el radio de desenfoque, la opacidad y el color.",
+    "Copia la regla CSS text-shadow generada o comparte tu configuración exacta con un enlace de ajustes."
+  ],
+  "example": "Si se apilan dos capas sin desplazamiento (6 px de desenfoque en #ffffff al 95% de opacidad y 18 px de desenfoque en #22d3ee al 85% de opacidad), el resultado es: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "¿Cómo se consigue un efecto neón con text-shadow en CSS?",
+      "a": "El brillo de neón se logra apilando varias capas de sombra sin desplazamiento (0px en horizontal, 0px en vertical) con radios de desenfoque crecientes: un núcleo interior luminoso seguido de halos saturados más anchos."
+    },
+    {
+      "q": "¿Cuántas capas de sombra puedo añadir y compartir?",
+      "a": "Puedes combinar hasta 6 capas independientes. Al pulsar Copiar enlace de ajustes, el color del texto, el color de fondo y todas las capas se codifican en el fragmento de la URL que va detrás de #, sin enviar datos a ningún servidor."
+    }
+  ],
+  "ui": {
+    "presets": "Ajustes predefinidos",
+    "presetSoft": "Suave",
+    "presetNeon": "Resplandor neón",
+    "presetRetro": "Retro duro",
+    "presetExtrude": "Extrusión 3D",
+    "previewText": "Texto de muestra",
+    "defaultPreviewText": "LUZ NEÓN",
+    "textColor": "Color del texto",
+    "bgColor": "Fondo",
+    "layers": "Capas de sombra",
+    "layer": "Capa",
+    "addLayer": "Añadir capa",
+    "removeLayer": "Eliminar capa",
+    "x": "Desplazamiento horizontal",
+    "y": "Desplazamiento vertical",
+    "blur": "Radio de desenfoque",
+    "alpha": "Opacidad",
+    "layerColor": "Color de la capa",
+    "invalidLink": "El enlace de ajustes no es válido. Se muestran los valores por defecto.",
+    "copyCss": "Copiar CSS"
+  }
+}

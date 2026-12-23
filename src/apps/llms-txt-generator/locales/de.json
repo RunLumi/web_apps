@@ -1,0 +1,65 @@
+{
+  "name": "llms.txt-Formatierer",
+  "title": "llms.txt für deine Website erstellen und prüfen",
+  "summary": "Ordne Website-Zusammenfassung, Dokumentation und optionale Links in einer sauberen llms.txt-Datei.",
+  "description": "llms.txt als Markdown-Index für KI-Crawler und Sprachmodelle erstellen, prüfen oder neu formatieren. URLs checken, Optional ans Ende, lokal herunterladen.",
+  "keywords": "llms.txt generator formatierer markdown ki seo website index crawler dokumentation",
+  "steps": [
+    "Gib den Namen deiner Website, eine kurze Zusammenfassung als Zitatblock und hilfreichen Kontext für Sprachmodelle ein.",
+    "Füge Link-Abschnitte mit Titeln, https://-URLs und optionalen Beschreibungen hinzu – oder importiere eine vorhandene llms.txt, um sie zu bereinigen.",
+    "Prüfe die Validierungswarnungen, kontrolliere, dass Optional-Abschnitte am Ende stehen, und kopiere oder lade llms.txt herunter."
+  ],
+  "example": "Mit dem Website-Namen \"Acme Docs\", der Zusammenfassung \"Developer guides for Acme API.\", einem Abschnitt Docs mit dem Link \"Quickstart\" zu https://acme.dev/docs und der Beschreibung \"5-minute setup\" sowie einem zweiten Abschnitt namens \"Optional\" (als optional markiert) mit dem Link \"Changelog\" zu https://acme.dev/changelog entstehen 2 Abschnitte, 2 Links und 165 Bytes, wobei Optional an letzter Stelle steht.",
+  "faqs": [
+    {
+      "q": "Was ist llms.txt und wo sollte ich die Datei ablegen?",
+      "a": "llms.txt ist ein Markdown-Index im Stammverzeichnis deiner Website (/llms.txt), der KI-Assistenten und Sprachmodellen eine knappe Übersicht deiner nützlichsten Dokumentation und Seiten gibt."
+    },
+    {
+      "q": "Warum verschiebt der Formatierer Optional-Abschnitte ans Ende?",
+      "a": "Nach der llms.txt-Konvention können Links in einem Optional-Abschnitt übersprungen werden, wenn ein KI-Client ein kürzeres Kontextfenster benötigt. Stehen sie am Ende, behält die Kerndokumentation Vorrang."
+    },
+    {
+      "q": "Kann ich eine vorhandene llms.txt-Datei bereinigen?",
+      "a": "Ja. Füge über „llms.txt importieren“ eine vorhandene Datei in den Editor ein, prüfe defekte URLs oder leere Abschnitte, bereinige Zeilenumbrüche und exportiere das saubere Markdown."
+    }
+  ],
+  "ui": {
+    "editorHeading": "Struktur der Website",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "importToggle": "llms.txt importieren",
+    "closeImport": "Import schließen",
+    "importLabel": "Vorhandene llms.txt einfügen",
+    "importPlaceholder": "# Meine Website\n\n> Kurze Zusammenfassung\n\n## Dokumentation\n\n- [Anleitung](https://example.com/docs): Erste Schritte",
+    "importApply": "In den Editor laden",
+    "siteName": "Name der Website",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "Zusammenfassung",
+    "summaryPlaceholder": "Überblick in einem Satz, formatiert als Markdown-Zitatblock",
+    "details": "Weitere Angaben",
+    "detailsPlaceholder": "Optionale Hinweise oder Kontext für Sprachmodelle",
+    "sectionsHeading": "Abschnitte",
+    "addSection": "Abschnitt hinzufügen",
+    "removeSection": "Abschnitt entfernen",
+    "sectionTitle": "Überschrift des Abschnitts",
+    "sectionTitlePlaceholder": "Dokumentation",
+    "optionalSection": "Optional-Abschnitt (steht am Ende)",
+    "addLink": "Link hinzufügen",
+    "removeLink": "Link entfernen",
+    "linkTitle": "Linktitel",
+    "linkTitlePlaceholder": "Schnellstart",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "Beschreibung",
+    "linkDescriptionPlaceholder": "Kurzer Hinweis zum Inhalt dieser Seite",
+    "outputHeading": "Erzeugte llms.txt",
+    "sectionsCount": "Abschnitte",
+    "linksCount": "Links",
+    "bytesUnit": "Bytes",
+    "emptyOutput": "Füge einen Website-Namen oder einen Abschnitt hinzu, um eine Vorschau der llms.txt zu sehen.",
+    "issueMissingTitle": "Gib einen Website-Namen für die erforderliche H1-Überschrift ein (# Name der Website).",
+    "issueInvalidUrl": "Ungültige URL (muss mit http:// oder https:// beginnen)",
+    "issueEmptySection": "Der Abschnitt enthält keine gültigen Links"
+  }
+}
