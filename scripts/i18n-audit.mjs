@@ -22,6 +22,13 @@ function placeholders(value) {
   return matches ? [...new Set(matches)].sort() : [];
 }
 
+// serp-snippet-preview's example quotes the tool's default sample title, which keeps the
+// " | Lumi" suffix on purpose: the example's character and pixel measurements depend on it.
+const brandSuffixExempt = new Set([
+  'apps/serp-snippet-preview/en.example',
+  'apps/serp-snippet-preview/vi.example',
+]);
+
 function checkTextQuality(label, value, errors) {
   if (typeof value !== 'string' || !value.trim()) {
     errors.push(`${label}: empty or non-string value`);
@@ -29,7 +36,9 @@ function checkTextQuality(label, value, errors) {
   }
   if (/\bTODO\b/.test(value)) errors.push(`${label}: contains TODO`);
   if (/\bnoindex\b/i.test(value)) errors.push(`${label}: contains noindex`);
-  if (value.includes(' | Lumi')) errors.push(`${label}: title contains " | Lumi" suffix`);
+  if (value.includes(' | Lumi') && !brandSuffixExempt.has(label)) {
+    errors.push(`${label}: title contains " | Lumi" suffix`);
+  }
 }
 
 function englishOverlapRatio(enMap, locMap, ignoreKeys = new Set()) {
@@ -83,7 +92,9 @@ for (const loc of locales) {
   if (loc.id !== 'en') {
     const overlap = englishOverlapRatio(uiEnFlat, flat, new Set(['footer.copyright']));
     if (overlap > 0.25) {
-      errors.push(`ui/${loc.id}.json: high untranslated English overlap (${(overlap * 100).toFixed(1)}%)`);
+      errors.push(
+        `ui/${loc.id}.json: high untranslated English overlap (${(overlap * 100).toFixed(1)}%)`,
+      );
     }
   }
 }
@@ -158,7 +169,9 @@ for (const app of apps) {
   const enUiKeys = Object.keys(enData.ui ?? {});
   const enFlat = flatten(enData);
 
-  for (const file of readdirSync(locDir).filter((f) => f.endsWith('.json')).sort()) {
+  for (const file of readdirSync(locDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()) {
     const lang = file.slice(0, -5);
     if (!perLocaleCounts.has(lang)) {
       errors.push(`apps/${app}/locales/${file}: unknown locale id`);
