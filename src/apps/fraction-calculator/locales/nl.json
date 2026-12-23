@@ -1,0 +1,66 @@
+{
+  "name": "Breuken rekenmachine",
+  "title": "Breuken vereenvoudigen, optellen en omzetten",
+  "summary": "Vereenvoudig breuken met de ggd, zet gemengde getallen om en reken exact.",
+  "description": "Vereenvoudig breuken zo ver mogelijk, zet oneigenlijke breuken om in gemengde getallen, bekijk decimaal en procent en reken exact met plus, min, keer en delen.",
+  "keywords": "breuken rekenmachine breuken vereenvoudigen gemengd getal oneigenlijke breuk ggd kgv breuken optellen breuk naar decimaal procent",
+  "steps": [
+    "Kies de modus Vereenvoudigen en omzetten of de modus Optellen / Aftrekken / Vermenigvuldigen / Delen.",
+    "Vul een teller, noemer en eventueel een geheel getal in, of kies een snel voorbeeld.",
+    "Bekijk de vereenvoudigde breuk, het gemengde getal, het decimale getal, het percentage, de ggd en de uitwerking stap voor stap en kopieer de samenvatting."
+  ],
+  "example": "Bij het vereenvoudigen van 48/64 deel je teller en noemer door ggd = 16, wat 3/4 geeft (0,75 of 75%). Het omzetten van 17/6 levert het gemengde getal 2 5/6 op. Bij 3/4 + 5/6 gebruik je kgv = 12: 9/12 + 10/12 = 19/12 = 1 7/12.",
+  "faqs": [
+    {
+      "q": "Hoe blijft het rekenen met breuken in deze rekenmachine exact?",
+      "a": "Alle vereenvoudigingen en berekeningen met breuken gebruiken exacte gehele getallen (BigInt) tot ±1.000.000.000.000, zodat er geen afrondingsfouten door drijvende komma ontstaan. Decimale waarden en percentages worden afgerond op 6 decimalen. Negatieve gemengde getallen zoals -2 1/3 worden correct omgezet in -7/3."
+    },
+    {
+      "q": "Wanneer kun je een breuk als gemengd getal schrijven?",
+      "a": "Een oneigenlijke breuk waarvan de teller, zonder minteken, groter is dan de noemer, en die geen geheel getal is, kun je als gemengd getal schrijven. Bijvoorbeeld: 17 ÷ 6 = 2 rest 5, dus 17/6 = 2 5/6."
+    },
+    {
+      "q": "Wat is het verschil tussen de ggd en de kleinste gemene noemer?",
+      "a": "De grootste gemene deler (ggd) is het grootste gehele getal waardoor je zowel de teller als de noemer kunt delen; die gebruik je om een breuk te vereenvoudigen. De kleinste gemene noemer (het kgv van de noemers) is de kleinste gezamenlijke noemer, die je nodig hebt om twee breuken op te tellen of af te trekken."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Rekenmodus",
+    "modeSimplify": "Vereenvoudigen en omzetten",
+    "modeArithmetic": "Optellen / Aftrekken / Vermenigvuldigen / Delen",
+    "presetsLabel": "Snelle voorbeelden",
+    "inputFraction": "Breuk",
+    "fractionA": "Breuk A",
+    "fractionB": "Breuk B",
+    "wholeOptional": "Geheel getal (optioneel)",
+    "wholePlaceholder": "0",
+    "numerator": "Teller",
+    "denominator": "Noemer",
+    "operator": "Bewerking",
+    "opAdd": "+ Optellen",
+    "opSub": "− Aftrekken",
+    "opMul": "× Vermenigvuldigen",
+    "opDiv": "÷ Delen",
+    "resultHeading": "Resultaat",
+    "simplifiedFraction": "Vereenvoudigde breuk",
+    "mixedNumber": "Gemengd getal",
+    "decimal": "Decimaal getal",
+    "percentage": "Percentage",
+    "gcdLabel": "Grootste gemene deler (ggd)",
+    "lcdLabel": "Kleinste gemene noemer (kgv)",
+    "stepsHeading": "Stap voor stap",
+    "stepConvertMixed": "Zet het gemengde getal {raw} om in de oneigenlijke breuk {frac}.",
+    "stepSimplifyGcd": "Deel de teller en noemer van {raw} door ggd = {gcd} om {reduced} te krijgen.",
+    "stepAlreadyReduced": "{raw} kan niet verder worden vereenvoudigd (ggd = 1).",
+    "stepToMixed": "Zet de oneigenlijke breuk {reduced} om in het gemengde getal {mixed}.",
+    "stepCommonDen": "Schrijf {a} en {b} met de gemeenschappelijke noemer kgv = {lcd}: {scaledA} {op} {scaledB} = {raw}.",
+    "stepMultiply": "Vermenigvuldig de tellers en de noemers: {a} × {b} = {raw}.",
+    "stepDivide": "Vermenigvuldig met het omgekeerde van {b}: {a} × {recip} = {raw}.",
+    "stepIntegerNote": "De vereenvoudigde waarde is gelijk aan het gehele getal {reduced}.",
+    "errorInvalidInteger": "Voer geldige gehele getallen in tot ±1.000.000.000.000.",
+    "errorZeroDen": "De noemer mag niet 0 zijn.",
+    "errorDivZero": "Delen door nul kan niet.",
+    "errorOverflow": "Het resultaat overschrijdt de limiet van 1.000.000.000.000.",
+    "errorMixedSign": "Zet bij een gemengd getal het minteken voor het gehele getal, niet in de breuk."
+  }
+}

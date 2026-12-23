@@ -1,0 +1,45 @@
+{
+  "name": "Sombra de texto CSS e efeito neon",
+  "title": "Gerador de text-shadow CSS e texto neon com prévia ao vivo",
+  "summary": "Combine camadas de sombra de texto ou efeito neon em CSS e copie a regra.",
+  "description": "Crie sombras de texto e efeitos neon em CSS com várias camadas e prévia ao vivo. Ajuste deslocamento, desfoque, opacidade e cores e copie o código CSS ou o link.",
+  "keywords": "css text-shadow sombra de texto efeito neon gerador tipografia camadas design",
+  "steps": [
+    "Escolha uma predefinição (Suave, Brilho neon, Retrô marcado ou Extrusão 3D) ou edite o texto da prévia e as cores.",
+    "Adicione até 6 camadas de sombra e ajuste em cada uma o deslocamento horizontal, o deslocamento vertical, o raio de desfoque, a opacidade e a cor.",
+    "Copie a regra CSS text-shadow gerada ou compartilhe sua configuração exata com um link de configurações."
+  ],
+  "example": "Ao empilhar duas camadas sem deslocamento (desfoque de 6 px em #ffffff com 95% de opacidade e desfoque de 18 px em #22d3ee com 85% de opacidade), o resultado é: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Como fazer efeito neon com text-shadow no CSS?",
+      "a": "O brilho neon empilha várias camadas de sombra sem deslocamento (0px na horizontal, 0px na vertical) com raios de desfoque crescentes: um núcleo interno claro seguido de halos mais largos e saturados."
+    },
+    {
+      "q": "Quantas camadas de sombra posso adicionar e compartilhar?",
+      "a": "Você pode combinar até 6 camadas independentes. Ao clicar em “Copiar link de configurações”, a cor do texto, a cor de fundo e todas as camadas são codificadas no fragmento da URL depois do #, sem enviar dados a nenhum servidor."
+    }
+  ],
+  "ui": {
+    "presets": "Predefinições",
+    "presetSoft": "Suave",
+    "presetNeon": "Brilho neon",
+    "presetRetro": "Retrô marcado",
+    "presetExtrude": "Extrusão 3D",
+    "previewText": "Texto da prévia",
+    "defaultPreviewText": "BRILHO NEON",
+    "textColor": "Cor do texto",
+    "bgColor": "Fundo",
+    "layers": "Camadas de sombra",
+    "layer": "Camada",
+    "addLayer": "Adicionar camada",
+    "removeLayer": "Remover camada",
+    "x": "Deslocamento horizontal",
+    "y": "Deslocamento vertical",
+    "blur": "Raio de desfoque",
+    "alpha": "Opacidade",
+    "layerColor": "Cor da camada",
+    "invalidLink": "Link de configurações inválido. Exibindo os valores padrão.",
+    "copyCss": "Copiar CSS"
+  }
+}

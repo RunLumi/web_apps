@@ -1,0 +1,45 @@
+{
+  "name": "Markdown 轉乾淨 HTML",
+  "title": "Markdown 轉 HTML 線上轉換器：產出乾淨、防 XSS 的原始碼",
+  "summary": "安全地預覽 Markdown，匯出乾淨的語意化 HTML。",
+  "description": "撰寫或貼上 Markdown，就能即時預覽標題、任務清單、程式碼區塊與 GFM 表格的呈現效果，確認後複製或下載乾淨的 HTML 原始碼。內文中的原始指令碼標籤會經過跳脫處理，不會在頁面上執行；連結則只保留安全的通訊協定與相對路徑。適合整理技術文件、部落格文章與專案說明。",
+  "keywords": "markdown轉html 線上轉換器 即時預覽 md轉html gfm表格 任務清單 匯出html 防xss",
+  "steps": [
+    "貼上或撰寫最多 500,000 個字元的 Markdown，可包含標題、清單、程式碼區塊與 GFM 管線表格。",
+    "選擇是否為標題加上 slug ID，或將輸出內容包成獨立的 HTML5 文件。",
+    "檢視即時算繪預覽或 HTML 原始碼，接著複製標記或下載 .html 檔案。"
+  ],
+  "example": "啟用標題 ID 時，輸入「# Release Notes」，接著輸入「Ship **safe** [docs](https://runlumi.app).」，會輸出 <h1 id=\"release-notes\">Release Notes</h1> 與 <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p>（1 個標題、5 個單字）。",
+  "faqs": [
+    {
+      "q": "原始 HTML 標籤和不安全的連結會如何處理？",
+      "a": "Markdown 文字中的所有原始 HTML 字元（&、<、>、引號）都會跳脫為實體，因此 <script>、<iframe> 或 onerror 屬性無法執行。連結與圖片只允許 https://、http://、mailto:、# 片段，以及以 / 開頭的相對路徑；javascript:、data: 和 vbscript: 網址會被移除。"
+    },
+    {
+      "q": "支援哪些 Markdown 與 GFM 語法？",
+      "a": "支援標題（# 到 ######，可選擇加上 slug ID）、粗體、斜體、刪除線、行內程式碼、圍欄程式碼區塊、引言區塊、有序與無序清單、GFM 任務清單（- [x] 和 - [ ]）、可設定欄位對齊的管線表格，以及水平分隔線。"
+    },
+    {
+      "q": "我的 Markdown 會離開這個瀏覽器分頁嗎？",
+      "a": "不會。剖析、安全的 AST 預覽算繪與 HTML 匯出都在您的瀏覽器本機執行。您的 Markdown 絕不會傳送到伺服器、不會儲存，也不會加到網頁網址中。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown 原始內容",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "placeholder": "# 標題\n\n在這裡撰寫 **Markdown**……",
+    "headingIds": "為標題加上 id 屬性",
+    "fullDocument": "包成獨立的 HTML5 文件",
+    "outputHeading": "HTML 輸出",
+    "previewTab": "算繪預覽",
+    "htmlTab": "HTML 原始碼",
+    "headings": "個標題",
+    "words": "個單字",
+    "bytes": "位元組",
+    "emptyPrompt": "撰寫或貼上 Markdown，即可預覽並匯出乾淨的 HTML。",
+    "errorLimit": "輸入內容超過 500,000 個字元的上限。",
+    "sample": "# 專案簡介\n\n使用 [Lumi](https://runlumi.app) 撰寫**簡潔**又*易讀*的筆記。\n\n- [x] 跳脫原始 HTML\n- [ ] 匯出獨立的 `.html`\n\n```ts\nconst safe = true;\n```\n\n| 功能 | 狀態 |\n| :--- | :---: |\n| 表格 | 就緒 |\n| 連結 | 已過濾 |"
+  }
+}

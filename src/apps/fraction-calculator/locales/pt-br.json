@@ -1,0 +1,66 @@
+{
+  "name": "Calculadora de frações",
+  "title": "Calculadora de frações: simplificar e converter em misto",
+  "summary": "Simplifique frações pelo MDC, converta números mistos e faça contas exatas.",
+  "description": "Simplifique frações, converta fração imprópria em número misto, veja o valor em decimal e porcentagem e some, subtraia, multiplique ou divida com exatidão.",
+  "keywords": "calculadora de frações simplificar fração número misto fração imprópria mdc mmc soma de frações fração em decimal porcentagem",
+  "steps": [
+    "Escolha o modo Simplificar e converter ou o modo Somar / Subtrair / Multiplicar / Dividir.",
+    "Digite o numerador, o denominador e, se quiser, a parte inteira, ou escolha um exemplo rápido.",
+    "Confira a fração simplificada, o número misto, o decimal, a porcentagem, o MDC e o passo a passo, depois copie o resumo."
+  ],
+  "example": "Para simplificar 48/64, divide-se o numerador e o denominador pelo MDC = 16, o que dá 3/4 (0,75 ou 75%). Converter 17/6 resulta no número misto 2 5/6. Para somar 3/4 + 5/6, usa-se o MMC = 12: 9/12 + 10/12 = 19/12 = 1 7/12.",
+  "faqs": [
+    {
+      "q": "Como esta calculadora mantém as contas com frações exatas?",
+      "a": "Todas as simplificações e operações com frações usam aritmética inteira exata com BigInt até ±1.000.000.000.000, sem erros de arredondamento de ponto flutuante. Os valores em decimal e porcentagem são arredondados para 6 casas decimais. Números mistos negativos, como -2 1/3, são convertidos corretamente em -7/3."
+    },
+    {
+      "q": "Quando uma fração pode virar número misto?",
+      "a": "Uma fração imprópria cujo numerador, em valor absoluto, é maior que o denominador, e que não é um número inteiro, pode ser escrita como número misto. Por exemplo, 17 ÷ 6 = 2 com resto 5, então 17/6 = 2 5/6."
+    },
+    {
+      "q": "Qual é a diferença entre o MDC e o mínimo denominador comum?",
+      "a": "O máximo divisor comum (MDC) é o maior número inteiro que divide o numerador e o denominador, usado para simplificar uma fração. O mínimo denominador comum (o MMC dos denominadores) é o menor denominador compartilhado, usado para somar ou subtrair duas frações."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo da calculadora",
+    "modeSimplify": "Simplificar e converter",
+    "modeArithmetic": "Somar / Subtrair / Multiplicar / Dividir",
+    "presetsLabel": "Exemplos rápidos",
+    "inputFraction": "Fração",
+    "fractionA": "Fração A",
+    "fractionB": "Fração B",
+    "wholeOptional": "Inteiro (opcional)",
+    "wholePlaceholder": "0",
+    "numerator": "Numerador",
+    "denominator": "Denominador",
+    "operator": "Operação",
+    "opAdd": "+ Somar",
+    "opSub": "− Subtrair",
+    "opMul": "× Multiplicar",
+    "opDiv": "÷ Dividir",
+    "resultHeading": "Resultado",
+    "simplifiedFraction": "Fração simplificada",
+    "mixedNumber": "Número misto",
+    "decimal": "Decimal",
+    "percentage": "Porcentagem",
+    "gcdLabel": "Máximo divisor comum (MDC)",
+    "lcdLabel": "Mínimo denominador comum (MMC)",
+    "stepsHeading": "Passo a passo",
+    "stepConvertMixed": "Converta o número misto {raw} na fração imprópria {frac}.",
+    "stepSimplifyGcd": "Divida o numerador e o denominador de {raw} pelo MDC = {gcd} para obter {reduced}.",
+    "stepAlreadyReduced": "{raw} já está na forma irredutível (MDC = 1).",
+    "stepToMixed": "Converta a fração imprópria {reduced} no número misto {mixed}.",
+    "stepCommonDen": "Reescreva {a} e {b} com o denominador comum MMC = {lcd}: {scaledA} {op} {scaledB} = {raw}.",
+    "stepMultiply": "Multiplique os numeradores e os denominadores: {a} × {b} = {raw}.",
+    "stepDivide": "Multiplique pelo inverso de {b}: {a} × {recip} = {raw}.",
+    "stepIntegerNote": "O valor simplificado é igual ao número inteiro {reduced}.",
+    "errorInvalidInteger": "Digite números inteiros válidos de até ±1.000.000.000.000.",
+    "errorZeroDen": "O denominador não pode ser 0.",
+    "errorDivZero": "Não é possível dividir por zero.",
+    "errorOverflow": "O resultado ultrapassa o limite de 1.000.000.000.000.",
+    "errorMixedSign": "Em um número misto, coloque o sinal de menos na parte inteira, não na fração."
+  }
+}

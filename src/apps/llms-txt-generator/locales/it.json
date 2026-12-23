@@ -1,0 +1,65 @@
+{
+  "name": "Formattatore di file llms.txt",
+  "title": "Generatore llms.txt: crea e valida il file del tuo sito",
+  "summary": "Organizza il riepilogo del sito, la documentazione e i link facoltativi in un file llms.txt ordinato.",
+  "description": "Crea, valida o riformatta un indice llms.txt in Markdown per crawler IA e modelli linguistici. Controlla gli URL, lascia Optional in fondo e scaricalo.",
+  "keywords": "generatore llms.txt creare file markdown ia seo sito web indice crawler documentazione",
+  "steps": [
+    "Inserisci il nome del sito, un breve riepilogo in un blocco di citazione e il contesto utile ai modelli linguistici.",
+    "Aggiungi sezioni di link con titoli, URL https:// e descrizioni facoltative, oppure importa un llms.txt esistente per ripulirlo.",
+    "Controlla gli avvisi di convalida, verifica che le sezioni Optional compaiano per ultime, poi copia o scarica llms.txt."
+  ],
+  "example": "Con il nome del sito \"Acme Docs\", il riepilogo \"Developer guides for Acme API.\", una sezione Docs con un link \"Quickstart\" a https://acme.dev/docs descritto come \"5-minute setup\" e una seconda sezione chiamata \"Optional\" (contrassegnata come facoltativa) con un link \"Changelog\" a https://acme.dev/changelog si ottengono 2 sezioni, 2 link e 165 byte, con Optional all’ultimo posto.",
+  "faqs": [
+    {
+      "q": "Che cos’è llms.txt e dove va pubblicato?",
+      "a": "llms.txt è un indice in Markdown collocato nella radice del sito web (/llms.txt) che offre ad assistenti IA e modelli linguistici una mappa concisa della documentazione e delle pagine più utili."
+    },
+    {
+      "q": "Perché il formattatore sposta le sezioni Optional alla fine?",
+      "a": "Secondo la convenzione llms.txt, i link di una sezione Optional possono essere saltati quando un client IA ha bisogno di una finestra di contesto più breve, quindi metterli per ultimi mantiene prioritaria la documentazione principale."
+    },
+    {
+      "q": "Posso ripulire un file llms.txt esistente?",
+      "a": "Sì. Usa Importa llms.txt per incollare un file esistente nell’editor, individuare URL non funzionanti o sezioni vuote, sistemare le interruzioni di riga ed esportare il Markdown ripulito."
+    }
+  ],
+  "ui": {
+    "editorHeading": "Struttura del sito web",
+    "clear": "Svuota",
+    "loadExample": "Carica esempio",
+    "importToggle": "Importa llms.txt",
+    "closeImport": "Chiudi importazione",
+    "importLabel": "Incolla un llms.txt esistente",
+    "importPlaceholder": "# Il mio sito\n\n> Breve riepilogo\n\n## Documentazione\n\n- [Guida](https://example.com/docs): Primi passi",
+    "importApply": "Carica nell’editor",
+    "siteName": "Nome del sito",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "Riepilogo",
+    "summaryPlaceholder": "Panoramica in una frase, formattata come blocco di citazione Markdown",
+    "details": "Dettagli aggiuntivi",
+    "detailsPlaceholder": "Note o contesto facoltativi per i modelli linguistici",
+    "sectionsHeading": "Sezioni",
+    "addSection": "Aggiungi sezione",
+    "removeSection": "Rimuovi sezione",
+    "sectionTitle": "Intestazione della sezione",
+    "sectionTitlePlaceholder": "Documentazione",
+    "optionalSection": "Sezione Optional (messa per ultima)",
+    "addLink": "Aggiungi link",
+    "removeLink": "Rimuovi link",
+    "linkTitle": "Titolo del link",
+    "linkTitlePlaceholder": "Guida rapida",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "Descrizione",
+    "linkDescriptionPlaceholder": "Breve nota su cosa tratta questa pagina",
+    "outputHeading": "llms.txt generato",
+    "sectionsCount": "sezioni",
+    "linksCount": "link",
+    "bytesUnit": "byte",
+    "emptyOutput": "Aggiungi il nome del sito o una sezione per vedere l’anteprima di llms.txt.",
+    "issueMissingTitle": "Aggiungi il nome del sito per l’intestazione H1 obbligatoria (# Nome del sito).",
+    "issueInvalidUrl": "URL non valido (deve iniziare con http:// o https://)",
+    "issueEmptySection": "La sezione non contiene link validi"
+  }
+}

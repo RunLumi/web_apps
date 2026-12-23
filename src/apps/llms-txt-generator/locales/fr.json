@@ -1,0 +1,65 @@
+{
+  "name": "Mise en forme de fichier llms.txt",
+  "title": "Générateur llms.txt\u00a0: créer et valider votre fichier",
+  "summary": "Organisez la présentation de votre site, sa documentation et ses liens facultatifs dans un fichier llms.txt propre.",
+  "description": "Créez, validez ou remettez en forme un index Markdown llms.txt pour les robots d’IA. Vérifiez les URL, placez Optional à la fin et téléchargez le fichier.",
+  "keywords": "générateur llms.txt créer fichier markdown ia référencement site web index robots documentation",
+  "steps": [
+    "Saisissez le nom de votre site, un court résumé en bloc de citation et le contexte utile aux modèles de langage.",
+    "Ajoutez des sections de liens avec des titres, des URL en https:// et des descriptions facultatives, ou importez un fichier llms.txt existant pour le nettoyer.",
+    "Examinez les avertissements de validation, vérifiez que les sections Optional figurent en dernier, puis copiez ou téléchargez llms.txt."
+  ],
+  "example": "Avec le nom de site \"Acme Docs\", le résumé \"Developer guides for Acme API.\", une section Docs contenant un lien \"Quickstart\" vers https://acme.dev/docs décrit par \"5-minute setup\", et une deuxième section nommée \"Optional\" (marquée comme facultative) contenant un lien \"Changelog\" vers https://acme.dev/changelog, on obtient 2 sections, 2 liens et 165 octets, avec Optional placée en dernier.",
+  "faqs": [
+    {
+      "q": "Qu’est-ce que llms.txt et où faut-il héberger ce fichier\u00a0?",
+      "a": "llms.txt est un index au format Markdown placé à la racine de votre site web (/llms.txt), qui donne aux assistants d’IA et aux modèles de langage un plan concis de vos pages et de votre documentation les plus utiles."
+    },
+    {
+      "q": "Pourquoi l’outil déplace-t-il les sections Optional à la fin\u00a0?",
+      "a": "Selon la convention llms.txt, les liens d’une section Optional peuvent être ignorés lorsqu’un client d’IA a besoin d’un contexte plus court\u00a0; les placer en dernier laisse donc la priorité à la documentation essentielle."
+    },
+    {
+      "q": "Puis-je nettoyer un fichier llms.txt existant\u00a0?",
+      "a": "Oui. Utilisez «\u00a0Importer llms.txt\u00a0» pour coller un fichier existant dans l’éditeur, repérer les URL défectueuses ou les sections vides, assainir les sauts de ligne et exporter le Markdown nettoyé."
+    }
+  ],
+  "ui": {
+    "editorHeading": "Structure du site web",
+    "clear": "Effacer",
+    "loadExample": "Charger l’exemple",
+    "importToggle": "Importer llms.txt",
+    "closeImport": "Fermer l’importation",
+    "importLabel": "Collez un fichier llms.txt existant",
+    "importPlaceholder": "# Mon site\n\n> Résumé court\n\n## Documentation\n\n- [Guide](https://example.com/docs): Premiers pas",
+    "importApply": "Charger dans l’éditeur",
+    "siteName": "Nom du site",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "Résumé",
+    "summaryPlaceholder": "Présentation en une phrase, mise en forme comme un bloc de citation Markdown",
+    "details": "Informations complémentaires",
+    "detailsPlaceholder": "Notes ou contexte facultatifs pour les modèles de langage",
+    "sectionsHeading": "Sections",
+    "addSection": "Ajouter une section",
+    "removeSection": "Supprimer la section",
+    "sectionTitle": "Titre de la section",
+    "sectionTitlePlaceholder": "Documentation",
+    "optionalSection": "Section Optional (placée en dernier)",
+    "addLink": "Ajouter un lien",
+    "removeLink": "Supprimer le lien",
+    "linkTitle": "Titre du lien",
+    "linkTitlePlaceholder": "Démarrage rapide",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "Description",
+    "linkDescriptionPlaceholder": "Brève note sur le contenu de cette page",
+    "outputHeading": "Fichier llms.txt généré",
+    "sectionsCount": "sections",
+    "linksCount": "liens",
+    "bytesUnit": "octets",
+    "emptyOutput": "Ajoutez un nom de site ou une section pour prévisualiser llms.txt.",
+    "issueMissingTitle": "Ajoutez un nom de site pour le titre H1 obligatoire (# Nom du site).",
+    "issueInvalidUrl": "URL non valide (elle doit commencer par http:// ou https://)",
+    "issueEmptySection": "La section ne contient aucun lien valide"
+  }
+}

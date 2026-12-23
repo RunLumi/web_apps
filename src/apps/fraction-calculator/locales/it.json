@@ -1,0 +1,66 @@
+{
+  "name": "Calcolatrice di frazioni",
+  "title": "Calcolatrice frazioni: semplificare e fare le operazioni",
+  "summary": "Riduci le frazioni con l'MCD, converti i numeri misti e calcola in modo esatto.",
+  "description": "Semplifica le frazioni ai minimi termini, passa da frazione impropria a numero misto, ottieni decimale e percentuale ed esegui le quattro operazioni.",
+  "keywords": "calcolatrice frazioni semplificare frazioni minimi termini numero misto frazione impropria mcd mcm somma di frazioni decimale percentuale",
+  "steps": [
+    "Scegli la modalità Semplifica e converti oppure Somma / Sottrai / Moltiplica / Dividi.",
+    "Inserisci numeratore, denominatore e, se serve, la parte intera, oppure scegli un esempio rapido.",
+    "Controlla la frazione semplificata, il numero misto, il decimale, la percentuale, l'MCD e lo svolgimento passo passo, poi copia il riepilogo."
+  ],
+  "example": "Per semplificare 48/64 si dividono entrambi i termini per MCD = 16, ottenendo 3/4 (0,75 o 75%). La conversione di 17/6 dà il numero misto 2 5/6. Per sommare 3/4 + 5/6 si usa mcm = 12: 9/12 + 10/12 = 19/12 = 1 7/12.",
+  "faqs": [
+    {
+      "q": "Come fa questa calcolatrice a mantenere esatti i calcoli con le frazioni?",
+      "a": "Tutte le semplificazioni e le operazioni con le frazioni usano l'aritmetica intera esatta con BigInt fino a ±1.000.000.000.000, evitando gli errori di arrotondamento in virgola mobile. I valori decimali e percentuali sono arrotondati a 6 cifre decimali. I numeri misti negativi, come -2 1/3, vengono convertiti correttamente in -7/3."
+    },
+    {
+      "q": "Quando una frazione si può trasformare in numero misto?",
+      "a": "Una frazione impropria il cui numeratore, in valore assoluto, è maggiore del denominatore, e che non corrisponde a un numero intero, si può scrivere come numero misto. Per esempio, 17 ÷ 6 = 2 con resto 5, quindi 17/6 = 2 5/6."
+    },
+    {
+      "q": "Qual è la differenza tra MCD e minimo comune denominatore?",
+      "a": "Il massimo comun divisore (MCD) è il più grande numero intero che divide sia il numeratore sia il denominatore e serve a semplificare una frazione. Il minimo comune denominatore (l'mcm dei denominatori) è il più piccolo denominatore condiviso, usato per sommare o sottrarre due frazioni."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modalità di calcolo",
+    "modeSimplify": "Semplifica e converti",
+    "modeArithmetic": "Somma / Sottrai / Moltiplica / Dividi",
+    "presetsLabel": "Esempi rapidi",
+    "inputFraction": "Frazione",
+    "fractionA": "Frazione A",
+    "fractionB": "Frazione B",
+    "wholeOptional": "Parte intera (facoltativa)",
+    "wholePlaceholder": "0",
+    "numerator": "Numeratore",
+    "denominator": "Denominatore",
+    "operator": "Operazione",
+    "opAdd": "+ Somma",
+    "opSub": "− Sottrai",
+    "opMul": "× Moltiplica",
+    "opDiv": "÷ Dividi",
+    "resultHeading": "Risultato",
+    "simplifiedFraction": "Frazione semplificata",
+    "mixedNumber": "Numero misto",
+    "decimal": "Numero decimale",
+    "percentage": "Percentuale",
+    "gcdLabel": "Massimo comun divisore (MCD)",
+    "lcdLabel": "Minimo comune denominatore (mcm)",
+    "stepsHeading": "Passo passo",
+    "stepConvertMixed": "Trasforma il numero misto {raw} nella frazione impropria {frac}.",
+    "stepSimplifyGcd": "Dividi numeratore e denominatore di {raw} per MCD = {gcd} per ottenere {reduced}.",
+    "stepAlreadyReduced": "{raw} è già ridotta ai minimi termini (MCD = 1).",
+    "stepToMixed": "Trasforma la frazione impropria {reduced} nel numero misto {mixed}.",
+    "stepCommonDen": "Riscrivi {a} e {b} con il denominatore comune mcm = {lcd}: {scaledA} {op} {scaledB} = {raw}.",
+    "stepMultiply": "Moltiplica i numeratori tra loro e i denominatori tra loro: {a} × {b} = {raw}.",
+    "stepDivide": "Moltiplica per il reciproco di {b}: {a} × {recip} = {raw}.",
+    "stepIntegerNote": "Il valore semplificato è uguale al numero intero {reduced}.",
+    "errorInvalidInteger": "Inserisci numeri interi validi fino a ±1.000.000.000.000.",
+    "errorZeroDen": "Il denominatore non può essere 0.",
+    "errorDivZero": "Non si può dividere per zero.",
+    "errorOverflow": "Il risultato supera il limite di 1.000.000.000.000.",
+    "errorMixedSign": "In un numero misto, metti il segno meno sulla parte intera, non sulla frazione."
+  }
+}

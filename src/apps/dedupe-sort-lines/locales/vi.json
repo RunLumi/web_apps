@@ -1,8 +1,8 @@
 {
   "name": "Lọc dòng trùng & sắp xếp danh sách",
-  "title": "Xóa dòng trùng lặp và sắp xếp danh sách theo bảng chữ cái trên trình duyệt",
+  "title": "Xóa dòng trùng lặp và sắp xếp danh sách trên trình duyệt",
   "summary": "Lọc bỏ dòng trùng, cắt khoảng trắng thừa, bỏ dòng trống và sắp xếp theo chữ cái, số hoặc độ dài.",
-  "description": "Làm sạch danh sách văn bản ngay trên trình duyệt: xóa các dòng trùng lặp, loại bỏ khoảng trắng đầu cuối, ẩn dòng trống, thống kê tần suất lặp và sắp xếp theo thứ tự mong muốn.",
+  "description": "Làm sạch danh sách văn bản trên trình duyệt: xóa dòng trùng lặp, bỏ khoảng trắng thừa và dòng trống, đếm số lần lặp và sắp xếp theo chữ cái, số hoặc độ dài.",
   "keywords": "xoa dong trung lap loc dong trung sap xep danh sach bang chu cai lam sach van ban",
   "steps": [
     "Dán hoặc nhập danh sách các dòng văn bản (tối đa 1.000.000 ký tự hoặc 100.000 dòng).",

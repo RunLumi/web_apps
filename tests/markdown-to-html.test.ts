@@ -29,6 +29,41 @@ test('duplicate non-Latin headings still get unique ids', () => {
   assert.ok(res.html.includes('<h2 id="시작-1">'), res.html);
 });
 
+test('link and image titles stay out of the URL and become title attributes', () => {
+  const link = toHtml('[docs](https://runlumi.app "Lumi home")');
+  assert.ok(
+    link.html.includes(
+      '<a href="https://runlumi.app" title="Lumi home" rel="noopener noreferrer">docs</a>',
+    ),
+    link.html,
+  );
+  const single = toHtml("[docs](/docs/start 'Start here')");
+  assert.ok(single.html.includes('<a href="/docs/start" title="Start here">docs</a>'), single.html);
+  const angled = toHtml('[docs](<mailto:a@b.co> (Mail))');
+  assert.ok(angled.html.includes('<a href="mailto:a@b.co" title="Mail">docs</a>'), angled.html);
+  const image = toHtml('![Logo](https://runlumi.app/logo.png "Lumi logo")');
+  assert.ok(
+    image.html.includes('<img src="https://runlumi.app/logo.png" alt="Logo" title="Lumi logo">'),
+    image.html,
+  );
+});
+
+test('a link title cannot carry an unsafe URL or turn plain text into a broken link', () => {
+  const unsafe = toHtml('[click](javascript:alert(1) "x")');
+  assert.ok(!unsafe.html.includes('<a '), unsafe.html);
+  assert.ok(unsafe.html.includes('click'), unsafe.html);
+  const notATitle = toHtml('[docs](https://runlumi.app see here)');
+  assert.ok(!notATitle.html.includes('<a '), notATitle.html);
+  assert.ok(notATitle.html.includes('docs'), notATitle.html);
+});
+
+test('heading ids stay unique when a suffixed id matches a later heading', () => {
+  const res = toHtml('# Intro\n\n## Intro 1\n\n## Intro', { headingIds: true });
+  assert.ok(res.html.includes('<h1 id="intro">Intro</h1>'), res.html);
+  assert.ok(res.html.includes('<h2 id="intro-1">Intro 1</h2>'), res.html);
+  assert.ok(res.html.includes('<h2 id="intro-2">Intro</h2>'), res.html);
+});
+
 test('relative links cannot point at another host', () => {
   assert.equal(sanitizeUrl('/docs/start'), '/docs/start');
   assert.equal(sanitizeUrl('//evil.example/path'), null);

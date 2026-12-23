@@ -1,0 +1,45 @@
+{
+  "name": "Markdown 转干净 HTML",
+  "title": "Markdown 转 HTML 在线工具：生成干净、防 XSS 的代码",
+  "summary": "安全预览 Markdown，导出干净的语义化 HTML。",
+  "description": "输入或粘贴 Markdown，即可实时预览标题、任务列表、代码块和 GFM 表格的渲染效果，确认无误后复制或下载干净的 HTML 代码。文本中的原始脚本标签会被转义处理，不会在页面中执行；链接仅保留安全的协议和相对路径。适合撰写文档、博客文章和项目说明。",
+  "keywords": "markdown转html 在线转换器 实时预览 md转html gfm表格 任务列表 导出html 防xss",
+  "steps": [
+    "粘贴或编写最多 500,000 个字符的 Markdown，可包含标题、列表、代码块和 GFM 管道表格。",
+    "选择是否为标题添加 slug ID，或将输出内容包装成独立的 HTML5 文档。",
+    "查看实时渲染预览或 HTML 源代码，然后复制标记代码或下载 .html 文件。"
+  ],
+  "example": "启用标题 ID 后，输入“# Release Notes”，再输入“Ship **safe** [docs](https://runlumi.app).”，会输出 <h1 id=\"release-notes\">Release Notes</h1> 和 <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p>（1 个标题，5 个单词）。",
+  "faqs": [
+    {
+      "q": "原始 HTML 标签和不安全链接会如何处理？",
+      "a": "Markdown 文本中的所有原始 HTML 字符（&、<、>、引号）都会转义为实体，因此 <script>、<iframe> 或 onerror 属性无法执行。链接和图片仅允许 https://、http://、mailto:、# 片段以及以 / 开头的相对路径；javascript:、data: 和 vbscript: 网址会被移除。"
+    },
+    {
+      "q": "支持哪些 Markdown 和 GFM 语法？",
+      "a": "支持标题（# 至 ######，可选 slug ID）、加粗、斜体、删除线、行内代码、围栏代码块、引用块、有序和无序列表、GFM 任务列表（- [x] 和 - [ ]）、支持列对齐的管道表格以及分隔线。"
+    },
+    {
+      "q": "我的 Markdown 会离开当前浏览器标签页吗？",
+      "a": "不会。解析、基于 AST 的安全预览渲染和 HTML 导出都在您的浏览器本地运行。您的 Markdown 绝不会发送到服务器、被存储或添加到页面网址中。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown 源文本",
+    "clear": "清空",
+    "loadExample": "加载示例",
+    "placeholder": "# 标题\n\n在此编写 **Markdown**……",
+    "headingIds": "为标题添加 id 属性",
+    "fullDocument": "包装为独立的 HTML5 文档",
+    "outputHeading": "HTML 输出",
+    "previewTab": "渲染预览",
+    "htmlTab": "HTML 源代码",
+    "headings": "个标题",
+    "words": "个单词",
+    "bytes": "字节",
+    "emptyPrompt": "编写或粘贴 Markdown，即可预览并导出干净的 HTML。",
+    "errorLimit": "输入内容超过 500,000 个字符的上限。",
+    "sample": "# 项目简介\n\n使用 [Lumi](https://runlumi.app) 编写**整洁**且*易读*的笔记。\n\n- [x] 转义原始 HTML\n- [ ] 导出独立的 `.html`\n\n```ts\nconst safe = true;\n```\n\n| 功能 | 状态 |\n| :--- | :---: |\n| 表格 | 就绪 |\n| 链接 | 已过滤 |"
+  }
+}
