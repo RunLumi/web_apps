@@ -211,3 +211,11 @@ test('hasMisplacedSign rejects a negative fraction after a positive whole part',
   assert.equal(hasMisplacedSign(0n, -1n, 3n), false);
   assert.equal(hasMisplacedSign(2n, 0n, -3n), false);
 });
+
+test('parseBigIntInput reads the typographic minus sign from copied text', () => {
+  assert.equal(parseBigIntInput('\u22123'), -3n);
+  assert.equal(parseBigIntInput(' \u2212120 '), -120n);
+  assert.equal(parseBigIntInput('\u2212'), null);
+  assert.equal(parseBigIntInput('\u2212\u22123'), null);
+  assert.equal(parseBigIntInput('1\u22123'), null);
+});

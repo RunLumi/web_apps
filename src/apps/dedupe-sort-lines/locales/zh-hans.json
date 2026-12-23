@@ -1,0 +1,52 @@
+{
+  "name": "删除重复行与列表排序",
+  "title": "在线删除重复行并按字母排序文本列表（浏览器内处理）",
+  "summary": "删除重复行、去除首尾空格、删除空行，并按字母、数值或行长度对列表排序。",
+  "description": "整理杂乱的文本列表：删除重复行、去除首尾空格、删除空行、查看重复次数，并按字母、数值或行长度排序。",
+  "keywords": "删除重复行 文本去重 在线去重工具 列表排序 按字母排序 按行长度排序 数值排序 删除空行",
+  "steps": [
+    "粘贴或输入多行列表（最多 1,000,000 个字符或 100,000 行）。",
+    "选择排序方式，并按需开启或关闭删除重复行、区分大小写、去除首尾空格或删除空行。",
+    "查看整理后的列表和重复行汇总，然后复制结果或下载为文本文件。"
+  ],
+  "example": "给定 6 行内容（\"  Apple \"、\"banana\"、\"apple\"、\"\"、\"10 items\"、\"2 items\"），启用去除首尾空格、删除空行以及不区分大小写的 A→Z 自然排序后，工具会删除 1 个空行和 1 个重复行（\"apple\"），最后保留 4 行：\"2 items\"、\"10 items\"、\"Apple\" 和 \"banana\"。",
+  "faqs": [
+    {
+      "q": "开启不区分大小写的去重时，重复行会保留哪一个？",
+      "a": "工具始终保留最先出现的那一行。例如，如果 \"Apple\" 在第 1 行，\"apple\" 在第 3 行，则保留 \"Apple\"，删除后面的 \"apple\"。"
+    },
+    {
+      "q": "A→Z 自然排序和数值排序有什么区别？",
+      "a": "按字母 A→Z 排序采用符合语言习惯的自然排序规则，因此 \"2 items\" 排在 \"10 items\" 之前，带重音符号的字母按您所用语言的顺序排列。数值排序则严格按照每行开头的数字（包括负数和小数）排列，不以数字开头的行排在最后。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "输入内容",
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "placeholder": "每行粘贴一项…",
+    "sortLabel": "排序方式",
+    "sortNone": "保持原始顺序",
+    "sortAsc": "按字母（A → Z）",
+    "sortDesc": "按字母倒序（Z → A）",
+    "sortLengthAsc": "按行长度（从短到长）",
+    "sortLengthDesc": "按行长度（从长到短）",
+    "sortNumericAsc": "数值排序（从小到大）",
+    "sortNumericDesc": "数值排序（从大到小）",
+    "dedupe": "删除重复行",
+    "caseSensitive": "区分大小写",
+    "trimLines": "去除首尾空格",
+    "removeEmpty": "删除空行",
+    "outputHeading": "整理后的列表",
+    "inputLines": "输入行数",
+    "outputLines": "输出行数",
+    "removedDuplicates": "删除的重复行",
+    "removedEmpty": "删除的空行",
+    "emptyPrompt": "粘贴多行列表，即可整理和排序。",
+    "errorLimit": "输入超出限制（最多 1,000,000 个字符或 100,000 行）。",
+    "topDuplicatesHeading": "重复次数最多的行",
+    "duplicateLineCol": "行内容",
+    "duplicateCountCol": "次数",
+    "emptyLineLabel": "（空行）"
+  }
+}

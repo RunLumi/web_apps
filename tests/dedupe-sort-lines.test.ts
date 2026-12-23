@@ -78,6 +78,17 @@ describe('dedupe-sort-lines', () => {
     assert.equal(lenDesc.output, 'longest line\nmedium\nbb\na');
   });
 
+  it('measures line length in visible characters, so an emoji counts as one', () => {
+    const family = '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}';
+    const input = `abcd\n\u{1F600}\u{1F600}\n${family}`;
+
+    const lenAsc = processLines(input, { ...defaults, sort: 'length-asc' });
+    assert.equal(lenAsc.output, `${family}\n\u{1F600}\u{1F600}\nabcd`);
+
+    const lenDesc = processLines(input, { ...defaults, sort: 'length-desc' });
+    assert.equal(lenDesc.output, `abcd\n\u{1F600}\u{1F600}\n${family}`);
+  });
+
   it('handles CRLF normalization, whitespace trimming, and empty line toggles', () => {
     const input = '  foo \r\n\r\n  bar\r\n   \r\nfoo  ';
 

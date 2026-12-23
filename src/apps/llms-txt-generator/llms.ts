@@ -169,6 +169,8 @@ export function validateAndFormatLlmsTxt(doc: LlmsDoc): FormatResult {
       }
 
       if (!url) {
+        // A title or description without a URL cannot become a link. Report it instead of dropping it silently.
+        issues.push({ code: 'invalid-url', detail: title || description });
         continue;
       }
 

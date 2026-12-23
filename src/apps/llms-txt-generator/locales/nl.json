@@ -1,0 +1,65 @@
+{
+  "name": "llms.txt-bestand opmaken",
+  "title": "llms.txt maken en valideren: Markdown-bestand voor je website",
+  "summary": "Zet je sitesamenvatting, documentatie en optionele links in een overzichtelijk llms.txt-bestand.",
+  "description": "Maak, valideer of herformatteer een llms.txt-index in Markdown voor AI-crawlers en taalmodellen. Check URL's, zet optionele secties achteraan en download lokaal.",
+  "keywords": "llms.txt generator llms.txt maken llms.txt valideren markdown ai seo website index crawler documentatie",
+  "steps": [
+    "Vul je sitenaam in, een korte samenvatting als blockquote en eventueel nuttige context voor taalmodellen.",
+    "Voeg linksecties toe met titels, https:// URL's en optionele beschrijvingen, of importeer een bestaand llms.txt-bestand om het op te schonen.",
+    "Bekijk de validatiewaarschuwingen, controleer of optionele secties (Optional) achteraan staan en kopieer of download llms.txt."
+  ],
+  "example": "Met de sitenaam \"Acme Docs\", de samenvatting \"Developer guides for Acme API.\", een Docs-sectie met een link \"Quickstart\" naar https://acme.dev/docs met de beschrijving \"5-minute setup\" en een tweede sectie met de naam \"Optional\" (gemarkeerd als optioneel) met een link \"Changelog\" naar https://acme.dev/changelog krijg je 2 secties, 2 links en 165 bytes, met Optional achteraan.",
+  "faqs": [
+    {
+      "q": "Wat is llms.txt en waar moet ik het hosten?",
+      "a": "llms.txt is een index in Markdown die je in de hoofdmap van je website plaatst (/llms.txt). Het geeft AI-assistenten en taalmodellen een beknopt overzicht van je nuttigste documentatie en pagina's."
+    },
+    {
+      "q": "Waarom zet de tool optionele secties achteraan?",
+      "a": "Volgens de llms.txt-conventie kunnen links in een optionele sectie (Optional) worden overgeslagen wanneer een AI-client een korter contextvenster nodig heeft. Door ze achteraan te zetten, houdt de kerndocumentatie voorrang."
+    },
+    {
+      "q": "Kan ik een bestaand llms.txt-bestand opschonen?",
+      "a": "Ja. Gebruik llms.txt importeren om een bestaand bestand in de editor te plakken, controleer op ongeldige URL's of lege secties, schoon regeleinden op en exporteer de opgeschoonde Markdown."
+    }
+  ],
+  "ui": {
+    "editorHeading": "Structuur van de website",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "importToggle": "llms.txt importeren",
+    "closeImport": "Importeren sluiten",
+    "importLabel": "Plak een bestaand llms.txt-bestand",
+    "importPlaceholder": "# Mijn site\n\n> Korte samenvatting\n\n## Docs\n\n- [Handleiding](https://example.com/docs): Aan de slag",
+    "importApply": "In editor laden",
+    "siteName": "Sitenaam",
+    "siteNamePlaceholder": "Lumi Web Apps",
+    "summary": "Samenvatting",
+    "summaryPlaceholder": "Overzicht in één zin, opgemaakt als Markdown-blockquote",
+    "details": "Extra details",
+    "detailsPlaceholder": "Optionele opmerkingen of context voor taalmodellen",
+    "sectionsHeading": "Secties",
+    "addSection": "Sectie toevoegen",
+    "removeSection": "Sectie verwijderen",
+    "sectionTitle": "Sectiekop",
+    "sectionTitlePlaceholder": "Docs",
+    "optionalSection": "Optionele sectie (achteraan geplaatst)",
+    "addLink": "Link toevoegen",
+    "removeLink": "Link verwijderen",
+    "linkTitle": "Linktitel",
+    "linkTitlePlaceholder": "Snelstartgids",
+    "linkUrl": "URL",
+    "linkUrlPlaceholder": "https://example.com/docs",
+    "linkDescription": "Beschrijving",
+    "linkDescriptionPlaceholder": "Korte notitie over wat deze pagina behandelt",
+    "outputHeading": "Gegenereerde llms.txt",
+    "sectionsCount": "secties",
+    "linksCount": "links",
+    "bytesUnit": "bytes",
+    "emptyOutput": "Voeg een sitenaam of sectie toe om een voorbeeld van llms.txt te zien.",
+    "issueMissingTitle": "Voeg een sitenaam toe voor de verplichte H1-kop (# Sitenaam).",
+    "issueInvalidUrl": "Ongeldige URL (moet beginnen met http:// of https://)",
+    "issueEmptySection": "Sectie heeft geen geldige links"
+  }
+}

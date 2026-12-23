@@ -170,9 +170,10 @@ export function formatMixed(m: MixedNumber): string {
 
 /**
  * Parses an integer string into a bounded BigInt, or returns null when invalid.
+ * Copied text often uses the typographic minus sign (U+2212), so it is read as a hyphen-minus.
  */
 export function parseBigIntInput(raw: string, allowEmptyZero = false): bigint | null {
-  const trimmed = raw.trim();
+  const trimmed = raw.trim().replace(/\u2212/g, '-');
   if (trimmed === '') return allowEmptyZero ? 0n : null;
   if (!/^[+-]?\d+$/.test(trimmed)) return null;
   const value = BigInt(trimmed);

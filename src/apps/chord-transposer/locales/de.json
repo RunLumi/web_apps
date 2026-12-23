@@ -1,0 +1,54 @@
+{
+  "name": "Akkorde transponieren",
+  "title": "Akkorde transponieren: Songs um Halbtöne höher oder tiefer",
+  "summary": "Bring Gitarren- und Klavierakkorde in Sekunden in jede Tonart.",
+  "description": "Akkorde über dem Liedtext und ChordPro-Klammern um Halbtöne transponieren, Kreuze oder Be wählen, Abstände erhalten und sofort den Kapodaster-Bund sehen.",
+  "keywords": "akkorde transponieren tonart ändern gitarrenakkorde lied transponieren halbtöne kapodaster rechner chordpro kreuze be",
+  "steps": [
+    "Füge ein Akkordblatt mit Akkorden über dem Liedtext oder einen ChordPro-Song in das Eingabefeld ein.",
+    "Nutze die Halbton-Schaltflächen oder den Schieberegler (−11 bis +11) und wähle Automatik, Kreuze oder Be.",
+    "Prüfe den Kapodaster-Vorschlag und die Liste der verwendeten Akkorde, dann kopiere oder lade das transponierte Blatt herunter."
+  ],
+  "example": "Werden G, D/F#, Em7 und C um +2 Halbtöne nach oben transponiert, ergeben sich A, E/G#, F#m7 und D. Beim Transponieren um −2 Halbtöne nach unten wird ein Kapodaster im 2. Bund vorgeschlagen, um die ursprüngliche Tonhöhe beizubehalten.",
+  "faqs": [
+    {
+      "q": "Wie funktioniert der Kapodaster-Vorschlag?",
+      "a": "Wenn ein Song zu hoch ist oder schwierige Barré-Akkorde enthält, transponiere die Akkordgriffe um N Halbtöne nach unten und setze den Kapodaster in den Bund N. Beim Transponieren um −2 Halbtöne erscheint zum Beispiel Kapodaster im Bund 2, sodass die Griffe in der ursprünglichen Tonart klingen."
+    },
+    {
+      "q": "Wann sollte ich Kreuze (#) und wann Be (b) wählen?",
+      "a": "Die Automatik behält die Schreibweise mit b bei, wenn Akkorde mit b transponiert werden oder es nach unten geht, und nutzt beim Transponieren nach oben Kreuze. Wechsle zu Kreuze oder Be, wenn deine Zieltonart eine Schreibweise bevorzugt (etwa Bb statt A#)."
+    },
+    {
+      "q": "Bleiben Liedtext und Spaltenabstände erhalten?",
+      "a": "Ja. Normale Textzeilen und Abschnittsüberschriften wie [Verse 1] bleiben unverändert. In reinen Akkordzeilen werden die Leerzeichen automatisch angepasst, wenn Akkordnamen länger oder kürzer werden, damit die Akkorde über den richtigen Silben bleiben."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Akkordblatt eingeben",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholder": "Akkordzeilen über dem Text oder [G]ChordPro-[D/F#]Liedtext hier einfügen...",
+    "sampleLyric1": "Erstaunliche Gnade, wie süß der Klang",
+    "sampleLyric2": "Ich war einst ",
+    "sampleLyric3": "verloren, doch ",
+    "sampleLyric4": "nun bin ich ",
+    "sampleLyric5": "gefunden",
+    "semitonesLabel": "Halbtöne",
+    "semitonesUnit": "HT",
+    "stepAriaPrefix": "Verschieben um",
+    "resetShiftAria": "Verschiebung auf 0 Halbtöne zurücksetzen",
+    "accidentalLabel": "Schreibweise der Vorzeichen",
+    "accidentalAuto": "Automatisch (je nach Richtung)",
+    "accidentalSharps": "Kreuze (#)",
+    "accidentalFlats": "Be (b)",
+    "outputHeading": "Transponiertes Akkordblatt",
+    "shiftSummaryLabel": "Verschiebung:",
+    "capoLabel": "Kapodaster im Bund",
+    "capoNone": "Kein Kapodaster nötig",
+    "chordsChangedLabel": "Akkorde transponiert",
+    "uniqueChordsHeading": "Verwendete Akkorde",
+    "emptyPrompt": "Gib links ein Akkordblatt ein oder füge es ein, um es zu transponieren.",
+    "errorLimit": "Die Eingabe überschreitet das Limit von 200.000 Zeichen."
+  }
+}
