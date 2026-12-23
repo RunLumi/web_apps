@@ -1,0 +1,74 @@
+{
+  "name": "Calculadora de imóvel para aluguel",
+  "title": "Calculadora de aluguel: fluxo de caixa e cap rate",
+  "summary": "Analise o fluxo de caixa mensal, o NOI, a taxa de capitalização, o cash-on-cash, o DSCR e o GRM de um imóvel para aluguel.",
+  "description": "Avalie no navegador um imóvel para alugar: financiamento, vacância, despesas, NOI, taxa de capitalização, cash-on-cash, DSCR e exportação em CSV.",
+  "keywords": "calculadora de aluguel imóvel fluxo de caixa taxa de capitalização cap rate retorno cash on cash noi dscr grm investimento imobiliário",
+  "steps": [
+    "Informe o preço de compra, a entrada, a taxa de juros do financiamento, o prazo e os custos iniciais de fechamento ou de reforma.",
+    "Adicione o aluguel mensal bruto, junto com a vacância esperada, os impostos, o seguro, o condomínio e os percentuais de manutenção e administração.",
+    "Confira o fluxo de caixa mensal, a taxa de capitalização, o retorno cash-on-cash e o DSCR, e baixe ou copie o detalhamento em CSV."
+  ],
+  "example": "Para um imóvel de US$ 300.000 com 20% de entrada (US$ 60.000), a 6,5% por 30 anos, mais US$ 9.000 de custos de fechamento e US$ 6.000 de reforma (US$ 75.000 de capital total investido), um aluguel mensal de US$ 2.600 com 5% de vacância gera US$ 2.470 de receita efetiva. Depois de US$ 727,60 em despesas operacionais (US$ 300 de imposto, US$ 100 de seguro, US$ 130 de manutenção e US$ 197,60 de administração), o NOI mensal é de US$ 1.742,40 (US$ 20.908,80 por ano). Subtraindo a parcela do financiamento de US$ 1.516,96, sobram US$ 225,44 por mês (US$ 2.705,24 por ano) de fluxo de caixa, taxa de capitalização de 6,97%, retorno cash-on-cash de 3,61% e DSCR de 1,15.",
+  "faqs": [
+    {
+      "q": "Qual é a diferença entre taxa de capitalização e retorno cash-on-cash?",
+      "a": "A taxa de capitalização (cap rate) mede o retorno anual sem alavancagem: o resultado operacional líquido (NOI) dividido pelo preço de compra, sem considerar o financiamento. O retorno cash-on-cash divide o fluxo de caixa anual antes dos impostos (depois das parcelas do financiamento) pelo total de dinheiro próprio investido (entrada, custos de fechamento e reforma)."
+    },
+    {
+      "q": "Como o DSCR é calculado e por que os credores o verificam?",
+      "a": "O índice de cobertura da dívida (DSCR) é igual ao NOI mensal dividido pela parcela mensal do financiamento imobiliário. Um DSCR acima de 1,00 significa que o imóvel gera receita operacional suficiente para cobrir a dívida; muitos credores de imóveis para investimento procuram 1,20 ou mais. Em uma compra à vista, sem empréstimo, o DSCR não se aplica."
+    },
+    {
+      "q": "Como são calculadas as despesas de manutenção e de administração do imóvel?",
+      "a": "A manutenção é calculada como um percentual do aluguel mensal bruto, para reservar dinheiro para reparos mesmo durante a troca de inquilinos, enquanto a administração do imóvel é calculada como um percentual do aluguel efetivamente recebido depois da vacância."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "Compra e financiamento",
+    "rentExpenses": "Aluguel e despesas operacionais",
+    "analysisSummary": "Resumo do investimento",
+    "monthlyAnnualBreakdown": "Detalhamento mensal e anual",
+    "purchasePrice": "Preço de compra",
+    "downPaymentPct": "Entrada (%)",
+    "interestRatePct": "Taxa de juros (% ao ano)",
+    "loanTermYears": "Prazo do financiamento (anos)",
+    "closingCosts": "Custos de fechamento",
+    "rehabCosts": "Custos de reforma",
+    "monthlyRent": "Aluguel mensal bruto",
+    "vacancyPct": "Vacância (%)",
+    "annualTax": "IPTU anual",
+    "annualInsurance": "Seguro anual",
+    "monthlyHoa": "Condomínio mensal",
+    "maintenancePct": "Manutenção (% do aluguel)",
+    "managementPct": "Administração (% do aluguel recebido)",
+    "resetDefaults": "Restaurar padrões",
+    "errorInvalid": "Informe valores válidos: preço de compra de 1 a 1.000.000.000, prazo do financiamento de 1–50 anos, taxa de juros de 0–50%, percentuais de 0–100% e custos não negativos.",
+    "monthlyCashFlow": "Fluxo de caixa mensal",
+    "annualCashFlowLabel": "Fluxo de caixa anual",
+    "downPaymentAmount": "Entrada",
+    "loanAmount": "Valor financiado",
+    "totalCashInvested": "Capital total investido",
+    "capRate": "Taxa de capitalização",
+    "cashOnCash": "Cash-on-cash",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "Regra do 1% (aluguel / preço)",
+    "notApplicable": "N/A",
+    "metric": "Item",
+    "monthly": "Mensal",
+    "annual": "Anual",
+    "grossRent": "Aluguel bruto",
+    "vacancyLoss": "Vacância",
+    "effectiveIncome": "Receita efetiva",
+    "propertyTax": "IPTU",
+    "insurance": "Seguro",
+    "hoa": "Condomínio",
+    "maintenance": "Manutenção",
+    "management": "Administração",
+    "operatingExpenses": "Despesas operacionais",
+    "noi": "Resultado operacional líquido (NOI)",
+    "mortgagePayment": "Financiamento (principal + juros)",
+    "cashFlow": "Fluxo de caixa"
+  }
+}

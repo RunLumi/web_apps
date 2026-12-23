@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import { formatNumber, localeDefaults } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
-import { csvRows, pace } from './pace';
+import { csvRows, goalPattern, maxKm, minKm, pace } from './pace';
 
 export default function App({ lang, ui, common }: AppProps) {
   const [km, setKm] = useState('10');
@@ -10,6 +10,11 @@ export default function App({ lang, ui, common }: AppProps) {
   const [miles, setMiles] = useState(false);
   const plan = pace(+km, goal, miles);
   const unit = miles ? 'mi' : 'km';
+  const errorId = useId();
+  // Flag only the field at fault: a distance outside the range explains a missing plan on its own.
+  const distanceInvalid = !(+km >= minKm && +km <= maxKm);
+  // A malformed goal, or one too fast for a valid distance, is the goal's fault.
+  const goalInvalid = !plan && (!goalPattern.test(goal) || !distanceInvalid);
   const headers = [unit, ui.split, ui.elapsed];
   // Distances use the locale's decimal separator, and the CSV uses the locale's delimiter, so both open correctly in local spreadsheets.
   const rows =
@@ -36,10 +41,12 @@ export default function App({ lang, ui, common }: AppProps) {
             {ui.distanceKm}
             <input
               type="number"
-              min={0.1}
-              max={500}
+              min={minKm}
+              max={maxKm}
               step="any"
               value={km}
+              aria-invalid={distanceInvalid}
+              aria-describedby={distanceInvalid ? errorId : undefined}
               onChange={(e) => setKm(e.target.value)}
             />
           </label>
@@ -50,6 +57,8 @@ export default function App({ lang, ui, common }: AppProps) {
               value={goal}
               maxLength={8}
               placeholder="00:50:00"
+              aria-invalid={goalInvalid}
+              aria-describedby={goalInvalid ? errorId : undefined}
               onChange={(e) => setGoal(e.target.value)}
             />
           </label>
@@ -69,7 +78,9 @@ export default function App({ lang, ui, common }: AppProps) {
             </span>
           </div>
         ) : (
-          <p role="alert">{ui.errorRange}</p>
+          <p id={errorId} role="alert">
+            {ui.errorRange}
+          </p>
         )}
       </div>
       <div className="stack panel">

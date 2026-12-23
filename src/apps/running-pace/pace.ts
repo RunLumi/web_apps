@@ -1,8 +1,13 @@
 import { time } from '../../lib/time.ts';
 export const mile = 1.609344;
+/** Race distances the planner accepts, in kilometres. */
+export const minKm = 0.1;
+export const maxKm = 500;
+/** A goal time as hh:mm:ss: one or two digits of hours, two each of minutes and seconds. */
+export const goalPattern = /^(\d{1,2}):([0-5]\d):([0-5]\d)$/;
 export function pace(km: number, goal: string, miles: boolean) {
-  const parts = /^(\d{1,2}):([0-5]\d):([0-5]\d)$/.exec(goal);
-  if (!parts || !(km >= 0.1 && km <= 500)) return null;
+  const parts = goalPattern.exec(goal);
+  if (!parts || !(km >= minKm && km <= maxKm)) return null;
   const elapsed = (+parts[1] * 60 + +parts[2]) * 60 + +parts[3];
   const distance = km / (miles ? mile : 1);
   if (elapsed < distance || elapsed < 1) return null;

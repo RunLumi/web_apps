@@ -1,0 +1,74 @@
+{
+  "name": "Calcolatore per immobili in affitto",
+  "title": "Calcolo rendimento affitto: cash flow e cap rate",
+  "summary": "Analizza cash flow mensile, NOI, cap rate, rendimento cash-on-cash, DSCR e GRM di un immobile da affittare.",
+  "description": "Valuta nel browser un immobile da mettere a reddito: mutuo, sfitto, spese operative, NOI, cap rate, cash-on-cash, DSCR ed esportazione CSV.",
+  "keywords": "calcolo rendimento affitto immobile cash flow tasso di capitalizzazione cap rate cash on cash noi dscr grm investimento immobiliare",
+  "steps": [
+    "Inserisci il prezzo di acquisto, l'anticipo, il tasso di interesse del mutuo, la durata e le spese iniziali di acquisto o ristrutturazione.",
+    "Aggiungi il canone mensile lordo, insieme allo sfitto previsto, alle imposte, all'assicurazione, alle spese condominiali e alle percentuali di manutenzione e gestione.",
+    "Controlla il cash flow mensile, il cap rate, il rendimento cash-on-cash e il DSCR, poi scarica o copia il dettaglio in CSV."
+  ],
+  "example": "Per un immobile da 300.000 $ con un anticipo del 20% (60.000 $), al 6,5% per 30 anni, più 9000 $ di spese di acquisto e 6000 $ di ristrutturazione (75.000 $ di capitale totale investito), un affitto mensile di 2600 $ con il 5% di sfitto dà un reddito effettivo di 2470 $. Dopo 727,60 $ di spese operative (300 $ di imposte, 100 $ di assicurazione, 130 $ di manutenzione, 197,60 $ di gestione), il NOI mensile è di 1742,40 $ (20.908,80 $ all'anno). Sottraendo la rata del mutuo di 1516,96 $ restano 225,44 $ al mese (2705,24 $ all'anno) di cash flow, un cap rate del 6,97%, un rendimento cash-on-cash del 3,61% e un DSCR di 1,15.",
+  "faqs": [
+    {
+      "q": "Qual è la differenza tra cap rate e rendimento cash-on-cash?",
+      "a": "Il tasso di capitalizzazione (cap rate) misura il rendimento annuo senza leva finanziaria: il reddito operativo netto (NOI) diviso per il prezzo di acquisto, senza considerare il finanziamento. Il rendimento cash-on-cash divide il cash flow annuo al lordo delle imposte (dopo le rate del mutuo) per il totale del capitale proprio versato (anticipo, spese di acquisto e ristrutturazione)."
+    },
+    {
+      "q": "Come si calcola il DSCR e perché i finanziatori lo controllano?",
+      "a": "L'indice di copertura del servizio del debito (DSCR) è pari al NOI mensile diviso per la rata mensile del mutuo. Un DSCR superiore a 1,00 significa che l'immobile genera un reddito operativo sufficiente a coprire il debito; molti finanziatori per investimenti richiedono 1,20 o più. Per un acquisto in contanti, senza mutuo, il DSCR non è applicabile."
+    },
+    {
+      "q": "Come vengono calcolate le spese di manutenzione e di gestione dell'immobile?",
+      "a": "La manutenzione è calcolata come percentuale del canone mensile lordo, per accantonare i fondi per le riparazioni anche nel passaggio da un inquilino all'altro, mentre la gestione dell'immobile è calcolata come percentuale dell'affitto effettivamente incassato al netto dello sfitto."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "Acquisto e finanziamento",
+    "rentExpenses": "Affitto e spese operative",
+    "analysisSummary": "Riepilogo dell'investimento",
+    "monthlyAnnualBreakdown": "Dettaglio mensile e annuale",
+    "purchasePrice": "Prezzo di acquisto",
+    "downPaymentPct": "Anticipo (%)",
+    "interestRatePct": "Tasso di interesse (% annuo)",
+    "loanTermYears": "Durata del mutuo (anni)",
+    "closingCosts": "Spese di acquisto",
+    "rehabCosts": "Spese di ristrutturazione",
+    "monthlyRent": "Affitto mensile lordo",
+    "vacancyPct": "Sfitto (%)",
+    "annualTax": "IMU annua",
+    "annualInsurance": "Assicurazione annua",
+    "monthlyHoa": "Spese condominiali mensili",
+    "maintenancePct": "Manutenzione (% dell'affitto)",
+    "managementPct": "Gestione (% dell'affitto incassato)",
+    "resetDefaults": "Ripristina valori",
+    "errorInvalid": "Inserisci valori validi: prezzo di acquisto da 1 a 1.000.000.000, durata del mutuo di 1–50 anni, tasso di interesse dello 0–50%, percentuali dello 0–100% e costi non negativi.",
+    "monthlyCashFlow": "Cash flow mensile",
+    "annualCashFlowLabel": "Cash flow annuale",
+    "downPaymentAmount": "Anticipo",
+    "loanAmount": "Importo del mutuo",
+    "totalCashInvested": "Capitale totale investito",
+    "capRate": "Cap rate",
+    "cashOnCash": "Cash-on-cash",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "Regola dell'1% (affitto / prezzo)",
+    "notApplicable": "N/D",
+    "metric": "Voce",
+    "monthly": "Mensile",
+    "annual": "Annuale",
+    "grossRent": "Affitto lordo",
+    "vacancyLoss": "Sfitto",
+    "effectiveIncome": "Reddito effettivo",
+    "propertyTax": "IMU",
+    "insurance": "Assicurazione",
+    "hoa": "Spese condominiali",
+    "maintenance": "Manutenzione",
+    "management": "Gestione",
+    "operatingExpenses": "Spese operative",
+    "noi": "Reddito operativo netto (NOI)",
+    "mortgagePayment": "Mutuo (capitale + interessi)",
+    "cashFlow": "Cash flow"
+  }
+}

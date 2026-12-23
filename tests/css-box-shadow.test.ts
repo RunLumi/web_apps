@@ -45,6 +45,19 @@ test('uppercase hex colors are accepted and the default settings round-trip', ()
   assert.equal(css(initial), '0px 12px 28px -6px rgb(16 42 67 / 24%)');
 });
 
+test('css() writes rgb channels, opacity and the inset keyword in the shorthand order', () => {
+  assert.equal(css(initial), '0px 12px 28px -6px rgb(16 42 67 / 24%)');
+  assert.equal(css({ ...initial, inset: true }), 'inset 0px 12px 28px -6px rgb(16 42 67 / 24%)');
+  assert.equal(
+    css({ ...initial, color: '#FFFFFF', alpha: 0 }),
+    '0px 12px 28px -6px rgb(255 255 255 / 0%)',
+  );
+  assert.equal(
+    css({ ...initial, x: -60, y: 60, blur: 120, spread: 40, alpha: 100 }),
+    '-60px 60px 120px 40px rgb(16 42 67 / 100%)',
+  );
+});
+
 test('an empty fragment restores the defaults and a malformed link is flagged', () => {
   assert.deepEqual(stateFromHash(''), { shadow: initial, invalid: false });
   assert.deepEqual(stateFromHash(link('5', '-6', '0', '0', '50', 'AABBCC', '1')), {

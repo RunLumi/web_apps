@@ -1,0 +1,31 @@
+{
+  "name": "Ritmo de corrida",
+  "title": "Calculadora de ritmo de corrida e parciais de prova",
+  "summary": "Transforme sua meta de chegada em parciais por quilômetro ou milha.",
+  "description": "Calcule o ritmo constante necessário para um tempo de prova. Planeje cada quilômetro ou milha, inclusive a parcial final incompleta, e baixe a tabela.",
+  "keywords": "corrida ritmo pace prova 5k 10k meia maratona maratona milhas km tempo parciais tabela",
+  "steps": [
+    "Escolha uma distância de prova ou digite uma distância personalizada.",
+    "Digite seu tempo-alvo em horas, minutos e segundos.",
+    "Escolha quilômetros ou milhas e depois baixe a tabela de parciais ou copie-a."
+  ],
+  "example": "Para completar 10 km em 50 minutos em ritmo constante, corra cada quilômetro em 5 minutos. A marca dos 7 km é alcançada aos 35 minutos.",
+  "faqs": [
+    {
+      "q": "Por que as parciais podem variar em um segundo?",
+      "a": "Cada ponto de controle é arredondado a partir do ritmo sem arredondamento. Isso evita o acúmulo de erros de arredondamento e mantém o tempo final igual à sua meta."
+    }
+  ],
+  "ui": {
+    "split": "Parcial",
+    "elapsed": "Tempo acumulado",
+    "raceGoal": "Meta da prova",
+    "distanceKm": "Distância (km)",
+    "goalTime": "Meta (hh:mm:ss)",
+    "splitEvery": "Parcial a cada",
+    "oneMile": "1 milha",
+    "targetPace": "Ritmo-alvo",
+    "errorRange": "Use de 0,1 a 500 km e uma meta positiva, como 00:50:00, com pelo menos um segundo por unidade de parcial.",
+    "raceSplits": "Parciais da prova"
+  }
+}

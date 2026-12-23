@@ -1,0 +1,41 @@
+{
+  "name": "Removedor de diacríticos",
+  "title": "Remover acentos e diacríticos de texto no navegador",
+  "summary": "Remova acentos de textos vietnamitas, europeus, cirílicos e gregos ou crie slugs de URL limpos.",
+  "description": "Tire diacríticos Unicode, converta đ e ł, expanda ligaduras como ß e æ ou romanize cirílico e grego para ASCII ou URL slug, tudo offline.",
+  "keywords": "remover acentos tirar acentuação diacríticos vietnamita ascii romanizar url slug unicode normalizar",
+  "steps": [
+    "Cole ou digite um texto multilíngue de até 500.000 caracteres.",
+    "Escolha um modo (Simples, romanização ASCII ou URL slug) e ative ou desative a expansão de ligaduras, as letras minúsculas ou a redução de espaços.",
+    "Copie o texto limpo ou baixe-o como um arquivo de texto simples."
+  ],
+  "example": "Ao inserir \"Đà Nẵng & Straße\" (16 caracteres) no modo Simples com as ligaduras expandidas, o resultado é \"Da Nang & Strasse\" (4 caracteres alterados, 17 no total), e ao mudar para o modo URL slug a saída é \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Por que o NFD padrão do Unicode não remove os traços de đ, ł ou ø?",
+      "a": "O Unicode NFD apenas separa os acentos combinantes das letras base. Letras cortadas por traço ou barra, como o đ vietnamita, o ł polonês e o ø nórdico, são pontos de código únicos, por isso esta ferramenta as converte explicitamente em d, l e o."
+    },
+    {
+      "q": "Qual é a diferença entre os modos Simples, ASCII e URL slug?",
+      "a": "O modo Simples remove os acentos e mantém a pontuação, os símbolos e os sistemas de escrita não latinos. O modo ASCII também romaniza letras cirílicas e gregas e descarta os demais símbolos não ASCII. O modo URL slug transforma cada linha em palavras alfanuméricas minúsculas unidas por hifens."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto para limpar",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "placeholder": "Cole aqui um texto multilíngue…",
+    "modeLabel": "Modo de saída",
+    "modePlain": "Remover diacríticos (manter símbolos)",
+    "modeAscii": "Romanização ASCII (latino + cirílico/grego)",
+    "modeSlug": "URL slug (minúsculas com hifens)",
+    "expandLigatures": "Expandir ligaduras (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Converter para minúsculas",
+    "collapseSpaces": "Reduzir espaços extras",
+    "outputHeading": "Texto limpo",
+    "changedChars": "alterados",
+    "characters": "caracteres",
+    "emptyPrompt": "Cole um texto para remover os diacríticos.",
+    "errorLimit": "O texto é longo demais (máximo de 500.000 caracteres)."
+  }
+}
