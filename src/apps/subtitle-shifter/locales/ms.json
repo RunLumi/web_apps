@@ -1,0 +1,49 @@
+{
+  "name": "Penganjak sari kata",
+  "title": "Anjakkan masa sari kata SRT dan betulkan hanyutan",
+  "summary": "Alihkan setiap sari kata lebih awal atau lewat, atau betulkan hanyutan linear dengan dua titik penyegerakan.",
+  "description": "Betulkan kelewatan malar atau hanyutan masa progresif dalam fail SRT. Pratonton masa mula dan tamat baharu, kemudian muat turun sari kata disegerakkan.",
+  "keywords": "srt kapsyen sari kata penyegerakan anjakan kelewatan awal lewat hanyutan kadar bingkai masa filem",
+  "steps": [
+    "Buka fail SRT dalam pengekodan UTF-8 sehingga 1 MB atau tampal kandungannya.",
+    "Pilih Anjakan malar untuk memasukkan milisaat, atau Hanyutan dua titik untuk menjajarkan cap masa sari kata awal dan lewat dengan video.",
+    "Semak sebarang entri yang dibuang atau dipendekkan, muat turun SRT dan semaknya dengan video."
+  ],
+  "example": "Jika satu entri bermula pada 00:00:03,250 tetapi pertuturan bermula pada 00:00:02,500, masukkan −750 ms. Untuk hanyutan progresif (seperti 24 hingga 25 fps), tukar kepada Hanyutan dua titik dan jajarkan dua entri berhampiran permulaan dan penghujung.",
+  "faqs": [
+    {
+      "q": "Apakah yang berlaku jika sari kata jatuh di bawah sifar?",
+      "a": "Entri yang melintasi sifar bermula pada sifar. Entri yang berakhir pada atau sebelum sifar dibuang dan dikira. Gunakan Hanyutan dua titik untuk membetulkan kelewatan yang bertambah secara berterusan dari semasa ke semasa."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Selamat pagi.",
+    "sampleLine2": "Jom kita pergi?",
+    "errorOffset": "Masukkan bilangan milisaat bulat dalam lingkungan ±24 jam.",
+    "errorSize": "Had 1 MB telah dilampaui.",
+    "errorFormat": "Semak cap masa SRT, susunan entri dan baris kosong.",
+    "errorFile": "Pilih fail UTF-8 sehingga 1 MB.",
+    "errorTimestamp": "Masukkan cap masa sebagai JJ:MM:SS,mmm (atau dengan titik).",
+    "errorSyncOrder": "Titik penyegerakan kedua mesti datang selepas yang pertama bagi masa sari kata dan masa video.",
+    "errorSyncRange": "Faktor kelajuan mesti kekal antara 0.5× dan 2.0×.",
+    "openSrt": "Buka SRT",
+    "subtitleText": "Teks sari kata",
+    "modeLabel": "Mod penyegerakan",
+    "modeOffset": "Anjakan malar",
+    "modeDrift": "Hanyutan dua titik",
+    "offsetLabel": "Anjakan (ms)",
+    "syncSource1": "Masa sari kata entri 1",
+    "syncTarget1": "Masa video entri 1",
+    "syncSource2": "Masa sari kata entri 2",
+    "syncTarget2": "Masa video entri 2",
+    "speedLabel": "Kelajuan",
+    "shiftedHeading": "Sari kata yang dianjak",
+    "cues": "Entri",
+    "removed": "Dibuang",
+    "clipped": "Dipendekkan",
+    "review": "Perubahan pada permulaan video",
+    "dropped": "Dibuang",
+    "approve": "Gunakan perubahan ini pada muat turun",
+    "empty": "Tiada sari kata tinggal. Kurangkan anjakan negatif."
+  }
+}

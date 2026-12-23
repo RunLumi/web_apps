@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { IconDownload, IconPhotoUp } from '@tabler/icons-react';
 import { Range } from '../../components/Controls';
 import { formatBytes } from '../../lib/i18n/format';
@@ -19,6 +19,7 @@ export default function App({ lang, ui }: AppProps) {
   const [edge, setEdge] = useState('1600');
   const [result, setResult] = useState<Result>();
   const [error, setError] = useState('');
+  const fileInput = useRef<HTMLInputElement>(null);
   const valid = Number.isInteger(+edge) && +edge >= 1 && +edge <= 8192;
 
   useEffect(() => {
@@ -108,6 +109,7 @@ export default function App({ lang, ui }: AppProps) {
             <span className="file-btn">
               {file ? ui.replaceImage : ui.chooseImage}
               <input
+                ref={fileInput}
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={(e) => {
@@ -169,7 +171,14 @@ export default function App({ lang, ui }: AppProps) {
                 <IconDownload size={18} />
                 {ui.downloadImage}
               </a>
-              <button className="btn" onClick={() => setFile(undefined)}>
+              <button
+                className="btn"
+                onClick={() => {
+                  setFile(undefined);
+                  // The button leaves the page with the result, so keep keyboard focus on the file control.
+                  fileInput.current?.focus();
+                }}
+              >
                 {ui.clear}
               </button>
             </div>

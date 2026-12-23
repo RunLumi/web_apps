@@ -92,7 +92,7 @@ export default function App({ lang, ui, common }: AppProps) {
             <h2 aria-live="polite">
               {clock.done ? ui.drain : ui.pourTo + weight(targets[index]) + ' g'}
             </h2>
-            <p>
+            <p aria-live="polite">
               {clock.done
                 ? ui.complete
                 : index === 0

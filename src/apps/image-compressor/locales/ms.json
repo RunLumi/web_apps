@@ -1,0 +1,38 @@
+{
+  "name": "Pemampat imej",
+  "title": "Mampatkan gambar kepada JPEG atau WebP secara setempat",
+  "summary": "Ubah saiz foto dan kecilkan saiz failnya sebelum berkongsi.",
+  "description": "Tukar imej JPEG, PNG atau WebP kepada fail yang lebih kecil. Laraskan sisi terpanjang dan kualiti, kemudian bandingkan saiz sebelum memuat turun.",
+  "keywords": "jpeg ke jpg foto gambar imej saiz fail ubah saiz kurangkan kecilkan mampat gambar mampat png webp tukar",
+  "steps": [
+    "Pilih imej pegun sehingga 20 MB dan 24 megapiksel.",
+    "Tetapkan sisi terpanjang dalam piksel dan pilih JPEG atau WebP.",
+    "Semak pratonton dan bilangan bait. Muat turun fail baharu jika ia memuaskan anda."
+  ],
+  "example": "Foto 4032 × 3024 dengan had 1600 px menjadi 1600 × 1200. Imej asal yang lebih kecil mengekalkan dimensinya.",
+  "faqs": [
+    {
+      "q": "Mengapa saiz fail bertambah?",
+      "a": "Pengekodan semula imej yang sangat dimampatkan boleh menambah saiznya. Cuba kualiti yang lebih rendah atau sisi yang lebih kecil. JPEG mengisi kawasan lutsinar dengan warna putih. Imej animasi kehilangan pergerakan."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Pilih JPEG, PNG atau WebP sehingga 20 MB.",
+    "errorEncode": "Imej ini tidak dapat dikodkan. Cuba keluaran JPEG atau sisi terpanjang yang lebih kecil.",
+    "errorEdge": "Gunakan nombor bulat dari 1 hingga 8192.",
+    "errorMegapixels": "Foto ini mempunyai lebih daripada 24 megapiksel. Pilih foto yang lebih kecil.",
+    "dropPrompt": "Lepaskan foto di sini",
+    "replaceImage": "Gantikan imej",
+    "chooseImage": "Pilih imej",
+    "longestSide": "Sisi terpanjang (px)",
+    "output": "Keluaran",
+    "quality": "Kualiti",
+    "preview": "Pratonton",
+    "outputAlt": "Pratonton keluaran",
+    "noSaving": "Tiada penjimatan saiz",
+    "downloadImage": "Muat turun imej",
+    "clear": "Kosongkan",
+    "processing": "Memproses…",
+    "emptyPrompt": "Pilih foto untuk bermula"
+  }
+}

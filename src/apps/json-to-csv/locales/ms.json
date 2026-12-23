@@ -1,0 +1,37 @@
+{
+  "name": "JSON ke CSV",
+  "title": "Tukar tatasusunan JSON kepada CSV dalam penyemak imbas",
+  "summary": "Ratakan JSON bersarang menjadi jadual yang sedia untuk hamparan.",
+  "description": "Tampal objek JSON atau tatasusunan rekod. Pratonton lajur dan eksport CSV dengan koma atau koma bertitik, semuanya dalam tab ini.",
+  "keywords": "json ke csv tukar penukar hamparan excel objek bersarang ratakan tatasusunan jadual pemisah",
+  "steps": [
+    "Tampal JSON sehingga 2 MB. Gunakan satu objek atau tatasusunan objek.",
+    "Pilih pemisah dan semak baris pertama untuk lajur bersarang.",
+    "Salin CSV atau muat turun fail UTF-8. Kekalkan perlindungan formula untuk teks yang tidak biasa."
+  ],
+  "example": "Objek {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} menghasilkan dua lajur, city.name dan days. Senarai kekal dalam satu sel.",
+  "faqs": [
+    {
+      "q": "Apakah yang boleh berubah semasa penukaran?",
+      "a": "Nilai yang hilang dan null menjadi sel kosong. Titik dalam kunci menjadi \\. supaya tidak dibaca sebagai bersarang. Letakkan ID yang panjang dalam tanda petik untuk mengekalkan digit. Perlindungan formula meletakkan tanda petik tunggal di hadapan teks berisiko. Import lajur sensitif sebagai teks dalam hamparan anda."
+    }
+  ],
+  "ui": {
+    "clear": "Kosongkan",
+    "loadExample": "Muatkan contoh",
+    "delimiter": "Pemisah",
+    "comma": "Koma",
+    "semicolon": "Koma bertitik",
+    "guardFormulas": "Lindungi daripada formula hamparan",
+    "previewHeading": "Pratonton CSV",
+    "errorLimit": "Had: 2 MB, 20,000 baris, 200 lajur, 250,000 sel dan 32 peringkat bersarang.",
+    "errorShape": "Gunakan rekod dengan sekurang-kurangnya satu lajur dan nombor yang terhingga.",
+    "errorWorker": "Penyemak imbas tidak dapat memulakan penukar. Muat semula dan cuba lagi.",
+    "errorInvalid": "JSON tidak sah. Semak tanda petik, koma dan kurungan.",
+    "rows": "Baris",
+    "columns": "Lajur",
+    "firstFiveRows": "5 baris pertama",
+    "converting": "Menukar…",
+    "emptyPrompt": "Tampal JSON untuk bermula."
+  }
+}

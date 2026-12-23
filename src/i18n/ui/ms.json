@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Aplikasi Web",
+    "skipToContent": "Langkau ke kandungan",
+    "homeAria": "Laman utama Lumi Web Apps",
+    "navAria": "Navigasi",
+    "privacy": "Privasi",
+    "privacyFooter": "Privasi",
+    "licenses": "Lesen",
+    "saved": "Disimpan",
+    "savedApps": "Aplikasi yang disimpan",
+    "language": "Bahasa",
+    "chooseLanguage": "Pilih bahasa",
+    "searchLanguages": "Cari bahasa…",
+    "close": "Tutup",
+    "tierLabels": {
+      "1": "Teras sejagat",
+      "2": "Serantau",
+      "3": "Sejagat",
+      "4": "Lebih banyak bahasa"
+    },
+    "privacyDialog": {
+      "title": "Apa yang kekal di sini?",
+      "p1": "Fail, teks dan pengiraan anda kekal dalam tab ini. Lumi menghidangkan laman web ini melalui Cloudflare. Memuatkan halaman menghantar permintaan web biasa, termasuk alamat IP dan laluan halaman anda. Setiap halaman /webapps/ menggunakan Google Analytics untuk mengira lawatan melainkan penyemak imbas anda memberi isyarat Global Privacy Control (GPC) atau Do Not Track (DNT). URL halaman analitik tidak menyertakan nilai pertanyaan dan fragmen. Google mungkin menggunakan kuki serta memproses data peranti dan penggunaan.",
+      "p2": "Hanya ID aplikasi yang disimpan dan pilihan reka letak menggunakan storan setempat. Kosongkannya dengan mengalih keluar penanda dan menetapkan semula paparan, atau dengan mengosongkan data laman web ini. Halaman lain pada domain ini berkongsi storan penyemak imbas yang sama.",
+      "p3": "Pautan tetapan yang dikongsi mengandungi tetapan yang dipaparkan. Sesiapa yang mempunyai pautan itu boleh membacanya. Salinan papan keratan dan muat turun kekal di bawah kawalan anda."
+    }
+  },
+  "home": {
+    "heading": "Alat harian",
+    "title": "Alat penyemak imbas percuma untuk tugasan harian",
+    "tagline": "Aplikasi web percuma yang berjalan dalam penyemak imbas anda. Tanpa pendaftaran, tanpa muat naik.",
+    "categorySuffix": " Berfungsi secara setempat dalam penyemak imbas anda, percuma.",
+    "pageSuffix": " · Halaman "
+  },
+  "directory": {
+    "allApps": "Semua aplikasi",
+    "allAppsShort": "Semua",
+    "searchLabel": "Cari semua aplikasi",
+    "searchPlaceholder": "Cari aplikasi atau tugasan…",
+    "clearSearch": "Kosongkan carian",
+    "categoriesAria": "Kategori",
+    "gridView": "Paparan grid",
+    "listView": "Paparan senarai",
+    "savedApps": "Aplikasi disimpan",
+    "searchResults": "Hasil carian",
+    "showAll": "Papar semua",
+    "indexError": "Indeks carian tidak dapat dimuatkan.",
+    "retry": "Cuba lagi",
+    "noSavedTitle": "Belum ada aplikasi disimpan",
+    "noSavedBody": "Pilih penanda untuk menyimpan aplikasi dalam penyemak imbas ini.",
+    "noResultsTitle": "Tiada aplikasi yang sepadan",
+    "noResultsBody": "Cuba frasa yang lebih pendek atau jenis fail.",
+    "appsAria": "Aplikasi",
+    "showMore": "Papar lagi",
+    "prev": "Sebelumnya",
+    "next": "Seterusnya"
+  },
+  "tool": {
+    "breadcrumbsAria": "Laluan navigasi",
+    "allApps": "Semua aplikasi",
+    "enableJs": "Dayakan JavaScript untuk menggunakan aplikasi ini.",
+    "processedLocally": "Diproses pada peranti anda",
+    "howToUse": "Cara menggunakannya",
+    "example": "Contoh",
+    "faq": "Soalan lazim",
+    "relatedApps": "Aplikasi berkaitan"
+  },
+  "controls": {
+    "copy": "Salin",
+    "copied": "Disalin",
+    "copySettingsLink": "Salin pautan tetapan",
+    "copyManually": "Salin secara manual",
+    "download": "Muat turun",
+    "start": "Mula",
+    "pause": "Jeda",
+    "startAgain": "Mula semula",
+    "reset": "Tetapkan semula",
+    "save": "Simpan",
+    "saved": "Disimpan",
+    "saveApp": "Simpan aplikasi",
+    "removeFromSaved": "Alih keluar daripada disimpan",
+    "saveError": "Tidak dapat menyimpan. Semak tetapan storan penyemak imbas anda."
+  },
+  "footer": {
+    "tagline": "Alat penyemak imbas persendirian yang mengutamakan setempat dan berjalan terus dalam tab anda. Tanpa pendaftaran, tanpa muat naik fail.",
+    "toolsLabel": "alat",
+    "languagesCountLabel": "bahasa",
+    "localOnly": "Setempat dahulu",
+    "categoriesHeading": "Kategori",
+    "popularHeading": "Alat pilihan",
+    "resourcesHeading": "Sumber",
+    "languagesHeading": "Bahasa",
+    "moreLanguages": "Lebih banyak bahasa",
+    "sitemap": "Peta laman",
+    "localeSitemap": "Peta laman bahasa",
+    "lastBuilt": "Binaan terkini",
+    "copyright": "Lumi Web Apps"
+  }
+}
