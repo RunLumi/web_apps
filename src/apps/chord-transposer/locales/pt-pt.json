@@ -1,0 +1,54 @@
+{
+  "name": "Transpositor de acordes",
+  "title": "Transpor os acordes para cima ou para baixo em semitons",
+  "summary": "Mude em segundos folhas de acordes de guitarra e piano para qualquer tonalidade.",
+  "description": "Transponha letras com acordes e colchetes ChordPro em semitons, escolha sustenidos ou bemóis, mantenha o espaçamento e obtenha a casa sugerida para o capotraste.",
+  "keywords": "transpositor acordes transpor acordes guitarra tom semitons capotraste chordpro sustenidos bemóis mudar tonalidade",
+  "steps": [
+    "Cole na caixa de entrada uma letra com acordes ou uma canção em ChordPro.",
+    "Use os botões de semitom ou o cursor (−11 a +11) e escolha automático, sustenidos ou bemóis.",
+    "Confirme a sugestão de capotraste e a lista de acordes únicos, depois copie ou descarregue a letra transposta."
+  ],
+  "example": "Transpor G, D/F#, Em7 e C para cima em +2 semitons resulta em A, E/G#, F#m7 e D. Transpor para baixo em −2 semitons sugere pôr o capotraste na casa 2 para manter a tonalidade original.",
+  "faqs": [
+    {
+      "q": "Como funciona a sugestão de capotraste?",
+      "a": "Se a música estiver demasiado aguda ou tiver acordes de pestana difíceis, transponha as formas dos acordes N semitons para baixo e ponha o capotraste na casa N. Por exemplo, transpor −2 semitons indica o capotraste na casa 2, para que as formas soem na tonalidade original."
+    },
+    {
+      "q": "Quando devo escolher sustenidos (#) ou bemóis (b)?",
+      "a": "O modo automático mantém a grafia com bemóis nos acordes com bemol e nas transposições para baixo, e a grafia com sustenidos nas transposições para cima. Escolha Sustenidos ou Bemóis se a tonalidade de destino preferir uma notação, como Bb em vez de A#."
+    },
+    {
+      "q": "As letras e o espaçamento das colunas são preservados?",
+      "a": "Sim. As linhas de letra normais e os cabeçalhos de secção, como [Verse 1], ficam intactos. As linhas só com acordes ajustam automaticamente os espaços quando os nomes dos acordes aumentam ou diminuem, para que os acordes continuem alinhados por cima das sílabas certas."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Entrada da letra com acordes",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "placeholder": "Cole aqui linhas com acordes sobre a letra ou no formato [G]ChordPro [D/F#]letra...",
+    "sampleLyric1": "Graça maravilhosa, como é doce o som",
+    "sampleLyric2": "Eu estava ",
+    "sampleLyric3": "perdido, mas ",
+    "sampleLyric4": "agora fui ",
+    "sampleLyric5": "encontrado",
+    "semitonesLabel": "Semitons",
+    "semitonesUnit": "semitons",
+    "stepAriaPrefix": "Transpor",
+    "resetShiftAria": "Repor a transposição em 0 semitons",
+    "accidentalLabel": "Grafia de sustenidos e bemóis",
+    "accidentalAuto": "Automático (segundo o sentido da transposição)",
+    "accidentalSharps": "Sustenidos (#)",
+    "accidentalFlats": "Bemóis (b)",
+    "outputHeading": "Letra com acordes transposta",
+    "shiftSummaryLabel": "Transposição:",
+    "capoLabel": "Capotraste, casa",
+    "capoNone": "Não é preciso capotraste",
+    "chordsChangedLabel": "acordes transpostos",
+    "uniqueChordsHeading": "Acordes únicos",
+    "emptyPrompt": "Escreva ou cole uma letra com acordes à esquerda para a transpor.",
+    "errorLimit": "O texto excede o limite de 200\u00a0000 caracteres."
+  }
+}

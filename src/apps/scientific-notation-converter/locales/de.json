@@ -1,0 +1,43 @@
+{
+  "name": "Umrechner für wissenschaftliche Notation & signifikante Stellen",
+  "title": "Wissenschaftliche Notation & signifikante Stellen umrechnen",
+  "summary": "Zahlen zwischen Dezimalschreibweise, wissenschaftlicher Notation, E-Notation und technischer Notation umrechnen, mit exakter Zählung und Rundung signifikanter Stellen.",
+  "description": "Dezimalzahlen, E-Notation und × 10^-Ausdrücke exakt umrechnen, signifikante Stellen zählen, auf 1 bis 15 Stellen runden und Ergebnisse kopieren.",
+  "keywords": "wissenschaftliche notation umrechnen wissenschaftliche schreibweise exponentialschreibweise e-notation technische notation signifikante stellen runden größenordnung rechner",
+  "steps": [
+    "Beliebige Zahl als normale Dezimalzahl (0.00450), E-Notation (6.022e23) oder × 10^-Ausdruck (4.5 × 10^-3) eingeben oder ein Schnellbeispiel wählen.",
+    "Optional die Rundung auf signifikante Stellen aktivieren und den Regler zwischen 1 und 15 signifikanten Stellen verschieben.",
+    "Wissenschaftliche Notation, E-Notation, technische Notation, normale Dezimalzahl, Anzahl signifikanter Stellen und Größenordnung ablesen und das formatierte Ergebnis kopieren."
+  ],
+  "example": "Die Umrechnung von 0.00450 ergibt 3 signifikante Stellen (führende Nullen werden ignoriert, die Null nach dem Dezimalpunkt bleibt erhalten) und liefert 4.50 × 10^-3, 4.50e-3 sowie die technische Notation 4.50 × 10^-3. Bei Eingabe von 299792458 und Rundung auf 3 signifikante Stellen ergibt sich 3.00 × 10^8 (3.00e8, technische Notation 300 × 10^6, Dezimalzahl 300000000).",
+  "faqs": [
+    {
+      "q": "Wie werden Nullen bei den signifikanten Stellen gezählt?",
+      "a": "Führende Nullen vor der ersten Ziffer ungleich null (etwa bei 0.0045) sind nicht signifikant. Nullen zwischen Ziffern ungleich null (1005) sowie Nullen am Ende nach einem Dezimalpunkt (0.00450 oder 120.0) sind signifikant. Nullen am Ende einer ganzen Zahl ohne Dezimalpunkt (1200) sind nicht signifikant, es sei denn, am Ende steht ein Dezimalpunkt (1200.)."
+    },
+    {
+      "q": "Worin unterscheiden sich wissenschaftliche und technische Notation?",
+      "a": "Die wissenschaftliche Notation normalisiert die Mantisse auf einen Wert zwischen 1 und 10 (etwa 1.234 × 10^5). Die technische Notation beschränkt den Exponenten dagegen auf ein Vielfaches von 3, sodass die Mantisse zwischen 1 und 1000 liegt (123.4 × 10^3). Dadurch passt sie direkt zu den SI-Präfixen wie Kilo, Mega, Milli und Mikro."
+    },
+    {
+      "q": "Wie werden Überträge beim Runden behandelt, etwa bei 9.99 auf 2 signifikante Stellen?",
+      "a": "Die Rundung arbeitet exakt mit den Dezimalziffern als Zeichenkette. Liegt der wegfallende Rest genau bei der Hälfte, wird von null weg gerundet. Entsteht beim Runden ein Übertrag über die führende Stelle hinaus, wie bei 9.99 auf 2 signifikante Stellen, wird die Mantisse zu 1.0 und der Exponent um 1 erhöht, was 1.0 × 10^1 ergibt."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Zahl oder wissenschaftlicher Ausdruck",
+    "inputPlaceholder": "z. B. 0.00450, 6.022e23 oder 4.5 × 10^-3",
+    "presetsLabel": "Schnellbeispiele",
+    "roundToggle": "Auf signifikante Stellen runden",
+    "targetSigFigsLabel": "Signifikante Stellen",
+    "resultHeading": "Umgerechnete Formate",
+    "scientificLabel": "Wissenschaftliche Notation",
+    "eNotationLabel": "E-Notation",
+    "engineeringLabel": "Technische Notation",
+    "decimalLabel": "Normale Dezimalzahl",
+    "sigFigsLabel": "Anzahl signifikanter Stellen",
+    "orderOfMagnitudeLabel": "Größenordnung",
+    "copyENotation": "E-Notation kopieren",
+    "errorInvalidNumber": "Bitte eine gültige Zahl eingeben (Dezimalzahl, E-Notation oder × 10^-Schreibweise) mit einem Exponenten innerhalb von ±300."
+  }
+}

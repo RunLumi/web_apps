@@ -1,0 +1,69 @@
+{
+  "name": "Calculadora de flipping de casas (regla del 70%)",
+  "title": "Calculadora de flipping de casas: regla del 70%, MAO y ganancia",
+  "summary": "Calcula la oferta máxima permitida (MAO) según la regla del 70%, el presupuesto de remodelación, los costos de financiamiento, la ganancia neta, el ROI cash-on-cash y el ARV de equilibrio.",
+  "description": "Calcula la MAO por la regla del 70%, el costo del préstamo hard money, la ganancia neta, el efectivo necesario y el ROI de tu flipping de casas, y exporta un CSV.",
+  "keywords": "calculadora flipping de casas regla del 70 mao house flipping remodelación ganancia roi préstamo hard money punto de equilibrio arv",
+  "steps": [
+    "Ingresa el valor posterior a la reparación (ARV) estimado, el precio de compra objetivo y el presupuesto total de remodelación.",
+    "Define el tiempo de tenencia, los costos mensuales de tenencia, los porcentajes de gastos de cierre de compra y de venta, y las condiciones del préstamo.",
+    "Revisa el estado de la MAO según la regla del 70%, la ganancia neta, el efectivo necesario y las métricas de ROI, y exporta o copia el desglose en CSV."
+  ],
+  "example": "Con un ARV de $400,000, un precio de compra de $220,000 y un presupuesto de remodelación de $55,000, la MAO según la regla del 70% es $400,000 × 70% − $55,000 = $225,000 (cumple con un margen de $5,000). Con un préstamo del 80% ($176,000, con $44,000 de enganche) a una tasa anual del 10% y pago solo de intereses durante 6 meses ($8,800), más 2 puntos de originación ($3,520), $7,200 de costos de tenencia ($1,200 al mes), gastos de cierre de compra del 3% ($6,600) y de venta del 8% ($32,000), el costo total del proyecto es $333,120 y el efectivo necesario es $125,120. Esto genera una ganancia neta de $66,880, un ROI total del proyecto de 20.08%, un ROI cash-on-cash de 53.45% (106.91% anualizado) y un ARV de equilibrio de $327,304.35.",
+  "faqs": [
+    {
+      "q": "¿Qué es la regla del 70% en el flipping de casas?",
+      "a": "La regla del 70% indica que un inversionista no debería pagar más del 70% del valor posterior a la reparación (ARV) de una propiedad, menos el costo estimado de las reparaciones. Ese margen del 30% sirve para cubrir los gastos de cierre de compra y venta, los costos de tenencia, los costos de financiamiento y la ganancia."
+    },
+    {
+      "q": "¿Cómo calcula la herramienta un préstamo puente o hard money?",
+      "a": "El financiamiento usa el esquema de solo intereses habitual en los préstamos para flipping: el interés es igual al monto del préstamo × la tasa anual × (meses de tenencia / 12), más los puntos de originación pagados por adelantado sobre el monto del préstamo. Para simular un flip de contado, define el porcentaje de préstamo en 0%."
+    },
+    {
+      "q": "¿Qué es el ARV de equilibrio y por qué importa?",
+      "a": "El ARV de equilibrio es el precio de reventa mínimo necesario para cubrir el precio de compra, la remodelación, los gastos de cierre de compra, los costos de tenencia y los costos de financiamiento, después de pagar los gastos de cierre de venta. Comparar tu ARV objetivo con el ARV de equilibrio muestra tu margen de seguridad si el mercado se debilita."
+    }
+  ],
+  "ui": {
+    "dealRehabSection": "Compra y remodelación",
+    "holdingClosingSection": "Costos de tenencia y de cierre",
+    "financingSection": "Financiamiento",
+    "analysisSummary": "Resumen del análisis de flipping",
+    "costBreakdown": "Desglose de costos y préstamo",
+    "arv": "Valor posterior a la reparación (ARV)",
+    "purchasePrice": "Precio de compra",
+    "rehabCost": "Presupuesto de remodelación",
+    "holdingMonths": "Tiempo de tenencia (meses)",
+    "monthlyHoldingCost": "Costo de tenencia mensual",
+    "buyClosingPct": "Gastos de cierre de compra (%)",
+    "sellClosingPct": "Gastos de cierre de venta (% del ARV)",
+    "loanPct": "Préstamo (% del precio de compra)",
+    "interestRatePct": "Tasa de interés (% anual)",
+    "loanPointsPct": "Puntos de originación (%)",
+    "resetDefaults": "Restablecer valores",
+    "errorInvalid": "Ingresa valores válidos: ARV y precio de compra de 1 a 1,000,000,000, tenencia de 1 a 60 meses, gastos de cierre de compra y de venta de 0 a 25%, préstamo de 0 a 100%, tasa de interés de 0 a 50%, puntos de originación de 0 a 15% y costos no negativos.",
+    "netProfit": "Ganancia neta estimada",
+    "rule70Status": "Estado de la regla del 70%",
+    "passBadge": "Cumple",
+    "overMaoBadge": "Supera la MAO",
+    "mao70": "MAO según la regla del 70%",
+    "vsMaoDelta": "Margen frente a la MAO",
+    "cashRequired": "Efectivo total necesario",
+    "roiPct": "ROI total del proyecto",
+    "cashOnCashRoiPct": "ROI cash-on-cash",
+    "annualizedRoiPct": "ROI anualizado",
+    "breakEvenArv": "ARV de equilibrio",
+    "notApplicable": "No aplica",
+    "costItem": "Concepto",
+    "amount": "Monto",
+    "downPayment": "Enganche",
+    "loanAmount": "Monto del préstamo",
+    "buyClosingCost": "Gastos de cierre de compra",
+    "sellClosingCost": "Gastos de cierre de venta",
+    "totalHoldingCost": "Costos totales de tenencia",
+    "totalInterestCost": "Intereses del préstamo (solo intereses)",
+    "loanPointsCost": "Puntos de originación del préstamo",
+    "totalFinancingCost": "Costos totales de financiamiento",
+    "totalProjectCost": "Costo total del proyecto"
+  }
+}

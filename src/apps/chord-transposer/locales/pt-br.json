@@ -1,0 +1,54 @@
+{
+  "name": "Transpositor de cifras",
+  "title": "Transpor cifras para cima ou para baixo em semitons",
+  "summary": "Mude o tom de cifras de violão e piano para qualquer tonalidade em segundos.",
+  "description": "Transponha cifras com letra e colchetes ChordPro em semitons, escolha sustenidos ou bemóis, mantenha o espaçamento e veja na hora a casa indicada para o capotraste.",
+  "keywords": "transpositor cifras transpor acordes violão tom semitons capotraste chordpro sustenidos bemóis mudar tonalidade",
+  "steps": [
+    "Cole na caixa de entrada uma cifra com letra ou uma música em ChordPro.",
+    "Use os botões de semitom ou o controle deslizante (−11 a +11) e escolha automático, sustenidos ou bemóis.",
+    "Confira a sugestão de capotraste e a lista de acordes únicos, depois copie ou baixe a cifra transposta."
+  ],
+  "example": "Transpor G, D/F#, Em7 e C para cima em +2 semitons resulta em A, E/G#, F#m7 e D. Transpor para baixo em −2 semitons sugere colocar o capotraste na casa 2 para soar no tom original.",
+  "faqs": [
+    {
+      "q": "Como funciona a sugestão de capotraste?",
+      "a": "Se a música estiver muito aguda ou tiver acordes com pestana difíceis, transponha as formas dos acordes N semitons para baixo e coloque o capotraste na casa N. Por exemplo, transpor −2 semitons indica o capotraste na casa 2, para que as formas soem no tom original."
+    },
+    {
+      "q": "Quando devo escolher sustenidos (#) ou bemóis (b)?",
+      "a": "O modo automático mantém a grafia com bemóis nos acordes com bemol e nas transposições para baixo, e a grafia com sustenidos nas transposições para cima. Escolha Sustenidos ou Bemóis se o tom de destino preferir uma notação, como Bb em vez de A#."
+    },
+    {
+      "q": "As letras e o espaçamento das colunas são preservados?",
+      "a": "Sim. As linhas de letra normais e os cabeçalhos de seção, como [Verse 1], permanecem intactos. As linhas só com cifras ajustam os espaços automaticamente quando os nomes dos acordes aumentam ou diminuem, para que as cifras continuem alinhadas acima das sílabas certas."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Entrada da cifra",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "placeholder": "Cole aqui linhas de cifra sobre a letra ou no formato [G]ChordPro [D/F#]letra...",
+    "sampleLyric1": "Graça maravilhosa, como é doce o som",
+    "sampleLyric2": "Eu já estava ",
+    "sampleLyric3": "perdido, mas ",
+    "sampleLyric4": "agora fui ",
+    "sampleLyric5": "encontrado",
+    "semitonesLabel": "Semitons",
+    "semitonesUnit": "semitons",
+    "stepAriaPrefix": "Transpor",
+    "resetShiftAria": "Redefinir a transposição para 0 semitons",
+    "accidentalLabel": "Grafia de sustenidos e bemóis",
+    "accidentalAuto": "Automático (segue o sentido da transposição)",
+    "accidentalSharps": "Sustenidos (#)",
+    "accidentalFlats": "Bemóis (b)",
+    "outputHeading": "Cifra transposta",
+    "shiftSummaryLabel": "Transposição:",
+    "capoLabel": "Capotraste, casa",
+    "capoNone": "Não precisa de capotraste",
+    "chordsChangedLabel": "acordes transpostos",
+    "uniqueChordsHeading": "Acordes únicos",
+    "emptyPrompt": "Digite ou cole uma cifra à esquerda para transpor.",
+    "errorLimit": "O conteúdo excede o limite de 200.000 caracteres."
+  }
+}

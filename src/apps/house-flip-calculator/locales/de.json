@@ -1,0 +1,69 @@
+{
+  "name": "Hausflipping-Rechner (70%-Regel)",
+  "title": "Hausflipping-Rechner: 70%-Regel, MAO und Sanierungsgewinn",
+  "summary": "Berechnen Sie das maximale Angebot (MAO) nach 70%-Regel, das Sanierungsbudget, die Finanzierungskosten, den Nettogewinn, die Cash-on-Cash-Rendite und den Break-even-ARV.",
+  "description": "Schätzen Sie den Gewinn aus Fix-and-Flip-Immobilien mit der 70%-Regel, Hard-Money-Krediten, Haltekosten, Eigenkapitalbedarf und ROI. CSV-Export inklusive.",
+  "keywords": "hausflipping rechner fix and flip 70 prozent regel mao sanierung gewinn rendite roi hard money kredit break even arv",
+  "steps": [
+    "Geben Sie den geschätzten Wert nach der Sanierung (ARV), den angestrebten Kaufpreis und das gesamte Sanierungsbudget ein.",
+    "Legen Sie die Haltedauer, die monatlichen Haltekosten, die Kauf- und Verkaufsnebenkosten in Prozent sowie die Kreditbedingungen fest.",
+    "Prüfen Sie den MAO-Status nach der 70%-Regel, den Nettogewinn, den Eigenkapitalbedarf und die ROI-Kennzahlen und exportieren oder kopieren Sie die CSV-Übersicht."
+  ],
+  "example": "Bei einem ARV von 400.000\u00a0$, einem Kaufpreis von 220.000\u00a0$ und einem Sanierungsbudget von 55.000\u00a0$ liegt die MAO nach 70%-Regel bei 400.000\u00a0$ × 70\u00a0% − 55.000\u00a0$ = 225.000\u00a0$ (Kaufpreis bestanden, mit 5.000\u00a0$ Abstand). Mit einem Kredit von 80\u00a0% (176.000\u00a0$, Anzahlung 44.000\u00a0$) zu 10\u00a0% Zinsen und reiner Zinszahlung für 6 Monate (8.800\u00a0$), zuzüglich 2 Points (3.520\u00a0$), Haltekosten von 7.200\u00a0$ (1.200\u00a0$ pro Monat), 3\u00a0% Kaufnebenkosten (6.600\u00a0$) und 8\u00a0% Verkaufsnebenkosten (32.000\u00a0$) betragen die Gesamtkosten des Projekts 333.120\u00a0$ und der Eigenkapitalbedarf 125.120\u00a0$. Daraus ergeben sich ein Nettogewinn von 66.880\u00a0$, ein Gesamt-ROI von 20,08\u00a0%, eine Cash-on-Cash-Rendite von 53,45\u00a0% (106,91\u00a0% annualisiert) und ein Break-even-ARV von 327.304,35\u00a0$.",
+  "faqs": [
+    {
+      "q": "Was ist die 70%-Regel beim Hausflipping?",
+      "a": "Die 70%-Regel besagt, dass Investoren höchstens 70\u00a0% des Werts nach der Sanierung (ARV) einer Immobilie abzüglich der geschätzten Sanierungskosten zahlen sollten. Diese Marge von 30\u00a0% soll Kauf- und Verkaufsnebenkosten, Haltekosten, Finanzierungskosten und den Gewinn auffangen."
+    },
+    {
+      "q": "Wie bildet der Rechner Bridge- oder Hard-Money-Finanzierungen ab?",
+      "a": "Die Finanzierung folgt dem Modell der reinen Zinszahlung, das bei Fix-and-Flip-Krediten üblich ist: Zinsen = Kreditbetrag × Jahreszins × (Haltemonate / 12). Hinzu kommen die Points auf den Kreditbetrag, die vorab fällig werden. Setzen Sie den Kreditanteil auf 0\u00a0%, um einen Flip ohne Fremdkapital abzubilden."
+    },
+    {
+      "q": "Was ist der Break-even-ARV und warum ist er wichtig?",
+      "a": "Der Break-even-ARV ist der minimale Wiederverkaufspreis, mit dem sich Kaufpreis, Sanierung, Kaufnebenkosten, Haltekosten und Finanzierungskosten nach Abzug der Verkaufsnebenkosten decken lassen. Der Vergleich Ihres Ziel-ARV mit dem Break-even-ARV zeigt, wie viel Sicherheitspuffer bei einer schwächeren Marktlage bleibt."
+    }
+  ],
+  "ui": {
+    "dealRehabSection": "Objekt & Sanierung",
+    "holdingClosingSection": "Haltekosten & Nebenkosten",
+    "financingSection": "Finanzierung",
+    "analysisSummary": "Zusammenfassung der Flip-Analyse",
+    "costBreakdown": "Kosten- und Kreditübersicht",
+    "arv": "Wert nach der Sanierung (ARV)",
+    "purchasePrice": "Kaufpreis",
+    "rehabCost": "Sanierungsbudget",
+    "holdingMonths": "Haltedauer (Monate)",
+    "monthlyHoldingCost": "Monatliche Haltekosten",
+    "buyClosingPct": "Kaufnebenkosten (%)",
+    "sellClosingPct": "Verkaufsnebenkosten (% des ARV)",
+    "loanPct": "Kredit (% des Kaufpreises)",
+    "interestRatePct": "Zinssatz (% p. a.)",
+    "loanPointsPct": "Bearbeitungsgebühr / Points (%)",
+    "resetDefaults": "Standardwerte zurücksetzen",
+    "errorInvalid": "Bitte gültige Werte eingeben: ARV und Kaufpreis von 1 bis 1.000.000.000, Haltedauer von 1 bis 60 Monaten, Kauf- und Verkaufsnebenkosten von 0 bis 25\u00a0%, Kredit von 0 bis 100\u00a0%, Zinssatz von 0 bis 50\u00a0%, Points von 0 bis 15\u00a0% und keine negativen Kosten.",
+    "netProfit": "Geschätzter Nettogewinn",
+    "rule70Status": "Status der 70%-Regel",
+    "passBadge": "Bestanden",
+    "overMaoBadge": "Über der MAO",
+    "mao70": "MAO nach 70%-Regel",
+    "vsMaoDelta": "Abstand zur MAO",
+    "cashRequired": "Eigenkapitalbedarf gesamt",
+    "roiPct": "Gesamt-ROI des Projekts",
+    "cashOnCashRoiPct": "Cash-on-Cash-Rendite",
+    "annualizedRoiPct": "Annualisierter ROI",
+    "breakEvenArv": "Break-even-ARV",
+    "notApplicable": "Entfällt",
+    "costItem": "Position",
+    "amount": "Betrag",
+    "downPayment": "Anzahlung",
+    "loanAmount": "Kreditbetrag",
+    "buyClosingCost": "Kaufnebenkosten",
+    "sellClosingCost": "Verkaufsnebenkosten",
+    "totalHoldingCost": "Haltekosten gesamt",
+    "totalInterestCost": "Zinsen (reine Zinszahlung)",
+    "loanPointsCost": "Bearbeitungsgebühr (Points)",
+    "totalFinancingCost": "Finanzierungskosten gesamt",
+    "totalProjectCost": "Gesamtkosten des Projekts"
+  }
+}

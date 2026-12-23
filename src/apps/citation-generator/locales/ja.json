@@ -1,0 +1,81 @@
+{
+  "name": "APA / MLA / Chicago 引用生成ツール",
+  "title": "APA・MLA・Chicagoの参考文献作成ツール（BibTeX出力対応）",
+  "summary": "ウェブサイト、書籍、雑誌論文を APA 7、MLA 9、Chicago 17、BibTeX の引用に整形します。",
+  "description": "ブラウザー上で APA 7、MLA 9、Chicago 17、BibTeX の形式の引用を作成します。著者は五人まで入力でき、雑誌論文の巻・号・ページや DOI にも対応します。本文中の引用を確認し、参考文献をコピーまたはダウンロードできます。",
+  "keywords": "引用 作成 ツール apa 7 mla 9 chicago 17 bibtex 参考文献 論文",
+  "steps": [
+    "資料の種類（ウェブサイト、書籍、雑誌論文）を選び、名と姓を入力して著者を五人まで追加します。",
+    "タイトル、サイト名・シリーズ名・雑誌名、発行日、雑誌の場合は巻・号・ページ、そして URL や DOI を入力します。",
+    "APA 7、MLA 9、Chicago 17、BibTeX を切り替えて参考文献と本文中の引用を確認し、コピーまたはダウンロードします。"
+  ],
+  "example": "2024年の雑誌論文「Structured Prompting for Reliable Code Synthesis」（Elena Rostova と Marcus Chen 著、Journal of Applied Computing, vol. 18, no. 4, pp. 210-224、DOI 10.1145/3601234.3601299）を引用すると、APA 7 では「Rostova, E., & Chen, M. (2024). Structured Prompting for Reliable Code Synthesis. Journal of Applied Computing, 18(4), 210-224. https://doi.org/10.1145/3601234.3601299」、本文中の引用は「(Rostova & Chen, 2024)」、BibTeX のキーは @article{rostova2024structured} になります。",
+  "faqs": [
+    {
+      "q": "複数の著者は APA 7、MLA 9、Chicago 17 でどのように書式が違いますか？",
+      "a": "APA 7 は名をイニシャルで表記し、参考文献リストでは最後の著者の前に & を置きます。本文中では三人以上の著者に et al. を使います。MLA 9 は名を省略せずに書き、三人以上の著者では Works Cited の項目と本文中の引用の両方で et al. を使います。Chicago 17 は入力したすべての著者を参考文献に並べ、最後の著者の前に 'and' を付けます。"
+    },
+    {
+      "q": "ウェブサイトや報告書に著者が記載されていない場合はどうなりますか？",
+      "a": "著者の行を削除するか、空欄のままにしてください。ジェネレーターはタイトルを参考文献の項目の先頭に自動的に移動し、APA と MLA の本文中の引用では短縮したタイトルを使います。"
+    },
+    {
+      "q": "DOI は完全なリンクと識別子のどちらを入力すればよいですか？",
+      "a": "どちらでも使えます。10.1145/3601234.3601299 と https://doi.org/10.1145/3601234.3601299 のどちらを貼り付けても、APA、MLA、Chicago では https://doi.org/... の正式なリンクに整えられ、BibTeX では DOI の識別子がそのまま残ります。"
+    }
+  ],
+  "ui": {
+    "formHeading": "資料の詳細",
+    "loadExample": "例を読み込む",
+    "clear": "クリア",
+    "sourceType": "資料の種類",
+    "typeWebsite": "ウェブサイト",
+    "typeBook": "書籍",
+    "typeJournal": "雑誌論文",
+    "authorsHeading": "著者（最大5人）",
+    "addAuthor": "著者を追加",
+    "removeAuthor": "削除",
+    "authorFirst": "名",
+    "authorFirstPlaceholder": "Elena",
+    "authorLast": "姓",
+    "authorLastPlaceholder": "Rostova",
+    "authorsLimitNote": "著者の上限（5人）に達しました。",
+    "noAuthorsNote": "著者が未入力のため、引用はタイトルから始まります。",
+    "titleLabel": "タイトル",
+    "titlePlaceholder": "Structured Prompting for Reliable Code Synthesis",
+    "containerWebsite": "サイト名",
+    "containerBook": "シリーズ・叢書（任意）",
+    "containerJournal": "雑誌名",
+    "containerPlaceholderWebsite": "MDN Web Docs",
+    "containerPlaceholderBook": "情報科学シリーズ",
+    "containerPlaceholderJournal": "Journal of Applied Computing",
+    "publisherLabel": "出版社",
+    "publisherPlaceholder": "MIT Press",
+    "yearLabel": "発行年",
+    "yearPlaceholder": "2024",
+    "monthDayLabel": "月・日",
+    "monthDayPlaceholder": "May 14",
+    "volumeLabel": "巻",
+    "volumePlaceholder": "18",
+    "issueLabel": "号",
+    "issuePlaceholder": "4",
+    "pagesLabel": "ページ",
+    "pagesPlaceholder": "210-224",
+    "urlLabel": "URL",
+    "urlPlaceholder": "https://example.org/article",
+    "doiLabel": "DOI",
+    "doiPlaceholder": "10.1145/3601234.3601299",
+    "accessedDateLabel": "閲覧日",
+    "accessedDatePlaceholder": "October 12, 2024",
+    "outputHeading": "整形済みの引用",
+    "styleApa": "APA 7",
+    "styleMla": "MLA 9",
+    "styleChicago": "Chicago 17",
+    "styleBibtex": "BibTeX",
+    "referenceLabel": "参考文献リストの項目",
+    "inTextLabel": "本文中の引用",
+    "emptyOutput": "資料のタイトルを入力すると引用が生成されます。",
+    "errorMissingTitle": "引用を生成するにはタイトルが必要です。",
+    "errorInvalidUrl": "URL は http:// または https:// で始めてください。"
+  }
+}

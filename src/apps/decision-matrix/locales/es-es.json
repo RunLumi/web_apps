@@ -1,0 +1,65 @@
+{
+  "name": "Matriz de decisión ponderada",
+  "title": "Matriz de decisión ponderada: compara y clasifica tus opciones",
+  "summary": "Puntúa opciones con criterios ponderados, destaca la ganadora y comparte la matriz con un enlace.",
+  "description": "Compara hasta 8 opciones con 10 criterios ponderados en una tabla ágil de pros y contras. Calcula los totales ordenados, exporta a CSV o comparte un enlace compacto.",
+  "keywords": "matriz de decisión ponderada pros contras puntuación ranking clasificación comparar csv compartir",
+  "steps": [
+    "Añade hasta 10 criterios de decisión y asigna a cada uno un peso de 1 a 10.",
+    "Introduce hasta 8 opciones y puntúa cada una de 0 a 10 en cada criterio.",
+    "Revisa la opción ganadora y los porcentajes, y después copia el enlace para compartir o descarga el archivo CSV."
+  ],
+  "example": "Al comparar 3 portátiles según los criterios Precio y valor (peso 8), Rendimiento (9), Autonomía de la batería (7) y Portabilidad (6), la puntuación máxima posible es 300. Ultrabook ligero puntúa 7, 8, 9 y 10 y suma 251 / 300 (83,7\u00a0%), por delante de Económico Plus con 217 / 300 (72,3\u00a0%) y de Estación de trabajo Pro con 194 / 300 (64,7\u00a0%).",
+  "faqs": [
+    {
+      "q": "¿Cómo se calcula el porcentaje de la puntuación ponderada?",
+      "a": "Cada puntuación de criterio (0–10) se multiplica por su peso (1–10), los resultados se suman para obtener el total ponderado y ese total se divide entre el máximo posible (suma de los pesos × 10) para obtener el porcentaje."
+    },
+    {
+      "q": "¿Qué pasa si dos opciones tienen el mismo total?",
+      "a": "Las opciones empatadas reciben el mismo puesto en la tabla de resumen, y el aviso de la mejor opción señala el empate en lugar de elegir un ganador de forma arbitraria."
+    },
+    {
+      "q": "¿Se sube mi matriz de decisión a algún sitio al copiar un enlace?",
+      "a": "No. Toda la matriz se codifica en el fragmento # de tu enlace, directamente en tu navegador, así que la matriz no se envía a ningún servidor."
+    }
+  ],
+  "ui": {
+    "sampleCrit1": "Precio y valor",
+    "sampleCrit2": "Rendimiento",
+    "sampleCrit3": "Autonomía de la batería",
+    "sampleCrit4": "Portabilidad",
+    "sampleOpt1": "Ultrabook ligero",
+    "sampleOpt2": "Estación de trabajo Pro",
+    "sampleOpt3": "Económico Plus",
+    "criteriaHeading": "Criterios y pesos (1–10)",
+    "criteriaCountLabel": "Criterios",
+    "addCriterion": "Añadir criterio",
+    "removeCriterion": "Eliminar criterio",
+    "criterionNameLabel": "Nombre del criterio",
+    "criterionPlaceholder": "p. ej. Coste",
+    "weightLabel": "Peso",
+    "newCriterionDefault": "Criterio nuevo",
+    "matrixHeading": "Opciones y puntuaciones (0–10)",
+    "matrixHint": "Puntúa cada opción de 0 (peor) a 10 (mejor) en cada criterio.",
+    "addOption": "Añadir opción",
+    "removeOption": "Eliminar opción",
+    "optionNameLabel": "Nombre de la opción",
+    "optionPlaceholder": "p. ej. Opción A",
+    "newOptionDefault": "Opción nueva",
+    "resultsHeading": "Resultados ordenados",
+    "winnerLabel": "Mejor opción",
+    "tiedWinnerLabel": "Empate en 1.º puesto",
+    "rankCol": "Puesto",
+    "optionCol": "Opción",
+    "scoreCol": "Puntuación ponderada",
+    "pctCol": "% de puntuación",
+    "actionsCol": "Acción",
+    "maxScoreMeta": "Máximo posible",
+    "invalidLink": "El enlace no es válido o es demasiado largo. Se muestra la matriz predeterminada.",
+    "emptyNameError": "Cada criterio y cada opción necesitan un nombre (de hasta 60 caracteres).",
+    "labelTooLongError": "Los nombres deben tener 60 caracteres o menos.",
+    "weightRangeError": "Los pesos deben ser números entre 1 y 10.",
+    "scoreRangeError": "Las puntuaciones deben ser números entre 0 y 10."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Calculadora de flipping inmobiliario (regla del 70%)",
+  "title": "Calculadora de flipping: regla del 70%, MAO y beneficio neto",
+  "summary": "Calcula la oferta máxima admisible (MAO) según la regla del 70%, el presupuesto de reforma, los costes de financiación, el beneficio neto, la rentabilidad cash-on-cash y el ARV de equilibrio.",
+  "description": "Calcula la MAO con la regla del 70%, el coste del préstamo hard money, el beneficio neto, el efectivo necesario y el ROI de tu flipping de viviendas, y exporta CSV.",
+  "keywords": "calculadora flipping inmobiliario regla del 70 mao house flipping reforma beneficio neto roi préstamo hard money arv",
+  "steps": [
+    "Introduce el valor posterior a la reforma (ARV) estimado, el precio de compra objetivo y el presupuesto total de reforma.",
+    "Define el tiempo de tenencia, los costes mensuales de tenencia, los porcentajes de gastos de cierre de compra y de venta, y las condiciones del préstamo.",
+    "Revisa el estado de la MAO según la regla del 70%, el beneficio neto, el efectivo necesario y las métricas de ROI, y exporta o copia el desglose en CSV."
+  ],
+  "example": "Con un ARV de 400.000\u00a0$, un precio de compra de 220.000\u00a0$ y un presupuesto de reforma de 55.000\u00a0$, la oferta máxima admisible (MAO) según la regla del 70% es 400.000\u00a0$ × 70\u00a0% − 55.000\u00a0$ = 225.000\u00a0$ (cumple, con un margen de 5.000\u00a0$). Con un préstamo del 80\u00a0% (176.000\u00a0$, con 44.000\u00a0$ de entrada) a un tipo de interés anual del 10\u00a0% y pago solo de intereses durante 6 meses (8.800\u00a0$), más una comisión de apertura del 2\u00a0% (3.520\u00a0$), 7.200\u00a0$ de costes de tenencia (1.200\u00a0$ al mes), gastos de cierre de compra del 3\u00a0% (6.600\u00a0$) y de venta del 8\u00a0% (32.000\u00a0$), el coste total del proyecto es de 333.120\u00a0$ y el efectivo necesario es de 125.120\u00a0$. Esto da un beneficio neto de 66.880\u00a0$, un ROI total del proyecto del 20,08\u00a0%, una rentabilidad cash-on-cash del 53,45\u00a0% (106,91\u00a0% anualizada) y un ARV de equilibrio de 327.304,35\u00a0$.",
+  "faqs": [
+    {
+      "q": "¿Qué es la regla del 70% en el flipping inmobiliario?",
+      "a": "La regla del 70% establece que un inversor no debería pagar más del 70\u00a0% del valor posterior a la reforma (ARV) de un inmueble, menos el coste estimado de la reforma. Ese margen del 30\u00a0% sirve para absorber los gastos de cierre de compra y de venta, los costes de tenencia, los costes de financiación y el beneficio."
+    },
+    {
+      "q": "¿Cómo modela la calculadora un préstamo puente o hard money?",
+      "a": "La financiación sigue el esquema de solo intereses habitual en los préstamos para flipping: el interés es igual al importe del préstamo × el tipo de interés anual × (meses de tenencia / 12), más la comisión de apertura, que se paga por adelantado y se calcula sobre el importe del préstamo. Para simular un flipping al contado, pon el porcentaje de préstamo en 0\u00a0%."
+    },
+    {
+      "q": "¿Qué es el ARV de equilibrio y por qué importa?",
+      "a": "El ARV de equilibrio es el precio de reventa mínimo necesario para cubrir el precio de compra, la reforma, los gastos de cierre de compra, los costes de tenencia y los costes de financiación, después de pagar los gastos de cierre de venta. Comparar tu ARV objetivo con el ARV de equilibrio muestra tu colchón de seguridad si el mercado se debilita."
+    }
+  ],
+  "ui": {
+    "dealRehabSection": "Compra y reforma",
+    "holdingClosingSection": "Costes de tenencia y de cierre",
+    "financingSection": "Financiación",
+    "analysisSummary": "Resumen del análisis de flipping",
+    "costBreakdown": "Desglose de costes y préstamo",
+    "arv": "Valor posterior a la reforma (ARV)",
+    "purchasePrice": "Precio de compra",
+    "rehabCost": "Presupuesto de reforma",
+    "holdingMonths": "Tiempo de tenencia (meses)",
+    "monthlyHoldingCost": "Coste de tenencia mensual",
+    "buyClosingPct": "Gastos de cierre de compra (%)",
+    "sellClosingPct": "Gastos de cierre de venta (% del ARV)",
+    "loanPct": "Préstamo (% del precio de compra)",
+    "interestRatePct": "Tipo de interés (% anual)",
+    "loanPointsPct": "Comisión de apertura (%)",
+    "resetDefaults": "Restablecer valores predeterminados",
+    "errorInvalid": "Introduce valores válidos: ARV y precio de compra de 1 a 1.000.000.000, tenencia de 1 a 60 meses, gastos de cierre de compra y de venta de 0 a 25\u00a0%, préstamo de 0 a 100\u00a0%, tipo de interés de 0 a 50\u00a0%, comisión de apertura de 0 a 15\u00a0% y costes no negativos.",
+    "netProfit": "Beneficio neto estimado",
+    "rule70Status": "Estado de la regla del 70%",
+    "passBadge": "Cumple",
+    "overMaoBadge": "Supera la MAO",
+    "mao70": "MAO según la regla del 70%",
+    "vsMaoDelta": "Margen frente a la MAO",
+    "cashRequired": "Efectivo total necesario",
+    "roiPct": "ROI total del proyecto",
+    "cashOnCashRoiPct": "Rentabilidad cash-on-cash",
+    "annualizedRoiPct": "ROI anualizado",
+    "breakEvenArv": "ARV de equilibrio",
+    "notApplicable": "No aplica",
+    "costItem": "Concepto",
+    "amount": "Importe",
+    "downPayment": "Entrada",
+    "loanAmount": "Importe del préstamo",
+    "buyClosingCost": "Gastos de cierre de compra",
+    "sellClosingCost": "Gastos de cierre de venta",
+    "totalHoldingCost": "Costes totales de tenencia",
+    "totalInterestCost": "Intereses del préstamo (solo intereses)",
+    "loanPointsCost": "Comisión de apertura del préstamo",
+    "totalFinancingCost": "Costes totales de financiación",
+    "totalProjectCost": "Coste total del proyecto"
+  }
+}

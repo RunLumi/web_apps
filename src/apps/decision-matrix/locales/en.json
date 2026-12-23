@@ -21,7 +21,7 @@
     },
     {
       "q": "Is my decision matrix uploaded anywhere when I copy a link?",
-      "a": "No. The entire matrix is encoded into the # fragment of your link locally in your browser, so nothing is sent to a server."
+      "a": "No. The entire matrix is encoded into the # fragment of your link locally in your browser, so the matrix is never sent to a server."
     }
   ],
   "ui": {

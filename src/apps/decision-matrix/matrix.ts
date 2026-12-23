@@ -260,11 +260,20 @@ export function parseMatrix(hash: string): MatrixState | null {
   return { criteria, options };
 }
 
+/**
+ * Spreadsheets run a cell that starts with = + - @ (or a tab or carriage return) as a formula.
+ * Names can arrive through a shared link, so such cells get a leading apostrophe.
+ */
+function neutralizeFormula(value: string): string {
+  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+}
+
 function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
-    return '"' + value.replace(/"/g, '""') + '"';
+  const safe = neutralizeFormula(value);
+  if (/[",\r\n]/.test(safe)) {
+    return '"' + safe.replace(/"/g, '""') + '"';
   }
-  return value;
+  return safe;
 }
 
 /**

@@ -1,0 +1,54 @@
+{
+  "name": "Trasporto accordi",
+  "title": "Trasporre gli accordi di un brano di semitoni, in su o in giù",
+  "summary": "Cambia in pochi secondi la tonalità di testi con accordi per chitarra e pianoforte.",
+  "description": "Trasponi testi con accordi e formati ChordPro di semitoni, scegli diesis o bemolle, mantieni la spaziatura e ottieni subito il tasto consigliato per il capotasto.",
+  "keywords": "trasporre accordi trasporto accordi chitarra semitoni capotasto chordpro diesis bemolle cambio tonalità",
+  "steps": [
+    "Incolla nella casella di testo un foglio con accordi sopra le parole o un brano in formato ChordPro.",
+    "Usa i pulsanti dei semitoni o il cursore (da −11 a +11) e scegli automatico, diesis o bemolle.",
+    "Controlla il suggerimento del capotasto e l'elenco degli accordi distinti, poi copia o scarica il testo trasposto."
+  ],
+  "example": "Trasporre G, D/F#, Em7 e C di +2 semitoni verso l'alto produce A, E/G#, F#m7 e D. Trasporre di −2 semitoni verso il basso suggerisce di mettere il capotasto al tasto 2 per mantenere la tonalità originale.",
+  "faqs": [
+    {
+      "q": "Come funziona il suggerimento del capotasto?",
+      "a": "Se un brano è troppo acuto o ha barré difficili, trasponi le forme degli accordi di N semitoni verso il basso e metti il capotasto al tasto N. Per esempio, con −2 semitoni il capotasto va al tasto 2, così le forme suonano nella tonalità originale."
+    },
+    {
+      "q": "Quando scegliere diesis (#) o bemolle (b)?",
+      "a": "La modalità automatica mantiene la grafia con bemolle per gli accordi con bemolle e nelle trasposizioni verso il basso, e la grafia con diesis nelle trasposizioni verso l'alto. Scegli Diesis o Bemolle se la tonalità di arrivo preferisce una notazione, come Bb invece di A#."
+    },
+    {
+      "q": "Vengono conservati il testo e la spaziatura delle colonne?",
+      "a": "Sì. Le normali righe di testo e le intestazioni di sezione, come [Verse 1], restano invariate. Le righe con soli accordi regolano automaticamente gli spazi quando i nomi degli accordi si allungano o si accorciano, così gli accordi restano allineati sopra le sillabe giuste."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Testo con accordi da trasporre",
+    "clear": "Svuota",
+    "loadExample": "Carica l'esempio",
+    "placeholder": "Incolla qui righe con accordi sopra il testo o nel formato [G]ChordPro [D/F#]testo...",
+    "sampleLyric1": "Grazia stupenda, com'è dolce il suono",
+    "sampleLyric2": "Un tempo ero ",
+    "sampleLyric3": "perduto, ma ",
+    "sampleLyric4": "ora sono ",
+    "sampleLyric5": "ritrovato",
+    "semitonesLabel": "Semitoni",
+    "semitonesUnit": "semitoni",
+    "stepAriaPrefix": "Trasporre",
+    "resetShiftAria": "Ripristina la trasposizione a 0 semitoni",
+    "accidentalLabel": "Scrittura delle alterazioni",
+    "accidentalAuto": "Automatico (in base alla direzione)",
+    "accidentalSharps": "Diesis (#)",
+    "accidentalFlats": "Bemolle (b)",
+    "outputHeading": "Testo con accordi trasposto",
+    "shiftSummaryLabel": "Trasposizione:",
+    "capoLabel": "Capotasto, tasto",
+    "capoNone": "Capotasto non necessario",
+    "chordsChangedLabel": "accordi trasposti",
+    "uniqueChordsHeading": "Accordi distinti",
+    "emptyPrompt": "Inserisci o incolla un testo con accordi a sinistra per trasporlo.",
+    "errorLimit": "Il testo supera il limite di 200.000 caratteri."
+  }
+}

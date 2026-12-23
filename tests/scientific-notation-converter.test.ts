@@ -187,6 +187,30 @@ test('handles zero, decimal boundary |exp| = 20 vs 21, and leading-dot inputs', 
   assert.equal(leadingDot?.sigFigs, 3);
 });
 
+test('reads a decimal comma as a decimal point and keeps comma thousands groups', () => {
+  const comma = parseAndConvert('3,5e4');
+  assert.notEqual(comma, null);
+  if (comma) {
+    assert.equal(comma.scientific, '3.5 × 10^4');
+    assert.equal(comma.eNotation, '3.5e4');
+    assert.equal(comma.decimal, '35000');
+  }
+  const small = parseAndConvert('0,001');
+  assert.notEqual(small, null);
+  if (small) {
+    assert.equal(small.scientific, '1 × 10^-3');
+    assert.equal(small.decimal, '0.001');
+  }
+  assert.equal(parseAndConvert('-2,5 × 10^-3')?.scientific, '-2.5 × 10^-3');
+  assert.equal(parseAndConvert('12,3456', 3)?.scientific, '1.23 × 10^1');
+  assert.equal(parseAndConvert('1,234')?.decimal, '1234');
+  assert.equal(parseAndConvert('1,234,567')?.decimal, '1234567');
+  // Failure paths: a second comma, a missing digit after the comma, or a missing integer part.
+  assert.equal(parseAndConvert('1,5,5'), null);
+  assert.equal(parseAndConvert('1,'), null);
+  assert.equal(parseAndConvert(',5'), null);
+});
+
 test('rejects invalid inputs, bad targetSigFigs, and extreme exponents |exp| > 300', () => {
   assert.equal(parseAndConvert(''), null);
   assert.equal(parseAndConvert('   '), null);

@@ -296,6 +296,35 @@ test('buildMatrixCsv outputs ranked rows and RFC 4180 escapes special characters
   assert.equal(lines[2], '"Plan ""A"", Basic",5,5,50 / 100,50.0%');
 });
 
+test('buildMatrixCsv prefixes formula-like names so spreadsheets show them as text', () => {
+  const state: MatrixState = {
+    criteria: [{ id: 'c1', name: '=cmd|x', weight: 5 }],
+    options: [
+      { id: 'o1', name: '=HYPERLINK("https://example.com")', scores: [9] },
+      { id: 'o2', name: '+1 plan', scores: [4] },
+      { id: 'o3', name: '-cost plan', scores: [3] },
+      { id: 'o4', name: '@team', scores: [2] },
+      { id: 'o5', name: '1+1 plan', scores: [1] },
+      { id: 'o6', name: 'Plan A', scores: [0] },
+    ],
+  };
+  const csv = buildMatrixCsv(state, scoreMatrix(state), {
+    option: 'Option',
+    total: 'Total',
+    pct: 'Pct',
+  });
+  const lines = csv.split('\n');
+  assert.equal(lines.length, 7);
+  assert.equal(lines[0], "Option,'=cmd|x (5),Total,Pct");
+  assert.equal(lines[1], '"\'=HYPERLINK(""https://example.com"")",9,45 / 50,90.0%');
+  assert.equal(lines[2], "'+1 plan,4,20 / 50,40.0%");
+  assert.equal(lines[3], "'-cost plan,3,15 / 50,30.0%");
+  assert.equal(lines[4], "'@team,2,10 / 50,20.0%");
+  // A formula character that is not the first character, and ordinary names, stay unchanged.
+  assert.equal(lines[5], '1+1 plan,1,5 / 50,10.0%');
+  assert.equal(lines[6], 'Plan A,0,0 / 50,0.0%');
+});
+
 test('nextMatrixId picks lowest unused sequential id', () => {
   assert.equal(nextMatrixId('c', []), 'c1');
   assert.equal(nextMatrixId('c', ['c1', 'c2', 'c4']), 'c3');
