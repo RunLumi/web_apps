@@ -4,6 +4,12 @@ import { Download } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
 
 type Mode = 'offset' | 'drift';
+type ShiftResult = ReturnType<typeof shift>;
+type DriftResult = ReturnType<typeof drift>;
+
+function isDriftResult(value: ShiftResult | DriftResult): value is DriftResult {
+  return 'scale' in value;
+}
 
 function formatSignedMs(ms: number) {
   return (ms > 0 ? '+' : '') + ms + ' ms';
@@ -28,7 +34,7 @@ export default function App({ ui, common }: AppProps) {
   const errorId = useId();
   const driftErrorId = useId();
 
-  const out = useMemo(() => {
+  const out = useMemo((): ShiftResult | DriftResult | string | null => {
     if (!source.trim()) return null;
     try {
       if (mode === 'drift') {
@@ -227,7 +233,7 @@ export default function App({ ui, common }: AppProps) {
               <p className="meta">
                 {ui.cues}: {result.count} · {ui.removed}: {result.removed} · {ui.clipped}:{' '}
                 {result.clipped}
-                {'scale' in result && (
+                {isDriftResult(result) && (
                   <>
                     {' '}
                     · {ui.speedLabel}: {result.scale.toFixed(4)}× ({formatSignedMs(result.startOffsetMs)}{' '}
