@@ -34,6 +34,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const reviewId = useId();
   const errorId = useId();
   const driftErrorId = useId();
+  const shiftedId = useId();
 
   const out = useMemo((): ShiftResult | DriftResult | string | null => {
     if (!source.trim()) return null;
@@ -224,13 +225,16 @@ export default function App({ lang, ui, common }: AppProps) {
         )}
       </div>
       <div className="panel stack">
-        <h2>{ui.shiftedHeading}</h2>
+        <h2 id={shiftedId}>{ui.shiftedHeading}</h2>
         {/* The live region stays small: only the summary or the error is announced, not the whole preview. */}
         <div aria-live="polite">
           {fileError ? (
             <p role="alert">{ui.errorFile}</p>
           ) : typeof out === 'string' ? (
-            <p id={out === 'offset' ? errorId : isDriftInputError ? driftErrorId : undefined} role="alert">
+            <p
+              id={out === 'offset' ? errorId : isDriftInputError ? driftErrorId : undefined}
+              role="alert"
+            >
               {errors[out] || errors.format}
             </p>
           ) : (
@@ -256,6 +260,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 <strong id={reviewId}>{ui.review}</strong>
                 <pre
                   aria-labelledby={reviewId}
+                  role="region"
                   tabIndex={0}
                   dir="ltr"
                   style={{ maxHeight: '12rem', overflow: 'auto' }}
@@ -281,7 +286,11 @@ export default function App({ lang, ui, common }: AppProps) {
                 )}
               </div>
             )}
-            {result.count > 0 && <pre>{result.preview}</pre>}
+            {result.count > 0 && (
+              <pre tabIndex={0} role="region" aria-labelledby={shiftedId}>
+                {result.preview}
+              </pre>
+            )}
           </>
         )}
         <div>

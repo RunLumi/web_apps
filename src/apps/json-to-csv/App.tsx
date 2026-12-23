@@ -20,6 +20,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const [out, setOut] = useState<ReturnType<typeof convert>>();
   const [error, setError] = useState('');
   const errorId = useId();
+  const previewId = useId();
 
   useEffect(() => {
     setOut(undefined);
@@ -84,7 +85,7 @@ export default function App({ lang, ui, common }: AppProps) {
         </label>
       </div>
       <div className="panel stack">
-        <h2>{ui.previewHeading}</h2>
+        <h2 id={previewId}>{ui.previewHeading}</h2>
         <div aria-live="polite">
           {error ? (
             <p id={errorId} role="alert">
@@ -100,9 +101,16 @@ export default function App({ lang, ui, common }: AppProps) {
             <p>{source.trim() ? ui.converting : ui.emptyPrompt}</p>
           )}
         </div>
-        <pre>{out?.preview}</pre>
+        <pre tabIndex={0} role="region" aria-labelledby={previewId} dir="ltr">
+          {out?.preview}
+        </pre>
         <div className="actions">
-          <Download common={common} text={out ? '\ufeff' + out.csv : ''} name="data.csv" type="text/csv" />
+          <Download
+            common={common}
+            text={out ? '\ufeff' + out.csv : ''}
+            name="data.csv"
+            type="text/csv"
+          />
           <Copy common={common} text={out?.csv || ''} />
         </div>
       </div>

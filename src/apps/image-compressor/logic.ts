@@ -3,6 +3,19 @@ export function isLongestSide(value: string): boolean {
   return Number.isInteger(+value) && +value >= 1 && +value <= 8192;
 }
 
+// Output size for a longest side. A photo is only ever shrunk, and each edge keeps at least 1 px.
+export function fitSize(
+  width: number,
+  height: number,
+  longestSide: number,
+): { width: number; height: number } {
+  const scale = Math.min(1, longestSide / Math.max(width, height));
+  return {
+    width: Math.max(1, Math.round(width * scale)),
+    height: Math.max(1, Math.round(height * scale)),
+  };
+}
+
 // Whole-number percentage of bytes removed by a re-encode. Zero or less means
 // no saving. A zero or invalid original size returns 0 instead of NaN.
 export function savingPercent(originalBytes: number, outputBytes: number): number {

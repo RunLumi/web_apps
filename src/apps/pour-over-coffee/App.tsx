@@ -65,7 +65,11 @@ export default function App({ lang, ui, common }: AppProps) {
               </thead>
               <tbody>
                 {targets.map((n, i) => (
-                  <tr key={i} className={!clock.done && i === index ? 'active' : ''}>
+                  <tr
+                    key={i}
+                    className={!clock.done && i === index ? 'active' : ''}
+                    aria-current={!clock.done && i === index ? 'step' : undefined}
+                  >
                     <td>{time(starts[i])}</td>
                     <td>+{weight(n - (targets[i - 1] || 0))} g</td>
                     <td>{weight(n)} g</td>
@@ -93,11 +97,7 @@ export default function App({ lang, ui, common }: AppProps) {
               {clock.done ? ui.drain : ui.pourTo + weight(targets[index]) + ' g'}
             </h2>
             <p aria-live="polite">
-              {clock.done
-                ? ui.complete
-                : index === 0
-                  ? ui.bloom
-                  : ui.pourStep + (index + 1) + ' / 4'}
+              {clock.done ? ui.complete : index === 0 ? ui.bloom : ui.pourStep + (index + 1) + ' / 4'}
             </p>
             <ClockControls common={common} {...clock} />
           </>

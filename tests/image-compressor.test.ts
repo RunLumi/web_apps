@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
+  fitSize,
   imageDimensions,
   isLongestSide,
   savingLabel,
@@ -56,6 +57,18 @@ test('the longest side accepts whole pixels from 1 to 8192 and rejects the rest'
   assert.equal(isLongestSide('1.5'), false);
   assert.equal(isLongestSide(''), false);
   assert.equal(isLongestSide('wide'), false);
+});
+
+test('fitSize reproduces the English worked example and only ever shrinks a photo', () => {
+  // Valid case: the example in en.json, 4032 × 3024 at a 1600 px limit, becomes 1600 × 1200.
+  assert.deepEqual(fitSize(4032, 3024, 1600), { width: 1600, height: 1200 });
+  // A portrait photo limits its height instead.
+  assert.deepEqual(fitSize(3024, 4032, 1600), { width: 1200, height: 1600 });
+  // Boundary: a longest side equal to the limit is unchanged, and a smaller original keeps its size.
+  assert.deepEqual(fitSize(1600, 900, 1600), { width: 1600, height: 900 });
+  assert.deepEqual(fitSize(800, 600, 1600), { width: 800, height: 600 });
+  // Failure path: a very thin strip keeps at least 1 px on its short edge instead of becoming 0 px.
+  assert.deepEqual(fitSize(8192, 1, 100), { width: 100, height: 1 });
 });
 
 test('the longest-side field names its error only while the value is invalid', () => {
@@ -169,7 +182,10 @@ test('imageDimensions reads lossy, lossless and extended WebP canvas sizes', () 
 
 test('App refuses a declared oversize photo before it decodes anything', () => {
   const app = readText('../src/apps/image-compressor/App.tsx');
-  assert.match(app, /import \{ imageDimensions, isLongestSide, savingLabel \} from '\.\/logic';/);
+  assert.match(
+    app,
+    /import \{ fitSize, imageDimensions, isLongestSide, savingLabel \} from '\.\/logic';/,
+  );
   assert.ok(
     app.indexOf('imageDimensions(head)') > 0 &&
       app.indexOf('imageDimensions(head)') < app.indexOf('createImageBitmap(file)'),

@@ -26,7 +26,7 @@ test('preset label uses the translated words from the locale and keeps the numbe
   assert.ok(!label.includes('Focus'));
 });
 
-for (const id of ['es-es', 'de', 'ja', 'fr', 'ko', 'zh-hans', 'zh-hant']) {
+for (const id of ['es-es', 'de', 'ja', 'fr', 'ko', 'zh-hans', 'zh-hant', 'bg']) {
   test(`${id} locale has the same keys, step count and FAQ shape as en.json`, () => {
     const loc = load(id);
     assert.deepEqual(Object.keys(loc).sort(), Object.keys(en).sort());
