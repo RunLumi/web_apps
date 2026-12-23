@@ -1,0 +1,83 @@
+{
+  "name": "交互式正则表达式测试器、调试器与速查表",
+  "title": "用实时高亮与捕获组测试和调试 JavaScript 正则表达式",
+  "summary": "在浏览器中离线匹配、高亮、调试捕获组，预览替换结果并检查语法。",
+  "description": "运行于 100% 本地环境的交互式 JavaScript 正则表达式测试与调试工具：可使用 g/i/m/s/u 标志测试模式，查看编号与命名捕获组，预览查找替换结果，并浏览简明语法速查表。",
+  "keywords": "正则表达式测试 正则 调试器 捕获组 替换 速查表 JavaScript 模式匹配",
+  "steps": [
+    "输入正则表达式模式（或选择邮箱、URL、ISO 日期、十六进制颜色等快捷预设），并切换 g、i、m、s 或 u 标志。",
+    "粘贴或输入测试文本（最多 200,000 个字符），还可以用 $1 或 $<名称> 反向引用填写替换模板。",
+    "查看实时高亮的匹配项、字符范围、编号与命名捕获组，并复制匹配值或替换后的输出。"
+  ],
+  "example": "用 g 标志测试模式 (\\d{4})-(\\d{2})-(\\d{2})，对文本 “Launch: 2026-12-19, Review: 2027-01-15” 会找到 2 个匹配：“2026-12-19” 位于范围 8–18（$1=“2026”，$2=“12”，$3=“19”），“2027-01-15” 位于范围 28–38（$1=“2027”，$2=“01”，$3=“15”）。",
+  "faqs": [
+    {
+      "q": "g、i、m、s、u 正则标志分别有什么作用？",
+      "a": "g（全局）会查找所有匹配，而不是找到第一个就停止；i（忽略大小写）让大小写字母等价匹配；m（多行）让 ^ 和 $ 匹配每一行的开头和结尾；s（dotAll）让 . 也能匹配换行符；u（Unicode）启用完整的 Unicode 码点与属性匹配。"
+    },
+    {
+      "q": "如何防护零长度匹配和大型输入？",
+      "a": "当模式匹配空字符串（例如 ^ 或 a*）时，引擎会自动把索引向后推进，防止无限循环。模式长度上限为 1,000 个字符，输入文本上限为 200,000 个字符，结果上限为 500 个匹配。"
+    },
+    {
+      "q": "能否在预览替换时使用捕获组？",
+      "a": "可以。编号组可输入 $3/$2/$1 这样的替换字符串，命名组 (?<year>\\d{4}) 可用 $<year>。实时替换文本会即时显示，并可一键复制。"
+    }
+  ],
+  "ui": {
+    "patternHeading": "模式与测试输入",
+    "patternLabel": "正则表达式",
+    "patternPlaceholder": "例如：(\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "标志",
+    "flag_g": "全局",
+    "flag_i": "忽略大小写",
+    "flag_m": "多行",
+    "flag_s": "DotAll",
+    "flag_u": "Unicode",
+    "presetsLabel": "快捷预设",
+    "preset_email": "邮箱",
+    "preset_url": "URL",
+    "preset_iso-date": "ISO 日期",
+    "preset_hex-color": "十六进制颜色",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "整数",
+    "textLabel": "测试文本",
+    "textPlaceholder": "粘贴或输入要测试的文本…",
+    "replacementLabel": "替换（可选）",
+    "replacementPlaceholder": "例如：$3/$2/$1",
+    "resultsHeading": "匹配结果与调试器",
+    "emptyPatternPrompt": "输入正则表达式模式或选择一个预设，开始匹配。",
+    "errorLimit": "输入超出安全上限（模式最多 1,000 个字符，文本最多 200,000 个字符）。",
+    "errorInvalid": "无效的正则表达式",
+    "matchSingular": "个匹配",
+    "matchPlural": "个匹配",
+    "truncatedNotice": "仅显示前 500 个匹配",
+    "highlightedHeading": "高亮预览",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "输入测试文本，即可预览高亮的匹配项。",
+    "matchesHeading": "匹配项与捕获组",
+    "noMatches": "未找到匹配项。",
+    "colIndex": "#",
+    "colMatch": "匹配",
+    "colRange": "范围",
+    "colGroups": "捕获组",
+    "emptyMatchLabel": "（空）",
+    "noGroups": "—",
+    "replacedHeading": "替换后的输出",
+    "copyReplaced": "复制替换后的输出",
+    "copyMatches": "复制匹配项",
+    "cheatsheetHeading": "正则表达式语法速查表",
+    "colToken": "语法",
+    "colMeaning": "含义",
+    "cheat_dot": "除换行符外的任意字符（启用 s 标志后也包括换行符）",
+    "cheat_classes": "数字（0–9）、单词字符（字母、数字、_）、空白字符",
+    "cheat_anchors": "字符串或行的开头、字符串或行的结尾、单词边界",
+    "cheat_quantifiers": "0 次或多次、1 次或多次、0 次或 1 次（加 ? 变为惰性匹配）",
+    "cheat_braces": "前一个语法元素重复 n 到 m 次",
+    "cheat_sets": "匹配 a/b/c 之一的字符集合，或排除 a/b/c 的否定字符集合",
+    "cheat_groups": "捕获组（$1、$2…）或非捕获组",
+    "cheat_named": "命名捕获组，通过 $<名称> 引用",
+    "cheat_alternation": "选择：匹配表达式 a 或表达式 b",
+    "cheat_lookahead": "正向或负向前瞻断言"
+  }
+}
