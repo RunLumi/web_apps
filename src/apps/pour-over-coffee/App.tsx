@@ -58,9 +58,9 @@ export default function App({ lang, ui, common }: AppProps) {
             <table>
               <thead>
                 <tr>
-                  <th>{ui.time}</th>
-                  <th>{ui.add}</th>
-                  <th>{ui.scale}</th>
+                  <th scope="col">{ui.time}</th>
+                  <th scope="col">{ui.add}</th>
+                  <th scope="col">{ui.scale}</th>
                 </tr>
               </thead>
               <tbody>

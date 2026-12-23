@@ -1,0 +1,30 @@
+{
+  "name": "Keskendumistaimer",
+  "title": "Pomodoro-taimer seadistatava töö- ja pausiajaga",
+  "summary": "Määra töölõik ja lühike paus vaikse taimeriga.",
+  "description": "Vali töölõigu ja pausi pikkus ning käivita vaikne tagasiloendus. Vahelehe pealkiri näitab tööaja jooksul järelejäänud aega.",
+  "keywords": "pomodoro õppimine töö puhkus tootlikkus 25 minutit taimer keskendumine",
+  "steps": [
+    "Määra keskendumise ja pausi minutid.",
+    "Vajuta Alusta. Praeguse lõigu saad vajadusel alati peatada või lähtestada.",
+    "Kui taimer lõpeb, vali järgmine lõik ja alusta seda."
+  ],
+  "example": "25-minutiline keskendumislõik ja 5-minutiline paus võtavad pool tundi, kui alustad pausi kohe.",
+  "faqs": [
+    {
+      "q": "Kas taimer heliseb?",
+      "a": "See taimer on vaikne. Ta kasutab kellaaega, et järele jõuda, kui tuled tagasi taustal olnud vahelehele. Lehe sulgemine või uuesti laadimine tühjendab seansi."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Seansi pikkus",
+    "focus": "Keskendumine",
+    "break": "Paus",
+    "min": "min",
+    "timesUp": "Aeg on läbi",
+    "errorRange": "Kasuta 1 kuni 180 täisminutit.",
+    "note": "Vaikne tagasiloendus. Hoia see vaheleht lahti. Käimasoleva lõigu muutmiseks lähtesta taimer.",
+    "switchToFocus": "Lülitu keskendumisele",
+    "switchToBreak": "Lülitu pausile"
+  }
+}

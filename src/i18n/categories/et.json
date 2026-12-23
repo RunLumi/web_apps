@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF ja dokumendid",
+    "h1": "PDF ja dokumendid",
+    "title": "Tasuta kohalikud PDF- ja dokumenditööriistad",
+    "summary": "Ühenda, jaga, tihenda ja vaata PDF-dokumente ilma faile üles laadimata.",
+    "description": "Muuda, ühenda, jaga ja optimeeri PDF-faile otse oma brauseris. Ei mingit üleslaadimist, tulemus kohe."
+  },
+  "images": {
+    "name": "Pildid ja graafika",
+    "h1": "Pildid ja graafika",
+    "title": "Tasuta brauseripõhised pildi- ja fototööriistad",
+    "summary": "Tihenda, muuda suurust ja teisenda fotosid kohapeal oma seadmes.",
+    "description": "Tihenda, muuda suurust ja teisenda JPEG-, PNG- ja WebP-pilte otse brauseris, ilma ühtegi fotot üles laadimata."
+  },
+  "audio-video": {
+    "name": "Heli, video ja subtiitrid",
+    "h1": "Heli, video ja subtiitrid",
+    "title": "Tasuta brauseripõhised heli-, video- ja subtiitritööriistad",
+    "summary": "Nihuta subtiitreid ja töötle meediafaile kohapeal oma vahelehel.",
+    "description": "Sünkrooni SRT-subtiitreid ning vaata või muuda heli- ja videofaile otse brauseris, ilma failide üleslaadimiseta."
+  },
+  "files": {
+    "name": "Failid ja arhiivid",
+    "h1": "Failid ja arhiivid",
+    "title": "Tasuta brauseripõhised faili- ja arhiivitööriistad",
+    "summary": "Vaata, jaga ja paki kohalikke faile ilma brauserist lahkumata.",
+    "description": "Tööta arhiivide, kontrollsummade ja struktureeritud failidega privaatselt oma brauseri vahelehel."
+  },
+  "text": {
+    "name": "Tekst ja kirjutamine",
+    "h1": "Tekst ja kirjutamine",
+    "title": "Tasuta teksti vormindus- ja kirjutustööriistad",
+    "summary": "Loenda, puhasta, võrdle ja vorminda teksti kohapeal. Saidianalüütika loeb lehevisiite, mitte tööriistade sisu.",
+    "description": "Analüüsi, puhasta, võrdle ja teisenda lihtteksti ning Markdowni otse oma brauseris."
+  },
+  "developer": {
+    "name": "Arendaja ja andmed",
+    "h1": "Arendaja ja andmed",
+    "title": "Brauseritööriistad arendajatele ja andmetöötlusele",
+    "summary": "Teisenda JSON CSV-ks, vorminda andmeid ja testi regulaaravaldisi kohapeal.",
+    "description": "Teisenda struktureeritud andmeid, nagu JSON ja CSV, kodeeri väärtusi ja silu arendajavorminguid privaatselt selles vahelehes."
+  },
+  "design": {
+    "name": "Disain ja CSS",
+    "h1": "Disain ja CSS",
+    "title": "Tasuta CSS- ja kasutajaliidese disainigeneraatorid",
+    "summary": "Peenhäälesta varje, värve ja paigutusreegleid eelvaatega.",
+    "description": "Loo puhtaid CSS-i karpvarje, värvipalette ja disainitokeneid, mida näed kohe brauseris eelvaatena."
+  },
+  "calculators": {
+    "name": "Kalkulaatorid ja matemaatika",
+    "h1": "Kalkulaatorid ja matemaatika",
+    "title": "Tasuta kalkulaatorid ja vahedaegade planeerijad",
+    "summary": "Planeeri jooksu vahedaegu, rahandust ja igapäevaseid arvutusi selgete valemitega.",
+    "description": "Arvuta jooksu tempot ja vahedaegu, protsente ning praktilisi arve kohapeal läbipaistvate valemitega."
+  },
+  "converters": {
+    "name": "Ühiku- ja ajateisendajad",
+    "h1": "Ühiku- ja ajateisendajad",
+    "title": "Tasuta ühikute, mõõtude ja aja teisendajad",
+    "summary": "Teisenda ühikuid, ajavööndeid ja arvusüsteeme täpselt oma brauseris.",
+    "description": "Kiired ja täpsed ühiku-, kuupäeva- ja ajavööndi teisendused, mis töötavad kohapeal ja arvestavad keele vormindusreegleid."
+  },
+  "productivity": {
+    "name": "Taimerid ja tootlikkus",
+    "h1": "Taimerid ja tootlikkus",
+    "title": "Tasuta keskendumistaimerid ja rühma tootlikkuse tööriistad",
+    "summary": "Mõõda keskendumisseanssi või jaga rühm tasakaalustatud meeskondadeks.",
+    "description": "Käivita vaikseid keskendumistaimereid, koosta tasakaalustatud meeskondi ja lihtsusta igapäevaseid seansse ilma konto loomiseta."
+  },
+  "security": {
+    "name": "Turvalisus ja privaatsus",
+    "h1": "Turvalisus ja privaatsus",
+    "title": "Tasuta kohalikud turvalisuse ja privaatsuse tööriistad",
+    "summary": "Loo paroole, räsisid ja kohalikke tokeneid. Sinu sisestatud andmeid ei saadeta võrku.",
+    "description": "Loo tugevaid paroole, arvuta failide räsisid ja eemalda metaandmed täielikult oma seadmes."
+  },
+  "everyday": {
+    "name": "Igapäev ja elustiil",
+    "h1": "Igapäev ja elustiil",
+    "title": "Igapäevased abivahendid ja retseptikalkulaatorid",
+    "summary": "Valmista pour-over-kohvi ja lahenda praktilisi igapäevaseid ülesandeid täpsete mõõtudega.",
+    "description": "Mõõda pour-over-kohvi retsepte ning lihtsusta praktilisi igapäevaseid rutiine otse oma brauseris."
+  }
+}
