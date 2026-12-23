@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import { formatNumber, localeDefaults } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -19,6 +19,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const [safe, setSafe] = useState(true);
   const [out, setOut] = useState<ReturnType<typeof convert>>();
   const [error, setError] = useState('');
+  const errorId = useId();
 
   useEffect(() => {
     setOut(undefined);
@@ -64,6 +65,8 @@ export default function App({ lang, ui, common }: AppProps) {
           aria-label="JSON"
           spellCheck={false}
           rows={10}
+          aria-invalid={error !== ''}
+          aria-describedby={error ? errorId : undefined}
           placeholder='[{"id": 1}]'
           value={source}
           onChange={(e) => setSource(e.target.value)}
@@ -84,7 +87,9 @@ export default function App({ lang, ui, common }: AppProps) {
         <h2>{ui.previewHeading}</h2>
         <div aria-live="polite">
           {error ? (
-            <p role="alert">{errors[error] ?? ui.errorInvalid}</p>
+            <p id={errorId} role="alert">
+              {errors[error] ?? ui.errorInvalid}
+            </p>
           ) : out ? (
             <p className="meta">
               {formatNumber(lang, out.rows)} {ui.rows} × {formatNumber(lang, out.columns)}{' '}

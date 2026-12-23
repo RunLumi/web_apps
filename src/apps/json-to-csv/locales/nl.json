@@ -1,0 +1,37 @@
+{
+  "name": "JSON naar CSV",
+  "title": "Een JSON-array omzetten naar CSV in je browser",
+  "summary": "Maak van geneste JSON een platte tabel voor je spreadsheet.",
+  "description": "Plak een JSON-object of een array met records. Bekijk de kolommen en exporteer CSV met komma’s of puntkomma’s, allemaal in dit tabblad.",
+  "keywords": "json naar csv omzetten converteren converter spreadsheet excel geneste objecten platmaken array tabel scheidingsteken",
+  "steps": [
+    "Plak JSON tot 2 MB. Gebruik één object of een array met objecten.",
+    "Kies een scheidingsteken en controleer de eerste rijen op geneste kolommen.",
+    "Kopieer de CSV of download een UTF-8-bestand. Laat de formulebeveiliging aan bij onbekende tekst."
+  ],
+  "example": "Het object {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} levert twee kolommen op, city.name en days. De lijst blijft in één cel.",
+  "faqs": [
+    {
+      "q": "Wat kan er veranderen bij het omzetten?",
+      "a": "Ontbrekende waarden en null-waarden worden lege cellen. Letterlijke punten in sleutels worden ge-escapet. Zet lange ID’s tussen aanhalingstekens om alle cijfers te behouden. Formulebeveiliging zet een apostrof voor riskante tekst. Importeer gevoelige kolommen als tekst in je spreadsheet."
+    }
+  ],
+  "ui": {
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "delimiter": "Scheidingsteken",
+    "comma": "Komma",
+    "semicolon": "Puntkomma",
+    "guardFormulas": "Beveiligen tegen spreadsheetformules",
+    "previewHeading": "CSV-voorbeeld",
+    "errorLimit": "Limiet: 2 MB, 20.000 rijen, 200 kolommen, 250.000 cellen en 32 geneste niveaus.",
+    "errorShape": "Gebruik records met minstens één kolom en eindige getallen.",
+    "errorWorker": "De browser kon de converter niet starten. Laad de pagina opnieuw en probeer het nog eens.",
+    "errorInvalid": "Ongeldige JSON. Controleer aanhalingstekens, komma’s en haakjes.",
+    "rows": "rijen",
+    "columns": "kolommen",
+    "firstFiveRows": "Eerste 5 rijen",
+    "converting": "Bezig met omzetten…",
+    "emptyPrompt": "Plak JSON om te beginnen."
+  }
+}

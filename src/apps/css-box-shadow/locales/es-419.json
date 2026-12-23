@@ -1,0 +1,30 @@
+{
+  "name": "Sombra de caja CSS",
+  "title": "Generador de box-shadow CSS con vista previa en vivo",
+  "summary": "Ajusta una sombra, copia el CSS o comparte tu configuración.",
+  "description": "Diseña un box-shadow CSS con vista previa en vivo. Ajusta desplazamientos, desenfoque, extensión, color y opacidad, y copia la regla o un enlace de configuración.",
+  "keywords": "generador box-shadow css sombra de caja hoja de estilos diseño web ui desenfoque inset color",
+  "steps": [
+    "Define el desplazamiento horizontal y vertical en píxeles.",
+    "Ajusta el desenfoque, la extensión, el color y la opacidad. Activa Interior (inset) para una sombra interna.",
+    "Copia la declaración CSS o envía el enlace de configuración a un colaborador."
+  ],
+  "example": "Un desplazamiento horizontal de 0 px, uno vertical de 12 px y un desenfoque de 28 px centran una sombra suave debajo del elemento.",
+  "faqs": [
+    {
+      "q": "¿Qué contiene un enlace de configuración?",
+      "a": "La parte que va después de # guarda los seis valores de los controles deslizantes y del color, además del interruptor inset. Cualquiera que abra el enlace puede ver o cambiar esos valores."
+    }
+  ],
+  "ui": {
+    "x": "Horizontal",
+    "y": "Vertical",
+    "blur": "Desenfoque",
+    "spread": "Extensión",
+    "alpha": "Opacidad",
+    "invalidLink": "El enlace de configuración no es válido. Se muestran los valores predeterminados.",
+    "color": "Color",
+    "inset": "Interior (inset)",
+    "copyCss": "Copiar CSS"
+  }
+}

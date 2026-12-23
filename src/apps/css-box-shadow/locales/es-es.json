@@ -1,0 +1,30 @@
+{
+  "name": "Sombras CSS con box-shadow",
+  "title": "Creador de sombras CSS box-shadow con previsualización",
+  "summary": "Retoca la sombra, copia el código CSS o comparte tus ajustes.",
+  "description": "Crea una sombra CSS con box-shadow y mírala al instante. Modifica el desfase, el difuminado, la expansión, el color y la opacidad, y después copia la regla o un enlace con los ajustes.",
+  "keywords": "crear sombras css box-shadow online hojas de estilo diseño ui difuminado sombra interior inset color generador",
+  "steps": [
+    "Indica en píxeles el desfase horizontal y el vertical.",
+    "Ajusta el difuminado, la expansión, el color y la opacidad. Marca Hacia dentro (inset) si quieres una sombra interior.",
+    "Copia la declaración CSS o envía el enlace de ajustes a quien colabore contigo."
+  ],
+  "example": "Con un desfase horizontal de 0 px, uno vertical de 12 px y un difuminado de 28 px, queda una sombra suave centrada bajo el elemento.",
+  "faqs": [
+    {
+      "q": "¿Qué incluye un enlace de ajustes?",
+      "a": "Lo que aparece detrás de # almacena los seis valores de los deslizadores y del color, junto con el interruptor inset. Quien abra el enlace podrá consultar o modificar esos valores."
+    }
+  ],
+  "ui": {
+    "x": "Horizontal",
+    "y": "Vertical",
+    "blur": "Difuminado",
+    "spread": "Expansión",
+    "alpha": "Opacidad",
+    "invalidLink": "Enlace de ajustes no válido. Se muestran los valores por defecto.",
+    "color": "Color",
+    "inset": "Hacia dentro (inset)",
+    "copyCss": "Copiar el CSS"
+  }
+}

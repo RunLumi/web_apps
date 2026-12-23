@@ -1,0 +1,37 @@
+{
+  "name": "JSON 转 CSV",
+  "title": "在浏览器中将 JSON 数组转换为 CSV",
+  "summary": "将嵌套 JSON 展开为可直接用于电子表格的表格。",
+  "description": "粘贴 JSON 对象或记录数组，预览各列，并导出以逗号或分号分隔的 CSV，全部在此标签页中完成。",
+  "keywords": "json转csv 在线转换 转换器 电子表格 excel 嵌套对象 扁平化 数组 表格 分隔符",
+  "steps": [
+    "粘贴不超过 2 MB 的 JSON。可使用单个对象或对象数组。",
+    "选择分隔符，并在前几行中检查嵌套字段生成的列。",
+    "复制 CSV 或下载 UTF-8 文件。处理不熟悉的文本时，请保持公式防护开启。"
+  ],
+  "example": "对象 {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} 会生成两列：city.name 和 days。列表保留在单个单元格中。",
+  "faqs": [
+    {
+      "q": "转换过程中哪些内容可能发生变化？",
+      "a": "缺失值和 null 会变为空白单元格。键名中原有的点号会被转义。长 ID 请加引号，以保留全部数字。公式防护会在有风险的文本前添加撇号。敏感列请在电子表格中以文本格式导入。"
+    }
+  ],
+  "ui": {
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "delimiter": "分隔符",
+    "comma": "逗号",
+    "semicolon": "分号",
+    "guardFormulas": "防范电子表格公式",
+    "previewHeading": "CSV 预览",
+    "errorLimit": "上限：2 MB、20,000 行、200 列、250,000 个单元格和 32 层嵌套。",
+    "errorShape": "请使用至少包含一列且数字均为有限值的记录。",
+    "errorWorker": "浏览器无法启动转换器。请刷新页面后重试。",
+    "errorInvalid": "JSON 无效。请检查引号、逗号和括号。",
+    "rows": "行",
+    "columns": "列",
+    "firstFiveRows": "前 5 行",
+    "converting": "正在转换…",
+    "emptyPrompt": "粘贴 JSON 即可开始。"
+  }
+}

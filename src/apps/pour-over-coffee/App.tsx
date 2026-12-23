@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { AppProps } from '../../lib/model';
 import { ClockControls, Range } from '../../components/Controls';
 import { useClock } from '../../lib/clock';
@@ -11,6 +11,7 @@ const starts = [0, 45, 90, 135];
 export default function App({ lang, ui, common }: AppProps) {
   const [grams, setGrams] = useState('20');
   const [ratio, setRatio] = useState(16);
+  const errorId = useId();
   const targets = recipe(Number(grams), ratio);
   const clock = useClock(180000);
   const index = starts.findLastIndex((s) => clock.elapsed >= s * 1000);
@@ -28,6 +29,8 @@ export default function App({ lang, ui, common }: AppProps) {
             min={5}
             max={100}
             step={0.1}
+            aria-invalid={!targets}
+            aria-describedby={targets ? undefined : errorId}
             value={grams}
             onChange={(e) => {
               setGrams(e.target.value);
@@ -72,7 +75,9 @@ export default function App({ lang, ui, common }: AppProps) {
             </table>
           </>
         ) : (
-          <p role="alert">{ui.errorRange}</p>
+          <p id={errorId} role="alert">
+            {ui.errorRange}
+          </p>
         )}
       </div>
       <div className="panel timer">

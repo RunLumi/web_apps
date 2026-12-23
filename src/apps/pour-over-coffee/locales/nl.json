@@ -1,0 +1,34 @@
+{
+  "name": "Filterkoffie met de hand",
+  "title": "Koffie-waterverhouding berekenen met zettimer",
+  "summary": "Bereken het water op gewicht en de tijd per opgieting.",
+  "description": "Stel je hoeveelheid koffie en de waterverhouding in voor een recept met vier opgietingen. Volg de oplopende standen op de weegschaal met een zettimer van drie minuten.",
+  "keywords": "timer pour over v60 filterkoffie slow coffee zetten gram bloom verhouding recept",
+  "steps": [
+    "Weeg de droge koffie af en voer de hoeveelheid in gram in.",
+    "Kies het aantal gram water per gram koffie. Tarreer de weegschaal met je koffiefilterhouder erop.",
+    "Start de timer zodra je water toevoegt. Schenk tot de weegschaal elk doel bereikt, zonder opnieuw te tarreren."
+  ],
+  "example": "Voor 20 g koffie bij een verhouding van 1 op 16 gebruik je 320 g water. Stop bij 60 g, 160 g, 240 g en 320 g op de weegschaal.",
+  "faqs": [
+    {
+      "q": "Voorspelt dit het gewicht in mijn kopje?",
+      "a": "De doelen meten het water dat je toevoegt. Het koffiedik houdt wat water vast. Deze tijden zijn een startrecept. De werkelijke doorlooptijd hangt af van de maalgraad, het filter en de techniek."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Gemalen koffie (g)",
+    "waterPerGram": "Water per gram (g)",
+    "water": "water",
+    "time": "Tijd",
+    "add": "Toevoegen",
+    "scale": "Weegschaal",
+    "errorRange": "Voer 5 tot 100 gram in.",
+    "brewTime": "Zettijd",
+    "drain": "Laat de laatste druppels doorlopen",
+    "pourTo": "Schenk tot ",
+    "complete": "Recept voltooid",
+    "bloom": "Laat de gemalen koffie opbloeien",
+    "pourStep": "Opgieting "
+  }
+}

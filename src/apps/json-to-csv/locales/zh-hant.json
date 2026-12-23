@@ -1,0 +1,37 @@
+{
+  "name": "JSON 轉 CSV",
+  "title": "在瀏覽器中將 JSON 陣列轉換成 CSV",
+  "summary": "將巢狀 JSON 展開成可直接用於試算表的表格。",
+  "description": "貼上 JSON 物件或記錄陣列，預覽各欄位，並匯出以逗號或分號分隔的 CSV，全程都在這個分頁中完成。",
+  "keywords": "json轉csv 線上轉換 轉換器 試算表 excel 巢狀物件 扁平化 陣列 表格 分隔符號",
+  "steps": [
+    "貼上不超過 2 MB 的 JSON。可使用單一物件或物件陣列。",
+    "選擇分隔符號，並在前幾列中檢查巢狀資料產生的欄位。",
+    "複製 CSV 或下載 UTF-8 檔案。處理不熟悉的文字時，請保持公式防護開啟。"
+  ],
+  "example": "物件 {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} 會產生兩個欄位：city.name 和 days。清單會保留在單一儲存格中。",
+  "faqs": [
+    {
+      "q": "轉換過程中哪些內容可能改變？",
+      "a": "缺少的值和 null 會變成空白儲存格。鍵名中原有的點號會經過跳脫處理。較長的 ID 請加上引號，才能保留所有數字。公式防護會在有風險的文字前面加上撇號。敏感欄位請在試算表中以文字格式匯入。"
+    }
+  ],
+  "ui": {
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "delimiter": "分隔符號",
+    "comma": "逗號",
+    "semicolon": "分號",
+    "guardFormulas": "防範試算表公式",
+    "previewHeading": "CSV 預覽",
+    "errorLimit": "上限：2 MB、20,000 列、200 欄、250,000 個儲存格和 32 層巢狀結構。",
+    "errorShape": "請使用至少包含一個欄位且數字皆為有限值的記錄。",
+    "errorWorker": "瀏覽器無法啟動轉換器。請重新整理頁面後再試一次。",
+    "errorInvalid": "JSON 無效。請檢查引號、逗號和括號。",
+    "rows": "列",
+    "columns": "欄",
+    "firstFiveRows": "前 5 列",
+    "converting": "轉換中…",
+    "emptyPrompt": "貼上 JSON 即可開始。"
+  }
+}

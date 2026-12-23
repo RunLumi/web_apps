@@ -1,0 +1,33 @@
+{
+  "name": "Zufällige Teams",
+  "title": "Zufällige Teams bilden für Klassen und Gruppen",
+  "summary": "Eine Namensliste mischen und in gleichmäßig große Gruppen aufteilen.",
+  "description": "Fügen Sie eine Teilnehmerliste ein und wählen Sie die Anzahl der Teams. Mischen Sie lokal, prüfen Sie die Gruppengrößen und kopieren Sie das Ergebnis, ohne Namen zu speichern.",
+  "keywords": "team generator zufällige teams bilden zufallsgenerator gruppen einteilen personen mischen auslosen klasse schüler sport",
+  "steps": [
+    "Geben Sie eine Person pro Zeile ein. Kennzeichnen Sie Personen mit gleichem Namen eindeutig.",
+    "Wählen Sie 2 bis 50 Teams, höchstens so viele wie Teilnehmende.",
+    "Bilden Sie die Teams und kopieren Sie das Ergebnis, bevor Sie diesen Tab schließen."
+  ],
+  "example": "Bei 11 Personen und 3 Teams erhalten zwei Teams vier Mitglieder und eines drei. Jede Person kommt genau einmal vor.",
+  "faqs": [
+    {
+      "q": "Werden die Teams nach Können ausgeglichen?",
+      "a": "Das Mischen gleicht nur die Personenzahl aus. Können, Rolle und frühere Zusammenstellungen werden nicht berücksichtigt. Wiederholte Namen zählen als separate Einträge."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Team ",
+    "people": "Personen",
+    "clear": "Leeren",
+    "tryExample": "Beispiel ausprobieren",
+    "onePerLine": "Ein Name pro Zeile",
+    "repeatedNotice": "Wiederholte Namen zählen einzeln.",
+    "numberOfTeams": "Anzahl der Teams",
+    "errorRange": "Geben Sie 2–1000 Personen und 2–50 Teams an. Jedes Team braucht mindestens eine Person.",
+    "shuffleAgain": "Neu mischen",
+    "generateTeams": "Teams bilden",
+    "teamsHeading": "Teams",
+    "emptyNote": "Geben Sie Namen ein oder testen Sie das Beispiel. Beim Schließen dieses Tabs wird nichts gespeichert."
+  }
+}
