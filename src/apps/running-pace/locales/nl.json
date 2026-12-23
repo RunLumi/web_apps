@@ -1,0 +1,31 @@
+{
+  "name": "Hardlooptempo",
+  "title": "Hardlooptempo berekenen en tussentijden plannen",
+  "summary": "Zet je streeftijd om in tussentijden per kilometer of mijl.",
+  "description": "Bereken het gelijkmatige tempo dat nodig is voor een racetijd. Plan elke kilometer of mijl, ook een gedeeltelijke laatste tussentijd, en download de tabel.",
+  "keywords": "hardlopen tempo wedstrijd 5k 10k halve marathon marathon mijl km tijd tussentijden schema tabel",
+  "steps": [
+    "Kies een wedstrijdafstand of vul een eigen afstand in.",
+    "Vul je streeftijd in uren, minuten en seconden in.",
+    "Kies kilometers of mijlen en download daarna de tabel met tussentijden of kopieer die."
+  ],
+  "example": "Om 10 km in 50 minuten op een gelijkmatig tempo te lopen, loop je elke kilometer in 5 minuten. Het 7 km-punt passeer je na 35 minuten.",
+  "faqs": [
+    {
+      "q": "Waarom kunnen tussentijden één seconde verschillen?",
+      "a": "Elk meetpunt wordt afgerond vanuit het niet-afgeronde tempo. Zo stapelen afrondingsfouten zich niet op en blijft de eindtijd gelijk aan je doel."
+    }
+  ],
+  "ui": {
+    "split": "Tussentijd",
+    "elapsed": "Verstreken tijd",
+    "raceGoal": "Wedstrijddoel",
+    "distanceKm": "Afstand (km)",
+    "goalTime": "Doel (hh:mm:ss)",
+    "splitEvery": "Tussentijd om de",
+    "oneMile": "1 mijl",
+    "targetPace": "Doeltempo",
+    "errorRange": "Gebruik 0,1–500 km en een positief doel zoals 00:50:00, met minstens één seconde per tussentijdeenheid.",
+    "raceSplits": "Tussentijden van de wedstrijd"
+  }
+}

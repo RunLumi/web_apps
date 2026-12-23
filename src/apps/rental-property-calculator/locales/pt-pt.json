@@ -1,0 +1,74 @@
+{
+  "name": "Calculadora de imóveis para arrendamento",
+  "title": "Simulador de arrendamento: cash flow e capitalização",
+  "summary": "Analise o cash flow mensal, o NOI, a taxa de capitalização, o cash-on-cash, o DSCR e o GRM de um imóvel para arrendar.",
+  "description": "Avalie no browser um imóvel para arrendamento: crédito, desocupação, despesas, NOI, taxa de capitalização, cash-on-cash, DSCR e exportação CSV.",
+  "keywords": "simulador arrendamento calculadora rentabilidade imóvel cash flow taxa de capitalização cash on cash noi dscr grm investimento imobiliário",
+  "steps": [
+    "Introduza o preço de compra, a entrada, a taxa de juro do crédito, o prazo e os custos iniciais de aquisição ou de obras.",
+    "Acrescente a renda mensal bruta, a par da desocupação prevista, dos impostos, do seguro, do condomínio e das percentagens de manutenção e gestão.",
+    "Consulte o cash flow mensal, a taxa de capitalização, a rentabilidade cash-on-cash e o DSCR, e transfira ou copie o detalhe em CSV."
+  ],
+  "example": "Para um imóvel de 300 000 $ com 20% de entrada (60 000 $), a 6,5% durante 30 anos, mais 9000 $ de custos de aquisição e 6000 $ de obras (75 000 $ de capital total investido), uma renda mensal de 2600 $ com 5% de desocupação dá um rendimento efetivo de 2470 $. Após 727,60 $ de despesas operacionais (300 $ de imposto, 100 $ de seguro, 130 $ de manutenção e 197,60 $ de gestão), o NOI mensal é de 1742,40 $ (20 908,80 $ por ano). Subtraindo a prestação do crédito de 1516,96 $, restam 225,44 $ por mês (2705,24 $ por ano) de cash flow, uma taxa de capitalização de 6,97%, uma rentabilidade cash-on-cash de 3,61% e um DSCR de 1,15.",
+  "faqs": [
+    {
+      "q": "Qual é a diferença entre a taxa de capitalização e a rentabilidade cash-on-cash?",
+      "a": "A taxa de capitalização mede a rentabilidade anual sem alavancagem: o resultado operacional líquido (NOI) dividido pelo preço de compra, sem considerar o financiamento. A rentabilidade cash-on-cash divide o cash flow anual antes de impostos (depois das prestações do crédito) pelo total de capital próprio investido (entrada, custos de aquisição e obras)."
+    },
+    {
+      "q": "Como se calcula o DSCR e porque é que os bancos o analisam?",
+      "a": "O rácio de cobertura do serviço da dívida (DSCR) é igual ao NOI mensal dividido pela prestação mensal do crédito à habitação. Um DSCR superior a 1,00 significa que o imóvel gera rendimento operacional suficiente para cobrir a dívida; muitos financiadores de investimento procuram 1,20 ou mais. Numa compra a pronto, sem crédito, o DSCR não se aplica."
+    },
+    {
+      "q": "Como são calculadas as despesas de manutenção e de gestão do imóvel?",
+      "a": "A manutenção é calculada como uma percentagem da renda mensal bruta, para reservar verba para reparações mesmo durante a mudança de inquilinos, enquanto a gestão do imóvel é calculada como uma percentagem da renda efetivamente cobrada após a desocupação."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "Compra e financiamento",
+    "rentExpenses": "Renda e despesas operacionais",
+    "analysisSummary": "Resumo do investimento",
+    "monthlyAnnualBreakdown": "Detalhe mensal e anual",
+    "purchasePrice": "Preço de compra",
+    "downPaymentPct": "Entrada (%)",
+    "interestRatePct": "Taxa de juro (% ao ano)",
+    "loanTermYears": "Prazo do crédito (anos)",
+    "closingCosts": "Custos de aquisição",
+    "rehabCosts": "Custos de obras",
+    "monthlyRent": "Renda mensal bruta",
+    "vacancyPct": "Desocupação (%)",
+    "annualTax": "IMI anual",
+    "annualInsurance": "Seguro anual",
+    "monthlyHoa": "Condomínio mensal",
+    "maintenancePct": "Manutenção (% da renda)",
+    "managementPct": "Gestão (% da renda cobrada)",
+    "resetDefaults": "Repor predefinições",
+    "errorInvalid": "Introduza valores válidos: preço de compra de 1 a 1 000 000 000, prazo do crédito de 1–50 anos, taxa de juro de 0–50%, percentagens de 0–100% e custos não negativos.",
+    "monthlyCashFlow": "Cash flow mensal",
+    "annualCashFlowLabel": "Cash flow anual",
+    "downPaymentAmount": "Entrada",
+    "loanAmount": "Montante do empréstimo",
+    "totalCashInvested": "Capital total investido",
+    "capRate": "Taxa de capitalização",
+    "cashOnCash": "Cash-on-cash",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "Regra de 1% (renda / preço)",
+    "notApplicable": "N/A",
+    "metric": "Rubrica",
+    "monthly": "Mensal",
+    "annual": "Anual",
+    "grossRent": "Renda bruta",
+    "vacancyLoss": "Desocupação",
+    "effectiveIncome": "Rendimento efetivo",
+    "propertyTax": "IMI",
+    "insurance": "Seguro",
+    "hoa": "Condomínio",
+    "maintenance": "Manutenção",
+    "management": "Gestão",
+    "operatingExpenses": "Despesas operacionais",
+    "noi": "Resultado operacional líquido (NOI)",
+    "mortgagePayment": "Crédito (capital + juros)",
+    "cashFlow": "Cash flow"
+  }
+}

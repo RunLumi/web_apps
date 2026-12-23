@@ -1,0 +1,31 @@
+{
+  "name": "Allure de course",
+  "title": "Calculateur d'allure et plan de passages pour la course",
+  "summary": "Transformez un objectif d'arrivée en passages au kilomètre ou au mile.",
+  "description": "Calculez l'allure régulière à tenir pour un temps de course. Prévoyez chaque kilomètre ou mile, dernier passage partiel compris, et téléchargez le tableau.",
+  "keywords": "course à pied allure running 5k 10k semi-marathon marathon miles km temps passages tableau",
+  "steps": [
+    "Choisissez une distance de course ou saisissez une distance personnalisée.",
+    "Saisissez votre temps visé en heures, minutes et secondes.",
+    "Choisissez les kilomètres ou les miles, puis téléchargez le tableau des passages ou copiez-le."
+  ],
+  "example": "Pour terminer 10\u00a0km en 50\u00a0minutes à allure régulière, courez chaque kilomètre en 5\u00a0minutes. Le passage au 7e\u00a0kilomètre se fait à 35\u00a0minutes.",
+  "faqs": [
+    {
+      "q": "Pourquoi les passages peuvent-ils différer d'une seconde\u00a0?",
+      "a": "Chaque point de passage est arrondi à partir de l'allure non arrondie. Cela évite de cumuler les erreurs d'arrondi et garde le temps final égal à votre objectif."
+    }
+  ],
+  "ui": {
+    "split": "Passage",
+    "elapsed": "Temps écoulé",
+    "raceGoal": "Objectif de course",
+    "distanceKm": "Distance (km)",
+    "goalTime": "Objectif (hh:mm:ss)",
+    "splitEvery": "Passage tous les",
+    "oneMile": "1\u00a0mile",
+    "targetPace": "Allure cible",
+    "errorRange": "Indiquez de 0,1 à 500\u00a0km et un objectif positif, par exemple 00:50:00, avec au moins une seconde par unité de passage.",
+    "raceSplits": "Passages de la course"
+  }
+}

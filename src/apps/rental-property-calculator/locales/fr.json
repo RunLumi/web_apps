@@ -1,0 +1,74 @@
+{
+  "name": "Calculateur d'investissement locatif",
+  "title": "Calculateur locatif : cash-flow, taux de capitalisation",
+  "summary": "Analysez le cash-flow mensuel, le NOI, le taux de capitalisation, le cash-on-cash, le DSCR et le GRM d'un bien locatif.",
+  "description": "Évaluez un investissement locatif dans votre navigateur : prêt, vacance, charges, NOI, taux de capitalisation, cash-on-cash, DSCR et export CSV.",
+  "keywords": "calculateur investissement locatif cash-flow immobilier taux de capitalisation rendement cash on cash noi dscr grm",
+  "steps": [
+    "Saisissez le prix d'achat, l'apport, le taux d'intérêt du prêt, sa durée et les frais d'acquisition ou de travaux à payer au départ.",
+    "Ajoutez le loyer mensuel brut, ainsi que la vacance locative prévue, la taxe foncière, l'assurance, les charges de copropriété, l'entretien et les frais de gestion.",
+    "Consultez le cash-flow mensuel, le taux de capitalisation, le rendement cash-on-cash et le DSCR, puis téléchargez ou copiez le détail au format CSV."
+  ],
+  "example": "Pour un bien à 300 000 $ avec 20 % d'apport (60 000 $), à 6,5 % sur 30 ans, plus 9 000 $ de frais d'acquisition et 6 000 $ de travaux (75 000 $ investis au total), un loyer mensuel de 2 600 $ avec 5 % de vacance donne un revenu effectif de 2 470 $. Après 727,60 $ de charges d'exploitation (300 $ de taxe, 100 $ d'assurance, 130 $ d'entretien, 197,60 $ de gestion), le NOI mensuel est de 1 742,40 $ (20 908,80 $ par an). Une fois la mensualité du prêt de 1 516,96 $ déduite, il reste un cash-flow de 225,44 $ par mois (2 705,24 $ par an), un taux de capitalisation de 6,97 %, un rendement cash-on-cash de 3,61 % et un DSCR de 1,15.",
+  "faqs": [
+    {
+      "q": "Quelle est la différence entre le taux de capitalisation et le rendement cash-on-cash ?",
+      "a": "Le taux de capitalisation mesure le rendement annuel sans effet de levier : le résultat net d'exploitation (NOI) divisé par le prix d'achat, sans tenir compte du financement. Le rendement cash-on-cash divise le cash-flow annuel avant impôt (après les mensualités du prêt) par le total des fonds propres réellement investis (apport, frais d'acquisition et travaux)."
+    },
+    {
+      "q": "Comment le DSCR est-il calculé et pourquoi les prêteurs le vérifient-ils ?",
+      "a": "Le ratio de couverture du service de la dette (DSCR) est égal au NOI mensuel divisé par la mensualité du prêt immobilier. Un DSCR supérieur à 1,00 signifie que le bien génère un revenu d'exploitation suffisant pour couvrir sa dette ; de nombreux prêteurs à l'investissement exigent 1,20 ou plus. Pour un achat comptant, sans prêt, le DSCR ne s'applique pas."
+    },
+    {
+      "q": "Comment les frais d'entretien et de gestion locative sont-ils calculés ?",
+      "a": "L'entretien est calculé en pourcentage du loyer mensuel brut, afin de provisionner les réparations même entre deux locataires, tandis que la gestion locative est calculée en pourcentage du loyer effectivement encaissé après la vacance."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "Achat et financement",
+    "rentExpenses": "Loyer et charges d'exploitation",
+    "analysisSummary": "Synthèse de l'investissement",
+    "monthlyAnnualBreakdown": "Détail mensuel et annuel",
+    "purchasePrice": "Prix d'achat",
+    "downPaymentPct": "Apport (%)",
+    "interestRatePct": "Taux d'intérêt (% / an)",
+    "loanTermYears": "Durée du prêt (années)",
+    "closingCosts": "Frais d'acquisition",
+    "rehabCosts": "Coût des travaux",
+    "monthlyRent": "Loyer mensuel brut",
+    "vacancyPct": "Vacance locative (%)",
+    "annualTax": "Taxe foncière annuelle",
+    "annualInsurance": "Assurance annuelle",
+    "monthlyHoa": "Charges de copropriété mensuelles",
+    "maintenancePct": "Entretien (% du loyer)",
+    "managementPct": "Gestion (% du loyer encaissé)",
+    "resetDefaults": "Rétablir les valeurs",
+    "errorInvalid": "Veuillez saisir des valeurs valides : prix d'achat de 1 à 1 000 000 000, durée du prêt de 1 à 50 ans, taux d'intérêt de 0 à 50 %, pourcentages de 0 à 100 % et coûts non négatifs.",
+    "monthlyCashFlow": "Cash-flow mensuel",
+    "annualCashFlowLabel": "Cash-flow annuel",
+    "downPaymentAmount": "Apport",
+    "loanAmount": "Montant du prêt",
+    "totalCashInvested": "Total des fonds investis",
+    "capRate": "Taux de capitalisation",
+    "cashOnCash": "Cash-on-cash",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "Règle des 1 % (loyer / prix)",
+    "notApplicable": "N/A",
+    "metric": "Poste",
+    "monthly": "Mensuel",
+    "annual": "Annuel",
+    "grossRent": "Loyer brut",
+    "vacancyLoss": "Vacance locative",
+    "effectiveIncome": "Revenu effectif",
+    "propertyTax": "Taxe foncière",
+    "insurance": "Assurance",
+    "hoa": "Copropriété",
+    "maintenance": "Entretien",
+    "management": "Gestion",
+    "operatingExpenses": "Charges d'exploitation",
+    "noi": "Résultat net d'exploitation (NOI)",
+    "mortgagePayment": "Prêt (capital + intérêts)",
+    "cashFlow": "Cash-flow"
+  }
+}
