@@ -33,6 +33,17 @@
     "review": "Modifiche all'inizio del video",
     "dropped": "Eliminato",
     "approve": "Applica queste modifiche al file scaricato",
-    "empty": "Non resta nessun sottotitolo. Riduci lo sfasamento negativo."
+    "empty": "Non resta nessun sottotitolo. Riduci lo sfasamento negativo.",
+    "errorTimestamp": "Inserisci i timestamp nel formato HH:MM:SS,mmm (o con il punto).",
+    "errorSyncOrder": "Il secondo punto deve seguire il primo sia nei sottotitoli sia nel video.",
+    "errorSyncRange": "Il fattore di velocità deve essere compreso tra 0,5× e 2,0×.",
+    "modeLabel": "Modalità di sincronizzazione",
+    "modeOffset": "Sfasamento costante",
+    "modeDrift": "Deriva a due punti",
+    "syncSource1": "Tempo sottotitolo 1",
+    "syncTarget1": "Tempo video 1",
+    "syncSource2": "Tempo sottotitolo 2",
+    "syncTarget2": "Tempo video 2",
+    "speedLabel": "Velocità"
   }
 }

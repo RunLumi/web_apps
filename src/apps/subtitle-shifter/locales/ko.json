@@ -33,6 +33,17 @@
     "review": "영상 시작 부분의 변경 사항",
     "dropped": "삭제됨",
     "approve": "이 변경 사항을 다운로드 파일에 적용",
-    "empty": "남은 자막이 없습니다. 음수 오프셋을 줄이세요."
+    "empty": "남은 자막이 없습니다. 음수 오프셋을 줄이세요.",
+    "errorTimestamp": "타임스탬프를 HH:MM:SS,mmm(또는 마침표) 형식으로 입력하세요.",
+    "errorSyncOrder": "두 번째 동기화 지점은 자막과 영상 모두 첫 번째 지점보다 뒤여야 합니다.",
+    "errorSyncRange": "속도 배율은 0.5×에서 2.0× 사이여야 합니다.",
+    "modeLabel": "동기화 모드",
+    "modeOffset": "고정 오프셋",
+    "modeDrift": "2점 드리프트 보정",
+    "syncSource1": "자막 시간 1",
+    "syncTarget1": "영상 시간 1",
+    "syncSource2": "자막 시간 2",
+    "syncTarget2": "영상 시간 2",
+    "speedLabel": "속도"
   }
 }

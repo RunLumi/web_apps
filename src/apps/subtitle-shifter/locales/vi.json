@@ -33,6 +33,17 @@
     "review": "Các thay đổi ở đầu video",
     "dropped": "Đã bỏ",
     "approve": "Áp dụng các thay đổi này cho tệp tải xuống",
-    "empty": "Không còn dòng phụ đề nào. Hãy điều chỉnh độ lệch âm về gần 0 hơn."
+    "empty": "Không còn dòng phụ đề nào. Hãy điều chỉnh độ lệch âm về gần 0 hơn.",
+    "errorTimestamp": "Nhập mốc giờ theo dạng HH:MM:SS,mmm (hoặc dùng dấu chấm).",
+    "errorSyncOrder": "Mốc đồng bộ thứ hai phải sau mốc thứ nhất ở cả phụ đề lẫn video.",
+    "errorSyncRange": "Hệ số tốc độ phải nằm trong khoảng 0,5× đến 2,0×.",
+    "modeLabel": "Chế độ đồng bộ",
+    "modeOffset": "Độ lệch cố định",
+    "modeDrift": "Sửa lệch trôi 2 điểm",
+    "syncSource1": "Giờ phụ đề 1",
+    "syncTarget1": "Giờ video 1",
+    "syncSource2": "Giờ phụ đề 2",
+    "syncTarget2": "Giờ video 2",
+    "speedLabel": "Tốc độ"
   }
 }
