@@ -92,8 +92,9 @@ export default function App({ lang, ui, common }: AppProps) {
             </p>
           ) : out ? (
             <p className="meta">
-              {formatNumber(lang, out.rows)} {ui.rows} × {formatNumber(lang, out.columns)}{' '}
-              {ui.columns} · {ui.firstFiveRows}
+              {/* Label first: a noun after a count changes form by number in many languages. */}
+              {ui.rows}: {formatNumber(lang, out.rows)} · {ui.columns}: {formatNumber(lang, out.columns)}{' '}
+              · {ui.firstFiveRows}
             </p>
           ) : (
             <p>{source.trim() ? ui.converting : ui.emptyPrompt}</p>

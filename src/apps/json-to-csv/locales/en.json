@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "What can change during conversion?",
-      "a": "Missing values and nulls become blank cells. Literal dots in keys are escaped. Put long IDs in quotes to preserve digits. Formula protection prefixes risky text with an apostrophe. Import sensitive columns as text in your spreadsheet."
+      "a": "Missing values and nulls become blank cells. A dot in a key becomes \\. so it is not read as nesting. Put long IDs in quotes to preserve digits. Formula protection prefixes risky text with an apostrophe. Import sensitive columns as text in your spreadsheet."
     }
   ],
   "ui": {
@@ -28,8 +28,8 @@
     "errorShape": "Use records with at least one column and finite numbers.",
     "errorWorker": "The browser could not start the converter. Reload and try again.",
     "errorInvalid": "Invalid JSON. Check quotes, commas and brackets.",
-    "rows": "rows",
-    "columns": "columns",
+    "rows": "Rows",
+    "columns": "Columns",
     "firstFiveRows": "First 5 rows",
     "converting": "Converting…",
     "emptyPrompt": "Paste JSON to begin."
