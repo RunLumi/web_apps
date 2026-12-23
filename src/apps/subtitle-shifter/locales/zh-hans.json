@@ -33,6 +33,17 @@
     "review": "视频开头的变更",
     "dropped": "已删除",
     "approve": "将这些更改应用到下载文件",
-    "empty": "没有剩余字幕。请减小负偏移量。"
+    "empty": "没有剩余字幕。请减小负偏移量。",
+    "errorTimestamp": "请按 HH:MM:SS,mmm（或小数点）格式输入时间戳。",
+    "errorSyncOrder": "第二个同步点在字幕和视频时间上都必须晚于第一个。",
+    "errorSyncRange": "速度倍率必须保持在 0.5× 到 2.0× 之间。",
+    "modeLabel": "同步模式",
+    "modeOffset": "固定偏移",
+    "modeDrift": "两点漂移校正",
+    "syncSource1": "字幕时间 1",
+    "syncTarget1": "视频时间 1",
+    "syncSource2": "字幕时间 2",
+    "syncTarget2": "视频时间 2",
+    "speedLabel": "速度"
   }
 }

@@ -33,6 +33,17 @@
     "review": "Cambios al inicio del video",
     "dropped": "Eliminado",
     "approve": "Aplicar estos cambios a la descarga",
-    "empty": "No queda ningún subtítulo. Reduce el desplazamiento negativo."
+    "empty": "No queda ningún subtítulo. Reduce el desplazamiento negativo.",
+    "errorTimestamp": "Ingresa marcas de tiempo como HH:MM:SS,mmm (o con punto).",
+    "errorSyncOrder": "El segundo punto debe ser posterior al primero tanto en subtítulos como en video.",
+    "errorSyncRange": "El factor de velocidad debe estar entre 0,5× y 2,0×.",
+    "modeLabel": "Modo de sincronización",
+    "modeOffset": "Desfase constante",
+    "modeDrift": "Deriva de dos puntos",
+    "syncSource1": "Tiempo subtítulo 1",
+    "syncTarget1": "Tiempo video 1",
+    "syncSource2": "Tiempo subtítulo 2",
+    "syncTarget2": "Tiempo video 2",
+    "speedLabel": "Velocidad"
   }
 }

@@ -1,7 +1,19 @@
 import { useId, useMemo, useState } from 'react';
-import { shift } from './shift';
+import { drift, shift } from './shift';
 import { Download } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
+
+type Mode = 'offset' | 'drift';
+type ShiftResult = ReturnType<typeof shift>;
+type DriftResult = ReturnType<typeof drift>;
+
+function isDriftResult(value: ShiftResult | DriftResult): value is DriftResult {
+  return 'scale' in value;
+}
+
+function formatSignedMs(ms: number) {
+  return (ms > 0 ? '+' : '') + ms + ' ms';
+}
 
 export default function App({ ui, common }: AppProps) {
   const [source, setSource] = useState(
@@ -10,32 +22,60 @@ export default function App({ ui, common }: AppProps) {
       '\n\n2\n00:00:06,000 --> 00:00:08,500\n' +
       ui.sampleLine2,
   );
+  const [mode, setMode] = useState<Mode>('offset');
   const [offset, setOffset] = useState('-750');
+  const [syncSource1, setSyncSource1] = useState('00:00:03,250');
+  const [syncTarget1, setSyncTarget1] = useState('00:00:02,500');
+  const [syncSource2, setSyncSource2] = useState('00:00:06,000');
+  const [syncTarget2, setSyncTarget2] = useState('00:00:05,500');
   const [approved, setApproved] = useState(false);
   const [fileError, setFileError] = useState(false);
   const reviewId = useId();
   const errorId = useId();
+  const driftErrorId = useId();
 
-  const out = useMemo(() => {
+  const out = useMemo((): ShiftResult | DriftResult | string | null => {
     if (!source.trim()) return null;
     try {
+      if (mode === 'drift') {
+        return drift(
+          source,
+          { source: syncSource1, target: syncTarget1 },
+          { source: syncSource2, target: syncTarget2 },
+        );
+      }
       return shift(source, offset === '' ? NaN : +offset);
     } catch (e) {
       return (e as Error).message;
     }
-  }, [source, offset]);
+  }, [source, mode, offset, syncSource1, syncTarget1, syncSource2, syncTarget2]);
 
+  function changeMode(next: Mode) {
+    if (next === mode) return;
+    setApproved(false);
+    setMode(next);
+  }
   function changeOffset(value: string) {
     setApproved(false);
     setOffset(value);
   }
+  function updateSync(setter: (value: string) => void, value: string) {
+    setApproved(false);
+    setter(value);
+  }
+
   const valid = typeof out === 'object' && out;
   const result = !fileError && valid ? valid : null;
   const errors: Record<string, string> = {
     offset: ui.errorOffset,
     size: ui.errorSize,
     format: ui.errorFormat,
+    timestamp: ui.errorTimestamp,
+    syncOrder: ui.errorSyncOrder,
+    syncRange: ui.errorSyncRange,
   };
+  const isDriftInputError = out === 'timestamp' || out === 'syncOrder' || out === 'syncRange';
+  const safeBaseOffset = offset.trim() !== '' && Number.isFinite(+offset) ? Math.trunc(+offset) : 0;
 
   return (
     <div className="split">
@@ -74,23 +114,109 @@ export default function App({ ui, common }: AppProps) {
             }}
           />
         </label>
-        <label>
-          {ui.offsetLabel}
-          <input
-            type="number"
-            value={offset}
-            aria-invalid={out === 'offset'}
-            aria-describedby={out === 'offset' ? errorId : undefined}
-            onChange={(e) => changeOffset(e.target.value)}
-          />
-        </label>
-        <div className="actions">
-          {[-500, 0, 500].map((v) => (
-            <button key={v} className="btn" onClick={() => changeOffset(String(v ? +offset + v : 0))}>
-              {v ? (v > 0 ? '+' : '') + v + ' ms' : common.reset}
-            </button>
-          ))}
+        <div className="actions" role="group" aria-label={ui.modeLabel}>
+          <button
+            type="button"
+            className={mode === 'offset' ? 'btn primary' : 'btn'}
+            aria-pressed={mode === 'offset'}
+            onClick={() => changeMode('offset')}
+          >
+            {ui.modeOffset}
+          </button>
+          <button
+            type="button"
+            className={mode === 'drift' ? 'btn primary' : 'btn'}
+            aria-pressed={mode === 'drift'}
+            onClick={() => changeMode('drift')}
+          >
+            {ui.modeDrift}
+          </button>
         </div>
+        {mode === 'offset' ? (
+          <>
+            <label>
+              {ui.offsetLabel}
+              <input
+                type="number"
+                value={offset}
+                aria-invalid={out === 'offset'}
+                aria-describedby={out === 'offset' ? errorId : undefined}
+                onChange={(e) => changeOffset(e.target.value)}
+              />
+            </label>
+            <div className="actions">
+              {[-500, 0, 500].map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  className="btn"
+                  onClick={() => changeOffset(String(v ? safeBaseOffset + v : 0))}
+                >
+                  {v ? (v > 0 ? '+' : '') + v + ' ms' : common.reset}
+                </button>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="stack">
+            <div className="split">
+              <label>
+                {ui.syncSource1}
+                <input
+                  type="text"
+                  dir="ltr"
+                  spellCheck={false}
+                  placeholder="00:00:03,250"
+                  value={syncSource1}
+                  aria-invalid={isDriftInputError}
+                  aria-describedby={isDriftInputError ? driftErrorId : undefined}
+                  onChange={(e) => updateSync(setSyncSource1, e.target.value)}
+                />
+              </label>
+              <label>
+                {ui.syncTarget1}
+                <input
+                  type="text"
+                  dir="ltr"
+                  spellCheck={false}
+                  placeholder="00:00:02,500"
+                  value={syncTarget1}
+                  aria-invalid={isDriftInputError}
+                  aria-describedby={isDriftInputError ? driftErrorId : undefined}
+                  onChange={(e) => updateSync(setSyncTarget1, e.target.value)}
+                />
+              </label>
+            </div>
+            <div className="split">
+              <label>
+                {ui.syncSource2}
+                <input
+                  type="text"
+                  dir="ltr"
+                  spellCheck={false}
+                  placeholder="00:00:06,000"
+                  value={syncSource2}
+                  aria-invalid={isDriftInputError}
+                  aria-describedby={isDriftInputError ? driftErrorId : undefined}
+                  onChange={(e) => updateSync(setSyncSource2, e.target.value)}
+                />
+              </label>
+              <label>
+                {ui.syncTarget2}
+                <input
+                  type="text"
+                  dir="ltr"
+                  spellCheck={false}
+                  placeholder="00:00:05,500"
+                  value={syncTarget2}
+                  aria-invalid={isDriftInputError}
+                  aria-describedby={isDriftInputError ? driftErrorId : undefined}
+                  onChange={(e) => updateSync(setSyncTarget2, e.target.value)}
+                />
+              </label>
+            </div>
+          </div>
+        )}
       </div>
       <div className="panel stack">
         <h2>{ui.shiftedHeading}</h2>
@@ -99,7 +225,7 @@ export default function App({ ui, common }: AppProps) {
           {fileError ? (
             <p role="alert">{ui.errorFile}</p>
           ) : typeof out === 'string' ? (
-            <p id={out === 'offset' ? errorId : undefined} role="alert">
+            <p id={out === 'offset' ? errorId : isDriftInputError ? driftErrorId : undefined} role="alert">
               {errors[out] || errors.format}
             </p>
           ) : (
@@ -107,6 +233,13 @@ export default function App({ ui, common }: AppProps) {
               <p className="meta">
                 {ui.cues}: {result.count} · {ui.removed}: {result.removed} · {ui.clipped}:{' '}
                 {result.clipped}
+                {isDriftResult(result) && (
+                  <>
+                    {' '}
+                    · {ui.speedLabel}: {result.scale.toFixed(4)}× ({formatSignedMs(result.startOffsetMs)}{' '}
+                    → {formatSignedMs(result.endOffsetMs)})
+                  </>
+                )}
               </p>
             )
           )}

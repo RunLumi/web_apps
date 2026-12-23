@@ -33,6 +33,17 @@
     "review": "影片開頭的變更",
     "dropped": "已移除",
     "approve": "將這些變更套用到下載檔案",
-    "empty": "沒有剩下任何字幕。請縮小負偏移量。"
+    "empty": "沒有剩下任何字幕。請縮小負偏移量。",
+    "errorTimestamp": "請按 HH:MM:SS,mmm（或小數點）格式輸入時間戳。",
+    "errorSyncOrder": "第二個同步點在字幕和影片時間上都必須晚於第一個。",
+    "errorSyncRange": "速度倍率必須維持在 0.5× 到 2.0× 之間。",
+    "modeLabel": "同步模式",
+    "modeOffset": "固定偏移",
+    "modeDrift": "兩點漂移校正",
+    "syncSource1": "字幕時間 1",
+    "syncTarget1": "影片時間 1",
+    "syncSource2": "字幕時間 2",
+    "syncTarget2": "影片時間 2",
+    "speedLabel": "速度"
   }
 }
