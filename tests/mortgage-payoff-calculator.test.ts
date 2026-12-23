@@ -6,16 +6,18 @@ import {
   DEFAULT_INPUT,
 } from '../src/apps/mortgage-payoff-calculator/mortgage.ts';
 
-function assertScheduleConserved(rows: {
-  month: number;
-  startingBalance: number;
-  basePayment: number;
-  extraPayment: number;
-  totalPayment: number;
-  principal: number;
-  interest: number;
-  endingBalance: number;
-}[]) {
+function assertScheduleConserved(
+  rows: {
+    month: number;
+    startingBalance: number;
+    basePayment: number;
+    extraPayment: number;
+    totalPayment: number;
+    principal: number;
+    interest: number;
+    endingBalance: number;
+  }[],
+) {
   assert.ok(rows.length > 0);
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
@@ -270,7 +272,36 @@ describe('mortgage-payoff-calculator', () => {
 
     const lines = csv.split('\r\n');
     assert.equal(lines.length, 3);
-    assert.equal(lines[0], 'Month,Year,"Starting, ""Balance""",Base,Extra,Total,Principal,Interest,Ending');
+    assert.equal(
+      lines[0],
+      'Month,Year,"Starting, ""Balance""",Base,Extra,Total,Principal,Interest,Ending',
+    );
     assert.equal(lines[1], '1,1,350000.00,2212.24,300.00,2512.24,616.41,1895.83,349383.59');
+  });
+
+  it('exports semicolon CSV with decimal commas for ; locales and quotes ; inside headers', () => {
+    const res = calculateMortgagePayoff(DEFAULT_INPUT);
+    if (!res.ok) assert.fail(res.error);
+
+    const csv = buildScheduleCsv(
+      res.data.monthlySchedule.slice(0, 2),
+      {
+        month: 'Month',
+        year: 'Year',
+        startingBalance: 'Balance; start',
+        basePayment: 'Base',
+        extraPayment: 'Extra',
+        totalPayment: 'Total',
+        principal: 'Principal',
+        interest: 'Interest',
+        endingBalance: 'Ending',
+      },
+      { delimiter: ';', decimal: ',' },
+    );
+
+    const lines = csv.split('\r\n');
+    assert.equal(lines.length, 3);
+    assert.equal(lines[0], 'Month;Year;"Balance; start";Base;Extra;Total;Principal;Interest;Ending');
+    assert.equal(lines[1], '1;1;350000,00;2212,24;300,00;2512,24;616,41;1895,83;349383,59');
   });
 });

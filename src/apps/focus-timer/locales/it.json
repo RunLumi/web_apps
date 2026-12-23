@@ -1,0 +1,30 @@
+{
+  "name": "Timer di concentrazione",
+  "title": "Timer di concentrazione con durate personalizzate di lavoro e pausa",
+  "summary": "Imposta un intervallo di lavoro e una pausa breve con un timer silenzioso.",
+  "description": "Scegli la durata del lavoro e della pausa, poi avvia un conto alla rovescia silenzioso. Il titolo della scheda mostra il tempo rimanente mentre lavori.",
+  "keywords": "pomodoro studio lavoro riposo produttività timer 25 minuti concentrazione",
+  "steps": [
+    "Imposta i minuti per la concentrazione e per la pausa.",
+    "Premi Avvia. Metti in pausa o azzera l’intervallo corrente quando vuoi.",
+    "Quando il timer termina, scegli l’intervallo successivo e avvialo."
+  ],
+  "example": "Un intervallo di concentrazione di 25 minuti seguito da una pausa di 5 minuti dura mezz’ora se inizi subito la pausa.",
+  "faqs": [
+    {
+      "q": "Suona una sveglia?",
+      "a": "Questo timer è silenzioso. Usa l’orologio per recuperare il tempo quando torni a una scheda in background. Chiudere o ricaricare la pagina cancella la sessione."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Durata della sessione",
+    "focus": "Concentrazione",
+    "break": "Pausa",
+    "min": "min",
+    "timesUp": "Tempo scaduto",
+    "errorRange": "Usa da 1 a 180 minuti interi.",
+    "note": "Conto alla rovescia silenzioso. Tieni aperta questa scheda. Azzera per modificare un intervallo in corso.",
+    "switchToFocus": "Passa a concentrazione",
+    "switchToBreak": "Passa a pausa"
+  }
+}

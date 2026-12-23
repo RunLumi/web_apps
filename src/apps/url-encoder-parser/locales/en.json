@@ -58,6 +58,7 @@
     "emptyPrompt": "Paste a full URL or text above to begin.",
     "errorLimit": "Input exceeds the 200,000-character limit.",
     "errorMalformed": "Malformed percent-encoding detected. Check for stray % signs or incomplete UTF-8 sequences.",
-    "errorInvalidUrl": "Invalid URL. Include a valid scheme such as https:// or http://."
+    "errorInvalidUrl": "Invalid URL. Enter a full address such as https://example.com/page?x=1 or a host such as example.com/page.",
+    "schemeAssumedNote": "No scheme was typed, so https:// was assumed to parse this address."
   }
 }

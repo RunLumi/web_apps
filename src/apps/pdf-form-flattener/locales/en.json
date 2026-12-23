@@ -1,7 +1,7 @@
 {
   "name": "Flatten PDF Form Fields",
   "h1": "Flatten PDF Form Fields",
-  "title": "Flatten PDF Form Fields — Inspect, Edit & Lock AcroForms | Lumi",
+  "title": "Flatten PDF Form Fields — Inspect, Edit & Lock AcroForms",
   "summary": "Inspect interactive PDF form fields, edit values inline, and flatten AcroForms into locked, non-editable PDFs privately in your browser.",
   "description": "Free client-side PDF form flattener that inspects AcroForm fields (text, checkbox, dropdown, option list, radio, signature), lets you update values before flattening, flags XFA forms and digital signatures, optionally strips metadata, and shows before-and-after file size.",
   "keywords": "flatten pdf form, lock pdf fields, make pdf non-editable, acroform flattener, pdf form inspector, edit pdf form locally, remove pdf metadata, private pdf flattener",

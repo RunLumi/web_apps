@@ -9,7 +9,7 @@
     "Enter the temperature and choose °F or °C, or tap a common preset (325°F–425°F).",
     "Enter the cooking time in minutes (use 0 to convert temperature only) to view the air fryer target, fan equivalent, and closest UK Gas Mark."
   ],
-  "example": "A conventional recipe at 350°F (177°C) for 30 minutes converts to a convection fan oven at 157°C (325°F) for 30 minutes, an air fryer at 157°C (325°F) for 24 minutes, and UK Gas Mark 4.",
+  "example": "A conventional recipe at 350°F (177°C) for 30 minutes converts to a convection fan oven at 163°C (325°F) for 30 minutes, an air fryer at 163°C (325°F) for 24 minutes, and UK Gas Mark 4.",
   "faqs": [
     {
       "q": "How do you convert a conventional oven recipe to an air fryer?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "What are UK Gas Mark temperatures?",
-      "a": "Gas Mark is a temperature scale used on gas ovens in the UK and Commonwealth countries, ranging from 1/4 (110°C / 225°F) to 10 (260°C / 500°F). Each whole step above Gas Mark 1 adds roughly 10–15°C (25°F), with Gas Mark 4 equal to 180°C (350°F)."
+      "a": "Gas Mark is a temperature scale used on gas ovens in the UK and Commonwealth countries, ranging from 1/4 (110°C / 225°F) to 10 (260°C / 500°F). From Gas Mark 1 upwards, each whole step adds 25°F (10–20°C), with Gas Mark 4 equal to 180°C (350°F)."
     }
   ],
   "ui": {

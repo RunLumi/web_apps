@@ -1,0 +1,38 @@
+{
+  "name": "Ajuste de legendas",
+  "title": "Desfasar legendas SRT em milissegundos",
+  "summary": "Adiante ou atrase todas as legendas de uma só vez.",
+  "description": "Corrija um atraso constante num ficheiro SRT. Confirme os novos inícios e fins e transfira as legendas ajustadas.",
+  "keywords": "srt legendas sincronização atraso adiantar offset filmes tempo ficheiro",
+  "steps": [
+    "Abra um ficheiro SRT em UTF-8 até 1 MB ou cole o conteúdo.",
+    "Indique um desfasamento com sinal em milissegundos. Um valor negativo mostra as legendas mais cedo.",
+    "Reveja as legendas removidas ou encurtadas, transfira o SRT e confirme-o com o vídeo."
+  ],
+  "example": "Se uma fala começa em 00:00:03,250, mas a voz começa em 00:00:02,500, indique −750 ms. Cada legenda recua 0,75 segundos.",
+  "faqs": [
+    {
+      "q": "E se uma legenda passar para abaixo de zero?",
+      "a": "Uma legenda que atravesse o zero começa em zero. As legendas que terminem em zero ou antes são removidas e contadas. Esta ferramenta não corrige um atraso que aumenta com o tempo."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Bom dia.",
+    "sampleLine2": "Vamos?",
+    "errorOffset": "Indique um número inteiro de milissegundos entre ±24 horas.",
+    "errorSize": "O limite de 1 MB foi excedido.",
+    "errorFormat": "Verifique os horários SRT, a ordem das legendas e as linhas em branco.",
+    "errorFile": "Escolha um ficheiro UTF-8 até 1 MB.",
+    "openSrt": "Abrir SRT",
+    "subtitleText": "Texto das legendas",
+    "offsetLabel": "Desfasamento (ms)",
+    "shiftedHeading": "Legendas ajustadas",
+    "cues": "Legendas",
+    "removed": "Removidas",
+    "clipped": "Encurtadas",
+    "review": "Alterações no início do vídeo",
+    "dropped": "Removida",
+    "approve": "Aplicar estas alterações ao ficheiro transferido",
+    "empty": "Não resta nenhuma legenda. Reduza o desfasamento negativo."
+  }
+}

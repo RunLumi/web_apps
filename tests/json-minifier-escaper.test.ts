@@ -12,6 +12,7 @@ import {
   escapeAsJsonString,
   locateJsonError,
   processJson,
+  reformatJsonText,
   utf8ByteLength,
   type ProcessOptions,
 } from '../src/apps/json-minifier-escaper/jsonutil.ts';
@@ -99,6 +100,35 @@ describe('json-minifier-escaper', () => {
     const pt = processJson(compact, opts({ mode: 'prettify', indent: 'tab' }));
     if (!pt.ok) assert.fail(pt.error);
     assert.equal(pt.output, '{\n\t"a": 1,\n\t"b": {\n\t\t"c": 2\n\t}\n}');
+  });
+
+  it('keeps large integers, decimal text and key order when no cleanup transform is enabled', () => {
+    const input = '{"id":12345678901234567890,"ratio":1.50,"z":1,"2":true}';
+
+    const minified = processJson(input, opts({ mode: 'minify' }));
+    if (!minified.ok) assert.fail(minified.error);
+    assert.equal(minified.output, input);
+
+    const pretty = processJson(input, opts({ mode: 'prettify', indent: '2' }));
+    if (!pretty.ok) assert.fail(pretty.error);
+    assert.equal(
+      pretty.output,
+      '{\n  "id": 12345678901234567890,\n  "ratio": 1.50,\n  "z": 1,\n  "2": true\n}',
+    );
+
+    const escaped = processJson(input, opts({ mode: 'escape' }));
+    if (!escaped.ok) assert.fail(escaped.error);
+    assert.equal(escaped.escapeSource, 'json');
+    assert.equal(JSON.parse(escaped.output) as string, input);
+  });
+
+  it('reformatJsonText matches the JSON.stringify layout and keeps empty containers inline', () => {
+    const source = '{"a":[1,{}],"b":{"c":[],"d":"x\\"y"},"e":null,"f":-1.5}';
+    const value: unknown = JSON.parse(source);
+    assert.equal(reformatJsonText(source, null), JSON.stringify(value));
+    assert.equal(reformatJsonText(source, '  '), JSON.stringify(value, null, 2));
+    assert.equal(reformatJsonText(source, '\t'), JSON.stringify(value, null, '\t'));
+    assert.equal(reformatJsonText(' [ ] ', null), '[]');
   });
 
   it('sorts object keys deeply including inside arrays', () => {
@@ -199,13 +229,19 @@ describe('json-minifier-escaper', () => {
       '{"service":"checkout-api","env":"prod","retries":3,"note":"line1\\nline2"}',
     );
 
-    const dbl = processJson(SAMPLE_DOUBLE_ESCAPED, opts({ mode: 'unescape', autoPrettifyUnescape: true, indent: '2' }));
+    const dbl = processJson(
+      SAMPLE_DOUBLE_ESCAPED,
+      opts({ mode: 'unescape', autoPrettifyUnescape: true, indent: '2' }),
+    );
     if (!dbl.ok) assert.fail(dbl.error);
     assert.equal(dbl.unwrapPasses, 2);
     assert.equal(dbl.resultKind, 'json');
     assert.deepEqual(JSON.parse(dbl.output), { id: 42, status: 'ok', city: 'Hà Nội' });
 
-    const missingQuotes = processJson('{\\"k\\":\\"v\\"}', opts({ mode: 'unescape', autoPrettifyUnescape: false }));
+    const missingQuotes = processJson(
+      '{\\"k\\":\\"v\\"}',
+      opts({ mode: 'unescape', autoPrettifyUnescape: false }),
+    );
     if (!missingQuotes.ok) assert.fail(missingQuotes.error);
     assert.equal(missingQuotes.assumedOuterQuotes, true);
     assert.equal(missingQuotes.unwrapPasses, 1);
@@ -289,7 +325,10 @@ describe('json-minifier-escaper', () => {
     }
 
     const longLine = `{"a":"${'x'.repeat(120)}",}`;
-    const longDetail = locateJsonError(longLine, new SyntaxError('Expected double-quoted property name in JSON at position 128'));
+    const longDetail = locateJsonError(
+      longLine,
+      new SyntaxError('Expected double-quoted property name in JSON at position 128'),
+    );
     assert.ok(longDetail.snippet.length <= 74);
     assert.ok(longDetail.caret.endsWith('^'));
   });

@@ -1,0 +1,34 @@
+{
+  "name": "Café pour over",
+  "title": "Calculadora de café pour over: proporción y temporizador",
+  "summary": "Calcula el agua por peso y el tiempo de cada vertido.",
+  "description": "Ingresa la dosis y la proporción de agua para obtener una receta de cuatro vertidos. Sigue las lecturas de la báscula con un temporizador de tres minutos.",
+  "keywords": "café pour over calculadora temporizador v60 filtro gramos proporción receta bloom",
+  "steps": [
+    "Pesa el café molido sin agua y escribe la dosis en gramos.",
+    "Elige cuántos gramos de agua usar por cada gramo de café. Pon la báscula en cero con el dripper encima.",
+    "Inicia el temporizador al agregar el agua. Vierte hasta que la báscula llegue a cada objetivo, sin volver a ponerla en cero."
+  ],
+  "example": "Con 20 g de café y una proporción de 1 a 16, usa 320 g de agua. Vierte hasta llegar a 60 g, 160 g, 240 g y 320 g en la báscula.",
+  "faqs": [
+    {
+      "q": "¿Esto predice el peso que tendrá en mi taza?",
+      "a": "Los objetivos miden el agua que agregas. El café molido retiene parte del agua. Estos tiempos son solo un punto de partida. El tiempo de drenaje real depende de la molienda, el filtro y la técnica."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Café molido (g)",
+    "waterPerGram": "Agua por gramo (g)",
+    "water": "agua",
+    "time": "Tiempo",
+    "add": "Agregar",
+    "scale": "Báscula",
+    "errorRange": "Ingresa de 5 a 100 gramos.",
+    "brewTime": "Tiempo de preparación",
+    "drain": "Deja escurrir las últimas gotas",
+    "pourTo": "Vierte hasta ",
+    "complete": "Receta completa",
+    "bloom": "Humedece el café molido",
+    "pourStep": "Vertido "
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Limpiador de etiquetas HTML",
+  "title": "Eliminar etiquetas HTML y pasar el código a texto plano online",
+  "summary": "Extrae texto plano de un código HTML: elimina etiquetas, comentarios y scripts y descodifica las entidades.",
+  "description": "Elimina las etiquetas de un código HTML y quédate con el texto plano. Descarta comentarios, scripts, estilos y SVG, respeta los saltos de línea y los enlaces seguros, sin salir del navegador.",
+  "keywords": "eliminar etiquetas html quitar html de un texto pasar html a texto plano limpiar código html descodificar entidades html online",
+  "steps": [
+    "Pega el código HTML en el cuadro de entrada (admite hasta 1.000.000 de caracteres).",
+    "Marca o desmarca las casillas para saltos de línea, comentarios, bloques script, style y SVG, entidades y direcciones de los enlaces.",
+    "Comprueba el recuento de etiquetas, palabras y caracteres y copia el texto plano o descárgalo en un archivo."
+  ],
+  "example": "Al pegar \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" con todas las casillas marcadas, se eliminan 10 etiquetas (incluido lo que hay dentro del script) y se obtiene \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 palabras, 47 caracteres).",
+  "faqs": [
+    {
+      "q": "¿Qué ocurre con los bloques script, style y SVG?",
+      "a": "El código no se ejecuta ni se inserta en la página: se analiza como texto, carácter a carácter. Con la casilla marcada, las etiquetas script, style, noscript y svg desaparecen junto con todo su contenido."
+    },
+    {
+      "q": "¿Qué direcciones se muestran si conservo las URL de los enlaces?",
+      "a": "Únicamente las que empiezan por http://, https:// o mailto:, que aparecen entre paréntesis detrás del texto del enlace. Se descartan javascript:, data: y otros protocolos, así como las rutas relativas."
+    },
+    {
+      "q": "¿Puede una entidad HTML descodificarse dos veces?",
+      "a": "No. Las entidades con nombre más habituales, como &amp;, &nbsp; o &mdash;, y las referencias numéricas en decimal o hexadecimal se descodifican en una única pasada. Los códigos no válidos se quedan tal cual."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Código HTML de entrada",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "Pega aquí el código HTML…",
+    "preserveLineBreaks": "Mantener saltos de línea y viñetas de las listas",
+    "removeComments": "Eliminar comentarios HTML",
+    "removeScriptsAndStyles": "Eliminar el contenido de script, style, noscript y SVG",
+    "decodeEntities": "Descodificar entidades HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Mostrar la URL detrás del texto del enlace",
+    "outputHeading": "Texto plano resultante",
+    "tagsRemoved": "etiquetas eliminadas",
+    "words": "palabras",
+    "chars": "caracteres",
+    "emptyPrompt": "Pega código HTML para obtener el texto plano.",
+    "errorLimit": "La entrada es demasiado larga (máximo: 1.000.000 de caracteres)."
+  }
+}

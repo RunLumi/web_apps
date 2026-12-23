@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildScheduleCsv,
@@ -256,8 +256,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const formatCompact = (value: number) =>
     formatNumber(lang, value, { notation: 'compact', maximumFractionDigits: 1 });
 
-  const formatInt = (value: number) =>
-    formatNumber(lang, value, { maximumFractionDigits: 0 });
+  const formatInt = (value: number) => formatNumber(lang, value, { maximumFractionDigits: 0 });
 
   const formatDuration = (totalMonths: number) => {
     const yrs = Math.floor(totalMonths / 12);
@@ -281,17 +280,21 @@ export default function App({ lang, ui, common }: AppProps) {
       : LIMITS.maxRemainingTermYears * 12;
 
   const csv = calc.ok
-    ? buildScheduleCsv(calc.data.monthlySchedule, {
-        month: ui.monthCol,
-        year: ui.yearCol,
-        startingBalance: ui.startingBalanceCol,
-        basePayment: ui.basePaymentCol,
-        extraPayment: ui.extraPaymentCol,
-        totalPayment: ui.totalPaymentCol,
-        principal: ui.principalCol,
-        interest: ui.interestCol,
-        endingBalance: ui.endingBalanceCol,
-      })
+    ? buildScheduleCsv(
+        calc.data.monthlySchedule,
+        {
+          month: ui.monthCol,
+          year: ui.yearCol,
+          startingBalance: ui.startingBalanceCol,
+          basePayment: ui.basePaymentCol,
+          extraPayment: ui.extraPaymentCol,
+          totalPayment: ui.totalPaymentCol,
+          principal: ui.principalCol,
+          interest: ui.interestCol,
+          endingBalance: ui.endingBalanceCol,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   const hasSavings =
@@ -414,9 +417,7 @@ export default function App({ lang, ui, common }: AppProps) {
             <input
               type="checkbox"
               checked={form.biweeklyMode}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, biweeklyMode: e.target.checked }))
-              }
+              onChange={(e) => setForm((prev) => ({ ...prev, biweeklyMode: e.target.checked }))}
             />
             <span>{ui.biweeklyMode}</span>
           </label>

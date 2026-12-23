@@ -1,0 +1,73 @@
+{
+  "name": "Groß-/Kleinschreibung-Konverter",
+  "title": "Groß-/Kleinschreibung: Titel (AP/Chicago/APA), camelCase, snake_case",
+  "summary": "Überschriften und Code-Bezeichner in 16 redaktionellen und entwicklerorientierten Schreibweisen umwandeln – mit Schutz für Akronyme, Transliteration diakritischer Zeichen, Stapelverarbeitung je Zeile und einer Live-Vorschau aller Formate zum Kopieren.",
+  "description": "Kostenloser Offline-Konverter für Groß- und Kleinschreibung mit Unicode-Unterstützung: Titel-Schreibweise (AP, Chicago, APA), Satz-Schreibweise, camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, TRAIN-CASE, dot.case und path/case, mit geschützten Akronymen und Transliteration vietnamesischer Buchstaben nach ASCII.",
+  "keywords": "groß kleinschreibung konverter großschreibung titel-schreibweise titelschreibweise ap chicago apa satz-schreibweise camelcase pascalcase snake_case screaming_snake_case kebab-case train-case dot.case path/case akronym",
+  "steps": [
+    "Fügen Sie Überschriften, Absätze oder Variablennamen mit bis zu 500 KB in das Eingabefeld ein oder bearbeiten Sie das vorausgefüllte Beispiel.",
+    "Wählen Sie eine von 16 Umwandlungen (Redaktionell oder Entwickler-Bezeichner) und passen Sie die smarten Optionen an, etwa geschützte Akronyme, ASCII-Transliteration oder die Stapelverarbeitung je Zeile.",
+    "Prüfen Sie die umgewandelte Ausgabe und die Zeichenzahlen, kopieren Sie sie oder laden Sie sie als .txt-Datei herunter, oder kopieren Sie jedes andere Format direkt aus der Live-Vorschau."
+  ],
+  "example": "Wenn Sie „the quick brown fox and the API guide for building fast web apps“ (13 Wörter, 64 Zeichen, 1 Zeile) mit aktiviertem Schutz für Akronyme in die Titel-Schreibweise (AP) umwandeln, erhalten Sie „The Quick Brown Fox and the API Guide for Building Fast Web Apps“ mit 9 geänderten Zeichen. Beim Umschalten auf camelCase entsteht „theQuickBrownFoxAndTheAPIGuideForBuildingFastWebApps“, bei snake_case entsteht „the_quick_brown_fox_and_the_api_guide_for_building_fast_web_apps“.",
+  "faqs": [
+    {
+      "q": "Was ist der Unterschied zwischen Titel-Schreibweise nach AP, Chicago und APA?",
+      "a": "Alle drei Stile schreiben das erste und das letzte Wort eines Titels groß (ebenso das erste Wort nach einem Doppelpunkt oder einer Satzgrenze). AP und APA schreiben Präpositionen mit vier oder mehr Buchstaben groß, etwa With, From, Into und Through, während Chicago Präpositionen unabhängig von ihrer Länge kleinschreibt, sofern sie nicht das erste oder letzte Wort sind."
+    },
+    {
+      "q": "Wie funktioniert der Schutz von Akronymen bei redaktionellen Schreibweisen und Code-Formaten?",
+      "a": "Wörter aus Ihrer bearbeitbaren Liste geschützter Wörter (etwa API, HTML, JSON, iOS oder GitHub) behalten ihre exakte Schreibweise in Titel-Schreibweise, Satz-Schreibweise und PascalCase bei, ebenso Bestandteile in camelCase, die nicht am Anfang stehen (zum Beispiel buildAPIGuide). Übliche Formate für Bezeichner in Kleinschreibung wie snake_case, kebab-case, dot.case und path/case bleiben durchgehend klein."
+    },
+    {
+      "q": "Kann ich vietnamesische oder akzentuierte Namen in saubere ASCII-Code-Bezeichner umwandeln?",
+      "a": "Ja. Aktivieren Sie die Option „Diakritische Zeichen in ASCII transliterieren“, damit akzentuierte Unicode-Buchstaben und Sonderzeichen (etwa đ, ß, ł und ø) vor der Umwandlung in einfaches ASCII überführt werden. Zum Beispiel wird der vietnamesische Name „Nguyễn Văn A“ in snake_case zu „nguyen_van_a“ und in camelCase zu „nguyenVanA“."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Eingabetext",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholder": "Text, Überschriften oder Bezeichner zum Umwandeln einfügen…",
+    "groupEditorial": "Redaktionell",
+    "groupDeveloper": "Entwickler-Bezeichner",
+    "modeTitleAp": "Titel-Schreibweise (AP)",
+    "modeTitleChicago": "Titel-Schreibweise (Chicago)",
+    "modeTitleApa": "Titel-Schreibweise (APA)",
+    "modeSentence": "Satz-Schreibweise",
+    "modeUpper": "GROSSBUCHSTABEN",
+    "modeLower": "Kleinbuchstaben",
+    "modeAlternating": "Wechselschreibweise",
+    "modeInverse": "Umgekehrte Schreibweise",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "Smarte Optionen",
+    "preserveAcronyms": "Akronyme und Markenschreibweise beibehalten",
+    "acronymsLabel": "Geschützte Wörter (durch Kommas getrennt)",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "Wird auf Titel-Schreibweise, Satz-Schreibweise, PascalCase und camelCase-Wörter angewendet, die nicht am Anfang stehen.",
+    "resetAcronyms": "Zurücksetzen",
+    "transliterate": "Diakritische Zeichen in ASCII transliterieren",
+    "perLine": "Jede Zeile einzeln umwandeln",
+    "outputHeading": "Umgewandelter Text",
+    "statWords": "Wörter",
+    "statCharacters": "Zeichen",
+    "statLines": "Zeilen",
+    "statActiveMode": "Aktiver Modus",
+    "changedCharsLabel": "Geänderte Zeichen",
+    "emptyPrompt": "Geben Sie Text ein, um ihn in redaktionelle und entwicklerorientierte Schreibweisen umzuwandeln.",
+    "cheatGridHeading": "Live-Vorschau aller Formate",
+    "cheatGridNote": "Klicken Sie auf einen Formatnamen, um den aktiven Modus zu wechseln, oder kopieren Sie eine umgewandelte Ausgabe direkt.",
+    "colFormat": "Format",
+    "colPreview": "Vorschau",
+    "colAction": "Aktion",
+    "errorLimit": "Die Eingabe überschreitet das Limit von 500 KB. Kürzen Sie den Text und versuchen Sie es erneut.",
+    "errorTooManyAcronyms": "Die Liste geschützter Wörter überschreitet 200 Einträge. Entfernen Sie einige Einträge und versuchen Sie es erneut."
+  }
+}

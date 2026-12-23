@@ -7,6 +7,7 @@ import {
   encodeText,
   parseUrlString,
   rebuildUrl,
+  withAssumedScheme,
 } from '../src/apps/url-encoder-parser/url.ts';
 
 const SAMPLE_URL =
@@ -14,7 +15,10 @@ const SAMPLE_URL =
 
 test('encodeText encodes component vs uri scopes and enforces limit', () => {
   assert.equal(MAX_URL_LENGTH, 200_000);
-  assert.equal(encodeText('chào bạn/1?a=b&c=d', 'component'), 'ch%C3%A0o%20b%E1%BA%A1n%2F1%3Fa%3Db%26c%3Dd');
+  assert.equal(
+    encodeText('chào bạn/1?a=b&c=d', 'component'),
+    'ch%C3%A0o%20b%E1%BA%A1n%2F1%3Fa%3Db%26c%3Dd',
+  );
   assert.equal(
     encodeText('https://runlumi.app/vi?q=chào bạn#top', 'uri'),
     'https://runlumi.app/vi?q=ch%C3%A0o%20b%E1%BA%A1n#top',
@@ -81,8 +85,50 @@ test('buildQueryString encodes pairs cleanly and rebuildUrl round-trips sample',
     '?tag=csv&tag=a%20b',
   );
   assert.equal(
-    rebuildUrl(SAMPLE_URL, [{ key: 'tag', value: 'csv' }, { key: 'tag', value: 'web' }]),
+    rebuildUrl(SAMPLE_URL, [
+      { key: 'tag', value: 'csv' },
+      { key: 'tag', value: 'web' },
+    ]),
     'https://runlumi.app/webapps/json-to-csv?tag=csv&tag=web#preview',
   );
   assert.equal(rebuildUrl('invalid', [{ key: 'a', value: '1' }]), null);
+});
+
+test('withAssumedScheme adds https:// only to typed hosts and reports it', () => {
+  assert.deepEqual(withAssumedScheme('example.com/a?x=1'), {
+    value: 'https://example.com/a?x=1',
+    assumed: true,
+  });
+  assert.deepEqual(withAssumedScheme('localhost:3000/api'), {
+    value: 'https://localhost:3000/api',
+    assumed: true,
+  });
+  assert.deepEqual(withAssumedScheme('http://example.com'), {
+    value: 'http://example.com',
+    assumed: false,
+  });
+  assert.deepEqual(withAssumedScheme('mailto:hello@runlumi.app'), {
+    value: 'mailto:hello@runlumi.app',
+    assumed: false,
+  });
+  assert.deepEqual(withAssumedScheme('tel:12345'), { value: 'tel:12345', assumed: false });
+  assert.deepEqual(withAssumedScheme('not a url'), { value: 'not a url', assumed: false });
+  assert.deepEqual(withAssumedScheme('user@example.com'), { value: 'user@example.com', assumed: false });
+});
+
+test('parseUrlString and rebuildUrl accept typed hosts and keep real schemes intact', () => {
+  const typed = parseUrlString('runlumi.app/webapps/json-to-csv?lang=vi');
+  assert.equal(typed?.origin, 'https://runlumi.app');
+  assert.equal(typed?.pathname, '/webapps/json-to-csv');
+  assert.deepEqual(typed?.params, [{ key: 'lang', value: 'vi' }]);
+
+  const withPort = parseUrlString('localhost:3000/api?q=1');
+  assert.equal(withPort?.protocol, 'https:');
+  assert.equal(withPort?.host, 'localhost:3000');
+
+  assert.equal(parseUrlString('mailto:hello@runlumi.app')?.protocol, 'mailto:');
+  assert.equal(parseUrlString('tel:12345')?.protocol, 'tel:');
+  assert.equal(parseUrlString('user@example.com'), null);
+
+  assert.equal(rebuildUrl('runlumi.app/a?x=1', [{ key: 'y', value: '2' }]), 'https://runlumi.app/a?y=2');
 });

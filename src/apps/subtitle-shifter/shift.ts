@@ -28,7 +28,7 @@ export function shift(s: string, offset: number) {
   for (const block of s
     .replace(/\r\n?/g, '\n')
     .trim()
-    .split(/\n[ \t]*\n+/)) {
+    .split(/\n(?:[ \t]*\n)+/)) {
     const lines = block.split('\n');
     position++;
     const id = /^\d+\s*$/.test(lines[0]) ? lines.shift()!.trim() : String(position);
@@ -38,7 +38,8 @@ export function shift(s: string, offset: number) {
     const end = parse(timing[2]) + offset;
     // Zero-length cues are valid SRT and are shifted like any other; only reversed cues are malformed.
     if (end < start) throw Error('format');
-    if (start < 0) {
+    // Every removed cue must be listed, or clipped (changes minus removed) goes negative.
+    if (start < 0 || end <= 0) {
       changes.push({
         id,
         before: timing[1] + ' – ' + timing[2],

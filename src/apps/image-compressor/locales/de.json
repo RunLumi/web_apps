@@ -1,0 +1,38 @@
+{
+  "name": "Bildkompressor",
+  "title": "Bilder im Browser als JPEG oder WebP komprimieren",
+  "summary": "Ein Foto skalieren und die Dateigröße vor dem Teilen verkleinern.",
+  "description": "Ein JPEG-, PNG- oder WebP-Bild in eine kleinere Datei umwandeln. Längste Seite und Qualität anpassen und die Dateigrößen vor dem Download vergleichen.",
+  "keywords": "bild komprimieren foto dateigröße verkleinern skalieren jpeg zu jpg png webp konvertieren",
+  "steps": [
+    "Ein Standbild bis 20 MB und 24 Megapixel auswählen.",
+    "Längste Seite in Pixeln festlegen und JPEG oder WebP wählen.",
+    "Vorschau und Byteanzahl prüfen. Die neue Datei herunterladen, wenn das Ergebnis passt."
+  ],
+  "example": "Ein Foto mit 4032 × 3024 Pixeln und einer Obergrenze von 1600 px wird zu 1600 × 1200. Ein bereits kleineres Original behält seine Abmessungen.",
+  "faqs": [
+    {
+      "q": "Warum ist die Datei größer geworden?",
+      "a": "Eine erneute Kodierung eines stark komprimierten Bildes kann dessen Dateigröße erhöhen. Eine niedrigere Qualität oder eine kleinere Kantenlänge testen. JPEG füllt transparente Bereiche mit Weiß. Animierte Bilder verlieren ihre Bewegung."
+    }
+  ],
+  "ui": {
+    "errorFormat": "JPEG, PNG oder WebP bis 20 MB auswählen.",
+    "errorEncode": "Dieses Bild kann nicht kodiert werden. JPEG als Ausgabeformat wählen oder die längste Seite verkleinern.",
+    "errorEdge": "Eine ganze Zahl von 1 bis 8192 verwenden.",
+    "errorMegapixels": "Dieses Foto hat mehr als 24 Megapixel. Ein kleineres Foto auswählen.",
+    "dropPrompt": "Foto hier ablegen",
+    "replaceImage": "Bild ersetzen",
+    "chooseImage": "Bild auswählen",
+    "longestSide": "Längste Seite (px)",
+    "output": "Ausgabeformat",
+    "quality": "Qualität",
+    "preview": "Vorschau",
+    "outputAlt": "Vorschau des Ergebnisses",
+    "noSaving": "Keine Größenersparnis",
+    "downloadImage": "Bild herunterladen",
+    "clear": "Entfernen",
+    "processing": "Wird verarbeitet…",
+    "emptyPrompt": "Ein Foto auswählen, um zu beginnen"
+  }
+}

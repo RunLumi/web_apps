@@ -1,7 +1,7 @@
 {
   "name": "Event Countdown Timer",
   "h1": "Visual Countdown Timer to Shareable URL Event Date",
-  "title": "Visual Event Countdown Timer & Shareable Link Studio | Lumi",
+  "title": "Visual Event Countdown Timer & Shareable Link Studio",
   "summary": "Create a live visual countdown or elapsed count-up timer with radial rings, flip clock, or poster styles, shareable URL hash links, workdays counter, and .ics calendar export.",
   "description": "Build a live browser countdown timer to any event date and timezone with circular progress rings, split-flap flip clock, or minimal poster cards. Share settings via URL hash, track remaining workdays, and download an RFC 5545 .ics calendar invite locally with zero server storage.",
   "keywords": "event countdown timer, shareable countdown link, visual countdown clock, flip clock countdown, radial progress rings timer, workdays until event, ics calendar countdown, timezone countdown",

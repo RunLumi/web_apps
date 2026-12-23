@@ -1,0 +1,73 @@
+{
+  "name": "Convertitore maiuscole e minuscole",
+  "title": "Convertitore maiuscole: titolo AP, Chicago, APA, camelCase e snake_case",
+  "summary": "Trasforma titoli e nomi di variabili in 16 formati editoriali e per sviluppatori, con acronimi protetti, traslitterazione e modalità riga per riga.",
+  "description": "Convertitore di maiuscole Unicode gratuito e offline per il titolo secondo AP, Chicago e APA, la maiuscola di frase, camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, TRAIN-CASE, dot.case e path/case. Conserva gli acronimi protetti e traslittera le lettere accentate in ASCII.",
+  "keywords": "convertitore maiuscole minuscole titolo ap chicago apa maiuscola di frase camelcase pascalcase snake_case screaming_snake_case kebab-case train-case dot.case path/case acronimi",
+  "steps": [
+    "Incolla titoli, paragrafi o nomi di variabili (fino a 500 KB) nell’area di testo, oppure modifica l’esempio già caricato.",
+    "Scegli una delle 16 trasformazioni, editoriali o per identificatori di sviluppo, e imposta le opzioni intelligenti: acronimi protetti, traslitterazione in ASCII o modalità riga per riga.",
+    "Controlla il testo convertito e il conteggio dei caratteri, copia o scarica il file .txt, oppure copia qualsiasi altro formato dalla tabella di anteprima in tempo reale."
+  ],
+  "example": "Convertendo “the quick brown fox and the API guide for building fast web apps” (13 parole, 64 caratteri, 1 riga) nel titolo AP con gli acronimi protetti attivi si ottiene “The Quick Brown Fox and the API Guide for Building Fast Web Apps”, con 9 caratteri modificati. In camelCase diventa “theQuickBrownFoxAndTheAPIGuideForBuildingFastWebApps”, in snake_case “the_quick_brown_fox_and_the_api_guide_for_building_fast_web_apps”.",
+  "faqs": [
+    {
+      "q": "Qual è la differenza tra titolo AP, Chicago e APA?",
+      "a": "Tutti e tre maiuscolano la prima e l’ultima parola del titolo e la prima parola dopo i due punti o la fine di una frase. AP e APA maiuscolano le preposizioni di quattro lettere o più, come With, From, Into e Through. Chicago tiene le preposizioni in minuscolo a prescindere dalla lunghezza, a meno che non siano la prima o l’ultima parola."
+    },
+    {
+      "q": "Come funziona la conservazione degli acronimi nei formati editoriali e di codice?",
+      "a": "Le parole dell’elenco modificabile (come API, HTML, JSON, iOS o GitHub) mantengono la grafia esatta nel titolo, nella maiuscola di frase e in PascalCase, e nelle parti di camelCase che non iniziano la stringa (per esempio buildAPIGuide). I formati in minuscolo come snake_case, kebab-case, dot.case e path/case restano interamente minuscoli."
+    },
+    {
+      "q": "Posso trasformare nomi con lettere accentate in identificatori ASCII puliti?",
+      "a": "Sì. Attiva «Traslittera i diacritici in ASCII» per riportare lettere accentate e caratteri speciali (come đ, ß, ł e ø) a semplice ASCII prima della conversione. Per esempio, «Nguyễn Văn A» diventa «nguyen_van_a» in snake_case e «nguyenVanA» in camelCase."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Testo di partenza",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "placeholder": "Incolla testo, titoli o identificatori da convertire…",
+    "groupEditorial": "Editoriale",
+    "groupDeveloper": "Identificatori per sviluppatori",
+    "modeTitleAp": "Titolo (AP)",
+    "modeTitleChicago": "Titolo (Chicago)",
+    "modeTitleApa": "Titolo (APA)",
+    "modeSentence": "Maiuscola di frase",
+    "modeUpper": "MAIUSCOLO",
+    "modeLower": "minuscolo",
+    "modeAlternating": "Alternato cAsE",
+    "modeInverse": "iNVERTITO cASE",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "Opzioni intelligenti",
+    "preserveAcronyms": "Conserva acronimi e maiuscole dei marchi",
+    "acronymsLabel": "Parole protette (separate da virgole)",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "Si applica a titolo, maiuscola di frase, PascalCase e alle parole di camelCase che non iniziano la stringa.",
+    "resetAcronyms": "Ripristina i valori predefiniti",
+    "transliterate": "Traslittera i diacritici in ASCII",
+    "perLine": "Converti ogni riga separatamente",
+    "outputHeading": "Testo convertito",
+    "statWords": "Parole",
+    "statCharacters": "Caratteri",
+    "statLines": "Righe",
+    "statActiveMode": "Modalità attiva",
+    "changedCharsLabel": "Caratteri modificati",
+    "emptyPrompt": "Inserisci un testo da convertire in tutti i formati editoriali e per sviluppatori.",
+    "cheatGridHeading": "Anteprima in tempo reale di tutti i formati",
+    "cheatGridNote": "Fai clic sul nome di un formato per attivarlo, oppure copia direttamente il testo convertito.",
+    "colFormat": "Formato",
+    "colPreview": "Anteprima",
+    "colAction": "Azione",
+    "errorLimit": "Il testo supera il limite di 500 KB. Accorcialo e riprova.",
+    "errorTooManyAcronyms": "L’elenco protetto supera le 200 voci. Rimuovine alcune e riprova."
+  }
+}

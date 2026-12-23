@@ -1,0 +1,37 @@
+{
+  "name": "JSON a CSV",
+  "title": "Convierte un array JSON a CSV en tu navegador",
+  "summary": "Aplana JSON anidado en una tabla lista para la hoja de cálculo.",
+  "description": "Pega un objeto JSON o un array de registros. Revisa las columnas en la vista previa y exporta CSV con comas o punto y coma, todo en esta pestaña.",
+  "keywords": "convertir convertidor hoja de cálculo excel objetos anidados aplanar array tabla separador",
+  "steps": [
+    "Pega JSON de hasta 2 MB. Usa un objeto o un array de objetos.",
+    "Elige un separador y revisa las primeras filas por si hay columnas anidadas.",
+    "Copia el CSV o descarga un archivo UTF-8. Mantén activa la protección contra fórmulas con textos que no conozcas."
+  ],
+  "example": "El objeto {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} genera dos columnas, city.name y days. La lista se queda en una sola celda.",
+  "faqs": [
+    {
+      "q": "¿Qué puede cambiar durante la conversión?",
+      "a": "Los valores ausentes y los null se convierten en celdas vacías. Los puntos literales de las claves se escapan. Pon entre comillas los IDs largos para conservar sus dígitos. La protección contra fórmulas antepone un apóstrofo al texto que podría interpretarse como fórmula. Importa como texto las columnas sensibles en la hoja de cálculo."
+    }
+  ],
+  "ui": {
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "delimiter": "Separador",
+    "comma": "Coma",
+    "semicolon": "Punto y coma",
+    "guardFormulas": "Proteger contra fórmulas de hoja de cálculo",
+    "previewHeading": "Vista previa de CSV",
+    "errorLimit": "Límite: 2 MB, 20.000 filas, 200 columnas, 250.000 celdas y 32 niveles de anidación.",
+    "errorShape": "Usa registros con al menos una columna y números finitos.",
+    "errorWorker": "El navegador no pudo iniciar el convertidor. Recarga la página e inténtalo de nuevo.",
+    "errorInvalid": "JSON no válido. Revisa las comillas, las comas y los corchetes.",
+    "rows": "filas",
+    "columns": "columnas",
+    "firstFiveRows": "Primeras 5 filas",
+    "converting": "Convirtiendo…",
+    "emptyPrompt": "Pega JSON para empezar."
+  }
+}

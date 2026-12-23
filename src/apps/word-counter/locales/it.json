@@ -1,0 +1,67 @@
+{
+  "name": "Contatore di parole, caratteri e frasi",
+  "title": "Contatore di parole online: parole, caratteri, frasi e densità delle parole chiave in tempo reale",
+  "summary": "Conta parole Unicode, caratteri, byte UTF-8, frasi, paragrafi, tempo di lettura, limiti di caratteri delle piattaforme e parole chiave più frequenti, anche offline.",
+  "description": "Analizza il tuo testo in tempo reale nel browser: conteggi di parole conformi a Unicode, caratteri (grafemi visibili), byte UTF-8, frasi e paragrafi, tempo di lettura e di parlato, limiti di caratteri per SEO e social e densità delle prime 10 parole chiave.",
+  "keywords": "contatore di parole conta parole contatore di caratteri conta caratteri conteggio parole conteggio frasi conteggio paragrafi utf8 byte tempo di lettura densità parole chiave seo lunghezza meta online",
+  "steps": [
+    "Incolla o digita un testo fino a 500.000 caratteri, oppure clicca su «Carica esempio» per vedere subito statistiche realistiche.",
+    "Controlla in tempo reale le statistiche su parole, caratteri, frasi, paragrafi, byte UTF-8, tempo di lettura e tempo di parlato, insieme agli indicatori dei limiti delle piattaforme.",
+    "Attiva o disattiva le stop word inglesi nella tabella della densità delle parole chiave, oppure clicca su «Copia statistiche» per condividere un riepilogo chiaro."
+  ],
+  "example": "Analizzando il testo «Dr. Smith paid $3.14 for coffee and coffee today. Coffee helps.» si ottengono 11 parole (9 uniche), 2 frasi (senza contare «Dr.» e «3.14»), 63 caratteri con spazi (53 senza spazi), 63 byte UTF-8 e 1 parola chiave principale, con le stop word ignorate: «coffee» (3 occorrenze, 27,3%). Il testo supera inoltre di 3 caratteri il limite di 60 caratteri del Meta title.",
+  "faqs": [
+    {
+      "q": "Come fa il contatore a evitare false interruzioni di frase con abbreviazioni e decimali?",
+      "a": "Prima di dividere il testo in frasi dopo punti, punti esclamativi, punti interrogativi o puntini di sospensione, l’analizzatore maschera i punti nei numeri decimali (come 3.14) e nelle abbreviazioni comuni (come Mr., Dr., e.g., i.e., a.m. e p.m.). Così titoli, riferimenti e prezzi non gonfiano il conteggio delle frasi."
+    },
+    {
+      "q": "Perché il numero di byte UTF-8 può essere maggiore del numero di caratteri?",
+      "a": "In UTF-8 le lettere ASCII standard occupano 1 byte ciascuna, le lettere accentate (come quelle francesi o vietnamite) occupano da 2 a 3 byte e le emoji ne usano 4 o più. Il conteggio dei caratteri considera i grafemi visibili tramite Intl.Segmenter, quindi un’emoji di famiglia conta come 1 carattere, mentre i byte UTF-8 riflettono la dimensione reale di archiviazione o di trasmissione."
+    },
+    {
+      "q": "Che cosa misura la densità delle parole chiave e perché attivare o disattivare le stop word?",
+      "a": "La densità delle parole chiave indica la percentuale di ogni parola sul totale delle parole, fino alle prime 10. Escludere le stop word inglesi più comuni, come «the», «and», «is» e «of», mette in evidenza i termini significativi che guidano l’argomento; disattivando l’opzione si vede la frequenza grezza di tutte le parole della bozza."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Il tuo testo",
+    "wordsUnit": "parole",
+    "placeholder": "Digita o incolla qui il tuo testo…",
+    "loadSample": "Carica esempio",
+    "clear": "Svuota",
+    "copyStats": "Copia statistiche",
+    "errorLimit": "Il testo supera il limite di 500.000 caratteri. Accorcia il testo per continuare.",
+    "overviewHeading": "Statistiche del testo",
+    "words": "Parole",
+    "characters": "Caratteri",
+    "charsWithSpaces": "Caratteri (con spazi)",
+    "sentences": "Frasi",
+    "paragraphs": "Paragrafi",
+    "charsWithoutSpaces": "Caratteri (senza spazi)",
+    "bytesUtf8": "Byte UTF-8",
+    "lines": "Righe (non vuote / totali)",
+    "uniqueWords": "Parole uniche",
+    "avgWordLength": "Lunghezza media parola",
+    "avgWordsPerSentence": "Media parole per frase",
+    "longestWord": "Parola più lunga",
+    "readingTime": "Tempo di lettura (200 parole/min)",
+    "speakingTime": "Tempo di parlato (130 parole/min)",
+    "minShort": "min",
+    "secShort": "s",
+    "limitsHeading": "Limiti di caratteri per piattaforma",
+    "platformMetaTitle": "Meta title",
+    "platformMetaDescription": "Meta description",
+    "platformSms": "SMS",
+    "platformX": "X / Twitter",
+    "platformLinkedin": "Post LinkedIn",
+    "charsLeft": "rimanenti",
+    "charsOver": "oltre il limite",
+    "keywordsHeading": "Densità delle prime 10 parole chiave",
+    "ignoreStopWords": "Ignora le stop word inglesi",
+    "noKeywords": "Inserisci un testo con parole per vedere la densità delle parole chiave.",
+    "colWord": "Parola",
+    "colCount": "Occorrenze",
+    "colDensity": "Densità"
+  }
+}

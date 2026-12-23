@@ -1,0 +1,76 @@
+{
+  "name": "Solucionador de triángulos",
+  "title": "Resolver triángulos en línea: lados, ángulos y área",
+  "summary": "Calcula lo que le falta a cualquier triángulo usando la ley de senos, la ley de cosenos y la fórmula de Herón.",
+  "description": "Ingresa tres datos de un triángulo y obtén sus lados, ángulos, área, perímetro, alturas, radios inscrito y circunscrito y clasificación, con diagrama incluido.",
+  "keywords": "resolver triángulos, calculadora de triángulos, ley de cosenos, ley de senos, sacar ángulos de un triángulo, encontrar el lado que falta, área de un triángulo, fórmula de Herón",
+  "steps": [
+    "Selecciona el caso (LLL, LAL, ALA o AAL) según los tres datos que tienes.",
+    "Ingresa las medidas de los lados (hasta 10,000,000) y los ángulos en grados (entre 0° y 180°), o toca un ejemplo.",
+    "Revisa el área, el diagrama, los ángulos, las alturas, los radios y la clasificación, y luego copia el resumen."
+  ],
+  "example": "Si tienes los tres lados a = 3, b = 4 y c = 5, la ley de cosenos da A = 36.87°, B = 53.13° y C = 90°. Con un semiperímetro s = 6, la fórmula de Herón da un área de 6. El perímetro es 12; las alturas, ha = 4, hb = 3 y hc = 2.4; el radio inscrito, r = 1, y el circunscrito, R = 2.5 (es un triángulo rectángulo escaleno).",
+  "faqs": [
+    {
+      "q": "¿Qué combinaciones de datos puedo usar?",
+      "a": "LLL (los tres lados), LAL (dos lados y el ángulo C que forman), ALA (dos ángulos y el lado c entre ellos) y AAL (dos ángulos y el lado a, que está frente al ángulo A). Los ángulos se escriben en grados."
+    },
+    {
+      "q": "¿Con qué fórmulas se obtienen el área y los radios?",
+      "a": "Con tres lados se usa la fórmula de Herón √(s(s−a)(s−b)(s−c)); en los demás casos, ½ab·sin(C). Después, el radio inscrito es r = área / s, el circunscrito es R = (a·b·c) / (4·área) y cada altura es h = 2·área / lado."
+    },
+    {
+      "q": "¿Por qué aparece un aviso de triángulo inválido?",
+      "a": "Con tres lados, dos de ellos siempre deben sumar más que el otro (desigualdad del triángulo). Con dos ángulos, su suma tiene que ser menor que 180°. Además, cada lado debe ser positivo y de 10,000,000 como máximo."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Datos que tienes",
+    "modeSss": "LLL",
+    "modeSas": "LAL",
+    "modeAsa": "ALA",
+    "modeAas": "AAL",
+    "modeSssDesc": "Los tres lados (a, b, c)",
+    "modeSasDesc": "Dos lados y el ángulo entre ellos (a, ∠C, b)",
+    "modeAsaDesc": "Dos ángulos y el lado entre ellos (∠A, c, ∠B)",
+    "modeAasDesc": "Dos ángulos y un lado opuesto (∠A, ∠B, a)",
+    "presetsLabel": "Ejemplos",
+    "preset345": "3-4-5",
+    "preset555": "5-5-5",
+    "preset556": "5-5-6",
+    "inputsHeading": "Valores conocidos",
+    "sideA": "Lado a",
+    "sideB": "Lado b",
+    "sideC": "Lado c",
+    "angleA": "Ángulo A (°)",
+    "angleB": "Ángulo B (°)",
+    "angleC": "Ángulo C (°)",
+    "sideHint": "Un número positivo de hasta 10,000,000",
+    "angleHint": "En grados, más de 0 y menos de 180",
+    "resultHeading": "Resultado",
+    "areaLabel": "Área",
+    "diagramLabel": "Diagrama del triángulo",
+    "diagramAlt": "Diagrama a escala de un triángulo con lados a={a}, b={b}, c={c} y ángulos A={angleA}°, B={angleB}°, C={angleC}°",
+    "perimeterLabel": "Perímetro (P)",
+    "semiperimeterLabel": "Semiperímetro (s)",
+    "heightALabel": "Altura al lado a (ha)",
+    "heightBLabel": "Altura al lado b (hb)",
+    "heightCLabel": "Altura al lado c (hc)",
+    "inradiusLabel": "Radio inscrito (r)",
+    "circumradiusLabel": "Radio circunscrito (R)",
+    "classificationLabel": "Tipo de triángulo",
+    "classificationPattern": "Triángulo {angleType} {sideType}",
+    "sideEquilateral": "equilátero",
+    "sideIsosceles": "isósceles",
+    "sideScalene": "escaleno",
+    "angleAcute": "acutángulo",
+    "angleRight": "rectángulo",
+    "angleObtuse": "obtusángulo",
+    "errorInvalidNumber": "Ingresa un número positivo válido en cada uno de los tres campos.",
+    "errorBounds": "Cada lado debe ser mayor que 0 y de hasta 10,000,000; cada ángulo, mayor que 0° y menor que 180°.",
+    "errorTriangleInequality": "Triángulo inválido: dos lados juntos siempre deben medir más que el tercero.",
+    "errorAngleSum": "Triángulo inválido: la suma de los ángulos A y B debe ser menor que 180°.",
+    "errorInvalidTriangle": "No se puede formar un triángulo con estos valores.",
+    "summaryTitle": "Resultado del triángulo"
+  }
+}

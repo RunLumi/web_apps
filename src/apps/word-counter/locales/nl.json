@@ -1,0 +1,67 @@
+{
+  "name": "Woordenteller, tekenteller & zinnenteller",
+  "title": "Woordenteller online: woorden, tekens, zinnen en keyworddichtheid in realtime",
+  "summary": "Tel Unicode-woorden, tekens, UTF-8-bytes, zinnen, alinea’s, leestijd, tekenlimieten per platform en de meest voorkomende keywords, offline.",
+  "description": "Analyseer je tekst live in de browser met woordtellingen volgens Unicode, tekens (zichtbare grafemen), UTF-8-bytes, zinnen en alinea’s, lees- en spreektijd, tekenlimieten voor SEO en sociale media en keyworddichtheid van de top 10.",
+  "keywords": "woordenteller tekenteller zinnenteller woorden tellen tekens tellen aantal woorden alinea's tellen utf8 bytes leestijd keyworddichtheid seo metalengte tekenlimiet online",
+  "steps": [
+    "Plak of typ tekst van maximaal 500.000 tekens, of klik op „Laad voorbeeld” om meteen realistische statistieken te bekijken.",
+    "Volg live woorden, tekens, zinnen, alinea’s, UTF-8-bytes, leestijd en spreektijd naast de limietmeters per platform.",
+    "Schakel in de keyworddichtheidstabel de Engelse stopwoorden in of uit, of klik op „Kopieer statistieken” om een overzichtelijke samenvatting te delen."
+  ],
+  "example": "De analyse van „Dr. Smith paid $3.14 for coffee and coffee today. Coffee helps.” levert 11 woorden (9 verschillende), 2 zinnen (zonder „Dr.” en „3.14” mee te tellen), 63 tekens met spaties (53 zonder spaties), 63 UTF-8-bytes en 1 topkeyword met genegeerde stopwoorden: „coffee” (3 keer, 27,3%). Daarnaast overschrijdt de tekst de limiet van 60 tekens voor de metatitel met 3 tekens.",
+  "faqs": [
+    {
+      "q": "Hoe voorkomt de teller onterechte zinseindes bij afkortingen en decimale getallen?",
+      "a": "Voordat zinnen worden gesplitst op punten, uitroeptekens, vraagtekens of beletseltekens, maskeert de teller de punten in decimale getallen (zoals 3.14) en in veelgebruikte afkortingen (zoals Mr., Dr., e.g., i.e., a.m. en p.m.). Zo verhogen titels, verwijzingen en prijzen het aantal zinnen niet."
+    },
+    {
+      "q": "Waarom kan het aantal UTF-8-bytes groter zijn dan het aantal tekens?",
+      "a": "In UTF-8 bezetten gewone ASCII-letters elk 1 byte, geaccentueerde letters (zoals Franse of Vietnamese letters) 2 tot 3 bytes en emoji’s 4 bytes of meer. Het aantal tekens is gebaseerd op zichtbare grafemen via Intl.Segmenter, dus een gezinsemoji telt als 1 teken, terwijl UTF-8-bytes de werkelijke opslag- of verzendgrootte weergeven."
+    },
+    {
+      "q": "Wat meet keyworddichtheid, en waarom stopwoorden aan- of uitzetten?",
+      "a": "Keyworddichtheid toont het aandeel van elk woord in het totale aantal woorden, als percentage (voor maximaal de tien meest voorkomende woorden). Als je veelgebruikte Engelse stopwoorden zoals „the”, „and”, „is” en „of” negeert, komen de inhoudelijke termen naar voren die je onderwerp bepalen. Zet je de optie uit, dan zie je de ruwe frequentie van alle woorden in je concept."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Je tekst",
+    "wordsUnit": "woorden",
+    "placeholder": "Typ of plak hier je tekst…",
+    "loadSample": "Laad voorbeeld",
+    "clear": "Wis",
+    "copyStats": "Kopieer statistieken",
+    "errorLimit": "De tekst overschrijdt de limiet van 500.000 tekens. Kort je tekst in om verder te gaan.",
+    "overviewHeading": "Tekststatistieken",
+    "words": "Woorden",
+    "characters": "Tekens",
+    "charsWithSpaces": "Tekens (met spaties)",
+    "sentences": "Zinnen",
+    "paragraphs": "Alinea’s",
+    "charsWithoutSpaces": "Tekens (zonder spaties)",
+    "bytesUtf8": "UTF-8-bytes",
+    "lines": "Regels (niet leeg / totaal)",
+    "uniqueWords": "Unieke woorden",
+    "avgWordLength": "Gem. woordlengte",
+    "avgWordsPerSentence": "Gem. woorden per zin",
+    "longestWord": "Langste woord",
+    "readingTime": "Leestijd (200 woorden/min.)",
+    "speakingTime": "Spreektijd (130 woorden/min.)",
+    "minShort": "min.",
+    "secShort": "sec.",
+    "limitsHeading": "Tekenlimieten per platform",
+    "platformMetaTitle": "Metatitel",
+    "platformMetaDescription": "Metabeschrijving",
+    "platformSms": "SMS",
+    "platformX": "X / Twitter",
+    "platformLinkedin": "LinkedIn-bericht",
+    "charsLeft": "over",
+    "charsOver": "te veel",
+    "keywordsHeading": "Keyworddichtheid (top 10)",
+    "ignoreStopWords": "Negeer Engelse stopwoorden",
+    "noKeywords": "Typ tekst met woorden om de keyworddichtheid te zien.",
+    "colWord": "Woord",
+    "colCount": "Aantal",
+    "colDensity": "Dichtheid"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Backofen- & Heißluftfritteusen-Umrechner",
+  "title": "Backofen auf Heißluftfritteuse umrechnen: Temperatur & Zeit",
+  "summary": "Rechne Backtemperaturen zwischen °F, °C und britischer Gas Mark um und passe die Zeit für Umluft und Heißluftfritteuse an.",
+  "description": "Ober-/Unterhitze, Umluft oder Airfryer: So stellst du Grad und Garzeit richtig ein, inklusive Umrechnung in Fahrenheit und britische Gas Mark.",
+  "keywords": "backofen temperatur umrechnen heißluftfritteuse garzeit umrechnen umluft ober unterhitze airfryer fahrenheit in celsius gas mark",
+  "steps": [
+    "Wähle das Gerät, für das dein Rezept geschrieben ist: Ober-/Unterhitze, Umluft oder Heißluftfritteuse.",
+    "Gib die Temperatur ein und wähle °F oder °C, oder tippe auf einen gängigen Wert (325°F–425°F).",
+    "Gib die Garzeit in Minuten ein (0, wenn du nur die Temperatur umrechnen willst). Dann siehst du die Einstellung für die Heißluftfritteuse, den Umluft-Wert und die nächstliegende Gas Mark."
+  ],
+  "example": "Ein Rezept mit 200 °C Ober-/Unterhitze und 30 Minuten entspricht 180 °C Umluft für 30 Minuten, 180 °C in der Heißluftfritteuse für 24 Minuten (30 × 0,80) und Gas Mark 6.",
+  "faqs": [
+    {
+      "q": "Wie rechne ich ein Backofenrezept auf die Heißluftfritteuse um?",
+      "a": "In der Heißluftfritteuse zirkuliert sehr heiße Luft in einem kleinen Korb, deshalb gart sie schneller als ein Backofen. Senke die Temperatur um 20 °C (25 °F), verkürze die Zeit um 20 % (Minuten × 0,80) und prüfe das Gargut ein paar Minuten früher."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen Ober-/Unterhitze und Umluft?",
+      "a": "Bei Ober-/Unterhitze heizen die Heizstäbe oben und unten, die Luft bleibt ruhig. Bei Umluft verteilt ein Ventilator die Wärme gleichmäßig. Stelle entweder 20 °C (25 °F) weniger bei gleicher Zeit ein oder behalte die Temperatur und verkürze die Zeit um etwa 15 %."
+    },
+    {
+      "q": "Welche Temperaturen haben die britischen Gas Marks?",
+      "a": "Gas Mark ist die Temperaturskala für Gasbacköfen in Großbritannien und Commonwealth-Ländern, nicht zu verwechseln mit den Gasstufen deutscher Herde. Sie reicht von 1/4 (110 °C / 225 °F) bis 10 (260 °C / 500 °F). Ab Gas Mark 1 kommen je ganzer Stufe 25 °F (10–20 °C) dazu; Gas Mark 4 entspricht 180 °C (350 °F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Angaben zum Rezept",
+    "sourceModeLabel": "Gerät laut Rezept",
+    "mode_conventional": "Ober-/Unterhitze",
+    "mode_fan": "Umluft",
+    "mode_airFryer": "Heißluftfritteuse",
+    "tempLabel": "Temperatur",
+    "unitLabel": "Temperatureinheit",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Schnellwahl in Fahrenheit",
+    "minutesLabel": "Garzeit (Minuten)",
+    "minutesHint": "Gib 0 ein, wenn du nur die Temperatur umrechnen möchtest.",
+    "errorTempRange": "Gib eine gültige Gartemperatur ein (100°F–600°F oder 40°C–315°C).",
+    "errorMinutesRange": "Gib eine Garzeit zwischen 0 und 1.440 Minuten ein.",
+    "airFryerTargetHeading": "Einstellung für die Heißluftfritteuse",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternative mit Umluft: Temperatur für Ober-/Unterhitze beibehalten und Zeit um 15 % verkürzen (× 0,85).",
+    "comparisonHeading": "Alle Ofen-Entsprechungen",
+    "colSetting": "Gerät",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Zeit",
+    "minShort": "Min.",
+    "gasMarkTableHeading": "Britische Gas Mark im Überblick",
+    "colGasMark": "Gas Mark"
+  }
+}

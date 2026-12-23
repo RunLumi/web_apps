@@ -150,4 +150,26 @@ describe('html-tag-stripper', () => {
       message: 'limit',
     });
   });
+
+  it('finishes when a quoted attribute name leaves a stray > inside a link tag', () => {
+    const res = stripHtml('<a ">" href="https://example.com">x</a>', allOn);
+    assert.equal(res.text, 'x (https://example.com)');
+    assert.equal(res.tagsRemoved, 2);
+  });
+
+  it('keeps unclosed tags as text in bounded time on very large input', { timeout: 20_000 }, () => {
+    for (const unit of ['<a ', '<!x ', '<a "', "<a x='"]) {
+      const html = unit.repeat(Math.floor(MAX_HTML_LENGTH / unit.length));
+      const started = performance.now();
+      const res = stripHtml(html, allOn);
+      assert.ok(performance.now() - started < 5_000, `slow for ${unit}`);
+      assert.equal(res.tagsRemoved, 0);
+      assert.equal(res.text, html.trim());
+    }
+
+    const unclosed = '<script>' + '</script '.repeat(100_000);
+    const started = performance.now();
+    assert.equal(stripHtml(unclosed, allOn).text, '');
+    assert.ok(performance.now() - started < 5_000);
+  });
 });

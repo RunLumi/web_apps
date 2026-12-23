@@ -158,6 +158,78 @@ export function indentValue(option: IndentOption): string | number {
   }
 }
 
+/** Indentation text matching `indentValue`, for `reformatJsonText`. */
+export function indentUnit(option: IndentOption): string {
+  switch (option) {
+    case '4':
+      return '    ';
+    case 'tab':
+      return '\t';
+    case '2':
+    default:
+      return '  ';
+  }
+}
+
+const JSON_SPACE = new Set([' ', '\t', '\n', '\r']);
+const JSON_BOUNDARY = new Set(['{', '}', '[', ']', ',', ':', '"', ' ', '\t', '\n', '\r']);
+
+/**
+ * Re-spaces JSON text that has already parsed. Every string, number and literal is copied exactly
+ * as written, so JSON.stringify(JSON.parse(text)) problems do not apply: 12345678901234567890 keeps
+ * its digits, 1.50 keeps its trailing zero, and object keys keep the source order. Pass indent =
+ * null for minified output. Empty objects and arrays stay on one line, as JSON.stringify writes them.
+ */
+export function reformatJsonText(source: string, indent: string | null): string {
+  const out: string[] = [];
+  const length = source.length;
+  const lineBreak = (level: number): string => (indent === null ? '' : '\n' + indent.repeat(level));
+  let level = 0;
+  let i = 0;
+
+  while (i < length) {
+    const ch = source[i];
+    if (ch === '"') {
+      let end = i + 1;
+      while (end < length && source[end] !== '"') {
+        end += source[end] === '\\' ? 2 : 1;
+      }
+      out.push(source.slice(i, end + 1));
+      i = end + 1;
+    } else if (ch === '{' || ch === '[') {
+      const closer = ch === '{' ? '}' : ']';
+      let next = i + 1;
+      while (next < length && JSON_SPACE.has(source[next])) next++;
+      if (source[next] === closer) {
+        out.push(ch + closer);
+        i = next + 1;
+      } else {
+        level++;
+        out.push(ch + lineBreak(level));
+        i++;
+      }
+    } else if (ch === '}' || ch === ']') {
+      level--;
+      out.push(lineBreak(level) + ch);
+      i++;
+    } else if (ch === ',') {
+      out.push(',' + lineBreak(level));
+      i++;
+    } else if (ch === ':') {
+      out.push(indent === null ? ':' : ': ');
+      i++;
+    } else if (JSON_SPACE.has(ch)) {
+      i++;
+    } else {
+      let end = i;
+      while (end < length && !JSON_BOUNDARY.has(source[end])) end++;
+      out.push(source.slice(i, end));
+      i = end;
+    }
+  }
+  return out.join('');
+}
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -175,11 +247,7 @@ function compareKeys(a: string, b: string): number {
   return 0;
 }
 
-export function applyTransforms(
-  value: unknown,
-  transforms: TransformOptions,
-  depth = 0,
-): unknown {
+export function applyTransforms(value: unknown, transforms: TransformOptions, depth = 0): unknown {
   if (depth > MAX_DEPTH) {
     throw new MaxDepthError();
   }
@@ -359,11 +427,7 @@ function detectSyntaxTip(source: string, message: string): SyntaxTipCode {
   return 'generic';
 }
 
-export function locateJsonError(
-  source: string,
-  error: unknown,
-  lineOffset = 0,
-): SyntaxErrorDetail {
+export function locateJsonError(source: string, error: unknown, lineOffset = 0): SyntaxErrorDetail {
   const rawMessage = error instanceof Error ? error.message : String(error);
   let line = 1;
   let column = 1;
@@ -429,7 +493,9 @@ function hasAnyTransform(transforms: TransformOptions): boolean {
   return transforms.sortKeys || transforms.removeNulls || transforms.removeEmpty;
 }
 
-function parseJsonStrict(source: string): { ok: true; value: unknown } | { ok: false; detail: SyntaxErrorDetail } {
+function parseJsonStrict(
+  source: string,
+): { ok: true; value: unknown } | { ok: false; detail: SyntaxErrorDetail } {
   try {
     return { ok: true, value: JSON.parse(source) };
   } catch (err) {
@@ -437,23 +503,26 @@ function parseJsonStrict(source: string): { ok: true; value: unknown } | { ok: f
   }
 }
 
-function processStandard(
-  input: string,
-  options: ProcessOptions,
-  pretty: boolean,
-): ProcessResult {
+function processStandard(input: string, options: ProcessOptions, pretty: boolean): ProcessResult {
   const parsedRes = parseJsonStrict(input);
   if (!parsedRes.ok) {
     return { ok: false, error: 'invalidJson', detail: parsedRes.detail };
   }
 
   try {
-    const transformed = hasAnyTransform(options.transforms)
+    const transforming = hasAnyTransform(options.transforms);
+    const transformed = transforming
       ? applyTransforms(parsedRes.value, options.transforms)
       : parsedRes.value;
-    const output = pretty
-      ? JSON.stringify(transformed, null, indentValue(options.indent))
-      : JSON.stringify(transformed);
+    // Without cleanup transforms the source is only re-spaced, so numbers and key order survive.
+    let output: string;
+    if (!transforming) {
+      output = reformatJsonText(input, pretty ? indentUnit(options.indent) : null);
+    } else if (pretty) {
+      output = JSON.stringify(transformed, null, indentValue(options.indent));
+    } else {
+      output = JSON.stringify(transformed);
+    }
 
     return {
       ok: true,
@@ -479,10 +548,9 @@ function processEscape(input: string, options: ProcessOptions): ProcessResult {
   if (trimmed.length > 0) {
     try {
       const parsed: unknown = JSON.parse(trimmed);
-      const transformed = hasAnyTransform(options.transforms)
-        ? applyTransforms(parsed, options.transforms)
-        : parsed;
-      sourceForEscape = JSON.stringify(transformed);
+      const transforming = hasAnyTransform(options.transforms);
+      const transformed = transforming ? applyTransforms(parsed, options.transforms) : parsed;
+      sourceForEscape = transforming ? JSON.stringify(transformed) : reformatJsonText(trimmed, null);
       escapeSource = 'json';
       parsedForStats = transformed;
     } catch (err) {
@@ -494,11 +562,7 @@ function processEscape(input: string, options: ProcessOptions): ProcessResult {
     }
   }
 
-  const output = escapeAsJsonString(
-    sourceForEscape,
-    options.escapeUnicode,
-    options.omitOuterQuotes,
-  );
+  const output = escapeAsJsonString(sourceForEscape, options.escapeUnicode, options.omitOuterQuotes);
 
   return {
     ok: true,

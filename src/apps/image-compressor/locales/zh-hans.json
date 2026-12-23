@@ -1,0 +1,38 @@
+{
+  "name": "图片压缩器",
+  "title": "在浏览器中把图片压缩为 JPEG 或 WebP，无需上传",
+  "summary": "调整照片的最长边并缩小文件体积，方便分享。",
+  "description": "将 JPEG、PNG 或 WebP 图片转换为更小的文件。调整最长边和质量，下载前比较文件大小。",
+  "keywords": "jpeg jpg 照片 图片 压缩 文件大小 缩小 调整尺寸 png webp 转换",
+  "steps": [
+    "选择不超过 20 MB、2400万像素的静态图片。",
+    "设置最长边的像素值，并选择 JPEG 或 WebP。",
+    "检查预览和字节数，满意后下载新文件。"
+  ],
+  "example": "一张 4032 × 3024 的照片设置 1600 px 上限后变为 1600 × 1200。原图较小时会保持原尺寸。",
+  "faqs": [
+    {
+      "q": "为什么文件变大了？",
+      "a": "对已经高度压缩的图片重新编码，可能会让文件变大。可以尝试降低质量或缩小最长边。JPEG 会把透明区域填充为白色。动图会失去动态效果。"
+    }
+  ],
+  "ui": {
+    "errorFormat": "请选择不超过 20 MB 的 JPEG、PNG 或 WebP 图片。",
+    "errorEncode": "无法编码此图片。请尝试 JPEG 输出或减小最长边。",
+    "errorEdge": "请输入 1 到 8192 之间的整数。",
+    "errorMegapixels": "此照片超过 2400万像素。请选择较小的照片。",
+    "dropPrompt": "将照片拖放到此处",
+    "replaceImage": "更换图片",
+    "chooseImage": "选择图片",
+    "longestSide": "最长边（px）",
+    "output": "输出格式",
+    "quality": "质量",
+    "preview": "预览",
+    "outputAlt": "输出预览",
+    "noSaving": "文件大小未减少",
+    "downloadImage": "下载图片",
+    "clear": "清除",
+    "processing": "处理中…",
+    "emptyPrompt": "请选择一张照片开始"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Bruchrechner",
+  "title": "Bruchrechner: Brüche kürzen, addieren und in gemischte Zahlen umwandeln",
+  "summary": "Brüche mit dem ggT kürzen, in gemischte Zahlen umwandeln und exakt berechnen.",
+  "description": "Online-Bruchrechner mit Rechenweg: Brüche vollständig kürzen, unechte Brüche und gemischte Zahlen umwandeln, addieren, subtrahieren, multiplizieren und dividieren, mit Dezimalzahl und Prozentwert.",
+  "keywords": "bruchrechner brüche kürzen gemischte zahl unechter bruch brüche addieren multiplizieren dividieren ggt kgv bruch in dezimalzahl prozent rechenweg",
+  "steps": [
+    "Wähle „Kürzen & Umwandeln“ oder „Addieren / Subtrahieren / Multiplizieren / Dividieren“.",
+    "Gib Zähler, Nenner und bei Bedarf die ganze Zahl ein, oder wähle ein Schnellbeispiel.",
+    "Prüfe den gekürzten Bruch, die gemischte Zahl, die Dezimalzahl, den Prozentwert, den ggT und den Rechenweg und kopiere die Zusammenfassung."
+  ],
+  "example": "48/64 wird gekürzt, indem man Zähler und Nenner durch den ggT 16 teilt: 3/4 (0,75 bzw. 75\u00a0%). 17/6 entspricht der gemischten Zahl 2 5/6. Für 3/4 + 5/6 ist der Hauptnenner 12: 9/12 + 10/12 = 19/12 = 1 7/12.",
+  "faqs": [
+    {
+      "q": "Rechnet der Bruchrechner exakt?",
+      "a": "Ja, Kürzen und Rechnen erfolgen mit ganzen Zahlen (BigInt) bis ±1.000.000.000.000, also ohne Gleitkommafehler. Dezimalzahl und Prozentwert werden auf 6 Nachkommastellen gerundet. Eine negative gemischte Zahl wie -2 1/3 entspricht -7/3."
+    },
+    {
+      "q": "Wann lässt sich ein Bruch als gemischte Zahl schreiben?",
+      "a": "Wenn es ein unechter Bruch ist, der Zähler also ohne Vorzeichen größer als der Nenner ist, und er keine ganze Zahl ergibt. Beispiel: 17 : 6 = 2 Rest 5, also ist 17/6 = 2 5/6."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen ggT und kgV?",
+      "a": "Der größte gemeinsame Teiler (ggT) ist die größte Zahl, durch die sich Zähler und Nenner teilen lassen; damit wird gekürzt. Das kleinste gemeinsame Vielfache (kgV) der Nenner ist der Hauptnenner, den man zum Addieren und Subtrahieren braucht."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Rechenmodus",
+    "modeSimplify": "Kürzen & Umwandeln",
+    "modeArithmetic": "Addieren / Subtrahieren / Multiplizieren / Dividieren",
+    "presetsLabel": "Schnellbeispiele",
+    "inputFraction": "Bruch",
+    "fractionA": "Bruch A",
+    "fractionB": "Bruch B",
+    "wholeOptional": "Ganze Zahl (optional)",
+    "wholePlaceholder": "0",
+    "numerator": "Zähler",
+    "denominator": "Nenner",
+    "operator": "Rechenart",
+    "opAdd": "+ Addieren",
+    "opSub": "− Subtrahieren",
+    "opMul": "× Multiplizieren",
+    "opDiv": "÷ Dividieren",
+    "resultHeading": "Ergebnis",
+    "simplifiedFraction": "Gekürzter Bruch",
+    "mixedNumber": "Gemischte Zahl",
+    "decimal": "Dezimalzahl",
+    "percentage": "Prozentwert",
+    "gcdLabel": "Größter gemeinsamer Teiler (ggT)",
+    "lcdLabel": "Hauptnenner (kgV)",
+    "stepsHeading": "Rechenweg",
+    "stepConvertMixed": "Gemischte Zahl {raw} in den unechten Bruch {frac} umwandeln.",
+    "stepSimplifyGcd": "Zähler und Nenner von {raw} durch den ggT = {gcd} teilen: {reduced}.",
+    "stepAlreadyReduced": "{raw} ist bereits vollständig gekürzt (ggT = 1).",
+    "stepToMixed": "Unechten Bruch {reduced} in die gemischte Zahl {mixed} umwandeln.",
+    "stepCommonDen": "{a} und {b} auf den Hauptnenner {lcd} bringen: {scaledA} {op} {scaledB} = {raw}.",
+    "stepMultiply": "Zähler mal Zähler und Nenner mal Nenner: {a} × {b} = {raw}.",
+    "stepDivide": "Mit dem Kehrwert von {b} multiplizieren: {a} × {recip} = {raw}.",
+    "stepIntegerNote": "Das gekürzte Ergebnis ist die ganze Zahl {reduced}.",
+    "errorInvalidInteger": "Gib gültige ganze Zahlen bis ±1.000.000.000.000 ein.",
+    "errorZeroDen": "Der Nenner darf nicht 0 sein.",
+    "errorDivZero": "Durch null kann nicht geteilt werden.",
+    "errorOverflow": "Das Ergebnis überschreitet die Grenze von 1.000.000.000.000.",
+    "errorMixedSign": "Setze bei einer gemischten Zahl das Minuszeichen vor die ganze Zahl, nicht in den Bruch."
+  }
+}

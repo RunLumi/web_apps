@@ -1,0 +1,37 @@
+{
+  "name": "JSON para CSV",
+  "title": "Conversor de JSON para CSV no seu navegador",
+  "summary": "Achate JSON aninhado numa tabela pronta para folhas de cálculo.",
+  "description": "Cole um objeto ou uma lista de registos em JSON. Verifique as colunas e exporte o CSV com vírgulas ou pontos e vírgulas, tudo neste separador.",
+  "keywords": "converter conversor folha de cálculo excel objetos aninhados achatar lista tabela separador csv",
+  "steps": [
+    "Cole um JSON até 2 MB. Use um objeto ou uma lista de objetos.",
+    "Escolha o separador e veja as primeiras linhas para encontrar colunas aninhadas.",
+    "Copie o CSV ou transfira um ficheiro UTF-8. Mantenha a proteção contra fórmulas para textos desconhecidos."
+  ],
+  "example": "O objeto {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} gera duas colunas, city.name e days. A lista fica numa única célula.",
+  "faqs": [
+    {
+      "q": "O que pode mudar durante a conversão?",
+      "a": "Valores em falta e nulos tornam-se células vazias. Os pontos literais nas chaves são escapados. Coloque os IDs longos entre aspas para preservar os algarismos. A proteção contra fórmulas acrescenta um apóstrofo antes de textos arriscados. Importe as colunas sensíveis como texto na sua folha de cálculo."
+    }
+  ],
+  "ui": {
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "delimiter": "Separador",
+    "comma": "Vírgula",
+    "semicolon": "Ponto e vírgula",
+    "guardFormulas": "Proteger contra fórmulas da folha de cálculo",
+    "previewHeading": "Pré-visualização do CSV",
+    "errorLimit": "Limite: 2 MB, 20 000 linhas, 200 colunas, 250 000 células e 32 níveis aninhados.",
+    "errorShape": "Use registos com pelo menos uma coluna e números finitos.",
+    "errorWorker": "O navegador não conseguiu iniciar o conversor. Recarregue a página e tente de novo.",
+    "errorInvalid": "JSON inválido. Verifique aspas, vírgulas e parênteses retos.",
+    "rows": "linhas",
+    "columns": "colunas",
+    "firstFiveRows": "Primeiras 5 linhas",
+    "converting": "A converter…",
+    "emptyPrompt": "Cole um JSON para começar."
+  }
+}

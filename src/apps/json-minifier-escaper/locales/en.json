@@ -22,6 +22,10 @@
     {
       "q": "Is my JSON payload sent to a server?",
       "a": "No. Every parse, minify, escape, unescape, and NDJSON conversion executes locally in your browser with zero network requests and zero browser storage."
+    },
+    {
+      "q": "Does minifying or prettifying change numbers or key order?",
+      "a": "Not when no cleanup transform is enabled. Minify, prettify, and escape copy every number exactly as written, so IDs such as 12345678901234567890 and decimals such as 1.50 keep their exact text, and object keys keep the order of the source. Sort object keys, Remove null values, and Remove empty values rewrite the document, which can change number text and key order."
     }
   ],
   "ui": {

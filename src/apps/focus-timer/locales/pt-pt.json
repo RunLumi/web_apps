@@ -1,0 +1,30 @@
+{
+  "name": "Temporizador de foco",
+  "title": "Temporizador de foco com tempos de trabalho e pausa personalizados",
+  "summary": "Defina um intervalo de trabalho e uma pausa curta com um temporizador silencioso.",
+  "description": "Escolha a duração do trabalho e da pausa e inicie uma contagem decrescente silenciosa. O título do separador mostra o tempo restante enquanto trabalha.",
+  "keywords": "pomodoro estudo trabalho descanso produtividade temporizador 25 minutos foco",
+  "steps": [
+    "Defina os minutos de foco e de pausa.",
+    "Carregue em Iniciar. Pause ou reponha o intervalo atual sempre que precisar.",
+    "Quando o temporizador terminar, escolha o intervalo seguinte e inicie-o."
+  ],
+  "example": "Um intervalo de foco de 25 minutos seguido de uma pausa de 5 minutos demora meia hora se começar a pausa logo a seguir.",
+  "faqs": [
+    {
+      "q": "Toca algum alarme?",
+      "a": "Este temporizador é silencioso. Usa o relógio para recuperar o tempo quando regressa a um separador em segundo plano. Fechar ou recarregar a página apaga a sessão."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Duração da sessão",
+    "focus": "Foco",
+    "break": "Pausa",
+    "min": "min",
+    "timesUp": "Tempo esgotado",
+    "errorRange": "Use de 1 a 180 minutos inteiros.",
+    "note": "Contagem silenciosa. Mantenha este separador aberto. Reponha para alterar um intervalo em curso.",
+    "switchToFocus": "Mudar para foco",
+    "switchToBreak": "Mudar para pausa"
+  }
+}

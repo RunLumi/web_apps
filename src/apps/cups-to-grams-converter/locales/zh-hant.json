@@ -1,0 +1,74 @@
+{
+  "name": "杯到克換算器",
+  "title": "美制杯與盎司換算為公制克的食材換算器",
+  "summary": "在美制杯、大匙、小匙、盎司與公克之間換算烘焙與料理食材。",
+  "description": "依食材密度，在麵粉、糖、奶油、蜂蜜等 22 種廚房常用食材之間換算美制杯、大匙、小匙、液量盎司、毫升、公克、公斤、盎司與磅。",
+  "keywords": "杯換克 換算器 烘焙 麵粉 糖 奶油 盎司 公克 毫升 大匙 小匙 食材重量",
+  "steps": [
+    "從清單中選擇烘焙或料理食材。",
+    "輸入份量，或點選快速分數按鈕（1/4、1/3、1/2、1、2）。",
+    "選擇原始單位，即可查看公克數以及所有重量與容量的換算值，然後複製或下載 CSV 表格。"
+  ],
+  "example": "2 美制杯中筋麵粉約為 240 g（8.47 oz 或 473.18 mL），1 美制杯細砂糖為 200 g（7.05 oz 或 236.59 mL）。",
+  "faqs": [
+    {
+      "q": "為什麼 1 杯麵粉和 1 杯糖的公克數不同？",
+      "a": "杯量的是體積，公克量的是質量。不同食材的密度不同：依規範舀入並刮平的 1 美制杯中筋麵粉約為 120 g，較緊實的細砂糖為 200 g，蜂蜜則為 340 g。"
+    },
+    {
+      "q": "這個換算器採用哪種杯子標準？",
+      "a": "所有體積換算都採用美國慣用杯 236.588 mL（16 大匙、48 小匙，或 8 液量盎司）。澳洲與紐西蘭使用的公制杯為 250 mL。"
+    },
+    {
+      "q": "如何讓量杯測量更接近克重？",
+      "a": "麵粉先抖鬆，輕輕舀入量杯，再用直尺刮平，不要直接從包裝袋裡挖，因為那樣會壓實麵粉，讓重量變多。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "食材與份量",
+    "ingredientLabel": "食材",
+    "amountLabel": "份量",
+    "quickAmountsLabel": "快速份量",
+    "unitLabel": "原始單位",
+    "referenceLabel": "標準密度",
+    "referenceUnit": "1 美制杯",
+    "densityNote": "依據 1 美制杯 = 236.6 mL（16 大匙）計算。實際重量會因壓實程度、過篩與濕度而略有不同。",
+    "errorRange": "請輸入大於 0 且不超過 100,000 的份量。",
+    "metricGramsHeading": "公制公克數",
+    "allConversionsHeading": "重量與容量換算值",
+    "colUnit": "單位",
+    "colValue": "換算值",
+    "unit_cup": "美制杯 (cup)",
+    "unit_tbsp": "大匙 (tbsp)",
+    "unit_tsp": "小匙 (tsp)",
+    "unit_floz": "液量盎司 (fl oz)",
+    "unit_ml": "毫升 (mL)",
+    "unit_g": "公克 (g)",
+    "unit_kg": "公斤 (kg)",
+    "unit_oz": "盎司 (oz)",
+    "unit_lb": "磅 (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "中筋麵粉",
+    "ing_bread_flour": "高筋麵粉",
+    "ing_cake_flour": "低筋麵粉",
+    "ing_whole_wheat_flour": "全麥麵粉",
+    "ing_granulated_sugar": "細砂糖",
+    "ing_brown_sugar": "黑糖（壓實）",
+    "ing_powdered_sugar": "糖粉",
+    "ing_butter": "奶油",
+    "ing_water": "水",
+    "ing_milk": "全脂牛奶",
+    "ing_heavy_cream": "鮮奶油",
+    "ing_honey": "蜂蜜",
+    "ing_maple_syrup": "楓糖漿",
+    "ing_olive_oil": "橄欖油",
+    "ing_cocoa_powder": "可可粉",
+    "ing_rolled_oats": "燕麥片",
+    "ing_white_rice": "白米（生米）",
+    "ing_almond_flour": "杏仁粉",
+    "ing_peanut_butter": "花生醬",
+    "ing_fine_salt": "細鹽",
+    "ing_kosher_salt": "猶太鹽（粗鹽）",
+    "ing_chocolate_chips": "巧克力豆"
+  }
+}

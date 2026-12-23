@@ -1,0 +1,54 @@
+{
+  "name": "Convertidor para horno y freidora de aire",
+  "title": "Convertidor de temperatura de horno a freidora de aire (°C y °F)",
+  "summary": "Convierte temperaturas de horneado entre °F, °C y Gas Mark británico, y ajusta el tiempo para horno de convección y freidora de aire.",
+  "description": "¿Tu receta es para horno y quieres usar la freidora de aire? Calcula la temperatura y los minutos, y pasa de °F a °C o a Gas Mark al instante.",
+  "keywords": "convertidor de temperatura de horno fahrenheit a centigrados tiempo en freidora de aire horno de conveccion gas mark",
+  "steps": [
+    "Elige el aparato que indica tu receta: horno convencional, horno de convección o freidora de aire.",
+    "Escribe la temperatura y elige °F o °C, o toca uno de los valores frecuentes (325°F–425°F).",
+    "Escribe el tiempo de cocción en minutos (usa 0 si solo quieres convertir la temperatura) para ver el ajuste para freidora de aire, el equivalente en convección y el Gas Mark más cercano."
+  ],
+  "example": "Una receta de horno convencional a 180 °C por 40 minutos equivale a 160 °C durante 40 minutos en horno de convección, a 160 °C durante 32 minutos (40 × 0.80) en freidora de aire y a Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "¿Cómo adapto una receta de horno a la freidora de aire?",
+      "a": "La freidora de aire hace circular aire muy caliente en una canasta pequeña, así que cocina más rápido que un horno. Baja la temperatura 20 °C (25 °F), reduce el tiempo un 20 % (multiplica los minutos por 0.80) y revisa la comida unos minutos antes."
+    },
+    {
+      "q": "¿Cuál es la diferencia entre un horno convencional y uno de convección?",
+      "a": "El horno convencional calienta con las resistencias superior e inferior y el aire quieto; el de convección usa un ventilador para repartir el calor de forma pareja. Para adaptar la receta, baja 20 °C (25 °F) y deja el mismo tiempo, o mantén la temperatura y reduce el tiempo cerca de un 15 %."
+    },
+    {
+      "q": "¿Qué es el Gas Mark?",
+      "a": "Es la escala de temperatura de los hornos de gas en el Reino Unido y países de la Commonwealth. Va de 1/4 (110 °C / 225 °F) a 10 (260 °C / 500 °F). A partir del Gas Mark 1, cada número entero suma 25 °F (entre 10 y 20 °C), y el Gas Mark 4 equivale a 180 °C (350 °F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Datos de la receta",
+    "sourceModeLabel": "Aparato de la receta original",
+    "mode_conventional": "Horno convencional",
+    "mode_fan": "Horno de convección",
+    "mode_airFryer": "Freidora de aire",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Unidad de temperatura",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Valores rápidos en Fahrenheit",
+    "minutesLabel": "Tiempo de cocción (minutos)",
+    "minutesHint": "Usa 0 si solo necesitas convertir la temperatura.",
+    "errorTempRange": "Ingresa una temperatura de cocción válida (100°F–600°F o 40°C–315°C).",
+    "errorMinutesRange": "Ingresa un tiempo de cocción entre 0 y 1,440 minutos.",
+    "airFryerTargetHeading": "Ajuste para freidora de aire",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Opción en convección: mantén la temperatura convencional y reduce el tiempo un 15 % (× 0.85).",
+    "comparisonHeading": "Equivalencias en todos los hornos",
+    "colSetting": "Aparato",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Tiempo",
+    "minShort": "min",
+    "gasMarkTableHeading": "Tabla rápida de Gas Mark británico",
+    "colGasMark": "Gas Mark"
+  }
+}

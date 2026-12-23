@@ -73,6 +73,21 @@ export function isValidMinutes(minutes: number): boolean {
   return Number.isFinite(minutes) && minutes >= MIN_MINUTES && minutes <= MAX_MINUTES;
 }
 
+/** The values on both sides of the last unit switch, used to undo it without rounding drift. */
+export type UnitSwitch = { from: string; to: string };
+
+/**
+ * Returns the temperature input text after switching to `nextUnit`. Switching back an untouched
+ * value restores the original (350°F → 177 → 350, not 351). A valid value is always converted,
+ * even if the result is out of range, so the number never silently changes meaning.
+ */
+export function switchTempUnit(input: string, nextUnit: TempUnit, last: UnitSwitch | null): string {
+  if (last && last.to === input) return last.from;
+  const temp = input.trim() === '' ? Number.NaN : Number(input);
+  if (!isValidTemp(temp, nextUnit === 'C' ? 'F' : 'C')) return input;
+  return String(Math.round(nextUnit === 'C' ? fToC(temp) : cToF(temp)));
+}
+
 /** Finds the closest UK Gas Mark entry for a conventional oven temperature. */
 export function findClosestGasMark(temp: number, unit: TempUnit): GasMarkEntry {
   let closest = GAS_MARKS[0];
@@ -102,21 +117,31 @@ export function convertOven(
     return null;
   }
 
-  const tempOffsetF = fromMode === 'conventional' ? 0 : FAN_TEMP_OFFSET_F;
-  const tempOffsetC = fromMode === 'conventional' ? 0 : FAN_TEMP_OFFSET_C;
+  const isFanMode = fromMode !== 'conventional';
+  const value = Math.round(temp);
 
-  const convF =
-    unit === 'F' ? Math.round(temp) + tempOffsetF : Math.round(cToF(Math.round(temp) + tempOffsetC));
-  const convC =
-    unit === 'C' ? Math.round(temp) + tempOffsetC : Math.round(fToC(convF));
+  // Each unit applies its own usual convection offset (-25°F or -20°C) to the value that was
+  // entered, and the other unit is derived from that result, so every row's °C and °F describe
+  // the same oven setting (a 325°F convection setting is 163°C).
+  let convF: number;
+  let convC: number;
+  let fanF: number;
+  let fanC: number;
+  if (unit === 'F') {
+    convF = value + (isFanMode ? FAN_TEMP_OFFSET_F : 0);
+    convC = Math.round(fToC(convF));
+    fanF = convF - FAN_TEMP_OFFSET_F;
+    fanC = Math.round(fToC(fanF));
+  } else {
+    convC = value + (isFanMode ? FAN_TEMP_OFFSET_C : 0);
+    convF = Math.round(cToF(convC));
+    fanC = convC - FAN_TEMP_OFFSET_C;
+    fanF = Math.round(cToF(fanC));
+  }
 
   const convMin =
-    fromMode === 'air-fryer'
-      ? Math.round(minutes / AIR_FRYER_TIME_FACTOR)
-      : Math.round(minutes);
+    fromMode === 'air-fryer' ? Math.round(minutes / AIR_FRYER_TIME_FACTOR) : Math.round(minutes);
 
-  const fanC = convC - FAN_TEMP_OFFSET_C;
-  const fanF = convF - FAN_TEMP_OFFSET_F;
   const airFryerMin =
     fromMode === 'air-fryer' ? Math.round(minutes) : Math.round(convMin * AIR_FRYER_TIME_FACTOR);
 

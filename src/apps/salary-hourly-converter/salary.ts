@@ -1,11 +1,5 @@
 export type PayPeriod =
-  | 'hourly'
-  | 'daily'
-  | 'weekly'
-  | 'biweekly'
-  | 'semimonthly'
-  | 'monthly'
-  | 'annual';
+  'hourly' | 'daily' | 'weekly' | 'biweekly' | 'semimonthly' | 'monthly' | 'annual';
 
 export const PAY_PERIODS: readonly PayPeriod[] = [
   'hourly',
@@ -73,8 +67,7 @@ export type SalaryResultData = {
 };
 
 export type SalaryCalculationResult =
-  | { ok: true; data: SalaryResultData }
-  | { ok: false; error: SalaryErrorCode };
+  { ok: true; data: SalaryResultData } | { ok: false; error: SalaryErrorCode };
 
 export const STANDARD_WEEKS_PER_YEAR = 52;
 export const BIWEEKLY_PERIODS_PER_YEAR = 26;
@@ -226,8 +219,7 @@ export function calculateSalary(input: SalaryInput): SalaryCalculationResult {
   const unadjusted = buildBreakdown(unadjustedAnnual, unadjustedDivisors);
 
   const differenceAnnual = adjusted.annual - unadjusted.annual;
-  const differencePct =
-    unadjusted.annual > 0 ? (differenceAnnual / unadjusted.annual) * 100 : 0;
+  const differencePct = unadjusted.annual > 0 ? (differenceAnnual / unadjusted.annual) * 100 : 0;
 
   const effectiveHourlyRate = adjusted.annual / actualWorkedHours;
   const effectiveDailyRate = adjusted.annual / actualWorkedDays;
@@ -281,15 +273,27 @@ export type SalaryCsvLabels = {
   actualWorkedHoursLabel: string;
 };
 
-function csvCell(value: string | number): string {
-  const str = typeof value === 'number' ? value.toFixed(2) : value;
-  if (/[",\r\n]/.test(str)) {
+/** Field delimiter and decimal separator for the CSV. Spreadsheets that use ';' also expect decimal commas. */
+export type CsvLayout = {
+  delimiter: ',' | ';';
+  decimal: '.' | ',';
+};
+
+const COMMA_CSV_LAYOUT: CsvLayout = { delimiter: ',', decimal: '.' };
+
+function csvCell(value: string | number, layout: CsvLayout): string {
+  const str = typeof value === 'number' ? value.toFixed(2).replace('.', layout.decimal) : value;
+  if (str.includes(layout.delimiter) || /["\r\n]/.test(str)) {
     return '"' + str.replaceAll('"', '""') + '"';
   }
   return str;
 }
 
-export function buildSalaryCsv(data: SalaryResultData, labels: SalaryCsvLabels): string {
+export function buildSalaryCsv(
+  data: SalaryResultData,
+  labels: SalaryCsvLabels,
+  layout: CsvLayout = COMMA_CSV_LAYOUT,
+): string {
   const rows: (string | number)[][] = [
     [labels.metricCol, labels.adjustedCol, labels.unadjustedCol, labels.differenceCol],
   ];
@@ -305,10 +309,15 @@ export function buildSalaryCsv(data: SalaryResultData, labels: SalaryCsvLabels):
 
   rows.push([labels.effectiveHourlyLabel, data.effectiveHourlyRate, '', '']);
   rows.push([labels.effectiveDailyLabel, data.effectiveDailyRate, '', '']);
-  rows.push([labels.paidHoursLabel, data.paidHours, data.unadjustedDivisors.hourly, data.paidHours - data.unadjustedDivisors.hourly]);
+  rows.push([
+    labels.paidHoursLabel,
+    data.paidHours,
+    data.unadjustedDivisors.hourly,
+    data.paidHours - data.unadjustedDivisors.hourly,
+  ]);
   rows.push([labels.unpaidHoursLabel, data.totalUnpaidHours, 0, data.totalUnpaidHours]);
   rows.push([labels.paidTimeOffHoursLabel, data.totalPaidTimeOffHours, '', '']);
   rows.push([labels.actualWorkedHoursLabel, data.actualWorkedHours, '', '']);
 
-  return rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+  return rows.map((row) => row.map((cell) => csvCell(cell, layout)).join(layout.delimiter)).join('\r\n');
 }

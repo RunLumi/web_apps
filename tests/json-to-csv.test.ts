@@ -84,3 +84,25 @@ test('the preview never ends with half of a surrogate pair', () => {
   assert.equal(preview.length, 1999);
   assert.doesNotMatch(preview, /[\uD800-\uDBFF]$/);
 });
+
+test('non-finite numbers are rejected inside arrays and nested objects instead of becoming null', () => {
+  assert.equal(
+    convert('[{"a": [1.7976931348623157e308, -0.5]}]').csv,
+    '"a"\r\n"[1.7976931348623157e+308,-0.5]"',
+  );
+  assert.throws(() => convert('[{"a": 1e400}]'), /shape/);
+  assert.throws(() => convert('[{"a": [1.8e308]}]'), /shape/);
+  assert.throws(() => convert('[{"a": [-1e400]}]'), /shape/);
+  assert.throws(() => convert('[{"a": [{"b": 1e400}]}]'), /shape/);
+});
+
+test('array nesting inside a value counts toward the 32-level limit', () => {
+  const arrays = (depth: number) => '['.repeat(depth) + ']'.repeat(depth);
+  assert.equal(convert('[{"a": ' + arrays(32) + '}]').columns, 1);
+  assert.throws(() => convert('[{"a": ' + arrays(33) + '}]'), /limit/);
+});
+
+test('input too deep for the parser reports the limit instead of invalid JSON', () => {
+  const deep = '[{"a": ' + '['.repeat(50_000) + ']'.repeat(50_000) + '}]';
+  assert.throws(() => convert(deep), /limit/);
+});

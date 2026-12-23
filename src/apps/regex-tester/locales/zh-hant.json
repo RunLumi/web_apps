@@ -1,0 +1,83 @@
+{
+  "name": "互動式正規表示式測試器、除錯器與速查表",
+  "title": "以即時高亮與擷取群組測試並除錯 JavaScript 正規表示式",
+  "summary": "在瀏覽器中離線比對、高亮、除錯擷取群組、預覽取代結果並檢查語法。",
+  "description": "在 100% 本機執行的互動式 JavaScript 正規表示式測試與除錯工具：可用 g/i/m/s/u 旗標測試模式，檢視編號與具名擷取群組，預覽尋找取代結果，並瀏覽簡明語法速查表。",
+  "keywords": "正規表示式測試 正則 除錯器 擷取群組 取代 速查表 JavaScript 模式比對",
+  "steps": [
+    "輸入正規表示式模式（或選擇電子郵件、URL、ISO 日期、十六進位色碼等快速預設），並切換 g、i、m、s 或 u 旗標。",
+    "貼上或輸入測試文字（最多 200,000 個字元），也可以用 $1 或 $<名稱> 反向參照填寫取代範本。",
+    "檢視即時高亮的比對結果、字元範圍、編號與具名擷取群組，並複製比對值或取代後的輸出。"
+  ],
+  "example": "以 g 旗標測試模式 (\\d{4})-(\\d{2})-(\\d{2})，對文字 “Launch: 2026-12-19, Review: 2027-01-15” 會找到 2 個比對：“2026-12-19” 位於範圍 8–18（$1=“2026”，$2=“12”，$3=“19”），“2027-01-15” 位於範圍 28–38（$1=“2027”，$2=“01”，$3=“15”）。",
+  "faqs": [
+    {
+      "q": "g、i、m、s、u 正規表示式旗標分別有什麼作用？",
+      "a": "g（全域）會找出所有比對，而不是找到第一個就停止；i（忽略大小寫）讓大小寫字母視為相同；m（多行）讓 ^ 與 $ 比對每一行的開頭與結尾；s（dotAll）讓 . 也能比對換行字元；u（Unicode）啟用完整的 Unicode 碼位與屬性比對。"
+    },
+    {
+      "q": "如何防護零長度比對與大型輸入？",
+      "a": "當模式比對到空字串（例如 ^ 或 a*）時，引擎會自動把索引往後推進，防止無限迴圈。模式長度上限為 1,000 個字元，輸入文字上限為 200,000 個字元，結果上限為 500 筆比對。"
+    },
+    {
+      "q": "可以預覽含擷取群組的取代結果嗎？",
+      "a": "可以。編號群組可輸入 $3/$2/$1 之類的取代字串，具名群組 (?<year>\\d{4}) 則用 $<year>。即時取代文字會立即顯示，並可一鍵複製。"
+    }
+  ],
+  "ui": {
+    "patternHeading": "模式與測試輸入",
+    "patternLabel": "正規表示式",
+    "patternPlaceholder": "例如：(\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "旗標",
+    "flag_g": "全域",
+    "flag_i": "忽略大小寫",
+    "flag_m": "多行",
+    "flag_s": "DotAll",
+    "flag_u": "Unicode",
+    "presetsLabel": "快速預設",
+    "preset_email": "電子郵件",
+    "preset_url": "URL",
+    "preset_iso-date": "ISO 日期",
+    "preset_hex-color": "十六進位色碼",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "整數",
+    "textLabel": "測試文字",
+    "textPlaceholder": "貼上或輸入要測試的文字…",
+    "replacementLabel": "取代（選填）",
+    "replacementPlaceholder": "例如：$3/$2/$1",
+    "resultsHeading": "比對結果與除錯器",
+    "emptyPatternPrompt": "輸入正規表示式模式或選擇一個預設，開始比對。",
+    "errorLimit": "輸入超過安全上限（模式最多 1,000 個字元，文字最多 200,000 個字元）。",
+    "errorInvalid": "無效的正規表示式",
+    "matchSingular": "個比對",
+    "matchPlural": "個比對",
+    "truncatedNotice": "僅顯示前 500 筆比對",
+    "highlightedHeading": "高亮預覽",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "輸入測試文字，即可預覽高亮的比對結果。",
+    "matchesHeading": "比對結果與擷取群組",
+    "noMatches": "找不到比對結果。",
+    "colIndex": "#",
+    "colMatch": "比對",
+    "colRange": "範圍",
+    "colGroups": "擷取群組",
+    "emptyMatchLabel": "（空）",
+    "noGroups": "—",
+    "replacedHeading": "取代後的輸出",
+    "copyReplaced": "複製取代後的輸出",
+    "copyMatches": "複製比對結果",
+    "cheatsheetHeading": "正規表示式語法速查表",
+    "colToken": "語法",
+    "colMeaning": "意義",
+    "cheat_dot": "除換行字元外的任意字元（啟用 s 旗標後也包含換行字元）",
+    "cheat_classes": "數字（0–9）、單字字元（字母、數字、_）、空白字元",
+    "cheat_anchors": "字串或行的開頭、字串或行的結尾、單字邊界",
+    "cheat_quantifiers": "0 次或多次、1 次或多次、0 次或 1 次（加 ? 改為惰性比對）",
+    "cheat_braces": "前一個語法元素重複 n 到 m 次",
+    "cheat_sets": "比對 a/b/c 其中之一的字元集合，或排除 a/b/c 的否定字元集合",
+    "cheat_groups": "擷取群組（$1、$2…）或非擷取群組",
+    "cheat_named": "具名擷取群組，以 $<名稱> 參照",
+    "cheat_alternation": "選擇：比對運算式 a 或運算式 b",
+    "cheat_lookahead": "正向或負向前瞻斷言"
+  }
+}

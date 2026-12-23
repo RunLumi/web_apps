@@ -1,0 +1,64 @@
+{
+  "name": "Generador masivo de slugs para URL",
+  "title": "Generador masivo de slugs para URL con transliteración y eliminación de duplicados",
+  "summary": "Convierte listas de títulos en slugs limpios y optimizados para SEO, con transliteración sin conexión de caracteres vietnamitas, alemanes, polacos y nórdicos.",
+  "description": "Convierte en lote títulos de artículos, nombres de productos o categorías en slugs seguros para URL: eliminación de acentos, transliteración de đ/ß/ł/ø/æ/œ, eliminación de palabras vacías, recorte inteligente, resolución de colisiones con numeración y exportación a CSV o Markdown.",
+  "keywords": "generador de slug url masivo permalink seo transliterar acentos vietnamita alemán polaco duplicados csv markdown",
+  "steps": [
+    "Pega un título o frase por línea (hasta 500 KB) en el cuadro de entrada, o carga el ejemplo integrado.",
+    "Elige el separador de palabras, una longitud máxima opcional, un prefijo o sufijo de ruta y las opciones de minúsculas, expansión de &, palabras vacías, números y eliminación de duplicados.",
+    "Cambia entre las pestañas de salida Slugs, CSV o Markdown, revisa la tabla de correspondencias y después copia o descarga el resultado."
+  ],
+  "example": "Con las opciones predeterminadas (guion como separador, minúsculas y & expandido), «Guía de optimización SEO para 2026» se convierte en «guia-de-optimizacion-seo-para-2026». Si una línea aparece dos veces, como «Trucos para apps web rápidas», se obtienen «trucos-para-apps-web-rapidas» y «trucos-para-apps-web-rapidas-2».",
+  "faqs": [
+    {
+      "q": "¿Cómo se convierten los caracteres vietnamitas, alemanes, polacos y nórdicos?",
+      "a": "Primero, la normalización Unicode NFD elimina los acentos combinados. Después, un mapa de transliteración integrado convierte las letras que NFD no separa: đ/Đ a d, ß a ss, ł a l, ø/æ/å a o/ae/a, y œ a oe en francés."
+    },
+    {
+      "q": "¿Cómo funciona la eliminación de duplicados cuando hay una longitud máxima?",
+      "a": "Cuando dos líneas generan el mismo slug, el generador añade el separador activo y un número correlativo (-2, -3, etc.). Si defines una longitud máxima, el slug base se acorta antes de añadir el sufijo, de modo que el resultado final respeta el límite."
+    },
+    {
+      "q": "¿Mi texto sale del navegador?",
+      "a": "No. La transliteración, la eliminación de duplicados y el formato CSV o Markdown se realizan en local, en memoria, sin ninguna petición de red."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Títulos o frases (uno por línea)",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "Pega un título por línea…",
+    "separatorLabel": "Separador de palabras",
+    "separatorHyphen": "Guion (-)",
+    "separatorUnderscore": "Guion bajo (_)",
+    "separatorDot": "Punto (.)",
+    "maxLengthLabel": "Longitud máxima del slug (0 = sin límite)",
+    "prefixLabel": "Prefijo de ruta (opcional)",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "Sufijo de ruta (opcional)",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "Convertir a minúsculas",
+    "expandAmpersandLabel": "Expandir & a “and”",
+    "removeStopWordsLabel": "Quitar palabras vacías en inglés",
+    "stripNumbersLabel": "Quitar números",
+    "smartTrimLabel": "Recorte inteligente por límite de palabra",
+    "deduplicateLabel": "Eliminar duplicados con numeración (-2, -3)",
+    "resetOptions": "Restablecer opciones",
+    "outputHeading": "Slugs generados",
+    "tabSlugs": "Slugs",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "Slugs",
+    "statDuplicates": "Duplicados",
+    "statAvgLength": "Longitud media",
+    "emptyPrompt": "Escribe una o más líneas para generar slugs de URL.",
+    "errorTooLarge": "La entrada supera el límite de 500 KB. Elimina algunas líneas e inténtalo de nuevo.",
+    "tableHeading": "Correspondencia de original a slug",
+    "colOriginal": "Original",
+    "colSlug": "Slug",
+    "colLength": "Longitud",
+    "duplicateBadge": "duplicado",
+    "emptySlug": "(vacío)"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Calculadora de fracciones",
+  "title": "Calculadora de fracciones online: simplificar y pasar a número mixto",
+  "summary": "Simplifica fracciones, pásalas a número mixto y opera con ellas sin errores de redondeo.",
+  "description": "Calculadora de fracciones para sumar, restar, multiplicar y dividir. Simplifica hasta la fracción irreducible, pasa de impropia a número mixto y muestra el decimal y el porcentaje paso a paso.",
+  "keywords": "calculadora de fracciones simplificar fracciones fracción irreducible número mixto fracción impropia suma de fracciones mcd mcm paso a paso",
+  "steps": [
+    "Elige «Simplificar y convertir» o «Sumar / Restar / Multiplicar / Dividir».",
+    "Introduce el numerador, el denominador y, si lo hay, el número entero, o pulsa uno de los ejemplos.",
+    "Consulta la fracción simplificada, el número mixto, el decimal, el porcentaje, el MCD y la resolución paso a paso, y copia el resumen."
+  ],
+  "example": "Para simplificar 48/64 se dividen numerador y denominador entre su MCD, 16, y queda 3/4 (0,75, es decir, un 75 %). La fracción 17/6 equivale al número mixto 2 5/6. Para sumar 3/4 + 5/6 se usa el mcm, 12: 9/12 + 10/12 = 19/12 = 1 7/12.",
+  "faqs": [
+    {
+      "q": "¿Son exactos los resultados de las fracciones?",
+      "a": "Sí: las simplificaciones y operaciones se hacen con números enteros (BigInt) de hasta ±1.000.000.000.000, sin coma flotante. El decimal y el porcentaje se redondean a 6 cifras decimales. Un número mixto negativo como -2 1/3 equivale a -7/3."
+    },
+    {
+      "q": "¿Cuándo se puede escribir una fracción como número mixto?",
+      "a": "Cuando es impropia, es decir, cuando el numerador (sin contar el signo) es mayor que el denominador, y no da un número entero exacto. Por ejemplo, 17 entre 6 da 2 y sobran 5, así que 17/6 = 2 5/6."
+    },
+    {
+      "q": "¿En qué se diferencian el MCD y el mcm?",
+      "a": "El máximo común divisor (MCD) es el mayor número que divide a la vez al numerador y al denominador, y sirve para simplificar. El mínimo común múltiplo (mcm) de los denominadores es el menor denominador común para sumar o restar fracciones."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de cálculo",
+    "modeSimplify": "Simplificar y convertir",
+    "modeArithmetic": "Sumar / Restar / Multiplicar / Dividir",
+    "presetsLabel": "Ejemplos rápidos",
+    "inputFraction": "Fracción",
+    "fractionA": "Fracción A",
+    "fractionB": "Fracción B",
+    "wholeOptional": "Número entero (opcional)",
+    "wholePlaceholder": "0",
+    "numerator": "Numerador",
+    "denominator": "Denominador",
+    "operator": "Operación",
+    "opAdd": "+ Sumar",
+    "opSub": "− Restar",
+    "opMul": "× Multiplicar",
+    "opDiv": "÷ Dividir",
+    "resultHeading": "Resultado",
+    "simplifiedFraction": "Fracción simplificada",
+    "mixedNumber": "Número mixto",
+    "decimal": "Número decimal",
+    "percentage": "Porcentaje",
+    "gcdLabel": "Máximo común divisor (MCD)",
+    "lcdLabel": "Mínimo común denominador (mcm)",
+    "stepsHeading": "Resolución paso a paso",
+    "stepConvertMixed": "Pasa el número mixto {raw} a fracción impropia: {frac}.",
+    "stepSimplifyGcd": "Divide el numerador y el denominador de {raw} entre su MCD, {gcd}, y obtendrás {reduced}.",
+    "stepAlreadyReduced": "{raw} ya es irreducible (MCD = 1).",
+    "stepToMixed": "Pasa la fracción impropia {reduced} a número mixto: {mixed}.",
+    "stepCommonDen": "Pon {a} y {b} con común denominador (mcm = {lcd}): {scaledA} {op} {scaledB} = {raw}.",
+    "stepMultiply": "Multiplica los numeradores entre sí y los denominadores entre sí: {a} × {b} = {raw}.",
+    "stepDivide": "Multiplica por la inversa de {b}: {a} × {recip} = {raw}.",
+    "stepIntegerNote": "El resultado es el número entero {reduced}.",
+    "errorInvalidInteger": "Introduce números enteros válidos de hasta ±1.000.000.000.000.",
+    "errorZeroDen": "El denominador no puede ser 0.",
+    "errorDivZero": "No se puede dividir entre cero.",
+    "errorOverflow": "El resultado supera el límite de 1.000.000.000.000.",
+    "errorMixedSign": "Si hay un número entero, pon el signo menos en el entero y no en la fracción."
+  }
+}

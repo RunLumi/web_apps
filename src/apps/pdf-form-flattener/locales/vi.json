@@ -1,7 +1,7 @@
 {
   "name": "Làm phẳng biểu mẫu PDF",
   "h1": "Làm phẳng biểu mẫu PDF",
-  "title": "Làm phẳng biểu mẫu PDF — Xem, sửa & khóa AcroForm | Lumi",
+  "title": "Làm phẳng biểu mẫu PDF — Xem, sửa & khóa AcroForm",
   "summary": "Xem chi tiết các trường biểu mẫu PDF, chỉnh sửa giá trị trực tiếp và làm phẳng AcroForm thành tệp PDF cố định ngay trên trình duyệt.",
   "description": "Công cụ làm phẳng biểu mẫu PDF chạy hoàn toàn cục bộ trên trình duyệt: kiểm tra trường AcroForm (văn bản, hộp kiểm, danh sách thả xuống, danh sách chọn, nút radio, chữ ký), sửa giá trị trước khi khóa, cảnh báo XFA/chữ ký, xóa siêu dữ liệu và so sánh dung lượng trước/sau.",
   "keywords": "làm phẳng biểu mẫu pdf, khóa trường pdf, pdf không thể chỉnh sửa, flatten acroform, kiểm tra trường pdf, sửa form pdf cục bộ, xóa siêu dữ liệu pdf, công cụ pdf riêng tư",

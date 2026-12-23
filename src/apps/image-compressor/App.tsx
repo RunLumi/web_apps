@@ -3,10 +3,12 @@ import { IconDownload, IconPhotoUp } from '@tabler/icons-react';
 import { Range } from '../../components/Controls';
 import { formatBytes } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
+import { imageDimensions, savingLabel } from './logic';
 
 type Result = { url: string; bytes: number; width: number; height: number; original: string };
 
-// Photos above this many pixels are refused before any canvas is allocated.
+// Photos above this many pixels are refused before their pixels are decoded when the header
+// states the size, and before any canvas is allocated otherwise.
 const maxPixels = 24000000;
 
 export default function App({ lang, ui }: AppProps) {
@@ -34,6 +36,14 @@ export default function App({ lang, ui }: AppProps) {
       let decoded = false;
       let tooLarge = false;
       try {
+        // A header that already declares too many pixels is refused before anything is decoded.
+        const head = new Uint8Array(await file.slice(0, 524288).arrayBuffer());
+        if (cancelled) return;
+        const declared = imageDimensions(head);
+        if (declared && declared.width * declared.height > maxPixels) {
+          tooLarge = true;
+          throw new Error();
+        }
         bmp = await createImageBitmap(file);
         decoded = true;
         if (cancelled) return;
@@ -63,7 +73,7 @@ export default function App({ lang, ui }: AppProps) {
       } catch {
         // A file the browser cannot decode is a format problem, not an encoding one.
         if (!cancelled) {
-          setError(!decoded ? ui.errorFormat : tooLarge ? ui.errorMegapixels : ui.errorEncode);
+          setError(tooLarge ? ui.errorMegapixels : decoded ? ui.errorEncode : ui.errorFormat);
         }
       } finally {
         bmp?.close();
@@ -128,14 +138,7 @@ export default function App({ lang, ui }: AppProps) {
             </select>
           </label>
         </div>
-        <Range
-          label={ui.quality}
-          min={1}
-          max={100}
-          value={quality}
-          unit="%"
-          onChange={setQuality}
-        />
+        <Range label={ui.quality} min={1} max={100} value={quality} unit="%" onChange={setQuality} />
       </div>
       <div className="stack panel" aria-live="polite">
         <h2>{ui.preview}</h2>
@@ -153,11 +156,7 @@ export default function App({ lang, ui }: AppProps) {
               <strong>
                 {formatBytes(lang, file.size)} → {formatBytes(lang, result.bytes)}
               </strong>
-              <span>
-                {result.bytes >= file.size
-                  ? ui.noSaving
-                  : '−' + Math.round(100 * (1 - result.bytes / file.size)) + '%'}
-              </span>
+              <span>{savingLabel(file.size, result.bytes, ui.noSaving)}</span>
             </div>
             <div className="actions">
               <a

@@ -1,0 +1,73 @@
+{
+  "name": "Converter voor hoofd- en kleine letters",
+  "title": "Converter voor hoofd- en kleine letters: titel AP, Chicago, APA, camelCase",
+  "summary": "Zet titels en variabelennamen om in 16 redactionele en ontwikkelaarsformaten, met beschermde acroniemen, transliteratie en verwerking per regel.",
+  "description": "Gratis en offline Unicode-converter voor hoofd- en kleine letters, met titelcapitalisatie volgens AP, Chicago en APA, zinscapitalisatie, camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, TRAIN-CASE, dot.case en path/case. Beschermde acroniemen blijven intact en diakrieten worden naar ASCII omgezet.",
+  "keywords": "converter hoofdletters kleine letters titel ap chicago apa zinscapitalisatie camelcase pascalcase snake_case screaming_snake_case kebab-case train-case dot.case path/case acroniem",
+  "steps": [
+    "Plak koppen, alinea’s of variabelennamen (tot 500 KB) in het tekstveld, of bewerk het voorbeeld dat al is geladen.",
+    "Kies een van de 16 transformaties, redactioneel of voor ontwikkelaarsidentifiers, en stel de slimme opties in, zoals beschermde acroniemen, ASCII-transliteratie of verwerking per regel.",
+    "Controleer de omgezette tekst en het aantal tekens, kopieer of download het .txt-bestand, of kopieer elk ander formaat uit het live vergelijkingsoverzicht."
+  ],
+  "example": "Bij omzetting van “the quick brown fox and the API guide for building fast web apps” (13 woorden, 64 tekens, 1 regel) naar titel AP met beschermde acroniemen krijg je “The Quick Brown Fox and the API Guide for Building Fast Web Apps”, met 9 gewijzigde tekens. camelCase levert “theQuickBrownFoxAndTheAPIGuideForBuildingFastWebApps” op, snake_case “the_quick_brown_fox_and_the_api_guide_for_building_fast_web_apps”.",
+  "faqs": [
+    {
+      "q": "Wat is het verschil tussen AP-, Chicago- en APA-titelcapitalisatie?",
+      "a": "Alle drie maken het eerste en het laatste woord van een titel een hoofdletter, net als het eerste woord na een dubbele punt of zinseinde. AP en APA maken voorzetsels van vier letters of meer een hoofdletter, zoals With, From, Into en Through. Chicago houdt voorzetsels altijd in kleine letters, ongeacht hun lengte, tenzij ze het eerste of laatste woord zijn."
+    },
+    {
+      "q": "Hoe werkt het beschermen van acroniemen bij redactionele en codevormen?",
+      "a": "Woorden uit je bewerkbare lijst (zoals API, HTML, JSON, iOS of GitHub) behouden hun exacte schrijfwijze in titel- en zinscapitalisatie en in PascalCase, en de niet-beginnende delen van camelCase (bijvoorbeeld buildAPIGuide). Formaten in kleine letters zoals snake_case, kebab-case, dot.case en path/case blijven volledig in kleine letters."
+    },
+    {
+      "q": "Kan ik namen met diakrieten omzetten naar nette ASCII-identifiers?",
+      "a": "Ja. Schakel ‘Diakrieten naar ASCII transliteren’ in om geaccentueerde letters en speciale tekens (zoals đ, ß, ł en ø) vóór de omzetting terug te brengen naar gewoon ASCII. Zo wordt “Nguyễn Văn A” bijvoorbeeld “nguyen_van_a” in snake_case en “nguyenVanA” in camelCase."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Brontekst",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholder": "Plak tekst, koppen of identifiers om om te zetten…",
+    "groupEditorial": "Redactioneel",
+    "groupDeveloper": "Ontwikkelaarsidentifiers",
+    "modeTitleAp": "Titel (AP)",
+    "modeTitleChicago": "Titel (Chicago)",
+    "modeTitleApa": "Titel (APA)",
+    "modeSentence": "Zinscapitalisatie",
+    "modeUpper": "HOOFDLETTERS",
+    "modeLower": "kleine letters",
+    "modeAlternating": "Afwisselend cAsE",
+    "modeInverse": "oMGEKEERD cASE",
+    "modeCamel": "camelCase",
+    "modePascal": "PascalCase",
+    "modeSnake": "snake_case",
+    "modeScreamingSnake": "SCREAMING_SNAKE_CASE",
+    "modeKebab": "kebab-case",
+    "modeTrain": "TRAIN-CASE",
+    "modeDot": "dot.case",
+    "modePath": "path/case",
+    "optionsHeading": "Slimme opties",
+    "preserveAcronyms": "Acroniemen en merkschrijfwijze behouden",
+    "acronymsLabel": "Beschermde woorden (door komma’s gescheiden)",
+    "acronymsPlaceholder": "API, HTML, JSON, iOS, GitHub",
+    "acronymsHint": "Van toepassing op titel- en zinscapitalisatie, PascalCase en camelCase-woorden die niet vooraan staan.",
+    "resetAcronyms": "Standaardwaarden herstellen",
+    "transliterate": "Diakrieten naar ASCII transliteren",
+    "perLine": "Elke regel afzonderlijk omzetten",
+    "outputHeading": "Omgezette tekst",
+    "statWords": "Woorden",
+    "statCharacters": "Tekens",
+    "statLines": "Regels",
+    "statActiveMode": "Actieve modus",
+    "changedCharsLabel": "Gewijzigde tekens",
+    "emptyPrompt": "Voer tekst in om die in alle redactionele en ontwikkelaarsformaten om te zetten.",
+    "cheatGridHeading": "Live voorbeeld van alle formaten",
+    "cheatGridNote": "Klik op een formaatnaam om de actieve modus te wisselen, of kopieer elke omgezette tekst direct.",
+    "colFormat": "Formaat",
+    "colPreview": "Voorbeeld",
+    "colAction": "Actie",
+    "errorLimit": "De invoer overschrijdt de limiet van 500 KB. Maak de tekst korter en probeer het opnieuw.",
+    "errorTooManyAcronyms": "De beschermde lijst bevat meer dan 200 items. Verwijder enkele items en probeer het opnieuw."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "工作日計算器",
+  "title": "兩個日期之間的工作日與營業日計算器",
+  "summary": "計算兩個日期之間的工作日，或以工作日加減日期，並自動排除週末與國定假日。",
+  "description": "計算兩個曆日之間的工作日與營業日，或以加減工作日找出目標營業日，支援自訂週末規則與假日排除。",
+  "keywords": "工作日計算 兩日期之間工作天數 營業日 排除週末 國定假日 加減工作日 工作天數",
+  "steps": [
+    "選擇「計算兩個日期之間」或「加減營業日」模式。",
+    "輸入開始日期與結束日期（或工作日位移量），選擇週末安排；必要時切換是否包含結束日。",
+    "以 YYYY-MM-DD 格式每行新增一個自訂假日，接著檢查明細並複製摘要。"
+  ],
+  "example": "從 2026-01-01 到 2026-01-31（包含結束日），週六與週日為週末，並將 2026-01-01 設為假日，共有 31 個曆日、9 個週末日、排除 1 個假日，因此為 21 個工作日。",
+  "faqs": [
+    {
+      "q": "包含結束日與不包含結束日有什麼差別？",
+      "a": "勾選「包含結束日」時，開始日與結束日都會計入（例如週一到週五為 5 個工作日）。取消勾選時結束日不計入（週一到週五為 4 個工作日），與一般的日期相差天數一致。"
+    },
+    {
+      "q": "假日剛好落在週末時會怎樣？",
+      "a": "落在既定週末的假日已經計入週末天數，不會再從「排除的假日」中扣除一次。"
+    },
+    {
+      "q": "為什麼這個計算器使用 UTC 曆日計算？",
+      "a": "純 UTC 曆日計算可以避免因時區造成的日期偏移，也不會出現夏令時間造成的 23 小時或 25 小時的一天；同時會嚴格拒絕 2026-02-30 這類不存在的日期。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "計算模式",
+    "modeCount": "計算兩個日期之間",
+    "modeAdd": "加減營業日",
+    "startDate": "開始日期",
+    "endDate": "結束日期",
+    "offsetDays": "營業日位移量",
+    "offsetHint": "正數表示加，負數表示減（-10,000 到 10,000）",
+    "weekendPreset": "週末設定",
+    "weekendSatSun": "週六與週日",
+    "weekendFriSat": "週五與週六",
+    "weekendSunOnly": "僅週日",
+    "inclusiveEndDate": "包含結束日",
+    "holidaysLabel": "自訂假日（YYYY-MM-DD，每行一個）",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "結果",
+    "businessDaysStat": "工作日",
+    "targetDateStat": "目標日期",
+    "calendarDays": "曆日天數",
+    "calendarDaysElapsed": "經過的曆日天數",
+    "weekendDays": "週末天數",
+    "weekendDaysSkipped": "略過的週末天數",
+    "holidaysExcluded": "排除的假日",
+    "holidaysSkipped": "略過的假日",
+    "directionLabel": "日期順序",
+    "directionForward": "正向（開始 → 結束）",
+    "directionReversed": "反向（開始晚於結束）",
+    "directionSame": "同一天",
+    "errorInvalidDate": "請輸入 YYYY-MM-DD 格式的有效曆日日期。",
+    "errorSpanTooLarge": "日期範圍不能超過 40,000 個曆日。",
+    "errorInvalidOffset": "請輸入 -10,000 到 10,000 之間的整數工作日數。",
+    "errorInvalidHolidays": "已忽略無效的假日日期：{list}",
+    "errorTooManyHolidays": "僅套用前 500 筆假日資料。",
+    "summaryCountTitle": "工作日計算結果",
+    "summaryAddTitle": "目標營業日計算結果"
+  }
+}

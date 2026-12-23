@@ -6,6 +6,7 @@ import {
   DEFAULT_SAMPLE,
   MAX_ACRONYM_LIST,
   MAX_INPUT_BYTES,
+  computeStats,
   convertAllFormats,
   convertCase,
   parseAcronymList,
@@ -304,4 +305,52 @@ test('dot-separated initialisms are not capitalised letter by letter', () => {
     'We woke at 6 a.m. Then we ran.',
   );
   assert.equal(run('sentence', 'Visit e.g. the U.S.A. and a.m. news.')?.stats.words, 7);
+});
+
+test('protected brand words stay whole in developer identifier formats', () => {
+  const brands = ['iOS', 'GitHub', 'JavaScript', 'API', 'ID', 'HTTP', 'UI'];
+  const run = (mode: CaseMode, text: string) => {
+    const result = convertCase(text, {
+      mode,
+      preserveAcronyms: true,
+      acronyms: brands,
+      transliterate: false,
+      perLine: false,
+    });
+    assert.equal(result.ok, true);
+    return result.ok ? result.value.output : '';
+  };
+
+  assert.equal(run('camel', 'build for iOS and GitHub'), 'buildForiOSAndGitHub');
+  assert.equal(run('camel', 'iOS apps'), 'iOSApps');
+  assert.equal(run('pascal', 'build for iOS and GitHub'), 'BuildForiOSAndGitHub');
+  assert.equal(run('snake', 'build for iOS and GitHub'), 'build_for_ios_and_github');
+  assert.equal(run('kebab', 'JavaScript apps'), 'javascript-apps');
+  assert.equal(run('camel', 'buildForiOS'), 'buildForiOS');
+  assert.equal(run('snake', 'myGitHubToken'), 'my_github_token');
+  assert.equal(run('snake', 'IDEAL userID'), 'ideal_user_id');
+  assert.equal(run('kebab', 'radios and ids'), 'radios-and-ids');
+  assert.equal(run('camel', 'HTTPResponse getHTTPCode'), 'httpResponseGetHTTPCode');
+  assert.equal(run('snake', 'UIDesign'), 'ui_design');
+  assert.equal(run('pascal', 'iOSVersion'), 'iOSVersion');
+  assert.deepEqual(tokenizeWords('buildForiOS', false, ['iOS']), ['build', 'For', 'iOS']);
+});
+
+test('changed characters count edits, not shifted positions, in developer formats', () => {
+  const changed = (mode: CaseMode, text: string) => {
+    const result = convertCase(text, {
+      mode,
+      preserveAcronyms: false,
+      acronyms: [],
+      transliterate: false,
+      perLine: false,
+    });
+    assert.equal(result.ok, true);
+    return result.ok ? result.value.stats.changedChars : -1;
+  };
+
+  assert.equal(changed('camel', 'the quick brown'), 4);
+  assert.equal(changed('snake', 'the quick brown'), 2);
+  assert.equal(changed('sentence', 'THE QUICK'), 7);
+  assert.equal(computeStats('a b', 'a_b').changedChars, 1);
 });

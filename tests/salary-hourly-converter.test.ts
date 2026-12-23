@@ -268,3 +268,28 @@ test('CSV export follows RFC-4180 quoting and includes all 7 periods and summary
   assert.ok(lines.some((line) => line.startsWith('Effective hourly rate,55.56,')));
   assert.ok(lines.some((line) => line.startsWith('Actual hours worked,1800.00,')));
 });
+
+test('buildSalaryCsv uses the semicolon layout with decimal commas and quotes fields containing ;', () => {
+  const res = calculateSalary(DEFAULT_INPUT);
+  if (!res.ok) assert.fail(res.error);
+
+  const csv = buildSalaryCsv(
+    res.data,
+    { ...SAMPLE_LABELS, differenceCol: 'Diff; net' },
+    { delimiter: ';', decimal: ',' },
+  );
+
+  const lines = csv.split('\r\n');
+  assert.equal(lines[0], 'Pay period;Adjusted pay;Unadjusted (52 wks);"Diff; net"');
+  assert.ok(lines.some((line) => line.startsWith('Hourly;50,00;50,00;0,00')));
+  assert.ok(!csv.includes('.00'));
+});
+
+test('buildSalaryCsv defaults to the comma layout with decimal points', () => {
+  const res = calculateSalary(DEFAULT_INPUT);
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(
+    buildSalaryCsv(res.data, SAMPLE_LABELS),
+    buildSalaryCsv(res.data, SAMPLE_LABELS, { delimiter: ',', decimal: '.' }),
+  );
+});

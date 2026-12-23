@@ -1,0 +1,66 @@
+{
+  "name": "Calculatrice de fractions",
+  "title": "Calculateur de fractions\u00a0: simplifier, calculer et nombre mixte",
+  "summary": "Simplifiez une fraction avec le PGCD, passez au nombre mixte et calculez sans erreur d’arrondi.",
+  "description": "Calculatrice de fractions en ligne avec étapes\u00a0: rendez une fraction irréductible, convertissez-la en nombre mixte, additionnez, soustrayez, multipliez ou divisez, avec écriture décimale et pourcentage.",
+  "keywords": "calculatrice de fractions calculateur simplifier une fraction irréductible nombre mixte addition de fractions PGCD dénominateur commun fraction en décimal pourcentage",
+  "steps": [
+    "Choisissez le mode «\u00a0Simplifier et convertir\u00a0» ou «\u00a0Additionner / Soustraire / Multiplier / Diviser\u00a0».",
+    "Saisissez le numérateur, le dénominateur et, au besoin, la partie entière, ou choisissez un exemple rapide.",
+    "Consultez la fraction simplifiée, le nombre mixte, l’écriture décimale, le pourcentage, le PGCD et le détail des étapes, puis copiez le résumé."
+  ],
+  "example": "Pour simplifier 48/64, on divise le numérateur et le dénominateur par leur PGCD, 16\u00a0: on obtient 3/4 (0,75 soit 75\u00a0%). La fraction 17/6 s’écrit 2 5/6 en nombre mixte. Pour 3/4 + 5/6, le dénominateur commun est 12\u00a0: 9/12 + 10/12 = 19/12 = 1 7/12.",
+  "faqs": [
+    {
+      "q": "Les calculs sur les fractions sont-ils exacts\u00a0?",
+      "a": "Oui, les simplifications et les opérations utilisent des entiers (BigInt) jusqu’à ±1\u202f000\u202f000\u202f000\u202f000, sans calcul en virgule flottante. L’écriture décimale et le pourcentage sont arrondis à 6 décimales. Un nombre mixte négatif comme -2 1/3 vaut -7/3."
+    },
+    {
+      "q": "Quand peut-on écrire une fraction sous forme de nombre mixte\u00a0?",
+      "a": "Quand le numérateur, sans tenir compte du signe, est plus grand que le dénominateur et que la fraction n’est pas un entier. Par exemple, 17 ÷ 6 donne 2 reste 5, donc 17/6 = 2 5/6."
+    },
+    {
+      "q": "Quelle est la différence entre le PGCD et le dénominateur commun\u00a0?",
+      "a": "Le plus grand commun diviseur (PGCD) est le plus grand entier qui divise à la fois le numérateur et le dénominateur\u00a0: il sert à simplifier. Le plus petit dénominateur commun est le plus petit multiple commun (PPCM) des dénominateurs\u00a0: il sert à additionner ou soustraire."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Mode de calcul",
+    "modeSimplify": "Simplifier et convertir",
+    "modeArithmetic": "Additionner / Soustraire / Multiplier / Diviser",
+    "presetsLabel": "Exemples rapides",
+    "inputFraction": "Fraction",
+    "fractionA": "Fraction A",
+    "fractionB": "Fraction B",
+    "wholeOptional": "Partie entière (facultative)",
+    "wholePlaceholder": "0",
+    "numerator": "Numérateur",
+    "denominator": "Dénominateur",
+    "operator": "Opération",
+    "opAdd": "+ Additionner",
+    "opSub": "− Soustraire",
+    "opMul": "× Multiplier",
+    "opDiv": "÷ Diviser",
+    "resultHeading": "Résultat",
+    "simplifiedFraction": "Fraction simplifiée",
+    "mixedNumber": "Nombre mixte",
+    "decimal": "Écriture décimale",
+    "percentage": "Pourcentage",
+    "gcdLabel": "Plus grand commun diviseur (PGCD)",
+    "lcdLabel": "Plus petit dénominateur commun",
+    "stepsHeading": "Étape par étape",
+    "stepConvertMixed": "Convertir le nombre mixte {raw} en fraction {frac}.",
+    "stepSimplifyGcd": "Diviser le numérateur et le dénominateur de {raw} par le PGCD = {gcd} pour obtenir {reduced}.",
+    "stepAlreadyReduced": "{raw} est déjà irréductible (PGCD = 1).",
+    "stepToMixed": "Convertir la fraction {reduced} en nombre mixte {mixed}.",
+    "stepCommonDen": "Réduire {a} et {b} au même dénominateur {lcd}\u00a0: {scaledA} {op} {scaledB} = {raw}.",
+    "stepMultiply": "Multiplier les numérateurs entre eux et les dénominateurs entre eux\u00a0: {a} × {b} = {raw}.",
+    "stepDivide": "Multiplier par l’inverse de {b}\u00a0: {a} × {recip} = {raw}.",
+    "stepIntegerNote": "La valeur simplifiée est l’entier {reduced}.",
+    "errorInvalidInteger": "Saisissez des entiers valides jusqu’à ±1\u202f000\u202f000\u202f000\u202f000.",
+    "errorZeroDen": "Le dénominateur ne peut pas être 0.",
+    "errorDivZero": "Impossible de diviser par zéro.",
+    "errorOverflow": "Le résultat dépasse la limite de 1\u202f000\u202f000\u202f000\u202f000.",
+    "errorMixedSign": "Avec une partie entière, placez le signe moins sur la partie entière et non sur la fraction."
+  }
+}

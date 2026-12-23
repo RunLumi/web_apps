@@ -140,6 +140,20 @@ test('image compression produces a real resized JPEG with no uploads', async ({ 
   await expect(page.getByRole('alert')).toHaveText('Choose a JPEG, PNG or WebP up to 20 MB.');
   await expect(page.locator('.preview img')).toHaveCount(0);
 });
+test('image compressor refuses a photo over 24 megapixels from its header', async ({ page }) => {
+  await open(page, '/image-compressor');
+  // 5000 × 5000 is 25 megapixels. A flat PNG is tiny, so only the declared size can trigger the refusal.
+  const huge = await sharp({ create: { width: 5000, height: 5000, channels: 3, background: '#ffffff' } })
+    .png()
+    .toBuffer();
+  await page
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'huge.png', mimeType: 'image/png', buffer: huge });
+  await expect(page.getByRole('alert')).toHaveText(
+    'This photo has more than 24 megapixels. Choose a smaller photo.',
+  );
+  await expect(page.locator('.preview img')).toHaveCount(0);
+});
 test('JSON worker validates, converts and exports local data', async ({ page }) => {
   await open(page, '/json-to-csv');
   await page.getByLabel('JSON', { exact: true }).fill('[{"name":"Lan","parent":{"id":123}}]');
@@ -159,6 +173,17 @@ test('subtitle export and clipped cue feedback', async ({ page }) => {
   await page.getByRole('checkbox').check();
   const file = await download(page, /Download .srt/);
   expect(file.toString()).toContain('00:00:00,500 --> 00:00:03,000');
+});
+test('subtitle offset flags a fractional value to assistive technology', async ({ page }) => {
+  await open(page, '/subtitle-shifter');
+  const offset = page.getByLabel('Offset');
+  await offset.fill('1.5');
+  await expect(offset).toHaveAttribute('aria-invalid', 'true');
+  await expect(offset).toHaveAccessibleDescription(
+    'Enter a whole number of milliseconds within ±24 hours.',
+  );
+  await offset.fill('-750');
+  await expect(offset).toHaveAttribute('aria-invalid', 'false');
 });
 test('CSS settings links round-trip and reject untrusted values', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);

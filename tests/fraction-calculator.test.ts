@@ -2,11 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   MAX_ABS,
-  formatDecimal6,
   formatFraction,
   formatMixed,
+  formatRatio6,
   fromMixed,
   gcd,
+  hasMisplacedSign,
   operate,
   parseBigIntInput,
   simplify,
@@ -44,8 +45,8 @@ test('simplify reproduces worked examples 48/64 and 17/6 exactly', () => {
   assert.deepEqual(s2.mixed, { sign: 1, whole: 2n, num: 5n, den: 6n });
   assert.equal(formatFraction(s2.reduced), '17/6');
   assert.equal(formatMixed(s2.mixed), '2 5/6');
-  assert.equal(formatDecimal6(s2.decimal), '2.833333');
-  assert.equal(formatDecimal6(s2.percent), '283.333333');
+  assert.equal(formatRatio6(17n, 6n), '2.833333');
+  assert.equal(formatRatio6(1700n, 6n), '283.333333');
   assert.equal(s2.isInteger, false);
 });
 
@@ -127,7 +128,7 @@ test('operate computes exact +, -, *, / including worked example 3/4 + 5/6', () 
     assert.deepEqual(addRes.result.reduced, { num: 19n, den: 12n });
     assert.equal(formatFraction(addRes.result.reduced), '19/12');
     assert.equal(formatMixed(addRes.result.mixed), '1 7/12');
-    assert.equal(formatDecimal6(addRes.result.decimal), '1.583333');
+    assert.equal(formatRatio6(19n, 12n), '1.583333');
   }
 
   const subRes = operate({ num: 3n, den: 4n }, { num: 5n, den: 6n }, 'sub');
@@ -151,11 +152,7 @@ test('operate computes exact +, -, *, / including worked example 3/4 + 5/6', () 
 });
 
 test('operate handles large exact arithmetic, division by zero, and overflow', () => {
-  const largeCross = operate(
-    { num: MAX_ABS, den: 3n },
-    { num: 3n, den: MAX_ABS },
-    'mul',
-  );
+  const largeCross = operate({ num: MAX_ABS, den: 3n }, { num: 3n, den: MAX_ABS }, 'mul');
   assert.notEqual(largeCross, null);
   if (largeCross) {
     assert.deepEqual(largeCross.result.reduced, { num: 1n, den: 1n });
@@ -177,13 +174,10 @@ test('operate handles large exact arithmetic, division by zero, and overflow', (
     operate({ num: 600_000_000_000n, den: 1n }, { num: 500_000_000_000n, den: 1n }, 'add'),
     null,
   );
-  assert.equal(
-    operate({ num: 1n, den: MAX_ABS }, { num: 1n, den: MAX_ABS - 1n }, 'add'),
-    null,
-  );
+  assert.equal(operate({ num: 1n, den: MAX_ABS }, { num: 1n, den: MAX_ABS - 1n }, 'add'), null);
 });
 
-test('parseBigIntInput and formatDecimal6 validate and format edge cases', () => {
+test('parseBigIntInput and formatRatio6 validate and format edge cases', () => {
   assert.equal(parseBigIntInput(' 48 '), 48n);
   assert.equal(parseBigIntInput('-12'), -12n);
   assert.equal(parseBigIntInput('', true), 0n);
@@ -192,10 +186,28 @@ test('parseBigIntInput and formatDecimal6 validate and format edge cases', () =>
   assert.equal(parseBigIntInput('abc'), null);
   assert.equal(parseBigIntInput('1000000000001'), null);
 
-  assert.equal(formatDecimal6(0.75), '0.75');
-  assert.equal(formatDecimal6(-0.75), '-0.75');
-  assert.equal(formatDecimal6(1 / 3), '0.333333');
-  assert.equal(formatDecimal6(2 / 3), '0.666667');
-  assert.equal(formatDecimal6(-1e-12), '0');
-  assert.equal(formatDecimal6(Number.NaN), '0');
+  assert.equal(formatRatio6(3n, 4n), '0.75');
+  assert.equal(formatRatio6(-3n, 4n), '-0.75');
+  assert.equal(formatRatio6(3n, -4n, ','), '-0,75');
+  assert.equal(formatRatio6(1n, 3n), '0.333333');
+  assert.equal(formatRatio6(2n, 3n), '0.666667');
+  assert.equal(formatRatio6(100n, 1n), '100');
+  assert.equal(formatRatio6(-1n, MAX_ABS), '0');
+  assert.equal(formatRatio6(1n, 0n), '0');
+});
+
+test('formatRatio6 stays exact for large quotients and rounds half away from zero', () => {
+  assert.equal(formatRatio6(MAX_ABS * 100n, 7n), '14285714285714.285714');
+  assert.equal(formatRatio6(1n, 2_000_000n), '0.000001');
+  assert.equal(formatRatio6(-1n, 2_000_000n), '-0.000001');
+  assert.equal(formatRatio6(1_999_999_999n, 2_000_000_000n), '1');
+});
+
+test('hasMisplacedSign rejects a negative fraction after a positive whole part', () => {
+  assert.equal(hasMisplacedSign(2n, -1n, 3n), true);
+  assert.equal(hasMisplacedSign(2n, 1n, -3n), true);
+  assert.equal(hasMisplacedSign(2n, -1n, -3n), false);
+  assert.equal(hasMisplacedSign(-2n, -1n, 3n), false);
+  assert.equal(hasMisplacedSign(0n, -1n, 3n), false);
+  assert.equal(hasMisplacedSign(2n, 0n, -3n), false);
 });

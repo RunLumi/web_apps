@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildSalaryCsv,
@@ -87,8 +87,7 @@ export default function App({ lang, ui, common }: AppProps) {
       maximumFractionDigits: 2,
     });
 
-  const formatDays = (value: number) =>
-    formatNumber(lang, value, { maximumFractionDigits: 2 });
+  const formatDays = (value: number) => formatNumber(lang, value, { maximumFractionDigits: 2 });
 
   const formatPct = (pct: number, signed = false) => {
     const abs = formatNumber(lang, Math.abs(pct) / 100, {
@@ -111,26 +110,32 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const csv = calc.ok
-    ? buildSalaryCsv(calc.data, {
-        metricCol: ui.metricCol,
-        adjustedCol: ui.adjustedCol,
-        unadjustedCol: ui.unadjustedCol,
-        differenceCol: ui.differenceCol,
-        periodLabels,
-        effectiveHourlyLabel: ui.effectiveHourlyLabel,
-        effectiveDailyLabel: ui.effectiveDailyLabel,
-        paidHoursLabel: ui.paidHoursSummary,
-        unpaidHoursLabel: ui.unpaidHoursSummary,
-        paidTimeOffHoursLabel: ui.paidTimeOffHoursSummary,
-        actualWorkedHoursLabel: ui.actualWorkedHoursSummary,
-      })
+    ? buildSalaryCsv(
+        calc.data,
+        {
+          metricCol: ui.metricCol,
+          adjustedCol: ui.adjustedCol,
+          unadjustedCol: ui.unadjustedCol,
+          differenceCol: ui.differenceCol,
+          periodLabels,
+          effectiveHourlyLabel: ui.effectiveHourlyLabel,
+          effectiveDailyLabel: ui.effectiveDailyLabel,
+          paidHoursLabel: ui.paidHoursSummary,
+          unpaidHoursLabel: ui.unpaidHoursSummary,
+          paidTimeOffHoursLabel: ui.paidTimeOffHoursSummary,
+          actualWorkedHoursLabel: ui.actualWorkedHoursSummary,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   const totalScheduled = calc.ok ? calc.data.totalScheduledHours : 0;
-  const workedPct = calc.ok && totalScheduled > 0 ? (calc.data.actualWorkedHours / totalScheduled) * 100 : 0;
+  const workedPct =
+    calc.ok && totalScheduled > 0 ? (calc.data.actualWorkedHours / totalScheduled) * 100 : 0;
   const paidOffPct =
     calc.ok && totalScheduled > 0 ? (calc.data.totalPaidTimeOffHours / totalScheduled) * 100 : 0;
-  const unpaidPct = calc.ok && totalScheduled > 0 ? (calc.data.totalUnpaidHours / totalScheduled) * 100 : 0;
+  const unpaidPct =
+    calc.ok && totalScheduled > 0 ? (calc.data.totalUnpaidHours / totalScheduled) * 100 : 0;
 
   return (
     <div className="stack">
@@ -154,9 +159,7 @@ export default function App({ lang, ui, common }: AppProps) {
               {ui.periodLabel}
               <select
                 value={form.period}
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, period: e.target.value as PayPeriod }))
-                }
+                onChange={(e) => setForm((prev) => ({ ...prev, period: e.target.value as PayPeriod }))}
               >
                 {PAY_PERIODS.map((p) => (
                   <option key={p} value={p}>
@@ -290,8 +293,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   <span className="meta">
                     <span dir="ltr">{formatPct(calc.data.effectivePremiumPct, true)}</span>{' '}
                     {ui.vsNominalSuffix} ({ui.nominalHourlyLabel}:{' '}
-                    <span dir="ltr">{formatMoney(calc.data.adjusted.hourly)}</span>{' '}
-                    {ui.perHourUnit})
+                    <span dir="ltr">{formatMoney(calc.data.adjusted.hourly)}</span> {ui.perHourUnit})
                   </span>
                 )}
                 <div className="row">
@@ -402,8 +404,8 @@ export default function App({ lang, ui, common }: AppProps) {
                       {ui.paidOffBarLabel}
                     </span>
                     <span dir="ltr">
-                      <strong>{formatHours(calc.data.totalPaidTimeOffHours)}</strong> {ui.hoursUnit}{' '}
-                      ({formatPct(paidOffPct)})
+                      <strong>{formatHours(calc.data.totalPaidTimeOffHours)}</strong> {ui.hoursUnit} (
+                      {formatPct(paidOffPct)})
                     </span>
                   </div>
                   <div className="row">

@@ -174,4 +174,44 @@ describe('regex-tester', () => {
       ['-42', '0', '1280'],
     );
   });
+
+  it('steps over whole code points after zero-length matches with the u flag', () => {
+    // 💩 is one code point but two UTF-16 code units, at indices 1 and 2 of 'a💩b'.
+    const text = 'a💩b';
+    const withUnicode = runRegex('(?:)', 'gu', text);
+    assert.equal(withUnicode.error, null);
+    assert.equal(withUnicode.truncated, false);
+    assert.deepEqual(
+      withUnicode.matches.map((m) => [m.index, m.end]),
+      [
+        [0, 0],
+        [1, 1],
+        [3, 3],
+        [4, 4],
+      ],
+    );
+    // The built-in matchAll walks the same code-point positions, so it is an independent oracle.
+    const nativeEmpty = [...text.matchAll(new RegExp('(?:)', 'gu'))].map((m) => m.index);
+    assert.deepEqual(
+      withUnicode.matches.map((m) => m.index),
+      nativeEmpty,
+    );
+
+    // Without u the engine walks code units, so the emoji's two halves are separate positions.
+    const withoutUnicode = runRegex('(?:)', 'g', text);
+    assert.equal(withoutUnicode.matches.length, 5);
+
+    const astral = '💩1';
+    const digitsNative = [...astral.matchAll(new RegExp('\\d*', 'gu'))].map((m) => [
+      m.index,
+      m.index + m[0].length,
+    ]);
+    const digitsOurs = runRegex('\\d*', 'gu', astral).matches.map((m) => [m.index, m.end]);
+    assert.deepEqual(digitsOurs, digitsNative);
+    assert.deepEqual(digitsOurs, [
+      [0, 0],
+      [2, 3],
+      [3, 3],
+    ]);
+  });
 });

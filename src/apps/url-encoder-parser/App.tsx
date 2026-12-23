@@ -8,6 +8,7 @@ import {
   encodeText,
   parseUrlString,
   rebuildUrl,
+  withAssumedScheme,
   type EncodeScope,
   type QueryParam,
 } from './url';
@@ -73,9 +74,7 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const handleUpdateParam = (id: number, field: 'key' | 'value', val: string) => {
-    setParamRows((prev) =>
-      prev.map((row) => (row.id === id ? { ...row, [field]: val } : row)),
-    );
+    setParamRows((prev) => prev.map((row) => (row.id === id ? { ...row, [field]: val } : row)));
   };
 
   const handleRemoveParam = (id: number) => {
@@ -106,6 +105,11 @@ export default function App({ lang, ui, common }: AppProps) {
     if (isOverLimit) return null;
     return parseUrlString(input);
   }, [input, isOverLimit]);
+
+  const schemeAssumed = useMemo(
+    () => !isOverLimit && withAssumedScheme(input.trim()).assumed,
+    [input, isOverLimit],
+  );
 
   const rebuiltHref = useMemo(() => {
     if (!parsedUrl) return '';
@@ -173,10 +177,7 @@ export default function App({ lang, ui, common }: AppProps) {
           <div className="stack">
             <label>
               {ui.scopeLabel}
-              <select
-                value={scope}
-                onChange={(e) => setScope(e.target.value as EncodeScope)}
-              >
+              <select value={scope} onChange={(e) => setScope(e.target.value as EncodeScope)}>
                 <option value="component">{ui.scopeComponent}</option>
                 <option value="uri">{ui.scopeUri}</option>
               </select>
@@ -236,6 +237,7 @@ export default function App({ lang, ui, common }: AppProps) {
           <div className="stack" aria-live="polite">
             <div className="stack">
               <h2>{ui.partsHeading}</h2>
+              {schemeAssumed && <p className="meta">{ui.schemeAssumedNote}</p>}
               <div className="table-scroll">
                 <table>
                   <thead>
@@ -294,11 +296,7 @@ export default function App({ lang, ui, common }: AppProps) {
                         />
                       </div>
                       <div className="actions">
-                        <button
-                          type="button"
-                          className="btn"
-                          onClick={() => handleRemoveParam(row.id)}
-                        >
+                        <button type="button" className="btn" onClick={() => handleRemoveParam(row.id)}>
                           {ui.removeParam}
                         </button>
                       </div>

@@ -1,0 +1,37 @@
+{
+  "name": "JSON vers CSV",
+  "title": "Convertir un tableau JSON en CSV dans votre navigateur",
+  "summary": "Aplatissez du JSON imbriqué en un tableau prêt pour un tableur.",
+  "description": "Collez un objet JSON ou un tableau d’enregistrements. Vérifiez les colonnes, puis exportez le CSV avec virgules ou points-virgules, dans cet onglet.",
+  "keywords": "convertir convertisseur tableur excel objets imbriqués aplatir tableau séparateur csv",
+  "steps": [
+    "Collez du JSON de 2\u00a0Mo maximum. Utilisez un objet ou un tableau d’objets.",
+    "Choisissez le séparateur et vérifiez les premières lignes pour repérer les colonnes imbriquées.",
+    "Copiez le CSV ou téléchargez un fichier UTF-8. Gardez la protection contre les formules pour les textes inconnus."
+  ],
+  "example": "L’objet {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} produit deux colonnes, city.name et days. La liste reste dans une seule cellule.",
+  "faqs": [
+    {
+      "q": "Que peut modifier la conversion\u00a0?",
+      "a": "Les valeurs manquantes et les null deviennent des cellules vides. Les points présents dans les clés sont échappés. Mettez les identifiants longs entre guillemets pour conserver leurs chiffres. La protection des formules ajoute une apostrophe devant les textes à risque. Importez les colonnes sensibles comme texte dans votre tableur."
+    }
+  ],
+  "ui": {
+    "clear": "Effacer",
+    "loadExample": "Charger l’exemple",
+    "delimiter": "Séparateur",
+    "comma": "Virgule",
+    "semicolon": "Point-virgule",
+    "guardFormulas": "Protéger contre les formules de tableur",
+    "previewHeading": "Aperçu du CSV",
+    "errorLimit": "Limite\u00a0: 2\u00a0Mo, 20\u00a0000 lignes, 200 colonnes, 250\u00a0000 cellules et 32 niveaux imbriqués.",
+    "errorShape": "Utilisez des enregistrements avec au moins une colonne et des nombres finis.",
+    "errorWorker": "Le navigateur n’a pas pu lancer le convertisseur. Rechargez la page et réessayez.",
+    "errorInvalid": "JSON non valide. Vérifiez les guillemets, les virgules et les crochets.",
+    "rows": "lignes",
+    "columns": "colonnes",
+    "firstFiveRows": "5 premières lignes",
+    "converting": "Conversion…",
+    "emptyPrompt": "Collez du JSON pour commencer."
+  }
+}

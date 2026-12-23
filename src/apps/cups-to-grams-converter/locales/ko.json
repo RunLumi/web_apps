@@ -1,0 +1,74 @@
+{
+  "name": "컵을 그램으로 변환",
+  "title": "미국 컵과 온스를 그램으로 바꾸는 베이킹 재료 변환기",
+  "summary": "베이킹과 요리 재료를 미국 컵, 큰술, 작은술, 온스, 그램 사이에서 변환합니다.",
+  "description": "밀가루, 설탕, 버터, 꿀 외 18가지 주방 재료를 재료별 밀도에 따라 미국 컵, 큰술, 작은술, 액량 온스, 밀리리터, 그램, 킬로그램, 온스, 파운드 단위로 변환합니다.",
+  "keywords": "컵 그램 변환기 베이킹 밀가루 설탕 버터 온스 그램 밀리리터 큰술 작은술 재료 무게",
+  "steps": [
+    "목록에서 베이킹이나 요리에 쓸 재료를 고르세요.",
+    "양을 입력하거나 빠른 분수 버튼(1/4, 1/3, 1/2, 1, 2)을 누르세요.",
+    "원래 단위를 고르면 그램과 모든 무게·부피 환산값이 표시됩니다. 그다음 CSV 표를 복사하거나 내려받으세요."
+  ],
+  "example": "중력분 2컵(미국 컵 기준)은 240 g(8.47 oz 또는 473.18 mL), 그래뉴당 1컵은 200 g(7.05 oz 또는 236.59 mL)입니다.",
+  "faqs": [
+    {
+      "q": "같은 1컵이라도 밀가루와 설탕의 그램 무게가 다른 이유는 무엇인가요?",
+      "a": "컵은 부피를, 그램은 질량을 재기 때문입니다. 재료마다 밀도가 달라서, 수북이 뜨지 않고 깎아서 담은 중력분 1미국컵은 120 g이고, 더 조밀한 그래뉴당은 200 g, 꿀은 340 g입니다."
+    },
+    {
+      "q": "이 변환기는 어떤 컵 기준을 사용하나요?",
+      "a": "모든 부피 환산은 미국 관습 컵 1컵 = 236.588 mL(16큰술, 48작은술, 액량 8온스)를 기준으로 합니다. 호주와 뉴질랜드에서 쓰는 미터법 컵은 250 mL입니다."
+    },
+    {
+      "q": "컵 계량을 그램 무게에 가깝게 맞추려면 어떻게 하나요?",
+      "a": "가루는 먼저 뭉친 부분을 풀어 가볍게 만든 다음, 계량컵에 살짝 담고 곧은 도구로 윗면을 평평하게 깎으세요. 봉지에서 바로 떠 담으면 가루가 눌려 무게가 더 나갑니다."
+    }
+  ],
+  "ui": {
+    "inputHeading": "재료와 양",
+    "ingredientLabel": "재료",
+    "amountLabel": "양",
+    "quickAmountsLabel": "빠른 양 선택",
+    "unitLabel": "입력 단위",
+    "referenceLabel": "표준 밀도",
+    "referenceUnit": "미국 1컵",
+    "densityNote": "1 미국 컵 = 236.6 mL(16큰술) 기준입니다. 실제 무게는 담는 방식, 체 치기, 습도에 따라 조금씩 달라집니다.",
+    "errorRange": "0보다 크고 100,000 이하인 양을 입력하세요.",
+    "metricGramsHeading": "미터법 그램",
+    "allConversionsHeading": "무게·부피 환산값",
+    "colUnit": "단위",
+    "colValue": "환산값",
+    "unit_cup": "미국 컵 (cup)",
+    "unit_tbsp": "큰술 (tbsp)",
+    "unit_tsp": "작은술 (tsp)",
+    "unit_floz": "액량 온스 (fl oz)",
+    "unit_ml": "밀리리터 (mL)",
+    "unit_g": "그램 (g)",
+    "unit_kg": "킬로그램 (kg)",
+    "unit_oz": "온스 (oz)",
+    "unit_lb": "파운드 (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "중력분",
+    "ing_bread_flour": "강력분",
+    "ing_cake_flour": "박력분",
+    "ing_whole_wheat_flour": "통밀가루",
+    "ing_granulated_sugar": "그래뉴당",
+    "ing_brown_sugar": "흑설탕 (꾹꾹 눌러 담은 것)",
+    "ing_powdered_sugar": "슈가파우더",
+    "ing_butter": "버터",
+    "ing_water": "물",
+    "ing_milk": "우유 (전지유)",
+    "ing_heavy_cream": "생크림",
+    "ing_honey": "꿀",
+    "ing_maple_syrup": "메이플 시럽",
+    "ing_olive_oil": "올리브유",
+    "ing_cocoa_powder": "코코아 파우더",
+    "ing_rolled_oats": "오트밀 (롤드 오트)",
+    "ing_white_rice": "백미 (생쌀)",
+    "ing_almond_flour": "아몬드 가루",
+    "ing_peanut_butter": "땅콩버터",
+    "ing_fine_salt": "고운 소금",
+    "ing_kosher_salt": "굵은 소금 (코셔 솔트)",
+    "ing_chocolate_chips": "초콜릿 칩"
+  }
+}

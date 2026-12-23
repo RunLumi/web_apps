@@ -3,6 +3,7 @@ import { ClockControls } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
 import { useClock } from '../../lib/clock';
 import { time } from '../../lib/time';
+import { presetLabel } from './session';
 
 export default function App({ ui, common }: AppProps) {
   const [work, setWork] = useState('25');
@@ -62,6 +63,7 @@ export default function App({ ui, common }: AppProps) {
               key={a}
               disabled={locked}
               aria-pressed={+work === a && +rest === b}
+              aria-label={presetLabel(a, b, { focus: ui.focus, break: ui.break, min: ui.min })}
               onClick={() => {
                 clock.reset();
                 setWork(String(a));

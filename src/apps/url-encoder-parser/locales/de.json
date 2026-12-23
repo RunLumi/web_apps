@@ -1,0 +1,64 @@
+{
+  "name": "URL-Encoder und Query-Parser",
+  "title": "URL Encoder, Decoder und Query-String-Parser",
+  "summary": "Text prozentkodieren oder dekodieren und URL-Query-Parameter lokal prüfen und bearbeiten.",
+  "description": "URL-Komponenten und vollständige URIs kodieren oder dekodieren, optional mit Plus als Leerzeichen, oder eine URL in ihre Bestandteile zerlegen und die Query-Parameter direkt im Browser bearbeiten.",
+  "keywords": "url encoder url decoder url kodieren url dekodieren percent encoding prozentkodierung encodeURIComponent encodeURI query string parser url parameter auslesen uri",
+  "steps": [
+    "Wählen Sie „Kodieren / Dekodieren“, um Rohtext oder prozentkodierte Zeichenfolgen umzuwandeln, oder „URL zerlegen und bearbeiten“, um eine vollständige Webadresse zu untersuchen.",
+    "Wählen Sie encodeURIComponent für Parameterwerte oder encodeURI für vollständige Adressen und schalten Sie bei Formular-Queries die Dekodierung von Plus als Leerzeichen ein.",
+    "Prüfen Sie die dekodierte Ausgabe oder fügen Sie Query-Parameter hinzu, bearbeiten und entfernen Sie sie (auch doppelte Schlüssel) und kopieren Sie anschließend die neu aufgebaute URL."
+  ],
+  "example": "Beim Zerlegen von https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview erhalten Sie Protokoll https:, Host runlumi.app, Pfad /webapps/json-to-csv, Hash #preview und die dekodierten Parameter lang=vi, q=chào bạn, tag=csv. Beim Neuaufbau entsteht ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv.",
+  "faqs": [
+    {
+      "q": "Wann sollte ich encodeURIComponent statt encodeURI verwenden?",
+      "a": "Verwenden Sie encodeURIComponent für einen einzelnen Query-Wert oder ein Pfadsegment, damit reservierte Zeichen wie &, =, ?, / und # sicher kodiert werden. Verwenden Sie encodeURI für eine vollständige URL, wenn diese strukturellen Trennzeichen erhalten bleiben sollen."
+    },
+    {
+      "q": "Warum erscheint beim Dekodieren manchmal ein Fehler wegen einer ungültigen Sequenz?",
+      "a": "Bei der Prozentkodierung müssen auf jedes % zwei Hexadezimalziffern folgen, die gültige UTF-8-Bytes bilden, zum Beispiel %C3%A0 für à. Ein einzelnes %-Zeichen oder eine abgeschnittene Sequenz wie %E1%BA lässt sich nicht sicher dekodieren."
+    },
+    {
+      "q": "Bleiben doppelte Query-Parameter beim Bearbeiten erhalten?",
+      "a": "Ja. Die Parameter werden als geordnete Liste von Schlüssel-Wert-Paaren gespeichert und nicht als einfaches Objekt. Wiederholte Schlüssel wie tag=csv&tag=web bleiben beim Prüfen, Bearbeiten und Neuaufbauen der URL vollständig erhalten."
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "Kodieren / Dekodieren",
+    "modeParseUrl": "URL zerlegen und bearbeiten",
+    "inputLabel": "Text oder URL eingeben",
+    "inputPlaceholder": "Text oder vollständige URL einfügen (https://...)",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "scopeLabel": "Kodierungsumfang",
+    "scopeComponent": "Komponente (encodeURIComponent)",
+    "scopeUri": "Vollständige URI (encodeURI)",
+    "plusAsSpace": "+ als Leerzeichen dekodieren",
+    "encodedHeading": "Kodierte Ausgabe",
+    "decodedHeading": "Dekodierte Ausgabe",
+    "partsHeading": "URL-Bestandteile",
+    "partLabel": "Bestandteil",
+    "valueLabel": "Wert",
+    "protocol": "Protokoll",
+    "host": "Host",
+    "pathname": "Pfad",
+    "hash": "Hash",
+    "none": "(leer)",
+    "paramsHeading": "Query-Parameter",
+    "paramKeyLabel": "Parameterschlüssel",
+    "paramValueLabel": "Parameterwert",
+    "paramKeyPlaceholder": "Schlüssel",
+    "paramValuePlaceholder": "Wert",
+    "addParam": "Parameter hinzufügen",
+    "removeParam": "Entfernen",
+    "noParams": "Noch keine Query-Parameter.",
+    "rebuiltHeading": "Neu aufgebaute URL",
+    "charCount": "Zeichen",
+    "emptyPrompt": "Fügen Sie oben eine vollständige URL oder Text ein, um zu beginnen.",
+    "errorLimit": "Die Eingabe überschreitet das Limit von 200.000 Zeichen.",
+    "errorMalformed": "Fehlerhafte Prozentkodierung erkannt. Prüfen Sie auf einzelne %-Zeichen oder unvollständige UTF-8-Sequenzen.",
+    "errorInvalidUrl": "Ungültige URL. Geben Sie eine vollständige Adresse wie https://example.com/page?x=1 oder einen Host wie example.com/page ein.",
+    "schemeAssumedNote": "Es wurde kein Schema eingegeben, daher wurde zum Zerlegen der Adresse https:// angenommen."
+  }
+}
