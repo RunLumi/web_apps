@@ -21,7 +21,7 @@
     },
     {
       "q": "¿Mi Markdown sale de esta pestaña del navegador?",
-      "a": "No. El análisis, la vista previa segura del árbol de sintaxis y la exportación a HTML se ejecutan localmente en tu navegador, sin peticiones de red."
+      "a": "No. El análisis, la vista previa segura del árbol de sintaxis y la exportación a HTML se ejecutan localmente en tu navegador. Tu Markdown nunca se envía a un servidor, no se guarda ni se añade a la dirección de la página."
     }
   ],
   "ui": {

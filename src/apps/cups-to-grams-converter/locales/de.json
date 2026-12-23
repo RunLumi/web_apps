@@ -1,0 +1,74 @@
+{
+  "name": "Tassen in Gramm",
+  "title": "US-Tassen und Unzen in Gramm umrechnen: Zutaten-Umrechner",
+  "summary": "Rechne Zutaten zum Backen und Kochen zwischen US-Tassen, Löffeln, Unzen und Gramm um.",
+  "description": "Rechne Mehl, Zucker, Butter, Honig und 18 weitere Küchen-Grundzutaten zwischen US-Tassen, Esslöffeln, Teelöffeln, Flüssigunzen, Millilitern, Gramm, Kilogramm, Unzen und Pfund um. Grundlage ist die Dichte jeder Zutat.",
+  "keywords": "tassen in gramm umrechner backen mehl zucker butter unzen in gramm ml esslöffel teelöffel",
+  "steps": [
+    "Wähle deine Zutat zum Backen oder Kochen aus der Liste.",
+    "Gib eine Menge ein oder tippe auf eine der Schnelltasten für Bruchteile (1/4, 1/3, 1/2, 1, 2).",
+    "Wähle die Ausgangseinheit, um Gramm und alle Gewichts- und Volumenentsprechungen zu sehen, und kopiere oder lade dann die CSV-Tabelle herunter."
+  ],
+  "example": "2 US-Tassen Allzweckmehl entsprechen 240 g (8,47 oz oder 473,18 mL), während 1 US-Tasse Kristallzucker 200 g (7,05 oz oder 236,59 mL) entspricht.",
+  "faqs": [
+    {
+      "q": "Warum wiegen 1 Tasse Mehl und 1 Tasse Zucker in Gramm unterschiedlich viel?",
+      "a": "Tassen messen das Volumen, Gramm dagegen die Masse. Da Zutaten unterschiedlich dicht sind, wiegt 1 US-Tasse Allzweckmehl, mit dem Löffel eingefüllt und glatt gestrichen, 120 g, während der dichtere Kristallzucker 200 g wiegt und Honig 340 g."
+    },
+    {
+      "q": "Welchen Standard für Tassen verwendet dieser Umrechner?",
+      "a": "Alle Volumenumrechnungen verwenden die US-amerikanische Standardtasse mit 236,588 mL (16 Esslöffel, 48 Teelöffel oder 8 US-Flüssigunzen). Metrische Tassen, wie sie in Australien und Neuseeland verwendet werden, haben 250 mL."
+    },
+    {
+      "q": "Wie kann ich Tassenmaße möglichst genau an die Gramm-Gewichte anpassen?",
+      "a": "Bei trockenen Mehlen lockerst du das Mehl zuerst auf, füllst es locker mit dem Löffel in die Messtasse und streichst es mit einer geraden Kante glatt, statt direkt aus der Packung zu schöpfen, weil das Mehl dabei zusammengedrückt wird und mehr wiegt."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Zutat & Menge",
+    "ingredientLabel": "Zutat",
+    "amountLabel": "Menge",
+    "quickAmountsLabel": "Schnellauswahl",
+    "unitLabel": "Ausgangseinheit",
+    "referenceLabel": "Standarddichte",
+    "referenceUnit": "1 US-Tasse",
+    "densityNote": "Basierend auf 1 US-Tasse = 236,6 mL (16 EL). Das tatsächliche Gewicht schwankt leicht je nach Verdichtung, Sieben und Luftfeuchtigkeit.",
+    "errorRange": "Gib eine positive Menge bis 100.000 ein.",
+    "metricGramsHeading": "Gramm (metrisch)",
+    "allConversionsHeading": "Gewichts- und Volumenentsprechungen",
+    "colUnit": "Einheit",
+    "colValue": "Entsprechung",
+    "unit_cup": "US-Tassen (cup)",
+    "unit_tbsp": "Esslöffel (EL)",
+    "unit_tsp": "Teelöffel (TL)",
+    "unit_floz": "Flüssigunzen (fl oz)",
+    "unit_ml": "Milliliter (mL)",
+    "unit_g": "Gramm (g)",
+    "unit_kg": "Kilogramm (kg)",
+    "unit_oz": "Unzen (oz)",
+    "unit_lb": "Pfund (lb)",
+    "unitShort_g": "g",
+    "ing_ap_flour": "Allzweckmehl",
+    "ing_bread_flour": "Brotmehl",
+    "ing_cake_flour": "Kuchenmehl",
+    "ing_whole_wheat_flour": "Vollkornweizenmehl",
+    "ing_granulated_sugar": "Kristallzucker",
+    "ing_brown_sugar": "Brauner Zucker (festgedrückt)",
+    "ing_powdered_sugar": "Puderzucker",
+    "ing_butter": "Butter",
+    "ing_water": "Wasser",
+    "ing_milk": "Vollmilch",
+    "ing_heavy_cream": "Schlagsahne",
+    "ing_honey": "Honig",
+    "ing_maple_syrup": "Ahornsirup",
+    "ing_olive_oil": "Olivenöl",
+    "ing_cocoa_powder": "Kakaopulver",
+    "ing_rolled_oats": "Haferflocken",
+    "ing_white_rice": "Weißer Reis (ungekocht)",
+    "ing_almond_flour": "Mandelmehl",
+    "ing_peanut_butter": "Erdnussbutter",
+    "ing_fine_salt": "Feines Salz",
+    "ing_kosher_salt": "Kosher-Salz",
+    "ing_chocolate_chips": "Schokotropfen"
+  }
+}

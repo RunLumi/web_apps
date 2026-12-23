@@ -1,0 +1,74 @@
+{
+  "name": "出租房產計算機",
+  "title": "出租房產現金流、資本化率與現金報酬率計算機",
+  "summary": "分析出租房產的每月現金流、淨營運收入（NOI）、資本化率、現金報酬率、償債覆蓋率（DSCR）與毛租金乘數（GRM）。",
+  "description": "在瀏覽器中評估任何長期持有型的房地產投資案。可模擬房貸還款、空置率、營運費用、NOI、資本化率、現金報酬率與 DSCR，並匯出 CSV 明細。",
+  "keywords": "出租房產計算機 現金流 資本化率 現金報酬率 NOI DSCR GRM 房地產投資 租金報酬率 房貸計算機",
+  "steps": [
+    "輸入購買價格、頭期款、貸款利率、貸款年限，以及前期的過戶費用或裝修費用。",
+    "加入每月毛租金，並填寫預估空置率、房屋稅、保險、管理費（HOA）、修繕費與代管費比例。",
+    "查看每月現金流、資本化率、現金報酬率與 DSCR，然後下載或複製 CSV 明細。"
+  ],
+  "example": "購買價格為 $300,000 的房產，頭期款 20%（$60,000），貸款利率 6.5%，年限 30 年，另加 $9,000 過戶費用與 $6,000 裝修費用（總投入現金 $75,000）。月租金 $2,600、空置率 5%，有效租金收入為 $2,470。扣除 $727.60 營運費用（$300 房屋稅、$100 保險、$130 修繕費、$197.60 代管費）後，每月 NOI 為 $1,742.40（每年 $20,908.80）。再減去 $1,516.96 的房貸月付款，每月現金流為 $225.44（每年 $2,705.24），資本化率 6.97%，現金報酬率 3.61%，DSCR 為 1.15。",
+  "faqs": [
+    {
+      "q": "資本化率與現金報酬率有什麼不同？",
+      "a": "資本化率衡量不考慮融資的年度無槓桿報酬，也就是淨營運收入（NOI）除以購買價格。現金報酬率則是把年度稅前現金流（扣除房貸付款後）除以你實際投入的全部現金（頭期款、過戶費用與裝修費用）。"
+    },
+    {
+      "q": "DSCR 如何計算？貸款機構為何要檢查它？",
+      "a": "償債覆蓋率（DSCR）等於每月淨營運收入（NOI）除以每月房貸付款額。DSCR 高於 1.00，表示房產的營運收入足以覆蓋債務；許多投資型貸款機構通常要求 1.20 或以上。若是全額現金購買、沒有貸款，DSCR 不適用。"
+    },
+    {
+      "q": "修繕費與代管費是如何計算的？",
+      "a": "修繕費以每月毛租金的一定比例計算，即使在租客更替期間也能預留維修資金；代管費則以扣除空置後實收租金的一定比例計算。"
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "購買與融資",
+    "rentExpenses": "租金與營運費用",
+    "analysisSummary": "投資摘要",
+    "monthlyAnnualBreakdown": "每月與每年明細",
+    "purchasePrice": "購買價格",
+    "downPaymentPct": "頭期款比例（%）",
+    "interestRatePct": "貸款利率（年利率 %）",
+    "loanTermYears": "貸款年限（年）",
+    "closingCosts": "過戶費用",
+    "rehabCosts": "裝修費用",
+    "monthlyRent": "每月毛租金",
+    "vacancyPct": "空置率（%）",
+    "annualTax": "年度房屋稅",
+    "annualInsurance": "年度保險費",
+    "monthlyHoa": "每月管理費（HOA）",
+    "maintenancePct": "修繕費（佔租金 %）",
+    "managementPct": "代管費（佔實收租金 %）",
+    "resetDefaults": "還原預設值",
+    "errorInvalid": "請輸入有效數值：購買價格介於 1 至 1,000,000,000，貸款年限為 1–50 年，利率為 0–50%，百分比為 0–100%，費用不得為負數。",
+    "monthlyCashFlow": "每月現金流",
+    "annualCashFlowLabel": "每年現金流",
+    "downPaymentAmount": "頭期款",
+    "loanAmount": "貸款金額",
+    "totalCashInvested": "總投入現金",
+    "capRate": "資本化率（Cap rate）",
+    "cashOnCash": "現金報酬率（Cash-on-cash）",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "1% 法則（租金 / 價格）",
+    "notApplicable": "N/A",
+    "metric": "項目",
+    "monthly": "每月",
+    "annual": "每年",
+    "grossRent": "毛租金",
+    "vacancyLoss": "空置損失",
+    "effectiveIncome": "有效租金收入",
+    "propertyTax": "房屋稅",
+    "insurance": "保險",
+    "hoa": "管理費（HOA）",
+    "maintenance": "修繕費",
+    "management": "代管費",
+    "operatingExpenses": "營運費用",
+    "noi": "淨營運收入（NOI）",
+    "mortgagePayment": "房貸本息（P&I）",
+    "cashFlow": "現金流"
+  }
+}

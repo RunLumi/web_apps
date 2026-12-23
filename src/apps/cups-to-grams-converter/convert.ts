@@ -152,18 +152,22 @@ export function convertIngredient(
   };
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+function escapeCsvCell(value: string, delimiter: string): string {
+  if (value.includes(delimiter) || /["\r\n]/.test(value)) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
 }
 
-/** Builds an RFC-4180 CSV summary of converted ingredient weights and volumes. */
+/**
+ * Builds an RFC-4180 CSV summary of converted ingredient weights and volumes.
+ * Pass the locale's field separator (';' in most European locales) so spreadsheets split cells correctly.
+ */
 export function buildConversionCsv(
   ingredientName: string,
   rows: { unitLabel: string; value: string }[],
   headers: [string, string],
+  delimiter = ',',
 ): string {
   const csvRows: string[][] = [];
   if (ingredientName.trim()) {
@@ -173,5 +177,7 @@ export function buildConversionCsv(
   for (const row of rows) {
     csvRows.push([row.unitLabel, row.value]);
   }
-  return csvRows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+  return csvRows
+    .map((row) => row.map((cell) => escapeCsvCell(cell, delimiter)).join(delimiter))
+    .join('\r\n');
 }

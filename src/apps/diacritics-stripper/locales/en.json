@@ -2,7 +2,7 @@
   "name": "Diacritics Stripper",
   "title": "Strip diacritics, remove accents, and romanize text in your browser",
   "summary": "Remove accents from Vietnamese, European, Cyrillic, and Greek text or build clean URL slugs.",
-  "description": "Strip Unicode diacritics, fold special Latin letters like đ and ł, expand ligatures like ß and æ, or romanize Cyrillic and Greek text to ASCII or URL slugs offline.",
+  "description": "Strip Unicode diacritics, fold special Latin letters like đ and ł, expand ligatures like ß and æ, or romanize Cyrillic and Greek text to ASCII or URL slugs.",
   "keywords": "remove accents strip diacritics vietnamese ascii romanize slug unicode normalize",
   "steps": [
     "Paste or type multilingual text up to 500,000 characters.",

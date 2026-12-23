@@ -1,0 +1,74 @@
+{
+  "name": "Huurpandcalculator",
+  "title": "Huurpandcalculator: cashflow, cap rate en cash-on-cash-rendement",
+  "summary": "Analyseer de maandelijkse cashflow, NOI, cap rate, cash-on-cash-rendement, DSCR en GRM van een huurpand.",
+  "description": "Beoordeel elke vastgoedinvestering om langdurig te verhuren in je browser. Bereken hypotheeklasten, leegstand, exploitatiekosten, NOI, cap rate, cash-on-cash-rendement en DSCR, en exporteer een CSV-overzicht.",
+  "keywords": "huurpandcalculator huurpand cashflow cap rate cash-on-cash rendement noi dscr grm vastgoedbelegging huurrendement",
+  "steps": [
+    "Vul de koopprijs, de eigen inbreng, de rente, de looptijd en de eenmalige kosten koper of opknapkosten in.",
+    "Voeg de bruto maandhuur toe, met de verwachte leegstand, onroerende belasting, verzekering, VvE-bijdrage (HOA) en de percentages voor onderhoud en beheer.",
+    "Bekijk de maandelijkse cashflow, cap rate, cash-on-cash-rendement en DSCR, en download of kopieer het CSV-overzicht."
+  ],
+  "example": "Bij een pand van $300,000 met 20% eigen inbreng ($60,000), een hypotheek met 6.5% rente over 30 jaar, $9,000 kosten koper en $6,000 opknapkosten ($75,000 totaal ingelegd eigen geld) is de effectieve huuropbrengst $2,470 bij een maandhuur van $2,600 met 5% leegstand. Na aftrek van $727.60 aan exploitatiekosten ($300 onroerende belasting, $100 verzekering, $130 onderhoud, $197.60 beheer) is de maandelijkse NOI $1,742.40 ($20,908.80 per jaar). Na aftrek van de hypotheeklast van $1,516.96 blijft er $225.44 per maand ($2,705.24 per jaar) aan cashflow over, met een cap rate van 6.97%, een cash-on-cash-rendement van 3.61% en een DSCR van 1.15.",
+  "faqs": [
+    {
+      "q": "Wat is het verschil tussen cap rate en cash-on-cash-rendement?",
+      "a": "De cap rate meet het jaarlijkse rendement zonder hypotheek: de NOI gedeeld door de koopprijs, waarbij financiering buiten beschouwing blijft. Het cash-on-cash-rendement deelt de jaarlijkse cashflow vóór belasting (na hypotheekbetalingen) door het totale eigen geld dat je hebt ingelegd (eigen inbreng, kosten koper en opknapkosten)."
+    },
+    {
+      "q": "Hoe wordt de DSCR berekend en waarom controleren geldverstrekkers die?",
+      "a": "De schuldendienstdekkingsratio (DSCR) is de maandelijkse NOI gedeeld door de maandelijkse hypotheeklast. Een DSCR boven 1.00 betekent dat het pand genoeg opbrengst uit exploitatie heeft om de schuld te dekken; veel geldverstrekkers voor beleggingspanden hanteren 1.20 of hoger. Bij een volledig contante aankoop zonder lening is de DSCR niet van toepassing."
+    },
+    {
+      "q": "Hoe worden de kosten voor onderhoud en beheer berekend?",
+      "a": "Onderhoud wordt berekend als percentage van de bruto maandhuur, als reserve voor reparaties, ook tijdens huurderswisselingen. Beheer wordt berekend als percentage van de effectief ontvangen huur na leegstand."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "Aankoop en financiering",
+    "rentExpenses": "Huur en exploitatiekosten",
+    "analysisSummary": "Investeringsoverzicht",
+    "monthlyAnnualBreakdown": "Overzicht per maand en per jaar",
+    "purchasePrice": "Koopprijs",
+    "downPaymentPct": "Eigen inbreng (%)",
+    "interestRatePct": "Rente (% per jaar)",
+    "loanTermYears": "Looptijd (jaren)",
+    "closingCosts": "Kosten koper",
+    "rehabCosts": "Opknapkosten",
+    "monthlyRent": "Bruto maandhuur",
+    "vacancyPct": "Leegstand (%)",
+    "annualTax": "Jaarlijkse onroerende belasting",
+    "annualInsurance": "Jaarlijkse verzekering",
+    "monthlyHoa": "Maandelijkse VvE-bijdrage (HOA)",
+    "maintenancePct": "Onderhoud (% van de huur)",
+    "managementPct": "Beheer (% van de ontvangen huur)",
+    "resetDefaults": "Herstel standaardwaarden",
+    "errorInvalid": "Voer geldige waarden in: koopprijs van 1 tot 1,000,000,000, looptijd van 1–50 jaar, rente van 0–50%, percentages van 0–100% en kosten die niet negatief zijn.",
+    "monthlyCashFlow": "Maandelijkse cashflow",
+    "annualCashFlowLabel": "Jaarlijkse cashflow",
+    "downPaymentAmount": "Eigen inbreng",
+    "loanAmount": "Hypotheekbedrag",
+    "totalCashInvested": "Totaal ingelegd eigen geld",
+    "capRate": "Cap rate",
+    "cashOnCash": "Cash-on-cash",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "1%-regel (huur / prijs)",
+    "notApplicable": "N/A",
+    "metric": "Post",
+    "monthly": "Per maand",
+    "annual": "Per jaar",
+    "grossRent": "Bruto huur",
+    "vacancyLoss": "Leegstand",
+    "effectiveIncome": "Effectieve huuropbrengst",
+    "propertyTax": "Onroerende belasting",
+    "insurance": "Verzekering",
+    "hoa": "VvE-bijdrage (HOA)",
+    "maintenance": "Onderhoud",
+    "management": "Beheer",
+    "operatingExpenses": "Exploitatiekosten",
+    "noi": "Netto exploitatieresultaat (NOI)",
+    "mortgagePayment": "Hypotheeklast (P&I)",
+    "cashFlow": "Cashflow"
+  }
+}

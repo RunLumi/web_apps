@@ -2,7 +2,7 @@
   "name": "Eliminador de diacríticos",
   "title": "Retirar acentos e sinais diacríticos de um texto online",
   "summary": "Elimine acentos de texto vietnamita, europeu, cirílico e grego ou crie slugs de URL limpos.",
-  "description": "Elimine diacríticos Unicode, converta đ e ł, desdobre ß e æ ou romanize texto cirílico e grego para ASCII ou URL slug, mesmo sem ligação à rede.",
+  "description": "Elimine diacríticos Unicode, converta đ e ł, desdobre ß e æ ou romanize texto cirílico e grego para ASCII ou URL slug.",
   "keywords": "retirar acentos eliminar diacríticos vietnamita ascii romanizar url slug unicode normalizar",
   "steps": [
     "Cole ou introduza texto multilingue com até 500 000 caracteres.",

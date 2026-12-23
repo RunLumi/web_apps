@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { formatNumber, localeDefaults } from '../../lib/i18n/format';
 import { parseLocalizedNumber } from '../../lib/i18n/numbers.ts';
 import { getLocale, type AppProps } from '../../lib/model';
 import {
@@ -67,6 +67,7 @@ export default function App({ lang, ui, common }: AppProps) {
         ingredientName,
         rows.map(({ unitLabel, value }) => ({ unitLabel, value })),
         [ui.colUnit, ui.colValue],
+        localeDefaults(lang).csvDelimiter,
       )
     : '';
 

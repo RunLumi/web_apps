@@ -6,8 +6,28 @@ import {
   parseMarkdown,
   renderHtml,
   sanitizeUrl,
+  slugifyHeading,
   toHtml,
 } from '../src/apps/markdown-to-html/markdown.ts';
+
+test('heading slugs keep letters from every script and drop only punctuation', () => {
+  assert.equal(slugifyHeading('Release Notes'), 'release-notes');
+  assert.equal(slugifyHeading('Café déjà vu!'), 'cafe-deja-vu');
+  assert.equal(slugifyHeading('Straße & Größe'), 'straße-große');
+  assert.equal(slugifyHeading('Привет, мир!'), 'привет-мир');
+  assert.equal(slugifyHeading('はじめに'), 'はじめに');
+  assert.equal(slugifyHeading('ばんごう 42'), 'ばんごう-42');
+  assert.equal(slugifyHeading('快速入门'), '快速入门');
+  assert.equal(slugifyHeading('시작하기'), '시작하기');
+  assert.equal(slugifyHeading('---'), 'section');
+  assert.equal(slugifyHeading('🚀 !!'), 'section');
+});
+
+test('duplicate non-Latin headings still get unique ids', () => {
+  const res = toHtml('# 시작\n\n## 시작', { headingIds: true });
+  assert.ok(res.html.includes('<h1 id="시작">'), res.html);
+  assert.ok(res.html.includes('<h2 id="시작-1">'), res.html);
+});
 
 test('worked example matches exact output and stats', () => {
   const md = '# Release Notes\n\nShip **safe** [docs](https://runlumi.app).';

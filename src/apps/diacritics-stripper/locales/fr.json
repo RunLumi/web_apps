@@ -2,7 +2,7 @@
   "name": "Suppresseur de signes diacritiques",
   "title": "Supprimer les accents et signes diacritiques d’un texte",
   "summary": "Supprimez les accents d’un texte vietnamien, européen, cyrillique ou grec, ou créez des slugs d’URL propres.",
-  "description": "Retirez les diacritiques Unicode, convertissez đ et ł, décomposez ß et æ ou romanisez le cyrillique et le grec en ASCII ou en URL slug, hors ligne.",
+  "description": "Retirez les diacritiques Unicode, convertissez đ et ł, décomposez ß et æ ou romanisez le cyrillique et le grec en ASCII ou en URL slug.",
   "keywords": "supprimer les accents enlever signes diacritiques vietnamien ascii romaniser url slug unicode normaliser",
   "steps": [
     "Collez ou saisissez un texte multilingue de 500\u00a0000\u00a0caractères au maximum.",

@@ -1,0 +1,74 @@
+{
+  "name": "임대 부동산 계산기",
+  "title": "임대 부동산 계산기: 월 현금흐름, 캡레이트, Cash-on-cash 수익률",
+  "summary": "임대 부동산의 월 현금흐름, 순영업소득(NOI), 캡레이트, Cash-on-cash 수익률, DSCR, GRM을 분석해요.",
+  "description": "브라우저에서 장기 보유 목적의 임대 부동산 투자를 검토해요. 대출 원리금, 공실, 운영비, NOI, 캡레이트, Cash-on-cash 수익률, DSCR을 계산하고 CSV 내역을 내보낼 수 있어요.",
+  "keywords": "임대 부동산 계산기 월세 수익률 현금흐름 캡레이트 Cash-on-cash NOI DSCR GRM 부동산 투자 계산기",
+  "steps": [
+    "매입가, 자기자본, 대출 금리와 기간, 그리고 초기 취득 부대비용이나 리모델링 비용을 입력하세요.",
+    "월 총임대료와 함께 예상 공실률, 재산세, 보험료, 관리비(HOA), 수선유지비와 관리 수수료 비율을 추가하세요.",
+    "월 현금흐름, 캡레이트, Cash-on-cash 수익률, DSCR을 확인한 뒤 CSV 내역을 다운로드하거나 복사하세요."
+  ],
+  "example": "매입가 $300,000인 부동산에 자기자본 20%($60,000)를 넣고 금리 6.5%, 30년 대출을 받으면, 취득 부대비용 $9,000과 리모델링 비용 $6,000을 더한 총 투입 현금은 $75,000이에요. 월 임대료 $2,600에 공실률 5%를 적용하면 유효 임대소득은 $2,470이에요. 운영비용 $727.60($300 재산세, $100 보험료, $130 수선유지비, $197.60 관리 수수료)을 빼면 월 NOI는 $1,742.40($20,908.80/년)이에요. 여기서 월 대출 원리금 $1,516.96을 빼면 월 현금흐름은 $225.44($2,705.24/년)이고, 캡레이트는 6.97%, Cash-on-cash 수익률은 3.61%, DSCR은 1.15예요.",
+  "faqs": [
+    {
+      "q": "캡레이트와 Cash-on-cash 수익률은 어떻게 다른가요?",
+      "a": "캡레이트는 대출을 고려하지 않은 연간 수익률로, 순영업소득(NOI)을 매입가로 나눈 값이에요. Cash-on-cash 수익률은 연간 세전 현금흐름(대출 원리금 상환 후)을 실제로 투입한 총 현금(자기자본, 취득 부대비용, 리모델링 비용)으로 나눈 값이에요."
+    },
+    {
+      "q": "DSCR은 어떻게 계산되며, 대출 기관은 왜 이를 확인하나요?",
+      "a": "DSCR은 월 순영업소득(NOI)을 월 대출 원리금 상환액으로 나눈 값이에요. DSCR이 1.00을 넘으면 부동산이 대출 상환액을 감당할 만큼 영업소득을 내고 있다는 뜻이고, 많은 투자용 대출 기관은 1.20 이상을 기준으로 삼아요. 대출 없이 전액 현금으로 매입하면 DSCR은 해당되지 않아요."
+    },
+    {
+      "q": "수선유지비와 관리 수수료는 어떻게 계산되나요?",
+      "a": "수선유지비는 세입자가 바뀌는 기간에도 수리비를 적립해 둘 수 있도록 월 총임대료의 일정 비율로 계산해요. 관리 수수료는 공실을 뺀 뒤 실제로 수납되는 임대료의 일정 비율로 계산해요."
+    }
+  ],
+  "ui": {
+    "purchaseFinancing": "매입 및 자금 조달",
+    "rentExpenses": "임대료 및 운영비",
+    "analysisSummary": "투자 요약",
+    "monthlyAnnualBreakdown": "월간 및 연간 내역",
+    "purchasePrice": "매입가",
+    "downPaymentPct": "자기자본 비율(%)",
+    "interestRatePct": "대출 금리(연 %)",
+    "loanTermYears": "대출 기간(년)",
+    "closingCosts": "취득 부대비용",
+    "rehabCosts": "리모델링 비용",
+    "monthlyRent": "월 총임대료",
+    "vacancyPct": "공실률(%)",
+    "annualTax": "연간 재산세",
+    "annualInsurance": "연간 보험료",
+    "monthlyHoa": "월 관리비(HOA)",
+    "maintenancePct": "수선유지비(임대료 대비 %)",
+    "managementPct": "관리 수수료(실수납 임대료 대비 %)",
+    "resetDefaults": "기본값으로 초기화",
+    "errorInvalid": "유효한 값을 입력하세요. 매입가는 1에서 1,000,000,000 사이, 대출 기간은 1–50년, 금리는 0–50%, 비율은 0–100%, 비용은 음수가 아니어야 해요.",
+    "monthlyCashFlow": "월 현금흐름",
+    "annualCashFlowLabel": "연간 현금흐름",
+    "downPaymentAmount": "자기자본",
+    "loanAmount": "대출 금액",
+    "totalCashInvested": "총 투입 현금",
+    "capRate": "캡레이트",
+    "cashOnCash": "Cash-on-cash 수익률",
+    "dscr": "DSCR",
+    "grm": "GRM",
+    "rentToPrice": "1% 룰(월 임대료 / 매입가)",
+    "notApplicable": "N/A",
+    "metric": "항목",
+    "monthly": "월간",
+    "annual": "연간",
+    "grossRent": "총 임대료",
+    "vacancyLoss": "공실 손실",
+    "effectiveIncome": "유효 임대소득",
+    "propertyTax": "재산세",
+    "insurance": "보험료",
+    "hoa": "관리비(HOA)",
+    "maintenance": "수선유지비",
+    "management": "관리 수수료",
+    "operatingExpenses": "운영비용",
+    "noi": "순영업소득(NOI)",
+    "mortgagePayment": "대출 원리금(P&I)",
+    "cashFlow": "현금흐름"
+  }
+}

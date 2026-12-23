@@ -2,7 +2,7 @@
   "name": "Eliminador de signos diacríticos",
   "title": "Eliminar tildes y signos diacríticos de un texto online",
   "summary": "Quitar tildes y acentos de textos en vietnamita, lenguas europeas, cirílico y griego, o generar slugs de URL limpios.",
-  "description": "Eliminar diacríticos Unicode, transformar letras como đ y ł, expandir ligaduras como ß y æ o romanizar cirílico y griego a ASCII o slug de URL, sin conexión.",
+  "description": "Eliminar diacríticos Unicode, transformar letras como đ y ł, expandir ligaduras como ß y æ o romanizar cirílico y griego a ASCII o slug de URL.",
   "keywords": "quitar tildes eliminar acentos signos diacríticos vietnamita ascii romanizar slug url unicode normalizar texto",
   "steps": [
     "Pegar o escribir texto multilingüe de hasta 500.000 caracteres.",
