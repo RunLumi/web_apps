@@ -16,7 +16,7 @@
       "a": "La entropía bruta del conjunto de caracteres (longitud × log₂(tamaño del conjunto)) supone que cada carácter se eligió al azar, lo que sobrestima muchísimo los patrones humanos, como «password123» o «Summer2024!». Nuestra entropía efectiva resta penalizaciones realistas por palabras comunes que han aparecido en filtraciones, sustituciones leet, recorridos del teclado, secuencias lineales, repeticiones, años y longitud corta. El tiempo medio de descifrado se modela como 2^(H − 1) ÷ intentos por segundo."
     },
     {
-      "q": "¿Por qué una GPU rápida sin conexión descifra contraseñas miles de millones de veces más deprisa que bcrypt o Argon2?",
+      "q": "¿Por qué una GPU rápida sin conexión descifra contraseñas millones de veces más deprisa que bcrypt o Argon2?",
       "a": "Cuando se filtra una base de datos, los atacantes pueden probar intentos sin conexión a la velocidad de su propio hardware. Los hashes rápidos, como SHA-256 o NTLM, permiten que las máquinas con GPU alcancen unos 100.000 millones (10¹¹) de intentos por segundo, mientras que los hashes de contraseña intencionadamente lentos y exigentes en memoria, como Argon2 o bcrypt, limitan los ataques a unos 10.000 intentos por segundo (o menos) con hardware comparable."
     },
     {

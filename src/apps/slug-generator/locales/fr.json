@@ -1,0 +1,64 @@
+{
+  "name": "Générateur de slugs d’URL en masse à partir de texte",
+  "title": "Générateur de slugs d’URL en masse avec translittération",
+  "summary": "Convertissez des listes de titres en slugs d’URL propres et optimisés pour le SEO, avec une translittération vietnamienne, allemande, polonaise et nordique, hors ligne.",
+  "description": "Convertissez en lot des titres en slugs d’URL\u00a0: accents supprimés, đ/ß/ł/ø/æ/œ, mots vides, troncature intelligente, dédoublonnage, export CSV ou Markdown.",
+  "keywords": "générateur slug url masse permalien seo translittération vietnamien allemand polonais dédoublonnage csv markdown",
+  "steps": [
+    "Collez un titre ou une expression par ligne (jusqu’à 500\u00a0Ko) dans la zone de saisie, ou chargez l’exemple intégré.",
+    "Choisissez un séparateur de mots, une longueur maximale facultative, un préfixe ou un suffixe de chemin, puis activez ou désactivez la conversion en minuscules, l’expansion de &, les mots vides, les chiffres et le dédoublonnage.",
+    "Basculez entre les onglets de sortie Slugs, CSV ou Markdown, vérifiez le tableau de correspondance, puis copiez ou téléchargez le résultat."
+  ],
+  "example": "Avec les options par défaut (séparateur tiret, minuscules, & remplacé par «\u00a0and\u00a0»), «\u00a0Hướng dẫn tối ưu SEO 2026\u00a0» devient «\u00a0huong-dan-toi-uu-seo-2026\u00a0» (25\u00a0caractères). Les lignes en double, comme une ligne «\u00a0Tips & Tricks for Fast Web Apps\u00a0» répétée, deviennent «\u00a0tips-and-tricks-for-fast-web-apps\u00a0» et «\u00a0tips-and-tricks-for-fast-web-apps-2\u00a0».",
+  "faqs": [
+    {
+      "q": "Comment les caractères vietnamiens, allemands, polonais et nordiques sont-ils convertis\u00a0?",
+      "a": "La normalisation Unicode NFD supprime d’abord les accents combinés, puis une table de translittération intégrée convertit les lettres que NFD laisse intactes\u00a0: vietnamien đ/Đ en d, allemand ß en ss, polonais ł en l, nordique ø/æ/å en o/ae/a, et français œ en oe."
+    },
+    {
+      "q": "Comment fonctionne le dédoublonnage des collisions lorsque la longueur maximale est activée\u00a0?",
+      "a": "Lorsque deux lignes produisent le même slug, le générateur ajoute le séparateur actif suivi d’un numéro croissant (-2, -3, et ainsi de suite). Si une longueur maximale est définie, le slug de base est raccourci avant l’ajout du suffixe afin que le slug final reste dans votre limite."
+    },
+    {
+      "q": "Mon texte quitte-t-il le navigateur\u00a0?",
+      "a": "Non. Toute la translittération, le dédoublonnage et la mise en forme CSV ou Markdown s’effectuent localement, en mémoire, sans aucune requête réseau."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Titres ou expressions (un par ligne)",
+    "clear": "Effacer",
+    "loadExample": "Charger l’exemple",
+    "placeholder": "Collez un titre par ligne…",
+    "separatorLabel": "Séparateur de mots",
+    "separatorHyphen": "Tiret (-)",
+    "separatorUnderscore": "Tiret bas (_)",
+    "separatorDot": "Point (.)",
+    "maxLengthLabel": "Longueur max. du slug (0 = illimitée)",
+    "prefixLabel": "Préfixe de chemin (facultatif)",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "Suffixe de chemin (facultatif)",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "Convertir en minuscules",
+    "expandAmpersandLabel": "Remplacer & par «\u00a0and\u00a0»",
+    "removeStopWordsLabel": "Supprimer les mots vides anglais",
+    "stripNumbersLabel": "Supprimer les chiffres",
+    "smartTrimLabel": "Troncature intelligente aux limites de mots",
+    "deduplicateLabel": "Dédoublonner les collisions (-2, -3)",
+    "resetOptions": "Réinitialiser les options",
+    "outputHeading": "Slugs générés",
+    "tabSlugs": "Slugs",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "Slugs",
+    "statDuplicates": "Doublons",
+    "statAvgLength": "Longueur moy.",
+    "emptyPrompt": "Saisissez une ou plusieurs lignes pour générer des slugs d’URL.",
+    "errorTooLarge": "La saisie dépasse la limite de 500\u00a0Ko. Supprimez quelques lignes et réessayez.",
+    "tableHeading": "Correspondance entre l’original et le slug",
+    "colOriginal": "Original",
+    "colSlug": "Slug",
+    "colLength": "Longueur",
+    "duplicateBadge": "doublon",
+    "emptySlug": "(vide)"
+  }
+}

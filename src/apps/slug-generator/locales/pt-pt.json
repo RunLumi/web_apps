@@ -1,0 +1,64 @@
+{
+  "name": "Gerador em lote de slugs de URL a partir de texto",
+  "title": "Gerador em lote de slugs de URL com transliteração",
+  "summary": "Converta listas de títulos em slugs de URL limpos e otimizados para SEO, com transliteração para vietnamita, alemão, polaco e nórdico, tudo offline.",
+  "description": "Converta títulos em slugs de URL: retire acentos, transliteração (đ/ß/ł/ø/æ/œ), palavras vazias, corte inteligente, deduplicação e exporte em CSV/Markdown.",
+  "keywords": "gerador slug url lote amigável seo transliteração acentos vietnamita alemão polaco deduplicação csv markdown",
+  "steps": [
+    "Introduza um título ou uma frase por linha (até 500 KB) no campo de texto ou carregue o exemplo incorporado.",
+    "Escolha um separador de palavras, um comprimento máximo opcional, um prefixo ou sufixo de caminho e ative ou desative a conversão para minúsculas, a expansão de &, as palavras vazias, os números e a deduplicação.",
+    "Alterne entre os separadores de saída Slugs, CSV ou Markdown, reveja a tabela de correspondências e, em seguida, copie ou transfira o resultado."
+  ],
+  "example": "Com as opções predefinidas (separador de hífen, minúsculas e & expandido), «\u00a0Hướng dẫn tối ưu SEO 2026\u00a0» passa a «\u00a0huong-dan-toi-uu-seo-2026\u00a0» (25 caracteres). As linhas duplicadas, como uma linha repetida «\u00a0Tips & Tricks for Fast Web Apps\u00a0», passam a «\u00a0tips-and-tricks-for-fast-web-apps\u00a0» e «\u00a0tips-and-tricks-for-fast-web-apps-2\u00a0».",
+  "faqs": [
+    {
+      "q": "Como são convertidos os caracteres vietnamitas, alemães, polacos e nórdicos?",
+      "a": "A normalização Unicode NFD remove primeiro os acentos combinados, e um mapa de transliteração incorporado converte as letras que a NFD deixa intactas: vietnamita đ/Đ para d, alemão ß para ss, polaco ł para l, nórdico ø/æ/å para o/ae/a e francês œ para oe."
+    },
+    {
+      "q": "Como funciona a deduplicação de colisões quando o comprimento máximo está ativado?",
+      "a": "Quando duas linhas geram o mesmo slug, o gerador acrescenta o separador ativo seguido de um número crescente (-2, -3 e assim por diante). Se for definido um comprimento máximo, o slug base é encurtado antes de acrescentar o sufixo, para que o slug final se mantenha dentro do seu limite."
+    },
+    {
+      "q": "O meu texto sai do navegador?",
+      "a": "Não. Toda a transliteração, a deduplicação e a formatação em CSV ou Markdown são feitas localmente, em memória, sem nenhum pedido de rede."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Títulos ou frases (um por linha)",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "placeholder": "Introduza um título por linha…",
+    "separatorLabel": "Separador de palavras",
+    "separatorHyphen": "Hífen (-)",
+    "separatorUnderscore": "Sublinhado (_)",
+    "separatorDot": "Ponto (.)",
+    "maxLengthLabel": "Comprimento máximo do slug (0 = sem limite)",
+    "prefixLabel": "Prefixo do caminho (opcional)",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "Sufixo do caminho (opcional)",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "Converter para minúsculas",
+    "expandAmpersandLabel": "Expandir & para “and”",
+    "removeStopWordsLabel": "Remover palavras vazias em inglês",
+    "stripNumbersLabel": "Remover números",
+    "smartTrimLabel": "Corte inteligente nas fronteiras das palavras",
+    "deduplicateLabel": "Resolver colisões duplicadas (-2, -3)",
+    "resetOptions": "Repor opções",
+    "outputHeading": "Slugs gerados",
+    "tabSlugs": "Slugs",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "Slugs",
+    "statDuplicates": "Duplicados",
+    "statAvgLength": "Comprimento médio",
+    "emptyPrompt": "Introduza uma ou mais linhas para gerar slugs de URL.",
+    "errorTooLarge": "A entrada excede o limite de 500 KB. Remova algumas linhas e tente novamente.",
+    "tableHeading": "Correspondência de original para slug",
+    "colOriginal": "Original",
+    "colSlug": "Slug",
+    "colLength": "Comprimento",
+    "duplicateBadge": "duplicado",
+    "emptySlug": "(vazio)"
+  }
+}

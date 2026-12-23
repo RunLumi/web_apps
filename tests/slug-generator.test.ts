@@ -203,3 +203,32 @@ describe('slug-generator', () => {
     }
   });
 });
+
+describe('astral characters (two UTF-16 units each)', () => {
+  // U+20000 and U+20001 are CJK extension B ideographs: each is one character but two units.
+  it('truncates on whole characters and never leaves a lone surrogate', () => {
+    const out = truncateSlug('\u{20000}\u{20001}\u{20002}', 2, '-', false);
+    assert.equal(out, '\u{20000}\u{20001}');
+    assert.equal(Array.from(out).join(''), out);
+  });
+
+  it('smart trim cuts at the separator after an astral character', () => {
+    assert.equal(
+      slugifyLine('\u{20000}\u{20001} \u{20002}\u{20003}', { maxLength: 4 }),
+      '\u{20000}\u{20001}',
+    );
+  });
+
+  it('counts each astral character once in length and in duplicate suffixes', () => {
+    const res = generateSlugs('\u{20000}\u{20001}\u{20002}\n\u{20000}\u{20001}\u{20002}', {
+      maxLength: 4,
+    });
+    assert.equal(res.ok, true);
+    if (res.ok) {
+      assert.equal(res.entries[0].slug, '\u{20000}\u{20001}\u{20002}');
+      assert.equal(res.entries[1].slug, '\u{20000}\u{20001}-2');
+      assert.equal(res.entries[1].length, 4);
+      assert.equal(res.entries[1].isDuplicate, true);
+    }
+  });
+});

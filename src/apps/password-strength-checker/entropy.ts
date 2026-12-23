@@ -366,10 +366,12 @@ function findCommonMatch(password: string): { kind: 'exact' | 'base' | 'none'; m
 }
 
 function countRepeatedCharRuns(password: string): number {
+  // Compare whole characters: two UTF-16 halves of one emoji are never equal to each other.
+  const chars = Array.from(password);
   let excess = 0;
   let run = 1;
-  for (let i = 1; i < password.length; i++) {
-    if (password[i] === password[i - 1]) {
+  for (let i = 1; i < chars.length; i++) {
+    if (chars[i] === chars[i - 1]) {
       run++;
     } else {
       if (run >= 3) excess += run - 1;
@@ -381,15 +383,16 @@ function countRepeatedCharRuns(password: string): number {
 }
 
 function findRepeatedSubstring(password: string): string | null {
-  const lower = password.toLowerCase();
-  const maxChunk = Math.floor(lower.length / 2);
+  // Work on whole characters so a reported chunk never starts or ends inside an emoji.
+  const chars = Array.from(password.toLowerCase());
+  const maxChunk = Math.floor(chars.length / 2);
   for (let size = 2; size <= Math.min(maxChunk, 12); size++) {
-    for (let i = 0; i <= lower.length - size * 2; i++) {
-      const chunk = lower.slice(i, i + size);
+    for (let i = 0; i <= chars.length - size * 2; i++) {
+      const chunk = chars.slice(i, i + size);
       // Skip pure single-char runs; handled by repeated-chars
-      if (chunk.split('').every((ch) => ch === chunk[0])) continue;
-      if (lower.slice(i + size, i + size * 2) === chunk) {
-        return chunk;
+      if (chunk.every((ch) => ch === chunk[0])) continue;
+      if (chars.slice(i + size, i + size * 2).join('') === chunk.join('')) {
+        return chunk.join('');
       }
     }
   }
@@ -545,7 +548,9 @@ export function analyzePassword(password: string): PasswordAnalysis {
     throw new RangeError('max-length');
   }
 
-  const length = password.length;
+  // Count characters, not UTF-16 units: an emoji is one character but two units, so measuring
+  // units would double its entropy and skip the short-length penalty.
+  const length = Array.from(password).length;
   if (length === 0) {
     return {
       empty: true,
@@ -637,7 +642,7 @@ export function analyzePassword(password: string): PasswordAnalysis {
 
   // 6. Common leet substitution on a word-like structure (when not already flagged as common password)
   const upperCount = (password.match(/[A-Z]/g) ?? []).length;
-  const nonLeetSymbols = (password.match(/[^a-zA-Z0-9@$!]/g) ?? []).length;
+  const nonLeetSymbols = Array.from(password).filter((ch) => !/^[a-zA-Z0-9@$!]$/.test(ch)).length;
   if (
     commonMatch.kind === 'none' &&
     length <= 16 &&

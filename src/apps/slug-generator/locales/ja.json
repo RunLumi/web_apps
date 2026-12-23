@@ -1,0 +1,64 @@
+{
+  "name": "テキストからURLスラッグを一括生成",
+  "title": "URLスラッグ一括生成ツール｜多言語の文字変換・重複排除",
+  "summary": "タイトルの一覧を、SEOに適したクリーンなURLスラッグに変換します。ベトナム語、ドイツ語、ポーランド語、北欧系の文字の変換に対応し、オフラインで動作します。",
+  "description": "記事のタイトルや商品名、カテゴリを一括でURLスラッグに変換します。アクセント記号の除去、đ/ß/ł/ø/æ/œの文字変換、ストップワードの削除、スマートな切り詰め、衝突の重複排除、CSVやMarkdownへの書き出しに対応しています。",
+  "keywords": "URL スラッグ生成 一括 パーマリンク SEO 文字変換 ベトナム語 ドイツ語 ポーランド語 重複排除 CSV Markdown",
+  "steps": [
+    "タイトルまたはフレーズを1行に1つずつ入力欄に貼り付けます（最大500 KB）。内蔵のサンプルを読み込むこともできます。",
+    "単語の区切り文字、任意の最大長、パスの接頭辞または接尾辞を選び、小文字化、&の展開、ストップワード、数字、重複排除の各オプションをオンまたはオフに切り替えます。",
+    "出力タブ（Slugs、CSV、Markdown）を切り替え、対応表を確認してから、結果をコピーまたはダウンロードします。"
+  ],
+  "example": "既定のオプション（ハイフン区切り、小文字化、&の展開）では、「Hướng dẫn tối ưu SEO 2026」は「huong-dan-toi-uu-seo-2026」（25文字）になります。繰り返し入力された「Tips & Tricks for Fast Web Apps」のような重複行は、「tips-and-tricks-for-fast-web-apps」と「tips-and-tricks-for-fast-web-apps-2」になります。",
+  "faqs": [
+    {
+      "q": "ベトナム語、ドイツ語、ポーランド語、北欧系の文字はどのように変換されますか？",
+      "a": "UnicodeのNFD正規化で、まず結合アクセント記号を取り除きます。次に、NFDでは変化しない文字を内蔵の変換表で変換します。例えば、ベトナム語のđ/Đはdに、ドイツ語のßはssに、ポーランド語のłはlに、北欧系のø/æ/åはo/ae/aに、フランス語のœはoeに変換されます。"
+    },
+    {
+      "q": "最大長が有効な場合、衝突の重複排除はどのように機能しますか？",
+      "a": "2つの行から同じスラッグが生成されると、生成ツールは現在の区切り文字に続けて連番（-2, -3 など）を付加します。最大長が設定されている場合は、接尾辞を付加する前に基本のスラッグを短くし、最終的なスラッグが上限内に収まるようにします。"
+    },
+    {
+      "q": "入力したテキストがブラウザの外に送信されることはありますか？",
+      "a": "いいえ。文字変換、重複排除、CSVやMarkdownの書式設定はすべてブラウザ内のメモリで行われ、ネットワークへのリクエストは一切発生しません。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "タイトルまたはフレーズ（1行に1つ）",
+    "clear": "クリア",
+    "loadExample": "サンプルを読み込む",
+    "placeholder": "1行に1つのタイトルを貼り付け…",
+    "separatorLabel": "単語の区切り文字",
+    "separatorHyphen": "ハイフン（-）",
+    "separatorUnderscore": "アンダースコア（_）",
+    "separatorDot": "ドット（.）",
+    "maxLengthLabel": "スラッグの最大長（0 = 無制限）",
+    "prefixLabel": "パスの接頭辞（任意）",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "パスの接尾辞（任意）",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "小文字に変換",
+    "expandAmpersandLabel": "&を「and」に展開",
+    "removeStopWordsLabel": "英語のストップワードを削除",
+    "stripNumbersLabel": "数字を削除",
+    "smartTrimLabel": "単語の区切りで賢く切り詰め",
+    "deduplicateLabel": "衝突を重複排除（-2, -3）",
+    "resetOptions": "オプションをリセット",
+    "outputHeading": "生成されたスラッグ",
+    "tabSlugs": "スラッグ",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "スラッグ",
+    "statDuplicates": "重複",
+    "statAvgLength": "平均文字数",
+    "emptyPrompt": "1行以上入力すると、URLスラッグが生成されます。",
+    "errorTooLarge": "入力が500 KBの上限を超えています。一部の行を削除して、もう一度お試しください。",
+    "tableHeading": "元の文字列とスラッグの対応表",
+    "colOriginal": "元の文字列",
+    "colSlug": "スラッグ",
+    "colLength": "文字数",
+    "duplicateBadge": "重複",
+    "emptySlug": "（空）"
+  }
+}

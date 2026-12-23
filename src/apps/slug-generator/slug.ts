@@ -203,6 +203,14 @@ function trimTrailingSeparators(value: string, separator: string): string {
   return value.replace(new RegExp(`${escaped}+$`, 'u'), '');
 }
 
+/**
+ * Counts user-visible characters as code points, so an astral letter (for example a CJK
+ * extension B ideograph, which is two UTF-16 units) counts once, as it does in the output.
+ */
+export function codePointLength(value: string): number {
+  return Array.from(value).length;
+}
+
 export function truncateSlug(
   slug: string,
   maxLength: number,
@@ -211,21 +219,25 @@ export function truncateSlug(
 ): string {
   if (!Number.isFinite(maxLength) || maxLength <= 0) return slug;
   const limit = Math.floor(maxLength);
-  if (slug.length <= limit) return slug;
+  // Work on code points: slicing UTF-16 units can split a surrogate pair and leave an invalid
+  // half character in the slug, which downloads as a replacement character.
+  const chars = Array.from(slug);
+  if (chars.length <= limit) return slug;
+  const head = chars.slice(0, limit).join('');
 
   if (smartTrim) {
-    if (slug[limit] === separator) {
-      return trimTrailingSeparators(slug.slice(0, limit), separator);
+    if (chars[limit] === separator) {
+      return trimTrailingSeparators(head, separator);
     }
-    const candidate = slug.slice(0, limit);
-    const lastSep = candidate.lastIndexOf(separator);
+    // The separator is ASCII, so its UTF-16 index is also a safe cut point.
+    const lastSep = head.lastIndexOf(separator);
     if (lastSep > 0) {
-      return trimTrailingSeparators(candidate.slice(0, lastSep), separator);
+      return trimTrailingSeparators(head.slice(0, lastSep), separator);
     }
-    return trimTrailingSeparators(candidate, separator);
+    return trimTrailingSeparators(head, separator);
   }
 
-  return trimTrailingSeparators(slug.slice(0, limit), separator);
+  return trimTrailingSeparators(head, separator);
 }
 
 export function slugifyLine(raw: string, options: Partial<SlugOptions> = {}): string {
@@ -291,7 +303,7 @@ function applyDeduplication(
   while (true) {
     const suffixToken = `${opts.separator}${counter}`;
     let candidateBase = baseSlug;
-    if (maxLimit > 0 && baseSlug.length + suffixToken.length > maxLimit) {
+    if (maxLimit > 0 && codePointLength(baseSlug) + suffixToken.length > maxLimit) {
       const available = maxLimit - suffixToken.length;
       if (available > 0) {
         candidateBase = truncateSlug(baseSlug, available, opts.separator, opts.smartTrim);
@@ -360,7 +372,7 @@ export function generateSlugs(
     if (isDuplicate) duplicates += 1;
 
     const fullSlug = slug ? `${opts.prefix}${slug}${opts.suffix}` : '';
-    const length = fullSlug.length;
+    const length = codePointLength(fullSlug);
     totalLength += length;
     if (length > maxSlugLength) maxSlugLength = length;
 
