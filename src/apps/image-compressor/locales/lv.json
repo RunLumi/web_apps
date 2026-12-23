@@ -1,0 +1,38 @@
+{
+  "name": "Attēlu saspiedējs",
+  "title": "Saspiediet attēlus JPEG vai WebP formātā lokāli",
+  "summary": "Mainiet fotogrāfijas izmēru un samaziniet tās faila izmēru pirms kopīgošanas.",
+  "description": "Pārveidojiet JPEG, PNG vai WebP attēlu mazākā failā. Pielāgojiet garāko malu un kvalitāti un salīdziniet izmērus pirms lejupielādes.",
+  "keywords": "jpeg uz jpg foto bilde attēls attēlu kompresors faila izmērs mainīt izmēru samazināt bildes izmēru saspiest png webp konvertēt",
+  "steps": [
+    "Izvēlieties statisku attēlu līdz 20 MB un 24 megapikseļiem.",
+    "Iestatiet garāko malu pikseļos un izvēlieties JPEG vai WebP.",
+    "Pārbaudiet priekšskatījumu un baitu skaitu. Lejupielādējiet jauno failu, ja tas jums der."
+  ],
+  "example": "4032 × 3024 fotogrāfija ar 1600 px ierobežojumu kļūst par 1600 × 1200. Mazāks oriģināls saglabā savus izmērus.",
+  "faqs": [
+    {
+      "q": "Kāpēc fails kļuva lielāks?",
+      "a": "Ļoti saspiesta attēla atkārtota kodēšana var palielināt faila izmēru. Izmēģiniet zemāku kvalitāti vai mazāku malu. JPEG aizpilda caurspīdīgās vietas ar baltu krāsu. Animētie attēli zaudē kustību."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Izvēlieties JPEG, PNG vai WebP līdz 20 MB.",
+    "errorEncode": "Šo attēlu nevar kodēt. Izmēģiniet JPEG izvadi vai mazāku garāko malu.",
+    "errorEdge": "Izmantojiet veselu skaitli no 1 līdz 8192.",
+    "errorMegapixels": "Šai fotogrāfijai ir vairāk nekā 24 megapikseļi. Izvēlieties mazāku fotogrāfiju.",
+    "dropPrompt": "Ievelciet fotogrāfiju šeit",
+    "replaceImage": "Aizstāt attēlu",
+    "chooseImage": "Izvēlēties attēlu",
+    "longestSide": "Garākā mala (px)",
+    "output": "Rezultāts",
+    "quality": "Kvalitāte",
+    "preview": "Priekšskatījums",
+    "outputAlt": "Rezultāta priekšskatījums",
+    "noSaving": "Izmēra ietaupījuma nav",
+    "downloadImage": "Lejupielādēt attēlu",
+    "clear": "Notīrīt",
+    "processing": "Apstrādā…",
+    "emptyPrompt": "Izvēlieties fotogrāfiju, lai sāktu"
+  }
+}

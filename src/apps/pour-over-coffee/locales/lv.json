@@ -1,0 +1,34 @@
+{
+  "name": "Filtrkafija (pour-over)",
+  "title": "Filtrkafijas (pour-over) attiecības kalkulators un taimeris",
+  "summary": "Aprēķiniet ūdens daudzumu pēc svara un hronometrējiet katru lējienu.",
+  "description": "Iestatiet kafijas devu un ūdens attiecību, lai iegūtu četru lējienu recepti. Sekojiet uzkrātajiem svara rādījumiem ar trīs minūšu taimeri.",
+  "keywords": "taimeris lējiens v60 filtrs filtrkafija kafija pagatavošana grami attiecība recepte pour over kafijas un ūdens attiecība",
+  "steps": [
+    "Nosveriet sausu kafiju un ievadiet devu gramos.",
+    "Izvēlieties, cik gramu ūdens uz vienu gramu kafijas. Kad pagatavotājs ir uz svariem, nonullējiet tos.",
+    "Sāciet taimeri, kad sākat liet ūdeni. Lejiet, līdz svara rādījums sasniedz katru mērķi, un vairs nenonullējiet svarus."
+  ],
+  "example": "Ja ir 20 g kafijas un attiecība 1 pret 16, izmantojiet 320 g ūdens. Apstājieties pie 60 g, 160 g, 240 g un 320 g uz svariem.",
+  "faqs": [
+    {
+      "q": "Vai tas paredz svaru manā krūzē?",
+      "a": "Mērķi mēra pievienoto ūdeni. Kafijas biezumi notur daļu ūdens. Šie laiki ir sākuma recepte. Faktiskā notecēšana atkarīga no maluma pakāpes, filtra un tehnikas."
+    }
+  ],
+  "ui": {
+    "groundCoffee": "Maltā kafija (g)",
+    "waterPerGram": "Ūdens uz gramu (g)",
+    "water": "ūdens",
+    "time": "Laiks",
+    "add": "Pievienot",
+    "scale": "Svari",
+    "errorRange": "Ievadiet no 5 līdz 100 gramiem.",
+    "brewTime": "Pagatavošanas laiks",
+    "drain": "Ļaujiet pēdējiem pilieniem notecēt",
+    "pourTo": "Lejiet līdz ",
+    "complete": "Recepte pabeigta",
+    "bloom": "Samitriniet malto kafiju (bloom)",
+    "pourStep": "Lējiens "
+  }
+}

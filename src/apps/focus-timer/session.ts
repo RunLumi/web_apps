@@ -9,3 +9,9 @@ export function presetLabel(focusMin: number, breakMin: number, words: PresetWor
   const rest = `${words.break} ${breakMin} ${words.min}`;
   return `${focusMin} / ${breakMin}, ${focus}, ${rest}`;
 }
+
+// A session field is usable only as plain digits for a whole number of minutes from 1 to 180.
+// JavaScript would also read "1e2" and "0x10" as numbers, which a timer field should not accept.
+export function isSessionMinutes(value: string): boolean {
+  return /^\d+$/.test(value) && +value >= 1 && +value <= 180;
+}

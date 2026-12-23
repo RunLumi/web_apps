@@ -1,0 +1,86 @@
+{
+  "pdf": {
+    "name": "PDF un dokumenti",
+    "h1": "PDF un dokumenti",
+    "title": "Bezmaksas lokāli PDF un dokumentu rīki",
+    "summary": "Apvienojiet, sadaliet, saspiediet un pārbaudiet PDF dokumentus bez failu augšupielādes.",
+    "description": "Rediģējiet, apvienojiet, sadaliet un optimizējiet PDF failus tieši pārlūkprogrammā. Bez augšupielādēm un ar tūlītējiem rezultātiem."
+  },
+  "images": {
+    "name": "Attēli un grafika",
+    "h1": "Attēli un grafika",
+    "title": "Bezmaksas pārlūka attēlu un fotogrāfiju rīki",
+    "summary": "Saspiediet, mainiet fotogrāfiju izmēru un konvertējiet tās lokāli savā ierīcē.",
+    "description": "Saspiediet, mainiet attēlu izmēru un konvertējiet JPEG, PNG un WebP attēlus tieši pārlūkprogrammā, neaugšupielādējot nevienu fotogrāfiju."
+  },
+  "audio-video": {
+    "name": "Audio, video un subtitri",
+    "h1": "Audio, video un subtitri",
+    "title": "Bezmaksas pārlūka audio, video un subtitru rīki",
+    "summary": "Mainiet subtitru laiku un apstrādājiet multivides failus lokāli savā cilnē.",
+    "description": "Sinhronizējiet SRT subtitrus un pārbaudiet vai rediģējiet audio un video failus tieši pārlūkprogrammā bez failu augšupielādes."
+  },
+  "files": {
+    "name": "Faili un arhīvi",
+    "h1": "Faili un arhīvi",
+    "title": "Bezmaksas pārlūka failu un arhīvu rīki",
+    "summary": "Pārbaudiet, sadaliet un iepakojiet vietējos failus, neizejot no pārlūkprogrammas.",
+    "description": "Privāti strādājiet ar arhīviem, kontrolsummām un strukturētiem failiem tieši pārlūka cilnē."
+  },
+  "text": {
+    "name": "Teksts un rakstīšana",
+    "h1": "Teksts un rakstīšana",
+    "title": "Bezmaksas teksta, formatēšanas un rakstīšanas rīki",
+    "summary": "Skaitiet, tīriet, salīdziniet un formatējiet tekstu lokāli. Vietnes analītika skaita lapu apmeklējumus, nevis rīku saturu.",
+    "description": "Analizējiet, tīriet, salīdziniet un pārveidojiet vienkāršu tekstu un Markdown tieši pārlūkprogrammā."
+  },
+  "developer": {
+    "name": "Izstrādātāji un dati",
+    "h1": "Izstrādātāji un dati",
+    "title": "Pārlūka rīki izstrādātājiem un datu darbplūsmām",
+    "summary": "Pārveidojiet JSON par CSV, formatējiet datus un pārbaudiet šablonus lokāli.",
+    "description": "Pārveidojiet strukturētus datus, piemēram, JSON un CSV, kodējiet vērtības un atkļūdojiet izstrādātāju formātus privāti šajā cilnē."
+  },
+  "design": {
+    "name": "Dizains un CSS",
+    "h1": "Dizains un CSS",
+    "title": "Bezmaksas CSS un UI dizaina ģeneratori",
+    "summary": "Pielāgojiet ēnas, krāsas un izkārtojuma noteikumus ar tūlītēju priekšskatījumu.",
+    "description": "Ģenerējiet tīras CSS box-shadow ēnas, krāsu paletes un vizuālos marķierus ar tūlītēju priekšskatījumu pārlūkprogrammā."
+  },
+  "calculators": {
+    "name": "Kalkulatori un matemātika",
+    "h1": "Kalkulatori un matemātika",
+    "title": "Bezmaksas kalkulatori un starplaiku plānotāji",
+    "summary": "Plānojiet skriešanas starplaikus, finanses un ikdienas skaitļus ar skaidrām formulām.",
+    "description": "Aprēķiniet skriešanas starplaikus, procentus un praktiskus rādītājus lokāli ar caurspīdīgām formulām."
+  },
+  "converters": {
+    "name": "Vienību un laika konvertētāji",
+    "h1": "Vienību un laika konvertētāji",
+    "title": "Bezmaksas vienību, mērījumu un laika konvertētāji",
+    "summary": "Precīzi pārveidojiet vienības, laika joslas un skaitļu sistēmas savā pārlūkprogrammā.",
+    "description": "Ātra un precīza vienību, datumu un laika joslu pārveidošana lokāli, ar lokalizētu formatēšanu."
+  },
+  "productivity": {
+    "name": "Taimeri un produktivitāte",
+    "h1": "Taimeri un produktivitāte",
+    "title": "Bezmaksas fokusa taimeri un grupu produktivitātes rīki",
+    "summary": "Hronometrējiet fokusa sesiju vai sadaliet grupu līdzsvarotās komandās.",
+    "description": "Palaidiet klusus fokusa taimerus, organizējiet līdzsvarotas komandas un kārtojiet ikdienas sesijas bez kontiem."
+  },
+  "security": {
+    "name": "Drošība un privātums",
+    "h1": "Drošība un privātums",
+    "title": "Bezmaksas drošības un privātuma rīki pārlūkā",
+    "summary": "Ģenerējiet paroles, jaucējkodus un lokālus marķierus; ievadītais netiek nosūtīts.",
+    "description": "Izveidojiet drošas paroles, aprēķiniet failu jaucējkodus un notīriet metadatus pilnībā savā ierīcē."
+  },
+  "everyday": {
+    "name": "Ikdiena un dzīvesstils",
+    "h1": "Ikdiena un dzīvesstils",
+    "title": "Ikdienas palīgi un recepšu kalkulatori",
+    "summary": "Pagatavojiet filtrkafiju (pour-over) un veiciet praktiskus ikdienas uzdevumus ar precīziem mēriem.",
+    "description": "Mēriet filtrkafijas (pour-over) receptes un vienkāršojiet praktiskas ikdienas rutīnas tieši pārlūkprogrammā."
+  }
+}

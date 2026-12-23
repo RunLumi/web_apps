@@ -1,0 +1,37 @@
+{
+  "name": "JSON uz CSV",
+  "title": "Pārveidojiet JSON masīvu par CSV savā pārlūkā",
+  "summary": "Saplacinājiet ligzdotu JSON izklājlapai derīgā tabulā.",
+  "description": "Ielīmējiet JSON objektu vai ierakstu masīvu. Pārskatiet kolonnas un eksportējiet CSV ar komatiem vai semikoliem, viss notiek šajā cilnē.",
+  "keywords": "json uz csv konvertētājs excel izklājlapa ligzdoti objekti saplacināt masīvs tabula atdalītājs",
+  "steps": [
+    "Ielīmējiet JSON līdz 2 MB. Izmantojiet vienu objektu vai objektu masīvu.",
+    "Izvēlieties atdalītāju un pārbaudiet pirmajās rindās kolonnas, kas veidotas no ligzdotiem datiem.",
+    "Kopējiet CSV vai lejupielādējiet UTF-8 failu. Nepazīstamam tekstam neizslēdziet formulu aizsardzību."
+  ],
+  "example": "Objekts {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} rada divas kolonnas: city.name un days. Saraksts paliek vienā šūnā.",
+  "faqs": [
+    {
+      "q": "Kas var mainīties konvertēšanas laikā?",
+      "a": "Trūkstošās un null vērtības kļūst par tukšām šūnām. Atslēgas punkts kļūst par \\., lai to nenolasītu kā ligzdošanu. Garus ID ievietojiet pēdiņās, lai saglabātu ciparus. Formulu aizsardzība pirms riskanta teksta pievieno apostrofu. Jutīgās kolonnas savā izklājlapā importējiet kā tekstu."
+    }
+  ],
+  "ui": {
+    "clear": "Notīrīt",
+    "loadExample": "Ielādēt piemēru",
+    "delimiter": "Atdalītājs",
+    "comma": "Komats",
+    "semicolon": "Semikols",
+    "guardFormulas": "Aizsargāt pret izklājlapu formulām",
+    "previewHeading": "CSV priekšskatījums",
+    "errorLimit": "Ierobežojums: 2 MB, 20 000 rindu, 200 kolonnu, 250 000 šūnu un 32 ligzdošanas līmeņi.",
+    "errorShape": "Izmantojiet ierakstus ar vismaz vienu kolonnu un galīgiem skaitļiem.",
+    "errorWorker": "Pārlūkprogramma nevarēja palaist konvertētāju. Pārlādējiet lapu un mēģiniet vēlreiz.",
+    "errorInvalid": "Nederīgs JSON. Pārbaudiet pēdiņas, komatus un iekavas.",
+    "rows": "Rindas",
+    "columns": "Kolonnas",
+    "firstFiveRows": "Pirmās 5 rindas",
+    "converting": "Pārveido…",
+    "emptyPrompt": "Ielīmējiet JSON, lai sāktu."
+  }
+}

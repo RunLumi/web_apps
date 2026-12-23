@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Tīmekļa lietotnes",
+    "skipToContent": "Pāriet uz saturu",
+    "homeAria": "Lumi tīmekļa lietotņu sākumlapa",
+    "navAria": "Navigācija",
+    "privacy": "Privātums",
+    "privacyFooter": "Privātums",
+    "licenses": "Licences",
+    "saved": "Saglabāts",
+    "savedApps": "Saglabātās lietotnes",
+    "language": "Valoda",
+    "chooseLanguage": "Izvēlēties valodu",
+    "searchLanguages": "Meklēt valodas…",
+    "close": "Aizvērt",
+    "tierLabels": {
+      "1": "Globālais pamats",
+      "2": "Reģionālās",
+      "3": "Globālās",
+      "4": "Citas valodas"
+    },
+    "privacyDialog": {
+      "title": "Kas paliek šeit?",
+      "p1": "Jūsu faili, teksts un aprēķini paliek šajā cilnē. Lumi piegādā vietni caur Cloudflare. Lapas ielādes laikā tiek nosūtīti parasti tīmekļa pieprasījumi, tostarp jūsu IP adrese un lapas ceļš. Katra /webapps/ lapa izmanto Google Analytics, lai skaitītu apmeklējumus, ja vien pārlūkprogramma nesignalizē Global Privacy Control (GPC) vai Do Not Track (DNT). Analītikai nosūtītajās lapu adresēs nav vaicājuma un fragmenta vērtību. Google var izmantot sīkdatnes un apstrādāt ierīces un lietošanas datus.",
+      "p2": "Tikai saglabāto lietotņu ID un izkārtojuma iestatījums izmanto vietējo glabātuvi. Lai to notīrītu, noņemiet grāmatzīmes un atiestatiet skatu vai notīriet vietnes datus. Citas šā domēna lapas izmanto to pašu pārlūkprogrammas glabātuvi.",
+      "p3": "Koplietotā iestatījumu saite ietver rādītos iestatījumus. Ikviens ar šo saiti var tos izlasīt. Starpliktuves kopijas un lejupielādes paliek jūsu kontrolē."
+    }
+  },
+  "home": {
+    "heading": "Ikdienas rīki",
+    "title": "Bezmaksas pārlūka rīki ikdienas uzdevumiem",
+    "tagline": "Bezmaksas tīmekļa lietotnes, kas darbojas jūsu pārlūkprogrammā. Bez reģistrēšanās un bez augšupielādes.",
+    "categorySuffix": " Strādājiet lokāli savā pārlūkprogrammā bez maksas.",
+    "pageSuffix": " · Lapa "
+  },
+  "directory": {
+    "allApps": "Visas lietotnes",
+    "allAppsShort": "Visas",
+    "searchLabel": "Meklēt visās lietotnēs",
+    "searchPlaceholder": "Meklēt lietotnes vai uzdevumus…",
+    "clearSearch": "Notīrīt meklēšanu",
+    "categoriesAria": "Kategorijas",
+    "gridView": "Režģa skats",
+    "listView": "Saraksta skats",
+    "savedApps": "Saglabātās lietotnes",
+    "searchResults": "Meklēšanas rezultāti",
+    "showAll": "Rādīt visas",
+    "indexError": "Meklēšanas indeksu nevar ielādēt.",
+    "retry": "Mēģināt vēlreiz",
+    "noSavedTitle": "Vēl nav saglabātu lietotņu",
+    "noSavedBody": "Nospiediet grāmatzīmes ikonu, lai saglabātu lietotni šajā pārlūkprogrammā.",
+    "noResultsTitle": "Nav atbilstošu lietotņu",
+    "noResultsBody": "Mēģiniet īsāku frāzi vai faila veidu.",
+    "appsAria": "Lietotnes",
+    "showMore": "Rādīt vairāk",
+    "prev": "Atpakaļ",
+    "next": "Tālāk"
+  },
+  "tool": {
+    "breadcrumbsAria": "Navigācijas ceļš",
+    "allApps": "Visas lietotnes",
+    "enableJs": "Lai izmantotu šo lietotni, iespējojiet JavaScript.",
+    "processedLocally": "Apstrādāts jūsu ierīcē",
+    "howToUse": "Kā to lietot",
+    "example": "Piemērs",
+    "faq": "Biežāk uzdotie jautājumi",
+    "relatedApps": "Saistītās lietotnes"
+  },
+  "controls": {
+    "copy": "Kopēt",
+    "copied": "Nokopēts",
+    "copySettingsLink": "Kopēt iestatījumu saiti",
+    "copyManually": "Kopēt manuāli",
+    "download": "Lejupielādēt",
+    "start": "Sākt",
+    "pause": "Pauzēt",
+    "startAgain": "Sākt no jauna",
+    "reset": "Atiestatīt",
+    "save": "Saglabāt",
+    "saved": "Saglabāts",
+    "saveApp": "Saglabāt lietotni",
+    "removeFromSaved": "Noņemt no saglabātajām",
+    "saveError": "Neizdevās saglabāt. Pārbaudiet pārlūkprogrammas glabātuves iestatījumus."
+  },
+  "footer": {
+    "tagline": "Privāti, lokāli pārlūka rīki, kas darbojas tieši jūsu cilnē. Bez reģistrēšanās un bez failu augšupielādes.",
+    "toolsLabel": "rīki",
+    "languagesCountLabel": "valodas",
+    "localOnly": "Vispirms lokāli",
+    "categoriesHeading": "Kategorijas",
+    "popularHeading": "Ieteiktie rīki",
+    "resourcesHeading": "Resursi",
+    "languagesHeading": "Valodas",
+    "moreLanguages": "Citas valodas",
+    "sitemap": "Vietnes karte",
+    "localeSitemap": "Valodas vietnes karte",
+    "lastBuilt": "Jaunākā versija",
+    "copyright": "Lumi tīmekļa lietotnes"
+  }
+}

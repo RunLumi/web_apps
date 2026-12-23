@@ -1,0 +1,30 @@
+{
+  "name": "Fokusa taimeris",
+  "title": "Fokusa taimeris ar pielāgotu darba un pauzes ilgumu",
+  "summary": "Iestatiet darba intervālu un īsu pauzi ar klusu taimeri.",
+  "description": "Izvēlieties darba intervālu un pauzes ilgumu, tad sāciet klusu atpakaļskaitīšanu. Cilnes virsraksts rāda atlikušo laiku, kamēr strādājat.",
+  "keywords": "pomodoro mācības darbs atpūta produktivitāte 25 minūšu taimeris",
+  "steps": [
+    "Iestatiet fokusa un pauzes minūtes.",
+    "Nospiediet Sākt. Pauzējiet vai atiestatiet pašreizējo intervālu jebkurā brīdī.",
+    "Kad taimeris beidzas, izvēlieties nākamo intervālu un sāciet to."
+  ],
+  "example": "25 minūšu fokusa intervāls un 5 minūšu pauze aizņem pusstundu, ja pauzi sākat tūlīt.",
+  "faqs": [
+    {
+      "q": "Vai tas atskaņos signālu?",
+      "a": "Šis taimeris ir kluss. Tas izmanto pulksteni, un, kad atgriežaties fona cilnē, uzreiz parāda pareizo laiku. Lapas aizvēršana vai pārlādēšana notīra sesiju."
+    }
+  ],
+  "ui": {
+    "sessionLength": "Sesijas ilgums",
+    "focus": "Fokuss",
+    "break": "Pauze",
+    "min": "min.",
+    "timesUp": "Laiks beidzies",
+    "errorRange": "Ievadiet veselu minūšu skaitu no 1 līdz 180.",
+    "note": "Kluss atpakaļskaitījums. Turiet šo cilni atvērtu. Lai mainītu notiekošo intervālu, atiestatiet to.",
+    "switchToFocus": "Pārslēgties uz fokusu",
+    "switchToBreak": "Pārslēgties uz pauzi"
+  }
+}

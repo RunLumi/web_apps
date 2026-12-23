@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { presetLabel } from '../src/apps/focus-timer/session.ts';
+import { isSessionMinutes, presetLabel } from '../src/apps/focus-timer/session.ts';
 
 const LOCALE_DIR = new URL('../src/apps/focus-timer/locales/', import.meta.url);
 const load = (id: string) => JSON.parse(readFileSync(new URL(`${id}.json`, LOCALE_DIR), 'utf8'));
@@ -19,6 +19,15 @@ test('preset label holds at the 1 and 180 minute limits the timer accepts', () =
   assert.equal(presetLabel(180, 180, EN_WORDS), '180 / 180, Focus 180 min, Break 180 min');
 });
 
+test('a session field is valid only as plain digits for whole minutes from 1 to 180', () => {
+  for (const value of ['1', '25', '90', '180', '025']) {
+    assert.equal(isSessionMinutes(value), true, value);
+  }
+  for (const value of ['', ' ', '0', '181', '1.5', '-5', '1e2', '0x10', 'Infinity', 'abc', '25 ']) {
+    assert.equal(isSessionMinutes(value), false, JSON.stringify(value));
+  }
+});
+
 test('preset label uses the translated words from the locale and keeps the numbers', () => {
   const fr = load('fr').ui;
   const label = presetLabel(50, 10, fr);
@@ -26,7 +35,7 @@ test('preset label uses the translated words from the locale and keeps the numbe
   assert.ok(!label.includes('Focus'));
 });
 
-for (const id of ['es-es', 'de', 'ja', 'fr', 'ko', 'zh-hans', 'zh-hant', 'bg', 'hr']) {
+for (const id of ['es-es', 'de', 'ja', 'fr', 'ko', 'zh-hans', 'zh-hant', 'bg', 'hr', 'lv']) {
   test(`${id} locale has the same keys, step count and FAQ shape as en.json`, () => {
     const loc = load(id);
     assert.deepEqual(Object.keys(loc).sort(), Object.keys(en).sort());
