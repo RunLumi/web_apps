@@ -1,0 +1,37 @@
+{
+  "name": "JSON CSV-ks",
+  "title": "Teisenda JSON-massiiv CSV-ks oma brauseris",
+  "summary": "Lameda pesastatud JSON tabeliks, mis sobib kohe tabelarvutusse.",
+  "description": "Kleebi JSON-objekt või kirjete massiiv. Vaata veergude eelvaadet ja ekspordi CSV komadega või semikoolonitega, kõik sellel vahelehel.",
+  "keywords": "teisenda teisendaja konverter tabelarvutus excel pesastatud objektid lameda massiiv tabel eraldaja",
+  "steps": [
+    "Kleebi JSON kuni 2 MB. Kasuta ühte objekti või objektide massiivi.",
+    "Vali eraldaja ja vaata esimesi ridu, et kontrollida pesastatud veerge.",
+    "Kopeeri CSV või laadi alla UTF-8 fail. Tundmatu sisu korral jäta valemikaitse sisse."
+  ],
+  "example": "Objekt {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} annab kaks veergu, city.name ja days. Loend jääb ühte lahtrisse.",
+  "faqs": [
+    {
+      "q": "Mis konversiooni käigus muutuda võib?",
+      "a": "Puuduvad väärtused ja nullid muutuvad tühjadeks lahtriteks. Võtme punkt muutub kujule \\., nii et seda ei loeta pesastamisena. Pikad ID-d hoia JSON-is jutumärkides, et numbrid säiliksid. Valemikaitse lisab ohtlikule tekstile ette ülakoma. Impordi tundlikud veerud tabelarvutuses tekstina."
+    }
+  ],
+  "ui": {
+    "clear": "Tühjenda",
+    "loadExample": "Laadi näide",
+    "delimiter": "Eraldaja",
+    "comma": "Koma",
+    "semicolon": "Semikoolon",
+    "guardFormulas": "Kaitse tabelarvutuse valemite eest",
+    "previewHeading": "CSV eelvaade",
+    "errorLimit": "Piirang: 2 MB, 20 000 rida, 200 veergu, 250 000 lahtrit ja 32 pesastamise taset.",
+    "errorShape": "Kasuta kirjeid, millel on vähemalt üks veerg ja lõplikud arvud.",
+    "errorWorker": "Brauser ei saanud teisendajat käivitada. Laadi leht uuesti ja proovi uuesti.",
+    "errorInvalid": "Sobimatu JSON. Kontrolli jutumärke, komasid ja sulge.",
+    "rows": "Read",
+    "columns": "Veerud",
+    "firstFiveRows": "Esimesed 5 rida",
+    "converting": "Teisendan…",
+    "emptyPrompt": "Alustamiseks kleebi JSON."
+  }
+}

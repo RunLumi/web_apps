@@ -29,6 +29,34 @@ test('a water total that is exactly half a gram rounds up despite float error', 
   assert.deepEqual(recipe(16.9, 15), [51, 127, 191, 254]);
 });
 
+test('every dose and ratio in the form range gives whole-gram targets that rise with each pour', () => {
+  // Walks the whole range at the form's own steps: doses 5 to 100 g in 0.1 g steps, ratios 10 to 22 in 0.5 steps.
+  for (let tenths = 50; tenths <= 1000; tenths++) {
+    for (let halves = 20; halves <= 44; halves++) {
+      const dose = tenths / 10;
+      const ratio = halves / 2;
+      const label = `${dose} g at 1 to ${ratio}`;
+      const targets = recipe(dose, ratio);
+      assert.ok(targets, label);
+      assert.ok(
+        targets.every((n) => Number.isInteger(n)),
+        `${label}: ${targets}`,
+      );
+      const [bloom, half, threeQuarters, total] = targets;
+      assert.ok(bloom < half && half < threeQuarters && threeQuarters < total, `${label}: ${targets}`);
+      // The total is the exact product rounded to a whole gram; the epsilon absorbs binary float noise.
+      assert.ok(Math.abs(total - dose * ratio) <= 0.5 + 1e-9, `${label}: total ${total}`);
+    }
+  }
+});
+
+test('the pour table headers are marked as column headers for assistive technology', () => {
+  const app = readFileSync(new URL('../src/apps/pour-over-coffee/App.tsx', import.meta.url), 'utf8');
+  for (const key of ['time', 'add', 'scale']) {
+    assert.match(app, new RegExp(`<th scope="col">\\{ui\\.${key}\\}</th>`));
+  }
+});
+
 test('half-step ratios print with the locale decimal separator', () => {
   assert.equal(formatNumber('it', 16.5, { maximumFractionDigits: 1 }), '16,5');
   assert.equal(formatNumber('en', 16.5, { maximumFractionDigits: 1 }), '16.5');

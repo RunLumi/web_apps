@@ -1,0 +1,38 @@
+{
+  "name": "Pildi tihendaja",
+  "title": "Tihenda pilte JPEG- või WebP-vormingus kohapeal",
+  "summary": "Muuda foto suurust ja vähenda failimahtu enne jagamist.",
+  "description": "Muuda JPEG-, PNG- või WebP-pilt väiksemaks failiks. Reguleeri pikemat külge ja kvaliteeti ning võrdle suurusi enne allalaadimist.",
+  "keywords": "jpeg jpg foto pilt pildi maht pildi suurus suuruse muutmine vähenda tihenda png webp teisenda",
+  "steps": [
+    "Vali pilt, mis on kuni 20 MB ja 24 megapikslit.",
+    "Määra pikem külg pikslites ning vali JPEG või WebP.",
+    "Vaata eelvaadet ja baitide arvu. Kui uus fail sobib, laadi see alla."
+  ],
+  "example": "Foto mõõtmetega 4032 × 3024 ja 1600 px piiranguga muutub mõõtmetega 1600 × 1200. Väiksem originaal säilitab oma mõõtmed.",
+  "faqs": [
+    {
+      "q": "Miks fail läks suuremaks?",
+      "a": "Juba tugevasti tihendatud pildi uuesti kodeerimine võib faili suurendada. Proovi madalamat kvaliteeti või väiksemat pikemat külge. JPEG täidab läbipaistvad alad valgega. Animeeritud pildid kaotavad liikumise."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Vali JPEG, PNG või WebP, mis on kuni 20 MB.",
+    "errorEncode": "Seda pilti ei saa kodeerida. Proovi JPEG-väljundit või väiksemat pikemat külge.",
+    "errorEdge": "Kasuta täisarvu vahemikus 1 kuni 8192.",
+    "errorMegapixels": "Selles fotos on üle 24 megapiksli. Vali väiksem foto.",
+    "dropPrompt": "Lohista foto siia",
+    "replaceImage": "Asenda pilt",
+    "chooseImage": "Vali pilt",
+    "longestSide": "Pikem külg (px)",
+    "output": "Väljund",
+    "quality": "Kvaliteet",
+    "preview": "Eelvaade",
+    "outputAlt": "Väljundi eelvaade",
+    "noSaving": "Mahu vähenemist ei ole",
+    "downloadImage": "Laadi pilt alla",
+    "clear": "Tühjenda",
+    "processing": "Töötlen…",
+    "emptyPrompt": "Alustamiseks vali foto"
+  }
+}

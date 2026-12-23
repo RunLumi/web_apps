@@ -1,0 +1,100 @@
+{
+  "site": {
+    "brandSuffix": "Veebirakendused",
+    "skipToContent": "Liigu sisu juurde",
+    "homeAria": "Lumi veebirakenduste avaleht",
+    "navAria": "Navigeerimine",
+    "privacy": "Privaatsus",
+    "privacyFooter": "Privaatsus",
+    "licenses": "Litsentsid",
+    "saved": "Salvestatud",
+    "savedApps": "Salvestatud rakendused",
+    "language": "Keel",
+    "chooseLanguage": "Vali keel",
+    "searchLanguages": "Otsi keeli…",
+    "close": "Sulge",
+    "tierLabels": {
+      "1": "Ülemaailmne põhi",
+      "2": "Piirkondlik",
+      "3": "Ülemaailmne",
+      "4": "Veel keeli"
+    },
+    "privacyDialog": {
+      "title": "Mis jääb siia?",
+      "p1": "Sinu failid, tekst ja arvutused jäävad sellesse vahelehte. Lumi edastab lehed Cloudflare’i kaudu. Lehe laadimisel saadetakse tavalised veebipäringud, sealhulgas sinu IP-aadress ja lehe tee. Iga /webapps/ leht kasutab külastuste lugemiseks Google Analyticsit, välja arvatud juhul, kui sinu brauser annab märku Global Privacy Controlist (GPC) või Do Not Trackist (DNT). Analüütikas ei salvestata lehe aadressi päringu- ega fragmendiväärtusi. Google võib kasutada küpsiseid ning töödelda seadme- ja kasutusandmeid.",
+      "p2": "Kohalikku salvestusruumi kasutavad ainult salvestatud rakenduste ID-d ja paigutuse eelistus. Neid saab kustutada, eemaldades järjehoidjad ja lähtestades vaate või tühjendades saidi andmed. Selle domeeni teised lehed kasutavad sama brauseri salvestusruumi.",
+      "p3": "Jagatud seadete link sisaldab kuvatud seadeid. Igaüks, kellel see link on, saab need lugeda. Lõikelauale kopeeritud tekst ja allalaadimised jäävad sinu kontrolli alla."
+    }
+  },
+  "home": {
+    "heading": "Igapäevased tööriistad",
+    "title": "Tasuta brauseritööriistad igapäevaste ülesannete jaoks",
+    "tagline": "Tasuta veebirakendused, mis töötavad sinu brauseris. Registreerumist ega failide üleslaadimist pole vaja.",
+    "categorySuffix": " Tööta kohapeal oma brauseris tasuta.",
+    "pageSuffix": " · Lehekülg "
+  },
+  "directory": {
+    "allApps": "Kõik rakendused",
+    "allAppsShort": "Kõik",
+    "searchLabel": "Otsi kõigi rakenduste seast",
+    "searchPlaceholder": "Otsi rakendusi või ülesandeid…",
+    "clearSearch": "Tühjenda otsing",
+    "categoriesAria": "Kategooriad",
+    "gridView": "Ruudukuvaade",
+    "listView": "Loendivaade",
+    "savedApps": "Salvestatud rakendused",
+    "searchResults": "Otsingutulemused",
+    "showAll": "Näita kõiki",
+    "indexError": "Otsinguindeksit ei saa laadida.",
+    "retry": "Proovi uuesti",
+    "noSavedTitle": "Salvestatud rakendusi veel pole",
+    "noSavedBody": "Vali järjehoidja, et jätta rakendus sellesse brauserisse.",
+    "noResultsTitle": "Sobivaid rakendusi ei leitud",
+    "noResultsBody": "Proovi lühemat fraasi või failitüüpi.",
+    "appsAria": "Rakendused",
+    "showMore": "Näita rohkem",
+    "prev": "Tagasi",
+    "next": "Järgmine"
+  },
+  "tool": {
+    "breadcrumbsAria": "Navigeerimisrada",
+    "allApps": "Kõik rakendused",
+    "enableJs": "Selle rakenduse kasutamiseks luba JavaScript.",
+    "processedLocally": "Töödeldud sinu seadmes",
+    "howToUse": "Kuidas seda kasutada",
+    "example": "Näide",
+    "faq": "Korduma kippuvad küsimused",
+    "relatedApps": "Seotud rakendused"
+  },
+  "controls": {
+    "copy": "Kopeeri",
+    "copied": "Kopeeritud",
+    "copySettingsLink": "Kopeeri seadete link",
+    "copyManually": "Kopeeri käsitsi",
+    "download": "Laadi alla",
+    "start": "Alusta",
+    "pause": "Peata",
+    "startAgain": "Alusta uuesti",
+    "reset": "Lähtesta",
+    "save": "Salvesta",
+    "saved": "Salvestatud",
+    "saveApp": "Salvesta rakendus",
+    "removeFromSaved": "Eemalda salvestatutest",
+    "saveError": "Salvestamine ei õnnestunud. Kontrolli oma brauseri salvestusruumi seadeid."
+  },
+  "footer": {
+    "tagline": "Privaatsed, esmalt kohalikud brauseritööriistad, mis töötavad otse sinu vahelehel. Registreerumist ega failide üleslaadimist pole vaja.",
+    "toolsLabel": "tööriista",
+    "languagesCountLabel": "keelt",
+    "localOnly": "Esmalt kohalik",
+    "categoriesHeading": "Kategooriad",
+    "popularHeading": "Esiletõstetud tööriistad",
+    "resourcesHeading": "Ressursid",
+    "languagesHeading": "Keeled",
+    "moreLanguages": "Veel keeli",
+    "sitemap": "Saidikaart",
+    "localeSitemap": "Keele saidikaart",
+    "lastBuilt": "Viimane versioon",
+    "copyright": "Lumi veebirakendused"
+  }
+}
