@@ -21,7 +21,7 @@
     },
     {
       "q": "Les battements de cœur, les respirations et les signes du zodiaque chinois sont-ils exacts\u00a0?",
-      "a": "Non. Les battements de cœur (environ 72 par minute) et les respirations (environ 16 par minute) sont des estimations ludiques fondées sur les moyennes habituelles d’un adulte au repos, et ils varient beaucoup selon l’âge et l’activité. Le zodiaque chinois utilise l’année de naissance grégorienne comme approximation\u00a0; les personnes nées en janvier ou au début de février peuvent appartenir à l’année lunaire précédente."
+      "a": "Non. Les battements de cœur (environ 72 par minute) et les respirations (environ 16 par minute) sont des estimations ludiques fondées sur les moyennes habituelles d’un adulte au repos, et ils varient beaucoup selon l’âge et l’activité. Le zodiaque chinois utilise l’année de naissance grégorienne comme approximation ; les personnes nées entre le 1er janvier et le 20 février peuvent appartenir à l’année lunaire précédente, car le Nouvel An lunaire tombe entre le 21 janvier et le 20 février."
     }
   ],
   "ui": {
@@ -78,7 +78,7 @@
     "westernZodiacLabel": "Zodiaque occidental",
     "chineseZodiacLabel": "Zodiaque chinois",
     "chineseZodiacApproxNote": "Approximation de l’année lunaire fondée sur l’année de naissance grégorienne.",
-    "chineseZodiacNearLnyNote": "Pour une naissance en janvier ou au début de février\u00a0: vérifiez la date exacte du Nouvel An lunaire, car votre signe lunaire peut correspondre à l’année précédente.",
+    "chineseZodiacNearLnyNote": "Pour une naissance entre le 1er janvier et le 20 février : vérifiez la date exacte du Nouvel An lunaire, car votre signe lunaire peut correspondre à l’année précédente.",
     "generationLabel": "Cohorte générationnelle",
     "milestonesHeading": "Dates des jalons de vie",
     "colMilestone": "Jalon",

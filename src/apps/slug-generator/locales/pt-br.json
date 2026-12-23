@@ -13,15 +13,15 @@
   "faqs": [
     {
       "q": "Como são convertidos os caracteres vietnamitas, alemães, poloneses e nórdicos?",
-      "a": "A normalização Unicode NFD remove primeiro os acentos combinados, e um mapa de transliteração integrado converte as letras que a NFD deixa intactas: vietnamita đ/Đ para d, alemão ß para ss, polonês ł para l, nórdico ø/æ/å para o/ae/a e francês œ para oe."
+      "a": "Um mapa de transliteração integrado converte primeiro letras específicas para as formas latinas básicas: vietnamita đ/Đ para d, alemão ß para ss, polonês ł para l, nórdico ø/æ/å para o/ae/a e francês œ para oe. Depois, a normalização Unicode NFD separa as demais letras acentuadas, como é, em uma letra base e um acento combinante, e esses acentos são removidos."
     },
     {
       "q": "Como funciona a deduplicação de colisões quando o tamanho máximo está ativado?",
-      "a": "Quando duas linhas geram o mesmo slug, o gerador acrescenta o separador ativo mais um número crescente (-2, -3 e assim por diante). Se um tamanho máximo estiver definido, o slug base é encurtado antes de acrescentar o sufixo, para que o slug final continue dentro do seu limite."
+      "a": "Quando duas linhas geram o mesmo slug, o gerador acrescenta o separador ativo e um número crescente (-2, -3 e assim por diante). Se houver um tamanho máximo definido, o slug base é encurtado antes de acrescentar o número, para que o slug com o número continue dentro do limite. O limite vale apenas para o slug: o prefixo e o sufixo do caminho são acrescentados fora dele, então o caminho completo pode ser maior que o limite."
     },
     {
       "q": "Meu texto sai do navegador?",
-      "a": "Não. Toda a transliteração, a deduplicação e a formatação em CSV ou Markdown acontecem localmente, na memória, sem nenhuma requisição de rede."
+      "a": "Não. Seu texto nunca é enviado pela rede, não é salvo e não é acrescentado ao endereço da página. A transliteração, a deduplicação e a formatação em CSV ou Markdown acontecem na memória do seu navegador."
     }
   ],
   "ui": {
@@ -33,7 +33,7 @@
     "separatorHyphen": "Hífen (-)",
     "separatorUnderscore": "Sublinhado (_)",
     "separatorDot": "Ponto (.)",
-    "maxLengthLabel": "Tamanho máximo do slug (0 = sem limite)",
+    "maxLengthLabel": "Tamanho máximo do slug, sem prefixo nem sufixo (0 = sem limite)",
     "prefixLabel": "Prefixo do caminho (opcional)",
     "prefixPlaceholder": "/blog/",
     "suffixLabel": "Sufixo do caminho (opcional)",

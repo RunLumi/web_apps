@@ -21,7 +21,7 @@
     },
     {
       "q": "Zijn de hartslagen, ademhalingen en Chinese sterrenbeelden exact?",
-      "a": "Nee. Hartslagen (ongeveer 72 per minuut) en ademhalingen (ongeveer 16 per minuut) zijn leuke, ruwe schattingen op basis van gemiddelden van volwassenen in rust en verschillen sterk per leeftijd en activiteit. De Chinese dierenriem gebruikt het gregoriaanse geboortejaar als benadering; wie in januari of begin februari is geboren, hoort mogelijk bij het vorige maanjaar."
+      "a": "Nee. Hartslagen (ongeveer 72 per minuut) en ademhalingen (ongeveer 16 per minuut) zijn leuke, ruwe schattingen op basis van gemiddelden van volwassenen in rust en verschillen sterk per leeftijd en activiteit. De Chinese dierenriem gebruikt het gregoriaanse geboortejaar als benadering; wie tussen 1 januari en 20 februari is geboren, hoort mogelijk bij het vorige maanjaar, omdat het Chinees Nieuwjaar tussen 21 januari en 20 februari valt."
     }
   ],
   "ui": {
@@ -78,7 +78,7 @@
     "westernZodiacLabel": "Westers sterrenbeeld",
     "chineseZodiacLabel": "Chinees sterrenbeeld",
     "chineseZodiacApproxNote": "Benadering van het maanjaar op basis van het gregoriaanse geboortejaar.",
-    "chineseZodiacNearLnyNote": "Geboren in januari of begin februari: controleer de exacte datum van het Chinees Nieuwjaar, want je maanteken kan dat van het vorige jaar zijn.",
+    "chineseZodiacNearLnyNote": "Geboren tussen 1 januari en 20 februari: controleer de exacte datum van het Chinees Nieuwjaar, want je maanteken kan dat van het vorige jaar zijn.",
     "generationLabel": "Generatie",
     "milestonesHeading": "Datums van levensmijlpalen",
     "colMilestone": "Mijlpaal",

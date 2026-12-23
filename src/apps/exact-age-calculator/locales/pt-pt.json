@@ -21,7 +21,7 @@
     },
     {
       "q": "Os batimentos cardíacos, as respirações e os signos do zodíaco chinês são exatos?",
-      "a": "Não. Os batimentos cardíacos (cerca de 72 por minuto) e as respirações (cerca de 16 por minuto) são estimativas divertidas, baseadas em médias típicas de adultos em repouso, e variam muito consoante a idade e a atividade. O zodíaco chinês usa o ano de nascimento gregoriano como aproximação; quem nasceu em janeiro ou no início de fevereiro pode pertencer ao ano lunar anterior."
+      "a": "Não. Os batimentos cardíacos (cerca de 72 por minuto) e as respirações (cerca de 16 por minuto) são estimativas divertidas, baseadas em médias típicas de adultos em repouso, e variam muito consoante a idade e a atividade. O zodíaco chinês usa o ano de nascimento gregoriano como aproximação; quem nasceu entre 1 de janeiro e 20 de fevereiro pode pertencer ao ano lunar anterior, porque o Ano Novo Lunar cai entre 21 de janeiro e 20 de fevereiro."
     }
   ],
   "ui": {
@@ -78,7 +78,7 @@
     "westernZodiacLabel": "Signo do zodíaco",
     "chineseZodiacLabel": "Zodíaco chinês",
     "chineseZodiacApproxNote": "Aproximação do ano lunar com base no ano de nascimento gregoriano.",
-    "chineseZodiacNearLnyNote": "Para quem nasce em janeiro ou no início de fevereiro: confirme a data exata do Ano Novo Lunar, já que o signo chinês pode ser o do ano anterior.",
+    "chineseZodiacNearLnyNote": "Para quem nasce entre 1 de janeiro e 20 de fevereiro: confirme a data exata do Ano Novo Lunar, já que o signo chinês pode ser o do ano anterior.",
     "generationLabel": "Coorte geracional",
     "milestonesHeading": "Datas dos marcos da vida",
     "colMilestone": "Marco",

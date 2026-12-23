@@ -21,7 +21,7 @@
     },
     {
       "q": "Số nhịp tim, nhịp thở và 12 con giáp có chính xác tuyệt đối không?",
-      "a": "Không. Nhịp tim (~72 nhịp/phút) và nhịp thở (~16 lần/phút) chỉ là con số ước tính vui dựa trên mức trung bình lúc nghỉ ngơi ở người trưởng thành. Con giáp được suy theo năm dương lịch để tham khảo; nếu sinh vào tháng 1 hoặc đầu tháng 2 dương lịch, tuổi âm lịch của bạn có thể thuộc năm trước."
+      "a": "Không. Nhịp tim (~72 nhịp/phút) và nhịp thở (~16 lần/phút) chỉ là con số ước tính vui dựa trên mức trung bình lúc nghỉ ngơi ở người trưởng thành. Con giáp được suy theo năm dương lịch để tham khảo; nếu sinh từ 01/01 đến 20/02 dương lịch, tuổi âm lịch của bạn có thể thuộc năm trước, vì Tết Nguyên Đán luôn rơi vào khoảng từ 21/01 đến 20/02."
     }
   ],
   "ui": {
@@ -78,7 +78,7 @@
     "westernZodiacLabel": "Cung hoàng đạo phương Tây",
     "chineseZodiacLabel": "12 con giáp (tham khảo)",
     "chineseZodiacApproxNote": "Xấp xỉ theo năm dương lịch để tham khảo nhanh.",
-    "chineseZodiacNearLnyNote": "Bạn sinh vào tháng 1 hoặc đầu tháng 2: hãy đối chiếu ngày Tết Nguyên Đán vì tuổi âm lịch có thể thuộc năm trước.",
+    "chineseZodiacNearLnyNote": "Bạn sinh từ 01/01 đến 20/02: hãy đối chiếu ngày Tết Nguyên Đán vì tuổi âm lịch có thể thuộc năm trước.",
     "generationLabel": "Nhóm thế hệ",
     "milestonesHeading": "Các cột mốc cuộc đời",
     "colMilestone": "Cột mốc",

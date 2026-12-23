@@ -13,15 +13,15 @@
   "faqs": [
     {
       "q": "Hoe worden Vietnamese, Duitse, Poolse en Noordse tekens omgezet?",
-      "a": "Unicode NFD-normalisatie verwijdert eerst de combinerende accenten, terwijl een ingebouwde transliteratietabel de letters omzet die NFD ongemoeid laat: Vietnamese đ/Đ naar d, Duitse ß naar ss, Poolse ł naar l, Noordse ø/æ/å naar o/ae/a en Franse œ naar oe."
+      "a": "Een ingebouwde transliteratietabel zet eerst specifieke letters om naar hun Latijnse basisvorm: Vietnamese đ/Đ naar d, Duitse ß naar ss, Poolse ł naar l, Noordse ø/æ/å naar o/ae/a en Franse œ naar oe. Daarna splitst Unicode NFD-normalisatie de overige geaccentueerde letters, zoals é, in een basisletter en een combinerend accent, en die accenten worden verwijderd."
     },
     {
       "q": "Hoe werkt de afhandeling van dubbele slugs als er een maximale lengte is ingesteld?",
-      "a": "Als twee regels dezelfde slug opleveren, voegt de generator het actieve scheidingsteken toe met een oplopend nummer (-2, -3, enzovoort). Is er een maximale lengte ingesteld, dan wordt de basisslug ingekort voordat het nummer wordt toegevoegd, zodat de uiteindelijke slug binnen je limiet blijft."
+      "a": "Als twee regels dezelfde slug opleveren, voegt de generator het actieve scheidingsteken toe met een oplopend nummer (-2, -3, enzovoort). Is er een maximale lengte ingesteld, dan wordt de basisslug ingekort voordat het nummer wordt toegevoegd, zodat de slug met nummer binnen je limiet blijft. De limiet geldt alleen voor de slug zelf: een voor- of achtervoegsel van het pad komt daarbuiten, dus het volledige pad kan langer zijn dan de limiet."
     },
     {
       "q": "Verlaat mijn tekst de browser?",
-      "a": "Nee. Alle transliteratie, afhandeling van dubbele slugs en opmaak als CSV of Markdown gebeurt lokaal in het geheugen, zonder enig netwerkverzoek."
+      "a": "Nee. Je tekst wordt nooit over het netwerk verstuurd, niet opgeslagen en niet aan het adres van de pagina toegevoegd. Transliteratie, afhandeling van dubbele slugs en opmaak als CSV of Markdown gebeuren in het geheugen van je browser."
     }
   ],
   "ui": {
@@ -33,7 +33,7 @@
     "separatorHyphen": "Koppelteken (-)",
     "separatorUnderscore": "Liggend streepje (_)",
     "separatorDot": "Punt (.)",
-    "maxLengthLabel": "Maximale sluglengte (0 = onbeperkt)",
+    "maxLengthLabel": "Maximale sluglengte, zonder voor- en achtervoegsel (0 = onbeperkt)",
     "prefixLabel": "Padvoorvoegsel (optioneel)",
     "prefixPlaceholder": "/blog/",
     "suffixLabel": "Padachtervoegsel (optioneel)",

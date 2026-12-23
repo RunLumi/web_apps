@@ -21,7 +21,7 @@
     },
     {
       "q": "¿Son exactos los latidos, las respiraciones y los signos del zodiaco chino?",
-      "a": "No. Los latidos (unos 72 por minuto) y las respiraciones (unas 16 por minuto) son estimaciones aproximadas y divertidas, basadas en promedios típicos de adultos en reposo, que varían mucho según la edad y la actividad. El zodiaco chino usa el año de nacimiento gregoriano como aproximación; las personas nacidas en enero o principios de febrero pueden pertenecer al año lunar anterior."
+      "a": "No. Los latidos (unos 72 por minuto) y las respiraciones (unas 16 por minuto) son estimaciones aproximadas y divertidas, basadas en promedios típicos de adultos en reposo, que varían mucho según la edad y la actividad. El zodiaco chino usa el año de nacimiento gregoriano como aproximación; las personas nacidas entre el 1 de enero y el 20 de febrero pueden pertenecer al año lunar anterior, porque el Año Nuevo Lunar cae entre el 21 de enero y el 20 de febrero."
     }
   ],
   "ui": {
@@ -78,7 +78,7 @@
     "westernZodiacLabel": "Zodiaco occidental",
     "chineseZodiacLabel": "Zodiaco chino",
     "chineseZodiacApproxNote": "Aproximación del año lunar basada en el año de nacimiento gregoriano.",
-    "chineseZodiacNearLnyNote": "Nacido en enero o principios de febrero: verifica la fecha exacta del Año Nuevo Lunar, porque tu signo lunar podría ser el del año anterior.",
+    "chineseZodiacNearLnyNote": "Nacido entre el 1 de enero y el 20 de febrero: verifica la fecha exacta del Año Nuevo Lunar, porque tu signo lunar podría ser el del año anterior.",
     "generationLabel": "Generación",
     "milestonesHeading": "Fechas de los hitos de la vida",
     "colMilestone": "Hito",

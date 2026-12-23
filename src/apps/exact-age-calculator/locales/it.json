@@ -21,7 +21,7 @@
     },
     {
       "q": "Battiti cardiaci, respiri e segni dello zodiaco cinese sono esatti?",
-      "a": "No. I battiti cardiaci (circa 72 al minuto) e i respiri (circa 16 al minuto) sono stime approssimative e curiose, basate sulle medie tipiche di un adulto a riposo, e variano molto con l’età e l’attività. Lo zodiaco cinese usa come approssimazione l’anno di nascita gregoriano; chi è nato in gennaio o all’inizio di febbraio potrebbe appartenere all’anno lunare precedente."
+      "a": "No. I battiti cardiaci (circa 72 al minuto) e i respiri (circa 16 al minuto) sono stime approssimative e curiose, basate sulle medie tipiche di un adulto a riposo, e variano molto con l’età e l’attività. Lo zodiaco cinese usa come approssimazione l’anno di nascita gregoriano; chi è nato tra il 1° gennaio e il 20 febbraio potrebbe appartenere all’anno lunare precedente, perché il Capodanno lunare cade tra il 21 gennaio e il 20 febbraio."
     }
   ],
   "ui": {
@@ -78,7 +78,7 @@
     "westernZodiacLabel": "Segno zodiacale",
     "chineseZodiacLabel": "Zodiaco cinese",
     "chineseZodiacApproxNote": "Approssimazione dell’anno lunare basata sull’anno di nascita gregoriano.",
-    "chineseZodiacNearLnyNote": "Nascita in gennaio o all’inizio di febbraio: verifica la data esatta del Capodanno lunare, perché il tuo segno lunare potrebbe essere quello dell’anno precedente.",
+    "chineseZodiacNearLnyNote": "Nascita tra il 1° gennaio e il 20 febbraio: verifica la data esatta del Capodanno lunare, perché il tuo segno lunare potrebbe essere quello dell’anno precedente.",
     "generationLabel": "Generazione",
     "milestonesHeading": "Date dei traguardi di vita",
     "colMilestone": "Traguardo",
