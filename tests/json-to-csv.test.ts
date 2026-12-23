@@ -123,6 +123,34 @@ test('input too deep for the parser reports the limit instead of invalid JSON', 
   assert.throws(() => convert(deep), /limit/);
 });
 
+test('formula protection guards risky text and headers, only while it is on', () => {
+  const cellOf = (value: string, safe = true) =>
+    convert(JSON.stringify([{ v: value }]), ',', safe).csv.split('\r\n')[1];
+  // Triggers: = + - @, tab, carriage return and line feed, the same signs at full width, after optional spaces.
+  for (const value of [
+    '=1+1',
+    '+1',
+    '-1',
+    '@SUM(A1)',
+    '\t=1',
+    '\r=1',
+    '\n=1',
+    '  =1',
+    '＝1',
+    '＋1',
+    '－1',
+    '＠x',
+  ]) {
+    assert.equal(cellOf(value), `"'${value}"`, JSON.stringify(value));
+  }
+  // Ordinary text, empty text and JSON numbers are written as they are.
+  for (const value of ['a=1', 'plain', '']) assert.equal(cellOf(value), `"${value}"`);
+  assert.equal(convert('[{"v":-5}]').csv.split('\r\n')[1], '"-5"');
+  // Column names are guarded too, and turning protection off writes the text unchanged.
+  assert.equal(convert(JSON.stringify([{ '=A1': 1 }])).csv.split('\r\n')[0], `"'=A1"`);
+  assert.equal(cellOf('=1+1', false), '"=1+1"');
+});
+
 test('the English worked example produces the two columns and the single list cell it describes', () => {
   const en = JSON.parse(
     readFileSync(new URL('../src/apps/json-to-csv/locales/en.json', import.meta.url), 'utf8'),

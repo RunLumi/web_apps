@@ -3,14 +3,14 @@ import { ClockControls } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
 import { useClock } from '../../lib/clock';
 import { time } from '../../lib/time';
-import { presetLabel } from './session';
+import { isSessionMinutes, presetLabel } from './session';
 
 export default function App({ ui, common }: AppProps) {
   const [work, setWork] = useState('25');
   const [rest, setRest] = useState('5');
   const [pause, setPause] = useState(false);
-  // A field is usable when it holds a whole number of minutes from 1 to 180.
-  const badMinutes = (n: string) => !(Number.isInteger(+n) && +n >= 1 && +n <= 180);
+  // A field is usable when it holds a whole number of minutes from 1 to 180 (see isSessionMinutes).
+  const badMinutes = (n: string) => !isSessionMinutes(n);
   const valid = !badMinutes(work) && !badMinutes(rest);
   const duration = valid ? Number(pause ? rest : work) * 60000 : 60000;
   const clock = useClock(duration);

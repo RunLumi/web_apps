@@ -1,0 +1,50 @@
+{
+  "name": "Subtitru nobīdītājs",
+  "title": "Nobīdiet SRT subtitru laiku un labojiet novirzi",
+  "summary": "Pārvietojiet katru subtitru agrāk vai vēlāk vai labojiet lineāru novirzi ar diviem sinhronizācijas punktiem.",
+  "description": "Labojiet subtitru kavējumu vai pakāpenisku novirzi SRT failā. Pārskatiet jaunos sākuma un beigu laikus, tad lejupielādējiet sinhronizētos subtitrus.",
+  "keywords": "srt titri subtitri sinhronizācija nobīde kavējums novirze kadru ātrums filmas",
+  "steps": [
+    "Atveriet UTF-8 SRT failu līdz 1 MB vai ielīmējiet tā saturu.",
+    "Izvēlieties režīmu „Nemainīga nobīde”, lai ievadītu milisekundes, vai „Divpunktu novirze”, lai salāgotu vienu agrīnu un vienu vēlu subtitru laika zīmogu ar video.",
+    "Pārskatiet noņemtos vai saīsinātos titrus, lejupielādējiet SRT un pārbaudiet to ar video."
+  ],
+  "example": "Ja titrs sākas 00:00:03,250, bet runa sākas 00:00:02,500, ievadiet −750 ms. Progresīvai novirzei (piemēram, pārejot no 24 uz 25 kadriem sekundē) pārslēdzieties uz Divpunktu novirzi un salāgojiet divus titrus netālu no sākuma un beigām.",
+  "faqs": [
+    {
+      "q": "Ko darīt, ja subtitrs nonāk zem nulles?",
+      "a": "Titrs, kas šķērso nulli, sākas no nulles. Titri, kas beidzas pie nulles vai pirms tās, tiek izlaisti un saskaitīti. Lai labotu kavējumu, kas laika gaitā vienmērīgi pieaug, izmantojiet Divpunktu novirzi."
+    }
+  ],
+  "ui": {
+    "sampleLine1": "Labrīt.",
+    "sampleLine2": "Vai ejam?",
+    "errorOffset": "Ievadiet veselu milisekunžu skaitli ±24 stundu robežās.",
+    "errorSize": "Pārsniegts 1 MB ierobežojums.",
+    "errorFormat": "Pārbaudiet SRT laika zīmogus, titru secību un tukšās rindas.",
+    "errorFile": "Izvēlieties UTF-8 failu līdz 1 MB.",
+    "errorTimestamp": "Ievadiet laika zīmogus formātā HH:MM:SS,mmm (vai ar punktu).",
+    "errorSyncOrder": "Otrajam sinhronizācijas punktam jābūt pēc pirmā gan subtitru, gan video laikā.",
+    "errorSyncRange": "Ātruma koeficientam jāpaliek starp 0,5× un 2,0×.",
+    "openSrt": "Atvērt SRT",
+    "subtitleText": "Subtitru teksts",
+    "modeLabel": "Sinhronizācijas režīms",
+    "modeOffset": "Nemainīga nobīde",
+    "modeDrift": "Divpunktu novirze",
+    "offsetLabel": "Nobīde (ms)",
+    "syncSource1": "1. titra laiks subtitros",
+    "syncTarget1": "1. titra laiks video",
+    "syncSource2": "2. titra laiks subtitros",
+    "syncTarget2": "2. titra laiks video",
+    "speedLabel": "Ātrums",
+    "shiftedHeading": "Nobīdītie subtitri",
+    "cues": "Titri",
+    "removed": "Noņemti",
+    "clipped": "Saīsināti",
+    "review": "Izmaiņas video sākumā",
+    "dropped": "Noņemti",
+    "approve": "Piemērot šīs izmaiņas lejupielādei",
+    "empty": "Nepaliek neviens subtitrs. Samaziniet negatīvo nobīdi.",
+    "emptyDrift": "Nepaliek neviens subtitrs. Pārbaudiet abus sinhronizācijas punktus."
+  }
+}
