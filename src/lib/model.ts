@@ -100,6 +100,9 @@ export type DirectorySection<T = Tool> = {
 export const pageSize = 24;
 export const origin = 'https://runlumi.app';
 export const base = '/webapps';
+// Appended to every page <title>. Brand only: the header's localized site.brandSuffix stays in
+// the header, and no English descriptor is added to non-English titles.
+export const titleBrandSuffix = ' | Lumi';
 
 export const reservedSlugs: ReadonlySet<string> = new Set([
   ...localeIds,
