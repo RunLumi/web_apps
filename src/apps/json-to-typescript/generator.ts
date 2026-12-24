@@ -245,11 +245,49 @@ function splitWords(raw: string): string[] {
     .filter(Boolean);
 }
 
+// Singulars that end in -ie. The -ies to -y rule below would make "movies" into "movy".
+const IE_SINGULARS = new Set([
+  'auntie',
+  'beanie',
+  'birdie',
+  'brownie',
+  'calorie',
+  'cookie',
+  'die',
+  'foodie',
+  'freebie',
+  'genie',
+  'goalie',
+  'groupie',
+  'hippie',
+  'lie',
+  'magpie',
+  'movie',
+  'newbie',
+  'pie',
+  'prairie',
+  'rookie',
+  'selfie',
+  'sortie',
+  'tie',
+  'veggie',
+  'zombie',
+]);
+
+// Plurals that are also their own singular.
+const UNCHANGED_PLURALS = new Set(['news', 'series', 'species']);
+
 export function singularize(word: string): string {
   if (word.length <= 2) return word;
   const lower = word.toLowerCase();
   if (lower.endsWith('ss') || lower.endsWith('us') || lower.endsWith('is')) {
     return word;
+  }
+  if (UNCHANGED_PLURALS.has(lower)) {
+    return word;
+  }
+  if (lower.endsWith('ies') && IE_SINGULARS.has(lower.slice(0, -1))) {
+    return word.slice(0, -1);
   }
   if (/[^aeiou]ies$/i.test(word)) {
     return word.slice(0, -3) + 'y';

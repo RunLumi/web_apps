@@ -1,0 +1,81 @@
+{
+  "name": "SemVer-versiecalculator voor Conventional Commits",
+  "title": "SemVer-calculator: volgende versie uit Conventional Commits",
+  "summary": "Ontleed Conventional Commits en bereken de volgende SemVer-versie, de 0.x-verhoging vóór 1.0, de prerelease-tag, een Markdown-changelog en het git tag-commando.",
+  "description": "Bepaal in je browser de SemVer 2.0.0-verhoging (major, minor, patch of prerelease) uit Conventional Commits: 0.x-regels, foutmarkering, changelog, git tag.",
+  "keywords": "semver calculator semantisch versiebeheer 2.0.0 versienummer verhogen conventional commits major minor patch prerelease changelog generator git tag",
+  "steps": [
+    "Voer je huidige SemVer 2.0.0-versie in (met of zonder v ervoor, eventueel met prerelease of buildmetadata) en kies desgewenst een prereleasekanaal.",
+    "Plak een of meer Conventional Commit-berichten, ook met optionele scope, !-markering voor breaking changes of BREAKING CHANGE:-footers, of laad een snelle voorinstelling.",
+    "Controleer de berekende volgende versie en de tabel met de uitsplitsing per commit, en kopieer daarna de gegroepeerde Markdown-changelog of het git tag-commando."
+  ],
+  "example": "Vanaf 1.4.2 leveren \"feat(auth): add OAuth2 login\", \"fix(api): handle empty query string\" en \"docs: update README\" een minor-verhoging naar 1.5.0 op. Voeg je een breaking commit toe zoals \"feat(api)!: drop legacy v1 auth endpoints\", dan wordt het advies een major-verhoging (2.0.0), of 0.4.0 als je begint bij 0.3.1 met de modus voor vroege 0.x-ontwikkeling ingeschakeld.",
+  "faqs": [
+    {
+      "q": "Hoe vertalen Conventional Commits zich naar SemVer-verhogingen?",
+      "a": "Volgens Conventional Commits 1.0.0 geeft feat een minor-verhoging, fix (en optioneel perf) een patch-verhoging, en elke als breaking gemarkeerde commit een major-verhoging. Andere soorten, zoals docs, style, refactor, test, build, ci, chore en revert verhogen de versie niet uit zichzelf."
+    },
+    {
+      "q": "Hoe verandert de 0.y.z-modus voor vroege ontwikkeling de verhoging?",
+      "a": "Bij versies vóór 1.0 (major-versie 0) beschouwt SemVer de publieke API als instabiel. Met de 0.x-modus ingeschakeld verhogen breaking changes de minor-versie in plaats van de major-versie (bijvoorbeeld 0.3.1 naar 0.4.0), en verhogen feat-commits de patch-versie in plaats van de minor-versie (0.3.1 naar 0.3.2)."
+    },
+    {
+      "q": "Wat is het verschil tussen ! en een BREAKING CHANGE:-footer?",
+      "a": "Beide geven in Conventional Commits 1.0.0 een breaking change aan en leiden tot dezelfde versieverhoging. Een ! direct vóór de dubbele punt (zoals feat(api)!: drop v1) houdt de onderwerpregel kort, terwijl je met een BREAKING CHANGE:- of BREAKING-CHANGE:-footer uitgebreide migratie-instructies in de changelog kunt opnemen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Versie en commits",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "presetPatch": "Alleen patch",
+    "presetMinor": "Minor",
+    "presetMajor": "Breaking (major)",
+    "presetPre1": "0.x vóór 1.0",
+    "currentVersionLabel": "Huidige versie",
+    "currentVersionPlaceholder": "1.4.2 of v1.4.2-alpha.1",
+    "prereleaseLabel": "Prereleasekanaal",
+    "prereleaseNone": "Geen (stabiel)",
+    "prereleaseAlpha": "alpha",
+    "prereleaseBeta": "beta",
+    "prereleaseRc": "rc",
+    "commitsLabel": "Commitberichten (Conventional Commits)",
+    "commitsPlaceholder": "feat(auth): add OAuth2 login\nfix(api): handle empty query string\ndocs: update README",
+    "initialDevToggle": "Regels voor vroege 0.x-ontwikkeling toepassen (breaking → minor, feat → patch)",
+    "includeVPrefixToggle": "Voorvoegsel v opnemen in uitvoer en git tag",
+    "perfAsPatchToggle": "perf-commits als patch-verhoging tellen",
+    "outputHeading": "Aanbevolen release",
+    "nextVersionLabel": "Volgende versie",
+    "bumpTypeLabel": "Soort verhoging",
+    "bumpMajor": "MAJOR",
+    "bumpMinor": "MINOR",
+    "bumpPatch": "PATCH",
+    "bumpNone": "GEEN",
+    "recognizedUnit": "herkend",
+    "breakingUnit": "breaking changes",
+    "unrecognizedUnit": "niet herkend",
+    "initialDevNotice": "Regel voor vroege 0.x-ontwikkeling toegepast: breaking changes verhogen de minor-versie en feat-commits de patch-versie.",
+    "unrecognizedWarning": "Sommige regels voldoen niet aan Conventional Commits 1.0.0. Ze zijn gemarkeerd in de tabel hieronder en tellen niet mee voor de verhoging.",
+    "emptyCommitsNotice": "Plak links commitberichten om de volgende versieverhoging te berekenen.",
+    "noBumpNotice": "Voor de huidige commits en instellingen is geen versiewijziging nodig.",
+    "colType": "Soort",
+    "colScope": "Commit-scope",
+    "colBump": "Verhoging",
+    "colBreaking": "Breaking change",
+    "colSummary": "Samenvatting",
+    "statusUnrecognized": "niet herkend",
+    "emptyCell": "—",
+    "yes": "Ja",
+    "no": "Nee",
+    "changelogHeading": "Markdown-changelog",
+    "copyChangelog": "Changelog kopiëren",
+    "gitTagHeading": "Git tag-commando",
+    "copyGitTag": "Commando kopiëren",
+    "errorEmptyVersion": "Voer de huidige SemVer-versie in (bijvoorbeeld 1.4.2 of v0.3.1).",
+    "errorVersionTooLong": "De versie is langer dan de limiet van 128 tekens.",
+    "errorInvalidVersion": "Ongeldige SemVer 2.0.0-notatie. Verwacht wordt major.minor.patch, eventueel met v ervoor, prerelease of buildmetadata.",
+    "errorCommitsTooLong": "Het commitlog is langer dan de limiet van 200.000 tekens.",
+    "errorTooManyLines": "Het commitlog is langer dan de limiet van 2.000 regels.",
+    "privacyNote": "Je versie en commitberichten worden in je browser verwerkt en nooit verzonden of opgeslagen."
+  }
+}

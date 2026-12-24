@@ -1,0 +1,74 @@
+{
+  "name": "NATO 음성 문자 변환기",
+  "title": "NATO/ICAO 음성 문자 변환기·해독기 및 모스 부호",
+  "summary": "텍스트를 ICAO/NATO 공식 무선 통신 코드 단어(Alfa부터 Zulu까지)로 바꾸고, 음성 문자 메시지를 원래 글자로 해독하며, 모스 부호도 확인합니다.",
+  "description": "무료 NATO/ICAO 음성 문자 변환기: 호출부호·일련번호·이름을 음성 문자로 표기, Alpha 같은 변형 해독, Niner/Fife/Tree 숫자, A–Z·0–9 모스 부호표 제공.",
+  "keywords": "나토 음성 문자 NATO 알파벳 ICAO 포네틱 코드 무선 통신 알파벳 alfa bravo juliett niner fife tree 모스 부호 해독기 항공",
+  "steps": [
+    "인코딩(텍스트 → NATO) 또는 디코딩(NATO → 텍스트)을 선택한 다음 호출부호, 일련번호, 음성 문자 문구를 입력하거나 LUMI-42, SOS 같은 빠른 예시를 클릭합니다.",
+    "인코딩 모드에서는 ICAO 무선 숫자 발음(Tree, Fower, Fife, Ait, Niner), 모스 부호 표시, 대문자 출력, 문장 부호 건너뛰기를 켜고 끄고, 단어 구분자(공백, 하이픈, 줄 바꿈)를 선택할 수 있습니다.",
+    "정리된 변환 결과나 모스 부호 줄을 한 번의 클릭으로 복사하고, 단어별로 묶인 글자별 분석을 살펴본 뒤 아래의 A–Z 및 0–9 참조표를 확인합니다."
+  ],
+  "example": "표준 모드에서 \"LUMI-42\"를 인코딩하면 \"Lima Uniform Mike India Dash Four Two\"가 출력됩니다(문자 7개, 단어 1개). ICAO 무선 숫자 발음을 켜면 \"Four\"가 \"Fower\"로 바뀌며(\"Lima Uniform Mike India Dash Fower Two\"), 모스 부호는 \".-.. ..- -- .. -....- ....- ..---\"입니다.",
+  "faqs": [
+    {
+      "q": "왜 \"Alpha\"와 \"Juliet\"이 아니라 \"Alfa\"와 \"Juliett\"로 쓰나요?",
+      "a": "ICAO와 NATO는 \"ph\"를 /f/로 발음하지 않는 언어 사용자도 똑같이 읽을 수 있도록 \"Alfa\"(f 사용)를, 프랑스어 사용자가 끝의 /t/를 묵음으로 두지 않고 발음하도록 \"Juliett\"(t 두 개)를 표준으로 정했습니다."
+    },
+    {
+      "q": "ICAO 무선 발음은 왜 Niner, Fife, Tree, Fower, Ait를 사용하나요?",
+      "a": "잡음이 많은 항공 및 해상 무선 채널에서는 일반 영어 숫자가 헷갈릴 수 있습니다. \"nine\"은 \"five\"나 독일어 \"nein\"처럼 들리고, \"three\"는 비원어민에게 어렵습니다. \"Niner\", \"Fife\", \"Tree\", \"Fower\", \"Ait\"라고 말하면 모든 숫자가 또렷하게 구별됩니다."
+    },
+    {
+      "q": "해독기가 Alpha, Juliet, Xray 같은 흔한 표기 변형도 읽나요?",
+      "a": "네. 디코딩 모드는 대소문자를 구분하지 않으며, 공식 표기인 Alfa, Juliett, X-ray와 함께 Alpha, Juliet, Xray 같은 표준 변형을 인식합니다. 일반 숫자 단어(Three, Four, Five, Eight, Nine)와 ICAO 무선 숫자(Tree, Fower, Fife, Ait, Niner)도 모두 지원합니다."
+    }
+  ],
+  "ui": {
+    "modeLabel": "변환 모드",
+    "modeEncode": "인코딩(텍스트 → NATO)",
+    "modeDecode": "디코딩(NATO → 텍스트)",
+    "presetsLabel": "빠른 예시",
+    "inputHeading": "입력",
+    "clear": "지우기",
+    "loadExample": "예시 불러오기",
+    "placeholderEncode": "텍스트, 호출부호, 일련번호, 기호를 입력하세요…",
+    "placeholderDecode": "공백이나 하이픈으로 구분한 NATO 단어를 붙여넣으세요(단어 구분은 /)…",
+    "optionsHeading": "옵션",
+    "radioDigitsLabel": "ICAO 무선 숫자(Tree, Fower, Fife, Ait, Niner)",
+    "showMorseLabel": "모스 부호 표시",
+    "uppercaseLabel": "코드 단어를 대문자로",
+    "skipPunctuationLabel": "문장 부호 건너뛰기",
+    "separatorLabel": "구분자",
+    "separatorSpace": "공백",
+    "separatorHyphen": "하이픈",
+    "separatorNewline": "줄 바꿈",
+    "outputHeading": "출력",
+    "morseHeading": "모스 부호",
+    "charactersLabel": "문자 수",
+    "tokensLabel": "인식됨",
+    "wordsLabel": "단어 수",
+    "unknownLabel": "인식 안 됨",
+    "emptyPrompt": "변환할 텍스트나 NATO 음성 문자 단어를 입력하세요.",
+    "errorLimit": "입력이 너무 깁니다(최대 5,000자).",
+    "unknownWarning": "인식하지 못한 항목:",
+    "breakdownHeading": "글자별 분석",
+    "breakdownHint": "단어별로 묶고 발음 도움말을 함께 보여 줍니다.",
+    "breakdownTruncated": "처음",
+    "breakdownOf": "개 표시 / 전체",
+    "breakdownItems": "개 항목",
+    "unknownTokenBadge": "알 수 없음",
+    "referenceHeading": "NATO / ICAO 알파벳 참조표(A–Z, 0–9)",
+    "referenceHint": "ICAO 공식 철자, 무선 숫자, 발음 도움말, ITU 모스 부호입니다.",
+    "showReference": "표 보기",
+    "hideReference": "표 숨기기",
+    "filterAll": "전체(36)",
+    "filterLetters": "영문자 A–Z",
+    "filterDigits": "숫자 0–9",
+    "colChar": "문자",
+    "colWord": "NATO 단어",
+    "colRadio": "ICAO 무선",
+    "colPronunciation": "발음",
+    "colMorse": "모스"
+  }
+}

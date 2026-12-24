@@ -1,0 +1,81 @@
+{
+  "name": "Conventional Commits 기반 SemVer 버전 계산기",
+  "title": "SemVer 버전 계산기 - Conventional Commits로 다음 버전 확인",
+  "summary": "Conventional Commits를 분석해 다음 SemVer 버전, 1.0 이전 0.x 버전 올림, 프리릴리스 태그, Markdown 변경 로그, git tag 명령어를 만듭니다.",
+  "description": "Conventional Commits로 SemVer 2.0.0 메이저, 마이너, 패치, 프리릴리스 버전 올림을 브라우저에서 확인하세요. 0.x 규칙, 잘못된 줄 표시, 변경 로그, git tag 지원.",
+  "keywords": "semver 계산기 시맨틱 버저닝 유의적 버전 2.0.0 버전 올리기 conventional commits 커밋 컨벤션 메이저 마이너 패치 프리릴리스 changelog 생성 git tag",
+  "steps": [
+    "현재 SemVer 2.0.0 버전을 입력하고(앞의 v는 있어도 없어도 되며, 프리릴리스나 빌드 메타데이터도 가능) 필요하면 프리릴리스 채널을 선택합니다.",
+    "Conventional Commits 형식의 커밋 메시지를 하나 이상 붙여 넣거나(선택적 범위(scope), 호환성을 깨는 변경 표시 !, BREAKING CHANGE: 푸터 포함 가능) 빠른 프리셋을 불러옵니다.",
+    "계산된 다음 버전과 커밋별 분석 표를 확인한 뒤, 분류된 Markdown 변경 로그나 git tag 명령어를 복사합니다."
+  ],
+  "example": "1.4.2에서 시작해 \"feat(auth): add OAuth2 login\", \"fix(api): handle empty query string\", \"docs: update README\"를 입력하면 마이너 버전이 올라 1.5.0이 됩니다. 여기에 \"feat(api)!: drop legacy v1 auth endpoints\" 같은 호환성을 깨는 커밋을 추가하면 권장 사항이 메이저 올림(2.0.0)으로 바뀌고, 0.x 초기 개발 모드를 켜고 0.3.1에서 시작한 경우에는 0.4.0이 됩니다.",
+  "faqs": [
+    {
+      "q": "Conventional Commits는 SemVer 버전 올림에 어떻게 대응하나요?",
+      "a": "Conventional Commits 1.0.0에서 feat는 마이너 올림, fix(선택적으로 perf)는 패치 올림, 호환성을 깨는 것으로 표시된 커밋은 메이저 올림을 일으킵니다. docs, style, refactor, test, build, ci, chore, revert 같은 다른 유형은 그것만으로는 버전을 올리지 않습니다."
+    },
+    {
+      "q": "0.y.z 초기 개발 모드에서는 버전 올림이 어떻게 달라지나요?",
+      "a": "1.0 이전 버전(메이저 버전 0)에서 SemVer는 공개 API가 안정적이지 않다고 봅니다. 0.x 초기 개발 모드를 켜면 호환성을 깨는 변경은 메이저 대신 마이너를 올리고(예: 0.3.1에서 0.4.0), feat 커밋은 마이너 대신 패치를 올립니다(0.3.1에서 0.3.2)."
+    },
+    {
+      "q": "!와 BREAKING CHANGE: 푸터는 어떻게 다른가요?",
+      "a": "둘 다 Conventional Commits 1.0.0에서 호환성을 깨는 변경을 나타내며 같은 버전 올림을 일으킵니다. 콜론 바로 앞에 !를 붙이면(예: feat(api)!: drop v1) 제목 줄이 간결해지고, BREAKING CHANGE: 또는 BREAKING-CHANGE: 푸터를 쓰면 자세한 마이그레이션 안내를 변경 로그에 담을 수 있습니다."
+    }
+  ],
+  "ui": {
+    "inputHeading": "버전 및 커밋",
+    "clear": "지우기",
+    "loadExample": "예제 불러오기",
+    "presetPatch": "패치만",
+    "presetMinor": "마이너",
+    "presetMajor": "호환성 파괴(메이저)",
+    "presetPre1": "0.x (1.0 이전)",
+    "currentVersionLabel": "현재 버전",
+    "currentVersionPlaceholder": "1.4.2 또는 v1.4.2-alpha.1",
+    "prereleaseLabel": "프리릴리스 채널",
+    "prereleaseNone": "없음(안정 버전)",
+    "prereleaseAlpha": "alpha",
+    "prereleaseBeta": "beta",
+    "prereleaseRc": "rc",
+    "commitsLabel": "커밋 메시지(Conventional Commits)",
+    "commitsPlaceholder": "feat(auth): add OAuth2 login\nfix(api): handle empty query string\ndocs: update README",
+    "initialDevToggle": "0.x 초기 개발 규칙 적용(호환성 파괴 → 마이너, feat → 패치)",
+    "includeVPrefixToggle": "출력과 git tag에 v 접두사 포함",
+    "perfAsPatchToggle": "perf 커밋을 패치 올림으로 처리",
+    "outputHeading": "권장 릴리스",
+    "nextVersionLabel": "다음 버전",
+    "bumpTypeLabel": "올림 유형",
+    "bumpMajor": "메이저",
+    "bumpMinor": "마이너",
+    "bumpPatch": "패치",
+    "bumpNone": "없음",
+    "recognizedUnit": "분석됨",
+    "breakingUnit": "호환성 파괴",
+    "unrecognizedUnit": "인식 불가",
+    "initialDevNotice": "0.x 초기 개발 규칙을 적용했습니다. 호환성을 깨는 변경은 마이너를, feat 커밋은 패치를 올립니다.",
+    "unrecognizedWarning": "일부 줄이 Conventional Commits 1.0.0 형식에 맞지 않아 아래 표에 표시했습니다. 버전 올림에는 영향을 주지 않습니다.",
+    "emptyCommitsNotice": "왼쪽에 커밋 메시지를 붙여 넣으면 다음 버전 올림을 계산합니다.",
+    "noBumpNotice": "현재 커밋과 설정에서는 버전을 바꿀 필요가 없습니다.",
+    "colType": "유형",
+    "colScope": "범위",
+    "colBump": "올림",
+    "colBreaking": "호환성 파괴",
+    "colSummary": "요약",
+    "statusUnrecognized": "인식 불가",
+    "emptyCell": "—",
+    "yes": "예",
+    "no": "아니요",
+    "changelogHeading": "Markdown 변경 로그",
+    "copyChangelog": "변경 로그 복사",
+    "gitTagHeading": "git tag 명령어",
+    "copyGitTag": "명령어 복사",
+    "errorEmptyVersion": "현재 SemVer 버전을 입력하세요(예: 1.4.2 또는 v0.3.1).",
+    "errorVersionTooLong": "버전 문자열이 128자 제한을 초과했습니다.",
+    "errorInvalidVersion": "SemVer 2.0.0 형식이 올바르지 않습니다. major.minor.patch 형식이어야 하며 v 접두사, 프리릴리스, 빌드 메타데이터는 선택 사항입니다.",
+    "errorCommitsTooLong": "커밋 로그가 200,000자 제한을 초과했습니다.",
+    "errorTooManyLines": "커밋 로그가 2,000줄 제한을 초과했습니다.",
+    "privacyNote": "버전과 커밋 메시지는 브라우저에서 처리되며 전송되거나 저장되지 않습니다."
+  }
+}

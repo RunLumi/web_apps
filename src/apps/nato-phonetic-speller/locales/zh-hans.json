@@ -1,0 +1,74 @@
+{
+  "name": "北约音标字母拼读器",
+  "title": "北约/ICAO 音标字母拼读、解码与摩尔斯电码",
+  "summary": "把文字拼读成 ICAO/NATO 官方无线电代码词（Alfa 到 Zulu），将拼读报文解码回普通文本，并查看对应的摩尔斯电码。",
+  "description": "免费北约/ICAO 音标字母转换器：拼读呼号、序列号和姓名，解码 Alpha 等变体，使用 Niner/Fife/Tree 数字读法，附 A–Z、0–9 摩尔斯电码表。",
+  "keywords": "北约音标字母 NATO字母表 ICAO 无线电通话字母 字母解释法 拼读 alfa bravo juliett niner fife tree 摩尔斯电码 解码器 航空",
+  "steps": [
+    "选择编码（文本 → NATO）或解码（NATO → 文本），然后输入呼号、序列号或拼读语句，也可以点击 LUMI-42 或 SOS 等快捷示例。",
+    "在编码模式下，可以切换 ICAO 无线电数字读法（Tree、Fower、Fife、Ait、Niner）、摩尔斯电码显示、大写输出、跳过标点，以及单词分隔符（空格、连字符或换行）。",
+    "一键复制整理好的拼读结果或摩尔斯电码行，查看按单词分组的逐字符明细，并对照下方的 A–Z 和 0–9 参考表。"
+  ],
+  "example": "在标准模式下对“LUMI-42”编码，输出为“Lima Uniform Mike India Dash Four Two”（7 个字符，1 个单词）。启用 ICAO 无线电数字读法后，“Four”变为“Fower”（“Lima Uniform Mike India Dash Fower Two”），摩尔斯电码为“.-.. ..- -- .. -....- ....- ..---”。",
+  "faqs": [
+    {
+      "q": "为什么写作“Alfa”和“Juliett”，而不是“Alpha”和“Juliet”？",
+      "a": "ICAO 和北约将“Alfa”（用 f）定为标准，让母语中“ph”不发 /f/ 音的人也能读得一致；将“Juliett”（双写 t）定为标准，让说法语的人读出词尾的 /t/，而不是让它不发音。"
+    },
+    {
+      "q": "为什么 ICAO 无线电读法使用 Niner、Fife、Tree、Fower 和 Ait？",
+      "a": "在嘈杂的航空和海事无线电频道中，普通的英语数字容易混淆：“nine”听起来像“five”或德语的“nein”，而“three”对非母语者来说很难发。读作“Niner”“Fife”“Tree”“Fower”和“Ait”，能让每个数字都清晰可辨。"
+    },
+    {
+      "q": "解码器能识别 Alpha、Juliet、Xray 这类常见拼写变体吗？",
+      "a": "可以。解码模式不区分大小写，除官方的 Alfa、Juliett 和 X-ray 外，还接受 Alpha、Juliet、Xray 等标准变体，并同时支持普通数字词（Three、Four、Five、Eight、Nine）和 ICAO 无线电数字（Tree、Fower、Fife、Ait、Niner）。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "转换模式",
+    "modeEncode": "编码（文本 → NATO）",
+    "modeDecode": "解码（NATO → 文本）",
+    "presetsLabel": "快捷示例",
+    "inputHeading": "输入",
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "placeholderEncode": "输入文本、呼号、序列号或符号…",
+    "placeholderDecode": "粘贴北约代码词，用空格或连字符分隔，单词之间用 /…",
+    "optionsHeading": "选项",
+    "radioDigitsLabel": "ICAO 无线电数字（Tree、Fower、Fife、Ait、Niner）",
+    "showMorseLabel": "显示摩尔斯电码",
+    "uppercaseLabel": "代码词使用大写",
+    "skipPunctuationLabel": "跳过标点符号",
+    "separatorLabel": "分隔符",
+    "separatorSpace": "空格",
+    "separatorHyphen": "连字符",
+    "separatorNewline": "换行",
+    "outputHeading": "输出结果",
+    "morseHeading": "摩尔斯电码",
+    "charactersLabel": "字符数",
+    "tokensLabel": "已识别",
+    "wordsLabel": "单词数",
+    "unknownLabel": "未识别",
+    "emptyPrompt": "请输入要转换的文本或北约代码词。",
+    "errorLimit": "输入内容过长（最多 5,000 个字符）。",
+    "unknownWarning": "无法识别的内容：",
+    "breakdownHeading": "逐字符明细",
+    "breakdownHint": "按单词分组，并附发音提示。",
+    "breakdownTruncated": "仅显示前",
+    "breakdownOf": "项，共",
+    "breakdownItems": "项。",
+    "unknownTokenBadge": "未知",
+    "referenceHeading": "NATO / ICAO 字母对照表（A–Z、0–9）",
+    "referenceHint": "ICAO 官方拼写、无线电数字、发音提示和 ITU 摩尔斯电码。",
+    "showReference": "显示表格",
+    "hideReference": "隐藏表格",
+    "filterAll": "全部（36）",
+    "filterLetters": "字母 A–Z",
+    "filterDigits": "数字 0–9",
+    "colChar": "字符",
+    "colWord": "北约代码词",
+    "colRadio": "ICAO 无线电读法",
+    "colPronunciation": "发音",
+    "colMorse": "摩尔斯"
+  }
+}

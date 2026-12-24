@@ -1,0 +1,62 @@
+{
+  "name": "JSON → TypeScript・Zod変換",
+  "title": "JSONからTypeScriptの型・Zodスキーマを生成する変換ツール",
+  "summary": "サンプルのJSONペイロードから、すっきりしたTypeScriptのinterface、型エイリアス、Zodスキーマを生成します。",
+  "description": "JSONをTypeScriptのinterfaceやtype、Zodスキーマに変換。オプショナルやnullableの項目、ISO日付、安全なキー名に対応し、ブラウザ内で動作します。",
+  "keywords": "json typescript 変換 json 型定義 自動生成 interface 生成 zod スキーマ生成 型推論 オプショナル nullable apiレスポンス",
+  "steps": [
+    "JSONペイロード(最大500 KB)を貼り付けるか、内蔵のAPIサンプルを読み込みます。",
+    "出力をInterface、Type、Zodから選び、ルート型名を設定して、export、readonly、ネストのインライン化、オプショナル化、ISO-8601の日付検出を切り替えます。",
+    "推論された型の統計を確認し、生成されたコードをコピーするか、.tsファイルとしてダウンロードします。"
+  ],
+  "example": "入力 {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]} をルート名Rootで変換すると、id: number、summary?: string(要素2にはない)、score: number | null(要素全体でnullable)を持つPost interfaceが抽出され、あわせてuser: stringとposts: Post[]を持つRootが出力されます。Zodモードでは、PostSchemaにz.string().optional()とz.number().nullable()が使われ、最後はexport type Root = z.infer<typeof RootSchema>;になります。",
+  "faqs": [
+    {
+      "q": "オブジェクトの配列から、オプショナルやnullableの項目はどのように推論されますか?",
+      "a": "配列内のすべての要素を調べ、すべてのオブジェクトのキーを1つの構造にまとめます。少なくとも1つの要素で省略されているプロパティはオプショナルになります(TypeScriptでは?、Zodでは.optional())。いずれかの要素で値がnullのプロパティはnullable(null許容)になります(TypeScriptでは| null、Zodでは.nullable())。"
+    },
+    {
+      "q": "Interface、Type、Zodはどう使い分ければよいですか?",
+      "a": "TypeScriptのコードベースで拡張できるオブジェクト構造にはInterface、簡潔なエイリアスやトップレベルのユニオン・配列にはType、信頼できないAPIレスポンスの実行時バリデーションもz.inferによる静的型とあわせて必要な場合はZodを使います。"
+    },
+    {
+      "q": "JSONペイロードはどこかにアップロードされますか?",
+      "a": "いいえ。JSONの解析、分析、コードへの変換はブラウザのタブ内で行われます。サーバーに送信されることも、ブラウザのストレージに保存されることもないため、サンプルのAPIペイロードはお使いの端末に残ります。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON入力",
+    "inputPlaceholder": "JSONのオブジェクトまたは配列を貼り付けてください…",
+    "presetsLabel": "サンプル",
+    "presetUser": "APIユーザー",
+    "presetProducts": "商品一覧",
+    "presetConfig": "設定",
+    "formatJson": "JSONを整形",
+    "clear": "クリア",
+    "rootNameLabel": "ルート型名",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "出力形式",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "オプション",
+    "exportToggle": "exportキーワードを付ける",
+    "readonlyToggle": "readonlyプロパティ(TypeScript)",
+    "inlineToggle": "ネストしたオブジェクトをインライン化",
+    "optionalAllToggle": "すべての項目をオプショナルにする",
+    "detectIsoDatesToggle": "ISO-8601の日付を検出",
+    "outputHeading": "生成されたコード",
+    "emptyPrompt": "JSONを貼り付けるかサンプルを選ぶと、型が生成されます。",
+    "statTypes": "型",
+    "statKeys": "キー",
+    "statOptional": "オプショナル",
+    "statNullable": "null許容",
+    "statIsoDates": "ISO日付",
+    "errorTooLarge": "JSONが500 KBの上限を超えています。ペイロードを削ってから、もう一度お試しください。",
+    "errorMaxDepth": "JSONのネストが最大の深さ32階層を超えています。",
+    "errorInvalidJson": "JSONの構文が正しくありません。",
+    "errorLineColumn": "{line}行目、{col}列目",
+    "rootTypeAria": "ルート型名",
+    "jsonInputAria": "JSON入力"
+  }
+}

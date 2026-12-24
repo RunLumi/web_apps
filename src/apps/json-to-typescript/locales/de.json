@@ -1,0 +1,62 @@
+{
+  "name": "JSON zu TypeScript & Zod",
+  "title": "JSON zu TypeScript: Interface-, Type- & Zod-Schema-Generator",
+  "summary": "Erzeuge saubere TypeScript-Interfaces, Type-Aliase oder Zod-Schemas aus Beispiel-JSON-Payloads.",
+  "description": "JSON in TypeScript-Interfaces, Types oder Zod-Schemas umwandeln: optionale und Nullable-Felder, ISO-Datumswerte, sichere Schlüssel. Läuft im Browser.",
+  "keywords": "json to typescript json in typescript interface umwandeln zod schema generator codegen typen ableiten optional nullable api payload",
+  "steps": [
+    "Füge einen JSON-Payload (bis zu 500 KB) ein oder lade eine der integrierten API-Vorlagen.",
+    "Wähle die Ausgabe Interface, Type oder Zod, lege den Namen des Root-Typs fest und schalte export, readonly, Inline-Verschachtelung, Optionalität oder die Erkennung von ISO-8601-Datumswerten ein oder aus.",
+    "Prüfe die Statistiken der abgeleiteten Typen, kopiere den generierten Code oder lade ihn als .ts-Datei herunter."
+  ],
+  "example": "Die Eingabe {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]} mit dem Root-Namen Root ergibt ein extrahiertes Post-Interface mit id: number, summary?: string (fehlt in Element 2) und score: number | null (über die Elemente hinweg nullable), dazu Root mit user: string und posts: Post[]. Im Zod-Modus verwendet PostSchema z.string().optional() und z.number().nullable() und endet mit export type Root = z.infer<typeof RootSchema>;.",
+  "faqs": [
+    {
+      "q": "Wie werden optionale und Nullable-Felder aus Arrays von Objekten abgeleitet?",
+      "a": "Der Generator durchsucht jedes Element eines Arrays und führt alle Objektschlüssel zu einer einzigen Struktur zusammen. Fehlt eine Property in mindestens einem Element, wird sie optional (? in TypeScript, .optional() in Zod). Hat eine Property in irgendeinem Element den Wert null, wird sie nullable (| null in TypeScript, .nullable() in Zod)."
+    },
+    {
+      "q": "Wann sollte ich Interface, Type oder Zod wählen?",
+      "a": "Nimm Interface für erweiterbare Objektstrukturen in TypeScript-Codebasen, Type für knappe Aliase oder Unions und Arrays auf oberster Ebene und Zod, wenn du zusätzlich zu statischen Typen über z.infer eine Laufzeitvalidierung für nicht vertrauenswürdige API-Antworten brauchst."
+    },
+    {
+      "q": "Wird mein JSON-Payload irgendwohin hochgeladen?",
+      "a": "Nein. Dein JSON wird in deinem Browser-Tab geparst, analysiert und in Code umgewandelt. Es wird nie an einen Server gesendet oder im Browser-Speicher abgelegt, sodass deine Beispiel-API-Payloads auf deinem Gerät bleiben."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON-Eingabe",
+    "inputPlaceholder": "JSON-Objekt oder -Array hier einfügen…",
+    "presetsLabel": "Vorlagen",
+    "presetUser": "API-Benutzer",
+    "presetProducts": "Produktliste",
+    "presetConfig": "Konfiguration",
+    "formatJson": "JSON formatieren",
+    "clear": "Leeren",
+    "rootNameLabel": "Name des Root-Typs",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "Ausgabeformat",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "Optionen",
+    "exportToggle": "Schlüsselwort export hinzufügen",
+    "readonlyToggle": "Readonly-Properties (TypeScript)",
+    "inlineToggle": "Verschachtelte Objekte inline ausgeben",
+    "optionalAllToggle": "Alle Felder als optional markieren",
+    "detectIsoDatesToggle": "ISO-8601-Datumswerte erkennen",
+    "outputHeading": "Generierter Code",
+    "emptyPrompt": "JSON einfügen oder eine Vorlage wählen, um Typen zu generieren.",
+    "statTypes": "Typen",
+    "statKeys": "Schlüssel",
+    "statOptional": "Optionale Felder",
+    "statNullable": "Nullable-Felder",
+    "statIsoDates": "ISO-Datumswerte",
+    "errorTooLarge": "Das JSON überschreitet das Limit von 500 KB. Kürze den Payload und versuche es erneut.",
+    "errorMaxDepth": "Die JSON-Verschachtelung überschreitet die maximale Tiefe von 32 Ebenen.",
+    "errorInvalidJson": "Ungültige JSON-Syntax.",
+    "errorLineColumn": "Zeile {line}, Spalte {col}",
+    "rootTypeAria": "Name des Root-Typs",
+    "jsonInputAria": "JSON-Eingabe"
+  }
+}
