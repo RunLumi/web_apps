@@ -6,6 +6,7 @@ import {
   classifySensitivity,
   convertSensitivity,
   DEFAULT_EDPI_INPUT,
+  ERROR_FIELD,
   fitsOnPad,
   GAME_YAW,
   MAX_DPI,
@@ -134,7 +135,10 @@ test('custom yaw calculates exact sensitivity and rejects invalid yaw values', (
   const cs2Row = valid.data.conversions.find((r) => r.game === 'cs2');
   assert.ok(cs2Row);
   assertClose(cs2Row.convertedSensitivity, 5, 1e-9);
-  assert.equal(valid.data.conversions.every((r) => !r.isSource), true);
+  assert.equal(
+    valid.data.conversions.every((r) => !r.isSource),
+    true,
+  );
 
   for (const badYaw of [undefined, 0, -0.022, Number.NaN, Number.POSITIVE_INFINITY, MAX_YAW + 1]) {
     const res = calculateEdpi({
@@ -202,11 +206,7 @@ test('upper boundary inputs succeed and convertSensitivity helper matches formul
   assert.equal(Number.isFinite(res.data.cmPer360), true);
   assert.equal(res.data.range, 'veryHigh');
 
-  assertClose(
-    convertSensitivity(0.35, GAME_YAW.valorant, 800, GAME_YAW.cs2, 1600),
-    0.556818,
-    1e-5,
-  );
+  assertClose(convertSensitivity(0.35, GAME_YAW.valorant, 800, GAME_YAW.cs2, 1600), 0.556818, 1e-5);
 });
 
 test('speed range and pad note agree with the two-decimal cm/360 on screen', () => {
@@ -221,4 +221,31 @@ test('speed range and pad note agree with the two-decimal cm/360 on screen', () 
 
   assert.equal(fitsOnPad(45.004), true);
   assert.equal(fitsOnPad(45.006), false);
+});
+
+test('inputs barely above zero report the offending field instead of Infinity', () => {
+  const base = { game: 'valorant', sourceDpi: 800, sensitivity: 0.35, targetDpi: 800 } as const;
+  const tiny = Number.MIN_VALUE;
+  const cases = [
+    [{ ...base, sensitivity: tiny }, 'invalidSensitivity'],
+    [{ ...base, sourceDpi: tiny }, 'invalidSourceDpi'],
+    [{ ...base, targetDpi: tiny }, 'invalidTargetDpi'],
+    [{ ...base, game: 'custom', customYaw: tiny }, 'invalidCustomYaw'],
+  ] as const;
+  for (const [input, error] of cases) {
+    assert.deepEqual(calculateEdpi(input), { ok: false, error });
+  }
+
+  const small = calculateEdpi({ ...base, sensitivity: 0.0001 });
+  assert.equal(small.ok, true);
+});
+
+test('each error code points at its own form field', () => {
+  assert.deepEqual(ERROR_FIELD, {
+    invalidGame: 'game',
+    invalidSourceDpi: 'sourceDpi',
+    invalidTargetDpi: 'targetDpi',
+    invalidSensitivity: 'sensitivity',
+    invalidCustomYaw: 'customYaw',
+  });
 });

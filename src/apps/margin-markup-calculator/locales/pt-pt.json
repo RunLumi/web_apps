@@ -1,0 +1,81 @@
+{
+  "name": "Calculadora de margem e markup",
+  "title": "Calculadora de margem bruta e markup sobre o custo",
+  "summary": "Calcule o lucro bruto, a margem %, o markup % e o preço de venda, consulte os totais do lote e converta markup em margem com uma tabela de referência.",
+  "description": "Margem vs. markup a partir do custo e preço, margem ou markup pretendido, com barra de repartição, totais do lote, tabela e CSV, no seu browser.",
+  "keywords": "calculadora de margem de lucro markup preço de venda como calcular a margem margem bruta custo unitário comércio eletrónico retalho margem vs markup",
+  "steps": [
+    "Escolha um modo de cálculo: Custo e preço para analisar um preço existente, Custo e margem % para atingir uma margem pretendida ou Custo e markup % para acrescentar uma percentagem fixa ao custo.",
+    "Introduza o custo unitário, o segundo valor do modo escolhido e o número de unidades para calcular a receita do lote, o custo total e o lucro bruto total.",
+    "Compare a margem com o markup, veja a barra de repartição da receita e a tabela de conversão e, depois, copie ou transfira o relatório CSV completo."
+  ],
+  "example": "Um produto que custa 60,00 $ e é vendido por 100,00 $ gera 40,00 $ de lucro bruto por unidade. Isto corresponde a uma margem bruta de 40,00% (40 $ ÷ 100 $) face a um markup de 66,67% (40 $ ÷ 60 $). Em 100 unidades, a receita total é de 10 000,00 $, o custo total é de 6000,00 $ e o lucro bruto total é de 4000,00 $.",
+  "faqs": [
+    {
+      "q": "Qual é a diferença entre margem bruta e markup?",
+      "a": "Ambos medem o lucro bruto (preço de venda menos custo), mas dividem-no por bases diferentes. A margem bruta divide o lucro pelo preço de venda (o que fica de cada unidade monetária de receita), enquanto o markup divide o lucro pelo custo (o que acrescentou ao que pagou)."
+    },
+    {
+      "q": "Porque é que a margem bruta nunca pode chegar a 100%?",
+      "a": "Como a margem é o lucro dividido pelo preço de venda, chegar a 100% exigiria um custo nulo. Para qualquer custo positivo, a fórmula preço de venda = custo ÷ (1 − margem) divide por zero com uma margem de 100%, pelo que a margem tem de ficar sempre abaixo de 100%."
+    },
+    {
+      "q": "Como se converte um markup de 50% em margem bruta?",
+      "a": "Use a fórmula margem = markup ÷ (1 + markup). Para um markup de 50% (0,50), obtém-se 0,50 ÷ 1,50 = 33,33% de margem bruta. Por exemplo, um artigo de 60 $ com um markup de 50% é vendido por 90 $ e deixa 30 $ de lucro, ou seja, 33,33% de 90 $."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Dados de preços",
+    "modeLabel": "Modo de cálculo",
+    "modeCostPrice": "Custo e preço",
+    "modeCostMargin": "Custo e margem %",
+    "modeCostMarkup": "Custo e markup %",
+    "costLabel": "Custo unitário",
+    "priceLabel": "Preço de venda",
+    "targetMarginLabel": "Margem bruta pretendida (%)",
+    "targetMarkupLabel": "Markup pretendido (%)",
+    "unitsLabel": "Quantidade (unidades)",
+    "resetDefaults": "Repor predefinições",
+    "resultsHeading": "Margem vs. markup",
+    "statusProfit": "Lucro",
+    "statusLoss": "Prejuízo",
+    "statusBreakEven": "Ponto de equilíbrio",
+    "grossMarginLabel": "Margem de lucro bruta",
+    "markupLabel": "Markup sobre o custo",
+    "sellingPriceLabel": "Preço de venda",
+    "unitCostLabel": "Custo unitário",
+    "grossProfitUnit": "Lucro bruto por unidade",
+    "grossLossUnit": "Prejuízo bruto por unidade",
+    "costShareLabel": "Custo em % da receita",
+    "notApplicable": "N/D",
+    "visualBarLabel": "Repartição da receita (custo vs. lucro)",
+    "costBarSegment": "Custo",
+    "profitBarSegment": "Lucro",
+    "lossBarNote": "O custo é superior ao preço de venda: este artigo é vendido com prejuízo bruto.",
+    "batchHeading": "Totais do lote",
+    "totalRevenue": "Receita total",
+    "totalCost": "Custo total",
+    "totalGrossProfit": "Lucro bruto total",
+    "referenceHeading": "Tabela de conversão",
+    "referenceTabMarkup": "Markup → Margem",
+    "referenceTabMargin": "Margem → Markup",
+    "colMarkup": "Markup em %",
+    "colMargin": "Margem bruta %",
+    "colMultiplier": "Multiplicador",
+    "applyRow": "Aplicar",
+    "csvSectionCalc": "Resumo do cálculo",
+    "csvSectionRefMarkup": "Referência de markup para margem",
+    "csvSectionRefMargin": "Referência de margem para markup",
+    "csvMetric": "Métrica",
+    "csvValue": "Valor",
+    "errorInvalidCost": "Introduza um custo unitário válido, igual ou superior a zero.",
+    "errorCostMustBePositive": "O custo unitário tem de ser superior a 0 para calcular a partir de uma margem ou de um markup pretendido.",
+    "errorInvalidPrice": "Introduza um preço de venda superior a 0.",
+    "errorInvalidMargin": "Introduza uma margem bruta válida (−1000% ou superior).",
+    "errorMarginTooHigh": "A margem de lucro bruta tem de ser estritamente inferior a 100%.",
+    "errorInvalidMarkup": "Introduza um markup válido até 10 000%.",
+    "errorMarkupTooLow": "O markup tem de ser superior a −100% para que o preço de venda se mantenha acima de 0.",
+    "errorInvalidUnits": "Introduza uma quantidade de unidades válida, igual ou superior a zero.",
+    "errorOverflow": "Os resultados são demasiado grandes para serem calculados com segurança. Reduza os valores."
+  }
+}

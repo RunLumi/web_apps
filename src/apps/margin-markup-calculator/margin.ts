@@ -56,8 +56,7 @@ export type MarginResult = {
 };
 
 export type MarginCalculation =
-  | { ok: true; value: MarginResult }
-  | { ok: false; error: MarginErrorCode };
+  { ok: true; value: MarginResult } | { ok: false; error: MarginErrorCode };
 
 export type ReferenceRow = {
   source: 'markup' | 'margin';
@@ -88,59 +87,59 @@ export function markupFromMargin(marginRatio: number): number {
   return marginRatio / (1 - marginRatio);
 }
 
-const REFERENCE_MARKUP_PCTS: readonly number[] = [
-  10,
-  15,
-  20,
-  25,
-  30,
-  100 / 3,
-  40,
-  50,
-  60,
-  75,
-  100,
-];
+const REFERENCE_MARKUP_PCTS: readonly number[] = [10, 15, 20, 25, 30, 100 / 3, 40, 50, 60, 75, 100];
 
-const REFERENCE_MARGIN_PCTS: readonly number[] = [
-  10,
-  15,
-  20,
-  25,
-  30,
-  35,
-  40,
-  45,
-  50,
-  60,
-  75,
-];
+const REFERENCE_MARGIN_PCTS: readonly number[] = [10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 75];
 
-export const MARKUP_REFERENCE_TABLE: readonly ReferenceRow[] = REFERENCE_MARKUP_PCTS.map(
-  (markupPct) => {
-    const markupRatio = markupPct / 100;
-    const marginRatio = marginFromMarkup(markupRatio);
-    return {
-      source: 'markup',
-      markupPct,
-      marginPct: marginRatio * 100,
-      multiplier: 1 + markupRatio,
-    };
-  },
-);
+export const MARKUP_REFERENCE_TABLE: readonly ReferenceRow[] = REFERENCE_MARKUP_PCTS.map((markupPct) => {
+  const markupRatio = markupPct / 100;
+  const marginRatio = marginFromMarkup(markupRatio);
+  return {
+    source: 'markup',
+    markupPct,
+    marginPct: marginRatio * 100,
+    multiplier: 1 + markupRatio,
+  };
+});
 
-export const MARGIN_REFERENCE_TABLE: readonly ReferenceRow[] = REFERENCE_MARGIN_PCTS.map(
-  (marginPct) => {
-    const marginRatio = marginPct / 100;
-    const markupRatio = markupFromMargin(marginRatio);
-    return {
-      source: 'margin',
-      markupPct: markupRatio * 100,
-      marginPct,
-      multiplier: 1 + markupRatio,
-    };
-  },
-);
+export const MARGIN_REFERENCE_TABLE: readonly ReferenceRow[] = REFERENCE_MARGIN_PCTS.map((marginPct) => {
+  const marginRatio = marginPct / 100;
+  const markupRatio = markupFromMargin(marginRatio);
+  return {
+    source: 'margin',
+    markupPct: markupRatio * 100,
+    marginPct,
+    multiplier: 1 + markupRatio,
+  };
+});
+
+export type InputField = 'cost' | 'sellingPrice' | 'targetMarginPct' | 'targetMarkupPct' | 'units';
+
+const ERROR_FIELDS: Record<MarginErrorCode, InputField | null> = {
+  invalidCost: 'cost',
+  costMustBePositive: 'cost',
+  invalidPrice: 'sellingPrice',
+  invalidMargin: 'targetMarginPct',
+  marginTooHigh: 'targetMarginPct',
+  invalidMarkup: 'targetMarkupPct',
+  markupTooLow: 'targetMarkupPct',
+  invalidUnits: 'units',
+  overflow: null,
+};
+
+/** The input an error message is about, or null when no single input is at fault. */
+export function errorField(error: MarginErrorCode): InputField | null {
+  return ERROR_FIELDS[error];
+}
+
+/**
+ * The target value a reference row puts into its input. Eight decimals, because rounding the
+ * one-third markup to two would turn a cost of 6000 into a price of 7999.80 instead of 8000.
+ */
+export function referenceRowInput(row: ReferenceRow): string {
+  const pct = row.source === 'markup' ? row.markupPct : row.marginPct;
+  return String(Number(pct.toFixed(8)));
+}
 
 const EPSILON = 1e-9;
 
@@ -160,11 +159,7 @@ function buildResult(
   const grossMarginPct =
     explicitMarginPct !== undefined ? explicitMarginPct : (grossProfit / sellingPrice) * 100;
   const markupPct =
-    explicitMarkupPct !== undefined
-      ? explicitMarkupPct
-      : cost > 0
-        ? (grossProfit / cost) * 100
-        : null;
+    explicitMarkupPct !== undefined ? explicitMarkupPct : cost > 0 ? (grossProfit / cost) * 100 : null;
 
   const costSharePct = (cost / sellingPrice) * 100;
   const profitSharePct = grossMarginPct;

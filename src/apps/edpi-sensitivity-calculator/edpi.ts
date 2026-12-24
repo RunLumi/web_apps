@@ -37,11 +37,7 @@ export const MAX_YAW = 360;
 export type SensitivityRange = 'veryLow' | 'low' | 'medium' | 'high' | 'veryHigh';
 
 export type EdpiErrorCode =
-  | 'invalidGame'
-  | 'invalidSourceDpi'
-  | 'invalidTargetDpi'
-  | 'invalidSensitivity'
-  | 'invalidCustomYaw';
+  'invalidGame' | 'invalidSourceDpi' | 'invalidTargetDpi' | 'invalidSensitivity' | 'invalidCustomYaw';
 
 export type EdpiInput = {
   game: GameId;
@@ -78,9 +74,7 @@ export type EdpiResult = {
   conversions: ConversionRow[];
 };
 
-export type EdpiCalculation =
-  | { ok: true; data: EdpiResult }
-  | { ok: false; error: EdpiErrorCode };
+export type EdpiCalculation = { ok: true; data: EdpiResult } | { ok: false; error: EdpiErrorCode };
 
 export const DEFAULT_EDPI_INPUT: EdpiInput = {
   game: 'valorant',
@@ -88,6 +82,17 @@ export const DEFAULT_EDPI_INPUT: EdpiInput = {
   sensitivity: 0.35,
   targetDpi: 800,
   customYaw: 0.022,
+};
+
+export type EdpiField = 'game' | 'sourceDpi' | 'sensitivity' | 'targetDpi' | 'customYaw';
+
+/** The form field an error belongs to, so the message can be tied to that control. */
+export const ERROR_FIELD: Readonly<Record<EdpiErrorCode, EdpiField>> = {
+  invalidGame: 'game',
+  invalidSourceDpi: 'sourceDpi',
+  invalidTargetDpi: 'targetDpi',
+  invalidSensitivity: 'sensitivity',
+  invalidCustomYaw: 'customYaw',
 };
 
 export function isGameId(value: string): value is GameId {
@@ -159,15 +164,23 @@ export function calculateEdpi(input: EdpiInput): EdpiCalculation {
   const countsPer360 = 360 / degPerCount;
   const inPer360 = countsPer360 / input.sourceDpi;
   const cmPer360 = inPer360 * CM_PER_INCH;
+  // Values barely above zero overflow to Infinity; blame the smallest factor.
+  if (!Number.isFinite(cmPer360)) {
+    const smallest = Math.min(
+      input.sensitivity,
+      input.sourceDpi,
+      input.game === 'custom' ? sourceYaw : Number.POSITIVE_INFINITY,
+    );
+    if (smallest === input.sensitivity) return { ok: false, error: 'invalidSensitivity' };
+    if (smallest === input.sourceDpi) return { ok: false, error: 'invalidSourceDpi' };
+    return { ok: false, error: 'invalidCustomYaw' };
+  }
+
   const cmPer180 = cmPer360 / 2;
   const padRatio = cmPer360 / STANDARD_PAD_CM;
-  const targetEdpi = convertSensitivity(
-    input.sensitivity,
-    sourceYaw,
-    input.sourceDpi,
-    sourceYaw,
-    input.targetDpi,
-  ) * input.targetDpi;
+  const targetEdpi =
+    convertSensitivity(input.sensitivity, sourceYaw, input.sourceDpi, sourceYaw, input.targetDpi) *
+    input.targetDpi;
 
   const conversions: ConversionRow[] = BUILT_IN_GAME_IDS.map((game) => {
     const yaw = GAME_YAW[game];
@@ -187,6 +200,10 @@ export function calculateEdpi(input: EdpiInput): EdpiCalculation {
       isSource: input.game === game,
     };
   });
+
+  if (conversions.some((row) => !Number.isFinite(row.convertedSensitivity))) {
+    return { ok: false, error: 'invalidTargetDpi' };
+  }
 
   return {
     ok: true,

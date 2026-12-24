@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -6,6 +6,7 @@ import {
   calculateEdpi,
   DEFAULT_EDPI_INPUT,
   DPI_PRESETS,
+  ERROR_FIELD,
   fitsOnPad,
   GAME_IDS,
   MAX_DPI,
@@ -14,6 +15,7 @@ import {
   STANDARD_PAD_CM,
   type BuiltInGameId,
   type EdpiErrorCode,
+  type EdpiField,
   type EdpiInput,
   type GameId,
   type SensitivityRange,
@@ -111,6 +113,11 @@ export default function App({ lang, ui, common }: AppProps) {
     customYaw: form.game === 'custom' ? parseField(form.customYaw) : undefined,
   });
 
+  const errorId = useId();
+  const invalidField = calculation.ok ? null : ERROR_FIELD[calculation.error];
+  const fieldA11y = (field: EdpiField) =>
+    invalidField === field ? { 'aria-invalid': true, 'aria-describedby': errorId } : {};
+
   const handleSourceDpiChange = (value: string) => {
     setForm((prev) => ({
       ...prev,
@@ -139,27 +146,28 @@ export default function App({ lang, ui, common }: AppProps) {
     setForm(toFormState(DEFAULT_EDPI_INPUT));
   };
 
-  const fmtInt = (value: number) =>
-    formatNumber(lang, Math.round(value), { maximumFractionDigits: 0 });
+  const fmtInt = (value: number) => formatNumber(lang, Math.round(value), { maximumFractionDigits: 0 });
   const fmtTwo = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmtFour = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
-  const fmtEdpi = (value: number) =>
-    formatNumber(lang, value, { maximumFractionDigits: 2 });
+  const fmtEdpi = (value: number) => formatNumber(lang, value, { maximumFractionDigits: 2 });
   const fmtYaw = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 3, maximumFractionDigits: 6 });
 
   const result = calculation.ok ? calculation.data : null;
 
   const padFillPercent = result ? Math.min(100, Math.max(2, result.padRatio * 100)) : 0;
-  const pad180Percent = result ? Math.min(100, Math.max(1, (result.cmPer180 / STANDARD_PAD_CM) * 100)) : 0;
+  const pad180Percent = result
+    ? Math.min(100, Math.max(1, (result.cmPer180 / STANDARD_PAD_CM) * 100))
+    : 0;
   const padPercentText = result ? `${fmtInt(result.padRatio * 100)}% ${ui.padPercentLabel}` : '';
 
   const summaryText = result
     ? [
         ui.summaryTitle,
         `${ui.gameLabel}: ${getGameLabel(ui, result.game)}`,
+        ...(result.game === 'custom' ? [`${ui.customYawLabel}: ${fmtYaw(result.sourceYaw)}`] : []),
         `${ui.sourceDpiLabel}: ${fmtInt(result.sourceDpi)} ${ui.unitDpi}`,
         `${ui.sensitivityLabel}: ${fmtFour(result.sensitivity)}`,
         `${ui.edpiLabel}: ${fmtEdpi(result.edpi)}`,
@@ -203,6 +211,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_YAW}
               step="any"
               value={form.customYaw}
+              {...fieldA11y('customYaw')}
               onChange={(e) => setForm((prev) => ({ ...prev, customYaw: e.target.value }))}
             />
             <span className="meta">{ui.customYawHint}</span>
@@ -218,6 +227,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_DPI}
               step="any"
               value={form.sourceDpi}
+              {...fieldA11y('sourceDpi')}
               onChange={(e) => handleSourceDpiChange(e.target.value)}
             />
           </label>
@@ -229,6 +239,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_SENSITIVITY}
               step="any"
               value={form.sensitivity}
+              {...fieldA11y('sensitivity')}
               onChange={(e) => setForm((prev) => ({ ...prev, sensitivity: e.target.value }))}
             />
           </label>
@@ -263,6 +274,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_DPI}
               step="any"
               value={form.targetDpi}
+              {...fieldA11y('targetDpi')}
               onChange={(e) => handleTargetDpiChange(e.target.value)}
             />
           </label>
@@ -346,7 +358,15 @@ export default function App({ lang, ui, common }: AppProps) {
                 aria-label={`${ui.padVisualHeading}: ${fmtTwo(result.cmPer360)} ${ui.unitCm} / ${STANDARD_PAD_CM} ${ui.unitCm}`}
               >
                 <rect x="0" y="2" width="100" height="12" rx="3" fill="currentColor" opacity="0.14" />
-                <rect x="0" y="2" width={padFillPercent} height="12" rx="3" fill="currentColor" opacity="0.85" />
+                <rect
+                  x="0"
+                  y="2"
+                  width={padFillPercent}
+                  height="12"
+                  rx="3"
+                  fill="currentColor"
+                  opacity="0.85"
+                />
                 <line
                   x1={pad180Percent}
                   y1="0"
@@ -358,8 +378,12 @@ export default function App({ lang, ui, common }: AppProps) {
                 />
               </svg>
               <div className="row">
-                <span className="meta" dir="ltr">{ui.padStartLabel}</span>
-                <span className="meta" dir="ltr">{ui.padReferenceLabel}</span>
+                <span className="meta" dir="ltr">
+                  {ui.padStartLabel}
+                </span>
+                <span className="meta" dir="ltr">
+                  {ui.padReferenceLabel}
+                </span>
               </div>
               <span className="meta">
                 {fitsOnPad(result.cmPer360) ? ui.padFitsNote : ui.padExceedsNote}
@@ -384,9 +408,7 @@ export default function App({ lang, ui, common }: AppProps) {
                       <tr key={row.game}>
                         <td>
                           {row.isSource ? (
-                            <strong>
-                              {`${getBuiltInGameLabel(ui, row.game)} (${ui.sourceBadge})`}
-                            </strong>
+                            <strong>{`${getBuiltInGameLabel(ui, row.game)} (${ui.sourceBadge})`}</strong>
                           ) : (
                             getBuiltInGameLabel(ui, row.game)
                           )}
@@ -412,7 +434,9 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
           </div>
         ) : !calculation.ok ? (
-          <p role="alert">{getErrorMessage(ui, calculation.error)}</p>
+          <p id={errorId} role="alert">
+            {getErrorMessage(ui, calculation.error)}
+          </p>
         ) : null}
       </div>
     </div>

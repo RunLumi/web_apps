@@ -1,15 +1,11 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   AUDIO_FORMATS,
-  BINARY_GIB,
-  BINARY_MIB,
   BIT_DEPTHS,
   CHANNEL_OPTIONS,
-  DECIMAL_GB,
-  DECIMAL_MB,
   DEFAULT_AUDIO_STATE,
   MAX_FILE_COUNT,
   SAMPLE_RATES,
@@ -21,6 +17,8 @@ import {
   getDefaultBitrate,
   getMaxStorageValue,
   isPcmOrLossless,
+  pickSizeUnit,
+  pickTransferUnit,
   type AudioFormat,
   type BitDepth,
   type ChannelCount,
@@ -142,6 +140,7 @@ function getErrorMessage(code: ValidationErrorCode, ui: Record<string, string>):
 
 export default function App({ lang, ui, common }: AppProps) {
   const [form, setForm] = useState<FormState>(() => makeDefaultForm());
+  const errorId = useId();
 
   const handleFormatChange = (nextFormat: AudioFormat) => {
     setForm((prev) => {
@@ -187,8 +186,7 @@ export default function App({ lang, ui, common }: AppProps) {
           fileCount: fileCountNum,
         });
 
-  const fmtInt = (value: number) =>
-    formatNumber(lang, Math.round(value), { maximumFractionDigits: 0 });
+  const fmtInt = (value: number) => formatNumber(lang, Math.round(value), { maximumFractionDigits: 0 });
   const fmtOne = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const fmtTwo = (value: number) =>
@@ -197,28 +195,32 @@ export default function App({ lang, ui, common }: AppProps) {
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
   const formatDecimal = (bytes: number) => {
-    if (bytes >= DECIMAL_GB) {
-      return `${fmtTwo(bytes / DECIMAL_GB)} ${ui.unitGB}`;
-    }
-    return `${fmtTwo(bytes / DECIMAL_MB)} ${ui.unitMB}`;
+    const size = pickSizeUnit(bytes, 'decimal');
+    return `${fmtTwo(size.value)} ${size.isGiga ? ui.unitGB : ui.unitMB}`;
   };
 
   const formatBinary = (bytes: number) => {
-    if (bytes >= BINARY_GIB) {
-      return `${fmtTwo(bytes / BINARY_GIB)} ${ui.unitGiB}`;
-    }
-    return `${fmtTwo(bytes / BINARY_MIB)} ${ui.unitMiB}`;
+    const size = pickSizeUnit(bytes, 'binary');
+    return `${fmtTwo(size.value)} ${size.isGiga ? ui.unitGiB : ui.unitMiB}`;
   };
 
   const formatTransferTime = (seconds: number) => {
-    if (seconds < 60) {
+    const unit = pickTransferUnit(seconds);
+    if (unit === 'sec') {
       return `${fmtOne(seconds)} ${ui.unitSec}`;
     }
-    if (seconds < 3600) {
+    if (unit === 'min') {
       return `${fmtOne(seconds / 60)} ${ui.unitMin}`;
     }
     return formatDuration(seconds);
   };
+
+  // Point assistive technology from the rejected field to the visible error message.
+  const invalidProps = (...codes: ValidationErrorCode[]) =>
+    !estimateResult.ok && codes.includes(estimateResult.error)
+      ? { 'aria-invalid': true, 'aria-describedby': errorId }
+      : {};
+  const durationCodes: ValidationErrorCode[] = ['invalidDuration', 'durationZero', 'durationTooLong'];
 
   const presetLabels = getPresetLabels(ui);
   const allowedBitrates = getAllowedBitrates(form.format);
@@ -310,6 +312,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   step={1}
                   inputMode="numeric"
                   value={form.hours}
+                  {...invalidProps(...durationCodes)}
                   onChange={(e) => setForm((prev) => ({ ...prev, hours: e.target.value }))}
                 />
               </label>
@@ -322,6 +325,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   step={1}
                   inputMode="numeric"
                   value={form.minutes}
+                  {...invalidProps(...durationCodes)}
                   onChange={(e) => setForm((prev) => ({ ...prev, minutes: e.target.value }))}
                 />
               </label>
@@ -335,6 +339,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 step={1}
                 inputMode="numeric"
                 value={form.seconds}
+                {...invalidProps(...durationCodes)}
                 onChange={(e) => setForm((prev) => ({ ...prev, seconds: e.target.value }))}
               />
             </label>
@@ -350,6 +355,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 step="any"
                 inputMode="decimal"
                 value={form.storageValue}
+                {...invalidProps('invalidStorage', 'storageTooLarge')}
                 onChange={(e) => setForm((prev) => ({ ...prev, storageValue: e.target.value }))}
               />
             </label>
@@ -448,9 +454,7 @@ export default function App({ lang, ui, common }: AppProps) {
             {ui.bitrateLabel}
             <select
               value={form.bitrateKbps}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, bitrateKbps: Number(e.target.value) }))
-              }
+              onChange={(e) => setForm((prev) => ({ ...prev, bitrateKbps: Number(e.target.value) }))}
             >
               {allowedBitrates.map((kbps) => (
                 <option key={kbps} value={kbps}>
@@ -470,6 +474,7 @@ export default function App({ lang, ui, common }: AppProps) {
             step={1}
             inputMode="numeric"
             value={form.fileCount}
+            {...invalidProps('invalidFileCount')}
             onChange={(e) => setForm((prev) => ({ ...prev, fileCount: e.target.value }))}
           />
         </label>
@@ -689,16 +694,13 @@ export default function App({ lang, ui, common }: AppProps) {
               <Copy common={common} text={summaryText}>
                 {ui.copySummaryLabel}
               </Copy>
-              <Download
-                common={common}
-                text={csvText}
-                name="audio-comparison.csv"
-                type="text/csv"
-              />
+              <Download common={common} text={csvText} name="audio-comparison.csv" type="text/csv" />
             </div>
           </div>
         ) : (
-          <p role="alert">{getErrorMessage(estimateResult.error, ui)}</p>
+          <p id={errorId} role="alert">
+            {getErrorMessage(estimateResult.error, ui)}
+          </p>
         )}
       </div>
     </div>

@@ -10,6 +10,7 @@ import {
   DEFAULT_LIST_B,
   formatOutput,
   ListComparatorError,
+  nextTabIndex,
   type CompareResult,
   type ConcreteDelimiter,
   type DelimiterMode,
@@ -85,8 +86,9 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const localeCode = getLocale(lang).code;
 
-  const { result, errorKey } = useMemo<{
+  const { result, errorKey, errorList } = useMemo<{
     result?: CompareResult;
+    errorList?: 'A' | 'B';
     errorKey?: 'errorCharsLimit' | 'errorItemsLimit';
   }>(() => {
     try {
@@ -104,6 +106,7 @@ export default function App({ lang, ui, common }: AppProps) {
       if (err instanceof ListComparatorError) {
         return {
           errorKey: err.code === 'CHARS_LIMIT' ? 'errorCharsLimit' : 'errorItemsLimit',
+          errorList: err.list,
         };
       }
       return { errorKey: 'errorCharsLimit' };
@@ -195,6 +198,8 @@ export default function App({ lang, ui, common }: AppProps) {
           <textarea
             id="list-a-input"
             aria-label={ui.listALabel}
+            aria-invalid={errorList === 'A' || undefined}
+            aria-describedby={errorList === 'A' ? 'list-compare-error' : undefined}
             dir="ltr"
             spellCheck={false}
             rows={8}
@@ -225,6 +230,8 @@ export default function App({ lang, ui, common }: AppProps) {
           <textarea
             id="list-b-input"
             aria-label={ui.listBLabel}
+            aria-invalid={errorList === 'B' || undefined}
+            aria-describedby={errorList === 'B' ? 'list-compare-error' : undefined}
             dir="ltr"
             spellCheck={false}
             rows={8}
@@ -328,7 +335,9 @@ export default function App({ lang, ui, common }: AppProps) {
 
         <div aria-live="polite">
           {errorKey ? (
-            <p role="alert">{ui[errorKey]}</p>
+            <p role="alert" id="list-compare-error">
+              {ui[errorKey]}
+            </p>
           ) : (
             <div
               style={{
@@ -363,20 +372,31 @@ export default function App({ lang, ui, common }: AppProps) {
 
         {result && !errorKey && (result.duplicatesA > 0 || result.duplicatesB > 0) && (
           <p className="meta">
-            {ui.duplicatesSummaryA}: {formatNumber(lang, result.duplicatesA)} ·{' '}
-            {ui.duplicatesSummaryB}: {formatNumber(lang, result.duplicatesB)}
+            {ui.duplicatesSummaryA}: {formatNumber(lang, result.duplicatesA)} · {ui.duplicatesSummaryB}:{' '}
+            {formatNumber(lang, result.duplicatesB)}
           </p>
         )}
 
         <div className="actions" role="tablist" aria-label={ui.outputHeading}>
-          {tabs.map((tab) => {
+          {tabs.map((tab, index) => {
             const isSelected = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
                 role="tab"
+                id={`list-tab-${tab.id}`}
                 aria-selected={isSelected}
+                aria-controls="list-compare-panel"
+                tabIndex={isSelected ? 0 : -1}
+                onKeyDown={(e) => {
+                  const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+                  const next = nextTabIndex(index, e.key, tabs.length, rtl);
+                  if (next === null) return;
+                  e.preventDefault();
+                  setActiveTab(tabs[next].id);
+                  document.getElementById(`list-tab-${tabs[next].id}`)?.focus();
+                }}
                 className={isSelected ? 'btn primary' : 'btn'}
                 onClick={() => setActiveTab(tab.id)}
               >
@@ -386,15 +406,22 @@ export default function App({ lang, ui, common }: AppProps) {
           })}
         </div>
 
-        {!errorKey && bothEmpty ? (
-          <p className="meta">{ui.emptyPrompt}</p>
-        ) : !errorKey && activeItems.length === 0 ? (
-          <p className="meta">{ui.emptyResult}</p>
-        ) : (
-          <pre className="output" dir="ltr" role="tabpanel">
-            {formattedOutput}
-          </pre>
-        )}
+        <div
+          role="tabpanel"
+          id="list-compare-panel"
+          aria-labelledby={`list-tab-${activeTab}`}
+          tabIndex={0}
+        >
+          {errorKey ? null : bothEmpty ? (
+            <p className="meta">{ui.emptyPrompt}</p>
+          ) : activeItems.length === 0 ? (
+            <p className="meta">{ui.emptyResult}</p>
+          ) : (
+            <pre className="output" dir="ltr">
+              {formattedOutput}
+            </pre>
+          )}
+        </div>
 
         <div className="actions">
           <Copy common={common} text={formattedOutput} />
@@ -405,7 +432,8 @@ export default function App({ lang, ui, common }: AppProps) {
           />
           <Download
             common={common}
-            text={csvReport}
+            // The byte order mark makes spreadsheet apps read accented and CJK items as UTF-8.
+            text={csvReport ? '\ufeff' + csvReport : ''}
             name="list-comparison-report.csv"
             type="text/csv"
           />

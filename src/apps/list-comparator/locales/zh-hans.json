@@ -1,0 +1,83 @@
+{
+  "name": "两个列表对比",
+  "title": "两个列表在线对比：交集、并集与差集",
+  "summary": "找出共同项、各列表独有项、合并后的并集、对称差集以及 Jaccard 相似度。",
+  "description": "在浏览器中对比列表 A 和 B。按换行、逗号、分号或制表符拆分，删除重复项、排序、查看集合统计，并导出 TXT 或 CSV。",
+  "keywords": "两个列表对比 列表比较 找不同 交集 并集 差集 对称差集 去重 csv jaccard 相似度",
+  "steps": [
+    "将条目分别粘贴到列表 A 和列表 B，然后选择分隔符（换行、逗号、分号、制表符或自动识别）。",
+    "调整匹配和排序选项，例如去除首尾空格、忽略空行、区分大小写以及输出顺序。",
+    "在结果标签页（仅在 A、仅在 B、两者都有、并集、对称差集）之间切换，然后复制结果或下载 TXT/CSV 文件。"
+  ],
+  "example": "将列表 A（apple、banana、cherry、date、banana）与列表 B（banana、cherry、elderberry、fig）进行对比，会删除 A 中的 1 个重复项（banana），结果为：两者都有 2 项（banana、cherry），仅在 A 有 2 项（apple、date），仅在 B 有 2 项（elderberry、fig），并集 6 项，对称差集 4 项，Jaccard 相似度 33.3%（2 ÷ 6）。",
+  "faqs": [
+    {
+      "q": "交集、并集、差集和对称差集分别是什么意思？",
+      "a": "两者都有（A ∩ B）显示两个列表中都出现的项。仅在 A（A − B）和仅在 B（B − A）显示只属于某一侧的项。并集（A ∪ B）合并两个列表中的所有唯一项。对称差集（A △ B）保留出现在任一列表但不同时出现在两个列表中的项。Jaccard 相似度按 |A ∩ B| ÷ |A ∪ B| 衡量重叠程度。"
+    },
+    {
+      "q": "重复项和字母大小写如何处理？",
+      "a": "每个列表内的重复项会自动删除，并计入汇总。关闭区分大小写后，\"Apple\" 和 \"apple\" 这样的值会视为相同，并保留最先出现的那一项的大小写写法。"
+    },
+    {
+      "q": "我的列表会被上传或保存到某处吗？",
+      "a": "不会。解析、对比、排序和 CSV 导出的每一步都在浏览器内存中完成。本工具不会发送或存储您的列表，因此敏感的邮件列表、客户 ID 或 SKU 目录都能保持私密。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "输入列表",
+    "listALabel": "列表 A",
+    "listBLabel": "列表 B",
+    "listAPlaceholder": "粘贴列表 A 的条目…",
+    "listBPlaceholder": "粘贴列表 B 的条目…",
+    "swapLists": "交换 A ↔ B",
+    "clearA": "清空 A",
+    "clearB": "清空 B",
+    "loadExample": "载入示例",
+    "delimiterLabel": "输入分隔符",
+    "delimiterNewline": "换行",
+    "delimiterComma": "逗号 (,)",
+    "delimiterSemicolon": "分号 (;)",
+    "delimiterTab": "制表符",
+    "delimiterAuto": "自动识别",
+    "trimItems": "去除首尾空格",
+    "ignoreEmpty": "忽略空行",
+    "caseSensitive": "区分大小写",
+    "sortLabel": "结果排序",
+    "sortNone": "原始顺序",
+    "sortAsc": "按字母（A → Z）",
+    "sortDesc": "倒序（Z → A）",
+    "sortNumeric": "按数值（从小到大）",
+    "outputHeading": "对比结果",
+    "outputFormatLabel": "输出分隔符",
+    "formatNewline": "每行一项",
+    "formatComma": "逗号分隔",
+    "formatSemicolon": "分号分隔",
+    "tabOnlyA": "仅在 A",
+    "tabOnlyB": "仅在 B",
+    "tabBoth": "两者都有（A ∩ B）",
+    "tabUnion": "并集（A ∪ B）",
+    "tabSymmetricDiff": "对称差集",
+    "statOnlyA": "仅在 A",
+    "statOnlyB": "仅在 B",
+    "statBoth": "两者都有",
+    "statUnion": "并集",
+    "statJaccard": "Jaccard 系数",
+    "duplicatesSummaryA": "A 中删除的重复项",
+    "duplicatesSummaryB": "B 中删除的重复项",
+    "uniqueCountLabel": "个唯一项",
+    "duplicatesRemovedLabel": "个重复项已删除",
+    "detectedDelimiterLabel": "识别结果",
+    "emptyResult": "此类别中没有匹配的项。",
+    "emptyPrompt": "在列表 A 和列表 B 中输入条目即可对比。",
+    "errorCharsLimit": "某个列表超过了 1,000,000 个字符的上限。",
+    "errorItemsLimit": "某个列表超过了 100,000 项的上限。",
+    "csvCategoryHeader": "类别",
+    "csvItemHeader": "条目",
+    "csvOnlyA": "仅在 A",
+    "csvOnlyB": "仅在 B",
+    "csvBoth": "两者都有",
+    "csvUnion": "并集",
+    "csvSymmetricDiff": "对称差集"
+  }
+}
