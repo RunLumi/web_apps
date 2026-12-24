@@ -8,7 +8,11 @@ import {
   calculateBtu,
   convertDimension,
   DEFAULT_BTU_INPUT,
+  invalidBtuFields,
   lookupBaseBtu,
+  MAX_CEILING_HEIGHT,
+  MAX_DIMENSION,
+  MAX_OCCUPANTS,
   METERS_PER_FOOT,
   roundUpStandardBtu,
   type BtuInput,
@@ -192,6 +196,89 @@ test('a 2.44 m ceiling counts as standard height and a taller one is adjusted', 
   assert.equal(calculateBtu({ ...metric, ceilingHeight: 2.44 })?.totalBtu, 7000);
   const taller = calculateBtu({ ...metric, ceilingHeight: 2.45 });
   assert.ok(taller && taller.heightFactor > 1 && taller.totalBtu > 7000);
+});
+
+test('switching units back and forth returns each typed dimension unchanged', () => {
+  // Four-decimal rounding drifted: 12.34 ft came back as 12.3399 ft after one round trip.
+  for (const raw of ['12.34', '4.56', '8.01', '0.5', '99.99', '250.75', '1000']) {
+    const metres = convertDimension(raw, METERS_PER_FOOT);
+    assert.equal(convertDimension(metres, 1 / METERS_PER_FOOT), raw, `feet round trip of ${raw}`);
+  }
+  for (const raw of ['3.76', '4.56', '2.44', '27.5', '304.8']) {
+    const feet = convertDimension(raw, 1 / METERS_PER_FOOT);
+    assert.equal(convertDimension(feet, METERS_PER_FOOT), raw, `metre round trip of ${raw}`);
+  }
+  // The 2.44 m standard-height limit still holds after a trip through feet.
+  const feetBack = convertDimension('2.44', 1 / METERS_PER_FOOT);
+  const ceilingBack = Number(convertDimension(feetBack, METERS_PER_FOOT));
+  const res = calculateBtu({
+    ...DEFAULT_BTU_INPUT,
+    units: 'metric',
+    length: 4.572,
+    width: 6.096,
+    ceilingHeight: ceilingBack,
+  });
+  assert.equal(res?.heightFactor, 1);
+});
+
+test('invalidBtuFields names only the blocking fields', () => {
+  assert.deepEqual(invalidBtuFields(DEFAULT_BTU_INPUT), []);
+  // The maximums themselves are accepted.
+  const atMaximum = {
+    ...DEFAULT_BTU_INPUT,
+    length: MAX_DIMENSION,
+    width: MAX_DIMENSION,
+    ceilingHeight: MAX_CEILING_HEIGHT,
+    occupants: MAX_OCCUPANTS,
+  };
+  assert.deepEqual(invalidBtuFields(atMaximum), []);
+  // One step past a bound, or a zero ceiling, is flagged on that field only.
+  const pastLength = { ...DEFAULT_BTU_INPUT, length: MAX_DIMENSION + 0.01 };
+  assert.deepEqual(invalidBtuFields(pastLength), ['length']);
+  assert.deepEqual(invalidBtuFields({ ...DEFAULT_BTU_INPUT, ceilingHeight: 0 }), ['ceilingHeight']);
+  const pastOccupants = { ...DEFAULT_BTU_INPUT, occupants: MAX_OCCUPANTS + 1 };
+  assert.deepEqual(invalidBtuFields(pastOccupants), ['occupants']);
+  // Empty text reaches the logic as NaN; several bad fields come back in form order.
+  const several = { ...DEFAULT_BTU_INPUT, length: Number.NaN, width: -2, occupants: 2.5 };
+  assert.deepEqual(invalidBtuFields(several), ['length', 'width', 'occupants']);
+});
+
+test('calculateBtu and invalidBtuFields agree on validity', () => {
+  const patches: Partial<BtuInput>[] = [
+    {},
+    { length: MAX_DIMENSION },
+    { occupants: MAX_OCCUPANTS },
+    { length: 0 },
+    { width: -1 },
+    { ceilingHeight: MAX_CEILING_HEIGHT + 0.5 },
+    { occupants: 1.5 },
+    { sun: 'sunny' },
+  ];
+  for (const patch of patches) {
+    const input = { ...DEFAULT_BTU_INPUT, ...patch };
+    const blocked = calculateBtu(input) === null;
+    assert.equal(blocked, invalidBtuFields(input).length > 0, JSON.stringify(patch));
+  }
+});
+
+test('each numeric input links to its own error state', () => {
+  const app = readFileSync(new URL('../src/apps/ac-btu-calculator/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /const invalidFields = invalidBtuFields\(input\);/);
+  assert.match(app, /'aria-invalid': invalidFields\.includes\(field\),/);
+  assert.match(app, /'aria-describedby': invalidFields\.includes\(field\) \? errorId : undefined,/);
+  assert.match(app, /<p role="alert" id=\{errorId\}>\s*\{ui\.errorInvalid\}\s*<\/p>/);
+  for (const field of ['length', 'width', 'ceilingHeight', 'occupants']) {
+    assert.match(app, new RegExp(`\\{\\.\\.\\.fieldState\\('${field}'\\)\\}`));
+  }
+});
+
+test('only the recommended size is live; table headers have scope', () => {
+  const app = readFileSync(new URL('../src/apps/ac-btu-calculator/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /<span className="stat" dir="ltr" aria-live="polite">/);
+  assert.doesNotMatch(app, /<div className="stack" aria-live="polite">/);
+  for (const key of ['colFactor', 'colAdjustment']) {
+    assert.match(app, new RegExp(`<th scope="col">\\{ui\\.${key}\\}</th>`));
+  }
 });
 
 test('every locale keeps titles within 60 and descriptions within 155 characters', () => {

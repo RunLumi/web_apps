@@ -12,6 +12,7 @@ import {
   PLATFORM_PRESETS,
   type PlatformPreset,
   type PodInput,
+  roundUpToCent,
 } from './pod';
 
 type FormState = Record<keyof PodInput, string>;
@@ -313,11 +314,11 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
             <div className="row">
               <span className="meta">{ui.roi}</span>
-              <strong dir="ltr">{formatPct(result.roiPct)}</strong>
+              <strong dir="ltr">{result.roiPct === null ? '—' : formatPct(result.roiPct)}</strong>
             </div>
             <div className="row">
               <span className="meta">{ui.breakEvenPrice}</span>
-              <strong dir="ltr">{formatMoney(result.breakEvenPrice)}</strong>
+              <strong dir="ltr">{formatMoney(roundUpToCent(result.breakEvenPrice))}</strong>
             </div>
             <div className="row">
               <span className="meta">{ui.monthlyRevenue}</span>

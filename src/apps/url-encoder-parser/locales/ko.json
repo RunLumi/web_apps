@@ -1,0 +1,64 @@
+{
+  "name": "URL 인코더 & 쿼리 파서",
+  "title": "URL 퍼센트 인코더, 디코더 및 쿼리 문자열 파서",
+  "summary": "텍스트를 퍼센트 인코딩하거나 디코딩하고, URL 쿼리 매개변수를 브라우저에서 확인하거나 편집합니다.",
+  "description": "URL 구성 요소와 전체 URI를 인코딩하거나 디코딩하고, URL을 구성 요소로 나누어 쿼리 매개변수를 브라우저에서 편집합니다. 선택하면 + 기호를 공백으로 디코딩할 수 있습니다.",
+  "keywords": "url 인코더 디코더 퍼센트 인코딩 percent encoding encodeURIComponent encodeURI 쿼리 문자열 파서 매개변수 uri",
+  "steps": [
+    "인코딩 / 디코딩을 선택해 일반 텍스트나 퍼센트 인코딩된 문자열을 변환하거나, URL 분석 및 편집을 선택해 전체 웹 주소를 살펴보세요.",
+    "매개변수 값에는 encodeURIComponent를, 전체 주소에는 encodeURI를 고르고, 폼 형식 쿼리를 다룰 때는 + 기호를 공백으로 디코딩하는 옵션을 켜세요.",
+    "디코딩된 결과를 확인하거나 중복 키를 포함해 쿼리 매개변수를 추가, 편집, 삭제한 뒤 다시 만든 URL을 복사하세요."
+  ],
+  "example": "https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview 주소를 분석하면 프로토콜 https:, 호스트 runlumi.app, 경로 /webapps/json-to-csv, 프래그먼트 #preview, 디코딩된 매개변수 lang=vi, q=chào bạn, tag=csv로 나뉩니다. 다시 만들면 ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv가 됩니다.",
+  "faqs": [
+    {
+      "q": "encodeURIComponent와 encodeURI는 언제 나눠서 써야 하나요?",
+      "a": "단일 쿼리 값이나 경로 세그먼트에는 encodeURIComponent를 쓰세요. 그래야 &, =, ?, /, # 같은 예약 문자가 안전하게 인코딩됩니다. 구분 기호를 그대로 두고 싶은 완전한 URL에는 encodeURI를 쓰면 됩니다."
+    },
+    {
+      "q": "디코딩할 때 잘못된 시퀀스 오류가 나타나는 이유는 무엇인가요?",
+      "a": "퍼센트 인코딩에서는 모든 %가 두 개의 16진수 숫자를 뒤따라야 하며, 그 숫자들이 유효한 UTF-8 바이트를 이뤄야 합니다. 예를 들어 à는 %C3%A0입니다. 단독 %나 %E1%BA처럼 잘린 시퀀스는 안전하게 디코딩할 수 없습니다."
+    },
+    {
+      "q": "편집할 때 중복된 쿼리 키가 유지되나요?",
+      "a": "네. 매개변수는 일반 객체가 아니라 순서가 있는 키-값 목록으로 저장되므로, tag=csv&tag=web처럼 반복되는 키는 URL을 확인, 편집, 다시 만드는 동안 그대로 유지됩니다."
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "인코딩 / 디코딩",
+    "modeParseUrl": "URL 분석 및 편집",
+    "inputLabel": "입력 텍스트 또는 URL",
+    "inputPlaceholder": "텍스트나 전체 URL을 붙여넣으세요(https://...)",
+    "clear": "지우기",
+    "loadExample": "예시 불러오기",
+    "scopeLabel": "인코딩 범위",
+    "scopeComponent": "구성 요소(encodeURIComponent)",
+    "scopeUri": "전체 URI(encodeURI)",
+    "plusAsSpace": "+ 기호를 공백으로 디코딩",
+    "encodedHeading": "인코딩 결과",
+    "decodedHeading": "디코딩 결과",
+    "partsHeading": "URL 구성 요소",
+    "partLabel": "항목",
+    "valueLabel": "값",
+    "protocol": "프로토콜",
+    "host": "호스트",
+    "pathname": "경로",
+    "hash": "프래그먼트",
+    "none": "(비어 있음)",
+    "paramsHeading": "쿼리 매개변수",
+    "paramKeyLabel": "매개변수 키",
+    "paramValueLabel": "매개변수 값",
+    "paramKeyPlaceholder": "키",
+    "paramValuePlaceholder": "값",
+    "addParam": "매개변수 추가",
+    "removeParam": "삭제",
+    "noParams": "아직 쿼리 매개변수가 없습니다.",
+    "rebuiltHeading": "다시 만든 URL",
+    "charCount": "자",
+    "emptyPrompt": "위에 전체 URL이나 텍스트를 붙여넣어 시작하세요.",
+    "errorLimit": "입력이 200,000자 제한을 넘었습니다.",
+    "errorMalformed": "잘못된 퍼센트 인코딩이 있습니다. 단독 % 기호나 불완전한 UTF-8 시퀀스가 있는지 확인하세요.",
+    "errorInvalidUrl": "올바르지 않은 URL입니다. https://example.com/page?x=1 같은 전체 주소나 example.com/page 같은 호스트를 입력하세요.",
+    "schemeAssumedNote": "프로토콜을 입력하지 않아 이 주소를 분석할 때 https://를 사용했습니다."
+  }
+}

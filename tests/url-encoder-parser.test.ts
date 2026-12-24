@@ -52,17 +52,17 @@ test('parseUrlString matches worked example and preserves duplicate keys', () =>
     search: '?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv',
     hash: '#preview',
     params: [
-      { key: 'lang', value: 'vi' },
-      { key: 'q', value: 'chào bạn' },
-      { key: 'tag', value: 'csv' },
+      { key: 'lang', value: 'vi', segment: 'lang=vi' },
+      { key: 'q', value: 'chào bạn', segment: 'q=ch%C3%A0o%20b%E1%BA%A1n' },
+      { key: 'tag', value: 'csv', segment: 'tag=csv' },
     ],
   });
 
   const duplicateParsed = parseUrlString('https://example.com/search?tag=csv&tag=web&tag=json');
   assert.deepEqual(duplicateParsed?.params, [
-    { key: 'tag', value: 'csv' },
-    { key: 'tag', value: 'web' },
-    { key: 'tag', value: 'json' },
+    { key: 'tag', value: 'csv', segment: 'tag=csv' },
+    { key: 'tag', value: 'web', segment: 'tag=web' },
+    { key: 'tag', value: 'json', segment: 'tag=json' },
   ]);
 
   assert.equal(parseUrlString('not a valid url'), null);
@@ -122,7 +122,7 @@ test('parseUrlString and rebuildUrl accept typed hosts and keep real schemes int
   const typed = parseUrlString('runlumi.app/webapps/json-to-csv?lang=vi');
   assert.equal(typed?.origin, 'https://runlumi.app');
   assert.equal(typed?.pathname, '/webapps/json-to-csv');
-  assert.deepEqual(typed?.params, [{ key: 'lang', value: 'vi' }]);
+  assert.deepEqual(typed?.params, [{ key: 'lang', value: 'vi', segment: 'lang=vi' }]);
 
   const withPort = parseUrlString('localhost:3000/api?q=1');
   assert.equal(withPort?.protocol, 'https:');
@@ -146,6 +146,58 @@ test('hasMalformedQuery flags query escapes that parsing would silently rewrite'
   }
   assert.equal(hasMalformedQuery('not a url ?q=%ZZ'), false);
   assert.equal(hasMalformedQuery(''), false);
+});
+
+test('rebuildUrl keeps untouched query parameters exactly as typed', () => {
+  const url = 'https://example.com/search?q=c++&flag&a=1=2&tag=csv&tag=web#top';
+  const parsed = parseUrlString(url);
+  assert.ok(parsed);
+  // Valid case: nothing edited, so a literal plus, a bare key and an "=" inside a value survive.
+  assert.equal(rebuildUrl(url, parsed.params), url);
+  // Boundary: changing one value re-encodes only that parameter.
+  const oneEdit = parsed.params.map((p) =>
+    p.key === 'tag' && p.value === 'web' ? { ...p, value: 'json' } : p,
+  );
+  assert.equal(
+    rebuildUrl(url, oneEdit),
+    'https://example.com/search?q=c++&flag&a=1=2&tag=csv&tag=json#top',
+  );
+  // Failure path: a value that no longer matches its typed text is encoded from the value.
+  const plusEdited = parsed.params.map((p) => (p.key === 'q' ? { ...p, value: 'c+ d' } : p));
+  assert.equal(
+    rebuildUrl(url, plusEdited),
+    'https://example.com/search?q=c%2B%20d&flag&a=1=2&tag=csv&tag=web#top',
+  );
+});
+
+test('buildQueryString reuses a typed segment only while it still decodes to the same pair', () => {
+  assert.equal(buildQueryString([{ key: 'q', value: 'c +', segment: 'q=c+%2B' }]), '?q=c+%2B');
+  assert.equal(buildQueryString([{ key: 'q', value: 'c  ', segment: 'q=c+%2B' }]), '?q=c%20%20');
+  // A segment that would read back as two pairs is never copied, so no stray "&" is written.
+  assert.equal(buildQueryString([{ key: 'a', value: '1', segment: 'a=1&' }]), '?a=1');
+  // A key that starts with "?" is still reused as typed, and encoded once its value changes.
+  assert.equal(buildQueryString([{ key: '?a', value: '1', segment: '?a=1' }]), '??a=1');
+  assert.equal(buildQueryString([{ key: '?a', value: '2', segment: '?a=1' }]), '?%3Fa=2');
+});
+
+test('empty values stay bare until they are given a value', () => {
+  assert.equal(buildQueryString([{ key: 'flag', value: '', segment: 'flag' }]), '?flag');
+  assert.equal(buildQueryString([{ key: 'flag', value: 'on', segment: 'flag' }]), '?flag=on');
+  assert.equal(buildQueryString([{ key: 'flag', value: '' }]), '?flag=');
+});
+
+test('parameter rows and their remove buttons have distinct names for assistive technology', () => {
+  const app = readFileSync(new URL('../src/apps/url-encoder-parser/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /aria-label=\{`\$\{ui\.paramKeyLabel\} \$\{index \+ 1\}`\}/);
+  assert.match(app, /aria-label=\{`\$\{ui\.paramValueLabel\} \$\{index \+ 1\}`\}/);
+  assert.match(app, /aria-label=\{`\$\{ui\.removeParam\} \$\{index \+ 1\}`\}/);
+});
+
+test('results are not an aria-live region, so typing does not re-announce large outputs', () => {
+  // Outputs can reach 200,000 characters and change on every keystroke. Errors keep role="alert".
+  const app = readFileSync(new URL('../src/apps/url-encoder-parser/App.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(app, /aria-live/);
+  assert.match(app, /role="alert"/);
 });
 
 test('every locale keeps titles within 60 and descriptions within 155 characters', () => {

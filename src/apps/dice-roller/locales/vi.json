@@ -2,7 +2,7 @@
   "name": "Gieo xúc xắc RPG (d4–d100)",
   "title": "Gieo xúc xắc RPG đa diện d4–d100, cộng hệ số và lịch sử",
   "summary": "Gieo xúc xắc d4 đến d100 với luật kh/kl, hệ số +/-, thống kê xác suất và lịch sử phiên.",
-  "description": "Công cụ gieo xúc xắc RPG công bằng ngay trên trình duyệt bằng nguồn ngẫu nhiên Web Crypto. Hỗ trợ d4, d6, d8, d10, d12, d20, d100 và biểu thức tùy chỉnh như 4d6kh3 hay 2d20kh1+5 kèm từng viên xúc xắc, giá trị tối thiểu/tối đa/trung bình và lịch sử trong bộ nhớ.",
+  "description": "Gieo xúc xắc RPG đa diện từ d4 đến d100 hoặc biểu thức như 4d6kh3 và 2d20kh1+5. Xem từng viên, tối thiểu, tối đa, trung bình và lượt gieo gần đây.",
   "keywords": "gieo xuc xac rpg dnd da dien d4 d6 d8 d10 d12 d20 d100 advantage disadvantage 4d6kh3 ngau nhien",
   "steps": [
     "Nhấn nút xúc xắc nhanh (d4–d100) để gieo ngay một viên, hoặc chọn mẫu quen thuộc như 4d6kh3 hay 2d20kh1.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Lịch sử gieo có được lưu lại hay gửi đi đâu không?",
-      "a": "Không. Tối đa 20 lượt gieo gần nhất chỉ được giữ tạm trong bộ nhớ của tab hiện tại và tự xóa khi tải lại trang hoặc nhấn Xóa lịch sử. Công cụ không dùng localStorage và không kết nối mạng."
+      "a": "Không. Tối đa 20 lượt gieo gần nhất chỉ được giữ tạm trong bộ nhớ của tab hiện tại và tự xóa khi tải lại trang hoặc nhấn Xóa lịch sử. Lượt gieo không bao giờ được lưu vào localStorage hoặc gửi qua mạng."
     }
   ],
   "ui": {

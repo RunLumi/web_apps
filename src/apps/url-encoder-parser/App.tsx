@@ -29,7 +29,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const [plusAsSpace, setPlusAsSpace] = useState(false);
   const [paramRows, setParamRows] = useState<ParamRow[]>(() => {
     const initial = parseUrlString(SAMPLE_URL)?.params ?? [];
-    return initial.map((p, i) => ({ id: i + 1, key: p.key, value: p.value }));
+    return initial.map((p, i) => ({ ...p, id: i + 1 }));
   });
 
   const isOverLimit = input.length > MAX_URL_LENGTH;
@@ -41,7 +41,7 @@ export default function App({ lang, ui, common }: AppProps) {
       let current = prev;
       const nextRows = items.map((p) => {
         current += 1;
-        return { id: current, key: p.key, value: p.value };
+        return { ...p, id: current };
       });
       setParamRows(nextRows);
       return current;
@@ -119,7 +119,7 @@ export default function App({ lang, ui, common }: AppProps) {
     return (
       rebuildUrl(
         input,
-        paramRows.map(({ key, value }) => ({ key, value })),
+        paramRows.map(({ key, value, segment }) => ({ key, value, segment })),
       ) ?? ''
     );
   }, [input, parsedUrl, paramRows]);
@@ -204,7 +204,7 @@ export default function App({ lang, ui, common }: AppProps) {
           !input ? (
             <p>{ui.emptyPrompt}</p>
           ) : (
-            <div className="stack" aria-live="polite">
+            <div className="stack">
               <div className="stack">
                 <h2>{ui.encodedHeading}</h2>
                 {codecResult.encodeError ? (
@@ -237,7 +237,7 @@ export default function App({ lang, ui, common }: AppProps) {
         ) : !parsedUrl ? (
           <p role="alert">{ui.errorInvalidUrl}</p>
         ) : (
-          <div className="stack" aria-live="polite">
+          <div className="stack">
             <div className="stack">
               <h2>{ui.partsHeading}</h2>
               {schemeAssumed && <p className="meta">{ui.schemeAssumedNote}</p>}
@@ -282,13 +282,13 @@ export default function App({ lang, ui, common }: AppProps) {
                     <p className="meta">{ui.noParams}</p>
                   ) : (
                     <div className="stack">
-                      {paramRows.map((row) => (
+                      {paramRows.map((row, index) => (
                         <div key={row.id} className="stack">
                           <div className="pair">
                             <input
                               type="text"
                               dir="ltr"
-                              aria-label={ui.paramKeyLabel}
+                              aria-label={`${ui.paramKeyLabel} ${index + 1}`}
                               placeholder={ui.paramKeyPlaceholder}
                               value={row.key}
                               onChange={(e) => handleUpdateParam(row.id, 'key', e.target.value)}
@@ -296,7 +296,7 @@ export default function App({ lang, ui, common }: AppProps) {
                             <input
                               type="text"
                               dir="ltr"
-                              aria-label={ui.paramValueLabel}
+                              aria-label={`${ui.paramValueLabel} ${index + 1}`}
                               placeholder={ui.paramValuePlaceholder}
                               value={row.value}
                               onChange={(e) => handleUpdateParam(row.id, 'value', e.target.value)}
@@ -306,6 +306,7 @@ export default function App({ lang, ui, common }: AppProps) {
                             <button
                               type="button"
                               className="btn"
+                              aria-label={`${ui.removeParam} ${index + 1}`}
                               onClick={() => handleRemoveParam(row.id)}
                             >
                               {ui.removeParam}

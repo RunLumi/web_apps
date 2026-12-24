@@ -1,0 +1,78 @@
+{
+  "name": "Calcolatore BTU per condizionatore",
+  "title": "Calcolatore BTU per condizionatore in base alla superficie",
+  "summary": "Calcola la capacità BTU ideale del condizionatore per qualsiasi stanza, con la tabella di superficie ENERGY STAR corretta per l’altezza del soffitto, l’esposizione al sole, il numero di occupanti, la cucina e l’isolamento termico.",
+  "description": "Dimensiona un condizionatore a finestra, split o portatile. Inserisci le misure in piedi o in metri per ottenere BTU/h, taglia standard, kW, TR e HP.",
+  "keywords": "calcolatore btu condizionatore superficie stanza kw tonnellate hp split finestra portatile dimensionamento climatizzatore",
+  "steps": [
+    "Scegli il sistema imperiale (ft) o metrico (m) e inserisci lunghezza, larghezza, altezza del soffitto e il numero abituale di persone nella stanza.",
+    "Seleziona l’esposizione al sole della stanza e il livello di isolamento di pareti e finestre, poi attiva l’opzione cucina se gli apparecchi da cucina funzionano regolarmente.",
+    "Controlla la taglia standard consigliata, confronta i BTU/h esatti, kW, TR e HP e consulta il dettaglio completo delle correzioni oppure copia il riepilogo."
+  ],
+  "example": "Per una stanza di 15 ft × 20 ft (300 ft² / 27,9 m²) con soffitto standard di 8 ft, sole medio, 2 persone, stanza non adibita a cucina e isolamento medio: la capacità di base ENERGY STAR è di 7000 BTU/h con 0 BTU di correzioni, quindi il carico esatto è di 7000 BTU/h (2,05 kW, 0,58 TR, ~0,78 HP). Arrotondando per eccesso alla taglia standard più vicina si ottiene un condizionatore consigliato da 8000 BTU/h.",
+  "faqs": [
+    {
+      "q": "Perché arrotondare alla taglia standard superiore più vicina?",
+      "a": "I produttori realizzano i condizionatori residenziali in taglie fisse, come 6000, 8000, 9000, 12.000 e 18.000 BTU/h. Arrotondare leggermente per eccesso fa sì che l’apparecchio raffreddi bene nei giorni più caldi senza funzionare di continuo, evitando però un sovradimensionamento eccessivo che può lasciare la stanza umida."
+    },
+    {
+      "q": "Come si collegano BTU/h, kW, TR e HP?",
+      "a": "1 kW di raffreddamento equivale a 3412,14 BTU/h e 1 tonnellata di refrigerazione (TR) equivale a 12.000 BTU/h. In molti mercati i modelli residenziali sono commercializzati anche in cavalli vapore (HP), dove 1 HP è approssimato a 9000 BTU/h (quindi 1,5 HP ≈ 12.000–13.500 BTU/h e 2 HP ≈ 18.000 BTU/h)."
+    },
+    {
+      "q": "Perché una cucina richiede 4000 BTU/h in più?",
+      "a": "Forni, piani cottura, frigoriferi e lavastoviglie producono calore e umidità costanti che una camera da letto o un soggiorno normale non generano. Seguendo la guida ENERGY STAR, aggiungere 4000 BTU/h mantiene la cucina confortevole durante la cottura."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Dati della stanza",
+    "unitsLabel": "Sistema di unità",
+    "unitsImperial": "Imperiale (ft)",
+    "unitsMetric": "Metrico (m)",
+    "lengthLabel": "Lunghezza della stanza",
+    "widthLabel": "Larghezza della stanza",
+    "ceilingHeightLabel": "Altezza del soffitto",
+    "occupantsLabel": "Occupanti",
+    "sunLabel": "Esposizione al sole",
+    "sunShaded": "Molto ombreggiata (-10%)",
+    "sunAverage": "Sole medio (0%)",
+    "sunSunny": "Molto soleggiata (+10%)",
+    "insulationLabel": "Qualità dell’isolamento",
+    "insulationGood": "Isolamento buono (-5%)",
+    "insulationAverage": "Isolamento medio (0%)",
+    "insulationPoor": "Isolamento scarso (+15%)",
+    "kitchenLabel": "La stanza è una cucina (+4000 BTU)",
+    "resetDefaults": "Ripristina valori predefiniti",
+    "resultsHeading": "Stima del dimensionamento",
+    "recommendedLabel": "Taglia di condizionatore consigliata",
+    "standardSizeNote": "Arrotondato alla capacità standard superiore più vicina",
+    "roomAreaLabel": "Superficie della stanza",
+    "exactBtuLabel": "Carico calcolato",
+    "kwCoolingLabel": "Potenza frigorifera (kW)",
+    "tonsCoolingLabel": "Tonnellate di refrigerazione (TR)",
+    "hpApproxLabel": "Potenza approssimativa (HP)",
+    "breakdownHeading": "Dettaglio delle correzioni in BTU",
+    "colFactor": "Fattore",
+    "colAdjustment": "Effetto in BTU",
+    "rowBaseBtu": "Capacità di base (superficie della stanza)",
+    "rowHeightAdj": "Correzione per altezza del soffitto",
+    "rowSunAdj": "Correzione per esposizione al sole",
+    "rowOccupantsAdj": "Persone in più (oltre 2)",
+    "rowKitchenAdj": "Carico termico della cucina",
+    "rowInsulationAdj": "Correzione per isolamento",
+    "rowTotalBtu": "Carico totale calcolato",
+    "rowRecommendedBtu": "Taglia standard più vicina",
+    "ceilingNoteStandard": "Standard (≤ 8 ft / 2,44 m)",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "ft²",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "TR",
+    "unitHp": "HP",
+    "summaryTitle": "Riepilogo del dimensionamento BTU del condizionatore",
+    "copySummaryLabel": "Copia riepilogo",
+    "errorInvalid": "Inserisci dimensioni positive valide (lunghezza e larghezza fino a 1000, altezza del soffitto fino a 100) e un numero intero di persone tra 1 e 500."
+  }
+}

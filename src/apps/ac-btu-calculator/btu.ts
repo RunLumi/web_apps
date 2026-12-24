@@ -107,14 +107,38 @@ export function roundUpStandardBtu(totalBtu: number): number {
 }
 
 /**
- * Converts a typed dimension when the unit system changes. Four decimals keep feet-to-metre
- * conversions exact (15 ft = 4.572 m). Blank, invalid and non-positive text is left as typed.
+ * Converts a typed dimension when the unit system changes. Six decimals keep feet-to-metre
+ * conversions exact (15 ft = 4.572 m) and let a typed value survive a round trip (12.34 ft stays
+ * 12.34 ft). Blank, invalid and non-positive text is left as typed.
  */
 export function convertDimension(raw: string, factor: number): string {
   const num = raw.trim() === '' ? Number.NaN : Number(raw);
   if (!Number.isFinite(num) || num <= 0) return raw;
-  const converted = Math.round(num * factor * 10000) / 10000;
+  const converted = Math.round(num * factor * 1e6) / 1e6;
   return String(converted > 0 ? converted : num * factor);
+}
+
+export type BtuField = 'length' | 'width' | 'ceilingHeight' | 'occupants';
+
+function isPositiveUpTo(value: number, max: number): boolean {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 && value <= max;
+}
+
+function isWholeOccupants(value: number): boolean {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= MAX_OCCUPANTS;
+}
+
+/**
+ * Lists the numeric fields that cannot be calculated: empty (NaN), zero or negative, above the
+ * maximum, or an occupant count that is not a whole number from 1 to MAX_OCCUPANTS.
+ */
+export function invalidBtuFields(input: BtuInput): BtuField[] {
+  const invalid: BtuField[] = [];
+  if (!isPositiveUpTo(input.length, MAX_DIMENSION)) invalid.push('length');
+  if (!isPositiveUpTo(input.width, MAX_DIMENSION)) invalid.push('width');
+  if (!isPositiveUpTo(input.ceilingHeight, MAX_CEILING_HEIGHT)) invalid.push('ceilingHeight');
+  if (!isWholeOccupants(input.occupants)) invalid.push('occupants');
+  return invalid;
 }
 
 function isValidBtuInput(input: BtuInput): boolean {
@@ -124,39 +148,7 @@ function isValidBtuInput(input: BtuInput): boolean {
     return false;
   }
   if (typeof input.isKitchen !== 'boolean') return false;
-  if (
-    typeof input.length !== 'number' ||
-    !Number.isFinite(input.length) ||
-    input.length <= 0 ||
-    input.length > MAX_DIMENSION
-  ) {
-    return false;
-  }
-  if (
-    typeof input.width !== 'number' ||
-    !Number.isFinite(input.width) ||
-    input.width <= 0 ||
-    input.width > MAX_DIMENSION
-  ) {
-    return false;
-  }
-  if (
-    typeof input.ceilingHeight !== 'number' ||
-    !Number.isFinite(input.ceilingHeight) ||
-    input.ceilingHeight <= 0 ||
-    input.ceilingHeight > MAX_CEILING_HEIGHT
-  ) {
-    return false;
-  }
-  if (
-    typeof input.occupants !== 'number' ||
-    !Number.isInteger(input.occupants) ||
-    input.occupants < 1 ||
-    input.occupants > MAX_OCCUPANTS
-  ) {
-    return false;
-  }
-  return true;
+  return invalidBtuFields(input).length === 0;
 }
 
 /**

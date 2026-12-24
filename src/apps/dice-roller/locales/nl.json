@@ -1,8 +1,8 @@
 {
   "name": "Poliedrische dobbelsteenroller voor RPG",
-  "title": "Poliedrische dobbelsteenroller voor RPG (d4–d100, modifiers en geschiedenis)",
+  "title": "Poliedrische dobbelsteenroller voor RPG (d4–d100, modifiers)",
   "summary": "Gooi d4 tot d100 met behoud van hoogste of laagste (kh/kl), modifiers, exacte kansen en sessiegeschiedenis.",
-  "description": "Gratis rollenspel-dobbelsteenroller in de browser, met willekeur uit Web Crypto. Gooi d4, d6, d8, d10, d12, d20 of d100, of gebruik eigen notatie zoals 4d6kh3 of 2d20kh1+5, met losse dobbelsteenchips, exacte statistieken voor minimum, maximum en gemiddelde en een geschiedenis van worpen in het geheugen.",
+  "description": "Gooi poliedrische RPG-dobbelstenen van d4 tot d100 of eigen notatie als 4d6kh3 en 2d20kh1+5. Zie elke dobbelsteen, min, max, gemiddelde en recente worpen.",
   "keywords": "dobbelsteenroller rpg rollenspel poliedrische dobbelstenen dnd d4 d6 d8 d10 d12 d20 d100 voordeel nadeel 4d6kh3 willekeurig dobbelen",
   "steps": [
     "Klik op een snelle dobbelsteenknop (d4–d100) voor een directe worp, of kies een voorinstelling zoals 4d6kh3 of 2d20kh1.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Wordt mijn worpengeschiedenis opgeslagen of ergens naartoe gestuurd?",
-      "a": "Nee. Tot 20 recente worpen worden alleen in het geheugen van je browsertabblad bewaard en verdwijnen bij het herladen van de pagina of wanneer je op Geschiedenis wissen klikt. Er wordt niets opgeslagen in localStorage en niets over het netwerk verstuurd."
+      "a": "Nee. Tot 20 recente worpen worden alleen in het geheugen van je browsertabblad bewaard en verdwijnen bij het herladen van de pagina of wanneer je op Geschiedenis wissen klikt. Worpen worden nooit opgeslagen in localStorage of over het netwerk verstuurd."
     }
   ],
   "ui": {

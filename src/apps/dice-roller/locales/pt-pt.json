@@ -1,0 +1,52 @@
+{
+  "name": "Lançador de dados poliédricos para RPG",
+  "title": "Lançador de dados para RPG (d4–d100, modificadores)",
+  "summary": "Lance dados de d4 a d100 com regras kh/kl de manter, modificadores, probabilidades exatas e histórico da sessão.",
+  "description": "Lance dados de RPG poliédricos de d4 a d100 ou a notação 4d6kh3 e 2d20kh1+5. Veja cada dado, o mínimo, o máximo e a média exatos e os lançamentos recentes.",
+  "keywords": "lançador de dados rpg dnd dados poliédricos d4 d6 d8 d10 d12 d20 d100 vantagem desvantagem 4d6kh3 aleatório lançar dados",
+  "steps": [
+    "Clique em qualquer botão rápido de dado (d4–d100) para um lançamento imediato de um dado, ou escolha uma predefinição, como 4d6kh3 ou 2d20kh1.",
+    "Introduza uma expressão de dados personalizada com modificadores ou regras de manter (por exemplo, 2d20kh1+5 ou 1d20+1d4-2) e clique em Lançar dados.",
+    "Veja o total, as fichas dos dados mantidos e descartados, os valores exatos de mínimo, máximo e média. Copie o resumo ou consulte até 20 lançamentos recentes no histórico da sessão."
+  ],
+  "example": "Lançar 4d6kh3 dá [6, 4, 2, 5]: o dado mais baixo (2) é descartado e restam 6 + 5 + 4 = 15 (mín. 3, máx. 18, média exata 12.245). Lançar 2d20kh1+5 com [14, 7] mantém o 14 e soma 5, dando 19 (mín. 6, máx. 25, média exata 18.825).",
+  "faqs": [
+    {
+      "q": "Como garante este lançador lançamentos justos e imparciais?",
+      "a": "Todos os lançamentos usam a API Web Crypto do navegador (crypto.getRandomValues), criptograficamente segura, com amostragem por rejeição, para que cada face de 1 a N tenha exatamente a mesma probabilidade, sem enviesamento de módulo e sem chamadas a nenhum servidor."
+    },
+    {
+      "q": "Que sintaxe de notação é suportada?",
+      "a": "Combine até 20 termos com + ou −: dados normais, como 2d6 ou d100; manter o maior (kh), como 4d6kh3 ou 2d20kh1 (vantagem); manter o menor (kl), como 2d20kl1 (desvantagem); e modificadores fixos, como +5 ou -2. Os limites são de 1 a 100 dados por termo e de 2 a 10\u00a0000 faces."
+    },
+    {
+      "q": "O meu histórico de lançamentos é guardado ou enviado para algum lado?",
+      "a": "Não. Até 20 lançamentos recentes ficam apenas na memória do separador do navegador e desaparecem ao recarregar a página ou ao clicar em Limpar histórico. Os lançamentos nunca são guardados no localStorage nem enviados pela rede."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Lançamento rápido",
+    "expressionLabel": "Expressão de dados",
+    "expressionPlaceholder": "p. ex.: 2d20kh1+5",
+    "expressionHint": "Aceita NdS, kh/kl (manter o maior ou o menor) e modificadores +/-.",
+    "presetsLabel": "Predefinições",
+    "rollButton": "Lançar dados",
+    "clearHistoryButton": "Limpar histórico",
+    "resultHeading": "Resultado do lançamento",
+    "totalLabel": "Total",
+    "breakdownLabel": "Detalhe dos dados",
+    "keptDie": "mantido",
+    "droppedDie": "descartado",
+    "minLabel": "Mín.",
+    "maxLabel": "Máx.",
+    "avgLabel": "Média",
+    "historyHeading": "Histórico de lançamentos",
+    "historyExpression": "Expressão",
+    "historyBreakdown": "Lançamentos",
+    "historyTotal": "Total",
+    "historyEmpty": "Ainda não há lançamentos. Clique em Lançar dados ou num botão de dado rápido para começar.",
+    "errorInvalid": "Introduza uma notação de dados válida (de 1 a 100 dados por termo, de 2 a 10\u00a0000 faces, até 20 termos, e um número de dados mantidos que não exceda os dados lançados).",
+    "copySummary": "{expr} = {total} ({breakdown}) | mín {min}, máx {max}, média {avg}",
+    "readyToRoll": "Clique em Lançar dados para ver o valor de cada dado."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "POD-Gewinnrechner",
+  "title": "Print-on-Demand (POD) Gewinnrechner für T-Shirts & Merch",
+  "summary": "Berechnen Sie Nettogewinn pro Stück, Gewinnmarge, ROI, Break-even-Preis und monatlichen Ertrag für Print-on-Demand-Bekleidung und Merch.",
+  "description": "Berechnen Sie im Browser Gewinn und Break-even-Preis für Print-on-Demand-Shirts und Merch. Vergleichen Sie Plattformgebühren und exportieren Sie CSV.",
+  "keywords": "print on demand gewinnrechner pod shirt merch gewinnmarge etsy shopify amazon merch break-even-preis",
+  "steps": [
+    "Wählen Sie eine Plattform-Voreinstellung (Etsy, Shopify, Amazon Merch oder Benutzerdefiniert), um übliche Transaktions-, Zahlungs- und Einstellgebühren vorzufüllen.",
+    "Geben Sie Verkaufspreis, Versandkosten für Kunden, Basispreis des Produkts, Produktions- und Versandkosten, Rabatt, Werbekosten pro Bestellung und erwartete Verkäufe pro Monat ein.",
+    "Prüfen Sie Nettogewinn pro Stück, Gewinnmarge, ROI, Break-even-Verkaufspreis und Monatsprognose und laden Sie danach die CSV-Aufstellung herunter oder kopieren Sie sie."
+  ],
+  "example": "Ein T-Shirt auf Etsy für $28,00 mit $4,99 Versand ($32,99 Bruttoumsatz), einem Basispreis von $11,50, $4,50 Produktions- und Versandkosten, 0\u00a0% Rabatt, 6,5\u00a0% Transaktionsgebühr ($2,14), 3,0\u00a0% + $0,25 Zahlungsgebühr ($1,24), $0,20 Einstellgebühr und $3,50 Werbekosten ergibt insgesamt $3,58 Plattformgebühren, $23,08 Gesamtkosten, $9,91 Nettogewinn pro Stück, eine Gewinnmarge von 30,03\u00a0%, einen ROI von 42,91\u00a0%, einen Break-even-Verkaufspreis von $17,06 und $990,60 Monatsgewinn bei 100 Stück.",
+  "faqs": [
+    {
+      "q": "Wie wird der Break-even-Verkaufspreis berechnet?",
+      "a": "Der Rechner ermittelt den Verkaufspreis vor Rabatt und ohne Versand, bei dem der Nettogewinn null ist. Dafür berücksichtigt er Rabatt, prozentuale Transaktions- und Zahlungsgebühren, feste Gebühren, Basispreis, Produktions- und Versandkosten sowie Werbekosten pro Bestellung. Deckt der Versand, den Kunden zahlen, bereits alle Kosten und Gebühren, beträgt der Break-even-Verkaufspreis 0,00. Andernfalls wird das Ergebnis auf volle Cent aufgerundet, sodass dieser Preis alle Kosten und Gebühren deckt."
+    },
+    {
+      "q": "Welche Plattformgebühren sind in den Voreinstellungen enthalten?",
+      "a": "Etsy füllt 6,5\u00a0% Transaktionsgebühr, 3,0\u00a0% + 0,25 Zahlungsgebühr und 0,20 Einstellgebühr vor. Shopify füllt 0\u00a0% Transaktionsgebühr und 2,9\u00a0% + 0,30 Zahlungsgebühr vor. Amazon Merch füllt eine Plattformgebühr von 15\u00a0% vor. Sie können jedes Gebührenfeld direkt anpassen, wenn Ihr Tarif, Ihr Land oder Ihre Nische andere Sätze verwendet."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen Gewinnmarge und ROI?",
+      "a": "Die Gewinnmarge teilt den Nettogewinn durch den Bruttoumsatz (also den Anteil, der von jedem vom Käufer eingenommenen Dollar übrig bleibt). Der ROI teilt den Nettogewinn durch die Gesamtkosten inklusive Basispreis, Produktions- und Versandkosten, Plattformgebühren und Werbung (Ihre Rendite auf das Geld, das Sie für Herstellung und Verkauf der Bestellung eingesetzt haben)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Preise & Kosten",
+    "platformLabel": "Voreinstellung der Plattformgebühren",
+    "presetEtsy": "Etsy",
+    "presetShopify": "Shopify",
+    "presetAmazonMerch": "Amazon Merch",
+    "presetCustom": "Benutzerdefiniert",
+    "pricingHeading": "Bestellpreis & Werbung",
+    "retailPrice": "Verkaufspreis",
+    "shippingCharged": "Versandkosten (vom Kunden)",
+    "discountPct": "Rabatt (%)",
+    "adCostPerOrder": "Werbekosten pro Bestellung",
+    "costsHeading": "Produktion & Versand",
+    "baseCost": "Basispreis des Produkts",
+    "fulfillmentShipping": "Produktions- und Versandkosten",
+    "feesHeading": "Plattform- & Zahlungsgebühren",
+    "transactionPct": "Transaktionsgebühr (%)",
+    "paymentPct": "Zahlungsgebühr (%)",
+    "paymentFixed": "Feste Zahlungsgebühr",
+    "listingFee": "Einstellgebühr",
+    "monthlyUnits": "Verkaufte Stück pro Monat",
+    "resetDefaults": "Standardwerte zurücksetzen",
+    "summaryHeading": "Gewinnübersicht",
+    "netProfitLabel": "Nettogewinn pro Stück",
+    "profitMargin": "Gewinnmarge",
+    "roi": "ROI (Rendite auf die Kosten)",
+    "breakEvenPrice": "Break-even-Verkaufspreis",
+    "monthlyRevenue": "Monatlicher Umsatz",
+    "monthlyProfit": "Monatlicher Nettogewinn",
+    "breakdownHeading": "Aufstellung pro Bestellung",
+    "metric": "Position",
+    "value": "Betrag",
+    "discountedPrice": "Verkaufspreis nach Rabatt",
+    "grossRevenue": "Bruttoumsatz pro Bestellung",
+    "transactionFee": "Transaktionsgebühr",
+    "paymentFee": "Zahlungsabwicklungsgebühr",
+    "totalFees": "Plattformgebühren gesamt",
+    "totalCost": "Gesamtkosten pro Bestellung",
+    "netProfit": "Nettogewinn pro Stück",
+    "errorInvalid": "Bitte geben Sie gültige Zahlen ohne negative Werte ein (Verkaufspreis über 0, Prozentwerte von 0 bis 99 und Transaktions- und Zahlungsgebühren zusammen unter 100\u00a0%)."
+  }
+}

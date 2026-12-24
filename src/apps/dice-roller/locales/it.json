@@ -1,8 +1,8 @@
 {
   "name": "Lanciatore di dadi poliedrici per GDR",
-  "title": "Lanciatore di dadi poliedrici per GDR (d4–d100, modificatori e cronologia)",
+  "title": "Lancio di dadi poliedrici per GDR (d4–d100, modificatori)",
   "summary": "Lancia dadi da d4 a d100 con regole di mantenimento (kh/kl), modificatori, probabilità esatte e cronologia della sessione.",
-  "description": "Lanciatore di dadi per GDR gratuito nel browser, con casualità di Web Crypto. Lancia d4, d6, d8, d10, d12, d20 o d100, oppure usa una notazione personalizzata come 4d6kh3 o 2d20kh1+5, con segnalini per ogni singolo dado, statistiche esatte di minimo, massimo e media e cronologia dei lanci in memoria.",
+  "description": "Lancia dadi poliedrici per GDR da d4 a d100 o una notazione come 4d6kh3 e 2d20kh1+5. Vedi ogni dado, min, max e media esatti e i lanci recenti.",
   "keywords": "lanciatore di dadi gdr dadi poliedrici dnd d4 d6 d8 d10 d12 d20 d100 vantaggio svantaggio 4d6kh3 casuale lancia dadi",
   "steps": [
     "Clicca un pulsante rapido del dado (d4–d100) per un lancio istantaneo, oppure scegli un preset come 4d6kh3 o 2d20kh1.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "La cronologia dei lanci viene salvata o inviata da qualche parte?",
-      "a": "No. Fino a 20 lanci recenti restano solo nella memoria della scheda del browser e scompaiono quando ricarichi la pagina o clicchi su Cancella cronologia. Non viene salvato nulla in localStorage e nulla viene inviato in rete."
+      "a": "No. Fino a 20 lanci recenti restano solo nella memoria della scheda del browser e scompaiono quando ricarichi la pagina o clicchi su Cancella cronologia. I lanci non vengono mai salvati in localStorage né inviati in rete."
     }
   ],
   "ui": {
