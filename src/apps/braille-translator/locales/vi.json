@@ -17,7 +17,7 @@
     },
     {
       "q": "Vì sao chữ số phải có dấu ⠼ ở đầu và dùng chung mẫu chấm với chữ a–j?",
-      "a": "Ô Braille sáu chấm chỉ có tối đa 64 tổ hợp nên các số 1–9 và 0 dùng chung ký hiệu với chữ a–j. Dấu báo số ⠼ (chấm 3, 4, 5, 6) giúp chuyển sang chế độ đọc số cho đến khi gặp khoảng trắng hoặc ký tự không phải số."
+      "a": "Ô Braille sáu chấm chỉ có tối đa 64 tổ hợp nên các số 1–9 và 0 dùng chung ký hiệu với chữ a–j. Dấu báo số ⠼ (chấm 3, 4, 5, 6) giúp chuyển sang chế độ đọc số. Dấu chấm hoặc dấu phẩy vẫn giữ chế độ này (3.5 là ⠼⠉⠲⠑); khoảng trắng hoặc ký tự bất kỳ khác sẽ kết thúc nó."
     },
     {
       "q": "Công thức tính mã Unicode cho từng ô chấm Braille hoạt động ra sao?",

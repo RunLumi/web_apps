@@ -17,7 +17,7 @@
     },
     {
       "q": "Warum beginnen Zahlen mit dem Zahlzeichen ⠼ und verwenden die Buchstaben a–j erneut?",
-      "a": "Eine Zelle mit sechs Punkten hat 64 mögliche Punktkombinationen, daher teilen sich die Ziffern 1–9 und 0 die Muster der Buchstaben a–j. Das Zahlzeichen ⠼ (Punkte 3, 4, 5, 6) schaltet auf Ziffern um, bis ein Leerzeichen oder ein Zeichen, das keine Ziffer ist, die Zahlenfolge beendet."
+      "a": "Eine Zelle mit sechs Punkten hat 64 mögliche Punktkombinationen, daher teilen sich die Ziffern 1–9 und 0 die Muster der Buchstaben a–j. Das Zahlzeichen ⠼ (Punkte 3, 4, 5, 6) schaltet auf Ziffern um. Ein Punkt oder Komma behält diesen Modus bei (3.5 ist ⠼⠉⠲⠑); ein Leerzeichen oder jedes andere Zeichen beendet ihn."
     },
     {
       "q": "Wie funktioniert die Unicode-Formel für die Braille-Punkte?",

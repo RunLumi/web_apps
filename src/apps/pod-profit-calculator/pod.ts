@@ -1,3 +1,6 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+import { numberSeparators, parseLocalizedNumber } from '../../lib/i18n/numbers.ts';
+
 export type PlatformPreset = 'etsy' | 'shopify' | 'amazon-merch' | 'custom';
 
 export type FeePreset = {
@@ -88,35 +91,40 @@ export function roundUpToCent(value: number): number {
   return cents === 0 ? 0 : cents / 100;
 }
 
+// Reads a typed field with the page locale's separators, so "4,99" works where the comma is the
+// decimal mark. Empty or non-numeric text gives NaN, which calculatePod rejects.
+export function parsePodField(raw: string, locale?: string): number {
+  return parseLocalizedNumber(raw, locale) ?? Number.NaN;
+}
+
+// Writes a default value into a field with the locale's decimal mark and no grouping.
+export function formatPodField(value: number, locale?: string): string {
+  const text = String(value);
+  return numberSeparators(locale).decimal === ',' ? text.replace('.', ',') : text;
+}
+
+// The fields that stop a calculation. Both fee rates are listed when only their sum is too high.
+export function invalidPodFields(input: PodInput): Array<keyof PodInput> {
+  const invalid = (Object.keys(input) as Array<keyof PodInput>).filter((key) => {
+    if (key === 'retailPrice') return !isValidMoney(input[key]) || input[key] === 0;
+    return key.endsWith('Pct') ? !isValidPct(input[key]) : !isValidMoney(input[key]);
+  });
+  if (
+    invalid.length === 0 &&
+    (input.transactionPct + input.paymentPct) / 100 >= 1
+  ) {
+    return ['transactionPct', 'paymentPct'];
+  }
+  return invalid;
+}
+
 export function calculatePod(input: PodInput): PodResult | null {
-  if (!Number.isFinite(input.retailPrice) || input.retailPrice <= 0 || input.retailPrice > MAX_POD_VALUE) {
-    return null;
-  }
-  if (
-    !isValidMoney(input.shippingCharged) ||
-    !isValidMoney(input.baseCost) ||
-    !isValidMoney(input.fulfillmentShipping) ||
-    !isValidMoney(input.paymentFixed) ||
-    !isValidMoney(input.listingFee) ||
-    !isValidMoney(input.adCostPerOrder) ||
-    !isValidMoney(input.monthlyUnits)
-  ) {
-    return null;
-  }
-  if (
-    !isValidPct(input.discountPct) ||
-    !isValidPct(input.transactionPct) ||
-    !isValidPct(input.paymentPct)
-  ) {
+  if (invalidPodFields(input).length > 0) {
     return null;
   }
 
   const feeRate = (input.transactionPct + input.paymentPct) / 100;
   const discountRate = input.discountPct / 100;
-  if (feeRate >= 1 || discountRate >= 1) {
-    return null;
-  }
-
   const discountedPrice = input.retailPrice * (1 - discountRate);
   const discountAmount = input.retailPrice - discountedPrice;
   const grossRevenue = discountedPrice + input.shippingCharged;
@@ -162,18 +170,22 @@ export function calculatePod(input: PodInput): PodResult | null {
   };
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+function escapeCsvCell(value: string, delimiter: string): string {
+  if (value.includes(delimiter) || /["\r\n]/.test(value)) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
 }
 
-export function buildPodCsv(result: PodResult, labels: Record<string, string>): string {
+export function buildPodCsv(
+  result: PodResult,
+  labels: Record<string, string>,
+  { delimiter, decimal }: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
   const header = [
-    escapeCsvCell(labels.metric ?? 'Metric'),
-    escapeCsvCell(labels.value ?? 'Value'),
-  ].join(',');
+    escapeCsvCell(labels.metric ?? 'Metric', delimiter),
+    escapeCsvCell(labels.value ?? 'Value', delimiter),
+  ].join(delimiter);
 
   const breakEven = roundUpToCent(result.breakEvenPrice).toFixed(2);
   const roi = result.roiPct === null ? '' : result.roiPct.toFixed(2);
@@ -198,5 +210,8 @@ export function buildPodCsv(result: PodResult, labels: Record<string, string>): 
     [labels.monthlyProfit ?? 'Monthly net profit', result.monthlyProfit.toFixed(2)],
   ];
 
-  return [header, ...rows.map(([label, val]) => `${escapeCsvCell(label)},${val}`)].join('\n');
+  const lines = rows.map(([label, val]) =>
+    [escapeCsvCell(label, delimiter), val.replace('.', decimal)].join(delimiter),
+  );
+  return [header, ...lines].join('\n');
 }

@@ -106,16 +106,35 @@ export function roundUpStandardBtu(totalBtu: number): number {
   return Math.ceil((totalBtu - 1e-9) / 6000) * 6000;
 }
 
+export type DecimalSeparator = '.' | ',';
+
+/**
+ * Reads a typed dimension. A point or a comma marks the decimals, except that digits grouped in
+ * threes with the locale's thousands separator (or spaces) are a thousands group: "1,000" is one
+ * thousand in English and "4,572" is 4.572 where the decimal mark is a comma. Other text is NaN.
+ */
+export function parseDimension(raw: string, decimal: DecimalSeparator = '.'): number {
+  const text = raw.trim();
+  const group = decimal === '.' ? ',' : '\\.';
+  const grouped = new RegExp(`^[1-9]\\d{0,2}(?:(?:\\s|${group})\\d{3})+(?:[${decimal}]\\d*)?$`);
+  if (grouped.test(text)) {
+    return Number(text.replace(new RegExp(`\\s|${group}`, 'g'), '').replace(',', '.'));
+  }
+  return /^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(text) ? Number(text.replace(',', '.')) : Number.NaN;
+}
+
 /**
  * Converts a typed dimension when the unit system changes. Six decimals keep feet-to-metre
  * conversions exact (15 ft = 4.572 m) and let a typed value survive a round trip (12.34 ft stays
  * 12.34 ft). Blank, invalid and non-positive text is left as typed.
  */
-export function convertDimension(raw: string, factor: number): string {
-  const num = raw.trim() === '' ? Number.NaN : Number(raw);
+export function convertDimension(raw: string, factor: number, decimal: DecimalSeparator = '.'): string {
+  const num = parseDimension(raw, decimal);
   if (!Number.isFinite(num) || num <= 0) return raw;
   const converted = Math.round(num * factor * 1e6) / 1e6;
-  return String(converted > 0 ? converted : num * factor);
+  // Tiny results would print as "3.048e-7", which parseDimension rejects, so spell out the digits.
+  const text = converted > 0 ? String(converted) : (num * factor).toFixed(20).replace(/0+$/, '');
+  return text.replace('.', decimal);
 }
 
 export type BtuField = 'length' | 'width' | 'ceilingHeight' | 'occupants';

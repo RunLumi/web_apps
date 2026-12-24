@@ -1,0 +1,78 @@
+{
+  "name": "空调BTU计算器",
+  "title": "空调匹数计算器：按房间大小算BTU和kW",
+  "summary": "以ENERGY STAR的房间面积对照表为基础，结合层高、日照、人数、厨房热量和隔热情况，计算房间需要多大制冷量的空调。",
+  "description": "窗机、分体空调或移动空调该装几匹？输入米或英尺尺寸，即可得到BTU/h、推荐的标准机型、制冷量kW、冷吨和大致匹数。",
+  "keywords": "空调匹数计算 房间面积选空调 制冷量计算器 btu计算 空调多少匹 kw换算 冷吨 挂机 窗机 移动空调选购",
+  "steps": [
+    "选择英制（ft）或公制（m），输入房间的长度、宽度、层高和常住人数。",
+    "选择房间日照情况和墙体、窗户的隔热水平；如果经常使用炊具，请勾选厨房选项。",
+    "查看推荐的标准空调规格，对比精确的BTU/h、kW、冷吨和匹数，并查看调整明细或复制结果摘要。"
+  ],
+  "example": "以15 ft × 20 ft（300 ft² / 27.9 m²）的房间为例：标准层高8 ft，日照一般，2人，非厨房，隔热一般。ENERGY STAR基础制冷量为7,000 BTU/h，各项调整合计0 BTU，因此精确冷负荷为7,000 BTU/h（2.05 kW、0.58冷吨、约0.78匹）。向上取到最接近的标准规格，推荐8,000 BTU/h的空调。",
+  "faqs": [
+    {
+      "q": "为什么要向上取到标准空调规格？",
+      "a": "厂家生产的家用空调按固定档位划分，例如6,000、8,000、9,000、12,000和18,000 BTU/h。适当向上取一档，可以让空调在盛夏高温时无需不停运转就能充分降温，同时避免规格过大导致室内潮湿。"
+    },
+    {
+      "q": "BTU/h、kW、冷吨和匹之间如何换算？",
+      "a": "1 kW制冷量等于3,412.14 BTU/h，1冷吨等于12,000 BTU/h。很多市场的家用空调也按匹（HP）销售，通常按1匹约等于9,000 BTU/h估算（即1.5匹 ≈ 12,000–13,500 BTU/h，2匹 ≈ 18,000 BTU/h）。"
+    },
+    {
+      "q": "为什么厨房要额外增加4,000 BTU/h？",
+      "a": "烤箱、灶台、冰箱和洗碗机会持续散发热量和湿气，这是普通卧室或客厅所没有的。按照ENERGY STAR的建议，增加4,000 BTU/h可让厨房在做饭时也保持舒适。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "房间信息",
+    "unitsLabel": "单位制",
+    "unitsImperial": "英制（ft）",
+    "unitsMetric": "公制（m）",
+    "lengthLabel": "房间长度",
+    "widthLabel": "房间宽度",
+    "ceilingHeightLabel": "层高",
+    "occupantsLabel": "人数",
+    "sunLabel": "日照情况",
+    "sunShaded": "遮阴较多（-10%）",
+    "sunAverage": "日照一般（0%）",
+    "sunSunny": "日照强烈（+10%）",
+    "insulationLabel": "隔热水平",
+    "insulationGood": "隔热良好（-5%）",
+    "insulationAverage": "隔热一般（0%）",
+    "insulationPoor": "隔热较差（+15%）",
+    "kitchenLabel": "该房间是厨房（+4,000 BTU）",
+    "resetDefaults": "恢复默认值",
+    "resultsHeading": "制冷量估算结果",
+    "recommendedLabel": "推荐空调规格",
+    "standardSizeNote": "已向上取到最接近的标准制冷量",
+    "roomAreaLabel": "房间面积",
+    "exactBtuLabel": "计算所得冷负荷",
+    "kwCoolingLabel": "制冷功率（kW）",
+    "tonsCoolingLabel": "冷吨数",
+    "hpApproxLabel": "大致匹数（HP）",
+    "breakdownHeading": "BTU调整明细",
+    "colFactor": "影响因素",
+    "colAdjustment": "BTU增减",
+    "rowBaseBtu": "基础制冷量（按房间面积）",
+    "rowHeightAdj": "层高调整",
+    "rowSunAdj": "日照调整",
+    "rowOccupantsAdj": "额外人数（超过2人）",
+    "rowKitchenAdj": "厨房热负荷",
+    "rowInsulationAdj": "隔热调整",
+    "rowTotalBtu": "总冷负荷（计算值）",
+    "rowRecommendedBtu": "最接近的标准空调",
+    "ceilingNoteStandard": "标准层高（≤ 8 ft / 2.44 m）",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "ft²",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "冷吨",
+    "unitHp": "匹",
+    "summaryTitle": "空调BTU选型摘要",
+    "copySummaryLabel": "复制摘要",
+    "errorInvalid": "请输入有效的正数尺寸（长和宽不超过1,000，层高不超过100），人数须为1到500之间的整数。"
+  }
+}

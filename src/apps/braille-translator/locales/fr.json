@@ -1,0 +1,58 @@
+{
+  "name": "Traducteur braille visuel et alphabet braille",
+  "title": "Traducteur braille en ligne (UEB grade 1) et alphabet A–Z",
+  "summary": "Convertissez des lettres latines et des chiffres en braille anglais unifié (UEB) grade 1, retraduisez le braille en texte et visualisez chaque point en relief.",
+  "description": "Traducteur braille UEB grade 1 gratuit : cellules à points et alphabet A–Z. Votre saisie n'est jamais envoyée, enregistrée ni ajoutée à l'URL.",
+  "keywords": "traducteur braille en ligne convertir texte en braille alphabet braille points ueb grade 1 unicode décoder accessibilité",
+  "steps": [
+    "Choisissez le mode Texte → Braille ou Braille → Texte, puis collez ou saisissez jusqu'à 50 000 caractères.",
+    "En mode Texte → Braille, activez ou désactivez le signe de majuscule (⠠) pour choisir si les lettres majuscules reçoivent un préfixe au point 6.",
+    "Examinez une à une les cellules interactives de 2×3 points en relief, parcourez l'alphabet A–Z ci-dessous, puis copiez le résultat ou téléchargez-le en fichier texte."
+  ],
+  "example": "La conversion de « Hello 2026 » avec les signes de majuscule activés donne « ⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋ » (11 cellules braille) : le signe de majuscule ⠠ (point 6) précède le H, et le signe numérique ⠼ (points 3, 4, 5, 6) introduit les chiffres 2, 0, 2, 6.",
+  "faqs": [
+    {
+      "q": "Qu'est-ce que le braille anglais unifié (UEB) grade 1 ?",
+      "a": "Le grade 1 (braille intégral, non abrégé) associe à chaque lettre et à chaque chiffre une cellule de 6 points, sans contractions de mots. Il s'agit du code anglais et non du braille français. L'outil convertit aussi dix signes de ponctuation ; tout autre caractère, dont les lettres accentuées, est conservé tel quel. Ce code est idéal pour apprendre l'alphabet, étiqueter des objets et vérifier les motifs braille Unicode exacts."
+    },
+    {
+      "q": "Pourquoi les nombres commencent-ils par ⠼ et réutilisent-ils les lettres a–j ?",
+      "a": "Le braille à six points offre 64 combinaisons possibles : les chiffres 1–9 et 0 reprennent donc les cellules des lettres a–j. Le signe numérique ⠼ (points 3, 4, 5, 6) fait passer en lecture de chiffres. Un point ou une virgule conserve ce mode (3.5 s'écrit ⠼⠉⠲⠑) ; une espace ou tout autre caractère y met fin."
+    },
+    {
+      "q": "Comment fonctionne la formule Unicode des points braille ?",
+      "a": "Unicode place les motifs braille entre U+2800 et U+28FF. À partir de 0x2800, chaque point en relief d ajoute le bit (1 << (d − 1)) : le point 1 ajoute 1, le point 2 ajoute 2, le point 3 ajoute 4, le point 4 ajoute 8, le point 5 ajoute 16 et le point 6 ajoute 32."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Mode de traduction",
+    "modeTextToBraille": "Texte → Braille",
+    "modeBrailleToText": "Braille → Texte",
+    "inputHeading": "Texte à convertir",
+    "clear": "Effacer",
+    "loadExample": "Charger l'exemple",
+    "placeholderText": "Saisissez du texte, des chiffres ou de la ponctuation…",
+    "placeholderBraille": "Collez des caractères braille Unicode (p. ex. ⠠⠓⠑⠇⠇⠕)…",
+    "markCapitals": "Signaler les majuscules (⠠)",
+    "outputHeading": "Résultat",
+    "cellsLabel": "cellules braille",
+    "charactersLabel": "caractères",
+    "emptyPrompt": "Saisissez du texte ou du braille à convertir.",
+    "errorLimit": "Le texte saisi est trop long (50 000 caractères maximum).",
+    "legendHeading": "Détail visuel des points",
+    "legendHint": "Survolez une cellule ou placez-y le focus pour voir les numéros des points en relief.",
+    "legendTruncated": "Affichage des premières :",
+    "legendOf": "sur",
+    "legendCells": "cellules.",
+    "dotsLabel": "Points",
+    "noDots": "aucun",
+    "indicatorCapital": "Majuscule",
+    "indicatorNumber": "Chiffres",
+    "indicatorLetter": "Lettre",
+    "indicatorSpace": "Espace",
+    "indicatorNewline": "Saut de ligne",
+    "selectedCell": "Cellule sélectionnée",
+    "chartHeading": "Alphabet braille A–Z (grade 1)",
+    "chartHint": "Chaque carte montre la lettre, son caractère braille Unicode, le motif 2×3 de points en relief et les numéros des points."
+  }
+}

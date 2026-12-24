@@ -1,0 +1,68 @@
+{
+  "name": "Calculadora de lucro POD",
+  "title": "Calculadora de lucro print on demand: camisetas e produtos",
+  "summary": "Calcule lucro líquido por unidade, margem, ROI, preço de equilíbrio e ganho mensal com camisetas e produtos sob demanda.",
+  "description": "Simule o lucro de camisetas e merch no print on demand: taxas Etsy, Shopify, Amazon Merch ou próprias, preço de equilíbrio e exportação em CSV.",
+  "keywords": "calculadora print on demand lucro camiseta personalizada sob demanda pod margem taxas etsy shopify amazon merch preço de equilíbrio",
+  "steps": [
+    "Escolha a plataforma (Etsy, Shopify, Amazon Merch ou Personalizado) para preencher as taxas típicas de transação, pagamento e anúncio.",
+    "Informe o preço de venda, o frete cobrado, o custo base do produto, o frete do fornecedor, o desconto, o gasto com publicidade por pedido e as vendas esperadas por mês.",
+    "Confira o lucro líquido por unidade, a margem, o ROI, o preço de venda de equilíbrio e a projeção mensal. Depois copie ou baixe o detalhamento em CSV."
+  ],
+  "example": "Vendendo uma camiseta no Etsy por US$ 28,00 mais US$ 4,99 de frete (US$ 32,99 de receita bruta), com custo base de US$ 11,50, frete do fornecedor de US$ 4,50, 0% de desconto, taxa de transação de 6,5% (US$ 2,14), taxa de pagamento de 3,0% + US$ 0,25 (US$ 1,24), taxa de anúncio de US$ 0,20 e US$ 3,50 em publicidade, o resultado é US$ 3,58 em taxas da plataforma, US$ 23,08 de custo total, US$ 9,91 de lucro líquido por unidade, margem de lucro de 30,03%, ROI de 42,91%, preço de venda de equilíbrio de US$ 17,06 e lucro mensal de US$ 990,60 com 100 unidades.",
+  "faqs": [
+    {
+      "q": "Como é calculado o preço de venda de equilíbrio?",
+      "a": "A calculadora encontra o preço de venda, antes do desconto e sem o frete, em que o lucro líquido fica em zero, considerando desconto, taxas percentuais de transação e pagamento, taxas fixas, custo base, frete do fornecedor e gasto com publicidade por pedido. Se o frete cobrado já cobre todos os custos e taxas, o preço de equilíbrio é 0,00. Caso contrário, o resultado é arredondado para cima até o centavo, para que esse preço cubra todos os custos e taxas."
+    },
+    {
+      "q": "Quais taxas de plataforma vêm preenchidas?",
+      "a": "Etsy preenche 6,5% de taxa de transação, 3,0% + 0,25 de processamento de pagamento e 0,20 de taxa de anúncio. Shopify preenche 0% de taxa de transação e 2,9% + 0,30 de processamento de pagamento. Amazon Merch preenche uma taxa de plataforma de 15%. Você pode ajustar qualquer campo se o seu plano, país ou nicho usar percentuais diferentes."
+    },
+    {
+      "q": "Qual é a diferença entre margem de lucro e ROI?",
+      "a": "A margem de lucro divide o lucro líquido pela receita bruta (quanto sobra de cada dólar recebido do comprador). O ROI divide o lucro líquido pelo custo total, que inclui custo base, frete do fornecedor, taxas da plataforma e publicidade (o retorno sobre o dinheiro gasto para produzir e vender o pedido)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Preços e custos",
+    "platformLabel": "Taxas por plataforma",
+    "presetEtsy": "Etsy",
+    "presetShopify": "Shopify",
+    "presetAmazonMerch": "Amazon Merch",
+    "presetCustom": "Personalizado",
+    "pricingHeading": "Preço do pedido e publicidade",
+    "retailPrice": "Preço de venda",
+    "shippingCharged": "Frete cobrado do cliente",
+    "discountPct": "Desconto (%)",
+    "adCostPerOrder": "Custo de publicidade por pedido",
+    "costsHeading": "Produção e envio",
+    "baseCost": "Custo base do produto",
+    "fulfillmentShipping": "Frete do fornecedor",
+    "feesHeading": "Taxas da plataforma e de pagamento",
+    "transactionPct": "Taxa de transação (%)",
+    "paymentPct": "Taxa de pagamento (%)",
+    "paymentFixed": "Taxa fixa de pagamento",
+    "listingFee": "Taxa de anúncio do produto",
+    "monthlyUnits": "Unidades vendidas por mês",
+    "resetDefaults": "Restaurar valores padrão",
+    "summaryHeading": "Resumo do lucro",
+    "netProfitLabel": "Lucro líquido por unidade",
+    "profitMargin": "Margem de lucro",
+    "roi": "ROI (retorno sobre o custo)",
+    "breakEvenPrice": "Preço de venda de equilíbrio",
+    "monthlyRevenue": "Receita mensal",
+    "monthlyProfit": "Lucro líquido mensal",
+    "breakdownHeading": "Detalhamento por pedido",
+    "metric": "Item",
+    "value": "Valor",
+    "discountedPrice": "Preço de venda com desconto",
+    "grossRevenue": "Receita bruta por pedido",
+    "transactionFee": "Taxa de transação",
+    "paymentFee": "Taxa de processamento de pagamento",
+    "totalFees": "Total de taxas da plataforma",
+    "totalCost": "Custo total por pedido",
+    "netProfit": "Lucro líquido por unidade",
+    "errorInvalid": "Informe números válidos e não negativos (preço de venda maior que 0, percentuais de 0 a 99 e taxas de transação + pagamento somando menos de 100%)."
+  }
+}

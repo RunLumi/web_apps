@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   computeCross,
   formatCrossSummary,
+  formatRatioAnnouncement,
   gcd,
   gcdArray,
   simplifyRatio,
@@ -268,4 +270,45 @@ test('formatCrossSummary produces structured copy text', () => {
   assert.match(summary, /Phenotype ratio: 3:1/);
   assert.match(summary, /- Purple \(A_\): 3\/4 \(75%\)/);
   assert.match(summary, /- White \(aa\): 1\/4 \(25%\)/);
+});
+
+test('full-width letters from CJK input methods parse like ASCII', () => {
+  const result = computeCross('Ａａ', '　ａＡ　', 'monohybrid');
+  assert.equal(result.ok, true);
+  if (result.ok) assert.equal(result.parent2.canonical, 'Aa');
+  const di = computeCross('ＡａＢｂ', 'AaBb', 'dihybrid');
+  assert.equal(di.ok && di.phenotypeRatio, '9:3:3:1');
+  // Failure path: full-width digits are still not alleles.
+  assert.equal(computeCross('Ａ１', 'Aa', 'monohybrid').ok, false);
+});
+
+test('screen readers get a short ratio announcement and named tables', () => {
+  const labels = { genotypeRatioLabel: 'Genotype ratio', phenotypeRatioLabel: 'Phenotype ratio' };
+  assert.equal(
+    formatRatioAnnouncement(computeCross('Aa', 'Aa', 'monohybrid'), labels),
+    'Phenotype ratio: 3:1; Genotype ratio: 1:2:1',
+  );
+  // Boundary: a single genotype gives a ratio of 1.
+  assert.equal(
+    formatRatioAnnouncement(computeCross('AA', 'aa', 'monohybrid'), labels),
+    'Phenotype ratio: 1; Genotype ratio: 1',
+  );
+  assert.equal(formatRatioAnnouncement(computeCross('', 'Aa', 'monohybrid'), labels), '');
+
+  const app = readFileSync(new URL('../src/apps/punnett-square/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /role="status"/);
+  assert.doesNotMatch(app, /aria-live=/);
+  assert.match(app, /aria-describedby=/);
+  for (const key of ['punnettHeading', 'genotypesHeading', 'phenotypesHeading']) {
+    assert.ok(app.includes('aria-label={ui.' + key + '}'), key);
+  }
+});
+
+test('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/punnett-square/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(title && [...title].length <= 60, file + ' title is too long');
+    assert.ok(description && [...description].length <= 155, file + ' description is too long');
+  }
 });

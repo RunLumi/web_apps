@@ -149,7 +149,8 @@ export function parseParent(
   raw: string,
   mode: CrossMode,
 ): { ok: true; parent: ParsedParent } | { ok: false; code: CrossErrorCode } {
-  const trimmed = raw.trim();
+  // NFKC folds full-width letters (typed with CJK input methods) to ASCII.
+  const trimmed = raw.normalize('NFKC').trim();
   if (!trimmed) {
     return { ok: false, code: 'empty_input' };
   }
@@ -422,6 +423,15 @@ export function computeCross(
     phenotypes,
     phenotypeRatio: phenoRatio.ratio,
   };
+}
+
+/** Short result text for screen readers; empty while the input is invalid. */
+export function formatRatioAnnouncement(
+  outcome: CrossOutcome,
+  labels: Pick<SummaryLabels, 'genotypeRatioLabel' | 'phenotypeRatioLabel'>,
+): string {
+  if (!outcome.ok) return '';
+  return `${labels.phenotypeRatioLabel}: ${outcome.phenotypeRatio}; ${labels.genotypeRatioLabel}: ${outcome.genotypeRatio}`;
 }
 
 export function formatCrossSummary(result: CrossResult, labels: SummaryLabels): string {

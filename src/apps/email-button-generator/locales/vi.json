@@ -2,7 +2,7 @@
   "name": "Trình tạo nút email HTML",
   "title": "Tạo nút HTML inline CSS chuẩn email hỗ trợ Outlook VML",
   "summary": "Tạo nút bấm HTML bền vững cho email với inline CSS, Outlook VML và kiểm tra tương phản WCAG.",
-  "description": "Thiết kế nút HTML tương thích mọi trình đọc email bằng bố cục bảng, inline CSS và mã dự phòng VML cho Microsoft Outlook. Tùy chỉnh màu sắc, viền, bo góc, khoảng đệm, kích thước, xem trước sáng/tối, kiểm tra độ tương phản WCAG rồi sao chép hoặc tải tệp HTML.",
+  "description": "Tạo nút HTML thân thiện với email bằng inline CSS và mã dự phòng VML cho Outlook. Chỉnh màu, bo góc, đệm, kiểm tra WCAG rồi sao chép hoặc tải tệp.",
   "keywords": "tao nut email html css inline vml outlook newsletter cta bang",
   "steps": [
     "Chọn một mẫu có sẵn hoặc nhập nhãn nút và đường dẫn đích (https, http, mailto, tel hoặc #).",

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   INITIAL_CONFIG,
@@ -6,9 +7,12 @@ import {
   computeArcSizePercent,
   computeButtonHeight,
   contrastRatio,
+  errorDescribes,
   escapeHtml,
+  estimateVmlWidth,
   evaluateContrast,
   generateEmailButton,
+  invalidFields,
   normalizeHexColor,
   validateUrl,
 } from '../src/apps/email-button-generator/button.ts';
@@ -203,4 +207,63 @@ describe('email-button-generator pure logic', () => {
     const badRadius = generateEmailButton({ ...INITIAL_CONFIG, borderRadius: 120 });
     assert.deepEqual(badRadius, { ok: false, error: 'invalidRadius' });
   });
+
+  it('widens the Outlook VML shape for full-width and emoji labels', () => {
+    const width = (label: string) => estimateVmlWidth({ ...INITIAL_CONFIG, label });
+    // 12 full-width characters at 16 px plus 28 px padding on each side.
+    assert.equal(width('無料トライアルを開始する'), 248);
+    assert.equal(width('🎉🎉🎉🎉🎉'), 136);
+    assert.equal(width('Get started'), 165);
+    assert.equal(width('始'), 120);
+    assert.equal(width('始'.repeat(120)), 600);
+    const result = generateEmailButton({ ...INITIAL_CONFIG, label: '無料トライアルを開始する' });
+    assert.ok(result.ok && result.html.includes('width:248px;'));
+  });
+
+  it('does not round a contrast ratio up onto a threshold it misses', () => {
+    const near = evaluateContrast('#0051c7', '#ffffff');
+    assert.equal(near.level, 'aa');
+    assert.equal(near.formatted, '6.99:1');
+    assert.equal(near.ratio, 6.99);
+    assert.equal(evaluateContrast('#000000', '#ffffff').formatted, '21.00:1');
+    assert.equal(evaluateContrast('#ffffff', '#2563eb').formatted, '5.17:1');
+  });
+
+  it('ties the shown error message only to the fields it is about', () => {
+    assert.ok(errorDescribes('emptyLabel', 'label'));
+    assert.ok(errorDescribes('invalidUrl', 'url'));
+    assert.ok(errorDescribes('invalidColor', 'borderColor'));
+    assert.ok(!errorDescribes('emptyLabel', 'textColor'));
+    assert.ok(!errorDescribes('invalidUrl', 'bgColor'));
+    assert.ok(!errorDescribes('invalidColor', 'url'));
+  });
+
+  it('names each typed field that fails validation', () => {
+    assert.deepEqual(invalidFields(INITIAL_CONFIG), []);
+    assert.deepEqual(invalidFields({ ...INITIAL_CONFIG, label: 'a'.repeat(120) }), []);
+    assert.deepEqual(invalidFields({ ...INITIAL_CONFIG, label: 'a'.repeat(121) }), ['label']);
+    assert.deepEqual(
+      invalidFields({ ...INITIAL_CONFIG, url: 'javascript:alert(1)', textColor: '#12' }),
+      ['url', 'textColor'],
+    );
+    assert.deepEqual(invalidFields({ ...INITIAL_CONFIG, bgColor: '"><x', borderColor: '' }), [
+      'bgColor',
+      'borderColor',
+    ]);
+  });
+});
+
+it('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/email-button-generator/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(
+      title.length > 0 && title.length <= 60,
+      file + ' title has ' + title.length + ' characters',
+    );
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      file + ' description has ' + description.length + ' characters',
+    );
+  }
 });

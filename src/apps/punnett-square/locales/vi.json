@@ -1,8 +1,8 @@
 {
   "name": "Bảng Punnett Di Truyền",
-  "title": "Bảng Punnett lai di truyền & máy tính tỉ lệ kiểu gen, kiểu hình",
+  "title": "Bảng Punnett: tính tỉ lệ kiểu gen, kiểu hình phép lai",
   "summary": "Lập bảng lai đơn tính 2×2 và lưỡng tính 4×4 kèm tỉ lệ kiểu gen và kiểu hình.",
-  "description": "Trực quan hóa phép lai đơn tính (Aa × Aa) và lưỡng tính (AaBb × AaBb) trên bảng Punnett, tính chính xác tỉ lệ kiểu gen và kiểu hình Men-đen, hỗ trợ trội không hoàn toàn và sao chép tóm tắt ngay trên trình duyệt.",
+  "description": "Lập bảng Punnett cho phép lai đơn tính và lưỡng tính, tính tỉ lệ kiểu gen, kiểu hình, thử trội không hoàn toàn và sao chép bản tóm tắt.",
   "keywords": "bảng punnett lai di truyền phép lai đơn tính lưỡng tính tỉ lệ kiểu gen kiểu hình men-đen alen sinh học",
   "steps": [
     "Chọn chế độ Lai đơn tính (2×2) cho một cặp gen hoặc Lai lưỡng tính (4×4) cho hai cặp gen phân ly độc lập, rồi nhập kiểu gen bố mẹ hoặc chọn mẫu nhanh.",

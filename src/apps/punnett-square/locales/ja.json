@@ -1,0 +1,81 @@
+{
+  "name": "パネットスクエア計算ツール",
+  "title": "パネットスクエア計算｜遺伝子型と表現型の分離比",
+  "summary": "2×2の一遺伝子雑種と4×4の二遺伝子雑種の交配表を作り、遺伝子型と表現型の分離比を求めます。",
+  "description": "Aa × AaやAaBb × AaBbの交配をパネットスクエアで図示し、遺伝子型と表現型の分離比を計算。不完全優性の切り替えと結果のコピーにも対応します。",
+  "keywords": "パネットスクエア 遺伝 計算 分離比 遺伝子型 表現型 メンデルの法則 一遺伝子雑種 二遺伝子雑種 優性 劣性 顕性 潜性 対立遺伝子",
+  "steps": [
+    "1つの遺伝子なら「一遺伝子雑種（2×2）」、独立した2つの遺伝子なら「二遺伝子雑種（4×4）」を選び、両親の遺伝子型を入力するか、入力例を選びます。",
+    "一遺伝子雑種では、完全優性と不完全優性を切り替えられます。形質名を入力すると、表現型がわかりやすくなります。",
+    "色分けされたパネットスクエア、遺伝子型と表現型の確率の表、約分した分離比を確認し、まとめをコピーします。"
+  ],
+  "example": "一遺伝子雑種 Aa × Aa では、配偶子 A と a の組み合わせが4マスになります。AAが1（25%）、Aaが2（50%）、aaが1（25%）で、遺伝子型の比は1:2:1です。完全優性ではAAとAaが同じ優性の表現型になるため、優性75%、劣性25%（表現型の比は3:1）です。二遺伝子雑種 AaBb × AaBb では16通りの組み合わせから、表現型の比が9:3:3:1（56.25%、18.75%、18.75%、6.25%）になります。",
+  "faqs": [
+    {
+      "q": "一遺伝子雑種と二遺伝子雑種の違いは何ですか？",
+      "a": "一遺伝子雑種は、2つの対立遺伝子を持つ1つの遺伝子（Aa × Aaなど）の遺伝を、4通りの組み合わせがある2×2の表で調べます。二遺伝子雑種は、独立して分配される2つの遺伝子（AaBb × AaBbなど）を、16通りの組み合わせがある4×4の表で調べます。"
+    },
+    {
+      "q": "不完全優性だと表現型の分離比はどう変わりますか？",
+      "a": "完全優性では、ヘテロ接合体（Aa）は優性ホモ接合体（AA）と同じ表現型になり、Aa × Aaの比は3:1です。不完全優性ではAaが中間の表現型になるため、表現型の比は遺伝子型の比と同じ1:2:1になります。"
+    },
+    {
+      "q": "実際の生物の形質はすべて、パネットスクエアの単純なメンデル比に従いますか？",
+      "a": "いいえ。実際の形質の多くは、多因子遺伝（複数の遺伝子が関わる）や共優性（ABO式血液型のように両方の対立遺伝子が現れる）、伴性遺伝、同じ染色体上の連鎖を示したり、環境の影響を強く受けたりします。パネットスクエアは、単一の遺伝子や独立の法則が成り立つ理想的な場合を表すモデルです。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "交配の種類",
+    "modeMonohybrid": "一遺伝子雑種（2×2）",
+    "modeDihybrid": "二遺伝子雑種（4×4）",
+    "presetsLabel": "入力例",
+    "parentsHeading": "親の遺伝子型",
+    "parent1Label": "親1",
+    "parent2Label": "親2",
+    "parent1MonoPlaceholder": "例：Aa",
+    "parent2MonoPlaceholder": "例：Aa",
+    "parent1DiPlaceholder": "例：AaBb",
+    "parent2DiPlaceholder": "例：AaBb",
+    "swapParents": "親を入れ替える",
+    "dominanceLabel": "優性の種類",
+    "dominanceComplete": "完全優性",
+    "dominanceIncomplete": "不完全優性",
+    "traitLabelsHeading": "形質名（任意）",
+    "gene1DominantLabel": "遺伝子1の優性形質",
+    "gene1RecessiveLabel": "遺伝子1の劣性形質",
+    "gene1IntermediateLabel": "中間の形質",
+    "gene2DominantLabel": "遺伝子2の優性形質",
+    "gene2RecessiveLabel": "遺伝子2の劣性形質",
+    "traitPlaceholderDom": "優性の形質",
+    "traitPlaceholderRec": "劣性の形質",
+    "traitPlaceholderInt": "中間の形質名",
+    "traitPlaceholderDom1": "遺伝子1の優性",
+    "traitPlaceholderRec1": "遺伝子1の劣性",
+    "traitPlaceholderDom2": "遺伝子2の優性",
+    "traitPlaceholderRec2": "遺伝子2の劣性",
+    "resultHeading": "交配の結果",
+    "punnettHeading": "パネットスクエア",
+    "gametesCaption": "親1の配偶子（行）× 親2の配偶子（列）",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "遺伝子型の比",
+    "phenotypeRatioLabel": "表現型の比",
+    "totalOffspringLabel": "組み合わせの総数",
+    "genotypesHeading": "遺伝子型の内訳",
+    "phenotypesHeading": "表現型の内訳",
+    "colGenotype": "遺伝子型",
+    "colPhenotype": "表現型",
+    "colCount": "数",
+    "colShare": "確率",
+    "colRatio": "比",
+    "phenoDominant": "優性",
+    "phenoIntermediate": "中間",
+    "phenoRecessive": "劣性",
+    "summaryTitle": "パネットスクエアのまとめ",
+    "crossLabel": "交配",
+    "errorEmptyInput": "両親の遺伝子型を入力してください。",
+    "errorInvalidMono": "親ごとに同じ遺伝子の文字を2つ入力してください（例：AA、Aa、aa）。",
+    "errorInvalidDi": "親ごとに2組の遺伝子を表す4文字を入力してください（例：AaBb、aabb）。",
+    "errorLetterMismatch": "両親で同じ遺伝子の文字を使ってください。",
+    "errorDuplicateGene": "二遺伝子雑種では、異なる2種類の遺伝子の文字を使ってください（例：AとB）。"
+  }
+}

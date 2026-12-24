@@ -1,0 +1,68 @@
+{
+  "name": "Calcolatore di profitto POD",
+  "title": "Calcolo guadagno print on demand: magliette e merch",
+  "summary": "Calcola profitto netto per pezzo, margine, ROI, prezzo di pareggio e guadagno mensile per abbigliamento e gadget stampati su richiesta.",
+  "description": "Stima il guadagno di magliette e merch in print on demand: commissioni Etsy, Shopify, Amazon Merch o personalizzate, prezzo di pareggio ed export CSV.",
+  "keywords": "calcolo guadagno print on demand calcolatore margine pod magliette personalizzate merch commissioni etsy shopify amazon merch prezzo di pareggio",
+  "steps": [
+    "Scegli una piattaforma preimpostata (Etsy, Shopify, Amazon Merch o Personalizzata) per compilare le commissioni tipiche di transazione, pagamento e inserzione.",
+    "Inserisci prezzo di vendita, spedizione addebitata, costo base del prodotto, spedizione del fornitore, sconto, spesa pubblicitaria per ordine e vendite mensili previste.",
+    "Controlla profitto netto per pezzo, margine, ROI, prezzo di vendita di pareggio e proiezioni mensili, poi copia o scarica il dettaglio in CSV."
+  ],
+  "example": "Vendendo una maglietta su Etsy a 28,00 $ più 4,99 $ di spedizione (32,99 $ di ricavo lordo), con un costo base di 11,50 $, 4,50 $ di spedizione del fornitore, 0% di sconto, commissione di transazione del 6,5% (2,14 $), commissione di pagamento del 3,0% + 0,25 $ (1,24 $), tariffa di inserzione di 0,20 $ e 3,50 $ di pubblicità, si ottengono 3,58 $ di commissioni totali della piattaforma, 23,08 $ di costo totale, 9,91 $ di profitto netto per pezzo, un margine di profitto del 30,03%, un ROI del 42,91%, un prezzo di vendita di pareggio di 17,06 $ e 990,60 $ di profitto mensile con 100 pezzi.",
+  "faqs": [
+    {
+      "q": "Come si calcola il prezzo di vendita di pareggio?",
+      "a": "Il calcolatore trova il prezzo di vendita, prima dello sconto e senza spedizione, con cui il profitto netto è zero, considerando sconto, commissioni percentuali di transazione e pagamento, commissioni fisse, costo base, spedizione del fornitore e pubblicità per ordine. Se la spedizione addebitata copre già tutti i costi e le commissioni, il prezzo di pareggio è 0,00. Altrimenti il risultato viene arrotondato per eccesso al centesimo, così quel prezzo copre tutti i costi e le commissioni."
+    },
+    {
+      "q": "Quali commissioni sono incluse nelle preimpostazioni?",
+      "a": "Etsy compila 6,5% di commissione di transazione, 3,0% + 0,25 di elaborazione del pagamento e 0,20 di tariffa di inserzione. Shopify compila 0% di commissione di transazione e 2,9% + 0,30 di elaborazione del pagamento. Amazon Merch compila una commissione di piattaforma del 15%. Puoi modificare qualsiasi campo se il tuo piano, il tuo paese o la tua nicchia applicano tariffe diverse."
+    },
+    {
+      "q": "Che differenza c’è tra margine di profitto e ROI?",
+      "a": "Il margine di profitto divide il profitto netto per il ricavo lordo (quanto ti resta di ogni dollaro incassato dall’acquirente). Il ROI divide il profitto netto per il costo totale, che comprende costo base, spedizione del fornitore, commissioni della piattaforma e pubblicità (il rendimento del denaro speso per produrre e vendere l’ordine)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Prezzi e costi",
+    "platformLabel": "Commissioni preimpostate per piattaforma",
+    "presetEtsy": "Etsy",
+    "presetShopify": "Shopify",
+    "presetAmazonMerch": "Amazon Merch",
+    "presetCustom": "Personalizzata",
+    "pricingHeading": "Prezzo dell’ordine e pubblicità",
+    "retailPrice": "Prezzo di vendita",
+    "shippingCharged": "Spedizione addebitata",
+    "discountPct": "Sconto (%)",
+    "adCostPerOrder": "Costo pubblicitario per ordine",
+    "costsHeading": "Produzione e spedizione",
+    "baseCost": "Costo base del prodotto",
+    "fulfillmentShipping": "Spedizione del fornitore",
+    "feesHeading": "Commissioni di piattaforma e pagamento",
+    "transactionPct": "Commissione di transazione (%)",
+    "paymentPct": "Commissione di pagamento (%)",
+    "paymentFixed": "Commissione di pagamento fissa",
+    "listingFee": "Tariffa di inserzione",
+    "monthlyUnits": "Pezzi venduti al mese",
+    "resetDefaults": "Ripristina valori predefiniti",
+    "summaryHeading": "Riepilogo del profitto",
+    "netProfitLabel": "Profitto netto per pezzo",
+    "profitMargin": "Margine di profitto",
+    "roi": "ROI (rendimento sui costi)",
+    "breakEvenPrice": "Prezzo di vendita di pareggio",
+    "monthlyRevenue": "Ricavo mensile",
+    "monthlyProfit": "Profitto netto mensile",
+    "breakdownHeading": "Dettaglio per ordine",
+    "metric": "Voce",
+    "value": "Importo",
+    "discountedPrice": "Prezzo di vendita scontato",
+    "grossRevenue": "Ricavo lordo per ordine",
+    "transactionFee": "Commissione di transazione",
+    "paymentFee": "Commissione di elaborazione del pagamento",
+    "totalFees": "Commissioni totali della piattaforma",
+    "totalCost": "Costo totale per ordine",
+    "netProfit": "Profitto netto per pezzo",
+    "errorInvalid": "Inserisci numeri validi e non negativi (prezzo di vendita maggiore di 0, percentuali da 0 a 99 e commissioni di transazione + pagamento inferiori al 100% in totale)."
+  }
+}

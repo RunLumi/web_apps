@@ -5,6 +5,9 @@ import {
   buildPodCsv,
   calculatePod,
   DEFAULT_POD_INPUT,
+  formatPodField,
+  invalidPodFields,
+  parsePodField,
   MAX_PCT_VALUE,
   MAX_POD_VALUE,
   PLATFORM_PRESETS,
@@ -261,4 +264,51 @@ test('every locale keeps titles within 60 and descriptions within 155 characters
       file + ' description has ' + description.length + ' characters',
     );
   }
+});
+
+test('fields accept a decimal comma in comma locales and reject invalid text', () => {
+  assert.equal(parsePodField('4,99', 'fr'), 4.99);
+  assert.equal(parsePodField('4,99', 'pt-BR'), 4.99);
+  assert.equal(parsePodField('4.99', 'it'), 4.99);
+  assert.equal(parsePodField('1.250,5', 'it'), 1250.5);
+  assert.equal(parsePodField('1,250.5', 'en'), 1250.5);
+  assert.equal(formatPodField(4.99, 'pt-PT'), '4,99');
+  assert.equal(formatPodField(4.99, 'en'), '4.99');
+  for (const bad of ['', '   ', 'abc', '4,9,9']) {
+    assert.ok(Number.isNaN(parsePodField(bad, 'fr')), bad);
+  }
+  for (const value of Object.values(DEFAULT_POD_INPUT)) {
+    assert.equal(parsePodField(formatPodField(value, 'fr'), 'fr'), value);
+  }
+});
+
+test('invalid fields are named so the form can mark them', () => {
+  assert.deepEqual(invalidPodFields(DEFAULT_POD_INPUT), []);
+  assert.deepEqual(invalidPodFields({ ...DEFAULT_POD_INPUT, retailPrice: 0 }), ['retailPrice']);
+  assert.deepEqual(invalidPodFields({ ...DEFAULT_POD_INPUT, baseCost: MAX_POD_VALUE }), []);
+  assert.deepEqual(invalidPodFields({ ...DEFAULT_POD_INPUT, baseCost: Number.NaN, discountPct: 100 }), [
+    'baseCost',
+    'discountPct',
+  ]);
+  assert.deepEqual(invalidPodFields({ ...DEFAULT_POD_INPUT, transactionPct: 60, paymentPct: 40 }), [
+    'transactionPct',
+    'paymentPct',
+  ]);
+});
+
+test('CSV follows the locale layout with semicolons and decimal commas', () => {
+  const result = calculatePod(DEFAULT_POD_INPUT);
+  assert.ok(result);
+  const lines = buildPodCsv(
+    result,
+    { metric: 'a;b', value: 'c,d' },
+    {
+      delimiter: ';',
+      decimal: ',',
+    },
+  ).split('\n');
+  assert.equal(lines[0], '"a;b";c,d');
+  assert.ok(lines.includes('Net profit per unit;9,91'));
+  assert.ok(lines.includes('Monthly units;100'));
+  assert.equal(buildPodCsv(result, { value: 'c,d' }).split('\n')[0], 'Metric,"c,d"');
 });

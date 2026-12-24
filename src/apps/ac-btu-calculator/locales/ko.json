@@ -1,0 +1,78 @@
+{
+  "name": "에어컨 BTU 계산기",
+  "title": "에어컨 용량 계산기: 방 크기별 냉방 BTU·kW",
+  "summary": "ENERGY STAR 바닥 면적 기준에 천장 높이, 햇빛, 인원, 주방 열, 단열 상태를 반영해 방에 맞는 에어컨 냉방 용량을 계산합니다.",
+  "description": "창문형·분리형·이동식 에어컨은 몇 BTU가 필요할까요? 미터나 피트로 방 크기를 입력하면 BTU/h, 권장 표준 용량, kW, 냉동톤, 대략적인 마력을 알려 줍니다.",
+  "keywords": "에어컨 용량 계산기 방 크기 에어컨 btu 계산 냉방 용량 kw 마력 냉동톤 벽걸이 에어컨 창문형 에어컨 이동식 에어컨 용량 선택",
+  "steps": [
+    "야드파운드법(ft) 또는 미터법(m)을 선택하고 방의 길이, 너비, 천장 높이와 평소 인원수를 입력하세요.",
+    "햇빛이 드는 정도와 벽·창문의 단열 수준을 선택하고, 조리 기구를 자주 사용하는 곳이면 주방 항목을 체크하세요.",
+    "권장 표준 용량을 확인하고 정확한 BTU/h, kW, 냉동톤, 마력을 비교한 뒤 조정 내역을 살펴보거나 요약을 복사하세요."
+  ],
+  "example": "15 ft × 20 ft(300 ft² / 27.9 m²) 방에 표준 천장 높이 8 ft, 보통의 햇빛, 2명, 주방 아님, 보통 단열인 경우: ENERGY STAR 기본 용량은 7,000 BTU/h이고 조정값은 0 BTU이므로 정확한 냉방 부하는 7,000 BTU/h(2.05 kW, 0.58 냉동톤, 약 0.78마력)입니다. 가장 가까운 표준 용량으로 올리면 8,000 BTU/h 에어컨을 권장합니다.",
+  "faqs": [
+    {
+      "q": "왜 가장 가까운 표준 용량으로 올려야 하나요?",
+      "a": "제조사는 가정용 에어컨을 6,000, 8,000, 9,000, 12,000, 18,000 BTU/h처럼 정해진 단계로 만듭니다. 약간 큰 용량을 고르면 한여름에도 계속 가동하지 않고 충분히 시원하게 할 수 있고, 지나치게 큰 용량 때문에 실내가 눅눅해지는 것도 피할 수 있습니다."
+    },
+    {
+      "q": "BTU/h, kW, 냉동톤, 마력은 어떤 관계인가요?",
+      "a": "냉방 1 kW는 3,412.14 BTU/h이고, 1 냉동톤(USRT)은 12,000 BTU/h입니다. 많은 시장에서는 가정용 에어컨을 마력(HP)으로도 표시하며, 1마력은 약 9,000 BTU/h로 봅니다(1.5마력 ≈ 12,000~13,500 BTU/h, 2마력 ≈ 18,000 BTU/h)."
+    },
+    {
+      "q": "주방에는 왜 4,000 BTU/h를 더하나요?",
+      "a": "오븐, 가스레인지, 냉장고, 식기세척기는 일반 침실이나 거실에는 없는 열과 습기를 계속 내보냅니다. ENERGY STAR 지침에 따라 4,000 BTU/h를 더하면 조리 중에도 주방을 쾌적하게 유지할 수 있습니다."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "방 정보",
+    "unitsLabel": "단위계",
+    "unitsImperial": "야드파운드법(ft)",
+    "unitsMetric": "미터법(m)",
+    "lengthLabel": "방 길이",
+    "widthLabel": "방 너비",
+    "ceilingHeightLabel": "천장 높이",
+    "occupantsLabel": "인원수",
+    "sunLabel": "햇빛 노출",
+    "sunShaded": "그늘이 많음(-10%)",
+    "sunAverage": "보통 햇빛(0%)",
+    "sunSunny": "햇빛이 매우 강함(+10%)",
+    "insulationLabel": "단열 상태",
+    "insulationGood": "단열 좋음(-5%)",
+    "insulationAverage": "단열 보통(0%)",
+    "insulationPoor": "단열 나쁨(+15%)",
+    "kitchenLabel": "주방입니다(+4,000 BTU)",
+    "resetDefaults": "기본값으로 재설정",
+    "resultsHeading": "용량 추정 결과",
+    "recommendedLabel": "권장 에어컨 용량",
+    "standardSizeNote": "가장 가까운 표준 냉방 용량으로 올림한 값",
+    "roomAreaLabel": "방 면적",
+    "exactBtuLabel": "계산된 냉방 부하",
+    "kwCoolingLabel": "냉방 능력(kW)",
+    "tonsCoolingLabel": "냉동톤",
+    "hpApproxLabel": "대략적인 마력(HP)",
+    "breakdownHeading": "BTU 조정 내역",
+    "colFactor": "항목",
+    "colAdjustment": "BTU 영향",
+    "rowBaseBtu": "기본 용량(방 면적)",
+    "rowHeightAdj": "천장 높이 조정",
+    "rowSunAdj": "햇빛 노출 조정",
+    "rowOccupantsAdj": "추가 인원(2명 초과)",
+    "rowKitchenAdj": "주방 열 부하",
+    "rowInsulationAdj": "단열 조정",
+    "rowTotalBtu": "계산된 총 냉방 부하",
+    "rowRecommendedBtu": "가장 가까운 표준 에어컨",
+    "ceilingNoteStandard": "표준(8 ft / 2.44 m 이하)",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "ft²",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "USRT",
+    "unitHp": "마력",
+    "summaryTitle": "에어컨 BTU 용량 계산 요약",
+    "copySummaryLabel": "요약 복사",
+    "errorInvalid": "유효한 양수 치수(길이와 너비는 1,000 이하, 천장 높이는 100 이하)와 1~500 사이의 정수 인원수를 입력하세요."
+  }
+}

@@ -17,7 +17,7 @@
     },
     {
       "q": "¿Por qué los números empiezan con el indicador ⠼ y reutilizan las letras a–j?",
-      "a": "El braille de seis puntos tiene 64 combinaciones posibles, así que los dígitos 1–9 y el 0 comparten patrones con las letras a–j. El indicador de número ⠼ (puntos 3, 4, 5 y 6) cambia la lectura a dígitos hasta que un espacio o una celda que no es dígito termina la secuencia numérica."
+      "a": "El braille de seis puntos tiene 64 combinaciones posibles, así que los dígitos 1–9 y el 0 comparten patrones con las letras a–j. El indicador de número ⠼ (puntos 3, 4, 5 y 6) cambia la lectura a dígitos. Un punto o una coma mantienen ese modo (3.5 es ⠼⠉⠲⠑); un espacio o cualquier otro carácter lo termina."
     },
     {
       "q": "¿Cómo funciona la fórmula de puntos Unicode del braille?",

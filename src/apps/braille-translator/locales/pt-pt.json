@@ -1,0 +1,58 @@
+{
+  "name": "Conversor visual de Braille e alfabeto Braille",
+  "title": "Converter texto em Braille online (UEB grau 1), com A–Z",
+  "summary": "Converta letras latinas e números para Braille Inglês Unificado (UEB) de grau 1, volte a passar Braille para texto e veja cada ponto em relevo.",
+  "description": "Conversor gratuito de Braille UEB grau 1, com células de pontos e alfabeto A–Z. O texto que escreve nunca é enviado, guardado nem adicionado ao URL.",
+  "keywords": "tradutor braille conversor texto para braille alfabeto braille pontos ueb grau 1 unicode descodificar acessibilidade",
+  "steps": [
+    "Escolha o modo Texto → Braille ou Braille → Texto e cole ou escreva até 50 000 carateres.",
+    "No modo Texto → Braille, ative ou desative o sinal de maiúscula (⠠) para decidir se as letras maiúsculas levam o prefixo do ponto 6.",
+    "Analise, uma a uma, as células interativas de 2×3 pontos em relevo, consulte o alfabeto A–Z mais abaixo e depois copie o resultado ou transfira-o como ficheiro de texto."
+  ],
+  "example": "A conversão de «Hello 2026» com o sinal de maiúscula ativado produz «⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋» (11 células Braille): o sinal de maiúscula ⠠ (ponto 6) precede o H e o sinal de número ⠼ (pontos 3, 4, 5, 6) introduz os algarismos 2, 0, 2, 6.",
+  "faqs": [
+    {
+      "q": "O que é o Braille Inglês Unificado (UEB) de grau 1?",
+      "a": "No grau 1 (Braille integral, sem contrações), cada letra e cada algarismo correspondem a uma célula de 6 pontos, sem abreviar palavras. Trata-se do código do inglês e não do Braille da língua portuguesa. A ferramenta converte também dez sinais de pontuação; qualquer outro caráter, incluindo letras acentuadas, mantém-se inalterado. É ideal para aprender o alfabeto, etiquetar objetos e verificar os padrões exatos de Braille Unicode."
+    },
+    {
+      "q": "Porque é que os números começam por ⠼ e repetem as letras a–j?",
+      "a": "O Braille de seis pontos permite 64 combinações, pelo que os algarismos 1–9 e 0 usam as mesmas células das letras a–j. O sinal de número ⠼ (pontos 3, 4, 5, 6) passa a leitura para algarismos. Um ponto final ou uma vírgula mantêm este modo (3.5 é ⠼⠉⠲⠑); um espaço ou qualquer outro caráter termina-o."
+    },
+    {
+      "q": "Como funciona a fórmula Unicode dos pontos Braille?",
+      "a": "O Unicode atribui aos padrões Braille o intervalo de U+2800 a U+28FF. A partir de 0x2800, cada ponto em relevo d acrescenta o bit (1 << (d − 1)): o ponto 1 soma 1, o ponto 2 soma 2, o ponto 3 soma 4, o ponto 4 soma 8, o ponto 5 soma 16 e o ponto 6 soma 32."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de conversão",
+    "modeTextToBraille": "Texto → Braille",
+    "modeBrailleToText": "Braille → Texto",
+    "inputHeading": "Texto a converter",
+    "clear": "Apagar",
+    "loadExample": "Carregar o exemplo",
+    "placeholderText": "Escreva texto, números ou pontuação…",
+    "placeholderBraille": "Cole carateres Braille Unicode (p. ex. ⠠⠓⠑⠇⠇⠕)…",
+    "markCapitals": "Assinalar letras maiúsculas (⠠)",
+    "outputHeading": "Resultado",
+    "cellsLabel": "células Braille",
+    "charactersLabel": "carateres",
+    "emptyPrompt": "Escreva texto ou cole Braille para converter.",
+    "errorLimit": "O texto introduzido é demasiado longo (máximo de 50 000 carateres).",
+    "legendHeading": "Detalhe visual dos pontos",
+    "legendHint": "Passe o cursor sobre uma célula ou coloque nela o foco para ver os números dos pontos em relevo.",
+    "legendTruncated": "A mostrar as primeiras",
+    "legendOf": "de",
+    "legendCells": "células.",
+    "dotsLabel": "Pontos",
+    "noDots": "nenhum",
+    "indicatorCapital": "Maiúscula",
+    "indicatorNumber": "Número",
+    "indicatorLetter": "Letra",
+    "indicatorSpace": "Espaço",
+    "indicatorNewline": "Mudança de linha",
+    "selectedCell": "Célula selecionada",
+    "chartHeading": "Alfabeto Braille A–Z (grau 1)",
+    "chartHint": "Cada cartão apresenta a letra, o caráter Braille Unicode, o padrão 2×3 de pontos em relevo e a numeração dos pontos."
+  }
+}
