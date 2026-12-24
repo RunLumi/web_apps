@@ -1,0 +1,54 @@
+{
+  "name": "Calculadora de porções de receita",
+  "title": "Calculadora de receitas: ajuste porções e veja em gramas",
+  "summary": "Aumente ou diminua os ingredientes de uma receita para outro número de porções, com frações de cozinha e gramas aproximados.",
+  "description": "Converta uma receita para mais ou menos porções: lê frações, intervalos e subtítulos e estima em gramas as medidas em xícaras e colheres.",
+  "keywords": "calculadora de receitas aumentar receita dividir receita pela metade converter porções xícaras para gramas medidas de cozinha",
+  "steps": [
+    "Informe quantas porções a receita rende e quantas você quer fazer, ou toque em um multiplicador rápido (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Cole a lista de ingredientes, um por linha e começando pela quantidade: números mistos, frações Unicode, intervalos com hífen e subtítulos são reconhecidos. Escreva as medidas em inglês (cups, tbsp, tsp) ou em g e ml; evite “c. de sopa”, porque “c.” é lido como cup.",
+    "Escolha o formato (3/4, ¾ ou 0.75), ligue ou desligue os gramas aproximados das medidas de volume e copie ou baixe a receita ajustada em .txt."
+  ],
+  "example": "Ao passar uma receita de 4 para 6 porções (1,5×), “1 1/2 cups all-purpose flour” (farinha) vira 2 1/4 cups (~270 g), “2 tbsp sugar” (açúcar) vira 3 tbsp (~38 g) e “1 1/4 cups milk” (leite) vira 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Como funciona o arredondamento para frações de cozinha?",
+      "a": "Quando a conta gera decimais difíceis de medir, como 0.333 ou 0.75, o modo de frações os aproxima das marcas usuais de xícaras e colheres medidoras (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Quantidades muito pequenas continuam em decimal, para que um tempero nunca vire zero nem salte para 1/8."
+    },
+    {
+      "q": "Por que pesar em gramas é melhor do que medir em xícaras?",
+      "a": "O que cabe em uma xícara muda bastante se a farinha ou o açúcar for pego direto do pacote, colocado às colheradas ou peneirado. Pesar em gramas mantém a mesma hidratação e textura quando você dobra a receita ou faz só metade. As estimativas usam os pesos padrão da xícara americana (cup), como 120 g/cup de farinha, 200 g/cup de açúcar e 227 g/cup de manteiga, e só reconhecem nomes de ingredientes em inglês ou vietnamita."
+    },
+    {
+      "q": "O que fazer com ovos e temperos fortes ao mudar a receita?",
+      "a": "Se der 1 1/2 ovo grande, bata de leve um ovo em uma tigela e use mais ou menos a metade, por peso ou volume (~25 g de um ovo grande). Ao dobrar ou triplicar, comece com um pouco menos de sal, pimenta, alho e fermento em pó do que o calculado e acerte a gosto."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porções e ingredientes",
+    "originalServingsLabel": "Porções originais",
+    "targetServingsLabel": "Porções desejadas",
+    "quickMultipliersLabel": "Multiplicadores rápidos",
+    "formatLabel": "Formato das quantidades",
+    "formatAscii": "Frações (3/4)",
+    "formatUnicode": "Caracteres Unicode (¾)",
+    "formatDecimal": "Decimais (0.75)",
+    "showApproxGramsLabel": "Mostrar gramas aproximados para cups/tbsp/tsp",
+    "recipeLabel": "Ingredientes da receita",
+    "recipePlaceholder": "Um ingrediente por linha, ex.: 1 1/2 cups flour ou Cobertura:",
+    "loadSampleButton": "Carregar exemplo",
+    "clearButton": "Limpar",
+    "errorServings": "Digite um número de porções válido, entre 0,1 e 1000.",
+    "outputHeading": "Receita ajustada",
+    "multiplierLabel": "Fator de multiplicação",
+    "parsedIngredientsLabel": "Ingredientes recalculados",
+    "tableHeading": "Detalhes dos ingredientes",
+    "colOriginal": "Antes",
+    "colScaled": "Depois",
+    "colApproxGrams": "Gramas (aprox.)",
+    "colIngredient": "Ingrediente",
+    "gramsNote": "Os gramas são aproximados e usam a xícara americana (1 cup = 16 tbsp = 48 tsp): 120 g/cup de farinha, 200 g/cup de açúcar e 227 g/cup de manteiga. Para calculá-los, escreva medidas e ingredientes em inglês (cups, flour, sugar, butter). O peso real varia conforme a compactação e a umidade.",
+    "emptyState": "Cole os ingredientes no campo da receita para calcular as novas quantidades.",
+    "notAvailable": "—"
+  }
+}

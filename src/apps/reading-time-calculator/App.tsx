@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { Copy, Range } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -108,6 +108,7 @@ function parseOptionalNumber(raw: string): number | null {
 }
 
 export default function App({ lang, ui, common }: AppProps) {
+  const targetErrorId = useId();
   const [mode, setMode] = useState<TimingMode>('text');
   const [text, setText] = useState(DEFAULT_SAMPLE_TEXT);
   const [wordsRaw, setWordsRaw] = useState(String(DEFAULT_WORDS_INPUT));
@@ -437,6 +438,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   placeholder={ui.targetMinutesPlaceholder}
                   value={targetMinutesRaw}
                   aria-invalid={target.invalid}
+                  aria-describedby={target.invalid ? targetErrorId : undefined}
                   onChange={(e) => setTargetMinutesRaw(e.target.value)}
                 />
               </label>
@@ -451,7 +453,11 @@ export default function App({ lang, ui, common }: AppProps) {
                 </select>
               </label>
             </div>
-            {target.invalid && <p role="alert">{ui.errorInvalidTarget}</p>}
+            {target.invalid && (
+              <p id={targetErrorId} role="alert">
+                {ui.errorInvalidTarget}
+              </p>
+            )}
             {/* Stays mounted so screen readers announce the budget when it first appears. */}
             <div className="stack" aria-live="polite">
               {result?.targetBudget && (

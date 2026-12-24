@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -52,6 +52,7 @@ function roundOne(value: number): number {
 
 export default function App({ lang, ui, common }: AppProps) {
   const [form, setForm] = useState<FormState>(() => toFormState(DEFAULT_FTP_INPUT));
+  const errorId = useId();
 
   const setWeightUnit = (nextUnit: WeightUnit) => {
     setForm((prev) => {
@@ -80,6 +81,9 @@ export default function App({ lang, ui, common }: AppProps) {
     weight: parseField(form.weight),
     weightUnit: form.weightUnit,
   });
+
+  const powerInvalid = !calc.ok && (calc.error === 'power_required' || calc.error === 'power_range');
+  const weightInvalid = !calc.ok && (calc.error === 'weight_required' || calc.error === 'weight_range');
 
   const modeLabels: Record<FtpMode, string> = {
     direct: ui.modeDirect,
@@ -217,6 +221,8 @@ export default function App({ lang, ui, common }: AppProps) {
             max={MAX_POWER_W}
             step={1}
             value={form.power}
+            aria-invalid={powerInvalid || undefined}
+            aria-describedby={powerInvalid ? errorId : undefined}
             onChange={(e) => setForm((prev) => ({ ...prev, power: e.target.value }))}
           />
         </label>
@@ -230,6 +236,8 @@ export default function App({ lang, ui, common }: AppProps) {
               max={maxWeightBound}
               step="0.1"
               value={form.weight}
+              aria-invalid={weightInvalid || undefined}
+              aria-describedby={weightInvalid ? errorId : undefined}
               onChange={(e) => setForm((prev) => ({ ...prev, weight: e.target.value }))}
             />
           </label>
@@ -270,7 +278,9 @@ export default function App({ lang, ui, common }: AppProps) {
         <h2>{ui.resultsHeading}</h2>
 
         {!calc.ok ? (
-          <p role="alert">{errorMessages[calc.error]}</p>
+          <p id={errorId} role="alert">
+            {errorMessages[calc.error]}
+          </p>
         ) : (
           <div className="stack" aria-live="polite">
             <div className="pair">

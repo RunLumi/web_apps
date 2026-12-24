@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -34,6 +34,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const targetServings = targetInput.trim() === '' ? Number.NaN : Number(targetInput);
   const validOriginal = isValidServings(originalServings);
   const validTarget = isValidServings(targetServings);
+  const errorId = useId();
 
   const result = scaleRecipe(recipeText, originalServings, targetServings, {
     format,
@@ -64,6 +65,8 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_SERVINGS}
               step="any"
               value={originalInput}
+              aria-invalid={!validOriginal}
+              aria-describedby={validOriginal ? undefined : errorId}
               onChange={(e) => setOriginalInput(e.target.value)}
             />
           </label>
@@ -75,6 +78,8 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_SERVINGS}
               step="any"
               value={targetInput}
+              aria-invalid={!validTarget}
+              aria-describedby={validTarget ? undefined : errorId}
               onChange={(e) => setTargetInput(e.target.value)}
             />
           </label>
@@ -99,7 +104,9 @@ export default function App({ lang, ui, common }: AppProps) {
         </div>
 
         {(!validOriginal || !validTarget) && (
-          <p role="alert">{ui.errorServings}</p>
+          <p id={errorId} role="alert">
+            {ui.errorServings}
+          </p>
         )}
 
         <label>

@@ -1,0 +1,54 @@
+{
+  "name": "Convertitore di dosi per ricette",
+  "title": "Convertitore dosi ricette: porzioni, frazioni e grammi",
+  "summary": "Ricalcola gli ingredienti di una ricetta per un altro numero di porzioni, con frazioni da cucina e grammi indicativi.",
+  "description": "Adatta una ricetta a più o meno porzioni: legge frazioni, intervalli e sottotitoli e stima i grammi per tazze e cucchiai.",
+  "keywords": "convertitore dosi ricette calcolo dosi per persone dimezzare ricetta raddoppiare dosi proporzioni ingredienti tazze in grammi",
+  "steps": [
+    "Inserisci le porzioni della ricetta e quelle che vuoi preparare, oppure tocca un moltiplicatore rapido (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Incolla l'elenco degli ingredienti, uno per riga e con la quantità all'inizio: numeri misti, frazioni Unicode, intervalli con il trattino e titoli di sezione vengono riconosciuti. Scrivi le unità in inglese (cups, tbsp, tsp) oppure in g e ml.",
+    "Scegli il formato (3/4, ¾ o 0.75), attiva o disattiva i grammi indicativi per le misure di volume, poi copia o scarica la ricetta adattata in .txt."
+  ],
+  "example": "Portando una ricetta da 4 a 6 porzioni (1,5×), «1 1/2 cups all-purpose flour» (farina) diventa 2 1/4 cups (~270 g), «2 tbsp sugar» (zucchero) diventa 3 tbsp (~38 g) e «1 1/4 cups milk» (latte) diventa 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Come funziona l'arrotondamento alle frazioni da cucina?",
+      "a": "Quando il calcolo produce decimali scomodi come 0.333 o 0.75, la modalità frazioni li porta alle misure abituali di tazze e cucchiai dosatori (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Le quantità molto piccole restano in decimali, così un condimento non viene mai azzerato né portato di colpo a 1/8."
+    },
+    {
+      "q": "Perché pesare in grammi è meglio che misurare in tazze?",
+      "a": "Quanto entra in una tazza cambia molto se farina o zucchero vengono presi direttamente dal sacchetto, versati a cucchiaiate o setacciati. Pesare in grammi garantisce la stessa idratazione e consistenza ogni volta che dimezzi o raddoppi le dosi. Le stime seguono i pesi standard della tazza americana (cup), per esempio 120 g/cup di farina, 200 g/cup di zucchero e 227 g/cup di burro, e riconoscono solo nomi di ingredienti in inglese o vietnamita."
+    },
+    {
+      "q": "Come mi regolo con uova e condimenti forti?",
+      "a": "Se ti servono 1 1/2 uova grandi, sbatti leggermente un uovo in una ciotola e aggiungine circa metà, in peso o in volume (~25 g per un uovo grande). Quando raddoppi o triplichi una ricetta, parti con un po' meno sale, peperoncino, aglio e lievito in polvere di quanto calcolato e poi regola a piacere."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porzioni e ingredienti",
+    "originalServingsLabel": "Porzioni della ricetta",
+    "targetServingsLabel": "Porzioni desiderate",
+    "quickMultipliersLabel": "Moltiplicatori rapidi",
+    "formatLabel": "Formato delle quantità",
+    "formatAscii": "Frazioni (3/4)",
+    "formatUnicode": "Caratteri Unicode (¾)",
+    "formatDecimal": "Decimali (0.75)",
+    "showApproxGramsLabel": "Mostra i grammi indicativi per cups/tbsp/tsp",
+    "recipeLabel": "Ingredienti della ricetta",
+    "recipePlaceholder": "Un ingrediente per riga, es. 1 1/2 cups flour oppure Glassa:",
+    "loadSampleButton": "Carica esempio",
+    "clearButton": "Cancella",
+    "errorServings": "Inserisci un numero di porzioni valido, tra 0,1 e 1000.",
+    "outputHeading": "Ricetta adattata",
+    "multiplierLabel": "Fattore di conversione",
+    "parsedIngredientsLabel": "Ingredienti ricalcolati",
+    "tableHeading": "Dettaglio degli ingredienti",
+    "colOriginal": "Prima",
+    "colScaled": "Dopo",
+    "colApproxGrams": "Grammi (circa)",
+    "colIngredient": "Ingrediente",
+    "gramsNote": "I grammi sono indicativi e si basano sulla tazza americana (1 cup = 16 tbsp = 48 tsp): 120 g/cup di farina, 200 g/cup di zucchero e 227 g/cup di burro. Per calcolarli, scrivi unità e ingredienti in inglese (cups, flour, sugar, butter). Il peso reale varia secondo quanto è pressato l'ingrediente e l'umidità.",
+    "emptyState": "Incolla gli ingredienti nel campo della ricetta per calcolare le nuove quantità.",
+    "notAvailable": "—"
+  }
+}
