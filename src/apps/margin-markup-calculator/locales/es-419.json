@@ -1,0 +1,81 @@
+{
+  "name": "Calculadora de margen y markup",
+  "title": "Calculadora de margen bruto y markup",
+  "summary": "Calcula la ganancia bruta, el margen %, el markup % y el precio de venta, los totales del lote y convierte markup en margen con una tabla.",
+  "description": "Margen vs. markup desde costo y precio, margen o markup objetivo: barra de ingresos, ganancia por lote, tabla de conversión y CSV, en tu navegador.",
+  "keywords": "calculadora margen bruto markup recargo sobre costo precio de venta ganancia comercio electrónico margen vs markup",
+  "steps": [
+    "Elige un modo de cálculo: Costo y precio para medir un precio actual, Costo y margen % para alcanzar un margen objetivo, o Costo y markup % para sumar un porcentaje fijo al costo.",
+    "Ingresa el costo unitario, el segundo dato del modo elegido y la cantidad de unidades para calcular los ingresos, el costo total y la ganancia bruta total del lote.",
+    "Revisa la comparación entre margen y markup, la barra de desglose de ingresos y la tabla de conversión; después, copia o descarga el informe completo en CSV."
+  ],
+  "example": "Un producto que cuesta 60.00 y se vende por 100.00 deja 40.00 de ganancia bruta por unidad. Eso equivale a un margen bruto del 40.00% (40 ÷ 100) frente a un markup del 66.67% (40 ÷ 60). Con 100 unidades, los ingresos totales son 10,000.00, el costo total es 6,000.00 y la ganancia bruta total es de 4,000.00.",
+  "faqs": [
+    {
+      "q": "¿Cuál es la diferencia entre margen bruto y markup?",
+      "a": "Ambos miden la ganancia bruta (precio de venta menos costo), pero dividen entre bases distintas. El margen bruto divide esa ganancia entre el precio de venta (lo que te queda de cada unidad de ingresos); el markup la divide entre el costo (cuánto añadiste a lo que pagaste)."
+    },
+    {
+      "q": "¿Por qué el margen bruto no puede llegar al 100%?",
+      "a": "Como el margen es la ganancia entre el precio de venta, llegar al 100% exigiría un costo igual a cero. Con cualquier costo positivo, la fórmula precio de venta = costo ÷ (1 − margen) divide entre cero en el 100%, así que el margen debe quedar siempre por debajo del 100%."
+    },
+    {
+      "q": "¿Cómo se convierte un markup del 50% en margen bruto?",
+      "a": "Usa la fórmula margen = markup ÷ (1 + markup). Para un markup del 50% (0.50), el resultado es 0.50 ÷ 1.50 = 33.33% de margen bruto. Por ejemplo, un artículo de 60 con un markup del 50% se vende a 90 y deja 30 de ganancia, que es el 33.33% de 90."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Datos de precios",
+    "modeLabel": "Modo de cálculo",
+    "modeCostPrice": "Costo y precio",
+    "modeCostMargin": "Costo y margen %",
+    "modeCostMarkup": "Costo y markup %",
+    "costLabel": "Costo unitario",
+    "priceLabel": "Precio de venta",
+    "targetMarginLabel": "Margen bruto objetivo (%)",
+    "targetMarkupLabel": "Markup objetivo (%)",
+    "unitsLabel": "Cantidad (unidades)",
+    "resetDefaults": "Restablecer valores",
+    "resultsHeading": "Margen frente a markup",
+    "statusProfit": "Ganancia",
+    "statusLoss": "Pérdida",
+    "statusBreakEven": "Punto de equilibrio",
+    "grossMarginLabel": "Margen bruto",
+    "markupLabel": "Markup",
+    "sellingPriceLabel": "Precio de venta",
+    "unitCostLabel": "Costo unitario",
+    "grossProfitUnit": "Ganancia bruta por unidad",
+    "grossLossUnit": "Pérdida bruta por unidad",
+    "costShareLabel": "Costo como % de los ingresos",
+    "notApplicable": "N/D",
+    "visualBarLabel": "Desglose de ingresos (costo frente a ganancia)",
+    "costBarSegment": "Costo",
+    "profitBarSegment": "Ganancia",
+    "lossBarNote": "El costo supera el precio de venta: este artículo se vende con pérdida bruta.",
+    "batchHeading": "Totales del lote",
+    "totalRevenue": "Ingresos totales",
+    "totalCost": "Costo total",
+    "totalGrossProfit": "Ganancia bruta total",
+    "referenceHeading": "Tabla de conversión",
+    "referenceTabMarkup": "Markup → Margen",
+    "referenceTabMargin": "Margen → Markup",
+    "colMarkup": "Markup %",
+    "colMargin": "Margen bruto %",
+    "colMultiplier": "Multiplicador",
+    "applyRow": "Aplicar",
+    "csvSectionCalc": "Resumen del cálculo",
+    "csvSectionRefMarkup": "Referencia de markup a margen",
+    "csvSectionRefMargin": "Referencia de margen a markup",
+    "csvMetric": "Métrica",
+    "csvValue": "Valor",
+    "errorInvalidCost": "Ingresa un costo unitario válido, igual o mayor que cero.",
+    "errorCostMustBePositive": "El costo unitario debe ser mayor que 0 para calcular a partir de un margen o markup objetivo.",
+    "errorInvalidPrice": "Ingresa un precio de venta mayor que 0.",
+    "errorInvalidMargin": "Ingresa un porcentaje de margen bruto válido (−1,000% o más).",
+    "errorMarginTooHigh": "El margen bruto debe ser estrictamente menor que 100%.",
+    "errorInvalidMarkup": "Ingresa un porcentaje de markup válido de hasta 10,000%.",
+    "errorMarkupTooLow": "El markup debe ser mayor que −100% para que el precio de venta sea superior a 0.",
+    "errorInvalidUnits": "Ingresa una cantidad de unidades válida, igual o mayor que cero.",
+    "errorOverflow": "Los resultados son demasiado grandes para calcularlos con seguridad. Reduce los valores."
+  }
+}

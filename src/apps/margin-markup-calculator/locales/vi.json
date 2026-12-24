@@ -2,7 +2,7 @@
   "name": "Tính biên lợi nhuận & markup",
   "title": "Máy tính biên lợi nhuận gộp và tỷ lệ cộng giá (markup)",
   "summary": "Tính nhanh lợi nhuận gộp, biên lợi nhuận %, markup %, giá bán, tổng lô hàng và quy đổi phần trăm bằng bảng tra cứu tức thì.",
-  "description": "So sánh biên lợi nhuận gộp (margin) và tỷ lệ cộng giá (markup) trực tiếp trên trình duyệt. Giải theo giá vốn & giá bán, biên mục tiêu hoặc markup mục tiêu, xem thanh phân bổ doanh thu, tổng lợi nhuận theo số lượng và xuất báo cáo CSV.",
+  "description": "So sánh margin và markup từ giá vốn & giá bán, biên hoặc markup mục tiêu: thanh doanh thu, lãi cả lô, bảng quy đổi, xuất CSV ngay trên trình duyệt.",
   "keywords": "biên lợi nhuận gộp markup tỷ lệ cộng giá tính giá bán giá vốn margin vs markup bán lẻ thương mại điện tử",
   "steps": [
     "Chọn chế độ tính: Giá vốn & giá bán để đo mức giá hiện tại, Giá vốn & biên % để tìm giá đạt biên mục tiêu, hoặc Giá vốn & markup % để cộng thêm phần trăm lên giá vốn.",

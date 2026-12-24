@@ -1,0 +1,83 @@
+{
+  "name": "Comparer deux listes",
+  "title": "Comparer deux listes en ligne : doublons et différences",
+  "summary": "Trouvez les éléments communs, ceux propres à chaque liste, l’union, la différence symétrique et la similarité de Jaccard.",
+  "description": "Comparez les listes A et B dans le navigateur : séparez par ligne, virgule, point-virgule ou tabulation, dédoublonnez, triez et exportez en TXT ou CSV.",
+  "keywords": "comparer deux listes comparer listes en ligne différences entre listes éléments communs doublons intersection union différence symétrique csv jaccard",
+  "steps": [
+    "Collez les éléments dans la liste A et la liste B, puis choisissez un séparateur (retour à la ligne, virgule, point-virgule, tabulation ou détection automatique).",
+    "Réglez la comparaison et le tri : suppression des espaces superflus, lignes vides ignorées, respect de la casse et ordre du résultat.",
+    "Passez d’un onglet de résultats à l’autre (Uniquement dans A, Uniquement dans B, Dans les deux, Union, Différence symétrique), puis copiez le résultat ou téléchargez-le en TXT ou CSV."
+  ],
+  "example": "La comparaison de la liste A (apple, banana, cherry, date, banana) avec la liste B (banana, cherry, elderberry, fig) retire 1 doublon dans A (banana) et donne : 2 éléments dans les deux (banana, cherry), 2 uniquement dans A (apple, date), 2 uniquement dans B (elderberry, fig), 6 dans l’union, 4 dans la différence symétrique et une similarité de Jaccard de 33,3 % (2 ÷ 6).",
+  "faqs": [
+    {
+      "q": "Que signifient intersection, union, différence et différence symétrique ?",
+      "a": "« Dans les deux » (A ∩ B) affiche les éléments présents dans les deux listes. « Uniquement dans A » (A − B) et « Uniquement dans B » (B − A) affichent ceux propres à un seul côté. L’union (A ∪ B) réunit tous les éléments distincts des deux listes. La différence symétrique (A △ B) garde les éléments présents dans une seule des deux listes, et la similarité de Jaccard mesure le recoupement par |A ∩ B| ÷ |A ∪ B|."
+    },
+    {
+      "q": "Comment les doublons et la casse sont-ils traités ?",
+      "a": "Les doublons au sein de chaque liste sont supprimés automatiquement et comptés dans le récapitulatif. Si la casse n’est pas respectée, des valeurs comme « Apple » et « apple » sont considérées comme identiques, et la graphie de la première occurrence est conservée."
+    },
+    {
+      "q": "Mes listes sont-elles envoyées ou enregistrées quelque part ?",
+      "a": "Non. La lecture, la comparaison, le tri et l’export CSV se font dans la mémoire de votre navigateur. Cet outil n’envoie ni n’enregistre vos listes : vos adresses e-mail, identifiants clients ou catalogues SKU restent confidentiels."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Listes à comparer",
+    "listALabel": "Liste A",
+    "listBLabel": "Liste B",
+    "listAPlaceholder": "Collez les éléments de la liste A…",
+    "listBPlaceholder": "Collez les éléments de la liste B…",
+    "swapLists": "Inverser A ↔ B",
+    "clearA": "Effacer A",
+    "clearB": "Effacer B",
+    "loadExample": "Charger l’exemple",
+    "delimiterLabel": "Séparateur d’entrée",
+    "delimiterNewline": "Retour à la ligne",
+    "delimiterComma": "Virgule (,)",
+    "delimiterSemicolon": "Point-virgule (;)",
+    "delimiterTab": "Tabulation",
+    "delimiterAuto": "Détection automatique",
+    "trimItems": "Supprimer les espaces superflus",
+    "ignoreEmpty": "Ignorer les lignes vides",
+    "caseSensitive": "Respecter la casse",
+    "sortLabel": "Trier le résultat",
+    "sortNone": "Ordre d’origine",
+    "sortAsc": "Alphabétique (A → Z)",
+    "sortDesc": "Inverse (Z → A)",
+    "sortNumeric": "Numérique (croissant)",
+    "outputHeading": "Résultats de la comparaison",
+    "outputFormatLabel": "Séparateur de sortie",
+    "formatNewline": "Un par ligne",
+    "formatComma": "Séparés par des virgules",
+    "formatSemicolon": "Séparés par des points-virgules",
+    "tabOnlyA": "Uniquement dans A",
+    "tabOnlyB": "Uniquement dans B",
+    "tabBoth": "Dans les deux (A ∩ B)",
+    "tabUnion": "Union (A ∪ B)",
+    "tabSymmetricDiff": "Différence symétrique",
+    "statOnlyA": "Uniquement dans A",
+    "statOnlyB": "Uniquement dans B",
+    "statBoth": "Dans les deux",
+    "statUnion": "Union",
+    "statJaccard": "Jaccard",
+    "duplicatesSummaryA": "Doublons supprimés dans A ",
+    "duplicatesSummaryB": "Doublons supprimés dans B ",
+    "uniqueCountLabel": "unique(s)",
+    "duplicatesRemovedLabel": "doublon(s) supprimé(s)",
+    "detectedDelimiterLabel": "Détecté ",
+    "emptyResult": "Aucun élément dans cette catégorie.",
+    "emptyPrompt": "Saisissez des éléments dans la liste A et la liste B pour les comparer.",
+    "errorCharsLimit": "L’une des listes dépasse la limite de 1 000 000 de caractères.",
+    "errorItemsLimit": "L’une des listes dépasse la limite de 100 000 éléments.",
+    "csvCategoryHeader": "Catégorie",
+    "csvItemHeader": "Élément",
+    "csvOnlyA": "Uniquement dans A",
+    "csvOnlyB": "Uniquement dans B",
+    "csvBoth": "Dans les deux",
+    "csvUnion": "Union",
+    "csvSymmetricDiff": "Différence symétrique"
+  }
+}

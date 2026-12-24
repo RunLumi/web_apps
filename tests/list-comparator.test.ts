@@ -211,3 +211,17 @@ test('numeric sort keeps exponent notation for English and German', () => {
   const de = compareLists('1,5e3\n2', '', { sortOutput: 'numeric', locale: 'de' }).union;
   assert.deepEqual(de, ['2', '1,5e3']);
 });
+
+test('numeric sort reads space and dot grouping in French and Portuguese', () => {
+  for (const locale of ['fr', 'pt-PT']) {
+    const result = compareLists('1 000\n2\n1.500\n1,5\n30', '', { sortOutput: 'numeric', locale });
+    assert.deepEqual(result.union, ['1,5', '2', '30', '1 000', '1.500'], locale);
+  }
+});
+
+test('ignoreEmpty drops whitespace-only lines when trimming is off', () => {
+  const result = compareLists(' a\n   \n\t\nb', '  ', { trimItems: false, ignoreEmpty: true });
+  assert.deepEqual(result.union, [' a', 'b']);
+  assert.equal(result.emptyRemovedA, 2);
+  assert.equal(result.emptyRemovedB, 1);
+});

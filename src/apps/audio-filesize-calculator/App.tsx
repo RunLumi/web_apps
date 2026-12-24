@@ -12,7 +12,6 @@ import {
   DECIMAL_MB,
   DEFAULT_AUDIO_STATE,
   MAX_FILE_COUNT,
-  MAX_STORAGE_VALUE,
   SAMPLE_RATES,
   buildDurationComparisonCsv,
   buildSizeComparisonCsv,
@@ -20,6 +19,7 @@ import {
   formatDuration,
   getAllowedBitrates,
   getDefaultBitrate,
+  getMaxStorageValue,
   isPcmOrLossless,
   type AudioFormat,
   type BitDepth,
@@ -346,7 +346,7 @@ export default function App({ lang, ui, common }: AppProps) {
               <input
                 type="number"
                 min={0.01}
-                max={MAX_STORAGE_VALUE}
+                max={getMaxStorageValue(form.storageUnit)}
                 step="any"
                 inputMode="decimal"
                 value={form.storageValue}

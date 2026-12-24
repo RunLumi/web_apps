@@ -2,7 +2,7 @@
   "name": "Margin vs. markup calculator",
   "title": "Gross profit margin vs. markup calculator",
   "summary": "Calculate gross profit, margin %, markup %, and selling price, view batch totals, and convert markup to margin with an instant reference table.",
-  "description": "Compare gross profit margin and markup directly in your browser. Solve from cost and selling price, target margin, or target markup, inspect the revenue breakdown bar and batch profit totals, use the conversion table, and export CSV.",
+  "description": "Margin vs. markup from cost and price, target margin or target markup: breakdown bar, batch profit, conversion table and CSV export, in your browser.",
   "keywords": "gross profit margin markup calculator pricing converter cost selling price ecommerce retail margin vs markup",
   "steps": [
     "Choose a solving mode: Cost & price to measure an existing price, Cost & margin % to hit a target margin, or Cost & markup % to add a fixed percentage on top of cost.",

@@ -6,6 +6,7 @@ import {
   calculateEdpi,
   DEFAULT_EDPI_INPUT,
   DPI_PRESETS,
+  fitsOnPad,
   GAME_IDS,
   MAX_DPI,
   MAX_SENSITIVITY,
@@ -361,7 +362,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 <span className="meta" dir="ltr">{ui.padReferenceLabel}</span>
               </div>
               <span className="meta">
-                {result.cmPer360 <= STANDARD_PAD_CM ? ui.padFitsNote : ui.padExceedsNote}
+                {fitsOnPad(result.cmPer360) ? ui.padFitsNote : ui.padExceedsNote}
               </span>
             </div>
 

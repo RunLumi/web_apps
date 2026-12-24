@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   buildMarginCsv,
   calculateMarginMarkup,
+  carryOverFields,
   DEFAULT_MARGIN_INPUT,
   MARGIN_REFERENCE_TABLE,
   marginFromMarkup,
@@ -212,4 +213,46 @@ test('RFC-4180 CSV export includes calculation rows, reference tables, and escap
   assert.ok(csv.includes('Total gross profit,4000.00'));
   assert.ok(csv.includes('50.00%,33.33%,1.50x'));
   assert.ok(csv.includes('40.00%,66.67%,1.67x'));
+});
+
+test('switching mode never rounds a valid result into an invalid input', () => {
+  const nearFull = calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, cost: 1, sellingPrice: 30000 });
+  assert.equal(nearFull.ok, true);
+  if (!nearFull.ok) return;
+  const margin = Number(carryOverFields(nearFull.value).targetMarginPct);
+  assert.ok(margin < 100);
+  const solved = calculateMarginMarkup({
+    ...DEFAULT_MARGIN_INPUT,
+    mode: 'cost-margin',
+    cost: 1,
+    targetMarginPct: margin,
+  });
+  assert.equal(solved.ok, true);
+  if (!solved.ok) return;
+  assert.ok(Math.abs(solved.value.sellingPrice - 30000) < 60);
+
+  const tiny = calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, cost: 0.001, sellingPrice: 0.001 });
+  assert.equal(tiny.ok, true);
+  if (!tiny.ok) return;
+  assert.equal(carryOverFields(tiny.value).sellingPrice, '0.001');
+
+  const usual = calculateMarginMarkup(DEFAULT_MARGIN_INPUT);
+  assert.equal(usual.ok, true);
+  if (!usual.ok) return;
+  assert.deepEqual(carryOverFields(usual.value), {
+    sellingPrice: '100',
+    targetMarginPct: '40',
+    targetMarkupPct: '66.67',
+  });
+});
+
+test('CSV follows the semicolon and decimal comma layout', () => {
+  const res = calculateMarginMarkup(DEFAULT_MARGIN_INPUT);
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+
+  const csv = buildMarginCsv(res.value, { markupLabel: 'A; B' }, { delimiter: ';', decimal: ',' });
+  assert.ok(csv.includes('Unit cost;60,00'));
+  assert.ok(csv.includes('"A; B";66,67%'));
+  assert.ok(csv.includes('50,00%;33,33%;1,50x'));
 });

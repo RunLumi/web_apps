@@ -1,8 +1,8 @@
 {
   "name": "Tính eDPI & Độ Nhạy Chuột cm/360",
-  "title": "Công cụ tính eDPI & cm/360, quy đổi độ nhạy Valorant, CS2, FPS",
+  "title": "Tính eDPI & cm/360, quy đổi độ nhạy Valorant, CS2, FPS",
   "summary": "Tính nhanh eDPI, cm/360, in/360 và số count mỗi vòng 360°, đồng thời quy đổi cùng một cảm giác di chuột sang Valorant, CS2, Apex Legends, Overwatch 2, R6 Siege, Fortnite, Call of Duty và Minecraft.",
-  "description": "Đo chính xác quãng đường di chuột để quay 360° theo cm và inch, so sánh với lót chuột 45 cm và đồng bộ độ nhạy giữa 8 tựa game FPS ở bất kỳ mức DPI đích nào — chạy hoàn toàn trên trình duyệt.",
+  "description": "Tính eDPI (DPI × độ nhạy) và cm/360, so quãng di chuột với lót 45 cm và đồng bộ độ nhạy giữa 8 game FPS ở mọi mức DPI đích.",
   "keywords": "tinh edpi cm 360 quy doi do nhay chuot valorant sang cs2 apex legends overwatch 2 fortnite r6 siege cod minecraft yaw dpi fps",
   "steps": [
     "Chọn tựa game đang chơi (hoặc chọn Tùy chỉnh để nhập hệ số yaw riêng), rồi điền DPI chuột và độ nhạy trong game.",
@@ -17,7 +17,7 @@
     },
     {
       "q": "Tại sao không thể so sánh trực tiếp eDPI giữa hai game khác nhau?",
-      "a": "Mỗi engine game quy định một góc quay ngang (yaw) khác nhau cho mỗi count chuột. Chẳng hạn Valorant dùng 0,07°/count trong khi CS2 và Apex Legends dùng 0,022°/count, nên 280 eDPI trong Valorant quay nhanh hơn hẳn 280 eDPI trong CS2. Khi chuyển game, hãy quy đổi theo cm/360 hoặc hệ số yaw."
+      "a": "Các engine game có thể quy định góc quay ngang (yaw) khác nhau cho mỗi count chuột. Chẳng hạn Valorant dùng 0,07°/count trong khi CS2 và Apex Legends dùng 0,022°/count, nên 280 eDPI trong Valorant quay nhanh hơn hẳn 280 eDPI trong CS2. Khi chuyển game, hãy quy đổi theo cm/360 hoặc hệ số yaw."
     },
     {
       "q": "Tốc độ con trỏ Windows và Raw Input có ảnh hưởng đến cm/360 không?",

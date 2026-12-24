@@ -1,0 +1,62 @@
+{
+  "name": "JSON naar TypeScript en Zod",
+  "title": "JSON naar TypeScript: interfaces, types en Zod-schema’s",
+  "summary": "Genereer nette TypeScript-interfaces, type-aliassen of Zod-schema’s uit voorbeeld-JSON.",
+  "description": "Zet JSON om in TypeScript-interfaces, types of Zod-schema’s, met optionele en nullable velden, ISO-datums en veilige sleutelnamen. Werkt in je browser.",
+  "keywords": "json to typescript json omzetten naar typescript interface generator zod schema codegen types afleiden optioneel nullable api payload",
+  "steps": [
+    "Plak een JSON-payload (tot 500 KB) of laad een van de ingebouwde API-voorbeelden.",
+    "Kies uitvoer als Interface, Type of Zod, geef het roottype een naam en zet export, readonly, inline nesting, optionele velden of ISO-8601-datumdetectie aan of uit.",
+    "Bekijk de statistieken van de afgeleide types en kopieer de gegenereerde code of download die als .ts-bestand."
+  ],
+  "example": "De invoer {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]} met rootnaam Root levert een aparte Post-interface op met id: number, summary?: string (ontbreekt in element 2) en score: number | null (nullable over de elementen heen), plus Root met user: string en posts: Post[]. In de Zod-modus gebruikt PostSchema z.string().optional() en z.number().nullable(), en de code eindigt met export type Root = z.infer<typeof RootSchema>;.",
+  "faqs": [
+    {
+      "q": "Hoe worden optionele en nullable velden uit arrays van objecten afgeleid?",
+      "a": "De generator doorloopt elk element van een array en voegt alle objectsleutels samen tot één structuur. Ontbreekt een property in minstens één element, dan wordt die optioneel (? in TypeScript, .optional() in Zod). Heeft een property in een van de elementen de waarde null, dan wordt die nullable (| null in TypeScript, .nullable() in Zod)."
+    },
+    {
+      "q": "Wanneer kies ik Interface, Type of Zod?",
+      "a": "Gebruik Interface voor uitbreidbare objectstructuren in TypeScript-projecten, Type voor compacte aliassen of unions en arrays op het hoogste niveau, en Zod als je naast statische types via z.infer ook runtimevalidatie van niet-vertrouwde API-antwoorden nodig hebt."
+    },
+    {
+      "q": "Wordt mijn JSON ergens geüpload?",
+      "a": "Nee. Je JSON wordt in je browsertabblad ingelezen, geanalyseerd en omgezet in code. Hij wordt nooit naar een server gestuurd of in de browseropslag bewaard, dus je voorbeeld-payloads blijven op je apparaat."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON-invoer",
+    "inputPlaceholder": "Plak hier een JSON-object of -array…",
+    "presetsLabel": "Voorbeelden",
+    "presetUser": "API-gebruiker",
+    "presetProducts": "Productlijst",
+    "presetConfig": "Configuratie",
+    "formatJson": "JSON opmaken",
+    "clear": "Wissen",
+    "rootNameLabel": "Naam van het roottype",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "Uitvoerformaat",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "Opties",
+    "exportToggle": "Trefwoord export toevoegen",
+    "readonlyToggle": "Readonly-properties (TypeScript)",
+    "inlineToggle": "Geneste objecten inline zetten",
+    "optionalAllToggle": "Alle velden optioneel maken",
+    "detectIsoDatesToggle": "ISO-8601-datums herkennen",
+    "outputHeading": "Gegenereerde code",
+    "emptyPrompt": "Plak JSON of kies een voorbeeld om types te genereren.",
+    "statTypes": "Aantal types",
+    "statKeys": "Sleutels",
+    "statOptional": "Optionele velden",
+    "statNullable": "Nullable velden",
+    "statIsoDates": "ISO-datums",
+    "errorTooLarge": "De JSON is groter dan de limiet van 500 KB. Kort de payload in en probeer het opnieuw.",
+    "errorMaxDepth": "De JSON is dieper genest dan het maximum van 32 niveaus.",
+    "errorInvalidJson": "Ongeldige JSON-syntaxis.",
+    "errorLineColumn": "Regel {line}, kolom {col}",
+    "rootTypeAria": "Naam van het roottype",
+    "jsonInputAria": "JSON-invoer"
+  }
+}

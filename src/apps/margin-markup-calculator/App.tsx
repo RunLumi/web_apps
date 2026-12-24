@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber, formatPercent } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber, formatPercent } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildMarginCsv,
   calculateMarginMarkup,
+  carryOverFields,
   DEFAULT_MARGIN_INPUT,
   MARGIN_REFERENCE_TABLE,
   MARKUP_REFERENCE_TABLE,
@@ -83,15 +84,11 @@ export default function App({ lang, ui, common }: AppProps) {
   const switchMode = (nextMode: SolveMode) => {
     if (nextMode === mode) return;
     if (calculation.ok) {
-      const current = calculation.value;
+      const next = carryOverFields(calculation.value);
       setForm((prev) => ({
         ...prev,
-        sellingPrice: String(Number(current.sellingPrice.toFixed(2))),
-        targetMarginPct: String(Number(current.grossMarginPct.toFixed(2))),
-        targetMarkupPct:
-          current.markupPct === null
-            ? prev.targetMarkupPct
-            : String(Number(current.markupPct.toFixed(2))),
+        ...next,
+        targetMarkupPct: next.targetMarkupPct ?? prev.targetMarkupPct,
       }));
     }
     setMode(nextMode);
@@ -139,7 +136,7 @@ export default function App({ lang, ui, common }: AppProps) {
       maximumFractionDigits: 2,
     })}×`;
 
-  const csv = calculation.ok ? buildMarginCsv(calculation.value, ui) : '';
+  const csv = calculation.ok ? buildMarginCsv(calculation.value, ui, csvLayoutFor(lang)) : '';
   const refRows = refTab === 'markup' ? MARKUP_REFERENCE_TABLE : MARGIN_REFERENCE_TABLE;
 
   const costBarWidth = calculation.ok
@@ -209,7 +206,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 <input
                   type="number"
                   min={MIN_MARGIN_PCT}
-                  max={99.99}
+                  max={99.999999999}
                   step="any"
                   value={form.targetMarginPct}
                   onChange={(e) => update('targetMarginPct')(e.target.value)}

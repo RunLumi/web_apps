@@ -1,0 +1,62 @@
+{
+  "name": "JSON 转 TypeScript 与 Zod",
+  "title": "JSON 转 TypeScript：接口、类型与 Zod Schema 生成器",
+  "summary": "根据示例 JSON 数据生成整洁的 TypeScript 接口、类型别名或 Zod Schema。",
+  "description": "将 JSON 转换为 TypeScript 接口、类型别名或 Zod Schema，支持可选与可为 null 的字段、ISO 日期和安全的键名。直接在浏览器中运行。",
+  "keywords": "json 转 typescript json 转 ts 接口生成器 zod schema 生成 代码生成 类型推断 可选字段 nullable api 响应",
+  "steps": [
+    "粘贴 JSON 数据（最大 500 KB），或载入内置的 API 示例。",
+    "选择 Interface、Type 或 Zod 输出，设置根类型名称，并按需开启或关闭 export、readonly、内联嵌套、全部可选和 ISO-8601 日期识别。",
+    "查看推断出的类型统计，然后复制生成的代码，或下载为 .ts 文件。"
+  ],
+  "example": "输入 {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]}，根类型名称设为 Root，会提取出 Post 接口：id: number、summary?: string（第 2 个元素中缺失）和 score: number | null（在各元素间可为 null），另有包含 user: string 和 posts: Post[] 的 Root。在 Zod 模式下，PostSchema 使用 z.string().optional() 和 z.number().nullable()，代码以 export type Root = z.infer<typeof RootSchema>; 结尾。",
+  "faqs": [
+    {
+      "q": "如何从对象数组中推断可选字段和可为 null 的字段？",
+      "a": "生成器会扫描数组中的每个元素，把所有对象的键合并成一个结构。只要有一个元素缺少某个属性，该属性就是可选的（TypeScript 中为 ?，Zod 中为 .optional()）。只要某个属性在任一元素中的值为 null，它就可为 null（TypeScript 中为 | null，Zod 中为 .nullable()）。"
+    },
+    {
+      "q": "Interface、Type 和 Zod 应该怎么选？",
+      "a": "在 TypeScript 项目中需要可扩展的对象结构时用 Interface；需要简洁的别名，或顶层联合类型和数组时用 Type；如果除了通过 z.infer 获得静态类型，还要在运行时校验不可信的 API 响应，则用 Zod。"
+    },
+    {
+      "q": "我的 JSON 数据会被上传到别处吗？",
+      "a": "不会。JSON 的解析、分析和代码生成都在您的浏览器标签页中完成。它不会发送到服务器，也不会保存到浏览器存储中，您的示例 API 数据只留在自己的设备上。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON 输入",
+    "inputPlaceholder": "在此粘贴 JSON 对象或数组…",
+    "presetsLabel": "示例",
+    "presetUser": "API 用户",
+    "presetProducts": "产品列表",
+    "presetConfig": "配置",
+    "formatJson": "格式化 JSON",
+    "clear": "清空",
+    "rootNameLabel": "根类型名称",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "输出格式",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "选项",
+    "exportToggle": "添加 export 关键字",
+    "readonlyToggle": "只读属性 readonly（TypeScript）",
+    "inlineToggle": "内联嵌套对象",
+    "optionalAllToggle": "将所有字段设为可选",
+    "detectIsoDatesToggle": "识别 ISO-8601 日期",
+    "outputHeading": "生成的代码",
+    "emptyPrompt": "粘贴 JSON 或选择一个示例即可生成类型。",
+    "statTypes": "类型",
+    "statKeys": "键",
+    "statOptional": "可选字段",
+    "statNullable": "可为 null 的字段",
+    "statIsoDates": "ISO 日期",
+    "errorTooLarge": "JSON 超过了 500 KB 的上限。请精简数据后重试。",
+    "errorMaxDepth": "JSON 嵌套超过了最大深度 32 层。",
+    "errorInvalidJson": "JSON 语法无效。",
+    "errorLineColumn": "第 {line} 行，第 {col} 列",
+    "rootTypeAria": "根类型名称",
+    "jsonInputAria": "JSON 输入"
+  }
+}

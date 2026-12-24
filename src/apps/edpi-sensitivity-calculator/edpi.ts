@@ -94,7 +94,17 @@ export function isGameId(value: string): value is GameId {
   return (GAME_IDS as readonly string[]).includes(value);
 }
 
-export function classifySensitivity(cmPer360: number): SensitivityRange {
+/** Rounds to the two decimals shown on screen, so labels never contradict the displayed distance. */
+function toDisplayedCm(cm: number): number {
+  return Math.round(cm * 100) / 100;
+}
+
+export function fitsOnPad(cmPer360: number): boolean {
+  return toDisplayedCm(cmPer360) <= STANDARD_PAD_CM;
+}
+
+export function classifySensitivity(rawCmPer360: number): SensitivityRange {
+  const cmPer360 = toDisplayedCm(rawCmPer360);
   if (cmPer360 >= 55) return 'veryLow';
   if (cmPer360 >= 40) return 'low';
   if (cmPer360 >= 28) return 'medium';

@@ -1,3 +1,5 @@
+import { leadingLocalizedNumber, parseLocalizedNumber } from '../../lib/i18n/numbers.ts';
+
 export type DelimiterMode = 'newline' | 'comma' | 'semicolon' | 'tab' | 'auto';
 export type ConcreteDelimiter = Exclude<DelimiterMode, 'auto'>;
 export type SortMode = 'none' | 'asc' | 'desc' | 'numeric';
@@ -77,8 +79,6 @@ const DEFAULT_CSV_LABELS: CsvLabels = {
   union: 'union',
   symmetricDiff: 'symmetric_diff',
 };
-
-const LEADING_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i;
 
 function normalizeLineEndings(input: string): string {
   return input.replace(/\r\n?/g, '\n');
@@ -169,7 +169,8 @@ export function parseList(
 
   for (let i = 0; i < tokens.length; i++) {
     const token = trimItems ? tokens[i].trim() : tokens[i];
-    if (ignoreEmpty && token.length === 0) {
+    // A line holding only whitespace is blank even when trimming is off.
+    if (ignoreEmpty && token.trim().length === 0) {
       emptyRemoved++;
       continue;
     }
@@ -186,37 +187,22 @@ export function parseList(
   return { items, emptyRemoved, resolvedDelimiter };
 }
 
+/** A number followed by an exponent, such as "1,5e3". */
+const EXPONENT_RE = /^([+-]?[\d.,'’ \u00a0\u202f]*\d)[eE]([+-]?\d+)/;
+
 /**
- * Reads a leading number written with the page locale's separators, such as "1,000"
- * in English or "2,5" and "1.000" in German. Returns null when neither applies.
+ * Reads the number at the start of a line with the page locale's separators, such as "1,000"
+ * in English, "2,5" and "1.000" in German or "1 000" in French. Returns null when there is none.
  */
-function createLocaleNumberParser(locale?: string): (value: string) => number | null {
-  const parts = new Intl.NumberFormat(locale || undefined).formatToParts(1234567.5);
-  const group = parts.find((part) => part.type === 'group')?.value ?? ',';
-  const decimal = parts.find((part) => part.type === 'decimal')?.value ?? '.';
-  const g = `\\${group}`;
-  const d = `\\${decimal}`;
-  // \s and punctuation both accept an identity escape without the "u" flag.
-  const grouped = new RegExp(
-    `^[+-]?\\d{1,3}(?:${g}\\d{3})+(?![\\d${g}])(?:${d}\\d+)?(?:[eE][+-]?\\d+)?`,
-  );
-  const fraction = new RegExp(`^[+-]?\\d*${d}\\d+(?![\\d${d}])(?:[eE][+-]?\\d+)?`);
-
-  return (value) => {
-    const trimmed = value.trim();
-    const match = grouped.exec(trimmed) ?? fraction.exec(trimmed);
-    if (!match) return parseNumericValue(trimmed);
-    const parsed = Number(match[0].replaceAll(group, '').replace(decimal, '.'));
-    return Number.isFinite(parsed) ? parsed : null;
-  };
-}
-
-function parseNumericValue(value: string): number | null {
+function leadingNumber(value: string, locale?: string): number | null {
   const trimmed = value.trim();
-  const match = LEADING_NUMBER_RE.exec(trimmed);
-  if (!match) return null;
-  const parsed = Number(match[0]);
-  return Number.isFinite(parsed) ? parsed : null;
+  const exponent = EXPONENT_RE.exec(trimmed);
+  const mantissa = exponent ? parseLocalizedNumber(exponent[1], locale) : null;
+  if (exponent && mantissa !== null) {
+    const scaled = mantissa * 10 ** Number(exponent[2]);
+    return Number.isFinite(scaled) ? scaled : null;
+  }
+  return leadingLocalizedNumber(trimmed, locale);
 }
 
 export function sortItems(items: readonly string[], mode: SortMode, locale?: string): string[] {
@@ -243,10 +229,11 @@ export function sortItems(items: readonly string[], mode: SortMode, locale?: str
   }
 
   // Numeric sort: numeric values ascending first, then non-numeric alphabetically.
-  const parseNumber = createLocaleNumberParser(locale);
+  // Each line is read once, not on every comparison.
+  const numbers = new Map(copy.map((item) => [item, leadingNumber(item, locale)]));
   return copy.sort((a, b) => {
-    const numA = parseNumber(a);
-    const numB = parseNumber(b);
+    const numA = numbers.get(a) ?? null;
+    const numB = numbers.get(b) ?? null;
     if (numA !== null && numB !== null) {
       return numA - numB || compareAlpha(a, b);
     }
