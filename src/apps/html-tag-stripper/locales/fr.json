@@ -1,0 +1,44 @@
+{
+  "name": "Suppresseur de balises HTML",
+  "title": "Supprimer les balises HTML en ligne et extraire le texte",
+  "summary": "Convertissez du code HTML brut en texte propre en supprimant les balises, les commentaires et les scripts, et en décodant les entités HTML.",
+  "description": "Collez du HTML pour retirer balises, commentaires et blocs script, style et SVG, garder sauts de ligne et liens sûrs, décoder les entités en local.",
+  "keywords": "supprimer balises HTML enlever code HTML convertir HTML en texte brut décoder entités HTML nettoyer texte",
+  "steps": [
+    "Collez jusqu’à 1 000 000 de caractères de code HTML dans la zone de saisie.",
+    "Activez ou désactivez les options : sauts de ligne, commentaires HTML, suppression des scripts, styles et SVG, décodage des entités et URL des liens.",
+    "Vérifiez le nombre de balises, de mots et de caractères, puis copiez ou téléchargez le fichier texte brut."
+  ],
+  "example": "Coller « <article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article> » avec toutes les options activées supprime 10 balises (contenu du script compris) et donne « Hello\\nVisit Lumi (https://runlumi.app) & enjoy. » (6 mots, 47 caractères).",
+  "faqs": [
+    {
+      "q": "Comment cet outil traite-t-il les blocs script, style et SVG en toute sécurité ?",
+      "a": "Au lieu d’exécuter le HTML dans le DOM du navigateur ou de s’appuyer sur des expressions régulières fragiles limitées à une balise, il analyse le code avec un automate à états qui le lit caractère par caractère. Lorsque l’option est activée, les blocs script, style, noscript et svg sont supprimés avec le code qu’ils contiennent."
+    },
+    {
+      "q": "Quelles URL sont conservées quand l’option de conservation des liens est activée ?",
+      "a": "Seuls les liens sûrs en http://, https:// et mailto: sont ajoutés entre parenthèses après le texte du lien. Les protocoles dangereux ou non navigables, comme javascript: ou data:, sont ignorés."
+    },
+    {
+      "q": "Les entités HTML sont-elles décodées sans risque de double décodage ?",
+      "a": "Oui. Les entités nommées comme &amp;, &nbsp; et &mdash;, ainsi que les références numériques décimales et hexadécimales, sont décodées en une seule passe ; les points de code de substitution (surrogates) et non valides sont ignorés."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Code HTML à nettoyer",
+    "clear": "Effacer",
+    "loadExample": "Charger un exemple",
+    "placeholder": "Collez votre code HTML ici…",
+    "preserveLineBreaks": "Conserver les sauts de ligne et les puces de liste",
+    "removeComments": "Supprimer les commentaires HTML",
+    "removeScriptsAndStyles": "Supprimer le contenu des blocs script, style, noscript et SVG",
+    "decodeEntities": "Décoder les entités HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Garder l’URL des liens après leur texte",
+    "outputHeading": "Texte brut nettoyé",
+    "tagsRemoved": "balise(s) supprimée(s)",
+    "words": "mot(s)",
+    "chars": "caractère(s)",
+    "emptyPrompt": "Collez du code HTML pour en extraire le texte brut.",
+    "errorLimit": "Le texte saisi est trop long (1 000 000 de caractères maximum)."
+  }
+}

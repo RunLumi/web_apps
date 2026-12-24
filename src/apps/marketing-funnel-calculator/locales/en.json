@@ -49,6 +49,7 @@
     "profit": "Net profit",
     "roi": "ROI (return on investment)",
     "notApplicable": "N/A",
-    "errorInvalid": "Please enter non-negative numbers up to 1,000,000,000,000, with whole integers for impressions, clicks, and conversions."
+    "errorInvalid": "Please enter non-negative numbers up to 1,000,000,000,000, with whole integers for impressions, clicks, and conversions.",
+    "clicksWarning": "Clicks are higher than impressions, so CTR is above 100%. Check the inputs."
   }
 }

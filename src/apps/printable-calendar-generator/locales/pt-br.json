@@ -1,0 +1,56 @@
+{
+  "name": "Calendário PDF para imprimir",
+  "title": "Gerador de calendário PDF para imprimir: mensal e anual",
+  "summary": "Gere calendários em PDF para imprimir, mensais ou anuais com 12 páginas, em A4 ou US Letter.",
+  "description": "Crie calendários PDF para imprimir, mensais ou anuais: A4 ou US Letter, paisagem ou retrato, início na segunda ou domingo, semana ISO e linhas para notas.",
+  "keywords": "calendário para imprimir pdf mensal anual planner agenda a4 us letter semana iso",
+  "steps": [
+    "Escolha um único mês ou o ano inteiro (12 páginas) e depois selecione o ano e o mês.",
+    "Selecione o papel A4 ou US Letter, a orientação, o primeiro dia da semana e, se quiser, as semanas ISO ou as notas.",
+    "Confira a grade na prévia ao vivo e baixe o PDF vetorial pronto para imprimir."
+  ],
+  "example": "Dezembro de 2026 começando na segunda-feira gera uma grade de 31 dias em 5 linhas (com um espaço em branco na segunda-feira antes de 1º de dezembro), abrangendo as semanas ISO 49–53.",
+  "faqs": [
+    {
+      "q": "Devo escolher A4 ou US Letter?",
+      "a": "Escolha A4 (210 × 297 mm) para impressoras no padrão internacional e US Letter (8,5 × 11 in) para o papel usado na América do Norte. A ferramenta define um padrão conforme a região do seu idioma, e você pode trocar quando quiser."
+    },
+    {
+      "q": "Como os números das semanas ISO são calculados?",
+      "a": "As semanas ISO-8601 começam na segunda-feira, e a semana 1 é a que contém a primeira quinta-feira do ano. Cada linha mostra a semana ISO que contém a sua quinta-feira, por isso as linhas que começam no domingo são numeradas da mesma forma que as que começam na segunda."
+    },
+    {
+      "q": "Os dados do meu calendário são enviados para algum lugar?",
+      "a": "Não. A grade de prévia e o PDF vetorial são gerados localmente no seu navegador, e o seu título personalizado nunca é enviado a um servidor."
+    }
+  ],
+  "ui": {
+    "layout": "Layout",
+    "layoutMonthly": "Um único mês",
+    "layoutYearly": "Ano inteiro (12 páginas)",
+    "year": "Ano",
+    "month": "Mês",
+    "paperSize": "Tamanho do papel",
+    "paperA4": "A4 (210 × 297 mm)",
+    "paperLetter": "US Letter (8,5 × 11 in)",
+    "orientation": "Orientação",
+    "orientationLandscape": "Paisagem",
+    "orientationPortrait": "Retrato",
+    "weekStart": "A semana começa em",
+    "monday": "Segunda",
+    "sunday": "Domingo",
+    "showIsoWeeks": "Mostrar número da semana ISO",
+    "includeNotes": "Incluir área de anotações",
+    "customTitle": "Título personalizado (opcional)",
+    "customTitlePlaceholder": "ex.: Agenda do estúdio",
+    "preview": "Prévia",
+    "yearlyPreviewNote": "Prévia de janeiro. O download exporta os 12 meses (12 páginas).",
+    "weekShort": "Sem.",
+    "notes": "Notas",
+    "pageSingle": "1 página",
+    "pageYearly": "12 páginas",
+    "generating": "Gerando PDF…",
+    "errorYear": "Digite um ano (número inteiro) de 1970 a 2100.",
+    "errorPdf": "Não foi possível gerar o arquivo PDF. Tente novamente."
+  }
+}

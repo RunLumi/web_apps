@@ -148,6 +148,11 @@ export function toWinAnsiSafe(text: string): string {
     .replace(/\p{M}/gu, '')
     .replace(/đ/g, 'd')
     .replace(/Đ/g, 'D')
+    .replace(/œ/g, 'oe')
+    .replace(/Œ/g, 'OE')
+    .replace(/ł/g, 'l')
+    .replace(/Ł/g, 'L')
+    .replace(/ı/g, 'i')
     .replace(/[^\x20-\x7E\xA0-\xFF]/g, '')
     .replace(/\s+/g, ' ')
     .trim();

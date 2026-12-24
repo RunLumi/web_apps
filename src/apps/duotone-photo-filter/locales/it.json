@@ -1,0 +1,55 @@
+{
+  "name": "Filtro bianco e nero / bicromia",
+  "title": "Filtro foto bianco e nero e duotone online",
+  "summary": "Converti le foto in monocromia o in bicromia (duotone), con colori personalizzati per ombre e luci.",
+  "description": "Trasforma foto JPEG, PNG o WebP in un bianco e nero nitido o in un effetto duotone, direttamente sul tuo dispositivo. Regola colori, contrasto e intensità.",
+  "keywords": "filtro foto bianco e nero duotone bicromia monocromatico seppia cianotipo tinta editor immagini canvas",
+  "steps": [
+    "Trascina o seleziona un’immagine JPEG, PNG o WebP fino a 20 MB e 24 megapixel.",
+    "Scegli un preset come Bianco e nero, Seppia o Cianotipo, oppure imposta colori personalizzati per ombre e luci.",
+    "Regola intensità e contrasto, scegli il formato PNG o JPEG e scarica l’immagine filtrata."
+  ],
+  "example": "Con il preset Seppia (ombre #2b1d0e, luci #f6e7cb, contrasto +10%, intensità 100%), un pixel RGB(51, 153, 204) ha luminanza 0,5294, corretta a 0,5323, e diventa RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Come viene calcolata la luminanza del bianco e nero?",
+      "a": "Il filtro usa la luminanza percettiva Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B), così i verdi appaiono naturalmente più chiari dei blu, come nella visione umana."
+    },
+    {
+      "q": "L’esportazione in PNG mantiene lo sfondo trasparente?",
+      "a": "Sì. L’elaborazione dei pixel non modifica il canale alfa di nessun pixel. Scegli PNG per conservare la trasparenza, oppure JPEG se vuoi un file più piccolo con sfondo bianco."
+    },
+    {
+      "q": "Le mie foto vengono caricate su un server?",
+      "a": "No. La decodifica, la mappatura dei pixel e l’esportazione dell’immagine avvengono localmente, tramite la Canvas API del tuo browser."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Scegli un’immagine JPEG, PNG o WebP fino a 20 MB.",
+    "errorEncode": "Impossibile elaborare questa immagine. Prova un’altra foto sotto i 24 megapixel.",
+    "dropPrompt": "Trascina qui una foto",
+    "replaceImage": "Sostituisci immagine",
+    "chooseImage": "Scegli immagine",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Preset",
+    "presetBw": "Bianco e nero",
+    "presetSepia": "Seppia",
+    "presetCyanotype": "Cianotipo",
+    "presetEmerald": "Smeraldo",
+    "presetSunset": "Tramonto",
+    "presetPlum": "Prugna",
+    "shadowColor": "Colore delle ombre",
+    "highlightColor": "Colore delle luci",
+    "intensity": "Intensità",
+    "contrast": "Contrasto",
+    "output": "Formato di output",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Anteprima",
+    "outputAlt": "Anteprima della foto filtrata",
+    "downloadImage": "Scarica immagine",
+    "clear": "Cancella",
+    "processing": "Elaborazione…",
+    "emptyPrompt": "Scegli una foto per iniziare"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Rimozione tag HTML",
+  "title": "Rimuovere i tag HTML ed estrarre testo semplice online",
+  "summary": "Trasforma il codice HTML grezzo in testo pulito rimuovendo tag, commenti e script e decodificando le entità HTML.",
+  "description": "Incolla il codice HTML per togliere tag, commenti e blocchi script, style e SVG, mantenere a capo e link sicuri e decodificare le entità nel browser.",
+  "keywords": "rimuovere tag HTML eliminare codice HTML convertire HTML in testo semplice decodificare entità HTML pulire testo",
+  "steps": [
+    "Incolla nel riquadro di input fino a 1.000.000 di caratteri di codice HTML.",
+    "Attiva o disattiva le opzioni per le interruzioni di riga, i commenti HTML, la rimozione di script, style e SVG, la decodifica delle entità e gli URL dei link.",
+    "Controlla il numero di tag, parole e caratteri, poi copia o scarica il file di testo semplice."
+  ],
+  "example": "Incollando \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" con tutte le opzioni attive vengono rimossi 10 tag (compreso il contenuto dello script) e si ottiene \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 parole, 47 caratteri).",
+  "faqs": [
+    {
+      "q": "Come vengono gestiti in sicurezza i blocchi script, style e SVG?",
+      "a": "Invece di eseguire l’HTML nel DOM del browser o di affidarsi a fragili espressioni regolari per singoli tag, lo strumento analizza il codice con un parser a macchina a stati che lo legge carattere per carattere. Se l’opzione è attiva, i blocchi script, style, noscript e svg vengono scartati insieme al codice che contengono."
+    },
+    {
+      "q": "Quali URL restano quando è attiva l’opzione per mantenere i link?",
+      "a": "Solo i link sicuri http://, https:// e mailto: vengono aggiunti tra parentesi dopo il testo del link. I protocolli non sicuri o non navigabili, come javascript: o data:, vengono ignorati."
+    },
+    {
+      "q": "Le entità HTML vengono decodificate in sicurezza, senza doppia decodifica?",
+      "a": "Sì. Le entità con nome come &amp;, &nbsp; e &mdash;, insieme ai riferimenti numerici decimali ed esadecimali, vengono decodificate in un unico passaggio; i code point surrogati o non validi vengono saltati."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Codice HTML da pulire",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "placeholder": "Incolla qui il codice HTML…",
+    "preserveLineBreaks": "Mantieni a capo ed elenchi puntati",
+    "removeComments": "Rimuovi i commenti HTML",
+    "removeScriptsAndStyles": "Rimuovi il contenuto di script, style, noscript e SVG",
+    "decodeEntities": "Decodifica le entità HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Mantieni l’URL dopo il testo del link",
+    "outputHeading": "Testo semplice pulito",
+    "tagsRemoved": "tag rimosso/i",
+    "words": "parola/e",
+    "chars": "carattere/i",
+    "emptyPrompt": "Incolla del codice HTML per estrarne il testo semplice.",
+    "errorLimit": "Il testo è troppo lungo (massimo 1.000.000 di caratteri)."
+  }
+}

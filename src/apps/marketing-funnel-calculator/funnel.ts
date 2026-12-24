@@ -48,6 +48,14 @@ function isValidFunnelInput(input: FunnelInput): boolean {
 }
 
 /**
+ * True when clicks exceed impressions, so CTR would be above 100%. Only valid inputs are flagged.
+ * The metrics are still calculated; the app shows a warning so the user can check the inputs.
+ */
+export function clicksExceedImpressions(input: FunnelInput): boolean {
+  return isValidFunnelInput(input) && input.clicks > input.impressions;
+}
+
+/**
  * Calculates full-funnel advertising efficiency and return metrics
  * (CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, Net Profit, ROI).
  */
