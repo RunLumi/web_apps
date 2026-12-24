@@ -25,7 +25,7 @@
     }
   ],
   "ui": {
-    "privacyBanner": "100% local processing — policies are parsed, graded, and formatted entirely inside your browser. Zero headers leave your device, with no network calls or storage writes.",
+    "privacyBanner": "Policies are parsed, graded, and formatted inside your browser. Your header input is never sent or stored by this tool.",
     "presetsHeading": "Quick presets & audit",
     "presetsLabel": "Load framework preset",
     "presetStrictSpa": "Strict Nonce-Ready SPA",

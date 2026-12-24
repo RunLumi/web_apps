@@ -18,7 +18,7 @@
     },
     {
       "q": "Is my campaign encounter stored online or in browser storage?",
-      "a": "No. This tracker runs strictly in memory with zero cookies, zero browser storage, and zero network requests. Use Export JSON to save a local backup file on your device and Import JSON whenever you want to reload the fight."
+      "a": "No. This tracker keeps the encounter in memory only. It is never sent or stored by this tool. Use Export JSON to save a local backup file on your device and Import JSON whenever you want to reload the fight."
     },
     {
       "q": "How are initiative ties and Lair Actions handled?",
@@ -26,7 +26,7 @@
     }
   ],
   "ui": {
-    "privacyBadge": "100% Private · In-memory only (no cookies, no browser storage, no network)",
+    "privacyBadge": "Private · In-memory only · Never sent or stored by this tool",
     "presetsLabel": "Encounter presets",
     "presetGoblinAmbush": "Goblin Ambush",
     "presetCryptSkeletons": "Crypt Skeletons",
@@ -115,7 +115,7 @@
     "errNotesTooLong": "Notes must be 300 characters or fewer.",
     "errMaxCombatants": "Encounter limit reached (60 combatants max).",
     "backupHeading": "Turn log & local JSON backup",
-    "backupNote": "Export your encounter as a local JSON file or import a saved file. Nothing ever leaves this device.",
+    "backupNote": "Export your encounter as a local JSON file or import a saved file. The encounter is never sent or stored by this tool.",
     "importJsonBtn": "Import JSON",
     "copyTurnLogLabel": "Copy turn log",
     "showLogLabel": "Plain-text turn log",

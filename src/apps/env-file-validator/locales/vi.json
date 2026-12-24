@@ -2,7 +2,7 @@
   "name": "Kiểm tra, phân tích & ẩn khóa tệp .env",
   "title": "Kiểm tra tệp .env, phân tích cú pháp và tạo mẫu .env.example",
   "summary": "Phân tích, bắt lỗi, so sánh và ẩn giá trị nhạy cảm trong tệp .env sang .env.example, JSON, Docker Compose hoặc lệnh export ngay trên trình duyệt.",
-  "description": "Kiểm tra tệp dotenv hoàn toàn cục bộ với chẩn đoán lỗi cú pháp theo từng dòng, cảnh báo khóa trùng lặp, ký tự đặc biệt chưa đặt trong ngoặc và phát hiện khóa có thể chứa bí mật. Tạo tệp .env.example đã ẩn giá trị, JSON sắp xếp, Docker Compose YAML hoặc script export shell và đối chiếu với tệp mẫu mà không gửi dữ liệu ra ngoài.",
+  "description": "Kiểm tra tệp dotenv cục bộ với chẩn đoán lỗi cú pháp theo từng dòng, cảnh báo khóa trùng lặp, ký tự đặc biệt chưa đặt trong ngoặc và phát hiện khóa có thể chứa bí mật. Tạo tệp .env.example đã ẩn giá trị, JSON sắp xếp, Docker Compose YAML hoặc script export shell và đối chiếu với tệp mẫu mà không gửi hoặc lưu lại nội dung bạn nhập.",
   "keywords": "kiem tra file env dotenv parser tao env example an secret env linter docker compose json export so sanh env",
   "steps": [
     "Dán nội dung tệp .env, bấm Tải mẫu để thử với dữ liệu giả lập an toàn hoặc tải lên tệp .env từ máy tính.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Dữ liệu trong tệp .env có bị gửi lên máy chủ khi kiểm tra không?",
-      "a": "Không. Toàn bộ quá trình phân tích, kiểm tra lỗi, ẩn giá trị, so sánh và xuất tệp đều chạy 100% cục bộ trong trình duyệt bằng JavaScript thuần. Công cụ không thực hiện bất kỳ yêu cầu mạng nào và không lưu dữ liệu vào localStorage. Tuy vậy, bạn vẫn nên rà soát lại đầu ra trước khi chia sẻ và xoay vòng khóa nếu nghi ngờ đã lỡ commit bí mật thật."
+      "a": "Không. Toàn bộ quá trình phân tích, kiểm tra lỗi, ẩn giá trị, so sánh và xuất tệp đều chạy trong trình duyệt bằng JavaScript thuần. Nội dung .env bạn nhập không bao giờ được công cụ này gửi đi hoặc lưu lại. Tuy vậy, bạn vẫn nên rà soát lại đầu ra trước khi chia sẻ và xoay vòng khóa nếu nghi ngờ đã lỡ commit bí mật thật."
     },
     {
       "q": "Vì sao công cụ cảnh báo khi có khoảng trắng hoặc ký tự #, $, & không nằm trong ngoặc?",
@@ -31,7 +31,7 @@
     "loadSample": "Tải mẫu",
     "uploadFile": "Tải lên .env",
     "clearInput": "Xóa",
-    "privacyNotice": "Xử lý 100% cục bộ trên trình duyệt: không gửi mạng, không lưu trữ và không có dữ liệu nào rời khỏi thiết bị.",
+    "privacyNotice": "Xử lý ngay trên trình duyệt của bạn. Nội dung .env bạn nhập không bao giờ được công cụ này gửi đi hoặc lưu lại.",
     "issuesHeading": "Chẩn đoán kiểm tra",
     "emptyPrompt": "Dán nội dung tệp .env hoặc tải mẫu để phân tích khóa và xem chẩn đoán.",
     "noIssues": "Không phát hiện lỗi hay cảnh báo nào.",
