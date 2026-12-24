@@ -2,7 +2,7 @@
   "name": "Sombras CSS con box-shadow",
   "title": "Creador de sombras CSS box-shadow con previsualización",
   "summary": "Retoca la sombra, copia el código CSS o comparte tus ajustes.",
-  "description": "Crea una sombra CSS con box-shadow y mírala al instante. Modifica el desfase, el difuminado, la expansión, el color y la opacidad, y después copia la regla o un enlace con los ajustes.",
+  "description": "Crea sombras CSS con box-shadow y míralas al instante. Ajusta desfase, difuminado, expansión, color y opacidad; copia la regla o un enlace con los ajustes.",
   "keywords": "crear sombras css box-shadow online hojas de estilo diseño ui difuminado sombra interior inset color generador",
   "steps": [
     "Indica en píxeles el desfase horizontal y el vertical.",

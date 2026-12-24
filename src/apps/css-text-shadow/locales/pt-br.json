@@ -2,7 +2,7 @@
   "name": "Sombra de texto CSS e efeito neon",
   "title": "Gerador de text-shadow CSS e texto neon com prévia ao vivo",
   "summary": "Combine camadas de sombra de texto ou efeito neon em CSS e copie a regra.",
-  "description": "Crie sombras de texto e efeitos neon em CSS com várias camadas e prévia ao vivo. Ajuste deslocamento, desfoque, opacidade e cores e copie o código CSS ou o link.",
+  "description": "Crie sombras de texto e efeitos neon CSS em camadas, com prévia ao vivo. Ajuste deslocamento, desfoque, opacidade, cores ou presets e copie o CSS ou link.",
   "keywords": "css text-shadow sombra de texto efeito neon gerador tipografia camadas design",
   "steps": [
     "Escolha uma predefinição (Suave, Brilho neon, Retrô marcado ou Extrusão 3D) ou edite o texto da prévia e as cores.",

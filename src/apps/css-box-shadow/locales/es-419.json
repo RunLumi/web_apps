@@ -2,7 +2,7 @@
   "name": "Sombra de caja CSS",
   "title": "Generador de box-shadow CSS con vista previa en vivo",
   "summary": "Ajusta una sombra, copia el CSS o comparte tu configuración.",
-  "description": "Diseña un box-shadow CSS con vista previa en vivo. Ajusta desplazamientos, desenfoque, extensión, color y opacidad, y copia la regla o un enlace de configuración.",
+  "description": "Diseña un box-shadow CSS con vista previa en vivo. Ajusta desplazamientos, desenfoque, extensión, color y opacidad; copia la regla o un enlace de ajustes.",
   "keywords": "generador box-shadow css sombra de caja hoja de estilos diseño web ui desenfoque inset color",
   "steps": [
     "Define el desplazamiento horizontal y vertical en píxeles.",

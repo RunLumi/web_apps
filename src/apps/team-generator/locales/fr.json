@@ -2,7 +2,7 @@
   "name": "Équipes aléatoires",
   "title": "Générateur d’équipes aléatoires pour classes et groupes",
   "summary": "Mélangez une liste de noms pour former des groupes de taille équilibrée.",
-  "description": "Collez une liste et choisissez le nombre d’équipes. Tirage au sort local, vérification de la taille des groupes et copie du résultat sans enregistrer les noms.",
+  "description": "Collez une liste et choisissez le nombre d’équipes. Tirage au sort local, vérification de la taille des groupes et copie du résultat sans stocker les noms.",
   "keywords": "générateur d’équipes aléatoires tirage au sort groupes personnes mélanger répartir classe élèves sport",
   "steps": [
     "Saisissez une personne par ligne. Utilisez des libellés différents pour les personnes qui portent le même nom.",

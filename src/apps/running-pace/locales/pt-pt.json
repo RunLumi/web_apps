@@ -2,7 +2,7 @@
   "name": "Ritmo de corrida",
   "title": "Calculadora de ritmo e planeador de parciais para provas",
   "summary": "Transforme o seu objetivo de chegada em parciais por quilómetro ou milha.",
-  "description": "Descubra o ritmo constante necessário para atingir um tempo de prova. Planeie cada quilómetro ou milha, incluindo a última parcial incompleta, e transfira a tabela.",
+  "description": "Descubra o ritmo constante necessário para um tempo de prova. Planeie cada quilómetro ou milha, com a última parcial incompleta, e transfira a tabela.",
   "keywords": "corrida ritmo prova atletismo 5k 10k meia maratona maratona milhas km tempo parciais tabela",
   "steps": [
     "Escolha uma distância de prova ou introduza uma distância personalizada.",

@@ -2,7 +2,7 @@
   "name": "CSS-Boxschatten",
   "title": "CSS-box-shadow-Generator mit Live-Vorschau",
   "summary": "Passen Sie einen Schatten an, kopieren Sie das CSS oder teilen Sie Ihre Einstellungen.",
-  "description": "Gestalten Sie einen CSS box-shadow mit Live-Vorschau. Passen Sie Versatz, Weichzeichnung, Ausbreitung, Farbe und Deckkraft an und kopieren Sie die Regel oder einen Einstellungslink.",
+  "description": "CSS box-shadow mit Live-Vorschau gestalten: Versatz, Weichzeichnung, Ausbreitung, Farbe und Deckkraft anpassen, Regel oder Einstellungslink kopieren.",
   "keywords": "css box-shadow generator schatten erstellen boxschatten stylesheet webdesign ui weichzeichnen inset farbe",
   "steps": [
     "Legen Sie den horizontalen und vertikalen Versatz in Pixeln fest.",

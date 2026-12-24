@@ -1,8 +1,8 @@
 {
   "name": "Temporizador de concentración",
-  "title": "Temporizador de concentración con tiempos de trabajo y descanso",
+  "title": "Temporizador de enfoque: trabajo y descanso personalizados",
   "summary": "Define un intervalo de trabajo y un descanso corto con un temporizador silencioso.",
-  "description": "Elige la duración del trabajo y del descanso, y luego inicia una cuenta regresiva silenciosa. El título de la pestaña muestra el tiempo restante mientras trabajas.",
+  "description": "Elige cuánto trabajar y descansar, y comienza una cuenta regresiva silenciosa. El título de la pestaña muestra el tiempo restante mientras trabajas.",
   "keywords": "pomodoro estudio trabajo descanso productividad temporizador 25 minutos concentración",
   "steps": [
     "Define los minutos de concentración y de descanso.",

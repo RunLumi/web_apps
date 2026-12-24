@@ -2,7 +2,7 @@
   "name": "Box-shadow CSS",
   "title": "Generatore di box-shadow CSS con anteprima in tempo reale",
   "summary": "Regola un'ombra, copia il CSS o condividi le impostazioni.",
-  "description": "Progetta un box-shadow CSS con anteprima in tempo reale. Regola scostamenti, sfocatura, espansione, colore e opacità, poi copia la regola o un link alle impostazioni.",
+  "description": "Box-shadow CSS con anteprima in tempo reale: regola scostamenti, sfocatura, espansione, colore e opacità, poi copia la regola o il link alle impostazioni.",
   "keywords": "box shadow css generatore ombra sfocatura espansione interna colore opacità foglio di stile design interfaccia",
   "steps": [
     "Imposta lo scostamento orizzontale e verticale in pixel.",

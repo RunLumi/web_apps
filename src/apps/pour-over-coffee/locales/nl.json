@@ -2,7 +2,7 @@
   "name": "Filterkoffie met de hand",
   "title": "Koffie-waterverhouding berekenen met zettimer",
   "summary": "Bereken het water op gewicht en de tijd per opgieting.",
-  "description": "Stel je hoeveelheid koffie en de waterverhouding in voor een recept met vier opgietingen. Volg de oplopende standen op de weegschaal met een zettimer van drie minuten.",
+  "description": "Stel koffiehoeveelheid en waterverhouding in voor een recept met vier opgietingen. Volg de oplopende weegschaalstanden met een zettimer van drie minuten.",
   "keywords": "timer pour over v60 filterkoffie slow coffee zetten gram bloom verhouding recept",
   "steps": [
     "Weeg de droge koffie af en voer de hoeveelheid in gram in.",

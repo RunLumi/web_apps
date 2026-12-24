@@ -2,7 +2,7 @@
   "name": "Zufällige Teams",
   "title": "Zufällige Teams bilden für Klassen und Gruppen",
   "summary": "Eine Namensliste mischen und in gleichmäßig große Gruppen aufteilen.",
-  "description": "Fügen Sie eine Teilnehmerliste ein und wählen Sie die Anzahl der Teams. Mischen Sie lokal, prüfen Sie die Gruppengrößen und kopieren Sie das Ergebnis, ohne Namen zu speichern.",
+  "description": "Teilnehmerliste einfügen und Anzahl der Teams wählen. Lokal mischen, Gruppengrößen prüfen und das Ergebnis kopieren, ohne Namen zu speichern.",
   "keywords": "team generator zufällige teams bilden zufallsgenerator gruppen einteilen personen mischen auslosen klasse schüler sport",
   "steps": [
     "Geben Sie eine Person pro Zeile ein. Kennzeichnen Sie Personen mit gleichem Namen eindeutig.",

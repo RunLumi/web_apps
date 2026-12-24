@@ -1,8 +1,8 @@
 {
   "name": "Tazze in grammi",
-  "title": "Convertitore di ingredienti da tazze USA e once a grammi metrici",
+  "title": "Convertitore da tazze USA e once a grammi per ingredienti",
   "summary": "Converti ingredienti per dolci e cucina tra tazze USA, cucchiai, cucchiaini, once e grammi.",
-  "description": "Converti farina, zucchero, burro, miele e altri 18 ingredienti da cucina tra tazze USA, cucchiai, cucchiaini, once fluide, millilitri, grammi, chilogrammi, once e libbre, usando la densità specifica di ogni ingrediente.",
+  "description": "Converti farina, zucchero, burro, miele e altri 18 ingredienti tra tazze USA, cucchiai, cucchiaini, fl oz, mL, g, kg, oz e lb in base alla densità.",
   "keywords": "convertitore tazze in grammi farina zucchero burro once in grammi ml cucchiai cucchiaini ricette",
   "steps": [
     "Scegli dalla lista l'ingrediente per dolci o per cucina.",

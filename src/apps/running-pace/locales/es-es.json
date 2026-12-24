@@ -2,7 +2,7 @@
   "name": "Ritmo de carrera",
   "title": "Calculadora de ritmo de carrera y tiempos de paso",
   "summary": "Convertir un objetivo de marca en parciales por kilómetro o por milla.",
-  "description": "Calcular el ritmo constante necesario para lograr una marca. Planificar cada kilómetro o milla, incluido un último parcial incompleto, y descargar la tabla.",
+  "description": "Calcula el ritmo constante necesario para una marca. Planifica cada kilómetro o milla, incluido un último parcial incompleto, y descarga la tabla.",
   "keywords": "calculadora de ritmo running carrera 5k 10k media maratón millas km tiempo tabla de parciales",
   "steps": [
     "Elegir una distancia de carrera o introducir una distancia personalizada.",

@@ -1,8 +1,8 @@
 {
   "name": "Bỏ dấu & chuyển chữ không dấu",
-  "title": "Bỏ dấu tiếng Việt, tách chữ ghép và tạo slug không dấu trên trình duyệt",
+  "title": "Bỏ dấu tiếng Việt và La-tinh hóa văn bản trên trình duyệt",
   "summary": "Chuyển văn bản tiếng Việt, châu Âu, chữ Kirin và Hy Lạp sang chữ không dấu hoặc slug URL.",
-  "description": "Dán văn bản đa ngôn ngữ để bỏ dấu Unicode, đổi chữ đ/ł/ø, tách chữ ghép ß/æ/œ hoặc La-tinh hóa chữ Kirin và Hy Lạp thành ASCII hay slug URL ngay trên trình duyệt.",
+  "description": "Bỏ dấu Unicode, đổi các chữ như đ và ł, tách chữ ghép như ß và æ, hoặc La-tinh hóa chữ Kirin và Hy Lạp thành ASCII hay slug URL.",
   "keywords": "bo dau tieng viet khong dau ascii slug unicode la tinh hoa",
   "steps": [
     "Dán hoặc nhập văn bản đa ngôn ngữ tối đa 500.000 ký tự.",
