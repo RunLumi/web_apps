@@ -6,6 +6,7 @@ import {
   buildFundSummary,
   calculateEmergencyFund,
   DEFAULT_FUND_INPUT,
+  displayCoverageMonths,
   displayFundingPercent,
   EXPENSE_FIELDS,
   MAX_APY_PCT,
@@ -77,9 +78,7 @@ function toFundInput(form: FormState): FundInput {
 }
 
 function fill(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (_, key: string) =>
-    key in values ? String(values[key]) : '',
-  );
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => (key in values ? String(values[key]) : ''));
 }
 
 function currentYearMonth(): string {
@@ -106,7 +105,9 @@ export default function App({ lang, ui, common }: AppProps) {
   const calculation = calculateEmergencyFund(parsedInput);
   const result = calculation.ok ? calculation.result : null;
 
-  const hasValidExpenses = EXPENSE_FIELDS.every((f) => Number.isFinite(parsedInput[f]) && parsedInput[f] >= 0);
+  const hasValidExpenses = EXPENSE_FIELDS.every(
+    (f) => Number.isFinite(parsedInput[f]) && parsedInput[f] >= 0,
+  );
   const previewEssentials = hasValidExpenses ? sumMonthlyEssentials(parsedInput) : null;
 
   const formatMoney = (value: number) =>
@@ -431,7 +432,9 @@ export default function App({ lang, ui, common }: AppProps) {
               <div className="row">
                 <span>{ui.currentRunway}</span>
                 <strong dir="ltr">
-                  {fill(ui.monthsCount, { n: formatDecimal(result.currentCoverageMonths, 1) })}
+                  {fill(ui.monthsCount, {
+                    n: formatDecimal(displayCoverageMonths(result.currentCoverageMonths), 1),
+                  })}
                 </strong>
               </div>
               <div className="row">
@@ -503,7 +506,9 @@ export default function App({ lang, ui, common }: AppProps) {
                       <td dir="ltr">{formatMoney(row.totalInterest)}</td>
                       <td dir="ltr">{formatMoney(row.balance)}</td>
                       <td dir="ltr">
-                        {fill(ui.monthsShort, { n: formatDecimal(row.coverageMonths, 1) })}
+                        {fill(ui.monthsShort, {
+                          n: formatDecimal(displayCoverageMonths(row.coverageMonths), 1),
+                        })}
                       </td>
                       <td>{formatMilestoneTag(row)}</td>
                     </tr>

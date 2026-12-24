@@ -73,8 +73,10 @@ export default function App({ lang, ui, common }: AppProps) {
   const fmt2 = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  const fmtTick = (value: number) =>
-    formatNumber(lang, value, { maximumFractionDigits: 2 });
+  const fmtTick = (value: number) => formatNumber(lang, value, { maximumFractionDigits: 2 });
+
+  // Axis ticks of a very short flight would all read "0" with two decimals.
+  const fmtAxis = (value: number) => formatNumber(lang, value, { maximumSignificantDigits: 6 });
 
   const fmtG = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 5 });
@@ -190,6 +192,16 @@ export default function App({ lang, ui, common }: AppProps) {
         },
         fmt2,
       )
+    : '';
+
+  // The plot's text alternative carries the current numbers, not only a description of the drawing.
+  const chartLabel = calc.ok
+    ? [
+        ui.chartAriaLabel,
+        `${ui.rangeLabel}: ${fmt2(calc.result.horizontalRange)} ${lengthUnit}`,
+        `${ui.maxHeightLabel}: ${fmt2(calc.result.maxHeight)} ${lengthUnit}`,
+        `${ui.flightTimeLabel}: ${fmt2(calc.result.totalFlightTime)} ${ui.unitSec}`,
+      ].join('. ')
     : '';
 
   const svgLayout = calc.ok
@@ -335,30 +347,33 @@ export default function App({ lang, ui, common }: AppProps) {
         {!calc.ok ? (
           <p role="alert">{errorMessage(calc.error)}</p>
         ) : (
-          <div className="stack" aria-live="polite">
-            <div className="pair">
-              <div className="stack">
-                <span>{ui.rangeLabel}</span>
-                <span className="stat" dir="ltr">
-                  {`${fmt2(calc.result.horizontalRange)} ${lengthUnit}`}
-                </span>
+          <div className="stack">
+            {/* Announce only the headline results; a live region around the tables reads them all. */}
+            <div className="stack" aria-live="polite">
+              <div className="pair">
+                <div className="stack">
+                  <span>{ui.rangeLabel}</span>
+                  <span className="stat" dir="ltr">
+                    {`${fmt2(calc.result.horizontalRange)} ${lengthUnit}`}
+                  </span>
+                </div>
+                <div className="stack">
+                  <span>{ui.maxHeightLabel}</span>
+                  <span className="stat" dir="ltr">
+                    {`${fmt2(calc.result.maxHeight)} ${lengthUnit}`}
+                  </span>
+                </div>
               </div>
-              <div className="stack">
-                <span>{ui.maxHeightLabel}</span>
-                <span className="stat" dir="ltr">
-                  {`${fmt2(calc.result.maxHeight)} ${lengthUnit}`}
-                </span>
-              </div>
-            </div>
 
-            <div className="pair">
-              <div className="stack">
-                <span>{ui.flightTimeLabel}</span>
-                <strong dir="ltr">{`${fmt2(calc.result.totalFlightTime)} ${ui.unitSec}`}</strong>
-              </div>
-              <div className="stack">
-                <span>{ui.optimalAngleLabel}</span>
-                <strong dir="ltr">{`${fmt2(calc.result.optimalAngleDeg)}${ui.unitDeg}`}</strong>
+              <div className="pair">
+                <div className="stack">
+                  <span>{ui.flightTimeLabel}</span>
+                  <strong dir="ltr">{`${fmt2(calc.result.totalFlightTime)} ${ui.unitSec}`}</strong>
+                </div>
+                <div className="stack">
+                  <span>{ui.optimalAngleLabel}</span>
+                  <strong dir="ltr">{`${fmt2(calc.result.optimalAngleDeg)}${ui.unitDeg}`}</strong>
+                </div>
               </div>
             </div>
 
@@ -373,7 +388,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 <div dir="ltr" style={{ width: '100%', overflow: 'hidden' }}>
                   <svg
                     role="img"
-                    aria-label={ui.chartAriaLabel}
+                    aria-label={chartLabel}
                     viewBox={`0 0 ${svgLayout.viewWidth} ${svgLayout.viewHeight}`}
                     style={{ width: '100%', height: 'auto', display: 'block' }}
                   >
@@ -397,7 +412,7 @@ export default function App({ lang, ui, common }: AppProps) {
                           fill="currentColor"
                           fillOpacity={0.72}
                         >
-                          {fmtTick(tick.value)}
+                          {fmtAxis(tick.value)}
                         </text>
                       </g>
                     ))}
@@ -420,7 +435,7 @@ export default function App({ lang, ui, common }: AppProps) {
                           fill="currentColor"
                           fillOpacity={0.72}
                         >
-                          {fmtTick(tick.value)}
+                          {fmtAxis(tick.value)}
                         </text>
                       </g>
                     ))}

@@ -1,0 +1,83 @@
+{
+  "name": "Zwei Listen vergleichen",
+  "title": "Zwei Listen vergleichen: Unterschiede und Gemeinsamkeiten",
+  "summary": "Finde gemeinsame Einträge, Einträge nur in einer Liste, die Vereinigung, die symmetrische Differenz und die Jaccard-Ähnlichkeit.",
+  "description": "Liste A und B im Browser vergleichen: nach Zeilen, Komma, Semikolon oder Tab trennen, Duplikate entfernen, sortieren und als TXT oder CSV exportieren.",
+  "keywords": "zwei listen vergleichen listenvergleich online unterschiede gemeinsamkeiten schnittmenge vereinigungsmenge duplikate entfernen csv jaccard",
+  "steps": [
+    "Füge die Einträge in Liste A und Liste B ein und wähle das Trennzeichen (Zeilenumbruch, Komma, Semikolon, Tabulator oder automatische Erkennung).",
+    "Passe Abgleich und Sortierung an: Leerzeichen kürzen, leere Zeilen ignorieren, Groß-/Kleinschreibung beachten und Ausgabereihenfolge wählen.",
+    "Wechsle zwischen den Ergebnis-Tabs (Nur in A, Nur in B, In beiden, Vereinigung, Symmetrische Differenz) und kopiere das Ergebnis oder lade es als TXT oder CSV herunter."
+  ],
+  "example": "Beim Vergleich von Liste A (apple, banana, cherry, date, banana) mit Liste B (banana, cherry, elderberry, fig) wird 1 Duplikat in A (banana) entfernt. Das Ergebnis: 2 in beiden (banana, cherry), 2 nur in A (apple, date), 2 nur in B (elderberry, fig), 6 in der Vereinigung, 4 in der symmetrischen Differenz und 33,3 % Jaccard-Ähnlichkeit (2 ÷ 6).",
+  "faqs": [
+    {
+      "q": "Was bedeuten Schnittmenge, Vereinigung, Differenz und symmetrische Differenz?",
+      "a": "„In beiden“ (A ∩ B) zeigt die Einträge, die in beiden Listen stehen. „Nur in A“ (A − B) und „Nur in B“ (B − A) zeigen, was nur auf einer Seite vorkommt. Die Vereinigung (A ∪ B) fasst alle eindeutigen Einträge beider Listen zusammen. Die symmetrische Differenz (A △ B) enthält die Einträge, die in genau einer Liste stehen, und die Jaccard-Ähnlichkeit misst die Überschneidung als |A ∩ B| ÷ |A ∪ B|."
+    },
+    {
+      "q": "Wie werden doppelte Einträge und Groß-/Kleinschreibung behandelt?",
+      "a": "Duplikate innerhalb einer Liste werden automatisch entfernt und in der Übersicht gezählt. Wird die Groß-/Kleinschreibung nicht beachtet, gelten Werte wie „Apple“ und „apple“ als gleich, und die Schreibweise des ersten Vorkommens bleibt erhalten."
+    },
+    {
+      "q": "Werden meine Listen hochgeladen oder gespeichert?",
+      "a": "Nein. Einlesen, Vergleichen, Sortieren und CSV-Export laufen im Arbeitsspeicher deines Browsers ab. Deine Listen werden von diesem Tool nie gesendet oder gespeichert, sodass E-Mail-Listen, Kundennummern oder SKU-Kataloge privat bleiben."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Eingabelisten",
+    "listALabel": "Liste A",
+    "listBLabel": "Liste B",
+    "listAPlaceholder": "Einträge für Liste A einfügen…",
+    "listBPlaceholder": "Einträge für Liste B einfügen…",
+    "swapLists": "A ↔ B tauschen",
+    "clearA": "A leeren",
+    "clearB": "B leeren",
+    "loadExample": "Beispiel laden",
+    "delimiterLabel": "Trennzeichen der Eingabe",
+    "delimiterNewline": "Zeilenumbruch",
+    "delimiterComma": "Komma (,)",
+    "delimiterSemicolon": "Semikolon (;)",
+    "delimiterTab": "Tabulator",
+    "delimiterAuto": "Automatisch erkennen",
+    "trimItems": "Leerzeichen kürzen",
+    "ignoreEmpty": "Leere Zeilen ignorieren",
+    "caseSensitive": "Groß-/Kleinschreibung beachten",
+    "sortLabel": "Ergebnis sortieren",
+    "sortNone": "Ursprüngliche Reihenfolge",
+    "sortAsc": "Alphabetisch (A → Z)",
+    "sortDesc": "Umgekehrt (Z → A)",
+    "sortNumeric": "Numerisch (aufsteigend)",
+    "outputHeading": "Vergleichsergebnis",
+    "outputFormatLabel": "Trennzeichen der Ausgabe",
+    "formatNewline": "Ein Eintrag pro Zeile",
+    "formatComma": "Durch Komma getrennt",
+    "formatSemicolon": "Durch Semikolon getrennt",
+    "tabOnlyA": "Nur in A",
+    "tabOnlyB": "Nur in B",
+    "tabBoth": "In beiden (A ∩ B)",
+    "tabUnion": "Vereinigung (A ∪ B)",
+    "tabSymmetricDiff": "Symmetrische Differenz",
+    "statOnlyA": "Nur in A",
+    "statOnlyB": "Nur in B",
+    "statBoth": "In beiden",
+    "statUnion": "Vereinigung",
+    "statJaccard": "Jaccard-Index",
+    "duplicatesSummaryA": "Entfernte Duplikate in A",
+    "duplicatesSummaryB": "Entfernte Duplikate in B",
+    "uniqueCountLabel": "eindeutig",
+    "duplicatesRemovedLabel": "Duplikat(e) entfernt",
+    "detectedDelimiterLabel": "Erkannt",
+    "emptyResult": "Keine Einträge in dieser Kategorie.",
+    "emptyPrompt": "Gib Einträge in Liste A und Liste B ein, um sie zu vergleichen.",
+    "errorCharsLimit": "Eine der Listen überschreitet die Grenze von 1.000.000 Zeichen.",
+    "errorItemsLimit": "Eine der Listen überschreitet die Grenze von 100.000 Einträgen.",
+    "csvCategoryHeader": "Kategorie",
+    "csvItemHeader": "Eintrag",
+    "csvOnlyA": "Nur in A",
+    "csvOnlyB": "Nur in B",
+    "csvBoth": "In beiden",
+    "csvUnion": "Vereinigung",
+    "csvSymmetricDiff": "Symmetrische Differenz"
+  }
+}

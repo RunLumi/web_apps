@@ -1,8 +1,8 @@
 {
   "name": "So sánh hai danh sách",
-  "title": "So sánh hai danh sách để tìm phần chung, hợp và khác biệt trực tuyến",
+  "title": "So sánh hai danh sách: phần chung, hợp, khác biệt online",
   "summary": "Tìm mục chung, mục riêng của từng danh sách, tập hợp gộp, hiệu đối xứng và độ tương đồng Jaccard.",
-  "description": "So sánh danh sách A và B hoàn toàn ngoại tuyến ngay trên trình duyệt. Hỗ trợ tách theo dòng, dấu phẩy, chấm phẩy hoặc tab, lọc trùng, sắp xếp và xuất tệp TXT hoặc báo cáo CSV.",
+  "description": "So sánh danh sách A và B ngay trên trình duyệt. Tách theo dòng, phẩy, chấm phẩy hoặc tab, lọc trùng, sắp xếp, xem thống kê và xuất TXT hoặc CSV.",
   "keywords": "so sanh hai danh sach tim phan chung khac biet tap hop giao hop hieu doi xung loc trung csv jaccard",
   "steps": [
     "Dán dữ liệu vào Danh sách A và Danh sách B, sau đó chọn ký tự phân tách (xuống dòng, dấu phẩy, dấu chấm phẩy, tab hoặc tự nhận diện).",
