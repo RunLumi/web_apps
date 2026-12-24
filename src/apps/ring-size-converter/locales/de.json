@@ -17,7 +17,7 @@
     },
     {
       "q": "Warum sollte ich mich nicht auf unkalibrierte Ringkreise am Bildschirm verlassen?",
-      "a": "Bildschirme und Drucker arbeiten mit unterschiedlicher DPI-Skalierung und Zoomstufe. Ein Kreis am Bildschirm kann deshalb 10–20 % größer oder kleiner als in echten Millimetern sein, wenn er nicht mit einem Lineal oder einer Kreditkarte kalibriert wurde. Wer direkt mit einem Millimeterlineal misst, vermeidet Skalierungsfehler."
+      "a": "Bildschirme und Drucker arbeiten mit unterschiedlicher DPI-Skalierung und Zoomstufe. Ein Kreis am Bildschirm kann deshalb von echten Millimetern abweichen, wenn er nicht mit einem Lineal oder einer Kreditkarte kalibriert wurde. Wer direkt mit einem Millimeterlineal misst, vermeidet Skalierungsfehler."
     },
     {
       "q": "Was mache ich, wenn mein Messwert zwischen zwei Größen liegt?",

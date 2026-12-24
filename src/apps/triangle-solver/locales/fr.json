@@ -1,0 +1,76 @@
+{
+  "name": "Calculateur de triangles",
+  "title": "Résoudre un triangle en ligne : côtés, angles et aire",
+  "summary": "Résolvez un triangle quelconque à partir de côtés ou d’angles avec la loi des sinus, la loi des cosinus et la formule de Héron.",
+  "description": "Avec trois mesures (SSS, SAS, ASA ou AAS), trouvez côtés, angles, aire, périmètre, hauteurs, rayons et nature du triangle, avec une figure à l’échelle.",
+  "keywords": "résoudre un triangle quelconque calculatrice triangle calculer angle côté manquant aire loi des sinus loi des cosinus formule de Héron rayon cercle inscrit circonscrit",
+  "steps": [
+    "Choisissez le cas (SSS, SAS, ASA ou AAS) qui correspond aux trois mesures que vous connaissez.",
+    "Saisissez les longueurs des côtés (jusqu’à 10 000 000) et les angles en degrés (entre 0° et 180°), ou choisissez un exemple tout prêt.",
+    "Consultez l’aire, la figure, les angles, les hauteurs, les rayons et la nature du triangle, puis copiez le récapitulatif."
+  ],
+  "example": "En mode SSS avec les côtés a = 3, b = 4 et c = 5 : la loi des cosinus donne les angles A = 36,87°, B = 53,13° et C = 90°. Avec le demi-périmètre s = 6, la formule de Héron donne Aire = 6, Périmètre = 12, les hauteurs ha = 4, hb = 3, hc = 2,4, le rayon du cercle inscrit r = 1 et le rayon du cercle circonscrit R = 2,5 (triangle rectangle scalène).",
+  "faqs": [
+    {
+      "q": "Quelles données permettent de résoudre le triangle ?",
+      "a": "L’outil accepte les cas SSS (trois côtés), SAS (deux côtés et l’angle C compris entre eux), ASA (deux angles et le côté c compris entre eux) et AAS (deux angles et un côté a non compris entre eux). Tous les angles sont exprimés en degrés."
+    },
+    {
+      "q": "Comment sont calculés l’aire et les rayons des cercles inscrit et circonscrit ?",
+      "a": "En mode SSS, l’aire est calculée avec la formule de Héron √(s(s−a)(s−b)(s−c)). En mode SAS, ASA ou AAS, elle est calculée avec ½ab·sin(C). À partir de l’aire et des côtés, le rayon du cercle inscrit vaut r = Aire / s, le rayon du cercle circonscrit vaut R = (a·b·c) / (4·Aire) et chaque hauteur vaut h = 2·Aire / côté."
+    },
+    {
+      "q": "Pourquoi un message signale-t-il un triangle impossible ?",
+      "a": "En mode SSS, la somme de deux côtés quelconques doit être strictement supérieure au troisième côté (inégalité triangulaire). En mode ASA ou AAS, la somme des deux angles donnés doit être strictement inférieure à 180°. Tous les côtés doivent être positifs et ne pas dépasser 10 000 000."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Données connues",
+    "modeSss": "SSS",
+    "modeSas": "SAS",
+    "modeAsa": "ASA",
+    "modeAas": "AAS",
+    "modeSssDesc": "Trois côtés (a, b, c)",
+    "modeSasDesc": "Deux côtés et l’angle compris (a, ∠C, b)",
+    "modeAsaDesc": "Deux angles et le côté compris (∠A, c, ∠B)",
+    "modeAasDesc": "Deux angles et un côté opposé (∠A, ∠B, a)",
+    "presetsLabel": "Exemples rapides",
+    "preset345": "3-4-5",
+    "preset555": "5-5-5",
+    "preset556": "5-5-6",
+    "inputsHeading": "Valeurs connues",
+    "sideA": "Côté a",
+    "sideB": "Côté b",
+    "sideC": "Côté c",
+    "angleA": "Angle A en degrés (°)",
+    "angleB": "Angle B en degrés (°)",
+    "angleC": "Angle C en degrés (°)",
+    "sideHint": "Nombre positif, jusqu’à 10 000 000",
+    "angleHint": "Degrés strictement compris entre 0 et 180",
+    "resultHeading": "Résultat",
+    "areaLabel": "Aire",
+    "diagramLabel": "Aperçu du triangle",
+    "diagramAlt": "Figure à l’échelle d’un triangle de côtés a={a}, b={b}, c={c} et d’angles A={angleA}°, B={angleB}°, C={angleC}°",
+    "perimeterLabel": "Périmètre (P)",
+    "semiperimeterLabel": "Demi-périmètre (s)",
+    "heightALabel": "Hauteur relative au côté a (ha)",
+    "heightBLabel": "Hauteur relative au côté b (hb)",
+    "heightCLabel": "Hauteur relative au côté c (hc)",
+    "inradiusLabel": "Rayon du cercle inscrit (r)",
+    "circumradiusLabel": "Rayon du cercle circonscrit (R)",
+    "classificationLabel": "Nature du triangle",
+    "classificationPattern": "Triangle {angleType} {sideType}",
+    "sideEquilateral": "équilatéral",
+    "sideIsosceles": "isocèle",
+    "sideScalene": "scalène",
+    "angleAcute": "acutangle",
+    "angleRight": "rectangle",
+    "angleObtuse": "obtusangle",
+    "errorInvalidNumber": "Saisissez un nombre positif valide dans chacun des trois champs.",
+    "errorBounds": "Les côtés doivent être compris entre 0 et 10 000 000, et les angles strictement compris entre 0° et 180°.",
+    "errorTriangleInequality": "Triangle impossible : la somme de deux côtés quelconques doit être strictement supérieure au troisième côté.",
+    "errorAngleSum": "Triangle impossible : la somme des angles A et B doit être strictement inférieure à 180°.",
+    "errorInvalidTriangle": "Ces valeurs ne permettent pas de former un triangle valide.",
+    "summaryTitle": "Résolution du triangle"
+  }
+}

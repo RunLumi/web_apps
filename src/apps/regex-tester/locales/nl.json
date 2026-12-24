@@ -1,0 +1,83 @@
+{
+  "name": "Interactieve regex-tester, debugger en spiekbriefje",
+  "title": "JavaScript-regex testen en debuggen met capture-groepen",
+  "summary": "Zoek en markeer treffers, controleer capture-groepen, bekijk vervangingen vooraf en raadpleeg de syntaxis in je browser.",
+  "description": "Test JavaScript-regex met flags, capture-groepen en vervangvoorbeeld. Patroon en tekst blijven in je browser: nooit verstuurd, bewaard of in de URL gezet.",
+  "keywords": "regex tester online reguliere expressie testen regex debugger javascript capture groups zoeken en vervangen regex spiekbriefje cheatsheet",
+  "steps": [
+    "Voer een reguliere expressie in (of kies een snelle voorinstelling zoals e-mail, URL, ISO-datum of hexkleur) en zet de flags g, i, m, s of u aan of uit.",
+    "Plak of typ je testtekst (maximaal 200.000 tekens) en vul eventueel een vervangingsreeks in met de terugverwijzingen $1 of $<name>.",
+    "Bekijk de direct gemarkeerde treffers, de tekenbereiken en de genummerde en benoemde capture-groepen, en kopieer de gevonden waarden of de vervangen uitvoer."
+  ],
+  "example": "Als je het patroon (\\d{4})-(\\d{2})-(\\d{2}) met de flag g test op \"Launch: 2026-12-19, Review: 2027-01-15\", levert dat 2 treffers op: \"2026-12-19\" op bereik 8–18 ($1=\"2026\", $2=\"12\", $3=\"19\") en \"2027-01-15\" op bereik 28–38 ($1=\"2027\", $2=\"01\", $3=\"15\").",
+  "faqs": [
+    {
+      "q": "Wat doen de regex-flags g, i, m, s en u?",
+      "a": "g (global) vindt alle treffers in plaats van te stoppen na de eerste; i (ignore case) maakt geen onderscheid tussen hoofdletters en kleine letters; m (multiline) laat ^ en $ overeenkomen met het begin en einde van elke regel; s (dotAll) laat . ook regeleinden matchen; u (unicode) schakelt volledige ondersteuning voor Unicode-codepunten en -eigenschappen in."
+    },
+    {
+      "q": "Hoe gaat de tester om met treffers van lengte nul en grote invoer?",
+      "a": "Als een patroon overeenkomt met een lege tekenreeks (zoals ^ of a*), schuift de engine de index automatisch op om oneindige lussen te voorkomen. Het patroon mag maximaal 1.000 tekens lang zijn, de testtekst maximaal 200.000 tekens, en er worden hoogstens 500 treffers getoond."
+    },
+    {
+      "q": "Kan ik vervangingen met capture-groepen vooraf bekijken?",
+      "a": "Ja. Typ een vervangingsreeks zoals $3/$2/$1 voor genummerde groepen, of $<year> voor benoemde groepen (?<year>\\d{4}). Je ziet direct de vervangen tekst en kunt die met één klik kopiëren."
+    }
+  ],
+  "ui": {
+    "patternHeading": "Patroon en testinvoer",
+    "patternLabel": "Reguliere expressie",
+    "patternPlaceholder": "bijv. (\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "Regex-flags",
+    "flag_g": "Globaal",
+    "flag_i": "Hoofdletters negeren",
+    "flag_m": "Meerdere regels",
+    "flag_s": "DotAll",
+    "flag_u": "Unicode",
+    "presetsLabel": "Snelle voorinstellingen",
+    "preset_email": "E-mail",
+    "preset_url": "URL",
+    "preset_iso-date": "ISO-datum",
+    "preset_hex-color": "Hexkleur",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "Geheel getal",
+    "textLabel": "Testtekst",
+    "textPlaceholder": "Plak of typ de tekst waarop je wilt testen…",
+    "replacementLabel": "Vervanging (optioneel)",
+    "replacementPlaceholder": "bijv. $3/$2/$1",
+    "resultsHeading": "Treffers en debugger",
+    "emptyPatternPrompt": "Voer een reguliere expressie in of kies een voorinstelling om te beginnen met zoeken.",
+    "errorLimit": "De invoer overschrijdt de veiligheidslimiet (maximaal 1.000 tekens voor het patroon of 200.000 tekens voor de tekst).",
+    "errorInvalid": "Ongeldige reguliere expressie",
+    "matchSingular": "treffer",
+    "matchPlural": "treffers",
+    "truncatedNotice": "De eerste 500 treffers worden getoond",
+    "highlightedHeading": "Voorbeeld met markeringen",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "Voer testtekst in om de gemarkeerde treffers te bekijken.",
+    "matchesHeading": "Treffers en capture-groepen",
+    "noMatches": "Geen treffers gevonden.",
+    "colIndex": "#",
+    "colMatch": "Treffer",
+    "colRange": "Bereik",
+    "colGroups": "Capture-groepen",
+    "emptyMatchLabel": "(leeg)",
+    "noGroups": "—",
+    "replacedHeading": "Uitvoer na vervangen",
+    "copyReplaced": "Vervangen uitvoer kopiëren",
+    "copyMatches": "Treffers kopiëren",
+    "cheatsheetHeading": "Spiekbriefje voor regex-syntaxis",
+    "colToken": "Symbool",
+    "colMeaning": "Betekenis",
+    "cheat_dot": "Elk teken behalve een regeleinde (met flag s elk teken)",
+    "cheat_classes": "Cijfer (0–9), woordteken (letters, cijfers, _), witruimte",
+    "cheat_anchors": "Begin van tekenreeks/regel, einde van tekenreeks/regel, woordgrens",
+    "cheat_quantifiers": "0 of meer, 1 of meer, 0 of 1 (voeg ? toe voor lazy)",
+    "cheat_braces": "Tussen n en m herhalingen van het voorgaande element",
+    "cheat_sets": "Tekenklasse voor a/b/c of negatieve klasse die a/b/c uitsluit",
+    "cheat_groups": "Capture-groep ($1, $2…) of groep zonder capture",
+    "cheat_named": "Benoemde capture-groep, op te roepen met $<name>",
+    "cheat_alternation": "Alternatie: komt overeen met expressie a of expressie b",
+    "cheat_lookahead": "Positieve of negatieve lookahead-assertie"
+  }
+}

@@ -17,7 +17,7 @@
     },
     {
       "q": "Why should I not rely on uncalibrated on-screen printable ring circles?",
-      "a": "Screens and printers use different DPI scaling and zoom settings, so a circle displayed on screen can be 10–20% larger or smaller than true millimeters unless calibrated against a physical ruler or credit card. Measuring directly with a physical millimeter ruler avoids scaling errors."
+      "a": "Screens and printers use different DPI scaling and zoom settings, so a circle displayed on screen may not match true millimeters unless you calibrate it against a physical ruler or credit card. Measuring directly with a physical millimeter ruler avoids scaling errors."
     },
     {
       "q": "What should I consider if my measurement falls between two sizes?",

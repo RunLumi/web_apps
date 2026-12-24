@@ -1,0 +1,63 @@
+{
+  "name": "Conversor de medidas de anéis",
+  "title": "Conversor de medidas de anéis: US, UK, EU e Japão",
+  "summary": "Converta o diâmetro interior de um anel ou o perímetro do dedo em medidas US, UK, EU/ISO e JP/CN.",
+  "description": "Saiba a sua medida de anel US, UK/AU, EU/ISO e Japão/China por diâmetro ou perímetro em mm, com dicas da tira de papel e tabela completa.",
+  "keywords": "conversor medida de anel tabela tamanhos de anéis diâmetro perímetro do dedo US UK EU ISO JP como saber a minha medida de anel mm",
+  "steps": [
+    "Escolha se pretende procurar pelo diâmetro interior do anel (mm), pelo perímetro do dedo (mm) ou pela medida US.",
+    "Introduza a sua medição em milímetros (diâmetro de 13,9 a 22,4 mm ou perímetro de 43,5 a 70,4 mm) ou selecione uma medida US.",
+    "Consulte as medidas US, UK, EU/ISO e Japão/China mais próximas, verifique a linha realçada na tabela e copie o resumo."
+  ],
+  "example": "Um anel com 17,3 mm de diâmetro interior corresponde a um perímetro de 54,4 mm e equivale a US 7, UK N 1/2, EU 54 e JP 14.",
+  "faqs": [
+    {
+      "q": "Como saber com rigor a medida do anel com uma tira de papel ou um anel que já tenho?",
+      "a": "Para medir o dedo, envolva a base com uma tira de papel de 5 mm que não estique, bem ajustada, marque o ponto onde se sobrepõe e meça o comprimento em milímetros para obter o perímetro. Para medir um anel, pouse-o sobre uma régua e meça o diâmetro de um bordo interior ao outro, sem incluir a espessura do metal."
+    },
+    {
+      "q": "Porque não devo confiar em círculos de medida não calibrados, no ecrã ou para imprimir?",
+      "a": "Os ecrãs e as impressoras usam diferentes definições de DPI e de zoom, pelo que um círculo apresentado no ecrã pode não corresponder aos milímetros reais, a menos que o calibre com uma régua física ou um cartão de crédito. Medir diretamente com uma régua em milímetros evita erros de escala."
+    },
+    {
+      "q": "O que devo fazer se a minha medição ficar entre duas medidas?",
+      "a": "O tamanho do dedo varia com a temperatura, a hidratação e a hora do dia, e os anéis largos (6 mm ou mais) ficam mais apertados do que os finos. Meça à temperatura ambiente ao final do dia, confirme que o anel passa pelo nó do dedo e suba meia medida nos anéis largos."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Medição e modo de pesquisa",
+    "modeLabel": "Modo de pesquisa",
+    "modeDiameter": "Por diâmetro interior (mm)",
+    "modeCircumference": "Por perímetro interior (mm)",
+    "modeUs": "Por medida US",
+    "diameterLabel": "Diâmetro interior (mm)",
+    "circumferenceLabel": "Perímetro interior (mm)",
+    "usSelectLabel": "Medida de anel US / Canadá",
+    "sizingNoteHeading": "Nota rápida sobre medição e calibração",
+    "sizingNotePaper": "Meça com uma régua em milímetros o diâmetro de um anel que já tenha, de um bordo interior ao outro, ou envolva o dedo com uma tira de papel justa e meça em mm o comprimento assinalado.",
+    "sizingNoteDpi": "Os DPI do ecrã e a escala de impressão variam entre dispositivos: confirme sempre as medições com uma régua real em milímetros, em vez de se guiar por um ecrã não calibrado.",
+    "errorDiameter": "Introduza um diâmetro interior entre 13,9 e 22,4 mm.",
+    "errorCircumference": "Introduza um perímetro interior entre 43,5 e 70,4 mm.",
+    "errorUs": "Selecione uma medida US válida entre 3 e 13.",
+    "resultHeading": "Medida internacional de anel mais próxima",
+    "noMatchPrompt": "Introduza uma medição válida à esquerda para realçar a medida internacional mais próxima.",
+    "measuredCalcLabel": "Calculado com base no valor introduzido (diâmetro / perímetro)",
+    "labelDiameter": "Diâmetro interior",
+    "labelCircumference": "Perímetro interior",
+    "labelUs": "US / Canadá",
+    "labelUk": "UK / Austrália",
+    "labelEu": "EU / ISO",
+    "labelJp": "Japão / China",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "Tabela internacional de medidas de anéis (US 3–13)",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "Diâmetro (mm)",
+    "colCircumference": "Perímetro (mm)"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "Generatore e verificatore di firme HMAC",
+  "title": "Generatore HMAC SHA-256: crea e verifica firme online",
+  "summary": "Genera e verifica firme HMAC in Hex, Base64 o Base64URL direttamente nel browser con Web Crypto.",
+  "description": "Calcola e verifica in tempo costante HMAC SHA-256, SHA-512, SHA-384 e SHA-1 legacy per webhook e API. Chiave e messaggio mai inviati né salvati.",
+  "keywords": "generatore hmac online verifica firma hmac sha256 sha512 calcolare hmac firma webhook confronto in tempo costante web crypto",
+  "steps": [
+    "Inserisci o incolla il messaggio (payload), fino a 1.000.000 di byte UTF-8, e la chiave segreta (nascosta per impostazione predefinita e mai salvata).",
+    "Scegli l’algoritmo di hash (SHA-256, SHA-512, SHA-384 o SHA-1 legacy) e la codifica di output (Hex, Base64 o Base64URL).",
+    "Copia la firma HMAC calcolata oppure incolla una firma attesa per eseguire il confronto in tempo costante."
+  ],
+  "example": "Con il vettore di test standard, il messaggio \"The quick brown fox jumps over the lazy dog\", la chiave segreta \"key\", l’algoritmo SHA-256 e il formato Hex si ottiene f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 caratteri esadecimali).",
+  "faqs": [
+    {
+      "q": "Che cos’è HMAC e come si usa per verificare i webhook?",
+      "a": "HMAC (Hash-based Message Authentication Code) combina una funzione di hash crittografica, come SHA-256, con una chiave segreta condivisa. Le API e i fornitori di webhook firmano il payload delle richieste con il segreto, così il destinatario può ricalcolare la firma e confermare sia l’autenticità sia l’integrità."
+    },
+    {
+      "q": "La mia chiave segreta e il payload vengono salvati o inviati da qualche parte?",
+      "a": "No. Le firme vengono calcolate esclusivamente in memoria con la Web Crypto API nativa del browser (crypto.subtle). Né la chiave segreta né il messaggio vengono scritti negli URL, in localStorage o nei cookie, né trasmessi in rete."
+    },
+    {
+      "q": "Quale algoritmo e formato conviene usare, e perché SHA-1 è indicato come legacy?",
+      "a": "Usa SHA-256 o SHA-512 per API e webhook moderni, con Hex per le firme X-Hub-Signature-256, di Slack e di Stripe, Base64 per i webhook di Shopify e Base64URL per i JWT. SHA-1 è incluso solo per verificare sistemi legacy ed è deprecato per le nuove integrazioni."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Dati di input e configurazione",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "messageLabel": "Messaggio / payload",
+    "messagePlaceholder": "Incolla il payload di un webhook, una stringa API o un messaggio…",
+    "secretLabel": "Chiave segreta",
+    "secretPlaceholder": "Inserisci la tua chiave segreta HMAC…",
+    "showSecret": "Mostra",
+    "hideSecret": "Nascondi",
+    "algorithmLabel": "Algoritmo di hash",
+    "algoSha256": "SHA-256 (consigliato)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (legacy / deprecato)",
+    "sha1Warning": "SHA-1 è deprecato per le nuove integrazioni di sicurezza; preferisci SHA-256 o SHA-512, a meno che tu non debba verificare sistemi legacy.",
+    "formatLabel": "Formato di output",
+    "formatHex": "Hex (minuscolo)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (senza padding)",
+    "verifyLabel": "Confronta con una firma (facoltativo)",
+    "verifyPlaceholder": "Incolla la firma attesa da confrontare…",
+    "outputHeading": "Firma HMAC",
+    "verifyMatch": "La firma corrisponde (verificata in tempo costante)",
+    "verifyMismatch": "La firma non corrisponde",
+    "errorEmptySecret": "Inserisci una chiave segreta per calcolare la firma HMAC.",
+    "errorLimit": "L’input supera il limite (massimo 1.000.000 di byte UTF-8 per il messaggio o 65.536 byte per la chiave segreta).",
+    "errorUnsupported": "La Web Crypto API (crypto.subtle) non è disponibile in questo contesto del browser.",
+    "bitsUnit": "bit",
+    "charsUnit": "caratteri",
+    "privacyNote": "Il calcolo avviene nel tuo browser con la Web Crypto API. La chiave e il messaggio non vengono mai inviati in rete, salvati o aggiunti all’URL."
+  }
+}

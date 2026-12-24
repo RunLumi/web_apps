@@ -1,0 +1,54 @@
+{
+  "name": "Oven- en airfryer-omrekenaar",
+  "title": "Oven naar airfryer omrekenen: temperatuur en tijd",
+  "summary": "Reken baktemperaturen om tussen °F, °C en het Britse gasmerk, en pas de tijd aan voor heteluchtoven en airfryer.",
+  "description": "Reken oventemperatuur en baktijd om voor heteluchtoven of airfryer, met °F, °C en Brits gasmerk. In de airfryer 20°C (25°F) lager, 20% korter.",
+  "keywords": "oven naar airfryer omrekenen airfryer tijd en temperatuur omrekenen heteluchtoven temperatuur fahrenheit naar celsius oven gasmerk baktijd",
+  "steps": [
+    "Kies het apparaat waarvoor je recept is geschreven: conventionele oven, heteluchtoven of airfryer.",
+    "Vul de temperatuur in en kies °F of °C, of tik op een veelgebruikte waarde (325°F–425°F).",
+    "Vul de bereidingstijd in minuten in (0 als je alleen de temperatuur wilt omrekenen). Je ziet dan de instelling voor de airfryer, de waarde voor hetelucht en het dichtstbijzijnde Britse gasmerk."
+  ],
+  "example": "Een recept voor een conventionele oven op 350°F (177°C) gedurende 30 minuten wordt 163°C (325°F) gedurende 30 minuten in een heteluchtoven, 163°C (325°F) gedurende 24 minuten in de airfryer en Brits gasmerk 4.",
+  "faqs": [
+    {
+      "q": "Hoe reken je een ovenrecept om naar de airfryer?",
+      "a": "Een airfryer laat hete lucht geconcentreerd door een compacte mand circuleren en gaart daardoor sneller dan een gewone oven. Verlaag de temperatuur met 20°C (25°F), verkort de bereidingstijd met 20% (minuten × 0,80) en controleer het eten een paar minuten eerder."
+    },
+    {
+      "q": "Wat is het verschil tussen een conventionele oven en een heteluchtoven?",
+      "a": "Een conventionele oven verwarmt met elementen boven en onder en de lucht staat daarbij stil, terwijl een heteluchtoven de warmte met een ventilator gelijkmatig verspreidt. Pas je een recept voor een conventionele oven aan voor hetelucht, verlaag dan de temperatuur met 20°C (25°F) bij dezelfde bereidingstijd, of houd de temperatuur gelijk en verkort de tijd met ongeveer 15%."
+    },
+    {
+      "q": "Welke temperaturen horen bij het Britse gasmerk?",
+      "a": "Gasmerk is een temperatuurschaal voor gasovens in het Verenigd Koninkrijk en de landen van het Gemenebest, van 1/4 (110°C / 225°F) tot 10 (260°C / 500°F). Vanaf gasmerk 1 komt er per hele stap 25°F (10–20°C) bij, en gasmerk 4 is gelijk aan 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Gegevens uit het recept",
+    "sourceModeLabel": "Apparaat volgens recept",
+    "mode_conventional": "Conventionele oven",
+    "mode_fan": "Heteluchtoven",
+    "mode_airFryer": "Airfryer",
+    "tempLabel": "Temperatuur",
+    "unitLabel": "Temperatuureenheid",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Snelkeuze in Fahrenheit",
+    "minutesLabel": "Bereidingstijd (minuten)",
+    "minutesHint": "Vul 0 in als je alleen de temperatuur wilt omrekenen.",
+    "errorTempRange": "Vul een geldige baktemperatuur in (100°F–600°F of 40°C–315°C).",
+    "errorMinutesRange": "Vul een bereidingstijd in tussen 0 en 1.440 minuten.",
+    "airFryerTargetHeading": "Instelling voor de airfryer",
+    "gasMarkLabel": "Gasmerk",
+    "fanTip": "Alternatief met hetelucht: houd de temperatuur van de conventionele oven aan en verkort de tijd met 15% (× 0,85).",
+    "comparisonHeading": "Vergelijking van alle apparaten",
+    "colSetting": "Instelling",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Tijd",
+    "minShort": "min",
+    "gasMarkTableHeading": "Overzicht van het Britse gasmerk",
+    "colGasMark": "Gasmerk"
+  }
+}
