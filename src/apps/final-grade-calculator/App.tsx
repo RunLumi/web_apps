@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -158,6 +158,8 @@ export default function App({ lang, ui, common }: AppProps) {
   const [customScore, setCustomScore] = useState<string>(String(DEFAULT_CUSTOM_REMAINING_SCORE));
   const [nextRowSeq, setNextRowSeq] = useState<number>(DEFAULT_WEIGHTED_ROWS.length + 1);
   const [sentNotice, setSentNotice] = useState<boolean>(false);
+  const finalErrorId = useId();
+  const weightedErrorId = useId();
 
   const fmtPct = (value: number) =>
     `${formatNumber(lang, value, {
@@ -170,6 +172,8 @@ export default function App({ lang, ui, common }: AppProps) {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
+
+  const fmtPlain = (value: number) => formatNumber(lang, value, { maximumFractionDigits: 4 });
 
   const finalResult = calculateFinalNeeded({
     currentGrade: parseField(finalForm.currentGrade),
@@ -186,6 +190,16 @@ export default function App({ lang, ui, common }: AppProps) {
     })),
     customRemainingScore: parseField(customScore),
   });
+
+  const finalError = finalResult.ok ? null : finalResult.error;
+  const weightedError = weightedResult.ok ? null : weightedResult.error;
+  // Marks the field that caused the error and links it to the message.
+  const invalidProps = (invalid: boolean, errorId: string) =>
+    invalid ? { 'aria-invalid': true, 'aria-describedby': errorId } : {};
+  const isBadScore = (value: number) =>
+    !Number.isFinite(value) || value < MIN_SCORE || value > MAX_SCORE;
+  const isBadWeight = (value: number) =>
+    !Number.isFinite(value) || value < MIN_WEIGHT || value > MAX_WEIGHT;
 
   const updateFinalField = (field: keyof FinalForm) => (value: string) => {
     setSentNotice(false);
@@ -241,26 +255,34 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const finalCopyText = finalResult.ok
-    ? buildFinalNeededSummary(finalResult.value, {
-        current: ui.currentGradeLabel,
-        target: ui.targetGradeLabel,
-        finalWeight: ui.finalWeightLabel,
-        required: ui.requiredScoreLabel,
-        minPossible: ui.minPossibleLabel,
-        maxPossible: ui.maxPossibleLabel,
-        statusText: ui[STATUS_LABEL_KEYS[finalResult.value.status]],
-      })
+    ? buildFinalNeededSummary(
+        finalResult.value,
+        {
+          current: ui.currentGradeLabel,
+          target: ui.targetGradeLabel,
+          finalWeight: ui.finalWeightLabel,
+          required: ui.requiredScoreLabel,
+          minPossible: ui.minPossibleLabel,
+          maxPossible: ui.maxPossibleLabel,
+          statusText: ui[STATUS_LABEL_KEYS[finalResult.value.status]],
+        },
+        fmtPlain,
+      )
     : '';
 
   const weightedCopyText = weightedResult.ok
-    ? buildWeightedSummary(weightedResult.value, {
-        currentAvg: ui.currentAverageLabel,
-        totalWeight: ui.totalWeightLabel,
-        remainingWeight: ui.remainingWeightLabel,
-        ifZero: ui.projIfZero,
-        ifHundred: ui.projIfHundred,
-        ifCustom: ui.projIfCustom,
-      })
+    ? buildWeightedSummary(
+        weightedResult.value,
+        {
+          currentAvg: ui.currentAverageLabel,
+          totalWeight: ui.totalWeightLabel,
+          remainingWeight: ui.remainingWeightLabel,
+          ifZero: ui.projIfZero,
+          ifHundred: ui.projIfHundred,
+          ifCustom: ui.projIfCustom,
+        },
+        fmtPlain,
+      )
     : '';
 
   const gaugeWidth = finalResult.ok ? clampPct(finalResult.value.requiredFinal) : 0;
@@ -302,6 +324,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     max={MAX_SCORE}
                     step="any"
                     value={finalForm.currentGrade}
+                    {...invalidProps(finalError === 'invalidCurrentGrade', finalErrorId)}
                     onChange={(e) => updateFinalField('currentGrade')(e.target.value)}
                   />
                 </label>
@@ -314,6 +337,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     max={MAX_SCORE}
                     step="any"
                     value={finalForm.targetGrade}
+                    {...invalidProps(finalError === 'invalidTargetGrade', finalErrorId)}
                     onChange={(e) => updateFinalField('targetGrade')(e.target.value)}
                   />
                 </label>
@@ -327,6 +351,10 @@ export default function App({ lang, ui, common }: AppProps) {
                   max={MAX_WEIGHT}
                   step="any"
                   value={finalForm.finalWeight}
+                  {...invalidProps(
+                    finalError === 'invalidFinalWeight' || finalError === 'finalWeightOutOfRange',
+                    finalErrorId,
+                  )}
                   onChange={(e) => updateFinalField('finalWeight')(e.target.value)}
                 />
               </label>
@@ -371,7 +399,9 @@ export default function App({ lang, ui, common }: AppProps) {
               </div>
 
               {!finalResult.ok ? (
-                <p role="alert">{ui[FINAL_ERROR_KEYS[finalResult.error]]}</p>
+                <p id={finalErrorId} role="alert">
+                  {ui[FINAL_ERROR_KEYS[finalResult.error]]}
+                </p>
               ) : (
                 <div className="stack" aria-live="polite">
                   <div className="stack">
@@ -436,7 +466,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   <div className="stack">
                     <span className="meta">{ui.formulaLabel}</span>
                     <code className="output" dir="ltr">
-                      {buildFinalNeededFormula(finalResult.value)}
+                      {buildFinalNeededFormula(finalResult.value, fmtPlain)}
                     </code>
                   </div>
 
@@ -541,6 +571,10 @@ export default function App({ lang, ui, common }: AppProps) {
                             max={MAX_SCORE}
                             step="any"
                             value={row.score}
+                            {...invalidProps(
+                              weightedError === 'invalidRowScore' && isBadScore(rowScore),
+                              weightedErrorId,
+                            )}
                             onChange={(e) => updateRow(row.id, 'score', e.target.value)}
                           />
                         </td>
@@ -552,6 +586,11 @@ export default function App({ lang, ui, common }: AppProps) {
                             max={MAX_WEIGHT}
                             step="any"
                             value={row.weight}
+                            {...invalidProps(
+                              (weightedError === 'invalidRowWeight' && isBadWeight(rowWeight)) ||
+                                weightedError === 'zeroTotalWeight',
+                              weightedErrorId,
+                            )}
                             onChange={(e) => updateRow(row.id, 'weight', e.target.value)}
                           />
                         </td>
@@ -581,6 +620,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={MAX_SCORE}
                 step="any"
                 value={customScore}
+                {...invalidProps(weightedError === 'invalidCustomScore', weightedErrorId)}
                 onChange={(e) => setCustomScore(e.target.value)}
               />
             </label>
@@ -623,7 +663,9 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
 
             {!weightedResult.ok ? (
-              <p role="alert">{ui[WEIGHTED_ERROR_KEYS[weightedResult.error]]}</p>
+              <p id={weightedErrorId} role="alert">
+                {ui[WEIGHTED_ERROR_KEYS[weightedResult.error]]}
+              </p>
             ) : (
               <div className="stack" aria-live="polite">
                 {weightedResult.value.weightStatus === 'over' && (

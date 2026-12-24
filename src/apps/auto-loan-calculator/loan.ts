@@ -17,6 +17,8 @@ export const LIMITS = {
   maxExtraPayment: 100_000,
 } as const;
 
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type AutoLoanInput = {
   vehiclePrice: number;
   downPayment: number;
@@ -124,9 +126,7 @@ export type AutoLoanResult = {
   termComparison: TermComparisonRow[];
 };
 
-export type CalcResult =
-  | { ok: true; data: AutoLoanResult }
-  | { ok: false; error: ErrorCode };
+export type CalcResult = { ok: true; data: AutoLoanResult } | { ok: false; error: ErrorCode };
 
 export type CsvHeaders = {
   month: string;
@@ -172,11 +172,7 @@ function buildMonthlySchedule(
   totalPaymentsCents: number;
   rows: MonthlyRow[];
 } {
-  const basePaymentCents = computeBaseMonthlyPaymentCents(
-    principalCents,
-    monthlyRate,
-    termMonths,
-  );
+  const basePaymentCents = computeBaseMonthlyPaymentCents(principalCents, monthlyRate, termMonths);
   let balanceCents = principalCents;
   let totalInterestCents = 0;
   let totalPaymentsCents = 0;
@@ -184,8 +180,7 @@ function buildMonthlySchedule(
 
   for (let month = 1; month <= termMonths && balanceCents > 0; month++) {
     const startingBalanceCents = balanceCents;
-    const interestCents =
-      monthlyRate === 0 ? 0 : Math.round(startingBalanceCents * monthlyRate);
+    const interestCents = monthlyRate === 0 ? 0 : Math.round(startingBalanceCents * monthlyRate);
 
     const isFinalScheduledMonth = month === termMonths;
     let baseAppliedCents = basePaymentCents;
@@ -324,6 +319,29 @@ function validateInput(input: AutoLoanInput): ErrorCode | null {
   return null;
 }
 
+export type InputField = Exclude<keyof AutoLoanInput, 'tradeInReducesTax'>;
+
+const ERROR_FIELDS: Record<Exclude<ErrorCode, 'invalidNumber'>, InputField[]> = {
+  vehiclePriceRange: ['vehiclePrice'],
+  downPaymentRange: ['downPayment'],
+  downPaymentExceedsPrice: ['downPayment'],
+  tradeInRange: ['tradeInValue'],
+  salesTaxRange: ['salesTaxPct'],
+  feesRange: ['fees'],
+  aprRange: ['aprPct'],
+  loanTermRange: ['loanTermMonths'],
+  extraPaymentRange: ['extraMonthlyPayment'],
+  noLoanBalance: ['downPayment', 'tradeInValue'],
+};
+
+/** Input fields an error refers to, so the form can mark them as invalid. */
+export function fieldsForError(error: ErrorCode, input: AutoLoanInput): InputField[] {
+  if (error !== 'invalidNumber') return ERROR_FIELDS[error];
+  return (Object.keys(input) as (keyof AutoLoanInput)[]).filter(
+    (key): key is InputField => key !== 'tradeInReducesTax' && !Number.isFinite(input[key]),
+  );
+}
+
 export function calculateAutoLoan(input: AutoLoanInput): CalcResult {
   const error = validateInput(input);
   if (error !== null) {
@@ -349,12 +367,7 @@ export function calculateAutoLoan(input: AutoLoanInput): CalcResult {
 
   const monthlyRate = input.aprPct / 100 / 12;
 
-  const baseRun = buildMonthlySchedule(
-    principalFinancedCents,
-    monthlyRate,
-    input.loanTermMonths,
-    0,
-  );
+  const baseRun = buildMonthlySchedule(principalFinancedCents, monthlyRate, input.loanTermMonths, 0);
   const actualRun =
     extraPaymentCents > 0
       ? buildMonthlySchedule(
@@ -365,20 +378,14 @@ export function calculateAutoLoan(input: AutoLoanInput): CalcResult {
         )
       : baseRun;
 
-  const baseVehicleFinancedCents = Math.max(
-    0,
-    principalFinancedCents - salesTaxCents - feesCents,
-  );
+  const baseVehicleFinancedCents = Math.max(0, principalFinancedCents - salesTaxCents - feesCents);
   const taxAndFeesFinancedCents = principalFinancedCents - baseVehicleFinancedCents;
 
   const totalCostCents = outTheDoorPriceCents + actualRun.totalInterestCents;
   const basePayoffMonths = baseRun.rows.length;
   const actualPayoffMonths = actualRun.rows.length;
   const monthsSaved = Math.max(0, basePayoffMonths - actualPayoffMonths);
-  const interestSavedCents = Math.max(
-    0,
-    baseRun.totalInterestCents - actualRun.totalInterestCents,
-  );
+  const interestSavedCents = Math.max(0, baseRun.totalInterestCents - actualRun.totalInterestCents);
 
   const termComparison: TermComparisonRow[] = TERM_PRESETS.map((termMonths) => {
     const compBase = buildMonthlySchedule(principalFinancedCents, monthlyRate, termMonths, 0);
@@ -435,15 +442,21 @@ export function calculateAutoLoan(input: AutoLoanInput): CalcResult {
   };
 }
 
-function escapeCsvCell(value: string | number): string {
+function escapeCsvCell(value: string | number, delimiter: string): string {
   const str = String(value);
-  if (/[",\r\n]/.test(str)) {
+  if (/["\r\n]/.test(str) || str.includes(delimiter)) {
     return `"${str.replace(/"/g, '""')}"`;
   }
   return str;
 }
 
-export function buildScheduleCsv(rows: MonthlyRow[], headers: CsvHeaders): string {
+export function buildScheduleCsv(
+  rows: MonthlyRow[],
+  headers: CsvHeaders,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
+  const escape = (value: string | number) => escapeCsvCell(value, layout.delimiter);
+  const money = (value: number) => value.toFixed(2).replace('.', layout.decimal);
   const lines: string[] = [
     [
       headers.month,
@@ -456,8 +469,8 @@ export function buildScheduleCsv(rows: MonthlyRow[], headers: CsvHeaders): strin
       headers.interest,
       headers.endingBalance,
     ]
-      .map(escapeCsvCell)
-      .join(','),
+      .map(escape)
+      .join(layout.delimiter),
   ];
 
   for (const row of rows) {
@@ -465,16 +478,16 @@ export function buildScheduleCsv(rows: MonthlyRow[], headers: CsvHeaders): strin
       [
         row.month,
         row.year,
-        row.startingBalance.toFixed(2),
-        row.basePayment.toFixed(2),
-        row.extraPayment.toFixed(2),
-        row.totalPayment.toFixed(2),
-        row.principal.toFixed(2),
-        row.interest.toFixed(2),
-        row.endingBalance.toFixed(2),
+        money(row.startingBalance),
+        money(row.basePayment),
+        money(row.extraPayment),
+        money(row.totalPayment),
+        money(row.principal),
+        money(row.interest),
+        money(row.endingBalance),
       ]
-        .map(escapeCsvCell)
-        .join(','),
+        .map(escape)
+        .join(layout.delimiter),
     );
   }
 

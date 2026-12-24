@@ -5,6 +5,7 @@ import {
   analyzeAspectRatio,
   buildResolutionTable,
   compareFit,
+  formatScale,
   gcdBigInt,
   getPresetById,
   nearestEven,
@@ -309,5 +310,23 @@ describe('Input validation', () => {
       assert.equal(badFit.error, 'invalid_number');
       assert.equal(badFit.field, 'targetWidth');
     }
+  });
+});
+
+describe('scale factor formatting', () => {
+  it('keeps two decimals for ordinary factors', () => {
+    assert.equal(formatScale(0.6666666), '0.67');
+    assert.equal(formatScale(2), '2');
+  });
+
+  it('switches precision only below 0.01', () => {
+    assert.equal(formatScale(0.01), '0.01');
+    assert.equal(formatScale(32 / 7680), '0.0042');
+  });
+
+  it('never prints a tiny positive factor as zero', () => {
+    const scaled = scaleFromWidth(100000, 100000, 0.01);
+    assert.ok(scaled.ok);
+    if (scaled.ok) assert.equal(formatScale(scaled.value.scaleFactor), '0.0000001');
   });
 });

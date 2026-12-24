@@ -158,6 +158,17 @@ describe('calculateFtpZones', () => {
     assert.equal(classifyWattsPerKg(5.8), 'exceptional');
   });
 
+  it('gives the band that matches the two-decimal W/kg on screen', () => {
+    const at = (weight: number) => {
+      const res = calculateFtpZones({ mode: 'direct', power: 240, weight, weightUnit: 'kg' });
+      assert.ok(res.ok);
+      return [res.value.wattsPerKg, res.value.category];
+    };
+    assert.deepEqual(at(75), [3.2, 'good']);
+    assert.deepEqual(at(75.1), [3.2, 'good']); // 3.1957 before rounding
+    assert.deepEqual(at(75.3), [3.19, 'moderate']);
+  });
+
   it('accepts exact min and max valid bounds', () => {
     const minRes = calculateFtpZones({
       mode: 'direct',
@@ -256,6 +267,19 @@ describe('formatPctRange and CSV export', () => {
     assert.equal(escapeCsvField('Power, avg'), '"Power, avg"');
     assert.equal(escapeCsvField('Say "fast"'), '"Say ""fast"""');
     assert.equal(escapeCsvField('line1\nline2'), '"line1\nline2"');
+  });
+
+  it('uses semicolons and decimal commas when the locale layout asks for them', () => {
+    const res = calculateFtpZones(DEFAULT_FTP_INPUT);
+    assert.ok(res.ok);
+    const lines = zonesToCsv(
+      res.value,
+      { ...SAMPLE_CSV_LABELS, headerName: 'Focus; goal' },
+      { delimiter: ';', decimal: ',' },
+    ).split('\r\n');
+    assert.equal(lines[0], 'Zone;"Focus; goal";% FTP;Power (W);W/kg;% LTHR (ref.)');
+    assert.equal(lines[2], 'Z2;Endurance;56%–75%;139–188 W;1,85–2,51 W/kg;69–83%');
+    assert.equal(lines[7], 'Z7;Neuromuscular Power;> 150%;> 375 W;> 5,00 W/kg;N/A');
   });
 
   it('exports all 7 Coggan zones in RFC-4180 CRLF CSV format', () => {

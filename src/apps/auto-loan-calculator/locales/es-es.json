@@ -46,6 +46,7 @@
     "withExtraLabel": "Con amortización extra",
     "perMonthUnit": "/ mes",
     "monthsUnit": "meses",
+    "monthUnitOne": "mes",
     "principalFinanced": "Capital financiado",
     "taxableBase": "Base imponible",
     "salesTax": "Impuesto sobre ventas",

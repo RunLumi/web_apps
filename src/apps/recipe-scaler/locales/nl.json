@@ -1,0 +1,54 @@
+{
+  "name": "Recept omrekenen naar porties",
+  "title": "Recept omrekenen: porties, keukenbreuken en gram",
+  "summary": "Reken ingrediënten om naar een ander aantal porties, met handige breuken en desgewenst een schatting van cups in gram.",
+  "description": "Reken een recept om naar meer of minder porties: leest breuken, bereiken en tussenkopjes, toont keukenbreuken en schat grammen voor cups en lepels.",
+  "keywords": "recept omrekenen porties berekenen hoeveelheden aanpassen recept halveren verdubbelen bakken breuken cups naar gram",
+  "steps": [
+    "Vul het oorspronkelijke en het gewenste aantal porties in, of tik op een snelle factor (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Plak je ingrediëntenlijst met één ingrediënt per regel en de hoeveelheid vooraan: gemengde breuken, Unicode-breuken, bereiken en tussenkopjes worden herkend. Schrijf eenheden in het Engels (cups, tbsp, tsp) of als g en ml.",
+    "Kies een notatie (3/4, ¾ of 0.75), zet de geschatte grammen voor inhoudsmaten aan of uit en kopieer het omgerekende recept of download het als .txt."
+  ],
+  "example": "Reken je een recept van 4 om naar 6 porties (1,5×), dan wordt “1 1/2 cups all-purpose flour” (bloem) 2 1/4 cups (~270 g), “2 tbsp sugar” (suiker) 3 tbsp (~38 g) en “1 1/4 cups milk” (melk) 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Hoe werkt het afronden op keukenbreuken?",
+      "a": "Levert het omrekenen onhandige decimalen op zoals 0.333 of 0.75, dan rondt de breukmodus die af op gangbare stappen van maatcups en maatlepels (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Heel kleine hoeveelheden blijven decimaal, zodat kruiden nooit op nul uitkomen of ineens 1/8 worden."
+    },
+    {
+      "q": "Waarom is bakken op gewicht beter dan meten met cups?",
+      "a": "Hoeveel er in een cup past, verschilt sterk naargelang je bloem of suiker schept, lepelt of zeeft. Afwegen in gram geeft bij het halveren of verdubbelen dezelfde vochtverhouding en structuur. De schattingen gebruiken de standaardgewichten van de Amerikaanse cup (bijvoorbeeld 120 g/cup bloem, 200 g/cup suiker, 227 g/cup boter) en herkennen alleen Engelse of Vietnamese ingrediëntnamen."
+    },
+    {
+      "q": "Hoe ga ik om met eieren en sterke smaakmakers bij het omrekenen?",
+      "a": "Kom je uit op 1 1/2 grote eieren, klop dan één ei los in een kommetje en voeg ongeveer de helft toe op gewicht of volume (~25 g bij een groot ei). Verdubbel of verdriedubbel je een recept, gebruik dan eerst iets minder zout, chilipeper, knoflook en bakpoeder dan berekend en breng daarna op smaak."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porties en ingrediënten",
+    "originalServingsLabel": "Oorspronkelijke porties",
+    "targetServingsLabel": "Gewenste porties",
+    "quickMultipliersLabel": "Snelle factoren",
+    "formatLabel": "Notatie van hoeveelheden",
+    "formatAscii": "Breuken (3/4)",
+    "formatUnicode": "Unicode-tekens (¾)",
+    "formatDecimal": "Decimalen (0.75)",
+    "showApproxGramsLabel": "Geschatte grammen tonen voor cups/tbsp/tsp",
+    "recipeLabel": "Ingrediënten van het recept",
+    "recipePlaceholder": "Eén ingrediënt per regel, bijv. 1 1/2 cups flour of Glazuur:",
+    "loadSampleButton": "Voorbeeld laden",
+    "clearButton": "Wissen",
+    "errorServings": "Vul een geldig aantal porties in, tussen 0,1 en 1.000.",
+    "outputHeading": "Omgerekend recept",
+    "multiplierLabel": "Vermenigvuldigingsfactor",
+    "parsedIngredientsLabel": "Omgerekende ingrediënten",
+    "tableHeading": "Overzicht per ingrediënt",
+    "colOriginal": "Oud",
+    "colScaled": "Nieuw",
+    "colApproxGrams": "Gram (ca.)",
+    "colIngredient": "Ingrediënt",
+    "gramsNote": "De grammen zijn een schatting op basis van de Amerikaanse cup (1 cup = 16 tbsp = 48 tsp), zoals 120 g/cup bloem, 200 g/cup suiker en 227 g/cup boter. Schrijf daarvoor eenheden en ingrediënten in het Engels (cups, flour, sugar, butter). Het werkelijke gewicht hangt af van hoe stevig je schept en van de luchtvochtigheid.",
+    "emptyState": "Plak ingrediënten in het invoerveld om de nieuwe hoeveelheden te berekenen.",
+    "notAvailable": "—"
+  }
+}
