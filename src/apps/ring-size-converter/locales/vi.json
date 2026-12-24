@@ -1,8 +1,8 @@
 {
   "name": "Quy đổi size nhẫn quốc tế",
-  "title": "Quy đổi size nhẫn quốc tế theo đường kính & chu vi (US, UK, EU, JP)",
+  "title": "Đổi size nhẫn theo đường kính & chu vi (US, UK, EU, JP)",
   "summary": "Quy đổi đường kính trong hoặc chu vi ngón tay sang size nhẫn US, UK, EU/ISO và Nhật/Trung.",
-  "description": "Tra cứu nhanh size nhẫn chuẩn US, UK/AU, EU/ISO và Nhật Bản/Trung Quốc từ đường kính trong hoặc chu vi ngón tay theo milimét, kèm hướng dẫn đo bằng giấy và bảng quy đổi đầy đủ.",
+  "description": "Tra cứu size nhẫn US, UK/AU, EU/ISO và Nhật Bản/Trung Quốc theo đường kính trong hoặc chu vi ngón tay (mm), kèm hướng dẫn đo bằng giấy và bảng quy đổi.",
   "keywords": "quy đổi size nhẫn đường kính trong chu vi ngón tay size nhẫn US UK EU Nhật Bản bảng đo nhẫn mm",
   "steps": [
     "Chọn cách tra cứu theo đường kính trong của nhẫn (mm), chu vi ngón tay (mm) hoặc theo size US.",
@@ -17,7 +17,7 @@
     },
     {
       "q": "Vì sao không nên ướm trực tiếp nhẫn lên vòng tròn trên màn hình chưa hiệu chỉnh?",
-      "a": "Mỗi màn hình và máy in có mật độ điểm ảnh (DPI) và tỷ lệ thu phóng khác nhau, nên vòng tròn hiển thị có thể sai lệch 10–20% so với kích thước thật. Việc đo bằng thước milimét vật lý giúp tránh sai số tỷ lệ màn hình."
+      "a": "Mỗi màn hình và máy in có mật độ điểm ảnh (DPI) và tỷ lệ thu phóng khác nhau, nên vòng tròn hiển thị có thể không khớp với kích thước thật, trừ khi bạn hiệu chỉnh bằng thước thật hoặc thẻ tín dụng. Việc đo bằng thước milimét vật lý giúp tránh sai số tỷ lệ màn hình."
     },
     {
       "q": "Nên chọn size nào nếu số đo nằm giữa hai cỡ nhẫn?",

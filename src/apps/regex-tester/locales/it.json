@@ -1,0 +1,83 @@
+{
+  "name": "Tester, debugger e prontuario regex interattivo",
+  "title": "Tester e debugger regex JavaScript con gruppi di cattura",
+  "summary": "Trova ed evidenzia le corrispondenze, controlla i gruppi di cattura, vedi l’anteprima delle sostituzioni e consulta la sintassi nel browser.",
+  "description": "Prova regex JavaScript: flag, gruppi di cattura e anteprima di sostituzione. Pattern e testo restano nel browser: mai inviati, salvati o inseriti nell’URL.",
+  "keywords": "regex tester online espressioni regolari test regex javascript debugger regex gruppi di cattura sostituzione prontuario regex cheat sheet",
+  "steps": [
+    "Inserisci un’espressione regolare (oppure scegli un modello rapido come e-mail, URL, data ISO o colore esadecimale) e attiva o disattiva i flag g, i, m, s o u.",
+    "Incolla o digita il testo di prova (fino a 200.000 caratteri) e, se vuoi, inserisci una stringa di sostituzione con i riferimenti $1 o $<name>.",
+    "Esamina le corrispondenze evidenziate in tempo reale, gli intervalli di caratteri e i gruppi di cattura numerati e con nome, poi copia i valori trovati o il risultato della sostituzione."
+  ],
+  "example": "Provando il pattern (\\d{4})-(\\d{2})-(\\d{2}) con il flag g sul testo \"Launch: 2026-12-19, Review: 2027-01-15\" si ottengono 2 corrispondenze: \"2026-12-19\" nell’intervallo 8–18 ($1=\"2026\", $2=\"12\", $3=\"19\") e \"2027-01-15\" nell’intervallo 28–38 ($1=\"2027\", $2=\"01\", $3=\"15\").",
+  "faqs": [
+    {
+      "q": "A cosa servono i flag g, i, m, s e u delle espressioni regolari?",
+      "a": "g (global) trova tutte le corrispondenze invece di fermarsi alla prima; i (ignore case) non distingue tra maiuscole e minuscole; m (multiline) fa sì che ^ e $ corrispondano all’inizio e alla fine di ogni riga; s (dotAll) fa sì che . corrisponda anche ai caratteri di a capo; u (unicode) abilita il supporto completo dei code point Unicode e delle proprietà Unicode."
+    },
+    {
+      "q": "Come vengono gestite le corrispondenze di lunghezza zero e gli input molto grandi?",
+      "a": "Quando un pattern corrisponde a una stringa vuota (per esempio ^ o a*), il motore fa avanzare automaticamente l’indice per evitare cicli infiniti. Il pattern è limitato a 1.000 caratteri, il testo di prova a 200.000 caratteri e i risultati a 500 corrispondenze."
+    },
+    {
+      "q": "Posso vedere l’anteprima di una sostituzione con i gruppi di cattura?",
+      "a": "Sì. Scrivi una stringa di sostituzione come $3/$2/$1 per i gruppi numerati, oppure $<year> per i gruppi con nome (?<year>\\d{4}): vedrai subito il testo sostituito e potrai copiarlo con un clic."
+    }
+  ],
+  "ui": {
+    "patternHeading": "Pattern e testo di prova",
+    "patternLabel": "Espressione regolare",
+    "patternPlaceholder": "es. (\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "Flag",
+    "flag_g": "Globale",
+    "flag_i": "Ignora maiuscole/minuscole",
+    "flag_m": "Multiriga",
+    "flag_s": "DotAll",
+    "flag_u": "Unicode",
+    "presetsLabel": "Modelli rapidi",
+    "preset_email": "E-mail",
+    "preset_url": "URL",
+    "preset_iso-date": "Data ISO",
+    "preset_hex-color": "Colore esadecimale",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "Numero intero",
+    "textLabel": "Testo di prova",
+    "textPlaceholder": "Incolla o digita il testo su cui provare la regex…",
+    "replacementLabel": "Sostituzione (facoltativa)",
+    "replacementPlaceholder": "es. $3/$2/$1",
+    "resultsHeading": "Corrispondenze e debugger",
+    "emptyPatternPrompt": "Inserisci un’espressione regolare o scegli un modello per iniziare la ricerca.",
+    "errorLimit": "L’input supera il limite di sicurezza (massimo 1.000 caratteri per il pattern o 200.000 per il testo).",
+    "errorInvalid": "Espressione regolare non valida",
+    "matchSingular": "corrispondenza",
+    "matchPlural": "corrispondenze",
+    "truncatedNotice": "Sono mostrate le prime 500 corrispondenze",
+    "highlightedHeading": "Anteprima evidenziata",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "Inserisci un testo di prova per vedere le corrispondenze evidenziate.",
+    "matchesHeading": "Corrispondenze e gruppi di cattura",
+    "noMatches": "Nessuna corrispondenza trovata.",
+    "colIndex": "#",
+    "colMatch": "Corrispondenza",
+    "colRange": "Intervallo",
+    "colGroups": "Gruppi di cattura",
+    "emptyMatchLabel": "(vuota)",
+    "noGroups": "—",
+    "replacedHeading": "Risultato della sostituzione",
+    "copyReplaced": "Copia il testo sostituito",
+    "copyMatches": "Copia le corrispondenze",
+    "cheatsheetHeading": "Prontuario della sintassi regex",
+    "colToken": "Simbolo",
+    "colMeaning": "Significato",
+    "cheat_dot": "Qualsiasi carattere tranne l’a capo (con il flag s, qualsiasi carattere)",
+    "cheat_classes": "Cifra (0–9), carattere di parola (lettere, cifre, _), spazio bianco",
+    "cheat_anchors": "Inizio di stringa/riga, fine di stringa/riga, confine di parola",
+    "cheat_quantifiers": "0 o più, 1 o più, 0 o 1 (aggiungi ? per la versione lazy)",
+    "cheat_braces": "Da n a m ripetizioni dell’elemento precedente",
+    "cheat_sets": "Classe di caratteri per a/b/c oppure classe negata che esclude a/b/c",
+    "cheat_groups": "Gruppo di cattura ($1, $2…) o gruppo non di cattura",
+    "cheat_named": "Gruppo di cattura con nome, richiamabile con $<name>",
+    "cheat_alternation": "Alternanza: corrisponde all’espressione a o all’espressione b",
+    "cheat_lookahead": "Asserzione lookahead positiva o negativa"
+  }
+}

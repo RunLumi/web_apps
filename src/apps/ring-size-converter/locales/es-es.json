@@ -17,7 +17,7 @@
     },
     {
       "q": "¿Por qué no hay que fiarse de los círculos para medir anillos en pantalla sin calibrar?",
-      "a": "Las pantallas y las impresoras usan distintos ajustes de DPI y zoom, por lo que un círculo mostrado en pantalla puede ser entre un 10 y un 20 % más grande o más pequeño que los milímetros reales si no se calibra con una regla física o una tarjeta de crédito. Medir directamente con una regla en milímetros evita errores de escala."
+      "a": "Las pantallas y las impresoras usan distintos ajustes de DPI y zoom, por lo que un círculo mostrado en pantalla puede no coincidir con los milímetros reales si no se calibra con una regla física o una tarjeta de crédito. Medir directamente con una regla en milímetros evita errores de escala."
     },
     {
       "q": "¿Qué hago si mi medida queda entre dos tallas?",

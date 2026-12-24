@@ -1,0 +1,59 @@
+{
+  "name": "Générateur et vérificateur de signature HMAC",
+  "title": "Générateur HMAC SHA-256 : créer et vérifier une signature",
+  "summary": "Générez et vérifiez des signatures HMAC en Hex, Base64 ou Base64URL directement dans votre navigateur avec Web Crypto.",
+  "description": "Calculez et vérifiez en temps constant des HMAC SHA-256, SHA-512, SHA-384 et SHA-1 (ancien) de webhooks et d’API. Clé et message jamais envoyés ni stockés.",
+  "keywords": "générateur hmac en ligne vérifier signature hmac sha256 sha512 calculer hmac signature webhook comparaison temps constant web crypto",
+  "steps": [
+    "Saisissez ou collez le message (payload) à signer (jusqu’à 1 000 000 octets UTF-8) et la clé secrète (masquée par défaut et jamais enregistrée).",
+    "Choisissez l’algorithme de hachage (SHA-256, SHA-512, SHA-384 ou l’ancien SHA-1) et l’encodage de sortie (Hex, Base64 ou Base64URL).",
+    "Copiez la signature HMAC calculée, ou collez une signature attendue pour la comparer en temps constant."
+  ],
+  "example": "Avec le vecteur de test classique, le message « The quick brown fox jumps over the lazy dog », la clé secrète « key », l’algorithme SHA-256 et le format Hex, on obtient f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 caractères hexadécimaux).",
+  "faqs": [
+    {
+      "q": "Qu’est-ce que HMAC et comment sert-il à vérifier un webhook ?",
+      "a": "HMAC (Hash-based Message Authentication Code) associe une fonction de hachage cryptographique, comme SHA-256, à une clé secrète partagée. Les API et les fournisseurs de webhooks signent le payload des requêtes avec ce secret, pour que le destinataire puisse recalculer la signature et confirmer à la fois l’authenticité et l’intégrité."
+    },
+    {
+      "q": "Ma clé secrète et mon payload sont-ils enregistrés ou envoyés quelque part ?",
+      "a": "Non. Les signatures sont calculées uniquement en mémoire avec l’API Web Crypto native du navigateur (crypto.subtle). Ni la clé secrète ni le message ne sont écrits dans les URL, le localStorage ou les cookies, ni transmis sur le réseau."
+    },
+    {
+      "q": "Quel algorithme et quel format choisir, et pourquoi SHA-1 est-il marqué comme ancien ?",
+      "a": "Utilisez SHA-256 ou SHA-512 pour les API et webhooks actuels, avec le format Hex pour les signatures X-Hub-Signature-256, Slack et Stripe, Base64 pour les webhooks Shopify et Base64URL pour les JWT. SHA-1 n’est proposé que pour vérifier d’anciens systèmes et il est obsolète pour les nouvelles intégrations."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Saisie et réglages",
+    "clear": "Effacer",
+    "loadExample": "Charger un exemple",
+    "messageLabel": "Message (payload)",
+    "messagePlaceholder": "Collez un payload de webhook, une chaîne d’API ou un message…",
+    "secretLabel": "Clé secrète",
+    "secretPlaceholder": "Saisissez votre clé secrète HMAC…",
+    "showSecret": "Afficher",
+    "hideSecret": "Masquer",
+    "algorithmLabel": "Algorithme de hachage",
+    "algoSha256": "SHA-256 (recommandé)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (ancien / obsolète)",
+    "sha1Warning": "SHA-1 est obsolète pour les nouvelles intégrations de sécurité ; préférez SHA-256 ou SHA-512, sauf pour vérifier d’anciens systèmes.",
+    "formatLabel": "Format de sortie",
+    "formatHex": "Hex (minuscules)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (sans padding)",
+    "verifyLabel": "Comparer à une signature (facultatif)",
+    "verifyPlaceholder": "Collez la signature attendue à comparer…",
+    "outputHeading": "Signature HMAC",
+    "verifyMatch": "La signature correspond (vérifiée en temps constant)",
+    "verifyMismatch": "La signature ne correspond pas",
+    "errorEmptySecret": "Saisissez une clé secrète pour calculer la signature HMAC.",
+    "errorLimit": "La saisie dépasse la limite (1 000 000 octets UTF-8 au maximum pour le message ou 65 536 octets pour la clé secrète).",
+    "errorUnsupported": "L’API Web Crypto (crypto.subtle) n’est pas disponible dans ce contexte de navigation.",
+    "bitsUnit": "bits",
+    "charsUnit": "caractères",
+    "privacyNote": "Calcul effectué dans votre navigateur avec l’API Web Crypto. Votre clé et votre message ne sont jamais envoyés sur le réseau, enregistrés ni ajoutés à l’URL."
+  }
+}

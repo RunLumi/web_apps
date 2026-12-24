@@ -214,6 +214,19 @@ test('parseTriangleInput and formatTriangleNumber handle valid and invalid text'
   assert.equal(formatTriangleNumber(-0, 4), '0');
 });
 
+test('rejects decimal sides that are flat only because of rounding', () => {
+  // 0.1 + 0.2 is slightly more than 0.3 in binary floating point, but these sides are flat.
+  assert.equal(solveTriangle('sss', 0.1, 0.2, 0.3), null);
+  assert.equal(solveTriangle('sss', 1.1, 2.2, 3.3), null);
+  assert.equal(solveTriangle('sss', 0.1, 16.3, 16.4), null);
+
+  const decimalRight = solveTriangle('sss', 0.3, 0.4, 0.5);
+  assert.ok(decimalRight !== null);
+  assertClose(decimalRight.area, 0.06);
+  assertClose(decimalRight.circumradius, 0.25);
+  assert.equal(decimalRight.typeByAngles, 'right');
+});
+
 test('solves needle triangles that are valid but nearly degenerate', () => {
   const sss = solveTriangle('sss', MAX_SIDE, MAX_SIDE, 0.001);
   assert.ok(sss !== null);
