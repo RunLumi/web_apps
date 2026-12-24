@@ -1,0 +1,56 @@
+{
+  "name": "Kalender om te printen (PDF)",
+  "title": "Kalender maken en printen als PDF (maand en jaar)",
+  "summary": "Maak overzichtelijke maandkalenders of jaarkalenders van 12 pagina's als PDF om te printen, in A4 of US Letter.",
+  "description": "Maak een maand- of jaarkalender als PDF: A4 of US Letter, liggend of staand, week vanaf maandag of zondag, ISO-weeknummers en notitielijnen.",
+  "keywords": "kalender printen pdf kalender maken maandkalender jaarkalender planner a4 us letter weeknummers iso planning",
+  "steps": [
+    "Kies een enkele maand of een heel jaar (12 pagina's) en selecteer daarna het jaar en de maand.",
+    "Kies A4 of US Letter, de afdrukstand, de eerste dag van de week en eventueel ISO-weeknummers of notities.",
+    "Controleer het live voorbeeld van het raster en download je vector-PDF, klaar om te printen."
+  ],
+  "example": "December 2026 met maandag als eerste dag levert een raster met 31 dagen in 5 rijen op (met een leeg vak op maandag vóór 1 december) en beslaat de ISO-weken 49–53.",
+  "faqs": [
+    {
+      "q": "Moet ik A4 of US Letter kiezen?",
+      "a": "Kies A4 (210 × 297 mm) voor printers volgens de internationale standaard en US Letter (8,5 × 11 in) voor Noord-Amerikaans papier. De tool kiest een standaardformaat op basis van je taalregio en je kunt altijd wisselen."
+    },
+    {
+      "q": "Hoe worden ISO-weeknummers berekend?",
+      "a": "Weken volgens ISO-8601 beginnen op maandag, en week 1 is de week met de eerste donderdag van het jaar. Elke rij toont de ISO-week waarin de donderdag van die rij valt, dus rijen die op zondag beginnen, worden op dezelfde manier genummerd als rijen die op maandag beginnen."
+    },
+    {
+      "q": "Worden mijn kalendergegevens ergens geüpload?",
+      "a": "Nee. Het voorbeeldraster en de vector-PDF worden lokaal in je browser gemaakt, en je eigen titel wordt nooit naar een server gestuurd."
+    }
+  ],
+  "ui": {
+    "layout": "Indeling",
+    "layoutMonthly": "Eén maand",
+    "layoutYearly": "Heel jaar (12 pagina's)",
+    "year": "Jaar",
+    "month": "Maand",
+    "paperSize": "Papierformaat",
+    "paperA4": "A4 (210 × 297 mm)",
+    "paperLetter": "US Letter (8,5 × 11 in)",
+    "orientation": "Afdrukstand",
+    "orientationLandscape": "Liggend",
+    "orientationPortrait": "Staand",
+    "weekStart": "Week begint op",
+    "monday": "Maandag",
+    "sunday": "Zondag",
+    "showIsoWeeks": "ISO-weeknummers tonen",
+    "includeNotes": "Ruimte voor notities toevoegen",
+    "customTitle": "Eigen titel (optioneel)",
+    "customTitlePlaceholder": "bijv. Studioplanning",
+    "preview": "Voorbeeld",
+    "yearlyPreviewNote": "Voorbeeld van januari. De download bevat alle 12 maanden (12 pagina's).",
+    "weekShort": "Wk",
+    "notes": "Notities",
+    "pageSingle": "1 pagina",
+    "pageYearly": "12 pagina's",
+    "generating": "PDF wordt gemaakt…",
+    "errorYear": "Voer een heel jaartal in van 1970 tot en met 2100.",
+    "errorPdf": "Het PDF-bestand kon niet worden gemaakt. Probeer het opnieuw."
+  }
+}

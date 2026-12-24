@@ -1,0 +1,55 @@
+{
+  "name": "Zwart-wit- en duotoonfilter",
+  "title": "Foto zwart-wit maken of duotoonfilter in je browser",
+  "summary": "Zet foto's om naar monochroom of duotoon met zelfgekozen kleuren voor schaduwen en hooglichten.",
+  "description": "Maak op je apparaat van een JPEG-, PNG- of WebP-foto een strak zwart-wit- of duotoonbeeld. Pas schaduw- en hooglichtkleur, contrast en intensiteit aan.",
+  "keywords": "foto zwart-wit maken zwart wit filter duotoon monochroom sepia cyanotypie kleurtint fotobewerker canvas",
+  "steps": [
+    "Sleep een JPEG-, PNG- of WebP-afbeelding van maximaal 20 MB en 24 megapixels hierheen of kies er een.",
+    "Kies een voorinstelling zoals Zwart-wit, Sepiatoon of Cyanotypie, of stel zelf de kleuren voor schaduwen en hooglichten in.",
+    "Stel de intensiteit en het contrast bij, kies PNG of JPEG als uitvoer en download de gefilterde afbeelding."
+  ],
+  "example": "Met de voorinstelling Sepiatoon (schaduwen #2b1d0e, hooglichten #f6e7cb, +10% contrast, 100% intensiteit) heeft een pixel met RGB(51, 153, 204) een luminantie van 0,5294, aangepast tot 0,5323, en wordt die omgezet naar RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Hoe wordt de luminantie voor zwart-wit berekend?",
+      "a": "Het filter gebruikt de perceptuele luminantie volgens Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B). Daardoor lijken groene tinten van nature lichter dan blauwe, net zoals het menselijk oog ze ziet."
+    },
+    {
+      "q": "Blijft een transparante achtergrond behouden bij PNG-uitvoer?",
+      "a": "Ja. De pixelverwerking laat het alfakanaal van elke pixel ongemoeid. Kies PNG om de transparantie te behouden, of JPEG als je een kleiner bestand met een witte achtergrond wilt."
+    },
+    {
+      "q": "Worden mijn foto's naar een server geüpload?",
+      "a": "Nee. Het decoderen, het omzetten van de pixels en het exporteren van de afbeelding gebeuren allemaal lokaal via de Canvas API van je browser."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Kies een JPEG-, PNG- of WebP-afbeelding van maximaal 20 MB.",
+    "errorEncode": "Deze afbeelding kan niet worden verwerkt. Probeer een andere foto van minder dan 24 megapixels.",
+    "dropPrompt": "Sleep een foto hierheen",
+    "replaceImage": "Afbeelding vervangen",
+    "chooseImage": "Afbeelding kiezen",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Voorinstellingen",
+    "presetBw": "Zwart-wit",
+    "presetSepia": "Sepiatoon",
+    "presetCyanotype": "Cyanotypie",
+    "presetEmerald": "Smaragd",
+    "presetSunset": "Zonsondergang",
+    "presetPlum": "Pruim",
+    "shadowColor": "Schaduwkleur",
+    "highlightColor": "Hooglichtkleur",
+    "intensity": "Intensiteit",
+    "contrast": "Contrastniveau",
+    "output": "Uitvoer",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Voorbeeld",
+    "outputAlt": "Voorbeeld van de gefilterde foto",
+    "downloadImage": "Afbeelding downloaden",
+    "clear": "Wissen",
+    "processing": "Bezig met verwerken…",
+    "emptyPrompt": "Kies een foto om te beginnen"
+  }
+}

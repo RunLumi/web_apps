@@ -1,0 +1,55 @@
+{
+  "name": "Calcolatore del funnel di marketing",
+  "title": "Calcolatore funnel marketing: CPM, CPC, CTR, CPA e ROAS",
+  "summary": "Calcola CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, profitto netto e ROI lungo il tuo funnel pubblicitario.",
+  "description": "Valuta le campagne a pagamento nel browser: inserisci spesa, impressioni, clic, conversioni e ricavi per ottenere CPM, CTR, CPC, CPA, ROAS, ROI e CSV.",
+  "keywords": "calcolatore funnel di marketing imbuto di conversione cpm cpc ctr cvr cpa roas roi aov epc metriche pubblicitarie",
+  "steps": [
+    "Inserisci la spesa pubblicitaria totale insieme a impressioni, clic, conversioni e ricavi attribuiti.",
+    "Controlla ROAS e profitto netto nel riepilogo, poi esamina ogni fase del funnel, da CPM e CTR fino a CPA e ROI.",
+    "Copia o scarica la tabella delle metriche del funnel come report CSV per l’analisi delle campagne."
+  ],
+  "example": "Con una spesa di 2.500 $ per 200.000 impressioni, 4.000 clic, 120 conversioni e 9.600 $ di ricavi si ottengono un CPM di 12,50, un CTR del 2,00%, un CPC di 0,625, un tasso di conversione del 3,00%, un CPA di 20,83, un valore medio dell’ordine di 80,00, ricavi per clic di 2,40, un ROAS di 3,84×, un profitto netto di 7.100,00 e un ROI del 284,00%.",
+  "faqs": [
+    {
+      "q": "Qual è la differenza tra ROAS e ROI?",
+      "a": "Il ROAS (ritorno sulla spesa pubblicitaria) divide i ricavi lordi attribuiti per la spesa pubblicitaria (ad esempio, 9.600 $ / 2.500 $ = 3,84×). Il ROI (ritorno sull’investimento) sottrae prima la spesa ed esprime il profitto netto in percentuale della spesa: (9.600 $ − 2.500 $) / 2.500 $ = 284,00%."
+    },
+    {
+      "q": "Che relazione c’è tra CPM, CPC e CPA in un funnel a pagamento?",
+      "a": "Il CPM è il costo per 1.000 impressioni dell’annuncio, il CPC è il costo per clic e il CPA è il costo per conversione o acquisizione. Quando la percentuale di clic (CTR) e il tasso di conversione (CVR) migliorano, CPC e CPA diminuiscono anche se il CPM resta invariato."
+    },
+    {
+      "q": "In che modo EPC e AOV aiutano a diagnosticare il rendimento di una campagna?",
+      "a": "I ricavi per clic (EPC = ricavi / clic) mostrano quanto genera ogni visita e puoi confrontarli direttamente con il CPC per verificare la redditività dei clic. Il valore medio dell’ordine (AOV = ricavi / conversioni) indica se carrelli più grandi possono sostenere un CPA più alto."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Dati della campagna",
+    "summaryHeading": "Rendimento del funnel",
+    "tableHeading": "Tutte le metriche del funnel",
+    "spend": "Spesa pubblicitaria",
+    "impressions": "Impressioni",
+    "clicks": "Clic",
+    "conversions": "Conversioni",
+    "revenue": "Ricavi",
+    "resetDefaults": "Ripristina valori predefiniti",
+    "roasLabel": "Ritorno sulla spesa pubblicitaria (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Metrica",
+    "value": "Valore",
+    "cpm": "CPM (costo per 1.000 impressioni)",
+    "ctr": "CTR (percentuale di clic)",
+    "cpc": "CPC (costo per clic)",
+    "cvr": "CVR (tasso di conversione)",
+    "cpa": "CPA (costo per acquisizione)",
+    "aov": "AOV (valore medio dell’ordine)",
+    "epc": "EPC (ricavi per clic)",
+    "roas": "ROAS (ritorno sulla spesa pubblicitaria)",
+    "profit": "Profitto netto",
+    "roi": "ROI (ritorno sull’investimento)",
+    "notApplicable": "N/D",
+    "errorInvalid": "Inserisci numeri non negativi fino a 1.000.000.000.000, con numeri interi per impressioni, clic e conversioni.",
+    "clicksWarning": "I clic superano le impressioni, quindi il CTR è superiore al 100%. Controlla i dati inseriti."
+  }
+}

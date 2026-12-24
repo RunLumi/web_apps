@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildFunnelCsv,
@@ -51,7 +51,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const input = toFunnelInput(form);
   const metrics = calculateFunnel(input);
   const showClicksWarning = clicksExceedImpressions(input);
-  const csv = metrics ? buildFunnelCsv(input, metrics, ui) : '';
+  const csv = metrics ? buildFunnelCsv(input, metrics, ui, csvLayoutFor(lang)) : '';
 
   const formatMoney = (value: number | null, maxDecimals = 2) =>
     value === null

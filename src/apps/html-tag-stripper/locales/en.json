@@ -1,6 +1,6 @@
 {
   "name": "HTML Tag Stripper",
-  "title": "Strip HTML tags, remove scripts, and extract clean plain text online",
+  "title": "Strip HTML tags, remove scripts and extract plain text",
   "summary": "Convert raw HTML markup into clean plain text by stripping tags, comments, scripts, and decoding HTML entities.",
   "description": "Paste HTML code to remove markup tags, comments, script/style/SVG blocks, preserve readable line breaks and safe link URLs, and decode HTML entities locally in your browser.",
   "keywords": "strip html tags remove html markup html to plain text decode html entities clean text",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Are HTML entities decoded safely without double-unescaping?",
-      "a": "Yes. Named entities like &amp;, &nbsp;, and &mdash; plus decimal and hexadecimal numeric character references are decoded in a single pass, with surrogate and invalid code points skipped."
+      "a": "Yes. Named entities like &amp;, &nbsp;, and &mdash; plus decimal and hexadecimal numeric character references are decoded in a single pass, with surrogate and invalid code points left unchanged."
     }
   ],
   "ui": {
