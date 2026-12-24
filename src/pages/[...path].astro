@@ -21,6 +21,7 @@ import {
   browse,
   relatedTools,
   routeParam,
+  titleBrandSuffix,
   url,
   type DirectorySection,
   type LocaleId,
@@ -66,9 +67,7 @@ const suffix =
   section && section.pages > 1 ? uiPack.home.pageSuffix + section.page : '';
 
 const title =
-  (copy?.title ?? (categoryCopy ? categoryCopy.title : uiPack.home.title)) +
-  suffix +
-  ' | Lumi Web Apps';
+  (copy?.title ?? (categoryCopy ? categoryCopy.title : uiPack.home.title)) + suffix + titleBrandSuffix;
 
 const description =
   copy?.description ??
