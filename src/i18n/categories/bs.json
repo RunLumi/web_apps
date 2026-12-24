@@ -73,7 +73,7 @@
     "name": "Sigurnost i privatnost",
     "h1": "Sigurnost i privatnost",
     "title": "Privatno kreiranje lozinki, hash vrijednosti i tokena",
-    "summary": "Generišite jake lozinke, sažetke i lokalne tokene. Vaš unos se nikada ne šalje, ne čuva niti dodaje u URL adresu stranice.",
+    "summary": "Generišite jake lozinke, sažetke i lokalne tokene. Unos koji ukucate nikada se ne šalje, ne čuva niti stavlja u adresu stranice.",
     "description": "Napravite pouzdane lozinke, izračunajte kontrolne sažetke datoteka i obrišite metapodatke isključivo na svom uređaju."
   },
   "everyday": {

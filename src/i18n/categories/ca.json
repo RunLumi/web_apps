@@ -73,7 +73,7 @@
     "name": "Seguretat i privadesa",
     "h1": "Seguretat i privadesa",
     "title": "Eines gratuïtes de seguretat i privadesa locals",
-    "summary": "Genera contrasenyes, hash i testimonis locals. L'entrada no s'envia mai, no es desa ni s'afegeix a l'URL de la pàgina.",
+    "summary": "Genera contrasenyes, hash i testimonis locals. L'entrada que escriviu mai no s'envia, no es desa ni s'afegeix a l'adreça de la pàgina.",
     "description": "Crea contrasenyes segures, calcula resums de fitxers i elimina metadades íntegrament al teu dispositiu."
   },
   "everyday": {
