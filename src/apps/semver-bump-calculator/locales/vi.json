@@ -1,8 +1,8 @@
 {
   "name": "Tính phiên bản SemVer từ Conventional Commits",
-  "title": "Tính bước tăng phiên bản SemVer 2.0.0 từ Conventional Commits và tạo changelog",
+  "title": "Tính bước tăng phiên bản SemVer từ Conventional Commits",
   "summary": "Phân tích Conventional Commits để xác định phiên bản SemVer kế tiếp, quy tắc 0.x trước bản 1.0, thẻ prerelease, changelog Markdown và lệnh git tag.",
-  "description": "Phân tích lịch sử commit theo chuẩn Conventional Commits 1.0.0 ngay trên trình duyệt để tính bước tăng major, minor, patch hoặc prerelease theo SemVer 2.0.0, áp dụng quy tắc 0.y.z, đánh dấu dòng sai cú pháp và xuất changelog Markdown kèm lệnh git tag.",
+  "description": "Tính bước tăng major, minor, patch hoặc prerelease theo SemVer 2.0.0 từ Conventional Commits trên trình duyệt: quy tắc 0.x, dòng sai, changelog, git tag.",
   "keywords": "tinh phien ban semver conventional commits changelog markdown git tag semantic versioning 2.0.0 prerelease",
   "steps": [
     "Nhập phiên bản SemVer 2.0.0 hiện tại (có thể kèm tiền tố v, prerelease hoặc build metadata) và chọn kênh prerelease nếu cần.",
@@ -76,6 +76,6 @@
     "errorInvalidVersion": "Sai định dạng SemVer 2.0.0. Cần dạng major.minor.patch (tùy chọn tiền tố v, prerelease hoặc build metadata).",
     "errorCommitsTooLong": "Nội dung commit vượt quá giới hạn 200.000 ký tự.",
     "errorTooManyLines": "Nội dung commit vượt quá giới hạn 2.000 dòng.",
-    "privacyNote": "Toàn bộ việc phân tích commit và tính phiên bản chạy cục bộ trong trình duyệt, không gửi dữ liệu hay lưu trữ."
+    "privacyNote": "Phiên bản và nội dung commit được xử lý ngay trong trình duyệt, không bao giờ được gửi đi hay lưu lại."
   }
 }

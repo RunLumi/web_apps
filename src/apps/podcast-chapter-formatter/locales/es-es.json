@@ -48,7 +48,7 @@
     "chaptersCount": "capítulos",
     "episodeLengthLabel": "Duración",
     "dedupedLabel": "duplicados eliminados",
-    "clampedLabel": "ajustados a 00:00",
+    "clampedLabel": "capítulos ajustados a 00:00",
     "emptyPrompt": "Pega las líneas de capítulos a la izquierda para analizarlas, validarlas y exportarlas.",
     "warningsHeading": "Comprobaciones",
     "warningsAllGood": "Listo para YouTube y apps de pódcast: sin avisos.",

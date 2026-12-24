@@ -11,6 +11,7 @@ import {
   parseDurationInput,
   prependZeroChapter,
   processChapters,
+  shiftChapterLines,
   type ChapterResult,
   type ExportFormat,
   type ValidationWarning,
@@ -219,15 +220,15 @@ export default function App({ lang, ui, common }: AppProps) {
             <p role="alert">{errorMessage}</p>
           ) : result ? (
             <p className="meta">
-              {formatNumber(lang, result.chapters.length)} {ui.chaptersCount}
+              {ui.chaptersCount}: {formatNumber(lang, result.chapters.length)}
               {result.episodeDurationSeconds !== null
                 ? ` · ${ui.episodeLengthLabel}: ${formatDuration(result.episodeDurationSeconds)}`
                 : ''}
               {result.dedupedCount > 0
-                ? ` · ${formatNumber(lang, result.dedupedCount)} ${ui.dedupedLabel}`
+                ? ` · ${ui.dedupedLabel}: ${formatNumber(lang, result.dedupedCount)}`
                 : ''}
               {result.clampedCount > 0
-                ? ` · ${formatNumber(lang, result.clampedCount)} ${ui.clampedLabel}`
+                ? ` · ${ui.clampedLabel}: ${formatNumber(lang, result.clampedCount)}`
                 : ''}
             </p>
           ) : (
@@ -262,7 +263,8 @@ export default function App({ lang, ui, common }: AppProps) {
                   className="btn"
                   onClick={() => {
                     if (typeof parsedOffset === 'number' && parsedOffset !== 0 && result) {
-                      setSource(prependZeroChapter(result.outputs.youtube, ui.defaultIntroTitle));
+                      const shifted = shiftChapterLines(source, parsedOffset, result.useHours);
+                      setSource(prependZeroChapter(shifted, ui.defaultIntroTitle));
                       setOffsetInput('0');
                     } else {
                       setSource(prependZeroChapter(source, ui.defaultIntroTitle));

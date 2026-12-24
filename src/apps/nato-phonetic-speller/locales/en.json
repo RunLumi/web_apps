@@ -1,8 +1,8 @@
 {
   "name": "NATO Phonetic Alphabet Speller",
-  "title": "NATO & ICAO Phonetic Alphabet Speller, Decoder & Morse Code Reference",
+  "title": "NATO/ICAO Phonetic Alphabet Speller, Decoder & Morse Code",
   "summary": "Spell text into official ICAO/NATO radio code words (Alfa to Zulu), decode phonetic messages back to plain text, and view Morse code equivalents.",
-  "description": "Free offline NATO and ICAO phonetic alphabet converter: spell callsigns, serial numbers, and names with Alfa/Juliett spellings, toggle Niner/Fife/Tree radio digits, decode Alpha variants, and browse the A–Z and 0–9 Morse reference table.",
+  "description": "Free NATO/ICAO phonetic alphabet converter: spell callsigns, serials and names, decode Alpha variants, use Niner/Fife/Tree digits, A–Z 0–9 Morse table.",
   "keywords": "nato phonetic alphabet speller icao radio alpha bravo juliett niner fife tree morse code decoder aviation",
   "steps": [
     "Choose Encode (Text → NATO) or Decode (NATO → Text), then type your callsign, serial number, or phonetic phrase—or click a quick preset like LUMI-42 or SOS.",

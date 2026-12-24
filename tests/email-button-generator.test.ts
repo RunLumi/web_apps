@@ -10,6 +10,7 @@ import {
   errorDescribes,
   escapeHtml,
   estimateVmlWidth,
+  estimateLabelLines,
   evaluateContrast,
   generateEmailButton,
   invalidFields,
@@ -242,6 +243,62 @@ describe('email-button-generator pure logic', () => {
     assert.equal(width('始'.repeat(120)), 600);
     const result = generateEmailButton({ ...INITIAL_CONFIG, label: '無料トライアルを開始する' });
     assert.ok(result.ok && result.html.includes('width:248px;'));
+  });
+
+  it('makes the Outlook shape taller when the label wraps', () => {
+    const narrow = { ...INITIAL_CONFIG, widthMode: 'fixed' as const, fixedWidth: 120 };
+    // 120 px minus 28 px padding on each side leaves 64 px: "Get" and "started" split.
+    assert.equal(estimateLabelLines(narrow, 120), 2);
+    const wrapped = generateEmailButton(narrow);
+    assert.ok(wrapped.ok && wrapped.html.includes('height:66px;'));
+    // One line at automatic width, also for full-width text and at the 600 px limit.
+    for (const label of ['Get started', '無料トライアルを開始する', 'a'.repeat(57)]) {
+      const config = { ...INITIAL_CONFIG, label };
+      assert.equal(estimateLabelLines(config, estimateVmlWidth(config)), 1, label);
+    }
+    // Longer than 600 px: full-width text and a word with no spaces both wrap.
+    for (const label of ['始'.repeat(120), 'a'.repeat(120)]) {
+      const result = generateEmailButton({ ...INITIAL_CONFIG, label });
+      assert.ok(result.ok && result.metrics.buttonHeight > 47, label);
+    }
+    // An invalid label still returns the error instead of a shape.
+    assert.deepEqual(generateEmailButton({ ...narrow, label: ' ' }), {
+      ok: false,
+      error: 'emptyLabel',
+    });
+  });
+
+  it('bases VML arcsize on the shorter side of the button', () => {
+    const tall = {
+      ...INITIAL_CONFIG,
+      label: 'OK',
+      widthMode: 'fixed' as const,
+      fixedWidth: 80,
+      paddingX: 8,
+      paddingY: 40,
+      borderRadius: 20,
+    };
+    const result = generateEmailButton(tall);
+    // 99 px tall and 80 px wide: a 20 px radius is 25% of the width.
+    assert.ok(result.ok && result.metrics.buttonHeight === 99);
+    assert.ok(result.ok && result.html.includes('arcsize="25%"'));
+    const round = generateEmailButton({ ...tall, borderRadius: 60 });
+    assert.ok(round.ok && round.metrics.arcSizePercent === 50);
+    assert.deepEqual(generateEmailButton({ ...tall, borderRadius: 61 }), {
+      ok: false,
+      error: 'invalidRadius',
+    });
+  });
+
+  it('accepts apostrophes in links and escapes them, but not quotes or brackets', () => {
+    for (const url of ["https://example.com/o'brien?a=1&b=2", "#what's-new"]) {
+      assert.equal(validateUrl(url), url);
+    }
+    const result = generateEmailButton({ ...INITIAL_CONFIG, url: "https://example.com/o'brien" });
+    assert.ok(result.ok && result.html.includes('href="https://example.com/o&#39;brien"'));
+    for (const url of ['https://example.com/"x', 'https://example.com/<x>', '#"x', "javascript:'x'"]) {
+      assert.equal(validateUrl(url), null, url);
+    }
   });
 
   it('does not round a contrast ratio up onto a threshold it misses', () => {

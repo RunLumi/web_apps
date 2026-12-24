@@ -1,0 +1,74 @@
+{
+  "name": "NATO-Alphabet-Buchstabierer",
+  "title": "NATO-Alphabet (ICAO): Buchstabieren, Decoder & Morsecode",
+  "summary": "Text mit den offiziellen ICAO/NATO-Funkwörtern (Alfa bis Zulu) buchstabieren, Funksprüche in Klartext zurückwandeln und Morsecodes ansehen.",
+  "description": "Kostenloser NATO/ICAO-Alphabet-Umwandler: Rufzeichen, Seriennummern, Namen buchstabieren, Alpha dekodieren, Niner/Fife/Tree nutzen, Morse A–Z, 0–9.",
+  "keywords": "nato alphabet buchstabieren icao funkalphabet buchstabiertafel alfa bravo juliett niner fife tree morsecode decoder luftfahrt",
+  "steps": [
+    "Wählen Sie Kodieren (Text → NATO) oder Dekodieren (NATO → Text) und geben Sie Ihr Rufzeichen, eine Seriennummer oder eine Buchstabierfolge ein – oder klicken Sie auf ein Schnellbeispiel wie LUMI-42 oder SOS.",
+    "Im Modus Kodieren schalten Sie die ICAO-Funkaussprache der Ziffern (Tree, Fower, Fife, Ait, Niner), die Morsecode-Anzeige, die Großschreibung, das Überspringen von Satzzeichen und das Trennzeichen (Leerzeichen, Bindestrich oder Zeilenumbruch) um.",
+    "Kopieren Sie den Buchstabiertext oder die Morsezeile mit einem Klick, prüfen Sie die nach Wörtern gruppierte Aufschlüsselung Zeichen für Zeichen und nutzen Sie unten die Referenztabelle A–Z und 0–9."
+  ],
+  "example": "Wird \"LUMI-42\" im Standardmodus kodiert, lautet die Ausgabe \"Lima Uniform Mike India Dash Four Two\" (7 Zeichen, 1 Wort). Mit der ICAO-Funkaussprache der Ziffern wird aus \"Four\" \"Fower\" (\"Lima Uniform Mike India Dash Fower Two\"), mit dem Morsecode \".-.. ..- -- .. -....- ....- ..---\".",
+  "faqs": [
+    {
+      "q": "Warum schreibt man \"Alfa\" und \"Juliett\" statt \"Alpha\" und \"Juliet\"?",
+      "a": "ICAO und NATO haben \"Alfa\" (mit f) festgelegt, damit auch Menschen, in deren Sprache \"ph\" nicht als /f/ gesprochen wird, das Wort einheitlich lesen, und \"Juliett\" (mit zwei t), damit Französischsprachige das /t/ am Ende sprechen, statt es stumm zu lassen."
+    },
+    {
+      "q": "Warum verwendet die ICAO-Funkaussprache Niner, Fife, Tree, Fower und Ait?",
+      "a": "Auf verrauschten Funkkanälen in Luft- und Seefahrt können die englischen Ziffern verwechselt werden: \"nine\" klingt wie \"five\" oder wie das deutsche \"nein\", und \"three\" ist für Nichtmuttersprachler schwierig. Mit \"Niner\", \"Fife\", \"Tree\", \"Fower\" und \"Ait\" bleibt jede Ziffer deutlich unterscheidbar."
+    },
+    {
+      "q": "Erkennt der Decoder gängige Schreibweisen wie Alpha, Juliet oder Xray?",
+      "a": "Ja. Der Modus Dekodieren unterscheidet nicht zwischen Groß- und Kleinschreibung und akzeptiert übliche Varianten wie Alpha, Juliet und Xray neben den offiziellen Alfa, Juliett und X-ray, außerdem die normalen Ziffernwörter (Three, Four, Five, Eight, Nine) und die ICAO-Funkziffern (Tree, Fower, Fife, Ait, Niner)."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Umwandlungsmodus",
+    "modeEncode": "Kodieren (Text → NATO)",
+    "modeDecode": "Dekodieren (NATO → Text)",
+    "presetsLabel": "Schnellbeispiele",
+    "inputHeading": "Eingabe",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholderEncode": "Text, Rufzeichen, Seriennummer oder Symbole eingeben…",
+    "placeholderDecode": "NATO-Wörter einfügen, getrennt durch Leerzeichen, Bindestriche oder / zwischen Wörtern…",
+    "optionsHeading": "Optionen",
+    "radioDigitsLabel": "ICAO-Funkziffern (Tree, Fower, Fife, Ait, Niner)",
+    "showMorseLabel": "Morsecode anzeigen",
+    "uppercaseLabel": "Buchstabierwörter in Großbuchstaben",
+    "skipPunctuationLabel": "Satzzeichen überspringen",
+    "separatorLabel": "Trennzeichen",
+    "separatorSpace": "Leerzeichen",
+    "separatorHyphen": "Bindestrich",
+    "separatorNewline": "Zeilenumbruch",
+    "outputHeading": "Ausgabe",
+    "morseHeading": "Morsecode",
+    "charactersLabel": "Zeichen",
+    "tokensLabel": "erkannt",
+    "wordsLabel": "Wörter",
+    "unknownLabel": "nicht erkannt",
+    "emptyPrompt": "Geben Sie Text oder NATO-Buchstabierwörter zum Umwandeln ein.",
+    "errorLimit": "Die Eingabe ist zu lang (höchstens 5.000 Zeichen).",
+    "unknownWarning": "Nicht erkannt:",
+    "breakdownHeading": "Aufschlüsselung nach Zeichen",
+    "breakdownHint": "Nach Wörtern gruppiert, mit Aussprachehilfen.",
+    "breakdownTruncated": "Angezeigt werden die ersten",
+    "breakdownOf": "von",
+    "breakdownItems": "Elementen.",
+    "unknownTokenBadge": "Unbekannt",
+    "referenceHeading": "NATO/ICAO-Alphabet als Tabelle (A–Z, 0–9)",
+    "referenceHint": "Offizielle ICAO-Schreibweisen, Funkziffern, Aussprachehilfen und ITU-Morsecode.",
+    "showReference": "Tabelle anzeigen",
+    "hideReference": "Tabelle ausblenden",
+    "filterAll": "Alle (36)",
+    "filterLetters": "Buchstaben A–Z",
+    "filterDigits": "Ziffern 0–9",
+    "colChar": "Zeichen",
+    "colWord": "NATO-Wort",
+    "colRadio": "ICAO-Funkwort",
+    "colPronunciation": "Aussprache",
+    "colMorse": "Morsezeichen"
+  }
+}

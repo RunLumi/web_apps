@@ -162,7 +162,9 @@ export function formatDuration(seconds: number): string {
 }
 
 export function escapeXml(value: string): string {
+  // XML 1.0 forbids these characters even as entities; one would make the whole file unreadable.
   return value
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
@@ -267,6 +269,24 @@ export function prependZeroChapter(input: string, title: string): string {
   return body ? `00:00 ${clean}\n${body}` : `00:00 ${clean}`;
 }
 
+/**
+ * Writes the offset into the chapter lines themselves, so the offset can go back to 0. Line order,
+ * milliseconds and lines that are not chapters are kept.
+ */
+export function shiftChapterLines(input: string, offsetSeconds: number, useHours = false): string {
+  return input
+    .split(/\r?\n/)
+    .map((line, index) => {
+      const parsed = parseChapterLine(line, index + 1);
+      if (parsed.kind !== 'chapter') return line;
+      const totalMs = Math.max(0, Math.round((parsed.seconds + offsetSeconds) * 1000));
+      const ms = totalMs % 1000;
+      const fraction = ms === 0 ? '' : `.${String(ms).padStart(3, '0')}`;
+      return `${formatTimestamp(totalMs / 1000, useHours)}${fraction} ${parsed.title}`;
+    })
+    .join('\n');
+}
+
 export function processChapters(input: string, options: FormatOptions = {}): ChapterResult {
   if (input.length > MAX_INPUT_CHARS) {
     throw new Error('Input exceeds maximum character limit.');
@@ -340,7 +360,13 @@ export function processChapters(input: string, options: FormatOptions = {}): Cha
   }
 
   if (autoSort) {
-    rawEntries.sort((a, b) => a.startTime - b.startTime || a.lineNumber - b.lineNumber);
+    // Chapters clamped to 00:00 tie on startTime; keep them in their original time order.
+    rawEntries.sort(
+      (a, b) =>
+        a.startTime - b.startTime ||
+        a.originalSeconds - b.originalSeconds ||
+        a.lineNumber - b.lineNumber,
+    );
   }
 
   const seenTimestamps = new Set<number>();

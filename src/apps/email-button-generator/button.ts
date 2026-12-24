@@ -195,7 +195,7 @@ export function validateUrl(raw: string): string | null {
   if (CONTROL_CHAR_RE.test(trimmed)) return null;
 
   if (trimmed.startsWith('#')) {
-    return /^#[^\s"'<>]*$/.test(trimmed) ? trimmed : null;
+    return /^#[^\s"<>]*$/.test(trimmed) ? trimmed : null;
   }
 
   const colonIdx = trimmed.indexOf(':');
@@ -203,7 +203,8 @@ export function validateUrl(raw: string): string | null {
   const scheme = trimmed.slice(0, colonIdx).toLowerCase();
 
   if (scheme === 'http' || scheme === 'https') {
-    if (!/^https?:\/\/[^\s"'<>]+$/i.test(trimmed)) return null;
+    // Apostrophes are legal in URLs, and escapeHtml() makes them safe inside the href.
+    if (!/^https?:\/\/[^\s"<>]+$/i.test(trimmed)) return null;
     try {
       const parsed = new URL(trimmed);
       if ((parsed.protocol !== 'http:' && parsed.protocol !== 'https:') || !parsed.hostname) {
@@ -280,9 +281,12 @@ function inRange(value: number, [min, max]: readonly [number, number]): boolean 
   return Number.isFinite(value) && value >= min && value <= max;
 }
 
-export function computeButtonHeight(config: Pick<ButtonConfig, 'fontSize' | 'paddingY' | 'borderWidth'>): number {
+export function computeButtonHeight(
+  config: Pick<ButtonConfig, 'fontSize' | 'paddingY' | 'borderWidth'>,
+  lines = 1,
+): number {
   const lineHeight = Math.round(config.fontSize * 1.2);
-  return config.paddingY * 2 + lineHeight + config.borderWidth * 2;
+  return config.paddingY * 2 + lineHeight * lines + config.borderWidth * 2;
 }
 
 export function computeArcSizePercent(borderRadius: number, buttonHeight: number): number {
@@ -294,14 +298,53 @@ export function computeArcSizePercent(borderRadius: number, buttonHeight: number
 const WIDE_CHAR_RE =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Emoji_Presentation}\u3000-\u30ff\uff01-\uff60]/u;
 
+function estimateTextWidth(text: string, config: ButtonConfig): number {
+  const factor = config.fontWeight === 'bold' ? 0.62 : 0.56;
+  let textWidth = 0;
+  for (const char of text) {
+    textWidth += config.fontSize * (WIDE_CHAR_RE.test(char) ? 1 : factor);
+  }
+  return textWidth;
+}
+
+/**
+ * Estimated number of label lines in a button `width` px wide. Outlook clips text that
+ * does not fit the VML shape, so the shape has to grow when the label wraps.
+ */
+export function estimateLabelLines(config: ButtonConfig, width: number): number {
+  const shapeWidth = width - config.borderWidth * 2;
+  const textWidth = shapeWidth - config.paddingX * 2;
+  let lines = 1;
+  let used = 0;
+  let space = 0;
+  // Lines break at spaces and between full-width characters.
+  const wide = WIDE_CHAR_RE.source;
+  const tokenRe = new RegExp(`\\s+|${wide}|(?:(?!${wide})\\S)+`, 'gu');
+  const tokens = config.label.trim().match(tokenRe);
+  for (const token of tokens ?? []) {
+    if (/^\s+$/.test(token)) {
+      space = estimateTextWidth(' ', config);
+      continue;
+    }
+    const tokenWidth = estimateTextWidth(token, config);
+    // One pixel of slack absorbs the rounding of the automatic width.
+    if (used > 0 && used + space + tokenWidth > textWidth + 1) {
+      lines += 1;
+      used = 0;
+    }
+    // A word wider than the whole shape is broken inside the word.
+    const extra = used === 0 ? Math.max(0, Math.ceil(tokenWidth / shapeWidth) - 1) : 0;
+    lines += extra;
+    used += (used > 0 ? space : 0) + tokenWidth - extra * shapeWidth;
+    space = 0;
+  }
+  return lines;
+}
+
 export function estimateVmlWidth(config: ButtonConfig): number {
   if (config.widthMode === 'fixed') return Math.round(config.fixedWidth);
   if (config.widthMode === 'full') return LIMITS.fullEmailWidth;
-  const factor = config.fontWeight === 'bold' ? 0.62 : 0.56;
-  let textWidth = 0;
-  for (const char of config.label.trim()) {
-    textWidth += config.fontSize * (WIDE_CHAR_RE.test(char) ? 1 : factor);
-  }
+  const textWidth = estimateTextWidth(config.label.trim(), config);
   const raw = Math.round(textWidth + config.paddingX * 2 + config.borderWidth * 2);
   return Math.max(120, Math.min(LIMITS.fullEmailWidth, raw));
 }
@@ -428,9 +471,11 @@ export function generateEmailButton(config: ButtonConfig): GenerateResult {
     fixedWidth,
   };
 
-  const buttonHeight = computeButtonHeight(normalizedConfig);
   const vmlWidth = estimateVmlWidth(normalizedConfig);
-  const arcSizePercent = computeArcSizePercent(borderRadius, buttonHeight);
+  const labelLines = estimateLabelLines(normalizedConfig, vmlWidth);
+  const buttonHeight = computeButtonHeight(normalizedConfig, labelLines);
+  // VML arcsize is a share of the shorter side, which is the width on a narrow, tall button.
+  const arcSizePercent = computeArcSizePercent(borderRadius, Math.min(buttonHeight, vmlWidth));
   const contrast = evaluateContrast(textColor, bgColor);
 
   const borderRule = borderWidth > 0 ? `border:${borderWidth}px solid ${borderColor};` : '';

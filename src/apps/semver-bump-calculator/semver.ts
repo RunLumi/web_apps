@@ -374,15 +374,16 @@ export function computeNextVersion(
   effectiveBump: BumpType,
   prereleaseChannel: PrereleaseChannel = '',
 ): SemVer {
+  // Nothing to release: keep the version as is, build metadata included. A prerelease with a
+  // channel selected is the exception, since its counter still advances below.
+  if (effectiveBump === 'none' && (!prereleaseChannel || current.prerelease.length === 0)) {
+    return { ...current, prerelease: [...current.prerelease], build: [...current.build] };
+  }
+
   if (!prereleaseChannel) {
-    if (effectiveBump === 'none') {
-      return {
-        ...current,
-        prerelease: [...current.prerelease],
-        build: [],
-      };
-    }
-    const core = bumpCoreVersion(current, effectiveBump);
+    // A prerelease that already covers the bump is finalized: 1.5.0-beta.1 -> 1.5.0.
+    const finalize = current.prerelease.length > 0 && isBumpAlreadyInPrerelease(current, effectiveBump);
+    const core = finalize ? {} : bumpCoreVersion(current, effectiveBump);
     return {
       ...current,
       ...core,
@@ -415,14 +416,6 @@ export function computeNextVersion(
       ...current,
       ...core,
       prerelease: [prereleaseChannel, '0'],
-      build: [],
-    };
-  }
-
-  if (effectiveBump === 'none') {
-    return {
-      ...current,
-      prerelease: [],
       build: [],
     };
   }

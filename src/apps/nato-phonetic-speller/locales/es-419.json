@@ -1,0 +1,74 @@
+{
+  "name": "Deletreador del alfabeto fonético OTAN",
+  "title": "Alfabeto fonético OTAN/OACI: deletrear, decodificar y Morse",
+  "summary": "Deletrea texto con las palabras de radio oficiales de la OACI y la OTAN (de Alfa a Zulu), decodifica mensajes fonéticos a texto y consulta el código Morse.",
+  "description": "Conversor OTAN/OACI gratis: deletrea indicativos, números de serie y nombres, decodifica Alpha, usa Niner/Fife/Tree y consulta Morse A–Z, 0–9.",
+  "keywords": "alfabeto fonético otan oaci deletrear radio alfa bravo juliett niner fife tree código morse decodificador aviación",
+  "steps": [
+    "Elige Codificar (Texto → OTAN) o Decodificar (OTAN → Texto) y escribe tu indicativo, número de serie o frase fonética, o haz clic en un ejemplo rápido como LUMI-42 o SOS.",
+    "En el modo Codificar, activa o desactiva la pronunciación de dígitos por radio de la OACI (Tree, Fower, Fife, Ait, Niner), el código Morse, las mayúsculas y la omisión de puntuación, y elige el separador de palabras (espacio, guion o salto de línea).",
+    "Copia el texto deletreado o la línea en Morse con un solo clic, revisa el desglose carácter por carácter agrupado por palabras y consulta la tabla de referencia A–Z y 0–9 más abajo."
+  ],
+  "example": "Al codificar \"LUMI-42\" en el modo estándar, el resultado es \"Lima Uniform Mike India Dash Four Two\" (7 caracteres, 1 palabra). Al activar la pronunciación de dígitos por radio de la OACI, \"Four\" cambia a \"Fower\" (\"Lima Uniform Mike India Dash Fower Two\"), con el código Morse \".-.. ..- -- .. -....- ....- ..---\".",
+  "faqs": [
+    {
+      "q": "¿Por qué se escribe \"Alfa\" y \"Juliett\" en lugar de \"Alpha\" y \"Juliet\"?",
+      "a": "La OACI y la OTAN fijaron \"Alfa\" (con f) para que los hablantes de idiomas que no pronuncian \"ph\" como /f/ la lean igual, y \"Juliett\" (con doble t) para que los francófonos pronuncien la /t/ final en lugar de dejarla muda."
+    },
+    {
+      "q": "¿Por qué la pronunciación por radio de la OACI usa Niner, Fife, Tree, Fower y Ait?",
+      "a": "En los canales de radio aeronáuticos y marítimos con ruido, los dígitos del inglés estándar pueden confundirse: \"nine\" suena como \"five\" o como el alemán \"nein\", y \"three\" es difícil para quienes no son nativos. Decir \"Niner\", \"Fife\", \"Tree\", \"Fower\" y \"Ait\" mantiene cada dígito claro y distinto."
+    },
+    {
+      "q": "¿El decodificador reconoce variantes comunes como Alpha, Juliet o Xray?",
+      "a": "Sí. El modo Decodificar no distingue mayúsculas de minúsculas y acepta variantes habituales como Alpha, Juliet y Xray junto con las formas oficiales Alfa, Juliett y X-ray, además de los dígitos estándar (Three, Four, Five, Eight, Nine) y los dígitos de radio de la OACI (Tree, Fower, Fife, Ait, Niner)."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de conversión",
+    "modeEncode": "Codificar (Texto → OTAN)",
+    "modeDecode": "Decodificar (OTAN → Texto)",
+    "presetsLabel": "Ejemplos rápidos",
+    "inputHeading": "Entrada",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholderEncode": "Escribe texto, un indicativo, un número de serie o símbolos…",
+    "placeholderDecode": "Pega palabras del alfabeto OTAN separadas por espacios, guiones o / para separar palabras…",
+    "optionsHeading": "Opciones",
+    "radioDigitsLabel": "Dígitos de radio OACI (Tree, Fower, Fife, Ait, Niner)",
+    "showMorseLabel": "Mostrar código Morse",
+    "uppercaseLabel": "Palabras fonéticas en mayúsculas",
+    "skipPunctuationLabel": "Omitir puntuación",
+    "separatorLabel": "Separador",
+    "separatorSpace": "Espacio",
+    "separatorHyphen": "Guion",
+    "separatorNewline": "Salto de línea",
+    "outputHeading": "Resultado",
+    "morseHeading": "Código Morse",
+    "charactersLabel": "caracteres",
+    "tokensLabel": "reconocidos",
+    "wordsLabel": "palabras",
+    "unknownLabel": "no reconocidos",
+    "emptyPrompt": "Escribe texto o palabras del alfabeto OTAN para convertirlos.",
+    "errorLimit": "El texto es demasiado largo (máximo 5,000 caracteres).",
+    "unknownWarning": "Elementos no reconocidos:",
+    "breakdownHeading": "Desglose por carácter",
+    "breakdownHint": "Agrupado por palabra, con guía de pronunciación.",
+    "breakdownTruncated": "Se muestran los primeros",
+    "breakdownOf": "de",
+    "breakdownItems": "elementos.",
+    "unknownTokenBadge": "Desconocido",
+    "referenceHeading": "Tabla del alfabeto OTAN / OACI (A–Z, 0–9)",
+    "referenceHint": "Grafías oficiales de la OACI, dígitos de radio, guía de pronunciación y código Morse de la UIT.",
+    "showReference": "Mostrar tabla",
+    "hideReference": "Ocultar tabla",
+    "filterAll": "Todos (36)",
+    "filterLetters": "Letras A–Z",
+    "filterDigits": "Dígitos 0–9",
+    "colChar": "Carácter",
+    "colWord": "Palabra OTAN",
+    "colRadio": "En radio (OACI)",
+    "colPronunciation": "Pronunciación",
+    "colMorse": "Código Morse"
+  }
+}
