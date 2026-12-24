@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -6,6 +7,7 @@ import {
   DEFAULT_RENTAL_INPUT,
   type RentalInput,
 } from '../src/apps/rental-property-calculator/calc.ts';
+import { formatNumber } from '../src/lib/i18n/format.ts';
 
 function assertClose(actual: number | null, expected: number, eps = 1e-6) {
   assert.notEqual(actual, null);
@@ -42,6 +44,58 @@ test('calculateRental matches worked default example exactly', () => {
   assertClose(res.grm, 9.615385, 1e-5);
   assertClose(res.dscr, 1.148611, 1e-5);
   assertClose(res.rentToPricePct, 0.866667, 1e-5);
+});
+
+test('the worked example in en.json matches the calculator output', () => {
+  // The English example quotes the default inputs. Each figure it states must match calculateRental at the
+  // precision the page shows. Annual cash flow is 12 × the unrounded monthly figure: 225.4367… × 12 is $2,705.24.
+  // Multiplying the rounded $225.44 by 12 gives $2,705.28, which the calculator does not produce.
+  const { example } = JSON.parse(
+    readFileSync(
+      new URL('../src/apps/rental-property-calculator/locales/en.json', import.meta.url),
+      'utf8',
+    ),
+  ) as { example: string };
+  const res = calculateRental(DEFAULT_RENTAL_INPUT);
+  assert.notEqual(res, null);
+  if (!res) return;
+  assert.notEqual(res.cashOnCashPct, null);
+  assert.notEqual(res.dscr, null);
+
+  const whole = (value: number) => '$' + formatNumber('en', value, { maximumFractionDigits: 0 });
+  const money = (value: number) =>
+    '$' + formatNumber('en', value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const plain = (value: number) =>
+    formatNumber('en', value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const figures = [
+    whole(DEFAULT_RENTAL_INPUT.purchasePrice),
+    `${DEFAULT_RENTAL_INPUT.downPaymentPct}%`,
+    whole(res.downPayment),
+    `${DEFAULT_RENTAL_INPUT.interestRatePct}%`,
+    `${DEFAULT_RENTAL_INPUT.loanTermYears} years`,
+    whole(DEFAULT_RENTAL_INPUT.closingCosts),
+    whole(DEFAULT_RENTAL_INPUT.rehabCosts),
+    whole(res.totalCashInvested),
+    whole(DEFAULT_RENTAL_INPUT.monthlyRent),
+    `${DEFAULT_RENTAL_INPUT.vacancyPct}%`,
+    whole(res.effectiveMonthlyIncome),
+    whole(res.monthlyTax),
+    whole(res.monthlyInsurance),
+    whole(res.monthlyMaintenance),
+    money(res.monthlyManagement),
+    money(res.monthlyOperatingExpenses),
+    money(res.monthlyNoi),
+    money(res.annualNoi),
+    money(res.monthlyMortgage),
+    money(res.monthlyCashFlow),
+    money(res.annualCashFlow),
+    `${plain(res.capRatePct)}%`,
+    `${plain(res.cashOnCashPct as number)}%`,
+    plain(res.dscr as number),
+  ];
+  for (const figure of figures) {
+    assert.ok(example.includes(figure), `Expected the en.json example to state ${figure}`);
+  }
 });
 
 test('handles 0% interest loan using straight principal division', () => {
