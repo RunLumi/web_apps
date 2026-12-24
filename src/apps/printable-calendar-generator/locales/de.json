@@ -1,0 +1,56 @@
+{
+  "name": "Kalender zum Ausdrucken (PDF)",
+  "title": "Kalender zum Ausdrucken: PDF für Monat und Jahr",
+  "summary": "Erstellt übersichtliche Monatskalender oder 12-seitige Jahreskalender als PDF zum Ausdrucken in A4 oder US Letter.",
+  "description": "Druckbaren Kalender als PDF erstellen: Monat oder ganzes Jahr, A4 oder US Letter, Quer- oder Hochformat, Wochenstart Montag oder Sonntag, KW und Notizen.",
+  "keywords": "kalender zum ausdrucken pdf druckbarer kalender monatskalender jahreskalender planer a4 us letter kalenderwochen iso",
+  "steps": [
+    "Wählen Sie einen einzelnen Monat oder das ganze Jahr (12 Seiten) und dann Jahr und Monat.",
+    "Wählen Sie A4 oder US Letter, die Ausrichtung, den ersten Wochentag und bei Bedarf ISO-Kalenderwochen oder Notizen.",
+    "Prüfen Sie die Live-Vorschau des Rasters und laden Sie Ihr druckfertiges Vektor-PDF herunter."
+  ],
+  "example": "Dezember 2026 mit Wochenstart am Montag ergibt ein Raster mit 31 Tagen in 5 Zeilen (mit einem leeren Feld am Montag vor dem 1. Dezember) für die ISO-Kalenderwochen 49–53.",
+  "faqs": [
+    {
+      "q": "Soll ich A4 oder US Letter wählen?",
+      "a": "Wählen Sie A4 (210 × 297 mm) für Drucker nach internationalem Standard und US Letter (8.5 × 11 in) für nordamerikanisches Papier. Das Tool wählt anhand Ihrer Sprachregion eine Voreinstellung, die Sie jederzeit ändern können."
+    },
+    {
+      "q": "Wie werden die ISO-Kalenderwochen berechnet?",
+      "a": "Wochen nach ISO-8601 beginnen am Montag, und Woche 1 ist die Woche mit dem ersten Donnerstag des Jahres. Jede Zeile zeigt die ISO-Woche, die ihren Donnerstag enthält. Zeilen mit Wochenstart am Sonntag werden daher genauso nummeriert wie Zeilen mit Wochenstart am Montag."
+    },
+    {
+      "q": "Werden meine Kalenderangaben irgendwo hochgeladen?",
+      "a": "Nein. Das Vorschauraster und das Vektor-PDF werden lokal in Ihrem Browser erstellt, und Ihr eigener Titel wird nie an einen Server gesendet."
+    }
+  ],
+  "ui": {
+    "layout": "Layout",
+    "layoutMonthly": "Einzelner Monat",
+    "layoutYearly": "Ganzes Jahr (12 Seiten)",
+    "year": "Jahr",
+    "month": "Monat",
+    "paperSize": "Papierformat",
+    "paperA4": "A4 (210 × 297 mm)",
+    "paperLetter": "US Letter (8.5 × 11 in)",
+    "orientation": "Ausrichtung",
+    "orientationLandscape": "Querformat",
+    "orientationPortrait": "Hochformat",
+    "weekStart": "Woche beginnt am",
+    "monday": "Montag",
+    "sunday": "Sonntag",
+    "showIsoWeeks": "ISO-Kalenderwochen anzeigen",
+    "includeNotes": "Notizbereich einfügen",
+    "customTitle": "Eigener Titel (optional)",
+    "customTitlePlaceholder": "z. B. Studioplan",
+    "preview": "Vorschau",
+    "yearlyPreviewNote": "Vorschau für Januar. Der Download enthält alle 12 Monate (12 Seiten).",
+    "weekShort": "KW",
+    "notes": "Notizen",
+    "pageSingle": "1 Seite",
+    "pageYearly": "12 Seiten",
+    "generating": "PDF wird erstellt…",
+    "errorYear": "Geben Sie ein ganzes Jahr von 1970 bis 2100 ein.",
+    "errorPdf": "Die PDF-Datei konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Pixel-Art-Konverter",
+  "title": "Foto in Pixel Art umwandeln: Game Boy & PICO-8",
+  "summary": "Verwandle jedes Foto in scharfe 8-Bit-Pixel-Art mit Retro-Farbpaletten und optionalen Rasterlinien.",
+  "description": "Wandle JPEG-, PNG- oder WebP-Bilder im Browser in Retro-Pixel-Art um. Blockgröße einstellen, Paletten wie Game Boy oder PICO-8 wählen, PNG herunterladen.",
+  "keywords": "pixel art konverter foto in pixel art umwandeln bild verpixeln 8-bit retro gameboy pico8 farbpalette sprite",
+  "steps": [
+    "Ziehe ein JPEG-, PNG- oder WebP-Bild mit bis zu 20 MB und 24 Megapixeln hierher oder wähle es aus.",
+    "Stelle die Pixelgröße per Schieberegler ein, wähle eine Retro-Farbpalette und blende bei Bedarf das Pixelraster ein.",
+    "Prüfe die scharfe verpixelte Vorschau und die Anzahl der Rasterblöcke und lade dann dein PNG herunter."
+  ],
+  "example": "Ein Foto mit 1600 × 1200, umgewandelt mit einer Pixelgröße von 16 px und der Palette Game Boy (4 Farben), ergibt ein Raster von 100 × 75 (7.500 Blöcke), das auf die vier klassischen DMG-Grüntöne abgebildet und als scharfes PNG mit 1600 × 1200 exportiert wird.",
+  "faqs": [
+    {
+      "q": "Warum behält das heruntergeladene PNG die ursprünglichen Pixelmaße?",
+      "a": "Jeder Retro-Block wird als scharfes Quadrat aus N × N identischen Pixeln gezeichnet. So wirkt das Bild auf modernen Displays und in sozialen Netzwerken knackig, ohne Unschärfe durch Hochskalieren."
+    },
+    {
+      "q": "Wie funktionieren die Retro-Farbpaletten?",
+      "a": "Der Konverter mittelt die sichtbaren Pixel jedes Blocks und sucht dann in der gewählten Palette die nächstliegende Farbe, etwa im 4-farbigen Game-Boy-Grün, in PICO-8 mit 16 Farben, in Graustufen mit 4 Abstufungen oder im Retro-Sonnenuntergang mit 8 Farben. Maßstab ist der euklidische Abstand im RGB-Raum."
+    },
+    {
+      "q": "Werden meine Fotos auf einen Server hochgeladen?",
+      "a": "Nein. Dekodierung, Verkleinerung in Blöcke, Farbquantisierung und PNG-Kodierung laufen im Canvas deines Browsers ab."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Foto hier ablegen",
+    "chooseImage": "Bild auswählen",
+    "replaceImage": "Bild ersetzen",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Pixelgröße",
+    "pxUnit": " px",
+    "palette": "Farbpalette",
+    "paletteFull": "Alle Farben",
+    "paletteGameboy": "Game Boy (4 Farben)",
+    "palettePico8": "PICO-8 (16 Farben)",
+    "paletteGrayscale4": "Graustufen (4 Stufen)",
+    "paletteSunset8": "Retro-Sonnenuntergang (8 Farben)",
+    "showGrid": "Pixelraster anzeigen",
+    "gridHint": "Rasterlinien erscheinen ab einer Pixelgröße von 6 px.",
+    "preview": "Vorschau",
+    "outputAlt": "Pixel-Art-Vorschau",
+    "blocksLabel": "Blöcke",
+    "downloadPng": "PNG herunterladen",
+    "clear": "Entfernen",
+    "processing": "Wird verarbeitet…",
+    "emptyPrompt": "Wähle ein Foto, um zu beginnen",
+    "errorFormat": "Wähle ein JPEG-, PNG- oder WebP-Bild mit bis zu 20 MB.",
+    "errorDimensions": "Das Bild überschreitet das Limit von 24 MP.",
+    "errorDecode": "Dieses Bild kann nicht dekodiert oder exportiert werden. Versuche es mit einem anderen Foto."
+  }
+}

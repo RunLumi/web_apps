@@ -62,6 +62,36 @@ describe('printable-calendar-generator logic', () => {
     assert.equal(augMon.weeks[5].cells[0].day, 31);
   });
 
+  it('labels Sunday-start rows with the ISO week of their Thursday, not the week before', () => {
+    // December 2026 starts on a Tuesday: both week starts number the same five weeks, 49 to 53.
+    assert.deepEqual(
+      buildMonthGrid(2026, 12, 0)?.weeks.map((w) => w.isoWeek),
+      [49, 50, 51, 52, 53],
+    );
+    assert.deepEqual(
+      buildMonthGrid(2026, 12, 1)?.weeks.map((w) => w.isoWeek),
+      [49, 50, 51, 52, 53],
+    );
+    // January 2026 starts on a Thursday. Week 1 runs from Mon 29 Dec 2025 to Sun 4 Jan 2026.
+    assert.deepEqual(
+      buildMonthGrid(2026, 1, 0)?.weeks.map((w) => w.isoWeek),
+      [1, 2, 3, 4, 5],
+    );
+  });
+
+  it('never repeats an ISO week number inside one month, for either week start', () => {
+    for (let year = 2020; year <= 2030; year++) {
+      for (let month = 1; month <= 12; month++) {
+        for (const weekStart of [0, 1] as const) {
+          const grid = buildMonthGrid(year, month, weekStart);
+          assert.ok(grid, `${year}-${month} weekStart ${weekStart}`);
+          const weeks = grid.weeks.map((w) => w.isoWeek);
+          assert.equal(new Set(weeks).size, weeks.length, `${year}-${month} weekStart ${weekStart}`);
+        }
+      }
+    }
+  });
+
   it('computes exact UTC ISO-8601 week numbers across year boundaries', () => {
     assert.equal(getIsoWeekNumber(2026, 1, 1), 1);
     assert.equal(getIsoWeekNumber(2026, 12, 31), 53);

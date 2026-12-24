@@ -17,11 +17,11 @@
     },
     {
       "q": "Số tuần ISO được tính như thế nào?",
-      "a": "Theo chuẩn ISO-8601, tuần bắt đầu vào Thứ Hai và tuần 1 là tuần chứa ngày Thứ Năm đầu tiên của năm. Khi chọn tuần bắt đầu từ Chủ Nhật, mỗi hàng hiển thị số tuần ISO của ngày đầu tiên trong tháng thuộc hàng đó."
+      "a": "Theo chuẩn ISO-8601, tuần bắt đầu vào Thứ Hai và tuần 1 là tuần chứa ngày Thứ Năm đầu tiên của năm. Mỗi hàng hiển thị số tuần ISO của tuần chứa ngày Thứ Năm trong hàng đó, nên hàng bắt đầu từ Chủ Nhật được đánh số giống hàng bắt đầu từ Thứ Hai."
     },
     {
       "q": "Dữ liệu lịch có được gửi lên máy chủ không?",
-      "a": "Không. Toàn bộ lưới xem trước và tệp PDF vector được tạo trực tiếp trên trình duyệt của bạn, không gửi dữ liệu ra ngoài."
+      "a": "Không. Lưới xem trước và tệp PDF vector được tạo trực tiếp trên trình duyệt của bạn, và tiêu đề tùy chỉnh không bao giờ được gửi lên máy chủ."
     }
   ],
   "ui": {

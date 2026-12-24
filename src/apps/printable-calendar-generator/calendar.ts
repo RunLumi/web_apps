@@ -89,17 +89,18 @@ export function buildMonthGrid(
   const leadingBlanks = (firstDow - weekStart + 7) % 7;
   const weekCount = Math.ceil((leadingBlanks + daysInMonth) / 7);
 
+  // A row takes the ISO week of its Thursday. Thursday is in the same Monday-Sunday week as the
+  // row's other Monday-to-Saturday days, even when the row starts on Sunday. The first valid day
+  // would give a Sunday-start row the previous week's number.
+  const thursdayColumn = (4 - weekStart + 7) % 7;
+
   const weeks: CalendarWeek[] = [];
   for (let w = 0; w < weekCount; w++) {
     const cells: CalendarCell[] = [];
-    let firstValidDay: number | null = null;
 
     for (let c = 0; c < 7; c++) {
       const dayIndex = w * 7 + c - leadingBlanks + 1;
       const day = dayIndex >= 1 && dayIndex <= daysInMonth ? dayIndex : null;
-      if (day !== null && firstValidDay === null) {
-        firstValidDay = day;
-      }
       const dow = (weekStart + c) % 7;
       cells.push({
         day,
@@ -107,7 +108,9 @@ export function buildMonthGrid(
       });
     }
 
-    const isoWeek = getIsoWeekNumber(year, month, firstValidDay!);
+    // May fall outside the month; getIsoWeekNumber normalises such days through Date.UTC.
+    const thursdayOfRow = w * 7 - leadingBlanks + 1 + thursdayColumn;
+    const isoWeek = getIsoWeekNumber(year, month, thursdayOfRow);
     weeks.push({ isoWeek, cells });
   }
 

@@ -1,0 +1,63 @@
+{
+  "name": "Calculadora de dias úteis",
+  "title": "Calculadora de dias úteis entre duas datas",
+  "summary": "Conte os dias úteis entre duas datas ou some e subtraia dias úteis, sem contar fins de semana e feriados.",
+  "description": "Calcule dias úteis e corridos entre duas datas ou descubra a data final somando ou subtraindo dias úteis, com feriados e opções de fim de semana.",
+  "keywords": "calculadora de dias úteis dias úteis entre duas datas contar dias úteis calcular dias úteis com feriados somar dias úteis dias corridos",
+  "steps": [
+    "Escolha o modo Contar entre datas ou Somar / subtrair dias úteis.",
+    "Informe a data inicial e a data final (ou a quantidade de dias úteis), escolha o fim de semana e, se precisar, marque ou desmarque a inclusão da data final.",
+    "Adicione seus próprios feriados no formato AAAA-MM-DD, confira o detalhamento e copie o resumo."
+  ],
+  "example": "Ao contar os dias úteis de 2026-01-01 a 2026-01-31 (incluindo a data final), com fim de semana no sábado e no domingo e 2026-01-01 na lista de feriados, o resultado é de 31 dias corridos, 9 dias de fim de semana e 1 feriado descontado, restando 21 dias úteis.",
+  "faqs": [
+    {
+      "q": "Qual é a diferença entre incluir e não incluir a data final?",
+      "a": "Com a opção Incluir data final marcada, a data inicial e a data final são contadas (por exemplo, de segunda a sexta são 5 dias úteis). Com a opção desmarcada, a data final fica de fora (de segunda a sexta são 4 dias úteis), como na diferença comum de dias decorridos."
+    },
+    {
+      "q": "O que acontece se um feriado cair no fim de semana?",
+      "a": "Os feriados que caem em um dia do fim de semana escolhido já entram na contagem de dias de fim de semana e não são descontados uma segunda vez como feriados."
+    },
+    {
+      "q": "Por que a calculadora usa a aritmética de calendário em UTC?",
+      "a": "Fazer as contas apenas com dias de calendário em UTC evita desvios causados pelo fuso horário local e erros com dias de 23 ou 25 horas no horário de verão, além de rejeitar rigorosamente datas impossíveis, como 2026-02-30."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo da calculadora",
+    "modeCount": "Contar entre datas",
+    "modeAdd": "Somar / subtrair dias úteis",
+    "startDate": "Data inicial",
+    "endDate": "Data final",
+    "offsetDays": "Quantidade de dias úteis",
+    "offsetHint": "Positivo para somar, negativo para subtrair (-10.000 a 10.000)",
+    "weekendPreset": "Fim de semana",
+    "weekendSatSun": "Sábado e domingo",
+    "weekendFriSat": "Sexta e sábado",
+    "weekendSunOnly": "Somente domingo",
+    "inclusiveEndDate": "Incluir data final",
+    "holidaysLabel": "Feriados personalizados (AAAA-MM-DD, um por linha)",
+    "holidaysPlaceholder": "2026-01-01\n2026-12-25",
+    "resultHeading": "Resultado",
+    "businessDaysStat": "Dias úteis",
+    "targetDateStat": "Data calculada",
+    "calendarDays": "Dias corridos",
+    "calendarDaysElapsed": "Dias corridos no período",
+    "weekendDays": "Dias de fim de semana",
+    "weekendDaysSkipped": "Dias de fim de semana pulados",
+    "holidaysExcluded": "Feriados descontados",
+    "holidaysSkipped": "Feriados pulados",
+    "directionLabel": "Ordem das datas",
+    "directionForward": "Crescente (do início ao fim)",
+    "directionReversed": "Invertida (início depois do fim)",
+    "directionSame": "Mesma data",
+    "errorInvalidDate": "Informe datas válidas no formato AAAA-MM-DD.",
+    "errorSpanTooLarge": "O intervalo não pode passar de 40.000 dias corridos.",
+    "errorInvalidOffset": "Informe um número inteiro de dias úteis entre -10.000 e 10.000.",
+    "errorInvalidHolidays": "Datas de feriado inválidas ignoradas: {list}",
+    "errorTooManyHolidays": "Somente os primeiros 500 feriados informados são considerados.",
+    "summaryCountTitle": "Cálculo de dias úteis",
+    "summaryAddTitle": "Cálculo de data por dias úteis"
+  }
+}
