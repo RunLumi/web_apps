@@ -1,0 +1,53 @@
+{
+  "name": "Convertidor de pixel art",
+  "title": "Convertidor de foto a pixel art: Game Boy y PICO-8",
+  "summary": "Convierte cualquier foto en pixel art de 8 bits bien definido, con paletas de colores retro y cuadrícula opcional.",
+  "description": "Convierte JPEG, PNG o WebP en pixel art retro en tu navegador. Ajusta el tamaño del píxel, elige una paleta como Game Boy o PICO-8 y descarga el PNG.",
+  "keywords": "convertidor de pixel art convertir foto a pixel art 8 bits retro pixelar imagen gameboy pico8 paleta sprite",
+  "steps": [
+    "Arrastra o elige una imagen JPEG, PNG o WebP de hasta 20 MB y 24 megapíxeles.",
+    "Mueve el control de tamaño del píxel, elige una paleta de colores retro y activa la cuadrícula de píxeles si quieres.",
+    "Revisa la vista previa pixelada y la cantidad de bloques de la cuadrícula, y luego descarga tu PNG."
+  ],
+  "example": "Una foto de 1600 × 1200 convertida con un tamaño de píxel de 16 px y la paleta Game Boy (4 colores) produce una cuadrícula de 100 × 75 (7,500 bloques), asignada a los cuatro tonos verdes clásicos de la DMG y exportada como un PNG nítido de 1600 × 1200.",
+  "faqs": [
+    {
+      "q": "¿Por qué el PNG descargado conserva las dimensiones originales en píxeles?",
+      "a": "Cada bloque retro se dibuja como un cuadrado nítido de N × N píxeles idénticos, para que la imagen se vea definida en pantallas modernas y al compartirla en redes sociales, sin el desenfoque de una ampliación."
+    },
+    {
+      "q": "¿Cómo funcionan las paletas de colores retro?",
+      "a": "Después de promediar los píxeles visibles de cada bloque, el convertidor busca el color más cercano en la paleta elegida (como el verde de 4 colores de Game Boy, PICO-8 de 16 colores, escala de grises de 4 tonos o atardecer retro de 8 colores) usando la distancia euclidiana en RGB."
+    },
+    {
+      "q": "¿Mis fotos se suben a un servidor?",
+      "a": "No. La decodificación, la reducción por bloques, la cuantización de la paleta y la codificación PNG se hacen en el canvas de tu navegador."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Arrastra una foto aquí",
+    "chooseImage": "Elegir imagen",
+    "replaceImage": "Cambiar imagen",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Tamaño del píxel",
+    "pxUnit": " px",
+    "palette": "Paleta",
+    "paletteFull": "Color completo",
+    "paletteGameboy": "Game Boy (4 colores)",
+    "palettePico8": "PICO-8 (16 colores)",
+    "paletteGrayscale4": "Escala de grises de 4 tonos",
+    "paletteSunset8": "Atardecer retro (8 colores)",
+    "showGrid": "Mostrar cuadrícula de píxeles",
+    "gridHint": "Las líneas de la cuadrícula aparecen con un tamaño de píxel de 6 px o más.",
+    "preview": "Vista previa",
+    "outputAlt": "Vista previa del pixel art",
+    "blocksLabel": "bloques",
+    "downloadPng": "Descargar PNG",
+    "clear": "Borrar",
+    "processing": "Procesando…",
+    "emptyPrompt": "Elige una foto para empezar",
+    "errorFormat": "Elige una imagen JPEG, PNG o WebP de hasta 20 MB.",
+    "errorDimensions": "La imagen supera el límite de 24 MP.",
+    "errorDecode": "No se puede decodificar ni exportar esta imagen. Prueba con otra foto."
+  }
+}

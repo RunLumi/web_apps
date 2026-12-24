@@ -17,11 +17,11 @@
     },
     {
       "q": "How are ISO week numbers calculated?",
-      "a": "ISO-8601 weeks start on Monday, and week 1 is the week containing the first Thursday of the year. When Sunday start is selected, each row shows the ISO week of its first active day."
+      "a": "ISO-8601 weeks start on Monday, and week 1 is the week containing the first Thursday of the year. Each row shows the ISO week that contains its Thursday, so Sunday-start rows are numbered the same way as Monday-start rows."
     },
     {
       "q": "Are my calendar details uploaded anywhere?",
-      "a": "No. Both the preview grid and the vector PDF file are generated locally in your browser with zero network requests."
+      "a": "No. The preview grid and the vector PDF are built locally in your browser, and your custom title is never sent to a server."
     }
   ],
   "ui": {

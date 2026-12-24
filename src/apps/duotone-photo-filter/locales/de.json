@@ -1,0 +1,55 @@
+{
+  "name": "Schwarz-Weiß- / Duotone-Filter",
+  "title": "Schwarz-Weiß- und Duotone-Filter für Fotos online",
+  "summary": "Fotos in Monochrom oder zweifarbiges Duotone umwandeln, mit eigenen Farben für Schatten und Lichter.",
+  "description": "JPEG-, PNG- oder WebP-Fotos im Browser in Schwarz-Weiß oder Duotone umwandeln. Farben für Schatten und Lichter, Kontrast und Intensität einstellen.",
+  "keywords": "schwarz weiß filter foto duotone effekt monochrom sepia cyanotypie bild einfärben foto schwarz weiß machen bildbearbeitung",
+  "steps": [
+    "Ziehe ein JPEG-, PNG- oder WebP-Bild mit höchstens 20 MB und 24 Megapixeln hierher oder wähle es aus.",
+    "Wähle eine Vorlage wie Schwarz-Weiß, Sepia oder Cyanotypie oder lege eigene Farben für Schatten und Lichter fest.",
+    "Passe Intensität und Kontrast an, wähle PNG oder JPEG als Ausgabe und lade das gefilterte Bild herunter."
+  ],
+  "example": "Mit der Vorlage Sepia (Schatten #2b1d0e, Lichter #f6e7cb, +10% Kontrast, 100% Intensität) hat ein Pixel mit RGB(51, 153, 204) die Luminanz 0.5294, angepasst auf 0.5323, und wird zu RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Wie wird die Luminanz für Schwarz-Weiß berechnet?",
+      "a": "Der Filter verwendet die wahrnehmungsbezogene Luminanz nach Rec. 709 (0.2126 × R + 0.7152 × G + 0.0722 × B). Dadurch wirken Grüntöne von Natur aus heller als Blautöne, so wie es dem menschlichen Sehen entspricht."
+    },
+    {
+      "q": "Bleiben transparente Hintergründe bei der PNG-Ausgabe erhalten?",
+      "a": "Ja. Die Pixelverarbeitung lässt den Alphakanal jedes Pixels unverändert. Wähle PNG, um die Transparenz zu behalten, oder JPEG, wenn du eine kleinere Datei mit weißem Hintergrund möchtest."
+    },
+    {
+      "q": "Werden meine Fotos auf einen Server hochgeladen?",
+      "a": "Nein. Dekodierung, Pixelumrechnung und Bildexport laufen lokal über die Canvas-API deines Browsers."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Wähle ein JPEG-, PNG- oder WebP-Bild mit höchstens 20 MB.",
+    "errorEncode": "Dieses Bild kann nicht verarbeitet werden. Versuche ein anderes Foto unter 24 Megapixeln.",
+    "dropPrompt": "Foto hier ablegen",
+    "replaceImage": "Bild ersetzen",
+    "chooseImage": "Bild auswählen",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Vorlagen",
+    "presetBw": "Schwarz-Weiß",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Cyanotypie",
+    "presetEmerald": "Smaragd",
+    "presetSunset": "Sonnenuntergang",
+    "presetPlum": "Pflaume",
+    "shadowColor": "Schattenfarbe",
+    "highlightColor": "Lichterfarbe",
+    "intensity": "Intensität",
+    "contrast": "Kontrast",
+    "output": "Ausgabeformat",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Vorschau",
+    "outputAlt": "Vorschau des gefilterten Fotos",
+    "downloadImage": "Bild herunterladen",
+    "clear": "Entfernen",
+    "processing": "Wird verarbeitet…",
+    "emptyPrompt": "Wähle ein Foto, um zu beginnen"
+  }
+}

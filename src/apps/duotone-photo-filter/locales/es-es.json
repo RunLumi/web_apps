@@ -1,0 +1,55 @@
+{
+  "name": "Filtro blanco y negro / duotono",
+  "title": "Poner fotos en blanco y negro o duotono online",
+  "summary": "Pasa tus fotos a monocromo o a duotono con los colores de sombras e iluminaciones que quieras.",
+  "description": "Convierte fotos JPEG, PNG o WebP a blanco y negro o duotono en tu propio navegador. Ajusta los tonos de sombras e iluminaciones, contraste e intensidad.",
+  "keywords": "filtro blanco y negro para fotos efecto duotono foto monocromo filtro sepia cianotipo pasar foto a blanco y negro editor de imágenes online",
+  "steps": [
+    "Suelta o selecciona una imagen JPEG, PNG o WebP de hasta 20 MB y 24 megapíxeles.",
+    "Escoge un preajuste como Blanco y negro, Sepia o Cianotipo, o define tus propios colores de sombras e iluminaciones.",
+    "Ajusta la intensidad y el contraste, elige la salida en PNG o JPEG y descarga la imagen filtrada."
+  ],
+  "example": "Con el preajuste Sepia (sombras #2b1d0e, iluminaciones #f6e7cb, +10% de contraste, 100% de intensidad), un píxel RGB(51, 153, 204) tiene una luminancia de 0.5294, que se ajusta a 0.5323 y pasa a ser RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "¿Cómo se calcula la luminancia en blanco y negro?",
+      "a": "El filtro utiliza la luminancia perceptual Rec. 709 (0.2126 × R + 0.7152 × G + 0.0722 × B), por lo que los verdes se ven de forma natural más claros que los azules, en consonancia con la visión humana."
+    },
+    {
+      "q": "¿La salida en PNG mantiene los fondos transparentes?",
+      "a": "Sí. El procesado de píxeles no toca el canal alfa de ningún píxel. Elige PNG para conservar la transparencia, o JPEG si quieres un archivo más pequeño con fondo blanco."
+    },
+    {
+      "q": "¿Se suben mis fotos a algún servidor?",
+      "a": "No. La decodificación, la transformación de los píxeles y la exportación de la imagen se hacen en local con la API Canvas de tu navegador."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Elige una imagen JPEG, PNG o WebP de 20 MB como máximo.",
+    "errorEncode": "No se puede procesar esta imagen. Prueba con otra foto de menos de 24 megapíxeles.",
+    "dropPrompt": "Suelta aquí una foto",
+    "replaceImage": "Sustituir imagen",
+    "chooseImage": "Seleccionar imagen",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Preajustes",
+    "presetBw": "Blanco y negro",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Cianotipo",
+    "presetEmerald": "Esmeralda",
+    "presetSunset": "Atardecer",
+    "presetPlum": "Ciruela",
+    "shadowColor": "Color de las sombras",
+    "highlightColor": "Color de las iluminaciones",
+    "intensity": "Intensidad",
+    "contrast": "Contraste",
+    "output": "Salida",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Previsualización",
+    "outputAlt": "Vista previa de la foto filtrada",
+    "downloadImage": "Descargar imagen",
+    "clear": "Vaciar",
+    "processing": "Procesando…",
+    "emptyPrompt": "Elige una foto para empezar"
+  }
+}
