@@ -1,0 +1,56 @@
+{
+  "name": "Conversor de aspas tipográficas",
+  "title": "Converter aspas curvas em aspas retas online",
+  "summary": "Troque aspas curvas, travessões, reticências e espaços não separáveis por caracteres simples, ou aplique aspas no estilo inglês, francês ou alemão.",
+  "description": "Converta aspas curvas (“ ” ‘ ’ „ « ») em aspas retas (\" ') ou aspas retas em tipográficas no estilo inglês, francês ou alemão, com contagem.",
+  "keywords": "converter aspas curvas em aspas retas substituir aspas inteligentes aspas tipográficas tirar aspas curvas apóstrofo reto ascii",
+  "steps": [
+    "Cole um texto de até 500 KB na caixa de entrada ou clique em Carregar exemplo para testar com uma amostra de pontuação.",
+    "Escolha Tipográficas → Retas para limpar texto destinado a código e dados, ou Retas → Tipográficas e selecione o estilo inglês, francês ou alemão.",
+    "Ative ou desative as opções de travessões, reticências e espaços, confira a contagem exata de substituições e copie ou baixe o arquivo .txt."
+  ],
+  "example": "Converter “Hello, world!” — it’s a ‘test’… (com um espaço não separável entre “Hello,” e “world!”) no modo Tipográficas → Retas, com todas as opções ativadas, resulta em \"Hello, world!\" -- it's a 'test'... com 8 substituições no total: 2 aspas duplas, 3 aspas simples, 1 travessão, 1 sinal de reticências e 1 espaço.",
+  "faqs": [
+    {
+      "q": "Por que as aspas curvas quebram código, JSON e arquivos CSV?",
+      "a": "Linguagens de programação, interpretadores de JSON, consultas SQL e ferramentas de CSV exigem aspas retas ASCII (\" e ') como delimitadores. Aspas curvas copiadas de editores de texto, e-mails ou slides são tratadas como caracteres Unicode inesperados e causam erros de sintaxe ou textos corrompidos."
+    },
+    {
+      "q": "Como o modo Retas → Tipográficas trata contrações e apóstrofos iniciais como ’90s?",
+      "a": "Na conversão, os apóstrofos dentro de palavras (don't, it's, O'Brien) e as elisões iniciais comuns do inglês ('90s, '00s, 'tis, 'em, 'n') viram o apóstrofo tipográfico de fechamento (’), e não uma aspa simples de abertura (‘). As aspas que vêm depois de um espaço, no início da linha ou depois de parênteses, colchetes ou chaves de abertura viram aspas de abertura."
+    },
+    {
+      "q": "Quais estilos regionais de aspas há no modo Retas → Tipográficas?",
+      "a": "O inglês usa aspas curvas duplas e simples (“ ” e ‘ ’), o francês usa aspas angulares com espaços não separáveis («\u00A0…\u00A0» e ‹\u00A0…\u00A0›) e o alemão usa aspas baixas e altas („…“ e ‚…‘). Nos três estilos, os apóstrofos no meio das palavras continuam sendo apóstrofos curvos (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto de origem",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "placeholder": "Cole aqui um texto com aspas curvas ou retas…",
+    "modeLabel": "Direção da conversão",
+    "modeStraighten": "Tipográficas → Retas",
+    "modeSmarten": "Retas → Tipográficas",
+    "styleLabel": "Estilo das aspas tipográficas",
+    "styleEnglish": "Inglês (“ ” / ‘ ’)",
+    "styleFrench": "Francês («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Alemão („…“ / ‚…‘)",
+    "convertDashesStraighten": "Converter travessões (– → -, — → --)",
+    "convertDashesSmarten": "Converter hifens em travessão (-- / --- → —)",
+    "convertEllipsisStraighten": "Converter reticências (… → ...)",
+    "convertEllipsisSmarten": "Converter reticências (... → …)",
+    "convertSpaces": "Normalizar espaços não separáveis e finos",
+    "outputHeading": "Texto convertido",
+    "totalLabel": "Total de substituições",
+    "categoryHeading": "Categoria",
+    "countHeading": "Substituídos",
+    "countDoubleQuotes": "Aspas duplas",
+    "countSingleQuotes": "Aspas simples / apóstrofos",
+    "countDashes": "Travessões",
+    "countEllipses": "Reticências",
+    "countSpaces": "Espaços especiais",
+    "emptyPrompt": "Cole um texto para converter as aspas e ver a contagem de substituições.",
+    "errorLimit": "O texto ultrapassa o limite de 500 KB. Encurte-o e tente novamente."
+  }
+}

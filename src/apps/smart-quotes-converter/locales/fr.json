@@ -1,0 +1,56 @@
+{
+  "name": "Convertisseur de guillemets typographiques",
+  "title": "Convertir les guillemets typographiques en guillemets droits",
+  "summary": "Redressez guillemets courbes, tirets, points de suspension et espaces insécables, ou composez les guillemets à l’anglaise, à la française ou à l’allemande.",
+  "description": "Remplacez les guillemets courbes (“ ” ‘ ’ „ « ») par des guillemets droits, ou l’inverse en style anglais, français ou allemand, avec décompte.",
+  "keywords": "convertir guillemets typographiques en guillemets droits remplacer guillemets courbes apostrophe droite apostrophe typographique guillemets français ascii",
+  "steps": [
+    "Collez jusqu’à 500\u00A0Ko de texte dans la zone de saisie, ou cliquez sur Charger un exemple pour essayer avec un échantillon de ponctuation.",
+    "Choisissez Typographiques → Droits pour nettoyer un texte destiné au code ou aux données, ou Droits → Typographiques, puis le style anglais, français ou allemand.",
+    "Activez ou désactivez les options de tirets, de points de suspension et d’espaces, vérifiez le nombre exact de remplacements, puis copiez ou téléchargez le fichier .txt."
+  ],
+  "example": "La conversion de “Hello, world!” — it’s a ‘test’… (avec une espace insécable entre “Hello,” et “world!”) en mode Typographiques → Droits, toutes les options activées, donne \"Hello, world!\" -- it's a 'test'... avec 8 remplacements au total\u00A0: 2 guillemets doubles, 3 guillemets simples, 1 tiret, 1 caractère de points de suspension et 1 espace.",
+  "faqs": [
+    {
+      "q": "Pourquoi les guillemets courbes cassent-ils le code, le JSON et les fichiers CSV\u00A0?",
+      "a": "Les langages de programmation, les analyseurs JSON, les requêtes SQL et les outils CSV exigent des guillemets droits ASCII (\" et ') comme délimiteurs. Les guillemets courbes copiés depuis un traitement de texte, un e-mail ou des diapositives sont lus comme des caractères Unicode inattendus et provoquent des erreurs de syntaxe ou des chaînes corrompues."
+    },
+    {
+      "q": "Comment le mode Droits → Typographiques traite-t-il les contractions et les apostrophes initiales comme ’90s\u00A0?",
+      "a": "Lors de la conversion, les apostrophes à l’intérieur d’un mot (don't, it's, O'Brien) et les élisions initiales courantes en anglais ('90s, '00s, 'tis, 'em, 'n') deviennent des apostrophes typographiques fermantes (’) et non des guillemets simples ouvrants (‘). Les guillemets placés après une espace, en début de ligne ou après un signe ouvrant (parenthèse, crochet, accolade) deviennent des guillemets ouvrants."
+    },
+    {
+      "q": "Quels styles de guillemets sont proposés en mode Droits → Typographiques\u00A0?",
+      "a": "Le style anglais utilise les guillemets courbes doubles et simples (“ ” et ‘ ’), le style français les chevrons avec espaces insécables («\u00A0…\u00A0» et ‹\u00A0…\u00A0›) et le style allemand les guillemets bas et hauts („…“ et ‚…‘). Dans les trois styles, les apostrophes au milieu d’un mot restent des apostrophes typographiques (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texte source",
+    "clear": "Effacer",
+    "loadExample": "Charger un exemple",
+    "placeholder": "Collez ici un texte avec des guillemets typographiques ou droits…",
+    "modeLabel": "Sens de la conversion",
+    "modeStraighten": "Typographiques → Droits",
+    "modeSmarten": "Droits → Typographiques",
+    "styleLabel": "Style des guillemets typographiques",
+    "styleEnglish": "Anglais (“ ” / ‘ ’)",
+    "styleFrench": "Français («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Allemand („…“ / ‚…‘)",
+    "convertDashesStraighten": "Convertir les tirets (– → -, — → --)",
+    "convertDashesSmarten": "Convertir en tiret cadratin (-- / --- → —)",
+    "convertEllipsisStraighten": "Convertir les points de suspension (… → ...)",
+    "convertEllipsisSmarten": "Convertir les points de suspension (... → …)",
+    "convertSpaces": "Normaliser les espaces insécables et fines",
+    "outputHeading": "Texte converti",
+    "totalLabel": "Total des remplacements",
+    "categoryHeading": "Catégorie",
+    "countHeading": "Remplacements",
+    "countDoubleQuotes": "Guillemets doubles",
+    "countSingleQuotes": "Guillemets simples / apostrophes",
+    "countDashes": "Tirets",
+    "countEllipses": "Points de suspension",
+    "countSpaces": "Espaces spéciales",
+    "emptyPrompt": "Collez un texte pour convertir ses guillemets et voir le nombre de remplacements.",
+    "errorLimit": "Le texte dépasse la limite de 500\u00A0Ko. Raccourcissez-le puis réessayez."
+  }
+}

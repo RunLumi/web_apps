@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   aprToMoneyFactor,
@@ -156,35 +156,39 @@ export default function App({ lang, ui, common }: AppProps) {
     : ui.notApplicable;
 
   const csv = calc.ok
-    ? buildComparisonCsv(calc.data, {
-        metric: ui.metricCol,
-        buy: ui.buyCol,
-        lease: ui.leaseCol,
-        horizonMonths: ui.csvHorizonMonths,
-        vehiclePrice: ui.csvVehiclePrice,
-        salesTaxPct: ui.csvSalesTaxPct,
-        downPayment: ui.rowDownPayment,
-        taxes: ui.rowTaxes,
-        fees: ui.rowFees,
-        effectiveAprPct: ui.rowEffectiveApr,
-        moneyFactor: ui.csvMoneyFactor,
-        monthlyPayment: ui.rowMonthlyPayment,
-        totalPaymentsInTerm: ui.rowTotalPaidInTerm,
-        totalInterestOrRent: ui.rowInterestOrRent,
-        remainingLoanBalance: ui.rowRemainingBalance,
-        resaleOrResidualValue: ui.rowResaleOrResidual,
-        endEquity: ui.rowEndEquity,
-        excessMiles: ui.rowExcessMiles,
-        excessMileageCost: ui.rowExcessMileageCost,
-        netTotalCost: ui.rowNetTotalCost,
-        monthlyNetCost: ui.rowMonthlyNetCost,
-        winnerLabel: ui.csvWinnerLabel,
-        netSavingsLabel: ui.csvNetSavingsLabel,
-        winnerBuy: ui.csvWinnerBuy,
-        winnerLease: ui.csvWinnerLease,
-        winnerTie: ui.csvWinnerTie,
-        notApplicable: ui.notApplicable,
-      })
+    ? buildComparisonCsv(
+        calc.data,
+        {
+          metric: ui.metricCol,
+          buy: ui.buyCol,
+          lease: ui.leaseCol,
+          horizonMonths: ui.csvHorizonMonths,
+          vehiclePrice: ui.csvVehiclePrice,
+          salesTaxPct: ui.csvSalesTaxPct,
+          downPayment: ui.rowDownPayment,
+          taxes: ui.rowTaxes,
+          fees: ui.rowFees,
+          effectiveAprPct: ui.rowEffectiveApr,
+          moneyFactor: ui.csvMoneyFactor,
+          monthlyPayment: ui.rowMonthlyPayment,
+          totalPaymentsInTerm: ui.rowTotalPaidInTerm,
+          totalInterestOrRent: ui.rowInterestOrRent,
+          remainingLoanBalance: ui.rowRemainingBalance,
+          resaleOrResidualValue: ui.rowResaleOrResidual,
+          endEquity: ui.rowEndEquity,
+          excessMiles: ui.rowExcessMiles,
+          excessMileageCost: ui.rowExcessMileageCost,
+          netTotalCost: ui.rowNetTotalCost,
+          monthlyNetCost: ui.rowMonthlyNetCost,
+          winnerLabel: ui.csvWinnerLabel,
+          netSavingsLabel: ui.csvNetSavingsLabel,
+          winnerBuy: ui.csvWinnerBuy,
+          winnerLease: ui.csvWinnerLease,
+          winnerTie: ui.csvWinnerTie,
+          notApplicable: ui.notApplicable,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   const comparisonRows = calc.ok

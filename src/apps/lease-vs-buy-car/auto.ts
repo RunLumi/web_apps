@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type TaxPaymentMode = 'financed' | 'upfront';
 export type LeaseRateMode = 'moneyFactor' | 'apr';
 export type Winner = 'buy' | 'lease' | 'tie';
@@ -494,19 +496,23 @@ export function calculateLeaseVsBuy(input: LeaseBuyInput): CalcResult {
   };
 }
 
-function escapeCsvCell(value: string | number): string {
+function escapeCsvCell(value: string | number, delimiter: string): string {
   const raw = String(value);
-  if (raw.includes('"') || raw.includes(',') || raw.includes('\n') || raw.includes('\r')) {
+  if (raw.includes('"') || raw.includes(delimiter) || raw.includes('\n') || raw.includes('\r')) {
     return `"${raw.replaceAll('"', '""')}"`;
   }
   return raw;
 }
 
-function formatCsvMoney(value: number): string {
-  return value.toFixed(2);
-}
+export function buildComparisonCsv(
+  data: LeaseBuyBreakdown,
+  labels: CsvLabels,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
+  const formatCsvNumber = (value: number, digits: number) =>
+    value.toFixed(digits).replace('.', layout.decimal);
+  const formatCsvMoney = (value: number) => formatCsvNumber(value, 2);
 
-export function buildComparisonCsv(data: LeaseBuyBreakdown, labels: CsvLabels): string {
   const winnerText =
     data.winner === 'buy'
       ? labels.winnerBuy
@@ -518,7 +524,7 @@ export function buildComparisonCsv(data: LeaseBuyBreakdown, labels: CsvLabels): 
     [labels.metric, labels.buy, labels.lease],
     [labels.horizonMonths, data.horizonMonths, data.horizonMonths],
     [labels.vehiclePrice, formatCsvMoney(data.vehiclePrice), formatCsvMoney(data.vehiclePrice)],
-    [labels.salesTaxPct, data.salesTaxPct.toFixed(2), data.salesTaxPct.toFixed(2)],
+    [labels.salesTaxPct, formatCsvNumber(data.salesTaxPct, 2), formatCsvNumber(data.salesTaxPct, 2)],
     [
       labels.downPayment,
       formatCsvMoney(data.buy.downPayment),
@@ -528,10 +534,10 @@ export function buildComparisonCsv(data: LeaseBuyBreakdown, labels: CsvLabels): 
     [labels.fees, formatCsvMoney(0), formatCsvMoney(data.lease.feesInHorizon)],
     [
       labels.effectiveAprPct,
-      data.buy.loanAprPct.toFixed(2),
-      data.lease.equivalentAprPct.toFixed(2),
+      formatCsvNumber(data.buy.loanAprPct, 2),
+      formatCsvNumber(data.lease.equivalentAprPct, 2),
     ],
-    [labels.moneyFactor, labels.notApplicable, data.lease.moneyFactor.toFixed(5)],
+    [labels.moneyFactor, labels.notApplicable, formatCsvNumber(data.lease.moneyFactor, 5)],
     [
       labels.monthlyPayment,
       formatCsvMoney(data.buy.monthlyPayment),
@@ -574,5 +580,7 @@ export function buildComparisonCsv(data: LeaseBuyBreakdown, labels: CsvLabels): 
     [labels.netSavingsLabel, formatCsvMoney(data.netSavings), ''],
   ];
 
-  return rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+  return rows
+    .map((row) => row.map((cell) => escapeCsvCell(cell, layout.delimiter)).join(layout.delimiter))
+    .join('\r\n');
 }

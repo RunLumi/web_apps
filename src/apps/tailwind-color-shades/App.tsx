@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
 import {
@@ -30,6 +30,7 @@ export default function App({ ui, common }: AppProps) {
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const [copyFailed, setCopyFailed] = useState(false);
 
+  const hexErrorId = useId();
   const parsedHex = parseHex(hexInput);
   const isInvalidHex = parsedHex === null;
   const tokenSlug = useMemo(() => sanitizeTokenName(tokenInput), [tokenInput]);
@@ -118,6 +119,7 @@ export default function App({ ui, common }: AppProps) {
       await navigator.clipboard.writeText(hex);
       setCopiedHex(hex);
     } catch {
+      setCopiedHex(null);
       setCopyFailed(true);
     }
   };
@@ -153,6 +155,7 @@ export default function App({ ui, common }: AppProps) {
                 value={hexInput}
                 placeholder={ui.hexPlaceholder}
                 aria-invalid={isInvalidHex}
+                aria-describedby={isInvalidHex ? hexErrorId : undefined}
                 onChange={(e) => handleHexTextChange(e.target.value)}
                 maxLength={16}
                 spellCheck={false}
@@ -161,7 +164,7 @@ export default function App({ ui, common }: AppProps) {
           </div>
 
           {isInvalidHex && (
-            <p role="alert" style={{ margin: 0 }}>
+            <p id={hexErrorId} role="alert" style={{ margin: 0 }}>
               {ui.invalidHex}
             </p>
           )}

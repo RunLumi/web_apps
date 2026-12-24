@@ -1,0 +1,57 @@
+{
+  "name": "Estrattore di URL e domini",
+  "title": "Estrarre URL e domini da testo, HTML o Markdown",
+  "summary": "Ricava i link HTTP, HTTPS, FTP e www. da un testo incollato, taglia la punteggiatura in eccesso, rimuovi i parametri di tracciamento ed esporta in testo, Markdown o CSV.",
+  "description": "Incolla testo, log, HTML o Markdown per estrarre link e domini, eliminare duplicati e parametri UTM, poi copiare o scaricare l’elenco, Markdown o CSV.",
+  "keywords": "estrarre url da un testo estrattore di link estrarre domini rimuovere parametri utm url in csv link markdown",
+  "steps": [
+    "Incolla nella casella di input un testo semplice, un log del server, un frammento HTML o un documento Markdown (fino a 500.000 caratteri).",
+    "Regola la rimozione dei duplicati, del prefisso www. e dei parametri UTM o di tracciamento, oltre all’ordinamento, per ripulire i link estratti.",
+    "Passa tra i formati URL, Domini, Markdown o CSV, controlla la tabella di frequenza per dominio e copia o scarica il risultato."
+  ],
+  "example": "Con l’esempio incluso di 4 righe che contiene 5 occorrenze di URL (tra cui un link www.example.com senza protocollo, un duplicato tra parentesi, punteggiatura finale, un URL di Wikipedia con parentesi bilanciate e parametri UTM), la rimozione dei duplicati predefinita estrae 4 URL unici su 3 domini (developer.mozilla.org, en.wikipedia.org, www.example.com). Attivando «Rimuovi parametri UTM e di tracciamento», i due link di MDN si uniscono e restano 3 URL unici.",
+  "faqs": [
+    {
+      "q": "Come vengono gestite la punteggiatura finale e le parentesi dei link di Wikipedia?",
+      "a": "Punti, virgole, punti e virgola, due punti, punti esclamativi, punti interrogativi e virgolette alla fine di un URL vengono rimossi automaticamente. Le parentesi tonde, quadre e graffe di chiusura vengono rimosse solo se manca la corrispondente apertura, quindi link come https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) restano intatti anche nel Markdown o tra altre parentesi. Un link termina anche davanti alla punteggiatura a larghezza intera dei testi giapponesi e cinesi, come 。 、 o 」."
+    },
+    {
+      "q": "Quali parametri UTM e di tracciamento vengono rimossi quando l’opzione è attiva?",
+      "a": "Vengono rimossi tutti i parametri che iniziano con utm_ (come utm_source, utm_medium, utm_campaign, utm_term e utm_content) e i più comuni identificatori di clic pubblicitari: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid e igshid. I parametri funzionali come plan=pro o page=2 vengono conservati."
+    },
+    {
+      "q": "I miei log o URL vengono caricati online o resi cliccabili?",
+      "a": "No. Il testo viene elaborato nel tuo browser, e né il testo inserito né il risultato vengono inviati, salvati o aggiunti all’indirizzo della pagina. Gli URL estratti sono sempre mostrati come testo semplice e non come link, per evitare clic accidentali su indirizzi sospetti o di phishing."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Testo di partenza",
+    "clear": "Cancella",
+    "loadSample": "Carica esempio",
+    "placeholder": "Incolla testo, log, Markdown o HTML contenente URL…",
+    "sortLabel": "Ordinamento",
+    "sortOriginal": "Ordine di comparsa",
+    "sortAlpha": "Alfabetico (A → Z)",
+    "sortDomain": "Raggruppa per dominio (A → Z)",
+    "dedupe": "Rimuovi URL duplicati",
+    "stripWww": "Rimuovi il prefisso www.",
+    "stripTracking": "Rimuovi parametri UTM e di tracciamento",
+    "safetyNote": "Gli URL estratti sono mostrati solo come testo (mai cliccabili) e non vengono inviati, salvati né aggiunti all’indirizzo della pagina.",
+    "outputHeading": "Risultato dell’estrazione",
+    "outputModeLabel": "Formato di output",
+    "modeUrls": "URL",
+    "modeDomains": "Domini",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "in totale",
+    "statUniqueUrls": "URL unici",
+    "statUniqueDomains": "domini diversi",
+    "emptyPrompt": "Incolla un testo che contiene URL o carica l’esempio per estrarre link e domini.",
+    "noUrlsFound": "Nel testo non è stato trovato nessun URL HTTP, HTTPS, FTP o www. valido.",
+    "errorLimit": "Il testo supera il limite di 500.000 caratteri. Accorcialo e riprova.",
+    "domainTableHeading": "Ripartizione per dominio",
+    "colDomain": "Dominio",
+    "colTotalLinks": "Link totali",
+    "colUniqueUrls": "URL unici"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Tailwind 色阶",
+  "title": "Tailwind CSS 色阶生成器（50–950，OKLCH）",
+  "summary": "用 OKLCH 生成均衡的 50–950 色阶，查看 WCAG 对比度，并导出为 Tailwind v4、v3、CSS 或 JSON。",
+  "description": "输入任意 HEX 颜色，用 OKLCH 生成 Tailwind CSS 50–950 色阶。检查 WCAG AA/AAA 对比度，预览界面，导出 v4、v3、CSS、OKLCH 或 JSON。",
+  "keywords": "tailwind 色阶生成器 调色板 配色 50-950 oklch wcag 对比度 设计令牌 css变量",
+  "steps": [
+    "选择基准色，输入 3 位或 6 位十六进制颜色代码，或选用预设，然后为色板令牌命名（例如 brand）。",
+    "选择“最接近的档位”，会把你输入的 HEX 原样放在明度最接近的档位；选择“锁定到 500”，则将它固定为中间色。",
+    "点击任意色块复制其 HEX 代码，查看 WCAG 对比度评级，然后复制或下载 Tailwind v4、v3、CSS、OKLCH 或 JSON 导出内容。"
+  ],
+  "example": "以靛蓝 #4f46e5 为例，令牌名称为 brand 并选择“最接近的档位”时，原始 HEX 落在 600（与白色的对比度为 6.29:1，达到 AA），生成从 50（#f3f5ff）到 950（#11004f）的均衡色阶，可直接用于 Tailwind v4：@theme { --color-brand-50: #f3f5ff; ... --color-brand-600: #4f46e5; ... --color-brand-950: #11004f; }。",
+  "faqs": [
+    {
+      "q": "Tailwind v4 的 @theme 和 Tailwind v3 的配置有什么区别？",
+      "a": "Tailwind CSS v4 直接在 CSS 的 @theme 块中，用 --color-brand-600 这样的变量配置自定义色阶。Tailwind v3 则在 tailwind.config.js 的 theme.extend.colors 下使用 JavaScript 对象。"
+    },
+    {
+      "q": "为什么 OKLCH 生成的色阶比简单调整 HSL 明度更好？",
+      "a": "HSL 会给亮黄色和深蓝色相同的明度数值，但人眼看到的亮度差别很大。OKLCH 在感知上是均匀的，因此从 50 到 950 的明暗过渡平稳，两端的彩度则逐渐收窄。"
+    },
+    {
+      "q": "WCAG 对比度标记应该怎么看？",
+      "a": "普通正文需要至少 4.5:1 的对比度（AA），更高的可读性需要 7:1（AAA）。3:1 到 4.49:1 适用于大号文字和界面元素（AA 大号文字），低于 3:1 的颜色不应用于文字。"
+    }
+  ],
+  "ui": {
+    "controlsHeading": "色板设置",
+    "baseColor": "基准色",
+    "hexInput": "HEX 代码",
+    "hexPlaceholder": "#4f46e5",
+    "invalidHex": "请输入有效的 3 位或 6 位十六进制颜色，例如 #4f46e5。",
+    "tokenName": "令牌名称",
+    "tokenPlaceholder": "brand",
+    "tokenPreview": "CSS 令牌前缀",
+    "presets": "预设",
+    "presetIndigo": "靛蓝",
+    "presetTeal": "蓝绿色",
+    "presetAmber": "琥珀色",
+    "presetRose": "玫瑰红",
+    "presetSlate": "岩灰色",
+    "lockBaseLabel": "基准色位置",
+    "lockNearest": "最接近的档位",
+    "lock500": "锁定到 500",
+    "repeatedShades": "这个基准色过浅或过深，无法让 11 个档位的颜色各不相同。请改选“最接近的档位”。",
+    "paletteHeading": "生成的色阶（50–950）",
+    "paletteHint": "点击任意色块即可复制其 HEX 值。",
+    "baseBadge": "基准",
+    "copiedNotice": "已复制",
+    "copyFailed": "无法复制。请在下方表格中选中 HEX 代码。",
+    "previewHeading": "界面组件预览",
+    "previewBadge": "新",
+    "previewButton": "主要操作",
+    "previewAlertTitle": "清晰易读的浅色底",
+    "previewAlertBody": "背景用 50，边框用 200，操作按钮用 600，标签用 700，文字用 900。",
+    "contrastHeading": "颜色值与 WCAG 对比度",
+    "colStop": "档位",
+    "colHex": "HEX",
+    "colOklch": "OKLCH",
+    "colHsl": "HSL",
+    "colVsWhite": "对白色",
+    "colVsBlack": "对黑色",
+    "wcagAAA": "AAA",
+    "wcagAA": "AA",
+    "wcagLarge": "AA 大号文字",
+    "wcagFail": "未达标",
+    "exportHeading": "导出令牌",
+    "formatTailwindV4": "Tailwind v4",
+    "formatTailwindV3": "Tailwind v3",
+    "formatCssVars": "CSS 变量",
+    "formatOklch": "OKLCH",
+    "formatJson": "JSON"
+  }
+}

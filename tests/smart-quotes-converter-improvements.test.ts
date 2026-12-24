@@ -24,3 +24,16 @@ describe('smart-quotes-converter improvements', () => {
     assert.doesNotMatch(english.description, /offline/i);
   });
 });
+
+describe('smart-quotes-converter quote after an elision', () => {
+  it('opens a double quote that follows an elision apostrophe', () => {
+    const smarten = (input: string, style: 'english' | 'french' | 'german') =>
+      convertQuotes(input, { mode: 'smarten', style }).output;
+
+    assert.equal(smarten('l\'"amour"', 'french'), 'l’«\u00A0amour\u00A0»');
+    assert.equal(smarten('dell\'"opera"', 'english'), 'dell’“opera”');
+    assert.equal(smarten('l’"Ode"', 'german'), 'l’„Ode“');
+    // A closing quote after a trailing possessive stays closing.
+    assert.equal(smarten('"the dogs\'" end', 'english'), '“the dogs’” end');
+  });
+});

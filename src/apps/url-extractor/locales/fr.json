@@ -1,0 +1,57 @@
+{
+  "name": "Extracteur d’URL et de domaines",
+  "title": "Extraire les URL et domaines d’un texte, HTML ou Markdown",
+  "summary": "Récupérez les liens HTTP, HTTPS, FTP et www. d’un texte collé, retirez la ponctuation en trop et les paramètres de suivi, puis exportez en texte, Markdown ou CSV.",
+  "description": "Collez un texte, des logs, du HTML ou du Markdown pour extraire liens et domaines, ôter doublons et balises UTM, copier ou télécharger en Markdown ou CSV.",
+  "keywords": "extraire url d’un texte extracteur de liens extraire noms de domaine supprimer paramètres utm url en csv liens markdown",
+  "steps": [
+    "Collez un texte brut, un journal de serveur, un extrait HTML ou un document Markdown (jusqu’à 500\u202f000 caractères) dans la zone de saisie.",
+    "Réglez la suppression des doublons, du préfixe www. et des paramètres UTM ou de suivi, ainsi que l’ordre de tri, pour nettoyer les liens extraits.",
+    "Basculez entre les formats URL, Domaines, Markdown et CSV, consultez le tableau de fréquence par domaine, puis copiez ou téléchargez le résultat."
+  ],
+  "example": "Avec l’exemple intégré de 4 lignes contenant 5 occurrences d’URL (dont un lien www.example.com sans protocole, un doublon entre parenthèses, de la ponctuation finale, une URL Wikipédia aux parenthèses équilibrées et des paramètres UTM), la suppression des doublons activée par défaut donne 4 URL uniques sur 3 domaines (developer.mozilla.org, en.wikipedia.org, www.example.com). En activant «\u00a0Retirer les paramètres UTM et de suivi\u00a0», les deux liens MDN fusionnent et il reste 3 URL uniques.",
+  "faqs": [
+    {
+      "q": "Comment l’outil traite-t-il la ponctuation finale et les parenthèses des liens Wikipédia\u00a0?",
+      "a": "Les points, virgules, points-virgules, deux-points, points d’exclamation, points d’interrogation et guillemets placés à la fin d’une URL sont retirés automatiquement. Les parenthèses, crochets et accolades fermants ne sont retirés que s’ils n’ont pas d’ouvrant correspondant\u00a0: des liens comme https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) restent donc intacts, même dans du Markdown ou entre parenthèses. Un lien s’arrête aussi à la ponctuation pleine chasse des textes japonais et chinois, comme 。 、 ou 」."
+    },
+    {
+      "q": "Quels paramètres UTM et de suivi sont supprimés quand l’option est activée\u00a0?",
+      "a": "Tous les paramètres commençant par utm_ (comme utm_source, utm_medium, utm_campaign, utm_term et utm_content) sont supprimés, ainsi que les identifiants de clic publicitaire courants\u00a0: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid et igshid. Les paramètres fonctionnels comme plan=pro ou page=2 sont conservés."
+    },
+    {
+      "q": "Mes logs ou mes URL sont-ils envoyés en ligne ou rendus cliquables\u00a0?",
+      "a": "Non. Votre texte est traité dans votre navigateur\u00a0: ni le texte saisi ni le résultat ne sont envoyés, enregistrés ou ajoutés à l’adresse de la page. Les URL extraites sont toujours affichées en texte brut et non sous forme de liens, pour éviter tout clic accidentel sur une adresse suspecte ou d’hameçonnage."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texte à analyser",
+    "clear": "Effacer",
+    "loadSample": "Charger l’exemple",
+    "placeholder": "Collez un texte, des logs, du Markdown ou du HTML contenant des URL…",
+    "sortLabel": "Ordre de tri",
+    "sortOriginal": "Ordre d’apparition",
+    "sortAlpha": "Alphabétique (A → Z)",
+    "sortDomain": "Grouper par domaine (A → Z)",
+    "dedupe": "Supprimer les URL en double",
+    "stripWww": "Retirer le préfixe www.",
+    "stripTracking": "Retirer les paramètres UTM et de suivi",
+    "safetyNote": "Les URL extraites sont affichées en texte brut (jamais cliquables) et ne sont ni envoyées, ni enregistrées, ni ajoutées à l’adresse de la page.",
+    "outputHeading": "Résultat de l’extraction",
+    "outputModeLabel": "Format de sortie",
+    "modeUrls": "URL",
+    "modeDomains": "Domaines",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "au total",
+    "statUniqueUrls": "URL uniques",
+    "statUniqueDomains": "domaines distincts",
+    "emptyPrompt": "Collez un texte contenant des URL ou chargez l’exemple pour extraire les liens et les domaines.",
+    "noUrlsFound": "Aucune URL HTTP, HTTPS, FTP ou www. valide n’a été trouvée dans le texte.",
+    "errorLimit": "Le texte dépasse la limite de 500\u202f000 caractères. Raccourcissez-le et réessayez.",
+    "domainTableHeading": "Répartition par domaine",
+    "colDomain": "Domaine",
+    "colTotalLinks": "Nombre de liens",
+    "colUniqueUrls": "URL uniques"
+  }
+}

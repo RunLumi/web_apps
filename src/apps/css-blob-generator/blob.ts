@@ -249,7 +249,8 @@ export function validateHexColor(hex: string, field = 'color'): ValidationResult
 }
 
 // A CSS identifier cannot be a lone hyphen or start with a hyphen and a digit.
-const IDENT = '(?:--|-?[a-zA-Z_])[a-zA-Z0-9_-]*';
+// Non-ASCII letters are valid in CSS names. Punctuation and spaces stay out.
+const IDENT = '(?:--|-?[a-zA-Z_\\p{L}])[a-zA-Z0-9_\\p{L}\\p{M}\\p{N}-]*';
 // An element with optional classes and ids, or classes and ids alone, plus state pseudo-classes.
 // Only known pseudo names pass: a browser drops the whole rule for an unknown one.
 const COMPOUND = `(?:${IDENT}(?:[.#]${IDENT})*|(?:[.#]${IDENT})+)(?::(?:hover|focus-visible|focus|active))*`;
@@ -257,7 +258,7 @@ const COMPOUND = `(?:${IDENT}(?:[.#]${IDENT})*|(?:[.#]${IDENT})+)(?::(?:hover|fo
 // matches NBSP, the BOM and other Unicode spaces, which a browser reads as part of a name.
 const CSS_WS = '[ \\t\\n\\r\\f]';
 const COMPLEX = `${COMPOUND}(?:(?:${CSS_WS}*[>+~]${CSS_WS}*|${CSS_WS}+)${COMPOUND})*(?:::(?:before|after))?`;
-const SELECTOR_RE = new RegExp(`^${COMPLEX}(?:${CSS_WS}*,${CSS_WS}*${COMPLEX})*$`);
+const SELECTOR_RE = new RegExp(`^${COMPLEX}(?:${CSS_WS}*,${CSS_WS}*${COMPLEX})*$`, 'u');
 
 export function validateSelector(selector: string): ValidationResult<string> {
   const trimmed = selector.trim();

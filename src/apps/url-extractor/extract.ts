@@ -92,23 +92,22 @@ function countChar(str: string, ch: string): number {
 }
 
 export function trimTrailingPunctuation(raw: string): string {
-  let s = raw;
-  while (s.length > 0) {
-    const last = s[s.length - 1];
-    if (ALWAYS_TRIM_CHARS.has(last)) {
-      s = s.slice(0, -1);
-      continue;
-    }
-    const opener = PAIRED_CLOSERS[last];
-    if (opener !== undefined) {
-      if (countChar(s, last) > countChar(s, opener)) {
-        s = s.slice(0, -1);
-        continue;
-      }
-    }
-    break;
+  // Count the brackets once: recounting after every trimmed character stalls on long runs.
+  const surplus: Record<string, number> = {};
+  for (const [closer, opener] of Object.entries(PAIRED_CLOSERS)) {
+    surplus[closer] = countChar(raw, closer) - countChar(raw, opener);
   }
-  return s;
+
+  let end = raw.length;
+  while (end > 0) {
+    const last = raw[end - 1];
+    if (!ALWAYS_TRIM_CHARS.has(last)) {
+      if (!(surplus[last] > 0)) break;
+      surplus[last]--;
+    }
+    end--;
+  }
+  return raw.slice(0, end);
 }
 
 function isTrackingParam(name: string): boolean {
@@ -320,6 +319,16 @@ function escapeCsvField(value: string): string {
   return value;
 }
 
+// A Markdown link destination may only hold parentheses that pair up in order.
+function markdownDestination(url: string): string {
+  let depth = 0;
+  for (let i = 0; i < url.length && depth >= 0; i++) {
+    if (url[i] === '(') depth++;
+    else if (url[i] === ')') depth--;
+  }
+  return depth === 0 ? url : url.replaceAll('(', '%28').replaceAll(')', '%29');
+}
+
 export function formatOutput(
   result: ExtractResult,
   mode: OutputMode,
@@ -347,7 +356,7 @@ export function formatOutput(
   }
 
   if (mode === 'markdown') {
-    return result.urls.map((item) => `[${item.domain}](${item.url})`).join('\n');
+    return result.urls.map((item) => `[${item.domain}](${markdownDestination(item.url)})`).join('\n');
   }
 
   const header = 'URL,Domain,Protocol,Path,Count';

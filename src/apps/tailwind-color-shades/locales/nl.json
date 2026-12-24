@@ -1,0 +1,74 @@
+{
+  "name": "Tailwind-kleurtinten",
+  "title": "Tailwind CSS-kleurtintengenerator (50–950) in OKLCH",
+  "summary": "Maak evenwichtige kleurschalen van 50–950 in OKLCH, met WCAG-contrastverhoudingen en export naar Tailwind v4, v3, CSS of JSON.",
+  "description": "Maak Tailwind CSS-kleurschalen (50–950) van elke hexkleur met OKLCH. Controleer WCAG AA/AAA-contrast en exporteer naar v4, v3, CSS, OKLCH of JSON.",
+  "keywords": "tailwind kleurtinten palet generator 50-950 oklch wcag contrast design tokens css-variabelen",
+  "steps": [
+    "Kies een basiskleur, typ een hexcode van 3 of 6 tekens of neem een voorinstelling, en geef je token een naam (bijvoorbeeld brand).",
+    "Kies ‘Dichtstbijzijnde stap’ om je exacte hexkleur te behouden op de stap met de meest vergelijkbare lichtheid, of ‘Vastzetten op 500’ om hem als middentoon te gebruiken.",
+    "Klik op een kleurstaal om de hexcode te kopiëren, controleer de WCAG-contrastscores en kopieer of download je export voor Tailwind v4, v3, CSS, OKLCH of JSON."
+  ],
+  "example": "Met indigo #4f46e5, tokennaam brand en ‘Dichtstbijzijnde stap’ komt de exacte hexkleur op 600 (contrast 6.29:1 met wit, AA). Zo ontstaat een evenwichtige schaal van 50 (#f3f5ff) tot 950 (#11004f), klaar voor Tailwind v4 @theme { --color-brand-50: #f3f5ff; ... --color-brand-600: #4f46e5; ... --color-brand-950: #11004f; }.",
+  "faqs": [
+    {
+      "q": "Wat is het verschil tussen @theme in Tailwind v4 en de configuratie in Tailwind v3?",
+      "a": "In Tailwind CSS v4 stel je eigen kleurschalen rechtstreeks in CSS in, binnen een @theme-blok met variabelen zoals --color-brand-600. Tailwind v3 gebruikt een JavaScript-object onder theme.extend.colors in tailwind.config.js."
+    },
+    {
+      "q": "Waarom geeft OKLCH betere kleurschalen dan simpelweg de lichtheid in HSL aanpassen?",
+      "a": "HSL geeft fel geel en diepblauw dezelfde lichtheidswaarde, terwijl het oog ze heel verschillend ziet. OKLCH is perceptueel uniform: de stappen van 50 tot 950 verlopen gelijkmatig in helderheid en de chroma neemt aan de uiteinden af."
+    },
+    {
+      "q": "Hoe lees ik de WCAG-contrastlabels?",
+      "a": "Gewone lopende tekst heeft een contrast van minimaal 4.5:1 (AA) nodig, of 7:1 voor betere leesbaarheid (AAA). Verhoudingen van 3:1 tot 4.49:1 volstaan voor grote tekst en interface-elementen (AA grote tekst). Gebruik waarden onder 3:1 niet voor tekst."
+    }
+  ],
+  "ui": {
+    "controlsHeading": "Paletinstellingen",
+    "baseColor": "Basiskleur",
+    "hexInput": "Hexcode",
+    "hexPlaceholder": "#4f46e5",
+    "invalidHex": "Voer een geldige hexkleur van 3 of 6 tekens in, bijvoorbeeld #4f46e5.",
+    "tokenName": "Tokennaam",
+    "tokenPlaceholder": "brand",
+    "tokenPreview": "Voorvoegsel van het CSS-token",
+    "presets": "Voorinstellingen",
+    "presetIndigo": "Indigo",
+    "presetTeal": "Blauwgroen",
+    "presetAmber": "Amber",
+    "presetRose": "Rozerood",
+    "presetSlate": "Leigrijs",
+    "lockBaseLabel": "Plaats van de basiskleur",
+    "lockNearest": "Dichtstbijzijnde stap",
+    "lock500": "Vastzetten op 500",
+    "repeatedShades": "Deze basiskleur is te licht of te donker om 11 verschillende tinten te krijgen. Kies in plaats daarvan ‘Dichtstbijzijnde stap’.",
+    "paletteHeading": "Gegenereerde schaal (50–950)",
+    "paletteHint": "Klik op een kleurstaal om de hexwaarde te kopiëren.",
+    "baseBadge": "Basis",
+    "copiedNotice": "Gekopieerd",
+    "copyFailed": "Kopiëren lukt niet. Selecteer de hexcode in de tabel hieronder.",
+    "previewHeading": "Voorbeeld van UI-componenten",
+    "previewBadge": "Nieuw",
+    "previewButton": "Primaire actie",
+    "previewAlertTitle": "Toegankelijke getinte achtergrond",
+    "previewAlertBody": "Gebruikt 50 voor de achtergrond, 200 voor de rand, 600 voor acties, 700 voor labels en 900 voor tekst.",
+    "contrastHeading": "Kleurwaarden en WCAG-contrast",
+    "colStop": "Stap",
+    "colHex": "Hex",
+    "colOklch": "OKLCH",
+    "colHsl": "HSL",
+    "colVsWhite": "Met wit",
+    "colVsBlack": "Met zwart",
+    "wcagAAA": "AAA",
+    "wcagAA": "AA",
+    "wcagLarge": "AA grote tekst",
+    "wcagFail": "Onvoldoende",
+    "exportHeading": "Tokens exporteren",
+    "formatTailwindV4": "Tailwind v4",
+    "formatTailwindV3": "Tailwind v3",
+    "formatCssVars": "CSS-variabelen",
+    "formatOklch": "OKLCH",
+    "formatJson": "JSON"
+  }
+}

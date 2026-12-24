@@ -1,0 +1,57 @@
+{
+  "name": "Extrator de URLs e domínios",
+  "title": "Extrair URLs e domínios de texto, HTML ou Markdown",
+  "summary": "Separe links HTTP, HTTPS, FTP e www. de um texto colado, corte a pontuação sobrando, remova parâmetros de rastreamento e exporte como texto, Markdown ou CSV.",
+  "description": "Cole texto, logs, HTML ou Markdown para extrair links e domínios, remover duplicados e UTM e copiar ou baixar em lista, Markdown ou CSV.",
+  "keywords": "extrair urls de um texto extrator de links extrair domínios remover parâmetros utm urls para csv links markdown",
+  "steps": [
+    "Cole um texto bruto, log de servidor, trecho de HTML ou documento Markdown (até 500.000 caracteres) na caixa de entrada.",
+    "Ajuste a remoção de duplicados, do prefixo www. e dos parâmetros UTM ou de rastreamento, além da ordenação, para limpar os links extraídos.",
+    "Alterne entre os formatos URLs, Domínios, Markdown ou CSV, confira a tabela de frequência por domínio e copie ou baixe o resultado."
+  ],
+  "example": "No exemplo incluído, com 4 linhas e 5 ocorrências de URL (entre elas um link www.example.com sem protocolo, um duplicado entre parênteses, pontuação no final, uma URL da Wikipédia com parênteses equilibrados e parâmetros UTM), a remoção de duplicados padrão extrai 4 URLs únicas em 3 domínios (developer.mozilla.org, en.wikipedia.org, www.example.com). Ao ativar “Remover parâmetros UTM e de rastreamento”, os dois links da MDN se juntam e restam 3 URLs únicas.",
+  "faqs": [
+    {
+      "q": "Como a ferramenta trata a pontuação final e os parênteses de links da Wikipédia?",
+      "a": "Pontos, vírgulas, pontos e vírgulas, dois-pontos, pontos de exclamação, pontos de interrogação e aspas no final de uma URL são removidos automaticamente. Parênteses, colchetes e chaves de fechamento só são removidos quando não têm a abertura correspondente, então links como https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) continuam intactos, mesmo dentro de Markdown ou de outros parênteses. Um link também termina na pontuação de largura total usada em textos em japonês e chinês, como 。 、 ou 」."
+    },
+    {
+      "q": "Quais parâmetros UTM e de rastreamento são removidos quando a opção está ativada?",
+      "a": "São removidos todos os parâmetros que começam com utm_ (como utm_source, utm_medium, utm_campaign, utm_term e utm_content) e os identificadores de clique de anúncios mais comuns: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid e igshid. Parâmetros funcionais como plan=pro ou page=2 são mantidos."
+    },
+    {
+      "q": "Meus logs ou URLs são enviados para algum lugar ou viram links clicáveis?",
+      "a": "Não. O texto é processado no seu navegador, e nem a entrada nem o resultado são enviados, salvos ou adicionados ao endereço da página. As URLs extraídas aparecem sempre como texto simples, e não como links, para evitar cliques acidentais em endereços suspeitos ou de phishing."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto de entrada",
+    "clear": "Limpar",
+    "loadSample": "Carregar exemplo",
+    "placeholder": "Cole texto, logs, Markdown ou HTML com URLs…",
+    "sortLabel": "Ordenação",
+    "sortOriginal": "Ordem em que aparecem",
+    "sortAlpha": "Ordem alfabética (A → Z)",
+    "sortDomain": "Agrupar por domínio (A → Z)",
+    "dedupe": "Remover URLs duplicadas",
+    "stripWww": "Remover o prefixo www.",
+    "stripTracking": "Remover parâmetros UTM e de rastreamento",
+    "safetyNote": "As URLs extraídas aparecem apenas como texto (nunca clicáveis) e não são enviadas, salvas nem adicionadas ao endereço da página.",
+    "outputHeading": "Resultado da extração",
+    "outputModeLabel": "Formato de saída",
+    "modeUrls": "URLs",
+    "modeDomains": "Domínios",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "no total",
+    "statUniqueUrls": "URLs únicas",
+    "statUniqueDomains": "domínios únicos",
+    "emptyPrompt": "Cole um texto com URLs ou carregue o exemplo para extrair links e domínios.",
+    "noUrlsFound": "Nenhuma URL HTTP, HTTPS, FTP ou www. válida foi encontrada no texto.",
+    "errorLimit": "O texto ultrapassa o limite de 500.000 caracteres. Reduza o texto e tente novamente.",
+    "domainTableHeading": "Detalhamento por domínio",
+    "colDomain": "Domínio",
+    "colTotalLinks": "Total de links",
+    "colUniqueUrls": "URLs únicas"
+  }
+}
