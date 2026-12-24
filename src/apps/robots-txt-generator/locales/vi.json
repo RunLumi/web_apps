@@ -28,7 +28,7 @@
     "modeTabsLabel": "Chế độ biên tập",
     "tabBuilder": "Trình tạo",
     "tabValidator": "Kiểm tra & thử khớp",
-    "privacyNotice": "Xử lý 100% cục bộ trên trình duyệt: không gửi mạng, không lưu trữ và không có dữ liệu nào rời khỏi thiết bị.",
+    "privacyNotice": "Xử lý ngay trên trình duyệt của bạn. Nội dung robots.txt bạn nhập không bao giờ được công cụ này gửi đi hoặc lưu lại.",
     "presetsHeading": "Mẫu dựng sẵn",
     "presetStandard": "Mở cho mọi bot",
     "presetBlockAi": "Chặn bot AI",

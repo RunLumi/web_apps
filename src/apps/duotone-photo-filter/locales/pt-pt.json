@@ -1,0 +1,55 @@
+{
+  "name": "Filtro a preto e branco / duotone",
+  "title": "Filtro de fotografias a preto e branco e duotone online",
+  "summary": "Converta fotografias em monocromático ou duotone de duas cores, com cores de sombras e de altas luzes à sua escolha.",
+  "description": "Transforme fotografias JPEG, PNG ou WebP em preto e branco nítido ou em efeito duotone, no seu próprio dispositivo. Ajuste cores, contraste e intensidade.",
+  "keywords": "filtro fotografia preto e branco duotone monocromático sépia cianotipia tonalidade editor de imagem canvas",
+  "steps": [
+    "Largue ou selecione uma imagem JPEG, PNG ou WebP até 20 MB e 24 megapíxeis.",
+    "Escolha uma predefinição, como Preto e branco, Sépia ou Cianotipia, ou defina as suas próprias cores de sombras e de altas luzes.",
+    "Afine a intensidade e o contraste, escolha a saída em PNG ou JPEG e transfira a imagem filtrada."
+  ],
+  "example": "Com a predefinição Sépia (sombras #2b1d0e, altas luzes #f6e7cb, contraste +10%, intensidade 100%), um píxel em RGB(51, 153, 204) tem luminância 0,5294, ajustada para 0,5323, e é convertido em RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Como é calculada a luminância do preto e branco?",
+      "a": "O filtro usa a luminância percetual Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B), pelo que os verdes surgem naturalmente mais claros do que os azuis, tal como na visão humana."
+    },
+    {
+      "q": "A saída em PNG mantém os fundos transparentes?",
+      "a": "Sim. O processamento de píxeis não altera o canal alfa de nenhum píxel. Escolha PNG para preservar a transparência, ou JPEG se quiser um ficheiro mais pequeno com fundo branco."
+    },
+    {
+      "q": "As minhas fotografias são carregadas para um servidor?",
+      "a": "Não. A descodificação, o mapeamento dos píxeis e a exportação da imagem são feitos localmente, através da API Canvas do seu navegador."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Escolha uma imagem JPEG, PNG ou WebP até 20 MB.",
+    "errorEncode": "Não é possível processar esta imagem. Experimente outra fotografia com menos de 24 megapíxeis.",
+    "dropPrompt": "Largue aqui uma fotografia",
+    "replaceImage": "Substituir imagem",
+    "chooseImage": "Escolher imagem",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Predefinições",
+    "presetBw": "Preto e branco",
+    "presetSepia": "Sépia",
+    "presetCyanotype": "Cianotipia",
+    "presetEmerald": "Esmeralda",
+    "presetSunset": "Pôr do sol",
+    "presetPlum": "Ameixa",
+    "shadowColor": "Cor das sombras",
+    "highlightColor": "Cor das altas luzes",
+    "intensity": "Intensidade",
+    "contrast": "Contraste",
+    "output": "Formato de saída",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Pré-visualização",
+    "outputAlt": "Pré-visualização da fotografia filtrada",
+    "downloadImage": "Transferir imagem",
+    "clear": "Limpar",
+    "processing": "A processar…",
+    "emptyPrompt": "Escolha uma fotografia para começar"
+  }
+}

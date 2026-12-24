@@ -1,0 +1,63 @@
+{
+  "name": "Convertidor de tallas de anillos",
+  "title": "Convertidor de tallas de anillo: US, UK, EU y Japón",
+  "summary": "Convierte el diámetro interior de un anillo o la circunferencia del dedo a tallas US, UK, EU/ISO y JP/CN.",
+  "description": "Conoce tu talla de anillo US, UK/AU, EU/ISO y Japón/China según el diámetro o la circunferencia en mm, con consejos para medir y tabla completa.",
+  "keywords": "convertidor de tallas de anillos tabla diámetro circunferencia medida del dedo US UK EU ISO JP cómo saber mi talla mm",
+  "steps": [
+    "Elige si quieres buscar por el diámetro interior del anillo (mm), la circunferencia del dedo (mm) o la talla US.",
+    "Escribe tu medida en milímetros (diámetro de 13.9 a 22.4 mm o circunferencia de 43.5 a 70.4 mm) o elige una talla US.",
+    "Consulta las tallas US, UK, EU/ISO y Japón/China más cercanas, revisa la fila resaltada de la tabla y copia el resumen."
+  ],
+  "example": "Un diámetro interior de 17.3 mm corresponde a una circunferencia de 54.4 mm y equivale a US 7, UK N 1/2, EU 54 y JP 14.",
+  "faqs": [
+    {
+      "q": "¿Cómo medir la talla de anillo con precisión usando una tira de papel o un anillo que ya tengo?",
+      "a": "Para medir el dedo, rodea su base con una tira de papel de 5 mm que no se estire, ajustada pero cómoda, marca el punto donde se cruza y mide el largo en milímetros: esa es la circunferencia. Para medir un anillo, colócalo plano sobre una regla y mide el diámetro de borde interior a borde interior, sin contar el metal."
+    },
+    {
+      "q": "¿Por qué no conviene fiarse de los círculos para medir anillos en pantalla sin calibrar?",
+      "a": "Las pantallas e impresoras usan distintos ajustes de DPI y zoom, así que un círculo en pantalla puede no coincidir con los milímetros reales si no se calibra con una regla física o una tarjeta de crédito. Medir directamente con una regla en milímetros evita errores de escala."
+    },
+    {
+      "q": "¿Qué hago si mi medida queda entre dos tallas?",
+      "a": "El tamaño del dedo cambia con la temperatura, la hidratación y la hora del día, y los anillos anchos (6 mm o más) ajustan más que los delgados. Mide a temperatura ambiente al final del día, comprueba que el anillo pase por el nudillo y sube media talla si la banda es ancha."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Medida y tipo de búsqueda",
+    "modeLabel": "Tipo de búsqueda",
+    "modeDiameter": "Por diámetro interior (mm)",
+    "modeCircumference": "Por circunferencia interior (mm)",
+    "modeUs": "Por talla US",
+    "diameterLabel": "Diámetro interior (mm)",
+    "circumferenceLabel": "Circunferencia interior (mm)",
+    "usSelectLabel": "Talla de anillo US / Canadá",
+    "sizingNoteHeading": "Consejo rápido de medición y calibración",
+    "sizingNotePaper": "Mide con una regla en milímetros el diámetro de borde interior a borde interior de un anillo que ya tengas, o rodea tu dedo con una tira de papel ajustada y mide en mm el largo marcado.",
+    "sizingNoteDpi": "Los DPI de la pantalla y la escala de impresión varían según el dispositivo: verifica siempre las medidas con una regla en milímetros real en lugar de guiarte por una pantalla sin calibrar.",
+    "errorDiameter": "Escribe un diámetro interior entre 13.9 y 22.4 mm.",
+    "errorCircumference": "Escribe una circunferencia interior entre 43.5 y 70.4 mm.",
+    "errorUs": "Selecciona una talla US válida entre 3 y 13.",
+    "resultHeading": "Talla de anillo internacional más cercana",
+    "noMatchPrompt": "Escribe una medida válida a la izquierda para resaltar la talla internacional más cercana.",
+    "measuredCalcLabel": "Calculado a partir de tu medida (diámetro / circunferencia)",
+    "labelDiameter": "Diámetro interior",
+    "labelCircumference": "Circunferencia interior",
+    "labelUs": "US / Canadá",
+    "labelUk": "UK / Australia",
+    "labelEu": "EU / ISO",
+    "labelJp": "Japón / China",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "Tabla internacional de tallas de anillos (US 3–13)",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "Diámetro (mm)",
+    "colCircumference": "Circunferencia (mm)"
+  }
+}

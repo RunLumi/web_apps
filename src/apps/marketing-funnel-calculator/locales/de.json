@@ -1,0 +1,55 @@
+{
+  "name": "Marketing-Funnel-Rechner",
+  "title": "Marketing-Funnel-Rechner für CPM, CPC, CTR, CPA und ROAS",
+  "summary": "Berechne CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, Nettogewinn und ROI über deinen gesamten Werbe-Funnel.",
+  "description": "Bezahlte Werbung im Browser auswerten: Werbeausgaben, Impressionen, Klicks, Conversions und Umsatz eingeben, CPM, CPC, CPA und ROAS berechnen, CSV-Export.",
+  "keywords": "marketing funnel rechner cpm cpc ctr cvr cpa roas roi werbekennzahlen online-marketing",
+  "steps": [
+    "Gib deine gesamten Werbeausgaben sowie Impressionen, Klicks, Conversions und den zugeordneten Umsatz ein.",
+    "Prüfe ROAS und Nettogewinn in der Übersicht und sieh dir dann jede Funnel-Stufe an, von CPM und CTR bis CPA und ROI.",
+    "Kopiere die Tabelle mit den Funnel-Kennzahlen oder lade sie als CSV-Bericht für deine Kampagnenauswertung herunter."
+  ],
+  "example": "Werbeausgaben von 2.500 $ für 200.000 Impressionen, 4.000 Klicks, 120 Conversions und 9.600 $ Umsatz ergeben einen CPM von 12,50, eine CTR von 2,00 %, einen CPC von 0,625, eine Conversion-Rate von 3,00 %, einen CPA von 20,83, einen durchschnittlichen Bestellwert von 80,00, einen Umsatz pro Klick von 2,40, einen ROAS von 3,84×, einen Nettogewinn von 7.100,00 und einen ROI von 284,00 %.",
+  "faqs": [
+    {
+      "q": "Was ist der Unterschied zwischen ROAS und ROI?",
+      "a": "Der ROAS (Return on Ad Spend) teilt den zugeordneten Bruttoumsatz durch die Werbeausgaben (zum Beispiel 9.600 $ / 2.500 $ = 3,84×). Der ROI (Return on Investment) zieht zuerst die Werbeausgaben ab und gibt den Nettogewinn als Prozentsatz der Ausgaben an: (9.600 $ − 2.500 $) / 2.500 $ = 284,00 %."
+    },
+    {
+      "q": "Wie hängen CPM, CPC und CPA in einem bezahlten Funnel zusammen?",
+      "a": "Der CPM sind deine Kosten pro 1.000 Anzeigenimpressionen, der CPC deine Kosten pro Klick und der CPA deine Kosten pro Conversion bzw. Akquisition. Wenn sich Klickrate (CTR) und Conversion-Rate (CVR) verbessern, sinken CPC und CPA, selbst wenn der CPM gleich bleibt."
+    },
+    {
+      "q": "Wie helfen EPC und AOV bei der Analyse der Kampagnenleistung?",
+      "a": "Der Umsatz pro Klick (EPC = Umsatz / Klicks) zeigt, wie viel Umsatz jeder Besuch bringt. Du kannst ihn direkt mit dem CPC vergleichen, um die Rentabilität der Klicks zu prüfen. Der durchschnittliche Bestellwert (AOV = Umsatz / Conversions) zeigt, ob größere Warenkörbe einen höheren CPA tragen können."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Kampagnendaten",
+    "summaryHeading": "Funnel-Leistung",
+    "tableHeading": "Alle Funnel-Kennzahlen",
+    "spend": "Werbeausgaben",
+    "impressions": "Impressionen",
+    "clicks": "Klicks",
+    "conversions": "Conversions",
+    "revenue": "Umsatz",
+    "resetDefaults": "Standardwerte wiederherstellen",
+    "roasLabel": "Return on Ad Spend (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Kennzahl",
+    "value": "Wert",
+    "cpm": "CPM (Kosten pro 1.000 Impressionen)",
+    "ctr": "CTR (Klickrate)",
+    "cpc": "CPC (Kosten pro Klick)",
+    "cvr": "CVR (Conversion-Rate)",
+    "cpa": "CPA (Kosten pro Akquisition)",
+    "aov": "AOV (durchschnittlicher Bestellwert)",
+    "epc": "EPC (Umsatz pro Klick)",
+    "roas": "ROAS (Return on Ad Spend)",
+    "profit": "Nettogewinn",
+    "roi": "ROI (Return on Investment)",
+    "notApplicable": "k. A.",
+    "errorInvalid": "Bitte gib nicht negative Zahlen bis 1.000.000.000.000 ein; Impressionen, Klicks und Conversions müssen ganze Zahlen sein.",
+    "clicksWarning": "Es gibt mehr Klicks als Impressionen, daher liegt die CTR über 100 %. Prüfe die Eingaben."
+  }
+}

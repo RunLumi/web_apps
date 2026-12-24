@@ -1,0 +1,53 @@
+{
+  "name": "Conversor de pixel art",
+  "title": "Transformar foto em pixel art retrô — Game Boy e PICO-8",
+  "summary": "Transforme qualquer foto em pixel art de 8 bits nítida, com paletas de cores retrô e grade opcional.",
+  "description": "Converta imagens JPEG, PNG ou WebP em pixel art retrô no navegador. Ajuste o tamanho do pixel, escolha paletas Game Boy ou PICO-8 e baixe um PNG nítido.",
+  "keywords": "conversor pixel art foto em pixel pixelizar imagem 8-bit retrô gameboy pico8 paleta sprite",
+  "steps": [
+    "Arraste ou escolha uma imagem JPEG, PNG ou WebP de até 20 MB e 24 megapixels.",
+    "Ajuste o controle de tamanho do pixel, escolha uma paleta de cores retrô e, se quiser, ative a grade de pixels.",
+    "Confira a prévia pixelada e nítida e a contagem de blocos da grade e depois baixe seu PNG."
+  ],
+  "example": "Uma foto de 1600 × 1200 convertida com tamanho de pixel de 16 px e a paleta Game Boy (4 cores) gera uma grade de 100 × 75 (7.500 blocos), mapeada nos quatro tons de verde clássicos do DMG e exportada como um PNG nítido de 1600 × 1200.",
+  "faqs": [
+    {
+      "q": "Por que o PNG baixado mantém as dimensões originais em pixels?",
+      "a": "Cada bloco retrô é desenhado como um quadrado nítido de N × N pixels idênticos, para que a arte fique definida em telas modernas e nas redes sociais, sem ampliação borrada."
+    },
+    {
+      "q": "Como funcionam as paletas de cores retrô?",
+      "a": "Depois de calcular a média dos pixels visíveis de cada bloco, o conversor encontra a cor mais próxima na paleta escolhida (verde Game Boy de 4 cores, PICO-8 de 16 cores, escala de cinza de 4 tons ou pôr do sol retrô de 8 cores) usando a distância euclidiana RGB."
+    },
+    {
+      "q": "Minhas fotos são enviadas para um servidor?",
+      "a": "Não. A decodificação, a redução por blocos, a quantização das cores e a codificação do PNG acontecem localmente, no canvas do seu navegador."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Solte uma foto aqui",
+    "chooseImage": "Escolher imagem",
+    "replaceImage": "Trocar imagem",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Tamanho do pixel",
+    "pxUnit": " px",
+    "palette": "Paleta",
+    "paletteFull": "Todas as cores",
+    "paletteGameboy": "Game Boy (4 cores)",
+    "palettePico8": "PICO-8 (16 cores)",
+    "paletteGrayscale4": "Escala de cinza (4 tons)",
+    "paletteSunset8": "Pôr do sol retrô (8 cores)",
+    "showGrid": "Mostrar grade de pixels",
+    "gridHint": "As linhas da grade aparecem com tamanho de pixel de 6 px ou mais.",
+    "preview": "Prévia",
+    "outputAlt": "Prévia da pixel art",
+    "blocksLabel": "blocos",
+    "downloadPng": "Baixar PNG",
+    "clear": "Limpar",
+    "processing": "Processando…",
+    "emptyPrompt": "Escolha uma foto para começar",
+    "errorFormat": "Escolha uma imagem JPEG, PNG ou WebP de até 20 MB.",
+    "errorDimensions": "A imagem ultrapassa o limite de 24 megapixels.",
+    "errorDecode": "Não foi possível decodificar ou exportar esta imagem. Tente outra foto."
+  }
+}

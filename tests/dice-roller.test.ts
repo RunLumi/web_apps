@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   MAX_DICE_COUNT,
@@ -83,6 +84,47 @@ test('parseDiceNotation rejects invalid syntax and out-of-bounds values', () => 
   assert.equal(parseDiceNotation(exactMaxTerms)?.length, MAX_TERMS);
 
   assert.ok(parseDiceNotation(`${MAX_DICE_COUNT}d${MAX_SIDES}`));
+});
+
+test('parseDiceNotation reads the typographic minus sign U+2212 as subtraction', () => {
+  // The copy says "Combine up to 20 terms with + or −", and the breakdown prints U+2212.
+  assert.deepEqual(parseDiceNotation('1d20\u22121d4'), [
+    { sign: 1, count: 1, sides: 20 },
+    { sign: -1, count: 1, sides: 4 },
+  ]);
+  assert.deepEqual(parseDiceNotation('\u22121d4+5'), [
+    { sign: -1, count: 1, sides: 4 },
+    { sign: 1, constant: 5 },
+  ]);
+  assert.deepEqual(parseDiceNotation('2d6 \u2212 3'), [
+    { sign: 1, count: 2, sides: 6 },
+    { sign: -1, constant: 3 },
+  ]);
+  assert.equal(parseDiceNotation('2d6\u2212\u22123'), null);
+  assert.equal(parseDiceNotation('2d6\u2212+3'), null);
+  assert.equal(parseDiceNotation('2d6\u2212'), null);
+
+  const result = rollDice('2d20kh1\u22125', seqRng([0.66, 0.31]));
+  assert.ok(result);
+  assert.equal(result.expression, '2d20kh1-5');
+  assert.equal(result.total, 9);
+});
+
+test('parseDiceNotation requires at least one die, so a bare modifier is rejected', () => {
+  assert.equal(parseDiceNotation('5'), null);
+  assert.equal(parseDiceNotation('+5'), null);
+  assert.equal(parseDiceNotation('-5'), null);
+  assert.equal(parseDiceNotation('\u22125'), null);
+  assert.equal(parseDiceNotation('0'), null);
+  assert.equal(getExpressionStats('5'), null);
+  assert.equal(rollDice('+5'), null);
+
+  // Boundaries: a zero modifier and the largest modifier still parse next to a die.
+  assert.ok(parseDiceNotation('1d4+0'));
+  assert.deepEqual(parseDiceNotation('1d6+1000000'), [
+    { sign: 1, count: 1, sides: 6 },
+    { sign: 1, constant: 1000000 },
+  ]);
 });
 
 test('rollDice matches worked example 4d6kh3 = [6, 4, 2, 5] -> 15', () => {
@@ -214,4 +256,34 @@ test('rollDie validates sides and handles boundary rng values', () => {
   assert.equal(rollDie(1), 1);
   assert.throws(() => rollDie(0), RangeError);
   assert.throws(() => rollDie(MAX_SIDES + 1), RangeError);
+});
+
+test('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/dice-roller/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(
+      title.length > 0 && title.length <= 60,
+      file + ' title has ' + title.length + ' characters',
+    );
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      file + ' description has ' + description.length + ' characters',
+    );
+  }
+});
+
+test('every locale example quotes the exact averages the app prints', () => {
+  const dir = new URL('../src/apps/dice-roller/locales/', import.meta.url);
+  const avg4d6kh3 = formatAverage(getExpressionStats('4d6kh3')!.expectedAvg);
+  const avg2d20kh1 = formatAverage(getExpressionStats('2d20kh1+5')!.expectedAvg);
+  assert.equal(avg4d6kh3, '12.245');
+  assert.equal(avg2d20kh1, '18.825');
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { example } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(
+      example.includes(avg4d6kh3) && example.includes(avg2d20kh1),
+      file + ' example does not quote ' + avg4d6kh3 + ' and ' + avg2d20kh1,
+    );
+  }
 });

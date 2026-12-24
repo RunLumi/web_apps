@@ -1,0 +1,78 @@
+{
+  "name": "Calculateur BTU de climatisation",
+  "title": "Calculateur BTU climatisation selon la surface de la pièce",
+  "summary": "Calculez la capacité BTU idéale d’un climatiseur pour toute pièce à partir des repères de surface ENERGY STAR, complétés par la hauteur sous plafond, l’ensoleillement, le nombre d’occupants, la chaleur de la cuisine et l’isolation.",
+  "description": "Dimensionnez un climatiseur fenêtre, split ou mobile. Obtenez les BTU/h, la taille standard, les kW, les TR et les HP à partir des dimensions de la pièce.",
+  "keywords": "calculateur btu climatisation taille climatiseur surface pièce kw tr hp split mobile fenêtre dimensionnement",
+  "steps": [
+    "Choisissez le système impérial (ft) ou métrique (m), puis saisissez la longueur et la largeur de la pièce, la hauteur sous plafond et le nombre habituel d’occupants.",
+    "Sélectionnez l’ensoleillement de la pièce et le niveau d’isolation des murs et des fenêtres, puis cochez l’option cuisine si des appareils de cuisson fonctionnent régulièrement.",
+    "Vérifiez la taille standard recommandée, comparez les BTU/h exacts, les kW, les TR et les HP, puis consultez le détail complet des ajustements ou copiez le résumé."
+  ],
+  "example": "Pour une pièce de 15 ft × 20 ft (300 ft² / 27,9 m²) avec un plafond standard de 8 ft, un ensoleillement moyen, 2 occupants, sans cuisine et une isolation moyenne\u00a0: la capacité de base ENERGY STAR est de 7\u202f000 BTU/h, avec 0 BTU d’ajustement, donc la charge exacte est de 7\u202f000 BTU/h (2,05 kW, 0,58 TR, ~0,78 HP). En arrondissant à la taille standard supérieure la plus proche, le climatiseur recommandé est de 8\u202f000 BTU/h.",
+  "faqs": [
+    {
+      "q": "Pourquoi arrondir à la taille standard supérieure\u00a0?",
+      "a": "Les fabricants produisent les climatiseurs résidentiels en puissances fixes, par exemple 6\u202f000, 8\u202f000, 9\u202f000, 12\u202f000 et 18\u202f000 BTU/h. Un arrondi légèrement supérieur permet à l’appareil de bien refroidir les jours de forte chaleur sans tourner en continu, tout en évitant un surdimensionnement excessif qui peut laisser la pièce humide."
+    },
+    {
+      "q": "Quel est le lien entre BTU/h, kW, TR et HP\u00a0?",
+      "a": "1 kW de froid équivaut à 3\u202f412,14 BTU/h, et 1 tonne de réfrigération équivaut à 12\u202f000 BTU/h. Sur de nombreux marchés, les appareils résidentiels sont aussi exprimés en HP (chevaux-vapeur), où 1 HP vaut environ 9\u202f000 BTU/h (soit 1,5 HP ≈ 12\u202f000–13\u202f500 BTU/h et 2 HP ≈ 18\u202f000 BTU/h)."
+    },
+    {
+      "q": "Pourquoi une cuisine nécessite-t-elle 4\u202f000 BTU/h de plus\u00a0?",
+      "a": "Les fours, les plaques de cuisson, les réfrigérateurs et les lave-vaisselle dégagent une chaleur et une humidité continues qu’une chambre ou un salon ordinaire ne produit pas. Selon les recommandations ENERGY STAR, ajouter 4\u202f000 BTU/h maintient la cuisine confortable pendant la cuisson."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Caractéristiques de la pièce",
+    "unitsLabel": "Système d’unités",
+    "unitsImperial": "Impérial (ft)",
+    "unitsMetric": "Métrique (m)",
+    "lengthLabel": "Longueur de la pièce",
+    "widthLabel": "Largeur de la pièce",
+    "ceilingHeightLabel": "Hauteur sous plafond",
+    "occupantsLabel": "Occupants",
+    "sunLabel": "Ensoleillement",
+    "sunShaded": "Très ombragée (-10\u00a0%)",
+    "sunAverage": "Ensoleillement moyen (0\u00a0%)",
+    "sunSunny": "Très ensoleillée (+10\u00a0%)",
+    "insulationLabel": "Qualité de l’isolation",
+    "insulationGood": "Bonne isolation (-5\u00a0%)",
+    "insulationAverage": "Isolation moyenne (0\u00a0%)",
+    "insulationPoor": "Isolation médiocre (+15\u00a0%)",
+    "kitchenLabel": "La pièce est une cuisine (+4\u202f000 BTU)",
+    "resetDefaults": "Rétablir les valeurs par défaut",
+    "resultsHeading": "Estimation du dimensionnement",
+    "recommendedLabel": "Taille de climatiseur recommandée",
+    "standardSizeNote": "Arrondi à la capacité standard supérieure la plus proche",
+    "roomAreaLabel": "Surface de la pièce",
+    "exactBtuLabel": "Charge calculée",
+    "kwCoolingLabel": "Puissance frigorifique (kW)",
+    "tonsCoolingLabel": "Tonnes de réfrigération (TR)",
+    "hpApproxLabel": "Puissance approximative (HP)",
+    "breakdownHeading": "Détail des ajustements en BTU",
+    "colFactor": "Facteur",
+    "colAdjustment": "Effet en BTU",
+    "rowBaseBtu": "Capacité de base (surface de la pièce)",
+    "rowHeightAdj": "Ajustement de la hauteur sous plafond",
+    "rowSunAdj": "Ajustement de l’ensoleillement",
+    "rowOccupantsAdj": "Occupants supplémentaires (plus de 2 personnes)",
+    "rowKitchenAdj": "Apport de chaleur de la cuisine",
+    "rowInsulationAdj": "Ajustement de l’isolation",
+    "rowTotalBtu": "Charge totale calculée",
+    "rowRecommendedBtu": "Taille standard la plus proche",
+    "ceilingNoteStandard": "Standard (≤ 8 ft / 2,44 m)",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "ft²",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "TR",
+    "unitHp": "HP",
+    "summaryTitle": "Résumé du dimensionnement BTU du climatiseur",
+    "copySummaryLabel": "Copier le résumé",
+    "errorInvalid": "Veuillez saisir des dimensions positives valides (longueur et largeur jusqu’à 1\u202f000, hauteur sous plafond jusqu’à 100) et un nombre entier d’occupants entre 1 et 500."
+  }
+}

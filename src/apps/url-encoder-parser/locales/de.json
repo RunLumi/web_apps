@@ -2,7 +2,7 @@
   "name": "URL-Encoder und Query-Parser",
   "title": "URL Encoder, Decoder und Query-String-Parser",
   "summary": "Text prozentkodieren oder dekodieren und URL-Query-Parameter lokal prüfen und bearbeiten.",
-  "description": "URL-Komponenten und vollständige URIs kodieren oder dekodieren, optional mit Plus als Leerzeichen, oder eine URL in ihre Bestandteile zerlegen und die Query-Parameter direkt im Browser bearbeiten.",
+  "description": "URL oder URI kodieren und dekodieren, optional + als Leerzeichen, oder eine URL zerlegen und ihre Query-Parameter direkt im Browser bearbeiten.",
   "keywords": "url encoder url decoder url kodieren url dekodieren percent encoding prozentkodierung encodeURIComponent encodeURI query string parser url parameter auslesen uri",
   "steps": [
     "Wählen Sie „Kodieren / Dekodieren“, um Rohtext oder prozentkodierte Zeichenfolgen umzuwandeln, oder „URL zerlegen und bearbeiten“, um eine vollständige Webadresse zu untersuchen.",

@@ -32,6 +32,8 @@ export type BtuResult = {
 export const METERS_PER_FOOT = 0.3048;
 export const SQM_PER_SQFT = METERS_PER_FOOT * METERS_PER_FOOT;
 export const STANDARD_CEILING_FT = 8;
+/** Ceilings up to 2.44 m (the metric rounding of 8 ft) count as standard height. */
+export const STANDARD_CEILING_LIMIT_FT = 2.44 / METERS_PER_FOOT;
 export const BTU_PER_KW = 3412.14;
 export const BTU_PER_TON = 12000;
 export const BTU_PER_HP = 9000;
@@ -74,7 +76,9 @@ const INSULATION_RATES: Record<Insulation, number> = {
  * ENERGY STAR room air conditioner base sizing table (BTU/h) by floor area (sq ft).
  * Rooms larger than 2,500 sq ft scale linearly at 20 BTU/h per sq ft.
  */
-export function lookupBaseBtu(areaSqFt: number): number {
+export function lookupBaseBtu(rawAreaSqFt: number): number {
+  // Drop floating-point noise so a metric room of exactly 300 sq ft stays in the 300 bracket.
+  const areaSqFt = Math.round(rawAreaSqFt * 1e6) / 1e6;
   if (areaSqFt <= 150) return 5000;
   if (areaSqFt <= 250) return 6000;
   if (areaSqFt <= 300) return 7000;
@@ -102,6 +106,60 @@ export function roundUpStandardBtu(totalBtu: number): number {
   return Math.ceil((totalBtu - 1e-9) / 6000) * 6000;
 }
 
+export type DecimalSeparator = '.' | ',';
+
+/**
+ * Reads a typed dimension. A point or a comma marks the decimals, except that digits grouped in
+ * threes with the locale's thousands separator (or spaces) are a thousands group: "1,000" is one
+ * thousand in English and "4,572" is 4.572 where the decimal mark is a comma. Other text is NaN.
+ */
+export function parseDimension(raw: string, decimal: DecimalSeparator = '.'): number {
+  const text = raw.trim();
+  const group = decimal === '.' ? ',' : '\\.';
+  const grouped = new RegExp(`^[1-9]\\d{0,2}(?:(?:\\s|${group})\\d{3})+(?:[${decimal}]\\d*)?$`);
+  if (grouped.test(text)) {
+    return Number(text.replace(new RegExp(`\\s|${group}`, 'g'), '').replace(',', '.'));
+  }
+  return /^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(text) ? Number(text.replace(',', '.')) : Number.NaN;
+}
+
+/**
+ * Converts a typed dimension when the unit system changes. Six decimals keep feet-to-metre
+ * conversions exact (15 ft = 4.572 m) and let a typed value survive a round trip (12.34 ft stays
+ * 12.34 ft). Blank, invalid and non-positive text is left as typed.
+ */
+export function convertDimension(raw: string, factor: number, decimal: DecimalSeparator = '.'): string {
+  const num = parseDimension(raw, decimal);
+  if (!Number.isFinite(num) || num <= 0) return raw;
+  const converted = Math.round(num * factor * 1e6) / 1e6;
+  // Tiny results would print as "3.048e-7", which parseDimension rejects, so spell out the digits.
+  const text = converted > 0 ? String(converted) : (num * factor).toFixed(20).replace(/0+$/, '');
+  return text.replace('.', decimal);
+}
+
+export type BtuField = 'length' | 'width' | 'ceilingHeight' | 'occupants';
+
+function isPositiveUpTo(value: number, max: number): boolean {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 && value <= max;
+}
+
+function isWholeOccupants(value: number): boolean {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= MAX_OCCUPANTS;
+}
+
+/**
+ * Lists the numeric fields that cannot be calculated: empty (NaN), zero or negative, above the
+ * maximum, or an occupant count that is not a whole number from 1 to MAX_OCCUPANTS.
+ */
+export function invalidBtuFields(input: BtuInput): BtuField[] {
+  const invalid: BtuField[] = [];
+  if (!isPositiveUpTo(input.length, MAX_DIMENSION)) invalid.push('length');
+  if (!isPositiveUpTo(input.width, MAX_DIMENSION)) invalid.push('width');
+  if (!isPositiveUpTo(input.ceilingHeight, MAX_CEILING_HEIGHT)) invalid.push('ceilingHeight');
+  if (!isWholeOccupants(input.occupants)) invalid.push('occupants');
+  return invalid;
+}
+
 function isValidBtuInput(input: BtuInput): boolean {
   if (input.units !== 'imperial' && input.units !== 'metric') return false;
   if (input.sun !== 'shaded' && input.sun !== 'average' && input.sun !== 'sunny') return false;
@@ -109,39 +167,7 @@ function isValidBtuInput(input: BtuInput): boolean {
     return false;
   }
   if (typeof input.isKitchen !== 'boolean') return false;
-  if (
-    typeof input.length !== 'number' ||
-    !Number.isFinite(input.length) ||
-    input.length <= 0 ||
-    input.length > MAX_DIMENSION
-  ) {
-    return false;
-  }
-  if (
-    typeof input.width !== 'number' ||
-    !Number.isFinite(input.width) ||
-    input.width <= 0 ||
-    input.width > MAX_DIMENSION
-  ) {
-    return false;
-  }
-  if (
-    typeof input.ceilingHeight !== 'number' ||
-    !Number.isFinite(input.ceilingHeight) ||
-    input.ceilingHeight <= 0 ||
-    input.ceilingHeight > MAX_CEILING_HEIGHT
-  ) {
-    return false;
-  }
-  if (
-    typeof input.occupants !== 'number' ||
-    !Number.isInteger(input.occupants) ||
-    input.occupants < 1 ||
-    input.occupants > MAX_OCCUPANTS
-  ) {
-    return false;
-  }
-  return true;
+  return invalidBtuFields(input).length === 0;
 }
 
 /**
@@ -161,7 +187,7 @@ export function calculateBtu(input: BtuInput): BtuResult | null {
   const areaSqM = areaSqFt * SQM_PER_SQFT;
 
   const baseBtu = lookupBaseBtu(areaSqFt);
-  const heightFactor = heightFt > STANDARD_CEILING_FT ? heightFt / STANDARD_CEILING_FT : 1;
+  const heightFactor = heightFt > STANDARD_CEILING_LIMIT_FT ? heightFt / STANDARD_CEILING_FT : 1;
   const heightAdjustedBase = baseBtu * heightFactor;
 
   // Envelope-driven adjustments scale with the height-adjusted base load,

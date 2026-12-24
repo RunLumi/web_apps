@@ -1,0 +1,83 @@
+{
+  "name": "Testador, depurador e guia rápido de regex interativo",
+  "title": "Testador de regex JavaScript: teste e depure online",
+  "summary": "Encontre e destaque correspondências, depure grupos de captura, veja a prévia de substituições e consulte a sintaxe no seu navegador.",
+  "description": "Teste regex em JavaScript: flags, grupos de captura e substituição. Padrão e texto ficam no navegador: não são enviados, salvos nem incluídos na URL.",
+  "keywords": "testador de regex expressão regular depurador grupos de captura substituir guia rápido javascript padrão correspondência",
+  "steps": [
+    "Digite uma expressão regular (ou escolha um modelo pronto, como E-mail, URL, Data ISO ou Cor hexadecimal) e ative as flags g, i, m, s ou u.",
+    "Cole ou digite o texto de teste (até 200.000 caracteres) e, se quiser, informe um texto de substituição com referências $1 ou $<name>.",
+    "Confira as correspondências destacadas, os intervalos de caracteres e os grupos de captura numerados e nomeados, e copie os valores encontrados ou o texto substituído."
+  ],
+  "example": "Testar o padrão (\\d{4})-(\\d{2})-(\\d{2}) com a flag g em \"Launch: 2026-12-19, Review: 2027-01-15\" encontra 2 correspondências: \"2026-12-19\" no intervalo 8–18 ($1=\"2026\", $2=\"12\", $3=\"19\") e \"2027-01-15\" no intervalo 28–38 ($1=\"2027\", $2=\"01\", $3=\"15\").",
+  "faqs": [
+    {
+      "q": "O que fazem as flags g, i, m, s e u em uma regex?",
+      "a": "g (global) encontra todas as correspondências em vez de parar na primeira; i (ignore case) não diferencia maiúsculas de minúsculas; m (multiline) faz ^ e $ corresponderem ao início e ao fim de cada linha; s (dotAll) permite que . corresponda a quebras de linha; u (unicode) ativa o suporte completo a pontos de código e propriedades Unicode."
+    },
+    {
+      "q": "Como são tratadas as correspondências vazias e os textos grandes?",
+      "a": "Quando um padrão corresponde a uma string vazia (como ^ ou a*), o mecanismo avança a posição automaticamente para evitar loops infinitos. O padrão é limitado a 1.000 caracteres, o texto a 200.000 caracteres e os resultados a 500 correspondências."
+    },
+    {
+      "q": "Posso ver a prévia de substituições com grupos de captura?",
+      "a": "Sim. Digite um texto de substituição como $3/$2/$1 para grupos numerados ou $<year> para um grupo nomeado (?<year>\\d{4}) e veja o resultado em tempo real, pronto para copiar com um clique."
+    }
+  ],
+  "ui": {
+    "patternHeading": "Padrão e texto de teste",
+    "patternLabel": "Expressão regular",
+    "patternPlaceholder": "ex.: (\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "Flags",
+    "flag_g": "Busca global",
+    "flag_i": "Ignorar maiúsculas e minúsculas",
+    "flag_m": "Várias linhas",
+    "flag_s": "Ponto inclui quebra de linha (dotAll)",
+    "flag_u": "Unicode",
+    "presetsLabel": "Modelos prontos",
+    "preset_email": "E-mail",
+    "preset_url": "URL",
+    "preset_iso-date": "Data ISO",
+    "preset_hex-color": "Cor hexadecimal",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "Número inteiro",
+    "textLabel": "Texto de teste",
+    "textPlaceholder": "Cole ou digite o texto a ser testado…",
+    "replacementLabel": "Substituição (opcional)",
+    "replacementPlaceholder": "ex.: $3/$2/$1",
+    "resultsHeading": "Correspondências e depuração",
+    "emptyPatternPrompt": "Digite uma expressão regular ou escolha um modelo para começar a buscar.",
+    "errorLimit": "A entrada ultrapassa o limite de segurança (máximo de 1.000 caracteres no padrão ou 200.000 no texto).",
+    "errorInvalid": "Expressão regular inválida",
+    "matchSingular": "correspondência",
+    "matchPlural": "correspondências",
+    "truncatedNotice": "Exibindo as primeiras 500 correspondências",
+    "highlightedHeading": "Prévia com destaques",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "Digite um texto de teste para ver as correspondências destacadas.",
+    "matchesHeading": "Correspondências e grupos de captura",
+    "noMatches": "Nenhuma correspondência encontrada.",
+    "colIndex": "Nº",
+    "colMatch": "Correspondência",
+    "colRange": "Intervalo",
+    "colGroups": "Grupos de captura",
+    "emptyMatchLabel": "(vazio)",
+    "noGroups": "—",
+    "replacedHeading": "Texto substituído",
+    "copyReplaced": "Copiar texto substituído",
+    "copyMatches": "Copiar correspondências",
+    "cheatsheetHeading": "Guia rápido da sintaxe de regex",
+    "colToken": "Símbolo",
+    "colMeaning": "Significado",
+    "cheat_dot": "Qualquer caractere exceto quebra de linha (ou qualquer caractere com a flag s)",
+    "cheat_classes": "Dígito (0–9), caractere de palavra (letras, dígitos, _), espaço em branco",
+    "cheat_anchors": "Início do texto ou da linha, fim do texto ou da linha, limite de palavra",
+    "cheat_quantifiers": "0 ou mais, 1 ou mais, 0 ou 1 (acrescente ? para o modo preguiçoso)",
+    "cheat_braces": "De n a m repetições do item anterior",
+    "cheat_sets": "Conjunto que corresponde a a/b/c ou conjunto negado que exclui a/b/c",
+    "cheat_groups": "Grupo de captura ($1, $2…) ou grupo sem captura",
+    "cheat_named": "Grupo de captura nomeado, acessado com $<name>",
+    "cheat_alternation": "Alternância: corresponde à expressão a ou à expressão b",
+    "cheat_lookahead": "Lookahead positivo ou lookahead negativo"
+  }
+}

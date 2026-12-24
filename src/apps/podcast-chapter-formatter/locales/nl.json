@@ -1,0 +1,74 @@
+{
+  "name": "Tijdstempels voor podcasthoofdstukken opmaken",
+  "title": "Podcasthoofdstukken maken: tijdstempels voor YouTube",
+  "summary": "Ruim rommelige tijdstempels op, verschuif ze voor introreclame, controleer de YouTube-regels en exporteer Podcasting 2.0 JSON, Podlove XML of Markdown.",
+  "description": "Plak hoofdstuktijden, verschuif ze voor introreclame, check de YouTube-regels en exporteer YouTube-tekst, Podcasting 2.0 JSON, Podlove XML of Markdown.",
+  "keywords": "podcast hoofdstukken maken tijdstempels omzetten youtube hoofdstukken podcasting 2.0 json podlove xml tijdstempels verschuiven",
+  "steps": [
+    "Plak je hoofdstuknotities met tijdstempels in een gangbare schrijfwijze (zoals 0:00 Titel, [01:30] Onderwerp, (12:45) - Vragen, tijdstempels achteraan de regel of regels met tabs).",
+    "Vul eventueel de totale duur van de aflevering in, pas een positieve of negatieve verschuiving in seconden toe voor introreclame, en kies automatisch sorteren, de omgang met dubbele tijden of de notatie HH:MM:SS.",
+    "Los de waarschuwingen over YouTube of de duur in het livepaneel op, kies YouTube, JSON, Podlove XML of Markdown, en kopieer of download het resultaat."
+  ],
+  "example": "Plak \"[00:00] Opening\", \"(02:15) - Hoofdonderwerp\" en \"Vragen - 05:30\" en pas daarna een verschuiving van +30 seconden toe voor een reclame vooraf. De tool verschuift de hoofdstukken naar 00:30, 02:45 en 06:00 en meldt dat 00:00 ontbreekt. Nadat je met een klik het hoofdstuk 00:00 Inleiding hebt toegevoegd, exporteert de tool nette YouTube-tekst (00:00 Inleiding, 00:30 Opening, 02:45 Hoofdonderwerp, 06:00 Vragen) en Podcasting 2.0 JSON met de startTime-waarden 0, 30, 165 en 360.",
+  "faqs": [
+    {
+      "q": "Waarom waarschuwt de tool als 00:00 ontbreekt of als er minder dan 3 hoofdstukken zijn?",
+      "a": "YouTube maakt aanklikbare videohoofdstukken alleen actief als de lijst met tijdstempels bij 00:00 begint, minstens 3 hoofdstukken in oplopende volgorde bevat en elk hoofdstuk minstens 10 seconden duurt."
+    },
+    {
+      "q": "Wanneer gebruik ik Podcasting 2.0 JSON Chapters en wanneer Podlove Simple Chapters XML?",
+      "a": "Gebruik Podcasting 2.0 JSON (versie 1.2.0) voor moderne RSS-feeds met de tag podcast:chapters, die uitgebreidere metadata ondersteunt en zich netter laat verwerken. Gebruik Podlove Simple Chapters XML (versie 1.2) als je podcasthost, speler of oudere feed specifiek psc:chapters-XML verwacht."
+    },
+    {
+      "q": "Hoe werk ik de tijdstempels bij nadat ik een introreclame heb toegevoegd of verwijderd?",
+      "a": "Vul de lengte van de reclame in bij het veld voor de tijdverschuiving: bijvoorbeeld +30 om elk hoofdstuk 30 seconden later te zetten na het invoegen van een reclame, of -45 om hoofdstukken eerder te zetten na het inkorten van een intro. Tijdstempels die onder nul zouden vallen, worden veilig op 00:00 gezet."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Hoofdstuknotities",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholder": "[00:00] Welkom\n02:15 - Hoofdonderwerp\nVragen - 12:45",
+    "episodeDurationLabel": "Duur van de aflevering (optioneel)",
+    "episodeDurationPlaceholder": "bijv. 42:30 of 01:12:00",
+    "offsetLabel": "Tijdverschuiving (seconden)",
+    "offsetHint": "Gebruik + om later te zetten (reclame toegevoegd) of − om eerder te zetten (intro ingekort).",
+    "autoSort": "Hoofdstukken op tijdstempel sorteren",
+    "dedupeTimestamps": "Dubbele tijdstempels verwijderen",
+    "forceHours": "Altijd de notatie HH:MM:SS gebruiken",
+    "errorInputLimit": "De invoer is te groot (maximaal 100.000 tekens of 2.000 regels).",
+    "errorOffsetInvalid": "Vul een geldige verschuiving in tussen -86.400 en 86.400 seconden.",
+    "errorDurationInvalid": "Vul de duur in als MM:SS, HH:MM:SS of het totaal aantal seconden.",
+    "outputHeading": "Opgemaakte hoofdstukken",
+    "formatLabel": "Exportformaat",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "hoofdstukken",
+    "episodeLengthLabel": "Duur",
+    "dedupedLabel": "dubbele verwijderd",
+    "clampedLabel": "op 00:00 gezet",
+    "emptyPrompt": "Plak links je hoofdstukregels om ze te verwerken, te controleren en te exporteren.",
+    "warningsHeading": "Controles",
+    "warningsAllGood": "Klaar voor YouTube en podcast-apps: geen waarschuwingen gevonden.",
+    "warnMissingStart": "Het eerste hoofdstuk begint op {ts} in plaats van 00:00 (verplicht voor YouTube).",
+    "warnOutOfOrder": "Regel {line}: \"{title}\" ({ts}) staat na een latere tijdstempel. YouTube vraagt een oplopende volgorde; zet sorteren aan.",
+    "addZeroChapter": "00:00 Inleiding toevoegen",
+    "defaultIntroTitle": "Inleiding",
+    "warnTooFew": "YouTube vereist minstens 3 hoofdstukken (nu {count}).",
+    "warnShortChapter": "Hoofdstuk \"{title}\" ({ts}) duurt {duration} s, korter dan het minimum van 10 seconden.",
+    "warnDuplicateTimestamp": "Regel {line}: \"{title}\" heeft dezelfde tijdstempel {ts} als een ander hoofdstuk.",
+    "warnClampedNegative": "Regel {line}: \"{title}\" kwam vóór 00:00 uit en is op 00:00 gezet.",
+    "warnAfterDuration": "Regel {line}: \"{title}\" ({ts}) begint na het einde van de aflevering.",
+    "parseIssuesHeading": "Overgeslagen regels",
+    "issueUnparseable": "Regel {line}: geen tijdstempel gevonden in \"{raw}\".",
+    "issueMissingTitle": "Regel {line}: wel een tijdstempel, maar de titel ontbreekt (\"{raw}\").",
+    "tableHeading": "Overzicht van de hoofdstukken",
+    "colIndex": "#",
+    "colTimestamp": "Tijdstempel",
+    "colDuration": "Duur",
+    "colTitle": "Titel",
+    "durationUnknown": "—"
+  }
+}

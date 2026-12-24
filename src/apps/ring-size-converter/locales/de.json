@@ -1,0 +1,63 @@
+{
+  "name": "Ringgrößen-Umrechner",
+  "title": "Ringgrößen umrechnen: Tabelle für US, UK, EU und Japan",
+  "summary": "Rechne den Innendurchmesser eines Rings oder den Fingerumfang in die Ringgrößen US, UK, EU/ISO und JP/CN um.",
+  "description": "Ringgröße für US, UK/AU, EU/ISO und Japan/China aus Innendurchmesser oder Fingerumfang in mm ermitteln, mit Messtipps und Umrechnungstabelle.",
+  "keywords": "Ringgröße umrechnen Ringgrößentabelle Innendurchmesser Umfang Ringgröße messen US UK EU ISO JP mm",
+  "steps": [
+    "Wähle, ob du nach dem Innendurchmesser des Rings (mm), dem Fingerumfang (mm) oder der US-Größe suchen möchtest.",
+    "Gib deinen Messwert in Millimetern ein (Durchmesser 13,9–22,4 mm oder Umfang 43,5–70,4 mm) oder wähle eine US-Größe.",
+    "Lies die nächstliegenden Größen für US, UK, EU/ISO und Japan/China ab, prüfe die markierte Tabellenzeile und kopiere die Zusammenfassung."
+  ],
+  "example": "Ein Innendurchmesser von 17,3 mm entspricht einem Umfang von 54,4 mm und damit den Größen US 7, UK N 1/2, EU 54 und JP 14.",
+  "faqs": [
+    {
+      "q": "Wie messe ich meine Ringgröße genau mit einem Papierstreifen oder einem vorhandenen Ring?",
+      "a": "Für den Finger legst du einen 5 mm breiten, nicht dehnbaren Papierstreifen eng um den Fingeransatz, markierst die Überlappung und misst die Länge in Millimetern: Das ist der Umfang. Bei einem vorhandenen Ring legst du ihn flach auf ein Lineal und misst den Durchmesser von Innenkante zu Innenkante, ohne das Metall mitzumessen."
+    },
+    {
+      "q": "Warum sollte ich mich nicht auf unkalibrierte Ringkreise am Bildschirm verlassen?",
+      "a": "Bildschirme und Drucker arbeiten mit unterschiedlicher DPI-Skalierung und Zoomstufe. Ein Kreis am Bildschirm kann deshalb von echten Millimetern abweichen, wenn er nicht mit einem Lineal oder einer Kreditkarte kalibriert wurde. Wer direkt mit einem Millimeterlineal misst, vermeidet Skalierungsfehler."
+    },
+    {
+      "q": "Was mache ich, wenn mein Messwert zwischen zwei Größen liegt?",
+      "a": "Der Fingerumfang schwankt mit Temperatur, Flüssigkeitshaushalt und Tageszeit, und breite Ringe (ab 6 mm) sitzen enger als schmale. Miss abends bei Raumtemperatur, achte darauf, dass der Ring über den Knöchel passt, und nimm bei breiten Ringen eine halbe Größe mehr."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Messwert und Suchart",
+    "modeLabel": "Suchart",
+    "modeDiameter": "Nach Innendurchmesser (mm)",
+    "modeCircumference": "Nach Innenumfang (mm)",
+    "modeUs": "Nach US-Größe",
+    "diameterLabel": "Innendurchmesser (mm)",
+    "circumferenceLabel": "Innenumfang (mm)",
+    "usSelectLabel": "Ringgröße US / Kanada",
+    "sizingNoteHeading": "Kurzer Hinweis zum Messen und Kalibrieren",
+    "sizingNotePaper": "Miss bei einem vorhandenen Ring den Durchmesser von Innenkante zu Innenkante mit einem Millimeterlineal, oder wickle einen Papierstreifen eng um deinen Finger und miss die markierte Länge in mm.",
+    "sizingNoteDpi": "Bildschirm-DPI und Druckerskalierung unterscheiden sich je nach Gerät. Prüfe Maße immer mit einem echten Millimeterlineal, statt sie an einem unkalibrierten Bildschirm zu schätzen.",
+    "errorDiameter": "Gib einen Innendurchmesser zwischen 13,9 und 22,4 mm ein.",
+    "errorCircumference": "Gib einen Innenumfang zwischen 43,5 und 70,4 mm ein.",
+    "errorUs": "Wähle eine gültige US-Ringgröße zwischen 3 und 13.",
+    "resultHeading": "Nächstliegende internationale Ringgröße",
+    "noMatchPrompt": "Gib links einen gültigen Messwert ein, um die nächstliegende internationale Ringgröße hervorzuheben.",
+    "measuredCalcLabel": "Aus deiner Eingabe berechnet (Durchmesser / Umfang)",
+    "labelDiameter": "Innendurchmesser",
+    "labelCircumference": "Innenumfang",
+    "labelUs": "US / Kanada",
+    "labelUk": "UK / Australien",
+    "labelEu": "EU / ISO",
+    "labelJp": "Japan / China",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "Internationale Ringgrößentabelle (US 3–13)",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "Durchmesser (mm)",
+    "colCircumference": "Umfang (mm)"
+  }
+}

@@ -1,13 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   BTU_PER_HP,
   BTU_PER_KW,
   BTU_PER_TON,
   calculateBtu,
+  convertDimension,
   DEFAULT_BTU_INPUT,
+  invalidBtuFields,
   lookupBaseBtu,
+  MAX_CEILING_HEIGHT,
+  MAX_DIMENSION,
+  MAX_OCCUPANTS,
   METERS_PER_FOOT,
+  parseDimension,
   roundUpStandardBtu,
   type BtuInput,
 } from '../src/apps/ac-btu-calculator/btu.ts';
@@ -161,6 +168,161 @@ test('rejects invalid dimensions, ceiling height, occupants, and enum values', (
       calculateBtu({ ...DEFAULT_BTU_INPUT, ...patch }),
       null,
       `Expected null for patch ${JSON.stringify(patch)}`,
+    );
+  }
+});
+
+test('switching units and back keeps the load of the default room', () => {
+  const metric = {
+    ...DEFAULT_BTU_INPUT,
+    units: 'metric' as const,
+    length: Number(convertDimension('15', METERS_PER_FOOT)),
+    width: Number(convertDimension('20', METERS_PER_FOOT)),
+    ceilingHeight: Number(convertDimension('8', METERS_PER_FOOT)),
+  };
+  assert.equal(metric.length, 4.572);
+  const res = calculateBtu(metric);
+  assert.equal(res?.baseBtu, 7000);
+  assert.equal(res?.totalBtu, 7000);
+  assert.equal(res?.recommendedBtu, 8000);
+  assert.equal(convertDimension(String(metric.length), 1 / METERS_PER_FOOT), '15');
+  for (const raw of ['', '  ', 'abc', '0', '-3']) {
+    assert.equal(convertDimension(raw, METERS_PER_FOOT), raw);
+  }
+});
+
+test('a 2.44 m ceiling counts as standard height and a taller one is adjusted', () => {
+  const metric = { ...DEFAULT_BTU_INPUT, units: 'metric' as const, length: 4.572, width: 6.096 };
+  assert.equal(calculateBtu({ ...metric, ceilingHeight: 2.44 })?.heightFactor, 1);
+  assert.equal(calculateBtu({ ...metric, ceilingHeight: 2.44 })?.totalBtu, 7000);
+  const taller = calculateBtu({ ...metric, ceilingHeight: 2.45 });
+  assert.ok(taller && taller.heightFactor > 1 && taller.totalBtu > 7000);
+});
+
+test('switching units back and forth returns each typed dimension unchanged', () => {
+  // Four-decimal rounding drifted: 12.34 ft came back as 12.3399 ft after one round trip.
+  for (const raw of ['12.34', '4.56', '8.01', '0.5', '99.99', '250.75', '1000']) {
+    const metres = convertDimension(raw, METERS_PER_FOOT);
+    assert.equal(convertDimension(metres, 1 / METERS_PER_FOOT), raw, `feet round trip of ${raw}`);
+  }
+  for (const raw of ['3.76', '4.56', '2.44', '27.5', '304.8']) {
+    const feet = convertDimension(raw, 1 / METERS_PER_FOOT);
+    assert.equal(convertDimension(feet, METERS_PER_FOOT), raw, `metre round trip of ${raw}`);
+  }
+  // The 2.44 m standard-height limit still holds after a trip through feet.
+  const feetBack = convertDimension('2.44', 1 / METERS_PER_FOOT);
+  const ceilingBack = Number(convertDimension(feetBack, METERS_PER_FOOT));
+  const res = calculateBtu({
+    ...DEFAULT_BTU_INPUT,
+    units: 'metric',
+    length: 4.572,
+    width: 6.096,
+    ceilingHeight: ceilingBack,
+  });
+  assert.equal(res?.heightFactor, 1);
+});
+
+test('invalidBtuFields names only the blocking fields', () => {
+  assert.deepEqual(invalidBtuFields(DEFAULT_BTU_INPUT), []);
+  // The maximums themselves are accepted.
+  const atMaximum = {
+    ...DEFAULT_BTU_INPUT,
+    length: MAX_DIMENSION,
+    width: MAX_DIMENSION,
+    ceilingHeight: MAX_CEILING_HEIGHT,
+    occupants: MAX_OCCUPANTS,
+  };
+  assert.deepEqual(invalidBtuFields(atMaximum), []);
+  // One step past a bound, or a zero ceiling, is flagged on that field only.
+  const pastLength = { ...DEFAULT_BTU_INPUT, length: MAX_DIMENSION + 0.01 };
+  assert.deepEqual(invalidBtuFields(pastLength), ['length']);
+  assert.deepEqual(invalidBtuFields({ ...DEFAULT_BTU_INPUT, ceilingHeight: 0 }), ['ceilingHeight']);
+  const pastOccupants = { ...DEFAULT_BTU_INPUT, occupants: MAX_OCCUPANTS + 1 };
+  assert.deepEqual(invalidBtuFields(pastOccupants), ['occupants']);
+  // Empty text reaches the logic as NaN; several bad fields come back in form order.
+  const several = { ...DEFAULT_BTU_INPUT, length: Number.NaN, width: -2, occupants: 2.5 };
+  assert.deepEqual(invalidBtuFields(several), ['length', 'width', 'occupants']);
+});
+
+test('calculateBtu and invalidBtuFields agree on validity', () => {
+  const patches: Partial<BtuInput>[] = [
+    {},
+    { length: MAX_DIMENSION },
+    { occupants: MAX_OCCUPANTS },
+    { length: 0 },
+    { width: -1 },
+    { ceilingHeight: MAX_CEILING_HEIGHT + 0.5 },
+    { occupants: 1.5 },
+    { sun: 'sunny' },
+  ];
+  for (const patch of patches) {
+    const input = { ...DEFAULT_BTU_INPUT, ...patch };
+    const blocked = calculateBtu(input) === null;
+    assert.equal(blocked, invalidBtuFields(input).length > 0, JSON.stringify(patch));
+  }
+});
+
+test('each numeric input links to its own error state', () => {
+  // A tiny converted value stays readable instead of turning into exponent notation.
+  const tiny = convertDimension('0,000001', METERS_PER_FOOT, ',');
+  assert.ok(parseDimension(tiny, ',') > 0, tiny);
+  const app = readFileSync(new URL('../src/apps/ac-btu-calculator/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /const invalidFields = invalidBtuFields\(input\);/);
+  assert.match(app, /'aria-invalid': invalidFields\.includes\(field\),/);
+  assert.match(app, /'aria-describedby': invalidFields\.includes\(field\) \? errorId : undefined,/);
+  assert.match(app, /<p role="alert" id=\{errorId\}>\s*\{ui\.errorInvalid\}\s*<\/p>/);
+  for (const field of ['length', 'width', 'ceilingHeight', 'occupants']) {
+    assert.match(app, new RegExp(`\\{\\.\\.\\.fieldState\\('${field}'\\)\\}`));
+  }
+});
+
+test('only the recommended size is live; table headers have scope', () => {
+  const app = readFileSync(new URL('../src/apps/ac-btu-calculator/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /<span className="stat" dir="ltr" aria-live="polite">/);
+  assert.doesNotMatch(app, /<div className="stack" aria-live="polite">/);
+  for (const key of ['colFactor', 'colAdjustment']) {
+    assert.match(app, new RegExp(`<th scope="col">\\{ui\\.${key}\\}</th>`));
+  }
+});
+
+test('dimensions accept a comma or point decimal without misreading thousands', () => {
+  // Valid: either decimal mark, in both kinds of locale.
+  for (const decimal of ['.', ','] as const) {
+    assert.equal(parseDimension('4,5', decimal), 4.5);
+    assert.equal(parseDimension('4.5', decimal), 4.5);
+    assert.equal(parseDimension(' 15 ', decimal), 15);
+    assert.equal(parseDimension('0' + decimal + '500', decimal), 0.5);
+  }
+  // Boundary: the maximum written the way each locale's error message writes it.
+  assert.equal(parseDimension('1,000', '.'), MAX_DIMENSION);
+  assert.equal(parseDimension('1.000', ','), MAX_DIMENSION);
+  assert.equal(parseDimension('1\u202f000', ','), MAX_DIMENSION);
+  assert.equal(parseDimension('4.572', '.'), 4.572);
+  assert.equal(parseDimension('4,572', ','), 4.572);
+  // Failure: ambiguous or invalid text never turns into a small wrong number.
+  assert.equal(parseDimension('4,572', '.'), 4572);
+  for (const raw of ['', ' ', 'abc', '-3', '1e2', '4,5,6', '4.5.6', '.', ',']) {
+    assert.ok(Number.isNaN(parseDimension(raw)), JSON.stringify(raw));
+  }
+  // A unit switch keeps the locale's decimal mark in the field.
+  assert.equal(convertDimension('15', METERS_PER_FOOT, ','), '4,572');
+  assert.equal(convertDimension('4,572', 1 / METERS_PER_FOOT, ','), '15');
+  assert.equal(convertDimension('abc', METERS_PER_FOOT, ','), 'abc');
+  const app = readFileSync(new URL('../src/apps/ac-btu-calculator/App.tsx', import.meta.url), 'utf8');
+  assert.equal(app.match(/inputMode="decimal"/g)?.length, 3);
+});
+
+test('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/ac-btu-calculator/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(
+      title.length > 0 && title.length <= 60,
+      file + ' title has ' + title.length + ' characters',
+    );
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      file + ' description has ' + description.length + ' characters',
     );
   }
 });

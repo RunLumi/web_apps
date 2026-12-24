@@ -4,13 +4,17 @@ import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   BRAILLE_ALPHABET,
+  brailleInputCells,
   brailleToText,
+  inputForMode,
+  outputFileName,
   textToBraille,
-  unicodeToDots,
+  unsupportedCount,
   type BrailleCell,
+  type TranslationMode,
 } from './braille';
 
-type Mode = 'text-to-braille' | 'braille-to-text';
+type Mode = TranslationMode;
 
 const SAMPLE_TEXT = 'Hello 2026';
 const SAMPLE_BRAILLE = '⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋';
@@ -75,24 +79,12 @@ export default function App({ lang, ui, common }: AppProps) {
     if (nextMode === mode) return;
     setMode(nextMode);
     setSelectedIndex(null);
-    if (nextMode === 'braille-to-text') {
-      if (input === SAMPLE_TEXT) {
-        setInput(SAMPLE_BRAILLE);
-      } else if (input) {
-        try {
-          setInput(textToBraille(input, { markCapitals }).braille);
-        } catch {
-          setInput(SAMPLE_BRAILLE);
-        }
-      }
-    } else if (input === SAMPLE_BRAILLE) {
+    if (nextMode === 'braille-to-text' && input === SAMPLE_TEXT) {
+      setInput(SAMPLE_BRAILLE);
+    } else if (nextMode === 'text-to-braille' && input === SAMPLE_BRAILLE) {
       setInput(SAMPLE_TEXT);
     } else if (input) {
-      try {
-        setInput(brailleToText(input));
-      } catch {
-        setInput(SAMPLE_TEXT);
-      }
+      setInput(inputForMode(input, nextMode, markCapitals));
     }
   };
 
@@ -115,32 +107,12 @@ export default function App({ lang, ui, common }: AppProps) {
           error: false,
         };
       }
-      const decoded = brailleToText(input);
-      const rawCells: BrailleCell[] = [];
-      let count = 0;
-      for (const ch of Array.from(input)) {
-        if (ch === ' ' || ch === '\u2800') {
-          rawCells.push({ char: ' ', braille: ch, dots: [], label: 'space' });
-        } else if (ch === '\n' || ch === '\r' || ch === '\t') {
-          rawCells.push({ char: ch, braille: ch, dots: [], label: 'newline' });
-        } else {
-          const dots = unicodeToDots(ch);
-          if (dots.length > 0) count++;
-          const label =
-            ch === '⠠'
-              ? 'capital'
-              : ch === '⠼'
-                ? 'number'
-                : ch === '⠰'
-                  ? 'letter'
-                  : ch;
-          rawCells.push({ char: ch, braille: ch, dots, label });
-        }
-      }
+      const output = brailleToText(input);
+      const cells = brailleInputCells(input);
       return {
-        output: decoded,
-        cells: rawCells,
-        cellCount: count,
+        output,
+        cells,
+        cellCount: cells.filter((cell) => cell.dots.length > 0).length,
         error: false,
       };
     } catch {
@@ -148,6 +120,7 @@ export default function App({ lang, ui, common }: AppProps) {
     }
   }, [input, mode, markCapitals]);
 
+  const unsupported = unsupportedCount(mode, computed.cells, computed.output);
   const visibleCells = computed.cells.slice(0, MAX_LEGEND_CELLS);
   const activeCell =
     selectedIndex !== null && selectedIndex >= 0 && selectedIndex < visibleCells.length
@@ -227,10 +200,15 @@ export default function App({ lang, ui, common }: AppProps) {
             {computed.error ? (
               <p role="alert">{ui.errorLimit}</p>
             ) : input ? (
-              <p className="meta">
-                {formatNumber(lang, computed.cellCount)} {ui.cellsLabel} ·{' '}
-                {formatNumber(lang, computed.output.length)} {ui.charactersLabel}
-              </p>
+              <>
+                <p className="meta">
+                  {formatNumber(lang, computed.cellCount)} {ui.cellsLabel} ·{' '}
+                  {formatNumber(lang, computed.output.length)} {ui.charactersLabel}
+                </p>
+                {unsupported > 0 && (
+                  <p>{ui.unsupportedNote.replace('{n}', formatNumber(lang, unsupported))}</p>
+                )}
+              </>
             ) : (
               <p>{ui.emptyPrompt}</p>
             )}
@@ -251,7 +229,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
           <div className="actions">
             <Copy common={common} text={computed.output} />
-            <Download common={common} text={computed.output} name="braille.txt" />
+            <Download common={common} text={computed.output} name={outputFileName(mode)} />
           </div>
 
           {!computed.error && visibleCells.length > 0 && (
@@ -290,9 +268,12 @@ export default function App({ lang, ui, common }: AppProps) {
                       key={idx}
                       type="button"
                       className="btn"
-                      aria-label={`${displayLabel}: ${ui.dotsLabel} ${dotText}`}
+                      aria-label={
+                        cell.unmapped ? displayLabel : `${displayLabel}: ${ui.dotsLabel} ${dotText}`
+                      }
                       aria-pressed={isSelected}
-                      onClick={() => setSelectedIndex(isSelected ? null : idx)}
+                      // Hover and focus already select the cell, so a click must not toggle it off.
+                      onClick={() => setSelectedIndex(idx)}
                       onMouseEnter={() => setSelectedIndex(idx)}
                       onFocus={() => setSelectedIndex(idx)}
                       style={{
@@ -334,14 +315,17 @@ export default function App({ lang, ui, common }: AppProps) {
 
               {activeCell && (
                 <p className="meta" aria-live="polite" style={{ margin: 0 }}>
-                  {ui.selectedCell}:{' '}
-                  <strong>{getCellDisplayLabel(activeCell, ui)}</strong>{' '}
-                  <span dir="ltr">({activeCell.braille})</span> · {ui.dotsLabel}:{' '}
-                  <strong>
-                    {activeCell.dots.length > 0
-                      ? activeCell.dots.join(', ')
-                      : ui.noDots}
-                  </strong>
+                  {ui.selectedCell}: <strong>{getCellDisplayLabel(activeCell, ui)}</strong>{' '}
+                  <span dir="ltr">({activeCell.braille})</span>
+                  {!activeCell.unmapped && (
+                    <>
+                      {' '}
+                      · {ui.dotsLabel}:{' '}
+                      <strong>
+                        {activeCell.dots.length > 0 ? activeCell.dots.join(', ') : ui.noDots}
+                      </strong>
+                    </>
+                  )}
                 </p>
               )}
 

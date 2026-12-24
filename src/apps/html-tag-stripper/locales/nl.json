@@ -1,0 +1,44 @@
+{
+  "name": "HTML-tags verwijderen",
+  "title": "HTML-tags verwijderen: HTML omzetten naar platte tekst",
+  "summary": "Zet ruwe HTML om in schone platte tekst: verwijder tags, commentaar en scripts en decodeer HTML-entiteiten.",
+  "description": "Plak HTML en verwijder tags, commentaar en script-, style- en SVG-blokken. Behoud regeleinden en veilige links en decodeer entiteiten in je browser.",
+  "keywords": "html tags verwijderen html opmaak weghalen html naar platte tekst html entiteiten decoderen tekst opschonen",
+  "steps": [
+    "Plak maximaal 1.000.000 tekens HTML-code in het invoerveld.",
+    "Stel de opties in voor regeleinden, HTML-commentaar, het verwijderen van script, style en SVG, het decoderen van entiteiten en link-URL's.",
+    "Bekijk het aantal tags, woorden en tekens en kopieer de platte tekst of download het tekstbestand."
+  ],
+  "example": "Als je \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" plakt met alle opties ingeschakeld, worden 10 tags verwijderd (inclusief de inhoud van het script) en krijg je \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 woorden, 47 tekens).",
+  "faqs": [
+    {
+      "q": "Hoe gaat deze tool veilig om met script-, style- en SVG-blokken?",
+      "a": "De HTML wordt niet uitgevoerd in de DOM van de browser en ook niet verwerkt met kwetsbare regexes per tag, maar gelezen door een parser die als toestandsmachine teken voor teken werkt. Als de optie aanstaat, worden script-, style-, noscript- en svg-blokken vanaf de openingstag samen met de code erin weggegooid."
+    },
+    {
+      "q": "Welke link-URL's blijven bewaard als Link-URL's behouden aanstaat?",
+      "a": "Alleen veilige http://-, https://- en mailto:-links worden tussen haakjes achter de linktekst gezet. Onveilige of niet-navigeerbare protocollen zoals javascript: of data: worden genegeerd."
+    },
+    {
+      "q": "Worden HTML-entiteiten veilig gedecodeerd, zonder dubbel decoderen?",
+      "a": "Ja. Benoemde entiteiten zoals &amp;, &nbsp; en &mdash; en decimale en hexadecimale numerieke tekenverwijzingen worden in één doorgang gedecodeerd. Surrogaten en ongeldige codepunten blijven ongewijzigd."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML-invoer",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholder": "Plak hier je HTML-code…",
+    "preserveLineBreaks": "Regeleinden en opsommingstekens behouden",
+    "removeComments": "HTML-commentaar verwijderen",
+    "removeScriptsAndStyles": "Inhoud van script, style, noscript en SVG verwijderen",
+    "decodeEntities": "HTML-entiteiten decoderen (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Link-URL's achter de linktekst behouden",
+    "outputHeading": "Schone platte tekst",
+    "tagsRemoved": "tags verwijderd",
+    "words": "woorden",
+    "chars": "tekens",
+    "emptyPrompt": "Plak HTML-code om schone platte tekst te krijgen.",
+    "errorLimit": "De invoer is te lang (maximaal 1.000.000 tekens)."
+  }
+}

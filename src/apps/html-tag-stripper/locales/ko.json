@@ -1,0 +1,44 @@
+{
+  "name": "HTML 태그 제거기",
+  "title": "HTML 태그 제거: HTML을 일반 텍스트로 온라인 변환",
+  "summary": "태그, 주석, 스크립트를 제거하고 HTML 엔티티를 디코딩해 원본 HTML을 깔끔한 일반 텍스트로 변환합니다.",
+  "description": "HTML 코드를 붙여넣으면 태그, 주석, script/style/SVG 블록을 제거하고 줄 바꿈과 안전한 링크 URL은 유지합니다. HTML 엔티티는 브라우저에서 바로 디코딩합니다.",
+  "keywords": "HTML 태그 제거 HTML 코드 지우기 HTML 텍스트 변환 HTML 엔티티 디코딩 텍스트 정리",
+  "steps": [
+    "최대 1,000,000자의 HTML 마크업을 입력란에 붙여넣습니다.",
+    "줄 바꿈, HTML 주석, script/style/SVG 제거, 엔티티 디코딩, 링크 URL 옵션을 켜거나 끕니다.",
+    "태그 수, 단어 수, 글자 수를 확인한 다음 일반 텍스트를 복사하거나 파일로 다운로드합니다."
+  ],
+  "example": "\"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\"를 모든 옵션을 켠 상태로 붙여넣으면 태그 10개가 제거되고(스크립트 내용 포함) \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\"가 출력됩니다(단어 6개, 47자).",
+  "faqs": [
+    {
+      "q": "script, style, SVG 블록은 어떻게 안전하게 처리하나요?",
+      "a": "브라우저 DOM에서 HTML을 실행하거나 깨지기 쉬운 단일 태그 정규식에 의존하지 않고, 문자 단위 상태 머신 파서로 마크업을 읽습니다. 옵션을 켜면 script, style, noscript, svg 블록의 여는 태그부터 내부 코드까지 함께 버립니다."
+    },
+    {
+      "q": "링크 URL 유지를 켜면 어떤 URL이 남나요?",
+      "a": "안전한 http://, https://, mailto: 링크만 링크 텍스트 뒤에 괄호로 덧붙입니다. javascript:나 data:처럼 안전하지 않거나 이동할 수 없는 프로토콜은 무시합니다."
+    },
+    {
+      "q": "HTML 엔티티는 이중으로 디코딩되지 않고 안전하게 처리되나요?",
+      "a": "네. &amp;, &nbsp;, &mdash; 같은 이름 있는 엔티티와 10진수 및 16진수 숫자 문자 참조를 한 번의 처리로 디코딩하며, 서로게이트와 잘못된 코드 포인트는 변경하지 않고 그대로 둡니다."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML 입력",
+    "clear": "지우기",
+    "loadExample": "예제 불러오기",
+    "placeholder": "HTML 마크업을 여기에 붙여넣으세요…",
+    "preserveLineBreaks": "줄 바꿈과 목록 기호 유지",
+    "removeComments": "HTML 주석 제거",
+    "removeScriptsAndStyles": "script, style, noscript, SVG 내용 제거",
+    "decodeEntities": "HTML 엔티티 디코딩(&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "링크 텍스트 뒤에 링크 URL 유지",
+    "outputHeading": "정리된 일반 텍스트",
+    "tagsRemoved": "태그 제거됨",
+    "words": "단어",
+    "chars": "글자",
+    "emptyPrompt": "HTML 마크업을 붙여넣으면 깔끔한 일반 텍스트를 추출합니다.",
+    "errorLimit": "입력이 너무 깁니다(최대 1,000,000자)."
+  }
+}

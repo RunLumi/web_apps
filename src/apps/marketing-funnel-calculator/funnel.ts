@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type FunnelInput = {
   spend: number;
   impressions: number;
@@ -37,14 +39,28 @@ function isValidCount(value: number): boolean {
   return isValidNumber(value) && Number.isInteger(value);
 }
 
+/** The fields that are empty, negative, above the limit, or fractional where a count is needed. */
+export function invalidFunnelFields(input: FunnelInput): (keyof FunnelInput)[] {
+  const checks: Record<keyof FunnelInput, (value: number) => boolean> = {
+    spend: isValidNumber,
+    impressions: isValidCount,
+    clicks: isValidCount,
+    conversions: isValidCount,
+    revenue: isValidNumber,
+  };
+  return (Object.keys(checks) as (keyof FunnelInput)[]).filter((field) => !checks[field](input[field]));
+}
+
 function isValidFunnelInput(input: FunnelInput): boolean {
-  return (
-    isValidNumber(input.spend) &&
-    isValidCount(input.impressions) &&
-    isValidCount(input.clicks) &&
-    isValidCount(input.conversions) &&
-    isValidNumber(input.revenue)
-  );
+  return invalidFunnelFields(input).length === 0;
+}
+
+/**
+ * True when clicks exceed impressions, so CTR would be above 100%. Only valid inputs are flagged.
+ * The metrics are still calculated; the app shows a warning so the user can check the inputs.
+ */
+export function clicksExceedImpressions(input: FunnelInput): boolean {
+  return isValidFunnelInput(input) && input.clicks > input.impressions;
 }
 
 /**
@@ -71,46 +87,54 @@ export function calculateFunnel(input: FunnelInput): FunnelMetrics | null {
   };
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+function escapeCsvCell(value: string, delimiter: string): string {
+  if (value.includes('"') || value.includes('\r') || value.includes('\n') || value.includes(delimiter)) {
     return '"' + value.replaceAll('"', '""') + '"';
   }
   return value;
 }
 
-function formatCsvDecimal(value: number | null, decimals: number, fallback: string): string {
-  return value === null ? fallback : value.toFixed(decimals);
-}
-
 /**
- * Builds an RFC-4180 CSV summary of funnel inputs and calculated metrics.
+ * Builds an RFC-4180 CSV summary of funnel inputs and calculated metrics. The layout sets the field
+ * delimiter and the decimal separator, so a spreadsheet in the same locale splits the columns and
+ * reads the numbers.
  */
 export function buildFunnelCsv(
   input: FunnelInput,
   metrics: FunnelMetrics,
   labels: Record<string, string>,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
 ): string {
   const label = (key: string, fallback: string) => labels[key] ?? fallback;
   const na = label('notApplicable', 'N/A');
+  const fixed = (value: number, digits: number) => value.toFixed(digits).replace('.', layout.decimal);
+  const metric = (value: number | null, digits: number) => (value === null ? na : fixed(value, digits));
+  // Percent rows hold bare numbers, so the row name has to carry the unit.
+  const percentLabel = (key: string, fallback: string) => {
+    const text = label(key, fallback);
+    return /[%％]/.test(text) ? text : `${text} (%)`;
+  };
 
   const rows: [string, string][] = [
     [label('metric', 'Metric'), label('value', 'Value')],
-    [label('spend', 'Ad spend'), input.spend.toFixed(2)],
+    [label('spend', 'Ad spend'), fixed(input.spend, 2)],
     [label('impressions', 'Impressions'), String(input.impressions)],
     [label('clicks', 'Clicks'), String(input.clicks)],
     [label('conversions', 'Conversions'), String(input.conversions)],
-    [label('revenue', 'Revenue'), input.revenue.toFixed(2)],
-    [label('cpm', 'CPM (cost per 1,000 impressions)'), formatCsvDecimal(metrics.cpm, 2, na)],
-    [label('ctr', 'CTR (%)'), formatCsvDecimal(metrics.ctrPct, 2, na)],
-    [label('cpc', 'CPC (cost per click)'), formatCsvDecimal(metrics.cpc, 3, na)],
-    [label('cvr', 'CVR (%)'), formatCsvDecimal(metrics.cvrPct, 2, na)],
-    [label('cpa', 'CPA (cost per acquisition)'), formatCsvDecimal(metrics.cpa, 2, na)],
-    [label('aov', 'AOV (average order value)'), formatCsvDecimal(metrics.aov, 2, na)],
-    [label('epc', 'EPC (revenue per click)'), formatCsvDecimal(metrics.revenuePerClick, 2, na)],
-    [label('roas', 'ROAS (return on ad spend)'), formatCsvDecimal(metrics.roas, 2, na)],
-    [label('profit', 'Net profit'), metrics.profit.toFixed(2)],
-    [label('roi', 'ROI (%)'), formatCsvDecimal(metrics.roiPct, 2, na)],
+    [label('revenue', 'Revenue'), fixed(input.revenue, 2)],
+    [label('cpm', 'CPM (cost per 1,000 impressions)'), metric(metrics.cpm, 2)],
+    [percentLabel('ctr', 'CTR (%)'), metric(metrics.ctrPct, 2)],
+    [label('cpc', 'CPC (cost per click)'), metric(metrics.cpc, 3)],
+    [percentLabel('cvr', 'CVR (%)'), metric(metrics.cvrPct, 2)],
+    [label('cpa', 'CPA (cost per acquisition)'), metric(metrics.cpa, 2)],
+    [label('aov', 'AOV (average order value)'), metric(metrics.aov, 2)],
+    [label('epc', 'EPC (revenue per click)'), metric(metrics.revenuePerClick, 2)],
+    [label('roas', 'ROAS (return on ad spend)'), metric(metrics.roas, 2)],
+    [label('profit', 'Net profit'), fixed(metrics.profit, 2)],
+    [percentLabel('roi', 'ROI (%)'), metric(metrics.roiPct, 2)],
   ];
 
-  return rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+  return rows
+    .map((row) => row.map((cell) => escapeCsvCell(cell, layout.delimiter)).join(layout.delimiter))
+    .join('\r\n');
 }

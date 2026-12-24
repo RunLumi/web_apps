@@ -1,0 +1,81 @@
+{
+  "name": "Quadrato di Punnett",
+  "title": "Quadrato di Punnett online: monoibridi e diibridi",
+  "summary": "Crea incroci monoibridi 2×2 e diibridi 4×4 con i rapporti genotipici e fenotipici.",
+  "description": "Costruisci il quadrato di Punnett di incroci monoibridi e diibridi, con rapporti genotipici e fenotipici, dominanza incompleta e riepilogo da copiare.",
+  "keywords": "quadrato di punnett calcolatore genetica incrocio monoibrido diibrido leggi di mendel genotipo fenotipo alleli ereditarietà biologia",
+  "steps": [
+    "Scegli Monoibrido (2×2) per un gene o Diibrido (4×4) per due geni indipendenti, poi inserisci i genotipi dei due genitori o seleziona un esempio rapido.",
+    "Negli incroci monoibridi puoi passare dalla dominanza completa a quella incompleta e dare un nome ai caratteri per leggere meglio i fenotipi.",
+    "Esamina il quadrato di Punnett colorato, le tabelle delle probabilità di genotipi e fenotipi e i rapporti semplificati, poi copia il riepilogo."
+  ],
+  "example": "Nell’incrocio monoibrido Aa × Aa, i gameti A e a si combinano in 4 caselle: 1 AA (25%), 2 Aa (50%) e 1 aa (25%), con un rapporto genotipico 1:2:1. Con dominanza completa, AA e Aa hanno lo stesso fenotipo dominante: 75% dominante e 25% recessivo (rapporto fenotipico 3:1). Nell’incrocio diibrido AaBb × AaBb, le 16 combinazioni danno il classico rapporto fenotipico 9:3:3:1 (56,25%, 18,75%, 18,75% e 6,25%).",
+  "faqs": [
+    {
+      "q": "Che differenza c’è tra un incrocio monoibrido e uno diibrido?",
+      "a": "L’incrocio monoibrido segue la trasmissione di un gene con due alleli (per esempio Aa × Aa) in una griglia 2×2 con 4 combinazioni. L’incrocio diibrido segue due geni che si assortiscono in modo indipendente (per esempio AaBb × AaBb) in una griglia 4×4 con 16 combinazioni."
+    },
+    {
+      "q": "In che modo la dominanza incompleta cambia il rapporto fenotipico?",
+      "a": "Con la dominanza completa, i discendenti eterozigoti (Aa) hanno lo stesso fenotipo degli omozigoti dominanti (AA), quindi Aa × Aa dà 3:1. Con la dominanza incompleta, Aa mostra un fenotipo intermedio e il rapporto fenotipico coincide con quello genotipico, 1:2:1."
+    },
+    {
+      "q": "Tutti i caratteri biologici reali seguono i semplici rapporti mendeliani del quadrato di Punnett?",
+      "a": "No. Molti caratteri sono poligenici (controllati da più geni), codominanti (entrambi gli alleli si esprimono insieme, come nei gruppi sanguigni ABO), legati al sesso, associati sullo stesso cromosoma o fortemente influenzati dall’ambiente. Il quadrato di Punnett descrive casi ideali a un solo gene e con assortimento indipendente."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Tipo di incrocio",
+    "modeMonohybrid": "Monoibrido (2×2)",
+    "modeDihybrid": "Diibrido (4×4)",
+    "presetsLabel": "Esempi rapidi",
+    "parentsHeading": "Genotipi dei genitori",
+    "parent1Label": "Genitore 1",
+    "parent2Label": "Genitore 2",
+    "parent1MonoPlaceholder": "es. Aa",
+    "parent2MonoPlaceholder": "es. Aa",
+    "parent1DiPlaceholder": "es. AaBb",
+    "parent2DiPlaceholder": "es. AaBb",
+    "swapParents": "Scambia i genitori",
+    "dominanceLabel": "Modello di dominanza",
+    "dominanceComplete": "Dominanza completa",
+    "dominanceIncomplete": "Dominanza incompleta",
+    "traitLabelsHeading": "Nomi dei caratteri (facoltativo)",
+    "gene1DominantLabel": "Carattere dominante del gene 1",
+    "gene1RecessiveLabel": "Carattere recessivo del gene 1",
+    "gene1IntermediateLabel": "Carattere intermedio",
+    "gene2DominantLabel": "Carattere dominante del gene 2",
+    "gene2RecessiveLabel": "Carattere recessivo del gene 2",
+    "traitPlaceholderDom": "Dominante",
+    "traitPlaceholderRec": "Recessivo",
+    "traitPlaceholderInt": "Intermedio",
+    "traitPlaceholderDom1": "Dominante del gene 1",
+    "traitPlaceholderRec1": "Recessivo del gene 1",
+    "traitPlaceholderDom2": "Dominante del gene 2",
+    "traitPlaceholderRec2": "Recessivo del gene 2",
+    "resultHeading": "Risultati dell’incrocio",
+    "punnettHeading": "Quadrato di Punnett",
+    "gametesCaption": "Gameti del genitore 1 (righe) × gameti del genitore 2 (colonne)",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "Rapporto genotipico",
+    "phenotypeRatioLabel": "Rapporto fenotipico",
+    "totalOffspringLabel": "Combinazioni totali",
+    "genotypesHeading": "Dettaglio dei genotipi",
+    "phenotypesHeading": "Dettaglio dei fenotipi",
+    "colGenotype": "Genotipo",
+    "colPhenotype": "Fenotipo",
+    "colCount": "Conteggio",
+    "colShare": "Probabilità",
+    "colRatio": "Rapporto",
+    "phenoDominant": "Dominante",
+    "phenoIntermediate": "Intermedio",
+    "phenoRecessive": "Recessivo",
+    "summaryTitle": "Riepilogo del quadrato di Punnett",
+    "crossLabel": "Incrocio",
+    "errorEmptyInput": "Inserisci i genotipi di entrambi i genitori.",
+    "errorInvalidMono": "Inserisci 2 lettere dello stesso gene per ogni genitore (per esempio AA, Aa o aa).",
+    "errorInvalidDi": "Inserisci 4 lettere, cioè 2 coppie di geni per ogni genitore (per esempio AaBb o aabb).",
+    "errorLetterMismatch": "I due genitori devono usare le stesse lettere per i geni.",
+    "errorDuplicateGene": "Per un incrocio diibrido usa due lettere diverse (per esempio A e B)."
+  }
+}

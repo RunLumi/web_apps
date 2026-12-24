@@ -1,0 +1,81 @@
+{
+  "name": "Cuadro de Punnett",
+  "title": "Calculadora de cuadro de Punnett: genotipos y fenotipos",
+  "summary": "Crea cruces monohíbridos 2×2 y dihíbridos 4×4 y calcula las proporciones de genotipos y fenotipos.",
+  "description": "Cuadros de Punnett monohíbridos y dihíbridos con proporciones de genotipos y fenotipos, dominancia incompleta y resumen del cruce para copiar.",
+  "keywords": "calculadora cuadro de punnett genética mendeliana cruce monohíbrido dihíbrido genotipo fenotipo alelos herencia intermedia biología",
+  "steps": [
+    "Elige Monohíbrido (2×2) para un gen o Dihíbrido (4×4) para dos genes independientes e introduce los genotipos de los dos progenitores, o pulsa un ejemplo rápido.",
+    "En los cruces monohíbridos puedes cambiar entre dominancia completa e incompleta y poner nombre a los caracteres para que los fenotipos se lean mejor.",
+    "Consulta el cuadro de Punnett coloreado, las tablas de probabilidad de genotipos y fenotipos y las proporciones simplificadas, y copia el resumen."
+  ],
+  "example": "En el cruce monohíbrido Aa × Aa, los gametos A y a se combinan en 4 casillas: 1 AA (25 %), 2 Aa (50 %) y 1 aa (25 %), con una proporción genotípica 1:2:1. Con dominancia completa, AA y Aa comparten el fenotipo dominante: 75 % dominante y 25 % recesivo (proporción fenotípica 3:1). En el cruce dihíbrido AaBb × AaBb, las 16 combinaciones dan la clásica proporción fenotípica 9:3:3:1 (56,25 %, 18,75 %, 18,75 % y 6,25 %).",
+  "faqs": [
+    {
+      "q": "¿En qué se diferencian un cruce monohíbrido y uno dihíbrido?",
+      "a": "El cruce monohíbrido estudia la herencia de un gen con dos alelos (como Aa × Aa) en una cuadrícula 2×2 de 4 combinaciones. El dihíbrido estudia dos genes que se transmiten de forma independiente (como AaBb × AaBb) en una cuadrícula 4×4 de 16 combinaciones."
+    },
+    {
+      "q": "¿Cómo afecta la dominancia incompleta a la proporción fenotípica?",
+      "a": "Con dominancia completa, los descendientes heterocigotos (Aa) tienen el mismo fenotipo que los homocigotos dominantes (AA), y el cruce Aa × Aa da 3:1. Con dominancia incompleta, Aa presenta un fenotipo intermedio, así que la proporción fenotípica es igual a la genotípica, 1:2:1."
+    },
+    {
+      "q": "¿Todos los caracteres reales cumplen las proporciones mendelianas simples del cuadro de Punnett?",
+      "a": "No. Muchos caracteres son poligénicos (dependen de varios genes), codominantes (los dos alelos se expresan a la vez, como en los grupos sanguíneos ABO), ligados al sexo, ligados en el mismo cromosoma o muy condicionados por el ambiente. El cuadro de Punnett modela casos ideales de un solo gen y de transmisión independiente."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Tipo de cruce",
+    "modeMonohybrid": "Monohíbrido (2×2)",
+    "modeDihybrid": "Dihíbrido (4×4)",
+    "presetsLabel": "Ejemplos rápidos",
+    "parentsHeading": "Genotipos parentales",
+    "parent1Label": "Progenitor 1",
+    "parent2Label": "Progenitor 2",
+    "parent1MonoPlaceholder": "Ej.: Aa",
+    "parent2MonoPlaceholder": "Ej.: Aa",
+    "parent1DiPlaceholder": "Ej.: AaBb",
+    "parent2DiPlaceholder": "Ej.: AaBb",
+    "swapParents": "Intercambiar progenitores",
+    "dominanceLabel": "Modelo de dominancia",
+    "dominanceComplete": "Dominancia completa",
+    "dominanceIncomplete": "Dominancia incompleta",
+    "traitLabelsHeading": "Nombres de los caracteres (opcional)",
+    "gene1DominantLabel": "Carácter dominante del gen 1",
+    "gene1RecessiveLabel": "Carácter recesivo del gen 1",
+    "gene1IntermediateLabel": "Carácter intermedio",
+    "gene2DominantLabel": "Carácter dominante del gen 2",
+    "gene2RecessiveLabel": "Carácter recesivo del gen 2",
+    "traitPlaceholderDom": "Dominante",
+    "traitPlaceholderRec": "Recesivo",
+    "traitPlaceholderInt": "Intermedio",
+    "traitPlaceholderDom1": "Dominante del gen 1",
+    "traitPlaceholderRec1": "Recesivo del gen 1",
+    "traitPlaceholderDom2": "Dominante del gen 2",
+    "traitPlaceholderRec2": "Recesivo del gen 2",
+    "resultHeading": "Resultado del cruce",
+    "punnettHeading": "Cuadro de Punnett",
+    "gametesCaption": "Gametos del progenitor 1 (filas) × gametos del progenitor 2 (columnas)",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "Proporción genotípica",
+    "phenotypeRatioLabel": "Proporción fenotípica",
+    "totalOffspringLabel": "Total de combinaciones",
+    "genotypesHeading": "Genotipos obtenidos",
+    "phenotypesHeading": "Fenotipos obtenidos",
+    "colGenotype": "Genotipo",
+    "colPhenotype": "Fenotipo",
+    "colCount": "Casillas",
+    "colShare": "Probabilidad",
+    "colRatio": "Proporción",
+    "phenoDominant": "Dominante",
+    "phenoIntermediate": "Intermedio",
+    "phenoRecessive": "Recesivo",
+    "summaryTitle": "Resumen del cuadro de Punnett",
+    "crossLabel": "Cruce",
+    "errorEmptyInput": "Introduce los genotipos de los dos progenitores.",
+    "errorInvalidMono": "Introduce 2 letras del mismo gen por progenitor (por ejemplo, AA, Aa o aa).",
+    "errorInvalidDi": "Introduce 4 letras, es decir, 2 pares de genes por progenitor (por ejemplo, AaBb o aabb).",
+    "errorLetterMismatch": "Los dos progenitores deben usar las mismas letras de gen.",
+    "errorDuplicateGene": "Usa dos letras de gen diferentes en un cruce dihíbrido (por ejemplo, A y B)."
+  }
+}

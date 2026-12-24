@@ -18,7 +18,7 @@
     },
     {
       "q": "Dữ liệu trận đánh có được tải lên mạng hay lưu vào trình duyệt không?",
-      "a": "Không. Công cụ chạy hoàn toàn trên bộ nhớ RAM hiện tại, không dùng cookie, không dùng bộ nhớ trình duyệt và không gửi bất kỳ yêu cầu mạng nào. Hãy bấm Xuất JSON để tải bản sao lưu về máy và Nhập JSON khi cần mở lại trận đấu."
+      "a": "Không. Công cụ chỉ giữ trận đánh trong bộ nhớ tạm của trang. Trận đánh không bao giờ được công cụ này gửi đi hoặc lưu lại. Hãy bấm Xuất JSON để tải bản sao lưu về máy và Nhập JSON khi cần mở lại trận đấu."
     },
     {
       "q": "Công cụ xử lý hòa sáng kiến và Hành động Hang ổ như thế nào?",
@@ -26,7 +26,7 @@
     }
   ],
   "ui": {
-    "privacyBadge": "Riêng tư 100% · Chỉ chạy trên RAM (không cookie, không lưu trình duyệt, không kết nối mạng)",
+    "privacyBadge": "Riêng tư · Chỉ lưu trong bộ nhớ tạm · Không được công cụ này gửi đi hay lưu lại",
     "presetsLabel": "Màn giao tranh mẫu",
     "presetGoblinAmbush": "Phục kích Goblin",
     "presetCryptSkeletons": "Bộ xương Hầm mộ",
@@ -115,7 +115,7 @@
     "errNotesTooLong": "Ghi chú không được quá 300 ký tự.",
     "errMaxCombatants": "Đã đạt giới hạn 60 đơn vị trong một trận.",
     "backupHeading": "Nhật ký & sao lưu JSON cục bộ",
-    "backupNote": "Xuất trận đánh thành tệp JSON về máy hoặc nhập lại tệp đã lưu. Không có dữ liệu nào rời khỏi thiết bị.",
+    "backupNote": "Xuất trận đánh thành tệp JSON về máy hoặc nhập lại tệp đã lưu. Trận đánh không bao giờ được công cụ này gửi đi hoặc lưu lại.",
     "importJsonBtn": "Nhập JSON",
     "copyTurnLogLabel": "Sao chép nhật ký",
     "showLogLabel": "Nhật ký lượt đánh dạng văn bản",

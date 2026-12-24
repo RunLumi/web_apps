@@ -1,0 +1,81 @@
+{
+  "name": "約定式提交 SemVer 版本號計算器",
+  "title": "SemVer 版本號計算器：依約定式提交推算下一版",
+  "summary": "解析約定式提交（Conventional Commits），算出下一個 SemVer 版本號、1.0 之前的 0.x 升版方式、預發布標籤、Markdown 變更記錄與 git tag 指令。",
+  "description": "在瀏覽器中依約定式提交判斷 SemVer 2.0.0 的主版號、次版號、修訂號或預發布升版：支援 0.x 規則、無效行標示、變更記錄與 git tag 指令。",
+  "keywords": "semver 版本號計算器 語意化版本 2.0.0 版本升級 約定式提交 conventional commits 主版號 次版號 修訂號 預發布 changelog 產生器 git tag",
+  "steps": [
+    "輸入目前的 SemVer 2.0.0 版本號（開頭的 v 可有可無，可附預發布識別碼或建置中繼資料），並視需要選擇預發布頻道。",
+    "貼上一則或多則約定式提交訊息（可包含作用範圍、表示破壞性變更的 ! 標記或 BREAKING CHANGE: 頁尾），或載入快速預設。",
+    "檢視算出的下一版本號與提交明細表，接著複製分組整理的 Markdown 變更記錄或 git tag 指令。"
+  ],
+  "example": "從 1.4.2 開始，提交 \"feat(auth): add OAuth2 login\"、\"fix(api): handle empty query string\" 與 \"docs: update README\"，會將次版號升至 1.5.0。再加入像 \"feat(api)!: drop legacy v1 auth endpoints\" 這樣的破壞性提交後，建議就會改為升主版號（2.0.0）；若從 0.3.1 開始並啟用 0.x 初始開發模式，則為 0.4.0。",
+  "faqs": [
+    {
+      "q": "約定式提交如何對應到 SemVer 升版？",
+      "a": "依 Conventional Commits 1.0.0，feat 會升次版號，fix（以及可選的 perf）會升修訂號，任何標記為破壞性變更的提交則會升主版號。docs、style、refactor、test、build、ci、chore、revert 等其他類型本身不會升版。"
+    },
+    {
+      "q": "0.y.z 初始開發模式會如何改變升版方式？",
+      "a": "對於 1.0 之前的版本（主版號為 0），SemVer 認為公開 API 尚不穩定。啟用 0.x 初始開發模式後，破壞性變更會升次版號而非主版號（例如 0.3.1 到 0.4.0），feat 提交會升修訂號而非次版號（0.3.1 到 0.3.2）。"
+    },
+    {
+      "q": "使用 ! 與 BREAKING CHANGE: 頁尾有何差別？",
+      "a": "兩者在 Conventional Commits 1.0.0 中都代表破壞性變更，觸發的升版相同。把 ! 直接放在冒號前（例如 feat(api)!: drop v1）可讓標題列保持精簡，而使用 BREAKING CHANGE: 或 BREAKING-CHANGE: 頁尾則能在變更記錄中寫入詳細的遷移說明。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "版本號與提交",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "presetPatch": "僅修訂號",
+    "presetMinor": "次版號",
+    "presetMajor": "破壞性主版號",
+    "presetPre1": "0.x（1.0 之前）",
+    "currentVersionLabel": "目前版本號",
+    "currentVersionPlaceholder": "1.4.2 或 v1.4.2-alpha.1",
+    "prereleaseLabel": "預發布頻道",
+    "prereleaseNone": "無（穩定版）",
+    "prereleaseAlpha": "alpha",
+    "prereleaseBeta": "beta",
+    "prereleaseRc": "rc",
+    "commitsLabel": "提交訊息（約定式提交）",
+    "commitsPlaceholder": "feat(auth): add OAuth2 login\nfix(api): handle empty query string\ndocs: update README",
+    "initialDevToggle": "套用 0.x 初始開發規則（破壞性變更 → 次版號，feat → 修訂號）",
+    "includeVPrefixToggle": "在輸出與 git tag 中加上前綴 v",
+    "perfAsPatchToggle": "將 perf 提交視為修訂號升版",
+    "outputHeading": "建議發布版本",
+    "nextVersionLabel": "下一版本號",
+    "bumpTypeLabel": "升版類型",
+    "bumpMajor": "主版號",
+    "bumpMinor": "次版號",
+    "bumpPatch": "修訂號",
+    "bumpNone": "無",
+    "recognizedUnit": "已解析",
+    "breakingUnit": "破壞性變更",
+    "unrecognizedUnit": "無法辨識",
+    "initialDevNotice": "已套用 0.x 初始開發規則：破壞性變更升次版號，feat 提交升修訂號。",
+    "unrecognizedWarning": "部分行不符合 Conventional Commits 1.0.0，已在下表中標示，不影響升版結果。",
+    "emptyCommitsNotice": "在左側貼上提交訊息，即可計算下一次升版。",
+    "noBumpNotice": "依目前的提交與設定，版本號不需變更。",
+    "colType": "類型",
+    "colScope": "作用範圍",
+    "colBump": "升版",
+    "colBreaking": "破壞性",
+    "colSummary": "摘要",
+    "statusUnrecognized": "無法辨識",
+    "emptyCell": "—",
+    "yes": "是",
+    "no": "否",
+    "changelogHeading": "Markdown 變更記錄",
+    "copyChangelog": "複製變更記錄",
+    "gitTagHeading": "git tag 指令",
+    "copyGitTag": "複製指令",
+    "errorEmptyVersion": "請輸入目前的 SemVer 版本號（例如 1.4.2 或 v0.3.1）。",
+    "errorVersionTooLong": "版本號字串超過 128 個字元的上限。",
+    "errorInvalidVersion": "SemVer 2.0.0 格式無效。應為 major.minor.patch，可附前綴 v、預發布識別碼或建置中繼資料。",
+    "errorCommitsTooLong": "提交記錄超過 200,000 個字元的上限。",
+    "errorTooManyLines": "提交記錄超過 2,000 行的上限。",
+    "privacyNote": "版本號與提交訊息會在你的瀏覽器中處理，絕不會傳送或儲存。"
+  }
+}

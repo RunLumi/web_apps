@@ -1,17 +1,20 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
+import { getLocale } from '../../lib/i18n/locales';
 import type { AppProps } from '../../lib/model';
 import {
   buildPodCsv,
   calculatePod,
   DEFAULT_POD_INPUT,
-  MAX_PCT_VALUE,
-  MAX_POD_VALUE,
+  formatPodField,
+  invalidPodFields,
+  parsePodField,
   PLATFORM_ORDER,
   PLATFORM_PRESETS,
   type PlatformPreset,
   type PodInput,
+  roundUpToCent,
 } from './pod';
 
 type FormState = Record<keyof PodInput, string>;
@@ -23,44 +26,21 @@ const PRESET_LABEL_KEYS: Record<PlatformPreset, string> = {
   custom: 'presetCustom',
 };
 
-function toFormState(input: PodInput): FormState {
-  return {
-    retailPrice: String(input.retailPrice),
-    shippingCharged: String(input.shippingCharged),
-    baseCost: String(input.baseCost),
-    fulfillmentShipping: String(input.fulfillmentShipping),
-    discountPct: String(input.discountPct),
-    transactionPct: String(input.transactionPct),
-    paymentPct: String(input.paymentPct),
-    paymentFixed: String(input.paymentFixed),
-    listingFee: String(input.listingFee),
-    adCostPerOrder: String(input.adCostPerOrder),
-    monthlyUnits: String(input.monthlyUnits),
-  };
+function toFormState(input: PodInput, locale: string): FormState {
+  return Object.fromEntries(
+    Object.entries(input).map(([key, value]) => [key, formatPodField(value, locale)]),
+  ) as FormState;
 }
 
-function parseField(raw: string): number {
-  return raw.trim() === '' ? Number.NaN : Number(raw);
-}
-
-function toPodInput(form: FormState): PodInput {
-  return {
-    retailPrice: parseField(form.retailPrice),
-    shippingCharged: parseField(form.shippingCharged),
-    baseCost: parseField(form.baseCost),
-    fulfillmentShipping: parseField(form.fulfillmentShipping),
-    discountPct: parseField(form.discountPct),
-    transactionPct: parseField(form.transactionPct),
-    paymentPct: parseField(form.paymentPct),
-    paymentFixed: parseField(form.paymentFixed),
-    listingFee: parseField(form.listingFee),
-    adCostPerOrder: parseField(form.adCostPerOrder),
-    monthlyUnits: parseField(form.monthlyUnits),
-  };
+function toPodInput(form: FormState, locale: string): PodInput {
+  return Object.fromEntries(
+    Object.entries(form).map(([key, raw]) => [key, parsePodField(raw, locale)]),
+  ) as PodInput;
 }
 
 export default function App({ lang, ui, common }: AppProps) {
-  const [form, setForm] = useState<FormState>(() => toFormState(DEFAULT_POD_INPUT));
+  const locale = getLocale(lang).code;
+  const [form, setForm] = useState<FormState>(() => toFormState(DEFAULT_POD_INPUT, locale));
   const [preset, setPreset] = useState<PlatformPreset>('etsy');
 
   const update = (field: keyof PodInput) => (value: string) => {
@@ -80,21 +60,32 @@ export default function App({ lang, ui, common }: AppProps) {
     setPreset(nextPreset);
     setForm((prev) => ({
       ...prev,
-      transactionPct: String(fee.transactionPct),
-      paymentPct: String(fee.paymentPct),
-      paymentFixed: String(fee.paymentFixed),
-      listingFee: String(fee.listingFee),
+      transactionPct: formatPodField(fee.transactionPct, locale),
+      paymentPct: formatPodField(fee.paymentPct, locale),
+      paymentFixed: formatPodField(fee.paymentFixed, locale),
+      listingFee: formatPodField(fee.listingFee, locale),
     }));
   };
 
   const reset = () => {
     setPreset('etsy');
-    setForm(toFormState(DEFAULT_POD_INPUT));
+    setForm(toFormState(DEFAULT_POD_INPUT, locale));
   };
 
-  const input = toPodInput(form);
+  const input = toPodInput(form, locale);
   const result = calculatePod(input);
-  const csv = result ? buildPodCsv(result, ui) : '';
+  const invalid = invalidPodFields(input);
+  const csv = result ? buildPodCsv(result, ui, csvLayoutFor(lang)) : '';
+
+  // Text fields, not number fields: the browser would reject or rewrite a decimal comma.
+  const fieldProps = (field: keyof PodInput) => ({
+    type: 'text',
+    inputMode: 'decimal' as const,
+    value: form[field],
+    onChange: (e: { target: { value: string } }) => update(field)(e.target.value),
+    'aria-invalid': invalid.includes(field),
+    'aria-describedby': invalid.includes(field) ? 'pod-error' : undefined,
+  });
 
   const formatMoney = (value: number) =>
     formatNumber(lang, value, {
@@ -151,50 +142,22 @@ export default function App({ lang, ui, common }: AppProps) {
         <div className="pair">
           <label>
             {ui.retailPrice}
-            <input
-              type="number"
-              min={0.01}
-              max={MAX_POD_VALUE}
-              step="any"
-              value={form.retailPrice}
-              onChange={(e) => update('retailPrice')(e.target.value)}
-            />
+            <input {...fieldProps('retailPrice')} />
           </label>
           <label>
             {ui.shippingCharged}
-            <input
-              type="number"
-              min={0}
-              max={MAX_POD_VALUE}
-              step="any"
-              value={form.shippingCharged}
-              onChange={(e) => update('shippingCharged')(e.target.value)}
-            />
+            <input {...fieldProps('shippingCharged')} />
           </label>
         </div>
 
         <div className="pair">
           <label>
             {ui.discountPct}
-            <input
-              type="number"
-              min={0}
-              max={MAX_PCT_VALUE}
-              step="any"
-              value={form.discountPct}
-              onChange={(e) => update('discountPct')(e.target.value)}
-            />
+            <input {...fieldProps('discountPct')} />
           </label>
           <label>
             {ui.adCostPerOrder}
-            <input
-              type="number"
-              min={0}
-              max={MAX_POD_VALUE}
-              step="any"
-              value={form.adCostPerOrder}
-              onChange={(e) => update('adCostPerOrder')(e.target.value)}
-            />
+            <input {...fieldProps('adCostPerOrder')} />
           </label>
         </div>
 
@@ -202,25 +165,11 @@ export default function App({ lang, ui, common }: AppProps) {
         <div className="pair">
           <label>
             {ui.baseCost}
-            <input
-              type="number"
-              min={0}
-              max={MAX_POD_VALUE}
-              step="any"
-              value={form.baseCost}
-              onChange={(e) => update('baseCost')(e.target.value)}
-            />
+            <input {...fieldProps('baseCost')} />
           </label>
           <label>
             {ui.fulfillmentShipping}
-            <input
-              type="number"
-              min={0}
-              max={MAX_POD_VALUE}
-              step="any"
-              value={form.fulfillmentShipping}
-              onChange={(e) => update('fulfillmentShipping')(e.target.value)}
-            />
+            <input {...fieldProps('fulfillmentShipping')} />
           </label>
         </div>
 
@@ -228,64 +177,29 @@ export default function App({ lang, ui, common }: AppProps) {
         <div className="pair">
           <label>
             {ui.transactionPct}
-            <input
-              type="number"
-              min={0}
-              max={MAX_PCT_VALUE}
-              step="any"
-              value={form.transactionPct}
-              onChange={(e) => update('transactionPct')(e.target.value)}
-            />
+            <input {...fieldProps('transactionPct')} />
           </label>
           <label>
             {ui.paymentPct}
-            <input
-              type="number"
-              min={0}
-              max={MAX_PCT_VALUE}
-              step="any"
-              value={form.paymentPct}
-              onChange={(e) => update('paymentPct')(e.target.value)}
-            />
+            <input {...fieldProps('paymentPct')} />
           </label>
         </div>
 
         <div className="pair">
           <label>
             {ui.paymentFixed}
-            <input
-              type="number"
-              min={0}
-              max={MAX_POD_VALUE}
-              step="any"
-              value={form.paymentFixed}
-              onChange={(e) => update('paymentFixed')(e.target.value)}
-            />
+            <input {...fieldProps('paymentFixed')} />
           </label>
           <label>
             {ui.listingFee}
-            <input
-              type="number"
-              min={0}
-              max={MAX_POD_VALUE}
-              step="any"
-              value={form.listingFee}
-              onChange={(e) => update('listingFee')(e.target.value)}
-            />
+            <input {...fieldProps('listingFee')} />
           </label>
         </div>
 
         <div className="pair">
           <label>
             {ui.monthlyUnits}
-            <input
-              type="number"
-              min={0}
-              max={MAX_POD_VALUE}
-              step={1}
-              value={form.monthlyUnits}
-              onChange={(e) => update('monthlyUnits')(e.target.value)}
-            />
+            <input {...fieldProps('monthlyUnits')} />
           </label>
         </div>
 
@@ -313,11 +227,11 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
             <div className="row">
               <span className="meta">{ui.roi}</span>
-              <strong dir="ltr">{formatPct(result.roiPct)}</strong>
+              <strong dir="ltr">{result.roiPct === null ? '—' : formatPct(result.roiPct)}</strong>
             </div>
             <div className="row">
               <span className="meta">{ui.breakEvenPrice}</span>
-              <strong dir="ltr">{formatMoney(result.breakEvenPrice)}</strong>
+              <strong dir="ltr">{formatMoney(roundUpToCent(result.breakEvenPrice))}</strong>
             </div>
             <div className="row">
               <span className="meta">{ui.monthlyRevenue}</span>
@@ -349,17 +263,14 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
 
             <div className="actions">
-              <Download
-                common={common}
-                text={'\ufeff' + csv}
-                name="pod-profit.csv"
-                type="text/csv"
-              />
+              <Download common={common} text={'\ufeff' + csv} name="pod-profit.csv" type="text/csv" />
               <Copy common={common} text={csv} />
             </div>
           </div>
         ) : (
-          <p role="alert">{ui.errorInvalid}</p>
+          <p id="pod-error" role="alert">
+            {ui.errorInvalid}
+          </p>
         )}
       </div>
     </div>

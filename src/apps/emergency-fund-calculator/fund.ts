@@ -401,6 +401,18 @@ export function calculateEmergencyFund(input: FundInput): FundCalculation {
   };
 }
 
+/**
+ * Funding percentage rounded for display. A plan with a remaining gap never rounds up to 100%.
+ */
+export function displayFundingPercent(
+  result: Pick<FundResult, 'alreadyFunded' | 'fundingPercent'>,
+  digits: number,
+): number {
+  if (result.alreadyFunded) return 100;
+  const scale = 10 ** digits;
+  return Math.min(Math.round(result.fundingPercent * scale), 100 * scale - 1) / scale;
+}
+
 export type FundSummaryLabels = {
   title: string;
   monthlyEssentials: string;

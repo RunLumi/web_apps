@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildFunnelCsv,
   calculateFunnel,
+  clicksExceedImpressions,
   DEFAULT_FUNNEL_INPUT,
+  invalidFunnelFields,
   MAX_FUNNEL_VALUE,
   type FunnelInput,
 } from './funnel';
@@ -49,7 +51,13 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const input = toFunnelInput(form);
   const metrics = calculateFunnel(input);
-  const csv = metrics ? buildFunnelCsv(input, metrics, ui) : '';
+  const invalidFields = invalidFunnelFields(input);
+  const invalidProps = (field: keyof FunnelInput) =>
+    invalidFields.includes(field)
+      ? { 'aria-invalid': true, 'aria-describedby': 'funnel-input-error' }
+      : {};
+  const showClicksWarning = clicksExceedImpressions(input);
+  const csv = metrics ? buildFunnelCsv(input, metrics, ui, csvLayoutFor(lang)) : '';
 
   const formatMoney = (value: number | null, maxDecimals = 2) =>
     value === null
@@ -105,6 +113,7 @@ export default function App({ lang, ui, common }: AppProps) {
               step="any"
               value={form.spend}
               onChange={(e) => update('spend')(e.target.value)}
+              {...invalidProps('spend')}
             />
           </label>
           <label>
@@ -116,6 +125,7 @@ export default function App({ lang, ui, common }: AppProps) {
               step={1}
               value={form.impressions}
               onChange={(e) => update('impressions')(e.target.value)}
+              {...invalidProps('impressions')}
             />
           </label>
         </div>
@@ -130,6 +140,7 @@ export default function App({ lang, ui, common }: AppProps) {
               step={1}
               value={form.clicks}
               onChange={(e) => update('clicks')(e.target.value)}
+              {...invalidProps('clicks')}
             />
           </label>
           <label>
@@ -141,6 +152,7 @@ export default function App({ lang, ui, common }: AppProps) {
               step={1}
               value={form.conversions}
               onChange={(e) => update('conversions')(e.target.value)}
+              {...invalidProps('conversions')}
             />
           </label>
         </div>
@@ -155,6 +167,7 @@ export default function App({ lang, ui, common }: AppProps) {
               step="any"
               value={form.revenue}
               onChange={(e) => update('revenue')(e.target.value)}
+              {...invalidProps('revenue')}
             />
           </label>
         </div>
@@ -170,6 +183,7 @@ export default function App({ lang, ui, common }: AppProps) {
         <h2>{ui.summaryHeading}</h2>
         {metrics ? (
           <div className="stack" aria-live="polite">
+            {showClicksWarning && <p className="meta">{ui.clicksWarning}</p>}
             <div className="stack">
               <span>{ui.roasLabel}</span>
               <span className="stat" dir="ltr">
@@ -211,7 +225,9 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
           </div>
         ) : (
-          <p role="alert">{ui.errorInvalid}</p>
+          <p id="funnel-input-error" role="alert">
+            {ui.errorInvalid}
+          </p>
         )}
       </div>
     </div>

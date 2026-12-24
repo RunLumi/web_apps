@@ -7,6 +7,7 @@ import {
   DEFAULT_VERSION,
   PRESETS,
   calculateSemVerBump,
+  invalidField,
   type BumpType,
   type PrereleaseChannel,
   type PresetId,
@@ -65,6 +66,8 @@ export default function App({ lang, ui, common }: AppProps) {
             : ui.errorInvalidVersion
     : '';
 
+  const badField = result.ok ? null : invalidField(result.error);
+
   const showClear = version.length > 0 || commits.length > 0;
 
   return (
@@ -111,6 +114,7 @@ export default function App({ lang, ui, common }: AppProps) {
               dir="ltr"
               autoComplete="off"
               spellCheck={false}
+              aria-invalid={badField === 'version'}
               placeholder={ui.currentVersionPlaceholder}
               value={version}
               onChange={(e) => setVersion(e.target.value)}
@@ -138,6 +142,7 @@ export default function App({ lang, ui, common }: AppProps) {
             dir="ltr"
             rows={8}
             spellCheck={false}
+            aria-invalid={badField === 'commits'}
             placeholder={ui.commitsPlaceholder}
             value={commits}
             onChange={(e) => setCommits(e.target.value)}
@@ -191,11 +196,11 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
 
             <p className="meta" dir="ltr">
-              {result.currentFormatted} → {result.nextFormatted} ·{' '}
-              {formatNumber(lang, result.recognizedCount)} {ui.recognizedUnit} ·{' '}
-              {formatNumber(lang, result.breakingCount)} {ui.breakingUnit}
+              {result.currentFormatted} → {result.nextFormatted} · {ui.recognizedUnit}:{' '}
+              {formatNumber(lang, result.recognizedCount)} · {ui.breakingUnit}:{' '}
+              {formatNumber(lang, result.breakingCount)}
               {result.unrecognizedCount > 0
-                ? ` · ${formatNumber(lang, result.unrecognizedCount)} ${ui.unrecognizedUnit}`
+                ? ` · ${ui.unrecognizedUnit}: ${formatNumber(lang, result.unrecognizedCount)}`
                 : ''}
             </p>
 

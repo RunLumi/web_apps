@@ -1,8 +1,8 @@
 {
   "name": "Punnett Square Visualizer",
-  "title": "Punnett square genetics cross visualizer & Mendelian ratio calculator",
+  "title": "Punnett square calculator: monohybrid & dihybrid crosses",
   "summary": "Build 2×2 monohybrid and 4×4 dihybrid crosses with genotype and phenotype ratios.",
-  "description": "Visualize monohybrid (Aa × Aa) and dihybrid (AaBb × AaBb) Mendelian crosses in an interactive Punnett square, compute exact genotype and phenotype ratios, toggle incomplete dominance, and copy summaries locally.",
+  "description": "Make monohybrid and dihybrid Punnett squares with genotype and phenotype ratios, try incomplete dominance and copy a summary of the cross.",
   "keywords": "punnett square genetics cross visualizer monohybrid dihybrid mendelian ratio genotype phenotype alleles dna inheritance calculator",
   "steps": [
     "Choose Monohybrid (2×2) for one gene or Dihybrid (4×4) for two independent genes, then enter both parent genotypes or select a quick preset.",

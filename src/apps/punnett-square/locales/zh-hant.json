@@ -1,0 +1,81 @@
+{
+  "name": "龐氏表計算器",
+  "title": "龐氏表計算器：單性狀與兩性狀雜交棋盤方格",
+  "summary": "製作2×2單性狀與4×4兩性狀雜交的棋盤方格，算出基因型與表現型比例。",
+  "description": "製作單性狀與兩性狀雜交的龐氏表（棋盤方格法），查看基因型和表現型比例，試用不完全顯性，並複製雜交結果摘要。",
+  "keywords": "龐氏表 棋盤方格法 遺傳計算器 雜交 單性狀雜交 兩性狀雜交 孟德爾 基因型 表現型 比例 等位基因 顯性 隱性 DNA",
+  "steps": [
+    "一對基因請選擇單性狀雜交（2×2），兩對獨立遺傳的基因請選擇兩性狀雜交（4×4），再輸入雙親的基因型，或選擇快速範例。",
+    "單性狀雜交可以在完全顯性與不完全顯性之間切換，也可以加入自訂的性狀名稱，讓表現型標示更清楚。",
+    "查看上色的龐氏表、基因型與表現型機率表以及約分後的比例，然後複製整理好格式的摘要。"
+  ],
+  "example": "在單性狀雜交Aa × Aa中，配子A和a組合成4個方格：1個AA（25%）、2個Aa（50%）和1個aa（25%），基因型比例為1:2:1。在完全顯性下，AA和Aa具有相同的顯性表現型，即顯性75%、隱性25%（表現型比例3:1）。在兩性狀雜交AaBb × AaBb中，16種組合得出經典的9:3:3:1表現型比例（56.25%、18.75%、18.75%和6.25%）。",
+  "faqs": [
+    {
+      "q": "單性狀雜交和兩性狀雜交有什麼不同？",
+      "a": "單性狀雜交追蹤具有兩個等位基因的一對基因（例如Aa × Aa）的遺傳，使用包含4種組合的2×2方格。兩性狀雜交追蹤兩對獨立分配的基因（例如AaBb × AaBb），使用包含16種組合的4×4方格。"
+    },
+    {
+      "q": "不完全顯性會如何改變表現型比例？",
+      "a": "在完全顯性下，異型合子後代（Aa）與顯性同型合子後代（AA）的表現型相同，Aa × Aa得到3:1的比例。在不完全顯性下，Aa呈現中間型的表現型，因此表現型比例與1:2:1的基因型比例相同。"
+    },
+    {
+      "q": "現實中的生物性狀都符合龐氏表的簡單孟德爾比例嗎？",
+      "a": "不是。許多實際性狀屬於多基因遺傳（由多個基因控制）、共顯性（兩個等位基因同時表現，例如ABO血型）、性聯遺傳、位於同一染色體上而聯鎖，或深受環境影響。龐氏表模擬的是理想化的單一基因與獨立分配情況。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "雜交類型",
+    "modeMonohybrid": "單性狀雜交（2×2）",
+    "modeDihybrid": "兩性狀雜交（4×4）",
+    "presetsLabel": "快速範例",
+    "parentsHeading": "親代基因型",
+    "parent1Label": "親代1",
+    "parent2Label": "親代2",
+    "parent1MonoPlaceholder": "例如 Aa",
+    "parent2MonoPlaceholder": "例如 Aa",
+    "parent1DiPlaceholder": "例如 AaBb",
+    "parent2DiPlaceholder": "例如 AaBb",
+    "swapParents": "交換親代",
+    "dominanceLabel": "顯性模式",
+    "dominanceComplete": "完全顯性",
+    "dominanceIncomplete": "不完全顯性",
+    "traitLabelsHeading": "性狀名稱（選填）",
+    "gene1DominantLabel": "基因1的顯性性狀",
+    "gene1RecessiveLabel": "基因1的隱性性狀",
+    "gene1IntermediateLabel": "中間型性狀",
+    "gene2DominantLabel": "基因2的顯性性狀",
+    "gene2RecessiveLabel": "基因2的隱性性狀",
+    "traitPlaceholderDom": "顯性性狀",
+    "traitPlaceholderRec": "隱性性狀",
+    "traitPlaceholderInt": "中間型性狀名稱",
+    "traitPlaceholderDom1": "基因1顯性",
+    "traitPlaceholderRec1": "基因1隱性",
+    "traitPlaceholderDom2": "基因2顯性",
+    "traitPlaceholderRec2": "基因2隱性",
+    "resultHeading": "雜交結果",
+    "punnettHeading": "龐氏表",
+    "gametesCaption": "親代1的配子（列）× 親代2的配子（欄）",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "基因型比例",
+    "phenotypeRatioLabel": "表現型比例",
+    "totalOffspringLabel": "組合總數",
+    "genotypesHeading": "基因型明細",
+    "phenotypesHeading": "表現型明細",
+    "colGenotype": "基因型",
+    "colPhenotype": "表現型",
+    "colCount": "數量",
+    "colShare": "機率",
+    "colRatio": "比例",
+    "phenoDominant": "顯性",
+    "phenoIntermediate": "中間型",
+    "phenoRecessive": "隱性",
+    "summaryTitle": "龐氏表摘要",
+    "crossLabel": "雜交組合",
+    "errorEmptyInput": "請輸入雙親的基因型。",
+    "errorInvalidMono": "每個親代請輸入同一基因的2個字母（例如AA、Aa或aa）。",
+    "errorInvalidDi": "每個親代請輸入代表2對基因的4個字母（例如AaBb或aabb）。",
+    "errorLetterMismatch": "兩個親代必須使用相同的基因字母。",
+    "errorDuplicateGene": "兩性狀雜交請使用兩個不同的基因字母（例如A和B）。"
+  }
+}

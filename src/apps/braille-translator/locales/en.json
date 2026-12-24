@@ -1,23 +1,23 @@
 {
   "name": "Braille Visual Translator & Learning Chart",
-  "title": "Translate text to Grade 1 Unicode Braille with visual dot cells and A–Z chart",
-  "summary": "Convert Latin text and numbers to Unified English Braille (UEB) Grade 1, decode Braille back to text, and explore every raised dot visually.",
-  "description": "Free offline Unified English Braille Grade 1 translator with bidirectional text-to-Braille conversion, interactive 2×3 raised-dot SVG cell legends, and a printable A–Z Braille alphabet learning chart.",
+  "title": "UEB Grade 1 braille translator with dot cells and A–Z chart",
+  "summary": "Convert the letters A–Z, digits and ten punctuation marks to Unified English Braille (UEB) Grade 1, decode Braille back to text, and explore every raised dot visually.",
+  "description": "Free UEB Grade 1 braille translator with visual dot cells and an A–Z chart. Your input is never sent, stored or added to the URL.",
   "keywords": "braille translator unicode ueb grade 1 dots alphabet chart accessibility converter",
   "steps": [
     "Choose Text → Braille or Braille → Text mode and paste or type up to 50,000 characters.",
     "In Text → Braille mode, toggle the capital indicator (⠠) to control whether uppercase letters include a dot-6 prefix.",
-    "Inspect the interactive 2×3 raised-dot legend cell by cell, browse the A–Z learning chart below, then copy or download braille.txt."
+    "Inspect the interactive 2×3 raised-dot legend cell by cell, browse the A–Z learning chart below, then copy the result or download it as a text file."
   ],
   "example": "Translating \"Hello 2026\" with capital indicators enabled outputs \"⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋\" (11 Braille cells): the capital sign ⠠ (dot 6) precedes H, and the number sign ⠼ (dots 3, 4, 5, 6) introduces the digits 2, 0, 2, 6.",
   "faqs": [
     {
       "q": "What is Grade 1 Unified English Braille (UEB)?",
-      "a": "Grade 1 (uncontracted) Braille maps each letter, digit, and punctuation mark directly to standard 6-dot cells without word contractions. It is ideal for learning the alphabet, labeling items, and verifying exact Unicode Braille patterns."
+      "a": "Grade 1 (uncontracted) Braille maps each letter and digit to a 6-dot cell, without word contractions. This tool also maps ten punctuation marks. Accented letters and any other character are kept as they are. Each capital gets its own ⠠; the word and passage capital indicators (⠠⠠, ⠠⠠⠠) are not supported. It is ideal for learning the alphabet, labeling items, and verifying exact Unicode Braille patterns."
     },
     {
       "q": "Why do numbers start with the ⠼ indicator and reuse letters a–j?",
-      "a": "Six-dot Braille has 64 possible dot combinations, so digits 1–9 and 0 share the same cell patterns as letters a–j. The number indicator ⠼ (dots 3, 4, 5, 6) switches reading mode to digits until a space or non-digit cell ends the numeric run."
+      "a": "Six-dot Braille has 64 possible dot combinations, so digits 1–9 and 0 share the same cell patterns as letters a–j. The number indicator ⠼ (dots 3, 4, 5, 6) switches reading mode to digits. A full stop or comma keeps that mode (3.5 is ⠼⠉⠲⠑); a space or any other character ends it."
     },
     {
       "q": "How does the Unicode Braille dot formula work?",
@@ -39,6 +39,7 @@
     "charactersLabel": "characters",
     "emptyPrompt": "Enter text or Braille patterns to translate.",
     "errorLimit": "Input is too long (maximum 50,000 characters).",
+    "unsupportedNote": "Characters this tool cannot convert, kept unchanged: {n}",
     "legendHeading": "Visual dot breakdown",
     "legendHint": "Hover or focus any cell to see its raised dot numbers.",
     "legendTruncated": "Showing first",

@@ -1,0 +1,63 @@
+{
+  "name": "Conversor de tallas de anillos",
+  "title": "Conversor de tallas de anillo: US, UK, EU y Japón",
+  "summary": "Convierte el diámetro interior de un anillo o el contorno del dedo a tallas US, UK, EU/ISO y JP/CN.",
+  "description": "Averigua tu talla de anillo US, UK/AU, EU/ISO y Japón/China a partir del diámetro o el contorno en mm, con consejos para medir y tabla completa.",
+  "keywords": "conversor tallas de anillos tabla diámetro contorno del dedo medir anillo US UK EU ISO JP cómo saber mi talla mm",
+  "steps": [
+    "Elige si quieres buscar por el diámetro interior del anillo (mm), el contorno del dedo (mm) o la talla US.",
+    "Introduce tu medida en milímetros (diámetro de 13,9 a 22,4 mm o contorno de 43,5 a 70,4 mm) o selecciona una talla US.",
+    "Consulta las tallas US, UK, EU/ISO y Japón/China más cercanas, revisa la fila resaltada de la tabla y copia el resumen."
+  ],
+  "example": "Un diámetro interior de 17,3 mm corresponde a un contorno de 54,4 mm y equivale a US 7, UK N 1/2, EU 54 y JP 14.",
+  "faqs": [
+    {
+      "q": "¿Cómo medir bien la talla de anillo con una tira de papel o con un anillo que ya tengo?",
+      "a": "Para medir el dedo, rodea su base con una tira de papel de 5 mm que no ceda, ajustada pero sin apretar, marca el punto donde se cruza y mide la longitud en milímetros: ese es el contorno. Para medir un anillo, ponlo plano sobre una regla y mide el diámetro de borde interior a borde interior, sin incluir el metal."
+    },
+    {
+      "q": "¿Por qué no hay que fiarse de los círculos para medir anillos en pantalla sin calibrar?",
+      "a": "Las pantallas y las impresoras usan distintos ajustes de DPI y zoom, por lo que un círculo mostrado en pantalla puede no coincidir con los milímetros reales si no se calibra con una regla física o una tarjeta de crédito. Medir directamente con una regla en milímetros evita errores de escala."
+    },
+    {
+      "q": "¿Qué hago si mi medida queda entre dos tallas?",
+      "a": "El grosor del dedo varía con la temperatura, la hidratación y la hora del día, y los anillos anchos (6 mm o más) aprietan más que los finos. Mide a temperatura ambiente al final del día, comprueba que el anillo pase por el nudillo y sube media talla si el aro es ancho."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Medida y modo de búsqueda",
+    "modeLabel": "Modo de búsqueda",
+    "modeDiameter": "Por diámetro interior (mm)",
+    "modeCircumference": "Por contorno interior (mm)",
+    "modeUs": "Por talla US",
+    "diameterLabel": "Diámetro interior (mm)",
+    "circumferenceLabel": "Contorno interior (mm)",
+    "usSelectLabel": "Talla de anillo US / Canadá",
+    "sizingNoteHeading": "Nota rápida sobre medición y calibración",
+    "sizingNotePaper": "Mide con una regla en milímetros el diámetro de borde interior a borde interior de un anillo que ya tengas, o rodea el dedo con una tira de papel ajustada y mide en mm la longitud marcada.",
+    "sizingNoteDpi": "Los DPI de la pantalla y el escalado de la impresora cambian según el dispositivo: comprueba siempre las medidas con una regla en milímetros real en vez de guiarte por una pantalla sin calibrar.",
+    "errorDiameter": "Introduce un diámetro interior de entre 13,9 y 22,4 mm.",
+    "errorCircumference": "Introduce un contorno interior de entre 43,5 y 70,4 mm.",
+    "errorUs": "Selecciona una talla US válida entre la 3 y la 13.",
+    "resultHeading": "Talla de anillo internacional más cercana",
+    "noMatchPrompt": "Introduce una medida válida a la izquierda para resaltar la talla internacional más cercana.",
+    "measuredCalcLabel": "Calculado a partir de tu medida (diámetro / contorno)",
+    "labelDiameter": "Diámetro interior",
+    "labelCircumference": "Contorno interior",
+    "labelUs": "US / Canadá",
+    "labelUk": "UK / Australia",
+    "labelEu": "EU / ISO",
+    "labelJp": "Japón / China",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "Tabla internacional de tallas de anillos (US 3–13)",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "Diámetro (mm)",
+    "colCircumference": "Contorno (mm)"
+  }
+}

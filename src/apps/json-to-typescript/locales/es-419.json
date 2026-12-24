@@ -1,0 +1,62 @@
+{
+  "name": "JSON a TypeScript y Zod",
+  "title": "Convertidor de JSON a interfaces TypeScript y esquemas Zod",
+  "summary": "Genera interfaces de TypeScript, alias de tipo o esquemas Zod limpios a partir de payloads JSON de ejemplo.",
+  "description": "Convierte JSON en interfaces o tipos de TypeScript y esquemas Zod, con campos opcionales y nullable, fechas ISO y claves seguras. En tu navegador.",
+  "keywords": "convertir json a typescript generador de interfaces esquema zod codegen inferir tipos campos opcionales nullable payload api",
+  "steps": [
+    "Pega un payload JSON (hasta 500 KB) o carga uno de los ejemplos de API incluidos.",
+    "Elige la salida Interface, Type o Zod, define el nombre del tipo raíz y activa o desactiva export, readonly, anidamiento en línea, todos los campos opcionales o detección de fechas ISO-8601.",
+    "Revisa las estadísticas de los tipos inferidos, copia el código generado o descárgalo como archivo .ts."
+  ],
+  "example": "La entrada {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]} con el nombre raíz Root genera una interfaz Post extraída con id: number, summary?: string (falta en el elemento 2) y score: number | null (nullable entre los elementos), además de Root con user: string y posts: Post[]. En el modo Zod, PostSchema usa z.string().optional() y z.number().nullable(), y al final queda export type Root = z.infer<typeof RootSchema>;.",
+  "faqs": [
+    {
+      "q": "¿Cómo se infieren los campos opcionales y nullable en un arreglo de objetos?",
+      "a": "El generador recorre cada elemento del arreglo y combina todas las claves de los objetos en una sola estructura. Si una propiedad falta en al menos un elemento, pasa a ser opcional (? en TypeScript, .optional() en Zod). Si una propiedad aparece con valor null en algún elemento, pasa a ser nullable (| null en TypeScript, .nullable() en Zod)."
+    },
+    {
+      "q": "¿Cuándo conviene elegir Interface, Type o Zod?",
+      "a": "Usa Interface para estructuras de objetos extensibles en proyectos TypeScript, Type para alias concisos o uniones y arreglos en el nivel superior, y Zod cuando además necesites validar en tiempo de ejecución respuestas de API no confiables junto con tipos estáticos mediante z.infer."
+    },
+    {
+      "q": "¿Mi payload JSON se sube a algún lado?",
+      "a": "No. Tu JSON se analiza, se procesa y se convierte en código dentro de la pestaña de tu navegador. Nunca se envía a un servidor ni se guarda en el almacenamiento del navegador, así que tus payloads de API de ejemplo permanecen en tu dispositivo."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Entrada JSON",
+    "inputPlaceholder": "Pega aquí un objeto o arreglo JSON…",
+    "presetsLabel": "Ejemplos",
+    "presetUser": "Usuario de API",
+    "presetProducts": "Lista de productos",
+    "presetConfig": "Configuración",
+    "formatJson": "Formatear JSON",
+    "clear": "Limpiar",
+    "rootNameLabel": "Nombre del tipo raíz",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "Formato de salida",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "Opciones",
+    "exportToggle": "Agregar la palabra clave export",
+    "readonlyToggle": "Propiedades readonly (TypeScript)",
+    "inlineToggle": "Definir objetos anidados en línea",
+    "optionalAllToggle": "Marcar todos los campos como opcionales",
+    "detectIsoDatesToggle": "Detectar fechas ISO-8601",
+    "outputHeading": "Código generado",
+    "emptyPrompt": "Pega JSON o elige un ejemplo para generar tipos.",
+    "statTypes": "Tipos",
+    "statKeys": "Claves",
+    "statOptional": "Opcionales",
+    "statNullable": "Campos nullable",
+    "statIsoDates": "Fechas ISO",
+    "errorTooLarge": "El JSON supera el límite de 500 KB. Recorta el payload e inténtalo de nuevo.",
+    "errorMaxDepth": "El anidamiento del JSON supera la profundidad máxima de 32 niveles.",
+    "errorInvalidJson": "Sintaxis JSON no válida.",
+    "errorLineColumn": "Línea {line}, columna {col}",
+    "rootTypeAria": "Nombre del tipo raíz",
+    "jsonInputAria": "Entrada JSON"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "Conversor de tamanho de anel",
+  "title": "Conversor de tamanho de anel: US, UK, EU e Japão",
+  "summary": "Converta o diâmetro interno de um anel ou a circunferência do dedo em tamanhos US, UK, EU/ISO e JP/CN.",
+  "description": "Descubra seu tamanho de anel US, UK/AU, EU/ISO e Japão/China pelo diâmetro ou circunferência em mm, com dicas da tira de papel e tabela completa.",
+  "keywords": "conversor de tamanho de anel tabela de medidas aro diâmetro circunferência do dedo US UK EU ISO JP como saber o tamanho do meu anel mm",
+  "steps": [
+    "Escolha se quer consultar pelo diâmetro interno do anel (mm), pela circunferência do dedo (mm) ou pelo tamanho US.",
+    "Digite sua medida em milímetros (diâmetro de 13,9 a 22,4 mm ou circunferência de 43,5 a 70,4 mm) ou selecione um tamanho US.",
+    "Veja os tamanhos US, UK, EU/ISO e Japão/China mais próximos, confira a linha destacada na tabela e copie o resumo."
+  ],
+  "example": "Um anel com diâmetro interno de 17,3 mm corresponde a uma circunferência de 54,4 mm e equivale a US 7, UK N 1/2, EU 54 e JP 14.",
+  "faqs": [
+    {
+      "q": "Como medir o tamanho do anel com precisão usando uma tira de papel ou um anel que já tenho?",
+      "a": "Para medir o dedo, enrole na base dele uma tira de papel de 5 mm que não estique, bem ajustada, marque onde ela se sobrepõe e meça o comprimento em milímetros para obter a circunferência. Para medir um anel, coloque-o deitado sobre uma régua e meça o diâmetro de uma borda interna à outra, sem incluir a espessura do metal."
+    },
+    {
+      "q": "Por que não devo confiar em círculos de medida sem calibração, na tela ou para imprimir?",
+      "a": "Telas e impressoras usam diferentes configurações de DPI e zoom, por isso um círculo exibido na tela pode não corresponder aos milímetros reais, a menos que você o calibre com uma régua física ou um cartão de crédito. Medir direto com uma régua em milímetros evita erros de escala."
+    },
+    {
+      "q": "O que fazer se minha medida ficar entre dois tamanhos?",
+      "a": "O tamanho do dedo muda com a temperatura, a hidratação e a hora do dia, e anéis largos (6 mm ou mais) ficam mais apertados que os finos. Meça em temperatura ambiente no fim do dia, veja se o anel passa pelo nó do dedo e suba meio tamanho no caso de anéis largos."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Medida e modo de consulta",
+    "modeLabel": "Modo de consulta",
+    "modeDiameter": "Pelo diâmetro interno (mm)",
+    "modeCircumference": "Pela circunferência interna (mm)",
+    "modeUs": "Pelo tamanho US",
+    "diameterLabel": "Diâmetro interno (mm)",
+    "circumferenceLabel": "Circunferência interna (mm)",
+    "usSelectLabel": "Tamanho de anel US / Canadá",
+    "sizingNoteHeading": "Dica rápida de medição e calibração",
+    "sizingNotePaper": "Meça com uma régua em milímetros o diâmetro de um anel que você já tem, de uma borda interna à outra, ou enrole uma tira de papel justa no dedo e meça em mm o comprimento marcado.",
+    "sizingNoteDpi": "O DPI da tela e a escala de impressão variam de um aparelho para outro: sempre confira as medidas com uma régua de verdade em milímetros em vez de se guiar por uma tela sem calibração.",
+    "errorDiameter": "Digite um diâmetro interno entre 13,9 e 22,4 mm.",
+    "errorCircumference": "Digite uma circunferência interna entre 43,5 e 70,4 mm.",
+    "errorUs": "Selecione um tamanho US válido entre 3 e 13.",
+    "resultHeading": "Tamanho de anel internacional mais próximo",
+    "noMatchPrompt": "Digite uma medida válida à esquerda para destacar o tamanho internacional mais próximo.",
+    "measuredCalcLabel": "Calculado a partir da sua medida (diâmetro / circunferência)",
+    "labelDiameter": "Diâmetro interno",
+    "labelCircumference": "Circunferência interna",
+    "labelUs": "US / Canadá",
+    "labelUk": "UK / Austrália",
+    "labelEu": "EU / ISO",
+    "labelJp": "Japão / China",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "Tabela internacional de tamanhos de anel (US 3–13)",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "Diâmetro (mm)",
+    "colCircumference": "Circunferência (mm)"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "庞尼特方格计算器",
+  "title": "庞尼特方格计算器：单因子与双因子杂交",
+  "summary": "制作2×2单因子和4×4双因子杂交棋盘格，得出基因型和表型比例。",
+  "description": "制作单因子和双因子杂交的庞尼特方格（棋盘法），查看基因型和表型比例，试用不完全显性，并复制杂交结果摘要。",
+  "keywords": "庞尼特方格 棋盘法 遗传计算器 杂交 单因子杂交 双因子杂交 孟德尔 基因型 表现型 表型比例 等位基因 显性 隐性 DNA",
+  "steps": [
+    "一对基因选择单因子杂交（2×2），两对独立遗传的基因选择双因子杂交（4×4），然后输入双亲的基因型，或选择快捷示例。",
+    "单因子杂交可以在完全显性和不完全显性之间切换，还可以添加自定义性状名称，让表型标注更清楚。",
+    "查看着色的庞尼特方格、基因型和表型概率表以及化简后的比例，然后复制排好格式的摘要。"
+  ],
+  "example": "在单因子杂交Aa × Aa中，配子A和a组合成4个格子：1个AA（25%）、2个Aa（50%）和1个aa（25%），基因型比例为1:2:1。在完全显性下，AA和Aa表现出相同的显性表型，即显性75%、隐性25%（表型比例3:1）。在双因子杂交AaBb × AaBb中，16种组合得出经典的9:3:3:1表型比例（56.25%、18.75%、18.75%和6.25%）。",
+  "faqs": [
+    {
+      "q": "单因子杂交和双因子杂交有什么区别？",
+      "a": "单因子杂交考察带有两个等位基因的一对基因（如Aa × Aa）的遗传，使用包含4种组合的2×2方格。双因子杂交考察两对独立分配的基因（如AaBb × AaBb），使用包含16种组合的4×4方格。"
+    },
+    {
+      "q": "不完全显性会怎样改变表型比例？",
+      "a": "在完全显性下，杂合子后代（Aa）与显性纯合子后代（AA）表型相同，Aa × Aa得到3:1的比例。在不完全显性下，Aa表现为中间表型，因此表型比例与1:2:1的基因型比例一致。"
+    },
+    {
+      "q": "现实中的生物性状都符合庞尼特方格的简单孟德尔比例吗？",
+      "a": "不是。许多真实性状是多基因遗传（由多个基因控制）、共显性（两个等位基因同时表达，如ABO血型）、伴性遗传、位于同一染色体上而连锁，或受环境强烈影响。庞尼特方格模拟的是理想化的单基因和自由组合情形。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "杂交类型",
+    "modeMonohybrid": "单因子杂交（2×2）",
+    "modeDihybrid": "双因子杂交（4×4）",
+    "presetsLabel": "快捷示例",
+    "parentsHeading": "亲本基因型",
+    "parent1Label": "亲本1",
+    "parent2Label": "亲本2",
+    "parent1MonoPlaceholder": "例如 Aa",
+    "parent2MonoPlaceholder": "例如 Aa",
+    "parent1DiPlaceholder": "例如 AaBb",
+    "parent2DiPlaceholder": "例如 AaBb",
+    "swapParents": "交换亲本",
+    "dominanceLabel": "显性模式",
+    "dominanceComplete": "完全显性",
+    "dominanceIncomplete": "不完全显性",
+    "traitLabelsHeading": "性状名称（可选）",
+    "gene1DominantLabel": "基因1的显性性状",
+    "gene1RecessiveLabel": "基因1的隐性性状",
+    "gene1IntermediateLabel": "中间性状",
+    "gene2DominantLabel": "基因2的显性性状",
+    "gene2RecessiveLabel": "基因2的隐性性状",
+    "traitPlaceholderDom": "显性性状",
+    "traitPlaceholderRec": "隐性性状",
+    "traitPlaceholderInt": "中间性状名称",
+    "traitPlaceholderDom1": "基因1显性",
+    "traitPlaceholderRec1": "基因1隐性",
+    "traitPlaceholderDom2": "基因2显性",
+    "traitPlaceholderRec2": "基因2隐性",
+    "resultHeading": "杂交结果",
+    "punnettHeading": "庞尼特方格",
+    "gametesCaption": "亲本1的配子（行）× 亲本2的配子（列）",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "基因型比例",
+    "phenotypeRatioLabel": "表型比例",
+    "totalOffspringLabel": "组合总数",
+    "genotypesHeading": "基因型明细",
+    "phenotypesHeading": "表型明细",
+    "colGenotype": "基因型",
+    "colPhenotype": "表型",
+    "colCount": "数量",
+    "colShare": "概率",
+    "colRatio": "比例",
+    "phenoDominant": "显性",
+    "phenoIntermediate": "中间型",
+    "phenoRecessive": "隐性",
+    "summaryTitle": "庞尼特方格摘要",
+    "crossLabel": "杂交组合",
+    "errorEmptyInput": "请输入双亲的基因型。",
+    "errorInvalidMono": "每个亲本请输入同一基因的2个字母（例如AA、Aa或aa）。",
+    "errorInvalidDi": "每个亲本请输入代表2对基因的4个字母（例如AaBb或aabb）。",
+    "errorLetterMismatch": "两个亲本必须使用相同的基因字母。",
+    "errorDuplicateGene": "双因子杂交请使用两个不同的基因字母（例如A和B）。"
+  }
+}

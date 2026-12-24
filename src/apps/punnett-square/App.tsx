@@ -1,14 +1,16 @@
-import { useState, type CSSProperties } from 'react';
+import { useId, useState, type CSSProperties } from 'react';
 import { Copy } from '../../components/Controls';
 import { formatNumber, formatPercent } from '../../lib/i18n/format';
 import type { AppProps, LocaleId } from '../../lib/model';
 import {
   computeCross,
+  describeCellPhenotype,
   formatCrossSummary,
+  formatRatioAnnouncement,
+  resolvePhenotypeNames,
   type CrossErrorCode,
   type CrossMode,
   type DominanceMode,
-  type PhenotypeKey,
 } from './punnett';
 
 type Preset = {
@@ -59,6 +61,16 @@ const SWATCH_BASE: CSSProperties = {
   flexShrink: 0,
 };
 
+const SR_ONLY: CSSProperties = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0 0 0 0)',
+  whiteSpace: 'nowrap',
+};
+
 function formatExactPercent(lang: LocaleId, fraction: number): string {
   const pct = fraction * 100;
   if (Math.abs(pct - Math.round(pct)) < 1e-9) {
@@ -89,6 +101,8 @@ function getErrorMessage(
 }
 
 export default function App({ lang, ui, common }: AppProps) {
+  const errorId = useId();
+  const gametesId = useId();
   const [mode, setMode] = useState<CrossMode>('monohybrid');
   const [dominance, setDominance] = useState<DominanceMode>('complete');
   const [parent1, setParent1] = useState('Aa');
@@ -128,26 +142,23 @@ export default function App({ lang, ui, common }: AppProps) {
   const outcome = computeCross(parent1, parent2, mode, dominance);
   const presets = mode === 'monohybrid' ? MONO_PRESETS : DI_PRESETS;
 
-  const d1 = dom1Label.trim() || ui.phenoDominant;
-  const r1 = rec1Label.trim() || ui.phenoRecessive;
-  const inter = intLabel.trim() || ui.phenoIntermediate;
-  const d2 = dom2Label.trim() || ui.phenoDominant;
-  const r2 = rec2Label.trim() || ui.phenoRecessive;
-
-  const phenotypeNames: Record<PhenotypeKey, string> = {
-    dominant: d1,
-    intermediate: inter,
-    recessive: r1,
-    dom_dom: `${d1} + ${d2}`,
-    dom_rec: `${d1} + ${r2}`,
-    rec_dom: `${r1} + ${d2}`,
-    rec_rec: `${r1} + ${r2}`,
-  };
+  const phenotypeNames = resolvePhenotypeNames(
+    { dom1: dom1Label, rec1: rec1Label, intermediate: intLabel, dom2: dom2Label, rec2: rec2Label },
+    {
+      dom1: mode === 'dihybrid' ? ui.traitPlaceholderDom1 : ui.phenoDominant,
+      rec1: mode === 'dihybrid' ? ui.traitPlaceholderRec1 : ui.phenoRecessive,
+      intermediate: ui.phenoIntermediate,
+      dom2: ui.traitPlaceholderDom2,
+      rec2: ui.traitPlaceholderRec2,
+    },
+  );
 
   const summaryText = outcome.ok
     ? formatCrossSummary(outcome, {
         title: ui.summaryTitle,
         crossLabel: ui.crossLabel,
+        dominanceLabel: ui.dominanceLabel,
+        dominanceNames: { complete: ui.dominanceComplete, incomplete: ui.dominanceIncomplete },
         genotypeRatioLabel: ui.genotypeRatioLabel,
         phenotypeRatioLabel: ui.phenotypeRatioLabel,
         genotypesHeading: ui.genotypesHeading,
@@ -205,6 +216,8 @@ export default function App({ lang, ui, common }: AppProps) {
                 type="text"
                 dir="ltr"
                 autoComplete="off"
+                autoCapitalize="none"
+                autoCorrect="off"
                 spellCheck={false}
                 maxLength={mode === 'monohybrid' ? 4 : 8}
                 value={parent1}
@@ -214,6 +227,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     : ui.parent1DiPlaceholder
                 }
                 aria-invalid={!outcome.ok && outcome.field !== 'parent2'}
+                aria-describedby={!outcome.ok && outcome.field !== 'parent2' ? errorId : undefined}
                 onChange={(e) => setParent1(e.target.value)}
               />
             </label>
@@ -223,6 +237,8 @@ export default function App({ lang, ui, common }: AppProps) {
                 type="text"
                 dir="ltr"
                 autoComplete="off"
+                autoCapitalize="none"
+                autoCorrect="off"
                 spellCheck={false}
                 maxLength={mode === 'monohybrid' ? 4 : 8}
                 value={parent2}
@@ -232,6 +248,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     : ui.parent2DiPlaceholder
                 }
                 aria-invalid={!outcome.ok && outcome.field !== 'parent1'}
+                aria-describedby={!outcome.ok && outcome.field !== 'parent1' ? errorId : undefined}
                 onChange={(e) => setParent2(e.target.value)}
               />
             </label>
@@ -342,10 +359,18 @@ export default function App({ lang, ui, common }: AppProps) {
 
       <div className="stack panel">
         <h2>{ui.resultHeading}</h2>
+        <p role="status" style={SR_ONLY}>
+          {formatRatioAnnouncement(outcome, {
+            genotypeRatioLabel: ui.genotypeRatioLabel,
+            phenotypeRatioLabel: ui.phenotypeRatioLabel,
+          })}
+        </p>
         {!outcome.ok ? (
-          <p role="alert">{getErrorMessage(outcome.code, mode, ui)}</p>
+          <p role="alert" id={errorId}>
+            {getErrorMessage(outcome.code, mode, ui)}
+          </p>
         ) : (
-          <div className="stack" aria-live="polite">
+          <div className="stack">
             <div className="pair">
               <div>
                 <p className="meta">{ui.phenotypeRatioLabel}</p>
@@ -372,9 +397,13 @@ export default function App({ lang, ui, common }: AppProps) {
 
             <div className="stack">
               <h3>{ui.punnettHeading}</h3>
-              <p className="meta">{ui.gametesCaption}</p>
+              <p className="meta" id={gametesId}>
+                {ui.gametesCaption}
+              </p>
               <div className="table-scroll">
                 <table
+                  aria-label={ui.punnettHeading}
+                  aria-describedby={gametesId}
                   dir="ltr"
                   style={{
                     borderCollapse: 'collapse',
@@ -434,9 +463,11 @@ export default function App({ lang, ui, common }: AppProps) {
                               textAlign: 'center',
                               fontFamily: 'var(--mono)',
                               fontWeight: 600,
+                              position: 'relative',
                             }}
                           >
                             {cell.genotype}
+                            <span style={SR_ONLY}>{describeCellPhenotype(cell, phenotypeNames)}</span>
                           </td>
                         ))}
                       </tr>
@@ -449,7 +480,7 @@ export default function App({ lang, ui, common }: AppProps) {
             <div className="stack">
               <h3>{ui.genotypesHeading}</h3>
               <div className="table-scroll">
-                <table>
+                <table aria-label={ui.genotypesHeading}>
                   <thead>
                     <tr>
                       <th scope="col">{ui.colGenotype}</th>
@@ -493,7 +524,7 @@ export default function App({ lang, ui, common }: AppProps) {
             <div className="stack">
               <h3>{ui.phenotypesHeading}</h3>
               <div className="table-scroll">
-                <table>
+                <table aria-label={ui.phenotypesHeading}>
                   <thead>
                     <tr>
                       <th scope="col">{ui.colPhenotype}</th>

@@ -1,0 +1,53 @@
+{
+  "name": "Pixelart-converter",
+  "title": "Foto naar retro-pixelart: Game Boy- en PICO-8-paletten",
+  "summary": "Maak van elke foto scherpe 8-bit-pixelart met retrokleurenpaletten en optionele rasterlijnen.",
+  "description": "Zet JPEG, PNG of WebP in je browser om naar retro-pixelart. Kies blokgrootte en een Game Boy-, PICO-8-, grijs- of zonsondergangpalet en download een PNG.",
+  "keywords": "pixel art maken foto naar pixel art afbeelding pixelen 8-bit retro gameboy pico8 kleurenpalet sprite",
+  "steps": [
+    "Sleep een JPEG-, PNG- of WebP-afbeelding van maximaal 20 MB en 24 megapixels hierheen of kies een bestand.",
+    "Stel de pixelgrootte in met de schuifregelaar, kies een retrokleurenpalet en zet desgewenst het pixelraster aan.",
+    "Bekijk het scherpe gepixelde voorbeeld en het aantal blokken in het raster en download daarna je PNG."
+  ],
+  "example": "Een foto van 1600 × 1200, omgezet met een pixelgrootte van 16 px en het palet Game Boy (4 kleuren), levert een raster van 100 × 75 (7.500 blokken) op, dat naar de vier klassieke DMG-groentinten wordt omgezet en als scherpe PNG van 1600 × 1200 wordt geëxporteerd.",
+  "faqs": [
+    {
+      "q": "Waarom houdt de gedownloade PNG de oorspronkelijke pixelafmetingen?",
+      "a": "Elk retroblok wordt getekend als een scherp vierkant van N × N identieke pixels. Zo blijft het kunstwerk strak op moderne schermen en op sociale media, zonder wazig opschalen."
+    },
+    {
+      "q": "Hoe werken de retrokleurenpaletten?",
+      "a": "De converter neemt het gemiddelde van de zichtbare pixels in elk blok en zoekt daarna de dichtstbijzijnde kleur in het gekozen palet, zoals Game Boy-groen met 4 kleuren, PICO-8 met 16 kleuren, grijswaarden met 4 tinten of een retrozonsondergang met 8 kleuren. Daarvoor gebruikt hij de euclidische afstand in RGB."
+    },
+    {
+      "q": "Worden mijn foto's naar een server geüpload?",
+      "a": "Nee. Het decoderen, verkleinen tot blokken, kwantiseren van de kleuren en coderen als PNG gebeurt allemaal lokaal in het canvas van je browser."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Sleep een foto hierheen",
+    "chooseImage": "Afbeelding kiezen",
+    "replaceImage": "Afbeelding vervangen",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Pixelgrootte",
+    "pxUnit": " px",
+    "palette": "Kleurenpalet",
+    "paletteFull": "Alle kleuren",
+    "paletteGameboy": "Game Boy (4 kleuren)",
+    "palettePico8": "PICO-8 (16 kleuren)",
+    "paletteGrayscale4": "Grijswaarden (4 tinten)",
+    "paletteSunset8": "Retrozonsondergang (8 kleuren)",
+    "showGrid": "Pixelraster tonen",
+    "gridHint": "Rasterlijnen verschijnen vanaf een pixelgrootte van 6 px.",
+    "preview": "Voorbeeld",
+    "outputAlt": "Voorbeeld van de pixelart",
+    "blocksLabel": "blokken",
+    "downloadPng": "PNG downloaden",
+    "clear": "Wissen",
+    "processing": "Bezig met verwerken…",
+    "emptyPrompt": "Kies een foto om te beginnen",
+    "errorFormat": "Kies een JPEG-, PNG- of WebP-afbeelding van maximaal 20 MB.",
+    "errorDimensions": "De afbeelding is groter dan de limiet van 24 megapixels.",
+    "errorDecode": "Deze afbeelding kan niet worden gedecodeerd of geëxporteerd. Probeer een andere foto."
+  }
+}

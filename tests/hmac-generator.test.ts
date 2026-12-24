@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   computeHmac,
   constantTimeEqual,
   MAX_MESSAGE_BYTES,
   MAX_SECRET_BYTES,
+  normalizeExpected,
   verifyHmac,
 } from '../src/apps/hmac-generator/hmac.ts';
 
@@ -67,4 +69,64 @@ test('rejects empty secrets and enforces byte-length limits', async () => {
     () => computeHmac(MSG, 'k'.repeat(MAX_SECRET_BYTES + 1), 'SHA-256', 'hex'),
     /limit/,
   );
+});
+
+test('matches RFC 4231 test case 1', async () => {
+  assert.equal(
+    await computeHmac('Hi There', '\x0b'.repeat(20), 'SHA-256', 'hex'),
+    'b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7',
+  );
+});
+
+test('accepts a pasted header prefix that names the selected algorithm', async () => {
+  const hex = await computeHmac(MSG, KEY, 'SHA-256', 'hex');
+  const header = `  SHA256=${hex.toUpperCase()}\n`;
+  assert.equal((await verifyHmac(MSG, KEY, header, 'SHA-256', 'hex')).match, true);
+
+  const b64 = await computeHmac(MSG, KEY, 'SHA-256', 'base64');
+  assert.equal((await verifyHmac(MSG, KEY, `sha256=${b64}`, 'SHA-256', 'base64')).match, true);
+});
+
+test('normalizeExpected strips only a leading prefix and leaves padding alone', () => {
+  assert.equal(normalizeExpected('sha1=ABC', 'SHA-1', 'hex'), 'abc');
+  assert.equal(normalizeExpected('sha256=', 'SHA-256', 'hex'), '');
+  // Whitespace after the prefix (for example, a pasted "sha256= abc") is dropped too.
+  assert.equal(normalizeExpected('sha256= ABC', 'SHA-256', 'hex'), 'abc');
+  assert.equal(normalizeExpected('AbC=', 'SHA-256', 'base64'), 'AbC=');
+});
+
+test('a prefix for another algorithm or a bare prefix does not match', async () => {
+  const hex = await computeHmac(MSG, KEY, 'SHA-256', 'hex');
+  assert.equal((await verifyHmac(MSG, KEY, `sha1=${hex}`, 'SHA-256', 'hex')).match, false);
+  assert.equal((await verifyHmac(MSG, KEY, 'sha256=', 'SHA-256', 'hex')).match, false);
+});
+
+test('accepts padded Base64URL signatures and still rejects a wrong one', async () => {
+  const b64url = await computeHmac(MSG, KEY, 'SHA-256', 'base64url');
+  assert.equal((await verifyHmac(MSG, KEY, `${b64url}=`, 'SHA-256', 'base64url')).match, true);
+  assert.equal(
+    (await verifyHmac(MSG, KEY, `${b64url.slice(0, -1)}=`, 'SHA-256', 'base64url')).match,
+    false,
+  );
+  assert.equal(normalizeExpected('=', 'SHA-256', 'base64url'), '');
+});
+
+test('accepts the Slack v0= prefix for SHA-256 hex only', async () => {
+  const hex = await computeHmac(MSG, KEY, 'SHA-256', 'hex');
+  assert.equal((await verifyHmac(MSG, KEY, `v0=${hex}`, 'SHA-256', 'hex')).match, true);
+  assert.equal((await verifyHmac(MSG, KEY, 'v0=', 'SHA-256', 'hex')).match, false);
+  const sha1 = await computeHmac(MSG, KEY, 'SHA-1', 'hex');
+  assert.equal((await verifyHmac(MSG, KEY, `v0=${sha1}`, 'SHA-1', 'hex')).match, false);
+});
+
+test('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/hmac-generator/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(title.length > 0 && title.length <= 60, file + ' title has ' + title.length);
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      file + ' description has ' + description.length,
+    );
+  }
 });

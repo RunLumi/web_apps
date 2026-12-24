@@ -1,0 +1,74 @@
+{
+  "name": "팟캐스트 챕터 타임스탬프 정리기",
+  "title": "팟캐스트 챕터 만들기: 유튜브 타임스탬프·JSON 변환",
+  "summary": "어지러운 타임스탬프를 정리하고 인트로 광고 길이만큼 옮긴 뒤 유튜브 규칙을 확인해 Podcasting 2.0 JSON, Podlove XML, Markdown으로 내보냅니다.",
+  "description": "챕터 메모를 붙여넣고 인트로 광고만큼 시간을 옮긴 뒤 유튜브 규칙을 확인하세요. 유튜브 텍스트, Podcasting 2.0 JSON, Podlove XML, Markdown으로 내보냅니다.",
+  "keywords": "팟캐스트 챕터 만들기 타임스탬프 변환 유튜브 챕터 타임라인 정리 시간 이동 podcasting 2.0 json podlove xml",
+  "steps": [
+    "타임스탬프가 있는 챕터 메모를 흔히 쓰는 형식 그대로 붙여넣습니다(예: 0:00 제목, [01:30] 주제, (12:45) - 질의응답, 줄 끝의 시간, 탭으로 구분한 줄).",
+    "필요하면 에피소드 전체 길이를 입력하고, 인트로 광고에 맞춰 양수 또는 음수 초만큼 시간을 옮긴 다음, 자동 정렬, 중복 처리, HH:MM:SS 형식을 선택합니다.",
+    "실시간 패널에 표시되는 유튜브 또는 길이 관련 경고를 해결하고 YouTube, JSON, Podlove XML, Markdown 중 하나를 골라 완성된 파일을 복사하거나 다운로드합니다."
+  ],
+  "example": "\"[00:00] 오프닝\", \"(02:15) - 본론\", \"질의응답 - 05:30\"을 붙여넣고 프리롤 광고에 맞춰 +30초를 적용합니다. 챕터는 00:30, 02:45, 06:00으로 옮겨지고 00:00이 없다는 경고가 표시됩니다. 버튼을 눌러 00:00 인트로 챕터를 추가하면 유튜브 텍스트(00:00 인트로, 00:30 오프닝, 02:45 본론, 06:00 질의응답)와 startTime 값이 0, 30, 165, 360인 Podcasting 2.0 JSON을 내보낼 수 있습니다.",
+  "faqs": [
+    {
+      "q": "00:00이 없거나 챕터가 3개 미만이면 왜 경고가 표시되나요?",
+      "a": "유튜브는 타임스탬프 목록이 00:00에서 시작하고, 챕터가 오름차순으로 3개 이상이며, 모든 챕터의 길이가 10초 이상일 때만 클릭 가능한 동영상 챕터를 활성화하기 때문입니다."
+    },
+    {
+      "q": "Podcasting 2.0 JSON Chapters와 Podlove Simple Chapters XML은 언제 각각 사용하나요?",
+      "a": "podcast:chapters 태그를 사용하는 최신 RSS 피드에는 Podcasting 2.0 JSON(버전 1.2.0)을 사용하세요. 더 풍부한 메타데이터를 지원하고 파싱도 깔끔합니다. 팟캐스트 호스팅 서비스, 플레이어 또는 기존 피드가 psc:chapters XML을 요구한다면 Podlove Simple Chapters XML(버전 1.2)을 사용하세요."
+    },
+    {
+      "q": "인트로 광고를 넣거나 뺀 뒤에는 타임스탬프를 어떻게 수정하나요?",
+      "a": "시간 이동 칸에 광고 길이를 입력하세요. 예를 들어 광고를 넣었다면 +30으로 모든 챕터를 30초 뒤로 밀고, 인트로를 잘라냈다면 -45로 챕터를 앞당깁니다. 0보다 앞으로 가는 타임스탬프는 00:00으로 맞춰집니다."
+    }
+  ],
+  "ui": {
+    "inputHeading": "챕터 메모",
+    "clear": "지우기",
+    "loadExample": "예시 불러오기",
+    "placeholder": "[00:00] 인사\n02:15 - 본론\n질의응답 - 12:45",
+    "episodeDurationLabel": "에피소드 길이(선택)",
+    "episodeDurationPlaceholder": "예: 42:30 또는 01:12:00",
+    "offsetLabel": "시간 이동(초)",
+    "offsetHint": "+는 뒤로 밀기(광고를 추가한 경우), −는 앞당기기(인트로를 잘라낸 경우)입니다.",
+    "autoSort": "타임스탬프 순으로 챕터 정렬",
+    "dedupeTimestamps": "중복 타임스탬프 제거",
+    "forceHours": "항상 HH:MM:SS 형식 사용",
+    "errorInputLimit": "입력이 한도를 넘었습니다(최대 100,000자 또는 2,000줄).",
+    "errorOffsetInvalid": "-86,400초에서 86,400초 사이의 올바른 값을 입력하세요.",
+    "errorDurationInvalid": "길이는 MM:SS, HH:MM:SS 또는 총 초 수로 입력하세요.",
+    "outputHeading": "정리된 챕터",
+    "formatLabel": "내보내기 형식",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "챕터 수",
+    "episodeLengthLabel": "길이",
+    "dedupedLabel": "제거한 중복",
+    "clampedLabel": "00:00으로 조정",
+    "emptyPrompt": "왼쪽에 챕터 줄을 붙여넣으면 분석, 검사, 내보내기를 할 수 있습니다.",
+    "warningsHeading": "검사 결과",
+    "warningsAllGood": "유튜브와 팟캐스트 앱에 바로 사용할 수 있습니다. 경고가 없습니다.",
+    "warnMissingStart": "첫 챕터가 00:00이 아닌 {ts}에서 시작합니다(유튜브는 00:00 필수).",
+    "warnOutOfOrder": "{line}번째 줄: \"{title}\"({ts})이(가) 더 늦은 타임스탬프 뒤에 있습니다. 유튜브는 오름차순이 필요하므로 정렬을 켜세요.",
+    "addZeroChapter": "00:00 인트로 추가",
+    "defaultIntroTitle": "인트로",
+    "warnTooFew": "유튜브에는 챕터가 3개 이상 필요합니다(현재 {count}개).",
+    "warnShortChapter": "\"{title}\" 챕터({ts})의 길이가 {duration}초로, 최소 10초에 못 미칩니다.",
+    "warnDuplicateTimestamp": "{line}번째 줄: \"{title}\"의 타임스탬프 {ts}이(가) 중복됩니다.",
+    "warnClampedNegative": "{line}번째 줄: \"{title}\"이(가) 00:00보다 앞으로 이동해 00:00으로 조정했습니다.",
+    "warnAfterDuration": "{line}번째 줄: \"{title}\"({ts})이(가) 에피소드 길이보다 뒤에서 시작합니다.",
+    "parseIssuesHeading": "건너뛴 줄",
+    "issueUnparseable": "{line}번째 줄: \"{raw}\"에서 타임스탬프를 읽을 수 없습니다.",
+    "issueMissingTitle": "{line}번째 줄: 타임스탬프는 있지만 제목이 없습니다(\"{raw}\").",
+    "tableHeading": "챕터 상세",
+    "colIndex": "#",
+    "colTimestamp": "타임스탬프",
+    "colDuration": "길이",
+    "colTitle": "제목",
+    "durationUnknown": "—"
+  }
+}

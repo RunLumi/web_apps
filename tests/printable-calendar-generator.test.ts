@@ -139,6 +139,11 @@ describe('printable-calendar-generator logic', () => {
     assert.equal(toWinAnsiSafe('Đường đi mới 2026'), 'Duong di moi 2026');
   });
 
+  it('transliterates letters with no accent to decompose, such as œ, ł and ı', () => {
+    assert.equal(toWinAnsiSafe('Cœur Œuvre'), 'Coeur OEuvre');
+    assert.equal(toWinAnsiSafe('Łódź Kısa'), 'Lodz Kisa');
+  });
+
   it('computes paper dimensions in points and output PDF filenames', () => {
     assert.deepEqual(getPaperDimensions('A4', 'portrait'), [595.28, 841.89]);
     assert.deepEqual(getPaperDimensions('A4', 'landscape'), [841.89, 595.28]);

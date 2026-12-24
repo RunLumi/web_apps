@@ -7,10 +7,13 @@ export type RingSizeEntry = {
   insideDiameterMm: number;
 };
 
-export const MIN_DIAMETER_MM = 12;
-export const MAX_DIAMETER_MM = 25;
-export const MIN_CIRCUMFERENCE_MM = 38;
-export const MAX_CIRCUMFERENCE_MM = 80;
+// Limits are the chart ends (US 3 and US 13) plus about a quarter of a full US size (about
+// 0.2 mm of diameter), so a measurement outside the chart is rejected instead of being
+// reported as the first or last size.
+export const MIN_DIAMETER_MM = 13.9;
+export const MAX_DIAMETER_MM = 22.4;
+export const MIN_CIRCUMFERENCE_MM = 43.5;
+export const MAX_CIRCUMFERENCE_MM = 70.4;
 
 const RAW_RING_SIZES: readonly Omit<RingSizeEntry, 'insideDiameterMm'>[] = [
   { us: 3, uk: 'F', eu: 44, jp: 4, circumferenceMm: 44.2 },
@@ -86,4 +89,43 @@ export function findClosestByCircumference(circMm: number): RingSizeEntry | null
 export function findByUsSize(us: number): RingSizeEntry | null {
   if (!Number.isFinite(us)) return null;
   return RING_SIZES.find((entry) => entry.us === us) ?? null;
+}
+
+export type LookupMode = 'diameter' | 'circumference' | 'us';
+
+// What the user last entered. Switching the lookup mode only changes how this is shown, so the
+// typed value and the matched size survive a round trip between modes.
+export type Measurement =
+  { kind: 'diameter' | 'circumference'; text: string } | { kind: 'us'; us: number };
+
+export const DEFAULT_US_SIZE = 7;
+
+export function parseMeasurement(text: string): number {
+  return text.trim() === '' ? Number.NaN : Number(text);
+}
+
+export function measurementText(source: Measurement, target: 'diameter' | 'circumference'): string {
+  if (source.kind === 'us') {
+    const entry = findByUsSize(source.us);
+    if (!entry) return '';
+    const mm = target === 'diameter' ? entry.insideDiameterMm : entry.circumferenceMm;
+    return mm.toFixed(1);
+  }
+  if (source.kind === target) return source.text;
+  const value = parseMeasurement(source.text);
+  if (!Number.isFinite(value)) return '';
+  const converted =
+    target === 'diameter' ? circumferenceToDiameter(value) : diameterToCircumference(value);
+  return converted.toFixed(2);
+}
+
+export function matchForMode(source: Measurement, mode: LookupMode): RingSizeEntry | null {
+  const matched =
+    source.kind === 'us'
+      ? findByUsSize(source.us)
+      : source.kind === 'diameter'
+        ? findClosestByDiameter(parseMeasurement(source.text))
+        : findClosestByCircumference(parseMeasurement(source.text));
+  if (mode !== 'us') return matched;
+  return matched ?? findByUsSize(DEFAULT_US_SIZE);
 }

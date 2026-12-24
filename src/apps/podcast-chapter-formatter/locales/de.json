@@ -1,0 +1,74 @@
+{
+  "name": "Podcast-Kapitelmarken-Formatierer",
+  "title": "Podcast-Kapitelmarken für YouTube & JSON formatieren",
+  "summary": "Zeitstempel aufräumen, nach Intro-Änderungen verschieben, YouTube-Regeln prüfen und als Podcasting 2.0 JSON, Podlove-XML oder Markdown exportieren.",
+  "description": "Zeitstempel einfügen, für Intro-Werbung verschieben, YouTube-Regeln prüfen und als YouTube-Text, Podcasting 2.0 JSON, Podlove XML oder Markdown ausgeben.",
+  "keywords": "podcast kapitelmarken erstellen kapitel youtube zeitstempel formatieren verschieben podcasting 2.0 json podlove xml",
+  "steps": [
+    "Kapitelnotizen mit Zeitstempeln in einer gängigen Schreibweise einfügen (etwa 0:00 Titel, [01:30] Thema, (12:45) - Fragen, Zeitstempel am Zeilenende oder durch Tabulator getrennt).",
+    "Optional die Gesamtdauer der Folge eingeben, wegen Werbung am Anfang einen positiven oder negativen Versatz in Sekunden anwenden und automatisches Sortieren, den Umgang mit Duplikaten oder das Format HH:MM:SS wählen.",
+    "Die im Prüfbereich gemeldeten Warnungen zu YouTube oder zur Dauer beheben, YouTube, JSON, Podlove XML oder Markdown wählen und die fertige Datei kopieren oder herunterladen."
+  ],
+  "example": "Fügen Sie \"[00:00] Einstieg\", \"(02:15) - Hauptthema\" und \"Fragen - 05:30\" ein und wenden Sie wegen einer Werbung am Anfang einen Versatz von +30 Sekunden an. Das Tool verschiebt die Kapitel auf 00:30, 02:45 und 06:00 und meldet, dass 00:00 fehlt. Nach einem Klick zum Hinzufügen des Kapitels 00:00 Intro exportiert es den YouTube-Text (00:00 Intro, 00:30 Einstieg, 02:45 Hauptthema, 06:00 Fragen) und Podcasting 2.0 JSON mit den startTime-Werten 0, 30, 165 und 360.",
+  "faqs": [
+    {
+      "q": "Warum warnt das Tool, wenn 00:00 fehlt oder es weniger als 3 Kapitel sind?",
+      "a": "YouTube aktiviert anklickbare Videokapitel nur, wenn die Liste bei 00:00 beginnt, mindestens 3 Kapitel in aufsteigender Reihenfolge enthält und jedes Kapitel mindestens 10 Sekunden lang ist."
+    },
+    {
+      "q": "Wann nehme ich Podcasting 2.0 JSON Chapters und wann Podlove Simple Chapters XML?",
+      "a": "Podcasting 2.0 JSON (Version 1.2.0) eignet sich für moderne RSS-Feeds mit dem Tag podcast:chapters, das umfangreichere Metadaten unterstützt und sich sauberer einlesen lässt. Podlove Simple Chapters XML (Version 1.2) verwenden Sie, wenn Ihr Hoster, Player oder älterer Feed ausdrücklich psc:chapters-XML erwartet."
+    },
+    {
+      "q": "Wie passe ich die Zeitstempel an, wenn am Anfang Werbung dazukommt oder wegfällt?",
+      "a": "Geben Sie die Länge im Feld für den Versatz ein, zum Beispiel +30, um nach dem Einfügen einer Werbung alle Kapitel um 30 Sekunden nach hinten zu schieben, oder -45, um sie nach dem Kürzen des Intros vorzuziehen. Zeitstempel, die unter null fallen würden, werden auf 00:00 gesetzt."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Kapitelnotizen",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholder": "[00:00] Begrüßung\n02:15 - Hauptthema\nFragen - 12:45",
+    "episodeDurationLabel": "Dauer der Folge (optional)",
+    "episodeDurationPlaceholder": "z. B. 42:30 oder 01:12:00",
+    "offsetLabel": "Zeitversatz (Sekunden)",
+    "offsetHint": "+ verschiebt nach hinten (Werbung ergänzt), − zieht nach vorn (Intro gekürzt).",
+    "autoSort": "Kapitel nach Zeitstempel sortieren",
+    "dedupeTimestamps": "Doppelte Zeitstempel entfernen",
+    "forceHours": "Immer im Format HH:MM:SS",
+    "errorInputLimit": "Die Eingabe überschreitet das Limit (höchstens 100.000 Zeichen oder 2.000 Zeilen).",
+    "errorOffsetInvalid": "Geben Sie einen Versatz zwischen -86.400 und 86.400 Sekunden ein.",
+    "errorDurationInvalid": "Geben Sie die Dauer als MM:SS, HH:MM:SS oder in Sekunden ein.",
+    "outputHeading": "Formatierte Kapitel",
+    "formatLabel": "Exportformat",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "Kapitel",
+    "episodeLengthLabel": "Dauer",
+    "dedupedLabel": "Duplikate entfernt",
+    "clampedLabel": "auf 00:00 gesetzt",
+    "emptyPrompt": "Fügen Sie links Kapitelzeilen ein, um sie auszulesen, zu prüfen und zu exportieren.",
+    "warningsHeading": "Prüfungen",
+    "warningsAllGood": "Bereit für YouTube und Podcast-Apps – keine Warnungen.",
+    "warnMissingStart": "Das erste Kapitel beginnt bei {ts} statt bei 00:00 (von YouTube verlangt).",
+    "warnOutOfOrder": "Zeile {line}: \"{title}\" ({ts}) steht nach einem späteren Zeitstempel. YouTube verlangt aufsteigende Reihenfolge; aktivieren Sie die Sortierung.",
+    "addZeroChapter": "00:00 Intro hinzufügen",
+    "defaultIntroTitle": "Intro",
+    "warnTooFew": "YouTube verlangt mindestens 3 Kapitel (derzeit {count}).",
+    "warnShortChapter": "Kapitel \"{title}\" ({ts}) dauert {duration} s und liegt unter dem Minimum von 10 Sekunden.",
+    "warnDuplicateTimestamp": "Zeile {line}: \"{title}\" wiederholt den Zeitstempel {ts}.",
+    "warnClampedNegative": "Zeile {line}: \"{title}\" lag nach dem Verschieben vor 00:00 und wurde auf 00:00 gesetzt.",
+    "warnAfterDuration": "Zeile {line}: \"{title}\" ({ts}) beginnt nach dem Ende der Folge.",
+    "parseIssuesHeading": "Übersprungene Zeilen",
+    "issueUnparseable": "Zeile {line}: In \"{raw}\" wurde kein lesbarer Zeitstempel gefunden.",
+    "issueMissingTitle": "Zeile {line}: Zeitstempel erkannt, aber der Titel fehlt (\"{raw}\").",
+    "tableHeading": "Kapitelübersicht",
+    "colIndex": "#",
+    "colTimestamp": "Zeitstempel",
+    "colDuration": "Dauer",
+    "colTitle": "Titel",
+    "durationUnknown": "—"
+  }
+}

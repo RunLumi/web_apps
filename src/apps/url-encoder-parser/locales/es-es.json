@@ -2,7 +2,7 @@
   "name": "Codificador de URL y analizador de parámetros",
   "title": "Codificar y decodificar URL y analizar la query string",
   "summary": "Codifica o decodifica texto con porcentajes y revisa o edita los parámetros de consulta de una URL, todo en local.",
-  "description": "Codifica o decodifica componentes de URL y URI completas, con opción de convertir + en espacio, o divide cualquier URL en partes y edita sus parámetros de consulta directamente en tu navegador.",
+  "description": "Codifica o decodifica URL y URI, con opción de convertir + en espacio, o divide una URL en partes y edita sus parámetros en tu navegador.",
   "keywords": "codificar url decodificar url encoder decoder codificación porcentual encodeURIComponent encodeURI query string parser parámetros url uri online",
   "steps": [
     "Elige Codificar / Decodificar para convertir texto sin formato o cadenas codificadas, o selecciona Analizar y editar URL para revisar una dirección web completa.",

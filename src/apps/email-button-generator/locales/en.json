@@ -2,7 +2,7 @@
   "name": "Email button generator",
   "title": "Email-safe inline CSS button generator with Outlook VML",
   "summary": "Build bulletproof HTML email buttons with inline CSS, Outlook VML and WCAG contrast checks.",
-  "description": "Generate email-safe HTML buttons using table padding, inline CSS and optional Microsoft Outlook VML fallbacks. Customize colors, borders, radius, padding, width and alignment, preview on light or dark backgrounds, check WCAG contrast and copy or download the snippet.",
+  "description": "Create email-safe HTML buttons with inline CSS and Outlook VML fallbacks. Set colors, radius and padding, check WCAG contrast, then copy or download.",
   "keywords": "email html css button generator inline vml outlook newsletter cta bulletproof table",
   "steps": [
     "Start from a preset or enter your button label and target URL (https, http, mailto, tel or #).",

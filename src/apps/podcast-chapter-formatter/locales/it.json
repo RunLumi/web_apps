@@ -1,0 +1,74 @@
+{
+  "name": "Formattatore di capitoli per podcast",
+  "title": "Capitoli per podcast: YouTube, JSON e Podlove",
+  "summary": "Riordina i timestamp dei podcast, spostali per gli spot iniziali, controlla le regole di YouTube ed esporta JSON Podcasting 2.0, XML Podlove o Markdown.",
+  "description": "Incolla timestamp disordinati, spostali dopo gli spot, verifica le regole YouTube ed esporta per YouTube, JSON Podcasting 2.0, Podlove XML o Markdown.",
+  "keywords": "capitoli podcast timestamp minutaggio capitoli youtube convertitore podcasting 2.0 json podlove xml spostare timestamp",
+  "steps": [
+    "Incolla gli appunti dei capitoli con timestamp in qualsiasi formato comune (ad esempio 0:00 Titolo, [01:30] Argomento, (12:45) - Domande, il tempo a fine riga o righe separate da tabulazioni).",
+    "Se vuoi, indica la durata totale dell’episodio, applica uno scostamento positivo o negativo in secondi per gli spot iniziali e scegli ordinamento automatico, gestione dei duplicati o formato HH:MM:SS.",
+    "Correggi gli avvisi di YouTube o di durata mostrati nel pannello, scegli YouTube, JSON, Podlove XML o Markdown e copia o scarica il file finito."
+  ],
+  "example": "Incolla \"[00:00] Anteprima\", \"(02:15) - Tema principale\" e \"Domande - 05:30\", poi applica uno scostamento di +30 secondi per uno spot pre-roll. Lo strumento sposta i capitoli a 00:30, 02:45 e 06:00, segnala che manca 00:00 e, dopo il clic per aggiungere il capitolo 00:00 Introduzione, esporta un testo YouTube pulito (00:00 Introduzione, 00:30 Anteprima, 02:45 Tema principale, 06:00 Domande) e il JSON Podcasting 2.0 con i valori startTime 0, 30, 165 e 360.",
+  "faqs": [
+    {
+      "q": "Perché lo strumento avvisa se manca 00:00 o ci sono meno di 3 capitoli?",
+      "a": "YouTube attiva i capitoli cliccabili solo quando l’elenco dei timestamp inizia da 00:00, contiene almeno 3 capitoli in ordine crescente e ogni capitolo dura almeno 10 secondi."
+    },
+    {
+      "q": "Quando usare i capitoli JSON di Podcasting 2.0 e quando Podlove Simple Chapters XML?",
+      "a": "Usa il JSON Podcasting 2.0 (versione 1.2.0) per i feed RSS moderni con il tag podcast:chapters, che supporta metadati più ricchi e un’analisi più pulita. Usa Podlove Simple Chapters XML (versione 1.2) quando l’hosting, il player o un vecchio feed richiede proprio XML psc:chapters."
+    },
+    {
+      "q": "Come aggiorno i timestamp dopo aver aggiunto o tolto uno spot iniziale?",
+      "a": "Inserisci la durata dello spot nel campo dello scostamento: per esempio +30 per posticipare tutti i capitoli di 30 secondi dopo aver inserito uno spot, oppure -45 per anticiparli dopo aver tagliato l’introduzione. I timestamp che finirebbero sotto zero vengono fissati a 00:00."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Appunti dei capitoli",
+    "clear": "Svuota",
+    "loadExample": "Carica esempio",
+    "placeholder": "[00:00] Benvenuto\n02:15 - Tema principale\nDomande - 12:45",
+    "episodeDurationLabel": "Durata dell’episodio (facoltativa)",
+    "episodeDurationPlaceholder": "es. 42:30 o 01:12:00",
+    "offsetLabel": "Scostamento (secondi)",
+    "offsetHint": "Usa + per posticipare (spot aggiunto) o − per anticipare (introduzione tagliata).",
+    "autoSort": "Ordina i capitoli per timestamp",
+    "dedupeTimestamps": "Rimuovi i timestamp duplicati",
+    "forceHours": "Usa sempre il formato HH:MM:SS",
+    "errorInputLimit": "Il testo supera il limite (massimo 100.000 caratteri o 2.000 righe).",
+    "errorOffsetInvalid": "Inserisci uno scostamento valido tra -86.400 e 86.400 secondi.",
+    "errorDurationInvalid": "Inserisci la durata come MM:SS, HH:MM:SS o in secondi totali.",
+    "outputHeading": "Capitoli formattati",
+    "formatLabel": "Formato di esportazione",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "capitoli",
+    "episodeLengthLabel": "Durata",
+    "dedupedLabel": "duplicati rimossi",
+    "clampedLabel": "capitoli fissati a 00:00",
+    "emptyPrompt": "Incolla a sinistra le righe dei capitoli per analizzarle, verificarle ed esportarle.",
+    "warningsHeading": "Controlli",
+    "warningsAllGood": "Pronto per YouTube e le app di podcast: nessun avviso.",
+    "warnMissingStart": "Il primo capitolo inizia a {ts} invece che a 00:00 (richiesto da YouTube).",
+    "warnOutOfOrder": "Riga {line}: \"{title}\" ({ts}) è elencato dopo un timestamp successivo. YouTube richiede l’ordine crescente; attiva l’ordinamento.",
+    "addZeroChapter": "Aggiungi 00:00 Introduzione",
+    "defaultIntroTitle": "Introduzione",
+    "warnTooFew": "YouTube richiede almeno 3 capitoli (al momento: {count}).",
+    "warnShortChapter": "Il capitolo \"{title}\" ({ts}) dura {duration} s, meno del minimo di 10 secondi.",
+    "warnDuplicateTimestamp": "Riga {line}: \"{title}\" duplica il timestamp {ts}.",
+    "warnClampedNegative": "Riga {line}: \"{title}\" finiva prima di 00:00 ed è stato fissato a 00:00.",
+    "warnAfterDuration": "Riga {line}: \"{title}\" ({ts}) inizia dopo la fine dell’episodio.",
+    "parseIssuesHeading": "Righe saltate",
+    "issueUnparseable": "Riga {line}: impossibile leggere un timestamp in \"{raw}\".",
+    "issueMissingTitle": "Riga {line}: timestamp trovato, ma manca il titolo (\"{raw}\").",
+    "tableHeading": "Dettaglio dei capitoli",
+    "colIndex": "#",
+    "colTimestamp": "Timestamp",
+    "colDuration": "Durata",
+    "colTitle": "Titolo",
+    "durationUnknown": "—"
+  }
+}

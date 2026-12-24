@@ -1,0 +1,55 @@
+{
+  "name": "Calculateur d’entonnoir marketing",
+  "title": "Entonnoir marketing : calculez CPM, CPC, CTR, CPA et ROAS",
+  "summary": "Calculez CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, bénéfice net et ROI sur tout votre tunnel publicitaire.",
+  "description": "Évaluez vos publicités payantes dans le navigateur : dépenses, impressions, clics, conversions et revenus donnent CPM, CTR, CPC, CPA, ROAS, ROI et un CSV.",
+  "keywords": "calculateur entonnoir marketing tunnel de conversion cpm cpc ctr cvr cpa roas roi aov epc indicateurs publicitaires",
+  "steps": [
+    "Saisissez vos dépenses publicitaires totales, puis les impressions, les clics, les conversions et les revenus attribués.",
+    "Consultez le ROAS et le bénéfice net dans la synthèse, puis examinez chaque étape de l’entonnoir, du CPM et du CTR jusqu’au CPA et au ROI.",
+    "Copiez ou téléchargez le tableau des indicateurs de l’entonnoir au format CSV pour le bilan de vos campagnes."
+  ],
+  "example": "Une dépense de 2 500 $ pour 200 000 impressions, 4 000 clics, 120 conversions et 9 600 $ de revenus donne un CPM de 12,50, un CTR de 2,00 %, un CPC de 0,625, un taux de conversion de 3,00 %, un CPA de 20,83, un panier moyen de 80,00, des revenus par clic de 2,40, un ROAS de 3,84×, un bénéfice net de 7 100,00 et un ROI de 284,00 %.",
+  "faqs": [
+    {
+      "q": "Quelle est la différence entre le ROAS et le ROI ?",
+      "a": "Le ROAS (retour sur les dépenses publicitaires) divise le revenu brut attribué par les dépenses publicitaires (par exemple, 9 600 $ / 2 500 $ = 3,84×). Le ROI (retour sur investissement) soustrait d’abord les dépenses et exprime le bénéfice net en pourcentage de celles-ci : (9 600 $ − 2 500 $) / 2 500 $ = 284,00 %."
+    },
+    {
+      "q": "Quel est le lien entre CPM, CPC et CPA dans un tunnel publicitaire payant ?",
+      "a": "Le CPM est votre coût pour 1 000 impressions publicitaires, le CPC votre coût par clic et le CPA votre coût par conversion ou acquisition. Quand le taux de clics (CTR) et le taux de conversion (CVR) progressent, le CPC et le CPA baissent, même si le CPM reste constant."
+    },
+    {
+      "q": "Comment l’EPC et l’AOV aident-ils à diagnostiquer les performances d’une campagne ?",
+      "a": "Les revenus par clic (EPC = revenus / clics) indiquent ce que rapporte chaque visite, à comparer directement au CPC pour vérifier la rentabilité des clics. Le panier moyen (AOV = revenus / conversions) indique si un CPA plus élevé peut être absorbé par des paniers plus importants."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Données de la campagne",
+    "summaryHeading": "Performances de l’entonnoir",
+    "tableHeading": "Tous les indicateurs de l’entonnoir",
+    "spend": "Dépenses publicitaires",
+    "impressions": "Impressions",
+    "clicks": "Clics",
+    "conversions": "Conversions",
+    "revenue": "Revenus",
+    "resetDefaults": "Rétablir les valeurs par défaut",
+    "roasLabel": "Retour sur les dépenses publicitaires (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Indicateur",
+    "value": "Valeur",
+    "cpm": "CPM (coût pour 1 000 impressions)",
+    "ctr": "CTR (taux de clics)",
+    "cpc": "CPC (coût par clic)",
+    "cvr": "CVR (taux de conversion)",
+    "cpa": "CPA (coût par acquisition)",
+    "aov": "AOV (panier moyen)",
+    "epc": "EPC (revenus par clic)",
+    "roas": "ROAS (retour sur les dépenses publicitaires)",
+    "profit": "Bénéfice net",
+    "roi": "ROI (retour sur investissement)",
+    "notApplicable": "N/D",
+    "errorInvalid": "Saisissez des nombres positifs ou nuls jusqu’à 1 000 000 000 000, avec des entiers pour les impressions, les clics et les conversions.",
+    "clicksWarning": "Les clics sont plus nombreux que les impressions : le CTR dépasse donc 100 %. Vérifiez les valeurs saisies."
+  }
+}

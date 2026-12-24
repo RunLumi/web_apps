@@ -3,9 +3,10 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
+import { titleBrandSuffix } from '../src/lib/model.ts';
 
-// src/pages/[...path].astro appends " | Lumi Web Apps" to every app title, so a pack title that
-// already ends with the brand (with any separator) renders the brand twice in the <title> element.
+// src/pages/[...path].astro appends titleBrandSuffix (" | Lumi") to every page title, so a pack
+// title that already ends with the brand (with any separator) renders the brand twice in <title>.
 const DUPLICATE_BRAND = /\s[|—–-]\s*Lumi(?:\s+Web\s+Apps)?\s*$/;
 
 const appsDir = fileURLToPath(new URL('../src/apps/', import.meta.url));
@@ -30,6 +31,7 @@ describe('app titles and the brand suffix the page template adds', () => {
   it('flags a trailing Lumi brand with any separator and keeps Lumi mid-title', () => {
     assert.equal(DUPLICATE_BRAND.test('Focus Timer | Lumi'), true);
     assert.equal(DUPLICATE_BRAND.test('Focus Timer | Lumi Web Apps'), true);
+    assert.equal(DUPLICATE_BRAND.test(`Focus Timer${titleBrandSuffix}`), true);
     assert.equal(DUPLICATE_BRAND.test('401(k) Simulator — Lumi'), true);
     assert.equal(DUPLICATE_BRAND.test('Focus Timer'), false);
     assert.equal(DUPLICATE_BRAND.test('Lumi Colour Picker — Hex & RGB'), false);

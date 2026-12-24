@@ -1,0 +1,64 @@
+{
+  "name": "Codificador de URL e analisador de query string",
+  "title": "Codificar e descodificar URL e analisar parâmetros",
+  "summary": "Codifique ou descodifique texto com codificação percentual e consulte ou altere os parâmetros de um URL no navegador.",
+  "description": "Codifique ou descodifique URL e URI, com opção de + como espaço, ou separe um URL em partes e edite os parâmetros de consulta no seu navegador.",
+  "keywords": "codificar url descodificar url url encode url decode codificação percentual encodeURIComponent encodeURI query string parâmetros do url uri online",
+  "steps": [
+    "Escolha Codificar / Descodificar para converter texto simples ou cadeias codificadas, ou selecione Analisar e editar URL para examinar um endereço web completo.",
+    "Opte por encodeURIComponent para valores de parâmetros ou por encodeURI para endereços completos, e ative a descodificação de + como espaço em consultas de formulário.",
+    "Verifique o resultado descodificado, ou acrescente, altere e elimine parâmetros de consulta, incluindo chaves repetidas, e copie o URL reconstruído."
+  ],
+  "example": "Ao analisar https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview, são separados o protocolo https:, o anfitrião runlumi.app, o caminho /webapps/json-to-csv, o hash #preview e os parâmetros descodificados lang=vi, q=chào bạn, tag=csv. A reconstrução produz ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv.",
+  "faqs": [
+    {
+      "q": "Quando devo usar encodeURIComponent em vez de encodeURI?",
+      "a": "Use encodeURIComponent num único valor de consulta ou segmento de caminho, para que caracteres reservados como &, =, ?, / e # sejam codificados em segurança. Use encodeURI num URL completo quando quiser preservar esses separadores estruturais."
+    },
+    {
+      "q": "Porque é que a descodificação mostra por vezes um erro de sequência mal formada?",
+      "a": "A codificação percentual obriga a que cada % seja seguido de dois algarismos hexadecimais que formem bytes UTF-8 válidos, como %C3%A0 para à. Um sinal % isolado ou uma sequência truncada como %E1%BA não pode ser descodificado em segurança."
+    },
+    {
+      "q": "As chaves de parâmetros repetidas mantêm-se durante a edição?",
+      "a": "Sim. Os parâmetros são guardados numa lista ordenada de pares chave-valor e não num objeto simples, pelo que chaves repetidas como tag=csv&tag=web se mantêm intactas ao consultar, editar e reconstruir o URL."
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "Codificar / Descodificar",
+    "modeParseUrl": "Analisar e editar URL",
+    "inputLabel": "Texto ou URL de entrada",
+    "inputPlaceholder": "Cole texto ou um URL completo (https://...)",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "scopeLabel": "Âmbito da codificação",
+    "scopeComponent": "Componente (encodeURIComponent)",
+    "scopeUri": "URI completo (encodeURI)",
+    "plusAsSpace": "Descodificar + como espaço",
+    "encodedHeading": "Resultado codificado",
+    "decodedHeading": "Resultado descodificado",
+    "partsHeading": "Partes do URL",
+    "partLabel": "Parte",
+    "valueLabel": "Valor",
+    "protocol": "Protocolo",
+    "host": "Anfitrião",
+    "pathname": "Caminho",
+    "hash": "Hash",
+    "none": "(vazio)",
+    "paramsHeading": "Parâmetros de consulta",
+    "paramKeyLabel": "Chave do parâmetro",
+    "paramValueLabel": "Valor do parâmetro",
+    "paramKeyPlaceholder": "chave",
+    "paramValuePlaceholder": "valor",
+    "addParam": "Adicionar parâmetro",
+    "removeParam": "Eliminar",
+    "noParams": "Ainda não existem parâmetros de consulta.",
+    "rebuiltHeading": "URL reconstruído",
+    "charCount": "caracteres",
+    "emptyPrompt": "Cole acima um URL completo ou texto para começar.",
+    "errorLimit": "A entrada excede o limite de 200 000 caracteres.",
+    "errorMalformed": "Codificação percentual mal formada. Verifique se existem sinais % isolados ou sequências UTF-8 incompletas.",
+    "errorInvalidUrl": "URL inválido. Introduza um endereço completo como https://example.com/page?x=1 ou um anfitrião como example.com/page.",
+    "schemeAssumedNote": "Não foi escrito nenhum esquema, por isso foi assumido https:// para analisar este endereço."
+  }
+}

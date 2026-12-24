@@ -1,0 +1,64 @@
+{
+  "name": "URL 编码器与查询解析器",
+  "title": "URL 百分号编码、解码与查询字符串解析器",
+  "summary": "对文本进行百分号编码或解码，并在浏览器中查看或编辑 URL 查询参数。",
+  "description": "对 URL 组成部分和完整 URI 进行编码或解码，或将 URL 拆分为各部分并在浏览器中编辑查询参数。可选择将加号解码为空格。",
+  "keywords": "url 编码器 解码器 百分号编码 percent encoding encodeURIComponent encodeURI 查询字符串 解析器 参数 uri",
+  "steps": [
+    "选择“编码 / 解码”以转换原始文本或百分号编码的字符串，或选择“解析并编辑 URL”以查看完整的网址。",
+    "参数值请选择 encodeURIComponent，完整地址请选择 encodeURI。处理表单式查询时，请开启“将 + 解码为空格”。",
+    "查看解码结果，或添加、编辑和删除查询参数（包括重复的键），然后复制重建后的 URL。"
+  ],
+  "example": "解析 https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview 时，会拆分出协议 https:、主机 runlumi.app、路径 /webapps/json-to-csv、片段 #preview，以及解码后的参数 lang=vi、q=chào bạn、tag=csv。重建结果为 ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv。",
+  "faqs": [
+    {
+      "q": "何时使用 encodeURIComponent，何时使用 encodeURI？",
+      "a": "单个查询值或路径段请使用 encodeURIComponent，这样 &、=、?、/ 和 # 等保留字符都会被安全编码。需要保留这些结构分隔符时，请对完整 URL 使用 encodeURI。"
+    },
+    {
+      "q": "为什么解码有时会提示编码格式错误？",
+      "a": "百分号编码要求每个 % 后面都跟两个十六进制数字，并组成有效的 UTF-8 字节，例如 à 对应 %C3%A0。单独的 % 或被截断的序列（如 %E1%BA）无法被安全解码。"
+    },
+    {
+      "q": "编辑时会保留重复的查询参数键吗？",
+      "a": "会。参数以有序的键值对列表保存，而不是普通对象，因此像 tag=csv&tag=web 这样的重复键在查看、编辑和重建 URL 时都会完整保留。"
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "编码 / 解码",
+    "modeParseUrl": "解析并编辑 URL",
+    "inputLabel": "输入文本或 URL",
+    "inputPlaceholder": "粘贴文本或完整 URL（https://...）",
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "scopeLabel": "编码范围",
+    "scopeComponent": "组件（encodeURIComponent）",
+    "scopeUri": "完整 URI（encodeURI）",
+    "plusAsSpace": "将 + 解码为空格",
+    "encodedHeading": "编码结果",
+    "decodedHeading": "解码结果",
+    "partsHeading": "URL 各部分",
+    "partLabel": "部分",
+    "valueLabel": "值",
+    "protocol": "协议",
+    "host": "主机",
+    "pathname": "路径",
+    "hash": "片段",
+    "none": "（空）",
+    "paramsHeading": "查询参数",
+    "paramKeyLabel": "参数键",
+    "paramValueLabel": "参数值",
+    "paramKeyPlaceholder": "键",
+    "paramValuePlaceholder": "值",
+    "addParam": "添加参数",
+    "removeParam": "删除",
+    "noParams": "暂无查询参数。",
+    "rebuiltHeading": "重建后的 URL",
+    "charCount": "字符",
+    "emptyPrompt": "请在上方粘贴完整的 URL 或文本以开始。",
+    "errorLimit": "输入超过 200,000 个字符的上限。",
+    "errorMalformed": "检测到格式错误的百分号编码。请检查是否有单独的 % 符号或不完整的 UTF-8 序列。",
+    "errorInvalidUrl": "URL 无效。请输入完整地址，例如 https://example.com/page?x=1，或主机地址，例如 example.com/page。",
+    "schemeAssumedNote": "未输入协议，因此已假定使用 https:// 来解析此地址。"
+  }
+}

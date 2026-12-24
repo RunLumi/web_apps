@@ -1,0 +1,44 @@
+{
+  "name": "HTML 标签清除器",
+  "title": "在线去除 HTML 标签：HTML 转纯文本工具",
+  "summary": "去除标签、注释和脚本并解码 HTML 实体，把原始 HTML 代码转换为干净的纯文本。",
+  "description": "粘贴 HTML 代码，去除标签、注释和 script/style/SVG 代码块，保留易读的换行和安全的链接网址，并在浏览器本地解码 HTML 实体。",
+  "keywords": "去除HTML标签 清除HTML代码 HTML转纯文本 HTML实体解码 文本清理",
+  "steps": [
+    "将最多 1,000,000 个字符的 HTML 代码粘贴到输入框中。",
+    "按需开关换行、HTML 注释、移除 script/style/SVG、实体解码和链接网址等选项。",
+    "查看标签数、单词数和字符数，然后复制纯文本或下载文本文件。"
+  ],
+  "example": "启用全部选项后粘贴 \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\"，会移除 10 个标签（包括脚本内容），输出 \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\"（6 个单词，47 个字符）。",
+  "faqs": [
+    {
+      "q": "本工具如何安全处理 script、style 和 SVG 代码块？",
+      "a": "它不会在浏览器 DOM 中执行 HTML，也不依赖容易出错的单标签正则表达式，而是用纯字符状态机解析器扫描代码。启用相应选项后，script、style、noscript 和 svg 的起始标签连同内部代码都会被丢弃。"
+    },
+    {
+      "q": "启用“保留链接网址”后，会保留哪些网址？",
+      "a": "只有安全的 http://、https:// 和 mailto: 链接会以括号形式附加在链接文字之后。javascript:、data: 等不安全或无法跳转的协议会被忽略。"
+    },
+    {
+      "q": "HTML 实体解码是否安全，会不会被二次反转义？",
+      "a": "是安全的。&amp;、&nbsp;、&mdash; 等命名实体以及十进制和十六进制数字字符引用只需一遍即可解码，代理项和无效码点则保持原样。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML 输入",
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "placeholder": "在此粘贴 HTML 代码…",
+    "preserveLineBreaks": "保留换行和列表项目符号",
+    "removeComments": "移除 HTML 注释",
+    "removeScriptsAndStyles": "移除 script、style、noscript 和 SVG 的内容",
+    "decodeEntities": "解码 HTML 实体（&amp;、&nbsp;、&#39;…）",
+    "keepLinkUrls": "在链接文字后保留链接网址",
+    "outputHeading": "干净的纯文本",
+    "tagsRemoved": "个标签已移除",
+    "words": "个单词",
+    "chars": "个字符",
+    "emptyPrompt": "粘贴 HTML 代码即可提取干净的纯文本。",
+    "errorLimit": "输入内容过长（最多 1,000,000 个字符）。"
+  }
+}

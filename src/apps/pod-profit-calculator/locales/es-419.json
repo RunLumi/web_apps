@@ -1,0 +1,68 @@
+{
+  "name": "Calculadora de ganancias POD",
+  "title": "Calculadora de ganancias de impresión bajo demanda (POD)",
+  "summary": "Calcula la ganancia neta por unidad, el margen, el ROI, el precio de equilibrio y los ingresos mensuales de camisetas y merch de impresión bajo demanda.",
+  "description": "Estima en tu navegador la ganancia de camisetas y merch. Compara comisiones de Etsy, Shopify y Amazon Merch, halla el precio de equilibrio y exporta CSV.",
+  "keywords": "impresión bajo demanda calculadora ganancias pod camisetas merch margen etsy shopify amazon merch precio de equilibrio",
+  "steps": [
+    "Elige un preajuste de plataforma (Etsy, Shopify, Amazon Merch o Personalizado) para llenar automáticamente las comisiones típicas de transacción, pago y publicación.",
+    "Ingresa tu precio de venta, el envío que cobras al cliente, el costo base del producto, el costo de producción y envío, el descuento, el costo de anuncios por pedido y las unidades mensuales esperadas.",
+    "Revisa la ganancia neta por unidad, el margen, el ROI, el precio de equilibrio y las proyecciones mensuales, y luego copia o descarga el desglose en CSV."
+  ],
+  "example": "Vender una camiseta en Etsy a $28.00 más $4.99 de envío ($32.99 de ingreso bruto), con un costo base de $11.50, $4.50 de costo de producción y envío, 0% de descuento, comisión de transacción de 6.5% ($2.14), comisión de pago de 3.0% + $0.25 ($1.24), comisión de publicación de $0.20 y $3.50 de costo de anuncios, da un total de $3.58 en comisiones de la plataforma, $23.08 de costo total, $9.91 de ganancia neta por unidad, un margen de ganancia de 30.03%, un ROI de 42.91%, un precio de equilibrio de $17.06 y una ganancia mensual de $990.60 con 100 unidades.",
+  "faqs": [
+    {
+      "q": "¿Cómo se calcula el precio de equilibrio?",
+      "a": "La calculadora resuelve el precio de venta sin descuento y sin envío en el que la ganancia neta es cero, después de considerar el descuento, las comisiones porcentuales de transacción y de pago, las comisiones fijas, el costo base, el costo de producción y envío, y el costo de anuncios por pedido. Si el envío que cobras ya cubre todos los costos y comisiones, el precio de equilibrio es 0.00. Si no, el resultado se redondea hacia arriba al centavo completo, para que ese precio cubra todos los costos y comisiones."
+    },
+    {
+      "q": "¿Qué comisiones de plataforma incluyen los preajustes?",
+      "a": "Etsy llena de forma automática 6.5% de comisión de transacción, 3.0% + 0.25 de procesamiento de pagos y 0.20 de comisión de publicación. Shopify llena 0% de comisión de transacción y 2.9% + 0.30 de procesamiento de pagos. Amazon Merch llena una comisión de plataforma de 15%. Puedes ajustar cualquier campo de comisión directamente si tu plan, tu país o tu nicho usan tarifas distintas."
+    },
+    {
+      "q": "¿Cuál es la diferencia entre margen de ganancia y ROI aquí?",
+      "a": "El margen de ganancia divide la ganancia neta entre el ingreso bruto (lo que te queda de cada dólar que cobras al comprador). El ROI divide la ganancia neta entre el costo total, que incluye el costo base, el costo de producción y envío, las comisiones de la plataforma y los anuncios (tu retorno sobre el dinero gastado para producir y vender el pedido)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Precios y costos",
+    "platformLabel": "Preajuste de comisiones de la plataforma",
+    "presetEtsy": "Etsy",
+    "presetShopify": "Shopify",
+    "presetAmazonMerch": "Amazon Merch",
+    "presetCustom": "Personalizado",
+    "pricingHeading": "Precio del pedido y anuncios",
+    "retailPrice": "Precio de venta",
+    "shippingCharged": "Envío cobrado al cliente",
+    "discountPct": "Descuento (%)",
+    "adCostPerOrder": "Costo de anuncios por pedido",
+    "costsHeading": "Producción y envío",
+    "baseCost": "Costo base del producto",
+    "fulfillmentShipping": "Costo de producción y envío",
+    "feesHeading": "Comisiones de plataforma y pago",
+    "transactionPct": "Comisión de transacción (%)",
+    "paymentPct": "Comisión de pago (%)",
+    "paymentFixed": "Comisión fija de pago",
+    "listingFee": "Comisión de publicación",
+    "monthlyUnits": "Unidades vendidas al mes",
+    "resetDefaults": "Restablecer valores predeterminados",
+    "summaryHeading": "Resumen de ganancias",
+    "netProfitLabel": "Ganancia neta por unidad",
+    "profitMargin": "Margen de ganancia",
+    "roi": "ROI (retorno sobre el costo)",
+    "breakEvenPrice": "Precio de equilibrio",
+    "monthlyRevenue": "Ingreso mensual",
+    "monthlyProfit": "Ganancia mensual",
+    "breakdownHeading": "Desglose por pedido",
+    "metric": "Concepto",
+    "value": "Importe",
+    "discountedPrice": "Precio de venta con descuento",
+    "grossRevenue": "Ingreso bruto por pedido",
+    "transactionFee": "Comisión de transacción",
+    "paymentFee": "Comisión de procesamiento de pago",
+    "totalFees": "Total de comisiones de la plataforma",
+    "totalCost": "Costo total por pedido",
+    "netProfit": "Ganancia neta por unidad",
+    "errorInvalid": "Ingresa números válidos no negativos (precio de venta mayor que 0, porcentajes de 0 a 99 y comisiones de transacción y pago que sumen menos de 100%)."
+  }
+}

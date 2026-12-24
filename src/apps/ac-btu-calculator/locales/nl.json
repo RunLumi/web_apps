@@ -1,0 +1,78 @@
+{
+  "name": "BTU-calculator voor airco",
+  "title": "Airco vermogen berekenen: BTU en kW per kamergrootte",
+  "summary": "Bereken welk koelvermogen een airco nodig heeft op basis van de ENERGY STAR-richtlijnen voor vloeroppervlak, plus plafondhoogte, zon, aantal personen, warmte in de keuken en isolatie.",
+  "description": "Hoeveel BTU heeft een raam-, split- of mobiele airco nodig? Vul meters of feet in voor BTU/h, een standaard toestelmaat, kW, koelton en HP (circa).",
+  "keywords": "airco berekenen btu airco vermogen per m2 koelvermogen berekenen kamer kw hoeveel btu nodig split airco mobiele airco",
+  "steps": [
+    "Kies Imperiaal (ft) of Metrisch (m) en vul de lengte, breedte en plafondhoogte van de kamer en het gebruikelijke aantal personen in.",
+    "Kies hoeveel zon de kamer krijgt en hoe goed muren en ramen geïsoleerd zijn, en vink de keukenoptie aan als er regelmatig wordt gekookt.",
+    "Bekijk de aanbevolen standaardmaat, vergelijk de exacte BTU/h, kW, koelton en HP, en controleer de opbouw van de correcties of kopieer het overzicht."
+  ],
+  "example": "Voor een kamer van 15 ft × 20 ft (300 ft² / 27,9 m²) met een standaard plafondhoogte van 8 ft, gemiddelde zon, 2 personen, geen keuken en gemiddelde isolatie: het ENERGY STAR-basisvermogen is 7.000 BTU/h met 0 BTU aan correcties, dus de exacte koellast is 7.000 BTU/h (2,05 kW, 0,58 koelton, ~0,78 HP). Afgerond naar boven op de eerstvolgende standaardmaat wordt een airco van 8.000 BTU/h aanbevolen.",
+  "faqs": [
+    {
+      "q": "Waarom moet ik naar boven afronden op een standaardmaat?",
+      "a": "Fabrikanten maken airco’s voor woningen in vaste stappen, zoals 6.000, 8.000, 9.000, 12.000 en 18.000 BTU/h. Iets naar boven afronden zorgt ervoor dat het toestel ook op warme zomerdagen comfortabel koelt zonder continu te draaien, terwijl je sterke overdimensionering vermijdt, waardoor de kamer klam kan blijven."
+    },
+    {
+      "q": "Hoe verhouden BTU/h, kW, koelton en HP zich tot elkaar?",
+      "a": "1 kW koelvermogen is 3.412,14 BTU/h en 1 koelton is 12.000 BTU/h. In veel landen worden airco’s voor woningen ook in HP (paardenkracht) verkocht, waarbij 1 HP wordt benaderd als 9.000 BTU/h (dus 1,5 HP ≈ 12.000–13.500 BTU/h en 2 HP ≈ 18.000 BTU/h)."
+    },
+    {
+      "q": "Waarom heeft een keuken 4.000 BTU/h extra nodig?",
+      "a": "Ovens, kookplaten, koelkasten en vaatwassers geven langdurig warmte en vocht af die in een gewone slaapkamer of woonkamer niet ontstaan. Volgens de ENERGY STAR-richtlijn houdt 4.000 BTU/h extra de keuken ook tijdens het koken comfortabel."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Gegevens van de kamer",
+    "unitsLabel": "Eenhedenstelsel",
+    "unitsImperial": "Imperiaal (ft)",
+    "unitsMetric": "Metrisch (m)",
+    "lengthLabel": "Kamerlengte",
+    "widthLabel": "Kamerbreedte",
+    "ceilingHeightLabel": "Plafondhoogte",
+    "occupantsLabel": "Aantal personen",
+    "sunLabel": "Zoninstraling",
+    "sunShaded": "Veel schaduw (-10%)",
+    "sunAverage": "Gemiddelde zon (0%)",
+    "sunSunny": "Zeer zonnig (+10%)",
+    "insulationLabel": "Isolatiekwaliteit",
+    "insulationGood": "Goede isolatie (-5%)",
+    "insulationAverage": "Gemiddelde isolatie (0%)",
+    "insulationPoor": "Slechte isolatie (+15%)",
+    "kitchenLabel": "De kamer is een keuken (+4.000 BTU)",
+    "resetDefaults": "Standaardwaarden herstellen",
+    "resultsHeading": "Geschat vermogen",
+    "recommendedLabel": "Aanbevolen aircovermogen",
+    "standardSizeNote": "Naar boven afgerond op de eerstvolgende standaardcapaciteit",
+    "roomAreaLabel": "Kameroppervlak",
+    "exactBtuLabel": "Berekende koellast",
+    "kwCoolingLabel": "Koelvermogen (kW)",
+    "tonsCoolingLabel": "Koelton",
+    "hpApproxLabel": "Paardenkracht bij benadering (HP)",
+    "breakdownHeading": "Opbouw van de BTU-correcties",
+    "colFactor": "Factor",
+    "colAdjustment": "Effect in BTU",
+    "rowBaseBtu": "Basisvermogen (kameroppervlak)",
+    "rowHeightAdj": "Correctie plafondhoogte",
+    "rowSunAdj": "Correctie zoninstraling",
+    "rowOccupantsAdj": "Extra personen (meer dan 2)",
+    "rowKitchenAdj": "Warmtelast keuken",
+    "rowInsulationAdj": "Correctie isolatie",
+    "rowTotalBtu": "Totale berekende koellast",
+    "rowRecommendedBtu": "Eerstvolgende standaardairco",
+    "ceilingNoteStandard": "Standaard (≤ 8 ft / 2,44 m)",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "ft²",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "ton",
+    "unitHp": "HP",
+    "summaryTitle": "Overzicht BTU-berekening airco",
+    "copySummaryLabel": "Overzicht kopiëren",
+    "errorInvalid": "Voer geldige positieve afmetingen in (lengte en breedte tot 1.000, plafondhoogte tot 100) en een geheel aantal personen van 1 tot en met 500."
+  }
+}

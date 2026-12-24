@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   INITIAL_CONFIG,
@@ -6,9 +7,13 @@ import {
   computeArcSizePercent,
   computeButtonHeight,
   contrastRatio,
+  errorDescribes,
   escapeHtml,
+  estimateVmlWidth,
+  estimateLabelLines,
   evaluateContrast,
   generateEmailButton,
+  invalidFields,
   normalizeHexColor,
   validateUrl,
 } from '../src/apps/email-button-generator/button.ts';
@@ -59,6 +64,30 @@ describe('email-button-generator pure logic', () => {
     assert.equal(validateUrl('/relative/path'), null);
     assert.equal(validateUrl(''), null);
     assert.equal(validateUrl('https://'), null);
+  });
+
+  it('requires an address on both sides of @ in mailto links', () => {
+    for (const url of [
+      'mailto:a@b',
+      'mailto:hello@example.com?subject=Hi',
+      'mailto:a@x.com,b@y.com',
+      'mailto:?to=hello@example.com',
+    ]) {
+      assert.equal(validateUrl(url), url);
+    }
+    for (const url of ['mailto:@', 'mailto:a@', 'mailto:@example.com', 'mailto:a@?subject=Hi']) {
+      assert.equal(validateUrl(url), null, url);
+    }
+    assert.deepEqual(generateEmailButton({ ...INITIAL_CONFIG, url: 'mailto:@' }), {
+      ok: false,
+      error: 'invalidUrl',
+    });
+    const quoted = generateEmailButton({
+      ...INITIAL_CONFIG,
+      url: 'mailto:a@example.com?subject="<x>"',
+    });
+    assert.ok(quoted.ok);
+    assert.ok(quoted.html.includes('href="mailto:a@example.com?subject=&quot;&lt;x&gt;&quot;"'));
   });
 
   it('escapes HTML entities in labels and URLs', () => {
@@ -203,4 +232,119 @@ describe('email-button-generator pure logic', () => {
     const badRadius = generateEmailButton({ ...INITIAL_CONFIG, borderRadius: 120 });
     assert.deepEqual(badRadius, { ok: false, error: 'invalidRadius' });
   });
+
+  it('widens the Outlook VML shape for full-width and emoji labels', () => {
+    const width = (label: string) => estimateVmlWidth({ ...INITIAL_CONFIG, label });
+    // 12 full-width characters at 16 px plus 28 px padding on each side.
+    assert.equal(width('無料トライアルを開始する'), 248);
+    assert.equal(width('🎉🎉🎉🎉🎉'), 136);
+    assert.equal(width('Get started'), 165);
+    assert.equal(width('始'), 120);
+    assert.equal(width('始'.repeat(120)), 600);
+    const result = generateEmailButton({ ...INITIAL_CONFIG, label: '無料トライアルを開始する' });
+    assert.ok(result.ok && result.html.includes('width:248px;'));
+  });
+
+  it('makes the Outlook shape taller when the label wraps', () => {
+    const narrow = { ...INITIAL_CONFIG, widthMode: 'fixed' as const, fixedWidth: 120 };
+    // 120 px minus 28 px padding on each side leaves 64 px: "Get" and "started" split.
+    assert.equal(estimateLabelLines(narrow, 120), 2);
+    const wrapped = generateEmailButton(narrow);
+    assert.ok(wrapped.ok && wrapped.html.includes('height:66px;'));
+    // One line at automatic width, also for full-width text and at the 600 px limit.
+    for (const label of ['Get started', '無料トライアルを開始する', 'a'.repeat(57)]) {
+      const config = { ...INITIAL_CONFIG, label };
+      assert.equal(estimateLabelLines(config, estimateVmlWidth(config)), 1, label);
+    }
+    // Longer than 600 px: full-width text and a word with no spaces both wrap.
+    for (const label of ['始'.repeat(120), 'a'.repeat(120)]) {
+      const result = generateEmailButton({ ...INITIAL_CONFIG, label });
+      assert.ok(result.ok && result.metrics.buttonHeight > 47, label);
+    }
+    // An invalid label still returns the error instead of a shape.
+    assert.deepEqual(generateEmailButton({ ...narrow, label: ' ' }), {
+      ok: false,
+      error: 'emptyLabel',
+    });
+  });
+
+  it('bases VML arcsize on the shorter side of the button', () => {
+    const tall = {
+      ...INITIAL_CONFIG,
+      label: 'OK',
+      widthMode: 'fixed' as const,
+      fixedWidth: 80,
+      paddingX: 8,
+      paddingY: 40,
+      borderRadius: 20,
+    };
+    const result = generateEmailButton(tall);
+    // 99 px tall and 80 px wide: a 20 px radius is 25% of the width.
+    assert.ok(result.ok && result.metrics.buttonHeight === 99);
+    assert.ok(result.ok && result.html.includes('arcsize="25%"'));
+    const round = generateEmailButton({ ...tall, borderRadius: 60 });
+    assert.ok(round.ok && round.metrics.arcSizePercent === 50);
+    assert.deepEqual(generateEmailButton({ ...tall, borderRadius: 61 }), {
+      ok: false,
+      error: 'invalidRadius',
+    });
+  });
+
+  it('accepts apostrophes in links and escapes them, but not quotes or brackets', () => {
+    for (const url of ["https://example.com/o'brien?a=1&b=2", "#what's-new"]) {
+      assert.equal(validateUrl(url), url);
+    }
+    const result = generateEmailButton({ ...INITIAL_CONFIG, url: "https://example.com/o'brien" });
+    assert.ok(result.ok && result.html.includes('href="https://example.com/o&#39;brien"'));
+    for (const url of ['https://example.com/"x', 'https://example.com/<x>', '#"x', "javascript:'x'"]) {
+      assert.equal(validateUrl(url), null, url);
+    }
+  });
+
+  it('does not round a contrast ratio up onto a threshold it misses', () => {
+    const near = evaluateContrast('#0051c7', '#ffffff');
+    assert.equal(near.level, 'aa');
+    assert.equal(near.formatted, '6.99:1');
+    assert.equal(near.ratio, 6.99);
+    assert.equal(evaluateContrast('#000000', '#ffffff').formatted, '21.00:1');
+    assert.equal(evaluateContrast('#ffffff', '#2563eb').formatted, '5.17:1');
+  });
+
+  it('ties the shown error message only to the fields it is about', () => {
+    assert.ok(errorDescribes('emptyLabel', 'label'));
+    assert.ok(errorDescribes('invalidUrl', 'url'));
+    assert.ok(errorDescribes('invalidColor', 'borderColor'));
+    assert.ok(!errorDescribes('emptyLabel', 'textColor'));
+    assert.ok(!errorDescribes('invalidUrl', 'bgColor'));
+    assert.ok(!errorDescribes('invalidColor', 'url'));
+  });
+
+  it('names each typed field that fails validation', () => {
+    assert.deepEqual(invalidFields(INITIAL_CONFIG), []);
+    assert.deepEqual(invalidFields({ ...INITIAL_CONFIG, label: 'a'.repeat(120) }), []);
+    assert.deepEqual(invalidFields({ ...INITIAL_CONFIG, label: 'a'.repeat(121) }), ['label']);
+    assert.deepEqual(
+      invalidFields({ ...INITIAL_CONFIG, url: 'javascript:alert(1)', textColor: '#12' }),
+      ['url', 'textColor'],
+    );
+    assert.deepEqual(invalidFields({ ...INITIAL_CONFIG, bgColor: '"><x', borderColor: '' }), [
+      'bgColor',
+      'borderColor',
+    ]);
+  });
+});
+
+it('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/email-button-generator/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(
+      title.length > 0 && title.length <= 60,
+      file + ' title has ' + title.length + ' characters',
+    );
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      file + ' description has ' + description.length + ' characters',
+    );
+  }
 });

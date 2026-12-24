@@ -1,3 +1,6 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+import { numberSeparators, parseLocalizedNumber } from '../../lib/i18n/numbers.ts';
+
 export type PlatformPreset = 'etsy' | 'shopify' | 'amazon-merch' | 'custom';
 
 export type FeePreset = {
@@ -66,7 +69,7 @@ export type PodResult = {
   totalCost: number;
   netProfit: number;
   profitMarginPct: number;
-  roiPct: number;
+  roiPct: number | null;
   breakEvenPrice: number;
   monthlyUnits: number;
   monthlyRevenue: number;
@@ -81,35 +84,47 @@ function isValidPct(value: number): boolean {
   return Number.isFinite(value) && value >= 0 && value <= MAX_PCT_VALUE;
 }
 
+// Rounds a money amount up to a whole cent. A break-even price must not be rounded down,
+// or the price shown would still lose money. Float noise is removed before rounding up.
+export function roundUpToCent(value: number): number {
+  const cents = Math.ceil(Number((value * 100).toPrecision(12)));
+  return cents === 0 ? 0 : cents / 100;
+}
+
+// Reads a typed field with the page locale's separators, so "4,99" works where the comma is the
+// decimal mark. Empty or non-numeric text gives NaN, which calculatePod rejects.
+export function parsePodField(raw: string, locale?: string): number {
+  return parseLocalizedNumber(raw, locale) ?? Number.NaN;
+}
+
+// Writes a default value into a field with the locale's decimal mark and no grouping.
+export function formatPodField(value: number, locale?: string): string {
+  const text = String(value);
+  return numberSeparators(locale).decimal === ',' ? text.replace('.', ',') : text;
+}
+
+// The fields that stop a calculation. Both fee rates are listed when only their sum is too high.
+export function invalidPodFields(input: PodInput): Array<keyof PodInput> {
+  const invalid = (Object.keys(input) as Array<keyof PodInput>).filter((key) => {
+    if (key === 'retailPrice') return !isValidMoney(input[key]) || input[key] === 0;
+    return key.endsWith('Pct') ? !isValidPct(input[key]) : !isValidMoney(input[key]);
+  });
+  if (
+    invalid.length === 0 &&
+    (input.transactionPct + input.paymentPct) / 100 >= 1
+  ) {
+    return ['transactionPct', 'paymentPct'];
+  }
+  return invalid;
+}
+
 export function calculatePod(input: PodInput): PodResult | null {
-  if (!Number.isFinite(input.retailPrice) || input.retailPrice <= 0 || input.retailPrice > MAX_POD_VALUE) {
-    return null;
-  }
-  if (
-    !isValidMoney(input.shippingCharged) ||
-    !isValidMoney(input.baseCost) ||
-    !isValidMoney(input.fulfillmentShipping) ||
-    !isValidMoney(input.paymentFixed) ||
-    !isValidMoney(input.listingFee) ||
-    !isValidMoney(input.adCostPerOrder) ||
-    !isValidMoney(input.monthlyUnits)
-  ) {
-    return null;
-  }
-  if (
-    !isValidPct(input.discountPct) ||
-    !isValidPct(input.transactionPct) ||
-    !isValidPct(input.paymentPct)
-  ) {
+  if (invalidPodFields(input).length > 0) {
     return null;
   }
 
   const feeRate = (input.transactionPct + input.paymentPct) / 100;
   const discountRate = input.discountPct / 100;
-  if (feeRate >= 1 || discountRate >= 1) {
-    return null;
-  }
-
   const discountedPrice = input.retailPrice * (1 - discountRate);
   const discountAmount = input.retailPrice - discountedPrice;
   const grossRevenue = discountedPrice + input.shippingCharged;
@@ -120,9 +135,14 @@ export function calculatePod(input: PodInput): PodResult | null {
   const totalFees = transactionFee + paymentFee + listingFee;
 
   const totalCost = input.baseCost + input.fulfillmentShipping + totalFees + input.adCostPerOrder;
-  const netProfit = grossRevenue - totalCost;
+  // Money that cancels exactly can leave float noise such as -1.8e-15, which would show as "-0.00".
+  // The tolerance is far below a cent, so a real loss keeps its sign.
+  const difference = grossRevenue - totalCost;
+  const netProfit =
+    Math.abs(difference) <= Math.max(grossRevenue, totalCost) * Number.EPSILON * 8 ? 0 : difference;
   const profitMarginPct = grossRevenue > 0 ? (netProfit / grossRevenue) * 100 : 0;
-  const roiPct = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+  // ROI has no value without cost. Null lets the UI show a dash instead of a misleading 0%.
+  const roiPct = totalCost > 0 ? (netProfit / totalCost) * 100 : null;
 
   const fixedCosts =
     input.baseCost + input.fulfillmentShipping + input.paymentFixed + listingFee + input.adCostPerOrder;
@@ -154,18 +174,25 @@ export function calculatePod(input: PodInput): PodResult | null {
   };
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+function escapeCsvCell(value: string, delimiter: string): string {
+  if (value.includes(delimiter) || /["\r\n]/.test(value)) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
 }
 
-export function buildPodCsv(result: PodResult, labels: Record<string, string>): string {
+export function buildPodCsv(
+  result: PodResult,
+  labels: Record<string, string>,
+  { delimiter, decimal }: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
   const header = [
-    escapeCsvCell(labels.metric ?? 'Metric'),
-    escapeCsvCell(labels.value ?? 'Value'),
-  ].join(',');
+    escapeCsvCell(labels.metric ?? 'Metric', delimiter),
+    escapeCsvCell(labels.value ?? 'Value', delimiter),
+  ].join(delimiter);
+
+  const breakEven = roundUpToCent(result.breakEvenPrice).toFixed(2);
+  const roi = result.roiPct === null ? '' : result.roiPct.toFixed(2);
 
   const rows: Array<[string, string]> = [
     [labels.grossRevenue ?? 'Gross revenue per order', result.grossRevenue.toFixed(2)],
@@ -180,12 +207,15 @@ export function buildPodCsv(result: PodResult, labels: Record<string, string>): 
     [labels.totalCost ?? 'Total cost per order', result.totalCost.toFixed(2)],
     [labels.netProfit ?? 'Net profit per unit', result.netProfit.toFixed(2)],
     [labels.profitMargin ?? 'Profit margin (%)', result.profitMarginPct.toFixed(2)],
-    [labels.roi ?? 'ROI (%)', result.roiPct.toFixed(2)],
-    [labels.breakEvenPrice ?? 'Break-even retail price', result.breakEvenPrice.toFixed(2)],
+    [labels.roi ?? 'ROI (%)', roi],
+    [labels.breakEvenPrice ?? 'Break-even retail price', breakEven],
     [labels.monthlyUnits ?? 'Monthly units', String(result.monthlyUnits)],
     [labels.monthlyRevenue ?? 'Monthly revenue', result.monthlyRevenue.toFixed(2)],
     [labels.monthlyProfit ?? 'Monthly net profit', result.monthlyProfit.toFixed(2)],
   ];
 
-  return [header, ...rows.map(([label, val]) => `${escapeCsvCell(label)},${val}`)].join('\n');
+  const lines = rows.map(([label, val]) =>
+    [escapeCsvCell(label, delimiter), val.replace('.', decimal)].join(delimiter),
+  );
+  return [header, ...lines].join('\n');
 }

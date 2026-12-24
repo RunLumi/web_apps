@@ -1,0 +1,68 @@
+{
+  "name": "POD-winstcalculator",
+  "title": "Winstcalculator voor print-on-demand shirts en merch",
+  "summary": "Bereken de nettowinst per stuk, winstmarge, ROI, break-evenverkoopprijs en maandinkomsten voor print-on-demand kleding en merch.",
+  "description": "Bereken winst op print-on-demand shirts en merch in je browser. Vergelijk Etsy, Shopify, Amazon Merch of eigen kosten. Met break-evenprijs en CSV-export.",
+  "keywords": "print on demand winst berekenen pod calculator t-shirts verkopen marge etsy kosten shopify amazon merch break-even prijs",
+  "steps": [
+    "Kies een platform (Etsy, Shopify, Amazon Merch of Aangepast) om gebruikelijke transactie-, betaal- en plaatsingskosten automatisch in te vullen.",
+    "Vul je verkoopprijs, de in rekening gebrachte verzendkosten, de inkoopprijs van het product, de verzendkosten van de fulfilment, de korting, de advertentiekosten per bestelling en de verwachte verkoop per maand in.",
+    "Bekijk de nettowinst per stuk, winstmarge, ROI, break-evenverkoopprijs en maandprognose, en kopieer of download daarna het CSV-overzicht."
+  ],
+  "example": "Stel dat je op Etsy een T-shirt verkoopt voor $ 28,00 plus $ 4,99 verzendkosten ($ 32,99 bruto-omzet), met $ 11,50 inkoopprijs, $ 4,50 fulfilmentverzending, 0% korting, 6,5% transactiekosten ($ 2,14), 3,0% + $ 0,25 betaalkosten ($ 1,24), $ 0,20 plaatsingskosten en $ 3,50 advertentiekosten. Dat geeft $ 3,58 aan totale platformkosten, $ 23,08 totale kosten, $ 9,91 nettowinst per stuk, een winstmarge van 30,03%, een ROI van 42,91%, een break-evenverkoopprijs van $ 17,06 en $ 990,60 maandwinst bij 100 stuks.",
+  "faqs": [
+    {
+      "q": "Hoe wordt de break-evenverkoopprijs berekend?",
+      "a": "De calculator zoekt de verkoopprijs vóór korting en zonder verzendkosten waarbij de nettowinst precies nul is, rekening houdend met korting, procentuele transactie- en betaalkosten, vaste betaal- en plaatsingskosten, inkoopprijs, fulfilmentverzending en advertentiekosten per bestelling. Als de in rekening gebrachte verzendkosten al alle kosten dekken, is de break-evenverkoopprijs 0,00. Anders wordt het resultaat naar boven afgerond op hele centen, zodat die prijs alle kosten dekt."
+    },
+    {
+      "q": "Welke platformkosten zitten in de voorinstellingen?",
+      "a": "Etsy vult 6,5% transactiekosten, 3,0% + 0,25 betaalkosten en 0,20 plaatsingskosten in. Shopify vult 0% transactiekosten en 2,9% + 0,30 betaalkosten in. Amazon Merch vult 15% platformkosten in. Je kunt elk kostenveld zelf aanpassen als jouw abonnement, land of niche andere tarieven hanteert."
+    },
+    {
+      "q": "Wat is hier het verschil tussen winstmarge en ROI?",
+      "a": "De winstmarge is de nettowinst gedeeld door de bruto-omzet (wat je overhoudt van elk bedrag dat de koper betaalt). ROI is de nettowinst gedeeld door de totale kosten, inclusief inkoopprijs, fulfilment, platformkosten en advertenties (je rendement op het geld dat je uitgeeft om de bestelling te maken en te verkopen)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Prijzen en kosten",
+    "platformLabel": "Voorinstelling platformkosten",
+    "presetEtsy": "Etsy",
+    "presetShopify": "Shopify",
+    "presetAmazonMerch": "Amazon Merch",
+    "presetCustom": "Aangepast",
+    "pricingHeading": "Verkoopprijs en advertenties",
+    "retailPrice": "Verkoopprijs",
+    "shippingCharged": "Verzendkosten voor de klant",
+    "discountPct": "Korting (%)",
+    "adCostPerOrder": "Advertentiekosten per bestelling",
+    "costsHeading": "Productie en fulfilment",
+    "baseCost": "Inkoopprijs product",
+    "fulfillmentShipping": "Verzendkosten fulfilment",
+    "feesHeading": "Platform- en betaalkosten",
+    "transactionPct": "Transactiekosten (%)",
+    "paymentPct": "Betaalkosten (%)",
+    "paymentFixed": "Vaste betaalkosten",
+    "listingFee": "Plaatsingskosten",
+    "monthlyUnits": "Verkochte stuks per maand",
+    "resetDefaults": "Standaardwaarden herstellen",
+    "summaryHeading": "Winstoverzicht",
+    "netProfitLabel": "Nettowinst per stuk",
+    "profitMargin": "Winstmarge",
+    "roi": "ROI (rendement op kosten)",
+    "breakEvenPrice": "Break-evenverkoopprijs",
+    "monthlyRevenue": "Omzet per maand",
+    "monthlyProfit": "Nettowinst per maand",
+    "breakdownHeading": "Uitsplitsing per bestelling",
+    "metric": "Onderdeel",
+    "value": "Bedrag",
+    "discountedPrice": "Verkoopprijs na korting",
+    "grossRevenue": "Bruto-omzet per bestelling",
+    "transactionFee": "Transactiekosten",
+    "paymentFee": "Betalingsverwerkingskosten",
+    "totalFees": "Totale platformkosten",
+    "totalCost": "Totale kosten per bestelling",
+    "netProfit": "Nettowinst per stuk",
+    "errorInvalid": "Voer geldige, niet-negatieve getallen in (verkoopprijs boven 0, percentages van 0 tot 99 en transactie- plus betaalkosten samen onder 100%)."
+  }
+}

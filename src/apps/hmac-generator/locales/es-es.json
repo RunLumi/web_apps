@@ -1,0 +1,59 @@
+{
+  "name": "Generador y comprobador de firmas HMAC",
+  "title": "Generador y comprobador de firmas HMAC SHA-256 online",
+  "summary": "Genera y comprueba firmas HMAC en Hex, Base64 o Base64URL en tu propio navegador con Web Crypto.",
+  "description": "Calcula y comprueba firmas HMAC SHA-256, SHA-512, SHA-384 y SHA-1 para webhooks y API. Tu clave y tu mensaje nunca se envían ni se guardan.",
+  "keywords": "generador hmac comprobar firma hmac sha256 sha512 firma webhook clave secreta web crypto",
+  "steps": [
+    "Escribe o pega el mensaje (hasta 1.000.000 bytes UTF-8) y la clave secreta (oculta de forma predeterminada y nunca se guarda).",
+    "Elige el algoritmo hash (SHA-256, SHA-512, SHA-384 o el antiguo SHA-1) y la codificación de salida (Hex, Base64 o Base64URL).",
+    "Copia la firma HMAC calculada o pega una firma esperada para comprobar en tiempo constante si coincide."
+  ],
+  "example": "Con el vector de prueba habitual «The quick brown fox jumps over the lazy dog», la clave secreta «key», el algoritmo SHA-256 y el formato Hex se obtiene f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 caracteres hexadecimales).",
+  "faqs": [
+    {
+      "q": "¿Qué es HMAC y cómo se usa para validar webhooks?",
+      "a": "HMAC (código de autenticación de mensajes basado en hash) combina una función hash criptográfica como SHA-256 con una clave secreta compartida. Las API y los proveedores de webhooks firman el contenido de cada solicitud para que el receptor pueda recalcular la firma y confirmar su autenticidad e integridad."
+    },
+    {
+      "q": "¿Se guardan o se envían mi clave secreta y mi mensaje?",
+      "a": "No. Las firmas se calculan únicamente en memoria con la Web Crypto API nativa del navegador (crypto.subtle). Ni la clave ni el mensaje se escriben en la URL, localStorage o cookies, ni se transmiten por la red."
+    },
+    {
+      "q": "¿Qué algoritmo y formato debo usar, y por qué SHA-1 aparece como obsoleto?",
+      "a": "Usa SHA-256 o SHA-512 en API y webhooks actuales, con Hex para X-Hub-Signature-256 y las firmas de Slack y Stripe, Base64 para los webhooks de Shopify y Base64URL para JWT. SHA-1 se incluye solo para comprobar sistemas antiguos y no se recomienda en integraciones nuevas."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Datos y configuración",
+    "clear": "Limpiar",
+    "loadExample": "Cargar ejemplo",
+    "messageLabel": "Mensaje / contenido",
+    "messagePlaceholder": "Pega el contenido de un webhook, una cadena de API o un mensaje…",
+    "secretLabel": "Clave secreta",
+    "secretPlaceholder": "Escribe tu clave secreta HMAC…",
+    "showSecret": "Mostrar",
+    "hideSecret": "Ocultar",
+    "algorithmLabel": "Algoritmo hash",
+    "algoSha256": "SHA-256 (recomendado)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (antiguo / obsoleto)",
+    "sha1Warning": "SHA-1 está obsoleto para nuevas integraciones de seguridad; usa SHA-256 o SHA-512 salvo que necesites comprobar sistemas antiguos.",
+    "formatLabel": "Formato de salida",
+    "formatHex": "Hex (minúsculas)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (sin relleno)",
+    "verifyLabel": "Comprobar con una firma (opcional)",
+    "verifyPlaceholder": "Pega la firma esperada para compararla…",
+    "outputHeading": "Firma HMAC",
+    "verifyMatch": "La firma coincide (comprobada en tiempo constante)",
+    "verifyMismatch": "La firma no coincide",
+    "errorEmptySecret": "Escribe una clave secreta para calcular la firma HMAC.",
+    "errorLimit": "La entrada supera el límite (máximo 1.000.000 bytes UTF-8 para el mensaje o 65.536 bytes para la clave secreta).",
+    "errorUnsupported": "La Web Crypto API (crypto.subtle) no está disponible en este contexto del navegador.",
+    "bitsUnit": "bits",
+    "charsUnit": "caracteres",
+    "privacyNote": "Se calcula en tu navegador con la Web Crypto API. Tu clave secreta y tu mensaje nunca se envían por la red, se guardan ni se añaden a la URL."
+  }
+}

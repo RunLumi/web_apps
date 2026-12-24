@@ -2,7 +2,7 @@
   "name": "JSON to TypeScript & Zod",
   "title": "JSON to TypeScript Interface, Type & Zod Schema Generator",
   "summary": "Generate clean TypeScript interfaces, type aliases, or Zod schemas from sample JSON payloads.",
-  "description": "Paste a JSON object or array to infer TypeScript interfaces, type aliases, or Zod validation schemas with optional/nullable array merging, ISO date detection, and safe key quoting directly in your browser.",
+  "description": "Turn JSON into TypeScript interfaces, types or Zod schemas, with optional and nullable fields, ISO dates and safe key names. Runs in your browser.",
   "keywords": "json to typescript interface generator zod schema codegen infer types optional nullable api payload",
   "steps": [
     "Paste a JSON payload (up to 500 KB) or load one of the built-in API presets.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Is my JSON payload uploaded anywhere?",
-      "a": "No. Parsing, type inference, and code generation run entirely inside your browser tab with zero network requests and no browser storage. Your sample API payloads never leave your device."
+      "a": "No. Your JSON is parsed, analyzed, and turned into code in your browser tab. It is never sent to a server or saved to browser storage, so your sample API payloads stay on your device."
     }
   ],
   "ui": {

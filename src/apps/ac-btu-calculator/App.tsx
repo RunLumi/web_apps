@@ -1,14 +1,17 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   calculateBtu,
+  convertDimension,
   DEFAULT_BTU_INPUT,
-  MAX_CEILING_HEIGHT,
-  MAX_DIMENSION,
+  invalidBtuFields,
   MAX_OCCUPANTS,
   METERS_PER_FOOT,
+  parseDimension,
+  type DecimalSeparator,
+  type BtuField,
   type BtuInput,
   type Insulation,
   type SunExposure,
@@ -43,19 +46,12 @@ function parseField(raw: string): number {
   return raw.trim() === '' ? Number.NaN : Number(raw);
 }
 
-function convertDimension(raw: string, factor: number): string {
-  const num = parseField(raw);
-  if (!Number.isFinite(num) || num <= 0) return raw;
-  const converted = Math.round(num * factor * 100) / 100;
-  return String(converted > 0 ? converted : num * factor);
-}
-
-function toBtuInput(form: FormState): BtuInput {
+function toBtuInput(form: FormState, decimal: DecimalSeparator): BtuInput {
   return {
     units: form.units,
-    length: parseField(form.length),
-    width: parseField(form.width),
-    ceilingHeight: parseField(form.ceilingHeight),
+    length: parseDimension(form.length, decimal),
+    width: parseDimension(form.width, decimal),
+    ceilingHeight: parseDimension(form.ceilingHeight, decimal),
     sun: form.sun,
     occupants: parseField(form.occupants),
     isKitchen: form.isKitchen,
@@ -65,6 +61,8 @@ function toBtuInput(form: FormState): BtuInput {
 
 export default function App({ lang, ui, common }: AppProps) {
   const [form, setForm] = useState<FormState>(() => toFormState(DEFAULT_BTU_INPUT));
+  const errorId = useId();
+  const decimal: DecimalSeparator = formatNumber(lang, 1.5).includes(',') ? ',' : '.';
 
   const setUnits = (nextUnits: UnitSystem) => {
     setForm((prev) => {
@@ -73,9 +71,9 @@ export default function App({ lang, ui, common }: AppProps) {
       return {
         ...prev,
         units: nextUnits,
-        length: convertDimension(prev.length, factor),
-        width: convertDimension(prev.width, factor),
-        ceilingHeight: convertDimension(prev.ceilingHeight, factor),
+        length: convertDimension(prev.length, factor, decimal),
+        width: convertDimension(prev.width, factor, decimal),
+        ceilingHeight: convertDimension(prev.ceilingHeight, factor, decimal),
       };
     });
   };
@@ -84,7 +82,13 @@ export default function App({ lang, ui, common }: AppProps) {
     setForm(toFormState(DEFAULT_BTU_INPUT));
   };
 
-  const result = calculateBtu(toBtuInput(form));
+  const input = toBtuInput(form, decimal);
+  const result = calculateBtu(input);
+  const invalidFields = invalidBtuFields(input);
+  const fieldState = (field: BtuField) => ({
+    'aria-invalid': invalidFields.includes(field),
+    'aria-describedby': invalidFields.includes(field) ? errorId : undefined,
+  });
   const lenUnit = form.units === 'imperial' ? ui.unitFt : ui.unitM;
 
   const fmtInt = (value: number) =>
@@ -144,10 +148,9 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {`${ui.lengthLabel} (${lenUnit})`}
             <input
-              type="number"
-              min={0.01}
-              max={MAX_DIMENSION}
-              step="any"
+              type="text"
+              inputMode="decimal"
+              {...fieldState('length')}
               value={form.length}
               onChange={(e) => setForm((prev) => ({ ...prev, length: e.target.value }))}
             />
@@ -155,10 +158,9 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {`${ui.widthLabel} (${lenUnit})`}
             <input
-              type="number"
-              min={0.01}
-              max={MAX_DIMENSION}
-              step="any"
+              type="text"
+              inputMode="decimal"
+              {...fieldState('width')}
               value={form.width}
               onChange={(e) => setForm((prev) => ({ ...prev, width: e.target.value }))}
             />
@@ -169,10 +171,9 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {`${ui.ceilingHeightLabel} (${lenUnit})`}
             <input
-              type="number"
-              min={0.01}
-              max={MAX_CEILING_HEIGHT}
-              step="any"
+              type="text"
+              inputMode="decimal"
+              {...fieldState('ceilingHeight')}
               value={form.ceilingHeight}
               onChange={(e) => setForm((prev) => ({ ...prev, ceilingHeight: e.target.value }))}
             />
@@ -184,6 +185,7 @@ export default function App({ lang, ui, common }: AppProps) {
               min={1}
               max={MAX_OCCUPANTS}
               step={1}
+              {...fieldState('occupants')}
               value={form.occupants}
               onChange={(e) => setForm((prev) => ({ ...prev, occupants: e.target.value }))}
             />
@@ -238,10 +240,10 @@ export default function App({ lang, ui, common }: AppProps) {
         <h2>{ui.resultsHeading}</h2>
 
         {result ? (
-          <div className="stack" aria-live="polite">
+          <div className="stack">
             <div className="stack">
               <span>{ui.recommendedLabel}</span>
-              <span className="stat" dir="ltr">
+              <span className="stat" dir="ltr" aria-live="polite">
                 {`${fmtInt(result.recommendedBtu)} ${ui.unitBtu}`}
               </span>
               <span className="meta">{ui.standardSizeNote}</span>
@@ -277,8 +279,8 @@ export default function App({ lang, ui, common }: AppProps) {
               <table>
                 <thead>
                   <tr>
-                    <th>{ui.colFactor}</th>
-                    <th>{ui.colAdjustment}</th>
+                    <th scope="col">{ui.colFactor}</th>
+                    <th scope="col">{ui.colAdjustment}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -337,7 +339,9 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
           </div>
         ) : (
-          <p role="alert">{ui.errorInvalid}</p>
+          <p role="alert" id={errorId}>
+            {ui.errorInvalid}
+          </p>
         )}
       </div>
     </div>

@@ -76,7 +76,8 @@ export function formatExpression(terms: readonly DiceTerm[]): string {
 }
 
 export function parseDiceNotation(expr: string): DiceTerm[] | null {
-  const trimmed = expr.trim();
+  // The copy and the breakdown print the typographic minus sign (U+2212); read it as "-".
+  const trimmed = expr.replace(/\u2212/g, '-').trim();
   if (!trimmed || !ALLOWED_CHARS_RE.test(trimmed)) {
     return null;
   }
@@ -150,7 +151,8 @@ export function parseDiceNotation(expr: string): DiceTerm[] | null {
     cursor = end;
   }
 
-  return terms.length > 0 ? terms : null;
+  // A roll needs at least one die: a bare modifier such as "5" is not dice notation.
+  return terms.some((term) => 'count' in term) ? terms : null;
 }
 
 /**

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   MAX_INPUT_CHARS,
@@ -227,5 +228,77 @@ describe('podcast-chapter-formatter', () => {
     assert.throws(() => processChapters('a'.repeat(MAX_INPUT_CHARS + 1)));
     assert.throws(() => processChapters('00:00 A', { offsetSeconds: 999_999 }));
     assert.throws(() => processChapters('00:00 A', { episodeDuration: 'bad' }));
+  });
+
+  it('warns about descending timestamps when sorting is off', () => {
+    const input = ['00:00 Intro', '05:00 Second', '02:00 Third'].join('\n');
+    const unsorted = processChapters(input, { autoSort: false });
+    const found = unsorted.warnings.filter((w) => w.code === 'out-of-order');
+    assert.equal(found.length, 1);
+    assert.equal(found[0].lineNumber, 3);
+    assert.equal(found[0].timestamp, '02:00');
+
+    assert.ok(!processChapters(input).warnings.some((w) => w.code === 'out-of-order'));
+    // Equal timestamps are reported as duplicates, not as out of order.
+    const equal = processChapters('00:00 A\n01:00 B\n01:00 C', { autoSort: false });
+    assert.ok(!equal.warnings.some((w) => w.code === 'out-of-order'));
+  });
+
+  it('treats a sub-second first timestamp as 00:00 but still flags 00:01', () => {
+    const codes = (first: string) =>
+      processChapters([`${first} A`, '01:00 B', '02:00 C'].join('\n')).warnings.map((w) => w.code);
+    assert.ok(!codes('00:00.500').includes('missing-start'));
+    assert.ok(!codes('00:00.999').includes('missing-start'));
+    assert.ok(codes('00:01').includes('missing-start'));
+  });
+
+  it('keeps every locale title and description within search limits', () => {
+    const dir = new URL('../src/apps/podcast-chapter-formatter/locales/', import.meta.url);
+    const files = readdirSync(dir).filter((file) => file.endsWith('.json'));
+    assert.ok(files.length >= 6);
+    for (const file of files) {
+      const pack = JSON.parse(readFileSync(new URL(file, dir), 'utf8')) as {
+        title: string;
+        description: string;
+      };
+      assert.ok(pack.title.length > 0 && pack.title.length <= 60, `${file} title`);
+      assert.ok(pack.description.length > 0 && pack.description.length <= 155, `${file} description`);
+    }
+  });
+});
+
+describe('podcast-chapter-formatter CJK input punctuation', () => {
+  const read = (input: string) => {
+    const result = processChapters(input);
+    assert.deepEqual(result.parseIssues, []);
+    return result.chapters.map((c) => [c.startTime, c.title]);
+  };
+
+  it('reads full-width colons in timestamps and as separators', () => {
+    assert.deepEqual(read('00：00 开场\n02：15：主要话题\n问答：05：30\n01：02：03 尾声'), [
+      [0, '开场'],
+      [135, '主要话题'],
+      [330, '问答'],
+      [3723, '尾声'],
+    ]);
+    assert.equal(parseDurationInput('42：30'), 2550);
+    assert.equal(parseDurationInput('42：99'), 'invalid');
+  });
+
+  it('reads full-width brackets and titles written right after a bracket', () => {
+    assert.deepEqual(read('【00:00】开场\n（02:15）主要话题\n[05:30]Q&A\n问答（06:00）'), [
+      [0, '开场'],
+      [135, '主要话题'],
+      [330, 'Q&A'],
+      [360, '问答'],
+    ]);
+  });
+
+  it('still rejects a bare timestamp glued to text and a bracket with no title', () => {
+    const result = processChapters('1:30pm call\n【00:10】');
+    assert.deepEqual(
+      result.parseIssues.map((issue) => issue.reason),
+      ['unparseable', 'missing-title'],
+    );
   });
 });

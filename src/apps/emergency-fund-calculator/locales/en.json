@@ -2,7 +2,7 @@
   "name": "Emergency fund calculator",
   "title": "Emergency fund target & savings timeline calculator",
   "summary": "Total your monthly essential expenses, set a 3–12 month runway goal, and map when you will reach it with optional monthly compounding interest.",
-  "description": "Calculate your emergency fund target from itemized living costs and project your savings timeline in your browser. Compare 3, 6, 9, or 12 month goals, factor in high-yield APY compounding, track coverage milestones, and copy a plain-text summary—no account required.",
+  "description": "Calculate your emergency fund target from living costs and see when you will reach 3, 6, 9 or 12 months of savings, with optional interest. No account.",
   "keywords": "emergency fund calculator rainy day fund savings timeline runway months essential expenses hysa apy compounding",
   "steps": [
     "Enter your monthly essential expenses across housing, utilities, groceries, transportation, insurance, minimum debt payments, and other must-pay costs.",

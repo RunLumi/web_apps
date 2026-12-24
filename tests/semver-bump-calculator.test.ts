@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   DEFAULT_COMMITS,
@@ -10,6 +11,7 @@ import {
   calculateSemVerBump,
   formatSemVer,
   parseCommits,
+  invalidField,
   parseSemVer,
 } from '../src/apps/semver-bump-calculator/semver.ts';
 
@@ -328,5 +330,97 @@ describe('unrecognized commits and input bounds', () => {
       assert.equal(pre1.nextFormatted, '0.4.0');
       assert.equal(pre1.effectiveBump, 'minor');
     }
+  });
+});
+
+describe('stable release from a prerelease', () => {
+  const next = (version: string, commits: string) => {
+    const res = calculateSemVerBump(version, commits);
+    assert.equal(res.ok, true);
+    return res.ok ? res.nextFormatted : '';
+  };
+
+  it('finalizes a prerelease that already covers the bump', () => {
+    assert.equal(next('1.4.2-alpha.1', 'fix: a'), '1.4.2');
+    assert.equal(next('1.5.0-beta.1', 'feat: a'), '1.5.0');
+    assert.equal(next('2.0.0-rc.0', 'feat!: a'), '2.0.0');
+  });
+
+  it('still bumps when the commits outgrow the prerelease', () => {
+    assert.equal(next('1.4.2-alpha.1', 'feat: a'), '1.5.0');
+    assert.equal(next('1.5.0-beta.1', 'feat!: a'), '2.0.0');
+  });
+});
+
+describe('commits that require no release', () => {
+  it('keeps build metadata and offers no changelog or tag', () => {
+    for (const prerelease of ['', 'beta'] as const) {
+      const res = calculateSemVerBump('1.4.2+build.7', 'docs: a', { prerelease });
+      assert.equal(res.ok, true);
+      if (!res.ok) return;
+      assert.equal(res.nextFormatted, '1.4.2+build.7');
+      assert.equal(res.changelog, '');
+      assert.equal(res.gitTagCommand, '');
+    }
+  });
+
+  it('drops build metadata once a commit does require a release', () => {
+    const res = calculateSemVerBump('1.4.2+build.7', 'fix: a');
+    assert.equal(res.ok && res.nextFormatted, '1.4.3');
+  });
+
+  it('still reports an invalid version with build metadata', () => {
+    assert.deepEqual(calculateSemVerBump('1.4.2+', 'docs: a'), {
+      ok: false,
+      error: 'invalid-version',
+    });
+  });
+});
+
+describe('privacy note', () => {
+  it('limits the claim to the input, since every page loads analytics', () => {
+    const file = new URL('../src/apps/semver-bump-calculator/locales/en.json', import.meta.url);
+    const note = (JSON.parse(readFileSync(file, 'utf8')) as { ui: { privacyNote: string } }).ui
+      .privacyNote;
+    assert.match(note, /never sent or stored/);
+    assert.doesNotMatch(note, /zero network|locally/);
+  });
+});
+
+describe('line limit boundary', () => {
+  const lines = Array.from({ length: MAX_COMMIT_LINES }, () => 'fix: a').join('\n');
+
+  it('accepts the maximum number of lines followed by a final line break', () => {
+    for (const eol of ['\n', '\r\n', '\r']) {
+      assert.equal(calculateSemVerBump('1.0.0', `${lines}${eol}`).ok, true, JSON.stringify(eol));
+    }
+  });
+
+  it('still rejects one line more, including a trailing blank line', () => {
+    for (const extra of ['\nfix: b', '\nfix: b\n', '\n\n']) {
+      assert.deepEqual(calculateSemVerBump('1.0.0', `${lines}${extra}`), {
+        ok: false,
+        error: 'too-many-lines',
+      });
+    }
+  });
+});
+
+describe('invalid input field', () => {
+  it('points each error code at the field that caused it', () => {
+    assert.equal(invalidField('empty-version'), 'version');
+    assert.equal(invalidField('version-too-long'), 'version');
+    assert.equal(invalidField('invalid-version'), 'version');
+    assert.equal(invalidField('commits-too-long'), 'commits');
+    assert.equal(invalidField('too-many-lines'), 'commits');
+  });
+
+  it('is wired to both inputs', () => {
+    const app = readFileSync(
+      new URL('../src/apps/semver-bump-calculator/App.tsx', import.meta.url),
+      'utf8',
+    );
+    assert.match(app, /aria-invalid=\{badField === 'version'\}/);
+    assert.match(app, /aria-invalid=\{badField === 'commits'\}/);
   });
 });

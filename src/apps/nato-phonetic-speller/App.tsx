@@ -6,6 +6,7 @@ import {
   NATO_DIGITS,
   NATO_LETTERS,
   NATO_REFERENCE,
+  carryOverInput,
   decodeNato,
   encodeNato,
   type DecodedToken,
@@ -42,24 +43,12 @@ export default function App({ lang, ui, common }: AppProps) {
   const switchMode = (nextMode: Mode) => {
     if (nextMode === mode) return;
     setMode(nextMode);
-    if (nextMode === 'decode') {
-      if (input === DEFAULT_ENCODE) {
-        setInput(DEFAULT_DECODE);
-      } else if (input.trim()) {
-        try {
-          setInput(encodeNato(input, { useRadioDigits, separator: 'space' }).output);
-        } catch {
-          setInput(DEFAULT_DECODE);
-        }
-      }
-    } else if (input === DEFAULT_DECODE) {
+    if (nextMode === 'decode' && input === DEFAULT_ENCODE) {
+      setInput(DEFAULT_DECODE);
+    } else if (nextMode === 'encode' && input === DEFAULT_DECODE) {
       setInput(DEFAULT_ENCODE);
     } else if (input.trim()) {
-      try {
-        setInput(decodeNato(input).text);
-      } catch {
-        setInput(DEFAULT_ENCODE);
-      }
+      setInput(carryOverInput(input, nextMode, useRadioDigits));
     }
   };
 
@@ -93,6 +82,8 @@ export default function App({ lang, ui, common }: AppProps) {
   const primaryOutput =
     mode === 'encode' ? encoded.result?.output ?? '' : decoded.result?.text ?? '';
   const morseOutput = mode === 'encode' ? encoded.result?.morseOutput ?? '' : '';
+  const unknownItems =
+    mode === 'encode' ? (encoded.result?.unknownChars ?? []) : (decoded.result?.unknownTokens ?? []);
 
   const totalBreakdownItems =
     mode === 'encode'
@@ -273,34 +264,34 @@ export default function App({ lang, ui, common }: AppProps) {
             ) : mode === 'encode' && encoded.result ? (
               <div className="row" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
                 <div className="stat">
-                  <strong>{formatNumber(lang, encoded.result.charCount)}</strong>{' '}
-                  <span className="meta">{ui.charactersLabel}</span>
+                  <span className="meta">{ui.charactersLabel}:</span>{' '}
+                  <strong>{formatNumber(lang, encoded.result.charCount)}</strong>
                 </div>
                 <div className="stat">
-                  <strong>{formatNumber(lang, encoded.result.wordCount)}</strong>{' '}
-                  <span className="meta">{ui.wordsLabel}</span>
+                  <span className="meta">{ui.wordsLabel}:</span>{' '}
+                  <strong>{formatNumber(lang, encoded.result.wordCount)}</strong>
                 </div>
                 {encoded.result.unknownCount > 0 && (
                   <div className="stat">
-                    <strong>{formatNumber(lang, encoded.result.unknownCount)}</strong>{' '}
-                    <span className="meta">{ui.unknownLabel}</span>
+                    <span className="meta">{ui.unknownLabel}:</span>{' '}
+                    <strong>{formatNumber(lang, encoded.result.unknownCount)}</strong>
                   </div>
                 )}
               </div>
             ) : mode === 'decode' && decoded.result ? (
               <div className="row" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
                 <div className="stat">
-                  <strong>{formatNumber(lang, decoded.result.recognizedCount)}</strong>{' '}
-                  <span className="meta">{ui.tokensLabel}</span>
+                  <span className="meta">{ui.tokensLabel}:</span>{' '}
+                  <strong>{formatNumber(lang, decoded.result.recognizedCount)}</strong>
                 </div>
                 <div className="stat">
-                  <strong>{formatNumber(lang, decoded.result.groups.length)}</strong>{' '}
-                  <span className="meta">{ui.wordsLabel}</span>
+                  <span className="meta">{ui.wordsLabel}:</span>{' '}
+                  <strong>{formatNumber(lang, decoded.result.groups.length)}</strong>
                 </div>
                 {decoded.result.unknownTokens.length > 0 && (
                   <div className="stat">
-                    <strong>{formatNumber(lang, decoded.result.unknownTokens.length)}</strong>{' '}
-                    <span className="meta">{ui.unknownLabel}</span>
+                    <span className="meta">{ui.unknownLabel}:</span>{' '}
+                    <strong>{formatNumber(lang, decoded.result.unknownTokens.length)}</strong>
                   </div>
                 )}
               </div>
@@ -351,15 +342,12 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
           )}
 
-          {mode === 'decode' &&
-            !hasError &&
-            decoded.result &&
-            decoded.result.unknownTokens.length > 0 && (
-              <p role="alert" className="meta" style={{ margin: 0 }}>
-                {ui.unknownWarning}{' '}
-                <strong dir="ltr">{decoded.result.unknownTokens.join(', ')}</strong>
-              </p>
-            )}
+          {!hasError && unknownItems.length > 0 && (
+            <p role="alert" className="meta" style={{ margin: 0, overflowWrap: 'anywhere' }}>
+              {ui.unknownWarning}{' '}
+              <strong dir="ltr">{unknownItems.join(mode === 'encode' ? ' ' : ', ')}</strong>
+            </p>
+          )}
 
           {!hasError && totalBreakdownItems > 0 && (
             <div className="stack">

@@ -1,0 +1,59 @@
+{
+  "name": "Traduttore Braille visivo e alfabeto Braille",
+  "title": "Traduttore Braille online (UEB grado 1) e alfabeto A–Z",
+  "summary": "Converti le lettere A–Z, le cifre e dieci segni di punteggiatura in Unified English Braille (UEB) di grado 1, riconverti il Braille in testo ed esplora ogni punto in rilievo.",
+  "description": "Traduttore Braille UEB grado 1 gratis, con celle a punti e alfabeto A–Z. Ciò che scrivi non viene mai inviato, salvato o aggiunto all'URL.",
+  "keywords": "traduttore braille online convertire testo in braille alfabeto braille punti ueb grado 1 unicode decodificare accessibilità",
+  "steps": [
+    "Scegli la modalità Testo → Braille o Braille → Testo, poi incolla o scrivi fino a 50.000 caratteri.",
+    "Nella modalità Testo → Braille, attiva o disattiva il segno di maiuscola (⠠) per decidere se le lettere maiuscole ricevono il prefisso del punto 6.",
+    "Esamina una per una le celle interattive 2×3 con i punti in rilievo, consulta l'alfabeto A–Z qui sotto, quindi copia il risultato o scaricalo come file di testo."
+  ],
+  "example": "Convertendo «Hello 2026» con il segno di maiuscola attivo si ottiene «⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋» (11 celle Braille): il segno di maiuscola ⠠ (punto 6) precede la H e il segnanumero ⠼ (punti 3, 4, 5, 6) introduce le cifre 2, 0, 2, 6.",
+  "faqs": [
+    {
+      "q": "Che cos'è lo Unified English Braille (UEB) di grado 1?",
+      "a": "Il grado 1 (Braille integrale, non contratto) assegna a ogni lettera e cifra una cella a 6 punti, senza contrazioni delle parole. È il codice per l'inglese, non il Braille italiano. Lo strumento converte anche dieci segni di punteggiatura; ogni altro carattere, comprese le lettere accentate, resta invariato. Ogni maiuscola ha il proprio ⠠; gli indicatori di maiuscolo per parole e brani (⠠⠠, ⠠⠠⠠) non sono supportati. È ideale per imparare l'alfabeto, etichettare oggetti e verificare gli esatti simboli Braille Unicode."
+    },
+    {
+      "q": "Perché i numeri iniziano con ⠼ e riutilizzano le lettere a–j?",
+      "a": "Il Braille a sei punti ha 64 combinazioni possibili, quindi le cifre 1–9 e 0 usano le stesse celle delle lettere a–j. Il segnanumero ⠼ (punti 3, 4, 5, 6) passa alla lettura delle cifre. Un punto o una virgola mantengono questa modalità (3.5 è ⠼⠉⠲⠑); uno spazio o qualsiasi altro carattere la chiude."
+    },
+    {
+      "q": "Come funziona la formula Unicode dei punti Braille?",
+      "a": "Unicode assegna ai simboli Braille l'intervallo da U+2800 a U+28FF. Partendo da 0x2800, ogni punto in rilievo d aggiunge il bit (1 << (d − 1)): il punto 1 aggiunge 1, il punto 2 aggiunge 2, il punto 3 aggiunge 4, il punto 4 aggiunge 8, il punto 5 aggiunge 16 e il punto 6 aggiunge 32."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modalità di traduzione",
+    "modeTextToBraille": "Testo → Braille",
+    "modeBrailleToText": "Braille → Testo",
+    "inputHeading": "Testo da convertire",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "placeholderText": "Scrivi testo, numeri o punteggiatura…",
+    "placeholderBraille": "Incolla caratteri Braille Unicode (es. ⠠⠓⠑⠇⠇⠕)…",
+    "markCapitals": "Segnala le lettere maiuscole (⠠)",
+    "outputHeading": "Risultato",
+    "cellsLabel": "celle Braille",
+    "charactersLabel": "caratteri",
+    "emptyPrompt": "Scrivi un testo o incolla del Braille da convertire.",
+    "errorLimit": "Il testo inserito è troppo lungo (massimo 50.000 caratteri).",
+    "unsupportedNote": "Caratteri non convertibili, lasciati invariati: {n}",
+    "legendHeading": "Scomposizione visiva dei punti",
+    "legendHint": "Passa il puntatore su una cella o selezionala con la tastiera per vedere i numeri dei punti in rilievo.",
+    "legendTruncated": "Visualizzate le prime",
+    "legendOf": "di",
+    "legendCells": "celle.",
+    "dotsLabel": "Punti",
+    "noDots": "nessuno",
+    "indicatorCapital": "Maiuscola",
+    "indicatorNumber": "Numero",
+    "indicatorLetter": "Lettera",
+    "indicatorSpace": "Spazio",
+    "indicatorNewline": "A capo",
+    "selectedCell": "Cella selezionata",
+    "chartHeading": "Alfabeto Braille A–Z (grado 1)",
+    "chartHint": "Ogni scheda mostra la lettera, il carattere Braille Unicode, lo schema 2×3 dei punti in rilievo e i numeri dei punti."
+  }
+}

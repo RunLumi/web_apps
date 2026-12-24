@@ -1,0 +1,44 @@
+{
+  "name": "Removedor de tags HTML",
+  "title": "Remover tags HTML e extrair texto puro online",
+  "summary": "Transforme código HTML bruto em texto limpo removendo tags, comentários e scripts e decodificando entidades HTML.",
+  "description": "Cole o código HTML para remover tags, comentários e blocos script, style e SVG, manter quebras de linha e links seguros e decodificar entidades localmente.",
+  "keywords": "remover tags HTML tirar código HTML converter HTML em texto puro decodificar entidades HTML limpar texto",
+  "steps": [
+    "Cole até 1.000.000 de caracteres de código HTML na caixa de entrada.",
+    "Ative ou desative as opções de quebras de linha, comentários HTML, remoção de script, style e SVG, decodificação de entidades e URLs dos links.",
+    "Confira a contagem de tags, palavras e caracteres e depois copie ou baixe o arquivo de texto puro."
+  ],
+  "example": "Colar \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" com todas as opções ativadas remove 10 tags (incluindo o conteúdo do script) e gera \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 palavras, 47 caracteres).",
+  "faqs": [
+    {
+      "q": "Como esta ferramenta trata blocos script, style e SVG com segurança?",
+      "a": "Em vez de executar o HTML no DOM do navegador ou depender de expressões regulares frágeis para tags isoladas, ela analisa o código com uma máquina de estados que o lê caractere por caractere. Com a opção ativada, os blocos script, style, noscript e svg são descartados junto com o código interno."
+    },
+    {
+      "q": "Quais URLs são mantidas quando a opção de manter os links está ativada?",
+      "a": "Apenas links seguros http://, https:// e mailto: são acrescentados entre parênteses depois do texto do link. Protocolos inseguros ou não navegáveis, como javascript: ou data:, são ignorados."
+    },
+    {
+      "q": "As entidades HTML são decodificadas com segurança, sem decodificação dupla?",
+      "a": "Sim. Entidades nomeadas como &amp;, &nbsp; e &mdash;, além de referências numéricas decimais e hexadecimais, são decodificadas em uma única passagem, e pontos de código substitutos (surrogates) ou inválidos são ignorados."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Entrada de HTML",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "placeholder": "Cole o código HTML aqui…",
+    "preserveLineBreaks": "Preservar quebras de linha e marcadores de lista",
+    "removeComments": "Remover comentários HTML",
+    "removeScriptsAndStyles": "Remover o conteúdo de script, style, noscript e SVG",
+    "decodeEntities": "Decodificar entidades HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Manter a URL depois do texto do link",
+    "outputHeading": "Texto puro e limpo",
+    "tagsRemoved": "tag(s) removida(s)",
+    "words": "palavra(s)",
+    "chars": "caractere(s)",
+    "emptyPrompt": "Cole um código HTML para extrair o texto puro.",
+    "errorLimit": "O texto é longo demais (máximo de 1.000.000 de caracteres)."
+  }
+}

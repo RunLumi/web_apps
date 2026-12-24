@@ -1,0 +1,59 @@
+{
+  "name": "Tradutor visual de Braille e alfabeto Braille",
+  "title": "Tradutor de Braille online (UEB grau 1) e alfabeto A–Z",
+  "summary": "Converta as letras A–Z, algarismos e dez sinais de pontuação para o Braille Inglês Unificado (UEB) grau 1, transforme Braille de volta em texto e veja cada ponto em relevo.",
+  "description": "Tradutor de Braille UEB grau 1 grátis, com celas de pontos e alfabeto A–Z. O que você digita nunca é enviado, salvo nem adicionado à URL.",
+  "keywords": "tradutor braille online converter texto em braille alfabeto braille pontos ueb grau 1 unicode decodificar acessibilidade",
+  "steps": [
+    "Escolha o modo Texto → Braille ou Braille → Texto e cole ou digite até 50.000 caracteres.",
+    "No modo Texto → Braille, ative ou desative o sinal de maiúscula (⠠) para definir se as letras maiúsculas recebem o prefixo do ponto 6.",
+    "Examine cela por cela os pontos em relevo na grade interativa 2×3, consulte o alfabeto A–Z abaixo e depois copie o resultado ou baixe-o como arquivo de texto."
+  ],
+  "example": "Ao converter “Hello 2026” com o sinal de maiúscula ativado, o resultado é “⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋” (11 celas Braille): o sinal de maiúscula ⠠ (ponto 6) vem antes do H, e o sinal de número ⠼ (pontos 3, 4, 5, 6) introduz os algarismos 2, 0, 2, 6.",
+  "faqs": [
+    {
+      "q": "O que é o Braille Inglês Unificado (UEB) grau 1?",
+      "a": "O grau 1 (Braille integral, sem contrações) representa cada letra e cada algarismo em uma cela de 6 pontos, sem abreviar palavras. Este é o código do inglês, e não o Braille da língua portuguesa. A ferramenta também converte dez sinais de pontuação; qualquer outro caractere, inclusive letras acentuadas, é mantido como está. Cada maiúscula recebe o próprio ⠠; os indicadores de palavra e de trecho em maiúsculas (⠠⠠, ⠠⠠⠠) não são suportados. É ideal para aprender o alfabeto, etiquetar objetos e conferir os padrões exatos de Braille Unicode."
+    },
+    {
+      "q": "Por que os números começam com ⠼ e repetem as letras a–j?",
+      "a": "O Braille de seis pontos tem 64 combinações possíveis, por isso os algarismos 1–9 e 0 usam as mesmas celas das letras a–j. O sinal de número ⠼ (pontos 3, 4, 5, 6) passa a leitura para algarismos. Um ponto final ou uma vírgula mantém esse modo (3.5 é ⠼⠉⠲⠑); um espaço ou qualquer outro caractere o encerra."
+    },
+    {
+      "q": "Como funciona a fórmula Unicode dos pontos Braille?",
+      "a": "O Unicode reserva os padrões Braille de U+2800 a U+28FF. A partir de 0x2800, cada ponto em relevo d soma o bit (1 << (d − 1)): o ponto 1 soma 1, o ponto 2 soma 2, o ponto 3 soma 4, o ponto 4 soma 8, o ponto 5 soma 16 e o ponto 6 soma 32."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de tradução",
+    "modeTextToBraille": "Texto → Braille",
+    "modeBrailleToText": "Braille → Texto",
+    "inputHeading": "Entrada",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "placeholderText": "Digite texto, números ou pontuação…",
+    "placeholderBraille": "Cole caracteres Braille Unicode (ex.: ⠠⠓⠑⠇⠇⠕)…",
+    "markCapitals": "Indicar letras maiúsculas (⠠)",
+    "outputHeading": "Resultado",
+    "cellsLabel": "celas Braille",
+    "charactersLabel": "caracteres",
+    "emptyPrompt": "Digite um texto ou cole Braille para converter.",
+    "errorLimit": "A entrada é longa demais (máximo de 50.000 caracteres).",
+    "unsupportedNote": "Caracteres sem conversão, mantidos como estão: {n}",
+    "legendHeading": "Detalhamento visual dos pontos",
+    "legendHint": "Passe o mouse ou coloque o foco em uma cela para ver os números dos pontos em relevo.",
+    "legendTruncated": "Exibindo as primeiras",
+    "legendOf": "de",
+    "legendCells": "celas.",
+    "dotsLabel": "Pontos",
+    "noDots": "nenhum",
+    "indicatorCapital": "Maiúscula",
+    "indicatorNumber": "Número",
+    "indicatorLetter": "Letra",
+    "indicatorSpace": "Espaço",
+    "indicatorNewline": "Quebra de linha",
+    "selectedCell": "Cela selecionada",
+    "chartHeading": "Alfabeto Braille A–Z (grau 1)",
+    "chartHint": "Cada cartão mostra a letra, o caractere Braille Unicode, o padrão 2×3 de pontos em relevo e a numeração de cada ponto."
+  }
+}

@@ -134,9 +134,10 @@ function roundTo(value: number, decimals: number): number {
   return Math.round(value * factor) / factor;
 }
 
-export function formatConvertedInputValue(value: number, from: UnitSystem, to: UnitSystem, decimals = 2): string {
+// Significant digits, not decimal places: small inputs stay above zero. A round trip can still change the seventh digit.
+export function formatConvertedInputValue(value: number, from: UnitSystem, to: UnitSystem): string {
   if (!Number.isFinite(value)) return '';
-  return String(roundTo(convertLengthOrSpeed(value, from, to), decimals));
+  return String(Number(convertLengthOrSpeed(value, from, to).toPrecision(7)));
 }
 
 type CoreKinematics = {

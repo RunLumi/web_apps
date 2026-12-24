@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {
   buildFunnelCsv,
   calculateFunnel,
+  clicksExceedImpressions,
   DEFAULT_FUNNEL_INPUT,
+  invalidFunnelFields,
   MAX_FUNNEL_VALUE,
   type FunnelInput,
 } from '../src/apps/marketing-funnel-calculator/funnel.ts';
@@ -146,6 +148,15 @@ test('returns null for negative, fractional counts, NaN, Infinity, or out-of-bou
   }
 });
 
+test('flags clicks above impressions only for valid inputs, and still calculates the metrics', () => {
+  const impossible: FunnelInput = { ...DEFAULT_FUNNEL_INPUT, impressions: 1000, clicks: 1500 };
+  assert.equal(clicksExceedImpressions(impossible), true);
+  assert.notEqual(calculateFunnel(impossible), null);
+  assert.equal(clicksExceedImpressions({ ...impossible, clicks: 1000 }), false);
+  assert.equal(clicksExceedImpressions(DEFAULT_FUNNEL_INPUT), false);
+  assert.equal(clicksExceedImpressions({ ...impossible, clicks: 1500.5 }), false);
+});
+
 test('buildFunnelCsv produces RFC-4180 CSV with escaping and N/A handling', () => {
   const defaultMetrics = calculateFunnel(DEFAULT_FUNNEL_INPUT);
   assert.notEqual(defaultMetrics, null);
@@ -190,4 +201,53 @@ test('buildFunnelCsv produces RFC-4180 CSV with escaping and N/A handling', () =
   const zeroLines = csvZero.split('\r\n');
   assert(zeroLines.includes('CPM,N/A'));
   assert(zeroLines.includes('ROAS,N/A'));
+});
+
+test('buildFunnelCsv follows the locale layout: semicolons and decimal commas', () => {
+  const metrics = calculateFunnel(DEFAULT_FUNNEL_INPUT);
+  assert.ok(metrics);
+  const layout = { delimiter: ';', decimal: ',' } as const;
+  const lines = buildFunnelCsv(DEFAULT_FUNNEL_INPUT, metrics, {}, layout).split('\r\n');
+  assert.equal(lines[0], 'Metric;Value');
+  assert.equal(lines[1], 'Ad spend;2500,00');
+  assert.equal(lines[6], 'CPM (cost per 1,000 impressions);12,50');
+  assert.equal(lines[8], 'CPC (cost per click);0,625');
+  assert.equal(lines[14], 'Net profit;7100,00');
+  assert.equal(lines[15], 'ROI (%);284,00');
+  const quoted = buildFunnelCsv(DEFAULT_FUNNEL_INPUT, metrics, { spend: 'Spend; net' }, layout);
+  assert.equal(quoted.split('\r\n')[1], '"Spend; net";2500,00');
+});
+
+test('invalidFunnelFields names only the fields that block the calculation', () => {
+  assert.deepEqual(invalidFunnelFields(DEFAULT_FUNNEL_INPUT), []);
+  assert.deepEqual(
+    invalidFunnelFields({
+      spend: 0,
+      impressions: 0,
+      clicks: 0,
+      conversions: 0,
+      revenue: MAX_FUNNEL_VALUE,
+    }),
+    [],
+  );
+  assert.deepEqual(
+    invalidFunnelFields({ ...DEFAULT_FUNNEL_INPUT, spend: Number.NaN, clicks: 1.5, revenue: -1 }),
+    ['spend', 'clicks', 'revenue'],
+  );
+});
+
+test('buildFunnelCsv marks percent rows with a unit exactly once', () => {
+  const metrics = calculateFunnel(DEFAULT_FUNNEL_INPUT);
+  assert.ok(metrics);
+  const labels = { ctr: 'CTR (click-through rate)', cvr: 'CVR (%)', roi: 'ROI\uff08\uff05\uff09' };
+  const lines = buildFunnelCsv(DEFAULT_FUNNEL_INPUT, metrics, labels).split('\r\n');
+  assert(lines.includes('CTR (click-through rate) (%),2.00'));
+  assert(lines.includes('CVR (%),3.00'));
+  assert(lines.includes('ROI\uff08\uff05\uff09,284.00'));
+
+  const zero: FunnelInput = { spend: 0, impressions: 0, clicks: 0, conversions: 0, revenue: 0 };
+  const zeroMetrics = calculateFunnel(zero);
+  assert.ok(zeroMetrics);
+  const zeroLines = buildFunnelCsv(zero, zeroMetrics, labels).split('\r\n');
+  assert(zeroLines.includes('CTR (click-through rate) (%),N/A'));
 });

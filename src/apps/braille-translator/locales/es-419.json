@@ -1,0 +1,59 @@
+{
+  "name": "Traductor visual de braille y tabla de aprendizaje",
+  "title": "Convertidor de braille UEB grado 1: celdas de puntos y A–Z",
+  "summary": "Convierte las letras A–Z, dígitos y diez signos de puntuación a braille unificado para el inglés (UEB) grado 1, decodifica el braille a texto y explora visualmente cada punto en relieve.",
+  "description": "Convertidor gratuito de braille UEB grado 1: celdas de puntos visuales y tabla A–Z. Lo que escribes nunca se envía, guarda ni agrega a la URL.",
+  "keywords": "traductor braille ueb grado 1 puntos alfabeto tabla accesibilidad convertidor unicode",
+  "steps": [
+    "Elige el modo Texto → Braille o Braille → Texto y pega o escribe hasta 50,000 caracteres.",
+    "En el modo Texto → Braille, activa o desactiva el indicador de mayúscula (⠠) para decidir si las letras mayúsculas llevan el prefijo del punto 6.",
+    "Revisa cada celda interactiva de 2×3 puntos en relieve, consulta la tabla de aprendizaje A–Z de abajo y luego copia el resultado o descárgalo como archivo de texto."
+  ],
+  "example": "Al traducir «Hello 2026» con los indicadores de mayúscula activados se obtiene «⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋» (11 celdas de braille): el signo de mayúscula ⠠ (punto 6) va delante de la H, y el signo de número ⠼ (puntos 3, 4, 5 y 6) introduce los dígitos 2, 0, 2 y 6.",
+  "faqs": [
+    {
+      "q": "¿Qué es el braille unificado para el inglés (UEB) de grado 1?",
+      "a": "El braille de grado 1 (sin contracciones) asigna cada letra y cada dígito a una celda de 6 puntos. Esta herramienta también asigna diez signos de puntuación; las letras acentuadas y cualquier otro carácter se mantienen tal cual. Cada mayúscula lleva su propio ⠠; no se admiten los indicadores de mayúsculas para palabras o pasajes (⠠⠠, ⠠⠠⠠). Es ideal para aprender el alfabeto, rotular objetos y comprobar patrones Unicode exactos."
+    },
+    {
+      "q": "¿Por qué los números empiezan con el indicador ⠼ y reutilizan las letras a–j?",
+      "a": "El braille de seis puntos tiene 64 combinaciones posibles, así que los dígitos 1–9 y el 0 comparten patrones con las letras a–j. El indicador de número ⠼ (puntos 3, 4, 5 y 6) cambia la lectura a dígitos. Un punto o una coma mantienen ese modo (3.5 es ⠼⠉⠲⠑); un espacio o cualquier otro carácter lo termina."
+    },
+    {
+      "q": "¿Cómo funciona la fórmula de puntos Unicode del braille?",
+      "a": "Unicode asigna los patrones Braille al rango U+2800–U+28FF. Desde 0x2800, cada punto en relieve d suma el bit (1 << (d − 1)): el punto 1 suma 1, el punto 2 suma 2, el punto 3 suma 4, el punto 4 suma 8, el punto 5 suma 16 y el punto 6 suma 32."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de traducción",
+    "modeTextToBraille": "Texto → Braille",
+    "modeBrailleToText": "Braille → Texto",
+    "inputHeading": "Entrada",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholderText": "Escribe texto, números o signos de puntuación…",
+    "placeholderBraille": "Pega patrones Braille Unicode (p. ej. ⠠⠓⠑⠇⠇⠕)…",
+    "markCapitals": "Marcar letras mayúsculas (⠠)",
+    "outputHeading": "Resultado",
+    "cellsLabel": "celdas braille",
+    "charactersLabel": "caracteres",
+    "emptyPrompt": "Escribe texto o patrones Braille para traducir.",
+    "errorLimit": "La entrada es demasiado larga (máximo 50,000 caracteres).",
+    "unsupportedNote": "Caracteres que no se pueden convertir y quedan sin cambios: {n}",
+    "legendHeading": "Desglose visual de puntos",
+    "legendHint": "Pasa el cursor o enfoca cualquier celda para ver sus números de punto en relieve.",
+    "legendTruncated": "Mostrando las primeras",
+    "legendOf": "de",
+    "legendCells": "celdas.",
+    "dotsLabel": "Puntos",
+    "noDots": "ninguno",
+    "indicatorCapital": "Mayúscula",
+    "indicatorNumber": "Número",
+    "indicatorLetter": "Letra",
+    "indicatorSpace": "Espacio",
+    "indicatorNewline": "Salto de línea",
+    "selectedCell": "Celda seleccionada",
+    "chartHeading": "Tabla de aprendizaje Braille A–Z (grado 1)",
+    "chartHint": "Cada tarjeta muestra la letra, el carácter Braille Unicode, el patrón de puntos 2×3 y la posición numerada de cada punto."
+  }
+}

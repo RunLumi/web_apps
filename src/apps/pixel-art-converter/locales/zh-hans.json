@@ -1,0 +1,53 @@
+{
+  "name": "像素画转换器",
+  "title": "照片转像素画：Game Boy 与 PICO-8 复古调色板",
+  "summary": "把任意照片变成清晰的 8 位像素画，支持复古调色板和可选网格线。",
+  "description": "直接在浏览器中把 JPEG、PNG 或 WebP 图片转成复古像素画。调整色块大小，套用 Game Boy、PICO-8、灰度或日落调色板，下载清晰的 PNG。",
+  "keywords": "像素画转换器 照片转像素画 图片像素化 像素风 8位 复古 gameboy pico8 调色板 sprite 精灵图",
+  "steps": [
+    "拖入或选择一张 JPEG、PNG 或 WebP 图片，最大 20 MB、2400 万像素。",
+    "拖动像素大小滑块，选择复古调色板，并按需开启像素网格。",
+    "查看清晰的像素化预览和网格色块数量，然后下载 PNG。"
+  ],
+  "example": "一张 1600 × 1200 的照片，以 16 px 像素大小和 Game Boy（4 色）调色板转换，会得到 100 × 75 的网格（7,500 个色块），映射到经典 DMG 的四种绿色色调，并导出为清晰的 1600 × 1200 PNG。",
+  "faqs": [
+    {
+      "q": "为什么下载的 PNG 保持原始像素尺寸？",
+      "a": "每个复古色块都会绘制成由相同像素组成的清晰 N × N 方块，因此作品在现代屏幕和社交分享中依然锐利，不会因放大而模糊。"
+    },
+    {
+      "q": "复古调色板是如何工作的？",
+      "a": "转换器先对每个色块中的可见像素求平均，再按 RGB 欧几里得距离在所选调色板中找出最接近的颜色，例如 4 色 Game Boy 绿、16 色 PICO-8、4 级灰度或 8 色复古日落。"
+    },
+    {
+      "q": "我的照片会上传到服务器吗？",
+      "a": "不会。解码、按色块缩小采样、调色板量化和 PNG 编码全部在浏览器的画布（canvas）中本地完成。"
+    }
+  ],
+  "ui": {
+    "dropPrompt": "将照片拖放到这里",
+    "chooseImage": "选择图片",
+    "replaceImage": "更换图片",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "像素大小",
+    "pxUnit": " px",
+    "palette": "调色板",
+    "paletteFull": "全彩",
+    "paletteGameboy": "Game Boy（4 色）",
+    "palettePico8": "PICO-8（16 色）",
+    "paletteGrayscale4": "4 级灰度",
+    "paletteSunset8": "复古日落（8 色）",
+    "showGrid": "显示像素网格",
+    "gridHint": "像素大小达到 6 px 及以上时才显示网格线。",
+    "preview": "预览",
+    "outputAlt": "像素画预览",
+    "blocksLabel": "色块",
+    "downloadPng": "下载 PNG",
+    "clear": "清除",
+    "processing": "处理中…",
+    "emptyPrompt": "选择一张照片开始",
+    "errorFormat": "请选择不超过 20 MB 的 JPEG、PNG 或 WebP 图片。",
+    "errorDimensions": "图片超过了 2400 万像素的上限。",
+    "errorDecode": "无法解码或导出此图片，请换一张照片试试。"
+  }
+}

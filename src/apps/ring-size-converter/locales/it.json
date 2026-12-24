@@ -1,0 +1,63 @@
+{
+  "name": "Convertitore di misure per anelli",
+  "title": "Convertitore misure anelli: US, UK, EU e Giappone",
+  "summary": "Converti il diametro interno di un anello o la circonferenza del dito nelle misure US, UK, EU/ISO e JP/CN.",
+  "description": "Scopri la misura dell'anello US, UK/AU, EU/ISO e Giappone/Cina da diametro o circonferenza in mm: consigli con striscia di carta e tabella completa.",
+  "keywords": "convertitore misure anelli tabella taglie diametro circonferenza dito US UK EU ISO JP come misurare il dito per l'anello mm",
+  "steps": [
+    "Scegli se cercare in base al diametro interno dell'anello (mm), alla circonferenza del dito (mm) o alla misura US.",
+    "Inserisci la misura in millimetri (diametro di 13,9–22,4 mm o circonferenza di 43,5–70,4 mm) oppure seleziona una misura US.",
+    "Leggi le misure US, UK, EU/ISO e Giappone/Cina più vicine, controlla la riga evidenziata nella tabella e copia il riepilogo."
+  ],
+  "example": "Un diametro interno dell'anello di 17,3 mm corrisponde a una circonferenza di 54,4 mm ed equivale a US 7, UK N 1/2, EU 54 e JP 14.",
+  "faqs": [
+    {
+      "q": "Come trovare con precisione la misura dell'anello con una striscia di carta o un anello che hai già?",
+      "a": "Per misurare un dito, avvolgi alla base una striscia di carta non elastica larga 5 mm, ben aderente, segna il punto in cui si sovrappone e misura la lunghezza in millimetri per ottenere la circonferenza. Per misurare un anello, appoggialo in piano su un righello e misura il diametro da bordo interno a bordo interno, senza includere lo spessore del metallo."
+    },
+    {
+      "q": "Perché non fidarsi dei cerchi per anelli non calibrati, sullo schermo o da stampare?",
+      "a": "Schermi e stampanti usano impostazioni DPI e di zoom diverse, quindi un cerchio visualizzato sullo schermo potrebbe non corrispondere ai millimetri reali, a meno che tu non lo calibri con un righello fisico o una carta di credito. Misurare direttamente con un righello millimetrato evita errori di scala."
+    },
+    {
+      "q": "Cosa fare se la mia misura cade tra due misure?",
+      "a": "La misura del dito cambia con la temperatura, l'idratazione e l'ora del giorno, e gli anelli a fascia larga (6 mm o più) calzano più stretti di quelli sottili. Misura a temperatura ambiente a fine giornata, assicurati che l'anello superi la nocca e sali di mezza misura per le fasce larghe."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Misura e modalità di ricerca",
+    "modeLabel": "Modalità di ricerca",
+    "modeDiameter": "Per diametro interno (mm)",
+    "modeCircumference": "Per circonferenza interna (mm)",
+    "modeUs": "Per misura US",
+    "diameterLabel": "Diametro interno (mm)",
+    "circumferenceLabel": "Circonferenza interna (mm)",
+    "usSelectLabel": "Misura anello US / Canada",
+    "sizingNoteHeading": "Nota rapida su misurazione e calibrazione",
+    "sizingNotePaper": "Misura con un righello millimetrato il diametro di un anello che possiedi, da bordo interno a bordo interno, oppure avvolgi una striscia di carta aderente attorno al dito e misura in mm la lunghezza segnata.",
+    "sizingNoteDpi": "I DPI dello schermo e la scala di stampa variano da un dispositivo all'altro: verifica sempre le misure con un vero righello millimetrato invece di affidarti a uno schermo non calibrato.",
+    "errorDiameter": "Inserisci un diametro interno compreso tra 13,9 e 22,4 mm.",
+    "errorCircumference": "Inserisci una circonferenza interna compresa tra 43,5 e 70,4 mm.",
+    "errorUs": "Seleziona una misura US valida tra 3 e 13.",
+    "resultHeading": "Misura internazionale dell'anello più vicina",
+    "noMatchPrompt": "Inserisci una misura valida a sinistra per evidenziare la misura internazionale più vicina.",
+    "measuredCalcLabel": "Calcolato dal valore inserito (diametro / circonferenza)",
+    "labelDiameter": "Diametro interno",
+    "labelCircumference": "Circonferenza interna",
+    "labelUs": "US e Canada",
+    "labelUk": "UK e Australia",
+    "labelEu": "EU / ISO",
+    "labelJp": "Giappone / Cina",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "Tabella internazionale delle misure per anelli (US 3–13)",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "Diametro (mm)",
+    "colCircumference": "Circonferenza (mm)"
+  }
+}

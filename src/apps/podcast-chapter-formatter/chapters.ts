@@ -21,6 +21,7 @@ export type ValidationWarningCode =
   | 'too-few-chapters'
   | 'short-chapter'
   | 'duplicate-timestamp'
+  | 'out-of-order'
   | 'clamped-negative'
   | 'after-duration';
 
@@ -70,18 +71,19 @@ export const SAMPLE_CHAPTERS = [
   '34:20 Closing thoughts & next episode',
 ].join('\n');
 
-const TS_PATTERN = '(?:\\d{1,3}:)?\\d{1,3}:[0-5]\\d(?:\\.\\d{1,3})?';
+// Chinese and Japanese keyboards type full-width colons and brackets, often with no space after them.
+const TS_PATTERN = '(?:\\d{1,3}[:：])?\\d{1,3}[:：][0-5]\\d(?:\\.\\d{1,3})?';
+const BRACKETED_TS = `[\\[(（【]\\s*(${TS_PATTERN})\\s*[\\])）】]`;
+const AFTER_TS = '\\s*[-–—|]\\s*|\\s*[:：](?!\\d)\\s*';
 
 const LEADING_TS_RE = new RegExp(
-  `^\\s*(?:[-*•]\\s+)?(?:[\\[(]\\s*(${TS_PATTERN})\\s*[\\])]|(${TS_PATTERN}))(?:\\s*[-–—|]\\s*|\\s*:(?!\\d)\\s*|\\s+|$)(.*)$`,
+  `^\\s*(?:[-*•]\\s+)?(?:${BRACKETED_TS}(?:${AFTER_TS}|\\s*)|(${TS_PATTERN})(?:${AFTER_TS}|\\s+|$))(.*)$`,
 );
 
-const TRAILING_BRACKET_TS_RE = new RegExp(
-  `^\\s*(.+?)\\s*(?:[-–—:|]\\s*)?[\\[(]\\s*(${TS_PATTERN})\\s*[\\])]\\s*$`,
-);
+const TRAILING_BRACKET_TS_RE = new RegExp(`^\\s*(.+?)\\s*(?:[-–—:：|]\\s*)?${BRACKETED_TS}\\s*$`);
 
 const TRAILING_BARE_TS_RE = new RegExp(
-  `^\\s*(.+?)\\s*(?:[-–—|]\\s*|:(?!\\d)\\s+|\\s+)(${TS_PATTERN})\\s*$`,
+  `^\\s*(.+?)\\s*(?:[-–—|]\\s*|：\\s*|:(?!\\d)\\s+|\\s+)(${TS_PATTERN})\\s*$`,
 );
 
 function roundMs(seconds: number): number {
@@ -89,7 +91,7 @@ function roundMs(seconds: number): number {
 }
 
 export function parseTimestampToken(token: string): number | null {
-  const trimmed = token.trim();
+  const trimmed = token.trim().replaceAll('：', ':');
   const match = trimmed.match(/^(\d{1,3}):(\d{1,3})(?::(\d{1,2}))?(?:\.(\d{1,3}))?$/);
   if (!match) return null;
 
@@ -161,7 +163,9 @@ export function formatDuration(seconds: number): string {
 }
 
 export function escapeXml(value: string): string {
+  // XML 1.0 forbids these characters even as entities; one would make the whole file unreadable.
   return value
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
@@ -170,7 +174,7 @@ export function escapeXml(value: string): string {
 }
 
 function cleanTitle(raw: string): string {
-  return raw.replace(/^[-–—:|•\s]+/, '').replace(/\s+/g, ' ').trim();
+  return raw.replace(/^[-–—:：|•\s]+/, '').replace(/\s+/g, ' ').trim();
 }
 
 export function parseChapterLine(
@@ -266,6 +270,24 @@ export function prependZeroChapter(input: string, title: string): string {
   return body ? `00:00 ${clean}\n${body}` : `00:00 ${clean}`;
 }
 
+/**
+ * Writes the offset into the chapter lines themselves, so the offset can go back to 0. Line order,
+ * milliseconds and lines that are not chapters are kept.
+ */
+export function shiftChapterLines(input: string, offsetSeconds: number, useHours = false): string {
+  return input
+    .split(/\r?\n/)
+    .map((line, index) => {
+      const parsed = parseChapterLine(line, index + 1);
+      if (parsed.kind !== 'chapter') return line;
+      const totalMs = Math.max(0, Math.round((parsed.seconds + offsetSeconds) * 1000));
+      const ms = totalMs % 1000;
+      const fraction = ms === 0 ? '' : `.${String(ms).padStart(3, '0')}`;
+      return `${formatTimestamp(totalMs / 1000, useHours)}${fraction} ${parsed.title}`;
+    })
+    .join('\n');
+}
+
 export function processChapters(input: string, options: FormatOptions = {}): ChapterResult {
   if (input.length > MAX_INPUT_CHARS) {
     throw new Error('Input exceeds maximum character limit.');
@@ -339,7 +361,13 @@ export function processChapters(input: string, options: FormatOptions = {}): Cha
   }
 
   if (autoSort) {
-    rawEntries.sort((a, b) => a.startTime - b.startTime || a.lineNumber - b.lineNumber);
+    // Chapters clamped to 00:00 tie on startTime; keep them in their original time order.
+    rawEntries.sort(
+      (a, b) =>
+        a.startTime - b.startTime ||
+        a.originalSeconds - b.originalSeconds ||
+        a.lineNumber - b.lineNumber,
+    );
   }
 
   const seenTimestamps = new Set<number>();
@@ -385,7 +413,8 @@ export function processChapters(input: string, options: FormatOptions = {}): Cha
 
   const warnings: ValidationWarning[] = [];
 
-  if (chapters.length > 0 && chapters[0].startTime !== 0) {
+  // YouTube text drops milliseconds, so any start within the first second is written as 00:00.
+  if (chapters.length > 0 && Math.floor(chapters[0].startTime) !== 0) {
     warnings.push({
       code: 'missing-start',
       startTime: chapters[0].startTime,
@@ -414,6 +443,16 @@ export function processChapters(input: string, options: FormatOptions = {}): Cha
     if (duplicateLineNumbers.has(entry.lineNumber)) {
       warnings.push({
         code: 'duplicate-timestamp',
+        chapterIndex: idx,
+        lineNumber: entry.lineNumber,
+        timestamp: chapter.timestamp,
+        title: chapter.title,
+      });
+    }
+    // Only reachable with sorting off; YouTube requires ascending timestamps.
+    if (idx > 0 && chapter.startTime < chapters[idx - 1].startTime) {
+      warnings.push({
+        code: 'out-of-order',
         chapterIndex: idx,
         lineNumber: entry.lineNumber,
         timestamp: chapter.timestamp,

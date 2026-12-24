@@ -49,6 +49,7 @@
     "profit": "Lợi nhuận ròng",
     "roi": "ROI (tỷ suất lợi nhuận)",
     "notApplicable": "Không áp dụng",
-    "errorInvalid": "Vui lòng nhập số không âm tối đa 1.000.000.000.000; lượt hiển thị, lượt nhấp và chuyển đổi phải là số nguyên."
+    "errorInvalid": "Vui lòng nhập số không âm tối đa 1.000.000.000.000; lượt hiển thị, lượt nhấp và chuyển đổi phải là số nguyên.",
+    "clicksWarning": "Lượt nhấp cao hơn lượt hiển thị, nên CTR vượt quá 100%. Hãy kiểm tra lại các thông số."
   }
 }

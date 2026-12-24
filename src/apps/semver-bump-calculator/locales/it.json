@@ -1,0 +1,81 @@
+{
+  "name": "Calcolatore di versione SemVer per Conventional Commits",
+  "title": "Calcolatore SemVer: prossima versione dai commit",
+  "summary": "Analizza i Conventional Commits per calcolare la prossima versione SemVer, la regola 0.x prima della 1.0, il tag prerelease, il changelog Markdown e il comando git tag.",
+  "description": "Calcola l'incremento SemVer 2.0.0 major, minor, patch o prerelease dai Conventional Commits nel browser: regole 0.x, righe errate, changelog e git tag.",
+  "keywords": "calcolatore semver versionamento semantico 2.0.0 numero di versione successivo conventional commits major minor patch prerelease genera changelog git tag",
+  "steps": [
+    "Inserisci la tua versione SemVer 2.0.0 attuale (con o senza la v iniziale, con prerelease o metadati di build facoltativi) e, se vuoi, scegli un canale prerelease.",
+    "Incolla uno o più messaggi Conventional Commits, anche con ambito facoltativo, il marcatore ! di modifica non compatibile o il footer BREAKING CHANGE:, oppure carica un esempio pronto.",
+    "Controlla la prossima versione calcolata e la tabella con il dettaglio dei commit, poi copia il changelog Markdown raggruppato o il comando git tag."
+  ],
+  "example": "Partendo da 1.4.2 con \"feat(auth): add OAuth2 login\", \"fix(api): handle empty query string\" e \"docs: update README\" si ottiene un incremento minor a 1.5.0. Aggiungendo un commit non compatibile come \"feat(api)!: drop legacy v1 auth endpoints\", il consiglio sale a un incremento major (2.0.0), oppure a 0.4.0 se si parte da 0.3.1 con la modalità di sviluppo iniziale 0.x attiva.",
+  "faqs": [
+    {
+      "q": "Come si traducono i Conventional Commits negli incrementi di versione SemVer?",
+      "a": "Secondo Conventional Commits 1.0.0, feat produce un incremento minor, fix (ed eventualmente perf) un incremento patch e qualsiasi commit segnato come non compatibile un incremento major. Gli altri tipi, come docs, style, refactor, test, build, ci, chore e revert, da soli non aumentano la versione."
+    },
+    {
+      "q": "Come cambia l'incremento con la modalità di sviluppo iniziale 0.y.z?",
+      "a": "Nelle versioni precedenti alla 1.0 (versione major 0), SemVer considera instabile l'API pubblica. Con la modalità di sviluppo iniziale 0.x attiva, le modifiche non compatibili aumentano la versione minor invece della major (per esempio da 0.3.1 a 0.4.0) e i commit feat aumentano la patch invece della minor (da 0.3.1 a 0.3.2)."
+    },
+    {
+      "q": "Che differenza c'è tra usare ! e un footer BREAKING CHANGE:?",
+      "a": "Entrambi indicano una modifica non compatibile in Conventional Commits 1.0.0 e producono lo stesso incremento di versione. Mettere ! subito prima dei due punti (come in feat(api)!: drop v1) è conciso per la riga dell'oggetto, mentre un footer BREAKING CHANGE: o BREAKING-CHANGE: permette di includere nel changelog note di migrazione dettagliate."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Versione e commit",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "presetPatch": "Solo patch",
+    "presetMinor": "Versione minore",
+    "presetMajor": "Major non compatibile",
+    "presetPre1": "0.x prima della 1.0",
+    "currentVersionLabel": "Versione attuale",
+    "currentVersionPlaceholder": "1.4.2 o v1.4.2-alpha.1",
+    "prereleaseLabel": "Canale prerelease",
+    "prereleaseNone": "Nessuno (stabile)",
+    "prereleaseAlpha": "alpha",
+    "prereleaseBeta": "beta",
+    "prereleaseRc": "rc",
+    "commitsLabel": "Messaggi di commit (Conventional Commits)",
+    "commitsPlaceholder": "feat(auth): add OAuth2 login\nfix(api): handle empty query string\ndocs: update README",
+    "initialDevToggle": "Applica le regole di sviluppo iniziale 0.x (non compatibile → minor, feat → patch)",
+    "includeVPrefixToggle": "Includi la v iniziale nel risultato e in git tag",
+    "perfAsPatchToggle": "Considera i commit perf come patch",
+    "outputHeading": "Rilascio consigliato",
+    "nextVersionLabel": "Prossima versione",
+    "bumpTypeLabel": "Tipo di incremento",
+    "bumpMajor": "MAGGIORE",
+    "bumpMinor": "MINORE",
+    "bumpPatch": "CORRETTIVO",
+    "bumpNone": "NESSUNO",
+    "recognizedUnit": "riconosciuti",
+    "breakingUnit": "non compatibili",
+    "unrecognizedUnit": "non riconosciuti",
+    "initialDevNotice": "Regola di sviluppo iniziale 0.x applicata: le modifiche non compatibili aumentano la versione minor e i commit feat la patch.",
+    "unrecognizedWarning": "Alcune righe non rispettano Conventional Commits 1.0.0: sono segnalate nella tabella qui sotto e non influiscono sulla versione.",
+    "emptyCommitsNotice": "Incolla i messaggi di commit a sinistra per calcolare il prossimo incremento di versione.",
+    "noBumpNotice": "Con i commit e le impostazioni attuali non serve cambiare versione.",
+    "colType": "Tipo",
+    "colScope": "Ambito",
+    "colBump": "Incremento",
+    "colBreaking": "Non compatibile",
+    "colSummary": "Riepilogo",
+    "statusUnrecognized": "non riconosciuto",
+    "emptyCell": "—",
+    "yes": "Sì",
+    "no": "No",
+    "changelogHeading": "Changelog in Markdown",
+    "copyChangelog": "Copia changelog",
+    "gitTagHeading": "Comando git tag",
+    "copyGitTag": "Copia comando",
+    "errorEmptyVersion": "Inserisci la versione SemVer attuale (per esempio 1.4.2 o v0.3.1).",
+    "errorVersionTooLong": "La versione supera il limite di 128 caratteri.",
+    "errorInvalidVersion": "Formato SemVer 2.0.0 non valido. È richiesto major.minor.patch, con v iniziale, prerelease o metadati di build facoltativi.",
+    "errorCommitsTooLong": "Il log dei commit supera il limite di 200.000 caratteri.",
+    "errorTooManyLines": "Il log dei commit supera il limite di 2.000 righe.",
+    "privacyNote": "La versione e i messaggi di commit vengono elaborati nel tuo browser e non vengono mai inviati né salvati."
+  }
+}

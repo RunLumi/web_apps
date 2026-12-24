@@ -1,0 +1,76 @@
+{
+  "name": "Risolutore di triangoli",
+  "title": "Risolvere un triangolo online: lati, angoli e area",
+  "summary": "Risolvi qualsiasi triangolo a partire da lati o angoli con il teorema dei seni, il teorema del coseno e la formula di Erone.",
+  "description": "Da tre misure (SSS, SAS, ASA o AAS) ricava lati, angoli, area, perimetro, altezze, raggi e tipo di triangolo, con un disegno in scala.",
+  "keywords": "risolvere un triangolo qualunque calcolo triangolo calcolatore lato mancante angoli area del triangolo teorema dei seni teorema del coseno formula di Erone raggio inscritto circoscritto",
+  "steps": [
+    "Scegli il caso (SSS, SAS, ASA o AAS) che corrisponde alle tre misure che conosci.",
+    "Inserisci le lunghezze dei lati (fino a 10.000.000) e gli angoli in gradi (tra 0° e 180°), oppure scegli un esempio già pronto.",
+    "Controlla l’area, il disegno del triangolo, gli angoli, le altezze, i raggi e la classificazione, poi copia il riepilogo."
+  ],
+  "example": "Nel caso SSS con i lati a = 3, b = 4 e c = 5: il teorema del coseno fornisce gli angoli A = 36,87°, B = 53,13° e C = 90°. Con il semiperimetro s = 6, la formula di Erone dà Area = 6, Perimetro = 12, altezze ha = 4, hb = 3, hc = 2,4, raggio della circonferenza inscritta r = 1 e raggio della circonferenza circoscritta R = 2,5 (triangolo rettangolo scaleno).",
+  "faqs": [
+    {
+      "q": "Quali combinazioni di dati si possono usare?",
+      "a": "Lo strumento gestisce i casi SSS (tre lati), SAS (due lati e l’angolo C compreso tra essi), ASA (due angoli e il lato c compreso) e AAS (due angoli e il lato a, non compreso tra essi). Tutti gli angoli sono misurati in gradi."
+    },
+    {
+      "q": "Come vengono calcolati l’area e i raggi delle circonferenze inscritta e circoscritta?",
+      "a": "Nel caso SSS l’area si calcola con la formula di Erone √(s(s−a)(s−b)(s−c)). Nei casi SAS, ASA e AAS si usa ½ab·sin(C). Dall’area e dai lati si ottengono il raggio della circonferenza inscritta r = Area / s, quello della circonferenza circoscritta R = (a·b·c) / (4·Area) e ciascuna altezza h = 2·Area / lato."
+    },
+    {
+      "q": "Perché compare l’avviso di triangolo non valido?",
+      "a": "Nel caso SSS, la somma di due lati qualsiasi deve essere strettamente maggiore del terzo lato (disuguaglianza triangolare). Nei casi ASA e AAS, la somma dei due angoli dati deve essere strettamente minore di 180°. Tutti i lati devono essere positivi e non superiori a 10.000.000."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Dati noti",
+    "modeSss": "SSS",
+    "modeSas": "SAS",
+    "modeAsa": "ASA",
+    "modeAas": "AAS",
+    "modeSssDesc": "Tre lati (a, b, c)",
+    "modeSasDesc": "Due lati e l’angolo compreso (a, ∠C, b)",
+    "modeAsaDesc": "Due angoli e il lato compreso (∠A, c, ∠B)",
+    "modeAasDesc": "Due angoli e un lato opposto (∠A, ∠B, a)",
+    "presetsLabel": "Esempi rapidi",
+    "preset345": "3-4-5",
+    "preset555": "5-5-5",
+    "preset556": "5-5-6",
+    "inputsHeading": "Valori conosciuti",
+    "sideA": "Lato a",
+    "sideB": "Lato b",
+    "sideC": "Lato c",
+    "angleA": "Angolo A (°)",
+    "angleB": "Angolo B (°)",
+    "angleC": "Angolo C (°)",
+    "sideHint": "Numero positivo, fino a 10.000.000",
+    "angleHint": "Gradi, strettamente compresi tra 0 e 180",
+    "resultHeading": "Soluzione",
+    "areaLabel": "Area del triangolo",
+    "diagramLabel": "Anteprima del triangolo",
+    "diagramAlt": "Disegno in scala di un triangolo con lati a={a}, b={b}, c={c} e angoli A={angleA}°, B={angleB}°, C={angleC}°",
+    "perimeterLabel": "Perimetro (P)",
+    "semiperimeterLabel": "Semiperimetro (s)",
+    "heightALabel": "Altezza relativa al lato a (ha)",
+    "heightBLabel": "Altezza relativa al lato b (hb)",
+    "heightCLabel": "Altezza relativa al lato c (hc)",
+    "inradiusLabel": "Raggio della circonferenza inscritta (r)",
+    "circumradiusLabel": "Raggio della circonferenza circoscritta (R)",
+    "classificationLabel": "Tipo di triangolo",
+    "classificationPattern": "Triangolo {angleType} {sideType}",
+    "sideEquilateral": "equilatero",
+    "sideIsosceles": "isoscele",
+    "sideScalene": "scaleno",
+    "angleAcute": "acutangolo",
+    "angleRight": "rettangolo",
+    "angleObtuse": "ottusangolo",
+    "errorInvalidNumber": "Inserisci un numero positivo valido in tutti e tre i campi.",
+    "errorBounds": "I lati devono essere compresi tra 0 e 10.000.000 e gli angoli strettamente compresi tra 0° e 180°.",
+    "errorTriangleInequality": "Triangolo non valido: la somma di due lati qualsiasi deve essere strettamente maggiore del terzo lato.",
+    "errorAngleSum": "Triangolo non valido: la somma degli angoli A e B deve essere strettamente minore di 180°.",
+    "errorInvalidTriangle": "Con questi valori non è possibile costruire un triangolo valido.",
+    "summaryTitle": "Soluzione del triangolo"
+  }
+}

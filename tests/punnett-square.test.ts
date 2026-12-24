@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   computeCross,
+  describeCellPhenotype,
   formatCrossSummary,
+  formatRatioAnnouncement,
   gcd,
   gcdArray,
+  resolvePhenotypeNames,
   simplifyRatio,
 } from '../src/apps/punnett-square/punnett.ts';
 
@@ -244,6 +248,8 @@ test('formatCrossSummary produces structured copy text', () => {
   const summary = formatCrossSummary(result, {
     title: 'Punnett Square Summary',
     crossLabel: 'Cross',
+    dominanceLabel: 'Dominance model',
+    dominanceNames: { complete: 'Complete dominance', incomplete: 'Incomplete dominance' },
     genotypeRatioLabel: 'Genotype ratio',
     phenotypeRatioLabel: 'Phenotype ratio',
     genotypesHeading: 'Genotype breakdown',
@@ -268,4 +274,142 @@ test('formatCrossSummary produces structured copy text', () => {
   assert.match(summary, /Phenotype ratio: 3:1/);
   assert.match(summary, /- Purple \(A_\): 3\/4 \(75%\)/);
   assert.match(summary, /- White \(aa\): 1\/4 \(25%\)/);
+});
+
+test('full-width letters from CJK input methods parse like ASCII', () => {
+  const result = computeCross('Ａａ', '　ａＡ　', 'monohybrid');
+  assert.equal(result.ok, true);
+  if (result.ok) assert.equal(result.parent2.canonical, 'Aa');
+  const di = computeCross('ＡａＢｂ', 'AaBb', 'dihybrid');
+  assert.equal(di.ok && di.phenotypeRatio, '9:3:3:1');
+  // Failure path: full-width digits are still not alleles.
+  assert.equal(computeCross('Ａ１', 'Aa', 'monohybrid').ok, false);
+});
+
+test('screen readers get a short ratio announcement and named tables', () => {
+  const labels = { genotypeRatioLabel: 'Genotype ratio', phenotypeRatioLabel: 'Phenotype ratio' };
+  assert.equal(
+    formatRatioAnnouncement(computeCross('Aa', 'Aa', 'monohybrid'), labels),
+    'Phenotype ratio: 3:1; Genotype ratio: 1:2:1',
+  );
+  // Boundary: a single genotype gives a ratio of 1.
+  assert.equal(
+    formatRatioAnnouncement(computeCross('AA', 'aa', 'monohybrid'), labels),
+    'Phenotype ratio: 1; Genotype ratio: 1',
+  );
+  assert.equal(formatRatioAnnouncement(computeCross('', 'Aa', 'monohybrid'), labels), '');
+
+  const app = readFileSync(new URL('../src/apps/punnett-square/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /role="status"/);
+  assert.doesNotMatch(app, /aria-live=/);
+  assert.match(app, /aria-describedby=/);
+  for (const key of ['punnettHeading', 'genotypesHeading', 'phenotypesHeading']) {
+    assert.ok(app.includes('aria-label={ui.' + key + '}'), key);
+  }
+});
+
+test('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/punnett-square/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(title && [...title].length <= 60, file + ' title is too long');
+    assert.ok(description && [...description].length <= 155, file + ' description is too long');
+  }
+});
+
+test('each grid cell names its phenotype in text, not by colour alone', () => {
+  const names = {
+    dominant: 'Purple',
+    intermediate: 'Lavender',
+    recessive: 'White',
+    dom_dom: 'Purple + Round',
+    dom_rec: 'Purple + Wrinkled',
+    rec_dom: 'White + Round',
+    rec_rec: 'White + Wrinkled',
+  };
+  const texts = (outcome: ReturnType<typeof computeCross>) =>
+    outcome.ok ? outcome.grid.flat().map((cell) => describeCellPhenotype(cell, names)) : [];
+
+  assert.deepEqual(texts(computeCross('Aa', 'Aa', 'monohybrid')), [
+    ' (Purple)',
+    ' (Purple)',
+    ' (Purple)',
+    ' (White)',
+  ]);
+  // Boundary: a 100% class names every cell the same.
+  assert.deepEqual(texts(computeCross('AA', 'aa', 'monohybrid')), Array(4).fill(' (Purple)'));
+  // Failure path: invalid input has no grid to describe.
+  assert.deepEqual(texts(computeCross('A1', 'Aa', 'monohybrid')), []);
+
+  const app = readFileSync(new URL('../src/apps/punnett-square/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /describeCellPhenotype\(cell, phenotypeNames\)/);
+  assert.match(app, /aria-describedby=\{gametesId\}/);
+});
+
+test('genotype inputs do not let mobile keyboards change letter case', () => {
+  const app = readFileSync(new URL('../src/apps/punnett-square/App.tsx', import.meta.url), 'utf8');
+  assert.equal(app.match(/autoCapitalize="none"/g)?.length, 2);
+  assert.equal(app.match(/autoCorrect="off"/g)?.length, 2);
+  // Why it matters: an auto-capitalised first letter turns aa into Aa, a different cross.
+  const typed = computeCross('aa', 'aa', 'monohybrid');
+  const capitalised = computeCross('Aa', 'aa', 'monohybrid');
+  assert.equal(typed.ok && typed.phenotypeRatio, '1');
+  assert.equal(capitalised.ok && capitalised.phenotypeRatio, '1:1');
+  // Boundary and failure path: all capitals is a 100% class, and a lone letter is rejected.
+  const upper = computeCross('AA', 'AA', 'monohybrid');
+  assert.equal(upper.ok && upper.genotypes[0].fraction, 1);
+  assert.equal(computeCross('a', 'aa', 'monohybrid').ok, false);
+});
+
+test('blank trait labels fall back per gene so dihybrid classes stay distinct', () => {
+  const fallbacks = {
+    dom1: 'Gene 1 dominant',
+    rec1: 'Gene 1 recessive',
+    intermediate: 'Intermediate',
+    dom2: 'Gene 2 dominant',
+    rec2: 'Gene 2 recessive',
+  };
+  const blank = { dom1: '', rec1: '', intermediate: '', dom2: '', rec2: '' };
+  const names = resolvePhenotypeNames(blank, fallbacks);
+  assert.equal(names.dom_rec, 'Gene 1 dominant + Gene 2 recessive');
+  assert.equal(names.rec_dom, 'Gene 1 recessive + Gene 2 dominant');
+  // Boundary: typed labels are trimmed and mix with fallbacks.
+  const mixed = resolvePhenotypeNames({ ...blank, dom1: ' Purple ', rec2: 'Wrinkled' }, fallbacks);
+  assert.equal(mixed.dom_dom, 'Purple + Gene 2 dominant');
+  assert.equal(mixed.dom_rec, 'Purple + Wrinkled');
+  // Failure path: whitespace only counts as blank.
+  assert.equal(resolvePhenotypeNames({ ...blank, dom1: '   ' }, fallbacks).dominant, 'Gene 1 dominant');
+
+  const app = readFileSync(new URL('../src/apps/punnett-square/App.tsx', import.meta.url), 'utf8');
+  // Wiring: each fallback is the dihybrid gene label in dihybrid mode, so every key is checked.
+  assert.match(app, /dom1: mode === 'dihybrid' \? ui\.traitPlaceholderDom1 : ui\.phenoDominant/);
+  assert.match(app, /rec1: mode === 'dihybrid' \? ui\.traitPlaceholderRec1 : ui\.phenoRecessive/);
+  assert.match(app, /dom2: ui\.traitPlaceholderDom2/);
+  assert.match(app, /rec2: ui\.traitPlaceholderRec2/);
+});
+
+test('the copied summary names the dominance model of a monohybrid cross only', () => {
+  const summary = (mode: 'monohybrid' | 'dihybrid', p: string, dominance: 'complete' | 'incomplete') => {
+    const result = computeCross(p, p, mode, dominance);
+    assert.ok(result.ok);
+    return formatCrossSummary(result, {
+      title: 'T',
+      crossLabel: 'Cross',
+      dominanceLabel: 'Dominance model',
+      dominanceNames: { complete: 'Complete dominance', incomplete: 'Incomplete dominance' },
+      genotypeRatioLabel: 'G',
+      phenotypeRatioLabel: 'P',
+      genotypesHeading: 'GH',
+      phenotypesHeading: 'PH',
+      phenotypeNames: resolvePhenotypeNames(
+        { dom1: '', rec1: '', intermediate: '', dom2: '', rec2: '' },
+        { dom1: 'D', rec1: 'R', intermediate: 'I', dom2: 'D2', rec2: 'R2' },
+      ),
+      formatPercent: (f) => String(f),
+    });
+  };
+  assert.match(summary('monohybrid', 'Aa', 'complete'), /^Dominance model: Complete dominance$/m);
+  assert.match(summary('monohybrid', 'Aa', 'incomplete'), /^Dominance model: Incomplete dominance$/m);
+  // Boundary and failure path: a dihybrid copy never claims a model the toggle cannot apply.
+  assert.doesNotMatch(summary('dihybrid', 'AaBb', 'incomplete'), /Dominance model/);
 });

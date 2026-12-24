@@ -1,0 +1,68 @@
+{
+  "name": "POD 利润计算器",
+  "title": "POD 按需印刷利润计算器：T 恤与周边商品",
+  "summary": "计算按需印刷（POD）服装和周边商品的单件净利润、利润率、投资回报率（ROI）、保本售价和月度收益。",
+  "description": "在浏览器中估算按需印刷 T 恤和周边的利润。对比 Etsy、Shopify、Amazon Merch 或自定义费率，算出保本售价，并导出 CSV 明细。",
+  "keywords": "POD利润计算器 按需印刷利润 T恤定价 周边商品利润率 Etsy手续费 Shopify手续费 亚马逊Merch 保本价计算",
+  "steps": [
+    "选择平台费率预设（Etsy、Shopify、Amazon Merch 或自定义），自动填入常见的交易费、支付手续费和上架费。",
+    "输入零售价、向买家收取的运费、商品成本、代发运费、折扣、单笔订单广告费和预计月销量。",
+    "查看单件净利润、利润率、ROI、保本零售价和月度预测，然后复制或下载 CSV 明细。"
+  ],
+  "example": "在 Etsy 上以 $28.00 售卖一件 T 恤，另收 $4.99 运费（总收入 $32.99），商品成本 $11.50，代发运费 $4.50，折扣 0%，交易费 6.5%（$2.14），支付手续费 3.0% + $0.25（$1.24），上架费 $0.20，广告费 $3.50。结果是平台费用合计 $3.58，总成本 $23.08，单件净利润 $9.91，利润率 30.03%，ROI 42.91%，保本零售价 $17.06，月销 100 件时月利润为 $990.60。",
+  "faqs": [
+    {
+      "q": "保本零售价是如何计算的？",
+      "a": "计算器会反推出使净利润恰好为零的零售价（折扣前、不含运费），并计入折扣、按比例收取的交易费和支付手续费、固定费用、商品成本、代发运费以及单笔订单广告费。如果向买家收取的运费已足以覆盖全部成本和费用，保本零售价为 0.00。否则结果向上取整到分，使该价格能够覆盖全部成本和费用。"
+    },
+    {
+      "q": "预设中包含哪些平台费用？",
+      "a": "Etsy 预填 6.5% 交易费、3.0% + 0.25 支付手续费和 0.20 上架费。Shopify 预填 0% 交易费和 2.9% + 0.30 支付手续费。Amazon Merch 预填 15% 平台费。如果您的套餐、国家/地区或品类适用不同费率，可直接修改任意费用栏。"
+    },
+    {
+      "q": "这里的利润率和 ROI 有什么区别？",
+      "a": "利润率是净利润除以总收入（买家支付的每一笔钱中您能留下的比例）。ROI 是净利润除以总成本，总成本包括商品成本、代发运费、平台费用和广告费（即为生产和销售该订单所花资金的回报率）。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "价格与成本",
+    "platformLabel": "平台费率预设",
+    "presetEtsy": "Etsy",
+    "presetShopify": "Shopify",
+    "presetAmazonMerch": "Amazon Merch",
+    "presetCustom": "自定义",
+    "pricingHeading": "订单定价与广告",
+    "retailPrice": "零售价",
+    "shippingCharged": "向买家收取的运费",
+    "discountPct": "折扣（%）",
+    "adCostPerOrder": "单笔订单广告费",
+    "costsHeading": "生产与代发",
+    "baseCost": "商品成本",
+    "fulfillmentShipping": "代发运费",
+    "feesHeading": "平台与支付费用",
+    "transactionPct": "交易费（%）",
+    "paymentPct": "支付手续费（%）",
+    "paymentFixed": "固定支付手续费",
+    "listingFee": "上架费",
+    "monthlyUnits": "月销量",
+    "resetDefaults": "恢复默认值",
+    "summaryHeading": "利润概览",
+    "netProfitLabel": "单件净利润",
+    "profitMargin": "利润率",
+    "roi": "ROI（成本回报率）",
+    "breakEvenPrice": "保本零售价",
+    "monthlyRevenue": "月收入",
+    "monthlyProfit": "月净利润",
+    "breakdownHeading": "单笔订单明细",
+    "metric": "项目",
+    "value": "金额",
+    "discountedPrice": "折后零售价",
+    "grossRevenue": "单笔订单总收入",
+    "transactionFee": "交易费",
+    "paymentFee": "支付处理费",
+    "totalFees": "平台费用合计",
+    "totalCost": "单笔订单总成本",
+    "netProfit": "单件净利润",
+    "errorInvalid": "请输入有效的非负数（零售价须大于 0，百分比为 0 到 99，交易费与支付手续费合计须低于 100%）。"
+  }
+}

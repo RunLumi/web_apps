@@ -2,7 +2,7 @@
   "name": "Solucionador de triángulos",
   "title": "Resolver triángulos en línea: lados, ángulos y área",
   "summary": "Calcula lo que le falta a cualquier triángulo usando la ley de senos, la ley de cosenos y la fórmula de Herón.",
-  "description": "Ingresa tres datos de un triángulo y obtén sus lados, ángulos, área, perímetro, alturas, radios inscrito y circunscrito y clasificación, con diagrama incluido.",
+  "description": "Ingresa tres datos de un triángulo y obtén lados, ángulos, área, perímetro, alturas, radios inscrito y circunscrito y clasificación, con diagrama.",
   "keywords": "resolver triángulos, calculadora de triángulos, ley de cosenos, ley de senos, sacar ángulos de un triángulo, encontrar el lado que falta, área de un triángulo, fórmula de Herón",
   "steps": [
     "Selecciona el caso (LLL, LAL, ALA o AAL) según los tres datos que tienes.",

@@ -1,0 +1,76 @@
+{
+  "name": "Resolução de triângulos",
+  "title": "Resolver triângulos online: lados, ângulos e área",
+  "summary": "Resolva um triângulo qualquer a partir de lados ou ângulos, com a lei dos senos, a lei dos cossenos e a fórmula de Heron.",
+  "description": "Indique três medidas (SSS, SAS, ASA ou AAS) e obtenha lados, ângulos, área, perímetro, alturas, raios e classificação, com uma figura à escala.",
+  "keywords": "resolver triângulos calculadora de triângulos determinar lado em falta amplitude dos ângulos área de um triângulo lei dos senos lei dos cossenos fórmula de Heron raio da circunferência inscrita",
+  "steps": [
+    "Selecione o caso (SSS, SAS, ASA ou AAS) correspondente às três medidas que conhece.",
+    "Introduza os comprimentos dos lados (até 10 000 000) e os ângulos em graus (entre 0° e 180°), ou escolha um exemplo predefinido.",
+    "Analise a área, a figura do triângulo, os ângulos, as alturas, os raios e a classificação e, em seguida, copie o resumo."
+  ],
+  "example": "No caso SSS, com os lados a = 3, b = 4 e c = 5: pela lei dos cossenos obtêm-se os ângulos A = 36,87°, B = 53,13° e C = 90°. Sendo o semiperímetro s = 6, a fórmula de Heron dá Área = 6, Perímetro = 12, alturas ha = 4, hb = 3, hc = 2,4, raio da circunferência inscrita r = 1 e raio da circunferência circunscrita R = 2,5 (triângulo retângulo escaleno).",
+  "faqs": [
+    {
+      "q": "Que casos de resolução de triângulos são suportados?",
+      "a": "A ferramenta resolve os casos SSS (três lados), SAS (dois lados e o ângulo C por eles formado), ASA (dois ângulos e o lado c adjacente a ambos) e AAS (dois ângulos e o lado a, que não é adjacente a ambos). Todos os ângulos são medidos em graus."
+    },
+    {
+      "q": "Como se calculam a área e os raios das circunferências inscrita e circunscrita?",
+      "a": "No caso SSS, a área é calculada com a fórmula de Heron √(s(s−a)(s−b)(s−c)). Nos casos SAS, ASA e AAS, utiliza-se ½ab·sin(C). A partir da área e dos lados, o raio da circunferência inscrita é r = Área / s, o da circunferência circunscrita é R = (a·b·c) / (4·Área) e cada altura é h = 2·Área / lado."
+    },
+    {
+      "q": "Porque é que surge um alerta de triângulo inválido?",
+      "a": "No caso SSS, a soma de quaisquer dois lados tem de ser estritamente superior ao terceiro lado (desigualdade triangular). Nos casos ASA e AAS, a soma dos dois ângulos indicados tem de ser estritamente inferior a 180°. Todos os lados têm de ser positivos e não podem exceder 10 000 000."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Caso de resolução",
+    "modeSss": "SSS",
+    "modeSas": "SAS",
+    "modeAsa": "ASA",
+    "modeAas": "AAS",
+    "modeSssDesc": "Três lados conhecidos (a, b, c)",
+    "modeSasDesc": "Dois lados e o ângulo por eles formado (a, ∠C, b)",
+    "modeAsaDesc": "Dois ângulos e o lado adjacente a ambos (∠A, c, ∠B)",
+    "modeAasDesc": "Dois ângulos e um lado oposto a um deles (∠A, ∠B, a)",
+    "presetsLabel": "Exemplos predefinidos",
+    "preset345": "3-4-5",
+    "preset555": "5-5-5",
+    "preset556": "5-5-6",
+    "inputsHeading": "Dados conhecidos",
+    "sideA": "Lado a",
+    "sideB": "Lado b",
+    "sideC": "Lado c",
+    "angleA": "Ângulo A, em graus (°)",
+    "angleB": "Ângulo B, em graus (°)",
+    "angleC": "Ângulo C, em graus (°)",
+    "sideHint": "Número positivo, no máximo 10 000 000",
+    "angleHint": "Graus, estritamente entre 0 e 180",
+    "resultHeading": "Solução",
+    "areaLabel": "Área",
+    "diagramLabel": "Pré-visualização do triângulo",
+    "diagramAlt": "Figura à escala de um triângulo com os lados a={a}, b={b}, c={c} e os ângulos A={angleA}°, B={angleB}°, C={angleC}°",
+    "perimeterLabel": "Perímetro (P)",
+    "semiperimeterLabel": "Semiperímetro (s)",
+    "heightALabel": "Altura relativa ao lado a (ha)",
+    "heightBLabel": "Altura relativa ao lado b (hb)",
+    "heightCLabel": "Altura relativa ao lado c (hc)",
+    "inradiusLabel": "Raio da circunferência inscrita (r)",
+    "circumradiusLabel": "Raio da circunferência circunscrita (R)",
+    "classificationLabel": "Classificação",
+    "classificationPattern": "Triângulo {angleType} {sideType}",
+    "sideEquilateral": "equilátero",
+    "sideIsosceles": "isósceles",
+    "sideScalene": "escaleno",
+    "angleAcute": "acutângulo",
+    "angleRight": "retângulo",
+    "angleObtuse": "obtusângulo",
+    "errorInvalidNumber": "Introduza números positivos válidos nos três campos.",
+    "errorBounds": "Os lados têm de estar entre 0 e 10 000 000 e os ângulos estritamente entre 0° e 180°.",
+    "errorTriangleInequality": "Triângulo inválido: a soma de quaisquer dois lados tem de ser estritamente superior ao terceiro lado.",
+    "errorAngleSum": "Triângulo inválido: a soma dos ângulos A e B tem de ser estritamente inferior a 180°.",
+    "errorInvalidTriangle": "Não é possível formar um triângulo válido com estes valores.",
+    "summaryTitle": "Resolução do triângulo"
+  }
+}

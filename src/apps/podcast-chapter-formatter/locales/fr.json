@@ -1,0 +1,74 @@
+{
+  "name": "Formateur de chapitres de podcast",
+  "title": "Créer des chapitres de podcast : YouTube, JSON, Podlove",
+  "summary": "Nettoyez les horodatages de votre podcast, décalez-les pour les pubs d’intro, vérifiez les règles YouTube et exportez en JSON Podcasting 2.0, XML Podlove ou Markdown.",
+  "description": "Horodatages en vrac ? Décalez-les après une pub, contrôlez les règles YouTube, exportez en texte YouTube, JSON Podcasting 2.0, Podlove XML ou Markdown.",
+  "keywords": "chapitres podcast horodatage convertisseur timestamps chapitres youtube podcasting 2.0 json podlove xml décaler les horodatages",
+  "steps": [
+    "Collez vos notes de chapitres avec des horodatages dans n’importe quel format courant (par exemple 0:00 Titre, [01:30] Sujet, (12:45) - Questions, horodatage en fin de ligne ou lignes séparées par des tabulations).",
+    "Vous pouvez indiquer la durée totale de l’épisode, appliquer un décalage positif ou négatif en secondes pour les pubs d’intro et choisir le tri automatique, la gestion des doublons ou le format HH:MM:SS.",
+    "Corrigez les alertes YouTube ou de durée affichées dans le panneau, choisissez YouTube, JSON, Podlove XML ou Markdown, puis copiez ou téléchargez le fichier final."
+  ],
+  "example": "Collez « [00:00] Accroche », « (02:15) - Sujet principal » et « Questions - 05:30 », puis appliquez un décalage de +30 secondes pour une pub en pre-roll. L’outil déplace les chapitres à 00:30, 02:45 et 06:00, signale que 00:00 manque et, après un clic pour ajouter un chapitre 00:00 Introduction, exporte un texte YouTube propre (00:00 Introduction, 00:30 Accroche, 02:45 Sujet principal, 06:00 Questions) et un JSON Podcasting 2.0 avec les valeurs startTime 0, 30, 165 et 360.",
+  "faqs": [
+    {
+      "q": "Pourquoi l’outil m’avertit-il si 00:00 manque ou s’il y a moins de 3 chapitres ?",
+      "a": "YouTube n’active les chapitres cliquables que si la liste d’horodatages commence à 00:00, contient au moins 3 chapitres dans l’ordre croissant et donne à chaque chapitre une durée d’au moins 10 secondes."
+    },
+    {
+      "q": "Quand utiliser les chapitres JSON Podcasting 2.0 plutôt que Podlove Simple Chapters XML ?",
+      "a": "Utilisez le JSON Podcasting 2.0 (version 1.2.0) pour les flux RSS modernes avec la balise podcast:chapters, qui gère des métadonnées plus riches et s’analyse plus proprement. Utilisez Podlove Simple Chapters XML (version 1.2) si votre hébergeur, lecteur ou ancien flux attend précisément du XML psc:chapters."
+    },
+    {
+      "q": "Comment mettre à jour les horodatages après l’ajout ou le retrait d’une pub d’intro ?",
+      "a": "Saisissez la durée de la pub dans le champ de décalage : par exemple +30 pour repousser chaque chapitre de 30 secondes après l’insertion d’une pub, ou -45 pour les avancer après avoir raccourci l’intro. Les horodatages qui passeraient sous zéro sont ramenés à 00:00."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Notes de chapitres",
+    "clear": "Effacer",
+    "loadExample": "Charger un exemple",
+    "placeholder": "[00:00] Bienvenue\n02:15 - Sujet principal\nQuestions - 12:45",
+    "episodeDurationLabel": "Durée de l’épisode (facultatif)",
+    "episodeDurationPlaceholder": "p. ex. 42:30 ou 01:12:00",
+    "offsetLabel": "Décalage (secondes)",
+    "offsetHint": "Utilisez + pour retarder (pub ajoutée) ou − pour avancer (intro raccourcie).",
+    "autoSort": "Trier les chapitres par horodatage",
+    "dedupeTimestamps": "Supprimer les horodatages en double",
+    "forceHours": "Toujours utiliser le format HH:MM:SS",
+    "errorInputLimit": "Le texte dépasse la limite (au maximum 100 000 caractères ou 2 000 lignes).",
+    "errorOffsetInvalid": "Saisissez un décalage valide entre -86 400 et 86 400 secondes.",
+    "errorDurationInvalid": "Saisissez la durée au format MM:SS, HH:MM:SS ou en secondes.",
+    "outputHeading": "Chapitres mis en forme",
+    "formatLabel": "Format d’export",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "chapitres",
+    "episodeLengthLabel": "Durée",
+    "dedupedLabel": "doublons supprimés",
+    "clampedLabel": "chapitres ramenés à 00:00",
+    "emptyPrompt": "Collez vos lignes de chapitres à gauche pour les analyser, les vérifier et les exporter.",
+    "warningsHeading": "Vérifications",
+    "warningsAllGood": "Prêt pour YouTube et les applis de podcast : aucune alerte.",
+    "warnMissingStart": "Le premier chapitre commence à {ts} au lieu de 00:00 (exigé par YouTube).",
+    "warnOutOfOrder": "Ligne {line} : « {title} » ({ts}) est placé après un horodatage plus tardif. YouTube exige un ordre croissant ; activez le tri.",
+    "addZeroChapter": "Ajouter 00:00 Introduction",
+    "defaultIntroTitle": "Introduction",
+    "warnTooFew": "YouTube exige au moins 3 chapitres (actuellement {count}).",
+    "warnShortChapter": "Le chapitre « {title} » ({ts}) dure {duration} s, sous le minimum de 10 secondes.",
+    "warnDuplicateTimestamp": "Ligne {line} : « {title} » reprend l’horodatage {ts}.",
+    "warnClampedNegative": "Ligne {line} : « {title} » passait avant 00:00 et a été ramené à 00:00.",
+    "warnAfterDuration": "Ligne {line} : « {title} » ({ts}) commence après la fin de l’épisode.",
+    "parseIssuesHeading": "Lignes ignorées",
+    "issueUnparseable": "Ligne {line} : impossible de lire un horodatage dans « {raw} ».",
+    "issueMissingTitle": "Ligne {line} : horodatage trouvé, mais le titre manque (« {raw} »).",
+    "tableHeading": "Détail des chapitres",
+    "colIndex": "#",
+    "colTimestamp": "Horodatage",
+    "colDuration": "Durée",
+    "colTitle": "Titre",
+    "durationUnknown": "—"
+  }
+}

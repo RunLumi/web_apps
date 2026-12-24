@@ -1,8 +1,8 @@
 {
   "name": "Conventional Commit & SemVer Version Bump Calculator",
-  "title": "Conventional Commit and SemVer 2.0.0 version bump calculator with changelog generator",
+  "title": "SemVer Version Bump Calculator from Conventional Commits",
   "summary": "Parse Conventional Commits to compute the next SemVer version, 0.x pre-1.0 bump, prerelease tag, Markdown changelog, and git tag command.",
-  "description": "Analyze Conventional Commits 1.0.0 messages offline to determine major, minor, patch, or prerelease SemVer 2.0.0 bumps, enforce 0.y.z initial development rules, flag invalid commits, and generate Markdown changelogs and git tag commands.",
+  "description": "Get the major, minor, patch or prerelease SemVer 2.0.0 bump from Conventional Commits in your browser: 0.x rules, invalid-line flags, changelog, git tag.",
   "keywords": "semver calculator conventional commits version bump changelog generator git tag semantic versioning 2.0.0 prerelease",
   "steps": [
     "Enter your current SemVer 2.0.0 version (with or without a leading v, optional prerelease, or build metadata) and pick an optional prerelease channel.",
@@ -76,6 +76,6 @@
     "errorInvalidVersion": "Invalid SemVer 2.0.0 format. Expected major.minor.patch with optional v prefix, prerelease, or build metadata.",
     "errorCommitsTooLong": "Commit log exceeds the 200,000-character limit.",
     "errorTooManyLines": "Commit log exceeds the 2,000-line limit.",
-    "privacyNote": "All commit parsing and version calculation run locally in your browser with zero network requests or storage."
+    "privacyNote": "Your version and commit messages are processed in your browser and are never sent or stored."
   }
 }

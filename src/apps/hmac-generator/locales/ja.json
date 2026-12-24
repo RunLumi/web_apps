@@ -1,0 +1,59 @@
+{
+  "name": "HMAC署名の生成・検証ツール",
+  "title": "HMAC生成・検証ツール（SHA-256・SHA-512対応）",
+  "summary": "Web Cryptoを使い、Hex・Base64・Base64URL形式のHMAC署名をブラウザ上で生成・検証できます。",
+  "description": "WebhookやAPI向けのHMAC署名（SHA-256・SHA-512・SHA-384・SHA-1）をブラウザで計算・照合。秘密鍵とメッセージが送信・保存されることはありません。",
+  "keywords": "hmac 生成 hmac 検証 sha256 sha512 webhook 署名検証 ハッシュ 秘密鍵 web crypto",
+  "steps": [
+    "メッセージ（UTF-8で最大1,000,000バイト）と秘密鍵を入力または貼り付けます（秘密鍵は初期状態で非表示になり、保存されません）。",
+    "ハッシュアルゴリズム（SHA-256、SHA-512、SHA-384、旧式のSHA-1）と出力形式（Hex、Base64、Base64URL）を選びます。",
+    "計算されたHMAC署名をコピーするか、期待する署名を貼り付けて定数時間で一致を確認します。"
+  ],
+  "example": "標準的なテストベクトル「The quick brown fox jumps over the lazy dog」、秘密鍵「key」、アルゴリズムSHA-256、形式Hexの場合、結果は f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8（16進数64文字）になります。",
+  "faqs": [
+    {
+      "q": "HMACとは何ですか？Webhookの検証ではどう使いますか？",
+      "a": "HMAC（ハッシュベースのメッセージ認証コード）は、SHA-256などの暗号学的ハッシュ関数と共有秘密鍵を組み合わせる仕組みです。APIやWebhookの提供元が秘密鍵でペイロードに署名し、受信側は署名を再計算して、送信元の正しさとデータが改ざんされていないことを確認します。"
+    },
+    {
+      "q": "秘密鍵やメッセージは保存されたり、どこかに送信されたりしますか？",
+      "a": "いいえ。署名はブラウザ標準のWeb Crypto API（crypto.subtle）により、メモリ内だけで計算されます。秘密鍵もメッセージもURL、localStorage、Cookieに書き込まれることはなく、ネットワークで送信されることもありません。"
+    },
+    {
+      "q": "どのアルゴリズムと形式を使えばよいですか？SHA-1が旧式とされる理由は？",
+      "a": "新しいAPIやWebhookにはSHA-256かSHA-512を使います。X-Hub-Signature-256やSlack・Stripeの署名はHex、ShopifyのWebhookはBase64、JWTはBase64URLです。SHA-1は古いシステムの検証用にのみ用意しており、新規の連携には非推奨です。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "入力と設定",
+    "clear": "クリア",
+    "loadExample": "サンプルを読み込む",
+    "messageLabel": "メッセージ／ペイロード",
+    "messagePlaceholder": "Webhookのペイロード、API文字列、メッセージなどを貼り付け…",
+    "secretLabel": "秘密鍵",
+    "secretPlaceholder": "HMACの秘密鍵を入力…",
+    "showSecret": "表示",
+    "hideSecret": "非表示",
+    "algorithmLabel": "ハッシュアルゴリズム",
+    "algoSha256": "SHA-256（推奨）",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1（旧式・非推奨）",
+    "sha1Warning": "SHA-1は新しいセキュリティ連携では非推奨です。古いシステムの検証を除き、SHA-256かSHA-512を使ってください。",
+    "formatLabel": "出力形式",
+    "formatHex": "Hex（小文字）",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL（パディングなし）",
+    "verifyLabel": "署名と照合（任意）",
+    "verifyPlaceholder": "比較する署名を貼り付け…",
+    "outputHeading": "HMAC署名",
+    "verifyMatch": "署名が一致しました（定数時間で検証）",
+    "verifyMismatch": "署名が一致しません",
+    "errorEmptySecret": "HMAC署名を計算するには秘密鍵を入力してください。",
+    "errorLimit": "入力が上限を超えています（メッセージはUTF-8で最大1,000,000バイト、秘密鍵は最大65,536バイト）。",
+    "errorUnsupported": "このブラウザ環境ではWeb Crypto API（crypto.subtle）を利用できません。",
+    "bitsUnit": "ビット",
+    "charsUnit": "文字",
+    "privacyNote": "Web Crypto APIを使ってブラウザ内で計算します。秘密鍵とメッセージがネットワークで送信されたり、保存されたり、URLに追加されたりすることはありません。"
+  }
+}

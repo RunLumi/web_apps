@@ -1,10 +1,14 @@
 export const MAX_TEXT_LENGTH = 50_000;
 
+export type TranslationMode = 'text-to-braille' | 'braille-to-text';
+
 export type BrailleCell = {
   char: string;
   braille: string;
   dots: number[];
   label: string;
+  /** True when the character has no braille cell; it is copied unchanged. */
+  unmapped?: boolean;
 };
 
 export type BrailleAlphabetEntry = {
@@ -151,7 +155,8 @@ export function textToBraille(
   let inNumber = false;
   let cellCount = 0;
 
-  for (const ch of input) {
+  // A typographic apostrophe between letters (it’s) is the same UEB apostrophe as '.
+  for (const ch of input.replace(/(?<=[A-Za-z])’(?=[A-Za-z])/g, "'")) {
     if (ch >= '0' && ch <= '9') {
       if (!inNumber) {
         out.push(NUMBER_CELL);
@@ -173,7 +178,8 @@ export function textToBraille(
     }
 
     const wasInNumber = inNumber;
-    inNumber = false;
+    // UEB: a full stop or comma does not end numeric mode (3.5, 1,000).
+    inNumber = inNumber && (ch === '.' || ch === ',');
 
     const lower = ch.toLowerCase();
     const isAsciiUpper = ch >= 'A' && ch <= 'Z';
@@ -233,7 +239,7 @@ export function textToBraille(
     }
 
     out.push(ch);
-    cells.push({ char: ch, braille: ch, dots: [], label: ch });
+    cells.push({ char: ch, braille: ch, dots: [], label: ch, unmapped: true });
   }
 
   return {
@@ -306,7 +312,7 @@ export function brailleToText(input: string): string {
     const punct = GLYPH_TO_PUNCT.get(ch);
     if (punct) {
       out.push(punct);
-      numberMode = false;
+      numberMode = numberMode && (punct === '.' || punct === ',');
       capitalNext = false;
       continue;
     }
@@ -324,4 +330,49 @@ export function brailleToText(input: string): string {
   }
 
   return out.join('');
+}
+
+/** Legend cells for Braille input: patterns, spaces, line breaks and unmapped characters. */
+export function brailleInputCells(input: string): BrailleCell[] {
+  return Array.from(input, (ch): BrailleCell => {
+    if (ch === ' ' || ch === '\u2800') return { char: ' ', braille: ch, dots: [], label: 'space' };
+    if (ch === '\n' || ch === '\r' || ch === '\t') {
+      return { char: ch, braille: ch, dots: [], label: 'newline' };
+    }
+    const dots = unicodeToDots(ch);
+    if (dots.length === 0) return { char: ch, braille: ch, dots, label: ch, unmapped: true };
+    const label = ch === '⠠' ? 'capital' : ch === '⠼' ? 'number' : ch === '⠰' ? 'letter' : ch;
+    return { char: ch, braille: ch, dots, label };
+  });
+}
+
+/**
+ * Counts characters that were copied to the output unconverted: input without braille dots and,
+ * when decoding, braille patterns this tool has no mapping for.
+ */
+export function unsupportedCount(
+  mode: TranslationMode,
+  cells: readonly BrailleCell[],
+  output: string,
+): number {
+  const unmapped = cells.filter((cell) => cell.unmapped).length;
+  if (mode === 'text-to-braille') return unmapped;
+  return unmapped + (output.match(/[\u2801-\u28ff]/g)?.length ?? 0);
+}
+
+/**
+ * Re-expresses the input when the user switches mode: text becomes Braille for braille-to-text mode
+ * and Braille becomes text otherwise. Input over the limit cannot be converted, so it is returned
+ * unchanged instead of being replaced.
+ */
+export function inputForMode(input: string, mode: TranslationMode, markCapitals: boolean): string {
+  if (input.length > MAX_TEXT_LENGTH) return input;
+  return mode === 'braille-to-text'
+    ? textToBraille(input, { markCapitals }).braille
+    : brailleToText(input);
+}
+
+/** Download name for an output: Braille output is braille.txt, decoded text is text.txt. */
+export function outputFileName(mode: TranslationMode): string {
+  return mode === 'text-to-braille' ? 'braille.txt' : 'text.txt';
 }

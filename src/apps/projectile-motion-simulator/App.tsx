@@ -64,6 +64,7 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const calc = calculateProjectile(parsedInput);
+  const errorCode = calc.ok ? null : calc.error;
 
   const speedUnit = form.units === 'metric' ? ui.unitSpeedMetric : ui.unitSpeedImperial;
   const lengthUnit = form.units === 'metric' ? ui.unitLengthMetric : ui.unitLengthImperial;
@@ -124,11 +125,11 @@ export default function App({ lang, ui, common }: AppProps) {
   const setUnits = (nextUnits: UnitSystem) => {
     setForm((prev) => {
       if (prev.units === nextUnits) return prev;
-      const nextV0 = formatConvertedInputValue(parseField(prev.v0), prev.units, nextUnits, 2);
-      const nextH0 = formatConvertedInputValue(parseField(prev.h0), prev.units, nextUnits, 2);
+      const nextV0 = formatConvertedInputValue(parseField(prev.v0), prev.units, nextUnits);
+      const nextH0 = formatConvertedInputValue(parseField(prev.h0), prev.units, nextUnits);
       const nextGravity =
         prev.gravityPreset === 'custom'
-          ? formatConvertedInputValue(parseField(prev.gravity), prev.units, nextUnits, 5)
+          ? formatConvertedInputValue(parseField(prev.gravity), prev.units, nextUnits)
           : roundGravityForInput(getGravityForPreset(prev.gravityPreset, nextUnits));
 
       return {
@@ -231,6 +232,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_SPEED}
               step="any"
               value={form.v0}
+              aria-invalid={errorCode === 'invalidSpeed'}
               onChange={(e) => setForm((prev) => ({ ...prev, v0: e.target.value }))}
             />
           </label>
@@ -243,6 +245,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_HEIGHT}
               step="any"
               value={form.h0}
+              aria-invalid={errorCode === 'invalidHeight'}
               onChange={(e) => setForm((prev) => ({ ...prev, h0: e.target.value }))}
             />
           </label>
@@ -257,6 +260,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={90}
               step="any"
               value={form.angleDeg}
+              aria-invalid={errorCode === 'invalidAngle'}
               onChange={(e) => setForm((prev) => ({ ...prev, angleDeg: e.target.value }))}
             />
           </label>
@@ -296,6 +300,7 @@ export default function App({ lang, ui, common }: AppProps) {
             max={MAX_GRAVITY}
             step="any"
             value={form.gravity}
+            aria-invalid={errorCode === 'invalidGravity'}
             onChange={(e) =>
               setForm((prev) => ({
                 ...prev,
@@ -579,7 +584,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
             <h3>{ui.checkpointsTitle}</h3>
             <div className="table-scroll">
-              <table>
+              <table aria-label={ui.checkpointsTitle}>
                 <thead>
                   <tr>
                     <th>{ui.colCheckpoint}</th>
@@ -607,7 +612,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
             <h3>{ui.comparisonTitle}</h3>
             <div className="table-scroll">
-              <table>
+              <table aria-label={ui.comparisonTitle}>
                 <thead>
                   <tr>
                     <th>{ui.colAngle}</th>

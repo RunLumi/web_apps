@@ -1,0 +1,59 @@
+{
+  "name": "Visueller Braille-Übersetzer und Lerntabelle",
+  "title": "Braille-Übersetzer UEB Grade 1: Punktzellen und A–Z-Tabelle",
+  "summary": "Wandelt die Buchstaben A–Z, Ziffern und zehn Satzzeichen in die Einheitliche Englische Brailleschrift (UEB) Grade 1 um, übersetzt Braille zurück in Text und zeigt jeden erhabenen Punkt visuell an.",
+  "description": "Kostenloser Braille-Übersetzer für UEB Grade 1 mit Punktzellen und A–Z-Lerntabelle. Ihre Eingabe wird nie gesendet, gespeichert oder an die URL angehängt.",
+  "keywords": "braille übersetzer ueb grade 1 punkte alphabet tabelle barrierefreiheit konverter unicode",
+  "steps": [
+    "Wählen Sie den Modus Text → Brailleschrift oder Brailleschrift → Text und fügen Sie bis zu 50.000 Zeichen ein oder geben Sie sie ein.",
+    "Schalten Sie im Modus Text → Brailleschrift das Großschreibezeichen (⠠) ein oder aus, um festzulegen, ob Großbuchstaben ein Punkt-6-Präfix erhalten.",
+    "Prüfen Sie jede interaktive 2×3-Punktzelle einzeln, sehen Sie sich unten die A–Z-Lerntabelle an und kopieren Sie dann das Ergebnis oder laden Sie es als Textdatei herunter."
+  ],
+  "example": "Bei der Übersetzung von „Hello 2026“ mit aktivierten Großschreibezeichen entsteht „⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋“ (11 Braille-Zellen): Das Großschreibezeichen ⠠ (Punkt 6) steht vor dem H, und das Zahlzeichen ⠼ (Punkte 3, 4, 5, 6) leitet die Ziffern 2, 0, 2, 6 ein.",
+  "faqs": [
+    {
+      "q": "Was ist Grade 1 der Einheitlichen Englischen Brailleschrift (UEB)?",
+      "a": "Grade 1 (ohne Kürzungen) ordnet jedem Buchstaben und jeder Ziffer eine 6-Punkt-Zelle zu. Dieses Tool ordnet außerdem zehn Satzzeichen zu; Buchstaben mit Akzenten oder Umlauten und alle anderen Zeichen bleiben unverändert. Jeder Großbuchstabe erhält ein eigenes ⠠; die Großschreibezeichen für ganze Wörter und Passagen (⠠⠠, ⠠⠠⠠) werden nicht unterstützt. Diese Schrift eignet sich zum Lernen des Alphabets, zum Beschriften von Gegenständen und zum Prüfen exakter Unicode-Braille-Muster."
+    },
+    {
+      "q": "Warum beginnen Zahlen mit dem Zahlzeichen ⠼ und verwenden die Buchstaben a–j erneut?",
+      "a": "Eine Zelle mit sechs Punkten hat 64 mögliche Punktkombinationen, daher teilen sich die Ziffern 1–9 und 0 die Muster der Buchstaben a–j. Das Zahlzeichen ⠼ (Punkte 3, 4, 5, 6) schaltet auf Ziffern um. Ein Punkt oder Komma behält diesen Modus bei (3.5 ist ⠼⠉⠲⠑); ein Leerzeichen oder jedes andere Zeichen beendet ihn."
+    },
+    {
+      "q": "Wie funktioniert die Unicode-Formel für die Braille-Punkte?",
+      "a": "Unicode ordnet Braille-Muster dem Bereich U+2800 bis U+28FF zu. Ausgehend von 0x2800 addiert jeder erhabene Punkt d das Bit (1 << (d − 1)): Punkt 1 addiert 1, Punkt 2 addiert 2, Punkt 3 addiert 4, Punkt 4 addiert 8, Punkt 5 addiert 16 und Punkt 6 addiert 32."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Übersetzungsmodus",
+    "modeTextToBraille": "Text → Brailleschrift",
+    "modeBrailleToText": "Brailleschrift → Text",
+    "inputHeading": "Eingabe",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholderText": "Text, Zahlen oder Satzzeichen eingeben…",
+    "placeholderBraille": "Unicode-Braille-Muster einfügen (z. B. ⠠⠓⠑⠇⠇⠕)…",
+    "markCapitals": "Großbuchstaben markieren (⠠)",
+    "outputHeading": "Ausgabe",
+    "cellsLabel": "Braille-Zellen",
+    "charactersLabel": "Zeichen",
+    "emptyPrompt": "Text oder Braille-Muster zum Übersetzen eingeben.",
+    "errorLimit": "Die Eingabe ist zu lang (maximal 50.000 Zeichen).",
+    "unsupportedNote": "Nicht umwandelbare Zeichen, unverändert übernommen: {n}",
+    "legendHeading": "Visuelle Punktaufschlüsselung",
+    "legendHint": "Bewegen Sie den Mauszeiger über eine Zelle oder fokussieren Sie sie, um ihre erhabenen Punktnummern zu sehen.",
+    "legendTruncated": "Angezeigt werden die ersten",
+    "legendOf": "von",
+    "legendCells": "Zellen.",
+    "dotsLabel": "Punkte",
+    "noDots": "keine",
+    "indicatorCapital": "Großschreibezeichen",
+    "indicatorNumber": "Zahlzeichen",
+    "indicatorLetter": "Buchstabenzeichen",
+    "indicatorSpace": "Leerzeichen",
+    "indicatorNewline": "Zeilenumbruch",
+    "selectedCell": "Ausgewählte Zelle",
+    "chartHeading": "A–Z-Lerntabelle für Grade-1-Braille",
+    "chartHint": "Jede Karte zeigt den Buchstaben, das Unicode-Braille-Zeichen, das 2×3-Punktmuster und die nummerierten Punktpositionen."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "Convertisseur de taille de bague",
+  "title": "Convertisseur de taille de bague : US, UK, EU et Japon",
+  "summary": "Convertissez le diamètre intérieur d'une bague ou le tour de doigt en tailles US, UK, EU/ISO et JP/CN.",
+  "description": "Trouvez votre taille de bague US, UK/AU, EU/ISO et Japon/Chine par diamètre ou tour de doigt en mm : astuces avec bande de papier et tableau complet.",
+  "keywords": "convertisseur taille de bague tableau correspondance diamètre circonférence tour de doigt US UK EU ISO JP connaître sa taille de bague mm",
+  "steps": [
+    "Choisissez le mode de recherche : diamètre intérieur de la bague (mm), tour de doigt (mm) ou taille US.",
+    "Saisissez votre mesure en millimètres (diamètre de 13,9 à 22,4 mm ou circonférence de 43,5 à 70,4 mm) ou choisissez une taille US.",
+    "Lisez les tailles US, UK, EU/ISO et Japon/Chine les plus proches, vérifiez la ligne surlignée du tableau et copiez le récapitulatif."
+  ],
+  "example": "Un diamètre intérieur de bague de 17,3 mm correspond à une circonférence de 54,4 mm et équivaut aux tailles US 7, UK N 1/2, EU 54 et JP 14.",
+  "faqs": [
+    {
+      "q": "Comment mesurer précisément sa taille de bague avec une bande de papier ou une bague existante ?",
+      "a": "Pour mesurer un doigt, enroulez à sa base une bande de papier non extensible de 5 mm, bien ajustée, marquez l'endroit où elle se chevauche et mesurez la longueur en millimètres : c'est la circonférence. Pour mesurer une bague, posez-la à plat sur une règle et mesurez le diamètre d'un bord intérieur à l'autre, sans inclure l'épaisseur du métal."
+    },
+    {
+      "q": "Pourquoi ne pas se fier aux cercles de bague non étalonnés, affichés à l'écran ou à imprimer ?",
+      "a": "Les écrans et les imprimantes utilisent des réglages de DPI et de zoom différents : un cercle affiché à l'écran peut donc ne pas correspondre aux millimètres réels, sauf si vous l'étalonnez avec une règle physique ou une carte de crédit. Mesurer directement avec une règle millimétrée évite les erreurs d'échelle."
+    },
+    {
+      "q": "Que faire si ma mesure tombe entre deux tailles ?",
+      "a": "La taille du doigt varie selon la température, l'hydratation et le moment de la journée, et les anneaux larges (6 mm ou plus) serrent davantage que les anneaux fins. Mesurez à température ambiante en fin de journée, vérifiez que la bague franchit bien l'articulation et prenez une demi-taille au-dessus pour un anneau large."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Mesure et mode de recherche",
+    "modeLabel": "Mode de recherche",
+    "modeDiameter": "Par diamètre intérieur (mm)",
+    "modeCircumference": "Par circonférence intérieure (mm)",
+    "modeUs": "Par taille US",
+    "diameterLabel": "Diamètre intérieur (mm)",
+    "circumferenceLabel": "Circonférence intérieure (mm)",
+    "usSelectLabel": "Taille de bague US / Canada",
+    "sizingNoteHeading": "Conseil rapide de mesure et d'étalonnage",
+    "sizingNotePaper": "Mesurez avec une règle millimétrée le diamètre intérieur d'une bague existante, d'un bord à l'autre, ou enroulez une bande de papier bien ajustée autour du doigt et mesurez en mm la longueur marquée.",
+    "sizingNoteDpi": "La résolution (DPI) de l'écran et l'échelle d'impression varient selon les appareils : vérifiez toujours vos mesures avec une vraie règle millimétrée au lieu de vous fier à un écran non étalonné.",
+    "errorDiameter": "Saisissez un diamètre intérieur compris entre 13,9 et 22,4 mm.",
+    "errorCircumference": "Saisissez une circonférence intérieure comprise entre 43,5 et 70,4 mm.",
+    "errorUs": "Sélectionnez une taille de bague US valide entre 3 et 13.",
+    "resultHeading": "Taille de bague internationale la plus proche",
+    "noMatchPrompt": "Saisissez une mesure valide à gauche pour mettre en évidence la taille internationale la plus proche.",
+    "measuredCalcLabel": "Calculé à partir de votre saisie (diamètre / circonférence)",
+    "labelDiameter": "Diamètre intérieur",
+    "labelCircumference": "Circonférence intérieure",
+    "labelUs": "US et Canada",
+    "labelUk": "UK / Australie",
+    "labelEu": "EU / ISO",
+    "labelJp": "Japon / Chine",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "Tableau international des tailles de bague (US 3–13)",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "Diamètre (mm)",
+    "colCircumference": "Circonférence (mm)"
+  }
+}

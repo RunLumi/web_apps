@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   COMMON_PRESETS,
+  highlightSegments,
   MAX_MATCHES,
   MAX_PATTERN_LENGTH,
   MAX_TEXT_LENGTH,
@@ -213,5 +214,37 @@ describe('regex-tester', () => {
       [2, 3],
       [3, 3],
     ]);
+  });
+
+  const segmentsFor = (pattern: string, flags: string, text: string) =>
+    highlightSegments(text, runRegex(pattern, flags, text).matches).map((s) => [s.text, s.marked]);
+
+  it('builds highlight segments that agree with the match list', () => {
+    assert.deepEqual(segmentsFor('\\d+', 'g', 'a1b22'), [
+      ['a', false],
+      ['1', true],
+      ['b', false],
+      ['22', true],
+    ]);
+  });
+
+  it('marks a zero-length match on empty text', () => {
+    assert.deepEqual(segmentsFor('a*', 'g', ''), [['', true]]);
+    assert.deepEqual(segmentsFor('a', 'g', ''), []);
+  });
+
+  it('never splits a surrogate pair in the highlighted preview', () => {
+    assert.deepEqual(segmentsFor('.', 'g', 'a💩b'), [
+      ['a', true],
+      ['💩', true],
+      ['b', true],
+    ]);
+    assert.deepEqual(segmentsFor('x*', 'g', '💩'), [
+      ['', true],
+      ['💩', false],
+      ['', true],
+      ['', true],
+    ]);
+    assert.deepEqual(segmentsFor('[', 'g', '💩'), [['💩', false]]);
   });
 });

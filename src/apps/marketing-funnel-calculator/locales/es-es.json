@@ -1,0 +1,55 @@
+{
+  "name": "Calculadora de funnel de marketing",
+  "title": "Calculadora de funnel de marketing: CPM, CTR, CPC y ROAS",
+  "summary": "Calcula CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, beneficio neto y ROI de todo tu embudo publicitario.",
+  "description": "Analiza tu publicidad de pago en el navegador: introduce gasto, impresiones, clics, conversiones e ingresos, calcula CPM, CTR, CPA y ROAS y exporta a CSV.",
+  "keywords": "calculadora funnel marketing embudo cpm cpc ctr cvr cpa roas roi publicidad",
+  "steps": [
+    "Introduce el gasto publicitario total junto con las impresiones, los clics, las conversiones y los ingresos atribuidos.",
+    "Consulta el ROAS y el beneficio neto en el resumen y después analiza cada fase del embudo, desde el CPM y el CTR hasta el CPA y el ROI.",
+    "Copia o descarga la tabla de métricas del embudo como informe CSV para revisar tus campañas."
+  ],
+  "example": "Gastar 2.500 $ en 200.000 impresiones, con 4.000 clics, 120 conversiones y 9.600 $ de ingresos, da un CPM de 12,50, un CTR del 2,00 %, un CPC de 0,625, una tasa de conversión del 3,00 %, un CPA de 20,83, un valor medio de pedido de 80,00, unos ingresos por clic de 2,40, un ROAS de 3,84×, un beneficio neto de 7.100,00 y un ROI del 284,00 %.",
+  "faqs": [
+    {
+      "q": "¿Qué diferencia hay entre ROAS y ROI?",
+      "a": "El ROAS (retorno de la inversión publicitaria) divide los ingresos brutos atribuidos entre el gasto en anuncios (por ejemplo, 9.600 $ / 2.500 $ = 3,84×). El ROI (retorno de la inversión) resta primero el gasto publicitario y expresa el beneficio neto como porcentaje del gasto: (9.600 $ − 2.500 $) / 2.500 $ = 284,00 %."
+    },
+    {
+      "q": "¿Qué relación hay entre CPM, CPC y CPA en un embudo de pago?",
+      "a": "El CPM es lo que te cuestan 1.000 impresiones del anuncio, el CPC es el coste por clic y el CPA es el coste por conversión o adquisición. Cuando mejoran el porcentaje de clics (CTR) y la tasa de conversión (CVR), el CPC y el CPA bajan aunque el CPM no cambie."
+    },
+    {
+      "q": "¿Cómo ayudan el EPC y el AOV a diagnosticar el rendimiento de una campaña?",
+      "a": "Los ingresos por clic (EPC = ingresos / clics) muestran cuánto genera cada visita, y puedes compararlos directamente con el CPC para comprobar la rentabilidad del clic. El valor medio de pedido (AOV = ingresos / conversiones) indica si unas cestas más grandes permiten asumir un CPA más alto."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Datos de la campaña",
+    "summaryHeading": "Rendimiento del embudo",
+    "tableHeading": "Todas las métricas del embudo",
+    "spend": "Gasto publicitario",
+    "impressions": "Impresiones",
+    "clicks": "Clics",
+    "conversions": "Conversiones",
+    "revenue": "Ingresos",
+    "resetDefaults": "Restablecer valores",
+    "roasLabel": "Retorno de la inversión publicitaria (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Métrica",
+    "value": "Valor",
+    "cpm": "CPM (coste por cada 1.000 impresiones)",
+    "ctr": "CTR (porcentaje de clics)",
+    "cpc": "CPC (coste por clic)",
+    "cvr": "CVR (tasa de conversión)",
+    "cpa": "CPA (coste por adquisición)",
+    "aov": "AOV (valor medio de pedido)",
+    "epc": "EPC (ingresos por clic)",
+    "roas": "ROAS (retorno de la inversión publicitaria)",
+    "profit": "Beneficio neto",
+    "roi": "ROI (retorno de la inversión)",
+    "notApplicable": "N/D",
+    "errorInvalid": "Introduce números no negativos de hasta 1.000.000.000.000; las impresiones, los clics y las conversiones deben ser números enteros.",
+    "clicksWarning": "Hay más clics que impresiones, por lo que el CTR supera el 100 %. Revisa los datos."
+  }
+}

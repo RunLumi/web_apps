@@ -1,6 +1,6 @@
 {
   "name": "Dreiecksrechner",
-  "title": "Dreieck berechnen: Seiten, Winkel und Fläche (SSS, SWS, WSW, SWW)",
+  "title": "Dreieck berechnen: Seiten & Winkel (SSS, SWS, WSW, SWW)",
   "summary": "Berechne jedes Dreieck aus Seiten und Winkeln mit Sinussatz, Kosinussatz und der Formel von Heron.",
   "description": "Fehlende Seiten und Winkel eines Dreiecks berechnen, dazu Fläche, Umfang, Höhen, Inkreis- und Umkreisradius sowie Dreiecksart, mit maßstäblicher Skizze.",
   "keywords": "dreieck berechnen, dreiecksrechner, winkel berechnen, seite berechnen, kosinussatz, sinussatz, flächeninhalt dreieck, satz des heron, sss sws wsw sww",

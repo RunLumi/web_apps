@@ -1,15 +1,15 @@
 {
   "name": "Lanzador de dados de rol poliédricos",
-  "title": "Lanzador de dados de rol poliédricos (d4–d100, modificadores e historial)",
+  "title": "Lanzador de dados de rol (d4–d100, modificadores)",
   "summary": "Lanza dados d4 a d100 con reglas de conservar kh/kl, modificadores, probabilidades exactas e historial de la sesión.",
-  "description": "Lanzador de dados de rol gratuito y justo en el navegador, con la aleatoriedad de Web Crypto. Lanza d4, d6, d8, d10, d12, d20 y d100, o usa una notación personalizada como 4d6kh3 o 2d20kh1+5, con fichas por dado, estadísticas exactas de mínimo, máximo y media, e historial en memoria.",
+  "description": "Tira dados de rol de d4 a d100 o expresiones como 4d6kh3 y 2d20kh1+5. Mira cada dado, el mínimo, el máximo y la media exactos, y las tiradas recientes.",
   "keywords": "lanzador de dados rol rpg dnd poliédricos d4 d6 d8 d10 d12 d20 d100 ventaja desventaja 4d6kh3 aleatorio",
   "steps": [
     "Haz clic en cualquier botón de dado rápido (d4–d100) para lanzar uno al instante, o elige un preajuste como 4d6kh3 o 2d20kh1.",
     "Escribe una expresión de dados personalizada con modificadores o reglas de conservación (por ejemplo, 2d20kh1+5 o 1d20+1d4-2) y pulsa Lanzar dados.",
     "Revisa el total, las fichas de los dados conservados y descartados, los valores exactos de mínimo, máximo y media, copia el resumen o consulta hasta 20 tiradas recientes en el historial de la sesión."
   ],
-  "example": "Al lanzar 4d6kh3 salen [6, 4, 2, 5]: se descarta el dado más bajo (2) y quedan 6 + 5 + 4 = 15 (mínimo 3, máximo 18, media exacta 12,245). Al lanzar 2d20kh1+5 con [14, 7] se conserva el 14 y se suma 5, para un total de 19 (mínimo 6, máximo 25, media exacta 18,825).",
+  "example": "Al lanzar 4d6kh3 salen [6, 4, 2, 5]: se descarta el dado más bajo (2) y quedan 6 + 5 + 4 = 15 (mínimo 3, máximo 18, media exacta 12.245). Al lanzar 2d20kh1+5 con [14, 7] se conserva el 14 y se suma 5, para un total de 19 (mínimo 6, máximo 25, media exacta 18.825).",
   "faqs": [
     {
       "q": "¿Cómo garantiza este lanzador tiradas justas e imparciales?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "¿Se guarda o se envía a algún sitio el historial de tiradas?",
-      "a": "No. Hasta 20 tiradas recientes se guardan solo en la memoria de la pestaña del navegador y desaparecen al recargar la página o al pulsar Borrar historial. No se guarda nada en localStorage ni se envía por la red."
+      "a": "No. Hasta 20 tiradas recientes se guardan solo en la memoria de la pestaña del navegador y desaparecen al recargar la página o al pulsar Borrar historial. Las tiradas nunca se guardan en localStorage ni se envían por la red."
     }
   ],
   "ui": {

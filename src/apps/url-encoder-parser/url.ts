@@ -7,6 +7,8 @@ export type EncodeScope = 'component' | 'uri';
 export type QueryParam = {
   key: string;
   value: string;
+  /** The parameter as typed in the URL (name=value), so an unedited parameter rebuilds unchanged. */
+  segment?: string;
 };
 
 export type ParsedUrl = {
@@ -62,9 +64,14 @@ export function parseUrlString(raw: string): ParsedUrl | null {
   }
   try {
     const parsed = new URL(withAssumedScheme(trimmed).value);
+    // URLSearchParams yields one entry per non-empty "&" segment, in the same order.
+    const segments = parsed.search
+      .slice(1)
+      .split('&')
+      .filter((segment) => segment !== '');
     const params: QueryParam[] = [];
-    for (const [key, value] of parsed.searchParams.entries()) {
-      params.push({ key, value });
+    for (const [index, [key, value]] of [...parsed.searchParams.entries()].entries()) {
+      params.push({ key, value, segment: segments[index] });
     }
     return {
       protocol: parsed.protocol,
@@ -80,13 +87,47 @@ export function parseUrlString(raw: string): ParsedUrl | null {
   }
 }
 
+/**
+ * True when a query key or value cannot be percent-decoded. URLSearchParams does not throw for
+ * these: it silently substitutes U+FFFD or keeps the stray %, so a rebuilt URL would differ.
+ */
+export function hasMalformedQuery(raw: string): boolean {
+  const parsed = parseUrlString(raw);
+  if (!parsed) return false;
+  try {
+    for (const part of parsed.search.slice(1).split(/[&=]/)) {
+      decodeURIComponent(part);
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Returns the typed segment when it still reads back as exactly this key and value. An edited
+ * parameter, or one that would read back as several pairs, returns undefined and is encoded again.
+ */
+function unchangedSegment(param: QueryParam): string | undefined {
+  const { segment } = param;
+  if (segment === undefined || segment.includes('&')) {
+    return undefined;
+  }
+  // The leading "&" keeps URLSearchParams from reading a leading "?" as the query marker.
+  const pairs = [...new URLSearchParams(`&${segment}`)];
+  const matches = pairs.length === 1 && pairs[0][0] === param.key && pairs[0][1] === param.value;
+  return matches ? segment : undefined;
+}
+
 export function buildQueryString(params: QueryParam[]): string {
   const pairs: string[] = [];
   for (const param of params) {
     if (param.key === '' && param.value === '') {
       continue;
     }
-    pairs.push(`${encodeURIComponent(param.key)}=${encodeURIComponent(param.value)}`);
+    pairs.push(
+      unchangedSegment(param) ?? `${encodeURIComponent(param.key)}=${encodeURIComponent(param.value)}`,
+    );
   }
   return pairs.length > 0 ? `?${pairs.join('&')}` : '';
 }

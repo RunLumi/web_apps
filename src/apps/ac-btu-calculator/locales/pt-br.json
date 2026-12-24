@@ -1,0 +1,78 @@
+{
+  "name": "Calculadora de BTU para ar-condicionado",
+  "title": "Calculadora de BTU do ar-condicionado por área do cômodo",
+  "summary": "Calcula a capacidade ideal do ar-condicionado em BTU para qualquer cômodo, com base na tabela de área do ENERGY STAR e nos ajustes de altura do teto, incidência de sol, número de ocupantes, cozinha e isolamento térmico.",
+  "description": "Dimensione um ar-condicionado de janela, split ou portátil. Informe as medidas em pés ou metros para ver BTU/h, o tamanho padrão, kW, TR e HP aproximado.",
+  "keywords": "calculadora btu ar-condicionado tamanho do cômodo área kw tr hp split janela portátil dimensionamento",
+  "steps": [
+    "Escolha o sistema imperial (ft) ou métrico (m) e informe o comprimento, a largura, a altura do teto e o número habitual de pessoas no cômodo.",
+    "Selecione a incidência de sol no cômodo e o nível de isolamento térmico das paredes e janelas, depois marque a opção de cozinha se os aparelhos de cozimento funcionarem com frequência.",
+    "Confira o tamanho padrão recomendado, compare os BTU/h exatos, kW, TR e HP, e veja o detalhamento completo dos ajustes ou copie o resumo."
+  ],
+  "example": "Para um cômodo de 15 ft × 20 ft (300 ft² / 27,9 m²), com teto padrão de 8 ft, sol médio, 2 pessoas, sem cozinha e isolamento médio: a capacidade base do ENERGY STAR é de 7.000 BTU/h, com 0 BTU de ajustes, então a carga exata é de 7.000 BTU/h (2,05 kW, 0,58 TR, ~0,78 HP). Arredondando para cima até o modelo padrão mais próximo, o recomendado é um ar-condicionado de 8.000 BTU/h.",
+  "faqs": [
+    {
+      "q": "Por que arredondar para o tamanho padrão mais próximo?",
+      "a": "Os fabricantes produzem aparelhos residenciais em potências fixas, como 6.000, 8.000, 9.000, 12.000 e 18.000 BTU/h. Arredondar um pouco para cima faz o aparelho resfriar bem nos dias mais quentes sem funcionar o tempo todo, e evita um superdimensionamento exagerado que pode deixar o ambiente úmido."
+    },
+    {
+      "q": "Como BTU/h, kW, TR e HP se relacionam?",
+      "a": "1 kW de refrigeração equivale a 3.412,14 BTU/h, e 1 TR (tonelada de refrigeração) equivale a 12.000 BTU/h. Em muitos mercados, os aparelhos residenciais também são vendidos em HP (cavalo-vapor), e 1 HP equivale a cerca de 9.000 BTU/h (assim, 1,5 HP ≈ 12.000–13.500 BTU/h e 2 HP ≈ 18.000 BTU/h)."
+    },
+    {
+      "q": "Por que a cozinha precisa de 4.000 BTU/h a mais?",
+      "a": "Fornos, fogões, geladeiras e lava-louças liberam calor e umidade de forma constante, algo que um quarto ou uma sala comum não produz. Seguindo a recomendação do ENERGY STAR, somar 4.000 BTU/h mantém a cozinha confortável enquanto se cozinha."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Dados do cômodo",
+    "unitsLabel": "Sistema de unidades",
+    "unitsImperial": "Sistema imperial (ft)",
+    "unitsMetric": "Sistema métrico (m)",
+    "lengthLabel": "Comprimento do cômodo",
+    "widthLabel": "Largura do cômodo",
+    "ceilingHeightLabel": "Altura do teto",
+    "occupantsLabel": "Ocupantes",
+    "sunLabel": "Incidência de sol",
+    "sunShaded": "Muito sombreado (-10%)",
+    "sunAverage": "Sol médio (0%)",
+    "sunSunny": "Muito ensolarado (+10%)",
+    "insulationLabel": "Qualidade do isolamento térmico",
+    "insulationGood": "Isolamento bom (-5%)",
+    "insulationAverage": "Isolamento médio (0%)",
+    "insulationPoor": "Isolamento ruim (+15%)",
+    "kitchenLabel": "O cômodo é uma cozinha (+4.000 BTU)",
+    "resetDefaults": "Restaurar padrões",
+    "resultsHeading": "Estimativa de dimensionamento",
+    "recommendedLabel": "Tamanho recomendado do ar-condicionado",
+    "standardSizeNote": "Arredondado para a capacidade padrão mais próxima",
+    "roomAreaLabel": "Área do cômodo",
+    "exactBtuLabel": "Carga calculada",
+    "kwCoolingLabel": "Potência de refrigeração (kW)",
+    "tonsCoolingLabel": "Toneladas de refrigeração (TR)",
+    "hpApproxLabel": "HP aproximado",
+    "breakdownHeading": "Detalhamento dos ajustes em BTU",
+    "colFactor": "Fator",
+    "colAdjustment": "Impacto em BTU",
+    "rowBaseBtu": "Capacidade base (área do cômodo)",
+    "rowHeightAdj": "Ajuste da altura do teto",
+    "rowSunAdj": "Ajuste da incidência de sol",
+    "rowOccupantsAdj": "Pessoas extras (mais de 2)",
+    "rowKitchenAdj": "Carga térmica da cozinha",
+    "rowInsulationAdj": "Ajuste do isolamento térmico",
+    "rowTotalBtu": "Carga total calculada",
+    "rowRecommendedBtu": "Modelo padrão mais próximo",
+    "ceilingNoteStandard": "Padrão (≤ 8 ft / 2,44 m)",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "ft²",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "TR",
+    "unitHp": "HP",
+    "summaryTitle": "Resumo do dimensionamento de BTU do ar-condicionado",
+    "copySummaryLabel": "Copiar resumo",
+    "errorInvalid": "Informe medidas positivas válidas (comprimento e largura até 1.000, altura do teto até 100) e um número inteiro de pessoas entre 1 e 500."
+  }
+}
