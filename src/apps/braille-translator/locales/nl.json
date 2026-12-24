@@ -1,0 +1,59 @@
+{
+  "name": "Brailleomzetter en leerkaart",
+  "title": "Braille vertalen online (UEB graad 1) met alfabet A–Z",
+  "summary": "Zet de letters A–Z, cijfers en tien leestekens om naar Engels eenheidsbraille (UEB) graad 1, zet braille terug naar tekst en bekijk elke braillepunt.",
+  "description": "Gratis braillevertaler voor UEB graad 1, met puntencellen en een A–Z-leerkaart. Je invoer wordt nooit verzonden, opgeslagen of aan de URL toegevoegd.",
+  "keywords": "braille vertalen braille vertaler brailleschrift alfabet braille omzetten tekst naar braille puntjes unicode ueb graad 1",
+  "steps": [
+    "Kies Tekst → Braille of Braille → Tekst en typ of plak maximaal 50.000 tekens.",
+    "Zet bij Tekst → Braille het hoofdletterteken (⠠) aan of uit om te bepalen of hoofdletters een voorvoegsel met punt 6 krijgen.",
+    "Bekijk de braillecellen van 2×3 punten één voor één, raadpleeg de leerkaart A–Z hieronder en kopieer het resultaat of download het als tekstbestand."
+  ],
+  "example": "“Hello 2026” omzetten met het hoofdletterteken aan geeft “⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋” (11 braillecellen): het hoofdletterteken ⠠ (punt 6) staat voor de H, en het cijferteken ⠼ (punten 3, 4, 5, 6) leidt de cijfers 2, 0, 2, 6 in.",
+  "faqs": [
+    {
+      "q": "Wat is Unified English Braille (UEB) graad 1?",
+      "a": "Graad 1 (zonder verkortingen) geeft elke letter en elk cijfer weer in een cel van 6 punten. Het is de code voor het Engels, niet het Nederlandse braille. De tool zet ook tien leestekens om. Letters met accenten en alle andere tekens blijven zoals ze zijn. Elke hoofdletter krijgt een eigen ⠠; de hoofdlettertekens voor hele woorden en passages (⠠⠠, ⠠⠠⠠) worden niet ondersteund. Ideaal om het alfabet te leren, voorwerpen van een label te voorzien en exacte Unicode-braillepatronen te controleren."
+    },
+    {
+      "q": "Waarom beginnen getallen met ⠼ en gebruiken ze de letters a–j?",
+      "a": "Braille met zes punten kent maar 64 mogelijke combinaties, dus de cijfers 1–9 en 0 delen hun puntpatronen met de letters a–j. Het cijferteken ⠼ (punten 3, 4, 5, 6) schakelt over op cijfers lezen. Een punt of komma houdt die stand vast (3.5 is ⠼⠉⠲⠑); een spatie of een ander teken beëindigt haar."
+    },
+    {
+      "q": "Hoe werkt de Unicode-formule voor braillepunten?",
+      "a": "Unicode heeft de braillepatronen op U+2800–U+28FF gezet. Vanaf 0x2800 voegt elke verhoogde punt d de bit (1 << (d − 1)) toe: punt 1 telt 1, punt 2 telt 2, punt 3 telt 4, punt 4 telt 8, punt 5 telt 16 en punt 6 telt 32."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Omzetrichting",
+    "modeTextToBraille": "Tekst → Braille",
+    "modeBrailleToText": "Braille → Tekst",
+    "inputHeading": "Invoer",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholderText": "Typ tekst, cijfers of leestekens…",
+    "placeholderBraille": "Plak Unicode-braille (bijv. ⠠⠓⠑⠇⠇⠕)…",
+    "markCapitals": "Hoofdletters markeren (⠠)",
+    "outputHeading": "Resultaat",
+    "cellsLabel": "braillecellen",
+    "charactersLabel": "tekens",
+    "emptyPrompt": "Voer tekst of braille in om om te zetten.",
+    "errorLimit": "De invoer is te lang (maximaal 50.000 tekens).",
+    "unsupportedNote": "Niet om te zetten tekens, ongewijzigd overgenomen: {n}",
+    "legendHeading": "Punten per cel",
+    "legendHint": "Wijs een cel aan of geef deze focus om de puntnummers te zien.",
+    "legendTruncated": "Eerste",
+    "legendOf": "van",
+    "legendCells": "cellen getoond.",
+    "dotsLabel": "Punten",
+    "noDots": "leeg",
+    "indicatorCapital": "Hoofdletter",
+    "indicatorNumber": "Cijfer",
+    "indicatorLetter": "Letter",
+    "indicatorSpace": "Spatie",
+    "indicatorNewline": "Regeleinde",
+    "selectedCell": "Geselecteerde cel",
+    "chartHeading": "Leerkaart braillealfabet A–Z (graad 1)",
+    "chartHint": "Elke kaart toont de letter, het Unicode-brailleteken, het puntpatroon van 2×3 en de puntnummers."
+  }
+}

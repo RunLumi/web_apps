@@ -1,7 +1,7 @@
 {
   "name": "Traductor visual de braille y tabla didáctica",
   "title": "Traductor a braille UEB grado 1, celdas y tabla A–Z",
-  "summary": "Convierte letras latinas y números a braille unificado para el inglés (UEB) de grado 1, decodifica el braille a texto y explora visualmente cada punto en relieve.",
+  "summary": "Convierte las letras A–Z, cifras y diez signos de puntuación a braille unificado para el inglés (UEB) de grado 1, decodifica el braille a texto y explora visualmente cada punto en relieve.",
   "description": "Traductor gratuito a braille UEB grado 1, con celdas visuales de puntos en relieve y tabla A–Z. Tu entrada no se envía, guarda ni añade a la URL.",
   "keywords": "traductor braille ueb grado 1 puntos alfabeto tabla accesibilidad conversor unicode",
   "steps": [
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "¿Qué es el braille unificado para el inglés (UEB) de grado 1?",
-      "a": "El braille de grado 1 (sin contracciones) asigna cada letra y cada dígito a una celda de 6 puntos. Esta herramienta también asigna diez signos de puntuación; cualquier otro carácter se mantiene tal cual. Es ideal para aprender el alfabeto, rotular objetos y comprobar patrones Unicode exactos."
+      "a": "El braille de grado 1 (sin contracciones) asigna cada letra y cada dígito a una celda de 6 puntos. Esta herramienta también asigna diez signos de puntuación; las letras con tilde y cualquier otro carácter se mantienen tal cual. Cada mayúscula lleva su propio ⠠; no se admiten los indicadores de mayúsculas de palabra ni de pasaje (⠠⠠, ⠠⠠⠠). Es ideal para aprender el alfabeto, rotular objetos y comprobar patrones Unicode exactos."
     },
     {
       "q": "¿Por qué los números empiezan con el indicador ⠼ y reutilizan las letras a–j?",
@@ -39,6 +39,7 @@
     "charactersLabel": "caracteres",
     "emptyPrompt": "Escribe texto o patrones Braille para traducir.",
     "errorLimit": "La entrada es demasiado larga (máximo 50.000 caracteres).",
+    "unsupportedNote": "Caracteres sin conversión, que se conservan tal cual: {n}",
     "legendHeading": "Desglose visual de puntos",
     "legendHint": "Pasa el cursor o enfoca cualquier celda para ver sus números de punto en relieve.",
     "legendTruncated": "Mostrando las primeras",

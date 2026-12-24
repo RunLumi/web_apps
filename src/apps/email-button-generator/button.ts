@@ -217,7 +217,7 @@ export function validateUrl(raw: string): string | null {
 
   if (scheme === 'mailto') {
     const rest = trimmed.slice(7);
-    if (!rest || /\s/.test(rest) || !rest.includes('@')) return null;
+    if (!rest || /\s/.test(rest) || !/[^@?=&,]@[^@?=&,]/.test(rest)) return null;
     return trimmed;
   }
 

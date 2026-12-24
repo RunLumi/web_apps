@@ -1,0 +1,81 @@
+{
+  "name": "Échiquier de Punnett",
+  "title": "Échiquier de Punnett : mono- et dihybridisme en ligne",
+  "summary": "Construisez des croisements monohybrides 2×2 et dihybrides 4×4 avec les proportions des génotypes et des phénotypes.",
+  "description": "Dressez un échiquier de Punnett mono- ou dihybride, obtenez les proportions de génotypes et de phénotypes, testez la dominance incomplète, copiez le bilan.",
+  "keywords": "échiquier de punnett carré de punnett calculateur génétique croisement monohybride dihybride lois de mendel génotype phénotype allèles hérédité SVT",
+  "steps": [
+    "Choisissez Monohybride (2×2) pour un gène ou Dihybride (4×4) pour deux gènes indépendants, puis saisissez le génotype des deux parents ou prenez un exemple rapide.",
+    "Pour un croisement monohybride, vous pouvez passer de la dominance complète à la dominance incomplète et nommer les caractères pour rendre les phénotypes plus lisibles.",
+    "Examinez l’échiquier coloré, les tableaux de probabilité des génotypes et des phénotypes et les proportions simplifiées, puis copiez le résumé."
+  ],
+  "example": "Dans le croisement monohybride Aa × Aa, les gamètes A et a se combinent en 4 cases : 1 AA (25 %), 2 Aa (50 %) et 1 aa (25 %), soit une proportion génotypique de 1:2:1. En dominance complète, AA et Aa ont le même phénotype dominant : 75 % de dominants et 25 % de récessifs (proportion phénotypique 3:1). Dans le croisement dihybride AaBb × AaBb, les 16 combinaisons donnent la proportion phénotypique classique 9:3:3:1 (56,25 %, 18,75 %, 18,75 % et 6,25 %).",
+  "faqs": [
+    {
+      "q": "Quelle est la différence entre un croisement monohybride et un croisement dihybride ?",
+      "a": "Le croisement monohybride suit la transmission d’un seul gène à deux allèles (par exemple Aa × Aa) dans une grille 2×2 de 4 combinaisons. Le croisement dihybride suit deux gènes à ségrégation indépendante (par exemple AaBb × AaBb) dans une grille 4×4 de 16 combinaisons."
+    },
+    {
+      "q": "Comment la dominance incomplète modifie-t-elle la proportion des phénotypes ?",
+      "a": "En dominance complète, les descendants hétérozygotes (Aa) ont le même phénotype que les homozygotes dominants (AA), d’où une proportion de 3:1 pour Aa × Aa. En dominance incomplète, Aa présente un phénotype intermédiaire : la proportion phénotypique est alors égale à la proportion génotypique, 1:2:1."
+    },
+    {
+      "q": "Tous les caractères biologiques réels suivent-ils les proportions mendéliennes simples de l’échiquier de Punnett ?",
+      "a": "Non. Beaucoup de caractères sont polygéniques (contrôlés par plusieurs gènes), codominants (les deux allèles s’expriment ensemble, comme pour les groupes sanguins ABO), liés au sexe, portés par le même chromosome ou fortement influencés par l’environnement. L’échiquier de Punnett modélise des cas idéaux à un seul gène ou à ségrégation indépendante."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Type de croisement",
+    "modeMonohybrid": "Monohybride (2×2)",
+    "modeDihybrid": "Dihybride (4×4)",
+    "presetsLabel": "Exemples rapides",
+    "parentsHeading": "Génotypes des parents",
+    "parent1Label": "Parent 1",
+    "parent2Label": "Parent 2",
+    "parent1MonoPlaceholder": "ex. : Aa",
+    "parent2MonoPlaceholder": "ex. : Aa",
+    "parent1DiPlaceholder": "ex. : AaBb",
+    "parent2DiPlaceholder": "ex. : AaBb",
+    "swapParents": "Intervertir les parents",
+    "dominanceLabel": "Type de dominance",
+    "dominanceComplete": "Dominance complète",
+    "dominanceIncomplete": "Dominance incomplète",
+    "traitLabelsHeading": "Noms des caractères (facultatif)",
+    "gene1DominantLabel": "Caractère dominant du gène 1",
+    "gene1RecessiveLabel": "Caractère récessif du gène 1",
+    "gene1IntermediateLabel": "Caractère intermédiaire",
+    "gene2DominantLabel": "Caractère dominant du gène 2",
+    "gene2RecessiveLabel": "Caractère récessif du gène 2",
+    "traitPlaceholderDom": "Dominant",
+    "traitPlaceholderRec": "Récessif",
+    "traitPlaceholderInt": "Intermédiaire",
+    "traitPlaceholderDom1": "Dominant du gène 1",
+    "traitPlaceholderRec1": "Récessif du gène 1",
+    "traitPlaceholderDom2": "Dominant du gène 2",
+    "traitPlaceholderRec2": "Récessif du gène 2",
+    "resultHeading": "Résultats du croisement",
+    "punnettHeading": "Échiquier de Punnett",
+    "gametesCaption": "Gamètes du parent 1 (lignes) × gamètes du parent 2 (colonnes)",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "Proportion des génotypes",
+    "phenotypeRatioLabel": "Proportion des phénotypes",
+    "totalOffspringLabel": "Nombre de combinaisons",
+    "genotypesHeading": "Détail des génotypes",
+    "phenotypesHeading": "Détail des phénotypes",
+    "colGenotype": "Génotype",
+    "colPhenotype": "Phénotype",
+    "colCount": "Effectif",
+    "colShare": "Probabilité",
+    "colRatio": "Proportion",
+    "phenoDominant": "Dominant",
+    "phenoIntermediate": "Intermédiaire",
+    "phenoRecessive": "Récessif",
+    "summaryTitle": "Résumé de l’échiquier de Punnett",
+    "crossLabel": "Croisement",
+    "errorEmptyInput": "Saisissez le génotype des deux parents.",
+    "errorInvalidMono": "Saisissez 2 lettres du même gène par parent (par exemple AA, Aa ou aa).",
+    "errorInvalidDi": "Saisissez 4 lettres, soit 2 paires d’allèles par parent (par exemple AaBb ou aabb).",
+    "errorLetterMismatch": "Les deux parents doivent utiliser les mêmes lettres de gène.",
+    "errorDuplicateGene": "Utilisez deux lettres différentes pour un croisement dihybride (par exemple A et B)."
+  }
+}

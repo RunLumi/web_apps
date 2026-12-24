@@ -1,0 +1,68 @@
+{
+  "name": "POD 利潤計算機",
+  "title": "隨需印製（POD）T 恤與周邊商品利潤計算機",
+  "summary": "試算隨需印製服飾與周邊商品的單件淨利、利潤率、投資報酬率（ROI）、損益兩平售價與每月收益。",
+  "description": "直接在瀏覽器試算 POD T 恤與周邊的獲利。比較 Etsy、Shopify、Amazon Merch 或自訂費率，找出損益兩平售價，並匯出 CSV 明細。",
+  "keywords": "POD利潤計算 隨需印製 客製T恤定價 周邊商品毛利 Etsy手續費 Shopify手續費 Amazon Merch 損益兩平售價",
+  "steps": [
+    "選擇平台費率範本（Etsy、Shopify、Amazon Merch 或自訂），自動帶入常見的交易手續費、金流手續費與刊登費。",
+    "輸入零售價、向買家收取的運費、商品成本、代工出貨運費、折扣、每筆訂單廣告費與預估每月銷量。",
+    "檢視單件淨利、利潤率、ROI、損益兩平零售價與每月預估，再複製或下載 CSV 明細。"
+  ],
+  "example": "在 Etsy 以 $28.00 販售一件 T 恤，另收 $4.99 運費（總營收 $32.99），商品成本 $11.50、代工出貨運費 $4.50、折扣 0%、交易手續費 6.5%（$2.14）、金流手續費 3.0% + $0.25（$1.24）、刊登費 $0.20、廣告費 $3.50，可得平台費用合計 $3.58、總成本 $23.08、單件淨利 $9.91、利潤率 30.03%、ROI 42.91%、損益兩平零售價 $17.06，每月售出 100 件時的月淨利為 $990.60。",
+  "faqs": [
+    {
+      "q": "損益兩平零售價是怎麼算的？",
+      "a": "計算機會反推出讓淨利剛好為零的零售價（折扣前、不含運費），並納入折扣、按比例收取的交易與金流手續費、固定費用、商品成本、代工出貨運費及每筆訂單廣告費。如果向買家收取的運費已足以支付所有成本與費用，損益兩平零售價即為 0.00。否則結果會無條件進位到分，讓該售價足以支付所有成本與費用。"
+    },
+    {
+      "q": "費率範本包含哪些平台費用？",
+      "a": "Etsy 會帶入 6.5% 交易手續費、3.0% + 0.25 金流手續費與 0.20 刊登費。Shopify 會帶入 0% 交易手續費與 2.9% + 0.30 金流手續費。Amazon Merch 會帶入 15% 平台費。若您的方案、國家或利基市場適用不同費率，可直接修改任一費用欄位。"
+    },
+    {
+      "q": "這裡的利潤率和 ROI 有什麼不同？",
+      "a": "利潤率是淨利除以總營收（買家付的每一塊錢中您能留下多少）。ROI 是淨利除以總成本，總成本包含商品成本、代工出貨運費、平台費用與廣告費（也就是為了製作並售出該訂單所花的錢能回收多少報酬）。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "售價與成本",
+    "platformLabel": "平台費率範本",
+    "presetEtsy": "Etsy",
+    "presetShopify": "Shopify",
+    "presetAmazonMerch": "Amazon Merch",
+    "presetCustom": "自訂",
+    "pricingHeading": "訂單定價與廣告",
+    "retailPrice": "零售價",
+    "shippingCharged": "向買家收取的運費",
+    "discountPct": "折扣（%）",
+    "adCostPerOrder": "每筆訂單廣告費",
+    "costsHeading": "生產與出貨",
+    "baseCost": "商品成本",
+    "fulfillmentShipping": "代工出貨運費",
+    "feesHeading": "平台與金流費用",
+    "transactionPct": "交易手續費（%）",
+    "paymentPct": "金流手續費（%）",
+    "paymentFixed": "固定金流手續費",
+    "listingFee": "刊登費",
+    "monthlyUnits": "每月銷量",
+    "resetDefaults": "還原預設值",
+    "summaryHeading": "利潤摘要",
+    "netProfitLabel": "單件淨利",
+    "profitMargin": "利潤率",
+    "roi": "ROI（成本報酬率）",
+    "breakEvenPrice": "損益兩平零售價",
+    "monthlyRevenue": "每月營收",
+    "monthlyProfit": "每月淨利",
+    "breakdownHeading": "單筆訂單明細",
+    "metric": "項目",
+    "value": "金額",
+    "discountedPrice": "折扣後零售價",
+    "grossRevenue": "每筆訂單總營收",
+    "transactionFee": "交易手續費",
+    "paymentFee": "金流處理費",
+    "totalFees": "平台費用合計",
+    "totalCost": "每筆訂單總成本",
+    "netProfit": "單件淨利",
+    "errorInvalid": "請輸入有效的非負數（零售價須大於 0，百分比介於 0 到 99，交易手續費與金流手續費合計須低於 100%）。"
+  }
+}

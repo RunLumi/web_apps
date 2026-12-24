@@ -1,7 +1,7 @@
 {
   "name": "Chuyển đổi & Bảng học chữ nổi Braille",
   "title": "Dịch chữ nổi Braille UEB bậc 1 với ô chấm và bảng học A–Z",
-  "summary": "Chuyển đổi hai chiều giữa văn bản Latin, chữ số và chữ nổi Braille Unicode (UEB bậc 1), đồng thời xem từng ô chấm nổi và bảng học chữ cái A–Z.",
+  "summary": "Chuyển đổi hai chiều giữa các chữ cái A–Z, chữ số, mười dấu câu và chữ nổi Braille Unicode (UEB bậc 1), đồng thời xem từng ô chấm nổi và bảng học chữ cái A–Z.",
   "description": "Dịch miễn phí chữ nổi Braille UEB bậc 1 với ô chấm trực quan và bảng học A–Z. Nội dung bạn nhập không bao giờ được gửi đi, lưu lại hay thêm vào URL.",
   "keywords": "chuyển đổi chữ nổi braille unicode ueb bậc 1 bảng chữ cái chấm nổi học braille",
   "steps": [
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Chữ nổi Braille UEB (Unified English Braille) bậc 1 là gì?",
-      "a": "Braille bậc 1 ánh xạ trực tiếp từng chữ cái và chữ số thành một ô 6 chấm, không dùng dạng viết tắt. Công cụ này cũng ánh xạ mười dấu câu; mọi ký tự khác được giữ nguyên. Đây là lựa chọn lý tưởng để học bảng chữ cái Braille, ghi nhãn đồ vật và kiểm tra mã Unicode chính xác."
+      "a": "Braille bậc 1 ánh xạ trực tiếp từng chữ cái và chữ số thành một ô 6 chấm, không dùng dạng viết tắt. Công cụ này cũng ánh xạ mười dấu câu; chữ cái có dấu và mọi ký tự khác được giữ nguyên. Mỗi chữ hoa có một dấu ⠠ riêng; công cụ không hỗ trợ dấu chữ hoa cho cả từ hay cả đoạn (⠠⠠, ⠠⠠⠠). Đây là lựa chọn lý tưởng để học bảng chữ cái Braille, ghi nhãn đồ vật và kiểm tra mã Unicode chính xác."
     },
     {
       "q": "Vì sao chữ số phải có dấu ⠼ ở đầu và dùng chung mẫu chấm với chữ a–j?",
@@ -39,6 +39,7 @@
     "charactersLabel": "ký tự",
     "emptyPrompt": "Nhập văn bản hoặc ký tự Braille để bắt đầu chuyển đổi.",
     "errorLimit": "Nội dung quá dài (tối đa 50.000 ký tự).",
+    "unsupportedNote": "Số ký tự không chuyển đổi được, giữ nguyên: {n}",
     "legendHeading": "Minh họa từng ô chấm",
     "legendHint": "Rê chuột hoặc chọn bất kỳ ô nào để xem số thứ tự chấm nổi.",
     "legendTruncated": "Đang hiển thị",

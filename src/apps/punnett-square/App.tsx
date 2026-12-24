@@ -4,6 +4,7 @@ import { formatNumber, formatPercent } from '../../lib/i18n/format';
 import type { AppProps, LocaleId } from '../../lib/model';
 import {
   computeCross,
+  describeCellPhenotype,
   formatCrossSummary,
   formatRatioAnnouncement,
   type CrossErrorCode,
@@ -101,6 +102,7 @@ function getErrorMessage(
 
 export default function App({ lang, ui, common }: AppProps) {
   const errorId = useId();
+  const gametesId = useId();
   const [mode, setMode] = useState<CrossMode>('monohybrid');
   const [dominance, setDominance] = useState<DominanceMode>('complete');
   const [parent1, setParent1] = useState('Aa');
@@ -217,6 +219,8 @@ export default function App({ lang, ui, common }: AppProps) {
                 type="text"
                 dir="ltr"
                 autoComplete="off"
+                autoCapitalize="none"
+                autoCorrect="off"
                 spellCheck={false}
                 maxLength={mode === 'monohybrid' ? 4 : 8}
                 value={parent1}
@@ -236,6 +240,8 @@ export default function App({ lang, ui, common }: AppProps) {
                 type="text"
                 dir="ltr"
                 autoComplete="off"
+                autoCapitalize="none"
+                autoCorrect="off"
                 spellCheck={false}
                 maxLength={mode === 'monohybrid' ? 4 : 8}
                 value={parent2}
@@ -394,10 +400,13 @@ export default function App({ lang, ui, common }: AppProps) {
 
             <div className="stack">
               <h3>{ui.punnettHeading}</h3>
-              <p className="meta">{ui.gametesCaption}</p>
+              <p className="meta" id={gametesId}>
+                {ui.gametesCaption}
+              </p>
               <div className="table-scroll">
                 <table
                   aria-label={ui.punnettHeading}
+                  aria-describedby={gametesId}
                   dir="ltr"
                   style={{
                     borderCollapse: 'collapse',
@@ -457,9 +466,11 @@ export default function App({ lang, ui, common }: AppProps) {
                               textAlign: 'center',
                               fontFamily: 'var(--mono)',
                               fontWeight: 600,
+                              position: 'relative',
                             }}
                           >
                             {cell.genotype}
+                            <span style={SR_ONLY}>{describeCellPhenotype(cell, phenotypeNames)}</span>
                           </td>
                         ))}
                       </tr>

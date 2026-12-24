@@ -312,3 +312,54 @@ test('CSV follows the locale layout with semicolons and decimal commas', () => {
   assert.ok(lines.includes('Monthly units;100'));
   assert.equal(buildPodCsv(result, { value: 'c,d' }).split('\n')[0], 'Metric,"c,d"');
 });
+
+test('costs that cancel revenue give a profit of exactly zero, never "-0.00"', () => {
+  const noFees: PodInput = {
+    ...DEFAULT_POD_INPUT,
+    shippingCharged: 0,
+    transactionPct: 0,
+    paymentPct: 0,
+    paymentFixed: 0,
+    listingFee: 0,
+    adCostPerOrder: 0,
+  };
+  // 8.05 + 4.99 is 13.04, but the float sum is slightly larger than 13.04.
+  const even = calculatePod({
+    ...noFees,
+    retailPrice: 13.04,
+    baseCost: 8.05,
+    fulfillmentShipping: 4.99,
+  });
+  assert.ok(even);
+  assert.ok(Object.is(even.netProfit, 0));
+  assert.ok(Object.is(even.profitMarginPct, 0));
+  assert.ok(Object.is(even.roiPct, 0));
+  assert.ok(Object.is(even.monthlyProfit, 0));
+  assert.ok(buildPodCsv(even, {}).split('\n').includes('Net profit per unit,0.00'));
+
+  // Boundary: a real loss far below a cent keeps its sign, also at the largest accepted amounts.
+  const loss = calculatePod({
+    ...noFees,
+    retailPrice: 13.04,
+    baseCost: 8.050001,
+    fulfillmentShipping: 4.99,
+  });
+  assert.ok(loss && loss.netProfit < 0);
+  const large = calculatePod({
+    ...noFees,
+    retailPrice: MAX_POD_VALUE - 0.01,
+    baseCost: MAX_POD_VALUE,
+    fulfillmentShipping: 0,
+  });
+  assert.ok(large && large.netProfit < -0.009);
+
+  // Failure path: a one cent loss is still reported as a loss.
+  const cent = calculatePod({
+    ...noFees,
+    retailPrice: 13.03,
+    baseCost: 8.05,
+    fulfillmentShipping: 4.99,
+  });
+  assert.ok(cent && cent.netProfit < 0);
+  assert.ok(buildPodCsv(cent, {}).split('\n').includes('Net profit per unit,-0.01'));
+});

@@ -1,7 +1,7 @@
 {
   "name": "Braille Visual Translator & Learning Chart",
   "title": "UEB Grade 1 braille translator with dot cells and A–Z chart",
-  "summary": "Convert Latin text and numbers to Unified English Braille (UEB) Grade 1, decode Braille back to text, and explore every raised dot visually.",
+  "summary": "Convert the letters A–Z, digits and ten punctuation marks to Unified English Braille (UEB) Grade 1, decode Braille back to text, and explore every raised dot visually.",
   "description": "Free UEB Grade 1 braille translator with visual dot cells and an A–Z chart. Your input is never sent, stored or added to the URL.",
   "keywords": "braille translator unicode ueb grade 1 dots alphabet chart accessibility converter",
   "steps": [
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "What is Grade 1 Unified English Braille (UEB)?",
-      "a": "Grade 1 (uncontracted) Braille maps each letter and digit to a 6-dot cell, without word contractions. This tool also maps ten punctuation marks. Any other character is kept as it is. It is ideal for learning the alphabet, labeling items, and verifying exact Unicode Braille patterns."
+      "a": "Grade 1 (uncontracted) Braille maps each letter and digit to a 6-dot cell, without word contractions. This tool also maps ten punctuation marks. Accented letters and any other character are kept as they are. Each capital gets its own ⠠; the word and passage capital indicators (⠠⠠, ⠠⠠⠠) are not supported. It is ideal for learning the alphabet, labeling items, and verifying exact Unicode Braille patterns."
     },
     {
       "q": "Why do numbers start with the ⠼ indicator and reuse letters a–j?",
@@ -39,6 +39,7 @@
     "charactersLabel": "characters",
     "emptyPrompt": "Enter text or Braille patterns to translate.",
     "errorLimit": "Input is too long (maximum 50,000 characters).",
+    "unsupportedNote": "Characters this tool cannot convert, kept unchanged: {n}",
     "legendHeading": "Visual dot breakdown",
     "legendHint": "Hover or focus any cell to see its raised dot numbers.",
     "legendTruncated": "Showing first",

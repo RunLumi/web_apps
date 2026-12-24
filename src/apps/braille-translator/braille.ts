@@ -347,6 +347,20 @@ export function brailleInputCells(input: string): BrailleCell[] {
 }
 
 /**
+ * Counts characters that were copied to the output unconverted: input without braille dots and,
+ * when decoding, braille patterns this tool has no mapping for.
+ */
+export function unsupportedCount(
+  mode: TranslationMode,
+  cells: readonly BrailleCell[],
+  output: string,
+): number {
+  const unmapped = cells.filter((cell) => cell.unmapped).length;
+  if (mode === 'text-to-braille') return unmapped;
+  return unmapped + (output.match(/[\u2801-\u28ff]/g)?.length ?? 0);
+}
+
+/**
  * Re-expresses the input when the user switches mode: text becomes Braille for braille-to-text mode
  * and Braille becomes text otherwise. Input over the limit cannot be converted, so it is returned
  * unchanged instead of being replaced.

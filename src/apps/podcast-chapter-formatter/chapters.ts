@@ -21,6 +21,7 @@ export type ValidationWarningCode =
   | 'too-few-chapters'
   | 'short-chapter'
   | 'duplicate-timestamp'
+  | 'out-of-order'
   | 'clamped-negative'
   | 'after-duration';
 
@@ -385,7 +386,8 @@ export function processChapters(input: string, options: FormatOptions = {}): Cha
 
   const warnings: ValidationWarning[] = [];
 
-  if (chapters.length > 0 && chapters[0].startTime !== 0) {
+  // YouTube text drops milliseconds, so any start within the first second is written as 00:00.
+  if (chapters.length > 0 && Math.floor(chapters[0].startTime) !== 0) {
     warnings.push({
       code: 'missing-start',
       startTime: chapters[0].startTime,
@@ -414,6 +416,16 @@ export function processChapters(input: string, options: FormatOptions = {}): Cha
     if (duplicateLineNumbers.has(entry.lineNumber)) {
       warnings.push({
         code: 'duplicate-timestamp',
+        chapterIndex: idx,
+        lineNumber: entry.lineNumber,
+        timestamp: chapter.timestamp,
+        title: chapter.title,
+      });
+    }
+    // Only reachable with sorting off; YouTube requires ascending timestamps.
+    if (idx > 0 && chapter.startTime < chapters[idx - 1].startTime) {
+      warnings.push({
+        code: 'out-of-order',
         chapterIndex: idx,
         lineNumber: entry.lineNumber,
         timestamp: chapter.timestamp,

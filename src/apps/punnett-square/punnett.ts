@@ -434,6 +434,14 @@ export function formatRatioAnnouncement(
   return `${labels.phenotypeRatioLabel}: ${outcome.phenotypeRatio}; ${labels.genotypeRatioLabel}: ${outcome.genotypeRatio}`;
 }
 
+/** Phenotype of a grid cell as text, so it is not conveyed by cell colour alone. */
+export function describeCellPhenotype(
+  cell: Pick<PunnettCell, 'phenotypeKey'>,
+  names: Record<PhenotypeKey, string>,
+): string {
+  return ` (${names[cell.phenotypeKey]})`;
+}
+
 export function formatCrossSummary(result: CrossResult, labels: SummaryLabels): string {
   const lines: string[] = [
     labels.title,

@@ -1,7 +1,7 @@
 {
   "name": "Traduttore Braille visivo e alfabeto Braille",
   "title": "Traduttore Braille online (UEB grado 1) e alfabeto A–Z",
-  "summary": "Converti lettere latine e numeri in Unified English Braille (UEB) di grado 1, riconverti il Braille in testo ed esplora ogni punto in rilievo.",
+  "summary": "Converti le lettere A–Z, le cifre e dieci segni di punteggiatura in Unified English Braille (UEB) di grado 1, riconverti il Braille in testo ed esplora ogni punto in rilievo.",
   "description": "Traduttore Braille UEB grado 1 gratis, con celle a punti e alfabeto A–Z. Ciò che scrivi non viene mai inviato, salvato o aggiunto all'URL.",
   "keywords": "traduttore braille online convertire testo in braille alfabeto braille punti ueb grado 1 unicode decodificare accessibilità",
   "steps": [
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Che cos'è lo Unified English Braille (UEB) di grado 1?",
-      "a": "Il grado 1 (Braille integrale, non contratto) assegna a ogni lettera e cifra una cella a 6 punti, senza contrazioni delle parole. È il codice per l'inglese, non il Braille italiano. Lo strumento converte anche dieci segni di punteggiatura; ogni altro carattere, comprese le lettere accentate, resta invariato. È ideale per imparare l'alfabeto, etichettare oggetti e verificare gli esatti simboli Braille Unicode."
+      "a": "Il grado 1 (Braille integrale, non contratto) assegna a ogni lettera e cifra una cella a 6 punti, senza contrazioni delle parole. È il codice per l'inglese, non il Braille italiano. Lo strumento converte anche dieci segni di punteggiatura; ogni altro carattere, comprese le lettere accentate, resta invariato. Ogni maiuscola ha il proprio ⠠; gli indicatori di maiuscolo per parole e brani (⠠⠠, ⠠⠠⠠) non sono supportati. È ideale per imparare l'alfabeto, etichettare oggetti e verificare gli esatti simboli Braille Unicode."
     },
     {
       "q": "Perché i numeri iniziano con ⠼ e riutilizzano le lettere a–j?",
@@ -39,6 +39,7 @@
     "charactersLabel": "caratteri",
     "emptyPrompt": "Scrivi un testo o incolla del Braille da convertire.",
     "errorLimit": "Il testo inserito è troppo lungo (massimo 50.000 caratteri).",
+    "unsupportedNote": "Caratteri non convertibili, lasciati invariati: {n}",
     "legendHeading": "Scomposizione visiva dei punti",
     "legendHint": "Passa il puntatore su una cella o selezionala con la tastiera per vedere i numeri dei punti in rilievo.",
     "legendTruncated": "Visualizzate le prime",
