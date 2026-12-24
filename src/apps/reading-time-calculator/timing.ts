@@ -169,7 +169,7 @@ export function analyzeText(text: string): TextStats {
     words === 0
       ? 0
       : normalized
-          .split(/[.!?…]+(?:\s+|$)/u)
+          .split(/[.!?…]+(?:\s+|$)|[。！？｡]+/u)
           .filter((chunk) => HAS_WORD_CHAR_RE.test(chunk)).length || 1;
 
   return {
@@ -276,11 +276,12 @@ export function calculateTargetBudget(
   assertValidTargetMinutes(targetMinutes);
   assertValidWpm(wpm);
 
-  const targetWords = Math.round(targetMinutes * wpm);
+  // A target shorter than one word still budgets one, never "200 / 0 words (0%)".
+  const targetWords = Math.max(1, Math.round(targetMinutes * wpm));
   const deltaWords = targetWords - currentWords;
   const status: TargetBudget['status'] =
     deltaWords === 0 ? 'exact' : deltaWords > 0 ? 'under' : 'over';
-  const percentOfTarget = targetWords > 0 ? Math.round((currentWords / targetWords) * 100) : 0;
+  const percentOfTarget = Math.round((currentWords / targetWords) * 100);
 
   return {
     targetMinutes,

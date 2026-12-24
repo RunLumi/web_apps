@@ -1,0 +1,57 @@
+{
+  "name": "URL·도메인 추출기",
+  "title": "URL 추출기: 텍스트·HTML에서 링크와 도메인 뽑기",
+  "summary": "붙여넣은 텍스트에서 HTTP, HTTPS, FTP, www 링크를 뽑아 끝의 문장 부호와 추적 매개변수를 정리하고 일반 텍스트, Markdown, CSV로 내보냅니다.",
+  "description": "텍스트, 로그, HTML, Markdown을 붙여넣어 URL과 도메인을 추출하고 중복과 UTM 태그를 제거한 뒤 목록, Markdown, CSV로 복사하거나 다운로드하세요.",
+  "keywords": "URL 추출 텍스트에서 링크 추출 도메인 추출 UTM 매개변수 제거 URL 목록 CSV 링크 추출기",
+  "steps": [
+    "원본 텍스트, 서버 로그, HTML 조각 또는 Markdown 문서(최대 500,000자)를 입력란에 붙여넣습니다.",
+    "중복 제거, www. 제거, UTM·추적 매개변수 제거, 정렬 순서를 설정해 추출된 링크를 정리합니다.",
+    "URL, 도메인, Markdown, CSV 출력 형식을 전환하고 도메인별 빈도 표를 확인한 뒤 결과를 복사하거나 다운로드합니다."
+  ],
+  "example": "기본 제공되는 4줄 예제에는 URL이 5번 나옵니다(프로토콜 없는 www.example.com 링크, 괄호 안의 중복, 끝의 문장 부호, 괄호가 짝을 이루는 위키백과 URL, UTM 쿼리 매개변수 포함). 기본 설정으로 중복을 제거하면 3개 도메인(developer.mozilla.org, en.wikipedia.org, www.example.com)에서 고유 URL 4개가 추출됩니다. “UTM·추적 매개변수 제거”를 켜면 MDN 링크 2개가 합쳐져 고유 URL은 3개가 됩니다.",
+  "faqs": [
+    {
+      "q": "URL 끝의 문장 부호와 위키백과식 괄호는 어떻게 처리되나요?",
+      "a": "URL 끝의 마침표, 쉼표, 세미콜론, 콜론, 느낌표, 물음표, 따옴표는 자동으로 제거됩니다. 닫는 소괄호, 대괄호, 중괄호는 짝이 되는 여는 괄호가 URL에 없을 때만 제거되므로 https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) 같은 링크는 Markdown이나 괄호 안에 있어도 그대로 유지됩니다. 또한 일본어와 중국어 텍스트에서 쓰는 。 、 」 같은 전각 문장 부호에서도 링크가 끝납니다."
+    },
+    {
+      "q": "제거 옵션을 켜면 어떤 UTM·추적 매개변수가 삭제되나요?",
+      "a": "utm_로 시작하는 모든 매개변수(utm_source, utm_medium, utm_campaign, utm_term, utm_content 등)와 fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid, igshid 같은 일반적인 광고 클릭 식별자가 삭제됩니다. plan=pro나 page=2 같은 기능용 매개변수는 그대로 남습니다."
+    },
+    {
+      "q": "붙여넣은 로그나 추출한 URL이 업로드되거나 클릭할 수 있게 표시되나요?",
+      "a": "아니요. 텍스트는 브라우저에서 처리되며 입력과 결과는 전송되거나 저장되지 않고 페이지 주소에도 추가되지 않습니다. 의심스러운 주소나 피싱 주소를 실수로 클릭하지 않도록, 추출한 URL은 링크가 아닌 일반 텍스트로만 표시합니다."
+    }
+  ],
+  "ui": {
+    "inputHeading": "입력 텍스트",
+    "clear": "지우기",
+    "loadSample": "예제 불러오기",
+    "placeholder": "URL이 포함된 텍스트, 로그, Markdown 또는 HTML을 붙여넣으세요…",
+    "sortLabel": "정렬 순서",
+    "sortOriginal": "나타난 순서",
+    "sortAlpha": "알파벳순(A → Z)",
+    "sortDomain": "도메인별로 묶기(A → Z)",
+    "dedupe": "중복 URL 제거",
+    "stripWww": "www. 접두사 제거",
+    "stripTracking": "UTM·추적 매개변수 제거",
+    "safetyNote": "추출한 URL은 클릭할 수 없는 일반 텍스트로만 표시되며, 입력 내용은 전송·저장되지 않고 페이지 주소에도 들어가지 않습니다.",
+    "outputHeading": "추출 결과",
+    "outputModeLabel": "출력 형식",
+    "modeUrls": "URL",
+    "modeDomains": "도메인",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "URL 발견",
+    "statUniqueUrls": "고유 URL",
+    "statUniqueDomains": "고유 도메인",
+    "emptyPrompt": "URL이 포함된 텍스트를 붙여넣거나 예제를 불러오면 링크와 도메인을 추출합니다.",
+    "noUrlsFound": "입력 텍스트에서 유효한 HTTP, HTTPS, FTP, www. URL을 찾지 못했습니다.",
+    "errorLimit": "입력이 500,000자 제한을 초과했습니다. 텍스트를 줄인 뒤 다시 시도하세요.",
+    "domainTableHeading": "도메인별 분석",
+    "colDomain": "도메인 이름",
+    "colTotalLinks": "전체 링크 수",
+    "colUniqueUrls": "고유 URL 수"
+  }
+}

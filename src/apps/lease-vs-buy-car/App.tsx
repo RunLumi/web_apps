@@ -598,15 +598,17 @@ export default function App({ lang, ui, common }: AppProps) {
               <table>
                 <thead>
                   <tr>
-                    <th>{ui.metricCol}</th>
-                    <th>{ui.buyCol}</th>
-                    <th>{ui.leaseCol}</th>
+                    <th scope="col">{ui.metricCol}</th>
+                    <th scope="col">{ui.buyCol}</th>
+                    <th scope="col">{ui.leaseCol}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {comparisonRows.map((row) => (
                     <tr key={row.key}>
-                      <td>{row.label}</td>
+                      <th scope="row" className="row-head">
+                        {row.label}
+                      </th>
                       <td dir="ltr">{row.buy}</td>
                       <td dir="ltr">{row.lease}</td>
                     </tr>

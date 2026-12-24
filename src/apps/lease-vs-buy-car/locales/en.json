@@ -113,7 +113,7 @@
     "err_loanTermRange": "Loan term must be a whole number between 12 and 120 months.",
     "err_resaleValueRange": "Resale value must be between 0 and the vehicle price.",
     "err_leaseTermRange": "Lease term must be a whole number between 12 and 84 months.",
-    "err_moneyFactorRange": "Money factor must be between 0 and 0.05 (0%–120% APR).",
+    "err_moneyFactorRange": "Money factor must be between 0 and 0.05 (0%–120% APR). Enter it as a decimal, such as 0.0025 (6% APR); a quoted “2.5” usually means 0.0025.",
     "err_leaseAprRange": "Lease APR must be between 0% and 120%.",
     "err_leaseResidualRange": "Lease residual value must be between 10% and 95%.",
     "err_leaseFeesRange": "Lease fees must be between 0 and 50,000.",

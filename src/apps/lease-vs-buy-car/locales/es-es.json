@@ -113,7 +113,7 @@
     "err_loanTermRange": "El plazo del préstamo debe ser un número entero de 12 a 120 meses.",
     "err_resaleValueRange": "El valor de reventa debe estar entre 0 y el precio del coche.",
     "err_leaseTermRange": "El plazo del leasing debe ser un número entero de 12 a 84 meses.",
-    "err_moneyFactorRange": "El money factor debe estar entre 0 y 0,05 (0 %–120 % TIN).",
+    "err_moneyFactorRange": "El money factor debe estar entre 0 y 0,05 (0 %–120 % TIN). Introdúcelo como decimal, por ejemplo 0,0025 (6 % TIN); un «2,5» en la oferta suele significar 0,0025.",
     "err_leaseAprRange": "El TIN del leasing debe estar entre el 0 % y el 120 %.",
     "err_leaseResidualRange": "El valor residual del leasing debe estar entre el 10 % y el 95 %.",
     "err_leaseFeesRange": "Los gastos del leasing deben estar entre 0 y 50.000.",

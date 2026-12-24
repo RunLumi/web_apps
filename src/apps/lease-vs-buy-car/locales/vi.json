@@ -113,7 +113,7 @@
     "err_loanTermRange": "Kỳ hạn vay phải là số nguyên từ 12 đến 120 tháng.",
     "err_resaleValueRange": "Giá bán lại phải nằm trong khoảng từ 0 đến giá xe.",
     "err_leaseTermRange": "Kỳ hạn thuê phải là số nguyên từ 12 đến 84 tháng.",
-    "err_moneyFactorRange": "Hệ số money factor phải từ 0 đến 0,05 (0%–120% APR).",
+    "err_moneyFactorRange": "Hệ số money factor phải từ 0 đến 0,05 (0%–120% APR). Hãy nhập dạng số thập phân, ví dụ 0,0025 (6% APR); con số “2,5” trong báo giá thường có nghĩa là 0,0025.",
     "err_leaseAprRange": "APR hợp đồng thuê phải từ 0% đến 120%.",
     "err_leaseResidualRange": "Giá trị còn lại khi thuê phải từ 10% đến 95%.",
     "err_leaseFeesRange": "Phí thuê xe phải từ 0 đến 50.000.",

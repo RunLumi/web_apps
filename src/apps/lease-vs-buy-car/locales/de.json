@@ -113,7 +113,7 @@
     "err_loanTermRange": "Die Kreditlaufzeit muss eine ganze Zahl von 12 bis 120 Monaten sein.",
     "err_resaleValueRange": "Der Wiederverkaufswert muss zwischen 0 und dem Fahrzeugpreis liegen.",
     "err_leaseTermRange": "Die Leasinglaufzeit muss eine ganze Zahl von 12 bis 84 Monaten sein.",
-    "err_moneyFactorRange": "Der Money Factor muss zwischen 0 und 0,05 liegen (0 %–120 % Jahreszins).",
+    "err_moneyFactorRange": "Der Money Factor muss zwischen 0 und 0,05 liegen (0 %–120 % Jahreszins). Gib ihn als Dezimalzahl ein, z. B. 0,0025 (6 % Jahreszins); ein genannter Wert „2,5“ bedeutet meist 0,0025.",
     "err_leaseAprRange": "Der Leasingzins muss zwischen 0 % und 120 % liegen.",
     "err_leaseResidualRange": "Der Restwert beim Leasing muss zwischen 10 % und 95 % liegen.",
     "err_leaseFeesRange": "Die Leasinggebühren müssen zwischen 0 und 50.000 liegen.",

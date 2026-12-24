@@ -37,3 +37,26 @@ describe('smart-quotes-converter quote after an elision', () => {
     assert.equal(smarten('"the dogs\'" end', 'english'), '“the dogs’” end');
   });
 });
+
+describe('smart-quotes-converter other Unicode dashes', () => {
+  it('straightens hyphen, non-breaking hyphen, figure dash and horizontal bar', () => {
+    const result = convertQuotes('a\u2010b\u2011c\u2012d\u2015e');
+    assert.equal(result.output, 'a-b-c-d--e');
+    assert.equal(result.counts.dashes, 4);
+    assert.equal(result.counts.total, 4);
+  });
+
+  it('leaves the minus sign and the double vertical line unchanged', () => {
+    const input = '5\u22123 \u2016x\u2016';
+    const result = convertQuotes(input);
+    assert.equal(result.output, input);
+    assert.equal(result.counts.total, 0);
+  });
+
+  it('keeps every dash when the dash option is off', () => {
+    const input = '\u2010\u2011\u2012\u2015';
+    const result = convertQuotes(input, { convertDashes: false });
+    assert.equal(result.output, input);
+    assert.equal(result.counts.dashes, 0);
+  });
+});

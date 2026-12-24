@@ -113,7 +113,7 @@
     "err_loanTermRange": "El plazo del crédito debe ser un número entero de 12 a 120 meses.",
     "err_resaleValueRange": "El valor de reventa debe estar entre 0 y el precio del auto.",
     "err_leaseTermRange": "El plazo del arrendamiento debe ser un número entero de 12 a 84 meses.",
-    "err_moneyFactorRange": "El money factor debe estar entre 0 y 0.05 (0%–120% de APR).",
+    "err_moneyFactorRange": "El money factor debe estar entre 0 y 0.05 (0%–120% de APR). Ingrésalo como decimal, por ejemplo 0.0025 (6% de APR); un “2.5” en la cotización suele significar 0.0025.",
     "err_leaseAprRange": "La APR del arrendamiento debe estar entre 0% y 120%.",
     "err_leaseResidualRange": "El valor residual del arrendamiento debe estar entre 10% y 95%.",
     "err_leaseFeesRange": "Los cargos del arrendamiento deben estar entre 0 y 50,000.",

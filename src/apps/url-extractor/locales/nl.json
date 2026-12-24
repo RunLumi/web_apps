@@ -1,0 +1,57 @@
+{
+  "name": "URL- en domeinextractor",
+  "title": "URL’s en domeinen uit tekst, HTML of Markdown halen",
+  "summary": "Haal HTTP-, HTTPS-, FTP- en www-links uit geplakte tekst, knip leestekens aan het einde weg, verwijder trackingparameters en exporteer als tekst, Markdown of CSV.",
+  "description": "Plak tekst, logs, HTML of Markdown om links en domeinen te extraheren, duplicaten en UTM-tags te verwijderen en de lijst als Markdown of CSV te bewaren.",
+  "keywords": "url uit tekst halen links extraheren domeinen extraheren utm parameters verwijderen url lijst als csv",
+  "steps": [
+    "Plak ruwe tekst, een serverlog, een HTML-fragment of een Markdown-document (maximaal 500.000 tekens) in het invoerveld.",
+    "Stel in of duplicaten, het voorvoegsel www. en UTM- of trackingparameters worden verwijderd en kies de sorteervolgorde om de links op te schonen.",
+    "Schakel tussen de uitvoer als URL’s, domeinen, Markdown of CSV, bekijk de frequentietabel per domein en kopieer of download het resultaat."
+  ],
+  "example": "Het ingebouwde voorbeeld van 4 regels bevat 5 URL’s (waaronder een kale www.example.com-link, een duplicaat tussen haakjes, leestekens aan het einde, een Wikipedia-URL met gepaarde haakjes en UTM-queryparameters). Met de standaardinstelling voor duplicaten krijg je 4 unieke URL’s op 3 domeinen (developer.mozilla.org, en.wikipedia.org, www.example.com). Zet je “UTM- en trackingparameters verwijderen” aan, dan vallen de twee MDN-links samen en blijven er 3 unieke URL’s over.",
+  "faqs": [
+    {
+      "q": "Hoe gaat de tool om met leestekens aan het einde en haakjes zoals in Wikipedia-links?",
+      "a": "Punten, komma’s, puntkomma’s, dubbele punten, uitroeptekens, vraagtekens en aanhalingstekens aan het einde van een URL worden automatisch weggehaald. Sluitende ronde haakjes, vierkante haken en accolades verdwijnen alleen als het bijbehorende openingsteken in de URL ontbreekt, zodat links als https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) ook binnen Markdown of tussen haakjes heel blijven. Een link eindigt ook bij de brede leestekens uit Japanse en Chinese tekst, zoals 。 、 of 」."
+    },
+    {
+      "q": "Welke UTM- en trackingparameters worden verwijderd?",
+      "a": "Alle parameters die met utm_ beginnen (zoals utm_source, utm_medium, utm_campaign, utm_term en utm_content) worden verwijderd, net als veelgebruikte klik-ID’s uit advertenties: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid en igshid. Functionele parameters zoals plan=pro of page=2 blijven staan."
+    },
+    {
+      "q": "Worden mijn logs of URL’s geüpload of klikbaar gemaakt?",
+      "a": "Nee. Je tekst wordt in je browser verwerkt; invoer en uitvoer worden niet verzonden, niet opgeslagen en niet aan het paginaadres toegevoegd. Geëxtraheerde URL’s worden altijd als platte tekst getoond en nooit als klikbare link, zodat je niet per ongeluk op een verdacht of phishingadres klikt."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Invoertekst",
+    "clear": "Wissen",
+    "loadSample": "Voorbeeld laden",
+    "placeholder": "Plak ruwe tekst, logs, Markdown of HTML met URL’s…",
+    "sortLabel": "Sorteervolgorde",
+    "sortOriginal": "Volgorde in de tekst",
+    "sortAlpha": "Alfabetisch (A → Z)",
+    "sortDomain": "Groeperen per domein (A → Z)",
+    "dedupe": "Dubbele URL’s verwijderen",
+    "stripWww": "Voorvoegsel www. verwijderen",
+    "stripTracking": "UTM- en trackingparameters verwijderen",
+    "safetyNote": "Geëxtraheerde URL’s verschijnen alleen als platte tekst (nooit klikbaar) en je invoer wordt niet verzonden, opgeslagen of in het paginaadres gezet.",
+    "outputHeading": "Geëxtraheerde uitvoer",
+    "outputModeLabel": "Uitvoerformaat",
+    "modeUrls": "URL’s",
+    "modeDomains": "Domeinen",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "in totaal gevonden",
+    "statUniqueUrls": "unieke URL’s",
+    "statUniqueDomains": "unieke domeinen",
+    "emptyPrompt": "Plak tekst met URL’s of laad het voorbeeld om links en domeinen te extraheren.",
+    "noUrlsFound": "In de invoertekst zijn geen geldige HTTP-, HTTPS-, FTP- of www-URL’s gevonden.",
+    "errorLimit": "De invoer is langer dan de limiet van 500.000 tekens. Kort de tekst in en probeer het opnieuw.",
+    "domainTableHeading": "Uitsplitsing per domein",
+    "colDomain": "Domeinnaam",
+    "colTotalLinks": "Totaal aantal links",
+    "colUniqueUrls": "Unieke URL’s"
+  }
+}

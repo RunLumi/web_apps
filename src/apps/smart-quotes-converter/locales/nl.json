@@ -1,0 +1,56 @@
+{
+  "name": "Aanhalingstekens-converter",
+  "title": "Gekrulde aanhalingstekens omzetten naar rechte",
+  "summary": "Zet gekrulde aanhalingstekens, gedachtestrepen, beletseltekens en harde spaties om naar ASCII, of maak Engelse, Franse of Duitse aanhalingstekens.",
+  "description": "Vervang slimme aanhalingstekens (“ ” ‘ ’ „ « ») door rechte ASCII-tekens, of maak Engelse, Franse of Duitse aanhalingstekens, met telling.",
+  "keywords": "slimme aanhalingstekens vervangen gekrulde aanhalingstekens omzetten rechte aanhalingstekens apostrof guillemets ascii typografie",
+  "steps": [
+    "Plak tot 500 KB tekst in het invoerveld of klik op Voorbeeld laden om het met voorbeeldtekens te proberen.",
+    "Kies Gekruld → Recht om tekst op te schonen voor code en data, of Recht → Gekruld en daarna de Engelse, Franse of Duitse stijl.",
+    "Zet de opties voor strepen, beletseltekens en spaties aan of uit, controleer het aantal vervangingen en kopieer of download het .txt-bestand."
+  ],
+  "example": "Zet je “Hello, world!” — it’s a ‘test’… (met een harde spatie tussen “Hello,” en “world!”) om in de modus Gekruld → Recht met alle opties aan, dan krijg je \"Hello, world!\" -- it's a 'test'... met in totaal 8 vervangingen: 2 dubbele aanhalingstekens, 3 enkele aanhalingstekens, 1 gedachtestreep, 1 beletselteken en 1 spatie.",
+  "faqs": [
+    {
+      "q": "Waarom gaan code, JSON en CSV-bestanden stuk door gekrulde aanhalingstekens?",
+      "a": "Programmeertalen, JSON-parsers, SQL-query’s en CSV-programma’s verwachten rechte ASCII-aanhalingstekens (\" en ') als scheidingstekens. Gekrulde tekens die je uit een tekstverwerker, e-mail of presentatie kopieert, worden gezien als onverwachte Unicode-tekens en leiden tot syntaxisfouten of beschadigde tekenreeksen."
+    },
+    {
+      "q": "Hoe gaat Recht → Gekruld om met samentrekkingen en apostrofs aan het begin, zoals ’90s?",
+      "a": "Bij het omzetten worden apostrofs binnen woorden (don't, it's, O'Brien) en gangbare Engelse weglatingen aan het begin ('90s, '00s, 'tis, 'em, 'n') sluitende typografische apostrofs (’) en geen openende enkele aanhalingstekens (‘). Aanhalingstekens na een spatie, aan het begin van een regel of na een openingshaakje worden de openende variant."
+    },
+    {
+      "q": "Welke aanhalingsstijlen zijn er in de modus Recht → Gekruld?",
+      "a": "Engels gebruikt dubbele en enkele gekrulde tekens (“ ” en ‘ ’), Frans gebruikt guillemets met harde spaties (« … » en ‹ … ›) en Duits gebruikt een laag openingsteken en een hoog sluitteken („…“ en ‚…‘). In alle drie de stijlen blijven apostrofs midden in een woord gewone typografische apostrofs (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Brontekst",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholder": "Plak hier tekst met gekrulde of rechte aanhalingstekens…",
+    "modeLabel": "Richting van de omzetting",
+    "modeStraighten": "Gekruld → Recht",
+    "modeSmarten": "Recht → Gekruld",
+    "styleLabel": "Stijl van de aanhalingstekens",
+    "styleEnglish": "Engels (“ ” / ‘ ’)",
+    "styleFrench": "Frans (« … » / ‹ … ›)",
+    "styleGerman": "Duits („…“ / ‚…‘)",
+    "convertDashesStraighten": "Strepen omzetten (– → -, — → --)",
+    "convertDashesSmarten": "Koppeltekenreeksen omzetten (-- / --- → —)",
+    "convertEllipsisStraighten": "Beletseltekens omzetten (… → ...)",
+    "convertEllipsisSmarten": "Beletseltekens omzetten (... → …)",
+    "convertSpaces": "Harde en smalle spaties normaliseren",
+    "outputHeading": "Omgezette tekst",
+    "totalLabel": "Totaal aantal vervangingen",
+    "categoryHeading": "Categorie",
+    "countHeading": "Vervangen",
+    "countDoubleQuotes": "Dubbele aanhalingstekens",
+    "countSingleQuotes": "Enkele aanhalingstekens / apostrofs",
+    "countDashes": "Strepen",
+    "countEllipses": "Beletseltekens",
+    "countSpaces": "Speciale spaties",
+    "emptyPrompt": "Plak tekst om aanhalingstekens om te zetten en de aantallen vervangingen te bekijken.",
+    "errorLimit": "De invoer is groter dan de limiet van 500 KB. Kort de tekst in en probeer het opnieuw."
+  }
+}

@@ -264,6 +264,11 @@ th {
   font-weight: 560;
   color: var(--navy);
 }
+th.row-head {
+  font-weight: inherit;
+  color: inherit;
+  text-align: start;
+}
 td,
 th {
   padding: 8px;

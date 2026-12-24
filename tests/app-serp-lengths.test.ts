@@ -19,6 +19,11 @@ const APPS = [
   'markdown-to-html',
   'cups-to-grams-converter',
   'css-text-shadow',
+  'url-extractor',
+  'smart-quotes-converter',
+  'lease-vs-buy-car',
+  'reading-time-calculator',
+  'hypergeometric-calculator',
 ] as const;
 
 for (const slug of APPS) {

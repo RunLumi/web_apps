@@ -53,9 +53,10 @@ const TRACKING_PARAMS: ReadonlySet<string> = new Set([
   'igshid',
 ]);
 
-// A URL also ends at CJK and full-width punctuation, which is often written without a space.
+// A URL also ends at CJK and full-width punctuation, which is often written without a space,
+// and at "](", where a Markdown link's text ends and its target begins.
 const URL_PATTERN =
-  /((?:https?|ftp):\/\/[^\s<>"'`\u3001\u3002\u3008-\u3011\uff01\uff08\uff09\uff0c\uff0e\uff1a\uff1b\uff1f]+|(?<![a-z0-9@._/:+-])www\.[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{1,5})?(?:[/?#][^\s<>"'`\u3001\u3002\u3008-\u3011\uff01\uff08\uff09\uff0c\uff0e\uff1a\uff1b\uff1f]*)?)/gi;
+  /((?:https?|ftp):\/\/(?:(?!\]\()[^\s<>"'`\u3001\u3002\u3008-\u3011\uff01\uff08\uff09\uff0c\uff0e\uff1a\uff1b\uff1f])+|(?<![a-z0-9@._/:+-])www\.[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{1,5})?(?:[/?#](?:(?!\]\()[^\s<>"'`\u3001\u3002\u3008-\u3011\uff01\uff08\uff09\uff0c\uff0e\uff1a\uff1b\uff1f])*)?)/gi;
 
 const ALWAYS_TRIM_CHARS: ReadonlySet<string> = new Set([
   '.',
@@ -110,6 +111,15 @@ export function trimTrailingPunctuation(raw: string): string {
   return raw.slice(0, end);
 }
 
+// Markdown bold, italic or strikethrough markers that opened right before a link also close
+// right after it. Markers with no opener are left alone, because "*" and "~" are valid in URLs.
+function trimEmphasis(raw: string, input: string, index: number): string {
+  const trimmed = trimTrailingPunctuation(raw);
+  const opener = /(?:\*{1,3}|~~)$/.exec(input.slice(Math.max(0, index - 3), index))?.[0];
+  if (!opener || !trimmed.endsWith(opener)) return trimmed;
+  return trimTrailingPunctuation(trimmed.slice(0, -opener.length));
+}
+
 function isTrackingParam(name: string): boolean {
   const lower = name.toLowerCase();
   return lower.startsWith('utm_') || TRACKING_PARAMS.has(lower);
@@ -143,8 +153,8 @@ type ParsedCandidate = {
   query: string;
 };
 
-function parseCandidate(rawMatch: string, options: ExtractOptions): ParsedCandidate | null {
-  const cleaned = trimTrailingPunctuation(rawMatch).replaceAll('&amp;', '&');
+function parseCandidate(trimmed: string, options: ExtractOptions): ParsedCandidate | null {
+  const cleaned = trimmed.replaceAll('&amp;', '&');
   if (!cleaned) return null;
 
   const isBareWww = /^www\./i.test(cleaned);
@@ -228,7 +238,7 @@ export function extractUrls(input: string, options: ExtractOptions): ExtractResu
   let totalFound = 0;
 
   while ((match = URL_PATTERN.exec(input)) !== null) {
-    const parsed = parseCandidate(match[0], options);
+    const parsed = parseCandidate(trimEmphasis(match[0], input, match.index), options);
     if (!parsed) continue;
 
     totalFound++;

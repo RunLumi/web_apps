@@ -1,8 +1,8 @@
 {
   "name": "Xáo bài & Tính xác suất rút bài (Siêu bội)",
-  "title": "Tính xác suất siêu bội & xáo bộ bài tùy chỉnh (Poker, MTG, TCG)",
+  "title": "Tính xác suất siêu bội & xáo bộ bài (Poker, MTG, TCG)",
   "summary": "Tính chính xác xác suất rút bài không hoàn lại và xáo bộ bài bằng thuật toán Fisher-Yates.",
-  "description": "Công cụ tính xác suất phân phối siêu bội và xáo bài Fisher-Yates chạy hoàn toàn ngoại tuyến trên trình duyệt. Tính chính xác P(X = k), P(X ≥ k), P(X ≤ k), kỳ vọng, phương sai và bảng phân phối đầy đủ cho bài Poker 52 lá, Magic: The Gathering, Commander và bộ bài TCG tùy chỉnh bằng số nguyên lớn BigInt.",
+  "description": "Tính chính xác xác suất rút bài siêu bội và xáo bài Fisher-Yates cho bộ 52 lá Poker, Magic: The Gathering, Commander và bộ bài TCG tùy chỉnh.",
   "keywords": "xac suat sieu boi hypergeometric xao bai tinh ty le rut bai poker mtg commander tcg fisher yates khong hoan lai",
   "steps": [
     "Chọn nhanh một mẫu có sẵn (Bộ bài 52 lá, Poker đồng chất, MTG rút đất, Commander Sol Ring) hoặc nhập số lá N, số lá mục tiêu K, số lá rút n và số lá mong muốn k.",

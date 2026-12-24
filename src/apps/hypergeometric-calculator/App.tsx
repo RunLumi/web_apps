@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Copy } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
 import {
@@ -12,6 +12,7 @@ import {
   formatBigInt,
   formatNumber,
   formatPercent,
+  nextTabIndex,
   parseDeckText,
   parseStrictInteger,
   type CalculationResponse,
@@ -23,6 +24,8 @@ import {
 } from './hypergeometric';
 
 type ActiveTab = 'calculator' | 'shuffler';
+
+const TABS: readonly ActiveTab[] = ['calculator', 'shuffler'];
 
 type ShufflerState = {
   deckSize: number;
@@ -133,6 +136,17 @@ export default function App({ lang, ui, common }: AppProps) {
     return calculateHypergeometric({ N, K, n, k });
   }, [populationRaw, successesRaw, drawsRaw, targetRaw]);
 
+  const handleTabKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    // Alt, Ctrl and Cmd with an arrow key are browser shortcuts (Alt+Left is Back): leave them alone.
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+    const next = nextTabIndex(event.key, TABS.indexOf(activeTab), TABS.length, rtl);
+    if (next === null) return;
+    event.preventDefault();
+    setActiveTab(TABS[next]);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  };
+
   const applyInput = (input: HypergeometricInput) => {
     setPopulationRaw(String(input.N));
     setSuccessesRaw(String(input.K));
@@ -240,13 +254,14 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div className="stack">
-      <div role="tablist" aria-label={ui.tabsLabel} style={tabBarStyle}>
+      <div role="tablist" aria-label={ui.tabsLabel} style={tabBarStyle} onKeyDown={handleTabKey}>
         <button
           id="tab-calculator"
           type="button"
           role="tab"
           aria-selected={activeTab === 'calculator'}
           aria-controls="panel-calculator"
+          tabIndex={activeTab === 'calculator' ? 0 : -1}
           className={activeTab === 'calculator' ? 'btn primary' : 'btn'}
           onClick={() => setActiveTab('calculator')}
         >
@@ -258,6 +273,7 @@ export default function App({ lang, ui, common }: AppProps) {
           role="tab"
           aria-selected={activeTab === 'shuffler'}
           aria-controls="panel-shuffler"
+          tabIndex={activeTab === 'shuffler' ? 0 : -1}
           className={activeTab === 'shuffler' ? 'btn primary' : 'btn'}
           onClick={() => setActiveTab('shuffler')}
         >

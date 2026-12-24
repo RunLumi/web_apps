@@ -1,8 +1,8 @@
 {
   "name": "Reading & Speaking Time Estimator",
-  "title": "Estimate reading time, speaking time, and speech word budgets offline",
+  "title": "Reading and speaking time calculator with word budget",
   "summary": "Calculate silent reading time and spoken presentation length from text or word count with custom WPM sliders.",
-  "description": "Paste an article, podcast script, or speech—or enter a word count—to estimate reading time and speaking duration across preset and custom WPM speeds, plus target-duration word budgets.",
+  "description": "Paste an article or speech, or enter a word count, to estimate reading and speaking time at preset or custom WPM, plus a word budget for a target length.",
   "keywords": "reading time calculator speaking time estimator wpm speech length script timer podcast presentation word budget",
   "steps": [
     "Choose Paste text to analyze a draft (up to 500,000 characters) or By word count to estimate directly from a number.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Does this tool time space-delimited words or CJK characters?",
-      "a": "This estimator uses Unicode-aware word tokenization, so it handles English, European languages, and Vietnamese diacritics cleanly. Scripts written without spaces between words (such as Chinese, Japanese, and Thai) are normally timed by characters per minute rather than whitespace-separated words."
+      "a": "This estimator splits text into words at spaces and punctuation, so it handles English, other European languages and Vietnamese diacritics. Chinese, Japanese and Thai do not put spaces between words, so a whole unbroken run of those characters counts as one word and the time comes out far too short. Time such a script by characters per minute instead: the results in text mode show a character count without spaces."
     }
   ],
   "ui": {
@@ -84,7 +84,7 @@
     "paceSpeakingDeliberate": "Deliberate / Keynote",
     "paceSpeakingPresentation": "Presentation / Podcast",
     "paceSpeakingConversational": "Conversational",
-    "paceSpeakingFast": "Fast / Auction",
+    "paceSpeakingFast": "Fast",
     "durHourCompact": "h",
     "durMinCompact": "m",
     "durSecCompact": "s",

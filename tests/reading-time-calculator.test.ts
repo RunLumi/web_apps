@@ -195,4 +195,29 @@ describe('reading-time-calculator timing logic', () => {
       (err: unknown) => err instanceof TimingError && err.code === 'INVALID_TARGET_MINUTES',
     );
   });
+
+  it('ends sentences at Japanese and Chinese full stops without a following space', () => {
+    assert.equal(analyzeText('今日は晴れです。明日は雨ですか？はい！').sentences, 3);
+    assert.equal(analyzeText('「行きます。」と言った').sentences, 2);
+    assert.equal(analyzeText('。！？').sentences, 0);
+    assert.equal(analyzeText('Version 3.14 is out. Try it.').sentences, 2);
+  });
+
+  it('counts an unbroken Japanese run as one word, as the FAQ says', () => {
+    assert.equal(countWords('これは日本語の文章です'), 1);
+    assert.equal(countWords('これは、日本語です。'), 2);
+    assert.equal(analyzeText('これは日本語の文章です').charactersNoSpaces, 11);
+  });
+
+  it('never budgets zero words for a very short target, and still rejects zero minutes', () => {
+    const tiny = calculateTargetBudget(200, 0.001, 130, 'speaking');
+    assert.equal(tiny.targetWords, 1);
+    assert.equal(tiny.deltaWords, -199);
+    assert.equal(tiny.percentOfTarget, 20000);
+    assert.equal(calculateTargetBudget(0, 0.5, 130, 'speaking').targetWords, 65);
+    assert.throws(
+      () => calculateTargetBudget(200, 0, 130, 'speaking'),
+      (err: unknown) => err instanceof TimingError && err.code === 'INVALID_TARGET_MINUTES',
+    );
+  });
 });

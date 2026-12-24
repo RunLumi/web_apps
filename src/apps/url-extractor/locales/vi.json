@@ -36,7 +36,7 @@
     "dedupe": "Loại bỏ URL trùng lặp",
     "stripWww": "Bỏ tiền tố www.",
     "stripTracking": "Xóa tham số UTM / theo dõi",
-    "safetyNote": "Các URL được hiển thị dưới dạng văn bản thuần (không thể bấm) và không bao giờ rời khỏi trình duyệt của bạn.",
+    "safetyNote": "Các URL được hiển thị dưới dạng văn bản thuần (không thể bấm). Nội dung dán vào không bao giờ được gửi đi, lưu lại hay đưa vào địa chỉ trang.",
     "outputHeading": "Kết quả trích xuất",
     "outputModeLabel": "Định dạng đầu ra",
     "modeUrls": "URLs",

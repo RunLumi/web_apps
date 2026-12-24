@@ -1,0 +1,57 @@
+{
+  "name": "網址與網域擷取器",
+  "title": "網址擷取工具：從文字、HTML 或 Markdown 抓出連結與網域",
+  "summary": "從貼上的文字中擷取 HTTP、HTTPS、FTP 和 www 連結，去除結尾標點、移除追蹤參數，並匯出為純文字、Markdown 或 CSV。",
+  "description": "貼上文字、記錄檔、HTML 或 Markdown，擷取網址與網域，移除重複項目和 UTM 參數，再以清單、Markdown 或 CSV 複製或下載。",
+  "keywords": "從文字擷取網址 批次抓取連結 網域擷取工具 移除UTM參數 網址清單轉CSV 連結解析",
+  "steps": [
+    "將原始文字、伺服器記錄、HTML 片段或 Markdown 文件（最多 500,000 個字元）貼到輸入框中。",
+    "設定移除重複、去除 www.、移除 UTM 與追蹤參數以及排序方式，整理擷取出的連結。",
+    "在網址、網域、Markdown、CSV 輸出格式之間切換，查看各網域出現次數表格，然後複製或下載結果。"
+  ],
+  "example": "內建的 4 行範例共出現 5 次網址（包括一個沒有通訊協定的 www.example.com 連結、括號內的重複項目、結尾標點、括號成對的維基百科網址，以及 UTM 查詢參數）。預設移除重複後，得到 3 個網域（developer.mozilla.org、en.wikipedia.org、www.example.com）下的 4 個不重複網址。啟用「移除 UTM 與追蹤參數」後，兩個 MDN 連結會合併，不重複網址變成 3 個。",
+  "faqs": [
+    {
+      "q": "結尾標點和維基百科式的括號如何處理？",
+      "a": "網址結尾的句號、逗號、分號、冒號、驚嘆號、問號和引號會自動去除。右圓括號、右方括號和右大括號只有在網址中沒有對應的左括號時才會移除，因此像 https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) 這樣的連結，即使寫在 Markdown 或括號裡也能保持完整。遇到日文和中文使用的全形標點（例如 。 、 或 」）時，連結也會在此結束。"
+    },
+    {
+      "q": "啟用移除功能後，會刪除哪些 UTM 和追蹤參數？",
+      "a": "所有以 utm_ 開頭的參數（例如 utm_source、utm_medium、utm_campaign、utm_term 和 utm_content），以及常見的廣告點擊識別碼 fbclid、gclid、gclsrc、dclid、msclkid、yclid、mc_cid、mc_eid 和 igshid 都會刪除。plan=pro 或 page=2 這類功能性參數會保留。"
+    },
+    {
+      "q": "我貼上的記錄或擷取出的網址會被上傳，或變成可點擊的連結嗎？",
+      "a": "不會。文字在你的瀏覽器中處理，輸入與輸出都不會傳送、儲存，也不會加到頁面網址裡。為避免誤點可疑或釣魚網址，擷取出的網址一律只以純文字顯示，不會做成連結。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "輸入文字",
+    "clear": "清除",
+    "loadSample": "載入範例",
+    "placeholder": "貼上含有網址的文字、記錄、Markdown 或 HTML…",
+    "sortLabel": "排序方式",
+    "sortOriginal": "依出現順序",
+    "sortAlpha": "依字母順序（A → Z）",
+    "sortDomain": "依網域分組（A → Z）",
+    "dedupe": "移除重複網址",
+    "stripWww": "移除 www. 前綴",
+    "stripTracking": "移除 UTM 與追蹤參數",
+    "safetyNote": "擷取出的網址只以純文字顯示（無法點擊），你輸入的內容不會被傳送、儲存或放進頁面網址。",
+    "outputHeading": "擷取結果",
+    "outputModeLabel": "輸出格式",
+    "modeUrls": "網址",
+    "modeDomains": "網域",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "個連結（總計）",
+    "statUniqueUrls": "個不重複網址",
+    "statUniqueDomains": "個不重複網域",
+    "emptyPrompt": "貼上含有網址的文字，或載入範例，即可擷取連結與網域。",
+    "noUrlsFound": "輸入文字中找不到有效的 HTTP、HTTPS、FTP 或 www. 網址。",
+    "errorLimit": "輸入內容超過 500,000 個字元的上限，請刪減後再試一次。",
+    "domainTableHeading": "網域明細",
+    "colDomain": "網域名稱",
+    "colTotalLinks": "連結總數",
+    "colUniqueUrls": "不重複網址數"
+  }
+}
