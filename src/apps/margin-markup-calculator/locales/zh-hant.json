@@ -1,0 +1,81 @@
+{
+  "name": "毛利率與加成率計算機",
+  "title": "毛利率與加成率計算機：售價與毛利線上換算",
+  "summary": "計算毛利、毛利率、加成率與售價，查看整批合計，並用對照表快速將加成率換算成毛利率。",
+  "description": "依成本與售價，或目標毛利率、加成率，比較毛利與加成：營收結構長條、整批利潤、換算表與 CSV 匯出，在瀏覽器中使用。",
+  "keywords": "毛利率計算 加成率計算 毛利計算機 售價計算 成本 定價 電商 零售 利潤率 毛利率與加成率差別",
+  "steps": [
+    "選擇計算方式：「成本與售價」用於分析現有價格，「成本與毛利率」用於達成目標毛利率，「成本與加成率」用於在成本上依固定比例加價。",
+    "輸入單件成本、所選方式對應的第二個數值以及數量，即可算出總營收、總成本與總毛利。",
+    "查看毛利率與加成率的比較、營收結構長條與換算對照表，再複製或下載完整的 CSV 報表。"
+  ],
+  "example": "一件成本 60.00、售價 100.00 的商品，單件毛利為 40.00。毛利率為 40.00%（40 ÷ 100），加成率為 66.67%（40 ÷ 60）。銷售 100 件時，總營收為 10,000.00，總成本為 6,000.00，總毛利為 4,000.00。",
+  "faqs": [
+    {
+      "q": "毛利率和加成率有什麼不同？",
+      "a": "兩者都以毛利（售價減成本）計算，但除數不同。毛利率是毛利除以售價（每一元營收中留下多少），加成率是毛利除以成本（在進貨成本之上加了多少）。"
+    },
+    {
+      "q": "為什麼毛利率永遠無法達到 100%？",
+      "a": "毛利率是毛利除以售價，要達到 100%，成本必須為零。只要成本大於零，公式 售價 = 成本 ÷ (1 − 毛利率) 在毛利率為 100% 時就會除以零，因此毛利率一定要低於 100%。"
+    },
+    {
+      "q": "50% 的加成率換算成毛利率是多少？",
+      "a": "使用公式 毛利率 = 加成率 ÷ (1 + 加成率)。加成率 50%（0.50）即 0.50 ÷ 1.50 = 33.33%。例如成本 60 的商品加成 50% 後售價為 90，利潤 30，占 90 的 33.33%。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "價格輸入",
+    "modeLabel": "計算方式",
+    "modeCostPrice": "成本與售價",
+    "modeCostMargin": "成本與毛利率",
+    "modeCostMarkup": "成本與加成率",
+    "costLabel": "單件成本",
+    "priceLabel": "售價",
+    "targetMarginLabel": "目標毛利率（%）",
+    "targetMarkupLabel": "目標加成率（%）",
+    "unitsLabel": "數量（件）",
+    "resetDefaults": "還原預設值",
+    "resultsHeading": "毛利率與加成率",
+    "statusProfit": "獲利",
+    "statusLoss": "虧損",
+    "statusBreakEven": "損益兩平",
+    "grossMarginLabel": "毛利率",
+    "markupLabel": "加成率",
+    "sellingPriceLabel": "售價",
+    "unitCostLabel": "單件成本",
+    "grossProfitUnit": "單件毛利",
+    "grossLossUnit": "單件毛損",
+    "costShareLabel": "成本占營收比例",
+    "notApplicable": "不適用",
+    "visualBarLabel": "營收結構（成本與利潤）",
+    "costBarSegment": "成本",
+    "profitBarSegment": "利潤",
+    "lossBarNote": "成本高於售價，此商品售出即產生毛損。",
+    "batchHeading": "整批合計",
+    "totalRevenue": "總營收",
+    "totalCost": "總成本",
+    "totalGrossProfit": "總毛利",
+    "referenceHeading": "換算對照表",
+    "referenceTabMarkup": "加成率 → 毛利率",
+    "referenceTabMargin": "毛利率 → 加成率",
+    "colMarkup": "加成率 %",
+    "colMargin": "毛利率 %",
+    "colMultiplier": "售價倍數",
+    "applyRow": "套用",
+    "csvSectionCalc": "計算摘要",
+    "csvSectionRefMarkup": "加成率換算毛利率對照表",
+    "csvSectionRefMargin": "毛利率換算加成率對照表",
+    "csvMetric": "項目",
+    "csvValue": "數值",
+    "errorInvalidCost": "請輸入 0 到 1,000,000,000 之間的單件成本。",
+    "errorCostMustBePositive": "依目標毛利率或加成率計算時，單件成本必須大於 0。",
+    "errorInvalidPrice": "請輸入大於 0 且不超過 1,000,000,000 的售價。",
+    "errorInvalidMargin": "請輸入有效的毛利率百分比（−1,000% 以上）。",
+    "errorMarginTooHigh": "毛利率必須小於 100%。",
+    "errorInvalidMarkup": "請輸入不超過 10,000% 的有效加成率。",
+    "errorMarkupTooLow": "加成率必須大於 −100%，售價才會大於 0。",
+    "errorInvalidUnits": "請輸入 0 到 1,000,000,000 之間的數量。",
+    "errorOverflow": "結果數值過大，無法安全計算。請調低輸入值。"
+  }
+}

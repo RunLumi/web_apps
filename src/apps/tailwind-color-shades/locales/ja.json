@@ -1,0 +1,74 @@
+{
+  "name": "Tailwindカラーシェード",
+  "title": "Tailwind CSSカラーパレット生成（50〜950、OKLCH）",
+  "summary": "OKLCHで均整のとれた50〜950のカラースケールを作成し、WCAGコントラスト比の確認とTailwind v4、v3、CSS、JSONへの書き出しができます。",
+  "description": "HEXカラーからOKLCHで均整のとれたTailwind CSSの50〜950スケールを生成。WCAG AA/AAAコントラスト確認、UIプレビュー、v4、v3、CSS、OKLCH、JSONで書き出し。",
+  "keywords": "tailwind カラーパレット 生成 シェード 50-950 oklch wcag コントラスト比 デザイントークン css変数",
+  "steps": [
+    "ベースカラーを選ぶか、3桁または6桁のHEXコードを入力するか、プリセットを選び、トークン名（例：brand）を付けます。",
+    "「最も近い段階」を選ぶと入力したHEXを明度が最も近い段階にそのまま配置し、「500に固定」を選ぶと中間色として固定します。",
+    "色見本をクリックしてHEXコードをコピーし、WCAGコントラストを確認してから、Tailwind v4、v3、CSS、OKLCH、JSONの書き出し結果をコピーまたはダウンロードします。"
+  ],
+  "example": "インディゴ #4f46e5、トークン名brand、「最も近い段階」の場合、入力したHEXは600に配置され（白とのコントラスト比6.29:1でAA）、50（#f3f5ff）から950（#11004f）までの均整のとれたスケールがTailwind v4の @theme { --color-brand-50: #f3f5ff; ... --color-brand-600: #4f46e5; ... --color-brand-950: #11004f; } として使えます。",
+  "faqs": [
+    {
+      "q": "Tailwind v4の@themeとTailwind v3の設定は何が違いますか？",
+      "a": "Tailwind CSS v4では、--color-brand-600のような変数を使い、CSSの@themeブロック内に独自のカラースケールを直接定義します。Tailwind v3では、tailwind.config.jsのtheme.extend.colorsにJavaScriptオブジェクトとして定義します。"
+    },
+    {
+      "q": "HSLの明度を単純に変えるより、OKLCHのほうが良いスケールになるのはなぜですか？",
+      "a": "HSLでは、明るい黄色と深い青の見え方が大きく違っていても、同じ明度の数値になります。OKLCHは知覚的に均等なので、50から950まで明るさが均一に変化し、両端では彩度が抑えられます。"
+    },
+    {
+      "q": "WCAGコントラストの表示はどう読めばよいですか？",
+      "a": "通常の本文には4.5:1以上（AA）、より読みやすくするには7:1（AAA）が必要です。3:1〜4.49:1は大きい文字やUI要素に適しており（表示は「AA（大きい文字）」）、3:1未満の色は文字に使わないでください。"
+    }
+  ],
+  "ui": {
+    "controlsHeading": "パレット設定",
+    "baseColor": "ベースカラー",
+    "hexInput": "HEXコード",
+    "hexPlaceholder": "#4f46e5",
+    "invalidHex": "#4f46e5のような3桁または6桁の有効なHEXカラーを入力してください。",
+    "tokenName": "トークン名",
+    "tokenPlaceholder": "brand",
+    "tokenPreview": "CSSトークンの接頭辞",
+    "presets": "プリセット",
+    "presetIndigo": "インディゴ",
+    "presetTeal": "ティール",
+    "presetAmber": "アンバー",
+    "presetRose": "ローズ",
+    "presetSlate": "スレート",
+    "lockBaseLabel": "ベースカラーの配置",
+    "lockNearest": "最も近い段階",
+    "lock500": "500に固定",
+    "repeatedShades": "このベースカラーは明るすぎるか暗すぎるため、11段階すべてを異なる色にできません。「最も近い段階」を選んでください。",
+    "paletteHeading": "生成されたスケール（50〜950）",
+    "paletteHint": "色見本をクリックするとHEX値をコピーできます。",
+    "baseBadge": "ベース",
+    "copiedNotice": "コピーしました",
+    "copyFailed": "コピーできませんでした。下の表からHEXコードを選択してください。",
+    "previewHeading": "UIコンポーネントのプレビュー",
+    "previewBadge": "新着",
+    "previewButton": "メインの操作",
+    "previewAlertTitle": "読みやすい淡色の背景",
+    "previewAlertBody": "背景に50、枠線に200、操作ボタンに600、ラベルに700、本文に900を使用しています。",
+    "contrastHeading": "カラー値とWCAGコントラスト",
+    "colStop": "段階",
+    "colHex": "HEX",
+    "colOklch": "OKLCH",
+    "colHsl": "HSL",
+    "colVsWhite": "白との比較",
+    "colVsBlack": "黒との比較",
+    "wcagAAA": "AAA",
+    "wcagAA": "AA",
+    "wcagLarge": "AA（大きい文字）",
+    "wcagFail": "不合格",
+    "exportHeading": "トークンの書き出し",
+    "formatTailwindV4": "Tailwind v4",
+    "formatTailwindV3": "Tailwind v3",
+    "formatCssVars": "CSS変数",
+    "formatOklch": "OKLCH",
+    "formatJson": "JSON"
+  }
+}

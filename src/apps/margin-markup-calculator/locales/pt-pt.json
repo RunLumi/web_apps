@@ -68,14 +68,14 @@
     "csvSectionRefMargin": "Referência de margem para markup",
     "csvMetric": "Métrica",
     "csvValue": "Valor",
-    "errorInvalidCost": "Introduza um custo unitário válido, igual ou superior a zero.",
+    "errorInvalidCost": "Introduza um custo unitário entre 0 e 1 000 000 000.",
     "errorCostMustBePositive": "O custo unitário tem de ser superior a 0 para calcular a partir de uma margem ou de um markup pretendido.",
-    "errorInvalidPrice": "Introduza um preço de venda superior a 0.",
+    "errorInvalidPrice": "Introduza um preço de venda superior a 0 e não superior a 1 000 000 000.",
     "errorInvalidMargin": "Introduza uma margem bruta válida (−1000% ou superior).",
     "errorMarginTooHigh": "A margem de lucro bruta tem de ser estritamente inferior a 100%.",
     "errorInvalidMarkup": "Introduza um markup válido até 10 000%.",
     "errorMarkupTooLow": "O markup tem de ser superior a −100% para que o preço de venda se mantenha acima de 0.",
-    "errorInvalidUnits": "Introduza uma quantidade de unidades válida, igual ou superior a zero.",
+    "errorInvalidUnits": "Introduza uma quantidade de unidades entre 0 e 1 000 000 000.",
     "errorOverflow": "Os resultados são demasiado grandes para serem calculados com segurança. Reduza os valores."
   }
 }

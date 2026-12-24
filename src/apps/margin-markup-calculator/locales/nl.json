@@ -1,0 +1,81 @@
+{
+  "name": "Marge- en opslagcalculator",
+  "title": "Brutomarge en opslag berekenen: marge of markup",
+  "summary": "Bereken brutowinst, marge %, opslag % en verkoopprijs, bekijk totalen per partij en reken opslag om naar marge met een overzichtelijke tabel.",
+  "description": "Marge en opslag uit kostprijs en verkoopprijs of een doelpercentage: verdeelbalk, totalen per partij, omrekentabel en CSV-export in je browser.",
+  "keywords": "brutomarge berekenen opslag markup calculator verkoopprijs kostprijs winstmarge webshop detailhandel marge versus opslag",
+  "steps": [
+    "Kies een rekenwijze: Kostprijs & prijs om een bestaande prijs te beoordelen, Kostprijs & marge % om een doelmarge te halen, of Kostprijs & opslag % om een vast percentage bovenop de kostprijs te zetten.",
+    "Vul je kostprijs per stuk, de tweede waarde voor de gekozen rekenwijze en het aantal stuks in om de omzet, totale kosten en totale brutowinst van de partij te berekenen.",
+    "Vergelijk marge en opslag, bekijk de omzetverdeling en de omrekentabel en kopieer of download daarna het volledige CSV-rapport."
+  ],
+  "example": "Een product dat 60,00 kost en voor 100,00 wordt verkocht, levert 40,00 brutowinst per stuk op. Dat is een brutomarge van 40,00% (40 ÷ 100) tegenover een opslag van 66,67% (40 ÷ 60). Bij 100 stuks is de totale omzet 10.000,00, zijn de totale kosten 6.000,00 en is de totale brutowinst 4.000,00.",
+  "faqs": [
+    {
+      "q": "Wat is het verschil tussen brutomarge en opslag?",
+      "a": "Beide meten de brutowinst (verkoopprijs min kostprijs), maar delen door een andere basis. De brutomarge deelt de winst door de verkoopprijs (wat je van elke euro omzet overhoudt), terwijl de opslag de winst door de kostprijs deelt (hoeveel je bovenop je inkoop hebt gezet)."
+    },
+    {
+      "q": "Waarom kan de brutomarge nooit 100% worden?",
+      "a": "Omdat de marge de winst gedeeld door de verkoopprijs is, zou voor 100% de kostprijs nul moeten zijn. Bij elke positieve kostprijs deelt de formule verkoopprijs = kostprijs ÷ (1 − marge) bij 100% marge door nul, dus de marge moet altijd onder de 100% blijven."
+    },
+    {
+      "q": "Hoe reken je een opslag van 50% om naar brutomarge?",
+      "a": "Gebruik de formule marge = opslag ÷ (1 + opslag). Bij een opslag van 50% (0,50) is dat 0,50 ÷ 1,50 = 33,33% brutomarge. Een artikel van 60 met 50% opslag wordt bijvoorbeeld voor 90 verkocht, met 30 winst, wat 33,33% van 90 is."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Prijsgegevens",
+    "modeLabel": "Rekenwijze",
+    "modeCostPrice": "Kostprijs & prijs",
+    "modeCostMargin": "Kostprijs & marge %",
+    "modeCostMarkup": "Kostprijs & opslag %",
+    "costLabel": "Kostprijs per stuk",
+    "priceLabel": "Verkoopprijs",
+    "targetMarginLabel": "Gewenste brutomarge (%)",
+    "targetMarkupLabel": "Gewenste opslag (%)",
+    "unitsLabel": "Aantal (stuks)",
+    "resetDefaults": "Standaardwaarden herstellen",
+    "resultsHeading": "Marge en opslag",
+    "statusProfit": "Winst",
+    "statusLoss": "Verlies",
+    "statusBreakEven": "Break-evenpunt",
+    "grossMarginLabel": "Brutomarge",
+    "markupLabel": "Opslag",
+    "sellingPriceLabel": "Verkoopprijs",
+    "unitCostLabel": "Kostprijs per stuk",
+    "grossProfitUnit": "Brutowinst per stuk",
+    "grossLossUnit": "Brutoverlies per stuk",
+    "costShareLabel": "Kosten als % van de omzet",
+    "notApplicable": "n.v.t.",
+    "visualBarLabel": "Omzetverdeling (kosten en winst)",
+    "costBarSegment": "Kosten",
+    "profitBarSegment": "Winst",
+    "lossBarNote": "De kostprijs is hoger dan de verkoopprijs: dit artikel wordt met brutoverlies verkocht.",
+    "batchHeading": "Totalen van de partij",
+    "totalRevenue": "Totale omzet",
+    "totalCost": "Totale kosten",
+    "totalGrossProfit": "Totale brutowinst",
+    "referenceHeading": "Omrekentabel",
+    "referenceTabMarkup": "Opslag → marge",
+    "referenceTabMargin": "Marge → opslag",
+    "colMarkup": "Opslag %",
+    "colMargin": "Brutomarge %",
+    "colMultiplier": "Vermenigvuldigingsfactor",
+    "applyRow": "Toepassen",
+    "csvSectionCalc": "Overzicht van de berekening",
+    "csvSectionRefMarkup": "Tabel van opslag naar marge",
+    "csvSectionRefMargin": "Tabel van marge naar opslag",
+    "csvMetric": "Gegeven",
+    "csvValue": "Waarde",
+    "errorInvalidCost": "Vul een kostprijs per stuk in van 0 tot en met 1.000.000.000.",
+    "errorCostMustBePositive": "De kostprijs moet groter dan 0 zijn als je rekent vanuit een doelmarge of doelopslag.",
+    "errorInvalidPrice": "Vul een verkoopprijs in die groter is dan 0 en maximaal 1.000.000.000 bedraagt.",
+    "errorInvalidMargin": "Vul een geldig brutomargepercentage in (−1.000% of hoger).",
+    "errorMarginTooHigh": "De brutomarge moet lager zijn dan 100%.",
+    "errorInvalidMarkup": "Vul een geldig opslagpercentage in van maximaal 10.000%.",
+    "errorMarkupTooLow": "De opslag moet groter zijn dan −100%, zodat de verkoopprijs boven 0 blijft.",
+    "errorInvalidUnits": "Vul een aantal stuks in van 0 tot en met 1.000.000.000.",
+    "errorOverflow": "De uitkomsten zijn te groot om betrouwbaar te berekenen. Verlaag de ingevoerde waarden."
+  }
+}

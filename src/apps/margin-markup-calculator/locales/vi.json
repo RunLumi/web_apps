@@ -68,14 +68,14 @@
     "csvSectionRefMargin": "Bảng quy đổi biên lợi nhuận sang markup",
     "csvMetric": "Chỉ số",
     "csvValue": "Giá trị",
-    "errorInvalidCost": "Vui lòng nhập giá vốn đơn vị không âm hợp lệ.",
+    "errorInvalidCost": "Vui lòng nhập giá vốn đơn vị từ 0 đến 1.000.000.000.",
     "errorCostMustBePositive": "Giá vốn phải lớn hơn 0 khi tính ngược từ biên lợi nhuận hoặc markup mục tiêu.",
-    "errorInvalidPrice": "Vui lòng nhập giá bán lớn hơn 0.",
+    "errorInvalidPrice": "Vui lòng nhập giá bán lớn hơn 0 và không quá 1.000.000.000.",
     "errorInvalidMargin": "Vui lòng nhập biên lợi nhuận gộp hợp lệ (từ −1.000% trở lên).",
     "errorMarginTooHigh": "Biên lợi nhuận gộp bắt buộc phải nhỏ hơn 100%.",
     "errorInvalidMarkup": "Vui lòng nhập tỷ lệ markup hợp lệ (tối đa 10.000%).",
     "errorMarkupTooLow": "Tỷ lệ markup phải lớn hơn −100% để giá bán lớn hơn 0.",
-    "errorInvalidUnits": "Vui lòng nhập số lượng không âm hợp lệ.",
+    "errorInvalidUnits": "Vui lòng nhập số lượng từ 0 đến 1.000.000.000.",
     "errorOverflow": "Kết quả vượt quá giới hạn tính toán an toàn. Vui lòng giảm giá trị đầu vào."
   }
 }

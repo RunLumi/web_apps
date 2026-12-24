@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type EstimatorMode = 'size' | 'duration';
 
 export type AudioFormat = 'wav' | 'flac' | 'alac' | 'mp3' | 'aac' | 'opus' | 'ogg';
@@ -636,9 +638,9 @@ export function estimateAudio(input: AudioInput): AudioResult<AudioEstimate> {
   };
 }
 
-export function csvEscape(value: string | number): string {
+export function csvEscape(value: string | number, delimiter: CsvLayout['delimiter'] = ','): string {
   const str = String(value);
-  if (/[",\r\n]/.test(str)) {
+  if (str.includes(delimiter) || /["\r\n]/.test(str)) {
     return `"${str.replaceAll('"', '""')}"`;
   }
   return str;
@@ -658,7 +660,9 @@ export function buildSizeComparisonCsv(
   rows: readonly ComparisonSizeRow[],
   labels: Readonly<Record<ComparisonPresetId, string>>,
   headers: CsvSizeHeaders,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
 ): string {
+  const fixed = (value: number, digits: number) => value.toFixed(digits).replace('.', layout.decimal);
   const headerLine = [
     headers.format,
     headers.bitrateKbps,
@@ -668,21 +672,21 @@ export function buildSizeComparisonCsv(
     headers.binaryGiB,
     headers.vsCdWav,
   ]
-    .map(csvEscape)
-    .join(',');
+    .map((cell) => csvEscape(cell, layout.delimiter))
+    .join(layout.delimiter);
 
   const lines = rows.map((row) =>
     [
       labels[row.id],
-      row.bitrateKbps.toFixed(1),
-      row.decimalMB.toFixed(2),
-      row.decimalGB.toFixed(4),
-      row.binaryMiB.toFixed(2),
-      row.binaryGiB.toFixed(4),
-      `${(row.ratioVsCdWav * 100).toFixed(1)}%`,
+      fixed(row.bitrateKbps, 1),
+      fixed(row.decimalMB, 2),
+      fixed(row.decimalGB, 4),
+      fixed(row.binaryMiB, 2),
+      fixed(row.binaryGiB, 4),
+      `${fixed(row.ratioVsCdWav * 100, 1)}%`,
     ]
-      .map(csvEscape)
-      .join(','),
+      .map((cell) => csvEscape(cell, layout.delimiter))
+      .join(layout.delimiter),
   );
 
   return [headerLine, ...lines].join('\r\n');
@@ -699,6 +703,7 @@ export function buildDurationComparisonCsv(
   rows: readonly ComparisonDurationRow[],
   labels: Readonly<Record<ComparisonPresetId, string>>,
   headers: CsvDurationHeaders,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
 ): string {
   const headerLine = [
     headers.format,
@@ -706,18 +711,18 @@ export function buildDurationComparisonCsv(
     headers.totalDuration,
     headers.perFileDuration,
   ]
-    .map(csvEscape)
-    .join(',');
+    .map((cell) => csvEscape(cell, layout.delimiter))
+    .join(layout.delimiter);
 
   const lines = rows.map((row) =>
     [
       labels[row.id],
-      row.bitrateKbps.toFixed(1),
+      row.bitrateKbps.toFixed(1).replace('.', layout.decimal),
       row.formattedTotalDuration,
       row.formattedPerFileDuration,
     ]
-      .map(csvEscape)
-      .join(','),
+      .map((cell) => csvEscape(cell, layout.delimiter))
+      .join(layout.delimiter),
   );
 
   return [headerLine, ...lines].join('\r\n');

@@ -5,6 +5,7 @@ import {
   calculateEdpi,
   classifySensitivity,
   convertSensitivity,
+  decimalOptions,
   DEFAULT_EDPI_INPUT,
   ERROR_FIELD,
   fitsOnPad,
@@ -248,4 +249,24 @@ test('each error code points at its own form field', () => {
     invalidSensitivity: 'sensitivity',
     invalidCustomYaw: 'customYaw',
   });
+});
+
+test('a tiny sensitivity or angle is never displayed as zero', () => {
+  const show = (value: number, min: number, max: number) =>
+    new Intl.NumberFormat('en', decimalOptions(value, min, max)).format(value);
+
+  // At the smallest sensitivity the input offers, the Minecraft equivalent is about 0.0000467.
+  const res = calculateEdpi({ game: 'valorant', sourceDpi: 800, sensitivity: 0.0001, targetDpi: 800 });
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+  const minecraft = res.data.conversions.find((r) => r.game === 'minecraft');
+  assert.ok(minecraft);
+  assert.equal(show(minecraft.convertedSensitivity, 2, 4), '0.000047');
+  assert.equal(show(0.0000022, 3, 6), '0.0000022');
+
+  // Ordinary values keep their usual precision.
+  assert.equal(show(1.113636, 2, 4), '1.1136');
+  assert.equal(show(0.35, 2, 4), '0.35');
+  assert.equal(show(0.001, 2, 4), '0.001');
+  assert.equal(show(0.07, 3, 6), '0.070');
 });

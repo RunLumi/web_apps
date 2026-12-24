@@ -12,6 +12,7 @@ import {
   generateShadeScale,
   getExportExtension,
   getExportMimeType,
+  hasRepeatedShades,
   parseHex,
   sanitizeTokenName,
   type ExportFormat,
@@ -240,6 +241,11 @@ export default function App({ ui, common }: AppProps) {
                 {common.reset}
               </button>
             </div>
+            {hasRepeatedShades(swatches) && (
+              <p role="status" style={{ margin: 0 }}>
+                {ui.repeatedShades}
+              </p>
+            )}
           </div>
         </div>
 
@@ -393,7 +399,7 @@ export default function App({ ui, common }: AppProps) {
                   </span>
                 )}
               </span>
-              <span dir="ltr" style={{ fontSize: '0.76rem', opacity: 0.94, fontFamily: 'monospace' }}>
+              <span dir="ltr" style={{ fontSize: '0.76rem', fontFamily: 'monospace' }}>
                 {swatch.hex}
               </span>
             </button>

@@ -2,7 +2,7 @@
   "name": "Tailwind color shades",
   "title": "Tailwind CSS color shade scale generator (50–950) with OKLCH",
   "summary": "Build balanced 50–950 color ramps in OKLCH with WCAG contrast ratios and Tailwind v4, v3, CSS, or JSON exports.",
-  "description": "Generate perceptually balanced Tailwind CSS 50–950 color scales from any hex color using OKLCH math. Check WCAG AA/AAA contrast ratios, preview UI components, and export Tailwind v4 @theme, Tailwind v3 config, CSS variables, OKLCH, or JSON.",
+  "description": "Generate balanced Tailwind CSS 50–950 color scales from any hex with OKLCH. Check WCAG AA/AAA contrast, preview UI, export v4, v3, CSS, OKLCH or JSON.",
   "keywords": "tailwind color shades palette generator 50-950 oklch wcag contrast design tokens css variables",
   "steps": [
     "Pick a base color, type a 3- or 6-digit hex code, or choose a preset, then name your token (for example, brand).",
@@ -42,6 +42,7 @@
     "lockBaseLabel": "Base color placement",
     "lockNearest": "Nearest stop",
     "lock500": "Lock to 500",
+    "repeatedShades": "This base color is too light or too dark for all 11 shades to differ. Choose Nearest stop instead.",
     "paletteHeading": "Generated scale (50–950)",
     "paletteHint": "Click any swatch to copy its hex value.",
     "baseBadge": "Base",

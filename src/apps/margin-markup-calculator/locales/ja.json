@@ -68,14 +68,14 @@
     "csvSectionRefMargin": "粗利率からマークアップ率への早見表",
     "csvMetric": "項目",
     "csvValue": "値",
-    "errorInvalidCost": "0以上の有効な原価を入力してください。",
+    "errorInvalidCost": "原価は0以上1,000,000,000以下で入力してください。",
     "errorCostMustBePositive": "目標粗利率や目標マークアップ率から計算する場合、原価は0より大きくしてください。",
-    "errorInvalidPrice": "0より大きい販売価格を入力してください。",
+    "errorInvalidPrice": "販売価格は0より大きく1,000,000,000以下で入力してください。",
     "errorInvalidMargin": "有効な粗利率を入力してください（−1,000%以上）。",
     "errorMarginTooHigh": "粗利率は100%未満にしてください。",
     "errorInvalidMarkup": "10,000%以下の有効なマークアップ率を入力してください。",
     "errorMarkupTooLow": "販売価格が0を超えるように、マークアップ率は−100%より大きくしてください。",
-    "errorInvalidUnits": "0以上の有効な数量を入力してください。",
+    "errorInvalidUnits": "数量は0以上1,000,000,000以下で入力してください。",
     "errorOverflow": "計算結果が大きすぎて安全に計算できません。入力値を小さくしてください。"
   }
 }

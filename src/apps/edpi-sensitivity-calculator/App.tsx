@@ -4,6 +4,7 @@ import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   calculateEdpi,
+  decimalOptions,
   DEFAULT_EDPI_INPUT,
   DPI_PRESETS,
   ERROR_FIELD,
@@ -149,11 +150,9 @@ export default function App({ lang, ui, common }: AppProps) {
   const fmtInt = (value: number) => formatNumber(lang, Math.round(value), { maximumFractionDigits: 0 });
   const fmtTwo = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const fmtFour = (value: number) =>
-    formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  const fmtFour = (value: number) => formatNumber(lang, value, decimalOptions(value, 2, 4));
   const fmtEdpi = (value: number) => formatNumber(lang, value, { maximumFractionDigits: 2 });
-  const fmtYaw = (value: number) =>
-    formatNumber(lang, value, { minimumFractionDigits: 3, maximumFractionDigits: 6 });
+  const fmtYaw = (value: number) => formatNumber(lang, value, decimalOptions(value, 3, 6));
 
   const result = calculation.ok ? calculation.data : null;
 

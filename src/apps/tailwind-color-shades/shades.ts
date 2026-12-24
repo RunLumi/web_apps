@@ -23,7 +23,7 @@ export type ColorSwatch = {
   contrastBlack: number;
   wcagWhite: WcagGrade;
   wcagBlack: WcagGrade;
-  bestInk: '#ffffff' | '#111827';
+  bestInk: '#ffffff' | '#111827' | '#000000';
   isBase: boolean;
 };
 
@@ -57,9 +57,9 @@ export const DEFAULT_LOCK_BASE: LockBaseMode = 'nearest';
 export const DEFAULT_FORMAT: ExportFormat = 'tailwind-v4';
 
 export const CONTRAST_WHITE = '#ffffff';
-export const CONTRAST_BLACK = '#000000';
-export const INK_LIGHT = '#ffffff';
-export const INK_DARK = '#111827';
+export const CONTRAST_BLACK = '#000000' as const;
+export const INK_LIGHT = '#ffffff' as const;
+export const INK_DARK = '#111827' as const;
 
 // Perceptual OKLCH lightness targets modeled on Tailwind CSS v4 scales.
 const STOP_LIGHTNESS: Record<ShadeStop, number> = {
@@ -392,13 +392,27 @@ function taperChroma(baseL: number, baseC: number, targetL: number): number {
   return baseC * (1 - 0.74 * Math.pow(t, 1.05));
 }
 
+/**
+ * Label color for text on a swatch. Some mid-tones give neither white nor slate ink 4.5:1;
+ * pure black always does there.
+ */
+export function pickInk(hex: string): ColorSwatch['bestInk'] {
+  const light = contrastRatio(hex, INK_LIGHT);
+  const dark = contrastRatio(hex, INK_DARK);
+  if (Math.max(light, dark) < 4.5) return CONTRAST_BLACK;
+  return light >= dark ? INK_LIGHT : INK_DARK;
+}
+
+/** True when the lightness range is clipped, so two or more stops share a color. */
+export function hasRepeatedShades(swatches: readonly ColorSwatch[]): boolean {
+  return new Set(swatches.map((s) => s.hex)).size < swatches.length;
+}
+
 function buildSwatch(stop: ShadeStop, hex: string, oklch: Oklch, isBase: boolean): ColorSwatch {
   const rgb = hexToRgb(hex);
   const hsl = rgbToHsl(rgb);
   const contrastWhite = roundContrast(contrastRatio(hex, CONTRAST_WHITE));
   const contrastBlack = roundContrast(contrastRatio(hex, CONTRAST_BLACK));
-  const inkWhiteRatio = contrastRatio(hex, INK_LIGHT);
-  const inkDarkRatio = contrastRatio(hex, INK_DARK);
   return {
     stop,
     hex,
@@ -412,7 +426,7 @@ function buildSwatch(stop: ShadeStop, hex: string, oklch: Oklch, isBase: boolean
     contrastBlack,
     wcagWhite: gradeWcag(contrastWhite),
     wcagBlack: gradeWcag(contrastBlack),
-    bestInk: inkWhiteRatio >= inkDarkRatio ? INK_LIGHT : INK_DARK,
+    bestInk: pickInk(hex),
     isBase,
   };
 }

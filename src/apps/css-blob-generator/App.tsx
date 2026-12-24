@@ -8,6 +8,7 @@ import {
   DEFAULT_PRESET,
   HORIZONTAL_KEYS,
   PRESETS,
+  PREVIEW_FRAME_STYLE,
   RADIUS_MAX,
   RADIUS_MIN,
   SIZE_MAX,
@@ -338,16 +339,7 @@ export default function App({ ui, common }: AppProps) {
           </span>
         </div>
 
-        <div
-          className="preview"
-          style={{
-            minHeight: 320,
-            padding: 20,
-            display: 'grid',
-            placeItems: 'center',
-            overflow: 'hidden',
-          }}
-        >
+        <div className="preview" style={PREVIEW_FRAME_STYLE}>
           <div
             style={{
               width: config.width,
@@ -360,6 +352,7 @@ export default function App({ ui, common }: AppProps) {
             }}
           >
             <div
+              role="img"
               aria-label={ui.previewLabel}
               style={{
                 width: '100%',

@@ -2,7 +2,7 @@
   "name": "Tạo hình blob CSS",
   "title": "Công cụ tạo hình blob CSS border-radius 8 giá trị",
   "summary": "Nặn khối blob mềm mại bằng CSS border-radius, xem trước màu chuyển sắc và xuất mã ngay.",
-  "description": "Tạo các khối blob hữu cơ mượt mà với cú pháp CSS border-radius 8 giá trị. Chuyển nhanh giữa chế độ 4 thanh tự nhiên và 8 giá trị tự do, chỉnh kích thước, màu chuyển sắc, tạo ngẫu nhiên và sao chép hoặc tải tệp CSS.",
+  "description": "Tạo blob CSS mềm mại với border-radius 8 giá trị. Dùng 4 thanh liên kết hoặc tự do, chỉnh cỡ và chuyển sắc, tạo ngẫu nhiên, chép hoặc tải CSS.",
   "keywords": "tao hinh blob css border-radius 8 gia tri khoi huu co chuyen sac thiet ke web",
   "steps": [
     "Chọn một mẫu có sẵn như Giọt nước hoặc Đám mây, hoặc chuyển giữa chế độ Tự nhiên (4 thanh) và Tự do (8 giá trị).",

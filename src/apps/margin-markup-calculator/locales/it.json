@@ -68,14 +68,14 @@
     "csvSectionRefMargin": "Riferimento da margine a ricarico",
     "csvMetric": "Metrica",
     "csvValue": "Valore",
-    "errorInvalidCost": "Inserisci un costo unitario valido, pari o superiore a zero.",
+    "errorInvalidCost": "Inserisci un costo unitario compreso tra 0 e 1.000.000.000.",
     "errorCostMustBePositive": "Il costo unitario deve essere maggiore di 0 per calcolare a partire da un margine o ricarico obiettivo.",
-    "errorInvalidPrice": "Inserisci un prezzo di vendita maggiore di 0.",
+    "errorInvalidPrice": "Inserisci un prezzo di vendita maggiore di 0 e non superiore a 1.000.000.000.",
     "errorInvalidMargin": "Inserisci un margine lordo percentuale valido (−1.000% o superiore).",
     "errorMarginTooHigh": "Il margine lordo deve essere strettamente inferiore al 100%.",
     "errorInvalidMarkup": "Inserisci un ricarico percentuale valido fino al 10.000%.",
     "errorMarkupTooLow": "Il ricarico deve essere maggiore di −100% perché il prezzo di vendita resti superiore a 0.",
-    "errorInvalidUnits": "Inserisci una quantità di unità valida, pari o superiore a zero.",
+    "errorInvalidUnits": "Inserisci una quantità di unità compresa tra 0 e 1.000.000.000.",
     "errorOverflow": "I risultati sono troppo grandi per essere calcolati in modo affidabile. Riduci i valori inseriti."
   }
 }

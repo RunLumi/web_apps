@@ -4,6 +4,7 @@ import {
   ALL_RADIUS_KEYS,
   DEFAULT_PRESET,
   PRESETS,
+  PREVIEW_FRAME_STYLE,
   clampRadius,
   createDefaultConfig,
   formatBackgroundValue,
@@ -175,5 +176,20 @@ describe('css-blob-generator pure logic', () => {
     const goodSelector = validateSelector('#hero-blob');
     assert.equal(goodSelector.ok, true);
     if (goodSelector.ok) assert.equal(goodSelector.value, '#hero-blob');
+  });
+
+  it('rejects selectors that would produce invalid CSS', () => {
+    for (const bad of ['-', '.-', '#-', '.-1', '-2col', '.1a']) {
+      assert.equal(validateSelector(bad).ok, false, `${bad} should be rejected`);
+      const snippet = formatBlobSnippet({ ...createDefaultConfig(), selector: bad });
+      assert.ok(snippet.startsWith('.blob {'), `${bad} should not reach the snippet`);
+    }
+    for (const good of ['.blob', '#shape', 'div', '.-hero', '_a', '.--x']) {
+      assert.equal(validateSelector(good).ok, true, `${good} should be accepted`);
+    }
+  });
+
+  it('keeps the preview column shrinkable so wide shapes are not clipped', () => {
+    assert.equal(PREVIEW_FRAME_STYLE.gridTemplateColumns, 'minmax(0, 1fr)');
   });
 });

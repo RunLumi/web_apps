@@ -248,7 +248,8 @@ export function validateHexColor(hex: string, field = 'color'): ValidationResult
   return { ok: true, value: trimmed.toLowerCase() };
 }
 
-const SELECTOR_RE = /^[.#]?[a-zA-Z_-][a-zA-Z0-9_-]*$/;
+// A CSS identifier cannot be a lone hyphen or start with a hyphen and a digit.
+const SELECTOR_RE = /^[.#]?(?:--|-?[a-zA-Z_])[a-zA-Z0-9_-]*$/;
 
 export function validateSelector(selector: string): ValidationResult<string> {
   const trimmed = selector.trim();
@@ -378,6 +379,17 @@ export function randomizeBlob(
     vBL: randomInt(rand, lo, hi),
   };
 }
+
+// The explicit column lets the shape's max-width shrink it on narrow screens.
+// An auto grid column grows to the shape's pixel width and clips it.
+export const PREVIEW_FRAME_STYLE = {
+  minHeight: 320,
+  padding: 20,
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr)',
+  placeItems: 'center',
+  overflow: 'hidden',
+} as const;
 
 export function createDefaultConfig(): BlobConfig {
   return {

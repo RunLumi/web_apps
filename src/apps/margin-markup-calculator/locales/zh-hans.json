@@ -1,0 +1,81 @@
+{
+  "name": "毛利率与加价率计算器",
+  "title": "毛利率与加价率计算器：售价、毛利在线换算",
+  "summary": "计算毛利、毛利率、加价率和售价，查看批量合计，并用对照表快速把加价率换算成毛利率。",
+  "description": "按成本和售价，或目标毛利率、加价率，对比毛利与加价：收入构成条、批量利润、换算表和 CSV 导出，在浏览器中使用。",
+  "keywords": "毛利率计算器 加价率计算 毛利计算 售价计算 成本 定价 电商 零售 利润率 毛利率和加价率区别",
+  "steps": [
+    "选择计算方式：“成本与售价”用于分析现有价格，“成本与毛利率”用于达到目标毛利率，“成本与加价率”用于在成本上按固定比例加价。",
+    "输入单件成本、所选方式对应的第二个数值以及数量，即可算出总收入、总成本和总毛利。",
+    "查看毛利率与加价率的对比、收入构成条和换算对照表，然后复制或下载完整的 CSV 报告。"
+  ],
+  "example": "一件成本 60.00、售价 100.00 的商品，单件毛利为 40.00。毛利率为 40.00%（40 ÷ 100），加价率为 66.67%（40 ÷ 60）。销售 100 件时，总收入为 10,000.00，总成本为 6,000.00，总毛利为 4,000.00。",
+  "faqs": [
+    {
+      "q": "毛利率和加价率有什么区别？",
+      "a": "两者都基于毛利（售价减成本），但除数不同。毛利率是毛利除以售价（每元收入中留下多少），加价率是毛利除以成本（在进价之上加了多少）。"
+    },
+    {
+      "q": "为什么毛利率永远达不到 100%？",
+      "a": "毛利率是毛利除以售价，要达到 100% 成本必须为零。只要成本大于零，公式 售价 = 成本 ÷ (1 − 毛利率) 在毛利率为 100% 时就会除以零，因此毛利率必须始终低于 100%。"
+    },
+    {
+      "q": "50% 的加价率换算成毛利率是多少？",
+      "a": "使用公式 毛利率 = 加价率 ÷ (1 + 加价率)。加价率 50%（0.50）对应 0.50 ÷ 1.50 = 33.33%。例如成本 60 的商品加价 50% 后售价为 90，利润 30，占 90 的 33.33%。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "价格输入",
+    "modeLabel": "计算方式",
+    "modeCostPrice": "成本与售价",
+    "modeCostMargin": "成本与毛利率",
+    "modeCostMarkup": "成本与加价率",
+    "costLabel": "单件成本",
+    "priceLabel": "售价",
+    "targetMarginLabel": "目标毛利率（%）",
+    "targetMarkupLabel": "目标加价率（%）",
+    "unitsLabel": "数量（件）",
+    "resetDefaults": "恢复默认值",
+    "resultsHeading": "毛利率与加价率",
+    "statusProfit": "盈利",
+    "statusLoss": "亏损",
+    "statusBreakEven": "盈亏平衡",
+    "grossMarginLabel": "毛利率",
+    "markupLabel": "加价率",
+    "sellingPriceLabel": "售价",
+    "unitCostLabel": "单件成本",
+    "grossProfitUnit": "单件毛利",
+    "grossLossUnit": "单件毛亏损",
+    "costShareLabel": "成本占收入比例",
+    "notApplicable": "不适用",
+    "visualBarLabel": "收入构成（成本与利润）",
+    "costBarSegment": "成本",
+    "profitBarSegment": "利润",
+    "lossBarNote": "成本高于售价，该商品售出即产生毛亏损。",
+    "batchHeading": "批量合计",
+    "totalRevenue": "总收入",
+    "totalCost": "总成本",
+    "totalGrossProfit": "总毛利",
+    "referenceHeading": "换算对照表",
+    "referenceTabMarkup": "加价率 → 毛利率",
+    "referenceTabMargin": "毛利率 → 加价率",
+    "colMarkup": "加价率 %",
+    "colMargin": "毛利率 %",
+    "colMultiplier": "售价倍数",
+    "applyRow": "应用",
+    "csvSectionCalc": "计算摘要",
+    "csvSectionRefMarkup": "加价率换算毛利率对照表",
+    "csvSectionRefMargin": "毛利率换算加价率对照表",
+    "csvMetric": "指标",
+    "csvValue": "数值",
+    "errorInvalidCost": "请输入 0 到 1,000,000,000 之间的单件成本。",
+    "errorCostMustBePositive": "按目标毛利率或加价率计算时，单件成本必须大于 0。",
+    "errorInvalidPrice": "请输入大于 0 且不超过 1,000,000,000 的售价。",
+    "errorInvalidMargin": "请输入有效的毛利率百分比（−1,000% 或更高）。",
+    "errorMarginTooHigh": "毛利率必须严格小于 100%。",
+    "errorInvalidMarkup": "请输入不超过 10,000% 的有效加价率。",
+    "errorMarkupTooLow": "加价率必须大于 −100%，售价才能保持大于 0。",
+    "errorInvalidUnits": "请输入 0 到 1,000,000,000 之间的数量。",
+    "errorOverflow": "结果数值过大，无法安全计算。请减小输入值。"
+  }
+}

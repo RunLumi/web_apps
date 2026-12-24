@@ -1,0 +1,81 @@
+{
+  "name": "마진율·마크업률 계산기",
+  "title": "마진율·마크업률 계산기 - 판매가와 매출총이익 계산",
+  "summary": "매출총이익, 마진율, 마크업률, 판매가를 계산하고 전체 수량 합계를 확인하세요. 환산표로 마크업률을 마진율로 바로 바꿀 수 있습니다.",
+  "description": "원가와 판매가, 목표 마진율이나 마크업률로 마진과 마크업을 비교하세요. 비율 막대, 전체 수량 합계, 환산표, CSV 내보내기를 브라우저에서 제공합니다.",
+  "keywords": "마진율 계산기 마크업 계산 매출총이익률 판매가 계산 원가 마진 쇼핑몰 가격 책정 마진 마크업 차이",
+  "steps": [
+    "계산 방식을 선택합니다. '원가·판매가'는 현재 가격을 분석할 때, '원가·마진율'은 목표 마진을 맞출 때, '원가·마크업률'은 원가에 일정 비율을 더할 때 사용합니다.",
+    "개당 원가, 선택한 방식의 두 번째 값, 수량을 입력하면 총매출, 총원가, 총매출총이익이 계산됩니다.",
+    "마진율과 마크업률 비교, 매출 구성 막대, 환산표를 확인한 뒤 CSV 전체 보고서를 복사하거나 다운로드합니다."
+  ],
+  "example": "원가 60.00인 상품을 100.00에 판매하면 개당 매출총이익은 40.00입니다. 마진율은 40.00%(40 ÷ 100), 마크업률은 66.67%(40 ÷ 60)입니다. 100개를 팔면 총매출 10,000.00, 총원가 6,000.00, 총매출총이익 4,000.00입니다.",
+  "faqs": [
+    {
+      "q": "마진율과 마크업률은 어떻게 다른가요?",
+      "a": "둘 다 매출총이익(판매가 − 원가)을 사용하지만 나누는 기준이 다릅니다. 마진율은 이익을 판매가로 나눈 값(매출 중 남는 비율)이고, 마크업률은 이익을 원가로 나눈 값(원가에 얼마를 더했는지)입니다."
+    },
+    {
+      "q": "마진율은 왜 100%가 될 수 없나요?",
+      "a": "마진율은 이익 ÷ 판매가이므로 100%가 되려면 원가가 0이어야 합니다. 원가가 0보다 크면 판매가 = 원가 ÷ (1 − 마진율) 공식은 100%에서 0으로 나누게 되므로 마진율은 항상 100% 미만이어야 합니다."
+    },
+    {
+      "q": "마크업률 50%는 마진율로 얼마인가요?",
+      "a": "마진율 = 마크업률 ÷ (1 + 마크업률) 공식을 사용합니다. 마크업률 50%(0.50)는 0.50 ÷ 1.50 = 33.33%입니다. 예를 들어 원가 60인 상품에 50%를 더하면 판매가는 90, 이익은 30이며 이는 90의 33.33%입니다."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "가격 입력",
+    "modeLabel": "계산 방식",
+    "modeCostPrice": "원가·판매가",
+    "modeCostMargin": "원가·마진율",
+    "modeCostMarkup": "원가·마크업률",
+    "costLabel": "개당 원가",
+    "priceLabel": "판매가",
+    "targetMarginLabel": "목표 마진율(%)",
+    "targetMarkupLabel": "목표 마크업률(%)",
+    "unitsLabel": "수량(개)",
+    "resetDefaults": "기본값으로 되돌리기",
+    "resultsHeading": "마진율과 마크업률",
+    "statusProfit": "이익",
+    "statusLoss": "손실",
+    "statusBreakEven": "손익분기",
+    "grossMarginLabel": "매출총이익률(마진율)",
+    "markupLabel": "마크업률",
+    "sellingPriceLabel": "판매가",
+    "unitCostLabel": "개당 원가",
+    "grossProfitUnit": "개당 매출총이익",
+    "grossLossUnit": "개당 매출총손실",
+    "costShareLabel": "매출 대비 원가율",
+    "notApplicable": "해당 없음",
+    "visualBarLabel": "매출 구성(원가와 이익)",
+    "costBarSegment": "원가",
+    "profitBarSegment": "이익",
+    "lossBarNote": "원가가 판매가보다 높아 이 상품은 매출총손실로 판매됩니다.",
+    "batchHeading": "전체 수량 합계",
+    "totalRevenue": "총매출",
+    "totalCost": "총원가",
+    "totalGrossProfit": "총매출총이익",
+    "referenceHeading": "환산표",
+    "referenceTabMarkup": "마크업률 → 마진율",
+    "referenceTabMargin": "마진율 → 마크업률",
+    "colMarkup": "마크업률(%)",
+    "colMargin": "마진율(%)",
+    "colMultiplier": "원가 대비 배수",
+    "applyRow": "적용",
+    "csvSectionCalc": "계산 요약",
+    "csvSectionRefMarkup": "마크업률-마진율 환산표",
+    "csvSectionRefMargin": "마진율-마크업률 환산표",
+    "csvMetric": "항목",
+    "csvValue": "값",
+    "errorInvalidCost": "개당 원가는 0에서 1,000,000,000 사이로 입력하세요.",
+    "errorCostMustBePositive": "목표 마진율이나 마크업률로 계산할 때는 원가가 0보다 커야 합니다.",
+    "errorInvalidPrice": "판매가는 0보다 크고 1,000,000,000 이하로 입력하세요.",
+    "errorInvalidMargin": "올바른 마진율을 입력하세요(−1,000% 이상).",
+    "errorMarginTooHigh": "마진율은 100% 미만이어야 합니다.",
+    "errorInvalidMarkup": "10,000% 이하의 올바른 마크업률을 입력하세요.",
+    "errorMarkupTooLow": "판매가가 0보다 크려면 마크업률이 −100%보다 커야 합니다.",
+    "errorInvalidUnits": "수량은 0에서 1,000,000,000 사이로 입력하세요.",
+    "errorOverflow": "결과 값이 너무 커서 안전하게 계산할 수 없습니다. 입력값을 줄여 주세요."
+  }
+}
