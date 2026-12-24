@@ -1,0 +1,54 @@
+{
+  "name": "Convertisseur de portions de recette",
+  "title": "Adapter les quantités d'une recette : portions et grammes",
+  "summary": "Recalculez les ingrédients d'une recette pour un autre nombre de personnes, avec des fractions de cuisine et des grammes approximatifs.",
+  "description": "Adaptez une recette à plus ou moins de personnes : lit fractions, fourchettes et intertitres, et estime les grammes des tasses et cuillères.",
+  "keywords": "adapter les quantités d'une recette calculer proportions recette convertir recette nombre de personnes diviser multiplier recette tasses en grammes",
+  "steps": [
+    "Indiquez le nombre de portions d'origine et le nombre voulu, ou touchez un multiplicateur rapide (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Collez la liste des ingrédients, un par ligne, la quantité en premier : nombres mixtes, fractions Unicode, fourchettes avec un trait d'union et intertitres sont reconnus. Écrivez les unités en anglais (cups, tbsp, tsp) ou en g et ml ; évitez « c. à soupe », car « c. » est lu comme cup.",
+    "Choisissez le format (3/4, ¾ ou 0.75), activez ou non les grammes approximatifs pour les mesures de volume, puis copiez ou téléchargez la recette adaptée en .txt."
+  ],
+  "example": "En passant une recette de 4 à 6 portions (1,5×), « 1 1/2 cups all-purpose flour » (farine) devient 2 1/4 cups (~270 g), « 2 tbsp sugar » (sucre) devient 3 tbsp (~38 g) et « 1 1/4 cups milk » (lait) devient 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Comment fonctionne l'arrondi en fractions de cuisine ?",
+      "a": "Quand le calcul donne des décimales peu pratiques comme 0.333 ou 0.75, le mode fractions les arrondit aux graduations usuelles des tasses et cuillères doseuses (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Les très petites quantités restent en décimales, pour qu'un assaisonnement ne tombe jamais à zéro et ne grimpe pas d'un coup à 1/8."
+    },
+    {
+      "q": "Pourquoi peser en grammes plutôt que mesurer en tasses ?",
+      "a": "Le contenu d'une tasse varie beaucoup selon que la farine ou le sucre est puisé, versé à la cuillère ou tamisé. La pesée en grammes redonne la même hydratation et la même texture quand vous divisez ou doublez une recette. Les estimations suivent les poids standard de la tasse américaine (cup), par exemple 120 g/cup de farine, 200 g/cup de sucre et 227 g/cup de beurre, et ne reconnaissent que les noms d'ingrédients en anglais ou en vietnamien."
+    },
+    {
+      "q": "Comment gérer les œufs et les assaisonnements forts ?",
+      "a": "S'il vous faut 1 1/2 gros œuf, battez légèrement un œuf dans un bol et ajoutez-en environ la moitié, en poids ou en volume (~25 g pour un gros œuf). En doublant ou triplant une recette, mettez d'abord un peu moins de sel, de piment, d'ail et de levure chimique que la quantité calculée, puis ajustez à votre goût."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Portions et ingrédients",
+    "originalServingsLabel": "Portions d'origine",
+    "targetServingsLabel": "Portions voulues",
+    "quickMultipliersLabel": "Multiplicateurs rapides",
+    "formatLabel": "Format des quantités",
+    "formatAscii": "En fractions (3/4)",
+    "formatUnicode": "Caractères Unicode (¾)",
+    "formatDecimal": "Décimales (0.75)",
+    "showApproxGramsLabel": "Afficher les grammes approximatifs pour cups/tbsp/tsp",
+    "recipeLabel": "Ingrédients de la recette",
+    "recipePlaceholder": "Un ingrédient par ligne, p. ex. 1 1/2 cups flour ou Glaçage :",
+    "loadSampleButton": "Charger l'exemple",
+    "clearButton": "Effacer",
+    "errorServings": "Saisissez un nombre de portions valide, entre 0,1 et 1000.",
+    "outputHeading": "Recette adaptée",
+    "multiplierLabel": "Coefficient multiplicateur",
+    "parsedIngredientsLabel": "Ingrédients recalculés",
+    "tableHeading": "Détail des ingrédients",
+    "colOriginal": "Avant",
+    "colScaled": "Après",
+    "colApproxGrams": "Grammes (env.)",
+    "colIngredient": "Ingrédient",
+    "gramsNote": "Les grammes sont approximatifs et basés sur la tasse américaine (1 cup = 16 tbsp = 48 tsp), soit 120 g/cup de farine, 200 g/cup de sucre et 227 g/cup de beurre. Pour les obtenir, écrivez unités et ingrédients en anglais (cups, flour, sugar, butter). Le poids réel varie selon le tassement et l'humidité.",
+    "emptyState": "Collez des ingrédients dans la zone de saisie pour calculer les nouvelles quantités.",
+    "notAvailable": "—"
+  }
+}

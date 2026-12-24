@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { IconArrowsExchange, IconLock, IconLockOpen, IconRestore } from '@tabler/icons-react';
 import { Copy } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
@@ -304,6 +304,15 @@ export default function App({ ui, common }: AppProps) {
     setFitPresetId(DEFAULT_FIT_PRESET);
   }
 
+  const baseErrorId = useId();
+  const resizeErrorId = useId();
+  // Only one field is named per message, so only that input is marked invalid.
+  const invalidField = !analysisResult.ok
+    ? analysisResult.field
+    : resizeResult && !resizeResult.ok
+      ? resizeResult.field
+      : undefined;
+
   const orientationText = activeAnalysis
     ? activeAnalysis.orientation === 'landscape'
       ? ui.orientationLandscape
@@ -343,6 +352,8 @@ export default function App({ ui, common }: AppProps) {
                   inputMode="decimal"
                   dir="ltr"
                   value={widthInput}
+                  aria-invalid={invalidField === 'width'}
+                  aria-describedby={invalidField === 'width' ? baseErrorId : undefined}
                   placeholder={ui.widthPlaceholder}
                   onChange={(e) => handleWidthChange(e.target.value)}
                 />
@@ -354,6 +365,8 @@ export default function App({ ui, common }: AppProps) {
                   inputMode="decimal"
                   dir="ltr"
                   value={heightInput}
+                  aria-invalid={invalidField === 'height'}
+                  aria-describedby={invalidField === 'height' ? baseErrorId : undefined}
                   placeholder={ui.heightPlaceholder}
                   onChange={(e) => handleHeightChange(e.target.value)}
                 />
@@ -361,7 +374,7 @@ export default function App({ ui, common }: AppProps) {
             </div>
 
             {!analysisResult.ok && (
-              <p role="alert">
+              <p id={baseErrorId} role="alert">
                 {errorMessage(ui, analysisResult.error, analysisResult.field)}
               </p>
             )}
@@ -422,6 +435,8 @@ export default function App({ ui, common }: AppProps) {
                   inputMode="decimal"
                   dir="ltr"
                   value={targetWidthInput}
+                  aria-invalid={invalidField === 'targetWidth'}
+                  aria-describedby={invalidField === 'targetWidth' ? resizeErrorId : undefined}
                   onChange={(e) => handleTargetWidthChange(e.target.value)}
                 />
               </label>
@@ -432,13 +447,15 @@ export default function App({ ui, common }: AppProps) {
                   inputMode="decimal"
                   dir="ltr"
                   value={targetHeightInput}
+                  aria-invalid={invalidField === 'targetHeight'}
+                  aria-describedby={invalidField === 'targetHeight' ? resizeErrorId : undefined}
                   onChange={(e) => handleTargetHeightChange(e.target.value)}
                 />
               </label>
             </div>
 
             {resizeResult && !resizeResult.ok && (
-              <p role="alert">
+              <p id={resizeErrorId} role="alert">
                 {errorMessage(ui, resizeResult.error, resizeResult.field)}
               </p>
             )}
