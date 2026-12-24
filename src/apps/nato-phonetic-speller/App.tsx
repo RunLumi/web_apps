@@ -6,6 +6,7 @@ import {
   NATO_DIGITS,
   NATO_LETTERS,
   NATO_REFERENCE,
+  carryOverInput,
   decodeNato,
   encodeNato,
   type DecodedToken,
@@ -42,24 +43,12 @@ export default function App({ lang, ui, common }: AppProps) {
   const switchMode = (nextMode: Mode) => {
     if (nextMode === mode) return;
     setMode(nextMode);
-    if (nextMode === 'decode') {
-      if (input === DEFAULT_ENCODE) {
-        setInput(DEFAULT_DECODE);
-      } else if (input.trim()) {
-        try {
-          setInput(encodeNato(input, { useRadioDigits, separator: 'space' }).output);
-        } catch {
-          setInput(DEFAULT_DECODE);
-        }
-      }
-    } else if (input === DEFAULT_DECODE) {
+    if (nextMode === 'decode' && input === DEFAULT_ENCODE) {
+      setInput(DEFAULT_DECODE);
+    } else if (nextMode === 'encode' && input === DEFAULT_DECODE) {
       setInput(DEFAULT_ENCODE);
     } else if (input.trim()) {
-      try {
-        setInput(decodeNato(input).text);
-      } catch {
-        setInput(DEFAULT_ENCODE);
-      }
+      setInput(carryOverInput(input, nextMode, useRadioDigits));
     }
   };
 

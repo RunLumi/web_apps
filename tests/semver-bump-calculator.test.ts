@@ -11,6 +11,7 @@ import {
   calculateSemVerBump,
   formatSemVer,
   parseCommits,
+  invalidField,
   parseSemVer,
 } from '../src/apps/semver-bump-calculator/semver.ts';
 
@@ -383,5 +384,43 @@ describe('privacy note', () => {
       .privacyNote;
     assert.match(note, /never sent or stored/);
     assert.doesNotMatch(note, /zero network|locally/);
+  });
+});
+
+describe('line limit boundary', () => {
+  const lines = Array.from({ length: MAX_COMMIT_LINES }, () => 'fix: a').join('\n');
+
+  it('accepts the maximum number of lines followed by a final line break', () => {
+    for (const eol of ['\n', '\r\n', '\r']) {
+      assert.equal(calculateSemVerBump('1.0.0', `${lines}${eol}`).ok, true, JSON.stringify(eol));
+    }
+  });
+
+  it('still rejects one line more, including a trailing blank line', () => {
+    for (const extra of ['\nfix: b', '\nfix: b\n', '\n\n']) {
+      assert.deepEqual(calculateSemVerBump('1.0.0', `${lines}${extra}`), {
+        ok: false,
+        error: 'too-many-lines',
+      });
+    }
+  });
+});
+
+describe('invalid input field', () => {
+  it('points each error code at the field that caused it', () => {
+    assert.equal(invalidField('empty-version'), 'version');
+    assert.equal(invalidField('version-too-long'), 'version');
+    assert.equal(invalidField('invalid-version'), 'version');
+    assert.equal(invalidField('commits-too-long'), 'commits');
+    assert.equal(invalidField('too-many-lines'), 'commits');
+  });
+
+  it('is wired to both inputs', () => {
+    const app = readFileSync(
+      new URL('../src/apps/semver-bump-calculator/App.tsx', import.meta.url),
+      'utf8',
+    );
+    assert.match(app, /aria-invalid=\{badField === 'version'\}/);
+    assert.match(app, /aria-invalid=\{badField === 'commits'\}/);
   });
 });

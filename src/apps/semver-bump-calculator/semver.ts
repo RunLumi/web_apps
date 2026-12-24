@@ -72,6 +72,11 @@ export type CalculateResult =
     }
   | { ok: false; error: CalculateErrorCode };
 
+/** Which input an error belongs to, so the form can mark it as invalid. */
+export function invalidField(error: CalculateErrorCode): 'version' | 'commits' {
+  return error === 'commits-too-long' || error === 'too-many-lines' ? 'commits' : 'version';
+}
+
 export type PresetId = 'patch' | 'minor' | 'major' | 'pre1';
 
 export type Preset = {
@@ -502,7 +507,8 @@ export function calculateSemVerBump(
     return { ok: false, error: 'commits-too-long' };
   }
 
-  const lineCount = commitsInput.split(/\r\n?|\n/).length;
+  // A final line break ends the last line, it does not start another one.
+  const lineCount = commitsInput.replace(/(?:\r\n?|\n)$/, '').split(/\r\n?|\n/).length;
   if (lineCount > MAX_COMMIT_LINES) {
     return { ok: false, error: 'too-many-lines' };
   }

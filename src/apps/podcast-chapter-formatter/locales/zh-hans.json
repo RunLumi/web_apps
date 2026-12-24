@@ -1,0 +1,74 @@
+{
+  "name": "播客章节时间戳整理工具",
+  "title": "播客章节时间戳生成与整理（YouTube、JSON）",
+  "summary": "整理杂乱的播客时间戳，按片头广告时长平移，检查 YouTube 章节规则，并导出 Podcasting 2.0 JSON、Podlove XML 或 Markdown。",
+  "description": "粘贴章节时间点，按片头广告平移时间，检查 YouTube 规则，导出 YouTube 文本、Podcasting 2.0 JSON、Podlove XML 或 Markdown。",
+  "keywords": "播客章节 时间戳生成 时间轴整理 YouTube 章节 时间平移 Podcasting 2.0 JSON Podlove XML",
+  "steps": [
+    "按任意常见写法粘贴带时间戳的章节笔记（例如 0:00 标题、[01:30] 话题、(12:45) - 问答、时间写在行尾，或用制表符分隔的行）。",
+    "按需填写本期节目总时长，用正或负的秒数平移时间以适应片头广告，并选择自动排序、重复项处理或 HH:MM:SS 格式。",
+    "根据实时面板的提示修正 YouTube 或时长方面的警告，选择 YouTube、JSON、Podlove XML 或 Markdown，然后复制或下载成品文件。"
+  ],
+  "example": "粘贴“[00:00] 开场”“(02:15) - 主要话题”和“问答 - 05:30”，再因前贴片广告设置 +30 秒偏移。工具会把章节移到 00:30、02:45 和 06:00，并提示缺少 00:00；点击添加 00:00 片头章节后，即可导出整洁的 YouTube 文本（00:00 片头、00:30 开场、02:45 主要话题、06:00 问答），以及 startTime 值为 0、30、165 和 360 的 Podcasting 2.0 JSON。",
+  "faqs": [
+    {
+      "q": "为什么缺少 00:00 或章节少于 3 个时会出现警告？",
+      "a": "只有当时间戳列表从 00:00 开始、至少有 3 个按升序排列的章节，且每个章节时长不少于 10 秒时，YouTube 才会启用可点击的视频章节。"
+    },
+    {
+      "q": "什么时候用 Podcasting 2.0 JSON Chapters，什么时候用 Podlove Simple Chapters XML？",
+      "a": "使用 podcast:chapters 标签的现代 RSS 订阅源请用 Podcasting 2.0 JSON（1.2.0 版），它支持更丰富的元数据，解析也更清晰。如果你的播客托管平台、播放器或旧版订阅源明确要求 psc:chapters XML，请用 Podlove Simple Chapters XML（1.2 版）。"
+    },
+    {
+      "q": "添加或删除片头广告后，如何更新时间戳？",
+      "a": "在时间偏移栏中输入广告时长：例如插入广告后填 +30，让所有章节后移 30 秒；剪掉一段片头后填 -45，让章节提前。低于零的时间戳会安全地归为 00:00。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "章节笔记",
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "placeholder": "[00:00] 欢迎收听\n02:15 - 主要话题\n问答 - 12:45",
+    "episodeDurationLabel": "节目总时长（选填）",
+    "episodeDurationPlaceholder": "例如 42:30 或 01:12:00",
+    "offsetLabel": "时间偏移（秒）",
+    "offsetHint": "用 + 向后推（新增了广告），用 − 向前提（剪掉了片头）。",
+    "autoSort": "按时间戳排序章节",
+    "dedupeTimestamps": "删除重复的时间戳",
+    "forceHours": "始终使用 HH:MM:SS 格式",
+    "errorInputLimit": "输入超出限制（最多 100,000 个字符或 2,000 行）。",
+    "errorOffsetInvalid": "请输入 -86,400 到 86,400 秒之间的有效偏移值。",
+    "errorDurationInvalid": "请按 MM:SS、HH:MM:SS 或总秒数填写时长。",
+    "outputHeading": "整理后的章节",
+    "formatLabel": "导出格式",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "章节数",
+    "episodeLengthLabel": "时长",
+    "dedupedLabel": "已删除重复项",
+    "clampedLabel": "已归为 00:00",
+    "emptyPrompt": "在左侧粘贴章节行，即可解析、检查并导出。",
+    "warningsHeading": "检查结果",
+    "warningsAllGood": "可直接用于 YouTube 和播客应用，未发现警告。",
+    "warnMissingStart": "第一个章节从 {ts} 开始，而不是 00:00（YouTube 要求从 00:00 开始）。",
+    "warnOutOfOrder": "第 {line} 行：“{title}”（{ts}）排在更晚的时间戳之后。YouTube 要求按升序排列，请开启排序。",
+    "addZeroChapter": "添加 00:00 片头",
+    "defaultIntroTitle": "片头",
+    "warnTooFew": "YouTube 要求至少 3 个章节（当前 {count} 个）。",
+    "warnShortChapter": "章节“{title}”（{ts}）时长 {duration} 秒，不足最低的 10 秒。",
+    "warnDuplicateTimestamp": "第 {line} 行：“{title}”的时间戳 {ts} 重复。",
+    "warnClampedNegative": "第 {line} 行：“{title}”平移后早于 00:00，已归为 00:00。",
+    "warnAfterDuration": "第 {line} 行：“{title}”（{ts}）的开始时间超出了节目总时长。",
+    "parseIssuesHeading": "已跳过的行",
+    "issueUnparseable": "第 {line} 行：无法从“{raw}”中读取时间戳。",
+    "issueMissingTitle": "第 {line} 行：找到了时间戳，但缺少标题（“{raw}”）。",
+    "tableHeading": "章节明细",
+    "colIndex": "#",
+    "colTimestamp": "时间戳",
+    "colDuration": "时长",
+    "colTitle": "标题",
+    "durationUnknown": "—"
+  }
+}

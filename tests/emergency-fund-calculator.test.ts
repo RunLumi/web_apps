@@ -5,6 +5,9 @@ import {
   buildFundSummary,
   calculateEmergencyFund,
   DEFAULT_FUND_INPUT,
+  displayFundingPercent,
+  MAX_EXPENSE_AMOUNT,
+  MAX_SAVINGS_AMOUNT,
   MAX_SIMULATION_MONTHS,
   sumMonthlyEssentials,
   type FundInput,
@@ -215,6 +218,36 @@ describe('emergency-fund-calculator', () => {
       calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, startMonth: '2026-13' }),
       { ok: false, error: 'invalidStartMonth' },
     );
+  });
+
+  it('never shows 100% funded while a gap remains', () => {
+    const nearly = expectOk({ ...DEFAULT_FUND_INPUT, currentSavings: 17999 });
+    assert.equal(displayFundingPercent(nearly, 0), 99);
+    assert.equal(displayFundingPercent(nearly, 1), 99.9);
+
+    const funded = expectOk({ ...DEFAULT_FUND_INPUT, currentSavings: 18000 });
+    assert.equal(displayFundingPercent(funded, 0), 100);
+    assert.equal(displayFundingPercent(funded, 1), 100);
+
+    const partial = expectOk(DEFAULT_FUND_INPUT);
+    assert.equal(displayFundingPercent(partial, 0), 33);
+    assert.equal(displayFundingPercent(partial, 1), 33.3);
+  });
+
+  it('accepts amounts at the limits and rejects amounts above them', () => {
+    expectOk({ ...DEFAULT_FUND_INPUT, housing: MAX_EXPENSE_AMOUNT });
+    expectOk({ ...DEFAULT_FUND_INPUT, currentSavings: MAX_SAVINGS_AMOUNT });
+    expectOk({ ...DEFAULT_FUND_INPUT, monthlyContribution: MAX_SAVINGS_AMOUNT });
+    assert.deepEqual(
+      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, housing: MAX_EXPENSE_AMOUNT + 1 }),
+      { ok: false, error: 'expenseOutOfRange' },
+    );
+    for (const field of ['currentSavings', 'monthlyContribution'] as const) {
+      assert.deepEqual(
+        calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, [field]: MAX_SAVINGS_AMOUNT + 1 }),
+        { ok: false, error: 'savingsOutOfRange' },
+      );
+    }
   });
 
   it('adds months cleanly across year boundaries', () => {

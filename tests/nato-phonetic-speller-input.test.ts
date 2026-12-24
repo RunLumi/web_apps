@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   MAX_INPUT_LENGTH,
+  carryOverInput,
   decodeNato,
   encodeNato,
   getNatoEntry,
@@ -45,5 +46,43 @@ describe('nato-phonetic-speller decoding punctuated lists', () => {
   it('still reports unknown words and lone marks', () => {
     assert.deepEqual(decodeNato('Banana, , Alfa').unknownTokens, ['Banana', ',']);
     assert.equal(decodeNato('Dot Comma').text, '.,');
+  });
+});
+
+describe('nato-phonetic-speller pasted dashes', () => {
+  it('reads typographic hyphens between words like ASCII hyphens', () => {
+    for (const dash of ['\u2010', '\u2011', '\u2012', '\u2013', '\u2014', '\u2212']) {
+      const result = decodeNato(`Alfa${dash}Bravo X${dash}ray`);
+      assert.equal(result.text, 'ABX');
+      assert.deepEqual(result.unknownTokens, []);
+    }
+  });
+
+  it('leaves a lone dash as typed', () => {
+    assert.deepEqual(decodeNato('Alfa \u2014 Bravo').unknownTokens, ['\u2014']);
+  });
+});
+
+describe('nato-phonetic-speller switching modes', () => {
+  it('converts the text in both directions', () => {
+    assert.equal(carryOverInput('AB 4', 'decode', true), 'Alfa Bravo / Fower');
+    assert.equal(carryOverInput('Alfa Bravo / Fower', 'encode'), 'AB 4');
+  });
+
+  it('keeps typed text unless every word converts', () => {
+    assert.equal(carryOverInput('Gate at 5', 'encode'), 'Gate at 5');
+    assert.equal(carryOverInput('Meet at Hotel Lima', 'encode'), 'Meet at Hotel Lima');
+  });
+
+  it('keeps typed text when the decoder recognizes none of it', () => {
+    assert.equal(carryOverInput('Gate B12 now', 'encode'), 'Gate B12 now');
+  });
+
+  it('keeps typed text when the converted text would exceed the limit', () => {
+    const long = 'W'.repeat(1000);
+    assert.equal(carryOverInput(long, 'decode'), long);
+    const tooLong = 'A'.repeat(MAX_INPUT_LENGTH + 1);
+    assert.equal(carryOverInput(tooLong, 'decode'), tooLong);
+    assert.equal(carryOverInput(tooLong, 'encode'), tooLong);
   });
 });

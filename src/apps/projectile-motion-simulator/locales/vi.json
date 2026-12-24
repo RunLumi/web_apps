@@ -2,7 +2,7 @@
   "name": "Mô phỏng quỹ đạo & tầm bay ném xiên",
   "title": "Mô phỏng quỹ đạo & tầm xa chuyển động ném xiên (mét & Anh)",
   "summary": "Mô phỏng chuyển động ném xiên 2D trong chân không với biểu đồ parabol trực quan, chọn nhanh trọng lực hành tinh, góc ném tối ưu và bảng so sánh góc bắn.",
-  "description": "Tính tầm bay ngang, độ cao cực đại, thời gian bay, thành phần vận tốc, góc chạm đất và góc ném tối ưu theo vận tốc ban đầu, độ cao và gia tốc trọng trường (Trái Đất, Mặt Trăng, Sao Hỏa, Sao Mộc hoặc tùy chỉnh).",
+  "description": "Tính tầm bay, độ cao cực đại, thời gian bay, góc chạm đất và góc ném tối ưu trên Trái Đất, Mặt Trăng, Sao Hỏa, Sao Mộc hoặc trọng lực tùy chỉnh.",
   "keywords": "mô phỏng ném xiên quỹ đạo parabol tầm bay xa độ cao cực đại thời gian bay góc ném tối ưu vật lý động học trọng lực trái đất mặt trăng sao hỏa sao mộc",
   "steps": [
     "Chọn hệ đơn vị Mét (m/s, m, m/s²) hoặc Anh (ft/s, ft, ft/s²) và chọn mức trọng lực có sẵn (Trái Đất, Mặt Trăng, Sao Hỏa, Sao Mộc) hoặc nhập giá trị tùy chỉnh.",

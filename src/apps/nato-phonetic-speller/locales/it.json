@@ -1,0 +1,74 @@
+{
+  "name": "Spelling con l’alfabeto fonetico NATO",
+  "title": "Alfabeto fonetico NATO/ICAO: spelling, decodifica e Morse",
+  "summary": "Fai lo spelling di un testo con le parole radio ufficiali ICAO/NATO (da Alfa a Zulu), decodifica messaggi fonetici in testo normale e consulta il codice Morse.",
+  "description": "Convertitore NATO/ICAO gratis: spelling di nominativi, numeri di serie e nomi, decodifica le varianti Alpha, cifre Niner/Fife/Tree, tabella Morse A–Z, 0–9.",
+  "keywords": "alfabeto fonetico nato icao spelling radiofonico aeronautico alfa bravo juliett niner fife tree codice morse decodificatore aviazione",
+  "steps": [
+    "Scegli Codifica (Testo → NATO) o Decodifica (NATO → Testo), poi scrivi il tuo nominativo radio, un numero di serie o una frase fonetica, oppure fai clic su un esempio rapido come LUMI-42 o SOS.",
+    "In modalità Codifica, attiva o disattiva la pronuncia radio ICAO delle cifre (Tree, Fower, Fife, Ait, Niner), il codice Morse, le maiuscole e l’esclusione della punteggiatura, e scegli il separatore di parole (spazio, trattino o a capo).",
+    "Copia il testo compitato o la riga in Morse con un clic, controlla l’analisi carattere per carattere raggruppata per parola e consulta qui sotto la tabella di riferimento A–Z e 0–9."
+  ],
+  "example": "Codificando \"LUMI-42\" in modalità standard si ottiene \"Lima Uniform Mike India Dash Four Two\" (7 caratteri, 1 parola). Attivando la pronuncia radio ICAO delle cifre, \"Four\" diventa \"Fower\" (\"Lima Uniform Mike India Dash Fower Two\"), con il codice Morse \".-.. ..- -- .. -....- ....- ..---\".",
+  "faqs": [
+    {
+      "q": "Perché si scrive \"Alfa\" e \"Juliett\" invece di \"Alpha\" e \"Juliet\"?",
+      "a": "ICAO e NATO hanno fissato la grafia \"Alfa\" (con la f) perché chi parla lingue in cui \"ph\" non si legge /f/ la pronunci allo stesso modo, e \"Juliett\" (con due t) perché i francofoni pronuncino la /t/ finale invece di lasciarla muta."
+    },
+    {
+      "q": "Perché la pronuncia radio ICAO usa Niner, Fife, Tree, Fower e Ait?",
+      "a": "Sui canali radio aeronautici e marittimi disturbati, le cifre dell’inglese comune possono essere confuse: \"nine\" suona come \"five\" o come il tedesco \"nein\", e \"three\" è difficile per chi non è madrelingua. Dire \"Niner\", \"Fife\", \"Tree\", \"Fower\" e \"Ait\" mantiene ogni cifra distinta e chiara."
+    },
+    {
+      "q": "Il decodificatore riconosce le varianti comuni come Alpha, Juliet o Xray?",
+      "a": "Sì. La modalità Decodifica non distingue tra maiuscole e minuscole e accetta varianti comuni come Alpha, Juliet e Xray, oltre alle forme ufficiali Alfa, Juliett e X-ray, nonché sia le cifre standard (Three, Four, Five, Eight, Nine) sia quelle radio ICAO (Tree, Fower, Fife, Ait, Niner)."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modalità di conversione",
+    "modeEncode": "Codifica (Testo → NATO)",
+    "modeDecode": "Decodifica (NATO → Testo)",
+    "presetsLabel": "Esempi rapidi",
+    "inputHeading": "Testo da convertire",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "placeholderEncode": "Scrivi un testo, un nominativo radio, un numero di serie o simboli…",
+    "placeholderDecode": "Incolla parole dell’alfabeto NATO separate da spazi, trattini o / tra le parole…",
+    "optionsHeading": "Opzioni",
+    "radioDigitsLabel": "Cifre radio ICAO (Tree, Fower, Fife, Ait, Niner)",
+    "showMorseLabel": "Mostra codice Morse",
+    "uppercaseLabel": "Parole fonetiche in maiuscolo",
+    "skipPunctuationLabel": "Ignora la punteggiatura",
+    "separatorLabel": "Separatore",
+    "separatorSpace": "Spazio",
+    "separatorHyphen": "Trattino",
+    "separatorNewline": "A capo",
+    "outputHeading": "Risultato",
+    "morseHeading": "Codice Morse",
+    "charactersLabel": "caratteri",
+    "tokensLabel": "riconosciuti",
+    "wordsLabel": "parole",
+    "unknownLabel": "non riconosciuti",
+    "emptyPrompt": "Inserisci un testo o parole dell’alfabeto NATO da convertire.",
+    "errorLimit": "Il testo è troppo lungo (massimo 5.000 caratteri).",
+    "unknownWarning": "Elementi non riconosciuti:",
+    "breakdownHeading": "Analisi carattere per carattere",
+    "breakdownHint": "Raggruppata per parola, con indicazioni di pronuncia.",
+    "breakdownTruncated": "Sono mostrati i primi",
+    "breakdownOf": "di",
+    "breakdownItems": "elementi.",
+    "unknownTokenBadge": "Sconosciuto",
+    "referenceHeading": "Tabella dell’alfabeto NATO / ICAO (A–Z, 0–9)",
+    "referenceHint": "Grafie ufficiali ICAO, cifre radio, indicazioni di pronuncia e codice Morse ITU.",
+    "showReference": "Mostra tabella",
+    "hideReference": "Nascondi tabella",
+    "filterAll": "Tutti (36)",
+    "filterLetters": "Lettere A–Z",
+    "filterDigits": "Cifre 0–9",
+    "colChar": "Carattere",
+    "colWord": "Parola NATO",
+    "colRadio": "Radio ICAO",
+    "colPronunciation": "Pronuncia",
+    "colMorse": "Codice Morse"
+  }
+}

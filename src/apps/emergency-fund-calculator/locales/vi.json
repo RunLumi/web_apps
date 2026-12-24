@@ -2,7 +2,7 @@
   "name": "Tính quỹ dự phòng khẩn cấp",
   "title": "Công cụ tính quỹ dự phòng khẩn cấp và lộ trình tích lũy",
   "summary": "Cộng các khoản chi thiết yếu mỗi tháng, chọn mục tiêu 3–12 tháng dự phòng và ước tính thời điểm đạt quỹ có tính lãi kép hằng tháng.",
-  "description": "Tính mục tiêu quỹ dự phòng khẩn cấp từ chi phí sinh hoạt thiết yếu và lập lộ trình tiết kiệm ngay trên trình duyệt. So sánh mốc 3, 6, 9 hoặc 12 tháng, tính lãi suất APY ghép hằng tháng, theo dõi cột mốc số tháng dự phòng và sao chép bản tóm tắt.",
+  "description": "Tính mục tiêu quỹ dự phòng khẩn cấp từ chi phí sinh hoạt, so sánh mốc 3, 6, 9 hoặc 12 tháng và thời gian đạt mục tiêu, tính lãi. Không cần tài khoản.",
   "keywords": "quỹ dự phòng khẩn cấp tính quỹ khẩn cấp tiết kiệm chi phí thiết yếu lộ trình tích lũy lãi kép apy",
   "steps": [
     "Nhập các khoản chi thiết yếu hằng tháng gồm nhà ở, điện nước và internet, ăn uống cơ bản, đi lại, bảo hiểm và y tế, trả nợ tối thiểu cùng các chi phí bắt buộc khác.",

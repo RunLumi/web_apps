@@ -1,8 +1,8 @@
 {
   "name": "Projectile motion trajectory & range simulator",
-  "title": "Projectile motion trajectory & range simulator (metric & imperial)",
+  "title": "Projectile motion calculator: range, height & flight time",
   "summary": "Simulate 2D projectile motion in a vacuum with live parabolic trajectory plotting, gravity presets, optimal launch angle, checkpoints, and angle comparison.",
-  "description": "Calculate horizontal range, maximum height, flight time, velocity components, impact angle, and optimal launch angle for any speed, height, and gravity (Earth, Moon, Mars, Jupiter, or custom) in metric or imperial units.",
+  "description": "Calculate range, maximum height, flight time, impact angle and optimal launch angle on Earth, Moon, Mars, Jupiter or custom gravity. Metric or imperial.",
   "keywords": "projectile motion calculator trajectory simulator horizontal range max height flight time optimal launch angle kinematics physics gravity earth moon mars jupiter",
   "steps": [
     "Choose Metric (m/s, m, m/s²) or Imperial (ft/s, ft, ft/s²) units and select a gravity preset (Earth, Moon, Mars, Jupiter) or enter a custom gravity value.",
