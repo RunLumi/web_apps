@@ -68,14 +68,14 @@
     "csvSectionRefMargin": "Referencia de margen a markup",
     "csvMetric": "Métrica",
     "csvValue": "Valor",
-    "errorInvalidCost": "Ingresa un costo unitario válido, igual o mayor que cero.",
+    "errorInvalidCost": "Ingresa un costo unitario entre 0 y 1,000,000,000.",
     "errorCostMustBePositive": "El costo unitario debe ser mayor que 0 para calcular a partir de un margen o markup objetivo.",
-    "errorInvalidPrice": "Ingresa un precio de venta mayor que 0.",
+    "errorInvalidPrice": "Ingresa un precio de venta mayor que 0 y de hasta 1,000,000,000.",
     "errorInvalidMargin": "Ingresa un porcentaje de margen bruto válido (−1,000% o más).",
     "errorMarginTooHigh": "El margen bruto debe ser estrictamente menor que 100%.",
     "errorInvalidMarkup": "Ingresa un porcentaje de markup válido de hasta 10,000%.",
     "errorMarkupTooLow": "El markup debe ser mayor que −100% para que el precio de venta sea superior a 0.",
-    "errorInvalidUnits": "Ingresa una cantidad de unidades válida, igual o mayor que cero.",
+    "errorInvalidUnits": "Ingresa una cantidad de unidades entre 0 y 1,000,000,000.",
     "errorOverflow": "Los resultados son demasiado grandes para calcularlos con seguridad. Reduce los valores."
   }
 }

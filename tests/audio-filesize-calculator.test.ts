@@ -453,3 +453,46 @@ test('transfer time never rounds up to 60.0 s or 60.0 min', () => {
   assert.equal(pickTransferUnit(3596), 'min');
   assert.equal(pickTransferUnit(3599), 'clock');
 });
+
+test('CSV uses the semicolon delimiter and decimal commas when the locale asks for them', () => {
+  const layout = { delimiter: ';', decimal: ',' } as const;
+  const labels = { ...LABELS, 'wav-cd': 'WAV (44,1 kHz; CD)' };
+  const sizeLines = buildSizeComparisonCsv(
+    compareFormats(300, 1),
+    labels,
+    {
+      format: 'Format',
+      bitrateKbps: 'kbps',
+      decimalMB: 'MB',
+      decimalGB: 'GB',
+      binaryMiB: 'MiB',
+      binaryGiB: 'GiB',
+      vsCdWav: 'vs CD',
+    },
+    layout,
+  ).split('\r\n');
+  assert.equal(sizeLines[0], 'Format;kbps;MB;GB;MiB;GiB;vs CD');
+  assert.equal(sizeLines[1], '"WAV (44,1 kHz; CD)";1411,2;52,92;0,0529;50,47;0,0493;100,0%');
+
+  const res = estimateAudio({
+    mode: 'duration',
+    format: 'wav',
+    sampleRate: 44100,
+    bitDepth: 16,
+    channels: 2,
+    bitrateKbps: 128,
+    storageValue: 1,
+    storageUnit: 'GB',
+    fileCount: 1,
+  });
+  assert.equal(res.ok, true);
+  if (!res.ok || res.value.mode !== 'duration') return;
+  const durLines = buildDurationComparisonCsv(
+    res.value.comparison,
+    LABELS,
+    { format: 'Format', bitrateKbps: 'kbps', totalDuration: 'Total', perFileDuration: 'Track' },
+    layout,
+  ).split('\r\n');
+  // 1e9 bytes / 176,400 B/s = 5,668.9 s = 01:34:28
+  assert.equal(durLines[1], 'WAV (CD 44.1kHz/16-bit);1411,2;01:34:28;01:34:28');
+});

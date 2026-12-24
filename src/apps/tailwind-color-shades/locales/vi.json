@@ -2,7 +2,7 @@
   "name": "Bảng sắc độ màu Tailwind",
   "title": "Tạo thang sắc độ màu Tailwind CSS (50–950) theo OKLCH",
   "summary": "Tạo dải màu 50–950 cân đối bằng OKLCH kèm tỷ lệ tương phản WCAG và xuất mã Tailwind v4, v3, CSS hoặc JSON.",
-  "description": "Tạo bảng sắc độ Tailwind CSS 50–950 hài hòa từ bất kỳ mã hex nào bằng không gian màu OKLCH. Kiểm tra độ tương phản WCAG AA/AAA, xem trước giao diện mẫu và xuất Tailwind v4 @theme, Tailwind v3, biến CSS, OKLCH hoặc JSON.",
+  "description": "Tạo dải màu Tailwind CSS 50–950 cân đối từ mã hex bằng OKLCH. Kiểm tra tương phản WCAG AA/AAA, xem trước UI, xuất v4, v3, CSS, OKLCH hoặc JSON.",
   "keywords": "bảng màu tailwind tạo sắc độ 50-950 oklch tương phản wcag design token biến css",
   "steps": [
     "Chọn màu gốc, nhập mã hex 3 hoặc 6 ký tự hoặc chọn màu mẫu, sau đó đặt tên token (ví dụ: brand).",
@@ -42,6 +42,7 @@
     "lockBaseLabel": "Vị trí màu gốc",
     "lockNearest": "Mốc gần nhất",
     "lock500": "Khóa tại 500",
+    "repeatedShades": "Màu gốc này quá sáng hoặc quá tối nên 11 sắc độ không thể khác nhau hết. Hãy chọn Mốc gần nhất.",
     "paletteHeading": "Dải sắc độ đã tạo (50–950)",
     "paletteHint": "Nhấp vào bất kỳ ô màu nào để chép mã hex.",
     "baseBadge": "Gốc",

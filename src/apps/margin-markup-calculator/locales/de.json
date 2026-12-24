@@ -68,14 +68,14 @@
     "csvSectionRefMargin": "Referenz Marge zu Aufschlag",
     "csvMetric": "Kennzahl",
     "csvValue": "Wert",
-    "errorInvalidCost": "Bitte gültige, nicht negative Stückkosten eingeben.",
+    "errorInvalidCost": "Bitte Stückkosten von 0 bis 1.000.000.000 eingeben.",
     "errorCostMustBePositive": "Die Stückkosten müssen größer als 0 sein, wenn aus Zielmarge oder Zielaufschlag gerechnet wird.",
-    "errorInvalidPrice": "Bitte einen Verkaufspreis größer als 0 eingeben.",
+    "errorInvalidPrice": "Bitte einen Verkaufspreis größer als 0 und höchstens 1.000.000.000 eingeben.",
     "errorInvalidMargin": "Bitte eine gültige Bruttomarge in Prozent eingeben (−1.000 % oder höher).",
     "errorMarginTooHigh": "Die Bruttomarge muss kleiner als 100 % sein.",
     "errorInvalidMarkup": "Bitte einen gültigen Aufschlag bis 10.000 % eingeben.",
     "errorMarkupTooLow": "Der Aufschlag muss größer als −100 % sein, damit der Verkaufspreis über 0 bleibt.",
-    "errorInvalidUnits": "Bitte eine gültige, nicht negative Stückzahl eingeben.",
+    "errorInvalidUnits": "Bitte eine Stückzahl von 0 bis 1.000.000.000 eingeben.",
     "errorOverflow": "Die Ergebnisse sind zu groß für eine sichere Berechnung. Bitte die Eingaben verringern."
   }
 }

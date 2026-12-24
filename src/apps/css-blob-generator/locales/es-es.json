@@ -1,0 +1,76 @@
+{
+  "name": "Generador de formas blob en CSS",
+  "title": "Generador de blobs en CSS: border-radius con 8 valores",
+  "summary": "Da forma a figuras orgánicas en CSS con vista previa al instante, degradados y código exportable.",
+  "description": "Diseña blobs en CSS con los 8 valores de border-radius: 4 deslizadores enlazados o modo libre, tamaño, degradado y azar. Copia o descarga el código.",
+  "keywords": "generador blob css border-radius 8 valores formas orgánicas irregulares degradado diseño web",
+  "steps": [
+    "Elige un ajuste predefinido como Gota líquida o Nube, o alterna entre el modo Orgánico (4 deslizadores) y Libre (8 valores).",
+    "Moldea las curvas, ajusta la anchura y la altura, y activa o desactiva el cuadro delimitador o el relleno degradado.",
+    "Elige entre solo la declaración o el fragmento CSS completo y después copia la regla o descarga blob.css."
+  ],
+  "example": "En una caja de 240 × 240 px, Gota líquida define border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; — la esquina superior izquierda obtiene un radio horizontal de 72 px y uno vertical de 72 px, y la superior derecha un radio horizontal de 168 px, de modo que ambas curvas se enlazan a la perfección a lo largo del 100 % del borde superior.",
+  "faqs": [
+    {
+      "q": "¿Cómo funciona la sintaxis de la barra (/) en border-radius?",
+      "a": "Los cuatro porcentajes anteriores a la barra fijan el radio horizontal de cada esquina en el sentido de las agujas del reloj (superior izquierda, superior derecha, inferior derecha, inferior izquierda). Los cuatro posteriores fijan los radios verticales, por lo que cada esquina puede convertirse en una curva elíptica independiente."
+    },
+    {
+      "q": "¿En qué se diferencian el modo Orgánico (4 deslizadores) y el modo Libre (8 valores)?",
+      "a": "El modo Orgánico enlaza las esquinas contiguas de cada lado para que siempre sumen el 100 % (por ejemplo, 30 % y 70 %), así no quedan tramos rectos entre las curvas. El modo Libre desbloquea los ocho valores por separado para crear squircles, insignias y formas geométricas más marcadas."
+    },
+    {
+      "q": "¿Qué rendimiento tienen los blobs en CSS frente a los blobs en SVG?",
+      "a": "Un blob con border-radius no requiere nodos DOM adicionales, interpretar trazados ni descargar imágenes, y se escala con nitidez a cualquier anchura o relación de aspecto. SVG es mejor cuando necesitas entrantes cóncavos, varios picos o ilustraciones recortadas complejas."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de las esquinas",
+    "modeSymmetric": "Orgánico (4 deslizadores)",
+    "modeFull": "Libre (8 valores)",
+    "symmetricHint": "Las esquinas enlazadas de cada lado suman siempre el 100 % para que las curvas sean continuas.",
+    "presetsLabel": "Ajustes predefinidos",
+    "presetLiquidDrop": "Gota líquida",
+    "presetPebble": "Guijarro",
+    "presetSquircle": "Squircle",
+    "presetEgg": "Huevo",
+    "presetLeaf": "Hoja",
+    "presetCloud": "Nube",
+    "edgeTop": "Lado superior",
+    "edgeRight": "Lado derecho",
+    "edgeBottom": "Lado inferior",
+    "edgeLeft": "Lado izquierdo",
+    "horizontalGroup": "Radios horizontales",
+    "verticalGroup": "Radios verticales",
+    "hTL": "Arriba a la izquierda (H)",
+    "hTR": "Arriba a la derecha (H)",
+    "hBR": "Abajo a la derecha (H)",
+    "hBL": "Abajo a la izquierda (H)",
+    "vTL": "Arriba a la izquierda (V)",
+    "vTR": "Arriba a la derecha (V)",
+    "vBR": "Abajo a la derecha (V)",
+    "vBL": "Abajo a la izquierda (V)",
+    "sizeGroup": "Tamaño",
+    "width": "Anchura",
+    "height": "Altura",
+    "fillGroup": "Relleno de la vista previa",
+    "fillSolid": "Color liso",
+    "fillGradient": "Degradado",
+    "colorStart": "Color inicial",
+    "colorSolid": "Color",
+    "colorEnd": "Color final",
+    "angle": "Ángulo",
+    "showGuide": "Mostrar el cuadro delimitador",
+    "randomize": "Forma aleatoria",
+    "outputGroup": "CSS generado",
+    "outputRule": "Solo la declaración",
+    "outputSnippet": "Fragmento completo",
+    "selectorLabel": "Selector CSS",
+    "selectorPlaceholder": ".blob",
+    "copyCss": "Copiar CSS",
+    "previewLabel": "Vista previa en tiempo real",
+    "symmetryBadgeSymmetric": "Simétrico",
+    "symmetryBadgeFreeform": "Libre",
+    "errorSelector": "Introduce un selector CSS válido, como .blob, #shape o div."
+  }
+}

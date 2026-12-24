@@ -1,0 +1,76 @@
+{
+  "name": "CSS-Blob-Generator",
+  "title": "CSS-Blob-Generator: border-radius mit 8 Werten",
+  "summary": "Organische Blob-Formen in CSS gestalten: mit Live-Vorschau, Farbverläufen und sofortigem Code-Export.",
+  "description": "Organische CSS-Blobs mit 8 border-radius-Werten: 4 gekoppelte Regler oder Freiform, Größe, Verlauf und Zufall. CSS kopieren oder herunterladen.",
+  "keywords": "css blob generator border-radius 8 werte organische formen farbverlauf erstellen webdesign",
+  "steps": [
+    "Wählen Sie eine Vorlage wie Flüssiger Tropfen oder Wolke, oder wechseln Sie zwischen den Modi Organisch (4 Regler) und Freiform (8 Werte).",
+    "Formen Sie die Kurven, passen Sie Breite und Höhe an und blenden Sie bei Bedarf den Begrenzungsrahmen oder den Farbverlauf ein.",
+    "Wählen Sie zwischen der einzelnen Deklaration und dem vollständigen CSS-Snippet und kopieren Sie den Code oder laden Sie blob.css herunter."
+  ],
+  "example": "Bei einem Kasten mit 240 × 240 px setzt Flüssiger Tropfen border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; — die Ecke oben links erhält 72 px horizontalen und 72 px vertikalen Radius, die Ecke oben rechts 168 px horizontalen Radius, sodass beide Kurven über 100 % der Oberkante nahtlos ineinander übergehen.",
+  "faqs": [
+    {
+      "q": "Wie funktioniert die Schrägstrich-Syntax (/) bei border-radius in CSS?",
+      "a": "Die vier Prozentwerte vor dem Schrägstrich legen den horizontalen Radius jeder Ecke im Uhrzeigersinn fest (oben links, oben rechts, unten rechts, unten links). Die vier Werte danach legen die zugehörigen vertikalen Radien fest, sodass jede Ecke eine eigene elliptische Kurve bilden kann."
+    },
+    {
+      "q": "Worin unterscheiden sich die Modi Organisch (4 Regler) und Freiform (8 Werte)?",
+      "a": "Der Modus Organisch koppelt benachbarte Ecken entlang jeder Kante, sodass sie zusammen immer 100 % ergeben (zum Beispiel 30 % und 70 %). Dadurch entstehen keine geraden Abschnitte zwischen den Kurven. Freiform gibt alle acht Werte einzeln frei, für Squircles, Badges und schärfere geometrische Formen."
+    },
+    {
+      "q": "Wie schneiden CSS-Blobs bei der Performance im Vergleich zu SVG-Blobs ab?",
+      "a": "Ein Blob aus border-radius braucht keine zusätzlichen DOM-Knoten, kein Parsen von Pfaden und keine Bilddownloads und skaliert bei jeder Breite und jedem Seitenverhältnis scharf. SVG eignet sich besser für konkave Einbuchtungen, mehrere Spitzen oder komplex beschnittene Grafiken."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Eckenmodus",
+    "modeSymmetric": "Organisch (4 Regler)",
+    "modeFull": "Freiform (8 Werte)",
+    "symmetricHint": "Gekoppelte Ecken entlang jeder Kante ergeben immer 100 % – so bleiben die Kurven nahtlos.",
+    "presetsLabel": "Vorlagen",
+    "presetLiquidDrop": "Flüssiger Tropfen",
+    "presetPebble": "Kieselstein",
+    "presetSquircle": "Squircle",
+    "presetEgg": "Ei",
+    "presetLeaf": "Blatt",
+    "presetCloud": "Wolke",
+    "edgeTop": "Oberkante",
+    "edgeRight": "Rechte Kante",
+    "edgeBottom": "Unterkante",
+    "edgeLeft": "Linke Kante",
+    "horizontalGroup": "Horizontale Radien",
+    "verticalGroup": "Vertikale Radien",
+    "hTL": "Oben links (H)",
+    "hTR": "Oben rechts (H)",
+    "hBR": "Unten rechts (H)",
+    "hBL": "Unten links (H)",
+    "vTL": "Oben links (V)",
+    "vTR": "Oben rechts (V)",
+    "vBR": "Unten rechts (V)",
+    "vBL": "Unten links (V)",
+    "sizeGroup": "Abmessungen",
+    "width": "Breite",
+    "height": "Höhe",
+    "fillGroup": "Füllung der Vorschau",
+    "fillSolid": "Einfarbig",
+    "fillGradient": "Farbverlauf",
+    "colorStart": "Startfarbe",
+    "colorSolid": "Farbe",
+    "colorEnd": "Endfarbe",
+    "angle": "Winkel",
+    "showGuide": "Begrenzungsrahmen anzeigen",
+    "randomize": "Zufällige Form",
+    "outputGroup": "Erzeugtes CSS",
+    "outputRule": "Nur Deklaration",
+    "outputSnippet": "Vollständiges Snippet",
+    "selectorLabel": "CSS-Selektor",
+    "selectorPlaceholder": ".blob",
+    "copyCss": "CSS kopieren",
+    "previewLabel": "Live-Vorschau",
+    "symmetryBadgeSymmetric": "Symmetrisch",
+    "symmetryBadgeFreeform": "Freiform",
+    "errorSelector": "Geben Sie einen gültigen CSS-Selektor ein, zum Beispiel .blob, #shape oder div."
+  }
+}

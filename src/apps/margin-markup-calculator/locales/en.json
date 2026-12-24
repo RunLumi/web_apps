@@ -68,14 +68,14 @@
     "csvSectionRefMargin": "Margin to markup reference",
     "csvMetric": "Metric",
     "csvValue": "Value",
-    "errorInvalidCost": "Enter a valid non-negative unit cost.",
+    "errorInvalidCost": "Enter a unit cost from 0 to 1,000,000,000.",
     "errorCostMustBePositive": "Unit cost must be greater than 0 when solving from target margin or markup.",
-    "errorInvalidPrice": "Enter a selling price greater than 0.",
+    "errorInvalidPrice": "Enter a selling price greater than 0 and no more than 1,000,000,000.",
     "errorInvalidMargin": "Enter a valid gross margin percentage (−1,000% or higher).",
     "errorMarginTooHigh": "Gross profit margin must be strictly less than 100%.",
     "errorInvalidMarkup": "Enter a valid markup percentage up to 10,000%.",
     "errorMarkupTooLow": "Markup must be greater than −100% so selling price remains above 0.",
-    "errorInvalidUnits": "Enter a valid non-negative quantity of units.",
+    "errorInvalidUnits": "Enter a quantity of units from 0 to 1,000,000,000.",
     "errorOverflow": "The resulting numbers are too large to calculate safely. Please lower your inputs."
   }
 }

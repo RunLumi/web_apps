@@ -68,14 +68,14 @@
     "csvSectionRefMargin": "Conversion du taux de marge en taux de marque",
     "csvMetric": "Indicateur",
     "csvValue": "Valeur",
-    "errorInvalidCost": "Saisissez un coût unitaire valide, positif ou nul.",
+    "errorInvalidCost": "Saisissez un coût unitaire compris entre 0 et 1\u202f000\u202f000\u202f000.",
     "errorCostMustBePositive": "Le coût unitaire doit être supérieur à 0 pour calculer à partir d’un taux de marque ou de marge visé.",
-    "errorInvalidPrice": "Saisissez un prix de vente supérieur à 0.",
+    "errorInvalidPrice": "Saisissez un prix de vente supérieur à 0 et au plus 1\u202f000\u202f000\u202f000.",
     "errorInvalidMargin": "Saisissez un taux de marge valide (−1\u202f000\u202f% ou plus).",
     "errorMarginTooHigh": "Le taux de marge doit être strictement inférieur à 100\u202f%.",
     "errorInvalidMarkup": "Saisissez un taux de marque valide, jusqu’à 10\u202f000\u202f%.",
     "errorMarkupTooLow": "Le taux de marque doit être supérieur à −100\u202f% pour que le prix de vente reste supérieur à 0.",
-    "errorInvalidUnits": "Saisissez une quantité d’unités valide, positive ou nulle.",
+    "errorInvalidUnits": "Saisissez une quantité d’unités comprise entre 0 et 1\u202f000\u202f000\u202f000.",
     "errorOverflow": "Les résultats sont trop grands pour être calculés de façon fiable. Réduisez les valeurs saisies."
   }
 }

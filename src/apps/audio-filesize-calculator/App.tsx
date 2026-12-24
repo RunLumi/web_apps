@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   AUDIO_FORMATS,
@@ -243,15 +243,20 @@ export default function App({ lang, ui, common }: AppProps) {
         `${ui.exactBytesLabel}: ${fmtInt(est.totalBytes)}`,
       ].join('\n');
 
-      csvText = buildSizeComparisonCsv(est.comparison, presetLabels, {
-        format: ui.csvHeaderFormat,
-        bitrateKbps: ui.csvHeaderBitrate,
-        decimalMB: ui.csvHeaderDecimalMB,
-        decimalGB: ui.csvHeaderDecimalGB,
-        binaryMiB: ui.csvHeaderBinaryMiB,
-        binaryGiB: ui.csvHeaderBinaryGiB,
-        vsCdWav: ui.csvHeaderVsCd,
-      });
+      csvText = buildSizeComparisonCsv(
+        est.comparison,
+        presetLabels,
+        {
+          format: ui.csvHeaderFormat,
+          bitrateKbps: ui.csvHeaderBitrate,
+          decimalMB: ui.csvHeaderDecimalMB,
+          decimalGB: ui.csvHeaderDecimalGB,
+          binaryMiB: ui.csvHeaderBinaryMiB,
+          binaryGiB: ui.csvHeaderBinaryGiB,
+          vsCdWav: ui.csvHeaderVsCd,
+        },
+        csvLayoutFor(lang),
+      );
     } else {
       summaryText = [
         ui.summaryTitle,
@@ -263,12 +268,17 @@ export default function App({ lang, ui, common }: AppProps) {
         `${ui.perFileLabel}: ${est.formattedPerFileDuration}`,
       ].join('\n');
 
-      csvText = buildDurationComparisonCsv(est.comparison, presetLabels, {
-        format: ui.csvHeaderFormat,
-        bitrateKbps: ui.csvHeaderBitrate,
-        totalDuration: ui.csvHeaderTotalDuration,
-        perFileDuration: ui.csvHeaderPerFileDuration,
-      });
+      csvText = buildDurationComparisonCsv(
+        est.comparison,
+        presetLabels,
+        {
+          format: ui.csvHeaderFormat,
+          bitrateKbps: ui.csvHeaderBitrate,
+          totalDuration: ui.csvHeaderTotalDuration,
+          perFileDuration: ui.csvHeaderPerFileDuration,
+        },
+        csvLayoutFor(lang),
+      );
     }
   }
 

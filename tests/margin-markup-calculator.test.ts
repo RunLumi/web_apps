@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   buildMarginCsv,
@@ -10,8 +11,12 @@ import {
   marginFromMarkup,
   MARKUP_REFERENCE_TABLE,
   markupFromMargin,
+  MAX_AMOUNT,
+  MAX_UNITS,
   referenceRowInput,
 } from '../src/apps/margin-markup-calculator/margin.ts';
+import { formatNumber } from '../src/lib/i18n/format.ts';
+import type { LocaleId } from '../src/lib/i18n/locales.ts';
 
 const EPS = 1e-9;
 
@@ -291,4 +296,24 @@ test('each validation error points at the input that caused it', () => {
     assert.equal(errorField(res.error), field);
   }
   assert.equal(errorField('overflow'), null);
+});
+
+test('out-of-range messages state the upper limit in every locale', () => {
+  const tooBig = MAX_AMOUNT + 1;
+  assert.deepEqual(calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, sellingPrice: tooBig }), {
+    ok: false,
+    error: 'invalidPrice',
+  });
+  const dir = new URL('../src/apps/margin-markup-calculator/locales/', import.meta.url);
+  for (const file of readdirSync(dir)) {
+    const id = file.replace('.json', '') as LocaleId;
+    const { ui } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    for (const [key, max] of [
+      ['errorInvalidCost', MAX_AMOUNT],
+      ['errorInvalidPrice', MAX_AMOUNT],
+      ['errorInvalidUnits', MAX_UNITS],
+    ] as const) {
+      assert.ok(ui[key].includes(formatNumber(id, max)), `${id} ${key}`);
+    }
+  }
 });

@@ -104,6 +104,19 @@ function toDisplayedCm(cm: number): number {
   return Math.round(cm * 100) / 100;
 }
 
+/**
+ * Format options for a value shown with at most `maxDigits` decimals. A value too small for that
+ * precision keeps two significant digits, so a positive sensitivity or angle never reads as zero.
+ */
+export function decimalOptions(
+  value: number,
+  minDigits: number,
+  maxDigits: number,
+): Intl.NumberFormatOptions {
+  if (value > 0 && value < 10 ** (1 - maxDigits)) return { maximumSignificantDigits: 2 };
+  return { minimumFractionDigits: minDigits, maximumFractionDigits: maxDigits };
+}
+
 export function fitsOnPad(cmPer360: number): boolean {
   return toDisplayedCm(cmPer360) <= STANDARD_PAD_CM;
 }

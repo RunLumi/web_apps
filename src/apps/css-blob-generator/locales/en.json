@@ -2,7 +2,7 @@
   "name": "CSS blob generator",
   "title": "CSS 8-value border-radius blob generator",
   "summary": "Sculpt organic CSS blob shapes with live preview, gradients, and instant code export.",
-  "description": "Create smooth organic blobs using full 8-value CSS border-radius syntax. Switch between 4-slider linked curves and 8-value freeform control, customize size and gradient fill, randomize shapes, and copy or download clean CSS.",
+  "description": "Make organic CSS blobs with 8-value border-radius. Use 4 linked sliders or freeform, set size and gradient, randomize, then copy or download clean CSS.",
   "keywords": "css blob generator fancy border-radius 8 value organic shape liquid gradient maker",
   "steps": [
     "Pick a preset such as Liquid drop or Cloud, or switch between Organic (4 sliders) and Freeform (8 values) mode.",

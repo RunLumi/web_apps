@@ -68,14 +68,14 @@
     "csvSectionRefMargin": "Referencia de margen a recargo",
     "csvMetric": "Métrica",
     "csvValue": "Valor",
-    "errorInvalidCost": "Introduce un coste unitario válido, igual o mayor que cero.",
+    "errorInvalidCost": "Introduce un coste unitario entre 0 y 1.000.000.000.",
     "errorCostMustBePositive": "El coste unitario debe ser mayor que 0 para calcular a partir de un margen o recargo objetivo.",
-    "errorInvalidPrice": "Introduce un precio de venta mayor que 0.",
+    "errorInvalidPrice": "Introduce un precio de venta mayor que 0 y de hasta 1.000.000.000.",
     "errorInvalidMargin": "Introduce un porcentaje de margen bruto válido (−1000 % o más).",
     "errorMarginTooHigh": "El margen bruto debe ser estrictamente menor que 100 %.",
     "errorInvalidMarkup": "Introduce un porcentaje de recargo válido de hasta 10.000 %.",
     "errorMarkupTooLow": "El recargo debe ser mayor que −100 % para que el precio de venta sea superior a 0.",
-    "errorInvalidUnits": "Introduce una cantidad de unidades válida, igual o mayor que cero.",
+    "errorInvalidUnits": "Introduce una cantidad de unidades entre 0 y 1.000.000.000.",
     "errorOverflow": "Los resultados son demasiado grandes para calcularlos con seguridad. Reduce los valores."
   }
 }

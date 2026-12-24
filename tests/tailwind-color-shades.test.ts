@@ -11,6 +11,7 @@ import {
   getExportExtension,
   getExportMimeType,
   gradeWcag,
+  hasRepeatedShades,
   parseHex,
   roundContrast,
   sanitizeTokenName,
@@ -173,4 +174,25 @@ test('all 5 export formats generate valid outputs for simple and hyphenated name
   assert.equal(getExportMimeType('tailwind-v4'), 'text/css');
   assert.equal(getExportMimeType('tailwind-v3'), 'text/javascript');
   assert.equal(getExportMimeType('json'), 'application/json');
+});
+
+test('swatch label ink keeps at least 4.5:1 contrast, including mid-tones', () => {
+  // Indigo 500 and Amber 500 give neither white nor #111827 4.5:1.
+  const hexes = [...COLOR_PRESETS.map((p) => p.hex), '#000000', '#ffffff', '#777777', '#808080'];
+  for (const hex of hexes) {
+    for (const swatch of generateShadeScale(hex)) {
+      assert.ok(
+        contrastRatio(swatch.hex, swatch.bestInk) >= 4.5,
+        `${swatch.hex} with ${swatch.bestInk}`,
+      );
+    }
+  }
+});
+
+test('hasRepeatedShades flags a clipped Lock to 500 scale but not Nearest stop', () => {
+  for (const hex of ['#000000', '#ffffff']) {
+    assert.equal(hasRepeatedShades(generateShadeScale(hex, '500')), true);
+    assert.equal(hasRepeatedShades(generateShadeScale(hex, 'nearest')), false);
+  }
+  assert.equal(hasRepeatedShades(generateShadeScale(DEFAULT_HEX, '500')), false);
 });
