@@ -1,8 +1,8 @@
 {
   "name": "Lanzador de dados poliédricos para RPG",
-  "title": "Lanzador de dados poliédricos para RPG (d4–d100, modificadores e historial)",
+  "title": "Lanzador de dados RPG poliédricos (d4–d100, modificadores)",
   "summary": "Lanza dados de d4 a d100 con reglas de conservar el mayor o el menor (kh/kl), modificadores, probabilidades exactas e historial de la sesión.",
-  "description": "Lanzador de dados para RPG gratuito en el navegador, con aleatoriedad de Web Crypto. Lanza d4, d6, d8, d10, d12, d20 o d100, o usa notación personalizada como 4d6kh3 o 2d20kh1+5, con fichas individuales de cada dado, estadísticas exactas de mínimo, máximo y promedio, e historial de tiradas en memoria.",
+  "description": "Lanza dados poliédricos de RPG de d4 a d100 o notación como 4d6kh3 y 2d20kh1+5. Mira cada dado, mín., máx. y promedio exactos, y las tiradas recientes.",
   "keywords": "lanzador de dados rpg dados poliédricos dnd d4 d6 d8 d10 d12 d20 d100 ventaja desventaja 4d6kh3 aleatorio tirar dados",
   "steps": [
     "Haz clic en cualquier botón rápido de dado (d4–d100) para una tirada instantánea, o elige un preajuste como 4d6kh3 o 2d20kh1.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "¿Se guarda o se envía a algún lugar el historial de tiradas?",
-      "a": "No. Hasta 20 tiradas recientes se guardan solo en la memoria de la pestaña de tu navegador y desaparecen al recargar la página o al presionar Borrar historial. No se guarda nada en localStorage ni se envía por la red."
+      "a": "No. Hasta 20 tiradas recientes se guardan solo en la memoria de la pestaña de tu navegador y desaparecen al recargar la página o al presionar Borrar historial. Las tiradas nunca se guardan en localStorage ni se envían por la red."
     }
   ],
   "ui": {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -6,10 +6,12 @@ import {
   calculateBtu,
   convertDimension,
   DEFAULT_BTU_INPUT,
+  invalidBtuFields,
   MAX_CEILING_HEIGHT,
   MAX_DIMENSION,
   MAX_OCCUPANTS,
   METERS_PER_FOOT,
+  type BtuField,
   type BtuInput,
   type Insulation,
   type SunExposure,
@@ -59,6 +61,7 @@ function toBtuInput(form: FormState): BtuInput {
 
 export default function App({ lang, ui, common }: AppProps) {
   const [form, setForm] = useState<FormState>(() => toFormState(DEFAULT_BTU_INPUT));
+  const errorId = useId();
 
   const setUnits = (nextUnits: UnitSystem) => {
     setForm((prev) => {
@@ -78,7 +81,13 @@ export default function App({ lang, ui, common }: AppProps) {
     setForm(toFormState(DEFAULT_BTU_INPUT));
   };
 
-  const result = calculateBtu(toBtuInput(form));
+  const input = toBtuInput(form);
+  const result = calculateBtu(input);
+  const invalidFields = invalidBtuFields(input);
+  const fieldState = (field: BtuField) => ({
+    'aria-invalid': invalidFields.includes(field),
+    'aria-describedby': invalidFields.includes(field) ? errorId : undefined,
+  });
   const lenUnit = form.units === 'imperial' ? ui.unitFt : ui.unitM;
 
   const fmtInt = (value: number) =>
@@ -142,6 +151,7 @@ export default function App({ lang, ui, common }: AppProps) {
               min={0.01}
               max={MAX_DIMENSION}
               step="any"
+              {...fieldState('length')}
               value={form.length}
               onChange={(e) => setForm((prev) => ({ ...prev, length: e.target.value }))}
             />
@@ -153,6 +163,7 @@ export default function App({ lang, ui, common }: AppProps) {
               min={0.01}
               max={MAX_DIMENSION}
               step="any"
+              {...fieldState('width')}
               value={form.width}
               onChange={(e) => setForm((prev) => ({ ...prev, width: e.target.value }))}
             />
@@ -167,6 +178,7 @@ export default function App({ lang, ui, common }: AppProps) {
               min={0.01}
               max={MAX_CEILING_HEIGHT}
               step="any"
+              {...fieldState('ceilingHeight')}
               value={form.ceilingHeight}
               onChange={(e) => setForm((prev) => ({ ...prev, ceilingHeight: e.target.value }))}
             />
@@ -178,6 +190,7 @@ export default function App({ lang, ui, common }: AppProps) {
               min={1}
               max={MAX_OCCUPANTS}
               step={1}
+              {...fieldState('occupants')}
               value={form.occupants}
               onChange={(e) => setForm((prev) => ({ ...prev, occupants: e.target.value }))}
             />
@@ -232,10 +245,10 @@ export default function App({ lang, ui, common }: AppProps) {
         <h2>{ui.resultsHeading}</h2>
 
         {result ? (
-          <div className="stack" aria-live="polite">
+          <div className="stack">
             <div className="stack">
               <span>{ui.recommendedLabel}</span>
-              <span className="stat" dir="ltr">
+              <span className="stat" dir="ltr" aria-live="polite">
                 {`${fmtInt(result.recommendedBtu)} ${ui.unitBtu}`}
               </span>
               <span className="meta">{ui.standardSizeNote}</span>
@@ -271,8 +284,8 @@ export default function App({ lang, ui, common }: AppProps) {
               <table>
                 <thead>
                   <tr>
-                    <th>{ui.colFactor}</th>
-                    <th>{ui.colAdjustment}</th>
+                    <th scope="col">{ui.colFactor}</th>
+                    <th scope="col">{ui.colAdjustment}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -331,7 +344,9 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
           </div>
         ) : (
-          <p role="alert">{ui.errorInvalid}</p>
+          <p role="alert" id={errorId}>
+            {ui.errorInvalid}
+          </p>
         )}
       </div>
     </div>

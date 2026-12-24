@@ -1,0 +1,64 @@
+{
+  "name": "URL 編碼器與查詢解析器",
+  "title": "URL 百分比編碼、解碼與查詢字串解析器",
+  "summary": "對文字進行百分比編碼或解碼，並在瀏覽器中查看或編輯 URL 查詢參數。",
+  "description": "對 URL 組成部分和完整 URI 進行編碼或解碼，或將 URL 拆分為各部分並在瀏覽器中編輯查詢參數。可選擇將加號解碼為空格。",
+  "keywords": "url 編碼器 解碼器 百分比編碼 percent encoding encodeURIComponent encodeURI 查詢字串 解析器 參數 uri",
+  "steps": [
+    "選擇「編碼 / 解碼」可轉換原始文字或百分比編碼的字串，或選擇「解析並編輯 URL」以查看完整的網址。",
+    "參數值請選擇 encodeURIComponent，完整地址請選擇 encodeURI。處理表單式查詢時，請開啟「將 + 解碼為空格」。",
+    "查看解碼結果，或新增、編輯和刪除查詢參數（包括重複的鍵），然後複製重建後的 URL。"
+  ],
+  "example": "解析 https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview 時，會拆分出通訊協定 https:、主機 runlumi.app、路徑 /webapps/json-to-csv、片段 #preview，以及解碼後的參數 lang=vi、q=chào bạn、tag=csv。重建結果為 ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv。",
+  "faqs": [
+    {
+      "q": "何時使用 encodeURIComponent，何時使用 encodeURI？",
+      "a": "單一查詢值或路徑區段請使用 encodeURIComponent，讓 &、=、?、/ 和 # 等保留字元都能被安全編碼。若要保留這些結構分隔符號，請對完整 URL 使用 encodeURI。"
+    },
+    {
+      "q": "為什麼解碼有時會提示編碼格式錯誤？",
+      "a": "百分比編碼要求每個 % 後面都要有兩個十六進位數字，並組成有效的 UTF-8 位元組，例如 à 對應 %C3%A0。單獨的 % 或被截斷的序列（例如 %E1%BA）無法被安全解碼。"
+    },
+    {
+      "q": "編輯時會保留重複的查詢參數鍵嗎？",
+      "a": "會。參數會以有序的鍵值對清單儲存，而不是一般物件，因此像 tag=csv&tag=web 這樣重複的鍵，在查看、編輯和重建 URL 時都會完整保留。"
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "編碼 / 解碼",
+    "modeParseUrl": "解析並編輯 URL",
+    "inputLabel": "輸入文字或 URL",
+    "inputPlaceholder": "貼上文字或完整 URL（https://...）",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "scopeLabel": "編碼範圍",
+    "scopeComponent": "元件（encodeURIComponent）",
+    "scopeUri": "完整 URI（encodeURI）",
+    "plusAsSpace": "將 + 解碼為空格",
+    "encodedHeading": "編碼結果",
+    "decodedHeading": "解碼結果",
+    "partsHeading": "URL 各部分",
+    "partLabel": "部分",
+    "valueLabel": "值",
+    "protocol": "通訊協定",
+    "host": "主機",
+    "pathname": "路徑",
+    "hash": "片段",
+    "none": "（空白）",
+    "paramsHeading": "查詢參數",
+    "paramKeyLabel": "參數鍵",
+    "paramValueLabel": "參數值",
+    "paramKeyPlaceholder": "鍵",
+    "paramValuePlaceholder": "值",
+    "addParam": "新增參數",
+    "removeParam": "刪除",
+    "noParams": "尚無查詢參數。",
+    "rebuiltHeading": "重建後的 URL",
+    "charCount": "字元",
+    "emptyPrompt": "請在上方貼上完整 URL 或文字以開始。",
+    "errorLimit": "輸入超過 200,000 個字元的上限。",
+    "errorMalformed": "偵測到格式錯誤的百分比編碼。請檢查是否有單獨的 % 符號或不完整的 UTF-8 序列。",
+    "errorInvalidUrl": "URL 無效。請輸入完整地址，例如 https://example.com/page?x=1，或主機地址，例如 example.com/page。",
+    "schemeAssumedNote": "未輸入通訊協定，因此已假定使用 https:// 來解析此地址。"
+  }
+}

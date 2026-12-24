@@ -1,19 +1,19 @@
 {
   "name": "Braille Visual Translator & Learning Chart",
-  "title": "Translate text to Grade 1 Unicode Braille with visual dot cells and A–Z chart",
+  "title": "UEB Grade 1 braille translator with dot cells and A–Z chart",
   "summary": "Convert Latin text and numbers to Unified English Braille (UEB) Grade 1, decode Braille back to text, and explore every raised dot visually.",
-  "description": "Free offline Unified English Braille Grade 1 translator with bidirectional text-to-Braille conversion, interactive 2×3 raised-dot SVG cell legends, and a printable A–Z Braille alphabet learning chart.",
+  "description": "Free UEB Grade 1 braille translator with visual dot cells and an A–Z chart. Your input is never sent, stored or added to the URL.",
   "keywords": "braille translator unicode ueb grade 1 dots alphabet chart accessibility converter",
   "steps": [
     "Choose Text → Braille or Braille → Text mode and paste or type up to 50,000 characters.",
     "In Text → Braille mode, toggle the capital indicator (⠠) to control whether uppercase letters include a dot-6 prefix.",
-    "Inspect the interactive 2×3 raised-dot legend cell by cell, browse the A–Z learning chart below, then copy or download braille.txt."
+    "Inspect the interactive 2×3 raised-dot legend cell by cell, browse the A–Z learning chart below, then copy the result or download it as a text file."
   ],
   "example": "Translating \"Hello 2026\" with capital indicators enabled outputs \"⠠⠓⠑⠇⠇⠕ ⠼⠃⠚⠃⠋\" (11 Braille cells): the capital sign ⠠ (dot 6) precedes H, and the number sign ⠼ (dots 3, 4, 5, 6) introduces the digits 2, 0, 2, 6.",
   "faqs": [
     {
       "q": "What is Grade 1 Unified English Braille (UEB)?",
-      "a": "Grade 1 (uncontracted) Braille maps each letter, digit, and punctuation mark directly to standard 6-dot cells without word contractions. It is ideal for learning the alphabet, labeling items, and verifying exact Unicode Braille patterns."
+      "a": "Grade 1 (uncontracted) Braille maps each letter and digit to a 6-dot cell, without word contractions. This tool also maps ten punctuation marks. Any other character is kept as it is. It is ideal for learning the alphabet, labeling items, and verifying exact Unicode Braille patterns."
     },
     {
       "q": "Why do numbers start with the ⠼ indicator and reuse letters a–j?",

@@ -66,7 +66,7 @@ export type PodResult = {
   totalCost: number;
   netProfit: number;
   profitMarginPct: number;
-  roiPct: number;
+  roiPct: number | null;
   breakEvenPrice: number;
   monthlyUnits: number;
   monthlyRevenue: number;
@@ -79,6 +79,13 @@ function isValidMoney(value: number): boolean {
 
 function isValidPct(value: number): boolean {
   return Number.isFinite(value) && value >= 0 && value <= MAX_PCT_VALUE;
+}
+
+// Rounds a money amount up to a whole cent. A break-even price must not be rounded down,
+// or the price shown would still lose money. Float noise is removed before rounding up.
+export function roundUpToCent(value: number): number {
+  const cents = Math.ceil(Number((value * 100).toPrecision(12)));
+  return cents === 0 ? 0 : cents / 100;
 }
 
 export function calculatePod(input: PodInput): PodResult | null {
@@ -122,7 +129,8 @@ export function calculatePod(input: PodInput): PodResult | null {
   const totalCost = input.baseCost + input.fulfillmentShipping + totalFees + input.adCostPerOrder;
   const netProfit = grossRevenue - totalCost;
   const profitMarginPct = grossRevenue > 0 ? (netProfit / grossRevenue) * 100 : 0;
-  const roiPct = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+  // ROI has no value without cost. Null lets the UI show a dash instead of a misleading 0%.
+  const roiPct = totalCost > 0 ? (netProfit / totalCost) * 100 : null;
 
   const fixedCosts =
     input.baseCost + input.fulfillmentShipping + input.paymentFixed + listingFee + input.adCostPerOrder;
@@ -167,6 +175,9 @@ export function buildPodCsv(result: PodResult, labels: Record<string, string>): 
     escapeCsvCell(labels.value ?? 'Value'),
   ].join(',');
 
+  const breakEven = roundUpToCent(result.breakEvenPrice).toFixed(2);
+  const roi = result.roiPct === null ? '' : result.roiPct.toFixed(2);
+
   const rows: Array<[string, string]> = [
     [labels.grossRevenue ?? 'Gross revenue per order', result.grossRevenue.toFixed(2)],
     [labels.discountedPrice ?? 'Discounted retail price', result.discountedPrice.toFixed(2)],
@@ -180,8 +191,8 @@ export function buildPodCsv(result: PodResult, labels: Record<string, string>): 
     [labels.totalCost ?? 'Total cost per order', result.totalCost.toFixed(2)],
     [labels.netProfit ?? 'Net profit per unit', result.netProfit.toFixed(2)],
     [labels.profitMargin ?? 'Profit margin (%)', result.profitMarginPct.toFixed(2)],
-    [labels.roi ?? 'ROI (%)', result.roiPct.toFixed(2)],
-    [labels.breakEvenPrice ?? 'Break-even retail price', result.breakEvenPrice.toFixed(2)],
+    [labels.roi ?? 'ROI (%)', roi],
+    [labels.breakEvenPrice ?? 'Break-even retail price', breakEven],
     [labels.monthlyUnits ?? 'Monthly units', String(result.monthlyUnits)],
     [labels.monthlyRevenue ?? 'Monthly revenue', result.monthlyRevenue.toFixed(2)],
     [labels.monthlyProfit ?? 'Monthly net profit', result.monthlyProfit.toFixed(2)],

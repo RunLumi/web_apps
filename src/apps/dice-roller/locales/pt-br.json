@@ -1,0 +1,52 @@
+{
+  "name": "Rolador de dados poliédricos para RPG",
+  "title": "Rolador de dados RPG poliédricos (d4–d100, modificadores)",
+  "summary": "Role dados de d4 a d100 com regras kh/kl de manter, modificadores, probabilidades exatas e histórico da sessão.",
+  "description": "Role dados poliédricos de RPG, de d4 a d100, ou notação como 4d6kh3 e 2d20kh1+5. Veja cada dado, mínimo, máximo e média exatos e as rolagens recentes.",
+  "keywords": "rolador de dados rpg dnd dados poliédricos d4 d6 d8 d10 d12 d20 d100 vantagem desvantagem 4d6kh3 aleatório rolar dados",
+  "steps": [
+    "Clique em qualquer botão rápido de dado (d4–d100) para uma rolagem instantânea de um dado, ou escolha uma predefinição, como 4d6kh3 ou 2d20kh1.",
+    "Digite uma expressão de dados personalizada com modificadores ou regras de manter (por exemplo, 2d20kh1+5 ou 1d20+1d4-2) e clique em Rolar dados.",
+    "Confira o total, as fichas dos dados mantidos e descartados, os valores exatos de mínimo, máximo e média. Copie o resumo ou veja até 20 rolagens recentes no histórico da sessão."
+  ],
+  "example": "Rolar 4d6kh3 resulta em [6, 4, 2, 5]: o dado mais baixo (2) é descartado, sobrando 6 + 5 + 4 = 15 (mín. 3, máx. 18, média exata 12.245). Rolar 2d20kh1+5 com [14, 7] mantém o 14 e soma 5, dando 19 (mín. 6, máx. 25, média exata 18.825).",
+  "faqs": [
+    {
+      "q": "Como este rolador garante rolagens justas e sem viés?",
+      "a": "Todas as rolagens usam a API Web Crypto segura do navegador (crypto.getRandomValues), com amostragem por rejeição, para que cada face de 1 a N tenha exatamente a mesma probabilidade, sem viés de módulo e sem chamadas a servidores."
+    },
+    {
+      "q": "Qual sintaxe de notação é aceita?",
+      "a": "Combine até 20 termos com + ou −: dados comuns, como 2d6 ou d100; manter o maior (kh), como 4d6kh3 ou 2d20kh1 (vantagem); manter o menor (kl), como 2d20kl1 (desvantagem); e modificadores fixos, como +5 ou -2. Os limites são de 1 a 100 dados por termo e de 2 a 10.000 faces."
+    },
+    {
+      "q": "Meu histórico de rolagens é salvo ou enviado para algum lugar?",
+      "a": "Não. Até 20 rolagens recentes ficam apenas na memória da aba do navegador e desaparecem ao recarregar a página ou ao clicar em Limpar histórico. As rolagens nunca são salvas no localStorage nem enviadas pela rede."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Rolagem rápida",
+    "expressionLabel": "Expressão de dados",
+    "expressionPlaceholder": "ex.: 2d20kh1+5",
+    "expressionHint": "Aceita NdS, kh/kl (manter o maior ou o menor) e modificadores +/-.",
+    "presetsLabel": "Predefinições",
+    "rollButton": "Rolar dados",
+    "clearHistoryButton": "Limpar histórico",
+    "resultHeading": "Resultado da rolagem",
+    "totalLabel": "Total",
+    "breakdownLabel": "Detalhamento dos dados",
+    "keptDie": "mantido",
+    "droppedDie": "descartado",
+    "minLabel": "Mín.",
+    "maxLabel": "Máx.",
+    "avgLabel": "Média",
+    "historyHeading": "Histórico de rolagens",
+    "historyExpression": "Expressão",
+    "historyBreakdown": "Rolagens",
+    "historyTotal": "Total",
+    "historyEmpty": "Nenhuma rolagem ainda. Clique em Rolar dados ou em um botão rápido de dado para começar.",
+    "errorInvalid": "Digite uma notação de dados válida (de 1 a 100 dados por termo, de 2 a 10.000 faces, até 20 termos, e um número de dados mantidos que não supere os dados rolados).",
+    "copySummary": "{expr} = {total} ({breakdown}) | mín {min}, máx {max}, média {avg}",
+    "readyToRoll": "Clique em Rolar dados para ver o valor de cada dado."
+  }
+}

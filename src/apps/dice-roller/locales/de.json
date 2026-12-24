@@ -1,15 +1,15 @@
 {
   "name": "RPG-Polyeder-Würfelroller",
-  "title": "RPG-Polyederwürfel werfen (d4–d100, Modifikatoren und Verlauf)",
+  "title": "RPG-Polyederwürfel werfen (d4–d100, Modifikatoren, Verlauf)",
   "summary": "Würfeln Sie d4 bis d100 mit kh/kl-Behalten-Regeln, Modifikatoren, exakten Wahrscheinlichkeiten und Sitzungsverlauf.",
-  "description": "Fairer RPG-Würfelroller im Browser mit der Zufallsquelle von Web Crypto. Würfeln Sie d4, d6, d8, d10, d12, d20 und d100 oder eigene Notationen wie 4d6kh3 oder 2d20kh1+5 mit einzelnen Würfelchips, exakten Min-, Max- und Durchschnittswerten und einem Verlauf im Arbeitsspeicher.",
+  "description": "Werfen Sie RPG-Polyederwürfel von d4 bis d100 oder eigene Notation wie 4d6kh3 und 2d20kh1+5. Sehen Sie jeden Würfel, Min, Max, Ø und den Verlauf.",
   "keywords": "würfel würfeln rpg dnd polyeder d4 d6 d8 d10 d12 d20 d100 vorteil nachteil 4d6kh3 zufall",
   "steps": [
     "Klicken Sie auf eine Schnellwurf-Schaltfläche (d4–d100) für einen sofortigen Wurf oder wählen Sie eine Vorlage wie 4d6kh3 oder 2d20kh1.",
     "Geben Sie einen eigenen Würfelausdruck mit Modifikatoren oder Behalten-Regeln ein (z. B. 2d20kh1+5 oder 1d20+1d4-2) und drücken Sie Würfeln.",
     "Prüfen Sie die Summe, die behaltenen und verworfenen Würfelchips sowie die exakten Min-, Max- und Durchschnittswerte. Kopieren Sie die Zusammenfassung oder sehen Sie sich bis zu 20 letzte Würfe im Sitzungsverlauf an."
   ],
-  "example": "Ein Wurf mit 4d6kh3 ergibt [6, 4, 2, 5]: Die niedrigste Zahl (2) wird verworfen, übrig bleiben 6 + 5 + 4 = 15 (Min 3, Max 18, exakter Durchschnitt 12,245). Ein Wurf mit 2d20kh1+5 und [14, 7] behält die 14 und addiert 5, also 19 (Min 6, Max 25, exakter Durchschnitt 18,825).",
+  "example": "Ein Wurf mit 4d6kh3 ergibt [6, 4, 2, 5]: Die niedrigste Zahl (2) wird verworfen, übrig bleiben 6 + 5 + 4 = 15 (Min 3, Max 18, exakter Durchschnitt 12.245). Ein Wurf mit 2d20kh1+5 und [14, 7] behält die 14 und addiert 5, also 19 (Min 6, Max 25, exakter Durchschnitt 18.825).",
   "faqs": [
     {
       "q": "Wie garantiert dieser Würfelroller faire, unverzerrte Würfe?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Wird mein Wurfverlauf gespeichert oder irgendwohin gesendet?",
-      "a": "Nein. Bis zu 20 letzte Würfe bleiben ausschließlich im Speicher des Browser-Tabs und verschwinden beim Neuladen der Seite oder beim Klick auf Verlauf löschen. Nichts wird im localStorage gespeichert oder über das Netzwerk übertragen."
+      "a": "Nein. Bis zu 20 letzte Würfe bleiben ausschließlich im Speicher des Browser-Tabs und verschwinden beim Neuladen der Seite oder beim Klick auf Verlauf löschen. Würfe werden nie im localStorage gespeichert oder über das Netzwerk übertragen."
     }
   ],
   "ui": {

@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, it, test } from 'node:test';
 import {
   BRAILLE_ALPHABET,
   MAX_TEXT_LENGTH,
+  brailleInputCells,
   brailleToText,
   dotsToUnicode,
+  inputForMode,
+  outputFileName,
   textToBraille,
   unicodeToDots,
 } from '../src/apps/braille-translator/braille.ts';
@@ -139,4 +143,61 @@ describe('braille-translator', () => {
     assert.throws(() => textToBraille(overLimit), { message: 'limit' });
     assert.throws(() => brailleToText('⠁'.repeat(MAX_TEXT_LENGTH + 1)), { message: 'limit' });
   });
+
+  it('marks characters without a braille cell as unmapped, but not spaces or line breaks', () => {
+    const encoded = textToBraille('a★ b\né');
+    assert.equal(encoded.braille, '⠁★ ⠃\né');
+    assert.deepEqual(
+      encoded.cells.map((cell) => cell.unmapped === true),
+      [false, true, false, false, false, true],
+    );
+  });
+
+  it('builds legend cells for Braille input and marks unmapped Latin characters', () => {
+    const cells = brailleInputCells('⠁a\u2800\n');
+    assert.deepEqual(
+      cells.map((cell) => cell.label),
+      ['⠁', 'a', 'space', 'newline'],
+    );
+    assert.deepEqual(
+      cells.map((cell) => cell.unmapped === true),
+      [false, true, false, false],
+    );
+    assert.deepEqual(cells[0].dots, [1]);
+  });
+
+  it('converts input for the other mode and keeps input that is over the limit', () => {
+    assert.equal(inputForMode('Hi', 'braille-to-text', true), '⠠⠓⠊');
+    assert.equal(inputForMode('⠠⠓⠊', 'text-to-braille', true), 'Hi');
+
+    const textAtLimit = 'a'.repeat(MAX_TEXT_LENGTH);
+    assert.equal(inputForMode(textAtLimit, 'braille-to-text', false), '⠁'.repeat(MAX_TEXT_LENGTH));
+    const brailleAtLimit = '⠁'.repeat(MAX_TEXT_LENGTH);
+    assert.equal(inputForMode(brailleAtLimit, 'text-to-braille', true), 'a'.repeat(MAX_TEXT_LENGTH));
+
+    const textOverLimit = 'a'.repeat(MAX_TEXT_LENGTH + 1);
+    assert.equal(inputForMode(textOverLimit, 'braille-to-text', true), textOverLimit);
+    const brailleOverLimit = '⠁'.repeat(MAX_TEXT_LENGTH + 1);
+    assert.equal(inputForMode(brailleOverLimit, 'text-to-braille', true), brailleOverLimit);
+  });
+
+  it('names the download after its content', () => {
+    assert.equal(outputFileName('text-to-braille'), 'braille.txt');
+    assert.equal(outputFileName('braille-to-text'), 'text.txt');
+  });
+});
+
+test('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/braille-translator/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(
+      title.length > 0 && title.length <= 60,
+      file + ' title has ' + title.length + ' characters',
+    );
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      file + ' description has ' + description.length + ' characters',
+    );
+  }
 });

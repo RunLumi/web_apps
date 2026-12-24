@@ -1,0 +1,64 @@
+{
+  "name": "URL-encoder en queryparser",
+  "title": "URL-percent-codering, decodering en querystring-parser",
+  "summary": "Percent-codeer of decodeer tekst en bekijk of bewerk de queryparameters van een URL lokaal.",
+  "description": "Codeer of decodeer URL-onderdelen en volledige URI's, of splits een URL op en bewerk de queryparameters in je browser. Optioneel + als spatie decoderen.",
+  "keywords": "url encoder decoder percent-codering percent-encoding encodeURIComponent encodeURI querystring parser queryparameters uri",
+  "steps": [
+    "Kies Coderen / Decoderen om ruwe tekst of percent-gecodeerde tekst om te zetten, of kies URL ontleden & bewerken om een volledig webadres te onderzoeken.",
+    "Kies tussen encodeURIComponent voor parameterwaarden en encodeURI voor volledige adressen, en zet het decoderen van + als spatie aan voor queries in formulierstijl.",
+    "Bekijk de gedecodeerde uitvoer of voeg queryparameters toe, bewerk ze of verwijder ze, inclusief dubbele sleutels, en kopieer daarna de opnieuw opgebouwde URL."
+  ],
+  "example": "Bij het ontleden van https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview krijg je het protocol https:, de host runlumi.app, het pad /webapps/json-to-csv, het fragment #preview en de gedecodeerde parameters lang=vi, q=chào bạn, tag=csv. Opnieuw opbouwen geeft ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv.",
+  "faqs": [
+    {
+      "q": "Wanneer gebruik ik encodeURIComponent in plaats van encodeURI?",
+      "a": "Gebruik encodeURIComponent voor één querywaarde of padsegment, zodat gereserveerde tekens zoals &, =, ?, / en # veilig worden gecodeerd. Gebruik encodeURI voor een volledige URL wanneer je die scheidingstekens wilt behouden."
+    },
+    {
+      "q": "Waarom toont decoderen soms een fout voor een ongeldige reeks?",
+      "a": "Bij percent-codering moet elk %-teken gevolgd worden door twee hexadecimale cijfers die geldige UTF-8-bytes vormen, zoals %C3%A0 voor à. Een los %-teken of een afgekapte reeks zoals %E1%BA kan niet veilig worden gedecodeerd."
+    },
+    {
+      "q": "Blijven dubbele sleutels van queryparameters behouden bij het bewerken?",
+      "a": "Ja. Parameters worden opgeslagen als een geordende lijst van sleutel-waardeparen in plaats van als een gewoon object, dus herhaalde sleutels zoals tag=csv&tag=web blijven intact wanneer je ze bekijkt, bewerkt en de URL opnieuw opbouwt."
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "Coderen / Decoderen",
+    "modeParseUrl": "URL ontleden & bewerken",
+    "inputLabel": "Invoertekst of URL",
+    "inputPlaceholder": "Plak tekst of een volledige URL (https://...)",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "scopeLabel": "Coderingsbereik",
+    "scopeComponent": "Onderdeel van een URL (encodeURIComponent)",
+    "scopeUri": "Volledige URI (encodeURI)",
+    "plusAsSpace": "Decodeer + als spatie",
+    "encodedHeading": "Gecodeerde uitvoer",
+    "decodedHeading": "Gedecodeerde uitvoer",
+    "partsHeading": "URL-onderdelen",
+    "partLabel": "Onderdeel",
+    "valueLabel": "Waarde",
+    "protocol": "Protocol",
+    "host": "Host",
+    "pathname": "Pad",
+    "hash": "Fragment",
+    "none": "(leeg)",
+    "paramsHeading": "Queryparameters",
+    "paramKeyLabel": "Parametersleutel",
+    "paramValueLabel": "Parameterwaarde",
+    "paramKeyPlaceholder": "sleutel",
+    "paramValuePlaceholder": "waarde",
+    "addParam": "Parameter toevoegen",
+    "removeParam": "Verwijderen",
+    "noParams": "Nog geen queryparameters.",
+    "rebuiltHeading": "Opnieuw opgebouwde URL",
+    "charCount": "tekens",
+    "emptyPrompt": "Plak hierboven een volledige URL of tekst om te beginnen.",
+    "errorLimit": "De invoer overschrijdt de limiet van 200.000 tekens.",
+    "errorMalformed": "Ongeldige percent-codering gevonden. Controleer op losse %-tekens of onvolledige UTF-8-reeksen.",
+    "errorInvalidUrl": "Ongeldige URL. Voer een volledig adres in, zoals https://example.com/page?x=1, of een host zoals example.com/page.",
+    "schemeAssumedNote": "Er is geen protocol ingetypt, dus https:// is aangenomen om dit adres te ontleden."
+  }
+}

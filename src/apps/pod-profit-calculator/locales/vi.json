@@ -2,18 +2,18 @@
   "name": "Tính lợi nhuận POD",
   "title": "Tính lợi nhuận in theo yêu cầu (POD) áo thun & phụ kiện",
   "summary": "Tính nhanh lợi nhuận ròng mỗi đơn, biên lợi nhuận, ROI, giá hòa vốn và doanh thu tháng cho sản phẩm in theo yêu cầu (POD).",
-  "description": "Công cụ tính lợi nhuận bán áo thun và quà tặng POD trực tiếp trên trình duyệt. So sánh phí sàn Etsy, Shopify, Amazon Merch hoặc tùy chỉnh, tính chiết khấu, chi phí quảng cáo, giá bán hòa vốn và xuất file CSV.",
+  "description": "Ước tính lợi nhuận áo thun và phụ kiện POD trên trình duyệt. So sánh phí Etsy, Shopify, Amazon Merch hoặc tùy chỉnh, tìm giá hòa vốn và xuất CSV.",
   "keywords": "tính lợi nhuận pod in theo yêu cầu áo thun biên lợi nhuận etsy shopify amazon merch giá hòa vốn",
   "steps": [
     "Chọn mẫu phí sàn bán hàng (Etsy, Shopify, Amazon Merch hoặc Tùy chỉnh) để tự động điền phí giao dịch, phí thanh toán và phí đăng bài.",
     "Nhập giá bán lẻ, phí vận chuyển thu khách, giá gốc sản phẩm, phí ship sản xuất, mã giảm giá, chi phí quảng cáo mỗi đơn và số lượng bán mỗi tháng.",
     "Xem ngay lợi nhuận ròng mỗi sản phẩm, biên lợi nhuận, ROI, giá hòa vốn và lợi nhuận dự kiến theo tháng, sau đó sao chép hoặc tải xuống bảng CSV."
   ],
-  "example": "Bán một áo thun trên Etsy giá 28,00 kèm phí ship thu khách 4,99 (tổng doanh thu gộp 32,99), giá gốc 11,50, phí ship sản xuất 4,50, giảm giá 0%, phí giao dịch 6,5% (2,14), phí thanh toán 3,0% + 0,25 (1,24), phí đăng bài 0,20 và chi phí quảng cáo 3,50 sẽ có tổng phí sàn 3,58, tổng chi phí 23,08, lợi nhuận ròng 9,91 mỗi áo, biên lợi nhuận 30,03%, ROI 42,91%, giá bán hòa vốn 17,05 và lợi nhuận tháng đạt 990,60 khi bán 100 đơn.",
+  "example": "Bán một áo thun trên Etsy giá 28,00 kèm phí ship thu khách 4,99 (tổng doanh thu gộp 32,99), giá gốc 11,50, phí ship sản xuất 4,50, giảm giá 0%, phí giao dịch 6,5% (2,14), phí thanh toán 3,0% + 0,25 (1,24), phí đăng bài 0,20 và chi phí quảng cáo 3,50 sẽ có tổng phí sàn 3,58, tổng chi phí 23,08, lợi nhuận ròng 9,91 mỗi áo, biên lợi nhuận 30,03%, ROI 42,91%, giá bán hòa vốn 17,06 và lợi nhuận tháng đạt 990,60 khi bán 100 đơn.",
   "faqs": [
     {
       "q": "Giá bán hòa vốn được tính như thế nào?",
-      "a": "Công cụ giải ngược để tìm mức giá niêm yết (trước giảm giá và trước phí vận chuyển) sao cho lợi nhuận ròng đúng bằng 0 sau khi đã trừ chiết khấu, phí phần trăm sàn/thanh toán, phí cố định, giá gốc, phí ship sản xuất và tiền quảng cáo mỗi đơn. Nếu phí ship thu khách đã đủ bù toàn bộ chi phí thì giá hòa vốn là 0,00."
+      "a": "Công cụ giải ngược để tìm mức giá niêm yết (trước giảm giá và trước phí vận chuyển) sao cho lợi nhuận ròng đúng bằng không sau khi đã trừ chiết khấu, phí phần trăm sàn/thanh toán, phí cố định, giá gốc, phí ship sản xuất và tiền quảng cáo mỗi đơn. Nếu phí ship thu khách đã đủ bù toàn bộ chi phí thì giá hòa vốn là 0,00. Trường hợp khác, kết quả được làm tròn lên tới xu nguyên, để mức giá đó đủ bù mọi chi phí và phí."
     },
     {
       "q": "Các mức phí mẫu cho từng sàn bán hàng gồm những gì?",

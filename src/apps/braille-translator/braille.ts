@@ -1,10 +1,14 @@
 export const MAX_TEXT_LENGTH = 50_000;
 
+export type TranslationMode = 'text-to-braille' | 'braille-to-text';
+
 export type BrailleCell = {
   char: string;
   braille: string;
   dots: number[];
   label: string;
+  /** True when the character has no braille cell; it is copied unchanged. */
+  unmapped?: boolean;
 };
 
 export type BrailleAlphabetEntry = {
@@ -233,7 +237,7 @@ export function textToBraille(
     }
 
     out.push(ch);
-    cells.push({ char: ch, braille: ch, dots: [], label: ch });
+    cells.push({ char: ch, braille: ch, dots: [], label: ch, unmapped: true });
   }
 
   return {
@@ -324,4 +328,35 @@ export function brailleToText(input: string): string {
   }
 
   return out.join('');
+}
+
+/** Legend cells for Braille input: patterns, spaces, line breaks and unmapped characters. */
+export function brailleInputCells(input: string): BrailleCell[] {
+  return Array.from(input, (ch): BrailleCell => {
+    if (ch === ' ' || ch === '\u2800') return { char: ' ', braille: ch, dots: [], label: 'space' };
+    if (ch === '\n' || ch === '\r' || ch === '\t') {
+      return { char: ch, braille: ch, dots: [], label: 'newline' };
+    }
+    const dots = unicodeToDots(ch);
+    if (dots.length === 0) return { char: ch, braille: ch, dots, label: ch, unmapped: true };
+    const label = ch === '⠠' ? 'capital' : ch === '⠼' ? 'number' : ch === '⠰' ? 'letter' : ch;
+    return { char: ch, braille: ch, dots, label };
+  });
+}
+
+/**
+ * Re-expresses the input when the user switches mode: text becomes Braille for braille-to-text mode
+ * and Braille becomes text otherwise. Input over the limit cannot be converted, so it is returned
+ * unchanged instead of being replaced.
+ */
+export function inputForMode(input: string, mode: TranslationMode, markCapitals: boolean): string {
+  if (input.length > MAX_TEXT_LENGTH) return input;
+  return mode === 'braille-to-text'
+    ? textToBraille(input, { markCapitals }).braille
+    : brailleToText(input);
+}
+
+/** Download name for an output: Braille output is braille.txt, decoded text is text.txt. */
+export function outputFileName(mode: TranslationMode): string {
+  return mode === 'text-to-braille' ? 'braille.txt' : 'text.txt';
 }

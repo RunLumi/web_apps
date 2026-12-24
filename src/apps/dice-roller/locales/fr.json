@@ -1,15 +1,15 @@
 {
   "name": "Lanceur de dés de JdR polyédriques",
-  "title": "Lanceur de dés de JdR polyédriques (d4 à d100, modificateurs et historique)",
+  "title": "Lanceur de dés JdR polyédriques (d4 à d100, modificateurs)",
   "summary": "Lancez des dés d4 à d100 avec les règles kh/kl, des modificateurs, les probabilités exactes et l’historique de session.",
-  "description": "Lanceur de dés de JdR équitable dans le navigateur, avec l’aléatoire de Web Crypto. Lancez des d4, d6, d8, d10, d12, d20 et d100, ou une notation personnalisée comme 4d6kh3 ou 2d20kh1+5, avec des jetons par dé, des statistiques exactes de minimum, maximum et moyenne, et un historique en mémoire.",
+  "description": "Lancez des dés JdR polyédriques de d4 à d100 ou une notation comme 4d6kh3 et 2d20kh1+5. Voyez chaque dé, min, max et moyenne exacts, et l’historique.",
   "keywords": "lanceur de dés jdr rpg dnd polyédrique d4 d6 d8 d10 d12 d20 d100 avantage désavantage 4d6kh3 aléatoire",
   "steps": [
     "Cliquez sur un bouton de dé rapide (d4 à d100) pour un lancer immédiat, ou choisissez un préréglage comme 4d6kh3 ou 2d20kh1.",
     "Saisissez une expression de dés personnalisée avec des modificateurs ou des règles de conservation (par exemple 2d20kh1+5 ou 1d20+1d4-2), puis appuyez sur Lancer les dés.",
     "Consultez le total, les jetons des dés conservés et écartés, les valeurs exactes de minimum, maximum et moyenne. Copiez le résumé ou consultez jusqu’à 20 lancers récents dans l’historique de session."
   ],
-  "example": "Lancer 4d6kh3 donne [6, 4, 2, 5] : le dé le plus bas (2) est écarté, il reste 6 + 5 + 4 = 15 (minimum 3, maximum 18, moyenne exacte 12,245). Lancer 2d20kh1+5 avec [14, 7] conserve le 14 et ajoute 5, soit 19 (minimum 6, maximum 25, moyenne exacte 18,825).",
+  "example": "Lancer 4d6kh3 donne [6, 4, 2, 5] : le dé le plus bas (2) est écarté, il reste 6 + 5 + 4 = 15 (minimum 3, maximum 18, moyenne exacte 12.245). Lancer 2d20kh1+5 avec [14, 7] conserve le 14 et ajoute 5, soit 19 (minimum 6, maximum 25, moyenne exacte 18.825).",
   "faqs": [
     {
       "q": "Comment ce lanceur garantit-il des lancers équitables et sans biais ?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Mon historique de lancers est-il enregistré ou envoyé quelque part ?",
-      "a": "Non. Les 20 derniers lancers sont conservés uniquement dans la mémoire de l’onglet du navigateur et disparaissent au rechargement de la page ou après un clic sur Effacer l’historique. Rien n’est stocké dans localStorage ni envoyé sur le réseau."
+      "a": "Non. Les 20 derniers lancers sont conservés uniquement dans la mémoire de l’onglet du navigateur et disparaissent au rechargement de la page ou après un clic sur Effacer l’historique. Les lancers ne sont jamais stockés dans localStorage ni envoyés sur le réseau."
     }
   ],
   "ui": {
