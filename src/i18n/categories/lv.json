@@ -74,7 +74,7 @@
     "h1": "Drošība un privātums",
     "title": "Bezmaksas drošības un privātuma rīki pārlūkā",
     "summary": "Ģenerējiet paroles, jaucējkodus un lokālus marķierus; ievadītais netiek nosūtīts.",
-    "description": "Izveidojiet drošas paroles, aprēķiniet failu jaucējkodus un notīriet metadatus pilnībā savā ierīcē."
+    "description": "Izveidojiet drošas paroles, aprēķiniet failu jaucējkodus un pārbaudiet paroļu stiprumu. Ievadītais netiek nosūtīts, netiek saglabāts un netiek ielikts lapas adresē."
   },
   "everyday": {
     "name": "Ikdiena un dzīvesstils",

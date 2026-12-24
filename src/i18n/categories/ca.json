@@ -74,7 +74,7 @@
     "h1": "Seguretat i privadesa",
     "title": "Eines gratuïtes de seguretat i privadesa locals",
     "summary": "Genera contrasenyes, hash i testimonis locals. L'entrada que escriviu mai no s'envia, no es desa ni s'afegeix a l'adreça de la pàgina.",
-    "description": "Crea contrasenyes segures, calcula resums de fitxers i elimina metadades íntegrament al teu dispositiu."
+    "description": "Crea contrasenyes segures, calcula resums de fitxers i comprova la força de les contrasenyes. L'entrada que escriviu mai no s'envia, no es desa ni s'afegeix a l'adreça de la pàgina."
   },
   "everyday": {
     "name": "Dia a dia i estil de vida",

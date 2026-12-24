@@ -74,7 +74,7 @@
     "h1": "Sigurnost i privatnost",
     "title": "Besplatni alati za sigurnost i privatnost u pregledniku",
     "summary": "Generirajte lozinke, hash vrijednosti i lokalne tokene bez slanja unosa.",
-    "description": "Stvarajte jake lozinke, izračunavajte hash vrijednosti datoteka i uklanjajte metapodatke potpuno na vlastitom uređaju."
+    "description": "Stvarajte jake lozinke, izračunavajte hash vrijednosti datoteka i provjeravajte snagu lozinke. Uneseni tekst nikada se ne šalje, ne sprema niti stavlja u adresu stranice."
   },
   "everyday": {
     "name": "Svakodnevno i stil života",

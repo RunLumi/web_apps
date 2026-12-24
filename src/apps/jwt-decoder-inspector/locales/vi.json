@@ -14,7 +14,7 @@
   "faqs": [
     {
       "q": "Token JWT hay secret key của tôi có bị gửi lên máy chủ không?",
-      "a": "Không. Mọi thao tác giải mã Base64URL, kiểm tra claim, vẽ dòng thời gian và xác minh chữ ký bằng Web Crypto đều chạy trực tiếp trong bộ nhớ trình duyệt, không gọi mạng và không lưu vào localStorage."
+      "a": "Không. Mọi thao tác giải mã Base64URL, kiểm tra claim, vẽ dòng thời gian và xác minh chữ ký bằng Web Crypto đều chạy trực tiếp trong bộ nhớ trình duyệt. Token và khóa bí mật của bạn không bao giờ được gửi đi hoặc lưu lại."
     },
     {
       "q": "Vì sao giải mã đọc được payload vẫn chưa chứng minh token đáng tin?",
@@ -26,7 +26,7 @@
     }
   ],
   "ui": {
-    "privacyBanner": "100% ngoại tuyến — token, khóa bí mật và khóa công khai chỉ nằm trong bộ nhớ trình duyệt, không gửi mạng và không lưu trữ.",
+    "privacyBanner": "100% ngoại tuyến — token, khóa bí mật và khóa công khai chỉ nằm trong bộ nhớ trình duyệt, không bao giờ được gửi đi hoặc lưu trữ.",
     "modeLabel": "Chế độ kiểm tra",
     "tabInspect": "Giải mã & Xác minh",
     "tabBuilder": "Tạo & Ký (HS)",

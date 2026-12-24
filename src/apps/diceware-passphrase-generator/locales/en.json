@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Why does this wordlist have 1,296 words (4 dice) instead of EFF Long's 7,776 words (5 dice)?",
-      "a": "A 1,296-word list (6⁴ = 1,296) embeds cleanly inside a fast, zero-fetch offline web app while staying genuinely transparent and auditable. Each word provides exactly log₂(1,296) = 10.34 bits of entropy, compared with log₂(7,776) = 12.92 bits per word for the EFF Long list. That means 6 words here deliver 62.0 bits (~4.8 EFF Long words), 7 words deliver 72.4 bits (~5.6 EFF Long words), and 8 words deliver 82.7 bits (~6.4 EFF Long words)."
+      "a": "A 1,296-word list (6⁴ = 1,296) embeds cleanly inside a fast, self-contained offline web app while staying genuinely transparent and auditable. Each word provides exactly log₂(1,296) = 10.34 bits of entropy, compared with log₂(7,776) = 12.92 bits per word for the EFF Long list. That means 6 words here deliver 62.0 bits (~4.8 EFF Long words), 7 words deliver 72.4 bits (~5.6 EFF Long words), and 8 words deliver 82.7 bits (~6.4 EFF Long words)."
     },
     {
       "q": "What is unbiased rejection sampling and why does it matter for Diceware?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "When should I use Manual Physical Dice mode instead of computer generation?",
-      "a": "Manual mode lets you generate high-value passphrases (such as a password manager master password or disk-encryption key) without trusting any software RNG. Roll four fair 6-sided dice per word, type each 4-digit code (digits 1–6 only, e.g., 4521), and read off the corresponding word locally with zero network requests."
+      "a": "Manual mode lets you generate high-value passphrases (such as a password manager master password or disk-encryption key) without trusting any software RNG. Roll four fair 6-sided dice per word, type each 4-digit code (digits 1–6 only, e.g., 4521), and read off the corresponding word locally. Your roll codes are never sent or saved."
     }
   ],
   "ui": {

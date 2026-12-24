@@ -74,7 +74,7 @@
     "h1": "Seguridad at privacy",
     "title": "Libreng client-side na tool sa seguridad at privacy",
     "summary": "Gumawa ng password, hash at lokal na token nang hindi ipinapadala ang input sa server.",
-    "description": "Gumawa ng malalakas na password, kalkulahin ang file hash at burahin ang metadata nang buo sa iyong device."
+    "description": "Gumawa ng malalakas na password, kalkulahin ang file hash at suriin ang lakas ng password. Hindi kailanman ipinapadala, sinasave o inilalagay sa address ng pahina ang input na tina-type mo."
   },
   "everyday": {
     "name": "Pang-araw-araw at pamumuhay",

@@ -74,7 +74,7 @@
     "h1": "Sikkerhed og privatliv",
     "title": "Gratis sikkerheds- og privatlivsværktøjer lokalt",
     "summary": "Generer adgangskoder, hashes og lokale tokens. Det, du indtaster, sendes aldrig, gemmes ikke og lægges ikke i sidens adresse.",
-    "description": "Opret stærke adgangskoder, beregn filhashes og fjern metadata helt på din egen enhed."
+    "description": "Opret stærke adgangskoder, beregn filhashes og tjek adgangskodestyrke. Det, du indtaster, sendes aldrig, gemmes ikke og lægges ikke i sidens adresse."
   },
   "everyday": {
     "name": "Hverdag og livsstil",
