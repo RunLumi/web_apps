@@ -2,7 +2,7 @@
   "name": "Diakritika-Entferner",
   "title": "Akzente und diakritische Zeichen aus Text entfernen",
   "summary": "Akzente aus vietnamesischem, europäischem, kyrillischem und griechischem Text entfernen oder saubere URL-Slugs erstellen.",
-  "description": "Unicode-Diakritika entfernen, Zeichen wie đ und ł umwandeln, Ligaturen wie ß und æ auflösen oder Kyrillisch und Griechisch als ASCII oder URL-Slug romanisieren.",
+  "description": "Unicode-Diakritika entfernen, Zeichen wie đ und ł umwandeln, Ligaturen wie ß und æ auflösen, Kyrillisch und Griechisch zu ASCII oder URL-Slug romanisieren.",
   "keywords": "akzente entfernen diakritische zeichen entfernen sonderzeichen umwandeln vietnamesisch ascii romanisieren url slug unicode normalisieren",
   "steps": [
     "Mehrsprachigen Text mit bis zu 500.000 Zeichen einfügen oder eintippen.",

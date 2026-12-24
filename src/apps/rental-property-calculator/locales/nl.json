@@ -1,8 +1,8 @@
 {
   "name": "Huurpandcalculator",
-  "title": "Huurpandcalculator: cashflow, cap rate en cash-on-cash-rendement",
+  "title": "Huurpandcalculator: cashflow, cap rate en cash-on-cash",
   "summary": "Analyseer de maandelijkse cashflow, NOI, cap rate, cash-on-cash-rendement, DSCR en GRM van een huurpand.",
-  "description": "Beoordeel elke vastgoedinvestering om langdurig te verhuren in je browser. Bereken hypotheeklasten, leegstand, exploitatiekosten, NOI, cap rate, cash-on-cash-rendement en DSCR, en exporteer een CSV-overzicht.",
+  "description": "Beoordeel in je browser vastgoed om langdurig te verhuren: hypotheeklasten, leegstand, exploitatiekosten, NOI, cap rate, cash-on-cash, DSCR en CSV-export.",
   "keywords": "huurpandcalculator huurpand cashflow cap rate cash-on-cash rendement noi dscr grm vastgoedbelegging huurrendement",
   "steps": [
     "Vul de koopprijs, de eigen inbreng, de rente, de looptijd en de eenmalige kosten koper of opknapkosten in.",

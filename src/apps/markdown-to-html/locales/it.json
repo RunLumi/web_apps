@@ -2,7 +2,7 @@
   "name": "Da Markdown a HTML pulito",
   "title": "Convertire Markdown in HTML pulito e sicuro da XSS",
   "summary": "Visualizza in sicurezza l'anteprima del Markdown ed esporta HTML semantico e pulito.",
-  "description": "Scrivi o incolla Markdown, guarda l'anteprima di titoli, liste di attività, codice e tabelle GFM, poi copia o scarica HTML pulito con gli script neutralizzati.",
+  "description": "Scrivi o incolla Markdown, vedi titoli, liste di attività, blocchi di codice e tabelle GFM, poi copia o scarica HTML pulito con script neutralizzati.",
   "keywords": "convertitore markdown html anteprima sanificare gfm tabella lista di attività esportare",
   "steps": [
     "Incolla o scrivi fino a 500.000 caratteri di Markdown, con titoli, elenchi, blocchi di codice e tabelle GFM con barre verticali.",

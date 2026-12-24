@@ -1,8 +1,8 @@
 {
   "name": "Rental property calculator",
-  "title": "Rental property cash flow, cap rate & cash-on-cash calculator",
+  "title": "Rental property cash flow, cap rate, cash-on-cash calculator",
   "summary": "Analyze monthly cash flow, NOI, cap rate, cash-on-cash return, DSCR, and GRM for a rental property.",
-  "description": "Evaluate any buy-and-hold real estate deal in your browser. Model mortgage payments, vacancy, operating expenses, NOI, cap rate, cash-on-cash return, DSCR, and export a CSV breakdown.",
+  "description": "Evaluate buy-and-hold rental deals in your browser: mortgage payments, vacancy, operating costs, NOI, cap rate, cash-on-cash, DSCR. Export a CSV breakdown.",
   "keywords": "rental property calculator cash flow cap rate cash on cash return noi dscr grm real estate investment",
   "steps": [
     "Enter the purchase price, down payment, loan interest rate, term, and upfront closing or rehab costs.",

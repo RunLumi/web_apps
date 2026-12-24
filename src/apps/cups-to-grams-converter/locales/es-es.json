@@ -1,8 +1,8 @@
 {
   "name": "Tazas a gramos",
-  "title": "Conversor de tazas de EE. UU. y onzas a gramos de ingredientes",
+  "title": "Conversor de ingredientes: tazas y onzas de EE. UU. a gramos",
   "summary": "Convierte ingredientes de repostería y cocina entre tazas de EE. UU., cucharas, onzas y gramos.",
-  "description": "Convierte harina, azúcar, mantequilla, miel y otros 18 ingredientes básicos de cocina entre tazas estadounidenses, cucharadas, cucharaditas, onzas líquidas, mililitros, gramos, kilogramos, onzas y libras con la densidad específica de cada ingrediente.",
+  "description": "Convierte harina, azúcar, mantequilla, miel y 18 básicos más entre tazas americanas, cucharadas, cucharaditas, fl oz, mL, g, kg, oz y lb según su densidad.",
   "keywords": "tazas a gramos conversor repostería harina azúcar mantequilla onzas a gramos ml cucharadas cucharaditas",
   "steps": [
     "Elige el ingrediente de repostería o cocina de la lista.",

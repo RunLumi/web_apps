@@ -2,7 +2,7 @@
   "name": "Ombra del testo CSS ed effetto neon",
   "title": "Generatore text-shadow CSS ed effetto neon con anteprima",
   "summary": "Sovrapponi ombre del testo o effetti neon in CSS e copia la regola.",
-  "description": "Crea ombre del testo ed effetti neon in CSS a più livelli con anteprima in tempo reale. Regola scostamenti, sfocatura, opacità e colori, poi copia CSS o link.",
+  "description": "Crea ombre del testo ed effetti neon CSS multilivello con anteprima dal vivo. Regola scostamenti, sfocatura, opacità, colori o preset. Copia CSS o link.",
   "keywords": "css text-shadow ombra testo effetto neon generatore tipografia livelli design",
   "steps": [
     "Scegli un preset (Morbido, Bagliore neon, Retrò netto o Estrusione 3D) oppure modifica il testo di anteprima e i colori.",

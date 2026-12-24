@@ -2,7 +2,7 @@
   "name": "Cups to grams",
   "title": "US cups and ounces to metric grams ingredient converter",
   "summary": "Convert baking and cooking ingredients between US cups, spoons, ounces, and grams.",
-  "description": "Convert flour, sugar, butter, honey, and 18 more kitchen staples between US cups, tablespoons, teaspoons, fluid ounces, milliliters, grams, kilograms, ounces, and pounds using ingredient-specific density.",
+  "description": "Convert flour, sugar, butter, honey and 18 more staples between US cups, tablespoons, teaspoons, fl oz, mL, g, kg, oz and lb by ingredient density.",
   "keywords": "cups to grams converter baking flour sugar butter ounces to grams ml tablespoons teaspoons",
   "steps": [
     "Choose your baking or cooking ingredient from the list.",

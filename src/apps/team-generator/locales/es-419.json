@@ -2,7 +2,7 @@
   "name": "Equipos al azar",
   "title": "Generador de equipos aleatorios para clases y grupos",
   "summary": "Mezcla una lista de nombres y repártelos en grupos parejos.",
-  "description": "Pega tu lista de participantes y elige cuántos equipos necesitas. Mezcla en tu dispositivo, revisa el tamaño de cada grupo y copia el resultado sin guardar nombres.",
+  "description": "Pega tu lista y elige cuántos equipos necesitas. Mezcla en tu dispositivo, revisa el tamaño de cada grupo y copia el resultado sin guardar nombres.",
   "keywords": "generador de equipos aleatorios al azar armar grupos personas sortear dividir mezclar clase estudiantes deportes",
   "steps": [
     "Escribe una persona por línea. Usa etiquetas distintas para quienes tengan el mismo nombre.",

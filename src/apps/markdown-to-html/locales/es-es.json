@@ -1,8 +1,8 @@
 {
   "name": "Markdown a HTML limpio",
-  "title": "Convierte Markdown a HTML limpio y seguro frente a XSS en tu navegador",
+  "title": "Markdown a HTML limpio y seguro ante XSS en tu navegador",
   "summary": "Previsualiza el Markdown con seguridad y exporta HTML semántico y limpio.",
-  "description": "Escribe o pega Markdown para previsualizar encabezados, listas de tareas, bloques de código y tablas GFM ya renderizados, y luego copia o descarga HTML limpio con los scripts escapados.",
+  "description": "Escribe o pega Markdown, previsualiza encabezados, listas de tareas, bloques de código y tablas GFM, y copia o descarga HTML limpio con scripts escapados.",
   "keywords": "markdown html convertidor previsualizador sanitizar gfm tabla lista de tareas exportar",
   "steps": [
     "Pega o escribe Markdown de hasta 500.000 caracteres, con encabezados, listas, bloques de código y tablas GFM con barras verticales.",

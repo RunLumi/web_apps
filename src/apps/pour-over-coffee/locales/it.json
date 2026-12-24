@@ -1,8 +1,8 @@
 {
   "name": "Caffè pour-over",
-  "title": "Calcolatore del rapporto per il caffè pour-over e timer di estrazione",
+  "title": "Calcolatore rapporto caffè pour-over e timer di estrazione",
   "summary": "Calcola l'acqua in peso e il tempo di ogni versamento.",
-  "description": "Imposta la dose di caffè e il rapporto con l'acqua per ottenere una ricetta in quattro versamenti. Segui le letture cumulative della bilancia con un timer di estrazione di tre minuti.",
+  "description": "Imposta dose e rapporto acqua-caffè per una ricetta in quattro versamenti. Segui i pesi cumulativi sulla bilancia con un timer di estrazione di tre minuti.",
   "keywords": "timer pour over v60 filtro caffè estrazione grammi bloom rapporto ricetta",
   "steps": [
     "Pesa il caffè macinato a secco e inserisci la dose in grammi.",

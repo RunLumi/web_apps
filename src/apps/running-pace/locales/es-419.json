@@ -2,7 +2,7 @@
   "name": "Ritmo de carrera",
   "title": "Calculadora de ritmo para correr y parciales de carrera",
   "summary": "Convertir una meta de tiempo en parciales por kilómetro o por milla.",
-  "description": "Calcular el ritmo constante necesario para un tiempo de carrera. Planear cada kilómetro o milla, incluso un último parcial incompleto, y descargar la tabla.",
+  "description": "Calcula el ritmo constante necesario para un tiempo de carrera. Planea cada kilómetro o milla, con el último parcial incompleto, y descarga la tabla.",
   "keywords": "calculadora de ritmo para correr carrera 5k 10k medio maratón millas km tiempo tabla de parciales",
   "steps": [
     "Elegir una distancia de carrera o ingresar una distancia personalizada.",

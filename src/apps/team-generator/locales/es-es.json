@@ -2,7 +2,7 @@
   "name": "Equipos aleatorios",
   "title": "Hacer equipos al azar para clases y grupos",
   "summary": "Baraja una lista de nombres y forma grupos equilibrados.",
-  "description": "Pega el listado e indica cuántos equipos quieres. Barájalo en tu propio dispositivo, comprueba cuántas personas hay en cada grupo y copia el reparto sin almacenar nombres.",
+  "description": "Pega el listado e indica cuántos equipos quieres. Barájalo en tu dispositivo, comprueba el tamaño de cada grupo y copia el reparto sin almacenar nombres.",
   "keywords": "hacer equipos al azar generador aleatorio de grupos personas sorteo repartir barajar clase alumnos deporte",
   "steps": [
     "Introduce una persona en cada línea. Si dos se llaman igual, añade algo que las distinga.",

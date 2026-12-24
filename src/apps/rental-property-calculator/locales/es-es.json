@@ -1,6 +1,6 @@
 {
   "name": "Calculadora de inmuebles en alquiler",
-  "title": "Calculadora de rentabilidad de alquiler: cash flow y cap rate",
+  "title": "Calculadora de alquiler: cash flow, cap rate y cash-on-cash",
   "summary": "Analiza el flujo de caja mensual, NOI, cap rate, rentabilidad cash-on-cash, DSCR y GRM de un inmueble en alquiler.",
   "description": "Evalúa en el navegador una inversión para alquilar: hipoteca, desocupación, gastos operativos, NOI, cap rate, cash-on-cash, DSCR y desglose en CSV.",
   "keywords": "calculadora rentabilidad alquiler vivienda flujo de caja cap rate rentabilidad cash on cash noi dscr grm inversión inmobiliaria",

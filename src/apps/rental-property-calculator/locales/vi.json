@@ -1,8 +1,8 @@
 {
   "name": "Tính dòng tiền bất động sản cho thuê",
-  "title": "Tính dòng tiền, Cap Rate và Cash-on-Cash bất động sản cho thuê",
+  "title": "Tính dòng tiền, Cap Rate, Cash-on-Cash nhà cho thuê",
   "summary": "Phân tích dòng tiền hàng tháng, NOI, Cap Rate, tỷ suất sinh lời trên vốn tự có, DSCR và GRM.",
-  "description": "Đánh giá hiệu quả đầu tư bất động sản cho thuê ngay trên trình duyệt. Tính tiền trả góp, tỷ lệ trống phòng, chi phí vận hành, NOI, Cap Rate, Cash-on-Cash, DSCR và xuất bảng CSV.",
+  "description": "Đánh giá đầu tư bất động sản cho thuê ngay trên trình duyệt: trả góp, tỷ lệ trống phòng, chi phí vận hành, NOI, Cap Rate, Cash-on-Cash, DSCR, xuất CSV.",
   "keywords": "bất động sản cho thuê dòng tiền cap rate cash on cash noi dscr grm tính lãi vay đầu tư nhà đất",
   "steps": [
     "Nhập giá mua, tỷ lệ trả trước, lãi suất, kỳ hạn vay cùng chi phí sang tên và sửa chữa ban đầu.",
