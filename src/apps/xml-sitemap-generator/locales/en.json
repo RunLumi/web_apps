@@ -31,7 +31,7 @@
     "loadSample": "Load sample",
     "uploadFile": "Upload .txt / .csv",
     "clearInput": "Clear",
-    "privacyNotice": "100% local in your browser: no network requests, no storage, and no URLs leave your device.",
+    "privacyNotice": "Processed in your browser. Your URL list is never sent or stored by this tool.",
     "diagnosticsHeading": "Normalization & Validation Diagnostics",
     "emptyPrompt": "Paste one or more URLs or load the sample to generate your XML sitemap.",
     "noDiagnostics": "All URLs passed cleanly with no errors, duplicates, or normalization changes.",

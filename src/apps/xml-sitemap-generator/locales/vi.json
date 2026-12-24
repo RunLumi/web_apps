@@ -31,7 +31,7 @@
     "loadSample": "Tải mẫu",
     "uploadFile": "Tải lên .txt / .csv",
     "clearInput": "Xóa",
-    "privacyNotice": "Xử lý 100% cục bộ trên trình duyệt: không gửi mạng, không lưu trữ và không có URL nào rời khỏi thiết bị của bạn.",
+    "privacyNotice": "Xử lý ngay trên trình duyệt của bạn. Danh sách URL của bạn không bao giờ được công cụ này gửi đi hoặc lưu lại.",
     "diagnosticsHeading": "Chẩn đoán chuẩn hóa & kiểm tra",
     "emptyPrompt": "Dán một hoặc nhiều URL hoặc bấm Tải mẫu để tạo XML sitemap.",
     "noDiagnostics": "Tất cả URL đều hợp lệ, không có lỗi, trùng lặp hay thay đổi chuẩn hóa nào.",

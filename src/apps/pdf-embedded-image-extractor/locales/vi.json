@@ -22,13 +22,13 @@
     },
     {
       "q": "File PDF của tôi có bị gửi lên máy chủ hay dùng thư viện bên ngoài không?",
-      "a": "Không. Toàn bộ bộ quét nhị phân PDF, bộ mã hóa PNG và bộ đóng gói ZIP thuần TypeScript chạy hoàn toàn trong tab trình duyệt bằng API gốc DecompressionStream. Dữ liệu không rời khỏi thiết bị, không gọi mạng và không lưu vào bộ nhớ trình duyệt."
+      "a": "Không. Toàn bộ bộ quét nhị phân PDF, bộ mã hóa PNG và bộ đóng gói ZIP thuần TypeScript chạy trong tab trình duyệt bằng API gốc DecompressionStream. Tệp PDF của bạn không bao giờ được công cụ này gửi đi hoặc lưu lại."
     }
   ],
   "ui": {
     "sourceSectionTitle": "File PDF nguồn",
     "uploadLabel": "Chọn hoặc kéo thả file PDF để quét ảnh nhúng",
-    "dropHint": "Xử lý nhị phân 100% cục bộ — không tải lên, giữ nguyên byte gốc JPEG/JP2.",
+    "dropHint": "Trích xuất chạy trong trình duyệt của bạn. Tệp PDF không bao giờ được gửi đi hoặc lưu lại, và ảnh JPEG/JP2 giữ nguyên byte gốc.",
     "chooseFile": "Chọn file PDF",
     "scanningPdf": "Đang quét PDF…",
     "loadSampleBtn": "Tải PDF mẫu có sẵn ảnh",

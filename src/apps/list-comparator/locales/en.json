@@ -21,7 +21,7 @@
     },
     {
       "q": "Are my lists uploaded or saved anywhere?",
-      "a": "No. Every parsing, comparison, sorting, and CSV export step runs entirely inside your browser memory with no network requests or browser storage, so sensitive email lists, customer IDs, or SKU catalogs stay private."
+      "a": "No. Every parsing, comparison, sorting, and CSV export step runs inside your browser memory. Your lists are never sent or stored by this tool, so sensitive email lists, customer IDs, or SKU catalogs stay private."
     }
   ],
   "ui": {

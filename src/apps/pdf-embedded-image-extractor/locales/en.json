@@ -22,13 +22,13 @@
     },
     {
       "q": "Does this tool upload my PDF or rely on external libraries?",
-      "a": "No. A pure TypeScript binary PDF scanner, PNG encoder, and stored ZIP builder run completely inside your browser tab using the native DecompressionStream API for zlib inflation. Your documents never leave your device, and no network calls or browser storage are used."
+      "a": "No. A pure TypeScript binary PDF scanner, PNG encoder, and stored ZIP builder run inside your browser tab using the native DecompressionStream API for zlib inflation. Your PDF is never sent or stored by this tool."
     }
   ],
   "ui": {
     "sourceSectionTitle": "Source PDF",
     "uploadLabel": "Select or drop a PDF file to scan for images",
-    "dropHint": "100% local binary extraction — zero uploads, zero re-encoding loss for JPEG/JP2.",
+    "dropHint": "Extraction runs in your browser. Your PDF is never sent or stored, and JPEG/JP2 images have zero re-encoding loss.",
     "chooseFile": "Choose PDF",
     "scanningPdf": "Scanning PDF…",
     "loadSampleBtn": "Load Sample PDF with Images",
