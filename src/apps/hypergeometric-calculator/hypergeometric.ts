@@ -137,8 +137,8 @@ export function bigIntRatioToNumber(numerator: bigint, denominator: bigint): num
   const quotient = (shiftedNumerator + denominator / 2n) / denominator;
   const value = Number(quotient) * Math.pow(2, -shift);
 
-  if (!Number.isFinite(value)) return 1;
-  return Math.min(1, Math.max(0, value));
+  // numerator < denominator here, so the result must never round up to a certain 1.
+  return Math.min(1 - Number.EPSILON / 2, Math.max(0, value));
 }
 
 /**
@@ -386,14 +386,31 @@ export function countMatchingCards(cards: readonly string[], query: string): num
 }
 
 /**
- * Formats a probability (0..1) as a localized percentage string.
+ * Formats a probability (0..1) as a localized percentage string. A possible but
+ * uncertain outcome is never shown as 0% or 100%: it becomes "<0.01%" or ">99.99%".
  */
 export function formatPercent(probability: number, lang: string, digits = 2): string {
-  return new Intl.NumberFormat(lang, {
+  const formatter = new Intl.NumberFormat(lang, {
     style: 'percent',
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
-  }).format(probability);
+  });
+  const text = formatter.format(probability);
+  const step = 10 ** -(digits + 2);
+  if (probability > 0 && text === formatter.format(0)) return `<${formatter.format(step)}`;
+  if (probability < 1 && text === formatter.format(1)) return `>${formatter.format(1 - step)}`;
+  return text;
+}
+
+/**
+ * Index of the tab that an arrow, Home or End key moves to, or null for other keys.
+ */
+export function nextTabIndex(key: string, current: number, count: number, rtl = false): number | null {
+  if (key === 'Home') return 0;
+  if (key === 'End') return count - 1;
+  if (key !== 'ArrowLeft' && key !== 'ArrowRight') return null;
+  const step = (key === 'ArrowRight') !== rtl ? 1 : -1;
+  return (current + step + count) % count;
 }
 
 /**

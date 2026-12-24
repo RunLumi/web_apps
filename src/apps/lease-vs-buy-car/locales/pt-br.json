@@ -113,7 +113,7 @@
     "err_loanTermRange": "O prazo do financiamento deve ser um número inteiro de 12 a 120 meses.",
     "err_resaleValueRange": "O valor de revenda deve ficar entre 0 e o preço do carro.",
     "err_leaseTermRange": "O prazo do leasing deve ser um número inteiro de 12 a 84 meses.",
-    "err_moneyFactorRange": "O money factor deve ficar entre 0 e 0,05 (0% a 120% ao ano).",
+    "err_moneyFactorRange": "O money factor deve ficar entre 0 e 0,05 (0% a 120% ao ano). Informe como decimal, por exemplo 0,0025 (6% ao ano); um “2,5” na proposta geralmente significa 0,0025.",
     "err_leaseAprRange": "A taxa anual do leasing deve ficar entre 0% e 120%.",
     "err_leaseResidualRange": "O valor residual do leasing deve ficar entre 10% e 95%.",
     "err_leaseFeesRange": "As tarifas do leasing devem ficar entre 0 e 50.000.",

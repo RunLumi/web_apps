@@ -113,7 +113,7 @@
     "err_loanTermRange": "La durée du crédit doit être un nombre entier de 12 à 120 mois.",
     "err_resaleValueRange": "La valeur de revente doit être comprise entre 0 et le prix du véhicule.",
     "err_leaseTermRange": "La durée du leasing doit être un nombre entier de 12 à 84 mois.",
-    "err_moneyFactorRange": "Le money factor doit être compris entre 0 et 0,05 (0 % à 120 % de taux annuel).",
+    "err_moneyFactorRange": "Le money factor doit être compris entre 0 et 0,05 (0 % à 120 % de taux annuel). Saisissez-le sous forme décimale, par exemple 0,0025 (6 % de taux annuel) ; un « 2,5 » indiqué sur une offre signifie généralement 0,0025.",
     "err_leaseAprRange": "Le taux annuel du leasing doit être compris entre 0 % et 120 %.",
     "err_leaseResidualRange": "La valeur résiduelle du leasing doit être comprise entre 10 % et 95 %.",
     "err_leaseFeesRange": "Les frais du leasing doivent être compris entre 0 et 50 000.",

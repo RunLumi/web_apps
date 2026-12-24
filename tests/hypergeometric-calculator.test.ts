@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   DECK_PRESETS,
   MAX_DECK_SIZE,
@@ -8,6 +9,8 @@ import {
   combinations,
   countMatchingCards,
   drawHand,
+  formatPercent,
+  nextTabIndex,
   parseDeckText,
   parseStrictInteger,
   shuffleDeck,
@@ -304,5 +307,56 @@ describe('parseDeckText and Fisher-Yates shuffler', () => {
     const emptyDraw = drawHand([], 0, createSeededRng(123));
     assert.equal(emptyDraw.ok, false);
     if (!emptyDraw.ok) assert.equal(emptyDraw.error, 'EMPTY_DECK');
+  });
+});
+
+describe('percentages of near-impossible and near-certain outcomes', () => {
+  it('never shows a possible outcome as 0% or an uncertain one as 100%', () => {
+    const res = calculateHypergeometric({ N: 500, K: 250, n: 250, k: 1 });
+    assert.equal(res.ok, true);
+    if (!res.ok) return;
+    assert.ok(res.data.exact > 0);
+    assert.ok(res.data.atLeast < 1);
+    assert.equal(formatPercent(res.data.exact, 'en'), '<0.01%');
+    assert.equal(formatPercent(res.data.atLeast, 'en'), '>99.99%');
+    assert.match(formatPercent(res.data.exact, 'de'), /^<0,01\s%$/);
+  });
+
+  it('keeps certain, impossible and boundary values unchanged', () => {
+    assert.equal(formatPercent(0, 'en'), '0.00%');
+    assert.equal(formatPercent(1, 'en'), '100.00%');
+    assert.equal(formatPercent(0.0001, 'en'), '0.01%');
+    assert.equal(formatPercent(0.9999, 'en'), '99.99%');
+    assert.equal(formatPercent(0.00004, 'en'), '<0.01%');
+    assert.equal(formatPercent(0.99996, 'en'), '>99.99%');
+    assert.equal(bigIntRatioToNumber(10n ** 40n - 1n, 10n ** 40n) < 1, true);
+  });
+});
+
+describe('tab keyboard navigation', () => {
+  it('moves with arrows, Home and End, wrapping at both ends', () => {
+    assert.equal(nextTabIndex('ArrowRight', 0, 2), 1);
+    assert.equal(nextTabIndex('ArrowRight', 1, 2), 0);
+    assert.equal(nextTabIndex('ArrowLeft', 0, 2), 1);
+    assert.equal(nextTabIndex('Home', 1, 2), 0);
+    assert.equal(nextTabIndex('End', 0, 2), 1);
+  });
+
+  it('mirrors arrows in right-to-left text and ignores other keys', () => {
+    assert.equal(nextTabIndex('ArrowLeft', 0, 3, true), 1);
+    assert.equal(nextTabIndex('ArrowRight', 0, 3, true), 2);
+    assert.equal(nextTabIndex('Tab', 0, 2), null);
+    assert.equal(nextTabIndex('a', 1, 2), null);
+  });
+
+  it('leaves Alt, Ctrl and Cmd arrow shortcuts to the browser (Alt+Left is Back)', () => {
+    const app = readFileSync(
+      new URL('../src/apps/hypergeometric-calculator/App.tsx', import.meta.url),
+      'utf8',
+    );
+    assert.match(
+      app,
+      /if\s*\(\s*event\.altKey\s*\|\|\s*event\.ctrlKey\s*\|\|\s*event\.metaKey\s*\)\s*return;/,
+    );
   });
 });

@@ -1,8 +1,8 @@
 {
   "name": "Card Shuffler & Hypergeometric Calculator",
-  "title": "Hypergeometric calculator & card deck shuffler (MTG, TCG, poker)",
+  "title": "Hypergeometric calculator & deck shuffler (MTG, TCG, poker)",
   "summary": "Calculate exact draw probabilities without replacement and shuffle custom card decks with Fisher-Yates.",
-  "description": "Free offline hypergeometric probability calculator and Fisher-Yates card deck shuffler. Compute exact P(X = k), P(X ≥ k), P(X ≤ k), mean, variance, and full draw distributions for 52-card poker decks, Magic: The Gathering, Commander, and custom TCG lists using exact BigInt combinations.",
+  "description": "Exact hypergeometric draw odds and a Fisher-Yates card deck shuffler for 52-card poker decks, Magic: The Gathering, Commander and custom TCG lists.",
   "keywords": "hypergeometric calculator card shuffler deck probability mtg opening hand poker outs commander tcg fisher yates draw odds without replacement",
   "steps": [
     "Pick a preset (Standard Aces, Poker flush draw, MTG lands, or Commander Sol Ring) or enter deck size N, target copies K, cards drawn n, and desired hits k.",

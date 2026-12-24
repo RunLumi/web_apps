@@ -36,7 +36,7 @@
     "dedupe": "Remove duplicate URLs",
     "stripWww": "Strip www. prefix",
     "stripTracking": "Strip UTM / tracking params",
-    "safetyNote": "Extracted URLs are displayed strictly as plain text (never clickable) and never leave your browser.",
+    "safetyNote": "Extracted URLs are displayed strictly as plain text (never clickable). The input is never sent, saved or put in the page address.",
     "outputHeading": "Extracted output",
     "outputModeLabel": "Output format",
     "modeUrls": "URLs",

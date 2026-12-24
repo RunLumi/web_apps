@@ -1,0 +1,57 @@
+{
+  "name": "网址与域名提取器",
+  "title": "网址提取工具：从文本、HTML 或 Markdown 提取链接和域名",
+  "summary": "从粘贴的文本中提取 HTTP、HTTPS、FTP 和 www 链接，去掉末尾标点，删除跟踪参数，并导出为纯文本、Markdown 或 CSV。",
+  "description": "粘贴文本、日志、HTML 或 Markdown，提取网址和域名，去除重复项和 UTM 参数，再以列表、Markdown 或 CSV 格式复制或下载。",
+  "keywords": "从文本提取网址 批量提取链接 域名提取工具 删除UTM参数 网址列表转CSV 链接解析",
+  "steps": [
+    "将原始文本、服务器日志、HTML 片段或 Markdown 文档（最多 500,000 个字符）粘贴到输入框中。",
+    "设置去重、去除 www.、删除 UTM 与跟踪参数以及排序方式，整理提取出的链接。",
+    "在网址、域名、Markdown、CSV 输出格式之间切换，查看域名出现次数表，然后复制或下载结果。"
+  ],
+  "example": "内置的 4 行示例共出现 5 次网址（包括一个不带协议的 www.example.com 链接、括号内的重复项、末尾标点、括号成对的维基百科网址以及 UTM 查询参数）。默认去重后得到 3 个域名（developer.mozilla.org、en.wikipedia.org、www.example.com）下的 4 个唯一网址。启用“删除 UTM 和跟踪参数”后，两个 MDN 链接合并，唯一网址变为 3 个。",
+  "faqs": [
+    {
+      "q": "末尾标点和维基百科式的括号如何处理？",
+      "a": "网址末尾的句号、逗号、分号、冒号、感叹号、问号和引号会自动去掉。右圆括号、右方括号和右花括号仅在网址中没有对应的左括号时才会删除，因此 https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) 这样的链接即使写在 Markdown 或括号里也能保持完整。遇到日文和中文中的全角标点（如 。 、 或 」），链接也会在此处结束。"
+    },
+    {
+      "q": "启用删除后，会移除哪些 UTM 和跟踪参数？",
+      "a": "所有以 utm_ 开头的参数（如 utm_source、utm_medium、utm_campaign、utm_term 和 utm_content），以及常见的广告点击标识 fbclid、gclid、gclsrc、dclid、msclkid、yclid、mc_cid、mc_eid 和 igshid 都会被删除。plan=pro 或 page=2 这类功能性参数会保留。"
+    },
+    {
+      "q": "我粘贴的日志或提取出的网址会被上传，或变成可点击链接吗？",
+      "a": "不会。文本在你的浏览器中处理，输入和输出都不会被发送、保存，也不会写入页面地址。为避免误点可疑网址或钓鱼网址，提取出的网址始终只以纯文本显示，不会做成链接。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "输入文本",
+    "clear": "清空",
+    "loadSample": "载入示例",
+    "placeholder": "粘贴包含网址的文本、日志、Markdown 或 HTML…",
+    "sortLabel": "排序方式",
+    "sortOriginal": "按出现顺序",
+    "sortAlpha": "按字母顺序（A → Z）",
+    "sortDomain": "按域名分组（A → Z）",
+    "dedupe": "去除重复网址",
+    "stripWww": "去除 www. 前缀",
+    "stripTracking": "删除 UTM 和跟踪参数",
+    "safetyNote": "提取出的网址仅以纯文本显示（不可点击），你输入的内容不会被发送、保存或写入页面地址。",
+    "outputHeading": "提取结果",
+    "outputModeLabel": "输出格式",
+    "modeUrls": "网址",
+    "modeDomains": "域名",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "个链接（总计）",
+    "statUniqueUrls": "个唯一网址",
+    "statUniqueDomains": "个唯一域名",
+    "emptyPrompt": "粘贴包含网址的文本，或载入示例，即可提取链接和域名。",
+    "noUrlsFound": "输入文本中没有找到有效的 HTTP、HTTPS、FTP 或 www. 网址。",
+    "errorLimit": "输入内容超过 500,000 个字符的上限，请删减后重试。",
+    "domainTableHeading": "域名明细",
+    "colDomain": "域名",
+    "colTotalLinks": "链接总数",
+    "colUniqueUrls": "唯一网址数"
+  }
+}

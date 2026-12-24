@@ -113,7 +113,7 @@
     "err_loanTermRange": "La durata del finanziamento deve essere un numero intero da 12 a 120 mesi.",
     "err_resaleValueRange": "Il valore di rivendita deve essere compreso tra 0 e il prezzo dell’auto.",
     "err_leaseTermRange": "La durata del leasing deve essere un numero intero da 12 a 84 mesi.",
-    "err_moneyFactorRange": "Il money factor deve essere compreso tra 0 e 0,05 (TAN da 0% a 120%).",
+    "err_moneyFactorRange": "Il money factor deve essere compreso tra 0 e 0,05 (TAN da 0% a 120%). Inseriscilo come decimale, ad esempio 0,0025 (TAN 6%); un «2,5» nel preventivo di solito significa 0,0025.",
     "err_leaseAprRange": "Il TAN del leasing deve essere compreso tra 0% e 120%.",
     "err_leaseResidualRange": "Il valore residuo del leasing deve essere compreso tra 10% e 95%.",
     "err_leaseFeesRange": "Le spese del leasing devono essere comprese tra 0 e 50.000.",

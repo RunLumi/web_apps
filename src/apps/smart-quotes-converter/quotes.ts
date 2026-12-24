@@ -32,7 +32,8 @@ const utf8Encoder = new TextEncoder();
 
 const SMART_DOUBLE_RE = /[\u201C\u201D\u201E\u201F\u00AB\u00BB]/g;
 const SMART_SINGLE_RE = /[\u2018\u2019\u201A\u201B\u2039\u203A]/g;
-const DASH_RE = /[\u2013\u2014]/g;
+// Hyphen, non-breaking hyphen, figure, en, em and horizontal bar; not the minus sign (U+2212).
+const DASH_RE = /[\u2010-\u2015]/g;
 const ELLIPSIS_RE = /\u2026/g;
 const EXOTIC_SPACE_RE = /[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g;
 
@@ -141,7 +142,7 @@ function straightenText(input: string, options: Required<QuoteOptions>): QuoteRe
   if (options.convertDashes) {
     output = output.replace(DASH_RE, (ch) => {
       counts.dashes += 1;
-      return ch === '\u2014' ? '--' : '-';
+      return ch === '\u2014' || ch === '\u2015' ? '--' : '-';
     });
   }
 

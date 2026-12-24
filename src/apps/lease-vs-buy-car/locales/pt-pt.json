@@ -113,7 +113,7 @@
     "err_loanTermRange": "O prazo do crédito tem de ser um número inteiro entre 12 e 120 meses.",
     "err_resaleValueRange": "O valor de revenda tem de estar entre 0 e o preço do automóvel.",
     "err_leaseTermRange": "O prazo do leasing tem de ser um número inteiro entre 12 e 84 meses.",
-    "err_moneyFactorRange": "O money factor tem de estar entre 0 e 0,05 (TAN de 0% a 120%).",
+    "err_moneyFactorRange": "O money factor tem de estar entre 0 e 0,05 (TAN de 0% a 120%). Introduza-o como número decimal, por exemplo 0,0025 (TAN de 6%); um «2,5» na proposta costuma significar 0,0025.",
     "err_leaseAprRange": "A TAN do leasing tem de estar entre 0% e 120%.",
     "err_leaseResidualRange": "O valor residual do leasing tem de estar entre 10% e 95%.",
     "err_leaseFeesRange": "As comissões do leasing têm de estar entre 0 e 50 000.",

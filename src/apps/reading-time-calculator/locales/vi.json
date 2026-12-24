@@ -1,8 +1,8 @@
 {
   "name": "Ước tính thời gian đọc & nói",
-  "title": "Tính thời gian đọc thầm, thời lượng thuyết trình và ngân sách từ ngay trên trình duyệt",
+  "title": "Tính thời gian đọc và thuyết trình theo số từ",
   "summary": "Ước tính nhanh thời gian đọc và thời lượng nói từ văn bản hoặc số từ kèm thanh trượt WPM tùy chỉnh.",
-  "description": "Dán bài viết, kịch bản podcast hoặc bài phát biểu—hoặc nhập thẳng số từ—để tính thời gian đọc thầm, thời lượng nói theo tốc độ WPM và số từ cần thêm/bớt cho mốc thời gian mục tiêu.",
+  "description": "Dán bài viết, kịch bản hoặc nhập số từ để ước tính thời gian đọc thầm, thời lượng nói theo WPM và số từ cần thêm bớt cho mốc thời gian mục tiêu.",
   "keywords": "thoi gian doc thoi gian noi tinh wpm kich ban thuyet trinh podcast so tu muc tieu",
   "steps": [
     "Chọn Dán văn bản để phân tích bản nháp (tối đa 500.000 ký tự) hoặc Theo số từ để ước tính trực tiếp từ con số có sẵn.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Công cụ đếm theo từ có dấu cách hay theo ký tự CJK?",
-      "a": "Bộ đếm này tách từ theo chuẩn Unicode nên hỗ trợ tốt tiếng Việt có dấu, tiếng Anh và các ngôn ngữ dùng chữ La-tinh. Với các hệ chữ không dùng khoảng trắng để tách từ như tiếng Trung, tiếng Nhật hoặc tiếng Thái, thời lượng thường được tính theo số ký tự mỗi phút thay vì số từ."
+      "a": "Công cụ tách từ theo khoảng trắng và dấu câu nên dùng được với tiếng Việt có dấu, tiếng Anh và các ngôn ngữ dùng chữ La-tinh. Tiếng Trung, tiếng Nhật và tiếng Thái không đặt khoảng trắng giữa các từ, vì vậy cả một đoạn chữ liền nhau chỉ được tính là một từ và thời gian ước tính sẽ ngắn hơn thực tế rất nhiều. Với các hệ chữ này, hãy tính theo số ký tự mỗi phút: kết quả ở chế độ dán văn bản có hiển thị số ký tự không tính dấu cách."
     }
   ],
   "ui": {
@@ -84,7 +84,7 @@
     "paceSpeakingDeliberate": "Chậm rãi / Keynote",
     "paceSpeakingPresentation": "Thuyết trình / Podcast",
     "paceSpeakingConversational": "Trò chuyện tự nhiên",
-    "paceSpeakingFast": "Nhanh / Đọc lướt lời",
+    "paceSpeakingFast": "Nhanh",
     "durHourCompact": "g",
     "durMinCompact": "p",
     "durSecCompact": "s",
