@@ -73,7 +73,7 @@
     "name": "Bảo mật và riêng tư",
     "h1": "Bảo mật và riêng tư",
     "title": "Công cụ bảo mật và quyền riêng tư chạy trên máy",
-    "summary": "Tạo mật khẩu, mã băm và mã thông báo mà không gửi yêu cầu mạng.",
+    "summary": "Tạo mật khẩu, mã băm và mã thông báo. Dữ liệu bạn nhập không bao giờ được gửi đi, lưu lại hoặc thêm vào URL của trang.",
     "description": "Tạo mật khẩu mạnh, tính mã băm tệp và xóa siêu dữ liệu hoàn toàn trên thiết bị của bạn."
   },
   "everyday": {

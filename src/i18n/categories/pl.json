@@ -73,7 +73,7 @@
     "name": "Bezpieczeństwo i prywatność",
     "h1": "Bezpieczeństwo i prywatność",
     "title": "Darmowe lokalne narzędzia bezpieczeństwa i prywatności",
-    "summary": "Generuj hasła, skróty i lokalne tokeny bez żadnych żądań sieciowych.",
+    "summary": "Generuj hasła, skróty i lokalne tokeny. Wpisane dane nigdy nie są wysyłane, zapisywane ani dodawane do adresu URL strony.",
     "description": "Twórz silne hasła, obliczaj sumy kontrolne plików i usuwaj metadane całkowicie na własnym urządzeniu."
   },
   "everyday": {

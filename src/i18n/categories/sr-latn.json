@@ -73,7 +73,7 @@
     "name": "Bezbednost i privatnost",
     "h1": "Bezbednost i privatnost",
     "title": "Generator lozinki i lokalni alati za bezbednost",
-    "summary": "Pravite jake lozinke, heš vrednosti i tokene lokalno bez mrežnih zahteva.",
+    "summary": "Pravite jake lozinke, heš vrednosti i lokalne tokene. Vaš unos se nikada ne šalje, ne čuva niti dodaje u URL stranice.",
     "description": "Kreirajte sigurne lozinke, izračunavajte heševe fajlova i uklanjajte metapodatke isključivo na svom uređaju."
   },
   "everyday": {

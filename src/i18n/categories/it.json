@@ -73,7 +73,7 @@
     "name": "Sicurezza e privacy",
     "h1": "Sicurezza e privacy",
     "title": "Strumenti gratuiti di sicurezza e privacy lato client",
-    "summary": "Genera password, hash e token locali senza richieste di rete.",
+    "summary": "Genera password, hash e token locali. L'input non viene mai inviato, salvato o aggiunto all'URL della pagina.",
     "description": "Crea password robuste, calcola gli hash dei file e rimuovi i metadati interamente sul tuo dispositivo."
   },
   "everyday": {
