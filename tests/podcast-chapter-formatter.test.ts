@@ -266,3 +266,39 @@ describe('podcast-chapter-formatter', () => {
     }
   });
 });
+
+describe('podcast-chapter-formatter CJK input punctuation', () => {
+  const read = (input: string) => {
+    const result = processChapters(input);
+    assert.deepEqual(result.parseIssues, []);
+    return result.chapters.map((c) => [c.startTime, c.title]);
+  };
+
+  it('reads full-width colons in timestamps and as separators', () => {
+    assert.deepEqual(read('00：00 开场\n02：15：主要话题\n问答：05：30\n01：02：03 尾声'), [
+      [0, '开场'],
+      [135, '主要话题'],
+      [330, '问答'],
+      [3723, '尾声'],
+    ]);
+    assert.equal(parseDurationInput('42：30'), 2550);
+    assert.equal(parseDurationInput('42：99'), 'invalid');
+  });
+
+  it('reads full-width brackets and titles written right after a bracket', () => {
+    assert.deepEqual(read('【00:00】开场\n（02:15）主要话题\n[05:30]Q&A\n问答（06:00）'), [
+      [0, '开场'],
+      [135, '主要话题'],
+      [330, 'Q&A'],
+      [360, '问答'],
+    ]);
+  });
+
+  it('still rejects a bare timestamp glued to text and a bracket with no title', () => {
+    const result = processChapters('1:30pm call\n【00:10】');
+    assert.deepEqual(
+      result.parseIssues.map((issue) => issue.reason),
+      ['unparseable', 'missing-title'],
+    );
+  });
+});

@@ -339,7 +339,9 @@ export function decodeNato(input: string): DecodeResult {
       }
 
       // Pasted lists often carry commas or full stops; a lone mark stays as it is.
-      const subTokens = splitHyphenatedToken(raw.replace(/[,;.]+$/, '') || raw);
+      // Word processors swap a hyphen between letters for a typographic one.
+      const hyphened = raw.replace(/(?<=\p{L})[\u2010-\u2014\u2212](?=\p{L})/gu, '-');
+      const subTokens = splitHyphenatedToken(hyphened.replace(/[,;.]+$/, '') || hyphened);
       for (const sub of subTokens) {
         const entry = WORD_MAP.get(sub.toLowerCase());
         if (entry) {
@@ -380,4 +382,18 @@ export function decodeNato(input: string): DecodeResult {
     recognizedCount,
     unknownTokens,
   };
+}
+
+/**
+ * The text to show after switching modes. The typed text is kept unless converting it is lossless:
+ * every word must be recognized, and the result must fit the input limit.
+ */
+export function carryOverInput(input: string, to: 'encode' | 'decode', useRadioDigits = false): string {
+  if (input.length > MAX_INPUT_LENGTH) return input;
+  if (to === 'decode') {
+    const { output } = encodeNato(input, { useRadioDigits });
+    return output.length > MAX_INPUT_LENGTH ? input : output;
+  }
+  const { text, recognizedCount, unknownTokens } = decodeNato(input);
+  return recognizedCount > 0 && unknownTokens.length === 0 ? text : input;
 }

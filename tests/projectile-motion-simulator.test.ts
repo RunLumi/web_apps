@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   buildProjectileSummary,
   calculateProjectile,
   computeOptimalAngleDeg,
+  formatConvertedInputValue,
   DEFAULT_PROJECTILE_INPUT,
   getGravityForPreset,
   GRAVITY_PRESETS_METRIC,
@@ -278,4 +280,28 @@ test('comparison table, checkpoints, SVG layout, and text summary are consistent
   });
   assert.ok(summary.includes('Summary'));
   assert.ok(summary.includes('m/s²'));
+});
+
+test('unit switching keeps small inputs valid and returns the same values for these samples', () => {
+  // Two-decimal rounding turned 0.001 m/s into "0", which then failed validation.
+  assert.equal(formatConvertedInputValue(0.001, 'metric', 'imperial'), '0.00328084');
+  assert.equal(formatConvertedInputValue(20, 'metric', 'imperial'), '65.6168');
+  for (const value of [0.001, 1.234, 20, 12345.6]) {
+    const imperial = Number(formatConvertedInputValue(value, 'metric', 'imperial'));
+    assert.equal(formatConvertedInputValue(imperial, 'imperial', 'metric'), String(value));
+  }
+  assert.equal(formatConvertedInputValue(0, 'metric', 'imperial'), '0');
+  assert.equal(formatConvertedInputValue(Number.NaN, 'metric', 'imperial'), '');
+});
+
+test('the form marks the invalid field and names both result tables', () => {
+  const app = readFileSync(
+    new URL('../src/apps/projectile-motion-simulator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  for (const code of ['invalidSpeed', 'invalidAngle', 'invalidHeight', 'invalidGravity']) {
+    assert.ok(app.includes(`aria-invalid={errorCode === '${code}'}`), `${code} field is not marked`);
+  }
+  assert.ok(app.includes('<table aria-label={ui.checkpointsTitle}>'));
+  assert.ok(app.includes('<table aria-label={ui.comparisonTitle}>'));
 });

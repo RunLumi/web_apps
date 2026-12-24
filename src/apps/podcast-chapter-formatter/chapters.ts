@@ -71,18 +71,19 @@ export const SAMPLE_CHAPTERS = [
   '34:20 Closing thoughts & next episode',
 ].join('\n');
 
-const TS_PATTERN = '(?:\\d{1,3}:)?\\d{1,3}:[0-5]\\d(?:\\.\\d{1,3})?';
+// Chinese and Japanese keyboards type full-width colons and brackets, often with no space after them.
+const TS_PATTERN = '(?:\\d{1,3}[:：])?\\d{1,3}[:：][0-5]\\d(?:\\.\\d{1,3})?';
+const BRACKETED_TS = `[\\[(（【]\\s*(${TS_PATTERN})\\s*[\\])）】]`;
+const AFTER_TS = '\\s*[-–—|]\\s*|\\s*[:：](?!\\d)\\s*';
 
 const LEADING_TS_RE = new RegExp(
-  `^\\s*(?:[-*•]\\s+)?(?:[\\[(]\\s*(${TS_PATTERN})\\s*[\\])]|(${TS_PATTERN}))(?:\\s*[-–—|]\\s*|\\s*:(?!\\d)\\s*|\\s+|$)(.*)$`,
+  `^\\s*(?:[-*•]\\s+)?(?:${BRACKETED_TS}(?:${AFTER_TS}|\\s*)|(${TS_PATTERN})(?:${AFTER_TS}|\\s+|$))(.*)$`,
 );
 
-const TRAILING_BRACKET_TS_RE = new RegExp(
-  `^\\s*(.+?)\\s*(?:[-–—:|]\\s*)?[\\[(]\\s*(${TS_PATTERN})\\s*[\\])]\\s*$`,
-);
+const TRAILING_BRACKET_TS_RE = new RegExp(`^\\s*(.+?)\\s*(?:[-–—:：|]\\s*)?${BRACKETED_TS}\\s*$`);
 
 const TRAILING_BARE_TS_RE = new RegExp(
-  `^\\s*(.+?)\\s*(?:[-–—|]\\s*|:(?!\\d)\\s+|\\s+)(${TS_PATTERN})\\s*$`,
+  `^\\s*(.+?)\\s*(?:[-–—|]\\s*|：\\s*|:(?!\\d)\\s+|\\s+)(${TS_PATTERN})\\s*$`,
 );
 
 function roundMs(seconds: number): number {
@@ -90,7 +91,7 @@ function roundMs(seconds: number): number {
 }
 
 export function parseTimestampToken(token: string): number | null {
-  const trimmed = token.trim();
+  const trimmed = token.trim().replaceAll('：', ':');
   const match = trimmed.match(/^(\d{1,3}):(\d{1,3})(?::(\d{1,2}))?(?:\.(\d{1,3}))?$/);
   if (!match) return null;
 
@@ -173,7 +174,7 @@ export function escapeXml(value: string): string {
 }
 
 function cleanTitle(raw: string): string {
-  return raw.replace(/^[-–—:|•\s]+/, '').replace(/\s+/g, ' ').trim();
+  return raw.replace(/^[-–—:：|•\s]+/, '').replace(/\s+/g, ' ').trim();
 }
 
 export function parseChapterLine(

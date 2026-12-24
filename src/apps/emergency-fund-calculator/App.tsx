@@ -6,6 +6,7 @@ import {
   buildFundSummary,
   calculateEmergencyFund,
   DEFAULT_FUND_INPUT,
+  displayFundingPercent,
   EXPENSE_FIELDS,
   MAX_APY_PCT,
   MAX_EXPENSE_AMOUNT,
@@ -391,19 +392,17 @@ export default function App({ lang, ui, common }: AppProps) {
               <div className="row">
                 <span>
                   {fill(ui.fundedStatus, {
-                    pct: formatPercent(lang, result.fundingPercent / 100),
+                    pct: formatPercent(lang, displayFundingPercent(result, 0) / 100),
                   })}
                 </span>
-                <strong dir="ltr">
-                  {formatDecimal(result.fundingPercent, 1)}%
-                </strong>
+                <strong dir="ltr">{formatPct(displayFundingPercent(result, 1))}</strong>
               </div>
               <div
                 role="progressbar"
                 aria-label={ui.progressLabel}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-valuenow={Math.round(result.fundingPercent * 10) / 10}
+                aria-valuenow={displayFundingPercent(result, 1)}
                 style={{
                   width: '100%',
                   height: '0.75rem',

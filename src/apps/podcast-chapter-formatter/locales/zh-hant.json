@@ -1,0 +1,74 @@
+{
+  "name": "Podcast 章節時間戳記整理工具",
+  "title": "Podcast 章節時間軸製作與整理（YouTube、JSON）",
+  "summary": "整理雜亂的 Podcast 時間戳記，依片頭廣告長度平移，檢查 YouTube 章節規則，並匯出 Podcasting 2.0 JSON、Podlove XML 或 Markdown。",
+  "description": "貼上章節時間點，依片頭廣告平移時間，檢查 YouTube 規則，匯出 YouTube 文字、Podcasting 2.0 JSON、Podlove XML 或 Markdown。",
+  "keywords": "Podcast 章節 時間軸製作 時間戳記整理 YouTube 章節 時間平移 Podcasting 2.0 JSON Podlove XML",
+  "steps": [
+    "以任何常見寫法貼上含時間戳記的章節筆記（例如 0:00 標題、[01:30] 主題、(12:45) - 問答、時間寫在行尾，或以定位字元分隔的行）。",
+    "視需要填寫整集長度，以正或負的秒數平移時間來配合片頭廣告，並選擇自動排序、重複項目處理或 HH:MM:SS 格式。",
+    "依即時面板的提示修正 YouTube 或長度方面的警告，選擇 YouTube、JSON、Podlove XML 或 Markdown，然後複製或下載完成的檔案。"
+  ],
+  "example": "貼上「[00:00] 開場」、「(02:15) - 主要話題」與「問答 - 05:30」，再因應片前廣告套用 +30 秒偏移。工具會將章節移至 00:30、02:45 與 06:00，並提示缺少 00:00；按下按鈕加入 00:00 片頭章節後，即可匯出整潔的 YouTube 文字（00:00 片頭、00:30 開場、02:45 主要話題、06:00 問答），以及 startTime 值為 0、30、165 與 360 的 Podcasting 2.0 JSON。",
+  "faqs": [
+    {
+      "q": "為什麼缺少 00:00 或章節少於 3 個時會出現警告？",
+      "a": "只有當時間戳記清單從 00:00 開始、至少包含 3 個依時間遞增排列的章節，且每個章節至少 10 秒時，YouTube 才會啟用可點選的影片章節。"
+    },
+    {
+      "q": "什麼時候用 Podcasting 2.0 JSON Chapters，什麼時候用 Podlove Simple Chapters XML？",
+      "a": "如果是使用 podcast:chapters 標籤的新式 RSS 資訊提供，請用 Podcasting 2.0 JSON（1.2.0 版），它支援更豐富的中繼資料，也更容易剖析。如果你的 Podcast 託管服務、播放器或舊版資訊提供明確要求 psc:chapters XML，請用 Podlove Simple Chapters XML（1.2 版）。"
+    },
+    {
+      "q": "新增或移除片頭廣告後，要如何更新時間戳記？",
+      "a": "在時間偏移欄位輸入廣告長度：例如插入廣告後填 +30，讓所有章節往後移 30 秒；剪掉一段片頭後填 -45，讓章節提前。低於零的時間戳記會安全地歸為 00:00。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "章節筆記",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "placeholder": "[00:00] 歡迎收聽\n02:15 - 主要話題\n問答 - 12:45",
+    "episodeDurationLabel": "整集長度（選填）",
+    "episodeDurationPlaceholder": "例如 42:30 或 01:12:00",
+    "offsetLabel": "時間偏移（秒）",
+    "offsetHint": "用 + 往後延（加了廣告），用 − 往前提（剪掉了片頭）。",
+    "autoSort": "依時間戳記排序章節",
+    "dedupeTimestamps": "移除重複的時間戳記",
+    "forceHours": "一律使用 HH:MM:SS 格式",
+    "errorInputLimit": "輸入內容超過上限（最多 100,000 個字元或 2,000 行）。",
+    "errorOffsetInvalid": "請輸入介於 -86,400 到 86,400 秒之間的有效偏移值。",
+    "errorDurationInvalid": "請以 MM:SS、HH:MM:SS 或總秒數填寫長度。",
+    "outputHeading": "整理後的章節",
+    "formatLabel": "匯出格式",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "章節數",
+    "episodeLengthLabel": "長度",
+    "dedupedLabel": "已移除重複項目",
+    "clampedLabel": "已歸為 00:00",
+    "emptyPrompt": "在左側貼上章節行，即可剖析、檢查並匯出。",
+    "warningsHeading": "檢查結果",
+    "warningsAllGood": "可直接用於 YouTube 與 Podcast 應用程式，沒有發現警告。",
+    "warnMissingStart": "第一個章節從 {ts} 開始，而不是 00:00（YouTube 規定必須從 00:00 開始）。",
+    "warnOutOfOrder": "第 {line} 行：「{title}」（{ts}）排在較晚的時間戳記之後。YouTube 需要遞增順序，請開啟排序。",
+    "addZeroChapter": "加入 00:00 片頭",
+    "defaultIntroTitle": "片頭",
+    "warnTooFew": "YouTube 需要至少 3 個章節（目前 {count} 個）。",
+    "warnShortChapter": "章節「{title}」（{ts}）長度為 {duration} 秒，未達最低的 10 秒。",
+    "warnDuplicateTimestamp": "第 {line} 行：「{title}」的時間戳記 {ts} 重複。",
+    "warnClampedNegative": "第 {line} 行：「{title}」平移後早於 00:00，已歸為 00:00。",
+    "warnAfterDuration": "第 {line} 行：「{title}」（{ts}）的開始時間超過整集長度。",
+    "parseIssuesHeading": "略過的行",
+    "issueUnparseable": "第 {line} 行：無法從「{raw}」讀取時間戳記。",
+    "issueMissingTitle": "第 {line} 行：找到時間戳記，但缺少標題（「{raw}」）。",
+    "tableHeading": "章節明細",
+    "colIndex": "#",
+    "colTimestamp": "時間戳記",
+    "colDuration": "長度",
+    "colTitle": "標題",
+    "durationUnknown": "—"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Soletrador do alfabeto fonético da NATO",
+  "title": "Alfabeto fonético da NATO: soletrar, descodificar e Morse",
+  "summary": "Soletre texto com as palavras de rádio oficiais da OACI e da NATO (de Alfa a Zulu), descodifique mensagens fonéticas para texto simples e consulte o código Morse.",
+  "description": "Conversor NATO/OACI grátis: soletre indicativos, números de série e nomes, descodifique variantes de Alpha, algarismos Niner/Fife/Tree e Morse A–Z, 0–9.",
+  "keywords": "alfabeto fonético nato icao oaci soletrar rádio aeronáutico alfa bravo juliett niner fife tree código morse descodificador",
+  "steps": [
+    "Escolha Codificar (Texto → NATO) ou Descodificar (NATO → Texto) e escreva o seu indicativo, número de série ou frase fonética, ou clique num exemplo rápido como LUMI-42 ou SOS.",
+    "No modo Codificar, ative ou desative a pronúncia radiotelefónica dos algarismos segundo a OACI (Tree, Fower, Fife, Ait, Niner), o código Morse, as maiúsculas e a omissão de pontuação, e escolha o separador de palavras (espaço, hífen ou nova linha).",
+    "Copie o texto soletrado ou a linha em Morse com um clique, analise a decomposição carácter a carácter agrupada por palavra e consulte a tabela de referência de A–Z e 0–9 mais abaixo."
+  ],
+  "example": "Ao codificar \"LUMI-42\" no modo normal, o resultado é \"Lima Uniform Mike India Dash Four Two\" (7 caracteres, 1 palavra). Ao ativar a pronúncia radiotelefónica dos algarismos da OACI, \"Four\" passa a \"Fower\" (\"Lima Uniform Mike India Dash Fower Two\"), com o código Morse \".-.. ..- -- .. -....- ....- ..---\".",
+  "faqs": [
+    {
+      "q": "Porque se escreve \"Alfa\" e \"Juliett\" em vez de \"Alpha\" e \"Juliet\"?",
+      "a": "A OACI e a NATO normalizaram \"Alfa\" (com f) para que os falantes de línguas em que \"ph\" não se lê como /f/ pronunciem a palavra da mesma forma, e \"Juliett\" (com dois t) para que os francófonos pronunciem o /t/ final em vez de o deixarem mudo."
+    },
+    {
+      "q": "Porque é que a pronúncia radiotelefónica da OACI usa Niner, Fife, Tree, Fower e Ait?",
+      "a": "Em canais de rádio aeronáuticos e marítimos com ruído, os algarismos do inglês corrente podem ser confundidos: \"nine\" soa como \"five\" ou como o alemão \"nein\", e \"three\" é difícil para quem não é falante nativo. Dizer \"Niner\", \"Fife\", \"Tree\", \"Fower\" e \"Ait\" mantém cada algarismo distinto e claro."
+    },
+    {
+      "q": "O descodificador reconhece variantes comuns como Alpha, Juliet ou Xray?",
+      "a": "Sim. O modo Descodificar não distingue maiúsculas de minúsculas e aceita variantes correntes como Alpha, Juliet e Xray, além das formas oficiais Alfa, Juliett e X-ray, bem como os algarismos normais (Three, Four, Five, Eight, Nine) e os algarismos de rádio da OACI (Tree, Fower, Fife, Ait, Niner)."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modo de conversão",
+    "modeEncode": "Codificar (Texto → NATO)",
+    "modeDecode": "Descodificar (NATO → Texto)",
+    "presetsLabel": "Exemplos rápidos",
+    "inputHeading": "Entrada",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "placeholderEncode": "Escreva texto, um indicativo, um número de série ou símbolos…",
+    "placeholderDecode": "Cole palavras do alfabeto NATO separadas por espaços, hífenes ou / entre palavras…",
+    "optionsHeading": "Opções",
+    "radioDigitsLabel": "Algarismos de rádio OACI (Tree, Fower, Fife, Ait, Niner)",
+    "showMorseLabel": "Mostrar código Morse",
+    "uppercaseLabel": "Palavras fonéticas em maiúsculas",
+    "skipPunctuationLabel": "Ignorar a pontuação",
+    "separatorLabel": "Separador",
+    "separatorSpace": "Espaço",
+    "separatorHyphen": "Hífen",
+    "separatorNewline": "Nova linha",
+    "outputHeading": "Resultado",
+    "morseHeading": "Código Morse",
+    "charactersLabel": "caracteres",
+    "tokensLabel": "reconhecidos",
+    "wordsLabel": "palavras",
+    "unknownLabel": "não reconhecidos",
+    "emptyPrompt": "Introduza texto ou palavras do alfabeto NATO para converter.",
+    "errorLimit": "O texto introduzido é demasiado longo (máximo de 5000 caracteres).",
+    "unknownWarning": "Elementos não reconhecidos:",
+    "breakdownHeading": "Decomposição por carácter",
+    "breakdownHint": "Agrupada por palavra, com indicações de pronúncia.",
+    "breakdownTruncated": "A mostrar os primeiros",
+    "breakdownOf": "de",
+    "breakdownItems": "elementos.",
+    "unknownTokenBadge": "Desconhecido",
+    "referenceHeading": "Tabela do alfabeto NATO / OACI (A–Z, 0–9)",
+    "referenceHint": "Grafias oficiais da OACI, algarismos de rádio, indicações de pronúncia e código Morse da UIT.",
+    "showReference": "Mostrar tabela",
+    "hideReference": "Ocultar tabela",
+    "filterAll": "Todos (36)",
+    "filterLetters": "Letras A–Z",
+    "filterDigits": "Algarismos 0–9",
+    "colChar": "Carácter",
+    "colWord": "Palavra NATO",
+    "colRadio": "Rádio OACI",
+    "colPronunciation": "Pronúncia",
+    "colMorse": "Código Morse"
+  }
+}
