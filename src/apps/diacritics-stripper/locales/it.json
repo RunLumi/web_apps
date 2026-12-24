@@ -1,8 +1,8 @@
 {
   "name": "Rimuovi segni diacritici",
-  "title": "Rimuovere segni diacritici, accenti e romanizzare il testo nel browser",
+  "title": "Rimuovi accenti e diacritici, romanizza testi nel browser",
   "summary": "Rimuovi gli accenti da testi vietnamiti, europei, cirillici e greci oppure crea slug puliti per gli URL.",
-  "description": "Rimuovi i segni diacritici Unicode, normalizza le lettere latine speciali come đ e ł, espandi le legature come ß e æ oppure romanizza i testi cirillici e greci in ASCII o in slug per URL.",
+  "description": "Rimuovi i diacritici Unicode, converti lettere speciali come đ e ł, espandi legature come ß e æ o romanizza cirillico e greco in ASCII o slug per URL.",
   "keywords": "rimuovere accenti segni diacritici vietnamita ascii romanizzare slug unicode normalizzare",
   "steps": [
     "Incolla o digita un testo multilingue fino a 500.000 caratteri.",

@@ -2,7 +2,7 @@
   "name": "Markdown zu sauberem HTML",
   "title": "Markdown in sauberes, XSS-sicheres HTML im Browser umwandeln",
   "summary": "Markdown sicher in der Vorschau anzeigen und sauberes, semantisches HTML exportieren.",
-  "description": "Geben Sie Markdown ein oder fügen Sie es ein, um gerenderte Überschriften, Aufgabenlisten, Codeblöcke und GFM-Tabellen in der Vorschau zu sehen. Danach kopieren oder laden Sie sauberes HTML herunter, in dem rohe Skripte maskiert sind.",
+  "description": "Markdown tippen/einfügen, Überschriften, Aufgabenlisten, Codeblöcke, GFM-Tabellen sehen, sauberes HTML mit maskierten Roh-Skripten kopieren/herunterladen.",
   "keywords": "markdown html umwandeln konverter vorschau sanitizer gfm tabelle aufgabenliste export",
   "steps": [
     "Fügen Sie Markdown mit bis zu 500.000 Zeichen ein oder tippen Sie es direkt ein, mit Überschriften, Listen, Codeblöcken und GFM-Pipe-Tabellen.",

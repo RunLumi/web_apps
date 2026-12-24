@@ -1,0 +1,62 @@
+{
+  "name": "JSON para TypeScript e Zod",
+  "title": "JSON para TypeScript: gerador de interfaces e schemas Zod",
+  "summary": "Gere interfaces TypeScript, aliases de tipo ou schemas Zod bem organizados a partir de exemplos de JSON.",
+  "description": "Converta JSON em interfaces, tipos TypeScript ou schemas Zod, com campos opcionais e anuláveis, datas ISO e chaves seguras. Funciona no navegador.",
+  "keywords": "json para typescript converter json em interface typescript gerador de schema zod codegen inferir tipos opcional nullable resposta de api",
+  "steps": [
+    "Cole um JSON (de até 500 KB) ou carregue um dos exemplos de API incluídos.",
+    "Escolha a saída Interface, Type ou Zod, defina o nome do tipo raiz e ative ou desative export, readonly, aninhamento inline, campos opcionais ou detecção de datas ISO-8601.",
+    "Confira as estatísticas dos tipos inferidos e copie o código gerado ou baixe-o como arquivo .ts."
+  ],
+  "example": "A entrada {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]} com o nome raiz Root gera uma interface Post separada com id: number, summary?: string (ausente no elemento 2) e score: number | null (anulável entre os elementos), além de Root com user: string e posts: Post[]. No modo Zod, PostSchema usa z.string().optional() e z.number().nullable(), e o código termina com export type Root = z.infer<typeof RootSchema>;.",
+  "faqs": [
+    {
+      "q": "Como os campos opcionais e anuláveis são inferidos a partir de arrays de objetos?",
+      "a": "O gerador percorre todos os elementos de um array e junta as chaves dos objetos em uma única estrutura. Se uma propriedade faltar em pelo menos um elemento, ela vira opcional (? no TypeScript, .optional() no Zod). Se uma propriedade tiver o valor null em qualquer elemento, ela vira anulável (| null no TypeScript, .nullable() no Zod)."
+    },
+    {
+      "q": "Quando devo escolher Interface, Type ou Zod?",
+      "a": "Use Interface para formatos de objeto extensíveis em projetos TypeScript, Type para aliases enxutos ou uniões e arrays no nível superior, e Zod quando você também precisar validar em tempo de execução respostas de API não confiáveis, mantendo tipos estáticos com z.infer."
+    },
+    {
+      "q": "Meu JSON é enviado para algum lugar?",
+      "a": "Não. Seu JSON é lido, analisado e transformado em código na própria aba do navegador. Ele nunca é enviado a um servidor nem salvo no armazenamento do navegador, então os dados de exemplo da sua API ficam no seu dispositivo."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON de entrada",
+    "inputPlaceholder": "Cole aqui um objeto ou array JSON…",
+    "presetsLabel": "Exemplos",
+    "presetUser": "Usuário de API",
+    "presetProducts": "Lista de produtos",
+    "presetConfig": "Configuração",
+    "formatJson": "Formatar JSON",
+    "clear": "Limpar",
+    "rootNameLabel": "Nome do tipo raiz",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "Formato de saída",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "Opções",
+    "exportToggle": "Adicionar a palavra-chave export",
+    "readonlyToggle": "Propriedades readonly (TypeScript)",
+    "inlineToggle": "Objetos aninhados inline",
+    "optionalAllToggle": "Marcar todos os campos como opcionais",
+    "detectIsoDatesToggle": "Detectar datas ISO-8601",
+    "outputHeading": "Código gerado",
+    "emptyPrompt": "Cole um JSON ou escolha um exemplo para gerar os tipos.",
+    "statTypes": "Tipos",
+    "statKeys": "Chaves",
+    "statOptional": "Opcionais",
+    "statNullable": "Anuláveis",
+    "statIsoDates": "Datas ISO",
+    "errorTooLarge": "O JSON passa do limite de 500 KB. Reduza os dados e tente de novo.",
+    "errorMaxDepth": "O aninhamento do JSON passa da profundidade máxima de 32 níveis.",
+    "errorInvalidJson": "Sintaxe JSON inválida.",
+    "errorLineColumn": "Linha {line}, coluna {col}",
+    "rootTypeAria": "Nome do tipo raiz",
+    "jsonInputAria": "JSON de entrada"
+  }
+}

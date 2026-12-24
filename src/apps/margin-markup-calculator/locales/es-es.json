@@ -1,0 +1,81 @@
+{
+  "name": "Calculadora de margen y recargo",
+  "title": "Calculadora de margen bruto y recargo (markup)",
+  "summary": "Calcula el beneficio bruto, el margen %, el recargo % y el precio de venta, los totales del lote y convierte recargo en margen con una tabla.",
+  "description": "Margen frente a recargo: desde coste y precio, margen o recargo objetivo, con barra de ingresos, totales del lote, tabla y CSV, en tu navegador.",
+  "keywords": "calculadora margen bruto recargo sobre coste markup precio de venta beneficio comercio electrónico margen vs recargo",
+  "steps": [
+    "Elige un modo de cálculo: Coste y precio para medir un precio actual, Coste y margen % para alcanzar un margen objetivo, o Coste y recargo % para sumar un porcentaje fijo al coste.",
+    "Introduce el coste unitario, el segundo dato del modo elegido y la cantidad de unidades para calcular los ingresos, el coste total y el beneficio bruto total del lote.",
+    "Revisa la comparación entre margen y recargo, la barra de desglose de ingresos y la tabla de conversión; después, copia o descarga el informe completo en CSV."
+  ],
+  "example": "Un producto que cuesta 60,00 y se vende por 100,00 deja 40,00 de beneficio bruto por unidad. Eso equivale a un margen bruto del 40,00 % (40 ÷ 100) frente a un recargo del 66,67 % (40 ÷ 60). Con 100 unidades, los ingresos totales son 10.000,00, el coste total es 6000,00 y el beneficio bruto total es de 4000,00.",
+  "faqs": [
+    {
+      "q": "¿Cuál es la diferencia entre margen bruto y recargo?",
+      "a": "Ambos miden el beneficio bruto (precio de venta menos coste), pero dividen entre bases distintas. El margen bruto divide ese beneficio entre el precio de venta (lo que te queda de cada unidad de ingresos); el recargo lo divide entre el coste (cuánto añadiste a lo que pagaste)."
+    },
+    {
+      "q": "¿Por qué el margen bruto no puede llegar al 100 %?",
+      "a": "Como el margen es el beneficio entre el precio de venta, llegar al 100 % exigiría un coste igual a cero. Con cualquier coste positivo, la fórmula precio de venta = coste ÷ (1 − margen) divide entre cero en el 100 %, así que el margen debe quedar siempre por debajo del 100 %."
+    },
+    {
+      "q": "¿Cómo se convierte un recargo del 50 % en margen bruto?",
+      "a": "Usa la fórmula margen = recargo ÷ (1 + recargo). Para un recargo del 50 % (0,50), el resultado es 0,50 ÷ 1,50 = 33,33 % de margen bruto. Por ejemplo, un artículo de 60 con un recargo del 50 % se vende a 90 y deja 30 de beneficio, que es el 33,33 % de 90."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Datos de precios",
+    "modeLabel": "Modo de cálculo",
+    "modeCostPrice": "Coste y precio",
+    "modeCostMargin": "Coste y margen %",
+    "modeCostMarkup": "Coste y recargo %",
+    "costLabel": "Coste unitario",
+    "priceLabel": "Precio de venta",
+    "targetMarginLabel": "Margen bruto objetivo (%)",
+    "targetMarkupLabel": "Recargo objetivo (%)",
+    "unitsLabel": "Cantidad (unidades)",
+    "resetDefaults": "Restablecer valores",
+    "resultsHeading": "Margen frente a recargo",
+    "statusProfit": "Beneficio",
+    "statusLoss": "Pérdida",
+    "statusBreakEven": "Punto de equilibrio",
+    "grossMarginLabel": "Margen bruto",
+    "markupLabel": "Recargo",
+    "sellingPriceLabel": "Precio de venta",
+    "unitCostLabel": "Coste unitario",
+    "grossProfitUnit": "Beneficio bruto por unidad",
+    "grossLossUnit": "Pérdida bruta por unidad",
+    "costShareLabel": "Coste como % de los ingresos",
+    "notApplicable": "N/D",
+    "visualBarLabel": "Desglose de ingresos (coste frente a beneficio)",
+    "costBarSegment": "Coste",
+    "profitBarSegment": "Beneficio",
+    "lossBarNote": "El coste supera el precio de venta: este artículo se vende con pérdida bruta.",
+    "batchHeading": "Totales del lote",
+    "totalRevenue": "Ingresos totales",
+    "totalCost": "Coste total",
+    "totalGrossProfit": "Beneficio bruto total",
+    "referenceHeading": "Tabla de conversión",
+    "referenceTabMarkup": "Recargo → Margen",
+    "referenceTabMargin": "Margen → Recargo",
+    "colMarkup": "Recargo %",
+    "colMargin": "Margen bruto %",
+    "colMultiplier": "Multiplicador",
+    "applyRow": "Aplicar",
+    "csvSectionCalc": "Resumen del cálculo",
+    "csvSectionRefMarkup": "Referencia de recargo a margen",
+    "csvSectionRefMargin": "Referencia de margen a recargo",
+    "csvMetric": "Métrica",
+    "csvValue": "Valor",
+    "errorInvalidCost": "Introduce un coste unitario válido, igual o mayor que cero.",
+    "errorCostMustBePositive": "El coste unitario debe ser mayor que 0 para calcular a partir de un margen o recargo objetivo.",
+    "errorInvalidPrice": "Introduce un precio de venta mayor que 0.",
+    "errorInvalidMargin": "Introduce un porcentaje de margen bruto válido (−1000 % o más).",
+    "errorMarginTooHigh": "El margen bruto debe ser estrictamente menor que 100 %.",
+    "errorInvalidMarkup": "Introduce un porcentaje de recargo válido de hasta 10.000 %.",
+    "errorMarkupTooLow": "El recargo debe ser mayor que −100 % para que el precio de venta sea superior a 0.",
+    "errorInvalidUnits": "Introduce una cantidad de unidades válida, igual o mayor que cero.",
+    "errorOverflow": "Los resultados son demasiado grandes para calcularlos con seguridad. Reduce los valores."
+  }
+}

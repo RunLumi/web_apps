@@ -5,6 +5,7 @@ import {
   buildFundSummary,
   calculateEmergencyFund,
   DEFAULT_FUND_INPUT,
+  displayCoverageMonths,
   displayFundingPercent,
   MAX_EXPENSE_AMOUNT,
   MAX_SAVINGS_AMOUNT,
@@ -178,46 +179,46 @@ describe('emergency-fund-calculator', () => {
   });
 
   it('rejects negative inputs and out-of-range values', () => {
-    assert.deepEqual(
-      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, housing: -1 }),
-      { ok: false, error: 'negativeValue' },
-    );
-    assert.deepEqual(
-      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, currentSavings: -50 }),
-      { ok: false, error: 'negativeValue' },
-    );
-    assert.deepEqual(
-      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, monthlyContribution: -10 }),
-      { ok: false, error: 'negativeValue' },
-    );
-    assert.deepEqual(
-      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, apyPct: -1 }),
-      { ok: false, error: 'negativeValue' },
-    );
-    assert.deepEqual(
-      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, targetMonths: 0 }),
-      { ok: false, error: 'invalidTargetMonths' },
-    );
-    assert.deepEqual(
-      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, targetMonths: 25 }),
-      { ok: false, error: 'invalidTargetMonths' },
-    );
-    assert.deepEqual(
-      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, targetMonths: 3.5 }),
-      { ok: false, error: 'invalidTargetMonths' },
-    );
-    assert.deepEqual(
-      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, apyPct: 51 }),
-      { ok: false, error: 'invalidApy' },
-    );
-    assert.deepEqual(
-      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, housing: Number.NaN }),
-      { ok: false, error: 'invalidNumber' },
-    );
-    assert.deepEqual(
-      calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, startMonth: '2026-13' }),
-      { ok: false, error: 'invalidStartMonth' },
-    );
+    assert.deepEqual(calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, housing: -1 }), {
+      ok: false,
+      error: 'negativeValue',
+    });
+    assert.deepEqual(calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, currentSavings: -50 }), {
+      ok: false,
+      error: 'negativeValue',
+    });
+    assert.deepEqual(calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, monthlyContribution: -10 }), {
+      ok: false,
+      error: 'negativeValue',
+    });
+    assert.deepEqual(calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, apyPct: -1 }), {
+      ok: false,
+      error: 'negativeValue',
+    });
+    assert.deepEqual(calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, targetMonths: 0 }), {
+      ok: false,
+      error: 'invalidTargetMonths',
+    });
+    assert.deepEqual(calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, targetMonths: 25 }), {
+      ok: false,
+      error: 'invalidTargetMonths',
+    });
+    assert.deepEqual(calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, targetMonths: 3.5 }), {
+      ok: false,
+      error: 'invalidTargetMonths',
+    });
+    assert.deepEqual(calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, apyPct: 51 }), {
+      ok: false,
+      error: 'invalidApy',
+    });
+    assert.deepEqual(calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, housing: Number.NaN }), {
+      ok: false,
+      error: 'invalidNumber',
+    });
+    assert.deepEqual(calculateEmergencyFund({ ...DEFAULT_FUND_INPUT, startMonth: '2026-13' }), {
+      ok: false,
+      error: 'invalidStartMonth',
+    });
   });
 
   it('never shows 100% funded while a gap remains', () => {
@@ -232,6 +233,15 @@ describe('emergency-fund-calculator', () => {
     const partial = expectOk(DEFAULT_FUND_INPUT);
     assert.equal(displayFundingPercent(partial, 0), 33);
     assert.equal(displayFundingPercent(partial, 1), 33.3);
+  });
+
+  it('never rounds months of cover up to a threshold that is not reached', () => {
+    const nearly = expectOk({ ...DEFAULT_FUND_INPUT, currentSavings: 17999 });
+    assert.equal(displayCoverageMonths(nearly.currentCoverageMonths), 5.9);
+    assert.equal(displayCoverageMonths(8999 / 3000), 2.9);
+    assert.equal(displayCoverageMonths(6), 6);
+    assert.equal(displayCoverageMonths(2100 / 3000), 0.7);
+    assert.equal(displayCoverageMonths(0), 0);
   });
 
   it('accepts amounts at the limits and rejects amounts above them', () => {

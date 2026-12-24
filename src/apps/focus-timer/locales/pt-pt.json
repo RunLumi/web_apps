@@ -1,6 +1,6 @@
 {
   "name": "Temporizador de foco",
-  "title": "Temporizador de foco com tempos de trabalho e pausa personalizados",
+  "title": "Temporizador de foco com trabalho e pausa personalizados",
   "summary": "Defina um intervalo de trabalho e uma pausa curta com um temporizador silencioso.",
   "description": "Escolha a duração do trabalho e da pausa e inicie uma contagem decrescente silenciosa. O título do separador mostra o tempo restante enquanto trabalha.",
   "keywords": "pomodoro estudo trabalho descanso produtividade temporizador 25 minutos foco",

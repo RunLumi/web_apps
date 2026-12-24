@@ -1,0 +1,62 @@
+{
+  "name": "Converter JSON em TypeScript e Zod",
+  "title": "Converter JSON em TypeScript: interfaces e esquemas Zod",
+  "summary": "Crie interfaces TypeScript, aliases de tipo ou esquemas Zod bem organizados a partir de exemplos de JSON.",
+  "description": "Converta JSON em interfaces, tipos TypeScript ou esquemas Zod, com campos opcionais e anuláveis, datas ISO e chaves seguras. Funciona no navegador.",
+  "keywords": "converter json em typescript online gerador de interfaces typescript esquema zod codegen inferência de tipos opcional nullable resposta de api",
+  "steps": [
+    "Cole um JSON (até 500 KB) ou carregue um dos exemplos de API incluídos.",
+    "Escolha a saída Interface, Type ou Zod, defina o nome do tipo raiz e ative ou desative export, readonly, aninhamento inline, campos opcionais ou deteção de datas ISO-8601.",
+    "Consulte as estatísticas dos tipos inferidos e copie o código gerado ou transfira-o como ficheiro .ts."
+  ],
+  "example": "A entrada {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]} com o nome raiz Root produz uma interface Post separada com id: number, summary?: string (em falta no elemento 2) e score: number | null (anulável entre os elementos), além de Root com user: string e posts: Post[]. No modo Zod, PostSchema usa z.string().optional() e z.number().nullable(), e o código termina com export type Root = z.infer<typeof RootSchema>;.",
+  "faqs": [
+    {
+      "q": "Como são inferidos os campos opcionais e anuláveis a partir de arrays de objetos?",
+      "a": "O gerador analisa todos os elementos de um array e funde as chaves dos objetos numa única estrutura. Se uma propriedade faltar em pelo menos um elemento, passa a opcional (? em TypeScript, .optional() em Zod). Se uma propriedade tiver o valor null em algum elemento, passa a anulável (| null em TypeScript, .nullable() em Zod)."
+    },
+    {
+      "q": "Quando devo escolher Interface, Type ou Zod?",
+      "a": "Use Interface para estruturas de objeto extensíveis em projetos TypeScript, Type para aliases concisos ou uniões e arrays de nível superior, e Zod quando também precisar de validar em tempo de execução respostas de API pouco fiáveis, a par de tipos estáticos com z.infer."
+    },
+    {
+      "q": "O meu JSON é enviado para algum lado?",
+      "a": "Não. O seu JSON é lido, analisado e transformado em código no próprio separador do navegador. Nunca é enviado para um servidor nem guardado no armazenamento do navegador, pelo que os dados de exemplo da sua API ficam no seu dispositivo."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON de entrada",
+    "inputPlaceholder": "Cole aqui um objeto ou array JSON…",
+    "presetsLabel": "Exemplos",
+    "presetUser": "Utilizador de API",
+    "presetProducts": "Lista de produtos",
+    "presetConfig": "Configuração",
+    "formatJson": "Formatar JSON",
+    "clear": "Limpar",
+    "rootNameLabel": "Nome do tipo raiz",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "Formato de saída",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "Opções",
+    "exportToggle": "Acrescentar a palavra-chave export",
+    "readonlyToggle": "Propriedades readonly (TypeScript)",
+    "inlineToggle": "Objetos aninhados inline",
+    "optionalAllToggle": "Marcar todos os campos como opcionais",
+    "detectIsoDatesToggle": "Detetar datas ISO-8601",
+    "outputHeading": "Código gerado",
+    "emptyPrompt": "Cole um JSON ou escolha um exemplo para gerar os tipos.",
+    "statTypes": "Tipos",
+    "statKeys": "Chaves",
+    "statOptional": "Opcionais",
+    "statNullable": "Anuláveis",
+    "statIsoDates": "Datas ISO",
+    "errorTooLarge": "O JSON excede o limite de 500 KB. Reduza os dados e tente novamente.",
+    "errorMaxDepth": "O aninhamento do JSON excede a profundidade máxima de 32 níveis.",
+    "errorInvalidJson": "A sintaxe do JSON não é válida.",
+    "errorLineColumn": "Linha {line}, coluna {col}",
+    "rootTypeAria": "Nome do tipo raiz",
+    "jsonInputAria": "JSON de entrada"
+  }
+}

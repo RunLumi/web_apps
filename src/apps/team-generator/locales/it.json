@@ -2,7 +2,7 @@
   "name": "Squadre casuali",
   "title": "Generatore casuale di squadre per classi e gruppi",
   "summary": "Mescola un elenco di nomi in gruppi di dimensioni uguali.",
-  "description": "Incolla l'elenco dei partecipanti e scegli quante squadre ti servono. Mescola in locale, controlla le dimensioni dei gruppi e copia il risultato senza salvare i nomi.",
+  "description": "Incolla l'elenco e scegli quante squadre ti servono. Mescola in locale, controlla le dimensioni dei gruppi e copia il risultato senza salvare i nomi.",
   "keywords": "generatore casuale squadre persone gruppi mescolare dividere classe studenti sport",
   "steps": [
     "Inserisci una persona per riga. Usa etichette diverse per le persone che hanno lo stesso nome.",

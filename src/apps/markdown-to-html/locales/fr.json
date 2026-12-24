@@ -1,8 +1,8 @@
 {
   "name": "Markdown vers HTML propre",
-  "title": "Convertir du Markdown en HTML propre et sûr contre XSS dans votre navigateur",
+  "title": "Markdown vers HTML propre et anti-XSS dans le navigateur",
   "summary": "Prévisualisez le Markdown en toute sécurité et exportez un HTML sémantique et propre.",
-  "description": "Saisissez ou collez du Markdown pour prévisualiser les titres, les listes de tâches, les blocs de code et les tableaux GFM rendus, puis copiez ou téléchargez un HTML propre dont les scripts bruts sont échappés.",
+  "description": "Saisissez ou collez du Markdown, voyez titres, listes de tâches, blocs de code, tableaux GFM, puis copiez ou téléchargez un HTML propre, scripts échappés.",
   "keywords": "markdown en html convertisseur aperçu assainir gfm tableau liste de tâches exporter",
   "steps": [
     "Collez ou saisissez du Markdown jusqu’à 500\u00a0000 caractères, avec titres, listes, blocs de code et tableaux GFM à barres verticales.",

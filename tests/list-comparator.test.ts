@@ -185,3 +185,43 @@ test('enforces maximum character limit with typed error', () => {
       err instanceof ListComparatorError && err.code === 'CHARS_LIMIT' && err.list === 'B',
   );
 });
+
+test('numeric sort reads the grouping and decimal separators of the page locale', () => {
+  const sort = (input: string, locale: string) =>
+    compareLists(input, '', { sortOutput: 'numeric', locale }).union;
+
+  assert.deepEqual(sort('1,000\n2\n30\nbeta\nalpha', 'en'), ['2', '30', '1,000', 'alpha', 'beta']);
+  assert.deepEqual(sort('2,5\n2,25\n1.000\n2.1', 'de'), ['2.1', '2,25', '2,5', '1.000']);
+});
+
+test('canonically equivalent Unicode spellings count as one item', () => {
+  const composed = 'caf\u00e9';
+  const decomposed = 'cafe\u0301';
+  for (const caseSensitive of [false, true]) {
+    const result = compareLists(`${composed}\n${decomposed}`, decomposed, { caseSensitive });
+    assert.deepEqual(result.both, [composed]);
+    assert.deepEqual(result.onlyB, []);
+    assert.equal(result.duplicatesA, 1);
+  }
+});
+
+test('numeric sort keeps exponent notation for English and German', () => {
+  const en = compareLists('1.5e3\n2.5e-3\n2', '', { sortOutput: 'numeric', locale: 'en' }).union;
+  assert.deepEqual(en, ['2.5e-3', '2', '1.5e3']);
+  const de = compareLists('1,5e3\n2', '', { sortOutput: 'numeric', locale: 'de' }).union;
+  assert.deepEqual(de, ['2', '1,5e3']);
+});
+
+test('numeric sort reads space and dot grouping in French and Portuguese', () => {
+  for (const locale of ['fr', 'pt-PT']) {
+    const result = compareLists('1 000\n2\n1.500\n1,5\n30', '', { sortOutput: 'numeric', locale });
+    assert.deepEqual(result.union, ['1,5', '2', '30', '1 000', '1.500'], locale);
+  }
+});
+
+test('ignoreEmpty drops whitespace-only lines when trimming is off', () => {
+  const result = compareLists(' a\n   \n\t\nb', '  ', { trimItems: false, ignoreEmpty: true });
+  assert.deepEqual(result.union, [' a', 'b']);
+  assert.equal(result.emptyRemovedA, 2);
+  assert.equal(result.emptyRemovedB, 1);
+});

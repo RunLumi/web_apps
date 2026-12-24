@@ -1,0 +1,62 @@
+{
+  "name": "JSON 轉 TypeScript 與 Zod",
+  "title": "JSON 轉 TypeScript：介面、型別與 Zod Schema 產生器",
+  "summary": "從範例 JSON 資料產生簡潔的 TypeScript 介面、型別別名或 Zod Schema。",
+  "description": "把 JSON 轉成 TypeScript 介面、型別別名或 Zod Schema，支援選用與可為 null 的欄位、ISO 日期和安全的鍵名。直接在瀏覽器中執行。",
+  "keywords": "json 轉 typescript json 轉 ts 介面產生器 zod schema 產生 程式碼產生 型別推斷 選用欄位 nullable api 回應",
+  "steps": [
+    "貼上 JSON 資料（最大 500 KB），或載入內建的 API 範例。",
+    "選擇 Interface、Type 或 Zod 輸出，設定根型別名稱，並視需要開啟或關閉 export、readonly、內嵌巢狀物件、全部選用及 ISO-8601 日期偵測。",
+    "檢視推斷出的型別統計，然後複製產生的程式碼，或下載成 .ts 檔案。"
+  ],
+  "example": "輸入 {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]}，根型別名稱設為 Root，會擷取出 Post 介面：id: number、summary?: string（第 2 個元素中沒有）和 score: number | null（在各元素間可為 null），另有包含 user: string 和 posts: Post[] 的 Root。在 Zod 模式下，PostSchema 使用 z.string().optional() 和 z.number().nullable()，程式碼以 export type Root = z.infer<typeof RootSchema>; 結尾。",
+  "faqs": [
+    {
+      "q": "如何從物件陣列推斷選用欄位和可為 null 的欄位？",
+      "a": "產生器會掃描陣列中的每個元素，把所有物件的鍵合併成單一結構。只要有一個元素缺少某個屬性，該屬性就是選用的（TypeScript 中為 ?，Zod 中為 .optional()）。只要某個屬性在任一元素中的值為 null，它就可為 null（TypeScript 中為 | null，Zod 中為 .nullable()）。"
+    },
+    {
+      "q": "Interface、Type 和 Zod 該怎麼選？",
+      "a": "在 TypeScript 專案中需要可擴充的物件結構時用 Interface；需要簡潔的別名，或最上層的聯合型別和陣列時用 Type；如果除了透過 z.infer 取得靜態型別，還要在執行階段驗證不受信任的 API 回應，則用 Zod。"
+    },
+    {
+      "q": "我的 JSON 資料會上傳到其他地方嗎？",
+      "a": "不會。JSON 的剖析、分析和程式碼產生都在您的瀏覽器分頁中完成。它不會傳送到伺服器，也不會存入瀏覽器儲存空間，您的範例 API 資料只留在自己的裝置上。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON 輸入",
+    "inputPlaceholder": "在此貼上 JSON 物件或陣列…",
+    "presetsLabel": "範例",
+    "presetUser": "API 使用者",
+    "presetProducts": "產品清單",
+    "presetConfig": "設定檔",
+    "formatJson": "格式化 JSON",
+    "clear": "清除",
+    "rootNameLabel": "根型別名稱",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "輸出格式",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "選項",
+    "exportToggle": "加上 export 關鍵字",
+    "readonlyToggle": "唯讀屬性 readonly（TypeScript）",
+    "inlineToggle": "內嵌巢狀物件",
+    "optionalAllToggle": "將所有欄位設為選用",
+    "detectIsoDatesToggle": "偵測 ISO-8601 日期",
+    "outputHeading": "產生的程式碼",
+    "emptyPrompt": "貼上 JSON 或選擇範例即可產生型別。",
+    "statTypes": "型別",
+    "statKeys": "鍵",
+    "statOptional": "選用欄位",
+    "statNullable": "可為 null 的欄位",
+    "statIsoDates": "ISO 日期",
+    "errorTooLarge": "JSON 超過 500 KB 的上限。請精簡資料後再試一次。",
+    "errorMaxDepth": "JSON 巢狀層數超過上限 32 層。",
+    "errorInvalidJson": "JSON 語法無效。",
+    "errorLineColumn": "第 {line} 行，第 {col} 欄",
+    "rootTypeAria": "根型別名稱",
+    "jsonInputAria": "JSON 輸入"
+  }
+}

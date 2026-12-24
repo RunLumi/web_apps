@@ -78,8 +78,22 @@ test('elevated launch (h0 > 0) lowers optimal angle below 45° and increases imp
   const opt = computeOptimalAngleDeg(v0, h0, g);
   assert.ok(opt > 0 && opt < 45, `expected optimal angle < 45°, got ${opt}`);
 
-  const atOpt = calculateProjectile({ units: 'metric', v0, angleDeg: opt, h0, gravity: g, gravityPreset: 'earth' });
-  const at45 = calculateProjectile({ units: 'metric', v0, angleDeg: 45, h0, gravity: g, gravityPreset: 'earth' });
+  const atOpt = calculateProjectile({
+    units: 'metric',
+    v0,
+    angleDeg: opt,
+    h0,
+    gravity: g,
+    gravityPreset: 'earth',
+  });
+  const at45 = calculateProjectile({
+    units: 'metric',
+    v0,
+    angleDeg: 45,
+    h0,
+    gravity: g,
+    gravityPreset: 'earth',
+  });
   assert.equal(atOpt.ok, true);
   assert.equal(at45.ok, true);
   if (!atOpt.ok || !at45.ok) return;
@@ -304,4 +318,32 @@ test('the form marks the invalid field and names both result tables', () => {
   }
   assert.ok(app.includes('<table aria-label={ui.checkpointsTitle}>'));
   assert.ok(app.includes('<table aria-label={ui.comparisonTitle}>'));
+});
+
+test('a very short flight still maps to finite chart coordinates and ticks', () => {
+  // Rounding the axis to 8 decimals turned it into 0, so every coordinate became NaN.
+  const calc = calculateProjectile({ ...DEFAULT_PROJECTILE_INPUT, v0: 0.0001 });
+  assert.equal(calc.ok, true);
+  if (!calc.ok) return;
+
+  const svg = mapTrajectoryToSvg(calc.result, { showReference45: true });
+  assert.ok(svg.xMax > 0 && svg.yMax > 0);
+  assert.doesNotMatch(`${svg.pathD} ${svg.referencePathD}`, /NaN|Infinity/);
+  for (const tick of [...svg.xTicks, ...svg.yTicks]) assert.ok(Number.isFinite(tick.pos));
+  assert.equal(new Set(svg.xTicks.map((tick) => tick.value)).size, svg.xTicks.length);
+});
+
+test('the plot label states the results and only the headline results are live', () => {
+  const app = readFileSync(
+    new URL('../src/apps/projectile-motion-simulator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(app.includes('aria-label={chartLabel}'));
+  for (const key of ['rangeLabel', 'maxHeightLabel', 'flightTimeLabel']) {
+    assert.ok(app.includes('`${ui.' + key + '}: ${fmt2('), `${key} is missing from the plot label`);
+  }
+  assert.equal(app.split('aria-live=').length, 2);
+  const live = app.slice(app.indexOf('aria-live='), app.indexOf('{svgLayout && ('));
+  assert.ok(live.includes('ui.rangeLabel'));
+  assert.ok(!live.includes('<table'));
 });

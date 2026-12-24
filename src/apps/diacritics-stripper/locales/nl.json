@@ -1,8 +1,8 @@
 {
   "name": "Diakritische tekens verwijderen",
-  "title": "Diakritische tekens en accenten verwijderen en tekst romaniseren in je browser",
+  "title": "Diakritische tekens wissen, tekst romaniseren in je browser",
   "summary": "Verwijder accenten uit Vietnamese, Europese, Cyrillische en Griekse tekst of maak nette URL-slugs.",
-  "description": "Verwijder Unicode-diakritische tekens, vouw speciale Latijnse letters zoals đ en ł, breid ligaturen zoals ß, æ en ĳ uit, of romaniseer Cyrillische en Griekse tekst naar ASCII of URL-slugs.",
+  "description": "Verwijder diakritische Unicode-tekens, zet letters als đ en ł om, splits ligaturen als ß en æ of romaniseer Cyrillisch en Grieks naar ASCII of URL-slugs.",
   "keywords": "accenten verwijderen diakritische tekens vietnamees ascii romaniseren slug unicode normaliseren",
   "steps": [
     "Plak of typ meertalige tekst tot 500.000 tekens.",

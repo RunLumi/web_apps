@@ -191,11 +191,7 @@ function getUtf8ByteLength(text: string): number {
 function isValidCalendarDate(year: number, month: number, day: number): boolean {
   if (month < 1 || month > 12 || day < 1 || day > 31) return false;
   const date = new Date(Date.UTC(year, month - 1, day));
-  return (
-    date.getUTCFullYear() === year &&
-    date.getUTCMonth() === month - 1 &&
-    date.getUTCDate() === day
-  );
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 }
 
 export function detectIsoFormat(value: string): IsoStringFormat | undefined {
@@ -207,12 +203,7 @@ export function detectIsoFormat(value: string): IsoStringFormat | undefined {
     const hour = Number(dtMatch[4]);
     const minute = Number(dtMatch[5]);
     const second = dtMatch[6] !== undefined ? Number(dtMatch[6]) : 0;
-    if (
-      !isValidCalendarDate(year, month, day) ||
-      hour > 23 ||
-      minute > 59 ||
-      second > 59
-    ) {
+    if (!isValidCalendarDate(year, month, day) || hour > 23 || minute > 59 || second > 59) {
       return undefined;
     }
     const tz = dtMatch[7];
@@ -239,9 +230,11 @@ export function detectIsoFormat(value: string): IsoStringFormat | undefined {
 
 function splitWords(raw: string): string[] {
   return raw
-    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
-    .split(/[^a-zA-Z0-9]+/)
+    .normalize('NFC')
+    .replace(/([\p{Ll}\p{Nd}])(\p{Lu})/gu, '$1 $2')
+    .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, '$1 $2')
+    .replace(/[\uFE00-\uFE0F]/gu, '')
+    .split(/[^\p{L}\p{Mn}\p{Mc}\p{Nd}]+/u)
     .filter(Boolean);
 }
 
@@ -277,25 +270,48 @@ const IE_SINGULARS = new Set([
 // Plurals that are also their own singular.
 const UNCHANGED_PLURALS = new Set(['news', 'series', 'species']);
 
+// Plurals ending in -ches or -uses whose singular keeps the e.
+const E_SINGULAR_PLURALS = new Set([
+  'accuses',
+  'aches',
+  'avalanches',
+  'caches',
+  'excuses',
+  'fuses',
+  'headaches',
+  'muses',
+  'mustaches',
+  'niches',
+  'quiches',
+  'refuses',
+  'toothaches',
+]);
+
 export function singularize(word: string): string {
   if (word.length <= 2) return word;
   const lower = word.toLowerCase();
   if (lower.endsWith('ss') || lower.endsWith('us') || lower.endsWith('is')) {
     return word;
   }
-  if (UNCHANGED_PLURALS.has(lower)) {
+  // Exceptions apply to the last word, so "topMovies" is treated like "movies".
+  const last = (splitWords(word).at(-1) ?? word).toLowerCase();
+  if (UNCHANGED_PLURALS.has(last)) {
     return word;
   }
-  if (lower.endsWith('ies') && IE_SINGULARS.has(lower.slice(0, -1))) {
+  if (lower.endsWith('ies') && IE_SINGULARS.has(last.slice(0, -1))) {
     return word.slice(0, -1);
   }
   if (/[^aeiou]ies$/i.test(word)) {
     return word.slice(0, -3) + 'y';
   }
-  if (/(zz)es$/i.test(word)) {
+  if (/quizzes$/i.test(word)) {
     return word.slice(0, -3);
   }
-  if (/(s|x|z|ch|sh)es$/i.test(word)) {
+  // Most -ses and -zes plurals only add s ("responses", "sizes"), so list the endings that add es.
+  if (
+    /(ss|zz|tz|x|ch|sh|[^aeiou]us|alias|atlas|bias|canvas|gas|lens)es$/i.test(word) &&
+    !E_SINGULAR_PLURALS.has(last)
+  ) {
     return word.slice(0, -2);
   }
   if (/s$/i.test(word)) {
@@ -310,7 +326,7 @@ export function toPascalCase(raw: string, fallback = 'Root'): string {
   const joined = words
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join('');
-  return /^[0-9]/.test(joined) ? `${fallback}${joined}` : joined;
+  return /^[^\p{L}]/u.test(joined) ? `${fallback}${joined}` : joined;
 }
 
 export function toKebabCase(raw: string, fallback = 'schema'): string {
@@ -321,6 +337,12 @@ export function toKebabCase(raw: string, fallback = 'schema'): string {
 
 export function formatPropertyKey(key: string): string {
   return VALID_IDENTIFIER_RE.test(key) ? key : JSON.stringify(key);
+}
+
+// In an object literal, a plain or quoted __proto__ key sets the prototype
+// instead of adding a property, so a Zod shape needs the computed form.
+function formatZodKey(key: string): string {
+  return key === '__proto__' ? '["__proto__"]' : formatPropertyKey(key);
 }
 
 function checkNestingDepth(value: unknown, depth: number): void {
@@ -646,8 +668,7 @@ class CodeEmitter {
       case 'array': {
         const elementHint = singularize(hintName);
         const elementType = this.renderTsType(node.element, elementHint, parentName, level);
-        const needsParens =
-          node.element.kind === 'union' && node.element.members.length > 1;
+        const needsParens = node.element.kind === 'union' && node.element.members.length > 1;
         return needsParens ? `(${elementType})[]` : `${elementType}[]`;
       }
       case 'union': {
@@ -670,7 +691,7 @@ class CodeEmitter {
     const pad = ' '.repeat((level + 1) * 2);
     const closePad = ' '.repeat(level * 2);
     const lines = node.fields.map((field) => {
-      const propKey = formatPropertyKey(field.key);
+      const propKey = formatZodKey(field.key);
       let schema = this.renderZodExpr(field.type, field.key, ownerName, level + 1);
       if (field.optional || this.options.optionalAll) {
         schema += '.optional()';
@@ -723,20 +744,14 @@ class CodeEmitter {
         return `z.array(${inner})`;
       }
       case 'union': {
-        const hasNull = node.members.some(
-          (m) => m.kind === 'primitive' && m.type === 'null',
-        );
-        const nonNull = node.members.filter(
-          (m) => !(m.kind === 'primitive' && m.type === 'null'),
-        );
+        const hasNull = node.members.some((m) => m.kind === 'primitive' && m.type === 'null');
+        const nonNull = node.members.filter((m) => !(m.kind === 'primitive' && m.type === 'null'));
         if (nonNull.length === 0) return 'z.null()';
         if (nonNull.length === 1) {
           const single = this.renderZodExpr(nonNull[0], hintName, parentName, level);
           return hasNull ? `${single}.nullable()` : single;
         }
-        const unionMembers = nonNull.map((m) =>
-          this.renderZodExpr(m, hintName, parentName, level),
-        );
+        const unionMembers = nonNull.map((m) => this.renderZodExpr(m, hintName, parentName, level));
         const unionExpr = `z.union([${unionMembers.join(', ')}])`;
         return hasNull ? `${unionExpr}.nullable()` : unionExpr;
       }
@@ -822,6 +837,38 @@ class CodeEmitter {
   }
 }
 
+// Re-indents valid JSON without re-serializing its values, so large integers,
+// number spellings and repeated keys stay exactly as typed.
+function reindentJson(source: string): string {
+  const tokens = source.match(/"[^"\\]*(?:\\.[^"\\]*)*"|[{}[\]:,]|[^\s{}[\]:,"]+/g) ?? [];
+  const parts: string[] = [];
+  let depth = 0;
+  const newline = () => `\n${'  '.repeat(depth)}`;
+  for (let i = 0; i < tokens.length; i += 1) {
+    const token = tokens[i];
+    if (token === '{' || token === '[') {
+      const close = token === '{' ? '}' : ']';
+      if (tokens[i + 1] === close) {
+        parts.push(token, close);
+        i += 1;
+      } else {
+        depth += 1;
+        parts.push(token, newline());
+      }
+    } else if (token === '}' || token === ']') {
+      depth -= 1;
+      parts.push(newline(), token);
+    } else if (token === ',') {
+      parts.push(token, newline());
+    } else if (token === ':') {
+      parts.push(': ');
+    } else {
+      parts.push(token);
+    }
+  }
+  return parts.join('');
+}
+
 export function formatJsonInput(source: string): GenerateResult {
   if (!source.trim()) {
     return { ok: false, error: 'empty' };
@@ -846,7 +893,7 @@ export function formatJsonInput(source: string): GenerateResult {
   }
   return {
     ok: true,
-    code: JSON.stringify(parsed, null, 2),
+    code: reindentJson(source),
     fileName: 'formatted.json',
     rootTypeName: 'Root',
     stats: {

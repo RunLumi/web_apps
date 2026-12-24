@@ -1,0 +1,81 @@
+{
+  "name": "Marge- und Aufschlagrechner",
+  "title": "Bruttomarge und Aufschlag berechnen: Margenrechner",
+  "summary": "Rohertrag, Marge %, Aufschlag % und Verkaufspreis berechnen, Mengensummen ansehen und Aufschlag per Tabelle in Marge umrechnen.",
+  "description": "Marge und Aufschlag aus Einkaufs- und Verkaufspreis oder Zielwert berechnen: Umsatzbalken, Mengensummen, Umrechnungstabelle und CSV-Export im Browser.",
+  "keywords": "bruttomarge aufschlag rechner kalkulation verkaufspreis einkaufspreis rohertrag onlinehandel einzelhandel marge vs aufschlag",
+  "steps": [
+    "Berechnungsart wählen: „Kosten & Preis“ prüft einen bestehenden Preis, „Kosten & Marge %“ erreicht eine Zielmarge, „Kosten & Aufschlag %“ schlägt einen festen Prozentsatz auf die Kosten auf.",
+    "Stückkosten, den zweiten Wert der gewählten Berechnungsart und die Stückzahl eingeben, um Umsatz, Gesamtkosten und gesamten Rohertrag zu berechnen.",
+    "Vergleich von Marge und Aufschlag, Umsatzaufteilung und Umrechnungstabelle prüfen, dann den vollständigen CSV-Bericht kopieren oder herunterladen."
+  ],
+  "example": "Ein Produkt, das 60,00 kostet und für 100,00 verkauft wird, bringt 40,00 Rohertrag pro Stück. Das entspricht 40,00 % Bruttomarge (40 ÷ 100), aber 66,67 % Aufschlag (40 ÷ 60). Bei 100 Stück beträgt der Umsatz 10.000,00, die Gesamtkosten 6.000,00 und der gesamte Rohertrag 4.000,00.",
+  "faqs": [
+    {
+      "q": "Was ist der Unterschied zwischen Bruttomarge und Aufschlag?",
+      "a": "Beide messen den Rohertrag (Verkaufspreis minus Kosten), teilen ihn aber durch verschiedene Basen. Die Bruttomarge teilt ihn durch den Verkaufspreis (was von jedem Euro Umsatz bleibt), der Aufschlag durch die Kosten (wie viel auf den Einkauf draufgeschlagen wurde)."
+    },
+    {
+      "q": "Warum kann die Bruttomarge nie 100 % erreichen?",
+      "a": "Weil die Marge der Rohertrag geteilt durch den Verkaufspreis ist, müssten für 100 % die Kosten null sein. Bei positiven Kosten würde die Formel Verkaufspreis = Kosten ÷ (1 − Marge) bei 100 % durch null teilen, daher muss die Marge immer unter 100 % liegen."
+    },
+    {
+      "q": "Wie rechnet man 50 % Aufschlag in Bruttomarge um?",
+      "a": "Mit der Formel Marge = Aufschlag ÷ (1 + Aufschlag). Bei 50 % Aufschlag (0,50) ergibt das 0,50 ÷ 1,50 = 33,33 % Bruttomarge. Beispiel: Ein Artikel mit Kosten von 60 und 50 % Aufschlag wird für 90 verkauft und bringt 30 Gewinn, das sind 33,33 % von 90."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Preisangaben",
+    "modeLabel": "Berechnungsart",
+    "modeCostPrice": "Kosten & Preis",
+    "modeCostMargin": "Kosten & Marge %",
+    "modeCostMarkup": "Kosten & Aufschlag %",
+    "costLabel": "Stückkosten",
+    "priceLabel": "Verkaufspreis",
+    "targetMarginLabel": "Ziel-Bruttomarge (%)",
+    "targetMarkupLabel": "Zielaufschlag (%)",
+    "unitsLabel": "Menge (Stück)",
+    "resetDefaults": "Standardwerte wiederherstellen",
+    "resultsHeading": "Marge und Aufschlag",
+    "statusProfit": "Gewinn",
+    "statusLoss": "Verlust",
+    "statusBreakEven": "Kostendeckung",
+    "grossMarginLabel": "Bruttomarge",
+    "markupLabel": "Aufschlag",
+    "sellingPriceLabel": "Verkaufspreis",
+    "unitCostLabel": "Stückkosten",
+    "grossProfitUnit": "Rohertrag pro Stück",
+    "grossLossUnit": "Rohverlust pro Stück",
+    "costShareLabel": "Kostenanteil am Umsatz",
+    "notApplicable": "k. A.",
+    "visualBarLabel": "Umsatzaufteilung (Kosten und Gewinn)",
+    "costBarSegment": "Kosten",
+    "profitBarSegment": "Gewinn",
+    "lossBarNote": "Die Kosten übersteigen den Verkaufspreis: Dieser Artikel wird mit Rohverlust verkauft.",
+    "batchHeading": "Summen für die Gesamtmenge",
+    "totalRevenue": "Gesamtumsatz",
+    "totalCost": "Gesamtkosten",
+    "totalGrossProfit": "Gesamter Rohertrag",
+    "referenceHeading": "Umrechnungstabelle",
+    "referenceTabMarkup": "Aufschlag → Marge",
+    "referenceTabMargin": "Marge → Aufschlag",
+    "colMarkup": "Aufschlag %",
+    "colMargin": "Bruttomarge %",
+    "colMultiplier": "Faktor",
+    "applyRow": "Übernehmen",
+    "csvSectionCalc": "Berechnungsübersicht",
+    "csvSectionRefMarkup": "Referenz Aufschlag zu Marge",
+    "csvSectionRefMargin": "Referenz Marge zu Aufschlag",
+    "csvMetric": "Kennzahl",
+    "csvValue": "Wert",
+    "errorInvalidCost": "Bitte gültige, nicht negative Stückkosten eingeben.",
+    "errorCostMustBePositive": "Die Stückkosten müssen größer als 0 sein, wenn aus Zielmarge oder Zielaufschlag gerechnet wird.",
+    "errorInvalidPrice": "Bitte einen Verkaufspreis größer als 0 eingeben.",
+    "errorInvalidMargin": "Bitte eine gültige Bruttomarge in Prozent eingeben (−1.000 % oder höher).",
+    "errorMarginTooHigh": "Die Bruttomarge muss kleiner als 100 % sein.",
+    "errorInvalidMarkup": "Bitte einen gültigen Aufschlag bis 10.000 % eingeben.",
+    "errorMarkupTooLow": "Der Aufschlag muss größer als −100 % sein, damit der Verkaufspreis über 0 bleibt.",
+    "errorInvalidUnits": "Bitte eine gültige, nicht negative Stückzahl eingeben.",
+    "errorOverflow": "Die Ergebnisse sind zu groß für eine sichere Berechnung. Bitte die Eingaben verringern."
+  }
+}

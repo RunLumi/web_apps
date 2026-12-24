@@ -1,3 +1,5 @@
+import { leadingLocalizedNumber, parseLocalizedNumber } from '../../lib/i18n/numbers.ts';
+
 export type DelimiterMode = 'newline' | 'comma' | 'semicolon' | 'tab' | 'auto';
 export type ConcreteDelimiter = Exclude<DelimiterMode, 'auto'>;
 export type SortMode = 'none' | 'asc' | 'desc' | 'numeric';
@@ -78,8 +80,6 @@ const DEFAULT_CSV_LABELS: CsvLabels = {
   symmetricDiff: 'symmetric_diff',
 };
 
-const LEADING_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i;
-
 function normalizeLineEndings(input: string): string {
   return input.replace(/\r\n?/g, '\n');
 }
@@ -157,8 +157,7 @@ export function parseList(
   }
 
   const normalized = normalizeLineEndings(raw);
-  const resolvedDelimiter =
-    delimiterMode === 'auto' ? detectDelimiter(normalized) : delimiterMode;
+  const resolvedDelimiter = delimiterMode === 'auto' ? detectDelimiter(normalized) : delimiterMode;
 
   if (normalized.length === 0) {
     return { items: [], emptyRemoved: 0, resolvedDelimiter };
@@ -170,7 +169,8 @@ export function parseList(
 
   for (let i = 0; i < tokens.length; i++) {
     const token = trimItems ? tokens[i].trim() : tokens[i];
-    if (ignoreEmpty && token.length === 0) {
+    // A line holding only whitespace is blank even when trimming is off.
+    if (ignoreEmpty && token.trim().length === 0) {
       emptyRemoved++;
       continue;
     }
@@ -187,12 +187,22 @@ export function parseList(
   return { items, emptyRemoved, resolvedDelimiter };
 }
 
-function parseNumericValue(value: string): number | null {
+/** A number followed by an exponent, such as "1,5e3". */
+const EXPONENT_RE = /^([+-]?[\d.,'’ \u00a0\u202f]*\d)[eE]([+-]?\d+)/;
+
+/**
+ * Reads the number at the start of a line with the page locale's separators, such as "1,000"
+ * in English, "2,5" and "1.000" in German or "1 000" in French. Returns null when there is none.
+ */
+function leadingNumber(value: string, locale?: string): number | null {
   const trimmed = value.trim();
-  const match = LEADING_NUMBER_RE.exec(trimmed);
-  if (!match) return null;
-  const parsed = Number(match[0]);
-  return Number.isFinite(parsed) ? parsed : null;
+  const exponent = EXPONENT_RE.exec(trimmed);
+  const mantissa = exponent ? parseLocalizedNumber(exponent[1], locale) : null;
+  if (exponent && mantissa !== null) {
+    const scaled = mantissa * 10 ** Number(exponent[2]);
+    return Number.isFinite(scaled) ? scaled : null;
+  }
+  return leadingLocalizedNumber(trimmed, locale);
 }
 
 export function sortItems(items: readonly string[], mode: SortMode, locale?: string): string[] {
@@ -219,9 +229,11 @@ export function sortItems(items: readonly string[], mode: SortMode, locale?: str
   }
 
   // Numeric sort: numeric values ascending first, then non-numeric alphabetically.
+  // Each line is read once, not on every comparison.
+  const numbers = new Map(copy.map((item) => [item, leadingNumber(item, locale)]));
   return copy.sort((a, b) => {
-    const numA = parseNumericValue(a);
-    const numB = parseNumericValue(b);
+    const numA = numbers.get(a) ?? null;
+    const numB = numbers.get(b) ?? null;
     if (numA !== null && numB !== null) {
       return numA - numB || compareAlpha(a, b);
     }
@@ -240,7 +252,9 @@ function deduplicate(
 
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
-    const key = caseSensitive ? item : item.toLowerCase();
+    // NFC: a precomposed "é" and "e" plus a combining accent are the same text.
+    const normalized = item.normalize('NFC');
+    const key = caseSensitive ? normalized : normalized.toLowerCase();
     if (map.has(key)) {
       duplicates++;
     } else {
@@ -251,11 +265,7 @@ function deduplicate(
   return { map, duplicates };
 }
 
-export function compareLists(
-  rawA: string,
-  rawB: string,
-  options: CompareOptions = {},
-): CompareResult {
+export function compareLists(rawA: string, rawB: string, options: CompareOptions = {}): CompareResult {
   const delimiter = options.delimiter ?? 'newline';
   const trimItems = options.trimItems ?? true;
   const ignoreEmpty = options.ignoreEmpty ?? true;
@@ -335,12 +345,7 @@ export function formatOutput(items: readonly string[], format: OutputFormat = 'n
  * Escapes a single cell according to RFC-4180 CSV rules.
  */
 export function escapeCsvField(value: string): string {
-  if (
-    value.includes('"') ||
-    value.includes(',') ||
-    value.includes('\n') ||
-    value.includes('\r')
-  ) {
+  if (value.includes('"') || value.includes(',') || value.includes('\n') || value.includes('\r')) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;

@@ -7,6 +7,7 @@ import {
   csvEscape,
   estimateAudio,
   formatDuration,
+  getMaxStorageValue,
   type ComparisonPresetId,
 } from '../src/apps/audio-filesize-calculator/audio.ts';
 
@@ -383,4 +384,33 @@ test('validation rejects invalid durations, storage, file counts, and audio sett
     }),
     { ok: false, error: 'invalidSampleRate' },
   );
+});
+
+test('storage limit is 1 PB in both units, not 1,000,000 of whichever unit is picked', () => {
+  const run = (storageValue: number, storageUnit: 'MB' | 'GB') =>
+    estimateAudio({
+      mode: 'duration',
+      format: 'mp3',
+      sampleRate: 44100,
+      bitDepth: 16,
+      channels: 2,
+      bitrateKbps: 128,
+      storageValue,
+      storageUnit,
+      fileCount: 1,
+    });
+
+  assert.equal(getMaxStorageValue('GB'), 1_000_000);
+  assert.equal(getMaxStorageValue('MB'), 1_000_000_000);
+
+  // 2,000,000 MB is only 2 TB: 2e12 bytes / 16,000 B/s = 125,000,000 s
+  const twoTb = run(2_000_000, 'MB');
+  assert.equal(twoTb.ok, true);
+  if (!twoTb.ok || twoTb.value.mode !== 'duration') return;
+  assert.equal(twoTb.value.maxTotalSeconds, 125_000_000);
+
+  assert.equal(run(1_000_000_000, 'MB').ok, true);
+  assert.deepEqual(run(1_000_000_001, 'MB'), { ok: false, error: 'storageTooLarge' });
+  assert.equal(run(1_000_000, 'GB').ok, true);
+  assert.deepEqual(run(1_000_001, 'GB'), { ok: false, error: 'storageTooLarge' });
 });

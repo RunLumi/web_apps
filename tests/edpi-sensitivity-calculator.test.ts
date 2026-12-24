@@ -6,6 +6,7 @@ import {
   classifySensitivity,
   convertSensitivity,
   DEFAULT_EDPI_INPUT,
+  fitsOnPad,
   GAME_YAW,
   MAX_DPI,
   MAX_SENSITIVITY,
@@ -206,4 +207,18 @@ test('upper boundary inputs succeed and convertSensitivity helper matches formul
     0.556818,
     1e-5,
   );
+});
+
+test('speed range and pad note agree with the two-decimal cm/360 on screen', () => {
+  const res = calculateEdpi({ game: 'cs2', sourceDpi: 800, sensitivity: 0.9447, targetDpi: 800 });
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+  // 54.9955... cm is displayed as 55.00 cm, so it belongs to the >= 55 cm band.
+  assert.equal(res.data.cmPer360.toFixed(2), '55.00');
+  assert.ok(res.data.cmPer360 < 55);
+  assert.equal(res.data.range, 'veryLow');
+  assert.equal(classifySensitivity(54.99), 'low');
+
+  assert.equal(fitsOnPad(45.004), true);
+  assert.equal(fitsOnPad(45.006), false);
 });

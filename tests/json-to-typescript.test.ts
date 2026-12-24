@@ -20,8 +20,7 @@ function opts(overrides: Partial<GenerateOptions> = {}): GenerateOptions {
 }
 
 test('exact worked example matches locales in interface and zod modes', () => {
-  const sample =
-    '{"user":"An","posts":[{"id":1,"summary":"Hi","score":5},{"id":2,"score":null}]}';
+  const sample = '{"user":"An","posts":[{"id":1,"summary":"Hi","score":5},{"id":2,"score":null}]}';
 
   const tsResult = generateTypes(sample, opts({ mode: 'ts-interface', rootName: 'Root' }));
   assert.equal(tsResult.ok, true);
@@ -135,7 +134,10 @@ test('handles mixed-type arrays and empty arrays', () => {
 
   const zodRes = generateTypes(json, opts({ mode: 'zod' }));
   assert.equal(zodRes.ok, true);
-  assert.match(zodRes.code, /mixed: z\.array\(z\.union\(\[z\.number\(\), z\.string\(\), z\.boolean\(\)\]\)\),/);
+  assert.match(
+    zodRes.code,
+    /mixed: z\.array\(z\.union\(\[z\.number\(\), z\.string\(\), z\.boolean\(\)\]\)\),/,
+  );
   assert.match(
     zodRes.code,
     /mixedNullable: z\.array\(z\.union\(\[z\.number\(\), z\.string\(\)\]\)\.nullable\(\)\),/,
@@ -183,7 +185,10 @@ test('supports inline nested objects vs extracted named types', () => {
   const inlineTs = generateTypes(json, opts({ mode: 'ts-interface', inlineNested: true }));
   assert.equal(inlineTs.ok, true);
   assert.equal(inlineTs.stats.typeCount, 1);
-  assert.match(inlineTs.code, /user: \{\n {4}name: string;\n {4}address: \{\n {6}city: string;\n {4}\};\n {2}\};/);
+  assert.match(
+    inlineTs.code,
+    /user: \{\n {4}name: string;\n {4}address: \{\n {6}city: string;\n {4}\};\n {2}\};/,
+  );
 
   const inlineZod = generateTypes(json, opts({ mode: 'zod', inlineNested: true }));
   assert.equal(inlineZod.ok, true);
@@ -220,10 +225,7 @@ test('respects exportTypes, readonly, optionalAll, and detectIsoDates options', 
   assert.equal(tsRes.stats.isoDateCount, 3);
   assert.equal(tsRes.stats.optionalCount, 4);
 
-  const zodRes = generateTypes(
-    json,
-    opts({ mode: 'zod', exportTypes: false, detectIsoDates: true }),
-  );
+  const zodRes = generateTypes(json, opts({ mode: 'zod', exportTypes: false, detectIsoDates: true }));
   assert.equal(zodRes.ok, true);
   assert.doesNotMatch(zodRes.code, /^export /m);
   assert.match(zodRes.code, /createdAt: z\.string\(\)\.datetime\(\),/);
@@ -260,10 +262,7 @@ test('disambiguates colliding nested type names and handles top-level arrays', (
   assert.match(arrayRes.code, /switches\?: string;/);
   assert.match(arrayRes.code, /attachments: string\[\];/);
 
-  const arrayZodRes = generateTypes(
-    PRESET_JSON.products,
-    opts({ mode: 'zod', rootName: 'Products' }),
-  );
+  const arrayZodRes = generateTypes(PRESET_JSON.products, opts({ mode: 'zod', rootName: 'Products' }));
   assert.equal(arrayZodRes.ok, true);
   assert.match(arrayZodRes.code, /updatedAt: z\.string\(\)\.datetime\(\{ offset: true \}\),/);
 });
@@ -340,4 +339,93 @@ test('handles invalid JSON, empty input, size limit, depth guard, and formatting
   const badFormat = formatJsonInput('{bad}');
   assert.equal(badFormat.ok, false);
   assert.equal(badFormat.error, 'invalidJson');
+});
+
+test('keeps a __proto__ key as a real property in the Zod shape', () => {
+  const json = '{"__proto__":"x","id":1}';
+  const zodRes = generateTypes(json, opts({ mode: 'zod' }));
+  assert.equal(zodRes.ok, true);
+  assert.match(zodRes.code, /\["__proto__"\]: z\.string\(\),/);
+  const literal = /z\.object\((\{[\s\S]*?\})\);/.exec(zodRes.code)?.[1];
+  const z = { string: () => 's', number: () => 'n' };
+  const shape = new Function('z', `return (${literal});`)(z) as object;
+  assert.deepEqual(Object.keys(shape), ['__proto__', 'id']);
+
+  const tsRes = generateTypes(json, opts({ mode: 'ts-interface' }));
+  assert.equal(tsRes.ok, true);
+  assert.match(tsRes.code, /^ {2}__proto__: string;$/m);
+});
+
+test('keeps non-ASCII letters in generated type names', () => {
+  assert.equal(toPascalCase('người dùng'), 'NgườiDùng');
+  assert.equal(toPascalCase('người dùng'.normalize('NFD')), 'NgườiDùng');
+  assert.equal(toPascalCase('адресДоставки'), 'АдресДоставки');
+  assert.equal(toPascalCase('2 été'), 'Root2Été');
+
+  const res = generateTypes('{"địa_chỉ":{"city":"Hue"}}', opts({ rootName: 'Kết quả' }));
+  assert.equal(res.ok, true);
+  assert.equal(res.rootTypeName, 'KếtQuả');
+  assert.equal(res.fileName, 'kết-quả.ts');
+  assert.match(res.code, /export interface ĐịaChỉ \{/);
+  assert.match(res.code, /"địa_chỉ": ĐịaChỉ;/);
+});
+
+test('keycap emoji keys produce valid TypeScript identifiers', () => {
+  const name = toPascalCase('step 1\uFE0F\u20E3');
+  assert.equal(name, 'Step1');
+  assert.match(name, /^[\p{ID_Start}_$][\p{ID_Continue}$\u200C\u200D]*$/u);
+});
+
+test('singularizes common -ses, -zes and compound plural keys', () => {
+  const cases = {
+    responses: 'response',
+    houses: 'house',
+    courses: 'course',
+    databases: 'database',
+    purchases: 'purchase',
+    sizes: 'size',
+    caches: 'cache',
+    topMovies: 'topMovie',
+    tvSeries: 'tvSeries',
+    statuses: 'status',
+    orderStatuses: 'orderStatus',
+    aliases: 'alias',
+    lenses: 'lens',
+    boxes: 'box',
+    branches: 'branch',
+    dishes: 'dish',
+    quizzes: 'quiz',
+  };
+  for (const [plural, singular] of Object.entries(cases)) {
+    assert.equal(singularize(plural), singular, plural);
+  }
+  const res = generateTypes('{"responses":[{"id":1}]}', opts());
+  assert.equal(res.ok, true);
+  assert.match(res.code, /export interface Response \{/);
+});
+
+test('Format JSON keeps values exactly as typed', () => {
+  const res = formatJsonInput(
+    ' {"id":12345678901234567890,"rate":1.50,"a":1,"a":2,"s":"{[,:]} \\"q\\" \\\\","e":{ },"l":[ ]}\n',
+  );
+  assert.equal(res.ok, true);
+  assert.equal(
+    res.code,
+    [
+      '{',
+      '  "id": 12345678901234567890,',
+      '  "rate": 1.50,',
+      '  "a": 1,',
+      '  "a": 2,',
+      '  "s": "{[,:]} \\"q\\" \\\\",',
+      '  "e": {},',
+      '  "l": []',
+      '}',
+    ].join('\n'),
+  );
+  for (const preset of Object.values(PRESET_JSON)) {
+    const minified = formatJsonInput(JSON.stringify(JSON.parse(preset)));
+    assert.equal(minified.ok, true);
+    assert.equal(minified.code, preset);
+  }
 });

@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type SolveMode = 'cost-price' | 'cost-margin' | 'cost-markup';
 
 export const MODE_ORDER: readonly SolveMode[] = ['cost-price', 'cost-margin', 'cost-markup'];
@@ -273,78 +275,97 @@ export function calculateMarginMarkup(input: MarginInput): MarginCalculation {
   );
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+/**
+ * Format the current result for the other modes' inputs. Two decimals, with more added when
+ * rounding would turn a valid value into an invalid one (99.999% margin into 100%, a tiny price
+ * into 0) or would noticeably move a price that depends on how close the value is to its limit.
+ */
+export function carryOverFields(result: MarginResult) {
+  const round = (value: number, limit: number): string => {
+    for (let digits = 2; digits <= 12; digits += 1) {
+      const rounded = Number(value.toFixed(digits));
+      if (Math.abs(rounded - value) <= Math.abs(limit - value) * 0.001) return String(rounded);
+    }
+    return String(value);
+  };
+
+  return {
+    sellingPrice: round(result.sellingPrice, 0),
+    targetMarginPct: round(result.grossMarginPct, 100),
+    targetMarkupPct: result.markupPct === null ? null : round(result.markupPct, -100),
+  };
+}
+
+function escapeCsvCell(value: string, delimiter: string): string {
+  if (value.includes(delimiter) || /["\r\n]/.test(value)) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
 }
 
-function formatCsvRow(cells: readonly string[]): string {
-  return cells.map(escapeCsvCell).join(',');
+function formatCsvRow(cells: readonly string[], delimiter: string): string {
+  return cells.map((cell) => escapeCsvCell(cell, delimiter)).join(delimiter);
 }
 
-export function buildMarginCsv(result: MarginResult, labels: Record<string, string>): string {
+export function buildMarginCsv(
+  result: MarginResult,
+  labels: Record<string, string>,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
   const lines: string[] = [];
+  const row = (cells: readonly string[]) => formatCsvRow(cells, layout.delimiter);
+  const fixed = (value: number) => value.toFixed(2).replace('.', layout.decimal);
 
-  lines.push(formatCsvRow([labels.csvSectionCalc ?? 'Calculation summary', '', '']));
-  lines.push(formatCsvRow([labels.csvMetric ?? 'Metric', labels.csvValue ?? 'Value']));
+  lines.push(row([labels.csvSectionCalc ?? 'Calculation summary', '', '']));
+  lines.push(row([labels.csvMetric ?? 'Metric', labels.csvValue ?? 'Value']));
 
   const calcRows: Array<[string, string]> = [
-    [labels.unitCostLabel ?? 'Unit cost', result.cost.toFixed(2)],
-    [labels.sellingPriceLabel ?? 'Selling price', result.sellingPrice.toFixed(2)],
-    [labels.grossProfitUnit ?? 'Gross profit per unit', result.grossProfit.toFixed(2)],
-    [labels.grossMarginLabel ?? 'Gross margin (%)', `${result.grossMarginPct.toFixed(2)}%`],
+    [labels.unitCostLabel ?? 'Unit cost', fixed(result.cost)],
+    [labels.sellingPriceLabel ?? 'Selling price', fixed(result.sellingPrice)],
+    [labels.grossProfitUnit ?? 'Gross profit per unit', fixed(result.grossProfit)],
+    [labels.grossMarginLabel ?? 'Gross margin (%)', `${fixed(result.grossMarginPct)}%`],
     [
       labels.markupLabel ?? 'Markup (%)',
-      result.markupPct === null ? labels.notApplicable ?? 'N/A' : `${result.markupPct.toFixed(2)}%`,
+      result.markupPct === null ? (labels.notApplicable ?? 'N/A') : `${fixed(result.markupPct)}%`,
     ],
-    [labels.costShareLabel ?? 'Cost % of revenue', `${result.costSharePct.toFixed(2)}%`],
-    [labels.unitsLabel ?? 'Units', String(result.units)],
-    [labels.totalRevenue ?? 'Total revenue', result.totalRevenue.toFixed(2)],
-    [labels.totalCost ?? 'Total cost', result.totalCost.toFixed(2)],
-    [labels.totalGrossProfit ?? 'Total gross profit', result.totalGrossProfit.toFixed(2)],
+    [labels.costShareLabel ?? 'Cost % of revenue', `${fixed(result.costSharePct)}%`],
+    [labels.unitsLabel ?? 'Units', String(result.units).replace('.', layout.decimal)],
+    [labels.totalRevenue ?? 'Total revenue', fixed(result.totalRevenue)],
+    [labels.totalCost ?? 'Total cost', fixed(result.totalCost)],
+    [labels.totalGrossProfit ?? 'Total gross profit', fixed(result.totalGrossProfit)],
   ];
 
-  for (const row of calcRows) {
-    lines.push(formatCsvRow(row));
+  for (const cells of calcRows) {
+    lines.push(row(cells));
   }
 
   lines.push('');
-  lines.push(formatCsvRow([labels.csvSectionRefMarkup ?? 'Markup to margin reference']));
+  lines.push(row([labels.csvSectionRefMarkup ?? 'Markup to margin reference']));
   lines.push(
-    formatCsvRow([
+    row([
       labels.colMarkup ?? 'Markup %',
       labels.colMargin ?? 'Gross margin %',
       labels.colMultiplier ?? 'Price multiplier',
     ]),
   );
-  for (const row of MARKUP_REFERENCE_TABLE) {
+  for (const entry of MARKUP_REFERENCE_TABLE) {
     lines.push(
-      formatCsvRow([
-        `${row.markupPct.toFixed(2)}%`,
-        `${row.marginPct.toFixed(2)}%`,
-        `${row.multiplier.toFixed(2)}x`,
-      ]),
+      row([`${fixed(entry.markupPct)}%`, `${fixed(entry.marginPct)}%`, `${fixed(entry.multiplier)}x`]),
     );
   }
 
   lines.push('');
-  lines.push(formatCsvRow([labels.csvSectionRefMargin ?? 'Margin to markup reference']));
+  lines.push(row([labels.csvSectionRefMargin ?? 'Margin to markup reference']));
   lines.push(
-    formatCsvRow([
+    row([
       labels.colMargin ?? 'Gross margin %',
       labels.colMarkup ?? 'Markup %',
       labels.colMultiplier ?? 'Price multiplier',
     ]),
   );
-  for (const row of MARGIN_REFERENCE_TABLE) {
+  for (const entry of MARGIN_REFERENCE_TABLE) {
     lines.push(
-      formatCsvRow([
-        `${row.marginPct.toFixed(2)}%`,
-        `${row.markupPct.toFixed(2)}%`,
-        `${row.multiplier.toFixed(2)}x`,
-      ]),
+      row([`${fixed(entry.marginPct)}%`, `${fixed(entry.markupPct)}%`, `${fixed(entry.multiplier)}x`]),
     );
   }
 
