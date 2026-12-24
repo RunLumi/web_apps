@@ -1,8 +1,8 @@
 {
   "name": "Đánh vần bảng chữ cái ngữ âm NATO",
-  "title": "Chuyển đổi & giải mã bảng chữ cái ngữ âm NATO/ICAO kèm mã Morse",
+  "title": "Bảng NATO/ICAO: đánh vần, giải mã và xuất mã Morse",
   "summary": "Đánh vần văn bản thành từ mã vô tuyến chuẩn ICAO/NATO (Alfa đến Zulu), giải mã ngược về chữ thường và tra cứu mã Morse.",
-  "description": "Công cụ bảng chữ cái ngữ âm NATO và ICAO hoạt động ngoại tuyến: đánh vần tên gọi, mã số sê-ri theo chuẩn Alfa/Juliett, bật cách đọc số vô tuyến Niner/Fife/Tree, giải mã biến thể Alpha và tra cứu bảng Morse A–Z, 0–9.",
+  "description": "Đánh vần mã gọi, số sê-ri, tên theo bảng ngữ âm NATO/ICAO, đọc số Niner/Fife/Tree, giải mã Alpha, tra Morse A–Z, 0–9. Miễn phí.",
   "keywords": "bảng chữ cái ngữ âm nato icao đánh vần vô tuyến alpha bravo juliett niner fife tree mã morse giải mã hàng không",
   "steps": [
     "Chọn chế độ Mã hóa (Chữ → NATO) hoặc Giải mã (NATO → Chữ), sau đó nhập mã định danh, số sê-ri hoặc chuỗi từ ngữ âm — hoặc bấm mẫu nhanh như LUMI-42 hay SOS.",

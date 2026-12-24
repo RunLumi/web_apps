@@ -48,7 +48,7 @@
     "chaptersCount": "chương",
     "episodeLengthLabel": "Thời lượng",
     "dedupedLabel": "mốc trùng đã bỏ",
-    "clampedLabel": "đã giới hạn về 00:00",
+    "clampedLabel": "chương đã giới hạn về 00:00",
     "emptyPrompt": "Dán danh sách mốc thời gian ở bên trái để phân tích, kiểm tra và xuất file.",
     "warningsHeading": "Kiểm tra tiêu chuẩn",
     "warningsAllGood": "Đạt chuẩn YouTube & ứng dụng podcast — không có cảnh báo.",

@@ -34,6 +34,8 @@ export type EncodeResult = {
   charCount: number;
   wordCount: number;
   unknownCount: number;
+  /** Each unrecognized character once, in order of first appearance. */
+  unknownChars: string[];
   morseOutput: string;
 };
 
@@ -145,9 +147,27 @@ for (const entry of [...NATO_LETTERS, ...NATO_DIGITS, ...NATO_SYMBOLS]) {
   }
 }
 
+// Typographic quotes and dashes that phone keyboards and word processors substitute for ASCII.
+const LOOKALIKES: Readonly<Record<string, string>> = {
+  '\u2018': "'",
+  '\u2019': "'",
+  '\u201C': '"',
+  '\u201D': '"',
+  '\u2010': '-',
+  '\u2011': '-',
+  '\u2012': '-',
+  '\u2013': '-',
+  '\u2014': '-',
+  '\u2212': '-',
+};
+
 export function getNatoEntry(char: string): NatoEntry | undefined {
   if (!char) return undefined;
-  return CHAR_MAP.get(char.toUpperCase());
+  const direct = CHAR_MAP.get((LOOKALIKES[char] ?? char).toUpperCase());
+  if (direct) return direct;
+  // An accented Latin letter is spelled as its base letter. Only letters: '≠' must not become '='.
+  const base = char.normalize('NFD').replace(/\p{M}/gu, '');
+  return /^[a-z]$/i.test(base) ? CHAR_MAP.get(base.toUpperCase()) : undefined;
 }
 
 export function encodeNato(input: string, options: EncodeOptions = {}): EncodeResult {
@@ -162,7 +182,8 @@ export function encodeNato(input: string, options: EncodeOptions = {}): EncodeRe
     skipPunctuation = false,
   } = options;
 
-  const trimmed = input.trim();
+  // NFC joins a letter and a separate combining accent into one character.
+  const trimmed = input.normalize('NFC').trim();
   if (!trimmed) {
     return {
       output: '',
@@ -170,6 +191,7 @@ export function encodeNato(input: string, options: EncodeOptions = {}): EncodeRe
       charCount: 0,
       wordCount: 0,
       unknownCount: 0,
+      unknownChars: [],
       morseOutput: '',
     };
   }
@@ -178,6 +200,7 @@ export function encodeNato(input: string, options: EncodeOptions = {}): EncodeRe
   const groups: EncodedChar[][] = [];
   let charCount = 0;
   let unknownCount = 0;
+  const unknownChars = new Set<string>();
 
   for (const rawWord of rawWords) {
     const group: EncodedChar[] = [];
@@ -209,6 +232,7 @@ export function encodeNato(input: string, options: EncodeOptions = {}): EncodeRe
         });
         charCount++;
         unknownCount++;
+        unknownChars.add(ch);
       }
     }
     if (group.length > 0) {
@@ -235,6 +259,7 @@ export function encodeNato(input: string, options: EncodeOptions = {}): EncodeRe
     charCount,
     wordCount: groups.length,
     unknownCount,
+    unknownChars: Array.from(unknownChars),
     morseOutput,
   };
 }
@@ -313,7 +338,8 @@ export function decodeNato(input: string): DecodeResult {
         continue;
       }
 
-      const subTokens = splitHyphenatedToken(raw);
+      // Pasted lists often carry commas or full stops; a lone mark stays as it is.
+      const subTokens = splitHyphenatedToken(raw.replace(/[,;.]+$/, '') || raw);
       for (const sub of subTokens) {
         const entry = WORD_MAP.get(sub.toLowerCase());
         if (entry) {

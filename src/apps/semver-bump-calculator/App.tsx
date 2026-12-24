@@ -191,11 +191,11 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
 
             <p className="meta" dir="ltr">
-              {result.currentFormatted} → {result.nextFormatted} ·{' '}
-              {formatNumber(lang, result.recognizedCount)} {ui.recognizedUnit} ·{' '}
-              {formatNumber(lang, result.breakingCount)} {ui.breakingUnit}
+              {result.currentFormatted} → {result.nextFormatted} · {ui.recognizedUnit}:{' '}
+              {formatNumber(lang, result.recognizedCount)} · {ui.breakingUnit}:{' '}
+              {formatNumber(lang, result.breakingCount)}
               {result.unrecognizedCount > 0
-                ? ` · ${formatNumber(lang, result.unrecognizedCount)} ${ui.unrecognizedUnit}`
+                ? ` · ${ui.unrecognizedUnit}: ${formatNumber(lang, result.unrecognizedCount)}`
                 : ''}
             </p>
 

@@ -83,6 +83,8 @@ export type CrossOutcome = CrossResult | CrossError;
 export type SummaryLabels = {
   title: string;
   crossLabel: string;
+  dominanceLabel: string;
+  dominanceNames: Record<DominanceMode, string>;
   genotypeRatioLabel: string;
   phenotypeRatioLabel: string;
   genotypesHeading: string;
@@ -90,6 +92,38 @@ export type SummaryLabels = {
   phenotypeNames: Record<PhenotypeKey, string>;
   formatPercent: (fraction: number) => string;
 };
+
+export type TraitNames = {
+  dom1: string;
+  rec1: string;
+  intermediate: string;
+  dom2: string;
+  rec2: string;
+};
+
+/**
+ * Display name per phenotype: the typed trait label, or the fallback when the field is blank.
+ * Dihybrid fallbacks must differ per gene, or the classes read "Dominant + Dominant".
+ */
+export function resolvePhenotypeNames(
+  typed: TraitNames,
+  fallbacks: TraitNames,
+): Record<PhenotypeKey, string> {
+  const pick = (key: keyof TraitNames) => typed[key].trim() || fallbacks[key];
+  const d1 = pick('dom1');
+  const r1 = pick('rec1');
+  const d2 = pick('dom2');
+  const r2 = pick('rec2');
+  return {
+    dominant: d1,
+    intermediate: pick('intermediate'),
+    recessive: r1,
+    dom_dom: `${d1} + ${d2}`,
+    dom_rec: `${d1} + ${r2}`,
+    rec_dom: `${r1} + ${d2}`,
+    rec_rec: `${r1} + ${r2}`,
+  };
+}
 
 const MONO_PATTERN = /^[A-Za-z]{2}$/;
 const DI_PATTERN = /^[A-Za-z]{4}$/;
@@ -446,6 +480,10 @@ export function formatCrossSummary(result: CrossResult, labels: SummaryLabels): 
   const lines: string[] = [
     labels.title,
     `${labels.crossLabel}: ${result.parent1.canonical} × ${result.parent2.canonical}`,
+    // Dihybrid crosses are always complete dominance, so only monohybrid copies name the model.
+    ...(result.mode === 'monohybrid'
+      ? [`${labels.dominanceLabel}: ${labels.dominanceNames[result.dominance]}`]
+      : []),
     `${labels.genotypeRatioLabel}: ${result.genotypeRatio}`,
     labels.genotypesHeading + ':',
     ...result.genotypes.map(

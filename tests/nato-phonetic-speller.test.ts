@@ -132,12 +132,12 @@ describe('nato-phonetic-speller', () => {
   });
 
   it('handles unknown characters when encoding and unknown tokens when decoding', () => {
-    const enc = encodeNato('AéB');
-    assert.equal(enc.output, 'Alfa é Bravo');
+    const enc = encodeNato('AøB');
+    assert.equal(enc.output, 'Alfa ø Bravo');
     assert.equal(enc.unknownCount, 1);
     assert.equal(enc.groups[0][1].kind, 'unknown');
 
-    const encSkipped = encodeNato('AéB', { skipPunctuation: true });
+    const encSkipped = encodeNato('AøB', { skipPunctuation: true });
     assert.equal(encSkipped.output, 'Alfa Bravo');
     assert.equal(encSkipped.unknownCount, 0);
 

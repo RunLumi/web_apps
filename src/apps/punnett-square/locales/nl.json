@@ -1,0 +1,81 @@
+{
+  "name": "Punnett-vierkant-calculator",
+  "title": "Punnett-vierkant maken: monohybride en dihybride kruising",
+  "summary": "Maak monohybride 2×2- en dihybride 4×4-kruisingen met genotype- en fenotypeverhoudingen.",
+  "description": "Maak monohybride en dihybride Punnett-vierkanten met genotype- en fenotypeverhoudingen, probeer onvolledige dominantie en kopieer de samenvatting.",
+  "keywords": "punnett vierkant calculator kruisingsschema monohybride dihybride kruising genetica mendel genotype fenotype verhouding allelen erfelijkheid dna",
+  "steps": [
+    "Kies Monohybride (2×2) voor één gen of Dihybride (4×4) voor twee onafhankelijke genen en voer beide oudergenotypen in of kies een snelle voorinstelling.",
+    "Bij monohybride kruisingen kun je wisselen tussen volledige en onvolledige dominantie en eigen namen voor eigenschappen toevoegen voor duidelijkere fenotypen.",
+    "Bekijk het ingekleurde Punnett-vierkant, de kanstabellen voor genotypen en fenotypen en de vereenvoudigde verhoudingen en kopieer daarna de opgemaakte samenvatting."
+  ],
+  "example": "Bij een monohybride kruising Aa × Aa vormen de gameten A en a samen 4 vakjes: 1 AA (25%), 2 Aa (50%) en 1 aa (25%), wat een genotypeverhouding van 1:2:1 geeft. Bij volledige dominantie hebben AA en Aa hetzelfde dominante fenotype: 75% dominant en 25% recessief (een fenotypeverhouding van 3:1). Bij een dihybride kruising AaBb × AaBb leveren 16 combinaties de klassieke fenotypeverhouding 9:3:3:1 op (56,25%, 18,75%, 18,75% en 6,25%).",
+  "faqs": [
+    {
+      "q": "Wat is het verschil tussen een monohybride en een dihybride kruising?",
+      "a": "Een monohybride kruising volgt de overerving van één gen met twee allelen (zoals Aa × Aa) in een raster van 2×2 met 4 combinaties. Een dihybride kruising volgt twee onafhankelijk overervende genen (zoals AaBb × AaBb) in een raster van 4×4 met 16 combinaties."
+    },
+    {
+      "q": "Hoe verandert onvolledige dominantie de fenotypeverhouding?",
+      "a": "Bij volledige dominantie hebben heterozygote nakomelingen (Aa) hetzelfde fenotype als homozygoot dominante (AA), wat bij Aa × Aa een verhouding van 3:1 geeft. Bij onvolledige dominantie heeft Aa een intermediair fenotype, zodat de fenotypeverhouding gelijk is aan de genotypeverhouding 1:2:1."
+    },
+    {
+      "q": "Volgen alle biologische eigenschappen in de praktijk de eenvoudige mendeliaanse verhoudingen van het Punnett-vierkant?",
+      "a": "Nee. Veel eigenschappen zijn polygeen (bepaald door meerdere genen), codominant (beide allelen komen samen tot uiting, zoals bij de ABO-bloedgroepen), geslachtsgebonden, genetisch gekoppeld op hetzelfde chromosoom of sterk beïnvloed door de omgeving. Punnett-vierkanten modelleren geïdealiseerde gevallen met één gen en met onafhankelijke verdeling."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Type kruising",
+    "modeMonohybrid": "Monohybride (2×2)",
+    "modeDihybrid": "Dihybride (4×4)",
+    "presetsLabel": "Snelle voorinstellingen",
+    "parentsHeading": "Genotypen van de ouders",
+    "parent1Label": "Ouder 1",
+    "parent2Label": "Ouder 2",
+    "parent1MonoPlaceholder": "bijv. Aa",
+    "parent2MonoPlaceholder": "bijv. Aa",
+    "parent1DiPlaceholder": "bijv. AaBb",
+    "parent2DiPlaceholder": "bijv. AaBb",
+    "swapParents": "Ouders omwisselen",
+    "dominanceLabel": "Dominantiemodel",
+    "dominanceComplete": "Volledige dominantie",
+    "dominanceIncomplete": "Onvolledige dominantie",
+    "traitLabelsHeading": "Namen van eigenschappen (optioneel)",
+    "gene1DominantLabel": "Dominante eigenschap van gen 1",
+    "gene1RecessiveLabel": "Recessieve eigenschap van gen 1",
+    "gene1IntermediateLabel": "Intermediaire eigenschap",
+    "gene2DominantLabel": "Dominante eigenschap van gen 2",
+    "gene2RecessiveLabel": "Recessieve eigenschap van gen 2",
+    "traitPlaceholderDom": "Dominante eigenschap",
+    "traitPlaceholderRec": "Recessieve eigenschap",
+    "traitPlaceholderInt": "Intermediaire vorm",
+    "traitPlaceholderDom1": "Gen 1 dominant",
+    "traitPlaceholderRec1": "Gen 1 recessief",
+    "traitPlaceholderDom2": "Gen 2 dominant",
+    "traitPlaceholderRec2": "Gen 2 recessief",
+    "resultHeading": "Resultaat van de kruising",
+    "punnettHeading": "Punnett-vierkant",
+    "gametesCaption": "Gameten van ouder 1 (rijen) × gameten van ouder 2 (kolommen)",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "Genotypeverhouding",
+    "phenotypeRatioLabel": "Fenotypeverhouding",
+    "totalOffspringLabel": "Totaal aantal combinaties",
+    "genotypesHeading": "Verdeling van genotypen",
+    "phenotypesHeading": "Verdeling van fenotypen",
+    "colGenotype": "Genotype",
+    "colPhenotype": "Fenotype",
+    "colCount": "Aantal",
+    "colShare": "Kans",
+    "colRatio": "Verhouding",
+    "phenoDominant": "Dominant",
+    "phenoIntermediate": "Intermediair",
+    "phenoRecessive": "Recessief",
+    "summaryTitle": "Samenvatting Punnett-vierkant",
+    "crossLabel": "Kruising",
+    "errorEmptyInput": "Voer de genotypen van beide ouders in.",
+    "errorInvalidMono": "Voer per ouder 2 letters van hetzelfde gen in (bijvoorbeeld AA, Aa of aa).",
+    "errorInvalidDi": "Voer per ouder 4 letters in voor 2 genenparen (bijvoorbeeld AaBb of aabb).",
+    "errorLetterMismatch": "Beide ouders moeten dezelfde genletters gebruiken.",
+    "errorDuplicateGene": "Gebruik voor een dihybride kruising twee verschillende genletters (bijvoorbeeld A en B)."
+  }
+}

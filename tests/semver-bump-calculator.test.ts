@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   DEFAULT_COMMITS,
@@ -328,5 +329,59 @@ describe('unrecognized commits and input bounds', () => {
       assert.equal(pre1.nextFormatted, '0.4.0');
       assert.equal(pre1.effectiveBump, 'minor');
     }
+  });
+});
+
+describe('stable release from a prerelease', () => {
+  const next = (version: string, commits: string) => {
+    const res = calculateSemVerBump(version, commits);
+    assert.equal(res.ok, true);
+    return res.ok ? res.nextFormatted : '';
+  };
+
+  it('finalizes a prerelease that already covers the bump', () => {
+    assert.equal(next('1.4.2-alpha.1', 'fix: a'), '1.4.2');
+    assert.equal(next('1.5.0-beta.1', 'feat: a'), '1.5.0');
+    assert.equal(next('2.0.0-rc.0', 'feat!: a'), '2.0.0');
+  });
+
+  it('still bumps when the commits outgrow the prerelease', () => {
+    assert.equal(next('1.4.2-alpha.1', 'feat: a'), '1.5.0');
+    assert.equal(next('1.5.0-beta.1', 'feat!: a'), '2.0.0');
+  });
+});
+
+describe('commits that require no release', () => {
+  it('keeps build metadata and offers no changelog or tag', () => {
+    for (const prerelease of ['', 'beta'] as const) {
+      const res = calculateSemVerBump('1.4.2+build.7', 'docs: a', { prerelease });
+      assert.equal(res.ok, true);
+      if (!res.ok) return;
+      assert.equal(res.nextFormatted, '1.4.2+build.7');
+      assert.equal(res.changelog, '');
+      assert.equal(res.gitTagCommand, '');
+    }
+  });
+
+  it('drops build metadata once a commit does require a release', () => {
+    const res = calculateSemVerBump('1.4.2+build.7', 'fix: a');
+    assert.equal(res.ok && res.nextFormatted, '1.4.3');
+  });
+
+  it('still reports an invalid version with build metadata', () => {
+    assert.deepEqual(calculateSemVerBump('1.4.2+', 'docs: a'), {
+      ok: false,
+      error: 'invalid-version',
+    });
+  });
+});
+
+describe('privacy note', () => {
+  it('limits the claim to the input, since every page loads analytics', () => {
+    const file = new URL('../src/apps/semver-bump-calculator/locales/en.json', import.meta.url);
+    const note = (JSON.parse(readFileSync(file, 'utf8')) as { ui: { privacyNote: string } }).ui
+      .privacyNote;
+    assert.match(note, /never sent or stored/);
+    assert.doesNotMatch(note, /zero network|locally/);
   });
 });

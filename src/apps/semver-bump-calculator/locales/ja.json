@@ -1,0 +1,81 @@
+{
+  "name": "Conventional Commits対応SemVerバージョン計算ツール",
+  "title": "SemVer計算ツール|Conventional Commitsから次のバージョンを判定",
+  "summary": "Conventional Commitsを解析し、次のSemVerバージョン、1.0前の0.xの上げ方、プレリリースタグ、Markdownの変更履歴、git tagコマンドを算出します。",
+  "description": "Conventional CommitsからSemVer 2.0.0のメジャー、マイナー、パッチ、プレリリースをブラウザ内で判定。0.xルール、不正な行の指摘、変更履歴、git tagに対応。",
+  "keywords": "semver 計算 セマンティックバージョニング 2.0.0 バージョンアップ conventional commits メジャー マイナー パッチ プレリリース changelog 生成 git tag",
+  "steps": [
+    "現在のSemVer 2.0.0バージョンを入力し(先頭のvの有無は問わず、プレリリースやビルドメタデータも可)、必要に応じてプレリリースチャンネルを選びます。",
+    "Conventional Commitsのコミットメッセージを1件以上貼り付けます(任意のscope、破壊的変更を示す!、BREAKING CHANGE:フッターも可)。サンプルを読み込むこともできます。",
+    "算出された次のバージョンとコミットの内訳表を確認し、分類されたMarkdownの変更履歴またはgit tagコマンドをコピーします。"
+  ],
+  "example": "1.4.2から「feat(auth): add OAuth2 login」「fix(api): handle empty query string」「docs: update README」を入力すると、マイナーが上がって1.5.0になります。ここに「feat(api)!: drop legacy v1 auth endpoints」のような破壊的コミットを加えると、メジャーアップ(2.0.0)が推奨されます。0.x初期開発モードを有効にして0.3.1から始めた場合は0.4.0です。",
+  "faqs": [
+    {
+      "q": "Conventional CommitsはSemVerのバージョンアップにどう対応しますか?",
+      "a": "Conventional Commits 1.0.0では、featはマイナー、fix(と任意でperf)はパッチ、破壊的変更の印があるコミットはメジャーを上げます。docs、style、refactor、test、build、ci、chore、revertなどの種類だけではバージョンは上がりません。"
+    },
+    {
+      "q": "0.y.zの初期開発モードでは上げ方がどう変わりますか?",
+      "a": "1.0より前のバージョン(メジャーが0)では、SemVerは公開APIが安定していないとみなします。0.x初期開発モードを有効にすると、破壊的変更はメジャーではなくマイナーを上げ(例: 0.3.1から0.4.0)、featコミットはマイナーではなくパッチを上げます(0.3.1から0.3.2)。"
+    },
+    {
+      "q": "「!」とBREAKING CHANGE:フッターは何が違いますか?",
+      "a": "どちらもConventional Commits 1.0.0で破壊的変更を表し、バージョンの上げ方は同じです。コロンの直前に!を付ける形(例: feat(api)!: drop v1)は件名を簡潔にでき、BREAKING CHANGE:またはBREAKING-CHANGE:フッターを使うと詳しい移行手順を変更履歴に含められます。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "バージョンとコミット",
+    "clear": "クリア",
+    "loadExample": "サンプルを読み込む",
+    "presetPatch": "パッチのみ",
+    "presetMinor": "マイナー",
+    "presetMajor": "破壊的メジャー",
+    "presetPre1": "0.x(1.0前)",
+    "currentVersionLabel": "現在のバージョン",
+    "currentVersionPlaceholder": "1.4.2 または v1.4.2-alpha.1",
+    "prereleaseLabel": "プレリリースチャンネル",
+    "prereleaseNone": "なし(安定版)",
+    "prereleaseAlpha": "alpha",
+    "prereleaseBeta": "beta",
+    "prereleaseRc": "rc",
+    "commitsLabel": "コミットメッセージ(Conventional Commits)",
+    "commitsPlaceholder": "feat(auth): add OAuth2 login\nfix(api): handle empty query string\ndocs: update README",
+    "initialDevToggle": "0.x初期開発ルールを適用(破壊的変更→マイナー、feat→パッチ)",
+    "includeVPrefixToggle": "出力とgit tagの先頭にvを付ける",
+    "perfAsPatchToggle": "perfコミットをパッチとして扱う",
+    "outputHeading": "推奨リリース",
+    "nextVersionLabel": "次のバージョン",
+    "bumpTypeLabel": "更新区分",
+    "bumpMajor": "メジャー",
+    "bumpMinor": "マイナー",
+    "bumpPatch": "パッチ",
+    "bumpNone": "なし",
+    "recognizedUnit": "解析済み",
+    "breakingUnit": "破壊的変更",
+    "unrecognizedUnit": "認識不可",
+    "initialDevNotice": "0.x初期開発ルールを適用しました。破壊的変更はマイナー、featコミットはパッチを上げます。",
+    "unrecognizedWarning": "Conventional Commits 1.0.0に合わない行があります。下の表に示していますが、バージョンの判定には影響しません。",
+    "emptyCommitsNotice": "左側にコミットメッセージを貼り付けると、次のバージョンを計算します。",
+    "noBumpNotice": "現在のコミットと設定では、バージョンを変更する必要はありません。",
+    "colType": "種類",
+    "colScope": "スコープ",
+    "colBump": "区分",
+    "colBreaking": "破壊的変更",
+    "colSummary": "概要",
+    "statusUnrecognized": "認識不可",
+    "emptyCell": "—",
+    "yes": "はい",
+    "no": "いいえ",
+    "changelogHeading": "Markdownの変更履歴",
+    "copyChangelog": "変更履歴をコピー",
+    "gitTagHeading": "git tagコマンド",
+    "copyGitTag": "コマンドをコピー",
+    "errorEmptyVersion": "現在のSemVerバージョンを入力してください(例: 1.4.2、v0.3.1)。",
+    "errorVersionTooLong": "バージョン文字列が128文字の上限を超えています。",
+    "errorInvalidVersion": "SemVer 2.0.0の形式ではありません。major.minor.patchの形で入力してください(先頭のv、プレリリース、ビルドメタデータは任意)。",
+    "errorCommitsTooLong": "コミットログが200,000文字の上限を超えています。",
+    "errorTooManyLines": "コミットログが2,000行の上限を超えています。",
+    "privacyNote": "バージョンとコミットメッセージはブラウザ内で処理され、送信も保存もされません。"
+  }
+}

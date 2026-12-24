@@ -7,10 +7,10 @@ import {
   describeCellPhenotype,
   formatCrossSummary,
   formatRatioAnnouncement,
+  resolvePhenotypeNames,
   type CrossErrorCode,
   type CrossMode,
   type DominanceMode,
-  type PhenotypeKey,
 } from './punnett';
 
 type Preset = {
@@ -142,26 +142,23 @@ export default function App({ lang, ui, common }: AppProps) {
   const outcome = computeCross(parent1, parent2, mode, dominance);
   const presets = mode === 'monohybrid' ? MONO_PRESETS : DI_PRESETS;
 
-  const d1 = dom1Label.trim() || ui.phenoDominant;
-  const r1 = rec1Label.trim() || ui.phenoRecessive;
-  const inter = intLabel.trim() || ui.phenoIntermediate;
-  const d2 = dom2Label.trim() || ui.phenoDominant;
-  const r2 = rec2Label.trim() || ui.phenoRecessive;
-
-  const phenotypeNames: Record<PhenotypeKey, string> = {
-    dominant: d1,
-    intermediate: inter,
-    recessive: r1,
-    dom_dom: `${d1} + ${d2}`,
-    dom_rec: `${d1} + ${r2}`,
-    rec_dom: `${r1} + ${d2}`,
-    rec_rec: `${r1} + ${r2}`,
-  };
+  const phenotypeNames = resolvePhenotypeNames(
+    { dom1: dom1Label, rec1: rec1Label, intermediate: intLabel, dom2: dom2Label, rec2: rec2Label },
+    {
+      dom1: mode === 'dihybrid' ? ui.traitPlaceholderDom1 : ui.phenoDominant,
+      rec1: mode === 'dihybrid' ? ui.traitPlaceholderRec1 : ui.phenoRecessive,
+      intermediate: ui.phenoIntermediate,
+      dom2: ui.traitPlaceholderDom2,
+      rec2: ui.traitPlaceholderRec2,
+    },
+  );
 
   const summaryText = outcome.ok
     ? formatCrossSummary(outcome, {
         title: ui.summaryTitle,
         crossLabel: ui.crossLabel,
+        dominanceLabel: ui.dominanceLabel,
+        dominanceNames: { complete: ui.dominanceComplete, incomplete: ui.dominanceIncomplete },
         genotypeRatioLabel: ui.genotypeRatioLabel,
         phenotypeRatioLabel: ui.phenotypeRatioLabel,
         genotypesHeading: ui.genotypesHeading,

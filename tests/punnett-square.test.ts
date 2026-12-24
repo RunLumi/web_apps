@@ -8,6 +8,7 @@ import {
   formatRatioAnnouncement,
   gcd,
   gcdArray,
+  resolvePhenotypeNames,
   simplifyRatio,
 } from '../src/apps/punnett-square/punnett.ts';
 
@@ -247,6 +248,8 @@ test('formatCrossSummary produces structured copy text', () => {
   const summary = formatCrossSummary(result, {
     title: 'Punnett Square Summary',
     crossLabel: 'Cross',
+    dominanceLabel: 'Dominance model',
+    dominanceNames: { complete: 'Complete dominance', incomplete: 'Incomplete dominance' },
     genotypeRatioLabel: 'Genotype ratio',
     phenotypeRatioLabel: 'Phenotype ratio',
     genotypesHeading: 'Genotype breakdown',
@@ -356,4 +359,57 @@ test('genotype inputs do not let mobile keyboards change letter case', () => {
   const upper = computeCross('AA', 'AA', 'monohybrid');
   assert.equal(upper.ok && upper.genotypes[0].fraction, 1);
   assert.equal(computeCross('a', 'aa', 'monohybrid').ok, false);
+});
+
+test('blank trait labels fall back per gene so dihybrid classes stay distinct', () => {
+  const fallbacks = {
+    dom1: 'Gene 1 dominant',
+    rec1: 'Gene 1 recessive',
+    intermediate: 'Intermediate',
+    dom2: 'Gene 2 dominant',
+    rec2: 'Gene 2 recessive',
+  };
+  const blank = { dom1: '', rec1: '', intermediate: '', dom2: '', rec2: '' };
+  const names = resolvePhenotypeNames(blank, fallbacks);
+  assert.equal(names.dom_rec, 'Gene 1 dominant + Gene 2 recessive');
+  assert.equal(names.rec_dom, 'Gene 1 recessive + Gene 2 dominant');
+  // Boundary: typed labels are trimmed and mix with fallbacks.
+  const mixed = resolvePhenotypeNames({ ...blank, dom1: ' Purple ', rec2: 'Wrinkled' }, fallbacks);
+  assert.equal(mixed.dom_dom, 'Purple + Gene 2 dominant');
+  assert.equal(mixed.dom_rec, 'Purple + Wrinkled');
+  // Failure path: whitespace only counts as blank.
+  assert.equal(resolvePhenotypeNames({ ...blank, dom1: '   ' }, fallbacks).dominant, 'Gene 1 dominant');
+
+  const app = readFileSync(new URL('../src/apps/punnett-square/App.tsx', import.meta.url), 'utf8');
+  // Wiring: each fallback is the dihybrid gene label in dihybrid mode, so every key is checked.
+  assert.match(app, /dom1: mode === 'dihybrid' \? ui\.traitPlaceholderDom1 : ui\.phenoDominant/);
+  assert.match(app, /rec1: mode === 'dihybrid' \? ui\.traitPlaceholderRec1 : ui\.phenoRecessive/);
+  assert.match(app, /dom2: ui\.traitPlaceholderDom2/);
+  assert.match(app, /rec2: ui\.traitPlaceholderRec2/);
+});
+
+test('the copied summary names the dominance model of a monohybrid cross only', () => {
+  const summary = (mode: 'monohybrid' | 'dihybrid', p: string, dominance: 'complete' | 'incomplete') => {
+    const result = computeCross(p, p, mode, dominance);
+    assert.ok(result.ok);
+    return formatCrossSummary(result, {
+      title: 'T',
+      crossLabel: 'Cross',
+      dominanceLabel: 'Dominance model',
+      dominanceNames: { complete: 'Complete dominance', incomplete: 'Incomplete dominance' },
+      genotypeRatioLabel: 'G',
+      phenotypeRatioLabel: 'P',
+      genotypesHeading: 'GH',
+      phenotypesHeading: 'PH',
+      phenotypeNames: resolvePhenotypeNames(
+        { dom1: '', rec1: '', intermediate: '', dom2: '', rec2: '' },
+        { dom1: 'D', rec1: 'R', intermediate: 'I', dom2: 'D2', rec2: 'R2' },
+      ),
+      formatPercent: (f) => String(f),
+    });
+  };
+  assert.match(summary('monohybrid', 'Aa', 'complete'), /^Dominance model: Complete dominance$/m);
+  assert.match(summary('monohybrid', 'Aa', 'incomplete'), /^Dominance model: Incomplete dominance$/m);
+  // Boundary and failure path: a dihybrid copy never claims a model the toggle cannot apply.
+  assert.doesNotMatch(summary('dihybrid', 'AaBb', 'incomplete'), /Dominance model/);
 });

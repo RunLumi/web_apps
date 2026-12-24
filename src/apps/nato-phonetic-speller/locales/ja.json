@@ -1,0 +1,74 @@
+{
+  "name": "NATOフォネティックコード変換",
+  "title": "NATO/ICAOフォネティックコード変換・解読とモールス符号",
+  "summary": "文字列をICAO/NATOの公式な無線通話コード（AlfaからZulu）で読み上げ表記に変換し、コードから元の文字への解読やモールス符号の確認もできます。",
+  "description": "無料のNATO/ICAOフォネティックコード変換。コールサイン、製造番号、名前の綴りを変換し、Alphaなどの解読、Niner/Fife/Treeの数字読み、A〜Zと0〜9のモールス表に対応。",
+  "keywords": "NATO フォネティックコード 通話表 欧文通話表 ICAO 無線 アルファベット 読み方 alfa bravo juliett niner fife tree モールス信号 解読 航空",
+  "steps": [
+    "「エンコード（文字 → NATO）」か「デコード（NATO → 文字）」を選び、コールサイン、製造番号、フォネティックコードの文を入力します。LUMI-42やSOSなどのクイック例をクリックしても入力できます。",
+    "エンコードでは、ICAOの無線用数字読み（Tree、Fower、Fife、Ait、Niner）、モールス符号の表示、大文字出力、記号の省略、区切り（スペース、ハイフン、改行）を切り替えられます。",
+    "変換結果やモールス符号の行をワンクリックでコピーし、単語ごとにまとめた1文字ずつの内訳と、下にあるA〜Z・0〜9の一覧表を確認します。"
+  ],
+  "example": "「LUMI-42」を標準モードでエンコードすると、出力は「Lima Uniform Mike India Dash Four Two」（7文字、1語）になります。ICAOの無線用数字読みを有効にすると「Four」が「Fower」に変わり（「Lima Uniform Mike India Dash Fower Two」）、モールス符号は「.-.. ..- -- .. -....- ....- ..---」です。",
+  "faqs": [
+    {
+      "q": "なぜ「Alpha」「Juliet」ではなく「Alfa」「Juliett」と綴るのですか？",
+      "a": "ICAOとNATOは、「ph」を/f/と発音しない言語の話者も同じように読めるように「Alfa」（fで表記）を、フランス語話者が語末の/t/を黙字にせず発音するように「Juliett」（tが2つ）を標準としました。"
+    },
+    {
+      "q": "ICAOの無線読みでNiner、Fife、Tree、Fower、Aitを使うのはなぜですか？",
+      "a": "雑音の多い航空無線や海上無線では、通常の英語の数字は聞き間違えることがあります。「nine」は「five」やドイツ語の「nein」に似て聞こえ、「three」は非母語話者には難しい音です。「Niner」「Fife」「Tree」「Fower」「Ait」と言うことで、各数字をはっきり区別できます。"
+    },
+    {
+      "q": "デコーダーはAlpha、Juliet、Xrayのような一般的な表記ゆれを読めますか？",
+      "a": "はい。デコードは大文字と小文字を区別せず、公式のAlfa、Juliett、X-rayに加えてAlpha、Juliet、Xrayなどの表記を受け付けます。通常の数字（Three、Four、Five、Eight、Nine）とICAOの無線用数字（Tree、Fower、Fife、Ait、Niner）の両方に対応しています。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "変換モード",
+    "modeEncode": "エンコード（文字 → NATO）",
+    "modeDecode": "デコード（NATO → 文字）",
+    "presetsLabel": "クイック例",
+    "inputHeading": "入力",
+    "clear": "クリア",
+    "loadExample": "例を読み込む",
+    "placeholderEncode": "文章、コールサイン、製造番号、記号を入力…",
+    "placeholderDecode": "NATOコードの単語をスペースかハイフンで区切って貼り付け（語の区切りは /）…",
+    "optionsHeading": "オプション",
+    "radioDigitsLabel": "ICAO無線用の数字（Tree、Fower、Fife、Ait、Niner）",
+    "showMorseLabel": "モールス符号を表示",
+    "uppercaseLabel": "コード語を大文字にする",
+    "skipPunctuationLabel": "記号を省略",
+    "separatorLabel": "区切り",
+    "separatorSpace": "スペース",
+    "separatorHyphen": "ハイフン",
+    "separatorNewline": "改行",
+    "outputHeading": "出力",
+    "morseHeading": "モールス符号",
+    "charactersLabel": "文字数",
+    "tokensLabel": "認識数",
+    "wordsLabel": "単語数",
+    "unknownLabel": "未認識数",
+    "emptyPrompt": "変換する文章かNATOコードの単語を入力してください。",
+    "errorLimit": "入力が長すぎます（最大5,000文字）。",
+    "unknownWarning": "認識できない項目：",
+    "breakdownHeading": "1文字ずつの内訳",
+    "breakdownHint": "単語ごとにまとめ、発音の目安を付けています。",
+    "breakdownTruncated": "表示中：先頭の",
+    "breakdownOf": "件／全",
+    "breakdownItems": "件",
+    "unknownTokenBadge": "不明",
+    "referenceHeading": "NATO / ICAOアルファベット一覧（A〜Z、0〜9）",
+    "referenceHint": "ICAOの公式な綴り、無線用の数字読み、発音の目安、ITUのモールス符号。",
+    "showReference": "表を表示",
+    "hideReference": "表を隠す",
+    "filterAll": "すべて（36）",
+    "filterLetters": "英字 A〜Z",
+    "filterDigits": "数字 0〜9",
+    "colChar": "文字",
+    "colWord": "NATOコード",
+    "colRadio": "ICAO無線読み",
+    "colPronunciation": "発音",
+    "colMorse": "モールス"
+  }
+}
