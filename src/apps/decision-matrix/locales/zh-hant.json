@@ -1,0 +1,65 @@
+{
+  "name": "加權決策矩陣",
+  "title": "加權決策矩陣：優缺點評分與方案排名（可分享）",
+  "summary": "依加權準則為各方案評分，找出排名第一的方案，並用網址分享。",
+  "description": "用優缺點決策矩陣，依最多 10 項加權準則快速比較最多 8 個方案。自動算出總分與排名，可匯出 CSV 或產生精簡的分享連結。",
+  "keywords": "決策矩陣 加權評分表 決策矩陣範本 方案比較 評分表 優缺點分析 多準則決策 權重計算 排名 csv 分享連結",
+  "steps": [
+    "新增最多 10 項決策準則，並為每項設定 1 到 10 的權重。",
+    "列出最多 8 個方案，依每項準則為每個方案評 0 到 10 分。",
+    "查看排名第一的方案與百分比，再複製分享連結或下載 CSV。"
+  ],
+  "example": "依性價比（權重 8）、效能（9）、電池續航力（7）和可攜性（6）比較 3 台筆電，滿分為 300。輕薄筆電 Air 的分數依序為 7、8、9、10，合計 251 / 300（83.7%），勝過平價款 Plus 的 217 / 300（72.3%）和專業工作站的 194 / 300（64.7%）。",
+  "faqs": [
+    {
+      "q": "加權分數百分比是怎麼算的？",
+      "a": "每項準則的分數（0–10）乘以該準則的權重（1–10），加總後得到加權總分，再除以可能的最高總分（權重總和 × 10），即為百分比。"
+    },
+    {
+      "q": "兩個方案總分相同時會怎樣？",
+      "a": "同分的方案在摘要表中會得到完全相同的名次，上方的「首選方案」橫幅也會註明並列，而不是任意挑出一個贏家。"
+    },
+    {
+      "q": "複製連結時，我的決策矩陣會被上傳到哪裡嗎？",
+      "a": "不會。整個矩陣是在你的瀏覽器本機編碼到連結的 # 片段裡，因此矩陣不會傳送到伺服器。"
+    }
+  ],
+  "ui": {
+    "sampleCrit1": "性價比",
+    "sampleCrit2": "效能",
+    "sampleCrit3": "電池續航力",
+    "sampleCrit4": "可攜性",
+    "sampleOpt1": "輕薄筆電 Air",
+    "sampleOpt2": "專業工作站",
+    "sampleOpt3": "平價款 Plus",
+    "criteriaHeading": "準則與權重（1–10）",
+    "criteriaCountLabel": "準則",
+    "addCriterion": "新增準則",
+    "removeCriterion": "移除準則",
+    "criterionNameLabel": "準則名稱",
+    "criterionPlaceholder": "例如：成本",
+    "weightLabel": "權重",
+    "newCriterionDefault": "準則",
+    "matrixHeading": "方案與評分（0–10）",
+    "matrixHint": "依每項準則為各方案評分，0 分最差，10 分最好。",
+    "addOption": "新增方案",
+    "removeOption": "移除方案",
+    "optionNameLabel": "方案名稱",
+    "optionPlaceholder": "例如：方案 A",
+    "newOptionDefault": "方案",
+    "resultsHeading": "排名結果",
+    "winnerLabel": "首選方案",
+    "tiedWinnerLabel": "並列第一",
+    "rankCol": "名次",
+    "optionCol": "方案",
+    "scoreCol": "加權分數",
+    "pctCol": "得分率 %",
+    "actionsCol": "操作",
+    "maxScoreMeta": "滿分",
+    "invalidLink": "分享連結無效或過大。目前顯示預設矩陣。",
+    "emptyNameError": "每項準則和每個方案都需要名稱（最多 60 個字元）。",
+    "labelTooLongError": "名稱不得超過 60 個字元。",
+    "weightRangeError": "權重必須是 1 到 10 之間的數字。",
+    "scoreRangeError": "分數必須是 0 到 10 之間的數字。"
+  }
+}

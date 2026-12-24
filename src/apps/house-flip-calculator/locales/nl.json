@@ -1,0 +1,69 @@
+{
+  "name": "Huizenflip-calculator (70%-regel)",
+  "title": "Huis flippen berekenen: 70%-regel, MAO en winst",
+  "summary": "Bereken het maximale bod (MAO, 70%-regel), verbouwingsbudget, financieringskosten, nettowinst, cash-on-cash ROI en break-even ARV.",
+  "description": "Schat in je browser de flipwinst: 70%-regel (MAO), aflossingsvrije hard money-lening, punten, aan- en verkoopkosten, ROI per jaar en CSV-export.",
+  "keywords": "huis flippen berekenen huizen flippen calculator 70% regel maximaal bod verbouwingskosten winst rendement roi hard money lening arv break-even",
+  "steps": [
+    "Vul de geschatte waarde na verbouwing (ARV), de beoogde aankoopprijs en het volledige verbouwingsbudget in.",
+    "Stel de bezitsperiode, de maandelijkse bezitskosten, de percentages bijkomende kosten bij aankoop en verkoop en de leningvoorwaarden in.",
+    "Bekijk de status van het maximale bod (70%-regel), de nettowinst, het benodigde eigen geld en de ROI-cijfers, en exporteer of kopieer het CSV-overzicht."
+  ],
+  "example": "Bij een ARV van $ 400.000, een aankoopprijs van $ 220.000 en een verbouwingsbudget van $ 55.000 is de MAO volgens de 70%-regel $ 400.000 × 70% − $ 55.000 = $ 225.000 (voldoet, met $ 5.000 marge). Met een lening van 80% ($ 176.000, $ 44.000 eigen inbreng) tegen 10% rente, aflossingsvrij, gedurende 6 maanden ($ 8.800), plus 2 afsluitpunten ($ 3.520), $ 7.200 bezitskosten ($ 1.200 per maand), 3% aankoopkosten ($ 6.600) en 8% verkoopkosten ($ 32.000) zijn de totale projectkosten $ 333.120 en is er $ 125.120 eigen geld nodig. Dat levert $ 66.880 nettowinst op, een totaal rendement (ROI) van 20,08%, een cash-on-cash ROI van 53,45% (106,91% op jaarbasis) en een break-even ARV van $ 327.304,35.",
+  "faqs": [
+    {
+      "q": "Wat is de 70%-regel bij het flippen van huizen?",
+      "a": "De 70%-regel houdt in dat een investeerder niet meer dan 70% van de waarde na verbouwing (ARV) van een woning moet betalen, verminderd met de geschatte herstelkosten. Die marge van 30% is bedoeld om de bijkomende kosten bij aankoop en verkoop, de bezitskosten, de financieringskosten en de winst op te vangen."
+    },
+    {
+      "q": "Hoe rekent de calculator met een overbruggings- of hard money-lening?",
+      "a": "De financiering volgt de aflossingsvrije opzet die gebruikelijk is bij leningen voor flipprojecten: rente = leenbedrag × jaarrente × (maanden bezit / 12), plus vooraf te betalen afsluitpunten berekend over het leenbedrag. Zet het leningpercentage op 0% om een flip volledig met eigen geld door te rekenen."
+    },
+    {
+      "q": "Wat is de break-even ARV en waarom is die belangrijk?",
+      "a": "De break-even ARV is de laagste verkoopprijs die nodig is om na betaling van de verkoopkosten de aankoop, verbouwing, aankoopkosten, bezitskosten en financieringskosten te dekken. Door je beoogde ARV te vergelijken met de break-even ARV zie je hoeveel veiligheidsbuffer je hebt als de markt verzwakt."
+    }
+  ],
+  "ui": {
+    "dealRehabSection": "Aankoop en verbouwing",
+    "holdingClosingSection": "Bezits- en transactiekosten",
+    "financingSection": "Financiering",
+    "analysisSummary": "Samenvatting van de flipanalyse",
+    "costBreakdown": "Uitsplitsing van kosten en lening",
+    "arv": "Waarde na verbouwing (ARV)",
+    "purchasePrice": "Aankoopprijs",
+    "rehabCost": "Verbouwingsbudget",
+    "holdingMonths": "Bezitsperiode (maanden)",
+    "monthlyHoldingCost": "Maandelijkse bezitskosten",
+    "buyClosingPct": "Aankoopkosten (%)",
+    "sellClosingPct": "Verkoopkosten (% van ARV)",
+    "loanPct": "Lening (% van aankoopprijs)",
+    "interestRatePct": "Rente (% per jaar)",
+    "loanPointsPct": "Afsluitpunten (%)",
+    "resetDefaults": "Standaardwaarden herstellen",
+    "errorInvalid": "Voer geldige waarden in: ARV en aankoopprijs van 1 tot 1.000.000.000, bezitsperiode 1–60 maanden, aankoop- en verkoopkosten 0–25%, lening 0–100%, rente 0–50%, afsluitpunten 0–15% en geen negatieve kosten.",
+    "netProfit": "Geschatte nettowinst",
+    "rule70Status": "Status van de 70%-regel",
+    "passBadge": "Voldoet",
+    "overMaoBadge": "Boven MAO",
+    "mao70": "MAO (70%-regel)",
+    "vsMaoDelta": "Marge t.o.v. MAO",
+    "cashRequired": "Totaal benodigd eigen geld",
+    "roiPct": "Totaal projectrendement (ROI)",
+    "cashOnCashRoiPct": "Cash-on-cash rendement (ROI)",
+    "annualizedRoiPct": "ROI op jaarbasis",
+    "breakEvenArv": "ARV bij break-even",
+    "notApplicable": "N.v.t.",
+    "costItem": "Kostenpost",
+    "amount": "Bedrag",
+    "downPayment": "Eigen inbreng",
+    "loanAmount": "Leenbedrag",
+    "buyClosingCost": "Aankoopkosten",
+    "sellClosingCost": "Verkoopkosten",
+    "totalHoldingCost": "Totale bezitskosten",
+    "totalInterestCost": "Rente op de lening (aflossingsvrij)",
+    "loanPointsCost": "Afsluitpunten van de lening",
+    "totalFinancingCost": "Totale financieringskosten",
+    "totalProjectCost": "Totale projectkosten"
+  }
+}

@@ -124,6 +124,57 @@ test('formats 3+ authors across APA, MLA, Chicago, and in-text citations', () =>
   );
 });
 
+test('formats MLA 9 dates as day, abbreviated month, and year', () => {
+  const website: CitationInput = {
+    ...EMPTY_CITATION_INPUT,
+    type: 'website',
+    authors: [{ first: 'Ada', last: 'Lovelace' }],
+    title: 'How the Analytical Engine Works?',
+    container: 'Computing Archive',
+    year: '2024',
+    url: 'https://archive.example.org/analytical-engine',
+  };
+  const mlaWith = (patch: Partial<CitationInput>) => {
+    const out = formatCitations({ ...website, ...patch });
+    assert.ok(out);
+    return out.mla;
+  };
+
+  // Valid case: the month-and-day placeholder ("May 14") is written day first.
+  assert.equal(
+    mlaWith({ monthDay: 'May 14' }),
+    'Lovelace, Ada. "How the Analytical Engine Works?" Computing Archive, 14 May 2024, https://archive.example.org/analytical-engine.',
+  );
+
+  // Boundary: abbreviated months except May, June and July; day-first input; year only.
+  assert.equal(
+    mlaWith({ monthDay: 'September 12' }),
+    'Lovelace, Ada. "How the Analytical Engine Works?" Computing Archive, 12 Sept. 2024, https://archive.example.org/analytical-engine.',
+  );
+  assert.equal(
+    mlaWith({ monthDay: 'june 30' }),
+    'Lovelace, Ada. "How the Analytical Engine Works?" Computing Archive, 30 June 2024, https://archive.example.org/analytical-engine.',
+  );
+  assert.equal(
+    mlaWith({ monthDay: '8 March' }),
+    'Lovelace, Ada. "How the Analytical Engine Works?" Computing Archive, 8 Mar. 2024, https://archive.example.org/analytical-engine.',
+  );
+  assert.equal(
+    mlaWith({ monthDay: '' }),
+    'Lovelace, Ada. "How the Analytical Engine Works?" Computing Archive, 2024, https://archive.example.org/analytical-engine.',
+  );
+
+  // Failure path: text that is not a month and day is kept as typed rather than guessed.
+  assert.equal(
+    mlaWith({ monthDay: 'Spring' }),
+    'Lovelace, Ada. "How the Analytical Engine Works?" Computing Archive, Spring 2024, https://archive.example.org/analytical-engine.',
+  );
+  assert.equal(
+    mlaWith({ monthDay: 'May 14', accessedDate: 'sometime in 2025' }),
+    'Lovelace, Ada. "How the Analytical Engine Works?" Computing Archive, 14 May 2024, https://archive.example.org/analytical-engine, Accessed sometime in 2025.',
+  );
+});
+
 test('formats website sources with month/day, accessed date, and URL', () => {
   const input: CitationInput = {
     ...EMPTY_CITATION_INPUT,
@@ -146,7 +197,7 @@ test('formats website sources with month/day, accessed date, and URL', () => {
   );
   assert.equal(
     out.mla,
-    'Lovelace, Ada. "How the Analytical Engine Works?" Computing Archive, March 8 2025, https://archive.example.org/analytical-engine, Accessed April 1, 2025.',
+    'Lovelace, Ada. "How the Analytical Engine Works?" Computing Archive, 8 Mar. 2025, https://archive.example.org/analytical-engine, Accessed 1 Apr. 2025.',
   );
   assert.equal(
     out.chicago,

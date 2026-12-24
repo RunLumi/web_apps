@@ -1,0 +1,65 @@
+{
+  "name": "加权决策矩阵",
+  "title": "加权决策矩阵：优缺点打分与方案排名（可分享）",
+  "summary": "按加权标准给方案打分，找出排名第一的方案，并通过链接分享。",
+  "description": "用优缺点决策矩阵，按最多 10 项加权标准快速比较最多 8 个方案。自动计算总分与排名，可导出 CSV 或生成简短的分享链接。",
+  "keywords": "决策矩阵 加权评分表 决策矩阵模板 方案对比 打分表 优缺点分析 多标准决策 权重打分 排名计算器 csv 分享",
+  "steps": [
+    "添加最多 10 项决策标准，并为每项设置 1 到 10 的权重。",
+    "列出最多 8 个方案，按每项标准给每个方案打 0 到 10 分。",
+    "查看排名第一的方案和百分比，然后复制分享链接或下载 CSV。"
+  ],
+  "example": "按性价比（权重 8）、性能（9）、电池续航（7）和便携性（6）比较 3 台笔记本电脑，满分为 300。轻薄本 Air 的得分依次为 7、8、9、10，总计 251 / 300（83.7%），超过经济版 Plus 的 217 / 300（72.3%）和专业工作站的 194 / 300（64.7%）。",
+  "faqs": [
+    {
+      "q": "加权得分百分比是怎么计算的？",
+      "a": "每项标准的得分（0–10）乘以其权重（1–10），相加得到加权总分，再除以可能的最高总分（权重之和 × 10），即得到百分比。"
+    },
+    {
+      "q": "两个方案总分相同怎么办？",
+      "a": "总分相同的方案在汇总表中名次完全一致，顶部的“首选方案”横幅会注明并列，而不会随意挑出一个胜者。"
+    },
+    {
+      "q": "复制链接时，我的决策矩阵会上传到别处吗？",
+      "a": "不会。整个矩阵在你的浏览器本地编码到链接的 # 片段里，因此矩阵不会发送到服务器。"
+    }
+  ],
+  "ui": {
+    "sampleCrit1": "性价比",
+    "sampleCrit2": "性能",
+    "sampleCrit3": "电池续航",
+    "sampleCrit4": "便携性",
+    "sampleOpt1": "轻薄本 Air",
+    "sampleOpt2": "专业工作站",
+    "sampleOpt3": "经济版 Plus",
+    "criteriaHeading": "标准与权重（1–10）",
+    "criteriaCountLabel": "标准",
+    "addCriterion": "添加标准",
+    "removeCriterion": "删除标准",
+    "criterionNameLabel": "标准名称",
+    "criterionPlaceholder": "例如：成本",
+    "weightLabel": "权重",
+    "newCriterionDefault": "标准",
+    "matrixHeading": "方案与评分（0–10）",
+    "matrixHint": "按每项标准给各方案打分，0 分最差，10 分最好。",
+    "addOption": "添加方案",
+    "removeOption": "删除方案",
+    "optionNameLabel": "方案名称",
+    "optionPlaceholder": "例如：方案 A",
+    "newOptionDefault": "方案",
+    "resultsHeading": "排名结果",
+    "winnerLabel": "首选方案",
+    "tiedWinnerLabel": "并列第一",
+    "rankCol": "排名",
+    "optionCol": "方案",
+    "scoreCol": "加权得分",
+    "pctCol": "得分率 %",
+    "actionsCol": "操作",
+    "maxScoreMeta": "满分",
+    "invalidLink": "分享链接无效或过长。现显示默认矩阵。",
+    "emptyNameError": "每项标准和每个方案都需要名称（最多 60 个字符）。",
+    "labelTooLongError": "名称不能超过 60 个字符。",
+    "weightRangeError": "权重必须是 1 到 10 之间的数字。",
+    "scoreRangeError": "评分必须是 0 到 10 之间的数字。"
+  }
+}

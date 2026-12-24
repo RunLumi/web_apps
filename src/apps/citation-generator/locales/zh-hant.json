@@ -1,0 +1,81 @@
+{
+  "name": "APA / MLA / Chicago 引用產生器",
+  "title": "參考文獻產生器：APA、MLA、Chicago 格式與 BibTeX 匯出",
+  "summary": "將網站、書籍和期刊文章整理成 APA 7、MLA 9、Chicago 17 與 BibTeX 格式的引用。",
+  "description": "在瀏覽器中產生準確的 APA 7、MLA 9、Chicago 17 與 BibTeX 格式參考文獻。可填寫最多五位作者、卷期和 DOI，預覽文內引用，並複製或下載。",
+  "keywords": "參考文獻產生器 引用產生器 apa格式 apa第7版 參考文獻格式 mla格式 mla第9版 芝加哥格式 chicago 17 bibtex 文內引用 論文引用格式",
+  "steps": [
+    "選擇文獻類型（網站、書籍或期刊文章），填寫最多五位作者的名與姓。",
+    "填寫標題、網站名稱、叢書名或期刊名稱、出版日期、期刊的卷號、期數和頁碼，以及 URL 或 DOI（如有）。",
+    "在 APA 7、MLA 9、Chicago 17 與 BibTeX 之間切換，檢查參考文獻條目和文內引用，再複製或下載。"
+  ],
+  "example": "引用 Elena Rostova 與 Marcus Chen 於 2024 年發表在 Journal of Applied Computing 第 18 卷第 4 期、第 210-224 頁的期刊文章〈Structured Prompting for Reliable Code Synthesis〉（DOI 10.1145/3601234.3601299），APA 7 格式為「Rostova, E., & Chen, M. (2024). Structured Prompting for Reliable Code Synthesis. Journal of Applied Computing, 18(4), 210-224. https://doi.org/10.1145/3601234.3601299」，文內引用為「(Rostova & Chen, 2024)」，BibTeX 鍵值為 @article{rostova2024structured}。",
+  "faqs": [
+    {
+      "q": "APA 7、MLA 9 和 Chicago 17 如何呈現多位作者？",
+      "a": "APA 7 使用名字的首字母，在參考文獻清單中於最後一位作者前加上「&」；作者為三位以上（含三位）時，文內引用使用 et al.。MLA 9 寫出完整的名字，作者為三位以上（含三位）時，Works Cited 條目和文內引用都使用 et al.。Chicago 17 在參考書目中列出所有填寫的作者，並在最後一位作者前加上「and」。"
+    },
+    {
+      "q": "網站或報告沒有列出作者怎麼辦？",
+      "a": "刪除作者欄位或保持空白即可。產生器會自動將標題移到參考文獻條目開頭，APA 和 MLA 的文內引用則使用縮短後的標題。"
+    },
+    {
+      "q": "應該填寫完整的 DOI 連結，還是只填 DOI 識別碼？",
+      "a": "兩者皆可。無論貼上 10.1145/3601234.3601299 或 https://doi.org/10.1145/3601234.3601299，工具都會在 APA、MLA 和 Chicago 中統一為標準的 https://doi.org/... 連結，在 BibTeX 中只保留 DOI 識別碼。"
+    }
+  ],
+  "ui": {
+    "formHeading": "文獻資料",
+    "loadExample": "載入範例",
+    "clear": "清除",
+    "sourceType": "文獻類型",
+    "typeWebsite": "網站",
+    "typeBook": "書籍",
+    "typeJournal": "期刊文章",
+    "authorsHeading": "作者（最多 5 位）",
+    "addAuthor": "新增作者",
+    "removeAuthor": "移除",
+    "authorFirst": "名",
+    "authorFirstPlaceholder": "Elena",
+    "authorLast": "姓",
+    "authorLastPlaceholder": "Rostova",
+    "authorsLimitNote": "已達 5 位作者的上限。",
+    "noAuthorsNote": "未填寫作者，引用將以標題開頭。",
+    "titleLabel": "標題",
+    "titlePlaceholder": "Structured Prompting for Reliable Code Synthesis",
+    "containerWebsite": "網站名稱",
+    "containerBook": "叢書或文集（選填）",
+    "containerJournal": "期刊名稱",
+    "containerPlaceholderWebsite": "MDN Web Docs",
+    "containerPlaceholderBook": "電腦科學叢書",
+    "containerPlaceholderJournal": "Journal of Applied Computing",
+    "publisherLabel": "出版者",
+    "publisherPlaceholder": "MIT Press",
+    "yearLabel": "出版年",
+    "yearPlaceholder": "2024",
+    "monthDayLabel": "月與日",
+    "monthDayPlaceholder": "May 14",
+    "volumeLabel": "卷號",
+    "volumePlaceholder": "18",
+    "issueLabel": "期數",
+    "issuePlaceholder": "4",
+    "pagesLabel": "頁碼",
+    "pagesPlaceholder": "210-224",
+    "urlLabel": "URL",
+    "urlPlaceholder": "https://example.org/article",
+    "doiLabel": "DOI",
+    "doiPlaceholder": "10.1145/3601234.3601299",
+    "accessedDateLabel": "擷取日期",
+    "accessedDatePlaceholder": "October 12, 2024",
+    "outputHeading": "格式化後的引用",
+    "styleApa": "APA 7",
+    "styleMla": "MLA 9",
+    "styleChicago": "Chicago 17",
+    "styleBibtex": "BibTeX",
+    "referenceLabel": "參考文獻條目",
+    "inTextLabel": "文內引用",
+    "emptyOutput": "請輸入文獻標題以產生引用。",
+    "errorMissingTitle": "必須填寫標題才能產生引用。",
+    "errorInvalidUrl": "URL 應以 http:// 或 https:// 開頭。"
+  }
+}

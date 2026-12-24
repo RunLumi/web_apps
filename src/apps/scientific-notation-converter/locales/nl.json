@@ -1,0 +1,43 @@
+{
+  "name": "Omzetter voor wetenschappelijke notatie en significante cijfers",
+  "title": "Wetenschappelijke notatie en significante cijfers omzetten",
+  "summary": "Zet getallen om tussen decimale schrijfwijze, wetenschappelijke notatie, E-notatie en technische notatie, met exact getelde en afgeronde significante cijfers.",
+  "description": "Zet een getal, E-notatie of × 10^ om, tel significante cijfers, rond af op 1 tot 15 cijfers en kopieer als wetenschappelijke of E-notatie.",
+  "keywords": "wetenschappelijke notatie omrekenen wetenschappelijke schrijfwijze e-notatie technische notatie ingenieursnotatie significante cijfers tellen afronden orde van grootte mantisse exponent macht van 10 rekenmachine",
+  "steps": [
+    "Voer een getal in als gewoon decimaal getal (0.00450), in E-notatie (6.022e23) of in de vorm × 10^ (4.5 × 10^-3), of kies een snel voorbeeld.",
+    "Zet desgewenst het afronden op significante cijfers aan en sleep de schuifregelaar naar een waarde tussen 1 en 15 significante cijfers.",
+    "Lees de wetenschappelijke notatie, E-notatie, technische notatie, decimale schrijfwijze, het aantal significante cijfers en de orde van grootte af en kopieer het opgemaakte resultaat."
+  ],
+  "example": "Bij het omzetten van 0.00450 worden 3 significante cijfers geteld (voorloopnullen tellen niet mee, de nul aan het einde na de decimale punt blijft behouden) en krijg je 4.50 × 10^-3, 4.50e-3 en in technische notatie 4.50 × 10^-3. Voer je 299792458 in en rond je af op 3 significante cijfers, dan krijg je 3.00 × 10^8 (3.00e8, technische notatie 300 × 10^6, decimaal 300000000).",
+  "faqs": [
+    {
+      "q": "Hoe worden nullen geteld bij significante cijfers?",
+      "a": "Voorloopnullen vóór het eerste cijfer dat niet nul is (zoals bij 0.0045) zijn niet significant. Nullen tussen cijfers die niet nul zijn (1005) en nullen aan het einde na een decimale punt (0.00450 of 120.0) zijn significant. Nullen aan het einde van een geheel getal zonder decimale punt (1200) zijn niet significant, tenzij er een decimale punt achter staat (1200.)."
+    },
+    {
+      "q": "Wat is het verschil tussen wetenschappelijke en technische notatie?",
+      "a": "Bij wetenschappelijke notatie ligt de mantisse tussen 1 en 10 (zoals 1.234 × 10^5). Technische notatie beperkt de exponent tot een veelvoud van 3, zodat de mantisse tussen 1 en 1000 ligt (123.4 × 10^3). Dat sluit direct aan op SI-voorvoegsels zoals kilo, mega, milli en micro."
+    },
+    {
+      "q": "Hoe werkt het afronden bij een overdracht, zoals 9.99 op 2 significante cijfers?",
+      "a": "Bij het afronden wordt exact met de decimale cijferreeks gerekend; precies de helft wordt altijd van nul weg afgerond. Schuift de overdracht voorbij het eerste cijfer, zoals bij 9.99 afgerond op 2 significante cijfers, dan wordt de mantisse 1.0 en gaat de exponent met 1 omhoog, wat 1.0 × 10^1 oplevert."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Getal of wetenschappelijke uitdrukking",
+    "inputPlaceholder": "bijv. 0.00450, 6.022e23 of 4.5 × 10^-3",
+    "presetsLabel": "Snelle voorbeelden",
+    "roundToggle": "Afronden op significante cijfers",
+    "targetSigFigsLabel": "Significante cijfers",
+    "resultHeading": "Omgezette notaties",
+    "scientificLabel": "Wetenschappelijke notatie",
+    "eNotationLabel": "E-notatie",
+    "engineeringLabel": "Technische notatie",
+    "decimalLabel": "Decimale schrijfwijze",
+    "sigFigsLabel": "Aantal significante cijfers",
+    "orderOfMagnitudeLabel": "Orde van grootte",
+    "copyENotation": "E-notatie kopiëren",
+    "errorInvalidNumber": "Voer een geldig getal in (decimaal, E-notatie of × 10^-notatie) met een exponent binnen ±300."
+  }
+}
