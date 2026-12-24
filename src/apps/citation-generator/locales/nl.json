@@ -1,0 +1,81 @@
+{
+  "name": "Bronvermelding-generator APA / MLA / Chicago",
+  "title": "APA-generator, ook voor MLA en Chicago, met BibTeX",
+  "summary": "Zet websites, boeken en tijdschriftartikelen om in bronvermeldingen volgens APA 7, MLA 9, Chicago 17 en BibTeX.",
+  "description": "Lokaal nauwkeurig verwijzen in APA 7, MLA 9, Chicago 17 en BibTeX. Voer tot 5 auteurs, jaargang en DOI in, bekijk de tekstverwijzing, kopieer of download.",
+  "keywords": "apa generator bronvermelding maken mla 9 chicago 17 bibtex literatuurlijst maken bronnenlijst verwijzen in de tekst",
+  "steps": [
+    "Kies het brontype (webpagina, boek of tijdschriftartikel) en voer tot vijf auteurs in met voor- en achternaam.",
+    "Vul de titel, de naam van de website, de reeks of het tijdschrift, de publicatiedatum, bij tijdschriften de jaargang, het nummer en de pagina's, en eventueel een URL of DOI in.",
+    "Wissel tussen APA 7, MLA 9, Chicago 17 en BibTeX om de bronvermelding en de verwijzing in de tekst te controleren, en kopieer of download ze daarna."
+  ],
+  "example": "Het tijdschriftartikel \"Structured Prompting for Reliable Code Synthesis\" uit 2024 van Elena Rostova en Marcus Chen in Journal of Applied Computing, jrg. 18, nr. 4, p. 210-224 (DOI 10.1145/3601234.3601299) levert in APA 7 \"Rostova, E., & Chen, M. (2024). Structured Prompting for Reliable Code Synthesis. Journal of Applied Computing, 18(4), 210-224. https://doi.org/10.1145/3601234.3601299\", met als verwijzing in de tekst \"(Rostova & Chen, 2024)\" en als BibTeX-sleutel @article{rostova2024structured}.",
+  "faqs": [
+    {
+      "q": "Hoe worden meerdere auteurs weergegeven in APA 7, MLA 9 en Chicago 17?",
+      "a": "APA 7 gebruikt initialen, met een ampersand (&) vóór de laatste auteur in de literatuurlijst, en et al. in de tekst vanaf drie auteurs. MLA 9 schrijft voornamen voluit en gebruikt et al. vanaf drie auteurs, zowel in de vermelding onder Works Cited als in de verwijzing in de tekst. Chicago 17 noemt in de bibliografie alle ingevoerde auteurs, met 'and' vóór de laatste."
+    },
+    {
+      "q": "Wat gebeurt er als een website of rapport geen auteur vermeldt?",
+      "a": "Verwijder de auteursregels of laat ze leeg. De generator zet de titel dan automatisch vooraan in de bronvermelding en gebruikt een verkorte titel voor verwijzingen in de tekst volgens APA en MLA."
+    },
+    {
+      "q": "Moet ik de volledige DOI-link invoeren of alleen de DOI zelf?",
+      "a": "Beide kan. Plak je 10.1145/3601234.3601299 of https://doi.org/10.1145/3601234.3601299, in beide gevallen maakt de tool er voor APA, MLA en Chicago een standaardlink https://doi.org/... van en houdt in BibTeX alleen de DOI aan."
+    }
+  ],
+  "ui": {
+    "formHeading": "Gegevens van de bron",
+    "loadExample": "Voorbeeld laden",
+    "clear": "Wissen",
+    "sourceType": "Brontype",
+    "typeWebsite": "Webpagina",
+    "typeBook": "Boek",
+    "typeJournal": "Tijdschriftartikel",
+    "authorsHeading": "Auteurs (maximaal 5)",
+    "addAuthor": "Auteur toevoegen",
+    "removeAuthor": "Verwijderen",
+    "authorFirst": "Voornaam",
+    "authorFirstPlaceholder": "Elena",
+    "authorLast": "Achternaam",
+    "authorLastPlaceholder": "Rostova",
+    "authorsLimitNote": "Het maximum van 5 auteurs is bereikt.",
+    "noAuthorsNote": "Geen auteurs ingevoerd: de bronvermelding begint met de titel.",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Structured Prompting for Reliable Code Synthesis",
+    "containerWebsite": "Naam van de website",
+    "containerBook": "Reeks of verzameling (optioneel)",
+    "containerJournal": "Naam van het tijdschrift",
+    "containerPlaceholderWebsite": "MDN Web Docs",
+    "containerPlaceholderBook": "Reeks Informatica",
+    "containerPlaceholderJournal": "Journal of Applied Computing",
+    "publisherLabel": "Uitgever",
+    "publisherPlaceholder": "MIT Press",
+    "yearLabel": "Jaar",
+    "yearPlaceholder": "2024",
+    "monthDayLabel": "Maand en dag",
+    "monthDayPlaceholder": "May 14",
+    "volumeLabel": "Jaargang",
+    "volumePlaceholder": "18",
+    "issueLabel": "Nummer",
+    "issuePlaceholder": "4",
+    "pagesLabel": "Pagina's",
+    "pagesPlaceholder": "210-224",
+    "urlLabel": "URL",
+    "urlPlaceholder": "https://example.org/article",
+    "doiLabel": "DOI",
+    "doiPlaceholder": "10.1145/3601234.3601299",
+    "accessedDateLabel": "Raadpleegdatum",
+    "accessedDatePlaceholder": "October 12, 2024",
+    "outputHeading": "Opgemaakte bronvermelding",
+    "styleApa": "APA 7",
+    "styleMla": "MLA 9",
+    "styleChicago": "Chicago 17",
+    "styleBibtex": "BibTeX",
+    "referenceLabel": "Vermelding in de literatuurlijst",
+    "inTextLabel": "Verwijzing in de tekst",
+    "emptyOutput": "Voer de titel van een bron in om bronvermeldingen te maken.",
+    "errorMissingTitle": "Een titel is verplicht om een bronvermelding te maken.",
+    "errorInvalidUrl": "De URL moet beginnen met http:// of https://."
+  }
+}

@@ -366,7 +366,9 @@ export default function App({ lang, ui, common }: AppProps) {
           {winnerLeader && (
             <div>
               <span className="meta">{isTie ? ui.tiedWinnerLabel : ui.winnerLabel}</span>
-              <strong className="stat">{winnerName}</strong>
+              <strong className="stat" aria-live="polite" aria-atomic="true">
+                {winnerName}
+              </strong>
               <span className="meta">
                 {fmtNum(winnerLeader.weightedTotal)} / {fmtNum(winnerLeader.maxPossible)} (
                 {fmtPct(winnerLeader.pct)})

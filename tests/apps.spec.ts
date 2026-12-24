@@ -339,6 +339,16 @@ test('decision matrix ranks options and exports CSV', async ({ page }) => {
   const file = await download(page, /Download .csv/);
   expect(file.toString()).toContain('Ultrabook Air');
 });
+test('decision matrix announces a changed top choice politely', async ({ page }) => {
+  await open(page, '/decision-matrix');
+  const topChoice = page.locator('.stat');
+  await expect(topChoice).toContainText('Ultrabook Air');
+  await expect(topChoice).toHaveAttribute('aria-live', 'polite');
+  for (const criterion of ['Price & value', 'Performance', 'Battery life', 'Portability']) {
+    await page.getByLabel(`Budget Plus — ${criterion}`, { exact: true }).fill('10');
+  }
+  await expect(topChoice).toContainText('Budget Plus');
+});
 test('citation generator switches styles and exports citations.txt', async ({ page }) => {
   await open(page, '/citation-generator');
   await page.getByRole('button', { name: 'BibTeX', exact: true }).click();

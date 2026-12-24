@@ -266,6 +266,69 @@ function formatApa(
   return segments.join(' ');
 }
 
+const MLA_MONTHS: ReadonlyMap<string, string> = new Map([
+  ['jan', 'Jan.'],
+  ['january', 'Jan.'],
+  ['feb', 'Feb.'],
+  ['february', 'Feb.'],
+  ['mar', 'Mar.'],
+  ['march', 'Mar.'],
+  ['apr', 'Apr.'],
+  ['april', 'Apr.'],
+  ['may', 'May'],
+  ['jun', 'June'],
+  ['june', 'June'],
+  ['jul', 'July'],
+  ['july', 'July'],
+  ['aug', 'Aug.'],
+  ['august', 'Aug.'],
+  ['sep', 'Sept.'],
+  ['sept', 'Sept.'],
+  ['september', 'Sept.'],
+  ['oct', 'Oct.'],
+  ['october', 'Oct.'],
+  ['nov', 'Nov.'],
+  ['november', 'Nov.'],
+  ['dec', 'Dec.'],
+  ['december', 'Dec.'],
+]);
+
+// MLA 9 writes dates as day, abbreviated month, year: "14 May 2024", "1 Apr. 2025".
+// May, June and July are not abbreviated. Text that is not a plain month and day is kept as typed.
+function mlaMonth(word: string): string | undefined {
+  return MLA_MONTHS.get(word.toLowerCase());
+}
+
+function formatMlaMonthDay(value: string): string {
+  const text = value.trim();
+  const monthFirst = /^([A-Za-z]+)\.?\s+(\d{1,2})$/.exec(text);
+  if (monthFirst) {
+    const month = mlaMonth(monthFirst[1]);
+    if (month) return `${monthFirst[2]} ${month}`;
+  }
+  const dayFirst = /^(\d{1,2})\s+([A-Za-z]+)\.?$/.exec(text);
+  if (dayFirst) {
+    const month = mlaMonth(dayFirst[2]);
+    if (month) return `${dayFirst[1]} ${month}`;
+  }
+  return value;
+}
+
+function formatMlaFullDate(value: string): string {
+  const text = value.trim();
+  const monthFirst = /^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(text);
+  if (monthFirst) {
+    const month = mlaMonth(monthFirst[1]);
+    if (month) return `${monthFirst[2]} ${month} ${monthFirst[3]}`;
+  }
+  const dayFirst = /^(\d{1,2})\s+([A-Za-z]+)\.?,?\s+(\d{4})$/.exec(text);
+  if (dayFirst) {
+    const month = mlaMonth(dayFirst[2]);
+    if (month) return `${dayFirst[1]} ${month} ${dayFirst[3]}`;
+  }
+  return value;
+}
+
 function formatMla(
   type: SourceType,
   authors: Author[],
@@ -284,7 +347,8 @@ function formatMla(
   const authorStr = formatMlaAuthors(authors);
   const titlePart = type === 'book' ? ensurePeriod(title) : quotedTitle(title);
   const head = authorStr ? `${ensurePeriod(authorStr)} ${titlePart}` : titlePart;
-  const datePart = monthDay && year ? `${monthDay} ${year}` : year || monthDay;
+  const datePart =
+    monthDay && year ? `${formatMlaMonthDay(monthDay)} ${year}` : year || formatMlaMonthDay(monthDay);
   const locator = doiUrl || url;
 
   const details: string[] = [];
@@ -306,7 +370,7 @@ function formatMla(
     }
     if (datePart) details.push(datePart);
     if (locator) details.push(locator);
-    if (accessedDate) details.push(`Accessed ${accessedDate}`);
+    if (accessedDate) details.push(`Accessed ${formatMlaFullDate(accessedDate)}`);
   }
 
   if (details.length === 0) return head;
