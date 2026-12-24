@@ -135,7 +135,11 @@ export function calculatePod(input: PodInput): PodResult | null {
   const totalFees = transactionFee + paymentFee + listingFee;
 
   const totalCost = input.baseCost + input.fulfillmentShipping + totalFees + input.adCostPerOrder;
-  const netProfit = grossRevenue - totalCost;
+  // Money that cancels exactly can leave float noise such as -1.8e-15, which would show as "-0.00".
+  // The tolerance is far below a cent, so a real loss keeps its sign.
+  const difference = grossRevenue - totalCost;
+  const netProfit =
+    Math.abs(difference) <= Math.max(grossRevenue, totalCost) * Number.EPSILON * 8 ? 0 : difference;
   const profitMarginPct = grossRevenue > 0 ? (netProfit / grossRevenue) * 100 : 0;
   // ROI has no value without cost. Null lets the UI show a dash instead of a misleading 0%.
   const roiPct = totalCost > 0 ? (netProfit / totalCost) * 100 : null;

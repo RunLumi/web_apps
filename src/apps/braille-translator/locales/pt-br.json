@@ -1,7 +1,7 @@
 {
   "name": "Tradutor visual de Braille e alfabeto Braille",
   "title": "Tradutor de Braille online (UEB grau 1) e alfabeto A–Z",
-  "summary": "Converta letras latinas e números para o Braille Inglês Unificado (UEB) grau 1, transforme Braille de volta em texto e veja cada ponto em relevo.",
+  "summary": "Converta as letras A–Z, algarismos e dez sinais de pontuação para o Braille Inglês Unificado (UEB) grau 1, transforme Braille de volta em texto e veja cada ponto em relevo.",
   "description": "Tradutor de Braille UEB grau 1 grátis, com celas de pontos e alfabeto A–Z. O que você digita nunca é enviado, salvo nem adicionado à URL.",
   "keywords": "tradutor braille online converter texto em braille alfabeto braille pontos ueb grau 1 unicode decodificar acessibilidade",
   "steps": [
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "O que é o Braille Inglês Unificado (UEB) grau 1?",
-      "a": "O grau 1 (Braille integral, sem contrações) representa cada letra e cada algarismo em uma cela de 6 pontos, sem abreviar palavras. Este é o código do inglês, e não o Braille da língua portuguesa. A ferramenta também converte dez sinais de pontuação; qualquer outro caractere, inclusive letras acentuadas, é mantido como está. É ideal para aprender o alfabeto, etiquetar objetos e conferir os padrões exatos de Braille Unicode."
+      "a": "O grau 1 (Braille integral, sem contrações) representa cada letra e cada algarismo em uma cela de 6 pontos, sem abreviar palavras. Este é o código do inglês, e não o Braille da língua portuguesa. A ferramenta também converte dez sinais de pontuação; qualquer outro caractere, inclusive letras acentuadas, é mantido como está. Cada maiúscula recebe o próprio ⠠; os indicadores de palavra e de trecho em maiúsculas (⠠⠠, ⠠⠠⠠) não são suportados. É ideal para aprender o alfabeto, etiquetar objetos e conferir os padrões exatos de Braille Unicode."
     },
     {
       "q": "Por que os números começam com ⠼ e repetem as letras a–j?",
@@ -39,6 +39,7 @@
     "charactersLabel": "caracteres",
     "emptyPrompt": "Digite um texto ou cole Braille para converter.",
     "errorLimit": "A entrada é longa demais (máximo de 50.000 caracteres).",
+    "unsupportedNote": "Caracteres sem conversão, mantidos como estão: {n}",
     "legendHeading": "Detalhamento visual dos pontos",
     "legendHint": "Passe o mouse ou coloque o foco em uma cela para ver os números dos pontos em relevo.",
     "legendTruncated": "Exibindo as primeiras",

@@ -9,6 +9,7 @@ import {
   inputForMode,
   outputFileName,
   textToBraille,
+  unsupportedCount,
   type BrailleCell,
   type TranslationMode,
 } from './braille';
@@ -119,6 +120,7 @@ export default function App({ lang, ui, common }: AppProps) {
     }
   }, [input, mode, markCapitals]);
 
+  const unsupported = unsupportedCount(mode, computed.cells, computed.output);
   const visibleCells = computed.cells.slice(0, MAX_LEGEND_CELLS);
   const activeCell =
     selectedIndex !== null && selectedIndex >= 0 && selectedIndex < visibleCells.length
@@ -198,10 +200,15 @@ export default function App({ lang, ui, common }: AppProps) {
             {computed.error ? (
               <p role="alert">{ui.errorLimit}</p>
             ) : input ? (
-              <p className="meta">
-                {formatNumber(lang, computed.cellCount)} {ui.cellsLabel} ·{' '}
-                {formatNumber(lang, computed.output.length)} {ui.charactersLabel}
-              </p>
+              <>
+                <p className="meta">
+                  {formatNumber(lang, computed.cellCount)} {ui.cellsLabel} ·{' '}
+                  {formatNumber(lang, computed.output.length)} {ui.charactersLabel}
+                </p>
+                {unsupported > 0 && (
+                  <p>{ui.unsupportedNote.replace('{n}', formatNumber(lang, unsupported))}</p>
+                )}
+              </>
             ) : (
               <p>{ui.emptyPrompt}</p>
             )}
@@ -265,7 +272,8 @@ export default function App({ lang, ui, common }: AppProps) {
                         cell.unmapped ? displayLabel : `${displayLabel}: ${ui.dotsLabel} ${dotText}`
                       }
                       aria-pressed={isSelected}
-                      onClick={() => setSelectedIndex(isSelected ? null : idx)}
+                      // Hover and focus already select the cell, so a click must not toggle it off.
+                      onClick={() => setSelectedIndex(idx)}
                       onMouseEnter={() => setSelectedIndex(idx)}
                       onFocus={() => setSelectedIndex(idx)}
                       style={{

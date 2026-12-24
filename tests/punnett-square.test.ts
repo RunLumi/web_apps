@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   computeCross,
+  describeCellPhenotype,
   formatCrossSummary,
   formatRatioAnnouncement,
   gcd,
@@ -311,4 +312,48 @@ test('every locale keeps titles within 60 and descriptions within 155 characters
     assert.ok(title && [...title].length <= 60, file + ' title is too long');
     assert.ok(description && [...description].length <= 155, file + ' description is too long');
   }
+});
+
+test('each grid cell names its phenotype in text, not by colour alone', () => {
+  const names = {
+    dominant: 'Purple',
+    intermediate: 'Lavender',
+    recessive: 'White',
+    dom_dom: 'Purple + Round',
+    dom_rec: 'Purple + Wrinkled',
+    rec_dom: 'White + Round',
+    rec_rec: 'White + Wrinkled',
+  };
+  const texts = (outcome: ReturnType<typeof computeCross>) =>
+    outcome.ok ? outcome.grid.flat().map((cell) => describeCellPhenotype(cell, names)) : [];
+
+  assert.deepEqual(texts(computeCross('Aa', 'Aa', 'monohybrid')), [
+    ' (Purple)',
+    ' (Purple)',
+    ' (Purple)',
+    ' (White)',
+  ]);
+  // Boundary: a 100% class names every cell the same.
+  assert.deepEqual(texts(computeCross('AA', 'aa', 'monohybrid')), Array(4).fill(' (Purple)'));
+  // Failure path: invalid input has no grid to describe.
+  assert.deepEqual(texts(computeCross('A1', 'Aa', 'monohybrid')), []);
+
+  const app = readFileSync(new URL('../src/apps/punnett-square/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /describeCellPhenotype\(cell, phenotypeNames\)/);
+  assert.match(app, /aria-describedby=\{gametesId\}/);
+});
+
+test('genotype inputs do not let mobile keyboards change letter case', () => {
+  const app = readFileSync(new URL('../src/apps/punnett-square/App.tsx', import.meta.url), 'utf8');
+  assert.equal(app.match(/autoCapitalize="none"/g)?.length, 2);
+  assert.equal(app.match(/autoCorrect="off"/g)?.length, 2);
+  // Why it matters: an auto-capitalised first letter turns aa into Aa, a different cross.
+  const typed = computeCross('aa', 'aa', 'monohybrid');
+  const capitalised = computeCross('Aa', 'aa', 'monohybrid');
+  assert.equal(typed.ok && typed.phenotypeRatio, '1');
+  assert.equal(capitalised.ok && capitalised.phenotypeRatio, '1:1');
+  // Boundary and failure path: all capitals is a 100% class, and a lone letter is rejected.
+  const upper = computeCross('AA', 'AA', 'monohybrid');
+  assert.equal(upper.ok && upper.genotypes[0].fraction, 1);
+  assert.equal(computeCross('a', 'aa', 'monohybrid').ok, false);
 });

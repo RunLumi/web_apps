@@ -95,6 +95,12 @@ export default function App({ lang, ui, common }: AppProps) {
           title: warning.title ?? '',
           ts: warning.timestamp ?? '',
         });
+      case 'out-of-order':
+        return interpolate(ui.warnOutOfOrder, {
+          line: formatNumber(lang, warning.lineNumber ?? 0),
+          title: warning.title ?? '',
+          ts: warning.timestamp ?? '',
+        });
       case 'clamped-negative':
         return interpolate(ui.warnClampedNegative, {
           line: formatNumber(lang, warning.lineNumber ?? 0),

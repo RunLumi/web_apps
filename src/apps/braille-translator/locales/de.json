@@ -1,7 +1,7 @@
 {
   "name": "Visueller Braille-Übersetzer und Lerntabelle",
   "title": "Braille-Übersetzer UEB Grade 1: Punktzellen und A–Z-Tabelle",
-  "summary": "Wandelt lateinische Buchstaben und Zahlen in die Einheitliche Englische Brailleschrift (UEB) Grade 1 um, übersetzt Braille zurück in Text und zeigt jeden erhabenen Punkt visuell an.",
+  "summary": "Wandelt die Buchstaben A–Z, Ziffern und zehn Satzzeichen in die Einheitliche Englische Brailleschrift (UEB) Grade 1 um, übersetzt Braille zurück in Text und zeigt jeden erhabenen Punkt visuell an.",
   "description": "Kostenloser Braille-Übersetzer für UEB Grade 1 mit Punktzellen und A–Z-Lerntabelle. Ihre Eingabe wird nie gesendet, gespeichert oder an die URL angehängt.",
   "keywords": "braille übersetzer ueb grade 1 punkte alphabet tabelle barrierefreiheit konverter unicode",
   "steps": [
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Was ist Grade 1 der Einheitlichen Englischen Brailleschrift (UEB)?",
-      "a": "Grade 1 (ohne Kürzungen) ordnet jedem Buchstaben und jeder Ziffer eine 6-Punkt-Zelle zu. Dieses Tool ordnet außerdem zehn Satzzeichen zu; alle anderen Zeichen bleiben unverändert. Diese Schrift eignet sich zum Lernen des Alphabets, zum Beschriften von Gegenständen und zum Prüfen exakter Unicode-Braille-Muster."
+      "a": "Grade 1 (ohne Kürzungen) ordnet jedem Buchstaben und jeder Ziffer eine 6-Punkt-Zelle zu. Dieses Tool ordnet außerdem zehn Satzzeichen zu; Buchstaben mit Akzenten oder Umlauten und alle anderen Zeichen bleiben unverändert. Jeder Großbuchstabe erhält ein eigenes ⠠; die Großschreibezeichen für ganze Wörter und Passagen (⠠⠠, ⠠⠠⠠) werden nicht unterstützt. Diese Schrift eignet sich zum Lernen des Alphabets, zum Beschriften von Gegenständen und zum Prüfen exakter Unicode-Braille-Muster."
     },
     {
       "q": "Warum beginnen Zahlen mit dem Zahlzeichen ⠼ und verwenden die Buchstaben a–j erneut?",
@@ -39,6 +39,7 @@
     "charactersLabel": "Zeichen",
     "emptyPrompt": "Text oder Braille-Muster zum Übersetzen eingeben.",
     "errorLimit": "Die Eingabe ist zu lang (maximal 50.000 Zeichen).",
+    "unsupportedNote": "Nicht umwandelbare Zeichen, unverändert übernommen: {n}",
     "legendHeading": "Visuelle Punktaufschlüsselung",
     "legendHint": "Bewegen Sie den Mauszeiger über eine Zelle oder fokussieren Sie sie, um ihre erhabenen Punktnummern zu sehen.",
     "legendTruncated": "Angezeigt werden die ersten",

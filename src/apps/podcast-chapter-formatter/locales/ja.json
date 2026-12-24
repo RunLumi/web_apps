@@ -1,0 +1,74 @@
+{
+  "name": "ポッドキャストのチャプター整形ツール",
+  "title": "ポッドキャストのチャプター作成・整形（YouTube・JSON対応）",
+  "summary": "ばらばらのタイムスタンプを整え、イントロ変更に合わせてずらし、YouTubeの条件を確認してPodcasting 2.0 JSON・Podlove XML・Markdownに書き出します。",
+  "description": "チャプターのメモを貼り付け、広告に合わせて時間をずらし、YouTubeの条件を確認。YouTube用テキスト、Podcasting 2.0 JSON、Podlove XML、Markdownに書き出せます。",
+  "keywords": "ポッドキャスト チャプター 作成 タイムスタンプ 整形 YouTube チャプター 時間 ずらす JSON Podlove XML",
+  "steps": [
+    "タイムスタンプ付きのチャプターメモを貼り付けます。一般的な書き方（0:00 タイトル、[01:30] 話題、(12:45) - 質問、行末の時刻、タブ区切りなど）に対応しています。",
+    "必要に応じてエピソード全体の長さを入力し、冒頭の広告に合わせてプラスまたはマイナスの秒数でずらします。自動並べ替え、重複の扱い、HH:MM:SS形式も選べます。",
+    "画面に表示されるYouTubeや長さの警告を直し、YouTube、JSON、Podlove XML、Markdownから形式を選んで、コピーまたはダウンロードします。"
+  ],
+  "example": "「[00:00] オープニング」「(02:15) - 本題」「質問コーナー - 05:30」を貼り付け、冒頭広告の分として +30 秒ずらします。チャプターは 00:30、02:45、06:00 に移り、00:00 がないことが指摘されます。ボタンを押して 00:00 イントロを追加すると、YouTube用テキスト（00:00 イントロ、00:30 オープニング、02:45 本題、06:00 質問コーナー）と、startTime が 0、30、165、360 の Podcasting 2.0 JSON を書き出せます。",
+  "faqs": [
+    {
+      "q": "00:00 がない場合や、チャプターが 3 個未満の場合に警告が出るのはなぜですか？",
+      "a": "YouTubeでクリックできるチャプターが有効になるのは、一覧が 00:00 から始まり、3 個以上のチャプターが時間の昇順に並び、各チャプターが 10 秒以上ある場合に限られるためです。"
+    },
+    {
+      "q": "Podcasting 2.0 の JSON Chapters と Podlove Simple Chapters XML はどう使い分けますか？",
+      "a": "podcast:chapters タグを使う新しいRSSフィードには、より豊富なメタデータに対応し解析もしやすい Podcasting 2.0 JSON（バージョン 1.2.0）を使います。配信サービス、プレーヤー、従来のフィードが psc:chapters 形式のXMLを指定している場合は、Podlove Simple Chapters XML（バージョン 1.2）を使います。"
+    },
+    {
+      "q": "冒頭の広告を追加・削除した後、タイムスタンプはどう直せますか？",
+      "a": "ずらす秒数の欄に広告の長さを入力します。たとえば、広告を挿入した後は +30 ですべてのチャプターを 30 秒後ろへ、イントロを削った後は -45 で前へ移します。0 より前になる時刻は 00:00 になります。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "チャプターのメモ",
+    "clear": "消去",
+    "loadExample": "サンプルを読み込む",
+    "placeholder": "[00:00] はじめに\n02:15 - 本題\n質問コーナー - 12:45",
+    "episodeDurationLabel": "エピソードの長さ（任意）",
+    "episodeDurationPlaceholder": "例：42:30 または 01:12:00",
+    "offsetLabel": "ずらす秒数",
+    "offsetHint": "＋で後ろへ（広告を追加した場合）、−で前へ（イントロを削った場合）移動します。",
+    "autoSort": "時刻順に並べ替える",
+    "dedupeTimestamps": "重複するタイムスタンプを削除する",
+    "forceHours": "常に HH:MM:SS 形式で表示する",
+    "errorInputLimit": "入力が上限を超えています（最大 100,000 文字または 2,000 行）。",
+    "errorOffsetInvalid": "ずらす秒数は -86,400～86,400 の範囲で入力してください。",
+    "errorDurationInvalid": "長さは MM:SS、HH:MM:SS、または合計秒数で入力してください。",
+    "outputHeading": "整形したチャプター",
+    "formatLabel": "書き出し形式",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "チャプター",
+    "episodeLengthLabel": "長さ",
+    "dedupedLabel": "件の重複を削除",
+    "clampedLabel": "件を 00:00 に調整",
+    "emptyPrompt": "左の欄にチャプターの行を貼り付けると、解析・確認・書き出しができます。",
+    "warningsHeading": "チェック結果",
+    "warningsAllGood": "YouTubeやポッドキャストアプリで使えます。警告はありません。",
+    "warnMissingStart": "最初のチャプターが 00:00 ではなく {ts} から始まっています（YouTubeでは 00:00 が必須です）。",
+    "warnOutOfOrder": "{line} 行目：「{title}」（{ts}）が、より遅い時刻より後に並んでいます。YouTubeでは昇順が必要なため、並べ替えをオンにしてください。",
+    "addZeroChapter": "00:00 イントロを追加",
+    "defaultIntroTitle": "イントロ",
+    "warnTooFew": "YouTubeでは 3 個以上のチャプターが必要です（現在 {count} 個）。",
+    "warnShortChapter": "チャプター「{title}」（{ts}）は {duration} 秒で、最低の 10 秒に達していません。",
+    "warnDuplicateTimestamp": "{line} 行目：「{title}」の時刻 {ts} が重複しています。",
+    "warnClampedNegative": "{line} 行目：「{title}」は 00:00 より前になったため、00:00 に調整しました。",
+    "warnAfterDuration": "{line} 行目：「{title}」（{ts}）はエピソードの長さより後に始まります。",
+    "parseIssuesHeading": "読み飛ばした行",
+    "issueUnparseable": "{line} 行目：「{raw}」からタイムスタンプを読み取れませんでした。",
+    "issueMissingTitle": "{line} 行目：時刻はありますが、タイトルがありません（「{raw}」）。",
+    "tableHeading": "チャプター一覧",
+    "colIndex": "#",
+    "colTimestamp": "開始時刻",
+    "colDuration": "長さ",
+    "colTitle": "タイトル",
+    "durationUnknown": "—"
+  }
+}

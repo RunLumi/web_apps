@@ -1,0 +1,81 @@
+{
+  "name": "Quadro de Punnett",
+  "title": "Calculadora de quadro de Punnett: mono e di-híbrido",
+  "summary": "Monte cruzamentos monoíbridos 2×2 e di-híbridos 4×4 com as proporções de genótipos e fenótipos.",
+  "description": "Faça o quadro de Punnett de cruzamentos monoíbridos e di-híbridos, veja proporções de genótipos e fenótipos, teste dominância incompleta e copie o resumo.",
+  "keywords": "quadro de punnett calculadora de genética cruzamento monoíbrido di-híbrido primeira lei de mendel segunda lei genótipo fenótipo alelos biologia",
+  "steps": [
+    "Escolha Monoíbrido (2×2) para um gene ou Di-híbrido (4×4) para dois genes independentes e digite os genótipos dos dois pais, ou selecione um exemplo pronto.",
+    "Nos cruzamentos monoíbridos, você pode alternar entre dominância completa e incompleta e dar nomes às características para deixar os fenótipos mais claros.",
+    "Confira o quadro de Punnett colorido, as tabelas de probabilidade de genótipos e fenótipos e as proporções simplificadas, e depois copie o resumo."
+  ],
+  "example": "No cruzamento monoíbrido Aa × Aa, os gametas A e a se combinam em 4 casas: 1 AA (25%), 2 Aa (50%) e 1 aa (25%), o que dá a proporção genotípica 1:2:1. Com dominância completa, AA e Aa têm o mesmo fenótipo dominante: 75% dominante e 25% recessivo (proporção fenotípica 3:1). No cruzamento di-híbrido AaBb × AaBb, as 16 combinações resultam na clássica proporção fenotípica 9:3:3:1 (56,25%, 18,75%, 18,75% e 6,25%).",
+  "faqs": [
+    {
+      "q": "Qual é a diferença entre um cruzamento monoíbrido e um di-híbrido?",
+      "a": "O cruzamento monoíbrido acompanha a herança de um gene com dois alelos (como Aa × Aa) em um quadro 2×2 com 4 combinações. O di-híbrido acompanha dois genes que se segregam de forma independente (como AaBb × AaBb) em um quadro 4×4 com 16 combinações."
+    },
+    {
+      "q": "Como a dominância incompleta muda a proporção dos fenótipos?",
+      "a": "Na dominância completa, os descendentes heterozigotos (Aa) têm o mesmo fenótipo dos homozigotos dominantes (AA), e Aa × Aa dá 3:1. Na dominância incompleta, Aa apresenta um fenótipo intermediário, então a proporção fenotípica fica igual à genotípica, 1:2:1."
+    },
+    {
+      "q": "Todas as características reais seguem as proporções mendelianas simples do quadro de Punnett?",
+      "a": "Não. Muitas características são poligênicas (controladas por vários genes), codominantes (os dois alelos se expressam juntos, como nos tipos sanguíneos ABO), ligadas ao sexo, ligadas no mesmo cromossomo ou muito influenciadas pelo ambiente. O quadro de Punnett representa casos ideais de um único gene e de segregação independente."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Tipo de cruzamento",
+    "modeMonohybrid": "Monoíbrido (2×2)",
+    "modeDihybrid": "Di-híbrido (4×4)",
+    "presetsLabel": "Exemplos prontos",
+    "parentsHeading": "Genótipos dos pais",
+    "parent1Label": "Genitor 1",
+    "parent2Label": "Genitor 2",
+    "parent1MonoPlaceholder": "ex.: Aa",
+    "parent2MonoPlaceholder": "ex.: Aa",
+    "parent1DiPlaceholder": "ex.: AaBb",
+    "parent2DiPlaceholder": "ex.: AaBb",
+    "swapParents": "Trocar os genitores",
+    "dominanceLabel": "Tipo de dominância",
+    "dominanceComplete": "Dominância completa",
+    "dominanceIncomplete": "Dominância incompleta",
+    "traitLabelsHeading": "Nomes das características (opcional)",
+    "gene1DominantLabel": "Característica dominante do gene 1",
+    "gene1RecessiveLabel": "Característica recessiva do gene 1",
+    "gene1IntermediateLabel": "Característica intermediária",
+    "gene2DominantLabel": "Característica dominante do gene 2",
+    "gene2RecessiveLabel": "Característica recessiva do gene 2",
+    "traitPlaceholderDom": "Dominante",
+    "traitPlaceholderRec": "Recessivo",
+    "traitPlaceholderInt": "Intermediário",
+    "traitPlaceholderDom1": "Dominante do gene 1",
+    "traitPlaceholderRec1": "Recessivo do gene 1",
+    "traitPlaceholderDom2": "Dominante do gene 2",
+    "traitPlaceholderRec2": "Recessivo do gene 2",
+    "resultHeading": "Resultado do cruzamento",
+    "punnettHeading": "Quadro de Punnett",
+    "gametesCaption": "Gametas do genitor 1 (linhas) × gametas do genitor 2 (colunas)",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "Proporção genotípica",
+    "phenotypeRatioLabel": "Proporção fenotípica",
+    "totalOffspringLabel": "Total de combinações",
+    "genotypesHeading": "Genótipos obtidos",
+    "phenotypesHeading": "Fenótipos obtidos",
+    "colGenotype": "Genótipo",
+    "colPhenotype": "Fenótipo",
+    "colCount": "Quantidade",
+    "colShare": "Probabilidade",
+    "colRatio": "Proporção",
+    "phenoDominant": "Dominante",
+    "phenoIntermediate": "Intermediário",
+    "phenoRecessive": "Recessivo",
+    "summaryTitle": "Resumo do quadro de Punnett",
+    "crossLabel": "Cruzamento",
+    "errorEmptyInput": "Digite os genótipos dos dois pais.",
+    "errorInvalidMono": "Digite 2 letras do mesmo gene para cada genitor (por exemplo, AA, Aa ou aa).",
+    "errorInvalidDi": "Digite 4 letras, ou seja, 2 pares de genes para cada genitor (por exemplo, AaBb ou aabb).",
+    "errorLetterMismatch": "Os dois genitores precisam usar as mesmas letras de gene.",
+    "errorDuplicateGene": "Use duas letras de gene diferentes no cruzamento di-híbrido (por exemplo, A e B)."
+  }
+}

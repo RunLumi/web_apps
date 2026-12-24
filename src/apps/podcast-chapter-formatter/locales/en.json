@@ -1,8 +1,8 @@
 {
   "name": "Podcast Chapter Timestamp Formatter",
-  "title": "Podcast chapter timestamp formatter for YouTube, JSON Chapters, and Podlove XML",
+  "title": "Podcast chapter formatter for YouTube, JSON and Podlove",
   "summary": "Clean messy podcast timestamps, shift offsets for intro ads, validate YouTube rules, and export Podcasting 2.0 JSON, Podlove XML, or Markdown.",
-  "description": "Parse free-form podcast and video chapter notes offline, shift timestamps after adding or trimming intros, check YouTube chapter rules, and export YouTube text, Podcasting 2.0 JSON, Podlove Simple Chapters XML, or Markdown.",
+  "description": "Paste messy chapter timestamps, shift them for intro ads, check YouTube rules and export YouTube text, Podcasting 2.0 JSON, Podlove XML or Markdown.",
   "keywords": "podcast chapter formatter timestamp converter youtube chapters podcasting 2.0 json podlove xml shift timestamps",
   "steps": [
     "Paste free-form chapter notes with timestamps in any common style (such as 0:00 Title, [01:30] Topic, (12:45) - Q&A, trailing timestamps, or tab-separated lines).",
@@ -53,6 +53,7 @@
     "warningsHeading": "Validation checks",
     "warningsAllGood": "Ready for YouTube & podcast apps — no warnings found.",
     "warnMissingStart": "First chapter starts at {ts} instead of 00:00 (required by YouTube).",
+    "warnOutOfOrder": "Line {line}: \"{title}\" ({ts}) is listed after a later timestamp. YouTube needs ascending order; turn on sorting.",
     "addZeroChapter": "Add 00:00 Intro",
     "defaultIntroTitle": "Intro",
     "warnTooFew": "YouTube requires at least 3 chapters (currently {count}).",

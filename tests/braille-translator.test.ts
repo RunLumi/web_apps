@@ -11,6 +11,7 @@ import {
   outputFileName,
   textToBraille,
   unicodeToDots,
+  unsupportedCount,
 } from '../src/apps/braille-translator/braille.ts';
 
 describe('braille-translator', () => {
@@ -203,6 +204,33 @@ describe('braille-translator', () => {
     assert.equal(inputForMode(textOverLimit, 'braille-to-text', true), textOverLimit);
     const brailleOverLimit = '⠁'.repeat(MAX_TEXT_LENGTH + 1);
     assert.equal(inputForMode(brailleOverLimit, 'text-to-braille', true), brailleOverLimit);
+  });
+
+  it('counts characters that could not be converted in either direction', () => {
+    const encode = (text: string) => {
+      const result = textToBraille(text);
+      return unsupportedCount('text-to-braille', result.cells, result.braille);
+    };
+    const decode = (braille: string) =>
+      unsupportedCount('braille-to-text', brailleInputCells(braille), brailleToText(braille));
+
+    // Capitals, numbers, punctuation and whitespace are all supported.
+    assert.equal(encode('Hi 3.5, (ok)!\n'), 0);
+    assert.equal(encode(''), 0);
+    assert.equal(encode('é@5'), 2);
+    assert.equal(decode('⠠⠓⠊ ⠼⠉⠲⠑⠐⠣⠐⠜\u2800'), 0);
+    // A contraction cell, an 8-dot cell and a print letter are copied unchanged.
+    assert.equal(brailleToText('⠯⡀a'), '⠯⡀a');
+    assert.equal(decode('⠯⡀a'), 3);
+    // A lone first half of a parenthesis has no meaning of its own.
+    assert.equal(decode('⠐'), 1);
+  });
+
+  it('keeps a legend cell selected when it is clicked after hover or focus', () => {
+    const app = readFileSync(new URL('../src/apps/braille-translator/App.tsx', import.meta.url), 'utf8');
+    assert.match(app, /onFocus=\{\(\) => setSelectedIndex\(idx\)\}/);
+    assert.match(app, /onClick=\{\(\) => setSelectedIndex\(idx\)\}/);
+    assert.doesNotMatch(app, /isSelected \? null : idx/);
   });
 
   it('names the download after its content', () => {

@@ -1,7 +1,7 @@
 {
   "name": "Traducteur braille visuel et alphabet braille",
   "title": "Traducteur braille en ligne (UEB grade 1) et alphabet A–Z",
-  "summary": "Convertissez des lettres latines et des chiffres en braille anglais unifié (UEB) grade 1, retraduisez le braille en texte et visualisez chaque point en relief.",
+  "summary": "Convertissez les lettres A–Z, les chiffres et dix signes de ponctuation en braille anglais unifié (UEB) grade 1, retraduisez le braille en texte et visualisez chaque point en relief.",
   "description": "Traducteur braille UEB grade 1 gratuit : cellules à points et alphabet A–Z. Votre saisie n'est jamais envoyée, enregistrée ni ajoutée à l'URL.",
   "keywords": "traducteur braille en ligne convertir texte en braille alphabet braille points ueb grade 1 unicode décoder accessibilité",
   "steps": [
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Qu'est-ce que le braille anglais unifié (UEB) grade 1 ?",
-      "a": "Le grade 1 (braille intégral, non abrégé) associe à chaque lettre et à chaque chiffre une cellule de 6 points, sans contractions de mots. Il s'agit du code anglais et non du braille français. L'outil convertit aussi dix signes de ponctuation ; tout autre caractère, dont les lettres accentuées, est conservé tel quel. Ce code est idéal pour apprendre l'alphabet, étiqueter des objets et vérifier les motifs braille Unicode exacts."
+      "a": "Le grade 1 (braille intégral, non abrégé) associe à chaque lettre et à chaque chiffre une cellule de 6 points, sans contractions de mots. Il s'agit du code anglais et non du braille français. L'outil convertit aussi dix signes de ponctuation ; tout autre caractère, dont les lettres accentuées, est conservé tel quel. Chaque majuscule reçoit son propre ⠠ ; les indicateurs de mot et de passage en majuscules (⠠⠠, ⠠⠠⠠) ne sont pas pris en charge. Ce code est idéal pour apprendre l'alphabet, étiqueter des objets et vérifier les motifs braille Unicode exacts."
     },
     {
       "q": "Pourquoi les nombres commencent-ils par ⠼ et réutilisent-ils les lettres a–j ?",
@@ -39,6 +39,7 @@
     "charactersLabel": "caractères",
     "emptyPrompt": "Saisissez du texte ou du braille à convertir.",
     "errorLimit": "Le texte saisi est trop long (50 000 caractères maximum).",
+    "unsupportedNote": "Caractères non convertis, conservés tels quels : {n}",
     "legendHeading": "Détail visuel des points",
     "legendHint": "Survolez une cellule ou placez-y le focus pour voir les numéros des points en relief.",
     "legendTruncated": "Affichage des premières :",

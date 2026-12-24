@@ -1,0 +1,74 @@
+{
+  "name": "Formateador de capítulos de podcast",
+  "title": "Capítulos de podcast: formato para YouTube y JSON",
+  "summary": "Ordena marcas de tiempo desprolijas, desplázalas si cambia la intro, revisa las reglas de YouTube y exporta JSON de Podcasting 2.0, XML de Podlove o Markdown.",
+  "description": "Pega marcas de tiempo, ajústalas por anuncios al inicio, revisa las reglas de YouTube y exporta texto, JSON de Podcasting 2.0, Podlove XML o Markdown.",
+  "keywords": "capítulos para podcast formatear marcas de tiempo capítulos de youtube timestamps json podcasting 2.0 podlove xml",
+  "steps": [
+    "Pega las notas de capítulos con marcas de tiempo en cualquier estilo común (como 0:00 Título, [01:30] Tema, (12:45) - Preguntas, el tiempo al final de la línea o separado por tabulador).",
+    "Si quieres, escribe la duración total del episodio, aplica un desplazamiento positivo o negativo en segundos por la publicidad inicial y elige el orden automático, el manejo de duplicados o el formato HH:MM:SS.",
+    "Corrige las advertencias de YouTube o de duración que aparezcan en el panel, elige YouTube, JSON, Podlove XML o Markdown, y copia o descarga el archivo."
+  ],
+  "example": "Pega \"[00:00] Apertura\", \"(02:15) - Tema principal\" y \"Preguntas - 05:30\", y aplica un desplazamiento de +30 segundos por un anuncio inicial. La herramienta mueve los capítulos a 00:30, 02:45 y 06:00, avisa que falta 00:00 y, al hacer clic para agregar el capítulo 00:00 Intro, exporta el texto para YouTube (00:00 Intro, 00:30 Apertura, 02:45 Tema principal, 06:00 Preguntas) y el JSON de Podcasting 2.0 con los valores startTime 0, 30, 165 y 360.",
+  "faqs": [
+    {
+      "q": "¿Por qué la herramienta avisa si falta 00:00 o hay menos de 3 capítulos?",
+      "a": "YouTube solo activa los capítulos en los que se puede hacer clic cuando la lista empieza en 00:00, tiene al menos 3 capítulos en orden ascendente y cada uno dura 10 segundos como mínimo."
+    },
+    {
+      "q": "¿Cuándo conviene usar JSON Chapters de Podcasting 2.0 y cuándo Podlove Simple Chapters XML?",
+      "a": "Usa JSON de Podcasting 2.0 (versión 1.2.0) para feeds RSS modernos con la etiqueta podcast:chapters, que admite metadatos más completos y se interpreta con más facilidad. Usa Podlove Simple Chapters XML (versión 1.2) si tu proveedor de hosting, reproductor o feed antiguo pide específicamente XML psc:chapters."
+    },
+    {
+      "q": "¿Cómo actualizo las marcas de tiempo después de agregar o quitar un anuncio al inicio?",
+      "a": "Escribe la duración del anuncio en el campo de desplazamiento: por ejemplo, +30 para atrasar todos los capítulos 30 segundos después de insertar un anuncio, o -45 para adelantarlos después de recortar la intro. Las marcas que quedarían por debajo de cero se fijan en 00:00."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Notas de capítulos",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "[00:00] Bienvenida\n02:15 - Tema principal\nPreguntas - 12:45",
+    "episodeDurationLabel": "Duración del episodio (opcional)",
+    "episodeDurationPlaceholder": "p. ej., 42:30 o 01:12:00",
+    "offsetLabel": "Desplazamiento (segundos)",
+    "offsetHint": "Usa + para atrasar (anuncio agregado) o − para adelantar (intro recortada).",
+    "autoSort": "Ordenar capítulos por marca de tiempo",
+    "dedupeTimestamps": "Quitar marcas de tiempo duplicadas",
+    "forceHours": "Usar siempre el formato HH:MM:SS",
+    "errorInputLimit": "El texto supera el límite (máximo 100,000 caracteres o 2,000 líneas).",
+    "errorOffsetInvalid": "Escribe un desplazamiento válido entre -86,400 y 86,400 segundos.",
+    "errorDurationInvalid": "Escribe la duración como MM:SS, HH:MM:SS o en segundos totales.",
+    "outputHeading": "Capítulos con formato",
+    "formatLabel": "Formato de exportación",
+    "formatYoutube": "YouTube",
+    "formatJson": "JSON",
+    "formatPodlove": "Podlove XML",
+    "formatMarkdown": "Markdown",
+    "chaptersCount": "capítulos",
+    "episodeLengthLabel": "Duración",
+    "dedupedLabel": "duplicados eliminados",
+    "clampedLabel": "ajustados a 00:00",
+    "emptyPrompt": "Pega las líneas de capítulos a la izquierda para analizarlas, validarlas y exportarlas.",
+    "warningsHeading": "Validaciones",
+    "warningsAllGood": "Listo para YouTube y apps de podcast: no hay advertencias.",
+    "warnMissingStart": "El primer capítulo empieza en {ts} y no en 00:00 (YouTube lo exige).",
+    "warnOutOfOrder": "Línea {line}: \"{title}\" ({ts}) aparece después de una marca posterior. YouTube requiere orden ascendente; activa el ordenamiento.",
+    "addZeroChapter": "Agregar 00:00 Intro",
+    "defaultIntroTitle": "Intro",
+    "warnTooFew": "YouTube requiere al menos 3 capítulos (ahora hay {count}).",
+    "warnShortChapter": "El capítulo \"{title}\" ({ts}) dura {duration} s, menos que el mínimo de 10 segundos.",
+    "warnDuplicateTimestamp": "Línea {line}: \"{title}\" repite la marca de tiempo {ts}.",
+    "warnClampedNegative": "Línea {line}: \"{title}\" quedó antes de 00:00 y se fijó en 00:00.",
+    "warnAfterDuration": "Línea {line}: \"{title}\" ({ts}) empieza después del final del episodio.",
+    "parseIssuesHeading": "Líneas omitidas",
+    "issueUnparseable": "Línea {line}: no se pudo leer una marca de tiempo en \"{raw}\".",
+    "issueMissingTitle": "Línea {line}: hay marca de tiempo, pero falta el título (\"{raw}\").",
+    "tableHeading": "Detalle de capítulos",
+    "colIndex": "#",
+    "colTimestamp": "Marca de tiempo",
+    "colDuration": "Duración",
+    "colTitle": "Título",
+    "durationUnknown": "—"
+  }
+}

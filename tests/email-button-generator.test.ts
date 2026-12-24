@@ -65,6 +65,30 @@ describe('email-button-generator pure logic', () => {
     assert.equal(validateUrl('https://'), null);
   });
 
+  it('requires an address on both sides of @ in mailto links', () => {
+    for (const url of [
+      'mailto:a@b',
+      'mailto:hello@example.com?subject=Hi',
+      'mailto:a@x.com,b@y.com',
+      'mailto:?to=hello@example.com',
+    ]) {
+      assert.equal(validateUrl(url), url);
+    }
+    for (const url of ['mailto:@', 'mailto:a@', 'mailto:@example.com', 'mailto:a@?subject=Hi']) {
+      assert.equal(validateUrl(url), null, url);
+    }
+    assert.deepEqual(generateEmailButton({ ...INITIAL_CONFIG, url: 'mailto:@' }), {
+      ok: false,
+      error: 'invalidUrl',
+    });
+    const quoted = generateEmailButton({
+      ...INITIAL_CONFIG,
+      url: 'mailto:a@example.com?subject="<x>"',
+    });
+    assert.ok(quoted.ok);
+    assert.ok(quoted.html.includes('href="mailto:a@example.com?subject=&quot;&lt;x&gt;&quot;"'));
+  });
+
   it('escapes HTML entities in labels and URLs', () => {
     assert.equal(
       escapeHtml(`Tom & Jerry <"hi"> 'now'`),
