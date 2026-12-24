@@ -1,8 +1,8 @@
 {
   "name": "Compare Two Lists",
-  "title": "Compare two lists to find intersection, union, and differences online",
+  "title": "Compare Two Lists: Intersection, Union, Difference Online",
   "summary": "Find common items, unique entries in each list, combined union, symmetric difference, and Jaccard similarity.",
-  "description": "Compare List A and List B offline in your browser. Parse lines, CSV, semicolons, or tabs, remove duplicates, sort results, inspect set math stats, and export TXT or CSV reports.",
+  "description": "Compare List A and B in your browser. Split by line, comma, semicolon or tab, remove duplicates, sort, view set stats and export TXT or CSV.",
   "keywords": "compare two lists list diff intersection union symmetric difference deduplicate csv jaccard similarity",
   "steps": [
     "Paste items into List A and List B, then choose a delimiter (newline, comma, semicolon, tab, or auto-detect).",

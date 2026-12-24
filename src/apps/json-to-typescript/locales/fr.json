@@ -1,0 +1,62 @@
+{
+  "name": "JSON vers TypeScript et Zod",
+  "title": "JSON vers TypeScript : interfaces, types et schémas Zod",
+  "summary": "Générez des interfaces TypeScript, des alias de type ou des schémas Zod propres à partir d’exemples de données JSON.",
+  "description": "Convertissez du JSON en interfaces, types TypeScript ou schémas Zod : champs optionnels et nullables, dates ISO, clés sûres. Fonctionne dans le navigateur.",
+  "keywords": "json to typescript convertir json en typescript générateur d'interface schéma zod codegen inférence de types optionnel nullable réponse api",
+  "steps": [
+    "Collez des données JSON (jusqu’à 500 Ko) ou chargez l’un des exemples d’API intégrés.",
+    "Choisissez la sortie Interface, Type ou Zod, nommez le type racine et activez ou non export, readonly, l’imbrication inline, les champs tous optionnels ou la détection des dates ISO-8601.",
+    "Vérifiez les statistiques des types déduits, puis copiez le code généré ou téléchargez-le en fichier .ts."
+  ],
+  "example": "L’entrée {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]} avec le nom racine Root produit une interface Post extraite avec id: number, summary?: string (absent de l’élément 2) et score: number | null (nullable selon les éléments), ainsi que Root avec user: string et posts: Post[]. En mode Zod, PostSchema utilise z.string().optional() et z.number().nullable(), et le code se termine par export type Root = z.infer<typeof RootSchema>;.",
+  "faqs": [
+    {
+      "q": "Comment les champs optionnels et nullables sont-ils déduits de tableaux d’objets ?",
+      "a": "Le générateur parcourt tous les éléments d’un tableau et fusionne les clés des objets en une seule structure. Une propriété absente d’au moins un élément devient optionnelle (? en TypeScript, .optional() en Zod). Une propriété qui vaut null dans un élément devient nullable (| null en TypeScript, .nullable() en Zod)."
+    },
+    {
+      "q": "Quand choisir Interface, Type ou Zod ?",
+      "a": "Choisissez Interface pour des structures d’objets extensibles dans une base de code TypeScript, Type pour des alias concis ou des unions et tableaux de premier niveau, et Zod lorsque vous devez aussi valider à l’exécution des réponses d’API non fiables, tout en obtenant des types statiques avec z.infer."
+    },
+    {
+      "q": "Mes données JSON sont-elles envoyées quelque part ?",
+      "a": "Non. Votre JSON est lu, analysé et transformé en code dans l’onglet de votre navigateur. Il n’est jamais envoyé à un serveur ni enregistré dans le stockage du navigateur : vos exemples de réponses d’API restent sur votre appareil."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON en entrée",
+    "inputPlaceholder": "Collez ici un objet ou un tableau JSON…",
+    "presetsLabel": "Exemples",
+    "presetUser": "Utilisateur d’API",
+    "presetProducts": "Liste de produits",
+    "presetConfig": "Configuration",
+    "formatJson": "Mettre en forme le JSON",
+    "clear": "Effacer",
+    "rootNameLabel": "Nom du type racine",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "Format de sortie",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "Réglages",
+    "exportToggle": "Ajouter le mot-clé export",
+    "readonlyToggle": "Propriétés readonly (TypeScript)",
+    "inlineToggle": "Imbriquer les objets (inline)",
+    "optionalAllToggle": "Rendre tous les champs optionnels",
+    "detectIsoDatesToggle": "Détecter les dates ISO-8601",
+    "outputHeading": "Code généré",
+    "emptyPrompt": "Collez du JSON ou choisissez un exemple pour générer les types.",
+    "statTypes": "Nombre de types",
+    "statKeys": "Clés",
+    "statOptional": "Champs optionnels",
+    "statNullable": "Champs nullables",
+    "statIsoDates": "Dates ISO",
+    "errorTooLarge": "Le JSON dépasse la limite de 500 Ko. Réduisez les données et réessayez.",
+    "errorMaxDepth": "L’imbrication du JSON dépasse la profondeur maximale de 32 niveaux.",
+    "errorInvalidJson": "Syntaxe JSON non valide.",
+    "errorLineColumn": "Ligne {line}, colonne {col}",
+    "rootTypeAria": "Nom du type racine",
+    "jsonInputAria": "JSON en entrée"
+  }
+}

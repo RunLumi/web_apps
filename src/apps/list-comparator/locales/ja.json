@@ -1,0 +1,83 @@
+{
+  "name": "2つのリストを比較",
+  "title": "2つのリストを比較｜共通項目と差分を抽出するツール",
+  "summary": "共通する項目、片方のリストだけにある項目、和集合、対称差、Jaccard係数を調べられます。",
+  "description": "リストAとBをブラウザ上で比較。改行・カンマ・セミコロン・タブ区切りに対応し、重複の削除、並べ替え、集合の件数確認、TXT・CSV出力ができます。",
+  "keywords": "リスト比較 2つのリストを比較 差分抽出 重複削除 共通項目 突き合わせ 和集合 積集合 対称差 csv jaccard係数",
+  "steps": [
+    "リストAとリストBに項目を貼り付け、区切り文字（改行、カンマ、セミコロン、タブ、自動判定）を選びます。",
+    "前後の空白の削除、空行の無視、大文字と小文字の区別、出力の並び順など、照合と並べ替えの条件を調整します。",
+    "結果のタブ（Aのみ、Bのみ、両方、和集合、対称差）を切り替え、コピーするかTXT・CSVでダウンロードします。"
+  ],
+  "example": "リストA（apple, banana, cherry, date, banana）とリストB（banana, cherry, elderberry, fig）を比較すると、Aの重複1件（banana）が削除され、両方にある項目は2件（banana, cherry）、Aのみは2件（apple, date）、Bのみは2件（elderberry, fig）、和集合は6件、対称差は4件、Jaccard係数は33.3%（2 ÷ 6）になります。",
+  "faqs": [
+    {
+      "q": "積集合、和集合、差集合、対称差とは何ですか？",
+      "a": "「両方」（A ∩ B）は、2つのリストの両方にある項目です。「Aのみ」（A − B）と「Bのみ」（B − A）は、片方にしかない項目です。和集合（A ∪ B）は、両方のリストの項目を重複なくまとめたものです。対称差（A △ B）は、どちらか一方だけにある項目です。Jaccard係数は重なりの度合いを |A ∩ B| ÷ |A ∪ B| で表します。"
+    },
+    {
+      "q": "重複する項目や大文字・小文字はどう扱われますか？",
+      "a": "各リスト内の重複は自動的に削除され、件数が表示されます。大文字と小文字を区別しない設定では、「Apple」と「apple」は同じ項目とみなし、最初に現れた表記を残します。"
+    },
+    {
+      "q": "入力したリストはアップロードされたり保存されたりしますか？",
+      "a": "いいえ。読み取り、比較、並べ替え、CSV出力はすべてブラウザのメモリ内で行われます。このツールがリストを送信したり保存したりすることはないため、メールアドレス一覧、顧客ID、SKUの一覧などは外部に渡りません。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "入力リスト",
+    "listALabel": "リストA",
+    "listBLabel": "リストB",
+    "listAPlaceholder": "リストAの項目を貼り付け…",
+    "listBPlaceholder": "リストBの項目を貼り付け…",
+    "swapLists": "AとBを入れ替え",
+    "clearA": "Aを消去",
+    "clearB": "Bを消去",
+    "loadExample": "例を読み込む",
+    "delimiterLabel": "入力の区切り文字",
+    "delimiterNewline": "改行",
+    "delimiterComma": "カンマ（,）",
+    "delimiterSemicolon": "セミコロン（;）",
+    "delimiterTab": "タブ",
+    "delimiterAuto": "自動判定",
+    "trimItems": "前後の空白を削除",
+    "ignoreEmpty": "空行を無視",
+    "caseSensitive": "大文字と小文字を区別",
+    "sortLabel": "出力の並び順",
+    "sortNone": "入力順のまま",
+    "sortAsc": "昇順（A → Z）",
+    "sortDesc": "降順（Z → A）",
+    "sortNumeric": "数値順（小 → 大）",
+    "outputHeading": "比較結果",
+    "outputFormatLabel": "出力の区切り",
+    "formatNewline": "1行に1項目",
+    "formatComma": "カンマ区切り",
+    "formatSemicolon": "セミコロン区切り",
+    "tabOnlyA": "Aのみ",
+    "tabOnlyB": "Bのみ",
+    "tabBoth": "両方（A ∩ B）",
+    "tabUnion": "和集合（A ∪ B）",
+    "tabSymmetricDiff": "対称差",
+    "statOnlyA": "Aのみ",
+    "statOnlyB": "Bのみ",
+    "statBoth": "両方",
+    "statUnion": "和集合",
+    "statJaccard": "Jaccard係数",
+    "duplicatesSummaryA": "Aで削除した重複",
+    "duplicatesSummaryB": "Bで削除した重複",
+    "uniqueCountLabel": "件（重複なし）",
+    "duplicatesRemovedLabel": "件の重複を削除",
+    "detectedDelimiterLabel": "判定結果",
+    "emptyResult": "この分類に該当する項目はありません。",
+    "emptyPrompt": "比較するには、リストAとリストBに項目を入力してください。",
+    "errorCharsLimit": "いずれかのリストが上限の1,000,000文字を超えています。",
+    "errorItemsLimit": "いずれかのリストが上限の100,000件を超えています。",
+    "csvCategoryHeader": "分類",
+    "csvItemHeader": "項目",
+    "csvOnlyA": "Aのみ",
+    "csvOnlyB": "Bのみ",
+    "csvBoth": "両方",
+    "csvUnion": "和集合",
+    "csvSymmetricDiff": "対称差"
+  }
+}
