@@ -1,0 +1,54 @@
+{
+  "name": "Conversor de forno e fritadeira de ar",
+  "title": "Conversor de forno para air fryer: graus e tempo",
+  "summary": "Converta temperaturas de forno entre °F, °C e Gas Mark britânico e ajuste o tempo para forno ventilado e fritadeira de ar quente.",
+  "description": "Passe receitas do forno para a air fryer ou o forno ventilado: Celsius, Fahrenheit, Gas Mark britânico e menos 20% de tempo na air fryer.",
+  "keywords": "conversor temperatura do forno fritadeira de ar air fryer tempo de cozedura forno ventilado graus fahrenheit para celsius gas mark",
+  "steps": [
+    "Escolha o equipamento para o qual a receita foi escrita: forno convencional, forno ventilado ou fritadeira de ar.",
+    "Introduza a temperatura e escolha °F ou °C, ou toque num dos valores habituais (325°F–425°F).",
+    "Introduza o tempo de cozedura em minutos (use 0 para converter apenas a temperatura) para ver a regulação da fritadeira de ar, o equivalente no forno ventilado e o Gas Mark mais próximo."
+  ],
+  "example": "Uma receita de forno convencional a 350 °F (177 °C) durante 30 minutos corresponde a 163 °C (325 °F) durante 30 minutos no forno ventilado, a 163 °C (325 °F) durante 24 minutos na fritadeira de ar e ao Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Como adapto uma receita de forno à fritadeira de ar?",
+      "a": "A fritadeira de ar faz circular ar muito quente num cesto pequeno, por isso cozinha mais depressa do que um forno. Baixe a temperatura 20 °C (25 °F), reduza o tempo em 20% (multiplique os minutos por 0,80) e verifique a cozedura uns minutos antes."
+    },
+    {
+      "q": "Qual é a diferença entre o forno convencional e o ventilado?",
+      "a": "O forno convencional aquece com as resistências de cima e de baixo, sem movimentar o ar; no forno ventilado, uma ventoinha distribui o calor de forma uniforme. Para adaptar a receita, baixe 20 °C (25 °F) e mantenha o tempo, ou mantenha a temperatura e reduza o tempo cerca de 15%."
+    },
+    {
+      "q": "Que temperaturas correspondem ao Gas Mark britânico?",
+      "a": "O Gas Mark é a escala dos fornos a gás no Reino Unido e em países da Commonwealth. Vai de 1/4 (110 °C / 225 °F) a 10 (260 °C / 500 °F). A partir do Gas Mark 1, cada número inteiro acrescenta 25 °F (10 a 20 °C); o Gas Mark 4 equivale a 180 °C (350 °F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Definições da receita",
+    "sourceModeLabel": "Equipamento indicado na receita",
+    "mode_conventional": "Forno convencional",
+    "mode_fan": "Forno ventilado (convecção)",
+    "mode_airFryer": "Fritadeira de ar",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Unidade de temperatura",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Valores rápidos em Fahrenheit",
+    "minutesLabel": "Tempo de cozedura (minutos)",
+    "minutesHint": "Use 0 se só precisar de converter a temperatura.",
+    "errorTempRange": "Introduza uma temperatura de cozedura válida (100°F–600°F ou 40°C–315°C).",
+    "errorMinutesRange": "Introduza um tempo de cozedura entre 0 e 1440 minutos.",
+    "airFryerTargetHeading": "Regulação da fritadeira de ar",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternativa no forno ventilado: mantenha a temperatura do forno convencional e reduza o tempo em 15% (× 0,85).",
+    "comparisonHeading": "Equivalências em todos os fornos",
+    "colSetting": "Modo",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Tempo",
+    "minShort": "min",
+    "gasMarkTableHeading": "Tabela de consulta rápida Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

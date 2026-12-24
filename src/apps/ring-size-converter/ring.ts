@@ -7,10 +7,13 @@ export type RingSizeEntry = {
   insideDiameterMm: number;
 };
 
-export const MIN_DIAMETER_MM = 12;
-export const MAX_DIAMETER_MM = 25;
-export const MIN_CIRCUMFERENCE_MM = 38;
-export const MAX_CIRCUMFERENCE_MM = 80;
+// Limits are the chart ends (US 3 and US 13) plus about a quarter of a full US size (about
+// 0.2 mm of diameter), so a measurement outside the chart is rejected instead of being
+// reported as the first or last size.
+export const MIN_DIAMETER_MM = 13.9;
+export const MAX_DIAMETER_MM = 22.4;
+export const MIN_CIRCUMFERENCE_MM = 43.5;
+export const MAX_CIRCUMFERENCE_MM = 70.4;
 
 const RAW_RING_SIZES: readonly Omit<RingSizeEntry, 'insideDiameterMm'>[] = [
   { us: 3, uk: 'F', eu: 44, jp: 4, circumferenceMm: 44.2 },

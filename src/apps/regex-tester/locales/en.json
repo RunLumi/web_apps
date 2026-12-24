@@ -1,8 +1,8 @@
 {
   "name": "Interactive Regex Tester, Debugger & Cheatsheet",
   "title": "Test and debug JavaScript regular expressions with live highlights and capture groups",
-  "summary": "Match, highlight, debug capture groups, preview replacements, and check syntax offline in your browser.",
-  "description": "Interactive JavaScript regex tester and debugger running 100% locally: test patterns with g/i/m/s/u flags, inspect numbered and named capture groups, preview find-and-replace output, and browse a quick syntax cheatsheet.",
+  "summary": "Match, highlight, debug capture groups, preview replacements, and check syntax in your browser.",
+  "description": "Test JavaScript regex with flags, capture groups and replace preview. Pattern and text stay in your browser: never sent, saved or put in the URL.",
   "keywords": "regex tester regular expression debugger capture groups replace cheatsheet javascript pattern matcher",
   "steps": [
     "Enter a regular expression pattern (or pick a quick preset such as Email, URL, ISO Date, or Hex Color) and toggle the g, i, m, s, or u flags.",

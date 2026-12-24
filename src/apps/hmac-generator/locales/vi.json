@@ -1,8 +1,8 @@
 {
   "name": "Tạo & Xác minh chữ ký HMAC",
   "title": "Tạo và xác minh chữ ký HMAC (SHA-256, SHA-512, SHA-384, SHA-1) trực tiếp trên trình duyệt",
-  "summary": "Tạo và kiểm tra chữ ký HMAC ở định dạng Hex, Base64 hoặc Base64URL hoàn toàn cục bộ bằng Web Crypto.",
-  "description": "Tính toán và đối chiếu hằng thời gian chữ ký HMAC-SHA256, HMAC-SHA512, HMAC-SHA384 và HMAC-SHA1 cho webhook, API ngay trong trình duyệt qua Web Crypto API—không lưu trữ và không gửi dữ liệu ra ngoài.",
+  "summary": "Tạo và kiểm tra chữ ký HMAC ở định dạng Hex, Base64 hoặc Base64URL ngay trong trình duyệt bằng Web Crypto.",
+  "description": "Tính toán và đối chiếu hằng thời gian chữ ký HMAC-SHA256, HMAC-SHA512, HMAC-SHA384 và HMAC-SHA1 cho webhook, API ngay trong trình duyệt qua Web Crypto API—khóa và thông điệp của bạn không bao giờ bị gửi đi hay lưu lại.",
   "keywords": "tao chu ky hmac xac minh hmac sha256 sha512 webhook bao mat web crypto",
   "steps": [
     "Nhập hoặc dán nội dung thông điệp (tối đa 1.000.000 byte UTF-8) và khóa bí mật (mặc định được che và không bao giờ lưu lại).",
@@ -54,6 +54,6 @@
     "errorUnsupported": "Trình duyệt hiện tại không hỗ trợ Web Crypto API (crypto.subtle).",
     "bitsUnit": "bit",
     "charsUnit": "ký tự",
-    "privacyNote": "Chạy 100% cục bộ trong bộ nhớ qua Web Crypto API. Khóa bí mật không bao giờ được lưu vào URL, localStorage hay gửi qua mạng."
+    "privacyNote": "Tính toán trong trình duyệt qua Web Crypto API. Khóa bí mật và thông điệp không bao giờ được gửi qua mạng, lưu lại hay đưa vào URL."
   }
 }

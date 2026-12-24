@@ -5,6 +5,7 @@ import type { AppProps } from '../../lib/model';
 import {
   computeHmac,
   constantTimeEqual,
+  normalizeExpected,
   type HmacAlgo,
   type OutputFormat,
 } from './hmac';
@@ -58,10 +59,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const expectedTrimmed = expected.trim();
   const isMatch =
     Boolean(signature) && expectedTrimmed.length > 0
-      ? constantTimeEqual(
-          signature,
-          format === 'hex' ? expectedTrimmed.toLowerCase() : expectedTrimmed,
-        )
+      ? constantTimeEqual(signature, normalizeExpected(expected, algo, format))
       : null;
 
   const errorMessage =

@@ -5,6 +5,7 @@ import {
   constantTimeEqual,
   MAX_MESSAGE_BYTES,
   MAX_SECRET_BYTES,
+  normalizeExpected,
   verifyHmac,
 } from '../src/apps/hmac-generator/hmac.ts';
 
@@ -67,4 +68,34 @@ test('rejects empty secrets and enforces byte-length limits', async () => {
     () => computeHmac(MSG, 'k'.repeat(MAX_SECRET_BYTES + 1), 'SHA-256', 'hex'),
     /limit/,
   );
+});
+
+test('matches RFC 4231 test case 1', async () => {
+  assert.equal(
+    await computeHmac('Hi There', '\x0b'.repeat(20), 'SHA-256', 'hex'),
+    'b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7',
+  );
+});
+
+test('accepts a pasted header prefix that names the selected algorithm', async () => {
+  const hex = await computeHmac(MSG, KEY, 'SHA-256', 'hex');
+  const header = `  SHA256=${hex.toUpperCase()}\n`;
+  assert.equal((await verifyHmac(MSG, KEY, header, 'SHA-256', 'hex')).match, true);
+
+  const b64 = await computeHmac(MSG, KEY, 'SHA-256', 'base64');
+  assert.equal((await verifyHmac(MSG, KEY, `sha256=${b64}`, 'SHA-256', 'base64')).match, true);
+});
+
+test('normalizeExpected strips only a leading prefix and leaves padding alone', () => {
+  assert.equal(normalizeExpected('sha1=ABC', 'SHA-1', 'hex'), 'abc');
+  assert.equal(normalizeExpected('sha256=', 'SHA-256', 'hex'), '');
+  // Whitespace after the prefix (for example, a pasted "sha256= abc") is dropped too.
+  assert.equal(normalizeExpected('sha256= ABC', 'SHA-256', 'hex'), 'abc');
+  assert.equal(normalizeExpected('AbC=', 'SHA-256', 'base64'), 'AbC=');
+});
+
+test('a prefix for another algorithm or a bare prefix does not match', async () => {
+  const hex = await computeHmac(MSG, KEY, 'SHA-256', 'hex');
+  assert.equal((await verifyHmac(MSG, KEY, `sha1=${hex}`, 'SHA-256', 'hex')).match, false);
+  assert.equal((await verifyHmac(MSG, KEY, 'sha256=', 'SHA-256', 'hex')).match, false);
 });

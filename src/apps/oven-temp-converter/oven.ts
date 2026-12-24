@@ -17,8 +17,9 @@ export type OvenConversionResult = {
   conventional: ModeOutput;
   fan: ModeOutput;
   airFryer: ModeOutput;
+  /** NO_GAS_MARK when the temperature is outside the Gas Mark scale. */
   gasMark: string;
-  gasMarkEntry: GasMarkEntry;
+  gasMarkEntry: GasMarkEntry | null;
 };
 
 export const MIN_TEMP_F = 100;
@@ -40,7 +41,7 @@ export const GAS_MARKS: readonly GasMarkEntry[] = [
   { mark: '1/2', c: 130, f: 250 },
   { mark: '1', c: 140, f: 275 },
   { mark: '2', c: 150, f: 300 },
-  { mark: '3', c: 165, f: 325 },
+  { mark: '3', c: 170, f: 325 },
   { mark: '4', c: 180, f: 350 },
   { mark: '5', c: 190, f: 375 },
   { mark: '6', c: 200, f: 400 },
@@ -102,6 +103,16 @@ export function findClosestGasMark(temp: number, unit: TempUnit): GasMarkEntry {
   return closest;
 }
 
+export const NO_GAS_MARK = '—';
+
+/**
+ * True within half a step of the lowest (1/4) or highest (10) Gas Mark. The rounded conventional
+ * Celsius value decides for both units, so 100 °C and 212 °F give the same answer.
+ */
+function isOnGasMarkScale(conventionalC: number): boolean {
+  return conventionalC >= 100 && conventionalC <= 270;
+}
+
 /**
  * Converts temperature and cooking time between conventional, convection/fan,
  * and air fryer settings, anchored to the conventional oven equivalent.
@@ -145,13 +156,15 @@ export function convertOven(
   const airFryerMin =
     fromMode === 'air-fryer' ? Math.round(minutes) : Math.round(convMin * AIR_FRYER_TIME_FACTOR);
 
-  const gasMarkEntry = findClosestGasMark(unit === 'F' ? convF : convC, unit);
+  const gasMarkEntry = isOnGasMarkScale(convC)
+    ? findClosestGasMark(unit === 'F' ? convF : convC, unit)
+    : null;
 
   return {
     conventional: { c: convC, f: convF, min: convMin },
     fan: { c: fanC, f: fanF, min: convMin },
     airFryer: { c: fanC, f: fanF, min: airFryerMin },
-    gasMark: gasMarkEntry.mark,
+    gasMark: gasMarkEntry?.mark ?? NO_GAS_MARK,
     gasMarkEntry,
   };
 }

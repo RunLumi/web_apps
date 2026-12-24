@@ -111,6 +111,38 @@ function advanceAfterEmptyMatch(text: string, index: number, unicode: boolean): 
   return index + 1;
 }
 
+export type HighlightSegment = { text: string; marked: boolean };
+
+function splitsSurrogatePair(text: string, index: number): boolean {
+  return (text.codePointAt(index - 1) ?? 0) > 0xffff;
+}
+
+/**
+ * Cuts the text into plain and marked segments for the preview. A marked segment with empty
+ * text is a zero-length match. Without the u flag a match can start or end inside a surrogate
+ * pair; segments are widened to whole characters so the preview never shows broken halves.
+ */
+export function highlightSegments(text: string, matches: RegexMatch[]): HighlightSegment[] {
+  const segments: HighlightSegment[] = [];
+  let cursor = 0;
+
+  for (const { index, end } of matches) {
+    const empty = end === index;
+    let from = index;
+    if (splitsSurrogatePair(text, from)) from += empty ? 1 : -1;
+    from = Math.max(from, cursor);
+    const to = empty ? from : splitsSurrogatePair(text, end) ? end + 1 : end;
+    // The second half of a pair is already marked together with the first.
+    if (!empty && to <= from) continue;
+    if (from > cursor) segments.push({ text: text.slice(cursor, from), marked: false });
+    segments.push({ text: text.slice(from, to), marked: true });
+    cursor = to;
+  }
+
+  if (cursor < text.length) segments.push({ text: text.slice(cursor), marked: false });
+  return segments;
+}
+
 /**
  * Compiles and executes a regular expression with length limits,
  * zero-length match loop protection, and a bounded match cap.

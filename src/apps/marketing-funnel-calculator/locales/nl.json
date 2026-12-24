@@ -1,0 +1,55 @@
+{
+  "name": "Marketingfunnel-calculator",
+  "title": "Marketingfunnel-calculator: CPM, CPC, CTR, CPA en ROAS",
+  "summary": "Bereken CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, nettowinst en ROI over je hele advertentiefunnel.",
+  "description": "Analyseer betaalde advertenties in je browser: vul uitgaven, vertoningen, klikken, conversies en omzet in, bereken CPC, CPA en ROAS en exporteer als CSV.",
+  "keywords": "marketing funnel berekenen cpm cpc ctr cvr cpa roas roi aov epc advertentiekosten online adverteren",
+  "steps": [
+    "Vul je totale advertentie-uitgaven in, plus vertoningen, klikken, conversies en de toegeschreven omzet.",
+    "Bekijk ROAS en nettowinst in het overzicht en loop daarna elke fase van de funnel na, van CPM en CTR tot CPA en ROI.",
+    "Kopieer de tabel met funnelcijfers of download hem als CSV-rapport om je campagnes te evalueren."
+  ],
+  "example": "Een uitgave van $ 2.500 voor 200.000 vertoningen, 4.000 klikken, 120 conversies en $ 9.600 omzet levert een CPM van 12,50, een CTR van 2,00%, een CPC van 0,625, een conversieratio van 3,00%, een CPA van 20,83, een gemiddelde orderwaarde van 80,00, een omzet per klik van 2,40, een ROAS van 3,84×, een nettowinst van 7.100,00 en een ROI van 284,00% op.",
+  "faqs": [
+    {
+      "q": "Wat is het verschil tussen ROAS en ROI?",
+      "a": "ROAS (Return on Ad Spend) deelt de toegeschreven bruto-omzet door de advertentie-uitgaven (bijvoorbeeld $ 9.600 / $ 2.500 = 3,84×). ROI (Return on Investment) trekt eerst de advertentie-uitgaven af en drukt de nettowinst uit als percentage van de uitgaven: ($ 9.600 − $ 2.500) / $ 2.500 = 284,00%."
+    },
+    {
+      "q": "Hoe hangen CPM, CPC en CPA samen in een betaalde funnel?",
+      "a": "CPM is wat je betaalt per 1.000 advertentievertoningen, CPC zijn je kosten per klik en CPA je kosten per conversie of acquisitie. Als de doorklikratio (CTR) en de conversieratio (CVR) verbeteren, dalen CPC en CPA, ook als de CPM gelijk blijft."
+    },
+    {
+      "q": "Hoe helpen EPC en AOV bij het analyseren van campagneresultaten?",
+      "a": "De omzet per klik (EPC = omzet / klikken) laat zien hoeveel omzet elk bezoek oplevert. Je kunt die direct vergelijken met de CPC om te controleren of een klik rendabel is. De gemiddelde orderwaarde (AOV = omzet / conversies) vertelt je of een hogere CPA te dragen is bij grotere bestellingen."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Campagnegegevens",
+    "summaryHeading": "Funnelprestaties",
+    "tableHeading": "Alle funnelcijfers",
+    "spend": "Advertentie-uitgaven",
+    "impressions": "Vertoningen",
+    "clicks": "Klikken",
+    "conversions": "Conversies",
+    "revenue": "Omzet",
+    "resetDefaults": "Standaardwaarden herstellen",
+    "roasLabel": "Rendement op advertentie-uitgaven (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Kengetal",
+    "value": "Waarde",
+    "cpm": "CPM (kosten per 1.000 vertoningen)",
+    "ctr": "CTR (doorklikratio)",
+    "cpc": "CPC (kosten per klik)",
+    "cvr": "CVR (conversieratio)",
+    "cpa": "CPA (kosten per acquisitie)",
+    "aov": "AOV (gemiddelde orderwaarde)",
+    "epc": "EPC (omzet per klik)",
+    "roas": "ROAS (rendement op advertentie-uitgaven)",
+    "profit": "Nettowinst",
+    "roi": "ROI (rendement op investering)",
+    "notApplicable": "n.v.t.",
+    "errorInvalid": "Vul getallen in van 0 tot en met 1.000.000.000.000, met hele getallen voor vertoningen, klikken en conversies.",
+    "clicksWarning": "Er zijn meer klikken dan vertoningen, dus de CTR is hoger dan 100%. Controleer de invoer."
+  }
+}

@@ -6,7 +6,7 @@
   "keywords": "ring size converter chart diameter circumference US UK EU ISO JP printable ring sizer mm",
   "steps": [
     "Choose whether to look up by inside ring diameter (mm), finger circumference (mm), or US size.",
-    "Enter your millimeter measurement (12–25 mm diameter or 38–80 mm circumference) or select a US size.",
+    "Enter your millimeter measurement (13.9–22.4 mm diameter or 43.5–70.4 mm circumference) or select a US size.",
     "Read the closest US, UK, EU/ISO, and Japan/China sizes, check the highlighted reference row, and copy the summary."
   ],
   "example": "An inside ring diameter of 17.3 mm matches a 54.4 mm circumference and converts to US 7, UK N 1/2, EU 54, and JP 14.",
@@ -36,8 +36,8 @@
     "sizingNoteHeading": "Quick sizing & calibration note",
     "sizingNotePaper": "Measure an existing ring's inner edge-to-edge diameter with a millimeter ruler, or wrap a snug strip of paper around your finger and measure the marked length in mm.",
     "sizingNoteDpi": "Screen DPI and printer scaling vary across devices—always verify physical measurements with a real millimeter ruler instead of guessing from an uncalibrated screen.",
-    "errorDiameter": "Enter an inside diameter between 12 and 25 mm.",
-    "errorCircumference": "Enter an inside circumference between 38 and 80 mm.",
+    "errorDiameter": "Enter an inside diameter between 13.9 and 22.4 mm.",
+    "errorCircumference": "Enter an inside circumference between 43.5 and 70.4 mm.",
     "errorUs": "Select a valid US ring size between 3 and 13.",
     "resultHeading": "Closest international ring size",
     "noMatchPrompt": "Enter a valid measurement on the left to highlight the closest international ring size.",

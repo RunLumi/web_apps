@@ -1,0 +1,54 @@
+{
+  "name": "Convertisseur four et friteuse à air",
+  "title": "Conversion four vers friteuse à air : température et temps",
+  "summary": "Convertissez les températures de cuisson entre °F, °C et Gas Mark britannique et adaptez le temps au four à chaleur tournante et à l'air fryer.",
+  "description": "Adaptez une recette au four traditionnel, à chaleur tournante ou à l'air fryer : °C, °F, Gas Mark et temps réduit de 20 % à l'air fryer.",
+  "keywords": "conversion température four friteuse à air temps de cuisson air fryer chaleur tournante fahrenheit en celsius gas mark",
+  "steps": [
+    "Choisissez l'appareil prévu par votre recette : four traditionnel, four à chaleur tournante ou friteuse à air.",
+    "Saisissez la température et choisissez °F ou °C, ou touchez une valeur courante (325°F–425°F).",
+    "Saisissez le temps de cuisson en minutes (0 pour convertir uniquement la température) pour obtenir le réglage de la friteuse à air, l'équivalent en chaleur tournante et le Gas Mark britannique le plus proche."
+  ],
+  "example": "Une recette au four traditionnel à 350 °F (177 °C) pendant 30 minutes correspond à 163 °C (325 °F) pendant 30 minutes en chaleur tournante, à 163 °C (325 °F) pendant 24 minutes à la friteuse à air et au Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Comment adapter une recette au four à la friteuse à air ?",
+      "a": "La friteuse à air fait circuler un air très chaud dans un petit panier : elle cuit donc plus vite qu'un four classique. Baissez la température de 20 °C (25 °F), réduisez le temps de 20 % (multipliez les minutes par 0,80) et vérifiez la cuisson quelques minutes plus tôt."
+    },
+    {
+      "q": "Quelle différence entre four traditionnel et chaleur tournante ?",
+      "a": "Le four traditionnel chauffe par les résistances du haut et du bas, sans brassage de l'air ; en chaleur tournante, un ventilateur répartit la chaleur de façon homogène. Pour adapter une recette, baissez de 20 °C (25 °F) en gardant le même temps, ou gardez la température et réduisez le temps d'environ 15 %."
+    },
+    {
+      "q": "À quelles températures correspondent les Gas Mark britanniques ?",
+      "a": "Le Gas Mark est l'échelle des fours à gaz au Royaume-Uni et dans les pays du Commonwealth, à ne pas confondre avec les numéros de thermostat français. Il va de 1/4 (110 °C / 225 °F) à 10 (260 °C / 500 °F). À partir du Gas Mark 1, chaque numéro entier ajoute 25 °F (10 à 20 °C) ; le Gas Mark 4 correspond à 180 °C (350 °F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Réglages de la recette",
+    "sourceModeLabel": "Appareil prévu par la recette",
+    "mode_conventional": "Four traditionnel",
+    "mode_fan": "Four à chaleur tournante",
+    "mode_airFryer": "Friteuse à air",
+    "tempLabel": "Température",
+    "unitLabel": "Unité de température",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Valeurs rapides en Fahrenheit",
+    "minutesLabel": "Temps de cuisson (minutes)",
+    "minutesHint": "Indiquez 0 si vous voulez seulement convertir la température.",
+    "errorTempRange": "Saisissez une température de cuisson valide (100°F–600°F ou 40°C–315°C).",
+    "errorMinutesRange": "Saisissez un temps de cuisson compris entre 0 et 1 440 minutes.",
+    "airFryerTargetHeading": "Réglage de la friteuse à air",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Autre méthode en chaleur tournante : gardez la température du four traditionnel et réduisez le temps de 15 % (× 0,85).",
+    "comparisonHeading": "Équivalences pour tous les fours",
+    "colSetting": "Mode",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Durée",
+    "minShort": "min",
+    "gasMarkTableHeading": "Tableau de conversion Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

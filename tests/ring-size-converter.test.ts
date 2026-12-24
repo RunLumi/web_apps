@@ -40,13 +40,29 @@ test('finds closest sizes by circumference and exact US lookup', () => {
 });
 
 test('enforces valid diameter and circumference bounds', () => {
-  assert.equal(findClosestByDiameter(11.9), null);
-  assert.equal(findClosestByDiameter(25.1), null);
   assert.equal(findClosestByDiameter(Number.NaN), null);
-  assert.equal(findClosestByCircumference(37.9), null);
-  assert.equal(findClosestByCircumference(80.1), null);
-  assert.ok(findClosestByDiameter(12));
-  assert.ok(findClosestByDiameter(25));
-  assert.ok(findClosestByCircumference(38));
-  assert.ok(findClosestByCircumference(80));
+  assert.equal(findClosestByCircumference(Number.POSITIVE_INFINITY), null);
+  assert.equal(findClosestByDiameter(13.8), null);
+  assert.equal(findClosestByDiameter(22.5), null);
+  assert.equal(findClosestByCircumference(43.4), null);
+  assert.equal(findClosestByCircumference(70.5), null);
+  assert.equal(findClosestByDiameter(13.9)?.us, 3);
+  assert.equal(findClosestByDiameter(22.4)?.us, 13);
+  assert.equal(findClosestByCircumference(43.5)?.us, 3);
+  assert.equal(findClosestByCircumference(70.4)?.us, 13);
+});
+
+test('does not report an end size for measurements far outside the chart', () => {
+  // These were previously accepted and shown as US 3 or US 13.
+  assert.equal(findClosestByDiameter(12), null);
+  assert.equal(findClosestByDiameter(25), null);
+  assert.equal(findClosestByCircumference(38), null);
+  assert.equal(findClosestByCircumference(80), null);
+});
+
+test('every chart row, rounded as displayed, converts back to the same size', () => {
+  for (const entry of RING_SIZES) {
+    assert.equal(findClosestByDiameter(Number(entry.insideDiameterMm.toFixed(1)))?.us, entry.us);
+    assert.equal(findClosestByCircumference(entry.circumferenceMm)?.us, entry.us);
+  }
 });
