@@ -4,9 +4,11 @@ import {
   buildScheduleCsv,
   calculateAutoLoan,
   DEFAULT_INPUT,
+  fieldsForError,
   TERM_PRESETS,
   type CsvHeaders,
 } from '../src/apps/auto-loan-calculator/loan.ts';
+import { csvLayoutFor } from '../src/lib/i18n/format.ts';
 
 function toCents(n: number): number {
   return Math.round((n + Number.EPSILON) * 100);
@@ -163,10 +165,7 @@ test('term comparison returns 36, 48, 60, 72, and 84 months with exact figures',
   assert.equal(res.data.termComparison[3].totalInterest, 5549.19);
   assert.equal(res.data.termComparison[4].monthlyPayment, 391.8);
   assert.equal(res.data.termComparison[4].totalInterest, 6526.39);
-  assert.equal(
-    res.data.termComparison.filter((row) => row.isSelected).length,
-    1,
-  );
+  assert.equal(res.data.termComparison.filter((row) => row.isSelected).length, 1);
 });
 
 test('full amortization accounting invariants hold across varied APRs and terms', () => {
@@ -197,18 +196,9 @@ test('full amortization accounting invariants hold across varied APRs and terms'
     let paymentSumCents = 0;
 
     for (const row of res.data.monthlySchedule) {
-      assert.equal(
-        toCents(row.startingBalance) - toCents(row.principal),
-        toCents(row.endingBalance),
-      );
-      assert.equal(
-        toCents(row.principal) + toCents(row.interest),
-        toCents(row.totalPayment),
-      );
-      assert.equal(
-        toCents(row.basePayment) + toCents(row.extraPayment),
-        toCents(row.totalPayment),
-      );
+      assert.equal(toCents(row.startingBalance) - toCents(row.principal), toCents(row.endingBalance));
+      assert.equal(toCents(row.principal) + toCents(row.interest), toCents(row.totalPayment));
+      assert.equal(toCents(row.basePayment) + toCents(row.extraPayment), toCents(row.totalPayment));
       principalSumCents += toCents(row.principal);
       interestSumCents += toCents(row.interest);
       paymentSumCents += toCents(row.totalPayment);
@@ -217,10 +207,7 @@ test('full amortization accounting invariants hold across varied APRs and terms'
     assert.equal(principalSumCents, toCents(res.data.principalFinanced));
     assert.equal(interestSumCents, toCents(res.data.totalInterest));
     assert.equal(paymentSumCents, toCents(res.data.totalLoanPayments));
-    assert.equal(
-      res.data.monthlySchedule[res.data.monthlySchedule.length - 1].endingBalance,
-      0,
-    );
+    assert.equal(res.data.monthlySchedule[res.data.monthlySchedule.length - 1].endingBalance, 0);
     assert.equal(
       toCents(res.data.baseVehicleFinanced) + toCents(res.data.taxAndFeesFinanced),
       toCents(res.data.principalFinanced),
@@ -233,10 +220,7 @@ test('full amortization accounting invariants hold across varied APRs and terms'
       res.data.yearlySchedule.reduce((acc, y) => acc + toCents(y.interest), 0),
       interestSumCents,
     );
-    assert.equal(
-      res.data.yearlySchedule[res.data.yearlySchedule.length - 1].endingBalance,
-      0,
-    );
+    assert.equal(res.data.yearlySchedule[res.data.yearlySchedule.length - 1].endingBalance, 0);
   }
 });
 
@@ -329,4 +313,32 @@ test('inclusive input limits pass at the edge and fail one step beyond it', () =
     const res = calculateAutoLoan({ ...edgeBase, ...change });
     assert.deepEqual(res, { ok: false, error }, `expected ${error} for ${JSON.stringify(change)}`);
   }
+});
+
+test('schedule CSV follows the locale layout and still quotes cells holding the delimiter', () => {
+  const res = calculateAutoLoan(DEFAULT_INPUT);
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+
+  const rows = res.data.monthlySchedule;
+  const french = buildScheduleCsv(rows, SAMPLE_HEADERS, csvLayoutFor('fr')).split('\r\n');
+  assert.ok(french[1].startsWith('1;1;26385,00;516,25;0,00;516,25;'));
+  assert.ok(french[60].endsWith(';0,00'));
+
+  const english = buildScheduleCsv(rows, SAMPLE_HEADERS, csvLayoutFor('en')).split('\r\n');
+  assert.ok(english[1].startsWith('1,1,26385.00,516.25,0.00,516.25,'));
+
+  const tricky = { ...SAMPLE_HEADERS, month: 'Month; "n"', year: 'Year, n' };
+  const header = buildScheduleCsv(rows, tricky, csvLayoutFor('fr')).split('\r\n')[0];
+  assert.ok(header.startsWith('"Month; ""n""";Year, n;'));
+});
+
+test('each error names the input fields to mark invalid', () => {
+  assert.deepEqual(fieldsForError('aprRange', DEFAULT_INPUT), ['aprPct']);
+  assert.deepEqual(fieldsForError('noLoanBalance', DEFAULT_INPUT), ['downPayment', 'tradeInValue']);
+  assert.deepEqual(
+    fieldsForError('invalidNumber', { ...DEFAULT_INPUT, fees: Number.NaN, aprPct: Number.NaN }),
+    ['fees', 'aprPct'],
+  );
+  assert.deepEqual(fieldsForError('invalidNumber', DEFAULT_INPUT), []);
 });

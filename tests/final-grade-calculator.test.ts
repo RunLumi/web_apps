@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   buildFinalNeededFormula,
+  buildFinalNeededSummary,
+  buildWeightedSummary,
   calculateFinalNeeded,
   calculateWeightedGrade,
   DEFAULT_CUSTOM_REMAINING_SCORE,
@@ -243,4 +245,42 @@ test('weighted validation rejects empty rows, too many rows, zero weight, and in
   });
   assert.equal(badCustom.ok, false);
   if (!badCustom.ok) assert.equal(badCustom.error, 'invalidCustomScore');
+});
+
+test('formula and copy summaries print numbers with the supplied locale formatter', () => {
+  const comma = (value: number) => String(value).replace('.', ',');
+  const final = calculateFinalNeeded(DEFAULT_FINAL_NEEDED);
+  const weighted = calculateWeightedGrade({
+    rows: DEFAULT_WEIGHTED_ROWS,
+    customRemainingScore: DEFAULT_CUSTOM_REMAINING_SCORE,
+  });
+  assert.equal(final.ok, true);
+  assert.equal(weighted.ok, true);
+  if (!final.ok || !weighted.ok) return;
+
+  assert.equal(buildFinalNeededFormula(final.value, comma), '(90 - 86 × 0,7) ÷ 0,3 = 99,33%');
+  const labels = {
+    current: 'c',
+    target: 't',
+    finalWeight: 'w',
+    required: 'r',
+    minPossible: 'min',
+    maxPossible: 'max',
+    statusText: 's',
+  };
+  assert.match(buildFinalNeededSummary(final.value, labels, comma), /r: 99,33% \(s\)\nmin: 60,2%/);
+  assert.match(buildFinalNeededSummary(final.value, labels), /r: 99\.33% \(s\)/);
+  const summary = buildWeightedSummary(
+    weighted.value,
+    {
+      currentAvg: 'a',
+      totalWeight: 't',
+      remainingWeight: 'r',
+      ifZero: 'z',
+      ifHundred: 'h',
+      ifCustom: 'x',
+    },
+    comma,
+  );
+  assert.match(summary, /z: 60,2%\nh: 90,2%\nx: 85,7%/);
 });

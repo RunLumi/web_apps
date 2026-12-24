@@ -1,18 +1,7 @@
 export type FractionFormat = 'ascii' | 'unicode' | 'decimal';
 
 export type UnitKey =
-  | 'cup'
-  | 'tbsp'
-  | 'tsp'
-  | 'g'
-  | 'kg'
-  | 'oz'
-  | 'lb'
-  | 'ml'
-  | 'l'
-  | 'pinch'
-  | 'clove'
-  | 'none';
+  'cup' | 'tbsp' | 'tsp' | 'g' | 'kg' | 'oz' | 'lb' | 'ml' | 'l' | 'pinch' | 'clove' | 'none';
 
 export type IngredientDensity = {
   id: string;
@@ -172,10 +161,7 @@ const DENSITY_RULES: readonly DensityRule[] = [
     id: 'flour',
     gramsPerCup: 120,
     match: (s) =>
-      /\bflour\b/.test(s) ||
-      s.includes('bột mì') ||
-      s.includes('bột mỳ') ||
-      s.includes('bột đa dụng'),
+      /\bflour\b/.test(s) || s.includes('bột mì') || s.includes('bột mỳ') || s.includes('bột đa dụng'),
   },
   {
     id: 'sugar',
@@ -196,8 +182,7 @@ const DENSITY_RULES: readonly DensityRule[] = [
     id: 'milk',
     gramsPerCup: 240,
     match: (s) =>
-      (/\bmilk\b/.test(s) &&
-        !/\b(?:powdered|dry|condensed|coconut)\s+milk\b/.test(s)) ||
+      (/\bmilk\b/.test(s) && !/\b(?:powdered|dry|condensed|coconut)\s+milk\b/.test(s)) ||
       s.includes('sữa tươi') ||
       /\bsữa\b/.test(s),
   },
@@ -219,7 +204,8 @@ const DENSITY_RULES: readonly DensityRule[] = [
   {
     id: 'rice',
     gramsPerCup: 185,
-    match: (s) => /\brice\b/.test(s) || /\bgạo\b/.test(s),
+    match: (s) =>
+      (/\brice\b/.test(s) && !/\brice\s+(?:vinegar|wine|syrup)\b/.test(s)) || /\bgạo\b/.test(s),
   },
 ];
 
@@ -269,11 +255,7 @@ export function lookupIngredientDensity(ingredientText: string): IngredientDensi
   return null;
 }
 
-export function volumeToGrams(
-  quantity: number,
-  unit: UnitKey,
-  gramsPerCup: number,
-): number | null {
+export function volumeToGrams(quantity: number, unit: UnitKey, gramsPerCup: number): number | null {
   if (!Number.isFinite(quantity) || quantity <= 0 || !Number.isFinite(gramsPerCup)) {
     return null;
   }
@@ -299,9 +281,7 @@ function parseSingleQuantity(raw: string): number | null {
   }
 
   // Mixed number with Unicode fraction, e.g. "1½" or "1 ½"
-  const unicodeMixed = cleaned.match(
-    new RegExp(`^(\\d+)\\s*[\\s-]?\\s*([${UNICODE_FRACTION_CLASS}])$`),
-  );
+  const unicodeMixed = cleaned.match(new RegExp(`^(\\d+)\\s*[\\s-]?\\s*([${UNICODE_FRACTION_CLASS}])$`));
   if (unicodeMixed) {
     const whole = Number(unicodeMixed[1]);
     const frac = UNICODE_FRACTIONS[unicodeMixed[2]];
@@ -369,7 +349,10 @@ export function parseIngredientLine(rawLine: string): ParsedLine {
   // Separate optional bullet marker ("- ", "* ", "• ")
   const bulletMatch = rawLine.match(/^(\s*[-*•]\s+)/);
   const prefix = bulletMatch ? bulletMatch[1] : '';
-  const body = rawLine.slice(prefix.length).trim().replace(/\u2044/g, '/');
+  const body = rawLine
+    .slice(prefix.length)
+    .trim()
+    .replace(/\u2044/g, '/');
 
   const qtyMatch = body.match(RANGE_QTY_REGEX);
   if (!qtyMatch) {
@@ -444,15 +427,16 @@ function buildParsedIngredient(
     if (m) {
       unit = entry.unit;
       rawUnit = m[1];
-      ingredient = rest.slice(m[0].length).replace(/^[,\s]+/, '').trim();
+      ingredient = rest
+        .slice(m[0].length)
+        .replace(/^[,\s]+/, '')
+        .trim();
       break;
     }
   }
 
   const density =
-    unit === 'cup' || unit === 'tbsp' || unit === 'tsp'
-      ? lookupIngredientDensity(ingredient)
-      : null;
+    unit === 'cup' || unit === 'tbsp' || unit === 'tsp' ? lookupIngredientDensity(ingredient) : null;
 
   return {
     kind: 'ingredient',
@@ -540,7 +524,13 @@ export function formatUnit(unit: UnitKey, rawUnit: string, maxQty: number): stri
   if (unit === 'cup') return maxQty > 1 + 1e-6 ? 'cups' : 'cup';
   if (unit === 'clove') return maxQty > 1 + 1e-6 ? 'cloves' : 'clove';
   if (unit === 'pinch') return maxQty > 1 + 1e-6 ? 'pinches' : 'pinch';
-  return rawUnit.replace(/\.$/, '').toLowerCase();
+  const written = rawUnit.replace(/\.$/, '').toLowerCase();
+  // Spelled-out units agree with the scaled amount; abbreviations stay as typed.
+  const word = written.match(
+    /^(tablespoon|teaspoon|kilogram|kilo|gram|ounce|pound|milliliter|millilitre|liter|litre)s?$/,
+  );
+  if (!word) return written;
+  return maxQty > 1 + 1e-6 ? `${word[1]}s` : word[1];
 }
 
 export function formatApproxGrams(grams: ApproxGrams | null): string {
@@ -591,7 +581,9 @@ export function scaleRecipe(
     const scaledMin = line.qtyMin * factor;
     const scaledMax = line.qtyMax * factor;
     const scaledQtyText = formatQuantityRange(scaledMin, scaledMax, line.isRange, format);
-    const scaledUnitText = formatUnit(line.unit, line.rawUnit, scaledMax);
+    // Pick singular or plural from the amount as displayed (1.05 cups is shown as "1 cup").
+    const shownMax = parseSingleQuantity(formatQuantity(scaledMax, format)) ?? scaledMax;
+    const scaledUnitText = formatUnit(line.unit, line.rawUnit, shownMax);
     const originalQtyText = line.rawUnit ? `${line.rawQty} ${line.rawUnit}` : line.rawQty;
 
     let approxGrams: ApproxGrams | null = null;

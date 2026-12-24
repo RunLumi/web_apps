@@ -46,6 +46,7 @@
     "withExtraLabel": "Mit Sondertilgung",
     "perMonthUnit": "/ Monat",
     "monthsUnit": "Monate",
+    "monthUnitOne": "Monat",
     "principalFinanced": "Finanzierter Betrag",
     "taxableBase": "Steuerpflichtige Basis",
     "salesTax": "Verkaufssteuer",

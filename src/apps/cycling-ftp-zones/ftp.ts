@@ -1,20 +1,12 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type FtpMode = 'direct' | 'test20' | 'ramp' | 'test8';
 export type WeightUnit = 'kg' | 'lb';
-export type FitnessCategory =
-  | 'novice'
-  | 'fair'
-  | 'moderate'
-  | 'good'
-  | 'veryGood'
-  | 'exceptional';
+export type FitnessCategory = 'novice' | 'fair' | 'moderate' | 'good' | 'veryGood' | 'exceptional';
 
 export type ZoneId = 'z1' | 'z2' | 'z3' | 'z4' | 'z5' | 'z6' | 'z7';
 
-export type FtpErrorCode =
-  | 'power_required'
-  | 'power_range'
-  | 'weight_required'
-  | 'weight_range';
+export type FtpErrorCode = 'power_required' | 'power_range' | 'weight_required' | 'weight_range';
 
 export type FtpInput = {
   mode: FtpMode;
@@ -59,9 +51,7 @@ export type FtpResult = {
   zones: PowerZone[];
 };
 
-export type FtpCalculation =
-  | { ok: true; value: FtpResult }
-  | { ok: false; error: FtpErrorCode };
+export type FtpCalculation = { ok: true; value: FtpResult } | { ok: false; error: FtpErrorCode };
 
 export type CsvZoneLabels = {
   headerZone: string;
@@ -167,8 +157,7 @@ export function calculateFtpZones(input: FtpInput): FtpCalculation {
   const exactFtpWatts = input.power * factor;
   const ftpWatts = Math.round(exactFtpWatts);
   const weightLb = fromKg(weightKg, 'lb');
-  const exactWkg = ftpWatts / weightKg;
-  const wattsPerKg = roundTwo(exactWkg);
+  const wattsPerKg = roundTwo(ftpWatts / weightKg);
 
   // Each zone starts 1 W above the previous one, so every whole watt belongs to exactly one zone.
   // The open top zone reads "> X W", so it keeps the previous maximum as X.
@@ -216,7 +205,8 @@ export function calculateFtpZones(input: FtpInput): FtpCalculation {
       weightKg,
       weightLb,
       wattsPerKg,
-      category: classifyWattsPerKg(exactWkg),
+      // Classify the two-decimal value on screen, so "3.20 W/kg" never shows the band below 3.2.
+      category: classifyWattsPerKg(wattsPerKg),
       sweetSpot,
       zones,
     },
@@ -233,24 +223,30 @@ export function formatPctRange(zone: Pick<PowerZone, 'minPct' | 'maxPct'>): stri
   return `${Math.round(zone.minPct * 100)}%–${Math.round(zone.maxPct * 100)}%`;
 }
 
-export function escapeCsvField(field: string): string {
-  if (/[",\r\n]/.test(field)) {
+export function escapeCsvField(field: string, delimiter = ','): string {
+  if (field.includes(delimiter) || /["\r\n]/.test(field)) {
     return `"${field.replaceAll('"', '""')}"`;
   }
   return field;
 }
 
-export function zonesToCsv(result: FtpResult, labels: CsvZoneLabels): string {
-  const header = [
+export function zonesToCsv(
+  result: FtpResult,
+  labels: CsvZoneLabels,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
+  const fixed = (value: number) => value.toFixed(2).replace('.', layout.decimal);
+  const toRow = (cells: string[]) =>
+    cells.map((cell) => escapeCsvField(cell, layout.delimiter)).join(layout.delimiter);
+
+  const header = toRow([
     labels.headerZone,
     labels.headerName,
     labels.headerPctFtp,
     labels.headerWatts,
     labels.headerWkg,
     labels.headerLthr,
-  ]
-    .map(escapeCsvField)
-    .join(',');
+  ]);
 
   const rows = result.zones.map((zone) => {
     const pctText = formatPctRange(zone);
@@ -263,23 +259,14 @@ export function zonesToCsv(result: FtpResult, labels: CsvZoneLabels): string {
 
     const wkgText =
       zone.minPct === 0 && zone.maxWkg !== null
-        ? `≤ ${zone.maxWkg.toFixed(2)} ${labels.unitWkg}`
+        ? `≤ ${fixed(zone.maxWkg)} ${labels.unitWkg}`
         : zone.maxWkg === null
-          ? `> ${zone.minWkg.toFixed(2)} ${labels.unitWkg}`
-          : `${zone.minWkg.toFixed(2)}–${zone.maxWkg.toFixed(2)} ${labels.unitWkg}`;
+          ? `> ${fixed(zone.minWkg)} ${labels.unitWkg}`
+          : `${fixed(zone.minWkg)}–${fixed(zone.maxWkg)} ${labels.unitWkg}`;
 
     const lthrText = zone.lthrPctLabel || labels.notApplicable;
 
-    return [
-      zone.code,
-      labels.zoneNames[zone.id],
-      pctText,
-      wattsText,
-      wkgText,
-      lthrText,
-    ]
-      .map(escapeCsvField)
-      .join(',');
+    return toRow([zone.code, labels.zoneNames[zone.id], pctText, wattsText, wkgText, lthrText]);
   });
 
   return [header, ...rows].join('\r\n');

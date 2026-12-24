@@ -5,10 +5,7 @@ export type FinalGradeStatus = 'guaranteed' | 'achievable' | 'extra-credit';
 export type WeightStatus = 'under' | 'exact' | 'over';
 
 export type FinalNeededErrorCode =
-  | 'invalidCurrentGrade'
-  | 'invalidTargetGrade'
-  | 'invalidFinalWeight'
-  | 'finalWeightOutOfRange';
+  'invalidCurrentGrade' | 'invalidTargetGrade' | 'invalidFinalWeight' | 'finalWeightOutOfRange';
 
 export type WeightedErrorCode =
   | 'noRows'
@@ -18,9 +15,7 @@ export type WeightedErrorCode =
   | 'zeroTotalWeight'
   | 'invalidCustomScore';
 
-export type Result<T, E extends string> =
-  | { ok: true; value: T }
-  | { ok: false; error: E };
+export type Result<T, E extends string> = { ok: true; value: T } | { ok: false; error: E };
 
 export type FinalNeededInput = {
   currentGrade: number;
@@ -28,14 +23,7 @@ export type FinalNeededInput = {
   finalWeight: number;
 };
 
-export type TargetMatrixKey =
-  | 'a'
-  | 'a-minus'
-  | 'b-plus'
-  | 'b'
-  | 'b-minus'
-  | 'c'
-  | 'pass';
+export type TargetMatrixKey = 'a' | 'a-minus' | 'b-plus' | 'b' | 'b-minus' | 'c' | 'pass';
 
 export type TargetMatrixRow = {
   key: TargetMatrixKey;
@@ -221,9 +209,7 @@ export function calculateFinalNeeded(
   };
 }
 
-export function calculateWeightedGrade(
-  input: WeightedInput,
-): Result<WeightedResult, WeightedErrorCode> {
+export function calculateWeightedGrade(input: WeightedInput): Result<WeightedResult, WeightedErrorCode> {
   const { rows, customRemainingScore } = input;
 
   if (rows.length === 0) {
@@ -289,12 +275,15 @@ export function calculateWeightedGrade(
   };
 }
 
-export function buildFinalNeededFormula(result: FinalNeededResult): string {
-  const c = roundTo(result.currentGrade, 2);
-  const cw = roundTo(result.currentWeight / 100, 4);
-  const t = roundTo(result.targetGrade, 2);
-  const fw = roundTo(result.finalWeight / 100, 4);
-  const req = roundTo(result.requiredFinal, 2);
+/** Prints an already rounded number; the app passes the page locale's formatter. */
+export type NumberText = (value: number) => string;
+
+export function buildFinalNeededFormula(result: FinalNeededResult, num: NumberText = String): string {
+  const c = num(roundTo(result.currentGrade, 2));
+  const cw = num(roundTo(result.currentWeight / 100, 4));
+  const t = num(roundTo(result.targetGrade, 2));
+  const fw = num(roundTo(result.finalWeight / 100, 4));
+  const req = num(roundTo(result.requiredFinal, 2));
   return `(${t} - ${c} × ${cw}) ÷ ${fw} = ${req}%`;
 }
 
@@ -309,14 +298,16 @@ export function buildFinalNeededSummary(
     minPossible: string;
     statusText: string;
   },
+  num: NumberText = String,
 ): string {
+  const pct = (value: number) => `${num(roundTo(value, 2))}%`;
   return [
-    `${labels.current}: ${roundTo(result.currentGrade, 2)}%`,
-    `${labels.target}: ${roundTo(result.targetGrade, 2)}%`,
-    `${labels.finalWeight}: ${roundTo(result.finalWeight, 2)}%`,
-    `${labels.required}: ${roundTo(result.requiredFinal, 2)}% (${labels.statusText})`,
-    `${labels.minPossible}: ${roundTo(result.minPossibleGrade, 2)}%`,
-    `${labels.maxPossible}: ${roundTo(result.maxPossibleGrade, 2)}%`,
+    `${labels.current}: ${pct(result.currentGrade)}`,
+    `${labels.target}: ${pct(result.targetGrade)}`,
+    `${labels.finalWeight}: ${pct(result.finalWeight)}`,
+    `${labels.required}: ${pct(result.requiredFinal)} (${labels.statusText})`,
+    `${labels.minPossible}: ${pct(result.minPossibleGrade)}`,
+    `${labels.maxPossible}: ${pct(result.maxPossibleGrade)}`,
   ].join('\n');
 }
 
@@ -330,20 +321,22 @@ export function buildWeightedSummary(
     ifHundred: string;
     ifCustom: string;
   },
+  num: NumberText = String,
 ): string {
+  const pct = (value: number) => `${num(roundTo(value, 2))}%`;
   const lines = [
-    `${labels.currentAvg}: ${roundTo(result.currentAverage, 2)}%`,
-    `${labels.totalWeight}: ${roundTo(result.totalWeight, 2)}%`,
-    `${labels.remainingWeight}: ${roundTo(result.remainingWeight, 2)}%`,
+    `${labels.currentAvg}: ${pct(result.currentAverage)}`,
+    `${labels.totalWeight}: ${pct(result.totalWeight)}`,
+    `${labels.remainingWeight}: ${pct(result.remainingWeight)}`,
   ];
   if (result.projectedIfZero !== null) {
-    lines.push(`${labels.ifZero}: ${roundTo(result.projectedIfZero, 2)}%`);
+    lines.push(`${labels.ifZero}: ${pct(result.projectedIfZero)}`);
   }
   if (result.projectedIfHundred !== null) {
-    lines.push(`${labels.ifHundred}: ${roundTo(result.projectedIfHundred, 2)}%`);
+    lines.push(`${labels.ifHundred}: ${pct(result.projectedIfHundred)}`);
   }
   if (result.projectedIfCustom !== null) {
-    lines.push(`${labels.ifCustom}: ${roundTo(result.projectedIfCustom, 2)}%`);
+    lines.push(`${labels.ifCustom}: ${pct(result.projectedIfCustom)}`);
   }
   return lines.join('\n');
 }

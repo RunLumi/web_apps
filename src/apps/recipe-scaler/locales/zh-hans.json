@@ -1,0 +1,54 @@
+{
+  "name": "食谱份量换算器",
+  "title": "食谱份量换算：按人份计算用料，附分数与克数",
+  "summary": "按新的份数换算食谱用料，用易于量取的分数显示，还可估算杯和勺对应的克数。",
+  "description": "把食谱换算成任意份数：识别带分数、Unicode 分数、范围和小标题行，用厨房常用分数显示，并估算杯、勺用料的克数。",
+  "keywords": "食谱份量换算 菜谱人数换算 配方用量计算 配方减半 加倍 烘焙 分数 量杯换算克",
+  "steps": [
+    "输入原份数和目标份数，或点按快捷倍数按钮（0.5×、1×、1.5×、2×、3×）。",
+    "粘贴用料清单，每行一种，用量写在最前面：支持带分数、Unicode 分数、范围（2-3）和小标题行。用量后请空一格，单位用英文（cups、tbsp、tsp）或 g、ml 书写。",
+    "选择显示格式（3/4、¾ 或 0.75），按需开启体积单位的参考克数，然后复制换算后的食谱或下载 .txt 文件。"
+  ],
+  "example": "把 4 人份的食谱换算为 6 人份（1.5×）时，“1 1/2 cups all-purpose flour”（中筋面粉）变为 2 1/4 cups（~270 g），“2 tbsp sugar”（糖）变为 3 tbsp（~38 g），“1 1/4 cups milk”（牛奶）变为 1 7/8 cups（~450 g）。",
+  "faqs": [
+    {
+      "q": "厨房分数是怎样取整的？",
+      "a": "当换算出现 0.333 或 0.75 这类不好量取的小数时，分数模式会将其归整到量杯和量勺的常用刻度（1/8、1/4、1/3、3/8、1/2、5/8、2/3、3/4、7/8）。极少量仍以小数显示，因此调味料不会被舍为零，也不会一下子变成 1/8。"
+    },
+    {
+      "q": "为什么烘焙按克称重比用量杯更好？",
+      "a": "面粉或糖是直接舀、用勺装还是过筛，都会让一杯的实际分量相差很多。按克称重，无论减半还是加倍，含水比例和口感都能保持一致。估算值采用美制量杯的标准重量（例如面粉 120 g/cup、糖 200 g/cup、黄油 227 g/cup），且只识别英文或越南文的食材名称。"
+    },
+    {
+      "q": "换算时鸡蛋和味道浓的调料该怎么处理？",
+      "a": "如果算出需要 1 1/2 个大鸡蛋，可将一个鸡蛋轻轻打散，按重量或体积加入约一半（大鸡蛋约为 ~25 g）。把食谱加到两倍或三倍时，盐、辣椒、大蒜和泡打粉先比计算量少放一些，再按口味调整。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "份数与用料",
+    "originalServingsLabel": "原份数",
+    "targetServingsLabel": "目标份数",
+    "quickMultipliersLabel": "快捷倍数",
+    "formatLabel": "用量格式",
+    "formatAscii": "分数（3/4）",
+    "formatUnicode": "Unicode 分数（¾）",
+    "formatDecimal": "小数（0.75）",
+    "showApproxGramsLabel": "显示 cups/tbsp/tsp 的参考克数",
+    "recipeLabel": "食谱用料",
+    "recipePlaceholder": "每行一种用料，例如 1 1/2 cups flour 或 糖霜:",
+    "loadSampleButton": "载入示例",
+    "clearButton": "清空",
+    "errorServings": "请输入 0.1 到 1,000 之间的有效份数。",
+    "outputHeading": "换算后的食谱",
+    "multiplierLabel": "换算倍数",
+    "parsedIngredientsLabel": "已换算用料数",
+    "tableHeading": "用料明细",
+    "colOriginal": "原用量",
+    "colScaled": "换算后",
+    "colApproxGrams": "克数（约）",
+    "colIngredient": "用料",
+    "gramsNote": "参考克数按美制量杯估算（1 cup = 16 tbsp = 48 tsp），例如面粉 120 g/cup、糖 200 g/cup、黄油 227 g/cup。如需估算，请用英文书写单位和食材名称（cups、flour、sugar、butter）。实际重量会因装填松紧和湿度而有差异。",
+    "emptyState": "在输入框中粘贴用料，即可算出换算后的用量。",
+    "notAvailable": "—"
+  }
+}

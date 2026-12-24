@@ -46,6 +46,7 @@
     "withExtraLabel": "With extra payment",
     "perMonthUnit": "/ mo",
     "monthsUnit": "months",
+    "monthUnitOne": "month",
     "principalFinanced": "Principal financed",
     "taxableBase": "Taxable base",
     "salesTax": "Sales tax",

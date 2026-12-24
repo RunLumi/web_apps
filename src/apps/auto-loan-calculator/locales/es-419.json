@@ -46,6 +46,7 @@
     "withExtraLabel": "Con abono extra",
     "perMonthUnit": "/ mes",
     "monthsUnit": "meses",
+    "monthUnitOne": "mes",
     "principalFinanced": "Capital financiado",
     "taxableBase": "Base gravable",
     "salesTax": "Impuesto sobre ventas",

@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   calculateFtpZones,
@@ -132,8 +132,7 @@ export default function App({ lang, ui, common }: AppProps) {
     weight_range: ui.errorWeightRange,
   };
 
-  const fmtInt = (value: number) =>
-    formatNumber(lang, Math.round(value), { maximumFractionDigits: 0 });
+  const fmtInt = (value: number) => formatNumber(lang, Math.round(value), { maximumFractionDigits: 0 });
 
   const fmtTwo = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -176,18 +175,23 @@ export default function App({ lang, ui, common }: AppProps) {
     : '';
 
   const csvText = calc.ok
-    ? zonesToCsv(calc.value, {
-        headerZone: ui.colZone,
-        headerName: ui.colName,
-        headerPctFtp: ui.colPctFtp,
-        headerWatts: ui.colPower,
-        headerWkg: ui.colWkg,
-        headerLthr: ui.colLthr,
-        zoneNames,
-        notApplicable: ui.notApplicable,
-        unitW: ui.unitW,
-        unitWkg: ui.unitWkg,
-      })
+    ? // The byte order mark lets Excel read the file as UTF-8 (≤, – and non-Latin zone names).
+      `\uFEFF${zonesToCsv(
+        calc.value,
+        {
+          headerZone: ui.colZone,
+          headerName: ui.colName,
+          headerPctFtp: ui.colPctFtp,
+          headerWatts: ui.colPower,
+          headerWkg: ui.colWkg,
+          headerLthr: ui.colLthr,
+          zoneNames,
+          notApplicable: ui.notApplicable,
+          unitW: ui.unitW,
+          unitWkg: ui.unitWkg,
+        },
+        csvLayoutFor(lang),
+      )}`
     : '';
 
   return (
@@ -395,12 +399,7 @@ export default function App({ lang, ui, common }: AppProps) {
               <Copy common={common} text={summaryText}>
                 {ui.copySummaryLabel}
               </Copy>
-              <Download
-                common={common}
-                text={csvText}
-                name={ui.csvFilename}
-                type="text/csv"
-              />
+              <Download common={common} text={csvText} name={ui.csvFilename} type="text/csv" />
             </div>
           </div>
         )}

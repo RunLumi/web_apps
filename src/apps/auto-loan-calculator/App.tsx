@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildScheduleCsv,
   calculateAutoLoan,
   DEFAULT_INPUT,
+  fieldsForError,
   LIMITS,
   TERM_PRESETS,
   type AutoLoanInput,
@@ -72,7 +73,13 @@ export default function App({ lang, ui, common }: AppProps) {
     setScheduleView('yearly');
   };
 
-  const calc = calculateAutoLoan(toInput(form));
+  const input = toInput(form);
+  const calc = calculateAutoLoan(input);
+
+  const errorId = useId();
+  const invalidFields = calc.ok ? [] : fieldsForError(calc.error, input);
+  const errorProps = (field: NumericField) =>
+    invalidFields.includes(field) ? { 'aria-invalid': true, 'aria-describedby': errorId } : undefined;
 
   const formatMoney = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -84,24 +91,29 @@ export default function App({ lang, ui, common }: AppProps) {
       maximumFractionDigits: 1,
     });
 
-  const formatInt = (value: number) =>
-    formatNumber(lang, value, { maximumFractionDigits: 0 });
+  const formatInt = (value: number) => formatNumber(lang, value, { maximumFractionDigits: 0 });
 
   const termPresetLabel = (term: (typeof TERM_PRESETS)[number]) =>
     ui[`termPreset${term}`] ?? String(term);
+  const monthUnit = (count: number) =>
+    count === 1 ? (ui.monthUnitOne ?? ui.monthsUnit) : ui.monthsUnit;
 
   const csv = calc.ok
-    ? buildScheduleCsv(calc.data.monthlySchedule, {
-        month: ui.monthCol,
-        year: ui.yearCol,
-        startingBalance: ui.startingBalanceCol,
-        basePayment: ui.basePaymentCol,
-        extraPayment: ui.extraPaymentCol,
-        totalPayment: ui.totalPaymentCol,
-        principal: ui.principalCol,
-        interest: ui.interestCol,
-        endingBalance: ui.endingBalanceCol,
-      })
+    ? buildScheduleCsv(
+        calc.data.monthlySchedule,
+        {
+          month: ui.monthCol,
+          year: ui.yearCol,
+          startingBalance: ui.startingBalanceCol,
+          basePayment: ui.basePaymentCol,
+          extraPayment: ui.extraPaymentCol,
+          totalPayment: ui.totalPaymentCol,
+          principal: ui.principalCol,
+          interest: ui.interestCol,
+          endingBalance: ui.endingBalanceCol,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   const breakdownTotal = calc.ok ? calc.data.totalLoanPayments : 0;
@@ -127,6 +139,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxVehiclePrice}
                 step="any"
                 value={form.vehiclePrice}
+                {...errorProps('vehiclePrice')}
                 onChange={(e) => updateNumber('vehiclePrice')(e.target.value)}
               />
             </label>
@@ -137,6 +150,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 min={LIMITS.minDownPayment}
                 step="any"
                 value={form.downPayment}
+                {...errorProps('downPayment')}
                 onChange={(e) => updateNumber('downPayment')(e.target.value)}
               />
             </label>
@@ -150,6 +164,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 min={LIMITS.minTradeInValue}
                 step="any"
                 value={form.tradeInValue}
+                {...errorProps('tradeInValue')}
                 onChange={(e) => updateNumber('tradeInValue')(e.target.value)}
               />
             </label>
@@ -161,6 +176,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxSalesTaxPct}
                 step="any"
                 value={form.salesTaxPct}
+                {...errorProps('salesTaxPct')}
                 onChange={(e) => updateNumber('salesTaxPct')(e.target.value)}
               />
             </label>
@@ -170,9 +186,7 @@ export default function App({ lang, ui, common }: AppProps) {
             <input
               type="checkbox"
               checked={form.tradeInReducesTax}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, tradeInReducesTax: e.target.checked }))
-              }
+              onChange={(e) => setForm((prev) => ({ ...prev, tradeInReducesTax: e.target.checked }))}
             />
             <span>{ui.tradeInReducesTax}</span>
           </label>
@@ -186,6 +200,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxFees}
                 step="any"
                 value={form.fees}
+                {...errorProps('fees')}
                 onChange={(e) => updateNumber('fees')(e.target.value)}
               />
             </label>
@@ -197,6 +212,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxAprPct}
                 step="any"
                 value={form.aprPct}
+                {...errorProps('aprPct')}
                 onChange={(e) => updateNumber('aprPct')(e.target.value)}
               />
             </label>
@@ -211,6 +227,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxLoanTermMonths}
                 step={1}
                 value={form.loanTermMonths}
+                {...errorProps('loanTermMonths')}
                 onChange={(e) => updateNumber('loanTermMonths')(e.target.value)}
               />
             </label>
@@ -222,6 +239,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxExtraPayment}
                 step="any"
                 value={form.extraMonthlyPayment}
+                {...errorProps('extraMonthlyPayment')}
                 onChange={(e) => updateNumber('extraMonthlyPayment')(e.target.value)}
               />
             </label>
@@ -314,13 +332,13 @@ export default function App({ lang, ui, common }: AppProps) {
                   <div className="row">
                     <span>{ui.payoffInLabel}</span>
                     <strong dir="ltr">
-                      {formatInt(calc.data.actualPayoffMonths)} {ui.monthsUnit}
+                      {formatInt(calc.data.actualPayoffMonths)} {monthUnit(calc.data.actualPayoffMonths)}
                     </strong>
                   </div>
                   <div className="row">
                     <span>{ui.monthsSavedLabel}</span>
                     <strong dir="ltr">
-                      {formatInt(calc.data.monthsSaved)} {ui.monthsUnit}
+                      {formatInt(calc.data.monthsSaved)} {monthUnit(calc.data.monthsSaved)}
                     </strong>
                   </div>
                   <div className="row">
@@ -377,7 +395,8 @@ export default function App({ lang, ui, common }: AppProps) {
                       {ui.breakdownPrincipal}
                     </span>
                     <span dir="ltr">
-                      <strong>{formatMoney(calc.data.baseVehicleFinanced)}</strong> ({formatPct(principalPct)})
+                      <strong>{formatMoney(calc.data.baseVehicleFinanced)}</strong> (
+                      {formatPct(principalPct)})
                     </span>
                   </div>
                   <div className="row">
@@ -395,7 +414,8 @@ export default function App({ lang, ui, common }: AppProps) {
                       {ui.breakdownTaxFees}
                     </span>
                     <span dir="ltr">
-                      <strong>{formatMoney(calc.data.taxAndFeesFinanced)}</strong> ({formatPct(taxFeesPct)})
+                      <strong>{formatMoney(calc.data.taxAndFeesFinanced)}</strong> (
+                      {formatPct(taxFeesPct)})
                     </span>
                   </div>
                   <div className="row">
@@ -435,7 +455,9 @@ export default function App({ lang, ui, common }: AppProps) {
               <p className="meta">{ui.disclaimer}</p>
             </div>
           ) : (
-            <p role="alert">{ui['err_' + calc.error] ?? ui.err_invalidNumber}</p>
+            <p id={errorId} role="alert">
+              {ui['err_' + calc.error] ?? ui.err_invalidNumber}
+            </p>
           )}
         </div>
       </div>
@@ -467,7 +489,7 @@ export default function App({ lang, ui, common }: AppProps) {
                       }
                     >
                       <td>
-                        <span dir="ltr">{formatInt(row.termMonths)}</span> {ui.monthsUnit}
+                        <span dir="ltr">{formatInt(row.termMonths)}</span> {monthUnit(row.termMonths)}
                         {row.isSelected ? ` · ${ui.selectedBadge}` : ''}
                       </td>
                       <td dir="ltr">{formatMoney(row.monthlyPayment)}</td>
@@ -475,7 +497,7 @@ export default function App({ lang, ui, common }: AppProps) {
                       <td dir="ltr">{formatMoney(row.totalCost)}</td>
                       {calc.data.extraMonthlyPayment > 0 && (
                         <td dir="ltr">
-                          {formatInt(row.actualMonths)} {ui.monthsUnit}
+                          {formatInt(row.actualMonths)} {monthUnit(row.actualMonths)}
                         </td>
                       )}
                     </tr>

@@ -202,6 +202,13 @@ export function formatTrimmed(value: number, decimals = 2): string {
   return fixed.replace(/\.?0+$/, '');
 }
 
+/** Two decimals, or two significant digits below 0.01 so a small scale factor never prints as 0. */
+export function formatScale(value: number): string {
+  if (value >= 0.01) return formatTrimmed(value, 2);
+  const decimals = Math.min(20, 1 - Math.floor(Math.log10(value)));
+  return formatTrimmed(value, decimals);
+}
+
 export function nearestEven(value: number): number {
   const even = Math.round(value / 2) * 2;
   return Math.max(2, even);

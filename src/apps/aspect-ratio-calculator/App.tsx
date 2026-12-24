@@ -7,6 +7,7 @@ import {
   analyzeAspectRatio,
   buildResolutionTable,
   compareFit,
+  formatScale,
   formatTrimmed,
   getPresetById,
   parseDimension,
@@ -472,7 +473,7 @@ export default function App({ ui, common }: AppProps) {
                     {ui.unitPx}
                   </span>
                   <span className="meta" dir="ltr">
-                    {ui.scaleFactorLabel}: <strong>{formatTrimmed(resizeResult.value.scaleFactor, 2)}x</strong>
+                    {ui.scaleFactorLabel}: <strong>{formatScale(resizeResult.value.scaleFactor)}x</strong>
                   </span>
                 </div>
 
@@ -524,7 +525,10 @@ export default function App({ ui, common }: AppProps) {
                 style={{
                   width: previewScale.width,
                   maxWidth: '100%',
-                  height: previewScale.height,
+                  // Height follows the width, so the shape stays true when a narrow screen caps it.
+                  aspectRatio: `${previewScale.width} / ${previewScale.height}`,
+                  minWidth: 0,
+                  minHeight: 0,
                   border: '2px solid var(--blue, #2563eb)',
                   background: 'rgba(37, 99, 235, 0.12)',
                   borderRadius: '0.375rem',
@@ -536,7 +540,7 @@ export default function App({ ui, common }: AppProps) {
                   padding: '0.25rem',
                   textAlign: 'center',
                   boxSizing: 'border-box',
-                  transition: 'width 160ms ease, height 160ms ease',
+                  transition: 'width 160ms ease',
                 }}
               >
                 <strong dir="ltr" style={{ fontSize: '1.15rem' }}>

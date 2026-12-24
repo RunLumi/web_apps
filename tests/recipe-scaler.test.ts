@@ -171,12 +171,10 @@ describe('recipe-scaler volume to grams conversion', () => {
 
 describe('recipe-scaler scaling & guards', () => {
   it('matches the worked example (4 → 6 servings = 1.5×)', () => {
-    const result = scaleRecipe(
-      DEFAULT_RECIPE,
-      DEFAULT_ORIGINAL_SERVINGS,
-      DEFAULT_TARGET_SERVINGS,
-      { format: 'ascii', showApproxGrams: true },
-    );
+    const result = scaleRecipe(DEFAULT_RECIPE, DEFAULT_ORIGINAL_SERVINGS, DEFAULT_TARGET_SERVINGS, {
+      format: 'ascii',
+      showApproxGrams: true,
+    });
     assert.ok(result !== null);
     assert.equal(result.factor, 1.5);
     assert.equal(result.ingredientCount, 6);
@@ -257,5 +255,29 @@ describe('recipe-scaler hyphenated mixed numbers and leading-zero commas', () =>
     assert.deepEqual(quantity('0,125 tsp salt'), [0.125, 0.125, false]);
     assert.deepEqual(quantity('1,000 g flour'), [1000, 1000, false]);
     assert.deepEqual(quantity('1,5 l water'), [1.5, 1.5, false]);
+  });
+});
+
+describe('recipe-scaler unit agreement and rice look-alikes', () => {
+  const scaled = (line: string, from: number, to: number) =>
+    scaleRecipe(line, from, to, { showApproxGrams: false })?.outputText;
+
+  it('makes spelled-out units agree with the scaled amount', () => {
+    assert.equal(scaled('1 tablespoon oil', 2, 4), '2 tablespoons oil');
+    assert.equal(scaled('2 teaspoons salt', 4, 2), '1 teaspoon salt');
+    assert.equal(scaled('1 pound beef', 2, 6), '3 pounds beef');
+    assert.equal(scaled('1 tbsp oil', 2, 4), '2 tbsp oil');
+  });
+
+  it('uses the singular when the displayed amount snaps to 1', () => {
+    assert.equal(scaled('0.35 cup milk', 1, 3), '1 cup milk');
+    assert.equal(scaled('1/2-1 cups milk', 2, 2), '1/2-1 cup milk');
+  });
+
+  it('gives no rice weight to rice vinegar, wine or syrup', () => {
+    for (const name of ['rice vinegar', 'rice wine', 'brown rice syrup']) {
+      assert.equal(lookupIngredientDensity(name), null, name);
+    }
+    assert.equal(lookupIngredientDensity('jasmine rice')?.gramsPerCup, 185);
   });
 });
