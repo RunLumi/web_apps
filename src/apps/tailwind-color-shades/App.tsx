@@ -410,15 +410,19 @@ export default function App({ ui, common }: AppProps) {
       <section className="panel stack" aria-label={ui.exportHeading}>
         <div className="row" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
           <strong>{ui.exportHeading}</strong>
-          <div className="actions" role="tablist" aria-label={ui.exportHeading} style={{ flexWrap: 'wrap' }}>
+          <div
+            className="actions"
+            role="group"
+            aria-label={ui.exportHeading}
+            style={{ flexWrap: 'wrap' }}
+          >
             {EXPORT_FORMATS.map((fmt) => {
               const active = format === fmt;
               return (
                 <button
                   key={fmt}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   className={active ? 'btn primary' : 'btn'}
                   onClick={() => setFormat(fmt)}
                 >

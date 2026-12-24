@@ -1,0 +1,57 @@
+{
+  "name": "Extractor de URL y dominios",
+  "title": "Extraer URL y dominios de un texto, HTML o Markdown",
+  "summary": "Saca enlaces HTTP, HTTPS, FTP y www. de cualquier texto, recorta la puntuación sobrante, quita parámetros de seguimiento y expórtalos como lista, Markdown o CSV.",
+  "description": "Pega texto, registros, HTML o Markdown para extraer enlaces y dominios, quitar duplicados y parámetros UTM, y copiar o descargar una lista o CSV.",
+  "keywords": "extraer url de un texto extractor de enlaces extraer dominios de una lista quitar parametros utm urls a csv",
+  "steps": [
+    "Pega texto sin formato, un registro de servidor, un fragmento HTML o un documento Markdown (hasta 500.000 caracteres) en el cuadro de entrada.",
+    "Ajusta la eliminación de duplicados, del prefijo www. y de los parámetros UTM o de seguimiento, y el orden, para limpiar los enlaces extraídos.",
+    "Cambia entre los formatos URL, Dominios, Markdown o CSV, consulta la tabla de frecuencia por dominio y copia o descarga el resultado."
+  ],
+  "example": "Con el ejemplo incluido de 4 líneas y 5 apariciones de URL (un enlace www.example.com sin protocolo, un duplicado entre paréntesis, puntuación al final, una URL de Wikipedia con paréntesis equilibrados y parámetros UTM), la eliminación de duplicados predeterminada obtiene 4 URL únicas en 3 dominios (developer.mozilla.org, en.wikipedia.org, www.example.com). Al activar «Quitar parámetros UTM y de seguimiento», los dos enlaces de MDN se unen y quedan 3 URL únicas.",
+  "faqs": [
+    {
+      "q": "¿Cómo se tratan la puntuación final y los paréntesis de los enlaces de Wikipedia?",
+      "a": "Los puntos, comas, punto y coma, dos puntos, signos de exclamación e interrogación y comillas al final de una URL se quitan automáticamente. Los paréntesis, corchetes y llaves de cierre solo se quitan si no tienen su apertura dentro de la URL, así que enlaces como https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) quedan intactos incluso dentro de Markdown u otros paréntesis. El enlace también termina en la puntuación de ancho completo del japonés y el chino, como 。 、 o 」."
+    },
+    {
+      "q": "¿Qué parámetros UTM y de seguimiento se eliminan?",
+      "a": "Se eliminan todos los parámetros que empiezan por utm_ (como utm_source, utm_medium, utm_campaign, utm_term y utm_content) y los identificadores de clics publicitarios habituales: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid e igshid. Los parámetros funcionales como plan=pro o page=2 se conservan."
+    },
+    {
+      "q": "¿Se suben mis registros o URL, o se puede hacer clic en ellas?",
+      "a": "No. El texto se procesa en tu navegador, y ni la entrada ni el resultado se envían, se guardan ni se añaden a la dirección de la página. Las URL extraídas se muestran siempre como texto sin formato y no como enlaces, para evitar clics accidentales en direcciones sospechosas o de phishing."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto de entrada",
+    "clear": "Borrar",
+    "loadSample": "Cargar ejemplo",
+    "placeholder": "Pega texto, registros, Markdown o HTML con URL…",
+    "sortLabel": "Orden",
+    "sortOriginal": "Orden de aparición",
+    "sortAlpha": "Alfabético (A → Z)",
+    "sortDomain": "Agrupar por dominio (A → Z)",
+    "dedupe": "Eliminar URL duplicadas",
+    "stripWww": "Quitar el prefijo www.",
+    "stripTracking": "Quitar parámetros UTM y de seguimiento",
+    "safetyNote": "Las URL extraídas se muestran solo como texto (no se puede hacer clic en ellas) y no se envían a ningún servidor.",
+    "outputHeading": "Resultado de la extracción",
+    "outputModeLabel": "Formato de salida",
+    "modeUrls": "URL",
+    "modeDomains": "Dominios",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "en total",
+    "statUniqueUrls": "URL sin repetir",
+    "statUniqueDomains": "dominios distintos",
+    "emptyPrompt": "Pega un texto con URL o carga el ejemplo para extraer enlaces y dominios.",
+    "noUrlsFound": "No se encontraron URL válidas con HTTP, HTTPS, FTP o www. en el texto.",
+    "errorLimit": "El texto supera el límite de 500.000 caracteres. Recorta el texto e inténtalo de nuevo.",
+    "domainTableHeading": "Desglose por dominio",
+    "colDomain": "Dominio",
+    "colTotalLinks": "Enlaces totales",
+    "colUniqueUrls": "URL únicas"
+  }
+}

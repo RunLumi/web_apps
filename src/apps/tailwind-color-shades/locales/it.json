@@ -1,0 +1,74 @@
+{
+  "name": "Sfumature di colore Tailwind",
+  "title": "Generatore di palette Tailwind CSS (50–950) in OKLCH",
+  "summary": "Crea scale di colore 50–950 equilibrate in OKLCH, con contrasto WCAG ed esportazione in Tailwind v4, v3, CSS o JSON.",
+  "description": "Genera scale Tailwind CSS 50–950 da un hex con OKLCH. Contrasto WCAG AA/AAA, anteprima dell’interfaccia, export v4, v3, CSS, OKLCH o JSON.",
+  "keywords": "generatore palette tailwind sfumature colore 50-950 oklch contrasto wcag design token variabili css",
+  "steps": [
+    "Scegli un colore di base, digita un codice hex di 3 o 6 cifre o usa un preset, poi dai un nome al token (per esempio brand).",
+    "Scegli “Livello più vicino” per mantenere il tuo hex esatto sul livello di luminosità più simile, oppure “Blocca su 500” per usarlo come tono medio.",
+    "Fai clic su un campione per copiarne il codice hex, controlla il contrasto WCAG e copia o scarica l’esportazione Tailwind v4, v3, CSS, OKLCH o JSON."
+  ],
+  "example": "Con l’indaco #4f46e5, il nome token brand e “Livello più vicino”, l’hex esatto si colloca al livello 600 (contrasto 6.29:1 sul bianco, AA) e genera una scala equilibrata da 50 (#f3f5ff) a 950 (#11004f), pronta per Tailwind v4 @theme { --color-brand-50: #f3f5ff; ... --color-brand-600: #4f46e5; ... --color-brand-950: #11004f; }.",
+  "faqs": [
+    {
+      "q": "Che differenza c’è tra @theme di Tailwind v4 e la configurazione di Tailwind v3?",
+      "a": "Tailwind CSS v4 definisce le scale di colore personalizzate direttamente in CSS, in un blocco @theme con variabili come --color-brand-600. Tailwind v3 usa un oggetto JavaScript in theme.extend.colors, dentro tailwind.config.js."
+    },
+    {
+      "q": "Perché OKLCH produce scale migliori rispetto a variare solo la luminosità in HSL?",
+      "a": "HSL assegna lo stesso valore di luminosità a un giallo brillante e a un blu profondo, anche se l’occhio li percepisce in modo molto diverso. OKLCH è percettivamente uniforme: la luminosità cambia in modo regolare da 50 a 950 e il croma si riduce agli estremi."
+    },
+    {
+      "q": "Come si leggono i badge di contrasto WCAG?",
+      "a": "Il testo normale richiede un contrasto di almeno 4.5:1 (AA), oppure 7:1 per una leggibilità migliore (AAA). I rapporti da 3:1 a 4.49:1 vanno bene per testo grande ed elementi dell’interfaccia (AA testo grande); sotto 3:1 non vanno usati per il testo."
+    }
+  ],
+  "ui": {
+    "controlsHeading": "Impostazioni della palette",
+    "baseColor": "Colore di base",
+    "hexInput": "Codice hex",
+    "hexPlaceholder": "#4f46e5",
+    "invalidHex": "Inserisci un colore hex valido di 3 o 6 cifre, per esempio #4f46e5.",
+    "tokenName": "Nome del token",
+    "tokenPlaceholder": "brand",
+    "tokenPreview": "Prefisso del token CSS",
+    "presets": "Preset",
+    "presetIndigo": "Indaco",
+    "presetTeal": "Verde petrolio",
+    "presetAmber": "Ambra",
+    "presetRose": "Rosa",
+    "presetSlate": "Ardesia",
+    "lockBaseLabel": "Posizione del colore di base",
+    "lockNearest": "Livello più vicino",
+    "lock500": "Blocca su 500",
+    "repeatedShades": "Questo colore di base è troppo chiaro o troppo scuro perché le 11 sfumature siano tutte diverse. Scegli “Livello più vicino”.",
+    "paletteHeading": "Scala generata (50–950)",
+    "paletteHint": "Fai clic su un campione per copiarne il valore hex.",
+    "baseBadge": "Base",
+    "copiedNotice": "Copiato",
+    "copyFailed": "Impossibile copiare. Seleziona il codice hex nella tabella qui sotto.",
+    "previewHeading": "Anteprima dei componenti UI",
+    "previewBadge": "Nuovo",
+    "previewButton": "Azione principale",
+    "previewAlertTitle": "Sfondo colorato accessibile",
+    "previewAlertBody": "Usa 50 per lo sfondo, 200 per il bordo, 600 per le azioni, 700 per le etichette e 900 per il testo.",
+    "contrastHeading": "Valori dei colori e contrasto WCAG",
+    "colStop": "Livello",
+    "colHex": "Hex",
+    "colOklch": "OKLCH",
+    "colHsl": "HSL",
+    "colVsWhite": "Su bianco",
+    "colVsBlack": "Su nero",
+    "wcagAAA": "AAA",
+    "wcagAA": "AA",
+    "wcagLarge": "AA testo grande",
+    "wcagFail": "Non superato",
+    "exportHeading": "Esporta i token",
+    "formatTailwindV4": "Tailwind v4",
+    "formatTailwindV3": "Tailwind v3",
+    "formatCssVars": "Variabili CSS",
+    "formatOklch": "OKLCH",
+    "formatJson": "JSON"
+  }
+}

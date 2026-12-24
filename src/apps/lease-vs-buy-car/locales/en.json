@@ -1,8 +1,8 @@
 {
   "name": "Lease vs. buy car calculator",
-  "title": "Lease vs. buy car total cost calculator with money factor & mileage",
+  "title": "Lease vs. buy car calculator: total cost comparison",
   "summary": "Compare the true net cost of leasing versus financing a car over the same horizon, including sales tax, money factor, residual value, fees, equity, and excess mileage.",
-  "description": "Free client-side car lease vs. buy calculator. Compare monthly payments, interest and rent charges, tax modes, residual equity, and excess mileage penalties side by side, then export a CSV summary.",
+  "description": "Free lease vs. buy car calculator: compare monthly payments, interest, money factor, resale equity and excess mileage costs, then export a CSV.",
   "keywords": "lease vs buy car calculator auto loan vs lease money factor to apr residual value excess mileage cost comparison",
   "steps": [
     "Enter shared details: vehicle price, sales tax rate, down payment, annual mileage driven, and your analysis horizon in months.",

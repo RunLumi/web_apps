@@ -1,8 +1,8 @@
 {
   "name": "URL & Domain Extractor",
-  "title": "Extract all URLs and domains from raw text, logs, HTML, or Markdown",
+  "title": "Extract URLs and Domains From Text, HTML or Markdown",
   "summary": "Pull HTTP, HTTPS, FTP, and www. links out of pasted text, trim punctuation, strip tracking parameters, and export as plain text, Markdown, or CSV.",
-  "description": "Extract and clean URLs and unique hostnames offline in your browser. Trim trailing punctuation while keeping Wikipedia parentheses, remove UTM tracking tags, inspect domain counts, and copy or download lists, Markdown links, or RFC-4180 CSV.",
+  "description": "Paste text, logs, HTML or Markdown to extract links and domains, remove duplicates and UTM tags, then copy or download a list, Markdown or CSV.",
   "keywords": "extract urls from text domain extractor link parser strip utm parameters urls to csv markdown links",
   "steps": [
     "Paste any raw text, server log, HTML snippet, or Markdown document (up to 500,000 characters) into the input box.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "How does the tool handle trailing punctuation and Wikipedia-style parentheses?",
-      "a": "Sentence punctuation such as periods, commas, semicolons, colons, exclamation marks, question marks, and quotes at the end of a URL is stripped automatically. Closing parentheses, brackets, and braces are removed only when unbalanced, so links like https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) remain intact even inside Markdown or surrounding parentheses."
+      "a": "Sentence punctuation such as periods, commas, semicolons, colons, exclamation marks, question marks, and quotes at the end of a URL is stripped automatically. Closing parentheses, brackets, and braces are removed only when unbalanced, so links like https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) remain intact even inside Markdown or surrounding parentheses. A link also ends at full-width punctuation used in Japanese and Chinese text, such as 。 、 or 」."
     },
     {
       "q": "Which UTM and tracking parameters are removed when stripping is enabled?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Are my pasted logs or extracted URLs uploaded or made clickable?",
-      "a": "No. All parsing runs locally in your browser with zero network requests and no saved storage. Extracted URLs are always rendered as plain text rather than clickable links to prevent accidental clicks on suspicious or phishing addresses."
+      "a": "No. Your text is processed in your browser, and neither the input nor the output is sent, stored or added to the page address. Extracted URLs are always shown as plain text rather than clickable links, to prevent accidental clicks on suspicious or phishing addresses."
     }
   ],
   "ui": {

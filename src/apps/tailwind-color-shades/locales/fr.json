@@ -1,0 +1,74 @@
+{
+  "name": "Nuances de couleurs Tailwind",
+  "title": "Générateur de nuances Tailwind CSS (50–950) en OKLCH",
+  "summary": "Créez des échelles de couleurs 50–950 équilibrées en OKLCH, avec contraste WCAG et export Tailwind v4, v3, CSS ou JSON.",
+  "description": "Créez des nuances Tailwind CSS 50–950 depuis un code hex avec OKLCH. Contraste WCAG AA/AAA, aperçu d’interface, export v4, v3, CSS, OKLCH ou JSON.",
+  "keywords": "générateur de palette tailwind nuances de couleurs 50-950 oklch contraste wcag design tokens variables css",
+  "steps": [
+    "Choisissez une couleur de base, saisissez un code hex à 3 ou 6 caractères ou prenez un préréglage, puis nommez votre token (par exemple brand).",
+    "Choisissez « Palier le plus proche » pour garder votre hex exact au palier de luminosité le plus proche, ou « Fixer sur 500 » pour l’ancrer en teinte moyenne.",
+    "Cliquez sur un échantillon pour copier son code hex, vérifiez le contraste WCAG, puis copiez ou téléchargez l’export Tailwind v4, v3, CSS, OKLCH ou JSON."
+  ],
+  "example": "Avec l’indigo #4f46e5, le nom de token brand et « Palier le plus proche », le hex exact se place au palier 600 (contraste 6.29:1 sur blanc, niveau AA) et produit une échelle équilibrée de 50 (#f3f5ff) à 950 (#11004f), prête pour Tailwind v4 @theme { --color-brand-50: #f3f5ff; ... --color-brand-600: #4f46e5; ... --color-brand-950: #11004f; }.",
+  "faqs": [
+    {
+      "q": "Quelle différence entre @theme de Tailwind v4 et la configuration de Tailwind v3 ?",
+      "a": "Tailwind CSS v4 définit les échelles de couleurs personnalisées directement en CSS, dans un bloc @theme avec des variables comme --color-brand-600. Tailwind v3 utilise un objet JavaScript sous theme.extend.colors, dans tailwind.config.js."
+    },
+    {
+      "q": "Pourquoi OKLCH donne-t-il de meilleures échelles qu’une simple variation de luminosité en HSL ?",
+      "a": "HSL attribue la même valeur de luminosité à un jaune vif et à un bleu profond, alors que l’œil les perçoit très différemment. OKLCH est perceptuellement uniforme : la clarté progresse régulièrement de 50 à 950 et le chroma diminue aux extrémités."
+    },
+    {
+      "q": "Comment lire les badges de contraste WCAG ?",
+      "a": "Le texte courant exige un contraste d’au moins 4.5:1 (AA), ou 7:1 pour une lisibilité renforcée (AAA). Les rapports de 3:1 à 4.49:1 conviennent au grand texte et aux éléments d’interface (AA grand texte) ; en dessous de 3:1, ne les utilisez pas pour du texte."
+    }
+  ],
+  "ui": {
+    "controlsHeading": "Réglages de la palette",
+    "baseColor": "Couleur de base",
+    "hexInput": "Code hex",
+    "hexPlaceholder": "#4f46e5",
+    "invalidHex": "Saisissez une couleur hex valide à 3 ou 6 caractères, par exemple #4f46e5.",
+    "tokenName": "Nom du token",
+    "tokenPlaceholder": "brand",
+    "tokenPreview": "Préfixe du token CSS",
+    "presets": "Préréglages",
+    "presetIndigo": "Indigo",
+    "presetTeal": "Bleu sarcelle",
+    "presetAmber": "Ambre",
+    "presetRose": "Rose",
+    "presetSlate": "Ardoise",
+    "lockBaseLabel": "Position de la couleur de base",
+    "lockNearest": "Palier le plus proche",
+    "lock500": "Fixer sur 500",
+    "repeatedShades": "Cette couleur de base est trop claire ou trop foncée pour obtenir 11 nuances différentes. Choisissez « Palier le plus proche ».",
+    "paletteHeading": "Échelle générée (50–950)",
+    "paletteHint": "Cliquez sur un échantillon pour copier sa valeur hex.",
+    "baseBadge": "Base",
+    "copiedNotice": "Copié",
+    "copyFailed": "Copie impossible. Sélectionnez le code hex dans le tableau ci-dessous.",
+    "previewHeading": "Aperçu des composants d’interface",
+    "previewBadge": "Nouveau",
+    "previewButton": "Action principale",
+    "previewAlertTitle": "Fond teinté accessible",
+    "previewAlertBody": "Utilise 50 pour le fond, 200 pour la bordure, 600 pour les actions, 700 pour les libellés et 900 pour le texte.",
+    "contrastHeading": "Valeurs des couleurs et contraste WCAG",
+    "colStop": "Palier",
+    "colHex": "Hex",
+    "colOklch": "OKLCH",
+    "colHsl": "HSL",
+    "colVsWhite": "Sur blanc",
+    "colVsBlack": "Sur noir",
+    "wcagAAA": "AAA",
+    "wcagAA": "AA",
+    "wcagLarge": "AA grand texte",
+    "wcagFail": "Échec",
+    "exportHeading": "Exporter les tokens",
+    "formatTailwindV4": "Tailwind v4",
+    "formatTailwindV3": "Tailwind v3",
+    "formatCssVars": "Variables CSS",
+    "formatOklch": "OKLCH",
+    "formatJson": "JSON"
+  }
+}

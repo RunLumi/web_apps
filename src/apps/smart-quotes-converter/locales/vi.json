@@ -2,7 +2,7 @@
   "name": "Chuyển đổi dấu ngoặc kép thông minh",
   "title": "Chuyển dấu ngoặc kép cong thành ngoặc thẳng ASCII trực tuyến",
   "summary": "Làm thẳng dấu ngoặc cong, gạch ngang, dấu ba chấm và khoảng trắng không ngắt dòng — hoặc làm đẹp ngoặc ASCII theo chuẩn Anh, Pháp, Đức.",
-  "description": "Chuyển đổi dấu ngoặc kép thông minh (“ ” ‘ ’ „ « ») sang ngoặc thẳng ASCII (\" ') hoặc ngược lại theo kiểu Anh, Pháp, Đức ngay trên trình duyệt kèm số lượng thay thế chi tiết.",
+  "description": "Đổi ngoặc kép cong (“ ” ‘ ’ „ « ») thành ngoặc thẳng ASCII (\" ') hoặc ngược lại theo kiểu Anh, Pháp, Đức, kèm số lần thay thế.",
   "keywords": "chuyen doi dau ngoac kep cong thang smart quotes straight quotes ascii typography dau nhay don",
   "steps": [
     "Dán văn bản tối đa 500 KB vào ô nhập, hoặc bấm Tải ví dụ để thử ngay với đoạn văn mẫu.",

@@ -53,8 +53,9 @@ const TRACKING_PARAMS: ReadonlySet<string> = new Set([
   'igshid',
 ]);
 
+// A URL also ends at CJK and full-width punctuation, which is often written without a space.
 const URL_PATTERN =
-  /((?:https?|ftp):\/\/[^\s<>"'`]+|(?<![a-z0-9@._/:+-])www\.[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{1,5})?(?:[/?#][^\s<>"'`]*)?)/gi;
+  /((?:https?|ftp):\/\/[^\s<>"'`\u3001\u3002\u3008-\u3011\uff01\uff08\uff09\uff0c\uff0e\uff1a\uff1b\uff1f]+|(?<![a-z0-9@._/:+-])www\.[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{1,5})?(?:[/?#][^\s<>"'`\u3001\u3002\u3008-\u3011\uff01\uff08\uff09\uff0c\uff0e\uff1a\uff1b\uff1f]*)?)/gi;
 
 const ALWAYS_TRIM_CHARS: ReadonlySet<string> = new Set([
   '.',
@@ -68,8 +69,12 @@ const ALWAYS_TRIM_CHARS: ReadonlySet<string> = new Set([
   '`',
   '\u201d',
   '\u2019',
+  '\u201c',
+  '\u2018',
   '\u00bb',
+  '\u00ab',
   '\u203a',
+  '\u2039',
 ]);
 
 const PAIRED_CLOSERS: Readonly<Record<string, string>> = {
@@ -169,17 +174,14 @@ function parseCandidate(rawMatch: string, options: ExtractOptions): ParsedCandid
 
   let query = parsed.search;
   if (options.stripTracking && query) {
-    const params = new URLSearchParams(query);
-    let changed = false;
-    for (const key of Array.from(params.keys())) {
-      if (isTrackingParam(key)) {
-        params.delete(key);
-        changed = true;
-      }
-    }
-    if (changed) {
-      const next = params.toString();
-      query = next ? `?${next}` : '';
+    // Filter the raw segments so that kept parameters are not re-encoded.
+    const segments = query.slice(1).split('&');
+    const kept = segments.filter((segment) => {
+      const [name] = new URLSearchParams(`&${segment}`).keys();
+      return name === undefined || !isTrackingParam(name);
+    });
+    if (kept.length !== segments.length) {
+      query = kept.some(Boolean) ? `?${kept.join('&')}` : '';
     }
   }
 

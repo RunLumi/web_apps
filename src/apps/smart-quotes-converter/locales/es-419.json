@@ -1,0 +1,56 @@
+{
+  "name": "Convertidor de comillas tipográficas",
+  "title": "Convertir comillas tipográficas en comillas rectas",
+  "summary": "Endereza comillas curvas, guiones largos, puntos suspensivos y espacios de no separación, o convierte comillas ASCII al estilo inglés, francés o alemán.",
+  "description": "Cambia comillas curvas (“ ” ‘ ’ „ « ») por comillas rectas (\" ') o al revés, con estilo inglés, francés o alemán, y revisa cuántos reemplazos se hicieron.",
+  "keywords": "convertir comillas curvas a rectas comillas tipográficas comillas inteligentes quitar comillas inteligentes apóstrofo ascii",
+  "steps": [
+    "Pega hasta 500 KB de texto en el cuadro de entrada, o haz clic en Cargar ejemplo para probar con una muestra de puntuación.",
+    "Elige Tipográficas → Rectas para limpiar texto de código y datos, o Rectas → Tipográficas y selecciona el estilo inglés, francés o alemán.",
+    "Activa o desactiva las opciones de guiones, puntos suspensivos y espacios, revisa la cantidad exacta de reemplazos y después copia o descarga el archivo .txt."
+  ],
+  "example": "Si conviertes “Hello, world!” — it’s a ‘test’… (con un espacio de no separación entre “Hello,” y “world!”) en modo Tipográficas → Rectas con todas las opciones activadas, obtienes \"Hello, world!\" -- it's a 'test'... con 8 reemplazos en total: 2 comillas dobles, 3 comillas simples, 1 guion largo, 1 signo de puntos suspensivos y 1 espacio.",
+  "faqs": [
+    {
+      "q": "¿Por qué las comillas curvas rompen el código, los JSON y los archivos CSV?",
+      "a": "Los lenguajes de programación, los analizadores de JSON, las consultas SQL y las herramientas de CSV exigen comillas rectas ASCII (\" y ') como delimitadores. Las comillas curvas copiadas de procesadores de texto, correos o presentaciones se leen como caracteres Unicode inesperados y provocan errores de sintaxis o texto dañado."
+    },
+    {
+      "q": "¿Cómo trata Rectas → Tipográficas las contracciones y los apóstrofos iniciales como ’90s?",
+      "a": "Al convertir a comillas tipográficas, los apóstrofos dentro de una palabra (don't, it's, O'Brien) y las elisiones iniciales habituales del inglés ('90s, '00s, 'tis, 'em, 'n') se convierten en el apóstrofo de cierre (’) y no en una comilla simple de apertura (‘). Las comillas que van después de un espacio, al inicio de una línea o tras un paréntesis, corchete o llave de apertura se convierten en comillas de apertura."
+    },
+    {
+      "q": "¿Qué estilos de comillas admite el modo Rectas → Tipográficas?",
+      "a": "El inglés usa comillas curvas dobles y simples (“ ” y ‘ ’); el francés usa comillas angulares con espacios de no separación («\u00A0…\u00A0» y ‹\u00A0…\u00A0›), y el alemán usa comillas bajas y altas („…“ y ‚…‘). En los tres estilos, los apóstrofos dentro de una palabra se mantienen como apóstrofo curvo (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto original",
+    "clear": "Borrar",
+    "loadExample": "Cargar ejemplo",
+    "placeholder": "Pega aquí texto con comillas curvas o rectas…",
+    "modeLabel": "Sentido de la conversión",
+    "modeStraighten": "Tipográficas → Rectas",
+    "modeSmarten": "Rectas → Tipográficas",
+    "styleLabel": "Estilo de comillas tipográficas",
+    "styleEnglish": "Inglés (“ ” / ‘ ’)",
+    "styleFrench": "Francés («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Alemán („…“ / ‚…‘)",
+    "convertDashesStraighten": "Convertir guiones largos (– → -, — → --)",
+    "convertDashesSmarten": "Convertir guiones (-- / --- → —)",
+    "convertEllipsisStraighten": "Convertir puntos suspensivos (… → ...)",
+    "convertEllipsisSmarten": "Convertir puntos suspensivos (... → …)",
+    "convertSpaces": "Normalizar espacios de no separación y finos",
+    "outputHeading": "Texto convertido",
+    "totalLabel": "Reemplazos totales",
+    "categoryHeading": "Categoría",
+    "countHeading": "Reemplazados",
+    "countDoubleQuotes": "Comillas dobles",
+    "countSingleQuotes": "Comillas simples / apóstrofos",
+    "countDashes": "Guiones largos",
+    "countEllipses": "Puntos suspensivos",
+    "countSpaces": "Espacios especiales",
+    "emptyPrompt": "Pega un texto para convertir las comillas y ver la cantidad de reemplazos.",
+    "errorLimit": "El texto supera el límite de 500 KB. Acórtalo e inténtalo de nuevo."
+  }
+}
