@@ -2,7 +2,7 @@
   "name": "Recipe serving scaler",
   "title": "Recipe serving scaler with kitchen fractions and grams",
   "summary": "Scale recipe ingredients between serving sizes with clean fractions and optional cup-to-gram estimates.",
-  "description": "Resize any recipe from original to target servings in one click. Parses whole numbers, decimals, mixed and Unicode fractions, ranges, and section headers, formats scaled amounts as kitchen fractions, and estimates grams for common baking cups and spoons.",
+  "description": "Scale any recipe to new servings. Reads mixed and Unicode fractions, ranges and headers, shows kitchen fractions and estimates grams for cups and spoons.",
   "keywords": "recipe scaler serving size calculator multiply recipe halve recipe baking fractions cups to grams",
   "steps": [
     "Enter the original servings and target servings, or tap a quick multiplier button (0.5×, 1×, 1.5×, 2×, 3×).",

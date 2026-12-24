@@ -393,17 +393,23 @@ export default function App({ lang, ui, common }: AppProps) {
           <div className="stack panel">
             <h2>{ui.resultsHeading}</h2>
 
-            {calcResult ? (
-              <div className="stack" aria-live="polite">
-                <div>
+            {/* Announce only the headline result: a live region around the table reads every row.
+                It stays mounted through input errors, so the next valid result is announced. */}
+            <div aria-live="polite" aria-atomic="true">
+              {calcResult && (
+                <>
                   <p className="meta">
                     {fillTemplate(ui.labelExact, { k: String(calcResult.input.k) })}
                   </p>
                   <span className="stat" dir="ltr">
                     {formatPercent(calcResult.exact, lang, 2)}
                   </span>
-                </div>
+                </>
+              )}
+            </div>
 
+            {calcResult ? (
+              <div className="stack">
                 <div className="pair">
                   <div>
                     <p className="meta">

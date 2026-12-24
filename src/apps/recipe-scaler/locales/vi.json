@@ -2,14 +2,14 @@
   "name": "Nhân chia khẩu phần công thức",
   "title": "Công cụ nhân chia khẩu phần công thức theo phân số và gam",
   "summary": "Tự động tăng giảm nguyên liệu theo số phần ăn, làm tròn phân số nhà bếp và ước tính khối lượng gam.",
-  "description": "Đổi khẩu phần mọi công thức nấu ăn và làm bánh chỉ với một lần nhập. Hỗ trợ số nguyên, số thập phân, hỗn số, phân số Unicode, khoảng số lượng và tiêu đề mục; xuất phân số dễ đong kèm quy đổi gam xấp xỉ cho cốc và thìa.",
+  "description": "Đổi khẩu phần công thức nấu ăn, làm bánh. Đọc hỗn số, phân số Unicode, khoảng số lượng, tiêu đề mục; xuất phân số dễ đong và ước tính gam cho cup, thìa.",
   "keywords": "nhân chia công thức nấu ăn đổi khẩu phần quy đổi cốc sang gam phân số làm bánh",
   "steps": [
-    "Nhập số phần ăn gốc và số phần ăn muốn làm, hoặc bấm nhanh các hệ số (0.5×, 1×, 1.5×, 2×, 3×).",
+    "Nhập số phần ăn gốc và số phần ăn muốn làm, hoặc bấm nhanh các hệ số (0,5×, 1×, 1,5×, 2×, 3×).",
     "Dán danh sách nguyên liệu (mỗi dòng một mục), hỗ trợ phân số, phân số Unicode, khoảng số lượng và tiêu đề phần.",
     "Chọn kiểu hiển thị (3/4, ¾ hoặc 0.75), bật/tắt ước tính gam cho đơn vị thể tích rồi sao chép hoặc tải file .txt."
   ],
-  "example": "Khi tăng công thức từ 4 phần lên 6 phần (1.5×), 1 1/2 cups bột mì đa dụng thành 2 1/4 cups (~270 g), 2 tbsp đường thành 3 tbsp (~38 g), và 1 1/4 cups sữa thành 1 7/8 cups (~450 g).",
+  "example": "Khi tăng công thức từ 4 phần lên 6 phần (1,5×), 1 1/2 cups bột mì đa dụng thành 2 1/4 cups (~270 g), 2 tbsp đường thành 3 tbsp (~38 g), và 1 1/4 cups sữa thành 1 7/8 cups (~450 g).",
   "faqs": [
     {
       "q": "Cơ chế làm tròn phân số nhà bếp hoạt động thế nào?",
@@ -38,7 +38,7 @@
     "recipePlaceholder": "Mỗi dòng một nguyên liệu, ví dụ: 1 1/2 cups flour hoặc Phần kem:",
     "loadSampleButton": "Nạp mẫu",
     "clearButton": "Xóa",
-    "errorServings": "Nhập số phần ăn hợp lệ từ 0.1 đến 1.000.",
+    "errorServings": "Nhập số phần ăn hợp lệ từ 0,1 đến 1.000.",
     "outputHeading": "Công thức đã quy đổi",
     "multiplierLabel": "Hệ số nhân",
     "parsedIngredientsLabel": "Số nguyên liệu",

@@ -1,0 +1,54 @@
+{
+  "name": "Ajustador de raciones de recetas",
+  "title": "Calculadora de raciones para recetas con fracciones y gramos",
+  "summary": "Ajusta las cantidades de los ingredientes a otro número de raciones, con fracciones de cocina y gramos aproximados.",
+  "description": "Adapta una receta a más o menos raciones: lee fracciones, intervalos y apartados, muestra fracciones de cocina y estima gramos de tazas y cucharas.",
+  "keywords": "calculadora de raciones ajustar receta multiplicar receta dividir receta repostería fracciones tazas a gramos",
+  "steps": [
+    "Escribe las raciones originales y las que quieres preparar o pulsa un multiplicador rápido (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Pega la lista de ingredientes, uno por línea y empezando por la cantidad: admite fracciones mixtas, fracciones Unicode, intervalos y encabezados de sección. Escribe las unidades en inglés (cups, tbsp, tsp) o como g y ml.",
+    "Elige el formato (3/4, ¾ o 0.75), activa o desactiva los gramos aproximados para las medidas de volumen y copia o descarga la receta ajustada en .txt."
+  ],
+  "example": "Al pasar una receta de 4 a 6 raciones (1,5×), «1 1/2 cups all-purpose flour» (harina) pasa a 2 1/4 cups (~270 g), «2 tbsp sugar» (azúcar) pasa a 3 tbsp (~38 g) y «1 1/4 cups milk» (leche) pasa a 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "¿Cómo funciona el redondeo a fracciones de cocina?",
+      "a": "Cuando el cálculo da decimales incómodos como 0.333 o 0.75, el modo de fracciones los ajusta a las medidas habituales de tazas y cucharas (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Las cantidades muy pequeñas se quedan en decimal para que un condimento nunca se redondee a cero ni suba de golpe a 1/8."
+    },
+    {
+      "q": "¿Por qué es mejor pesar en gramos que medir en tazas?",
+      "a": "Lo que cabe en una taza cambia mucho según si la harina o el azúcar se recogen, se ponen a cucharadas o se tamizan. Pesar en gramos da la misma hidratación y textura cada vez que reduces a la mitad o duplicas una receta. Las estimaciones usan pesos estándar de la taza estadounidense (por ejemplo, 120 g/cup de harina, 200 g/cup de azúcar y 227 g/cup de mantequilla) y solo reconocen nombres de ingredientes en inglés o vietnamita."
+    },
+    {
+      "q": "¿Qué hago con los huevos y los condimentos fuertes al cambiar las cantidades?",
+      "a": "Si sale 1 1/2 huevos grandes, bate ligeramente un huevo y añade más o menos la mitad por peso o volumen (~25 g en un huevo grande). Al duplicar o triplicar una receta, empieza con un poco menos de sal, guindilla, ajo y levadura química de lo calculado y ajusta al gusto."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Raciones e ingredientes",
+    "originalServingsLabel": "Raciones originales",
+    "targetServingsLabel": "Raciones deseadas",
+    "quickMultipliersLabel": "Multiplicadores rápidos",
+    "formatLabel": "Formato de cantidades",
+    "formatAscii": "Fracciones (3/4)",
+    "formatUnicode": "Caracteres Unicode (¾)",
+    "formatDecimal": "Decimales (0.75)",
+    "showApproxGramsLabel": "Mostrar gramos aproximados para cups/tbsp/tsp",
+    "recipeLabel": "Ingredientes de la receta",
+    "recipePlaceholder": "Un ingrediente por línea, p. ej. 1 1/2 cups flour o Cobertura:",
+    "loadSampleButton": "Cargar ejemplo",
+    "clearButton": "Borrar",
+    "errorServings": "Introduce un número de raciones válido entre 0,1 y 1000.",
+    "outputHeading": "Receta ajustada",
+    "multiplierLabel": "Factor de escala",
+    "parsedIngredientsLabel": "Ingredientes ajustados",
+    "tableHeading": "Desglose de ingredientes",
+    "colOriginal": "Original",
+    "colScaled": "Ajustado",
+    "colApproxGrams": "Gramos aprox.",
+    "colIngredient": "Ingrediente",
+    "gramsNote": "Los gramos son aproximados y usan la taza estadounidense (1 cup = 16 tbsp = 48 tsp), como 120 g/cup de harina, 200 g/cup de azúcar y 227 g/cup de mantequilla. Para calcularlos, escribe unidades e ingredientes en inglés (cups, flour, sugar, butter). El peso real varía según la compactación y la humedad.",
+    "emptyState": "Pega los ingredientes en el panel de entrada para calcular las nuevas cantidades.",
+    "notAvailable": "—"
+  }
+}

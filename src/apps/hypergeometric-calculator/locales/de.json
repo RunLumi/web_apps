@@ -84,7 +84,7 @@
     "shufflerHandHeading": "Gezogene Karten",
     "shufflerEmptyHand": "Noch keine Karten gezogen.",
     "shufflerMatchedBadge": "Treffer",
-    "shufflerRemainingHeading": "Reihenfolge des Restdecks ({count} Karten)",
+    "shufflerRemainingHeading": "Reihenfolge des Restdecks (Karten: {count})",
     "shufflerRemainingEmpty": "Keine Karten mehr im Deck.",
     "shufflerCopyHand": "Gezogen ({drawn}/{total}): {hand}",
     "shufflerErrorEmptyDeck": "Geben Sie mindestens eine gültige Karte in die Deckliste ein.",

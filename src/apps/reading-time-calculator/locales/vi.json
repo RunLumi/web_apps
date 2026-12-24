@@ -9,7 +9,7 @@
     "Điều chỉnh thanh trượt tốc độ đọc thầm và tốc độ nói—hoặc bấm nhanh các mức gợi ý—cho phù hợp với người nghe và phong cách trình bày.",
     "Nhập thêm thời lượng mục tiêu (phút) nếu cần biết phải viết thêm hay cắt bớt bao nhiêu từ, sau đó xem bảng so sánh và sao chép bản tóm tắt."
   ],
-  "example": "Với bản nháp 1.500 từ, đọc thầm ở tốc độ 200 WPM mất 7 phút 30 giây (7:30), còn thuyết trình ở tốc độ 130 WPM mất 11 phút 32 giây (11:32). Ở mức trung bình 238 WPM, thời gian đọc thầm là 6 phút 18 giây (6:18).",
+  "example": "Với bản nháp 1.500 từ, đọc thầm ở tốc độ 200 WPM mất 7 phút 30 giây (7:30), còn thuyết trình ở tốc độ 130 WPM mất 11 phút 32 giây (11:32). Ở mức 238 WPM (tốc độ đọc thầm trung bình của người trưởng thành), thời gian đọc là 6 phút 18 giây (6:18).",
   "faqs": [
     {
       "q": "Tốc độ đọc thầm trung bình khác tốc độ nói bao nhiêu?",

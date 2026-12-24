@@ -232,3 +232,30 @@ describe('recipe-scaler scaling & guards', () => {
     assert.equal(scaleRecipe(DEFAULT_RECIPE, 4, 5000), null);
   });
 });
+
+describe('recipe-scaler hyphenated mixed numbers and leading-zero commas', () => {
+  const quantity = (line: string) => {
+    const parsed = parseIngredientLine(line);
+    assert.equal(parsed.kind, 'ingredient', line);
+    return [parsed.qtyMin, parsed.qtyMax, parsed.isRange];
+  };
+
+  it('reads "1-1/2" as one and a half, not as a range', () => {
+    assert.deepEqual(quantity('1-1/2 cups flour'), [1.5, 1.5, false]);
+    assert.deepEqual(quantity('2-3/4 tsp salt'), [2.75, 2.75, false]);
+    assert.equal(scaleRecipe('1-1/2 cups flour', 4, 6)?.outputText, '2 1/4 cups flour (~270 g)');
+    assert.deepEqual(quantity('1-1/2-2 cups milk'), [1.5, 2, true]);
+  });
+
+  it('keeps real ranges as ranges', () => {
+    assert.deepEqual(quantity('2-3 cloves garlic'), [2, 3, true]);
+    assert.deepEqual(quantity('1/4-1/2 tsp salt'), [0.25, 0.5, true]);
+    assert.deepEqual(quantity('1 - 1/2 cups milk'), [0.5, 1, true]);
+  });
+
+  it('reads "0,125" as a decimal comma and "1,000" as one thousand', () => {
+    assert.deepEqual(quantity('0,125 tsp salt'), [0.125, 0.125, false]);
+    assert.deepEqual(quantity('1,000 g flour'), [1000, 1000, false]);
+    assert.deepEqual(quantity('1,5 l water'), [1.5, 1.5, false]);
+  });
+});

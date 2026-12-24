@@ -10,6 +10,7 @@ import {
   nearestEven,
   parseDimension,
   reduceRatio,
+  resizedSize,
   scaleFromHeight,
   scaleFromWidth,
 } from '../src/apps/aspect-ratio-calculator/ratio.ts';
@@ -139,6 +140,29 @@ describe('Linked resize & even-pixel rounding', () => {
     assert.equal(res.value.isOdd, true);
     assert.equal(res.value.needsEvenWarning, true);
     assert.equal(res.value.nearestEvenValue, 502);
+  });
+});
+
+describe('Use as current size', () => {
+  const fromWidth = scaleFromWidth(1920, 1080, 1000);
+  const fromHeight = scaleFromHeight(1920, 1080, 480);
+
+  it('keeps the even value after it was applied to the computed field', () => {
+    assert.ok(fromWidth.ok && fromHeight.ok);
+    assert.deepEqual(resizedSize(fromWidth.value, '562'), { width: 1000, height: 562 });
+    assert.deepEqual(resizedSize(fromHeight.value, '854'), { width: 854, height: 480 });
+  });
+
+  it('uses the rounded value when the field does not show the even value', () => {
+    assert.ok(fromWidth.ok && fromHeight.ok);
+    assert.deepEqual(resizedSize(fromWidth.value, '563'), { width: 1000, height: 563 });
+    assert.deepEqual(resizedSize(fromHeight.value, '853'), { width: 853, height: 480 });
+  });
+
+  it('ignores an empty or stale field value', () => {
+    assert.ok(fromWidth.ok);
+    assert.deepEqual(resizedSize(fromWidth.value, ''), { width: 1000, height: 563 });
+    assert.deepEqual(resizedSize(fromWidth.value, '720'), { width: 1000, height: 563 });
   });
 });
 

@@ -145,6 +145,22 @@ export function assertValidTargetMinutes(minutes: number): void {
   }
 }
 
+/**
+ * Reads the optional target field. An unusable value is reported on its own, so a typo there never
+ * hides the reading and speaking estimates.
+ */
+export function parseTargetMinutes(raw: string): { minutes: number | null; invalid: boolean } {
+  const trimmed = raw.trim();
+  if (!trimmed) return { minutes: null, invalid: false };
+  const minutes = Number(trimmed);
+  try {
+    assertValidTargetMinutes(minutes);
+  } catch {
+    return { minutes: null, invalid: true };
+  }
+  return { minutes, invalid: false };
+}
+
 export function countWords(text: string): number {
   if (!text) return 0;
   const normalized = text.normalize('NFC');

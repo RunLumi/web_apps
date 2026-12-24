@@ -17,6 +17,7 @@ import {
   estimateSeconds,
   formatClock,
   formatDuration,
+  parseTargetMinutes,
 } from '../src/apps/reading-time-calculator/timing.ts';
 
 describe('reading-time-calculator timing logic', () => {
@@ -219,5 +220,26 @@ describe('reading-time-calculator timing logic', () => {
       () => calculateTargetBudget(200, 0, 130, 'speaking'),
       (err: unknown) => err instanceof TimingError && err.code === 'INVALID_TARGET_MINUTES',
     );
+  });
+
+  it('reports a bad optional target on its own and keeps the estimates', () => {
+    assert.deepEqual(parseTargetMinutes('  '), { minutes: null, invalid: false });
+    assert.deepEqual(parseTargetMinutes('2.5'), { minutes: 2.5, invalid: false });
+    assert.deepEqual(parseTargetMinutes('1440'), { minutes: 1440, invalid: false });
+    for (const raw of ['0', '-1', '1441', 'abc']) {
+      const target = parseTargetMinutes(raw);
+      assert.deepEqual(target, { minutes: null, invalid: true }, raw);
+      const estimate = calculateTiming({
+        mode: 'words',
+        text: '',
+        wordCount: 1500,
+        readingWpm: 238,
+        speakingWpm: 130,
+        targetMinutes: target.minutes,
+        targetBasis: 'speaking',
+      });
+      assert.equal(estimate.readingClock, '6:18');
+      assert.equal(estimate.targetBudget, null);
+    }
   });
 });

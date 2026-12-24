@@ -8,11 +8,10 @@ import {
   formatPctRange,
   fromKg,
   MAX_POWER_W,
-  MAX_WEIGHT_KG,
   MIN_POWER_W,
-  MIN_WEIGHT_KG,
   toKg,
   VISUAL_MAX_PCT,
+  weightBounds,
   zonesToCsv,
   type FitnessCategory,
   type FtpErrorCode,
@@ -137,7 +136,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const fmtZoneWatts = (zone: PowerZone) => {
     if (zone.minPct === 0 && zone.maxWatts !== null) {
-      return `< ${fmtInt(zone.maxWatts)} ${ui.unitW}`;
+      return `≤ ${fmtInt(zone.maxWatts)} ${ui.unitW}`;
     }
     if (zone.maxWatts === null) {
       return `> ${fmtInt(zone.minWatts)} ${ui.unitW}`;
@@ -147,7 +146,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const fmtZoneWkg = (zone: PowerZone) => {
     if (zone.minPct === 0 && zone.maxWkg !== null) {
-      return `< ${fmtTwo(zone.maxWkg)}`;
+      return `≤ ${fmtTwo(zone.maxWkg)}`;
     }
     if (zone.maxWkg === null) {
       return `> ${fmtTwo(zone.minWkg)}`;
@@ -155,10 +154,7 @@ export default function App({ lang, ui, common }: AppProps) {
     return `${fmtTwo(zone.minWkg)}–${fmtTwo(zone.maxWkg)}`;
   };
 
-  const minWeightBound =
-    form.weightUnit === 'kg' ? MIN_WEIGHT_KG : roundOne(fromKg(MIN_WEIGHT_KG, 'lb'));
-  const maxWeightBound =
-    form.weightUnit === 'kg' ? MAX_WEIGHT_KG : roundOne(fromKg(MAX_WEIGHT_KG, 'lb'));
+  const { min: minWeightBound, max: maxWeightBound } = weightBounds(form.weightUnit);
 
   const weightUnitText = form.weightUnit === 'kg' ? ui.unitKg : ui.unitLb;
 

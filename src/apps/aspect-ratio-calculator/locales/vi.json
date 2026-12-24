@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Vì sao xuất video H.264 nên dùng kích thước pixel là số chẵn?",
-      "a": "Đa số codec video như H.264 và H.265 dùng lấy mẫu màu 4:2:0 theo khối 2×2 pixel. Kích thước lẻ hoặc có phần thập phân dễ gây lỗi encoder hoặc làm mờ hình khi tự động co giãn."
+      "a": "Đa số codec video như H.264 và H.265 dùng lấy mẫu màu 4:2:0 theo khối 2×2 pixel. Kích thước lẻ hoặc có phần thập phân dễ gây lỗi encoder hoặc làm mờ hình khi tự động co giãn. Làm tròn về số nguyên chẵn gần nhất giúp tránh các vấn đề này."
     },
     {
       "q": "Chế độ phủ kín (crop) khác gì chế độ vừa khung (viền đen)?",
@@ -96,7 +96,7 @@
     "errInvalidNumber": "Hãy nhập số hợp lệ (ví dụ 1920 hoặc 1.91).",
     "errNonPositive": "Kích thước phải lớn hơn 0.",
     "errTooSmall": "Kích thước tối thiểu là 0.01.",
-    "errTooLarge": "Kích thước tối đa là 100.000.",
+    "errTooLarge": "Kích thước tối đa là 100000.",
     "errTooManyDecimals": "Chỉ hỗ trợ tối đa 4 chữ số thập phân.",
     "errTargetEmpty": "Vui lòng nhập chiều rộng hoặc chiều cao mục tiêu.",
     "errWidthPrefix": "Chiều rộng:",

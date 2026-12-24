@@ -1,0 +1,54 @@
+{
+  "name": "Rezept-Umrechner für Portionen",
+  "title": "Rezept umrechnen: Portionen, Küchenbrüche und Gramm",
+  "summary": "Zutaten auf eine andere Portionenzahl umrechnen, mit sauberen Küchenbrüchen und ungefähren Grammangaben.",
+  "description": "Rezepte auf neue Portionen umrechnen: liest Brüche, Bereiche und Zwischenüberschriften, zeigt Küchenbrüche und schätzt Gramm für Cups und Löffel.",
+  "keywords": "rezept umrechnen portionen rechner zutaten umrechnen rezept halbieren verdoppeln backen brüche cups in gramm",
+  "steps": [
+    "Ursprüngliche und gewünschte Portionenzahl eingeben oder einen Schnellfaktor antippen (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Zutatenliste einfügen, eine Zutat pro Zeile mit der Menge am Anfang: gemischte Brüche, Unicode-Brüche, Bereiche und Zwischenüberschriften werden erkannt. Maßeinheiten auf Englisch (cups, tbsp, tsp) oder als g und ml schreiben.",
+    "Format wählen (3/4, ¾ oder 0.75), ungefähre Grammangaben für Volumenmaße ein- oder ausschalten und das umgerechnete Rezept kopieren oder als .txt herunterladen."
+  ],
+  "example": "Wird ein Rezept von 4 auf 6 Portionen umgerechnet (1,5×), werden aus „1 1/2 cups all-purpose flour“ (Mehl) 2 1/4 cups (~270 g), aus „2 tbsp sugar“ (Zucker) 3 tbsp (~38 g) und aus „1 1/4 cups milk“ (Milch) 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Wie funktioniert das Runden auf Küchenbrüche?",
+      "a": "Entstehen beim Umrechnen krumme Dezimalzahlen wie 0.333 oder 0.75, rundet der Bruchmodus auf übliche Messbecher- und Löffelschritte (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Sehr kleine Mengen bleiben Dezimalzahlen, damit Gewürze nie auf null gerundet oder auf 1/8 hochgesetzt werden."
+    },
+    {
+      "q": "Warum ist Backen nach Gramm genauer als nach Cups?",
+      "a": "Wie viel in einen Cup passt, hängt stark davon ab, ob Mehl oder Zucker geschöpft, gelöffelt oder gesiebt werden. Abwiegen in Gramm sorgt beim Halbieren oder Verdoppeln für gleiche Feuchtigkeit und Konsistenz. Die Schätzungen nutzen Standardgewichte des US-Cups (zum Beispiel 120 g/cup Mehl, 200 g/cup Zucker, 227 g/cup Butter) und erkennen nur englische oder vietnamesische Zutatennamen."
+    },
+    {
+      "q": "Wie gehe ich beim Umrechnen mit Eiern und kräftigen Gewürzen um?",
+      "a": "Ergeben sich 1 1/2 große Eier, ein Ei leicht verquirlen und etwa die Hälfte nach Gewicht oder Volumen zugeben (~25 g bei einem großen Ei). Beim Verdoppeln oder Verdreifachen Salz, Chili, Knoblauch und Backpulver zunächst etwas knapper dosieren als berechnet und dann abschmecken."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Portionen und Zutaten",
+    "originalServingsLabel": "Ursprüngliche Portionen",
+    "targetServingsLabel": "Gewünschte Portionen",
+    "quickMultipliersLabel": "Schnellfaktoren",
+    "formatLabel": "Mengenformat",
+    "formatAscii": "Brüche (3/4)",
+    "formatUnicode": "Unicode-Zeichen (¾)",
+    "formatDecimal": "Dezimalzahlen (0.75)",
+    "showApproxGramsLabel": "Ungefähre Gramm für cups/tbsp/tsp anzeigen",
+    "recipeLabel": "Zutaten des Rezepts",
+    "recipePlaceholder": "Eine Zutat pro Zeile, z. B. 1 1/2 cups flour oder Glasur:",
+    "loadSampleButton": "Beispiel laden",
+    "clearButton": "Leeren",
+    "errorServings": "Gib eine gültige Portionenzahl zwischen 0,1 und 1.000 ein.",
+    "outputHeading": "Umgerechnetes Rezept",
+    "multiplierLabel": "Umrechnungsfaktor",
+    "parsedIngredientsLabel": "Umgerechnete Zutaten",
+    "tableHeading": "Zutaten im Einzelnen",
+    "colOriginal": "Vorher",
+    "colScaled": "Umgerechnet",
+    "colApproxGrams": "Gramm (ca.)",
+    "colIngredient": "Zutat",
+    "gramsNote": "Die Grammangaben sind Näherungen auf Basis des US-Cups (1 cup = 16 tbsp = 48 tsp), etwa 120 g/cup Mehl, 200 g/cup Zucker und 227 g/cup Butter. Dafür Einheiten und Zutaten auf Englisch schreiben (cups, flour, sugar, butter). Das tatsächliche Gewicht schwankt je nach Packdichte und Luftfeuchtigkeit.",
+    "emptyState": "Füge Zutaten in den Eingabebereich ein, um die neuen Mengen zu berechnen.",
+    "notAvailable": "—"
+  }
+}
