@@ -2,7 +2,7 @@
   "name": "Mã hóa URL & Phân tích Query",
   "title": "Mã hóa URL, giải mã phần trăm và phân tích query string",
   "summary": "Mã hóa hoặc giải mã URL theo chuẩn phần trăm, đồng thời tách và chỉnh sửa tham số truy vấn ngay trên trình duyệt.",
-  "description": "Chuyển đổi chuỗi theo encodeURIComponent hoặc encodeURI, tùy chọn đổi dấu + thành khoảng trắng, hoặc phân tích URL đầy đủ để thêm, sửa và xóa tham số query string ngay tại máy của bạn.",
+  "description": "Mã hóa, giải mã URL bằng encodeURIComponent hoặc encodeURI, hoặc tách URL để thêm, sửa, xóa tham số query string ngay trên trình duyệt.",
   "keywords": "mã hóa url giải mã url percent encoding encodeURIComponent encodeURI phân tích query string tham số uri",
   "steps": [
     "Chọn Mã hóa / Giải mã để chuyển đổi văn bản thô hay chuỗi mã hóa phần trăm, hoặc chọn Phân tích & Sửa URL để tách một đường dẫn đầy đủ.",

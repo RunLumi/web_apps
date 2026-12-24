@@ -3,6 +3,7 @@ import { Copy } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
+  breaksTriangleInequality,
   computeTriangleDiagram,
   formatTriangleNumber,
   MAX_SIDE,
@@ -143,12 +144,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
     if (outOfBounds) {
       errorMsg = ui.errorBounds;
-    } else if (
-      mode === 'sss' &&
-      (parsed[0] + parsed[1] <= parsed[2] ||
-        parsed[0] + parsed[2] <= parsed[1] ||
-        parsed[1] + parsed[2] <= parsed[0])
-    ) {
+    } else if (mode === 'sss' && breaksTriangleInequality(parsed[0], parsed[1], parsed[2])) {
       errorMsg = ui.errorTriangleInequality;
     } else if ((mode === 'asa' && parsed[0] + parsed[2] >= 180) || (mode === 'aas' && parsed[0] + parsed[1] >= 180)) {
       errorMsg = ui.errorAngleSum;
@@ -164,10 +160,9 @@ export default function App({ lang, ui, common }: AppProps) {
 
   // Shows results with the page locale's separators; very large or small values stay exponential.
   const format = (value: number, decimals: number) => {
+    // formatTriangleNumber has already rounded, so the locale formatter must not round again.
     const text = formatTriangleNumber(value, decimals);
-    return text.includes('e')
-      ? text
-      : formatNumber(lang, Number(text), { maximumFractionDigits: decimals });
+    return text.includes('e') ? text : formatNumber(lang, Number(text), { maximumFractionDigits: 20 });
   };
 
   const aText = solution ? format(solution.a, 4) : '';

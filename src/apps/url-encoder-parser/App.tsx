@@ -6,6 +6,7 @@ import {
   MAX_URL_LENGTH,
   decodeText,
   encodeText,
+  hasMalformedQuery,
   parseUrlString,
   rebuildUrl,
   withAssumedScheme,
@@ -105,6 +106,8 @@ export default function App({ lang, ui, common }: AppProps) {
     if (isOverLimit) return null;
     return parseUrlString(input);
   }, [input, isOverLimit]);
+
+  const malformedQuery = useMemo(() => !isOverLimit && hasMalformedQuery(input), [input, isOverLimit]);
 
   const schemeAssumed = useMemo(
     () => !isOverLimit && withAssumedScheme(input.trim()).assumed,
@@ -264,57 +267,67 @@ export default function App({ lang, ui, common }: AppProps) {
               </div>
             </div>
 
-            <div className="stack">
-              <div className="row">
-                <h2>{ui.paramsHeading}</h2>
-                <button type="button" className="btn" onClick={handleAddParam}>
-                  {ui.addParam}
-                </button>
-              </div>
-              {paramRows.length === 0 ? (
-                <p className="meta">{ui.noParams}</p>
-              ) : (
+            {malformedQuery ? (
+              <p role="alert">{ui.errorMalformed}</p>
+            ) : (
+              <>
                 <div className="stack">
-                  {paramRows.map((row) => (
-                    <div key={row.id} className="stack">
-                      <div className="pair">
-                        <input
-                          type="text"
-                          dir="ltr"
-                          aria-label={ui.paramKeyLabel}
-                          placeholder={ui.paramKeyPlaceholder}
-                          value={row.key}
-                          onChange={(e) => handleUpdateParam(row.id, 'key', e.target.value)}
-                        />
-                        <input
-                          type="text"
-                          dir="ltr"
-                          aria-label={ui.paramValueLabel}
-                          placeholder={ui.paramValuePlaceholder}
-                          value={row.value}
-                          onChange={(e) => handleUpdateParam(row.id, 'value', e.target.value)}
-                        />
-                      </div>
-                      <div className="actions">
-                        <button type="button" className="btn" onClick={() => handleRemoveParam(row.id)}>
-                          {ui.removeParam}
-                        </button>
-                      </div>
+                  <div className="row">
+                    <h2>{ui.paramsHeading}</h2>
+                    <button type="button" className="btn" onClick={handleAddParam}>
+                      {ui.addParam}
+                    </button>
+                  </div>
+                  {paramRows.length === 0 ? (
+                    <p className="meta">{ui.noParams}</p>
+                  ) : (
+                    <div className="stack">
+                      {paramRows.map((row) => (
+                        <div key={row.id} className="stack">
+                          <div className="pair">
+                            <input
+                              type="text"
+                              dir="ltr"
+                              aria-label={ui.paramKeyLabel}
+                              placeholder={ui.paramKeyPlaceholder}
+                              value={row.key}
+                              onChange={(e) => handleUpdateParam(row.id, 'key', e.target.value)}
+                            />
+                            <input
+                              type="text"
+                              dir="ltr"
+                              aria-label={ui.paramValueLabel}
+                              placeholder={ui.paramValuePlaceholder}
+                              value={row.value}
+                              onChange={(e) => handleUpdateParam(row.id, 'value', e.target.value)}
+                            />
+                          </div>
+                          <div className="actions">
+                            <button
+                              type="button"
+                              className="btn"
+                              onClick={() => handleRemoveParam(row.id)}
+                            >
+                              {ui.removeParam}
+                            </button>
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  )}
                 </div>
-              )}
-            </div>
 
-            <div className="stack">
-              <h2>{ui.rebuiltHeading}</h2>
-              <code className="output" dir="ltr">
-                {rebuiltHref}
-              </code>
-              <div className="actions">
-                <Copy common={common} text={rebuiltHref} />
-              </div>
-            </div>
+                <div className="stack">
+                  <h2>{ui.rebuiltHeading}</h2>
+                  <code className="output" dir="ltr">
+                    {rebuiltHref}
+                  </code>
+                  <div className="actions">
+                    <Copy common={common} text={rebuiltHref} />
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         )}
       </div>

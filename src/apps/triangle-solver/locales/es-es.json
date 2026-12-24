@@ -1,8 +1,8 @@
 {
   "name": "Calculadora de triángulos",
-  "title": "Calculadora de triángulos: resolver LLL, LAL, ALA y AAL con área",
+  "title": "Calculadora de triángulos LLL, LAL, ALA y AAL con área",
   "summary": "Resuelve cualquier triángulo a partir de lados y ángulos con los teoremas del seno y del coseno y la fórmula de Herón.",
-  "description": "Halla los lados y ángulos que faltan de un triángulo, además del área, el perímetro, las alturas, el inradio, el circunradio y su tipo, con un dibujo a escala.",
+  "description": "Halla los lados y ángulos que faltan de un triángulo, además de área, perímetro, alturas, inradio, circunradio y tipo, con un dibujo a escala.",
   "keywords": "resolver triángulos, calculadora de triángulos, calcular ángulos de un triángulo, calcular lado, teorema del coseno, teorema del seno, área de un triángulo, fórmula de Herón",
   "steps": [
     "Elige el caso (LLL, LAL, ALA o AAL) que coincida con los tres datos que conoces.",

@@ -80,6 +80,23 @@ export function parseUrlString(raw: string): ParsedUrl | null {
   }
 }
 
+/**
+ * True when a query key or value cannot be percent-decoded. URLSearchParams does not throw for
+ * these: it silently substitutes U+FFFD or keeps the stray %, so a rebuilt URL would differ.
+ */
+export function hasMalformedQuery(raw: string): boolean {
+  const parsed = parseUrlString(raw);
+  if (!parsed) return false;
+  try {
+    for (const part of parsed.search.slice(1).split(/[&=]/)) {
+      decodeURIComponent(part);
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 export function buildQueryString(params: QueryParam[]): string {
   const pairs: string[] = [];
   for (const param of params) {

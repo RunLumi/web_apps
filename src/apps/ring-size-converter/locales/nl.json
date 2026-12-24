@@ -1,0 +1,63 @@
+{
+  "name": "Ringmaat omrekenen",
+  "title": "Ringmaat omrekenen: tabel voor US, UK, EU en Japan",
+  "summary": "Zet de binnendiameter van een ring of de omtrek van je vinger om in US-, UK-, EU/ISO- en JP/CN-ringmaten.",
+  "description": "Vind je ringmaat (US, UK/AU, EU/ISO, Japan/China) via binnendiameter of vingeromtrek in mm, met tips voor een papierstrookje en een volledige maattabel.",
+  "keywords": "ringmaat omrekenen ringmaten tabel binnendiameter omtrek vinger ringmaat meten US UK EU ISO JP welke ringmaat heb ik mm",
+  "steps": [
+    "Kies of je wilt zoeken op binnendiameter van de ring (mm), omtrek van je vinger (mm) of US-maat.",
+    "Voer je meting in millimeters in (diameter 13,9–22,4 mm of omtrek 43,5–70,4 mm) of kies een US-maat.",
+    "Lees de dichtstbijzijnde US-, UK-, EU/ISO- en Japan/China-maat af, controleer de gemarkeerde rij in de tabel en kopieer het overzicht."
+  ],
+  "example": "Een ring met een binnendiameter van 17,3 mm komt overeen met een omtrek van 54,4 mm en is US 7, UK N 1/2, EU 54 en JP 14.",
+  "faqs": [
+    {
+      "q": "Hoe meet ik mijn ringmaat nauwkeurig met een strookje papier of een ring die ik al heb?",
+      "a": "Wikkel voor je vinger een niet-rekbaar strookje papier van 5 mm breed strak om de basis, markeer waar het overlapt en meet de lengte in millimeters: dat is de omtrek. Leg een bestaande ring plat op een liniaal en meet de diameter van binnenrand tot binnenrand, zonder het metaal mee te rekenen."
+    },
+    {
+      "q": "Waarom kan ik beter niet vertrouwen op niet-gekalibreerde ringmaatcirkels op een scherm of print?",
+      "a": "Schermen en printers gebruiken verschillende DPI- en zoominstellingen, dus een cirkel op het scherm komt mogelijk niet overeen met echte millimeters, tenzij je hem kalibreert met een echte liniaal of bankpas. Direct meten met een millimeterliniaal voorkomt schaalfouten."
+    },
+    {
+      "q": "Wat als mijn meting tussen twee maten in valt?",
+      "a": "De dikte van je vinger verandert met de temperatuur, je vochtbalans en het moment van de dag, en brede ringen (6 mm of meer) zitten strakker dan smalle. Meet aan het eind van de dag bij kamertemperatuur, controleer of de ring over je knokkel gaat en neem bij een brede ring een halve maat groter."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Meting en zoekwijze",
+    "modeLabel": "Zoekwijze",
+    "modeDiameter": "Op binnendiameter (mm)",
+    "modeCircumference": "Op binnenomtrek (mm)",
+    "modeUs": "Op US-maat",
+    "diameterLabel": "Binnendiameter (mm)",
+    "circumferenceLabel": "Binnenomtrek (mm)",
+    "usSelectLabel": "Ringmaat VS / Canada",
+    "sizingNoteHeading": "Korte tip over meten en kalibreren",
+    "sizingNotePaper": "Meet de binnendiameter van een bestaande ring van rand tot rand met een millimeterliniaal, of wikkel een strookje papier strak om je vinger en meet de gemarkeerde lengte in mm.",
+    "sizingNoteDpi": "Scherm-DPI en printerschaling verschillen per apparaat. Controleer maten altijd met een echte millimeterliniaal in plaats van te gokken op een niet-gekalibreerd scherm.",
+    "errorDiameter": "Voer een binnendiameter in tussen 13,9 en 22,4 mm.",
+    "errorCircumference": "Voer een binnenomtrek in tussen 43,5 en 70,4 mm.",
+    "errorUs": "Kies een geldige US-ringmaat tussen 3 en 13.",
+    "resultHeading": "Dichtstbijzijnde internationale ringmaat",
+    "noMatchPrompt": "Voer links een geldige meting in om de dichtstbijzijnde internationale ringmaat te markeren.",
+    "measuredCalcLabel": "Berekend uit je invoer (diameter / omtrek)",
+    "labelDiameter": "Binnendiameter",
+    "labelCircumference": "Binnenomtrek",
+    "labelUs": "VS / Canada",
+    "labelUk": "VK / Australië",
+    "labelEu": "EU / ISO",
+    "labelJp": "Japan / China",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "Internationale ringmatentabel (US 3–13)",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "Diameter (mm)",
+    "colCircumference": "Omtrek (mm)"
+  }
+}

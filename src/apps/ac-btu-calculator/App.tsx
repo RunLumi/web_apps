@@ -4,6 +4,7 @@ import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   calculateBtu,
+  convertDimension,
   DEFAULT_BTU_INPUT,
   MAX_CEILING_HEIGHT,
   MAX_DIMENSION,
@@ -41,13 +42,6 @@ function toFormState(input: BtuInput): FormState {
 
 function parseField(raw: string): number {
   return raw.trim() === '' ? Number.NaN : Number(raw);
-}
-
-function convertDimension(raw: string, factor: number): string {
-  const num = parseField(raw);
-  if (!Number.isFinite(num) || num <= 0) return raw;
-  const converted = Math.round(num * factor * 100) / 100;
-  return String(converted > 0 ? converted : num * factor);
 }
 
 function toBtuInput(form: FormState): BtuInput {

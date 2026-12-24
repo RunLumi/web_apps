@@ -1,0 +1,76 @@
+{
+  "name": "삼각형 계산기",
+  "title": "삼각형 계산기 - 변의 길이, 각도, 넓이 구하기",
+  "summary": "변과 각도를 입력하면 사인법칙, 코사인법칙, 헤론의 공식으로 어떤 삼각형이든 계산합니다.",
+  "description": "세 값만 입력하면 삼각형의 나머지 변과 각도, 넓이, 둘레, 높이, 내접원·외접원 반지름과 종류를 비율에 맞는 그림과 함께 구합니다.",
+  "keywords": "삼각형 계산기, 삼각형 변의 길이 구하기, 삼각형 각도 계산, 삼각형 넓이, 코사인법칙, 사인법칙, 헤론의 공식, 내접원 외접원 반지름",
+  "steps": [
+    "알고 있는 세 값에 맞는 풀이 방식(SSS, SAS, ASA, AAS)을 선택합니다.",
+    "변의 길이(최대 10,000,000)와 도 단위 각도(0°보다 크고 180°보다 작게)를 입력하거나 예시를 선택합니다.",
+    "넓이, 그림, 각도, 높이, 반지름, 삼각형 종류를 확인하고 결과를 복사합니다."
+  ],
+  "example": "SSS에서 a = 3, b = 4, c = 5이면 코사인법칙으로 각 A = 36.87°, B = 53.13°, C = 90°를 얻습니다. 반둘레 s = 6을 헤론의 공식에 넣으면 넓이는 6이고, 둘레는 12, 높이는 ha = 4, hb = 3, hc = 2.4, 내접원 반지름은 r = 1, 외접원 반지름은 R = 2.5입니다(직각 부등변삼각형).",
+  "faqs": [
+    {
+      "q": "어떤 조건의 삼각형을 계산할 수 있나요?",
+      "a": "SSS(세 변), SAS(두 변과 그 끼인각 C), ASA(두 각과 그 사이의 변 c), AAS(두 각과 끼이지 않은 변 a)를 지원합니다. 모든 각도는 도(°) 단위입니다."
+    },
+    {
+      "q": "넓이, 내접원 반지름, 외접원 반지름은 어떻게 계산하나요?",
+      "a": "SSS는 헤론의 공식 √(s(s−a)(s−b)(s−c))으로, SAS, ASA, AAS는 ½ab·sin(C)로 넓이를 구합니다. 내접원 반지름은 r = 넓이 / s, 외접원 반지름은 R = (a·b·c) / (4·넓이), 각 높이는 h = 2·넓이 / 변입니다."
+    },
+    {
+      "q": "삼각형이 성립하지 않는다는 메시지는 왜 나오나요?",
+      "a": "SSS에서는 어느 두 변의 합이든 나머지 한 변보다 커야 합니다(삼각형의 성립 조건). ASA와 AAS에서는 두 각의 합이 180°보다 작아야 합니다. 모든 변은 양수이고 10,000,000 이하여야 합니다."
+    }
+  ],
+  "ui": {
+    "modeLabel": "풀이 방식",
+    "modeSss": "SSS",
+    "modeSas": "SAS",
+    "modeAsa": "ASA",
+    "modeAas": "AAS",
+    "modeSssDesc": "세 변 (a, b, c)",
+    "modeSasDesc": "두 변과 끼인각 (a, ∠C, b)",
+    "modeAsaDesc": "두 각과 사이의 변 (∠A, c, ∠B)",
+    "modeAasDesc": "두 각과 마주 보는 변 (∠A, ∠B, a)",
+    "presetsLabel": "빠른 예시",
+    "preset345": "3-4-5",
+    "preset555": "5-5-5",
+    "preset556": "5-5-6",
+    "inputsHeading": "알고 있는 값",
+    "sideA": "변 a",
+    "sideB": "변 b",
+    "sideC": "변 c",
+    "angleA": "각 A (°)",
+    "angleB": "각 B (°)",
+    "angleC": "각 C (°)",
+    "sideHint": "양수, 최대 10,000,000",
+    "angleHint": "0보다 크고 180보다 작은 각도",
+    "resultHeading": "계산 결과",
+    "areaLabel": "넓이",
+    "diagramLabel": "삼각형 미리보기",
+    "diagramAlt": "변 a={a}, b={b}, c={c}, 각 A={angleA}°, B={angleB}°, C={angleC}°인 삼각형을 비율에 맞게 그린 그림",
+    "perimeterLabel": "둘레 (P)",
+    "semiperimeterLabel": "반둘레 (s)",
+    "heightALabel": "변 a에 대한 높이 (ha)",
+    "heightBLabel": "변 b에 대한 높이 (hb)",
+    "heightCLabel": "변 c에 대한 높이 (hc)",
+    "inradiusLabel": "내접원 반지름 (r)",
+    "circumradiusLabel": "외접원 반지름 (R)",
+    "classificationLabel": "삼각형 종류",
+    "classificationPattern": "{angleType} {sideType}삼각형",
+    "sideEquilateral": "정",
+    "sideIsosceles": "이등변",
+    "sideScalene": "부등변",
+    "angleAcute": "예각",
+    "angleRight": "직각",
+    "angleObtuse": "둔각",
+    "errorInvalidNumber": "세 칸 모두에 올바른 양수를 입력하세요.",
+    "errorBounds": "변은 0보다 크고 10,000,000 이하, 각도는 0°보다 크고 180°보다 작아야 합니다.",
+    "errorTriangleInequality": "삼각형이 성립하지 않습니다. 두 변의 합은 나머지 한 변보다 커야 합니다.",
+    "errorAngleSum": "삼각형이 성립하지 않습니다. 각 A와 각 B의 합은 180°보다 작아야 합니다.",
+    "errorInvalidTriangle": "이 값으로는 삼각형을 만들 수 없습니다.",
+    "summaryTitle": "삼각형 계산 결과"
+  }
+}

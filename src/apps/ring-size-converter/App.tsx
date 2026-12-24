@@ -8,15 +8,15 @@ import {
   MIN_CIRCUMFERENCE_MM,
   MIN_DIAMETER_MM,
   RING_SIZES,
+  DEFAULT_US_SIZE,
   circumferenceToDiameter,
   diameterToCircumference,
-  findByUsSize,
-  findClosestByCircumference,
-  findClosestByDiameter,
-  type RingSizeEntry,
+  matchForMode,
+  measurementText,
+  parseMeasurement,
+  type LookupMode,
+  type Measurement,
 } from './ring';
-
-type LookupMode = 'diameter' | 'circumference' | 'us';
 
 function formatDecimal(lang: AppProps['lang'], value: number, digits = 1): string {
   return formatNumber(lang, value, {
@@ -31,31 +31,9 @@ function formatUsValue(lang: AppProps['lang'], us: number): string {
 
 export default function App({ lang, ui, common }: AppProps) {
   const [mode, setMode] = useState<LookupMode>('diameter');
-  const [diameterInput, setDiameterInput] = useState('17.3');
-  const [circumferenceInput, setCircumferenceInput] = useState('54.4');
-  const [usInput, setUsInput] = useState(7);
+  const [source, setSource] = useState<Measurement>({ kind: 'diameter', text: '17.3' });
 
-  const parsedDiameter = diameterInput.trim() === '' ? Number.NaN : Number(diameterInput);
-  const parsedCircumference =
-    circumferenceInput.trim() === '' ? Number.NaN : Number(circumferenceInput);
-
-  let matched: RingSizeEntry | null = null;
-  if (mode === 'diameter') {
-    matched = findClosestByDiameter(parsedDiameter);
-  } else if (mode === 'circumference') {
-    matched = findClosestByCircumference(parsedCircumference);
-  } else {
-    matched = findByUsSize(usInput);
-  }
-
-  const handleModeChange = (nextMode: LookupMode) => {
-    if (matched) {
-      setDiameterInput(matched.insideDiameterMm.toFixed(1));
-      setCircumferenceInput(matched.circumferenceMm.toFixed(1));
-      setUsInput(matched.us);
-    }
-    setMode(nextMode);
-  };
+  const matched = matchForMode(source, mode);
 
   const errorMessage =
     matched !== null
@@ -84,11 +62,11 @@ export default function App({ lang, ui, common }: AppProps) {
     : '';
 
   const measuredPairText =
-    matched && mode === 'diameter'
-      ? `${formatDecimal(lang, parsedDiameter, 2)} ${ui.unitMm} / ${formatDecimal(lang, diameterToCircumference(parsedDiameter), 1)} ${ui.unitMm}`
-      : matched && mode === 'circumference'
-        ? `${formatDecimal(lang, circumferenceToDiameter(parsedCircumference), 2)} ${ui.unitMm} / ${formatDecimal(lang, parsedCircumference, 1)} ${ui.unitMm}`
-        : '';
+    !matched || mode === 'us' || source.kind === 'us'
+      ? ''
+      : source.kind === 'diameter'
+        ? `${formatDecimal(lang, parseMeasurement(source.text), 2)} ${ui.unitMm} / ${formatDecimal(lang, diameterToCircumference(parseMeasurement(source.text)), 1)} ${ui.unitMm}`
+        : `${formatDecimal(lang, circumferenceToDiameter(parseMeasurement(source.text)), 2)} ${ui.unitMm} / ${formatDecimal(lang, parseMeasurement(source.text), 1)} ${ui.unitMm}`;
 
   return (
     <div className="split">
@@ -96,7 +74,7 @@ export default function App({ lang, ui, common }: AppProps) {
         <h2>{ui.inputHeading}</h2>
         <label>
           {ui.modeLabel}
-          <select value={mode} onChange={(e) => handleModeChange(e.target.value as LookupMode)}>
+          <select value={mode} onChange={(e) => setMode(e.target.value as LookupMode)}>
             <option value="diameter">{ui.modeDiameter}</option>
             <option value="circumference">{ui.modeCircumference}</option>
             <option value="us">{ui.modeUs}</option>
@@ -111,8 +89,8 @@ export default function App({ lang, ui, common }: AppProps) {
               min={MIN_DIAMETER_MM}
               max={MAX_DIAMETER_MM}
               step="0.1"
-              value={diameterInput}
-              onChange={(e) => setDiameterInput(e.target.value)}
+              value={measurementText(source, 'diameter')}
+              onChange={(e) => setSource({ kind: 'diameter', text: e.target.value })}
             />
           </label>
         )}
@@ -125,8 +103,8 @@ export default function App({ lang, ui, common }: AppProps) {
               min={MIN_CIRCUMFERENCE_MM}
               max={MAX_CIRCUMFERENCE_MM}
               step="0.1"
-              value={circumferenceInput}
-              onChange={(e) => setCircumferenceInput(e.target.value)}
+              value={measurementText(source, 'circumference')}
+              onChange={(e) => setSource({ kind: 'circumference', text: e.target.value })}
             />
           </label>
         )}
@@ -134,7 +112,10 @@ export default function App({ lang, ui, common }: AppProps) {
         {mode === 'us' && (
           <label>
             {ui.usSelectLabel}
-            <select value={usInput} onChange={(e) => setUsInput(Number(e.target.value))}>
+            <select
+              value={matched?.us ?? DEFAULT_US_SIZE}
+              onChange={(e) => setSource({ kind: 'us', us: Number(e.target.value) })}
+            >
               {RING_SIZES.map((entry) => (
                 <option key={entry.us} value={entry.us}>
                   {ui.shortUs} {formatUsValue(lang, entry.us)} ({formatDecimal(lang, entry.insideDiameterMm, 1)}{' '}

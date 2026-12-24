@@ -1,0 +1,76 @@
+{
+  "name": "Driehoek berekenen",
+  "title": "Driehoek berekenen: zijden, hoeken en oppervlakte",
+  "summary": "Los elke driehoek op uit zijden en hoeken met de sinusregel, de cosinusregel en de formule van Heron.",
+  "description": "Vul drie gegevens in en bereken zijden, hoeken, oppervlakte, omtrek, hoogtes, stralen en soort driehoek, met schaaltekening.",
+  "keywords": "driehoek berekenen, zijde driehoek berekenen, hoek berekenen driehoek, oppervlakte driehoek, cosinusregel, sinusregel, formule van heron, zzz zhz hzh zhh",
+  "steps": [
+    "Kies de methode (ZZZ, ZHZ, HZH of ZHH) die past bij de drie gegevens die je kent.",
+    "Voer de zijden in (tot 10.000.000) en de hoeken in graden (tussen 0° en 180°), of kies een voorbeeld.",
+    "Bekijk de oppervlakte, de tekening, de hoeken, hoogtes, stralen en het soort driehoek en kopieer de samenvatting."
+  ],
+  "example": "Bij ZZZ met a = 3, b = 4 en c = 5 geeft de cosinusregel de hoeken A = 36,87°, B = 53,13° en C = 90°. Met de halve omtrek s = 6 levert de formule van Heron oppervlakte 6; de omtrek is 12, de hoogtes zijn ha = 4, hb = 3 en hc = 2,4, de straal van de ingeschreven cirkel is r = 1 en die van de omgeschreven cirkel R = 2,5 (rechthoekige, ongelijkzijdige driehoek).",
+  "faqs": [
+    {
+      "q": "Welke gevallen kan deze rekenhulp oplossen?",
+      "a": "ZZZ (drie zijden), ZHZ (twee zijden en de ingesloten hoek C), HZH (twee hoeken en de ingesloten zijde c) en ZHH (twee hoeken en een niet-ingesloten zijde a). Alle hoeken zijn in graden."
+    },
+    {
+      "q": "Hoe worden de oppervlakte en de stralen van de in- en omgeschreven cirkel berekend?",
+      "a": "Bij ZZZ volgt de oppervlakte uit de formule van Heron √(s(s−a)(s−b)(s−c)). Bij ZHZ, HZH en ZHH geldt ½ab·sin(C). Daaruit volgen de straal van de ingeschreven cirkel r = O / s, die van de omgeschreven cirkel R = (a·b·c) / (4·O) en elke hoogte h = 2·O / zijde, waarbij O de oppervlakte is."
+    },
+    {
+      "q": "Waarom krijg ik een melding dat de driehoek ongeldig is?",
+      "a": "Bij ZZZ moeten twee zijden samen altijd langer zijn dan de derde (driehoeksongelijkheid). Bij HZH en ZHH moet de som van de twee hoeken kleiner zijn dan 180°. Alle zijden moeten positief zijn en hoogstens 10.000.000."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Methode",
+    "modeSss": "ZZZ",
+    "modeSas": "ZHZ",
+    "modeAsa": "HZH",
+    "modeAas": "ZHH",
+    "modeSssDesc": "Drie zijden (a, b, c)",
+    "modeSasDesc": "Twee zijden en ingesloten hoek (a, ∠C, b)",
+    "modeAsaDesc": "Twee hoeken en ingesloten zijde (∠A, c, ∠B)",
+    "modeAasDesc": "Twee hoeken en overstaande zijde (∠A, ∠B, a)",
+    "presetsLabel": "Voorbeelden",
+    "preset345": "3-4-5",
+    "preset555": "5-5-5",
+    "preset556": "5-5-6",
+    "inputsHeading": "Bekende waarden",
+    "sideA": "Zijde a",
+    "sideB": "Zijde b",
+    "sideC": "Zijde c",
+    "angleA": "Hoek A (°)",
+    "angleB": "Hoek B (°)",
+    "angleC": "Hoek C (°)",
+    "sideHint": "Positief getal, hoogstens 10.000.000",
+    "angleHint": "Graden, groter dan 0 en kleiner dan 180",
+    "resultHeading": "Oplossing",
+    "areaLabel": "Oppervlakte",
+    "diagramLabel": "Tekening van de driehoek",
+    "diagramAlt": "Schaaltekening van een driehoek met zijden a={a}, b={b}, c={c} en hoeken A={angleA}°, B={angleB}°, C={angleC}°",
+    "perimeterLabel": "Omtrek (P)",
+    "semiperimeterLabel": "Halve omtrek (s)",
+    "heightALabel": "Hoogte op zijde a (ha)",
+    "heightBLabel": "Hoogte op zijde b (hb)",
+    "heightCLabel": "Hoogte op zijde c (hc)",
+    "inradiusLabel": "Straal ingeschreven cirkel (r)",
+    "circumradiusLabel": "Straal omgeschreven cirkel (R)",
+    "classificationLabel": "Soort driehoek",
+    "classificationPattern": "{angleType}, {sideType} driehoek",
+    "sideEquilateral": "gelijkzijdige",
+    "sideIsosceles": "gelijkbenige",
+    "sideScalene": "ongelijkzijdige",
+    "angleAcute": "Scherphoekige",
+    "angleRight": "Rechthoekige",
+    "angleObtuse": "Stomphoekige",
+    "errorInvalidNumber": "Voer in alle drie de velden een geldig positief getal in.",
+    "errorBounds": "Zijden moeten groter dan 0 en hoogstens 10.000.000 zijn, hoeken groter dan 0° en kleiner dan 180°.",
+    "errorTriangleInequality": "Ongeldige driehoek: twee zijden samen moeten langer zijn dan de derde zijde.",
+    "errorAngleSum": "Ongeldige driehoek: hoek A en hoek B moeten samen kleiner zijn dan 180°.",
+    "errorInvalidTriangle": "Met deze waarden kan geen geldige driehoek worden gevormd.",
+    "summaryTitle": "Oplossing van de driehoek"
+  }
+}

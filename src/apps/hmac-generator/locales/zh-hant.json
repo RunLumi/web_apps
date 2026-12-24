@@ -1,0 +1,59 @@
+{
+  "name": "HMAC 簽章產生與驗證工具",
+  "title": "HMAC 線上產生器：SHA-256、SHA-512 簽章驗證",
+  "summary": "透過 Web Crypto 在瀏覽器中產生及驗證 Hex、Base64 或 Base64URL 格式的 HMAC 簽章。",
+  "description": "線上計算並比對 Webhook 與 API 的 HMAC-SHA256、SHA-512、SHA-384、舊版 SHA-1 簽章。您的金鑰和訊息不會被傳送或儲存。",
+  "keywords": "hmac 產生器 hmac 驗證 hmac sha256 線上計算 sha512 webhook 簽章驗證 金鑰 web crypto",
+  "steps": [
+    "輸入或貼上訊息內容（最多 1,000,000 個 UTF-8 位元組）與金鑰（金鑰預設隱藏，且不會儲存）。",
+    "選擇雜湊演算法（SHA-256、SHA-512、SHA-384 或舊版 SHA-1）與輸出編碼（Hex、Base64 或 Base64URL）。",
+    "複製算出的 HMAC 簽章，或貼上預期的簽章，以固定時間比對兩者是否相符。"
+  ],
+  "example": "使用標準測試向量：訊息「The quick brown fox jumps over the lazy dog」、金鑰「key」、演算法 SHA-256、格式 Hex，結果為 f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8（64 個十六進位字元）。",
+  "faqs": [
+    {
+      "q": "什麼是 HMAC？如何用它驗證 Webhook？",
+      "a": "HMAC（雜湊訊息鑑別碼）結合 SHA-256 等密碼學雜湊函式與雙方共用的金鑰。API 與 Webhook 服務商以金鑰簽署請求內容，接收端重新計算簽章，即可確認訊息的來源與完整性。"
+    },
+    {
+      "q": "我的金鑰和訊息內容會被儲存或傳送到任何地方嗎？",
+      "a": "不會。簽章只在記憶體中以瀏覽器內建的 Web Crypto API（crypto.subtle）計算。金鑰和訊息都不會寫入網址、localStorage 或 Cookie，也不會透過網路傳輸。"
+    },
+    {
+      "q": "應該使用哪種演算法和格式？為什麼 SHA-1 標示為舊版？",
+      "a": "新式 API 與 Webhook 請使用 SHA-256 或 SHA-512：X-Hub-Signature-256、Slack 和 Stripe 簽章用 Hex，Shopify Webhook 用 Base64，JWT 用 Base64URL。SHA-1 僅供驗證舊系統，不建議用於新的整合。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "輸入與設定",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "messageLabel": "訊息／內容",
+    "messagePlaceholder": "貼上 Webhook 內容、API 字串或訊息…",
+    "secretLabel": "金鑰",
+    "secretPlaceholder": "輸入您的 HMAC 金鑰…",
+    "showSecret": "顯示",
+    "hideSecret": "隱藏",
+    "algorithmLabel": "雜湊演算法",
+    "algoSha256": "SHA-256（建議）",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1（舊版／已淘汰）",
+    "sha1Warning": "SHA-1 已不建議用於新的安全整合；除非要驗證舊系統，否則請使用 SHA-256 或 SHA-512。",
+    "formatLabel": "輸出格式",
+    "formatHex": "Hex（小寫）",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL（無填充）",
+    "verifyLabel": "與簽章比對（選填）",
+    "verifyPlaceholder": "貼上要比對的預期簽章…",
+    "outputHeading": "HMAC 簽章",
+    "verifyMatch": "簽章相符（已通過固定時間比對）",
+    "verifyMismatch": "簽章不相符",
+    "errorEmptySecret": "請輸入金鑰以計算 HMAC 簽章。",
+    "errorLimit": "輸入超過上限（訊息最多 1,000,000 個 UTF-8 位元組，金鑰最多 65,536 位元組）。",
+    "errorUnsupported": "目前的瀏覽器環境無法使用 Web Crypto API（crypto.subtle）。",
+    "bitsUnit": "位元",
+    "charsUnit": "個字元",
+    "privacyNote": "透過 Web Crypto API 在瀏覽器中計算。金鑰和訊息絕不會經由網路傳送、儲存或加入網址。"
+  }
+}

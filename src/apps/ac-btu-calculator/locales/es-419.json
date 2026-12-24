@@ -1,0 +1,78 @@
+{
+  "name": "Calculadora de BTU para aire acondicionado",
+  "title": "Calculadora de BTU para aire acondicionado según el cuarto",
+  "summary": "Calcula los BTU que necesita tu aire acondicionado a partir de la guía de ENERGY STAR por superficie, ajustada por altura del techo, sol, personas, cocina y aislamiento.",
+  "description": "¿Cuántos BTU necesita tu cuarto? Ingresa las medidas en metros o pies y obtén BTU/h, el tamaño de equipo recomendado, kW, toneladas y HP aproximados.",
+  "keywords": "calculadora de btu aire acondicionado cuántos btu necesito por metro cuadrado toneladas minisplit hp tamaño del cuarto",
+  "steps": [
+    "Elige el sistema Imperial (ft) o Métrico (m) e ingresa el largo, el ancho, la altura del techo y la cantidad habitual de personas.",
+    "Selecciona la exposición al sol y el nivel de aislamiento de paredes y ventanas, y marca la opción de cocina si se cocina ahí con frecuencia.",
+    "Revisa el tamaño de equipo recomendado, compara los BTU/h exactos, kW, toneladas de refrigeración y HP, consulta el desglose de ajustes o copia el resumen."
+  ],
+  "example": "Para un cuarto de 15 ft × 20 ft (300 ft² / 27.9 m²) con techo estándar de 8 ft, sol promedio, 2 personas, sin ser cocina y con aislamiento promedio: la capacidad base de ENERGY STAR es de 7,000 BTU/h con 0 BTU de ajustes, así que la carga exacta es de 7,000 BTU/h (2.05 kW, 0.58 toneladas, ~0.78 HP). Al redondear hacia arriba al equipo estándar más cercano, se recomienda un aire acondicionado de 8,000 BTU/h.",
+  "faqs": [
+    {
+      "q": "¿Por qué conviene redondear al tamaño estándar superior?",
+      "a": "Los fabricantes producen equipos residenciales en capacidades fijas, como 6,000, 8,000, 9,000, 12,000 y 18,000 BTU/h. Redondear un poco hacia arriba permite que el equipo enfríe bien en los días más calurosos sin trabajar sin parar, y a la vez evita un sobredimensionamiento excesivo que puede dejar el cuarto húmedo."
+    },
+    {
+      "q": "¿Cómo se relacionan los BTU/h, los kW, las toneladas y los HP?",
+      "a": "1 kW de enfriamiento equivale a 3,412.14 BTU/h y 1 tonelada de refrigeración a 12,000 BTU/h. En muchos mercados los equipos residenciales también se venden por HP, donde 1 HP se aproxima a 9,000 BTU/h (así, 1.5 HP ≈ 12,000–13,500 BTU/h y 2 HP ≈ 18,000 BTU/h)."
+    },
+    {
+      "q": "¿Por qué una cocina necesita 4,000 BTU/h adicionales?",
+      "a": "Los hornos, las estufas, los refrigeradores y los lavavajillas liberan calor y humedad de forma constante, algo que no ocurre en una recámara o una sala comunes. Siguiendo la guía de ENERGY STAR, sumar 4,000 BTU/h mantiene la cocina cómoda mientras se cocina."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Datos del cuarto",
+    "unitsLabel": "Sistema de unidades",
+    "unitsImperial": "Imperial (ft)",
+    "unitsMetric": "Métrico (m)",
+    "lengthLabel": "Largo del cuarto",
+    "widthLabel": "Ancho del cuarto",
+    "ceilingHeightLabel": "Altura del techo",
+    "occupantsLabel": "Personas",
+    "sunLabel": "Exposición al sol",
+    "sunShaded": "Mucha sombra (-10%)",
+    "sunAverage": "Sol promedio (0%)",
+    "sunSunny": "Muy soleado (+10%)",
+    "insulationLabel": "Calidad del aislamiento",
+    "insulationGood": "Buen aislamiento (-5%)",
+    "insulationAverage": "Aislamiento promedio (0%)",
+    "insulationPoor": "Aislamiento deficiente (+15%)",
+    "kitchenLabel": "El cuarto es una cocina (+4,000 BTU)",
+    "resetDefaults": "Restablecer valores",
+    "resultsHeading": "Estimación de capacidad",
+    "recommendedLabel": "Aire acondicionado recomendado",
+    "standardSizeNote": "Redondeado hacia arriba a la capacidad estándar más cercana",
+    "roomAreaLabel": "Superficie del cuarto",
+    "exactBtuLabel": "Carga calculada",
+    "kwCoolingLabel": "Potencia de enfriamiento (kW)",
+    "tonsCoolingLabel": "Toneladas de refrigeración",
+    "hpApproxLabel": "HP aproximados",
+    "breakdownHeading": "Desglose de ajustes en BTU",
+    "colFactor": "Factor",
+    "colAdjustment": "Efecto en BTU",
+    "rowBaseBtu": "Capacidad base (superficie)",
+    "rowHeightAdj": "Ajuste por altura del techo",
+    "rowSunAdj": "Ajuste por exposición al sol",
+    "rowOccupantsAdj": "Personas adicionales (más de 2)",
+    "rowKitchenAdj": "Calor de la cocina",
+    "rowInsulationAdj": "Ajuste por aislamiento",
+    "rowTotalBtu": "Carga total calculada",
+    "rowRecommendedBtu": "Equipo estándar más cercano",
+    "ceilingNoteStandard": "Estándar (≤ 8 ft / 2.44 m)",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "ft²",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "toneladas",
+    "unitHp": "HP",
+    "summaryTitle": "Resumen de BTU del aire acondicionado",
+    "copySummaryLabel": "Copiar resumen",
+    "errorInvalid": "Ingresa medidas positivas válidas (largo y ancho de hasta 1,000, altura del techo de hasta 100) y una cantidad entera de personas entre 1 y 500."
+  }
+}

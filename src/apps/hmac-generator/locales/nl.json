@@ -1,0 +1,59 @@
+{
+  "name": "HMAC-handtekeninggenerator en -controle",
+  "title": "HMAC-generator SHA-256: handtekening maken en controleren",
+  "summary": "Genereer en controleer HMAC-handtekeningen in Hex, Base64 of Base64URL lokaal in je browser met Web Crypto.",
+  "description": "Bereken en controleer HMAC SHA-256, SHA-512, SHA-384 en oud SHA-1 voor webhooks en API’s. Je sleutel en bericht worden nooit verzonden of opgeslagen.",
+  "keywords": "hmac generator online hmac controleren sha256 sha512 hmac berekenen webhook handtekening verifiëren geheime sleutel web crypto",
+  "steps": [
+    "Typ of plak je bericht of payload (maximaal 1.000.000 UTF-8-bytes) en geheime sleutel (standaard verborgen en nooit opgeslagen).",
+    "Kies het hashalgoritme (SHA-256, SHA-512, SHA-384 of het verouderde SHA-1) en de uitvoercodering (Hex, Base64 of Base64URL).",
+    "Kopieer de berekende HMAC-handtekening, of plak een verwachte handtekening om die in constante tijd te vergelijken."
+  ],
+  "example": "Met de standaardtestvector (het bericht \"The quick brown fox jumps over the lazy dog\" de geheime sleutel \"key\", het algoritme SHA-256 en de notatie Hex) krijg je f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 hexadecimale tekens).",
+  "faqs": [
+    {
+      "q": "Wat is HMAC en hoe gebruik je het om webhooks te controleren?",
+      "a": "HMAC (Hash-based Message Authentication Code) combineert een cryptografische hashfunctie zoals SHA-256 met een gedeelde geheime sleutel. API’s en webhookaanbieders ondertekenen de payload met die sleutel, zodat de ontvanger de handtekening opnieuw kan berekenen en zowel de echtheid als de integriteit kan bevestigen."
+    },
+    {
+      "q": "Worden mijn geheime sleutel en payload ergens opgeslagen of verzonden?",
+      "a": "Nee. Handtekeningen worden uitsluitend in het geheugen berekend met de ingebouwde Web Crypto API van de browser (crypto.subtle). De geheime sleutel en het bericht worden niet in URL’s, localStorage of cookies geschreven en niet over het netwerk verzonden."
+    },
+    {
+      "q": "Welk algoritme en welke notatie moet ik gebruiken, en waarom is SHA-1 als verouderd gemarkeerd?",
+      "a": "Gebruik SHA-256 of SHA-512 voor moderne API’s en webhooks, met Hex voor X-Hub-Signature-256 en handtekeningen van Slack en Stripe, Base64 voor Shopify-webhooks en Base64URL voor JWT’s. SHA-1 is er alleen om oudere systemen te controleren en wordt afgeraden voor nieuwe integraties."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Invoer en instellingen",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "messageLabel": "Bericht / payload",
+    "messagePlaceholder": "Plak een webhookpayload, API-string of bericht…",
+    "secretLabel": "Geheime sleutel",
+    "secretPlaceholder": "Voer je geheime HMAC-sleutel in…",
+    "showSecret": "Tonen",
+    "hideSecret": "Verbergen",
+    "algorithmLabel": "Hashalgoritme",
+    "algoSha256": "SHA-256 (aanbevolen)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (oud / afgeraden)",
+    "sha1Warning": "SHA-1 wordt afgeraden voor nieuwe beveiligingsintegraties; kies SHA-256 of SHA-512, tenzij je oudere systemen controleert.",
+    "formatLabel": "Uitvoernotatie",
+    "formatHex": "Hex (kleine letters)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (zonder opvulling)",
+    "verifyLabel": "Vergelijken met handtekening (optioneel)",
+    "verifyPlaceholder": "Plak de verwachte handtekening om te vergelijken…",
+    "outputHeading": "HMAC-handtekening",
+    "verifyMatch": "Handtekening komt overeen (in constante tijd gecontroleerd)",
+    "verifyMismatch": "Handtekening komt niet overeen",
+    "errorEmptySecret": "Voer een geheime sleutel in om de HMAC-handtekening te berekenen.",
+    "errorLimit": "De invoer is te groot (maximaal 1.000.000 UTF-8-bytes voor het bericht of 65.536 bytes voor de geheime sleutel).",
+    "errorUnsupported": "De Web Crypto API (crypto.subtle) is niet beschikbaar in deze browsercontext.",
+    "bitsUnit": "bits",
+    "charsUnit": "tekens",
+    "privacyNote": "Berekend in je browser met de Web Crypto API. Je sleutel en bericht worden nooit over het netwerk verzonden, opgeslagen of aan de URL toegevoegd."
+  }
+}

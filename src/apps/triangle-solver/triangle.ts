@@ -74,6 +74,11 @@ function isFlatWithinRounding(a: number, b: number, c: number): boolean {
   return z - (x - y) <= 4 * Number.EPSILON * x;
 }
 
+/** SSS sides that are too long, flat, or flat apart from rounding (0.1, 0.2, 0.3). */
+export function breaksTriangleInequality(a: number, b: number, c: number): boolean {
+  return a + b <= c || a + c <= b || b + c <= a || isFlatWithinRounding(a, b, c);
+}
+
 /** Kahan's rearrangement of Heron's formula, which stays accurate for needle-like triangles. */
 function areaFromSides(a: number, b: number, c: number): number {
   const [x, y, z] = [a, b, c].sort((m, n) => n - m);
@@ -180,8 +185,7 @@ export function solveTriangle(
     const b = v2;
     const c = v3;
     if (!isValidSide(a) || !isValidSide(b) || !isValidSide(c)) return null;
-    if (a + b <= c || a + c <= b || b + c <= a) return null;
-    if (isFlatWithinRounding(a, b, c)) return null;
+    if (breaksTriangleInequality(a, b, c)) return null;
 
     const area = areaFromSides(a, b, c);
     if (!isPositiveFinite(area)) return null;
@@ -268,7 +272,11 @@ export function formatTriangleNumber(value: number, maxDecimals = 4): string {
   if (Math.abs(value) >= 1e7 || (Math.abs(value) > 0 && Math.abs(value) < 1e-4)) {
     return value.toExponential(4);
   }
-  const factor = 10 ** maxDecimals;
+  // Values below 1 keep at least four significant digits, so 0.00015 does not show as 0.0002.
+  const size = Math.abs(value);
+  const decimals =
+    size > 0 && size < 1 ? Math.max(maxDecimals, 3 - Math.floor(Math.log10(size))) : maxDecimals;
+  const factor = 10 ** decimals;
   const rounded = Math.round(value * factor) / factor;
   const normalized = Object.is(rounded, -0) ? 0 : rounded;
   return normalized.toString();

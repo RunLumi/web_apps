@@ -1,13 +1,13 @@
 {
   "name": "Tính công suất điều hòa (BTU / HP)",
-  "title": "Tính công suất điều hòa BTU, HP (ngựa) & kW theo diện tích phòng",
+  "title": "Tính công suất điều hòa BTU, HP theo diện tích phòng",
   "summary": "Tính nhanh công suất máy lạnh theo chuẩn ENERGY STAR dựa trên diện tích, chiều cao trần, hướng nắng, số người, phòng bếp và độ cách nhiệt.",
-  "description": "Công cụ chọn công suất điều hòa treo tường, âm trần hoặc di động theo mét (m) hoặc feet (ft). Trả về chính xác mức BTU/h, cỡ máy tiêu chuẩn đề xuất, kW lạnh, tấn lạnh và số ngựa (HP) phổ biến tại Việt Nam.",
+  "description": "Chọn công suất máy lạnh theo diện tích phòng (m hoặc ft): BTU/h, cỡ máy tiêu chuẩn đề xuất, kW lạnh, tấn lạnh và số ngựa (HP).",
   "keywords": "tính công suất điều hòa tính btu máy lạnh chọn điều hòa theo diện tích phòng bao nhiêu ngựa hp quy đổi btu sang hp",
   "steps": [
     "Chọn hệ đơn vị Mét (m) hoặc Hệ Anh (ft), sau đó nhập chiều dài, chiều rộng, chiều cao trần và số người thường xuyên ở trong phòng.",
     "Chọn mức độ đón nắng và khả năng cách nhiệt của tường/kính, rồi đánh dấu ô phòng bếp nếu khu vực có nấu nướng thường xuyên.",
-    "Xem cỡ máy điều hòa tiêu chuẩn đề xuất, đối chiếu các đơn vị BTU/h, kW, tấn lạnh, HP (ngựa) và sao chép bảng phân tích chi tiết."
+    "Xem cỡ máy điều hòa tiêu chuẩn đề xuất, đối chiếu các đơn vị BTU/h, kW, tấn lạnh, HP (ngựa), xem bảng phân tích chi tiết các điều chỉnh hoặc sao chép phần tóm tắt."
   ],
   "example": "Với căn phòng 15 ft × 20 ft (300 sq ft / 27,9 m²), trần tiêu chuẩn 8 ft, nắng trung bình, 2 người sử dụng, không phải bếp và cách nhiệt trung bình: công suất nền theo chuẩn ENERGY STAR là 7.000 BTU/h, không phát sinh cộng trừ thêm nên tải lạnh tính toán đúng bằng 7.000 BTU/h (2,05 kW, 0,58 tấn lạnh, ~0,78 HP). Làm tròn lên cỡ máy thương mại gần nhất sẽ đề xuất điều hòa 8.000 BTU/h.",
   "faqs": [

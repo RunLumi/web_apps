@@ -2,12 +2,12 @@
   "name": "AC BTU Room Size Calculator",
   "title": "Air Conditioner BTU & Room Size Calculator (kW, Tons & HP)",
   "summary": "Calculate the ideal air conditioner BTU capacity for any room using ENERGY STAR floor area guidelines plus ceiling height, sun exposure, occupants, kitchen heat, and insulation.",
-  "description": "Size your window, mini-split, or portable air conditioner in seconds. Supports feet or meters and outputs exact BTU/h, recommended standard unit size, kW, cooling tons, and approximate horsepower (HP).",
+  "description": "Size a window, mini-split or portable air conditioner in seconds. Use feet or meters to get BTU/h, a standard unit size, kW, cooling tons and approx. HP.",
   "keywords": "ac btu calculator air conditioner room size energy star cooling capacity kw tons hp mini split window ac sizing",
   "steps": [
     "Choose Imperial (ft) or Metric (m) units and enter the room length, width, ceiling height, and typical number of occupants.",
     "Select the room sun exposure and wall/window insulation level, then check the kitchen option if cooking appliances run regularly.",
-    "Review the recommended standard AC size, compare exact BTU/h, kW, cooling tons, and HP, and inspect or copy the full adjustment breakdown."
+    "Review the recommended standard AC size, compare exact BTU/h, kW, cooling tons, and HP, and inspect the full adjustment breakdown or copy the summary."
   ],
   "example": "For a 15 ft × 20 ft room (300 sq ft / 27.9 m²) with an 8 ft standard ceiling, average sun exposure, 2 occupants, non-kitchen use, and average insulation: the ENERGY STAR base capacity is 7,000 BTU/h with 0 BTU in adjustments, so the exact load is 7,000 BTU/h (2.05 kW, 0.58 tons, ~0.78 HP). Rounding up to the nearest standard AC unit gives a recommended 8,000 BTU/h air conditioner.",
   "faqs": [

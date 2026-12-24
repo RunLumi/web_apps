@@ -1,8 +1,8 @@
 {
   "name": "HMAC Signature Generator & Verifier",
-  "title": "HMAC signature generator and verifier (SHA-256, SHA-512, SHA-384, SHA-1)",
+  "title": "HMAC signature generator and verifier (SHA-256, SHA-512)",
   "summary": "Generate and verify HMAC signatures in Hex, Base64, or Base64URL locally in your browser using Web Crypto.",
-  "description": "Compute and constant-time verify HMAC-SHA256, HMAC-SHA512, HMAC-SHA384, and legacy HMAC-SHA1 signatures for webhooks and APIs using your browser's Web Crypto API—your key and message are never sent or stored.",
+  "description": "Generate and verify HMAC signatures (SHA-256, SHA-512, SHA-384, legacy SHA-1) for webhooks and APIs. Your key and message are never sent or stored.",
   "keywords": "hmac generator hmac verifier sha256 sha512 webhook signature constant time compare web crypto",
   "steps": [
     "Enter or paste your message payload (up to 1,000,000 UTF-8 bytes) and secret key (kept masked by default and never saved).",
