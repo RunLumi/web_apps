@@ -1,0 +1,62 @@
+{
+  "name": "Da JSON a TypeScript e Zod",
+  "title": "Da JSON a TypeScript: interfacce, tipi e schemi Zod",
+  "summary": "Genera interfacce TypeScript, alias di tipo o schemi Zod puliti a partire da dati JSON di esempio.",
+  "description": "Converti JSON in interfacce, tipi TypeScript o schemi Zod, con campi opzionali e nullable, date ISO e nomi di chiave sicuri. Funziona nel browser.",
+  "keywords": "da json a typescript online convertire json in interfaccia typescript generatore schema zod codegen inferenza dei tipi opzionale nullable risposta api",
+  "steps": [
+    "Incolla dei dati JSON (fino a 500 KB) o carica uno degli esempi di API inclusi.",
+    "Scegli l’output Interface, Type o Zod, imposta il nome del tipo radice e attiva o disattiva export, readonly, annidamento inline, campi tutti opzionali o rilevamento delle date ISO-8601.",
+    "Controlla le statistiche dei tipi dedotti, poi copia il codice generato o scaricalo come file .ts."
+  ],
+  "example": "L’input {\"user\":\"An\",\"posts\":[{\"id\":1,\"summary\":\"Hi\",\"score\":5},{\"id\":2,\"score\":null}]} con nome radice Root produce un’interfaccia Post estratta con id: number, summary?: string (manca nell’elemento 2) e score: number | null (nullable tra gli elementi), oltre a Root con user: string e posts: Post[]. In modalità Zod, PostSchema usa z.string().optional() e z.number().nullable() e il codice termina con export type Root = z.infer<typeof RootSchema>;.",
+  "faqs": [
+    {
+      "q": "Come vengono dedotti i campi opzionali e nullable dagli array di oggetti?",
+      "a": "Il generatore esamina ogni elemento di un array e unisce le chiavi degli oggetti in un’unica struttura. Se una proprietà manca in almeno un elemento, diventa opzionale (? in TypeScript, .optional() in Zod). Se una proprietà ha valore null in un elemento qualsiasi, diventa nullable (| null in TypeScript, .nullable() in Zod)."
+    },
+    {
+      "q": "Quando conviene scegliere Interface, Type o Zod?",
+      "a": "Usa Interface per strutture di oggetti estendibili in progetti TypeScript, Type per alias concisi o per unioni e array di primo livello, e Zod quando ti serve anche la validazione a runtime di risposte API non affidabili, insieme ai tipi statici tramite z.infer."
+    },
+    {
+      "q": "Il mio JSON viene caricato da qualche parte?",
+      "a": "No. Il tuo JSON viene letto, analizzato e trasformato in codice nella scheda del browser. Non viene mai inviato a un server né salvato nella memoria del browser, quindi i dati di esempio delle tue API restano sul tuo dispositivo."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON in ingresso",
+    "inputPlaceholder": "Incolla qui un oggetto o un array JSON…",
+    "presetsLabel": "Esempi",
+    "presetUser": "Utente API",
+    "presetProducts": "Elenco prodotti",
+    "presetConfig": "Configurazione",
+    "formatJson": "Formatta JSON",
+    "clear": "Svuota",
+    "rootNameLabel": "Nome del tipo radice",
+    "rootNamePlaceholder": "Root",
+    "modeLabel": "Formato di output",
+    "modeInterface": "Interface",
+    "modeType": "Type",
+    "modeZod": "Zod",
+    "optionsHeading": "Opzioni",
+    "exportToggle": "Aggiungi la parola chiave export",
+    "readonlyToggle": "Proprietà readonly (TypeScript)",
+    "inlineToggle": "Oggetti annidati inline",
+    "optionalAllToggle": "Rendi opzionali tutti i campi",
+    "detectIsoDatesToggle": "Rileva le date ISO-8601",
+    "outputHeading": "Codice generato",
+    "emptyPrompt": "Incolla del JSON o scegli un esempio per generare i tipi.",
+    "statTypes": "Tipi",
+    "statKeys": "Chiavi",
+    "statOptional": "Opzionali",
+    "statNullable": "Campi nullable",
+    "statIsoDates": "Date ISO",
+    "errorTooLarge": "Il JSON supera il limite di 500 KB. Riduci i dati e riprova.",
+    "errorMaxDepth": "L’annidamento del JSON supera la profondità massima di 32 livelli.",
+    "errorInvalidJson": "Sintassi JSON non valida.",
+    "errorLineColumn": "Riga {line}, colonna {col}",
+    "rootTypeAria": "Nome del tipo radice",
+    "jsonInputAria": "JSON in ingresso"
+  }
+}

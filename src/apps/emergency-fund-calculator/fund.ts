@@ -83,9 +83,7 @@ export type FundResult = {
   schedule: FundScheduleRow[];
 };
 
-export type FundCalculation =
-  | { ok: true; result: FundResult }
-  | { ok: false; error: FundErrorCode };
+export type FundCalculation = { ok: true; result: FundResult } | { ok: false; error: FundErrorCode };
 
 export const DEFAULT_FUND_INPUT: FundInput = {
   housing: 1500,
@@ -133,7 +131,12 @@ export function validateFundInput(input: FundInput): FundErrorCode | null {
     if (val > MAX_EXPENSE_AMOUNT) return 'expenseOutOfRange';
   }
 
-  const numericFields = [input.currentSavings, input.monthlyContribution, input.apyPct, input.targetMonths];
+  const numericFields = [
+    input.currentSavings,
+    input.monthlyContribution,
+    input.apyPct,
+    input.targetMonths,
+  ];
   for (const val of numericFields) {
     if (!Number.isFinite(val)) return 'invalidNumber';
   }
@@ -413,6 +416,14 @@ export function displayFundingPercent(
   return Math.min(Math.round(result.fundingPercent * scale), 100 * scale - 1) / scale;
 }
 
+/**
+ * Months of cover rounded down to one decimal for display, so a plan never shows a
+ * month threshold (such as 6.0) before the balance actually reaches it.
+ */
+export function displayCoverageMonths(months: number): number {
+  return Math.floor(months * 10 + 1e-6) / 10;
+}
+
 export type FundSummaryLabels = {
   title: string;
   monthlyEssentials: string;
@@ -453,7 +464,7 @@ export function buildFundSummary(
     `${labels.targetCoverage}: ${result.targetMonths} ${labels.monthsUnit}`,
     `${labels.targetFund}: ${fmt.money(result.targetFund)}`,
     `${labels.currentSavings}: ${fmt.money(result.currentSavings)}`,
-    `${labels.currentRunway}: ${fmt.decimal(result.currentCoverageMonths, 1)} ${labels.monthsUnit}`,
+    `${labels.currentRunway}: ${fmt.decimal(displayCoverageMonths(result.currentCoverageMonths), 1)} ${labels.monthsUnit}`,
     `${labels.remainingGap}: ${fmt.money(result.remainingGap)}`,
     `${labels.monthlyContribution}: ${fmt.money(input.monthlyContribution)}`,
     `${labels.apyRate}: ${fmt.percent(input.apyPct)}`,

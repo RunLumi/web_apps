@@ -157,8 +157,7 @@ export function parseList(
   }
 
   const normalized = normalizeLineEndings(raw);
-  const resolvedDelimiter =
-    delimiterMode === 'auto' ? detectDelimiter(normalized) : delimiterMode;
+  const resolvedDelimiter = delimiterMode === 'auto' ? detectDelimiter(normalized) : delimiterMode;
 
   if (normalized.length === 0) {
     return { items: [], emptyRemoved: 0, resolvedDelimiter };
@@ -185,6 +184,31 @@ export function parseList(
   }
 
   return { items, emptyRemoved, resolvedDelimiter };
+}
+
+/**
+ * Reads a leading number written with the page locale's separators, such as "1,000"
+ * in English or "2,5" and "1.000" in German. Returns null when neither applies.
+ */
+function createLocaleNumberParser(locale?: string): (value: string) => number | null {
+  const parts = new Intl.NumberFormat(locale || undefined).formatToParts(1234567.5);
+  const group = parts.find((part) => part.type === 'group')?.value ?? ',';
+  const decimal = parts.find((part) => part.type === 'decimal')?.value ?? '.';
+  const g = `\\${group}`;
+  const d = `\\${decimal}`;
+  // \s and punctuation both accept an identity escape without the "u" flag.
+  const grouped = new RegExp(
+    `^[+-]?\\d{1,3}(?:${g}\\d{3})+(?![\\d${g}])(?:${d}\\d+)?(?:[eE][+-]?\\d+)?`,
+  );
+  const fraction = new RegExp(`^[+-]?\\d*${d}\\d+(?![\\d${d}])(?:[eE][+-]?\\d+)?`);
+
+  return (value) => {
+    const trimmed = value.trim();
+    const match = grouped.exec(trimmed) ?? fraction.exec(trimmed);
+    if (!match) return parseNumericValue(trimmed);
+    const parsed = Number(match[0].replaceAll(group, '').replace(decimal, '.'));
+    return Number.isFinite(parsed) ? parsed : null;
+  };
 }
 
 function parseNumericValue(value: string): number | null {
@@ -219,9 +243,10 @@ export function sortItems(items: readonly string[], mode: SortMode, locale?: str
   }
 
   // Numeric sort: numeric values ascending first, then non-numeric alphabetically.
+  const parseNumber = createLocaleNumberParser(locale);
   return copy.sort((a, b) => {
-    const numA = parseNumericValue(a);
-    const numB = parseNumericValue(b);
+    const numA = parseNumber(a);
+    const numB = parseNumber(b);
     if (numA !== null && numB !== null) {
       return numA - numB || compareAlpha(a, b);
     }
@@ -240,7 +265,9 @@ function deduplicate(
 
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
-    const key = caseSensitive ? item : item.toLowerCase();
+    // NFC: a precomposed "é" and "e" plus a combining accent are the same text.
+    const normalized = item.normalize('NFC');
+    const key = caseSensitive ? normalized : normalized.toLowerCase();
     if (map.has(key)) {
       duplicates++;
     } else {
@@ -251,11 +278,7 @@ function deduplicate(
   return { map, duplicates };
 }
 
-export function compareLists(
-  rawA: string,
-  rawB: string,
-  options: CompareOptions = {},
-): CompareResult {
+export function compareLists(rawA: string, rawB: string, options: CompareOptions = {}): CompareResult {
   const delimiter = options.delimiter ?? 'newline';
   const trimItems = options.trimItems ?? true;
   const ignoreEmpty = options.ignoreEmpty ?? true;
@@ -335,12 +358,7 @@ export function formatOutput(items: readonly string[], format: OutputFormat = 'n
  * Escapes a single cell according to RFC-4180 CSV rules.
  */
 export function escapeCsvField(value: string): string {
-  if (
-    value.includes('"') ||
-    value.includes(',') ||
-    value.includes('\n') ||
-    value.includes('\r')
-  ) {
+  if (value.includes('"') || value.includes(',') || value.includes('\n') || value.includes('\r')) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
