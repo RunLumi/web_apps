@@ -1,0 +1,54 @@
+{
+  "name": "Convertitore forno e friggitrice ad aria",
+  "title": "Da forno a friggitrice ad aria: temperatura e tempi",
+  "summary": "Converti le temperature di cottura tra °F, °C e Gas Mark britannico e adatta i tempi a forno ventilato e friggitrice ad aria.",
+  "description": "Adatta le ricette dal forno statico al ventilato o alla friggitrice ad aria: °C, °F, Gas Mark britannico e, in quest'ultima, 20% di tempo in meno.",
+  "keywords": "conversione temperatura forno friggitrice ad aria tempi di cottura air fryer forno statico ventilato fahrenheit in celsius gas mark",
+  "steps": [
+    "Scegli l'apparecchio previsto dalla ricetta: forno statico, forno ventilato o friggitrice ad aria.",
+    "Inserisci la temperatura e scegli °F o °C, oppure tocca uno dei valori più comuni (325°F–425°F).",
+    "Inserisci il tempo di cottura in minuti (usa 0 per convertire solo la temperatura) e vedrai l'impostazione per la friggitrice ad aria, l'equivalente per il forno ventilato e il Gas Mark più vicino."
+  ],
+  "example": "Una ricetta per forno statico a 350 °F (177 °C) per 30 minuti corrisponde a 163 °C (325 °F) per 30 minuti nel forno ventilato, a 163 °C (325 °F) per 24 minuti nella friggitrice ad aria e al Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Come si adatta una ricetta del forno alla friggitrice ad aria?",
+      "a": "La friggitrice ad aria fa circolare aria molto calda in un cestello compatto, quindi cuoce più in fretta di un forno. Abbassa la temperatura di 20 °C (25 °F), riduci il tempo del 20% (moltiplica i minuti per 0,80) e controlla la cottura qualche minuto prima."
+    },
+    {
+      "q": "Che differenza c'è tra forno statico e forno ventilato?",
+      "a": "Il forno statico scalda con le resistenze sopra e sotto, senza muovere l'aria; nel forno ventilato una ventola distribuisce il calore in modo uniforme. Per adattare la ricetta, abbassa di 20 °C (25 °F) lasciando invariato il tempo, oppure mantieni la temperatura e riduci il tempo di circa il 15%."
+    },
+    {
+      "q": "A quali temperature corrisponde il Gas Mark britannico?",
+      "a": "Il Gas Mark è la scala dei forni a gas usata nel Regno Unito e nei paesi del Commonwealth. Va da 1/4 (110 °C / 225 °F) a 10 (260 °C / 500 °F). Dal Gas Mark 1 in su, ogni numero intero aggiunge 25 °F (10–20 °C); il Gas Mark 4 equivale a 180 °C (350 °F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Dati della ricetta",
+    "sourceModeLabel": "Apparecchio indicato nella ricetta",
+    "mode_conventional": "Forno statico",
+    "mode_fan": "Forno ventilato",
+    "mode_airFryer": "Friggitrice ad aria",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Unità di temperatura",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Valori rapidi in Fahrenheit",
+    "minutesLabel": "Tempo di cottura (minuti)",
+    "minutesHint": "Usa 0 se ti serve solo convertire la temperatura.",
+    "errorTempRange": "Inserisci una temperatura di cottura valida (100°F–600°F o 40°C–315°C).",
+    "errorMinutesRange": "Inserisci un tempo di cottura compreso tra 0 e 1440 minuti.",
+    "airFryerTargetHeading": "Impostazione friggitrice ad aria",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternativa con il forno ventilato: mantieni la temperatura del forno statico e riduci il tempo del 15% (× 0,85).",
+    "comparisonHeading": "Equivalenze per tutti i forni",
+    "colSetting": "Modalità",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Tempo",
+    "minShort": "min",
+    "gasMarkTableHeading": "Tabella di conversione Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Conversor de forno e air fryer",
+  "title": "Converter forno para air fryer: temperatura e tempo",
+  "summary": "Converta temperaturas de forno entre °F, °C e Gas Mark britânico e ajuste o tempo para forno com ventilador e air fryer.",
+  "description": "Adapte receitas do forno para a air fryer ou o forno com ventilador: °C, °F, Gas Mark britânico e tempo de preparo 20% menor na air fryer.",
+  "keywords": "conversor de temperatura do forno air fryer tempo fritadeira sem óleo forno elétrico convecção fahrenheit para celsius gas mark",
+  "steps": [
+    "Escolha o aparelho para o qual a receita foi feita: forno convencional, forno com ventilador (convecção) ou air fryer.",
+    "Digite a temperatura e escolha °F ou °C, ou toque em um dos valores mais usados (325°F–425°F).",
+    "Digite o tempo de preparo em minutos (use 0 para converter só a temperatura) para ver o ajuste da air fryer, o equivalente no forno com ventilador e o Gas Mark mais próximo."
+  ],
+  "example": "Uma receita de forno convencional a 350 °F (177 °C) por 30 minutos equivale a 163 °C (325 °F) por 30 minutos no forno com ventilador, a 163 °C (325 °F) por 24 minutos na air fryer e ao Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Como converter uma receita de forno para air fryer?",
+      "a": "A air fryer faz o ar bem quente circular em um cesto pequeno, por isso assa mais rápido que um forno comum. Reduza a temperatura em 20 °C (25 °F), diminua o tempo em 20% (multiplique os minutos por 0,80) e confira o ponto alguns minutos antes."
+    },
+    {
+      "q": "Qual é a diferença entre forno convencional e forno com ventilador?",
+      "a": "O forno convencional aquece pelas resistências de cima e de baixo, com o ar parado; no forno com ventilador (convecção), o calor se espalha por igual. Para adaptar a receita, baixe 20 °C (25 °F) e mantenha o tempo, ou mantenha a temperatura e reduza o tempo em cerca de 15%."
+    },
+    {
+      "q": "Quais são as temperaturas do Gas Mark britânico?",
+      "a": "Gas Mark é a escala dos fornos a gás do Reino Unido e de países da Commonwealth. Vai de 1/4 (110 °C / 225 °F) a 10 (260 °C / 500 °F). A partir do Gas Mark 1, cada número inteiro soma 25 °F (10 a 20 °C); o Gas Mark 4 equivale a 180 °C (350 °F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Dados da receita",
+    "sourceModeLabel": "Aparelho indicado na receita",
+    "mode_conventional": "Forno convencional",
+    "mode_fan": "Forno com ventilador (convecção)",
+    "mode_airFryer": "Air fryer",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Unidade de temperatura",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Atalhos em Fahrenheit",
+    "minutesLabel": "Tempo de preparo (minutos)",
+    "minutesHint": "Use 0 se você só precisa converter a temperatura.",
+    "errorTempRange": "Digite uma temperatura de preparo válida (100°F–600°F ou 40°C–315°C).",
+    "errorMinutesRange": "Digite um tempo de preparo entre 0 e 1.440 minutos.",
+    "airFryerTargetHeading": "Ajuste para a air fryer",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Outra opção no forno com ventilador: mantenha a temperatura do forno convencional e reduza o tempo em 15% (× 0,85).",
+    "comparisonHeading": "Equivalências em todos os fornos",
+    "colSetting": "Modo",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Tempo",
+    "minShort": "min",
+    "gasMarkTableHeading": "Tabela rápida de Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

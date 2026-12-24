@@ -1,0 +1,59 @@
+{
+  "name": "HMAC-Signatur-Generator und -Prüfer",
+  "title": "HMAC-Generator: SHA-256-Signatur erstellen und prüfen",
+  "summary": "HMAC-Signaturen in Hex, Base64 oder Base64URL mit Web Crypto direkt im Browser erzeugen und prüfen.",
+  "description": "HMAC mit SHA-256, SHA-512, SHA-384 oder SHA-1 für Webhooks und APIs berechnen und prüfen. Schlüssel und Nachricht werden nie gesendet oder gespeichert.",
+  "keywords": "hmac generator hmac prüfen hmac sha256 berechnen sha512 webhook signatur verifizieren web crypto",
+  "steps": [
+    "Nachricht (bis zu 1.000.000 UTF-8-Bytes) und geheimen Schlüssel eingeben oder einfügen (standardmäßig verdeckt und nie gespeichert).",
+    "Hash-Algorithmus (SHA-256, SHA-512, SHA-384 oder das veraltete SHA-1) und Ausgabekodierung (Hex, Base64 oder Base64URL) wählen.",
+    "Die berechnete HMAC-Signatur kopieren oder eine erwartete Signatur einfügen, um sie in konstanter Zeit zu vergleichen."
+  ],
+  "example": "Mit dem gängigen Testvektor „The quick brown fox jumps over the lazy dog“, dem geheimen Schlüssel „key“, dem Algorithmus SHA-256 und dem Format Hex ergibt sich f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 Hex-Zeichen).",
+  "faqs": [
+    {
+      "q": "Was ist HMAC und wie prüft man damit Webhooks?",
+      "a": "HMAC (Hash-based Message Authentication Code) verbindet eine kryptografische Hashfunktion wie SHA-256 mit einem gemeinsamen geheimen Schlüssel. APIs und Webhook-Anbieter signieren damit die Nutzdaten, sodass der Empfänger die Signatur nachrechnen und Echtheit und Unversehrtheit bestätigen kann."
+    },
+    {
+      "q": "Werden mein geheimer Schlüssel und meine Nachricht gespeichert oder verschickt?",
+      "a": "Nein. Die Signaturen werden ausschließlich im Arbeitsspeicher mit der nativen Web Crypto API des Browsers (crypto.subtle) berechnet. Weder der Schlüssel noch die Nachricht werden in URLs, localStorage oder Cookies geschrieben oder über das Netzwerk übertragen."
+    },
+    {
+      "q": "Welchen Algorithmus und welches Format soll ich verwenden, und warum gilt SHA-1 als veraltet?",
+      "a": "Für moderne APIs und Webhooks eignen sich SHA-256 oder SHA-512: Hex für X-Hub-Signature-256 sowie Signaturen von Slack und Stripe, Base64 für Shopify-Webhooks und Base64URL für JWTs. SHA-1 ist nur zur Prüfung alter Systeme enthalten und sollte für neue Integrationen nicht mehr verwendet werden."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Eingabe und Einstellungen",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "messageLabel": "Nachricht / Nutzdaten",
+    "messagePlaceholder": "Webhook-Nutzdaten, API-String oder Nachricht einfügen…",
+    "secretLabel": "Geheimer Schlüssel",
+    "secretPlaceholder": "HMAC-Schlüssel eingeben…",
+    "showSecret": "Anzeigen",
+    "hideSecret": "Verbergen",
+    "algorithmLabel": "Hash-Algorithmus",
+    "algoSha256": "SHA-256 (empfohlen)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (alt / veraltet)",
+    "sha1Warning": "SHA-1 ist für neue Sicherheitsintegrationen veraltet. Verwenden Sie SHA-256 oder SHA-512, außer beim Prüfen alter Systeme.",
+    "formatLabel": "Ausgabeformat",
+    "formatHex": "Hex (Kleinbuchstaben)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (ohne Padding)",
+    "verifyLabel": "Mit Signatur abgleichen (optional)",
+    "verifyPlaceholder": "Erwartete Signatur zum Vergleich einfügen…",
+    "outputHeading": "HMAC-Signatur",
+    "verifyMatch": "Signatur stimmt überein (in konstanter Zeit geprüft)",
+    "verifyMismatch": "Signatur stimmt nicht überein",
+    "errorEmptySecret": "Geben Sie einen geheimen Schlüssel ein, um die HMAC-Signatur zu berechnen.",
+    "errorLimit": "Die Eingabe überschreitet das Limit (höchstens 1.000.000 UTF-8-Bytes für die Nachricht oder 65.536 Bytes für den Schlüssel).",
+    "errorUnsupported": "Die Web Crypto API (crypto.subtle) ist in diesem Browserkontext nicht verfügbar.",
+    "bitsUnit": "Bit",
+    "charsUnit": "Zeichen",
+    "privacyNote": "Berechnung im Browser mit der Web Crypto API. Schlüssel und Nachricht werden nie über das Netzwerk gesendet, gespeichert oder an die URL angehängt."
+  }
+}

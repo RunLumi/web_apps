@@ -1,0 +1,83 @@
+{
+  "name": "Testador, depurador e cábula interativa de regex",
+  "title": "Testar expressões regulares JavaScript e grupos de captura",
+  "summary": "Encontre e realce correspondências, depure grupos de captura, pré-visualize substituições e consulte a sintaxe no seu navegador.",
+  "description": "Teste expressões regulares JavaScript e grupos de captura. O padrão e o texto são processados no navegador, sem envio, gravação ou inclusão no URL.",
+  "keywords": "testar expressões regulares regex depurador grupos de captura substituir cábula javascript padrão correspondência",
+  "steps": [
+    "Introduza uma expressão regular (ou escolha uma predefinição, como E-mail, URL, Data ISO ou Cor hexadecimal) e ative os modificadores g, i, m, s ou u.",
+    "Cole ou escreva o texto de teste (até 200 000 caracteres) e, se quiser, indique uma cadeia de substituição com referências $1 ou $<name>.",
+    "Analise as correspondências realçadas, os intervalos de caracteres e os grupos de captura numerados e com nome, e copie os valores encontrados ou o texto substituído."
+  ],
+  "example": "Ao testar o padrão (\\d{4})-(\\d{2})-(\\d{2}) com o modificador g em \"Launch: 2026-12-19, Review: 2027-01-15\" obtêm-se 2 correspondências: \"2026-12-19\" no intervalo 8–18 ($1=\"2026\", $2=\"12\", $3=\"19\") e \"2027-01-15\" no intervalo 28–38 ($1=\"2027\", $2=\"01\", $3=\"15\").",
+  "faqs": [
+    {
+      "q": "Para que servem os modificadores g, i, m, s e u de uma expressão regular?",
+      "a": "g (global) encontra todas as correspondências em vez de parar na primeira; i (ignore case) não distingue maiúsculas de minúsculas; m (multiline) faz ^ e $ corresponderem ao início e ao fim de cada linha; s (dotAll) permite que . corresponda a mudanças de linha; u (unicode) ativa o suporte completo a pontos de código e propriedades Unicode."
+    },
+    {
+      "q": "Como são tratadas as correspondências vazias e os textos extensos?",
+      "a": "Quando um padrão corresponde a uma cadeia vazia (como ^ ou a*), o motor avança a posição automaticamente para evitar ciclos infinitos. O padrão está limitado a 1000 caracteres, o texto a 200 000 caracteres e os resultados a 500 correspondências."
+    },
+    {
+      "q": "Posso pré-visualizar substituições com grupos de captura?",
+      "a": "Sim. Escreva uma cadeia de substituição como $3/$2/$1 para grupos numerados ou $<year> para um grupo com nome (?<year>\\d{4}) para ver de imediato o texto substituído e copiá-lo com um clique."
+    }
+  ],
+  "ui": {
+    "patternHeading": "Padrão e texto de teste",
+    "patternLabel": "Expressão regular",
+    "patternPlaceholder": "p. ex. (\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "Modificadores (flags)",
+    "flag_g": "Pesquisa global",
+    "flag_i": "Ignorar maiúsculas/minúsculas",
+    "flag_m": "Multilinha",
+    "flag_s": "Ponto abrange mudanças de linha (dotAll)",
+    "flag_u": "Unicode",
+    "presetsLabel": "Predefinições rápidas",
+    "preset_email": "E-mail",
+    "preset_url": "URL",
+    "preset_iso-date": "Data ISO",
+    "preset_hex-color": "Cor hexadecimal",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "Número inteiro",
+    "textLabel": "Texto de teste",
+    "textPlaceholder": "Cole ou escreva o texto a testar…",
+    "replacementLabel": "Substituição (opcional)",
+    "replacementPlaceholder": "p. ex. $3/$2/$1",
+    "resultsHeading": "Correspondências e depuração",
+    "emptyPatternPrompt": "Introduza uma expressão regular ou escolha uma predefinição para começar a pesquisar.",
+    "errorLimit": "A entrada excede o limite de segurança (máximo de 1000 caracteres no padrão ou 200 000 no texto).",
+    "errorInvalid": "Expressão regular inválida",
+    "matchSingular": "correspondência",
+    "matchPlural": "correspondências",
+    "truncatedNotice": "A mostrar as primeiras 500 correspondências",
+    "highlightedHeading": "Pré-visualização realçada",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "Escreva um texto de teste para ver as correspondências realçadas.",
+    "matchesHeading": "Correspondências e grupos de captura",
+    "noMatches": "Não foram encontradas correspondências.",
+    "colIndex": "N.º",
+    "colMatch": "Correspondência",
+    "colRange": "Intervalo",
+    "colGroups": "Grupos de captura",
+    "emptyMatchLabel": "(vazio)",
+    "noGroups": "—",
+    "replacedHeading": "Texto substituído",
+    "copyReplaced": "Copiar texto substituído",
+    "copyMatches": "Copiar correspondências",
+    "cheatsheetHeading": "Cábula de sintaxe de expressões regulares",
+    "colToken": "Símbolo",
+    "colMeaning": "Significado",
+    "cheat_dot": "Qualquer carácter exceto mudança de linha (ou qualquer carácter com o modificador s)",
+    "cheat_classes": "Dígito (0–9), carácter de palavra (letras, dígitos, _), espaço em branco",
+    "cheat_anchors": "Início do texto ou da linha, fim do texto ou da linha, limite de palavra",
+    "cheat_quantifiers": "0 ou mais, 1 ou mais, 0 ou 1 (acrescente ? para o modo preguiçoso)",
+    "cheat_braces": "Entre n e m repetições do elemento anterior",
+    "cheat_sets": "Conjunto que corresponde a a/b/c ou conjunto negado que exclui a/b/c",
+    "cheat_groups": "Grupo de captura ($1, $2…) ou grupo sem captura",
+    "cheat_named": "Grupo de captura com nome, acedido com $<name>",
+    "cheat_alternation": "Alternância: corresponde à expressão a ou à expressão b",
+    "cheat_lookahead": "Lookahead positivo ou lookahead negativo"
+  }
+}

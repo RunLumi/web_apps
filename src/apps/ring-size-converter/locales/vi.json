@@ -6,7 +6,7 @@
   "keywords": "quy đổi size nhẫn đường kính trong chu vi ngón tay size nhẫn US UK EU Nhật Bản bảng đo nhẫn mm",
   "steps": [
     "Chọn cách tra cứu theo đường kính trong của nhẫn (mm), chu vi ngón tay (mm) hoặc theo size US.",
-    "Nhập số đo milimét (đường kính 12–25 mm hoặc chu vi 38–80 mm) hoặc chọn size US muốn đối chiếu.",
+    "Nhập số đo milimét (đường kính 13,9–22,4 mm hoặc chu vi 43,5–70,4 mm) hoặc chọn size US muốn đối chiếu.",
     "Xem ngay size US, UK, EU/ISO và Nhật/Trung tương ứng, đối chiếu dòng được tô sáng trong bảng và sao chép kết quả."
   ],
   "example": "Nhẫn có đường kính trong 17,3 mm tương ứng với chu vi 54,4 mm và quy đổi ra size US 7, UK N 1/2, EU 54 và Nhật/Trung 14.",
@@ -36,8 +36,8 @@
     "sizingNoteHeading": "Mẹo đo & lưu ý hiệu chỉnh DPI",
     "sizingNotePaper": "Dùng thước milimét đo đường kính lọt lòng của chiếc nhẫn đang đeo vừa, hoặc quấn dải giấy quanh gốc ngón tay, đánh dấu điểm giao rồi đo chiều dài theo mm.",
     "sizingNoteDpi": "Mật độ điểm ảnh (DPI) màn hình và tỷ lệ in ấn khác nhau tùy thiết bị—hãy luôn đối chiếu bằng thước milimét thật thay vì ướm trực tiếp lên màn hình chưa hiệu chỉnh.",
-    "errorDiameter": "Vui lòng nhập đường kính trong từ 12 đến 25 mm.",
-    "errorCircumference": "Vui lòng nhập chu vi trong từ 38 đến 80 mm.",
+    "errorDiameter": "Vui lòng nhập đường kính trong từ 13,9 đến 22,4 mm.",
+    "errorCircumference": "Vui lòng nhập chu vi trong từ 43,5 đến 70,4 mm.",
     "errorUs": "Vui lòng chọn size US hợp lệ từ 3 đến 13.",
     "resultHeading": "Size nhẫn quốc tế gần nhất",
     "noMatchPrompt": "Hãy nhập số đo hợp lệ ở cột bên trái để xem size nhẫn quốc tế tương ứng.",

@@ -1,8 +1,8 @@
 {
   "name": "HMAC Signature Generator & Verifier",
-  "title": "HMAC signature generator and verifier (SHA-256, SHA-512, SHA-384, SHA-1) offline",
+  "title": "HMAC signature generator and verifier (SHA-256, SHA-512, SHA-384, SHA-1)",
   "summary": "Generate and verify HMAC signatures in Hex, Base64, or Base64URL locally in your browser using Web Crypto.",
-  "description": "Compute and constant-time verify HMAC-SHA256, HMAC-SHA512, HMAC-SHA384, and legacy HMAC-SHA1 signatures for webhooks and APIs using your browser's Web Crypto API—with zero storage or network transmission.",
+  "description": "Compute and constant-time verify HMAC-SHA256, HMAC-SHA512, HMAC-SHA384, and legacy HMAC-SHA1 signatures for webhooks and APIs using your browser's Web Crypto API—your key and message are never sent or stored.",
   "keywords": "hmac generator hmac verifier sha256 sha512 webhook signature constant time compare web crypto",
   "steps": [
     "Enter or paste your message payload (up to 1,000,000 UTF-8 bytes) and secret key (kept masked by default and never saved).",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Which algorithm and format should I use, and why is SHA-1 marked legacy?",
-      "a": "Use SHA-256 or SHA-512 for modern APIs and webhooks, with Hex for headers like X-Hub-Signature-256 or Base64/Base64URL for JWTs and Slack/Stripe-style schemes. SHA-1 is included only for verifying legacy systems and is deprecated for new integrations."
+      "a": "Use SHA-256 or SHA-512 for modern APIs and webhooks, with Hex for X-Hub-Signature-256, Slack, and Stripe signatures, Base64 for Shopify webhooks, and Base64URL for JWTs. SHA-1 is included only for verifying legacy systems and is deprecated for new integrations."
     }
   ],
   "ui": {
@@ -54,6 +54,6 @@
     "errorUnsupported": "Web Crypto API (crypto.subtle) is unavailable in this browser context.",
     "bitsUnit": "bits",
     "charsUnit": "chars",
-    "privacyNote": "Runs 100% locally in memory via Web Crypto API. Secrets are never stored in URLs, localStorage, or sent over the network."
+    "privacyNote": "Computed in your browser via Web Crypto API. Your key and message are never sent over the network, saved, or added to the URL."
   }
 }

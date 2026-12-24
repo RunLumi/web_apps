@@ -5,6 +5,7 @@ import type { AppProps } from '../../lib/model';
 import {
   ALLOWED_FLAGS,
   COMMON_PRESETS,
+  highlightSegments,
   runRegex,
   sanitizeFlags,
   type RegexFlag,
@@ -34,27 +35,9 @@ function buildHighlightedNodes(
   matches: RegexMatch[],
   emptyMarker: string,
 ): ReactNode[] {
-  const nodes: ReactNode[] = [];
-  let cursor = 0;
-
-  matches.forEach((entry, idx) => {
-    const start = Math.max(entry.index, cursor);
-    if (start > cursor) {
-      nodes.push(text.slice(cursor, start));
-    }
-    if (entry.end > start) {
-      nodes.push(<mark key={idx}>{text.slice(start, entry.end)}</mark>);
-      cursor = entry.end;
-    } else {
-      nodes.push(<mark key={idx}>{emptyMarker}</mark>);
-      cursor = start;
-    }
-  });
-
-  if (cursor < text.length) {
-    nodes.push(text.slice(cursor));
-  }
-  return nodes;
+  return highlightSegments(text, matches).map((segment, idx) =>
+    segment.marked ? <mark key={idx}>{segment.text || emptyMarker}</mark> : segment.text,
+  );
 }
 
 function formatGroupSummary(match: RegexMatch, noGroupsLabel: string): string {
@@ -100,7 +83,7 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const highlightedNodes = useMemo(() => {
-    if (!result || result.error || !text) return null;
+    if (!result || result.error) return null;
     return buildHighlightedNodes(text, result.matches, ui.zeroLengthMarker);
   }, [result, text, ui.zeroLengthMarker]);
 
@@ -217,7 +200,7 @@ export default function App({ lang, ui, common }: AppProps) {
           <>
             <div className="stack">
               <h3>{ui.highlightedHeading}</h3>
-              {text ? (
+              {text || result.matches.length > 0 ? (
                 <pre
                   className="output"
                   dir="ltr"

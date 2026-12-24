@@ -117,3 +117,32 @@ test('switching units leaves empty or invalid input untouched', () => {
   assert.equal(switchTempUnit('700', 'C', null), '700');
   assert.equal(switchTempUnit('abc', 'F', null), 'abc');
 });
+
+test('Gas Mark 3 is 170°C / 325°F in the UK reference table', () => {
+  assert.deepEqual(GAS_MARKS[4], { mark: '3', c: 170, f: 325 });
+  assert.equal(convertOven(170, 'C', 0, 'conventional')?.gasMark, '3');
+  // Halfway between Gas Mark 3 and 4 keeps the lower mark; one degree more moves up.
+  assert.equal(convertOven(175, 'C', 0, 'conventional')?.gasMark, '3');
+  assert.equal(convertOven(176, 'C', 0, 'conventional')?.gasMark, '4');
+  assert.equal(convertOven(39, 'C', 0, 'conventional'), null);
+});
+
+test('no Gas Mark is reported for temperatures outside the scale, in either unit', () => {
+  const mark = (temp: number, unit: 'C' | 'F') => convertOven(temp, unit, 0, 'conventional')?.gasMark;
+  assert.equal(mark(100, 'C'), '1/4');
+  assert.equal(mark(270, 'C'), '10');
+  // 212 °F is 100 °C and 518 °F is 270 °C, so both units agree at the ends of the scale.
+  assert.equal(mark(212, 'F'), '1/4');
+  assert.equal(mark(518, 'F'), '10');
+  for (const [temp, unit] of [
+    [99, 'C'],
+    [271, 'C'],
+    [211, 'F'],
+    [519, 'F'],
+  ] as const) {
+    const res = convertOven(temp, unit, 0, 'conventional');
+    assert.ok(res);
+    assert.equal(res.gasMark, '—');
+    assert.equal(res.gasMarkEntry, null);
+  }
+});

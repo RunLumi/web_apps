@@ -1,0 +1,83 @@
+{
+  "name": "Testeur, débogueur et aide-mémoire regex interactif",
+  "title": "Testeur de regex JavaScript : tester et déboguer en direct",
+  "summary": "Trouvez et surlignez les correspondances, déboguez les groupes de capture, prévisualisez les remplacements et vérifiez la syntaxe dans votre navigateur.",
+  "description": "Testeur regex JavaScript : drapeaux, groupes, remplacement. Motif et texte restent dans le navigateur : ni envoyés, ni enregistrés, ni mis dans l’URL.",
+  "keywords": "testeur regex expression régulière débogueur groupes de capture remplacer aide-mémoire javascript motif correspondance",
+  "steps": [
+    "Saisissez une expression régulière (ou choisissez un préréglage : e-mail, URL, date ISO ou couleur hexadécimale) et activez les drapeaux g, i, m, s ou u.",
+    "Collez ou tapez votre texte de test (jusqu’à 200 000 caractères) et, si besoin, saisissez une chaîne de remplacement avec des références $1 ou $<name>.",
+    "Examinez les correspondances surlignées, les plages de caractères et les groupes de capture numérotés ou nommés, puis copiez les résultats ou le texte remplacé."
+  ],
+  "example": "Le motif (\\d{4})-(\\d{2})-(\\d{2}) avec le drapeau g, appliqué à \"Launch: 2026-12-19, Review: 2027-01-15\", trouve 2 correspondances : \"2026-12-19\" à la plage 8–18 ($1=\"2026\", $2=\"12\", $3=\"19\") et \"2027-01-15\" à la plage 28–38 ($1=\"2027\", $2=\"01\", $3=\"15\").",
+  "faqs": [
+    {
+      "q": "À quoi servent les drapeaux g, i, m, s et u d’une regex ?",
+      "a": "g (global) trouve toutes les correspondances au lieu de s’arrêter à la première ; i (ignore case) ne distingue pas majuscules et minuscules ; m (multiline) fait correspondre ^ et $ au début et à la fin de chaque ligne ; s (dotAll) permet à . de correspondre aux sauts de ligne ; u (unicode) active la prise en charge complète des points de code et propriétés Unicode."
+    },
+    {
+      "q": "Comment sont gérées les correspondances vides et les gros volumes de texte ?",
+      "a": "Quand un motif correspond à une chaîne vide (comme ^ ou a*), le moteur avance automatiquement sa position pour éviter les boucles infinies. Le motif est limité à 1 000 caractères, le texte à 200 000 caractères et les résultats à 500 correspondances."
+    },
+    {
+      "q": "Puis-je prévisualiser un remplacement avec des groupes de capture ?",
+      "a": "Oui. Saisissez une chaîne de remplacement comme $3/$2/$1 pour les groupes numérotés ou $<year> pour un groupe nommé (?<year>\\d{4}) : le texte remplacé s’affiche en direct et se copie en un clic."
+    }
+  ],
+  "ui": {
+    "patternHeading": "Motif et texte de test",
+    "patternLabel": "Expression régulière",
+    "patternPlaceholder": "p. ex. (\\d{4})-(\\d{2})-(\\d{2})",
+    "flagsLabel": "Drapeaux (flags)",
+    "flag_g": "Recherche globale",
+    "flag_i": "Ignorer la casse",
+    "flag_m": "Multiligne",
+    "flag_s": "Point universel (dotAll)",
+    "flag_u": "Unicode",
+    "presetsLabel": "Préréglages rapides",
+    "preset_email": "E-mail",
+    "preset_url": "URL",
+    "preset_iso-date": "Date ISO",
+    "preset_hex-color": "Couleur hexadécimale",
+    "preset_ipv4": "IPv4",
+    "preset_integer": "Nombre entier",
+    "textLabel": "Texte de test",
+    "textPlaceholder": "Collez ou tapez le texte à tester…",
+    "replacementLabel": "Remplacement (facultatif)",
+    "replacementPlaceholder": "p. ex. $3/$2/$1",
+    "resultsHeading": "Correspondances et débogage",
+    "emptyPatternPrompt": "Saisissez une expression régulière ou choisissez un préréglage pour lancer la recherche.",
+    "errorLimit": "La saisie dépasse la limite de sécurité (1 000 caractères maximum pour le motif ou 200 000 pour le texte).",
+    "errorInvalid": "Expression régulière non valide",
+    "matchSingular": "correspondance",
+    "matchPlural": "correspondances",
+    "truncatedNotice": "Affichage des 500 premières correspondances",
+    "highlightedHeading": "Aperçu surligné",
+    "zeroLengthMarker": "∅",
+    "emptyTextPrompt": "Saisissez un texte de test pour voir les correspondances surlignées.",
+    "matchesHeading": "Correspondances et groupes de capture",
+    "noMatches": "Aucune correspondance.",
+    "colIndex": "N°",
+    "colMatch": "Correspondance",
+    "colRange": "Plage",
+    "colGroups": "Groupes de capture",
+    "emptyMatchLabel": "(vide)",
+    "noGroups": "—",
+    "replacedHeading": "Texte après remplacement",
+    "copyReplaced": "Copier le texte remplacé",
+    "copyMatches": "Copier les correspondances",
+    "cheatsheetHeading": "Aide-mémoire de la syntaxe regex",
+    "colToken": "Élément",
+    "colMeaning": "Signification",
+    "cheat_dot": "Tout caractère sauf le saut de ligne (ou tout caractère avec le drapeau s)",
+    "cheat_classes": "Chiffre (0–9), caractère de mot (lettres, chiffres, _), espace blanc",
+    "cheat_anchors": "Début de chaîne ou de ligne, fin de chaîne ou de ligne, limite de mot",
+    "cheat_quantifiers": "0 ou plus, 1 ou plus, 0 ou 1 (ajoutez ? pour le mode paresseux)",
+    "cheat_braces": "Entre n et m répétitions de l’élément précédent",
+    "cheat_sets": "Classe de caractères a/b/c ou classe négative excluant a/b/c",
+    "cheat_groups": "Groupe capturant ($1, $2…) ou groupe non capturant",
+    "cheat_named": "Groupe capturant nommé, accessible avec $<name>",
+    "cheat_alternation": "Alternative : correspond à l’expression a ou à l’expression b",
+    "cheat_lookahead": "Assertion avant positive ou négative (lookahead)"
+  }
+}

@@ -49,6 +49,19 @@ export function constantTimeEqual(a: string, b: string): boolean {
 }
 
 /**
+ * Prepares a pasted signature for comparison: trims whitespace, drops a header
+ * prefix that names the selected algorithm (such as `sha256=` in GitHub's
+ * X-Hub-Signature-256) and lowercases hex. A prefix for another algorithm is kept,
+ * so it does not match.
+ */
+export function normalizeExpected(expected: string, algo: HmacAlgo, format: OutputFormat): string {
+  const trimmed = expected.trim();
+  const prefix = `${algo.replace('-', '').toLowerCase()}=`;
+  const value = trimmed.toLowerCase().startsWith(prefix) ? trimmed.slice(prefix.length).trim() : trimmed;
+  return format === 'hex' ? value.toLowerCase() : value;
+}
+
+/**
  * Computes an HMAC digest using Web Crypto (`crypto.subtle`) and formats it
  * as lowercase hex, standard Base64, or unpadded Base64URL.
  */
@@ -95,7 +108,6 @@ export async function verifyHmac(
   format: OutputFormat,
 ): Promise<{ match: boolean; computed: string }> {
   const computed = await computeHmac(message, secret, algo, format);
-  const normalizedExpected = format === 'hex' ? expected.toLowerCase() : expected;
-  const match = constantTimeEqual(computed, normalizedExpected);
+  const match = constantTimeEqual(computed, normalizeExpected(expected, algo, format));
   return { match, computed };
 }

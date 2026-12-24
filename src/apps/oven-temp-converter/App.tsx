@@ -239,14 +239,8 @@ export default function App({ ui, common }: AppProps) {
                     <td>
                       {ui.gasMarkLabel} {result.gasMark}
                     </td>
-                    <td>
-                      {result.gasMarkEntry.c}
-                      {ui.unitC}
-                    </td>
-                    <td>
-                      {result.gasMarkEntry.f}
-                      {ui.unitF}
-                    </td>
+                    <td>{result.gasMarkEntry ? `${result.gasMarkEntry.c}${ui.unitC}` : '—'}</td>
+                    <td>{result.gasMarkEntry ? `${result.gasMarkEntry.f}${ui.unitF}` : '—'}</td>
                     <td>—</td>
                   </tr>
                 </tbody>
