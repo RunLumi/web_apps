@@ -15,6 +15,7 @@ import {
   TimingError,
   calculateTiming,
   formatDuration,
+  parseTargetMinutes,
   type DurationLabels,
   type ReadingPresetId,
   type SpeakingPresetId,
@@ -126,19 +127,17 @@ export default function App({ lang, ui, common }: AppProps) {
     [ui],
   );
 
+  const target = useMemo(() => parseTargetMinutes(targetMinutesRaw), [targetMinutesRaw]);
+
   const { result, errorCode } = useMemo<{
     result?: TimingEstimate;
     errorCode?: TimingErrorCode;
   }>(() => {
     try {
       const parsedWords = mode === 'words' ? (parseOptionalNumber(wordsRaw) ?? 0) : 0;
-      const parsedTarget = parseOptionalNumber(targetMinutesRaw);
 
       if (mode === 'words' && Number.isNaN(parsedWords)) {
         return { errorCode: 'INVALID_WORDS' };
-      }
-      if (parsedTarget !== null && Number.isNaN(parsedTarget)) {
-        return { errorCode: 'INVALID_TARGET_MINUTES' };
       }
 
       const estimate = calculateTiming({
@@ -147,7 +146,7 @@ export default function App({ lang, ui, common }: AppProps) {
         wordCount: parsedWords,
         readingWpm,
         speakingWpm,
-        targetMinutes: parsedTarget,
+        targetMinutes: target.minutes,
         targetBasis,
       });
 
@@ -158,7 +157,7 @@ export default function App({ lang, ui, common }: AppProps) {
       }
       return { errorCode: 'INVALID_WORDS' };
     }
-  }, [mode, text, wordsRaw, readingWpm, speakingWpm, targetMinutesRaw, targetBasis]);
+  }, [mode, text, wordsRaw, readingWpm, speakingWpm, target, targetBasis]);
 
   const targetStatusText = useMemo(() => {
     const budget = result?.targetBudget;
@@ -437,6 +436,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   step={0.5}
                   placeholder={ui.targetMinutesPlaceholder}
                   value={targetMinutesRaw}
+                  aria-invalid={target.invalid}
                   onChange={(e) => setTargetMinutesRaw(e.target.value)}
                 />
               </label>
@@ -451,19 +451,23 @@ export default function App({ lang, ui, common }: AppProps) {
                 </select>
               </label>
             </div>
-            {result?.targetBudget && (
-              <div className="stack" aria-live="polite">
-                <p>
-                  <strong>{ui.targetBudgetLabel}:</strong>{' '}
-                  {interpolate(ui.targetSummary ?? '', {
-                    current: formatNumber(lang, result.targetBudget.currentWords),
-                    target: formatNumber(lang, result.targetBudget.targetWords),
-                    pct: formatNumber(lang, result.targetBudget.percentOfTarget),
-                  })}
-                </p>
-                <p className="meta">{targetStatusText}</p>
-              </div>
-            )}
+            {target.invalid && <p role="alert">{ui.errorInvalidTarget}</p>}
+            {/* Stays mounted so screen readers announce the budget when it first appears. */}
+            <div className="stack" aria-live="polite">
+              {result?.targetBudget && (
+                <>
+                  <p>
+                    <strong>{ui.targetBudgetLabel}:</strong>{' '}
+                    {interpolate(ui.targetSummary ?? '', {
+                      current: formatNumber(lang, result.targetBudget.currentWords),
+                      target: formatNumber(lang, result.targetBudget.targetWords),
+                      pct: formatNumber(lang, result.targetBudget.percentOfTarget),
+                    })}
+                  </p>
+                  <p className="meta">{targetStatusText}</p>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -10,6 +10,7 @@ import {
   formatTrimmed,
   getPresetById,
   parseDimension,
+  resizedSize,
   scaleFromHeight,
   scaleFromWidth,
   type FitComparison,
@@ -287,10 +288,10 @@ export default function App({ ui, common }: AppProps) {
 
   function handleApplyResizeAsCurrent() {
     if (!resizeResult || !resizeResult.ok) return;
-    const nextW = String(resizeResult.value.width);
-    const nextH = String(resizeResult.value.height);
-    setWidthInput(nextW);
-    setHeightInput(nextH);
+    const scaled = resizeResult.value;
+    const next = resizedSize(scaled, scaled.axis === 'height' ? targetHeightInput : targetWidthInput);
+    setWidthInput(String(next.width));
+    setHeightInput(String(next.height));
   }
 
   function handleReset() {

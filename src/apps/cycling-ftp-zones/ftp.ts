@@ -140,6 +140,12 @@ function roundTwo(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
+/** Accepted body weight range in the given unit, to one decimal as the error message states it. */
+export function weightBounds(unit: WeightUnit): { min: number; max: number } {
+  const inUnit = (kg: number) => Math.round(fromKg(kg, unit) * 10) / 10;
+  return { min: inUnit(MIN_WEIGHT_KG), max: inUnit(MAX_WEIGHT_KG) };
+}
+
 export function calculateFtpZones(input: FtpInput): FtpCalculation {
   if (!Number.isFinite(input.power)) {
     return { ok: false, error: 'power_required' };
@@ -152,7 +158,8 @@ export function calculateFtpZones(input: FtpInput): FtpCalculation {
     return { ok: false, error: 'weight_required' };
   }
   const weightKg = toKg(input.weight, input.weightUnit);
-  if (weightKg < MIN_WEIGHT_KG || weightKg > MAX_WEIGHT_KG) {
+  const bounds = weightBounds(input.weightUnit);
+  if (input.weight < bounds.min || input.weight > bounds.max) {
     return { ok: false, error: 'weight_range' };
   }
 
@@ -163,12 +170,17 @@ export function calculateFtpZones(input: FtpInput): FtpCalculation {
   const exactWkg = ftpWatts / weightKg;
   const wattsPerKg = roundTwo(exactWkg);
 
+  // Each zone starts 1 W above the previous one, so every whole watt belongs to exactly one zone.
+  // The open top zone reads "> X W", so it keeps the previous maximum as X.
+  let previousMax = 0;
   const zones: PowerZone[] = COGGAN_ZONE_SPECS.map((spec) => {
-    const minWatts = spec.minPct === 0 ? 0 : Math.round(ftpWatts * spec.minPct);
     const maxWatts = spec.maxPct === null ? null : Math.round(ftpWatts * spec.maxPct);
-    const minWkg = spec.minPct === 0 ? 0 : roundTwo((ftpWatts * spec.minPct) / weightKg);
-    const maxWkg =
-      spec.maxPct === null ? null : roundTwo((ftpWatts * spec.maxPct) / weightKg);
+    let minWatts = 0;
+    if (maxWatts === null) minWatts = previousMax;
+    else if (spec.minPct > 0) minWatts = previousMax + 1;
+    if (maxWatts !== null) previousMax = maxWatts;
+    const minWkg = roundTwo(minWatts / weightKg);
+    const maxWkg = maxWatts === null ? null : roundTwo(maxWatts / weightKg);
 
     return {
       id: spec.id,
@@ -244,14 +256,14 @@ export function zonesToCsv(result: FtpResult, labels: CsvZoneLabels): string {
     const pctText = formatPctRange(zone);
     const wattsText =
       zone.minPct === 0 && zone.maxWatts !== null
-        ? `< ${zone.maxWatts} ${labels.unitW}`
+        ? `≤ ${zone.maxWatts} ${labels.unitW}`
         : zone.maxWatts === null
           ? `> ${zone.minWatts} ${labels.unitW}`
           : `${zone.minWatts}–${zone.maxWatts} ${labels.unitW}`;
 
     const wkgText =
       zone.minPct === 0 && zone.maxWkg !== null
-        ? `< ${zone.maxWkg.toFixed(2)} ${labels.unitWkg}`
+        ? `≤ ${zone.maxWkg.toFixed(2)} ${labels.unitWkg}`
         : zone.maxWkg === null
           ? `> ${zone.minWkg.toFixed(2)} ${labels.unitWkg}`
           : `${zone.minWkg.toFixed(2)}–${zone.maxWkg.toFixed(2)} ${labels.unitWkg}`;

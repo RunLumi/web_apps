@@ -5,9 +5,9 @@
   "description": "Tính chính xác xác suất rút bài siêu bội và xáo bài Fisher-Yates cho bộ 52 lá Poker, Magic: The Gathering, Commander và bộ bài TCG tùy chỉnh.",
   "keywords": "xac suat sieu boi hypergeometric xao bai tinh ty le rut bai poker mtg commander tcg fisher yates khong hoan lai",
   "steps": [
-    "Chọn nhanh một mẫu có sẵn (Bộ bài 52 lá, Poker đồng chất, MTG rút đất, Commander Sol Ring) hoặc nhập số lá N, số lá mục tiêu K, số lá rút n và số lá mong muốn k.",
+    "Chọn nhanh một mẫu có sẵn (Bộ bài 52 lá, Poker chờ thùng, MTG rút đất, Commander Sol Ring) hoặc nhập số lá N, số lá mục tiêu K, số lá rút n và số lá mong muốn k.",
     "Xem xác suất chính xác bằng BigInt cho P(X = k), P(X ≥ k), P(X ≤ k), kỳ vọng, phương sai cùng biểu đồ cột SVG và bảng phân phối đầy đủ.",
-    "Chuyển sang thẻ Xáo bài & rút tay để dán danh sách lá bài tùy chỉnh, xáo bài công bằng bằng Fisher-Yates và rút thử ngay trên trình duyệt."
+    "Chuyển sang thẻ Xáo bài & rút bài để dán danh sách lá bài tùy chỉnh, xáo bài công bằng bằng Fisher-Yates và rút thử ngay trên trình duyệt."
   ],
   "example": "Trong bộ bài tiêu chuẩn 52 lá (N = 52) có 4 lá Át (K = 4), rút 5 lá (n = 5) tạo ra C(52, 5) = 2.598.960 cách rút. Số cách có đúng 1 lá Át là C(4, 1) × C(48, 4) = 778.320, nên P(X = 1) = 29,95%. Vì P(X = 0) = 65,88%, xác suất có ít nhất 1 lá Át là P(X ≥ 1) = 34,12% và tối đa 1 lá Át là P(X ≤ 1) = 95,83% (trung bình 0,3846 lá Át).",
   "faqs": [
@@ -27,7 +27,7 @@
   "ui": {
     "tabsLabel": "Chế độ công cụ",
     "tabCalculator": "Tính xác suất",
-    "tabShuffler": "Xáo bài & rút tay",
+    "tabShuffler": "Xáo bài & rút bài",
     "presetsLabel": "Mẫu nhanh",
     "presetStandardAces": "Bài tây 52 lá (4 Át, rút 5, k=1)",
     "presetPokerFlush": "Poker chờ thùng (47 lá, 9 out, rút 2, k=1)",
@@ -66,7 +66,7 @@
     "errorSuccesses": "Số lá mục tiêu (K) phải nằm trong khoảng từ 0 đến N.",
     "errorDraws": "Số lá rút (n) phải nằm trong khoảng từ 0 đến N.",
     "errorTarget": "Số lá mong muốn (k) phải nằm trong khoảng từ 0 đến min(n, K).",
-    "copySummary": "N={N}, K={K}, n={n}, k={k} | P(X={k})={exact}, P(X≥{k})={atLeast}, P(X≤{k})={atMost}, P(X>{k})={greaterThan}, P(X<{k})={lessThan} | kỳ vọng={mean}, độ lệch={stdDev}",
+    "copySummary": "N={N}, K={K}, n={n}, k={k} | P(X={k})={exact}, P(X≥{k})={atLeast}, P(X≤{k})={atMost}, P(X>{k})={greaterThan}, P(X<{k})={lessThan} | kỳ vọng={mean}, độ lệch chuẩn={stdDev}",
     "shufflerDeckLabel": "Danh sách bộ bài",
     "shufflerDeckPlaceholder": "Mỗi dòng một lá, hoặc số lượng x tên (VD: 4 x Át)",
     "shufflerDeckHint": "Hỗ trợ mỗi dòng 1 lá, \"4 x Tên lá\" hoặc \"4 Tên lá\" (tối đa 500 lá). Bỏ qua dòng bắt đầu bằng #.",

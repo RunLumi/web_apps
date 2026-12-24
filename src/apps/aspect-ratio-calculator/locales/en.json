@@ -2,7 +2,7 @@
   "name": "Aspect ratio calculator",
   "title": "Aspect ratio calculator, visual box resizer & crop helper",
   "summary": "Reduce exact ratios, resize with locked proportions, preview crops and copy CSS aspect-ratio rules.",
-  "description": "Calculate exact aspect ratios with GCD reduction, scale widths and heights with H.264 even-pixel rounding, inspect crop or letterbox percentages, and copy CSS aspect-ratio snippets.",
+  "description": "Calculate exact aspect ratios, resize width and height with H.264 even-pixel rounding, check crop or letterbox percentages and copy CSS aspect-ratio code.",
   "keywords": "aspect ratio calculator resize box 16:9 4:5 video resolution css padding-bottom crop letterbox h264 even pixels",
   "steps": [
     "Enter a width and height (including decimals) or select a preset such as 16:9, 4:5 or 1.91:1 OG.",
@@ -96,7 +96,7 @@
     "errInvalidNumber": "Enter a valid number (for example 1920 or 1.91).",
     "errNonPositive": "Dimensions must be greater than zero.",
     "errTooSmall": "Dimensions must be at least 0.01.",
-    "errTooLarge": "Dimensions must be 100,000 or less.",
+    "errTooLarge": "Dimensions must be 100000 or less.",
     "errTooManyDecimals": "Use at most 4 decimal places.",
     "errTargetEmpty": "Enter a target width or height.",
     "errWidthPrefix": "Width:",

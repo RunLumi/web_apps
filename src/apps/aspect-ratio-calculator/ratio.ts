@@ -320,6 +320,23 @@ export function scaleFromHeight(
   };
 }
 
+/**
+ * Size that "Use as current size" applies. The computed side keeps the even value
+ * when its input field shows it (after "Apply even size"); otherwise the rounded value.
+ */
+export function resizedSize(
+  scaled: ScaledDimension,
+  computedInput: string,
+): { width: number; height: number } {
+  const value =
+    computedInput.trim() === String(scaled.nearestEvenValue)
+      ? scaled.nearestEvenValue
+      : scaled.roundedValue;
+  return scaled.axis === 'height'
+    ? { width: scaled.width, height: value }
+    : { width: value, height: scaled.height };
+}
+
 export function compareFit(
   sourceWidth: number,
   sourceHeight: number,

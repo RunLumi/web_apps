@@ -360,3 +360,29 @@ describe('tab keyboard navigation', () => {
     );
   });
 });
+
+describe('screen reader announcements', () => {
+  it('announces the headline probability only, not the chart and full table', () => {
+    const app = readFileSync(
+      new URL('../src/apps/hypergeometric-calculator/App.tsx', import.meta.url),
+      'utf8',
+    );
+    const calculator = app.slice(
+      app.indexOf('id="panel-calculator"'),
+      app.indexOf('id="panel-shuffler"'),
+    );
+    assert.equal(calculator.match(/aria-live/g)?.length, 1);
+    const live = calculator.slice(calculator.indexOf('aria-live'));
+    const region = live.slice(0, live.indexOf('</div>'));
+    assert.match(region, /aria-atomic="true"/);
+    assert.match(region, /ui\.labelExact/);
+    assert.match(region, /calcResult\.exact/);
+    assert.doesNotMatch(region, /<table|<svg/);
+    // The region must stay mounted while the result changes: the condition goes inside it.
+    assert.match(
+      calculator,
+      /\{ui\.resultsHeading\}<\/h2>\s*(\{\/\*[\s\S]*?\*\/\}\s*)?<div\s+aria-live="polite"\s+aria-atomic="true"\s*>\s*\{calcResult\s+&&/,
+    );
+    assert.match(calculator, /<p role="alert">/);
+  });
+});

@@ -12,6 +12,7 @@ import {
   MIN_POWER_W,
   MIN_WEIGHT_KG,
   toKg,
+  weightBounds,
   zonesToCsv,
   type CsvZoneLabels,
 } from '../src/apps/cycling-ftp-zones/ftp.ts';
@@ -59,17 +60,17 @@ describe('calculateFtpZones', () => {
 
     assert.equal(byId.z1.minWatts, 0);
     assert.equal(byId.z1.maxWatts, 138);
-    assert.equal(byId.z2.minWatts, 140);
+    assert.equal(byId.z2.minWatts, 139);
     assert.equal(byId.z2.maxWatts, 188);
-    assert.equal(byId.z2.minWkg, 1.87);
-    assert.equal(byId.z2.maxWkg, 2.5);
-    assert.equal(byId.z3.minWatts, 190);
+    assert.equal(byId.z2.minWkg, 1.85);
+    assert.equal(byId.z2.maxWkg, 2.51);
+    assert.equal(byId.z3.minWatts, 189);
     assert.equal(byId.z3.maxWatts, 225);
-    assert.equal(byId.z4.minWatts, 228);
+    assert.equal(byId.z4.minWatts, 226);
     assert.equal(byId.z4.maxWatts, 263);
-    assert.equal(byId.z5.minWatts, 265);
+    assert.equal(byId.z5.minWatts, 264);
     assert.equal(byId.z5.maxWatts, 300);
-    assert.equal(byId.z6.minWatts, 303);
+    assert.equal(byId.z6.minWatts, 301);
     assert.equal(byId.z6.maxWatts, 375);
     assert.equal(byId.z7.minWatts, 375);
     assert.equal(byId.z7.maxWatts, null);
@@ -206,6 +207,43 @@ describe('calculateFtpZones', () => {
   });
 });
 
+describe('zone and input boundaries', () => {
+  it('leaves no watt between two zones, from the smallest to the largest FTP', () => {
+    for (const mode of ['direct', 'ramp'] as const) {
+      for (let power = MIN_POWER_W; power <= MAX_POWER_W; power += 1) {
+        const res = calculateFtpZones({ mode, power, weight: 75, weightUnit: 'kg' });
+        assert.ok(res.ok);
+        const { zones } = res.value;
+        for (let i = 1; i < zones.length; i += 1) {
+          const gap = zones[i].maxWatts === null ? 0 : 1;
+          assert.equal(zones[i].minWatts, zones[i - 1].maxWatts! + gap, `${mode} ${power} Z${i + 1}`);
+          if (zones[i].maxWatts !== null) assert.ok(zones[i].maxWatts! >= zones[i].minWatts);
+        }
+      }
+    }
+  });
+
+  it('rejects zero, negative and very large power', () => {
+    for (const power of [0, -250, 1e9]) {
+      const res = calculateFtpZones({ ...DEFAULT_FTP_INPUT, power });
+      assert.deepEqual(res, { ok: false, error: 'power_range' });
+    }
+  });
+
+  it('accepts the pound limits the error message states and rejects just outside them', () => {
+    assert.deepEqual(weightBounds('lb'), { min: 55.1, max: 551.2 });
+    assert.deepEqual(weightBounds('kg'), { min: 25, max: 250 });
+    const at = (weight: number) =>
+      calculateFtpZones({ ...DEFAULT_FTP_INPUT, weight, weightUnit: 'lb' }).ok;
+    assert.equal(at(55.1), true);
+    assert.equal(at(551.2), true);
+    assert.equal(at(55), false);
+    assert.equal(at(551.3), false);
+    assert.equal(at(0), false);
+    assert.equal(at(-160), false);
+  });
+});
+
 describe('formatPctRange and CSV export', () => {
   it('formats zone percentage labels cleanly', () => {
     assert.equal(formatPctRange({ minPct: 0, maxPct: 0.55 }), '< 55%');
@@ -229,8 +267,8 @@ describe('formatPctRange and CSV export', () => {
     const lines = csv.split('\r\n');
     assert.equal(lines.length, 8);
     assert.equal(lines[0], 'Zone,Training focus,% FTP,Power (W),W/kg,% LTHR (ref.)');
-    assert.equal(lines[1], 'Z1,Active Recovery,< 55%,< 138 W,< 1.83 W/kg,< 68%');
-    assert.equal(lines[2], 'Z2,Endurance,56%–75%,140–188 W,1.87–2.50 W/kg,69–83%');
+    assert.equal(lines[1], 'Z1,Active Recovery,< 55%,≤ 138 W,≤ 1.84 W/kg,< 68%');
+    assert.equal(lines[2], 'Z2,Endurance,56%–75%,139–188 W,1.85–2.51 W/kg,69–83%');
     assert.equal(lines[7], 'Z7,Neuromuscular Power,> 150%,> 375 W,> 5.00 W/kg,N/A');
   });
 });

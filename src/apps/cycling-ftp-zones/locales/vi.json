@@ -2,14 +2,14 @@
   "name": "Tính vùng công suất FTP xe đạp",
   "title": "Tính vùng công suất FTP xe đạp & Watt/kg (7 vùng Coggan)",
   "summary": "Ước tính chỉ số FTP từ bài test 20 phút, Ramp test hoặc 8 phút; tính nhanh W/kg, khoảng tập Sweet Spot và đầy đủ 7 vùng công suất Coggan kèm xuất file CSV.",
-  "description": "Công cụ tính vùng công suất đạp xe (FTP) chạy hoàn toàn trên trình duyệt. Hỗ trợ nhập trực tiếp hoặc ước tính qua bài test chuẩn, quy đổi kg/lb, xem bảng 7 vùng Coggan, Sweet Spot và tải CSV.",
+  "description": "Tính FTP xe đạp miễn phí: nhập FTP hoặc ước tính từ bài test 20 phút, Ramp hay 8 phút. Xem 7 vùng công suất Coggan, W/kg và tải file CSV.",
   "keywords": "tính ftp xe đạp vùng công suất đạp xe coggan watt kg w/kg sweet spot bài test 20 phút ramp test 8 phút luyện tập đạp xe",
   "steps": [
     "Chọn nhập FTP trực tiếp hoặc ước tính từ bài test 20 phút (×0,95), Ramp test (×0,75) hay bài test 8 phút (×0,90), rồi nhập công suất đo được (Watt).",
     "Chọn đơn vị kg hoặc lb và nhập cân nặng để tính chính xác tỷ lệ công suất trên trọng lượng (W/kg) cùng mức tham chiếu thể lực chung.",
     "Xem khoảng tập Sweet Spot và bảng 7 vùng công suất Coggan kèm W/kg, gợi ý % nhịp tim LTHR và thanh cường độ trực quan; sau đó sao chép tóm tắt hoặc tải xuống file CSV."
   ],
-  "example": "Với FTP trực tiếp 250 W và cân nặng 75 kg, tỷ lệ công suất trên trọng lượng đạt 3,33 W/kg (mức tham chiếu Tốt). Vùng 2 (Sức bền) nằm trong khoảng 140–188 W (56%–75% FTP, 1,87–2,50 W/kg), Vùng 4 (Ngưỡng Lactate) là 228–263 W (91%–105% FTP) và khoảng Sweet Spot nằm ở 220–235 W (88%–94% FTP).",
+  "example": "Với FTP trực tiếp 250 W và cân nặng 75 kg, tỷ lệ công suất trên trọng lượng đạt 3,33 W/kg (mức tham chiếu Tốt). Vùng 2 (Sức bền) nằm trong khoảng 139–188 W (56%–75% FTP, 1,85–2,51 W/kg), Vùng 4 (Ngưỡng Lactate) là 226–263 W (91%–105% FTP) và khoảng Sweet Spot nằm ở 220–235 W (88%–94% FTP).",
   "faqs": [
     {
       "q": "Nên chọn công thức ước tính FTP nào: 20 phút, Ramp test hay 8 phút?",

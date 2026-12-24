@@ -1,15 +1,15 @@
 {
   "name": "Cycling FTP Power Zones Calculator",
-  "title": "Cycling FTP Power Zones & Watts/kg Calculator (7 Coggan Zones)",
+  "title": "Cycling FTP Zones Calculator: 7 Coggan Zones & W/kg",
   "summary": "Estimate your cycling FTP from a 20-minute, ramp, or 8-minute test, compute watts per kilogram (W/kg), Sweet Spot range, and all 7 Coggan Classic power zones with CSV export.",
-  "description": "Free browser-based cycling FTP calculator. Enter your FTP directly or estimate it from standard power tests, convert kg or lb, inspect your 7-zone Coggan training table and Sweet Spot target, and download zones as CSV.",
+  "description": "Free cycling FTP calculator: enter your FTP or estimate it from a 20-minute, ramp or 8-minute test. Get 7 Coggan power zones, W/kg and CSV export.",
   "keywords": "cycling ftp calculator power zones coggan watts per kg w/kg sweet spot 20 minute test ramp test 8 minute test bike training zones",
   "steps": [
     "Choose whether to enter your FTP directly or estimate it from a 20-minute test (×0.95), ramp test (×0.75), or 8-minute test (×0.90), then enter your measured power in watts.",
     "Select kg or lb and enter your body weight to calculate your exact power-to-weight ratio (W/kg) and general fitness reference band.",
     "Review your Sweet Spot target and all 7 Coggan Classic power zones with W/kg ranges, approximate % LTHR cues, and proportional zone bars, then copy a summary or download the table as CSV."
   ],
-  "example": "With a direct FTP of 250 W and a body weight of 75 kg, your power-to-weight ratio is 3.33 W/kg (Good general reference band). Zone 2 Endurance covers 140–188 W (56%–75% FTP, 1.87–2.50 W/kg), Zone 4 Lactate Threshold covers 228–263 W (91%–105% FTP), and the Sweet Spot training range sits at 220–235 W (88%–94% FTP).",
+  "example": "With a direct FTP of 250 W and a body weight of 75 kg, your power-to-weight ratio is 3.33 W/kg (Good general reference band). Zone 2 Endurance covers 139–188 W (56%–75% FTP, 1.85–2.51 W/kg), Zone 4 Lactate Threshold covers 226–263 W (91%–105% FTP), and the Sweet Spot training range sits at 220–235 W (88%–94% FTP).",
   "faqs": [
     {
       "q": "Which FTP test formula should I use: 20-minute, ramp, or 8-minute?",

@@ -243,10 +243,12 @@ const UNIT_PATTERNS: readonly { unit: UnitKey; regex: RegExp }[] = [
 
 const SINGLE_QTY_SOURCE =
   `(?:\\d+\\s+[\\d]+/[\\d]+` +
+  // Hyphenated mixed number ("1-1/2"), only with a proper kitchen fraction after the hyphen.
+  `|\\d+-(?:1/2|[12]/3|[13]/4|[1357]/8)(?!\\d)` +
   `|\\d+[\\s-]*[${UNICODE_FRACTION_CLASS}]` +
   `|\\d+\\s*/\\s*\\d+` +
   `|[${UNICODE_FRACTION_CLASS}]` +
-  `|\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?` +
+  `|[1-9]\\d{0,2}(?:,\\d{3})+(?:\\.\\d+)?` +
   `|\\d+(?:[.,]\\d+)?)`;
 
 const RANGE_QTY_REGEX = new RegExp(
@@ -308,8 +310,8 @@ function parseSingleQuantity(raw: string): number | null {
     }
   }
 
-  // Mixed ASCII fraction, e.g. "1 1/2"
-  const asciiMixed = cleaned.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  // Mixed ASCII fraction, e.g. "1 1/2" or "1-1/2"
+  const asciiMixed = cleaned.match(/^(\d+)(?:\s+|-)(\d+)\s*\/\s*(\d+)$/);
   if (asciiMixed) {
     const whole = Number(asciiMixed[1]);
     const num = Number(asciiMixed[2]);
@@ -332,7 +334,7 @@ function parseSingleQuantity(raw: string): number | null {
   }
 
   // Thousands-separated number, e.g. "1,000" or "1,000.5"
-  if (/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(cleaned)) {
+  if (/^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/.test(cleaned)) {
     const value = Number(cleaned.replaceAll(',', ''));
     return Number.isFinite(value) ? value : null;
   }
