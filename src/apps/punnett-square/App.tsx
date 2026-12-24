@@ -1,10 +1,11 @@
-import { useState, type CSSProperties } from 'react';
+import { useId, useState, type CSSProperties } from 'react';
 import { Copy } from '../../components/Controls';
 import { formatNumber, formatPercent } from '../../lib/i18n/format';
 import type { AppProps, LocaleId } from '../../lib/model';
 import {
   computeCross,
   formatCrossSummary,
+  formatRatioAnnouncement,
   type CrossErrorCode,
   type CrossMode,
   type DominanceMode,
@@ -59,6 +60,16 @@ const SWATCH_BASE: CSSProperties = {
   flexShrink: 0,
 };
 
+const SR_ONLY: CSSProperties = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  margin: '-1px',
+  overflow: 'hidden',
+  clip: 'rect(0 0 0 0)',
+  whiteSpace: 'nowrap',
+};
+
 function formatExactPercent(lang: LocaleId, fraction: number): string {
   const pct = fraction * 100;
   if (Math.abs(pct - Math.round(pct)) < 1e-9) {
@@ -89,6 +100,7 @@ function getErrorMessage(
 }
 
 export default function App({ lang, ui, common }: AppProps) {
+  const errorId = useId();
   const [mode, setMode] = useState<CrossMode>('monohybrid');
   const [dominance, setDominance] = useState<DominanceMode>('complete');
   const [parent1, setParent1] = useState('Aa');
@@ -214,6 +226,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     : ui.parent1DiPlaceholder
                 }
                 aria-invalid={!outcome.ok && outcome.field !== 'parent2'}
+                aria-describedby={!outcome.ok && outcome.field !== 'parent2' ? errorId : undefined}
                 onChange={(e) => setParent1(e.target.value)}
               />
             </label>
@@ -232,6 +245,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     : ui.parent2DiPlaceholder
                 }
                 aria-invalid={!outcome.ok && outcome.field !== 'parent1'}
+                aria-describedby={!outcome.ok && outcome.field !== 'parent1' ? errorId : undefined}
                 onChange={(e) => setParent2(e.target.value)}
               />
             </label>
@@ -342,10 +356,18 @@ export default function App({ lang, ui, common }: AppProps) {
 
       <div className="stack panel">
         <h2>{ui.resultHeading}</h2>
+        <p role="status" style={SR_ONLY}>
+          {formatRatioAnnouncement(outcome, {
+            genotypeRatioLabel: ui.genotypeRatioLabel,
+            phenotypeRatioLabel: ui.phenotypeRatioLabel,
+          })}
+        </p>
         {!outcome.ok ? (
-          <p role="alert">{getErrorMessage(outcome.code, mode, ui)}</p>
+          <p role="alert" id={errorId}>
+            {getErrorMessage(outcome.code, mode, ui)}
+          </p>
         ) : (
-          <div className="stack" aria-live="polite">
+          <div className="stack">
             <div className="pair">
               <div>
                 <p className="meta">{ui.phenotypeRatioLabel}</p>
@@ -375,6 +397,7 @@ export default function App({ lang, ui, common }: AppProps) {
               <p className="meta">{ui.gametesCaption}</p>
               <div className="table-scroll">
                 <table
+                  aria-label={ui.punnettHeading}
                   dir="ltr"
                   style={{
                     borderCollapse: 'collapse',
@@ -449,7 +472,7 @@ export default function App({ lang, ui, common }: AppProps) {
             <div className="stack">
               <h3>{ui.genotypesHeading}</h3>
               <div className="table-scroll">
-                <table>
+                <table aria-label={ui.genotypesHeading}>
                   <thead>
                     <tr>
                       <th scope="col">{ui.colGenotype}</th>
@@ -493,7 +516,7 @@ export default function App({ lang, ui, common }: AppProps) {
             <div className="stack">
               <h3>{ui.phenotypesHeading}</h3>
               <div className="table-scroll">
-                <table>
+                <table aria-label={ui.phenotypesHeading}>
                   <thead>
                     <tr>
                       <th scope="col">{ui.colPhenotype}</th>

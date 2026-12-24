@@ -155,7 +155,8 @@ export function textToBraille(
   let inNumber = false;
   let cellCount = 0;
 
-  for (const ch of input) {
+  // A typographic apostrophe between letters (it’s) is the same UEB apostrophe as '.
+  for (const ch of input.replace(/(?<=[A-Za-z])’(?=[A-Za-z])/g, "'")) {
     if (ch >= '0' && ch <= '9') {
       if (!inNumber) {
         out.push(NUMBER_CELL);
@@ -177,7 +178,8 @@ export function textToBraille(
     }
 
     const wasInNumber = inNumber;
-    inNumber = false;
+    // UEB: a full stop or comma does not end numeric mode (3.5, 1,000).
+    inNumber = inNumber && (ch === '.' || ch === ',');
 
     const lower = ch.toLowerCase();
     const isAsciiUpper = ch >= 'A' && ch <= 'Z';
@@ -310,7 +312,7 @@ export function brailleToText(input: string): string {
     const punct = GLYPH_TO_PUNCT.get(ch);
     if (punct) {
       out.push(punct);
-      numberMode = false;
+      numberMode = numberMode && (punct === '.' || punct === ',');
       capitalNext = false;
       continue;
     }

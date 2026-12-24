@@ -17,7 +17,7 @@
     },
     {
       "q": "Why do numbers start with the ⠼ indicator and reuse letters a–j?",
-      "a": "Six-dot Braille has 64 possible dot combinations, so digits 1–9 and 0 share the same cell patterns as letters a–j. The number indicator ⠼ (dots 3, 4, 5, 6) switches reading mode to digits until a space or non-digit cell ends the numeric run."
+      "a": "Six-dot Braille has 64 possible dot combinations, so digits 1–9 and 0 share the same cell patterns as letters a–j. The number indicator ⠼ (dots 3, 4, 5, 6) switches reading mode to digits. A full stop or comma keeps that mode (3.5 is ⠼⠉⠲⠑); a space or any other character ends it."
     },
     {
       "q": "How does the Unicode Braille dot formula work?",

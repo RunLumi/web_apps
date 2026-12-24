@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useId, useMemo, useState, type CSSProperties } from 'react';
 import { Copy, Download, Range } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
 import {
@@ -7,8 +7,10 @@ import {
   INITIAL_CONFIG,
   LIMITS,
   PRESETS,
+  errorDescribes,
   evaluateContrast,
   generateEmailButton,
+  invalidFields,
   normalizeHexColor,
   type Alignment,
   type ButtonConfig,
@@ -17,6 +19,7 @@ import {
   type ExportMode,
   type FontStackId,
   type FontWeight,
+  type InputField,
   type PresetId,
   type WidthMode,
 } from './button';
@@ -56,6 +59,15 @@ export default function App({ ui, common }: AppProps) {
   const [darkPreview, setDarkPreview] = useState(false);
 
   const result = useMemo(() => generateEmailButton(config), [config]);
+  const errorId = useId();
+  const invalid = invalidFields(config);
+  const invalidProps = (field: InputField) =>
+    invalid.includes(field)
+      ? {
+          'aria-invalid': true,
+          'aria-describedby': !result.ok && errorDescribes(result.error, field) ? errorId : undefined,
+        }
+      : {};
 
   const bgNormalized = normalizeHexColor(config.bgColor);
   const textNormalized = normalizeHexColor(config.textColor);
@@ -157,6 +169,7 @@ export default function App({ ui, common }: AppProps) {
             <input
               type="text"
               value={config.label}
+              {...invalidProps('label')}
               maxLength={LIMITS.maxLabelLength}
               placeholder={ui.labelPlaceholder}
               onChange={(e) => update('label', e.target.value)}
@@ -168,13 +181,14 @@ export default function App({ ui, common }: AppProps) {
               type="text"
               dir="ltr"
               value={config.url}
+              {...invalidProps('url')}
               maxLength={LIMITS.maxUrlLength}
               placeholder={ui.urlPlaceholder}
               onChange={(e) => update('url', e.target.value)}
             />
           </label>
           {!result.ok && (
-            <p role="alert" style={{ color: '#b91c1c', margin: 0 }}>
+            <p id={errorId} role="alert" style={{ color: '#b91c1c', margin: 0 }}>
               {ui[ERROR_KEYS[result.error]]}
             </p>
           )}
@@ -197,6 +211,7 @@ export default function App({ ui, common }: AppProps) {
                   dir="ltr"
                   aria-label={`${ui.bgColor} (${ui.hexCode})`}
                   value={config.bgColor}
+                  {...invalidProps('bgColor')}
                   onChange={(e) => update('bgColor', e.target.value)}
                   style={{ minWidth: 0, flex: 1 }}
                 />
@@ -216,6 +231,7 @@ export default function App({ ui, common }: AppProps) {
                   dir="ltr"
                   aria-label={`${ui.textColor} (${ui.hexCode})`}
                   value={config.textColor}
+                  {...invalidProps('textColor')}
                   onChange={(e) => update('textColor', e.target.value)}
                   style={{ minWidth: 0, flex: 1 }}
                 />
@@ -238,6 +254,7 @@ export default function App({ ui, common }: AppProps) {
                   dir="ltr"
                   aria-label={`${ui.borderColor} (${ui.hexCode})`}
                   value={config.borderColor}
+                  {...invalidProps('borderColor')}
                   onChange={(e) => update('borderColor', e.target.value)}
                   style={{ minWidth: 0, flex: 1 }}
                 />

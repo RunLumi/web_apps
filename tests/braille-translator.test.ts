@@ -103,6 +103,30 @@ describe('braille-translator', () => {
     assert.equal(brailleToText(withNonDigitLetter.braille), '12k34');
   });
 
+  it('keeps numeric mode through a full stop or comma, but not other characters', () => {
+    assert.equal(textToBraille('3.5').braille, '⠼⠉⠲⠑');
+    assert.equal(textToBraille('1,000').braille, '⠼⠁⠂⠚⠚⠚');
+    assert.equal(brailleToText('⠼⠉⠲⠑'), '3.5');
+    assert.equal(brailleToText('⠼⠁⠂⠚⠚⠚'), '1,000');
+
+    // Letters a–j after the point still need the letter sign; a space or hyphen ends the run.
+    assert.equal(textToBraille('5.a').braille, '⠼⠑⠲⠰⠁');
+    assert.equal(brailleToText('⠼⠑⠲⠰⠁'), '5.a');
+    assert.equal(textToBraille('1, 2-3').braille, '⠼⠁⠂ ⠼⠃⠤⠼⠉');
+    assert.equal(textToBraille('a.5').braille, '⠁⠲⠼⠑');
+    assert.equal(brailleToText('⠼⠁⠤⠁'), '1-a');
+  });
+
+  it('reads a typographic apostrophe between letters as an apostrophe', () => {
+    assert.equal(textToBraille('it’s').braille, '⠊⠞⠄⠎');
+    assert.equal(brailleToText(textToBraille('it’s').braille), "it's");
+
+    // At a word edge it may be a closing quote, which this tool does not map.
+    const quoted = textToBraille('a’ ’b');
+    assert.equal(quoted.braille, '⠁’ ’⠃');
+    assert.equal(quoted.cells.filter((cell) => cell.unmapped).length, 2);
+  });
+
   it('translates and round-trips all supported punctuation marks', () => {
     const sample = "Hi, it's (ok): yes; no - wait! really?";
     const encoded = textToBraille(sample);

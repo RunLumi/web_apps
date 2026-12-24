@@ -1,0 +1,68 @@
+{
+  "name": "Calculateur de bénéfice POD",
+  "title": "Calculateur de marge en print on demand (t-shirts, merch)",
+  "summary": "Calculez le bénéfice net par article, la marge, le ROI, le seuil de rentabilité et le revenu mensuel de vos vêtements et produits en impression à la demande.",
+  "description": "Estimez vos gains sur t-shirts et merch en print on demand : frais Etsy, Shopify, Amazon Merch ou perso, seuil de rentabilité et export CSV.",
+  "keywords": "calculer marge print on demand calculateur bénéfice pod t-shirt impression à la demande frais etsy shopify amazon merch seuil de rentabilité",
+  "steps": [
+    "Choisissez un préréglage de plateforme (Etsy, Shopify, Amazon Merch ou Personnalisé) pour préremplir les frais habituels de transaction, de paiement et de mise en vente.",
+    "Saisissez le prix de vente, les frais de port facturés, le coût de base du produit, les frais d'expédition du prestataire, la remise, le budget publicitaire par commande et le nombre de ventes mensuelles prévu.",
+    "Consultez le bénéfice net par article, la marge, le ROI, le prix de vente au seuil de rentabilité et les projections mensuelles, puis copiez ou téléchargez le détail en CSV."
+  ],
+  "example": "Vous vendez un t-shirt sur Etsy 28,00 $ plus 4,99 $ de frais de port (32,99 $ de chiffre d'affaires brut), avec un coût de base de 11,50 $, 4,50 $ de frais d'expédition du prestataire, 0 % de remise, 6,5 % de frais de transaction (2,14 $), 3,0 % + 0,25 $ de frais de paiement (1,24 $), 0,20 $ de frais de mise en vente et 3,50 $ de publicité. Vous obtenez 3,58 $ de frais de plateforme au total, 23,08 $ de coût total, 9,91 $ de bénéfice net par article, une marge de 30,03 %, un ROI de 42,91 %, un prix de vente au seuil de rentabilité de 17,06 $ et 990,60 $ de bénéfice mensuel pour 100 articles.",
+  "faqs": [
+    {
+      "q": "Comment est calculé le prix de vente au seuil de rentabilité ?",
+      "a": "Le calculateur cherche le prix de vente, avant remise et hors frais de port, pour lequel le bénéfice net est nul, en tenant compte de la remise, des frais de transaction et de paiement en pourcentage, des frais fixes, du coût de base, de l'expédition par le prestataire et de la publicité par commande. Si les frais de port facturés couvrent déjà tous les coûts et frais, ce prix est de 0,00. Sinon, le résultat est arrondi au centime supérieur, afin que ce prix couvre tous les coûts et frais."
+    },
+    {
+      "q": "Quels frais de plateforme sont inclus dans les préréglages ?",
+      "a": "Etsy préremplit 6,5 % de frais de transaction, 3,0 % + 0,25 de traitement du paiement et 0,20 de frais de mise en vente. Shopify préremplit 0 % de frais de transaction et 2,9 % + 0,30 de traitement du paiement. Amazon Merch préremplit des frais de plateforme de 15 %. Vous pouvez modifier chaque champ si votre abonnement, votre pays ou votre niche applique d'autres taux."
+    },
+    {
+      "q": "Quelle est la différence entre la marge et le ROI ?",
+      "a": "La marge divise le bénéfice net par le chiffre d'affaires brut (ce qu'il vous reste sur chaque dollar encaissé auprès de l'acheteur). Le ROI divise le bénéfice net par le coût total, qui comprend le coût de base, l'expédition, les frais de plateforme et la publicité (le rendement de l'argent dépensé pour produire et vendre la commande)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Prix et coûts",
+    "platformLabel": "Préréglage des frais de plateforme",
+    "presetEtsy": "Etsy",
+    "presetShopify": "Shopify",
+    "presetAmazonMerch": "Amazon Merch",
+    "presetCustom": "Personnalisé",
+    "pricingHeading": "Prix de la commande et publicité",
+    "retailPrice": "Prix de vente",
+    "shippingCharged": "Frais de port facturés",
+    "discountPct": "Remise (%)",
+    "adCostPerOrder": "Coût publicitaire par commande",
+    "costsHeading": "Production et expédition",
+    "baseCost": "Coût de base du produit",
+    "fulfillmentShipping": "Frais d'expédition du prestataire",
+    "feesHeading": "Frais de plateforme et de paiement",
+    "transactionPct": "Frais de transaction (%)",
+    "paymentPct": "Frais de paiement (%)",
+    "paymentFixed": "Frais de paiement fixes",
+    "listingFee": "Frais de mise en vente",
+    "monthlyUnits": "Ventes par mois (unités)",
+    "resetDefaults": "Rétablir les valeurs par défaut",
+    "summaryHeading": "Résumé du bénéfice",
+    "netProfitLabel": "Bénéfice net par article",
+    "profitMargin": "Marge bénéficiaire",
+    "roi": "ROI (retour sur coûts)",
+    "breakEvenPrice": "Prix de vente au seuil de rentabilité",
+    "monthlyRevenue": "Chiffre d'affaires mensuel",
+    "monthlyProfit": "Bénéfice net mensuel",
+    "breakdownHeading": "Détail par commande",
+    "metric": "Poste",
+    "value": "Montant",
+    "discountedPrice": "Prix de vente après remise",
+    "grossRevenue": "Chiffre d'affaires brut par commande",
+    "transactionFee": "Frais de transaction",
+    "paymentFee": "Frais de traitement du paiement",
+    "totalFees": "Total des frais de plateforme",
+    "totalCost": "Coût total par commande",
+    "netProfit": "Bénéfice net par article",
+    "errorInvalid": "Saisissez des nombres valides et non négatifs (prix de vente supérieur à 0, pourcentages de 0 à 99, et frais de transaction + paiement inférieurs à 100 % au total)."
+  }
+}

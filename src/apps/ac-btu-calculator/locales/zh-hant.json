@@ -1,0 +1,78 @@
+{
+  "name": "冷氣BTU計算器",
+  "title": "冷氣噸數與BTU計算機：依房間大小選冷氣",
+  "summary": "以ENERGY STAR的房間面積對照表為基礎，加上天花板高度、日照、人數、廚房熱源與隔熱狀況，算出房間適合的冷氣冷房能力。",
+  "description": "窗型、分離式或移動式冷氣要裝多大？輸入公尺或英尺尺寸，即可得到BTU/h、建議的標準機型、冷房能力kW、冷凍噸與大約匹數。",
+  "keywords": "冷氣噸數計算 房間大小選冷氣 btu計算機 冷房能力計算 kw換算 冷氣幾匹 冷凍噸 分離式冷氣 窗型冷氣 移動式冷氣",
+  "steps": [
+    "選擇英制（ft）或公制（m），輸入房間的長度、寬度、天花板高度與平常人數。",
+    "選擇房間的日照程度與牆面、窗戶的隔熱狀況；如果經常使用烹調設備，請勾選廚房選項。",
+    "查看建議的標準冷氣規格，比較精確的BTU/h、kW、冷凍噸與匹數，並檢視調整明細或複製摘要。"
+  ],
+  "example": "以15 ft × 20 ft（300 ft² / 27.9 m²）的房間為例：標準天花板高度8 ft、日照普通、2人、非廚房、隔熱普通。ENERGY STAR基本冷房能力為7,000 BTU/h，各項調整合計0 BTU，因此精確冷房負荷為7,000 BTU/h（2.05 kW、0.58冷凍噸、約0.78匹）。向上取到最接近的標準規格，建議選用8,000 BTU/h的冷氣。",
+  "faqs": [
+    {
+      "q": "為什麼要向上取到標準冷氣規格？",
+      "a": "廠商生產的家用冷氣採固定級距，例如6,000、8,000、9,000、12,000與18,000 BTU/h。稍微往上一級，可讓冷氣在炎熱的夏日不必持續運轉就能充分降溫，同時避免容量過大而使室內潮濕。"
+    },
+    {
+      "q": "BTU/h、kW、冷凍噸和匹如何換算？",
+      "a": "1 kW冷房能力等於3,412.14 BTU/h，1冷凍噸等於12,000 BTU/h。許多市場的家用冷氣也以匹（HP）標示，通常以1匹約等於9,000 BTU/h估算（即1.5匹 ≈ 12,000–13,500 BTU/h，2匹 ≈ 18,000 BTU/h）。"
+    },
+    {
+      "q": "為什麼廚房要多加4,000 BTU/h？",
+      "a": "烤箱、爐具、冰箱與洗碗機會持續散發熱氣與濕氣，一般臥室或客廳並沒有這些熱源。依照ENERGY STAR的建議，多加4,000 BTU/h可讓廚房在烹調時仍保持舒適。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "房間資料",
+    "unitsLabel": "單位制",
+    "unitsImperial": "英制（ft）",
+    "unitsMetric": "公制（m）",
+    "lengthLabel": "房間長度",
+    "widthLabel": "房間寬度",
+    "ceilingHeightLabel": "天花板高度",
+    "occupantsLabel": "使用人數",
+    "sunLabel": "日照程度",
+    "sunShaded": "遮蔭很多（-10%）",
+    "sunAverage": "日照普通（0%）",
+    "sunSunny": "日照強烈（+10%）",
+    "insulationLabel": "隔熱品質",
+    "insulationGood": "隔熱良好（-5%）",
+    "insulationAverage": "隔熱普通（0%）",
+    "insulationPoor": "隔熱不佳（+15%）",
+    "kitchenLabel": "此房間是廚房（+4,000 BTU）",
+    "resetDefaults": "還原預設值",
+    "resultsHeading": "冷房能力估算",
+    "recommendedLabel": "建議冷氣規格",
+    "standardSizeNote": "已向上取到最接近的標準冷房能力",
+    "roomAreaLabel": "房間面積",
+    "exactBtuLabel": "計算所得冷房負荷",
+    "kwCoolingLabel": "冷房能力（kW）",
+    "tonsCoolingLabel": "冷凍噸數",
+    "hpApproxLabel": "大約匹數（HP）",
+    "breakdownHeading": "BTU調整明細",
+    "colFactor": "項目",
+    "colAdjustment": "BTU增減",
+    "rowBaseBtu": "基本冷房能力（依房間面積）",
+    "rowHeightAdj": "天花板高度調整",
+    "rowSunAdj": "日照調整",
+    "rowOccupantsAdj": "額外人數（超過2人）",
+    "rowKitchenAdj": "廚房熱負荷",
+    "rowInsulationAdj": "隔熱調整",
+    "rowTotalBtu": "冷房負荷總計",
+    "rowRecommendedBtu": "最接近的標準冷氣",
+    "ceilingNoteStandard": "標準高度（≤ 8 ft / 2.44 m）",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "ft²",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "冷凍噸",
+    "unitHp": "匹",
+    "summaryTitle": "冷氣BTU選型摘要",
+    "copySummaryLabel": "複製摘要",
+    "errorInvalid": "請輸入有效的正數尺寸（長與寬最多1,000，天花板高度最多100），人數須為1到500之間的整數。"
+  }
+}

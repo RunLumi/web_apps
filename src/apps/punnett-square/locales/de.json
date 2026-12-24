@@ -1,0 +1,81 @@
+{
+  "name": "Punnett-Quadrat-Rechner",
+  "title": "Punnett-Quadrat-Rechner: Kreuzungsschema erstellen",
+  "summary": "Monohybride 2×2- und dihybride 4×4-Kreuzungen mit Genotyp- und Phänotypverhältnissen aufstellen.",
+  "description": "Mono- und dihybride Punnett-Quadrate mit Genotyp- und Phänotypverhältnis erstellen, intermediären Erbgang testen und Zusammenfassung kopieren.",
+  "keywords": "punnett quadrat rechner kreuzungsschema kombinationsquadrat mendelsche regeln monohybrid dihybrid genotyp phänotyp allele vererbung genetik",
+  "steps": [
+    "Wähle Monohybrid (2×2) für ein Gen oder Dihybrid (4×4) für zwei unabhängige Gene und gib die Genotypen beider Eltern ein oder nutze eine Schnellvorlage.",
+    "Bei monohybriden Kreuzungen kannst du zwischen dominant-rezessivem und intermediärem Erbgang wechseln und eigene Merkmalsnamen für die Phänotypen vergeben.",
+    "Prüfe das farbig hinterlegte Punnett-Quadrat, die Wahrscheinlichkeitstabellen für Genotypen und Phänotypen und die gekürzten Verhältnisse und kopiere dann die Zusammenfassung."
+  ],
+  "example": "Bei der monohybriden Kreuzung Aa × Aa ergeben die Keimzellen A und a 4 Felder: 1 AA (25 %), 2 Aa (50 %) und 1 aa (25 %), also ein Genotypverhältnis von 1:2:1. Beim dominant-rezessiven Erbgang haben AA und Aa denselben Phänotyp: 75 % dominant und 25 % rezessiv (Phänotypverhältnis 3:1). Bei der dihybriden Kreuzung AaBb × AaBb führen 16 Kombinationen zum klassischen Phänotypverhältnis 9:3:3:1 (56,25 %, 18,75 %, 18,75 % und 6,25 %).",
+  "faqs": [
+    {
+      "q": "Was ist der Unterschied zwischen einem monohybriden und einem dihybriden Erbgang?",
+      "a": "Ein monohybrider Erbgang betrachtet ein Gen mit zwei Allelen (etwa Aa × Aa) in einem 2×2-Quadrat mit 4 Kombinationen. Ein dihybrider Erbgang betrachtet zwei unabhängig voneinander vererbte Gene (etwa AaBb × AaBb) in einem 4×4-Quadrat mit 16 Kombinationen."
+    },
+    {
+      "q": "Wie verändert der intermediäre Erbgang das Phänotypverhältnis?",
+      "a": "Beim dominant-rezessiven Erbgang zeigen heterozygote Nachkommen (Aa) denselben Phänotyp wie homozygot dominante (AA), bei Aa × Aa entsteht 3:1. Beim intermediären Erbgang (unvollständige Dominanz) zeigt Aa eine Zwischenform, sodass das Phänotypverhältnis dem Genotypverhältnis 1:2:1 entspricht."
+    },
+    {
+      "q": "Folgen alle Merkmale in der Natur den einfachen mendelschen Verhältnissen im Punnett-Quadrat?",
+      "a": "Nein. Viele Merkmale sind polygen (von mehreren Genen bestimmt), kodominant (beide Allele werden ausgeprägt, wie bei den AB0-Blutgruppen), geschlechtsgebunden, auf demselben Chromosom gekoppelt oder stark von der Umwelt beeinflusst. Das Punnett-Quadrat bildet idealisierte Fälle mit einem Gen und mit unabhängiger Verteilung ab."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Art der Kreuzung",
+    "modeMonohybrid": "Monohybrid (2×2)",
+    "modeDihybrid": "Dihybrid (4×4)",
+    "presetsLabel": "Schnellvorlagen",
+    "parentsHeading": "Genotypen der Eltern",
+    "parent1Label": "Elternteil 1",
+    "parent2Label": "Elternteil 2",
+    "parent1MonoPlaceholder": "z. B. Aa",
+    "parent2MonoPlaceholder": "z. B. Aa",
+    "parent1DiPlaceholder": "z. B. AaBb",
+    "parent2DiPlaceholder": "z. B. AaBb",
+    "swapParents": "Eltern tauschen",
+    "dominanceLabel": "Art des Erbgangs",
+    "dominanceComplete": "Dominant-rezessiv",
+    "dominanceIncomplete": "Intermediär",
+    "traitLabelsHeading": "Merkmalsnamen (optional)",
+    "gene1DominantLabel": "Dominantes Merkmal (Gen 1)",
+    "gene1RecessiveLabel": "Rezessives Merkmal (Gen 1)",
+    "gene1IntermediateLabel": "Intermediäres Merkmal",
+    "gene2DominantLabel": "Dominantes Merkmal (Gen 2)",
+    "gene2RecessiveLabel": "Rezessives Merkmal (Gen 2)",
+    "traitPlaceholderDom": "Dominantes Merkmal",
+    "traitPlaceholderRec": "Rezessives Merkmal",
+    "traitPlaceholderInt": "Zwischenform",
+    "traitPlaceholderDom1": "Gen 1 dominant",
+    "traitPlaceholderRec1": "Gen 1 rezessiv",
+    "traitPlaceholderDom2": "Gen 2 dominant",
+    "traitPlaceholderRec2": "Gen 2 rezessiv",
+    "resultHeading": "Ergebnis der Kreuzung",
+    "punnettHeading": "Punnett-Quadrat",
+    "gametesCaption": "Keimzellen von Elternteil 1 (Zeilen) × Keimzellen von Elternteil 2 (Spalten)",
+    "cornerHeader": "P1 \\ P2",
+    "genotypeRatioLabel": "Genotypverhältnis",
+    "phenotypeRatioLabel": "Phänotypverhältnis",
+    "totalOffspringLabel": "Kombinationen insgesamt",
+    "genotypesHeading": "Genotypen im Überblick",
+    "phenotypesHeading": "Phänotypen im Überblick",
+    "colGenotype": "Genotyp",
+    "colPhenotype": "Phänotyp",
+    "colCount": "Anzahl",
+    "colShare": "Wahrscheinlichkeit",
+    "colRatio": "Verhältnis",
+    "phenoDominant": "dominant",
+    "phenoIntermediate": "intermediär",
+    "phenoRecessive": "rezessiv",
+    "summaryTitle": "Zusammenfassung des Punnett-Quadrats",
+    "crossLabel": "Kreuzung",
+    "errorEmptyInput": "Gib die Genotypen beider Eltern ein.",
+    "errorInvalidMono": "Gib pro Elternteil 2 Buchstaben desselben Gens ein (zum Beispiel AA, Aa oder aa).",
+    "errorInvalidDi": "Gib pro Elternteil 4 Buchstaben für 2 Genpaare ein (zum Beispiel AaBb oder aabb).",
+    "errorLetterMismatch": "Beide Eltern müssen dieselben Genbuchstaben verwenden.",
+    "errorDuplicateGene": "Verwende für eine dihybride Kreuzung zwei verschiedene Genbuchstaben (zum Beispiel A und B)."
+  }
+}

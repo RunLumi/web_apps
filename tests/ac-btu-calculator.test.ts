@@ -14,6 +14,7 @@ import {
   MAX_DIMENSION,
   MAX_OCCUPANTS,
   METERS_PER_FOOT,
+  parseDimension,
   roundUpStandardBtu,
   type BtuInput,
 } from '../src/apps/ac-btu-calculator/btu.ts';
@@ -262,6 +263,9 @@ test('calculateBtu and invalidBtuFields agree on validity', () => {
 });
 
 test('each numeric input links to its own error state', () => {
+  // A tiny converted value stays readable instead of turning into exponent notation.
+  const tiny = convertDimension('0,000001', METERS_PER_FOOT, ',');
+  assert.ok(parseDimension(tiny, ',') > 0, tiny);
   const app = readFileSync(new URL('../src/apps/ac-btu-calculator/App.tsx', import.meta.url), 'utf8');
   assert.match(app, /const invalidFields = invalidBtuFields\(input\);/);
   assert.match(app, /'aria-invalid': invalidFields\.includes\(field\),/);
@@ -279,6 +283,33 @@ test('only the recommended size is live; table headers have scope', () => {
   for (const key of ['colFactor', 'colAdjustment']) {
     assert.match(app, new RegExp(`<th scope="col">\\{ui\\.${key}\\}</th>`));
   }
+});
+
+test('dimensions accept a comma or point decimal without misreading thousands', () => {
+  // Valid: either decimal mark, in both kinds of locale.
+  for (const decimal of ['.', ','] as const) {
+    assert.equal(parseDimension('4,5', decimal), 4.5);
+    assert.equal(parseDimension('4.5', decimal), 4.5);
+    assert.equal(parseDimension(' 15 ', decimal), 15);
+    assert.equal(parseDimension('0' + decimal + '500', decimal), 0.5);
+  }
+  // Boundary: the maximum written the way each locale's error message writes it.
+  assert.equal(parseDimension('1,000', '.'), MAX_DIMENSION);
+  assert.equal(parseDimension('1.000', ','), MAX_DIMENSION);
+  assert.equal(parseDimension('1\u202f000', ','), MAX_DIMENSION);
+  assert.equal(parseDimension('4.572', '.'), 4.572);
+  assert.equal(parseDimension('4,572', ','), 4.572);
+  // Failure: ambiguous or invalid text never turns into a small wrong number.
+  assert.equal(parseDimension('4,572', '.'), 4572);
+  for (const raw of ['', ' ', 'abc', '-3', '1e2', '4,5,6', '4.5.6', '.', ',']) {
+    assert.ok(Number.isNaN(parseDimension(raw)), JSON.stringify(raw));
+  }
+  // A unit switch keeps the locale's decimal mark in the field.
+  assert.equal(convertDimension('15', METERS_PER_FOOT, ','), '4,572');
+  assert.equal(convertDimension('4,572', 1 / METERS_PER_FOOT, ','), '15');
+  assert.equal(convertDimension('abc', METERS_PER_FOOT, ','), 'abc');
+  const app = readFileSync(new URL('../src/apps/ac-btu-calculator/App.tsx', import.meta.url), 'utf8');
+  assert.equal(app.match(/inputMode="decimal"/g)?.length, 3);
 });
 
 test('every locale keeps titles within 60 and descriptions within 155 characters', () => {

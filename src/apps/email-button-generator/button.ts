@@ -258,7 +258,10 @@ export function contrastRatio(foregroundHex: string, backgroundHex: string): num
 
 export function evaluateContrast(foregroundHex: string, backgroundHex: string): ContrastResult {
   const raw = contrastRatio(foregroundHex, backgroundHex);
-  const ratio = Math.round(raw * 100) / 100;
+  // Never round a ratio up onto a WCAG threshold it does not reach.
+  const rounded = Math.round(raw * 100) / 100;
+  const roundsUpToPass = [3, 4.5, 7].some((min) => raw < min && rounded >= min);
+  const ratio = roundsUpToPass ? Math.floor(raw * 100) / 100 : rounded;
   const passesAAA = raw >= 7;
   const passesAA = raw >= 4.5;
   const passesAALarge = raw >= 3;
@@ -287,11 +290,18 @@ export function computeArcSizePercent(borderRadius: number, buttonHeight: number
   return Math.min(50, Math.max(1, Math.round((borderRadius / buttonHeight) * 100)));
 }
 
+// CJK, kana, Hangul, full-width forms and emoji are about 1em wide.
+const WIDE_CHAR_RE =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Emoji_Presentation}\u3000-\u30ff\uff01-\uff60]/u;
+
 export function estimateVmlWidth(config: ButtonConfig): number {
   if (config.widthMode === 'fixed') return Math.round(config.fixedWidth);
   if (config.widthMode === 'full') return LIMITS.fullEmailWidth;
   const factor = config.fontWeight === 'bold' ? 0.62 : 0.56;
-  const textWidth = config.label.trim().length * config.fontSize * factor;
+  let textWidth = 0;
+  for (const char of config.label.trim()) {
+    textWidth += config.fontSize * (WIDE_CHAR_RE.test(char) ? 1 : factor);
+  }
   const raw = Math.round(textWidth + config.paddingX * 2 + config.borderWidth * 2);
   return Math.max(120, Math.min(LIMITS.fullEmailWidth, raw));
 }
@@ -335,6 +345,27 @@ function buildVmlBlock(
     '</v:roundrect>',
     '<![endif]-->',
   ].join('\n');
+}
+
+export type InputField = 'label' | 'url' | 'bgColor' | 'textColor' | 'borderColor';
+
+/** Typed fields that currently fail validation, so the form can mark each one. */
+export function invalidFields(config: ButtonConfig): InputField[] {
+  const fields: InputField[] = [];
+  const label = config.label.trim();
+  if (!label || label.length > LIMITS.maxLabelLength) fields.push('label');
+  if (!validateUrl(config.url)) fields.push('url');
+  for (const key of ['bgColor', 'textColor', 'borderColor'] as const) {
+    if (!normalizeHexColor(config[key])) fields.push(key);
+  }
+  return fields;
+}
+
+/** Whether the single message shown for `error` is about `field`. */
+export function errorDescribes(error: ErrorCode, field: InputField): boolean {
+  if (error === 'emptyLabel') return field === 'label';
+  if (error === 'invalidUrl') return field === 'url';
+  return error === 'invalidColor' && field.endsWith('Color');
 }
 
 export function generateEmailButton(config: ButtonConfig): GenerateResult {
