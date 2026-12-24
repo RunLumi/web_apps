@@ -5,10 +5,12 @@ import {
   calculateMarginMarkup,
   carryOverFields,
   DEFAULT_MARGIN_INPUT,
+  errorField,
   MARGIN_REFERENCE_TABLE,
   marginFromMarkup,
   MARKUP_REFERENCE_TABLE,
   markupFromMargin,
+  referenceRowInput,
 } from '../src/apps/margin-markup-calculator/margin.ts';
 
 const EPS = 1e-9;
@@ -143,26 +145,26 @@ test('strict validation rejects invalid inputs and impossible margin/markup boun
     calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, mode: 'cost-margin', targetMarginPct: 120 }),
     { ok: false, error: 'marginTooHigh' },
   );
-  assert.deepEqual(
-    calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, mode: 'cost-price', cost: -1 }),
-    { ok: false, error: 'invalidCost' },
-  );
+  assert.deepEqual(calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, mode: 'cost-price', cost: -1 }), {
+    ok: false,
+    error: 'invalidCost',
+  });
   assert.deepEqual(
     calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, mode: 'cost-price', sellingPrice: 0 }),
     { ok: false, error: 'invalidPrice' },
   );
-  assert.deepEqual(
-    calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, mode: 'cost-margin', cost: 0 }),
-    { ok: false, error: 'costMustBePositive' },
-  );
+  assert.deepEqual(calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, mode: 'cost-margin', cost: 0 }), {
+    ok: false,
+    error: 'costMustBePositive',
+  });
   assert.deepEqual(
     calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, mode: 'cost-markup', targetMarkupPct: -100 }),
     { ok: false, error: 'markupTooLow' },
   );
-  assert.deepEqual(
-    calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, units: -5 }),
-    { ok: false, error: 'invalidUnits' },
-  );
+  assert.deepEqual(calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, units: -5 }), {
+    ok: false,
+    error: 'invalidUnits',
+  });
   assert.deepEqual(
     calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, mode: 'cost-price', cost: Number.NaN }),
     { ok: false, error: 'invalidCost' },
@@ -255,4 +257,38 @@ test('CSV follows the semicolon and decimal comma layout', () => {
   assert.ok(csv.includes('Unit cost;60,00'));
   assert.ok(csv.includes('"A; B";66,67%'));
   assert.ok(csv.includes('50,00%;33,33%;1,50x'));
+});
+
+test('applying any reference row reproduces the price that row describes', () => {
+  for (const row of [...MARKUP_REFERENCE_TABLE, ...MARGIN_REFERENCE_TABLE]) {
+    const target = Number(referenceRowInput(row));
+    const res = calculateMarginMarkup({
+      ...DEFAULT_MARGIN_INPUT,
+      mode: row.source === 'markup' ? 'cost-markup' : 'cost-margin',
+      cost: 6000,
+      targetMarkupPct: target,
+      targetMarginPct: target,
+    });
+    assert.equal(res.ok, true);
+    if (!res.ok) continue;
+    assert.equal(res.value.sellingPrice.toFixed(2), (6000 * row.multiplier).toFixed(2));
+  }
+});
+
+test('each validation error points at the input that caused it', () => {
+  const cases = [
+    [{ cost: -1 }, 'cost'],
+    [{ mode: 'cost-margin', cost: 0 }, 'cost'],
+    [{ sellingPrice: 0 }, 'sellingPrice'],
+    [{ mode: 'cost-margin', targetMarginPct: 100 }, 'targetMarginPct'],
+    [{ mode: 'cost-markup', targetMarkupPct: -100 }, 'targetMarkupPct'],
+    [{ units: Number.NaN }, 'units'],
+  ] as const;
+  for (const [patch, field] of cases) {
+    const res = calculateMarginMarkup({ ...DEFAULT_MARGIN_INPUT, ...patch });
+    assert.equal(res.ok, false);
+    if (res.ok) continue;
+    assert.equal(errorField(res.error), field);
+  }
+  assert.equal(errorField('overflow'), null);
 });

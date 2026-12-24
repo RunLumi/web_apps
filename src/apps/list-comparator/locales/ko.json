@@ -1,0 +1,83 @@
+{
+  "name": "두 목록 비교",
+  "title": "두 목록 비교: 교집합·합집합·차집합 온라인 도구",
+  "summary": "공통 항목, 각 목록에만 있는 항목, 합집합, 대칭 차집합, 자카드 유사도를 확인하세요.",
+  "description": "브라우저에서 목록 A와 B를 비교하세요. 줄, 쉼표, 세미콜론, 탭으로 나누고 중복 제거와 정렬 후 통계를 확인해 TXT 또는 CSV로 내보낼 수 있습니다.",
+  "keywords": "두 목록 비교 리스트 비교 차이 찾기 교집합 합집합 차집합 대칭차집합 중복제거 csv 자카드 유사도",
+  "steps": [
+    "목록 A와 목록 B에 항목을 붙여넣고 구분 기호(줄바꿈, 쉼표, 세미콜론, 탭, 자동 감지)를 선택합니다.",
+    "앞뒤 공백 제거, 빈 줄 무시, 대소문자 구분, 출력 순서 등 비교 및 정렬 옵션을 조정합니다.",
+    "결과 탭(A에만 있음, B에만 있음, 양쪽에 있음, 합집합, 대칭 차집합)을 전환한 다음 결과를 복사하거나 TXT/CSV 파일로 다운로드합니다."
+  ],
+  "example": "목록 A(apple, banana, cherry, date, banana)와 목록 B(banana, cherry, elderberry, fig)를 비교하면 A의 중복 1개(banana)가 제거되고 다음 결과가 나옵니다. 양쪽에 있는 항목 2개(banana, cherry), A에만 있는 항목 2개(apple, date), B에만 있는 항목 2개(elderberry, fig), 합집합 6개, 대칭 차집합 4개, 자카드 유사도 33.3%(2 ÷ 6)입니다.",
+  "faqs": [
+    {
+      "q": "교집합, 합집합, 차집합, 대칭 차집합은 무슨 뜻인가요?",
+      "a": "양쪽에 있음(A ∩ B)은 두 목록에 모두 있는 항목을 보여 줍니다. A에만 있음(A − B)과 B에만 있음(B − A)은 한쪽에만 있는 항목을 보여 줍니다. 합집합(A ∪ B)은 두 목록의 모든 고유 항목을 합친 것입니다. 대칭 차집합(A △ B)은 어느 한 목록에는 있지만 양쪽에 모두 있지는 않은 항목이며, 자카드 유사도는 겹치는 정도를 |A ∩ B| ÷ |A ∪ B|로 측정합니다."
+    },
+    {
+      "q": "중복 항목과 대소문자는 어떻게 처리되나요?",
+      "a": "각 목록 안의 중복 항목은 자동으로 제거되고 그 개수가 요약에 표시됩니다. 대소문자 구분을 끄면 \"Apple\"과 \"apple\" 같은 값은 같은 항목으로 처리되며, 처음 나온 항목의 대소문자 표기가 유지됩니다."
+    },
+    {
+      "q": "내 목록이 어딘가에 업로드되거나 저장되나요?",
+      "a": "아니요. 읽기, 비교, 정렬, CSV 내보내기의 모든 과정은 브라우저 메모리 안에서 실행됩니다. 이 도구는 목록을 전송하거나 저장하지 않으므로 민감한 이메일 목록, 고객 ID, 상품 SKU 목록도 비공개로 유지됩니다."
+    }
+  ],
+  "ui": {
+    "inputHeading": "입력 목록",
+    "listALabel": "목록 A",
+    "listBLabel": "목록 B",
+    "listAPlaceholder": "목록 A의 항목을 붙여넣으세요…",
+    "listBPlaceholder": "목록 B의 항목을 붙여넣으세요…",
+    "swapLists": "A ↔ B 바꾸기",
+    "clearA": "A 지우기",
+    "clearB": "B 지우기",
+    "loadExample": "예시 불러오기",
+    "delimiterLabel": "입력 구분 기호",
+    "delimiterNewline": "줄바꿈",
+    "delimiterComma": "쉼표 (,)",
+    "delimiterSemicolon": "세미콜론 (;)",
+    "delimiterTab": "탭",
+    "delimiterAuto": "자동 감지",
+    "trimItems": "앞뒤 공백 제거",
+    "ignoreEmpty": "빈 줄 무시",
+    "caseSensitive": "대소문자 구분",
+    "sortLabel": "출력 정렬",
+    "sortNone": "원래 순서",
+    "sortAsc": "가나다·알파벳순 (A → Z)",
+    "sortDesc": "역순 (Z → A)",
+    "sortNumeric": "숫자순 (작은 값 → 큰 값)",
+    "outputHeading": "비교 결과",
+    "outputFormatLabel": "출력 구분 기호",
+    "formatNewline": "한 줄에 하나씩",
+    "formatComma": "쉼표로 구분",
+    "formatSemicolon": "세미콜론으로 구분",
+    "tabOnlyA": "A에만 있음",
+    "tabOnlyB": "B에만 있음",
+    "tabBoth": "양쪽에 있음 (A ∩ B)",
+    "tabUnion": "합집합 (A ∪ B)",
+    "tabSymmetricDiff": "대칭 차집합",
+    "statOnlyA": "A에만 있음",
+    "statOnlyB": "B에만 있음",
+    "statBoth": "양쪽에 있음",
+    "statUnion": "합집합",
+    "statJaccard": "자카드 유사도",
+    "duplicatesSummaryA": "A에서 제거한 중복",
+    "duplicatesSummaryB": "B에서 제거한 중복",
+    "uniqueCountLabel": "고유 항목",
+    "duplicatesRemovedLabel": "중복 제거됨",
+    "detectedDelimiterLabel": "감지됨",
+    "emptyResult": "이 분류에 해당하는 항목이 없습니다.",
+    "emptyPrompt": "비교하려면 목록 A와 목록 B에 항목을 입력하세요.",
+    "errorCharsLimit": "목록 중 하나가 1,000,000자 제한을 초과했습니다.",
+    "errorItemsLimit": "목록 중 하나가 100,000개 항목 제한을 초과했습니다.",
+    "csvCategoryHeader": "분류",
+    "csvItemHeader": "항목",
+    "csvOnlyA": "A에만 있음",
+    "csvOnlyB": "B에만 있음",
+    "csvBoth": "양쪽에 있음",
+    "csvUnion": "합집합",
+    "csvSymmetricDiff": "대칭 차집합"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "Calcolatore di margine e ricarico",
+  "title": "Calcolo del margine lordo e del ricarico (markup)",
+  "summary": "Calcola utile lordo, margine %, ricarico % e prezzo di vendita, con i totali del lotto e una tabella per convertire il ricarico in margine.",
+  "description": "Margine o ricarico da costo e prezzo, margine o ricarico obiettivo, con barra di ripartizione, totali del lotto, tabella e CSV, nel tuo browser.",
+  "keywords": "calcolo margine lordo calcolo ricarico markup prezzo di vendita costo utile commercio ecommerce differenza tra margine e ricarico",
+  "steps": [
+    "Scegli una modalità di calcolo: Costo e prezzo per valutare un prezzo esistente, Costo e margine % per raggiungere un margine obiettivo, oppure Costo e ricarico % per aggiungere una percentuale fissa al costo.",
+    "Inserisci il costo unitario, il secondo valore richiesto dalla modalità scelta e il numero di unità per calcolare i ricavi del lotto, il costo totale e l’utile lordo totale.",
+    "Confronta margine e ricarico, controlla la barra di ripartizione dei ricavi e la tabella di conversione, poi copia o scarica il report completo in CSV."
+  ],
+  "example": "Un prodotto che costa 60,00 $ e si vende a 100,00 $ genera 40,00 $ di utile lordo per unità. Equivale a un margine lordo del 40,00% (40 $ ÷ 100 $) contro un ricarico del 66,67% (40 $ ÷ 60 $). Su 100 unità, i ricavi totali sono 10.000,00 $, il costo totale è 6.000,00 $ e l’utile lordo totale è 4.000,00 $.",
+  "faqs": [
+    {
+      "q": "Qual è la differenza tra margine lordo e ricarico?",
+      "a": "Entrambi misurano l’utile lordo (prezzo di vendita meno costo), ma lo dividono per basi diverse. Il margine lordo divide l’utile per il prezzo di vendita (quanto trattieni di ogni dollaro di ricavo), mentre il ricarico divide l’utile per il costo (quanto hai aggiunto a ciò che hai pagato)."
+    },
+    {
+      "q": "Perché il margine lordo non può mai arrivare al 100%?",
+      "a": "Poiché il margine è l’utile diviso per il prezzo di vendita, per arrivare al 100% il costo dovrebbe essere zero. Con qualsiasi costo positivo, la formula prezzo di vendita = costo ÷ (1 − margine) divide per zero quando il margine è del 100%, quindi il margine deve restare sempre sotto il 100%."
+    },
+    {
+      "q": "Come si converte un ricarico del 50% in margine lordo?",
+      "a": "Usa la formula margine = ricarico ÷ (1 + ricarico). Con un ricarico del 50% (0,50) si ottiene 0,50 ÷ 1,50 = 33,33% di margine lordo. Per esempio, un articolo da 60 $ ricaricato del 50% si vende a 90 $ e lascia 30 $ di utile, cioè il 33,33% di 90 $."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Dati di prezzo",
+    "modeLabel": "Modalità di calcolo",
+    "modeCostPrice": "Costo e prezzo",
+    "modeCostMargin": "Costo e margine %",
+    "modeCostMarkup": "Costo e ricarico %",
+    "costLabel": "Costo unitario",
+    "priceLabel": "Prezzo di vendita",
+    "targetMarginLabel": "Margine lordo obiettivo (%)",
+    "targetMarkupLabel": "Ricarico obiettivo (%)",
+    "unitsLabel": "Quantità (unità)",
+    "resetDefaults": "Ripristina valori",
+    "resultsHeading": "Margine e ricarico a confronto",
+    "statusProfit": "Utile",
+    "statusLoss": "Perdita",
+    "statusBreakEven": "Pareggio",
+    "grossMarginLabel": "Margine lordo",
+    "markupLabel": "Ricarico",
+    "sellingPriceLabel": "Prezzo di vendita",
+    "unitCostLabel": "Costo unitario",
+    "grossProfitUnit": "Utile lordo per unità",
+    "grossLossUnit": "Perdita lorda per unità",
+    "costShareLabel": "Costo in % sui ricavi",
+    "notApplicable": "N/D",
+    "visualBarLabel": "Ripartizione dei ricavi (costo e utile)",
+    "costBarSegment": "Costo",
+    "profitBarSegment": "Utile",
+    "lossBarNote": "Il costo supera il prezzo di vendita: questo articolo è venduto in perdita lorda.",
+    "batchHeading": "Totali del lotto",
+    "totalRevenue": "Ricavi totali",
+    "totalCost": "Costo totale",
+    "totalGrossProfit": "Utile lordo totale",
+    "referenceHeading": "Tabella di conversione",
+    "referenceTabMarkup": "Ricarico → Margine",
+    "referenceTabMargin": "Margine → Ricarico",
+    "colMarkup": "Ricarico %",
+    "colMargin": "Margine lordo %",
+    "colMultiplier": "Moltiplicatore",
+    "applyRow": "Applica",
+    "csvSectionCalc": "Riepilogo del calcolo",
+    "csvSectionRefMarkup": "Riferimento da ricarico a margine",
+    "csvSectionRefMargin": "Riferimento da margine a ricarico",
+    "csvMetric": "Metrica",
+    "csvValue": "Valore",
+    "errorInvalidCost": "Inserisci un costo unitario valido, pari o superiore a zero.",
+    "errorCostMustBePositive": "Il costo unitario deve essere maggiore di 0 per calcolare a partire da un margine o ricarico obiettivo.",
+    "errorInvalidPrice": "Inserisci un prezzo di vendita maggiore di 0.",
+    "errorInvalidMargin": "Inserisci un margine lordo percentuale valido (−1.000% o superiore).",
+    "errorMarginTooHigh": "Il margine lordo deve essere strettamente inferiore al 100%.",
+    "errorInvalidMarkup": "Inserisci un ricarico percentuale valido fino al 10.000%.",
+    "errorMarkupTooLow": "Il ricarico deve essere maggiore di −100% perché il prezzo di vendita resti superiore a 0.",
+    "errorInvalidUnits": "Inserisci una quantità di unità valida, pari o superiore a zero.",
+    "errorOverflow": "I risultati sono troppo grandi per essere calcolati in modo affidabile. Riduci i valori inseriti."
+  }
+}

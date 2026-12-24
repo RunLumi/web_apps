@@ -64,9 +64,7 @@ export type ValidationErrorCode =
   | 'invalidBitrate'
   | 'invalidFileCount';
 
-export type AudioResult<T> =
-  | { ok: true; value: T }
-  | { ok: false; error: ValidationErrorCode };
+export type AudioResult<T> = { ok: true; value: T } | { ok: false; error: ValidationErrorCode };
 
 export type AudioSettings = {
   format: AudioFormat;
@@ -149,14 +147,7 @@ export type DurationEstimate = {
 export type AudioEstimate = SizeEstimate | DurationEstimate;
 
 export type ComparisonPresetId =
-  | 'wav-cd'
-  | 'wav-48-24'
-  | 'flac-cd'
-  | 'mp3-320'
-  | 'mp3-128'
-  | 'aac-256'
-  | 'opus-128'
-  | 'opus-64';
+  'wav-cd' | 'wav-48-24' | 'flac-cd' | 'mp3-320' | 'mp3-128' | 'aac-256' | 'opus-128' | 'opus-64';
 
 export type ComparisonPreset = {
   id: ComparisonPresetId;
@@ -272,7 +263,11 @@ export function getMaxStorageValue(unit: StorageUnit): number {
 }
 
 export function formatDuration(totalSeconds: number): string {
-  const safe = Number.isFinite(totalSeconds) && totalSeconds > 0 ? Math.floor(totalSeconds) : 0;
+  // Absorb binary floating-point error so that an exact 100 s (99.99999999999999) is not floored to 99.
+  const safe =
+    Number.isFinite(totalSeconds) && totalSeconds > 0
+      ? Math.floor(totalSeconds * (1 + 4 * Number.EPSILON))
+      : 0;
   const hours = Math.floor(safe / 3600);
   const minutes = Math.floor((safe % 3600) / 60);
   const seconds = safe % 60;
@@ -280,6 +275,24 @@ export function formatDuration(totalSeconds: number): string {
   const mm = String(minutes).padStart(2, '0');
   const ss = String(seconds).padStart(2, '0');
   return `${hh}:${mm}:${ss}`;
+}
+
+/** Size unit chosen after 2-decimal rounding, so 999,999,999 bytes reads 1.00 GB, not 1,000.00 MB. */
+export function pickSizeUnit(
+  bytes: number,
+  base: 'decimal' | 'binary',
+): { value: number; isGiga: boolean } {
+  const mega = base === 'decimal' ? DECIMAL_MB : BINARY_MIB;
+  const giga = base === 'decimal' ? DECIMAL_GB : BINARY_GIB;
+  const isGiga = Math.round((bytes / mega) * 100) / 100 >= giga / mega;
+  return { value: bytes / (isGiga ? giga : mega), isGiga };
+}
+
+/** Transfer-time unit chosen after 1-decimal rounding, so there is no "60.0 s" or "60.0 min". */
+export function pickTransferUnit(seconds: number): 'sec' | 'min' | 'clock' {
+  if (Math.round(seconds * 10) / 10 < 60) return 'sec';
+  if (Math.round((seconds / 60) * 10) / 10 < 60) return 'min';
+  return 'clock';
 }
 
 export function calculatePcmBitsPerSecond(
@@ -314,11 +327,7 @@ function computeRateInfo(settings: AudioSettings): AudioResult<RateInfo> {
     if (!CHANNEL_OPTIONS.includes(settings.channels)) {
       return { ok: false, error: 'invalidChannels' };
     }
-    const pcmBps = calculatePcmBitsPerSecond(
-      settings.sampleRate,
-      settings.bitDepth,
-      settings.channels,
-    );
+    const pcmBps = calculatePcmBitsPerSecond(settings.sampleRate, settings.bitDepth, settings.channels);
     if (isLosslessCompressed(settings.format)) {
       const ratio = LOSSLESS_RATIOS[settings.format];
       return {
@@ -440,10 +449,7 @@ export function compareFormats(durationSeconds: number, fileCount = 1): Comparis
   });
 }
 
-export function compareFormatDurations(
-  storageBytes: number,
-  fileCount = 1,
-): ComparisonDurationRow[] {
+export function compareFormatDurations(storageBytes: number, fileCount = 1): ComparisonDurationRow[] {
   return COMPARISON_PRESETS.map((preset) => {
     const info = presetBitsPerSecond(preset);
     const bytesPerSecond = info.bitsPerSecond / 8;

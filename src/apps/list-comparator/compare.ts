@@ -373,3 +373,16 @@ export function buildCsvReport(result: CompareResult, labels: CsvLabels = DEFAUL
 
   return rows.join('\r\n');
 }
+
+/**
+ * The tab that an arrow, Home or End key moves to, wrapping at both ends. Left and right swap in
+ * right-to-left pages. Returns null for any other key.
+ */
+export function nextTabIndex(index: number, key: string, count: number, rtl = false): number | null {
+  if (count <= 0) return null;
+  if (key === 'Home') return 0;
+  if (key === 'End') return count - 1;
+  if (key !== 'ArrowLeft' && key !== 'ArrowRight') return null;
+  const step = (key === 'ArrowRight') !== rtl ? 1 : -1;
+  return (index + step + count) % count;
+}

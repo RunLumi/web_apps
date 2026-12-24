@@ -8,6 +8,8 @@ import {
   estimateAudio,
   formatDuration,
   getMaxStorageValue,
+  pickSizeUnit,
+  pickTransferUnit,
   type ComparisonPresetId,
 } from '../src/apps/audio-filesize-calculator/audio.ts';
 
@@ -225,7 +227,10 @@ test('CSV export follows RFC-4180 escaping and includes all rows', () => {
   });
   const sizeLines = sizeCsv.split('\r\n');
   assert.equal(sizeLines.length, 9);
-  assert.equal(sizeLines[0], 'Format,Bitrate (kbps),Size (MB),Size (GB),Size (MiB),Size (GiB),vs CD WAV');
+  assert.equal(
+    sizeLines[0],
+    'Format,Bitrate (kbps),Size (MB),Size (GB),Size (MiB),Size (GiB),vs CD WAV',
+  );
   assert.ok(sizeLines[3].startsWith('"FLAC (est., CD)",'));
   assert.ok(sizeLines[5].includes(',128.0,4.80,'));
 
@@ -413,4 +418,38 @@ test('storage limit is 1 PB in both units, not 1,000,000 of whichever unit is pi
   assert.deepEqual(run(1_000_000_001, 'MB'), { ok: false, error: 'storageTooLarge' });
   assert.equal(run(1_000_000, 'GB').ok, true);
   assert.deepEqual(run(1_000_001, 'GB'), { ok: false, error: 'storageTooLarge' });
+});
+
+test('durations that are exact on paper are not floored a second short', () => {
+  // FLAC CD at 55% is 97,020 B/s; 9.702 MB is exactly 100 s but computes as 99.99999999999999.
+  const res = estimateAudio({
+    mode: 'duration',
+    format: 'flac',
+    sampleRate: 44100,
+    bitDepth: 16,
+    channels: 2,
+    bitrateKbps: 128,
+    storageValue: 9.702,
+    storageUnit: 'MB',
+    fileCount: 1,
+  });
+  assert.equal(res.ok, true);
+  if (!res.ok || res.value.mode !== 'duration') return;
+  assert.equal(res.value.formattedTotalDuration, '00:01:40');
+  assert.equal(formatDuration(59.999), '00:00:59');
+  assert.equal(formatDuration(Number.POSITIVE_INFINITY), '00:00:00');
+});
+
+test('size unit rolls over to GB/GiB when rounding reaches the next unit', () => {
+  assert.equal(pickSizeUnit(999_994_000, 'decimal').isGiga, false);
+  assert.equal(pickSizeUnit(999_999_999, 'decimal').isGiga, true);
+  assert.equal(pickSizeUnit(1023 * 1_048_576, 'binary').isGiga, false);
+  assert.equal(pickSizeUnit(1_073_741_000, 'binary').isGiga, true);
+});
+
+test('transfer time never rounds up to 60.0 s or 60.0 min', () => {
+  assert.equal(pickTransferUnit(59.9), 'sec');
+  assert.equal(pickTransferUnit(59.96), 'min');
+  assert.equal(pickTransferUnit(3596), 'min');
+  assert.equal(pickTransferUnit(3599), 'clock');
 });

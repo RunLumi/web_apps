@@ -10,6 +10,8 @@ import {
   formatOutput,
   ListComparatorError,
   MAX_LIST_CHARS,
+  MAX_LIST_ITEMS,
+  nextTabIndex,
 } from '../src/apps/list-comparator/compare.ts';
 
 test('default example matches exact worked numbers', () => {
@@ -224,4 +226,30 @@ test('ignoreEmpty drops whitespace-only lines when trimming is off', () => {
   assert.deepEqual(result.union, [' a', 'b']);
   assert.equal(result.emptyRemovedA, 2);
   assert.equal(result.emptyRemovedB, 1);
+});
+
+test('tab keys move between result tabs and wrap at both ends', () => {
+  assert.equal(nextTabIndex(0, 'ArrowRight', 5), 1);
+  assert.equal(nextTabIndex(4, 'ArrowRight', 5), 0);
+  assert.equal(nextTabIndex(0, 'ArrowLeft', 5), 4);
+  assert.equal(nextTabIndex(2, 'Home', 5), 0);
+  assert.equal(nextTabIndex(2, 'End', 5), 4);
+});
+
+test('tab keys are mirrored right-to-left and other keys are ignored', () => {
+  assert.equal(nextTabIndex(0, 'ArrowLeft', 5, true), 1);
+  assert.equal(nextTabIndex(0, 'ArrowRight', 5, true), 4);
+  assert.equal(nextTabIndex(0, 'Tab', 5), null);
+  assert.equal(nextTabIndex(0, 'ArrowDown', 5), null);
+  assert.equal(nextTabIndex(0, 'ArrowRight', 0), null);
+});
+
+test('item limit accepts the maximum and names the list that goes over it', () => {
+  const max = Array.from({ length: MAX_LIST_ITEMS }, (_, i) => String(i)).join('\n');
+  assert.equal(compareLists(max, '').uniqueCountA, MAX_LIST_ITEMS);
+  assert.throws(
+    () => compareLists('a', `${max}\nextra`),
+    (err: unknown) =>
+      err instanceof ListComparatorError && err.code === 'ITEMS_LIMIT' && err.list === 'B',
+  );
 });

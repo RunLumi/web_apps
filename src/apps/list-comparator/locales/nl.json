@@ -1,0 +1,83 @@
+{
+  "name": "Twee lijsten vergelijken",
+  "title": "Twee lijsten vergelijken: overeenkomsten en verschillen",
+  "summary": "Vind gemeenschappelijke items, unieke items per lijst, de vereniging, het symmetrisch verschil en de Jaccard-gelijkenis.",
+  "description": "Vergelijk lijst A en B in je browser. Splits op regel, komma, puntkomma of tab, verwijder dubbele items, sorteer, bekijk cijfers en exporteer TXT of CSV.",
+  "keywords": "twee lijsten vergelijken lijsten verschil overeenkomsten doorsnede vereniging symmetrisch verschil ontdubbelen csv jaccard",
+  "steps": [
+    "Plak items in lijst A en lijst B en kies een scheidingsteken (nieuwe regel, komma, puntkomma, tab of automatisch herkennen).",
+    "Pas de opties voor vergelijken en sorteren aan, zoals spaties bijsnijden, lege items negeren, hoofdlettergevoeligheid en de uitvoervolgorde.",
+    "Wissel tussen de resultaattabbladen (Alleen in A, Alleen in B, In beide, Vereniging, Symmetrisch verschil) en kopieer of download de uitvoer als TXT of CSV."
+  ],
+  "example": "Als je lijst A (apple, banana, cherry, date, banana) vergelijkt met lijst B (banana, cherry, elderberry, fig), wordt 1 dubbel item in A (banana) verwijderd. Het resultaat: 2 in beide (banana, cherry), 2 alleen in A (apple, date), 2 alleen in B (elderberry, fig), 6 in de vereniging, 4 in het symmetrisch verschil en een Jaccard-gelijkenis van 33,3% (2 ÷ 6).",
+  "faqs": [
+    {
+      "q": "Wat betekenen doorsnede, vereniging, verschil en symmetrisch verschil?",
+      "a": "In beide (A ∩ B) toont de items die in allebei de lijsten staan. Alleen in A (A − B) en Alleen in B (B − A) tonen de items die maar aan één kant voorkomen. De vereniging (A ∪ B) voegt alle unieke items van beide lijsten samen. Het symmetrisch verschil (A △ B) bevat de items die in een van de lijsten staan maar niet in allebei, en de Jaccard-gelijkenis meet de overlap als |A ∩ B| ÷ |A ∪ B|."
+    },
+    {
+      "q": "Hoe worden dubbele items en hoofdletters behandeld?",
+      "a": "Dubbele items binnen een lijst worden automatisch verwijderd en in het overzicht geteld. Als hoofdlettergevoelig vergelijken uitstaat, gelden waarden als \"Apple\" en \"apple\" als gelijk en blijft de schrijfwijze van het eerste voorkomen behouden."
+    },
+    {
+      "q": "Worden mijn lijsten ergens geüpload of opgeslagen?",
+      "a": "Nee. Het inlezen, vergelijken, sorteren en exporteren naar CSV gebeurt volledig in het geheugen van je browser. Deze tool verzendt je lijsten niet en slaat ze niet op, dus gevoelige e-maillijsten, klantnummers of artikelcatalogi blijven privé."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Invoerlijsten",
+    "listALabel": "Lijst A",
+    "listBLabel": "Lijst B",
+    "listAPlaceholder": "Plak items voor lijst A…",
+    "listBPlaceholder": "Plak items voor lijst B…",
+    "swapLists": "A ↔ B omwisselen",
+    "clearA": "A wissen",
+    "clearB": "B wissen",
+    "loadExample": "Voorbeeld laden",
+    "delimiterLabel": "Scheidingsteken van de invoer",
+    "delimiterNewline": "Nieuwe regel",
+    "delimiterComma": "Komma (,)",
+    "delimiterSemicolon": "Puntkomma (;)",
+    "delimiterTab": "Tabteken",
+    "delimiterAuto": "Automatisch herkennen",
+    "trimItems": "Spaties aan begin en eind verwijderen",
+    "ignoreEmpty": "Lege regels negeren",
+    "caseSensitive": "Hoofdlettergevoelig",
+    "sortLabel": "Uitvoer sorteren",
+    "sortNone": "Oorspronkelijke volgorde",
+    "sortAsc": "Alfabetisch (A → Z)",
+    "sortDesc": "Omgekeerd (Z → A)",
+    "sortNumeric": "Numeriek (laag → hoog)",
+    "outputHeading": "Vergelijkingsresultaten",
+    "outputFormatLabel": "Scheidingsteken van de uitvoer",
+    "formatNewline": "Eén per regel",
+    "formatComma": "Gescheiden door komma's",
+    "formatSemicolon": "Gescheiden door puntkomma's",
+    "tabOnlyA": "Alleen in A",
+    "tabOnlyB": "Alleen in B",
+    "tabBoth": "In beide (A ∩ B)",
+    "tabUnion": "Vereniging (A ∪ B)",
+    "tabSymmetricDiff": "Symmetrisch verschil",
+    "statOnlyA": "Alleen in A",
+    "statOnlyB": "Alleen in B",
+    "statBoth": "In beide",
+    "statUnion": "Vereniging",
+    "statJaccard": "Jaccard-index",
+    "duplicatesSummaryA": "Dubbele items verwijderd in A",
+    "duplicatesSummaryB": "Dubbele items verwijderd in B",
+    "uniqueCountLabel": "uniek",
+    "duplicatesRemovedLabel": "dubbele verwijderd",
+    "detectedDelimiterLabel": "Herkend",
+    "emptyResult": "Geen items in deze categorie.",
+    "emptyPrompt": "Vul items in bij lijst A en lijst B om ze te vergelijken.",
+    "errorCharsLimit": "Een van de lijsten is langer dan de limiet van 1.000.000 tekens.",
+    "errorItemsLimit": "Een van de lijsten bevat meer dan de limiet van 100.000 items.",
+    "csvCategoryHeader": "Categorie",
+    "csvItemHeader": "Waarde",
+    "csvOnlyA": "Alleen in A",
+    "csvOnlyB": "Alleen in B",
+    "csvBoth": "In beide",
+    "csvUnion": "Vereniging",
+    "csvSymmetricDiff": "Symmetrisch verschil"
+  }
+}

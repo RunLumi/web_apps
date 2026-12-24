@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import { csvLayoutFor, formatNumber, formatPercent } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -7,6 +7,7 @@ import {
   calculateMarginMarkup,
   carryOverFields,
   DEFAULT_MARGIN_INPUT,
+  errorField,
   MARGIN_REFERENCE_TABLE,
   MARKUP_REFERENCE_TABLE,
   MAX_AMOUNT,
@@ -14,6 +15,8 @@ import {
   MAX_UNITS,
   MIN_MARGIN_PCT,
   MODE_ORDER,
+  referenceRowInput,
+  type InputField,
   type MarginErrorCode,
   type ReferenceRow,
   type SolveMode,
@@ -68,6 +71,8 @@ export default function App({ lang, ui, common }: AppProps) {
   const [form, setForm] = useState<FormState>(() => toFormState(DEFAULT_MARGIN_INPUT));
   const [refTab, setRefTab] = useState<'markup' | 'margin'>('markup');
 
+  const errorId = useId();
+
   const update = (field: keyof FormState) => (value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
@@ -80,6 +85,10 @@ export default function App({ lang, ui, common }: AppProps) {
     targetMarkupPct: parseField(form.targetMarkupPct),
     units: parseField(form.units),
   });
+
+  const invalidField = calculation.ok ? null : errorField(calculation.error);
+  const errorProps = (field: InputField) =>
+    invalidField === field ? { 'aria-invalid': true, 'aria-describedby': errorId } : {};
 
   const switchMode = (nextMode: SolveMode) => {
     if (nextMode === mode) return;
@@ -100,14 +109,14 @@ export default function App({ lang, ui, common }: AppProps) {
       setForm((prev) => ({
         ...prev,
         cost: parseField(prev.cost) > 0 ? prev.cost : String(DEFAULT_MARGIN_INPUT.cost),
-        targetMarkupPct: String(Number(row.markupPct.toFixed(2))),
+        targetMarkupPct: referenceRowInput(row),
       }));
     } else {
       setMode('cost-margin');
       setForm((prev) => ({
         ...prev,
         cost: parseField(prev.cost) > 0 ? prev.cost : String(DEFAULT_MARGIN_INPUT.cost),
-        targetMarginPct: String(Number(row.marginPct.toFixed(2))),
+        targetMarginPct: referenceRowInput(row),
       }));
     }
   };
@@ -182,6 +191,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={MAX_AMOUNT}
                 step="any"
                 value={form.cost}
+                {...errorProps('cost')}
                 onChange={(e) => update('cost')(e.target.value)}
               />
             </label>
@@ -195,6 +205,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   max={MAX_AMOUNT}
                   step="any"
                   value={form.sellingPrice}
+                  {...errorProps('sellingPrice')}
                   onChange={(e) => update('sellingPrice')(e.target.value)}
                 />
               </label>
@@ -209,6 +220,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   max={99.999999999}
                   step="any"
                   value={form.targetMarginPct}
+                  {...errorProps('targetMarginPct')}
                   onChange={(e) => update('targetMarginPct')(e.target.value)}
                 />
               </label>
@@ -223,6 +235,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   max={MAX_MARKUP_PCT}
                   step="any"
                   value={form.targetMarkupPct}
+                  {...errorProps('targetMarkupPct')}
                   onChange={(e) => update('targetMarkupPct')(e.target.value)}
                 />
               </label>
@@ -238,6 +251,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={MAX_UNITS}
                 step={1}
                 value={form.units}
+                {...errorProps('units')}
                 onChange={(e) => update('units')(e.target.value)}
               />
             </label>
@@ -376,7 +390,9 @@ export default function App({ lang, ui, common }: AppProps) {
               </div>
             </div>
           ) : (
-            <p role="alert">{ui[ERROR_LABEL_KEYS[calculation.error]]}</p>
+            <p role="alert" id={errorId}>
+              {ui[ERROR_LABEL_KEYS[calculation.error]]}
+            </p>
           )}
         </div>
       </div>
@@ -417,17 +433,16 @@ export default function App({ lang, ui, common }: AppProps) {
             <tbody>
               {refRows.map((row) => (
                 <tr key={`${row.source}-${row.markupPct.toFixed(4)}`}>
-                  <td dir="ltr">
-                    {formatPct(refTab === 'markup' ? row.markupPct : row.marginPct)}
-                  </td>
-                  <td dir="ltr">
-                    {formatPct(refTab === 'markup' ? row.marginPct : row.markupPct)}
-                  </td>
+                  <td dir="ltr">{formatPct(refTab === 'markup' ? row.markupPct : row.marginPct)}</td>
+                  <td dir="ltr">{formatPct(refTab === 'markup' ? row.marginPct : row.markupPct)}</td>
                   <td dir="ltr">{formatMultiplier(row.multiplier)}</td>
                   <td>
                     <button
                       type="button"
                       className="btn"
+                      aria-label={`${ui.applyRow} ${formatPct(
+                        refTab === 'markup' ? row.markupPct : row.marginPct,
+                      )}`}
                       onClick={() => applyReferenceRow(row)}
                     >
                       {ui.applyRow}
