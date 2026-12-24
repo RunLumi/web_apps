@@ -25,7 +25,7 @@
     }
   ],
   "ui": {
-    "privacyBanner": "Xử lý hoàn toàn cục bộ — mọi header được phân tích, chấm điểm và định dạng ngay trên trình duyệt. Không gửi dữ liệu qua mạng và không lưu vào bộ nhớ trình duyệt.",
+    "privacyBanner": "Chính sách được phân tích, chấm điểm và định dạng ngay trên trình duyệt của bạn. Header bạn nhập vào không bao giờ được công cụ này gửi đi hoặc lưu lại.",
     "presetsHeading": "Mẫu cấu hình & kiểm tra nhanh",
     "presetsLabel": "Chọn mẫu theo nền tảng",
     "presetStrictSpa": "SPA dùng Nonce nghiêm ngặt",

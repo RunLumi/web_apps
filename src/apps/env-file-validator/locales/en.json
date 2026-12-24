@@ -2,7 +2,7 @@
   "name": ".env File Parser, Validator & Example Masker",
   "title": ".env File Validator, Parser & Masked .env.example Generator",
   "summary": "Parse, lint, compare, and redact .env files into .env.example, JSON, Docker Compose, or shell exports entirely in your browser.",
-  "description": "Validate dotenv files locally with line-by-line syntax checks, duplicate key warnings, unquoted special character alerts, and heuristic secret flagging. Generate masked .env.example templates, sorted JSON, Docker Compose YAML, or shell export scripts, and diff your .env against a template without sending any data over the network.",
+  "description": "Validate dotenv files locally with line-by-line syntax checks, duplicate key warnings, unquoted special character alerts, and heuristic secret flagging. Generate masked .env.example templates, sorted JSON, Docker Compose YAML, or shell export scripts, and diff your .env against a template without sending or storing your input.",
   "keywords": "env file validator dotenv parser env example generator mask secrets env linter docker compose json export compare env",
   "steps": [
     "Paste your .env content, click Load sample to inspect a harmless demo file, or upload a local .env file directly in your browser.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Are my .env secrets uploaded anywhere when I use this validator?",
-      "a": "No. Every parsing, linting, masking, comparison, and export step runs 100% locally inside your browser tab using pure JavaScript. No network requests are made and nothing is saved to localStorage. Even so, you should always review generated outputs and rotate real production credentials if you think they were ever committed."
+      "a": "No. Every parsing, linting, masking, comparison, and export step runs inside your browser tab using pure JavaScript. Your .env input is never sent or stored by this tool. Even so, you should always review generated outputs and rotate real production credentials if you think they were ever committed."
     },
     {
       "q": "Why does the linter warn on unquoted spaces, #, $, or & characters?",
@@ -31,7 +31,7 @@
     "loadSample": "Load sample",
     "uploadFile": "Upload .env",
     "clearInput": "Clear",
-    "privacyNotice": "100% local in your browser: no network requests, no storage, and no data leaves your device.",
+    "privacyNotice": "Processed in your browser. Your .env input is never sent or stored by this tool.",
     "issuesHeading": "Validation diagnostics",
     "emptyPrompt": "Paste a .env file or load the sample to parse keys and inspect diagnostics.",
     "noIssues": "No errors or warnings found.",

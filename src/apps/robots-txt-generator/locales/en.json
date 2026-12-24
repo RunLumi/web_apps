@@ -28,7 +28,7 @@
     "modeTabsLabel": "Editor mode",
     "tabBuilder": "Generator Builder",
     "tabValidator": "Validator & Tester",
-    "privacyNotice": "100% local in your browser: no network requests, no storage, and no data leaves your device.",
+    "privacyNotice": "Processed in your browser. Your robots.txt input is never sent or stored by this tool.",
     "presetsHeading": "One-click presets",
     "presetStandard": "Standard Allow All",
     "presetBlockAi": "Block AI Scrapers",
