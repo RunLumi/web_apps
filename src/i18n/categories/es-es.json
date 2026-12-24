@@ -73,7 +73,7 @@
     "name": "Seguridad y privacidad",
     "h1": "Seguridad y privacidad",
     "title": "Utilidades gratuitas de seguridad y privacidad en local",
-    "summary": "Crea contraseñas, hashes y tokens locales sin efectuar peticiones de red.",
+    "summary": "Crea contraseñas, hashes y tokens locales. Lo que introduces nunca se envía, no se guarda ni se incluye en la dirección de la página.",
     "description": "Genera claves robustas, obtén resúmenes criptográficos y elimina metadatos íntegramente en tu ordenador."
   },
   "everyday": {

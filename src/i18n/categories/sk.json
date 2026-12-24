@@ -73,7 +73,7 @@
     "name": "Bezpečnosť a súkromie",
     "h1": "Bezpečnosť a súkromie",
     "title": "Bezplatné lokálne nástroje pre bezpečnosť a súkromie",
-    "summary": "Generujte heslá, haše a lokálne tokeny bez sieťových požiadaviek.",
+    "summary": "Generujte heslá, haše a lokálne tokeny. Zadaný vstup sa nikdy neodosiela, neukladá ani nevkladá do adresy stránky.",
     "description": "Vytvárajte silné heslá, počítajte haše súborov a odstraňujte metadáta výhradne vo svojom zariadení."
   },
   "everyday": {

@@ -73,7 +73,7 @@
     "name": "Beveiliging en privacy",
     "h1": "Beveiliging en privacy",
     "title": "Gratis beveiligings- en privacytools aan de clientzijde",
-    "summary": "Genereer wachtwoorden, hashes en lokale tokens zonder netwerkverzoeken.",
+    "summary": "Genereer wachtwoorden, hashes en lokale tokens. Wat je typt, wordt nooit verzonden, opgeslagen of in het paginaadres geplaatst.",
     "description": "Maak sterke wachtwoorden, bereken bestandshashes en verwijder metadata volledig op je eigen apparaat."
   },
   "everyday": {

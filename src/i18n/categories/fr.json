@@ -73,7 +73,7 @@
     "name": "Sécurité et confidentialité",
     "h1": "Sécurité et confidentialité",
     "title": "Outils gratuits de sécurité et confidentialité côté client",
-    "summary": "Créez mots de passe, hachages et jetons locaux sans aucune requête réseau.",
+    "summary": "Créez mots de passe, hachages et jetons locaux. Ce que vous saisissez n'est jamais envoyé, enregistré ni ajouté à l'adresse de la page.",
     "description": "Générez des mots de passe robustes, calculez des hachages de fichiers et effacez les métadonnées sur votre appareil."
   },
   "everyday": {

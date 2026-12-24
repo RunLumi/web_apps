@@ -73,7 +73,7 @@
     "name": "Sekuriteit en privaatheid",
     "h1": "Sekuriteit en privaatheid",
     "title": "Gratis sekuriteits- en privaatheidsnutsmiddels aan die kliëntkant",
-    "summary": "Genereer wagwoorde, kontrolekode en plaaslike tokens sonder netwerkversoeke.",
+    "summary": "Genereer wagwoorde, kontrolekode en plaaslike tokens. Getikte invoer word nooit gestuur, gestoor of in die bladsyadres geplaas.",
     "description": "Skep sterk wagwoorde, bereken lêer-hashes en verwyder metadata heeltemal op jou eie toestel."
   },
   "everyday": {

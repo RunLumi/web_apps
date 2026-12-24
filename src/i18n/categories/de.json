@@ -73,7 +73,7 @@
     "name": "Sicherheit & Datenschutz",
     "h1": "Sicherheit & Datenschutz",
     "title": "Kostenlose Sicherheits- und Datenschutz-Tools ohne Server",
-    "summary": "Passwörter, Hashes und lokale Tokens ohne Netzwerkanfragen erzeugen.",
+    "summary": "Passwörter, Hashes und lokale Tokens erzeugen. Eingaben werden nie gesendet, gespeichert oder in die Seitenadresse übernommen.",
     "description": "Sichere Passwörter erstellen, Datei-Hashes berechnen und Metadaten vollständig auf dem eigenen Gerät entfernen."
   },
   "everyday": {

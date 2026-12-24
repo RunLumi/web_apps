@@ -73,7 +73,7 @@
     "name": "Security & privacy",
     "h1": "Security & privacy",
     "title": "Free client-side security and privacy tools",
-    "summary": "Generate passwords, hashes and local tokens without network requests.",
+    "summary": "Generate passwords, hashes and local tokens. Typed input is never sent, saved or put in the page address.",
     "description": "Create strong passwords, compute file hashes and scrub metadata entirely on your own device."
   },
   "everyday": {
