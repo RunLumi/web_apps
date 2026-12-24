@@ -299,6 +299,23 @@ test('helper functions behave predictably', () => {
   assert.equal(detectIsoFormat('2026-13-01'), undefined);
 });
 
+test('singularizes -ie plurals and keeps words that are their own singular', () => {
+  assert.equal(singularize('movies'), 'movie');
+  assert.equal(singularize('Cookies'), 'Cookie');
+  assert.equal(singularize('ties'), 'tie');
+  assert.equal(singularize('categories'), 'category');
+  assert.equal(singularize('series'), 'series');
+  assert.equal(singularize('news'), 'news');
+  const res = generateTypes(
+    '{"movies":[{"title":"Dune"},{"title":"Arrival","year":2016}]}',
+    opts({ mode: 'ts-interface', rootName: 'Library' }),
+  );
+  assert.equal(res.ok, true);
+  assert.match(res.code, /export interface Movie \{/);
+  assert.match(res.code, /movies: Movie\[\];/);
+  assert.match(res.code, /year\?: number;/);
+});
+
 test('handles invalid JSON, empty input, size limit, depth guard, and formatting', () => {
   const emptyRes = generateTypes('   \n  ', DEFAULT_OPTIONS);
   assert.deepEqual(emptyRes, { ok: false, error: 'empty' });

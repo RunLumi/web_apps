@@ -1,0 +1,81 @@
+{
+  "name": "约定式提交 SemVer 版本号计算器",
+  "title": "SemVer 版本号计算器：根据约定式提交推算下一版本",
+  "summary": "解析约定式提交（Conventional Commits），算出下一个 SemVer 版本号、1.0 之前的 0.x 升级方式、预发布标签、Markdown 更新日志和 git tag 命令。",
+  "description": "在浏览器中根据约定式提交判断 SemVer 2.0.0 的主版本、次版本、修订号或预发布版本升级：支持 0.x 规则、无效行标记、更新日志和 git tag 命令。",
+  "keywords": "semver 版本号计算器 语义化版本 2.0.0 版本升级 约定式提交 conventional commits 主版本号 次版本号 修订号 预发布 changelog 生成 git tag",
+  "steps": [
+    "输入当前的 SemVer 2.0.0 版本号（开头的 v 可有可无，可带预发布标识或构建元数据），并按需选择预发布通道。",
+    "粘贴一条或多条约定式提交信息（可包含作用域、表示破坏性变更的 ! 标记或 BREAKING CHANGE: 脚注），或载入快速预设。",
+    "查看算出的下一版本号和提交明细表，然后复制分组整理的 Markdown 更新日志或 git tag 命令。"
+  ],
+  "example": "从 1.4.2 开始，提交 \"feat(auth): add OAuth2 login\"、\"fix(api): handle empty query string\" 和 \"docs: update README\"，会升级次版本号到 1.5.0。再加入 \"feat(api)!: drop legacy v1 auth endpoints\" 这样的破坏性提交后，建议变为升级主版本号（2.0.0）；如果从 0.3.1 开始并启用 0.x 初始开发模式，则为 0.4.0。",
+  "faqs": [
+    {
+      "q": "约定式提交如何对应 SemVer 版本升级？",
+      "a": "按照 Conventional Commits 1.0.0，feat 触发次版本号升级，fix（以及可选的 perf）触发修订号升级，任何标记为破坏性变更的提交触发主版本号升级。docs、style、refactor、test、build、ci、chore、revert 等其他类型本身不会升级版本号。"
+    },
+    {
+      "q": "0.y.z 初始开发模式会如何改变版本升级？",
+      "a": "对于 1.0 之前的版本（主版本号为 0），SemVer 认为公共 API 尚不稳定。启用 0.x 初始开发模式后，破坏性变更升级次版本号而不是主版本号（例如 0.3.1 到 0.4.0），feat 提交升级修订号而不是次版本号（0.3.1 到 0.3.2）。"
+    },
+    {
+      "q": "使用 ! 和 BREAKING CHANGE: 脚注有什么区别？",
+      "a": "两者在 Conventional Commits 1.0.0 中都表示破坏性变更，触发的版本升级相同。把 ! 直接放在冒号前（如 feat(api)!: drop v1）能让标题行保持简洁，而使用 BREAKING CHANGE: 或 BREAKING-CHANGE: 脚注可以在更新日志中写入详细的迁移说明。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "版本号与提交",
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "presetPatch": "仅修订号",
+    "presetMinor": "次版本",
+    "presetMajor": "破坏性主版本",
+    "presetPre1": "0.x（1.0 之前）",
+    "currentVersionLabel": "当前版本号",
+    "currentVersionPlaceholder": "1.4.2 或 v1.4.2-alpha.1",
+    "prereleaseLabel": "预发布通道",
+    "prereleaseNone": "无（稳定版）",
+    "prereleaseAlpha": "alpha",
+    "prereleaseBeta": "beta",
+    "prereleaseRc": "rc",
+    "commitsLabel": "提交信息（约定式提交）",
+    "commitsPlaceholder": "feat(auth): add OAuth2 login\nfix(api): handle empty query string\ndocs: update README",
+    "initialDevToggle": "应用 0.x 初始开发规则（破坏性变更 → 次版本，feat → 修订号）",
+    "includeVPrefixToggle": "在输出和 git tag 中添加前缀 v",
+    "perfAsPatchToggle": "将 perf 提交视为修订号升级",
+    "outputHeading": "建议发布版本",
+    "nextVersionLabel": "下一版本号",
+    "bumpTypeLabel": "升级类型",
+    "bumpMajor": "主版本",
+    "bumpMinor": "次版本",
+    "bumpPatch": "修订号",
+    "bumpNone": "无",
+    "recognizedUnit": "已解析",
+    "breakingUnit": "破坏性变更",
+    "unrecognizedUnit": "无法识别",
+    "initialDevNotice": "已应用 0.x 初始开发规则：破坏性变更升级次版本号，feat 提交升级修订号。",
+    "unrecognizedWarning": "部分行不符合 Conventional Commits 1.0.0，已在下表中标记，不影响版本升级结果。",
+    "emptyCommitsNotice": "在左侧粘贴提交信息，即可计算下一次版本升级。",
+    "noBumpNotice": "按当前的提交和设置，版本号无需变动。",
+    "colType": "类型",
+    "colScope": "作用域",
+    "colBump": "升级",
+    "colBreaking": "破坏性",
+    "colSummary": "摘要",
+    "statusUnrecognized": "无法识别",
+    "emptyCell": "—",
+    "yes": "是",
+    "no": "否",
+    "changelogHeading": "Markdown 更新日志",
+    "copyChangelog": "复制更新日志",
+    "gitTagHeading": "git tag 命令",
+    "copyGitTag": "复制命令",
+    "errorEmptyVersion": "请输入当前的 SemVer 版本号（例如 1.4.2 或 v0.3.1）。",
+    "errorVersionTooLong": "版本号字符串超过 128 个字符的上限。",
+    "errorInvalidVersion": "SemVer 2.0.0 格式无效。应为 major.minor.patch，可带前缀 v、预发布标识或构建元数据。",
+    "errorCommitsTooLong": "提交记录超过 200,000 个字符的上限。",
+    "errorTooManyLines": "提交记录超过 2,000 行的上限。",
+    "privacyNote": "版本号和提交信息在你的浏览器中处理，绝不会发送或存储。"
+  }
+}

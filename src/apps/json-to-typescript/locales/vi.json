@@ -2,7 +2,7 @@
   "name": "JSON sang TypeScript & Zod",
   "title": "Tạo Interface TypeScript, Type và Schema Zod từ JSON",
   "summary": "Suy luận interface TypeScript, type alias hoặc schema Zod sạch gọn từ dữ liệu JSON mẫu.",
-  "description": "Dán đối tượng hoặc mảng JSON để tạo interface TypeScript, type alias hoặc schema kiểm tra Zod với gộp trường tùy chọn/nullable, nhận diện ngày ISO và bọc dấu nháy tên khóa hợp lệ ngay trên trình duyệt.",
+  "description": "Tạo interface TypeScript, type hoặc schema Zod từ JSON, với trường tùy chọn, nullable, ngày ISO và tên khóa hợp lệ. Chạy trong trình duyệt.",
   "keywords": "json sang typescript tao interface tao schema zod codegen suy luan kieu du lieu api optional nullable",
   "steps": [
     "Dán dữ liệu JSON (tối đa 500 KB) hoặc chọn một trong các mẫu API có sẵn.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Dữ liệu JSON của tôi có bị gửi lên máy chủ không?",
-      "a": "Không. Toàn bộ quá trình phân tích cú pháp, suy luận kiểu và sinh mã diễn ra hoàn toàn trong thẻ trình duyệt hiện tại, không gọi mạng và không lưu vào bộ nhớ trình duyệt."
+      "a": "Không. JSON của bạn được phân tích, suy luận và chuyển thành mã ngay trong thẻ trình duyệt. Dữ liệu không bao giờ được gửi lên máy chủ hoặc lưu vào bộ nhớ trình duyệt, nên các mẫu API vẫn nằm trên thiết bị của bạn."
     }
   ],
   "ui": {

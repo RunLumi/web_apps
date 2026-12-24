@@ -1,0 +1,74 @@
+{
+  "name": "NAVO-alfabetspeller",
+  "title": "NAVO-alfabet (ICAO): spellen, decoderen en morsecode",
+  "summary": "Spel tekst met de officiële ICAO/NAVO-codewoorden (Alfa tot Zulu), zet gespelde berichten terug naar gewone tekst en bekijk de bijbehorende morsecode.",
+  "description": "Gratis NAVO/ICAO-spelalfabet: spel roepnamen, serienummers en namen, decodeer Alpha-varianten, gebruik Niner/Fife/Tree-cijfers, morsetabel A–Z en 0–9.",
+  "keywords": "navo alfabet spellen nato alfabet spellingsalfabet icao radioalfabet telefoonalfabet alfa bravo juliett niner fife tree morsecode decoder luchtvaart",
+  "steps": [
+    "Kies Coderen (tekst → NAVO) of Decoderen (NAVO → tekst) en typ je roepnaam, serienummer of gespelde zin, of klik op een snelvoorbeeld zoals LUMI-42 of SOS.",
+    "Schakel in de modus Coderen de ICAO-radio-uitspraak van cijfers (Tree, Fower, Fife, Ait, Niner), de weergave van morsecode, uitvoer in hoofdletters en het overslaan van leestekens in of uit, en kies het scheidingsteken (spatie, koppelteken of nieuwe regel).",
+    "Kopieer de opgemaakte spelling of de morseregel met één klik, bekijk de uitsplitsing per teken, gegroepeerd per woord, en raadpleeg hieronder de referentietabel A–Z en 0–9."
+  ],
+  "example": "Als je \"LUMI-42\" in de standaardmodus codeert, is de uitvoer \"Lima Uniform Mike India Dash Four Two\" (7 tekens, 1 woord). Met de ICAO-radio-uitspraak voor cijfers verandert \"Four\" in \"Fower\" (\"Lima Uniform Mike India Dash Fower Two\"), met de morsecode \".-.. ..- -- .. -....- ....- ..---\".",
+  "faqs": [
+    {
+      "q": "Waarom worden \"Alfa\" en \"Juliett\" zo gespeld en niet als \"Alpha\" en \"Juliet\"?",
+      "a": "ICAO en de NAVO hebben \"Alfa\" (met een f) gestandaardiseerd zodat sprekers van talen waarin \"ph\" niet als /f/ klinkt het woord op dezelfde manier lezen, en \"Juliett\" (met dubbele t) zodat Franstaligen de slot-/t/ uitspreken in plaats van die stom te laten."
+    },
+    {
+      "q": "Waarom gebruikt de ICAO-radio-uitspraak Niner, Fife, Tree, Fower en Ait?",
+      "a": "Op rumoerige radiokanalen in de luchtvaart en scheepvaart kunnen de gewone Engelse cijfers verward worden: \"nine\" klinkt als \"five\" of als het Duitse \"nein\", en \"three\" is lastig voor niet-moedertaalsprekers. Door \"Niner\", \"Fife\", \"Tree\", \"Fower\" en \"Ait\" te zeggen blijft elk cijfer duidelijk te onderscheiden."
+    },
+    {
+      "q": "Herkent de decoder veelvoorkomende schrijfwijzen zoals Alpha, Juliet of Xray?",
+      "a": "Ja. De modus Decoderen maakt geen onderscheid tussen hoofdletters en kleine letters en accepteert gangbare varianten zoals Alpha, Juliet en Xray naast de officiële Alfa, Juliett en X-ray, plus zowel de gewone cijferwoorden (Three, Four, Five, Eight, Nine) als de ICAO-radiocijfers (Tree, Fower, Fife, Ait, Niner)."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Omzetmodus",
+    "modeEncode": "Coderen (tekst → NAVO)",
+    "modeDecode": "Decoderen (NAVO → tekst)",
+    "presetsLabel": "Snelvoorbeelden",
+    "inputHeading": "Invoer",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "placeholderEncode": "Typ tekst, een roepnaam, serienummer of symbolen…",
+    "placeholderDecode": "Plak NAVO-woorden gescheiden door spaties of koppeltekens, met / tussen woorden…",
+    "optionsHeading": "Opties",
+    "radioDigitsLabel": "ICAO-radiocijfers (Tree, Fower, Fife, Ait, Niner)",
+    "showMorseLabel": "Morsecode tonen",
+    "uppercaseLabel": "Codewoorden in hoofdletters",
+    "skipPunctuationLabel": "Leestekens overslaan",
+    "separatorLabel": "Scheidingsteken",
+    "separatorSpace": "Spatie",
+    "separatorHyphen": "Koppelteken",
+    "separatorNewline": "Nieuwe regel",
+    "outputHeading": "Uitvoer",
+    "morseHeading": "Morsecode",
+    "charactersLabel": "tekens",
+    "tokensLabel": "herkend",
+    "wordsLabel": "woorden",
+    "unknownLabel": "niet herkend",
+    "emptyPrompt": "Voer tekst of NAVO-codewoorden in om ze om te zetten.",
+    "errorLimit": "De invoer is te lang (maximaal 5.000 tekens).",
+    "unknownWarning": "Niet-herkende onderdelen:",
+    "breakdownHeading": "Uitsplitsing per teken",
+    "breakdownHint": "Gegroepeerd per woord, met uitspraakhulp.",
+    "breakdownTruncated": "Getoond: de eerste",
+    "breakdownOf": "van",
+    "breakdownItems": "onderdelen.",
+    "unknownTokenBadge": "Onbekend",
+    "referenceHeading": "Naslagtabel NAVO/ICAO-alfabet (A–Z, 0–9)",
+    "referenceHint": "Officiële ICAO-spellingen, radiocijfers, uitspraakhulp en ITU-morsecode.",
+    "showReference": "Tabel tonen",
+    "hideReference": "Tabel verbergen",
+    "filterAll": "Alles (36)",
+    "filterLetters": "Alleen letters A–Z",
+    "filterDigits": "Cijfers 0–9",
+    "colChar": "Teken",
+    "colWord": "NAVO-woord",
+    "colRadio": "ICAO-radio",
+    "colPronunciation": "Uitspraak",
+    "colMorse": "Morse"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "北約音標字母拼讀器",
+  "title": "北約/ICAO 音標字母拼讀、解碼與摩斯電碼",
+  "summary": "將文字拼讀成 ICAO/NATO 官方無線電代碼字（Alfa 到 Zulu），把拼讀訊息解碼回一般文字，並查看對應的摩斯電碼。",
+  "description": "免費北約／ICAO 音標字母轉換工具：拼讀呼號、序號與姓名，解碼 Alpha 等變體，使用 Niner/Fife/Tree 數字唸法，附 A–Z、0–9 摩斯電碼表。",
+  "keywords": "北約音標字母 NATO字母表 ICAO 無線電通話字母 拼讀法 英文字母唸法 alfa bravo juliett niner fife tree 摩斯電碼 解碼器 航空",
+  "steps": [
+    "選擇編碼（文字 → NATO）或解碼（NATO → 文字），接著輸入呼號、序號或拼讀語句，也可以點選 LUMI-42 或 SOS 等快速範例。",
+    "在編碼模式下，可以切換 ICAO 無線電數字唸法（Tree、Fower、Fife、Ait、Niner）、摩斯電碼顯示、大寫輸出、略過標點，以及單字分隔符號（空格、連字號或換行）。",
+    "一鍵複製整理好的拼讀結果或摩斯電碼列，查看依單字分組的逐字元明細，並對照下方的 A–Z 與 0–9 參考表。"
+  ],
+  "example": "在標準模式下將「LUMI-42」編碼，輸出為「Lima Uniform Mike India Dash Four Two」（7 個字元，1 個單字）。啟用 ICAO 無線電數字唸法後，「Four」會變成「Fower」（「Lima Uniform Mike India Dash Fower Two」），摩斯電碼為「.-.. ..- -- .. -....- ....- ..---」。",
+  "faqs": [
+    {
+      "q": "為什麼寫成「Alfa」和「Juliett」，而不是「Alpha」和「Juliet」？",
+      "a": "ICAO 與北約將「Alfa」（用 f）定為標準，讓母語中「ph」不發 /f/ 音的人也能唸得一致；並將「Juliett」（雙寫 t）定為標準，讓說法語的人唸出字尾的 /t/，而不是讓它不發音。"
+    },
+    {
+      "q": "為什麼 ICAO 無線電唸法使用 Niner、Fife、Tree、Fower 和 Ait？",
+      "a": "在雜訊多的航空與海事無線電頻道中，一般的英語數字容易混淆：「nine」聽起來像「five」或德語的「nein」，而「three」對非母語者來說很難發音。唸成「Niner」、「Fife」、「Tree」、「Fower」和「Ait」，能讓每個數字都清楚可辨。"
+    },
+    {
+      "q": "解碼器能讀懂 Alpha、Juliet、Xray 這類常見拼法變體嗎？",
+      "a": "可以。解碼模式不區分大小寫，除了官方的 Alfa、Juliett 和 X-ray，也接受 Alpha、Juliet、Xray 等標準變體，並同時支援一般數字詞（Three、Four、Five、Eight、Nine）與 ICAO 無線電數字（Tree、Fower、Fife、Ait、Niner）。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "轉換模式",
+    "modeEncode": "編碼（文字 → NATO）",
+    "modeDecode": "解碼（NATO → 文字）",
+    "presetsLabel": "快速範例",
+    "inputHeading": "輸入",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "placeholderEncode": "輸入文字、呼號、序號或符號…",
+    "placeholderDecode": "貼上北約代碼字，以空格或連字號分隔，單字之間用 /…",
+    "optionsHeading": "選項",
+    "radioDigitsLabel": "ICAO 無線電數字（Tree、Fower、Fife、Ait、Niner）",
+    "showMorseLabel": "顯示摩斯電碼",
+    "uppercaseLabel": "代碼字使用大寫",
+    "skipPunctuationLabel": "略過標點符號",
+    "separatorLabel": "分隔符號",
+    "separatorSpace": "空格",
+    "separatorHyphen": "連字號",
+    "separatorNewline": "換行",
+    "outputHeading": "輸出結果",
+    "morseHeading": "摩斯電碼",
+    "charactersLabel": "字元數",
+    "tokensLabel": "已辨識",
+    "wordsLabel": "單字數",
+    "unknownLabel": "無法辨識",
+    "emptyPrompt": "請輸入要轉換的文字或北約代碼字。",
+    "errorLimit": "輸入內容過長（最多 5,000 個字元）。",
+    "unknownWarning": "無法辨識的項目：",
+    "breakdownHeading": "逐字元明細",
+    "breakdownHint": "依單字分組，並附發音提示。",
+    "breakdownTruncated": "僅顯示前",
+    "breakdownOf": "項，共",
+    "breakdownItems": "項。",
+    "unknownTokenBadge": "未知",
+    "referenceHeading": "NATO / ICAO 字母對照表（A–Z、0–9）",
+    "referenceHint": "ICAO 官方拼法、無線電數字、發音提示與 ITU 摩斯電碼。",
+    "showReference": "顯示表格",
+    "hideReference": "隱藏表格",
+    "filterAll": "全部（36）",
+    "filterLetters": "字母 A–Z",
+    "filterDigits": "數字 0–9",
+    "colChar": "字元",
+    "colWord": "北約代碼字",
+    "colRadio": "ICAO 無線電唸法",
+    "colPronunciation": "發音",
+    "colMorse": "摩斯"
+  }
+}
