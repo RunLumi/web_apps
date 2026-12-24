@@ -11,11 +11,7 @@ export type ProjectileInput = {
   gravityPreset: GravityPreset;
 };
 
-export type ProjectileErrorCode =
-  | 'invalidSpeed'
-  | 'invalidAngle'
-  | 'invalidHeight'
-  | 'invalidGravity';
+export type ProjectileErrorCode = 'invalidSpeed' | 'invalidAngle' | 'invalidHeight' | 'invalidGravity';
 
 export type TrajectoryPoint = {
   t: number;
@@ -66,8 +62,7 @@ export type ProjectileResult = {
 };
 
 export type ProjectileCalcResult =
-  | { ok: true; result: ProjectileResult }
-  | { ok: false; error: ProjectileErrorCode };
+  { ok: true; result: ProjectileResult } | { ok: false; error: ProjectileErrorCode };
 
 export type SvgPoint = { x: number; y: number };
 
@@ -119,7 +114,10 @@ export const DEFAULT_PROJECTILE_INPUT: ProjectileInput = {
   gravityPreset: 'earth',
 };
 
-export function getGravityForPreset(preset: Exclude<GravityPreset, 'custom'>, units: UnitSystem): number {
+export function getGravityForPreset(
+  preset: Exclude<GravityPreset, 'custom'>,
+  units: UnitSystem,
+): number {
   const metric = GRAVITY_PRESETS_METRIC[preset];
   return units === 'metric' ? metric : metric / METERS_PER_FOOT;
 }
@@ -127,11 +125,6 @@ export function getGravityForPreset(preset: Exclude<GravityPreset, 'custom'>, un
 export function convertLengthOrSpeed(value: number, from: UnitSystem, to: UnitSystem): number {
   if (from === to) return value;
   return to === 'metric' ? value * METERS_PER_FOOT : value / METERS_PER_FOOT;
-}
-
-function roundTo(value: number, decimals: number): number {
-  const factor = 10 ** decimals;
-  return Math.round(value * factor) / factor;
 }
 
 // Significant digits, not decimal places: small inputs stay above zero. A round trip can still change the seventh digit.
@@ -167,11 +160,7 @@ function computeCoreKinematics(v0: number, angleDeg: number, h0: number, g: numb
   const vyImpact = vy0 - g * totalFlightTime;
   const impactSpeed = Math.hypot(vx0, vyImpact);
   const impactAngleDeg =
-    vx0 === 0
-      ? vyImpact < 0
-        ? -90
-        : 0
-      : (Math.atan2(vyImpact, vx0) * 180) / Math.PI;
+    vx0 === 0 ? (vyImpact < 0 ? -90 : 0) : (Math.atan2(vyImpact, vx0) * 180) / Math.PI;
 
   return {
     vx0,
@@ -255,11 +244,7 @@ export function sampleTrajectory(
   return points;
 }
 
-export function buildCheckpoints(
-  core: CoreKinematics,
-  h0: number,
-  g: number,
-): TrajectoryCheckpoint[] {
+export function buildCheckpoints(core: CoreKinematics, h0: number, g: number): TrajectoryCheckpoint[] {
   const { vx0, vy0, timeToApex, maxHeight, totalFlightTime, horizontalRange, vyImpact } = core;
   const start: TrajectoryCheckpoint = {
     key: 'start',
@@ -448,10 +433,11 @@ function buildTicks(maxVal: number, targetTicks: number): { axisMax: number; val
   }
   const step = niceStep(maxVal * 1.08, targetTicks);
   const count = Math.max(1, Math.ceil((maxVal * 1.06) / step));
-  const axisMax = roundTo(count * step, 8);
+  // Significant digits, not decimal places: a tiny axis must not round to 0 and divide by zero.
+  const axisMax = Number((count * step).toPrecision(12));
   const values: number[] = [];
   for (let i = 0; i <= count; i++) {
-    values.push(roundTo(i * step, 8));
+    values.push(Number((i * step).toPrecision(12)));
   }
   return { axisMax, values };
 }
@@ -485,15 +471,15 @@ export function mapTrajectoryToSvg(
   const plotHeight = Math.max(1, plotBottom - plotTop);
 
   const includeRef = Boolean(options?.showReference45);
-  const refMaxX = includeRef
-    ? result.reference45Points.reduce((m, p) => Math.max(m, p.x), 0)
-    : 0;
-  const refMaxY = includeRef
-    ? result.reference45Points.reduce((m, p) => Math.max(m, p.y), 0)
-    : 0;
+  const refMaxX = includeRef ? result.reference45Points.reduce((m, p) => Math.max(m, p.x), 0) : 0;
+  const refMaxY = includeRef ? result.reference45Points.reduce((m, p) => Math.max(m, p.y), 0) : 0;
 
   const rawMaxY = Math.max(result.maxHeight, result.h0, refMaxY, 0);
-  const rawMaxX = Math.max(result.horizontalRange, refMaxX, rawMaxY > 0 && result.horizontalRange === 0 ? rawMaxY * 0.5 : 0);
+  const rawMaxX = Math.max(
+    result.horizontalRange,
+    refMaxX,
+    rawMaxY > 0 && result.horizontalRange === 0 ? rawMaxY * 0.5 : 0,
+  );
 
   const xScale = buildTicks(rawMaxX, 5);
   const yScale = buildTicks(rawMaxY, 4);
