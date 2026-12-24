@@ -73,7 +73,7 @@
     "name": "Segurança e privacidade",
     "h1": "Segurança e privacidade",
     "title": "Ferramentas gratuitas de palavras-passe e privacidade local",
-    "summary": "Crie palavras-passe, hashes e tokens locais sem pedidos de rede.",
+    "summary": "Crie palavras-passe, hashes e tokens locais. A sua entrada nunca é enviada, guardada nem adicionada ao URL da página.",
     "description": "Gere palavras-passe robustas, calcule hashes de ficheiros e limpe metadados totalmente no seu dispositivo."
   },
   "everyday": {

@@ -73,7 +73,7 @@
     "name": "Seguridad y privacidad",
     "h1": "Seguridad y privacidad",
     "title": "Herramientas gratuitas de seguridad y privacidad en el navegador",
-    "summary": "Genera contraseñas, hashes y tokens locales sin peticiones de red.",
+    "summary": "Genera contraseñas, hashes y tokens locales. Tu entrada nunca se envía, se guarda ni se agrega a la URL de la página.",
     "description": "Crea contraseñas seguras, calcula hashes de archivos y elimina metadatos por completo en tu dispositivo."
   },
   "everyday": {
