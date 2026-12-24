@@ -157,8 +157,10 @@ function computeBaseMonthlyPaymentCents(
   if (monthlyRate === 0) {
     return Math.round(principalCents / termMonths);
   }
-  const factor = Math.pow(1 + monthlyRate, termMonths);
-  return Math.round((principalCents * monthlyRate * factor) / (factor - 1));
+  // P * r / (1 - (1 + r)^-n). expm1 and log1p keep the denominator exact for tiny rates: there
+  // (1 + r) rounds to 1 and the textbook form divides by zero.
+  const denominator = -Math.expm1(-termMonths * Math.log1p(monthlyRate));
+  return Math.round((principalCents * monthlyRate) / denominator);
 }
 
 function buildMonthlySchedule(

@@ -1,8 +1,8 @@
 {
   "name": "Calculadora de financiamento de veículo",
-  "title": "Simulador de financiamento de carro: parcela e amortização",
+  "title": "Calculadora de parcela de carro e tabela de amortização",
   "summary": "Calcule a parcela mensal do carro, o total de juros, o preço com impostos e taxas, o desconto fiscal do usado na troca, o ganho com pagamentos extras e compare prazos.",
-  "description": "Simulador grátis de financiamento de carro: entrada, usado na troca, imposto, taxas, juros de 0%, pagamentos extras, prazos de 36 a 84 meses e CSV.",
+  "description": "Estime a parcela com entrada, usado na troca, imposto, taxas, APR de 0% e amortização extra. Compare 36 a 84 meses e exporte a tabela em CSV.",
   "keywords": "simulador financiamento de carro calculadora parcela mensal tabela de amortização juros apr carro usado na troca imposto pagamento extra 36 48 60 72 84 meses",
   "steps": [
     "Informe o preço do veículo, a entrada em dinheiro, o valor do usado na troca, a alíquota do imposto sobre vendas e as taxas de documentação e emplacamento. Marque se o usado na troca reduz a base de cálculo.",
@@ -84,7 +84,7 @@
     "principalCol": "Amortização",
     "endingBalanceCol": "Saldo final",
     "copySummary": "Copiar resumo em CSV",
-    "formulaNote": "Base de cálculo = preço do veículo menos o usado na troca (com o benefício fiscal ativado). Valor financiado = preço do veículo + imposto sobre vendas + taxas − entrada − usado na troca. A tabela usa juros mensais e ajusta a última parcela ao centavo.",
+    "formulaNote": "Base de cálculo = preço do veículo menos o usado na troca (com o benefício fiscal ativado). Valor financiado = preço do veículo + imposto sobre vendas + taxas − entrada − usado na troca. A tabela usa capitalização mensal e ajusta a última parcela ao centavo.",
     "disclaimer": "São apenas estimativas, não uma orientação financeira, fiscal ou de crédito. Ofertas reais das concessionárias, regras fiscais de cada estado, taxas de registro, descontos, seguro GAP e o cálculo diário de juros simples podem alterar o valor exato da sua parcela.",
     "err_invalidNumber": "Informe números válidos em todos os campos.",
     "err_vehiclePriceRange": "O preço do veículo deve ficar entre 100 e 10.000.000.",

@@ -1,8 +1,8 @@
 {
   "name": "Calculadora de crédito automóvel",
-  "title": "Simulador de crédito automóvel: prestação e amortização",
+  "title": "Calculadora de crédito automóvel: prestação e amortização",
   "summary": "Calcula a prestação mensal do carro, o total de juros, o preço com impostos e despesas, o benefício fiscal da retoma, o ganho com amortizações extra e compara prazos.",
-  "description": "Simulador gratuito de crédito automóvel: entrada, retoma, imposto, despesas, TAEG a 0%, amortizações extra, prazos de 36 a 84 meses e CSV.",
+  "description": "Estima a prestação com entrada, retoma, imposto, despesas, TAEG 0% e amortizações extra. Compara 36 a 84 meses e exporta o plano em CSV.",
   "keywords": "simulador crédito automóvel calculadora prestação mensal carro tabela de amortização taeg retoma imposto amortização antecipada 36 48 60 72 84 meses",
   "steps": [
     "Introduz o preço do veículo, a entrada em dinheiro, o valor da retoma, a taxa do imposto sobre vendas e as despesas de registo, matrícula e documentação. Indica se a retoma reduz a base tributável.",
@@ -65,7 +65,7 @@
     "breakdownInterest": "Total de juros",
     "termComparisonTitle": "Comparação de prazos (36 a 84 meses)",
     "termCol": "Prazo",
-    "monthlyCol": "Mensalidade",
+    "monthlyCol": "Prestação",
     "interestCol": "Total de juros",
     "totalCostCol": "Custo total",
     "payoffCol": "Liquidação",
@@ -84,7 +84,7 @@
     "principalCol": "Capital",
     "endingBalanceCol": "Saldo final",
     "copySummary": "Copiar resumo em CSV",
-    "formulaNote": "Base tributável = preço do veículo menos a retoma (com o benefício fiscal ativo). Capital financiado = preço do veículo + imposto sobre vendas + despesas − entrada − retoma. O plano usa juros mensais e acerta a última prestação ao cêntimo.",
+    "formulaNote": "Base tributável = preço do veículo menos a retoma (com o benefício fiscal ativo). Capital financiado = preço do veículo + imposto sobre vendas + despesas − entrada − retoma. O plano usa capitalização mensal e acerta a última prestação ao cêntimo.",
     "disclaimer": "São apenas estimativas e não constituem aconselhamento financeiro, fiscal ou de crédito. As propostas reais dos concessionários, as regras fiscais de cada estado, as despesas de registo, os descontos, o seguro GAP e o cálculo diário de juros simples podem alterar o valor exato a pagar.",
     "err_invalidNumber": "Introduz números válidos em todos os campos.",
     "err_vehiclePriceRange": "O preço do veículo tem de estar entre 100 e 10 000 000.",

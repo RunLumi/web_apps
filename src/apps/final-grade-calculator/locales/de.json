@@ -2,7 +2,7 @@
   "name": "Endnotenrechner",
   "title": "Endnotenrechner: Wie viel brauche ich in der Prüfung?",
   "summary": "Berechnen Sie, welches Ergebnis Sie in der Abschlussprüfung für Ihre Wunschnote brauchen, prüfen Sie die Notentabelle oder Ihren gewichteten Durchschnitt.",
-  "description": "Berechnen Sie, wie viel Prozent Sie in der Abschlussprüfung für Ihre Wunschnote brauchen, und ermitteln Sie Ihren gewichteten Durchschnitt im Browser.",
+  "description": "Nötige Prüfungsnote für Ihr Ziel berechnen, Zusatzpunkte-Schwellen in der Notentabelle prüfen und den gewichteten Durchschnitt im Browser ermitteln.",
   "keywords": "endnotenrechner abschlussprüfung benötigte punktzahl gewichteter durchschnitt notenrechner prüfungsnote schüler studium",
   "steps": [
     "Wählen Sie „Was brauche ich in der Prüfung?“, um das benötigte Prüfungsergebnis zu berechnen, oder wechseln Sie zu „Gewichteter Durchschnitt“, um einzelne Leistungen und Klausuren zusammenzurechnen.",

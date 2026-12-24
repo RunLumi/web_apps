@@ -2,7 +2,7 @@
   "name": "Gõ nhịp BPM & tính delay",
   "title": "Gõ nhịp tính BPM và bảng delay theo ms, Hz",
   "summary": "Gõ nút hoặc nhấn Space để đo BPM, sau đó tra ngay thời gian delay nốt thẳng, nốt chấm dôi và liên ba theo ms và Hz.",
-  "description": "Xác định nhanh BPM bài hát bằng cách gõ nhịp theo cửa sổ trượt 8 lần gõ, xem độ ổn định nhịp, ký hiệu tốc độ, máy đếm nhịp Web Audio tùy chọn cùng bảng delay ms, LFO Hz và gợi ý pre-delay/decay cho reverb.",
+  "description": "Xác định nhanh BPM bài hát bằng cách gõ nhịp, xem độ ổn định, ký hiệu tốc độ và máy đếm nhịp, cùng bảng delay ms, LFO Hz và pre-delay reverb.",
   "keywords": "go nhip tinh bpm tap tempo tinh delay ms reverb pre-delay lfo hz may dem nhip metronome san xuat am nhac cham doi lien ba",
   "steps": [
     "Nhấn nút Gõ nhịp hoặc phím Space đều tay theo phách để tự động đo BPM.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Công cụ tính trung bình bao nhiêu lần gõ và khi nào tự đặt lại?",
-      "a": "Bộ đếm dùng cửa sổ trượt gồm 8 lần gõ gần nhất (tối đa 7 khoảng nghỉ) giúp BPM phản hồi nhanh khi nhịp thay đổi nhẹ. Nếu bạn ngừng gõ hơn 2,5 giây, lần gõ kế tiếp sẽ tự động mở lượt đo mới."
+      "a": "Bộ đếm dùng cửa sổ trượt gồm 8 lần gõ gần nhất (tối đa 7 khoảng nghỉ) giúp BPM phản hồi nhanh khi nhịp thay đổi nhẹ. Nếu bạn ngừng gõ hơn 3,2 giây, lần gõ kế tiếp sẽ tự động mở lượt đo mới."
     },
     {
       "q": "Khi nào nên dùng delay chấm dôi hoặc liên ba?",
@@ -28,7 +28,7 @@
     "tempoHeading": "Gõ nhịp & BPM",
     "bpmUnit": "BPM",
     "tapButton": "Gõ nhịp",
-    "tapHint": "Nhấp chuột hoặc nhấn phím Space theo nhịp (tự đặt lại sau 2,5 giây tạm ngừng).",
+    "tapHint": "Nhấp chuột hoặc nhấn phím Space theo nhịp (tự đặt lại sau 3,2 giây tạm ngừng).",
     "resetTaps": "Xóa lượt gõ",
     "tapsLabel": "Số lần gõ",
     "avgLabel": "Trung bình",

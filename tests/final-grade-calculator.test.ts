@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   buildFinalNeededFormula,
   buildFinalNeededSummary,
@@ -283,4 +284,34 @@ test('formula and copy summaries print numbers with the supplied locale formatte
     comma,
   );
   assert.match(summary, /z: 60,2%\nh: 90,2%\nx: 85,7%/);
+});
+
+test('status follows the score as shown to two decimals', () => {
+  // 100.00444% prints as 100.00%, so the target is achievable with no extra credit to report.
+  const top = calculateFinalNeeded({ currentGrade: 76.36, targetGrade: 87, finalWeight: 45 });
+  assert.equal(top.ok, true);
+  if (!top.ok) return;
+  assert.equal(roundTo(top.value.requiredFinal, 2), 100);
+  assert.equal(top.value.status, 'achievable');
+  assert.equal(top.value.extraCreditNeeded, 0);
+
+  // 0.0033% prints as 0.00%, so the target is already guaranteed.
+  const bottom = calculateFinalNeeded({ currentGrade: 86, targetGrade: 60.201, finalWeight: 30 });
+  assert.equal(bottom.ok, true);
+  if (!bottom.ok) return;
+  assert.equal(roundTo(bottom.value.requiredFinal, 2), 0);
+  assert.equal(bottom.value.status, 'guaranteed');
+});
+
+test('every locale pack keeps title at 60 and description at 155 characters or fewer', () => {
+  const dir = new URL('../src/apps/final-grade-calculator/locales/', import.meta.url);
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json')) continue;
+    const pack = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(pack.title.length <= 60, `${file} title is ${pack.title.length} characters`);
+    assert.ok(
+      pack.description.length <= 155,
+      `${file} description is ${pack.description.length} characters`,
+    );
+  }
 });

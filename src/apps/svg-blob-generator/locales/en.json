@@ -2,7 +2,7 @@
   "name": "SVG blob generator",
   "title": "SVG organic blob & abstract vector shape generator",
   "summary": "Generate smooth, seed-reproducible organic SVG blobs with solid, gradient, or outline styling.",
-  "description": "Design clean C1-smooth cubic Bezier SVG blobs from a reproducible seed. Tune points, organic wobble, inner radius floor, viewBox size, and fill style, then copy the standalone SVG markup or path data only, or download a ready-to-use .svg file.",
+  "description": "Design smooth cubic Bezier SVG blobs from a repeatable seed. Tune points, wobble, radius floor, viewBox and fill, then copy the markup or download a .svg.",
   "keywords": "svg blob generator organic vector shape cubic bezier path seed gradient outline maker",
   "steps": [
     "Enter a seed number or click Randomize seed to lock in a reproducible organic silhouette.",

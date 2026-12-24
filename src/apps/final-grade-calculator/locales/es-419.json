@@ -2,7 +2,7 @@
   "name": "Calculadora de calificación final",
   "title": "Cuánto necesito en el examen final: calculadora de notas",
   "summary": "Calcula la puntuación exacta que necesitas en el examen final para lograr tu meta, revisa la tabla de calificaciones de A a aprobado o saca tu promedio ponderado.",
-  "description": "Calcula cuánto necesitas en el examen final para alcanzar la calificación que quieres y obtén tu promedio ponderado de tareas, directo en tu navegador.",
+  "description": "Calcula la nota de examen que necesitas para tu meta, revisa en una tabla cuándo hacen falta puntos extra y obtén tu promedio ponderado en el navegador.",
   "keywords": "calculadora de calificación final cuánto necesito en el examen final promedio ponderado nota del examen estudiante escuela universidad",
   "steps": [
     "Elige «¿Cuánto necesito en el final?» para calcular la puntuación que requiere tu examen, o cambia a «Promedio ponderado» para combinar tareas y exámenes.",
@@ -52,7 +52,7 @@
     "maxPossibleLabel": "Máximo posible (100% en el final)",
     "formulaLabel": "Desglose de la fórmula",
     "gaugeLabel": "Puntuación necesaria comparada con la escala de 0% a 100%",
-    "gaugeStart": "0 %",
+    "gaugeStart": "0%",
     "gaugeEnd": "100%",
     "matrixHeading": "Tabla de calificaciones objetivo",
     "colLetter": "Letra",

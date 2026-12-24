@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   BPM_PRESETS,
   DEFAULT_BPM,
@@ -104,13 +105,14 @@ test('computeBpmFromTaps averages steady and jittered intervals accurately', () 
 });
 
 test('computeBpmFromTaps auto-resets when gap exceeds resetGapMs', () => {
-  // Gap of 2500 ms exact should NOT reset
+  // A gap of exactly DEFAULT_RESET_GAP_MS does not reset. 2500 ms is 24 BPM.
+  assert.equal(computeBpmFromTaps([0, DEFAULT_RESET_GAP_MS]).wasReset, false);
   const exactBoundary = computeBpmFromTaps([0, 2500]);
   assert.equal(exactBoundary.wasReset, false);
   assert.equal(exactBoundary.tapCount, 2);
   assert.equal(exactBoundary.bpmExact, 24);
 
-  // Gap of 2501 ms > 2500 ms MUST reset
+  // A gap just over DEFAULT_RESET_GAP_MS must reset.
   const afterGap = computeBpmFromTaps([0, 500, 1000, 1000 + DEFAULT_RESET_GAP_MS + 1, 1000 + DEFAULT_RESET_GAP_MS + 501]);
   assert.equal(afterGap.wasReset, true);
   assert.equal(afterGap.tapCount, 2);
@@ -255,4 +257,24 @@ test('all presets are valid and formatDelayTableText produces expected lines', (
   assert.ok(text.includes('375.0 ms (2.67 Hz)'));
   assert.ok(text.includes('333.3 ms (3.00 Hz)'));
   assert.ok(text.includes('One bar: 2000.0 ms'));
+});
+
+test('20 BPM taps 3 s apart are not reset by the default gap', () => {
+  // 3000 ms between taps is 20 BPM, the slowest tempo the app measures by tapping.
+  const res = computeBpmFromTaps([0, 3000, 6000]);
+  assert.equal(res.wasReset, false);
+  assert.equal(res.bpmRounded, 20);
+});
+
+test('every locale pack keeps title at 60 and description at 155 characters or fewer', () => {
+  const dir = new URL('../src/apps/tap-tempo-bpm/locales/', import.meta.url);
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json')) continue;
+    const pack = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(pack.title.length <= 60, `${file} title is ${pack.title.length} characters`);
+    assert.ok(
+      pack.description.length <= 155,
+      `${file} description is ${pack.description.length} characters`,
+    );
+  }
 });

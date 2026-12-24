@@ -1,8 +1,8 @@
 {
   "name": "Calculadora de préstamo para auto",
-  "title": "Calculadora de préstamo y pago mensual de auto con tabla de amortización",
+  "title": "Calculadora de préstamo y pagos de auto con amortización",
   "summary": "Calcula pagos mensuales del auto, intereses totales, el costo final con impuestos y cargos, el ahorro del crédito fiscal por vehículo a cambio, el ahorro por pagos extra y una comparación de plazos lado a lado.",
-  "description": "Calculadora gratuita de préstamo para auto que funciona en tu navegador. Incluye enganche, crédito fiscal por vehículo a cambio, impuesto sobre ventas, cargos del concesionario, financiamiento al 0% de APR y abonos extra mensuales al capital. Compara plazos de 36 a 84 meses y exporta la tabla de amortización en CSV.",
+  "description": "Estima tu pago con enganche, auto a cambio, impuesto sobre ventas, cargos, APR 0% y abonos a capital. Compara 36–84 meses y exporta la tabla en CSV.",
   "keywords": "calculadora préstamo auto pago mensual tabla amortización apr vehículo a cambio crédito fiscal pago extra plazo 36 48 60 72 84 meses",
   "steps": [
     "Escribe el precio del vehículo, el enganche, el valor del vehículo a cambio, la tasa de impuesto sobre ventas y los cargos de título, registro o documentación. Indica si el vehículo a cambio reduce la base gravable.",
@@ -84,7 +84,7 @@
     "principalCol": "Capital",
     "endingBalanceCol": "Saldo final",
     "copySummary": "Copiar resumen en CSV",
-    "formulaNote": "Base gravable = precio del vehículo menos vehículo a cambio (cuando el crédito fiscal está activado). Capital financiado = precio del vehículo + impuesto sobre ventas + cargos − enganche − vehículo a cambio. La tabla usa interés mensual y redondea el pago final al centavo.",
+    "formulaNote": "Base gravable = precio del vehículo menos vehículo a cambio (cuando el crédito fiscal está activado). Capital financiado = precio del vehículo + impuesto sobre ventas + cargos − enganche − vehículo a cambio. La tabla usa capitalización mensual y redondea el pago final al centavo.",
     "disclaimer": "Solo son estimaciones; no es asesoría financiera, fiscal ni de crédito. Las ofertas reales del concesionario, las reglas fiscales de cada estado, los cargos de registro, los descuentos, el seguro GAP y el cálculo diario de intereses simples pueden cambiar tu pago exacto.",
     "err_invalidNumber": "Ingresa números válidos y finitos en todos los campos.",
     "err_vehiclePriceRange": "El precio del vehículo debe estar entre 100 y 10,000,000.",

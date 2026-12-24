@@ -1,0 +1,59 @@
+{
+  "name": "Generador de blobs SVG",
+  "title": "Generador de blobs SVG: crea formas orgánicas vectoriales",
+  "summary": "Genera blobs SVG orgánicos y suaves, reproducibles con una semilla, con relleno sólido, degradado o contorno.",
+  "description": "Crea blobs SVG suaves con curvas Bézier cúbicas desde una semilla: ajusta puntos, irregularidad, radio mínimo, viewBox y relleno; copia o descarga el .svg.",
+  "keywords": "generador de blobs svg formas orgánicas vectoriales curva bezier cúbica path semilla degradado contorno",
+  "steps": [
+    "Ingresa un número de semilla o haz clic en «Semilla aleatoria» para fijar una silueta orgánica reproducible.",
+    "Ajusta Puntos, Irregularidad orgánica, Radio interior mínimo y Tamaño del viewBox, y elige el estilo Sólido, Degradado o Contorno con colores hexadecimales personalizados.",
+    "Alterna entre «SVG completo» y «Solo datos del trazado», y luego copia el resultado o descarga el archivo .svg independiente."
+  ],
+  "example": "Con la semilla 42, 8 puntos, 40% de irregularidad orgánica, 50% de radio interior mínimo y un viewBox de 400 × 400 (radio exterior máximo de 160 unidades), los radios de los vértices se mantienen en la franja de 128–160 (en concreto, de 133.6 a 155.7 unidades), lo que genera 8 segmentos cerrados de Bézier cúbica que comienzan en M 199.43 52.77 y terminan con Z, rellenos con un degradado lineal de 135° desde (14.6%, 14.6%) hasta (85.4%, 85.4%).",
+  "faqs": [
+    {
+      "q": "¿Cuándo conviene usar un blob SVG en lugar de un blob CSS con border-radius?",
+      "a": "Los blobs CSS con border-radius son excelentes para formas redondeadas ligeras con cuatro esquinas, mientras que los blobs SVG admiten de 4 a 16 vértices, curvas cóncavas suaves, contornos con trazo, datos de trazado reutilizables para clip-path y exportación precisa al píxel a Figma o Illustrator."
+    },
+    {
+      "q": "¿Por qué el generador usa una semilla reproducible?",
+      "a": "Las formas se generan con el PRNG determinista Mulberry32, así que al reutilizar la misma semilla y los mismos controles deslizantes siempre se reproduce exactamente el mismo trazado vectorial. Esto permite que los equipos vuelvan a generar, ajusten o recreen más adelante un blob de marca sin almacenar recursos pesados."
+    },
+    {
+      "q": "¿Cómo logra el viewBox que los blobs SVG sean responsivos?",
+      "a": "Como el SVG exportado define viewBox=\"0 0 size size\" en lugar de atributos de ancho y alto fijos en píxeles, el vector se escala con suavidad dentro de cualquier contenedor, sin importar su relación de aspecto, desde íconos pequeños hasta fondos hero a sangre completa, sin ningún desenfoque."
+    }
+  ],
+  "ui": {
+    "seedLabel": "Semilla",
+    "seedPlaceholder": "42",
+    "randomizeSeed": "Semilla aleatoria",
+    "shapeGroup": "Geometría de la forma",
+    "pointsLabel": "Puntos",
+    "pointsUnit": "pts.",
+    "complexityLabel": "Irregularidad orgánica",
+    "contrastLabel": "Radio interior mínimo",
+    "sizeLabel": "Tamaño del viewBox",
+    "fillGroup": "Estilo de relleno",
+    "fillSolid": "Sólido",
+    "fillGradient": "Degradado",
+    "fillOutline": "Contorno",
+    "colorSolid": "Color de relleno",
+    "colorStart": "Color inicial",
+    "colorEnd": "Color final",
+    "colorStroke": "Color del trazo",
+    "color1HexLabel": "Código hexadecimal del color principal",
+    "color2HexLabel": "Código hexadecimal del color secundario",
+    "hexPlaceholder": "#6366f1",
+    "angleLabel": "Ángulo del degradado",
+    "strokeWidthLabel": "Grosor del trazo",
+    "previewLabel": "Vista previa SVG en vivo",
+    "outputGroup": "Código generado",
+    "outputSvg": "SVG completo",
+    "outputPath": "Solo datos del trazado",
+    "copySvg": "Copiar SVG",
+    "copyPath": "Copiar trazado",
+    "errorSeed": "Ingresa un número entero como semilla dentro del rango válido",
+    "errorHex": "Ingresa un color hexadecimal válido, como #6366f1 o #f0a."
+  }
+}

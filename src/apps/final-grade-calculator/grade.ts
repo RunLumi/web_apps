@@ -129,9 +129,12 @@ function isValidScore(value: number): boolean {
   return Number.isFinite(value) && value >= MIN_SCORE && value <= MAX_SCORE;
 }
 
+// Classify the score as it is shown (two decimals), so the status never contradicts the printed
+// number: 100.004% prints as 100.00% and is achievable, not "extra credit needed".
 function classifyFinalStatus(requiredFinal: number): FinalGradeStatus {
-  if (requiredFinal <= EPS) return 'guaranteed';
-  if (requiredFinal > 100 + EPS) return 'extra-credit';
+  const shown = roundTo(requiredFinal, 2);
+  if (shown <= 0) return 'guaranteed';
+  if (shown > 100) return 'extra-credit';
   return 'achievable';
 }
 
@@ -178,7 +181,7 @@ export function calculateFinalNeeded(
   const status = classifyFinalStatus(requiredFinal);
   const maxPossibleGrade = cleanZero(currentContribution + finalWeight);
   const minPossibleGrade = currentContribution;
-  const extraCreditNeeded = status === 'extra-credit' ? cleanZero(requiredFinal - 100) : 0;
+  const extraCreditNeeded = status === 'extra-credit' ? roundTo(requiredFinal - 100, 2) : 0;
 
   const matrix: TargetMatrixRow[] = TARGET_MATRIX_DEFINITIONS.map((def) => {
     const req = computeRequiredFinal(currentGrade, def.targetGrade, finalWeight);

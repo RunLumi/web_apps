@@ -2,7 +2,7 @@ export const MIN_BPM = 20;
 export const MAX_BPM = 300;
 export const DEFAULT_BPM = 120;
 export const DEFAULT_WINDOW_SIZE = 8;
-export const DEFAULT_RESET_GAP_MS = 2500;
+export const DEFAULT_RESET_GAP_MS = 3200;
 
 export type BpmValidationError = 'empty' | 'not_a_number' | 'out_of_range';
 
