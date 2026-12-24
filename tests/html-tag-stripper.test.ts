@@ -122,6 +122,11 @@ describe('html-tag-stripper', () => {
     assert.equal(undecoded.text, '&amp; &lt;tag&gt; &#65;');
   });
 
+  it('maps numeric references from 0x80 to 0x9F to Windows-1252 characters, as browsers do', () => {
+    const res = stripHtml('&#150; &#x80; &#147;Quote&#148; &#153; &#129;', allOn);
+    assert.equal(res.text, '\u2013 \u20ac \u201cQuote\u201d \u2122 \u0081');
+  });
+
   it('preserves stray < characters that do not start valid tags', () => {
     const res = stripHtml('<p>3 < 5 and 10 > 2</p>', allOn);
     assert.equal(res.text, '3 < 5 and 10 > 2');

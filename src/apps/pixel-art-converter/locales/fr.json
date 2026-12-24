@@ -1,0 +1,53 @@
+{
+  "name": "Convertisseur en pixel art",
+  "title": "Transformer une photo en pixel art rétro — Game Boy, PICO-8",
+  "summary": "Transformez n’importe quelle photo en pixel art 8 bits bien net, avec des palettes rétro et une grille en option.",
+  "description": "Convertissez une image JPEG, PNG ou WebP en pixel art rétro dans le navigateur. Réglez les pixels et la palette (Game Boy, PICO-8), exportez en PNG.",
+  "keywords": "convertisseur pixel art photo pixelisée pixeliser image 8-bit rétro gameboy pico8 palette sprite",
+  "steps": [
+    "Déposez ou choisissez une image JPEG, PNG ou WebP jusqu’à 20 Mo et 24 mégapixels.",
+    "Réglez le curseur de taille des pixels, choisissez une palette de couleurs rétro et affichez la grille de pixels si vous le souhaitez.",
+    "Vérifiez l’aperçu pixelisé bien net et le nombre de blocs de la grille, puis téléchargez votre PNG."
+  ],
+  "example": "Une photo de 1600 × 1200 convertie avec des pixels de 16 px et la palette Game Boy (4 couleurs) donne une grille de 100 × 75 (7 500 blocs), ramenée aux quatre nuances de vert classiques de la Game Boy d’origine (DMG) et exportée en un PNG net de 1600 × 1200.",
+  "faqs": [
+    {
+      "q": "Pourquoi le PNG téléchargé conserve-t-il les dimensions d’origine en pixels ?",
+      "a": "Chaque bloc rétro est dessiné comme un carré net de N × N pixels identiques : l’image reste nette sur les écrans actuels et sur les réseaux sociaux, sans agrandissement flou."
+    },
+    {
+      "q": "Comment fonctionnent les palettes de couleurs rétro ?",
+      "a": "Après avoir calculé la moyenne des pixels visibles de chaque bloc, le convertisseur cherche la couleur la plus proche dans la palette choisie (vert Game Boy à 4 couleurs, PICO-8 à 16 couleurs, niveaux de gris à 4 nuances ou coucher de soleil rétro à 8 couleurs) selon la distance euclidienne RGB."
+    },
+    {
+      "q": "Mes photos sont-elles envoyées sur un serveur ?",
+      "a": "Non. Le décodage, la réduction par blocs, la quantification des couleurs et l’encodage PNG se font tous en local, dans le canvas de votre navigateur."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Déposez une photo ici",
+    "chooseImage": "Choisir une image",
+    "replaceImage": "Remplacer l’image",
+    "formatsHint": "JPEG · PNG · WebP · 20 Mo · 24 MP",
+    "pixelSize": "Taille des pixels",
+    "pxUnit": " px",
+    "palette": "Palette",
+    "paletteFull": "Toutes les couleurs",
+    "paletteGameboy": "Game Boy (4 couleurs)",
+    "palettePico8": "PICO-8 (16 couleurs)",
+    "paletteGrayscale4": "Niveaux de gris (4 nuances)",
+    "paletteSunset8": "Coucher de soleil rétro (8 couleurs)",
+    "showGrid": "Afficher la grille de pixels",
+    "gridHint": "La grille apparaît à partir d’une taille de pixel de 6 px.",
+    "preview": "Aperçu",
+    "outputAlt": "Aperçu du pixel art",
+    "blocksLabel": "blocs",
+    "downloadPng": "Télécharger le PNG",
+    "clear": "Effacer",
+    "processing": "Traitement…",
+    "emptyPrompt": "Choisissez une photo pour commencer",
+    "errorFormat": "Choisissez une image JPEG, PNG ou WebP de 20 Mo maximum.",
+    "errorDimensions": "L’image dépasse la limite de 24 mégapixels.",
+    "errorDecode": "Impossible de décoder ou d’exporter cette image. Essayez une autre photo."
+  }
+}

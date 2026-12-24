@@ -1,0 +1,55 @@
+{
+  "name": "Filtro preto e branco / duotone",
+  "title": "Filtro de foto preto e branco e duotone online",
+  "summary": "Converta fotos em monocromático ou duotone de duas cores, com tons de sombra e de realce personalizados.",
+  "description": "Transforme fotos JPEG, PNG ou WebP em preto e branco nítido ou em efeito duotone, direto no seu aparelho. Ajuste cores, contraste e intensidade.",
+  "keywords": "filtro preto e branco foto duotone monocromático sépia cianotipia colorizar editor de imagem canvas",
+  "steps": [
+    "Solte ou selecione uma imagem JPEG, PNG ou WebP de até 20 MB e 24 megapixels.",
+    "Escolha uma predefinição, como Preto e branco, Sépia ou Cianotipia, ou defina suas próprias cores de sombra e de realce.",
+    "Ajuste a intensidade e o contraste, escolha a saída em PNG ou JPEG e baixe a imagem filtrada."
+  ],
+  "example": "Com a predefinição Sépia (sombras #2b1d0e, realces #f6e7cb, contraste +10%, intensidade 100%), um pixel em RGB(51, 153, 204) tem luminância 0,5294, ajustada para 0,5323, e é mapeado para RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Como a luminância do preto e branco é calculada?",
+      "a": "O filtro usa a luminância perceptual Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B), por isso os verdes aparecem naturalmente mais claros que os azuis, como na visão humana."
+    },
+    {
+      "q": "A saída em PNG mantém o fundo transparente?",
+      "a": "Sim. O processamento de pixels não altera o canal alfa de nenhum pixel. Escolha PNG para preservar a transparência, ou JPEG se quiser um arquivo menor com fundo branco."
+    },
+    {
+      "q": "Minhas fotos são enviadas para um servidor?",
+      "a": "Não. A decodificação, o mapeamento dos pixels e a exportação da imagem são feitos localmente, pela API Canvas do seu navegador."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Escolha uma imagem JPEG, PNG ou WebP de até 20 MB.",
+    "errorEncode": "Não foi possível processar esta imagem. Tente outra foto com menos de 24 megapixels.",
+    "dropPrompt": "Solte uma foto aqui",
+    "replaceImage": "Trocar imagem",
+    "chooseImage": "Escolher imagem",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Predefinições",
+    "presetBw": "Preto e branco",
+    "presetSepia": "Sépia",
+    "presetCyanotype": "Cianotipia",
+    "presetEmerald": "Esmeralda",
+    "presetSunset": "Pôr do sol",
+    "presetPlum": "Ameixa",
+    "shadowColor": "Cor das sombras",
+    "highlightColor": "Cor dos realces",
+    "intensity": "Intensidade",
+    "contrast": "Contraste",
+    "output": "Formato de saída",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Prévia",
+    "outputAlt": "Prévia da foto com filtro",
+    "downloadImage": "Baixar imagem",
+    "clear": "Limpar",
+    "processing": "Processando…",
+    "emptyPrompt": "Escolha uma foto para começar"
+  }
+}

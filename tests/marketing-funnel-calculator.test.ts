@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   buildFunnelCsv,
   calculateFunnel,
+  clicksExceedImpressions,
   DEFAULT_FUNNEL_INPUT,
   MAX_FUNNEL_VALUE,
   type FunnelInput,
@@ -144,6 +145,15 @@ test('returns null for negative, fractional counts, NaN, Infinity, or out-of-bou
       `Expected null for patch ${JSON.stringify(patch)}`,
     );
   }
+});
+
+test('flags clicks above impressions only for valid inputs, and still calculates the metrics', () => {
+  const impossible: FunnelInput = { ...DEFAULT_FUNNEL_INPUT, impressions: 1000, clicks: 1500 };
+  assert.equal(clicksExceedImpressions(impossible), true);
+  assert.notEqual(calculateFunnel(impossible), null);
+  assert.equal(clicksExceedImpressions({ ...impossible, clicks: 1000 }), false);
+  assert.equal(clicksExceedImpressions(DEFAULT_FUNNEL_INPUT), false);
+  assert.equal(clicksExceedImpressions({ ...impossible, clicks: 1500.5 }), false);
 });
 
 test('buildFunnelCsv produces RFC-4180 CSV with escaping and N/A handling', () => {

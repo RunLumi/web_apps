@@ -1,0 +1,55 @@
+{
+  "name": "Filtre noir et blanc / bichromie",
+  "title": "Filtre photo noir et blanc et bichromie en ligne",
+  "summary": "Passez vos photos en monochrome ou en bichromie avec vos propres couleurs d’ombres et de hautes lumières.",
+  "description": "Transformez une photo JPEG, PNG ou WebP en noir et blanc net ou en effet duotone, directement sur votre appareil. Réglez teintes, contraste et intensité.",
+  "keywords": "filtre photo noir et blanc duotone bichromie monochrome sépia cyanotype teinte retouche image canvas",
+  "steps": [
+    "Déposez ou sélectionnez une image JPEG, PNG ou WebP de 20 Mo et 24 mégapixels maximum.",
+    "Choisissez un préréglage comme Noir et blanc, Sépia ou Cyanotype, ou définissez vos couleurs d’ombres et de hautes lumières.",
+    "Ajustez l’intensité et le contraste, choisissez la sortie PNG ou JPEG, puis téléchargez l’image filtrée."
+  ],
+  "example": "Avec le préréglage Sépia (ombres #2b1d0e, hautes lumières #f6e7cb, contraste +10 %, intensité 100 %), un pixel RGB(51, 153, 204) a une luminance de 0,5294, ajustée à 0,5323, et devient RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Comment la luminance du noir et blanc est-elle calculée ?",
+      "a": "Le filtre utilise la luminance perceptuelle Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B) : les verts paraissent ainsi naturellement plus clairs que les bleus, comme pour la vision humaine."
+    },
+    {
+      "q": "La sortie PNG conserve-t-elle les fonds transparents ?",
+      "a": "Oui. Le traitement des pixels ne modifie le canal alpha d’aucun pixel. Choisissez PNG pour conserver la transparence, ou JPEG si vous voulez un fichier plus léger avec un fond blanc."
+    },
+    {
+      "q": "Mes photos sont-elles envoyées sur un serveur ?",
+      "a": "Non. Le décodage, la conversion des pixels et l’export de l’image s’exécutent localement dans l’API Canvas de votre navigateur."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Choisissez une image JPEG, PNG ou WebP de 20 Mo maximum.",
+    "errorEncode": "Impossible de traiter cette image. Essayez une autre photo de moins de 24 mégapixels.",
+    "dropPrompt": "Déposez une photo ici",
+    "replaceImage": "Remplacer l’image",
+    "chooseImage": "Choisir une image",
+    "fileLimit": "JPEG · PNG · WebP · 20 Mo · 24 MP",
+    "presets": "Préréglages",
+    "presetBw": "Noir et blanc",
+    "presetSepia": "Sépia",
+    "presetCyanotype": "Cyanotype",
+    "presetEmerald": "Émeraude",
+    "presetSunset": "Coucher de soleil",
+    "presetPlum": "Prune",
+    "shadowColor": "Couleur des ombres",
+    "highlightColor": "Couleur des hautes lumières",
+    "intensity": "Intensité",
+    "contrast": "Contraste",
+    "output": "Format de sortie",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Aperçu",
+    "outputAlt": "Aperçu de la photo filtrée",
+    "downloadImage": "Télécharger l’image",
+    "clear": "Effacer",
+    "processing": "Traitement…",
+    "emptyPrompt": "Choisissez une photo pour commencer"
+  }
+}

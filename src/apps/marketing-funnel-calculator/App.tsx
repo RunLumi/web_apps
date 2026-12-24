@@ -5,6 +5,7 @@ import type { AppProps } from '../../lib/model';
 import {
   buildFunnelCsv,
   calculateFunnel,
+  clicksExceedImpressions,
   DEFAULT_FUNNEL_INPUT,
   MAX_FUNNEL_VALUE,
   type FunnelInput,
@@ -49,6 +50,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const input = toFunnelInput(form);
   const metrics = calculateFunnel(input);
+  const showClicksWarning = clicksExceedImpressions(input);
   const csv = metrics ? buildFunnelCsv(input, metrics, ui) : '';
 
   const formatMoney = (value: number | null, maxDecimals = 2) =>
@@ -170,6 +172,7 @@ export default function App({ lang, ui, common }: AppProps) {
         <h2>{ui.summaryHeading}</h2>
         {metrics ? (
           <div className="stack" aria-live="polite">
+            {showClicksWarning && <p className="meta">{ui.clicksWarning}</p>}
             <div className="stack">
               <span>{ui.roasLabel}</span>
               <span className="stat" dir="ltr">
