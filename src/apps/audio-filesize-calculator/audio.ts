@@ -15,7 +15,6 @@ export const BINARY_MIB = 1_048_576;
 export const BINARY_GIB = 1_073_741_824;
 
 export const MAX_DURATION_SECONDS = 36_000_000; // 10,000 hours
-export const MAX_STORAGE_VALUE = 1_000_000;
 export const MAX_STORAGE_BYTES = 1_000_000 * DECIMAL_GB; // 1 PB
 export const MAX_FILE_COUNT = 100_000;
 
@@ -265,6 +264,11 @@ export function getDefaultBitrate(format: AudioFormat): number {
     default:
       return 128;
   }
+}
+
+/** Largest storage budget accepted in the given unit: the same 1 PB cap for MB and GB. */
+export function getMaxStorageValue(unit: StorageUnit): number {
+  return MAX_STORAGE_BYTES / (unit === 'GB' ? DECIMAL_GB : DECIMAL_MB);
 }
 
 export function formatDuration(totalSeconds: number): string {
@@ -579,7 +583,7 @@ export function estimateAudio(input: AudioInput): AudioResult<AudioEstimate> {
   }
   const unitFactor = storageUnit === 'GB' ? DECIMAL_GB : DECIMAL_MB;
   const storageBytes = storageValue * unitFactor;
-  if (!Number.isFinite(storageBytes) || storageValue > MAX_STORAGE_VALUE || storageBytes > MAX_STORAGE_BYTES) {
+  if (!Number.isFinite(storageBytes) || storageBytes > MAX_STORAGE_BYTES) {
     return { ok: false, error: 'storageTooLarge' };
   }
 

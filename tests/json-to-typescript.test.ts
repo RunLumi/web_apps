@@ -375,3 +375,57 @@ test('keycap emoji keys produce valid TypeScript identifiers', () => {
   assert.equal(name, 'Step1');
   assert.match(name, /^[\p{ID_Start}_$][\p{ID_Continue}$\u200C\u200D]*$/u);
 });
+
+test('singularizes common -ses, -zes and compound plural keys', () => {
+  const cases = {
+    responses: 'response',
+    houses: 'house',
+    courses: 'course',
+    databases: 'database',
+    purchases: 'purchase',
+    sizes: 'size',
+    caches: 'cache',
+    topMovies: 'topMovie',
+    tvSeries: 'tvSeries',
+    statuses: 'status',
+    orderStatuses: 'orderStatus',
+    aliases: 'alias',
+    lenses: 'lens',
+    boxes: 'box',
+    branches: 'branch',
+    dishes: 'dish',
+    quizzes: 'quiz',
+  };
+  for (const [plural, singular] of Object.entries(cases)) {
+    assert.equal(singularize(plural), singular, plural);
+  }
+  const res = generateTypes('{"responses":[{"id":1}]}', opts());
+  assert.equal(res.ok, true);
+  assert.match(res.code, /export interface Response \{/);
+});
+
+test('Format JSON keeps values exactly as typed', () => {
+  const res = formatJsonInput(
+    ' {"id":12345678901234567890,"rate":1.50,"a":1,"a":2,"s":"{[,:]} \\"q\\" \\\\","e":{ },"l":[ ]}\n',
+  );
+  assert.equal(res.ok, true);
+  assert.equal(
+    res.code,
+    [
+      '{',
+      '  "id": 12345678901234567890,',
+      '  "rate": 1.50,',
+      '  "a": 1,',
+      '  "a": 2,',
+      '  "s": "{[,:]} \\"q\\" \\\\",',
+      '  "e": {},',
+      '  "l": []',
+      '}',
+    ].join('\n'),
+  );
+  for (const preset of Object.values(PRESET_JSON)) {
+    const minified = formatJsonInput(JSON.stringify(JSON.parse(preset)));
+    assert.equal(minified.ok, true);
+    assert.equal(minified.code, preset);
+  }
+});

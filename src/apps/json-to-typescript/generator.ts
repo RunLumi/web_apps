@@ -270,25 +270,48 @@ const IE_SINGULARS = new Set([
 // Plurals that are also their own singular.
 const UNCHANGED_PLURALS = new Set(['news', 'series', 'species']);
 
+// Plurals ending in -ches or -uses whose singular keeps the e.
+const E_SINGULAR_PLURALS = new Set([
+  'accuses',
+  'aches',
+  'avalanches',
+  'caches',
+  'excuses',
+  'fuses',
+  'headaches',
+  'muses',
+  'mustaches',
+  'niches',
+  'quiches',
+  'refuses',
+  'toothaches',
+]);
+
 export function singularize(word: string): string {
   if (word.length <= 2) return word;
   const lower = word.toLowerCase();
   if (lower.endsWith('ss') || lower.endsWith('us') || lower.endsWith('is')) {
     return word;
   }
-  if (UNCHANGED_PLURALS.has(lower)) {
+  // Exceptions apply to the last word, so "topMovies" is treated like "movies".
+  const last = (splitWords(word).at(-1) ?? word).toLowerCase();
+  if (UNCHANGED_PLURALS.has(last)) {
     return word;
   }
-  if (lower.endsWith('ies') && IE_SINGULARS.has(lower.slice(0, -1))) {
+  if (lower.endsWith('ies') && IE_SINGULARS.has(last.slice(0, -1))) {
     return word.slice(0, -1);
   }
   if (/[^aeiou]ies$/i.test(word)) {
     return word.slice(0, -3) + 'y';
   }
-  if (/(zz)es$/i.test(word)) {
+  if (/quizzes$/i.test(word)) {
     return word.slice(0, -3);
   }
-  if (/(s|x|z|ch|sh)es$/i.test(word)) {
+  // Most -ses and -zes plurals only add s ("responses", "sizes"), so list the endings that add es.
+  if (
+    /(ss|zz|tz|x|ch|sh|[^aeiou]us|alias|atlas|bias|canvas|gas|lens)es$/i.test(word) &&
+    !E_SINGULAR_PLURALS.has(last)
+  ) {
     return word.slice(0, -2);
   }
   if (/s$/i.test(word)) {
@@ -814,6 +837,38 @@ class CodeEmitter {
   }
 }
 
+// Re-indents valid JSON without re-serializing its values, so large integers,
+// number spellings and repeated keys stay exactly as typed.
+function reindentJson(source: string): string {
+  const tokens = source.match(/"[^"\\]*(?:\\.[^"\\]*)*"|[{}[\]:,]|[^\s{}[\]:,"]+/g) ?? [];
+  const parts: string[] = [];
+  let depth = 0;
+  const newline = () => `\n${'  '.repeat(depth)}`;
+  for (let i = 0; i < tokens.length; i += 1) {
+    const token = tokens[i];
+    if (token === '{' || token === '[') {
+      const close = token === '{' ? '}' : ']';
+      if (tokens[i + 1] === close) {
+        parts.push(token, close);
+        i += 1;
+      } else {
+        depth += 1;
+        parts.push(token, newline());
+      }
+    } else if (token === '}' || token === ']') {
+      depth -= 1;
+      parts.push(newline(), token);
+    } else if (token === ',') {
+      parts.push(token, newline());
+    } else if (token === ':') {
+      parts.push(': ');
+    } else {
+      parts.push(token);
+    }
+  }
+  return parts.join('');
+}
+
 export function formatJsonInput(source: string): GenerateResult {
   if (!source.trim()) {
     return { ok: false, error: 'empty' };
@@ -838,7 +893,7 @@ export function formatJsonInput(source: string): GenerateResult {
   }
   return {
     ok: true,
-    code: JSON.stringify(parsed, null, 2),
+    code: reindentJson(source),
     fileName: 'formatted.json',
     rootTypeName: 'Root',
     stats: {

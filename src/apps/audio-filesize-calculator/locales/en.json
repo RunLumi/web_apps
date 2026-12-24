@@ -1,13 +1,13 @@
 {
   "name": "Audio Bitrate & File Size Estimator",
-  "title": "Audio Bitrate & File Size Calculator (WAV, FLAC, MP3, AAC & Opus)",
+  "title": "Audio File Size Calculator: WAV, FLAC, MP3, AAC, Opus",
   "summary": "Estimate exact audio file sizes or maximum recording durations across uncompressed PCM/WAV, lossless FLAC/ALAC, and lossy MP3, AAC, Opus, and OGG Vorbis formats.",
-  "description": "Calculate audio bitrate (kbps), decimal MB/GB, binary MiB/GiB, tracks per GB, and download times for music, podcasts, and field recordings. Includes a side-by-side 8-format comparison table and CSV export.",
+  "description": "Audio bitrate (kbps), decimal MB/GB, binary MiB/GiB, tracks per GB and download time. Compare 8 presets of 5 formats and export CSV.",
   "keywords": "audio file size calculator audio bitrate calculator wav flac mp3 aac opus ogg podcast storage estimator mb mib kbps duration calculator",
   "steps": [
     "Choose whether to estimate file size from a known duration or calculate the maximum recording time that fits a storage budget.",
     "Select an audio format (WAV, FLAC, ALAC, MP3, AAC, Opus, or OGG Vorbis) and adjust sample rate, bit depth, channels, or bitrate plus the number of tracks or episodes.",
-    "Review decimal MB/GB alongside binary MiB/GiB and kbps, compare all 8 common formats in the table, and copy the summary or download a CSV report."
+    "Review decimal MB/GB alongside binary MiB/GiB and kbps, compare all 8 common presets in the table, and copy the summary or download a CSV report."
   ],
   "example": "For 5 minutes (00:05:00, 300 seconds) of stereo CD-quality WAV audio at 44,100 Hz and 16-bit depth: the bitrate is 44,100 × 16 × 2 = 1,411,200 bits/sec (1,411.2 kbps), producing 52,920,000 bytes — equal to 52.92 MB (decimal) or 50.47 MiB (binary). The same 5-minute clip encoded as MP3 at 128 kbps takes 128,000 ÷ 8 × 300 = 4,800,000 bytes, or 4.80 MB (4.58 MiB) — about 9.1% of the WAV size.",
   "faqs": [

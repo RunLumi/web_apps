@@ -1,13 +1,13 @@
 {
   "name": "Ước tính bitrate & dung lượng âm thanh",
-  "title": "Tính dung lượng file âm thanh & bitrate (WAV, FLAC, MP3, AAC, Opus)",
+  "title": "Tính dung lượng âm thanh: WAV, FLAC, MP3, AAC, Opus",
   "summary": "Ước tính chính xác dung lượng tệp âm thanh hoặc thời lượng ghi âm tối đa cho WAV/PCM không nén, FLAC/ALAC lossless và MP3, AAC, Opus, OGG Vorbis.",
-  "description": "Tính nhanh bitrate (kbps), dung lượng hệ thập phân (MB/GB), hệ nhị phân (MiB/GiB), số bài trên 1 GB và thời gian tải cho podcast, nhạc và thu âm. Có bảng so sánh 8 định dạng và xuất CSV.",
+  "description": "Tính bitrate (kbps), MB/GB thập phân, MiB/GiB nhị phân, số bài/GB và thời gian tải. So sánh 8 cấu hình của 5 định dạng và xuất CSV.",
   "keywords": "tính dung lượng file âm thanh tính bitrate âm thanh wav flac mp3 aac opus ogg dung lượng podcast mb mib kbps thời lượng ghi âm",
   "steps": [
     "Chọn chế độ ước tính dung lượng từ thời lượng có sẵn hoặc tính thời lượng ghi âm tối đa vừa với mức lưu trữ mục tiêu.",
     "Chọn định dạng âm thanh (WAV, FLAC, ALAC, MP3, AAC, Opus hoặc OGG Vorbis), sau đó chỉnh tần số lấy mẫu, độ sâu bit, số kênh hoặc bitrate cùng số bài/tập.",
-    "Xem kết quả theo MB/GB và MiB/GiB kèm kbps, đối chiếu bảng so sánh 8 định dạng phổ biến, rồi sao chép tóm tắt hoặc tải tệp CSV."
+    "Xem kết quả theo MB/GB và MiB/GiB kèm kbps, đối chiếu bảng so sánh 8 cấu hình phổ biến, rồi sao chép tóm tắt hoặc tải tệp CSV."
   ],
   "example": "Với 5 phút (00:05:00, tức 300 giây) âm thanh WAV chuẩn CD stereo ở 44.100 Hz / 16-bit: bitrate là 44.100 × 16 × 2 = 1.411.200 bits/giây (1.411,2 kbps), tạo ra 52.920.000 byte — tương đương 52,92 MB (hệ thập phân) hoặc 50,47 MiB (hệ nhị phân). Cùng đoạn 5 phút đó nén sang MP3 128 kbps chỉ tốn 128.000 ÷ 8 × 300 = 4.800.000 byte, tức 4,80 MB (4,58 MiB) — khoảng 9,1% dung lượng WAV.",
   "faqs": [

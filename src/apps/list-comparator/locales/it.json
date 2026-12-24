@@ -1,0 +1,83 @@
+{
+  "name": "Confronta due liste",
+  "title": "Confronta due liste online: elementi comuni e differenze",
+  "summary": "Trova gli elementi comuni, quelli presenti in una sola lista, l’unione, la differenza simmetrica e la somiglianza di Jaccard.",
+  "description": "Confronta le liste A e B nel browser: separa per riga, virgola, punto e virgola o tabulazione, rimuovi i duplicati, ordina ed esporta in TXT o CSV.",
+  "keywords": "confrontare due liste confronto elenchi online differenze tra liste elementi comuni intersezione unione rimuovere duplicati csv jaccard",
+  "steps": [
+    "Incolla gli elementi nella lista A e nella lista B, poi scegli il separatore (a capo, virgola, punto e virgola, tabulazione o rilevamento automatico).",
+    "Regola confronto e ordinamento: rimozione degli spazi superflui, righe vuote ignorate, distinzione tra maiuscole e minuscole e ordine del risultato.",
+    "Passa tra le schede dei risultati (Solo in A, Solo in B, In entrambe, Unione, Differenza simmetrica), poi copia il risultato o scaricalo in TXT o CSV."
+  ],
+  "example": "Confrontando la lista A (apple, banana, cherry, date, banana) con la lista B (banana, cherry, elderberry, fig) viene rimosso 1 duplicato in A (banana) e si ottiene: 2 in entrambe (banana, cherry), 2 solo in A (apple, date), 2 solo in B (elderberry, fig), 6 nell’unione, 4 nella differenza simmetrica e il 33,3% di somiglianza di Jaccard (2 ÷ 6).",
+  "faqs": [
+    {
+      "q": "Che cosa significano intersezione, unione, differenza e differenza simmetrica?",
+      "a": "«In entrambe» (A ∩ B) mostra gli elementi presenti in tutte e due le liste. «Solo in A» (A − B) e «Solo in B» (B − A) mostrano quelli esclusivi di un lato. L’unione (A ∪ B) riunisce tutti gli elementi unici delle due liste. La differenza simmetrica (A △ B) tiene gli elementi presenti in una sola delle due, e la somiglianza di Jaccard misura la sovrapposizione come |A ∩ B| ÷ |A ∪ B|."
+    },
+    {
+      "q": "Come vengono gestiti i duplicati e le maiuscole?",
+      "a": "I duplicati all’interno di ogni lista vengono rimossi automaticamente e contati nel riepilogo. Se la distinzione tra maiuscole e minuscole è disattivata, valori come «Apple» e «apple» sono considerati identici e si mantiene la grafia della prima occorrenza."
+    },
+    {
+      "q": "Le mie liste vengono caricate o salvate da qualche parte?",
+      "a": "No. Lettura, confronto, ordinamento ed esportazione CSV avvengono nella memoria del tuo browser. Questo strumento non invia né conserva le tue liste, quindi indirizzi email, ID cliente o cataloghi SKU restano riservati."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Liste di partenza",
+    "listALabel": "Lista A",
+    "listBLabel": "Lista B",
+    "listAPlaceholder": "Incolla gli elementi della lista A…",
+    "listBPlaceholder": "Incolla gli elementi della lista B…",
+    "swapLists": "Scambia A ↔ B",
+    "clearA": "Svuota A",
+    "clearB": "Svuota B",
+    "loadExample": "Carica esempio",
+    "delimiterLabel": "Separatore in ingresso",
+    "delimiterNewline": "A capo",
+    "delimiterComma": "Virgola (,)",
+    "delimiterSemicolon": "Punto e virgola (;)",
+    "delimiterTab": "Tabulazione",
+    "delimiterAuto": "Rilevamento automatico",
+    "trimItems": "Rimuovi spazi superflui",
+    "ignoreEmpty": "Ignora righe vuote",
+    "caseSensitive": "Distingui maiuscole e minuscole",
+    "sortLabel": "Ordina risultato",
+    "sortNone": "Ordine originale",
+    "sortAsc": "Alfabetico (A → Z)",
+    "sortDesc": "Inverso (Z → A)",
+    "sortNumeric": "Numerico (crescente)",
+    "outputHeading": "Risultati del confronto",
+    "outputFormatLabel": "Separatore in uscita",
+    "formatNewline": "Uno per riga",
+    "formatComma": "Separati da virgole",
+    "formatSemicolon": "Separati da punto e virgola",
+    "tabOnlyA": "Solo in A",
+    "tabOnlyB": "Solo in B",
+    "tabBoth": "In entrambe (A ∩ B)",
+    "tabUnion": "Unione (A ∪ B)",
+    "tabSymmetricDiff": "Differenza simmetrica",
+    "statOnlyA": "Solo in A",
+    "statOnlyB": "Solo in B",
+    "statBoth": "In entrambe",
+    "statUnion": "Unione",
+    "statJaccard": "Jaccard",
+    "duplicatesSummaryA": "Duplicati rimossi in A",
+    "duplicatesSummaryB": "Duplicati rimossi in B",
+    "uniqueCountLabel": "unico/i",
+    "duplicatesRemovedLabel": "duplicato/i rimosso/i",
+    "detectedDelimiterLabel": "Rilevato",
+    "emptyResult": "Nessun elemento in questa categoria.",
+    "emptyPrompt": "Inserisci elementi nella lista A e nella lista B per confrontarle.",
+    "errorCharsLimit": "Una delle liste supera il limite di 1.000.000 di caratteri.",
+    "errorItemsLimit": "Una delle liste supera il limite di 100.000 elementi.",
+    "csvCategoryHeader": "Categoria",
+    "csvItemHeader": "Elemento",
+    "csvOnlyA": "Solo in A",
+    "csvOnlyB": "Solo in B",
+    "csvBoth": "In entrambe",
+    "csvUnion": "Unione",
+    "csvSymmetricDiff": "Differenza simmetrica"
+  }
+}
