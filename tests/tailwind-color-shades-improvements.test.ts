@@ -24,3 +24,19 @@ test('export format choices are toggle buttons, not tabs without tab panels', ()
   assert.match(app, /role="group"\s+aria-label=\{ui\.exportHeading\}/);
   assert.equal((app.match(/aria-pressed=\{active\}/g) ?? []).length, 2);
 });
+
+const appSource = () =>
+  readFileSync(new URL('../src/apps/tailwind-color-shades/App.tsx', import.meta.url), 'utf8');
+
+test('a failed swatch copy clears the earlier "Copied" notice', () => {
+  const handler = appSource().match(/const handleSwatchClick = [\s\S]*?\n {2}\};/)![0];
+  const failurePath = handler.slice(handler.indexOf('catch'));
+  assert.match(failurePath, /setCopiedHex\(null\)/);
+  assert.match(failurePath, /setCopyFailed\(true\)/);
+});
+
+test('the invalid hex message is linked to the hex code field', () => {
+  const app = appSource();
+  assert.match(app, /aria-describedby=\{isInvalidHex \? hexErrorId : undefined\}/);
+  assert.match(app, /<p id=\{hexErrorId\} role="alert"/);
+});

@@ -223,7 +223,12 @@ function smartenText(input: string, options: Required<QuoteOptions>): QuoteResul
     const next = i + 1 < input.length ? input[i + 1] : undefined;
 
     if (ch === '"') {
-      const opening = !doubleOpen && isOpeningContext(prev);
+      // An elision before a quoted word (l'"amour", dell'"opera") also opens the quote.
+      const afterElision =
+        (prev === "'" || prev === APOSTROPHE) &&
+        WORD_CHAR_RE.test(input[i - 2] ?? '') &&
+        WORD_CHAR_RE.test(next ?? '');
+      const opening = !doubleOpen && (isOpeningContext(prev) || afterElision);
       if (opening) {
         out.push(pair.openDouble);
         doubleOpen = true;

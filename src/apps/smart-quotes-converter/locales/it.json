@@ -1,0 +1,56 @@
+{
+  "name": "Convertitore di virgolette tipografiche",
+  "title": "Convertire virgolette curve in virgolette dritte online",
+  "summary": "Trasforma virgolette curve, lineette, puntini di sospensione e spazi unificatori in caratteri semplici, o crea virgolette tipografiche in stile inglese, francese o tedesco.",
+  "description": "Converti le virgolette curve (“ ” ‘ ’ „ « ») in virgolette dritte (\" ') o viceversa in stile inglese, francese o tedesco, con il conteggio.",
+  "keywords": "convertire virgolette curve in virgolette dritte sostituire virgolette tipografiche virgolette alte apostrofo dritto apostrofo tipografico ascii",
+  "steps": [
+    "Incolla fino a 500 KB di testo nella casella di input o fai clic su Carica esempio per provare con un campione di punteggiatura.",
+    "Scegli Tipografiche → Dritte per ripulire testo destinato a codice e dati, oppure Dritte → Tipografiche e seleziona lo stile inglese, francese o tedesco.",
+    "Attiva o disattiva le opzioni per lineette, puntini di sospensione e spazi, controlla il numero esatto di sostituzioni, poi copia o scarica il file .txt."
+  ],
+  "example": "Convertendo “Hello, world!” — it’s a ‘test’… (con uno spazio unificatore tra “Hello,” e “world!”) in modalità Tipografiche → Dritte con tutte le opzioni attive si ottiene \"Hello, world!\" -- it's a 'test'... con 8 sostituzioni in totale: 2 virgolette doppie, 3 virgolette singole, 1 lineetta, 1 segno di puntini di sospensione e 1 spazio.",
+  "faqs": [
+    {
+      "q": "Perché le virgolette curve causano errori in codice, JSON e file CSV?",
+      "a": "I linguaggi di programmazione, i parser JSON, le query SQL e gli strumenti CSV richiedono virgolette dritte ASCII (\" e ') come delimitatori. Le virgolette curve copiate da programmi di scrittura, e-mail o presentazioni vengono lette come caratteri Unicode imprevisti e provocano errori di sintassi o stringhe danneggiate."
+    },
+    {
+      "q": "Come gestisce la modalità Dritte → Tipografiche le contrazioni e gli apostrofi iniziali come ’90s?",
+      "a": "Nella conversione, gli apostrofi all’interno delle parole (don't, it's, O'Brien) e le comuni elisioni iniziali inglesi ('90s, '00s, 'tis, 'em, 'n') diventano apostrofi tipografici di chiusura (’) anziché virgolette singole di apertura (‘). Le virgolette dopo uno spazio, a inizio riga o dopo una parentesi aperta (tonda, quadra o graffa) diventano virgolette di apertura."
+    },
+    {
+      "q": "Quali stili di virgolette sono disponibili in modalità Dritte → Tipografiche?",
+      "a": "Lo stile inglese usa le virgolette alte doppie e singole (“ ” e ‘ ’), quello francese le virgolette a caporale con spazi unificatori («\u00A0…\u00A0» e ‹\u00A0…\u00A0›) e quello tedesco le virgolette basse e alte („…“ e ‚…‘). In tutti e tre gli stili, gli apostrofi interni alle parole restano normali apostrofi curvi (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Testo di partenza",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "placeholder": "Incolla qui un testo con virgolette curve o dritte…",
+    "modeLabel": "Direzione della conversione",
+    "modeStraighten": "Tipografiche → Dritte",
+    "modeSmarten": "Dritte → Tipografiche",
+    "styleLabel": "Stile delle virgolette tipografiche",
+    "styleEnglish": "Inglese (“ ” / ‘ ’)",
+    "styleFrench": "Francese («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Tedesco („…“ / ‚…‘)",
+    "convertDashesStraighten": "Converti le lineette (– → -, — → --)",
+    "convertDashesSmarten": "Converti i trattini in lineette (-- / --- → —)",
+    "convertEllipsisStraighten": "Converti i puntini di sospensione (… → ...)",
+    "convertEllipsisSmarten": "Converti i puntini di sospensione (... → …)",
+    "convertSpaces": "Normalizza spazi unificatori e sottili",
+    "outputHeading": "Testo convertito",
+    "totalLabel": "Sostituzioni totali",
+    "categoryHeading": "Categoria",
+    "countHeading": "Sostituiti",
+    "countDoubleQuotes": "Virgolette doppie",
+    "countSingleQuotes": "Virgolette singole / apostrofi",
+    "countDashes": "Lineette",
+    "countEllipses": "Puntini di sospensione",
+    "countSpaces": "Spazi speciali",
+    "emptyPrompt": "Incolla un testo per convertire le virgolette e vedere il numero di sostituzioni.",
+    "errorLimit": "Il testo supera il limite di 500 KB. Accorcialo e riprova."
+  }
+}

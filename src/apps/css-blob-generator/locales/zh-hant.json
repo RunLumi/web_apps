@@ -1,0 +1,76 @@
+{
+  "name": "CSS Blob 產生器",
+  "title": "CSS Blob 產生器：8 值 border-radius 不規則造型",
+  "summary": "透過即時預覽與漸層調整有機的 CSS Blob 形狀，並立即匯出程式碼。",
+  "description": "用 8 值 border-radius 製作有機的 CSS Blob 形狀。可用 4 個連動滑桿或自由模式，設定尺寸與漸層、隨機產生，再複製或下載乾淨的 CSS。",
+  "keywords": "css blob 產生器 border-radius 8個值 不規則圓角 有機形狀 流體圖形 漸層 線上製作",
+  "steps": [
+    "選擇「水滴」或「雲朵」等預設樣式，或在「有機（4 個滑桿）」與「自由（8 個值）」模式之間切換。",
+    "調整曲線造型以及寬度和高度，並視需要開關邊界框參考線或漸層填色預覽。",
+    "在單一宣告與完整 CSS 程式碼片段之間切換，然後複製規則或下載 blob.css。"
+  ],
+  "example": "在 240 × 240 px 的方框上，「水滴」預設樣式會設定 border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;，左上角的水平半徑為 72 px、垂直半徑為 72 px，右上角的水平半徑為 168 px，因此兩條曲線在上緣的 100% 範圍內無縫銜接。",
+  "faqs": [
+    {
+      "q": "CSS border-radius 的斜線（/）語法如何運作？",
+      "a": "斜線前的四個百分比依順時針順序（左上、右上、右下、左下）定義各角的水平半徑。斜線後的四個百分比定義對應的垂直半徑，因此每個角都能成為獨立的橢圓曲線。"
+    },
+    {
+      "q": "「有機（4 個滑桿）」與「自由（8 個值）」模式有什麼不同？",
+      "a": "有機模式會連動每一邊上相鄰的兩個角，使兩者總和一律為 100%（例如 30% 和 70%），因此曲線之間不會出現平直線段。自由模式可分別設定全部八個值，方便製作超橢圓（squircle）、徽章和稜角更分明的幾何造型。"
+    },
+    {
+      "q": "CSS Blob 和 SVG Blob 的效能有何差異？",
+      "a": "CSS border-radius 製作的 Blob 不需要額外的 DOM 節點、路徑解析或圖片下載，在任何回應式寬度或長寬比下都能清晰縮放。若需要內凹缺口、多個凸起或複雜的裁切圖形，SVG Blob 較合適。"
+    }
+  ],
+  "ui": {
+    "modeLabel": "圓角模式",
+    "modeSymmetric": "有機（4 個滑桿）",
+    "modeFull": "自由（8 個值）",
+    "symmetricHint": "每一邊上連動的兩個角總和一律為 100%，曲線銜接自然。",
+    "presetsLabel": "預設樣式",
+    "presetLiquidDrop": "水滴",
+    "presetPebble": "鵝卵石",
+    "presetSquircle": "超橢圓",
+    "presetEgg": "雞蛋",
+    "presetLeaf": "樹葉",
+    "presetCloud": "雲朵",
+    "edgeTop": "上邊",
+    "edgeRight": "右邊",
+    "edgeBottom": "下邊",
+    "edgeLeft": "左邊",
+    "horizontalGroup": "水平半徑",
+    "verticalGroup": "垂直半徑",
+    "hTL": "左上（水平）",
+    "hTR": "右上（水平）",
+    "hBR": "右下（水平）",
+    "hBL": "左下（水平）",
+    "vTL": "左上（垂直）",
+    "vTR": "右上（垂直）",
+    "vBR": "右下（垂直）",
+    "vBL": "左下（垂直）",
+    "sizeGroup": "尺寸",
+    "width": "寬度",
+    "height": "高度",
+    "fillGroup": "預覽填色",
+    "fillSolid": "單色",
+    "fillGradient": "漸層",
+    "colorStart": "起始顏色",
+    "colorSolid": "顏色",
+    "colorEnd": "結束顏色",
+    "angle": "角度",
+    "showGuide": "顯示邊界框",
+    "randomize": "隨機產生",
+    "outputGroup": "產生的 CSS",
+    "outputRule": "僅宣告",
+    "outputSnippet": "完整程式碼片段",
+    "selectorLabel": "CSS 選取器",
+    "selectorPlaceholder": ".blob",
+    "copyCss": "複製 CSS",
+    "previewLabel": "即時預覽",
+    "symmetryBadgeSymmetric": "對稱",
+    "symmetryBadgeFreeform": "自由造型",
+    "errorSelector": "請輸入有效的 CSS 選取器，例如 .blob、#shape 或 div。"
+  }
+}

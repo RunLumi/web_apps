@@ -1,0 +1,76 @@
+{
+  "name": "CSS-blobgenerator",
+  "title": "CSS-blobgenerator met 8 border-radius-waarden",
+  "summary": "Boetseer organische CSS-blobvormen met live voorbeeld, kleurverloop en direct exporteerbare code.",
+  "description": "Organische CSS-blobs met 8 border-radius-waarden: 4 gekoppelde schuifregelaars of vrije vorm, maat, verloop, willekeurig, CSS kopiëren of downloaden.",
+  "keywords": "css blob generator border-radius 8 waarden organische vorm maken blob shape kleurverloop",
+  "steps": [
+    "Kies een voorinstelling zoals Vloeibare druppel of Wolk, of wissel tussen de modus Organisch (4 schuifregelaars) en Vrije vorm (8 waarden).",
+    "Vorm de rondingen, pas breedte en hoogte aan en schakel het omsluitende kader of het kleurverloop in het voorbeeld in of uit.",
+    "Schakel tussen alleen de declaratie en het volledige CSS-fragment en kopieer de regel of download blob.css."
+  ],
+  "example": "Op een vlak van 240 × 240 px stelt Vloeibare druppel border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; in. De hoek linksboven krijgt een horizontale straal van 72 px en een verticale straal van 72 px, de hoek rechtsboven een horizontale straal van 168 px, zodat beide rondingen naadloos op elkaar aansluiten over 100% van de bovenrand.",
+  "faqs": [
+    {
+      "q": "Hoe werkt de schuine streep (/) in de CSS-syntaxis van border-radius?",
+      "a": "De vier percentages vóór de schuine streep bepalen de horizontale straal van elke hoek, met de klok mee (linksboven, rechtsboven, rechtsonder, linksonder). De vier percentages erna bepalen de bijbehorende verticale stralen, zodat elke hoek een eigen elliptische ronding kan krijgen."
+    },
+    {
+      "q": "Wat is het verschil tussen de modus Organisch (4 schuifregelaars) en Vrije vorm (8 waarden)?",
+      "a": "De modus Organisch koppelt aangrenzende hoeken langs elke rand, zodat ze samen altijd 100% zijn (bijvoorbeeld 30% en 70%). Daardoor zijn er geen rechte stukken tussen de rondingen. In Vrije vorm stel je alle acht waarden los van elkaar in, voor squircles, badges en scherpere geometrische vormen."
+    },
+    {
+      "q": "Hoe presteren CSS-blobs vergeleken met SVG-blobs?",
+      "a": "Een blob met CSS border-radius heeft geen extra DOM-knooppunten, padverwerking of afbeeldingsdownloads nodig en schaalt scherp bij elke responsieve breedte of beeldverhouding. SVG-blobs zijn beter als je holle inkepingen, meerdere uitstulpingen of complex uitgesneden beeldmateriaal nodig hebt."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Hoekmodus",
+    "modeSymmetric": "Organisch (4 schuifregelaars)",
+    "modeFull": "Vrije vorm (8 waarden)",
+    "symmetricHint": "Gekoppelde hoeken langs elke rand zijn samen altijd 100%, voor vloeiende rondingen.",
+    "presetsLabel": "Voorinstellingen",
+    "presetLiquidDrop": "Vloeibare druppel",
+    "presetPebble": "Kiezelsteen",
+    "presetSquircle": "Squircle",
+    "presetEgg": "Ei",
+    "presetLeaf": "Blad",
+    "presetCloud": "Wolk",
+    "edgeTop": "Bovenrand",
+    "edgeRight": "Rechterrand",
+    "edgeBottom": "Onderrand",
+    "edgeLeft": "Linkerrand",
+    "horizontalGroup": "Horizontale stralen",
+    "verticalGroup": "Verticale stralen",
+    "hTL": "Linksboven (H)",
+    "hTR": "Rechtsboven (H)",
+    "hBR": "Rechtsonder (H)",
+    "hBL": "Linksonder (H)",
+    "vTL": "Linksboven (V)",
+    "vTR": "Rechtsboven (V)",
+    "vBR": "Rechtsonder (V)",
+    "vBL": "Linksonder (V)",
+    "sizeGroup": "Afmetingen",
+    "width": "Breedte",
+    "height": "Hoogte",
+    "fillGroup": "Vulling van voorbeeld",
+    "fillSolid": "Effen",
+    "fillGradient": "Kleurverloop",
+    "colorStart": "Beginkleur",
+    "colorSolid": "Kleur",
+    "colorEnd": "Eindkleur",
+    "angle": "Hoek",
+    "showGuide": "Omsluitend kader tonen",
+    "randomize": "Willekeurige vorm",
+    "outputGroup": "Gegenereerde CSS",
+    "outputRule": "Alleen declaratie",
+    "outputSnippet": "Volledig fragment",
+    "selectorLabel": "CSS-selector",
+    "selectorPlaceholder": ".blob",
+    "copyCss": "CSS kopiëren",
+    "previewLabel": "Live voorbeeld",
+    "symmetryBadgeSymmetric": "Symmetrisch",
+    "symmetryBadgeFreeform": "Vrije vorm",
+    "errorSelector": "Voer een geldige CSS-selector in, zoals .blob, #shape of div."
+  }
+}

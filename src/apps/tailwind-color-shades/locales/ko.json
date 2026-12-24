@@ -1,0 +1,74 @@
+{
+  "name": "Tailwind 색상 셰이드",
+  "title": "Tailwind CSS 색상 팔레트 생성기 (50–950, OKLCH)",
+  "summary": "OKLCH로 균형 잡힌 50–950 색상 단계를 만들고 WCAG 명암비를 확인한 뒤 Tailwind v4, v3, CSS, JSON으로 내보내세요.",
+  "description": "HEX 색상으로 Tailwind CSS 50–950 색상 스케일을 OKLCH 기반으로 생성합니다. WCAG AA/AAA 명암비 확인, UI 미리보기, v4·v3·CSS·OKLCH·JSON 내보내기.",
+  "keywords": "tailwind 색상 팔레트 생성기 셰이드 50-950 oklch wcag 명암비 디자인 토큰 css 변수",
+  "steps": [
+    "기준 색상을 고르거나 3자리 또는 6자리 HEX 코드를 입력하거나 프리셋을 선택한 다음 토큰 이름(예: brand)을 정합니다.",
+    "‘가장 가까운 단계’를 선택하면 입력한 HEX 값이 명도가 가장 가까운 단계에 그대로 놓이고, ‘500에 고정’을 선택하면 중간 톤으로 고정됩니다.",
+    "색상 견본을 클릭해 HEX 코드를 복사하고 WCAG 명암비 등급을 확인한 뒤 Tailwind v4, v3, CSS, OKLCH, JSON 내보내기 결과를 복사하거나 다운로드합니다."
+  ],
+  "example": "인디고 #4f46e5, 토큰 이름 brand, ‘가장 가까운 단계’를 사용하면 입력한 HEX 값이 600에 놓입니다(흰색 대비 명암비 6.29:1, AA). 50(#f3f5ff)부터 950(#11004f)까지 균형 잡힌 스케일이 만들어져 Tailwind v4의 @theme { --color-brand-50: #f3f5ff; ... --color-brand-600: #4f46e5; ... --color-brand-950: #11004f; } 로 바로 쓸 수 있습니다.",
+  "faqs": [
+    {
+      "q": "Tailwind v4의 @theme와 Tailwind v3 설정은 무엇이 다른가요?",
+      "a": "Tailwind CSS v4에서는 --color-brand-600 같은 변수를 사용해 CSS의 @theme 블록 안에서 사용자 색상 스케일을 직접 정의합니다. Tailwind v3에서는 tailwind.config.js의 theme.extend.colors 아래에 JavaScript 객체로 정의합니다."
+    },
+    {
+      "q": "HSL의 명도만 단순히 바꾸는 것보다 OKLCH가 더 나은 색상 스케일을 만드는 이유는 무엇인가요?",
+      "a": "HSL은 밝은 노란색과 짙은 파란색을 사람 눈에는 매우 다르게 보여도 같은 명도 수치로 취급합니다. OKLCH는 지각적으로 균일하므로 50에서 950까지 밝기가 고르게 변하고 양 끝에서는 채도가 줄어듭니다."
+    },
+    {
+      "q": "WCAG 명암비 배지는 어떻게 읽나요?",
+      "a": "일반 본문 텍스트는 4.5:1 이상(AA), 가독성을 더 높이려면 7:1(AAA)의 명암비가 필요합니다. 3:1~4.49:1은 큰 텍스트와 UI 요소에 사용할 수 있으며(AA 큰 텍스트), 3:1 미만인 색은 텍스트에 사용하지 마세요."
+    }
+  ],
+  "ui": {
+    "controlsHeading": "팔레트 설정",
+    "baseColor": "기준 색상",
+    "hexInput": "HEX 코드",
+    "hexPlaceholder": "#4f46e5",
+    "invalidHex": "#4f46e5처럼 3자리 또는 6자리의 올바른 HEX 색상을 입력하세요.",
+    "tokenName": "토큰 이름",
+    "tokenPlaceholder": "brand",
+    "tokenPreview": "CSS 토큰 접두사",
+    "presets": "프리셋",
+    "presetIndigo": "인디고",
+    "presetTeal": "청록",
+    "presetAmber": "앰버",
+    "presetRose": "로즈",
+    "presetSlate": "슬레이트",
+    "lockBaseLabel": "기준 색상 위치",
+    "lockNearest": "가장 가까운 단계",
+    "lock500": "500에 고정",
+    "repeatedShades": "이 기준 색상은 너무 밝거나 어두워 11단계를 모두 다른 색으로 만들 수 없습니다. 대신 ‘가장 가까운 단계’를 선택하세요.",
+    "paletteHeading": "생성된 스케일 (50–950)",
+    "paletteHint": "색상 견본을 클릭하면 HEX 값이 복사됩니다.",
+    "baseBadge": "기준",
+    "copiedNotice": "복사됨",
+    "copyFailed": "복사할 수 없습니다. 아래 표에서 HEX 코드를 선택하세요.",
+    "previewHeading": "UI 구성 요소 미리보기",
+    "previewBadge": "신규",
+    "previewButton": "주요 작업",
+    "previewAlertTitle": "읽기 편한 옅은 색 배경",
+    "previewAlertBody": "배경에 50, 테두리에 200, 작업 버튼에 600, 라벨에 700, 텍스트에 900을 사용합니다.",
+    "contrastHeading": "색상 값과 WCAG 명암비",
+    "colStop": "단계",
+    "colHex": "HEX",
+    "colOklch": "OKLCH",
+    "colHsl": "HSL",
+    "colVsWhite": "흰색 대비",
+    "colVsBlack": "검은색 대비",
+    "wcagAAA": "AAA",
+    "wcagAA": "AA",
+    "wcagLarge": "AA 큰 텍스트",
+    "wcagFail": "미달",
+    "exportHeading": "토큰 내보내기",
+    "formatTailwindV4": "Tailwind v4",
+    "formatTailwindV3": "Tailwind v3",
+    "formatCssVars": "CSS 변수",
+    "formatOklch": "OKLCH",
+    "formatJson": "JSON"
+  }
+}

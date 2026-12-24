@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { IconRestore, IconSparkles } from '@tabler/icons-react';
 import { Copy, Download, Range } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
@@ -56,6 +56,8 @@ export default function App({ ui, common }: AppProps) {
   const [outputFormat, setOutputFormat] = useState<OutputFormat>('snippet');
   const [showGuide, setShowGuide] = useState(true);
   const [activePreset, setActivePreset] = useState<PresetId | null>(DEFAULT_PRESET.id);
+
+  const errorId = useId();
 
   const edges = toSymmetric(config.radii);
   const symmetricNow = isSymmetric(config.radii);
@@ -397,12 +399,17 @@ export default function App({ ui, common }: AppProps) {
                 value={config.selector}
                 placeholder={ui.selectorPlaceholder}
                 aria-invalid={hasSelectorError}
+                aria-describedby={hasSelectorError ? errorId : undefined}
                 onChange={(e) => setConfig((prev) => ({ ...prev, selector: e.target.value }))}
               />
             </label>
           )}
 
-          {hasSelectorError && <p role="alert">{ui.errorSelector}</p>}
+          {hasSelectorError && (
+            <p id={errorId} role="alert">
+              {ui.errorSelector}
+            </p>
+          )}
 
           {outputFormat === 'rule' ? (
             <code className="output" dir="ltr">
