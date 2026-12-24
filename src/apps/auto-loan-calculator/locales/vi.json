@@ -2,7 +2,7 @@
   "name": "Máy tính vay mua ô tô",
   "title": "Máy tính vay mua ô tô & trả góp hàng tháng kèm lịch trả nợ",
   "summary": "Tính tiền góp ô tô hàng tháng, tổng tiền lãi, giá lăn bánh, giảm trừ thuế khi đổi xe cũ, mức tiết kiệm khi trả gốc thêm và so sánh kỳ hạn 36–84 tháng.",
-  "description": "Công cụ tính vay mua ô tô miễn phí chạy ngay trên trình duyệt. Hỗ trợ trả trước, khấu trừ thuế đổi xe cũ, thuế bán hàng, phí đăng ký, lãi suất 0%, trả gốc thêm hàng tháng, so sánh kỳ hạn và xuất lịch trả nợ CSV.",
+  "description": "Công cụ tính vay mua ô tô miễn phí trên trình duyệt: trả trước, khấu trừ thuế đổi xe cũ, phí, lãi suất 0%, trả gốc thêm và xuất lịch trả nợ CSV.",
   "keywords": "may tinh vay mua oto tien gop hang thang lich tra no lai suat apr doi xe cu tra truoc so sanh ky han 36 48 60 72 84 thang",
   "steps": [
     "Nhập giá xe, tiền trả trước, giá trị xe cũ đổi bù, thuế suất và các phí giấy tờ. Bật hoặc tắt tùy chọn giảm trừ giá tính thuế theo giá trị xe cũ.",

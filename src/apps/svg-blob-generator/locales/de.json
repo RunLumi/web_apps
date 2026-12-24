@@ -1,0 +1,59 @@
+{
+  "name": "SVG-Blob-Generator",
+  "title": "SVG-Blob-Generator: organische Formen als Vektor erstellen",
+  "summary": "Erzeuge glatte, per Seed reproduzierbare organische SVG-Blobs mit Vollfarbe, Verlauf oder Kontur.",
+  "description": "Glatte SVG-Blobs aus kubischen Bézier-Kurven per Seed: Punkte, Unregelmäßigkeit, Mindestradius, viewBox, Füllung wählen, Code kopieren oder .svg speichern.",
+  "keywords": "svg blob generator organische form vektor kubische bezier kurve pfad seed verlauf kontur erstellen",
+  "steps": [
+    "Gib eine Seed-Zahl ein oder klicke auf „Zufälliger Seed“, um eine reproduzierbare organische Silhouette festzulegen.",
+    "Passe Punkte, organische Unregelmäßigkeit, inneren Mindestradius und viewBox-Größe an und wähle dann Vollfarbe, Verlauf oder Kontur mit eigenen Hex-Farben.",
+    "Wechsle zwischen „Vollständiges SVG“ und „Nur Pfaddaten“, kopiere dann die Ausgabe oder lade die eigenständige .svg-Datei herunter."
+  ],
+  "example": "Mit Seed 42, 8 Punkten, 40 % organischer Unregelmäßigkeit, 50 % innerem Mindestradius und einer viewBox von 400 × 400 (maximaler Außenradius 160 Einheiten) bleiben die Radien der Eckpunkte im Bereich 128–160 – genau 133,6 bis 155,7 Einheiten. Daraus entstehen 8 geschlossene kubische Bézier-Segmente, die bei M 199.43 52.77 beginnen und mit Z enden, gefüllt mit einem linearen Verlauf im Winkel von 135° von (14,6 %, 14,6 %) nach (85,4 %, 85,4 %).",
+  "faqs": [
+    {
+      "q": "Wann sollte ich einen SVG-Blob statt eines CSS-Blobs mit border-radius verwenden?",
+      "a": "CSS-Blobs mit border-radius eignen sich gut für schlanke, abgerundete Formen mit vier Ecken. SVG-Blobs unterstützen dagegen 4 bis 16 Eckpunkte, glatte konkave Kurven, Konturlinien, wiederverwendbare Pfaddaten für clip-path und den pixelgenauen Export nach Figma oder Illustrator."
+    },
+    {
+      "q": "Warum verwendet der Generator einen reproduzierbaren Seed?",
+      "a": "Die Formen werden vom deterministischen Zufallszahlengenerator (PRNG) Mulberry32 erzeugt, sodass derselbe Seed mit denselben Reglerwerten immer exakt denselben Vektorpfad ergibt. So können Teams einen Marken-Blob später einfach neu erzeugen, anpassen oder nachbauen, ohne große Dateien speichern zu müssen."
+    },
+    {
+      "q": "Wie sorgt die viewBox dafür, dass SVG-Blobs responsiv bleiben?",
+      "a": "Weil das exportierte SVG viewBox=\"0 0 size size\" definiert statt fest codierter Pixelwerte in den Attributen width und height, skaliert die Vektorgrafik sauber in Containern mit beliebigem Seitenverhältnis – vom kleinen Icon bis zum randlosen Hero-Hintergrund, ganz ohne Unschärfe."
+    }
+  ],
+  "ui": {
+    "seedLabel": "Seed",
+    "seedPlaceholder": "42",
+    "randomizeSeed": "Zufälliger Seed",
+    "shapeGroup": "Formgeometrie",
+    "pointsLabel": "Punkte",
+    "pointsUnit": "Pkt.",
+    "complexityLabel": "Organische Unregelmäßigkeit",
+    "contrastLabel": "Innerer Mindestradius",
+    "sizeLabel": "viewBox-Größe",
+    "fillGroup": "Füllstil",
+    "fillSolid": "Vollfarbe",
+    "fillGradient": "Verlauf",
+    "fillOutline": "Kontur",
+    "colorSolid": "Füllfarbe",
+    "colorStart": "Startfarbe",
+    "colorEnd": "Endfarbe",
+    "colorStroke": "Konturfarbe",
+    "color1HexLabel": "Hex-Code der Primärfarbe",
+    "color2HexLabel": "Hex-Code der Sekundärfarbe",
+    "hexPlaceholder": "#6366f1",
+    "angleLabel": "Verlaufswinkel",
+    "strokeWidthLabel": "Konturstärke",
+    "previewLabel": "SVG-Livevorschau",
+    "outputGroup": "Erzeugter Code",
+    "outputSvg": "Vollständiges SVG",
+    "outputPath": "Nur Pfaddaten",
+    "copySvg": "SVG kopieren",
+    "copyPath": "Pfad kopieren",
+    "errorSeed": "Gib eine ganze Zahl als Seed im gültigen Bereich ein",
+    "errorHex": "Gib eine gültige Hex-Farbe ein, etwa #6366f1 oder #f0a."
+  }
+}

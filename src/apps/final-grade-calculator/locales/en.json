@@ -2,7 +2,7 @@
   "name": "Final grade calculator",
   "title": "Weighted final grade & exam score needed calculator",
   "summary": "Find the exact score needed on your final exam to hit your target course grade, check the full A–Pass grade matrix, or compute your current weighted average.",
-  "description": "Calculate what score you need on a final exam to reach your desired grade, inspect extra-credit or guaranteed thresholds in the target grade matrix, and compute a live weighted average from assignment rows directly in your browser.",
+  "description": "Calculate the exam score you need for a target grade, check extra-credit thresholds in a grade matrix, and compute a weighted average in your browser.",
   "keywords": "final grade calculator what do i need on the final weighted average exam score gpa student school",
   "steps": [
     "Choose 'What do I need on the final?' to solve for your required exam score, or switch to 'Weighted grade average' to combine individual assignments and exams.",

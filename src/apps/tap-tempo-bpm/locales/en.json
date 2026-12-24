@@ -2,7 +2,7 @@
   "name": "Tap tempo & delay calculator",
   "title": "Tap tempo BPM counter and delay-ms calculator",
   "summary": "Measure song tempo by tapping or pressing Space, then get exact straight, dotted, and triplet delay times in ms and Hz.",
-  "description": "Tap to find any song's BPM with rolling-window averaging, stability percentage, tempo marking, and optional Web Audio metronome click, plus a complete delay-ms, LFO Hz, and reverb pre-delay table.",
+  "description": "Tap to find a song's BPM with rolling-window averaging, stability, tempo marking and an optional metronome, plus a delay-ms, LFO Hz and pre-delay table.",
   "keywords": "tap tempo bpm counter delay ms calculator reverb pre-delay lfo hz metronome music production dotted triplet",
   "steps": [
     "Click the Tap button or press the Spacebar in time with a beat to calculate BPM automatically.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "How many taps are averaged and when does the counter reset?",
-      "a": "The counter uses a rolling window of your last 8 taps (up to 7 intervals) so your tempo stays responsive even if a track drifts slightly. If you pause for more than 2.5 seconds between taps, the next tap automatically starts a fresh measurement."
+      "a": "The counter uses a rolling window of your last 8 taps (up to 7 intervals) so your tempo stays responsive even if a track drifts slightly. If you pause for more than 3.2 seconds between taps, the next tap automatically starts a fresh measurement."
     },
     {
       "q": "Why are dotted eighth and triplet delay values useful in music production?",
@@ -28,7 +28,7 @@
     "tempoHeading": "Tap tempo & BPM",
     "bpmUnit": "BPM",
     "tapButton": "Tap tempo",
-    "tapHint": "Click or press Spacebar in rhythm (auto-resets after 2.5 s pause).",
+    "tapHint": "Click or press Spacebar in rhythm (auto-resets after 3.2 s pause).",
     "resetTaps": "Reset taps",
     "tapsLabel": "Taps",
     "avgLabel": "Average",

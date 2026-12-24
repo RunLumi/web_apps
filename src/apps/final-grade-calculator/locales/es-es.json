@@ -2,7 +2,7 @@
   "name": "Calculadora de nota final",
   "title": "Calculadora de nota: cuánto necesito en el examen final",
   "summary": "Calcula la nota exacta que necesitas en el examen final para alcanzar tu objetivo, consulta la tabla de notas de A a aprobado o halla tu media ponderada.",
-  "description": "Calcula qué nota necesitas en el examen final para sacar la calificación que quieres y obtén tu media ponderada de trabajos directamente en tu navegador.",
+  "description": "Calcula la nota de examen que necesitas para tu objetivo, mira en la tabla cuándo hacen falta puntos extra y halla tu media ponderada en el navegador.",
   "keywords": "calculadora nota final qué nota necesito en el examen final media ponderada calificación estudiante instituto universidad",
   "steps": [
     "Elige «¿Qué necesito en el final?» para calcular la nota que te hace falta en el examen, o cambia a «Media ponderada» para combinar trabajos y exámenes.",

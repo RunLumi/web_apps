@@ -9,6 +9,14 @@ const TIMING_RE =
 
 const textEncoder = new TextEncoder();
 
+/**
+ * Decodes a subtitle file as strict UTF-8. Blob.text() replaces invalid bytes with U+FFFD and
+ * reports no error, so a Latin-1 or Windows-1252 file would be merged with broken letters.
+ */
+export function decodeSubtitleBytes(bytes: ArrayBuffer | Uint8Array): string {
+  return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+}
+
 export type SubtitleCue = {
   index: number;
   startMs: number;

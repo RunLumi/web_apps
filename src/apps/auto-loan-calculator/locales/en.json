@@ -1,8 +1,8 @@
 {
   "name": "Auto loan calculator",
-  "title": "Auto loan & monthly car payment calculator with amortization schedule",
+  "title": "Auto loan & car payment calculator with amortization table",
   "summary": "Calculate monthly car payments, total loan interest, out-the-door cost, trade-in sales tax credit, extra-payment payoff savings, and side-by-side term comparisons.",
-  "description": "Free browser-based auto loan calculator. Factor in down payment, trade-in tax credit, sales tax, dealer fees, 0% APR, and extra monthly principal payments, compare 36–84 month terms, and export an amortization schedule CSV.",
+  "description": "Estimate car payments with down payment, trade-in credit, sales tax, fees, 0% APR and extra principal. Compare 36–84 month terms and export a CSV schedule.",
   "keywords": "auto loan calculator monthly car payment amortization schedule apr trade-in tax credit extra payment payoff 36 48 60 72 84 months",
   "steps": [
     "Enter the vehicle price, cash down payment, trade-in value, sales tax rate, and title, registration, or doc fees. Toggle whether your trade-in reduces the taxable base.",

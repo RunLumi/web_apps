@@ -1,8 +1,8 @@
 {
   "name": "Autokreditrechner",
-  "title": "Autokredit- und Monatsraten-Rechner mit Tilgungsplan",
+  "title": "Autokredit-Rechner: Monatsrate mit Tilgungsplan",
   "summary": "Berechne monatliche Autoraten, Gesamtzinsen, den Endpreis inklusive Steuern und Gebühren, die Steuerersparnis durch Inzahlungnahme, die Zinsersparnis durch Sondertilgungen und Laufzeitvergleiche nebeneinander.",
-  "description": "Kostenloser Autokreditrechner, der komplett im Browser läuft. Berücksichtigt Anzahlung, Steuervorteil bei Inzahlungnahme, Verkaufssteuer, Händler- und Zulassungsgebühren, 0-%-Finanzierung und monatliche Sondertilgungen. Vergleicht Laufzeiten von 36 bis 84 Monaten und exportiert den Tilgungsplan als CSV.",
+  "description": "Autorate schätzen mit Anzahlung, Inzahlungnahme-Gutschrift, Verkaufssteuer, Gebühren, 0 % Zins und Sondertilgung. 36–84 Monate vergleichen, CSV-Export.",
   "keywords": "autokredit rechner monatliche autorate tilgungsplan jahreszins apr inzahlungnahme steuervorteil sondertilgung laufzeit 36 48 60 72 84 monate",
   "steps": [
     "Gib Fahrzeugpreis, Anzahlung, Wert der Inzahlungnahme, Verkaufssteuersatz sowie Zulassungs-, Anmelde- und Bearbeitungsgebühren ein. Lege fest, ob die Inzahlungnahme die steuerpflichtige Basis senkt.",
@@ -84,7 +84,7 @@
     "principalCol": "Tilgung",
     "endingBalanceCol": "Restschuld",
     "copySummary": "Zusammenfassung als CSV kopieren",
-    "formulaNote": "Steuerpflichtige Basis = Fahrzeugpreis minus Inzahlungnahme (wenn der Steuervorteil aktiv ist). Finanzierter Betrag = Fahrzeugpreis + Verkaufssteuer + Gebühren − Anzahlung − Inzahlungnahme. Der Plan rechnet monatlich verzinst und rundet die letzte Rate auf den Cent genau.",
+    "formulaNote": "Steuerpflichtige Basis = Fahrzeugpreis minus Inzahlungnahme (wenn der Steuervorteil aktiv ist). Finanzierter Betrag = Fahrzeugpreis + Verkaufssteuer + Gebühren − Anzahlung − Inzahlungnahme. Der Plan verzinst monatlich und rundet die letzte Rate centgenau.",
     "disclaimer": "Nur Schätzungen, keine Finanz-, Steuer- oder Kreditberatung. Konkrete Angebote der Händler, Steuerregeln der US-Bundesstaaten, Zulassungsgebühren, Rabatte, GAP-Versicherung und die tägliche Zinsberechnung können deine genaue Rate verändern.",
     "err_invalidNumber": "Bitte gib in allen Feldern gültige, endliche Zahlen ein.",
     "err_vehiclePriceRange": "Der Fahrzeugpreis muss zwischen 100 und 10.000.000 liegen.",

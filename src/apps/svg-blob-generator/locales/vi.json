@@ -2,7 +2,7 @@
   "name": "Tạo hình blob SVG",
   "title": "Công cụ tạo hình blob hữu cơ và khối vector SVG ngẫu nhiên",
   "summary": "Tạo khối blob SVG mượt mà có thể tái tạo bằng seed, tùy chọn màu đơn, chuyển sắc hoặc nét viền.",
-  "description": "Thiết kế hình blob SVG bằng đường cong cubic Bezier trơn mượt từ mã seed cố định. Tùy chỉnh số đỉnh, độ gợn hữu cơ, bán kính trong tối thiểu, kích thước viewBox và kiểu tô, sau đó sao chép mã SVG đầy đủ, chuỗi path riêng hoặc tải tệp .svg sạch.",
+  "description": "Thiết kế hình blob SVG mượt từ seed cố định. Chỉnh số đỉnh, độ gợn, bán kính tối thiểu, viewBox và kiểu tô, rồi sao chép mã hoặc tải tệp .svg.",
   "keywords": "tao hinh blob svg khoi huu co vector duong cong bezier seed gradient vien outline",
   "steps": [
     "Nhập một con số seed hoặc bấm Đổi seed ngẫu nhiên để tạo dáng khối có thể lặp lại chính xác.",

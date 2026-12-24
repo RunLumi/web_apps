@@ -2,7 +2,7 @@
   "name": "Tính điểm cuối kỳ",
   "title": "Tính điểm thi cuối kỳ cần đạt & điểm trung bình có trọng số",
   "summary": "Tính chính xác điểm thi cuối kỳ cần đạt để lấy điểm mục tiêu, xem bảng ma trận từ A đến Đạt và tính điểm trung bình theo trọng số bài tập.",
-  "description": "Tính nhanh điểm bài thi cuối kỳ cần đạt theo trọng số, kiểm tra mức chắc chắn hoặc cần điểm cộng trong bảng mục tiêu và tính điểm trung bình có trọng số từ danh sách bài kiểm tra ngay trên trình duyệt.",
+  "description": "Tính điểm thi cuối kỳ cần đạt theo trọng số, xem bảng mục tiêu và tính điểm trung bình có trọng số ngay trên trình duyệt.",
   "keywords": "tính điểm cuối kỳ điểm trung bình có trọng số cần bao nhiêu điểm thi gpa học sinh sinh viên",
   "steps": [
     "Chọn chế độ 'Cần bao nhiêu điểm thi cuối kỳ?' để tính điểm bài thi cần đạt, hoặc chuyển sang 'Điểm trung bình có trọng số' để cộng điểm từng đầu mục.",

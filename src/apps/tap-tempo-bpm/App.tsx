@@ -374,7 +374,6 @@ export default function App({ lang, ui, common }: AppProps) {
           <button
             type="button"
             className="btn"
-            aria-pressed={metronomeOn}
             onClick={() => {
               setMetronomeError(false);
               setMetronomeOn((on) => !on);

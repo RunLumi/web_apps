@@ -1,8 +1,8 @@
 {
   "name": "Ghép hai file SRT thành phụ đề song ngữ",
-  "title": "Ghép hai file phụ đề SRT song ngữ Anh-Việt trực tiếp trên trình duyệt",
+  "title": "Ghép hai file SRT thành phụ đề song ngữ trên trình duyệt",
   "summary": "Gộp phụ đề chính và bản dịch SRT/VTT bằng ghép chồng thời gian thông minh, chỉnh lệch mili-giây, tô màu dòng phụ và xuất .srt hoặc .vtt.",
-  "description": "Công cụ ghép hai file phụ đề SRT thành phụ đề song ngữ SRT hoặc WebVTT ngay trên trình duyệt, không tải file lên mạng. Hỗ trợ ghép theo độ chồng lấp thời gian, hợp nhất dòng thời gian, chỉnh độ trễ và định dạng dòng phụ.",
+  "description": "Ghép hai file SRT thành phụ đề song ngữ SRT hoặc WebVTT ngay trên trình duyệt, không tải file lên mạng. Chỉnh độ trễ và định dạng dòng phụ.",
   "keywords": "ghep phu de srt phu de song ngu ghep 2 file srt anh viet doi file vtt lech thoi gian phu de",
   "steps": [
     "Dán hoặc tải hai file phụ đề chính và phụ (.srt hoặc .vtt, tối đa 2 MB mỗi file); bấm Đổi vị trí nếu muốn đảo thứ tự ưu tiên.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Ghép theo độ chồng lấp thông minh khác gì với hợp nhất dòng thời gian?",
-      "a": "Ghép theo độ chồng lấp giữ nguyên mốc thời gian của phụ đề chính và ghép mỗi câu phụ vào câu chính có thời lượng trùng nhau lớn nhất (đạt ngưỡng tối thiểu, mặc định 150 ms). Cách này tránh việc bản dịch hơi lệch giây bị lặp sang câu bên cạnh, đồng thời vẫn gộp được nhiều câu dịch ngắn vào chung một câu chính dài. Ngược lại, hợp nhất dòng thời gian sẽ cắt nhỏ tại mọi mốc bắt đầu và kết thúc của cả hai file để từng dòng xuất hiện đúng thời điểm gốc."
+      "a": "Ghép theo độ chồng lấp giữ nguyên mốc thời gian của phụ đề chính và ghép mỗi câu phụ vào câu chính có thời lượng trùng nhau lớn nhất (đạt ngưỡng tối thiểu, mặc định 150 ms). Cách này tránh việc bản dịch hơi lệch giây bị lặp sang câu bên cạnh, đồng thời vẫn gộp được nhiều câu dịch ngắn vào chung một câu chính dài. Ngược lại, hợp nhất dòng thời gian sẽ cắt nhỏ tại mọi mốc bắt đầu và kết thúc của cả hai file để từng dòng xuất hiện đúng thời điểm sau khi đã áp dụng độ lệch."
     },
     {
       "q": "Trình phát video nào hỗ trợ thẻ màu <font color> trong phụ đề SRT?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "File phụ đề của tôi có bị tải lên máy chủ khi ghép không?",
-      "a": "Không. Toàn bộ quá trình đọc file, chỉnh lệch thời gian, ghép song ngữ và xuất file SRT/VTT đều xử lý hoàn toàn cục bộ trong trình duyệt, không gửi bất kỳ yêu cầu mạng nào. Nội dung phụ đề không bao giờ rời khỏi thiết bị của bạn."
+      "a": "Không. Toàn bộ quá trình đọc file, chỉnh lệch thời gian, ghép song ngữ và xuất file SRT/VTT đều chạy trong trình duyệt của bạn. Nội dung phụ đề không bao giờ được gửi đi hoặc lưu lại bởi công cụ này."
     }
   ],
   "ui": {

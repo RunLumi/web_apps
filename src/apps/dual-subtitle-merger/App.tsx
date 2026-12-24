@@ -12,6 +12,7 @@ import {
   MergeError,
   SAMPLE_PRIMARY_SRT,
   SAMPLE_SECONDARY_SRT,
+  decodeSubtitleBytes,
   formatTimestamp,
   mergeSubtitles,
   type ExportFormat,
@@ -129,7 +130,7 @@ export default function App({ lang, ui, common }: AppProps) {
     }
 
     try {
-      const content = await file.text();
+      const content = decodeSubtitleBytes(await file.arrayBuffer());
       setFileError(null);
       if (side === 'primary') {
         setPrimaryText(content);

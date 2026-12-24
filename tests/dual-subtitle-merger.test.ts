@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   DEFAULT_SECONDARY_COLOR,
   MAX_INPUT_BYTES,
@@ -7,6 +8,7 @@ import {
   SAMPLE_PRIMARY_SRT,
   SAMPLE_SECONDARY_SRT,
   applyOffset,
+  decodeSubtitleBytes,
   formatTimestamp,
   mergeSubtitles,
   parseSrt,
@@ -327,4 +329,26 @@ test('handles empty inputs and enforces size/color/offset/overlap guards', () =>
     () => mergeSubtitles('', '', { minOverlapMs: -1 }),
     (err: unknown) => err instanceof MergeError && err.code === 'invalid_overlap',
   );
+});
+
+test('decodeSubtitleBytes reads UTF-8 without the BOM and rejects Latin-1 instead of replacing letters', () => {
+  assert.equal(decodeSubtitleBytes(new TextEncoder().encode('Déjà vu')), 'Déjà vu');
+  const withBom = new Uint8Array([0xef, 0xbb, 0xbf, ...new TextEncoder().encode('Hi')]);
+  assert.equal(decodeSubtitleBytes(withBom), 'Hi');
+  // "Déjà vu" in Windows-1252: é = 0xE9 and à = 0xE0 are not valid UTF-8 here.
+  const latin1 = new Uint8Array([0x44, 0xe9, 0x6a, 0xe0, 0x20, 0x76, 0x75]);
+  assert.throws(() => decodeSubtitleBytes(latin1), TypeError);
+});
+
+test('every locale pack keeps title at 60 and description at 155 characters or fewer', () => {
+  const dir = new URL('../src/apps/dual-subtitle-merger/locales/', import.meta.url);
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json')) continue;
+    const pack = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(pack.title.length <= 60, `${file} title is ${pack.title.length} characters`);
+    assert.ok(
+      pack.description.length <= 155,
+      `${file} description is ${pack.description.length} characters`,
+    );
+  }
 });

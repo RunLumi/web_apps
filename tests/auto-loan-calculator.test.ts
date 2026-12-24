@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   buildScheduleCsv,
   calculateAutoLoan,
@@ -341,4 +342,28 @@ test('each error names the input fields to mark invalid', () => {
     ['fees', 'aprPct'],
   );
   assert.deepEqual(fieldsForError('invalidNumber', DEFAULT_INPUT), []);
+});
+
+test('near-zero APR gives the 0% payment instead of Infinity', () => {
+  // At this rate (1 + r) rounds to 1, so the textbook formula divided by zero.
+  const tiny = calculateAutoLoan({ ...DEFAULT_INPUT, aprPct: 0.0000000000001 });
+  const zero = calculateAutoLoan({ ...DEFAULT_INPUT, aprPct: 0 });
+  assert.equal(tiny.ok, true);
+  assert.equal(zero.ok, true);
+  if (!tiny.ok || !zero.ok) return;
+  assert.ok(Number.isFinite(tiny.data.baseMonthlyPayment));
+  assert.ok(Math.abs(tiny.data.baseMonthlyPayment - zero.data.baseMonthlyPayment) < 0.005);
+});
+
+test('every locale pack keeps title at 60 and description at 155 characters or fewer', () => {
+  const dir = new URL('../src/apps/auto-loan-calculator/locales/', import.meta.url);
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json')) continue;
+    const pack = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(pack.title.length <= 60, `${file} title is ${pack.title.length} characters`);
+    assert.ok(
+      pack.description.length <= 155,
+      `${file} description is ${pack.description.length} characters`,
+    );
+  }
 });

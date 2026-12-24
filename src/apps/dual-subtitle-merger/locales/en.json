@@ -1,8 +1,8 @@
 {
   "name": "Dual-Language Subtitle Merger (SRT/VTT)",
-  "title": "Merge two SRT files into bilingual dual-language subtitles offline",
+  "title": "Merge two SRT files into bilingual dual-language subtitles",
   "summary": "Combine primary and translated SRT or VTT tracks with smart timestamp matching, offset shifting, color styling, and SRT/VTT export.",
-  "description": "Merge two SRT subtitle files into a single dual-language SRT or WebVTT track directly in your browser. Match cues by overlap or exact timeline, shift out-of-sync timing, style secondary lines, and preview every cue offline.",
+  "description": "Merge two SRT files into one dual-language SRT or WebVTT track in your browser. Match cues by overlap, shift timing, style lines and preview each cue.",
   "keywords": "merge srt files dual language subtitles bilingual srt vtt combiner timestamp overlap subtitle offset",
   "steps": [
     "Paste or load your primary and secondary SRT or VTT files (up to 2 MB each), and use Swap if you want to reverse track priority.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "How does smart overlap matching differ from exact timeline union?",
-      "a": "Overlap matching keeps the primary track's timing and pairs each secondary cue with the primary cue that shares the largest overlap at or above your minimum overlap threshold (default 150 ms). That prevents slightly drifted translations from duplicating across neighboring cues while still letting multiple short translated lines join inside one longer primary cue. Exact timeline union instead slices cues at every start and end boundary across both files so both tracks appear and disappear at their exact original timestamps."
+      "a": "Overlap matching keeps the primary track's timing and pairs each secondary cue with the primary cue that shares the largest overlap at or above your minimum overlap threshold (default 150 ms). That prevents slightly drifted translations from duplicating across neighboring cues while still letting multiple short translated lines join inside one longer primary cue. Exact timeline union instead slices cues at every start and end boundary across both files so both tracks appear and disappear at their exact timestamps, after any secondary offset."
     },
     {
       "q": "Which video players support the <font color> tag on secondary subtitles?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Are my subtitle files uploaded anywhere when merging?",
-      "a": "No. Parsing, timing adjustment, overlap matching, and SRT/VTT generation all run locally in your browser with zero network requests. Your scripts, unreleased videos, and translated captions never leave your device."
+      "a": "No. Parsing, timing adjustment, overlap matching and SRT/VTT generation all run in your browser. The subtitle text is never sent or stored by this tool."
     }
   ],
   "ui": {

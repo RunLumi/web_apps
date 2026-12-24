@@ -1,4 +1,5 @@
 import { describe, it } from 'node:test';
+import { readdirSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_COLOR_1,
@@ -202,4 +203,17 @@ describe('svg-blob-generator', () => {
     assert.equal(Math.max(...radii), 155.7);
     assert.ok(radii.every((r) => r >= 128 && r <= 160));
   });
+});
+
+it('every locale pack keeps title at 60 and description at 155 characters or fewer', () => {
+  const dir = new URL('../src/apps/svg-blob-generator/locales/', import.meta.url);
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json')) continue;
+    const pack = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(pack.title.length <= 60, `${file} title is ${pack.title.length} characters`);
+    assert.ok(
+      pack.description.length <= 155,
+      `${file} description is ${pack.description.length} characters`,
+    );
+  }
 });

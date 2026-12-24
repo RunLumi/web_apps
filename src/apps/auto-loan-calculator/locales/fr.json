@@ -1,8 +1,8 @@
 {
   "name": "Calculateur de crédit auto",
-  "title": "Calcul de crédit auto : mensualité et amortissement",
+  "title": "Calculateur crédit auto : mensualité et amortissement",
   "summary": "Calculez la mensualité de votre crédit auto, le total des intérêts, le prix tout compris, l’effet fiscal d’une reprise, les gains d’un remboursement anticipé et comparez les durées.",
-  "description": "Simulateur de crédit auto gratuit : apport, reprise, taxe de vente, frais, taux à 0 %, versements en plus, comparaison de 36 à 84 mois et export CSV.",
+  "description": "Estimez la mensualité : apport, reprise, taxe de vente, frais, TAEG 0 % et versements en plus. Comparez 36 à 84 mois et exportez l’échéancier en CSV.",
   "keywords": "calcul crédit auto simulateur prêt voiture mensualité tableau d’amortissement taeg reprise taxe de vente remboursement anticipé 36 48 60 72 84 mois",
   "steps": [
     "Saisissez le prix du véhicule, l’apport comptant, la valeur de reprise, le taux de taxe de vente et les frais d’immatriculation et de dossier. Indiquez si la reprise réduit la base taxable.",
@@ -84,7 +84,7 @@
     "principalCol": "Capital",
     "endingBalanceCol": "Solde final",
     "copySummary": "Copier le résumé CSV",
-    "formulaNote": "Base taxable = prix du véhicule moins la reprise (si l’avantage fiscal est activé). Capital emprunté = prix du véhicule + taxe de vente + frais − apport − reprise. Le tableau applique des intérêts mensuels et ajuste la dernière échéance au centime près.",
+    "formulaNote": "Base taxable = prix du véhicule moins la reprise (si l’avantage fiscal est activé). Capital emprunté = prix du véhicule + taxe de vente + frais − apport − reprise. Le tableau applique une capitalisation mensuelle et ajuste la dernière échéance au centime près.",
     "disclaimer": "Estimations uniquement, sans valeur de conseil financier, fiscal ou en crédit. Les offres réelles des concessionnaires, les règles fiscales de l’État, les frais d’immatriculation, les remises, l’assurance GAP et le calcul quotidien des intérêts simples peuvent modifier votre mensualité exacte.",
     "err_invalidNumber": "Saisissez des nombres valides dans tous les champs.",
     "err_vehiclePriceRange": "Le prix du véhicule doit être compris entre 100 et 10 000 000.",
