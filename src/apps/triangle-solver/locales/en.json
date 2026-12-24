@@ -2,7 +2,7 @@
   "name": "Triangle Geometry Solver",
   "title": "Triangle solver (SSS, SAS, ASA, AAS) with area & SVG diagram",
   "summary": "Solve any triangle from sides or angles using Laws of Sines, Cosines, and Heron's formula.",
-  "description": "Compute missing triangle sides, angles, area, perimeter, altitudes, inradius, circumradius, and classification from SSS, SAS, ASA, or AAS inputs—complete with a live scaled SVG diagram.",
+  "description": "Find a triangle's missing sides, angles, area, perimeter, altitudes, radii and type from SSS, SAS, ASA or AAS inputs, with a scaled SVG diagram.",
   "keywords": "triangle solver sss sas asa aas area calculator law of sines cosines heron formula inradius circumradius geometry",
   "steps": [
     "Select a solving mode (SSS, SAS, ASA, or AAS) matching the three measurements you know.",

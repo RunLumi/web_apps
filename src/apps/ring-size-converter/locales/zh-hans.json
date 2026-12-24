@@ -1,0 +1,63 @@
+{
+  "name": "戒指尺寸换算器",
+  "title": "戒指尺寸对照表：内径、周长换算美码、英码、欧码、日码",
+  "summary": "把戒指内径或手指周长换算成 US、UK、EU/ISO 和日本/中国戒指尺寸。",
+  "description": "按戒指内径或手指周长（mm）查询 US、UK/AU、EU/ISO 和日本/中国戒指尺寸，附纸条测量指围的方法和国际尺码对照表。",
+  "keywords": "戒指尺寸对照表 戒指尺寸换算 戒指内径 指围 周长 怎么量戒指尺寸 美码 英码 欧码 US UK EU ISO JP mm",
+  "steps": [
+    "选择按戒指内径（mm）、手指周长（mm）还是美码（US）查询。",
+    "输入毫米测量值（内径 13.9–22.4 mm，或周长 43.5–70.4 mm），或选择一个美码。",
+    "查看最接近的 US、UK、EU/ISO 和日本/中国尺寸，核对表格中高亮的行，然后复制结果。"
+  ],
+  "example": "内径 17.3 mm 的戒指对应周长 54.4 mm，换算为 US 7、UK N 1/2、EU 54 和 JP 14。",
+  "faqs": [
+    {
+      "q": "怎样用纸条或现有的戒指准确测量戒指尺寸？",
+      "a": "量手指时，用一条不会拉伸的 5 mm 宽纸条贴合地绕手指根部一圈，在重叠处做记号，再以毫米量出长度，即为周长。量现有戒指时，把它平放在直尺上，量内侧边缘到边缘的直径，不要算上金属圈的厚度。"
+    },
+    {
+      "q": "为什么不要依赖未经校准的屏幕或打印戒圈图？",
+      "a": "屏幕和打印机的 DPI 与缩放设置各不相同，除非用实物直尺或信用卡校准，否则屏幕上显示的圆圈可能与真实毫米数不符。直接用毫米直尺测量可以避免缩放误差。"
+    },
+    {
+      "q": "如果测量值介于两个尺寸之间怎么办？",
+      "a": "手指粗细会随气温、体内水分和一天中的时间而变化，宽戒圈（6 mm 或以上）比细戒圈更紧。请在一天结束时于室温下测量，确认戒指能通过指关节，宽版戒指建议加大半号。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "测量值与查询方式",
+    "modeLabel": "查询方式",
+    "modeDiameter": "按内径查询（mm）",
+    "modeCircumference": "按内圈周长查询（mm）",
+    "modeUs": "按美码查询",
+    "diameterLabel": "内径（mm）",
+    "circumferenceLabel": "内圈周长（mm）",
+    "usSelectLabel": "美国／加拿大戒指尺寸",
+    "sizingNoteHeading": "测量与屏幕校准提示",
+    "sizingNotePaper": "用毫米直尺量现有戒指内侧边缘到边缘的直径，或用纸条贴合地绕手指一圈，量出标记的长度（mm）。",
+    "sizingNoteDpi": "不同设备的屏幕 DPI 和打印缩放比例各不相同，请务必用实物毫米直尺核对，不要凭未校准的屏幕估计。",
+    "errorDiameter": "请输入 13.9 到 22.4 mm 之间的内径。",
+    "errorCircumference": "请输入 43.5 到 70.4 mm 之间的内圈周长。",
+    "errorUs": "请选择 3 到 13 之间的有效美码。",
+    "resultHeading": "最接近的国际戒指尺寸",
+    "noMatchPrompt": "在左侧输入有效的测量值，即可高亮显示最接近的国际戒指尺寸。",
+    "measuredCalcLabel": "根据你的输入计算（内径／周长）",
+    "labelDiameter": "内径",
+    "labelCircumference": "内圈周长",
+    "labelUs": "美国／加拿大",
+    "labelUk": "英国／澳大利亚",
+    "labelEu": "欧洲 / ISO",
+    "labelJp": "日本／中国",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "国际戒指尺寸对照表（US 3–13）",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "内径（mm）",
+    "colCircumference": "周长（mm）"
+  }
+}

@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import {
   MAX_URL_LENGTH,
   buildQueryString,
   decodeText,
   encodeText,
+  hasMalformedQuery,
   parseUrlString,
   rebuildUrl,
   withAssumedScheme,
@@ -131,4 +133,29 @@ test('parseUrlString and rebuildUrl accept typed hosts and keep real schemes int
   assert.equal(parseUrlString('user@example.com'), null);
 
   assert.equal(rebuildUrl('runlumi.app/a?x=1', [{ key: 'y', value: '2' }]), 'https://runlumi.app/a?y=2');
+});
+
+test('hasMalformedQuery flags query escapes that parsing would silently rewrite', () => {
+  assert.equal(hasMalformedQuery(SAMPLE_URL), false);
+  assert.equal(hasMalformedQuery('example.com/?q=a+b%20c&flag&x=%EF%BF%BD'), false);
+  // Path and fragment escapes are shown and rebuilt as typed, so only the query counts.
+  assert.equal(hasMalformedQuery('https://example.com/%ZZ?a=1#%E4%'), false);
+  for (const bad of ['%E4%', '%ZZ', '%E1%BA', '100%', '%ED%A0%80']) {
+    assert.equal(hasMalformedQuery(`https://example.com/?q=${bad}`), true, bad);
+    assert.equal(hasMalformedQuery(`https://example.com/?${bad}=1`), true, bad);
+  }
+  assert.equal(hasMalformedQuery('not a url ?q=%ZZ'), false);
+  assert.equal(hasMalformedQuery(''), false);
+});
+
+test('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/url-encoder-parser/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(title.length > 0 && title.length <= 60, `${file} title has ${title.length} characters`);
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      `${file} description has ${description.length} characters`,
+    );
+  }
 });

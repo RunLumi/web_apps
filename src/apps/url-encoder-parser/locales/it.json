@@ -1,0 +1,64 @@
+{
+  "name": "Codificatore URL e analizzatore di query string",
+  "title": "Codifica e decodifica URL e analizza la query string",
+  "summary": "Codifica o decodifica testo con la codifica percentuale e controlla o modifica i parametri di un URL nel browser.",
+  "description": "Codifica o decodifica URL e URI, con opzione + come spazio, oppure scomponi un URL e modifica i parametri della query direttamente nel browser.",
+  "keywords": "codificare url decodificare url url encode url decode codifica percentuale encodeURIComponent encodeURI analizzare query string parametri url uri online",
+  "steps": [
+    "Scegli Codifica / Decodifica per convertire testo semplice o stringhe codificate, oppure seleziona Analizza e modifica URL per esaminare un indirizzo web completo.",
+    "Scegli encodeURIComponent per i valori dei parametri o encodeURI per gli indirizzi completi e attiva la decodifica di + come spazio per le query dei moduli.",
+    "Controlla il risultato decodificato, oppure aggiungi, modifica e rimuovi i parametri della query, comprese le chiavi ripetute, poi copia l’URL ricostruito."
+  ],
+  "example": "Analizzando https://runlumi.app/webapps/json-to-csv?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv#preview si separano il protocollo https:, l’host runlumi.app, il percorso /webapps/json-to-csv, l’hash #preview e i parametri decodificati lang=vi, q=chào bạn, tag=csv. La ricostruzione produce ?lang=vi&q=ch%C3%A0o%20b%E1%BA%A1n&tag=csv.",
+  "faqs": [
+    {
+      "q": "Quando conviene usare encodeURIComponent invece di encodeURI?",
+      "a": "Usa encodeURIComponent per un singolo valore della query o un segmento del percorso, così i caratteri riservati come &, =, ?, / e # vengono codificati in modo sicuro. Usa encodeURI per un URL completo quando vuoi conservare questi separatori strutturali."
+    },
+    {
+      "q": "Perché a volte la decodifica segnala una sequenza non valida?",
+      "a": "La codifica percentuale richiede che ogni % sia seguito da due cifre esadecimali che formino byte UTF-8 validi, per esempio %C3%A0 per à. Un segno % isolato o una sequenza troncata come %E1%BA non si può decodificare in modo sicuro."
+    },
+    {
+      "q": "Le chiavi di parametro duplicate vengono mantenute durante la modifica?",
+      "a": "Sì. I parametri sono conservati come elenco ordinato di coppie chiave-valore e non come semplice oggetto, quindi le chiavi ripetute come tag=csv&tag=web restano intatte quando controlli, modifichi e ricostruisci l’URL."
+    }
+  ],
+  "ui": {
+    "modeEncodeDecode": "Codifica / Decodifica",
+    "modeParseUrl": "Analizza e modifica URL",
+    "inputLabel": "Testo o URL di partenza",
+    "inputPlaceholder": "Incolla un testo o un URL completo (https://...)",
+    "clear": "Cancella",
+    "loadExample": "Carica esempio",
+    "scopeLabel": "Ambito della codifica",
+    "scopeComponent": "Componente (encodeURIComponent)",
+    "scopeUri": "URI completo (encodeURI)",
+    "plusAsSpace": "Decodifica + come spazio",
+    "encodedHeading": "Risultato codificato",
+    "decodedHeading": "Risultato decodificato",
+    "partsHeading": "Parti dell’URL",
+    "partLabel": "Parte",
+    "valueLabel": "Valore",
+    "protocol": "Protocollo",
+    "host": "Host",
+    "pathname": "Percorso",
+    "hash": "Hash",
+    "none": "(vuoto)",
+    "paramsHeading": "Parametri della query",
+    "paramKeyLabel": "Chiave del parametro",
+    "paramValueLabel": "Valore del parametro",
+    "paramKeyPlaceholder": "chiave",
+    "paramValuePlaceholder": "valore",
+    "addParam": "Aggiungi parametro",
+    "removeParam": "Rimuovi",
+    "noParams": "Ancora nessun parametro nella query.",
+    "rebuiltHeading": "URL ricostruito",
+    "charCount": "caratteri",
+    "emptyPrompt": "Incolla qui sopra un URL completo o un testo per iniziare.",
+    "errorLimit": "Il testo supera il limite di 200.000 caratteri.",
+    "errorMalformed": "Codifica percentuale non valida. Controlla se ci sono segni % isolati o sequenze UTF-8 incomplete.",
+    "errorInvalidUrl": "URL non valido. Inserisci un indirizzo completo come https://example.com/page?x=1 o un host come example.com/page.",
+    "schemeAssumedNote": "Non è stato indicato uno schema, quindi per analizzare l’indirizzo è stato usato https://."
+  }
+}

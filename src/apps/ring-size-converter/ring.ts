@@ -90,3 +90,42 @@ export function findByUsSize(us: number): RingSizeEntry | null {
   if (!Number.isFinite(us)) return null;
   return RING_SIZES.find((entry) => entry.us === us) ?? null;
 }
+
+export type LookupMode = 'diameter' | 'circumference' | 'us';
+
+// What the user last entered. Switching the lookup mode only changes how this is shown, so the
+// typed value and the matched size survive a round trip between modes.
+export type Measurement =
+  { kind: 'diameter' | 'circumference'; text: string } | { kind: 'us'; us: number };
+
+export const DEFAULT_US_SIZE = 7;
+
+export function parseMeasurement(text: string): number {
+  return text.trim() === '' ? Number.NaN : Number(text);
+}
+
+export function measurementText(source: Measurement, target: 'diameter' | 'circumference'): string {
+  if (source.kind === 'us') {
+    const entry = findByUsSize(source.us);
+    if (!entry) return '';
+    const mm = target === 'diameter' ? entry.insideDiameterMm : entry.circumferenceMm;
+    return mm.toFixed(1);
+  }
+  if (source.kind === target) return source.text;
+  const value = parseMeasurement(source.text);
+  if (!Number.isFinite(value)) return '';
+  const converted =
+    target === 'diameter' ? circumferenceToDiameter(value) : diameterToCircumference(value);
+  return converted.toFixed(2);
+}
+
+export function matchForMode(source: Measurement, mode: LookupMode): RingSizeEntry | null {
+  const matched =
+    source.kind === 'us'
+      ? findByUsSize(source.us)
+      : source.kind === 'diameter'
+        ? findClosestByDiameter(parseMeasurement(source.text))
+        : findClosestByCircumference(parseMeasurement(source.text));
+  if (mode !== 'us') return matched;
+  return matched ?? findByUsSize(DEFAULT_US_SIZE);
+}

@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   BTU_PER_HP,
   BTU_PER_KW,
   BTU_PER_TON,
   calculateBtu,
+  convertDimension,
   DEFAULT_BTU_INPUT,
   lookupBaseBtu,
   METERS_PER_FOOT,
@@ -161,6 +163,48 @@ test('rejects invalid dimensions, ceiling height, occupants, and enum values', (
       calculateBtu({ ...DEFAULT_BTU_INPUT, ...patch }),
       null,
       `Expected null for patch ${JSON.stringify(patch)}`,
+    );
+  }
+});
+
+test('switching units and back keeps the load of the default room', () => {
+  const metric = {
+    ...DEFAULT_BTU_INPUT,
+    units: 'metric' as const,
+    length: Number(convertDimension('15', METERS_PER_FOOT)),
+    width: Number(convertDimension('20', METERS_PER_FOOT)),
+    ceilingHeight: Number(convertDimension('8', METERS_PER_FOOT)),
+  };
+  assert.equal(metric.length, 4.572);
+  const res = calculateBtu(metric);
+  assert.equal(res?.baseBtu, 7000);
+  assert.equal(res?.totalBtu, 7000);
+  assert.equal(res?.recommendedBtu, 8000);
+  assert.equal(convertDimension(String(metric.length), 1 / METERS_PER_FOOT), '15');
+  for (const raw of ['', '  ', 'abc', '0', '-3']) {
+    assert.equal(convertDimension(raw, METERS_PER_FOOT), raw);
+  }
+});
+
+test('a 2.44 m ceiling counts as standard height and a taller one is adjusted', () => {
+  const metric = { ...DEFAULT_BTU_INPUT, units: 'metric' as const, length: 4.572, width: 6.096 };
+  assert.equal(calculateBtu({ ...metric, ceilingHeight: 2.44 })?.heightFactor, 1);
+  assert.equal(calculateBtu({ ...metric, ceilingHeight: 2.44 })?.totalBtu, 7000);
+  const taller = calculateBtu({ ...metric, ceilingHeight: 2.45 });
+  assert.ok(taller && taller.heightFactor > 1 && taller.totalBtu > 7000);
+});
+
+test('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/ac-btu-calculator/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(
+      title.length > 0 && title.length <= 60,
+      file + ' title has ' + title.length + ' characters',
+    );
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      file + ' description has ' + description.length + ' characters',
     );
   }
 });

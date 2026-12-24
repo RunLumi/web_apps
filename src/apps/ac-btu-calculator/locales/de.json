@@ -1,0 +1,78 @@
+{
+  "name": "BTU-Rechner für Klimaanlagen",
+  "title": "BTU-Rechner: Klimaanlage nach Raumgröße auslegen",
+  "summary": "Berechne die passende Kühlleistung nach der ENERGY-STAR-Tabelle für die Raumfläche, korrigiert um Deckenhöhe, Sonne, Personen, Küche und Dämmung.",
+  "description": "Wie viel BTU braucht dein Raum? Maße in Metern oder Fuß eingeben und BTU/h, empfohlene Gerätegröße, kW, Kältetonnen und ungefähre HP erhalten.",
+  "keywords": "btu rechner klimaanlage wie viel btu pro qm kühlleistung berechnen raumgröße kw split klimagerät mobile klimaanlage",
+  "steps": [
+    "Wähle Imperial (ft) oder Metrisch (m) und gib Länge, Breite, Deckenhöhe und die übliche Personenzahl ein.",
+    "Wähle die Sonneneinstrahlung und die Qualität der Dämmung von Wänden und Fenstern und aktiviere die Küchenoption, wenn dort regelmäßig gekocht wird.",
+    "Prüfe die empfohlene Standardgröße, vergleiche die genauen BTU/h, kW, Kältetonnen und HP und sieh dir die Aufschlüsselung an oder kopiere die Zusammenfassung."
+  ],
+  "example": "Für einen Raum von 15 ft × 20 ft (300 ft² / 27,9 m²) mit 8 ft Standarddeckenhöhe, durchschnittlicher Sonne, 2 Personen, ohne Küche und mit durchschnittlicher Dämmung: Die ENERGY-STAR-Grundleistung beträgt 7.000 BTU/h bei 0 BTU Zu- und Abschlägen, die genaue Kühllast ist also 7.000 BTU/h (2,05 kW, 0,58 Kältetonnen, ~0,78 HP). Aufgerundet auf die nächste Standardgröße wird ein Klimagerät mit 8.000 BTU/h empfohlen.",
+  "faqs": [
+    {
+      "q": "Warum sollte ich auf die nächste Standardgröße aufrunden?",
+      "a": "Hersteller bauen Klimageräte für Wohnräume in festen Stufen wie 6.000, 8.000, 9.000, 12.000 und 18.000 BTU/h. Leichtes Aufrunden sorgt dafür, dass das Gerät auch an heißen Sommertagen ausreichend kühlt, ohne pausenlos zu laufen, und vermeidet zugleich eine starke Überdimensionierung, die den Raum feucht lassen kann."
+    },
+    {
+      "q": "Wie hängen BTU/h, kW, Kältetonnen und HP zusammen?",
+      "a": "1 kW Kühlleistung entspricht 3.412,14 BTU/h, und 1 Kältetonne entspricht 12.000 BTU/h. In vielen Märkten werden Geräte für Wohnräume auch in HP (Horsepower) angeboten, wobei 1 HP näherungsweise 9.000 BTU/h entspricht (also 1,5 HP ≈ 12.000–13.500 BTU/h und 2 HP ≈ 18.000 BTU/h)."
+    },
+    {
+      "q": "Warum braucht eine Küche zusätzlich 4.000 BTU/h?",
+      "a": "Backofen, Herd, Kühlschrank und Geschirrspüler geben dauerhaft Wärme und Feuchtigkeit ab, wie sie in einem normalen Schlaf- oder Wohnzimmer nicht entstehen. Nach der ENERGY-STAR-Empfehlung halten zusätzliche 4.000 BTU/h die Küche auch beim Kochen angenehm."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Angaben zum Raum",
+    "unitsLabel": "Einheitensystem",
+    "unitsImperial": "Imperial (ft)",
+    "unitsMetric": "Metrisch (m)",
+    "lengthLabel": "Raumlänge",
+    "widthLabel": "Raumbreite",
+    "ceilingHeightLabel": "Deckenhöhe",
+    "occupantsLabel": "Personen",
+    "sunLabel": "Sonneneinstrahlung",
+    "sunShaded": "Stark beschattet (-10%)",
+    "sunAverage": "Durchschnittliche Sonne (0%)",
+    "sunSunny": "Sehr sonnig (+10%)",
+    "insulationLabel": "Qualität der Dämmung",
+    "insulationGood": "Gute Dämmung (-5%)",
+    "insulationAverage": "Durchschnittliche Dämmung (0%)",
+    "insulationPoor": "Schlechte Dämmung (+15%)",
+    "kitchenLabel": "Der Raum ist eine Küche (+4.000 BTU)",
+    "resetDefaults": "Zurücksetzen",
+    "resultsHeading": "Geschätzte Auslegung",
+    "recommendedLabel": "Empfohlene Gerätegröße",
+    "standardSizeNote": "Auf die nächste Standardleistung aufgerundet",
+    "roomAreaLabel": "Raumfläche",
+    "exactBtuLabel": "Berechnete Kühllast",
+    "kwCoolingLabel": "Kühlleistung (kW)",
+    "tonsCoolingLabel": "Kältetonnen",
+    "hpApproxLabel": "HP (Näherungswert)",
+    "breakdownHeading": "Aufschlüsselung in BTU",
+    "colFactor": "Faktor",
+    "colAdjustment": "Einfluss in BTU",
+    "rowBaseBtu": "Grundleistung (Raumfläche)",
+    "rowHeightAdj": "Anpassung Deckenhöhe",
+    "rowSunAdj": "Anpassung Sonneneinstrahlung",
+    "rowOccupantsAdj": "Zusätzliche Personen (mehr als 2)",
+    "rowKitchenAdj": "Wärmelast Küche",
+    "rowInsulationAdj": "Anpassung Dämmung",
+    "rowTotalBtu": "Gesamte berechnete Kühllast",
+    "rowRecommendedBtu": "Nächste Standardgröße",
+    "ceilingNoteStandard": "Standard (≤ 8 ft / 2,44 m)",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "ft²",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "Kältetonnen",
+    "unitHp": "HP",
+    "summaryTitle": "BTU-Berechnung für die Klimaanlage",
+    "copySummaryLabel": "Zusammenfassung kopieren",
+    "errorInvalid": "Bitte gültige positive Maße (Länge und Breite bis 1.000, Deckenhöhe bis 100) und eine ganze Personenzahl zwischen 1 und 500 eingeben."
+  }
+}

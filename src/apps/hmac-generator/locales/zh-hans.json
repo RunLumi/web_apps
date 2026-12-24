@@ -1,0 +1,59 @@
+{
+  "name": "HMAC 签名生成与验证工具",
+  "title": "HMAC 在线生成与验证工具（SHA-256、SHA-512）",
+  "summary": "使用 Web Crypto 在浏览器中生成和验证 Hex、Base64 或 Base64URL 格式的 HMAC 签名。",
+  "description": "在线计算并校验 HMAC-SHA256、SHA-512、SHA-384 和旧版 SHA-1 签名，适用于 Webhook 与 API 调试。密钥和消息不会被发送或保存。",
+  "keywords": "hmac 在线生成 hmac 验证 hmacsha256 在线计算 sha512 webhook 签名校验 密钥 web crypto",
+  "steps": [
+    "输入或粘贴消息内容（最多 1,000,000 个 UTF-8 字节）和密钥（密钥默认隐藏，且不会保存）。",
+    "选择哈希算法（SHA-256、SHA-512、SHA-384 或旧版 SHA-1）和输出编码（Hex、Base64 或 Base64URL）。",
+    "复制计算出的 HMAC 签名，或粘贴预期签名，以恒定时间比较两者是否一致。"
+  ],
+  "example": "使用标准测试向量：消息“The quick brown fox jumps over the lazy dog”、密钥“key”、算法 SHA-256、格式 Hex，结果为 f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8（64 个十六进制字符）。",
+  "faqs": [
+    {
+      "q": "什么是 HMAC？如何用它验证 Webhook？",
+      "a": "HMAC（基于哈希的消息认证码）将 SHA-256 等密码学哈希函数与共享密钥结合使用。API 和 Webhook 提供方用密钥对请求内容签名，接收方重新计算签名，即可确认消息的来源和完整性。"
+    },
+    {
+      "q": "我的密钥和消息内容会被保存或发送到任何地方吗？",
+      "a": "不会。签名仅在内存中使用浏览器原生的 Web Crypto API（crypto.subtle）计算。密钥和消息都不会写入 URL、localStorage 或 Cookie，也不会通过网络传输。"
+    },
+    {
+      "q": "应该使用哪种算法和格式？为什么 SHA-1 被标记为旧版？",
+      "a": "现代 API 和 Webhook 请使用 SHA-256 或 SHA-512：X-Hub-Signature-256、Slack 和 Stripe 签名用 Hex，Shopify Webhook 用 Base64，JWT 用 Base64URL。SHA-1 仅用于验证旧系统，不建议用于新的集成。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "输入与设置",
+    "clear": "清空",
+    "loadExample": "加载示例",
+    "messageLabel": "消息 / 内容",
+    "messagePlaceholder": "粘贴 Webhook 内容、API 字符串或消息…",
+    "secretLabel": "密钥",
+    "secretPlaceholder": "输入 HMAC 密钥…",
+    "showSecret": "显示",
+    "hideSecret": "隐藏",
+    "algorithmLabel": "哈希算法",
+    "algoSha256": "SHA-256（推荐）",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1（旧版 / 已弃用）",
+    "sha1Warning": "SHA-1 已不建议用于新的安全集成；除非要验证旧系统，否则请使用 SHA-256 或 SHA-512。",
+    "formatLabel": "输出格式",
+    "formatHex": "Hex（小写）",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL（无填充）",
+    "verifyLabel": "与签名比对（可选）",
+    "verifyPlaceholder": "粘贴要比对的预期签名…",
+    "outputHeading": "HMAC 签名",
+    "verifyMatch": "签名一致（已通过恒定时间比较）",
+    "verifyMismatch": "签名不一致",
+    "errorEmptySecret": "请输入密钥以计算 HMAC 签名。",
+    "errorLimit": "输入超出限制（消息最多 1,000,000 个 UTF-8 字节，密钥最多 65,536 字节）。",
+    "errorUnsupported": "当前浏览器环境无法使用 Web Crypto API（crypto.subtle）。",
+    "bitsUnit": "位",
+    "charsUnit": "个字符",
+    "privacyNote": "通过 Web Crypto API 在浏览器中计算。密钥和消息绝不会通过网络发送、保存或添加到 URL 中。"
+  }
+}

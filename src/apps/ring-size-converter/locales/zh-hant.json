@@ -1,0 +1,63 @@
+{
+  "name": "戒圍換算器",
+  "title": "國際戒圍對照表：內徑、周長換算美圍、英圍、歐圍、日圍",
+  "summary": "將戒指內徑或手指周長換算成 US、UK、EU/ISO 與日本/中國戒圍。",
+  "description": "依戒指內徑或手指周長（mm）查詢 US、UK/AU、EU/ISO 與日本/中國戒圍，附紙條量指圍的訣竅與國際戒圍對照表。",
+  "keywords": "戒圍對照表 戒指尺寸換算 國際戒圍 戒指內徑 指圍 怎麼量戒圍 美圍 日圍 歐圍 US UK EU ISO JP mm",
+  "steps": [
+    "選擇要依戒指內徑（mm）、手指周長（mm）或美圍（US）查詢。",
+    "輸入公釐量測值（內徑 13.9–22.4 mm，或周長 43.5–70.4 mm），或選擇一個美圍。",
+    "查看最接近的 US、UK、EU/ISO 與日本/中國戒圍，核對表格中標示的列，再複製結果。"
+  ],
+  "example": "內徑 17.3 mm 的戒指對應周長 54.4 mm，換算為 US 7、UK N 1/2、EU 54 與 JP 14。",
+  "faqs": [
+    {
+      "q": "如何用紙條或現有戒指準確量戒圍？",
+      "a": "量手指時，用一條不會拉伸、寬 5 mm 的紙條服貼地繞手指根部一圈，在重疊處做記號，再以公釐量出長度，即為周長。量現有戒指時，將戒指平放在尺上，量內側邊緣到邊緣的直徑，不要計入金屬戒身。"
+    },
+    {
+      "q": "為什麼不要依賴未經校正的螢幕或列印戒圍圓圈？",
+      "a": "螢幕和印表機的 DPI 與縮放設定各不相同，除非用實體尺或信用卡校正，否則螢幕上顯示的圓圈可能與實際公釐數不符。直接用公釐尺量測可避免縮放誤差。"
+    },
+    {
+      "q": "如果量測值落在兩個戒圍之間，該怎麼辦？",
+      "a": "手指粗細會隨氣溫、體內水分和一天中的時段而變化，寬版戒指（6 mm 以上）會比細版戒指緊。請在一天結束時於室溫下量測，確認戒指能通過指關節，寬版戒指建議加大半號。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "量測值與查詢方式",
+    "modeLabel": "查詢方式",
+    "modeDiameter": "依內徑查詢（mm）",
+    "modeCircumference": "依內圈周長查詢（mm）",
+    "modeUs": "依美圍查詢",
+    "diameterLabel": "內徑（mm）",
+    "circumferenceLabel": "內圈周長（mm）",
+    "usSelectLabel": "美國／加拿大戒圍",
+    "sizingNoteHeading": "量測與螢幕校正提醒",
+    "sizingNotePaper": "用公釐尺量現有戒指內側邊緣到邊緣的直徑，或用紙條服貼地繞手指一圈，量出記號間的長度（mm）。",
+    "sizingNoteDpi": "各裝置的螢幕 DPI 與列印縮放比例不同，請務必用實體公釐尺核對，不要憑未校正的螢幕估計。",
+    "errorDiameter": "請輸入 13.9 到 22.4 mm 之間的內徑。",
+    "errorCircumference": "請輸入 43.5 到 70.4 mm 之間的內圈周長。",
+    "errorUs": "請選擇 3 到 13 之間的有效美圍。",
+    "resultHeading": "最接近的國際戒圍",
+    "noMatchPrompt": "在左側輸入有效的量測值，即可標示最接近的國際戒圍。",
+    "measuredCalcLabel": "依你的輸入值計算（內徑／周長）",
+    "labelDiameter": "內徑",
+    "labelCircumference": "內圈周長",
+    "labelUs": "美國／加拿大",
+    "labelUk": "英國／澳洲",
+    "labelEu": "歐洲 / ISO",
+    "labelJp": "日本／中國",
+    "shortUs": "US",
+    "shortEu": "EU",
+    "shortUk": "UK",
+    "unitMm": "mm",
+    "tableHeading": "國際戒圍對照表（US 3–13）",
+    "colUs": "US / CA",
+    "colUk": "UK / AU",
+    "colEu": "EU / ISO",
+    "colJp": "JP / CN",
+    "colDiameter": "內徑（mm）",
+    "colCircumference": "周長（mm）"
+  }
+}

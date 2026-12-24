@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
+  breaksTriangleInequality,
   computeTriangleDiagram,
   formatTriangleNumber,
   MAX_SIDE,
@@ -244,4 +246,37 @@ test('classifies sides relative to their size', () => {
   assert.equal(solveTriangle('sss', 2e-7, 3e-7, 4e-7)?.typeBySides, 'scalene');
   assert.equal(solveTriangle('sss', 3e-7, 3e-7, 3e-7)?.typeBySides, 'equilateral');
   assert.equal(solveTriangle('sss', 5, 5, 5.000001)?.typeBySides, 'isosceles');
+});
+
+test('flat decimal sides are reported as a triangle inequality failure', () => {
+  assert.equal(breaksTriangleInequality(3, 4, 5), false);
+  assert.equal(breaksTriangleInequality(0.3, 0.4, 0.5), false);
+  assert.equal(breaksTriangleInequality(1, 2, 3), true);
+  assert.equal(breaksTriangleInequality(1, 2, 10), true);
+  assert.equal(breaksTriangleInequality(0.1, 0.2, 0.3), true);
+  assert.equal(breaksTriangleInequality(3.3, 1.1, 2.2), true);
+});
+
+test('small results keep four significant digits', () => {
+  assert.equal(formatTriangleNumber(0.00015, 4), '0.00015');
+  assert.equal(formatTriangleNumber(0.001234, 2), '0.001234');
+  assert.equal(formatTriangleNumber(0.99999, 2), '1');
+  assert.equal(formatTriangleNumber(2.00015, 2), '2');
+  assert.equal(formatTriangleNumber(0.00009, 4), '9.0000e-5');
+  assert.equal(formatTriangleNumber(0, 4), '0');
+});
+
+test('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/triangle-solver/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(
+      title.length > 0 && title.length <= 60,
+      file + ' title has ' + title.length + ' characters',
+    );
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      file + ' description has ' + description.length + ' characters',
+    );
+  }
 });

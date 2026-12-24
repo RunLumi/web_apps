@@ -1,8 +1,8 @@
 {
   "name": "Tạo & Xác minh chữ ký HMAC",
-  "title": "Tạo và xác minh chữ ký HMAC (SHA-256, SHA-512, SHA-384, SHA-1) trực tiếp trên trình duyệt",
+  "title": "Tạo và xác minh chữ ký HMAC SHA-256, SHA-512 online",
   "summary": "Tạo và kiểm tra chữ ký HMAC ở định dạng Hex, Base64 hoặc Base64URL ngay trong trình duyệt bằng Web Crypto.",
-  "description": "Tính toán và đối chiếu hằng thời gian chữ ký HMAC-SHA256, HMAC-SHA512, HMAC-SHA384 và HMAC-SHA1 cho webhook, API ngay trong trình duyệt qua Web Crypto API—khóa và thông điệp của bạn không bao giờ bị gửi đi hay lưu lại.",
+  "description": "Tạo và đối chiếu chữ ký HMAC SHA-256, SHA-512, SHA-384, SHA-1 cho webhook và API. Khóa bí mật và thông điệp không bao giờ bị gửi đi hay lưu lại.",
   "keywords": "tao chu ky hmac xac minh hmac sha256 sha512 webhook bao mat web crypto",
   "steps": [
     "Nhập hoặc dán nội dung thông điệp (tối đa 1.000.000 byte UTF-8) và khóa bí mật (mặc định được che và không bao giờ lưu lại).",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Nên chọn thuật toán và định dạng nào, và vì sao SHA-1 bị gắn nhãn lỗi thời?",
-      "a": "Hãy dùng SHA-256 hoặc SHA-512 cho các hệ thống API và webhook hiện đại, kết hợp Hex cho header kiểu X-Hub-Signature-256 hoặc Base64/Base64URL cho JWT. SHA-1 chỉ giữ lại để tương thích với hệ thống cũ và không nên dùng cho tích hợp mới."
+      "a": "Hãy dùng SHA-256 hoặc SHA-512 cho các hệ thống API và webhook hiện đại, dùng Hex cho chữ ký X-Hub-Signature-256, Slack và Stripe, Base64 cho webhook Shopify và Base64URL cho JWT. SHA-1 chỉ giữ lại để tương thích với hệ thống cũ và không nên dùng cho tích hợp mới."
     }
   ],
   "ui": {

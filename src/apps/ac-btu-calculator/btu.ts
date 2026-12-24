@@ -32,6 +32,8 @@ export type BtuResult = {
 export const METERS_PER_FOOT = 0.3048;
 export const SQM_PER_SQFT = METERS_PER_FOOT * METERS_PER_FOOT;
 export const STANDARD_CEILING_FT = 8;
+/** Ceilings up to 2.44 m (the metric rounding of 8 ft) count as standard height. */
+export const STANDARD_CEILING_LIMIT_FT = 2.44 / METERS_PER_FOOT;
 export const BTU_PER_KW = 3412.14;
 export const BTU_PER_TON = 12000;
 export const BTU_PER_HP = 9000;
@@ -74,7 +76,9 @@ const INSULATION_RATES: Record<Insulation, number> = {
  * ENERGY STAR room air conditioner base sizing table (BTU/h) by floor area (sq ft).
  * Rooms larger than 2,500 sq ft scale linearly at 20 BTU/h per sq ft.
  */
-export function lookupBaseBtu(areaSqFt: number): number {
+export function lookupBaseBtu(rawAreaSqFt: number): number {
+  // Drop floating-point noise so a metric room of exactly 300 sq ft stays in the 300 bracket.
+  const areaSqFt = Math.round(rawAreaSqFt * 1e6) / 1e6;
   if (areaSqFt <= 150) return 5000;
   if (areaSqFt <= 250) return 6000;
   if (areaSqFt <= 300) return 7000;
@@ -100,6 +104,17 @@ export function roundUpStandardBtu(totalBtu: number): number {
   const match = STANDARD_AC_SIZES.find((size) => size >= totalBtu - 1e-9);
   if (match !== undefined) return match;
   return Math.ceil((totalBtu - 1e-9) / 6000) * 6000;
+}
+
+/**
+ * Converts a typed dimension when the unit system changes. Four decimals keep feet-to-metre
+ * conversions exact (15 ft = 4.572 m). Blank, invalid and non-positive text is left as typed.
+ */
+export function convertDimension(raw: string, factor: number): string {
+  const num = raw.trim() === '' ? Number.NaN : Number(raw);
+  if (!Number.isFinite(num) || num <= 0) return raw;
+  const converted = Math.round(num * factor * 10000) / 10000;
+  return String(converted > 0 ? converted : num * factor);
 }
 
 function isValidBtuInput(input: BtuInput): boolean {
@@ -161,7 +176,7 @@ export function calculateBtu(input: BtuInput): BtuResult | null {
   const areaSqM = areaSqFt * SQM_PER_SQFT;
 
   const baseBtu = lookupBaseBtu(areaSqFt);
-  const heightFactor = heightFt > STANDARD_CEILING_FT ? heightFt / STANDARD_CEILING_FT : 1;
+  const heightFactor = heightFt > STANDARD_CEILING_LIMIT_FT ? heightFt / STANDARD_CEILING_FT : 1;
   const heightAdjustedBase = baseBtu * heightFactor;
 
   // Envelope-driven adjustments scale with the height-adjusted base load,

@@ -1,0 +1,78 @@
+{
+  "name": "エアコンBTU・部屋の広さ計算ツール",
+  "title": "エアコンのBTU計算｜部屋の広さから冷房能力(kW)を算出",
+  "summary": "ENERGY STARの床面積の目安をもとに、天井高、日当たり、人数、キッチンの熱、断熱性を加味してエアコンの冷房能力を計算します。",
+  "description": "部屋の寸法をメートルかフィートで入力すると、必要なBTU/h、おすすめの機種サイズ、kW、冷凍トン(USRT)、馬力の目安がわかります。",
+  "keywords": "エアコン btu 計算 冷房能力 部屋の広さ 平米 kw 換算 馬力 冷凍トン",
+  "steps": [
+    "ヤード・ポンド法(ft)かメートル法(m)を選び、部屋の長さ、幅、天井の高さ、ふだん部屋にいる人数を入力します。",
+    "日当たりと壁・窓の断熱性を選び、調理機器をよく使う部屋ならキッチンの欄にチェックを入れます。",
+    "おすすめの標準サイズを確認し、正確なBTU/h、kW、米国冷凍トン(USRT)、馬力を見比べて、調整の内訳を確認するか結果をコピーします。"
+  ],
+  "example": "15 ft × 20 ft(300 ft² / 27.9 m²)の部屋で、天井高は標準の8 ft、日当たりは普通、人数は2人、キッチンではなく、断熱性は普通の場合: ENERGY STARの基本能力は7,000 BTU/h、調整は0 BTUなので、正確な冷房負荷は7,000 BTU/h(2.05 kW、0.58 USRT、約0.78馬力)です。最も近い標準サイズに切り上げて、8,000 BTU/hのエアコンがおすすめになります。",
+  "faqs": [
+    {
+      "q": "なぜ標準サイズに切り上げるのですか？",
+      "a": "家庭用エアコンは6,000、8,000、9,000、12,000、18,000 BTU/hのような決まった能力で製造されています。少し上のサイズを選ぶと、真夏の暑い日も運転し続けることなく十分に冷やせます。また、大きすぎて部屋に湿気が残る状態も避けられます。"
+    },
+    {
+      "q": "BTU/h、kW、米国冷凍トン(USRT)、馬力はどう換算しますか？",
+      "a": "冷房能力の1 kWは3,412.14 BTU/h、1米国冷凍トン(USRT)は12,000 BTU/hです。多くの市場では家庭用エアコンが馬力でも表示され、1馬力はおよそ9,000 BTU/hとして扱われます(1.5馬力 ≈ 12,000～13,500 BTU/h、2馬力 ≈ 18,000 BTU/h)。"
+    },
+    {
+      "q": "キッチンはなぜ4,000 BTU/h追加するのですか？",
+      "a": "オーブン、コンロ、冷蔵庫、食洗機は、一般的な寝室やリビングにはない熱と湿気を継続して出します。ENERGY STARの目安に従って4,000 BTU/hを追加すると、調理中もキッチンを快適に保てます。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "部屋の情報",
+    "unitsLabel": "単位系",
+    "unitsImperial": "ヤード・ポンド法(ft)",
+    "unitsMetric": "メートル法(m)",
+    "lengthLabel": "部屋の長さ",
+    "widthLabel": "部屋の幅",
+    "ceilingHeightLabel": "天井の高さ",
+    "occupantsLabel": "人数",
+    "sunLabel": "日当たり",
+    "sunShaded": "日陰が多い(-10%)",
+    "sunAverage": "普通の日当たり(0%)",
+    "sunSunny": "日当たりが強い(+10%)",
+    "insulationLabel": "断熱性",
+    "insulationGood": "断熱性が高い(-5%)",
+    "insulationAverage": "断熱性は普通(0%)",
+    "insulationPoor": "断熱性が低い(+15%)",
+    "kitchenLabel": "この部屋はキッチン(+4,000 BTU)",
+    "resetDefaults": "初期値に戻す",
+    "resultsHeading": "冷房能力の目安",
+    "recommendedLabel": "おすすめのエアコン能力",
+    "standardSizeNote": "最も近い標準能力に切り上げています",
+    "roomAreaLabel": "部屋の面積",
+    "exactBtuLabel": "計算上の冷房負荷",
+    "kwCoolingLabel": "冷房能力(kW)",
+    "tonsCoolingLabel": "米国冷凍トン",
+    "hpApproxLabel": "馬力の目安",
+    "breakdownHeading": "BTUの調整内訳",
+    "colFactor": "項目",
+    "colAdjustment": "BTUへの影響",
+    "rowBaseBtu": "基本能力(部屋の面積)",
+    "rowHeightAdj": "天井の高さによる調整",
+    "rowSunAdj": "日当たりによる調整",
+    "rowOccupantsAdj": "追加の人数(2人を超える分)",
+    "rowKitchenAdj": "キッチンの熱",
+    "rowInsulationAdj": "断熱性による調整",
+    "rowTotalBtu": "冷房負荷の合計",
+    "rowRecommendedBtu": "最も近い上の標準サイズ",
+    "ceilingNoteStandard": "標準(8 ft / 2.44 m以下)",
+    "unitFt": "ft",
+    "unitM": "m",
+    "unitSqFt": "ft²",
+    "unitSqM": "m²",
+    "unitBtu": "BTU/h",
+    "unitKw": "kW",
+    "unitTons": "USRT",
+    "unitHp": "馬力",
+    "summaryTitle": "エアコンBTU計算の結果",
+    "copySummaryLabel": "結果をコピー",
+    "errorInvalid": "有効な正の寸法(長さと幅は1,000以下、天井の高さは100以下)と、1～500の整数の人数を入力してください。"
+  }
+}

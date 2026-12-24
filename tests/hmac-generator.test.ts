@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   computeHmac,
   constantTimeEqual,
@@ -98,4 +99,34 @@ test('a prefix for another algorithm or a bare prefix does not match', async () 
   const hex = await computeHmac(MSG, KEY, 'SHA-256', 'hex');
   assert.equal((await verifyHmac(MSG, KEY, `sha1=${hex}`, 'SHA-256', 'hex')).match, false);
   assert.equal((await verifyHmac(MSG, KEY, 'sha256=', 'SHA-256', 'hex')).match, false);
+});
+
+test('accepts padded Base64URL signatures and still rejects a wrong one', async () => {
+  const b64url = await computeHmac(MSG, KEY, 'SHA-256', 'base64url');
+  assert.equal((await verifyHmac(MSG, KEY, `${b64url}=`, 'SHA-256', 'base64url')).match, true);
+  assert.equal(
+    (await verifyHmac(MSG, KEY, `${b64url.slice(0, -1)}=`, 'SHA-256', 'base64url')).match,
+    false,
+  );
+  assert.equal(normalizeExpected('=', 'SHA-256', 'base64url'), '');
+});
+
+test('accepts the Slack v0= prefix for SHA-256 hex only', async () => {
+  const hex = await computeHmac(MSG, KEY, 'SHA-256', 'hex');
+  assert.equal((await verifyHmac(MSG, KEY, `v0=${hex}`, 'SHA-256', 'hex')).match, true);
+  assert.equal((await verifyHmac(MSG, KEY, 'v0=', 'SHA-256', 'hex')).match, false);
+  const sha1 = await computeHmac(MSG, KEY, 'SHA-1', 'hex');
+  assert.equal((await verifyHmac(MSG, KEY, `v0=${sha1}`, 'SHA-1', 'hex')).match, false);
+});
+
+test('every locale keeps titles within 60 and descriptions within 155 characters', () => {
+  const dir = new URL('../src/apps/hmac-generator/locales/', import.meta.url);
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const { title, description } = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok(title.length > 0 && title.length <= 60, file + ' title has ' + title.length);
+    assert.ok(
+      description.length > 0 && description.length <= 155,
+      file + ' description has ' + description.length,
+    );
+  }
 });

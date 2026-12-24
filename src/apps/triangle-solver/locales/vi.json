@@ -2,7 +2,7 @@
   "name": "Giải tam giác & Tính diện tích",
   "title": "Giải tam giác SSS, SAS, ASA, AAS kèm diện tích & hình vẽ",
   "summary": "Giải mọi tam giác bằng định lý sin, định lý cos và công thức Heron kèm hình SVG tỉ lệ.",
-  "description": "Tính nhanh cạnh, góc còn thiếu, diện tích, chu vi, đường cao, bán kính đường tròn nội tiếp, ngoại tiếp và phân loại tam giác từ dữ kiện SSS, SAS, ASA hoặc AAS.",
+  "description": "Tính nhanh cạnh, góc còn thiếu, diện tích, chu vi, đường cao, bán kính nội tiếp, ngoại tiếp và loại tam giác từ dữ kiện SSS, SAS, ASA hoặc AAS.",
   "keywords": "giải tam giác sss sas asa aas diện tích heron định lý sin định lý cos chu vi đường cao nội tiếp ngoại tiếp",
   "steps": [
     "Chọn chế độ giải tam giác (SSS, SAS, ASA hoặc AAS) tương ứng với ba dữ kiện bạn đã biết.",

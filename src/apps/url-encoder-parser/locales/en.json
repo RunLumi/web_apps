@@ -2,7 +2,7 @@
   "name": "URL Encoder & Query Parser",
   "title": "URL Percent Encoder, Decoder & Query String Parser",
   "summary": "Percent-encode or decode text and inspect or edit URL query parameters locally.",
-  "description": "Encode or decode URL components and full URIs with optional plus-to-space handling, or split any URL into parts and edit its query parameters right in your browser.",
+  "description": "Encode or decode URL components and full URIs, or split a URL into parts and edit its query parameters in your browser. Optional plus-to-space decoding.",
   "keywords": "url encoder decoder percent encoding encodeURIComponent encodeURI query string parser parameters uri",
   "steps": [
     "Choose Encode / Decode to convert raw text or percent-encoded strings, or select Parse & Edit URL to inspect a full web address.",
