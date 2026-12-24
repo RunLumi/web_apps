@@ -1,0 +1,44 @@
+{
+  "name": "HTML 標籤清除器",
+  "title": "線上移除 HTML 標籤：HTML 轉純文字工具",
+  "summary": "移除標籤、註解和指令碼並解碼 HTML 實體，將原始 HTML 程式碼轉成乾淨的純文字。",
+  "description": "貼上 HTML 程式碼，移除標籤、註解和 script/style/SVG 區塊，保留易讀的換行與安全的連結網址，並直接在瀏覽器中解碼 HTML 實體。",
+  "keywords": "移除HTML標籤 清除HTML語法 HTML轉純文字 HTML實體解碼 文字清理",
+  "steps": [
+    "將最多 1,000,000 個字元的 HTML 程式碼貼到輸入框中。",
+    "視需要切換換行、HTML 註解、移除 script/style/SVG、實體解碼和連結網址等選項。",
+    "查看標籤數、單字數和字元數，然後複製純文字或下載文字檔。"
+  ],
+  "example": "啟用所有選項後貼上 \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\"，會移除 10 個標籤（包括指令碼內容），輸出 \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\"（6 個單字，47 個字元）。",
+  "faqs": [
+    {
+      "q": "這個工具如何安全處理 script、style 和 SVG 區塊？",
+      "a": "它不會在瀏覽器 DOM 中執行 HTML，也不依賴容易出錯的單一標籤正規表示式，而是用純字元狀態機剖析器掃描程式碼。啟用相應選項後，script、style、noscript 和 svg 的起始標籤會連同內部程式碼一併捨棄。"
+    },
+    {
+      "q": "啟用「保留連結網址」後，會保留哪些網址？",
+      "a": "只有安全的 http://、https:// 和 mailto: 連結會以括號附加在連結文字後面。javascript:、data: 等不安全或無法瀏覽的通訊協定會被忽略。"
+    },
+    {
+      "q": "HTML 實體解碼是否安全，會不會重複解除跳脫？",
+      "a": "是安全的。&amp;、&nbsp;、&mdash; 等具名實體，以及十進位和十六進位數值字元參照，都只經過一次處理完成解碼，代理碼位和無效碼位則維持原樣。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML 輸入",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "placeholder": "在此貼上 HTML 程式碼…",
+    "preserveLineBreaks": "保留換行和清單項目符號",
+    "removeComments": "移除 HTML 註解",
+    "removeScriptsAndStyles": "移除 script、style、noscript 和 SVG 的內容",
+    "decodeEntities": "解碼 HTML 實體（&amp;、&nbsp;、&#39;…）",
+    "keepLinkUrls": "在連結文字後保留連結網址",
+    "outputHeading": "乾淨的純文字",
+    "tagsRemoved": "個標籤已移除",
+    "words": "個單字",
+    "chars": "個字元",
+    "emptyPrompt": "貼上 HTML 程式碼即可擷取乾淨的純文字。",
+    "errorLimit": "輸入內容過長（最多 1,000,000 個字元）。"
+  }
+}

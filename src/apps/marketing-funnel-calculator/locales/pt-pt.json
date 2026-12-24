@@ -1,0 +1,55 @@
+{
+  "name": "Calculadora do funil de marketing",
+  "title": "Simulador de funil de marketing: CPM, CPC, CTR, CPA, ROAS",
+  "summary": "Calcule CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, lucro líquido e ROI ao longo do seu funil de anúncios.",
+  "description": "Avalie publicidade paga no navegador: indique investimento, impressões, cliques, conversões e receita para obter CPM, CTR, CPC, CPA, ROAS, ROI e um CSV.",
+  "keywords": "calculadora funil de marketing funil de conversão cpm cpc ctr cvr cpa roas roi aov epc métricas de publicidade",
+  "steps": [
+    "Introduza o investimento total em anúncios, bem como as impressões, os cliques, as conversões e a receita atribuída.",
+    "Consulte o ROAS e o lucro líquido no resumo e depois analise cada fase do funil, do CPM e CTR até ao CPA e ROI.",
+    "Copie ou transfira a tabela de métricas do funil como relatório CSV para a análise das campanhas."
+  ],
+  "example": "Um investimento de 2 500 $ em 200 000 impressões, 4 000 cliques, 120 conversões e 9 600 $ de receita resulta num CPM de 12,50, num CTR de 2,00%, num CPC de 0,625, numa taxa de conversão de 3,00%, num CPA de 20,83, num valor médio de encomenda de 80,00, numa receita por clique de 2,40, num ROAS de 3,84×, num lucro líquido de 7 100,00 e num ROI de 284,00%.",
+  "faqs": [
+    {
+      "q": "Qual é a diferença entre o ROAS e o ROI?",
+      "a": "O ROAS (retorno do investimento publicitário) divide a receita bruta atribuída pelo investimento em anúncios (por exemplo, 9 600 $ / 2 500 $ = 3,84×). O ROI (retorno sobre o investimento) subtrai primeiro o investimento e expressa o lucro líquido como percentagem deste: (9 600 $ − 2 500 $) / 2 500 $ = 284,00%."
+    },
+    {
+      "q": "Como se relacionam o CPM, o CPC e o CPA num funil pago?",
+      "a": "O CPM é o custo por 1000 impressões do anúncio, o CPC é o custo por clique e o CPA é o custo por conversão ou aquisição. Quando a taxa de cliques (CTR) e a taxa de conversão (CVR) melhoram, o CPC e o CPA descem, mesmo que o CPM se mantenha constante."
+    },
+    {
+      "q": "Como é que o EPC e o AOV ajudam a diagnosticar o desempenho de uma campanha?",
+      "a": "A receita por clique (EPC = receita / cliques) mostra quanto gera cada visita, e pode compará-la diretamente com o CPC para verificar a rentabilidade dos cliques. O valor médio de encomenda (AOV = receita / conversões) indica se um CPA mais elevado pode ser suportado por cestos de compras maiores."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Dados da campanha",
+    "summaryHeading": "Desempenho do funil",
+    "tableHeading": "Todas as métricas do funil",
+    "spend": "Investimento em anúncios",
+    "impressions": "Impressões",
+    "clicks": "Cliques",
+    "conversions": "Conversões",
+    "revenue": "Receita",
+    "resetDefaults": "Repor predefinições",
+    "roasLabel": "Retorno do investimento publicitário (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Métrica",
+    "value": "Valor",
+    "cpm": "CPM (custo por 1000 impressões)",
+    "ctr": "CTR (taxa de cliques)",
+    "cpc": "CPC (custo por clique)",
+    "cvr": "CVR (taxa de conversão)",
+    "cpa": "CPA (custo por aquisição)",
+    "aov": "AOV (valor médio de encomenda)",
+    "epc": "EPC (receita por clique)",
+    "roas": "ROAS (retorno do investimento publicitário)",
+    "profit": "Lucro líquido",
+    "roi": "ROI (retorno sobre o investimento)",
+    "notApplicable": "N/D",
+    "errorInvalid": "Introduza números não negativos até 1 000 000 000 000, com números inteiros para impressões, cliques e conversões.",
+    "clicksWarning": "Os cliques são superiores às impressões, pelo que o CTR está acima de 100%. Verifique os dados introduzidos."
+  }
+}

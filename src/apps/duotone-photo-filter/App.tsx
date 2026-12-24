@@ -28,6 +28,8 @@ type Result = {
   bytes: number;
   width: number;
   height: number;
+  /** Format of the encoded bytes, so the download name always matches them. */
+  format: 'png' | 'jpeg';
 };
 
 const PRESET_LABEL_KEYS: Record<DuotonePresetId, string> = {
@@ -124,6 +126,7 @@ export default function App({ lang, ui }: AppProps) {
     const shadow = hexToRgb(shadowHex);
     const highlight = hexToRgb(highlightHex);
     if (!shadow || !highlight) return;
+    setError('');
 
     let cancelled = false;
     const timer = setTimeout(async () => {
@@ -182,6 +185,7 @@ export default function App({ lang, ui }: AppProps) {
           bytes: blob.size,
           width: source.width,
           height: source.height,
+          format,
         });
       } catch {
         if (!cancelled) setError(ui.errorEncode);
@@ -329,7 +333,7 @@ export default function App({ lang, ui }: AppProps) {
                 download={
                   file.name.replace(/\.[^.]+$/, '') +
                   '-duotone.' +
-                  (format === 'jpeg' ? 'jpg' : 'png')
+                  (result.format === 'jpeg' ? 'jpg' : 'png')
                 }
               >
                 <IconDownload size={18} aria-hidden />

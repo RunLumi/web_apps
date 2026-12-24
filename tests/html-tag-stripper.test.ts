@@ -178,3 +178,17 @@ describe('html-tag-stripper', () => {
     assert.ok(performance.now() - started < 5_000);
   });
 });
+
+describe('named entities beyond the core table', () => {
+  it('decodes Latin-1 names, euro and common symbols in one pass', () => {
+    const options: StripHtmlOptions = {
+      preserveLineBreaks: false,
+      removeComments: true,
+      removeScriptsAndStyles: true,
+      decodeEntities: true,
+      keepLinkUrls: false,
+    };
+    const res = stripHtml('<p>Caf&eacute; &euro;5 &uuml;ber &times; &yuml; &amp;lt;</p>', options);
+    assert.equal(res.text, 'Café €5 über × ÿ &lt;');
+  });
+});

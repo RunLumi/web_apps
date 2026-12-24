@@ -201,3 +201,18 @@ test('buildFunnelCsv produces RFC-4180 CSV with escaping and N/A handling', () =
   assert(zeroLines.includes('CPM,N/A'));
   assert(zeroLines.includes('ROAS,N/A'));
 });
+
+test('buildFunnelCsv follows the locale layout: semicolons and decimal commas', () => {
+  const metrics = calculateFunnel(DEFAULT_FUNNEL_INPUT);
+  assert.ok(metrics);
+  const layout = { delimiter: ';', decimal: ',' } as const;
+  const lines = buildFunnelCsv(DEFAULT_FUNNEL_INPUT, metrics, {}, layout).split('\r\n');
+  assert.equal(lines[0], 'Metric;Value');
+  assert.equal(lines[1], 'Ad spend;2500,00');
+  assert.equal(lines[6], 'CPM (cost per 1,000 impressions);12,50');
+  assert.equal(lines[8], 'CPC (cost per click);0,625');
+  assert.equal(lines[14], 'Net profit;7100,00');
+  assert.equal(lines[15], 'ROI (%);284,00');
+  const quoted = buildFunnelCsv(DEFAULT_FUNNEL_INPUT, metrics, { spend: 'Spend; net' }, layout);
+  assert.equal(quoted.split('\r\n')[1], '"Spend; net";2500,00');
+});

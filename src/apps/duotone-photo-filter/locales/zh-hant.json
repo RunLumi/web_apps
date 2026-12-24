@@ -1,0 +1,55 @@
+{
+  "name": "黑白 / 雙色調濾鏡",
+  "title": "線上照片黑白濾鏡與雙色調效果製作",
+  "summary": "將照片轉為單色黑白或雙色調效果，可自訂陰影色與亮部色。",
+  "description": "在你的裝置本機把 JPEG、PNG 或 WebP 照片變成清晰的黑白或雙色調作品，可調整陰影與亮部的色彩、對比度和混合強度。",
+  "keywords": "照片黑白濾鏡 圖片轉黑白 雙色調 單色 懷舊棕褐 復古 藍曬 色調 圖片編輯 canvas",
+  "steps": [
+    "拖放或選擇一張不超過 20 MB、2400 萬像素的 JPEG、PNG 或 WebP 圖片。",
+    "選擇「黑白」、「棕褐色」或「藍曬」等預設集，或自訂陰影色與亮部色。",
+    "微調強度和對比度，選擇 PNG 或 JPEG 輸出格式，然後下載處理後的圖片。"
+  ],
+  "example": "使用「棕褐色」預設集（陰影 #2b1d0e、亮部 #f6e7cb、對比度 +10%、強度 100%）時，RGB(51, 153, 204) 的像素亮度為 0.5294，調整後為 0.5323，對應結果為 RGB(151, 137, 115)。",
+  "faqs": [
+    {
+      "q": "黑白亮度是如何計算的？",
+      "a": "濾鏡採用 Rec. 709 感知亮度公式（0.2126 × R + 0.7152 × G + 0.0722 × B），因此綠色看起來自然比藍色更亮，符合人眼視覺。"
+    },
+    {
+      "q": "輸出 PNG 會保留透明背景嗎？",
+      "a": "會。像素處理過程不會更動任何像素的 Alpha 色版。想保留透明度請選擇 PNG；想要檔案較小、背景為白色，請選擇 JPEG。"
+    },
+    {
+      "q": "我的照片會上傳到伺服器嗎？",
+      "a": "不會。圖片解碼、像素對應和匯出都透過瀏覽器的 Canvas API 在本機完成。"
+    }
+  ],
+  "ui": {
+    "errorFormat": "請選擇不超過 20 MB 的 JPEG、PNG 或 WebP 圖片。",
+    "errorEncode": "無法處理這張圖片。請改用低於 2400 萬像素的其他照片再試一次。",
+    "dropPrompt": "將照片拖放到這裡",
+    "replaceImage": "更換圖片",
+    "chooseImage": "選擇圖片",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "預設集",
+    "presetBw": "黑白",
+    "presetSepia": "棕褐色",
+    "presetCyanotype": "藍曬",
+    "presetEmerald": "祖母綠",
+    "presetSunset": "日落",
+    "presetPlum": "梅紫",
+    "shadowColor": "陰影顏色",
+    "highlightColor": "亮部顏色",
+    "intensity": "強度",
+    "contrast": "對比度",
+    "output": "輸出格式",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "預覽",
+    "outputAlt": "套用濾鏡後的照片預覽",
+    "downloadImage": "下載圖片",
+    "clear": "清除",
+    "processing": "處理中…",
+    "emptyPrompt": "選擇一張照片即可開始"
+  }
+}
