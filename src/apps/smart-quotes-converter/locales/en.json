@@ -2,7 +2,7 @@
   "name": "Smart Quotes Converter",
   "title": "Convert smart curly quotes to straight ASCII quotes online",
   "summary": "Straighten curly quotes, dashes, ellipses, and non-breaking spaces — or smarten ASCII quotes into English, French, or German typography.",
-  "description": "Convert typographic smart quotes (“ ” ‘ ’ „ « ») to straight ASCII quotes (\" ') or smarten plain text into English, French, or German curly quotes offline with exact replacement counts.",
+  "description": "Convert smart quotes (“ ” ‘ ’ „ « ») to straight ASCII quotes, or turn plain quotes into English, French or German quote marks, with replacement counts.",
   "keywords": "smart quotes to straight quotes curly quotes converter ascii typography straighten quotes apostrophe guillemets",
   "steps": [
     "Paste text up to 500 KB into the input box, or click Load example to test with sample punctuation.",

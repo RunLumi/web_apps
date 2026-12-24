@@ -34,7 +34,7 @@ const SMART_DOUBLE_RE = /[\u201C\u201D\u201E\u201F\u00AB\u00BB]/g;
 const SMART_SINGLE_RE = /[\u2018\u2019\u201A\u201B\u2039\u203A]/g;
 const DASH_RE = /[\u2013\u2014]/g;
 const ELLIPSIS_RE = /\u2026/g;
-const EXOTIC_SPACE_RE = /[\u00A0\u2002-\u200A\u202F\u205F\u3000]/g;
+const EXOTIC_SPACE_RE = /[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g;
 
 const WORD_CHAR_RE = /[\p{L}\p{N}]/u;
 const OPENING_BEFORE_RE = /[\s(\[{<\u2013\u2014\u201C\u2018\u201E\u201A\u00AB\u2039]/;

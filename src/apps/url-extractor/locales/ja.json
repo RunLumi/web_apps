@@ -1,0 +1,57 @@
+{
+  "name": "URL・ドメイン抽出ツール",
+  "title": "URL抽出ツール｜テキストやHTMLからURL・ドメインを一括抽出",
+  "summary": "貼り付けた文章からHTTP・HTTPS・FTP・wwwのリンクを抜き出し、末尾の句読点や追跡パラメータを除いて、一覧・Markdown・CSVで出力します。",
+  "description": "テキスト、ログ、HTML、MarkdownからURLとドメインを一括抽出。重複やUTMパラメータを削除し、一覧・Markdown・CSVでコピーやダウンロードができます。",
+  "keywords": "URL抽出 テキストからURLを抜き出す リンク抽出 ドメイン抽出 utmパラメータ削除 URL一覧 CSV",
+  "steps": [
+    "テキスト、サーバーログ、HTMLの一部、Markdown文書（50万文字まで）を入力欄に貼り付けます。",
+    "重複の削除、www.の除去、UTM・追跡パラメータの削除、並び順を設定して、抽出したリンクを整えます。",
+    "出力形式をURL、ドメイン、Markdown、CSVから選び、ドメインごとの件数を確認して、結果をコピーまたはダウンロードします。"
+  ],
+  "example": "組み込みの4行のサンプルには、URLが5か所あります（httpsのないwww.example.comのリンク、かっこ内の重複、末尾の句読点、かっこが対になったWikipediaのURL、UTMパラメータを含みます）。初期設定の重複削除では、3つのドメイン（developer.mozilla.org, en.wikipedia.org, www.example.com）の重複を除いた4件のURLが抽出されます。「UTM・追跡パラメータを削除」を有効にすると、MDNの2件のリンクがまとまり、重複を除いたURLは3件になります。",
+  "faqs": [
+    {
+      "q": "末尾の句読点やWikipedia形式のかっこはどう扱われますか？",
+      "a": "URL末尾のピリオド、カンマ、セミコロン、コロン、感嘆符、疑問符、引用符は自動で取り除かれます。閉じかっこ ) ] } は、URL内に対応する開きかっこがない場合だけ削除されるため、https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) のようなリンクは、Markdownやかっこの中にあってもそのまま残ります。また、。 、 」などの全角の句読点やかっこがあると、URLはその手前で終わります。"
+    },
+    {
+      "q": "削除されるUTM・追跡パラメータは何ですか？",
+      "a": "utm_で始まるすべてのパラメータ（utm_source, utm_medium, utm_campaign, utm_term、utm_contentなど）と、主な広告クリックID（fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid、igshid）が削除されます。plan=proやpage=2のような機能用のパラメータは残ります。"
+    },
+    {
+      "q": "貼り付けたログや抽出したURLは送信されたり、クリックできる状態になったりしますか？",
+      "a": "いいえ。テキストはお使いのブラウザ内で処理され、入力内容も出力結果も送信・保存されず、ページのアドレスにも追加されません。不審なサイトやフィッシングサイトを誤って開かないよう、抽出したURLは常にリンクではなくただのテキストとして表示します。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "入力テキスト",
+    "clear": "クリア",
+    "loadSample": "サンプルを読み込む",
+    "placeholder": "URLを含むテキスト、ログ、Markdown、HTMLを貼り付け…",
+    "sortLabel": "並び順",
+    "sortOriginal": "出現順",
+    "sortAlpha": "アルファベット順（A → Z）",
+    "sortDomain": "ドメインごとにまとめる（A → Z）",
+    "dedupe": "重複するURLを削除",
+    "stripWww": "先頭のwww.を除去",
+    "stripTracking": "UTM・追跡パラメータを削除",
+    "safetyNote": "抽出したURLはテキストとしてのみ表示され（クリックできません）、サーバーに送信されることはありません。",
+    "outputHeading": "抽出結果",
+    "outputModeLabel": "出力形式",
+    "modeUrls": "URL",
+    "modeDomains": "ドメイン",
+    "modeMarkdown": "Markdown形式",
+    "modeCsv": "CSV形式",
+    "statTotal": "件を検出",
+    "statUniqueUrls": "件のURL（重複なし）",
+    "statUniqueDomains": "件のドメイン（重複なし）",
+    "emptyPrompt": "URLを含むテキストを貼り付けるか、サンプルを読み込むと、リンクとドメインを抽出します。",
+    "noUrlsFound": "入力テキストに有効なURL（HTTP、HTTPS、FTP、www.）が見つかりませんでした。",
+    "errorLimit": "入力が上限の50万文字を超えています。テキストを短くしてもう一度お試しください。",
+    "domainTableHeading": "ドメイン別の内訳",
+    "colDomain": "ドメイン名",
+    "colTotalLinks": "リンク総数",
+    "colUniqueUrls": "重複なしのURL数"
+  }
+}

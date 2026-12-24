@@ -1,0 +1,57 @@
+{
+  "name": "URL- und Domain-Extraktor",
+  "title": "URLs und Domains aus Text, HTML oder Markdown extrahieren",
+  "summary": "HTTP-, HTTPS-, FTP- und www-Links aus Texten herausfiltern, Satzzeichen abschneiden, Tracking-Parameter entfernen und als Liste, Markdown oder CSV exportieren.",
+  "description": "Text, Logs, HTML oder Markdown einfügen: Links und Domains extrahieren, Duplikate und UTM-Parameter entfernen, als Liste oder CSV kopieren oder laden.",
+  "keywords": "url aus text extrahieren links extrahieren domain extractor utm parameter entfernen url liste als csv",
+  "steps": [
+    "Füge Rohtext, ein Serverlog, einen HTML-Ausschnitt oder ein Markdown-Dokument (bis zu 500.000 Zeichen) in das Eingabefeld ein.",
+    "Lege fest, ob Duplikate, das Präfix www. und UTM- bzw. Tracking-Parameter entfernt werden und wie sortiert wird, um die Links zu bereinigen.",
+    "Wechsle zwischen den Ausgabeformaten URL-Liste, Domainliste, Markdown und CSV, prüfe die Häufigkeit je Domain und kopiere oder lade das Ergebnis herunter."
+  ],
+  "example": "Im mitgelieferten Beispiel mit 4 Zeilen kommen 5 URLs vor (darunter ein www.example.com-Link ohne Protokoll, ein Duplikat in Klammern, Satzzeichen am Ende, eine Wikipedia-URL mit paarigen Klammern und UTM-Parameter). Mit der voreingestellten Duplikatentfernung ergeben sich 4 eindeutige URLs auf 3 Domains (developer.mozilla.org, en.wikipedia.org, www.example.com). Ist „UTM-/Tracking-Parameter entfernen“ aktiviert, fallen die beiden MDN-Links zusammen und es bleiben 3 eindeutige URLs.",
+  "faqs": [
+    {
+      "q": "Wie werden Satzzeichen am Ende und Klammern in Wikipedia-Links behandelt?",
+      "a": "Punkte, Kommas, Semikolons, Doppelpunkte, Ausrufe- und Fragezeichen sowie Anführungszeichen am Ende einer URL werden automatisch abgeschnitten. Schließende runde, eckige und geschweifte Klammern werden nur entfernt, wenn die passende öffnende Klammer in der URL fehlt. So bleiben Links wie https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) auch in Markdown oder innerhalb von Klammern vollständig. Ein Link endet außerdem an den vollbreiten Satzzeichen japanischer und chinesischer Texte, etwa 。 、 oder 」."
+    },
+    {
+      "q": "Welche UTM- und Tracking-Parameter werden entfernt?",
+      "a": "Entfernt werden alle Parameter, die mit utm_ beginnen (etwa utm_source, utm_medium, utm_campaign, utm_term und utm_content), sowie gängige Klick-IDs aus der Werbung: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid und igshid. Funktionale Parameter wie plan=pro oder page=2 bleiben erhalten."
+    },
+    {
+      "q": "Werden meine Logs oder URLs hochgeladen oder anklickbar angezeigt?",
+      "a": "Nein. Der Text wird in deinem Browser verarbeitet; weder Eingabe noch Ergebnis werden gesendet, gespeichert oder an die Seitenadresse angehängt. Extrahierte URLs erscheinen immer als reiner Text und nicht als Links, damit du nicht versehentlich auf verdächtige oder Phishing-Adressen klickst."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Eingabetext",
+    "clear": "Leeren",
+    "loadSample": "Beispiel laden",
+    "placeholder": "Rohtext, Logs, Markdown oder HTML mit URLs einfügen…",
+    "sortLabel": "Sortierung",
+    "sortOriginal": "Reihenfolge im Text",
+    "sortAlpha": "Alphabetisch (A → Z)",
+    "sortDomain": "Nach Domain gruppieren (A → Z)",
+    "dedupe": "Doppelte URLs entfernen",
+    "stripWww": "Präfix www. entfernen",
+    "stripTracking": "UTM-/Tracking-Parameter entfernen",
+    "safetyNote": "Extrahierte URLs werden nur als reiner Text angezeigt (nie anklickbar) und an keinen Server gesendet.",
+    "outputHeading": "Extrahiertes Ergebnis",
+    "outputModeLabel": "Ausgabeformat",
+    "modeUrls": "URL-Liste",
+    "modeDomains": "Domainliste",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "insgesamt gefunden",
+    "statUniqueUrls": "ohne Duplikate",
+    "statUniqueDomains": "verschiedene Domains",
+    "emptyPrompt": "Füge Text mit URLs ein oder lade das Beispiel, um Links und Domains zu extrahieren.",
+    "noUrlsFound": "Im Text wurden keine gültigen URLs mit HTTP, HTTPS, FTP oder www. gefunden.",
+    "errorLimit": "Die Eingabe überschreitet das Limit von 500.000 Zeichen. Kürze den Text und versuche es erneut.",
+    "domainTableHeading": "Aufschlüsselung nach Domain",
+    "colDomain": "Domainname",
+    "colTotalLinks": "Links gesamt",
+    "colUniqueUrls": "Eindeutige URLs"
+  }
+}

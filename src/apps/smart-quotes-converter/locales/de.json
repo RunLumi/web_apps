@@ -1,0 +1,56 @@
+{
+  "name": "Anführungszeichen-Konverter",
+  "title": "Typografische Anführungszeichen in gerade umwandeln",
+  "summary": "Wandelt typografische Anführungszeichen, Gedankenstriche, Auslassungspunkte und geschützte Leerzeichen in ASCII um oder setzt englische, französische oder deutsche Zeichen.",
+  "description": "Typografische Anführungszeichen (“ ” ‘ ’ „ « ») in gerade (\" ') umwandeln oder umgekehrt im englischen, französischen oder deutschen Stil, mit Zählung.",
+  "keywords": "anführungszeichen umwandeln typografische anführungszeichen ersetzen gerade anführungszeichen gänsefüßchen unten oben deutsche anführungszeichen apostroph ascii",
+  "steps": [
+    "Füge bis zu 500 KB Text in das Eingabefeld ein oder klicke auf „Beispiel laden“, um die Umwandlung mit Beispielzeichen auszuprobieren.",
+    "Wähle „Typografisch → Gerade“, um Text für Code und Daten zu bereinigen, oder „Gerade → Typografisch“ und dann den englischen, französischen oder deutschen Stil.",
+    "Schalte die Optionen für Gedankenstriche, Auslassungspunkte und Leerzeichen ein oder aus, prüfe die genaue Anzahl der Ersetzungen und kopiere oder lade die .txt-Datei herunter."
+  ],
+  "example": "Wird “Hello, world!” — it’s a ‘test’… (mit einem geschützten Leerzeichen zwischen “Hello,” und “world!”) im Modus „Typografisch → Gerade“ mit allen aktivierten Optionen umgewandelt, ergibt das \"Hello, world!\" -- it's a 'test'... mit insgesamt 8 Ersetzungen: 2 doppelte Anführungszeichen, 3 einfache Anführungszeichen, 1 Gedankenstrich, 1 Auslassungspunkte-Zeichen und 1 Leerzeichen.",
+  "faqs": [
+    {
+      "q": "Warum machen typografische Anführungszeichen Code, JSON und CSV-Dateien kaputt?",
+      "a": "Programmiersprachen, JSON-Parser, SQL-Abfragen und CSV-Werkzeuge verlangen gerade ASCII-Anführungszeichen (\" und ') als Begrenzer. Typografische Zeichen aus Textverarbeitung, E-Mails oder Folien gelten als unerwartete Unicode-Zeichen und führen zu Syntaxfehlern oder beschädigten Zeichenketten."
+    },
+    {
+      "q": "Wie behandelt „Gerade → Typografisch“ Verkürzungen und Apostrophe am Wortanfang wie ’90s?",
+      "a": "Beim Umwandeln werden Apostrophe im Wortinneren (don't, it's, O'Brien) und gängige englische Auslassungen am Wortanfang ('90s, '00s, 'tis, 'em, 'n') zum typografischen Apostroph (’) und nicht zu einem öffnenden einfachen Anführungszeichen (‘). Zeichen nach Leerzeichen, am Zeilenanfang oder nach öffnenden Klammern werden zu öffnenden Anführungszeichen."
+    },
+    {
+      "q": "Welche Anführungszeichen-Stile gibt es im Modus „Gerade → Typografisch“?",
+      "a": "Der englische Stil verwendet doppelte und einfache Zeichen oben (“ ” und ‘ ’), der französische Guillemets mit geschützten Leerzeichen («\u00A0…\u00A0» und ‹\u00A0…\u00A0›) und der deutsche Zeichen unten und oben („…“ und ‚…‘). In allen drei Stilen bleiben Apostrophe im Wortinneren normale typografische Apostrophe (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ausgangstext",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "placeholder": "Text mit typografischen oder geraden Anführungszeichen hier einfügen…",
+    "modeLabel": "Richtung der Umwandlung",
+    "modeStraighten": "Typografisch → Gerade",
+    "modeSmarten": "Gerade → Typografisch",
+    "styleLabel": "Stil der Anführungszeichen",
+    "styleEnglish": "Englisch (“ ” / ‘ ’)",
+    "styleFrench": "Französisch («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Deutsch („…“ / ‚…‘)",
+    "convertDashesStraighten": "Gedankenstriche umwandeln (– → -, — → --)",
+    "convertDashesSmarten": "Bindestriche umwandeln (-- / --- → —)",
+    "convertEllipsisStraighten": "Auslassungspunkte umwandeln (… → ...)",
+    "convertEllipsisSmarten": "Auslassungspunkte umwandeln (... → …)",
+    "convertSpaces": "Geschützte und schmale Leerzeichen vereinheitlichen",
+    "outputHeading": "Umgewandelter Text",
+    "totalLabel": "Ersetzungen gesamt",
+    "categoryHeading": "Kategorie",
+    "countHeading": "Ersetzt",
+    "countDoubleQuotes": "Doppelte Anführungszeichen",
+    "countSingleQuotes": "Einfache Anführungszeichen / Apostrophe",
+    "countDashes": "Gedankenstriche",
+    "countEllipses": "Auslassungspunkte",
+    "countSpaces": "Sonderleerzeichen",
+    "emptyPrompt": "Füge Text ein, um Anführungszeichen umzuwandeln und die Anzahl der Ersetzungen zu sehen.",
+    "errorLimit": "Der Text überschreitet das Limit von 500 KB. Kürze ihn und versuche es erneut."
+  }
+}

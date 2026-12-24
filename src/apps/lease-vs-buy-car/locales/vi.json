@@ -2,7 +2,7 @@
   "name": "So sánh thuê và mua xe ô tô",
   "title": "Tính tổng chi phí thuê xe (lease) vs mua xe trả góp",
   "summary": "So sánh tổng chi phí ròng giữa thuê xe dài hạn và mua trả góp trong cùng khoảng thời gian, tính cả thuế, hệ số tiền thuê, giá trị còn lại, phí và số dặm vượt hạn mức.",
-  "description": "Công cụ miễn phí chạy trực tiếp trên trình duyệt giúp so sánh thuê xe và mua xe trả góp: khoản trả hằng tháng, lãi vay và phí thuê vốn, giá trị bán lại, phí vượt số dặm và xuất file CSV.",
+  "description": "So sánh thuê xe và mua xe trả góp: khoản trả hằng tháng, lãi vay, phí thuê, giá trị bán lại, phí vượt số dặm. Miễn phí, xuất được file CSV.",
   "keywords": "so sanh thue xe va mua xe lease vs buy o to tinh chi phi mua xe tra gop money factor apr gia tri con lai residual value",
   "steps": [
     "Nhập thông tin chung: giá xe, thuế bán hàng, tiền trả trước, số dặm lái mỗi năm và khoảng thời gian phân tích (tháng).",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Hệ số money factor × 2.400 có nghĩa là gì?",
-      "a": "Trong hợp đồng thuê xe (lease), chi phí tài chính thường ghi dưới dạng số thập phân nhỏ gọi là money factor thay vì lãi suất năm. Nhân money factor với 2.400 sẽ quy đổi ra lãi suất năm tương đương (APR) xấp xỉ — ví dụ 0,0025 × 2.400 = 6,0%/năm. Công cụ cho phép bạn nhập một trong hai và tự động hiển thị giá trị còn lại."
+      "a": "Trong hợp đồng thuê xe (lease), chi phí tài chính thường ghi dưới dạng số thập phân nhỏ gọi là money factor thay vì lãi suất năm. Nhân money factor với 2.400 sẽ quy đổi ra lãi suất năm tương đương (APR) xấp xỉ — ví dụ 0,0025 × 2.400 = 6,0%/năm. Công cụ cho phép bạn nhập một trong hai và tự động hiển thị giá trị tương ứng kia."
     },
     {
       "q": "Vì sao giá trị còn lại (residual value) quyết định phần lớn tiền thuê?",

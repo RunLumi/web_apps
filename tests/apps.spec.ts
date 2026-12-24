@@ -579,7 +579,7 @@ test('number to words formats check-writing amount and switches to ordinal', asy
 test('tailwind color shades builds 11 OKLCH stops and exports @theme CSS', async ({ page }) => {
   await open(page, '/tailwind-color-shades');
   await expect(page.locator('pre.output')).toContainText('--color-brand-600: #4f46e5;');
-  await page.getByRole('tab', { name: 'JSON', exact: true }).click();
+  await page.getByRole('button', { name: 'JSON', exact: true }).click();
   await expect(page.locator('pre.output')).toContainText('"50": "#f3f5ff"');
   const file = await download(page, /Download .json/);
   expect(file.toString()).toContain('"950"');

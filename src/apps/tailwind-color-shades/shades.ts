@@ -299,8 +299,11 @@ export function contrastRatio(hexA: string, hexB: string): number {
   return (bright + 0.05) / (dark + 0.05);
 }
 
+/** Rounds to 2 decimals, but never up to a WCAG threshold the raw ratio does not reach. */
 export function roundContrast(ratio: number): number {
-  return Math.round(ratio * 100) / 100;
+  const rounded = Math.round(ratio * 100) / 100;
+  const crossed = [3, 4.5, 7].some((min) => ratio < min && rounded >= min);
+  return crossed ? Math.round(rounded * 100 - 1) / 100 : rounded;
 }
 
 export function gradeWcag(ratio: number): WcagGrade {

@@ -1,0 +1,76 @@
+{
+  "name": "Generatore di blob CSS",
+  "title": "Generatore di blob CSS: border-radius a 8 valori",
+  "summary": "Modella forme organiche in CSS con anteprima dal vivo, sfumature ed esportazione immediata del codice.",
+  "description": "Crea blob CSS con border-radius a 8 valori: 4 cursori collegati o modalità libera, dimensioni, sfumatura e forme casuali. Copia o scarica il CSS.",
+  "keywords": "generatore blob css border-radius 8 valori forme organiche irregolari sfumatura codice css",
+  "steps": [
+    "Scegli un preset come Goccia liquida o Nuvola, oppure passa dalla modalità Organica (4 cursori) a quella Libera (8 valori).",
+    "Modella le curve, regola larghezza e altezza e attiva o disattiva il riquadro di delimitazione o il riempimento sfumato.",
+    "Scegli tra la sola dichiarazione e lo snippet CSS completo, poi copia il codice o scarica blob.css."
+  ],
+  "example": "Su un riquadro di 240 × 240 px, Goccia liquida imposta border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; — l’angolo in alto a sinistra ottiene un raggio orizzontale di 72 px e uno verticale di 72 px, e l’angolo in alto a destra un raggio orizzontale di 168 px, così le due curve si uniscono senza interruzioni lungo il 100% del bordo superiore.",
+  "faqs": [
+    {
+      "q": "Come funziona la sintassi con la barra (/) di border-radius in CSS?",
+      "a": "Le quattro percentuali prima della barra definiscono il raggio orizzontale di ogni angolo in senso orario (in alto a sinistra, in alto a destra, in basso a destra, in basso a sinistra). Le quattro successive definiscono i raggi verticali corrispondenti, così ogni angolo può diventare una curva ellittica indipendente."
+    },
+    {
+      "q": "Che differenza c’è tra la modalità Organica (4 cursori) e quella Libera (8 valori)?",
+      "a": "La modalità Organica collega gli angoli adiacenti di ogni lato in modo che la somma sia sempre 100% (per esempio 30% e 70%), eliminando i tratti dritti tra le curve. La modalità Libera sblocca gli otto valori uno per uno, per creare squircle, badge e forme geometriche più nette."
+    },
+    {
+      "q": "Che prestazioni hanno i blob CSS rispetto ai blob SVG?",
+      "a": "Un blob fatto con border-radius non richiede nodi DOM aggiuntivi, interpretazione di tracciati o download di immagini, e resta nitido a qualsiasi larghezza o proporzione. L’SVG è preferibile quando servono rientranze concave, più punte o grafiche ritagliate complesse."
+    }
+  ],
+  "ui": {
+    "modeLabel": "Modalità degli angoli",
+    "modeSymmetric": "Organica (4 cursori)",
+    "modeFull": "Libera (8 valori)",
+    "symmetricHint": "Gli angoli collegati di ogni lato sommano sempre 100%, per curve continue.",
+    "presetsLabel": "Preset",
+    "presetLiquidDrop": "Goccia liquida",
+    "presetPebble": "Ciottolo",
+    "presetSquircle": "Squircle",
+    "presetEgg": "Uovo",
+    "presetLeaf": "Foglia",
+    "presetCloud": "Nuvola",
+    "edgeTop": "Lato superiore",
+    "edgeRight": "Lato destro",
+    "edgeBottom": "Lato inferiore",
+    "edgeLeft": "Lato sinistro",
+    "horizontalGroup": "Raggi orizzontali",
+    "verticalGroup": "Raggi verticali",
+    "hTL": "In alto a sinistra (O)",
+    "hTR": "In alto a destra (O)",
+    "hBR": "In basso a destra (O)",
+    "hBL": "In basso a sinistra (O)",
+    "vTL": "In alto a sinistra (V)",
+    "vTR": "In alto a destra (V)",
+    "vBR": "In basso a destra (V)",
+    "vBL": "In basso a sinistra (V)",
+    "sizeGroup": "Dimensioni",
+    "width": "Larghezza",
+    "height": "Altezza",
+    "fillGroup": "Riempimento dell’anteprima",
+    "fillSolid": "Tinta unita",
+    "fillGradient": "Sfumatura",
+    "colorStart": "Colore iniziale",
+    "colorSolid": "Colore",
+    "colorEnd": "Colore finale",
+    "angle": "Angolo",
+    "showGuide": "Mostra il riquadro di delimitazione",
+    "randomize": "Forma casuale",
+    "outputGroup": "CSS generato",
+    "outputRule": "Solo la dichiarazione",
+    "outputSnippet": "Snippet completo",
+    "selectorLabel": "Selettore CSS",
+    "selectorPlaceholder": ".blob",
+    "copyCss": "Copia CSS",
+    "previewLabel": "Anteprima dal vivo",
+    "symmetryBadgeSymmetric": "Simmetrico",
+    "symmetryBadgeFreeform": "Libero",
+    "errorSelector": "Inserisci un selettore CSS valido, ad esempio .blob, #shape o div."
+  }
+}
