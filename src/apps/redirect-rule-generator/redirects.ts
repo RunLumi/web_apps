@@ -259,11 +259,14 @@ function expandTrailingSlashSources(source: string): string[] {
   return [base, `${base}/`];
 }
 
+// The request query goes before the fragment, because nothing after '#' reaches the server.
 function sanitizeNginxDestination(dest: string, preserveQuery: boolean): string {
   const needsQuotes = /[;{}']/.test(dest) || dest.includes(' ');
-  const suffix =
-    preserveQuery && !dest.includes('?') ? '$is_args$args' : '';
-  const full = `${dest}${suffix}`;
+  const hash = dest.indexOf('#');
+  const beforeHash = hash === -1 ? dest : dest.slice(0, hash);
+  const fromHash = hash === -1 ? '' : dest.slice(hash);
+  const suffix = preserveQuery && !beforeHash.includes('?') ? '$is_args$args' : '';
+  const full = `${beforeHash}${suffix}${fromHash}`;
   return needsQuotes ? `"${full.replace(/"/g, '\\"')}"` : full;
 }
 
@@ -303,10 +306,11 @@ function formatHtaccess(rules: RedirectRule[], options: GenerateOptions): string
       continue;
     }
 
-    const flags = options.preserveQuery
-      ? `[R=${rule.status},L,QSA]`
-      : `[R=${rule.status},L]`;
-    lines.push(`RewriteRule ${pattern} ${rule.destination} ${flags}`);
+    const flags = [`R=${rule.status}`, 'L'];
+    if (options.preserveQuery) flags.push('QSA');
+    // Without NE, mod_rewrite escapes '#' to %23, and the redirect then returns 404.
+    if (rule.destination.includes('#')) flags.push('NE');
+    lines.push(`RewriteRule ${pattern} ${rule.destination} [${flags.join(',')}]`);
   }
 
   return lines.join('\n');
@@ -368,7 +372,9 @@ function formatNginx(rules: RedirectRule[], options: GenerateOptions): string {
         continue;
       }
 
-      if (rule.status === 301 || rule.status === 302) {
+      // rewrite appends the request query to the end of its replacement, which would put it after
+      // a fragment. Destinations with a fragment use return, which places the query before '#'.
+      if ((rule.status === 301 || rule.status === 302) && !rule.destination.includes('#')) {
         const keyword = rule.status === 301 ? 'permanent' : 'redirect';
         const needsDropQuery = !options.preserveQuery && !rule.destination.includes('?');
         const dest = needsDropQuery ? `${rule.destination}?` : rule.destination;
