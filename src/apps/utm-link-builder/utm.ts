@@ -181,6 +181,27 @@ export const CSV_HEADERS = [
 const SCHEME_PATTERN = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
 const UPPERCASE_PATTERN = /\p{Lu}/u;
 
+export type UtmField = 'baseUrl' | 'source' | 'medium' | 'campaign';
+
+/** The one input an error belongs to, or null when no single input is at fault. */
+export function errorField(code: UtmErrorCode): UtmField | null {
+  switch (code) {
+    case 'EMPTY_URL':
+    case 'URL_TOO_LONG':
+    case 'INVALID_PROTOCOL':
+    case 'INVALID_URL':
+      return 'baseUrl';
+    case 'MISSING_SOURCE':
+      return 'source';
+    case 'MISSING_MEDIUM':
+      return 'medium';
+    case 'MISSING_CAMPAIGN':
+      return 'campaign';
+    default:
+      return null;
+  }
+}
+
 /**
  * Normalizes a single UTM parameter value according to hygiene rules.
  */
@@ -379,7 +400,11 @@ export function createBulkRow(
     return { ok: false, error: res.error };
   }
 
-  const cleanLabel = label.trim().slice(0, MAX_LABEL_LENGTH);
+  // The cut can fall inside a surrogate pair (emoji); drop the orphaned first half.
+  const cleanLabel = label
+    .trim()
+    .slice(0, MAX_LABEL_LENGTH)
+    .replace(/[\uD800-\uDBFF]$/, '');
   return {
     ok: true,
     row: {

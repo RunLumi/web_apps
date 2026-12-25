@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -6,6 +6,7 @@ import {
   buildRateCsv,
   calculateFreelanceRate,
   DEFAULT_INPUT,
+  invalidField,
   LIMITS,
   switchRateUnit,
   type FreelanceRateInput,
@@ -91,6 +92,12 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const calc = calculateFreelanceRate(toInput(form));
+  const errorId = useId();
+  const invalid = invalidField(toInput(form));
+  const errorProps = (field: NumericField) => ({
+    'aria-invalid': invalid === field || undefined,
+    'aria-describedby': invalid === field ? errorId : undefined,
+  });
 
   const formatMoney = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -202,6 +209,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxTargetNet}
                 step="any"
                 value={form.targetNetIncome}
+                {...errorProps('targetNetIncome')}
                 onChange={(e) => updateNumber('targetNetIncome')(e.target.value)}
               />
             </label>
@@ -233,6 +241,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   max={LIMITS.maxInputRate}
                   step="any"
                   value={form.inputRate}
+                  {...errorProps('inputRate')}
                   onChange={(e) => updateNumber('inputRate')(e.target.value)}
                 />
               </label>
@@ -248,6 +257,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxExpenses}
                 step="any"
                 value={form.annualExpenses}
+                {...errorProps('annualExpenses')}
                 onChange={(e) => updateNumber('annualExpenses')(e.target.value)}
               />
             </label>
@@ -259,6 +269,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxTaxPctExclusive - 0.1}
                 step="any"
                 value={form.taxRatePct}
+                {...errorProps('taxRatePct')}
                 onChange={(e) => updateNumber('taxRatePct')(e.target.value)}
               />
             </label>
@@ -273,6 +284,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxProfitBufferPct}
                 step="any"
                 value={form.profitBufferPct}
+                {...errorProps('profitBufferPct')}
                 onChange={(e) => updateNumber('profitBufferPct')(e.target.value)}
               />
             </label>
@@ -284,6 +296,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxBillablePct}
                 step="any"
                 value={form.billablePct}
+                {...errorProps('billablePct')}
                 onChange={(e) => updateNumber('billablePct')(e.target.value)}
               />
             </label>
@@ -300,6 +313,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxWorkingWeeks}
                 step="any"
                 value={form.workingWeeks}
+                {...errorProps('workingWeeks')}
                 onChange={(e) => updateNumber('workingWeeks')(e.target.value)}
               />
             </label>
@@ -311,6 +325,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={LIMITS.maxHoursPerWeek}
                 step="any"
                 value={form.hoursPerWeek}
+                {...errorProps('hoursPerWeek')}
                 onChange={(e) => updateNumber('hoursPerWeek')(e.target.value)}
               />
             </label>
@@ -324,6 +339,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={LIMITS.maxHoursPerDay}
               step="any"
               value={form.hoursPerDay}
+              {...errorProps('hoursPerDay')}
               onChange={(e) => updateNumber('hoursPerDay')(e.target.value)}
             />
           </label>
@@ -571,7 +587,9 @@ export default function App({ lang, ui, common }: AppProps) {
               <p className="meta">{ui.disclaimer}</p>
             </div>
           ) : (
-            <p role="alert">{ui['err_' + calc.error] ?? ui.err_invalidNumber}</p>
+            <p id={errorId} role="alert">
+              {ui['err_' + calc.error] ?? ui.err_invalidNumber}
+            </p>
           )}
         </div>
       </div>

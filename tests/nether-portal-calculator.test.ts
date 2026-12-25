@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   buildWaypoint,
@@ -11,6 +12,7 @@ import {
   formatTpCommand,
   getNetherYStatus,
   getRecommendedNetherY,
+  invalidAxes,
   MAX_XZ,
   MAX_Y,
   MIN_XZ,
@@ -194,4 +196,31 @@ test('rejects invalid numbers, world border violations, Y bounds, and Nether x8 
   );
   assert.equal(distErr.ok, false);
   if (!distErr.ok) assert.equal(distErr.error, 'xzOutOfBounds');
+});
+
+test('accepts the last Nether coordinate that stays inside the border after x8', () => {
+  const edge = convertPortalCoords({ x: 3_750_000, y: 64, z: -3_750_000 }, 'nether-to-overworld');
+  assert.equal(edge.ok, true);
+  if (edge.ok) assert.deepEqual(edge.value.overworld, { x: MAX_XZ, y: 64, z: MIN_XZ });
+
+  const past = convertPortalCoords({ x: 0, y: 64, z: -3_750_001 }, 'nether-to-overworld');
+  assert.equal(past.ok, false);
+});
+
+test('names the coordinate fields that caused a validation error', () => {
+  assert.deepEqual(invalidAxes({ x: 0, y: Number.NaN, z: 0 }, 'invalidNumber'), ['y']);
+  assert.deepEqual(invalidAxes({ x: MAX_XZ, y: 999, z: MIN_XZ - 1 }, 'xzOutOfBounds'), ['z']);
+  assert.deepEqual(invalidAxes({ x: 0, y: MIN_Y - 1, z: 0 }, 'yOutOfBounds'), ['y']);
+  assert.deepEqual(invalidAxes({ x: 3_750_001, y: 64, z: 3_750_000 }, 'overworldOutOfBounds'), ['x']);
+});
+
+test('links the error messages to the invalid coordinate inputs', () => {
+  const app = readFileSync(
+    new URL('../src/apps/nether-portal-calculator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.equal(app.match(/\{\.\.\.inputError\('[xyz]'\)\}/g)?.length, 3);
+  assert.equal(app.match(/\{\.\.\.compareInputError\('[xyz]'\)\}/g)?.length, 3);
+  assert.match(app, /<p id=\{inputErrorId\} role="alert">/);
+  assert.match(app, /<p id=\{compareErrorId\} role="alert">/);
 });

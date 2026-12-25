@@ -2,7 +2,7 @@
   "name": "Tính tọa độ cổng Nether Minecraft",
   "title": "Công cụ tính tọa độ cổng Nether ↔ Overworld Minecraft (8:1)",
   "summary": "Chuyển đổi tọa độ cổng Nether và Overworld theo tỉ lệ 8:1 chuẩn xác, kiểm tra độ cao Y an toàn, phát hiện xung đột nối cổng và lên kế hoạch hầm Nether hub.",
-  "description": "Công cụ tính tọa độ cổng Nether Minecraft cho cả bản Java và Bedrock. Chia tọa độ X, Z cho 8 (làm tròn xuống), cảnh báo trần Nether Y=128, kiểm tra bán kính xung đột 16/128 block, sao chép lệnh /tp và lưu danh sách cổng ngay trên trình duyệt.",
+  "description": "Đổi tọa độ cổng Overworld và Nether trong Minecraft (X, Z theo tỉ lệ 8:1) cho Java và Bedrock, kiểm tra độ cao Y, liên kết cổng, sao chép lệnh /tp.",
   "keywords": "tinh toa do cong nether minecraft chuyen doi overworld nether ti le 8 1 ket noi cong nether hub lenh tp bedrock java tran nether y 128",
   "steps": [
     "Chọn chiều chuyển đổi Overworld → Nether hoặc Nether → Overworld rồi nhập tọa độ X, Y, Z của cổng.",
@@ -43,7 +43,7 @@
     "tpCommandLabel": "Lệnh dịch chuyển /tp",
     "recommendedYLabel": "Độ cao Y gợi ý trong Nether",
     "ySafeTitle": "Khoảng độ cao an toàn (Y 10–120)",
-    "ySafeNote": "Mức Y nằm gọn trong địa hình chính của Nether, tránh xa lớp bedrock đáy (Y 0–4) và trần (Y 123–128).",
+    "ySafeNote": "Mức Y nằm gọn trong địa hình chính của Nether, tránh xa lớp bedrock đáy (Y 0–4) và trần (Y 123–127).",
     "yLowBedrockTitle": "Gần đáy Nether (Y 0–9)",
     "yLowBedrockNote": "Quanh Y 0–4 sẽ gặp nhiều đá nền bedrock. Nên nâng cổng lên ít nhất Y 10 để dễ đào hầm hơn.",
     "yBelowNetherTitle": "Dưới đáy bedrock Nether (Y < 0)",

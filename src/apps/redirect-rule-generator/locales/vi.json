@@ -1,8 +1,8 @@
 {
   "name": "Trình tạo quy tắc chuyển hướng 301 (.htaccess, Netlify, Cloudflare, Nginx)",
-  "title": "Tạo quy tắc chuyển hướng 301 cho .htaccess, Netlify, Cloudflare Pages và Nginx",
+  "title": "Tạo redirect 301: .htaccess, Nginx, Netlify, Cloudflare",
   "summary": "Chuyển danh sách URL cũ sang URL mới thành cấu hình sẵn sàng triển khai, tự động phát hiện vòng lặp, chuỗi chuyển hướng, trùng lặp và giao thức không an toàn.",
-  "description": "Dán danh sách cặp URL cũ và mới một lần để xuất quy tắc chuyển hướng 301, 302, 307, 308 hoặc 410 cho Cloudflare Pages, Netlify, Apache .htaccess và Nginx kèm kiểm tra lỗi tự động.",
+  "description": "Dán cặp URL cũ và mới để tạo quy tắc chuyển hướng 301, 302, 307, 308, 410 cho .htaccess, Nginx, Netlify, Cloudflare Pages, kèm kiểm tra vòng lặp và chuỗi.",
   "keywords": "tao chuyen huong 301 htaccess netlify _redirects cloudflare pages nginx rewrite seo di chuyen url",
   "steps": [
     "Chọn nền tảng lưu trữ cần xuất cấu hình: Cloudflare Pages, Netlify, Apache .htaccess hoặc Nginx.",

@@ -2,7 +2,7 @@
   "name": "Minecraft nether portal calculator",
   "title": "Minecraft Nether to Overworld Portal Coordinate Calculator",
   "summary": "Convert Minecraft Overworld and Nether portal coordinates with the 8:1 rule, check safe Y levels, detect linking conflicts, and plan Nether hub tunnels.",
-  "description": "Free Minecraft Nether portal coordinate calculator for Java and Bedrock editions. Convert Overworld to Nether (divide X and Z by 8, floored), check Y=128 roof warnings, measure 16-block and 128-block portal linking radii, copy /tp commands, and compare hub waypoints in your browser.",
+  "description": "Convert Minecraft Overworld and Nether portal coordinates (X and Z by 8) for Java and Bedrock, check Y levels and portal linking, and copy /tp commands.",
   "keywords": "minecraft nether portal calculator nether to overworld coordinates 8 to 1 linking radius nether roof y 128 hub tunnel planner tp command",
   "steps": [
     "Choose Overworld → Nether or Nether → Overworld and enter your portal's X, Y, and Z coordinates.",
@@ -43,7 +43,7 @@
     "tpCommandLabel": "Teleport command",
     "recommendedYLabel": "Recommended Nether Y",
     "ySafeTitle": "Safe Nether build band (Y 10–120)",
-    "ySafeNote": "Y sits inside standard Nether terrain, clear of bottom bedrock (Y 0–4) and the ceiling (Y 123–128).",
+    "ySafeNote": "Y sits inside standard Nether terrain, clear of bottom bedrock (Y 0–4) and the ceiling (Y 123–127).",
     "yLowBedrockTitle": "Close to Nether floor (Y 0–9)",
     "yLowBedrockNote": "Near Y 0–4 you will run into bedrock. Raise the portal to at least Y 10 for safer tunneling.",
     "yBelowNetherTitle": "Below Nether bedrock (Y < 0)",

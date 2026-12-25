@@ -97,6 +97,26 @@ export function validateCoords(
   return { ok: true, value: { x, y, z } };
 }
 
+/** The coordinate fields responsible for a validation error. */
+export function invalidAxes(coords: Coords, error: ValidationError): (keyof Coords)[] {
+  const isInvalid = (axis: keyof Coords): boolean => {
+    const value = coords[axis];
+    switch (error) {
+      case 'invalidNumber':
+        return !Number.isFinite(value);
+      case 'xzOutOfBounds':
+        return axis !== 'y' && (value < MIN_XZ || value > MAX_XZ);
+      case 'yOutOfBounds':
+        return axis === 'y' && (value < MIN_Y || value > MAX_Y);
+      case 'overworldOutOfBounds': {
+        const scaled = Math.floor(value) * NETHER_RATIO;
+        return axis !== 'y' && (scaled < MIN_XZ || scaled > MAX_XZ);
+      }
+    }
+  };
+  return (['x', 'y', 'z'] as const).filter(isInvalid);
+}
+
 export function getNetherYStatus(y: number): YStatus {
   if (y < NETHER_MIN_Y) return 'belowNether';
   if (y < NETHER_SAFE_MIN_Y) return 'lowBedrock';

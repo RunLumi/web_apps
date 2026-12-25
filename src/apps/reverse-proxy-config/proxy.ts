@@ -403,6 +403,11 @@ export function extraRouteErrorInput(code: ValidationErrorCode): 'path' | 'upstr
   return code.startsWith('extra-upstream-') ? 'upstream' : 'path';
 }
 
+/** ARIA attributes that tie the visible error message to the input that caused it. */
+export function inputErrorProps(invalid: boolean, errorId: string) {
+  return { 'aria-invalid': invalid, 'aria-describedby': invalid ? errorId : undefined };
+}
+
 function buildNginxLocationBlock(
   locationPath: string,
   upstreamUrl: string,
@@ -609,7 +614,16 @@ function renderCaddy(
   }
   if (input.rateLimit) {
     lines.push('# Note: rate limiting in Caddy requires the third-party caddy-ratelimit plugin.');
-    lines.push('# Example inside this site block: rate_limit { zone app_limit { key {remote_host} events 10 window 1s } }');
+    lines.push(
+      '# Example inside this site block:',
+      '# rate_limit {',
+      '#     zone app_limit {',
+      '#         key {remote_host}',
+      '#         events 10',
+      '#         window 1s',
+      '#     }',
+      '# }',
+    );
   }
   lines.push('');
 

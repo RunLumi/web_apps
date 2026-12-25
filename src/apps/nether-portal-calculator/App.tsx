@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Copy } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -9,6 +9,7 @@ import {
   DEFAULT_COMPARE_COORDS,
   DEFAULT_OVERWORLD_COORDS,
   formatCoords,
+  invalidAxes,
   MAX_XZ,
   MAX_Y,
   MIN_XZ,
@@ -103,6 +104,17 @@ export default function App({ lang, ui, common }: AppProps) {
     ? comparePortalDistance(baseCompareCoords, toCoords(compareForm), compareDim)
     : null;
 
+  const inputErrorId = useId();
+  const compareErrorId = useId();
+  const badInput = conversion.ok ? [] : invalidAxes(toCoords(inputForm), conversion.error);
+  const badCompare =
+    distanceResult && !distanceResult.ok ? invalidAxes(toCoords(compareForm), distanceResult.error) : [];
+  const errorProps = (bad: boolean, id: string) =>
+    bad ? { 'aria-invalid': true, 'aria-describedby': id } : {};
+  const inputError = (axis: keyof Coords) => errorProps(badInput.includes(axis), inputErrorId);
+  const compareInputError = (axis: keyof Coords) =>
+    errorProps(badCompare.includes(axis), compareErrorId);
+
   const formatDist = (val: number) =>
     formatNumber(lang, val, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -183,6 +195,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={MAX_XZ}
                 step="any"
                 value={inputForm.x}
+                {...inputError('x')}
                 onChange={(e) => setInputForm((prev) => ({ ...prev, x: e.target.value }))}
               />
             </label>
@@ -194,6 +207,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 max={MAX_Y}
                 step="any"
                 value={inputForm.y}
+                {...inputError('y')}
                 onChange={(e) => setInputForm((prev) => ({ ...prev, y: e.target.value }))}
               />
             </label>
@@ -207,6 +221,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_XZ}
               step="any"
               value={inputForm.z}
+              {...inputError('z')}
               onChange={(e) => setInputForm((prev) => ({ ...prev, z: e.target.value }))}
             />
           </label>
@@ -230,7 +245,9 @@ export default function App({ lang, ui, common }: AppProps) {
           <h2>{ui.resultSection}</h2>
 
           {!conversion.ok ? (
-            <p role="alert">{errorMessage(conversion.error, ui)}</p>
+            <p id={inputErrorId} role="alert">
+              {errorMessage(conversion.error, ui)}
+            </p>
           ) : (
             <div className="stack" aria-live="polite">
               <div className="stack">
@@ -321,6 +338,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_XZ}
               step="any"
               value={compareForm.x}
+              {...compareInputError('x')}
               onChange={(e) => setCompareForm((prev) => ({ ...prev, x: e.target.value }))}
             />
           </label>
@@ -332,6 +350,7 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_Y}
               step="any"
               value={compareForm.y}
+              {...compareInputError('y')}
               onChange={(e) => setCompareForm((prev) => ({ ...prev, y: e.target.value }))}
             />
           </label>
@@ -345,6 +364,7 @@ export default function App({ lang, ui, common }: AppProps) {
             max={MAX_XZ}
             step="any"
             value={compareForm.z}
+            {...compareInputError('z')}
             onChange={(e) => setCompareForm((prev) => ({ ...prev, z: e.target.value }))}
           />
         </label>
@@ -352,7 +372,9 @@ export default function App({ lang, ui, common }: AppProps) {
         {!conversion.ok ? (
           <p role="alert">{errorMessage(conversion.error, ui)}</p>
         ) : distanceResult && !distanceResult.ok ? (
-          <p role="alert">{errorMessage(distanceResult.error, ui)}</p>
+          <p id={compareErrorId} role="alert">
+            {errorMessage(distanceResult.error, ui)}
+          </p>
         ) : distanceResult && distanceResult.ok ? (
           <div className="stack" aria-live="polite">
             <div className="panel stack" role={distanceResult.value.conflict ? 'alert' : 'status'}>

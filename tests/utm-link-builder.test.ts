@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   buildUtmUrl,
@@ -7,10 +8,12 @@ import {
   createPresetRows,
   DEFAULT_INPUT,
   DEFAULT_OPTIONS,
+  errorField,
   escapeCsvField,
   exportBulkCsv,
   getPreset,
   MAX_BULK_ROWS,
+  MAX_LABEL_LENGTH,
   MAX_PARAM_LENGTH,
   MAX_URL_LENGTH,
   normalizeUtmValue,
@@ -340,5 +343,32 @@ describe('utm-link-builder pure logic', () => {
       res.url,
       'https://example.com/?x=1&?utm_source=2&utm_source=newsletter&utm_medium=email&utm_campaign=spring_launch',
     );
+  });
+});
+
+describe('utm-link-builder edge cases', () => {
+  it('does not split a surrogate pair when truncating a bulk row label', () => {
+    const res = createBulkRow('r-emoji', `${'a'.repeat(MAX_LABEL_LENGTH - 1)}😀`, DEFAULT_INPUT);
+    assert.equal(res.ok, true);
+    if (!res.ok) return;
+
+    assert.equal(res.row.label, 'a'.repeat(MAX_LABEL_LENGTH - 1));
+  });
+
+  it('names the input that an error belongs to, so it can be marked invalid', () => {
+    for (const code of ['EMPTY_URL', 'URL_TOO_LONG', 'INVALID_PROTOCOL', 'INVALID_URL'] as const) {
+      assert.equal(errorField(code), 'baseUrl', code);
+    }
+    assert.equal(errorField('MISSING_SOURCE'), 'source');
+    assert.equal(errorField('MISSING_MEDIUM'), 'medium');
+    assert.equal(errorField('MISSING_CAMPAIGN'), 'campaign');
+    assert.equal(errorField('PARAM_TOO_LONG'), null);
+    assert.equal(errorField('TOO_MANY_ROWS'), null);
+
+    const app = readFileSync(new URL('../src/apps/utm-link-builder/App.tsx', import.meta.url), 'utf8');
+    for (const field of ['baseUrl', 'source', 'medium', 'campaign']) {
+      assert.ok(app.includes(`{...invalidProps('${field}')}`), `${field} input is not linked`);
+    }
+    assert.match(app, /<p id=\{errorId\} role="alert">/);
   });
 });
