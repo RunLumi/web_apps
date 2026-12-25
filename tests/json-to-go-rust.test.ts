@@ -374,4 +374,75 @@ describe('json-to-go-rust codegen', () => {
       'type Root struct {\n\tUserName  string `json:"user_name"`\n\tFirstName string `json:"first-name"`\n\tXY        int64  `json:"x.y"`\n\tNaVe      bool   `json:"naïve"`\n}',
     );
   });
+
+  it('aligns an inline nested struct without widening the fields around it', () => {
+    const res = generateCode('{"ok":1,"nested":{"plain":"y","deeper_key":2},"x":true,"id":3}', {
+      target: 'go',
+      rootName: 'Root',
+      omitEmpty: false,
+      useAny: false,
+      inlineNested: true,
+    });
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(
+      res.code,
+      [
+        'type Root struct {',
+        '\tOk     int64 `json:"ok"`',
+        '\tNested struct {',
+        '\t\tPlain     string `json:"plain"`',
+        '\t\tDeeperKey int64  `json:"deeper_key"`',
+        '\t} `json:"nested"`',
+        '\tX  bool  `json:"x"`',
+        '\tID int64 `json:"id"`',
+        '}',
+      ].join('\n'),
+    );
+  });
+
+  it('aligns an inline array of structs and keeps its closing tag after one space', () => {
+    const res = generateCode('{"items":[{"id":1,"label":"a"}],"total":2}', {
+      target: 'go',
+      rootName: 'Root',
+      omitEmpty: false,
+      useAny: false,
+      inlineNested: true,
+    });
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(
+      res.code,
+      [
+        'type Root struct {',
+        '\tItems []struct {',
+        '\t\tID    int64  `json:"id"`',
+        '\t\tLabel string `json:"label"`',
+        '\t} `json:"items"`',
+        '\tTotal int64 `json:"total"`',
+        '}',
+      ].join('\n'),
+    );
+  });
+
+  it('aligns an unmapped inline struct after its comment without padding its neighbors', () => {
+    const res = generateCode('{"a,b":{"x":1},"c":2}', {
+      target: 'go',
+      rootName: 'Root',
+      omitEmpty: false,
+      useAny: false,
+      inlineNested: true,
+    });
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(
+      res.code,
+      [
+        'type Root struct {',
+        '\t// Not mapped: JSON key "a,b" contains a comma, which ends the name in a Go json tag; json:"-" skips this field.',
+        '\tAB struct {',
+        '\t\tX int64 `json:"x"`',
+        '\t} `json:"-"`',
+        '\tC int64 `json:"c"`',
+        '}',
+      ].join('\n'),
+    );
+  });
 });

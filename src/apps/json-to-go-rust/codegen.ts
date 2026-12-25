@@ -420,6 +420,11 @@ function quoteForGoComment(key: string): string {
 // One Go struct field line. `note` is a comment line written above the field, or null.
 type GoFieldRow = { fieldName: string; typeStr: string; tag: string; note: string | null };
 
+// Only an inline struct or array of structs makes a type span lines; such a field has no type column.
+function isMultiLine(typeStr: string): boolean {
+  return typeStr.includes('\n');
+}
+
 function isPlainObject(value: JsonValue): value is JsonObject {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -710,26 +715,33 @@ function renderGo(
       return { fieldName, typeStr, tag: `\`json:"${tagValue}"\``, note: null };
     });
 
-    // A comment line ends the run of fields whose columns are aligned together, as in gofmt output.
+    // gofmt aligns the names and types of consecutive fields, and a comment line ends that alignment.
+    // A field whose type spans lines (an inline struct) has no type column, so its type is not padded,
+    // and the field after it starts a new alignment group: the group ends with that field.
     const lines: string[] = [];
-    let run: GoFieldRow[] = [];
-    const flushRun = (): void => {
-      if (run.length === 0) return;
-      const maxName = Math.max(...run.map((r) => r.fieldName.length));
-      const maxType = Math.max(...run.map((r) => r.typeStr.length));
-      for (const r of run) {
-        lines.push(`${indent}\t${r.fieldName.padEnd(maxName)} ${r.typeStr.padEnd(maxType)} ${r.tag}`);
+    let group: GoFieldRow[] = [];
+    const flushGroup = (): void => {
+      if (group.length === 0) return;
+      const single = group.filter((r) => !isMultiLine(r.typeStr));
+      const maxName = Math.max(...group.map((r) => r.fieldName.length));
+      const maxType = Math.max(0, ...single.map((r) => r.typeStr.length));
+      for (const r of group) {
+        const type = isMultiLine(r.typeStr) ? r.typeStr : r.typeStr.padEnd(maxType);
+        lines.push(`${indent}\t${r.fieldName.padEnd(maxName)} ${type} ${r.tag}`);
       }
-      run = [];
+      group = [];
     };
     for (const r of rows) {
       if (r.note !== null) {
-        flushRun();
+        flushGroup();
         lines.push(`${indent}\t${r.note}`);
       }
-      run.push(r);
+      group.push(r);
+      if (isMultiLine(r.typeStr)) {
+        flushGroup();
+      }
     }
-    flushRun();
+    flushGroup();
     return `{\n${lines.join('\n')}\n${indent}}`;
   };
 
