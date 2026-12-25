@@ -8,6 +8,7 @@ import {
   escapeRegex,
   formatRules,
   generateRedirects,
+  type GenerateOptions,
   type StatusCode,
 } from '../src/apps/redirect-rule-generator/redirects.ts';
 
@@ -429,4 +430,87 @@ test('rejects a www host typed without a scheme instead of turning it into a pat
     ['invalid-source', 'invalid-destination'],
   );
   assert.equal(res.data.output, '/www.html /www 301\n/wwwroot /w 301');
+});
+
+function outputFor(input: string, options: GenerateOptions): string {
+  const res = generateRedirects(input, options);
+  assert.equal(res.ok, true);
+  return res.ok ? res.data.output : '';
+}
+
+test('plain destinations keep the same query handling on Nginx and Apache', () => {
+  assert.equal(
+    outputFor('/old -> /new', { platform: 'nginx', defaultStatus: 301, preserveQuery: true }),
+    'location = /old { return 301 /new$is_args$args; }',
+  );
+  assert.equal(
+    outputFor('/old -> /new', { platform: 'nginx', defaultStatus: 301, preserveQuery: false }),
+    'location = /old { return 301 /new; }',
+  );
+  assert.equal(
+    outputFor('/old -> /new', { platform: 'htaccess', defaultStatus: 301, preserveQuery: true }),
+    'RewriteEngine On\n\nRewriteRule ^old$ /new [R=301,L,QSA]',
+  );
+  assert.equal(
+    outputFor('/old -> /new', { platform: 'htaccess', defaultStatus: 301, preserveQuery: false }),
+    'RewriteEngine On\n\nRewriteRule ^old$ /new [R=301,L]',
+  );
+});
+
+test('keeps a destination fragment last: Nginx puts the query before it and Apache adds NE', () => {
+  const keep = { defaultStatus: 301, preserveQuery: true } as const;
+  const drop = { defaultStatus: 301, preserveQuery: false } as const;
+
+  assert.equal(
+    outputFor('/old -> /new#top', { platform: 'nginx', ...keep }),
+    'location = /old { return 301 /new$is_args$args#top; }',
+  );
+  assert.equal(
+    outputFor('/old -> /new#top', { platform: 'nginx', ...drop }),
+    'location = /old { return 301 /new#top; }',
+  );
+  // A '?' after the '#' belongs to the fragment, so the query still goes before the '#'.
+  assert.equal(
+    outputFor('/old -> /new#a?b', { platform: 'nginx', ...keep }),
+    'location = /old { return 301 /new$is_args$args#a?b; }',
+  );
+  // Wildcard 301 and 302 rules with a fragment use return, because rewrite would append the
+  // query after the fragment.
+  assert.equal(
+    outputFor('/old -> /new#top', { platform: 'nginx', wildcardTrailingSlash: true, ...keep }),
+    'location ~ ^/old/?$ { return 301 /new$is_args$args#top; }',
+  );
+  assert.equal(
+    outputFor('/old -> /new#top 302', { platform: 'nginx', wildcardTrailingSlash: true, ...keep }),
+    'location ~ ^/old/?$ { return 302 /new$is_args$args#top; }',
+  );
+  assert.equal(
+    outputFor('/old -> /new#top', { platform: 'htaccess', ...keep }),
+    'RewriteEngine On\n\nRewriteRule ^old$ /new#top [R=301,L,QSA,NE]',
+  );
+  assert.equal(
+    outputFor('/old -> /new#top', { platform: 'htaccess', ...drop }),
+    'RewriteEngine On\n\nRewriteRule ^old$ /new#top [R=301,L,NE]',
+  );
+});
+
+test('keeps a destination query as written on Nginx and sets QSA on Apache', () => {
+  const keep = { defaultStatus: 301, preserveQuery: true } as const;
+
+  assert.equal(
+    outputFor('/old -> /new?ref=1', { platform: 'nginx', ...keep }),
+    'location = /old { return 301 /new?ref=1; }',
+  );
+  assert.equal(
+    outputFor('/old -> /new?ref=1#top', { platform: 'nginx', ...keep }),
+    'location = /old { return 301 /new?ref=1#top; }',
+  );
+  assert.equal(
+    outputFor('/old -> /new?ref=1', { platform: 'htaccess', ...keep }),
+    'RewriteEngine On\n\nRewriteRule ^old$ /new?ref=1 [R=301,L,QSA]',
+  );
+  assert.equal(
+    outputFor('/old -> /new?ref=1#top', { platform: 'htaccess', ...keep }),
+    'RewriteEngine On\n\nRewriteRule ^old$ /new?ref=1#top [R=301,L,QSA,NE]',
+  );
 });
