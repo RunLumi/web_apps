@@ -20,7 +20,9 @@ export type CityPreset = {
   id: CityPresetId;
   latitude: number;
   longitude: number;
+  /** Standard time, used when the date is not usable. */
   utcOffset: number;
+  timeZone: string;
 };
 
 export type SunInput = {
@@ -109,13 +111,13 @@ export const DEFAULT_LONGITUDE = -74.006;
 export const DEFAULT_UTC_OFFSET = -4;
 
 export const CITY_PRESETS: readonly CityPreset[] = [
-  { id: 'new-york', latitude: 40.7128, longitude: -74.006, utcOffset: -5 },
-  { id: 'london', latitude: 51.5074, longitude: -0.1278, utcOffset: 0 },
-  { id: 'tokyo', latitude: 35.6762, longitude: 139.6503, utcOffset: 9 },
-  { id: 'ho-chi-minh-city', latitude: 10.8231, longitude: 106.6297, utcOffset: 7 },
-  { id: 'sydney', latitude: -33.8688, longitude: 151.2093, utcOffset: 10 },
-  { id: 'paris', latitude: 48.8566, longitude: 2.3522, utcOffset: 1 },
-  { id: 'san-francisco', latitude: 37.7749, longitude: -122.4194, utcOffset: -8 },
+  { id: 'new-york', latitude: 40.7128, longitude: -74.006, utcOffset: -5, timeZone: 'America/New_York' },
+  { id: 'london', latitude: 51.5074, longitude: -0.1278, utcOffset: 0, timeZone: 'Europe/London' },
+  { id: 'tokyo', latitude: 35.6762, longitude: 139.6503, utcOffset: 9, timeZone: 'Asia/Tokyo' },
+  { id: 'ho-chi-minh-city', latitude: 10.8231, longitude: 106.6297, utcOffset: 7, timeZone: 'Asia/Ho_Chi_Minh' },
+  { id: 'sydney', latitude: -33.8688, longitude: 151.2093, utcOffset: 10, timeZone: 'Australia/Sydney' },
+  { id: 'paris', latitude: 48.8566, longitude: 2.3522, utcOffset: 1, timeZone: 'Europe/Paris' },
+  { id: 'san-francisco', latitude: 37.7749, longitude: -122.4194, utcOffset: -8, timeZone: 'America/Los_Angeles' },
 ];
 
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -174,6 +176,29 @@ export function parseIsoDate(
   }
 
   return { ok: true, year, month, day };
+}
+
+/** UTC offset in hours that a preset city observes on a calendar date. */
+export function presetUtcOffset(preset: CityPreset, date: string): number {
+  const parsed = parseIsoDate(date);
+  if (!parsed.ok) return preset.utcOffset;
+  // 12:00 UTC is after that day's clock change in every preset city.
+  const noonUtc = Date.UTC(parsed.year, parsed.month - 1, parsed.day, 12);
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: preset.timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    second: 'numeric',
+  }).formatToParts(noonUtc);
+  const get = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find((p) => p.type === type)?.value);
+  const local = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
+  // Old dates use local mean time with seconds; keep whole minutes.
+  const minutes = Math.round((local - noonUtc) / 60_000);
+  return Math.round((minutes / 60) * 10_000) / 10_000;
 }
 
 /**
@@ -445,17 +470,25 @@ export function calculateSunDay(input: SunInput): SunCalcResult {
     noonMinutes,
   );
 
+  // Around the start and end of a polar season only one of the two events happens,
+  // so each half of the day is measured on its own.
+  const halfDayMinutes = (outcome: ThresholdOutcome, sign: 1 | -1) =>
+    outcome.kind === 'cross'
+      ? sign * (outcome.minutes - noonMinutes)
+      : outcome.kind === 'always_above'
+        ? 720
+        : 0;
   let status: DayStatus = 'normal';
-  let dayLengthMinutes = 0;
-  if (sunriseOut.kind === 'always_above' || sunsetOut.kind === 'always_above') {
+  if (sunriseOut.kind === 'always_above' && sunsetOut.kind === 'always_above') {
     status = 'polar_day';
-    dayLengthMinutes = 1440;
-  } else if (sunriseOut.kind === 'always_below' || sunsetOut.kind === 'always_below') {
+  } else if (sunriseOut.kind === 'always_below' && sunsetOut.kind === 'always_below') {
     status = 'polar_night';
-    dayLengthMinutes = 0;
-  } else if (sunriseOut.kind === 'cross' && sunsetOut.kind === 'cross') {
-    dayLengthMinutes = clamp(sunsetOut.minutes - sunriseOut.minutes, 0, 1440);
   }
+  const dayLengthMinutes = clamp(
+    halfDayMinutes(sunriseOut, -1) + halfDayMinutes(sunsetOut, 1),
+    0,
+    1440,
+  );
 
   const astroDawn = crossingToEvent(
     findThresholdCrossing(year, month, day, latitude, longitude, utcOffsetHours, ALT_ASTRONOMICAL, 'rising', noonMinutes),

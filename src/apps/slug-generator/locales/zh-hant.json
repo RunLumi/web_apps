@@ -1,0 +1,64 @@
+{
+  "name": "批次網址代稱（URL Slug）產生器",
+  "title": "批次 URL Slug 產生器：多語字母轉換、重複自動編號",
+  "summary": "把標題清單批次轉成簡潔、利於 SEO 的網址代稱（Slug），在瀏覽器中轉換越南文、德文、波蘭文與北歐字母；中文字保留原樣，不轉拼音。",
+  "description": "批次把文章標題、商品名稱或分類轉成可安全用於網址的 Slug：移除重音符號、轉換 đ/ß/ł/ø/æ/œ、移除英文停用詞、智慧截斷、重複項目編號，可匯出 CSV 或 Markdown。中文字會保留，不轉拼音。",
+  "keywords": "url slug 產生器 網址代稱 批次產生 永久連結 固定網址 seo 中文網址 越南文 德文 波蘭文 重複編號 csv markdown",
+  "steps": [
+    "在輸入框貼上標題或片語，每行一個（上限 500 KB），也可以載入內建範例。",
+    "選擇單字分隔符號，視需要設定長度上限、路徑前綴或後綴，並切換小寫、展開 &、停用詞、數字與重複編號等選項。",
+    "在 Slug、CSV、Markdown 輸出分頁之間切換，檢查對照表，再複製或下載結果。"
+  ],
+  "example": "使用預設選項（連字號分隔、小寫、展開 &）時，「Hướng dẫn tối ưu SEO 2026」會變成「huong-dan-toi-uu-seo-2026」（25 個字元）。重複的行，例如出現兩次的「Tips & Tricks for Fast Web Apps」，會分別變成「tips-and-tricks-for-fast-web-apps」和「tips-and-tricks-for-fast-web-apps-2」。",
+  "faqs": [
+    {
+      "q": "中文、越南文、德文、波蘭文和北歐字元會怎麼轉換？",
+      "a": "中文字會原樣保留在 Slug 中，不會轉成拼音或注音；空格和標點符號（含全形標點）會換成分隔符號，中間沒有空格或標點的連續中文字則維持為一段。內建對照表會先把特定字母轉成拉丁基本字母：越南文 đ/Đ 轉為 d，德文 ß 轉為 ss，波蘭文 ł 轉為 l，北歐字母 ø/æ/å 轉為 o/ae/a，法文 œ 轉為 oe。接著用 Unicode NFD 正規化，把 é 等其他帶重音的字母拆成基本字母與組合符號，再移除這些符號。"
+    },
+    {
+      "q": "設定長度上限時，重複的 Slug 如何處理？",
+      "a": "兩行產生相同的 Slug 時，工具會加上目前的分隔符號和遞增數字（-2、-3，依此類推）。如果有設定長度上限，會先縮短原本的 Slug 再加上數字，讓含數字的 Slug 不超過上限。這個上限只計算 Slug 本身：路徑前綴和後綴會加在上限之外，因此完整路徑可能比上限長。"
+    },
+    {
+      "q": "我輸入的文字會傳出瀏覽器嗎？",
+      "a": "不會。你的文字不會透過網路傳送、不會被儲存，也不會加到頁面網址中。字母轉換、重複編號，以及 CSV 或 Markdown 格式化，都在瀏覽器的記憶體中完成。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "標題或片語（每行一個）",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "placeholder": "每行貼上一個標題…",
+    "separatorLabel": "單字分隔符號",
+    "separatorHyphen": "連字號（-）",
+    "separatorUnderscore": "底線（_）",
+    "separatorDot": "句點（.）",
+    "maxLengthLabel": "Slug 長度上限（不含前綴與後綴，0 = 不限）",
+    "prefixLabel": "路徑前綴（選填）",
+    "prefixPlaceholder": "/blog/",
+    "suffixLabel": "路徑後綴（選填）",
+    "suffixPlaceholder": ".html",
+    "lowercaseLabel": "轉換為小寫",
+    "expandAmpersandLabel": "將 & 展開為「and」",
+    "removeStopWordsLabel": "移除英文停用詞",
+    "stripNumbersLabel": "移除數字",
+    "smartTrimLabel": "依單字邊界智慧截斷",
+    "deduplicateLabel": "為重複項目編號（-2、-3）",
+    "resetOptions": "重設選項",
+    "outputHeading": "產生的 Slug",
+    "tabSlugs": "Slug 清單",
+    "tabCsv": "CSV",
+    "tabMarkdown": "Markdown",
+    "statTotal": "Slug 數",
+    "statDuplicates": "重複項目",
+    "statAvgLength": "平均長度",
+    "emptyPrompt": "輸入一行或多行文字，即可產生 URL Slug。",
+    "errorTooLarge": "輸入內容超過 500 KB 上限。請刪除部分行後再試一次。",
+    "tableHeading": "原文與 Slug 對照表",
+    "colOriginal": "原文",
+    "colSlug": "Slug",
+    "colLength": "長度",
+    "duplicateBadge": "重複",
+    "emptySlug": "（空白）"
+  }
+}

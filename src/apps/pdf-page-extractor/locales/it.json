@@ -1,0 +1,73 @@
+{
+  "name": "Estrarre pagine da un PDF",
+  "title": "Estrarre pagine da PDF online senza caricare il file",
+  "summary": "Scegli singole pagine o intervalli da qualsiasi PDF e scarica un nuovo PDF direttamente dal browser.",
+  "description": "Estrai pagine o intervalli da un PDF nel browser, senza caricarlo. Pagine pari, dispari, tutte, ordine inverso, niente duplicati e pulsanti pagina.",
+  "keywords": "estrarre pagine pdf separare le pagine di un pdf dividere pdf per intervalli pagine pari dispari estrattore pdf privato",
+  "steps": [
+    "Scegli o trascina un file PDF per aprirlo nel browser e vedere quante pagine contiene.",
+    "Digita una selezione come 1, 3-5, 8 (oppure odd, even, all) o fai clic sui pulsanti pagina per selezionarle o deselezionarle.",
+    "Controlla l'ordine di uscita e il nome del file, poi estrai e scarica il nuovo PDF."
+  ],
+  "example": "In un PDF di 10 pagine chiamato report.pdf, digitando 1, 3-5, 8 si selezionano 5 pagine (1, 3, 4, 5 e 8) e si scarica report-pages-1-3-5-8.pdf.",
+  "faqs": [
+    {
+      "q": "Il mio PDF viene caricato su un server?",
+      "a": "No. Il file viene letto, analizzato e ricostruito nel tuo browser usando la memoria locale. Il PDF e le pagine scelte non vengono mai inviati né salvati, e chiudendo la scheda vengono cancellati."
+    },
+    {
+      "q": "Posso estrarre pagine da un PDF protetto da password?",
+      "a": "Questo strumento non può estrarre pagine da PDF crittografati o protetti da password. Rimuovi prima la password nel tuo lettore PDF, poi apri qui la copia sbloccata."
+    },
+    {
+      "q": "Quale sintassi per gli intervalli di pagine è supportata?",
+      "a": "Separa le selezioni con virgole o punti e virgola. Usa numeri singoli (8), intervalli crescenti (3-5), intervalli inversi (5-3 se si mantiene l'ordine) o le parole chiave all, odd, even, first e last."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "File PDF di origine",
+    "dropHint": "Trascina qui un file PDF o scegline uno dal tuo dispositivo. Il file non lascia mai il browser.",
+    "chooseFile": "Scegli file PDF",
+    "removeFile": "Rimuovi file",
+    "readingPdf": "Lettura delle pagine del PDF…",
+    "largeFileWarning": "Questo PDF supera i 50 MB. L'elaborazione avviene nel browser e può richiedere più memoria.",
+    "pageRangeLabel": "Pagine da estrarre",
+    "pageRangePlaceholder": "es. 1, 3-5, 8 oppure odd",
+    "quickSelectLabel": "Selezione rapida",
+    "quickAll": "Tutte",
+    "quickOdd": "Dispari",
+    "quickEven": "Pari",
+    "quickFirst": "Prima pagina",
+    "quickLast": "Ultima pagina",
+    "preserveOrder": "Mantieni l'ordine digitato",
+    "removeDuplicates": "Rimuovi pagine duplicate",
+    "pageChipsLabel": "Fai clic sulle pagine per selezionarle o deselezionarle",
+    "chipCapNote": "Sono mostrati i pulsanti per le prime {limit} di {total} pagine. Per le successive usa la casella sopra.",
+    "previewTitle": "Anteprima dell'estrazione",
+    "emptyState": "Apri un PDF per vedere il numero totale di pagine, sceglierle con i pulsanti o gli intervalli e scaricare un nuovo PDF.",
+    "statSourcePages": "Pagine di origine",
+    "statSelectedPages": "Pagine selezionate",
+    "compactRangeLabel": "Intervallo compatto",
+    "outputOrderLabel": "Ordine delle pagine in uscita",
+    "outputFilenameLabel": "Nome del file di uscita",
+    "morePagesNote": "+{count} altre pagine",
+    "extractAndDownload": "Estrai e scarica PDF",
+    "extracting": "Estrazione del PDF…",
+    "extractedSuccess": "Pagine estratte: {count}, nel file {filename}.",
+    "privacyNote": "Il PDF viene elaborato nel browser e non viene mai caricato su un server.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Scegli un file .pdf valido.",
+    "errorEncrypted": "Questo PDF è crittografato o protetto da password. Sbloccalo in un lettore PDF prima di estrarre le pagine.",
+    "errorCorrupt": "Impossibile leggere questo PDF. Il file potrebbe essere danneggiato o non supportato.",
+    "errorPdfFailed": "Si è verificato un errore durante l'elaborazione del PDF. Prova con un altro file.",
+    "errorRangeEmpty": "Inserisci almeno un numero di pagina, un intervallo (come 3-5) o una parola chiave (all, odd, even).",
+    "errorRangeSyntax": "Selezione non valida vicino a \"{token}\". Usa numeri, intervalli (3-5) o parole chiave (all, odd, even, first, last).",
+    "errorRangeStraySeparator": "Togli la virgola o il punto e virgola in più: c'è una voce vuota.",
+    "errorRangeOutOfRange": "La pagina {page} è fuori intervallo. Inserisci valori da 1 a {total}.",
+    "errorRangeNoPages": "Questa selezione non corrisponde a nessuna pagina del PDF.",
+    "errorRangeTooMany": "La selezione supera il limite di {max} pagine in uscita.",
+    "pageChipAria": "Pagina {page}"
+  }
+}

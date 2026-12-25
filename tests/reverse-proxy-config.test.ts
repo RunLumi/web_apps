@@ -4,9 +4,11 @@ import {
   DEFAULT_CONFIG,
   MAX_EXTRA_ROUTES,
   PRESETS,
+  extraRouteErrorInput,
   generateProxyConfig,
   type ProxyConfigInput,
 } from '../src/apps/reverse-proxy-config/proxy.ts';
+import en from '../src/apps/reverse-proxy-config/locales/en.json' with { type: 'json' };
 
 function makeConfig(overrides: Partial<ProxyConfigInput> = {}): ProxyConfigInput {
   return {
@@ -301,5 +303,26 @@ describe('reverse-proxy-config generator', () => {
     );
     assert.equal(tooMany.ok, false);
     if (!tooMany.ok) assert.equal(tooMany.error.code, 'extra-limit');
+  });
+
+  it('rejects injection in extra routes and blames only the offending input', () => {
+    const cases = [
+      { path: '/ws/ {', upstream: 'http://127.0.0.1:8080', input: 'path' },
+      { path: '/ws/\n}', upstream: 'http://127.0.0.1:8080', input: 'path' },
+      { path: '/', upstream: 'http://127.0.0.1:8080', input: 'path' },
+      { path: '/ws/', upstream: 'http://127.0.0.1:8080;}', input: 'upstream' },
+      { path: '/ws/', upstream: 'http://127.0.0.1:70000', input: 'upstream' },
+      { path: '/ws/', upstream: '', input: 'upstream' },
+    ];
+    for (const { path, upstream, input } of cases) {
+      const res = generateProxyConfig(makeConfig({ extraRoutes: [{ id: '1', path, upstream }] }), 'nginx');
+      assert.equal(res.ok, false, JSON.stringify({ path, upstream }));
+      if (!res.ok) assert.equal(extraRouteErrorInput(res.error.code), input, res.error.code);
+    }
+  });
+
+  it('does not claim that nothing is stored', () => {
+    assert.doesNotMatch(en.ui.privacyNote, /nothing is (uploaded or )?stored/i);
+    assert.match(en.ui.privacyNote, /what you type is never sent or stored/i);
   });
 });

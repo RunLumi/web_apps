@@ -7,6 +7,7 @@ import {
   escapeCsvCell,
   type CsvLabels,
 } from '../src/apps/freelance-rate-calculator/rate.ts';
+import { csvLayoutFor } from '../src/lib/i18n/format.ts';
 
 function assertClose(actual: number, expected: number, tolerance = 0.01) {
   assert.ok(
@@ -262,4 +263,39 @@ test('RFC-4180 CSV escaping and full export format', () => {
   assert.ok(lines.includes('"Hourly, ""min"" rate",122.32'));
   assert.ok(lines.includes('Annual gross,146300.00'));
   assert.ok(lines.some((line) => line.startsWith('65%,1196.0,149.50,26.0,122.32,978.60')));
+});
+
+test('exact break-even revenue is not reported as a net loss by float noise', () => {
+  // 4.4 x 2,000 h = 8,800 gross; 8,800 / 1.1 = 8,000 expenses, but floats give -9e-13.
+  const res = calculateFreelanceRate({
+    ...DEFAULT_INPUT,
+    mode: 'rate-to-income',
+    inputRate: 4.4,
+    workingWeeks: 50,
+    billablePct: 100,
+  });
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+
+  assert.equal(res.data.isNetLoss, false);
+  assert.ok(Object.is(res.data.annualNetTakeHome, 0));
+  assert.ok(buildRateCsv(res.data, sampleCsvLabels).includes('Annual net,0.00'));
+});
+
+test('CSV uses semicolons and decimal commas for locales that expect them', () => {
+  const res = calculateFreelanceRate(DEFAULT_INPUT);
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+
+  const csv = buildRateCsv(
+    res.data,
+    { ...sampleCsvLabels, hourlyRateRow: 'Hourly; min' },
+    csvLayoutFor('de'),
+  );
+  const lines = csv.split('\r\n');
+  assert.equal(lines[0], 'Metric;Value');
+  assert.ok(lines.includes('"Hourly; min";122,32'));
+  assert.ok(lines.includes('Annual gross;146300,00'));
+  assert.ok(lines.some((line) => line.startsWith('65%;1196,0;149,50;26,0;122,32;978,60')));
+  assert.ok(buildRateCsv(res.data, sampleCsvLabels, csvLayoutFor('ja')).includes('146300.00'));
 });

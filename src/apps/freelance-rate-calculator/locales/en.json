@@ -1,8 +1,8 @@
 {
   "name": "Freelance rate calculator",
-  "title": "Freelance day-rate & billable-hour calculator with utilization matrix",
+  "title": "Freelance day-rate & billable-hour calculator",
   "summary": "Calculate your minimum freelance hourly rate, day rate, and monthly retainer from target take-home pay—or reverse-calculate net income from any rate across billable utilization levels.",
-  "description": "Free browser-based freelance pricing calculator. Account for self-employment tax reserves, business overhead, profit buffer, vacation weeks, and non-billable time, compare 50%–85% utilization rates, and export a CSV breakdown.",
+  "description": "Calculate a freelance day rate and hourly rate in your browser: tax reserves, overhead, profit, time off, utilization from 50% to 85%, and CSV export.",
   "keywords": "freelance rate calculator day rate billable hours consulting hourly rate retainer utilization self-employment tax pricing",
   "steps": [
     "Choose your mode: calculate the minimum rate needed for a target net annual income, or switch to Rate → Income to see what a chosen hourly or day rate yields.",

@@ -8,6 +8,7 @@ import {
   PRESETS,
   PROXY_TIMEOUTS,
   UPLOAD_SIZES,
+  extraRouteErrorInput,
   generateProxyConfig,
   type ExtraRoute,
   type PresetId,
@@ -324,10 +325,12 @@ export default function App({ ui, common }: AppProps) {
           ) : (
             <div className="stack">
               {config.extraRoutes.map((route, idx) => {
-                const routeInvalid =
+                const invalidInput =
                   !result.ok &&
                   result.error.field === 'extraRoutes' &&
-                  result.error.routeIndex === idx;
+                  result.error.routeIndex === idx
+                    ? extraRouteErrorInput(result.error.code)
+                    : null;
                 return (
                   <div className="panel stack" key={route.id}>
                     <div className="pair">
@@ -340,7 +343,7 @@ export default function App({ ui, common }: AppProps) {
                           spellCheck={false}
                           placeholder={ui.routePathPlaceholder}
                           value={route.path}
-                          aria-invalid={routeInvalid}
+                          aria-invalid={invalidInput === 'path'}
                           onChange={(e) => updateExtraRoute(route.id, 'path', e.target.value)}
                         />
                       </label>
@@ -353,7 +356,7 @@ export default function App({ ui, common }: AppProps) {
                           spellCheck={false}
                           placeholder={ui.routeUpstreamPlaceholder}
                           value={route.upstream}
-                          aria-invalid={routeInvalid}
+                          aria-invalid={invalidInput === 'upstream'}
                           onChange={(e) => updateExtraRoute(route.id, 'upstream', e.target.value)}
                         />
                       </label>

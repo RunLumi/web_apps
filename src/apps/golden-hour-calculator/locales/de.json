@@ -6,7 +6,7 @@
   "keywords": "goldene stunde rechner blaue stunde uhrzeit sonnenaufgang sonnenuntergang berechnen sonnenstand azimut sonnenhöhe sonnenhöchststand fotografie licht planen",
   "steps": [
     "Wähle eine der 7 Beispielstädte oder gib einen beliebigen Breitengrad (-90 bis 90) und Längengrad (-180 bis 180) in Dezimalgrad ein.",
-    "Wähle das Datum (JJJJ-MM-TT) und gib den lokalen UTC-Versatz in Stunden ein (-12 bis +14). Während der Sommerzeit musst du +1 Stunde addieren.",
+    "Wähle das Datum (JJJJ-MM-TT). Eine Beispielstadt setzt den UTC-Versatz für dieses Datum; bei eigenen Koordinaten gibst du den Versatz in Stunden ein (-12 bis +14), während der Sommerzeit inklusive der zusätzlichen +1 Stunde.",
     "Sieh dir das Diagramm der Sonnenhöhe, die Zeitfenster der goldenen und blauen Stunde, alle Dämmerungsphasen und die stündliche Azimut-Tabelle an und kopiere dann die Zusammenfassung."
   ],
   "example": "Für New York (40,7128° N, 74,0060° W) am 21.06.2026 bei UTC-4 (EDT) geht die Sonne um 05:25 auf und um 20:31 unter, der Tag dauert 15h 06m und der Sonnenhöchststand wird um 12:58 erreicht (72,72° Höhe, 180° Süden). Die blaue Stunde am Morgen dauert von 04:52 bis 05:05, die goldene Stunde am Morgen von 05:05 bis 06:06, die goldene Stunde am Abend von 19:49 bis 20:51 und die blaue Stunde am Abend von 20:51 bis 21:04.",
@@ -16,8 +16,8 @@
       "a": "Der Rechner verwendet die in der Fotografie übliche Konvention nach der Sonnenhöhe über oder unter dem Horizont: Die blaue Stunde reicht von -6° bis -4° (kühler, gleichmäßiger Dämmerungshimmel), die goldene Stunde von -4° bis +6° (warmes, flaches, gerichtetes Licht). Sonnenauf- und -untergang werden bei -0,833° angesetzt, um die Lichtbrechung der Atmosphäre und den scheinbaren Sonnenradius zu berücksichtigen."
     },
     {
-      "q": "Warum gebe ich den UTC-Versatz selbst ein, statt automatisch eine Zeitzone zu verwenden?",
-      "a": "Damit das Werkzeug weder nach deinem Standort fragen noch eine Zeitzone nachschlagen muss, gibst du den UTC-Versatz direkt als Zahl an (zum Beispiel -4 für New York in EDT, +7 für Ho-Chi-Minh-Stadt oder +5,5 für Indien). Die Beispielstädte laden den Standardversatz ohne Sommerzeit; addiere also +1 Stunde, wenn Sommerzeit gilt."
+      "q": "Warum brauchen eigene Koordinaten einen UTC-Versatz statt einer automatischen Zeitzone?",
+      "a": "Damit das Werkzeug nie nach deinem Standort fragen muss, gibst du für eigene Koordinaten den UTC-Versatz als Zahl an (zum Beispiel -4 für New York in EDT, +7 für Ho-Chi-Minh-Stadt oder +5,5 für Indien), bei Sommerzeit einschließlich der Zeitumstellung. Die Beispielstädte tragen ihn für das gewählte Datum samt Sommerzeit selbst ein, anhand der Zeitzonendaten in deinem Browser."
     },
     {
       "q": "Wie werden Polartag (Mitternachtssonne) und Polarnacht behandelt?",
@@ -40,7 +40,7 @@
     "latitudeHint": "Nord positiv, Süd negativ (-90 bis 90)",
     "longitudeLabel": "Längengrad (°)",
     "longitudeHint": "Ost positiv, West negativ (-180 bis 180)",
-    "dstNote": "Die Beispielstädte verwenden den UTC-Versatz ohne Sommerzeit. Addiere +1 Stunde, wenn an deinem Datum Sommerzeit gilt. Die Berechnung läuft in deinem Browser: keine Standortabfrage, und Datum und Koordinaten werden weder gesendet noch gespeichert.",
+    "dstNote": "Die Beispielstädte setzen den UTC-Versatz passend zu deinem Datum, Sommerzeit inbegriffen. Für andere Koordinaten gibst du ihn selbst ein. Die Berechnung läuft in deinem Browser: keine Standortabfrage, und Datum und Koordinaten werden weder gesendet noch gespeichert.",
     "resultHeading": "Sonnenzeiten & Lichtfenster",
     "statusPolarDay": "Polartag (Mitternachtssonne): Die Sonne bleibt den ganzen Tag über dem Horizont.",
     "statusPolarNight": "Polarnacht: Die Sonne bleibt den ganzen Tag unter dem Horizont.",

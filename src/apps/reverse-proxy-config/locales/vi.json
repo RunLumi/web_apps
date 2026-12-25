@@ -1,8 +1,8 @@
 {
   "name": "Trình tạo cấu hình Reverse Proxy Nginx & Caddy",
-  "title": "Tạo cấu hình Reverse Proxy Nginx & Caddy (HTTPS, WebSocket, HSTS)",
+  "title": "Tạo cấu hình reverse proxy Nginx & Caddy",
   "summary": "Tạo file cấu hình Nginx server block và Caddyfile sạch, chống chèn lệnh với HTTPS, WebSocket, security headers, nén dữ liệu và chuyển hướng www.",
-  "description": "Tạo nhanh cấu hình Nginx và Caddy v2 sẵn sàng triển khai ngay trên trình duyệt. Hỗ trợ cấu hình HTTPS/Certbot hoặc tự động cấp TLS, HSTS, WebSocket upgrade headers, giới hạn tải lên, timeout, nén gzip/zstd, định tuyến nhiều upstream, snippet giới hạn tốc độ và SPA fallback với kiểm tra đầu vào chặt chẽ.",
+  "description": "Tạo cấu hình Nginx và Caddy v2 ngay trên trình duyệt, với HTTPS hoặc TLS tự động, HSTS, WebSocket, giới hạn tải lên và timeout.",
   "keywords": "tao cau hinh nginx reverse proxy caddyfile ssl certbot websocket hsts cau hinh may chu devops",
   "steps": [
     "Chọn một mẫu có sẵn (Node.js API, Ứng dụng WebSocket, Static + /api Proxy hoặc HTTPS Production) hoặc tự nhập tên miền, upstream và tiền tố đường dẫn.",
@@ -17,7 +17,7 @@
     },
     {
       "q": "Vì sao Nginx cần header nâng cấp WebSocket còn Caddy thì không?",
-      "a": "Mặc định Nginx kết nối tới upstream bằng HTTP/1.0 và loại bỏ các header hop-by-hop, nên kết nối WebSocket sẽ bị lỗi nếu thiếu proxy_http_version 1.1, Upgrade $http_upgrade và Connection \"upgrade\". Caddy v2 đã tự động hỗ trợ nâng cấp WebSocket ngay trong reverse_proxy nên không cần khai báo thêm."
+      "a": "Nginx gửi yêu cầu tới upstream theo phiên bản HTTP đặt trong proxy_http_version và loại bỏ các header hop-by-hop, nên kết nối WebSocket sẽ bị lỗi nếu thiếu proxy_http_version 1.1, Upgrade $http_upgrade và Connection \"upgrade\". Caddy v2 đã tự động hỗ trợ nâng cấp WebSocket ngay trong reverse_proxy nên không cần khai báo thêm."
     },
     {
       "q": "Kiểm tra cú pháp và tải lại cấu hình như thế nào cho an toàn?",
@@ -70,7 +70,7 @@
     "redirectSummary": "Chuyển hướng chuẩn: {from} → {to}",
     "validateHintNginx": "Kiểm tra trước khi reload: sudo nginx -t && sudo systemctl reload nginx",
     "validateHintCaddy": "Kiểm tra trước khi reload: caddy validate --config Caddyfile && sudo systemctl reload caddy",
-    "privacyNote": "Chạy 100% cục bộ trên trình duyệt với cơ chế kiểm tra đầu vào nghiêm ngặt để chặn chèn ký tự xuống dòng hay lệnh cấu hình. Không gửi hay lưu trữ dữ liệu.",
+    "privacyNote": "Chạy 100% cục bộ trên trình duyệt với cơ chế kiểm tra đầu vào nghiêm ngặt để chặn chèn ký tự xuống dòng hay lệnh cấu hình. Những gì bạn nhập không bao giờ được gửi đi hay lưu lại.",
     "errDomainEmpty": "Vui lòng nhập tên miền, ví dụ: app.example.com.",
     "errDomainInvalid": "Tên miền không hợp lệ (ví dụ: app.example.com hoặc localhost), không kèm giao thức, cổng hay đường dẫn.",
     "errDomainInjection": "Tên miền chứa ký tự không được phép (khoảng trắng, xuống dòng hoặc ký tự điều khiển cấu hình như ; { } $ dấu nháy).",

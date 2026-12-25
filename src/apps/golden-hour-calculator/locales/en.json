@@ -6,7 +6,7 @@
   "keywords": "golden hour calculator blue hour times sunrise sunset calculator sun position azimuth elevation solar noon photography light planner",
   "steps": [
     "Choose one of the 7 city presets or enter any custom latitude (-90 to 90) and longitude (-180 to 180) in decimal degrees.",
-    "Pick your calendar date (YYYY-MM-DD) and enter the local UTC offset in hours (-12 to +14), remembering to add +1 hour during Daylight Saving Time.",
+    "Pick your calendar date (YYYY-MM-DD). A city preset sets the UTC offset for that date; for custom coordinates, enter the offset in hours (-12 to +14), including the +1 hour of Daylight Saving Time when it applies.",
     "Review the solar elevation chart, golden hour and blue hour windows, full twilight timeline, and hourly azimuth table, then copy the schedule summary."
   ],
   "example": "For New York (40.7128° N, 74.0060° W) on 2026-06-21 at UTC-4 (EDT), sunrise is 05:25, sunset is 20:31, day length is 15h 06m, and solar noon peaks at 12:58 (72.72° altitude, 180° South). Morning blue hour runs 04:52–05:05, morning golden hour 05:05–06:06, evening golden hour 19:49–20:51, and evening blue hour 20:51–21:04.",
@@ -16,8 +16,8 @@
       "a": "This calculator uses the standard photography convention based on solar altitude above or below the horizon: blue hour spans -6° to -4° (cool, even twilight skies), golden hour spans -4° to +6° (warm, directional low-angle light), and sunrise/sunset occur at -0.833° to account for atmospheric refraction and the sun's apparent radius."
     },
     {
-      "q": "Why do I enter a UTC offset manually instead of automatic time zones?",
-      "a": "So that the tool never has to ask for your location or look up a time zone, you specify the numeric UTC offset directly (for example, -4 for New York EDT, +7 for Ho Chi Minh City, or +5.5 for India). City presets load standard non-DST offsets, so add +1 hour when Daylight Saving Time is active."
+      "q": "Why do custom coordinates need a UTC offset instead of an automatic time zone?",
+      "a": "So that the tool never has to ask for your location, you type the numeric UTC offset for your own coordinates (for example, -4 for New York EDT, +7 for Ho Chi Minh City, or +5.5 for India), including Daylight Saving Time when it is active. City presets fill it in for the selected date, daylight saving time included, using the time zone data in your browser."
     },
     {
       "q": "How are polar day (midnight sun) and polar night handled?",
@@ -40,7 +40,7 @@
     "latitudeHint": "North positive, South negative (-90 to 90)",
     "longitudeLabel": "Longitude (°)",
     "longitudeHint": "East positive, West negative (-180 to 180)",
-    "dstNote": "City presets apply standard non-DST UTC offsets. Add +1 hour if Daylight Saving Time applies on your date. The math runs in your browser: no location prompt, and your date and coordinates are not sent or stored.",
+    "dstNote": "City presets set the UTC offset for your date, daylight saving time included. For other coordinates, enter the offset yourself. The math runs in your browser: no location prompt, and your date and coordinates are not sent or stored.",
     "resultHeading": "Solar schedule & light windows",
     "statusPolarDay": "Polar day (midnight sun): the sun stays above the horizon all day.",
     "statusPolarNight": "Polar night: the sun remains below the horizon all day.",
