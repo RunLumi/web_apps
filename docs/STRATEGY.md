@@ -6,6 +6,12 @@ Decision memo · 19 December 2026 · Baseline 0a1cc73
 
 **Strongest objection.** Editors may prefer their existing software, and small standalone tools can capture many independent searches cheaply. A broad catalog could win if usage data shows many unrelated tasks succeed with little support. We have no comparative completion data or Search Console export in this review. Choosing subtitles first is a low-cost experiment based on existing code and testability. It carries no claim about market size.
 
+## Agents are a second way to complete every task
+
+Ship the browser workflow and [local and public MCP contract](MCP.md) together. Use the same slug, calculation rules and destination checks. A listing or browser link alone does not count. The public endpoint removes installation for non-sensitive tasks. It adds abuse risk and sends data to Cloudflare. Keep private work local and never route browser inputs to MCP automatically.
+
+The strongest objection is maintenance cost for workflows where a browser is simpler. Test this during the first week with five agent users and synthetic SRT files. Ask each to connect, discover the shifter, correct a delay and reopen the result without coaching. Count setup failures separately. Record completion, retries and silent losses without retaining files. Target four successful imports out of five and zero silent losses. Pause expansion after any silent loss or fewer than four successes. Fix the first failed step before adding more capabilities. These are proposed thresholds, not evidence of adoption.
+
 ## What is already available
 
 - The local coverage report counts eight tools with English and Vietnamese packs. The architecture defines 12 categories and 86 target locales. The scale fixture exercises five locales. File presence alone cannot establish translation quality.

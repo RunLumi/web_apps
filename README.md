@@ -2,6 +2,10 @@
 
 Browser tools built for **500+ apps across 86 target locales**, powered by Astro, React, Tailwind CSS, and strict TypeScript. Shared UI can use code-owned shadcn/ui components backed by Base UI. Cloudflare Workers Static Assets serves the generated site under [runlumi.app/webapps](https://runlumi.app/webapps). Pushes to `main` deploy after the verification and browser tests pass.
 
+## Agent access
+
+Connect an MCP client to **https://runlumi.app/webapps/mcp** for all eight tools over Streamable HTTP. Cloudflare processes these calls remotely. Use synthetic or non-sensitive data. Browser tools remain local. For private work use local MCP with a trusted client. After `npm ci` on Node 24, use [.mcp.json](.mcp.json) for stdio or start `npm run mcp:http` at `http://127.0.0.1:8788/mcp`. See the [connection guide and first call](docs/MCP.md). Run `npm run test:mcp` to check both transports.
+
 ## Run locally
 
 Use Node 24 and the committed npm lockfile.

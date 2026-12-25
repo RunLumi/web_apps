@@ -1,0 +1,31 @@
+{
+  "json-to-csv": {
+    "source": "[{\"a\":{\"b\":\"=1\"}}]"
+  },
+  "subtitle-shifter": {
+    "srt": "1\n00:00:00,000 --> 00:00:01,000\nChào\n\n2\n00:00:01,000 --> 00:00:02,000\nBạn",
+    "offsetMs": -1000
+  },
+  "css-box-shadow": {
+    "alpha": 0
+  },
+  "focus-timer": {
+    "workMinutes": 1
+  },
+  "image-compressor": {
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAIAAADwyuo0AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEklEQVQImWP4z8AARwjWfwYGAG+qB/l/O6VpAAAAAElFTkSuQmCC",
+    "edge": 2,
+    "format": "webp"
+  },
+  "pour-over-coffee": {
+    "grams": 5
+  },
+  "running-pace": {
+    "km": 0.1,
+    "goal": "0:00:30"
+  },
+  "team-generator": {
+    "names": ["a", "b", "c"],
+    "count": 2
+  }
+}

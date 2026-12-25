@@ -5,12 +5,35 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "runlumi.app/webapps", "zone_name": "runlumi.app" },
-    { "pattern": "runlumi.app/webapps/*", "zone_name": "runlumi.app" }
+    {
+      "pattern": "runlumi.app/webapps",
+      "zone_name": "runlumi.app"
+    },
+    {
+      "pattern": "runlumi.app/webapps/*",
+      "zone_name": "runlumi.app"
+    }
   ],
   "assets": {
     "directory": "./dist",
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/webapps/mcp"]
+  },
+  "main": "mcp/worker.ts",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": false
+  },
+  "ratelimits": [
+    {
+      "name": "MCP_LIMIT",
+      "namespace_id": "79126315",
+      "simple": {
+        "limit": 90,
+        "period": 60
+      }
+    }
+  ]
 }

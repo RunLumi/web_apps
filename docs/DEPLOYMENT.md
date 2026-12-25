@@ -1,6 +1,6 @@
 # Cloudflare deployment and rollback
 
-The main RunLumi site has its own Worker on `runlumi.app/*`. This repository configures a separate asset-only Worker named `runlumi-web-apps`. It has no bindings and no application server. GitHub Actions validates changes and deploys pushes to `main` after validation passes.
+The main RunLumi site has its own Worker on `runlumi.app/*`. This repository configures a separate Worker named `runlumi-web-apps`. Only `/webapps/mcp` runs the [public MCP handler](MCP.md) before assets. Other paths retain static routing. Keep the ASSETS and MCP_LIMIT bindings, HTTPS enforcement and disabled Worker observability. Verify a clean GET returns 405 with no-store, then run tools/list and all eight synthetic calls over HTTPS after release. GitHub Actions validates changes and deploys pushes to `main` after validation passes.
 
 | Entry | Expected behavior |
 | --- | --- |
