@@ -281,4 +281,97 @@ describe('json-to-go-rust codegen', () => {
       assert.match(res.code, omitEmpty ? /json:"a-b,omitempty"/ : /json:"a-b"/);
     }
   });
+
+  it('leaves a key with a backtick unmapped, so the raw-string tag still compiles', () => {
+    for (const omitEmpty of [false, true]) {
+      const res = generateCode('{"a`b":1,"ok":2}', { target: 'go', rootName: 'Root', omitEmpty });
+      if (!res.ok) assert.fail(res.error);
+
+      assert.match(
+        res.code,
+        /^\t\/\/ Not mapped: JSON key "a`b" has characters that a Go json tag cannot hold; json:"-" skips this field\.\n\tAB int64 `json:"-"`$/m,
+      );
+      assert.match(
+        res.code,
+        omitEmpty ? /^\tOk int64 `json:"ok,omitempty"`$/m : /^\tOk int64 `json:"ok"`$/m,
+      );
+      // Each tag is one raw string with no backtick inside, so the backticks come in pairs.
+      const outsideComments = res.code
+        .split('\n')
+        .filter((line) => !line.trimStart().startsWith('//'))
+        .join('\n');
+      assert.equal(outsideComments.split('`').length - 1, 4);
+    }
+
+    // Rust serde renames can hold any key, so the Rust output still maps it.
+    const rust = generateCode('{"a`b":1}', { target: 'rust', rootName: 'Root', pubFields: false });
+    if (!rust.ok) assert.fail(rust.error);
+    assert.match(rust.code, /#\[serde\(rename = "a`b"\)\]\n {4}a_b: i64,/);
+  });
+
+  it('leaves a key with a comma unmapped, because encoding/json splits tag options at the comma', () => {
+    for (const omitEmpty of [false, true]) {
+      const res = generateCode('{"a,b":1}', { target: 'go', rootName: 'Root', omitEmpty });
+      if (!res.ok) assert.fail(res.error);
+      assert.match(
+        res.code,
+        /^\t\/\/ Not mapped: JSON key "a,b" contains a comma, which ends the name in a Go json tag; json:"-" skips this field\.\n\tAB int64 `json:"-"`$/m,
+      );
+      assert.doesNotMatch(res.code, /json:"a/);
+    }
+
+    // The same rule applies inside a nested struct, where the comment is indented one level deeper.
+    const nested = generateCode('{"nested":{"a,b":1}}', {
+      target: 'go',
+      rootName: 'Root',
+      inlineNested: true,
+    });
+    if (!nested.ok) assert.fail(nested.error);
+    assert.match(nested.code, /^\t\t\/\/ Not mapped: JSON key "a,b" contains a comma/m);
+    assert.match(nested.code, /^\t\tAB int64 `json:"-"`$/m);
+
+    const rust = generateCode('{"a,b":1}', { target: 'rust', rootName: 'Root', pubFields: false });
+    if (!rust.ok) assert.fail(rust.error);
+    assert.match(rust.code, /#\[serde\(rename = "a,b"\)\]\n {4}a_b: i64,/);
+  });
+
+  it('leaves an empty key unmapped, because a Go json tag cannot name an empty key', () => {
+    const res = generateCode('{"":1,"a":2}', { target: 'go', rootName: 'Root', omitEmpty: true });
+    if (!res.ok) assert.fail(res.error);
+    assert.match(
+      res.code,
+      /^\t\/\/ Not mapped: JSON key "" is empty, and a Go json tag cannot name an empty key; json:"-" skips this field\.\n\tField int64 `json:"-"`$/m,
+    );
+    assert.doesNotMatch(res.code, /json:",/);
+
+    const rust = generateCode('{"":1}', { target: 'rust', rootName: 'Root', pubFields: false });
+    if (!rust.ok) assert.fail(rust.error);
+    assert.match(rust.code, /#\[serde\(rename = ""\)\]\n {4}field: i64,/);
+  });
+
+  it('leaves keys with quotes, backslashes or tabs unmapped instead of renaming them silently', () => {
+    const input = JSON.stringify({ "it's": 1, 'say "hi"': 2, 'back\\slash': 3, 'tab\there': 4 });
+    const res = generateCode(input, { target: 'go', rootName: 'Root', omitEmpty: true });
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(res.code.split('// Not mapped: JSON key ').length - 1, 4);
+    const outsideComments = res.code
+      .split('\n')
+      .filter((line) => !line.trimStart().startsWith('//'))
+      .join('\n');
+    const tagValues = [...outsideComments.matchAll(/json:"([^"`]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(tagValues, ['-', '-', '-', '-']);
+  });
+
+  it('keeps ordinary keys byte-for-byte, including Unicode letters and - _ . characters', () => {
+    const res = generateCode('{"user_name":"a","first-name":"b","x.y":1,"naïve":true}', {
+      target: 'go',
+      rootName: 'Root',
+      omitEmpty: false,
+    });
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(
+      res.code,
+      'type Root struct {\n\tUserName  string `json:"user_name"`\n\tFirstName string `json:"first-name"`\n\tXY        int64  `json:"x.y"`\n\tNaVe      bool   `json:"naïve"`\n}',
+    );
+  });
 });
