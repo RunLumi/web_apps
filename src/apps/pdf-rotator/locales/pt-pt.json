@@ -1,0 +1,78 @@
+{
+  "name": "Rodar páginas de PDF",
+  "title": "Rodar PDF e guardar: rode páginas no navegador",
+  "summary": "Rode páginas de PDF individualmente ou em lote em 90°, 180° ou 270° e guarde a nova orientação de forma permanente no seu navegador.",
+  "description": "Rode páginas de um PDF e guarde a rotação sem enviar o ficheiro. Todas, ímpares, pares, um intervalo ou uma página de cada vez.",
+  "keywords": "rodar pdf rodar páginas pdf rodar pdf e guardar virar pdf ao contrário rodar pdf 90 graus orientação pdf",
+  "steps": [
+    "Escolha ou arraste um ficheiro PDF para ler, no seu navegador, as páginas, as dimensões e os ângulos de rotação atuais.",
+    "Use a rotação em lote (todas as páginas, ímpares, pares ou um intervalo) para rodar -90° no sentido anti-horário, +90° no sentido horário ou 180°, ou os botões de cada cartão de página para passos de -90° ou +90°.",
+    "Reveja a pré-visualização das páginas rodadas e os ângulos finais e clique em \"Rodar e transferir PDF\" para guardar as alterações de forma permanente."
+  ],
+  "example": "Num PDF de 4 páginas chamado scan-notes.pdf (todas a 0°), selecione \"Páginas pares\" e clique em \"+90° horário\"; depois, clique duas vezes em +90° (horário) no cartão da Página 1. São alteradas três páginas (Página 1 → 180°, Página 2 → 90°, a Página 3 mantém-se a 0°, Página 4 → 90°) e é transferido o ficheiro scan-notes-rotated.pdf.",
+  "faqs": [
+    {
+      "q": "A rotação é permanente ou só altera a visualização?",
+      "a": "É permanente. A ferramenta atualiza o ângulo interno /Rotate de cada página alterada diretamente no ficheiro PDF, pelo que os leitores de PDF, navegadores e impressoras que respeitam a definição padrão /Rotate abrem o documento na nova orientação."
+    },
+    {
+      "q": "Os meus ficheiros PDF são enviados para algum lado?",
+      "a": "Não. O PDF é lido, rodado e guardado na memória do seu navegador. A ferramenta nunca envia nem armazena o ficheiro, e fechar ou atualizar o separador apaga todos os dados do ficheiro."
+    },
+    {
+      "q": "Posso rodar um PDF com palavra-passe ou encriptado?",
+      "a": "Não. Os PDF encriptados ou protegidos por palavra-passe não podem ser alterados aqui. Remova primeiro a palavra-passe no seu leitor de PDF e depois abra a cópia desbloqueada para rodar e guardar as páginas."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "Ficheiro PDF de origem",
+    "dropHint": "Arraste um ficheiro PDF para aqui ou escolha um no seu dispositivo. O ficheiro não é enviado para nenhum servidor.",
+    "chooseFile": "Escolher ficheiro PDF",
+    "removeFile": "Remover ficheiro",
+    "readingPdf": "A ler as páginas do PDF…",
+    "largeFileWarning": "Este PDF tem mais de 50 MB. O processamento é feito no seu navegador e pode exigir mais memória.",
+    "bulkTitle": "Rotação em lote",
+    "targetLabel": "Páginas a rodar",
+    "targetAll": "Todas as páginas",
+    "targetOdd": "Páginas ímpares",
+    "targetEven": "Páginas pares",
+    "targetRange": "Intervalo personalizado",
+    "rangeLabel": "Intervalo de páginas",
+    "rangePlaceholder": "ex.: 1, 3-5, 8",
+    "rotateLeft": "-90° anti-horário",
+    "rotateRight": "+90° horário",
+    "rotate180": "180°",
+    "resetAll": "Repor tudo",
+    "previewTitle": "Pré-visualização das páginas e da orientação",
+    "emptyState": "Carregue um ficheiro PDF para ver a orientação atual de cada página, rodar páginas individualmente ou em lote e transferir um PDF com a rotação guardada de forma permanente.",
+    "statTotalPages": "Total de páginas",
+    "statModifiedPages": "Páginas alteradas",
+    "outputFilenameLabel": "Nome do ficheiro de saída",
+    "downloadButton": "Rodar e transferir PDF",
+    "savingPdf": "A guardar o PDF rodado…",
+    "noChangesHint": "Rode pelo menos uma página para ativar a transferência.",
+    "savedSuccess": "Páginas rodadas: {count}. Ficheiro guardado: {filename}.",
+    "cardCapNote": "São apresentados cartões interativos para as primeiras {limit} de {total} páginas. A rotação em lote continua a aplicar-se a todas as páginas selecionadas.",
+    "pageLabel": "Página {page}",
+    "pageExistingLabel": "{angle}°",
+    "pageAngleFlow": "{from}° → {to}°",
+    "pageRotateLeft": "-90°",
+    "pageRotateRight": "+90°",
+    "pageReset": "Repor",
+    "pageRotateLeftAria": "Rodar a página {page} 90 graus no sentido anti-horário",
+    "pageRotateRightAria": "Rodar a página {page} 90 graus no sentido horário",
+    "pageResetAria": "Repor a rotação da página {page}",
+    "privacyNote": "O PDF é processado no seu navegador e nunca é enviado.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Escolha um ficheiro .pdf válido.",
+    "errorEncrypted": "Este PDF está encriptado ou protegido por palavra-passe. Desbloqueie-o num leitor de PDF antes de rodar as páginas.",
+    "errorCorrupt": "Não foi possível ler este PDF. O ficheiro pode estar danificado ou não ser suportado.",
+    "errorPdfFailed": "Ocorreu um erro ao processar o PDF. Experimente outro ficheiro.",
+    "errorRangeEmpty": "Introduza pelo menos um número de página ou um intervalo (por exemplo: 1, 3-5).",
+    "errorRangeSyntax": "Seleção inválida junto a \"{token}\". Use números de página, intervalos (3-5) ou as palavras-chave (all, odd, even, first, last).",
+    "errorRangeOutOfRange": "A página {page} está fora do intervalo. Introduza valores de 1 a {total}.",
+    "errorRangeNoPages": "Esta seleção não corresponde a nenhuma página do seu PDF."
+  }
+}

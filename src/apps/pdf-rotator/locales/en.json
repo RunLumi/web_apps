@@ -62,7 +62,7 @@
     "pageRotateLeftAria": "Rotate page {page} 90 degrees counter-clockwise",
     "pageRotateRightAria": "Rotate page {page} 90 degrees clockwise",
     "pageResetAria": "Reset rotation for page {page}",
-    "privacyNote": "Processed 100% locally in your browser with zero uploads.",
+    "privacyNote": "Processed in your browser; your PDF is never uploaded.",
     "unitBytes": "B",
     "unitKb": "KB",
     "unitMb": "MB",

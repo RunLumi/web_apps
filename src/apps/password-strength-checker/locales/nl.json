@@ -1,9 +1,9 @@
 {
   "name": "Wachtwoordsterkte testen met geschatte kraaktijd",
-  "title": "Wachtwoordsterkte testen: entropie en kraaktijd (offline, privé)",
+  "title": "Wachtwoordsterkte testen met geschatte kraaktijd",
   "summary": "Schat de ruwe en voor patronen gecorrigeerde entropie van je wachtwoord, spoor zwakke patronen op en vergelijk lokaal de kraaktijden voor 4 aanvalsscenario’s.",
-  "description": "Meet privé in je browser hoe sterk een wachtwoord echt is, op basis van de entropie van de tekenset en strafpunten voor patronen (veelgebruikte wachtwoorden, leetspeak, herhalingen, reeksen, jaartallen), met geschatte kraaktijden voor online aanvallen, bcrypt/Argon2 en snelle GPU-aanvallen.",
-  "keywords": "wachtwoordsterkte testen wachtwoord checker wachtwoord entropie berekenen kraaktijd wachtwoord bcrypt argon2 sha256 wachtwoordzin beveiliging offline",
+  "description": "Hoe sterk is je wachtwoord? Entropie, strafpunten voor zwakke patronen en geschatte kraaktijd online, bij bcrypt/Argon2 en GPU, in je browser.",
+  "keywords": "wachtwoordsterkte testen wachtwoord checker wachtwoord entropie berekenen kraaktijd wachtwoord bcrypt argon2 sha256 wachtwoordzin beveiliging",
   "steps": [
     "Typ een wachtwoord in het afgeschermde invoerveld (of klik op een van de voorbeeldpatronen met label). Je wachtwoord wordt nooit opgeslagen, gelogd of over het netwerk verstuurd.",
     "Vergelijk de ruwe entropie van de tekenset met de realistische schatting na strafpunten voor patronen, het sterkteniveau en de waarschuwingen voor gevonden patronen.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Wat is wachtwoordentropie in bits en waarom zie je twee getallen?",
-      "a": "De ruwe entropie van de tekenset (lengte × log₂(grootte van de tekenset)) gaat ervan uit dat elk teken puur willekeurig is gekozen, en overschat daardoor menselijke patronen zoals \"password123\" of \"Summer2024!\" enorm. Onze effectieve entropie trekt realistische strafpunten af voor veelgebruikte uitgelekte woorden, leet-vervangingen, toetsenbordpatronen, oplopende reeksen, herhalingen, jaartallen en een korte lengte. De gemiddelde kraaktijd wordt berekend als 2^(H − 1) ÷ pogingen per seconde."
+      "a": "De ruwe entropie van de tekenset (lengte × log₂(grootte van de tekenset)) gaat ervan uit dat elk teken puur willekeurig is gekozen, en overschat daardoor menselijke patronen zoals \"password123\" of \"Summer2024!\" enorm. Onze effectieve entropie trekt realistische strafpunten af voor veelgebruikte uitgelekte woorden, leet-vervangingen, toetsenbordpatronen, opeenvolgende reeksen, herhalingen, jaartallen en een korte lengte. De gemiddelde kraaktijd wordt berekend als 2^(H − 1) ÷ pogingen per seconde."
     },
     {
       "q": "Waarom kraakt een snelle GPU offline wachtwoorden miljoenen keren sneller dan bij bcrypt of Argon2?",
@@ -67,7 +67,7 @@
     "penaltyCommonBaseWord": "Opgebouwd rond een veelgebruikt zwak basiswoord ({detail})",
     "penaltyRepeatedChars": "Bevat reeksen van hetzelfde teken (bijv. \"aaa\")",
     "penaltyRepeatedPattern": "Bevat een herhaald stuk tekst ({detail})",
-    "penaltySequence": "Bevat een oplopende reeks of toetsenbordpatroon ({detail})",
+    "penaltySequence": "Bevat een opeenvolgende reeks of toetsenbordpatroon ({detail})",
     "penaltyYear": "Bevat waarschijnlijk een jaartal ({detail})",
     "penaltyLeetSubstitution": "Lijkt op een woord met voorspelbare leet-vervangingen (bijv. @, 0, 3, $)",
     "penaltyShortLength": "Een korte lengte vergroot het risico op brute force (streef naar 12+ tekens)",

@@ -62,7 +62,7 @@
     "pageRotateLeftAria": "ページ {page} を反時計回りに90度回転",
     "pageRotateRightAria": "ページ {page} を時計回りに90度回転",
     "pageResetAria": "ページ {page} の回転をリセット",
-    "privacyNote": "すべてブラウザ内で100%ローカルに処理され、アップロードはありません。",
+    "privacyNote": "PDFはブラウザ内で処理され、アップロードされることはありません。",
     "unitBytes": "B",
     "unitKb": "KB",
     "unitMb": "MB",

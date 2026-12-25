@@ -1,9 +1,9 @@
 {
   "name": "Verificador de força de senha, entropia e tempo de quebra",
-  "title": "Verificador de força de senha e tempo de quebra (offline)",
+  "title": "Verificador de força de senha e tempo de quebra",
   "summary": "Estime a entropia bruta e a entropia ajustada por padrões de uma senha, identifique padrões fracos e compare os tempos de quebra em 4 cenários de ataque, localmente.",
   "description": "Meça a força real de suas senhas com privacidade, no navegador: entropia, penalidades por padrões e tempo de quebra (online, bcrypt/Argon2, GPU).",
-  "keywords": "verificador força senha calculadora entropia senha tempo de quebra senha estimador bcrypt argon2 sha256 frase-senha segurança de senhas offline",
+  "keywords": "verificador força senha calculadora entropia senha tempo de quebra senha estimador bcrypt argon2 sha256 frase-senha segurança de senhas",
   "steps": [
     "Digite uma senha (ou clique em um exemplo de padrão identificado) no campo mascarado. Sua senha nunca é salva, registrada ou enviada pela rede.",
     "Compare a entropia bruta do conjunto de caracteres com a estimativa realista ajustada por penalidades, o nível de força e os avisos de padrões fracos detectados.",

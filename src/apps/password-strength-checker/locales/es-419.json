@@ -1,9 +1,9 @@
 {
   "name": "Verificador de fortaleza de contraseña y tiempo de descifrado",
-  "title": "Verificador de fortaleza de contraseña y calculadora de entropía (sin conexión, privado)",
+  "title": "Verificador de contraseñas seguras y tiempo de descifrado",
   "summary": "Estima la entropía bruta y la ajustada por patrones de una contraseña, detecta patrones débiles y compara los tiempos de descifrado en 4 escenarios de ataque, todo de forma local.",
-  "description": "Mide la fortaleza real de una contraseña de forma privada en tu navegador, usando tanto la entropía del conjunto de caracteres como penalizaciones por patrones (contraseñas comunes, escritura leet, repeticiones, secuencias y años), con estimaciones de tiempo de descifrado para ataques en línea, bcrypt/Argon2 y ataques con GPU de alta velocidad.",
-  "keywords": "verificador de fortaleza de contraseña calculadora de entropía de contraseña tiempo para descifrar contraseña estimador bcrypt argon2 sha256 frase de contraseña seguridad de contraseñas sin conexión",
+  "description": "¿Qué tan segura es tu contraseña? Entropía, patrones débiles y tiempo estimado de descifrado en línea, con bcrypt/Argon2 y con GPU, en tu navegador.",
+  "keywords": "verificador de fortaleza de contraseña calculadora de entropía de contraseña tiempo para descifrar contraseña estimador bcrypt argon2 sha256 frase de contraseña seguridad de contraseñas",
   "steps": [
     "Escribe una contraseña (o haz clic en un ejemplo de patrón con nombre) en el campo de contraseña. Tu contraseña nunca se guarda, se registra ni se envía por la red.",
     "Compara la entropía bruta del conjunto de caracteres con la estimación realista ajustada por patrones, el nivel de fortaleza y las advertencias de patrones detectados.",

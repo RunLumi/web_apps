@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildBreakdownCsv,
@@ -155,14 +155,18 @@ export default function App({ lang, ui, common }: AppProps) {
     : '';
 
   const csvText = result.ok
-    ? buildBreakdownCsv(result, {
-        symbol: ui.colSymbol,
-        element: ui.colElement,
-        count: ui.colCount,
-        atomicMass: ui.colAtomicMass,
-        subtotal: ui.colSubtotal,
-        massPercent: ui.colPercent,
-      })
+    ? buildBreakdownCsv(
+        result,
+        {
+          symbol: ui.colSymbol,
+          element: ui.colElement,
+          count: ui.colCount,
+          atomicMass: ui.colAtomicMass,
+          subtotal: ui.colSubtotal,
+          massPercent: ui.colPercent,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   return (

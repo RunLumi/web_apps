@@ -1,0 +1,78 @@
+{
+  "name": "Ruotare pagine PDF",
+  "title": "Ruotare un PDF e salvare la rotazione delle pagine",
+  "summary": "Ruota singole pagine PDF o gruppi di pagine di 90°, 180° o 270° e salva in modo permanente il nuovo orientamento nel browser.",
+  "description": "Ruota le pagine di un PDF e salva la rotazione senza caricare il file. Tutte, dispari, pari, un intervallo o una pagina alla volta.",
+  "keywords": "ruotare pdf ruotare pagine pdf girare pdf capovolto ruotare pdf di 90 gradi e salvare orientamento pdf",
+  "steps": [
+    "Scegli o trascina un file PDF per leggere nel browser le pagine, le dimensioni e gli angoli di rotazione attuali.",
+    "Usa la rotazione in blocco (tutte le pagine, dispari, pari o un intervallo) per ruotare di -90° in senso antiorario, +90° in senso orario o 180°, oppure i pulsanti di ogni riquadro pagina per passi di -90° o +90°.",
+    "Controlla l’anteprima delle pagine ruotate e gli angoli finali, poi clicca su \"Ruota e scarica PDF\" per salvare le modifiche in modo permanente."
+  ],
+  "example": "Con un PDF di 4 pagine chiamato scan-notes.pdf (tutte a 0°), seleziona \"Pagine pari\" e clicca su \"+90° orario\", poi clicca due volte su +90° (senso orario) nel riquadro della Pagina 1. Vengono modificate tre pagine (Pagina 1 → 180°, Pagina 2 → 90°, la Pagina 3 resta a 0°, Pagina 4 → 90°) e viene scaricato scan-notes-rotated.pdf.",
+  "faqs": [
+    {
+      "q": "La rotazione è permanente o vale solo per la visualizzazione?",
+      "a": "È permanente. Lo strumento aggiorna l’angolo interno /Rotate di ogni pagina modificata direttamente nel file PDF, quindi lettori PDF, browser e stampanti che rispettano l’impostazione standard /Rotate aprono il documento con il nuovo orientamento."
+    },
+    {
+      "q": "I miei file PDF vengono caricati da qualche parte?",
+      "a": "No. Il PDF viene letto, ruotato e salvato nella memoria del browser. Lo strumento non carica, non invia e non conserva mai il file, e chiudendo o ricaricando la scheda tutti i dati del file vengono cancellati."
+    },
+    {
+      "q": "Posso ruotare un PDF protetto da password o crittografato?",
+      "a": "No. I PDF crittografati o protetti da password non si possono modificare qui. Rimuovi prima la password nel tuo lettore PDF, poi apri la copia sbloccata per ruotare e salvare le pagine."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "File PDF di origine",
+    "dropHint": "Trascina qui un file PDF o scegline uno dal tuo dispositivo. Il file non viene caricato su alcun server.",
+    "chooseFile": "Scegli file PDF",
+    "removeFile": "Rimuovi file",
+    "readingPdf": "Lettura delle pagine PDF…",
+    "largeFileWarning": "Questo PDF supera i 50 MB. L’elaborazione avviene nel browser e potrebbe richiedere più memoria.",
+    "bulkTitle": "Rotazione in blocco",
+    "targetLabel": "Pagine da ruotare",
+    "targetAll": "Tutte le pagine",
+    "targetOdd": "Pagine dispari",
+    "targetEven": "Pagine pari",
+    "targetRange": "Intervallo personalizzato",
+    "rangeLabel": "Intervallo di pagine",
+    "rangePlaceholder": "es. 1, 3-5, 8",
+    "rotateLeft": "-90° antiorario",
+    "rotateRight": "+90° orario",
+    "rotate180": "180°",
+    "resetAll": "Reimposta tutto",
+    "previewTitle": "Anteprima di pagine e orientamento",
+    "emptyState": "Apri un file PDF per vedere l’orientamento attuale di ogni pagina, ruotare le pagine singolarmente o in gruppo e scaricare un PDF con la rotazione salvata in modo permanente.",
+    "statTotalPages": "Pagine totali",
+    "statModifiedPages": "Pagine modificate",
+    "outputFilenameLabel": "Nome del file di output",
+    "downloadButton": "Ruota e scarica PDF",
+    "savingPdf": "Salvataggio del PDF ruotato…",
+    "noChangesHint": "Ruota almeno una pagina per attivare il download.",
+    "savedSuccess": "Pagine ruotate: {count}. File salvato: {filename}.",
+    "cardCapNote": "Riquadri interattivi mostrati per le prime {limit} pagine di {total}. La rotazione in blocco si applica comunque a tutte le pagine selezionate.",
+    "pageLabel": "Pagina {page}",
+    "pageExistingLabel": "{angle}°",
+    "pageAngleFlow": "{from}° → {to}°",
+    "pageRotateLeft": "-90°",
+    "pageRotateRight": "+90°",
+    "pageReset": "Reimposta",
+    "pageRotateLeftAria": "Ruota la pagina {page} di 90 gradi in senso antiorario",
+    "pageRotateRightAria": "Ruota la pagina {page} di 90 gradi in senso orario",
+    "pageResetAria": "Reimposta la rotazione della pagina {page}",
+    "privacyNote": "Il PDF viene elaborato nel browser e non viene mai caricato.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Scegli un file .pdf valido.",
+    "errorEncrypted": "Questo PDF è crittografato o protetto da password. Sbloccalo in un lettore PDF prima di ruotare le pagine.",
+    "errorCorrupt": "Impossibile leggere questo PDF. Il file potrebbe essere danneggiato o non supportato.",
+    "errorPdfFailed": "Qualcosa è andato storto durante l’elaborazione del PDF. Prova con un altro file.",
+    "errorRangeEmpty": "Inserisci almeno un numero di pagina o un intervallo (ad esempio: 1, 3-5).",
+    "errorRangeSyntax": "Selezione non valida vicino a \"{token}\". Usa numeri di pagina, intervalli (3-5) o le parole chiave (all, odd, even, first, last).",
+    "errorRangeOutOfRange": "La pagina {page} è fuori intervallo. Inserisci valori da 1 a {total}.",
+    "errorRangeNoPages": "Questa selezione non corrisponde ad alcuna pagina del PDF."
+  }
+}

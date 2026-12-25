@@ -1,9 +1,9 @@
 {
   "name": "Kiểm tra độ mạnh mật khẩu & Thời gian bẻ khóa",
-  "title": "Kiểm tra độ mạnh mật khẩu và ước tính thời gian bẻ khóa theo entropy (ngoại tuyến)",
+  "title": "Kiểm tra độ mạnh mật khẩu, ước tính thời gian bẻ khóa",
   "summary": "Ước tính entropy thô và entropy thực tế sau khi trừ điểm mẫu yếu, đồng thời so sánh thời gian bẻ khóa qua 4 kịch bản tấn công ngay trên trình duyệt.",
-  "description": "Đánh giá độ mạnh mật khẩu hoàn toàn riêng tư trong trình duyệt bằng cả entropy tập ký tự lẫn mức phạt cho mẫu dễ đoán (mật khẩu phổ biến, thay chữ kiểu leet, lặp ký tự, dãy liên tiếp, năm sinh), kèm ước tính thời gian bẻ khóa trực tuyến, bcrypt/Argon2 và GPU tốc độ cao.",
-  "keywords": "kiem tra do manh mat khau tinh entropy mat khau thoi gian be khoa mat khau bcrypt argon2 sha256 bao mat ngoai tuyen",
+  "description": "Kiểm tra mật khẩu: entropy, trừ điểm mẫu yếu, ước tính thời gian bẻ khóa khi tấn công trực tuyến, bcrypt/Argon2, GPU, ngay trên trình duyệt.",
+  "keywords": "kiem tra do manh mat khau tinh entropy mat khau thoi gian be khoa mat khau bcrypt argon2 sha256 bao mat",
   "steps": [
     "Nhập mật khẩu cần kiểm tra (hoặc chọn một mẫu minh họa có gắn nhãn) vào ô được che ký tự. Mật khẩu của bạn không bao giờ bị lưu, ghi nhật ký hay gửi qua mạng.",
     "So sánh entropy thô theo tập ký tự với entropy thực tế sau khi trừ điểm, xem mức độ mạnh và các cảnh báo mẫu dễ đoán.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Entropy mật khẩu (tính bằng bit) là gì và vì sao công cụ hiển thị hai con số?",
-      "a": "Entropy thô (độ dài × log₂(kích thước tập ký tự)) giả định mọi ký tự đều được chọn hoàn toàn ngẫu nhiên, nên thường đánh giá quá cao những mẫu quen thuộc như \"password123\" hay \"Summer2024!\". Entropy thực tế sẽ trừ điểm các mật khẩu từng rò rỉ, kiểu thay thế leet, dãy phím liên tiếp, ký tự lặp lại, năm và độ dài ngắn. Thời gian bẻ khóa trung bình được tính bằng 2^(H − 1) ÷ số lần thử/giây."
+      "a": "Entropy thô (độ dài × log₂(kích thước tập ký tự)) giả định mọi ký tự đều được chọn hoàn toàn ngẫu nhiên, nên thường đánh giá quá cao những mẫu quen thuộc như \"password123\" hay \"Summer2024!\". Entropy thực tế sẽ trừ điểm các từ phổ biến từng bị rò rỉ, kiểu thay thế leet, chuỗi phím kề nhau, dãy liên tiếp, ký tự lặp lại, năm và độ dài ngắn. Thời gian bẻ khóa trung bình được tính bằng 2^(H − 1) ÷ số lần thử/giây."
     },
     {
       "q": "Vì sao tấn công ngoại tuyến bằng GPU nhanh hơn hàng triệu lần so với bcrypt hoặc Argon2?",
@@ -59,12 +59,12 @@
     "classUpper": "chữ hoa (A–Z)",
     "classDigit": "chữ số (0–9)",
     "classSymbol": "ký tự đặc biệt",
-    "classUnicode": "Unicode / có dấu",
+    "classUnicode": "ngoài ASCII / Unicode",
     "penaltiesHeading": "Các mức phạt mẫu yếu đã áp dụng",
     "noPenalties": "Không phát hiện mẫu yếu phổ biến. Entropy thực tế bằng entropy thô của tập ký tự.",
     "penaltyBits": "−{n} bit",
     "penaltyCommonPassword": "Trùng mật khẩu phổ biến từng bị rò rỉ (không phân biệt hoa/thường & kiểu leet)",
-    "penaltyCommonBaseWord": "Dựa trên từ khóa yếu phổ biến ({detail})",
+    "penaltyCommonBaseWord": "Dựa trên từ gốc yếu phổ biến ({detail})",
     "penaltyRepeatedChars": "Chứa chuỗi ký tự giống hệt lặp lại (vd: \"aaa\")",
     "penaltyRepeatedPattern": "Chứa đoạn ký tự lặp đi lặp lại ({detail})",
     "penaltySequence": "Chứa dãy liên tiếp hoặc phím kề nhau ({detail})",
@@ -79,7 +79,7 @@
     "scenarioOnlineThrottled": "Trực tuyến có giới hạn",
     "scenarioOnlineThrottledDesc": "Biểu mẫu đăng nhập có khóa tạm / giới hạn tốc độ",
     "scenarioOnlineUnthrottled": "Trực tuyến không giới hạn",
-    "scenarioOnlineUnthrottledDesc": "API hoặc đăng nhập thiếu rate limit",
+    "scenarioOnlineUnthrottledDesc": "API hoặc trang đăng nhập không giới hạn tốc độ",
     "scenarioOfflineSlow": "Ngoại tuyến hàm băm chậm",
     "scenarioOfflineSlowDesc": "Rò rỉ CSDL dùng bcrypt / Argon2",
     "scenarioOfflineFast": "Ngoại tuyến GPU nhanh",
