@@ -1,0 +1,56 @@
+{
+  "name": "JSON→Go・Rust構造体変換",
+  "title": "JSONからGoの構造体・Rust Serde構造体を生成する変換ツール",
+  "summary": "JSONからGoの構造体やRustのSerde構造体を生成。フィールド名の変換とnullの型推論に対応します。",
+  "description": "JSONをjsonタグ付きのGo構造体、またはOption<T>やVec<T>を使うRust Serde構造体に変換。頭字語、null、予約語にも対応します。",
+  "keywords": "json go struct 変換, json 構造体 変換, golang json struct 生成, json rust struct 変換, serde 構造体 自動生成, json to go",
+  "steps": [
+    "JSONを貼り付けます（500 KBまで）。最初から読み込まれているAPIユーザーのサンプルも使えます。",
+    "GoとRust Serdeのタブを切り替え、ルート構造体名を入力して、omitempty、構造体のインライン展開、any/interface{}、pubフィールドなどの設定を調整します。",
+    "構造体数やフィールド数を確認し、生成されたコードをコピーするか、.goまたは.rsファイルとしてダウンロードします。"
+  ],
+  "example": "入力 {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} をルート名 Account で変換すると、Goでは Account (UserID int64, APIURL string, Type string, Posts []Post、json omitemptyタグ付き)と Post (ID int64, Summary *string) が生成されます。Rust Serdeモードでは pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) と pub struct Post (id: i64, summary: Option<String>) が出力されます。",
+  "faqs": [
+    {
+      "q": "Goの頭字語とRustの予約語はどう扱われますか？",
+      "a": "Goのフィールド名では、ID、URL、API、HTTP、JSON、UUIDなどの一般的な頭字語を大文字にします（api_urlはAPIURL、user_idはUserIDになります）。Rustのフィールド名はsnake_caseになり、JSONのキーと異なる場合は #[serde(rename = \"...\")] が付き、type、match、refなどの予約語は r#type、r#match、r#ref とエスケープされます。Rustの構造体名が String、Vec、Option、Self、Serialize、Deserialize と衝突する場合は、末尾に番号が付きます。"
+    },
+    {
+      "q": "null値や要素の形が異なる配列はどうなりますか？",
+      "a": "オブジェクトの配列では、すべてのキーが1つの構造体にまとめられます。nullの項目や一部の要素にない項目は、Goではポインタ（*T）になり（スライスと any / interface{} はそのまま）、RustではOption<T>になります。整数と小数が混在する場合は float64 / f64 になり、空の配列や型が合わない配列は any / interface{} または serde_json::Value になります。"
+    },
+    {
+      "q": "入力したJSONはサーバーに送信されますか？",
+      "a": "いいえ。解析、型推論、コード生成はブラウザ内で実行されます。入力したJSONが送信、保存されたり、ページのアドレスに追加されたりすることはありません。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "入力するJSON",
+    "inputPlaceholder": "JSONのオブジェクトまたは配列をここに貼り付け…",
+    "formatJson": "JSONを整形",
+    "loadSample": "サンプルを読み込む",
+    "clear": "クリア",
+    "rootNameLabel": "ルート構造体名",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "ルート構造体名",
+    "jsonInputAria": "JSON入力欄",
+    "targetLabel": "出力形式",
+    "targetGo": "Go構造体",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "オプション",
+    "omitEmptyToggle": "jsonタグにomitemptyを追加（Go）",
+    "inlineToggle": "ネストした構造体をインライン化（Go）",
+    "useAnyToggle": "interface{}の代わりにanyを使う（Go）",
+    "pubFieldsToggle": "構造体とフィールドにpubを付ける（Rust）",
+    "outputHeading": "生成されたコード",
+    "emptyPrompt": "JSONを貼り付けるか「サンプルを読み込む」を押すと構造体を生成します。",
+    "statStructs": "構造体",
+    "statFields": "フィールド",
+    "statNullable": "null許容",
+    "statOptional": "省略可能",
+    "errorTooLarge": "JSONが上限の500 KBを超えています。内容を減らしてもう一度お試しください。",
+    "errorMaxDepth": "JSONのネストが最大32階層を超えています。",
+    "errorInvalidJson": "JSONの構文が正しくありません。",
+    "errorLineColumn": "{line}行目、{col}列目"
+  }
+}

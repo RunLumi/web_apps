@@ -43,6 +43,7 @@ const APPS = [
   'business-days-calculator',
   'expense-splitter',
   'combinatorics-calculator',
+  'json-to-go-rust',
 ] as const;
 
 for (const slug of APPS) {

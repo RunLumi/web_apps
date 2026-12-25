@@ -1,0 +1,73 @@
+{
+  "name": "301 리디렉션 규칙 생성기 (.htaccess, Netlify, Cloudflare, Nginx)",
+  "title": "301 리디렉션 생성기: htaccess, Nginx, Netlify",
+  "summary": "이전할 URL 목록을 바로 배포할 수 있는 리디렉션 설정으로 바꾸고, 루프·체인·중복·위험한 프로토콜을 자동으로 검사합니다.",
+  "description": "이전 경로와 새 URL을 붙여넣어 .htaccess, Nginx, Netlify, Cloudflare Pages용 301, 302, 307, 308, 410 리디렉션 규칙을 만들고 루프와 체인을 확인하세요.",
+  "keywords": "301 리다이렉트 생성기 리디렉션 설정 htaccess 리다이렉트 netlify _redirects cloudflare pages nginx rewrite URL 이전 사이트 이전 SEO",
+  "steps": [
+    "대상 호스팅 플랫폼을 선택하세요: Cloudflare Pages, Netlify, Apache .htaccess 또는 Nginx.",
+    "이전 경로와 새 URL 쌍을 CSV, 탭 구분, 공백 구분 또는 화살표(->) 형식으로 붙여넣은 다음 기본 HTTP 상태 코드와 플랫폼 옵션을 선택하세요.",
+    "표시된 리디렉션 루프, 체인, 중복, 위험한 프로토콜을 확인한 뒤 생성된 설정을 복사하거나 플랫폼 파일을 다운로드하세요."
+  ],
+  "example": "기본 상태 301로 /old-blog -> /blog와 /about.html -> /about 쌍을 입력하면 Cloudflare Pages와 Netlify는 '/old-blog /blog 301'과 '/about.html /about 301'을 출력합니다. Apache .htaccess는 점을 정규식용으로 이스케이프해 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'를, Nginx는 'location = /about.html { return 301 /about$is_args$args; }'를 출력합니다. 여기에 /blog -> /news를 추가하면 리디렉션 체인 /old-blog → /blog → /news를 경고합니다.",
+  "faqs": [
+    {
+      "q": "301, 302, 308 리디렉션은 SEO에 어떤 영향을 주나요?",
+      "a": "301(Moved Permanently)과 308(Permanent Redirect)은 검색엔진에 순위 신호를 새 URL로 넘기라고 알립니다. 308은 원래 HTTP 메서드(POST 등)를 그대로 유지하고, 301은 GET 페이지 이전에 오래 쓰여 온 기본값입니다. 302(Found)나 307(Temporary Redirect)은 잠시 옮길 때만 사용해야 검색엔진이 원래 URL을 계속 색인합니다."
+    },
+    {
+      "q": "리디렉션 체인과 루프를 피해야 하는 이유는 무엇인가요?",
+      "a": "리디렉션 체인(/a → /b → /c)은 요청 왕복을 늘려 페이지 로딩을 늦추고 크롤 예산을 낭비하며 링크 가치를 잃을 수 있습니다. 리디렉션 루프(/a → /b → /a 또는 /a → /a)는 브라우저와 크롤러를 오류 상태에 빠뜨립니다. 모든 이전 URL은 최종 목적지로 바로 연결하세요."
+    },
+    {
+      "q": "Cloudflare Pages와 Netlify에서 _redirects 파일은 어디에 두나요?",
+      "a": "다운로드한 _redirects 파일(확장자 없음)을 사이트의 게시/빌드 출력 디렉터리에 저장하세요. Astro, Next.js 정적 내보내기, Vite, Hugo 같은 프레임워크에서는 보통 public/ 또는 static/이며, 배포 결과물의 루트에 놓이게 됩니다. 규칙은 위에서 아래로 평가되므로 구체적인 리디렉션을 와일드카드 규칙보다 앞에 두세요."
+    }
+  ],
+  "ui": {
+    "platformLabel": "대상 플랫폼",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "리디렉션 쌍",
+    "clear": "지우기",
+    "loadExample": "예시 불러오기",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "CSV, 탭, 공백, 화살표(->)를 지원합니다. #로 시작하는 줄은 무시됩니다. 각 줄 끝에 상태 코드를 덧붙일 수 있습니다. 이전 주소는 /old-blog 같은 경로이며 도메인, ?, #는 넣지 않습니다.",
+    "statusLabel": "기본 HTTP 상태",
+    "status301": "301 — 영구 이동",
+    "status302": "302 — 임시 이동(Found)",
+    "status307": "307 — 임시 리디렉션",
+    "status308": "308 — 영구 리디렉션",
+    "status410": "410 — 삭제됨(Gone)",
+    "optionTrailingSlash": "끝 슬래시 유무와 관계없이 일치",
+    "optionPreserveQueryApache": "쿼리 문자열 유지(QSA 플래그)",
+    "optionPreserveQueryNginx": "쿼리 문자열 유지($is_args$args)",
+    "optionForceHttps": "HTTPS 강제 코드 포함",
+    "optionNetlifyForce": "! 플래그로 강제 리디렉션(기존 파일보다 우선)",
+    "outputHeading": "생성된 규칙",
+    "statRules": "활성 규칙",
+    "statIssues": "진단 항목",
+    "issuesHeading": "발견된 문제",
+    "colLine": "줄",
+    "colType": "문제 유형",
+    "colDetails": "세부 정보",
+    "noIssues": "루프, 체인, 중복, 구문 오류가 발견되지 않았습니다.",
+    "emptyPrompt": "한 줄에 리디렉션 쌍을 하나씩 붙여넣으면 규칙이 생성됩니다.",
+    "cloudflare410Note": "참고: Cloudflare Pages의 _redirects는 HTTP 410 Gone을 기본 지원하지 않으므로, 410 항목은 Pages Function 또는 Worker 사용 안내와 함께 주석 처리됩니다.",
+    "issueLoop": "리디렉션 루프(제외됨)",
+    "issueChain": "리디렉션 체인",
+    "issueDuplicate": "원본 중복(제외됨)",
+    "issueUnsafeProtocol": "안전하지 않은 프로토콜 차단",
+    "issueInvalidLine": "잘못된 형식",
+    "issueInvalidSource": "잘못된 원본 경로",
+    "issueInvalidDestination": "잘못된 대상 URL",
+    "issueInvalidStatus": "지원하지 않는 상태 코드",
+    "issueNewlineInjection": "제어 문자/줄바꿈 문자 차단",
+    "errorInputLimit": "입력이 한도를 초과했습니다(최대 500,000자).",
+    "errorTooManyRules": "입력이 한도를 초과했습니다(리디렉션 최대 2,000줄).",
+    "errorInvalidStatus": "선택한 HTTP 상태 코드는 지원되지 않습니다.",
+    "errorNewlineInjection": "규칙 입력에서 안전하지 않은 줄바꿈 또는 null 문자가 거부되었습니다."
+  }
+}

@@ -374,3 +374,59 @@ test('links the redirect pairs field to its hint and reported problems', () => {
   assert.match(app, /<p id=\{problemId\} role="alert">/);
   assert.match(app, /<div id=\{problemId\} className="stack" role="alert">/);
 });
+
+test('rejects old paths with a query string or fragment, which no rule format can match', () => {
+  for (const platform of ['cloudflare', 'netlify', 'htaccess', 'nginx'] as const) {
+    const res = generateRedirects('/p?id=1 -> /new\n/q#top -> /new\n/gone?x 410\n/ok -> /new?ref=1#a', {
+      platform,
+      defaultStatus: 301,
+    });
+    assert.equal(res.ok, true);
+    if (!res.ok) return;
+    assert.deepEqual(
+      res.data.issues.map((i) => [i.kind, i.line]),
+      [
+        ['invalid-source', 1],
+        ['invalid-source', 2],
+        ['invalid-source', 3],
+      ],
+    );
+    assert.equal(res.data.ruleCount, 1);
+    assert.ok(res.data.output.includes('/new?ref=1#a'));
+  }
+});
+
+test('detects loops and chains through a destination query or fragment', () => {
+  const options = { platform: 'cloudflare', defaultStatus: 301 } as const;
+  for (const input of ['/a -> /a?x=1', '/a -> /a#top', '/a -> /b?x=1\n/b -> /a#top']) {
+    const res = generateRedirects(input, options);
+    assert.equal(res.ok, true);
+    if (!res.ok) return;
+    assert.equal(res.data.ruleCount, 0, input);
+    assert.equal(res.data.issues[0].kind, 'loop', input);
+  }
+
+  const chain = generateRedirects('/a -> /b?x=1\n/b -> /c', options);
+  assert.equal(chain.ok, true);
+  if (!chain.ok) return;
+  assert.equal(chain.data.issues[0].kind, 'chain');
+  assert.deepEqual(chain.data.issues[0].path, ['/a', '/b?x=1', '/c']);
+
+  const external = generateRedirects('/a -> https://example.com/a?x=1', options);
+  assert.equal(external.ok, true);
+  if (external.ok) assert.deepEqual(external.data.issues, []);
+});
+
+test('rejects a www host typed without a scheme instead of turning it into a path', () => {
+  const res = generateRedirects(
+    'www.example.com/old -> /new\n/old -> WWW.example.com/new\n/www.html -> /www\nwwwroot -> /w',
+    { platform: 'cloudflare', defaultStatus: 301 },
+  );
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+  assert.deepEqual(
+    res.data.issues.map((i) => i.kind),
+    ['invalid-source', 'invalid-destination'],
+  );
+  assert.equal(res.data.output, '/www.html /www 301\n/wwwroot /w 301');
+});

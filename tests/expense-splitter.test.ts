@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   buildSettlementCsv,
@@ -429,4 +430,79 @@ test('CSV keeps the comma layout unless another layout is asked for', () => {
   const lines = buildSettlementCsv(res.data, labels).split('\r\n');
   assert.equal(lines[2], 'Alice,300.00,140.00,160.00');
   assert.ok(lines.includes('Hotel,300.00,Alice,Alice; Bob; Cara'));
+});
+
+test('CSV export keeps typed text from running as a spreadsheet formula', () => {
+  const res = calculateSettlement({
+    participants: [
+      { id: 'p1', name: '=1+1' },
+      { id: 'p2', name: 'Ann-Marie' },
+    ],
+    expenses: [
+      { id: 'e1', description: '@SUM(A1)', amount: 10, payerId: 'p2', participantIds: ['p1', 'p2'] },
+      { id: 'e2', description: '-2+3', amount: 2, payerId: 'p2', participantIds: ['p1'] },
+    ],
+  });
+  assert.ok(res.ok);
+  const labels = {
+    sectionBalances: 'Balances',
+    sectionTransfers: 'Transfers',
+    sectionExpenses: 'Expenses',
+    person: 'Person',
+    totalPaid: 'Paid',
+    totalShare: 'Share',
+    netBalance: 'Net',
+    from: 'From',
+    to: 'To',
+    amount: 'Amount',
+    description: 'Description',
+    paidBy: 'Paid by',
+    splitAmong: 'Split among',
+  };
+  const lines = buildSettlementCsv(res.data, labels).split('\r\n');
+  // Negative money stays a number; only typed text gets the apostrophe.
+  assert.equal(lines[2], "'=1+1,0.00,7.00,-7.00");
+  assert.ok(lines.includes("'=1+1,Ann-Marie,7.00"));
+  assert.ok(lines.includes("'@SUM(A1),10.00,Ann-Marie,'=1+1; Ann-Marie"));
+  assert.ok(lines.includes("'-2+3,2.00,Ann-Marie,'=1+1"));
+});
+
+test('participant names that look the same on screen count as duplicates', () => {
+  const existing = [{ id: 'p1', name: 'Jos\u00e9 Lee' }];
+  for (const lookalike of ['Jose\u0301 Lee', 'jos\u00e9   lee', 'Jos\u00e9\u00a0Lee']) {
+    const res = validateParticipantName(lookalike, existing);
+    assert.deepEqual(res, { ok: false, error: 'duplicateParticipantName' }, lookalike);
+  }
+  assert.deepEqual(validateParticipantName('  Ann   Lee ', existing), { ok: true, data: 'Ann Lee' });
+  // Boundary: the length limit applies after spaces are collapsed.
+  const atLimit = 'a'.repeat(LIMITS.maxNameLength - 2);
+  assert.equal(validateParticipantName(atLimit + '    b', existing).ok, true);
+  assert.equal(validateParticipantName(atLimit + 'bbb', existing).ok, false);
+});
+
+test('copy does not promise the fewest transfers, which the greedy plan cannot guarantee', () => {
+  const names = ['a', 'b', 'c', 'd', 'e', 'f'];
+  const res = calculateSettlement({
+    participants: names.map((id) => ({ id, name: id })),
+    // +5, +4 against -4, -3, -2: the best plan needs 3 transfers, greedy uses 4.
+    expenses: [
+      { id: '1', description: 'x', amount: 4, payerId: 'a', participantIds: ['c'] },
+      { id: '2', description: 'x', amount: 1, payerId: 'a', participantIds: ['d'] },
+      { id: '3', description: 'x', amount: 2, payerId: 'b', participantIds: ['d'] },
+      { id: '4', description: 'x', amount: 2, payerId: 'b', participantIds: ['e'] },
+    ],
+  });
+  assert.ok(res.ok);
+  assert.equal(res.data.transfers.length, 4);
+  verifyTransfersSettleToZero(res.data);
+
+  const dir = new URL('../src/apps/expense-splitter/locales/', import.meta.url);
+  for (const file of readdirSync(dir)) {
+    const text = readFileSync(new URL(file, dir), 'utf8');
+    assert.doesNotMatch(
+      text,
+      /minimum transfers|fewest|toi gian chuyen khoan|ít lần chuyển khoản nhất|tối giản|m\u00ednimas transferencias|\u6700\u5c11|transferts minimum|m\u00ednimo de transfer|minimo di bonifici/i,
+      file,
+    );
+  }
 });

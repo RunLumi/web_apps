@@ -515,6 +515,7 @@ export default function App({ lang, ui, common }: AppProps) {
                         <button
                           type="button"
                           className="btn"
+                          aria-label={`${ui.removeWaypoint}: ${wp.name}`}
                           onClick={() => handleRemoveWaypoint(wp.id)}
                         >
                           {ui.removeWaypoint}

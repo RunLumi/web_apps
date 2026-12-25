@@ -2,7 +2,7 @@
   "name": "JSON to Go & Rust Structs",
   "title": "JSON to Go Struct & Rust Serde Struct Converter",
   "summary": "Generate idiomatic Go structs or Rust Serde structs from JSON payloads with smart field naming and nullable inference.",
-  "description": "Convert JSON objects and arrays into Go structs (with initialisms, json tags, omitempty, pointer nullables, and any/interface{}) or Rust Serde structs (with serde rename, keyword escaping, Option<T>, Vec<T>, and pub visibility) entirely in your browser.",
+  "description": "Convert JSON to Go structs with json tags or to Rust Serde structs with Option<T> and Vec<T>. Handles Go initialisms, nulls and Rust keywords.",
   "keywords": "json to go struct converter json to rust serde struct golang rust codegen omitempty option serde rename",
   "steps": [
     "Paste a JSON payload (up to 500 KB) or keep the built-in API user sample loaded.",
@@ -13,15 +13,15 @@
   "faqs": [
     {
       "q": "How are Go initialisms and Rust keywords handled?",
-      "a": "Go field names uppercase standard initialisms such as ID, URL, API, HTTP, JSON, and UUID (so api_url becomes APIURL and user_id becomes UserID). Rust field names use snake_case, add #[serde(rename = \"...\")] whenever the JSON key differs, and escape keywords like type, match, and ref as r#type, r#match, and r#ref."
+      "a": "Go field names uppercase standard initialisms such as ID, URL, API, HTTP, JSON, and UUID (so api_url becomes APIURL and user_id becomes UserID). Rust field names use snake_case, add #[serde(rename = \"...\")] whenever the JSON key differs, and escape keywords like type, match, and ref as r#type, r#match, and r#ref. A Rust struct name that would clash with String, Vec, Option, Self, Serialize, or Deserialize gets a number suffix."
     },
     {
       "q": "How does the converter handle null values and mismatched array items?",
-      "a": "When scanning an array of objects, all keys are merged into a single struct. Fields that are null or missing from any element become pointers (*T) in Go or Option<T> in Rust. Mixed integers and decimals widen to float64 / f64, and empty or incompatible arrays fall back to any / interface{} or serde_json::Value."
+      "a": "When scanning an array of objects, all keys are merged into a single struct. Fields that are null or missing from any element become pointers (*T) in Go (slices and any / interface{} stay as they are) or Option<T> in Rust. Mixed integers and decimals widen to float64 / f64, and empty or incompatible arrays fall back to any / interface{} or serde_json::Value."
     },
     {
       "q": "Does this tool upload my JSON payload to a server?",
-      "a": "No. JSON parsing, depth validation, type inference, and code generation run completely inside your browser tab with zero network requests and no browser storage."
+      "a": "No. Parsing, type inference and code generation run in your browser. The JSON you enter is never sent, saved or added to the page address."
     }
   ],
   "ui": {

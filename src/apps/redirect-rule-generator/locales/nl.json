@@ -1,0 +1,73 @@
+{
+  "name": "301-redirectgenerator (.htaccess, Netlify, Cloudflare, Nginx)",
+  "title": "301-redirectgenerator: htaccess, Nginx, Netlify",
+  "summary": "Zet een lijst met verhuisde URL's om in redirectconfiguraties die je direct kunt plaatsen, met controle op lussen, ketens, dubbele regels en onveilige protocollen.",
+  "description": "Plak oude paden en nieuwe URL's en maak 301-, 302-, 307-, 308- of 410-redirects voor .htaccess, Nginx, Netlify, Cloudflare Pages, met lus- en ketencheck.",
+  "keywords": "301 redirect generator htaccess redirect maken url doorverwijzen netlify _redirects cloudflare pages nginx rewrite bulk redirects seo website migratie",
+  "steps": [
+    "Kies je hostingplatform: Cloudflare Pages, Netlify, Apache .htaccess of Nginx.",
+    "Plak paren van oud pad en nieuwe URL als CSV, gescheiden door tabs of spaties, of met een pijl (->), en kies daarna de standaard HTTP-statuscode en de platformopties.",
+    "Controleer gemelde redirectlussen, ketens, dubbele regels of onveilige protocollen en kopieer de configuratie of download het bestand voor je platform."
+  ],
+  "example": "Met de paren /old-blog -> /blog en /about.html -> /about en standaardstatus 301 geven Cloudflare Pages en Netlify '/old-blog /blog 301' en '/about.html /about 301'; Apache .htaccess escapet de punt voor de regex tot 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; Nginx geeft 'location = /about.html { return 301 /about$is_args$args; }'. Voeg je ook /blog -> /news toe, dan waarschuwt de tool voor een redirectketen: /old-blog → /blog → /news.",
+  "faqs": [
+    {
+      "q": "Wat betekenen 301-, 302- en 308-redirects voor SEO?",
+      "a": "Met 301 (Moved Permanently) en 308 (Permanent Redirect) geef je zoekmachines aan dat rankingsignalen naar de nieuwe URL moeten overgaan; 308 behoudt strikt de oorspronkelijke HTTP-methode (zoals POST), terwijl 301 de vertrouwde standaard is voor verhuisde GET-pagina's. Gebruik 302 (Found) of 307 (Temporary Redirect) alleen voor tijdelijke verplaatsingen, zodat zoekmachines de oorspronkelijke URL blijven indexeren."
+    },
+    {
+      "q": "Waarom moet ik redirectketens en -lussen vermijden?",
+      "a": "Redirectketens (/a → /b → /c) kosten extra verzoeken, vertragen het laden, verspillen crawlbudget en kunnen linkwaarde verliezen. Redirectlussen (/a → /b → /a of /a → /a) laten browsers en crawlers vastlopen op een fout. Verwijs elke oude URL direct naar de eindbestemming."
+    },
+    {
+      "q": "Waar plaats ik het bestand _redirects bij Cloudflare Pages en Netlify?",
+      "a": "Sla het gedownloade bestand _redirects (zonder extensie) op in de publicatie- of buildmap van je site, meestal public/ of static/ bij Astro, een statische Next.js-export, Vite of Hugo, zodat het in de hoofdmap van de deploy terechtkomt. Regels worden van boven naar beneden verwerkt, dus zet specifieke redirects vóór wildcardregels."
+    }
+  ],
+  "ui": {
+    "platformLabel": "Doelplatform",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "Redirectparen",
+    "clear": "Wissen",
+    "loadExample": "Voorbeeld laden",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "Ondersteunt CSV, tabs, spaties of een pijl (->). Regels die met # beginnen worden genegeerd. Aan het eind van elke regel kun je een statuscode zetten. De oude kant is een pad zoals /old-blog, zonder domein, ? of #.",
+    "statusLabel": "Standaard HTTP-status",
+    "status301": "301 — Permanent verplaatst",
+    "status302": "302 — Gevonden (tijdelijk)",
+    "status307": "307 — Tijdelijke redirect",
+    "status308": "308 — Permanente redirect",
+    "status410": "410 — Verdwenen (verwijderd)",
+    "optionTrailingSlash": "Zowel met als zonder slash aan het eind matchen",
+    "optionPreserveQueryApache": "Querystrings behouden (QSA-vlag)",
+    "optionPreserveQueryNginx": "Querystrings behouden ($is_args$args)",
+    "optionForceHttps": "Fragment voor verplicht HTTPS toevoegen",
+    "optionNetlifyForce": "Redirect afdwingen met ! (gaat vóór bestaande bestanden)",
+    "outputHeading": "Gegenereerde regels",
+    "statRules": "Actieve regels",
+    "statIssues": "Meldingen",
+    "issuesHeading": "Gevonden problemen",
+    "colLine": "Regel",
+    "colType": "Probleem",
+    "colDetails": "Toelichting",
+    "noIssues": "Geen lussen, ketens, dubbele regels of syntaxfouten gevonden.",
+    "emptyPrompt": "Plak één redirectpaar per regel om regels te genereren.",
+    "cloudflare410Note": "Let op: _redirects van Cloudflare Pages ondersteunt HTTP 410 Gone niet, dus 410-regels worden als commentaar opgenomen met de tip een Pages Function of Worker te gebruiken.",
+    "issueLoop": "Redirectlus (overgeslagen)",
+    "issueChain": "Redirectketen",
+    "issueDuplicate": "Dubbele bron (overgeslagen)",
+    "issueUnsafeProtocol": "Onveilig protocol geblokkeerd",
+    "issueInvalidLine": "Ongeldige notatie",
+    "issueInvalidSource": "Ongeldig bronpad",
+    "issueInvalidDestination": "Ongeldige doel-URL",
+    "issueInvalidStatus": "Niet-ondersteunde statuscode",
+    "issueNewlineInjection": "Stuurtekens of regeleinden geblokkeerd",
+    "errorInputLimit": "De invoer is te groot (maximaal 500.000 tekens).",
+    "errorTooManyRules": "De invoer is te groot (maximaal 2.000 redirectregels).",
+    "errorInvalidStatus": "De gekozen HTTP-statuscode wordt niet ondersteund.",
+    "errorNewlineInjection": "Onveilige regeleinden of null-tekens in de regelinvoer zijn geweigerd."
+  }
+}

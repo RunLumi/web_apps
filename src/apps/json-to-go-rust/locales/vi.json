@@ -2,26 +2,26 @@
   "name": "JSON sang Struct Go & Rust",
   "title": "Chuyển đổi JSON sang Struct Go & Struct Rust Serde",
   "summary": "Tạo struct Go chuẩn idiomatic hoặc struct Rust Serde từ JSON với tự động đặt tên trường và suy luận kiểu nullable.",
-  "description": "Chuyển đối tượng và mảng JSON thành struct Go (hỗ trợ viết hoa từ viết tắt, thẻ json, omitempty, con trỏ nullable và any/interface{}) hoặc struct Rust Serde (serde rename, thoát từ khóa, Option<T>, Vec<T> và từ khóa pub) ngay trên trình duyệt.",
+  "description": "Chuyển JSON thành struct Go có thẻ json hoặc struct Rust Serde dùng Option<T>, Vec<T>. Xử lý từ viết tắt trong Go, giá trị null và từ khóa Rust.",
   "keywords": "json sang go struct json sang rust serde chuyen doi json golang rust codegen omitempty option serde rename",
   "steps": [
     "Dán dữ liệu JSON (tối đa 500 KB) hoặc dùng ngay dữ liệu mẫu API user có sẵn.",
-    "Chọn tab Go struct hoặc Rust Serde, đặt tên struct gốc rồi bật tắt các tùy chọn như omitempty, lồng trực tiếp struct, dùng any/interface{} hoặc thêm pub.",
+    "Chọn tab Struct Go hoặc Rust Serde, đặt tên struct gốc rồi bật tắt các tùy chọn như omitempty, lồng trực tiếp struct, dùng any/interface{} hoặc thêm pub.",
     "Xem thống kê số struct và trường dữ liệu, sao chép mã nguồn hoặc tải xuống tệp .go / .rs."
   ],
   "example": "Với đầu vào {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} và tên gốc Account, chế độ Go sinh struct Account (UserID int64, APIURL string, Type string, Posts []Post kèm thẻ json omitempty) và Post (ID int64, Summary *string). Ở chế độ Rust Serde, kết quả là pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) và pub struct Post (id: i64, summary: Option<String>).",
   "faqs": [
     {
       "q": "Các từ viết tắt trong Go và từ khóa trong Rust được xử lý ra sao?",
-      "a": "Ở Go, công cụ tự động viết hoa các từ viết tắt phổ biến như ID, URL, API, HTTP, JSON và UUID (ví dụ api_url thành APIURL, user_id thành UserID). Ở Rust, tên trường được đổi sang snake_case, tự thêm #[serde(rename = \"...\")] khi khác khóa gốc và thoát từ khóa như type, match, ref thành r#type, r#match, r#ref."
+      "a": "Ở Go, công cụ tự động viết hoa các từ viết tắt phổ biến như ID, URL, API, HTTP, JSON và UUID (ví dụ api_url thành APIURL, user_id thành UserID). Ở Rust, tên trường được đổi sang snake_case, tự thêm #[serde(rename = \"...\")] khi khác khóa gốc và thoát từ khóa như type, match, ref thành r#type, r#match, r#ref. Tên struct Rust nếu trùng với String, Vec, Option, Self, Serialize hoặc Deserialize sẽ được thêm số phía sau."
     },
     {
       "q": "Giá trị null và các phần tử mảng không đồng nhất được suy luận thế nào?",
-      "a": "Công cụ duyệt toàn bộ phần tử trong mảng đối tượng và gộp tất cả khóa vào một struct chung. Trường bị null hoặc thiếu ở ít nhất một phần tử sẽ thành con trỏ (*T) trong Go hoặc Option<T> trong Rust. Mảng lẫn số nguyên và số thực được mở rộng thành float64 / f64; mảng rỗng hoặc khác kiểu dùng any / interface{} hay serde_json::Value."
+      "a": "Công cụ duyệt toàn bộ phần tử trong mảng đối tượng và gộp tất cả khóa vào một struct chung. Trường bị null hoặc thiếu ở ít nhất một phần tử sẽ thành con trỏ (*T) trong Go (slice và any / interface{} giữ nguyên) hoặc Option<T> trong Rust. Mảng lẫn số nguyên và số thực được mở rộng thành float64 / f64; mảng rỗng hoặc khác kiểu dùng any / interface{} hay serde_json::Value."
     },
     {
       "q": "Dữ liệu JSON của tôi có bị gửi lên máy chủ không?",
-      "a": "Không. Mọi bước phân tích cú pháp, kiểm tra độ lồng nhau, suy luận kiểu và sinh mã đều chạy hoàn toàn trên trình duyệt của bạn, không gọi mạng và không lưu vào bộ nhớ trình duyệt."
+      "a": "Không. Việc phân tích cú pháp, suy luận kiểu và sinh mã chạy trên trình duyệt của bạn. JSON bạn nhập không bao giờ được gửi đi, lưu lại hay thêm vào địa chỉ trang."
     }
   ],
   "ui": {
@@ -35,7 +35,7 @@
     "rootNameAria": "Tên struct gốc",
     "jsonInputAria": "JSON đầu vào",
     "targetLabel": "Định dạng đầu ra",
-    "targetGo": "Go struct",
+    "targetGo": "Struct Go",
     "targetRust": "Rust Serde",
     "optionsHeading": "Tùy chọn",
     "omitEmptyToggle": "Thêm omitempty vào thẻ json (Go)",

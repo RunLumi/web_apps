@@ -3,7 +3,7 @@
   "title": "Trip & group expense settlement calculator — who owes whom",
   "summary": "Split shared trip, dinner, or roommate bills with cent-exact math and subset splits, then see a short transfer plan that settles every balance to zero.",
   "description": "Free trip and group expense settlement calculator. Record who paid each bill and who shared it, then get a short transfer plan to settle up.",
-  "keywords": "trip expense splitter group bill calculator who owes whom settle debts minimum transfers splitwise alternative subset split roommate budget",
+  "keywords": "trip expense splitter group bill calculator who owes whom settle debts splitwise alternative subset split roommate budget",
   "steps": [
     "Add everyone in your group and remove anyone who is not part of the trip. Use the sample Alice, Bob, and Cara trip to see how balances update live.",
     "Record each expense with a description, amount, payer, and the checkboxes for who shared it—uncheck anyone who skipped an item for subset splits.",

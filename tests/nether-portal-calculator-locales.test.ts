@@ -60,9 +60,13 @@ describe('nether-portal-calculator locale packs', () => {
       'fr.json',
       'it.json',
       'ja.json',
+      'ko.json',
+      'nl.json',
       'pt-br.json',
       'pt-pt.json',
       'vi.json',
+      'zh-hans.json',
+      'zh-hant.json',
     ]);
   });
 

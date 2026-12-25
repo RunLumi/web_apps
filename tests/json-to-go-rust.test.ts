@@ -246,4 +246,39 @@ describe('json-to-go-rust codegen', () => {
     assert.equal(tooLarge.ok, false);
     if (!tooLarge.ok) assert.equal(tooLarge.error, 'tooLarge');
   });
+
+  it('renames Rust structs that would clash with Self, std types or serde derives', () => {
+    const input = JSON.stringify({
+      self: { a: 1 },
+      string: { b: 'x' },
+      option: { c: null },
+      serialize: { d: true },
+      deserialize: { e: 1 },
+    });
+    const res = generateCode(input, { target: 'rust', rootName: 'Vec' });
+    if (!res.ok) assert.fail(res.error);
+    assert.match(res.code, /pub struct Vec2 \{/);
+    for (const name of ['Self2', 'String2', 'Option2', 'Serialize2', 'Deserialize2']) {
+      assert.match(res.code, new RegExp(`pub struct ${name} \\{`));
+    }
+    assert.doesNotMatch(res.code, /struct (Self|String|Option|Serialize|Deserialize|Vec) /);
+    assert.match(res.code, /pub b: String,/);
+  });
+
+  it('escapes the Rust 2024 keyword gen but leaves longer names alone', () => {
+    const res = generateCode('{"gen":1,"genre":"a"}', { target: 'rust' });
+    if (!res.ok) assert.fail(res.error);
+    assert.match(res.code, /pub r#gen: i64,/);
+    assert.match(res.code, /pub genre: String,/);
+  });
+
+  it('keeps a "-" key in Go tags instead of emitting the skip-field tag', () => {
+    for (const omitEmpty of [false, true]) {
+      const res = generateCode('{"-":1,"a-b":2}', { target: 'go', omitEmpty });
+      if (!res.ok) assert.fail(res.error);
+      assert.match(res.code, omitEmpty ? /json:"-,omitempty"/ : /json:"-,"/);
+      assert.doesNotMatch(res.code, /json:"-"/);
+      assert.match(res.code, omitEmpty ? /json:"a-b,omitempty"/ : /json:"a-b"/);
+    }
+  });
 });

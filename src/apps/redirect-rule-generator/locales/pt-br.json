@@ -2,11 +2,11 @@
   "name": "Gerador de regras de redirecionamento 301 (.htaccess, Netlify, Cloudflare, Nginx)",
   "title": "Gerador de redirecionamento 301: htaccess, Nginx, Netlify",
   "summary": "Converta em massa pares de URLs de uma migração em configurações de redirecionamento prontas para publicar, com verificação automática de loops, cadeias, duplicatas e protocolos inseguros.",
-  "description": "Cole URLs antigas e novas e gere regras 301, 302, 307, 308 ou 410 para .htaccess, Nginx, Netlify e Cloudflare Pages, com alerta de loops e cadeias.",
+  "description": "Cole caminhos antigos e URLs novas e gere regras 301, 302, 307, 308 ou 410 para .htaccess, Nginx, Netlify e Cloudflare Pages, com aviso de loops e cadeias.",
   "keywords": "gerador de redirecionamento 301 htaccess regras de redirecionamento netlify _redirects cloudflare pages nginx rewrite redirecionar url em massa migração seo",
   "steps": [
     "Selecione a plataforma de hospedagem de destino: Cloudflare Pages, Netlify, Apache .htaccess ou Nginx.",
-    "Cole os pares de URL antiga e nova em CSV, separados por tabulação, espaço ou seta (->), e depois escolha o código de status HTTP padrão e as opções da plataforma.",
+    "Cole os pares de caminho antigo e URL nova em CSV, separados por tabulação, espaço ou seta (->), e depois escolha o código de status HTTP padrão e as opções da plataforma.",
     "Confira os loops de redirecionamento, cadeias, duplicatas ou protocolos inseguros sinalizados e então copie a configuração gerada ou baixe o arquivo da plataforma."
   ],
   "example": "Com os pares /old-blog -> /blog e /about.html -> /about e o status padrão 301: Cloudflare Pages e Netlify geram '/old-blog /blog 301' e '/about.html /about 301'; o Apache .htaccess escapa o ponto na expressão regular: 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; o Nginx gera 'location = /about.html { return 301 /about$is_args$args; }'. Se você também adicionar /blog -> /news, a ferramenta avisa sobre uma cadeia de redirecionamento: /old-blog → /blog → /news.",
@@ -34,7 +34,7 @@
     "clear": "Limpar",
     "loadExample": "Carregar exemplo",
     "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
-    "inputHint": "Aceita CSV, tabulação, espaço ou seta (->). Linhas que começam com # são ignoradas. Você pode adicionar um código de status ao final de qualquer linha.",
+    "inputHint": "Aceita CSV, tabulação, espaço ou seta (->). Linhas que começam com # são ignoradas. Você pode adicionar um código de status ao final de qualquer linha. O lado antigo é um caminho como /old-blog, sem domínio, ? nem #.",
     "statusLabel": "Status HTTP padrão",
     "status301": "301 — Movido permanentemente",
     "status302": "302 — Encontrado (temporário)",

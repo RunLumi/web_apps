@@ -224,3 +224,38 @@ test('links the error messages to the invalid coordinate inputs', () => {
   assert.match(app, /<p id=\{inputErrorId\} role="alert">/);
   assert.match(app, /<p id=\{compareErrorId\} role="alert">/);
 });
+
+test('measures portal distance between whole blocks, like the converter', () => {
+  // Decimal input: the same block is zero distance apart.
+  const same = comparePortalDistance(
+    { x: 800, y: 64, z: -401 },
+    { x: 800.9, y: 64.5, z: -400.2 },
+    'overworld',
+  );
+  assert.equal(same.ok, true);
+  if (same.ok) assert.equal(same.value.distance3d, 0);
+
+  // Boundary: block 128 is still inside the radius, block 129 is outside.
+  const inside = comparePortalDistance({ x: 0, y: 64, z: 0 }, { x: 128.9, y: 64, z: 0 }, 'overworld');
+  assert.equal(inside.ok, true);
+  if (inside.ok) assert.equal(inside.value.conflict, true);
+  const outside = comparePortalDistance({ x: 0, y: 64, z: 0 }, { x: -128.1, y: 64, z: 0 }, 'overworld');
+  assert.equal(outside.ok, true);
+  if (outside.ok) assert.equal(outside.value.conflict, false);
+
+  // Failure path: bounds are checked before rounding down.
+  const past = comparePortalDistance(
+    { x: 0, y: 64, z: 0 },
+    { x: MAX_XZ + 0.5, y: 64, z: 0 },
+    'overworld',
+  );
+  assert.equal(past.ok, false);
+});
+
+test('names each waypoint Remove button after its portal', () => {
+  const app = readFileSync(
+    new URL('../src/apps/nether-portal-calculator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(app.includes('aria-label={`${ui.removeWaypoint}: ${wp.name}`}'));
+});

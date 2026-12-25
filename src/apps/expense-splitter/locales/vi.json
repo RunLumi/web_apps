@@ -1,15 +1,15 @@
 {
   "name": "Chia tiền nhóm & chuyến đi",
   "title": "Chia tiền nhóm & du lịch: ai nợ ai và cách tất toán gọn",
-  "summary": "Chia hóa đơn chuyến đi, ăn uống hoặc phòng trọ chính xác tới từng xu, hỗ trợ chia riêng cho từng nhóm nhỏ và gợi ý ít lần chuyển khoản nhất để tất toán về 0.",
+  "summary": "Chia hóa đơn chuyến đi, ăn uống hoặc phòng trọ chính xác tới từng xu, hỗ trợ chia riêng cho từng nhóm nhỏ và gợi ý phương án chuyển khoản gọn để tất toán về 0.",
   "description": "Công cụ chia tiền chuyến đi và nhóm miễn phí, chính xác tới từng xu. Ghi người trả, tích người cùng chi và xem cách tất toán với ít lần chuyển khoản.",
-  "keywords": "chia tien nhom du lich tinh ai no ai quyet toan chuyen di chia bill ban be toi gian chuyen khoan split bill expense splitter",
+  "keywords": "chia tien nhom du lich tinh ai no ai quyet toan chuyen di chia bill ban be split bill expense splitter",
   "steps": [
     "Thêm đầy đủ thành viên trong nhóm hoặc xóa người không tham gia. Dữ liệu mẫu Alice, Bob và Cara giúp bạn xem ngay cách số dư tự động cập nhật.",
     "Nhập từng khoản chi gồm mô tả, số tiền, người trả và tích chọn những người cùng chia — bỏ tích người không tham gia để chia theo nhóm nhỏ.",
     "Xem bảng số dư ròng từng người và danh sách chuyển khoản để tất toán, sau đó sao chép bản tóm tắt hoặc tải xuống file CSV."
   ],
-  "example": "Trong chuyến đi 3 người gồm Alice, Bob và Cara: Alice trả $300.00 tiền Hotel (khách sạn), Bob trả $90.00 tiền Dinner (bữa tối), Cara trả $30.00 tiền Coffee (cà phê), tất cả đều chia đều cho cả 3. Tổng chi là $420.00 ($140.00 mỗi người). Số dư ròng: Alice +$160.00 (được nhận lại), Bob −$50.00 (cần trả), Cara −$110.00 (cần trả). Thuật toán tất toán tối giản xử lý gọn chỉ trong 2 lần chuyển khoản: Cara trả Alice $110.00 và Bob trả Alice $50.00 — đưa số dư tất cả mọi người về đúng $0.00.",
+  "example": "Trong chuyến đi 3 người gồm Alice, Bob và Cara: Alice trả $300.00 tiền Hotel (khách sạn), Bob trả $90.00 tiền Dinner (bữa tối), Cara trả $30.00 tiền Coffee (cà phê), tất cả đều chia đều cho cả 3. Tổng chi là $420.00 ($140.00 mỗi người). Số dư ròng: Alice +$160.00 (được nhận lại), Bob −$50.00 (cần trả), Cara −$110.00 (cần trả). Thuật toán tất toán tham lam xử lý gọn chỉ trong 2 lần chuyển khoản: Cara trả Alice $110.00 và Bob trả Alice $50.00 — đưa số dư tất cả mọi người về đúng $0.00.",
   "faqs": [
     {
       "q": "Tiền lẻ không chia hết từng xu được xử lý thế nào?",

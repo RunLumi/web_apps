@@ -1,0 +1,73 @@
+{
+  "name": "301 重新導向規則產生器（.htaccess、Netlify、Cloudflare、Nginx）",
+  "title": "301 重新導向產生器：htaccess、Nginx、Netlify",
+  "summary": "將大量網址搬遷對照表轉成可直接部署的重新導向設定，並自動檢查迴圈、連鎖轉址、重複項目與不安全的通訊協定。",
+  "description": "貼上舊路徑與新網址，產生適用於 .htaccess、Nginx、Netlify、Cloudflare Pages 的 301、302、307、308、410 重新導向（轉址）規則，並檢查轉址迴圈與連鎖轉址。",
+  "keywords": "301轉址產生器 301重新導向 htaccess轉址 網址轉址 netlify _redirects cloudflare pages nginx rewrite 批次轉址 網站搬家 SEO",
+  "steps": [
+    "選擇目標主機平台：Cloudflare Pages、Netlify、Apache .htaccess 或 Nginx。",
+    "以 CSV、定位字元、空格或箭頭（->）格式貼上舊路徑與新網址的對應，再選擇預設 HTTP 狀態碼與平台選項。",
+    "檢查標示出的重新導向迴圈、連鎖轉址、重複項目或不安全的通訊協定，然後複製產生的設定，或下載平台對應的檔案。"
+  ],
+  "example": "以預設狀態碼 301 輸入 /old-blog -> /blog 與 /about.html -> /about：Cloudflare Pages 和 Netlify 輸出 '/old-blog /blog 301' 與 '/about.html /about 301'；Apache .htaccess 會為正規表示式跳脫句點，輸出 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'；Nginx 輸出 'location = /about.html { return 301 /about$is_args$args; }'。若再加上 /blog -> /news，工具會警告連鎖轉址：/old-blog → /blog → /news。",
+  "faqs": [
+    {
+      "q": "301、302 和 308 重新導向對 SEO 有什麼影響？",
+      "a": "301（Moved Permanently）與 308（Permanent Redirect）會告訴搜尋引擎將排名訊號轉移到新網址；308 嚴格保留原本的 HTTP 方法（例如 POST），301 則是 GET 頁面搬遷長年沿用的預設做法。302（Found）或 307（Temporary Redirect）只適合短期轉址，讓搜尋引擎繼續索引原網址。"
+    },
+    {
+      "q": "為什麼要避免連鎖轉址和轉址迴圈？",
+      "a": "連鎖轉址（/a → /b → /c）會增加網路往返、拖慢頁面載入、浪費檢索預算，也可能流失連結權重。轉址迴圈（/a → /b → /a 或 /a → /a）會讓瀏覽器和爬蟲卡在錯誤狀態。請讓每個舊網址直接指向最終目的地。"
+    },
+    {
+      "q": "在 Cloudflare Pages 和 Netlify 上，_redirects 檔案要放在哪裡？",
+      "a": "將下載的 _redirects 檔案（沒有副檔名）存到網站的發布／建置輸出目錄，在 Astro、Next.js 靜態匯出、Vite 或 Hugo 中通常是 public/ 或 static/，讓它位於部署內容的根目錄。規則由上而下比對，因此特定的轉址要放在萬用字元規則之前。"
+    }
+  ],
+  "ui": {
+    "platformLabel": "目標平台",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "重新導向對應",
+    "clear": "清除",
+    "loadExample": "載入範例",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "支援 CSV、定位字元、空格或箭頭（->）。以 # 開頭的行會略過。任一行結尾都可加上狀態碼。舊網址端請填 /old-blog 這類路徑，不含網域、? 或 #。",
+    "statusLabel": "預設 HTTP 狀態碼",
+    "status301": "301 — 永久移動",
+    "status302": "302 — 暫時移動（Found）",
+    "status307": "307 — 暫時重新導向",
+    "status308": "308 — 永久重新導向",
+    "status410": "410 — 已移除（Gone）",
+    "optionTrailingSlash": "結尾有無斜線都比對",
+    "optionPreserveQueryApache": "保留查詢字串（QSA 旗標）",
+    "optionPreserveQueryNginx": "保留查詢字串（$is_args$args）",
+    "optionForceHttps": "加入強制 HTTPS 程式片段",
+    "optionNetlifyForce": "以 ! 旗標強制轉址（覆蓋現有檔案）",
+    "outputHeading": "產生的規則",
+    "statRules": "生效規則",
+    "statIssues": "診斷項目",
+    "issuesHeading": "偵測到的問題",
+    "colLine": "行號",
+    "colType": "問題類型",
+    "colDetails": "詳細資訊",
+    "noIssues": "未發現迴圈、連鎖轉址、重複項目或語法錯誤。",
+    "emptyPrompt": "每行貼上一組轉址對應即可產生規則。",
+    "cloudflare410Note": "注意：Cloudflare Pages 的 _redirects 原生不支援 HTTP 410 Gone，因此 410 項目會改為註解，並提示改用 Pages Function 或 Worker。",
+    "issueLoop": "轉址迴圈（已略過）",
+    "issueChain": "連鎖轉址",
+    "issueDuplicate": "來源重複（已略過）",
+    "issueUnsafeProtocol": "已封鎖不安全的通訊協定",
+    "issueInvalidLine": "格式無效",
+    "issueInvalidSource": "來源路徑無效",
+    "issueInvalidDestination": "目的地網址無效",
+    "issueInvalidStatus": "不支援的狀態碼",
+    "issueNewlineInjection": "已封鎖控制字元或換行字元",
+    "errorInputLimit": "輸入超過上限（最多 500,000 個字元）。",
+    "errorTooManyRules": "輸入超過上限（最多 2,000 行轉址）。",
+    "errorInvalidStatus": "不支援所選的 HTTP 狀態碼。",
+    "errorNewlineInjection": "規則輸入含有不安全的換行或 null 字元，已拒絕。"
+  }
+}

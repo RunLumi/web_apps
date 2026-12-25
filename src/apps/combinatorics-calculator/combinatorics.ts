@@ -81,14 +81,19 @@ export type CombinatoricsResult = {
 
 const INTEGER_PATTERN = /^[+-]?\d+$/;
 const NUMBER_PATTERN = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+// A comma, underscore or space counts as digit grouping only before a full group of three.
+const GROUPED_PATTERN = /^[+-]?[1-9]\d{0,2}(?:[,_\s]\d{3})+$/;
 
 export function parseIntegerInput(raw: string, field: ValidationField): Result<number> {
-  const trimmed = raw.trim().replaceAll(',', '').replaceAll('_', '').replaceAll(' ', '');
+  const text = raw.trim();
+  // "3,5" is a decimal in many locales, so it must not be read as 35.
+  const trimmed = GROUPED_PATTERN.test(text) ? text.replace(/[,_\s]/g, '') : text;
   if (!trimmed) {
     return { ok: false, error: 'empty', field };
   }
   if (!INTEGER_PATTERN.test(trimmed)) {
-    if (NUMBER_PATTERN.test(trimmed) && Number.isFinite(Number(trimmed))) {
+    const dotted = trimmed.replace(',', '.');
+    if (NUMBER_PATTERN.test(dotted) && Number.isFinite(Number(dotted))) {
       return { ok: false, error: 'not_integer', field };
     }
     return { ok: false, error: 'invalid_number', field };
@@ -513,4 +518,11 @@ export function localizeFormatted(formatted: FormattedBigInt, code: string): Loc
 /** The localized display of a plain integer, such as a step's numerator. */
 export function localizeBigInt(value: bigint, code: string): LocalizedValue {
   return localizeFormatted(formatBigIntValue(value), code);
+}
+
+/** One short line with the two main counts, for the status region that screen readers announce. */
+export function resultStatusLine(result: CombinatoricsResult, code: string): string {
+  const { n, r, combinations, permutations } = result;
+  const show = (data: FormattedBigInt) => localizeFormatted(data, code).display;
+  return `C(${n}, ${r}) = ${show(combinations)} · P(${n}, ${r}) = ${show(permutations)}`;
 }

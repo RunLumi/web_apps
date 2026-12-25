@@ -1,0 +1,56 @@
+{
+  "name": "De JSON a structs de Go y Rust",
+  "title": "Conversor de JSON a struct de Go y Rust Serde",
+  "summary": "Genera structs de Go o de Rust Serde a partir de JSON, con nombres de campo automáticos y detección de valores nulos.",
+  "description": "Pasa de JSON a structs de Go con etiquetas json o a structs de Rust Serde con Option<T> y Vec<T>, respetando siglas, nulos y palabras reservadas.",
+  "keywords": "conversor json a struct go, json a golang, json a struct rust, json a serde rust, generar structs a partir de json, pasar json a go",
+  "steps": [
+    "Pega un JSON (de hasta 500 KB) o deja cargado el ejemplo de usuario de API.",
+    "Cambia entre las pestañas Struct de Go y Rust Serde, pon nombre al struct raíz y ajusta opciones como omitempty, structs anidados en línea, any/interface{} o campos pub.",
+    "Comprueba las cifras de structs y campos, copia el código generado o descárgalo en un fichero .go o .rs."
+  ],
+  "example": "Si introduces {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} con el nombre raíz Account, en Go se obtienen los structs Account (UserID int64, APIURL string, Type string, Posts []Post con etiquetas json omitempty) y Post (ID int64, Summary *string). En el modo Rust Serde se obtienen pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) y pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "¿Cómo se tratan las siglas de Go y las palabras reservadas de Rust?",
+      "a": "En Go, los nombres de campo escriben en mayúsculas las siglas habituales, como ID, URL, API, HTTP, JSON y UUID (api_url se convierte en APIURL y user_id en UserID). En Rust se usa snake_case, se añade #[serde(rename = \"...\")] cuando la clave del JSON es distinta y las palabras reservadas como type, match y ref se escapan como r#type, r#match y r#ref. Si el nombre de un struct de Rust coincidiera con String, Vec, Option, Self, Serialize o Deserialize, se le añade un número."
+    },
+    {
+      "q": "¿Cómo se resuelven los valores null y los arrays con elementos dispares?",
+      "a": "En un array de objetos, todas las claves se reúnen en un único struct. Los campos que son null o que faltan en algún elemento pasan a ser punteros (*T) en Go (los slices y any / interface{} no cambian) u Option<T> en Rust. Al mezclar enteros y decimales, el tipo se amplía a float64 / f64, y los arrays vacíos o de tipos incompatibles usan any / interface{} o serde_json::Value."
+    },
+    {
+      "q": "¿Se sube mi JSON a algún servidor?",
+      "a": "No. El análisis, la deducción de tipos y la generación del código se hacen en tu navegador. El JSON que escribes nunca se envía, se guarda ni se añade a la dirección de la página."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON de origen",
+    "inputPlaceholder": "Pega aquí un objeto o un array JSON…",
+    "formatJson": "Dar formato al JSON",
+    "loadSample": "Cargar el ejemplo",
+    "clear": "Vaciar",
+    "rootNameLabel": "Nombre del struct raíz",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Nombre del struct raíz",
+    "jsonInputAria": "Campo de entrada JSON",
+    "targetLabel": "Lenguaje de salida",
+    "targetGo": "Struct de Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Ajustes",
+    "omitEmptyToggle": "Añadir omitempty a las etiquetas json (Go)",
+    "inlineToggle": "Structs anidados en línea (Go)",
+    "useAnyToggle": "Usar any en vez de interface{} (Go)",
+    "pubFieldsToggle": "Añadir pub a structs y campos (Rust)",
+    "outputHeading": "Código resultante",
+    "emptyPrompt": "Pega un JSON o pulsa Cargar el ejemplo para generar los structs.",
+    "statStructs": "Estructuras",
+    "statFields": "Campos",
+    "statNullable": "Admiten null",
+    "statOptional": "Opcionales",
+    "errorTooLarge": "El JSON supera el límite de 500 KB. Recórtalo y vuelve a intentarlo.",
+    "errorMaxDepth": "El JSON tiene más de 32 niveles de anidamiento.",
+    "errorInvalidJson": "Sintaxis JSON no válida.",
+    "errorLineColumn": "Línea {line}, columna {col}"
+  }
+}

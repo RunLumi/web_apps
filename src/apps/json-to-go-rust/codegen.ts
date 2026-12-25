@@ -190,7 +190,12 @@ const RUST_RAW_KEYWORDS: ReadonlySet<string> = new Set([
   'unsized',
   'virtual',
   'yield',
+  'gen',
 ]);
+
+// A generated struct with one of these names would not compile, or would shadow the
+// std type or serde derive that the generated code itself uses.
+const RUST_RESERVED_TYPE_NAMES = ['Self', 'String', 'Vec', 'Option', 'Serialize', 'Deserialize'];
 
 const RUST_STRICT_KEYWORDS: ReadonlySet<string> = new Set(['self', 'super', 'crate', 'Self']);
 
@@ -580,7 +585,11 @@ function inferMergedObjectArray(
 }
 
 class NameRegistry {
-  private readonly used = new Set<string>();
+  private readonly used: Set<string>;
+
+  constructor(reserved: readonly string[] = []) {
+    this.used = new Set(reserved);
+  }
 
   reserve(preferred: string, fallback = 'Type'): string {
     const base = toGoIdentifier(preferred, fallback);
@@ -651,7 +660,8 @@ function renderGo(
 
       const tagValue = options.omitEmpty
         ? `${escapeGoString(field.key)},omitempty`
-        : escapeGoString(field.key);
+        : // A bare "-" tag means "skip this field"; "-," maps the key named "-".
+          escapeGoString(field.key === '-' ? '-,' : field.key);
       const tag = `\`json:"${tagValue}"\``;
       return { fieldName, typeStr, tag };
     });
@@ -750,7 +760,7 @@ function renderRust(
   rootName: string,
   options: CodegenOptions,
 ): { code: string; stats: CodegenStats } {
-  const registry = new NameRegistry();
+  const registry = new NameRegistry(RUST_RESERVED_TYPE_NAMES);
   const declarations: string[] = [];
   const vis = options.pubFields ? 'pub ' : '';
   const derive = '#[derive(Debug, Clone, Serialize, Deserialize)]';
