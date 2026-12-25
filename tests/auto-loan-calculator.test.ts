@@ -367,3 +367,33 @@ test('every locale pack keeps title at 60 and description at 155 characters or f
     );
   }
 });
+
+test('the copy button names the schedule, and the copied CSV has the schedule columns', () => {
+  const { ui } = JSON.parse(
+    readFileSync(new URL('../src/apps/auto-loan-calculator/locales/en.json', import.meta.url), 'utf8'),
+  );
+  assert.match(ui.copySummary, /schedule/i);
+  assert.doesNotMatch(ui.copySummary, /summary/i);
+
+  const res = calculateAutoLoan(DEFAULT_INPUT);
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+
+  const columns = [
+    ui.monthCol,
+    ui.yearCol,
+    ui.startingBalanceCol,
+    ui.basePaymentCol,
+    ui.extraPaymentCol,
+    ui.totalPaymentCol,
+    ui.principalCol,
+    ui.interestCol,
+    ui.endingBalanceCol,
+  ];
+  const headers = Object.fromEntries(
+    Object.keys(SAMPLE_HEADERS).map((key, i) => [key, columns[i]]),
+  ) as CsvHeaders;
+  const lines = buildScheduleCsv(res.data.monthlySchedule, headers).split('\r\n');
+  assert.equal(lines[0], columns.join(','));
+  assert.equal(lines.length, res.data.monthlySchedule.length + 1);
+});

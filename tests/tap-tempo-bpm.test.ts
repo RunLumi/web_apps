@@ -8,10 +8,13 @@ import {
   DEFAULT_WINDOW_SIZE,
   MAX_BPM,
   MIN_BPM,
+  SPACE_KEEPS_NATIVE_SELECTOR,
   computeBpmFromTaps,
   computeNoteDurations,
   formatDelayTableText,
   getTempoMarking,
+  isHeldEnterRepeat,
+  isSpaceTapKey,
   parseBpmInput,
   scaleBpm,
   validateBpm,
@@ -277,4 +280,35 @@ test('every locale pack keeps title at 60 and description at 155 characters or f
       `${file} description is ${pack.description.length} characters`,
     );
   }
+});
+
+const appSource = readFileSync(new URL('../src/apps/tap-tempo-bpm/App.tsx', import.meta.url), 'utf8');
+
+test('Space taps once per press and leaves shortcuts and focused controls alone', () => {
+  assert.equal(isSpaceTapKey({ key: ' ', code: 'Space' }), true);
+  assert.equal(isSpaceTapKey({ key: ' ', code: 'Space', repeat: true }), false);
+  for (const modifier of ['ctrlKey', 'metaKey', 'altKey']) {
+    assert.equal(isSpaceTapKey({ key: ' ', [modifier]: true }), false);
+  }
+  assert.equal(isSpaceTapKey({ key: 'Enter', code: 'Enter' }), false);
+
+  const selectors = SPACE_KEEPS_NATIVE_SELECTOR.split(', ');
+  for (const selector of ['button', 'summary', '[role="button"]']) {
+    assert.ok(selectors.includes(selector), selector);
+  }
+  assert.ok(appSource.includes('target.closest(SPACE_KEEPS_NATIVE_SELECTOR)'));
+});
+
+test('holding Enter on the Tap button does not add taps at the key repeat rate', () => {
+  assert.equal(isHeldEnterRepeat({ key: 'Enter', repeat: true }), true);
+  assert.equal(isHeldEnterRepeat({ key: 'Enter', repeat: false }), false);
+  assert.equal(isHeldEnterRepeat({ key: 'a', repeat: true }), false);
+  assert.ok(appSource.includes('if (isHeldEnterRepeat(e)) e.preventDefault();'));
+});
+
+test('the BPM value is a live status and the per-tap statistics are not announced', () => {
+  assert.ok(appSource.includes('<div className="stat" dir="ltr" role="status">'));
+  assert.ok(appSource.includes('<div className="pair" aria-live="off">'));
+  // The reset and clamp notices stay inside the polite region.
+  assert.ok(appSource.includes('<div className="panel stack" aria-live="polite">'));
 });

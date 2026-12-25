@@ -60,6 +60,50 @@ test('parseSrt gracefully skips WebVTT headers and NOTE blocks', () => {
   assert.equal(result.cues[0].text, 'Hello WebVTT');
 });
 
+test('parseSrt skips WebVTT STYLE and REGION blocks without dropping or inventing cues', () => {
+  const vtt = [
+    'WEBVTT',
+    '',
+    'STYLE',
+    '::cue { color: yellow; }',
+    '',
+    'REGION',
+    'id:top',
+    '',
+    'STYLE',
+    '00:01.000 --> 00:02.000',
+    'Cue whose identifier is STYLE',
+  ].join('\n');
+
+  const result = parseSrt(vtt);
+  assert.deepEqual(result.warnings, []);
+  assert.deepEqual(
+    result.cues.map((c) => c.text),
+    ['Cue whose identifier is STYLE'],
+  );
+
+  // Without the WEBVTT header these are not valid blocks, so they are still reported.
+  const srt = parseSrt('STYLE\n::cue { color: yellow; }');
+  assert.deepEqual(
+    srt.warnings.map((w) => w.code),
+    ['missing_timing'],
+  );
+});
+
+test('minimum overlap is validated only for overlap matching', () => {
+  const primary = '1\n00:00:01,000 --> 00:00:02,000\nHi';
+
+  for (const minOverlapMs of [-1, 60_001, Number.NaN]) {
+    const union = mergeSubtitles(primary, '', { strategy: 'timeline', minOverlapMs });
+    assert.equal(union.cues.length, 1);
+    assert.throws(
+      () => mergeSubtitles(primary, '', { strategy: 'overlap', minOverlapMs }),
+      (err: unknown) => err instanceof MergeError && err.code === 'invalid_overlap',
+    );
+  }
+  assert.equal(mergeSubtitles(primary, '', { minOverlapMs: 60_000 }).cues.length, 1);
+});
+
 test('parseSrt emits structured warnings for malformed blocks', () => {
   const messy = [
     'Just some orphan text',

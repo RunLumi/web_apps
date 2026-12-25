@@ -1,0 +1,59 @@
+{
+  "name": "Générateur de blobs SVG",
+  "title": "Générateur de blobs SVG et de formes organiques vectorielles",
+  "summary": "Créez des blobs SVG organiques et lisses, reproductibles grâce à une graine, avec un remplissage uni, en dégradé ou en contour.",
+  "description": "Blobs SVG en Bézier cubiques à partir d'une graine\u00a0: réglez points, irrégularité, rayon minimal, viewBox et remplissage, puis copiez ou téléchargez.",
+  "keywords": "générateur de blob svg forme organique vectorielle abstraite courbe de bézier cubique tracé path graine dégradé contour créer",
+  "steps": [
+    "Saisissez un nombre comme graine ou cliquez sur «\u00a0Graine aléatoire\u00a0» pour fixer une silhouette organique reproductible.",
+    "Réglez Points, Irrégularité organique, Rayon intérieur minimal et Taille du viewBox, puis choisissez le style Uni, Dégradé ou Contour avec vos propres couleurs hexadécimales.",
+    "Basculez entre «\u00a0SVG complet\u00a0» et «\u00a0Données du tracé seules\u00a0», puis copiez le résultat ou téléchargez le fichier .svg autonome."
+  ],
+  "example": "Avec la graine 42, 8 points, 40\u00a0% d'irrégularité organique, un rayon intérieur minimal de 50\u00a0% et un viewBox de 400 × 400 (rayon extérieur maximal de 160 unités), les rayons des sommets restent dans la plage 128–160, précisément de 133.6 à 155.7 unités. On obtient 8 segments de Bézier cubiques formant une courbe fermée, qui commence à M 199.43 52.77 et se termine par Z, remplie d'un dégradé linéaire à 135° allant de (14.6%, 14.6%) à (85.4%, 85.4%).",
+  "faqs": [
+    {
+      "q": "Quand utiliser un blob SVG plutôt qu'un blob CSS avec border-radius\u00a0?",
+      "a": "Les blobs CSS avec border-radius conviennent très bien aux formes arrondies légères à quatre coins, tandis que les blobs SVG gèrent de 4 à 16 sommets, des courbes concaves lisses, des contours, des données de tracé réutilisables pour clip-path et un export au pixel près vers Figma ou Illustrator."
+    },
+    {
+      "q": "Pourquoi le générateur utilise-t-il une graine reproductible\u00a0?",
+      "a": "Les formes sont produites par le générateur pseudo-aléatoire déterministe Mulberry32\u00a0: avec la même graine et les mêmes curseurs, vous retrouvez toujours exactement le même tracé vectoriel. Les équipes peuvent ainsi régénérer, retoucher ou recréer plus tard un blob de marque sans stocker de fichiers lourds."
+    },
+    {
+      "q": "Comment le viewBox permet-il aux blobs SVG de s'adapter à toutes les tailles\u00a0?",
+      "a": "Comme le SVG exporté définit viewBox=\"0 0 size size\" au lieu d'attributs width et height figés en pixels, le vecteur se redimensionne en douceur dans un conteneur de n'importe quel format, des petites icônes aux arrière-plans d'en-tête pleine largeur, sans aucun flou."
+    }
+  ],
+  "ui": {
+    "seedLabel": "Graine",
+    "seedPlaceholder": "42",
+    "randomizeSeed": "Graine aléatoire",
+    "shapeGroup": "Géométrie de la forme",
+    "pointsLabel": "Points",
+    "pointsUnit": "pts",
+    "complexityLabel": "Irrégularité organique",
+    "contrastLabel": "Rayon intérieur minimal",
+    "sizeLabel": "Taille du viewBox",
+    "fillGroup": "Style de remplissage",
+    "fillSolid": "Uni",
+    "fillGradient": "Dégradé",
+    "fillOutline": "Contour",
+    "colorSolid": "Couleur de remplissage",
+    "colorStart": "Couleur de départ",
+    "colorEnd": "Couleur d'arrivée",
+    "colorStroke": "Couleur du contour",
+    "color1HexLabel": "Code hexadécimal de la couleur principale",
+    "color2HexLabel": "Code hexadécimal de la couleur secondaire",
+    "hexPlaceholder": "#6366f1",
+    "angleLabel": "Angle du dégradé",
+    "strokeWidthLabel": "Épaisseur du contour",
+    "previewLabel": "Aperçu SVG en direct",
+    "outputGroup": "Code généré",
+    "outputSvg": "SVG complet",
+    "outputPath": "Données du tracé seules",
+    "copySvg": "Copier le SVG",
+    "copyPath": "Copier le tracé",
+    "errorSeed": "Saisissez une graine sous forme de nombre entier dans la plage autorisée",
+    "errorHex": "Saisissez une couleur hexadécimale valide, par exemple #6366f1 ou #f0a."
+  }
+}

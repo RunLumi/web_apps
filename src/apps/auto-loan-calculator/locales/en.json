@@ -83,7 +83,7 @@
     "totalPaymentCol": "Total payment",
     "principalCol": "Principal",
     "endingBalanceCol": "Ending balance",
-    "copySummary": "Copy summary CSV",
+    "copySummary": "Copy schedule CSV",
     "formulaNote": "Taxable base = vehicle price minus trade-in (when tax credit is enabled). Principal financed = vehicle price + sales tax + fees − down payment − trade-in. Schedule uses monthly compounding with penny-exact final-payment rounding.",
     "disclaimer": "Estimates only—not financial, tax, or lending advice. Actual dealer offers, state tax rules, registration charges, rebates, GAP insurance, and daily simple-interest accrual can change your exact payment.",
     "err_invalidNumber": "Please enter valid finite numbers in all fields.",

@@ -8,6 +8,7 @@ import {
   buildWeightedSummary,
   calculateFinalNeeded,
   calculateWeightedGrade,
+  carryToFinal,
   DEFAULT_CUSTOM_REMAINING_SCORE,
   DEFAULT_FINAL_NEEDED,
   DEFAULT_WEIGHTED_ROWS,
@@ -17,7 +18,6 @@ import {
   MIN_SCORE,
   MIN_WEIGHT,
   MODE_ORDER,
-  roundTo,
   TARGET_PRESETS,
   type CalcMode,
   type FinalGradeStatus,
@@ -241,14 +241,11 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const sendCurrentToFinal = () => {
     if (!weightedResult.ok) return;
-    const computed = weightedResult.value;
+    const carried = carryToFinal(weightedResult.value);
     setFinalForm((prev) => ({
       ...prev,
-      currentGrade: String(roundTo(computed.currentAverage, 2)),
-      finalWeight:
-        computed.remainingWeight > 0 && computed.remainingWeight <= MAX_WEIGHT
-          ? String(roundTo(computed.remainingWeight, 2))
-          : prev.finalWeight,
+      currentGrade: carried.currentGrade,
+      finalWeight: carried.finalWeight ?? prev.finalWeight,
     }));
     setSentNotice(true);
     setMode('final-needed');
@@ -509,6 +506,7 @@ export default function App({ lang, ui, common }: AppProps) {
                           <button
                             type="button"
                             className="btn"
+                            aria-label={`${ui.applyTarget}: ${row.letter ?? ui.gradePass}`}
                             onClick={() => updateFinalField('targetGrade')(String(row.targetGrade))}
                           >
                             {ui.applyTarget}
@@ -599,6 +597,7 @@ export default function App({ lang, ui, common }: AppProps) {
                           <button
                             type="button"
                             className="btn"
+                            aria-label={`${ui.removeRow} ${idx + 1}`}
                             disabled={rows.length <= 1}
                             onClick={() => removeRow(row.id)}
                           >

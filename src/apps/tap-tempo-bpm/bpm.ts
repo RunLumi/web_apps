@@ -4,6 +4,29 @@ export const DEFAULT_BPM = 120;
 export const DEFAULT_WINDOW_SIZE = 8;
 export const DEFAULT_RESET_GAP_MS = 3200;
 
+// Focused controls that use Space themselves (the site footer has a <summary>).
+export const SPACE_KEEPS_NATIVE_SELECTOR =
+  'input, textarea, select, button, a, summary, [role="button"], [contenteditable="true"]';
+
+export type TapKeyEvent = {
+  key: string;
+  code?: string;
+  repeat?: boolean;
+  ctrlKey?: boolean;
+  metaKey?: boolean;
+  altKey?: boolean;
+};
+
+export function isSpaceTapKey(e: TapKeyEvent): boolean {
+  if (e.code !== 'Space' && e.key !== ' ') return false;
+  return !(e.repeat || e.ctrlKey || e.metaKey || e.altKey);
+}
+
+// A held Enter clicks a focused button again on every key repeat.
+export function isHeldEnterRepeat(e: TapKeyEvent): boolean {
+  return e.key === 'Enter' && e.repeat === true;
+}
+
 export type BpmValidationError = 'empty' | 'not_a_number' | 'out_of_range';
 
 export type TempoMarkingKey =
