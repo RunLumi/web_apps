@@ -354,6 +354,11 @@ export function buildUtmUrl(
     segments = setQuerySegment(segments, key, toSearchParamValue(rawValues[key], options));
   }
   parsed.search = segments.join('&');
+  const url = parsed.toString();
+  // The limit applies to the link the user copies, which can be longer than the base URL.
+  if (url.length > MAX_URL_LENGTH) {
+    return { ok: false, error: 'URL_TOO_LONG' };
+  }
 
   const warnings: UtmWarning[] = [];
   if (
@@ -371,7 +376,7 @@ export function buildUtmUrl(
 
   return {
     ok: true,
-    url: parsed.toString(),
+    url,
     baseOriginAndPath: `${parsed.origin}${parsed.pathname}`,
     hash: parsed.hash,
     params,

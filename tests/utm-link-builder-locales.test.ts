@@ -16,6 +16,8 @@ const ALLOWED_IDENTICAL = new Set<string>([
   'header_cta', // example utm_content value
   'ID', // standard abbreviation in Japanese
   'Medium', // the German GA4 term
+  'Label', // the same word in Dutch (nl ui.colLabel)
+  'Term', // the same word in Dutch (nl ui.colTerm)
 ]);
 
 type Pack = Record<string, unknown>;

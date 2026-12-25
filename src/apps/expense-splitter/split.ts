@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format.ts';
+
 export type Participant = {
   id: string;
   name: string;
@@ -420,9 +422,12 @@ export function calculateSettlement(input: TripInput): SplitResult<SettlementRes
 /**
  * Escapes a single CSV field following RFC-4180 rules.
  */
-export function escapeCsvCell(value: string | number): string {
+export const DEFAULT_CSV_LAYOUT: CsvLayout = { delimiter: ',', decimal: '.' };
+
+/** Quotes a cell that holds the field delimiter, a double quote or a line break (RFC-4180). */
+export function escapeCsvCell(value: string | number, delimiter: string = ','): string {
   const str = String(value);
-  if (/[",\r\n]/.test(str)) {
+  if (str.includes(delimiter) || /["\r\n]/.test(str)) {
     return `"${str.replaceAll('"', '""')}"`;
   }
   return str;
@@ -444,40 +449,35 @@ export type CsvLabels = {
   splitAmong: string;
 };
 
-export function buildSettlementCsv(result: SettlementResult, labels: CsvLabels): string {
+export function buildSettlementCsv(
+  result: SettlementResult,
+  labels: CsvLabels,
+  layout: CsvLayout = DEFAULT_CSV_LAYOUT,
+): string {
   const rows: string[] = [];
   const pushRow = (cells: Array<string | number>) => {
-    rows.push(cells.map(escapeCsvCell).join(','));
+    rows.push(cells.map((cell) => escapeCsvCell(cell, layout.delimiter)).join(layout.delimiter));
   };
+  const money = (amount: number) => amount.toFixed(2).replace('.', layout.decimal);
 
   pushRow([labels.sectionBalances]);
   pushRow([labels.person, labels.totalPaid, labels.totalShare, labels.netBalance]);
   for (const b of result.balances) {
-    pushRow([
-      b.name,
-      b.totalPaid.toFixed(2),
-      b.totalShare.toFixed(2),
-      b.netBalance.toFixed(2),
-    ]);
+    pushRow([b.name, money(b.totalPaid), money(b.totalShare), money(b.netBalance)]);
   }
 
   pushRow([]);
   pushRow([labels.sectionTransfers]);
   pushRow([labels.from, labels.to, labels.amount]);
   for (const t of result.transfers) {
-    pushRow([t.fromName, t.toName, t.amount.toFixed(2)]);
+    pushRow([t.fromName, t.toName, money(t.amount)]);
   }
 
   pushRow([]);
   pushRow([labels.sectionExpenses]);
   pushRow([labels.description, labels.amount, labels.paidBy, labels.splitAmong]);
   for (const e of result.expenses) {
-    pushRow([
-      e.description,
-      e.amount.toFixed(2),
-      e.payerName,
-      e.participantNames.join('; '),
-    ]);
+    pushRow([e.description, money(e.amount), e.payerName, e.participantNames.join('; ')]);
   }
 
   return rows.join('\r\n');

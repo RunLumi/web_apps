@@ -1,0 +1,73 @@
+{
+  "name": "Gerador de regras de redirecionamento 301 (.htaccess, Netlify, Cloudflare, Nginx)",
+  "title": "Gerar redirecionamentos 301: htaccess, Nginx, Netlify",
+  "summary": "Converta em massa pares de URL de uma migração em configurações de redirecionamento prontas a publicar, com verificação automática de ciclos, cadeias, duplicados e protocolos inseguros.",
+  "description": "Cole URL antigos e novos e crie regras 301, 302, 307, 308 ou 410 para .htaccess, Nginx, Netlify e Cloudflare Pages, com aviso de ciclos e cadeias.",
+  "keywords": "gerador de redirecionamentos 301 htaccess regras de redirecionamento netlify _redirects cloudflare pages nginx rewrite redirecionar url em massa migração seo",
+  "steps": [
+    "Selecione a plataforma de alojamento de destino: Cloudflare Pages, Netlify, Apache .htaccess ou Nginx.",
+    "Cole os pares de URL antigo e novo em CSV, separados por tabulação, por espaço ou com seta (->), e depois escolha o código de estado HTTP predefinido e as opções da plataforma.",
+    "Verifique os ciclos de redirecionamento, cadeias, duplicados ou protocolos inseguros assinalados e, em seguida, copie a configuração gerada ou transfira o ficheiro da plataforma."
+  ],
+  "example": "Com os pares /old-blog -> /blog e /about.html -> /about e o estado predefinido 301: o Cloudflare Pages e o Netlify geram '/old-blog /blog 301' e '/about.html /about 301'; o Apache .htaccess escapa o ponto na expressão regular: 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; o Nginx gera 'location = /about.html { return 301 /about$is_args$args; }'. Se também adicionar /blog -> /news, a ferramenta avisa de uma cadeia de redirecionamentos: /old-blog → /blog → /news.",
+  "faqs": [
+    {
+      "q": "Como é que os redirecionamentos 301, 302 e 308 afetam o SEO?",
+      "a": "O 301 (Moved Permanently) e o 308 (Permanent Redirect) indicam aos motores de busca que transfiram os sinais de posicionamento para o novo URL; o 308 preserva rigorosamente o método HTTP original (como POST), enquanto o 301 é a norma de longa data para migrar páginas GET. Utilize o 302 (Found) ou o 307 (Temporary Redirect) apenas em mudanças de curta duração, para que os motores de busca continuem a indexar o URL original."
+    },
+    {
+      "q": "Porque devo evitar cadeias e ciclos de redirecionamento?",
+      "a": "As cadeias de redirecionamentos (/a → /b → /c) acrescentam idas e voltas na rede, tornam o carregamento das páginas mais lento, desperdiçam orçamento de rastreio e podem fazer perder autoridade das ligações. Os ciclos de redirecionamento (/a → /b → /a ou /a → /a) deixam os navegadores e os rastreadores presos num erro. Aponte sempre cada URL antigo diretamente para o destino final."
+    },
+    {
+      "q": "Onde coloco o ficheiro _redirects no Cloudflare Pages e no Netlify?",
+      "a": "Guarde o ficheiro _redirects transferido (sem extensão) na pasta de publicação ou de saída da compilação do seu site, normalmente public/ ou static/ em frameworks como o Astro, a exportação estática do Next.js, o Vite ou o Hugo, para que fique na raiz do pacote publicado. As regras são avaliadas de cima para baixo, por isso coloque os redirecionamentos específicos antes das regras com carateres universais."
+    }
+  ],
+  "ui": {
+    "platformLabel": "Plataforma de destino",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "Pares de redirecionamento",
+    "clear": "Limpar",
+    "loadExample": "Carregar exemplo",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "Aceita CSV, tabulação, espaço ou seta (->). As linhas que começam por # são ignoradas. Pode acrescentar um código de estado no fim de qualquer linha.",
+    "statusLabel": "Estado HTTP predefinido",
+    "status301": "301 — Movido permanentemente",
+    "status302": "302 — Encontrado (temporário)",
+    "status307": "307 — Redirecionamento temporário",
+    "status308": "308 — Redirecionamento permanente",
+    "status410": "410 — Removido (Gone)",
+    "optionTrailingSlash": "Fazer corresponder com e sem barra final",
+    "optionPreserveQueryApache": "Preservar parâmetros de consulta (flag QSA)",
+    "optionPreserveQueryNginx": "Preservar parâmetros de consulta ($is_args$args)",
+    "optionForceHttps": "Incluir excerto para forçar HTTPS",
+    "optionNetlifyForce": "Forçar o redirecionamento com a flag ! (sobrepõe-se a ficheiros existentes)",
+    "outputHeading": "Regras geradas",
+    "statRules": "Regras ativas",
+    "statIssues": "Diagnósticos",
+    "issuesHeading": "Problemas detetados",
+    "colLine": "Linha",
+    "colType": "Problema",
+    "colDetails": "Detalhes",
+    "noIssues": "Não foram detetados ciclos, cadeias, duplicados nem erros de sintaxe.",
+    "emptyPrompt": "Cole um par de redirecionamento por linha para gerar as regras.",
+    "cloudflare410Note": "Nota: o _redirects do Cloudflare Pages não suporta nativamente o HTTP 410 Gone, pelo que as entradas 410 ficam em comentário, com a indicação de utilizar uma Pages Function ou um Worker.",
+    "issueLoop": "Ciclo de redirecionamento (ignorado)",
+    "issueChain": "Cadeia de redirecionamentos",
+    "issueDuplicate": "Origem duplicada (ignorada)",
+    "issueUnsafeProtocol": "Protocolo inseguro bloqueado",
+    "issueInvalidLine": "Formato inválido",
+    "issueInvalidSource": "Caminho de origem inválido",
+    "issueInvalidDestination": "URL de destino inválido",
+    "issueInvalidStatus": "Código de estado não suportado",
+    "issueNewlineInjection": "Carateres de controlo ou de nova linha bloqueados",
+    "errorInputLimit": "A entrada excede o limite (máximo de 500 000 carateres).",
+    "errorTooManyRules": "A entrada excede o limite (máximo de 2000 linhas de redirecionamento).",
+    "errorInvalidStatus": "O código de estado HTTP selecionado não é suportado.",
+    "errorNewlineInjection": "Foram rejeitadas quebras de linha ou carateres nulos inseguros nas regras."
+  }
+}

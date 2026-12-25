@@ -375,3 +375,58 @@ test('RFC-4180 CSV escaping and summary formatter work properly', () => {
   assert.ok(text.includes('Transfers needed: 1'));
   assert.ok(text.includes('Bob "B" pays Alice, Jr.: 25.00'));
 });
+
+test('escapeCsvCell quotes the cell delimiter, not only a comma', () => {
+  assert.equal(escapeCsvCell('a;b', ';'), '"a;b"');
+  assert.equal(escapeCsvCell('a,b', ';'), 'a,b');
+  assert.equal(escapeCsvCell('a,b'), '"a,b"');
+  assert.equal(escapeCsvCell('a;b'), 'a;b');
+});
+
+test('CSV follows the locale layout: semicolon fields and decimal commas', () => {
+  const res = calculateSettlement(DEFAULT_TRIP);
+  assert.ok(res.ok);
+  const labels = {
+    sectionBalances: 'Balances',
+    sectionTransfers: 'Transfers',
+    sectionExpenses: 'Expenses',
+    person: 'Person',
+    totalPaid: 'Paid',
+    totalShare: 'Share',
+    netBalance: 'Net',
+    from: 'From',
+    to: 'To',
+    amount: 'Amount',
+    description: 'Description',
+    paidBy: 'Paid by',
+    splitAmong: 'Split among',
+  };
+  const lines = buildSettlementCsv(res.data, labels, { delimiter: ';', decimal: ',' }).split('\r\n');
+  assert.equal(lines[2], 'Alice;300,00;140,00;160,00');
+  assert.ok(lines.includes('Bob;90,00;140,00;-50,00'));
+  assert.ok(lines.includes('Cara;Alice;110,00'));
+  assert.ok(lines.includes('Hotel;300,00;Alice;"Alice; Bob; Cara"'));
+});
+
+test('CSV keeps the comma layout unless another layout is asked for', () => {
+  const res = calculateSettlement(DEFAULT_TRIP);
+  assert.ok(res.ok);
+  const labels = {
+    sectionBalances: 'Balances',
+    sectionTransfers: 'Transfers',
+    sectionExpenses: 'Expenses',
+    person: 'Person',
+    totalPaid: 'Paid',
+    totalShare: 'Share',
+    netBalance: 'Net',
+    from: 'From',
+    to: 'To',
+    amount: 'Amount',
+    description: 'Description',
+    paidBy: 'Paid by',
+    splitAmong: 'Split among',
+  };
+  const lines = buildSettlementCsv(res.data, labels).split('\r\n');
+  assert.equal(lines[2], 'Alice,300.00,140.00,160.00');
+  assert.ok(lines.includes('Hotel,300.00,Alice,Alice; Bob; Cara'));
+});

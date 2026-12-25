@@ -1,8 +1,8 @@
 {
   "name": "Permutation & combination calculator",
-  "title": "Permutation (nPr) & combination (nCr) calculator with BigInt precision",
+  "title": "Permutation (nPr) & combination (nCr) calculator",
   "summary": "Calculate exact nCr, nPr, repetition modes, factorials, odds, and formula steps up to n = 500 with BigInt.",
-  "description": "Compute combinations (nCr), permutations (nPr), repetition variants, exact factorials, 1-in-X odds, and step-by-step formula reductions using exact BigInt arithmetic up to n = 500.",
+  "description": "Compute nCr, nPr, repetition variants, exact factorials, 1-in-X odds and step-by-step formula reductions with exact BigInt arithmetic up to n = 500.",
   "keywords": "permutation calculator combination calculator npr ncr factorial combinatorics probability odds bigint",
   "steps": [
     "Enter non-negative integers for total items (n, up to 500) and chosen items (r, with r ≤ n), or pick a preset like Poker Hand or 6/49 Lottery.",

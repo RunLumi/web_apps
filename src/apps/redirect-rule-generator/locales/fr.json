@@ -1,0 +1,73 @@
+{
+  "name": "Générateur de règles de redirection 301 (.htaccess, Netlify, Cloudflare, Nginx)",
+  "title": "Générateur de redirection 301 : htaccess, Nginx, Netlify",
+  "summary": "Transformez en masse vos correspondances d’URL à migrer en configurations de redirection prêtes à déployer, avec détection des boucles, chaînes, doublons et protocoles dangereux.",
+  "description": "Collez anciennes et nouvelles URL : règles 301, 302, 307, 308 ou 410 pour .htaccess, Nginx, Netlify et Cloudflare Pages, contrôle des boucles et chaînes.",
+  "keywords": "générateur redirection 301 htaccess règles de redirection netlify _redirects cloudflare pages nginx rewrite redirection en masse migration seo",
+  "steps": [
+    "Sélectionnez la plateforme d’hébergement visée : Cloudflare Pages, Netlify, Apache .htaccess ou Nginx.",
+    "Collez vos paires d’ancienne et de nouvelle URL au format CSV, séparées par des tabulations, des espaces ou une flèche (->), puis choisissez le code de statut HTTP par défaut et les options de la plateforme.",
+    "Vérifiez les boucles de redirection, chaînes, doublons ou protocoles dangereux signalés, puis copiez la configuration générée ou téléchargez le fichier de la plateforme."
+  ],
+  "example": "Avec les paires /old-blog -> /blog et /about.html -> /about et le statut par défaut 301 : Cloudflare Pages et Netlify produisent '/old-blog /blog 301' et '/about.html /about 301' ; Apache .htaccess échappe le point dans l’expression régulière : 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]' ; Nginx produit 'location = /about.html { return 301 /about$is_args$args; }'. Si vous ajoutez aussi /blog -> /news, l’outil signale une chaîne de redirections : /old-blog → /blog → /news.",
+  "faqs": [
+    {
+      "q": "Quel est l’effet des redirections 301, 302 et 308 sur le SEO ?",
+      "a": "Les codes 301 (Moved Permanently) et 308 (Permanent Redirect) indiquent aux moteurs de recherche de transférer les signaux de classement vers la nouvelle URL ; la 308 conserve strictement la méthode HTTP d’origine (POST, par exemple), tandis que la 301 reste la référence établie pour migrer des pages en GET. Réservez la 302 (Found) et la 307 (Temporary Redirect) aux déplacements de courte durée, afin que les moteurs continuent d’indexer l’URL d’origine."
+    },
+    {
+      "q": "Pourquoi éviter les chaînes et les boucles de redirection ?",
+      "a": "Les chaînes de redirections (/a → /b → /c) ajoutent des allers-retours réseau, ralentissent le chargement des pages, gaspillent le budget d’exploration et risquent de faire perdre de la popularité transmise par les liens. Les boucles de redirection (/a → /b → /a ou /a → /a) bloquent les navigateurs et les robots sur une erreur. Faites toujours pointer chaque ancienne URL directement vers sa destination finale."
+    },
+    {
+      "q": "Où placer le fichier _redirects sur Cloudflare Pages et Netlify ?",
+      "a": "Enregistrez le fichier _redirects téléchargé (sans extension) dans le dossier de publication ou de sortie de la compilation de votre site, généralement public/ ou static/ avec des frameworks comme Astro, l’export statique de Next.js, Vite ou Hugo, pour qu’il se retrouve à la racine des fichiers déployés. Les règles sont évaluées de haut en bas : placez donc les redirections précises avant les règles à caractères génériques."
+    }
+  ],
+  "ui": {
+    "platformLabel": "Plateforme cible",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "Paires de redirection",
+    "clear": "Effacer",
+    "loadExample": "Charger un exemple",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "Accepte le CSV, les tabulations, les espaces ou la flèche (->). Les lignes commençant par # sont ignorées. Vous pouvez ajouter un code de statut à la fin de n’importe quelle ligne.",
+    "statusLabel": "Statut HTTP par défaut",
+    "status301": "301 — Déplacé de façon permanente",
+    "status302": "302 — Trouvé (temporaire)",
+    "status307": "307 — Redirection temporaire",
+    "status308": "308 — Redirection permanente",
+    "status410": "410 — Disparu (supprimé)",
+    "optionTrailingSlash": "Faire correspondre avec et sans barre oblique finale",
+    "optionPreserveQueryApache": "Conserver les paramètres d’URL (drapeau QSA)",
+    "optionPreserveQueryNginx": "Conserver les paramètres d’URL ($is_args$args)",
+    "optionForceHttps": "Inclure l’extrait qui force HTTPS",
+    "optionNetlifyForce": "Forcer la redirection avec le drapeau ! (prioritaire sur les fichiers existants)",
+    "outputHeading": "Règles générées",
+    "statRules": "Règles actives",
+    "statIssues": "Diagnostics",
+    "issuesHeading": "Problèmes détectés",
+    "colLine": "Ligne",
+    "colType": "Problème",
+    "colDetails": "Détails",
+    "noIssues": "Aucune boucle, chaîne, erreur de syntaxe ni aucun doublon détecté.",
+    "emptyPrompt": "Collez une paire de redirection par ligne pour générer les règles.",
+    "cloudflare410Note": "Remarque : le fichier _redirects de Cloudflare Pages ne prend pas en charge nativement le code HTTP 410 Gone ; les entrées 410 sont donc mises en commentaire, avec le conseil d’utiliser une Pages Function ou un Worker.",
+    "issueLoop": "Boucle de redirection (ignorée)",
+    "issueChain": "Chaîne de redirections",
+    "issueDuplicate": "Source en double (ignorée)",
+    "issueUnsafeProtocol": "Protocole dangereux bloqué",
+    "issueInvalidLine": "Format non valide",
+    "issueInvalidSource": "Chemin source non valide",
+    "issueInvalidDestination": "URL de destination non valide",
+    "issueInvalidStatus": "Code de statut non pris en charge",
+    "issueNewlineInjection": "Caractères de contrôle ou de saut de ligne bloqués",
+    "errorInputLimit": "La saisie dépasse la limite (500 000 caractères au maximum).",
+    "errorTooManyRules": "La saisie dépasse la limite (2 000 lignes de redirection au maximum).",
+    "errorInvalidStatus": "Le code de statut HTTP sélectionné n’est pas pris en charge.",
+    "errorNewlineInjection": "Des sauts de ligne ou caractères nuls dangereux ont été refusés dans les règles saisies."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Generatore di regole di reindirizzamento 301 (.htaccess, Netlify, Cloudflare, Nginx)",
+  "title": "Generatore di reindirizzamenti 301: htaccess, Nginx, Netlify",
+  "summary": "Trasforma in blocco le coppie di URL di una migrazione in configurazioni di reindirizzamento pronte da pubblicare, con controllo automatico di loop, catene, duplicati e protocolli non sicuri.",
+  "description": "Incolla vecchi e nuovi URL e crea regole 301, 302, 307, 308 o 410 per .htaccess, Nginx, Netlify e Cloudflare Pages, con controllo di loop e catene.",
+  "keywords": "generatore reindirizzamento 301 htaccess regole redirect netlify _redirects cloudflare pages nginx rewrite reindirizzare url in blocco migrazione seo",
+  "steps": [
+    "Seleziona la piattaforma di hosting di destinazione: Cloudflare Pages, Netlify, Apache .htaccess o Nginx.",
+    "Incolla le coppie di URL vecchio e nuovo in formato CSV, separate da tabulazione, spazio o freccia (->), poi scegli il codice di stato HTTP predefinito e le opzioni della piattaforma.",
+    "Controlla i loop di reindirizzamento, le catene, i duplicati o i protocolli non sicuri segnalati, quindi copia la configurazione generata o scarica il file per la piattaforma."
+  ],
+  "example": "Con le coppie /old-blog -> /blog e /about.html -> /about e lo stato predefinito 301: Cloudflare Pages e Netlify producono '/old-blog /blog 301' e '/about.html /about 301'; Apache .htaccess esegue l’escape del punto nell’espressione regolare: 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; Nginx produce 'location = /about.html { return 301 /about$is_args$args; }'. Se aggiungi anche /blog -> /news, lo strumento segnala una catena di reindirizzamenti: /old-blog → /blog → /news.",
+  "faqs": [
+    {
+      "q": "Che effetto hanno sulla SEO i reindirizzamenti 301, 302 e 308?",
+      "a": "I codici 301 (Moved Permanently) e 308 (Permanent Redirect) indicano ai motori di ricerca di trasferire i segnali di posizionamento al nuovo URL; il 308 mantiene rigorosamente il metodo HTTP originale (per esempio POST), mentre il 301 è lo standard consolidato per migrare le pagine richieste con GET. Usa 302 (Found) o 307 (Temporary Redirect) solo per spostamenti di breve durata, così i motori di ricerca continuano a indicizzare l’URL originale."
+    },
+    {
+      "q": "Perché conviene evitare catene e loop di reindirizzamento?",
+      "a": "Le catene di reindirizzamenti (/a → /b → /c) aggiungono viaggi di andata e ritorno sulla rete, rallentano il caricamento delle pagine, sprecano crawl budget e rischiano di disperdere il valore dei link. I loop di reindirizzamento (/a → /b → /a oppure /a → /a) bloccano browser e crawler in uno stato di errore. Fai sempre puntare ogni vecchio URL direttamente alla destinazione finale."
+    },
+    {
+      "q": "Dove va messo il file _redirects su Cloudflare Pages e Netlify?",
+      "a": "Salva il file _redirects scaricato (senza estensione) nella cartella di pubblicazione o di output della build del tuo sito, in genere public/ o static/ in framework come Astro, l’esportazione statica di Next.js, Vite o Hugo, in modo che finisca nella radice del pacchetto pubblicato. Le regole vengono valutate dall’alto verso il basso, quindi metti i reindirizzamenti specifici prima delle regole con caratteri jolly."
+    }
+  ],
+  "ui": {
+    "platformLabel": "Piattaforma di destinazione",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "Coppie di reindirizzamento",
+    "clear": "Svuota",
+    "loadExample": "Carica un esempio",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "Accetta CSV, tabulazioni, spazi o freccia (->). Le righe che iniziano con # vengono ignorate. Puoi aggiungere un codice di stato alla fine di qualsiasi riga.",
+    "statusLabel": "Stato HTTP predefinito",
+    "status301": "301 — Spostato in modo permanente",
+    "status302": "302 — Trovato (temporaneo)",
+    "status307": "307 — Reindirizzamento temporaneo",
+    "status308": "308 — Reindirizzamento permanente",
+    "status410": "410 — Rimosso (Gone)",
+    "optionTrailingSlash": "Corrispondenza con e senza barra finale",
+    "optionPreserveQueryApache": "Mantieni i parametri di query (flag QSA)",
+    "optionPreserveQueryNginx": "Mantieni i parametri di query ($is_args$args)",
+    "optionForceHttps": "Includi lo snippet per forzare HTTPS",
+    "optionNetlifyForce": "Forza il reindirizzamento con il flag ! (prevale sui file esistenti)",
+    "outputHeading": "Regole generate",
+    "statRules": "Regole attive",
+    "statIssues": "Diagnostica",
+    "issuesHeading": "Problemi rilevati",
+    "colLine": "Riga",
+    "colType": "Problema",
+    "colDetails": "Dettagli",
+    "noIssues": "Nessun loop, catena, duplicato o errore di sintassi rilevato.",
+    "emptyPrompt": "Incolla una coppia di reindirizzamento per riga per generare le regole.",
+    "cloudflare410Note": "Nota: il file _redirects di Cloudflare Pages non supporta in modo nativo HTTP 410 Gone, quindi le voci 410 vengono commentate, con l’indicazione di usare una Pages Function o un Worker.",
+    "issueLoop": "Loop di reindirizzamento (saltato)",
+    "issueChain": "Catena di reindirizzamenti",
+    "issueDuplicate": "Origine duplicata (saltata)",
+    "issueUnsafeProtocol": "Protocollo non sicuro bloccato",
+    "issueInvalidLine": "Formato non valido",
+    "issueInvalidSource": "Percorso di origine non valido",
+    "issueInvalidDestination": "URL di destinazione non valido",
+    "issueInvalidStatus": "Codice di stato non supportato",
+    "issueNewlineInjection": "Caratteri di controllo o di a capo bloccati",
+    "errorInputLimit": "Il testo inserito supera il limite (massimo 500.000 caratteri).",
+    "errorTooManyRules": "Il testo inserito supera il limite (massimo 2.000 righe di reindirizzamento).",
+    "errorInvalidStatus": "Il codice di stato HTTP selezionato non è supportato.",
+    "errorNewlineInjection": "Sono stati rifiutati caratteri di a capo o nulli non sicuri nelle regole inserite."
+  }
+}

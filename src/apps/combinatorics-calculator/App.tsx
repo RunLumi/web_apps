@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { IconRestore } from '@tabler/icons-react';
 import { Copy } from '../../components/Controls';
-import type { AppProps } from '../../lib/model';
+import { formatNumber } from '../../lib/i18n/format';
+import { getLocale, type AppProps } from '../../lib/model';
 import {
   COMBINATORICS_PRESETS,
   DEFAULT_N,
@@ -9,6 +10,8 @@ import {
   MAX_N,
   MIN_N,
   calculateCombinatorics,
+  localizeBigInt,
+  localizeFormatted,
   parseAndValidateInputs,
   type FormattedBigInt,
   type StepBreakdown,
@@ -97,10 +100,14 @@ function getErrorMessage(
 function StepCard({
   title,
   step,
+  data,
+  code,
   ui,
 }: {
   title: string;
   step: StepBreakdown;
+  data: FormattedBigInt;
+  code: string;
   ui: Record<string, string>;
 }) {
   return (
@@ -124,18 +131,18 @@ function StepCard({
           {step.reducedExpression}
         </code>
       </div>
-      {step.denominatorDisplay !== null && (
+      {step.denominatorValue !== null && (
         <div className="pair" style={{ gap: '0.5rem' }}>
           <div className="stat">
             <span className="meta">{ui.stepNumeratorLabel}</span>
             <strong dir="ltr" style={{ wordBreak: 'break-all' }}>
-              {step.numeratorDisplay}
+              {localizeBigInt(step.numeratorValue, code).display}
             </strong>
           </div>
           <div className="stat">
             <span className="meta">{ui.stepDenominatorLabel}</span>
             <strong dir="ltr" style={{ wordBreak: 'break-all' }}>
-              {step.denominatorDisplay}
+              {localizeBigInt(step.denominatorValue, code).display}
             </strong>
           </div>
         </div>
@@ -143,7 +150,7 @@ function StepCard({
       <div className="stat">
         <span className="meta">{ui.stepFinalLabel}</span>
         <strong dir="ltr" style={{ wordBreak: 'break-all' }}>
-          {step.resultDisplay}
+          {localizeFormatted(data, code).display}
         </strong>
       </div>
     </div>
@@ -154,16 +161,19 @@ function ExactDigitsDetails({
   formatted,
   ui,
   common,
+  lang,
 }: {
   formatted: FormattedBigInt;
   ui: Record<string, string>;
   common: AppProps['common'];
+  lang: AppProps['lang'];
 }) {
   if (!formatted.isScientific) return null;
+  const shown = localizeFormatted(formatted, getLocale(lang).code);
   return (
     <details>
       <summary className="meta" style={{ cursor: 'pointer' }}>
-        {ui.showExactDigits} ({formatted.digits} {ui.digitsUnit})
+        {ui.showExactDigits} ({formatNumber(lang, formatted.digits)} {ui.digitsUnit})
       </summary>
       <div className="stack" style={{ gap: '0.5rem', marginTop: '0.5rem' }}>
         <pre
@@ -177,7 +187,7 @@ function ExactDigitsDetails({
             overflowY: 'auto',
           }}
         >
-          {formatted.exact}
+          {shown.exact}
         </pre>
         <div className="actions">
           <Copy common={common} text={formatted.raw.toString()}>
@@ -189,7 +199,8 @@ function ExactDigitsDetails({
   );
 }
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
+  const code = getLocale(lang).code;
   const [nInput, setNInput] = useState(String(DEFAULT_N));
   const [rInput, setRInput] = useState(String(DEFAULT_R));
   const [showSteps, setShowSteps] = useState(true);
@@ -208,17 +219,23 @@ export default function App({ ui, common }: AppProps) {
 
   const summaryText = useMemo(() => {
     if (!result) return '';
+    const line = (label: string, data: FormattedBigInt) => {
+      const shown = localizeFormatted(data, code);
+      return `${label}: ${shown.exact} (${ui.oddsLabel}: 1 ${ui.oddsJoin} ${shown.display}, ${shown.oddsPercent})`;
+    };
+    const factorial = (label: string, data: FormattedBigInt) =>
+      `${label} = ${localizeFormatted(data, code).display} (${formatNumber(lang, data.digits)} ${ui.digitsUnit})`;
     return [
       `n = ${result.n}, r = ${result.r}`,
-      `${ui.modeCombNotation}: ${result.combinations.exact} (${ui.oddsLabel}: 1 ${ui.oddsJoin} ${result.combinations.display}, ${result.combinations.oddsPercent})`,
-      `${ui.modePermNotation}: ${result.permutations.exact} (${ui.oddsLabel}: 1 ${ui.oddsJoin} ${result.permutations.display}, ${result.permutations.oddsPercent})`,
-      `${ui.modeCombRepNotation}: ${result.combinationsWithRepetition.exact} (${ui.oddsLabel}: 1 ${ui.oddsJoin} ${result.combinationsWithRepetition.display}, ${result.combinationsWithRepetition.oddsPercent})`,
-      `${ui.modePermRepNotation}: ${result.permutationsWithRepetition.exact} (${ui.oddsLabel}: 1 ${ui.oddsJoin} ${result.permutationsWithRepetition.display}, ${result.permutationsWithRepetition.oddsPercent})`,
-      `${result.n}! = ${result.nFactorial.display} (${result.nFactorial.digits} ${ui.digitsUnit})`,
-      `${result.r}! = ${result.rFactorial.display} (${result.rFactorial.digits} ${ui.digitsUnit})`,
-      `(${result.n} - ${result.r})! = ${result.nMinusRFactorial.display} (${result.nMinusRFactorial.digits} ${ui.digitsUnit})`,
+      line(ui.modeCombNotation, result.combinations),
+      line(ui.modePermNotation, result.permutations),
+      line(ui.modeCombRepNotation, result.combinationsWithRepetition),
+      line(ui.modePermRepNotation, result.permutationsWithRepetition),
+      factorial(`${result.n}!`, result.nFactorial),
+      factorial(`${result.r}!`, result.rFactorial),
+      factorial(`(${result.n} - ${result.r})!`, result.nMinusRFactorial),
     ].join('\n');
-  }, [result, ui]);
+  }, [result, ui, code, lang]);
 
   function handlePreset(n: number, r: number) {
     setNInput(String(n));
@@ -326,6 +343,7 @@ export default function App({ ui, common }: AppProps) {
           <div className="split">
             {MODES.map((mode) => {
               const data = result[mode.key];
+              const shown = localizeFormatted(data, code);
               return (
                 <div key={mode.key} className="panel stack" style={{ gap: '0.6rem', minWidth: 0 }}>
                   <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -347,11 +365,11 @@ export default function App({ ui, common }: AppProps) {
                         wordBreak: 'break-all',
                       }}
                     >
-                      {data.display}
+                      {shown.display}
                     </strong>
                     {data.isScientific && (
                       <span className="meta">
-                        {ui.scientificNote} · {data.digits} {ui.digitsUnit}
+                        {ui.scientificNote} · {formatNumber(lang, data.digits)} {ui.digitsUnit}
                       </span>
                     )}
                   </div>
@@ -359,11 +377,11 @@ export default function App({ ui, common }: AppProps) {
                   <div className="stack" style={{ gap: '0.2rem' }}>
                     <span className="meta">{ui.oddsLabel}</span>
                     <span dir="ltr" style={{ fontWeight: 600, wordBreak: 'break-all' }}>
-                      1 {ui.oddsJoin} {data.display} ({data.oddsPercent})
+                      1 {ui.oddsJoin} {shown.display} ({shown.oddsPercent})
                     </span>
                   </div>
 
-                  <ExactDigitsDetails formatted={data} ui={ui} common={common} />
+                  <ExactDigitsDetails formatted={data} ui={ui} common={common} lang={lang} />
 
                   <div className="actions">
                     <Copy common={common} text={data.raw.toString()}>
@@ -397,9 +415,9 @@ export default function App({ ui, common }: AppProps) {
                         {row.label}
                       </td>
                       <td dir="ltr" style={{ wordBreak: 'break-all' }}>
-                        {row.data.display}
+                        {localizeFormatted(row.data, code).display}
                       </td>
-                      <td dir="ltr">{row.data.digits}</td>
+                      <td dir="ltr">{formatNumber(lang, row.data.digits)}</td>
                       <td>
                         <Copy common={common} text={row.data.raw.toString()}>
                           {common.copy}
@@ -418,7 +436,7 @@ export default function App({ ui, common }: AppProps) {
                       <span className="meta" dir="ltr">
                         {row.label}
                       </span>
-                      <ExactDigitsDetails formatted={row.data} ui={ui} common={common} />
+                      <ExactDigitsDetails formatted={row.data} ui={ui} common={common} lang={lang} />
                     </div>
                   ),
               )}
@@ -434,6 +452,8 @@ export default function App({ ui, common }: AppProps) {
                     key={mode.key}
                     title={ui[mode.stepHeadingKey]}
                     step={result.steps[mode.key]}
+                    data={result[mode.key]}
+                    code={code}
                     ui={ui}
                   />
                 ))}
