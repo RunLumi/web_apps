@@ -13,6 +13,7 @@ import {
   localizeBigInt,
   localizeFormatted,
   parseAndValidateInputs,
+  resultStatusLine,
   type FormattedBigInt,
   type StepBreakdown,
   type ValidationErrorCode,
@@ -337,6 +338,11 @@ export default function App({ lang, ui, common }: AppProps) {
           </div>
         </div>
       </div>
+
+      {/* Always mounted, so screen readers announce each new result. */}
+      <p className="meta" role="status" dir="ltr" style={{ margin: 0, wordBreak: 'break-word' }}>
+        {result ? resultStatusLine(result, code) : ''}
+      </p>
 
       {result && (
         <>

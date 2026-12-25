@@ -2,11 +2,11 @@
   "name": "301-Weiterleitungsgenerator (.htaccess, Netlify, Cloudflare, Nginx)",
   "title": "301-Weiterleitung erstellen: htaccess, Nginx, Netlify",
   "summary": "Macht aus einer Liste umgezogener URLs fertige Weiterleitungskonfigurationen und prüft auf Schleifen, Ketten, Duplikate und unsichere Protokolle.",
-  "description": "Alte und neue URLs einfügen: 301-, 302-, 307-, 308- oder 410-Regeln für .htaccess, Nginx, Netlify, Cloudflare Pages, mit Schleifen- und Kettenprüfung.",
+  "description": "Alte Pfade und neue URLs einfügen: 301-, 302-, 307-, 308- oder 410-Regeln für .htaccess, Nginx, Netlify, Cloudflare Pages, mit Schleifen-/Kettenprüfung.",
   "keywords": "301 weiterleitung erstellen htaccess redirect generator netlify _redirects cloudflare pages nginx rewrite url umleitung website umzug seo",
   "steps": [
     "Wähle die Zielplattform: Cloudflare Pages, Netlify, Apache .htaccess oder Nginx.",
-    "Füge Paare aus alter und neuer URL als CSV, mit Tabulator, Leerzeichen oder Pfeil (->) getrennt ein und wähle dann den Standard-HTTP-Statuscode und die Plattformoptionen.",
+    "Füge Paare aus altem Pfad und neuer URL als CSV, mit Tabulator, Leerzeichen oder Pfeil (->) getrennt ein und wähle dann den Standard-HTTP-Statuscode und die Plattformoptionen.",
     "Prüfe gemeldete Weiterleitungsschleifen, Ketten, Duplikate oder unsichere Protokolle und kopiere die erzeugte Konfiguration oder lade die Plattformdatei herunter."
   ],
   "example": "Mit den Paaren /old-blog -> /blog und /about.html -> /about und dem Standardstatus 301 geben Cloudflare Pages und Netlify '/old-blog /blog 301' und '/about.html /about 301' aus; Apache .htaccess maskiert den Punkt für den regulären Ausdruck: 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; Nginx gibt 'location = /about.html { return 301 /about$is_args$args; }' aus. Fügst du außerdem /blog -> /news hinzu, warnt das Tool vor einer Weiterleitungskette: /old-blog → /blog → /news.",
@@ -34,7 +34,7 @@
     "clear": "Leeren",
     "loadExample": "Beispiel laden",
     "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
-    "inputHint": "Unterstützt CSV, Tabulator, Leerzeichen oder Pfeil (->). Zeilen, die mit # beginnen, werden ignoriert. Am Ende jeder Zeile kann ein Statuscode stehen.",
+    "inputHint": "Unterstützt CSV, Tabulator, Leerzeichen oder Pfeil (->). Zeilen, die mit # beginnen, werden ignoriert. Am Ende jeder Zeile kann ein Statuscode stehen. Die alte Seite ist ein Pfad wie /old-blog, ohne Domain, ? oder #.",
     "statusLabel": "Standard-HTTP-Status",
     "status301": "301 — Dauerhaft verschoben",
     "status302": "302 — Gefunden (temporär)",

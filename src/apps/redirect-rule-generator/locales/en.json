@@ -2,11 +2,11 @@
   "name": "301 Redirect Rule Generator (.htaccess, Netlify, Cloudflare, Nginx)",
   "title": "301 Redirect Generator: htaccess, Nginx, Netlify, Cloudflare",
   "summary": "Convert bulk URL migration pairs into ready-to-deploy redirect configs with automatic loop, chain, duplicate, and unsafe-protocol checks.",
-  "description": "Paste old and new URL pairs to get 301, 302, 307, 308 or 410 redirect rules for .htaccess, Nginx, Netlify and Cloudflare Pages, with loop and chain checks.",
+  "description": "Paste old paths and new URLs to get 301, 302, 307, 308 or 410 redirect rules for .htaccess, Nginx, Netlify, Cloudflare Pages, with loop and chain checks.",
   "keywords": "301 redirect generator htaccess redirect rules netlify _redirects cloudflare pages nginx rewrite bulk redirect seo migration",
   "steps": [
     "Select your target hosting platform: Cloudflare Pages, Netlify, Apache .htaccess, or Nginx.",
-    "Paste old and new URL pairs using CSV, tab-separated, space-separated, or arrow (->) syntax, then choose a default HTTP status code and platform options.",
+    "Paste pairs of old path and new URL using CSV, tab-separated, space-separated, or arrow (->) syntax, then choose a default HTTP status code and platform options.",
     "Inspect any flagged redirect loops, chains, duplicates, or unsafe protocols, then copy the generated config or download the platform file."
   ],
   "example": "With the pairs /old-blog -> /blog and /about.html -> /about using default status 301: Cloudflare Pages and Netlify output '/old-blog /blog 301' and '/about.html /about 301'; Apache .htaccess regex-escapes the dot to 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; Nginx outputs 'location = /about.html { return 301 /about$is_args$args; }'. If you also add /blog -> /news, the tool warns of a redirect chain: /old-blog → /blog → /news.",
@@ -34,7 +34,7 @@
     "clear": "Clear",
     "loadExample": "Load example",
     "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
-    "inputHint": "Supports CSV, tab, space, or arrow (->). Lines starting with # are ignored. Add an optional status code at the end of any line.",
+    "inputHint": "Supports CSV, tab, space, or arrow (->). Lines starting with # are ignored. Add an optional status code at the end of any line. The old side is a path such as /old-blog, with no domain, ? or #.",
     "statusLabel": "Default HTTP status",
     "status301": "301 — Moved Permanently",
     "status302": "302 — Found (Temporary)",

@@ -2,11 +2,11 @@
   "name": "301リダイレクト設定ジェネレーター（.htaccess・Netlify・Cloudflare・Nginx）",
   "title": "301リダイレクト生成ツール｜htaccess・Nginx・Netlify",
   "summary": "移行するURLの一覧から、そのまま配置できるリダイレクト設定を作成します。ループ、チェーン、重複、危険なプロトコルも自動でチェックします。",
-  "description": "旧URLと新URLの組を貼り付けるだけで、.htaccess・Nginx・Netlify・Cloudflare Pages向けの301、302、307、308、410リダイレクト記述を作成。ループやチェーンも確認できます。",
+  "description": "旧パスと新URLの組を貼り付けるだけで、.htaccess・Nginx・Netlify・Cloudflare Pages向けの301、302、307、308、410リダイレクト記述を作成。ループやチェーンも確認できます。",
   "keywords": "301リダイレクト 生成 htaccess 書き方 netlify _redirects cloudflare pages nginx rewrite URL転送 サイト移行 SEO",
   "steps": [
     "出力先のホスティング環境を、Cloudflare Pages、Netlify、Apache .htaccess、Nginxから選びます。",
-    "旧URLと新URLの組を、CSV、タブ区切り、スペース区切り、または矢印（->）で貼り付け、既定のHTTPステータスコードと環境ごとのオプションを選びます。",
+    "旧パスと新URLの組を、CSV、タブ区切り、スペース区切り、または矢印（->）で貼り付け、既定のHTTPステータスコードと環境ごとのオプションを選びます。",
     "指摘されたリダイレクトのループ、チェーン、重複、危険なプロトコルを確認し、生成された設定をコピーするか、ファイルをダウンロードします。"
   ],
   "example": "既定のステータス301で /old-blog -> /blog と /about.html -> /about を入力すると、Cloudflare PagesとNetlifyは '/old-blog /blog 301' と '/about.html /about 301' を出力します。Apache .htaccessはドットを正規表現用にエスケープして 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]' を、Nginxは 'location = /about.html { return 301 /about$is_args$args; }' を出力します。さらに /blog -> /news を加えると、リダイレクトチェーン /old-blog → /blog → /news を警告します。",
@@ -34,7 +34,7 @@
     "clear": "クリア",
     "loadExample": "例を読み込む",
     "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
-    "inputHint": "CSV、タブ、スペース、矢印（->）に対応します。#で始まる行は無視されます。各行の末尾にステータスコードを指定することもできます。",
+    "inputHint": "CSV、タブ、スペース、矢印（->）に対応します。#で始まる行は無視されます。各行の末尾にステータスコードを指定することもできます。旧側は /old-blog のようなパスで、ドメインや ?、# は含めません。",
     "statusLabel": "既定のHTTPステータス",
     "status301": "301 — 恒久的な移動",
     "status302": "302 — 一時的な移動",

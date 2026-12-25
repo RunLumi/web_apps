@@ -2,11 +2,11 @@
   "name": "Générateur de règles de redirection 301 (.htaccess, Netlify, Cloudflare, Nginx)",
   "title": "Générateur de redirection 301 : htaccess, Nginx, Netlify",
   "summary": "Transformez en masse vos correspondances d’URL à migrer en configurations de redirection prêtes à déployer, avec détection des boucles, chaînes, doublons et protocoles dangereux.",
-  "description": "Collez anciennes et nouvelles URL : règles 301, 302, 307, 308 ou 410 pour .htaccess, Nginx, Netlify et Cloudflare Pages, contrôle des boucles et chaînes.",
+  "description": "Collez anciens chemins et nouvelles URL : règles 301, 302, 307, 308, 410 pour .htaccess, Nginx, Netlify, Cloudflare Pages, contrôle des boucles et chaînes.",
   "keywords": "générateur redirection 301 htaccess règles de redirection netlify _redirects cloudflare pages nginx rewrite redirection en masse migration seo",
   "steps": [
     "Sélectionnez la plateforme d’hébergement visée : Cloudflare Pages, Netlify, Apache .htaccess ou Nginx.",
-    "Collez vos paires d’ancienne et de nouvelle URL au format CSV, séparées par des tabulations, des espaces ou une flèche (->), puis choisissez le code de statut HTTP par défaut et les options de la plateforme.",
+    "Collez vos paires d’ancien chemin et de nouvelle URL au format CSV, séparées par des tabulations, des espaces ou une flèche (->), puis choisissez le code de statut HTTP par défaut et les options de la plateforme.",
     "Vérifiez les boucles de redirection, chaînes, doublons ou protocoles dangereux signalés, puis copiez la configuration générée ou téléchargez le fichier de la plateforme."
   ],
   "example": "Avec les paires /old-blog -> /blog et /about.html -> /about et le statut par défaut 301 : Cloudflare Pages et Netlify produisent '/old-blog /blog 301' et '/about.html /about 301' ; Apache .htaccess échappe le point dans l’expression régulière : 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]' ; Nginx produit 'location = /about.html { return 301 /about$is_args$args; }'. Si vous ajoutez aussi /blog -> /news, l’outil signale une chaîne de redirections : /old-blog → /blog → /news.",
@@ -34,7 +34,7 @@
     "clear": "Effacer",
     "loadExample": "Charger un exemple",
     "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
-    "inputHint": "Accepte le CSV, les tabulations, les espaces ou la flèche (->). Les lignes commençant par # sont ignorées. Vous pouvez ajouter un code de statut à la fin de n’importe quelle ligne.",
+    "inputHint": "Accepte le CSV, les tabulations, les espaces ou la flèche (->). Les lignes commençant par # sont ignorées. Vous pouvez ajouter un code de statut à la fin de n’importe quelle ligne. La partie ancienne est un chemin comme /old-blog, sans domaine, ? ni #.",
     "statusLabel": "Statut HTTP par défaut",
     "status301": "301 — Déplacé de façon permanente",
     "status302": "302 — Trouvé (temporaire)",

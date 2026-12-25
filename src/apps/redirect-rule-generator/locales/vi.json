@@ -2,11 +2,11 @@
   "name": "Trình tạo quy tắc chuyển hướng 301 (.htaccess, Netlify, Cloudflare, Nginx)",
   "title": "Tạo redirect 301: .htaccess, Nginx, Netlify, Cloudflare",
   "summary": "Chuyển danh sách URL cũ sang URL mới thành cấu hình sẵn sàng triển khai, tự động phát hiện vòng lặp, chuỗi chuyển hướng, trùng lặp và giao thức không an toàn.",
-  "description": "Dán cặp URL cũ và mới để tạo quy tắc chuyển hướng 301, 302, 307, 308, 410 cho .htaccess, Nginx, Netlify, Cloudflare Pages, kèm kiểm tra vòng lặp và chuỗi.",
+  "description": "Dán đường dẫn cũ và URL mới, tạo quy tắc chuyển hướng 301, 302, 307, 308, 410 cho .htaccess, Nginx, Netlify, Cloudflare Pages, có kiểm tra vòng lặp, chuỗi.",
   "keywords": "tao chuyen huong 301 htaccess netlify _redirects cloudflare pages nginx rewrite seo di chuyen url",
   "steps": [
     "Chọn nền tảng lưu trữ cần xuất cấu hình: Cloudflare Pages, Netlify, Apache .htaccess hoặc Nginx.",
-    "Dán các cặp URL cũ và mới theo dạng CSV, tab, dấu cách hoặc mũi tên (->), sau đó chọn mã trạng thái HTTP mặc định và các tùy chọn tương ứng.",
+    "Dán các cặp đường dẫn cũ và URL mới theo dạng CSV, tab, dấu cách hoặc mũi tên (->), sau đó chọn mã trạng thái HTTP mặc định và các tùy chọn tương ứng.",
     "Kiểm tra các cảnh báo vòng lặp, chuỗi chuyển hướng, đường dẫn trùng lặp hoặc giao thức nguy hiểm rồi sao chép hoặc tải về tệp cấu hình."
   ],
   "example": "Với hai cặp /old-blog -> /blog và /about.html -> /about ở mã mặc định 301: Cloudflare Pages và Netlify xuất '/old-blog /blog 301' và '/about.html /about 301'; Apache .htaccess tự động thoát dấu chấm thành 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; Nginx xuất 'location = /about.html { return 301 /about$is_args$args; }'. Nếu thêm /blog -> /news, công cụ sẽ cảnh báo chuỗi chuyển hướng: /old-blog → /blog → /news.",
@@ -34,7 +34,7 @@
     "clear": "Xóa",
     "loadExample": "Dùng ví dụ",
     "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
-    "inputHint": "Hỗ trợ CSV, tab, dấu cách hoặc mũi tên (->). Dòng bắt đầu bằng # sẽ bị bỏ qua. Có thể thêm mã trạng thái ở cuối mỗi dòng.",
+    "inputHint": "Hỗ trợ CSV, tab, dấu cách hoặc mũi tên (->). Dòng bắt đầu bằng # sẽ bị bỏ qua. Có thể thêm mã trạng thái ở cuối mỗi dòng. Phần cũ là đường dẫn như /old-blog, không có tên miền, ? hay #.",
     "statusLabel": "Mã HTTP mặc định",
     "status301": "301 — Chuyển vĩnh viễn",
     "status302": "302 — Chuyển tạm thời",

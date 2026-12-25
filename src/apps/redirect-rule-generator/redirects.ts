@@ -87,6 +87,8 @@ const UNSAFE_PROTOCOL_RE = /^(?:javascript|data|vbscript|file|blob):/i;
 const CONTROL_CHAR_RE = /[\x00-\x1f\x7f]/;
 const NEWLINE_OR_NULL_RE = /[\r\n\0]/;
 const SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
+// A host typed without a scheme would otherwise become the path "/www.example.com".
+const BARE_HOST_RE = /^www\./i;
 
 export function escapeRegex(input: string): string {
   return input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -182,7 +184,12 @@ function normalizeSource(raw: string): { ok: true; value: string } | { ok: false
   if (hasUnsafeProtocol(trimmed) || SCHEME_RE.test(trimmed)) {
     return { ok: false, kind: 'invalid-source' };
   }
-  if (trimmed.startsWith('//')) {
+  if (trimmed.startsWith('//') || BARE_HOST_RE.test(trimmed)) {
+    return { ok: false, kind: 'invalid-source' };
+  }
+  // None of the four rule formats written here can match a query string or fragment
+  // as part of the old path, so such a rule would never fire.
+  if (/[?#]/.test(trimmed)) {
     return { ok: false, kind: 'invalid-source' };
   }
   const normalized = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
@@ -205,7 +212,7 @@ function normalizeDestination(
   if (CONTROL_CHAR_RE.test(trimmed) || /\s/.test(trimmed)) {
     return { ok: false, kind: 'invalid-destination' };
   }
-  if (trimmed.startsWith('//')) {
+  if (trimmed.startsWith('//') || BARE_HOST_RE.test(trimmed)) {
     return { ok: false, kind: 'invalid-destination' };
   }
   if (SCHEME_RE.test(trimmed)) {
@@ -228,6 +235,13 @@ function canonicalPathKey(path: string, ignoreTrailingSlash: boolean): string {
     return path;
   }
   return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+}
+
+// Rules match the path only, so a destination's query or fragment does not stop a
+// redirect from matching again.
+function destinationKey(destination: string, ignoreTrailingSlash: boolean): string {
+  const path = isExternalUrl(destination) ? destination : destination.replace(/[?#].*$/, '');
+  return canonicalPathKey(path, ignoreTrailingSlash);
 }
 
 function isExternalUrl(value: string): boolean {
@@ -591,7 +605,7 @@ export function generateRedirects(
     if (rule.status === 410 || isExternalUrl(rule.destination)) continue;
 
     const startKey = canonicalPathKey(rule.source, ignoreSlash);
-    const destKey = canonicalPathKey(rule.destination, ignoreSlash);
+    const destKey = destinationKey(rule.destination, ignoreSlash);
 
     if (startKey === destKey) {
       loopLines.add(rule.line);
@@ -624,7 +638,7 @@ export function generateRedirects(
         const cyclePath = [...path.slice(cycleStart), currentLabel];
         const canonicalCycle = cyclePath
           .slice(0, -1)
-          .map((p) => canonicalPathKey(p, ignoreSlash))
+          .map((p) => destinationKey(p, ignoreSlash))
           .sort()
           .join('|');
         loopLines.add(rule.line);
@@ -647,7 +661,7 @@ export function generateRedirects(
 
       visitedKeys.set(currentKey, path.length);
       path.push(currentLabel);
-      currentKey = canonicalPathKey(nextRule.destination, ignoreSlash);
+      currentKey = destinationKey(nextRule.destination, ignoreSlash);
       currentLabel = nextRule.destination;
     }
   }
@@ -659,7 +673,7 @@ export function generateRedirects(
     }
 
     const startKey = canonicalPathKey(rule.source, ignoreSlash);
-    let nextKey = canonicalPathKey(rule.destination, ignoreSlash);
+    const nextKey = destinationKey(rule.destination, ignoreSlash);
     const nextRule = ruleByKey.get(nextKey);
     if (!nextRule || loopLines.has(nextRule.line)) continue;
 
@@ -670,7 +684,7 @@ export function generateRedirects(
     while (cursor && chain.length <= 20) {
       chain.push(cursor.destination);
       if (isExternalUrl(cursor.destination)) break;
-      const followingKey = canonicalPathKey(cursor.destination, ignoreSlash);
+      const followingKey = destinationKey(cursor.destination, ignoreSlash);
       if (visited.has(followingKey)) break;
       visited.add(followingKey);
       cursor = ruleByKey.get(followingKey);

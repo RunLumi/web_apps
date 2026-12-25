@@ -1,0 +1,56 @@
+{
+  "name": "JSON a structs de Go y Rust",
+  "title": "Convertir JSON a struct de Go y Rust (serde) online",
+  "summary": "Genera structs de Go o de Rust con Serde a partir de JSON, con nombres de campos automáticos y detección de valores nulos.",
+  "description": "Convierte JSON a structs de Go con etiquetas json o a structs de Rust con serde, Option<T> y Vec<T>. Maneja siglas, valores null y palabras reservadas.",
+  "keywords": "convertir json a struct go, json a golang, json a rust struct, json a serde, generador de structs desde json, conversor json go rust",
+  "steps": [
+    "Pega un JSON (hasta 500 KB) o usa el ejemplo de usuario de API que ya viene cargado.",
+    "Elige la pestaña Struct de Go o Rust Serde, escribe el nombre del struct raíz y ajusta opciones como omitempty, structs anidados en línea, any/interface{} o campos pub.",
+    "Revisa el conteo de structs y campos, copia el código generado o descárgalo como archivo .go o .rs."
+  ],
+  "example": "Con la entrada {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} y el nombre raíz Account, se generan en Go los structs Account (UserID int64, APIURL string, Type string, Posts []Post con etiquetas json omitempty) y Post (ID int64, Summary *string). En modo Rust Serde se generan pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) y pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "¿Cómo se manejan las siglas en Go y las palabras reservadas en Rust?",
+      "a": "Los nombres de campos de Go ponen en mayúsculas las siglas comunes como ID, URL, API, HTTP, JSON y UUID (api_url pasa a APIURL y user_id a UserID). En Rust los campos usan snake_case, se agrega #[serde(rename = \"...\")] cuando la clave del JSON es distinta y las palabras reservadas como type, match y ref se escapan como r#type, r#match y r#ref. Si el nombre de un struct de Rust chocara con String, Vec, Option, Self, Serialize o Deserialize, se le agrega un número."
+    },
+    {
+      "q": "¿Qué pasa con los valores null y con arreglos cuyos elementos son distintos?",
+      "a": "En un arreglo de objetos, todas las claves se combinan en un solo struct. Los campos que son null o faltan en algún elemento se vuelven punteros (*T) en Go (los slices y any / interface{} quedan igual) u Option<T> en Rust. Si se mezclan enteros y decimales, el tipo pasa a float64 / f64, y los arreglos vacíos o con tipos incompatibles usan any / interface{} o serde_json::Value."
+    },
+    {
+      "q": "¿Mi JSON se envía a algún servidor?",
+      "a": "No. El análisis, la inferencia de tipos y la generación de código se ejecutan en tu navegador. El JSON que ingresas nunca se envía, se guarda ni se agrega a la dirección de la página."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON de entrada",
+    "inputPlaceholder": "Pega aquí un objeto o arreglo JSON…",
+    "formatJson": "Formatear JSON",
+    "loadSample": "Cargar ejemplo",
+    "clear": "Borrar",
+    "rootNameLabel": "Nombre del struct raíz",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Nombre del struct raíz",
+    "jsonInputAria": "Entrada JSON",
+    "targetLabel": "Formato de salida",
+    "targetGo": "Struct de Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Opciones",
+    "omitEmptyToggle": "Agregar omitempty a las etiquetas json (Go)",
+    "inlineToggle": "Anidar structs en línea (Go)",
+    "useAnyToggle": "Usar any en lugar de interface{} (Go)",
+    "pubFieldsToggle": "Agregar visibilidad pub a structs y campos (Rust)",
+    "outputHeading": "Código generado",
+    "emptyPrompt": "Pega un JSON o haz clic en Cargar ejemplo para generar los structs.",
+    "statStructs": "Estructuras",
+    "statFields": "Campos",
+    "statNullable": "Anulables",
+    "statOptional": "Opcionales",
+    "errorTooLarge": "El JSON supera el límite de 500 KB. Reduce el contenido e inténtalo de nuevo.",
+    "errorMaxDepth": "El anidamiento del JSON supera el máximo de 32 niveles.",
+    "errorInvalidJson": "La sintaxis del JSON no es válida.",
+    "errorLineColumn": "Línea {line}, columna {col}"
+  }
+}

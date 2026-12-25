@@ -156,11 +156,16 @@ export function splitCentsEvenly(amountCents: number, orderedParticipantIds: str
   return orderedParticipantIds.map((_, index) => (index < remainder ? base + 1 : base));
 }
 
+/** NFC form with single spaces, so names that look the same on screen compare equal. */
+function cleanName(name: string): string {
+  return name.normalize('NFC').replace(/\s+/g, ' ').trim();
+}
+
 export function validateParticipantName(
   rawName: string,
   existing: Participant[],
 ): SplitResult<string> {
-  const name = rawName.trim();
+  const name = cleanName(rawName);
   if (!name) return { ok: false, error: 'emptyParticipantName' };
   if (name.length > LIMITS.maxNameLength) {
     return { ok: false, error: 'participantNameTooLong' };
@@ -169,7 +174,7 @@ export function validateParticipantName(
     return { ok: false, error: 'tooManyParticipants' };
   }
   const normalized = name.toLocaleLowerCase();
-  if (existing.some((p) => p.name.trim().toLocaleLowerCase() === normalized)) {
+  if (existing.some((p) => cleanName(p.name).toLocaleLowerCase() === normalized)) {
     return { ok: false, error: 'duplicateParticipantName' };
   }
   return { ok: true, data: name };
@@ -261,7 +266,7 @@ export function canRemoveParticipant(
 }
 
 /**
- * Computes cent-exact balances and a minimum-transfer greedy settlement plan
+ * Computes cent-exact balances and a greedy settlement plan of at most N - 1 transfers
  * by repeatedly pairing the largest creditor with the largest debtor.
  */
 export function calculateSettlement(input: TripInput): SplitResult<SettlementResult> {
@@ -367,7 +372,7 @@ export function calculateSettlement(input: TripInput): SplitResult<SettlementRes
   const sumSharesCents = balances.reduce((acc, row) => acc + row.totalShareCents, 0);
   const sumNetBalancesCents = balances.reduce((acc, row) => acc + row.netBalanceCents, 0);
 
-  // Greedy minimum-transfer settlement: always match largest creditor and debtor.
+  // Greedy settlement (short, not always the fewest transfers): always match largest creditor and debtor.
   const creditors = balances
     .filter((b) => b.netBalanceCents > 0)
     .map((b) => ({ id: b.participantId, name: b.name, remaining: b.netBalanceCents }));
@@ -433,6 +438,11 @@ export function escapeCsvCell(value: string | number, delimiter: string = ','): 
   return str;
 }
 
+/** Stops a spreadsheet from running typed text as a formula when the CSV is opened. */
+function csvText(value: string): string {
+  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+}
+
 export type CsvLabels = {
   sectionBalances: string;
   sectionTransfers: string;
@@ -463,21 +473,26 @@ export function buildSettlementCsv(
   pushRow([labels.sectionBalances]);
   pushRow([labels.person, labels.totalPaid, labels.totalShare, labels.netBalance]);
   for (const b of result.balances) {
-    pushRow([b.name, money(b.totalPaid), money(b.totalShare), money(b.netBalance)]);
+    pushRow([csvText(b.name), money(b.totalPaid), money(b.totalShare), money(b.netBalance)]);
   }
 
   pushRow([]);
   pushRow([labels.sectionTransfers]);
   pushRow([labels.from, labels.to, labels.amount]);
   for (const t of result.transfers) {
-    pushRow([t.fromName, t.toName, money(t.amount)]);
+    pushRow([csvText(t.fromName), csvText(t.toName), money(t.amount)]);
   }
 
   pushRow([]);
   pushRow([labels.sectionExpenses]);
   pushRow([labels.description, labels.amount, labels.paidBy, labels.splitAmong]);
   for (const e of result.expenses) {
-    pushRow([e.description, money(e.amount), e.payerName, e.participantNames.join('; ')]);
+    pushRow([
+      csvText(e.description),
+      money(e.amount),
+      csvText(e.payerName),
+      csvText(e.participantNames.join('; ')),
+    ]);
   }
 
   return rows.join('\r\n');

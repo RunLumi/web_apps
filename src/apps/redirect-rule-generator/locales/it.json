@@ -2,11 +2,11 @@
   "name": "Generatore di regole di reindirizzamento 301 (.htaccess, Netlify, Cloudflare, Nginx)",
   "title": "Generatore di reindirizzamenti 301: htaccess, Nginx, Netlify",
   "summary": "Trasforma in blocco le coppie di URL di una migrazione in configurazioni di reindirizzamento pronte da pubblicare, con controllo automatico di loop, catene, duplicati e protocolli non sicuri.",
-  "description": "Incolla vecchi e nuovi URL e crea regole 301, 302, 307, 308 o 410 per .htaccess, Nginx, Netlify e Cloudflare Pages, con controllo di loop e catene.",
+  "description": "Incolla vecchi percorsi e nuovi URL e crea regole 301, 302, 307, 308 o 410 per .htaccess, Nginx, Netlify, Cloudflare Pages, con controllo di loop e catene.",
   "keywords": "generatore reindirizzamento 301 htaccess regole redirect netlify _redirects cloudflare pages nginx rewrite reindirizzare url in blocco migrazione seo",
   "steps": [
     "Seleziona la piattaforma di hosting di destinazione: Cloudflare Pages, Netlify, Apache .htaccess o Nginx.",
-    "Incolla le coppie di URL vecchio e nuovo in formato CSV, separate da tabulazione, spazio o freccia (->), poi scegli il codice di stato HTTP predefinito e le opzioni della piattaforma.",
+    "Incolla le coppie di vecchio percorso e nuovo URL in formato CSV, separate da tabulazione, spazio o freccia (->), poi scegli il codice di stato HTTP predefinito e le opzioni della piattaforma.",
     "Controlla i loop di reindirizzamento, le catene, i duplicati o i protocolli non sicuri segnalati, quindi copia la configurazione generata o scarica il file per la piattaforma."
   ],
   "example": "Con le coppie /old-blog -> /blog e /about.html -> /about e lo stato predefinito 301: Cloudflare Pages e Netlify producono '/old-blog /blog 301' e '/about.html /about 301'; Apache .htaccess esegue l’escape del punto nell’espressione regolare: 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; Nginx produce 'location = /about.html { return 301 /about$is_args$args; }'. Se aggiungi anche /blog -> /news, lo strumento segnala una catena di reindirizzamenti: /old-blog → /blog → /news.",
@@ -34,7 +34,7 @@
     "clear": "Svuota",
     "loadExample": "Carica un esempio",
     "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
-    "inputHint": "Accetta CSV, tabulazioni, spazi o freccia (->). Le righe che iniziano con # vengono ignorate. Puoi aggiungere un codice di stato alla fine di qualsiasi riga.",
+    "inputHint": "Accetta CSV, tabulazioni, spazi o freccia (->). Le righe che iniziano con # vengono ignorate. Puoi aggiungere un codice di stato alla fine di qualsiasi riga. La parte vecchia è un percorso come /old-blog, senza dominio, ? o #.",
     "statusLabel": "Stato HTTP predefinito",
     "status301": "301 — Spostato in modo permanente",
     "status302": "302 — Trovato (temporaneo)",

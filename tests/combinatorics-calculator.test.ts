@@ -14,6 +14,7 @@ import {
   localizeFormatted,
   nCrBigInt,
   parseAndValidateInputs,
+  resultStatusLine,
 } from '../src/apps/combinatorics-calculator/combinatorics.ts';
 
 describe('combinatorics-calculator', () => {
@@ -242,5 +243,44 @@ describe('locale digit grouping and decimal separators', () => {
     assert.equal(res.value.steps.combinations.denominatorValue, 120n);
     assert.equal(res.value.steps.permutations.numeratorValue, 311_875_200n);
     assert.equal(res.value.steps.permutations.denominatorValue, null);
+  });
+});
+
+describe('digit grouping in typed input', () => {
+  it('accepts properly grouped digits', () => {
+    for (const n of ['500', ' 500 ', '0']) assert.ok(parseAndValidateInputs(n, '0').ok, n);
+    for (const n of ['1,000', '1_000', '1 000', '1\u00a0000', '1\u202f000']) {
+      const res = parseAndValidateInputs(n, '0');
+      assert.ok(!res.ok && res.error === 'n_too_large', n);
+    }
+  });
+
+  it('does not read a decimal comma or a stray separator as a larger integer', () => {
+    for (const n of ['3,5', '1,50', '0,500']) {
+      const res = parseAndValidateInputs(n, '2');
+      assert.ok(!res.ok && res.error === 'not_integer' && res.field === 'n', n);
+    }
+    for (const r of ['1 2', '1_2', '1,2,3']) {
+      const res = parseAndValidateInputs('100', r);
+      assert.ok(!res.ok && res.field === 'r', r);
+    }
+  });
+});
+
+describe('result status line', () => {
+  it('states C(n, r) and P(n, r) with locale grouping', () => {
+    const res = calculateCombinatorics(52, 5);
+    assert.ok(res.ok);
+    assert.equal(resultStatusLine(res.value, 'en'), 'C(52, 5) = 2,598,960 · P(52, 5) = 311,875,200');
+    assert.equal(resultStatusLine(res.value, 'de'), 'C(52, 5) = 2.598.960 · P(52, 5) = 311.875.200');
+  });
+
+  it('stays short for the largest input', () => {
+    const res = calculateCombinatorics(MAX_N, MAX_N);
+    assert.ok(res.ok);
+    assert.match(
+      resultStatusLine(res.value, 'en'),
+      /^C\(500, 500\) = 1 · P\(500, 500\) = 1\.\d+ × 10\^1134$/,
+    );
   });
 });

@@ -50,7 +50,21 @@ describe('redirect-rule-generator locale packs', () => {
   it('ships exactly the expected locale packs', () => {
     assert.deepEqual(
       packs.map(([id]) => id),
-      ['de', 'es-419', 'es-es', 'fr', 'it', 'ja', 'pt-br', 'pt-pt', 'vi'],
+      [
+        'de',
+        'es-419',
+        'es-es',
+        'fr',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pt-br',
+        'pt-pt',
+        'vi',
+        'zh-hans',
+        'zh-hant',
+      ],
     );
   });
 

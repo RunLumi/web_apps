@@ -21,7 +21,7 @@
     },
     {
       "q": "Công thức có lặp hoạt động ra sao?",
-      "a": "Khi được phép chọn lặp lại một phần tử, số chỉnh hợp lặp là n^r (ví dụ mã PIN 4 chữ số có 10^4 = 10.000 tổ hợp). Số tổ hợp lặp không phân biệt thứ tự được tính bằng bài toán chia kẹo Euler: C(n + r − 1, r)."
+      "a": "Khi được phép chọn lặp lại một phần tử, số chỉnh hợp lặp là n^r (ví dụ mã PIN 4 chữ số có 10^4 = 10.000 mã khác nhau). Số tổ hợp lặp không phân biệt thứ tự được tính bằng bài toán chia kẹo Euler: C(n + r − 1, r)."
     }
   ],
   "ui": {

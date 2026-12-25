@@ -1,0 +1,56 @@
+{
+  "name": "JSON zu Go- und Rust-Structs",
+  "title": "JSON in Go-Struct und Rust-Serde-Struct umwandeln",
+  "summary": "Erzeugen Sie aus JSON Go-Structs oder Rust-Serde-Structs mit passenden Feldnamen und Erkennung von null-Werten.",
+  "description": "JSON online in Go-Structs mit json-Tags oder Rust-Serde-Structs mit Option<T> und Vec<T> umwandeln, inklusive Initialismen, null und Schlüsselwörtern.",
+  "keywords": "json in go struct umwandeln, json zu golang struct, json zu rust struct, json to serde, struct aus json generieren, json konverter go rust",
+  "steps": [
+    "Fügen Sie JSON ein (bis zu 500 KB) oder nutzen Sie das bereits geladene API-Benutzerbeispiel.",
+    "Wechseln Sie zwischen den Tabs Go-Struct und Rust Serde, benennen Sie das Wurzel-Struct und stellen Sie Optionen wie omitempty, Inline-Verschachtelung, any/interface{} oder pub-Felder ein.",
+    "Prüfen Sie die Anzahl der Structs und Felder, kopieren Sie den Code oder laden Sie ihn als .go- oder .rs-Datei herunter."
+  ],
+  "example": "Aus der Eingabe {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} mit dem Wurzelnamen Account entstehen in Go die Structs Account (UserID int64, APIURL string, Type string, Posts []Post mit json-Tags und omitempty) sowie Post (ID int64, Summary *string). Im Modus Rust Serde entstehen pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) und pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Wie werden Go-Initialismen und Rust-Schlüsselwörter behandelt?",
+      "a": "In Go-Feldnamen werden gängige Initialismen wie ID, URL, API, HTTP, JSON und UUID großgeschrieben (aus api_url wird APIURL, aus user_id wird UserID). Rust-Felder stehen in snake_case, erhalten #[serde(rename = \"...\")], wenn der JSON-Schlüssel abweicht, und Schlüsselwörter wie type, match und ref werden als r#type, r#match und r#ref maskiert. Kollidiert ein Rust-Struct-Name mit String, Vec, Option, Self, Serialize oder Deserialize, wird eine Nummer angehängt."
+    },
+    {
+      "q": "Was passiert mit null-Werten und uneinheitlichen Array-Elementen?",
+      "a": "Bei einem Array von Objekten werden alle Schlüssel in einem Struct zusammengeführt. Felder, die null sind oder in einem Element fehlen, werden in Go zu Zeigern (*T), wobei Slices und any / interface{} unverändert bleiben, und in Rust zu Option<T>. Gemischte Ganz- und Dezimalzahlen werden zu float64 / f64, leere oder unvereinbare Arrays zu any / interface{} beziehungsweise serde_json::Value."
+    },
+    {
+      "q": "Wird mein JSON auf einen Server hochgeladen?",
+      "a": "Nein. Einlesen, Typableitung und Codeerzeugung laufen in Ihrem Browser. Das eingegebene JSON wird nie gesendet, gespeichert oder an die Seitenadresse angehängt."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON-Eingabe",
+    "inputPlaceholder": "JSON-Objekt oder -Array hier einfügen…",
+    "formatJson": "JSON formatieren",
+    "loadSample": "Beispiel laden",
+    "clear": "Leeren",
+    "rootNameLabel": "Name des Wurzel-Structs",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Name des Wurzel-Structs",
+    "jsonInputAria": "Eingabefeld für JSON",
+    "targetLabel": "Ausgabeformat",
+    "targetGo": "Go-Struct",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Optionen",
+    "omitEmptyToggle": "omitempty zu json-Tags hinzufügen (Go)",
+    "inlineToggle": "Verschachtelte Structs inline (Go)",
+    "useAnyToggle": "any statt interface{} verwenden (Go)",
+    "pubFieldsToggle": "Structs und Felder mit pub versehen (Rust)",
+    "outputHeading": "Generierter Code",
+    "emptyPrompt": "JSON einfügen oder auf „Beispiel laden“ klicken, um Structs zu erzeugen.",
+    "statStructs": "Strukturen",
+    "statFields": "Felder",
+    "statNullable": "Null-fähig",
+    "statOptional": "Optional",
+    "errorTooLarge": "Das JSON überschreitet die Grenze von 500 KB. Kürzen Sie die Daten und versuchen Sie es erneut.",
+    "errorMaxDepth": "Die Verschachtelung des JSON überschreitet das Maximum von 32 Ebenen.",
+    "errorInvalidJson": "Ungültige JSON-Syntax.",
+    "errorLineColumn": "Zeile {line}, Spalte {col}"
+  }
+}

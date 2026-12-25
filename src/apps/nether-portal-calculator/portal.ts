@@ -204,9 +204,10 @@ export function comparePortalDistance(
   const validB = validateCoords(b);
   if (!validB.ok) return validB;
 
-  const dx = validB.value.x - validA.value.x;
-  const dy = validB.value.y - validA.value.y;
-  const dz = validB.value.z - validA.value.z;
+  // Compare whole blocks, as convertPortalCoords does, so both portals use the same rounding.
+  const dx = Math.floor(validB.value.x) - Math.floor(validA.value.x);
+  const dy = Math.floor(validB.value.y) - Math.floor(validA.value.y);
+  const dz = Math.floor(validB.value.z) - Math.floor(validA.value.z);
 
   const horizontalDistance = Math.hypot(dx, dz);
   const distance3d = Math.hypot(dx, dy, dz);

@@ -1,0 +1,73 @@
+{
+  "name": "301 重定向规则生成器（.htaccess、Netlify、Cloudflare、Nginx）",
+  "title": "301 重定向生成器：htaccess、Nginx、Netlify",
+  "summary": "把批量网址迁移对照表转换成可直接部署的重定向配置，并自动检查循环、重定向链、重复项和不安全协议。",
+  "description": "粘贴旧路径和新网址，生成适用于 .htaccess、Nginx、Netlify 和 Cloudflare Pages 的 301、302、307、308、410 重定向规则，并检查重定向循环和重定向链。",
+  "keywords": "301重定向生成器 htaccess重定向 网址跳转 netlify _redirects cloudflare pages nginx rewrite 批量重定向 网站迁移 SEO",
+  "steps": [
+    "选择目标托管平台：Cloudflare Pages、Netlify、Apache .htaccess 或 Nginx。",
+    "用 CSV、制表符、空格或箭头（->）格式粘贴旧路径与新网址的对应关系，然后选择默认 HTTP 状态码和平台选项。",
+    "检查标出的重定向循环、重定向链、重复项或不安全协议，然后复制生成的配置，或下载平台对应的文件。"
+  ],
+  "example": "用默认状态码 301 输入 /old-blog -> /blog 和 /about.html -> /about：Cloudflare Pages 和 Netlify 输出 '/old-blog /blog 301' 和 '/about.html /about 301'；Apache .htaccess 会为正则转义小数点，输出 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'；Nginx 输出 'location = /about.html { return 301 /about$is_args$args; }'。如果再加上 /blog -> /news，工具会提示重定向链：/old-blog → /blog → /news。",
+  "faqs": [
+    {
+      "q": "301、302 和 308 重定向对 SEO 有什么影响？",
+      "a": "301（Moved Permanently）和 308（Permanent Redirect）告诉搜索引擎把排名信号转移到新网址；308 严格保留原来的 HTTP 方法（如 POST），301 则是 GET 页面迁移长期使用的常规选择。302（Found）或 307（Temporary Redirect）只适合短期跳转，这样搜索引擎会继续收录原网址。"
+    },
+    {
+      "q": "为什么要避免重定向链和重定向循环？",
+      "a": "重定向链（/a → /b → /c）会增加网络往返、拖慢页面加载、浪费抓取预算，还可能损失链接权重。重定向循环（/a → /b → /a 或 /a → /a）会让浏览器和爬虫陷入错误。请让每个旧网址直接指向最终目标。"
+    },
+    {
+      "q": "在 Cloudflare Pages 和 Netlify 上，_redirects 文件应放在哪里？",
+      "a": "把下载的 _redirects 文件（没有扩展名）保存到站点的发布/构建输出目录，在 Astro、Next.js 静态导出、Vite 或 Hugo 中通常是 public/ 或 static/，使它位于部署产物的根目录。规则从上到下匹配，因此具体的重定向要写在通配规则之前。"
+    }
+  ],
+  "ui": {
+    "platformLabel": "目标平台",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "重定向对应关系",
+    "clear": "清空",
+    "loadExample": "载入示例",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "支持 CSV、制表符、空格或箭头（->）。以 # 开头的行会被忽略。可在任意行末尾加上状态码。旧地址是 /old-blog 这样的路径，不含域名、? 或 #。",
+    "statusLabel": "默认 HTTP 状态码",
+    "status301": "301 — 永久移动",
+    "status302": "302 — 临时移动（Found）",
+    "status307": "307 — 临时重定向",
+    "status308": "308 — 永久重定向",
+    "status410": "410 — 已删除（Gone）",
+    "optionTrailingSlash": "末尾带或不带斜杠都匹配",
+    "optionPreserveQueryApache": "保留查询字符串（QSA 标志）",
+    "optionPreserveQueryNginx": "保留查询字符串（$is_args$args）",
+    "optionForceHttps": "加入强制 HTTPS 代码段",
+    "optionNetlifyForce": "用 ! 标志强制重定向（覆盖现有文件）",
+    "outputHeading": "生成的规则",
+    "statRules": "生效规则",
+    "statIssues": "诊断项",
+    "issuesHeading": "发现的问题",
+    "colLine": "行号",
+    "colType": "问题类型",
+    "colDetails": "详细信息",
+    "noIssues": "未发现循环、重定向链、重复项或语法错误。",
+    "emptyPrompt": "每行粘贴一组重定向对应关系即可生成规则。",
+    "cloudflare410Note": "注意：Cloudflare Pages 的 _redirects 原生不支持 HTTP 410 Gone，因此 410 条目会被注释掉，并提示改用 Pages Function 或 Worker。",
+    "issueLoop": "重定向循环（已跳过）",
+    "issueChain": "重定向链",
+    "issueDuplicate": "来源重复（已跳过）",
+    "issueUnsafeProtocol": "已拦截不安全协议",
+    "issueInvalidLine": "格式无效",
+    "issueInvalidSource": "来源路径无效",
+    "issueInvalidDestination": "目标网址无效",
+    "issueInvalidStatus": "不支持的状态码",
+    "issueNewlineInjection": "已拦截控制字符或换行符",
+    "errorInputLimit": "输入超出限制（最多 500,000 个字符）。",
+    "errorTooManyRules": "输入超出限制（最多 2,000 行重定向）。",
+    "errorInvalidStatus": "不支持所选的 HTTP 状态码。",
+    "errorNewlineInjection": "规则输入中含有不安全的换行符或空字符，已拒绝。"
+  }
+}
