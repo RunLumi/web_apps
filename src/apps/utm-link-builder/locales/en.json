@@ -1,8 +1,8 @@
 {
   "name": "UTM Campaign Link Builder & Bulk CSV Exporter",
-  "title": "UTM campaign link builder for GA4 with channel presets and bulk CSV export",
+  "title": "UTM builder for GA4 with channel presets and bulk CSV export",
   "summary": "Build clean GA4-ready UTM tracking URLs with lowercase and space normalization, preserve query params and #hash fragments, and export bulk campaign links to RFC-4180 CSV.",
-  "description": "Free offline UTM campaign link builder for Google Analytics 4. Apply channel presets, normalize casing and spaces, preserve existing query strings and anchor fragments, queue multiple links, and export RFC-4180 CSV sheets right in your browser.",
+  "description": "Free UTM campaign link builder for GA4: channel presets, casing and space cleanup, kept query strings and #anchors, and bulk RFC-4180 CSV export.",
   "keywords": "utm builder ga4 campaign url builder utm link generator bulk utm csv exporter marketing tracking parameters",
   "steps": [
     "Enter an http:// or https:// destination URL (existing query parameters and #hash fragments are kept intact), or pick a channel preset to prefill common tags.",
@@ -17,7 +17,7 @@
     },
     {
       "q": "Why should you never add UTM tags to internal links?",
-      "a": "Clicking an internal link with UTM parameters overwrites the visitor's original acquisition source and can start a new session attribution inside GA4. That makes your own website look like the referrer instead of the real ad, email, or search query that brought the user in. Reserve UTM tags strictly for external inbound links."
+      "a": "Tagging an internal link can change the campaign data reported for your own visits, so the ad, email, or search that actually brought the visitor in may get less credit. Reserve UTM tags for external inbound links."
     },
     {
       "q": "How are existing query parameters and #hash fragments handled?",

@@ -37,7 +37,7 @@
     "inputDayRate": "日単価の金額",
     "annualExpenses": "年間の事業経費",
     "taxRatePct": "税金・社会保険料の積立率（%）",
-    "profitBufferPct": "利益率・バッファ（%）",
+    "profitBufferPct": "利益バッファ（収入と経費への上乗せ・%）",
     "billablePct": "稼働率（請求可能な割合、%）",
     "scheduleInputsTitle": "稼働カレンダー",
     "workingWeeks": "年間の稼働週数",

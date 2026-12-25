@@ -6,6 +6,7 @@ import {
   buildUtmUrl,
   CHANNEL_PRESETS,
   createBulkRow,
+  createPresetRows,
   DEFAULT_INPUT,
   DEFAULT_OPTIONS,
   exportBulkCsv,
@@ -150,35 +151,14 @@ export default function App({ lang, ui, common }: AppProps) {
   const handleAddAllPresets = () => {
     setBulkError(null);
     setBulkNotice('');
-    const targetUrl = baseUrl.trim() || DEFAULT_INPUT.baseUrl;
-    const additions: BulkCampaignRow[] = [];
-    let count = rows.length;
-
-    for (const preset of CHANNEL_PRESETS) {
-      const rowId = `utm-row-${nextIdRef.current}`;
-      const res = createBulkRow(
-        rowId,
-        presetLabel(preset.id, ui),
-        {
-          baseUrl: targetUrl,
-          source: preset.source,
-          medium: preset.medium,
-          campaign: preset.campaign,
-          id: preset.idValue,
-          term: preset.term,
-          content: preset.content,
-        },
-        options,
-        count,
-      );
-      if (!res.ok) {
-        setBulkError(res.error);
-        break;
-      }
-      nextIdRef.current += 1;
-      count += 1;
-      additions.push(res.row);
-    }
+    const { rows: additions, error } = createPresetRows(
+      baseUrl,
+      options,
+      rows.length,
+      () => `utm-row-${nextIdRef.current++}`,
+      (id) => presetLabel(id, ui),
+    );
+    if (error) setBulkError(error);
 
     if (additions.length > 0) {
       setRows((prev) => [...prev, ...additions]);

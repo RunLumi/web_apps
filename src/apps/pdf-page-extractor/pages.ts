@@ -351,6 +351,19 @@ export function buildExtractedPdfFilename(originalName: string, rangeLabel: stri
   return `${base}-pages-${cleanRange}.pdf`;
 }
 
+/** Formats a byte count, moving up a unit when rounding would print 1,024. */
+export function formatFileSize(
+  bytes: number,
+  localeCode: string,
+  units: { b: string; kb: string; mb: string },
+): string {
+  const fmt = new Intl.NumberFormat(localeCode, { maximumFractionDigits: 1 });
+  if (bytes < 1024) return `${fmt.format(bytes)} ${units.b}`;
+  const kb = Math.round((bytes / 1024) * 10) / 10;
+  if (kb < 1024) return `${fmt.format(kb)} ${units.kb}`;
+  return `${fmt.format(bytes / (1024 * 1024))} ${units.mb}`;
+}
+
 /**
  * Returns true when a PDF exceeds the recommended browser memory warning threshold.
  */

@@ -50,7 +50,7 @@
     "compactRangeLabel": "Khoảng rút gọn",
     "outputOrderLabel": "Thứ tự trang xuất ra",
     "outputFilenameLabel": "Tên tệp xuất ra",
-    "morePagesNote": "+{count} trang nữa",
+    "morePagesNote": "+{count} nữa",
     "extractAndDownload": "Tách & tải PDF",
     "extracting": "Đang tách PDF…",
     "extractedSuccess": "Đã tách {count} trang thành tệp {filename}.",

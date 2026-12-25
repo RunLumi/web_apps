@@ -50,7 +50,7 @@
     "compactRangeLabel": "まとめた範囲表記",
     "outputOrderLabel": "出力するページの順序",
     "outputFilenameLabel": "出力ファイル名",
-    "morePagesNote": "ほか{count}ページ",
+    "morePagesNote": "ほか +{count}",
     "extractAndDownload": "抽出してPDFをダウンロード",
     "extracting": "PDFを抽出しています…",
     "extractedSuccess": "{count}ページを {filename} に抽出しました。",

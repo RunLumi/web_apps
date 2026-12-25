@@ -1,0 +1,73 @@
+{
+  "name": "PDF-pagina's extraheren",
+  "title": "Pagina's uit PDF halen (privé, in je browser)",
+  "summary": "Kies losse pagina's of bereiken uit een PDF en download direct in je browser een nieuwe PDF.",
+  "description": "Haal pagina's of bereiken uit een PDF in je browser, zonder upload. Met oneven, even, alles, omgekeerde volgorde, duplicaten verwijderen en paginaknoppen.",
+  "keywords": "pdf pagina's extraheren pdf splitsen paginabereik kiezen oneven even privé lokaal in browser",
+  "steps": [
+    "Kies of sleep een PDF-bestand om het lokaal in je browser te openen en het aantal pagina's te zien.",
+    "Typ een paginaselectie zoals 1, 3-5, 8 (of odd, even, all) of klik op paginaknoppen om pagina's aan of uit te zetten.",
+    "Controleer de uitvoervolgorde en de bestandsnaam, extraheer en download je nieuwe PDF."
+  ],
+  "example": "Typ je bij report.pdf (10 pagina's) 1, 3-5, 8, dan selecteer je 5 pagina's (1, 3, 4, 5 en 8) en download je report-pages-1-3-5-8.pdf.",
+  "faqs": [
+    {
+      "q": "Wordt mijn PDF naar een server geüpload?",
+      "a": "Nee. Het bestand wordt met lokaal geheugen in je browser gelezen, verwerkt en opnieuw opgebouwd. Je PDF en paginaselectie worden nooit verzonden of opgeslagen, en bij het sluiten van het tabblad worden ze gewist."
+    },
+    {
+      "q": "Kan ik pagina's uit een PDF met wachtwoord halen?",
+      "a": "Versleutelde of met een wachtwoord beveiligde PDF's kunnen hier niet direct worden verwerkt. Verwijder eerst het wachtwoord in je PDF-lezer en open daarna de ontgrendelde kopie in deze tool om pagina's te extraheren."
+    },
+    {
+      "q": "Welke schrijfwijze voor paginabereiken werkt?",
+      "a": "Scheid onderdelen met komma's of puntkomma's. Gebruik losse nummers (8), oplopende bereiken (3-5), omgekeerde bereiken (5-3 als de volgorde behouden blijft) of de trefwoorden all, odd, even, first en last."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "Bron-PDF",
+    "dropHint": "Sleep hier een PDF-bestand heen of kies er een op je apparaat. Bestanden verlaten je browser niet.",
+    "chooseFile": "PDF-bestand kiezen",
+    "removeFile": "Bestand verwijderen",
+    "readingPdf": "PDF-pagina's lezen…",
+    "largeFileWarning": "Deze PDF is groter dan 50 MB. De verwerking blijft lokaal in je browser en kan extra geheugen gebruiken.",
+    "pageRangeLabel": "Te extraheren pagina's",
+    "pageRangePlaceholder": "bijv. 1, 3-5, 8 of odd",
+    "quickSelectLabel": "Snel selecteren",
+    "quickAll": "Alles",
+    "quickOdd": "Oneven pagina's",
+    "quickEven": "Even pagina's",
+    "quickFirst": "Eerste pagina",
+    "quickLast": "Laatste pagina",
+    "preserveOrder": "Getypte volgorde behouden",
+    "removeDuplicates": "Dubbele pagina's verwijderen",
+    "pageChipsLabel": "Klik om pagina's aan of uit te zetten",
+    "chipCapNote": "Knoppen voor de eerste {limit} van {total} pagina's. Gebruik het invoerveld hierboven voor hogere pagina's.",
+    "previewTitle": "Voorbeeld van de extractie",
+    "emptyState": "Open een PDF-bestand om het aantal pagina's te zien, kies pagina's met knoppen of bereiken en download een nieuwe PDF.",
+    "statSourcePages": "Pagina's in bron",
+    "statSelectedPages": "Geselecteerde pagina's",
+    "compactRangeLabel": "Compact bereik",
+    "outputOrderLabel": "Paginavolgorde in uitvoer",
+    "outputFilenameLabel": "Naam van uitvoerbestand",
+    "morePagesNote": "+{count} extra",
+    "extractAndDownload": "Extraheren en downloaden",
+    "extracting": "PDF extraheren…",
+    "extractedSuccess": "{count} pagina('s) geëxtraheerd naar {filename}.",
+    "privacyNote": "Je PDF wordt in je browser verwerkt en nooit geüpload.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Kies een geldig .pdf-bestand.",
+    "errorEncrypted": "Deze PDF is versleuteld of met een wachtwoord beveiligd. Ontgrendel hem in een PDF-lezer voordat je pagina's extraheert.",
+    "errorCorrupt": "Deze PDF kan niet worden gelezen. Het bestand is mogelijk beschadigd of wordt niet ondersteund.",
+    "errorPdfFailed": "Er ging iets mis bij het verwerken van de PDF. Probeer een ander bestand.",
+    "errorRangeEmpty": "Voer minstens één paginanummer, bereik (zoals 3-5) of trefwoord (all, odd, even) in.",
+    "errorRangeSyntax": "Ongeldige selectie bij \"{token}\". Gebruik nummers, bereiken (3-5) of trefwoorden (all, odd, even, first, last).",
+    "errorRangeStraySeparator": "Verwijder de extra komma of puntkomma: een van de onderdelen is leeg.",
+    "errorRangeOutOfRange": "Pagina {page} valt buiten het bereik. Voer waarden van 1 tot en met {total} in.",
+    "errorRangeNoPages": "Deze selectie komt met geen enkele pagina in je PDF overeen.",
+    "errorRangeTooMany": "De selectie is groter dan de limiet van {max} uitvoerpagina's.",
+    "pageChipAria": "Pagina {page}"
+  }
+}

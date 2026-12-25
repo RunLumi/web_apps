@@ -179,7 +179,7 @@ export const CSV_HEADERS = [
 ] as const;
 
 const SCHEME_PATTERN = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
-const UPPERCASE_PATTERN = /[A-Z]/;
+const UPPERCASE_PATTERN = /\p{Lu}/u;
 
 /**
  * Normalizes a single UTM parameter value according to hygiene rules.
@@ -196,6 +196,26 @@ export function normalizeUtmValue(raw: string, options: UtmOptions): string {
 function toSearchParamValue(raw: string, options: UtmOptions): string {
   const collapsed = raw.trim().replace(/\s+/g, options.replaceSpacesWith === '+' ? ' ' : options.replaceSpacesWith);
   return options.lowercase ? collapsed.toLowerCase() : collapsed;
+}
+
+function queryKey(segment: string): string {
+  return new URLSearchParams('&' + segment).keys().next().value ?? '';
+}
+
+/**
+ * Sets one UTM parameter in a list of raw query segments. Every other segment keeps its
+ * original bytes: URLSearchParams would re-encode the whole query (`%20` to `+`, `?flag`
+ * to `?flag=`), which can break signed or app-specific links.
+ */
+function setQuerySegment(segments: string[], key: string, value: string): string[] {
+  const next = new URLSearchParams([[key, value]]).toString();
+  const target = segments.findIndex((segment) => queryKey(segment) === key);
+  const out = segments.flatMap((segment, index) => {
+    if (index === target) return [next];
+    return queryKey(segment).toLowerCase() === key ? [] : [segment];
+  });
+  if (target === -1) out.push(next);
+  return out;
 }
 
 /**
@@ -301,6 +321,8 @@ export function buildUtmUrl(
     utm_campaign: normalized.utm_campaign,
   };
 
+  let segments = parsed.search.slice(1).split('&').filter(Boolean);
+
   for (const key of UTM_KEYS) {
     const value = normalized[key];
     if (!value) continue;
@@ -308,14 +330,9 @@ export function buildUtmUrl(
     if (key === 'utm_term') params.utm_term = value;
     if (key === 'utm_content') params.utm_content = value;
 
-    // Remove existing case-variant duplicates before setting the canonical lowercase key.
-    for (const existingKey of Array.from(parsed.searchParams.keys())) {
-      if (existingKey.toLowerCase() === key && existingKey !== key) {
-        parsed.searchParams.delete(existingKey);
-      }
-    }
-    parsed.searchParams.set(key, toSearchParamValue(rawValues[key], options));
+    segments = setQuerySegment(segments, key, toSearchParamValue(rawValues[key], options));
   }
+  parsed.search = segments.join('&');
 
   const warnings: UtmWarning[] = [];
   if (
@@ -378,6 +395,40 @@ export function createBulkRow(
       taggedUrl: res.url,
     },
   };
+}
+
+/**
+ * Builds one bulk row per channel preset for the given destination. An empty or invalid
+ * destination returns the error; it never falls back to a sample URL.
+ */
+export function createPresetRows(
+  baseUrl: string,
+  options: UtmOptions,
+  existingCount: number,
+  nextRowId: () => string,
+  labelFor: (id: PresetId) => string,
+): { rows: BulkCampaignRow[]; error: UtmErrorCode | null } {
+  const rows: BulkCampaignRow[] = [];
+  for (const preset of CHANNEL_PRESETS) {
+    const res = createBulkRow(
+      nextRowId(),
+      labelFor(preset.id),
+      {
+        baseUrl,
+        source: preset.source,
+        medium: preset.medium,
+        campaign: preset.campaign,
+        id: preset.idValue,
+        term: preset.term,
+        content: preset.content,
+      },
+      options,
+      existingCount + rows.length,
+    );
+    if (!res.ok) return { rows, error: res.error };
+    rows.push(res.row);
+  }
+  return { rows, error: null };
 }
 
 /**

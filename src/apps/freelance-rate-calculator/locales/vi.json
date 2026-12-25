@@ -37,7 +37,7 @@
     "inputDayRate": "Đơn giá theo ngày",
     "annualExpenses": "Chi phí kinh doanh hàng năm",
     "taxRatePct": "Tỷ lệ dự phòng thuế & bảo hiểm tự doanh (%)",
-    "profitBufferPct": "Biên lợi nhuận / dự phòng (%)",
+    "profitBufferPct": "Dự phòng lợi nhuận cộng trên thu nhập và chi phí (%)",
     "billablePct": "Tỷ lệ giờ tính phí (%)",
     "scheduleInputsTitle": "Lịch làm việc trong năm",
     "workingWeeks": "Số tuần làm việc mỗi năm",

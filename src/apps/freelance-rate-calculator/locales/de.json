@@ -37,7 +37,7 @@
     "inputDayRate": "Dein Tagessatz",
     "annualExpenses": "Jährliche Betriebsausgaben",
     "taxRatePct": "Rücklage für Steuern und Sozialabgaben (%)",
-    "profitBufferPct": "Gewinnmarge / Puffer (%)",
+    "profitBufferPct": "Gewinnpuffer als Aufschlag auf Einkommen und Kosten (%)",
     "billablePct": "Abrechenbare Auslastung (%)",
     "scheduleInputsTitle": "Arbeitskalender",
     "workingWeeks": "Arbeitswochen pro Jahr",

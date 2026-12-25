@@ -17,7 +17,7 @@
     },
     {
       "q": "WebSocketのアップグレードヘッダーが、Nginxでは必要でCaddyでは不要なのはなぜですか？",
-      "a": "Nginxは proxy_http_version で指定したHTTPバージョンでupstreamへリクエストを送り、ホップバイホップヘッダーを取り除きます。そのため proxy_http_version 1.1、Upgrade $http_upgrade、Connection \"upgrade\" を設定しないとWebSocket接続に失敗します。Caddy v2は reverse_proxy 内でWebSocketへのアップグレードに自動対応するため、追加のディレクティブは不要です。"
+      "a": "Nginxは proxy_http_version で指定したHTTPバージョンでupstreamへリクエストを送り、ホップバイホップヘッダーを取り除きます。そのためWebSocket接続には、どのバージョンでも Upgrade $http_upgrade と Connection \"upgrade\" が必要で、1.29.7より前のnginxでは proxy_http_version 1.1 も必要です。Caddy v2は reverse_proxy 内でWebSocketへのアップグレードに自動対応するため、追加のディレクティブは不要です。"
     },
     {
       "q": "生成した設定を安全に検証して再読み込みするには？",

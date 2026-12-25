@@ -7,7 +7,9 @@ import {
   calculateFreelanceRate,
   DEFAULT_INPUT,
   LIMITS,
+  switchRateUnit,
   type FreelanceRateInput,
+  type RateSwap,
   type RateUnit,
   type SolveMode,
 } from './rate';
@@ -26,6 +28,7 @@ type NumericField =
 type FormState = Record<NumericField, string> & {
   mode: SolveMode;
   rateUnit: RateUnit;
+  rateSwap?: RateSwap;
 };
 
 function toFormState(input: FreelanceRateInput): FormState {
@@ -78,17 +81,8 @@ export default function App({ lang, ui, common }: AppProps) {
   const setRateUnit = (nextUnit: RateUnit) => {
     setForm((prev) => {
       if (prev.rateUnit === nextUnit) return prev;
-      const currentRate = parseField(prev.inputRate);
-      const hpd = parseField(prev.hoursPerDay);
-      if (Number.isFinite(currentRate) && Number.isFinite(hpd) && hpd > 0) {
-        const converted = nextUnit === 'day' ? currentRate * hpd : currentRate / hpd;
-        return {
-          ...prev,
-          rateUnit: nextUnit,
-          inputRate: String(Math.round(converted * 100) / 100),
-        };
-      }
-      return { ...prev, rateUnit: nextUnit };
+      const { rate, swap } = switchRateUnit(prev.inputRate, nextUnit, prev.hoursPerDay, prev.rateSwap);
+      return { ...prev, rateUnit: nextUnit, inputRate: rate, rateSwap: swap };
     });
   };
 

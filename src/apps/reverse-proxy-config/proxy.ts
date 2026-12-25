@@ -306,6 +306,9 @@ export function validateUpstream(
     rest = rest.slice(schemeMatch[0].length);
   }
 
+  // A pasted URL often ends in one slash; drop it so proxy_pass gets no URI part.
+  if (rest.endsWith('/')) rest = rest.slice(0, -1);
+
   if (!rest || rest.includes('/')) {
     return err(isExtra ? 'extra-upstream-invalid' : 'upstream-invalid');
   }
@@ -413,6 +416,10 @@ function buildNginxLocationBlock(
     lines.push(`${inner}limit_req zone=app_limit burst=20 nodelay;`);
   }
   lines.push(`${inner}proxy_pass ${upstreamUrl};`);
+  if (upstreamUrl.startsWith('https://')) {
+    // nginx sends no SNI to HTTPS upstreams unless asked; many backends then fail the handshake.
+    lines.push(`${inner}proxy_ssl_server_name on;`);
+  }
   lines.push(`${inner}proxy_http_version 1.1;`);
   lines.push(`${inner}proxy_set_header Host $host;`);
   lines.push(`${inner}proxy_set_header X-Real-IP $remote_addr;`);
@@ -650,9 +657,11 @@ function renderCaddy(
     lines.push('');
     lines.push(...buildCaddyReverseProxy(rootRoute.upstream, input, '    '));
   } else {
-    for (const route of nonRootRoutes) {
-      const matcher = `${route.path}*`;
+    for (const [index, route] of nonRootRoutes.entries()) {
+      // `/api/*` alone misses the exact path `/api`, so the named matcher lists both.
+      const matcher = `@route_${index + 1}`;
       lines.push('');
+      lines.push(`    ${matcher} path ${route.path.slice(0, -1)} ${route.path}*`);
       lines.push(`    handle ${matcher} {`);
       lines.push(...buildCaddyReverseProxy(route.upstream, input, '        '));
       lines.push('    }');

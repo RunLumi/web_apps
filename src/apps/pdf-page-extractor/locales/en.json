@@ -50,7 +50,7 @@
     "compactRangeLabel": "Compact range",
     "outputOrderLabel": "Output page order",
     "outputFilenameLabel": "Output filename",
-    "morePagesNote": "+{count} more pages",
+    "morePagesNote": "+{count} more",
     "extractAndDownload": "Extract & download PDF",
     "extracting": "Extracting PDF…",
     "extractedSuccess": "Extracted {count} page(s) to {filename}.",

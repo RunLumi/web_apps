@@ -28,6 +28,7 @@ const APPS = [
   'pdf-page-extractor',
   'freelance-rate-calculator',
   'reverse-proxy-config',
+  'utm-link-builder',
 ] as const;
 
 for (const slug of APPS) {

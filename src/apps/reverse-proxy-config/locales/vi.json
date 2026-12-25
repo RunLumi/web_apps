@@ -17,7 +17,7 @@
     },
     {
       "q": "Vì sao Nginx cần header nâng cấp WebSocket còn Caddy thì không?",
-      "a": "Nginx gửi yêu cầu tới upstream theo phiên bản HTTP đặt trong proxy_http_version và loại bỏ các header hop-by-hop, nên kết nối WebSocket sẽ bị lỗi nếu thiếu proxy_http_version 1.1, Upgrade $http_upgrade và Connection \"upgrade\". Caddy v2 đã tự động hỗ trợ nâng cấp WebSocket ngay trong reverse_proxy nên không cần khai báo thêm."
+      "a": "Nginx gửi yêu cầu tới upstream theo phiên bản HTTP đặt trong proxy_http_version và loại bỏ các header hop-by-hop, nên kết nối WebSocket cần Upgrade $http_upgrade và Connection \"upgrade\" ở mọi phiên bản, và cần thêm proxy_http_version 1.1 với nginx trước 1.29.7. Caddy v2 đã tự động hỗ trợ nâng cấp WebSocket ngay trong reverse_proxy nên không cần khai báo thêm."
     },
     {
       "q": "Kiểm tra cú pháp và tải lại cấu hình như thế nào cho an toàn?",

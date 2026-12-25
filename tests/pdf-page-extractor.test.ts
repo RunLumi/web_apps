@@ -1,13 +1,19 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { PDFDocument, PDFName, PDFPageLeaf } from 'pdf-lib';
+import { extractPdfPages } from '../src/apps/pdf-page-extractor/pdf.ts';
 import {
   buildExtractedPdfFilename,
+  formatFileSize,
   formatPageRanges,
   isLargePdfFile,
   LARGE_PDF_BYTES,
   parsePageSelection,
   togglePageInSelection,
 } from '../src/apps/pdf-page-extractor/pages.ts';
+
+const app = readFileSync(new URL('../src/apps/pdf-page-extractor/App.tsx', import.meta.url), 'utf8');
 
 describe('parsePageSelection', () => {
   it('matches worked example: 1, 3-5, 8 on a 10-page PDF', () => {
@@ -159,5 +165,57 @@ describe('isLargePdfFile', () => {
   it('warns only above 50 MB', () => {
     assert.equal(isLargePdfFile(LARGE_PDF_BYTES), false);
     assert.equal(isLargePdfFile(LARGE_PDF_BYTES + 1), true);
+  });
+});
+
+describe('extractPdfPages with cross-page references', () => {
+  it('does not carry an unselected page in through a link annotation', async () => {
+    const source = await PDFDocument.create();
+    const first = source.addPage();
+    const second = source.addPage([200, 200]);
+    const link = source.context.register(
+      source.context.obj({
+        Type: 'Annot',
+        Subtype: 'Link',
+        Rect: [0, 0, 9, 9],
+        Dest: [second.ref, 'Fit'],
+        P: first.ref,
+      }),
+    );
+    first.node.set(PDFName.of('Annots'), source.context.obj([link]));
+
+    const output = await PDFDocument.load(await extractPdfPages(await source.save(), [1, 1]));
+    const leaves = output.context
+      .enumerateIndirectObjects()
+      .filter(([, object]) => object instanceof PDFPageLeaf);
+
+    assert.equal(output.getPageCount(), 2);
+    assert.equal(leaves.length, 2);
+    assert.deepEqual(output.getPage(0).getSize(), first.getSize());
+  });
+
+  it('fails on a page outside the document', async () => {
+    const source = await PDFDocument.create();
+    source.addPage();
+    await assert.rejects(extractPdfPages(await source.save(), [2]), { code: 'failed' });
+  });
+});
+
+describe('formatFileSize', () => {
+  const units = { b: 'B', kb: 'KB', mb: 'MB' };
+
+  it('switches unit at the boundary and never prints 1,024 KB', () => {
+    assert.equal(formatFileSize(1023, 'en', units), '1,023 B');
+    assert.equal(formatFileSize(1536, 'en', units), '1.5 KB');
+    assert.equal(formatFileSize(1024 * 1024 - 1, 'en', units), '1 MB');
+    assert.equal(formatFileSize(1024 * 1023, 'en', units), '1,023 KB');
+  });
+});
+
+describe('page range error', () => {
+  it('is linked to the range input', () => {
+    assert.match(app, /aria-invalid=\{parseResult\?\.ok === false\}/);
+    assert.match(app, /aria-describedby=\{[^}]*'page-range-error'/);
+    assert.match(app, /<p id="page-range-error" role="alert">/);
   });
 });

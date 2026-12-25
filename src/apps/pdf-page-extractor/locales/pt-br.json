@@ -50,7 +50,7 @@
     "compactRangeLabel": "Intervalo compacto",
     "outputOrderLabel": "Ordem das páginas na saída",
     "outputFilenameLabel": "Nome do arquivo de saída",
-    "morePagesNote": "+{count} outras páginas",
+    "morePagesNote": "+{count} a mais",
     "extractAndDownload": "Extrair e baixar PDF",
     "extracting": "Extraindo o PDF…",
     "extractedSuccess": "{count} página(s) extraída(s) para {filename}.",

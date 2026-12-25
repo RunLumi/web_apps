@@ -13,19 +13,22 @@ import {
   DEFAULT_LATITUDE,
   DEFAULT_LONGITUDE,
   DEFAULT_UTC_OFFSET,
+  MAX_DATE,
   MAX_LATITUDE,
   MAX_LONGITUDE,
   MAX_UTC_OFFSET,
+  MIN_DATE,
   MIN_LATITUDE,
   MIN_LONGITUDE,
   MIN_UTC_OFFSET,
   calculateSunDay,
   formatDecimal,
+  formatEvent,
+  formatRange,
   formatUtcOffset,
   presetUtcOffset,
+  roundAzimuth,
   type CityPresetId,
-  type EventRange,
-  type FormattedEventTime,
   type SunErrorCode,
 } from './sun';
 
@@ -57,20 +60,6 @@ const COMPASS_KEYS = ['dirN', 'dirNE', 'dirE', 'dirSE', 'dirS', 'dirSW', 'dirW',
 function compassLabel(azimuth: number, ui: Record<string, string>): string {
   const idx = Math.round(((azimuth % 360) + 360) % 360 / 45) % 8;
   return ui[COMPASS_KEYS[idx]];
-}
-
-function formatEvent(event: FormattedEventTime | null, ui: Record<string, string>): string {
-  if (!event) return ui.notApplicable;
-  if (event.dayShift === -1) return `${event.time} ${ui.prevDaySuffix}`;
-  if (event.dayShift === 1) return `${event.time} ${ui.nextDaySuffix}`;
-  return event.time;
-}
-
-function formatRange(range: EventRange, ui: Record<string, string>): string {
-  if (!range.start && !range.end) return ui.notApplicable;
-  const s = formatEvent(range.start, ui);
-  const e = formatEvent(range.end, ui);
-  return `${s} – ${e}`;
 }
 
 function errorMessage(code: SunErrorCode, ui: Record<string, string>): string {
@@ -300,6 +289,8 @@ export default function App({ lang, ui, common }: AppProps) {
             <input
               type="date"
               dir="ltr"
+              min={MIN_DATE}
+              max={MAX_DATE}
               value={date}
               onChange={(e) => {
                 setDate(e.target.value);
@@ -703,7 +694,7 @@ export default function App({ lang, ui, common }: AppProps) {
                         </td>
                         <td>
                           <code className="output" dir="ltr">
-                            {num(pt.azimuth, 1)}°
+                            {num(roundAzimuth(pt.azimuth, 1), 1)}°
                           </code>
                         </td>
                         <td>{compassLabel(pt.azimuth, ui)}</td>

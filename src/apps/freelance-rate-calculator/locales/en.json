@@ -37,7 +37,7 @@
     "inputDayRate": "Day rate",
     "annualExpenses": "Annual business expenses",
     "taxRatePct": "Effective tax & self-employment reserve (%)",
-    "profitBufferPct": "Profit margin / buffer (%)",
+    "profitBufferPct": "Profit buffer on top of pay and costs (%)",
     "billablePct": "Billable utilization (%)",
     "scheduleInputsTitle": "Working calendar",
     "workingWeeks": "Working weeks per year",
