@@ -1,3 +1,5 @@
+import type * as PdfLib from 'pdf-lib';
+
 export type PdfErrorCode = 'encrypted' | 'corrupt' | 'emptySelection' | 'failed';
 
 export class PdfProcessingError extends Error {
@@ -56,6 +58,49 @@ export async function getPdfPageCount(bytes: Uint8Array): Promise<number> {
 }
 
 /**
+ * Drops form-field kids that lead only to unselected pages, from the copy of the source document
+ * that this call loads. copyPages follows Parent and Kids, so an unselected widget and its value
+ * would otherwise be copied through a selected sibling. Selected widgets and the fields above them
+ * stay, so the selected pages keep their form fields.
+ */
+async function keepFormFieldsOnPages(
+  srcDoc: PdfLib.PDFDocument,
+  pages: readonly PdfLib.PDFPage[],
+): Promise<void> {
+  const { PDFArray, PDFDict, PDFName } = await import('pdf-lib');
+  const { context } = srcDoc;
+  const dictAt = (value: PdfLib.PDFObject | undefined): PdfLib.PDFDict | undefined => {
+    const resolved = context.lookup(value);
+    return resolved instanceof PDFDict ? resolved : undefined;
+  };
+
+  // Annotations on the selected pages, and each field above them through Parent.
+  const keep = new Set<PdfLib.PDFDict>();
+  for (const page of pages) {
+    const annots = context.lookup(page.node.get(PDFName.of('Annots')));
+    if (!(annots instanceof PDFArray)) continue;
+    for (const item of annots.asArray()) {
+      let node = dictAt(item);
+      while (node && !keep.has(node)) {
+        keep.add(node);
+        node = dictAt(node.get(PDFName.of('Parent')));
+      }
+    }
+  }
+
+  // Remove every kid that is not kept. An unselected widget, and a field whose widgets are all on
+  // unselected pages, can then no longer be reached from a selected page.
+  for (const node of keep) {
+    const kids = context.lookup(node.get(PDFName.of('Kids')));
+    if (!(kids instanceof PDFArray)) continue;
+    for (let idx = kids.size() - 1; idx >= 0; idx -= 1) {
+      const kid = dictAt(kids.get(idx));
+      if (!kid || !keep.has(kid)) kids.remove(idx);
+    }
+  }
+}
+
+/**
  * Lazily loads pdf-lib and builds a new PDF containing only the selected 1-based pages.
  */
 export async function extractPdfPages(
@@ -82,9 +127,14 @@ export async function extractPdfPages(
       return page - 1;
     });
 
-    // Links and form fields can point at other pages, and copyPages follows every
-    // reference, which would carry unselected pages into the output. getPages() is
-    // cached, so clearing the references leaves the selected pages readable.
+    await keepFormFieldsOnPages(
+      srcDoc,
+      indices.map((index) => srcDoc.getPage(index)),
+    );
+
+    // Links can point at other pages, and copyPages follows every reference, which would
+    // carry unselected pages into the output. getPages() is cached, so clearing the
+    // references leaves the selected pages readable.
     for (const page of srcDoc.getPages()) {
       srcDoc.context.assign(page.ref, PDFNull);
     }
