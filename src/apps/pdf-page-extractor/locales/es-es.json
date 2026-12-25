@@ -1,0 +1,73 @@
+{
+  "name": "Extraer páginas de un PDF",
+  "title": "Extraer páginas de un PDF online sin subir el archivo",
+  "summary": "Elige páginas sueltas o intervalos de cualquier PDF y descarga un PDF nuevo desde el propio navegador.",
+  "description": "Extrae páginas o intervalos de un PDF en el navegador sin subirlo. Admite impares, pares, todas, orden inverso, quitar duplicados y botones de página.",
+  "keywords": "extraer páginas pdf separar hojas de un pdf dividir pdf por intervalos pares impares sacar páginas pdf privado",
+  "steps": [
+    "Elige o arrastra un archivo PDF para abrirlo en el navegador y comprobar cuántas páginas tiene.",
+    "Escribe una selección como 1, 3-5, 8 (u odd, even, all) o pulsa los botones de página para marcarlas o desmarcarlas.",
+    "Revisa el orden de salida y el nombre del archivo y, después, extrae y descarga el nuevo PDF."
+  ],
+  "example": "En un PDF de 10 páginas llamado report.pdf, al escribir 1, 3-5, 8 se seleccionan 5 páginas (1, 3, 4, 5 y 8) y se descarga report-pages-1-3-5-8.pdf.",
+  "faqs": [
+    {
+      "q": "¿Se sube mi PDF a un servidor?",
+      "a": "No. El archivo se lee, se analiza y se reconstruye dentro del navegador, con la memoria local. El PDF y las páginas elegidas nunca se envían ni se guardan, y al cerrar la pestaña se borran."
+    },
+    {
+      "q": "¿Puedo extraer páginas de un PDF protegido con contraseña?",
+      "a": "Esta herramienta no puede extraer páginas de un PDF cifrado o protegido con contraseña. Quita primero la contraseña en tu visor de PDF y carga después la copia desbloqueada."
+    },
+    {
+      "q": "¿Qué sintaxis de intervalos se admite?",
+      "a": "Separa las selecciones con comas o punto y coma. Usa números sueltos (8), intervalos ascendentes (3-5), intervalos inversos (5-3 si se conserva el orden) o las palabras clave all, odd, even, first y last."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "Archivo PDF de origen",
+    "dropHint": "Suelta aquí un PDF o elígelo desde tu dispositivo. El archivo no sale del navegador.",
+    "chooseFile": "Elegir archivo PDF",
+    "removeFile": "Quitar archivo",
+    "readingPdf": "Leyendo las páginas del PDF…",
+    "largeFileWarning": "Este PDF supera los 50 MB. Se procesa en el navegador y puede consumir más memoria.",
+    "pageRangeLabel": "Páginas que se van a extraer",
+    "pageRangePlaceholder": "p. ej., 1, 3-5, 8 u odd",
+    "quickSelectLabel": "Selección rápida",
+    "quickAll": "Todas",
+    "quickOdd": "Impares",
+    "quickEven": "Pares",
+    "quickFirst": "Primera página",
+    "quickLast": "Última página",
+    "preserveOrder": "Conservar el orden escrito",
+    "removeDuplicates": "Quitar páginas duplicadas",
+    "pageChipsLabel": "Pulsa las páginas para marcarlas o desmarcarlas",
+    "chipCapNote": "Se muestran botones para las primeras {limit} de {total} páginas. Usa el campo de arriba para las demás.",
+    "previewTitle": "Vista previa de la extracción",
+    "emptyState": "Carga un PDF para ver el número total de páginas, elegirlas con botones o intervalos y descargar un PDF nuevo.",
+    "statSourcePages": "Páginas de origen",
+    "statSelectedPages": "Páginas seleccionadas",
+    "compactRangeLabel": "Intervalo compacto",
+    "outputOrderLabel": "Orden de las páginas de salida",
+    "outputFilenameLabel": "Nombre del archivo de salida",
+    "morePagesNote": "+{count} páginas más",
+    "extractAndDownload": "Extraer y descargar PDF",
+    "extracting": "Extrayendo el PDF…",
+    "extractedSuccess": "Se han extraído {count} página(s) en {filename}.",
+    "privacyNote": "El PDF se procesa en tu navegador y nunca se sube a un servidor.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Elige un archivo .pdf válido.",
+    "errorEncrypted": "Este PDF está cifrado o protegido con contraseña. Desbloquéalo en un visor de PDF antes de extraer páginas.",
+    "errorCorrupt": "No se ha podido leer este PDF. El archivo puede estar dañado o no ser compatible.",
+    "errorPdfFailed": "Se ha producido un error al procesar el PDF. Prueba con otro archivo.",
+    "errorRangeEmpty": "Introduce al menos un número de página, un intervalo (como 3-5) o una palabra clave (all, odd, even).",
+    "errorRangeSyntax": "Selección no válida cerca de \"{token}\". Usa números, intervalos (3-5) o palabras clave (all, odd, even, first, last).",
+    "errorRangeStraySeparator": "Quita la coma o el punto y coma que sobra: hay un elemento vacío.",
+    "errorRangeOutOfRange": "La página {page} está fuera del intervalo. Introduce valores del 1 al {total}.",
+    "errorRangeNoPages": "Esta selección no coincide con ninguna página del PDF.",
+    "errorRangeTooMany": "La selección supera el límite de {max} páginas de salida.",
+    "pageChipAria": "Página {page}"
+  }
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { IconRestore, IconSparkles } from '@tabler/icons-react';
 import { Copy, Download, Range } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
@@ -43,6 +43,11 @@ export default function App({ ui, common }: AppProps) {
   const [color1Input, setColor1Input] = useState<string>(config.color1);
   const [color2Input, setColor2Input] = useState<string>(config.color2);
   const [outputFormat, setOutputFormat] = useState<OutputFormat>('svg');
+
+  const id = useId();
+  const seedErrorId = `${id}-seed-error`;
+  const color1ErrorId = `${id}-color1-error`;
+  const color2ErrorId = `${id}-color2-error`;
 
   const seedCheck = parseSeedInput(seedInput);
   const color1Valid = isValidHex(color1Input);
@@ -127,6 +132,7 @@ export default function App({ ui, common }: AppProps) {
                 value={seedInput}
                 placeholder={ui.seedPlaceholder}
                 aria-invalid={!seedCheck.ok}
+                aria-describedby={seedCheck.ok ? undefined : seedErrorId}
                 onChange={(e) => handleSeedChange(e.target.value)}
               />
             </label>
@@ -136,7 +142,7 @@ export default function App({ ui, common }: AppProps) {
             </button>
           </div>
           {!seedCheck.ok && (
-            <p role="alert">
+            <p id={seedErrorId} role="alert">
               {ui.errorSeed} ({SEED_MIN}–{SEED_MAX})
             </p>
           )}
@@ -181,7 +187,7 @@ export default function App({ ui, common }: AppProps) {
         <div className="panel stack">
           <div className="row">
             <strong className="meta">{ui.fillGroup}</strong>
-            <div className="actions">
+            <div className="actions" role="group" aria-label={ui.fillGroup}>
               {FILL_MODES.map((mode) => (
                 <button
                   key={mode.id}
@@ -212,13 +218,18 @@ export default function App({ ui, common }: AppProps) {
                     dir="ltr"
                     aria-label={ui.color1HexLabel}
                     aria-invalid={!color1Valid}
+                    aria-describedby={color1Valid ? undefined : color1ErrorId}
                     value={color1Input}
                     placeholder={ui.hexPlaceholder}
                     onChange={(e) => handleColor1Text(e.target.value)}
                   />
                 </div>
               </label>
-              {!color1Valid && <p role="alert">{ui.errorHex}</p>}
+              {!color1Valid && (
+                <p id={color1ErrorId} role="alert">
+                  {ui.errorHex}
+                </p>
+              )}
             </div>
 
             {config.fillMode === 'linear-gradient' && (
@@ -237,13 +248,18 @@ export default function App({ ui, common }: AppProps) {
                       dir="ltr"
                       aria-label={ui.color2HexLabel}
                       aria-invalid={!color2Valid}
+                      aria-describedby={color2Valid ? undefined : color2ErrorId}
                       value={color2Input}
                       placeholder={ui.hexPlaceholder}
                       onChange={(e) => handleColor2Text(e.target.value)}
                     />
                   </div>
                 </label>
-                {!color2Valid && <p role="alert">{ui.errorHex}</p>}
+                {!color2Valid && (
+                  <p id={color2ErrorId} role="alert">
+                    {ui.errorHex}
+                  </p>
+                )}
               </div>
             )}
           </div>
@@ -338,7 +354,7 @@ export default function App({ ui, common }: AppProps) {
         <div className="stack">
           <div className="row">
             <span className="meta">{ui.outputGroup}</span>
-            <div className="actions">
+            <div className="actions" role="group" aria-label={ui.outputGroup}>
               <button
                 type="button"
                 className={outputFormat === 'svg' ? 'btn primary' : 'btn'}

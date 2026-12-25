@@ -15,10 +15,12 @@ import {
   getTempoMarking,
   isHeldEnterRepeat,
   isSpaceTapKey,
+  nextBeatAtMs,
   parseBpmInput,
   scaleBpm,
   validateBpm,
 } from '../src/apps/tap-tempo-bpm/bpm.ts';
+import { formatNumber } from '../src/lib/i18n/format.ts';
 
 test('default 120 BPM computes exact straight, dotted, and triplet durations and Hz', () => {
   const res = computeNoteDurations(DEFAULT_BPM);
@@ -311,4 +313,73 @@ test('the BPM value is a live status and the per-tap statistics are not announce
   assert.ok(appSource.includes('<div className="pair" aria-live="off">'));
   // The reset and clamp notices stay inside the polite region.
   assert.ok(appSource.includes('<div className="panel stack" aria-live="polite">'));
+});
+
+const plainLabels = {
+  header: 'h',
+  noteCol: 'n',
+  straightCol: 's',
+  dottedCol: 'd',
+  tripletCol: 't',
+  reverbHeader: 'r',
+  noteNames: { '1/1': 'a', '1/2': 'b', '1/4': 'c', '1/8': 'd', '1/16': 'e', '1/32': 'f', '1/64': 'g' },
+  reverbItems: { tight: 'tight', short: 'short', medium: 'medium', halfBar: 'half', oneBar: 'one', twoBars: 'two' },
+};
+
+test('the copied chart keeps the second decimal of reverb times shown on screen', () => {
+  const res = computeNoteDurations(120);
+  assert.ok(res.ok);
+  const lines = formatDelayTableText(res, plainLabels).split('\n');
+  assert.ok(lines.includes('tight: 31.25 ms'));
+  assert.ok(lines.includes('short: 62.5 ms'));
+  assert.ok(lines.includes('one: 2000.0 ms'));
+});
+
+test('the copied chart uses the formatters it is given, and the app passes the on-screen ones', () => {
+  const res = computeNoteDurations(62.5);
+  assert.ok(res.ok);
+  const de = (digits: number, max = digits) => (n: number) =>
+    new Intl.NumberFormat('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: max }).format(n);
+  const text = formatDelayTableText(res, plainLabels, { bpm: de(0, 2), ms: de(1), reverbMs: de(1, 2), hz: de(2) });
+  assert.ok(text.startsWith('h: 62,5 BPM'));
+  assert.ok(text.includes('960,0 ms (1,04 Hz)'));
+  assert.ok(text.includes('one: 3.840,0 ms'));
+  assert.ok(appSource.includes('{ bpm: fmtBpm, ms: fmtMs, reverbMs: fmtReverbMs, hz: fmtHz },'));
+});
+
+test('metronome beats stay on the beat grid when every timer fires late', () => {
+  const interval = 60000 / 174;
+  let now = 0;
+  let beatAt = 0;
+  for (let i = 0; i < 100; i += 1) {
+    beatAt = nextBeatAtMs(beatAt, now, interval);
+    now = beatAt + 10; // the timer fires 10 ms late
+  }
+  assert.ok(Math.abs(beatAt - 100 * interval) < 1e-6);
+});
+
+test('metronome resumes from now after a stall instead of bursting missed beats', () => {
+  assert.equal(nextBeatAtMs(0, 499, 500), 500);
+  assert.equal(nextBeatAtMs(0, 500, 500), 1000);
+  assert.equal(nextBeatAtMs(0, 5000, 500), 5500);
+  assert.ok(appSource.includes('beatAt = nextBeatAtMs(beatAt, now, intervalMs);'));
+});
+
+test('the copied chart groups thousands the way the app formats them on screen', () => {
+  const res = computeNoteDurations(120);
+  assert.ok(res.ok);
+  // Same options as fmtBpm, fmtMs, fmtReverbMs and fmtHz in App.tsx.
+  const appFormats = (lang: 'en' | 'de') => {
+    const fmt = (min: number, max: number) => (n: number) =>
+      formatNumber(lang, n, { minimumFractionDigits: min, maximumFractionDigits: max });
+    return { bpm: fmt(0, 2), ms: fmt(1, 1), reverbMs: fmt(1, 2), hz: fmt(2, 2) };
+  };
+
+  const en = formatDelayTableText(res, plainLabels, appFormats('en'));
+  assert.ok(en.split('\n').includes('one: 2,000.0 ms'));
+  assert.ok(en.includes('1,000.0 ms (1.00 Hz)'));
+
+  const de = formatDelayTableText(res, plainLabels, appFormats('de'));
+  assert.ok(de.split('\n').includes('one: 2.000,0 ms'));
+  assert.ok(de.includes('1.000,0 ms (1,00 Hz)'));
 });

@@ -2,7 +2,7 @@
   "name": "Extract PDF pages",
   "title": "Extract Single Pages from PDF (Private, Browser-Local)",
   "summary": "Pick individual pages or ranges from any PDF and download a new PDF right in your browser.",
-  "description": "Extract specific pages or page ranges from a PDF locally in your browser with zero uploads. Supports odd, even, all, reversed order, duplicate removal, and instant clickable page chips.",
+  "description": "Extract pages or ranges from a PDF in your browser without uploading it. Supports odd, even, all, reversed order, duplicate removal and page chips.",
   "keywords": "extract pdf pages split pdf page range picker odd even private local browser pdf extractor",
   "steps": [
     "Choose or drop a PDF file to load it locally in your browser and inspect its page count.",
@@ -13,11 +13,11 @@
   "faqs": [
     {
       "q": "Is my PDF uploaded to a server?",
-      "a": "No. The file is read, parsed, and rebuilt entirely inside your browser using local memory. Nothing is sent over the network, and closing the tab clears everything."
+      "a": "No. The file is read, parsed, and rebuilt inside your browser using local memory. Your PDF and page selection are never sent or stored, and closing the tab clears them."
     },
     {
       "q": "Can I extract pages from a password-protected PDF?",
-      "a": "Encrypted or password-protected PDFs cannot be extracted directly in this tool. Remove the password in your PDF viewer first, then upload the unlocked copy to extract pages."
+      "a": "Encrypted or password-protected PDFs cannot be extracted directly in this tool. Remove the password in your PDF viewer first, then open the unlocked copy in this tool to extract pages."
     },
     {
       "q": "What page range syntax is supported?",
@@ -44,7 +44,7 @@
     "pageChipsLabel": "Click pages to toggle",
     "chipCapNote": "Showing clickable chips for the first {limit} of {total} pages. Use the range box above for higher pages.",
     "previewTitle": "Extraction preview",
-    "emptyState": "Upload a PDF file to view its total page count, pick pages with chips or ranges, and download a new extracted PDF.",
+    "emptyState": "Open a PDF file to view its total page count, pick pages with chips or ranges, and download a new extracted PDF.",
     "statSourcePages": "Source pages",
     "statSelectedPages": "Selected pages",
     "compactRangeLabel": "Compact range",
@@ -54,7 +54,7 @@
     "extractAndDownload": "Extract & download PDF",
     "extracting": "Extracting PDF…",
     "extractedSuccess": "Extracted {count} page(s) to {filename}.",
-    "privacyNote": "Processed 100% locally in your browser with zero uploads.",
+    "privacyNote": "Your PDF is processed in your browser and is never uploaded.",
     "unitBytes": "B",
     "unitKb": "KB",
     "unitMb": "MB",
@@ -64,6 +64,7 @@
     "errorPdfFailed": "Something went wrong while processing the PDF. Please try another file.",
     "errorRangeEmpty": "Enter at least one page number, range (like 3-5), or keyword (all, odd, even).",
     "errorRangeSyntax": "Invalid selection near \"{token}\". Use numbers, ranges (3-5), or keywords (all, odd, even, first, last).",
+    "errorRangeStraySeparator": "Remove the extra comma or semicolon: one of the entries is empty.",
     "errorRangeOutOfRange": "Page {page} is out of range. Enter values from 1 to {total}.",
     "errorRangeNoPages": "This selection matches zero pages in your PDF.",
     "errorRangeTooMany": "Selection exceeds the limit of {max} output pages.",

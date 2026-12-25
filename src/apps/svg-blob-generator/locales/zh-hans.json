@@ -1,0 +1,59 @@
+{
+  "name": "SVG Blob 生成器",
+  "title": "SVG Blob 生成器：制作有机抽象矢量图形",
+  "summary": "生成平滑、可用种子值复现的有机 SVG Blob 图形，支持纯色、渐变和描边样式。",
+  "description": "用可复现的种子值生成平滑的三次贝塞尔 SVG Blob 图形。可调节点数、起伏程度、最小半径、viewBox 和填充，然后复制代码或下载 .svg 文件。",
+  "keywords": "svg blob 生成器 不规则图形 有机形状 抽象 矢量 三次贝塞尔曲线 路径 种子 渐变 描边",
+  "steps": [
+    "输入种子值，或点击“随机种子”，确定一个可以复现的有机轮廓。",
+    "调节点数、有机起伏、内侧最小半径和 viewBox 尺寸，再选择纯色、渐变或描边样式，并设置自定义十六进制颜色。",
+    "在“完整 SVG”和“仅路径数据”之间切换，然后复制输出内容，或下载独立的 .svg 文件。"
+  ],
+  "example": "使用种子值 42、8 个点、40% 有机起伏、50% 内侧最小半径和 400 × 400 的 viewBox（外半径上限 160 单位）时，顶点半径始终在 128–160 的范围内，实际为 133.6 到 155.7 单位。由此得到 8 段闭合的三次贝塞尔曲线，以 M 199.43 52.77 开始、以 Z 结束，并用从 (14.6%, 14.6%) 到 (85.4%, 85.4%) 的 135° 线性渐变填充。",
+  "faqs": [
+    {
+      "q": "什么时候应该用 SVG Blob，而不是 CSS border-radius Blob？",
+      "a": "CSS border-radius Blob 适合只有四个角的轻量圆润形状；SVG Blob 支持 4 到 16 个顶点、平滑的内凹曲线、描边轮廓、可在 clip-path 中重复使用的路径数据，并能像素级精确地导出到 Figma 或 Illustrator。"
+    },
+    {
+      "q": "为什么生成器使用可复现的种子值？",
+      "a": "图形由确定性的伪随机数生成器（PRNG）Mulberry32 驱动，因此相同的种子值和滑块设置总会得到完全相同的矢量路径。团队无需保存大型素材，以后也能重新生成、微调或重建品牌 Blob。"
+    },
+    {
+      "q": "viewBox 如何让 SVG Blob 保持响应式？",
+      "a": "导出的 SVG 定义了 viewBox=\"0 0 size size\"，而没有写死像素 width 和 height 属性，因此无论是小图标还是铺满整屏的首屏背景，矢量图都能在任意宽高比的容器中清晰缩放。"
+    }
+  ],
+  "ui": {
+    "seedLabel": "种子值",
+    "seedPlaceholder": "42",
+    "randomizeSeed": "随机种子",
+    "shapeGroup": "几何形状",
+    "pointsLabel": "点数",
+    "pointsUnit": "点",
+    "complexityLabel": "有机起伏",
+    "contrastLabel": "内侧最小半径",
+    "sizeLabel": "viewBox 尺寸",
+    "fillGroup": "填充样式",
+    "fillSolid": "纯色",
+    "fillGradient": "渐变",
+    "fillOutline": "描边",
+    "colorSolid": "填充颜色",
+    "colorStart": "起始颜色",
+    "colorEnd": "结束颜色",
+    "colorStroke": "描边颜色",
+    "color1HexLabel": "主颜色十六进制代码",
+    "color2HexLabel": "次要颜色十六进制代码",
+    "hexPlaceholder": "#6366f1",
+    "angleLabel": "渐变角度",
+    "strokeWidthLabel": "描边宽度",
+    "previewLabel": "SVG 实时预览",
+    "outputGroup": "生成的代码",
+    "outputSvg": "完整 SVG",
+    "outputPath": "仅路径数据",
+    "copySvg": "复制 SVG",
+    "copyPath": "复制路径",
+    "errorSeed": "请输入有效范围内的整数种子值",
+    "errorHex": "请输入有效的十六进制颜色，例如 #6366f1 或 #f0a。"
+  }
+}

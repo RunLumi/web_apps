@@ -217,3 +217,38 @@ it('every locale pack keeps title at 60 and description at 155 characters or few
     );
   }
 });
+
+describe('svg-blob-generator full-width input', () => {
+  it('reads seed digits typed in full width by a CJK input method', () => {
+    assert.deepEqual(parseSeedInput('４２'), { ok: true, value: 42 });
+    assert.deepEqual(parseSeedInput('\u3000９９９９９９ '), { ok: true, value: 999999 });
+    assert.deepEqual(parseSeedInput('１０００００００'), { ok: false });
+    assert.deepEqual(parseSeedInput('－１'), { ok: false });
+    assert.deepEqual(parseSeedInput('４．５'), { ok: false });
+    assert.deepEqual(parseSeedInput('4²'), { ok: false });
+  });
+
+  it('reads full-width hex colors and writes ASCII into the SVG', () => {
+    assert.equal(isValidHex('＃ＦＦ００ａａ'), true);
+    assert.equal(normalizeHex('＃ｆ０Ａ'), '#ff00aa');
+    assert.equal(isValidHex('＃ｇｇｇ'), false);
+    assert.match(buildSvgMarkup({ fillMode: 'solid', color1: '＃１１２２３３' }), /fill="#112233"/);
+  });
+});
+
+describe('svg-blob-generator control names and errors', () => {
+  const app = readFileSync(new URL('../src/apps/svg-blob-generator/App.tsx', import.meta.url), 'utf8');
+
+  it('names the fill style and output format button groups', () => {
+    assert.match(app, /role="group" aria-label=\{ui\.fillGroup\}/);
+    assert.match(app, /role="group" aria-label=\{ui\.outputGroup\}/);
+  });
+
+  it('ties each error message to its input', () => {
+    for (const field of ['seed', 'color1', 'color2']) {
+      const valid = field === 'seed' ? 'seedCheck\\.ok' : `${field}Valid`;
+      assert.match(app, new RegExp(`aria-describedby=\\{${valid} \\? undefined : ${field}ErrorId\\}`));
+      assert.match(app, new RegExp(`<p id=\\{${field}ErrorId\\} role="alert">`));
+    }
+  });
+});

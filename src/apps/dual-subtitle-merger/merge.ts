@@ -187,6 +187,60 @@ export function formatTimestamp(ms: number, format: ExportFormat): string {
   return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}${sep}${String(millis).padStart(3, '0')}`;
 }
 
+const WEBVTT_HEADER_RE = /^WEBVTT(?:\s|$)/i;
+
+/**
+ * Splits a block that holds more than one cue because a blank line is missing, so that the next
+ * cue's number and timing are not read as dialogue. A WebVTT comment (NOTE) is left whole.
+ */
+function splitRunOnBlock(block: string): string[] {
+  const lines = block.replace(/^\s*\n/, '').split('\n');
+  if (/^NOTE(?:\s|$)/i.test(lines[0].trim())) return [block];
+  const hasHeader = WEBVTT_HEADER_RE.test(lines[0].trim());
+
+  const parts: string[] = [];
+  let from = 0;
+  let seenTiming = false;
+  for (let i = 0; i < lines.length; i++) {
+    if (!TIMING_RE.test(lines[i].trim())) continue;
+    // A first timing line on line 1 or 2 is the normal cue shape, unless line 1 is the header.
+    if (seenTiming || i > 1 || (i === 1 && hasHeader)) {
+      const hasNumber = i - 1 > from && /^\d+$/.test(lines[i - 1].trim());
+      const cut = hasNumber ? i - 1 : i;
+      parts.push(lines.slice(from, cut).join('\n'));
+      from = cut;
+    }
+    seenTiming = true;
+  }
+  parts.push(lines.slice(from).join('\n'));
+  return parts;
+}
+
+const WEBVTT_ENTITIES: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  nbsp: '\u00a0',
+  lrm: '\u200e',
+  rlm: '\u200f',
+};
+
+/** SRT players print WebVTT-only tags and character references as they are written. */
+function webVttTextToSrt(text: string): string {
+  return text
+    .replace(/<\/?(?:c|v|lang|ruby|rt)(?:[.\s][^<>]*)?>|<(?:\d+:)?\d{2}:\d{2}\.\d{3}>/g, '')
+    .replace(/<(\/?[ibu])\.[^<>]*>/g, '<$1>')
+    .replace(/&(amp|lt|gt|nbsp|lrm|rlm);/g, (_, name: string) => WEBVTT_ENTITIES[name])
+    .trim();
+}
+
+function toExportCues(raw: string, cues: SubtitleCue[], format: ExportFormat): SubtitleCue[] {
+  if (format !== 'srt' || !WEBVTT_HEADER_RE.test(raw.trim())) return cues;
+  return cues
+    .map((cue) => ({ ...cue, text: webVttTextToSrt(cue.text) }))
+    .filter((cue) => cue.text !== '');
+}
+
 export function parseSrt(
   raw: string,
   maxBytes = MAX_INPUT_BYTES,
@@ -206,8 +260,8 @@ export function parseSrt(
     return { cues: [], warnings: [], byteLength };
   }
 
-  const blocks = normalized.split(/\n[ \t]*\n+/);
-  const isWebVtt = /^WEBVTT(?:\s|$)/i.test(normalized);
+  const blocks = normalized.split(/\n[ \t]*\n+/).flatMap(splitRunOnBlock);
+  const isWebVtt = WEBVTT_HEADER_RE.test(normalized);
   const cues: SubtitleCue[] = [];
   const warnings: ParseWarning[] = [];
 
@@ -220,7 +274,7 @@ export function parseSrt(
 
     // Gracefully skip WebVTT header, NOTE, STYLE and REGION blocks when loading .vtt files.
     const firstTrimmed = rawLines[0].trim();
-    if (i === 0 && /^WEBVTT(?:\s|$)/i.test(firstTrimmed)) continue;
+    if (i === 0 && WEBVTT_HEADER_RE.test(firstTrimmed)) continue;
     if (/^NOTE(?:\s|$)/i.test(firstTrimmed)) continue;
     // A cue may use "STYLE" or "REGION" as its identifier, so only skip blocks without a timing line.
     if (
@@ -465,13 +519,31 @@ function mergeByTimeline(
   const points = Array.from(boundaries).sort((a, b) => a - b);
   const rawMerged: MergedCue[] = [];
 
+  // Sweep the sorted boundaries and keep only the cues on screen, so large files stay responsive.
+  let activePrimary: SubtitleCue[] = [];
+  let activeSecondary: SubtitleCue[] = [];
+  let nextPrimary = 0;
+  let nextSecondary = 0;
+  const matchedPrimary = new Set<SubtitleCue>();
+  const matchedSecondary = new Set<SubtitleCue>();
+
   for (let i = 0; i < points.length - 1; i++) {
     const startMs = points[i];
     const endMs = points[i + 1];
     if (endMs <= startMs) continue;
 
-    const activePrimary = primary.filter((cue) => cue.startMs <= startMs && cue.endMs >= endMs);
-    const activeSecondary = secondary.filter((cue) => cue.startMs <= startMs && cue.endMs >= endMs);
+    while (nextPrimary < primary.length && primary[nextPrimary].startMs <= startMs) {
+      activePrimary.push(primary[nextPrimary++]);
+    }
+    while (nextSecondary < secondary.length && secondary[nextSecondary].startMs <= startMs) {
+      activeSecondary.push(secondary[nextSecondary++]);
+    }
+    activePrimary = activePrimary.filter((cue) => cue.endMs >= endMs);
+    activeSecondary = activeSecondary.filter((cue) => cue.endMs >= endMs);
+    if (activePrimary.length > 0 && activeSecondary.length > 0) {
+      for (const cue of activePrimary) matchedPrimary.add(cue);
+      for (const cue of activeSecondary) matchedSecondary.add(cue);
+    }
 
     if (activePrimary.length === 0 && activeSecondary.length === 0) continue;
     if (!options.keepUnmatched && activePrimary.length === 0) continue;
@@ -509,18 +581,6 @@ function mergeByTimeline(
 
   for (let i = 0; i < rawMerged.length; i++) {
     rawMerged[i].index = i + 1;
-  }
-
-  // Count how many original primary/secondary cues overlapped at least one cue from the other track.
-  const matchedPrimary = new Set<number>();
-  const matchedSecondary = new Set<number>();
-  for (let p = 0; p < primary.length; p++) {
-    for (let s = 0; s < secondary.length; s++) {
-      if (primary[p].startMs < secondary[s].endMs && primary[p].endMs > secondary[s].startMs) {
-        matchedPrimary.add(p);
-        matchedSecondary.add(s);
-      }
-    }
   }
 
   return {
@@ -583,12 +643,16 @@ export function mergeSubtitles(
 
   const primaryParsed = parseSrt(primaryRaw, MAX_INPUT_BYTES, 'primary');
   const secondaryParsed = parseSrt(secondaryRaw, MAX_INPUT_BYTES, 'secondary');
-  const shiftedSecondary = applyOffset(secondaryParsed.cues, Math.round(options.secondaryOffsetMs));
+  const primaryCues = toExportCues(primaryRaw, primaryParsed.cues, options.format);
+  const shiftedSecondary = applyOffset(
+    toExportCues(secondaryRaw, secondaryParsed.cues, options.format),
+    Math.round(options.secondaryOffsetMs),
+  );
 
   const merged =
     options.strategy === 'timeline'
-      ? mergeByTimeline(primaryParsed.cues, shiftedSecondary, options)
-      : mergeByOverlap(primaryParsed.cues, shiftedSecondary, options);
+      ? mergeByTimeline(primaryCues, shiftedSecondary, options)
+      : mergeByOverlap(primaryCues, shiftedSecondary, options);
 
   return {
     cues: merged.cues,

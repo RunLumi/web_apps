@@ -2,12 +2,7 @@ export const LARGE_PDF_BYTES = 50 * 1024 * 1024;
 export const MAX_OUTPUT_PAGES = 10_000;
 
 export type PageParseErrorCode =
-  | 'empty'
-  | 'invalidTotal'
-  | 'invalidSyntax'
-  | 'outOfRange'
-  | 'emptySelection'
-  | 'tooManyPages';
+  'empty' | 'invalidTotal' | 'invalidSyntax' | 'outOfRange' | 'emptySelection' | 'tooManyPages';
 
 export type PageParseError = {
   code: PageParseErrorCode;
@@ -22,12 +17,21 @@ export type ParseOptions = {
   deduplicate?: boolean;
 };
 
-export type ParseResult =
-  | { ok: true; pages: number[] }
-  | { ok: false; error: PageParseError };
+export type ParseResult = { ok: true; pages: number[] } | { ok: false; error: PageParseError };
 
 const SINGLE_PAGE_RE = /^\d+$/;
 const RANGE_RE = /^(\d+)\s*[-–—]\s*(\d+)$/;
+
+/**
+ * Folds CJK input-method characters to their ASCII forms: full-width digits and
+ * punctuation, the ideographic comma, and the dash-like characters typed for ranges.
+ */
+function normalizeSelectionInput(input: string): string {
+  return input
+    .replace(/[\uFF01-\uFF5E]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0xfee0))
+    .replace(/[\u3001\uFF64]/g, ',')
+    .replace(/[~\u301C\u2212\u2010\u2011\u2012\u2015\u30FC\uFF70]/g, '-');
+}
 
 function parsePositiveInt(text: string): number | null {
   const n = Number(text);
@@ -49,7 +53,7 @@ export function parsePageSelection(
     return { ok: false, error: { code: 'invalidTotal' } };
   }
 
-  const trimmed = input.trim();
+  const trimmed = normalizeSelectionInput(input).trim();
   if (!trimmed) {
     return { ok: false, error: { code: 'empty' } };
   }
@@ -174,6 +178,36 @@ export function parsePageSelection(
   return { ok: true, pages: collected };
 }
 
+/** Turns a parser error into the localized message shown under the preview. */
+export function formatRangeError(
+  error: PageParseError,
+  ui: Record<string, string>,
+  totalPages: number,
+): string {
+  const fill = (template: string, vars: Record<string, string | number>): string =>
+    template.replace(/\{(\w+)\}/g, (match, key) =>
+      Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : match,
+    );
+
+  switch (error.code) {
+    case 'invalidSyntax':
+      // A blank token means a doubled, leading or trailing separator.
+      if (!error.token?.trim()) return ui.errorRangeStraySeparator;
+      return fill(ui.errorRangeSyntax, { token: error.token });
+    case 'outOfRange':
+      return fill(ui.errorRangeOutOfRange, {
+        page: error.page ?? error.token ?? '',
+        total: error.totalPages ?? totalPages,
+      });
+    case 'emptySelection':
+      return ui.errorRangeNoPages;
+    case 'tooManyPages':
+      return fill(ui.errorRangeTooMany, { max: error.maxPages ?? MAX_OUTPUT_PAGES });
+    default:
+      return ui.errorRangeEmpty;
+  }
+}
+
 /**
  * Formats a list of 1-based page numbers into compact range notation.
  * Example: [1, 2, 3, 5, 8, 9] -> "1-3, 5, 8-9"
@@ -246,6 +280,35 @@ export function togglePageInSelection(
   return next;
 }
 
+const MAX_RANGE_SLUG_LENGTH = 48;
+
+/**
+ * Joins whole range parts up to the length cap, so a long list is never cut inside
+ * a page number. A shortened list ends in "-etc".
+ */
+function buildRangeSlug(rangeLabel: string): string {
+  const parts = rangeLabel
+    .split(/[,;]/)
+    .map((part) =>
+      part
+        .replace(/[–—]/g, '-')
+        .replace(/[^a-zA-Z0-9-]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-+|-+$/g, ''),
+    )
+    .filter(Boolean);
+
+  let slug = '';
+  for (const part of parts) {
+    const next = slug ? `${slug}-${part}` : part;
+    if (next.length > MAX_RANGE_SLUG_LENGTH) {
+      return slug ? `${slug}-etc` : part.slice(0, MAX_RANGE_SLUG_LENGTH).replace(/-+$/, '');
+    }
+    slug = next;
+  }
+  return slug;
+}
+
 /**
  * Builds a filesystem-safe filename for the extracted PDF.
  * Example: ("report.pdf", "1-3, 5") -> "report-pages-1-3-5.pdf"
@@ -263,13 +326,7 @@ export function buildExtractedPdfFilename(originalName: string, rangeLabel: stri
 
   const base = cleanBase || 'document';
 
-  const cleanRange = rangeLabel
-    .replace(/[–—]/g, '-')
-    .replace(/[^a-zA-Z0-9-]+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 48)
-    .replace(/-+$/, '');
+  const cleanRange = buildRangeSlug(rangeLabel);
 
   if (!cleanRange) {
     return `${base}-extracted.pdf`;

@@ -1,0 +1,59 @@
+{
+  "name": "SVG-blobgenerator",
+  "title": "SVG-blobgenerator voor organische, abstracte vectorvormen",
+  "summary": "Maak vloeiende, organische SVG-blobs die je met een seed kunt herhalen, met effen vulling, verloop of omtrek.",
+  "description": "Vloeiende kubische Bézier-SVG-blobs uit een herhaalbare seed. Kies punten, grilligheid, minimumstraal, viewBox en vulling; kopieer code of download .svg.",
+  "keywords": "svg blob generator organische abstracte vorm vector maken kubische bezier pad seed verloop omtrek",
+  "steps": [
+    "Voer een seednummer in of klik op Willekeurige seed om een organisch silhouet vast te leggen dat je later opnieuw kunt maken.",
+    "Pas Punten, Organische grilligheid, Minimale binnenstraal en ViewBox-grootte aan en kies daarna Effen, Verloop of Omtrek met je eigen hexkleuren.",
+    "Schakel tussen Volledige SVG en Alleen padgegevens, kopieer de uitvoer of download het zelfstandige .svg-bestand."
+  ],
+  "example": "Met seed 42, 8 punten, 40% organische grilligheid, 50% minimale binnenstraal en een viewBox van 400 × 400 (maximale buitenstraal 160 eenheden) blijven de stralen van de hoekpunten binnen het bereik 128–160, namelijk van 133,6 tot 155,7 eenheden. Dat levert 8 gesloten kubische Bézier-segmenten op die beginnen bij M 199.43 52.77 en eindigen met Z, gevuld met een lineair verloop van 135° van (14,6%; 14,6%) naar (85,4%; 85,4%).",
+  "faqs": [
+    {
+      "q": "Wanneer gebruik ik een SVG-blob in plaats van een CSS-blob met border-radius?",
+      "a": "CSS-blobs met border-radius zijn prima voor lichtgewicht afgeronde vormen met vier hoeken. SVG-blobs ondersteunen 4 tot 16 hoekpunten, vloeiende holle curven, omtreklijnen, herbruikbare padgegevens voor clip-path en pixelnauwkeurige export naar Figma of Illustrator."
+    },
+    {
+      "q": "Waarom gebruikt de generator een reproduceerbare seed?",
+      "a": "De vormen komen uit de deterministische PRNG Mulberry32, dus met dezelfde seed en dezelfde schuifregelaars krijg je altijd precies hetzelfde vectorpad. Zo kan een team een merkblob later opnieuw maken of bijschaven zonder grote bestanden te bewaren."
+    },
+    {
+      "q": "Hoe houdt viewBox SVG-blobs responsief?",
+      "a": "De geëxporteerde SVG legt viewBox=\"0 0 size size\" vast in plaats van vaste width- en height-attributen in pixels. Daardoor schaalt de vector scherp mee in een container met elke beeldverhouding, van een klein pictogram tot een paginabrede hero-achtergrond."
+    }
+  ],
+  "ui": {
+    "seedLabel": "Seed",
+    "seedPlaceholder": "42",
+    "randomizeSeed": "Willekeurige seed",
+    "shapeGroup": "Vormgeometrie",
+    "pointsLabel": "Punten",
+    "pointsUnit": "ptn",
+    "complexityLabel": "Organische grilligheid",
+    "contrastLabel": "Minimale binnenstraal",
+    "sizeLabel": "ViewBox-grootte",
+    "fillGroup": "Vulstijl",
+    "fillSolid": "Effen",
+    "fillGradient": "Verloop",
+    "fillOutline": "Omtrek",
+    "colorSolid": "Vulkleur",
+    "colorStart": "Beginkleur",
+    "colorEnd": "Eindkleur",
+    "colorStroke": "Lijnkleur",
+    "color1HexLabel": "Hexcode van de primaire kleur",
+    "color2HexLabel": "Hexcode van de secundaire kleur",
+    "hexPlaceholder": "#6366f1",
+    "angleLabel": "Verloophoek",
+    "strokeWidthLabel": "Lijndikte",
+    "previewLabel": "Live SVG-voorbeeld",
+    "outputGroup": "Gegenereerde code",
+    "outputSvg": "Volledige SVG",
+    "outputPath": "Alleen padgegevens",
+    "copySvg": "SVG kopiëren",
+    "copyPath": "Pad kopiëren",
+    "errorSeed": "Voer een geheel seedgetal binnen het geldige bereik in",
+    "errorHex": "Voer een geldige hexkleur in, zoals #6366f1 of #f0a."
+  }
+}

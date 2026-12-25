@@ -12,6 +12,7 @@ import {
   formatDelayTableText,
   isHeldEnterRepeat,
   isSpaceTapKey,
+  nextBeatAtMs,
   parseBpmInput,
   scaleBpm,
   type BpmPresetId,
@@ -149,6 +150,7 @@ export default function App({ lang, ui, common }: AppProps) {
     beatRef.current = 0;
     setMetronomeError(false);
 
+    let beatAt = performance.now();
     const tick = () => {
       if (cancelled) return;
       if (ctx.state === 'suspended') {
@@ -158,7 +160,9 @@ export default function App({ lang, ui, common }: AppProps) {
       beatRef.current = (beatRef.current + 1) % 4;
 
       const intervalMs = Math.max(200, Math.min(3000, 60000 / bpmRef.current));
-      timerRef.current = window.setTimeout(tick, intervalMs);
+      const now = performance.now();
+      beatAt = nextBeatAtMs(beatAt, now, intervalMs);
+      timerRef.current = window.setTimeout(tick, beatAt - now);
     };
 
     tick();
@@ -295,32 +299,36 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const copyText = useMemo(() => {
     if (!durations.ok) return '';
-    return formatDelayTableText(durations, {
-      header: ui.copyHeader,
-      noteCol: ui.noteCol,
-      straightCol: ui.straightCol,
-      dottedCol: ui.dottedCol,
-      tripletCol: ui.tripletCol,
-      reverbHeader: ui.reverbHeading,
-      noteNames: {
-        '1/1': ui.noteWhole,
-        '1/2': ui.noteHalf,
-        '1/4': ui.noteQuarter,
-        '1/8': ui.noteEighth,
-        '1/16': ui.noteSixteenth,
-        '1/32': ui.noteThirtySecond,
-        '1/64': ui.noteSixtyFourth,
+    return formatDelayTableText(
+      durations,
+      {
+        header: ui.copyHeader,
+        noteCol: ui.noteCol,
+        straightCol: ui.straightCol,
+        dottedCol: ui.dottedCol,
+        tripletCol: ui.tripletCol,
+        reverbHeader: ui.reverbHeading,
+        noteNames: {
+          '1/1': ui.noteWhole,
+          '1/2': ui.noteHalf,
+          '1/4': ui.noteQuarter,
+          '1/8': ui.noteEighth,
+          '1/16': ui.noteSixteenth,
+          '1/32': ui.noteThirtySecond,
+          '1/64': ui.noteSixtyFourth,
+        },
+        reverbItems: {
+          tight: ui.reverbPreDelayTight,
+          short: ui.reverbPreDelayShort,
+          medium: ui.reverbPreDelayMedium,
+          halfBar: ui.reverbDecayHalfBar,
+          oneBar: ui.reverbDecayOneBar,
+          twoBars: ui.reverbDecayTwoBars,
+        },
       },
-      reverbItems: {
-        tight: ui.reverbPreDelayTight,
-        short: ui.reverbPreDelayShort,
-        medium: ui.reverbPreDelayMedium,
-        halfBar: ui.reverbDecayHalfBar,
-        oneBar: ui.reverbDecayOneBar,
-        twoBars: ui.reverbDecayTwoBars,
-      },
-    });
-  }, [durations, ui]);
+      { bpm: fmtBpm, ms: fmtMs, reverbMs: fmtReverbMs, hz: fmtHz },
+    );
+  }, [durations, ui, fmtBpm, fmtMs, fmtReverbMs, fmtHz]);
 
   const markingLabel = durations.ok ? ui[MARKING_UI_KEY[durations.tempoMarking.key]] : '';
   const quarterRow = durations.ok ? durations.rows.find((r) => r.id === '1/4') : undefined;

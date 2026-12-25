@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy } from '../../components/Controls';
-import type { AppProps } from '../../lib/model';
+import { getLocale, type AppProps } from '../../lib/model';
 import {
   ALT_ASTRONOMICAL,
   ALT_BLUE_GOLDEN_SPLIT,
@@ -20,6 +20,7 @@ import {
   MIN_LONGITUDE,
   MIN_UTC_OFFSET,
   calculateSunDay,
+  formatDecimal,
   formatUtcOffset,
   type CityPresetId,
   type EventRange,
@@ -86,7 +87,10 @@ function errorMessage(code: SunErrorCode, ui: Record<string, string>): string {
   }
 }
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
+  const localeTag = getLocale(lang).code;
+  const num = (value: number, fixed?: number) => formatDecimal(value, localeTag, fixed);
+
   const [date, setDate] = useState(DEFAULT_DATE);
   const [latInput, setLatInput] = useState(String(DEFAULT_LATITUDE));
   const [lonInput, setLonInput] = useState(String(DEFAULT_LONGITUDE));
@@ -181,7 +185,7 @@ export default function App({ ui, common }: AppProps) {
             ? [ui.statusPolarNight]
             : []),
         `${ui.dayLengthLabel}: ${result.dayLengthFormatted}`,
-        `${ui.phaseSolarNoon}: ${formatEvent(result.solarNoon, ui)} (${result.solarNoonAltitude}°, ${result.solarNoonAzimuth}° ${compassLabel(result.solarNoonAzimuth, ui)})`,
+        `${ui.phaseSolarNoon}: ${formatEvent(result.solarNoon, ui)} (${num(result.solarNoonAltitude)}°; ${num(result.solarNoonAzimuth)}° ${compassLabel(result.solarNoonAzimuth, ui)})`,
         `${ui.phaseMorningBlue}: ${formatRange(result.morningBlueHour, ui)}`,
         `${ui.phaseSunrise}: ${formatEvent(result.sunrise, ui)}`,
         `${ui.phaseMorningGolden}: ${formatRange(result.morningGoldenHour, ui)}`,
@@ -215,7 +219,7 @@ export default function App({ ui, common }: AppProps) {
         },
         {
           label: ui.phaseSunrise,
-          angle: `${ALT_SUNRISE_SUNSET}°`,
+          angle: `${num(ALT_SUNRISE_SUNSET)}°`,
           value: formatEvent(result.sunrise, ui),
         },
         {
@@ -225,7 +229,7 @@ export default function App({ ui, common }: AppProps) {
         },
         {
           label: ui.phaseSolarNoon,
-          angle: `${result.solarNoonAltitude}°`,
+          angle: `${num(result.solarNoonAltitude)}°`,
           value: formatEvent(result.solarNoon, ui),
         },
         {
@@ -235,7 +239,7 @@ export default function App({ ui, common }: AppProps) {
         },
         {
           label: ui.phaseSunset,
-          angle: `${ALT_SUNRISE_SUNSET}°`,
+          angle: `${num(ALT_SUNRISE_SUNSET)}°`,
           value: formatEvent(result.sunset, ui),
         },
         {
@@ -346,10 +350,10 @@ export default function App({ ui, common }: AppProps) {
         {result && (
           <div className="stack">
             <span className="meta">
-              {fillTemplate(ui.metaDeclination, { val: String(result.declinationNoon) })}
+              {fillTemplate(ui.metaDeclination, { val: num(result.declinationNoon) })}
             </span>
             <span className="meta">
-              {fillTemplate(ui.metaEqTime, { val: String(result.equationOfTimeNoon) })}
+              {fillTemplate(ui.metaEqTime, { val: num(result.equationOfTimeNoon) })}
             </span>
           </div>
         )}
@@ -387,8 +391,8 @@ export default function App({ ui, common }: AppProps) {
                 </span>
                 <p className="meta">
                   {fillTemplate(ui.solarNoonMeta, {
-                    alt: String(result.solarNoonAltitude),
-                    az: String(result.solarNoonAzimuth),
+                    alt: num(result.solarNoonAltitude),
+                    az: num(result.solarNoonAzimuth),
                     dir: compassLabel(result.solarNoonAzimuth, ui),
                   })}
                 </p>
@@ -449,7 +453,7 @@ export default function App({ ui, common }: AppProps) {
               <svg
                 role="img"
                 aria-label={fillTemplate(ui.chartAriaLabel, {
-                  alt: String(result.solarNoonAltitude),
+                  alt: num(result.solarNoonAltitude),
                 })}
                 viewBox={`0 0 ${svgW} ${svgH}`}
                 style={{ width: '100%', height: 'auto', display: 'block', maxWidth: '100%' }}
@@ -676,12 +680,12 @@ export default function App({ ui, common }: AppProps) {
                         </td>
                         <td>
                           <code className="output" dir="ltr">
-                            {pt.altitude.toFixed(2)}°
+                            {num(pt.altitude, 2)}°
                           </code>
                         </td>
                         <td>
                           <code className="output" dir="ltr">
-                            {pt.azimuth.toFixed(1)}°
+                            {num(pt.azimuth, 1)}°
                           </code>
                         </td>
                         <td>{compassLabel(pt.azimuth, ui)}</td>

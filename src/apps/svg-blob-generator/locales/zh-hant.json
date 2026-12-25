@@ -1,0 +1,59 @@
+{
+  "name": "SVG Blob 產生器",
+  "title": "SVG Blob 產生器：製作有機抽象向量圖形",
+  "summary": "產生平滑、可用種子值重現的有機 SVG Blob 圖形，支援純色、漸層和外框樣式。",
+  "description": "用可重現的種子值產生平滑的三次貝茲 SVG Blob 圖形。可調整點數、起伏程度、最小半徑、viewBox 和填色，然後複製程式碼或下載 .svg 檔案。",
+  "keywords": "svg blob 產生器 不規則圖形 有機形狀 抽象 向量 三次貝茲曲線 路徑 種子 漸層 外框",
+  "steps": [
+    "輸入種子值，或按「隨機種子」，決定一個可以重現的有機輪廓。",
+    "調整點數、有機起伏、內側最小半徑和 viewBox 尺寸，再選擇純色、漸層或外框樣式，並設定自訂的十六進位顏色。",
+    "在「完整 SVG」和「僅路徑資料」之間切換，然後複製輸出內容，或下載獨立的 .svg 檔案。"
+  ],
+  "example": "使用種子值 42、8 個點、40% 有機起伏、50% 內側最小半徑和 400 × 400 的 viewBox（外半徑上限 160 單位）時，頂點半徑一律落在 128–160 的範圍內，實際為 133.6 到 155.7 單位。由此得到 8 段封閉的三次貝茲曲線，以 M 199.43 52.77 開始、以 Z 結束，並以從 (14.6%, 14.6%) 到 (85.4%, 85.4%) 的 135° 線性漸層填色。",
+  "faqs": [
+    {
+      "q": "什麼時候該用 SVG Blob，而不是 CSS border-radius Blob？",
+      "a": "CSS border-radius Blob 適合只有四個角的輕量圓潤形狀；SVG Blob 支援 4 到 16 個頂點、平滑的內凹曲線、外框線條、可在 clip-path 中重複使用的路徑資料，並能像素級精準地匯出到 Figma 或 Illustrator。"
+    },
+    {
+      "q": "為什麼產生器使用可重現的種子值？",
+      "a": "圖形由確定性的虛擬亂數產生器（PRNG）Mulberry32 驅動，因此相同的種子值和滑桿設定一定會得到完全相同的向量路徑。團隊不必保存大型素材，日後也能重新產生、微調或重建品牌 Blob。"
+    },
+    {
+      "q": "viewBox 如何讓 SVG Blob 保持回應式？",
+      "a": "匯出的 SVG 定義了 viewBox=\"0 0 size size\"，而沒有寫死像素 width 和 height 屬性，因此不論是小圖示還是鋪滿版面的主視覺背景，向量圖都能在任何長寬比的容器中清晰縮放。"
+    }
+  ],
+  "ui": {
+    "seedLabel": "種子值",
+    "seedPlaceholder": "42",
+    "randomizeSeed": "隨機種子",
+    "shapeGroup": "幾何形狀",
+    "pointsLabel": "點數",
+    "pointsUnit": "點",
+    "complexityLabel": "有機起伏",
+    "contrastLabel": "內側最小半徑",
+    "sizeLabel": "viewBox 尺寸",
+    "fillGroup": "填色樣式",
+    "fillSolid": "純色",
+    "fillGradient": "漸層",
+    "fillOutline": "外框",
+    "colorSolid": "填滿顏色",
+    "colorStart": "起始顏色",
+    "colorEnd": "結束顏色",
+    "colorStroke": "線條顏色",
+    "color1HexLabel": "主要顏色十六進位代碼",
+    "color2HexLabel": "次要顏色十六進位代碼",
+    "hexPlaceholder": "#6366f1",
+    "angleLabel": "漸層角度",
+    "strokeWidthLabel": "線條寬度",
+    "previewLabel": "SVG 即時預覽",
+    "outputGroup": "產生的程式碼",
+    "outputSvg": "完整 SVG",
+    "outputPath": "僅路徑資料",
+    "copySvg": "複製 SVG",
+    "copyPath": "複製路徑",
+    "errorSeed": "請輸入有效範圍內的整數種子值",
+    "errorHex": "請輸入有效的十六進位顏色，例如 #6366f1 或 #f0a。"
+  }
+}
