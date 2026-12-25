@@ -74,7 +74,7 @@
     "h1": "Securitate și confidențialitate",
     "title": "Instrumente gratuite de securitate și confidențialitate",
     "summary": "Generează parole, hash-uri și token-uri local, fără ca datele introduse să fie trimise.",
-    "description": "Creează parole puternice, calculează sume hash ale fișierelor și elimină metadatele, în întregime pe dispozitivul tău."
+    "description": "Creează parole puternice, calculează sume hash ale fișierelor și verifică puterea parolelor. Datele introduse nu sunt niciodată trimise, salvate sau adăugate în adresa paginii."
   },
   "everyday": {
     "name": "Zi cu zi și stil de viață",

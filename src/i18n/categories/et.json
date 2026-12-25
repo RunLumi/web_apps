@@ -74,7 +74,7 @@
     "h1": "Turvalisus ja privaatsus",
     "title": "Tasuta kohalikud turvalisuse ja privaatsuse tööriistad",
     "summary": "Loo paroole, räsisid ja kohalikke tokeneid. Sinu sisestatud andmeid ei saadeta võrku.",
-    "description": "Loo tugevaid paroole, arvuta failide räsisid ja eemalda metaandmed täielikult oma seadmes."
+    "description": "Loo tugevaid paroole, arvuta failide räsid ja kontrolli parooli tugevust. Sisestatud andmeid ei saadeta kunagi võrku, ei salvestata ega lisata lehe aadressile."
   },
   "everyday": {
     "name": "Igapäev ja elustiil",

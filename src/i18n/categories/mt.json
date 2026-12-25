@@ -74,7 +74,7 @@
     "h1": "Sigurtà u privatezza",
     "title": "Għodod bla ħlas ta' sigurtà u privatezza fuq it-tagħmir tiegħek",
     "summary": "Iġġenera passwords, hashes u tokens lokali. L-input li tikteb qatt ma jintbagħatx, ma jinħażinx u ma jiddaħħalx fl-indirizz tal-paġna.",
-    "description": "Oħloq passwords b'saħħithom, ikkalkula hashes tal-fajls u neħħi metadejta kollha fuq it-tagħmir tiegħek stess."
+    "description": "Oħloq passwords qawwija, ikkalkula hashes tal-fajls u iċċekkja s-saħħa tal-passwords. L-input li tikteb qatt ma jintbagħatx, ma jinħażinx u ma jiddaħħalx fl-indirizz tal-paġna."
   },
   "everyday": {
     "name": "Kuljum u stil ta' ħajja",

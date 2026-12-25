@@ -74,7 +74,7 @@
     "h1": "Sigurnost i privatnost",
     "title": "Privatno kreiranje lozinki, hash vrijednosti i tokena",
     "summary": "Generišite jake lozinke, sažetke i lokalne tokene. Unos koji ukucate nikada se ne šalje, ne čuva niti stavlja u adresu stranice.",
-    "description": "Napravite pouzdane lozinke, izračunajte kontrolne sažetke datoteka i obrišite metapodatke isključivo na svom uređaju."
+    "description": "Napravite jake lozinke, izračunajte kontrolne sažetke datoteka i provjerite snagu lozinke. Unos koji ukucate nikada se ne šalje, ne čuva niti stavlja u adresu stranice."
   },
   "everyday": {
     "name": "Svakodnevica i navike",

@@ -74,7 +74,7 @@
     "h1": "Sicurezza e privacy",
     "title": "Strumenti gratuiti di sicurezza e privacy lato client",
     "summary": "Genera password, hash e token locali. L'input digitato non viene mai inviato, salvato né inserito nell'indirizzo della pagina.",
-    "description": "Crea password robuste, calcola gli hash dei file e rimuovi i metadati interamente sul tuo dispositivo."
+    "description": "Crea password robuste, calcola gli hash dei file e verifica la robustezza delle password. L'input digitato non viene mai inviato, salvato né inserito nell'indirizzo della pagina."
   },
   "everyday": {
     "name": "Quotidiano e stile di vita",

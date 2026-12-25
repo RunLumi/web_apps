@@ -21,11 +21,11 @@
     },
     {
       "q": "Quên mật khẩu có khôi phục được không? Dữ liệu có rời khỏi thiết bị không?",
-      "a": "Không. Công cụ không có máy chủ backend, không tài khoản, không cookie và không ghi localStorage. Mọi thao tác đều chạy trong bộ nhớ trình duyệt thông qua Web Crypto API gốc. Nếu bạn làm mất hoặc quên cụm mật khẩu, không ai—kể cả RunLumi—có thể khôi phục nội dung gốc."
+      "a": "Không. Công cụ không có máy chủ backend và không có hệ thống tài khoản. Mọi thao tác đều chạy trong bộ nhớ trình duyệt thông qua Web Crypto API gốc, và văn bản cũng như cụm mật khẩu của bạn không bao giờ được gửi đi hoặc lưu lại. Nếu bạn làm mất hoặc quên cụm mật khẩu, không ai—kể cả RunLumi—có thể khôi phục nội dung gốc."
     }
   ],
   "ui": {
-    "privacyBanner": "Bảo mật không biết trước (zero-knowledge) & 100% cục bộ: mã hóa và giải mã chạy hoàn toàn trong trình duyệt bằng Web Crypto API gốc (AES-256-GCM + PBKDF2-SHA256). Không gửi mạng và không lưu localStorage.",
+    "privacyBanner": "Bảo mật không biết trước (zero-knowledge) & 100% cục bộ: mã hóa và giải mã chạy hoàn toàn trong trình duyệt bằng Web Crypto API gốc (AES-256-GCM + PBKDF2-SHA256). Văn bản và cụm mật khẩu của bạn không bao giờ được gửi đến máy chủ hoặc lưu lại.",
     "lostPassphraseWarning": "Lưu ý quan trọng: Không thể khôi phục nếu mất cụm mật khẩu. Hãy cất giữ mật khẩu tách biệt với liên kết hoặc tệp đã mã hóa.",
     "modeLabel": "Chế độ hoạt động",
     "modeEncrypt": "Mã hóa",

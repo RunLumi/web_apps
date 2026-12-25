@@ -74,7 +74,7 @@
     "h1": "Sikkerhet og personvern",
     "title": "Gratis verktøy for sikkerhet og personvern lokalt",
     "summary": "Lag passord, hasher og lokale tokener. Det du skriver inn, blir aldri sendt, lagret eller satt inn i nettadressen til siden.",
-    "description": "Opprett sterke passord, beregn filhasher og fjern metadata helt på din egen enhet."
+    "description": "Lag sterke passord, beregn filhasher og sjekk styrken på passord. Det du skriver inn, blir aldri sendt, lagret eller satt inn i nettadressen til siden."
   },
   "everyday": {
     "name": "Hverdag og livsstil",

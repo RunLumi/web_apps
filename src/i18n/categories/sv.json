@@ -74,7 +74,7 @@
     "h1": "Säkerhet och integritet",
     "title": "Gratis säkerhets- och integritetsverktyg lokalt",
     "summary": "Generera lösenord, hashar och lokala token. Det du skriver in skickas aldrig, sparas inte och läggs inte i sidans adress.",
-    "description": "Skapa starka lösenord, räkna ut filhashar och rensa metadata helt på din egen enhet."
+    "description": "Skapa starka lösenord, räkna ut filhashar och kontrollera lösenordens styrka. Det du skriver in skickas aldrig, sparas inte och läggs inte i sidans adress."
   },
   "everyday": {
     "name": "Vardag och livsstil",

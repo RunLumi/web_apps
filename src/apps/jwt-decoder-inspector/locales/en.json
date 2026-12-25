@@ -14,7 +14,7 @@
   "faqs": [
     {
       "q": "Are my JWT tokens or secret keys ever sent to a server?",
-      "a": "No. Every Base64URL decode, claim audit, timeline calculation, and Web Crypto signature verification runs strictly inside your browser memory with zero network requests and zero localStorage persistence."
+      "a": "No. Every Base64URL decode, claim audit, timeline calculation, and Web Crypto signature verification runs strictly inside your browser memory. Your tokens and keys are never sent or saved."
     },
     {
       "q": "Why does decoding a JWT not guarantee it is authentic?",
@@ -26,7 +26,7 @@
     }
   ],
   "ui": {
-    "privacyBanner": "100% offline — tokens, secrets, and public keys stay strictly in browser memory with zero network calls and zero storage.",
+    "privacyBanner": "100% offline — tokens, secrets, and public keys stay strictly in browser memory and are never sent or stored.",
     "modeLabel": "Inspector mode",
     "tabInspect": "Inspect & Verify",
     "tabBuilder": "Build & Sign (HS)",

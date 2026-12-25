@@ -21,11 +21,11 @@
     },
     {
       "q": "Can a lost passphrase be recovered, or does anything leave my device?",
-      "a": "No. There is zero backend, zero account system, zero cookies, and zero localStorage. Encryption and decryption run solely in your browser memory via the native Web Crypto API. If you lose or forget the passphrase, nobody—including RunLumi—can recover the plaintext."
+      "a": "No. There is zero backend and zero account system. Encryption and decryption run solely in your browser memory via the native Web Crypto API, and your text and passphrase are never sent or saved. If you lose or forget the passphrase, nobody—including RunLumi—can recover the plaintext."
     }
   ],
   "ui": {
-    "privacyBanner": "Zero-knowledge & 100% local: encryption and decryption run strictly in your browser using the native Web Crypto API (AES-256-GCM + PBKDF2-SHA256). Nothing is sent to any server or saved to localStorage.",
+    "privacyBanner": "Zero-knowledge & 100% local: encryption and decryption run strictly in your browser using the native Web Crypto API (AES-256-GCM + PBKDF2-SHA256). Your text and passphrase are never sent to any server or saved.",
     "lostPassphraseWarning": "Important: Lost passphrases cannot be recovered. Store your passphrase separately from the encrypted link or file.",
     "modeLabel": "Vault mode",
     "modeEncrypt": "Encrypt",

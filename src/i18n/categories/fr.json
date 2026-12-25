@@ -74,7 +74,7 @@
     "h1": "Sécurité et confidentialité",
     "title": "Outils gratuits de sécurité et confidentialité côté client",
     "summary": "Créez mots de passe, hachages et jetons locaux. Ce que vous saisissez n'est jamais envoyé, enregistré ni ajouté à l'adresse de la page.",
-    "description": "Générez des mots de passe robustes, calculez des hachages de fichiers et effacez les métadonnées sur votre appareil."
+    "description": "Créez des mots de passe robustes, calculez des hachages de fichiers et vérifiez la solidité des mots de passe. Ce que vous saisissez n'est jamais envoyé, enregistré ni ajouté à l'adresse de la page."
   },
   "everyday": {
     "name": "Vie pratique et recettes",
