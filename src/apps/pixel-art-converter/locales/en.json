@@ -1,8 +1,8 @@
 {
   "name": "Pixel art converter",
-  "title": "Photo to retro pixel art converter — Game Boy & PICO-8 palettes",
+  "title": "Photo to pixel art converter: Game Boy & PICO-8 palettes",
   "summary": "Turn any photo into crisp 8-bit pixel art with retro color palettes and optional grid lines.",
-  "description": "Convert JPEG, PNG or WebP images into retro pixel art right in your browser. Adjust block size, snap colors to Game Boy, PICO-8, grayscale or sunset palettes, and download a crisp PNG.",
+  "description": "Turn JPEG, PNG or WebP images into retro pixel art in your browser. Set block size and palette (Game Boy, PICO-8, grayscale or sunset), then export PNG.",
   "keywords": "pixel art converter 8-bit retro photo pixelate gameboy pico8 palette sprite",
   "steps": [
     "Drop or choose a JPEG, PNG or WebP image up to 20 MB and 24 megapixels.",

@@ -1,8 +1,8 @@
 {
   "name": "Generador masivo de slugs para URL",
-  "title": "Generador masivo de slugs para URL con transliteración y deduplicación",
+  "title": "Generador masivo de slugs para URL con transliteración",
   "summary": "Convierte listas de títulos en slugs limpios y amigables para SEO, con transliteración sin conexión de caracteres vietnamitas, alemanes, polacos y nórdicos.",
-  "description": "Convierte en lote títulos de artículos, nombres de productos o categorías en slugs seguros para URL, con eliminación de acentos, transliteración de đ/ß/ł/ø/æ/œ, eliminación de palabras vacías, recorte inteligente, deduplicación de colisiones y exportación a CSV o Markdown.",
+  "description": "Convierte títulos por lotes en slugs seguros para URL: quita acentos y palabras vacías, translitera đ/ß/ł/ø/æ/œ, deduplica y exporta a CSV o Markdown.",
   "keywords": "generador de slug url masivo permalink seo transliterar acentos vietnamita alemán polaco deduplicar csv markdown",
   "steps": [
     "Pega un título o frase por línea (hasta 500 KB) en el cuadro de entrada, o carga el ejemplo integrado.",

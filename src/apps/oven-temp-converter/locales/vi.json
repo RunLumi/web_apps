@@ -1,8 +1,8 @@
 {
   "name": "Quy đổi nhiệt độ lò nướng",
-  "title": "Quy đổi nhiệt độ lò nướng (°F, °C, Gas Mark) và nồi chiên không dầu",
+  "title": "Đổi nhiệt độ lò (°F, °C, Gas Mark) và nồi chiên không dầu",
   "summary": "Đổi nhanh nhiệt độ °F, °C, số Gas Mark và tự động tính nhiệt độ, thời gian cho nồi chiên không dầu và lò quạt đối lưu.",
-  "description": "Quy đổi chính xác nhiệt độ làm bánh và nấu ăn giữa độ F (°F), độ C (°C) và thang Gas Mark của Anh, đồng thời tính ngay mức nhiệt và thời gian cho lò quạt đối lưu (fan) và nồi chiên không dầu (giảm 20°C / 25°F và rút ngắn 20% thời gian).",
+  "description": "Đổi nhiệt độ, thời gian cho lò thường, lò quạt, nồi chiên không dầu, Gas Mark Anh 1/4 đến 10. Lò quạt và nồi chiên -20°C (-25°F), nồi chiên nhanh hơn 20%.",
   "keywords": "quy đổi nhiệt độ lò nướng nồi chiên không dầu độ f sang độ c gas mark lò đối lưu làm bánh",
   "steps": [
     "Chọn thiết bị nguồn theo công thức gốc (lò nướng thường, lò quạt đối lưu hoặc nồi chiên không dầu).",

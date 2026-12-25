@@ -2,7 +2,7 @@
   "name": "Kalender zum Ausdrucken (PDF)",
   "title": "Kalender zum Ausdrucken: PDF für Monat und Jahr",
   "summary": "Erstellt übersichtliche Monatskalender oder 12-seitige Jahreskalender als PDF zum Ausdrucken in A4 oder US Letter.",
-  "description": "Druckbaren Kalender als PDF erstellen: Monat oder ganzes Jahr, A4 oder US Letter, Quer- oder Hochformat, Wochenstart Montag oder Sonntag, KW und Notizen.",
+  "description": "Druckbare PDF-Kalender: Monat oder Jahr, A4 oder US Letter, Quer- oder Hochformat, Start Montag oder Sonntag, ISO-KW, Notizlinien nur im Monatskalender.",
   "keywords": "kalender zum ausdrucken pdf druckbarer kalender monatskalender jahreskalender planer a4 us letter kalenderwochen iso",
   "steps": [
     "Wählen Sie einen einzelnen Monat oder das ganze Jahr (12 Seiten) und dann Jahr und Monat.",

@@ -1,8 +1,8 @@
 {
   "name": "Text to URL Slug Bulk Generator",
-  "title": "Bulk URL slug generator with multilingual transliteration and deduplication",
+  "title": "Bulk URL slug generator with multilingual transliteration",
   "summary": "Convert lists of titles into clean, SEO-friendly URL slugs with Vietnamese, German, Polish, and Nordic transliteration offline.",
-  "description": "Batch-convert article titles, product names, or categories into URL-safe slugs with accent stripping, đ/ß/ł/ø/æ/œ transliteration, stop-word removal, smart truncation, collision deduplication, and CSV or Markdown export.",
+  "description": "Batch-convert titles into URL-safe slugs with accent stripping, đ/ß/ł/ø/æ/œ transliteration, stop-word removal, deduplication and CSV or Markdown export.",
   "keywords": "url slug generator bulk permalink seo transliterate vietnamese german polish deduplicate csv markdown",
   "steps": [
     "Paste one title or phrase per line (up to 500 KB) into the input box, or load the built-in sample.",

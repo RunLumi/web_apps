@@ -2,7 +2,7 @@
   "name": "Gerador de slugs de URL em massa a partir de texto",
   "title": "Gerador de slugs de URL em massa com transliteração",
   "summary": "Converta listas de títulos em slugs de URL limpos e otimizados para SEO, com transliteração para vietnamita, alemão, polonês e nórdico, tudo offline.",
-  "description": "Converta títulos em slugs de URL: remova acentos, transliteração (đ/ß/ł/ø/æ/œ), palavras de parada, corte inteligente, deduplicação e exporte em CSV/Markdown.",
+  "description": "Converta títulos em slugs de URL em massa: sem acentos nem palavras de parada, transliteração de đ/ß/ł/ø/æ/œ, deduplicação e exportação CSV ou Markdown.",
   "keywords": "gerador slug url massa amigável seo transliteração acentos vietnamita alemão polonês deduplicação csv markdown",
   "steps": [
     "Cole um título ou uma frase por linha (até 500 KB) na caixa de texto ou carregue o exemplo integrado.",

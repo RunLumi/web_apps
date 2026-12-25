@@ -1,8 +1,8 @@
 {
   "name": "Word, Character & Sentence Counter",
-  "title": "Real-time word, character, sentence counter, and keyword density analyzer",
+  "title": "Real-time word and character counter with keyword density",
   "summary": "Count Unicode words, characters, UTF-8 bytes, sentences, paragraphs, reading time, platform limits, and top keywords offline.",
-  "description": "Analyze writing live in your browser with Unicode-aware word, grapheme character, UTF-8 byte, sentence, and paragraph counts, reading and speaking time, SEO/social character limits, and top-10 keyword density.",
+  "description": "Count Unicode words, grapheme characters, UTF-8 bytes and sentences in your browser, with reading time, SEO and social limits and top-10 keyword density.",
   "keywords": "word counter character counter sentence count paragraph count utf8 bytes reading time keyword density seo meta length",
   "steps": [
     "Paste or type text up to 500,000 characters, or click Load sample to inspect realistic stats immediately.",

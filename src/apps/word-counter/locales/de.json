@@ -1,8 +1,8 @@
 {
   "name": "Wort-, Zeichen- & Satzzähler",
-  "title": "Wortzähler online: Wörter, Zeichen, Sätze und Keyword-Dichte in Echtzeit",
+  "title": "Wortzähler online: Wörter, Zeichen, Keyword-Dichte live",
   "summary": "Zählt Unicode-Wörter, Zeichen, UTF-8-Bytes, Sätze, Absätze, Lese- und Sprechzeit, Zeichenlimits der Plattformen und häufige Schlüsselwörter, offline im Browser.",
-  "description": "Analysieren Sie Ihren Text live im Browser: Wörter nach Unicode-Regeln, Zeichen als sichtbare Grapheme, UTF-8-Bytes, Sätze und Absätze, dazu Lese- und Sprechzeit, Zeichenlimits für SEO und soziale Netzwerke sowie die Keyword-Dichte der zehn häufigsten Wörter.",
+  "description": "Im Browser: Unicode-Wörter, Grapheme, UTF-8-Bytes und Sätze zählen, mit Lesezeit, SEO- und Social-Media-Limits und Keyword-Dichte der Top 10.",
   "keywords": "wortzähler zeichenzähler satzzähler absätze zählen utf-8 bytes lesezeit keyword-dichte seo meta-länge zeichenlimit online",
   "steps": [
     "Fügen Sie bis zu 500.000 Zeichen ein oder tippen Sie Text direkt ein. Mit „Beispiel laden“ sehen Sie sofort realistische Werte.",

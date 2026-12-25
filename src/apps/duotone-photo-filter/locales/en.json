@@ -2,7 +2,7 @@
   "name": "Black & White / Duotone Filter",
   "title": "Black & white and duotone photo filter in browser",
   "summary": "Convert photos to monochrome or two-tone duotone with custom shadow and highlight colors.",
-  "description": "Turn any JPEG, PNG, or WebP photo into crisp black-and-white or two-tone duotone art locally on your device. Adjust shadow and highlight hues, contrast, and blend intensity.",
+  "description": "Turn JPEG, PNG or WebP photos into black-and-white or duotone art locally on your device. Adjust shadow and highlight hues, contrast and blend intensity.",
   "keywords": "black and white photo filter duotone monochrome sepia cyanotype tint image editor canvas",
   "steps": [
     "Drop or select a JPEG, PNG, or WebP image up to 20 MB and 24 megapixels.",
