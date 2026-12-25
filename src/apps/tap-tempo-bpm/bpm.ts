@@ -27,6 +27,14 @@ export function isHeldEnterRepeat(e: TapKeyEvent): boolean {
   return e.key === 'Enter' && e.repeat === true;
 }
 
+// Chained timers fire a little late each time. Timing every beat from the previous target instead
+// of from now keeps the lateness from adding up. After a stall of a whole beat or more, start again
+// from now so missed beats do not play in a burst.
+export function nextBeatAtMs(previousBeatAtMs: number, nowMs: number, intervalMs: number): number {
+  const next = previousBeatAtMs + intervalMs;
+  return next > nowMs ? next : nowMs + intervalMs;
+}
+
 export type BpmValidationError = 'empty' | 'not_a_number' | 'out_of_range';
 
 export type TempoMarkingKey =
@@ -359,15 +367,33 @@ export type DelayTableLabels = {
   };
 };
 
+/** Number formatters for the copied chart, so it can match the figures on screen. */
+export type DelayTableFormats = {
+  bpm: (value: number) => string;
+  ms: (value: number) => string;
+  reverbMs: (value: number) => string;
+  hz: (value: number) => string;
+};
+
+const PLAIN_FORMATS: DelayTableFormats = {
+  bpm: (n) => String(Number(n.toFixed(2))),
+  ms: (n) => n.toFixed(1),
+  // One or two decimals: a 1/64 pre-delay at 120 BPM is 31.25 ms, not 31.3 ms.
+  reverbMs: (n) => n.toFixed(2).replace(/0$/, ''),
+  hz: (n) => n.toFixed(2),
+};
+
 export function formatDelayTableText(
   result: Extract<NoteDurationsResult, { ok: true }>,
   labels: DelayTableLabels,
+  formats: DelayTableFormats = PLAIN_FORMATS,
 ): string {
-  const fmtMs = (n: number) => `${n.toFixed(1)} ms`;
-  const fmtHz = (n: number) => `${n.toFixed(2)} Hz`;
+  const fmtMs = (n: number) => `${formats.ms(n)} ms`;
+  const fmtReverbMs = (n: number) => `${formats.reverbMs(n)} ms`;
+  const fmtHz = (n: number) => `${formats.hz(n)} Hz`;
 
   const lines: string[] = [
-    `${labels.header}: ${Number(result.bpm.toFixed(2))} BPM (${result.tempoMarking.label})`,
+    `${labels.header}: ${formats.bpm(result.bpm)} BPM (${result.tempoMarking.label})`,
     `${labels.noteCol} | ${labels.straightCol} | ${labels.dottedCol} | ${labels.tripletCol}`,
   ];
 
@@ -384,12 +410,12 @@ export function formatDelayTableText(
 
   lines.push('');
   lines.push(labels.reverbHeader);
-  lines.push(`${labels.reverbItems.tight}: ${fmtMs(result.reverb.preDelayTightMs)}`);
-  lines.push(`${labels.reverbItems.short}: ${fmtMs(result.reverb.preDelayShortMs)}`);
-  lines.push(`${labels.reverbItems.medium}: ${fmtMs(result.reverb.preDelayMediumMs)}`);
-  lines.push(`${labels.reverbItems.halfBar}: ${fmtMs(result.reverb.decayHalfBarMs)}`);
-  lines.push(`${labels.reverbItems.oneBar}: ${fmtMs(result.reverb.decayOneBarMs)}`);
-  lines.push(`${labels.reverbItems.twoBars}: ${fmtMs(result.reverb.decayTwoBarsMs)}`);
+  lines.push(`${labels.reverbItems.tight}: ${fmtReverbMs(result.reverb.preDelayTightMs)}`);
+  lines.push(`${labels.reverbItems.short}: ${fmtReverbMs(result.reverb.preDelayShortMs)}`);
+  lines.push(`${labels.reverbItems.medium}: ${fmtReverbMs(result.reverb.preDelayMediumMs)}`);
+  lines.push(`${labels.reverbItems.halfBar}: ${fmtReverbMs(result.reverb.decayHalfBarMs)}`);
+  lines.push(`${labels.reverbItems.oneBar}: ${fmtReverbMs(result.reverb.decayOneBarMs)}`);
+  lines.push(`${labels.reverbItems.twoBars}: ${fmtReverbMs(result.reverb.decayTwoBarsMs)}`);
 
   return lines.join('\n');
 }

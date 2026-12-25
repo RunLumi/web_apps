@@ -4,10 +4,10 @@ import { getLocale, type AppProps } from '../../lib/model';
 import {
   buildExtractedPdfFilename,
   formatPageRanges,
+  formatRangeError,
   isLargePdfFile,
   parsePageSelection,
   togglePageInSelection,
-  type PageParseError,
 } from './pages';
 import { extractPdfPages, getPdfPageCount, PdfProcessingError } from './pdf';
 
@@ -43,26 +43,6 @@ function mapPdfError(err: unknown, ui: Record<string, string>): string {
     if (err.code === 'corrupt') return ui.errorCorrupt;
   }
   return ui.errorPdfFailed;
-}
-
-function mapRangeError(error: PageParseError, ui: Record<string, string>, totalPages: number): string {
-  switch (error.code) {
-    case 'empty':
-      return ui.errorRangeEmpty;
-    case 'invalidSyntax':
-      return formatTemplate(ui.errorRangeSyntax, { token: error.token ?? '' });
-    case 'outOfRange':
-      return formatTemplate(ui.errorRangeOutOfRange, {
-        page: error.page ?? error.token ?? '',
-        total: error.totalPages ?? totalPages,
-      });
-    case 'emptySelection':
-      return ui.errorRangeNoPages;
-    case 'tooManyPages':
-      return formatTemplate(ui.errorRangeTooMany, { max: error.maxPages ?? 10000 });
-    default:
-      return ui.errorRangeEmpty;
-  }
 }
 
 export default function App({ lang, ui }: AppProps) {
@@ -269,12 +249,7 @@ export default function App({ lang, ui }: AppProps) {
             </button>
 
             {pdfBytes && (
-              <button
-                type="button"
-                className="btn"
-                disabled={extracting}
-                onClick={handleClearFile}
-              >
+              <button type="button" className="btn" disabled={extracting} onClick={handleClearFile}>
                 <IconTrash size={18} aria-hidden />
                 {ui.removeFile}
               </button>
@@ -328,32 +303,16 @@ export default function App({ lang, ui }: AppProps) {
             <div className="stack" style={{ gap: '0.45rem' }}>
               <span className="meta">{ui.quickSelectLabel}</span>
               <div className="actions" style={{ flexWrap: 'wrap', gap: '0.4rem' }}>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => applyQuickExpression('all')}
-                >
+                <button type="button" className="btn" onClick={() => applyQuickExpression('all')}>
                   {ui.quickAll}
                 </button>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => applyQuickExpression('odd')}
-                >
+                <button type="button" className="btn" onClick={() => applyQuickExpression('odd')}>
                   {ui.quickOdd}
                 </button>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => applyQuickExpression('even')}
-                >
+                <button type="button" className="btn" onClick={() => applyQuickExpression('even')}>
                   {ui.quickEven}
                 </button>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => applyQuickExpression('1')}
-                >
+                <button type="button" className="btn" onClick={() => applyQuickExpression('1')}>
                   {ui.quickFirst}
                 </button>
                 <button
@@ -474,7 +433,7 @@ export default function App({ lang, ui }: AppProps) {
             </div>
 
             {parseResult && !parseResult.ok && (
-              <p role="alert">{mapRangeError(parseResult.error, ui, totalPages)}</p>
+              <p role="alert">{formatRangeError(parseResult.error, ui, totalPages)}</p>
             )}
 
             {parseResult && parseResult.ok && (
@@ -488,9 +447,15 @@ export default function App({ lang, ui }: AppProps) {
 
                 <div className="stack" style={{ gap: '0.3rem' }}>
                   <span className="meta">{ui.outputOrderLabel}</span>
-                  <code className="output" dir="ltr" style={{ whiteSpace: 'normal', wordBreak: 'break-word' }}>
+                  <code
+                    className="output"
+                    dir="ltr"
+                    style={{ whiteSpace: 'normal', wordBreak: 'break-word' }}
+                  >
                     {previewPagesSlice.join(', ')}
-                    {hiddenPreviewCount > 0 ? ` (${formatTemplate(ui.morePagesNote, { count: hiddenPreviewCount })})` : ''}
+                    {hiddenPreviewCount > 0
+                      ? ` (${formatTemplate(ui.morePagesNote, { count: hiddenPreviewCount })})`
+                      : ''}
                   </code>
                 </div>
 

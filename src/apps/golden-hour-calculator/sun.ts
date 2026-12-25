@@ -314,6 +314,17 @@ export function formatUtcOffset(offset: number): string {
   return `UTC${sign}${whole}:${String(mins).padStart(2, '0')}`;
 }
 
+/** Locale decimal mark for on-screen numbers; Latin digits, no grouping. */
+export function formatDecimal(value: number, localeTag: string, fixed?: number): string {
+  return new Intl.NumberFormat(`${localeTag}-u-nu-latn`, {
+    useGrouping: false,
+    // 'negative' keeps a rounded -0 from printing as "-0".
+    signDisplay: 'negative',
+    minimumFractionDigits: fixed ?? 0,
+    maximumFractionDigits: fixed ?? 3,
+  }).format(value);
+}
+
 type ThresholdOutcome =
   | { kind: 'cross'; minutes: number }
   | { kind: 'always_above' }
@@ -370,7 +381,8 @@ export function calculateSunDay(input: SunInput): SunCalcResult {
   const parsedDate = parseIsoDate(input.date);
   if (!parsedDate.ok) return { ok: false, error: parsedDate.error };
 
-  const { latitude, longitude, utcOffsetHours } = input;
+  const { latitude, utcOffsetHours } = input;
+  let { longitude } = input;
   if (!Number.isFinite(latitude) || latitude < MIN_LATITUDE || latitude > MAX_LATITUDE) {
     return { ok: false, error: 'invalid_latitude' };
   }
@@ -387,6 +399,10 @@ export function calculateSunDay(input: SunInput): SunCalcResult {
 
   const { year, month, day } = parsedDate;
   const dateStr = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+  // Offsets near the date line can put solar noon a whole day away from the chosen
+  // local date (UTC+14 at 157° W). Shift by 360° so events belong to that date.
+  longitude += 360 * Math.floor((720 - 4 * longitude + utcOffsetHours * 60) / 1440);
 
   // Initial solar noon estimate, then refine using ephemeris at solar noon.
   const noonSeed = 720 - 4 * longitude + utcOffsetHours * 60;
@@ -472,6 +488,14 @@ export function calculateSunDay(input: SunInput): SunCalcResult {
     findThresholdCrossing(year, month, day, latitude, longitude, utcOffsetHours, ALT_GOLDEN_TOP, 'setting', noonMinutes),
   );
 
+  // When the sun peaks inside a band it never crosses the upper edge, so the
+  // morning window runs up to solar noon and the evening window starts there.
+  const solarNoon = formatMinutesToClock(noonMinutes);
+  const morningGoldenEnd = mGoldenTop ?? (mBlueGolden ? solarNoon : null);
+  const eveningGoldenStart = eGoldenTop ?? (eBlueGolden ? solarNoon : null);
+  const morningBlueEnd = mBlueGolden ?? (civilDawn ? solarNoon : null);
+  const eveningBlueStart = eBlueGolden ?? (civilDusk ? solarNoon : null);
+
   const hourly: HourlyPoint[] = [];
   for (let hour = 0; hour <= 23; hour += 1) {
     const pos = computeSunPositionAtMinutes(
@@ -497,11 +521,11 @@ export function calculateSunDay(input: SunInput): SunCalcResult {
       status,
       date: dateStr,
       latitude,
-      longitude,
+      longitude: input.longitude,
       utcOffsetHours,
       declinationNoon: Math.round(ephNoon.declination * 100) / 100,
       equationOfTimeNoon: Math.round(ephNoon.equationOfTime * 100) / 100,
-      solarNoon: formatMinutesToClock(noonMinutes),
+      solarNoon,
       solarNoonAltitude: Math.round(noonPos.altitude * 100) / 100,
       solarNoonAzimuth: Math.round(noonPos.azimuth * 100) / 100,
       sunrise: crossingToEvent(sunriseOut),
@@ -514,10 +538,10 @@ export function calculateSunDay(input: SunInput): SunCalcResult {
       nauticalDusk: nautDusk,
       civilDawn,
       civilDusk,
-      morningBlueHour: { start: civilDawn, end: mBlueGolden },
-      morningGoldenHour: { start: mBlueGolden, end: mGoldenTop },
-      eveningGoldenHour: { start: eGoldenTop, end: eBlueGolden },
-      eveningBlueHour: { start: eBlueGolden, end: civilDusk },
+      morningBlueHour: { start: civilDawn, end: morningBlueEnd },
+      morningGoldenHour: { start: mBlueGolden, end: morningGoldenEnd },
+      eveningGoldenHour: { start: eveningGoldenStart, end: eBlueGolden },
+      eveningBlueHour: { start: eveningBlueStart, end: civilDusk },
       hourly,
     },
   };

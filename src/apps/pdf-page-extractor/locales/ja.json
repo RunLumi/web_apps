@@ -1,0 +1,73 @@
+{
+  "name": "PDFページ抽出",
+  "title": "PDFのページ抽出｜アップロード不要でブラウザ処理",
+  "summary": "PDFから必要なページや範囲を選び、ブラウザ上で新しいPDFとしてダウンロードできます。",
+  "description": "PDFから指定したページや範囲をブラウザ内で抽出します。ファイルのアップロードは不要。奇数・偶数・全ページ、逆順、重複の除去、ページボタンでの選択に対応。",
+  "keywords": "pdf ページ抽出 pdf 分割 必要なページだけ 保存 ページ範囲 指定 奇数 偶数 抜き出し",
+  "steps": [
+    "PDFファイルを選択するかドラッグ＆ドロップして、ブラウザで読み込み、総ページ数を確認します。",
+    "1, 3-5, 8（または odd、even、all）のように指定するか、ページボタンをクリックして選びます。",
+    "出力順とファイル名を確認してから、抽出して新しいPDFをダウンロードします。"
+  ],
+  "example": "10ページの report.pdf で 1, 3-5, 8 と入力すると、5ページ（1、3、4、5、8）が選択され、report-pages-1-3-5-8.pdf がダウンロードされます。",
+  "faqs": [
+    {
+      "q": "PDFはサーバーにアップロードされますか？",
+      "a": "いいえ。ファイルの読み込み、解析、再作成はブラウザ内のメモリで行います。PDFと選択したページが送信・保存されることはなく、タブを閉じると消去されます。"
+    },
+    {
+      "q": "パスワード付きのPDFからページを抽出できますか？",
+      "a": "暗号化またはパスワード保護されたPDFは、このツールでは直接抽出できません。先にPDFビューアでパスワードを解除してから、解除済みのコピーを読み込んでください。"
+    },
+    {
+      "q": "どのような範囲指定ができますか？",
+      "a": "カンマまたはセミコロンで区切ります。単独の番号（8）、昇順の範囲（3-5）、逆順の範囲（5-3、入力順を保持する場合）、キーワード all、odd、even、first、last が使えます。"
+    }
+  ],
+  "ui": {
+    "uploadLabel": "元のPDFファイル",
+    "dropHint": "PDFファイルをここにドロップするか、端末から選択してください。ファイルはブラウザの外に出ません。",
+    "chooseFile": "PDFファイルを選択",
+    "removeFile": "ファイルを削除",
+    "readingPdf": "PDFのページを読み込んでいます…",
+    "largeFileWarning": "このPDFは50 MBを超えています。処理はブラウザ内で行われ、メモリを多く使う場合があります。",
+    "pageRangeLabel": "抽出するページ",
+    "pageRangePlaceholder": "例: 1, 3-5, 8 または odd",
+    "quickSelectLabel": "クイック選択",
+    "quickAll": "すべて",
+    "quickOdd": "奇数",
+    "quickEven": "偶数",
+    "quickFirst": "最初のページ",
+    "quickLast": "最後のページ",
+    "preserveOrder": "入力した順序を保持する",
+    "removeDuplicates": "重複ページを除く",
+    "pageChipsLabel": "ページをクリックして選択を切り替え",
+    "chipCapNote": "全{total}ページのうち、最初の{limit}ページ分のボタンを表示しています。それ以降のページは上の入力欄で指定してください。",
+    "previewTitle": "抽出プレビュー",
+    "emptyState": "PDFを読み込むと総ページ数が表示され、ボタンや範囲でページを選んで新しいPDFをダウンロードできます。",
+    "statSourcePages": "元のページ数",
+    "statSelectedPages": "選択したページ数",
+    "compactRangeLabel": "まとめた範囲表記",
+    "outputOrderLabel": "出力するページの順序",
+    "outputFilenameLabel": "出力ファイル名",
+    "morePagesNote": "ほか{count}ページ",
+    "extractAndDownload": "抽出してPDFをダウンロード",
+    "extracting": "PDFを抽出しています…",
+    "extractedSuccess": "{count}ページを {filename} に抽出しました。",
+    "privacyNote": "PDFはブラウザ内で処理され、アップロードされることはありません。",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "有効な .pdf ファイルを選択してください。",
+    "errorEncrypted": "このPDFはパスワード保護または暗号化されています。PDFビューアで解除してからページを抽出してください。",
+    "errorCorrupt": "このPDFを読み込めませんでした。ファイルが破損しているか、対応していない可能性があります。",
+    "errorPdfFailed": "PDFの処理中に問題が発生しました。別のファイルでお試しください。",
+    "errorRangeEmpty": "ページ番号、範囲（3-5 など）、キーワード（all、odd、even）のいずれかを1つ以上入力してください。",
+    "errorRangeSyntax": "「{token}」付近の指定が正しくありません。番号、範囲（3-5）、キーワード（all、odd、even、first、last）を使ってください。",
+    "errorRangeStraySeparator": "余分なカンマまたはセミコロンを削除してください。空の項目があります。",
+    "errorRangeOutOfRange": "{page}ページは範囲外です。1から{total}までの値を入力してください。",
+    "errorRangeNoPages": "この指定に一致するページはPDFにありません。",
+    "errorRangeTooMany": "指定が出力ページ数の上限（{max}ページ）を超えています。",
+    "pageChipAria": "{page}ページ"
+  }
+}

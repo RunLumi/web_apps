@@ -396,3 +396,72 @@ test('every locale pack keeps title at 60 and description at 155 characters or f
     );
   }
 });
+
+test('parseSrt separates cues when the blank line between them is missing', () => {
+  const result = parseSrt(
+    '1\n00:00:01,000 --> 00:00:02,000\nHi\n2\n00:00:03,000 --> 00:00:04,000\nBye\n00:00:05,000 --> 00:00:06,000\nAgain',
+  );
+  assert.deepEqual(result.warnings, []);
+  assert.deepEqual(
+    result.cues.map((cue) => [cue.startMs, cue.text]),
+    [
+      [1000, 'Hi'],
+      [3000, 'Bye'],
+      [5000, 'Again'],
+    ],
+  );
+});
+
+test('parseSrt keeps a first cue that follows the WEBVTT header without a blank line', () => {
+  const result = parseSrt('WEBVTT\n00:01.000 --> 00:02.000\nHi');
+  assert.deepEqual(result.warnings, []);
+  assert.deepEqual(
+    result.cues.map((cue) => cue.text),
+    ['Hi'],
+  );
+});
+
+test('parseSrt still reports broken blocks and leaves NOTE comments and number dialogue alone', () => {
+  const orphan = parseSrt('orphan\nmore\n00:00:01,000 --> 00:00:02,000\nHi');
+  assert.deepEqual(
+    orphan.warnings.map((w) => w.code),
+    ['missing_timing'],
+  );
+  assert.equal(orphan.cues[0].text, 'Hi');
+
+  const note = parseSrt(
+    'WEBVTT\n\nNOTE old timing\nwas\n00:01.000 --> 00:02.000\n\n00:03.000 --> 00:04.000\n1984',
+  );
+  assert.deepEqual(note.warnings, []);
+  assert.deepEqual(
+    note.cues.map((cue) => cue.text),
+    ['1984'],
+  );
+});
+
+test('WebVTT-only tags and character references are converted for SRT export', () => {
+  const vtt =
+    'WEBVTT\n\n00:01.000 --> 00:02.000\n<v Ann><c.yellow>Tom &amp; <i.loud>Jerry</i></c> <00:01.500>&lt;3</v>\n\n00:03.000 --> 00:04.000\n<c>&nbsp;</c>';
+  const srt = mergeSubtitles(vtt, '', { format: 'srt' });
+  assert.equal(srt.output, '1\n00:00:01,000 --> 00:00:02,000\nTom & <i>Jerry</i> <3\n');
+
+  // WebVTT export keeps the markup, and SRT input is never rewritten.
+  assert.match(mergeSubtitles(vtt, '', { format: 'vtt' }).output, /<v Ann><c\.yellow>Tom &amp;/);
+  const plain = mergeSubtitles('', '1\n00:00:01,000 --> 00:00:02,000\nA &amp; <c>B</c>');
+  assert.equal(plain.cues[0].mergedText, 'A &amp; <c>B</c>');
+});
+
+test('timeline union handles long tracks quickly and keeps overlap counts', () => {
+  const track = (offset: number) =>
+    Array.from({ length: 20_000 }, (_, i) => {
+      const start = i * 3000 + offset;
+      return `${i + 1}\n${formatTimestamp(start, 'srt')} --> ${formatTimestamp(start + 2500, 'srt')}\nline ${i}`;
+    }).join('\n\n');
+  const started = performance.now();
+  const result = mergeSubtitles(track(0), track(200), { strategy: 'timeline' });
+  assert.ok(performance.now() - started < 2500, 'timeline union is too slow');
+  assert.equal(result.stats.mergedCount, 60_000);
+  assert.equal(result.stats.pairedCount, 20_000);
+  assert.equal(result.stats.unmatchedPrimaryCount, 0);
+  assert.equal(result.stats.unmatchedSecondaryCount, 0);
+});

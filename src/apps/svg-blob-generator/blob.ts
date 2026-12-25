@@ -100,12 +100,17 @@ export function mulberry32(seed: number): () => number {
   };
 }
 
+/** CJK input methods type full-width ASCII (U+FF01 to U+FF5E); read it as the ASCII it stands for. */
+function toHalfWidth(value: string): string {
+  return value.replace(/[\uff01-\uff5e]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+}
+
 export function isValidHex(value: string): boolean {
-  return HEX_PATTERN.test(value.trim());
+  return HEX_PATTERN.test(toHalfWidth(value).trim());
 }
 
 export function normalizeHex(value: string, fallback = DEFAULT_COLOR_1): string {
-  const trimmed = value.trim();
+  const trimmed = toHalfWidth(value).trim();
   if (!HEX_PATTERN.test(trimmed)) return fallback;
   if (trimmed.length === 4) {
     const r = trimmed[1];
@@ -117,7 +122,7 @@ export function normalizeHex(value: string, fallback = DEFAULT_COLOR_1): string 
 }
 
 export function parseSeedInput(raw: string): { ok: true; value: number } | { ok: false } {
-  const trimmed = raw.trim();
+  const trimmed = toHalfWidth(raw).trim();
   if (!/^\d+$/.test(trimmed)) return { ok: false };
   const parsed = Number(trimmed);
   if (!Number.isSafeInteger(parsed) || parsed < SEED_MIN || parsed > SEED_MAX) {

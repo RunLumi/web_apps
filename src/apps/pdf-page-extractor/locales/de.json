@@ -1,0 +1,73 @@
+{
+  "name": "PDF-Seiten extrahieren",
+  "title": "PDF-Seiten extrahieren – direkt im Browser, ohne Upload",
+  "summary": "Einzelne Seiten oder Bereiche aus einem PDF auswählen und direkt im Browser als neues PDF herunterladen.",
+  "description": "PDF-Seiten oder -Bereiche im Browser extrahieren, ohne Upload: ungerade, gerade, alle, umgekehrt, ohne Duplikate, auch per Klick auf Seiten.",
+  "keywords": "pdf seiten extrahieren pdf seiten trennen pdf teilen einzelne seiten speichern seitenbereich gerade ungerade privat",
+  "steps": [
+    "PDF-Datei auswählen oder hineinziehen, um sie im Browser zu öffnen und die Seitenzahl zu sehen.",
+    "Eine Auswahl wie 1, 3-5, 8 (oder odd, even, all) eingeben oder Seiten per Klick auf die Schaltflächen an- und abwählen.",
+    "Ausgabereihenfolge und Dateinamen prüfen, dann das neue PDF extrahieren und herunterladen."
+  ],
+  "example": "Bei einem 10-seitigen PDF namens report.pdf wählt die Eingabe 1, 3-5, 8 genau 5 Seiten aus (1, 3, 4, 5 und 8) und lädt report-pages-1-3-5-8.pdf herunter.",
+  "faqs": [
+    {
+      "q": "Wird mein PDF auf einen Server hochgeladen?",
+      "a": "Nein. Die Datei wird im Arbeitsspeicher Ihres Browsers gelesen, ausgewertet und neu zusammengesetzt. Ihr PDF und Ihre Seitenauswahl werden nie gesendet oder gespeichert und sind nach dem Schließen des Tabs gelöscht."
+    },
+    {
+      "q": "Kann ich Seiten aus einem passwortgeschützten PDF extrahieren?",
+      "a": "Verschlüsselte oder passwortgeschützte PDFs lassen sich mit diesem Werkzeug nicht direkt bearbeiten. Entfernen Sie zuerst das Passwort in Ihrem PDF-Programm und laden Sie dann die entsperrte Kopie."
+    },
+    {
+      "q": "Welche Schreibweise für Seitenbereiche wird unterstützt?",
+      "a": "Trennen Sie Angaben mit Kommas oder Semikolons. Möglich sind einzelne Zahlen (8), aufsteigende Bereiche (3-5), absteigende Bereiche (5-3, wenn die Reihenfolge erhalten bleibt) oder die Schlüsselwörter all, odd, even, first und last."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "PDF-Quelldatei",
+    "dropHint": "PDF hier ablegen oder vom Gerät auswählen. Die Datei verlässt Ihren Browser nicht.",
+    "chooseFile": "PDF-Datei auswählen",
+    "removeFile": "Datei entfernen",
+    "readingPdf": "PDF-Seiten werden gelesen…",
+    "largeFileWarning": "Dieses PDF ist größer als 50 MB. Die Verarbeitung bleibt im Browser und kann mehr Arbeitsspeicher benötigen.",
+    "pageRangeLabel": "Zu extrahierende Seiten",
+    "pageRangePlaceholder": "z. B. 1, 3-5, 8 oder odd",
+    "quickSelectLabel": "Schnellauswahl",
+    "quickAll": "Alle",
+    "quickOdd": "Ungerade",
+    "quickEven": "Gerade",
+    "quickFirst": "Erste Seite",
+    "quickLast": "Letzte Seite",
+    "preserveOrder": "Eingegebene Reihenfolge beibehalten",
+    "removeDuplicates": "Doppelte Seiten entfernen",
+    "pageChipsLabel": "Seiten zum An- oder Abwählen anklicken",
+    "chipCapNote": "Schaltflächen werden für die ersten {limit} von {total} Seiten angezeigt. Höhere Seiten bitte oben in das Eingabefeld eintragen.",
+    "previewTitle": "Vorschau der Extraktion",
+    "emptyState": "Öffnen Sie ein PDF, um die Seitenzahl zu sehen, Seiten per Schaltfläche oder Bereich zu wählen und ein neues PDF herunterzuladen.",
+    "statSourcePages": "Seiten im Original",
+    "statSelectedPages": "Ausgewählte Seiten",
+    "compactRangeLabel": "Bereich in Kurzform",
+    "outputOrderLabel": "Seitenreihenfolge in der Ausgabe",
+    "outputFilenameLabel": "Name der Ausgabedatei",
+    "morePagesNote": "+{count} weitere Seiten",
+    "extractAndDownload": "PDF extrahieren und herunterladen",
+    "extracting": "PDF wird extrahiert…",
+    "extractedSuccess": "{count} Seite(n) in {filename} extrahiert.",
+    "privacyNote": "Ihr PDF wird in Ihrem Browser verarbeitet und nie hochgeladen.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Bitte wählen Sie eine gültige .pdf-Datei.",
+    "errorEncrypted": "Dieses PDF ist passwortgeschützt oder verschlüsselt. Entsperren Sie es in einem PDF-Programm, bevor Sie Seiten extrahieren.",
+    "errorCorrupt": "Dieses PDF konnte nicht gelesen werden. Die Datei ist möglicherweise beschädigt oder wird nicht unterstützt.",
+    "errorPdfFailed": "Beim Verarbeiten des PDFs ist ein Fehler aufgetreten. Bitte versuchen Sie eine andere Datei.",
+    "errorRangeEmpty": "Geben Sie mindestens eine Seitenzahl, einen Bereich (z. B. 3-5) oder ein Schlüsselwort (all, odd, even) ein.",
+    "errorRangeSyntax": "Ungültige Auswahl bei „{token}“. Verwenden Sie Zahlen, Bereiche (3-5) oder Schlüsselwörter (all, odd, even, first, last).",
+    "errorRangeStraySeparator": "Entfernen Sie das überzählige Komma oder Semikolon: Ein Eintrag ist leer.",
+    "errorRangeOutOfRange": "Seite {page} liegt außerhalb des Bereichs. Geben Sie Werte von 1 bis {total} ein.",
+    "errorRangeNoPages": "Diese Auswahl trifft auf keine Seite Ihres PDFs zu.",
+    "errorRangeTooMany": "Die Auswahl überschreitet das Limit von {max} Ausgabeseiten.",
+    "pageChipAria": "Seite {page}"
+  }
+}

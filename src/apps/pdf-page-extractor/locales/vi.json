@@ -2,7 +2,7 @@
   "name": "Tách trang lẻ PDF",
   "title": "Tách trang lẻ từ PDF trực tuyến (Riêng tư trên trình duyệt)",
   "summary": "Chọn từng trang hoặc khoảng trang từ tệp PDF và tải xuống bản PDF mới ngay trên trình duyệt.",
-  "description": "Tách các trang lẻ hoặc khoảng trang từ tệp PDF trực tiếp trên trình duyệt mà không tải lên máy chủ. Hỗ trợ trang lẻ, chẵn, tất cả, đảo thứ tự, loại bỏ trùng lặp và chọn trang bằng nút bấm.",
+  "description": "Tách trang hoặc khoảng trang từ PDF trên trình duyệt, không tải tệp lên. Hỗ trợ trang lẻ, chẵn, tất cả, đảo thứ tự, bỏ trùng lặp và nút chọn trang.",
   "keywords": "tách trang pdf trích xuất trang pdf cắt pdf chọn khoảng trang pdf cục bộ riêng tư",
   "steps": [
     "Chọn hoặc kéo thả tệp PDF để đọc cục bộ trên trình duyệt và xem tổng số trang.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Tệp PDF của tôi có bị tải lên máy chủ không?",
-      "a": "Không. Toàn bộ quá trình đọc, tách và tạo lại tệp PDF diễn ra ngay trong bộ nhớ trình duyệt của bạn. Không có dữ liệu nào được gửi đi và mọi thứ sẽ xóa sạch khi đóng tab."
+      "a": "Không. Tệp PDF được đọc, tách và tạo lại ngay trong bộ nhớ trình duyệt của bạn. Tệp và lựa chọn trang không bao giờ được gửi đi hay lưu lại, và sẽ bị xóa khi bạn đóng tab."
     },
     {
       "q": "Có tách được trang từ tệp PDF có mật khẩu không?",
@@ -54,7 +54,7 @@
     "extractAndDownload": "Tách & tải PDF",
     "extracting": "Đang tách PDF…",
     "extractedSuccess": "Đã tách {count} trang thành tệp {filename}.",
-    "privacyNote": "Xử lý 100% cục bộ trên trình duyệt, không tải tệp lên mạng.",
+    "privacyNote": "Tệp PDF được xử lý trong trình duyệt và không bao giờ được tải lên.",
     "unitBytes": "B",
     "unitKb": "KB",
     "unitMb": "MB",
@@ -64,6 +64,7 @@
     "errorPdfFailed": "Đã xảy ra lỗi khi xử lý PDF. Vui lòng thử lại với tệp khác.",
     "errorRangeEmpty": "Hãy nhập ít nhất một số trang, khoảng trang (như 3-5) hoặc từ khóa (all, odd, even).",
     "errorRangeSyntax": "Cú pháp không hợp lệ tại \"{token}\". Hãy dùng số, khoảng (3-5) hoặc từ khóa (all, odd, even, first, last).",
+    "errorRangeStraySeparator": "Hãy xóa dấu phẩy hoặc chấm phẩy thừa: có một mục đang để trống.",
     "errorRangeOutOfRange": "Trang {page} nằm ngoài phạm vi. Vui lòng nhập từ 1 đến {total}.",
     "errorRangeNoPages": "Lựa chọn này không khớp với trang nào trong tệp PDF.",
     "errorRangeTooMany": "Số trang xuất ra vượt quá giới hạn {max} trang.",
