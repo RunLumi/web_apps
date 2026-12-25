@@ -395,6 +395,11 @@ export function validatePathPrefix(
   return { ok: true, path: normalized };
 }
 
+/** Which input of an extra route caused the error, so only that one is marked invalid. */
+export function extraRouteErrorInput(code: ValidationErrorCode): 'path' | 'upstream' {
+  return code.startsWith('extra-upstream-') ? 'upstream' : 'path';
+}
+
 function buildNginxLocationBlock(
   locationPath: string,
   upstreamUrl: string,

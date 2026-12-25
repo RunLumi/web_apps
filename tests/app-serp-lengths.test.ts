@@ -24,6 +24,10 @@ const APPS = [
   'lease-vs-buy-car',
   'reading-time-calculator',
   'hypergeometric-calculator',
+  'golden-hour-calculator',
+  'pdf-page-extractor',
+  'freelance-rate-calculator',
+  'reverse-proxy-config',
 ] as const;
 
 for (const slug of APPS) {

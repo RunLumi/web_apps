@@ -6,7 +6,7 @@
   "keywords": "calculadora hora dorada hora azul amanecer atardecer posición del sol azimut elevación mediodía solar planificar fotos luz",
   "steps": [
     "Elige una de las 7 ciudades predefinidas o escribe cualquier latitud (-90 a 90) y longitud (-180 a 180) en grados decimales.",
-    "Selecciona la fecha (AAAA-MM-DD) e ingresa la diferencia local con UTC en horas (-12 a +14); recuerda sumar +1 hora durante el horario de verano.",
+    "Selecciona la fecha (AAAA-MM-DD). Una ciudad predefinida fija la diferencia UTC de esa fecha; para coordenadas propias, ingresa la diferencia en horas (-12 a +14), con la +1 hora del horario de verano cuando corresponda.",
     "Revisa el gráfico de elevación solar, las franjas de hora dorada y hora azul, la cronología completa del crepúsculo y la tabla de azimut por hora; luego copia el resumen."
   ],
   "example": "Para Nueva York (40.7128° N, 74.0060° O) el 21/06/2026 con UTC-4 (EDT), el sol sale a las 05:25 y se pone a las 20:31, el día dura 15h 06m y el mediodía solar es a las 12:58 (altura de 72.72°, azimut 180° Sur). La hora azul de la mañana va de 04:52 a 05:05, la hora dorada de la mañana de 05:05 a 06:06, la hora dorada de la tarde de 19:49 a 20:51 y la hora azul de la tarde de 20:51 a 21:04.",
@@ -16,8 +16,8 @@
       "a": "La calculadora usa la convención fotográfica habitual basada en la altura del sol respecto al horizonte: la hora azul va de -6° a -4° (cielo frío y uniforme), la hora dorada de -4° a +6° (luz cálida, baja y direccional), y el amanecer y el atardecer se calculan a -0.833° para compensar la refracción atmosférica y el radio aparente del sol."
     },
     {
-      "q": "¿Por qué tengo que ingresar a mano la diferencia con UTC en lugar de detectar el huso horario automáticamente?",
-      "a": "Para que la herramienta nunca tenga que pedir tu ubicación ni consultar un huso horario, indicas directamente la diferencia numérica con UTC (por ejemplo, -4 para Nueva York en EDT, +7 para Ciudad Ho Chi Minh o +5.5 para la India). Las ciudades predefinidas cargan la diferencia estándar sin horario de verano, así que suma +1 hora cuando esté en vigor."
+      "q": "¿Por qué las coordenadas propias necesitan una diferencia UTC en lugar de un huso horario automático?",
+      "a": "Para que la herramienta nunca tenga que pedir tu ubicación, en tus propias coordenadas indicas la diferencia numérica con UTC (por ejemplo, -4 para Nueva York en EDT, +7 para Ciudad Ho Chi Minh o +5.5 para la India), incluido el horario de verano si está vigente. Las ciudades predefinidas la completan para la fecha elegida, con horario de verano, usando los datos de husos horarios de tu navegador."
     },
     {
       "q": "¿Cómo se tratan el día polar (sol de medianoche) y la noche polar?",
@@ -40,7 +40,7 @@
     "latitudeHint": "Norte positivo, sur negativo (-90 a 90)",
     "longitudeLabel": "Longitud (°)",
     "longitudeHint": "Este positivo, oeste negativo (-180 a 180)",
-    "dstNote": "Las ciudades predefinidas usan la diferencia UTC estándar, sin horario de verano. Suma +1 hora si tu fecha lo tiene. El cálculo se hace en tu navegador: no se pide tu ubicación y la fecha y las coordenadas no se envían ni se guardan.",
+    "dstNote": "Las ciudades predefinidas fijan la diferencia UTC de tu fecha, incluido el horario de verano. Para otras coordenadas, ingrésala tú. El cálculo se hace en tu navegador: no se pide tu ubicación y la fecha y las coordenadas no se envían ni se guardan.",
     "resultHeading": "Horario solar y franjas de luz",
     "statusPolarDay": "Día polar (sol de medianoche): el sol permanece sobre el horizonte todo el día.",
     "statusPolarNight": "Noche polar: el sol permanece bajo el horizonte todo el día.",

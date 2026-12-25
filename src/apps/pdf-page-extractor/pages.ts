@@ -309,6 +309,23 @@ function buildRangeSlug(rangeLabel: string): string {
   return slug;
 }
 
+const MAX_BASE_NAME_CHARS = 64;
+// Leaves room for "-pages-", a full range label and "-etc.pdf" within 255 bytes.
+const MAX_BASE_NAME_BYTES = 180;
+
+/** Caps the base name by characters and UTF-8 bytes without splitting a character. */
+function truncateBaseName(name: string): string {
+  const encoder = new TextEncoder();
+  let out = '';
+  let bytes = 0;
+  for (const char of Array.from(name).slice(0, MAX_BASE_NAME_CHARS)) {
+    bytes += encoder.encode(char).length;
+    if (bytes > MAX_BASE_NAME_BYTES) break;
+    out += char;
+  }
+  return out;
+}
+
 /**
  * Builds a filesystem-safe filename for the extracted PDF.
  * Example: ("report.pdf", "1-3, 5") -> "report-pages-1-3-5.pdf"
@@ -317,14 +334,13 @@ export function buildExtractedPdfFilename(originalName: string, rangeLabel: stri
   const leaf = originalName.split(/[\\/]/).pop() ?? '';
   const withoutExt = leaf.replace(/\.pdf$/i, '');
 
-  const cleanBase = withoutExt
-    .replace(/[^a-zA-Z0-9._-]+/g, '-')
+  const safeName = withoutExt
+    .replace(/[^\p{L}\p{M}\p{N}\u200C\u200D._-]+/gu, '-')
     .replace(/-+/g, '-')
-    .replace(/^[.-]+|[.-]+$/g, '')
-    .slice(0, 64)
-    .replace(/-+$/, '');
+    .replace(/^[.\u200C\u200D-]+|[.\u200C\u200D-]+$/g, '');
+  const cleanBase = truncateBaseName(safeName).replace(/-+$/, '');
 
-  const base = cleanBase || 'document';
+  const base = /[\p{L}\p{N}]/u.test(cleanBase) ? cleanBase : 'document';
 
   const cleanRange = buildRangeSlug(rangeLabel);
 

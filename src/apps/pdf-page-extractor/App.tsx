@@ -79,12 +79,20 @@ export default function App({ lang, ui }: AppProps) {
   const previewPagesSlice = selectedPages.slice(0, MAX_PREVIEW_ORDER_ITEMS);
   const hiddenPreviewCount = Math.max(0, selectedPages.length - previewPagesSlice.length);
 
+  // A file input fires no change event when the same file is picked twice.
+  function resetFileInput() {
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  }
+
   async function loadPdfFile(file: File) {
     setPdfError('');
     setSuccessMessage('');
 
     if (!isLikelyPdfFile(file)) {
       setPdfError(ui.errorNotPdf);
+      resetFileInput();
       return;
     }
 
@@ -105,6 +113,7 @@ export default function App({ lang, ui }: AppProps) {
       setPdfBytes(null);
       setTotalPages(0);
       setPdfError(mapPdfError(err, ui));
+      resetFileInput();
     } finally {
       setLoadingPdf(false);
     }
@@ -118,9 +127,7 @@ export default function App({ lang, ui }: AppProps) {
     setRangeInput('1');
     setPdfError('');
     setSuccessMessage('');
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
+    resetFileInput();
   }
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
@@ -143,6 +150,7 @@ export default function App({ lang, ui }: AppProps) {
   function handleDrop(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
     setDragging(false);
+    if (loadingPdf || extracting) return;
     const file = event.dataTransfer.files?.[0];
     if (file) {
       void loadPdfFile(file);

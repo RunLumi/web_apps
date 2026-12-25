@@ -190,7 +190,9 @@ export function transliterateText(text: string): string {
   return text
     .replace(TRANSLITERATE_PATTERN, (char) => TRANSLITERATE_MAP[char] ?? char)
     .normalize('NFD')
-    .replace(/\p{M}/gu, '');
+    // Japanese voiced and semi-voiced marks (U+3099, U+309A) belong to their kana, so they stay.
+    .replace(/(?![\u3099\u309a])\p{M}/gu, '')
+    .normalize('NFC');
 }
 
 function escapeRegExp(value: string): string {

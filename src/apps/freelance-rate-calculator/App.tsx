@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildRateCsv,
@@ -124,37 +124,40 @@ export default function App({ lang, ui, common }: AppProps) {
     });
 
   const csv = calc.ok
-    ? buildRateCsv(calc.data, {
-        metricCol: ui.csvMetricCol,
-        valueCol: ui.csvValueCol,
-        modeRow: ui.csvModeRow,
-        modeTargetToRate: ui.modeTargetToRate,
-        modeRateToIncome: ui.modeRateToIncome,
-        hourlyRateRow:
-          calc.data.mode === 'target-to-rate' ? ui.hourlyRateLabel : ui.rateUnitHourly,
-        dayRateRow: calc.data.mode === 'target-to-rate' ? ui.dayRateLabel : ui.rateUnitDay,
-        monthlyRetainerRow: ui.monthlyRetainerLabel,
-        annualGrossRow:
-          calc.data.mode === 'target-to-rate' ? ui.annualGrossLabel : ui.projectedGrossLabel,
-        annualNetRow: ui.annualNetLabel,
-        monthlyNetRow: ui.monthlyNetLabel,
-        annualTaxRow: ui.annualTaxLabel,
-        annualExpensesRow: ui.annualExpensesLabel,
-        annualBufferRow: ui.annualBufferLabel,
-        billableHoursRow: ui.billableHoursLabel,
-        billableDaysRow: ui.billableDaysLabel,
-        nonBillableHoursRow: ui.nonBillableHoursLabel,
-        salaryMultipleRow: ui.salaryMultipleLabel,
-        utilizationCol: ui.utilizationCol,
-        billableHoursCol: ui.billableHoursCol,
-        billableDaysCol: ui.billableDaysCol,
-        weeklyBillableCol: ui.weeklyBillableCol,
-        hourlyCol: ui.hourlyCol,
-        dayCol: ui.dayCol,
-        grossRevenueCol: ui.grossRevenueCol,
-        netTakeHomeCol: ui.netTakeHomeCol,
-        monthlyNetCol: ui.monthlyNetCol,
-      })
+    ? buildRateCsv(
+        calc.data,
+        {
+          metricCol: ui.csvMetricCol,
+          valueCol: ui.csvValueCol,
+          modeRow: ui.csvModeRow,
+          modeTargetToRate: ui.modeTargetToRate,
+          modeRateToIncome: ui.modeRateToIncome,
+          hourlyRateRow: calc.data.mode === 'target-to-rate' ? ui.hourlyRateLabel : ui.rateUnitHourly,
+          dayRateRow: calc.data.mode === 'target-to-rate' ? ui.dayRateLabel : ui.rateUnitDay,
+          monthlyRetainerRow: ui.monthlyRetainerLabel,
+          annualGrossRow:
+            calc.data.mode === 'target-to-rate' ? ui.annualGrossLabel : ui.projectedGrossLabel,
+          annualNetRow: ui.annualNetLabel,
+          monthlyNetRow: ui.monthlyNetLabel,
+          annualTaxRow: ui.annualTaxLabel,
+          annualExpensesRow: ui.annualExpensesLabel,
+          annualBufferRow: ui.annualBufferLabel,
+          billableHoursRow: ui.billableHoursLabel,
+          billableDaysRow: ui.billableDaysLabel,
+          nonBillableHoursRow: ui.nonBillableHoursLabel,
+          salaryMultipleRow: ui.salaryMultipleLabel,
+          utilizationCol: ui.utilizationCol,
+          billableHoursCol: ui.billableHoursCol,
+          billableDaysCol: ui.billableDaysCol,
+          weeklyBillableCol: ui.weeklyBillableCol,
+          hourlyCol: ui.hourlyCol,
+          dayCol: ui.dayCol,
+          grossRevenueCol: ui.grossRevenueCol,
+          netTakeHomeCol: ui.netTakeHomeCol,
+          monthlyNetCol: ui.monthlyNetCol,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   const breakdownTotal = calc.ok ? calc.data.annualGrossRevenue : 0;

@@ -1,8 +1,8 @@
 {
   "name": "Nginx & Caddy Reverse Proxy Config Generator",
-  "title": "Nginx & Caddy reverse proxy config generator (HTTPS, WebSocket, HSTS)",
+  "title": "Nginx & Caddy reverse proxy config generator",
   "summary": "Generate clean, injection-safe Nginx server blocks and Caddyfiles with HTTPS, WebSocket headers, security headers, compression, and www redirects.",
-  "description": "Build production-ready Nginx server blocks and Caddy v2 Caddyfiles directly in your browser. Configure TLS/Certbot or automatic HTTPS, HSTS, WebSocket upgrade headers, upload size limits, timeouts, gzip/zstd compression, extra upstream routes, rate-limiting snippets, and SPA fallback with strict input validation.",
+  "description": "Create Nginx server blocks and Caddy v2 Caddyfiles in your browser, with HTTPS or automatic TLS, HSTS, WebSocket headers, upload limits and timeouts.",
   "keywords": "nginx reverse proxy generator caddyfile generator nginx ssl config websocket upgrade headers hsts certbot devops config",
   "steps": [
     "Choose a preset (Node.js API, WebSocket App, Static + /api Proxy, or HTTPS Production) or enter your domain, upstream target, and optional path prefix.",
@@ -17,7 +17,7 @@
     },
     {
       "q": "Why are WebSocket upgrade headers needed in Nginx but not Caddy?",
-      "a": "Nginx uses HTTP/1.0 toward upstreams by default and strips hop-by-hop headers, so WebSocket connections fail unless you set proxy_http_version 1.1, Upgrade $http_upgrade, and Connection \"upgrade\". Caddy v2 supports WebSocket upgrades automatically inside reverse_proxy, so no extra upgrade directives are required."
+      "a": "Nginx sends requests to upstreams with the HTTP version set by proxy_http_version and strips hop-by-hop headers, so WebSocket connections fail unless you set proxy_http_version 1.1, Upgrade $http_upgrade, and Connection \"upgrade\". Caddy v2 supports WebSocket upgrades automatically inside reverse_proxy, so no extra upgrade directives are required."
     },
     {
       "q": "How do I validate and reload the generated config safely?",
@@ -70,7 +70,7 @@
     "redirectSummary": "Canonical redirect: {from} → {to}",
     "validateHintNginx": "Validate before reloading: sudo nginx -t && sudo systemctl reload nginx",
     "validateHintCaddy": "Validate before reloading: caddy validate --config Caddyfile && sudo systemctl reload caddy",
-    "privacyNote": "Runs 100% locally in your browser with strict input validation to block config and newline injection. Nothing is uploaded or stored.",
+    "privacyNote": "Runs 100% locally in your browser with strict input validation to block config and newline injection. What you type is never sent or stored.",
     "errDomainEmpty": "Enter a domain name such as app.example.com.",
     "errDomainInvalid": "Enter a valid hostname (e.g. app.example.com or localhost) without scheme, port, or path.",
     "errDomainInjection": "Domain contains forbidden characters (spaces, newlines, or config delimiters like ; { } $ quotes).",

@@ -259,3 +259,16 @@ describe('astral characters (two UTF-16 units each)', () => {
     }
   });
 });
+
+describe('kana and Hangul keep their letters', () => {
+  it('keeps Japanese voiced and semi-voiced kana whole', () => {
+    // NFD would split が into か plus a combining voiced mark; the mark must stay.
+    assert.equal(transliterateText('がっこう ぱん'), 'がっこう ぱん');
+    assert.equal(transliterateText('ゔ'), 'ゔ');
+  });
+
+  it('recomposes Hangul syllables and still strips Latin accents', () => {
+    assert.equal(transliterateText('한국어'), '한국어');
+    assert.equal(transliterateText('café'), 'cafe');
+  });
+});

@@ -6,7 +6,7 @@
   "keywords": "tính giờ vàng giờ xanh bình minh hoàng hôn vị trí mặt trời góc phương vị độ cao mặt trời chụp ảnh phong cảnh",
   "steps": [
     "Chọn nhanh một trong 7 thành phố mẫu hoặc tự nhập vĩ độ (-90 đến 90) và kinh độ (-180 đến 180) theo độ thập phân.",
-    "Chọn ngày cần tra cứu (YYYY-MM-DD) và nhập độ lệch múi giờ UTC (-12 đến +14). Nhớ cộng thêm 1 giờ nếu nơi đó đang áp dụng giờ mùa hè (DST).",
+    "Chọn ngày cần tra cứu (YYYY-MM-DD). Thành phố mẫu tự đặt độ lệch UTC cho ngày đó; với tọa độ riêng, hãy nhập độ lệch theo giờ (-12 đến +14), gồm cả +1 giờ nếu đang áp dụng giờ mùa hè (DST).",
     "Xem biểu đồ độ cao mặt trời, khung giờ vàng và giờ xanh, bảng các pha ánh sáng trong ngày cùng bảng góc phương vị từng giờ rồi sao chép bản tóm tắt."
   ],
   "example": "Tại New York (40.7128° B, 74.0060° T) vào ngày 2026-06-21 với múi giờ UTC-4 (EDT): mặt trời mọc lúc 05:25, lặn lúc 20:31, độ dài ngày 15h 06m, chính ngọ lúc 12:58 (cao độ 72,72°, phương vị 180° Nam). Giờ xanh sáng từ 04:52–05:05, giờ vàng sáng 05:05–06:06, giờ vàng chiều 19:49–20:51 và giờ xanh chiều 20:51–21:04.",
@@ -16,8 +16,8 @@
       "a": "Công cụ áp dụng quy ước nhiếp ảnh phổ biến dựa trên góc cao của mặt trời so với đường chân trời: giờ xanh nằm trong khoảng -6° đến -4° (bầu trời xanh dịu, ánh sáng đều), giờ vàng từ -4° đến +6° (ánh sáng ấm, bóng đổ mềm kéo dài), còn bình minh/hoàng hôn tính tại -0,833° để bù khúc xạ khí quyển và bán kính đĩa mặt trời."
     },
     {
-      "q": "Vì sao phải nhập độ lệch múi giờ UTC thay vì tự động đổi theo tên thành phố?",
-      "a": "Để công cụ không phải xin quyền định vị hay tra cứu múi giờ, bạn nhập trực tiếp độ lệch UTC (ví dụ +7 cho TP. Hồ Chí Minh, -4 cho New York mùa hè EDT, +5.5 cho Ấn Độ). Các nút thành phố mẫu dùng múi giờ chuẩn không tính DST, vì vậy hãy cộng thêm +1 giờ nếu đang trong mùa hè."
+      "q": "Vì sao tọa độ riêng cần độ lệch UTC thay vì tự động nhận múi giờ?",
+      "a": "Để công cụ không phải xin quyền định vị, với tọa độ riêng bạn nhập trực tiếp độ lệch UTC (ví dụ +7 cho TP. Hồ Chí Minh, -4 cho New York mùa hè EDT, +5.5 cho Ấn Độ), tính cả giờ mùa hè nếu đang áp dụng. Các nút thành phố mẫu tự điền độ lệch của ngày đã chọn, gồm cả DST, dựa trên dữ liệu múi giờ trong trình duyệt."
     },
     {
       "q": "Công cụ xử lý ngày vùng cực (mặt trời nửa đêm) và đêm vùng cực ra sao?",
@@ -40,7 +40,7 @@
     "latitudeHint": "Bắc dương, Nam âm (-90 đến 90)",
     "longitudeLabel": "Kinh độ (°)",
     "longitudeHint": "Đông dương, Tây âm (-180 đến 180)",
-    "dstNote": "Thành phố mẫu dùng múi giờ chuẩn không có giờ mùa hè (DST). Cộng thêm +1 giờ nếu ngày đã chọn đang áp dụng DST. Phép tính chạy trên trình duyệt: không xin quyền vị trí, ngày và tọa độ của bạn không được gửi đi hay lưu lại.",
+    "dstNote": "Thành phố mẫu đặt độ lệch UTC đúng với ngày đã chọn, gồm cả giờ mùa hè (DST). Với tọa độ khác, bạn tự nhập độ lệch. Phép tính chạy trên trình duyệt: không xin quyền vị trí, ngày và tọa độ của bạn không được gửi đi hay lưu lại.",
     "resultHeading": "Lịch mặt trời & khung giờ ánh sáng",
     "statusPolarDay": "Ngày vùng cực (mặt trời nửa đêm): mặt trời nằm trên đường chân trời suốt cả ngày.",
     "statusPolarNight": "Đêm vùng cực: mặt trời nằm dưới đường chân trời suốt cả ngày.",

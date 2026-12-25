@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type SolveMode = 'target-to-rate' | 'rate-to-income';
 export type RateUnit = 'hourly' | 'day';
 
@@ -209,7 +211,9 @@ function computeFromGross(
 ) {
   const subtotalBeforeBuffer = grossRevenue / (1 + profitBufferRate);
   const annualProfitBuffer = grossRevenue - subtotalBeforeBuffer;
-  const preTaxIncome = subtotalBeforeBuffer - annualExpenses;
+  const difference = subtotalBeforeBuffer - annualExpenses;
+  // Float noise at exact break-even must not read as a loss (or print "-0.00").
+  const preTaxIncome = Math.abs(difference) < 0.005 ? 0 : difference;
   const annualTaxReserve = preTaxIncome > 0 ? preTaxIncome * taxRate : 0;
   const annualNetTakeHome = preTaxIncome > 0 ? preTaxIncome - annualTaxReserve : preTaxIncome;
   return {
@@ -357,22 +361,24 @@ export function calculateFreelanceRate(
 /**
  * Escapes a single CSV field according to RFC-4180.
  */
-export function escapeCsvCell(value: string | number): string {
+export function escapeCsvCell(value: string | number, delimiter = ','): string {
   const str = String(value);
-  if (/[",\r\n]/.test(str)) {
+  if (str.includes(delimiter) || /["\r\n]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }
   return str;
 }
 
-function formatCsvNumber(value: number, decimals = 2): string {
-  return value.toFixed(decimals);
-}
-
 /**
  * Builds an RFC-4180 CSV containing the rate summary and utilization sensitivity matrix.
  */
-export function buildRateCsv(data: FreelanceRateOutput, labels: CsvLabels): string {
+export function buildRateCsv(
+  data: FreelanceRateOutput,
+  labels: CsvLabels,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
+  const formatCsvNumber = (value: number, decimals = 2) =>
+    value.toFixed(decimals).replace('.', layout.decimal);
   const rows: (string | number)[][] = [
     [labels.metricCol, labels.valueCol],
     [
@@ -417,5 +423,7 @@ export function buildRateCsv(data: FreelanceRateOutput, labels: CsvLabels): stri
     ]),
   ];
 
-  return rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+  return rows
+    .map((row) => row.map((cell) => escapeCsvCell(cell, layout.delimiter)).join(layout.delimiter))
+    .join('\r\n');
 }

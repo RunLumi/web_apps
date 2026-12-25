@@ -1,8 +1,8 @@
 {
   "name": "Máy tính giá freelance",
-  "title": "Máy tính giá ngày & giờ làm việc freelance kèm bảng hiệu suất",
+  "title": "Máy tính giá ngày & giờ làm việc freelance",
   "summary": "Tính mức giá tối thiểu theo giờ, theo ngày và gói retainer hàng tháng từ thu nhập ròng mong muốn—hoặc tính ngược thu nhập thực nhận từ mức giá đang báo theo từng tỷ lệ giờ tính phí.",
-  "description": "Công cụ định giá freelance miễn phí chạy trực tiếp trên trình duyệt. Tính sẵn dự phòng thuế tự doanh, chi phí vận hành, biên lợi nhuận, tuần nghỉ phép, giờ không tính phí, so sánh hiệu suất 50%–85% và xuất bảng CSV.",
+  "description": "Tính giá ngày và giá giờ freelance ngay trên trình duyệt: dự phòng thuế, chi phí vận hành, lợi nhuận, nghỉ phép, hiệu suất 50%–85% và xuất CSV.",
   "keywords": "may tinh gia freelance gia ngay gia gio billable hours bao gia tu van retainer thue tu doanh hieu suat",
   "steps": [
     "Chọn chế độ tính: từ thu nhập ròng mục tiêu để tìm mức giá tối thiểu, hoặc chuyển sang Giá → Thu nhập để kiểm tra mức giá giờ/ngày hiện tại mang lại bao nhiêu tiền thực nhận.",

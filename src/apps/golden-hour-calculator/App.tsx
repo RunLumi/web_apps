@@ -22,6 +22,7 @@ import {
   calculateSunDay,
   formatDecimal,
   formatUtcOffset,
+  presetUtcOffset,
   type CityPresetId,
   type EventRange,
   type FormattedEventTime,
@@ -95,6 +96,9 @@ export default function App({ lang, ui, common }: AppProps) {
   const [latInput, setLatInput] = useState(String(DEFAULT_LATITUDE));
   const [lonInput, setLonInput] = useState(String(DEFAULT_LONGITUDE));
   const [utcInput, setUtcInput] = useState(String(DEFAULT_UTC_OFFSET));
+
+  // The city whose clock the offset follows; typing over a field stops it.
+  const [zoneCity, setZoneCity] = useState<CityPresetId | null>('new-york');
 
   const parsedLat = parseStrictNumber(latInput);
   const parsedLon = parseStrictNumber(lonInput);
@@ -280,7 +284,8 @@ export default function App({ lang, ui, common }: AppProps) {
                 onClick={() => {
                   setLatInput(String(preset.latitude));
                   setLonInput(String(preset.longitude));
-                  setUtcInput(String(preset.utcOffset));
+                  setUtcInput(String(presetUtcOffset(preset, date)));
+                  setZoneCity(preset.id);
                 }}
               >
                 {ui[CITY_LABEL_KEY[preset.id]]}
@@ -296,7 +301,11 @@ export default function App({ lang, ui, common }: AppProps) {
               type="date"
               dir="ltr"
               value={date}
-              onChange={(e) => setDate(e.target.value)}
+              onChange={(e) => {
+                setDate(e.target.value);
+                const preset = CITY_PRESETS.find((p) => p.id === zoneCity);
+                if (preset) setUtcInput(String(presetUtcOffset(preset, e.target.value)));
+              }}
             />
           </label>
 
@@ -309,7 +318,10 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_UTC_OFFSET}
               step={0.25}
               value={utcInput}
-              onChange={(e) => setUtcInput(e.target.value)}
+              onChange={(e) => {
+                setUtcInput(e.target.value);
+                setZoneCity(null);
+              }}
             />
             <span className="meta">{ui.utcOffsetHint}</span>
           </label>
@@ -325,7 +337,10 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_LATITUDE}
               step={0.0001}
               value={latInput}
-              onChange={(e) => setLatInput(e.target.value)}
+              onChange={(e) => {
+                setLatInput(e.target.value);
+                setZoneCity(null);
+              }}
             />
             <span className="meta">{ui.latitudeHint}</span>
           </label>
@@ -339,7 +354,10 @@ export default function App({ lang, ui, common }: AppProps) {
               max={MAX_LONGITUDE}
               step={0.0001}
               value={lonInput}
-              onChange={(e) => setLonInput(e.target.value)}
+              onChange={(e) => {
+                setLonInput(e.target.value);
+                setZoneCity(null);
+              }}
             />
             <span className="meta">{ui.longitudeHint}</span>
           </label>
