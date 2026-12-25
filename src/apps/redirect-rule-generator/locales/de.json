@@ -1,0 +1,73 @@
+{
+  "name": "301-Weiterleitungsgenerator (.htaccess, Netlify, Cloudflare, Nginx)",
+  "title": "301-Weiterleitung erstellen: htaccess, Nginx, Netlify",
+  "summary": "Macht aus einer Liste umgezogener URLs fertige Weiterleitungskonfigurationen und prüft auf Schleifen, Ketten, Duplikate und unsichere Protokolle.",
+  "description": "Alte und neue URLs einfügen: 301-, 302-, 307-, 308- oder 410-Regeln für .htaccess, Nginx, Netlify, Cloudflare Pages, mit Schleifen- und Kettenprüfung.",
+  "keywords": "301 weiterleitung erstellen htaccess redirect generator netlify _redirects cloudflare pages nginx rewrite url umleitung website umzug seo",
+  "steps": [
+    "Wähle die Zielplattform: Cloudflare Pages, Netlify, Apache .htaccess oder Nginx.",
+    "Füge Paare aus alter und neuer URL als CSV, mit Tabulator, Leerzeichen oder Pfeil (->) getrennt ein und wähle dann den Standard-HTTP-Statuscode und die Plattformoptionen.",
+    "Prüfe gemeldete Weiterleitungsschleifen, Ketten, Duplikate oder unsichere Protokolle und kopiere die erzeugte Konfiguration oder lade die Plattformdatei herunter."
+  ],
+  "example": "Mit den Paaren /old-blog -> /blog und /about.html -> /about und dem Standardstatus 301 geben Cloudflare Pages und Netlify '/old-blog /blog 301' und '/about.html /about 301' aus; Apache .htaccess maskiert den Punkt für den regulären Ausdruck: 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]'; Nginx gibt 'location = /about.html { return 301 /about$is_args$args; }' aus. Fügst du außerdem /blog -> /news hinzu, warnt das Tool vor einer Weiterleitungskette: /old-blog → /blog → /news.",
+  "faqs": [
+    {
+      "q": "Wie wirken sich 301-, 302- und 308-Weiterleitungen auf SEO aus?",
+      "a": "301 (Moved Permanently) und 308 (Permanent Redirect) signalisieren Suchmaschinen, die Rankingsignale auf die neue URL zu übertragen; 308 behält die ursprüngliche HTTP-Methode (etwa POST) strikt bei, während 301 der seit Langem übliche Standard für den Umzug von GET-Seiten ist. Nutze 302 (Found) oder 307 (Temporary Redirect) nur für kurzfristige Verschiebungen, damit Suchmaschinen weiterhin die ursprüngliche URL indexieren."
+    },
+    {
+      "q": "Warum sollte man Weiterleitungsketten und -schleifen vermeiden?",
+      "a": "Ketten (/a → /b → /c) verursachen zusätzliche Netzwerkanfragen, verlangsamen das Laden, verschwenden Crawl-Budget und können Linkkraft kosten. Schleifen (/a → /b → /a oder /a → /a) lassen Browser und Crawler in einem Fehler hängen. Leite jede alte URL direkt auf ihr endgültiges Ziel weiter."
+    },
+    {
+      "q": "Wohin gehört die Datei _redirects bei Cloudflare Pages und Netlify?",
+      "a": "Speichere die heruntergeladene Datei _redirects (ohne Dateiendung) im Veröffentlichungs- oder Build-Ausgabeverzeichnis deiner Website, bei Astro, statischem Next.js-Export, Vite oder Hugo meist public/ oder static/, damit sie im Stammverzeichnis des Deployments landet. Die Regeln werden von oben nach unten ausgewertet, setze also konkrete Weiterleitungen vor Platzhalterregeln."
+    }
+  ],
+  "ui": {
+    "platformLabel": "Zielplattform",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "Weiterleitungspaare",
+    "clear": "Leeren",
+    "loadExample": "Beispiel laden",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "Unterstützt CSV, Tabulator, Leerzeichen oder Pfeil (->). Zeilen, die mit # beginnen, werden ignoriert. Am Ende jeder Zeile kann ein Statuscode stehen.",
+    "statusLabel": "Standard-HTTP-Status",
+    "status301": "301 — Dauerhaft verschoben",
+    "status302": "302 — Gefunden (temporär)",
+    "status307": "307 — Temporäre Weiterleitung",
+    "status308": "308 — Permanente Weiterleitung",
+    "status410": "410 — Entfernt (Gone)",
+    "optionTrailingSlash": "Mit und ohne abschließenden Schrägstrich abgleichen",
+    "optionPreserveQueryApache": "Query-Parameter beibehalten (QSA-Flag)",
+    "optionPreserveQueryNginx": "Query-Parameter beibehalten ($is_args$args)",
+    "optionForceHttps": "Snippet zum Erzwingen von HTTPS einfügen",
+    "optionNetlifyForce": "Weiterleitung mit ! erzwingen (überschreibt vorhandene Dateien)",
+    "outputHeading": "Erzeugte Regeln",
+    "statRules": "Aktive Regeln",
+    "statIssues": "Hinweise",
+    "issuesHeading": "Erkannte Probleme",
+    "colLine": "Zeile",
+    "colType": "Problem",
+    "colDetails": "Einzelheiten",
+    "noIssues": "Keine Schleifen, Ketten, Duplikate oder Syntaxfehler gefunden.",
+    "emptyPrompt": "Füge pro Zeile ein Weiterleitungspaar ein, um Regeln zu erzeugen.",
+    "cloudflare410Note": "Hinweis: _redirects von Cloudflare Pages unterstützt HTTP 410 Gone nicht nativ. 410-Einträge werden daher auskommentiert, mit dem Rat, eine Pages Function oder einen Worker zu verwenden.",
+    "issueLoop": "Weiterleitungsschleife (übersprungen)",
+    "issueChain": "Weiterleitungskette",
+    "issueDuplicate": "Doppelte Quelle (übersprungen)",
+    "issueUnsafeProtocol": "Unsicheres Protokoll blockiert",
+    "issueInvalidLine": "Ungültiges Format",
+    "issueInvalidSource": "Ungültiger Quellpfad",
+    "issueInvalidDestination": "Ungültige Ziel-URL",
+    "issueInvalidStatus": "Nicht unterstützter Statuscode",
+    "issueNewlineInjection": "Steuer- oder Zeilenumbruchzeichen blockiert",
+    "errorInputLimit": "Die Eingabe überschreitet das Limit (maximal 500.000 Zeichen).",
+    "errorTooManyRules": "Die Eingabe überschreitet das Limit (maximal 2.000 Weiterleitungszeilen).",
+    "errorInvalidStatus": "Der gewählte HTTP-Statuscode wird nicht unterstützt.",
+    "errorNewlineInjection": "Unsichere Zeilenumbrüche oder Nullzeichen in den Regeleingaben wurden abgewiesen."
+  }
+}

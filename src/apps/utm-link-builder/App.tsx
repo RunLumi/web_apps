@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
@@ -9,12 +9,14 @@ import {
   createPresetRows,
   DEFAULT_INPUT,
   DEFAULT_OPTIONS,
+  errorField,
   exportBulkCsv,
   UTM_KEYS,
   type BulkCampaignRow,
   type PresetId,
   type SpaceReplacement,
   type UtmErrorCode,
+  type UtmField,
   type UtmOptions,
   type UtmWarning,
 } from './utm';
@@ -100,6 +102,11 @@ export default function App({ lang, ui, common }: AppProps) {
     () => buildUtmUrl(currentInput, options),
     [currentInput, options],
   );
+
+  const errorId = useId();
+  const invalidField = result.ok ? null : errorField(result.error);
+  const invalidProps = (field: UtmField) =>
+    invalidField === field ? { 'aria-invalid': true, 'aria-describedby': errorId } : {};
 
   const csvOutput = useMemo(
     () => (rows.length > 0 ? exportBulkCsv(rows) : ''),
@@ -211,6 +218,7 @@ export default function App({ lang, ui, common }: AppProps) {
               dir="ltr"
               spellCheck={false}
               placeholder={ui.baseUrlPlaceholder}
+              {...invalidProps('baseUrl')}
               value={baseUrl}
               onChange={(e) => {
                 setBaseUrl(e.target.value);
@@ -237,6 +245,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 dir="ltr"
                 spellCheck={false}
                 placeholder={ui.sourcePlaceholder}
+                {...invalidProps('source')}
                 value={source}
                 onChange={(e) => setSource(e.target.value)}
               />
@@ -248,6 +257,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 dir="ltr"
                 spellCheck={false}
                 placeholder={ui.mediumPlaceholder}
+                {...invalidProps('medium')}
                 value={medium}
                 onChange={(e) => setMedium(e.target.value)}
               />
@@ -262,6 +272,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 dir="ltr"
                 spellCheck={false}
                 placeholder={ui.campaignPlaceholder}
+                {...invalidProps('campaign')}
                 value={campaign}
                 onChange={(e) => setCampaign(e.target.value)}
               />
@@ -340,7 +351,9 @@ export default function App({ lang, ui, common }: AppProps) {
 
           <div aria-live="polite" className="stack">
             {!result.ok ? (
-              <p role="alert">{errorText(result.error, ui)}</p>
+              <p id={errorId} role="alert">
+                {errorText(result.error, ui)}
+              </p>
             ) : (
               <>
                 <code className="output" dir="ltr">

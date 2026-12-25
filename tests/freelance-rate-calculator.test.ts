@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   buildRateCsv,
   calculateFreelanceRate,
   DEFAULT_INPUT,
   escapeCsvCell,
+  invalidField,
   switchRateUnit,
   type CsvLabels,
 } from '../src/apps/freelance-rate-calculator/rate.ts';
@@ -323,4 +325,39 @@ test('profit buffer is added on top of pre-tax pay and expenses, not taken from 
   if (!res.ok) return;
   const { preTaxIncome, annualExpenses, annualProfitBuffer } = res.data;
   assertClose(annualProfitBuffer, (preTaxIncome + annualExpenses) * 0.1, 0.001);
+});
+
+test('CSV leaves the salary multiple empty when there is no pre-tax income to compare', () => {
+  const res = calculateFreelanceRate({ ...DEFAULT_INPUT, mode: 'rate-to-income', inputRate: 2 });
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+  assert.ok(buildRateCsv(res.data, sampleCsvLabels).split('\r\n').includes('Salary multiple,'));
+});
+
+test('switching the rate unit does not convert with a day longer than 24 hours', () => {
+  assert.deepEqual(switchRateUnit('150', 'day', '80'), { rate: '150' });
+  assert.equal(switchRateUnit('10', 'day', '24').rate, '240');
+});
+
+test('invalidField names the input that caused the error', () => {
+  assert.equal(invalidField(DEFAULT_INPUT), null);
+  assert.equal(invalidField({ ...DEFAULT_INPUT, taxRatePct: 90 }), 'taxRatePct');
+  assert.equal(invalidField({ ...DEFAULT_INPUT, hoursPerWeek: Number.NaN }), 'hoursPerWeek');
+  assert.equal(invalidField({ ...DEFAULT_INPUT, mode: 'rate-to-income', inputRate: -1 }), 'inputRate');
+});
+
+test('every number input is marked invalid and pointed at the error message', () => {
+  const app = readFileSync(
+    new URL('../src/apps/freelance-rate-calculator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  const inputs = app.match(/<input\b[\s\S]*?\/>/g) ?? [];
+  assert.equal(inputs.length, 9);
+  for (const tag of inputs) {
+    const field = /value=\{form\.(\w+)\}/.exec(tag)?.[1];
+    assert.ok(tag.includes(`{...errorProps('${field}')}`), `${field} is not linked to the error`);
+  }
+  assert.match(app, /<p id=\{errorId\} role="alert">/);
+  assert.match(app, /'aria-invalid': invalid === field \|\| undefined/);
+  assert.match(app, /'aria-describedby': invalid === field \? errorId : undefined/);
 });

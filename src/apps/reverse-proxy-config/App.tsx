@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { IconDownload, IconPlus, IconTrash } from '@tabler/icons-react';
 import { Copy, Download } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
@@ -10,6 +10,7 @@ import {
   UPLOAD_SIZES,
   extraRouteErrorInput,
   generateProxyConfig,
+  inputErrorProps,
   type ExtraRoute,
   type PresetId,
   type ProxyConfigInput,
@@ -80,6 +81,7 @@ export default function App({ ui, common }: AppProps) {
   const [format, setFormat] = useState<ProxyFormat>('nginx');
   const [activePreset, setActivePreset] = useState<PresetId | null>(null);
   const nextRouteId = useRef(1);
+  const errorId = useId();
 
   const result = useMemo(() => generateProxyConfig(config, format), [config, format]);
 
@@ -164,7 +166,7 @@ export default function App({ ui, common }: AppProps) {
             spellCheck={false}
             placeholder={ui.domainPlaceholder}
             value={config.domain}
-            aria-invalid={!result.ok && result.error.field === 'domain'}
+            {...inputErrorProps(!result.ok && result.error.field === 'domain', errorId)}
             onChange={(e) => update('domain', e.target.value)}
           />
         </label>
@@ -179,7 +181,7 @@ export default function App({ ui, common }: AppProps) {
               spellCheck={false}
               placeholder={ui.upstreamPlaceholder}
               value={config.upstream}
-              aria-invalid={!result.ok && result.error.field === 'upstream'}
+              {...inputErrorProps(!result.ok && result.error.field === 'upstream', errorId)}
               onChange={(e) => update('upstream', e.target.value)}
             />
           </label>
@@ -192,7 +194,7 @@ export default function App({ ui, common }: AppProps) {
               spellCheck={false}
               placeholder={ui.pathPrefixPlaceholder}
               value={config.pathPrefix}
-              aria-invalid={!result.ok && result.error.field === 'pathPrefix'}
+              {...inputErrorProps(!result.ok && result.error.field === 'pathPrefix', errorId)}
               onChange={(e) => update('pathPrefix', e.target.value)}
             />
           </label>
@@ -343,7 +345,7 @@ export default function App({ ui, common }: AppProps) {
                           spellCheck={false}
                           placeholder={ui.routePathPlaceholder}
                           value={route.path}
-                          aria-invalid={invalidInput === 'path'}
+                          {...inputErrorProps(invalidInput === 'path', errorId)}
                           onChange={(e) => updateExtraRoute(route.id, 'path', e.target.value)}
                         />
                       </label>
@@ -356,7 +358,7 @@ export default function App({ ui, common }: AppProps) {
                           spellCheck={false}
                           placeholder={ui.routeUpstreamPlaceholder}
                           value={route.upstream}
-                          aria-invalid={invalidInput === 'upstream'}
+                          {...inputErrorProps(invalidInput === 'upstream', errorId)}
                           onChange={(e) => updateExtraRoute(route.id, 'upstream', e.target.value)}
                         />
                       </label>
@@ -409,7 +411,9 @@ export default function App({ ui, common }: AppProps) {
         </div>
 
         {!result.ok ? (
-          <p role="alert">{errorMessage}</p>
+          <p id={errorId} role="alert">
+            {errorMessage}
+          </p>
         ) : (
           <>
             <p className="meta">

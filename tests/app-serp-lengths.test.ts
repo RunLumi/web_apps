@@ -29,6 +29,8 @@ const APPS = [
   'freelance-rate-calculator',
   'reverse-proxy-config',
   'utm-link-builder',
+  'redirect-rule-generator',
+  'nether-portal-calculator',
 ] as const;
 
 for (const slug of APPS) {

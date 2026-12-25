@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { IconDownload } from '@tabler/icons-react';
 import { Copy } from '../../components/Controls';
 import { formatNumber } from '../../lib/i18n/format';
@@ -95,6 +95,9 @@ export default function App({ lang, ui, common }: AppProps) {
   const [preserveQuery, setPreserveQuery] = useState(true);
   const [wildcardTrailingSlash, setWildcardTrailingSlash] = useState(false);
 
+  const hintId = useId();
+  const problemId = useId();
+
   const response = useMemo(
     () =>
       generateRedirects(source, {
@@ -111,6 +114,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const data = response.ok ? response.data : null;
   const outputText = data?.output ?? '';
   const hasInput = source.trim().length > 0;
+  const hasErrors = !response.ok || response.data.errorCount > 0;
 
   return (
     <div className="split">
@@ -149,6 +153,8 @@ export default function App({ lang, ui, common }: AppProps) {
 
         <textarea
           aria-label={ui.inputHeading}
+          aria-invalid={hasErrors}
+          aria-describedby={hasErrors ? `${hintId} ${problemId}` : hintId}
           spellCheck={false}
           rows={9}
           dir="ltr"
@@ -156,7 +162,9 @@ export default function App({ lang, ui, common }: AppProps) {
           value={source}
           onChange={(e) => setSource(e.target.value)}
         />
-        <p className="meta">{ui.inputHint}</p>
+        <p id={hintId} className="meta">
+          {ui.inputHint}
+        </p>
 
         <div className="pair">
           <label>
@@ -230,7 +238,9 @@ export default function App({ lang, ui, common }: AppProps) {
         </div>
 
         {!response.ok ? (
-          <p role="alert">{getErrorMessage(ui, response.error)}</p>
+          <p id={problemId} role="alert">
+            {getErrorMessage(ui, response.error)}
+          </p>
         ) : data && (hasInput || outputText) ? (
           <>
             <div className="pair">
@@ -245,7 +255,7 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
 
             {data.issues.length > 0 ? (
-              <div className="stack" role="alert">
+              <div id={problemId} className="stack" role="alert">
                 <h3>{ui.issuesHeading}</h3>
                 <div className="table-scroll">
                   <table>

@@ -116,7 +116,8 @@ export function switchRateUnit(
 ): { rate: string; swap?: RateSwap } {
   const value = rate.trim() === '' ? Number.NaN : Number(rate);
   const hours = Number(hoursPerDay);
-  if (!Number.isFinite(value) || !Number.isFinite(hours) || hours <= 0) return { rate };
+  const usableDay = hours > LIMITS.minHoursPerDayExclusive && hours <= LIMITS.maxHoursPerDay;
+  if (!Number.isFinite(value) || !usableDay) return { rate };
 
   const unit: RateUnit = nextUnit === 'day' ? 'hourly' : 'day';
   const restores = last?.unit === nextUnit && last.to === rate && last.hoursPerDay === hoursPerDay;
@@ -224,6 +225,32 @@ function validateInput(input: FreelanceRateInput): RateError | null {
   }
 
   return null;
+}
+
+const ERROR_FIELDS = {
+  targetNetRange: 'targetNetIncome',
+  inputRateRange: 'inputRate',
+  expensesRange: 'annualExpenses',
+  taxRateRange: 'taxRatePct',
+  profitBufferRange: 'profitBufferPct',
+  workingWeeksRange: 'workingWeeks',
+  hoursPerWeekRange: 'hoursPerWeek',
+  billablePctRange: 'billablePct',
+  hoursPerDayRange: 'hoursPerDay',
+} as const;
+
+type ErrorField = (typeof ERROR_FIELDS)[keyof typeof ERROR_FIELDS];
+
+/** Names the input behind the current error, so the page can mark it. */
+export function invalidField(input: FreelanceRateInput): ErrorField | null {
+  const error = validateInput(input);
+  if (error === null) return null;
+  if (error !== 'invalidNumber') return ERROR_FIELDS[error];
+  const unused = input.mode === 'target-to-rate' ? 'inputRate' : 'targetNetIncome';
+  const bad = Object.values(ERROR_FIELDS).find(
+    (field) => field !== unused && !Number.isFinite(input[field]),
+  );
+  return bad ?? null;
 }
 
 function computeFromGross(
@@ -420,7 +447,11 @@ export function buildRateCsv(
     [labels.billableHoursRow, formatCsvNumber(data.billableHoursPerYear, 1)],
     [labels.billableDaysRow, formatCsvNumber(data.billableDaysPerYear, 2)],
     [labels.nonBillableHoursRow, formatCsvNumber(data.nonBillableHoursPerYear, 1)],
-    [labels.salaryMultipleRow, formatCsvNumber(data.equivalentSalaryMultiple, 2)],
+    // 0 means there is no pre-tax income to compare with; the page hides the row then.
+    [
+      labels.salaryMultipleRow,
+      data.equivalentSalaryMultiple > 0 ? formatCsvNumber(data.equivalentSalaryMultiple, 2) : '',
+    ],
     [],
     [
       labels.utilizationCol,

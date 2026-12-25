@@ -136,6 +136,12 @@ function splitCsvLine(line: string): string[] {
   return fields;
 }
 
+// "/new 302" after a comma or tab is a destination followed by its status code.
+function splitTrailingStatus(parts: string[]): string[] {
+  const match = parts.length === 2 ? /^(\S+)\s+(\d{3})$/.exec(parts[1]) : null;
+  return match ? [parts[0], match[1], match[2]] : parts;
+}
+
 function splitTokens(rawLine: string): string[] {
   if (rawLine.includes('->') || rawLine.includes('→')) {
     const arrowParts = rawLine.split(/->|→/).map((part) => part.trim());
@@ -150,14 +156,16 @@ function splitTokens(rawLine: string): string[] {
   }
 
   if (rawLine.includes('\t')) {
-    return rawLine
-      .split('\t')
-      .map((part) => part.trim())
-      .filter((part, idx, arr) => part !== '' || idx < arr.length - 1);
+    return splitTrailingStatus(
+      rawLine
+        .split('\t')
+        .map((part) => part.trim())
+        .filter((part, idx, arr) => part !== '' || idx < arr.length - 1),
+    );
   }
 
   if (rawLine.includes(',')) {
-    return splitCsvLine(rawLine).filter(Boolean);
+    return splitTrailingStatus(splitCsvLine(rawLine).filter(Boolean));
   }
 
   return rawLine.split(/\s+/).filter(Boolean);
@@ -243,6 +251,11 @@ function sanitizeNginxDestination(dest: string, preserveQuery: boolean): string 
     preserveQuery && !dest.includes('?') ? '$is_args$args' : '';
   const full = `${dest}${suffix}`;
   return needsQuotes ? `"${full.replace(/"/g, '\\"')}"` : full;
+}
+
+// Nginx requires quotes around a URI or regex that contains braces or a semicolon.
+function quoteNginxPattern(value: string): string {
+  return /[;{}]/.test(value) ? `"${value.replace(/"/g, '\\"')}"` : value;
 }
 
 function formatHtaccess(rules: RedirectRule[], options: GenerateOptions): string {
@@ -334,7 +347,7 @@ function formatNginx(rules: RedirectRule[], options: GenerateOptions): string {
   for (const rule of rules) {
     if (options.wildcardTrailingSlash && rule.source !== '/') {
       const base = stripTrailingSlash(rule.source);
-      const pattern = `^${escapeRegex(base)}/?$`;
+      const pattern = quoteNginxPattern(`^${escapeRegex(base)}/?$`);
 
       if (rule.status === 410) {
         lines.push(`location ~ ${pattern} { return 410; }`);
@@ -355,12 +368,12 @@ function formatNginx(rules: RedirectRule[], options: GenerateOptions): string {
     }
 
     if (rule.status === 410) {
-      lines.push(`location = ${rule.source} { return 410; }`);
+      lines.push(`location = ${quoteNginxPattern(rule.source)} { return 410; }`);
       continue;
     }
 
     const dest = sanitizeNginxDestination(rule.destination, Boolean(options.preserveQuery));
-    lines.push(`location = ${rule.source} { return ${rule.status} ${dest}; }`);
+    lines.push(`location = ${quoteNginxPattern(rule.source)} { return ${rule.status} ${dest}; }`);
   }
 
   return lines.join('\n');

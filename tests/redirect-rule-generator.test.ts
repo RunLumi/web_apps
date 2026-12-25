@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   DEFAULT_SAMPLE,
@@ -319,4 +320,57 @@ test('expands trailing slash variants cleanly on Cloudflare without duplicates',
       '/docs/ /documentation 301',
     ].join('\n'),
   );
+});
+
+test('reads a status code written after a CSV or tab separated destination', () => {
+  const res = generateRedirects('/legacy\t/new 302\n/about.html, /about 308\n/a\t/b\t307', {
+    platform: 'cloudflare',
+    defaultStatus: 301,
+  });
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+
+  assert.deepEqual(res.data.issues, []);
+  assert.equal(res.data.output, '/legacy /new 302\n/about.html /about 308\n/a /b 307');
+});
+
+test('quotes Nginx location and rewrite patterns that contain braces or semicolons', () => {
+  const exact = generateRedirects('/a;b /new\n/c{d} 410', { platform: 'nginx', defaultStatus: 301 });
+  assert.equal(exact.ok, true);
+  if (!exact.ok) return;
+  assert.equal(
+    exact.data.output,
+    'location = "/a;b" { return 301 /new; }\nlocation = "/c{d}" { return 410; }',
+  );
+
+  const slash = generateRedirects('/a{b} /new\n/c;d /new 307\n/e{f} 410', {
+    platform: 'nginx',
+    defaultStatus: 301,
+    preserveQuery: true,
+    wildcardTrailingSlash: true,
+  });
+  assert.equal(slash.ok, true);
+  if (!slash.ok) return;
+  assert.equal(
+    slash.data.output,
+    [
+      'rewrite "^/a\\{b\\}/?$" /new permanent;',
+      'location ~ "^/c;d/?$" { return 307 /new$is_args$args; }',
+      'location ~ "^/e\\{f\\}/?$" { return 410; }',
+    ].join('\n'),
+  );
+});
+
+test('links the redirect pairs field to its hint and reported problems', () => {
+  const app = readFileSync(
+    new URL('../src/apps/redirect-rule-generator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  const textarea = app.match(/<textarea\b[\s\S]*?\/>/)?.[0] ?? '';
+
+  assert.match(textarea, /aria-invalid=\{hasErrors\}/);
+  assert.match(textarea, /aria-describedby=\{hasErrors \? `\$\{hintId\} \$\{problemId\}` : hintId\}/);
+  assert.match(app, /<p id=\{hintId\} className="meta">/);
+  assert.match(app, /<p id=\{problemId\} role="alert">/);
+  assert.match(app, /<div id=\{problemId\} className="stack" role="alert">/);
 });

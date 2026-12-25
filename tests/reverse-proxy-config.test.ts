@@ -5,6 +5,7 @@ import {
   MAX_EXTRA_ROUTES,
   PRESETS,
   extraRouteErrorInput,
+  inputErrorProps,
   generateProxyConfig,
   type ProxyConfigInput,
 } from '../src/apps/reverse-proxy-config/proxy.ts';
@@ -367,5 +368,38 @@ describe('reverse-proxy-config Caddy route matchers', () => {
     assert.ok(res.ok);
     assert.match(res.config, /@route_1 path \/api\/v2 \/api\/v2\/\*\n {4}handle @route_1 \{/);
     assert.match(res.config, /@route_2 path \/api \/api\/\*\n {4}handle @route_2 \{/);
+  });
+});
+
+describe('reverse-proxy-config rate-limit example', () => {
+  it('can be uncommented as a valid multi-line Caddyfile block', () => {
+    const res = generateProxyConfig(makeConfig({ rateLimit: true }), 'caddy');
+    assert.ok(res.ok);
+    assert.ok(
+      res.config.includes(
+        [
+          '# rate_limit {',
+          '#     zone app_limit {',
+          '#         key {remote_host}',
+          '#         events 10',
+          '#         window 1s',
+          '#     }',
+          '# }',
+        ].join('\n'),
+      ),
+    );
+  });
+});
+
+describe('reverse-proxy-config input error linking', () => {
+  it('describes only the invalid input with the error message', () => {
+    assert.deepEqual(inputErrorProps(true, 'err'), {
+      'aria-invalid': true,
+      'aria-describedby': 'err',
+    });
+    assert.deepEqual(inputErrorProps(false, 'err'), {
+      'aria-invalid': false,
+      'aria-describedby': undefined,
+    });
   });
 });

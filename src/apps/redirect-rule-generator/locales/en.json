@@ -1,8 +1,8 @@
 {
   "name": "301 Redirect Rule Generator (.htaccess, Netlify, Cloudflare, Nginx)",
-  "title": "Generate 301 redirect rules for .htaccess, Netlify, Cloudflare Pages, and Nginx",
+  "title": "301 Redirect Generator: htaccess, Nginx, Netlify, Cloudflare",
   "summary": "Convert bulk URL migration pairs into ready-to-deploy redirect configs with automatic loop, chain, duplicate, and unsafe-protocol checks.",
-  "description": "Paste old-to-new URL pairs once and export clean 301, 302, 307, 308, or 410 redirect rules for Cloudflare Pages, Netlify, Apache .htaccess, and Nginx — with instant loop, chain, and duplicate diagnostics.",
+  "description": "Paste old and new URL pairs to get 301, 302, 307, 308 or 410 redirect rules for .htaccess, Nginx, Netlify and Cloudflare Pages, with loop and chain checks.",
   "keywords": "301 redirect generator htaccess redirect rules netlify _redirects cloudflare pages nginx rewrite bulk redirect seo migration",
   "steps": [
     "Select your target hosting platform: Cloudflare Pages, Netlify, Apache .htaccess, or Nginx.",

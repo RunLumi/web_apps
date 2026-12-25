@@ -1,0 +1,73 @@
+{
+  "name": "301リダイレクト設定ジェネレーター（.htaccess・Netlify・Cloudflare・Nginx）",
+  "title": "301リダイレクト生成ツール｜htaccess・Nginx・Netlify",
+  "summary": "移行するURLの一覧から、そのまま配置できるリダイレクト設定を作成します。ループ、チェーン、重複、危険なプロトコルも自動でチェックします。",
+  "description": "旧URLと新URLの組を貼り付けるだけで、.htaccess・Nginx・Netlify・Cloudflare Pages向けの301、302、307、308、410リダイレクト記述を作成。ループやチェーンも確認できます。",
+  "keywords": "301リダイレクト 生成 htaccess 書き方 netlify _redirects cloudflare pages nginx rewrite URL転送 サイト移行 SEO",
+  "steps": [
+    "出力先のホスティング環境を、Cloudflare Pages、Netlify、Apache .htaccess、Nginxから選びます。",
+    "旧URLと新URLの組を、CSV、タブ区切り、スペース区切り、または矢印（->）で貼り付け、既定のHTTPステータスコードと環境ごとのオプションを選びます。",
+    "指摘されたリダイレクトのループ、チェーン、重複、危険なプロトコルを確認し、生成された設定をコピーするか、ファイルをダウンロードします。"
+  ],
+  "example": "既定のステータス301で /old-blog -> /blog と /about.html -> /about を入力すると、Cloudflare PagesとNetlifyは '/old-blog /blog 301' と '/about.html /about 301' を出力します。Apache .htaccessはドットを正規表現用にエスケープして 'RewriteRule ^about\\.html$ /about [R=301,L,QSA]' を、Nginxは 'location = /about.html { return 301 /about$is_args$args; }' を出力します。さらに /blog -> /news を加えると、リダイレクトチェーン /old-blog → /blog → /news を警告します。",
+  "faqs": [
+    {
+      "q": "301、302、308のリダイレクトはSEOにどう影響しますか？",
+      "a": "301（Moved Permanently）と308（Permanent Redirect）は、評価を新しいURLへ引き継ぐよう検索エンジンに伝えます。308は元のHTTPメソッド（POSTなど）を厳密に維持し、301はGETページの移転で長く使われてきた標準です。302（Found）や307（Temporary Redirect）は短期間の移動にだけ使うと、検索エンジンは元のURLをインデックスし続けます。"
+    },
+    {
+      "q": "リダイレクトチェーンやループを避けるべきなのはなぜですか？",
+      "a": "チェーン（/a → /b → /c）は通信の往復を増やして表示を遅くし、クロールバジェットを浪費し、リンク評価を失うおそれがあります。ループ（/a → /b → /a や /a → /a）は、ブラウザやクローラーをエラーから抜け出せなくします。旧URLは必ず最終的な移転先へ直接向けてください。"
+    },
+    {
+      "q": "Cloudflare PagesとNetlifyでは、_redirectsファイルをどこに置きますか？",
+      "a": "ダウンロードした_redirectsファイル（拡張子なし）を、サイトの公開（ビルド出力）ディレクトリに保存します。Astro、Next.jsの静的エクスポート、Vite、Hugoなどでは通常public/かstatic/に置くと、デプロイ後のルートに配置されます。ルールは上から順に評価されるため、個別のリダイレクトはワイルドカードのルールより前に書いてください。"
+    }
+  ],
+  "ui": {
+    "platformLabel": "出力先の環境",
+    "platformCloudflare": "Cloudflare",
+    "platformNetlify": "Netlify",
+    "platformHtaccess": "Apache .htaccess",
+    "platformNginx": "Nginx",
+    "inputHeading": "リダイレクトの組",
+    "clear": "クリア",
+    "loadExample": "例を読み込む",
+    "inputPlaceholder": "/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302",
+    "inputHint": "CSV、タブ、スペース、矢印（->）に対応します。#で始まる行は無視されます。各行の末尾にステータスコードを指定することもできます。",
+    "statusLabel": "既定のHTTPステータス",
+    "status301": "301 — 恒久的な移動",
+    "status302": "302 — 一時的な移動",
+    "status307": "307 — 一時的なリダイレクト",
+    "status308": "308 — 恒久的なリダイレクト",
+    "status410": "410 — 削除済み（Gone）",
+    "optionTrailingSlash": "末尾のスラッシュの有無どちらにも一致させる",
+    "optionPreserveQueryApache": "クエリ文字列を引き継ぐ（QSAフラグ）",
+    "optionPreserveQueryNginx": "クエリ文字列を引き継ぐ（$is_args$args）",
+    "optionForceHttps": "HTTPSを強制する記述を追加",
+    "optionNetlifyForce": "! を付けて強制リダイレクト（既存ファイルより優先）",
+    "outputHeading": "生成されたルール",
+    "statRules": "有効なルール数",
+    "statIssues": "指摘の件数",
+    "issuesHeading": "検出された問題",
+    "colLine": "行",
+    "colType": "種類",
+    "colDetails": "詳細",
+    "noIssues": "ループ、チェーン、重複、構文エラーは見つかりませんでした。",
+    "emptyPrompt": "1行に1組ずつ貼り付けると、ルールが生成されます。",
+    "cloudflare410Note": "注：Cloudflare Pagesの_redirectsはHTTP 410 Goneに標準対応していないため、410の行はコメントになります。Pages FunctionまたはWorkerを利用してください。",
+    "issueLoop": "リダイレクトループ（除外）",
+    "issueChain": "リダイレクトチェーン",
+    "issueDuplicate": "転送元の重複（除外）",
+    "issueUnsafeProtocol": "危険なプロトコルをブロック",
+    "issueInvalidLine": "形式が正しくありません",
+    "issueInvalidSource": "転送元パスが無効です",
+    "issueInvalidDestination": "転送先URLが無効です",
+    "issueInvalidStatus": "対応していないステータスコード",
+    "issueNewlineInjection": "制御文字・改行文字をブロック",
+    "errorInputLimit": "入力が上限を超えています（最大500,000文字）。",
+    "errorTooManyRules": "入力が上限を超えています（リダイレクトは最大2,000行）。",
+    "errorInvalidStatus": "選択したHTTPステータスコードには対応していません。",
+    "errorNewlineInjection": "安全でない改行文字またはヌル文字を含むルールは受け付けられません。"
+  }
+}
