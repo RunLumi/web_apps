@@ -55,6 +55,9 @@ export type StepBreakdown = {
   denominatorExact: string | null;
   denominatorDisplay: string | null;
   resultDisplay: string;
+  /** The numerator and denominator as exact integers, for locale-aware display. */
+  numeratorValue: bigint;
+  denominatorValue: bigint | null;
 };
 
 export type CombinatoricsResult = {
@@ -331,6 +334,8 @@ function buildCombinationSteps(
 
   return {
     formula: 'C(n, r) = n! / (r! × (n − r)!)',
+    numeratorValue: numerator,
+    denominatorValue: denominator,
     substituted: `C(${n}, ${r}) = ${n}! / (${r}! × ${diff}!)`,
     reducedExpression: k === 0 ? '1 / 1' : `(${numFactors}) / (${denFactors})`,
     numeratorExact: formatExactBigInt(numerator),
@@ -351,6 +356,8 @@ function buildPermutationSteps(
 
   return {
     formula: 'P(n, r) = n! / (n − r)!',
+    numeratorValue: result.raw,
+    denominatorValue: null,
     substituted: `P(${n}, ${r}) = ${n}! / ${diff}!`,
     reducedExpression: r === 0 ? '1' : factors,
     numeratorExact: result.exact,
@@ -369,6 +376,8 @@ function buildCombRepSteps(
   if (n === 0 && r === 0) {
     return {
       formula: 'C_rep(n, r) = C(n + r − 1, r)',
+      numeratorValue: 1n,
+      denominatorValue: null,
       substituted: 'C_rep(0, 0) = 1',
       reducedExpression: '1',
       numeratorExact: '1',
@@ -385,6 +394,8 @@ function buildCombRepSteps(
 
   return {
     formula: 'C_rep(n, r) = C(n + r − 1, r) = (n + r − 1)! / (r! × (n − 1)!)',
+    numeratorValue: numerator,
+    denominatorValue: denominator,
     substituted: `C_rep(${n}, ${r}) = C(${top}, ${r}) = ${top}! / (${r}! × ${n - 1}!)`,
     reducedExpression:
       k === 0
@@ -405,6 +416,8 @@ function buildPermRepSteps(
 ): StepBreakdown {
   return {
     formula: 'P_rep(n, r) = n^r',
+    numeratorValue: result.raw,
+    denominatorValue: null,
     substituted: `P_rep(${n}, ${r}) = ${n}^${r}`,
     reducedExpression: r === 0 ? '1' : formatRepeatedFactor(n, r),
     numeratorExact: result.exact,
@@ -454,4 +467,50 @@ export function calculateCombinatorics(n: number, r: number): Result<Combinatori
       },
     },
   };
+}
+
+/** The decimal separator of a locale's number format ('.' when unknown). */
+export function decimalSeparator(code: string): string {
+  try {
+    return (
+      new Intl.NumberFormat(code).formatToParts(1.5).find((part) => part.type === 'decimal')?.value ??
+      '.'
+    );
+  } catch {
+    return '.';
+  }
+}
+
+export type LocalizedValue = {
+  /** Exact integer with the locale's digit grouping. */
+  exact: string;
+  /** Exact integer, or scientific notation above 10^15, with the locale's decimal separator. */
+  display: string;
+  /** Odds as a percentage, with the locale's decimal separator. */
+  oddsPercent: string;
+};
+
+/**
+ * Shows a formatted count with the locale's digit grouping and decimal separator. The raw digits
+ * that Copy uses are not changed.
+ */
+export function localizeFormatted(formatted: FormattedBigInt, code: string): LocalizedValue {
+  let exact: string;
+  try {
+    exact = new Intl.NumberFormat(code).format(formatted.raw);
+  } catch {
+    exact = formatted.exact;
+  }
+  const decimal = decimalSeparator(code);
+  const swap = (text: string) => (decimal === '.' ? text : text.replace('.', decimal));
+  return {
+    exact,
+    display: formatted.scientific === null ? exact : swap(formatted.scientific),
+    oddsPercent: swap(formatted.oddsPercent),
+  };
+}
+
+/** The localized display of a plain integer, such as a step's numerator. */
+export function localizeBigInt(value: bigint, code: string): LocalizedValue {
+  return localizeFormatted(formatBigIntValue(value), code);
 }

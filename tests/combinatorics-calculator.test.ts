@@ -10,6 +10,8 @@ import {
   formatExactBigInt,
   formatReciprocalPercent,
   formatScientificBigInt,
+  localizeBigInt,
+  localizeFormatted,
   nCrBigInt,
   parseAndValidateInputs,
 } from '../src/apps/combinatorics-calculator/combinatorics.ts';
@@ -200,5 +202,45 @@ describe('combinatorics-calculator', () => {
     if (parsedGreater.ok) assert.fail('Expected error for r > n via parser');
     assert.equal(parsedGreater.error, 'r_greater_than_n');
     assert.equal(parsedGreater.field, 'r');
+  });
+});
+
+describe('locale digit grouping and decimal separators', () => {
+  it('groups digits the way each locale does', () => {
+    assert.equal(localizeBigInt(2_598_960n, 'en').exact, '2,598,960');
+    assert.equal(localizeBigInt(2_598_960n, 'de').exact, '2.598.960');
+    assert.equal(localizeBigInt(2_598_960n, 'ja').exact, '2,598,960');
+    assert.equal(localizeBigInt(1000n, 'es-ES').exact, '1000');
+    assert.equal(localizeBigInt(10_000n, 'es-ES').exact, '10.000');
+  });
+
+  it('uses the locale decimal separator in scientific notation', () => {
+    const big = localizeBigInt(1_234_567_890_123_456_789n, 'de');
+    assert.equal(big.display, '1,234568 × 10^18');
+    assert.equal(big.exact, '1.234.567.890.123.456.789');
+  });
+
+  it('uses the locale decimal separator in the odds percentage', () => {
+    const res = calculateCombinatorics(52, 5);
+    assert.ok(res.ok);
+    const en = localizeFormatted(res.value.combinations, 'en');
+    const de = localizeFormatted(res.value.combinations, 'de');
+    assert.equal(de.display, '2.598.960');
+    assert.equal(de.oddsPercent, en.oddsPercent.replace('.', ','));
+  });
+
+  it('keeps the plain digits that Copy uses', () => {
+    const res = calculateCombinatorics(52, 5);
+    assert.ok(res.ok);
+    assert.equal(res.value.combinations.raw.toString(), '2598960');
+  });
+
+  it('exposes the exact step values for localisation', () => {
+    const res = calculateCombinatorics(52, 5);
+    assert.ok(res.ok);
+    assert.equal(res.value.steps.combinations.numeratorValue, 311_875_200n);
+    assert.equal(res.value.steps.combinations.denominatorValue, 120n);
+    assert.equal(res.value.steps.permutations.numeratorValue, 311_875_200n);
+    assert.equal(res.value.steps.permutations.denominatorValue, null);
   });
 });

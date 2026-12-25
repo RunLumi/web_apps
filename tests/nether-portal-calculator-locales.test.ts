@@ -14,6 +14,7 @@ const ALLOWED_IDENTICAL = new Set<string>([
   'Nether (X, Y, Z)', // dimension name and coordinate labels
   'Portal', // the same word in Spanish and German
   'Name', // the same word in German
+  'Action', // the same word in French (fr ui.colAction)
 ]);
 
 type Pack = Record<string, unknown>;
@@ -51,7 +52,18 @@ const packs = files
 
 describe('nether-portal-calculator locale packs', () => {
   it('ships exactly the expected locale files', () => {
-    assert.deepEqual(files, ['de.json', 'en.json', 'es-419.json', 'es-es.json', 'ja.json', 'vi.json']);
+    assert.deepEqual(files, [
+      'de.json',
+      'en.json',
+      'es-419.json',
+      'es-es.json',
+      'fr.json',
+      'it.json',
+      'ja.json',
+      'pt-br.json',
+      'pt-pt.json',
+      'vi.json',
+    ]);
   });
 
   it('every pack has the same keys and array lengths as en.json', () => {

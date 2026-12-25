@@ -41,6 +41,8 @@ const APPS = [
   'scientific-notation-converter',
   'concrete-calculator',
   'business-days-calculator',
+  'expense-splitter',
+  'combinatorics-calculator',
 ] as const;
 
 for (const slug of APPS) {

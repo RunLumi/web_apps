@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildSettlementCsv,
@@ -209,21 +209,25 @@ export default function App({ lang, ui, common }: AppProps) {
     : '';
 
   const csvText = settlement.ok
-    ? buildSettlementCsv(settlement.data, {
-        sectionBalances: ui.csvSectionBalances,
-        sectionTransfers: ui.csvSectionTransfers,
-        sectionExpenses: ui.csvSectionExpenses,
-        person: ui.personCol,
-        totalPaid: ui.paidCol,
-        totalShare: ui.shareCol,
-        netBalance: ui.netBalanceCol,
-        from: ui.csvFromCol,
-        to: ui.csvToCol,
-        amount: ui.amountCol,
-        description: ui.descriptionCol,
-        paidBy: ui.paidByCol,
-        splitAmong: ui.splitAmongCol,
-      })
+    ? buildSettlementCsv(
+        settlement.data,
+        {
+          sectionBalances: ui.csvSectionBalances,
+          sectionTransfers: ui.csvSectionTransfers,
+          sectionExpenses: ui.csvSectionExpenses,
+          person: ui.personCol,
+          totalPaid: ui.paidCol,
+          totalShare: ui.shareCol,
+          netBalance: ui.netBalanceCol,
+          from: ui.csvFromCol,
+          to: ui.csvToCol,
+          amount: ui.amountCol,
+          description: ui.descriptionCol,
+          paidBy: ui.paidByCol,
+          splitAmong: ui.splitAmongCol,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   const formatSignedMoney = (cents: number, amount: number) => {

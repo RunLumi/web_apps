@@ -11,6 +11,7 @@ const ALLOWED_IDENTICAL = new Set<string>([
   'Netlify', // product name
   'Apache .htaccess', // product and file name
   'Nginx', // product name
+  'Diagnostics', // the same word in French (fr ui.statIssues)
   '/old-blog -> /blog\n/about.html, /about\n/legacy\t/new 302', // example input, paths only
 ]);
 
@@ -49,7 +50,7 @@ describe('redirect-rule-generator locale packs', () => {
   it('ships exactly the expected locale packs', () => {
     assert.deepEqual(
       packs.map(([id]) => id),
-      ['de', 'es-419', 'es-es', 'ja', 'vi'],
+      ['de', 'es-419', 'es-es', 'fr', 'it', 'ja', 'pt-br', 'pt-pt', 'vi'],
     );
   });
 
