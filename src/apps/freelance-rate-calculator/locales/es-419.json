@@ -37,7 +37,7 @@
     "inputDayRate": "Tu tarifa por día",
     "annualExpenses": "Gastos anuales del negocio",
     "taxRatePct": "Reserva para impuestos y seguridad social (%)",
-    "profitBufferPct": "Margen de ganancia o colchón (%)",
+    "profitBufferPct": "Colchón de ganancia sobre ingresos y gastos (%)",
     "billablePct": "Horas facturables (%)",
     "scheduleInputsTitle": "Calendario de trabajo",
     "workingWeeks": "Semanas de trabajo al año",

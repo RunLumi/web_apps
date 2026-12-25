@@ -176,8 +176,8 @@ describe('reverse-proxy-config generator', () => {
     if (caddy.ok) {
       assert.match(caddy.config, /max_size 100MB/);
       assert.match(caddy.config, /caddy-ratelimit/);
-      assert.match(caddy.config, /handle \/api\/\* \{/);
-      assert.match(caddy.config, /handle \/ws\/\* \{/);
+      assert.match(caddy.config, /@route_1 path \/api \/api\/\*/);
+      assert.match(caddy.config, /@route_2 path \/ws \/ws\/\*/);
       assert.match(caddy.config, /reverse_proxy http:\/\/\[::1\]:8081 \{/);
       assert.match(caddy.config, /try_files \{path\} \/index\.html/);
       assert.match(caddy.config, /file_server/);
@@ -324,5 +324,48 @@ describe('reverse-proxy-config generator', () => {
   it('does not claim that nothing is stored', () => {
     assert.doesNotMatch(en.ui.privacyNote, /nothing is (uploaded or )?stored/i);
     assert.match(en.ui.privacyNote, /what you type is never sent or stored/i);
+  });
+});
+
+describe('reverse-proxy-config upstream handling', () => {
+  it('sends SNI only to HTTPS upstreams in Nginx', () => {
+    const https = generateProxyConfig(
+      makeConfig({ upstream: 'https://backend.internal:8443' }),
+      'nginx',
+    );
+    assert.ok(https.ok);
+    assert.match(https.config, /proxy_ssl_server_name on;/);
+
+    const http = generateProxyConfig(DEFAULT_CONFIG, 'nginx');
+    assert.ok(http.ok);
+    assert.doesNotMatch(http.config, /proxy_ssl_server_name/);
+  });
+
+  it('accepts one trailing slash on an upstream and strips it', () => {
+    for (const upstream of ['http://127.0.0.1:3000/', 'localhost:8080/', 'http://[::1]:8081/']) {
+      const res = generateProxyConfig(makeConfig({ upstream }), 'nginx');
+      assert.ok(res.ok, upstream);
+      assert.equal(res.normalizedUpstream.endsWith('/'), false);
+      assert.match(res.config, /proxy_pass http:\/\/[^/]+;/);
+    }
+    for (const upstream of ['http://127.0.0.1:3000//', 'http:///', '/', 'localhost/api/']) {
+      const res = generateProxyConfig(makeConfig({ upstream }), 'nginx');
+      assert.equal(res.ok, false, upstream);
+    }
+  });
+});
+
+describe('reverse-proxy-config Caddy route matchers', () => {
+  it('matches both the exact path and its subtree, longest route first', () => {
+    const res = generateProxyConfig(
+      makeConfig({
+        pathPrefix: '/api',
+        extraRoutes: [{ id: '1', path: '/api/v2/', upstream: 'http://127.0.0.1:8080' }],
+      }),
+      'caddy',
+    );
+    assert.ok(res.ok);
+    assert.match(res.config, /@route_1 path \/api\/v2 \/api\/v2\/\*\n {4}handle @route_1 \{/);
+    assert.match(res.config, /@route_2 path \/api \/api\/\*\n {4}handle @route_2 \{/);
   });
 });

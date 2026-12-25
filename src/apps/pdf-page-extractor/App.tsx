@@ -3,6 +3,7 @@ import { IconDownload, IconFileTypePdf, IconTrash, IconUpload } from '@tabler/ic
 import { getLocale, type AppProps } from '../../lib/model';
 import {
   buildExtractedPdfFilename,
+  formatFileSize,
   formatPageRanges,
   formatRangeError,
   isLargePdfFile,
@@ -18,17 +19,6 @@ function formatTemplate(template: string, vars: Record<string, string | number>)
   return template.replace(/\{(\w+)\}/g, (match, key) =>
     Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : match,
   );
-}
-
-function formatFileSize(
-  bytes: number,
-  localeCode: string,
-  units: { b: string; kb: string; mb: string },
-): string {
-  const fmt = new Intl.NumberFormat(localeCode, { maximumFractionDigits: 1 });
-  if (bytes < 1024) return `${fmt.format(bytes)} ${units.b}`;
-  if (bytes < 1024 * 1024) return `${fmt.format(bytes / 1024)} ${units.kb}`;
-  return `${fmt.format(bytes / (1024 * 1024))} ${units.mb}`;
 }
 
 function isLikelyPdfFile(file: File): boolean {
@@ -298,6 +288,8 @@ export default function App({ lang, ui }: AppProps) {
                 type="text"
                 dir="ltr"
                 value={rangeInput}
+                aria-invalid={parseResult?.ok === false}
+                aria-describedby={parseResult?.ok === false ? 'page-range-error' : undefined}
                 placeholder={ui.pageRangePlaceholder}
                 autoComplete="off"
                 spellCheck={false}
@@ -441,7 +433,9 @@ export default function App({ lang, ui }: AppProps) {
             </div>
 
             {parseResult && !parseResult.ok && (
-              <p role="alert">{formatRangeError(parseResult.error, ui, totalPages)}</p>
+              <p id="page-range-error" role="alert">
+                {formatRangeError(parseResult.error, ui, totalPages)}
+              </p>
             )}
 
             {parseResult && parseResult.ok && (

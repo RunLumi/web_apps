@@ -102,6 +102,29 @@ export type CsvLabels = {
   monthlyNetCol: string;
 };
 
+export type RateSwap = { from: string; unit: RateUnit; to: string; hoursPerDay: string };
+
+/**
+ * Converts the entered rate when the hourly/day toggle changes. Switching straight back restores
+ * the typed value, so cent rounding does not drift (100/day at 3 h is 33.33/h, not 99.99/day).
+ */
+export function switchRateUnit(
+  rate: string,
+  nextUnit: RateUnit,
+  hoursPerDay: string,
+  last?: RateSwap,
+): { rate: string; swap?: RateSwap } {
+  const value = rate.trim() === '' ? Number.NaN : Number(rate);
+  const hours = Number(hoursPerDay);
+  if (!Number.isFinite(value) || !Number.isFinite(hours) || hours <= 0) return { rate };
+
+  const unit: RateUnit = nextUnit === 'day' ? 'hourly' : 'day';
+  const restores = last?.unit === nextUnit && last.to === rate && last.hoursPerDay === hoursPerDay;
+  const converted = nextUnit === 'day' ? value * hours : value / hours;
+  const next = restores ? last.from : String(Math.round(converted * 100) / 100);
+  return { rate: next, swap: { from: rate, unit, to: next, hoursPerDay } };
+}
+
 export const FULL_TIME_SALARIED_HOURS = 2080;
 export const UTILIZATION_LEVELS = [50, 60, 65, 75, 85] as const;
 

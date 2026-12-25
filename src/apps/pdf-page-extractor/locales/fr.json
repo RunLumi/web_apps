@@ -50,7 +50,7 @@
     "compactRangeLabel": "Plage condensée",
     "outputOrderLabel": "Ordre des pages en sortie",
     "outputFilenameLabel": "Nom du fichier de sortie",
-    "morePagesNote": "+{count} autres pages",
+    "morePagesNote": "+{count} de plus",
     "extractAndDownload": "Extraire et télécharger le PDF",
     "extracting": "Extraction du PDF…",
     "extractedSuccess": "{count} page(s) extraite(s) dans {filename}.",

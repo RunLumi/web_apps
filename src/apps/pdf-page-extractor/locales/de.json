@@ -50,7 +50,7 @@
     "compactRangeLabel": "Bereich in Kurzform",
     "outputOrderLabel": "Seitenreihenfolge in der Ausgabe",
     "outputFilenameLabel": "Name der Ausgabedatei",
-    "morePagesNote": "+{count} weitere Seiten",
+    "morePagesNote": "+{count} weitere",
     "extractAndDownload": "PDF extrahieren und herunterladen",
     "extracting": "PDF wird extrahiert…",
     "extractedSuccess": "{count} Seite(n) in {filename} extrahiert.",

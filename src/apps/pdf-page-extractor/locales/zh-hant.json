@@ -1,0 +1,73 @@
+{
+  "name": "擷取 PDF 頁面",
+  "title": "PDF 頁面擷取：在瀏覽器匯出指定頁（保護隱私）",
+  "summary": "從任何 PDF 挑選單頁或頁碼範圍，直接在瀏覽器下載新的 PDF。",
+  "description": "在瀏覽器中從 PDF 擷取指定頁面或頁碼範圍，不必上傳檔案。支援奇數頁、偶數頁、全部頁面、反向順序、移除重複頁，以及點按頁碼按鈕選取。",
+  "keywords": "擷取pdf頁面 pdf分割 pdf拆頁 頁碼範圍選取 奇數頁 偶數頁 線上pdf擷取工具",
+  "steps": [
+    "選擇或拖曳 PDF 檔案，在瀏覽器中本機開啟並查看總頁數。",
+    "輸入頁碼，例如 1, 3-5, 8（也可輸入 odd、even、all），或點按頁碼按鈕切換選取。",
+    "確認輸出順序與檔名預覽，再擷取並下載新的 PDF。"
+  ],
+  "example": "在名為 report.pdf 的 10 頁檔案輸入 1, 3-5, 8，會選取 5 頁（1、3、4、5、8），並下載 report-pages-1-3-5-8.pdf。",
+  "faqs": [
+    {
+      "q": "我的 PDF 會上傳到伺服器嗎？",
+      "a": "不會。檔案在瀏覽器記憶體中讀取、解析並重新產生。您的 PDF 與頁碼選取不會傳送或儲存，關閉分頁後即清除。"
+    },
+    {
+      "q": "可以從有密碼的 PDF 擷取頁面嗎？",
+      "a": "本工具無法直接處理加密或受密碼保護的 PDF。請先在 PDF 閱讀器中移除密碼，再用本工具開啟解鎖後的副本擷取頁面。"
+    },
+    {
+      "q": "支援哪些頁碼範圍寫法？",
+      "a": "以逗號或分號分隔各項。可輸入單一頁碼（8）、遞增範圍（3-5）、反向範圍（保留順序時用 5-3），或關鍵字 all、odd、even、first、last。"
+    }
+  ],
+  "ui": {
+    "uploadLabel": "來源 PDF 檔案",
+    "dropHint": "將 PDF 檔案拖曳到這裡，或從裝置選擇。檔案不會離開您的瀏覽器。",
+    "chooseFile": "選擇 PDF 檔案",
+    "removeFile": "移除檔案",
+    "readingPdf": "正在讀取 PDF 頁面…",
+    "largeFileWarning": "這個 PDF 超過 50 MB。處理仍在瀏覽器本機進行，可能占用較多記憶體。",
+    "pageRangeLabel": "要擷取的頁面",
+    "pageRangePlaceholder": "例如 1, 3-5, 8 或 odd",
+    "quickSelectLabel": "快速選取",
+    "quickAll": "全部",
+    "quickOdd": "奇數頁",
+    "quickEven": "偶數頁",
+    "quickFirst": "第一頁",
+    "quickLast": "最後一頁",
+    "preserveOrder": "保留輸入順序",
+    "removeDuplicates": "移除重複頁面",
+    "pageChipsLabel": "點按頁碼即可選取或取消",
+    "chipCapNote": "僅顯示前 {limit} 頁的按鈕（共 {total} 頁）。更後面的頁面請在上方欄位輸入。",
+    "previewTitle": "擷取預覽",
+    "emptyState": "開啟 PDF 檔案即可查看總頁數，用按鈕或頁碼範圍選頁，再下載擷取出的新 PDF。",
+    "statSourcePages": "原始頁數",
+    "statSelectedPages": "已選頁數",
+    "compactRangeLabel": "精簡範圍",
+    "outputOrderLabel": "輸出頁面順序",
+    "outputFilenameLabel": "輸出檔名",
+    "morePagesNote": "另有 +{count}",
+    "extractAndDownload": "擷取並下載 PDF",
+    "extracting": "正在擷取 PDF…",
+    "extractedSuccess": "已將 {count} 頁擷取到 {filename}。",
+    "privacyNote": "您的 PDF 在瀏覽器中處理，絕不上傳。",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "請選擇有效的 .pdf 檔案。",
+    "errorEncrypted": "這個 PDF 已加密或受密碼保護。請先在 PDF 閱讀器中解鎖，再擷取頁面。",
+    "errorCorrupt": "無法讀取這個 PDF。檔案可能已損毀或不受支援。",
+    "errorPdfFailed": "處理 PDF 時發生問題。請改用其他檔案再試一次。",
+    "errorRangeEmpty": "請至少輸入一個頁碼、範圍（如 3-5）或關鍵字（all、odd、even）。",
+    "errorRangeSyntax": "「{token}」附近的輸入無效。請使用頁碼、範圍（3-5）或關鍵字（all、odd、even、first、last）。",
+    "errorRangeStraySeparator": "有一個項目是空的，請刪除多餘的逗號或分號。",
+    "errorRangeOutOfRange": "第 {page} 頁超出範圍。請輸入 1 到 {total} 之間的值。",
+    "errorRangeNoPages": "您選取的內容在 PDF 中沒有任何對應頁面。",
+    "errorRangeTooMany": "所選頁數超過 {max} 頁的輸出上限。",
+    "pageChipAria": "第 {page} 頁"
+  }
+}

@@ -1,8 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  MAX_DATE,
+  MIN_DATE,
   calculateSunDay,
   formatDecimal,
+  formatRange,
+  formatUtcOffset,
+  parseIsoDate,
+  roundAzimuth,
   type SunInput,
 } from '../src/apps/golden-hour-calculator/sun.ts';
 
@@ -53,4 +59,42 @@ test('decimal numbers follow the page locale', () => {
   assert.equal(formatDecimal(72.72, 'ja'), '72.72');
   assert.equal(formatDecimal(180, 'de'), '180');
   assert.equal(formatDecimal(5, 'de', 2), '5,00');
+});
+
+test('a bearing that rounds up to a full turn reads as north', () => {
+  assert.equal(roundAzimuth(359.997, 2), 0);
+  assert.equal(roundAzimuth(359.96, 1), 0);
+  assert.equal(roundAzimuth(359.94, 1), 359.9);
+  assert.equal(roundAzimuth(180.004, 2), 180);
+  // Every value the calculator returns stays below 360, including southern noon (due north).
+  for (let longitude = -180; longitude <= 180; longitude += 1) {
+    const v = day({ date: '2026-06-21', latitude: -33.8688, longitude, utcOffsetHours: 0 });
+    assert.ok(v.solarNoonAzimuth >= 0 && v.solarNoonAzimuth < 360);
+  }
+});
+
+test('UTC offset labels never show 60 minutes or a negative zero', () => {
+  assert.equal(formatUtcOffset(5.999), 'UTC+6');
+  assert.equal(formatUtcOffset(-3.9999), 'UTC-4');
+  assert.equal(formatUtcOffset(-0.001), 'UTC+0');
+  assert.equal(formatUtcOffset(5.75), 'UTC+5:45');
+  assert.equal(formatUtcOffset(-9.5), 'UTC-9:30');
+});
+
+test('the date input bounds match what the calculator accepts', () => {
+  assert.equal(parseIsoDate(MIN_DATE).ok, true);
+  assert.equal(parseIsoDate(MAX_DATE).ok, true);
+  for (const date of ['1899-12-31', '2101-01-01']) {
+    assert.deepEqual(parseIsoDate(date), { ok: false, error: 'date_out_of_range' });
+  }
+});
+
+test('a window with one missing edge never prints a bare dash as a time', () => {
+  const ui = { notApplicable: '—', prevDaySuffix: '(-1d)', nextDaySuffix: '(+1d)' };
+  const v = day({ date: '2026-05-28', latitude: 67.5, longitude: 15, utcOffsetHours: 3 });
+  assert.equal(v.morningGoldenHour.start, null);
+  assert.equal(v.eveningGoldenHour.end, null);
+  assert.equal(formatRange(v.morningGoldenHour, ui), `→ ${v.morningGoldenHour.end?.time}`);
+  assert.equal(formatRange(v.eveningGoldenHour, ui), `${v.eveningGoldenHour.start?.time} →`);
+  assert.equal(formatRange({ start: null, end: null }, ui), '—');
 });

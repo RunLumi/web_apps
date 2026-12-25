@@ -91,6 +91,8 @@ export type SunCalcResult =
 
 export const MIN_YEAR = 1900;
 export const MAX_YEAR = 2100;
+export const MIN_DATE = `${MIN_YEAR}-01-01`;
+export const MAX_DATE = `${MAX_YEAR}-12-31`;
 export const MIN_LATITUDE = -90;
 export const MAX_LATITUDE = 90;
 export const MIN_LONGITUDE = -180;
@@ -331,12 +333,34 @@ export function formatDuration(totalMinutes: number): string {
 }
 
 export function formatUtcOffset(offset: number): string {
-  const sign = offset >= 0 ? '+' : '-';
-  const abs = Math.abs(offset);
-  const whole = Math.floor(abs);
-  const mins = Math.round((abs - whole) * 60);
+  // Round to whole minutes before splitting, so 5.999 prints as +6 and not +5:60.
+  const total = Math.round(Math.abs(offset) * 60);
+  const sign = offset >= 0 || total === 0 ? '+' : '-';
+  const whole = Math.floor(total / 60);
+  const mins = total % 60;
   if (mins === 0) return `UTC${sign}${whole}`;
   return `UTC${sign}${whole}:${String(mins).padStart(2, '0')}`;
+}
+
+export function formatEvent(event: FormattedEventTime | null, ui: Record<string, string>): string {
+  if (!event) return ui.notApplicable;
+  if (event.dayShift === -1) return `${event.time} ${ui.prevDaySuffix}`;
+  if (event.dayShift === 1) return `${event.time} ${ui.nextDaySuffix}`;
+  return event.time;
+}
+
+/** A window with only one edge shows that time with an arrow: "→ end" or "start →". */
+export function formatRange(range: EventRange, ui: Record<string, string>): string {
+  if (!range.start && !range.end) return ui.notApplicable;
+  if (!range.start) return `→ ${formatEvent(range.end, ui)}`;
+  if (!range.end) return `${formatEvent(range.start, ui)} →`;
+  return `${formatEvent(range.start, ui)} – ${formatEvent(range.end, ui)}`;
+}
+
+/** Rounds a compass bearing and keeps it in [0, 360), so due north never reads as 360°. */
+export function roundAzimuth(azimuth: number, digits: number): number {
+  const factor = 10 ** digits;
+  return (Math.round(azimuth * factor) % (360 * factor)) / factor;
 }
 
 /** Locale decimal mark for on-screen numbers; Latin digits, no grouping. */
@@ -544,7 +568,7 @@ export function calculateSunDay(input: SunInput): SunCalcResult {
       hour,
       time: `${String(hour).padStart(2, '0')}:00`,
       altitude: Math.round(pos.altitude * 100) / 100,
-      azimuth: Math.round(pos.azimuth * 100) / 100,
+      azimuth: roundAzimuth(pos.azimuth, 2),
     });
   }
 
@@ -560,7 +584,7 @@ export function calculateSunDay(input: SunInput): SunCalcResult {
       equationOfTimeNoon: Math.round(ephNoon.equationOfTime * 100) / 100,
       solarNoon,
       solarNoonAltitude: Math.round(noonPos.altitude * 100) / 100,
-      solarNoonAzimuth: Math.round(noonPos.azimuth * 100) / 100,
+      solarNoonAzimuth: roundAzimuth(noonPos.azimuth, 2),
       sunrise: crossingToEvent(sunriseOut),
       sunset: crossingToEvent(sunsetOut),
       dayLengthMinutes: Math.round(dayLengthMinutes),

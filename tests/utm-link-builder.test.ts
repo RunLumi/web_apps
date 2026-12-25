@@ -4,6 +4,7 @@ import {
   buildUtmUrl,
   CHANNEL_PRESETS,
   createBulkRow,
+  createPresetRows,
   DEFAULT_INPUT,
   DEFAULT_OPTIONS,
   escapeCsvField,
@@ -279,5 +280,65 @@ describe('utm-link-builder pure logic', () => {
       );
       assert.equal(res.ok, true, `Preset ${preset.id} should produce a valid URL`);
     }
+  });
+
+  it('keeps non-UTM query segments byte for byte', () => {
+    const res = buildUtmUrl({
+      ...DEFAULT_INPUT,
+      baseUrl: 'https://example.com/p?q=a%20b&flag&next=/x:y&UTM_Source=old&utm_source=older#top',
+    });
+    assert.equal(res.ok, true);
+    if (!res.ok) return;
+
+    assert.equal(
+      res.url,
+      'https://example.com/p?q=a%20b&flag&next=/x:y&utm_source=newsletter&utm_medium=email&utm_campaign=spring_launch#top',
+    );
+    assert.equal(res.preservedQueryCount, 3);
+    assert.equal(res.overwrittenUtmCount, 1);
+  });
+
+  it('warns about non-ASCII capitals when lowercase is off', () => {
+    const res = buildUtmUrl(
+      { ...DEFAULT_INPUT, campaign: 'Ưu_đãi' },
+      { lowercase: false, replaceSpacesWith: '-' },
+    );
+    assert.equal(res.ok, true);
+    if (res.ok) assert.ok(res.warnings.includes('MIXED_CASE_DISABLED'));
+  });
+
+  it('builds preset rows only for the destination the user gave', () => {
+    let id = 0;
+    const build = (url: string, existing = 0) =>
+      createPresetRows(
+        url,
+        DEFAULT_OPTIONS,
+        existing,
+        () => `r${++id}`,
+        (preset) => preset,
+      );
+
+    const ok = build('https://example.com/');
+    assert.equal(ok.error, null);
+    assert.equal(ok.rows.length, CHANNEL_PRESETS.length);
+    assert.ok(ok.rows.every((row) => row.taggedUrl.startsWith('https://example.com/?utm_source=')));
+
+    assert.deepEqual(build('   '), { rows: [], error: 'EMPTY_URL' });
+    assert.deepEqual(build('not a url'), { rows: [], error: 'INVALID_URL' });
+
+    const nearlyFull = build('https://example.com/', MAX_BULK_ROWS - 2);
+    assert.equal(nearlyFull.rows.length, 2);
+    assert.equal(nearlyFull.error, 'TOO_MANY_ROWS');
+  });
+
+  it('keeps a segment that starts with "?" instead of treating it as a UTM key', () => {
+    const res = buildUtmUrl({ ...DEFAULT_INPUT, baseUrl: 'https://example.com/?x=1&?utm_source=2' });
+    assert.equal(res.ok, true);
+    if (!res.ok) return;
+
+    assert.equal(
+      res.url,
+      'https://example.com/?x=1&?utm_source=2&utm_source=newsletter&utm_medium=email&utm_campaign=spring_launch',
+    );
   });
 });

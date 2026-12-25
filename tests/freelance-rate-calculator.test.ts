@@ -5,6 +5,7 @@ import {
   calculateFreelanceRate,
   DEFAULT_INPUT,
   escapeCsvCell,
+  switchRateUnit,
   type CsvLabels,
 } from '../src/apps/freelance-rate-calculator/rate.ts';
 import { csvLayoutFor } from '../src/lib/i18n/format.ts';
@@ -298,4 +299,28 @@ test('CSV uses semicolons and decimal commas for locales that expect them', () =
   assert.ok(lines.includes('Annual gross;146300,00'));
   assert.ok(lines.some((line) => line.startsWith('65%;1196,0;149,50;26,0;122,32;978,60')));
   assert.ok(buildRateCsv(res.data, sampleCsvLabels, csvLayoutFor('ja')).includes('146300.00'));
+});
+
+test('switching the rate unit converts, and switching straight back does not drift', () => {
+  const day = switchRateUnit('150', 'day', '8');
+  assert.equal(day.rate, '1200');
+  const hourly = switchRateUnit('100', 'hourly', '3');
+  assert.equal(hourly.rate, '33.33');
+  assert.equal(switchRateUnit(hourly.rate, 'day', '3', hourly.swap).rate, '100');
+  // An edited rate or changed day length is converted afresh.
+  assert.equal(switchRateUnit('40', 'day', '3', hourly.swap).rate, '120');
+  assert.equal(switchRateUnit(hourly.rate, 'day', '6', hourly.swap).rate, '199.98');
+});
+
+test('switching the rate unit leaves unusable input alone', () => {
+  assert.deepEqual(switchRateUnit('', 'day', '8'), { rate: '' });
+  assert.deepEqual(switchRateUnit('150', 'day', '0'), { rate: '150' });
+});
+
+test('profit buffer is added on top of pre-tax pay and expenses, not taken from revenue', () => {
+  const res = calculateFreelanceRate(DEFAULT_INPUT);
+  assert.equal(res.ok, true);
+  if (!res.ok) return;
+  const { preTaxIncome, annualExpenses, annualProfitBuffer } = res.data;
+  assertClose(annualProfitBuffer, (preTaxIncome + annualExpenses) * 0.1, 0.001);
 });

@@ -71,7 +71,7 @@ export async function extractPdfPages(
   }
 
   try {
-    const { PDFDocument } = await import('pdf-lib');
+    const { PDFDocument, PDFNull } = await import('pdf-lib');
     const srcDoc = await PDFDocument.load(bytes);
     const totalPages = srcDoc.getPageCount();
 
@@ -81,6 +81,13 @@ export async function extractPdfPages(
       }
       return page - 1;
     });
+
+    // Links and form fields can point at other pages, and copyPages follows every
+    // reference, which would carry unselected pages into the output. getPages() is
+    // cached, so clearing the references leaves the selected pages readable.
+    for (const page of srcDoc.getPages()) {
+      srcDoc.context.assign(page.ref, PDFNull);
+    }
 
     const outDoc = await PDFDocument.create();
     const copiedPages = await outDoc.copyPages(srcDoc, indices);

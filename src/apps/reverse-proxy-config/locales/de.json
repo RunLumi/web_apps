@@ -17,7 +17,7 @@
     },
     {
       "q": "Warum braucht Nginx WebSocket-Upgrade-Header, Caddy aber nicht?",
-      "a": "Nginx sendet Anfragen an Upstreams mit der HTTP-Version aus proxy_http_version und entfernt Hop-by-Hop-Header. WebSocket-Verbindungen scheitern deshalb, wenn Sie nicht proxy_http_version 1.1, Upgrade $http_upgrade und Connection \"upgrade\" setzen. Caddy v2 unterstützt WebSocket-Upgrades in reverse_proxy automatisch, zusätzliche Direktiven sind nicht nötig."
+      "a": "Nginx sendet Anfragen an Upstreams mit der HTTP-Version aus proxy_http_version und entfernt Hop-by-Hop-Header. WebSocket-Verbindungen brauchen deshalb in jeder Version Upgrade $http_upgrade und Connection \"upgrade\", bei nginx vor 1.29.7 außerdem proxy_http_version 1.1. Caddy v2 unterstützt WebSocket-Upgrades in reverse_proxy automatisch, zusätzliche Direktiven sind nicht nötig."
     },
     {
       "q": "Wie prüfe ich die erzeugte Konfiguration und lade sie sicher neu?",

@@ -1,13 +1,13 @@
 {
   "name": "Trình tạo liên kết chiến dịch UTM & xuất CSV hàng loạt",
-  "title": "Trình tạo liên kết UTM chuẩn GA4 kèm mẫu kênh và xuất CSV hàng loạt",
+  "title": "Tạo liên kết UTM cho GA4, có mẫu kênh và xuất CSV",
   "summary": "Tạo URL gắn thẻ UTM gọn sạch cho GA4 với tùy chọn chữ thường và thay khoảng trắng, giữ nguyên tham số truy vấn cùng #neo trang và xuất CSV chuẩn RFC-4180.",
-  "description": "Công cụ tạo liên kết chiến dịch UTM ngoại tuyến cho Google Analytics 4. Áp dụng mẫu kênh nhanh, chuẩn hóa chữ thường và dấu nối, bảo toàn query string cùng #fragment và xuất bảng CSV RFC-4180 ngay trên trình duyệt.",
+  "description": "Tạo liên kết chiến dịch UTM cho GA4: mẫu kênh nhanh, chuẩn hóa chữ thường và khoảng trắng, giữ tham số và #neo trang, xuất CSV RFC-4180 hàng loạt.",
   "keywords": "tao link utm cong cu utm ga4 gan the chien dich marketing xuat csv utm hang loat do luong nguon truy cap",
   "steps": [
     "Nhập URL đích bắt đầu bằng http:// hoặc https:// (các tham số sẵn có và #neo trang sẽ được giữ nguyên), hoặc chọn một mẫu kênh để điền nhanh.",
     "Điền 3 tham số GA4 bắt buộc (utm_source, utm_medium, utm_campaign) cùng các trường tùy chọn utm_id, utm_term, utm_content và chỉnh quy tắc làm sạch chữ thường, dấu thay khoảng trắng.",
-    "Sao chép ngay URL đã gắn thẻ, hoặc nhấn Thêm vào danh sách hàng loạt để gom nhiều biến thể rồi xuất thành tệp CSV chuẩn RFC-4180."
+    "Sao chép ngay URL đã gắn thẻ, hoặc nhấn “Thêm vào danh sách” để gom nhiều biến thể rồi xuất thành tệp CSV chuẩn RFC-4180."
   ],
   "example": "Với URL https://example.com/pricing?plan=pro#faq cùng source \"Newsletter\", medium \"Email\", campaign \"Spring Launch\" và content \"Hero CTA\" (bật chữ thường, thay khoảng trắng bằng \"-\"), kết quả là https://example.com/pricing?plan=pro&utm_source=newsletter&utm_medium=email&utm_campaign=spring-launch&utm_content=hero-cta#faq — plan=pro và #faq vẫn nguyên vẹn.",
   "faqs": [
@@ -17,7 +17,7 @@
     },
     {
       "q": "Vì sao không bao giờ được gắn UTM cho liên kết nội bộ?",
-      "a": "Khi khách bấm vào liên kết nội bộ có gắn UTM, GA4 sẽ ghi đè nguồn truy cập ban đầu và có thể tính thành phiên ghi nhận mới. Khi đó chính website của bạn bị báo cáo là nguồn giới thiệu thay vì quảng cáo, email hay kết quả tìm kiếm thật sự. Chỉ nên dùng UTM cho liên kết dẫn từ bên ngoài vào."
+      "a": "Gắn thẻ UTM cho liên kết nội bộ có thể làm thay đổi dữ liệu chiến dịch được báo cáo cho các lượt truy cập vào trang của bạn, khiến quảng cáo, email hay lượt tìm kiếm thật sự đưa khách đến có thể được ghi công ít hơn. Chỉ dùng thẻ UTM cho các liên kết từ bên ngoài trỏ vào."
     },
     {
       "q": "Công cụ xử lý các tham số truy vấn sẵn có và #hash như thế nào?",
@@ -73,7 +73,7 @@
     "bulkCountSuffix": "liên kết đã thêm",
     "loadSampleBatch": "Thêm cả 5 mẫu kênh",
     "clearBulk": "Xóa danh sách",
-    "bulkEmpty": "Chưa có liên kết nào trong hàng đợi. Hãy thêm liên kết hiện tại hoặc nạp cả 5 mẫu kênh để xuất tệp CSV chuẩn RFC-4180.",
+    "bulkEmpty": "Chưa có liên kết nào trong danh sách. Hãy thêm liên kết hiện tại hoặc nạp cả 5 mẫu kênh để xuất tệp CSV chuẩn RFC-4180.",
     "copyCsv": "Sao chép CSV",
     "colLabel": "Nhãn",
     "colSource": "Nguồn",

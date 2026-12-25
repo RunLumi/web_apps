@@ -37,7 +37,7 @@
     "inputDayRate": "Tu precio por jornada",
     "annualExpenses": "Gastos anuales de la actividad",
     "taxRatePct": "Reserva para impuestos y cotizaciones (%)",
-    "profitBufferPct": "Margen de beneficio o colchón (%)",
+    "profitBufferPct": "Colchón de beneficio sobre ingresos y gastos (%)",
     "billablePct": "Horas facturables (%)",
     "scheduleInputsTitle": "Calendario laboral",
     "workingWeeks": "Semanas de trabajo al año",
