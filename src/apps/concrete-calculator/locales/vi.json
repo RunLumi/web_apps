@@ -1,8 +1,8 @@
 {
   "name": "Tính khối lượng bê tông & số bao trộn sẵn",
-  "title": "Tính mét khối, cubic yard bê tông & số bao xi măng trộn sẵn cho sàn, cột, móng",
+  "title": "Tính bê tông: m³, yard khối và số bao cho sàn, móng",
   "summary": "Tính thể tích bê tông theo mét khối (m³), cubic yard và cubic feet, quy đổi số bao trộn sẵn 40 lb, 60 lb, 80 lb, 25 kg kèm tỷ lệ hao hụt.",
-  "description": "Ước tính nhanh thể tích bê tông tươi và số bao bê tông trộn sẵn cho sàn, sân, cột tròn, ống khuôn hoặc móng băng theo hệ mét (m / cm) và hệ Anh (ft / in). Có thanh chỉnh hao hụt, ước tính khối lượng khô và xuất bảng CSV.",
+  "description": "Ước tính thể tích và số bao bê tông trộn sẵn cho sàn, cột tròn, ống khuôn, móng theo hệ mét hoặc hệ Anh. Có hao hụt, khối lượng khô và xuất CSV.",
   "keywords": "tính bê tông mét khối bê tông tính số bao xi măng trộn sẵn sàn bê tông cột tròn móng băng cubic yard",
   "steps": [
     "Chọn dạng kết cấu cần đổ (Sàn / Sân, Cột tròn / Ống khuôn hoặc Móng băng / Bó vỉa) và chọn hệ đo lường Hệ Anh (ft / in) hoặc Hệ mét (m / cm).",

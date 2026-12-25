@@ -2,7 +2,7 @@
   "name": "Generatore di citazioni APA / MLA / Chicago",
   "title": "Generatore di citazioni APA, MLA, Chicago con export BibTeX",
   "summary": "Formatta siti web, libri e articoli di rivista in citazioni APA 7, MLA 9, Chicago 17 e BibTeX.",
-  "description": "Crea citazioni in locale in APA 7, MLA 9, Chicago 17 e BibTeX: fino a cinque autori, volume e DOI, citazione nel testo, copia o download della bibliografia.",
+  "description": "Crea citazioni in locale in APA 7, MLA 9, Chicago 17 e BibTeX: fino a cinque autori e DOI, anteprima nel testo, copia o download della bibliografia.",
   "keywords": "generatore di citazioni apa 7 mla 9 chicago 17 bibtex bibliografia riferimenti bibliografici formattazione",
   "steps": [
     "Scegli il tipo di fonte (sito web, libro o articolo di rivista) e inserisci fino a cinque autori con nome e cognome.",

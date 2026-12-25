@@ -1,8 +1,8 @@
 {
   "name": "Scientific Notation & Sig Figs Converter",
-  "title": "Scientific notation, E-notation, engineering notation & sig figs converter",
+  "title": "Scientific notation, E-notation & engineering converter",
   "summary": "Convert numbers between decimal, scientific, E-notation, and engineering formats with exact significant figure counting and rounding.",
-  "description": "Parse standard decimals, E-notation, or × 10^ expressions with exact string-based math, count significant figures accurately, round to 1–15 sig figs, and copy scientific or E-notation results.",
+  "description": "Parse decimals, E-notation, or × 10^ expressions exactly, count significant figures, round to 1–15 sig figs, and copy scientific or E-notation results.",
   "keywords": "scientific notation converter significant figures sig figs e notation engineering notation rounding order of magnitude",
   "steps": [
     "Enter any number in standard decimal form (0.00450), E-notation (6.022e23), or × 10^ format (4.5 × 10^-3), or pick a quick example.",

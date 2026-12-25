@@ -2,7 +2,7 @@
   "name": "Gewogen beslissingsmatrix",
   "title": "Gewogen beslissingsmatrix online: opties vergelijken",
   "summary": "Beoordeel opties op gewogen criteria, bekijk de rangschikking en deel je matrix via een link.",
-  "description": "Vergelijk tot 8 opties op 10 gewogen criteria in een snelle matrix met voor- en nadelen. Bereken de rangschikking, exporteer als CSV of deel een compacte link.",
+  "description": "Vergelijk tot 8 opties op 10 gewogen criteria in een snelle matrix met voor- en nadelen. Bereken de rangorde, exporteer als CSV of deel een compacte link.",
   "keywords": "gewogen beslissingsmatrix keuzematrix voordelen nadelen opties vergelijken criteria weging score rangschikking csv delen",
   "steps": [
     "Voeg tot 10 beslissingscriteria toe en geef elk een gewicht van 1 tot 10.",

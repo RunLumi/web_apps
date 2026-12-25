@@ -1,8 +1,8 @@
 {
   "name": "Calculadora de hormigón y sacos",
-  "title": "Calculadora de hormigón: m³ y sacos para soleras, pilares y zapatas",
+  "title": "Calculadora de hormigón: m³ y sacos para soleras y zapatas",
   "summary": "Calcula los metros cúbicos de hormigón y los sacos necesarios (25 kg, 40 lb, 60 lb y 80 lb), con un margen para mermas.",
-  "description": "¿Cuánto hormigón necesito? Calcula volumen y sacos de hormigón preparado para soleras, terrazas, pilares redondos, tubos de encofrado y zapatas corridas, en metros o en pies, con exportación CSV.",
+  "description": "Calcula volumen, sacos y peso seco para soleras, pilares redondos, tubos de encofrado y zapatas, en metros o pies. Añade merma y exporta a CSV.",
   "keywords": "calculadora de hormigón calcular hormigón m3 cuántos sacos de hormigón solera zapata corrida pilar encofrado cilíndrico sacos 25 kg hormigonera",
   "steps": [
     "Elige la forma (Solera / Terraza, Pilar redondo / Tubo de encofrado o Zapata / Bordillo) y cambia entre Métrico (m / cm) e Imperial (ft / in).",

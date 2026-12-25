@@ -1,8 +1,8 @@
 {
   "name": "Arbeitstage-Rechner",
-  "title": "Arbeitstage-Rechner: Werktage zwischen zwei Daten zählen oder addieren",
+  "title": "Arbeitstage-Rechner: Werktage zwischen zwei Daten zählen",
   "summary": "Zählen Sie Arbeitstage zwischen zwei Daten oder addieren und subtrahieren Sie Geschäftstage, ohne Wochenenden und Feiertage.",
-  "description": "Berechnen Sie Arbeits- und Geschäftstage zwischen zwei Kalenderdaten oder finden Sie ein Zieldatum, indem Sie Werktage addieren oder subtrahieren. Dazu gibt es eigene Wochenendvorlagen und den Ausschluss von Feiertagen.",
+  "description": "Arbeitstage zwischen zwei Daten berechnen oder ein Datum per Plus/Minus von Werktagen finden, mit eigenen Wochenendvorlagen und Feiertagsausschluss.",
   "keywords": "arbeitstage rechner geschäftstage werktage zählen zwischen zwei daten werktagszähler wochenende feiertage ausschließen tage addieren",
   "steps": [
     "Wählen Sie den Modus Zählen zwischen Daten oder Geschäftstage addieren / subtrahieren.",

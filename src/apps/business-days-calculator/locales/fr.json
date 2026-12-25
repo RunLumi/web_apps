@@ -2,7 +2,7 @@
   "name": "Calculateur de jours ouvrés",
   "title": "Calculateur de jours ouvrés et ouvrables entre deux dates",
   "summary": "Comptez les jours ouvrés entre deux dates, ou ajoutez et retirez des jours ouvrés, en excluant les week-ends et les jours fériés.",
-  "description": "Calculez les jours ouvrés et ouvrables entre deux dates du calendrier, ou trouvez une date cible en ajoutant ou en retirant des jours ouvrés, avec des préréglages de week-end personnalisés et l’exclusion des jours fériés.",
+  "description": "Calculez les jours ouvrés entre deux dates ou trouvez une date en ajoutant ou retirant des jours ouvrés, avec week-ends personnalisés, hors jours fériés.",
   "keywords": "calculateur jours ouvrés jours ouvrables entre deux dates compteur de jours ouvrés exclure week-ends jours fériés ajouter jours ouvrés",
   "steps": [
     "Choisissez le mode Compter entre des dates ou Ajouter / retirer des jours ouvrés.",

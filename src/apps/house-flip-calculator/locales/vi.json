@@ -1,8 +1,8 @@
 {
   "name": "Tính lợi nhuận lướt sóng nhà theo quy tắc 70%",
-  "title": "Tính giá mua tối đa (quy tắc 70%), chi phí sửa chữa & lợi nhuận lướt sóng nhà",
+  "title": "Tính lợi nhuận lướt sóng nhà: quy tắc 70% & giá mua tối đa",
   "summary": "Tính giá chào mua tối đa (MAO) theo quy tắc 70%, dự toán sửa chữa, chi phí vay, lợi nhuận ròng, Cash-on-Cash ROI và giá bán hòa vốn.",
-  "description": "Đánh giá thương vụ mua sửa bán lại bất động sản ngay trên trình duyệt. Kiểm tra quy tắc 70%, tính lãi vay ngắn hạn chỉ trả lãi, điểm phí vay, chi phí nắm giữ, vốn tự có cần chuẩn bị, ROI quy năm và xuất file CSV.",
+  "description": "Tính lãi lỗ mua sửa bán nhà: quy tắc 70%, vay ngắn hạn chỉ trả lãi, điểm phí vay, phí nắm giữ và sang tên, vốn cần có, ROI quy năm, xuất CSV.",
   "keywords": "lướt sóng nhà quy tắc 70 phần trăm mao mua sửa bán lại bất động sản roi chi phí sửa chữa giá hòa vốn arv",
   "steps": [
     "Nhập giá trị sau sửa chữa dự kiến (ARV), giá mua mục tiêu và ngân sách sửa chữa cải tạo.",

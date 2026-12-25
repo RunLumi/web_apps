@@ -1,8 +1,8 @@
 {
   "name": "Concrete bags & cubic yards calculator",
-  "title": "Concrete bags & cubic yards slab, column & footing calculator",
+  "title": "Concrete bags & cubic yards calculator for slabs & footings",
   "summary": "Calculate concrete volume in cubic yards, cubic feet, and cubic meters, plus 40 lb, 60 lb, 80 lb, and 25 kg bag counts with waste allowance.",
-  "description": "Estimate ready-mix concrete volume and pre-mixed bag counts for slabs, patios, round columns, sonotubes, and footings in imperial or metric units. Includes waste factor, dry mix weight, and CSV export.",
+  "description": "Estimate concrete volume and bags for slabs, round columns, sonotubes and footings in imperial or metric. Adds waste factor, dry mix weight and CSV export.",
   "keywords": "concrete calculator cubic yards concrete bags slab patio column sonotube footing volume ready mix 80 lb 60 lb 25 kg",
   "steps": [
     "Choose your project shape (Slab / Patio, Round Column / Sonotube, or Footing / Curb) and toggle between Imperial (ft / in) and Metric (m / cm) units.",

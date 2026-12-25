@@ -1,8 +1,8 @@
 {
   "name": "Trasporto accordi",
-  "title": "Trasporre gli accordi di un brano di semitoni, in su o in giù",
+  "title": "Trasporre gli accordi di un brano di semitoni, su o giù",
   "summary": "Cambia in pochi secondi la tonalità di testi con accordi per chitarra e pianoforte.",
-  "description": "Trasponi testi con accordi e formati ChordPro di semitoni, scegli diesis o bemolle, mantieni la spaziatura e ottieni subito il tasto consigliato per il capotasto.",
+  "description": "Trasponi testi con accordi e ChordPro di semitoni, scegli diesis o bemolle, mantieni la spaziatura e ottieni subito il tasto consigliato per il capotasto.",
   "keywords": "trasporre accordi trasporto accordi chitarra semitoni capotasto chordpro diesis bemolle cambio tonalità",
   "steps": [
     "Incolla nella casella di testo un foglio con accordi sopra le parole o un brano in formato ChordPro.",

@@ -2,7 +2,7 @@
   "name": "Matriz de decisão ponderada",
   "title": "Matriz de decisão ponderada: comparar opções online",
   "summary": "Avalie opções segundo critérios ponderados, veja a classificação e partilhe a matriz através de uma ligação.",
-  "description": "Compare até 8 opções em 10 critérios ponderados numa matriz rápida de prós e contras. Calcule a classificação, exporte para CSV ou partilhe uma ligação curta.",
+  "description": "Compare até 8 opções em 10 critérios ponderados numa matriz rápida de prós e contras. Veja a classificação, exporte para CSV ou partilhe uma ligação curta.",
   "keywords": "matriz de decisão ponderada prós e contras comparar opções critérios pesos pontuação classificação csv partilhar",
   "steps": [
     "Adicione até 10 critérios de decisão e atribua a cada um um peso de 1 a 10.",

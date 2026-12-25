@@ -1,8 +1,8 @@
 {
   "name": "llms.txt File Formatter",
-  "title": "Build and validate an llms.txt Markdown file for your website",
+  "title": "Build and validate an llms.txt Markdown file for your site",
   "summary": "Structure your site summary, docs, and optional links into a clean llms.txt file.",
-  "description": "Create, validate, or reformat a standard llms.txt Markdown index for AI crawlers and language models. Check URLs, keep Optional sections at the end, and download llms.txt locally.",
+  "description": "Create, validate or reformat an llms.txt Markdown index for AI crawlers and LLMs. Check URLs, keep Optional sections last, and download it locally.",
   "keywords": "llms.txt generator formatter markdown ai seo website index crawler documentation",
   "steps": [
     "Enter your site name, a short blockquote summary, and any helpful context for language models.",

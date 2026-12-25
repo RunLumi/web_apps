@@ -1,8 +1,8 @@
 {
   "name": "Matrice de décision pondérée",
-  "title": "Matrice de décision pondérée\u00a0: évaluez et comparez vos options",
+  "title": "Matrice de décision pondérée : comparez vos options",
   "summary": "Notez les options selon des critères pondérés, désignez la gagnante et partagez la matrice via un lien de partage.",
-  "description": "Comparez jusqu’à 8 options selon 10 critères pondérés dans une matrice rapide pour et contre. Obtenez un classement, exportez en CSV ou créez un lien de partage compact.",
+  "description": "Comparez jusqu’à 8 options selon 10 critères pondérés dans une matrice pour/contre rapide. Obtenez un classement, exportez en CSV, partagez un lien court.",
   "keywords": "matrice de décision pondérée pour contre notation classement comparaison csv partage",
   "steps": [
     "Ajoutez jusqu’à 10 critères de décision et attribuez à chacun un poids de 1 à 10.",

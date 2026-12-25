@@ -1,8 +1,8 @@
 {
   "name": "llms.txt-bestand opmaken",
-  "title": "llms.txt maken en valideren: Markdown-bestand voor je website",
+  "title": "llms.txt maken en valideren: Markdownbestand voor je site",
   "summary": "Zet je sitesamenvatting, documentatie en optionele links in een overzichtelijk llms.txt-bestand.",
-  "description": "Maak, valideer of herformatteer een llms.txt-index in Markdown voor AI-crawlers en taalmodellen. Check URL's, zet optionele secties achteraan en download lokaal.",
+  "description": "Maak, valideer of herformatteer een llms.txt-index in Markdown voor AI-crawlers en LLM's. Check URL's, zet optionele secties achteraan en download lokaal.",
   "keywords": "llms.txt generator llms.txt maken llms.txt valideren markdown ai seo website index crawler documentatie",
   "steps": [
     "Vul je sitenaam in, een korte samenvatting als blockquote en eventueel nuttige context voor taalmodellen.",

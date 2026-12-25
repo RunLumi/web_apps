@@ -2,7 +2,7 @@
   "name": "Rimuovi righe duplicate e ordina elenco",
   "title": "Rimuovi righe duplicate e ordina elenchi nel browser",
   "summary": "Elimina i duplicati, rimuovi gli spazi, scarta le righe vuote e ordina gli elenchi in ordine alfabetico, numerico o per lunghezza.",
-  "description": "Pulisci elenchi di testo: rimuovi righe duplicate, spazi superflui e voci vuote, conta le ripetizioni e ordina alfabeticamente, numericamente o per lunghezza.",
+  "description": "Pulisci elenchi di testo: rimuovi righe duplicate, spazi superflui e voci vuote, conta le ripetizioni e ordina dalla A alla Z, per numero o lunghezza.",
   "keywords": "rimuovere righe duplicate ordinare elenco ordine alfabetico deduplicare testo pulizia testo righe uniche ordinamento numerico",
   "steps": [
     "Incolla o digita un elenco di righe (fino a 1.000.000 di caratteri o 100.000 righe).",

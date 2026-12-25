@@ -1,8 +1,8 @@
 {
   "name": "Calculadora de fracciones",
-  "title": "Calculadora de fracciones online: simplificar y pasar a número mixto",
+  "title": "Calculadora de fracciones: simplificar y pasar a mixto",
   "summary": "Simplifica fracciones, pásalas a número mixto y opera con ellas sin errores de redondeo.",
-  "description": "Calculadora de fracciones para sumar, restar, multiplicar y dividir. Simplifica hasta la fracción irreducible, pasa de impropia a número mixto y muestra el decimal y el porcentaje paso a paso.",
+  "description": "Simplifica hasta la fracción irreducible, pasa de impropia a mixto y viceversa, da decimal y porcentaje, y suma, resta, multiplica o divide sin redondeo.",
   "keywords": "calculadora de fracciones simplificar fracciones fracción irreducible número mixto fracción impropia suma de fracciones mcd mcm paso a paso",
   "steps": [
     "Elige «Simplificar y convertir» o «Sumar / Restar / Multiplicar / Dividir».",

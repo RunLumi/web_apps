@@ -1,8 +1,8 @@
 {
   "name": "Fraction Simplifier & Calculator",
-  "title": "Fraction simplifier, mixed-number converter & exact calculator",
+  "title": "Fraction simplifier, mixed-number converter & calculator",
   "summary": "Reduce fractions by GCD, convert mixed numbers, and compute exact arithmetic.",
-  "description": "Simplify fractions to lowest terms, convert between improper fractions and mixed numbers, view decimal and percentage values, and add, subtract, multiply, or divide with exact BigInt precision.",
+  "description": "Simplify fractions to lowest terms, convert improper fractions and mixed numbers, show decimal and percent, and add, subtract, multiply, or divide exactly.",
   "keywords": "fraction simplifier mixed number calculator reduce fraction gcd lcd decimal percent arithmetic",
   "steps": [
     "Choose Simplify & Convert mode or Add / Subtract / Multiply / Divide mode.",

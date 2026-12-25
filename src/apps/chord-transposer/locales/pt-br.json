@@ -2,7 +2,7 @@
   "name": "Transpositor de cifras",
   "title": "Transpor cifras para cima ou para baixo em semitons",
   "summary": "Mude o tom de cifras de violão e piano para qualquer tonalidade em segundos.",
-  "description": "Transponha cifras com letra e colchetes ChordPro em semitons, escolha sustenidos ou bemóis, mantenha o espaçamento e veja na hora a casa indicada para o capotraste.",
+  "description": "Transponha cifras com letra e colchetes ChordPro em semitons, escolha sustenidos ou bemóis, mantenha espaços e veja na hora onde colocar o capotraste.",
   "keywords": "transpositor cifras transpor acordes violão tom semitons capotraste chordpro sustenidos bemóis mudar tonalidade",
   "steps": [
     "Cole na caixa de entrada uma cifra com letra ou uma música em ChordPro.",

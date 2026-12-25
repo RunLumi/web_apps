@@ -1,8 +1,8 @@
 {
   "name": "Matriz de decisión ponderada",
-  "title": "Matriz de decisión ponderada: compara y clasifica tus opciones",
+  "title": "Matriz de decisión ponderada: compara tus opciones",
   "summary": "Puntúa opciones con criterios ponderados, destaca la ganadora y comparte la matriz con un enlace.",
-  "description": "Compara hasta 8 opciones con 10 criterios ponderados en una tabla ágil de pros y contras. Calcula los totales ordenados, exporta a CSV o comparte un enlace compacto.",
+  "description": "Compara hasta 8 opciones con 10 criterios ponderados en una tabla ágil de pros y contras. Obtén la clasificación, exporta a CSV o comparte un enlace corto.",
   "keywords": "matriz de decisión ponderada pros contras puntuación ranking clasificación comparar csv compartir",
   "steps": [
     "Añade hasta 10 criterios de decisión y asigna a cada uno un peso de 1 a 10.",

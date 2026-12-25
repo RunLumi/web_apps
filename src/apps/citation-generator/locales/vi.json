@@ -2,7 +2,7 @@
   "name": "Trình tạo trích dẫn APA / MLA / Chicago",
   "title": "Tạo trích dẫn chuẩn APA 7, MLA 9, Chicago 17 và xuất BibTeX",
   "summary": "Định dạng nguồn trang web, sách và bài báo khoa học sang APA 7, MLA 9, Chicago 17 và BibTeX.",
-  "description": "Tạo trích dẫn học thuật chuẩn xác ngay trên trình duyệt theo APA 7, MLA 9, Chicago 17 và BibTeX. Hỗ trợ tối đa 5 tác giả, số tập, số phát hành, số trang, DOI, xem trước trích dẫn trong bài và tải về tệp danh mục.",
+  "description": "Tạo trích dẫn trên trình duyệt theo APA 7, MLA 9, Chicago 17 và BibTeX. Nhập tối đa 5 tác giả và DOI, xem trước trích dẫn trong bài, sao chép hoặc tải về.",
   "keywords": "tạo trích dẫn apa 7 mla 9 chicago 17 bibtex tài liệu tham khảo học thuật",
   "steps": [
     "Chọn loại nguồn (Trang web, Sách hoặc Bài báo tạp chí) rồi nhập tối đa 5 tác giả với tên và họ.",
