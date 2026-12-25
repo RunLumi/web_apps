@@ -1,7 +1,7 @@
 {
   "name": "Generatore di slug URL in blocco da testo",
   "title": "Generatore di slug URL in blocco con traslitterazione",
-  "summary": "Trasforma elenchi di titoli in slug URL puliti e adatti alla SEO, con traslitterazione offline di vietnamita, tedesco, polacco e lingue nordiche.",
+  "summary": "Trasforma elenchi di titoli in slug URL puliti e adatti alla SEO, con rimozione degli accenti e traslitterazione di đ/ß/ł/ø/æ/œ.",
   "description": "Converti in blocco titoli in slug sicuri per gli URL: via accenti e stop word, traslitterazione di đ/ß/ł/ø/æ/œ, deduplicazione ed export CSV o Markdown.",
   "keywords": "generatore slug url in blocco permalink seo traslitterazione vietnamita tedesco polacco rimuovere duplicati csv markdown",
   "steps": [

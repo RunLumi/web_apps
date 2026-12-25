@@ -1,7 +1,7 @@
 {
   "name": "URL-Slug-Generator für Massenlisten",
   "title": "Massen-Slug-Generator für URLs mit Transliteration",
-  "summary": "Wandle Listen von Titeln in saubere, SEO-freundliche URL-Slugs um, mit offline arbeitender Transliteration für Vietnamesisch, Deutsch, Polnisch und nordische Zeichen.",
+  "summary": "Wandle Listen von Titeln in saubere, SEO-freundliche URL-Slugs um, mit Akzententfernung und Transliteration von đ/ß/ł/ø/æ/œ.",
   "description": "Titel stapelweise in URL-sichere Slugs umwandeln: Akzente und Stoppwörter entfernen, đ/ß/ł/ø/æ/œ transliterieren, deduplizieren, als CSV/Markdown ausgeben.",
   "keywords": "url slug generator massen permalink seo transliteration umlaute vietnamesisch deutsch polnisch deduplizierung csv markdown",
   "steps": [
