@@ -1,8 +1,8 @@
 {
   "name": "Betonrechner: Volumen & Sackware",
-  "title": "Betonrechner: m³ und Säcke für Bodenplatte, Fundament & Säule",
+  "title": "Betonrechner: m³ und Säcke für Bodenplatte & Fundament",
   "summary": "Betonmenge in m³, Kubikyard und Kubikfuß berechnen, inklusive Verschnittzuschlag und Anzahl der Säcke Fertigbeton (25 kg, 40 lb, 60 lb, 80 lb).",
-  "description": "Wie viel Beton brauche ich? Menge und Sackzahl für Bodenplatte, Terrasse, Rundsäule, Schalrohr oder Streifenfundament berechnen – metrisch oder in Fuß und Zoll, mit CSV-Export.",
+  "description": "Wie viel Beton? Menge, Säcke und Trockengewicht für Bodenplatte, Rundsäule, Schalrohr, Fundament; metrisch oder Fuß/Zoll. Mit Verschnitt und CSV-Export.",
   "keywords": "betonrechner beton berechnen wie viel beton brauche ich bodenplatte streifenfundament punktfundament schalrohr säule estrichbeton sackware 25 kg kubikmeter",
   "steps": [
     "Wählen Sie die Bauteilform (Platte / Terrasse, Rundsäule / Schalrohr oder Streifenfundament / Randstein) und stellen Sie auf Metrisch (m / cm) oder Imperial (ft / in) um.",

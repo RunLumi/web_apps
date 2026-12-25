@@ -2,7 +2,7 @@
   "name": "Quitar líneas duplicadas y ordenar listas",
   "title": "Quitar líneas repetidas y ordenar listas alfabéticamente",
   "summary": "Quita duplicados, recorta espacios, borra líneas en blanco y ordena listas por orden alfabético, numérico o por longitud.",
-  "description": "Limpia listas de texto: quita líneas duplicadas, recorta espacios, omite líneas en blanco, revisa repeticiones y ordena de la A a la Z, por número o longitud.",
+  "description": "Limpia listas de texto: quita líneas duplicadas, recorta espacios, omite líneas vacías, cuenta repeticiones y ordena de la A a la Z, por número o longitud.",
   "keywords": "quitar líneas duplicadas ordenar lista alfabéticamente eliminar repetidos limpiar texto líneas únicas orden numérico",
   "steps": [
     "Pega o escribe una lista de líneas (hasta 1.000.000 de caracteres o 100.000 líneas).",

@@ -2,7 +2,7 @@
   "name": "Gewichtete Entscheidungsmatrix",
   "title": "Gewichtete Entscheidungsmatrix online: Optionen vergleichen",
   "summary": "Optionen anhand gewichteter Kriterien bewerten, die beste Option ermitteln und die Matrix per Link teilen.",
-  "description": "Vergleichen Sie bis zu 8 Optionen anhand von 10 gewichteten Kriterien in einer schnellen Pro-und-Contra-Matrix. Mit Rangliste, CSV-Export und kompaktem Teilen-Link.",
+  "description": "Bis zu 8 Optionen nach 10 gewichteten Kriterien in einer schnellen Pro-und-Contra-Matrix vergleichen. Mit Rangliste, CSV-Export und kompaktem Teilen-Link.",
   "keywords": "gewichtete entscheidungsmatrix nutzwertanalyse entscheidungshilfe pro contra vergleich rangliste csv teilen",
   "steps": [
     "Fügen Sie bis zu 10 Entscheidungskriterien hinzu und weisen Sie jedem ein Gewicht von 1 bis 10 zu.",

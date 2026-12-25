@@ -2,7 +2,7 @@
   "name": "House flipping 70% rule calculator",
   "title": "House flipping 70% rule, MAO & rehab profit calculator",
   "summary": "Calculate Maximum Allowable Offer (70% rule), rehab budget, financing costs, net profit, cash-on-cash ROI, and break-even ARV.",
-  "description": "Estimate fix-and-flip real estate profit in your browser. Check the 70% rule MAO, model interest-only hard-money loans, points, holding and closing costs, cash required, annualized ROI, and export a CSV breakdown.",
+  "description": "Model fix-and-flip profit: 70% rule MAO, interest-only hard-money loans, points, holding and closing costs, cash required, annualized ROI, and CSV export.",
   "keywords": "house flipping calculator 70 percent rule mao fix and flip rehab profit roi hard money loan break even arv",
   "steps": [
     "Enter the estimated After Repair Value (ARV), target purchase price, and full rehab budget.",

@@ -2,7 +2,7 @@
   "name": "Calculadora de días laborables",
   "title": "Calculadora de días laborables y hábiles entre dos fechas",
   "summary": "Cuenta los días laborables entre fechas o suma y resta días hábiles, sin contar fines de semana ni festivos.",
-  "description": "Calcula los días laborables y hábiles entre dos fechas del calendario o busca una fecha objetivo sumando o restando días hábiles, con preajustes personalizados de fin de semana y exclusión de festivos.",
+  "description": "Calcula los días laborables entre dos fechas o busca una fecha al sumar o restar días hábiles, con fines de semana personalizados y exclusión de festivos.",
   "keywords": "calculadora días laborables días hábiles entre dos fechas contador de días laborables excluir fines de semana festivos sumar días hábiles",
   "steps": [
     "Elige el modo Contar entre fechas o Sumar / restar días hábiles.",

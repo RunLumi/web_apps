@@ -2,7 +2,7 @@
   "name": "Calcolatore di giorni lavorativi",
   "title": "Calcolatore di giorni lavorativi e feriali tra due date",
   "summary": "Conta i giorni lavorativi tra due date oppure aggiungi e sottrai giorni lavorativi, escludendo weekend e festività.",
-  "description": "Calcola i giorni lavorativi tra due date del calendario oppure trova una data obiettivo aggiungendo o sottraendo giorni lavorativi, con preset personalizzati per il fine settimana ed esclusione delle festività.",
+  "description": "Calcola i giorni lavorativi tra due date o trova una data aggiungendoli o sottraendoli, con preset weekend personalizzati ed esclusione dei festivi.",
   "keywords": "calcolatore giorni lavorativi calcolo giorni lavorativi tra due date contatore giorni lavorativi escludere weekend festività aggiungere giorni lavorativi giorni feriali",
   "steps": [
     "Scegli la modalità Conta tra due date oppure Aggiungi / sottrai giorni lavorativi.",

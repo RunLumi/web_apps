@@ -1,8 +1,8 @@
 {
   "name": "Remove Duplicate Lines & Sort List",
-  "title": "Remove duplicate lines and sort text lists alphabetically in your browser",
+  "title": "Remove duplicate lines and sort text lists alphabetically",
   "summary": "Deduplicate, trim whitespace, drop blank lines, and sort lists alphabetically, numerically, or by length.",
-  "description": "Clean up messy text lists: remove duplicate lines, trim spaces, skip blank entries, inspect repeat counts, and sort alphabetically, numerically, or by line length.",
+  "description": "Clean up text lists: remove duplicate lines, trim spaces, skip blank entries, show repeat counts, and sort alphabetically, numerically, or by line length.",
   "keywords": "remove duplicate lines sort list alphabetically deduplicate text cleaner unique lines numeric sort",
   "steps": [
     "Paste or type a list of lines (up to 1,000,000 characters or 100,000 lines).",

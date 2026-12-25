@@ -2,7 +2,7 @@
   "name": "APA / MLA / Chicago Citation Generator",
   "title": "APA, MLA, and Chicago Citation Generator with BibTeX Export",
   "summary": "Format websites, books, and journal articles into APA 7, MLA 9, Chicago 17, and BibTeX citations.",
-  "description": "Build accurate academic citations locally in APA 7th, MLA 9th, Chicago 17th, and BibTeX formats. Enter up to five authors, journal volume and DOI details, preview in-text citations, and copy or download your bibliography.",
+  "description": "Build citations locally in APA 7th, MLA 9th, Chicago 17th and BibTeX. Enter up to five authors and a DOI, preview in-text citations, and copy or download.",
   "keywords": "citation generator apa 7 mla 9 chicago 17 bibtex bibliography academic reference formatter",
   "steps": [
     "Choose the source type (Website, Book, or Journal Article) and enter up to five authors with first and last names.",

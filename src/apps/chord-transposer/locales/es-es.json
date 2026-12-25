@@ -2,7 +2,7 @@
   "name": "Transportador de acordes",
   "title": "Transportar acordes: subir o bajar el tono por semitonos",
   "summary": "Cambia de tono tus acordes de guitarra y piano en segundos.",
-  "description": "Transporta acordes sobre la letra y corchetes ChordPro por semitonos, elige sostenidos o bemoles, conserva los espacios y mira al momento dónde poner la cejilla.",
+  "description": "Transporta acordes sobre la letra y corchetes ChordPro por semitonos, elige sostenidos o bemoles, conserva espacios y mira al momento dónde va la cejilla.",
   "keywords": "transportar acordes cambiar el tono de una canción acordes de guitarra semitonos cejilla chordpro sostenidos bemoles transportador de tonalidad",
   "steps": [
     "Pega en el cuadro de entrada una canción con los acordes sobre la letra o en formato ChordPro.",

@@ -1,6 +1,6 @@
 {
   "name": "Convertidor de notación científica y cifras significativas",
-  "title": "Convertidor de notación científica, E y cifras significativas",
+  "title": "Convertidor: notación científica, E e ingeniería",
   "summary": "Convierte números entre decimal, notación científica, notación E y notación de ingeniería, con conteo y redondeo exactos de cifras significativas.",
   "description": "Convierte números entre notación E, × 10^ y decimal con cálculo exacto, cuenta sus cifras significativas, redondea de 1 a 15 y copia los resultados.",
   "keywords": "convertidor notación científica calculadora cifras significativas redondeo notación e notación de ingeniería orden de magnitud notación científica a decimal",

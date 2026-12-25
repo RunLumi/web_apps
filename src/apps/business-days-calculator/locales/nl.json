@@ -2,7 +2,7 @@
   "name": "Werkdagencalculator",
   "title": "Werkdagen- en bedrijfsdagencalculator tussen twee datums",
   "summary": "Tel werkdagen tussen datums of tel werkdagen op en af, met weekenden en feestdagen uitgesloten.",
-  "description": "Bereken werkdagen tussen twee kalenderdatums of zoek een doeldatum door werkdagen op te tellen of af te trekken, met aangepaste weekendinstellingen en uitgesloten feestdagen.",
+  "description": "Bereken werkdagen tussen twee datums of vind een datum door werkdagen op te tellen of af te trekken, met eigen weekends en uitgesloten feestdagen.",
   "keywords": "werkdagen calculator werkdagen tussen twee datums bedrijfsdagen teller werkdagen tellen weekenden uitsluiten feestdagen werkdagen optellen aftrekken",
   "steps": [
     "Kies de modus Tellen tussen datums of Werkdagen optellen / aftrekken.",

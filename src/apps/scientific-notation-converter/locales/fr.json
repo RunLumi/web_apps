@@ -1,6 +1,6 @@
 {
   "name": "Convertisseur de notation scientifique et chiffres significatifs",
-  "title": "Convertisseur notation scientifique et chiffres significatifs",
+  "title": "Convertisseur notation scientifique, E et notation ingénieur",
   "summary": "Convertissez des nombres entre écriture décimale, notation scientifique, notation E et notation ingénieur, avec chiffres significatifs exacts.",
   "description": "Convertissez des nombres décimaux, en notation E ou × 10^, comptez les chiffres significatifs, arrondissez de 1 à 15 chiffres et copiez le résultat.",
   "keywords": "convertisseur notation scientifique écriture scientifique chiffres significatifs calculatrice notation e notation ingénieur arrondi ordre de grandeur mantisse exposant",

@@ -2,7 +2,7 @@
   "name": "Dubbele regels verwijderen en lijst sorteren",
   "title": "Dubbele regels verwijderen en lijsten sorteren in je browser",
   "summary": "Ontdubbel, verwijder witruimte, laat lege regels weg en sorteer lijsten alfabetisch, numeriek of op lengte.",
-  "description": "Maak rommelige tekstlijsten schoon: verwijder dubbele regels, overtollige spaties en lege regels, tel herhalingen en sorteer alfabetisch, numeriek of op regellengte.",
+  "description": "Schoon tekstlijsten op: verwijder dubbele regels, extra spaties en lege regels, tel herhalingen en sorteer alfabetisch, numeriek of op regellengte.",
   "keywords": "dubbele regels verwijderen lijst sorteren alfabetisch ontdubbelen tekst opschonen unieke regels numeriek sorteren",
   "steps": [
     "Plak of typ een lijst met regels (tot 1.000.000 tekens of 100.000 regels).",

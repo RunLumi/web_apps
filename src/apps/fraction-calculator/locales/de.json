@@ -1,8 +1,8 @@
 {
   "name": "Bruchrechner",
-  "title": "Bruchrechner: Brüche kürzen, addieren und in gemischte Zahlen umwandeln",
+  "title": "Bruchrechner: Brüche kürzen und gemischte Zahlen umwandeln",
   "summary": "Brüche mit dem ggT kürzen, in gemischte Zahlen umwandeln und exakt berechnen.",
-  "description": "Online-Bruchrechner mit Rechenweg: Brüche vollständig kürzen, unechte Brüche und gemischte Zahlen umwandeln, addieren, subtrahieren, multiplizieren und dividieren, mit Dezimalzahl und Prozentwert.",
+  "description": "Brüche vollständig kürzen, unechte Brüche und gemischte Zahlen umwandeln, Dezimal-/Prozentwert, exakt addieren, subtrahieren, multiplizieren, dividieren.",
   "keywords": "bruchrechner brüche kürzen gemischte zahl unechter bruch brüche addieren multiplizieren dividieren ggt kgv bruch in dezimalzahl prozent rechenweg",
   "steps": [
     "Wähle „Kürzen & Umwandeln“ oder „Addieren / Subtrahieren / Multiplizieren / Dividieren“.",

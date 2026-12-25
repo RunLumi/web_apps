@@ -2,7 +2,7 @@
   "name": "Calculadora de flipping inmobiliario (regla del 70%)",
   "title": "Calculadora de flipping: regla del 70%, MAO y beneficio neto",
   "summary": "Calcula la oferta máxima admisible (MAO) según la regla del 70%, el presupuesto de reforma, los costes de financiación, el beneficio neto, la rentabilidad cash-on-cash y el ARV de equilibrio.",
-  "description": "Calcula la MAO con la regla del 70%, el coste del préstamo hard money, el beneficio neto, el efectivo necesario y el ROI de tu flipping de viviendas, y exporta CSV.",
+  "description": "Halla MAO (regla 70%), préstamo hard money solo interés, puntos, costes de tenencia y cierre, efectivo necesario, ROI anualizado y beneficio; exporta CSV.",
   "keywords": "calculadora flipping inmobiliario regla del 70 mao house flipping reforma beneficio neto roi préstamo hard money arv",
   "steps": [
     "Introduce el valor posterior a la reforma (ARV) estimado, el precio de compra objetivo y el presupuesto total de reforma.",

@@ -2,7 +2,7 @@
   "name": "Zitatgenerator APA / MLA / Chicago",
   "title": "Zitatgenerator für APA, MLA und Chicago mit BibTeX-Export",
   "summary": "Formatiert Websites, Bücher und Zeitschriftenartikel als Zitate nach APA 7, MLA 9, Chicago 17 und BibTeX.",
-  "description": "Erstellt Zitate im Browser nach APA 7, MLA 9, Chicago 17 und BibTeX. Bis zu fünf Autoren eingeben, Textzitate prüfen, Literaturverzeichnis kopieren oder herunterladen.",
+  "description": "Erstellt Zitate im Browser nach APA 7, MLA 9, Chicago 17 und BibTeX. Bis zu fünf Autoren und DOI eingeben, Textzitate prüfen, kopieren oder herunterladen.",
   "keywords": "zitatgenerator apa 7 mla 9 chicago 17 bibtex literaturverzeichnis quellenangaben zitate erstellen",
   "steps": [
     "Quellentyp wählen (Website, Buch oder Zeitschriftenartikel) und bis zu fünf Autoren mit Vor- und Nachnamen eingeben.",
