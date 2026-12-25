@@ -1,8 +1,8 @@
 {
   "name": "Molar Mass Calculator",
-  "title": "Chemical Molar Mass & Formula Weight Calculator (118 Elements)",
+  "title": "Molar Mass & Formula Weight Calculator (118 Elements)",
   "summary": "Calculate exact molar mass (g/mol), empirical formula, total atoms, element mass percentage, and grams-to-moles conversions using IUPAC standard atomic weights for all 118 elements.",
-  "description": "Free chemistry molar mass and molecular weight calculator supporting nested parentheses, brackets, leading coefficients, and hydrate dot notation (such as CuSO4·5H2O). Instant element breakdown, mass % bars, CSV export, and bidirectional grams ↔ moles converter.",
+  "description": "Free molar mass calculator for formulas with brackets and hydrates, such as CuSO4·5H2O. Element mass %, CSV export and a grams ↔ moles converter.",
   "keywords": "molar mass calculator molecular weight formula weight chemistry stoichiometry empirical formula mass percent grams to moles periodic table hydrate calculator",
   "steps": [
     "Type a chemical formula (for example H2O, Ca(OH)2, Fe4[Fe(CN)6]3, or CuSO4·5H2O) or click one of the preset compounds to load it instantly.",

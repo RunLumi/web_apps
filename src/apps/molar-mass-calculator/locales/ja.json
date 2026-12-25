@@ -1,0 +1,79 @@
+{
+  "name": "モル質量計算機",
+  "title": "モル質量・式量計算機（118元素）",
+  "summary": "IUPAC標準原子量を使って、118元素すべての正確なモル質量（g/mol）、実験式、総原子数、元素ごとの質量パーセント、グラムとモルの換算を計算します。",
+  "description": "括弧や水和物（CuSO4·5H2Oなど）に対応した無料のモル質量計算機です。元素ごとの質量％、CSV出力、グラム↔モル換算に対応しています。",
+  "keywords": "モル質量 計算機 分子量 式量 化学 化学量論 実験式 質量パーセント グラム モル換算 周期表 水和物",
+  "steps": [
+    "化学式（例: H2O、Ca(OH)2、Fe4[Fe(CN)6]3、CuSO4·5H2O）を入力するか、用意された化合物をクリックするとすぐに読み込まれます。",
+    "計算されたモル質量（g/mol）、約分した実験式、総原子数、元素ごとの質量パーセントの表を確認してください。",
+    "組み込みの換算ツールでグラムとモルを相互に換算し、要約をコピーするか、内訳をCSVファイルとしてダウンロードします。"
+  ],
+  "example": "水（H2O）の場合：2 × 1.008（H）+ 1 × 15.999（O）= 18.015 g/mol（H 11.19%、O 88.81%、原子数 3、実験式 H2O）。グルコース（C6H12O6）の場合：6 × 12.011（C）+ 12 × 1.008（H）+ 6 × 15.999（O）= 180.156 g/mol（C 40.00%、H 6.71%、O 53.28%、原子数 24）。GCD(6, 12, 6) = 6 で約分すると、実験式は CH2O になります。",
+  "faqs": [
+    {
+      "q": "水和物や入れ子になった括弧はどう入力しますか？",
+      "a": "入れ子のグループには、半角の丸括弧 ()、角括弧 []、波括弧 {} を使います（例: Al2(SO4)3、Fe4[Fe(CN)6]3）。水和物では、水分子の区切りに中黒（·）、ピリオド（.）、中点（•）、アスタリスク（*）のいずれかを使います（例: CuSO4·5H2O、CuSO4.5H2O、CuSO4*5H2O）。H₂O のような貼り付けた Unicode の添字も使えます。"
+    },
+    {
+      "q": "この計算機はどの原子量を使いますか？",
+      "a": "すべての計算は、元素番号1から118までの IUPAC/CIAAW 標準原子量（g/mol）の略値を使います。例えば H = 1.008、C = 12.011、N = 14.007、O = 15.999、Na = 22.990、S = 32.06、Cl = 35.45、Cu = 63.546 です。標準原子量がない放射性元素は、最も長寿命の同位体の質量数を使います。"
+    },
+    {
+      "q": "分子式と実験式の違いは何ですか？",
+      "a": "分子式は、分子内に実際に含まれる各原子の数を示します（グルコースなら C6H12O6）。一方、実験式はすべての添字を最大公約数で割り、最も単純な整数比にしたものです（グルコースなら CH2O）。結果はヒル表記の順（まず C、次に H、その後はアルファベット順）で表示されます。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "化学式の入力",
+    "formulaLabel": "化学式",
+    "formulaPlaceholder": "例: H2O、Ca(OH)2、CuSO4·5H2O",
+    "formulaHint": "() と []、{} の括弧、先頭の係数、Unicode の添字、水和物の区切り（· . *）に対応しています。",
+    "presetsLabel": "よく使われる化合物",
+    "presetWater": "水（H2O）",
+    "presetGlucose": "グルコース（C6H12O6）",
+    "presetNacl": "食塩（NaCl）",
+    "presetCalciumHydroxide": "水酸化カルシウム（Ca(OH)2）",
+    "presetCopperSulfate": "硫酸銅(II)五水和物（CuSO4·5H2O）",
+    "presetSulfuricAcid": "硫酸（H2SO4）",
+    "presetCaffeine": "カフェイン（C8H10N4O2）",
+    "converterHeading": "グラム ↔ モル 換算",
+    "gramsLabel": "質量（g）",
+    "molesLabel": "物質量（mol）",
+    "converterHint": "どちらかの値を編集すると、現在のモル質量ですぐに換算されます。",
+    "converterError": "グラムとモルを換算するには、0 以上の有効な数値を入力してください。",
+    "resetDefaults": "初期値に戻す",
+    "resultsHeading": "モル質量と組成",
+    "molarMassLabel": "モル質量",
+    "unitGPerMol": "g/mol",
+    "unitGrams": "g",
+    "unitMoles": "mol",
+    "unitPercent": "%",
+    "empiricalLabel": "実験式",
+    "totalAtomsLabel": "総原子数",
+    "formulaNormalizedLabel": "解析した化学式",
+    "elementCountLabel": "元素の種類数",
+    "breakdownHeading": "元素組成",
+    "colSymbol": "記号",
+    "colElement": "元素",
+    "colCount": "個数",
+    "colAtomicMass": "原子量（g/mol）",
+    "colSubtotal": "小計（g/mol）",
+    "colPercent": "質量%",
+    "summaryTitle": "モル質量の要約",
+    "copySummaryLabel": "要約をコピー",
+    "csvFilename": "モル質量内訳.csv",
+    "errEmpty": "化学式を入力してください（例: H2O または C6H12O6）。",
+    "errTooLong": "化学式が長すぎます（最大 {detail} 文字）。",
+    "errEmptySegment": "水和物の区切り記号または係数の前後に化学式がありません。",
+    "errUnknownElement": "不明な元素記号: {detail}。大文字と小文字を確認してください（例: Co と CO は別の元素です）。",
+    "errUnmatchedParen": "対応しない括弧（{detail}）があります。開き括弧にはすべて閉じ括弧が必要です。",
+    "errMismatchedParen": "括弧の組み合わせが正しくありません（{detail}）。(), [], {} を正しく対にしてください。",
+    "errEmptyGroup": "空の括弧は使えません。グループの中に元素を入力してください。",
+    "errZeroMultiplier": "係数と添字は 1 以上である必要があります（入力値: {detail}）。",
+    "errInvalidNumber": "係数 {detail} は対応範囲（1 から 10,000）外です。",
+    "errInvalidCharacter": "化学式に使えない文字 \"{detail}\" があります。文字、数字、()、[]、{}、水和物の区切りを使ってください。",
+    "errMaxDepth": "括弧の入れ子が深すぎます（最大 32 階層）。",
+    "errOverflow": "総原子数が大きすぎて安全に計算できません。"
+  }
+}

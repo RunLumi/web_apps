@@ -12,6 +12,10 @@ const ALLOWED_IDENTICAL = new Set<string>([
   'es-es:ui.rootNamePlaceholder',
   'ja:ui.rootNamePlaceholder',
   'vi:ui.rootNamePlaceholder',
+  'fr:ui.rootNamePlaceholder',
+  'it:ui.rootNamePlaceholder',
+  'pt-br:ui.rootNamePlaceholder',
+  'pt-pt:ui.rootNamePlaceholder',
   // language and crate name on the output tab
   'de:ui.targetRust',
   'es-419:ui.targetRust',

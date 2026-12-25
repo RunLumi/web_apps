@@ -1,0 +1,56 @@
+{
+  "name": "JSON vers structs Go et Rust",
+  "title": "Convertisseur JSON vers structs Go et Rust Serde",
+  "summary": "Générez des structs Go idiomatiques ou des structs Rust Serde à partir de charges JSON, avec un nommage intelligent des champs et une détection des valeurs nullables.",
+  "description": "Convertissez du JSON en structs Go avec tags json ou en structs Rust Serde avec Option<T> et Vec<T>. Gère les sigles Go, les null et les mots-clés Rust.",
+  "keywords": "convertisseur json vers struct go json vers struct rust serde golang rust génération de code omitempty option serde rename",
+  "steps": [
+    "Collez une charge JSON (jusqu'à 500 Ko) ou gardez l'exemple d'utilisateur d'API déjà chargé.",
+    "Passez de l'onglet Go struct à Rust Serde, définissez le nom de la struct racine et ajustez les options comme omitempty, l'imbrication en ligne, any ou interface{}, ou les champs pub.",
+    "Vérifiez les statistiques des structs déduites, copiez le code généré ou téléchargez-le au format .go ou .rs."
+  ],
+  "example": "Avec l'entrée {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} et le nom de racine Account, l'outil produit les structs Go Account (UserID int64, APIURL string, Type string, Posts []Post avec des tags json omitempty) et Post (ID int64, Summary *string). En mode Rust Serde, il génère pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) et pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Comment les initialismes Go et les mots-clés Rust sont-ils gérés ?",
+      "a": "Les noms de champs Go mettent en majuscules les initialismes courants comme ID, URL, API, HTTP, JSON et UUID (ainsi api_url devient APIURL et user_id devient UserID). Les noms de champs Rust suivent le snake_case, ajoutent #[serde(rename = \"...\")] lorsque la clé JSON diffère, et échappent les mots-clés comme type, match et ref sous la forme r#type, r#match et r#ref. Un nom de struct Rust qui entrerait en conflit avec String, Vec, Option, Self, Serialize ou Deserialize reçoit un suffixe numérique."
+    },
+    {
+      "q": "Comment l'outil gère-t-il les valeurs null et les éléments de tableau incohérents ?",
+      "a": "Lorsqu'il analyse un tableau d'objets, toutes les clés sont fusionnées dans une seule struct. Les champs qui sont null ou absents d'un élément deviennent des pointeurs (*T) en Go (les tranches et any ou interface{} restent inchangés) ou Option<T> en Rust. Les entiers et les décimaux mélangés deviennent float64 ou f64, et les tableaux vides ou incompatibles retombent sur any, interface{} ou serde_json::Value."
+    },
+    {
+      "q": "Cet outil envoie-t-il ma charge JSON à un serveur ?",
+      "a": "Non. L'analyse, la déduction des types et la génération du code s'exécutent dans votre navigateur. Le JSON que vous saisissez n'est jamais envoyé, enregistré ni ajouté à l'adresse de la page."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Entrée JSON",
+    "inputPlaceholder": "Collez ici un objet ou un tableau JSON…",
+    "formatJson": "Formater le JSON",
+    "loadSample": "Charger un exemple",
+    "clear": "Effacer",
+    "rootNameLabel": "Nom de la struct racine",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Nom de la struct racine",
+    "jsonInputAria": "Saisie JSON",
+    "targetLabel": "Cible de sortie",
+    "targetGo": "Struct Go",
+    "targetRust": "Rust (Serde)",
+    "optionsHeading": "Réglages",
+    "omitEmptyToggle": "Ajouter omitempty aux tags json (Go)",
+    "inlineToggle": "Intégrer les structs imbriquées (Go)",
+    "useAnyToggle": "Utiliser any au lieu de interface{} (Go)",
+    "pubFieldsToggle": "Ajouter pub aux structs et aux champs (Rust)",
+    "outputHeading": "Code généré",
+    "emptyPrompt": "Collez du JSON ou cliquez sur Charger un exemple pour générer les structs.",
+    "statStructs": "Structures",
+    "statFields": "Champs",
+    "statNullable": "Pouvant être nuls",
+    "statOptional": "Optionnels",
+    "errorTooLarge": "Le JSON dépasse la limite de 500 Ko. Réduisez-le et réessayez.",
+    "errorMaxDepth": "L'imbrication du JSON dépasse la profondeur maximale de 32 niveaux.",
+    "errorInvalidJson": "Syntaxe JSON invalide.",
+    "errorLineColumn": "Ligne {line}, colonne {col}"
+  }
+}

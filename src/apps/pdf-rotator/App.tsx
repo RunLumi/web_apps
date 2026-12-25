@@ -84,6 +84,7 @@ function mapRangeError(error: RangeParseError, ui: Record<string, string>, total
 
 export default function App({ lang, ui }: AppProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const loadSequenceRef = useRef(0);
   const [fileName, setFileName] = useState('');
   const [fileSize, setFileSize] = useState(0);
   const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
@@ -126,11 +127,13 @@ export default function App({ lang, ui }: AppProps) {
   const largeFile = fileSize > 0 && isLargePdfFile(fileSize);
 
   async function loadPdfFile(file: File) {
+    const sequence = ++loadSequenceRef.current;
     setPdfError('');
     setRangeError('');
     setSuccessMessage('');
 
     if (!isLikelyPdfFile(file)) {
+      setLoadingPdf(false);
       setPdfError(ui.errorNotPdf);
       return;
     }
@@ -140,6 +143,8 @@ export default function App({ lang, ui }: AppProps) {
       const buffer = await file.arrayBuffer();
       const bytes = new Uint8Array(buffer);
       const info = await getPdfPageInfo(bytes);
+      // A newer selection or Remove file made this result stale, so drop it.
+      if (sequence !== loadSequenceRef.current) return;
 
       setFileName(file.name);
       setFileSize(file.size);
@@ -149,6 +154,7 @@ export default function App({ lang, ui }: AppProps) {
       setTarget('all');
       setRangeInput(info.pageCount === 1 ? '1' : `1-${info.pageCount}`);
     } catch (err) {
+      if (sequence !== loadSequenceRef.current) return;
       setFileName('');
       setFileSize(0);
       setPdfBytes(null);
@@ -156,11 +162,13 @@ export default function App({ lang, ui }: AppProps) {
       setDeltas([]);
       setPdfError(mapPdfError(err, ui));
     } finally {
-      setLoadingPdf(false);
+      if (sequence === loadSequenceRef.current) setLoadingPdf(false);
     }
   }
 
   function handleClearFile() {
+    loadSequenceRef.current += 1;
+    setLoadingPdf(false);
     setFileName('');
     setFileSize(0);
     setPdfBytes(null);

@@ -233,6 +233,16 @@ describe('calculateMolarMass error handling', () => {
     assert.equal(deep.ok, false);
     if (!deep.ok) assert.equal(deep.code, 'maxDepth');
   });
+
+  it('accepts the 10,000 multiplier limit and rejects 10,001 (the range the form text states)', () => {
+    const atLimit = calculateMolarMass('H10000');
+    if (!atLimit.ok) assert.fail(atLimit.error);
+    assert.equal(atLimit.totalAtoms, 10000);
+
+    const overLimit = calculateMolarMass('H10001');
+    assert.equal(overLimit.ok, false);
+    if (!overLimit.ok) assert.equal(overLimit.code, 'invalidNumber');
+  });
 });
 
 describe('grams and moles converter', () => {
