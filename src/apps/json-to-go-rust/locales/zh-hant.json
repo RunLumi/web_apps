@@ -1,0 +1,56 @@
+{
+  "name": "JSON 轉 Go / Rust 結構體",
+  "title": "JSON 轉 Go 結構體與 Rust Serde 結構體線上工具",
+  "summary": "根據 JSON 資料產生符合語言慣例的 Go 結構體或 Rust Serde 結構體，自動處理欄位命名並推斷可為 null 的欄位。",
+  "description": "將 JSON 轉成附 json 標籤的 Go 結構體，或使用 Option<T> 與 Vec<T> 的 Rust Serde 結構體，並處理 Go 縮寫詞、null 值與 Rust 關鍵字。",
+  "keywords": "json 轉 go 結構體, json 轉 struct, golang json 結構產生器, json 轉 rust 結構體, serde struct 產生器, omitempty",
+  "steps": [
+    "貼上 JSON 資料（最大 500 KB），或直接使用內建的 API 使用者範例。",
+    "在 Go 結構體與 Rust Serde 分頁之間切換，設定根結構體名稱，並調整 omitempty、內嵌巢狀結構體、any/interface{}、pub 欄位等選項。",
+    "檢視推斷出的結構體統計資訊，複製產生的程式碼，或下載為 .go 或 .rs 檔案。"
+  ],
+  "example": "輸入 {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]}，根名稱設為 Account，會產生附 json omitempty 標籤的 Go 結構體 Account (UserID int64, APIURL string, Type string, Posts []Post) 和 Post (ID int64, Summary *string)。在 Rust Serde 模式下，會輸出 pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) 和 pub struct Post (id: i64, summary: Option<String>)。",
+  "faqs": [
+    {
+      "q": "Go 縮寫詞和 Rust 關鍵字如何處理？",
+      "a": "Go 欄位名稱會將 ID、URL、API、HTTP、JSON、UUID 等標準縮寫詞全部大寫（因此 api_url 變成 APIURL，user_id 變成 UserID）。Rust 欄位名稱使用 snake_case，當 JSON 鍵名不同時加上 #[serde(rename = \"...\")]，並將 type、match、ref 等關鍵字跳脫為 r#type、r#match、r#ref。如果 Rust 結構體名稱與 String、Vec、Option、Self、Serialize 或 Deserialize 衝突，會在字尾加上編號。"
+    },
+    {
+      "q": "null 值和元素結構不一致的陣列如何處理？",
+      "a": "掃描物件陣列時，所有鍵會合併成一個結構體。值為 null 或在部分元素中缺少的欄位，在 Go 中會成為指標 (*T)（切片和 any / interface{} 維持不變），在 Rust 中則成為 Option<T>。整數與小數混合時會放寬為 float64 / f64，空陣列或型別不相容的陣列則退回 any / interface{} 或 serde_json::Value。"
+    },
+    {
+      "q": "我的 JSON 資料會上傳到伺服器嗎？",
+      "a": "不會。解析、型別推斷與程式碼產生都在您的瀏覽器中執行。您輸入的 JSON 不會被傳送、儲存，也不會加到頁面網址中。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON 輸入",
+    "inputPlaceholder": "在此貼上 JSON 物件或陣列…",
+    "formatJson": "格式化 JSON",
+    "loadSample": "載入範例",
+    "clear": "清除",
+    "rootNameLabel": "根結構體名稱",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "根結構體名稱",
+    "jsonInputAria": "JSON 輸入框",
+    "targetLabel": "輸出目標",
+    "targetGo": "Go 結構體",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "選項",
+    "omitEmptyToggle": "在 json 標籤中加入 omitempty (Go)",
+    "inlineToggle": "內嵌巢狀結構體 (Go)",
+    "useAnyToggle": "以 any 取代 interface{} (Go)",
+    "pubFieldsToggle": "為結構體和欄位加上 pub 可見性 (Rust)",
+    "outputHeading": "產生的程式碼",
+    "emptyPrompt": "貼上 JSON 或點選「載入範例」以產生結構體。",
+    "statStructs": "結構體",
+    "statFields": "欄位",
+    "statNullable": "可為 null",
+    "statOptional": "選用",
+    "errorTooLarge": "JSON 超過 500 KB 上限。請精簡資料後再試一次。",
+    "errorMaxDepth": "JSON 巢狀超過最大深度 32 層。",
+    "errorInvalidJson": "JSON 語法無效。",
+    "errorLineColumn": "第 {line} 行，第 {col} 欄"
+  }
+}

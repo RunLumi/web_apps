@@ -62,7 +62,7 @@
     "pageRotateLeftAria": "Girar la página {page} 90 grados en sentido antihorario",
     "pageRotateRightAria": "Girar la página {page} 90 grados en sentido horario",
     "pageResetAria": "Restablecer el giro de la página {page}",
-    "privacyNote": "Procesado al 100 % en local, en tu navegador, sin subidas.",
+    "privacyNote": "El PDF se procesa en tu navegador y nunca se sube.",
     "unitBytes": "B",
     "unitKb": "KB",
     "unitMb": "MB",

@@ -62,7 +62,7 @@
     "pageRotateLeftAria": "Xoay trang {page} ngược chiều kim đồng hồ 90 độ",
     "pageRotateRightAria": "Xoay trang {page} xuôi chiều kim đồng hồ 90 độ",
     "pageResetAria": "Đặt lại góc xoay của trang {page}",
-    "privacyNote": "Xử lý 100% cục bộ trên trình duyệt, không tải tệp lên mạng.",
+    "privacyNote": "PDF được xử lý ngay trong trình duyệt và không bao giờ bị tải lên.",
     "unitBytes": "B",
     "unitKb": "KB",
     "unitMb": "MB",

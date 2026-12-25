@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 export type DayKey = (typeof DAY_KEYS)[number];
 
@@ -402,14 +404,19 @@ export function calculateTimecard(
   };
 }
 
-export function csvEscape(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+export function csvEscape(value: string, delimiter: CsvLayout['delimiter'] = ','): string {
+  if (value.includes(delimiter) || /["\r\n]/.test(value)) {
     return `"${value.replace(/"/g, '""')}"`;
   }
   return value;
 }
 
-export function formatTimecardCsv(summary: TimecardSummary, labels: TimecardCsvLabels): string {
+export function formatTimecardCsv(
+  summary: TimecardSummary,
+  labels: TimecardCsvLabels,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
+  const decimal = (value: number) => value.toFixed(2).replace('.', layout.decimal);
   const rows: string[][] = [
     [
       labels.day,
@@ -432,22 +439,24 @@ export function formatTimecardCsv(summary: TimecardSummary, labels: TimecardCsvL
       day.enabled ? String(day.breakMinutes) : '0',
       day.overnight ? labels.yes : labels.no,
       day.formattedDuration,
-      day.decimalHours.toFixed(2),
+      decimal(day.decimalHours),
     ]);
   }
 
   rows.push([]);
-  rows.push([labels.total, '', '', '', '', '', summary.formattedTotal, summary.totalHours.toFixed(2)]);
-  rows.push([labels.regularHours, summary.regularHours.toFixed(2)]);
-  rows.push([labels.overtimeHours, summary.overtimeHours.toFixed(2)]);
+  rows.push([labels.total, '', '', '', '', '', summary.formattedTotal, decimal(summary.totalHours)]);
+  rows.push([labels.regularHours, decimal(summary.regularHours)]);
+  rows.push([labels.overtimeHours, decimal(summary.overtimeHours)]);
 
   if (summary.hourlyRate > 0) {
-    rows.push([labels.regularPay, summary.regularPay.toFixed(2)]);
-    rows.push([labels.overtimePay, summary.overtimePay.toFixed(2)]);
-    rows.push([labels.totalGrossPay, summary.totalGrossPay.toFixed(2)]);
+    rows.push([labels.regularPay, decimal(summary.regularPay)]);
+    rows.push([labels.overtimePay, decimal(summary.overtimePay)]);
+    rows.push([labels.totalGrossPay, decimal(summary.totalGrossPay)]);
   }
 
-  return rows.map((row) => row.map(csvEscape).join(',')).join('\r\n');
+  return rows
+    .map((row) => row.map((cell) => csvEscape(cell, layout.delimiter)).join(layout.delimiter))
+    .join('\r\n');
 }
 
 export function formatTimecardText(

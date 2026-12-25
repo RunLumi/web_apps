@@ -16,12 +16,22 @@ const ALLOWED_IDENTICAL = new Set<string>([
   'it:ui.rootNamePlaceholder',
   'pt-br:ui.rootNamePlaceholder',
   'pt-pt:ui.rootNamePlaceholder',
+  'ko:ui.rootNamePlaceholder',
+  'nl:ui.rootNamePlaceholder',
+  'zh-hans:ui.rootNamePlaceholder',
+  'zh-hant:ui.rootNamePlaceholder',
   // language and crate name on the output tab
   'de:ui.targetRust',
   'es-419:ui.targetRust',
   'es-es:ui.targetRust',
   'ja:ui.targetRust',
   'vi:ui.targetRust',
+  'ko:ui.targetRust',
+  'nl:ui.targetRust',
+  'zh-hans:ui.targetRust',
+  'zh-hant:ui.targetRust',
+  // Dutch uses the English plural of the Go and Rust keyword struct
+  'nl:ui.statStructs',
   // the same word in German
   'de:ui.statOptional',
 ]);

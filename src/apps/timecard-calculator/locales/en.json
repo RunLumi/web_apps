@@ -2,7 +2,7 @@
   "name": "Timecard Calculator",
   "title": "Weekly timecard & hours worked calculator with lunch breaks",
   "summary": "Calculate weekly shift hours with unpaid lunch deductions, overnight shifts, rounding rules, overtime pay, and CSV export.",
-  "description": "Free weekly timecard and timesheet calculator that subtracts unpaid lunch breaks, supports overnight shifts, rounds to 5, 6, or 15 minutes, computes regular and overtime pay, and exports RFC-4180 CSV.",
+  "description": "Free weekly timecard calculator: deduct unpaid lunch breaks, handle overnight shifts, round to 5, 6 or 15 minutes, get overtime pay and export CSV.",
   "keywords": "timecard calculator weekly hours worked timesheet lunch break deduction overnight shift overtime calculator payroll csv export",
   "steps": [
     "Enable each day worked and enter start and end times in 24-hour HH:MM format along with unpaid lunch or break minutes (or use the quick preset buttons).",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Is my timecard data uploaded or saved anywhere?",
-      "a": "No. All calculations, summaries, and CSV exports run entirely inside your browser with zero network requests and no data stored externally."
+      "a": "No. All calculations, summaries, and CSV exports run inside your browser. The times and pay rate you enter are never sent, saved, or added to the page address."
     }
   ],
   "ui": {

@@ -62,7 +62,7 @@
     "pageRotateLeftAria": "Seite {page} um 90 Grad gegen den Uhrzeigersinn drehen",
     "pageRotateRightAria": "Seite {page} um 90 Grad im Uhrzeigersinn drehen",
     "pageResetAria": "Drehung für Seite {page} zurücksetzen",
-    "privacyNote": "Zu 100 % lokal in Ihrem Browser verarbeitet, ohne Upload.",
+    "privacyNote": "Die Verarbeitung erfolgt in Ihrem Browser; Ihr PDF wird nie hochgeladen.",
     "unitBytes": "B",
     "unitKb": "KB",
     "unitMb": "MB",

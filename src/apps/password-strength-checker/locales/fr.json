@@ -1,9 +1,9 @@
 {
   "name": "Testeur de robustesse de mot de passe, entropie et temps de craquage",
-  "title": "Testeur de robustesse et temps de craquage (hors ligne)",
+  "title": "Testeur de robustesse de mot de passe et temps de craquage",
   "summary": "Estimez l’entropie brute et l’entropie corrigée des motifs d’un mot de passe, repérez les motifs faibles et comparez les temps de craquage selon 4 scénarios d’attaque, en local.",
-  "description": "Mesurez en privé, dans le navigateur, la robustesse de vos mots de passe : entropie, pénalités de motifs et temps de craquage en ligne, bcrypt/Argon2 et GPU.",
-  "keywords": "testeur robustesse mot de passe calculateur entropie mot de passe temps de craquage estimateur bcrypt argon2 sha256 phrase de passe sécurité hors ligne",
+  "description": "Votre mot de passe est-il robuste ? Entropie, motifs faibles pénalisés et temps de craquage estimé (en ligne, bcrypt/Argon2, GPU), dans le navigateur.",
+  "keywords": "testeur robustesse mot de passe calculateur entropie mot de passe temps de craquage estimateur bcrypt argon2 sha256 phrase de passe sécurité des mots de passe",
   "steps": [
     "Saisissez un mot de passe (ou cliquez sur un exemple de motif étiqueté) dans le champ masqué. Votre mot de passe n’est jamais enregistré, journalisé ni envoyé sur le réseau.",
     "Comparez l’entropie brute du jeu de caractères avec l’estimation réaliste corrigée des pénalités, le niveau de force et les alertes de motifs détectés.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Est-il sûr de saisir mon mot de passe ici ? Quelque chose est-il stocké ou envoyé ?",
-      "a": "L’analyse s’exécute localement, dans la mémoire de votre navigateur. Votre mot de passe n’est jamais envoyé sur le réseau, enregistré dans des cookies ou dans localStorage, ni ajouté à l’URL. Ceci dit, considérez cet outil comme un estimateur pédagogique : évitez de coller dans une page web le mot de passe principal et actif de votre banque ou de votre messagerie. Testez plutôt des schémas similaires, ou utilisez un gestionnaire de mots de passe réputé."
+      "a": "L’analyse s’exécute localement, dans la mémoire de votre navigateur. Votre mot de passe n’est jamais envoyé sur le réseau, enregistré dans des cookies ou dans localStorage, ni ajouté à l’URL. Cela dit, considérez cet outil comme un estimateur pédagogique : évitez de coller dans une page web le mot de passe principal et actif de votre banque ou de votre messagerie. Testez plutôt des schémas similaires, ou utilisez un gestionnaire de mots de passe réputé."
     }
   ],
   "ui": {

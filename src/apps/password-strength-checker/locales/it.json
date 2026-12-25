@@ -1,9 +1,9 @@
 {
   "name": "Verifica robustezza password con stima del tempo di cracking",
-  "title": "Verifica password: robustezza, entropia e tempo di cracking (offline)",
+  "title": "Verifica robustezza password e tempo di cracking",
   "summary": "Stima l’entropia grezza e corretta per gli schemi della password, individua gli schemi deboli e confronta in locale i tempi di cracking in 4 scenari di attacco.",
-  "description": "Misura in privato nel browser la robustezza reale di una password, combinando l’entropia del set di caratteri e le penalità per gli schemi (password comuni, leet speak, ripetizioni, sequenze, anni), con stime del tempo di cracking per attacchi online, bcrypt/Argon2 e GPU veloci.",
-  "keywords": "verifica robustezza password calcolo entropia password tempo di cracking bcrypt argon2 sha256 passphrase sicurezza offline",
+  "description": "Quanto è sicura la tua password? Entropia, penalità per schemi deboli e tempo di cracking stimato per attacchi online, bcrypt/Argon2 e GPU, nel browser.",
+  "keywords": "verifica robustezza password calcolo entropia password tempo di cracking bcrypt argon2 sha256 passphrase sicurezza password",
   "steps": [
     "Digita una password (o fai clic su un esempio di schema con la sua etichetta) nel campo mascherato. La tua password non viene mai salvata, registrata o inviata in rete.",
     "Confronta l’entropia grezza del set di caratteri con la stima realistica penalizzata per gli schemi, il livello di robustezza e gli avvisi sugli schemi rilevati.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Che cos’è l’entropia di una password in bit e perché compaiono due valori?",
-      "a": "L’entropia grezza del set di caratteri (lunghezza × log₂(dimensione del set)) presuppone che ogni carattere sia stato scelto in modo puramente casuale, e così sopravvaluta enormemente schemi umani come \"password123\" o \"Summer2024!\". La nostra entropia effettiva sottrae penalità realistiche per parole comuni presenti nelle violazioni, sostituzioni leet, percorsi sulla tastiera, sequenze dirette, ripetizioni, anni e lunghezza ridotta. Il tempo medio di cracking è calcolato come 2^(H − 1) ÷ tentativi al secondo."
+      "a": "L’entropia grezza del set di caratteri (lunghezza × log₂(dimensione del set)) presuppone che ogni carattere sia stato scelto in modo puramente casuale, e così sopravvaluta enormemente schemi umani come \"password123\" o \"Summer2024!\". La nostra entropia effettiva sottrae penalità realistiche per parole comuni presenti nelle violazioni, sostituzioni leet, percorsi sulla tastiera, sequenze consecutive, ripetizioni, anni e lunghezza ridotta. Il tempo medio di cracking è calcolato come 2^(H − 1) ÷ tentativi al secondo."
     },
     {
       "q": "Perché una GPU veloce offline viola le password milioni di volte più in fretta rispetto a bcrypt o Argon2?",
@@ -34,7 +34,7 @@
     "demosLabel": "Prova un esempio di schema (non sono segreti reali):",
     "demoCommon": "Comune + cifre",
     "demoLeet": "Parola in leet",
-    "demoPassphrase": "Frase di accesso",
+    "demoPassphrase": "Passphrase",
     "demoMixed16": "16 caratteri misti",
     "privacyBanner": "Funziona solo nella memoria del browser: la tua password non viene mai trasmessa, registrata, salvata in localStorage o aggiunta all’URL.",
     "estimateDisclaimer": "È solo una stima: la resistenza effettiva dipende dall’algoritmo di hashing, dall’unicità, dal salt e dal fatto che la password compaia o meno in elenchi di violazioni trapelati.",
@@ -67,7 +67,7 @@
     "penaltyCommonBaseWord": "Costruita attorno a una parola base debole e comune ({detail})",
     "penaltyRepeatedChars": "Contiene serie di caratteri identici ripetuti (ad es. \"aaa\")",
     "penaltyRepeatedPattern": "Contiene una sottostringa ripetuta ({detail})",
-    "penaltySequence": "Contiene una sequenza diretta o un percorso sulla tastiera ({detail})",
+    "penaltySequence": "Contiene una sequenza consecutiva o un percorso sulla tastiera ({detail})",
     "penaltyYear": "Contiene un probabile anno ({detail})",
     "penaltyLeetSubstitution": "Sembra una parola con sostituzioni leet prevedibili (ad es. @, 0, 3, $)",
     "penaltyShortLength": "La lunghezza ridotta aumenta il rischio di attacco a forza bruta (punta ad almeno 12 caratteri)",

@@ -1,7 +1,7 @@
 {
   "name": "Calculadora de masa molar",
   "title": "Calculadora de masa molar y peso fórmula (118 elementos)",
-  "summary": "Calcula la masa molar exacta (g/mol), la fórmula empírica, el número total de átomos, el porcentaje de masa de cada elemento y las conversiones de gramos a moles con los pesos atómicos estándar IUPAC de los 118 elementos.",
+  "summary": "Calcula la masa molar (g/mol), la fórmula empírica, el número total de átomos, el porcentaje de masa de cada elemento y las conversiones de gramos a moles con los pesos atómicos estándar IUPAC de los 118 elementos.",
   "description": "Calculadora gratuita de masa molar para fórmulas con paréntesis e hidratos, como CuSO4·5H2O. Porcentaje de masa, CSV y gramos ↔ moles.",
   "keywords": "calculadora masa molar peso molecular peso fórmula química estequiometría fórmula empírica porcentaje de masa gramos a moles tabla periódica hidratos",
   "steps": [

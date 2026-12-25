@@ -1,0 +1,79 @@
+{
+  "name": "Calculadora de massa molar",
+  "title": "Calculadora de massa molar (118 elementos)",
+  "summary": "Calcule a massa molar (g/mol), a fórmula empírica, o total de átomos, a percentagem em massa de cada elemento e conversões de gramas em moles com as massas atómicas padrão da IUPAC dos 118 elementos.",
+  "description": "Calcule grátis a massa molar de fórmulas com parênteses e hidratos, como CuSO4·5H2O. Percentagem em massa, exportação CSV e conversão gramas ↔ moles.",
+  "keywords": "calcular massa molar calculadora de massa molar massa molecular relativa fórmula empírica percentagem em massa gramas para moles estequiometria hidratos tabela periódica",
+  "steps": [
+    "Escreva uma fórmula química (por exemplo H2O, Ca(OH)2, Fe4[Fe(CN)6]3 ou CuSO4·5H2O) ou clique num dos compostos predefinidos para o carregar de imediato.",
+    "Consulte a massa molar em g/mol, a fórmula empírica reduzida, o número total de átomos e a tabela com a percentagem em massa de cada elemento.",
+    "Converta gramas em moles e vice-versa com o conversor estequiométrico integrado e depois copie o resumo ou transfira o detalhe num ficheiro CSV."
+  ],
+  "example": "Para a água (H2O): 2 × 1,008 (H) + 1 × 15,999 (O) = 18,015 g/mol (11,19% H, 88,81% O, 3 átomos, fórmula empírica H2O). Para a glicose (C6H12O6): 6 × 12,011 (C) + 12 × 1,008 (H) + 6 × 15,999 (O) = 180,156 g/mol (40,00% C, 6,71% H, 53,28% O, 24 átomos), que se reduz pelo MDC(6, 12, 6) = 6 à fórmula empírica CH2O.",
+  "faqs": [
+    {
+      "q": "Como introduzo hidratos e parênteses encaixados?",
+      "a": "Use parênteses curvos (), retos [] ou chavetas {} para grupos encaixados, como Al2(SO4)3 e Fe4[Fe(CN)6]3. Nos hidratos, separe as moléculas de água com um ponto médio (·), um ponto (.), uma marca de lista (•) ou um asterisco (*), por exemplo CuSO4·5H2O, CuSO4.5H2O ou CuSO4*5H2O. Também são aceites índices Unicode colados (como H₂O)."
+    },
+    {
+      "q": "Que massas atómicas utiliza esta calculadora?",
+      "a": "Todos os cálculos utilizam as massas atómicas padrão abreviadas da IUPAC/CIAAW (g/mol) dos elementos 1 a 118, por exemplo H = 1,008, C = 12,011, N = 14,007, O = 15,999, Na = 22,990, S = 32,06, Cl = 35,45 e Cu = 63,546. Os elementos radioativos sem massa atómica padrão usam o número de massa do isótopo de maior tempo de meia-vida."
+    },
+    {
+      "q": "Qual é a diferença entre fórmula molecular e fórmula empírica?",
+      "a": "A fórmula molecular indica o número real de átomos de cada elemento numa molécula (C6H12O6 no caso da glicose), enquanto a fórmula empírica divide todos os índices pelo máximo divisor comum para obter a menor proporção de números inteiros (CH2O para a glicose). A fórmula empírica é escrita segundo o sistema de Hill (C, depois H e o resto por ordem alfabética)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Introdução da fórmula",
+    "formulaLabel": "Fórmula química",
+    "formulaPlaceholder": "ex.: H2O, Ca(OH)2, CuSO4·5H2O",
+    "formulaHint": "Aceita (), [], {}, coeficientes iniciais, índices Unicode e pontos de hidratação (· . *).",
+    "presetsLabel": "Compostos comuns",
+    "presetWater": "Água (H2O)",
+    "presetGlucose": "Glicose (C6H12O6)",
+    "presetNacl": "Sal de cozinha (NaCl)",
+    "presetCalciumHydroxide": "Hidróxido de cálcio (Ca(OH)2)",
+    "presetCopperSulfate": "Sulfato de cobre penta-hidratado (CuSO4·5H2O)",
+    "presetSulfuricAcid": "Ácido sulfúrico (H2SO4)",
+    "presetCaffeine": "Cafeína (C8H10N4O2)",
+    "converterHeading": "Conversor de gramas ↔ moles",
+    "gramsLabel": "Massa (g)",
+    "molesLabel": "Quantidade de matéria (mol)",
+    "converterHint": "Altere qualquer um dos valores para converter de imediato com a massa molar atual.",
+    "converterError": "Introduza um número válido e não negativo para converter entre gramas e moles.",
+    "resetDefaults": "Repor predefinições",
+    "resultsHeading": "Massa molar e composição",
+    "molarMassLabel": "Massa molar",
+    "unitGPerMol": "g/mol",
+    "unitGrams": "g",
+    "unitMoles": "mol",
+    "unitPercent": "%",
+    "empiricalLabel": "Fórmula empírica",
+    "totalAtomsLabel": "Número total de átomos",
+    "formulaNormalizedLabel": "Fórmula interpretada",
+    "elementCountLabel": "Elementos diferentes",
+    "breakdownHeading": "Composição elementar",
+    "colSymbol": "Símbolo",
+    "colElement": "Elemento",
+    "colCount": "Quantidade",
+    "colAtomicMass": "Massa atómica (g/mol)",
+    "colSubtotal": "Subtotal (g/mol)",
+    "colPercent": "% em massa",
+    "summaryTitle": "Resumo da massa molar",
+    "copySummaryLabel": "Copiar resumo",
+    "csvFilename": "detalhe-massa-molar.csv",
+    "errEmpty": "Introduza uma fórmula química (por exemplo H2O ou C6H12O6).",
+    "errTooLong": "A fórmula é demasiado longa (máximo de {detail} caracteres).",
+    "errEmptySegment": "Falta uma fórmula química junto a um ponto de hidratação ou a um coeficiente.",
+    "errUnknownElement": "Símbolo de elemento desconhecido: {detail}. Verifique as maiúsculas (por exemplo, Co e CO são diferentes).",
+    "errUnmatchedParen": "Parêntese ou chaveta sem par ({detail}). Cada abertura tem de ter o respetivo fecho.",
+    "errMismatchedParen": "Par de parênteses incompatível ({detail}). Faça corresponder corretamente (), [] e {}.",
+    "errEmptyGroup": "Não são permitidos parênteses vazios. Acrescente elementos dentro do grupo.",
+    "errZeroMultiplier": "Os coeficientes e índices têm de ser pelo menos 1 (valor recebido: {detail}).",
+    "errInvalidNumber": "O multiplicador {detail} está fora do intervalo suportado (de 1 a 10\u00a0000).",
+    "errInvalidCharacter": "Carácter não suportado \"{detail}\" na fórmula. Utilize letras, números, (), [], {} e pontos de hidratação.",
+    "errMaxDepth": "O encaixe de parênteses é demasiado profundo (máximo de 32 níveis).",
+    "errOverflow": "O número total de átomos é demasiado grande para ser calculado com segurança."
+  }
+}

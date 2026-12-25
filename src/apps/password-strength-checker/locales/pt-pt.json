@@ -1,22 +1,22 @@
 {
-  "name": "Verificador de robustez de palavras-passe, entropia e tempo de craqueamento",
-  "title": "Robustez de palavras-passe e tempo de craqueamento (offline)",
-  "summary": "Estime a entropia bruta e a entropia ajustada por padrões de uma palavra-passe, identifique padrões fracos e compare os tempos de craqueamento em 4 cenários de ataque, localmente.",
-  "description": "Meça em privado a força real das suas palavras-passe no navegador: entropia, penalizações por padrões e tempos de craqueamento (online, bcrypt/Argon2, GPU).",
-  "keywords": "verificar robustez palavra-passe calculadora entropia palavra-passe tempo de craqueamento estimador bcrypt argon2 sha256 frase-passe segurança de palavras-passe offline",
+  "name": "Verificador de robustez de palavras-passe, entropia e tempo de quebra",
+  "title": "Testar a força da palavra-passe e o tempo de quebra",
+  "summary": "Estime a entropia bruta e a entropia ajustada por padrões de uma palavra-passe, identifique padrões fracos e compare os tempos de quebra em 4 cenários de ataque, localmente.",
+  "description": "Teste a força da sua palavra-passe no navegador: entropia, penalizações por padrões e tempos de quebra estimados (online, bcrypt/Argon2, GPU).",
+  "keywords": "verificar robustez palavra-passe calculadora entropia palavra-passe tempo de quebra estimador bcrypt argon2 sha256 frase-passe segurança de palavras-passe",
   "steps": [
     "Introduza uma palavra-passe (ou clique num exemplo de padrão identificado) no campo com máscara. A sua palavra-passe nunca é guardada, registada nem enviada pela rede.",
     "Compare a entropia bruta do conjunto de caracteres com a estimativa realista ajustada por penalizações, o nível de robustez e os avisos de padrões fracos detetados.",
-    "Consulte os tempos de craqueamento para as quatro velocidades de ataque e siga as sugestões da lista de controlo para alongar ou diversificar credenciais fracas."
+    "Consulte os tempos de quebra para as quatro velocidades de ataque e siga as sugestões da lista de controlo para alongar ou diversificar credenciais fracas."
   ],
-  "example": "Uma palavra-passe aleatória de 8 caracteres, em minúsculas e números (\"k7m2p9q4\", conjunto de 36), dá 41,36 bits brutos e 35,36 bits efetivos após a penalização por comprimento curto: craqueada em menos de 1 segundo por uma GPU rápida (10¹¹/s) ou em 26 dias contra bcrypt/Argon2 lento (10 000/s). Uma palavra-passe mista de 16 caracteres (\"K7#mP2$vL9@xQ4!n\", conjunto de 94) chega a 104,87 bits (cerca de 5,9 biliões de anos numa GPU rápida). Uma frase-passe de 4 palavras (\"amber-velvet-orbit-cedar\", 24 caracteres, conjunto de 58) soma 140,59 bits do conjunto de caracteres (mais de 1 bilião de anos); e, mesmo com a entropia conservadora de uma lista de palavras Diceware (4 × log₂(7 776) = 51,70 bits), supera com facilidade uma cadeia aleatória curta de 8 caracteres.",
+  "example": "Uma palavra-passe aleatória de 8 caracteres, em minúsculas e números (\"k7m2p9q4\", conjunto de 36), dá 41,36 bits brutos e 35,36 bits efetivos após a penalização por comprimento curto: quebrada em menos de 1 segundo por uma GPU rápida (10¹¹/s) ou em 26 dias contra bcrypt/Argon2 lento (10 000/s). Uma palavra-passe mista de 16 caracteres (\"K7#mP2$vL9@xQ4!n\", conjunto de 94) chega a 104,87 bits (cerca de 5,9 biliões de anos numa GPU rápida). Uma frase-passe de 4 palavras (\"amber-velvet-orbit-cedar\", 24 caracteres, conjunto de 58) soma 140,59 bits do conjunto de caracteres (mais de 1 bilião de anos); e, mesmo com a entropia conservadora de uma lista de palavras Diceware (4 × log₂(7 776) = 51,70 bits), supera com facilidade uma cadeia aleatória curta de 8 caracteres.",
   "faqs": [
     {
       "q": "O que é a entropia de uma palavra-passe em bits e por que razão são apresentados dois números?",
-      "a": "A entropia bruta do conjunto de caracteres (comprimento × log₂(tamanho do conjunto)) assume que cada carácter foi escolhido ao acaso, o que sobrestima muito padrões humanos como \"password123\" ou \"Summer2024!\". A nossa entropia efetiva subtrai penalizações realistas por palavras comuns já expostas em fugas de dados, substituições leet, percursos de teclado, sequências simples, repetições, anos e comprimento curto. O tempo médio de craqueamento é modelado como 2^(H − 1) ÷ tentativas por segundo."
+      "a": "A entropia bruta do conjunto de caracteres (comprimento × log₂(tamanho do conjunto)) assume que cada carácter foi escolhido ao acaso, o que sobrestima muito padrões humanos como \"password123\" ou \"Summer2024!\". A nossa entropia efetiva subtrai penalizações realistas por palavras comuns já expostas em fugas de dados, substituições leet, percursos de teclado, sequências simples, repetições, anos e comprimento curto. O tempo médio de quebra é modelado como 2^(H − 1) ÷ tentativas por segundo."
     },
     {
-      "q": "Porque é que uma GPU rápida, offline, craqueia palavras-passe milhões de vezes mais depressa do que bcrypt ou Argon2?",
+      "q": "Porque é que uma GPU rápida, offline, quebra palavras-passe milhões de vezes mais depressa do que bcrypt ou Argon2?",
       "a": "Quando uma base de dados é exposta, os atacantes podem testar tentativas offline à velocidade do próprio hardware. Hashes rápidos como SHA-256 ou NTLM permitem que sistemas com GPU cheguem a cerca de 100 mil milhões (10¹¹) de tentativas por segundo, ao passo que hashes de palavras-passe intencionalmente lentos e exigentes em memória, como Argon2 ou bcrypt, limitam os ataques a cerca de 10 000 tentativas por segundo (ou menos) em hardware comparável."
     },
     {
@@ -41,7 +41,7 @@
     "errorTooLong": "A entrada excede o comprimento máximo de 256 caracteres.",
     "outputHeading": "Estimativa de robustez e entropia",
     "meterLabel": "Robustez da palavra-passe",
-    "emptyState": "Introduza uma palavra-passe acima ou escolha um exemplo de padrão para calcular a entropia e os tempos estimados de craqueamento.",
+    "emptyState": "Introduza uma palavra-passe acima ou escolha um exemplo de padrão para calcular a entropia e os tempos estimados de quebra.",
     "tierVeryWeak": "Muito fraca",
     "tierWeak": "Fraca",
     "tierFair": "Razoável",
@@ -71,11 +71,11 @@
     "penaltyYear": "Contém um padrão de ano provável ({detail})",
     "penaltyLeetSubstitution": "Parece uma palavra com substituições leet previsíveis (por exemplo, @, 0, 3, $)",
     "penaltyShortLength": "O comprimento curto aumenta o risco de força bruta (procure 12 caracteres ou mais)",
-    "scenariosHeading": "Tempo estimado de craqueamento (caso médio)",
+    "scenariosHeading": "Tempo estimado de quebra (caso médio)",
     "scenariosNote": "O tempo médio de pesquisa é igual a 2^(entropia efetiva − 1) ÷ tentativas por segundo.",
     "colScenario": "Cenário de ataque",
     "colSpeed": "Velocidade (tentativas/s)",
-    "colCrackTime": "Tempo estimado de craqueamento",
+    "colCrackTime": "Tempo estimado de quebra",
     "scenarioOnlineThrottled": "Online com limitação de tentativas",
     "scenarioOnlineThrottledDesc": "Formulário de início de sessão com bloqueio ou limitação",
     "scenarioOnlineUnthrottled": "Online sem limitação",

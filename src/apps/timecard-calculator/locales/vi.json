@@ -2,7 +2,7 @@
   "name": "Tính giờ làm & bảng công",
   "title": "Công cụ tính giờ làm theo tuần có trừ nghỉ trưa",
   "summary": "Tính tổng giờ làm việc hằng tuần có trừ thời gian nghỉ trưa, hỗ trợ ca đêm qua ngày, làm tròn giờ, tính tăng ca và xuất CSV.",
-  "description": "Bảng tính công và giờ làm theo tuần miễn phí: tự động trừ giờ nghỉ không lương, hỗ trợ ca qua đêm, làm tròn 5/6/15 phút, tính lương thường và tăng ca, xuất tệp CSV chuẩn RFC-4180.",
+  "description": "Tính giờ làm theo tuần miễn phí: trừ giờ nghỉ không lương, hỗ trợ ca qua đêm, làm tròn 5/6/15 phút, tính lương tăng ca và xuất CSV.",
   "keywords": "tính giờ làm bảng chấm công tính công theo tuần trừ giờ nghỉ trưa ca qua đêm tính lương tăng ca xuất csv",
   "steps": [
     "Bật các ngày có đi làm rồi nhập giờ vào, giờ ra theo định dạng 24 giờ HH:MM cùng số phút nghỉ trưa không lương (hoặc bấm nút điền nhanh).",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Dữ liệu bảng công của tôi có bị gửi lên máy chủ không?",
-      "a": "Không. Mọi phép tính, bản tóm tắt và tệp CSV đều được xử lý hoàn toàn trên trình duyệt của bạn, không gửi dữ liệu qua mạng."
+      "a": "Không. Mọi phép tính, bản tóm tắt và tệp CSV đều được xử lý trên trình duyệt của bạn. Giờ làm và mức lương bạn nhập không bị gửi đi, không được lưu và không được đưa vào địa chỉ trang."
     }
   ],
   "ui": {

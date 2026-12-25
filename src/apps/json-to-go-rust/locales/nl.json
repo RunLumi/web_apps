@@ -1,0 +1,56 @@
+{
+  "name": "JSON naar Go- en Rust-structs",
+  "title": "JSON naar Go-struct en Rust Serde-struct converteren",
+  "summary": "Genereer idiomatische Go-structs of Rust Serde-structs uit JSON-data, met slimme veldnamen en herkenning van nullable velden.",
+  "description": "Zet JSON om in Go-structs met json-tags of Rust Serde-structs met Option<T> en Vec<T>. Houdt rekening met Go-afkortingen, null en Rust-keywords.",
+  "keywords": "json naar go struct, json naar rust struct, json converteren naar golang, serde struct genereren, json to go, omitempty, serde rename",
+  "steps": [
+    "Plak je JSON (maximaal 500 KB) of laat het ingebouwde voorbeeld van een API-gebruiker staan.",
+    "Wissel tussen de tabbladen Go-struct en Rust Serde, geef de rootstruct een naam en stel opties in zoals omitempty, inline nesten, any/interface{} of pub-velden.",
+    "Bekijk de cijfers over de afgeleide structs, kopieer de gegenereerde code of download die als .go- of .rs-bestand."
+  ],
+  "example": "De invoer {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} met rootnaam Account levert de Go-structs Account (UserID int64, APIURL string, Type string, Posts []Post met json-omitempty-tags) en Post (ID int64, Summary *string) op. In de Rust Serde-modus krijg je pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) en pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Hoe worden Go-afkortingen en Rust-keywords verwerkt?",
+      "a": "In Go-veldnamen komen standaardafkortingen zoals ID, URL, API, HTTP, JSON en UUID in hoofdletters (api_url wordt APIURL en user_id wordt UserID). Rust-veldnamen gebruiken snake_case, krijgen #[serde(rename = \"...\")] als de JSON-sleutel afwijkt, en keywords zoals type, match en ref worden geëscapet als r#type, r#match en r#ref. Een Rust-structnaam die botst met String, Vec, Option, Self, Serialize of Deserialize krijgt een volgnummer als achtervoegsel."
+    },
+    {
+      "q": "Wat gebeurt er met null-waarden en arrays met afwijkende elementen?",
+      "a": "Bij een array van objecten worden alle sleutels samengevoegd tot één struct. Velden die null zijn of in een element ontbreken, worden in Go een pointer (*T) (slices en any / interface{} blijven zoals ze zijn) en in Rust een Option<T>. Gemengde gehele en decimale getallen worden verbreed tot float64 / f64, en lege of niet-compatibele arrays vallen terug op any / interface{} of serde_json::Value."
+    },
+    {
+      "q": "Wordt mijn JSON naar een server geüpload?",
+      "a": "Nee. Het parsen, het afleiden van typen en het genereren van code gebeuren in je browser. De JSON die je invoert wordt nooit verzonden, opgeslagen of aan het paginaadres toegevoegd."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON-invoer",
+    "inputPlaceholder": "Plak hier een JSON-object of -array…",
+    "formatJson": "JSON opmaken",
+    "loadSample": "Voorbeeld laden",
+    "clear": "Wissen",
+    "rootNameLabel": "Naam van de rootstruct",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Naam van de rootstruct",
+    "jsonInputAria": "JSON-invoer",
+    "targetLabel": "Uitvoerformaat",
+    "targetGo": "Go-struct",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Opties",
+    "omitEmptyToggle": "omitempty toevoegen aan json-tags (Go)",
+    "inlineToggle": "Geneste structs inline zetten (Go)",
+    "useAnyToggle": "any gebruiken in plaats van interface{} (Go)",
+    "pubFieldsToggle": "pub toevoegen aan structs en velden (Rust)",
+    "outputHeading": "Gegenereerde code",
+    "emptyPrompt": "Plak JSON of klik op Voorbeeld laden om structs te genereren.",
+    "statStructs": "Structs",
+    "statFields": "Velden",
+    "statNullable": "Kan null zijn",
+    "statOptional": "Optioneel",
+    "errorTooLarge": "De JSON is groter dan de limiet van 500 KB. Kort de invoer in en probeer het opnieuw.",
+    "errorMaxDepth": "De JSON is dieper genest dan het maximum van 32 niveaus.",
+    "errorInvalidJson": "Ongeldige JSON-syntaxis.",
+    "errorLineColumn": "Regel {line}, kolom {col}"
+  }
+}
