@@ -1,8 +1,8 @@
 {
   "name": "Simplificador y calculadora de fracciones",
-  "title": "Simplificador de fracciones, conversor de números mixtos y calculadora exacta",
+  "title": "Simplificar fracciones, convertir a mixtos y calculadora",
   "summary": "Reduce fracciones con el MCD, convierte números mixtos y calcula operaciones exactas.",
-  "description": "Simplifica fracciones a su mínima expresión, convierte entre fracciones impropias y números mixtos, consulta sus valores decimal y porcentual, y suma, resta, multiplica o divide con precisión exacta usando BigInt.",
+  "description": "Simplifica fracciones a su mínima expresión, convierte impropias y mixtos, muestra decimal y porcentaje, y suma, resta, multiplica o divide sin redondeo.",
   "keywords": "simplificador de fracciones calculadora número mixto reducir fracción MCD mcm decimal porcentaje operaciones",
   "steps": [
     "Elige el modo Simplificar y convertir o el modo Sumar / Restar / Multiplicar / Dividir.",

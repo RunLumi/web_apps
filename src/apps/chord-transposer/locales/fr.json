@@ -2,7 +2,7 @@
   "name": "Transposeur d'accords",
   "title": "Transposer les accords d'une chanson en demi-tons",
   "summary": "Changez en quelques secondes la tonalité de vos feuilles d'accords pour guitare ou piano.",
-  "description": "Transposez paroles avec accords et formats ChordPro en demi-tons, choisissez dièses ou bémols, conservez l'espacement et obtenez la case du capodastre conseillée.",
+  "description": "Transposez paroles avec accords et ChordPro en demi-tons, choisissez dièses ou bémols, gardez l'espacement et voyez la case de capodastre conseillée.",
   "keywords": "transposeur accords transposer guitare accords demi-tons capodastre chordpro dièses bémols changement tonalité",
   "steps": [
     "Collez des paroles avec accords ou une feuille ChordPro dans la zone de saisie.",

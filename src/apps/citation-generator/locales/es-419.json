@@ -1,8 +1,8 @@
 {
   "name": "Generador de citas APA / MLA / Chicago",
-  "title": "Generador de citas APA, MLA y Chicago con exportación a BibTeX",
+  "title": "Generador de citas APA, MLA y Chicago que exporta a BibTeX",
   "summary": "Convierte sitios web, libros y artículos de revista en citas APA 7, MLA 9, Chicago 17 y BibTeX.",
-  "description": "Crea citas en APA 7, MLA 9, Chicago 17 y BibTeX en tu navegador. Ingresa hasta cinco autores, revisa las citas en el texto y copia o descarga la bibliografía.",
+  "description": "Crea citas en APA 7, MLA 9, Chicago 17 y BibTeX en tu navegador. Ingresa hasta cinco autores y DOI, revisa las citas en el texto y copia o descarga.",
   "keywords": "generador de citas apa 7 mla 9 chicago 17 bibtex referencias bibliografía formato académico",
   "steps": [
     "Elige el tipo de fuente (sitio web, libro o artículo de revista) e ingresa hasta cinco autores con nombre y apellido.",

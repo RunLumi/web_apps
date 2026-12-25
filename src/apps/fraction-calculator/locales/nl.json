@@ -2,7 +2,7 @@
   "name": "Breuken rekenmachine",
   "title": "Breuken vereenvoudigen, optellen en omzetten",
   "summary": "Vereenvoudig breuken met de ggd, zet gemengde getallen om en reken exact.",
-  "description": "Vereenvoudig breuken zo ver mogelijk, zet oneigenlijke breuken om in gemengde getallen, bekijk decimaal en procent en reken exact met plus, min, keer en delen.",
+  "description": "Vereenvoudig breuken zo ver mogelijk, zet oneigenlijke breuken om in gemengde getallen, bekijk decimaal en procent en reken exact: plus, min, keer, delen.",
   "keywords": "breuken rekenmachine breuken vereenvoudigen gemengd getal oneigenlijke breuk ggd kgv breuken optellen breuk naar decimaal procent",
   "steps": [
     "Kies de modus Vereenvoudigen en omzetten of de modus Optellen / Aftrekken / Vermenigvuldigen / Delen.",

@@ -2,7 +2,7 @@
   "name": "Doppelte Zeilen entfernen & Liste sortieren",
   "title": "Doppelte Zeilen entfernen und Listen alphabetisch sortieren",
   "summary": "Duplikate entfernen, Leerzeichen kürzen, Leerzeilen löschen und Listen alphabetisch, numerisch oder nach Länge sortieren.",
-  "description": "Textlisten bereinigen: doppelte Zeilen löschen, Leerzeichen kürzen, Leerzeilen überspringen, Häufigkeiten prüfen, alphabetisch, numerisch, nach Länge sortieren.",
+  "description": "Textlisten bereinigen: doppelte Zeilen löschen, Leerzeichen kürzen, Leerzeilen überspringen, Häufigkeiten zeigen und nach A–Z, Zahl oder Länge sortieren.",
   "keywords": "doppelte zeilen entfernen liste alphabetisch sortieren duplikate löschen text bereinigen eindeutige zeilen numerisch sortieren",
   "steps": [
     "Füge eine Liste mit Zeilen ein oder tippe sie ein (bis zu 1.000.000 Zeichen oder 100.000 Zeilen).",

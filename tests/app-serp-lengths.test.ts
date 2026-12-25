@@ -31,6 +31,16 @@ const APPS = [
   'utm-link-builder',
   'redirect-rule-generator',
   'nether-portal-calculator',
+  'dedupe-sort-lines',
+  'llms-txt-generator',
+  'fraction-calculator',
+  'chord-transposer',
+  'decision-matrix',
+  'citation-generator',
+  'house-flip-calculator',
+  'scientific-notation-converter',
+  'concrete-calculator',
+  'business-days-calculator',
 ] as const;
 
 for (const slug of APPS) {

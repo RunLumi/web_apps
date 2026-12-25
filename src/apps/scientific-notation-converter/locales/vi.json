@@ -1,8 +1,8 @@
 {
   "name": "Đổi ký hiệu khoa học & Chữ số có nghĩa",
-  "title": "Đổi ký hiệu khoa học, ký hiệu E, ký hiệu kỹ thuật & đếm chữ số có nghĩa",
+  "title": "Đổi ký hiệu khoa học, E, kỹ thuật & đếm chữ số có nghĩa",
   "summary": "Chuyển đổi qua lại giữa số thập phân, ký hiệu khoa học, ký hiệu E và ký hiệu kỹ thuật kèm đếm và làm tròn chữ số có nghĩa chính xác.",
-  "description": "Phân tích số thập phân chuẩn, ký hiệu E hoặc dạng × 10^ bằng phép toán chuỗi chính xác, đếm đúng chữ số có nghĩa, làm tròn từ 1 đến 15 chữ số có nghĩa và sao chép kết quả tức thì.",
+  "description": "Phân tích chính xác số thập phân, ký hiệu E hoặc × 10^, đếm chữ số có nghĩa, làm tròn từ 1 đến 15 chữ số và sao chép kết quả dạng khoa học hoặc ký hiệu E.",
   "keywords": "ký hiệu khoa học chữ số có nghĩa ký hiệu e ký hiệu kỹ thuật làm tròn số bậc độ lớn chuyển đổi toán học",
   "steps": [
     "Nhập số ở dạng thập phân chuẩn (0.00450), ký hiệu E (6.022e23) hoặc dạng × 10^ (4.5 × 10^-3), hay chọn nhanh một ví dụ có sẵn.",

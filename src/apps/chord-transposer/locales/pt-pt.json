@@ -2,7 +2,7 @@
   "name": "Transpositor de acordes",
   "title": "Transpor os acordes para cima ou para baixo em semitons",
   "summary": "Mude em segundos folhas de acordes de guitarra e piano para qualquer tonalidade.",
-  "description": "Transponha letras com acordes e colchetes ChordPro em semitons, escolha sustenidos ou bemóis, mantenha o espaçamento e obtenha a casa sugerida para o capotraste.",
+  "description": "Transponha letras com acordes e colchetes ChordPro em semitons, escolha sustenidos ou bemóis, mantenha espaços e obtenha a casa sugerida para o capotraste.",
   "keywords": "transpositor acordes transpor acordes guitarra tom semitons capotraste chordpro sustenidos bemóis mudar tonalidade",
   "steps": [
     "Cole na caixa de entrada uma letra com acordes ou uma canção em ChordPro.",

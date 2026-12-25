@@ -2,7 +2,7 @@
   "name": "Matriz de decisión ponderada",
   "title": "Matriz de decisión ponderada y pros y contras (compartible)",
   "summary": "Califica opciones con criterios ponderados, ordena al ganador y compártelo por URL.",
-  "description": "Compara hasta 8 opciones con 10 criterios ponderados en una matriz rápida de pros y contras. Calcula totales ordenados, exporta a CSV o comparte un enlace compacto.",
+  "description": "Compara hasta 8 opciones con 10 criterios ponderados en una matriz rápida de pros y contras. Calcula el ranking, exporta a CSV o comparte un enlace corto.",
   "keywords": "matriz de decisión ponderada pros contras evaluador ranking comparación csv compartible",
   "steps": [
     "Añade hasta 10 criterios de decisión y asigna a cada uno un peso del 1 al 10.",

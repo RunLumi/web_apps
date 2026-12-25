@@ -2,7 +2,7 @@
   "name": "Business Days Calculator",
   "title": "Working & business days calculator between two dates",
   "summary": "Count working days between dates or add and subtract business days, excluding weekends and holidays.",
-  "description": "Calculate working and business days between two calendar dates or find a target business date by adding or subtracting workdays, with custom weekend presets and holiday exclusions.",
+  "description": "Calculate working days between two dates, or find a business date by adding or subtracting workdays, with custom weekend presets and holiday exclusions.",
   "keywords": "business days calculator working days between two dates workday counter exclude weekends holidays add business days",
   "steps": [
     "Choose Count between dates or Add / subtract business days mode.",

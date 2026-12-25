@@ -2,7 +2,7 @@
   "name": "Trình tạo tệp llms.txt",
   "title": "Tạo và kiểm tra tệp Markdown llms.txt cho trang web",
   "summary": "Sắp xếp tóm tắt trang web, tài liệu và liên kết tùy chọn thành tệp llms.txt chuẩn.",
-  "description": "Khởi tạo, kiểm tra tính hợp lệ hoặc định dạng lại tệp chỉ mục llms.txt cho trình thu thập AI và mô hình ngôn ngữ. Kiểm tra URL, tự động xếp mục Optional xuống cuối và tải xuống ngay trên trình duyệt.",
+  "description": "Tạo, kiểm tra hoặc định dạng lại tệp chỉ mục llms.txt dạng Markdown cho trình thu thập AI và LLM. Kiểm tra URL, xếp mục Optional ở cuối và tải về máy.",
   "keywords": "llms.txt trình tạo định dạng markdown ai seo chỉ mục trang web tài liệu",
   "steps": [
     "Nhập tên trang web, câu tóm tắt dạng trích dẫn và ghi chú ngữ cảnh cần thiết cho mô hình ngôn ngữ.",

@@ -1,8 +1,8 @@
 {
   "name": "Calculadora de flipping de casas (regla del 70%)",
-  "title": "Calculadora de flipping de casas: regla del 70%, MAO y ganancia",
+  "title": "Calculadora flipping de casas: regla 70%, MAO y ganancia",
   "summary": "Calcula la oferta máxima permitida (MAO) según la regla del 70%, el presupuesto de remodelación, los costos de financiamiento, la ganancia neta, el ROI cash-on-cash y el ARV de equilibrio.",
-  "description": "Calcula la MAO por la regla del 70%, el costo del préstamo hard money, la ganancia neta, el efectivo necesario y el ROI de tu flipping de casas, y exporta un CSV.",
+  "description": "Calcula MAO (regla 70%), préstamo hard money solo interés, puntos, costos de tenencia y cierre, efectivo necesario, ROI anualizado y ganancia; exporta CSV.",
   "keywords": "calculadora flipping de casas regla del 70 mao house flipping remodelación ganancia roi préstamo hard money punto de equilibrio arv",
   "steps": [
     "Ingresa el valor posterior a la reparación (ARV) estimado, el precio de compra objetivo y el presupuesto total de remodelación.",

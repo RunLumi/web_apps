@@ -2,7 +2,7 @@
   "name": "Conversor de notação científica e algarismos significativos",
   "title": "Notação científica e algarismos significativos: conversor",
   "summary": "Converta números entre a forma decimal, a notação científica, a notação E e a notação de engenharia, com contagem e arredondamento exatos.",
-  "description": "Converta decimais e expressões em notação E ou × 10^, conte os algarismos significativos, arredonde de 1 a 15 e copie o resultado em notação científica ou E.",
+  "description": "Converta decimais e expressões em notação E ou × 10^, conte algarismos significativos, arredonde de 1 a 15 e copie o resultado em notação científica ou E.",
   "keywords": "conversor de notação científica calculadora de algarismos significativos arredondamento notação e notação de engenharia ordem de grandeza mantissa expoente",
   "steps": [
     "Introduza qualquer número na forma decimal normal (0.00450), em notação E (6.022e23) ou no formato × 10^ (4.5 × 10^-3), ou escolha um exemplo rápido.",

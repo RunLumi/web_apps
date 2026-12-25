@@ -1,8 +1,8 @@
 {
   "name": "Calculadora de concreto y bolsas",
-  "title": "Calculadora de concreto: metros cúbicos y bolsas para losas y columnas",
+  "title": "Calculadora de concreto: m³ y bolsas para losas y zapatas",
   "summary": "Saca cuánto concreto ocupas en m³ o yardas cúbicas y cuántas bolsas de premezclado comprar (25 kg, 40 lb, 60 lb y 80 lb), con desperdicio.",
-  "description": "¿Cuánto concreto necesito para mi losa? Calcula volumen y bolsas de concreto premezclado para pisos, patios, columnas redondas, tubos de cimbra y zapatas, en metros o en pies, y exporta a CSV.",
+  "description": "Calcula volumen, bolsas y peso seco para losas, columnas redondas, tubos de cimbra y zapatas, en metros o pies. Suma desperdicio y exporta a CSV.",
   "keywords": "calculadora de concreto calcular concreto para losa cuántos bultos de concreto bolsas costales zapata columna castillo cimbra premezclado metros cúbicos",
   "steps": [
     "Elige la forma (Losa / Patio, Columna redonda / Tubo de cimbra o Zapata / Guarnición) y cambia entre Métrico (m / cm) e Imperial (ft / in).",
