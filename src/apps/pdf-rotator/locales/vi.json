@@ -1,23 +1,23 @@
 {
   "name": "Xoay trang PDF",
-  "title": "Xoay trang PDF vĩnh viễn trực tuyến (Riêng tư trên trình duyệt)",
+  "title": "Xoay trang PDF vĩnh viễn (riêng tư, ngay trên trình duyệt)",
   "summary": "Xoay từng trang hoặc hàng loạt trang PDF theo góc 90°, 180°, 270° và lưu vĩnh viễn hướng trang ngay trên trình duyệt.",
-  "description": "Xoay vĩnh viễn các trang PDF trực tiếp trên trình duyệt mà không tải tệp lên máy chủ. Hỗ trợ xoay tất cả, trang lẻ, trang chẵn, khoảng trang tùy chọn hoặc từng trang với xem trước trực quan.",
+  "description": "Xoay vĩnh viễn các trang trong mọi tệp PDF ngay trên trình duyệt, không tải lên. Xoay tất cả, trang lẻ, trang chẵn, khoảng trang hoặc từng trang.",
   "keywords": "xoay trang pdf xoay pdf vĩnh viễn chỉnh hướng trang pdf xoay 90 độ riêng tư cục bộ trình duyệt",
   "steps": [
     "Chọn hoặc kéo thả tệp PDF để đọc cục bộ số trang, kích thước và góc xoay hiện tại ngay trên trình duyệt.",
-    "Dùng bảng xoay hàng loạt (Tất cả, Trang lẻ, Trang chẵn hoặc khoảng trang) hay nút trên từng thẻ trang để xoay -90°, +90° hoặc 180°.",
+    "Dùng bảng xoay hàng loạt (Tất cả, Trang lẻ, Trang chẵn hoặc khoảng trang) để xoay -90°, +90° hoặc 180°, hoặc nút trên từng thẻ trang để xoay từng bước -90° hoặc +90°.",
     "Kiểm tra biểu tượng hướng trang và góc xoay cuối cùng, sau đó bấm Xoay & tải PDF để lưu vĩnh viễn."
   ],
-  "example": "Với tệp scan-notes.pdf gồm 4 trang (đều đang ở 0°), chọn Trang chẵn rồi bấm +90° (theo chiều kim đồng hồ), sau đó xoay riêng Trang 1 thêm 180°. Kết quả có 3 trang thay đổi (Trang 1 → 180°, Trang 2 → 90°, Trang 3 giữ 0°, Trang 4 → 90°) và tải về tệp scan-notes-rotated.pdf.",
+  "example": "Với tệp scan-notes.pdf gồm 4 trang (đều đang ở 0°), chọn Trang chẵn rồi bấm +90° (theo chiều kim đồng hồ), sau đó bấm +90° hai lần trên thẻ Trang 1. Kết quả có 3 trang thay đổi (Trang 1 → 180°, Trang 2 → 90°, Trang 3 giữ 0°, Trang 4 → 90°) và tải về tệp scan-notes-rotated.pdf.",
   "faqs": [
     {
       "q": "Góc xoay có được lưu vĩnh viễn hay chỉ đổi tạm khi xem?",
-      "a": "Được lưu vĩnh viễn. Công cụ cập nhật trực tiếp thông số /Rotate bên trong tệp PDF cho từng trang thay đổi, nên mọi phần mềm đọc PDF, trình duyệt, điện thoại hay máy in đều mở đúng hướng mới."
+      "a": "Được lưu vĩnh viễn. Công cụ cập nhật trực tiếp thông số /Rotate bên trong tệp PDF cho từng trang thay đổi, nên các trình xem PDF, trình duyệt và máy in tuân theo thông số /Rotate chuẩn sẽ mở đúng hướng mới."
     },
     {
       "q": "Tệp PDF của tôi có bị tải lên máy chủ không?",
-      "a": "Không. Toàn bộ quá trình đọc, xoay và xuất tệp đều diễn ra trong bộ nhớ trình duyệt mà không gửi bất kỳ dữ liệu nào qua mạng. Khi bạn đóng hoặc tải lại trang, dữ liệu sẽ biến mất."
+      "a": "Không. Tệp được đọc, xoay và lưu trong bộ nhớ trình duyệt của bạn. Công cụ không tải lên, gửi đi hay lưu trữ tệp, và khi bạn đóng hoặc tải lại trang thì dữ liệu tệp sẽ bị xóa."
     },
     {
       "q": "Có xoay được tệp PDF đặt mật khẩu hoặc bị mã hóa không?",

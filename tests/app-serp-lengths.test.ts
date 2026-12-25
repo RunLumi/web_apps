@@ -44,6 +44,8 @@ const APPS = [
   'expense-splitter',
   'combinatorics-calculator',
   'json-to-go-rust',
+  'molar-mass-calculator',
+  'pdf-rotator',
 ] as const;
 
 for (const slug of APPS) {

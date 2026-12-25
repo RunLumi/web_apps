@@ -1,8 +1,8 @@
 {
   "name": "Tính khối lượng mol (M)",
-  "title": "Tính khối lượng mol phân tử & thành phần phần trăm (118 nguyên tố)",
+  "title": "Máy tính khối lượng mol & phân tử khối (118 nguyên tố)",
   "summary": "Tính nhanh khối lượng mol (g/mol), công thức thực nghiệm, tổng số nguyên tử, phần trăm khối lượng từng nguyên tố và quy đổi gam ↔ mol theo chuẩn IUPAC cho đủ 118 nguyên tố hóa học.",
-  "description": "Công cụ tính khối lượng mol và phân tử khối miễn phí, hỗ trợ dấu ngoặc lồng nhau (), [], {}, hệ số nhân phía trước và tinh thể ngậm nước (như CuSO4·5H2O). Có biểu đồ tỷ lệ %, xuất file CSV và quy đổi nhanh gam ↔ mol.",
+  "description": "Máy tính khối lượng mol miễn phí cho công thức có ngoặc và nước kết tinh như CuSO4·5H2O. Xem % khối lượng từng nguyên tố, xuất CSV và quy đổi gam ↔ mol.",
   "keywords": "tính khối lượng mol tính phân tử khối công thức thực nghiệm phần trăm khối lượng nguyên tố quy đổi gam sang mol bảng tuần hoàn hóa học tinh thể ngậm nước",
   "steps": [
     "Nhập công thức hóa học (ví dụ H2O, Ca(OH)2, Fe4[Fe(CN)6]3 hoặc CuSO4·5H2O) hoặc bấm chọn một hợp chất mẫu có sẵn.",
