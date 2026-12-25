@@ -83,7 +83,7 @@
     "totalPaymentCol": "Tổng thanh toán",
     "principalCol": "Tiền gốc",
     "endingBalanceCol": "Dư nợ cuối kỳ",
-    "copySummary": "Sao chép lịch CSV",
+    "copySummary": "Sao chép lịch trả nợ CSV",
     "formulaNote": "Giá tính thuế = giá xe trừ giá trị xe cũ (khi bật giảm trừ thuế). Tiền vay gốc = giá xe + thuế + phí − trả trước − xe cũ. Lịch trả nợ tính lãi kép theo tháng và cân đối chính xác từng xu ở kỳ cuối.",
     "disclaimer": "Số liệu chỉ mang tính ước tính, không phải tư vấn tài chính, thuế hay tín dụng. Mức góp thực tế có thể khác do chính sách đại lý, quy định thuế từng nơi, ưu đãi giảm giá, bảo hiểm và cách tính lãi theo ngày.",
     "err_invalidNumber": "Vui lòng nhập số hợp lệ vào tất cả các ô.",

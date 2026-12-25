@@ -278,6 +278,21 @@ export function calculateWeightedGrade(input: WeightedInput): Result<WeightedRes
   };
 }
 
+/**
+ * Field values the weighted result hands to the final exam solver. `finalWeight` is null when the
+ * remaining weight shows as 0.00% or less, so the solver keeps its own weight instead of "0".
+ */
+export function carryToFinal(result: WeightedResult): {
+  currentGrade: string;
+  finalWeight: string | null;
+} {
+  const remaining = roundTo(result.remainingWeight, 2);
+  return {
+    currentGrade: String(roundTo(result.currentAverage, 2)),
+    finalWeight: remaining > 0 && remaining <= MAX_WEIGHT ? String(remaining) : null,
+  };
+}
+
 /** Prints an already rounded number; the app passes the page locale's formatter. */
 export type NumberText = (value: number) => string;
 

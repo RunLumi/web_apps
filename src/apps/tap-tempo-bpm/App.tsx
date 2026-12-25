@@ -8,7 +8,10 @@ import {
   DEFAULT_BPM,
   computeBpmFromTaps,
   computeNoteDurations,
+  SPACE_KEEPS_NATIVE_SELECTOR,
   formatDelayTableText,
+  isHeldEnterRepeat,
+  isSpaceTapKey,
   parseBpmInput,
   scaleBpm,
   type BpmPresetId,
@@ -54,7 +57,7 @@ function getErrorText(error: BpmValidationError, ui: Record<string, string>): st
 
 function isInteractiveTarget(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
-  if (target.closest('input, textarea, select, button, a, [contenteditable="true"]')) {
+  if (target.closest(SPACE_KEEPS_NATIVE_SELECTOR)) {
     return true;
   }
   return target instanceof HTMLElement && target.isContentEditable;
@@ -203,8 +206,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.code !== 'Space' && e.key !== ' ') return;
-      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!isSpaceTapKey(e)) return;
       if (isInteractiveTarget(e.target)) return;
       e.preventDefault();
       handleTap();
@@ -329,7 +331,7 @@ export default function App({ lang, ui, common }: AppProps) {
         <h2>{ui.tempoHeading}</h2>
 
         <div className="panel stack">
-          <div className="stat" dir="ltr">
+          <div className="stat" dir="ltr" role="status">
             <strong>{fmtBpm(bpm)}</strong>
             <span>{ui.bpmUnit}</span>
           </div>
@@ -348,6 +350,9 @@ export default function App({ lang, ui, common }: AppProps) {
           type="button"
           className="btn primary"
           onClick={handleTap}
+          onKeyDown={(e) => {
+            if (isHeldEnterRepeat(e)) e.preventDefault();
+          }}
           style={{
             minHeight: '4.5rem',
             width: '100%',
@@ -401,7 +406,7 @@ export default function App({ lang, ui, common }: AppProps) {
               {ui.tapReady}
             </p>
           ) : (
-            <div className="pair">
+            <div className="pair" aria-live="off">
               <div className="meta">
                 {ui.tapsLabel}:{' '}
                 <strong dir="ltr">{formatNumber(lang, tapResult.windowTapCount)}</strong>

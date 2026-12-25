@@ -83,7 +83,7 @@
     "totalPaymentCol": "Pago total",
     "principalCol": "Capital",
     "endingBalanceCol": "Saldo final",
-    "copySummary": "Copiar resumen en CSV",
+    "copySummary": "Copiar tabla de amortización en CSV",
     "formulaNote": "Base gravable = precio del vehículo menos vehículo a cambio (cuando el crédito fiscal está activado). Capital financiado = precio del vehículo + impuesto sobre ventas + cargos − enganche − vehículo a cambio. La tabla usa capitalización mensual y redondea el pago final al centavo.",
     "disclaimer": "Solo son estimaciones; no es asesoría financiera, fiscal ni de crédito. Las ofertas reales del concesionario, las reglas fiscales de cada estado, los cargos de registro, los descuentos, el seguro GAP y el cálculo diario de intereses simples pueden cambiar tu pago exacto.",
     "err_invalidNumber": "Ingresa números válidos y finitos en todos los campos.",

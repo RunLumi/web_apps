@@ -83,7 +83,7 @@
     "totalPaymentCol": "Pago total",
     "principalCol": "Capital",
     "endingBalanceCol": "Saldo final",
-    "copySummary": "Copiar resumen en CSV",
+    "copySummary": "Copiar cuadro de amortización en CSV",
     "formulaNote": "Base imponible = precio del coche menos vehículo entregado (cuando el crédito fiscal está activo). Capital financiado = precio del coche + impuesto sobre ventas + gastos − entrada − vehículo entregado. El cuadro aplica capitalización mensual y redondea la última cuota al céntimo.",
     "disclaimer": "Solo son estimaciones; no constituyen asesoramiento financiero, fiscal ni de crédito. Las ofertas reales del concesionario, las normas fiscales de cada estado, los gastos de matriculación, los descuentos, el seguro GAP y el cálculo diario de intereses pueden cambiar tu cuota exacta.",
     "err_invalidNumber": "Introduce números válidos y finitos en todos los campos.",

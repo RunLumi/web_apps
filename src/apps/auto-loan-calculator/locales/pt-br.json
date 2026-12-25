@@ -83,7 +83,7 @@
     "totalPaymentCol": "Pagamento total",
     "principalCol": "Amortização",
     "endingBalanceCol": "Saldo final",
-    "copySummary": "Copiar resumo em CSV",
+    "copySummary": "Copiar tabela de amortização em CSV",
     "formulaNote": "Base de cálculo = preço do veículo menos o usado na troca (com o benefício fiscal ativado). Valor financiado = preço do veículo + imposto sobre vendas + taxas − entrada − usado na troca. A tabela usa capitalização mensal e ajusta a última parcela ao centavo.",
     "disclaimer": "São apenas estimativas, não uma orientação financeira, fiscal ou de crédito. Ofertas reais das concessionárias, regras fiscais de cada estado, taxas de registro, descontos, seguro GAP e o cálculo diário de juros simples podem alterar o valor exato da sua parcela.",
     "err_invalidNumber": "Informe números válidos em todos os campos.",

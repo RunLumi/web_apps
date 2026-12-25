@@ -1,0 +1,59 @@
+{
+  "name": "Gerador de blobs SVG",
+  "title": "Gerador de blobs SVG e formas orgânicas em vetor",
+  "summary": "Gere blobs SVG orgânicos e suaves, reproduzíveis por semente, com preenchimento sólido, em degradê ou só contorno.",
+  "description": "Crie blobs SVG com Bézier cúbica a partir de uma semente: ajuste pontos, irregularidade, raio mínimo, viewBox e preenchimento; copie ou baixe o .svg.",
+  "keywords": "gerador de blob svg formas orgânicas vetoriais abstratas curva de bézier cúbica caminho path semente degradê contorno criar",
+  "steps": [
+    "Digite um número de semente ou clique em “Semente aleatória” para fixar uma silhueta orgânica reproduzível.",
+    "Ajuste Pontos, Irregularidade orgânica, Raio interno mínimo e Tamanho do viewBox e escolha o estilo Sólido, Degradê ou Contorno com suas próprias cores hexadecimais.",
+    "Alterne entre “SVG completo” e “Somente dados do caminho” e depois copie o resultado ou baixe o arquivo .svg independente."
+  ],
+  "example": "Com a semente 42, 8 pontos, 40% de irregularidade orgânica, 50% de raio interno mínimo e um viewBox de 400 × 400 (raio externo máximo de 160 unidades), os raios dos vértices ficam na faixa de 128–160, mais exatamente de 133.6 a 155.7 unidades. Isso gera 8 segmentos de Bézier cúbica em uma curva fechada, que começa em M 199.43 52.77 e termina com Z, preenchida por um degradê linear de 135° de (14.6%, 14.6%) a (85.4%, 85.4%).",
+  "faqs": [
+    {
+      "q": "Quando usar um blob SVG em vez de um blob CSS com border-radius?",
+      "a": "Os blobs CSS com border-radius são ótimos para formas arredondadas leves com quatro cantos, enquanto os blobs SVG aceitam de 4 a 16 vértices, curvas côncavas suaves, contornos, dados de caminho reutilizáveis em clip-path e exportação com precisão de pixel para o Figma ou o Illustrator."
+    },
+    {
+      "q": "Por que o gerador usa uma semente reproduzível?",
+      "a": "As formas são geradas pelo PRNG determinístico Mulberry32, então repetir a mesma semente e os mesmos controles deslizantes sempre reproduz exatamente o mesmo caminho vetorial. Assim, as equipes podem gerar de novo, ajustar ou recriar depois um blob da marca sem guardar arquivos pesados."
+    },
+    {
+      "q": "Como o viewBox mantém os blobs SVG responsivos?",
+      "a": "Como o SVG exportado define viewBox=\"0 0 size size\" em vez de atributos width e height fixos em pixels, o vetor se ajusta suavemente a contêineres de qualquer proporção, de ícones pequenos a fundos de destaque em largura total, sem nenhum desfoque."
+    }
+  ],
+  "ui": {
+    "seedLabel": "Semente",
+    "seedPlaceholder": "42",
+    "randomizeSeed": "Semente aleatória",
+    "shapeGroup": "Geometria da forma",
+    "pointsLabel": "Pontos",
+    "pointsUnit": "pts",
+    "complexityLabel": "Irregularidade orgânica",
+    "contrastLabel": "Raio interno mínimo",
+    "sizeLabel": "Tamanho do viewBox",
+    "fillGroup": "Estilo de preenchimento",
+    "fillSolid": "Sólido",
+    "fillGradient": "Degradê",
+    "fillOutline": "Contorno",
+    "colorSolid": "Cor de preenchimento",
+    "colorStart": "Cor inicial",
+    "colorEnd": "Cor final",
+    "colorStroke": "Cor do contorno",
+    "color1HexLabel": "Código hexadecimal da cor principal",
+    "color2HexLabel": "Código hexadecimal da cor secundária",
+    "hexPlaceholder": "#6366f1",
+    "angleLabel": "Ângulo do degradê",
+    "strokeWidthLabel": "Espessura do contorno",
+    "previewLabel": "Prévia do SVG ao vivo",
+    "outputGroup": "Código gerado",
+    "outputSvg": "SVG completo",
+    "outputPath": "Somente dados do caminho",
+    "copySvg": "Copiar SVG",
+    "copyPath": "Copiar caminho",
+    "errorSeed": "Digite como semente um número inteiro dentro do intervalo válido",
+    "errorHex": "Digite uma cor hexadecimal válida, como #6366f1 ou #f0a."
+  }
+}

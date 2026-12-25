@@ -83,7 +83,7 @@
     "totalPaymentCol": "Pagamento totale",
     "principalCol": "Quota capitale",
     "endingBalanceCol": "Saldo finale",
-    "copySummary": "Copia riepilogo CSV",
+    "copySummary": "Copia piano di ammortamento CSV",
     "formulaNote": "Base imponibile = prezzo del veicolo meno permuta (se lo sconto d’imposta è attivo). Capitale finanziato = prezzo del veicolo + imposta sulle vendite + spese − anticipo − permuta. Il piano usa la capitalizzazione mensile, con l’ultima rata arrotondata al centesimo.",
     "disclaimer": "Solo stime: non costituiscono consulenza finanziaria, fiscale o creditizia. Le offerte reali dei concessionari, le norme fiscali statali, le spese di immatricolazione, gli sconti, l’assicurazione GAP e la maturazione giornaliera degli interessi semplici possono modificare la rata effettiva.",
     "err_invalidNumber": "Inserisci numeri finiti validi in tutti i campi.",

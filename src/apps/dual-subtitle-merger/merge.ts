@@ -207,6 +207,7 @@ export function parseSrt(
   }
 
   const blocks = normalized.split(/\n[ \t]*\n+/);
+  const isWebVtt = /^WEBVTT(?:\s|$)/i.test(normalized);
   const cues: SubtitleCue[] = [];
   const warnings: ParseWarning[] = [];
 
@@ -217,10 +218,18 @@ export function parseSrt(
     while (rawLines.length > 0 && rawLines[rawLines.length - 1].trim() === '') rawLines.pop();
     if (rawLines.length === 0) continue;
 
-    // Gracefully skip WebVTT header and NOTE comment blocks when loading .vtt files.
+    // Gracefully skip WebVTT header, NOTE, STYLE and REGION blocks when loading .vtt files.
     const firstTrimmed = rawLines[0].trim();
     if (i === 0 && /^WEBVTT(?:\s|$)/i.test(firstTrimmed)) continue;
     if (/^NOTE(?:\s|$)/i.test(firstTrimmed)) continue;
+    // A cue may use "STYLE" or "REGION" as its identifier, so only skip blocks without a timing line.
+    if (
+      isWebVtt &&
+      /^(?:STYLE|REGION)$/.test(firstTrimmed) &&
+      !rawLines.some((l) => l.includes('-->'))
+    ) {
+      continue;
+    }
 
     let timingLineIndex = -1;
     if (rawLines[0].includes('-->')) {
@@ -555,10 +564,12 @@ export function mergeSubtitles(
     );
   }
 
+  // Timeline union ignores the threshold, and the UI hides the field there.
   if (
-    !Number.isFinite(options.minOverlapMs) ||
-    options.minOverlapMs < 0 ||
-    options.minOverlapMs > MAX_OVERLAP_THRESHOLD_MS
+    options.strategy === 'overlap' &&
+    (!Number.isFinite(options.minOverlapMs) ||
+      options.minOverlapMs < 0 ||
+      options.minOverlapMs > MAX_OVERLAP_THRESHOLD_MS)
   ) {
     throw new MergeError(
       'invalid_overlap',

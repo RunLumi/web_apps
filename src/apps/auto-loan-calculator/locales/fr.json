@@ -83,7 +83,7 @@
     "totalPaymentCol": "Paiement total",
     "principalCol": "Capital",
     "endingBalanceCol": "Solde final",
-    "copySummary": "Copier le résumé CSV",
+    "copySummary": "Copier le tableau d’amortissement en CSV",
     "formulaNote": "Base taxable = prix du véhicule moins la reprise (si l’avantage fiscal est activé). Capital emprunté = prix du véhicule + taxe de vente + frais − apport − reprise. Le tableau applique une capitalisation mensuelle et ajuste la dernière échéance au centime près.",
     "disclaimer": "Estimations uniquement, sans valeur de conseil financier, fiscal ou en crédit. Les offres réelles des concessionnaires, les règles fiscales de l’État, les frais d’immatriculation, les remises, l’assurance GAP et le calcul quotidien des intérêts simples peuvent modifier votre mensualité exacte.",
     "err_invalidNumber": "Saisissez des nombres valides dans tous les champs.",

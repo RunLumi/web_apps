@@ -83,7 +83,7 @@
     "totalPaymentCol": "Totale betaling",
     "principalCol": "Aflossing",
     "endingBalanceCol": "Eindsaldo",
-    "copySummary": "Overzicht als CSV kopiëren",
+    "copySummary": "Aflossingsschema als CSV kopiëren",
     "formulaNote": "Belastbare grondslag = prijs van de auto min inruil (als het belastingvoordeel aanstaat). Gefinancierde hoofdsom = prijs van de auto + verkoopbelasting + kosten − aanbetaling − inruil. Het schema rekent met maandelijkse rentebijschrijving en rondt de laatste betaling op de cent nauwkeurig af.",
     "disclaimer": "Alleen schattingen, geen financieel, fiscaal of kredietadvies. Werkelijke aanbiedingen van dealers, belastingregels per staat, registratiekosten, kortingen, GAP-verzekering en dagelijkse enkelvoudige renteopbouw kunnen je precieze betaling veranderen.",
     "err_invalidNumber": "Vul in alle velden geldige, eindige getallen in.",

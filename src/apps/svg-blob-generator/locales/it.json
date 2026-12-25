@@ -1,0 +1,59 @@
+{
+  "name": "Generatore di blob SVG",
+  "title": "Generatore di blob SVG e forme organiche vettoriali",
+  "summary": "Genera blob SVG organici e morbidi, riproducibili con un seed, con riempimento a tinta unita, sfumato o solo contorno.",
+  "description": "Crea blob SVG con curve di Bézier cubiche da un seed: regola punti, irregolarità, raggio minimo, viewBox e riempimento, poi copia o scarica il .svg.",
+  "keywords": "generatore di blob svg forme organiche vettoriali astratte curva di bézier cubica tracciato path seed sfumatura contorno creare",
+  "steps": [
+    "Inserisci un numero come seed oppure fai clic su «Seed casuale» per fissare una sagoma organica riproducibile.",
+    "Regola Punti, Irregolarità organica, Raggio interno minimo e Dimensione del viewBox, poi scegli lo stile Tinta unita, Sfumatura o Contorno con i tuoi colori esadecimali.",
+    "Passa da «SVG completo» a «Solo dati del tracciato», quindi copia il risultato o scarica il file .svg autonomo."
+  ],
+  "example": "Con seed 42, 8 punti, 40% di irregolarità organica, 50% di raggio interno minimo e un viewBox di 400 × 400 (raggio esterno massimo di 160 unità), i raggi dei vertici restano nella fascia 128–160, per la precisione da 133.6 a 155.7 unità. Ne risultano 8 segmenti di Bézier cubica che formano una curva chiusa, la quale inizia in M 199.43 52.77 e termina con Z, riempita con una sfumatura lineare a 135° da (14.6%, 14.6%) a (85.4%, 85.4%).",
+  "faqs": [
+    {
+      "q": "Quando conviene usare un blob SVG invece di un blob CSS con border-radius?",
+      "a": "I blob CSS con border-radius sono ottimi per forme arrotondate leggere con quattro angoli, mentre i blob SVG supportano da 4 a 16 vertici, curve concave morbide, contorni, dati del tracciato riutilizzabili per clip-path ed esportazione precisa al pixel verso Figma o Illustrator."
+    },
+    {
+      "q": "Perché il generatore usa un seed riproducibile?",
+      "a": "Le forme sono generate dal PRNG deterministico Mulberry32, quindi riusando lo stesso seed e gli stessi cursori si riottiene sempre esattamente lo stesso tracciato vettoriale. Così i team possono rigenerare, ritoccare o ricreare in seguito un blob del brand senza archiviare file pesanti."
+    },
+    {
+      "q": "In che modo il viewBox rende adattabili i blob SVG?",
+      "a": "Poiché l'SVG esportato definisce viewBox=\"0 0 size size\" invece di attributi width e height fissati in pixel, il vettore si ridimensiona in modo fluido in contenitori di qualsiasi proporzione, dalle piccole icone agli sfondi hero a tutta larghezza, senza alcuna sfocatura."
+    }
+  ],
+  "ui": {
+    "seedLabel": "Seed",
+    "seedPlaceholder": "42",
+    "randomizeSeed": "Seed casuale",
+    "shapeGroup": "Geometria della forma",
+    "pointsLabel": "Punti",
+    "pointsUnit": "punti",
+    "complexityLabel": "Irregolarità organica",
+    "contrastLabel": "Raggio interno minimo",
+    "sizeLabel": "Dimensione del viewBox",
+    "fillGroup": "Stile di riempimento",
+    "fillSolid": "Tinta unita",
+    "fillGradient": "Sfumatura",
+    "fillOutline": "Contorno",
+    "colorSolid": "Colore di riempimento",
+    "colorStart": "Colore iniziale",
+    "colorEnd": "Colore finale",
+    "colorStroke": "Colore del contorno",
+    "color1HexLabel": "Codice esadecimale del colore principale",
+    "color2HexLabel": "Codice esadecimale del colore secondario",
+    "hexPlaceholder": "#6366f1",
+    "angleLabel": "Angolo della sfumatura",
+    "strokeWidthLabel": "Spessore del contorno",
+    "previewLabel": "Anteprima SVG in tempo reale",
+    "outputGroup": "Codice generato",
+    "outputSvg": "SVG completo",
+    "outputPath": "Solo dati del tracciato",
+    "copySvg": "Copia SVG",
+    "copyPath": "Copia tracciato",
+    "errorSeed": "Inserisci come seed un numero intero compreso nell'intervallo valido",
+    "errorHex": "Inserisci un colore esadecimale valido, ad esempio #6366f1 o #f0a."
+  }
+}

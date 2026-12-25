@@ -83,7 +83,7 @@
     "totalPaymentCol": "还款总额",
     "principalCol": "本金",
     "endingBalanceCol": "期末余额",
-    "copySummary": "复制摘要 CSV",
+    "copySummary": "复制还款计划表 CSV",
     "formulaNote": "应税金额 = 车价减旧车置换价值（启用税款抵扣时）。贷款本金 = 车价 + 销售税 + 手续费 − 首付 − 旧车置换价值。还款计划按月复利计息，最后一期还款精确舍入到分。",
     "disclaimer": "仅为估算，不构成财务、税务或贷款建议。经销商的实际报价、各州税务规定、注册费用、返利、GAP 保险以及按日单利计息，都可能改变您的实际还款额。",
     "err_invalidNumber": "请在所有字段中输入有效的有限数值。",

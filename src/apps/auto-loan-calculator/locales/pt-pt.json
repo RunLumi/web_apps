@@ -83,7 +83,7 @@
     "totalPaymentCol": "Pagamento total",
     "principalCol": "Capital",
     "endingBalanceCol": "Saldo final",
-    "copySummary": "Copiar resumo em CSV",
+    "copySummary": "Copiar plano de amortização em CSV",
     "formulaNote": "Base tributável = preço do veículo menos a retoma (com o benefício fiscal ativo). Capital financiado = preço do veículo + imposto sobre vendas + despesas − entrada − retoma. O plano usa capitalização mensal e acerta a última prestação ao cêntimo.",
     "disclaimer": "São apenas estimativas e não constituem aconselhamento financeiro, fiscal ou de crédito. As propostas reais dos concessionários, as regras fiscais de cada estado, as despesas de registo, os descontos, o seguro GAP e o cálculo diário de juros simples podem alterar o valor exato a pagar.",
     "err_invalidNumber": "Introduz números válidos em todos os campos.",

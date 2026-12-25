@@ -83,7 +83,7 @@
     "totalPaymentCol": "Gesamtzahlung",
     "principalCol": "Tilgung",
     "endingBalanceCol": "Restschuld",
-    "copySummary": "Zusammenfassung als CSV kopieren",
+    "copySummary": "Tilgungsplan als CSV kopieren",
     "formulaNote": "Steuerpflichtige Basis = Fahrzeugpreis minus Inzahlungnahme (wenn der Steuervorteil aktiv ist). Finanzierter Betrag = Fahrzeugpreis + Verkaufssteuer + Gebühren − Anzahlung − Inzahlungnahme. Der Plan verzinst monatlich und rundet die letzte Rate centgenau.",
     "disclaimer": "Nur Schätzungen, keine Finanz-, Steuer- oder Kreditberatung. Konkrete Angebote der Händler, Steuerregeln der US-Bundesstaaten, Zulassungsgebühren, Rabatte, GAP-Versicherung und die tägliche Zinsberechnung können deine genaue Rate verändern.",
     "err_invalidNumber": "Bitte gib in allen Feldern gültige, endliche Zahlen ein.",

@@ -7,6 +7,7 @@ import {
   buildWeightedSummary,
   calculateFinalNeeded,
   calculateWeightedGrade,
+  carryToFinal,
   DEFAULT_CUSTOM_REMAINING_SCORE,
   DEFAULT_FINAL_NEEDED,
   DEFAULT_WEIGHTED_ROWS,
@@ -314,4 +315,32 @@ test('every locale pack keeps title at 60 and description at 155 characters or f
       `${file} description is ${pack.description.length} characters`,
     );
   }
+});
+
+test('send to final exam carries the remaining weight only when it shows above 0%', () => {
+  const carry = (...weights: number[]) => {
+    const res = calculateWeightedGrade({
+      rows: weights.map((weight, i) => ({ id: String(i), name: 'x', score: 80, weight })),
+      customRemainingScore: 80,
+    });
+    assert.ok(res.ok);
+    return carryToFinal(res.value);
+  };
+
+  assert.deepEqual(carry(40, 30), { currentGrade: '80', finalWeight: '30' });
+  // Boundary: 0.01% is the smallest remaining weight that shows.
+  assert.equal(carry(99.99).finalWeight, '0.01');
+  // Three thirds leave 0.001%, which would send "0" and trigger the weight range error.
+  assert.equal(carry(33.333, 33.333, 33.333).finalWeight, null);
+  assert.equal(carry(50, 50).finalWeight, null);
+  assert.equal(carry(60, 60).finalWeight, null);
+});
+
+test('repeated row buttons have accessible names that say which row they act on', () => {
+  const app = readFileSync(
+    new URL('../src/apps/final-grade-calculator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.ok(app.includes('aria-label={`${ui.removeRow} ${idx + 1}`}'));
+  assert.ok(app.includes('aria-label={`${ui.applyTarget}: ${row.letter ?? ui.gradePass}`}'));
 });
