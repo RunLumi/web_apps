@@ -1,0 +1,59 @@
+{
+  "name": "Generatore di file .gitignore per tecnologia",
+  "title": "Generatore di .gitignore per Node.js, Python, Rust, Docker",
+  "summary": "Combina 30 modelli .gitignore selezionati, con rimozione dei duplicati, regole personalizzate, ricerca e download immediato.",
+  "description": "Crea un .gitignore nel browser da 30 modelli selezionati: Node.js, Python, Rust, Docker, VS Code e .env. Togli le regole doppie e aggiungi le tue.",
+  "keywords": "generatore gitignore creare file gitignore modello nodejs python rust docker terraform vscode env segreti git",
+  "steps": [
+    "Scegli una combinazione rapida oppure cerca e attiva uno qualsiasi dei 30 modelli selezionati per linguaggi, framework, IDE, sistemi operativi e segreti.",
+    "Se vuoi, aggiungi regole specifiche del progetto nel riquadro dei pattern personalizzati e lascia attiva la rimozione dei duplicati per eliminare le voci ripetute mantenendo le intestazioni delle sezioni.",
+    "Controlla l’anteprima del .gitignore generato e il conteggio delle regole, poi copia il risultato negli appunti o scarica direttamente il file .gitignore."
+  ],
+  "example": "Selezionando la combinazione Monorepo full stack (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows e .env / Secrets) si uniscono 8 modelli e 101 regole grezze. Con la rimozione dei duplicati attiva, vengono eliminate 10 voci ripetute (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log e *.pid) e conservate le intestazioni delle sezioni: restano 91 regole uniche su 106 righe, con !.env.example subito dopo .env.*, così .env.example continua a essere tracciato.",
+  "faqs": [
+    {
+      "q": "Un file è in .gitignore, ma Git continua a tracciarlo. Come risolvo?",
+      "a": "Aggiungere un pattern a .gitignore ha effetto solo sui file non tracciati. Per smettere di tracciare un file già inserito in un commit, tenendolo sul disco, esegui `git rm --cached percorso/del/file` (o `git rm -r --cached percorso/della/cartella` per una cartella), poi fai il commit della modifica. Le modifiche successive a quel file verranno ignorate."
+    },
+    {
+      "q": "Perché ignorare i file .env ma mantenere .env.example nel repository?",
+      "a": "I veri file .env contengono spesso chiavi API, URL di database e token privati che non devono mai entrare nella cronologia di Git. Fare il commit di un .env.example ripulito, con valori segnaposto, documenta tutte le variabili richieste per il team e le pipeline CI. Questo generatore mette !.env.example, !.env.sample e !.env.template subito dopo .env.*, così i file di esempio restano tracciati."
+    },
+    {
+      "q": "Cosa va in un .gitignore globale e cosa nel .gitignore del repository?",
+      "a": "Metti nel .gitignore del repository gli artefatti di build del progetto, le cartelle delle dipendenze e gli output condivisi dei framework (come node_modules/, dist/, __pycache__/ e target/), così tutti i collaboratori usano le stesse regole. Metti i file personali dell’editor e i file di sistema superflui (come .DS_Store, Thumbs.db o i file swap di Vim) in un file di esclusione globale configurato con `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Cerca tecnologie",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Combinazioni rapide",
+    "presetJsTsWeb": "App web JS/TS",
+    "presetPythonDataApi": "Python per dati/API",
+    "presetRustCli": "CLI in Rust",
+    "presetFullstackMonorepo": "Monorepo full stack",
+    "templatesHeading": "Modelli per tecnologia",
+    "selectDefault": "Ripristina predefiniti",
+    "clearAll": "Deseleziona tutto",
+    "noSearchMatches": "Nessun modello corrisponde alla ricerca.",
+    "groupLanguages": "Linguaggi e ambienti di esecuzione",
+    "groupFrameworks": "Framework e compilazione",
+    "groupIdes": "IDE ed editor",
+    "groupOs": "Sistemi operativi e segreti",
+    "customRulesLabel": "Pattern personalizzati (uno per riga)",
+    "customRulesPlaceholder": "# Esclusioni specifiche del progetto\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Supporta i commenti con #, la / finale per le cartelle e ! per includere di nuovo i file.",
+    "deduplicateLabel": "Rimuovi le regole duplicate",
+    "outputHeading": ".gitignore generato",
+    "previewLabel": "Anteprima del .gitignore",
+    "statTemplates": "Modelli",
+    "statRules": "Regole",
+    "statDuplicates": "Duplicati rimossi",
+    "statLines": "Righe",
+    "selectedHeading": "Selezionati",
+    "noSelected": "Nessuno",
+    "emptyState": "Seleziona uno o più modelli o aggiungi pattern personalizzati per generare il tuo file .gitignore.",
+    "errorCustomTooLong": "I pattern personalizzati superano il limite di 4.000 caratteri.",
+    "errorTooManyTemplates": "Puoi selezionare al massimo 30 modelli alla volta."
+  }
+}

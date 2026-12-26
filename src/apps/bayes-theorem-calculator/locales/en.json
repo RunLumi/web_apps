@@ -1,8 +1,8 @@
 {
   "name": "Bayes' theorem calculator",
-  "title": "Bayes' theorem probability calculator with natural frequency tree",
+  "title": "Bayes' theorem calculator with natural frequency table",
   "summary": "Compute posterior probability P(H|E), NPV, likelihood ratios, and a 2×2 natural frequency breakdown with an area diagram.",
-  "description": "Interactive Bayes' theorem calculator for updating prior probability with new evidence. Inspect posterior P(H|E), total evidence P(E), NPV, LR+/LR−, 2×2 natural frequency counts, and step-by-step formulas.",
+  "description": "Bayes' theorem calculator: enter a prior and test rates to get the posterior probability, NPV, likelihood ratios LR+/LR− and a natural frequency table.",
   "keywords": "bayes theorem calculator posterior probability conditional probability base rate fallacy false positive ppv npv likelihood ratio",
   "steps": [
     "Choose percentage (0–100%) or probability (0–1) mode, then enter the prior P(H), sensitivity P(E|H), false positive rate P(E|¬H), and sample population size.",

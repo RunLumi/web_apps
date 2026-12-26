@@ -172,10 +172,26 @@ const TIMESTAMP_RE = /^(?:(\d{1,3}):)?([0-5]\d):([0-5]\d)[,.](\d{1,3})$/;
 // Markup tags and WebVTT inline timestamps only, so a literal "<3" stays counted.
 const HTML_TAG_RE = /<(?:\/?[a-z][^<>]*|\/|(?:\d+:)?\d{2}:\d{2}\.\d{3})>/gi;
 const ASS_TAG_RE = /\{\\[^}]*\}/g;
+// Blocks end at an empty line. A run of lines that hold only spaces or tabs also ends a block when a
+// cue follows it. BLANK_RUN_RE finds each run in one linear pass and CUE_AHEAD_RE checks the cue after
+// it. A single regex with a lookahead backtracked quadratically on a long run of blank lines.
+const BLANK_RUN_RE = /\n(?:[\t ]*\n)+/g;
+const CUE_AHEAD_RE = /(?:[^\n]*\n)?[^\n]*-->/y;
 const WEBVTT_HEADER_RE = /^WEBVTT(?:[\t ]|$)/i;
 const WEBVTT_META_BLOCK_RE = /^(?:NOTE(?:[\t \n]|$)|STYLE\b|REGION\b)/i;
 
 const textEncoder = new TextEncoder();
+
+// Splits the text into blocks. A run that holds an empty line is always a break. A run of spaces or
+// tabs is a break only when a cue follows it, the same rule the single regex applied before.
+function splitCueBlocks(text: string): string[] {
+  const separated = text.replace(BLANK_RUN_RE, (run: string, offset: number) => {
+    if (run.includes('\n\n')) return '\n\n';
+    CUE_AHEAD_RE.lastIndex = offset + run.length;
+    return CUE_AHEAD_RE.test(text) ? '\n\n' : run;
+  });
+  return separated.split(/\n{2,}/);
+}
 
 export function utf8ByteLength(text: string): number {
   return textEncoder.encode(text).length;
@@ -230,6 +246,7 @@ export function formatTimestamp(ms: number, format: SubtitleFormat = 'srt'): str
 
 function decodeHtmlEntities(text: string): string {
   return text
+    .replace(/&(?:lrm|rlm);/gi, '')
     .replace(/&nbsp;/gi, ' ')
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>')
@@ -320,8 +337,7 @@ export function parseSubtitles(rawInput: string): {
   const isVtt = WEBVTT_HEADER_RE.test(firstLine);
   const format: SubtitleFormat = isVtt ? 'vtt' : 'srt';
 
-  const blocks = normalized
-    .split(/\n{2,}/)
+  const blocks = splitCueBlocks(normalized)
     .map((block) => block.trim())
     .filter((block) => block.length > 0);
 
@@ -485,13 +501,17 @@ export function analyzeSubtitles(
   let sumCps = 0;
   let longestLineOverall = 0;
 
-  const analyzedCues: AnalyzedCue[] = parsed.cues.map((cue, idx) => {
+  // Gaps follow the timeline, so a file with cues out of order gets no false overlap.
+  const timeline = [...parsed.cues].sort((a, b) => a.startMs - b.startMs);
+  const nextByStart = new Map(timeline.map((cue, i) => [cue, timeline[i + 1] ?? null]));
+
+  const analyzedCues: AnalyzedCue[] = parsed.cues.map((cue) => {
     const durationMs = cue.endMs - cue.startMs;
     const lineLengths = cue.cleanLines.map((line) => countDisplayedChars(line));
     const longestLine = lineLengths.reduce((max, len) => (len > max ? len : max), 0);
     const charCount = lineLengths.reduce((sum, len) => sum + len, 0);
     const cps = charCount / (durationMs / 1000);
-    const nextCue = idx < parsed.cues.length - 1 ? parsed.cues[idx + 1] : null;
+    const nextCue = nextByStart.get(cue) ?? null;
     const gapNextMs = nextCue ? nextCue.startMs - cue.endMs : null;
 
     const issues: CueIssue[] = [];

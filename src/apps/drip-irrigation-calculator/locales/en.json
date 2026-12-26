@@ -1,8 +1,8 @@
 {
   "name": "Drip irrigation emitter flow & runtime calculator",
-  "title": "Drip irrigation flow rate, runtime & valve capacity calculator",
+  "title": "Drip irrigation calculator: flow, runtime, valve capacity",
   "summary": "Calculate total drip zone flow rate, watering runtime, water depth, valve capacity limits, and weekly or monthly water usage in imperial and metric units.",
-  "description": "Plan residential drip irrigation zones with multiple emitter groups. Convert GPH, GPM, L/h, and L/min, solve exact watering runtime from target water per plant or rainfall depth, check pipe/valve flow limits, and export zone schedules to CSV.",
+  "description": "Calculate drip irrigation flow, runtime, water depth and weekly use from emitter counts and flow rates, check valve capacity and export a CSV.",
   "keywords": "drip irrigation calculator emitter flow rate watering runtime GPH GPM liters per hour valve capacity garden irrigation schedule",
   "steps": [
     "Pick a garden preset or switch between Imperial (GPH / gal / ft² / in) and Metric (L/h / L / m² / mm) units, then add one or more emitter groups with their count and flow rate.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "How do I calculate drip irrigation runtime for mixed emitter sizes on one zone?",
-      "a": "Sum the flow rate of every emitter group (count × flow rate) to get total zone flow. In Target Water per emitter mode, the calculator computes the average water target across all emitters (target × total emitters ÷ total zone flow) and also shows exact water delivered per emitter for each group in the breakdown table. For even watering across mixed plants, pair high-water plants with higher-GPH emitters so every plant receives its share in the same runtime."
+      "a": "Sum the flow rate of every emitter group (count × flow rate) to get total zone flow. In Target Water per emitter mode, the calculator sets one runtime for the whole zone from the total target (target × total emitters ÷ total zone flow) and also shows exact water delivered per emitter for each group in the breakdown table. For even watering across mixed plants, pair high-water plants with higher-GPH emitters so every plant receives its share in the same runtime."
     },
     {
       "q": "What is a safe maximum flow rate for a residential drip irrigation zone?",
@@ -100,7 +100,7 @@
     "unitPerEmitter": "/emitter",
     "unitPerWeek": "/wk",
     "unitPerMonth": "/mo",
-    "unitZones": "zones",
+    "unitZones": "zone(s)",
     "unitSessions": "sessions",
     "errorInvalidUnits": "Please choose Imperial or Metric units.",
     "errorInvalidMode": "Please choose a valid calculation mode.",

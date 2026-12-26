@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildDripCsv,
@@ -243,7 +243,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const outcome = calculateDrip(toDripInput(form));
   const result = outcome.ok ? outcome.value : null;
-  const csv = result ? buildDripCsv(result, ui) : '';
+  const csv = result ? buildDripCsv(result, ui, csvLayoutFor(lang)) : '';
 
   const fmt = (value: number, maxDigits = 2, minDigits = 0) =>
     formatNumber(lang, value, { minimumFractionDigits: minDigits, maximumFractionDigits: maxDigits });

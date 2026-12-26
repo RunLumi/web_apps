@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { IconRestore } from '@tabler/icons-react';
 import { Copy, Download } from '../../components/Controls';
 import { csvLayoutFor } from '../../lib/i18n/format';
@@ -167,6 +167,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const [mode, setMode] = useState<CalcMode>('auto');
   const [cidrInput, setCidrInput] = useState(DEFAULT_IPV4_CIDR);
   const [splitPrefix, setSplitPrefix] = useState<number>(26);
+  const errorId = useId();
 
   const parsed = useMemo(() => parseAndCalculateCidr(cidrInput, mode), [cidrInput, mode]);
   const result = parsed.ok ? parsed.value : null;
@@ -356,6 +357,8 @@ export default function App({ lang, ui, common }: AppProps) {
             dir="ltr"
             autoComplete="off"
             spellCheck={false}
+            aria-invalid={!parsed.ok}
+            aria-describedby={parsed.ok ? undefined : errorId}
             value={cidrInput}
             placeholder={ui.cidrPlaceholder}
             onChange={(e) => setCidrInput(e.target.value)}
@@ -364,7 +367,9 @@ export default function App({ lang, ui, common }: AppProps) {
         </label>
 
         {!parsed.ok && (
-          <p role="alert">{getErrorMessage(ui, parsed.error)}</p>
+          <p id={errorId} role="alert">
+            {getErrorMessage(ui, parsed.error)}
+          </p>
         )}
 
         {result && result.isHostAddress && (
