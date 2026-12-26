@@ -2,18 +2,18 @@
   "name": "DCA vs. lump sum calculator",
   "title": "Dollar-cost averaging (DCA) vs. lump sum investing simulator",
   "summary": "Compare investing a lump sum on day one against splitting the same capital across monthly DCA tranches with optional cash APY, growth chart, and 4 hypothetical market scenarios.",
-  "description": "Free browser-based DCA vs. lump sum calculator. Simulate steady growth, early crash (−25% Year 1), late crash, and flat markets with uninvested cash APY, compare drawdowns and average cost basis, view a dual-line chart, and export yearly results as CSV.",
+  "description": "Compare DCA with lump sum investing across 4 hypothetical markets, with cash APY, drawdown, average cost, a growth chart and yearly CSV export.",
   "keywords": "dca vs lump sum calculator dollar cost averaging simulator investing strategy cash apy market crash sequence of returns portfolio growth chart csv",
   "steps": [
     "Enter your total capital, how many monthly tranches to spread across for DCA, the overall investment horizon in years, expected annual market return, and optional APY earned on waiting cash.",
     "Choose one of four hypothetical market paths—Steady, Early crash, Late crash, or Flat—to see how sequence of returns affects ending balances, average share cost, and peak-to-trough drawdown.",
     "Compare the side-by-side summary, dual-line portfolio growth chart, 4-scenario matrix, and year-by-year table, then copy or download the yearly comparison as a CSV file."
   ],
-  "example": "Investing $12,000 over a 10-year horizon at an 8.0% expected annual return, either as a day-one lump sum or split into 12 monthly DCA tranches of $1,000 (with uninvested cash earning 3.0% APY): under Steady growth, the lump sum reaches $25,907.10 (+$13,907.10) versus $25,348.23 (+$13,348.23) for DCA—lump sum leads by $558.87 (2.2%). With 0% cash APY, DCA drops to $25,015.32, widening the gap to $891.78, so the 3.0% cash yield earns $165.47 while waiting and cuts drag by $332.91. In the hypothetical Early crash scenario (−25% in Year 1 followed by +12.5%/yr recovery to the same 10-year market level), DCA buys shares at an average cost of $87.18 instead of $100.00, cuts max drawdown from 25.0% to 12.8%, and finishes at $30,124.86—ahead of the lump sum ($25,907.10) by $4,217.76.",
+  "example": "Investing 12,000 over a 10-year horizon at an 8.0% expected annual return, either as a day-one lump sum or split into 12 monthly DCA tranches of 1,000 (with uninvested cash earning 3.0% APY): under Steady growth, the lump sum reaches 25,907.10 (+13,907.10) versus 25,348.23 (+13,348.23) for DCA—lump sum leads by 558.87 (2.2%). With 0% cash APY, DCA drops to 25,015.32, widening the gap to 891.78, so the 3.0% cash yield earns 165.47 while waiting and cuts drag by 332.91. In the hypothetical Early crash scenario (−25% in Year 1 followed by +12.5%/yr recovery to the same 10-year market level), DCA buys shares at an average cost of 87.18 instead of 100.00, cuts max drawdown from 25.0% to 12.8%, and finishes at 30,124.86—ahead of the lump sum (25,907.10) by 4,217.76.",
   "faqs": [
     {
       "q": "Why does lump sum investing usually beat DCA mathematically in rising markets?",
-      "a": "When expected market returns exceed the yield on cash, money invested earlier compounds for a longer period. In the default 8% steady-growth example over 10 years, investing $12,000 on day one ends at $25,907.10 versus $25,348.23 with 12 monthly tranches earning 3% cash APY—a $558.87 advantage simply from extra time in the market."
+      "a": "When expected market returns exceed the yield on cash, money invested earlier compounds for a longer period. In the default 8% steady-growth example over 10 years, investing 12,000 on day one ends at 25,907.10 versus 25,348.23 with 12 monthly tranches earning 3% cash APY—a 558.87 advantage simply from extra time in the market."
     },
     {
       "q": "How does DCA help with drawdowns and investor stress during an early market crash?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "How much does earning APY on uninvested cash reduce DCA's drag?",
-      "a": "Interest earned in a high-yield savings account or money market fund offsets part of the opportunity cost while waiting to deploy tranches. On $12,000 split over 12 months, 3.0% cash APY earns $165.47 during the waiting period; after compounding in the market at 8% over the remaining years, it boosts DCA's ending balance by $332.91 ($25,348.23 vs. $25,015.32 at 0% APY)."
+      "a": "Interest earned in a high-yield savings account or money market fund offsets part of the opportunity cost while waiting to deploy tranches. On 12,000 split over 12 months, 3.0% cash APY earns 165.47 during the waiting period; after compounding in the market at 8% over the remaining years, it boosts DCA's ending balance by 332.91 (25,348.23 vs. 25,015.32 at 0% APY)."
     }
   ],
   "ui": {

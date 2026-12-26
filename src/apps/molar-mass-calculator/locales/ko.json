@@ -1,0 +1,79 @@
+{
+  "name": "몰 질량 계산기",
+  "title": "몰 질량 계산기: 화학식량·분자량 계산 (118개 원소)",
+  "summary": "118개 원소의 IUPAC 표준 원자량으로 몰 질량(g/mol), 실험식, 총 원자 수, 원소별 질량 백분율, 그램과 몰 사이의 환산을 계산합니다.",
+  "description": "CuSO4·5H2O처럼 괄호와 수화물이 있는 화학식의 몰 질량을 무료로 계산하세요. 원소별 질량%, CSV 내보내기, 그램 ↔ 몰 환산을 지원합니다.",
+  "keywords": "몰 질량 계산기 분자량 화학식량 몰질량 계산 화학 양적 관계 실험식 질량 백분율 그램 몰 환산 주기율표 수화물",
+  "steps": [
+    "화학식(예: H2O, Ca(OH)2, Fe4[Fe(CN)6]3, CuSO4·5H2O)을 입력하거나 예시 화합물을 눌러 바로 불러옵니다.",
+    "계산된 몰 질량(g/mol), 가장 간단한 정수비의 실험식, 총 원자 수, 원소별 질량 백분율 표를 확인합니다.",
+    "내장된 환산기로 그램과 몰을 어느 방향으로든 환산한 다음, 요약을 복사하거나 내역을 CSV 파일로 내려받습니다."
+  ],
+  "example": "물(H2O): 2 × 1.008 (H) + 1 × 15.999 (O) = 18.015 g/mol (H 11.19%, O 88.81%, 원자 3개, 실험식 H2O). 포도당(C6H12O6): 6 × 12.011 (C) + 12 × 1.008 (H) + 6 × 15.999 (O) = 180.156 g/mol (C 40.00%, H 6.71%, O 53.28%, 원자 24개). 최대공약수 GCD(6, 12, 6) = 6으로 나누면 실험식 CH2O가 됩니다.",
+  "faqs": [
+    {
+      "q": "수화물과 중첩 괄호는 어떻게 입력하나요?",
+      "a": "Al2(SO4)3, Fe4[Fe(CN)6]3처럼 중첩된 원자단에는 소괄호 (), 대괄호 [], 중괄호 {}를 사용합니다. 수화물은 CuSO4·5H2O, CuSO4.5H2O, CuSO4*5H2O처럼 가운뎃점(·), 마침표(.), 글머리 기호(•), 별표(*)로 물 분자를 구분합니다. 붙여 넣은 유니코드 아래 첨자(예: H₂O)도 인식합니다."
+    },
+    {
+      "q": "이 계산기는 어떤 원자량을 사용하나요?",
+      "a": "모든 계산에는 1번부터 118번 원소까지의 IUPAC/CIAAW 표준 원자량 간략값(g/mol)을 사용합니다. 예를 들어 H = 1.008, C = 12.011, N = 14.007, O = 15.999, Na = 22.990, S = 32.06, Cl = 35.45, Cu = 63.546입니다. 표준 원자량이 없는 방사성 원소는 반감기가 가장 긴 동위원소의 질량수를 사용합니다."
+    },
+    {
+      "q": "분자식과 실험식은 무엇이 다른가요?",
+      "a": "분자식은 분자에 실제로 들어 있는 원자 수를 나타냅니다(포도당은 C6H12O6). 실험식은 모든 아래 첨자를 최대공약수로 나눈 가장 간단한 정수비입니다(포도당은 CH2O). 결과는 힐 표기법 순서(C, H, 그다음 알파벳순)로 표시됩니다."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "화학식 입력",
+    "formulaLabel": "화학식",
+    "formulaPlaceholder": "예: H2O, Ca(OH)2, CuSO4·5H2O",
+    "formulaHint": "(), [], {}, 앞에 붙는 계수, 유니코드 아래 첨자, 수화물 구분점(· . *)을 지원합니다.",
+    "presetsLabel": "자주 쓰는 화합물",
+    "presetWater": "물 (H2O)",
+    "presetGlucose": "포도당 (C6H12O6)",
+    "presetNacl": "식염 (NaCl)",
+    "presetCalciumHydroxide": "수산화 칼슘 (Ca(OH)2)",
+    "presetCopperSulfate": "황산 구리(II) 오수화물 (CuSO4·5H2O)",
+    "presetSulfuricAcid": "황산 (H2SO4)",
+    "presetCaffeine": "카페인 (C8H10N4O2)",
+    "converterHeading": "그램 ↔ 몰 환산기",
+    "gramsLabel": "질량 (g)",
+    "molesLabel": "물질의 양 (mol)",
+    "converterHint": "어느 값이든 수정하면 현재 몰 질량으로 바로 환산합니다.",
+    "converterError": "그램과 몰을 환산하려면 0 이상의 올바른 숫자를 입력하세요.",
+    "resetDefaults": "기본값으로 되돌리기",
+    "resultsHeading": "몰 질량과 조성",
+    "molarMassLabel": "몰 질량",
+    "unitGPerMol": "g/mol",
+    "unitGrams": "g",
+    "unitMoles": "mol",
+    "unitPercent": "%",
+    "empiricalLabel": "실험식",
+    "totalAtomsLabel": "총 원자 수",
+    "formulaNormalizedLabel": "해석한 화학식",
+    "elementCountLabel": "원소 종류 수",
+    "breakdownHeading": "원소 조성",
+    "colSymbol": "기호",
+    "colElement": "원소",
+    "colCount": "개수",
+    "colAtomicMass": "원자량 (g/mol)",
+    "colSubtotal": "소계 (g/mol)",
+    "colPercent": "질량 %",
+    "summaryTitle": "몰 질량 요약",
+    "copySummaryLabel": "요약 복사",
+    "csvFilename": "몰질량-원소조성.csv",
+    "errEmpty": "화학식을 입력하세요(예: H2O 또는 C6H12O6).",
+    "errTooLong": "화학식이 너무 깁니다(최대 {detail}자).",
+    "errEmptySegment": "수화물 구분점이나 계수 옆에 화학식이 없습니다.",
+    "errUnknownElement": "알 수 없는 원소 기호: {detail}. 대소문자를 확인하세요(예: Co와 CO는 다릅니다).",
+    "errUnmatchedParen": "짝이 없는 괄호({detail})가 있습니다. 여는 괄호마다 닫는 괄호를 넣으세요.",
+    "errMismatchedParen": "괄호의 짝이 맞지 않습니다({detail}). (), [], {}를 올바르게 맞추세요.",
+    "errEmptyGroup": "빈 괄호는 사용할 수 없습니다. 괄호 안에 원소를 넣으세요.",
+    "errZeroMultiplier": "계수와 아래 첨자는 1 이상이어야 합니다(입력값: {detail}).",
+    "errInvalidNumber": "계수 {detail}은(는) 지원 범위(1~10,000)를 벗어납니다.",
+    "errInvalidCharacter": "화학식에 지원하지 않는 문자 \"{detail}\"이(가) 있습니다. 문자, 숫자, (), [], {}, 수화물 구분점을 사용하세요.",
+    "errMaxDepth": "괄호가 너무 깊게 중첩되었습니다(최대 32단계).",
+    "errOverflow": "총 원자 수가 너무 커서 안전하게 계산할 수 없습니다."
+  }
+}

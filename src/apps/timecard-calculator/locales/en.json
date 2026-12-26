@@ -5,7 +5,7 @@
   "description": "Free weekly timecard calculator: deduct unpaid lunch breaks, handle overnight shifts, round to 5, 6 or 15 minutes, get overtime pay and export CSV.",
   "keywords": "timecard calculator weekly hours worked timesheet lunch break deduction overnight shift overtime calculator payroll csv export",
   "steps": [
-    "Enable each day worked and enter start and end times in 24-hour HH:MM format along with unpaid lunch or break minutes (or use the quick preset buttons).",
+    "Enable each day worked and enter start and end times (your browser shows them as 12-hour or 24-hour) along with unpaid lunch or break minutes (or use the quick preset buttons).",
     "Choose your rounding rule, weekly regular-hours threshold, overtime multiplier, and optional hourly pay rate.",
     "Review daily and weekly regular/overtime totals, then copy the plain-text summary or download an RFC-4180 CSV timesheet."
   ],
@@ -77,7 +77,7 @@
     "csvDecimalHours": "Decimal hours",
     "csvTotal": "Total",
     "summaryTitle": "Weekly timecard summary",
-    "errorInvalidTime": "Enter valid 24-hour HH:MM start and end times for {day}.",
+    "errorInvalidTime": "Enter both a start time and an end time for {day}.",
     "errorNegativeBreak": "Break minutes for {day} cannot be negative.",
     "errorBreakTooLarge": "Break minutes for {day} cannot exceed 1,440.",
     "errorBreakExceedsShift": "Break duration for {day} must be shorter than the shift length.",

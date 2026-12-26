@@ -5,11 +5,11 @@
   "description": "Calculadora gratis de horas trabajadas: descuento de comida no retribuida, turnos de noche, redondeo a 5, 6 o 15 min, importe de horas extra y CSV.",
   "keywords": "calculadora de horas trabajadas calcular horas semanales registro de jornada parte de horas horas extra pausa de comida turno de noche nómina csv",
   "steps": [
-    "Activa cada día trabajado e introduce la hora de entrada y de salida en formato de 24 horas HH:MM, junto con los minutos de comida o descanso no retribuido (o usa los botones de relleno rápido).",
+    "Activa cada día trabajado e introduce la hora de entrada y de salida (tu navegador las muestra en formato de 12 o 24 horas), junto con los minutos de comida o descanso no retribuido (o usa los botones de relleno rápido).",
     "Elige el redondeo, el límite semanal de horas ordinarias, el multiplicador de horas extra y, si quieres, el precio por hora.",
     "Revisa las horas de cada día y los totales semanales ordinarios y extra; después copia el resumen en texto o descarga el parte de horas en CSV."
   ],
-  "example": "De lunes a viernes, de 09:00 a 17:30 y con 30 minutos de comida no retribuidos, son 8.00 horas al día y 40.00 horas en total ($1,000.00 brutos a $25.00 la hora). Si añades un turno de 4 horas el sábado (de 09:00 a 13:00, 0 min de descanso), el total sube a 44.00 horas: 40.00 horas ordinarias ($1,000.00) más 4.00 horas extra a 1.5× ($150.00), es decir, $1,150.00 brutos.",
+  "example": "De lunes a viernes, de 09:00 a 17:30 y con 30 minutos de comida no retribuidos, son 8,00 horas al día y 40,00 horas en total (1000,00 US$ brutos a 25,00 US$ la hora). Si añades un turno de 4 horas el sábado (de 09:00 a 13:00, 0 min de descanso), el total sube a 44,00 horas: 40,00 horas ordinarias (1000,00 US$) más 4,00 horas extra a 1,5× (150,00 US$), es decir, 1150,00 US$ brutos.",
   "faqs": [
     {
       "q": "¿Cómo se calculan los turnos que pasan de medianoche?",
@@ -17,7 +17,7 @@
     },
     {
       "q": "¿Para qué sirve el redondeo a 6 minutos (décimas de hora)?",
-      "a": "Seis minutos son 0.10 horas. Al redondear a los 6 minutos más próximos, cada turno queda expresado en décimas de hora (como 7.50, 7.60 u 8.10 h), algo habitual en nóminas y facturación."
+      "a": "Seis minutos son 0,10 horas. Al redondear a los 6 minutos más próximos, cada turno queda expresado en décimas de hora (como 7,50, 7,60 u 8,10 h), algo habitual en nóminas y facturación."
     },
     {
       "q": "¿Se suben o se guardan mis horas en algún sitio?",
@@ -52,8 +52,8 @@
     "roundingLabel": "Redondeo del tiempo",
     "roundingExact": "Exacto (sin redondeo)",
     "rounding5": "A los 5 min más próximos",
-    "rounding6": "A los 6 min más próximos (0.1 h)",
-    "rounding15": "A los 15 min más próximos (0.25 h)",
+    "rounding6": "A los 6 min más próximos (0,1 h)",
+    "rounding15": "A los 15 min más próximos (0,25 h)",
     "thresholdLabel": "Límite semanal de horas ordinarias",
     "multiplierLabel": "Multiplicador de horas extra (×)",
     "rateLabel": "Precio por hora (0 para ocultar importes)",
@@ -77,7 +77,7 @@
     "csvDecimalHours": "Horas en decimal",
     "csvTotal": "Total",
     "summaryTitle": "Resumen semanal de horas trabajadas",
-    "errorInvalidTime": "Introduce una entrada y una salida válidas en formato de 24 horas HH:MM para {day}.",
+    "errorInvalidTime": "Introduce la hora de entrada y la de salida para {day}.",
     "errorNegativeBreak": "Los minutos de descanso de {day} no pueden ser negativos.",
     "errorBreakTooLarge": "Los minutos de descanso de {day} no pueden superar 1440.",
     "errorBreakExceedsShift": "El descanso de {day} debe ser más corto que el turno.",

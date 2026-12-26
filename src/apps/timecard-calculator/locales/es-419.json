@@ -5,11 +5,11 @@
   "description": "Calculadora de horas trabajadas gratis: descuento del almuerzo no pagado, turnos nocturnos, redondeo a 5, 6 o 15 min, pago de horas extras y CSV.",
   "keywords": "calculadora de horas trabajadas horas laborales por semana tarjeta de tiempo hoja de horas horas extras descuento de almuerzo turno nocturno nómina csv",
   "steps": [
-    "Marca cada día trabajado y escribe la hora de entrada y de salida en formato de 24 horas HH:MM, junto con los minutos de almuerzo o descanso no pagado (o usa los botones de llenado rápido).",
+    "Marca cada día trabajado y escribe la hora de entrada y de salida (tu navegador las muestra en formato de 12 o 24 horas), junto con los minutos de almuerzo o descanso no pagado (o usa los botones de llenado rápido).",
     "Elige el redondeo, el límite semanal de horas regulares, el multiplicador de horas extras y, si quieres, el pago por hora.",
     "Revisa las horas de cada día y los totales regulares y extras de la semana; luego copia el resumen en texto o descarga la hoja de horas en CSV."
   ],
-  "example": "Si trabajas de lunes a viernes de 09:00 a 17:30 con 30 minutos de almuerzo no pagado, tienes 8.00 horas por día y 40.00 horas en total ($1,000.00 de pago bruto a $25.00 la hora). Si agregas un turno de 4 horas el sábado (09:00 a 13:00, 0 min de descanso), el total sube a 44.00 horas: 40.00 horas regulares ($1,000.00) más 4.00 horas extras a 1.5× ($150.00), para un pago bruto de $1,150.00.",
+  "example": "Si trabajas de lunes a viernes de 09:00 a 17:30 con 30 minutos de almuerzo no pagado, tienes 8.00 horas por día y 40.00 horas en total (USD 1,000.00 de pago bruto a USD 25.00 la hora). Si agregas un turno de 4 horas el sábado (09:00 a 13:00, 0 min de descanso), el total sube a 44.00 horas: 40.00 horas regulares (USD 1,000.00) más 4.00 horas extras a 1.5× (USD 150.00), para un pago bruto de USD 1,150.00.",
   "faqs": [
     {
       "q": "¿Cómo se calculan los turnos que pasan de la medianoche?",
@@ -77,7 +77,7 @@
     "csvDecimalHours": "Horas decimales",
     "csvTotal": "Total",
     "summaryTitle": "Resumen semanal de horas trabajadas",
-    "errorInvalidTime": "Escribe horas de entrada y salida válidas en formato de 24 horas HH:MM para {day}.",
+    "errorInvalidTime": "Escribe la hora de entrada y la de salida para {day}.",
     "errorNegativeBreak": "Los minutos de descanso de {day} no pueden ser negativos.",
     "errorBreakTooLarge": "Los minutos de descanso de {day} no pueden ser más de 1,440.",
     "errorBreakExceedsShift": "El descanso de {day} debe ser más corto que el turno.",

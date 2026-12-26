@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildYearlyCsv,
@@ -351,17 +351,21 @@ export default function App({ lang, ui, common }: AppProps) {
   })();
 
   const csv = sim.ok
-    ? buildYearlyCsv(sim.data.yearlySchedule, {
-        year: ui.yearCol,
-        marketPrice: ui.marketIndexCol,
-        lumpSumValue: ui.lumpSumCol,
-        lumpSumGain: ui.lumpSumGainCol,
-        dcaTotalValue: ui.dcaCol,
-        dcaInvestedValue: ui.dcaInvestedCol,
-        dcaCashValue: ui.dcaCashCol,
-        dcaGain: ui.dcaGainCol,
-        difference: ui.differenceCol,
-      })
+    ? buildYearlyCsv(
+        sim.data.yearlySchedule,
+        {
+          year: ui.yearCol,
+          marketPrice: ui.marketIndexCol,
+          lumpSumValue: ui.lumpSumCol,
+          lumpSumGain: ui.lumpSumGainCol,
+          dcaTotalValue: ui.dcaCol,
+          dcaInvestedValue: ui.dcaInvestedCol,
+          dcaCashValue: ui.dcaCashCol,
+          dcaGain: ui.dcaGainCol,
+          difference: ui.differenceCol,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   return (

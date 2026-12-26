@@ -13,6 +13,8 @@ import {
   copyMondayToWeekdays,
   createClearedWeek,
   createDefaultWeek,
+  formatHours,
+  formatPay,
   formatTimecardCsv,
   formatTimecardText,
   type DayKey,
@@ -86,25 +88,8 @@ export default function App({ lang, ui, common }: AppProps) {
   const [multiplierInput, setMultiplierInput] = useState(String(DEFAULT_OPTIONS.overtimeMultiplier));
   const [rateInput, setRateInput] = useState(String(DEFAULT_OPTIONS.hourlyRate));
 
-  const currencyFormatter = useMemo(() => {
-    try {
-      return new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US', {
-        style: 'currency',
-        currency: 'USD',
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
-    } catch {
-      return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD',
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
-    }
-  }, [lang]);
-
-  const formatMoney = (amount: number): string => currencyFormatter.format(amount);
+  const formatMoney = (amount: number): string => formatPay(lang, amount);
+  const hours = (value: number): string => formatHours(lang, value);
 
   const dayNames = useMemo(
     () =>
@@ -192,6 +177,7 @@ export default function App({ lang, ui, common }: AppProps) {
           dayNames,
         },
         formatMoney,
+        hours,
       )
     : '';
 
@@ -280,7 +266,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     <td>
                       {entry.enabled && breakdown ? (
                         <code className="output" dir="ltr">
-                          {breakdown.decimalHours.toFixed(2)}
+                          {hours(breakdown.decimalHours)}
                         </code>
                       ) : (
                         <span className="meta">—</span>
@@ -361,7 +347,7 @@ export default function App({ lang, ui, common }: AppProps) {
               <div>
                 <p className="meta">{ui.totalHoursStat}</p>
                 <span className="stat" dir="ltr">
-                  {summary.totalHours.toFixed(2)} {ui.hourUnit}
+                  {hours(summary.totalHours)} {ui.hourUnit}
                 </span>
               </div>
               {summary.hourlyRate > 0 && (
@@ -389,7 +375,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     <th scope="row">{ui.regularHoursLabel}</th>
                     <td>
                       <code className="output" dir="ltr">
-                        {summary.regularHours.toFixed(2)} {ui.hourUnit}
+                        {hours(summary.regularHours)} {ui.hourUnit}
                       </code>
                     </td>
                   </tr>
@@ -397,7 +383,7 @@ export default function App({ lang, ui, common }: AppProps) {
                     <th scope="row">{ui.overtimeHoursLabel}</th>
                     <td>
                       <code className="output" dir="ltr">
-                        {summary.overtimeHours.toFixed(2)} {ui.hourUnit}
+                        {hours(summary.overtimeHours)} {ui.hourUnit}
                       </code>
                     </td>
                   </tr>

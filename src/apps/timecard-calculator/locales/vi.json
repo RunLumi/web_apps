@@ -5,19 +5,19 @@
   "description": "Tính giờ làm theo tuần miễn phí: trừ giờ nghỉ không lương, hỗ trợ ca qua đêm, làm tròn 5/6/15 phút, tính lương tăng ca và xuất CSV.",
   "keywords": "tính giờ làm bảng chấm công tính công theo tuần trừ giờ nghỉ trưa ca qua đêm tính lương tăng ca xuất csv",
   "steps": [
-    "Bật các ngày có đi làm rồi nhập giờ vào, giờ ra theo định dạng 24 giờ HH:MM cùng số phút nghỉ trưa không lương (hoặc bấm nút điền nhanh).",
+    "Bật các ngày có đi làm rồi nhập giờ vào, giờ ra (trình duyệt hiển thị kiểu 12 giờ hoặc 24 giờ) cùng số phút nghỉ trưa không lương (hoặc bấm nút điền nhanh).",
     "Chọn quy tắc làm tròn giờ, ngưỡng giờ chuẩn mỗi tuần, hệ số làm thêm giờ và mức lương theo giờ (không bắt buộc).",
     "Xem tổng giờ thường, giờ tăng ca và tổng lương gộp, sau đó sao chép bản tóm tắt hoặc tải tệp CSV chuẩn RFC-4180."
   ],
-  "example": "Làm việc từ Thứ Hai đến Thứ Sáu (09:00 đến 17:30, nghỉ trưa 30 phút không lương) được 8.00 giờ mỗi ngày, tổng cộng 40.00 giờ ($1,000.00 ở mức $25.00/giờ). Nếu thêm 4 giờ sáng Thứ Bảy (09:00 đến 13:00, không nghỉ), tổng giờ là 44.00 giờ gồm 40.00 giờ thường ($1,000.00) và 4.00 giờ tăng ca nhân 1.5× ($150.00), tổng lương gộp là $1,150.00.",
+  "example": "Làm việc từ Thứ Hai đến Thứ Sáu (09:00 đến 17:30, nghỉ trưa 30 phút không lương) được 8,00 giờ mỗi ngày, tổng cộng 40,00 giờ (1.000,00 US$ ở mức 25,00 US$/giờ). Nếu thêm 4 giờ sáng Thứ Bảy (09:00 đến 13:00, không nghỉ), tổng giờ là 44,00 giờ gồm 40,00 giờ thường (1.000,00 US$) và 4,00 giờ tăng ca nhân 1,5× (150,00 US$), tổng lương gộp là 1.150,00 US$.",
   "faqs": [
     {
       "q": "Ca làm qua đêm được tính như thế nào?",
       "a": "Khi giờ kết thúc sớm hơn giờ bắt đầu (ví dụ từ 22:00 đến 06:00), công cụ tự động hiểu đây là ca qua nửa đêm và tính đủ 8 giờ trước khi trừ thời gian nghỉ."
     },
     {
-      "q": "Làm tròn 6 phút (0.1 giờ) có ý nghĩa gì?",
-      "a": "Sáu phút tương đương đúng 0.10 giờ. Làm tròn đến mốc 6 phút gần nhất giúp quy đổi thời lượng ca làm sang số thập phân gọn gàng (ví dụ 7.50, 7.60 hoặc 8.10 giờ), rất tiện cho bảng lương và xuất hóa đơn."
+      "q": "Làm tròn 6 phút (0,1 giờ) có ý nghĩa gì?",
+      "a": "Sáu phút tương đương đúng 0,10 giờ. Làm tròn đến mốc 6 phút gần nhất giúp quy đổi thời lượng ca làm sang số thập phân gọn gàng (ví dụ 7,50, 7,60 hoặc 8,10 giờ), rất tiện cho bảng lương và xuất hóa đơn."
     },
     {
       "q": "Dữ liệu bảng công của tôi có bị gửi lên máy chủ không?",
@@ -52,8 +52,8 @@
     "roundingLabel": "Làm tròn thời gian",
     "roundingExact": "Chính xác (không làm tròn)",
     "rounding5": "Gần nhất 5 phút",
-    "rounding6": "Gần nhất 6 phút (0.1 giờ)",
-    "rounding15": "Gần nhất 15 phút (0.25 giờ)",
+    "rounding6": "Gần nhất 6 phút (0,1 giờ)",
+    "rounding15": "Gần nhất 15 phút (0,25 giờ)",
     "thresholdLabel": "Ngưỡng giờ chuẩn/tuần (giờ)",
     "multiplierLabel": "Hệ số làm thêm (×)",
     "rateLabel": "Lương theo giờ (0 để ẩn tiền)",
@@ -77,7 +77,7 @@
     "csvDecimalHours": "Giờ thập phân",
     "csvTotal": "Tổng cộng",
     "summaryTitle": "Tóm tắt bảng công tuần",
-    "errorInvalidTime": "Vui lòng nhập giờ vào và giờ ra hợp lệ (24 giờ HH:MM) cho {day}.",
+    "errorInvalidTime": "Vui lòng nhập cả giờ vào và giờ ra cho {day}.",
     "errorNegativeBreak": "Số phút nghỉ của {day} không được là số âm.",
     "errorBreakTooLarge": "Số phút nghỉ của {day} không được vượt quá 1.440.",
     "errorBreakExceedsShift": "Thời gian nghỉ của {day} phải ngắn hơn tổng thời lượng ca làm.",

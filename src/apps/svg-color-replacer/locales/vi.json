@@ -1,11 +1,11 @@
 {
   "name": "Đổi màu SVG hàng loạt",
   "title": "Công cụ thay thế màu SVG & đổi bảng màu vector hàng loạt",
-  "summary": "Quét toàn bộ màu trong tệp SVG, hoán đổi màu, chuyển sang currentColor, thang xám hoặc đảo ngược màu ngay trên trình duyệt.",
-  "description": "Tải lên hoặc dán mã SVG tối đa 500 KB để tách mọi màu xuất hiện trong fill, stroke, stop-color và style nội tuyến. Đổi từng màu bằng bảng chọn hoặc mã hex, hoán đổi hai màu cùng lúc, hoặc xử lý hàng loạt sang currentColor, xám, đảo màu mà không làm hỏng hình khối, ID hay gradient.",
+  "summary": "Tìm các màu hex, rgb() và tên màu trong tệp SVG, hoán đổi, chuyển sang currentColor, thang xám hoặc đảo màu ngay trên trình duyệt.",
+  "description": "Tải lên hoặc dán SVG tối đa 500 KB, đổi từng màu fill, stroke, gradient, hoán đổi hai màu hoặc chuyển sang currentColor, thang xám, đảo màu.",
   "keywords": "doi mau svg thay the mau svg hang loat chuyen svg sang currentcolor dao mau svg chuyen svg sang xam chinh mau vector",
   "steps": [
-    "Tải lên tệp .svg từ máy hoặc dán mã SVG (tối đa 500 KB) vào khung nhập để quét toàn bộ màu trong fill, stroke, stop-color và style nội tuyến.",
+    "Tải lên tệp .svg từ máy hoặc dán mã SVG (tối đa 500 KB) vào khung nhập để quét màu trong fill, stroke, stop-color và style nội tuyến.",
     "Chỉnh từng màu bằng ô chọn màu hoặc nhập mã hex, hoán đổi hai màu bất kỳ, hoặc dùng các nút thao tác nhanh như Chuyển sang currentColor, Thang xám hay Đảo màu.",
     "Đối chiếu bản xem trước trước và sau khi đổi, sau đó sao chép mã SVG mới hoặc tải xuống tệp .svg."
   ],
@@ -17,7 +17,7 @@
     },
     {
       "q": "Dán hoặc tải tệp SVG lạ lên đây có an toàn không?",
-      "a": "Toàn bộ quá trình diễn ra cục bộ trong trình duyệt và không gửi tệp lên máy chủ. Thay vì chèn thẳng SVG vào DOM của trang, bản xem trước được hiển thị qua thẻ <img> dùng Blob URL cô lập, đồng thời chủ động lọc bỏ thẻ script, foreignObject, sự kiện on* và liên kết javascript:."
+      "a": "SVG được đọc và đổi màu ngay trong trình duyệt; nội dung này không được gửi đi, lưu lại hay thêm vào địa chỉ trang. Thay vì chèn thẳng SVG vào DOM của trang, bản xem trước được hiển thị qua thẻ <img> dùng Blob URL cô lập, đồng thời chủ động lọc bỏ thẻ script, foreignObject, sự kiện on* và liên kết javascript:."
     },
     {
       "q": "Đổi màu có làm hỏng dải chuyển sắc (gradient), độ trong suốt hay ID của SVG không?",
@@ -51,7 +51,7 @@
     "colorHexPlaceholder": "#rrggbb hoặc currentColor",
     "resetRow": "Gốc",
     "hasAlphaTag": "alpha",
-    "noColorsMessage": "Không tìm thấy màu cụ thể nào có thể thay thế (chỉ có none, transparent, currentColor hoặc tham chiếu url()).",
+    "noColorsMessage": "Không tìm thấy màu hex, rgb() hoặc tên màu nào có thể thay thế.",
     "previewBefore": "Xem trước gốc",
     "previewAfter": "Xem trước sau đổi màu",
     "previewEmpty": "Nhập mã SVG hợp lệ để xem trước.",

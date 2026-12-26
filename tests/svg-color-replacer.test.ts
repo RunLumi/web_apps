@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   DEFAULT_SAMPLE_SVG,
   MAX_SVG_BYTES,
@@ -9,6 +10,8 @@ import {
   buildInvertMap,
   buildSwapMap,
   extractSvgColors,
+  formatKb,
+  hasListedInvalidDraft,
   invertHex,
   isValidReplacementValue,
   normalizeReplacementValue,
@@ -18,6 +21,37 @@ import {
 } from '../src/apps/svg-color-replacer/recolor.ts';
 
 describe('svg-color-replacer', () => {
+  it('prints the size in KB with the locale decimal separator', () => {
+    assert.equal(formatKb('en', 1536), '1.5');
+    assert.equal(formatKb('de', 1536), '1,5');
+    assert.equal(formatKb('es-es', 512), '0,50');
+    assert.equal(formatKb('ja', 512), '0.50');
+    assert.equal(formatKb('en', 0), '0.00');
+  });
+
+  it('drops the invalid-color warning once the color is no longer in the SVG', () => {
+    const before = extractSvgColors('<svg><path fill="#ff0000"/></svg>');
+    const after = extractSvgColors('<svg><path fill="#0000ff"/></svg>');
+    if (!before.ok || !after.ok) assert.fail('sample did not parse');
+    const invalid = { '#ff0000': true };
+    assert.equal(hasListedInvalidDraft(invalid, before.colors), true);
+    assert.equal(hasListedInvalidDraft(invalid, after.colors), false);
+    assert.equal(hasListedInvalidDraft(invalid, []), false);
+  });
+
+  it('claims only the color formats it detects and keeps meta text within limits', () => {
+    const res = extractSvgColors('<svg><path fill="hsl(0 100% 50%)"/></svg>');
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(res.totalOccurrences, 0);
+    const dir = new URL('../src/apps/svg-color-replacer/locales/', import.meta.url);
+    for (const file of readdirSync(dir)) {
+      const pack = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+      assert.ok(pack.title.length <= 60, `${file} title`);
+      assert.ok(pack.description.length <= 155, `${file} description`);
+      assert.doesNotMatch(JSON.stringify(pack), /offline|zero uploads/i, file);
+    }
+  });
+
   it('parses hex (#rgb, #rgba, #rrggbb, #rrggbbaa), rgb/rgba, and named colors', () => {
     assert.equal(parseColorToken('#f0a')?.key, '#ff00aa');
     assert.equal(parseColorToken('#F0A8')?.key, '#ff00aa');

@@ -1,3 +1,6 @@
+import { formatNumber } from '../../lib/i18n/format.ts';
+import type { LocaleId } from '../../lib/i18n/locales.ts';
+
 export const MAX_SVG_BYTES = 500 * 1024;
 
 export type ColorContext = 'fill' | 'stroke' | 'stop-color' | 'style' | 'other';
@@ -252,6 +255,24 @@ const utf8Encoder = new TextEncoder();
 
 export function getByteLength(text: string): number {
   return utf8Encoder.encode(text).length;
+}
+
+/** Size in KB (1024 bytes) with the locale's decimal separator. */
+export function formatKb(lang: LocaleId, bytes: number): string {
+  const digits = bytes < 1024 ? 2 : 1;
+  return formatNumber(lang, bytes / 1024, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+    useGrouping: false,
+  });
+}
+
+/** True when a color that is still listed holds an invalid replacement draft. */
+export function hasListedInvalidDraft(
+  invalidKeys: Readonly<Record<string, boolean>>,
+  colors: readonly DetectedColor[],
+): boolean {
+  return colors.some((color) => invalidKeys[color.key]);
 }
 
 function clampByte(n: number): number {

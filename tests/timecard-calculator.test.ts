@@ -8,6 +8,8 @@ import {
   createDefaultWeek,
   csvEscape,
   formatDuration,
+  formatHours,
+  formatPay,
   formatTimecardCsv,
   formatTimecardText,
   parseTimeToMinutes,
@@ -266,4 +268,42 @@ test('hourlyRate 0 suppresses pay lines in CSV and text summaries', () => {
   });
   assert.ok(!csv.includes('Regular pay'));
   assert.ok(!csv.includes('Total gross pay'));
+});
+
+test('decimal hours and pay follow the locale separators', () => {
+  assert.equal(formatHours('en', 7.5), '7.50');
+  assert.equal(formatHours('de', 7.5), '7,50');
+  assert.equal(formatHours('fr', 0), '0,00');
+  assert.equal(formatPay('en', 1150), '$1,150.00');
+  assert.equal(formatPay('de', 1150), '1.150,00\u00a0$');
+  assert.equal(formatPay('pt-br', 1150), 'US$\u00a01.150,00');
+});
+
+test('plain-text summary prints hours with the given formatter', () => {
+  const res = calculateTimecard(createDefaultWeek(), DEFAULT_OPTIONS);
+  if (!res.ok) assert.fail(res.error.message);
+  const dayNames = { mon: 'Mo', tue: 'Di', wed: 'Mi', thu: 'Do', fri: 'Fr', sat: 'Sa', sun: 'So' };
+  const text = formatTimecardText(
+    res.value,
+    {
+      title: 't',
+      totalHours: 'total',
+      regularHours: 'regular',
+      overtimeHours: 'overtime',
+      regularPay: 'rp',
+      overtimePay: 'op',
+      totalGrossPay: 'gp',
+      overnightTag: 'n',
+      breakUnit: 'min',
+      hourUnit: 'h',
+      off: 'off',
+      dayNames,
+    },
+    (amount) => formatPay('de', amount),
+    (hours) => formatHours('de', hours),
+  );
+  assert.ok(text.includes('Mo: 09:00–17:30, -30 min = 8:00 (8,00 h)'));
+  assert.ok(text.includes('total: 40,00 h (40:00)'));
+  assert.ok(text.includes('overtime: 0,00 h'));
+  assert.ok(!/\d\.\d\d h/.test(text));
 });

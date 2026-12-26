@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   buildYearlyCsv,
@@ -8,6 +9,7 @@ import {
   simulateDcaVsLumpSum,
   type DcaInput,
 } from '../src/apps/dca-calculator/dca.ts';
+import { csvLayoutFor } from '../src/lib/i18n/format.ts';
 
 function approx(actual: number, expected: number, tolerance = 0.02, msg?: string) {
   assert.ok(
@@ -214,5 +216,41 @@ describe('dca-calculator logic', () => {
     assert.ok(lines[0].includes('"Market, ""Index"""'));
     assert.ok(lines[10].startsWith('10,215.89,25907.10,13907.10,25348.23,'));
     assert.ok(lines[10].endsWith(',0.00,13348.23,558.87'));
+  });
+
+  it('writes the yearly CSV with the locale delimiter and decimal separator', () => {
+    const res = simulateDcaVsLumpSum(DEFAULT_INPUT);
+    if (!res.ok) assert.fail(res.error);
+    const headers = {
+      year: 'Jahr; Stand',
+      marketPrice: 'Index',
+      lumpSumValue: 'a',
+      lumpSumGain: 'b',
+      dcaTotalValue: 'c',
+      dcaInvestedValue: 'd',
+      dcaCashValue: 'e',
+      dcaGain: 'f',
+      difference: 'g',
+    };
+
+    const de = buildYearlyCsv(res.data.yearlySchedule, headers, csvLayoutFor('de')).split('\r\n');
+    assert.ok(de[0].startsWith('"Jahr; Stand";Index;a;'));
+    assert.ok(de[10].startsWith('10;215,89;25907,10;13907,10;25348,23;'));
+
+    const es = buildYearlyCsv(res.data.yearlySchedule, headers, csvLayoutFor('es-419'));
+    assert.ok(es.split('\r\n')[10].startsWith('10,215.89,25907.10,'));
+
+    const app = readFileSync(new URL('../src/apps/dca-calculator/App.tsx', import.meta.url), 'utf8');
+    assert.ok(app.includes('csvLayoutFor(lang)'));
+  });
+
+  it('keeps every pack within the meta limits and prints no currency the page does not show', () => {
+    const dir = new URL('../src/apps/dca-calculator/locales/', import.meta.url);
+    for (const file of readdirSync(dir)) {
+      const pack = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+      assert.ok(pack.title.length <= 60, `${file} title is ${pack.title.length}`);
+      assert.ok(pack.description.length <= 155, `${file} description is ${pack.description.length}`);
+      assert.doesNotMatch(JSON.stringify([pack.example, pack.faqs]), /[$€¥]/, file);
+    }
   });
 });

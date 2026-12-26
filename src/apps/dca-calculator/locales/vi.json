@@ -1,8 +1,8 @@
 {
   "name": "So sánh DCA và giải ngân một lần",
-  "title": "Mô phỏng chiến lược DCA (trung bình giá) so với đầu tư một lần",
+  "title": "Mô phỏng chiến lược DCA (trung bình giá) và đầu tư một lần",
   "summary": "So sánh hiệu quả giữa việc đầu tư toàn bộ vốn ngay ngày đầu và chia nhỏ thành nhiều kỳ DCA hàng tháng kèm lãi suất tiền mặt chưa giải ngân, biểu đồ tăng trưởng và 4 kịch bản giả định.",
-  "description": "Công cụ mô phỏng DCA so với đầu tư một lần miễn phí ngay trên trình duyệt. Kiểm tra kịch bản tăng đều, sụt giảm sớm (−25% năm đầu), sụt giảm muộn và đi ngang kèm lãi suất tiền mặt, so sánh mức sụt giảm tối đa và xuất CSV theo năm.",
+  "description": "So sánh DCA với đầu tư một lần qua 4 kịch bản giả định: lãi tiền mặt, mức sụt giảm, giá vốn bình quân, biểu đồ và xuất CSV theo năm.",
   "keywords": "so sanh dca va lump sum trung binh gia dau tu mot lan lai suat tien mat bieu do tang truong rui ro thu tu loi nhuan tai chinh ca nhan",
   "steps": [
     "Nhập tổng số vốn, số tháng chia kỳ giải ngân DCA, tổng thời gian đầu tư (năm), lợi nhuận kỳ vọng hàng năm và lãi suất APY dự kiến cho phần tiền mặt đang chờ.",

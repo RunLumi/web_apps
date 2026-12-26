@@ -1,11 +1,11 @@
 {
   "name": "SVG color replacer",
   "title": "SVG color replacer & bulk palette recolorer",
-  "summary": "Detect every color in an SVG, swap palettes, convert fills to currentColor, grayscale, or invert safely offline.",
-  "description": "Upload or paste an SVG up to 500 KB to extract unique colors across fill, stroke, stop-color, and inline styles. Replace colors individually with pickers or hex codes, swap two colors atomically, or apply bulk actions like currentColor, grayscale, and invert without altering geometry, IDs, or gradients.",
-  "keywords": "svg color replacer bulk recolor svg palette swapper convert svg to currentcolor grayscale svg invert svg colors offline",
+  "summary": "Find the hex, rgb() and named colors in an SVG, swap them, or convert them to currentColor, grayscale or inverted colors in your browser.",
+  "description": "Upload or paste an SVG up to 500 KB, then change its fill, stroke and gradient colors one by one, swap two, or apply currentColor, grayscale or invert.",
+  "keywords": "svg color replacer bulk recolor svg palette swapper convert svg to currentcolor grayscale svg invert svg colors",
   "steps": [
-    "Upload a local .svg file or paste SVG markup (up to 500 KB) into the editor to scan every fill, stroke, stop-color, and inline style color.",
+    "Upload a local .svg file or paste SVG markup (up to 500 KB) into the editor to scan fill, stroke, stop-color, and inline style colors.",
     "Adjust individual swatches with the color picker or hex input, swap two colors, or trigger bulk actions like To currentColor, Grayscale, or Invert.",
     "Compare the live before-and-after previews, then copy the recolored SVG markup or download the updated .svg file."
   ],
@@ -17,7 +17,7 @@
     },
     {
       "q": "Is it safe to paste or upload untrusted SVG files here?",
-      "a": "Everything runs locally inside your browser with zero uploads. Rather than injecting raw SVG into the page DOM, the before-and-after previews render via isolated <img> Blob URLs with script tags, foreignObject blocks, inline event handlers, and javascript: links stripped defensively."
+      "a": "Your SVG is read and recolored in your browser; it is never sent, saved or added to the page address. Rather than injecting raw SVG into the page DOM, the before-and-after previews render via isolated <img> Blob URLs with script tags, foreignObject blocks, inline event handlers, and javascript: links stripped defensively."
     },
     {
       "q": "Will replacing colors break gradients, transparency, or SVG IDs?",
@@ -51,7 +51,7 @@
     "colorHexPlaceholder": "#rrggbb or currentColor",
     "resetRow": "Reset",
     "hasAlphaTag": "alpha",
-    "noColorsMessage": "No replaceable concrete colors found (only none, transparent, currentColor, or url() references).",
+    "noColorsMessage": "No replaceable hex, rgb() or named colors found.",
     "previewBefore": "Original preview",
     "previewAfter": "Recolored preview",
     "previewEmpty": "Enter a valid SVG to preview.",

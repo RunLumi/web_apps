@@ -227,10 +227,14 @@ const OPEN_TO_CLOSE: Record<string, string> = {
 const CLOSE_CHARS = new Set([')', ']', '}']);
 
 function normalizeFormulaInput(raw: string): string {
-  return raw
-    .trim()
-    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (ch) => SUBSCRIPT_MAP[ch] ?? ch)
-    .replace(/\s+/g, '');
+  return (
+    raw
+      .trim()
+      // CJK input methods type full-width letters, digits and brackets.
+      .replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+      .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (ch) => SUBSCRIPT_MAP[ch] ?? ch)
+      .replace(/\s+/g, '')
+  );
 }
 
 function gcd(a: number, b: number): number {
@@ -487,7 +491,7 @@ export function calculateMolarMass(rawFormula: string): MolarResult {
     );
   }
 
-  const segments = normalized.split(/[·•∙.*]/);
+  const segments = normalized.split(/[·•∙・･.*]/);
   const totalCounts = new Map<string, number>();
   const order: string[] = [];
 
@@ -573,6 +577,16 @@ export function molesToGrams(moles: number, molarMass: number): number | null {
     return null;
   }
   return moles * molarMass;
+}
+
+/**
+ * Text for a gram or mole input. Small amounts keep six significant digits, so a tiny positive
+ * value never shows as 0.
+ */
+export function formatConverterValue(value: number): string {
+  if (!Number.isFinite(value)) return '';
+  if (Math.abs(value) >= 1) return String(Math.round(value * 1_000_000) / 1_000_000);
+  return String(Number(value.toPrecision(6)));
 }
 
 export type CsvHeaders = {

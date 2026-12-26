@@ -5,11 +5,13 @@ import {
   calculateMolarMass,
   ELEMENT_MAP,
   ELEMENTS,
+  formatConverterValue,
   FORMULA_PRESETS,
   gramsToMoles,
   MAX_FORMULA_LENGTH,
   molesToGrams,
 } from '../src/apps/molar-mass-calculator/molar.ts';
+import { ELEMENT_NAMES, localizeElements } from '../src/apps/molar-mass-calculator/elementNames.ts';
 import { csvLayoutFor } from '../src/lib/i18n/format.ts';
 
 function approxEqual(actual: number, expected: number, tolerance = 1e-3): void {
@@ -306,5 +308,54 @@ describe('CSV export', () => {
     assert.equal(lines[0], 'Symbole;Élément;Nombre;"Masse atomique; g/mol";Sous-total;% massique');
     assert.equal(lines[1], 'H;Hydrogen;2;1,0080;2,0160;11,19');
     assert.equal(lines[2], 'O;Oxygen;1;15,9990;15,9990;88,81');
+  });
+});
+
+describe('localized element names', () => {
+  it('has 118 distinct names in every list', () => {
+    for (const [lang, names] of Object.entries(ELEMENT_NAMES)) {
+      assert.equal(names.length, 118, lang);
+      assert.equal(new Set(names).size, 118, lang);
+    }
+  });
+
+  it('names rows in the page language and falls back to the symbol', () => {
+    const res = calculateMolarMass('H2WOg');
+    if (!res.ok) assert.fail(res.error);
+    const names = (lang: Parameters<typeof localizeElements>[0]) =>
+      localizeElements(lang, res.elements).map((el) => el.name);
+
+    assert.deepEqual(names('en'), ['Hydrogen', 'Tungsten', 'Oganesson']);
+    assert.deepEqual(names('vi'), ['Hydrogen', 'Tungsten', 'Oganesson']);
+    assert.deepEqual(names('nl'), ['Waterstof', 'Wolfraam', 'Oganesson']);
+    assert.deepEqual(names('ko'), ['수소', '텅스텐', '오가네손']);
+    assert.deepEqual(names('zh-hans'), ['氢', '钨', '鿫']);
+    assert.deepEqual(names('zh-hant'), ['氫', '鎢', '鿫']);
+    assert.deepEqual(names('pt-pt'), ['Hidrogénio', 'Tungsténio', 'Oganésson']);
+    assert.deepEqual(names('es-419'), ['Hidrógeno', 'Tungsteno', 'Oganesón']);
+    assert.deepEqual(names('th'), ['H', 'W', 'Og']);
+  });
+});
+
+describe('converter input text', () => {
+  it('keeps tiny positive amounts visible and rounds larger ones to six decimals', () => {
+    assert.equal(formatConverterValue(gramsToMoles(0.000001, 18.015)!), '5.55093e-8');
+    assert.equal(formatConverterValue(10 / 18.015), '0.555093');
+    assert.equal(formatConverterValue(180.1560004), '180.156');
+    assert.equal(formatConverterValue(0), '0');
+    assert.equal(formatConverterValue(Number.POSITIVE_INFINITY), '');
+  });
+});
+
+describe('full-width input', () => {
+  it('reads formulas typed with a CJK input method', () => {
+    for (const formula of ['Ｃａ（ＯＨ）２', 'Ca（OH）2']) {
+      const res = calculateMolarMass(formula);
+      if (!res.ok) assert.fail(res.error);
+      assert.equal(res.normalizedFormula, 'Ca(OH)2');
+    }
+    const hydrate = calculateMolarMass('CuSO4・5H2O');
+    if (!hydrate.ok) assert.fail(hydrate.error);
+    assert.equal(hydrate.normalizedFormula, 'CuSO4·5H2O');
   });
 });

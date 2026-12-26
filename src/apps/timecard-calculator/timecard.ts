@@ -1,4 +1,5 @@
-import type { CsvLayout } from '../../lib/i18n/format';
+import { formatNumber, type CsvLayout } from '../../lib/i18n/format.ts';
+import type { LocaleId } from '../../lib/i18n/locales.ts';
 
 export const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 export type DayKey = (typeof DAY_KEYS)[number];
@@ -184,6 +185,16 @@ export function formatDuration(totalMinutes: number): string {
   const hours = Math.floor(safe / 60);
   const mins = safe % 60;
   return `${hours}:${String(mins).padStart(2, '0')}`;
+}
+
+/** Decimal hours with two places and the locale's decimal separator. */
+export function formatHours(lang: LocaleId, hours: number): string {
+  return formatNumber(lang, hours, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+/** Pay is in US dollars in every locale, written the way the locale writes it. */
+export function formatPay(lang: LocaleId, amount: number): string {
+  return formatNumber(lang, amount, { style: 'currency', currency: 'USD' });
 }
 
 export function calculateTimecard(
@@ -463,6 +474,7 @@ export function formatTimecardText(
   summary: TimecardSummary,
   labels: TimecardTextLabels,
   formatMoney: (amount: number) => string,
+  hours: (value: number) => string = (value) => value.toFixed(2),
 ): string {
   const lines: string[] = [labels.title];
 
@@ -474,14 +486,16 @@ export function formatTimecardText(
     }
     const overnightSuffix = day.overnight ? ` (${labels.overnightTag})` : '';
     lines.push(
-      `${name}: ${day.start}–${day.end}${overnightSuffix}, -${day.breakMinutes} ${labels.breakUnit} = ${day.formattedDuration} (${day.decimalHours.toFixed(2)} ${labels.hourUnit})`,
+      `${name}: ${day.start}–${day.end}${overnightSuffix}, -${day.breakMinutes} ${labels.breakUnit} = ${day.formattedDuration} (${hours(day.decimalHours)} ${labels.hourUnit})`,
     );
   }
 
   lines.push('');
-  lines.push(`${labels.totalHours}: ${summary.totalHours.toFixed(2)} ${labels.hourUnit} (${summary.formattedTotal})`);
-  lines.push(`${labels.regularHours}: ${summary.regularHours.toFixed(2)} ${labels.hourUnit}`);
-  lines.push(`${labels.overtimeHours}: ${summary.overtimeHours.toFixed(2)} ${labels.hourUnit}`);
+  lines.push(
+    `${labels.totalHours}: ${hours(summary.totalHours)} ${labels.hourUnit} (${summary.formattedTotal})`,
+  );
+  lines.push(`${labels.regularHours}: ${hours(summary.regularHours)} ${labels.hourUnit}`);
+  lines.push(`${labels.overtimeHours}: ${hours(summary.overtimeHours)} ${labels.hourUnit}`);
 
   if (summary.hourlyRate > 0) {
     lines.push(`${labels.regularPay}: ${formatMoney(summary.regularPay)}`);

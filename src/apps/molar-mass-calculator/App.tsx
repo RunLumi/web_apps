@@ -7,12 +7,14 @@ import {
   calculateMolarMass,
   DEFAULT_FORMULA,
   DEFAULT_GRAMS,
+  formatConverterValue,
   FORMULA_PRESETS,
   gramsToMoles,
   molesToGrams,
   type MolarError,
   type PresetId,
 } from './molar';
+import { localizeElements } from './elementNames';
 
 type ConverterMode = 'grams' | 'moles';
 
@@ -68,13 +70,6 @@ function getLocalizedError(ui: Record<string, string>, err: MolarError): string 
   return template.replace('{detail}', detail);
 }
 
-function formatInputNumber(value: number): string {
-  if (!Number.isFinite(value)) return '';
-  if (value === 0) return '0';
-  const rounded = Math.round(value * 1_000_000) / 1_000_000;
-  return String(rounded);
-}
-
 export default function App({ lang, ui, common }: AppProps) {
   const [formula, setFormula] = useState(DEFAULT_FORMULA);
   const [gramsInput, setGramsInput] = useState(String(DEFAULT_GRAMS));
@@ -90,13 +85,13 @@ export default function App({ lang, ui, common }: AppProps) {
       const g = gramsInput.trim() === '' ? Number.NaN : Number(gramsInput);
       const mol = gramsToMoles(g, molarMass);
       if (mol !== null) {
-        setMolesInput(formatInputNumber(mol));
+        setMolesInput(formatConverterValue(mol));
       }
     } else {
       const m = molesInput.trim() === '' ? Number.NaN : Number(molesInput);
       const g = molesToGrams(m, molarMass);
       if (g !== null) {
-        setGramsInput(formatInputNumber(g));
+        setGramsInput(formatConverterValue(g));
       }
     }
     // Keep the inactive field synced whenever the parsed molar mass changes.
@@ -109,7 +104,7 @@ export default function App({ lang, ui, common }: AppProps) {
     if (molarMass === null) return;
     const val = raw.trim() === '' ? Number.NaN : Number(raw);
     const mol = gramsToMoles(val, molarMass);
-    setMolesInput(mol === null ? '' : formatInputNumber(mol));
+    setMolesInput(mol === null ? '' : formatConverterValue(mol));
   };
 
   const handleMolesChange = (raw: string) => {
@@ -118,7 +113,7 @@ export default function App({ lang, ui, common }: AppProps) {
     if (molarMass === null) return;
     const val = raw.trim() === '' ? Number.NaN : Number(raw);
     const g = molesToGrams(val, molarMass);
-    setGramsInput(g === null ? '' : formatInputNumber(g));
+    setGramsInput(g === null ? '' : formatConverterValue(g));
   };
 
   const handleReset = () => {
@@ -139,6 +134,8 @@ export default function App({ lang, ui, common }: AppProps) {
   const fmtPct = (value: number) =>
     formatNumber(lang, value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+  const elements = result.ok ? localizeElements(lang, result.elements) : [];
+
   const summaryText = result.ok
     ? [
         ui.summaryTitle,
@@ -147,7 +144,7 @@ export default function App({ lang, ui, common }: AppProps) {
         `${ui.empiricalLabel}: ${result.empiricalFormula}`,
         `${ui.totalAtomsLabel}: ${fmtInt(result.totalAtoms)}`,
         '',
-        ...result.elements.map(
+        ...elements.map(
           (el) =>
             `${el.symbol} (${el.name}): ${el.count} × ${fmtMass(el.atomicMass)} = ${fmtMass(el.subtotal)} ${ui.unitGPerMol} (${fmtPct(el.percent)}${ui.unitPercent})`,
         ),
@@ -156,7 +153,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const csvText = result.ok
     ? buildBreakdownCsv(
-        result,
+        { ...result, elements },
         {
           symbol: ui.colSymbol,
           element: ui.colElement,
@@ -294,7 +291,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  {result.elements.map((el) => (
+                  {elements.map((el) => (
                     <tr key={el.symbol}>
                       <td dir="ltr">
                         <strong>{el.symbol}</strong>

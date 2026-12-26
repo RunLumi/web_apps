@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type DcaScenario = 'steady' | 'earlyCrash' | 'lateCrash' | 'flat';
 
 export type DcaWinner = 'lumpSum' | 'dca' | 'tie';
@@ -462,9 +464,9 @@ export function simulateDcaVsLumpSum(input: DcaInput): DcaValidationResult<DcaRe
   };
 }
 
-function escapeCsvCell(value: string | number): string {
+function escapeCsvCell(value: string | number, delimiter: string): string {
   const str = String(value);
-  if (str.includes('"') || str.includes(',') || str.includes('\n') || str.includes('\r')) {
+  if (str.includes('"') || str.includes(delimiter) || str.includes('\n') || str.includes('\r')) {
     return `"${str.replaceAll('"', '""')}"`;
   }
   return str;
@@ -473,7 +475,11 @@ function escapeCsvCell(value: string | number): string {
 export function buildYearlyCsv(
   rows: readonly DcaYearlyRow[],
   headers: YearlyCsvHeaders,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
 ): string {
+  const { delimiter, decimal } = layout;
+  const cell = (value: string | number) => escapeCsvCell(value, delimiter);
+  const money = (value: number) => round2(value).toFixed(2).replace('.', decimal);
   const headerLine = [
     headers.year,
     headers.marketPrice,
@@ -485,23 +491,23 @@ export function buildYearlyCsv(
     headers.dcaGain,
     headers.difference,
   ]
-    .map(escapeCsvCell)
-    .join(',');
+    .map(cell)
+    .join(delimiter);
 
   const lines = rows.map((row) =>
     [
       row.year,
-      round2(row.marketPrice).toFixed(2),
-      round2(row.lumpSumValue).toFixed(2),
-      round2(row.lumpSumGain).toFixed(2),
-      round2(row.dcaTotalValue).toFixed(2),
-      round2(row.dcaInvestedValue).toFixed(2),
-      round2(row.dcaCashValue).toFixed(2),
-      round2(row.dcaGain).toFixed(2),
-      round2(row.difference).toFixed(2),
+      money(row.marketPrice),
+      money(row.lumpSumValue),
+      money(row.lumpSumGain),
+      money(row.dcaTotalValue),
+      money(row.dcaInvestedValue),
+      money(row.dcaCashValue),
+      money(row.dcaGain),
+      money(row.difference),
     ]
-      .map(escapeCsvCell)
-      .join(','),
+      .map(cell)
+      .join(delimiter),
   );
 
   return [headerLine, ...lines].join('\r\n');

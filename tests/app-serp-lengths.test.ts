@@ -46,6 +46,9 @@ const APPS = [
   'json-to-go-rust',
   'molar-mass-calculator',
   'pdf-rotator',
+  'timecard-calculator',
+  'dca-calculator',
+  'svg-color-replacer',
 ] as const;
 
 for (const slug of APPS) {

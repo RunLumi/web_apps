@@ -1,0 +1,79 @@
+{
+  "name": "莫耳質量計算器",
+  "title": "莫耳質量計算器：化學式量與分子量計算（118種元素）",
+  "summary": "使用全部118種元素的IUPAC標準原子量，計算莫耳質量（g/mol）、實驗式、原子總數、各元素質量百分率，並換算公克與莫耳。",
+  "description": "免費計算含括號與結晶水的化學式莫耳質量，例如CuSO4·5H2O。顯示各元素質量百分比，支援匯出CSV與公克↔莫耳換算。",
+  "keywords": "莫耳質量計算器 分子量計算 式量 化學式量 化學計量 實驗式 簡式 重量百分率 公克換算莫耳 元素週期表 結晶水合物",
+  "steps": [
+    "輸入化學式（例如H2O、Ca(OH)2、Fe4[Fe(CN)6]3或CuSO4·5H2O），或點選常見化合物直接載入。",
+    "查看算出的莫耳質量（g/mol）、約分後的實驗式、原子總數，以及各元素質量百分比明細表。",
+    "用內建換算器在公克與莫耳之間雙向換算，接著複製摘要，或將明細下載為CSV檔案。"
+  ],
+  "example": "水（H2O）：2 × 1.008（H）+ 1 × 15.999（O）= 18.015 g/mol（H 11.19%，O 88.81%，3個原子，實驗式H2O）。葡萄糖（C6H12O6）：6 × 12.011（C）+ 12 × 1.008（H）+ 6 × 15.999（O）= 180.156 g/mol（C 40.00%，H 6.71%，O 53.28%，24個原子），除以最大公因數GCD(6, 12, 6) = 6，得到實驗式CH2O。",
+  "faqs": [
+    {
+      "q": "結晶水合物和巢狀括號要怎麼輸入？",
+      "a": "巢狀基團可使用小括號()、中括號[]或大括號{}，例如Al2(SO4)3與Fe4[Fe(CN)6]3。水合物以間隔號（·）、句點（.）、項目符號（•）或星號（*）分隔水分子，例如CuSO4·5H2O、CuSO4.5H2O或CuSO4*5H2O。貼上的Unicode下標（如H₂O）也能辨識。"
+    },
+    {
+      "q": "這個計算器使用哪些原子量？",
+      "a": "所有計算均採用第1至118號元素的IUPAC/CIAAW標準原子量簡化值（g/mol），例如H = 1.008、C = 12.011、N = 14.007、O = 15.999、Na = 22.990、S = 32.06、Cl = 35.45、Cu = 63.546。沒有標準原子量的放射性元素採用壽命最長同位素的質量數。"
+    },
+    {
+      "q": "分子式和實驗式有什麼不同？",
+      "a": "分子式表示一個分子中各原子的實際數目（如葡萄糖為C6H12O6）；實驗式將所有下標除以其最大公因數，得到最簡整數比（葡萄糖為CH2O）。結果依希爾順序排列（先C，再H，其餘依字母順序）。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "輸入化學式",
+    "formulaLabel": "化學式",
+    "formulaPlaceholder": "例如H2O、Ca(OH)2、CuSO4·5H2O",
+    "formulaHint": "支援()、[]、{}、前置係數、Unicode下標，以及水合物分隔點（· . *）。",
+    "presetsLabel": "常見化合物",
+    "presetWater": "水（H2O）",
+    "presetGlucose": "葡萄糖（C6H12O6）",
+    "presetNacl": "食鹽（NaCl）",
+    "presetCalciumHydroxide": "氫氧化鈣（Ca(OH)2）",
+    "presetCopperSulfate": "五水合硫酸銅（CuSO4·5H2O）",
+    "presetSulfuricAcid": "硫酸（H2SO4）",
+    "presetCaffeine": "咖啡因（C8H10N4O2）",
+    "converterHeading": "公克 ↔ 莫耳換算",
+    "gramsLabel": "質量（g）",
+    "molesLabel": "莫耳數（mol）",
+    "converterHint": "修改任一數值，即依目前的莫耳質量立即換算。",
+    "converterError": "請輸入大於或等於0的有效數字，才能換算公克與莫耳。",
+    "resetDefaults": "還原預設值",
+    "resultsHeading": "莫耳質量與組成",
+    "molarMassLabel": "莫耳質量",
+    "unitGPerMol": "g/mol",
+    "unitGrams": "g",
+    "unitMoles": "mol",
+    "unitPercent": "%",
+    "empiricalLabel": "實驗式",
+    "totalAtomsLabel": "原子總數",
+    "formulaNormalizedLabel": "解析後的化學式",
+    "elementCountLabel": "元素種類數",
+    "breakdownHeading": "元素組成",
+    "colSymbol": "符號",
+    "colElement": "元素",
+    "colCount": "原子數",
+    "colAtomicMass": "原子量（g/mol）",
+    "colSubtotal": "小計（g/mol）",
+    "colPercent": "質量百分比",
+    "summaryTitle": "莫耳質量摘要",
+    "copySummaryLabel": "複製摘要",
+    "csvFilename": "莫耳質量明細.csv",
+    "errEmpty": "請輸入化學式（例如H2O或C6H12O6）。",
+    "errTooLong": "化學式過長（最多{detail}個字元）。",
+    "errEmptySegment": "水合物分隔點或係數旁缺少化學式。",
+    "errUnknownElement": "未知的元素符號：{detail}。請檢查大小寫（例如Co與CO不同）。",
+    "errUnmatchedParen": "括號不成對（{detail}）。請確認每個左括號都有對應的右括號。",
+    "errMismatchedParen": "括號類型不相符（{detail}）。請正確配對()、[]與{}。",
+    "errEmptyGroup": "不允許空括號。請在括號內填入元素。",
+    "errZeroMultiplier": "係數和下標至少須為1（輸入值：{detail}）。",
+    "errInvalidNumber": "係數{detail}超出支援範圍（1到10,000）。",
+    "errInvalidCharacter": "化學式中有不支援的字元\"{detail}\"。請使用字母、數字、()、[]、{}與水合物分隔點。",
+    "errMaxDepth": "括號巢狀層數過深（最多32層）。",
+    "errOverflow": "原子總數過大，無法安全計算。"
+  }
+}

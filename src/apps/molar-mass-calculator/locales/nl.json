@@ -1,0 +1,79 @@
+{
+  "name": "Molmassa berekenen",
+  "title": "Molmassa berekenen: molaire massa van een formule",
+  "summary": "Bereken de molaire massa (g/mol), verhoudingsformule, het aantal atomen, het massapercentage per element en de omrekening van gram naar mol met de standaardatoommassa’s van IUPAC voor alle 118 elementen.",
+  "description": "Bereken gratis de molmassa van formules met haakjes en hydraten, zoals CuSO4·5H2O. Met massaprocenten, CSV-export en omrekenen van gram ↔ mol.",
+  "keywords": "molmassa berekenen molaire massa molecuulmassa formulemassa scheikunde stoichiometrie verhoudingsformule massapercentage gram naar mol periodiek systeem hydraat",
+  "steps": [
+    "Typ een chemische formule (bijvoorbeeld H2O, Ca(OH)2, Fe4[Fe(CN)6]3 of CuSO4·5H2O) of klik op een van de voorbeeldstoffen om die direct te laden.",
+    "Bekijk de berekende molaire massa in g/mol, de vereenvoudigde verhoudingsformule, het totale aantal atomen en de tabel met het massapercentage per element.",
+    "Reken met de ingebouwde omrekenaar van gram naar mol of andersom, kopieer daarna de samenvatting of download de uitsplitsing als CSV-bestand."
+  ],
+  "example": "Voor water (H2O): 2 × 1,008 (H) + 1 × 15,999 (O) = 18,015 g/mol (11,19% H, 88,81% O, 3 atomen, verhoudingsformule H2O). Voor glucose (C6H12O6): 6 × 12,011 (C) + 12 × 1,008 (H) + 6 × 15,999 (O) = 180,156 g/mol (40,00% C, 6,71% H, 53,28% O, 24 atomen). Delen door de GGD(6, 12, 6) = 6 geeft de verhoudingsformule CH2O.",
+  "faqs": [
+    {
+      "q": "Hoe voer ik hydraten en geneste haakjes in?",
+      "a": "Gebruik ronde haakjes (), vierkante haken [] of accolades {} voor geneste groepen, zoals Al2(SO4)3 en Fe4[Fe(CN)6]3. Scheid bij hydraten de watermoleculen met een middenpunt (·), punt (.), opsommingsteken (•) of sterretje (*), zoals CuSO4·5H2O, CuSO4.5H2O of CuSO4*5H2O. Geplakte Unicode-subscripts (zoals H₂O) worden ook geaccepteerd."
+    },
+    {
+      "q": "Welke atoommassa’s gebruikt deze rekenmachine?",
+      "a": "Alle berekeningen gebruiken afgeronde standaardatoommassa’s van IUPAC/CIAAW (g/mol) voor element 1 tot en met 118, bijvoorbeeld H = 1,008, C = 12,011, N = 14,007, O = 15,999, Na = 22,990, S = 32,06, Cl = 35,45 en Cu = 63,546. Voor radioactieve elementen zonder standaardatoommassa wordt het massagetal van de langstlevende isotoop gebruikt."
+    },
+    {
+      "q": "Wat is het verschil tussen molecuulformule en verhoudingsformule?",
+      "a": "De molecuulformule geeft het werkelijke aantal atomen van elk element in een molecuul (zoals C6H12O6 voor glucose). De verhoudingsformule deelt alle indexen door hun grootste gemene deler en geeft zo de eenvoudigste verhouding in gehele getallen (CH2O voor glucose). De uitkomst staat in de volgorde van het Hill-systeem (C, dan H, dan alfabetisch)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Formule invoeren",
+    "formulaLabel": "Chemische formule",
+    "formulaPlaceholder": "bijv. H2O, Ca(OH)2, CuSO4·5H2O",
+    "formulaHint": "Ondersteunt (), [], {}, coëfficiënten vooraan, Unicode-subscripts en hydraatpunten (· . *).",
+    "presetsLabel": "Veelgebruikte stoffen",
+    "presetWater": "Water (H2O)",
+    "presetGlucose": "Glucose (C6H12O6)",
+    "presetNacl": "Keukenzout (NaCl)",
+    "presetCalciumHydroxide": "Calciumhydroxide (Ca(OH)2)",
+    "presetCopperSulfate": "Koper(II)sulfaatpentahydraat (CuSO4·5H2O)",
+    "presetSulfuricAcid": "Zwavelzuur (H2SO4)",
+    "presetCaffeine": "Cafeïne (C8H10N4O2)",
+    "converterHeading": "Omrekenen van gram ↔ mol",
+    "gramsLabel": "Massa (g)",
+    "molesLabel": "Hoeveelheid (mol)",
+    "converterHint": "Pas een van beide waarden aan om direct om te rekenen met de huidige molaire massa.",
+    "converterError": "Voer een geldig getal van 0 of hoger in om tussen gram en mol om te rekenen.",
+    "resetDefaults": "Standaardwaarden herstellen",
+    "resultsHeading": "Molaire massa en samenstelling",
+    "molarMassLabel": "Molaire massa",
+    "unitGPerMol": "g/mol",
+    "unitGrams": "g",
+    "unitMoles": "mol",
+    "unitPercent": "%",
+    "empiricalLabel": "Verhoudingsformule",
+    "totalAtomsLabel": "Totaal aantal atomen",
+    "formulaNormalizedLabel": "Gelezen formule",
+    "elementCountLabel": "Verschillende elementen",
+    "breakdownHeading": "Samenstelling per element",
+    "colSymbol": "Symbool",
+    "colElement": "Naam van het element",
+    "colCount": "Aantal",
+    "colAtomicMass": "Atoommassa (g/mol)",
+    "colSubtotal": "Subtotaal (g/mol)",
+    "colPercent": "Massa-%",
+    "summaryTitle": "Samenvatting molaire massa",
+    "copySummaryLabel": "Samenvatting kopiëren",
+    "csvFilename": "molmassa-uitsplitsing.csv",
+    "errEmpty": "Voer een chemische formule in (bijvoorbeeld H2O of C6H12O6).",
+    "errTooLong": "De formule is te lang (maximaal {detail} tekens).",
+    "errEmptySegment": "Er ontbreekt een formule bij een hydraatpunt of coëfficiënt.",
+    "errUnknownElement": "Onbekend elementsymbool: {detail}. Let op hoofdletters (bijv. Co tegenover CO).",
+    "errUnmatchedParen": "Haakje zonder tegenhanger ({detail}). Zorg dat elk openingshaakje wordt gesloten.",
+    "errMismatchedParen": "Haakjes passen niet bij elkaar ({detail}). Gebruik (), [] en {} in paren.",
+    "errEmptyGroup": "Lege haakjes zijn niet toegestaan. Zet elementen binnen de groep.",
+    "errZeroMultiplier": "Coëfficiënten en indexen moeten minstens 1 zijn (ingevoerd: {detail}).",
+    "errInvalidNumber": "Vermenigvuldiger {detail} valt buiten het bereik (1 tot 10.000).",
+    "errInvalidCharacter": "Niet-ondersteund teken \"{detail}\" in de formule. Gebruik letters, cijfers, (), [], {} en hydraatpunten.",
+    "errMaxDepth": "De haakjes zijn te diep genest (maximaal 32 niveaus).",
+    "errOverflow": "Het totale aantal atomen is te groot om veilig te berekenen."
+  }
+}

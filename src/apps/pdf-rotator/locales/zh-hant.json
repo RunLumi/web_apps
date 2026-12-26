@@ -1,0 +1,78 @@
+{
+  "name": "旋轉 PDF 頁面",
+  "title": "旋轉 PDF 頁面並永久儲存（瀏覽器內處理）",
+  "summary": "將單頁或多頁 PDF 旋轉 90°、180° 或 270°，並在瀏覽器中永久儲存新的方向。",
+  "description": "在瀏覽器中永久旋轉任何 PDF 的頁面，免上傳。支援全部頁面、奇數頁、偶數頁、自訂頁碼範圍或單頁旋轉。",
+  "keywords": "pdf 旋轉 旋轉pdf頁面 pdf轉90度 pdf上下顛倒修正 pdf轉向後儲存 線上旋轉pdf 瀏覽器 隱私",
+  "steps": [
+    "選擇或拖放 PDF 檔案，在瀏覽器中讀取頁面、尺寸和現有的旋轉角度。",
+    "使用批次操作（全部、奇數頁、偶數頁或頁碼範圍）旋轉 -90° 逆時針、+90° 順時針或 180°，也可以用頁面卡片上的按鈕以 -90° 或 +90° 逐步旋轉。",
+    "檢查旋轉後的預覽和最終角度，然後按「旋轉並下載 PDF」永久儲存變更。"
+  ],
+  "example": "以 4 頁的 PDF scan-notes.pdf（所有頁面皆為 0°）為例，選擇偶數頁並按「+90° 順時針」，再於第 1 頁的卡片上按兩次 +90°。共修改三頁（第 1 頁 → 180°、第 2 頁 → 90°、第 3 頁維持 0°、第 4 頁 → 90°），下載的檔案為 scan-notes-rotated.pdf。",
+  "faqs": [
+    {
+      "q": "旋轉是永久的，還是只改變檢視效果？",
+      "a": "是永久的。本工具直接在 PDF 檔案中更新每個已修改頁面的內部 /Rotate 角度，因此遵循標準 /Rotate 設定的 PDF 閱讀器、瀏覽器和印表機都會以新方向開啟文件。"
+    },
+    {
+      "q": "我的 PDF 檔案會上傳到別處嗎？",
+      "a": "不會。PDF 在瀏覽器記憶體中讀取、旋轉和儲存。本工具不會上傳、傳送或保存該檔案，關閉或重新整理分頁即會清除所有檔案資料。"
+    },
+    {
+      "q": "可以旋轉有密碼保護或加密的 PDF 嗎？",
+      "a": "不可以。加密或有密碼保護的 PDF 無法在此直接修改。請先在 PDF 閱讀器中移除密碼，再開啟解鎖後的副本進行旋轉和儲存。"
+    }
+  ],
+  "ui": {
+    "uploadLabel": "來源 PDF 檔案",
+    "dropHint": "將 PDF 檔案拖放到這裡，或從裝置中選擇。檔案不會被上傳。",
+    "chooseFile": "選擇 PDF 檔案",
+    "removeFile": "移除檔案",
+    "readingPdf": "正在讀取 PDF 頁面…",
+    "largeFileWarning": "此 PDF 大於 50 MB。處理會在瀏覽器本機進行，可能使用較多記憶體。",
+    "bulkTitle": "批次旋轉",
+    "targetLabel": "目標頁面",
+    "targetAll": "全部頁面",
+    "targetOdd": "奇數頁",
+    "targetEven": "偶數頁",
+    "targetRange": "自訂範圍",
+    "rangeLabel": "頁碼範圍",
+    "rangePlaceholder": "例如：1, 3-5, 8",
+    "rotateLeft": "-90° 逆時針",
+    "rotateRight": "+90° 順時針",
+    "rotate180": "180°",
+    "resetAll": "全部重設",
+    "previewTitle": "頁面與方向預覽",
+    "emptyState": "開啟 PDF 檔案即可查看每頁目前的方向，單頁或批次旋轉，並下載永久旋轉後的 PDF。",
+    "statTotalPages": "總頁數",
+    "statModifiedPages": "已修改頁數",
+    "outputFilenameLabel": "輸出檔名",
+    "downloadButton": "旋轉並下載 PDF",
+    "savingPdf": "正在儲存旋轉後的 PDF…",
+    "noChangesHint": "至少旋轉一頁才能下載。",
+    "savedSuccess": "已將 {count} 個旋轉頁面儲存至 {filename}。",
+    "cardCapNote": "共 {total} 頁，僅顯示前 {limit} 頁的操作卡片。批次旋轉仍會套用到所有符合的頁面。",
+    "pageLabel": "第 {page} 頁",
+    "pageExistingLabel": "{angle}°",
+    "pageAngleFlow": "{from}° → {to}°",
+    "pageRotateLeft": "-90°",
+    "pageRotateRight": "+90°",
+    "pageReset": "重設",
+    "pageRotateLeftAria": "將第 {page} 頁逆時針旋轉 90 度",
+    "pageRotateRightAria": "將第 {page} 頁順時針旋轉 90 度",
+    "pageResetAria": "重設第 {page} 頁的旋轉",
+    "privacyNote": "在瀏覽器中處理；你的 PDF 不會被上傳。",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "請選擇有效的 .pdf 檔案。",
+    "errorEncrypted": "此 PDF 有密碼保護或已加密。請先在 PDF 閱讀器中解鎖，再旋轉頁面。",
+    "errorCorrupt": "無法讀取此 PDF。檔案可能已損毀或不受支援。",
+    "errorPdfFailed": "處理 PDF 時發生錯誤。請改用其他檔案。",
+    "errorRangeEmpty": "請至少輸入一個頁碼或範圍（例如：1, 3-5）。",
+    "errorRangeSyntax": "「{token}」附近的選取無效。請使用頁碼、範圍（3-5）或關鍵字（all、odd、even、first、last）。",
+    "errorRangeOutOfRange": "第 {page} 頁超出範圍。請輸入 1 到 {total} 之間的值。",
+    "errorRangeNoPages": "PDF 中沒有符合此條件的頁面。"
+  }
+}

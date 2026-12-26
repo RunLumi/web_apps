@@ -3,7 +3,6 @@ export type RotationAngle = 0 | 90 | 180 | 270;
 export type RotationTarget = 'all' | 'odd' | 'even' | 'range';
 
 export const LARGE_PDF_BYTES = 50 * 1024 * 1024;
-export const MAX_PDF_PAGES = 10_000;
 
 export type RangeParseErrorCode =
   | 'empty'
@@ -58,8 +57,7 @@ export function isLargePdfFile(sizeBytes: number): boolean {
  */
 export function createInitialDeltas(totalPages: number): RotationAngle[] {
   if (!Number.isInteger(totalPages) || totalPages < 1) return [];
-  const count = Math.min(totalPages, MAX_PDF_PAGES);
-  return Array.from({ length: count }, (): RotationAngle => 0);
+  return Array.from({ length: totalPages }, (): RotationAngle => 0);
 }
 
 /**
@@ -90,7 +88,7 @@ export function parseTargetPages(
   totalPages: number,
   rangeExpression = '',
 ): RangeParseResult {
-  if (!Number.isInteger(totalPages) || totalPages < 1 || totalPages > MAX_PDF_PAGES) {
+  if (!Number.isInteger(totalPages) || totalPages < 1) {
     return {
       ok: false,
       error: { code: 'invalidTotalPages', totalPages },
@@ -119,12 +117,13 @@ export function parseTargetPages(
     return { ok: true, pages };
   }
 
-  const trimmed = rangeExpression.trim();
+  // CJK input methods type full-width digits and marks; NFKC on all input would also read ¹ or ① as 1.
+  const trimmed = rangeExpression.replace(/[\uFF01-\uFF64]/g, (char) => char.normalize('NFKC')).trim();
   if (!trimmed) {
     return { ok: false, error: { code: 'empty', totalPages } };
   }
 
-  const tokens = trimmed.split(/[,;]+/);
+  const tokens = trimmed.split(/[,;、]+/);
   const pageSet = new Set<number>();
 
   for (const rawToken of tokens) {
@@ -160,7 +159,7 @@ export function parseTargetPages(
       continue;
     }
 
-    const rangeMatch = /^(\d+)\s*[-–—]\s*(\d+)$/.exec(token);
+    const rangeMatch = /^(\d+)\s*[-–—~〜−]\s*(\d+)$/.exec(token);
     if (rangeMatch) {
       const start = Number(rangeMatch[1]);
       const end = Number(rangeMatch[2]);
