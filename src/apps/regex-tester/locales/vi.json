@@ -1,6 +1,6 @@
 {
   "name": "Kiểm tra, Gỡ lỗi & Tra cứu Regex Trực quan",
-  "title": "Kiểm tra biểu thức chính quy Regex, gỡ lỗi nhóm bắt và xem trước thay thế",
+  "title": "Kiểm tra Regex JavaScript: tô sáng trực tiếp và nhóm bắt",
   "summary": "Kiểm tra mẫu Regex, tô sáng kết quả khớp, xem nhóm bắt, thử thay thế chuỗi và tra cứu cú pháp ngay trên trình duyệt.",
   "description": "Kiểm tra Regex JavaScript với cờ, nhóm bắt và thay thế. Mẫu và văn bản ở lại trình duyệt: không gửi đi, không lưu, không đưa vào URL.",
   "keywords": "kiểm tra biểu thức chính quy regex tester gỡ lỗi nhóm bắt thay thế chuỗi javascript",

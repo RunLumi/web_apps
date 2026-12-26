@@ -2,7 +2,7 @@
   "name": "Lọc ảnh Đen trắng & Duotone",
   "title": "Lọc ảnh đen trắng và hai tông màu duotone trên máy",
   "summary": "Chuyển ảnh sang đen trắng hoặc hai tông màu với tùy chọn màu vùng tối và vùng sáng.",
-  "description": "Biến ảnh JPEG, PNG hoặc WebP thành ảnh đen trắng sắc nét hoặc nghệ thuật hai tông màu duotone ngay trên trình duyệt. Tùy chỉnh màu vùng tối, vùng sáng, độ tương phản và độ phủ bộ lọc.",
+  "description": "Biến ảnh JPEG, PNG hoặc WebP thành tác phẩm đen trắng hoặc duotone ngay trên thiết bị. Chỉnh màu vùng tối, vùng sáng, độ tương phản và độ phủ bộ lọc.",
   "keywords": "lọc ảnh đen trắng duotone hai tông màu nâu cổ điển sepia cyanotype chỉnh màu ảnh",
   "steps": [
     "Kéo thả hoặc chọn ảnh JPEG, PNG hay WebP tối đa 20 MB và 24 triệu điểm ảnh.",

@@ -1,8 +1,8 @@
 {
   "name": "Oven & air fryer converter",
-  "title": "Oven temperature (°F, °C, Gas Mark) & air fryer time converter",
+  "title": "Oven temp (°F, °C, Gas Mark) & air fryer time converter",
   "summary": "Convert baking temperatures between °F, °C, and UK Gas Mark, plus convection fan and air fryer time adjustments.",
-  "description": "Convert cooking temperatures and baking times across conventional ovens, convection fan ovens, air fryers, and UK Gas Marks (1/4 to 10) using the standard -20°C (-25°F) and 20% faster air fryer rules.",
+  "description": "Convert temperatures and times for conventional and fan ovens, air fryers and UK Gas Marks 1/4 to 10, using -20°C (-25°F) and 20% faster air fryer rules.",
   "keywords": "oven temperature converter f to c gas mark air fryer time converter convection fan baking",
   "steps": [
     "Select the source appliance from your recipe (conventional oven, convection/fan oven, or air fryer).",

@@ -1,8 +1,8 @@
 {
   "name": "Contatore di parole, caratteri e frasi",
-  "title": "Contatore di parole online: parole, caratteri, frasi e densità delle parole chiave in tempo reale",
+  "title": "Contatore parole e caratteri live, densità parole chiave",
   "summary": "Conta parole Unicode, caratteri, byte UTF-8, frasi, paragrafi, tempo di lettura, limiti di caratteri delle piattaforme e parole chiave più frequenti, anche offline.",
-  "description": "Analizza il tuo testo in tempo reale nel browser: conteggi di parole conformi a Unicode, caratteri (grafemi visibili), byte UTF-8, frasi e paragrafi, tempo di lettura e di parlato, limiti di caratteri per SEO e social e densità delle prime 10 parole chiave.",
+  "description": "Nel browser: parole Unicode, grafemi, byte UTF-8 e frasi, con tempo di lettura, limiti per SEO e social e densità delle prime 10 parole chiave.",
   "keywords": "contatore di parole conta parole contatore di caratteri conta caratteri conteggio parole conteggio frasi conteggio paragrafi utf8 byte tempo di lettura densità parole chiave seo lunghezza meta online",
   "steps": [
     "Incolla o digita un testo fino a 500.000 caratteri, oppure clicca su «Carica esempio» per vedere subito statistiche realistiche.",

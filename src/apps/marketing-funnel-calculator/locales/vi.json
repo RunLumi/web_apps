@@ -2,7 +2,7 @@
   "name": "Tính phễu marketing CPM / CPC / CTR",
   "title": "Tính chỉ số phễu marketing CPM, CPC, CTR, CPA và ROAS",
   "summary": "Tính nhanh CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, lợi nhuận ròng và ROI cho chiến dịch quảng cáo.",
-  "description": "Đo lường hiệu quả chiến dịch quảng cáo trực tiếp trên trình duyệt. Nhập chi phí, lượt hiển thị, lượt nhấp, chuyển đổi và doanh thu để tính CPM, CPC, CTR, CPA, ROAS, lợi nhuận ròng, ROI và xuất file CSV.",
+  "description": "Đo hiệu quả quảng cáo trả phí ngay trên trình duyệt. Tính CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, lợi nhuận ròng, ROI và xuất báo cáo CSV.",
   "keywords": "tính cpm cpc ctr cpa roas roi phễu marketing quảng cáo hiệu quả chiến dịch",
   "steps": [
     "Nhập tổng chi phí quảng cáo cùng số lượt hiển thị, lượt nhấp, đơn chuyển đổi và doanh thu ghi nhận.",

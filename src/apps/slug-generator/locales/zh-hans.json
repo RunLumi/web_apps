@@ -1,7 +1,7 @@
 {
   "name": "文本批量生成 URL Slug 工具",
-  "title": "URL Slug 批量生成器：支持多语言转写与去重",
-  "summary": "把标题列表批量转换为简洁、利于 SEO 的 URL Slug，离线转写越南语、德语、波兰语和北欧字母。",
+  "title": "URL Slug 批量生成器：支持转写与去重",
+  "summary": "把标题列表批量转换为简洁、利于 SEO 的 URL Slug，去除重音并转写 đ/ß/ł/ø/æ/œ。",
   "description": "批量将文章标题、产品名称或分类转换为可安全用于 URL 的 Slug，支持去除声调符号、转写 đ/ß/ł/ø/æ/œ、移除停用词、智能截断、重复项处理，并可导出 CSV 或 Markdown。",
   "keywords": "url slug 生成器 批量生成 固定链接 seo 转写 越南语 德语 波兰语 去重 csv markdown",
   "steps": [

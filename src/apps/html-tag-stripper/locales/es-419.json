@@ -1,8 +1,8 @@
 {
   "name": "Eliminador de etiquetas HTML",
-  "title": "Quitar etiquetas HTML y convertir a texto sin formato en línea",
+  "title": "Quitar etiquetas HTML y convertir a texto sin formato",
   "summary": "Convierte código HTML en texto limpio: quita etiquetas, comentarios y scripts, y decodifica las entidades.",
-  "description": "Pega tu código HTML y obtén solo el texto: quita etiquetas, comentarios y bloques de script, estilo y SVG, conserva saltos de línea y vínculos seguros. Todo en tu navegador.",
+  "description": "Pega HTML: quita etiquetas, comentarios y bloques script, style y SVG, conserva saltos de línea y vínculos seguros y decodifica entidades en tu navegador.",
   "keywords": "quitar etiquetas html eliminar código html convertir html a texto limpiar html decodificar entidades html texto sin formato",
   "steps": [
     "Pega en el cuadro de entrada tu código HTML, de hasta 1,000,000 de caracteres.",

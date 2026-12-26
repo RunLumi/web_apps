@@ -1,6 +1,6 @@
 {
   "name": "Probador interactivo de expresiones regulares, depurador y chuleta",
-  "title": "Prueba y depura expresiones regulares de JavaScript con resaltado en directo y grupos de captura",
+  "title": "Probar regex JS: resaltado en directo y grupos de captura",
   "summary": "Localiza coincidencias, resáltalas, depura grupos de captura, previsualiza reemplazos y revisa la sintaxis en tu navegador.",
   "description": "Prueba regex de JavaScript con grupos de captura y reemplazo. El patrón y el texto se quedan en tu navegador: no se envían, guardan ni van a la URL.",
   "keywords": "probador de expresiones regulares regex depurador grupos de captura reemplazar chuleta javascript patrones coincidencias",
