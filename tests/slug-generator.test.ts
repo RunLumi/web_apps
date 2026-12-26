@@ -30,10 +30,7 @@ describe('slug-generator', () => {
   });
 
   it('respects lowercase=false while preserving transliterated case', () => {
-    assert.equal(
-      slugifyLine('Đà Nẵng Tips & Tricks', { lowercase: false }),
-      'Da-Nang-Tips-and-Tricks',
-    );
+    assert.equal(slugifyLine('Đà Nẵng Tips & Tricks', { lowercase: false }), 'Da-Nang-Tips-and-Tricks');
     assert.equal(slugifyLine('Łódź', { lowercase: false }), 'Lodz');
   });
 
@@ -52,10 +49,7 @@ describe('slug-generator', () => {
       slugifyLine('Tips & Tricks for 2026', { expandAmpersand: false }),
       'tips-tricks-for-2026',
     );
-    assert.equal(
-      slugifyLine('Top 10 Tips for 2026', { stripNumbers: true }),
-      'top-tips-for',
-    );
+    assert.equal(slugifyLine('Top 10 Tips for 2026', { stripNumbers: true }), 'top-tips-for');
   });
 
   it('removes English stop words when enabled', () => {
@@ -81,18 +75,12 @@ describe('slug-generator', () => {
       truncateSlug('tips-and-tricks-for-fast-web-apps', 20, '-', false),
       'tips-and-tricks-for',
     );
-    assert.equal(
-      truncateSlug('tips-and-tricks-for-fast-web-apps', 18, '-', true),
-      'tips-and-tricks',
-    );
+    assert.equal(truncateSlug('tips-and-tricks-for-fast-web-apps', 18, '-', true), 'tips-and-tricks');
     assert.equal(
       truncateSlug('tips-and-tricks-for-fast-web-apps', 18, '-', false),
       'tips-and-tricks-fo',
     );
-    assert.equal(
-      truncateSlug('supercalifragilistic', 10, '-', true),
-      'supercalif',
-    );
+    assert.equal(truncateSlug('supercalifragilistic', 10, '-', true), 'supercalif');
   });
 
   it('deduplicates collisions (-2, -3) and avoids clashing with existing numbered slugs', () => {
@@ -270,5 +258,56 @@ describe('kana and Hangul keep their letters', () => {
   it('recomposes Hangul syllables and still strips Latin accents', () => {
     assert.equal(transliterateText('한국어'), '한국어');
     assert.equal(transliterateText('café'), 'cafe');
+  });
+});
+
+describe('marks on Indic, Thai and other non-Latin letters stay with their letters', () => {
+  it('keeps Devanagari vowel signs and virama through transliteration and in slugs', () => {
+    assert.equal(transliterateText('हिन्दी'), 'हिन्दी');
+    assert.equal(slugifyLine('हिन्दी वेब'), 'हिन्दी-वेब');
+  });
+
+  it('keeps Thai vowel and tone marks in words', () => {
+    assert.equal(transliterateText('กิน น้ำ'), 'กิน น้ำ');
+    assert.equal(slugifyLine('กิน น้ำ'), 'กิน-น้ำ');
+  });
+
+  it('keeps Arabic harakat on their letters', () => {
+    assert.equal(transliterateText('\u0628\u064E\u062A\u064E'), '\u0628\u064E\u062A\u064E');
+  });
+
+  it('keeps a Thai vowel sign and drops an accent stacked on the same letter', () => {
+    assert.equal(transliterateText('กิ\u0301'), 'กิ');
+  });
+
+  it('keeps Indic words whole through the full pipeline, including duplicate suffixes', () => {
+    const res = generateSlugs('हिन्दी\nहिन्दी');
+    assert.equal(res.ok, true);
+    if (!res.ok) return;
+    assert.deepEqual(
+      res.entries.map((e) => e.slug),
+      ['हिन्दी', 'हिन्दी-2'],
+    );
+  });
+});
+
+describe('Latin accents and the explicit letter map are unchanged', () => {
+  it('strips Vietnamese tone and vowel marks', () => {
+    assert.equal(transliterateText('Tiếng Việt'), 'Tieng Viet');
+    assert.equal(slugifyLine('Tiếng Việt'), 'tieng-viet');
+  });
+
+  it('keeps the rest of the explicit letter map', () => {
+    assert.equal(transliterateText('ðþ ıħŧ ŋĸ ĳﬁ'), 'dth iht nk ijfi');
+  });
+
+  it('strips Greek tonos', () => {
+    assert.equal(transliterateText('Ελλάδα'), 'Ελλαδα');
+  });
+
+  it('drops a combining mark that has no letter before it', () => {
+    assert.equal(slugifyLine('2\u0301026 tips'), '2026-tips');
+    assert.equal(slugifyLine('tips \u0301 tricks'), 'tips-tricks');
+    assert.equal(slugifyLine('tips \u3099 tricks'), 'tips-tricks');
   });
 });
