@@ -80,9 +80,11 @@ function getErrorMessage(
 function BayesAreaDiagram({
   result,
   ui,
+  lang,
 }: {
   result: BayesResult;
   ui: Record<string, string>;
+  lang: AppProps['lang'];
 }) {
   const width = 380;
   const padX = 16;
@@ -135,7 +137,7 @@ function BayesAreaDiagram({
             fontWeight="600"
             fill="currentColor"
           >
-            {ui.symH} ({formatPercent(result.prior, result.prior < 0.01 ? 2 : 1)})
+            {ui.symH} ({formatPercent(result.prior, result.prior < 0.01 ? 2 : 1, lang)})
           </text>
         )}
         {nhW > 24 && (
@@ -147,7 +149,7 @@ function BayesAreaDiagram({
             fontWeight="600"
             fill="currentColor"
           >
-            {ui.symNotH} ({formatPercent(result.notPrior, result.notPrior < 0.01 ? 2 : 1)})
+            {ui.symNotH} ({formatPercent(result.notPrior, result.notPrior < 0.01 ? 2 : 1, lang)})
           </text>
         )}
 
@@ -213,7 +215,7 @@ function BayesAreaDiagram({
               fontSize="10"
               fill="#ffffff"
             >
-              {formatCount(freq.tp)}
+              {formatCount(freq.tp, lang)}
             </text>
           </>
         )}
@@ -236,7 +238,7 @@ function BayesAreaDiagram({
               fontSize="10"
               fill="currentColor"
             >
-              {formatCount(freq.fn)}
+              {formatCount(freq.fn, lang)}
             </text>
           </>
         )}
@@ -249,7 +251,7 @@ function BayesAreaDiagram({
             fontWeight="700"
             fill="#ffffff"
           >
-            {ui.abbrFp}: {formatCount(freq.fp)}
+            {ui.abbrFp}: {formatCount(freq.fp, lang)}
           </text>
         )}
         {nhW > 46 && tnH > 36 && (
@@ -271,7 +273,7 @@ function BayesAreaDiagram({
               fontSize="11"
               fill="currentColor"
             >
-              {formatCount(freq.tn)}
+              {formatCount(freq.tn, lang)}
             </text>
           </>
         )}
@@ -283,7 +285,7 @@ function BayesAreaDiagram({
           fontWeight="600"
           fill="currentColor"
         >
-          {ui.diagramPositiveBarTitle} ({formatCount(freq.totalPositive)})
+          {ui.diagramPositiveBarTitle} ({formatCount(freq.totalPositive, lang)})
         </text>
 
         {posTpW > 0 && (
@@ -316,7 +318,7 @@ function BayesAreaDiagram({
             fontWeight="700"
             fill="#ffffff"
           >
-            {formatPercent(result.posterior)}
+            {formatPercent(result.posterior, 2, lang)}
           </text>
         )}
         {posFpW >= 54 && (
@@ -328,7 +330,7 @@ function BayesAreaDiagram({
             fontWeight="700"
             fill="#ffffff"
           >
-            {formatPercent(result.falseDiscoveryRate)}
+            {formatPercent(result.falseDiscoveryRate, 2, lang)}
           </text>
         )}
       </svg>
@@ -345,7 +347,7 @@ function BayesAreaDiagram({
               background: '#0f766e',
             }}
           />
-          {ui.legendTp}: {formatCount(freq.tp)}
+          {ui.legendTp}: {formatCount(freq.tp, lang)}
         </span>
         <span className="meta row" style={{ gap: '0.35rem' }}>
           <span
@@ -358,7 +360,7 @@ function BayesAreaDiagram({
               background: '#d97706',
             }}
           />
-          {ui.legendFp}: {formatCount(freq.fp)}
+          {ui.legendFp}: {formatCount(freq.fp, lang)}
         </span>
         <span className="meta row" style={{ gap: '0.35rem' }}>
           <span
@@ -372,7 +374,7 @@ function BayesAreaDiagram({
               border: '1px solid rgba(15, 118, 110, 0.45)',
             }}
           />
-          {ui.legendFn}: {formatCount(freq.fn)}
+          {ui.legendFn}: {formatCount(freq.fn, lang)}
         </span>
         <span className="meta row" style={{ gap: '0.35rem' }}>
           <span
@@ -386,7 +388,7 @@ function BayesAreaDiagram({
               border: '1px solid rgba(100, 116, 139, 0.5)',
             }}
           />
-          {ui.legendTn}: {formatCount(freq.tn)}
+          {ui.legendTn}: {formatCount(freq.tn, lang)}
         </span>
       </div>
 
@@ -395,7 +397,7 @@ function BayesAreaDiagram({
   );
 }
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
   const [mode, setMode] = useState<InputMode>(DEFAULT_MODE);
   const [priorInput, setPriorInput] = useState(String(DEFAULT_PRIOR_PERCENT));
   const [sensitivityInput, setSensitivityInput] = useState(String(DEFAULT_SENSITIVITY_PERCENT));
@@ -409,10 +411,11 @@ export default function App({ ui, common }: AppProps) {
       fprInput,
       populationInput,
       mode,
+      lang,
     );
     if (!parsed.ok) return parsed;
     return calculateBayes(parsed.value);
-  }, [priorInput, sensitivityInput, fprInput, populationInput, mode]);
+  }, [priorInput, sensitivityInput, fprInput, populationInput, mode, lang]);
 
   const result = calculation.ok ? calculation.value : null;
 
@@ -428,9 +431,9 @@ export default function App({ ui, common }: AppProps) {
 
   function handleModeChange(nextMode: InputMode) {
     if (nextMode === mode) return;
-    setPriorInput((prev) => convertInputValue(prev, mode, nextMode));
-    setSensitivityInput((prev) => convertInputValue(prev, mode, nextMode));
-    setFprInput((prev) => convertInputValue(prev, mode, nextMode));
+    setPriorInput((prev) => convertInputValue(prev, mode, nextMode, lang));
+    setSensitivityInput((prev) => convertInputValue(prev, mode, nextMode, lang));
+    setFprInput((prev) => convertInputValue(prev, mode, nextMode, lang));
     setMode(nextMode);
   }
 
@@ -461,17 +464,17 @@ export default function App({ ui, common }: AppProps) {
     if (!result) return '';
     const freq = result.frequencies;
     return [
-      `${ui.statPosteriorLabel}: ${formatPercent(result.posterior)} (${formatProbability(result.posterior)})`,
-      `${ui.statEvidenceLabel}: ${formatPercent(result.evidencePositive)} (${formatProbability(result.evidencePositive)})`,
-      `${ui.statNpvLabel}: ${formatPercent(result.npv)}`,
-      `${ui.statLrPosLabel}: ${formatRatio(result.lrPositive)}`,
-      `${ui.statLrNegLabel}: ${formatRatio(result.lrNegative)}`,
-      `${ui.inputPriorLabel}: ${formatPercent(result.prior)}`,
-      `${ui.inputSensitivityLabel}: ${formatPercent(result.sensitivity)}`,
-      `${ui.inputFalsePositiveLabel}: ${formatPercent(result.falsePositiveRate)}`,
-      `${ui.tableHeading} (${formatCount(freq.population)}): ${ui.abbrTp}=${formatCount(freq.tp)}, ${ui.abbrFn}=${formatCount(freq.fn)}, ${ui.abbrFp}=${formatCount(freq.fp)}, ${ui.abbrTn}=${formatCount(freq.tn)}`,
+      `${ui.statPosteriorLabel}: ${formatPercent(result.posterior, 2, lang)} (${formatProbability(result.posterior, 4, lang)})`,
+      `${ui.statEvidenceLabel}: ${formatPercent(result.evidencePositive, 2, lang)} (${formatProbability(result.evidencePositive, 4, lang)})`,
+      `${ui.statNpvLabel}: ${formatPercent(result.npv, 2, lang)}`,
+      `${ui.statLrPosLabel}: ${formatRatio(result.lrPositive, lang)}`,
+      `${ui.statLrNegLabel}: ${formatRatio(result.lrNegative, lang)}`,
+      `${ui.inputPriorLabel}: ${formatPercent(result.prior, 2, lang)}`,
+      `${ui.inputSensitivityLabel}: ${formatPercent(result.sensitivity, 2, lang)}`,
+      `${ui.inputFalsePositiveLabel}: ${formatPercent(result.falsePositiveRate, 2, lang)}`,
+      `${ui.tableHeading} (${formatCount(freq.population, lang)}): ${ui.abbrTp}=${formatCount(freq.tp, lang)}, ${ui.abbrFn}=${formatCount(freq.fn, lang)}, ${ui.abbrFp}=${formatCount(freq.fp, lang)}, ${ui.abbrTn}=${formatCount(freq.tn, lang)}`,
     ].join('\n');
-  }, [result, ui]);
+  }, [result, ui, lang]);
 
   const unitSuffix = mode === 'percent' ? '%' : '0–1';
 
@@ -560,7 +563,7 @@ export default function App({ ui, common }: AppProps) {
               onChange={(e) => setPopulationInput(e.target.value)}
             />
             <span className="meta" dir="ltr">
-              {formatCount(MIN_POPULATION)}–{formatCount(MAX_POPULATION)}
+              {formatCount(MIN_POPULATION, lang)}–{formatCount(MAX_POPULATION, lang)}
             </span>
           </label>
         </div>
@@ -609,29 +612,29 @@ export default function App({ ui, common }: AppProps) {
               <div className="stat">
                 <span className="meta">{ui.statPosteriorLabel}</span>
                 <strong dir="ltr" style={{ fontSize: '1.75rem' }}>
-                  {formatPercent(result.posterior)}
+                  {formatPercent(result.posterior, 2, lang)}
                 </strong>
                 <span className="meta" dir="ltr">
-                  P(H|E) = {formatProbability(result.posterior)} · {ui.statFdrLabel}:{' '}
-                  {formatPercent(result.falseDiscoveryRate)}
+                  P(H|E) = {formatProbability(result.posterior, 4, lang)} · {ui.statFdrLabel}:{' '}
+                  {formatPercent(result.falseDiscoveryRate, 2, lang)}
                 </span>
               </div>
 
               <div className="pair">
                 <div className="stat">
                   <span className="meta">{ui.statEvidenceLabel}</span>
-                  <strong dir="ltr">{formatPercent(result.evidencePositive)}</strong>
+                  <strong dir="ltr">{formatPercent(result.evidencePositive, 2, lang)}</strong>
                   <span className="meta" dir="ltr">
-                    {formatProbability(result.evidencePositive)}
+                    {formatProbability(result.evidencePositive, 4, lang)}
                   </span>
                 </div>
                 <div className="stat">
                   <span className="meta">{ui.statNpvLabel}</span>
                   <strong dir="ltr">
-                    {result.npv === null ? ui.undefinedValue : formatPercent(result.npv)}
+                    {result.npv === null ? ui.undefinedValue : formatPercent(result.npv, 2, lang)}
                   </strong>
                   <span className="meta" dir="ltr">
-                    {result.npv === null ? 'P(¬E) = 0' : formatProbability(result.npv)}
+                    {result.npv === null ? 'P(¬E) = 0' : formatProbability(result.npv, 4, lang)}
                   </span>
                 </div>
               </div>
@@ -642,7 +645,7 @@ export default function App({ ui, common }: AppProps) {
                   <strong dir="ltr">
                     {result.lrPositive === null
                       ? ui.undefinedValue
-                      : formatRatio(result.lrPositive)}
+                      : formatRatio(result.lrPositive, lang)}
                   </strong>
                   <span className="meta" dir="ltr">
                     P(E|H) / P(E|¬H)
@@ -653,7 +656,7 @@ export default function App({ ui, common }: AppProps) {
                   <strong dir="ltr">
                     {result.lrNegative === null
                       ? ui.undefinedValue
-                      : formatRatio(result.lrNegative)}
+                      : formatRatio(result.lrNegative, lang)}
                   </strong>
                   <span className="meta" dir="ltr">
                     P(¬E|H) / P(¬E|¬H)
@@ -662,17 +665,16 @@ export default function App({ ui, common }: AppProps) {
               </div>
 
               <p className="meta" style={{ margin: 0 }}>
-                {ui.statPriorOddsLabel}:{' '}
-                <strong dir="ltr">{formatRatio(result.priorOdds)}</strong>
+                {ui.statPriorOddsLabel}: <strong dir="ltr">{formatRatio(result.priorOdds, lang)}</strong>
                 {' · '}
                 {ui.statPosteriorOddsLabel}:{' '}
-                <strong dir="ltr">{formatRatio(result.posteriorOdds)}</strong>
+                <strong dir="ltr">{formatRatio(result.posteriorOdds, lang)}</strong>
               </p>
             </div>
 
             <div className="panel stack" style={{ gap: '0.75rem' }}>
               <strong>{ui.diagramHeading}</strong>
-              <BayesAreaDiagram result={result} ui={ui} />
+              <BayesAreaDiagram result={result} ui={ui} lang={lang} />
             </div>
           </div>
 
@@ -683,7 +685,7 @@ export default function App({ ui, common }: AppProps) {
             >
               <strong>{ui.tableHeading}</strong>
               <span className="meta" dir="ltr">
-                N = {formatCount(result.frequencies.population)}
+                N = {formatCount(result.frequencies.population, lang)}
               </span>
             </div>
             <div className="table-scroll">
@@ -700,37 +702,37 @@ export default function App({ ui, common }: AppProps) {
                   <tr>
                     <th>{ui.rowEvidencePositive}</th>
                     <td dir="ltr">
-                      <strong>{formatCount(result.frequencies.tp)}</strong> ({ui.abbrTp})
+                      <strong>{formatCount(result.frequencies.tp, lang)}</strong> ({ui.abbrTp})
                     </td>
                     <td dir="ltr">
-                      <strong>{formatCount(result.frequencies.fp)}</strong> ({ui.abbrFp})
+                      <strong>{formatCount(result.frequencies.fp, lang)}</strong> ({ui.abbrFp})
                     </td>
                     <td dir="ltr">
-                      <strong>{formatCount(result.frequencies.totalPositive)}</strong>
+                      <strong>{formatCount(result.frequencies.totalPositive, lang)}</strong>
                     </td>
                   </tr>
                   <tr>
                     <th>{ui.rowEvidenceNegative}</th>
                     <td dir="ltr">
-                      <strong>{formatCount(result.frequencies.fn)}</strong> ({ui.abbrFn})
+                      <strong>{formatCount(result.frequencies.fn, lang)}</strong> ({ui.abbrFn})
                     </td>
                     <td dir="ltr">
-                      <strong>{formatCount(result.frequencies.tn)}</strong> ({ui.abbrTn})
+                      <strong>{formatCount(result.frequencies.tn, lang)}</strong> ({ui.abbrTn})
                     </td>
                     <td dir="ltr">
-                      <strong>{formatCount(result.frequencies.totalNegative)}</strong>
+                      <strong>{formatCount(result.frequencies.totalNegative, lang)}</strong>
                     </td>
                   </tr>
                   <tr>
                     <th>{ui.colTotal}</th>
                     <td dir="ltr">
-                      <strong>{formatCount(result.frequencies.totalHypothesis)}</strong>
+                      <strong>{formatCount(result.frequencies.totalHypothesis, lang)}</strong>
                     </td>
                     <td dir="ltr">
-                      <strong>{formatCount(result.frequencies.totalNotHypothesis)}</strong>
+                      <strong>{formatCount(result.frequencies.totalNotHypothesis, lang)}</strong>
                     </td>
                     <td dir="ltr">
-                      <strong>{formatCount(result.frequencies.population)}</strong>
+                      <strong>{formatCount(result.frequencies.population, lang)}</strong>
                     </td>
                   </tr>
                 </tbody>
@@ -739,8 +741,9 @@ export default function App({ ui, common }: AppProps) {
             <p className="meta" style={{ margin: 0 }}>
               {ui.naturalFreqTakeaway}:{' '}
               <strong dir="ltr">
-                {formatCount(result.frequencies.tp)} / {formatCount(result.frequencies.totalPositive)} ={' '}
-                {formatPercent(result.posterior)}
+                {formatCount(result.frequencies.tp, lang)} /{' '}
+                {formatCount(result.frequencies.totalPositive, lang)} ={' '}
+                {formatPercent(result.posterior, 2, lang)}
               </strong>
             </p>
           </div>
@@ -751,15 +754,15 @@ export default function App({ ui, common }: AppProps) {
               <span className="meta">{ui.stepTotalEvidence}</span>
               <code className="output" dir="ltr" style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                 {`P(E) = P(E|H)·P(H) + P(E|¬H)·P(¬H)\n`}
-                {`P(E) = (${formatProbability(result.sensitivity)} × ${formatProbability(result.prior)}) + (${formatProbability(result.falsePositiveRate)} × ${formatProbability(result.notPrior)})\n`}
-                {`P(E) = ${formatProbability(result.jointTruePositive)} + ${formatProbability(result.jointFalsePositive)} = ${formatProbability(result.evidencePositive)} (${formatPercent(result.evidencePositive)})`}
+                {`P(E) = (${formatProbability(result.sensitivity, 4, lang)} × ${formatProbability(result.prior, 4, lang)}) + (${formatProbability(result.falsePositiveRate, 4, lang)} × ${formatProbability(result.notPrior, 4, lang)})\n`}
+                {`P(E) = ${formatProbability(result.jointTruePositive, 4, lang)} + ${formatProbability(result.jointFalsePositive, 4, lang)} = ${formatProbability(result.evidencePositive, 4, lang)} (${formatPercent(result.evidencePositive, 2, lang)})`}
               </code>
             </div>
             <div className="stack" style={{ gap: '0.3rem' }}>
               <span className="meta">{ui.stepBayesUpdate}</span>
               <code className="output" dir="ltr" style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                 {`P(H|E) = [P(E|H)·P(H)] / P(E)\n`}
-                {`P(H|E) = ${formatProbability(result.jointTruePositive)} / ${formatProbability(result.evidencePositive)} = ${formatProbability(result.posterior)} (${formatPercent(result.posterior)})`}
+                {`P(H|E) = ${formatProbability(result.jointTruePositive, 4, lang)} / ${formatProbability(result.evidencePositive, 4, lang)} = ${formatProbability(result.posterior, 4, lang)} (${formatPercent(result.posterior, 2, lang)})`}
               </code>
             </div>
           </div>

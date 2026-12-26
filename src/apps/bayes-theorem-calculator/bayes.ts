@@ -1,3 +1,6 @@
+import { formatNumber } from '../../lib/i18n/format.ts';
+import type { LocaleId } from '../../lib/i18n/locales.ts';
+
 export type InputMode = 'percent' | 'probability';
 
 export type BayesPreset = {
@@ -148,9 +151,20 @@ export type BayesResult = {
   frequencies: NaturalFrequencies;
 };
 
-function parseFiniteNumber(raw: string): number | null {
-  const normalized = raw.trim().replaceAll(',', '').replaceAll('_', '');
-  if (!normalized) return null;
+const usesDecimalComma = (lang: LocaleId) => formatNumber(lang, 1.5).includes(',');
+
+/** Reads a number as the page locale writes it; anything ambiguous is rejected, not guessed. */
+function parseFiniteNumber(raw: string, lang: LocaleId): number | null {
+  const text = raw.trim();
+  const comma = usesDecimalComma(lang);
+  const [group, decimal] = comma ? ['.', ','] : [',', '.'];
+  // Thousands: 1 to 3 leading digits (never 0), then groups of exactly three.
+  const grouped = new RegExp(
+    `^[+-]?[1-9]\\d{0,2}([${group}\\s_])\\d{3}(\\1\\d{3})*([${decimal}]\\d*)?$`,
+  ).exec(text);
+  let normalized = grouped ? text.replaceAll(grouped[1], '') : text;
+  // Decimal-comma locales also take a point as decimal: presets fill "0.01".
+  if (comma) normalized = normalized.replace(',', '.');
   if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(normalized)) return null;
   const num = Number(normalized);
   return Number.isFinite(num) ? num : null;
@@ -160,10 +174,11 @@ function validateProbabilityInput(
   raw: string,
   field: 'prior' | 'sensitivity' | 'falsePositiveRate',
   mode: InputMode,
+  lang: LocaleId,
 ): Result<number> {
   const trimmed = raw.trim();
   if (!trimmed) return { ok: false, field, error: 'empty' };
-  const parsed = parseFiniteNumber(trimmed);
+  const parsed = parseFiniteNumber(trimmed, lang);
   if (parsed === null) return { ok: false, field, error: 'invalid_number' };
 
   if (mode === 'percent') {
@@ -179,10 +194,10 @@ function validateProbabilityInput(
   return { ok: true, value: parsed };
 }
 
-function validatePopulationInput(raw: string): Result<number> {
+function validatePopulationInput(raw: string, lang: LocaleId): Result<number> {
   const trimmed = raw.trim();
   if (!trimmed) return { ok: false, field: 'population', error: 'empty' };
-  const parsed = parseFiniteNumber(trimmed);
+  const parsed = parseFiniteNumber(trimmed, lang);
   if (parsed === null) return { ok: false, field: 'population', error: 'invalid_number' };
   if (!Number.isInteger(parsed)) return { ok: false, field: 'population', error: 'not_integer' };
   if (parsed < MIN_POPULATION || parsed > MAX_POPULATION) {
@@ -197,17 +212,18 @@ export function parseAndValidateInputs(
   falsePositiveRaw: string,
   populationRaw: string,
   mode: InputMode,
+  lang: LocaleId = 'en',
 ): Result<BayesInputs> {
-  const priorRes = validateProbabilityInput(priorRaw, 'prior', mode);
+  const priorRes = validateProbabilityInput(priorRaw, 'prior', mode, lang);
   if (!priorRes.ok) return priorRes;
 
-  const sensRes = validateProbabilityInput(sensitivityRaw, 'sensitivity', mode);
+  const sensRes = validateProbabilityInput(sensitivityRaw, 'sensitivity', mode, lang);
   if (!sensRes.ok) return sensRes;
 
-  const fprRes = validateProbabilityInput(falsePositiveRaw, 'falsePositiveRate', mode);
+  const fprRes = validateProbabilityInput(falsePositiveRaw, 'falsePositiveRate', mode, lang);
   if (!fprRes.ok) return fprRes;
 
-  const popRes = validatePopulationInput(populationRaw);
+  const popRes = validatePopulationInput(populationRaw, lang);
   if (!popRes.ok) return popRes;
 
   return {
@@ -349,40 +365,57 @@ export function calculateBayes(inputs: BayesInputs): Result<BayesResult> {
 
 export function formatInputNumber(value: number, maxDecimals = 6): string {
   if (!Number.isFinite(value)) return '';
-  return Number(value.toFixed(maxDecimals)).toString();
+  // toFixed, not toString: small values must not turn into exponent notation.
+  return value.toFixed(maxDecimals).replace(/\.?0+$/, '');
 }
 
-export function convertInputValue(raw: string, from: InputMode, to: InputMode): string {
+export function convertInputValue(
+  raw: string,
+  from: InputMode,
+  to: InputMode,
+  lang: LocaleId = 'en',
+): string {
   if (from === to) return raw;
-  const parsed = parseFiniteNumber(raw);
+  const parsed = parseFiniteNumber(raw, lang);
   if (parsed === null) return raw;
-  if (from === 'percent' && to === 'probability') {
-    return formatInputNumber(parsed / 100, 6);
-  }
-  return formatInputNumber(parsed * 100, 4);
+  const converted =
+    to === 'probability' ? formatInputNumber(parsed / 100, 10) : formatInputNumber(parsed * 100, 8);
+  // Write the locale's decimal mark, so "1.125" is never read back as 1125.
+  return usesDecimalComma(lang) ? converted.replace('.', ',') : converted;
 }
 
-export function formatPercent(value: number | null, decimals = 2): string {
+function formatFixed(lang: LocaleId, value: number, decimals: number): string {
+  return formatNumber(lang, value, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+}
+
+export function formatPercent(value: number | null, decimals = 2, lang: LocaleId = 'en'): string {
   if (value === null || Number.isNaN(value)) return '—';
   if (!Number.isFinite(value)) return '∞';
-  return `${(value * 100).toFixed(decimals)}%`;
+  return formatNumber(lang, value, {
+    style: 'percent',
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
 }
 
-export function formatProbability(value: number | null, decimals = 4): string {
+export function formatProbability(value: number | null, decimals = 4, lang: LocaleId = 'en'): string {
   if (value === null || Number.isNaN(value)) return '—';
   if (!Number.isFinite(value)) return '∞';
-  return value.toFixed(decimals);
+  return formatFixed(lang, value, decimals);
 }
 
-export function formatRatio(value: number | null): string {
+export function formatRatio(value: number | null, lang: LocaleId = 'en'): string {
   if (value === null || Number.isNaN(value)) return '—';
   if (!Number.isFinite(value)) return '∞';
   if (value === 0) return '0';
-  if (value >= 100) return value.toFixed(1);
-  if (value >= 1) return value.toFixed(2);
-  return value.toFixed(4);
+  if (value >= 100) return formatFixed(lang, value, 1);
+  if (value >= 1) return formatFixed(lang, value, 2);
+  return formatFixed(lang, value, 4);
 }
 
-export function formatCount(value: number): string {
-  return Math.round(value).toLocaleString('en-US');
+export function formatCount(value: number, lang: LocaleId = 'en'): string {
+  return formatNumber(lang, Math.round(value));
 }

@@ -772,7 +772,11 @@ function sanitizeLine(raw: string): string {
   // Remove null bytes and dangerous control characters while preserving trailing \r only for macOS Icon\r
   const stripped = raw.replace(/\0/g, '');
   if (stripped === 'Icon\r') return stripped;
-  return stripped.trim();
+  const line = stripped.trimStart();
+  const trimmed = line.trimEnd();
+  // Git keeps a trailing space that is escaped with a backslash ("name\ ").
+  const backslashes = trimmed.length - trimmed.replace(/\\+$/, '').length;
+  return backslashes % 2 === 1 && line[trimmed.length] === ' ' ? `${trimmed} ` : trimmed;
 }
 
 function formatSectionHeader(label: string): string {
@@ -858,17 +862,24 @@ export function generateGitignore(options: GitignoreOptions): GitignoreResult {
 
   const customLinesRaw = customRaw.split(/\r?\n/);
   const customKeptLines: string[] = [];
+  // The last matching pattern wins, so a repeat after a custom rule of the opposite
+  // kind (ignore vs. "!" re-include) changes the result and must be kept.
+  const lastCustomIndex = { ignore: -1, include: -1 };
   for (const rawLine of customLinesRaw) {
     const line = sanitizeLine(rawLine);
     if (!line) continue;
 
     if (isRuleLine(line)) {
-      if (deduplicate && seenRules.has(line)) {
+      const negated = line.startsWith('!');
+      const overrides =
+        lastCustomIndex[negated ? 'ignore' : 'include'] > customKeptLines.lastIndexOf(line);
+      if (deduplicate && seenRules.has(line) && !overrides) {
         duplicateRemovedCount += 1;
         continue;
       }
       seenRules.add(line);
       ruleCount += 1;
+      lastCustomIndex[negated ? 'include' : 'ignore'] = customKeptLines.length;
     }
     customKeptLines.push(line);
   }

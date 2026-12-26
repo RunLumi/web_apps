@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import {
   MAX_SPLIT_PREVIEW,
   SUBNET_PRESETS,
@@ -315,4 +316,24 @@ test('CSV export includes subnet fields and split rows', () => {
   assert.ok(csv.includes('255.255.255.0'));
   assert.ok(csv.includes('192.168.1.0/25'));
   assert.ok(csv.includes('192.168.1.128/25'));
+});
+
+test('IPv4-mapped IPv6 addresses keep the dotted IPv4 tail (RFC 5952 section 5)', () => {
+  assert.equal(compressIpv6(ipv6ToBigInt('::ffff:192.0.2.1')!), '::ffff:192.0.2.1');
+  // Boundary: both ends of the mapped block.
+  assert.equal(compressIpv6(ipv6ToBigInt('::ffff:0:0')!), '::ffff:0.0.0.0');
+  assert.equal(compressIpv6(ipv6ToBigInt('::ffff:ffff:ffff')!), '::ffff:255.255.255.255');
+  // Outside ::ffff:0:0/96 the address stays hexadecimal.
+  assert.equal(compressIpv6(ipv6ToBigInt('::fffe:c000:201')!), '::fffe:c000:201');
+  assert.equal(compressIpv6(ipv6ToBigInt('::1:ffff:c000:201')!), '::1:ffff:c000:201');
+});
+
+test('a rejected CIDR is linked to its input for assistive technology', () => {
+  const app = readFileSync(
+    new URL('../src/apps/subnet-cidr-calculator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(app, /aria-invalid=\{!parsed\.ok\}/);
+  assert.match(app, /aria-describedby=\{parsed\.ok\s*\?\s*undefined\s*:\s*errorId\}/);
+  assert.match(app, /<p\s+id=\{errorId\}\s+role="alert"\s*>/);
 });

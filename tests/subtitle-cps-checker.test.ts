@@ -275,3 +275,56 @@ test('CSV uses semicolons and decimal commas for locales such as German', () => 
   if (!english.ok) assert.fail(english.error);
   assert.ok(english.csv.includes(',7.0,'));
 });
+
+test('a blank line that holds only spaces or tabs still separates two cues', () => {
+  const srt = '1\n00:00:01,000 --> 00:00:03,000\nHello\n \t\n2\n00:00:04,000 --> 00:00:06,000\nBye\n';
+  const { cues, warnings } = parseSubtitles(srt);
+  assert.deepEqual(
+    cues.map((cue) => cue.cleanLines),
+    [['Hello'], ['Bye']],
+  );
+  assert.deepEqual(warnings, []);
+  // A space-only line inside one cue is not followed by a timing line, so the cue stays whole.
+  const one = parseSubtitles('1\n00:00:01,000 --> 00:00:03,000\nTop\n \nBottom\n');
+  assert.deepEqual(one.cues[0].cleanLines, ['Top', 'Bottom']);
+  assert.deepEqual(one.warnings, []);
+});
+
+test('gap and overlap follow start times, not the order of cues in the file', () => {
+  const srt = '1\n00:00:10,000 --> 00:00:12,000\nLater\n\n2\n00:00:01,000 --> 00:00:03,000\nEarlier\n';
+  const res = analyzeSubtitles(srt, PRESETS.netflix);
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(res.summary.issueCounts.overlap, 0);
+  assert.equal(res.cues[1].gapNextMs, 7000); // earlier cue to the later one
+  assert.equal(res.cues[0].gapNextMs, null); // last on the timeline
+  assert.deepEqual(
+    res.cues.map((cue) => cue.index),
+    [1, 2],
+  ); // table keeps file order
+
+  const overlapping = srt.replace('00:00:03,000', '00:00:11,000');
+  const bad = analyzeSubtitles(overlapping, PRESETS.netflix);
+  if (!bad.ok) assert.fail(bad.error);
+  assert.equal(bad.cues[1].gapNextMs, -1000);
+  assert.deepEqual(
+    bad.cues[1].issues.map((i) => i.code),
+    ['too_long', 'overlap'],
+  );
+});
+
+test('invisible WebVTT direction marks &lrm; and &rlm; are not counted', () => {
+  assert.equal(stripSubtitleTags('&lrm;Hi&rlm;'), 'Hi');
+  assert.equal(stripSubtitleTags('&amp;lrm;'), '&lrm;'); // an escaped ampersand stays literal text
+  const res = analyzeSubtitles('WEBVTT\n\n00:01.000 --> 00:02.000\n&rlm;\n', PRESETS.netflix);
+  assert.equal(res.ok, false); // only a direction mark: no visible text
+});
+
+test('a long run of blank lines with no cue after it is split in linear time', () => {
+  // The old single regex backtracked quadratically here (about 4 s for 20,000 lines).
+  const blankLines = '  \n'.repeat(60000);
+  const started = performance.now();
+  const { cues } = parseSubtitles(`Intro\n${blankLines}no cue here\n`);
+  const elapsed = performance.now() - started;
+  assert.equal(cues.length, 0);
+  assert.ok(elapsed < 1500, `parsed in ${Math.round(elapsed)} ms`);
+});

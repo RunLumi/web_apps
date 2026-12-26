@@ -1,0 +1,59 @@
+{
+  "name": "Générateur de fichier .gitignore par technologie",
+  "title": "Générateur de .gitignore : Node.js, Python, Rust, Docker",
+  "summary": "Combinez 30 modèles .gitignore sélectionnés, avec suppression des doublons, règles personnalisées, recherche et téléchargement immédiat.",
+  "description": "Créez un .gitignore dans votre navigateur avec 30 modèles : Node.js, Python, Rust, Docker, VS Code et .env. Retirez les doublons et ajoutez vos règles.",
+  "keywords": "générateur gitignore créer fichier gitignore modèle nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Choisissez une combinaison rapide, ou recherchez et activez les modèles voulus parmi les 30 sélectionnés : langages, frameworks, IDE, systèmes d’exploitation et secrets.",
+    "Si besoin, ajoutez des règles propres à votre projet dans le champ des motifs personnalisés et laissez la suppression des doublons activée pour retirer les entrées qui se recoupent tout en conservant les titres de section.",
+    "Vérifiez l’aperçu du .gitignore généré et le nombre de règles, puis copiez le résultat dans le presse-papiers ou téléchargez directement le fichier .gitignore."
+  ],
+  "example": "Si vous choisissez la combinaison Monorepo full-stack (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows et .env / Secrets), 8 modèles et 101 règles brutes sont réunis. Avec la suppression des doublons activée, 10 entrées en double (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log et *.pid) sont retirées et les titres de section sont conservés : il reste 91 règles uniques sur 106 lignes, et !.env.example figure juste après .env.*, de sorte que .env.example reste suivi.",
+  "faqs": [
+    {
+      "q": "Un fichier figure dans .gitignore, mais Git continue de le suivre. Comment corriger cela ?",
+      "a": "Ajouter un motif à .gitignore n’agit que sur les fichiers non suivis. Pour ne plus suivre un fichier déjà validé tout en le gardant sur votre disque, exécutez `git rm --cached chemin/vers/fichier` (ou `git rm -r --cached chemin/vers/dossier` pour un dossier), puis validez la modification avec un commit. Les modifications ultérieures de ce fichier seront ignorées."
+    },
+    {
+      "q": "Pourquoi ignorer les fichiers .env tout en versionnant .env.example ?",
+      "a": "Les vrais fichiers .env contiennent souvent des clés d’API, des URL de base de données et des jetons privés qui ne doivent jamais entrer dans l’historique Git. Versionner un .env.example nettoyé, avec des valeurs fictives, documente toutes les variables requises pour vos collègues et vos pipelines de CI. Ce générateur place !.env.example, !.env.sample et !.env.template juste après .env.* pour que vos fichiers d’exemple restent suivis."
+    },
+    {
+      "q": "Que mettre dans un .gitignore global et que mettre dans celui du dépôt ?",
+      "a": "Placez dans le .gitignore du dépôt les artefacts de compilation du projet, les dossiers de dépendances et les sorties communes des frameworks (comme node_modules/, dist/, __pycache__/ et target/) afin que tous les contributeurs partagent les mêmes règles. Placez les fichiers personnels de votre éditeur et les fichiers parasites du système (comme .DS_Store, Thumbs.db ou les fichiers swap de Vim) dans un fichier d’exclusion global configuré avec `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Rechercher une technologie",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Combinaisons rapides",
+    "presetJsTsWeb": "Application web JS/TS",
+    "presetPythonDataApi": "Python pour données/API",
+    "presetRustCli": "CLI en Rust",
+    "presetFullstackMonorepo": "Monorepo full-stack",
+    "templatesHeading": "Modèles par technologie",
+    "selectDefault": "Rétablir la sélection par défaut",
+    "clearAll": "Tout désélectionner",
+    "noSearchMatches": "Aucun modèle ne correspond à votre recherche.",
+    "groupLanguages": "Langages et environnements d’exécution",
+    "groupFrameworks": "Frameworks et compilation",
+    "groupIdes": "IDE et éditeurs",
+    "groupOs": "Systèmes d’exploitation et secrets",
+    "customRulesLabel": "Motifs personnalisés (un par ligne)",
+    "customRulesPlaceholder": "# Exclusions propres au projet\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Accepte les commentaires avec #, le / final pour les dossiers et ! pour réinclure des fichiers.",
+    "deduplicateLabel": "Supprimer les règles en double",
+    "outputHeading": ".gitignore généré",
+    "previewLabel": "Aperçu du .gitignore",
+    "statTemplates": "Modèles",
+    "statRules": "Règles",
+    "statDuplicates": "Doublons supprimés",
+    "statLines": "Lignes",
+    "selectedHeading": "Sélection",
+    "noSelected": "Aucune",
+    "emptyState": "Sélectionnez un ou plusieurs modèles ou ajoutez des motifs personnalisés pour générer votre fichier .gitignore.",
+    "errorCustomTooLong": "Les motifs personnalisés dépassent la limite de 4 000 caractères.",
+    "errorTooManyTemplates": "Vous pouvez sélectionner jusqu’à 30 modèles à la fois."
+  }
+}

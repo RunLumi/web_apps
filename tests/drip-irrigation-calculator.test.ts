@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   buildDripCsv,
@@ -285,4 +286,55 @@ test('validation rejects invalid inputs with exact error codes', () => {
   const badLimit = calculateDrip({ ...DEFAULT_DRIP_INPUT, maxFlowLimit: Number.NaN });
   assert.equal(badLimit.ok, false);
   if (!badLimit.ok) assert.equal(badLimit.error, 'invalidMaxFlowLimit');
+});
+
+const defaultResult = () => {
+  const res = calculateDrip(DEFAULT_DRIP_INPUT);
+  if (!res.ok) assert.fail(res.error);
+  return res.value;
+};
+
+test('CSV follows the locale delimiter and decimal separator', () => {
+  const semicolon = buildDripCsv(defaultResult(), {}, { delimiter: ';', decimal: ',' }).split('\r\n');
+  assert.ok(semicolon.includes('Total flow (GPM);0,333'));
+  assert.ok(semicolon.includes('Total emitters;20'));
+  assert.ok(semicolon.includes('Group 1;20;1,00 / 3,79;20,00 / 75,71;100,0;0,500 / 1,89;10,00 / 37,85'));
+  const comma = buildDripCsv(defaultResult(), {}).split('\r\n');
+  assert.ok(comma.includes('Total flow (GPM),0.333'));
+
+  const res = calculateDrip({
+    ...DEFAULT_DRIP_INPUT,
+    groups: [{ id: 'a', label: 'Beds; north', count: 2, flowRate: 1 }],
+  });
+  if (!res.ok) assert.fail(res.error);
+  assert.match(buildDripCsv(res.value, {}, { delimiter: ';', decimal: ',' }), /\r\n"Beds; north";2;/);
+});
+
+test('CSV group headers keep their units when translated labels are passed', () => {
+  const csv = buildDripCsv(defaultResult(), {
+    groupColRate: 'Rate',
+    groupColFlow: 'Group flow',
+    groupColPerEmitter: 'Per emitter',
+    groupColVolume: 'Group volume',
+    unitGph: 'GPH',
+    unitLh: 'L/h',
+    unitGal: 'gal',
+    unitL: 'L',
+  });
+  assert.ok(
+    csv.includes(
+      'Rate (GPH / L/h),Group flow (GPH / L/h),Share (%),Per emitter (gal / L),Group volume (gal / L)',
+    ),
+  );
+});
+
+test('zone count label reads correctly for one zone and for several', () => {
+  const en = JSON.parse(
+    readFileSync(
+      new URL('../src/apps/drip-irrigation-calculator/locales/en.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  assert.equal(defaultResult().recommendedZones, 1);
+  assert.equal(en.ui.unitZones, 'zone(s)');
 });

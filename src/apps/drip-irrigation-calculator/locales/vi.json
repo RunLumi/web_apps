@@ -1,8 +1,8 @@
 {
   "name": "Tính lưu lượng & thời gian tưới nhỏ giọt",
-  "title": "Tính lưu lượng đầu tưới nhỏ giọt, thời gian tưới & tải van đường ống",
+  "title": "Tính tưới nhỏ giọt: lưu lượng, thời gian, tải van",
   "summary": "Tính tổng lưu lượng vùng tưới nhỏ giọt, thời gian chạy van, độ sâu nước tương đương lượng mưa, kiểm tra giới hạn đường ống và ước tính lượng nước theo tuần hoặc tháng.",
-  "description": "Lên kế hoạch vùng tưới nhỏ giọt với nhiều nhóm đầu tưới khác nhau. Quy đổi GPH, GPM, L/h và L/phút, tính chính xác thời gian tưới từ lượng nước mục tiêu mỗi gốc hoặc độ dày mưa, cảnh báo quá tải van và xuất bảng CSV.",
+  "description": "Tính lưu lượng, thời gian tưới, độ sâu nước và lượng nước mỗi tuần từ số đầu tưới và lưu lượng, kiểm tra giới hạn van và xuất CSV.",
   "keywords": "tính tưới nhỏ giọt lưu lượng béc tưới thời gian tưới nhỏ giọt GPH L/h giới hạn van đường ống lịch tưới vườn",
   "steps": [
     "Chọn mẫu vườn có sẵn hoặc chuyển đổi giữa hệ Anh (GPH / gal / ft² / in) và hệ Mét (L/h / L / m² / mm), sau đó thêm một hoặc nhiều nhóm đầu tưới với số lượng và lưu lượng tương ứng.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Tính thời gian tưới nhỏ giọt thế nào khi một vùng có nhiều loại đầu tưới khác lưu lượng?",
-      "a": "Cộng dồn lưu lượng của tất cả các nhóm đầu tưới (số lượng × lưu lượng mỗi đầu) để ra tổng lưu lượng vùng. Ở chế độ Nước mục tiêu theo mỗi đầu tưới, công cụ tính thời gian theo lượng nước trung bình toàn vùng (mục tiêu × tổng số đầu ÷ tổng lưu lượng) và hiển thị chính xác lượng nước thực nhận trên từng nhóm trong bảng chi tiết. Để cây nhận đủ nước trong cùng một lần tưới, hãy gắn đầu lưu lượng cao hơn cho cây cần nhiều nước."
+      "a": "Cộng dồn lưu lượng của tất cả các nhóm đầu tưới (số lượng × lưu lượng mỗi đầu) để ra tổng lưu lượng vùng. Ở chế độ Nước mục tiêu theo mỗi đầu tưới, công cụ đặt một thời gian tưới chung cho cả vùng dựa trên tổng lượng nước mục tiêu (mục tiêu × tổng số đầu ÷ tổng lưu lượng) và hiển thị chính xác lượng nước mỗi đầu tưới nhận được ở từng nhóm trong bảng chi tiết. Để cây nhận đủ nước trong cùng một lần tưới, hãy gắn đầu lưu lượng cao hơn cho cây cần nhiều nước."
     },
     {
       "q": "Giới hạn lưu lượng an toàn cho một van hoặc đường ống tưới nhỏ giọt gia đình là bao nhiêu?",

@@ -52,6 +52,8 @@ const APPS = [
   'subnet-cidr-calculator',
   'subtitle-cps-checker',
   'gitignore-generator',
+  'bayes-theorem-calculator',
+  'drip-irrigation-calculator',
 ] as const;
 
 for (const slug of APPS) {

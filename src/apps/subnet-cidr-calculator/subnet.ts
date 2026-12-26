@@ -516,6 +516,9 @@ export function expandIpv6(value: bigint): string {
 }
 
 export function compressIpv6(value: bigint): string {
+  // RFC 5952 section 5: IPv4-mapped addresses end in dotted IPv4 notation.
+  if (value >> 32n === 0xffffn) return `::ffff:${uint32ToIpv4(Number(value & 0xffffffffn))}`;
+
   const groups = bigIntToIpv6Groups(value).map((g) => g.toString(16));
 
   let bestStart = -1;

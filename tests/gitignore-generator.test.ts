@@ -245,3 +245,31 @@ describe('gitignore-generator search filtering', () => {
     assert.equal(noMatch.length, 0);
   });
 });
+
+describe('gitignore-generator custom pattern semantics', () => {
+  const custom = (customRules: string) =>
+    generateGitignore({ selectedIds: [], customRules }).content.split('\n').slice(1, -1);
+
+  it('keeps a backslash-escaped trailing space and drops other trailing spaces', () => {
+    assert.deepEqual(custom('name\\ \r\nplain   \r\nboth\\   \n'), ['name\\ ', 'plain', 'both\\ ']);
+    // An even number of backslashes is a literal backslash, so the space is not escaped.
+    assert.deepEqual(custom('dir\\\\ \n'), ['dir\\\\']);
+  });
+
+  it('keeps a repeated custom rule that overrides an earlier custom rule of the opposite kind', () => {
+    const result = generateGitignore({ selectedIds: ['env'], customRules: '.env*\n!.env.example' });
+    assert.ok(result.content.endsWith('# === Custom ===\n.env*\n!.env.example\n'));
+    assert.equal(result.duplicateRemovedCount, 0);
+
+    const reIgnored = generateGitignore({ selectedIds: [], customRules: '*.log\n!a.log\n*.log' });
+    assert.equal(reIgnored.ruleCount, 3);
+
+    // With no opposite rule in between, the repeat is still removed.
+    const plain = generateGitignore({
+      selectedIds: ['env'],
+      customRules: '!.env.example\n*.tmp\n*.tmp',
+    });
+    assert.equal(plain.duplicateRemovedCount, 2);
+    assert.equal(plain.content.split('\n').filter((line) => line === '*.tmp').length, 1);
+  });
+});

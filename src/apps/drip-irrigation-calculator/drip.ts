@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type UnitSystem = 'imperial' | 'metric';
 export type RuntimeMode = 'target-volume' | 'fixed-runtime';
 export type TargetBasis = 'per-emitter' | 'total-zone' | 'depth';
@@ -500,8 +502,8 @@ export function calculateDrip(input: DripInput): DripCalculationOutcome {
   };
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+function escapeCsvCell(value: string, delimiter: string): string {
+  if (/["\r\n]/.test(value) || value.includes(delimiter)) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
@@ -510,45 +512,52 @@ function escapeCsvCell(value: string): string {
 export function buildDripCsv(
   result: DripCalculationResult,
   labels: Record<string, string>,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
 ): string {
   const label = (key: string, fallback: string) => labels[key] ?? fallback;
+  const num = (value: number, digits: number) => value.toFixed(digits).replace('.', layout.decimal);
+  const flowUnits = ` (${label('unitGph', 'GPH')} / ${label('unitLh', 'L/h')})`;
+  const volumeUnits = ` (${label('unitGal', 'gal')} / ${label('unitL', 'L')})`;
   const rows: string[][] = [
     [label('csvMetric', 'Metric'), label('csvValue', 'Value')],
     [label('totalEmittersLabel', 'Total emitters'), String(result.totalEmitters)],
-    [label('totalFlowGphLabel', 'Total flow (GPH)'), result.totalFlowGph.toFixed(2)],
-    [label('totalFlowGpmLabel', 'Total flow (GPM)'), result.totalFlowGpm.toFixed(3)],
-    [label('totalFlowLhLabel', 'Total flow (L/h)'), result.totalFlowLh.toFixed(2)],
-    [label('totalFlowLminLabel', 'Total flow (L/min)'), result.totalFlowLmin.toFixed(3)],
-    [label('runtimeMinutesLabel', 'Runtime (min)'), result.runtimeMinutes.toFixed(2)],
+    [label('totalFlowGphLabel', 'Total flow (GPH)'), num(result.totalFlowGph, 2)],
+    [label('totalFlowGpmLabel', 'Total flow (GPM)'), num(result.totalFlowGpm, 3)],
+    [label('totalFlowLhLabel', 'Total flow (L/h)'), num(result.totalFlowLh, 2)],
+    [label('totalFlowLminLabel', 'Total flow (L/min)'), num(result.totalFlowLmin, 3)],
+    [label('runtimeMinutesLabel', 'Runtime (min)'), num(result.runtimeMinutes, 2)],
     [label('runtimeHhMmLabel', 'Runtime (HH:MM)'), result.runtimeFormatted],
-    [label('totalVolumeGalLabel', 'Total volume per session (gal)'), result.totalVolumeGal.toFixed(2)],
-    [label('totalVolumeLLabel', 'Total volume per session (L)'), result.totalVolumeL.toFixed(2)],
-    [label('avgPerEmitterGalLabel', 'Average per emitter (gal)'), result.avgPerEmitterGal.toFixed(3)],
-    [label('avgPerEmitterLLabel', 'Average per emitter (L)'), result.avgPerEmitterL.toFixed(3)],
+    [label('totalVolumeGalLabel', 'Total volume per session (gal)'), num(result.totalVolumeGal, 2)],
+    [label('totalVolumeLLabel', 'Total volume per session (L)'), num(result.totalVolumeL, 2)],
+    [label('avgPerEmitterGalLabel', 'Average per emitter (gal)'), num(result.avgPerEmitterGal, 3)],
+    [label('avgPerEmitterLLabel', 'Average per emitter (L)'), num(result.avgPerEmitterL, 3)],
   ];
 
   if (result.equivalentDepthIn !== null && result.equivalentDepthMm !== null) {
-    rows.push([label('depthInLabel', 'Equivalent depth (in)'), result.equivalentDepthIn.toFixed(3)]);
-    rows.push([label('depthMmLabel', 'Equivalent depth (mm)'), result.equivalentDepthMm.toFixed(2)]);
+    rows.push([label('depthInLabel', 'Equivalent depth (in)'), num(result.equivalentDepthIn, 3)]);
+    rows.push([label('depthMmLabel', 'Equivalent depth (mm)'), num(result.equivalentDepthMm, 2)]);
   }
 
   rows.push(
-    [label('capacityUsageLabel', 'Valve capacity used (%)'), result.capacityUtilizationPct.toFixed(1)],
+    [label('capacityUsageLabel', 'Valve capacity used (%)'), num(result.capacityUtilizationPct, 1)],
     [label('recommendedZonesLabel', 'Recommended zones'), String(result.recommendedZones)],
-    [label('sessionsPerWeekLabel', 'Sessions per week'), String(result.input.sessionsPerWeek)],
-    [label('weeklyGalLabel', 'Weekly usage (gal)'), result.weeklyGal.toFixed(2)],
-    [label('weeklyLLabel', 'Weekly usage (L)'), result.weeklyL.toFixed(2)],
-    [label('monthlyGalLabel', '30-day monthly usage (gal)'), result.monthlyGal.toFixed(2)],
-    [label('monthlyLLabel', '30-day monthly usage (L)'), result.monthlyL.toFixed(2)],
+    [
+      label('sessionsPerWeekLabel', 'Sessions per week'),
+      String(result.input.sessionsPerWeek).replace('.', layout.decimal),
+    ],
+    [label('weeklyGalLabel', 'Weekly usage (gal)'), num(result.weeklyGal, 2)],
+    [label('weeklyLLabel', 'Weekly usage (L)'), num(result.weeklyL, 2)],
+    [label('monthlyGalLabel', '30-day monthly usage (gal)'), num(result.monthlyGal, 2)],
+    [label('monthlyLLabel', '30-day monthly usage (L)'), num(result.monthlyL, 2)],
     [],
     [
       label('groupColName', 'Group'),
       label('groupColCount', 'Emitters'),
-      label('groupColRate', 'Rate (GPH / L/h)'),
-      label('groupColFlow', 'Group flow (GPH / L/h)'),
-      label('groupColShare', 'Share (%)'),
-      label('groupColPerEmitter', 'Per emitter (gal / L)'),
-      label('groupColVolume', 'Group volume (gal / L)'),
+      label('groupColRate', 'Rate') + flowUnits,
+      label('groupColFlow', 'Group flow') + flowUnits,
+      label('groupColShare', 'Share') + ' (%)',
+      label('groupColPerEmitter', 'Per emitter') + volumeUnits,
+      label('groupColVolume', 'Group volume') + volumeUnits,
     ],
   );
 
@@ -557,13 +566,15 @@ export function buildDripCsv(
     rows.push([
       groupName,
       String(group.count),
-      `${group.flowRateGph.toFixed(2)} / ${group.flowRateLh.toFixed(2)}`,
-      `${group.groupFlowGph.toFixed(2)} / ${group.groupFlowLh.toFixed(2)}`,
-      group.sharePct.toFixed(1),
-      `${group.perEmitterGal.toFixed(3)} / ${group.perEmitterL.toFixed(2)}`,
-      `${group.groupVolumeGal.toFixed(2)} / ${group.groupVolumeL.toFixed(2)}`,
+      `${num(group.flowRateGph, 2)} / ${num(group.flowRateLh, 2)}`,
+      `${num(group.groupFlowGph, 2)} / ${num(group.groupFlowLh, 2)}`,
+      num(group.sharePct, 1),
+      `${num(group.perEmitterGal, 3)} / ${num(group.perEmitterL, 2)}`,
+      `${num(group.groupVolumeGal, 2)} / ${num(group.groupVolumeL, 2)}`,
     ]);
   });
 
-  return rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+  return rows
+    .map((row) => row.map((cell) => escapeCsvCell(cell, layout.delimiter)).join(layout.delimiter))
+    .join('\r\n');
 }
