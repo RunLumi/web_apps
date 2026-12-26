@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react';
 import { IconRestore } from '@tabler/icons-react';
 import { Copy, Download } from '../../components/Controls';
+import { csvLayoutFor } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   DEFAULT_IPV4_CIDR,
   DEFAULT_IPV6_CIDR,
   MAX_SPLIT_PREVIEW,
   SUBNET_PRESETS,
+  formatCountFor,
   formatSubnetCsv,
+  formatTotalFor,
   parseAndCalculateCidr,
   splitIpv4Subnet,
   type CalcMode,
@@ -160,7 +163,7 @@ function BinaryBitsRow({
   );
 }
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
   const [mode, setMode] = useState<CalcMode>('auto');
   const [cidrInput, setCidrInput] = useState(DEFAULT_IPV4_CIDR);
   const [splitPrefix, setSplitPrefix] = useState<number>(26);
@@ -198,8 +201,8 @@ export default function App({ ui, common }: AppProps) {
         `${ui.subnetMaskLabel}: ${result.subnetMask}`,
         `${ui.wildcardMaskLabel}: ${result.wildcardMask}`,
         `${ui.usableRangeLabel}: ${result.firstUsable} – ${result.lastUsable}`,
-        `${ui.usableHostsLabel}: ${result.usableHostsFormatted}`,
-        `${ui.totalAddressesLabel}: ${result.totalAddressesFormatted}`,
+        `${ui.usableHostsLabel}: ${formatCountFor(lang, result.usableHosts)}`,
+        `${ui.totalAddressesLabel}: ${formatCountFor(lang, result.totalAddresses)}`,
         `${ui.ipClassLabel}: ${ui.classPrefix} ${result.ipClass}`,
         `${ui.scopeLabel}: ${scopeLabel}`,
         `${ui.binaryMaskLabel}: ${result.maskBinary}`,
@@ -215,10 +218,10 @@ export default function App({ ui, common }: AppProps) {
       `${ui.ipv6NetworkEndExpanded}: ${result.networkEndExpanded}`,
       `${ui.ipv6PrefixMaskExpanded}: ${result.prefixMaskExpanded}`,
       `${ui.ipv6PrefixMaskCompressed}: ${result.prefixMaskCompressed}`,
-      `${ui.totalAddressesLabel}: ${result.totalAddresses.exact}`,
+      `${ui.totalAddressesLabel}: ${formatCountFor(lang, result.totalAddresses.raw)}`,
       `${ui.scopeLabel}: ${scopeLabel}`,
     ].join('\n');
-  }, [result, scopeLabel, ui]);
+  }, [lang, result, scopeLabel, ui]);
 
   const csvText = useMemo(() => {
     if (!result) return '';
@@ -258,8 +261,8 @@ export default function App({ ui, common }: AppProps) {
       colUsable: ui.splitColUsable,
       colTotal: ui.splitColTotal,
     };
-    return formatSubnetCsv(result, labels, splitResult);
-  }, [result, scopeLabel, splitResult, ui]);
+    return formatSubnetCsv(result, labels, splitResult, csvLayoutFor(lang).delimiter);
+  }, [lang, result, scopeLabel, splitResult, ui]);
 
   const csvFileName = useMemo(() => {
     if (!result) return 'subnet-cidr.csv';
@@ -438,7 +441,7 @@ export default function App({ ui, common }: AppProps) {
               </div>
               <div className="stat" style={{ minWidth: 0 }}>
                 <span className="meta">{ui.usableHostsLabel}</span>
-                <strong dir="ltr">{result.usableHostsFormatted}</strong>
+                <strong dir="ltr">{formatCountFor(lang, result.usableHosts)}</strong>
                 <span className="meta">{getHostNoteLabel(ui, result.hostNote)}</span>
               </div>
             </div>
@@ -469,7 +472,7 @@ export default function App({ ui, common }: AppProps) {
                   </tr>
                   <tr>
                     <td>{ui.totalAddressesLabel}</td>
-                    <td dir="ltr">{result.totalAddressesFormatted}</td>
+                    <td dir="ltr">{formatCountFor(lang, result.totalAddresses)}</td>
                   </tr>
                   <tr>
                     <td>{ui.prefixLengthLabel}</td>
@@ -537,11 +540,12 @@ export default function App({ ui, common }: AppProps) {
                   <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <span className="meta">
                       {ui.splitSubnetsCount}:{' '}
-                      <strong dir="ltr">{splitResult.totalSubnetsFormatted}</strong>
+                      <strong dir="ltr">{formatCountFor(lang, splitResult.totalSubnets)}</strong>
                     </span>
                     {splitResult.truncated && (
                       <span className="meta">
-                        {ui.splitPreviewNotice} {splitResult.totalSubnetsFormatted} {ui.splitSubnetsUnit}
+                        {ui.splitPreviewNotice} {formatCountFor(lang, splitResult.totalSubnets)}{' '}
+                        {ui.splitSubnetsUnit}
                       </span>
                     )}
                   </div>
@@ -575,8 +579,8 @@ export default function App({ ui, common }: AppProps) {
                             <td dir="ltr" style={{ whiteSpace: 'nowrap' }}>
                               {sub.firstUsable} – {sub.lastUsable}
                             </td>
-                            <td dir="ltr">{sub.usableHostsFormatted}</td>
-                            <td dir="ltr">{sub.totalAddressesFormatted}</td>
+                            <td dir="ltr">{formatCountFor(lang, sub.usableHosts)}</td>
+                            <td dir="ltr">{formatCountFor(lang, sub.totalAddresses)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -613,7 +617,7 @@ export default function App({ ui, common }: AppProps) {
               <div className="stat" style={{ minWidth: 0 }}>
                 <span className="meta">{ui.totalAddressesLabel}</span>
                 <strong dir="ltr" style={{ wordBreak: 'break-all' }}>
-                  {result.totalAddresses.display}
+                  {formatTotalFor(lang, result.totalAddresses)}
                 </strong>
                 {result.totalAddresses.isScientific && (
                   <span className="meta">{ui.scientificNote}</span>
@@ -636,7 +640,7 @@ export default function App({ ui, common }: AppProps) {
                       wordBreak: 'break-all',
                     }}
                   >
-                    {result.totalAddresses.exact}
+                    {formatCountFor(lang, result.totalAddresses.raw)}
                   </pre>
                   <div className="actions">
                     <Copy common={common} text={result.totalAddresses.raw.toString()}>

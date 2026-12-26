@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { csvLayoutFor } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   DAY_KEYS,
@@ -178,6 +178,7 @@ export default function App({ lang, ui, common }: AppProps) {
         },
         formatMoney,
         hours,
+        (value) => formatNumber(lang, value, { useGrouping: false }),
       )
     : '';
 

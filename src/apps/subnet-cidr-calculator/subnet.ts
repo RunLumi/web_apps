@@ -1,3 +1,6 @@
+import { formatNumber } from '../../lib/i18n/format.ts';
+import type { LocaleId } from '../../lib/i18n/locales.ts';
+
 export type IpVersion = 4 | 6;
 export type CalcMode = 'auto' | 'ipv4' | 'ipv6';
 
@@ -199,6 +202,18 @@ export function formatBigIntCount(value: bigint): FormattedBigInt {
     isScientific: true,
     exponent: exp,
   };
+}
+
+/** Groups a count the way the page locale writes it. */
+export function formatCountFor(lang: LocaleId, value: bigint): string {
+  // Intl formats a bigint exactly; the shared helper is only typed for number.
+  return formatNumber(lang, value as unknown as number);
+}
+
+/** Like `FormattedBigInt.display`, with the locale's grouping or decimal mark. */
+export function formatTotalFor(lang: LocaleId, total: FormattedBigInt): string {
+  if (!total.isScientific) return formatCountFor(lang, total.raw);
+  return total.display.replace('.', formatNumber(lang, 1.5).charAt(1));
 }
 
 export function ipv4ToUint32(ip: string): number | null {
@@ -641,10 +656,10 @@ export function parseAndCalculateCidr(
   return { ok: false, error: 'invalid_cidr_format' };
 }
 
-function escapeCsvCell(value: string): string {
+function escapeCsvCell(value: string, delimiter: string): string {
   const needsFormulaGuard = /^[=+\-@\t\r]/.test(value);
   const safe = needsFormulaGuard ? `'${value}` : value;
-  if (/[",\r\n]/.test(safe)) {
+  if (safe.includes(delimiter) || /["\r\n]/.test(safe)) {
     return `"${safe.replaceAll('"', '""')}"`;
   }
   return safe;
@@ -691,6 +706,7 @@ export function formatSubnetCsv(
   info: SubnetInfo,
   labels: CsvLabels,
   split: Ipv4SplitResult | null = null,
+  delimiter: ',' | ';' = ',',
 ): string {
   const rows: string[][] = [[labels.field, labels.value]];
 
@@ -758,5 +774,9 @@ export function formatSubnetCsv(
     );
   }
 
-  return rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+  const body = rows
+    .map((row) => row.map((cell) => escapeCsvCell(cell, delimiter)).join(delimiter))
+    .join('\r\n');
+  // Excel reads a CSV without a byte order mark as ANSI and garbles non-ASCII labels.
+  return `\uFEFF${body}`;
 }

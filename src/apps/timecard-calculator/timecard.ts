@@ -257,6 +257,24 @@ export function calculateTimecard(
   let totalMinutes = 0;
 
   for (const entry of shifts) {
+    // A day that is off has a disabled break field, so its value must not block the week.
+    if (!entry.enabled) {
+      days.push({
+        day: entry.day,
+        enabled: false,
+        start: entry.start,
+        end: entry.end,
+        breakMinutes: entry.breakMinutes,
+        overnight: false,
+        rawMinutes: 0,
+        netRawMinutes: 0,
+        netMinutes: 0,
+        decimalHours: 0,
+        formattedDuration: '0:00',
+      });
+      continue;
+    }
+
     if (!Number.isFinite(entry.breakMinutes) || entry.breakMinutes < 0) {
       return {
         ok: false,
@@ -279,23 +297,6 @@ export function calculateTimecard(
           message: `Break minutes for ${entry.day} cannot exceed ${MAX_BREAK_MINUTES}.`,
         },
       };
-    }
-
-    if (!entry.enabled) {
-      days.push({
-        day: entry.day,
-        enabled: false,
-        start: entry.start,
-        end: entry.end,
-        breakMinutes: entry.breakMinutes,
-        overnight: false,
-        rawMinutes: 0,
-        netRawMinutes: 0,
-        netMinutes: 0,
-        decimalHours: 0,
-        formattedDuration: '0:00',
-      });
-      continue;
     }
 
     const startMinutes = parseTimeToMinutes(entry.start);
@@ -447,7 +448,7 @@ export function formatTimecardCsv(
       day.enabled ? labels.yes : labels.no,
       day.enabled ? day.start : '',
       day.enabled ? day.end : '',
-      day.enabled ? String(day.breakMinutes) : '0',
+      day.enabled ? String(day.breakMinutes).replace('.', layout.decimal) : '0',
       day.overnight ? labels.yes : labels.no,
       day.formattedDuration,
       decimal(day.decimalHours),
@@ -475,6 +476,7 @@ export function formatTimecardText(
   labels: TimecardTextLabels,
   formatMoney: (amount: number) => string,
   hours: (value: number) => string = (value) => value.toFixed(2),
+  minutes: (value: number) => string = String,
 ): string {
   const lines: string[] = [labels.title];
 
@@ -486,7 +488,7 @@ export function formatTimecardText(
     }
     const overnightSuffix = day.overnight ? ` (${labels.overnightTag})` : '';
     lines.push(
-      `${name}: ${day.start}–${day.end}${overnightSuffix}, -${day.breakMinutes} ${labels.breakUnit} = ${day.formattedDuration} (${hours(day.decimalHours)} ${labels.hourUnit})`,
+      `${name}: ${day.start}–${day.end}${overnightSuffix}, -${minutes(day.breakMinutes)} ${labels.breakUnit} = ${day.formattedDuration} (${hours(day.decimalHours)} ${labels.hourUnit})`,
     );
   }
 

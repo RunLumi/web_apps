@@ -52,6 +52,14 @@ describe('svg-color-replacer', () => {
     }
   });
 
+  it('rejects rgb() values with an empty channel or alpha instead of reading them as 0', () => {
+    for (const raw of ['rgb(,,)', 'rgb(255,0,)', 'rgba(0,0,0,)', 'rgb(%, 0, 0)', 'rgb(1 2 3 /)']) {
+      assert.equal(parseColorToken(raw), null, raw);
+      assert.equal(isValidReplacementValue(raw), false, raw);
+    }
+    assert.equal(parseColorToken('rgb(0,0,0)')?.key, '#000000');
+  });
+
   it('parses hex (#rgb, #rgba, #rrggbb, #rrggbbaa), rgb/rgba, and named colors', () => {
     assert.equal(parseColorToken('#f0a')?.key, '#ff00aa');
     assert.equal(parseColorToken('#F0A8')?.key, '#ff00aa');

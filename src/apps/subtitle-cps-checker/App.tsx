@@ -1,7 +1,7 @@
 import { useMemo, useState, type ChangeEvent } from 'react';
 import { IconAlertTriangle, IconCheck, IconUpload } from '@tabler/icons-react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   MAX_CHARS_PER_LINE_LIMIT,
@@ -147,8 +147,8 @@ export default function App({ lang, ui, common }: AppProps) {
       maxDurationMs: parseStrictNumber(inputs.maxDurationMs),
       minGapMs: parseStrictNumber(inputs.minGapMs),
     };
-    return analyzeSubtitles(rawText, parsedThresholds);
-  }, [hasInput, rawText, inputs]);
+    return analyzeSubtitles(rawText, parsedThresholds, csvLayoutFor(lang));
+  }, [hasInput, rawText, inputs, lang]);
 
   function handleSelectPreset(nextPreset: PresetId) {
     setPreset(nextPreset);

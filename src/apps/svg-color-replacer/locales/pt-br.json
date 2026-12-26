@@ -1,0 +1,71 @@
+{
+  "name": "Trocador de cores SVG",
+  "title": "Mudar cor de SVG online e trocar a paleta",
+  "summary": "Encontre as cores hex, rgb() e nomeadas de um SVG, troque-as ou converta para currentColor, tons de cinza ou cores invertidas no seu navegador.",
+  "description": "Abra ou cole um SVG de até 500 KB mude cores de preenchimento, traço e degradê uma a uma, troque duas ou aplique currentColor, cinza ou inversão.",
+  "keywords": "mudar cor de svg online trocar cores svg editar paleta svg converter svg para currentcolor svg em tons de cinza inverter cores de svg",
+  "steps": [
+    "Abra um arquivo .svg do seu computador ou cole o código SVG (até 500 KB) no editor para analisar as cores de fill, stroke, stop-color e estilos inline.",
+    "Ajuste cada amostra com o seletor de cores ou o campo hex, troque duas cores entre si ou use as ações em massa Para currentColor, Tons de cinza ou Inverter.",
+    "Compare as prévias de antes e depois e então copie o código SVG recolorido ou baixe o arquivo .svg atualizado."
+  ],
+  "example": "No selo de exemplo com 4 cores (8 ocorrências no total: #06b6d4 × 2, #4f46e5 × 2, #f59e0b × 2 e #ffffff × 2), Tons de cinza converte as cores pela luminância Rec. 709 em #939393, #535353, #a6a6a6 e #ffffff (6 ocorrências substituídas, 3 cores alteradas), enquanto Inverter as transforma em #f9492b, #b0b91a, #0a61f4 e #000000 (8 ocorrências substituídas, 4 cores alteradas). A geometria, o viewBox, as referências de degradê como url(#badge-grad) e fill=\"none\" continuam iguais.",
+  "faqs": [
+    {
+      "q": "Por que converter preenchimentos e traços de ícones para currentColor?",
+      "a": "Ao trocar cores fixas por currentColor, um SVG inline passa a herdar automaticamente a cor de texto CSS ao redor. Assim, um único ícone se adapta ao modo claro, ao modo escuro, ao hover e aos temas de botões sem precisar exportar várias versões."
+    },
+    {
+      "q": "É seguro colar ou abrir aqui arquivos SVG de origem desconhecida?",
+      "a": "Seu SVG é lido e recolorido no seu navegador; ele nunca é enviado, salvo nem adicionado ao endereço da página. Em vez de inserir o SVG no DOM da página, as prévias de antes e depois usam URLs Blob isoladas em tags <img>, com tags script, blocos foreignObject, manipuladores de eventos inline e links javascript: removidos por precaução."
+    },
+    {
+      "q": "Trocar as cores estraga degradês, transparência ou IDs do SVG?",
+      "a": "Não. A análise só edita valores de cor em atributos de cor (como fill, stroke e stop-color) e em declarações de estilo inline. URLs de degradê como url(#badge-grad), none, transparent, IDs, caminhos e transformações ficam intactos, e os canais alfa de cores #rrggbbaa ou rgba() são preservados automaticamente quando você escolhe uma cor hex opaca."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Código-fonte SVG",
+    "uploadLabel": "Abrir arquivo .svg",
+    "uploadHint": "Máx. 500 KB · Processado no seu navegador",
+    "loadSample": "Carregar exemplo",
+    "clearInput": "Limpar",
+    "svgLabel": "Código SVG",
+    "svgPlaceholder": "Cole aqui seu código <svg>...</svg>",
+    "quickActionsHeading": "Ações em massa",
+    "actionCurrentColor": "Para currentColor",
+    "actionGrayscale": "Tons de cinza",
+    "actionInvert": "Inverter",
+    "actionResetColors": "Restaurar cores",
+    "swapHeading": "Trocar duas cores entre si",
+    "swapFromLabel": "Cor A",
+    "swapToLabel": "Cor B",
+    "swapButton": "Trocar cores",
+    "paletteHeading": "Cores detectadas",
+    "colOriginal": "Cor original",
+    "colCount": "Quantidade",
+    "colReplacement": "Nova cor",
+    "colActions": "Restaurar",
+    "colorPickerLabel": "Escolher a nova cor para",
+    "colorHexLabel": "Novo hex ou currentColor para",
+    "colorHexPlaceholder": "#rrggbb ou currentColor",
+    "resetRow": "Restaurar",
+    "hasAlphaTag": "alfa",
+    "noColorsMessage": "Nenhuma cor hex, rgb() ou nomeada para substituir.",
+    "previewBefore": "Prévia original",
+    "previewAfter": "Prévia recolorida",
+    "previewEmpty": "Insira um SVG válido para ver a prévia.",
+    "statsColors": "Cores únicas",
+    "statsOccurrences": "Ocorrências de cor",
+    "statsReplaced": "Ocorrências substituídas",
+    "outputHeading": "SVG recolorido",
+    "copySvg": "Copiar SVG",
+    "errorEmpty": "Cole o código SVG ou abra um arquivo .svg para começar.",
+    "errorTooLarge": "O SVG passa do limite de 500 KB. Tente otimizá-lo ou remover antes as imagens rasterizadas incorporadas.",
+    "errorInvalidSvg": "A entrada precisa conter um elemento <svg> válido.",
+    "errorFileType": "Escolha um arquivo .svg.",
+    "errorColorValue": "Use uma cor hex válida (#rgb, #rrggbb, #rrggbbaa), rgb(), um nome de cor ou currentColor.",
+    "errorSameSwap": "Escolha duas cores diferentes para trocar.",
+    "unitKb": "KB"
+  }
+}

@@ -308,25 +308,28 @@ export function hexToRgb(hex: string): { r: number; g: number; b: number } | nul
 function parseChannelValue(raw: string): number | null {
   const trimmed = raw.trim();
   if (trimmed.endsWith('%')) {
-    const pct = Number(trimmed.slice(0, -1));
-    if (!Number.isFinite(pct)) return null;
-    return clampByte((pct / 100) * 255);
+    const pct = parseFiniteNumber(trimmed.slice(0, -1));
+    return pct === null ? null : clampByte((pct / 100) * 255);
   }
-  const num = Number(trimmed);
-  if (!Number.isFinite(num)) return null;
-  return clampByte(num);
+  const num = parseFiniteNumber(trimmed);
+  return num === null ? null : clampByte(num);
 }
 
 function parseAlphaValue(raw: string): number | null {
   const trimmed = raw.trim();
   if (trimmed.endsWith('%')) {
-    const pct = Number(trimmed.slice(0, -1));
-    if (!Number.isFinite(pct)) return null;
-    return Math.max(0, Math.min(1, pct / 100));
+    const pct = parseFiniteNumber(trimmed.slice(0, -1));
+    return pct === null ? null : Math.max(0, Math.min(1, pct / 100));
   }
-  const num = Number(trimmed);
-  if (!Number.isFinite(num)) return null;
-  return Math.max(0, Math.min(1, num));
+  const num = parseFiniteNumber(trimmed);
+  return num === null ? null : Math.max(0, Math.min(1, num));
+}
+
+// Number('') is 0, so an empty channel must be rejected before converting.
+function parseFiniteNumber(raw: string): number | null {
+  if (raw.trim() === '') return null;
+  const num = Number(raw);
+  return Number.isFinite(num) ? num : null;
 }
 
 function formatAlpha(alpha: number): string {

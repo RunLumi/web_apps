@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   buildYearlyCsv,
+  buildYearTicks,
   DEFAULT_INPUT,
   effectiveMonthlyRate,
   INITIAL_PRICE,
@@ -114,6 +115,23 @@ describe('dca-calculator logic', () => {
     approx(steady.lumpSumFinal, active.lumpSumFinal, 0.01);
     approx(lateCrash.lumpSumFinal, active.lumpSumFinal, 0.01);
     assert.equal(lateCrash.winner, 'lumpSum');
+  });
+
+  it('measures the winning margin against the losing strategy', () => {
+    const steady = simulateDcaVsLumpSum(DEFAULT_INPUT);
+    const crash = simulateDcaVsLumpSum({ ...DEFAULT_INPUT, scenario: 'earlyCrash' });
+    if (!steady.ok) assert.fail(steady.error);
+    if (!crash.ok) assert.fail(crash.error);
+    approx(steady.data.active.differencePct, 2.2048, 0.001); // 558.87 / 25348.23
+    approx(crash.data.active.differencePct, -16.2803, 0.001); // 4217.76 / 25907.10
+  });
+
+  it('keeps the final year label clear of the previous one', () => {
+    assert.deepEqual(buildYearTicks(41), [0, 10, 20, 30, 41]);
+    assert.deepEqual(buildYearTicks(21), [0, 5, 10, 15, 21]);
+    assert.deepEqual(buildYearTicks(11), [0, 2, 4, 6, 8, 10, 11]);
+    assert.deepEqual(buildYearTicks(1), [0, 1]);
+    assert.deepEqual(buildYearTicks(50), [0, 10, 20, 30, 40, 50]);
   });
 
   it('verifies uninvested cash APY reduces DCA drag in rising markets', () => {

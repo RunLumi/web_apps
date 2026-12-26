@@ -1,13 +1,13 @@
 {
   "name": "IPv4 / IPv6 subnet & CIDR calculator",
-  "title": "IPv4 & IPv6 subnet calculator — CIDR range, mask, and splitter",
+  "title": "IPv4 & IPv6 subnet calculator: CIDR range, mask, splitter",
   "summary": "Calculate IPv4 and IPv6 CIDR ranges, subnet masks, wildcard masks, binary bits, RFC 3021 hosts, scopes, and subnet splits.",
-  "description": "Free client-side IPv4 and IPv6 CIDR subnet calculator with exact BigInt 128-bit math, binary mask visualization, RFC 3021 /31 handling, IPv6 compression/expansion, scope detection, subnet splitting, and CSV export.",
+  "description": "Free IPv4 and IPv6 CIDR subnet calculator: network range, masks, usable hosts, binary view, /31 links, IPv6 compression, IPv4 splitting and CSV export.",
   "keywords": "subnet calculator cidr calculator ipv4 ipv6 netmask wildcard mask rfc 3021 subnet splitter networking devops",
   "steps": [
     "Enter any IPv4 or IPv6 CIDR block (such as 192.168.1.0/24 or 2001:db8::/48), or click a quick preset. Auto-detect picks the IP version automatically, or use the mode toggle.",
     "Inspect the calculated network range, usable hosts, subnet and wildcard masks, address scope, and binary network/host bit breakdown (or expanded and compressed IPv6 addresses).",
-    "For IPv4 blocks smaller than /32, choose a target prefix in the Subnet Splitter to preview up to 64 child subnets, then copy the summary or export the full result as CSV."
+    "For IPv4 blocks smaller than /32, choose a target prefix in the Subnet Splitter to preview up to 64 child subnets, then copy the summary or export the result, including the previewed subnets, as CSV."
   ],
   "example": "For 192.168.1.0/24: subnet mask is 255.255.255.0, wildcard mask is 0.0.0.255, network address is 192.168.1.0, broadcast address is 192.168.1.255, total addresses equal 256, and there are 254 usable hosts spanning 192.168.1.1 – 192.168.1.254 (Private RFC 1918, Class C).",
   "faqs": [

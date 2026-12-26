@@ -1,13 +1,13 @@
 {
   "name": "Tính subnet & dải CIDR IPv4 / IPv6",
-  "title": "Tính subnet IPv4 & IPv6 — dải CIDR, mặt nạ và chia mạng con",
+  "title": "Tính subnet IPv4 & IPv6: dải CIDR, mặt nạ, chia mạng con",
   "summary": "Tính toán dải CIDR IPv4/IPv6, subnet mask, wildcard mask, biểu diễn nhị phân, chuẩn RFC 3021, phân loại dải và chia mạng con.",
-  "description": "Công cụ tính subnet CIDR IPv4 và IPv6 ngay trên trình duyệt bằng BigInt 128-bit chính xác: hiển thị bit nhị phân, hỗ trợ /31 RFC 3021, rút gọn/mở rộng IPv6, nhận diện phạm vi mạng, chia subnet và xuất CSV.",
+  "description": "Tính subnet CIDR IPv4 và IPv6 trên trình duyệt: dải mạng, mặt nạ, bit nhị phân, /31 RFC 3021, rút gọn IPv6, chia subnet IPv4 và xuất CSV.",
   "keywords": "tinh subnet chia mang con cidr ipv4 ipv6 subnet mask wildcard mask rfc 3021 quan tri mang devops",
   "steps": [
     "Nhập khối CIDR IPv4 hoặc IPv6 (ví dụ 192.168.1.0/24 hoặc 2001:db8::/48), hoặc chọn nhanh một mẫu có sẵn. Chế độ Tự động sẽ nhận diện phiên bản IP, hoặc bạn có thể chọn thủ công.",
     "Xem ngay địa chỉ mạng, broadcast, dải host khả dụng, subnet mask, wildcard mask, phạm vi IP và biểu diễn bit nhị phân (hoặc dạng rút gọn/đầy đủ với IPv6).",
-    "Với mạng IPv4 nhỏ hơn /32, chọn tiền tố đích trong mục Chia mạng con để xem trước tối đa 64 subnet con, sau đó sao chép tóm tắt hoặc tải xuống tệp CSV."
+    "Với mạng IPv4 nhỏ hơn /32, chọn tiền tố đích trong mục Chia mạng con để xem trước tối đa 64 subnet con, sau đó sao chép tóm tắt hoặc xuất kết quả, gồm cả các subnet đang xem trước, ra CSV."
   ],
   "example": "Với 192.168.1.0/24: subnet mask là 255.255.255.0, wildcard mask là 0.0.0.255, địa chỉ mạng 192.168.1.0, địa chỉ broadcast 192.168.1.255, tổng cộng 256 địa chỉ và 254 host khả dụng từ 192.168.1.1 – 192.168.1.254 (Mạng riêng RFC 1918, Lớp C).",
   "faqs": [

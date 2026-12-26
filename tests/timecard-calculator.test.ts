@@ -307,3 +307,76 @@ test('plain-text summary prints hours with the given formatter', () => {
   assert.ok(text.includes('overtime: 0,00 h'));
   assert.ok(!/\d\.\d\d h/.test(text));
 });
+
+test('a day that is off ignores its break value, a worked day still rejects it', () => {
+  for (const breakMinutes of [-5, 2000]) {
+    const week = createDefaultWeek();
+    week[0] = { ...week[0], enabled: false, breakMinutes };
+    const off = calculateTimecard(week, DEFAULT_OPTIONS);
+    if (!off.ok) assert.fail(off.error.message);
+    assert.equal(off.value.totalMinutes, 1920);
+
+    week[0] = { ...week[0], enabled: true };
+    assert.equal(calculateTimecard(week, DEFAULT_OPTIONS).ok, false);
+  }
+});
+
+test('CSV writes fractional break minutes with the layout decimal separator', () => {
+  const week = createDefaultWeek();
+  week[0] = { ...week[0], breakMinutes: 7.5 };
+  const res = calculateTimecard(week, DEFAULT_OPTIONS);
+  if (!res.ok) assert.fail(res.error.message);
+  const names = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
+  const labels = {
+    day: 'd',
+    enabled: 'e',
+    start: 's',
+    end: 'n',
+    breakMinutes: 'b',
+    overnight: 'o',
+    duration: 'u',
+    decimalHours: 'h',
+    yes: 'Yes',
+    no: 'No',
+    total: 't',
+    regularHours: 'rh',
+    overtimeHours: 'oh',
+    regularPay: 'rp',
+    overtimePay: 'op',
+    totalGrossPay: 'g',
+    dayNames: names,
+  };
+  const semicolon = formatTimecardCsv(res.value, labels, { delimiter: ';', decimal: ',' });
+  assert.equal(semicolon.split('\r\n')[1].split(';')[4], '7,5');
+  const comma = formatTimecardCsv(res.value, labels);
+  assert.equal(comma.split('\r\n')[1].split(',')[4], '7.5');
+});
+
+test('plain-text summary prints break minutes with the given formatter', () => {
+  const week = createDefaultWeek();
+  week[0] = { ...week[0], breakMinutes: 7.5 };
+  const res = calculateTimecard(week, DEFAULT_OPTIONS);
+  if (!res.ok) assert.fail(res.error.message);
+  const names = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
+  const text = formatTimecardText(
+    res.value,
+    {
+      title: 't',
+      totalHours: 'th',
+      regularHours: 'rh',
+      overtimeHours: 'oh',
+      regularPay: 'rp',
+      overtimePay: 'op',
+      totalGrossPay: 'g',
+      overnightTag: 'o',
+      breakUnit: 'min',
+      hourUnit: 'h',
+      off: 'off',
+      dayNames: names,
+    },
+    String,
+    String,
+    (value) => String(value).replace('.', ','),
+  );
+  assert.ok(text.includes('-7,5 min'));
+});
