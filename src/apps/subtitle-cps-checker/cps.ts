@@ -243,8 +243,17 @@ export function stripSubtitleTags(text: string): string {
   return decodeHtmlEntities(stripped);
 }
 
+// A reader sees a base letter with its combining accent, or an emoji with its skin-tone modifier,
+// as one character. Count grapheme clusters where Intl.Segmenter exists, and code points otherwise.
+const graphemeSegmenter =
+  typeof Intl !== 'undefined' && 'Segmenter' in Intl
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+    : null;
+
 export function countDisplayedChars(text: string): number {
-  return Array.from(text).length;
+  return graphemeSegmenter
+    ? Array.from(graphemeSegmenter.segment(text)).length
+    : Array.from(text).length;
 }
 
 export function validateThresholds(thresholds: Thresholds): CpsErrorCode | null {

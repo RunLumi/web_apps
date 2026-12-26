@@ -1,0 +1,71 @@
+{
+  "name": "SVG-kleurvervanger",
+  "title": "SVG-kleuren online vervangen en in bulk aanpassen",
+  "summary": "Vind de hex-, rgb()- en benoemde kleuren in een SVG, wissel ze om of zet ze in je browser om naar currentColor, grijstinten of geïnverteerde kleuren.",
+  "description": "Open of plak een SVG tot 500 KB en wijzig fill-, stroke- en verloopkleuren een voor een, wissel er twee om of kies currentColor, grijstinten of inverteren.",
+  "keywords": "svg kleur veranderen online svg kleuren vervangen svg kleurenpalet aanpassen svg naar currentcolor svg grijstinten svg kleuren omkeren",
+  "steps": [
+    "Open een lokaal .svg-bestand of plak SVG-code (tot 500 KB) in de editor om de kleuren in fill, stroke, stop-color en inlinestijlen te scannen.",
+    "Pas losse kleurstalen aan met de kleurkiezer of het hex-veld, wissel twee kleuren om of gebruik bulkacties zoals Naar currentColor, Grijstinten of Inverteren.",
+    "Vergelijk de live voorbeelden van voor en na en kopieer daarna de herkleurde SVG-code of download het bijgewerkte .svg-bestand."
+  ],
+  "example": "Bij het ingebouwde voorbeeld van een badge met 4 kleuren (8 voorkomens in totaal: #06b6d4 × 2, #4f46e5 × 2, #f59e0b × 2 en #ffffff × 2) zet Grijstinten ze op basis van Rec. 709-luminantie om naar #939393, #535353, #a6a6a6 en #ffffff (6 vervangen voorkomens, 3 gewijzigde kleuren), terwijl Inverteren ze omzet naar #f9492b, #b0b91a, #0a61f4 en #000000 (8 vervangen voorkomens, 4 gewijzigde kleuren). Geometrie-attributen, viewBox, verloopverwijzingen zoals url(#badge-grad) en fill=\"none\" blijven ongemoeid.",
+  "faqs": [
+    {
+      "q": "Waarom zou ik de fill- en stroke-kleuren van iconen omzetten naar currentColor?",
+      "a": "Als je vaste kleuren vervangt door currentColor, neemt een inline-SVG automatisch de CSS-tekstkleur van zijn omgeving over. Zo past één icoonbestand zich moeiteloos aan de lichte modus, de donkere modus, hover-toestanden en knopthema's aan, zonder dat je meerdere kleurvarianten hoeft te exporteren."
+    },
+    {
+      "q": "Is het veilig om hier niet-vertrouwde SVG-bestanden te plakken of te openen?",
+      "a": "Je SVG wordt in je browser gelezen en herkleurd; hij wordt nooit verzonden, opgeslagen of aan het paginaadres toegevoegd. In plaats van ruwe SVG in de DOM van de pagina te plaatsen, worden de voorbeelden van voor en na weergegeven via geïsoleerde <img>-Blob-URL's, waarbij scripttags, foreignObject-blokken, inline-eventhandlers en javascript:-links uit voorzorg worden verwijderd."
+    },
+    {
+      "q": "Gaan verlopen, transparantie of SVG-ID's stuk als ik kleuren vervang?",
+      "a": "Nee. De scanner bewerkt alleen kleurwaarden in attributen die kleur bevatten (zoals fill, stroke en stop-color) en in inlinestijldeclaraties. Verloop-URL's zoals url(#badge-grad), none, transparent, ID's, paden en transformaties blijven ongewijzigd, en bestaande alfakanalen in #rrggbbaa- of rgba()-kleuren blijven automatisch behouden als je een dekkende hex-kleur als vervanging kiest."
+    }
+  ],
+  "ui": {
+    "inputHeading": "SVG-bron",
+    "uploadLabel": ".svg-bestand openen",
+    "uploadHint": "Max. 500 KB · Lokaal verwerkt in je browser",
+    "loadSample": "Voorbeeld laden",
+    "clearInput": "Wissen",
+    "svgLabel": "SVG-code",
+    "svgPlaceholder": "Plak hier je <svg>...</svg>-code",
+    "quickActionsHeading": "Bulkacties",
+    "actionCurrentColor": "Naar currentColor",
+    "actionGrayscale": "Grijstinten",
+    "actionInvert": "Inverteren",
+    "actionResetColors": "Kleuren herstellen",
+    "swapHeading": "Twee kleuren omwisselen",
+    "swapFromLabel": "Kleur A",
+    "swapToLabel": "Kleur B",
+    "swapButton": "Kleuren omwisselen",
+    "paletteHeading": "Gevonden kleuren",
+    "colOriginal": "Origineel",
+    "colCount": "Aantal",
+    "colReplacement": "Vervanging",
+    "colActions": "Herstellen",
+    "colorPickerLabel": "Kies een vervangende kleur voor",
+    "colorHexLabel": "Vervangende hex-waarde of currentColor voor",
+    "colorHexPlaceholder": "#rrggbb of currentColor",
+    "resetRow": "Herstel",
+    "hasAlphaTag": "alfa",
+    "noColorsMessage": "Geen vervangbare hex-, rgb()- of benoemde kleuren gevonden.",
+    "previewBefore": "Voorbeeld van origineel",
+    "previewAfter": "Voorbeeld na herkleuren",
+    "previewEmpty": "Voer een geldige SVG in om een voorbeeld te zien.",
+    "statsColors": "Unieke kleuren",
+    "statsOccurrences": "Kleurvoorkomens",
+    "statsReplaced": "Vervangen treffers",
+    "outputHeading": "Herkleurde SVG",
+    "copySvg": "SVG kopiëren",
+    "errorEmpty": "Plak SVG-code of open een .svg-bestand om te beginnen.",
+    "errorTooLarge": "De SVG is groter dan de limiet van 500 KB. Probeer hem eerst te optimaliseren of ingesloten rasterafbeeldingen te verwijderen.",
+    "errorInvalidSvg": "De invoer moet een geldig <svg>-element bevatten.",
+    "errorFileType": "Kies een .svg-bestand.",
+    "errorColorValue": "Gebruik een geldige hex-kleur (#rgb, #rrggbb, #rrggbbaa), rgb(), een benoemde kleur of currentColor.",
+    "errorSameSwap": "Kies twee verschillende kleuren om te wisselen.",
+    "unitKb": "KB"
+  }
+}

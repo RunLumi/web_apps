@@ -7,6 +7,7 @@ import {
   DEFAULT_INPUT,
   effectiveMonthlyRate,
   INITIAL_PRICE,
+  relativeGapIsMeaningful,
   simulateDcaVsLumpSum,
   type DcaInput,
 } from '../src/apps/dca-calculator/dca.ts';
@@ -115,6 +116,30 @@ describe('dca-calculator logic', () => {
     approx(steady.lumpSumFinal, active.lumpSumFinal, 0.01);
     approx(lateCrash.lumpSumFinal, active.lumpSumFinal, 0.01);
     assert.equal(lateCrash.winner, 'lumpSum');
+  });
+
+  it('hides the relative gap once the losing strategy keeps under 1% of the capital', () => {
+    const steady = simulateDcaVsLumpSum(DEFAULT_INPUT);
+    if (!steady.ok) assert.fail(steady.error);
+    assert.equal(relativeGapIsMeaningful(steady.data.active, DEFAULT_INPUT.totalCapital), true);
+
+    const wiped = simulateDcaVsLumpSum({
+      ...DEFAULT_INPUT,
+      annualReturnPct: -90,
+      horizonYears: 50,
+      dcaMonths: 600,
+      cashApyPct: 25,
+    });
+    if (!wiped.ok) assert.fail(wiped.error);
+    assert.ok(
+      Math.abs(wiped.data.active.differencePct) > 1e50,
+      'the raw percentage explodes on an extreme path',
+    );
+    assert.equal(relativeGapIsMeaningful(wiped.data.active, DEFAULT_INPUT.totalCapital), false);
+
+    const edge = { ...steady.data.active, lumpSumFinal: 120, dcaFinal: 500 };
+    assert.equal(relativeGapIsMeaningful(edge, 12000), true);
+    assert.equal(relativeGapIsMeaningful({ ...edge, lumpSumFinal: 119.99 }, 12000), false);
   });
 
   it('measures the winning margin against the losing strategy', () => {

@@ -49,6 +49,9 @@ const APPS = [
   'timecard-calculator',
   'dca-calculator',
   'svg-color-replacer',
+  'subnet-cidr-calculator',
+  'subtitle-cps-checker',
+  'gitignore-generator',
 ] as const;
 
 for (const slug of APPS) {

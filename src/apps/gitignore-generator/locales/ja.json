@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore ファイル生成ツール（技術スタック別）",
+  "title": ".gitignore生成ツール｜Node.js・Python・Rust・Docker対応",
+  "summary": "厳選した30種類の.gitignoreテンプレートを組み合わせ。重複削除、独自ルール、検索、即時ダウンロードに対応しています。",
+  "description": "30種類の厳選テンプレート（Node.js、Python、Rust、Docker、VS Code、.envなど）から.gitignoreをブラウザで生成。重複ルールを削除し、独自ルールも追加できます。",
+  "keywords": "gitignore 生成 gitignore 作成 gitignore テンプレート nodejs python rust docker terraform vscode env シークレット git",
+  "steps": [
+    "クイックプリセットを選ぶか、言語、フレームワーク、IDE、OS、シークレットにわたる30種類の厳選テンプレートを検索して、オン／オフを切り替えます。",
+    "必要に応じてカスタムパターン欄にプロジェクト固有のルールを追加し、重複削除を有効のままにすると、セクション見出しを残しつつ重複する項目を取り除けます。",
+    "生成された.gitignoreのプレビューとルール数を確認し、出力をクリップボードにコピーするか、.gitignoreファイルを直接ダウンロードします。"
+  ],
+  "example": "「フルスタック モノレポ」プリセット（Node.js、TypeScript、Next.js、Docker、VS Code、macOS、Windows、.env / Secrets）を選ぶと、8個のテンプレートと101件の元ルールが組み合わされます。重複削除を有効にすると、セクション見出しを残したまま重複する10件の項目（dist/、build/、out/、coverage/、*.tsbuildinfo、node_modules/、*.log、*.pid）が削除され、106行に91件の一意なルールが残ります。また、!.env.example は .env.* の直後に置かれ、追跡対象のままになります。",
+  "faqs": [
+    {
+      "q": ".gitignoreに書いたのに、Gitがファイルを追跡し続けます。どうすれば直せますか？",
+      "a": ".gitignoreにパターンを追加しても、影響を受けるのは未追跡のファイルだけです。すでにコミットしたファイルをディスクに残したまま追跡対象から外すには、`git rm --cached path/to/file`（フォルダーの場合は `git rm -r --cached path/to/dir`）を実行してから、変更をコミットします。以後、そのファイルの編集は無視されます。"
+    },
+    {
+      "q": ".envファイルは無視して、.env.exampleはコミットするのはなぜですか？",
+      "a": "実際の.envファイルには、APIキー、データベースURL、非公開トークンが含まれることが多く、Gitの履歴に入れてはいけません。プレースホルダー値に置き換えた.env.exampleをコミットすると、必要な変数をチームメンバーやCIパイプラインに向けて文書化できます。このツールは !.env.example、!.env.sample、!.env.template を .env.* の直後に配置するため、サンプルファイルは追跡されたままになります。"
+    },
+    {
+      "q": "グローバルな.gitignoreとリポジトリの.gitignoreには、それぞれ何を書くべきですか？",
+      "a": "プロジェクト固有のビルド成果物、依存関係フォルダー、フレームワークの共通出力（node_modules/、dist/、__pycache__/、target/ など）はリポジトリの.gitignoreに書き、すべてのコントリビューターが同じルールを共有できるようにします。個人のエディター用ファイルやOSが作る不要ファイル（.DS_Store、Thumbs.db、Vimのスワップファイルなど）は、`git config --global core.excludesfile ~/.gitignore_global` で設定するグローバルな除外ファイルに書きます。"
+    }
+  ],
+  "ui": {
+    "searchLabel": "技術スタックを検索",
+    "searchPlaceholder": "Node、Python、VS Code、Docker…",
+    "presetsHeading": "クイックプリセット",
+    "presetJsTsWeb": "JS/TS Webアプリ",
+    "presetPythonDataApi": "Python データ/API",
+    "presetRustCli": "Rust CLIツール",
+    "presetFullstackMonorepo": "フルスタック モノレポ",
+    "templatesHeading": "スタック別テンプレート",
+    "selectDefault": "初期設定に戻す",
+    "clearAll": "すべて解除",
+    "noSearchMatches": "検索に一致するテンプレートはありません。",
+    "groupLanguages": "言語とランタイム",
+    "groupFrameworks": "フレームワークとビルド",
+    "groupIdes": "IDEとエディター",
+    "groupOs": "OSとシークレット",
+    "customRulesLabel": "カスタムパターン（1行に1つ）",
+    "customRulesPlaceholder": "# プロジェクト固有の除外設定\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# によるコメント、ディレクトリを示す末尾の /、ファイルを再び含める ! に対応しています。",
+    "deduplicateLabel": "重複するルールを削除",
+    "outputHeading": "生成された .gitignore",
+    "previewLabel": ".gitignore のプレビュー",
+    "statTemplates": "テンプレート",
+    "statRules": "ルール",
+    "statDuplicates": "削除した重複",
+    "statLines": "行数",
+    "selectedHeading": "選択中",
+    "noSelected": "なし",
+    "emptyState": ".gitignoreファイルを生成するには、テンプレートを1つ以上選択するか、カスタムパターンを追加してください。",
+    "errorCustomTooLong": "カスタムパターンが4,000文字の上限を超えています。",
+    "errorTooManyTemplates": "一度に選択できるテンプレートは30個までです。"
+  }
+}

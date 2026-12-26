@@ -1,8 +1,8 @@
 {
   "name": ".gitignore Stack File Generator",
-  "title": ".gitignore Generator for Node.js, Python, Rust, Docker, and IDEs",
+  "title": ".gitignore Generator for Node.js, Python, Rust and Docker",
   "summary": "Combine 30 curated .gitignore templates with deduplication, custom rules, search, and instant download.",
-  "description": "Generate clean .gitignore files locally in your browser from 30 curated templates covering Node.js, TypeScript, Python, Go, Rust, Docker, Terraform, VS Code, JetBrains, macOS, Windows, Linux, and .env secrets. Deduplicate overlapping rules, append custom patterns, and copy or download your .gitignore.",
+  "description": "Generate a .gitignore in your browser from 30 curated templates: Node.js, Python, Rust, Docker, VS Code and .env. Remove duplicate rules and add your own.",
   "keywords": "gitignore generator gitignore template nodejs python rust docker terraform vscode env secrets git",
   "steps": [
     "Choose a quick combo preset or search and toggle any of the 30 curated templates across languages, frameworks, IDEs, operating systems, and secrets.",
