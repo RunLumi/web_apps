@@ -275,6 +275,37 @@ function quoteNginxPattern(value: string): string {
   return /[;{}]/.test(value) ? `"${value.replace(/"/g, '\\"')}"` : value;
 }
 
+// Apache appends the request query to the end of the substitution, so with a fragment it would
+// land after the '#'. Writing %{QUERY_STRING} ahead of the '#' keeps the query where the server can
+// read it. The RewriteCond covers only the rule after it, so the second rule handles requests with
+// no query. With no '?' in the destination, Apache passes the query through even with preserve
+// off, so both settings use these rules. With preserve off and a '?' in the destination, Apache
+// drops the query, so one rule is enough. Without NE, mod_rewrite escapes '#' to %23, and the
+// redirect returns 404.
+function htaccessFragmentRules(
+  pattern: string,
+  status: StatusCode,
+  destination: string,
+  preserveQuery: boolean,
+): string[] {
+  const hash = destination.indexOf('#');
+  const beforeHash = destination.slice(0, hash);
+  const fragment = destination.slice(hash);
+  const flags = `R=${status},L,NE`;
+
+  if (beforeHash.includes('?') && !preserveQuery) {
+    return [`RewriteRule ${pattern} ${destination} [${flags}]`];
+  }
+
+  let separator = '?';
+  if (beforeHash.includes('?')) separator = /[?&]$/.test(beforeHash) ? '' : '&';
+  return [
+    'RewriteCond %{QUERY_STRING} .',
+    `RewriteRule ${pattern} ${beforeHash}${separator}%{QUERY_STRING}${fragment} [${flags}]`,
+    `RewriteRule ${pattern} ${destination} [${flags}]`,
+  ];
+}
+
 function formatHtaccess(rules: RedirectRule[], options: GenerateOptions): string {
   const lines: string[] = ['RewriteEngine On'];
 
@@ -306,10 +337,14 @@ function formatHtaccess(rules: RedirectRule[], options: GenerateOptions): string
       continue;
     }
 
+    if (rule.destination.includes('#')) {
+      const preserve = Boolean(options.preserveQuery);
+      lines.push(...htaccessFragmentRules(pattern, rule.status, rule.destination, preserve));
+      continue;
+    }
+
     const flags = [`R=${rule.status}`, 'L'];
     if (options.preserveQuery) flags.push('QSA');
-    // Without NE, mod_rewrite escapes '#' to %23, and the redirect then returns 404.
-    if (rule.destination.includes('#')) flags.push('NE');
     lines.push(`RewriteRule ${pattern} ${rule.destination} [${flags.join(',')}]`);
   }
 
