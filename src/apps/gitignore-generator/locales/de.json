@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore-Generator für deinen Tech-Stack",
+  "title": ".gitignore-Generator für Node.js, Python, Rust und Docker",
+  "summary": "30 ausgewählte .gitignore-Vorlagen kombinieren, mit Entfernen von Duplikaten, eigenen Regeln, Suche und sofortigem Download.",
+  "description": ".gitignore im Browser aus 30 ausgewählten Vorlagen erstellen: Node.js, Python, Rust, Docker, VS Code und .env. Doppelte Regeln entfernen, eigene ergänzen.",
+  "keywords": "gitignore generator gitignore erstellen gitignore vorlage nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Wähle eine Schnellkombination oder suche und aktiviere beliebige der 30 ausgewählten Vorlagen für Sprachen, Frameworks, IDEs, Betriebssysteme und Secrets.",
+    "Ergänze bei Bedarf projektspezifische Regeln im Feld für eigene Muster und lass das Entfernen von Duplikaten aktiviert, um überlappende Einträge zu streichen und die Abschnittsüberschriften zu behalten.",
+    "Prüfe die Vorschau der erzeugten .gitignore und die Anzahl der Regeln, dann kopiere die Ausgabe in die Zwischenablage oder lade die .gitignore-Datei direkt herunter."
+  ],
+  "example": "Die Auswahl der Kombination Full-Stack-Monorepo (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows und .env / Secrets) fasst 8 Vorlagen mit 101 Rohregeln zusammen. Ist das Entfernen von Duplikaten aktiviert, werden 10 überlappende Einträge (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log und *.pid) entfernt, während die Abschnittsüberschriften erhalten bleiben. Es ergeben sich 91 eindeutige Regeln in 106 Zeilen, und !.env.example steht direkt nach .env.*, sodass .env.example in der Versionsverwaltung bleibt.",
+  "faqs": [
+    {
+      "q": "Eine Datei steht in der .gitignore, aber Git verfolgt sie weiterhin. Wie behebe ich das?",
+      "a": "Ein neues Muster in der .gitignore wirkt nur auf nicht verfolgte Dateien. Um eine bereits committete Datei nicht mehr zu verfolgen und sie auf der Festplatte zu behalten, führe `git rm --cached pfad/zur/datei` aus (oder `git rm -r --cached pfad/zum/ordner` für einen Ordner) und committe die Änderung. Künftige Bearbeitungen dieser Datei werden ignoriert."
+    },
+    {
+      "q": "Warum sollte ich .env-Dateien ignorieren, aber .env.example committen?",
+      "a": "Echte .env-Dateien enthalten oft API-Schlüssel, Datenbank-URLs und private Tokens, die niemals in die Git-Historie gelangen dürfen. Eine bereinigte .env.example mit Platzhalterwerten zu committen, dokumentiert alle benötigten Variablen für Teammitglieder und CI-Pipelines. Dieser Generator setzt !.env.example, !.env.sample und !.env.template direkt nach .env.*, damit deine Beispieldateien weiterhin verfolgt werden."
+    },
+    {
+      "q": "Was gehört in eine globale .gitignore und was in die .gitignore des Repositorys?",
+      "a": "Projektspezifische Build-Artefakte, Abhängigkeitsordner und gemeinsame Framework-Ausgaben (wie node_modules/, dist/, __pycache__/ und target/) gehören in die .gitignore des Repositorys, damit alle Mitwirkenden dieselben Regeln nutzen. Persönliche Editor-Dateien oder Betriebssystem-Ballast (wie .DS_Store, Thumbs.db oder Vim-Swap-Dateien) gehören in eine globale Ignore-Datei, die mit `git config --global core.excludesfile ~/.gitignore_global` eingerichtet wird."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Stacks durchsuchen",
+    "searchPlaceholder": "Node, Python, VS Code, Docker …",
+    "presetsHeading": "Schnellkombinationen",
+    "presetJsTsWeb": "JS/TS-Web-App",
+    "presetPythonDataApi": "Python für Daten/API",
+    "presetRustCli": "Rust-CLI",
+    "presetFullstackMonorepo": "Full-Stack-Monorepo",
+    "templatesHeading": "Stack-Vorlagen",
+    "selectDefault": "Standardauswahl wiederherstellen",
+    "clearAll": "Alle abwählen",
+    "noSearchMatches": "Keine Vorlage passt zu deiner Suche.",
+    "groupLanguages": "Sprachen und Laufzeitumgebungen",
+    "groupFrameworks": "Frameworks und Build",
+    "groupIdes": "IDEs und Editoren",
+    "groupOs": "Betriebssysteme und Secrets",
+    "customRulesLabel": "Eigene Muster (eines pro Zeile)",
+    "customRulesPlaceholder": "# Projektspezifische Ausschlüsse\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Unterstützt #-Kommentare, abschließendes / für Verzeichnisse und ! zum erneuten Einschließen von Dateien.",
+    "deduplicateLabel": "Überlappende Regeln entfernen",
+    "outputHeading": "Erzeugte .gitignore",
+    "previewLabel": "Vorschau der .gitignore",
+    "statTemplates": "Vorlagen",
+    "statRules": "Regeln",
+    "statDuplicates": "Entfernte Duplikate",
+    "statLines": "Zeilen",
+    "selectedHeading": "Ausgewählt",
+    "noSelected": "Keine",
+    "emptyState": "Wähle eine oder mehrere Stack-Vorlagen aus oder ergänze eigene Muster, um deine .gitignore-Datei zu erzeugen.",
+    "errorCustomTooLong": "Die eigenen Muster überschreiten das Limit von 4.000 Zeichen.",
+    "errorTooManyTemplates": "Du kannst bis zu 30 Vorlagen gleichzeitig auswählen."
+  }
+}

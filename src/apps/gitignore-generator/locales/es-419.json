@@ -1,0 +1,59 @@
+{
+  "name": "Generador de archivos .gitignore por tecnología",
+  "title": "Generador de .gitignore para Node.js, Python, Rust y Docker",
+  "summary": "Combina 30 plantillas .gitignore seleccionadas, con eliminación de duplicados, reglas propias, búsqueda y descarga al instante.",
+  "description": "Crea un .gitignore en tu navegador con 30 plantillas seleccionadas: Node.js, Python, Rust, Docker, VS Code y .env. Quita reglas repetidas y agrega otras.",
+  "keywords": "generador gitignore crear archivo gitignore plantilla nodejs python rust docker terraform vscode env secretos git",
+  "steps": [
+    "Elige una combinación rápida o busca y activa cualquiera de las 30 plantillas seleccionadas de lenguajes, frameworks, IDE, sistemas operativos y secretos.",
+    "Si quieres, agrega reglas propias de tu proyecto en el cuadro de patrones personalizados y deja activada la eliminación de duplicados para quitar entradas repetidas sin perder los encabezados de sección.",
+    "Revisa la vista previa del .gitignore generado y el conteo de reglas, y luego copia el resultado al portapapeles o descarga directamente el archivo .gitignore."
+  ],
+  "example": "Al seleccionar la combinación Monorepo full stack (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows y .env / Secrets) se juntan 8 plantillas y 101 reglas sin procesar. Con la eliminación de duplicados activada, se quitan 10 entradas repetidas (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log y *.pid) y se conservan los encabezados de sección, lo que da 91 reglas únicas en 106 líneas y mantiene .env.example bajo control de versiones al colocar !.env.example justo después de .env.*.",
+  "faqs": [
+    {
+      "q": "Un archivo está en .gitignore, pero Git lo sigue rastreando. ¿Cómo lo soluciono?",
+      "a": "Agregar un patrón a .gitignore solo afecta a los archivos sin seguimiento. Para dejar de rastrear un archivo que ya estaba en un commit y conservarlo en tu disco, ejecuta `git rm --cached ruta/al/archivo` (o `git rm -r --cached ruta/a/la/carpeta` para una carpeta) y luego haz commit del cambio. Las ediciones futuras de ese archivo se ignorarán."
+    },
+    {
+      "q": "¿Por qué ignorar los archivos .env y a la vez subir .env.example al repositorio?",
+      "a": "Los archivos .env reales suelen contener claves de API, URL de bases de datos y tokens privados que nunca deben entrar en el historial de Git. Hacer commit de un .env.example depurado, con valores de ejemplo, documenta todas las variables necesarias para tu equipo y los pipelines de CI. Este generador coloca !.env.example, !.env.sample y !.env.template justo después de .env.* para que tus archivos de ejemplo sigan bajo seguimiento."
+    },
+    {
+      "q": "¿Qué debe ir en un .gitignore global y qué en el .gitignore del repositorio?",
+      "a": "Pon en el .gitignore del repositorio los artefactos de compilación del proyecto, las carpetas de dependencias y las salidas compartidas de los frameworks (como node_modules/, dist/, __pycache__/ y target/) para que todos los colaboradores compartan las mismas reglas. Pon los archivos personales del editor o el ruido del sistema operativo (como .DS_Store, Thumbs.db o los archivos swap de Vim) en un archivo de exclusión global configurado con `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Buscar tecnologías",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Combinaciones rápidas",
+    "presetJsTsWeb": "App web JS/TS",
+    "presetPythonDataApi": "Python para datos/API",
+    "presetRustCli": "CLI en Rust",
+    "presetFullstackMonorepo": "Monorepo full stack",
+    "templatesHeading": "Plantillas por tecnología",
+    "selectDefault": "Restablecer valores predeterminados",
+    "clearAll": "Borrar todo",
+    "noSearchMatches": "Ninguna plantilla coincide con tu búsqueda.",
+    "groupLanguages": "Lenguajes y entornos de ejecución",
+    "groupFrameworks": "Frameworks y compilación",
+    "groupIdes": "IDE y editores",
+    "groupOs": "Sistemas operativos y secretos",
+    "customRulesLabel": "Patrones personalizados (uno por línea)",
+    "customRulesPlaceholder": "# Exclusiones propias del proyecto\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Admite comentarios con #, / al final para carpetas y ! para volver a incluir archivos.",
+    "deduplicateLabel": "Eliminar reglas duplicadas",
+    "outputHeading": ".gitignore generado",
+    "previewLabel": "Vista previa de .gitignore",
+    "statTemplates": "Plantillas",
+    "statRules": "Reglas",
+    "statDuplicates": "Duplicados eliminados",
+    "statLines": "Líneas",
+    "selectedHeading": "Seleccionadas",
+    "noSelected": "Ninguna",
+    "emptyState": "Selecciona una o más plantillas o agrega patrones personalizados para generar tu archivo .gitignore.",
+    "errorCustomTooLong": "Los patrones personalizados superan el límite de 4,000 caracteres.",
+    "errorTooManyTemplates": "Puedes seleccionar hasta 30 plantillas a la vez."
+  }
+}

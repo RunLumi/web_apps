@@ -376,6 +376,19 @@ function simulateScenario(
   };
 }
 
+/** Share of the capital the losing strategy must still hold before its relative gap is shown. */
+export const MIN_RELATIVE_GAP_SHARE = 0.01;
+
+/**
+ * "Wins by X%" divides the difference by the losing strategy's final value. On an extreme path
+ * (for example -90% a year for 50 years, a 600-month split and 25% cash yield) that value falls
+ * to almost nothing and the percentage runs past 10^50. Once the losing strategy keeps less than
+ * 1% of the capital, the app shows only the currency difference.
+ */
+export function relativeGapIsMeaningful(summary: ScenarioSummary, totalCapital: number): boolean {
+  return Math.min(summary.lumpSumFinal, summary.dcaFinal) >= totalCapital * MIN_RELATIVE_GAP_SHARE;
+}
+
 export function validateDcaInput(input: DcaInput): DcaValidationResult<DcaInput> {
   if (
     !Number.isFinite(input.totalCapital) ||

@@ -6,10 +6,22 @@ import {
   PRESETS,
   SAMPLE_SRT,
   analyzeSubtitles,
+  countDisplayedChars,
   escapeCsvField,
   parseSubtitles,
   stripSubtitleTags,
 } from '../src/apps/subtitle-cps-checker/cps.ts';
+
+test('counts a combining accent or an emoji modifier as part of one displayed character', () => {
+  assert.equal(countDisplayedChars('cafe\u0301'), 4); // "café" typed as e + combining acute accent
+  assert.equal(countDisplayedChars('👍🏽'), 1); // thumbs-up with a skin-tone modifier
+  assert.equal(countDisplayedChars('ab 1'), 4);
+  assert.equal(countDisplayedChars(''), 0);
+  const cue = '1\n00:00:00,000 --> 00:00:02,000\ncafe\u0301 👍🏽\n';
+  const res = analyzeSubtitles(cue, PRESETS.netflix);
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(res.cues[0].charCount, 6); // "café" (4) + space (1) + thumbs-up (1)
+});
 
 test('default sample SRT matches worked example under Netflix preset', () => {
   const res = analyzeSubtitles(SAMPLE_SRT, PRESETS.netflix);

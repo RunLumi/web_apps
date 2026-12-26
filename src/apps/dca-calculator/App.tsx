@@ -7,6 +7,7 @@ import {
   buildYearTicks,
   DEFAULT_INPUT,
   LIMITS,
+  relativeGapIsMeaningful,
   SCENARIOS,
   simulateDcaVsLumpSum,
   type DcaInput,
@@ -476,8 +477,11 @@ export default function App({ lang, ui, common }: AppProps) {
                     <>
                       {' '}
                       <span dir="ltr">
-                        ({formatMoney(Math.abs(sim.data.active.difference))},{' '}
-                        {formatPct(Math.abs(sim.data.active.differencePct))})
+                        ({formatMoney(Math.abs(sim.data.active.difference))}
+                        {relativeGapIsMeaningful(sim.data.active, sim.data.input.totalCapital) && (
+                          <>, {formatPct(Math.abs(sim.data.active.differencePct))}</>
+                        )}
+                        )
                       </span>
                     </>
                   )}

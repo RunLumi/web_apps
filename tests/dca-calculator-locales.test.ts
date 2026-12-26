@@ -43,7 +43,22 @@ function packProblems(id: string, en: unknown, pack: unknown): string[] {
 }
 
 test('every dca-calculator pack matches en.json and fits the search result limits', () => {
-  for (const id of ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'])
+  for (const id of [
+    'en',
+    'vi',
+    'es-419',
+    'es-es',
+    'de',
+    'ja',
+    'fr',
+    'pt-br',
+    'pt-pt',
+    'it',
+    'nl',
+    'ko',
+    'zh-hans',
+    'zh-hant',
+  ])
     assert.ok(packs.has(id), id);
   for (const [id, pack] of packs) assert.deepEqual(packProblems(id, packs.get('en'), pack), [], id);
 });

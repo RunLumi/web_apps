@@ -20,6 +20,10 @@ const SAME_AS_ENGLISH: Record<string, string[]> = {
   'pt-br': ['KB'],
   'pt-pt': ['KB'],
   vi: ['KB', 'alpha'],
+  nl: ['KB'],
+  ko: ['KB'],
+  'zh-hans': ['KB'],
+  'zh-hant': ['KB'],
 };
 
 function leaves(value: unknown, path = '', out = new Map<string, string>()): Map<string, string> {
@@ -34,7 +38,22 @@ function leaves(value: unknown, path = '', out = new Map<string, string>()): Map
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join(',');
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {
-  for (const id of ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'])
+  for (const id of [
+    'en',
+    'vi',
+    'es-419',
+    'es-es',
+    'de',
+    'ja',
+    'fr',
+    'pt-br',
+    'pt-pt',
+    'it',
+    'nl',
+    'ko',
+    'zh-hans',
+    'zh-hant',
+  ])
     assert.ok(packs.has(id), id);
   const source = leaves(packs.get('en'));
   for (const [id, pack] of packs) {

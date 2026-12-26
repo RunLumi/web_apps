@@ -1,0 +1,71 @@
+{
+  "name": "SVG 색상 변경기",
+  "title": "SVG 색상 변경 · 팔레트 일괄 바꾸기 온라인 도구",
+  "summary": "SVG의 HEX, rgb(), 색 이름 색상을 찾아 서로 바꾸거나 currentColor, 그레이스케일, 반전 색상으로 브라우저에서 변환합니다.",
+  "description": "500 KB 이하의 SVG를 열거나 붙여넣어 fill, stroke, 그라데이션 색상을 하나씩 바꾸고, 두 색을 맞바꾸거나 currentColor, 그레이스케일, 반전을 적용하세요.",
+  "keywords": "svg 색상 변경 svg 색 바꾸기 온라인 svg 색상 일괄 변경 svg currentcolor 변환 svg 흑백 변환 svg 색상 반전",
+  "steps": [
+    "로컬 .svg 파일을 열거나 SVG 코드(최대 500 KB)를 편집기에 붙여넣으면 fill, stroke, stop-color, 인라인 스타일의 색상을 검색합니다.",
+    "색상 선택기나 HEX 입력란으로 색상을 하나씩 조정하고, 두 색을 맞바꾸거나 currentColor로 변환, 그레이스케일, 반전 같은 일괄 작업을 실행합니다.",
+    "실시간 변경 전후 미리보기를 비교한 다음, 색을 바꾼 SVG 코드를 복사하거나 수정된 .svg 파일을 다운로드합니다."
+  ],
+  "example": "내장된 4색 배지 샘플(총 8회 등장: #06b6d4 × 2, #4f46e5 × 2, #f59e0b × 2, #ffffff × 2)에서 그레이스케일을 실행하면 Rec. 709 휘도를 기준으로 #939393, #535353, #a6a6a6, #ffffff로 변환되고(교체된 항목 6개, 바뀐 색상 3개), 반전을 실행하면 #f9492b, #b0b91a, #0a61f4, #000000으로 바뀝니다(교체된 항목 8개, 바뀐 색상 4개). 도형 속성, viewBox, url(#badge-grad) 같은 그라데이션 참조, fill=\"none\"은 그대로 유지됩니다.",
+  "faqs": [
+    {
+      "q": "아이콘의 fill과 stroke를 currentColor로 변환하면 어떤 점이 좋나요?",
+      "a": "하드코딩된 색상을 currentColor로 바꾸면 인라인 SVG가 주변 CSS 글자색을 자동으로 물려받습니다. 따라서 여러 색상 버전을 내보내지 않아도 아이콘 파일 하나가 라이트 모드, 다크 모드, 호버 상태, 버튼 테마에 자연스럽게 맞춰집니다."
+    },
+    {
+      "q": "신뢰할 수 없는 SVG 파일을 여기에 붙여넣거나 열어도 안전한가요?",
+      "a": "SVG는 브라우저 안에서 읽히고 색이 바뀌며, 전송되거나 저장되거나 페이지 주소에 추가되지 않습니다. 원본 SVG를 페이지 DOM에 삽입하지 않고, 변경 전후 미리보기는 script 태그, foreignObject 블록, 인라인 이벤트 핸들러, javascript: 링크를 방어적으로 제거한 뒤 분리된 <img> Blob URL로 렌더링합니다."
+    },
+    {
+      "q": "색상을 바꾸면 그라데이션, 투명도, SVG ID가 깨질 수 있나요?",
+      "a": "아니요. 스캐너는 색상이 들어가는 속성(fill, stroke, stop-color 등)과 인라인 스타일 선언 안의 색상 값만 수정합니다. url(#badge-grad) 같은 그라데이션 URL, none, transparent, ID, 패스, transform은 그대로 유지되며, 불투명한 HEX 색상으로 교체해도 #rrggbbaa나 rgba() 색상의 기존 알파 채널은 자동으로 보존됩니다."
+    }
+  ],
+  "ui": {
+    "inputHeading": "SVG 원본",
+    "uploadLabel": ".svg 파일 열기",
+    "uploadHint": "최대 500 KB · 브라우저에서 로컬 처리",
+    "loadSample": "샘플 불러오기",
+    "clearInput": "지우기",
+    "svgLabel": "SVG 코드",
+    "svgPlaceholder": "<svg>...</svg> 코드를 여기에 붙여넣으세요",
+    "quickActionsHeading": "일괄 작업",
+    "actionCurrentColor": "currentColor로 변환",
+    "actionGrayscale": "그레이스케일",
+    "actionInvert": "반전",
+    "actionResetColors": "색상 초기화",
+    "swapHeading": "두 색상 맞바꾸기",
+    "swapFromLabel": "색상 A",
+    "swapToLabel": "색상 B",
+    "swapButton": "색상 맞바꾸기",
+    "paletteHeading": "감지된 색상",
+    "colOriginal": "원본",
+    "colCount": "개수",
+    "colReplacement": "바꿀 색상",
+    "colActions": "초기화",
+    "colorPickerLabel": "바꿀 색상 선택:",
+    "colorHexLabel": "바꿀 HEX 값 또는 currentColor:",
+    "colorHexPlaceholder": "#rrggbb 또는 currentColor",
+    "resetRow": "되돌리기",
+    "hasAlphaTag": "알파",
+    "noColorsMessage": "바꿀 수 있는 HEX, rgb(), 색 이름 색상을 찾지 못했습니다.",
+    "previewBefore": "원본 미리보기",
+    "previewAfter": "변경 후 미리보기",
+    "previewEmpty": "올바른 SVG를 입력하면 미리보기가 표시됩니다.",
+    "statsColors": "고유 색상",
+    "statsOccurrences": "색상 사용 횟수",
+    "statsReplaced": "교체된 항목",
+    "outputHeading": "색을 바꾼 SVG 결과",
+    "copySvg": "SVG 복사",
+    "errorEmpty": "시작하려면 SVG 코드를 붙여넣거나 .svg 파일을 여세요.",
+    "errorTooLarge": "SVG가 500 KB 제한을 초과합니다. 먼저 최적화하거나 내장된 래스터 이미지를 제거해 보세요.",
+    "errorInvalidSvg": "입력에는 올바른 <svg> 요소가 있어야 합니다.",
+    "errorFileType": ".svg 파일을 선택하세요.",
+    "errorColorValue": "올바른 HEX 색상(#rgb, #rrggbb, #rrggbbaa), rgb(), 색 이름 또는 currentColor를 사용하세요.",
+    "errorSameSwap": "맞바꿀 서로 다른 두 색상을 선택하세요.",
+    "unitKb": "KB"
+  }
+}

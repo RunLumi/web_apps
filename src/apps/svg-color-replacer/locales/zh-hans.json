@@ -1,0 +1,71 @@
+{
+  "name": "SVG 颜色替换工具",
+  "title": "SVG 改颜色：在线批量替换配色工具",
+  "summary": "找出 SVG 中的十六进制、rgb() 和命名颜色，互换它们，或在浏览器中转换为 currentColor、灰度或反色。",
+  "description": "打开或粘贴不超过 500 KB 的 SVG，逐个修改 fill、stroke 和渐变颜色，互换两种颜色，或一键应用 currentColor、灰度、反色。",
+  "keywords": "svg改颜色 svg颜色替换 在线修改svg颜色 svg批量换色 svg转currentcolor svg灰度 svg反色",
+  "steps": [
+    "打开本地 .svg 文件，或将 SVG 代码（最多 500 KB）粘贴到编辑框，工具会扫描 fill、stroke、stop-color 和内联样式中的颜色。",
+    "用取色器或十六进制输入框逐个调整色块，互换两种颜色，或执行批量操作，如“转为 currentColor”、“灰度”或“反色”。",
+    "对比修改前后的实时预览，然后复制换色后的 SVG 代码，或下载更新后的 .svg 文件。"
+  ],
+  "example": "在内置的 4 色徽章示例中（共出现 8 次：#06b6d4 × 2、#4f46e5 × 2、#f59e0b × 2、#ffffff × 2），执行灰度会按 Rec. 709 亮度将它们转换为 #939393、#535353、#a6a6a6 和 #ffffff（替换 6 处，改变 3 种颜色），而反色会将它们映射为 #f9492b、#b0b91a、#0a61f4 和 #000000（替换 8 处，改变 4 种颜色）。几何属性、viewBox、url(#badge-grad) 等渐变引用以及 fill=\"none\" 保持不变。",
+  "faqs": [
+    {
+      "q": "为什么要把图标的 fill 和 stroke 转成 currentColor？",
+      "a": "用 currentColor 替换写死的颜色后，内联 SVG 会自动继承周围的 CSS 文字颜色。这样一个图标文件就能轻松适配浅色模式、深色模式、悬停状态和按钮主题，无需导出多个颜色版本。"
+    },
+    {
+      "q": "在这里粘贴或打开来源不可信的 SVG 文件安全吗？",
+      "a": "SVG 在你的浏览器中读取和换色，绝不会被发送、保存或添加到页面地址中。工具不会把原始 SVG 注入页面 DOM，修改前后的预览通过隔离的 <img> Blob URL 渲染，并出于防护目的移除 script 标签、foreignObject 区块、内联事件处理器和 javascript: 链接。"
+    },
+    {
+      "q": "替换颜色会破坏渐变、透明度或 SVG ID 吗？",
+      "a": "不会。扫描器只编辑带颜色的属性（如 fill、stroke 和 stop-color）以及内联样式声明中的颜色值。url(#badge-grad) 等渐变 URL、none、transparent、ID、路径和变换都保持原样；当你选用不透明的十六进制颜色替换时，#rrggbbaa 或 rgba() 颜色原有的 alpha 通道会自动保留。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "SVG 源码",
+    "uploadLabel": "打开 .svg 文件",
+    "uploadHint": "最大 500 KB · 在浏览器本地处理",
+    "loadSample": "载入示例",
+    "clearInput": "清空",
+    "svgLabel": "SVG 代码",
+    "svgPlaceholder": "在此粘贴 <svg>...</svg> 代码",
+    "quickActionsHeading": "批量操作",
+    "actionCurrentColor": "转为 currentColor",
+    "actionGrayscale": "灰度",
+    "actionInvert": "反色",
+    "actionResetColors": "重置颜色",
+    "swapHeading": "互换两种颜色",
+    "swapFromLabel": "颜色 A",
+    "swapToLabel": "颜色 B",
+    "swapButton": "互换颜色",
+    "paletteHeading": "检测到的颜色",
+    "colOriginal": "原颜色",
+    "colCount": "次数",
+    "colReplacement": "替换为",
+    "colActions": "重置",
+    "colorPickerLabel": "选取替换颜色：",
+    "colorHexLabel": "替换用的十六进制值或 currentColor：",
+    "colorHexPlaceholder": "#rrggbb 或 currentColor",
+    "resetRow": "还原",
+    "hasAlphaTag": "透明度",
+    "noColorsMessage": "未找到可替换的十六进制、rgb() 或命名颜色。",
+    "previewBefore": "原图预览",
+    "previewAfter": "换色后预览",
+    "previewEmpty": "输入有效的 SVG 即可预览。",
+    "statsColors": "不同颜色数",
+    "statsOccurrences": "颜色出现次数",
+    "statsReplaced": "已替换处数",
+    "outputHeading": "换色后的 SVG 输出",
+    "copySvg": "复制 SVG",
+    "errorEmpty": "粘贴 SVG 代码或打开 .svg 文件即可开始。",
+    "errorTooLarge": "SVG 超过 500 KB 限制。请先尝试优化，或移除内嵌的位图。",
+    "errorInvalidSvg": "输入内容必须包含有效的 <svg> 元素。",
+    "errorFileType": "请选择 .svg 文件。",
+    "errorColorValue": "请使用有效的十六进制颜色（#rgb、#rrggbb、#rrggbbaa）、rgb()、颜色名称或 currentColor。",
+    "errorSameSwap": "请选择两种不同的颜色进行互换。",
+    "unitKb": "KB"
+  }
+}
