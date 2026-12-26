@@ -1,0 +1,79 @@
+{
+  "name": "Calculateur de masse molaire",
+  "title": "Calcul de masse molaire en ligne (118 éléments)",
+  "summary": "Calculez la masse molaire (g/mol), la formule empirique, le nombre d’atomes, le pourcentage massique de chaque élément et les conversions grammes-moles à partir des masses atomiques standard de l’IUPAC pour les 118 éléments.",
+  "description": "Calculez gratuitement la masse molaire d’une formule avec parenthèses et hydrates, comme CuSO4·5H2O. % massique, export CSV, conversion grammes ↔ moles.",
+  "keywords": "calcul masse molaire calculateur masse molaire masse moléculaire formule brute formule empirique pourcentage massique grammes en moles stœchiométrie hydrate tableau périodique",
+  "steps": [
+    "Saisissez une formule chimique (par exemple H2O, Ca(OH)2, Fe4[Fe(CN)6]3 ou CuSO4·5H2O) ou cliquez sur l’un des composés proposés pour le charger immédiatement.",
+    "Consultez la masse molaire en g/mol, la formule empirique réduite, le nombre total d’atomes et le tableau des pourcentages massiques par élément.",
+    "Convertissez des grammes en moles et inversement avec le convertisseur stœchiométrique intégré, puis copiez le résumé ou téléchargez le détail au format CSV."
+  ],
+  "example": "Pour l’eau (H2O)\u00a0: 2 × 1,008 (H) + 1 × 15,999 (O) = 18,015 g/mol (11,19\u00a0% H, 88,81\u00a0% O, 3 atomes, formule empirique H2O). Pour le glucose (C6H12O6)\u00a0: 6 × 12,011 (C) + 12 × 1,008 (H) + 6 × 15,999 (O) = 180,156 g/mol (40,00\u00a0% C, 6,71\u00a0% H, 53,28\u00a0% O, 24 atomes), qui se réduit avec le PGCD(6, 12, 6) = 6 à la formule empirique CH2O.",
+  "faqs": [
+    {
+      "q": "Comment saisir les hydrates et les parenthèses imbriquées\u00a0?",
+      "a": "Utilisez des parenthèses (), des crochets [] ou des accolades {} pour les groupes imbriqués, comme Al2(SO4)3 et Fe4[Fe(CN)6]3. Pour les hydrates, séparez les molécules d’eau par un point médian (·), un point (.), une puce (•) ou un astérisque (*), par exemple CuSO4·5H2O, CuSO4.5H2O ou CuSO4*5H2O. Les indices Unicode copiés-collés (comme H₂O) sont aussi acceptés."
+    },
+    {
+      "q": "Quelles masses atomiques ce calculateur utilise-t-il\u00a0?",
+      "a": "Tous les calculs utilisent les masses atomiques standard abrégées de l’IUPAC/CIAAW (g/mol) pour les éléments 1 à 118, par exemple H = 1,008, C = 12,011, N = 14,007, O = 15,999, Na = 22,990, S = 32,06, Cl = 35,45 et Cu = 63,546. Les éléments radioactifs sans masse atomique standard utilisent le nombre de masse de leur isotope à la plus longue demi-vie."
+    },
+    {
+      "q": "Quelle est la différence entre formule brute et formule empirique\u00a0?",
+      "a": "La formule brute (moléculaire) indique le nombre réel d’atomes de chaque élément dans la molécule (C6H12O6 pour le glucose), tandis que la formule empirique divise tous les indices par leur plus grand commun diviseur pour donner le rapport entier le plus simple (CH2O pour le glucose). La formule empirique est écrite selon le système de Hill (C, puis H, puis l’ordre alphabétique)."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Saisie de la formule",
+    "formulaLabel": "Formule chimique",
+    "formulaPlaceholder": "p. ex. H2O, Ca(OH)2, CuSO4·5H2O",
+    "formulaHint": "Accepte (), [], {}, les coefficients en tête, les indices Unicode et les points d’hydratation (· . *).",
+    "presetsLabel": "Composés courants",
+    "presetWater": "Eau (H2O)",
+    "presetGlucose": "Glucose (C6H12O6)",
+    "presetNacl": "Sel de table (NaCl)",
+    "presetCalciumHydroxide": "Hydroxyde de calcium (Ca(OH)2)",
+    "presetCopperSulfate": "Sulfate de cuivre pentahydraté (CuSO4·5H2O)",
+    "presetSulfuricAcid": "Acide sulfurique (H2SO4)",
+    "presetCaffeine": "Caféine (C8H10N4O2)",
+    "converterHeading": "Conversion grammes ↔ moles",
+    "gramsLabel": "Masse (g)",
+    "molesLabel": "Quantité de matière (mol)",
+    "converterHint": "Modifiez l’une des deux valeurs pour convertir aussitôt avec la masse molaire actuelle.",
+    "converterError": "Saisissez un nombre positif ou nul valide pour convertir entre grammes et moles.",
+    "resetDefaults": "Réinitialiser",
+    "resultsHeading": "Masse molaire et composition",
+    "molarMassLabel": "Masse molaire",
+    "unitGPerMol": "g/mol",
+    "unitGrams": "g",
+    "unitMoles": "mol",
+    "unitPercent": "\u00a0%",
+    "empiricalLabel": "Formule empirique",
+    "totalAtomsLabel": "Nombre total d’atomes",
+    "formulaNormalizedLabel": "Formule interprétée",
+    "elementCountLabel": "Éléments différents",
+    "breakdownHeading": "Composition élémentaire",
+    "colSymbol": "Symbole",
+    "colElement": "Élément",
+    "colCount": "Nombre",
+    "colAtomicMass": "Masse atomique (g/mol)",
+    "colSubtotal": "Sous-total (g/mol)",
+    "colPercent": "% massique",
+    "summaryTitle": "Résumé de la masse molaire",
+    "copySummaryLabel": "Copier le résumé",
+    "csvFilename": "detail-masse-molaire.csv",
+    "errEmpty": "Saisissez une formule chimique (par exemple H2O ou C6H12O6).",
+    "errTooLong": "La formule est trop longue (maximum {detail} caractères).",
+    "errEmptySegment": "Il manque une formule chimique à côté d’un point d’hydratation ou d’un coefficient.",
+    "errUnknownElement": "Symbole d’élément inconnu\u00a0: {detail}. Vérifiez les majuscules (par exemple, Co et CO sont différents).",
+    "errUnmatchedParen": "Parenthèse, crochet ou accolade sans correspondance ({detail}). Chaque ouverture doit être refermée.",
+    "errMismatchedParen": "Paire de parenthèses ou de crochets incohérente ({detail}). Associez correctement (), [] et {}.",
+    "errEmptyGroup": "Les parenthèses vides ne sont pas autorisées. Ajoutez des éléments dans le groupe.",
+    "errZeroMultiplier": "Les coefficients et les indices doivent valoir au moins 1 (valeur reçue\u00a0: {detail}).",
+    "errInvalidNumber": "Le multiplicateur {detail} est hors de la plage acceptée (de 1 à 10\u00a0000).",
+    "errInvalidCharacter": "Caractère non pris en charge « {detail} » dans la formule. Utilisez des lettres, des chiffres, (), [], {} et des points d’hydratation.",
+    "errMaxDepth": "L’imbrication des parenthèses est trop profonde (maximum 32 niveaux).",
+    "errOverflow": "Le nombre total d’atomes est trop grand pour être calculé de manière fiable."
+  }
+}

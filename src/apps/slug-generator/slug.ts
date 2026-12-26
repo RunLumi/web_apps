@@ -108,10 +108,7 @@ const TRANSLITERATE_MAP: Record<string, string> = {
   ĸ: 'k',
 };
 
-const TRANSLITERATE_PATTERN = new RegExp(
-  `[${Object.keys(TRANSLITERATE_MAP).join('')}]`,
-  'gu',
-);
+const TRANSLITERATE_PATTERN = new RegExp(`[${Object.keys(TRANSLITERATE_MAP).join('')}]`, 'gu');
 
 export const ENGLISH_STOP_WORDS: ReadonlySet<string> = new Set([
   'a',
@@ -186,12 +183,34 @@ export function getUtf8ByteLength(text: string): number {
   return textEncoder.encode(text).byteLength;
 }
 
+// Accents (combining diacritical marks) are removed from every letter, as before.
+const ACCENT_MARK = /[\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE20-\uFE2F]/u;
+const LATIN_GREEK_CYRILLIC_LETTER = /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]/u;
+const VARIATION_SELECTOR = /\p{Variation_Selector}/u;
+// Japanese voiced and semi-voiced marks (U+3099, U+309A) belong to their kana, so they always stay.
+const KANA_VOICING_MARK = /[\u3099\u309a]/u;
+
+// Other combining marks, such as Thai and Indic vowel signs, Arabic harakat and Hebrew points, are
+// part of their letter. They stay on a letter from another script. Marks on Latin, Greek and
+// Cyrillic letters are removed as before, which leaves Cyrillic folding unchanged.
+function keepsMark(base: string, mark: string): boolean {
+  if (KANA_VOICING_MARK.test(mark)) return true;
+  if (ACCENT_MARK.test(mark) || VARIATION_SELECTOR.test(mark)) return false;
+  return /\p{L}/u.test(base) && !LATIN_GREEK_CYRILLIC_LETTER.test(base);
+}
+
+// Keeps the marks of a run that belong to its base. At the start of the text the base is empty.
+function keepMarksOfBase(_run: string, base: string, marks: string): string {
+  const kept = Array.from(marks).filter((mark) => keepsMark(base, mark));
+  return base + kept.join('');
+}
+
 export function transliterateText(text: string): string {
+  // A run of marks belongs to the code point before it.
   return text
     .replace(TRANSLITERATE_PATTERN, (char) => TRANSLITERATE_MAP[char] ?? char)
     .normalize('NFD')
-    // Japanese voiced and semi-voiced marks (U+3099, U+309A) belong to their kana, so they stay.
-    .replace(/(?![\u3099\u309a])\p{M}/gu, '')
+    .replace(/(\P{M}?)(\p{M}+)/gu, keepMarksOfBase)
     .normalize('NFC');
 }
 
@@ -259,9 +278,11 @@ export function slugifyLine(raw: string, options: Partial<SlugOptions> = {}): st
   }
 
   const tokens = value
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    // Combining marks stay inside their word. A mark left with no letter before it is dropped.
+    .replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ')
     .trim()
     .split(/\s+/u)
+    .map((token) => token.replace(/^\p{M}+/u, ''))
     .filter(Boolean);
 
   const filtered = opts.removeStopWords
@@ -338,10 +359,7 @@ function applyDeduplication(
   }
 }
 
-export function generateSlugs(
-  input: string,
-  options: Partial<SlugOptions> = {},
-): SlugGenerateResult {
+export function generateSlugs(input: string, options: Partial<SlugOptions> = {}): SlugGenerateResult {
   if (input.length > MAX_INPUT_BYTES || getUtf8ByteLength(input) > MAX_INPUT_BYTES) {
     return { ok: false, error: 'INPUT_TOO_LARGE' };
   }
@@ -402,8 +420,7 @@ export function generateSlugs(
   const csvRows = [
     'original,slug,length',
     ...entries.map(
-      (entry) =>
-        `${escapeCsvField(entry.original)},${escapeCsvField(entry.fullSlug)},${entry.length}`,
+      (entry) => `${escapeCsvField(entry.original)},${escapeCsvField(entry.fullSlug)},${entry.length}`,
     ),
   ];
   const csv = csvRows.join('\n');

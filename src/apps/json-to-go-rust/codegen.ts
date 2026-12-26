@@ -387,6 +387,44 @@ function escapeRustString(value: string): string {
     .replace(/\t/g, '\\t');
 }
 
+// encoding/json reads a field's name from the text of its tag before the first comma, and it
+// uses that name only when every character is a letter or digit (Unicode L or Nd), a space, or
+// one of the punctuation marks below. Any other name is ignored, and the field silently maps to
+// its Go name instead of the key. The tag is also written inside a backtick raw string, which
+// cannot hold a backtick.
+const GO_JSON_TAG_PUNCTUATION = '!#$%&()*+-./:;<=>?@[]^_{|}~ ';
+const LETTER_OR_DIGIT = /^[\p{L}\p{Nd}]$/u;
+
+// Returns why a Go json tag cannot name this JSON key, or null when it can.
+function goJsonTagProblem(key: string): string | null {
+  if (key === '') return 'is empty, and a Go json tag cannot name an empty key';
+  if (key.includes(',')) return 'contains a comma, which ends the name in a Go json tag';
+  for (const ch of key) {
+    if (!GO_JSON_TAG_PUNCTUATION.includes(ch) && !LETTER_OR_DIGIT.test(ch)) {
+      return 'has characters that a Go json tag cannot hold';
+    }
+  }
+  return null;
+}
+
+// Writes a JSON key as a double-quoted Go comment. Control and invisible characters are escaped,
+// so the comment stays readable and cannot break the source file.
+function quoteForGoComment(key: string): string {
+  return JSON.stringify(key).replace(/[\p{C}\p{Zl}\p{Zp}]/gu, (ch) => {
+    const cp = ch.codePointAt(0) ?? 0;
+    const hex = cp.toString(16).toUpperCase();
+    return cp > 0xffff ? `\\U${hex.padStart(8, '0')}` : `\\u${hex.padStart(4, '0')}`;
+  });
+}
+
+// One Go struct field line. `note` is a comment line written above the field, or null.
+type GoFieldRow = { fieldName: string; typeStr: string; tag: string; note: string | null };
+
+// Only an inline struct or array of structs makes a type span lines; such a field has no type column.
+function isMultiLine(typeStr: string): boolean {
+  return typeStr.includes('\n');
+}
+
 function isPlainObject(value: JsonValue): value is JsonObject {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -644,7 +682,7 @@ function renderGo(
       return '{}';
     }
     const usedNames = new Set<string>();
-    const rows = fields.map((field) => {
+    const rows = fields.map((field): GoFieldRow => {
       stats.fieldCount++;
       if (field.nullable) stats.nullableCount++;
       if (field.optional) stats.optionalCount++;
@@ -658,20 +696,52 @@ function renderGo(
         typeStr = `*${typeStr}`;
       }
 
+      // A tag that cannot name the key would change the mapping without any error, so the field
+      // is left unmapped and its comment says why.
+      const problem = goJsonTagProblem(field.key);
+      if (problem !== null) {
+        return {
+          fieldName,
+          typeStr,
+          tag: '`json:"-"`',
+          note: `// Not mapped: JSON key ${quoteForGoComment(field.key)} ${problem}; json:"-" skips this field.`,
+        };
+      }
+
       const tagValue = options.omitEmpty
         ? `${escapeGoString(field.key)},omitempty`
         : // A bare "-" tag means "skip this field"; "-," maps the key named "-".
           escapeGoString(field.key === '-' ? '-,' : field.key);
-      const tag = `\`json:"${tagValue}"\``;
-      return { fieldName, typeStr, tag };
+      return { fieldName, typeStr, tag: `\`json:"${tagValue}"\``, note: null };
     });
 
-    const maxName = Math.max(...rows.map((r) => r.fieldName.length));
-    const maxType = Math.max(...rows.map((r) => r.typeStr.length));
-    const lines = rows.map(
-      (r) =>
-        `${indent}\t${r.fieldName.padEnd(maxName)} ${r.typeStr.padEnd(maxType)} ${r.tag}`,
-    );
+    // gofmt aligns the names and types of consecutive fields, and a comment line ends that alignment.
+    // A field whose type spans lines (an inline struct) has no type column, so its type is not padded,
+    // and the field after it starts a new alignment group: the group ends with that field.
+    const lines: string[] = [];
+    let group: GoFieldRow[] = [];
+    const flushGroup = (): void => {
+      if (group.length === 0) return;
+      const single = group.filter((r) => !isMultiLine(r.typeStr));
+      const maxName = Math.max(...group.map((r) => r.fieldName.length));
+      const maxType = Math.max(0, ...single.map((r) => r.typeStr.length));
+      for (const r of group) {
+        const type = isMultiLine(r.typeStr) ? r.typeStr : r.typeStr.padEnd(maxType);
+        lines.push(`${indent}\t${r.fieldName.padEnd(maxName)} ${type} ${r.tag}`);
+      }
+      group = [];
+    };
+    for (const r of rows) {
+      if (r.note !== null) {
+        flushGroup();
+        lines.push(`${indent}\t${r.note}`);
+      }
+      group.push(r);
+      if (isMultiLine(r.typeStr)) {
+        flushGroup();
+      }
+    }
+    flushGroup();
     return `{\n${lines.join('\n')}\n${indent}}`;
   };
 

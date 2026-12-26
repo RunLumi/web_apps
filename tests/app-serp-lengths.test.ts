@@ -54,6 +54,8 @@ const APPS = [
   'number-to-words',
   'word-counter',
   'slug-generator',
+  'molar-mass-calculator',
+  'pdf-rotator',
 ] as const;
 
 for (const slug of APPS) {

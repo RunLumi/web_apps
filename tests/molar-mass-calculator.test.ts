@@ -10,6 +10,7 @@ import {
   MAX_FORMULA_LENGTH,
   molesToGrams,
 } from '../src/apps/molar-mass-calculator/molar.ts';
+import { csvLayoutFor } from '../src/lib/i18n/format.ts';
 
 function approxEqual(actual: number, expected: number, tolerance = 1e-3): void {
   assert.ok(
@@ -233,6 +234,16 @@ describe('calculateMolarMass error handling', () => {
     assert.equal(deep.ok, false);
     if (!deep.ok) assert.equal(deep.code, 'maxDepth');
   });
+
+  it('accepts the 10,000 multiplier limit and rejects 10,001 (the range the form text states)', () => {
+    const atLimit = calculateMolarMass('H10000');
+    if (!atLimit.ok) assert.fail(atLimit.error);
+    assert.equal(atLimit.totalAtoms, 10000);
+
+    const overLimit = calculateMolarMass('H10001');
+    assert.equal(overLimit.ok, false);
+    if (!overLimit.ok) assert.equal(overLimit.code, 'invalidNumber');
+  });
 });
 
 describe('grams and moles converter', () => {
@@ -272,5 +283,28 @@ describe('CSV export', () => {
     assert.equal(lines[0], 'Symbol,Element,Count,"Atomic mass, g/mol",Subtotal,Mass %');
     assert.equal(lines[1], 'H,Hydrogen,2,1.0080,2.0160,11.19');
     assert.equal(lines[2], 'O,Oxygen,1,15.9990,15.9990,88.81');
+  });
+
+  it('uses semicolons and decimal commas for locales whose spreadsheets expect them', () => {
+    const res = calculateMolarMass('H2O');
+    if (!res.ok) assert.fail(res.error);
+
+    const csv = buildBreakdownCsv(
+      res,
+      {
+        symbol: 'Symbole',
+        element: 'Élément',
+        count: 'Nombre',
+        atomicMass: 'Masse atomique; g/mol',
+        subtotal: 'Sous-total',
+        massPercent: '% massique',
+      },
+      csvLayoutFor('fr'),
+    );
+
+    const lines = csv.split('\n');
+    assert.equal(lines[0], 'Symbole;Élément;Nombre;"Masse atomique; g/mol";Sous-total;% massique');
+    assert.equal(lines[1], 'H;Hydrogen;2;1,0080;2,0160;11,19');
+    assert.equal(lines[2], 'O;Oxygen;1;15,9990;15,9990;88,81');
   });
 });

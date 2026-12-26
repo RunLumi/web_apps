@@ -1,9 +1,9 @@
 {
   "name": "Password Strength & Crack-Time Entropy Estimator",
-  "title": "Password strength checker and crack-time entropy estimator (offline, private)",
+  "title": "Password Strength Checker with Crack-Time Estimate",
   "summary": "Estimate raw and pattern-adjusted password entropy, spot weak patterns, and compare crack times across 4 attack scenarios locally.",
-  "description": "Measure real-world password strength privately in your browser using both charset-pool entropy and pattern penalties (common passwords, leet speech, repeats, sequences, years), with crack-time estimates for online, bcrypt/Argon2, and fast GPU attacks.",
-  "keywords": "password strength checker password entropy calculator crack time estimator bcrypt argon2 sha256 passphrase security offline",
+  "description": "Test how strong a password is: entropy, weak-pattern penalties and crack-time estimates for online, bcrypt/Argon2 and GPU attacks, in your browser.",
+  "keywords": "password strength checker password entropy calculator crack time estimator bcrypt argon2 sha256 passphrase security",
   "steps": [
     "Type a password (or click a labeled pattern demo) into the masked input. Your password is never saved, logged, or sent over the network.",
     "Compare raw charset-pool entropy with the pattern-penalized realistic estimate, strength tier, and detected pattern warnings.",

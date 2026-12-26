@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format.ts';
+
 export type ElementInfo = {
   number: number;
   symbol: string;
@@ -582,14 +584,20 @@ export type CsvHeaders = {
   massPercent: string;
 };
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+function escapeCsvCell(value: string, delimiter: CsvLayout['delimiter']): string {
+  if (value.includes(delimiter) || /["\r\n]/.test(value)) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
 }
 
-export function buildBreakdownCsv(result: MolarSuccess, headers: CsvHeaders): string {
+export function buildBreakdownCsv(
+  result: MolarSuccess,
+  headers: CsvHeaders,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
+  const cell = (value: string) => escapeCsvCell(value, layout.delimiter);
+  const num = (value: number, digits: number) => value.toFixed(digits).replace('.', layout.decimal);
   const lines = [
     [
       headers.symbol,
@@ -599,8 +607,8 @@ export function buildBreakdownCsv(result: MolarSuccess, headers: CsvHeaders): st
       headers.subtotal,
       headers.massPercent,
     ]
-      .map(escapeCsvCell)
-      .join(','),
+      .map(cell)
+      .join(layout.delimiter),
   ];
 
   for (const el of result.elements) {
@@ -609,12 +617,12 @@ export function buildBreakdownCsv(result: MolarSuccess, headers: CsvHeaders): st
         el.symbol,
         el.name,
         String(el.count),
-        el.atomicMass.toFixed(4),
-        el.subtotal.toFixed(4),
-        el.percent.toFixed(2),
+        num(el.atomicMass, 4),
+        num(el.subtotal, 4),
+        num(el.percent, 2),
       ]
-        .map(escapeCsvCell)
-        .join(','),
+        .map(cell)
+        .join(layout.delimiter),
     );
   }
 

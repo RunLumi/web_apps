@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
+import { csvLayoutFor } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   DAY_KEYS,
@@ -148,25 +149,29 @@ export default function App({ lang, ui, common }: AppProps) {
   const summary = calcResult.ok ? calcResult.value : null;
 
   const csvOutput = summary
-    ? formatTimecardCsv(summary, {
-        day: ui.colDay,
-        enabled: ui.csvEnabled,
-        start: ui.colStart,
-        end: ui.colEnd,
-        breakMinutes: ui.colBreak,
-        overnight: ui.csvOvernight,
-        duration: ui.csvDuration,
-        decimalHours: ui.csvDecimalHours,
-        yes: ui.yesLabel,
-        no: ui.noLabel,
-        total: ui.csvTotal,
-        regularHours: ui.regularHoursLabel,
-        overtimeHours: ui.overtimeHoursLabel,
-        regularPay: ui.regularPayLabel,
-        overtimePay: ui.overtimePayLabel,
-        totalGrossPay: ui.totalGrossPayLabel,
-        dayNames,
-      })
+    ? formatTimecardCsv(
+        summary,
+        {
+          day: ui.colDay,
+          enabled: ui.csvEnabled,
+          start: ui.colStart,
+          end: ui.colEnd,
+          breakMinutes: ui.colBreak,
+          overnight: ui.csvOvernight,
+          duration: ui.csvDuration,
+          decimalHours: ui.csvDecimalHours,
+          yes: ui.yesLabel,
+          no: ui.noLabel,
+          total: ui.csvTotal,
+          regularHours: ui.regularHoursLabel,
+          overtimeHours: ui.overtimeHoursLabel,
+          regularPay: ui.regularPayLabel,
+          overtimePay: ui.overtimePayLabel,
+          totalGrossPay: ui.totalGrossPayLabel,
+          dayNames,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   const textOutput = summary

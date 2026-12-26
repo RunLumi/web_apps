@@ -1,0 +1,56 @@
+{
+  "name": "JSON → Go·Rust 구조체 변환",
+  "title": "JSON을 Go 구조체·Rust Serde 구조체로 변환",
+  "summary": "JSON 데이터에서 Go 구조체나 Rust Serde 구조체를 생성합니다. 필드 이름을 알맞게 바꾸고 null 가능 여부를 추론합니다.",
+  "description": "JSON을 json 태그가 붙은 Go 구조체나 Option<T>, Vec<T>를 쓰는 Rust Serde 구조체로 변환하세요. Go 두문자어, null, Rust 예약어를 처리합니다.",
+  "keywords": "json go 구조체 변환, json to go struct, golang json struct 생성, json rust struct 변환, serde 구조체 생성기, omitempty",
+  "steps": [
+    "JSON을 붙여 넣거나(최대 500 KB) 기본으로 들어 있는 API 사용자 샘플을 그대로 사용합니다.",
+    "Go 구조체와 Rust Serde 탭을 전환하고, 루트 구조체 이름을 정한 뒤 omitempty, 중첩 구조체 인라인, any/interface{}, pub 필드 같은 옵션을 조정합니다.",
+    "추론된 구조체 통계를 확인하고, 생성된 코드를 복사하거나 .go 또는 .rs 파일로 다운로드합니다."
+  ],
+  "example": "루트 이름을 Account로 하고 {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]}를 입력하면, json omitempty 태그가 붙은 Go 구조체 Account (UserID int64, APIURL string, Type string, Posts []Post)와 Post (ID int64, Summary *string)가 생성됩니다. Rust Serde 모드에서는 pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>)와 pub struct Post (id: i64, summary: Option<String>)가 출력됩니다.",
+  "faqs": [
+    {
+      "q": "Go 두문자어와 Rust 예약어는 어떻게 처리되나요?",
+      "a": "Go 필드 이름에서는 ID, URL, API, HTTP, JSON, UUID 같은 표준 두문자어를 대문자로 씁니다(api_url은 APIURL, user_id는 UserID가 됩니다). Rust 필드 이름은 snake_case를 사용하고, JSON 키와 다르면 #[serde(rename = \"...\")]를 추가하며, type, match, ref 같은 예약어는 r#type, r#match, r#ref로 이스케이프합니다. Rust 구조체 이름이 String, Vec, Option, Self, Serialize, Deserialize와 충돌하면 뒤에 번호가 붙습니다."
+    },
+    {
+      "q": "null 값이나 항목 형태가 다른 배열은 어떻게 처리하나요?",
+      "a": "객체 배열을 분석할 때는 모든 키를 하나의 구조체로 합칩니다. 값이 null이거나 일부 요소에 없는 필드는 Go에서는 포인터(*T)가 되고(슬라이스와 any / interface{}는 그대로 유지), Rust에서는 Option<T>가 됩니다. 정수와 소수가 섞이면 float64 / f64로 넓어지고, 비어 있거나 타입이 호환되지 않는 배열은 any / interface{} 또는 serde_json::Value가 됩니다."
+    },
+    {
+      "q": "입력한 JSON이 서버에 업로드되나요?",
+      "a": "아니요. 파싱, 타입 추론, 코드 생성은 브라우저에서 실행됩니다. 입력한 JSON은 전송되거나 저장되지 않으며 페이지 주소에도 추가되지 않습니다."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON 입력",
+    "inputPlaceholder": "JSON 객체나 배열을 여기에 붙여 넣으세요…",
+    "formatJson": "JSON 정렬",
+    "loadSample": "샘플 불러오기",
+    "clear": "지우기",
+    "rootNameLabel": "루트 구조체 이름",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "루트 구조체 이름",
+    "jsonInputAria": "JSON 입력란",
+    "targetLabel": "출력 형식",
+    "targetGo": "Go 구조체",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "옵션",
+    "omitEmptyToggle": "json 태그에 omitempty 추가 (Go)",
+    "inlineToggle": "중첩 구조체 인라인 (Go)",
+    "useAnyToggle": "interface{} 대신 any 사용 (Go)",
+    "pubFieldsToggle": "구조체와 필드에 pub 추가 (Rust)",
+    "outputHeading": "생성된 코드",
+    "emptyPrompt": "JSON을 붙여 넣거나 '샘플 불러오기'를 눌러 구조체를 생성하세요.",
+    "statStructs": "구조체",
+    "statFields": "필드",
+    "statNullable": "null 허용",
+    "statOptional": "선택 필드",
+    "errorTooLarge": "JSON이 500 KB 제한을 초과했습니다. 데이터를 줄인 뒤 다시 시도하세요.",
+    "errorMaxDepth": "JSON 중첩이 최대 깊이 32단계를 초과했습니다.",
+    "errorInvalidJson": "JSON 구문이 올바르지 않습니다.",
+    "errorLineColumn": "{line}행, {col}열"
+  }
+}

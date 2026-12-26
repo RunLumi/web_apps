@@ -1,0 +1,78 @@
+{
+  "name": "Girar páginas de PDF",
+  "title": "Girar páginas de PDF para siempre (privado, en tu navegador)",
+  "summary": "Gira páginas PDF individuales o en lote 90°, 180° o 270° y guarda la nueva orientación de forma permanente en tu navegador.",
+  "description": "Gira de forma permanente las páginas de cualquier PDF en tu navegador, sin subir archivos. Todas, impares, pares, rangos o páginas sueltas.",
+  "keywords": "girar páginas pdf girar pdf permanente corregir pdf al revés rotar pdf 90 grados privado local navegador",
+  "steps": [
+    "Elige o arrastra un archivo PDF para leer sus páginas, sus dimensiones y los ángulos de giro actuales, de forma local en tu navegador.",
+    "Usa los controles en lote (Todas, Impares, Pares o un rango de páginas) para girar −90° en sentido antihorario, +90° en sentido horario o 180°, o usa los botones de cada tarjeta de página para pasos de −90° o +90°.",
+    "Revisa las vistas previas de las páginas giradas y los ángulos finales, y luego haz clic en Girar y descargar PDF para guardar los cambios de forma permanente."
+  ],
+  "example": "En un PDF de 4 páginas llamado scan-notes.pdf (todas las páginas a 0°), selecciona Páginas pares y haz clic en +90° horario; después haz clic dos veces en +90° horario en la tarjeta de la Página 1. Se modifican tres páginas (Página 1 → 180°, Página 2 → 90°, Página 3 se queda en 0°, Página 4 → 90°) y se descarga scan-notes-rotated.pdf.",
+  "faqs": [
+    {
+      "q": "¿El giro es permanente o solo sirve para verlo?",
+      "a": "Es permanente. Esta herramienta actualiza el ángulo interno /Rotate de cada página modificada dentro del archivo PDF, de modo que los visores de PDF, los navegadores y las impresoras que respetan el ajuste estándar /Rotate abren el documento con la nueva orientación."
+    },
+    {
+      "q": "¿Se suben mis archivos PDF a algún sitio?",
+      "a": "No. El PDF se lee, se gira y se guarda en la memoria de tu navegador. Esta herramienta nunca sube, envía ni guarda el archivo, y al cerrar o recargar la pestaña se borran todos los datos del archivo."
+    },
+    {
+      "q": "¿Puedo girar un PDF protegido con contraseña o cifrado?",
+      "a": "No. Los PDF cifrados o protegidos con contraseña no se pueden modificar aquí. Quita primero la contraseña en tu visor de PDF y luego abre la copia desbloqueada para girar sus páginas y guardarlas."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "Archivo PDF de origen",
+    "dropHint": "Arrastra un archivo PDF aquí o elige uno desde tu dispositivo. Los archivos nunca salen de tu navegador.",
+    "chooseFile": "Elegir archivo PDF",
+    "removeFile": "Quitar archivo",
+    "readingPdf": "Leyendo las páginas del PDF…",
+    "largeFileWarning": "Este PDF pesa más de 50 MB. El procesamiento se queda en tu navegador y puede usar más memoria.",
+    "bulkTitle": "Giro en lote",
+    "targetLabel": "Páginas de destino",
+    "targetAll": "Todas las páginas",
+    "targetOdd": "Páginas impares",
+    "targetEven": "Páginas pares",
+    "targetRange": "Rango personalizado",
+    "rangeLabel": "Rango de páginas",
+    "rangePlaceholder": "p. ej. 1, 3-5, 8",
+    "rotateLeft": "−90° antihorario",
+    "rotateRight": "+90° horario",
+    "rotate180": "180°",
+    "resetAll": "Restablecer todo",
+    "previewTitle": "Vista previa de páginas y orientación",
+    "emptyState": "Sube un archivo PDF para ver la orientación actual de cada página, girar páginas por separado o en lote y descargar un PDF girado de forma permanente.",
+    "statTotalPages": "Páginas totales",
+    "statModifiedPages": "Páginas modificadas",
+    "outputFilenameLabel": "Nombre del archivo de salida",
+    "downloadButton": "Girar y descargar PDF",
+    "savingPdf": "Guardando el PDF girado…",
+    "noChangesHint": "Gira al menos una página para habilitar la descarga.",
+    "savedSuccess": "Se guardaron {count} página(s) girada(s) en {filename}.",
+    "cardCapNote": "Mostrando tarjetas interactivas de las primeras {limit} de {total} páginas. El giro en lote sigue aplicándose a todas las páginas que coincidan.",
+    "pageLabel": "Página {page}",
+    "pageExistingLabel": "{angle}°",
+    "pageAngleFlow": "{from}° → {to}°",
+    "pageRotateLeft": "−90°",
+    "pageRotateRight": "+90°",
+    "pageReset": "Restablecer",
+    "pageRotateLeftAria": "Girar la página {page} 90 grados en sentido antihorario",
+    "pageRotateRightAria": "Girar la página {page} 90 grados en sentido horario",
+    "pageResetAria": "Restablecer el giro de la página {page}",
+    "privacyNote": "Se procesa en tu navegador; tu PDF nunca se sube.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Elige un archivo .pdf válido.",
+    "errorEncrypted": "Este PDF tiene contraseña o está cifrado. Desbloquéalo en un visor de PDF antes de girar sus páginas.",
+    "errorCorrupt": "No se pudo leer este PDF. Es posible que el archivo esté dañado o no sea compatible.",
+    "errorPdfFailed": "Algo salió mal al procesar el PDF. Prueba con otro archivo.",
+    "errorRangeEmpty": "Escribe al menos un número de página o un rango (por ejemplo: 1, 3-5).",
+    "errorRangeSyntax": "Selección no válida cerca de \"{token}\". Usa números de página, rangos (3-5) o las palabras clave (all, odd, even, first, last).",
+    "errorRangeOutOfRange": "La página {page} está fuera de rango. Introduce valores de 1 a {total}.",
+    "errorRangeNoPages": "Este destino no coincide con ninguna página de tu PDF."
+  }
+}

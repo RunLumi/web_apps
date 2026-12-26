@@ -1,0 +1,78 @@
+{
+  "name": "PDF-Seiten drehen",
+  "title": "PDF-Seiten dauerhaft drehen (privat, im Browser)",
+  "summary": "Drehen Sie einzelne oder mehrere PDF-Seiten um 90°, 180° oder 270° und speichern Sie die neue Ausrichtung dauerhaft in Ihrem Browser.",
+  "description": "Drehen Sie Seiten in jedem PDF dauerhaft direkt im Browser, ohne Upload. Alle, ungerade, gerade, Bereiche oder einzelne Seiten.",
+  "keywords": "pdf seiten drehen pdf dauerhaft drehen pdf auf dem kopf korrigieren pdf 90 grad privat lokal browser pdf rotieren",
+  "steps": [
+    "Wählen Sie eine PDF-Datei aus oder ziehen Sie sie hierher, damit Seitenzahl, Abmessungen und vorhandene Drehwinkel lokal in Ihrem Browser gelesen werden.",
+    "Nutzen Sie die Sammelsteuerung (Alle, Ungerade, Gerade oder ein Seitenbereich), um um −90° gegen den Uhrzeigersinn, +90° im Uhrzeigersinn oder 180° zu drehen. Die Schaltflächen auf den Seitenkarten drehen in Schritten von −90° oder +90°.",
+    "Prüfen Sie die Vorschau der gedrehten Seiten und die endgültigen Winkel und klicken Sie dann auf „Drehen & PDF herunterladen“, um die Änderungen dauerhaft zu speichern."
+  ],
+  "example": "Bei einem 4-seitigen PDF namens scan-notes.pdf (alle Seiten bei 0°) wählen Sie Gerade Seiten und klicken Sie auf +90° im Uhrzeigersinn. Danach klicken Sie auf der Karte von Seite 1 zweimal auf +90° im Uhrzeigersinn. Drei Seiten werden geändert (Seite 1 → 180°, Seite 2 → 90°, Seite 3 bleibt bei 0°, Seite 4 → 90°), und scan-notes-rotated.pdf wird heruntergeladen.",
+  "faqs": [
+    {
+      "q": "Ist die Drehung dauerhaft oder nur zur Anzeige?",
+      "a": "Sie ist dauerhaft. Das Werkzeug aktualisiert den internen Drehwinkel /Rotate jeder geänderten Seite direkt in der PDF-Datei. So öffnen PDF-Betrachter, Browser und Drucker, die die Standardeinstellung /Rotate beachten, das Dokument in der neuen Ausrichtung."
+    },
+    {
+      "q": "Werden meine PDF-Dateien irgendwohin hochgeladen?",
+      "a": "Nein. Die Datei wird im Speicher Ihres Browsers gelesen, gedreht und gespeichert. Das Werkzeug lädt sie nie hoch, sendet sie nicht und speichert sie nicht. Beim Schließen oder Neuladen des Tabs werden alle Dateidaten gelöscht."
+    },
+    {
+      "q": "Kann ich ein passwortgeschütztes oder verschlüsseltes PDF drehen?",
+      "a": "Nein. Verschlüsselte oder passwortgeschützte PDFs lassen sich hier nicht direkt bearbeiten. Entfernen Sie zuerst das Passwort in Ihrem PDF-Betrachter und öffnen Sie dann die entsperrte Kopie, um ihre Seiten zu drehen und zu speichern."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "Quell-PDF-Datei",
+    "dropHint": "Ziehen Sie eine PDF-Datei hierher oder wählen Sie eine auf Ihrem Gerät aus. Dateien verlassen Ihren Browser nie.",
+    "chooseFile": "PDF-Datei auswählen",
+    "removeFile": "Datei entfernen",
+    "readingPdf": "PDF-Seiten werden gelesen…",
+    "largeFileWarning": "Dieses PDF ist größer als 50 MB. Die Verarbeitung bleibt lokal in Ihrem Browser und benötigt möglicherweise mehr Speicher.",
+    "bulkTitle": "Sammeldrehung",
+    "targetLabel": "Zielseiten",
+    "targetAll": "Alle Seiten",
+    "targetOdd": "Ungerade Seiten",
+    "targetEven": "Gerade Seiten",
+    "targetRange": "Benutzerdefinierter Bereich",
+    "rangeLabel": "Seitenbereich",
+    "rangePlaceholder": "z. B. 1, 3-5, 8",
+    "rotateLeft": "−90° gegen den Uhrzeigersinn",
+    "rotateRight": "+90° im Uhrzeigersinn",
+    "rotate180": "180°",
+    "resetAll": "Alle zurücksetzen",
+    "previewTitle": "Seitenvorschau und Ausrichtung",
+    "emptyState": "Laden Sie eine PDF-Datei hoch, um die aktuelle Ausrichtung jeder Seite zu sehen, Seiten einzeln oder gesammelt zu drehen und ein dauerhaft gedrehtes PDF herunterzuladen.",
+    "statTotalPages": "Seiten gesamt",
+    "statModifiedPages": "Geänderte Seiten",
+    "outputFilenameLabel": "Name der Ausgabedatei",
+    "downloadButton": "Drehen & PDF herunterladen",
+    "savingPdf": "Gedrehtes PDF wird gespeichert…",
+    "noChangesHint": "Drehen Sie mindestens eine Seite, um den Download zu aktivieren.",
+    "savedSuccess": "{count} gedrehte Seite(n) wurde(n) in {filename} gespeichert.",
+    "cardCapNote": "Interaktive Karten werden für die ersten {limit} von {total} Seiten angezeigt. Die Sammeldrehung gilt weiterhin für alle passenden Seiten.",
+    "pageLabel": "Seite {page}",
+    "pageExistingLabel": "{angle}°",
+    "pageAngleFlow": "{from}° → {to}°",
+    "pageRotateLeft": "−90°",
+    "pageRotateRight": "+90°",
+    "pageReset": "Zurücksetzen",
+    "pageRotateLeftAria": "Seite {page} um 90 Grad gegen den Uhrzeigersinn drehen",
+    "pageRotateRightAria": "Seite {page} um 90 Grad im Uhrzeigersinn drehen",
+    "pageResetAria": "Drehung für Seite {page} zurücksetzen",
+    "privacyNote": "Die Verarbeitung erfolgt in Ihrem Browser; Ihr PDF wird nie hochgeladen.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Bitte wählen Sie eine gültige .pdf-Datei aus.",
+    "errorEncrypted": "Dieses PDF ist passwortgeschützt oder verschlüsselt. Entsperren Sie es in einem PDF-Betrachter, bevor Sie Seiten drehen.",
+    "errorCorrupt": "Dieses PDF konnte nicht gelesen werden. Die Datei ist möglicherweise beschädigt oder wird nicht unterstützt.",
+    "errorPdfFailed": "Bei der Verarbeitung des PDFs ist ein Fehler aufgetreten. Bitte probieren Sie eine andere Datei.",
+    "errorRangeEmpty": "Geben Sie mindestens eine Seitenzahl oder einen Bereich ein (zum Beispiel: 1, 3-5).",
+    "errorRangeSyntax": "Ungültige Auswahl bei \"{token}\". Verwenden Sie Seitenzahlen, Bereiche (3-5) oder die Schlüsselwörter (all, odd, even, first, last).",
+    "errorRangeOutOfRange": "Seite {page} liegt außerhalb des Bereichs. Geben Sie Werte von 1 bis {total} ein.",
+    "errorRangeNoPages": "Dieses Ziel passt auf keine Seite in Ihrem PDF."
+  }
+}

@@ -2,22 +2,22 @@
   "name": "Rotate PDF pages",
   "title": "Rotate PDF Pages Permanently (Private, In-Browser)",
   "summary": "Rotate individual or bulk PDF pages by 90°, 180°, or 270° and save the new orientation permanently in your browser.",
-  "description": "Permanently rotate pages in any PDF directly inside your browser with zero uploads. Rotate all, odd, even, custom ranges, or single pages with live orientation previews.",
+  "description": "Permanently rotate pages in any PDF inside your browser with no uploads. Rotate all, odd, even or custom page ranges, or single pages.",
   "keywords": "rotate pdf pages permanently fix upside down pdf turn pdf 90 degrees private local browser pdf rotator",
   "steps": [
     "Choose or drop a PDF file to read its pages, dimensions, and existing rotation angles locally in your browser.",
-    "Use bulk controls (All, Odd, Even, or a page range) or individual page cards to rotate pages by -90° CCW, +90° CW, or 180°.",
+    "Use bulk controls (All, Odd, Even, or a page range) to rotate by -90° CCW, +90° CW or 180°, or use a page card's buttons for -90° or +90° steps.",
     "Review the rotated page previews and final angles, then click Rotate & download PDF to save the changes permanently."
   ],
-  "example": "On a 4-page PDF named scan-notes.pdf (all pages at 0°), select Even pages and click +90° CW, then rotate Page 1 by 180° on its card. Three pages are modified (Page 1 → 180°, Page 2 → 90°, Page 3 stays 0°, Page 4 → 90°), downloading scan-notes-rotated.pdf.",
+  "example": "On a 4-page PDF named scan-notes.pdf (all pages at 0°), select Even pages and click +90° CW, then click +90° CW twice on Page 1's card. Three pages are modified (Page 1 → 180°, Page 2 → 90°, Page 3 stays 0°, Page 4 → 90°), downloading scan-notes-rotated.pdf.",
   "faqs": [
     {
       "q": "Is the rotation permanent or only for viewing?",
-      "a": "It is permanent. This tool updates each modified page's internal /Rotate angle directly inside the PDF file, so every PDF viewer, browser, mobile app, and printer opens the document in the new orientation."
+      "a": "It is permanent. This tool updates each modified page's internal /Rotate angle directly inside the PDF file, so PDF viewers, browsers and printers that follow the standard /Rotate setting open the document in the new orientation."
     },
     {
       "q": "Are my PDF files uploaded anywhere?",
-      "a": "No. Your document is read, rotated, and saved entirely in local browser memory with zero network requests. Closing or refreshing the tab clears all file data."
+      "a": "No. The PDF is read, rotated and saved in your browser's memory. This tool never uploads, sends or stores the file, and closing or refreshing the tab clears all file data."
     },
     {
       "q": "Can I rotate a password-protected or encrypted PDF?",
@@ -62,7 +62,7 @@
     "pageRotateLeftAria": "Rotate page {page} 90 degrees counter-clockwise",
     "pageRotateRightAria": "Rotate page {page} 90 degrees clockwise",
     "pageResetAria": "Reset rotation for page {page}",
-    "privacyNote": "Processed 100% locally in your browser with zero uploads.",
+    "privacyNote": "Processed in your browser; your PDF is never uploaded.",
     "unitBytes": "B",
     "unitKb": "KB",
     "unitMb": "MB",
