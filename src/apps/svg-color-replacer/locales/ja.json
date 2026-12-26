@@ -1,0 +1,71 @@
+{
+  "name": "SVGの色置換ツール",
+  "title": "SVGの色を変更・一括置換するオンラインツール",
+  "summary": "SVG内のHEX・rgb()・色名の色を検出し、入れ替えやcurrentColor化、グレースケール化、色の反転をブラウザ上で行えます。",
+  "description": "500 KBまでのSVGをアップロードまたは貼り付けて、塗り・線・グラデーションの色を個別に変更。2色の入れ替え、currentColor化、グレースケール化、反転にも対応します。",
+  "keywords": "svg 色変更 オンライン svg 色 置換 svg カラー 一括変更 svg currentcolor 変換 svg グレースケール svg 色 反転",
+  "steps": [
+    ".svgファイルをアップロードするか、SVGコード（500 KBまで）を入力欄に貼り付けると、fill、stroke、stop-color、インラインスタイルの色が読み取られます。",
+    "カラーピッカーやHEX入力欄で色を個別に調整し、2色を入れ替えるか、一括操作の「currentColorに変換」「グレースケール」「反転」を使います。",
+    "変更前後のプレビューを見比べてから、色を変えたSVGコードをコピーするか、.svgファイルをダウンロードします。"
+  ],
+  "example": "内蔵の4色バッジのサンプル（出現箇所は計8件：#06b6d4 × 2、#4f46e5 × 2、#f59e0b × 2、#ffffff × 2）にグレースケールを適用すると、Rec. 709の輝度に基づき#939393、#535353、#a6a6a6、#ffffffになります（置換6件、変化した色3色）。反転を適用すると#f9492b、#b0b91a、#0a61f4、#000000になります（置換8件、変化した色4色）。図形の座標、viewBox、url(#badge-grad)などのグラデーション参照、fill=\"none\"は変わりません。",
+  "faqs": [
+    {
+      "q": "アイコンの塗りと線をcurrentColorに変換するとどんな利点がありますか？",
+      "a": "固定の色をcurrentColorに置き換えると、インラインSVGは周囲のCSSの文字色を自動的に引き継ぎます。色違いを何種類も書き出さなくても、1つのアイコンをライトモード、ダークモード、ホバー状態、ボタンの配色に対応させられます。"
+    },
+    {
+      "q": "信頼できないSVGファイルを貼り付けたりアップロードしたりしても安全ですか？",
+      "a": "SVGはお使いのブラウザ内で読み込まれて色が書き換えられ、送信、保存、ページアドレスへの追加はされません。SVGをページのDOMに直接挿入せず、scriptタグ、foreignObjectブロック、インラインのイベントハンドラー、javascript:リンクを取り除いたうえで、独立したBlob URLを使う<img>でプレビューを表示します。"
+    },
+    {
+      "q": "色を置換すると、グラデーションや透明度、SVGのIDが壊れませんか？",
+      "a": "壊れません。書き換えるのは、色を指定する属性（fill、stroke、stop-colorなど）とインラインスタイル内の色の値だけです。url(#badge-grad)のようなグラデーションURL、none、transparent、ID、パス、変形はそのままで、#rrggbbaaやrgba()の色が持つアルファ値は、不透明なHEX値に置き換えても自動的に保持されます。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "SVGソース",
+    "uploadLabel": ".svgファイルをアップロード",
+    "uploadHint": "最大500 KB・ブラウザ内で処理",
+    "loadSample": "サンプルを読み込む",
+    "clearInput": "クリア",
+    "svgLabel": "SVGコード",
+    "svgPlaceholder": "<svg>...</svg>のコードを貼り付けてください",
+    "quickActionsHeading": "一括操作",
+    "actionCurrentColor": "currentColorに変換",
+    "actionGrayscale": "グレースケール",
+    "actionInvert": "反転",
+    "actionResetColors": "色を元に戻す",
+    "swapHeading": "2色を入れ替える",
+    "swapFromLabel": "色A",
+    "swapToLabel": "色B",
+    "swapButton": "色を入れ替える",
+    "paletteHeading": "検出した色",
+    "colOriginal": "元の色",
+    "colCount": "出現数",
+    "colReplacement": "置換後の色",
+    "colActions": "元に戻す",
+    "colorPickerLabel": "置換後の色を選択：",
+    "colorHexLabel": "置換後のHEX値またはcurrentColor：",
+    "colorHexPlaceholder": "#rrggbbまたはcurrentColor",
+    "resetRow": "戻す",
+    "hasAlphaTag": "アルファ",
+    "noColorsMessage": "置換できるHEX・rgb()・色名の色が見つかりません。",
+    "previewBefore": "変更前のプレビュー",
+    "previewAfter": "変更後のプレビュー",
+    "previewEmpty": "有効なSVGを入力するとプレビューが表示されます。",
+    "statsColors": "色の種類",
+    "statsOccurrences": "色の出現数",
+    "statsReplaced": "置換した箇所",
+    "outputHeading": "色を変更したSVG",
+    "copySvg": "SVGをコピー",
+    "errorEmpty": "SVGコードを貼り付けるか、.svgファイルをアップロードしてください。",
+    "errorTooLarge": "SVGが500 KBの上限を超えています。最適化するか、埋め込まれたラスター画像を先に削除してください。",
+    "errorInvalidSvg": "入力には有効な<svg>要素が必要です。",
+    "errorFileType": ".svgファイルを選択してください。",
+    "errorColorValue": "有効なHEXカラー（#rgb、#rrggbb、#rrggbbaa）、rgb()、色名、またはcurrentColorを指定してください。",
+    "errorSameSwap": "入れ替えるには異なる2色を選んでください。",
+    "unitKb": "KB"
+  }
+}

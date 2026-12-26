@@ -18,7 +18,9 @@ import {
   buildGrayscaleMap,
   buildInvertMap,
   buildSwapMap,
+  formatKb,
   getByteLength,
+  hasListedInvalidDraft,
   isValidReplacementValue,
   parseColorToken,
   sanitizeSvgForPreview,
@@ -33,16 +35,11 @@ function toPickerHex(value: string, fallback: string): string {
   return /^#[0-9a-f]{6}$/i.test(fallback) ? fallback.toLowerCase() : '#000000';
 }
 
-function formatKb(bytes: number): string {
-  if (bytes < 1024) return (bytes / 1024).toFixed(2);
-  return (bytes / 1024).toFixed(1);
-}
-
 function stripExtension(name: string): string {
   return name.replace(/\.svg$/i, '').trim() || 'recolored';
 }
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
   const [svgInput, setSvgInput] = useState<string>(DEFAULT_SAMPLE_SVG);
   const [fileName, setFileName] = useState<string>('badge-recolored.svg');
   const [uploadError, setUploadError] = useState<string>('');
@@ -254,7 +251,7 @@ export default function App({ ui, common }: AppProps) {
         : ui.errorInvalidSvg
     : '';
 
-  const hasInvalidDraft = Object.keys(invalidKeys).length > 0;
+  const hasInvalidDraft = hasListedInvalidDraft(invalidKeys, detectedColors);
   const outputSvg = recolorResult.ok ? recolorResult.svg : '';
 
   return (
@@ -264,7 +261,7 @@ export default function App({ ui, common }: AppProps) {
           <div className="row">
             <strong className="meta">{ui.inputHeading}</strong>
             <span className="meta" dir="ltr">
-              {formatKb(byteLength)} / 500 {ui.unitKb}
+              {formatKb(lang, byteLength)} / 500 {ui.unitKb}
             </span>
           </div>
 

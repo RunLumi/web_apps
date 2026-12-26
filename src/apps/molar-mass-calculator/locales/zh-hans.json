@@ -1,0 +1,79 @@
+{
+  "name": "摩尔质量计算器",
+  "title": "摩尔质量计算器：化学式量与分子量计算（118种元素）",
+  "summary": "使用全部118种元素的IUPAC标准原子量，计算摩尔质量（g/mol）、实验式、原子总数、各元素质量分数，并进行克与摩尔换算。",
+  "description": "免费计算带括号和结晶水的化学式摩尔质量，例如CuSO4·5H2O。显示各元素质量百分比，支持导出CSV和克↔摩尔换算。",
+  "keywords": "摩尔质量计算器 分子量计算 相对分子质量 化学式量 化学计量 实验式 最简式 质量分数 克换算摩尔 元素周期表 结晶水合物",
+  "steps": [
+    "输入化学式（例如H2O、Ca(OH)2、Fe4[Fe(CN)6]3或CuSO4·5H2O），或点击常见化合物直接载入。",
+    "查看计算出的摩尔质量（g/mol）、约简后的实验式、原子总数以及各元素质量百分比明细表。",
+    "用内置换算器在克与摩尔之间双向换算，然后复制摘要，或将明细下载为CSV文件。"
+  ],
+  "example": "水（H2O）：2 × 1.008（H）+ 1 × 15.999（O）= 18.015 g/mol（H 11.19%，O 88.81%，3个原子，实验式H2O）。葡萄糖（C6H12O6）：6 × 12.011（C）+ 12 × 1.008（H）+ 6 × 15.999（O）= 180.156 g/mol（C 40.00%，H 6.71%，O 53.28%，24个原子），除以最大公约数GCD(6, 12, 6) = 6，得到实验式CH2O。",
+  "faqs": [
+    {
+      "q": "结晶水合物和嵌套括号怎么输入？",
+      "a": "嵌套基团使用圆括号()、方括号[]或花括号{}，例如Al2(SO4)3和Fe4[Fe(CN)6]3。水合物用间隔号（·）、句点（.）、项目符号（•）或星号（*）分隔水分子，例如CuSO4·5H2O、CuSO4.5H2O或CuSO4*5H2O。粘贴的Unicode下标（如H₂O）也可识别。"
+    },
+    {
+      "q": "本计算器使用哪些原子量？",
+      "a": "所有计算均采用1至118号元素的IUPAC/CIAAW标准原子量简化值（g/mol），例如H = 1.008、C = 12.011、N = 14.007、O = 15.999、Na = 22.990、S = 32.06、Cl = 35.45、Cu = 63.546。没有标准原子量的放射性元素采用其寿命最长同位素的质量数。"
+    },
+    {
+      "q": "分子式和实验式有什么区别？",
+      "a": "分子式表示一个分子中各原子的实际数目（如葡萄糖为C6H12O6）；实验式把所有下标除以它们的最大公约数，得到最简整数比（葡萄糖为CH2O）。结果按希尔顺序排列（先C，再H，其余按字母顺序）。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "输入化学式",
+    "formulaLabel": "化学式",
+    "formulaPlaceholder": "例如H2O、Ca(OH)2、CuSO4·5H2O",
+    "formulaHint": "支持()、[]、{}、前置系数、Unicode下标以及水合物分隔点（· . *）。",
+    "presetsLabel": "常见化合物",
+    "presetWater": "水（H2O）",
+    "presetGlucose": "葡萄糖（C6H12O6）",
+    "presetNacl": "食盐（NaCl）",
+    "presetCalciumHydroxide": "氢氧化钙（Ca(OH)2）",
+    "presetCopperSulfate": "五水硫酸铜（CuSO4·5H2O）",
+    "presetSulfuricAcid": "硫酸（H2SO4）",
+    "presetCaffeine": "咖啡因（C8H10N4O2）",
+    "converterHeading": "克 ↔ 摩尔换算",
+    "gramsLabel": "质量（g）",
+    "molesLabel": "物质的量（mol）",
+    "converterHint": "修改任一数值，即按当前摩尔质量立即换算。",
+    "converterError": "请输入大于或等于0的有效数字，才能进行克与摩尔换算。",
+    "resetDefaults": "恢复默认值",
+    "resultsHeading": "摩尔质量与组成",
+    "molarMassLabel": "摩尔质量",
+    "unitGPerMol": "g/mol",
+    "unitGrams": "g",
+    "unitMoles": "mol",
+    "unitPercent": "%",
+    "empiricalLabel": "实验式",
+    "totalAtomsLabel": "原子总数",
+    "formulaNormalizedLabel": "解析后的化学式",
+    "elementCountLabel": "元素种类数",
+    "breakdownHeading": "元素组成",
+    "colSymbol": "符号",
+    "colElement": "元素",
+    "colCount": "原子数",
+    "colAtomicMass": "原子量（g/mol）",
+    "colSubtotal": "小计（g/mol）",
+    "colPercent": "质量百分比",
+    "summaryTitle": "摩尔质量摘要",
+    "copySummaryLabel": "复制摘要",
+    "csvFilename": "摩尔质量明细.csv",
+    "errEmpty": "请输入化学式（例如H2O或C6H12O6）。",
+    "errTooLong": "化学式过长（最多{detail}个字符）。",
+    "errEmptySegment": "水合物分隔点或系数旁缺少化学式。",
+    "errUnknownElement": "未知的元素符号：{detail}。请检查大小写（例如Co与CO不同）。",
+    "errUnmatchedParen": "括号不配对（{detail}）。请确保每个左括号都有对应的右括号。",
+    "errMismatchedParen": "括号类型不匹配（{detail}）。请正确配对()、[]和{}。",
+    "errEmptyGroup": "不允许空括号。请在括号内填写元素。",
+    "errZeroMultiplier": "系数和下标必须至少为1（输入值：{detail}）。",
+    "errInvalidNumber": "系数{detail}超出支持范围（1到10,000）。",
+    "errInvalidCharacter": "化学式中有不支持的字符\"{detail}\"。请使用字母、数字、()、[]、{}和水合物分隔点。",
+    "errMaxDepth": "括号嵌套过深（最多32层）。",
+    "errOverflow": "原子总数过大，无法安全计算。"
+  }
+}

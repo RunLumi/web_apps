@@ -175,3 +175,22 @@ test('buildRotatedPdfFilename produces safe output names', () => {
   assert.equal(buildRotatedPdfFilename('.pdf'), 'document-rotated.pdf');
   assert.equal(buildRotatedPdfFilename(''), 'document-rotated.pdf');
 });
+
+test('a PDF above 10,000 pages keeps one delta per page so it can still be saved', () => {
+  const deltas = createInitialDeltas(10_001);
+  assert.equal(deltas.length, 10_001);
+  const result = applyBulkRotation(deltas, 'range', 90, 'last');
+  if (!result.ok) assert.fail(result.error.code);
+  assert.deepEqual(computeRotationSummary([], result.deltas).changedPages, [10_001]);
+});
+
+test('parseTargetPages accepts full-width digits, commas and range marks from CJK keyboards', () => {
+  for (const input of ['１，３－５', '1、3〜5', '1；3～5', '1, 3~5', '1, 3−5']) {
+    const result = parseTargetPages('range', 8, input);
+    if (!result.ok) assert.fail(`${input}: ${result.error.code}`);
+    assert.deepEqual(result.pages, [1, 3, 4, 5], input);
+  }
+  for (const input of ['1²', '①']) {
+    assert.equal(parseTargetPages('range', 20, input).ok, false, input);
+  }
+});

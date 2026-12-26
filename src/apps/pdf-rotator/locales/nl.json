@@ -1,0 +1,78 @@
+{
+  "name": "PDF-pagina's draaien",
+  "title": "PDF-pagina's permanent draaien (privé, in je browser)",
+  "summary": "Draai losse of meerdere PDF-pagina's 90°, 180° of 270° en sla de nieuwe stand permanent op in je browser.",
+  "description": "Draai pagina's van elke PDF permanent in je browser, zonder upload. Alle, oneven, even of eigen paginabereiken, of losse pagina's.",
+  "keywords": "pdf draaien pdf pagina's roteren pdf ondersteboven corrigeren pdf 90 graden draaien permanent privé in de browser",
+  "steps": [
+    "Kies een PDF-bestand of sleep het hierheen om de pagina's, afmetingen en huidige draaihoeken lokaal in je browser te lezen.",
+    "Gebruik de knoppen voor meerdere pagina's (Alle, Oneven, Even of een paginabereik) om -90° linksom, +90° rechtsom of 180° te draaien, of de knoppen op een paginakaart voor stappen van -90° of +90°.",
+    "Controleer de voorbeelden en de uiteindelijke hoeken en klik op Draaien en PDF downloaden om de wijzigingen permanent op te slaan."
+  ],
+  "example": "Bij een PDF van 4 pagina's met de naam scan-notes.pdf (alle pagina's op 0°) kies je Even pagina's en klik je op +90° rechtsom; klik daarna twee keer op +90° op de kaart van Pagina 1. Drie pagina's zijn gewijzigd (Pagina 1 → 180°, Pagina 2 → 90°, Pagina 3 blijft 0°, Pagina 4 → 90°) en je downloadt scan-notes-rotated.pdf.",
+  "faqs": [
+    {
+      "q": "Is de draaiing permanent of alleen voor de weergave?",
+      "a": "De draaiing is permanent. De tool past de interne /Rotate-hoek van elke gewijzigde pagina rechtstreeks in het PDF-bestand aan, zodat PDF-lezers, browsers en printers die de standaardinstelling /Rotate volgen het document in de nieuwe stand openen."
+    },
+    {
+      "q": "Worden mijn PDF-bestanden ergens geüpload?",
+      "a": "Nee. De PDF wordt in het geheugen van je browser gelezen, gedraaid en opgeslagen. Deze tool uploadt, verstuurt of bewaart het bestand niet, en als je het tabblad sluit of vernieuwt worden alle bestandsgegevens gewist."
+    },
+    {
+      "q": "Kan ik een met een wachtwoord beveiligde of versleutelde PDF draaien?",
+      "a": "Nee. Versleutelde of met een wachtwoord beveiligde PDF's kunnen hier niet rechtstreeks worden aangepast. Verwijder eerst het wachtwoord in je PDF-lezer en open daarna de ontgrendelde kopie om de pagina's te draaien en op te slaan."
+    }
+  ],
+  "ui": {
+    "uploadLabel": "PDF-bronbestand",
+    "dropHint": "Sleep een PDF-bestand hierheen of kies er een op je apparaat. Het bestand wordt niet geüpload.",
+    "chooseFile": "PDF-bestand kiezen",
+    "removeFile": "Bestand verwijderen",
+    "readingPdf": "PDF-pagina's lezen…",
+    "largeFileWarning": "Deze PDF is groter dan 50 MB. De verwerking gebeurt lokaal in je browser en kan extra geheugen gebruiken.",
+    "bulkTitle": "Meerdere pagina's draaien",
+    "targetLabel": "Te draaien pagina's",
+    "targetAll": "Alle pagina's",
+    "targetOdd": "Oneven pagina's",
+    "targetEven": "Even pagina's",
+    "targetRange": "Aangepast bereik",
+    "rangeLabel": "Paginabereik",
+    "rangePlaceholder": "bijv. 1, 3-5, 8",
+    "rotateLeft": "-90° linksom",
+    "rotateRight": "+90° rechtsom",
+    "rotate180": "180°",
+    "resetAll": "Alles herstellen",
+    "previewTitle": "Voorbeeld van pagina's en stand",
+    "emptyState": "Kies een PDF-bestand om de huidige stand van elke pagina te bekijken, pagina's afzonderlijk of samen te draaien en een permanent gedraaide PDF te downloaden.",
+    "statTotalPages": "Totaal aantal pagina's",
+    "statModifiedPages": "Gewijzigde pagina's",
+    "outputFilenameLabel": "Naam van het uitvoerbestand",
+    "downloadButton": "Draaien en PDF downloaden",
+    "savingPdf": "Gedraaide PDF opslaan…",
+    "noChangesHint": "Draai minstens één pagina om te kunnen downloaden.",
+    "savedSuccess": "Aantal gedraaide pagina's: {count}. Opgeslagen als {filename}.",
+    "cardCapNote": "Er worden kaarten getoond voor de eerste {limit} van {total} pagina's. Het draaien van meerdere pagina's geldt nog steeds voor alle overeenkomende pagina's.",
+    "pageLabel": "Pagina {page}",
+    "pageExistingLabel": "{angle}°",
+    "pageAngleFlow": "{from}° → {to}°",
+    "pageRotateLeft": "-90°",
+    "pageRotateRight": "+90°",
+    "pageReset": "Herstellen",
+    "pageRotateLeftAria": "Pagina {page} 90 graden linksom draaien",
+    "pageRotateRightAria": "Pagina {page} 90 graden rechtsom draaien",
+    "pageResetAria": "Draaiing van pagina {page} herstellen",
+    "privacyNote": "Verwerkt in je browser; je PDF wordt niet geüpload.",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "Kies een geldig .pdf-bestand.",
+    "errorEncrypted": "Deze PDF is versleuteld of met een wachtwoord beveiligd. Ontgrendel hem in een PDF-lezer voordat je pagina's draait.",
+    "errorCorrupt": "Deze PDF kan niet worden gelezen. Het bestand is mogelijk beschadigd of wordt niet ondersteund.",
+    "errorPdfFailed": "Er ging iets mis bij het verwerken van de PDF. Probeer een ander bestand.",
+    "errorRangeEmpty": "Voer minstens één paginanummer of bereik in (bijvoorbeeld: 1, 3-5).",
+    "errorRangeSyntax": "Ongeldige selectie bij \"{token}\". Gebruik paginanummers, bereiken (3-5) of trefwoorden (all, odd, even, first, last).",
+    "errorRangeOutOfRange": "Pagina {page} valt buiten het bereik. Voer waarden van 1 tot {total} in.",
+    "errorRangeNoPages": "Deze selectie komt met geen enkele pagina in je PDF overeen."
+  }
+}

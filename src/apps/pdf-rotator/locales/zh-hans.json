@@ -1,0 +1,78 @@
+{
+  "name": "旋转 PDF 页面",
+  "title": "旋转 PDF 页面并永久保存（浏览器内处理）",
+  "summary": "将单页或多页 PDF 旋转 90°、180° 或 270°，并在浏览器中永久保存新的方向。",
+  "description": "在浏览器中永久旋转任意 PDF 的页面，无需上传。支持全部页面、奇数页、偶数页、自定义页码范围或单页旋转。",
+  "keywords": "pdf 旋转 旋转pdf页面 pdf旋转90度 pdf颠倒纠正 pdf方向永久保存 在线旋转pdf 浏览器 隐私",
+  "steps": [
+    "选择或拖入一个 PDF 文件，在浏览器中读取页面、尺寸和已有的旋转角度。",
+    "使用批量操作（全部、奇数页、偶数页或页码范围）旋转 -90° 逆时针、+90° 顺时针或 180°，也可以用页面卡片上的按钮按 -90° 或 +90° 逐步旋转。",
+    "查看旋转后的预览和最终角度，然后点击“旋转并下载 PDF”永久保存更改。"
+  ],
+  "example": "对一个 4 页的 PDF scan-notes.pdf（所有页面均为 0°），选择偶数页并点击“+90° 顺时针”，再在第 1 页的卡片上点击两次 +90°。共修改三页（第 1 页 → 180°，第 2 页 → 90°，第 3 页保持 0°，第 4 页 → 90°），下载得到 scan-notes-rotated.pdf。",
+  "faqs": [
+    {
+      "q": "旋转是永久的，还是只改变查看效果？",
+      "a": "是永久的。本工具直接在 PDF 文件中更新每个已修改页面的内部 /Rotate 角度，因此遵循标准 /Rotate 设置的 PDF 阅读器、浏览器和打印机都会按新方向打开文档。"
+    },
+    {
+      "q": "我的 PDF 文件会被上传到别处吗？",
+      "a": "不会。PDF 在浏览器内存中读取、旋转和保存。本工具不会上传、发送或保存该文件，关闭或刷新标签页会清除所有文件数据。"
+    },
+    {
+      "q": "可以旋转受密码保护或加密的 PDF 吗？",
+      "a": "不可以。加密或受密码保护的 PDF 无法在此直接修改。请先在 PDF 阅读器中移除密码，再打开解锁后的副本进行旋转和保存。"
+    }
+  ],
+  "ui": {
+    "uploadLabel": "源 PDF 文件",
+    "dropHint": "将 PDF 文件拖到此处，或从设备中选择。文件不会被上传。",
+    "chooseFile": "选择 PDF 文件",
+    "removeFile": "移除文件",
+    "readingPdf": "正在读取 PDF 页面…",
+    "largeFileWarning": "此 PDF 大于 50 MB。处理在浏览器本地进行，可能占用更多内存。",
+    "bulkTitle": "批量旋转",
+    "targetLabel": "目标页面",
+    "targetAll": "全部页面",
+    "targetOdd": "奇数页",
+    "targetEven": "偶数页",
+    "targetRange": "自定义范围",
+    "rangeLabel": "页码范围",
+    "rangePlaceholder": "例如：1, 3-5, 8",
+    "rotateLeft": "-90° 逆时针",
+    "rotateRight": "+90° 顺时针",
+    "rotate180": "180°",
+    "resetAll": "全部重置",
+    "previewTitle": "页面与方向预览",
+    "emptyState": "打开 PDF 文件即可查看每页当前方向，单页或批量旋转，并下载永久旋转后的 PDF。",
+    "statTotalPages": "总页数",
+    "statModifiedPages": "已修改页数",
+    "outputFilenameLabel": "输出文件名",
+    "downloadButton": "旋转并下载 PDF",
+    "savingPdf": "正在保存旋转后的 PDF…",
+    "noChangesHint": "至少旋转一页后才能下载。",
+    "savedSuccess": "已将 {count} 个旋转页面保存到 {filename}。",
+    "cardCapNote": "共 {total} 页，仅显示前 {limit} 页的操作卡片。批量旋转仍适用于所有匹配页面。",
+    "pageLabel": "第 {page} 页",
+    "pageExistingLabel": "{angle}°",
+    "pageAngleFlow": "{from}° → {to}°",
+    "pageRotateLeft": "-90°",
+    "pageRotateRight": "+90°",
+    "pageReset": "重置",
+    "pageRotateLeftAria": "将第 {page} 页逆时针旋转 90 度",
+    "pageRotateRightAria": "将第 {page} 页顺时针旋转 90 度",
+    "pageResetAria": "重置第 {page} 页的旋转",
+    "privacyNote": "在浏览器中处理；你的 PDF 不会被上传。",
+    "unitBytes": "B",
+    "unitKb": "KB",
+    "unitMb": "MB",
+    "errorNotPdf": "请选择有效的 .pdf 文件。",
+    "errorEncrypted": "此 PDF 受密码保护或已加密。请先在 PDF 阅读器中解锁，再旋转页面。",
+    "errorCorrupt": "无法读取此 PDF。文件可能已损坏或不受支持。",
+    "errorPdfFailed": "处理 PDF 时出错。请尝试其他文件。",
+    "errorRangeEmpty": "请至少输入一个页码或范围（例如：1, 3-5）。",
+    "errorRangeSyntax": "“{token}”附近的选择无效。请使用页码、范围（3-5）或关键字（all、odd、even、first、last）。",
+    "errorRangeOutOfRange": "第 {page} 页超出范围。请输入 1 到 {total} 之间的值。",
+    "errorRangeNoPages": "PDF 中没有符合此条件的页面。"
+  }
+}
