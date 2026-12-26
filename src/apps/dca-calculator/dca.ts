@@ -194,6 +194,19 @@ export function buildMonthlyRates(
   return { rates, recoveryAnnualReturnPct };
 }
 
+/**
+ * Year labels for the chart axis. The horizon is always the last label; a regular tick
+ * less than half a step before it is dropped so the two labels do not overlap.
+ */
+export function buildYearTicks(horizonYears: number): number[] {
+  const step = horizonYears <= 10 ? 1 : horizonYears <= 20 ? 2 : horizonYears <= 35 ? 5 : 10;
+  const ticks: number[] = [];
+  for (let y = 0; y < horizonYears; y += step) ticks.push(y);
+  if (horizonYears - ticks[ticks.length - 1] < step / 2) ticks.pop();
+  ticks.push(horizonYears);
+  return ticks;
+}
+
 function computeMaxDrawdownPct(values: readonly number[]): number {
   if (values.length === 0) return 0;
   let peak = values[0];
@@ -349,7 +362,9 @@ function simulateScenario(
     dcaAvgCost: dcaShares > 0 ? dcaTotalCostBasis / dcaShares : INITIAL_PRICE,
     dcaMaxDrawdownPct: computeMaxDrawdownPct(dcaValues),
     difference,
-    differencePct: dcaFinal > 0 ? (difference / dcaFinal) * 100 : 0,
+    // "Wins by X%" is measured against the losing strategy, whichever side wins.
+    differencePct:
+      Math.min(lumpSumFinal, dcaFinal) > 0 ? (difference / Math.min(lumpSumFinal, dcaFinal)) * 100 : 0,
     winner,
   };
 

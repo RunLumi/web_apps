@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { csvLayoutFor } from '../src/lib/i18n/format.ts';
 import {
   MAX_INPUT_BYTES,
   PRESETS,
@@ -242,4 +243,23 @@ test('returns clear errors for empty, oversized, malformed, and invalid-threshol
   });
   assert.equal(badCps.ok, false);
   if (!badCps.ok) assert.equal(badCps.error, 'invalid_max_cps');
+});
+
+test('counts a literal "<" as text while still stripping markup and WebVTT timestamps', () => {
+  assert.equal(stripSubtitleTags('I <3 you ->'), 'I <3 you ->');
+  assert.equal(stripSubtitleTags('2 < 5 > 1'), '2 < 5 > 1');
+  assert.equal(stripSubtitleTags('<c.loud>Hi</c> <00:00:01.500><i>there</i>'), 'Hi there');
+});
+
+test('CSV uses semicolons and decimal commas for locales such as German', () => {
+  const srt = ['1', '00:00:00,000 --> 00:00:02,000', 'Yes; no, maybe'].join('\n');
+  const res = analyzeSubtitles(srt, PRESETS.netflix, csvLayoutFor('de'));
+  if (!res.ok) assert.fail(res.error);
+  const [header, row] = res.csv.split('\r\n');
+  assert.ok(header.startsWith('Cue;Start;End;Duration (ms);'));
+  assert.equal(row, '1;00:00:00,000;00:00:02,000;2000;1;14;14;7,0;;PASS;;"Yes; no, maybe"');
+
+  const english = analyzeSubtitles(srt, PRESETS.netflix, csvLayoutFor('en'));
+  if (!english.ok) assert.fail(english.error);
+  assert.ok(english.csv.includes(',7.0,'));
 });

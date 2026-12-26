@@ -1,11 +1,11 @@
 {
   "name": "Kiểm tra độ dài dòng & tốc độ đọc phụ đề (CPS)",
   "title": "Kiểm tra CPS và độ dài dòng phụ đề SRT, WebVTT chuẩn QA",
-  "summary": "Kiểm tra phụ đề SRT và VTT theo chuẩn Netflix, BBC, YouTube về tốc độ đọc CPS, độ dài dòng, thời lượng, khoảng nghỉ và chồng lấp hoàn toàn ngoại tuyến.",
-  "description": "Rà soát tệp phụ đề SRT và WebVTT ngay trên trình duyệt. Tự động loại thẻ HTML trước khi tính CPS, bắt lỗi dòng quá dài, quá nhiều dòng, hiển thị quá nhanh/chậm, khoảng nghỉ hẹp hoặc chồng lấp theo chuẩn Netflix, BBC, YouTube hay ngưỡng tùy chỉnh và xuất báo cáo CSV.",
+  "summary": "Kiểm tra phụ đề SRT và VTT theo chuẩn Netflix, BBC, YouTube về tốc độ đọc CPS, độ dài dòng, thời lượng, khoảng nghỉ và chồng lấp.",
+  "description": "Kiểm tra phụ đề SRT, WebVTT: tốc độ đọc CPS, độ dài dòng, thời lượng, khoảng nghỉ, chồng lấp theo Netflix, BBC, YouTube hay tùy chỉnh. Xuất CSV.",
   "keywords": "kiem tra phu de cps srt vtt toc do doc do dai dong qa netflix bbc youtube thoi luong phu de",
   "steps": [
-    "Dán nội dung phụ đề SRT hoặc WebVTT vào ô nhập hoặc tải tệp .srt, .vtt, .txt từ máy (tối đa 2 MB). Mẫu 5 câu phụ đề được nạp sẵn để bạn thấy ngay cách gắn cờ lỗi.",
+    "Dán nội dung phụ đề SRT hoặc WebVTT vào ô nhập hoặc mở tệp .srt, .vtt, .txt trên máy (tối đa 2 MB). Mẫu 5 câu phụ đề được nạp sẵn để bạn thấy ngay cách gắn cờ lỗi.",
     "Chọn chuẩn nền tảng (Netflix, BBC / Truyền hình hoặc YouTube / Web), hoặc chỉnh sửa trực tiếp các ngưỡng như CPS tối đa, ký tự/dòng, số dòng, thời lượng và khoảng nghỉ tối thiểu để chuyển sang chế độ Tùy chỉnh.",
     "Xem điểm đạt chuẩn, thống kê tổng quan và bảng chi tiết có bộ lọc lỗi, sau đó sao chép hoặc tải xuống toàn bộ báo cáo QA dạng tệp .csv."
   ],
@@ -17,17 +17,17 @@
     },
     {
       "q": "Ngưỡng phụ đề của Netflix, BBC và YouTube khác nhau thế nào?",
-      "a": "Netflix mặc định 42 ký tự/dòng, tối đa 2 dòng, 17 CPS cho nội dung người lớn (mức trần tối đa 20 CPS ở một số thị trường), thời lượng 833–7.000 ms và khoảng nghỉ tối thiểu 83 ms. BBC / Truyền hình chặt hơn về độ rộng và thời gian: 37 ký tự/dòng, 2 dòng, 17 CPS, 1.000–6.000 ms và khoảng nghỉ 80 ms. YouTube / Web cho phép tốc độ cao hơn ở mức 20 CPS, 42 ký tự/dòng, 2 dòng, 700–7.000 ms và không bắt buộc khoảng nghỉ tối thiểu (0 ms)."
+      "a": "Netflix mặc định 42 ký tự/dòng, tối đa 2 dòng, 17 CPS cho nội dung người lớn (mức trần tối đa 20 CPS ở một số thị trường), thời lượng 833–7.000 ms và khoảng nghỉ tối thiểu 83 ms. BBC / Truyền hình chặt hơn về độ rộng và thời gian: 37 ký tự/dòng, 2 dòng, 17 CPS, 1.000–6.000 ms và khoảng nghỉ 80 ms. YouTube / Web cho phép tốc độ cao hơn ở mức 20 CPS, 42 ký tự/dòng, 2 dòng, 700–7.000 ms và không bắt buộc khoảng nghỉ tối thiểu (0 ms). Các chuẩn này chủ yếu phù hợp với phụ đề chữ Latinh; với hệ chữ khác như tiếng Nhật hay tiếng Trung, hãy đặt ngưỡng theo hướng dẫn của khách hàng hoặc nền tảng."
     },
     {
       "q": "Tệp phụ đề của tôi có bị tải lên máy chủ khi kiểm tra không?",
-      "a": "Không. Toàn bộ quá trình đọc tệp, lọc thẻ, tính CPS, phát hiện lỗi và xuất báo cáo CSV đều chạy cục bộ ngay trong trình duyệt của bạn, không gửi bất kỳ yêu cầu mạng nào. Kịch bản và phụ đề chưa phát hành luôn nằm an toàn trên thiết bị của bạn."
+      "a": "Không. Mã chạy trong trình duyệt của bạn đọc và kiểm tra nội dung phụ đề rồi tạo báo cáo CSV. Công cụ không gửi đi hay lưu lại nội dung hoặc báo cáo đó."
     }
   ],
   "ui": {
     "inputHeading": "Dữ liệu phụ đề (SRT / WebVTT)",
     "inputPlaceholder": "Dán nội dung phụ đề SRT hoặc WebVTT vào đây…",
-    "loadFile": "Tải tệp",
+    "loadFile": "Mở tệp",
     "loadSample": "Nạp mẫu",
     "clear": "Xóa",
     "presetHeading": "Chuẩn QA nền tảng",
@@ -51,7 +51,7 @@
     "unitMs": "ms",
     "unitSec": "giây",
     "outputHeading": "Báo cáo QA",
-    "emptyPrompt": "Dán phụ đề SRT hoặc WebVTT, hoặc tải tệp lên để bắt đầu kiểm tra tốc độ đọc và độ dài dòng.",
+    "emptyPrompt": "Dán phụ đề SRT hoặc WebVTT, hoặc mở tệp để bắt đầu kiểm tra tốc độ đọc và độ dài dòng.",
     "formatDetectedLabel": "Định dạng nhận diện",
     "formatSrt": "SRT",
     "formatVtt": "WebVTT",

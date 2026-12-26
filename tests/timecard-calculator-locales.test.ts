@@ -47,7 +47,22 @@ function packProblems(en: unknown, pack: unknown): string[] {
 }
 
 test('every pack matches en.json and fits the search result limits', () => {
-  for (const id of ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'])
+  for (const id of [
+    'en',
+    'vi',
+    'es-419',
+    'es-es',
+    'de',
+    'ja',
+    'fr',
+    'pt-br',
+    'pt-pt',
+    'it',
+    'nl',
+    'ko',
+    'zh-hans',
+    'zh-hant',
+  ])
     assert.ok(packs.has(id), id);
   for (const [id, pack] of packs) assert.deepEqual(packProblems(packs.get('en'), pack), [], id);
 });
@@ -105,7 +120,7 @@ test('CSV follows the locale delimiter and decimal separator', () => {
   const res = calculateTimecard(week, DEFAULT_OPTIONS);
   if (!res.ok) assert.fail(res.error.message);
 
-  for (const lang of ['de', 'es-es', 'vi'] as const) {
+  for (const lang of ['de', 'es-es', 'nl', 'vi'] as const) {
     const layout = csvLayoutFor(lang);
     const lines: string[] = formatTimecardCsv(res.value, labels, layout).split('\r\n');
     if (lang === 'vi') {
@@ -117,5 +132,17 @@ test('CSV follows the locale delimiter and decimal separator', () => {
     assert.ok(lines.includes('Total;;;;;;44:00;44,00'));
     assert.ok(lines.includes('Overtime hours;4,00'));
     assert.ok(lines.includes('Total gross pay;1150,00'));
+  }
+});
+
+test('the Dutch, Korean and Chinese packs leave no string in English', () => {
+  const source = leaves(packs.get('en'));
+  for (const id of ['nl', 'ko', 'zh-hans', 'zh-hant']) {
+    const target = leaves(packs.get(id));
+    assert.deepEqual(
+      [...source.keys()].filter((key) => source.get(key) === target.get(key)),
+      [],
+      id,
+    );
   }
 });

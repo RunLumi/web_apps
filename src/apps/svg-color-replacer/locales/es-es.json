@@ -2,10 +2,10 @@
   "name": "Cambiador de colores SVG",
   "title": "Cambiar el color de un SVG y sustituir su paleta",
   "summary": "Localiza los colores hex, rgb() y con nombre de un SVG, intercámbialos o pásalos a currentColor, escala de grises o invertidos en tu navegador.",
-  "description": "Sube o pega un SVG de hasta 500 KB y cambia uno a uno los colores de relleno, trazo y degradado, intercambia dos o aplica currentColor, grises o inversión.",
+  "description": "Abre o pega un SVG de hasta 500 KB y cambia uno a uno los colores de relleno, trazo y degradado, intercambia dos o aplica currentColor, grises o inversión.",
   "keywords": "cambiar color svg online sustituir colores svg editar paleta svg convertir svg a currentcolor pasar svg a escala de grises invertir colores svg",
   "steps": [
-    "Sube un archivo .svg o pega el código SVG (hasta 500 KB) en el editor para analizar los colores de fill, stroke, stop-color y estilos en línea.",
+    "Abre un archivo .svg o pega el código SVG (hasta 500 KB) en el editor para analizar los colores de fill, stroke, stop-color y estilos en línea.",
     "Ajusta cada muestra con el selector de color o el campo hex, intercambia dos colores o usa las acciones en bloque A currentColor, Escala de grises o Invertir.",
     "Compara las vistas previas de antes y después y, a continuación, copia el código SVG recoloreado o descarga el archivo .svg actualizado."
   ],
@@ -16,7 +16,7 @@
       "a": "Al sustituir los colores fijos por currentColor, un SVG en línea hereda automáticamente el color de texto CSS que lo rodea. Así un único icono se adapta al modo claro, al modo oscuro, a los estados hover y a los temas de botones sin exportar varias variantes."
     },
     {
-      "q": "¿Es seguro pegar o subir aquí archivos SVG que no son de confianza?",
+      "q": "¿Es seguro pegar o abrir aquí archivos SVG que no son de confianza?",
       "a": "Tu SVG se lee y se recolorea en tu navegador; nunca se envía, se guarda ni se añade a la dirección de la página. En lugar de insertar el SVG en el DOM de la página, las vistas previas se muestran mediante URL Blob aisladas en etiquetas <img>, tras eliminar las etiquetas script, los bloques foreignObject, los controladores de eventos en línea y los enlaces javascript:."
     },
     {
@@ -26,7 +26,7 @@
   ],
   "ui": {
     "inputHeading": "Código fuente SVG",
-    "uploadLabel": "Subir archivo .svg",
+    "uploadLabel": "Abrir archivo .svg",
     "uploadHint": "Máx. 500 KB · Se procesa en tu navegador",
     "loadSample": "Cargar ejemplo",
     "clearInput": "Vaciar",
@@ -60,7 +60,7 @@
     "statsReplaced": "Coincidencias sustituidas",
     "outputHeading": "SVG recoloreado",
     "copySvg": "Copiar SVG",
-    "errorEmpty": "Pega código SVG o sube un archivo .svg para empezar.",
+    "errorEmpty": "Pega código SVG o abre un archivo .svg para empezar.",
     "errorTooLarge": "El SVG supera el límite de 500 KB. Prueba a optimizarlo o a quitar antes las imágenes rasterizadas incrustadas.",
     "errorInvalidSvg": "La entrada debe contener un elemento <svg> válido.",
     "errorFileType": "Selecciona un archivo .svg.",

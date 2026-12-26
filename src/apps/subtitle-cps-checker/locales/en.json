@@ -1,11 +1,11 @@
 {
   "name": "Subtitle Line Length & Reading Speed (CPS) Checker",
   "title": "Subtitle CPS & Line Length Checker for SRT and WebVTT QA",
-  "summary": "Check SRT and VTT subtitles against Netflix, BBC, and YouTube limits for CPS reading speed, line length, duration, gaps, and overlaps offline.",
-  "description": "Audit SRT and WebVTT subtitle files directly in your browser. Measure characters per second (CPS) with HTML tags stripped, check line length and line count, catch short durations, overlaps, and tight gaps using Netflix, BBC, YouTube, or custom QA presets, and export a CSV report.",
+  "summary": "Check SRT and VTT subtitles against Netflix, BBC, and YouTube limits for CPS reading speed, line length, duration, gaps, and overlaps.",
+  "description": "Check SRT and WebVTT subtitles for CPS reading speed, line length, duration, gaps and overlaps with Netflix, BBC, YouTube or custom limits. CSV export.",
   "keywords": "subtitle cps checker srt reading speed validator line length qa netflix bbc youtube subtitle timing checker vtt",
   "steps": [
-    "Paste SRT or WebVTT subtitles into the editor or upload a local .srt, .vtt, or .txt file (up to 2 MB). The built-in 5-cue sample loads automatically so you can see QA flags right away.",
+    "Paste SRT or WebVTT subtitles into the editor or open a local .srt, .vtt, or .txt file (up to 2 MB). The built-in 5-cue sample loads automatically so you can see QA flags right away.",
     "Choose a platform preset (Netflix, BBC / Broadcast, or YouTube / Web), or edit any threshold such as max CPS, characters per line, max lines, min/max duration, or minimum gap to switch to Custom mode.",
     "Review the compliance score, summary metrics, and issue-filtered cue table, then copy or download the full QA report as a .csv file."
   ],
@@ -17,11 +17,11 @@
     },
     {
       "q": "How do Netflix, BBC, and YouTube subtitle limits differ?",
-      "a": "Netflix defaults to 42 characters per line, 2 lines max, 17 CPS for adult programs (with 20 CPS as a strict upper tolerance in some regions), 833–7,000 ms duration, and an 83 ms minimum gap. BBC / Broadcast is stricter on line width and timing: 37 characters per line, 2 lines max, 17 CPS, 1,000–6,000 ms duration, and an 80 ms gap. YouTube / Web allows faster captions at 20 CPS with 42 characters per line, 2 lines max, 700–7,000 ms duration, and a 0 ms minimum gap."
+      "a": "Netflix defaults to 42 characters per line, 2 lines max, 17 CPS for adult programs (with 20 CPS as a strict upper tolerance in some regions), 833–7,000 ms duration, and an 83 ms minimum gap. BBC / Broadcast is stricter on line width and timing: 37 characters per line, 2 lines max, 17 CPS, 1,000–6,000 ms duration, and an 80 ms gap. YouTube / Web allows faster captions at 20 CPS with 42 characters per line, 2 lines max, 700–7,000 ms duration, and a 0 ms minimum gap. These presets mainly suit Latin-script subtitles; for other scripts such as Japanese or Chinese, set limits from your client's or platform's style guide."
     },
     {
       "q": "Are my subtitle files uploaded to a server during QA?",
-      "a": "No. Parsing, tag stripping, CPS calculations, issue detection, and CSV report generation all run locally in your browser with zero network requests. Unreleased scripts and caption tracks never leave your device."
+      "a": "No. Code running in your browser reads and checks the subtitle text and builds the CSV report. The tool never sends or saves the text or the report."
     }
   ],
   "ui": {
@@ -51,7 +51,7 @@
     "unitMs": "ms",
     "unitSec": "s",
     "outputHeading": "QA report",
-    "emptyPrompt": "Paste SRT or WebVTT subtitles or upload a file to run reading speed and line length checks.",
+    "emptyPrompt": "Paste SRT or WebVTT subtitles or open a file to run reading speed and line length checks.",
     "formatDetectedLabel": "Detected format",
     "formatSrt": "SRT",
     "formatVtt": "WebVTT",

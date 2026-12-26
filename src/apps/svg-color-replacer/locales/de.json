@@ -2,10 +2,10 @@
   "name": "SVG-Farben ersetzen",
   "title": "SVG-Farben ändern und Farbpalette online ersetzen",
   "summary": "Hex-, rgb()- und benannte Farben in einer SVG-Datei finden, tauschen oder im Browser in currentColor, Graustufen oder invertierte Farben umwandeln.",
-  "description": "SVG bis 500 KB hochladen oder einfügen, Füll-, Kontur- und Verlaufsfarben ändern, zwei tauschen oder currentColor, Graustufen oder Invertieren nutzen.",
+  "description": "SVG bis 500 KB öffnen oder einfügen, Füll-, Kontur- und Verlaufsfarben ändern, zwei tauschen oder currentColor, Graustufen oder Invertieren nutzen.",
   "keywords": "svg farbe ändern svg farben ersetzen online svg farbpalette bearbeiten svg in currentcolor umwandeln svg graustufen svg farben invertieren",
   "steps": [
-    "Laden Sie eine .svg-Datei hoch oder fügen Sie SVG-Code (bis 500 KB) in den Editor ein, um die Farben in fill, stroke, stop-color und Inline-Styles zu erfassen.",
+    "Öffnen Sie eine .svg-Datei oder fügen Sie SVG-Code (bis 500 KB) in den Editor ein, um die Farben in fill, stroke, stop-color und Inline-Styles zu erfassen.",
     "Passen Sie einzelne Farben mit dem Farbwähler oder dem Hex-Feld an, tauschen Sie zwei Farben oder nutzen Sie die Sammelaktionen Zu currentColor, Graustufen oder Invertieren.",
     "Vergleichen Sie die Vorschau vorher und nachher, kopieren Sie dann den umgefärbten SVG-Code oder laden Sie die neue .svg-Datei herunter."
   ],
@@ -16,7 +16,7 @@
       "a": "Mit currentColor statt fest eingetragener Farben übernimmt ein inline eingebundenes SVG automatisch die umgebende CSS-Textfarbe. So passt sich eine einzige Icon-Datei an hellen und dunklen Modus, Hover-Zustände und Button-Designs an, ohne dass mehrere Farbvarianten exportiert werden müssen."
     },
     {
-      "q": "Ist es sicher, SVG-Dateien aus unbekannter Quelle einzufügen oder hochzuladen?",
+      "q": "Ist es sicher, SVG-Dateien aus unbekannter Quelle einzufügen oder zu öffnen?",
       "a": "Ihr SVG wird in Ihrem Browser gelesen und umgefärbt; es wird weder gesendet noch gespeichert noch an die Seitenadresse angehängt. Das SVG wird nicht direkt in das DOM der Seite eingesetzt: Die Vorschauen erscheinen über isolierte Blob-URLs in <img>-Elementen, nachdem script-Tags, foreignObject-Blöcke, Inline-Ereignishandler und javascript:-Links entfernt wurden."
     },
     {
@@ -26,7 +26,7 @@
   ],
   "ui": {
     "inputHeading": "SVG-Quelltext",
-    "uploadLabel": ".svg-Datei hochladen",
+    "uploadLabel": ".svg-Datei öffnen",
     "uploadHint": "Max. 500 KB · Verarbeitung in Ihrem Browser",
     "loadSample": "Beispiel laden",
     "clearInput": "Leeren",
@@ -60,7 +60,7 @@
     "statsReplaced": "Ersetzte Treffer",
     "outputHeading": "Umgefärbter SVG-Code",
     "copySvg": "SVG kopieren",
-    "errorEmpty": "Fügen Sie SVG-Code ein oder laden Sie eine .svg-Datei hoch, um zu beginnen.",
+    "errorEmpty": "Fügen Sie SVG-Code ein oder öffnen Sie eine .svg-Datei, um zu beginnen.",
     "errorTooLarge": "Das SVG überschreitet die Grenze von 500 KB. Optimieren Sie es oder entfernen Sie zuerst eingebettete Rasterbilder.",
     "errorInvalidSvg": "Die Eingabe muss ein gültiges <svg>-Element enthalten.",
     "errorFileType": "Bitte wählen Sie eine .svg-Datei.",

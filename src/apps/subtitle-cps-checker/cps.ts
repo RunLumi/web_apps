@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type SubtitleFormat = 'srt' | 'vtt';
 
 export type PresetId = 'netflix' | 'bbc' | 'youtube' | 'custom';
@@ -167,7 +169,8 @@ const FLOAT_EPSILON = 1e-9;
 
 const TIMING_ARROW = '-->';
 const TIMESTAMP_RE = /^(?:(\d{1,3}):)?([0-5]\d):([0-5]\d)[,.](\d{1,3})$/;
-const HTML_TAG_RE = /<[^>]*>/g;
+// Markup tags and WebVTT inline timestamps only, so a literal "<3" stays counted.
+const HTML_TAG_RE = /<(?:\/?[a-z][^<>]*|\/|(?:\d+:)?\d{2}:\d{2}\.\d{3})>/gi;
 const ASS_TAG_RE = /\{\\[^}]*\}/g;
 const WEBVTT_HEADER_RE = /^WEBVTT(?:[\t ]|$)/i;
 const WEBVTT_META_BLOCK_RE = /^(?:NOTE(?:[\t \n]|$)|STYLE\b|REGION\b)/i;
@@ -388,15 +391,23 @@ function emptyIssueCounts(): Record<IssueCode, number> {
   };
 }
 
-export function escapeCsvField(value: string | number): string {
+const DEFAULT_CSV_LAYOUT: CsvLayout = { delimiter: ',', decimal: '.' };
+
+export function escapeCsvField(value: string | number, delimiter: CsvLayout['delimiter'] = ','): string {
   const str = String(value);
-  if (str.includes('"') || str.includes(',') || str.includes('\n') || str.includes('\r')) {
+  if (str.includes('"') || str.includes(delimiter) || str.includes('\n') || str.includes('\r')) {
     return `"${str.replace(/"/g, '""')}"`;
   }
   return str;
 }
 
-export function buildCsvReport(cues: AnalyzedCue[], format: SubtitleFormat): string {
+export function buildCsvReport(
+  cues: AnalyzedCue[],
+  format: SubtitleFormat,
+  { delimiter, decimal }: CsvLayout = DEFAULT_CSV_LAYOUT,
+): string {
+  const encodeRow = (row: (string | number)[]) =>
+    row.map((value) => escapeCsvField(value, delimiter)).join(delimiter);
   const header = [
     'Cue',
     'Start',
@@ -412,7 +423,7 @@ export function buildCsvReport(cues: AnalyzedCue[], format: SubtitleFormat): str
     'Text',
   ];
 
-  const rows: string[] = [header.map(escapeCsvField).join(',')];
+  const rows: string[] = [encodeRow(header)];
 
   for (const cue of cues) {
     const issueSummary = cue.issues.map((issue) => issue.code).join('; ');
@@ -424,19 +435,23 @@ export function buildCsvReport(cues: AnalyzedCue[], format: SubtitleFormat): str
       cue.lineCount,
       cue.charCount,
       cue.longestLine,
-      cue.cps.toFixed(1),
+      cue.cps.toFixed(1).replace('.', decimal),
       cue.gapNextMs === null ? '' : cue.gapNextMs,
       cue.ok ? 'PASS' : 'ISSUE',
       issueSummary,
       cue.cleanLines.join(' / '),
     ];
-    rows.push(row.map(escapeCsvField).join(','));
+    rows.push(encodeRow(row));
   }
 
   return rows.join('\r\n');
 }
 
-export function analyzeSubtitles(rawInput: string, thresholds: Thresholds): AnalyzeResult {
+export function analyzeSubtitles(
+  rawInput: string,
+  thresholds: Thresholds,
+  csvLayout?: CsvLayout,
+): AnalyzeResult {
   const thresholdError = validateThresholds(thresholds);
   if (thresholdError) {
     return { ok: false, error: thresholdError };
@@ -572,6 +587,6 @@ export function analyzeSubtitles(rawInput: string, thresholds: Thresholds): Anal
       complianceScore,
       issueCounts,
     },
-    csv: buildCsvReport(analyzedCues, parsed.format),
+    csv: buildCsvReport(analyzedCues, parsed.format, csvLayout),
   };
 }

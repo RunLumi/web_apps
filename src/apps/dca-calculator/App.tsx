@@ -4,6 +4,7 @@ import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildYearlyCsv,
+  buildYearTicks,
   DEFAULT_INPUT,
   LIMITS,
   SCENARIOS,
@@ -121,14 +122,7 @@ function ComparisonChart({
 
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => minVal + (maxVal - minVal) * t);
 
-  const yearStep = horizonYears <= 10 ? 1 : horizonYears <= 20 ? 2 : horizonYears <= 35 ? 5 : 10;
-  const xTicks: number[] = [];
-  for (let y = 0; y <= horizonYears; y += yearStep) {
-    xTicks.push(y);
-  }
-  if (xTicks[xTicks.length - 1] !== horizonYears) {
-    xTicks.push(horizonYears);
-  }
+  const xTicks = buildYearTicks(horizonYears);
 
   const last = series[series.length - 1];
   const dcaEndMonth = Math.max(0, dcaMonths - 1);

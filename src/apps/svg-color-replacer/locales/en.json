@@ -2,10 +2,10 @@
   "name": "SVG color replacer",
   "title": "SVG color replacer & bulk palette recolorer",
   "summary": "Find the hex, rgb() and named colors in an SVG, swap them, or convert them to currentColor, grayscale or inverted colors in your browser.",
-  "description": "Upload or paste an SVG up to 500 KB, then change its fill, stroke and gradient colors one by one, swap two, or apply currentColor, grayscale or invert.",
+  "description": "Open or paste an SVG up to 500 KB, then change its fill, stroke and gradient colors one by one, swap two, or apply currentColor, grayscale or invert.",
   "keywords": "svg color replacer bulk recolor svg palette swapper convert svg to currentcolor grayscale svg invert svg colors",
   "steps": [
-    "Upload a local .svg file or paste SVG markup (up to 500 KB) into the editor to scan fill, stroke, stop-color, and inline style colors.",
+    "Open a local .svg file or paste SVG markup (up to 500 KB) into the editor to scan fill, stroke, stop-color, and inline style colors.",
     "Adjust individual swatches with the color picker or hex input, swap two colors, or trigger bulk actions like To currentColor, Grayscale, or Invert.",
     "Compare the live before-and-after previews, then copy the recolored SVG markup or download the updated .svg file."
   ],
@@ -16,7 +16,7 @@
       "a": "Replacing hardcoded colors with currentColor lets an inline SVG automatically inherit the surrounding CSS text color. That way a single icon asset adapts effortlessly to light mode, dark mode, hover states, and button themes without exporting multiple color variants."
     },
     {
-      "q": "Is it safe to paste or upload untrusted SVG files here?",
+      "q": "Is it safe to paste or open untrusted SVG files here?",
       "a": "Your SVG is read and recolored in your browser; it is never sent, saved or added to the page address. Rather than injecting raw SVG into the page DOM, the before-and-after previews render via isolated <img> Blob URLs with script tags, foreignObject blocks, inline event handlers, and javascript: links stripped defensively."
     },
     {
@@ -26,7 +26,7 @@
   ],
   "ui": {
     "inputHeading": "SVG source",
-    "uploadLabel": "Upload .svg file",
+    "uploadLabel": "Open .svg file",
     "uploadHint": "Max 500 KB · Processed locally in your browser",
     "loadSample": "Load sample",
     "clearInput": "Clear",
@@ -60,7 +60,7 @@
     "statsReplaced": "Replaced matches",
     "outputHeading": "Recolored SVG output",
     "copySvg": "Copy SVG",
-    "errorEmpty": "Paste SVG markup or upload an .svg file to begin.",
+    "errorEmpty": "Paste SVG markup or open an .svg file to begin.",
     "errorTooLarge": "SVG exceeds the 500 KB limit. Try optimizing or removing embedded raster images first.",
     "errorInvalidSvg": "Input must contain a valid <svg> element.",
     "errorFileType": "Please choose an .svg file.",
