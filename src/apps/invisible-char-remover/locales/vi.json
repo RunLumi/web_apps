@@ -1,8 +1,8 @@
 {
   "name": "Phát hiện & Xóa ký tự ẩn, khoảng trắng độ rộng 0",
-  "title": "Tìm và loại bỏ ký tự ẩn ZWSP, BOM, NBSP và mã điều khiển hướng bidi Unicode",
+  "title": "Xóa khoảng trắng độ rộng 0, BOM, NBSP, ký tự bidi ẩn",
   "summary": "Hiện rõ các ký tự Unicode vô hình như ZWSP, BOM, gạch nối mềm, NBSP và mã bidi gây rủi ro Trojan Source, rồi làm sạch văn bản an toàn ngay trên trình duyệt.",
-  "description": "Công cụ phát hiện và làm sạch ký tự ẩn chạy hoàn toàn ngoại tuyến. Đánh dấu trực quan khoảng trắng độ rộng 0, BOM, NBSP, mã điều khiển ASCII, bộ chọn biến thể và mã bidi Trojan Source, đồng thời hỗ trợ giữ nguyên chuỗi emoji ZWJ.",
+  "description": "Công cụ miễn phí trên trình duyệt: tìm và xóa khoảng trắng độ rộng 0, BOM, NBSP, ký tự bidi ẩn. Đánh dấu từng ký tự, làm sạch văn bản, giữ nguyên emoji.",
   "keywords": "xóa ký tự ẩn khoảng trắng độ rộng 0 zwsp bom nbsp bidi trojan source unicode làm sạch văn bản",
   "steps": [
     "Dán văn bản, mã nguồn, JSON hoặc nội dung sao chép từ web (tối đa 500 KB) vào ô nhập liệu, hoặc bấm nạp mẫu có sẵn.",
@@ -48,7 +48,7 @@
     "tabCleaned": "Văn bản đã làm sạch",
     "tabRevealed": "Đánh dấu ký tự ẩn",
     "bidiAlertStrong": "Cảnh báo bảo mật (Trojan Source): phát hiện mã ghi đè hoặc cô lập hướng hai chiều (bidi). Các ký tự này có thể đảo thứ tự hiển thị mã nguồn và che giấu logic khi duyệt mã.",
-    "bidiAlertMark": "Cảnh báo: phát hiện dấu định hướng hai chiều (LRM/RLM) trong văn bản. Hãy kiểm tra xem chúng có được chủ đích sử dụng hay không.",
+    "bidiAlertMark": "Cảnh báo: phát hiện dấu định hướng hai chiều (LRM/RLM/ALM) trong văn bản. Hãy kiểm tra xem chúng có được chủ đích sử dụng hay không.",
     "bidiDetectedCount": "Số mã bidi tìm thấy:",
     "emptyPrompt": "Nhập hoặc dán văn bản để phát hiện ký tự ẩn.",
     "cleanStatus": "Không tìm thấy ký tự Unicode ẩn hay đáng ngờ nào.",

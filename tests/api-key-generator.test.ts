@@ -171,6 +171,19 @@ describe('api-key-generator', () => {
     assert.ok(Math.abs(res.entropyBits - 8 * Math.log2(3)) < 1e-12);
   });
 
+  it('never samples line breaks from a custom alphabet into a key', () => {
+    const res = generateKeys(
+      { format: 'custom', customAlphabet: 'ab\r\n', length: 4, count: 2 },
+      makeFixedStreamRng([0, 1, 2, 3]),
+    );
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(res.dedupedAlphabet, 'ab');
+    assert.equal(res.alphabetSize, 2);
+    assert.equal(res.removedDuplicates, 0);
+    assert.equal(res.entropyBits, 4);
+    for (const key of res.keys) assert.match(key, /^[ab]{4}$/);
+  });
+
   it('validates prefix rules strictly', () => {
     assert.deepEqual(validatePrefix(''), { ok: true, value: '' });
     assert.deepEqual(validatePrefix('sk_live_'), { ok: true, value: 'sk_live_' });

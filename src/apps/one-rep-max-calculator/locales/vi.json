@@ -1,8 +1,8 @@
 {
   "name": "Tính mức tạ tối đa 1 lần (1RM)",
-  "title": "Tính mức tạ tối đa 1RM & Bảng phần trăm tập luyện (7 công thức)",
+  "title": "Tính 1RM: mức tạ tối đa & bảng phần trăm tập luyện",
   "summary": "Ước tính mức tạ tối đa 1 lần nâng (1RM) theo 7 công thức chuẩn (Epley, Brzycki, Lombardi, Mayhew, O'Conner, Wathan, Lander), tính tỷ lệ sức mạnh theo cân nặng, làm tròn theo bánh tạ và tạo bảng phần trăm tập 50%–100% xuất CSV.",
-  "description": "Công cụ tính 1RM miễn phí chạy ngay trên trình duyệt, so sánh đồng thời 7 công thức phổ biến, hỗ trợ đơn vị kg/lb, làm tròn theo bước bánh tạ chuẩn, tính tỷ lệ sức mạnh trên trọng lượng cơ thể và tải bảng phần trăm tập luyện dạng CSV.",
+  "description": "Công cụ tính 1RM miễn phí trên trình duyệt: so sánh 7 công thức theo kg hoặc lb, làm tròn theo bánh tạ và xem bảng phần trăm tập luyện.",
   "keywords": "tính 1rm mức tạ tối đa 1 lần one rep max công thức epley brzycki lombardi mayhew oconner wathan lander bảng phần trăm tập gym powerlifting weightlifting làm tròn bánh tạ",
   "steps": [
     "Chọn đơn vị kg hoặc lb, sau đó nhập mức tạ đã nâng và số lần lặp (1–20 rep) thực hiện chuẩn kỹ thuật.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Công thức Epley và Brzycki khác nhau như thế nào?",
-      "a": "Epley (w × (1 + r / 30)) tăng tuyến tính và thường cho kết quả nhỉnh hơn ở dải rep trung bình–cao, rất phổ biến trong giáo án sức mạnh đại chúng. Brzycki (w × 36 / (37 − r)) an toàn và thận trọng hơn dưới 10 rep — ví dụ với 100 kg × 5, Epley cho 116,7 kg còn Brzycki cho 112,5 kg. Tham chiếu thêm mức trung bình 7 công thức giúp bạn có con số cân bằng hơn."
+      "a": "Epley (w × (1 + r / 30)) tăng tuyến tính, cho kết quả nhỉnh hơn Brzycki từ 2 đến 9 rep, bằng nhau ở 10 rep và thấp hơn khi trên 10 rep; công thức này rất phổ biến trong giáo án sức mạnh đại chúng. Brzycki (w × 36 / (37 − r)) an toàn và thận trọng hơn dưới 10 rep — ví dụ với 100 kg × 5, Epley cho 116,7 kg còn Brzycki cho 112,5 kg. Tham chiếu thêm mức trung bình 7 công thức giúp bạn có con số cân bằng hơn."
     },
     {
       "q": "Vì sao ước tính 1RM kém chính xác khi số rep lớn hơn 10?",

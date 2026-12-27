@@ -1,0 +1,77 @@
+{
+  "name": "Générateur de clés API et NanoID",
+  "title": "Générateur de clé API et de NanoID cryptographiques",
+  "summary": "Générez dans votre navigateur des NanoID sans biais, des clés API préfixées et des secrets en hexadécimal, Base64URL ou alphabet personnalisé avec Web Crypto.",
+  "description": "Générez des NanoID, clés API préfixées, tokens hex ou Base64URL et ID à alphabet personnalisé avec Web Crypto. Affiche entropie et risque de collision.",
+  "keywords": "générateur de clé api, générateur nanoid, générateur de token aléatoire cryptographique, générateur base64url, clé api base62, générateur de secret hexadécimal, web crypto csprng, calcul d'entropie en bits, identifiant alphabet personnalisé",
+  "steps": [
+    "Choisissez un onglet de format : NanoID, Clé API (avec préfixe et encodage au choix), Hexadécimal, Base64URL ou Alphabet personnalisé.",
+    "Réglez la longueur du secret ou le nombre d'octets, la taille du lot (1–50) et, au besoin, le préfixe ou le jeu de caractères selon les exigences de votre système.",
+    "Vérifiez l'entropie en bits, la taille de l'alphabet et le seuil de collision à 1 %, puis copiez le lot, téléchargez un fichier .txt ou générez de nouvelles clés."
+  ],
+  "example": "Un NanoID par défaut de 21 caractères utilise l'alphabet de 64 caractères compatible avec les URL (_-0-9a-zA-Z) et fournit exactement 21 × log₂(64) = 126 bits d'entropie (environ 1.30 × 10^18 clés avant 1 % de risque de collision). Un token Base64URL de 32 octets encode 32 × 8 = 256 bits aléatoires en 43 caractères sans remplissage (environ 4.81 × 10^37 clés avant 1 % de risque de collision).",
+  "faqs": [
+    {
+      "q": "Pourquoi utiliser l'échantillonnage par rejet plutôt que le modulo (%) pour convertir des octets aléatoires vers un alphabet personnalisé ?",
+      "a": "Un octet aléatoire peut prendre 256 valeurs. Quand la taille de l'alphabet ne divise pas 256 (par exemple en Base62), le calcul octet % 62 attribue 5 valeurs à chacun des 8 premiers caractères et seulement 4 aux 54 autres : c'est le biais du modulo. L'échantillonnage par rejet écarte les octets supérieurs ou égaux au plus grand multiple de la taille de l'alphabet qui ne dépasse pas 256 (248 pour Base62), si bien que chaque caractère a exactement la même probabilité."
+    },
+    {
+      "q": "Pourquoi Math.random() est-il dangereux pour des clés API et des tokens de session ?",
+      "a": "Math.random() est un générateur de nombres pseudo-aléatoires (PRNG) non cryptographique, conçu pour la vitesse et les simulations, pas pour la sécurité. Son état interne peut souvent être reconstitué à partir de quelques sorties, ce qui permet à un attaquant de prédire les clés suivantes. Cet outil utilise crypto.getRandomValues(), un générateur cryptographique (CSPRNG) initialisé par le système d'exploitation, dont les octets sont imprévisibles."
+    },
+    {
+      "q": "Quelles sont les bonnes pratiques pour les préfixes de clé API comme sk_live_ ?",
+      "a": "Des préfixes courts et structurés (par exemple sk_live_, sk_test_ ou pk_live_) permettent de reconnaître les clés dans les journaux, de séparer les environnements et d'aider les outils de détection de secrets à repérer vite les fuites. Un préfixe est une métadonnée publique qui n'apporte aucune entropie : associez-le toujours à un secret à forte entropie (généralement 24 à 32 octets aléatoires, soit 192 à 256 bits) et évitez les espaces et les caractères de contrôle."
+    }
+  ],
+  "ui": {
+    "privacyBanner": "Les clés sont créées dans votre navigateur avec Web Crypto (crypto.getRandomValues). Ni les clés ni votre alphabet personnalisé ne sont envoyés à un serveur ou enregistrés dans le stockage du navigateur.",
+    "controlsHeading": "Réglages",
+    "formatLabel": "Format de clé",
+    "formatNanoid": "NanoID",
+    "formatApiKey": "Clé API",
+    "formatHex": "Hexadécimal",
+    "formatBase64url": "Base64URL",
+    "formatCustom": "Personnalisé",
+    "encodingLabel": "Encodage",
+    "encodingBase64url": "Base64URL (sans remplissage)",
+    "encodingBase62": "Base62 (alphanumérique)",
+    "encodingHex": "Hexadécimal (minuscules)",
+    "lengthLabel": "Longueur (caractères)",
+    "lengthHint": "Saisissez un entier de {min} à {max}.",
+    "bytesLabel": "Octets aléatoires",
+    "bytesHint": "Saisissez un entier de {min} à {max}. 32 octets = 256 bits.",
+    "countLabel": "Nombre de clés",
+    "countHint": "Générez de {min} à {max} clés par lot.",
+    "prefixLabel": "Préfixe (facultatif)",
+    "prefixPlaceholder": "p. ex. sk_live_",
+    "prefixHint": "Jusqu'à {max} caractères, sans espaces. Un préfixe améliore la lisibilité, pas l'entropie.",
+    "clearPrefix": "Effacer le préfixe",
+    "customAlphabetLabel": "Alphabet personnalisé",
+    "customAlphabetPlaceholder": "Saisissez 2 à 256 caractères distincts",
+    "customAlphabetHint": "Les caractères en double sont supprimés automatiquement avant le tirage.",
+    "dedupedNotice": "Doublons supprimés : {removed} ; taille de l'alphabet utilisé : {size}.",
+    "regenerate": "Régénérer",
+    "outputHeading": "Clés générées",
+    "generatingPlaceholder": "Génération de clés sécurisées dans votre navigateur…",
+    "entropyLabel": "Entropie",
+    "alphabetSizeLabel": "Taille de l'alphabet",
+    "secretLengthLabel": "Longueur du secret",
+    "collisionLabel": "Seuil de collision à 1 %",
+    "collisionNote": "Estimation par le paradoxe des anniversaires : environ {value} clés générées avant d'atteindre 1 % de risque de collision.",
+    "bitsUnit": "bits",
+    "charsUnit": "car.",
+    "bytesUnit": "octets",
+    "keysGenerated": "Clés prêtes : {count}",
+    "downloadFilename": "cles-api.txt",
+    "errorInvalidFormat": "Choisissez un format de clé valide.",
+    "errorInvalidEncoding": "Choisissez un encodage de clé API valide.",
+    "errorInvalidLength": "La longueur doit être un entier compris entre {min} et {max}.",
+    "errorInvalidBytes": "Le nombre d'octets doit être un entier compris entre {min} et {max}.",
+    "errorInvalidCount": "Le nombre de clés doit être un entier compris entre {min} et {max}.",
+    "errorInvalidPrefix": "Le préfixe doit compter au plus {max} caractères, sans espaces ni caractères de contrôle.",
+    "errorInvalidAlphabet": "L'alphabet personnalisé doit contenir entre {min} et {max} caractères distincts.",
+    "errorRngUnavailable": "Web Crypto (crypto.getRandomValues) n'est pas disponible dans ce contexte de navigation.",
+    "errorRngFailed": "Impossible d'obtenir des octets aléatoires sans biais auprès du générateur cryptographique. Veuillez réessayer."
+  }
+}

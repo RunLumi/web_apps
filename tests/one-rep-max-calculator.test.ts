@@ -278,3 +278,48 @@ test('CSV export includes both formula comparison and training percentage tables
   assert.match(csv, /85%,99\.2,5–6,Strength/);
   assert.match(csv, /50%,58\.3,20\+,Warm-up \/ Endurance/);
 });
+
+test('reps === 1 keeps the average exact for decimal weights (no "-0.0%" vs. avg)', () => {
+  // Summing seven copies of these weights and dividing by 7 drifts by a few ulps,
+  // which the page printed as "-0.0%" or left the average below the lifted weight.
+  for (let tenths = 10; tenths <= 10000; tenths += 1) {
+    const weight = tenths / 10;
+    const res = calculateOneRm({ weight, reps: 1, unit: 'kg' });
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(res.value.averageRaw, weight, `average for ${weight}`);
+    assert.equal(res.value.formulas[0].pctOfAverage, 100, `vs. avg for ${weight}`);
+  }
+});
+
+test('CSV export follows the locale layout: ";" delimiter with decimal commas', () => {
+  const res = calculateOneRm({ weight: 100, reps: 5, unit: 'kg', bodyweight: 75 });
+  if (!res.ok) assert.fail(res.error);
+  const names = new Proxy({}, { get: (_, key) => String(key) }) as never;
+  const labels = {
+    sectionFormulas: 'Formulas',
+    colFormula: 'Formula',
+    colEquation: 'Equation',
+    colEstimated1rm: '1RM',
+    colBwRatio: 'Ratio',
+    sectionPercentages: 'Table',
+    colPercent: '%',
+    colWeight: 'Weight',
+    colTypicalReps: 'Reps',
+    colGoal: 'Goal; target',
+    averageLabel: 'Average',
+    formulaNames: names,
+    goalNames: names,
+    unitLabel: 'kg',
+    notApplicable: '—',
+    bwSuffix: '× BW',
+  };
+
+  const csv = oneRmToCsv(res.value, labels, { delimiter: ';', decimal: ',' });
+  assert.match(csv, /^epley;w × \(1 \+ r \/ 30\);116,7;1,56× BW$/m);
+  assert.match(csv, /^Average;—;115,5;1,54× BW$/m);
+  assert.match(csv, /^85%;99,2;5–6;strength$/m);
+  assert.match(csv, /"Goal; target"/);
+
+  // The default layout is unchanged.
+  assert.match(oneRmToCsv(res.value, labels), /^85%,99\.2,5–6,strength$/m);
+});

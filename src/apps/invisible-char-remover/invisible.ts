@@ -115,6 +115,7 @@ const SPECIAL_CHARS: Readonly<Record<number, readonly [string, string, HiddenCat
   0xfeff: ['BOM', 'Byte Order Mark / ZWNBSP', 'zero-width'],
 
   // Bidirectional / Trojan Source controls
+  0x061c: ['ALM', 'Arabic Letter Mark', 'bidi'],
   0x200e: ['LRM', 'Left-to-Right Mark', 'bidi'],
   0x200f: ['RLM', 'Right-to-Left Mark', 'bidi'],
   0x202a: ['LRE', 'Left-to-Right Embedding', 'bidi'],
@@ -203,7 +204,14 @@ function isEmojiZwjAt(codePoints: readonly number[], index: number): boolean {
 
 function isEmojiVariationSelectorAt(codePoints: readonly number[], index: number): boolean {
   const cp = codePoints[index];
-  if (cp !== 0xfe0f) return false;
+  if (cp !== 0xfe0e && cp !== 0xfe0f) return false;
+  // Keycap sequences: digit, # or * + selector + U+20E3.
+  if (
+    codePoints[index + 1] === 0x20e3 &&
+    /[0-9#*]/.test(String.fromCodePoint(codePoints[index - 1] ?? 0))
+  ) {
+    return true;
+  }
   let left = index - 1;
   while (left >= 0 && codePoints[left] >= 0x1f3fb && codePoints[left] <= 0x1f3ff) {
     left--;

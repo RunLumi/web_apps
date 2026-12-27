@@ -1,0 +1,76 @@
+{
+  "name": "Eliminador de caracteres invisibles y espacios de ancho cero",
+  "title": "Quitar caracteres invisibles y espacios de ancho cero",
+  "summary": "Muestra caracteres Unicode invisibles como ZWSP, BOM, guiones suaves, espacios de no separación y controles bidi Trojan Source, y limpia el texto en tu navegador.",
+  "description": "Gratis en el navegador: detecta y quita espacios de ancho cero, BOM, NBSP y caracteres bidi ocultos. Muestra cada uno y conserva los emojis.",
+  "keywords": "eliminar caracteres invisibles detector espacio de ancho cero zwsp bom nbsp bidi trojan source unicode limpiar texto oculto",
+  "steps": [
+    "Pega texto, código, JSON o contenido copiado de la web (hasta 500 KB) en el cuadro de texto, o carga la muestra incluida.",
+    "Elige las reglas de limpieza: eliminar caracteres de ancho cero, conservar secuencias ZWJ de emojis, quitar controles bidi, quitar guiones suaves y caracteres de relleno, controles ASCII, normalizar espacios especiales o reemplazar las tabulaciones.",
+    "Cambia entre Texto limpio y Marcadores visibles, revisa la tabla por punto de código y luego copia o descarga el archivo .txt limpio."
+  ],
+  "example": "Al analizar la muestra predeterminada \"\\uFEFFHello\\u200B \\u00A0World\\u00AD!\\u200E\" (25 bytes) se detectan 5 caracteres ocultos: BOM (U+FEFF), ZWSP (U+200B), NBSP (U+00A0), SHY (U+00AD) y LRM (U+200E). Con las reglas predeterminadas, la vista marcada muestra \"[BOM U+FEFF]Hello[ZWSP U+200B] [NBSP U+00A0]World[SHY U+00AD]![LRM U+200E]\", se eliminan 4 caracteres, el NBSP se convierte en un espacio normal y el resultado es \"Hello  World!\" (13 bytes, 12 bytes menos).",
+  "faqs": [
+    {
+      "q": "¿Cómo rompen el código y los analizadores el espacio de ancho cero (ZWSP) y el BOM?",
+      "a": "Caracteres invisibles como U+200B (ZWSP) y U+FEFF (BOM) ocupan bytes sin verse en la pantalla. Dentro de JSON, encabezados CSV, consultas SQL, URL o identificadores del código, provocan errores de sintaxis, claves que no coinciden, expresiones regulares que fallan o cadenas que parecen iguales pero no lo son al compararlas."
+    },
+    {
+      "q": "¿Qué riesgo Trojan Source tienen los caracteres de control bidi?",
+      "a": "Los controles de anulación y aislamiento bidireccional (U+202A–U+202E y U+2066–U+2069) cambian el orden en que se ven los caracteres sin modificar el orden real de los bytes. Un atacante puede disfrazar lógica maliciosa o falsear extensiones de archivo durante la revisión de código (CVE-2021-42574). Quitar los controles bidi que no son de confianza protege a quienes revisan el código y a los compiladores."
+    },
+    {
+      "q": "¿Puedo eliminar caracteres de ancho cero sin romper los emojis?",
+      "a": "Sí. Los emojis compuestos, como 👩‍💻 o los de familia, usan U+200D (ZWJ) y U+FE0F (VS16) para unir los símbolos. Deja activada la opción \"Conservar secuencias ZWJ de emojis y sus selectores de variación\" para mantener el ZWJ y los selectores legítimos junto a los emojis, mientras se eliminan los caracteres de ancho cero sueltos en el texto."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto original",
+    "clear": "Borrar",
+    "loadSample": "Cargar muestra",
+    "placeholder": "Pega texto o código para localizar caracteres Unicode invisibles…",
+    "optionsHeading": "Opciones de limpieza",
+    "optRemoveZeroWidth": "Eliminar caracteres de ancho cero (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
+    "optPreserveEmojiZwj": "Conservar secuencias ZWJ de emojis y sus selectores de variación",
+    "optRemoveBidi": "Eliminar controles de dirección bidi / Trojan Source",
+    "optRemoveSoftHyphens": "Eliminar guiones suaves, caracteres de relleno y selectores de variación invisibles",
+    "optRemoveControls": "Eliminar caracteres de control ASCII (conserva tabulaciones y saltos de línea)",
+    "optReplaceSpaces": "Convertir espacios Unicode especiales (NBSP, fino, em, ideográfico) en espacios ASCII",
+    "optReplaceTabs": "Reemplazar tabulaciones (TAB U+0009) por un espacio ASCII",
+    "outputHeading": "Resultado limpio",
+    "statDetected": "Ocultos hallados",
+    "statChanged": "Eliminados / normalizados",
+    "statBytesSaved": "Bytes ahorrados",
+    "bytesUnit": "B",
+    "bytesBreakdownBefore": "Antes:",
+    "bytesBreakdownAfter": "Después:",
+    "viewTabsLabel": "Vista del resultado",
+    "tabCleaned": "Texto limpio",
+    "tabRevealed": "Marcadores visibles",
+    "bidiAlertStrong": "Advertencia de seguridad (Trojan Source): se detectaron controles bidireccionales de anulación o aislamiento. Pueden reordenar el código que ves y ocultar lógica a quienes lo revisan.",
+    "bidiAlertMark": "Advertencia: se detectaron marcas de dirección bidireccional (LRM/RLM/ALM) en este texto. Comprueba que sean intencionadas.",
+    "bidiDetectedCount": "Controles bidi hallados:",
+    "emptyPrompt": "Escribe o pega texto para detectar caracteres invisibles.",
+    "cleanStatus": "No se encontraron caracteres Unicode invisibles ni sospechosos.",
+    "foundStatusPrefix": "Caracteres ocultos detectados:",
+    "foundStatusMiddle": "en",
+    "foundStatusSuffix": "punto(s) de código distinto(s).",
+    "errorTooLarge": "El texto supera el límite de 500 KB. Pega un fragmento más pequeño.",
+    "tableHeading": "Puntos de código detectados",
+    "colCodepoint": "Punto de código",
+    "colName": "Nombre",
+    "colCategory": "Categoría",
+    "colCount": "Cantidad",
+    "colAction": "Acción",
+    "catZeroWidth": "Ancho cero",
+    "catBidi": "Control bidi",
+    "catInvisibleFormat": "Formato invisible",
+    "catSpecialSpace": "Espacio especial",
+    "catControl": "Control ASCII",
+    "catVariationSelector": "Selector de variación",
+    "actRemoved": "Eliminado",
+    "actReplaced": "Cambiado → espacio",
+    "actKept": "Conservado",
+    "actMixed": "Mixto"
+  }
+}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   calculateOneRm,
@@ -191,24 +191,28 @@ export default function App({ lang, ui, common }: AppProps) {
     : '';
 
   const csvText = calc.ok
-    ? oneRmToCsv(calc.value, {
-        sectionFormulas: ui.formulaTableHeading,
-        colFormula: ui.colFormula,
-        colEquation: ui.colEquation,
-        colEstimated1rm: ui.colEstimated1rm,
-        colBwRatio: ui.colBwRatio,
-        sectionPercentages: ui.percentageTableHeading,
-        colPercent: ui.colPercent,
-        colWeight: ui.colWeight,
-        colTypicalReps: ui.colTypicalReps,
-        colGoal: ui.colGoal,
-        averageLabel: ui.formulaAverage,
-        formulaNames,
-        goalNames,
-        unitLabel: unitText,
-        notApplicable: ui.notApplicable,
-        bwSuffix: ui.bwSuffix,
-      })
+    ? oneRmToCsv(
+        calc.value,
+        {
+          sectionFormulas: ui.formulaTableHeading,
+          colFormula: ui.colFormula,
+          colEquation: ui.colEquation,
+          colEstimated1rm: ui.colEstimated1rm,
+          colBwRatio: ui.colBwRatio,
+          sectionPercentages: ui.percentageTableHeading,
+          colPercent: ui.colPercent,
+          colWeight: ui.colWeight,
+          colTypicalReps: ui.colTypicalReps,
+          colGoal: ui.colGoal,
+          averageLabel: ui.formulaAverage,
+          formulaNames,
+          goalNames,
+          unitLabel: unitText,
+          notApplicable: ui.notApplicable,
+          bwSuffix: ui.bwSuffix,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   return (

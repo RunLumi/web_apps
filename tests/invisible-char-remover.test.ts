@@ -230,3 +230,28 @@ test('enforces the 500 KB UTF-8 input byte limit', () => {
   const errUtf8 = analyzeInvisibleChars(tooBigUtf8);
   assert.equal(errUtf8.ok, false);
 });
+
+test('keeps emoji variation selectors in keycap and text-presentation sequences', () => {
+  // Keycap emoji (digit or # plus U+FE0F U+20E3) and a text-style check mark (U+FE0E).
+  const input = '1\uFE0F\u20E3 #\uFE0F\u20E3 \u2714\uFE0E';
+  const res = analyzeInvisibleChars(input);
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(res.data.cleaned, input);
+  assert.equal(res.data.totalKept, 3);
+  assert.equal(res.data.totalRemoved, 0);
+
+  // A selector on a plain digit with no keycap mark is still stray.
+  const stray = analyzeInvisibleChars('1\uFE0F2');
+  if (!stray.ok) assert.fail(stray.error);
+  assert.equal(stray.data.cleaned, '12');
+});
+
+test('treats the Arabic Letter Mark U+061C as a bidi control', () => {
+  const res = analyzeInvisibleChars('a\u061Cb');
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(res.data.cleaned, 'ab');
+  assert.equal(res.data.bidiCount, 1);
+  assert.equal(res.data.hasBidiWarning, true);
+  assert.equal(res.data.hasTrojanSourceWarning, false);
+  assert.ok(res.data.revealed.includes('[ALM U+061C]'));
+});

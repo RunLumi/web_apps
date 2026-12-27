@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Warum Rejection Sampling statt Modulo (%), wenn Zufallsbytes auf ein eigenes Alphabet abgebildet werden?",
-      "a": "Ein einzelnes Zufallsbyte hat 256 mögliche Werte. Wenn die Alphabetgröße kein Teiler von 256 ist (zum Beispiel bei Base62), ordnet byte % 62 den ersten 8 Zeichen jeweils 5 Werte zu und den übrigen 54 Zeichen nur 4 Werte. So entsteht eine Modulo-Verzerrung. Rejection Sampling verwirft alle Bytes, die größer oder gleich dem größten Vielfachen der Alphabetgröße unterhalb von 256 sind (248 bei Base62). Dadurch hat jedes Zeichen exakt dieselbe Wahrscheinlichkeit."
+      "a": "Ein einzelnes Zufallsbyte hat 256 mögliche Werte. Wenn die Alphabetgröße kein Teiler von 256 ist (zum Beispiel bei Base62), ordnet byte % 62 den ersten 8 Zeichen jeweils 5 Werte zu und den übrigen 54 Zeichen nur 4 Werte. So entsteht eine Modulo-Verzerrung. Rejection Sampling verwirft alle Bytes, die größer oder gleich dem größten Vielfachen der Alphabetgröße, das 256 nicht übersteigt, sind (248 bei Base62). Dadurch hat jedes Zeichen exakt dieselbe Wahrscheinlichkeit."
     },
     {
       "q": "Warum ist Math.random() für API-Schlüssel und Sitzungstoken unsicher?",
@@ -25,7 +25,7 @@
     }
   ],
   "ui": {
-    "privacyBanner": "100 % lokale Erzeugung – Schlüssel werden mit Web Crypto (crypto.getRandomValues) in Ihrem Browser erstellt, niemals an einen Server gesendet und niemals im Browserspeicher abgelegt.",
+    "privacyBanner": "Schlüssel werden mit Web Crypto (crypto.getRandomValues) in Ihrem Browser erstellt, niemals an einen Server gesendet und niemals im Browserspeicher abgelegt.",
     "controlsHeading": "Einstellungen",
     "formatLabel": "Schlüsselformat",
     "formatNanoid": "NanoID",

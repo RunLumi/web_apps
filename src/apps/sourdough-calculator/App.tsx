@@ -8,6 +8,7 @@ import {
   LIMITS,
   PRESETS,
   calculateSourdough,
+  formatBlendSum,
   formatRecipeSummary,
   type CalcMode,
   type LevainRatioId,
@@ -43,7 +44,7 @@ function getErrorText(
     case 'invalid_blend_value':
       return ui.errorInvalidBlendValue;
     case 'blend_sum':
-      return `${ui.errorBlendSum} ${fmt(blendSum ?? 0, 1)}%`;
+      return `${ui.errorBlendSum} ${formatBlendSum(blendSum ?? 0, fmt)}`;
   }
 }
 
@@ -369,7 +370,7 @@ export default function App({ lang, ui, common }: AppProps) {
           </div>
           <p className="meta">
             {ui.blendTotalLabel}:{' '}
-            <strong>{Number.isFinite(blendSumRaw) ? `${fmt(blendSumRaw, 1)}%` : '—'}</strong>
+            <strong>{Number.isFinite(blendSumRaw) ? formatBlendSum(blendSumRaw, fmt) : '—'}</strong>
           </p>
         </div>
 

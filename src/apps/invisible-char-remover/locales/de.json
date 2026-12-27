@@ -1,0 +1,76 @@
+{
+  "name": "Unsichtbare Zeichen und Leerzeichen ohne Breite entfernen",
+  "title": "Unsichtbare Zeichen entfernen: ZWSP, BOM, NBSP und Bidi",
+  "summary": "Macht unsichtbare Unicode-Zeichen wie ZWSP, BOM, weiche Trennstriche, geschützte Leerzeichen und Trojan-Source-Steuerzeichen sichtbar und bereinigt Text im Browser.",
+  "description": "Kostenlos im Browser: Leerzeichen ohne Breite, BOM, NBSP und versteckte Bidi-Zeichen finden und entfernen. Mit Markierungen; Emojis bleiben intakt.",
+  "keywords": "unsichtbare zeichen entfernen leerzeichen ohne breite zero width space zwsp bom nbsp bidi trojan source unicode versteckte zeichen finden",
+  "steps": [
+    "Text, Code, JSON oder aus dem Web kopierte Inhalte (bis 500 KB) in das Eingabefeld einfügen oder das Beispiel laden.",
+    "Bereinigungsregeln wählen: Zeichen ohne Breite entfernen, ZWJ-Sequenzen in Emojis behalten, Bidi-Steuerzeichen, weiche Trennstriche und Füllzeichen, ASCII-Steuerzeichen oder besondere Leerzeichen bereinigen und Tabs ersetzen.",
+    "Zwischen bereinigtem Text und sichtbaren Markierungen wechseln, die Tabelle nach Codepunkten prüfen und die bereinigte .txt-Datei kopieren oder herunterladen."
+  ],
+  "example": "Im Standardbeispiel \"\\uFEFFHello\\u200B \\u00A0World\\u00AD!\\u200E\" (25 Byte) werden 5 versteckte Zeichen erkannt: BOM (U+FEFF), ZWSP (U+200B), NBSP (U+00A0), SHY (U+00AD) und LRM (U+200E). Mit den Standardregeln zeigt die Markierungsansicht \"[BOM U+FEFF]Hello[ZWSP U+200B] [NBSP U+00A0]World[SHY U+00AD]![LRM U+200E]\", 4 Zeichen werden entfernt, das NBSP wird zu einem normalen Leerzeichen und das Ergebnis ist \"Hello  World!\" (13 Byte, also 12 Byte weniger).",
+  "faqs": [
+    {
+      "q": "Wie stören Leerzeichen ohne Breite (ZWSP) und BOM den Code und Parser?",
+      "a": "Unsichtbare Zeichen wie U+200B (ZWSP) und U+FEFF (BOM) belegen Bytes, ohne auf dem Bildschirm zu erscheinen. In JSON, CSV-Kopfzeilen, SQL-Abfragen, URLs oder Bezeichnern im Quellcode führen sie zu Syntaxfehlern, nicht passenden Schlüsseln, fehlschlagenden regulären Ausdrücken oder zu Zeichenfolgen, die gleich aussehen, aber nicht gleich sind."
+    },
+    {
+      "q": "Welches Trojan-Source-Risiko geht von Bidi-Steuerzeichen aus?",
+      "a": "Bidirektionale Override- und Isolate-Steuerzeichen (U+202A–U+202E und U+2066–U+2069) ändern die Reihenfolge der angezeigten Zeichen, während die tatsächliche Byte-Reihenfolge gleich bleibt. Angreifer können so bei der Code-Prüfung schädliche Logik tarnen oder Dateiendungen vortäuschen (CVE-2021-42574). Nicht vertrauenswürdige Bidi-Zeichen zu entfernen, schützt Prüfende und Compiler."
+    },
+    {
+      "q": "Kann ich Zeichen ohne Breite entfernen, ohne Emojis zu zerstören?",
+      "a": "Ja. Zusammengesetzte Emojis wie 👩‍💻 oder Familien-Emojis nutzen intern U+200D (ZWJ) und U+FE0F (VS16), um Symbole zu verbinden. Lassen Sie die Option „ZWJ-Sequenzen und Variationsselektoren von Emojis behalten“ aktiviert, damit gültige ZWJ und Selektoren an Emojis erhalten bleiben, während einzelne Zeichen ohne Breite im Fließtext entfernt werden."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Eingabetext",
+    "clear": "Leeren",
+    "loadSample": "Beispiel laden",
+    "placeholder": "Text oder Code einfügen, um unsichtbare Unicode-Zeichen zu finden…",
+    "optionsHeading": "Bereinigungsoptionen",
+    "optRemoveZeroWidth": "Zeichen ohne Breite entfernen (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
+    "optPreserveEmojiZwj": "ZWJ-Sequenzen und Variationsselektoren von Emojis behalten",
+    "optRemoveBidi": "Bidi- bzw. Trojan-Source-Richtungssteuerzeichen entfernen",
+    "optRemoveSoftHyphens": "Weiche Trennstriche, Füllzeichen und unsichtbare Variationsselektoren entfernen",
+    "optRemoveControls": "ASCII-Steuerzeichen entfernen (Tabs und Zeilenumbrüche bleiben)",
+    "optReplaceSpaces": "Besondere Unicode-Leerzeichen (NBSP, schmal, Geviert, ideografisch) durch ASCII-Leerzeichen ersetzen",
+    "optReplaceTabs": "Tabulatorzeichen (TAB U+0009) durch ASCII-Leerzeichen ersetzen",
+    "outputHeading": "Bereinigtes Ergebnis",
+    "statDetected": "Versteckte Zeichen",
+    "statChanged": "Entfernt / ersetzt",
+    "statBytesSaved": "Gesparte Bytes",
+    "bytesUnit": "B",
+    "bytesBreakdownBefore": "Vorher:",
+    "bytesBreakdownAfter": "Nachher:",
+    "viewTabsLabel": "Ergebnisansicht",
+    "tabCleaned": "Bereinigter Text",
+    "tabRevealed": "Sichtbare Markierungen",
+    "bidiAlertStrong": "Sicherheitswarnung (Trojan Source): Bidirektionale Override- oder Isolate-Steuerzeichen erkannt. Sie können den angezeigten Code umordnen und Logik vor Prüfenden verbergen.",
+    "bidiAlertMark": "Hinweis: In diesem Text wurden bidirektionale Richtungsmarken (LRM/RLM/ALM) erkannt. Prüfen Sie, ob sie beabsichtigt sind.",
+    "bidiDetectedCount": "Gefundene Bidi-Steuerzeichen:",
+    "emptyPrompt": "Text eingeben oder einfügen, um unsichtbare Zeichen zu erkennen.",
+    "cleanStatus": "Keine unsichtbaren oder verdächtigen Unicode-Zeichen gefunden.",
+    "foundStatusPrefix": "Erkannte versteckte Zeichen:",
+    "foundStatusMiddle": "aus",
+    "foundStatusSuffix": "verschiedenen Codepunkt(en).",
+    "errorTooLarge": "Die Eingabe überschreitet das Limit von 500 KB. Bitte fügen Sie einen kleineren Ausschnitt ein.",
+    "tableHeading": "Erkannte Codepunkte",
+    "colCodepoint": "Codepunkt",
+    "colName": "Zeichenname",
+    "colCategory": "Kategorie",
+    "colCount": "Anzahl",
+    "colAction": "Aktion",
+    "catZeroWidth": "Ohne Breite",
+    "catBidi": "Bidi-Steuerzeichen",
+    "catInvisibleFormat": "Unsichtbares Format",
+    "catSpecialSpace": "Besonderes Leerzeichen",
+    "catControl": "ASCII-Steuerzeichen",
+    "catVariationSelector": "Variationsselektor",
+    "actRemoved": "Entfernt",
+    "actReplaced": "Ersetzt → Leerzeichen",
+    "actKept": "Behalten",
+    "actMixed": "Gemischt"
+  }
+}

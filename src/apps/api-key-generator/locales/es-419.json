@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "¿Por qué usar muestreo por rechazo en lugar de módulo (%) al convertir bytes aleatorios en un alfabeto personalizado?",
-      "a": "Un solo byte aleatorio tiene 256 valores posibles. Cuando el tamaño del alfabeto no divide exactamente a 256 (por ejemplo, Base62), tomar byte % 62 asigna 5 valores a cada uno de los primeros 8 caracteres y solo 4 valores a los 54 caracteres restantes, lo que crea un sesgo de módulo. El muestreo por rechazo descarta los bytes mayores o iguales que el mayor múltiplo del tamaño del alfabeto menor que 256 (248 para Base62), de modo que todos los caracteres tienen exactamente la misma probabilidad."
+      "a": "Un solo byte aleatorio tiene 256 valores posibles. Cuando el tamaño del alfabeto no divide exactamente a 256 (por ejemplo, Base62), tomar byte % 62 asigna 5 valores a cada uno de los primeros 8 caracteres y solo 4 valores a los 54 caracteres restantes, lo que crea un sesgo de módulo. El muestreo por rechazo descarta los bytes mayores o iguales que el mayor múltiplo del tamaño del alfabeto que no supere 256 (248 para Base62), de modo que todos los caracteres tienen exactamente la misma probabilidad."
     },
     {
       "q": "¿Por qué Math.random() no es segura para claves API y tokens de sesión?",
@@ -25,7 +25,7 @@
     }
   ],
   "ui": {
-    "privacyBanner": "Generación 100% local: las claves se crean en tu navegador con Web Crypto (crypto.getRandomValues), nunca se envían a un servidor y nunca se guardan en el almacenamiento del navegador.",
+    "privacyBanner": "Las claves se crean en tu navegador con Web Crypto (crypto.getRandomValues), nunca se envían a un servidor y nunca se guardan en el almacenamiento del navegador.",
     "controlsHeading": "Configuración",
     "formatLabel": "Formato de clave",
     "formatNanoid": "NanoID",

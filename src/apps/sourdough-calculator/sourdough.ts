@@ -344,9 +344,10 @@ export function calculateSourdough(input: SourdoughInput): SourdoughResult {
     ? starterWater - effectiveTotalFlour * targetHydration
     : 0;
 
-  const breadFlourGrams = (mainFlour * breadFlourPct) / 100;
-  const wholeWheatGrams = (mainFlour * wholeWheatPct) / 100;
-  const ryeGrams = mainFlour - breadFlourGrams - wholeWheatGrams;
+  // Shares of the actual sum: a sum inside the tolerance must not create or remove flour.
+  const breadFlourGrams = (mainFlour * breadFlourPct) / blendSum;
+  const wholeWheatGrams = (mainFlour * wholeWheatPct) / blendSum;
+  const ryeGrams = (mainFlour * ryePct) / blendSum;
 
   const levainBuild = buildLevainSchedule(
     levainWeight,
@@ -402,6 +403,15 @@ export function calculateSourdough(input: SourdoughInput): SourdoughResult {
 export function roundGrams(value: number, decimals = 1): number {
   const factor = 10 ** decimals;
   return Math.round((value + Number.EPSILON) * factor) / factor;
+}
+
+/** The rejected flour blend total, as shown next to the "must sum to 100%" message. */
+export function formatBlendSum(
+  sum: number,
+  fmt: (n: number, maxFractionDigits?: number) => string,
+): string {
+  // The tolerance is 0.01, so one decimal would print a rejected 99.96 as "100%".
+  return `${fmt(sum, 2)}%`;
 }
 
 export function formatRecipeSummary(

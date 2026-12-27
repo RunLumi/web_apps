@@ -1,0 +1,76 @@
+{
+  "name": "見えない文字・ゼロ幅スペース削除ツール",
+  "title": "見えない文字を削除：ゼロ幅スペース・BOM・NBSPの検出",
+  "summary": "ZWSP、BOM、ソフトハイフン、ノーブレークスペース、Trojan Sourceの双方向制御文字など、見えないUnicode文字を可視化し、ブラウザ上でテキストを整えます。",
+  "description": "ブラウザで使える無料ツール。ゼロ幅スペース、BOM、NBSP、隠れた双方向制御文字を検出して削除します。マーカーで位置を確認でき、絵文字は崩しません。",
+  "keywords": "見えない文字 削除 ゼロ幅スペース 除去 不可視文字 検出 zwsp bom nbsp 双方向制御文字 trojan source unicode",
+  "steps": [
+    "テキスト、コード、JSON、Webからコピーした内容（500 KBまで）を入力欄に貼り付けるか、サンプルを読み込みます。",
+    "整形ルールを選びます。ゼロ幅文字の削除、絵文字のZWJシーケンスの保持、双方向制御文字、ソフトハイフンやフィラー、ASCII制御文字の削除、特殊な空白やタブの置き換えを指定できます。",
+    "「整形後のテキスト」と「マーカー表示」を切り替え、コードポイントごとの表を確認してから、整えた .txt をコピーまたはダウンロードします。"
+  ],
+  "example": "初期サンプル \"\\uFEFFHello\\u200B \\u00A0World\\u00AD!\\u200E\"（25バイト）を調べると、BOM (U+FEFF)、ZWSP (U+200B)、NBSP (U+00A0)、SHY (U+00AD)、LRM (U+200E) の5文字が見つかります。初期設定では、マーカー表示は \"[BOM U+FEFF]Hello[ZWSP U+200B] [NBSP U+00A0]World[SHY U+00AD]![LRM U+200E]\" となり、4文字を削除してNBSPを通常の空白に置き換え、結果は \"Hello  World!\"（13バイト、12バイト削減）になります。",
+  "faqs": [
+    {
+      "q": "ゼロ幅スペース（ZWSP）やBOMは、なぜコードやパーサーのエラーになるのですか？",
+      "a": "U+200B（ZWSP）やU+FEFF（BOM）などの見えない文字は、画面に表示されなくてもバイトを占有します。JSON、CSVの見出し行、SQLクエリ、URL、ソースコードの識別子に混ざると、構文エラー、キーの不一致、正規表現の失敗、見た目は同じなのに一致しない文字列の原因になります。"
+    },
+    {
+      "q": "双方向制御文字によるTrojan Sourceのリスクとは何ですか？",
+      "a": "双方向のオーバーライド・分離制御文字（U+202A～U+202E、U+2066～U+2069）は、実際のバイトの順序を変えずに、画面上の文字の並びだけを入れ替えます。攻撃者はこれを使い、コードレビューで悪意のある処理を隠したり、拡張子を偽装したりできます（CVE-2021-42574）。信頼できない双方向制御文字を取り除くと、レビュー担当者やコンパイラーを守れます。"
+    },
+    {
+      "q": "絵文字を壊さずにゼロ幅文字を削除できますか？",
+      "a": "はい。👩‍💻や家族の絵文字のような組み合わせ絵文字は、内部でU+200D（ZWJ）とU+FE0F（VS16）を使って記号をつないでいます。「絵文字のZWJシーケンスと異体字セレクタを保持する」をオンにしておくと、絵文字に付く正しいZWJとセレクタを残しながら、本文に紛れたゼロ幅文字は削除します。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "入力テキスト",
+    "clear": "クリア",
+    "loadSample": "サンプルを読み込む",
+    "placeholder": "見えないUnicode文字を調べたいテキストやコードを貼り付けてください…",
+    "optionsHeading": "整形オプション",
+    "optRemoveZeroWidth": "ゼロ幅文字を削除する（ZWSP、ZWNJ、ZWJ、WJ、BOM）",
+    "optPreserveEmojiZwj": "絵文字のZWJシーケンスと異体字セレクタを保持する",
+    "optRemoveBidi": "双方向制御文字（Trojan Source）を削除する",
+    "optRemoveSoftHyphens": "ソフトハイフン、フィラー、見えない異体字セレクタを削除する",
+    "optRemoveControls": "ASCII制御文字を削除する（タブと改行は残します）",
+    "optReplaceSpaces": "特殊なUnicode空白（NBSP、細い空白、全角空白など）をASCII空白に置き換える",
+    "optReplaceTabs": "タブ文字（TAB U+0009）をASCII空白に置き換える",
+    "outputHeading": "整形結果",
+    "statDetected": "検出した隠れ文字",
+    "statChanged": "削除・置換",
+    "statBytesSaved": "削減バイト数",
+    "bytesUnit": "B",
+    "bytesBreakdownBefore": "変換前：",
+    "bytesBreakdownAfter": "変換後：",
+    "viewTabsLabel": "結果の表示",
+    "tabCleaned": "整形後のテキスト",
+    "tabRevealed": "マーカー表示",
+    "bidiAlertStrong": "セキュリティ警告（Trojan Source）：双方向のオーバーライドまたは分離制御文字が見つかりました。コードの表示順を入れ替え、レビュー担当者から処理を隠すおそれがあります。",
+    "bidiAlertMark": "注意：このテキストに双方向の方向マーク（LRM/RLM/ALM）が見つかりました。意図したものか確認してください。",
+    "bidiDetectedCount": "双方向制御文字の数：",
+    "emptyPrompt": "テキストを入力または貼り付けると、見えない文字を検出します。",
+    "cleanStatus": "見えない文字や不審なUnicode文字は見つかりませんでした。",
+    "foundStatusPrefix": "検出した隠れ文字：",
+    "foundStatusMiddle": "文字、コードポイントの種類：",
+    "foundStatusSuffix": "種類。",
+    "errorTooLarge": "入力が500 KBの上限を超えています。短いテキストを貼り付けてください。",
+    "tableHeading": "検出したコードポイント",
+    "colCodepoint": "コードポイント",
+    "colName": "名前",
+    "colCategory": "分類",
+    "colCount": "個数",
+    "colAction": "処理",
+    "catZeroWidth": "ゼロ幅",
+    "catBidi": "双方向制御",
+    "catInvisibleFormat": "不可視の書式文字",
+    "catSpecialSpace": "特殊な空白",
+    "catControl": "ASCII制御文字",
+    "catVariationSelector": "異体字セレクタ",
+    "actRemoved": "削除",
+    "actReplaced": "空白に置換",
+    "actKept": "保持",
+    "actMixed": "混在"
+  }
+}

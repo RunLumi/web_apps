@@ -447,7 +447,8 @@ export function generateKeys(
   if (!Number.isInteger(length) || length < MIN_LENGTH || length > MAX_LENGTH) {
     return { ok: false, error: 'invalid-length' };
   }
-  const rawAlphabet = options.customAlphabet ?? '';
+  // Keys are listed one per line, so a pasted line break must not become a key character.
+  const rawAlphabet = (options.customAlphabet ?? '').replace(/[\r\n]/g, '');
   const deduped = dedupeAlphabet(rawAlphabet);
   if (
     deduped.chars.length < MIN_ALPHABET_SIZE ||
