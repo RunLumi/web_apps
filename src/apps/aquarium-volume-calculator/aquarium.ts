@@ -305,6 +305,17 @@ export function roundUpStandardHeater(watts: number): number {
   return SINGLE_HEATER_MAX_W;
 }
 
+/** Heater as bought: "3×250 W" when one standard heater is not enough, not the 750 W total. */
+export function formatHeaterWatts(
+  heater: HeaterRecommendation,
+  unit: string,
+  formatWatts: (watts: number) => string,
+): string {
+  return heater.exceedsSingleMax
+    ? `${heater.splitHeaterCount}×${formatWatts(heater.splitHeaterWatts)} ${unit}`
+    : `${formatWatts(heater.recommendedWatts)} ${unit}`;
+}
+
 export function recommendHeater(netLiters: number, deltaTC: number): HeaterRecommendation {
   const safeDeltaC = Math.max(0, deltaTC);
   const deltaTF = (safeDeltaC * 9) / 5;

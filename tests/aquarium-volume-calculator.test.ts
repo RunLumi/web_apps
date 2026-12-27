@@ -7,6 +7,7 @@ import {
   convertLengthUnit,
   convertTempUnit,
   DEFAULT_AQUARIUM_INPUT,
+  formatHeaterWatts,
   parseDecimal,
   recommendHeater,
   roundUpStandardHeater,
@@ -385,4 +386,14 @@ test('a bowfront deeper than the size limit reports the size limit', () => {
   assert.equal(over.ok === false && over.error, 'dimensions_too_large');
   const bulge = calculateAquarium({ ...input, width: 40, bowDepth: 251 });
   assert.equal(bulge.ok === false && bulge.error, 'invalid_bow_depth');
+});
+
+test('heater text names the heaters to buy, not a total no single heater has', () => {
+  const text = (liters: number, deltaC: number) =>
+    formatHeaterWatts(recommendHeater(liters, deltaC), 'W', String);
+  assert.equal(text(130, 5), '150 W');
+  assert.equal(text(500, 5), '500 W');
+  assert.equal(text(501, 5), '2×300 W');
+  assert.equal(text(683, 5), '3×250 W');
+  assert.equal(text(100, -2), '0 W');
 });

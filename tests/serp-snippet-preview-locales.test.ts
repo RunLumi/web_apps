@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { DEFAULT_SAMPLE, analyzeSerpSnippet } from '../src/apps/serp-snippet-preview/serp.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'];
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'];
 const dir = new URL('../src/apps/serp-snippet-preview/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs

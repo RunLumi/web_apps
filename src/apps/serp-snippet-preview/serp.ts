@@ -527,8 +527,8 @@ export function analyzeSerpSnippet(input: SerpAnalysisInput): SerpAnalysis {
   const descriptionRawPx = measureTextPx(descriptionText, 'snippet');
   const datePrefix = cleanDate ? `${cleanDate}${DATE_SEPARATOR}` : '';
   const datePrefixPx = datePrefix ? measureTextPx(datePrefix, 'snippet') : 0;
-  const effectiveDescriptionText = datePrefix ? `${datePrefix}${descriptionText}` : descriptionText;
-  const descriptionPx = measureTextPx(effectiveDescriptionText, 'snippet');
+  // Sum the rounded parts so the status and the truncation cut-off cannot disagree by 1 px.
+  const descriptionPx = datePrefixPx + descriptionRawPx;
 
   const descriptionBodyMaxPx = Math.max(0, budget.descriptionMaxPx - datePrefixPx);
   const descriptionPreview = truncateAtPixelWidth(

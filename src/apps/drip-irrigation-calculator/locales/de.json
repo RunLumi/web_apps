@@ -33,7 +33,7 @@
     "presetFruitTrees": "Obstbäume",
     "presetHedgeLine": "Tropfleitung an der Hecke",
     "unitsLabel": "Einheitensystem",
-    "unitsImperial": "Angloamerikanisch (GPH / gal / ft² / in)",
+    "unitsImperial": "Angloamerikanisch, US-Gallonen (GPH / gal / ft² / in)",
     "unitsMetric": "Metrisch (L/h / L / m² / mm)",
     "modeLabel": "Berechnungsmodus",
     "modeTargetVolume": "Zielwassermenge → Laufzeit",

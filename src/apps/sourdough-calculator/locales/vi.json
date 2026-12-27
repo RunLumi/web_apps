@@ -2,7 +2,7 @@
   "name": "Tính độ ẩm bánh mì sourdough",
   "title": "Công cụ tính phần trăm thợ bánh và độ ẩm thật cho sourdough",
   "summary": "Tính độ ẩm thật của bột sourdough, tỷ lệ pha bột, muối và lượng men cái (levain) chính xác cả nước lẫn bột bên trong men.",
-  "description": "Công cụ tính baker's percentage chuẩn cho bánh mì men tự nhiên sourdough, tự động cộng gộp bột và nước có sẵn trong men cái lỏng hoặc đặc. Hỗ trợ tính theo tổng bột hoặc khối lượng mỗi ổ, pha trộn bột và chia tỷ lệ nuôi men từ 1:1:1 đến 1:5:5.",
+  "description": "Tính baker's percentage sourdough, gộp cả bột và nước trong men cái. Tính theo tổng bột hoặc khối lượng ổ, nuôi men tỷ lệ 1:1:1 đến 1:5:5.",
   "keywords": "tính độ ẩm sourdough phần trăm thợ bánh bakers percentage men cái levain công thức bánh mì men tự nhiên độ ẩm thật",
   "steps": [
     "Chọn chế độ tính theo tổng lượng bột mỗi ổ hoặc theo khối lượng bột nhào mong muốn mỗi ổ, rồi nhập số ổ hoặc chọn công thức mẫu.",

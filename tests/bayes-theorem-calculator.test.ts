@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import {
   BAYES_PRESETS,
@@ -11,6 +12,7 @@ import {
   convertInputValue,
   formatCount,
   formatPercent,
+  formatPositiveShare,
   formatProbability,
   formatRatio,
   parseAndValidateInputs,
@@ -327,4 +329,26 @@ test('copy summary says Undefined where the page does, and prints infinity', () 
   assert.match(allPositive, /^LR\+: 1\.00$/m);
   assert.ok(!allPositive.includes('—'));
   assert.match(buildSummary(compute(0.1, 0.8, 0), ui), /^LR\+: ∞$/m);
+});
+
+test('the positive share shows a fraction only when the rounded counts reproduce the posterior', () => {
+  const share = (prior: number, falsePositiveRate: number, population: number) => {
+    const res = calculateBayes({ prior, sensitivity: 0.99, falsePositiveRate, population });
+    if (!res.ok) assert.fail(res.error);
+    return formatPositiveShare(res.value);
+  };
+  assert.equal(share(0.01, 0.05, 10000), '99 / 594 = 16.67%');
+  // Boundary: the smallest population and a population too small for the rates.
+  assert.equal(share(0.01, 0.05, 10), '16.67%');
+  assert.equal(share(0.01, 0.05, 150), '16.67%');
+  // Failure path: no whole positive result at all must not read "0 / 0".
+  assert.equal(share(0.00001, 0, 10000), '100.00%');
+});
+
+test('the page keeps a live region that announces the posterior', () => {
+  const app = fs.readFileSync(
+    new URL('../src/apps/bayes-theorem-calculator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(app, /<p className="tw:sr-only" role="status">\s*\{result \?/);
 });

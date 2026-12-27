@@ -79,7 +79,7 @@ export type SourdoughRecipe = {
   mainFlour: number;
   /** Main flour split by bread / whole wheat / rye percentages. */
   flourMix: FlourMixBreakdown;
-  /** Water to add to the dough (can be negative if starter supplies more than target). */
+  /** Water to add to the dough (0 when the starter alone meets or exceeds the target). */
   waterToAdd: number;
   /** Total levain/starter weight across the entire batch. */
   levainWeight: number;
@@ -95,7 +95,7 @@ export type SourdoughRecipe = {
   doughWeightPerLoaf: number;
   /** Requested target true hydration %. */
   targetHydrationPct: number;
-  /** Verified true hydration % = (totalWater / totalFlour) * 100. */
+  /** True hydration % of the dough: the target, or the minimum achievable one if higher. */
   trueHydrationPct: number;
   /** True hydration % if 0 g water is added (only meaningful when starterWaterExceedsTarget). */
   minAchievableHydrationPct: number;
@@ -318,10 +318,15 @@ export function calculateSourdough(input: SourdoughInput): SourdoughResult {
   const starterHydration = input.starterHydrationPct / 100;
   const saltRatio = input.saltPct / 100;
 
+  // The levain's water cannot be taken out, so it sets a floor on the dough's hydration.
+  const minHydration = (inoculation * starterHydration) / (1 + starterHydration);
+  const starterWaterExceedsTarget = minHydration - targetHydration > 1e-9;
+  const hydration = Math.max(targetHydration, minHydration);
+
   const totalFlour =
     input.mode === 'by-flour'
       ? input.totalFlourPerLoaf * input.loaves
-      : (input.targetDoughPerLoaf * input.loaves) / (1 + targetHydration + saltRatio);
+      : (input.targetDoughPerLoaf * input.loaves) / (1 + hydration + saltRatio);
 
   const levainWeight = totalFlour * inoculation;
   const starterFlour = levainWeight / (1 + starterHydration);
@@ -329,14 +334,15 @@ export function calculateSourdough(input: SourdoughInput): SourdoughResult {
   const mainFlour = totalFlour - starterFlour;
 
   const effectiveTotalFlour = mainFlour + starterFlour;
-  const effectiveTotalWater = effectiveTotalFlour * targetHydration;
-  const waterToAdd = effectiveTotalWater - starterWater;
+  const effectiveTotalWater = effectiveTotalFlour * hydration;
+  const waterToAdd = Math.max(0, effectiveTotalWater - starterWater);
   const salt = effectiveTotalFlour * saltRatio;
   const totalDoughWeight = mainFlour + waterToAdd + levainWeight + salt;
 
-  const starterWaterExceedsTarget = waterToAdd < -1e-9;
-  const minAchievableHydrationPct = (starterWater / effectiveTotalFlour) * 100;
-  const excessWaterFromStarter = starterWaterExceedsTarget ? Math.abs(waterToAdd) : 0;
+  const minAchievableHydrationPct = minHydration * 100;
+  const excessWaterFromStarter = starterWaterExceedsTarget
+    ? starterWater - effectiveTotalFlour * targetHydration
+    : 0;
 
   const breadFlourGrams = (mainFlour * breadFlourPct) / 100;
   const wholeWheatGrams = (mainFlour * wholeWheatPct) / 100;

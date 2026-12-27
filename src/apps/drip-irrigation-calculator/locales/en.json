@@ -33,7 +33,7 @@
     "presetFruitTrees": "Fruit Trees",
     "presetHedgeLine": "Hedge Drip Line",
     "unitsLabel": "Unit system",
-    "unitsImperial": "Imperial (GPH / gal / ft² / in)",
+    "unitsImperial": "Imperial, US gallons (GPH / gal / ft² / in)",
     "unitsMetric": "Metric (L/h / L / m² / mm)",
     "modeLabel": "Calculation mode",
     "modeTargetVolume": "Target water → runtime",

@@ -152,10 +152,32 @@ test('impossible low-hydration warning when starter water exceeds target hydrati
   const r = res.value;
   assert.equal(r.starterWaterExceedsTarget, true);
   assertClose(r.starterWater, 200);
-  assertClose(r.totalWater, 175);
-  assertClose(r.waterToAdd, -25);
+  assert.equal(r.waterToAdd, 0);
+  assertClose(r.totalWater, 200);
+  assertClose(r.trueHydrationPct, 40);
+  assertClose(r.totalDoughWeight, 710); // 300 g added flour + 400 g levain + 10 g salt
   assertClose(r.excessWaterFromStarter, 25);
   assertClose(r.minAchievableHydrationPct, 40);
+});
+
+test('by-dough-weight mode still hits the dough weight when no water can be added', () => {
+  const res = calculateSourdough({
+    ...DEFAULT_INPUT,
+    mode: 'by-dough-weight',
+    targetDoughPerLoaf: 710,
+    hydrationPct: 35,
+    inoculationPct: 80,
+  });
+  if (!res.ok) assert.fail(res.error);
+
+  const r = res.value;
+  assert.equal(r.starterWaterExceedsTarget, true);
+  assert.equal(r.waterToAdd, 0);
+  assertClose(r.totalDoughWeight, 710);
+  assertClose(r.totalFlour, 500);
+  assertClose(r.mainFlour + r.levainWeight + r.salt, 710);
+  assertClose(r.trueHydrationPct, 40);
+  assertClose(r.excessWaterFromStarter, 25);
 });
 
 test('levain build ratios for liquid (100%) and stiff (50%) starters', () => {
@@ -253,4 +275,27 @@ test('formatRecipeSummary includes key weights and levain build', () => {
   assert.match(summary, /10 g/);
   assert.match(summary, /20 g/);
   assert.match(summary, /40 g/);
+});
+
+test('each bound named in the error messages is accepted and the next step past it is rejected', () => {
+  const bounds: Array<[keyof typeof DEFAULT_INPUT, number, number, number, string]> = [
+    ['loaves', 1, 50, 1, 'invalid_loaves'],
+    ['totalFlourPerLoaf', 50, 50000, 0.1, 'invalid_flour'],
+    ['targetDoughPerLoaf', 50, 50000, 0.1, 'invalid_dough_weight'],
+    ['hydrationPct', 30, 150, 0.1, 'invalid_hydration'],
+    ['inoculationPct', 1, 100, 0.1, 'invalid_inoculation'],
+    ['starterHydrationPct', 20, 500, 0.1, 'invalid_starter_hydration'],
+    ['saltPct', 0, 10, 0.1, 'invalid_salt'],
+  ];
+
+  for (const [field, min, max, step, error] of bounds) {
+    const mode = field === 'targetDoughPerLoaf' ? 'by-dough-weight' : 'by-flour';
+    const run = (value: number) => calculateSourdough({ ...DEFAULT_INPUT, mode, [field]: value });
+    for (const value of [min, max]) assert.equal(run(value).ok, true, `${field} ${value}`);
+    for (const value of [min - step, max + step]) {
+      const res = run(value);
+      assert.equal(res.ok, false, `${field} ${value}`);
+      if (!res.ok) assert.equal(res.error, error);
+    }
+  }
 });

@@ -2,7 +2,7 @@
   "name": "Sourdough hydration calculator",
   "title": "Sourdough baker's percentage and true hydration calculator",
   "summary": "Calculate true sourdough hydration, flour blend weights, salt, and levain build ratios accounting for starter water and flour.",
-  "description": "Free sourdough baker's percentage calculator that factors in the flour and water inside your levain or stiff starter. Switch between total flour and target dough weight per loaf, customize flour blends, and scale levain build ratios (1:1:1 to 1:5:5) offline.",
+  "description": "Sourdough baker's percentage calculator that counts your levain's flour and water. Scale by flour or dough weight and build levain from 1:1:1 to 1:5:5.",
   "keywords": "sourdough hydration calculator bakers percentage levain starter ratio bread recipe dough weight stiff starter flour blend",
   "steps": [
     "Choose whether to scale by total flour per loaf or by target dough weight per loaf, then set the number of loaves or pick a preset.",

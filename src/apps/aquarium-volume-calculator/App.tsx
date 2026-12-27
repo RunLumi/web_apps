@@ -9,6 +9,7 @@ import {
   convertLengthUnit,
   convertTempUnit,
   DEFAULT_AQUARIUM_INPUT,
+  formatHeaterWatts,
   parseDecimal,
   SQ_CM_PER_SQ_M,
   SQ_IN_PER_SQ_FT,
@@ -237,7 +238,7 @@ export default function App({ lang, ui, common }: AppProps) {
         `${ui.heaterLabel}: ${
           data.heater.recommendedWatts === 0
             ? ui.noHeaterNeeded
-            : `${fmtInt(data.heater.recommendedWatts)} ${ui.unitW}`
+            : formatHeaterWatts(data.heater, ui.unitW, fmtInt)
         }`,
       ].join('\n')
     : '';
@@ -531,11 +532,7 @@ export default function App({ lang, ui, common }: AppProps) {
               <div className="stack">
                 <span>{ui.heaterLabel}</span>
                 <span className="stat" dir="ltr">
-                  {result.data.heater.recommendedWatts === 0
-                    ? `0 ${ui.unitW}`
-                    : result.data.heater.exceedsSingleMax
-                      ? `${result.data.heater.splitHeaterCount}×${fmtInt(result.data.heater.splitHeaterWatts)} ${ui.unitW}`
-                      : `${fmtInt(result.data.heater.recommendedWatts)} ${ui.unitW}`}
+                  {formatHeaterWatts(result.data.heater, ui.unitW, fmtInt)}
                 </span>
                 <span className="meta" dir="ltr">
                   {result.data.heater.recommendedWatts === 0

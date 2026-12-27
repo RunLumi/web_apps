@@ -1,0 +1,74 @@
+{
+  "name": "Visualizador de snippet do Google (SERP)",
+  "title": "Simulador de SERP: título e meta descrição em pixels",
+  "summary": "Estime a largura em pixels do título e da meta descrição, veja o snippet do Google no computador e no celular e copie as tags HTML com escape.",
+  "description": "Veja título, URL e meta descrição como no Google para computador e celular, com largura estimada em pixels Arial, cortes e meta tags HTML.",
+  "keywords": "simulador de serp google snippet título tag tamanho em pixels meta descrição contador seo ferramenta 580px 920px celular computador",
+  "steps": [
+    "Digite o título da página, a URL e a meta descrição. Se quiser, inclua uma data de publicação ou uma palavra-chave foco para imitar um resultado real da busca.",
+    "Alterne entre Computador (título 580 px, descrição 920 px) e Celular (título 580 px, descrição 680 px), no modo claro ou escuro, para identificar cortes.",
+    "Ajuste o texto até os dois medidores de pixels ficarem dentro do limite e copie as tags HTML com escape: título, meta descrição e canonical."
+  ],
+  "example": "O título \"Free Image Compressor Online — Shrink PNG & JPG | Lumi\" tem 54 caracteres e mede 540 px (93% do limite de 580 px usado aqui), por isso aparece inteiro. A descrição de 132 caracteres mede 847 px (92% do limite de 920 px no computador), enquanto no celular (680 px) é cortada entre palavras em 652 px e termina em \"compare …\".",
+  "faqs": [
+    {
+      "q": "Por que, em títulos de SEO, a largura em pixels importa mais que o número de caracteres?",
+      "a": "O Google exibe os resultados em fontes proporcionais (como Arial de 20 px nos títulos e 14 px nos snippets), e não monoespaçadas. Dez letras \"W\" maiúsculas ocupam 189 px, enquanto dez letras \"i\" minúsculas ocupam só 44 px. Por isso, dois títulos de 55 caracteres podem se comportar de forma bem diferente no limite de 580 px."
+    },
+    {
+      "q": "Por que o Google às vezes reescreve meu título ou minha meta descrição?",
+      "a": "Mesmo que as tags caibam nos limites de pixels, o Google pode reescrever o título ou usar outro trecho da página se o texto parecer muito repetitivo, não atender à intenção de busca, repetir o nome da marca de forma genérica ou destoar muito do H1 da página."
+    },
+    {
+      "q": "Como caracteres chineses, japoneses, coreanos ou de largura total afetam o limite em pixels?",
+      "a": "Caracteres chineses, japoneses, coreanos e a pontuação de largura total ocupam cerca de um quadratim (perto de 20 px em um título de 20 px e 14 px em um snippet de 14 px), mais ou menos o dobro de uma letra latina média. Assim, um título CJK de 30 caracteres já pode atingir o limite de 580 px usado aqui."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Dados do snippet",
+    "titleLabel": "Tag de título",
+    "titlePlaceholder": "Digite a tag de título para SEO…",
+    "urlLabel": "URL da página",
+    "urlPlaceholder": "https://example.com/categoria/pagina",
+    "descriptionLabel": "Meta descrição",
+    "descriptionPlaceholder": "Escreva um resumo curto que convide ao clique…",
+    "dateLabel": "Data de publicação (opcional)",
+    "datePlaceholder": "ex.: 19 de abr. de 2026",
+    "dateHint": "Aparece antes do snippet e é descontada do limite de pixels da descrição.",
+    "keywordLabel": "Palavra-chave foco (opcional)",
+    "keywordPlaceholder": "ex.: comprimir imagens",
+    "keywordHint": "Os termos encontrados aparecem em negrito na descrição da prévia.",
+    "loadSample": "Usar exemplo",
+    "clearAll": "Limpar",
+    "previewHeading": "Prévia na busca do Google",
+    "deviceGroupLabel": "Dispositivo da prévia",
+    "deviceDesktop": "Computador",
+    "deviceMobile": "Celular",
+    "themeGroupLabel": "Fundo da prévia",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "titleBudgetLabel": "Largura do título",
+    "descriptionBudgetLabel": "Largura da descrição",
+    "desktopLimitNote": "Limite no computador",
+    "mobileLimitNote": "Limite no celular",
+    "charsUnit": "caracteres",
+    "pxUnit": "px",
+    "targetRangeLabel": "Meta ideal",
+    "dateDeductionLabel": "Prefixo de data",
+    "statusEmpty": "Vazio",
+    "statusShort": "Curto",
+    "statusGood": "Tamanho bom",
+    "statusOver": "Cortado",
+    "truncatedWarningTitle": "O título passa do limite de pixels e está cortado na prévia.",
+    "truncatedWarningDesc": "A descrição passa do limite de pixels e está cortada na prévia.",
+    "emptyTitlePreview": "O título da sua página vai aparecer aqui",
+    "emptyDescPreview": "O trecho da sua meta descrição vai aparecer aqui. Destaque um benefício claro e use palavras-chave com naturalidade.",
+    "emptyUrlPreview": "example.com › sua-pagina",
+    "menuAriaLabel": "Opções do resultado",
+    "exportHeading": "Meta tags HTML",
+    "copyHtml": "Copiar tags HTML",
+    "errUrlInvalid": "Digite uma URL http(s) válida (por exemplo, https://runlumi.app/webapps/image-compressor).",
+    "errTitleTooLong": "O título passou do tamanho máximo permitido e foi encurtado.",
+    "errDescriptionTooLong": "A descrição passou do tamanho máximo permitido e foi encurtada."
+  }
+}

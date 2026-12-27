@@ -32,7 +32,7 @@
     "shapeCylinder": "Cylinder",
     "shapeBowfront": "Bowfront",
     "unitsLabel": "Unit system",
-    "unitsImperial": "Imperial (in, gal, lb, °F)",
+    "unitsImperial": "Imperial (in, US gal, lb, °F)",
     "unitsMetric": "Metric (cm, L, kg, °C)",
     "presetsLabel": "Common tank presets",
     "preset10Std": "10 gal Std",

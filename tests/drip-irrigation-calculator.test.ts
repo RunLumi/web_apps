@@ -371,10 +371,66 @@ test('a solved runtime longer than a day is flagged', () => {
 
 test('every pack keeps the {max} placeholder in the limit messages', () => {
   const dir = new URL('../src/apps/drip-irrigation-calculator/locales/', import.meta.url);
-  for (const id of ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it']) {
+  for (const id of [
+    'en',
+    'vi',
+    'es-419',
+    'es-es',
+    'de',
+    'ja',
+    'fr',
+    'pt-br',
+    'pt-pt',
+    'it',
+    'nl',
+    'ko',
+    'zh-hans',
+    'zh-hant',
+  ]) {
     const { ui } = JSON.parse(readFileSync(new URL(`${id}.json`, dir), 'utf8'));
     for (const key of ['FlowRate', 'TargetAmount', 'Area', 'MaxFlowLimit']) {
       assert.match(ui[`errorInvalid${key}`], /\{max\}/, `${id} ${key}`);
     }
+  }
+});
+
+test('switching to metric and back keeps the bed area', () => {
+  for (const area of [1, 24, 50, 120, 200, 1000000]) {
+    const metric = convertDripInputUnits({ ...DEFAULT_DRIP_INPUT, area }, 'metric');
+    assert.equal(convertDripInputUnits(metric, 'imperial').area, area);
+  }
+  assert.equal(convertDripInputUnits(DEFAULT_DRIP_INPUT, 'metric').area, 4.645);
+  assert.equal(convertDripInputUnits({ ...DEFAULT_DRIP_INPUT, area: 0 }, 'metric').area, 0);
+});
+
+test('switching to imperial and back keeps the bed area', () => {
+  for (const area of [1, 5, 10, 20, 50, 100, 12.34, 100000]) {
+    const metric = { ...DEFAULT_DRIP_INPUT, units: 'metric' as const, area };
+    const imperial = convertDripInputUnits(metric, 'imperial');
+    assert.equal(convertDripInputUnits(imperial, 'metric').area, area);
+  }
+});
+
+test('every pack says the imperial option uses US gallons', () => {
+  const usGallon = /US|EE\. UU|EUA|USA|Mỹ|米|미국|美|Amerikaanse/;
+  const dir = new URL('../src/apps/drip-irrigation-calculator/locales/', import.meta.url);
+  for (const id of [
+    'en',
+    'vi',
+    'es-419',
+    'es-es',
+    'de',
+    'ja',
+    'fr',
+    'pt-br',
+    'pt-pt',
+    'it',
+    'nl',
+    'ko',
+    'zh-hans',
+    'zh-hant',
+  ]) {
+    const { ui } = JSON.parse(readFileSync(new URL(`${id}.json`, dir), 'utf8'));
+    assert.match(ui.unitsImperial, usGallon, id);
   }
 });

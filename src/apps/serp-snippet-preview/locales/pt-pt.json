@@ -1,0 +1,74 @@
+{
+  "name": "Pré-visualização de snippet do Google",
+  "title": "Pré-visualizar título e metadescrição no Google (pixéis)",
+  "summary": "Estime a largura em pixéis do título e da metadescrição, veja o resultado do Google no computador e no telemóvel e copie as etiquetas HTML com caracteres de escape.",
+  "description": "Veja o título, o URL e a metadescrição como no Google em computador e telemóvel, com largura estimada em pixéis Arial, cortes e etiquetas HTML.",
+  "keywords": "pré-visualização serp google snippet etiqueta de título comprimento em pixéis metadescrição contador seo ferramenta 580px 920px telemóvel computador",
+  "steps": [
+    "Introduza o título da página, o URL e a metadescrição. Pode juntar uma data de publicação ou uma palavra-chave principal para imitar um resultado de pesquisa real.",
+    "Alterne entre Computador (título 580 px, descrição 920 px) e Telemóvel (título 580 px, descrição 680 px), em modo claro ou escuro, para detetar cortes.",
+    "Ajuste o texto até os dois medidores de pixéis ficarem dentro do limite e copie as etiquetas HTML com caracteres de escape: título, metadescrição e canonical."
+  ],
+  "example": "O título «Free Image Compressor Online — Shrink PNG & JPG | Lumi» tem 54 caracteres e mede 540 px (93% do limite de 580 px usado aqui), pelo que aparece completo. A descrição de 132 caracteres mede 847 px (92% do limite de 920 px no computador), mas no telemóvel (680 px) é cortada entre palavras aos 652 px e termina em «compare …».",
+  "faqs": [
+    {
+      "q": "Porque é que, nos títulos SEO, a largura em pixéis conta mais do que o número de caracteres?",
+      "a": "O Google apresenta os resultados com tipos de letra proporcionais (como Arial de 20 px nos títulos e 14 px nos excertos) e não de largura fixa. Dez letras «W» maiúsculas ocupam 189 px, enquanto dez letras «i» minúsculas ocupam apenas 44 px. Dois títulos com 55 caracteres podem, por isso, comportar-se de forma muito diferente no limite de 580 px."
+    },
+    {
+      "q": "Porque é que o Google por vezes reescreve o meu título ou a metadescrição?",
+      "a": "Mesmo que as etiquetas caibam nos limites de pixéis, o Google pode reescrever o título ou usar outro excerto da página se o texto parecer muito repetitivo, não responder à intenção de pesquisa, repetir fórmulas com o nome da marca ou divergir muito do H1 da página."
+    },
+    {
+      "q": "Como é que os caracteres CJK e de largura total afetam o limite em pixéis?",
+      "a": "Os caracteres chineses, japoneses e coreanos e a pontuação de largura total ocupam cerca de um quadratim (perto de 20 px num título de 20 px e 14 px num excerto de 14 px), aproximadamente o dobro de uma letra latina média. Assim, um título CJK de 30 caracteres já pode atingir o limite de 580 px usado aqui."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Conteúdo do snippet",
+    "titleLabel": "Etiqueta de título",
+    "titlePlaceholder": "Introduza a etiqueta de título SEO…",
+    "urlLabel": "URL da página",
+    "urlPlaceholder": "https://example.com/categoria/pagina",
+    "descriptionLabel": "Metadescrição",
+    "descriptionPlaceholder": "Escreva um resumo conciso que incentive o clique…",
+    "dateLabel": "Data de publicação (facultativa)",
+    "datePlaceholder": "p. ex. 19/04/2026",
+    "dateHint": "Surge antes do excerto e é descontada do limite de pixéis da descrição.",
+    "keywordLabel": "Palavra-chave principal (facultativa)",
+    "keywordPlaceholder": "p. ex. comprimir imagens",
+    "keywordHint": "Os termos correspondentes aparecem a negrito na descrição pré-visualizada.",
+    "loadSample": "Usar exemplo",
+    "clearAll": "Limpar",
+    "previewHeading": "Pré-visualização nos resultados do Google",
+    "deviceGroupLabel": "Dispositivo da pré-visualização",
+    "deviceDesktop": "Computador",
+    "deviceMobile": "Telemóvel",
+    "themeGroupLabel": "Fundo da pré-visualização",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "titleBudgetLabel": "Largura do título",
+    "descriptionBudgetLabel": "Largura da descrição",
+    "desktopLimitNote": "Limite em computador",
+    "mobileLimitNote": "Limite em telemóvel",
+    "charsUnit": "caracteres",
+    "pxUnit": "px",
+    "targetRangeLabel": "Intervalo ideal",
+    "dateDeductionLabel": "Prefixo da data",
+    "statusEmpty": "Vazio",
+    "statusShort": "Curto",
+    "statusGood": "Bom tamanho",
+    "statusOver": "Cortado",
+    "truncatedWarningTitle": "O título excede o limite de pixéis e está cortado na pré-visualização.",
+    "truncatedWarningDesc": "A descrição excede o limite de pixéis e está cortada na pré-visualização.",
+    "emptyTitlePreview": "O título da sua página aparece aqui",
+    "emptyDescPreview": "O excerto da sua metadescrição aparece aqui. Indique um benefício claro e use palavras-chave com naturalidade.",
+    "emptyUrlPreview": "example.com › a-sua-pagina",
+    "menuAriaLabel": "Opções do resultado",
+    "exportHeading": "Metaetiquetas HTML",
+    "copyHtml": "Copiar etiquetas HTML",
+    "errUrlInvalid": "Introduza um URL http(s) válido (por exemplo, https://runlumi.app/webapps/image-compressor).",
+    "errTitleTooLong": "O título excedeu o comprimento máximo permitido e foi encurtado.",
+    "errDescriptionTooLong": "A descrição excedeu o comprimento máximo permitido e foi encurtada."
+  }
+}

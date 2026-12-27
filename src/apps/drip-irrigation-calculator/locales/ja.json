@@ -33,7 +33,7 @@
     "presetFruitTrees": "果樹",
     "presetHedgeLine": "生け垣の点滴ライン",
     "unitsLabel": "単位系",
-    "unitsImperial": "ヤード・ポンド法（GPH / gal / ft² / in）",
+    "unitsImperial": "ヤード・ポンド法・米ガロン（GPH / gal / ft² / in）",
     "unitsMetric": "メートル法（L/h / L / m² / mm）",
     "modeLabel": "計算モード",
     "modeTargetVolume": "目標水量 → 散水時間",

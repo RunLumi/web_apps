@@ -39,7 +39,22 @@ function packProblems(en: unknown, pack: unknown): string[] {
 }
 
 test('every pack matches en.json and fits the search result limits', () => {
-  for (const id of ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'])
+  for (const id of [
+    'en',
+    'vi',
+    'es-419',
+    'es-es',
+    'de',
+    'ja',
+    'fr',
+    'pt-br',
+    'pt-pt',
+    'it',
+    'nl',
+    'ko',
+    'zh-hans',
+    'zh-hant',
+  ])
     assert.ok(packs.has(id), id);
   for (const [id, pack] of packs) assert.deepEqual(packProblems(packs.get('en'), pack), [], id);
 });

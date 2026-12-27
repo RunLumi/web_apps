@@ -17,6 +17,7 @@ import {
   formatCount,
   formatInputNumber,
   formatPercent,
+  formatPositiveShare,
   formatProbability,
   formatRatio,
   parseAndValidateInputs,
@@ -592,6 +593,11 @@ export default function App({ lang, ui, common }: AppProps) {
         </div>
       </div>
 
+      {/* Always mounted, so that screen readers hear each new result. */}
+      <p className="tw:sr-only" role="status">
+        {result ? `${ui.statPosteriorLabel}: ${formatPercent(result.posterior, 2, lang)}` : ''}
+      </p>
+
       {result && (
         <>
           <div className="split">
@@ -726,12 +732,7 @@ export default function App({ lang, ui, common }: AppProps) {
               </table>
             </div>
             <p className="meta" style={{ margin: 0 }}>
-              {ui.naturalFreqTakeaway}:{' '}
-              <strong dir="ltr">
-                {formatCount(result.frequencies.tp, lang)} /{' '}
-                {formatCount(result.frequencies.totalPositive, lang)} ={' '}
-                {formatPercent(result.posterior, 2, lang)}
-              </strong>
+              {ui.naturalFreqTakeaway}: <strong dir="ltr">{formatPositiveShare(result, lang)}</strong>
             </p>
           </div>
 

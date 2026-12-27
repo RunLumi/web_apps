@@ -127,6 +127,16 @@ function roundTo(value: number, decimals: number): number {
   return Math.round(value * factor) / factor;
 }
 
+/** m² with the fewest decimals (2 to 4) that convert back to the same ft² value. */
+function toSquareMeters(squareFeet: number): number {
+  let value = 0;
+  for (let decimals = 2; decimals <= 4; decimals++) {
+    value = roundTo(squareFeet * SQM_PER_SQFT, decimals);
+    if (roundTo(value / SQM_PER_SQFT, 2) === roundTo(squareFeet, 2)) break;
+  }
+  return value;
+}
+
 export function getPresetInput(preset: PresetId, units: UnitSystem = 'imperial'): DripInput {
   let base: DripInput;
   switch (preset) {
@@ -225,7 +235,9 @@ export function convertDripInputUnits(input: DripInput, nextUnits: UnitSystem): 
         : input.targetDepth,
     area:
       Number.isFinite(input.area) && input.area > 0
-        ? roundTo(input.area * areaFactor, 2)
+        ? nextUnits === 'metric'
+          ? toSquareMeters(input.area)
+          : roundTo(input.area * areaFactor, 2)
         : input.area,
     maxFlowLimit:
       Number.isFinite(input.maxFlowLimit) && input.maxFlowLimit > 0

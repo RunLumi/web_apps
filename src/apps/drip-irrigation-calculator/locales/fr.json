@@ -33,7 +33,7 @@
     "presetFruitTrees": "Arbres fruitiers",
     "presetHedgeLine": "Haie en goutte-à-goutte",
     "unitsLabel": "Système d'unités",
-    "unitsImperial": "Impérial (GPH / gal / ft² / in)",
+    "unitsImperial": "Impérial, gallons US (GPH / gal / ft² / in)",
     "unitsMetric": "Métrique (L/h / L / m² / mm)",
     "modeLabel": "Mode de calcul",
     "modeTargetVolume": "Eau visée → durée",

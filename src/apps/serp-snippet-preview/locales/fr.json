@@ -1,0 +1,74 @@
+{
+  "name": "Aperçu d'extrait Google (SERP)",
+  "title": "Simulateur SERP : balise title et meta description en pixels",
+  "summary": "Estimez la largeur en pixels de la balise title et de la meta description, prévisualisez l'extrait Google sur ordinateur et mobile et copiez les balises HTML échappées.",
+  "description": "Prévisualisez titre, URL et meta description dans Google sur ordinateur et mobile, avec largeurs estimées en pixels Arial, coupures et balises HTML.",
+  "keywords": "simulateur serp google aperçu extrait balise title longueur pixels meta description vérificateur seo snippet 580px 920px mobile ordinateur",
+  "steps": [
+    "Saisissez le titre de la page, l'URL et la meta description ; ajoutez au besoin une date de publication ou un mot-clé principal pour imiter un vrai résultat de recherche.",
+    "Passez de l'affichage Ordinateur (titre 580 px, description 920 px) à Téléphone (titre 580 px, description 680 px), en fond clair ou sombre, pour repérer les coupures.",
+    "Ajustez la formulation jusqu'à ce que les deux jauges de pixels restent dans la limite, puis copiez les balises HTML échappées : title, meta description et canonical."
+  ],
+  "example": "Le titre « Free Image Compressor Online — Shrink PNG & JPG | Lumi » compte 54 caractères et mesure 540 px (93 % du budget de 580 px utilisé ici) : il s'affiche en entier. Sa description de 132 caractères mesure 847 px (92 % de la limite de 920 px sur ordinateur), tandis que sur téléphone (680 px) elle est coupée entre deux mots à 652 px et se termine par « compare … ».",
+  "faqs": [
+    {
+      "q": "Pourquoi, pour un titre SEO, la largeur en pixels compte-t-elle plus que le nombre de caractères ?",
+      "a": "Google affiche les résultats avec des polices proportionnelles (par exemple Arial 20 px pour les titres et 14 px pour les extraits), et non à chasse fixe. Dix « W » majuscules occupent 189 px, contre 44 px pour dix « i » minuscules : deux titres de 55 caractères peuvent donc se comporter très différemment à la limite de 580 px."
+    },
+    {
+      "q": "Pourquoi Google réécrit-il parfois ma balise title ou ma meta description ?",
+      "a": "Même si vos balises tiennent dans les limites en pixels, Google peut réécrire un titre ou reprendre un autre passage de la page si le texte paraît très répétitif, ne répond pas à l'intention de recherche, répète des formules de marque ou s'écarte nettement du titre H1 de la page."
+    },
+    {
+      "q": "Comment les caractères CJK et pleine chasse pèsent-ils sur la limite en pixels ?",
+      "a": "Les caractères chinois, japonais et coréens et la ponctuation pleine chasse occupent environ un cadratin (près de 20 px dans un titre en 20 px et 14 px dans un extrait en 14 px), soit à peu près le double d'une lettre latine moyenne. Un titre CJK de 30 caractères peut ainsi déjà atteindre la limite de 580 px utilisée ici."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Contenu de l'extrait",
+    "titleLabel": "Balise title",
+    "titlePlaceholder": "Saisissez votre balise title SEO…",
+    "urlLabel": "URL de la page",
+    "urlPlaceholder": "https://example.com/categorie/page",
+    "descriptionLabel": "Balise meta description",
+    "descriptionPlaceholder": "Rédigez un résumé concis qui donne envie de cliquer…",
+    "dateLabel": "Date de publication (facultative)",
+    "datePlaceholder": "p. ex. 19 avr. 2026",
+    "dateHint": "Affichée avant l'extrait et déduite du budget en pixels de la description.",
+    "keywordLabel": "Mot-clé principal (facultatif)",
+    "keywordPlaceholder": "p. ex. compresser des images",
+    "keywordHint": "Les termes correspondants sont mis en gras dans la description de l'aperçu.",
+    "loadSample": "Utiliser un exemple",
+    "clearAll": "Effacer",
+    "previewHeading": "Aperçu des résultats Google",
+    "deviceGroupLabel": "Appareil de l'aperçu",
+    "deviceDesktop": "Ordinateur",
+    "deviceMobile": "Téléphone",
+    "themeGroupLabel": "Fond de l'aperçu",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "titleBudgetLabel": "Largeur du titre",
+    "descriptionBudgetLabel": "Largeur de la description",
+    "desktopLimitNote": "Limite ordinateur",
+    "mobileLimitNote": "Limite téléphone",
+    "charsUnit": "car.",
+    "pxUnit": "px",
+    "targetRangeLabel": "Objectif",
+    "dateDeductionLabel": "Préfixe de date",
+    "statusEmpty": "Vide",
+    "statusShort": "Court",
+    "statusGood": "Bonne longueur",
+    "statusOver": "Coupé",
+    "truncatedWarningTitle": "Le titre dépasse la limite en pixels et il est coupé dans l'aperçu.",
+    "truncatedWarningDesc": "La description dépasse la limite en pixels et elle est coupée dans l'aperçu.",
+    "emptyTitlePreview": "Le titre de votre page apparaîtra ici",
+    "emptyDescPreview": "L'extrait de votre meta description apparaîtra ici. Visez un bénéfice clair et des mots-clés naturels.",
+    "emptyUrlPreview": "example.com › votre-page",
+    "menuAriaLabel": "Options du résultat",
+    "exportHeading": "Balises meta HTML",
+    "copyHtml": "Copier les balises HTML",
+    "errUrlInvalid": "Saisissez une URL http(s) valide (par exemple https://runlumi.app/webapps/image-compressor).",
+    "errTitleTooLong": "Le titre dépassait la longueur maximale autorisée et a été raccourci.",
+    "errDescriptionTooLong": "La description dépassait la longueur maximale autorisée et a été raccourcie."
+  }
+}

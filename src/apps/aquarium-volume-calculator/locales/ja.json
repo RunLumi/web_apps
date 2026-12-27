@@ -32,7 +32,7 @@
     "shapeCylinder": "円柱",
     "shapeBowfront": "前面曲面",
     "unitsLabel": "単位系",
-    "unitsImperial": "ヤード・ポンド法（in、gal、lb、°F）",
+    "unitsImperial": "ヤード・ポンド法（in、US gal、lb、°F）",
     "unitsMetric": "メートル法（cm、L、kg、°C）",
     "presetsLabel": "定番の水槽サイズ",
     "preset10Std": "10 gal 標準",

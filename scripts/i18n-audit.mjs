@@ -31,6 +31,10 @@ const brandSuffixExempt = new Set([
   'apps/serp-snippet-preview/es-419.example',
   'apps/serp-snippet-preview/es-es.example',
   'apps/serp-snippet-preview/ja.example',
+  'apps/serp-snippet-preview/fr.example',
+  'apps/serp-snippet-preview/pt-br.example',
+  'apps/serp-snippet-preview/pt-pt.example',
+  'apps/serp-snippet-preview/it.example',
 ]);
 
 function checkTextQuality(label, value, errors) {
