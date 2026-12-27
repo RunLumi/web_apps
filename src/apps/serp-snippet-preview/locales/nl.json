@@ -1,0 +1,74 @@
+{
+  "name": "Google-snippetpreview",
+  "title": "Google snippet preview: titeltag en metabeschrijving",
+  "summary": "Schat de pixelbreedte van titeltag en metabeschrijving, bekijk het snippet op desktop en mobiel en kopieer geëscapete HTML-tags.",
+  "description": "Bekijk je titeltag, URL en metabeschrijving als Google-snippet op desktop en mobiel, met geschatte pixelbreedte in Arial, afkapping en HTML-metatags.",
+  "keywords": "google snippet preview serp tool titeltag lengte pixels metabeschrijving lengte controleren zoekresultaat simulator seo 580px 920px mobiel desktop",
+  "steps": [
+    "Vul je paginatitel, URL en metabeschrijving in. Voeg eventueel een publicatiedatum of focuszoekwoord toe om een echt zoekresultaat na te bootsen.",
+    "Wissel tussen Desktop (titel 580 px, beschrijving 920 px) en Mobiel (titel 580 px, beschrijving 680 px) en tussen de lichte en donkere modus om afkapping te zien.",
+    "Pas de tekst aan tot beide pixelmeters binnen de veilige marge blijven en kopieer daarna de geëscapete HTML-tags voor titel, metabeschrijving en canonical."
+  ],
+  "example": "De voorbeeldtitel “Free Image Compressor Online — Shrink PNG & JPG | Lumi” telt 54 tekens en meet 540 px (93% van het hier gebruikte budget van 580 px), dus hij past zonder afkapping. De bijbehorende beschrijving van 132 tekens meet 847 px (92% van de desktoplimiet van 920 px); op mobiel (680 px) wordt ze op een woordgrens afgekapt tot 652 px en eindigt ze op “compare …”.",
+  "faqs": [
+    {
+      "q": "Waarom is de pixelbreedte bij SEO-titels belangrijker dan het aantal tekens?",
+      "a": "Google toont zoekresultaten in proportionele lettertypen (zoals Arial van 20 px voor titels en 14 px voor snippets), niet in tekens met een vaste breedte. Tien hoofdletters “W” nemen 189 px in, terwijl tien kleine letters “i” maar 44 px innemen. Twee titels van 55 tekens kunnen zich daardoor heel verschillend gedragen bij de afkapgrens van 580 px."
+    },
+    {
+      "q": "Waarom herschrijft Google soms mijn titeltag of metabeschrijving?",
+      "a": "Ook als je tags binnen de pixellimieten passen, kan Google een titel herschrijven of een stuk tekst van de pagina als snippet gebruiken wanneer de tekst erg repetitief lijkt, niet aansluit op de zoekintentie, standaard merkteksten herhaalt of sterk afwijkt van de H1-kop op de pagina."
+    },
+    {
+      "q": "Welke invloed hebben CJK-tekens en tekens van volle breedte op de pixellimieten?",
+      "a": "Chinese, Japanse en Koreaanse tekens en leestekens van volle breedte nemen ongeveer een volledig vierkant (em) in (circa 20 px in een titel van 20 px en 14 px in een snippet van 14 px), ongeveer twee keer zo breed als gemiddelde Latijnse letters. Daardoor kan een CJK-titel van 30 tekens de hier gebruikte limiet van 580 px al bereiken."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Gegevens voor het snippet",
+    "titleLabel": "Titeltag",
+    "titlePlaceholder": "Vul je SEO-titeltag in…",
+    "urlLabel": "Pagina-URL",
+    "urlPlaceholder": "https://example.com/category/page",
+    "descriptionLabel": "Metabeschrijving",
+    "descriptionPlaceholder": "Schrijf een korte samenvatting die uitnodigt tot klikken…",
+    "dateLabel": "Publicatiedatum (optioneel)",
+    "datePlaceholder": "bijv. 19 apr 2026",
+    "dateHint": "Staat vóór het snippet en gaat af van het pixelbudget van je beschrijving.",
+    "keywordLabel": "Focuszoekwoord (optioneel)",
+    "keywordPlaceholder": "bijv. afbeeldingen comprimeren",
+    "keywordHint": "Overeenkomende termen worden vet weergegeven in de beschrijving van de preview.",
+    "loadSample": "Voorbeeld gebruiken",
+    "clearAll": "Wissen",
+    "previewHeading": "Preview van Google-zoekresultaat",
+    "deviceGroupLabel": "Apparaat voor preview",
+    "deviceDesktop": "Desktop",
+    "deviceMobile": "Mobiel",
+    "themeGroupLabel": "Achtergrond van preview",
+    "themeLight": "Licht",
+    "themeDark": "Donker",
+    "titleBudgetLabel": "Titelbreedte",
+    "descriptionBudgetLabel": "Breedte van beschrijving",
+    "desktopLimitNote": "Desktoplimiet",
+    "mobileLimitNote": "Mobiele limiet",
+    "charsUnit": "tekens",
+    "pxUnit": "px",
+    "targetRangeLabel": "Streefwaarde",
+    "dateDeductionLabel": "Datumvoorvoegsel",
+    "statusEmpty": "Leeg",
+    "statusShort": "Kort",
+    "statusGood": "Past goed",
+    "statusOver": "Afgekapt",
+    "truncatedWarningTitle": "De titel is breder dan de pixellimiet en wordt in de preview afgekapt.",
+    "truncatedWarningDesc": "De beschrijving is breder dan de pixellimiet en wordt in de preview afgekapt.",
+    "emptyTitlePreview": "Hier verschijnt je paginatitel",
+    "emptyDescPreview": "Hier verschijnt het snippet van je metabeschrijving. Noem een duidelijk voordeel en gebruik zoekwoorden op een natuurlijke manier.",
+    "emptyUrlPreview": "example.com › jouw-pagina",
+    "menuAriaLabel": "Opties voor resultaat",
+    "exportHeading": "HTML-metatags",
+    "copyHtml": "HTML-tags kopiëren",
+    "errUrlInvalid": "Vul een geldige http(s)-URL in (bijvoorbeeld https://runlumi.app/webapps/image-compressor).",
+    "errTitleTooLong": "De titel was langer dan de maximale lengte en is ingekort.",
+    "errDescriptionTooLong": "De beschrijving was langer dan de maximale lengte en is ingekort."
+  }
+}

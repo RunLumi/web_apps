@@ -1,0 +1,74 @@
+{
+  "name": "谷歌搜索结果摘要预览",
+  "title": "谷歌搜索结果预览工具：标题标签与元描述像素宽度",
+  "summary": "估算标题标签和元描述的像素宽度，预览电脑端与手机端的谷歌搜索结果摘要，并复制转义后的 HTML 标签。",
+  "description": "预览标题标签、URL 和元描述在电脑端与手机端谷歌搜索结果中的显示效果，查看按 Arial 估算的像素宽度、截断位置和 HTML meta 标签。",
+  "keywords": "谷歌搜索结果预览 SERP 模拟器 标题标签长度 像素宽度 元描述字数检测 摘要预览 SEO 工具 580px 920px 手机端 电脑端",
+  "steps": [
+    "输入网页标题、URL 和元描述；还可以添加发布日期或焦点关键词，让预览更接近真实的搜索结果摘要。",
+    "在电脑端（标题 580 px，描述 920 px）和手机端（标题 580 px，描述 680 px）之间切换，并切换浅色或深色模式，找出被截断的位置。",
+    "调整措辞，直到两个像素指示条都处于安全范围，然后复制转义后的 HTML 标题标签、元描述和 canonical 标签。"
+  ],
+  "example": "示例标题“Free Image Compressor Online — Shrink PNG & JPG | Lumi”共 54 个字符，宽度为 540 px（占此处所用 580 px 预算的 93%），不会被截断。它的描述有 132 个字符，宽度为 847 px（占电脑端上限 920 px 的 92%）；而在手机端（680 px），它会在单词边界处被截断为 652 px，末尾显示为“compare …”。",
+  "faqs": [
+    {
+      "q": "做 SEO 标题时，为什么像素宽度比字符数更重要？",
+      "a": "谷歌使用比例字体（例如标题为 20 px、摘要为 14 px 的 Arial）显示搜索结果，而不是等宽字符。10 个大写字母“W”占 189 px，而 10 个小写字母“i”只占 44 px，因此两个同样为 55 个字符的标题，在 580 px 的截断线处表现可能大不相同。"
+    },
+    {
+      "q": "为什么谷歌有时会改写我的标题标签或元描述？",
+      "a": "即使标签没有超出像素限制，如果文字显得过于重复、不符合用户的搜索意图、反复使用套话式的品牌措辞，或与页面的 H1 主标题差别很大，谷歌仍可能改写标题，或改用页面中的文字作为摘要。"
+    },
+    {
+      "q": "中日韩字符和全角字符会怎样影响搜索结果的像素限制？",
+      "a": "中文、日文、韩文字符以及全角标点大约占一个完整的字身宽度（在 20 px 的标题中约 20 px，在 14 px 的摘要中约 14 px），大约是普通拉丁字母的两倍。因此，一个 30 个字符的中日韩文标题就可能达到此处所用的 580 px 上限。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "摘要内容",
+    "titleLabel": "标题标签",
+    "titlePlaceholder": "输入 SEO 标题标签…",
+    "urlLabel": "网页 URL",
+    "urlPlaceholder": "https://example.com/category/page",
+    "descriptionLabel": "元描述",
+    "descriptionPlaceholder": "写一段能吸引点击的简短概述…",
+    "dateLabel": "发布日期（选填）",
+    "datePlaceholder": "例如 2026年4月19日",
+    "dateHint": "显示在摘要前面，并从描述的像素预算中扣除。",
+    "keywordLabel": "焦点关键词（选填）",
+    "keywordPlaceholder": "例如 图片压缩",
+    "keywordHint": "匹配的词语会在预览描述中加粗显示。",
+    "loadSample": "使用示例",
+    "clearAll": "清空",
+    "previewHeading": "谷歌搜索结果预览",
+    "deviceGroupLabel": "预览设备",
+    "deviceDesktop": "电脑端",
+    "deviceMobile": "手机端",
+    "themeGroupLabel": "预览背景",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "titleBudgetLabel": "标题宽度",
+    "descriptionBudgetLabel": "描述宽度",
+    "desktopLimitNote": "电脑端上限",
+    "mobileLimitNote": "手机端上限",
+    "charsUnit": "个字符",
+    "pxUnit": "px",
+    "targetRangeLabel": "目标范围",
+    "dateDeductionLabel": "日期前缀",
+    "statusEmpty": "未填写",
+    "statusShort": "偏短",
+    "statusGood": "长度合适",
+    "statusOver": "已截断",
+    "truncatedWarningTitle": "标题超出像素限制，在预览中已被截断。",
+    "truncatedWarningDesc": "描述超出像素限制，在预览中已被截断。",
+    "emptyTitlePreview": "网页标题将显示在这里",
+    "emptyDescPreview": "元描述摘要将显示在这里。请写明清晰的价值点，并自然地使用关键词。",
+    "emptyUrlPreview": "example.com › 你的页面",
+    "menuAriaLabel": "搜索结果选项",
+    "exportHeading": "HTML meta 标签",
+    "copyHtml": "复制 HTML 标签",
+    "errUrlInvalid": "请输入有效的 http(s) URL（例如 https://runlumi.app/webapps/image-compressor）。",
+    "errTitleTooLong": "标题超过了允许的最大长度，超出部分已被截掉。",
+    "errDescriptionTooLong": "描述超过了允许的最大长度，超出部分已被截掉。"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "구글 검색 스니펫 미리보기",
+  "title": "구글 검색 결과 미리보기: 제목 태그·메타 설명 픽셀 너비",
+  "summary": "제목 태그와 메타 설명의 픽셀 너비를 추정하고, PC와 모바일 구글 검색 스니펫을 미리 본 뒤 이스케이프된 HTML 태그를 복사하세요.",
+  "description": "제목 태그, URL, 메타 설명이 PC와 모바일 구글 검색 결과에 어떻게 보이는지 확인하세요. Arial 기준 추정 픽셀 너비, 말줄임 위치, HTML 메타 태그를 제공합니다.",
+  "keywords": "구글 검색 결과 미리보기 SERP 시뮬레이터 제목 태그 길이 픽셀 너비 메타 설명 글자수 확인 검색 스니펫 SEO 도구 580px 920px 모바일 PC",
+  "steps": [
+    "페이지 제목, URL, 메타 설명을 입력하세요. 원하면 게시 날짜나 핵심 키워드를 추가해 실제 검색 스니펫처럼 만들 수 있습니다.",
+    "PC(제목 580 px, 설명 920 px)와 모바일(제목 580 px, 설명 680 px), 라이트 모드와 다크 모드를 전환하며 잘리는 부분을 확인하세요.",
+    "두 픽셀 게이지가 모두 안전 범위에 들어올 때까지 문구를 다듬은 다음, 이스케이프된 HTML 제목 태그, 메타 설명, canonical 태그를 복사하세요."
+  ],
+  "example": "샘플 제목 “Free Image Compressor Online — Shrink PNG & JPG | Lumi”는 54자이고 너비가 540 px(여기서 사용하는 580 px 예산의 93%)이므로 잘리지 않고 표시됩니다. 132자인 설명은 847 px(PC 한도 920 px의 92%)이지만, 모바일(680 px)에서는 단어 경계에서 잘려 652 px가 되며 “compare …”로 끝납니다.",
+  "faqs": [
+    {
+      "q": "SEO 제목에서 글자 수보다 픽셀 너비가 중요한 이유는 무엇인가요?",
+      "a": "구글은 검색 결과를 고정폭 글꼴이 아닌 가변폭 글꼴(제목은 20 px, 스니펫은 14 px의 Arial 등)로 표시합니다. 대문자 “W” 10개는 189 px를 차지하지만 소문자 “i” 10개는 44 px에 불과합니다. 그래서 똑같이 55자인 제목 두 개도 580 px 말줄임 기준선에서는 전혀 다르게 보일 수 있습니다."
+    },
+    {
+      "q": "구글이 제목 태그나 메타 설명을 바꿔서 표시하는 이유는 무엇인가요?",
+      "a": "태그가 픽셀 한도 안에 들어와도, 문구가 지나치게 반복적으로 보이거나, 사용자의 검색 의도에 맞지 않거나, 상투적인 브랜드 문구를 반복하거나, 페이지의 H1 제목과 크게 다르면 구글이 제목을 다시 쓰거나 페이지 본문 일부를 스니펫으로 대신 사용할 수 있습니다."
+    },
+    {
+      "q": "CJK 문자와 전각 문자는 검색 결과의 픽셀 한도에 어떤 영향을 주나요?",
+      "a": "중국어, 일본어, 한국어 문자와 전각 문장 부호는 대략 1em 전체 너비(20 px 제목에서 약 20 px, 14 px 스니펫에서 약 14 px)를 차지하며, 이는 평균적인 라틴 문자의 약 두 배입니다. 따라서 30자짜리 CJK 제목만으로도 여기서 사용하는 580 px 한도에 도달할 수 있습니다."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "스니펫 입력",
+    "titleLabel": "제목 태그",
+    "titlePlaceholder": "SEO 제목 태그를 입력하세요…",
+    "urlLabel": "페이지 URL",
+    "urlPlaceholder": "https://example.com/category/page",
+    "descriptionLabel": "메타 설명",
+    "descriptionPlaceholder": "클릭을 유도하는 간결한 요약을 작성하세요…",
+    "dateLabel": "게시 날짜(선택)",
+    "datePlaceholder": "예: 2026년 4월 19일",
+    "dateHint": "스니펫 앞에 표시되며 설명에 쓸 수 있는 픽셀 예산에서 차감됩니다.",
+    "keywordLabel": "핵심 키워드(선택)",
+    "keywordPlaceholder": "예: 이미지 압축",
+    "keywordHint": "일치하는 단어는 미리보기 설명에서 굵게 표시됩니다.",
+    "loadSample": "샘플 사용",
+    "clearAll": "지우기",
+    "previewHeading": "구글 검색 결과 미리보기",
+    "deviceGroupLabel": "미리보기 기기",
+    "deviceDesktop": "PC",
+    "deviceMobile": "모바일",
+    "themeGroupLabel": "미리보기 배경",
+    "themeLight": "라이트",
+    "themeDark": "다크",
+    "titleBudgetLabel": "제목 너비",
+    "descriptionBudgetLabel": "설명 너비",
+    "desktopLimitNote": "PC 한도",
+    "mobileLimitNote": "모바일 한도",
+    "charsUnit": "자",
+    "pxUnit": "px",
+    "targetRangeLabel": "권장 범위",
+    "dateDeductionLabel": "날짜 접두어",
+    "statusEmpty": "비어 있음",
+    "statusShort": "짧음",
+    "statusGood": "적절함",
+    "statusOver": "잘림",
+    "truncatedWarningTitle": "제목이 픽셀 한도를 넘어 미리보기에서 잘려 표시됩니다.",
+    "truncatedWarningDesc": "설명이 픽셀 한도를 넘어 미리보기에서 잘려 표시됩니다.",
+    "emptyTitlePreview": "여기에 페이지 제목이 표시됩니다",
+    "emptyDescPreview": "여기에 메타 설명 스니펫이 표시됩니다. 장점을 분명하게 밝히고 키워드는 자연스럽게 사용하세요.",
+    "emptyUrlPreview": "example.com › 내-페이지",
+    "menuAriaLabel": "검색 결과 옵션",
+    "exportHeading": "HTML 메타 태그",
+    "copyHtml": "HTML 태그 복사",
+    "errUrlInvalid": "올바른 http(s) URL을 입력하세요(예: https://runlumi.app/webapps/image-compressor).",
+    "errTitleTooLong": "제목 입력이 허용된 최대 길이를 넘어 잘렸습니다.",
+    "errDescriptionTooLong": "설명 입력이 허용된 최대 길이를 넘어 잘렸습니다."
+  }
+}

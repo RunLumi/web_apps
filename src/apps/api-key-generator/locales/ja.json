@@ -1,0 +1,77 @@
+{
+  "name": "APIキー・NanoIDジェネレーター",
+  "title": "NanoID・暗号学的に安全なAPIキージェネレーター",
+  "summary": "Web CryptoのCSPRNGを使い、偏りのないNanoID、プレフィックス付きAPIキー、Hex、Base64URL、任意の文字セットのシークレットをローカルで生成します。",
+  "description": "NanoID、プレフィックス付きAPIキー、HexやBase64URLのトークン、任意の文字セットのIDをWeb Cryptoによりブラウザで生成。エントロピーと衝突の可能性も表示します。",
+  "keywords": "APIキー 生成, APIキー ジェネレーター, NanoID 生成, 暗号学的に安全な乱数 トークン, Base64URL 生成, Base62 APIキー, Hex シークレット 生成, Web Crypto CSPRNG, エントロピー 計算 ビット, カスタム文字セット ID",
+  "steps": [
+    "形式のタブを選びます：NanoID、APIキー（プレフィックスとエンコーディングは任意）、Hex、Base64URL、またはカスタム文字セット。",
+    "システムの要件に合わせて、シークレットの長さまたはバイト数、バッチの件数（1–50）、必要に応じてプレフィックスや使用する文字を調整します。",
+    "エントロピーのビット数、文字セットのサイズ、衝突確率1%のしきい値を確認し、バッチをコピーするか、.txtファイルをダウンロードするか、キーを再生成します。"
+  ],
+  "example": "標準の21文字のNanoIDは、URLで安全に使える64文字の文字セット（_-0-9a-zA-Z）を使い、ちょうど21 × log₂(64) = 126ビットのエントロピーを持ちます（衝突確率が1%になるまで約1.30 × 10^18個のキー）。32バイトのBase64URLトークンは、32 × 8 = 256ビットの乱数をパディングなしの43文字に符号化します（衝突確率が1%になるまで約4.81 × 10^37個のキー）。",
+  "faqs": [
+    {
+      "q": "ランダムなバイトを任意の文字セットに対応させるとき、剰余（%）ではなく棄却サンプリングを使うのはなぜですか？",
+      "a": "単一のランダムなバイトがとりうる値は256通りです。文字セットのサイズで256が割り切れない場合（たとえばBase62）、byte % 62を使うと、最初の8文字にはそれぞれ5個の値が、残りの54文字には4個の値しか割り当てられず、モジュロバイアスが生じます。棄却サンプリングでは、256未満で文字セットのサイズの最大の倍数（Base62では248）以上のバイトを捨てるため、すべての文字がまったく同じ確率で選ばれます。"
+    },
+    {
+      "q": "APIキーやセッショントークンにMath.random()を使うのが危険なのはなぜですか？",
+      "a": "Math.random()は暗号用ではない擬似乱数生成器（PRNG）で、セキュリティではなく速度やシミュレーションを目的に作られています。内部状態は少数の出力から復元できることが多く、攻撃者が今後のキーを予測できるおそれがあります。このツールはcrypto.getRandomValues()（OSがシードを与えるCSPRNG）を使うため、生成されるすべてのバイトは予測できません。"
+    },
+    {
+      "q": "sk_live_のようなAPIキーのプレフィックスには、どのようなベストプラクティスがありますか？",
+      "a": "短く規則的なプレフィックス（たとえばsk_live_、sk_test_、pk_live_）を付けると、ログでキーを見分けやすくなり、環境の分離を徹底でき、シークレットスキャンツールが漏洩した認証情報をすばやく検出できます。プレフィックスは公開されるメタデータでエントロピーは増えないため、必ずエントロピーの高いシークレット（一般に24–32バイトの乱数、つまり192–256ビット）と組み合わせ、空白や制御文字は避けてください。"
+    }
+  ],
+  "ui": {
+    "privacyBanner": "100%ローカル生成 — キーはWeb Crypto（crypto.getRandomValues）を使ってお使いのブラウザ内で作成され、サーバーに送信されることも、ブラウザのストレージに保存されることもありません。",
+    "controlsHeading": "設定",
+    "formatLabel": "キーの形式",
+    "formatNanoid": "NanoID",
+    "formatApiKey": "APIキー",
+    "formatHex": "Hex",
+    "formatBase64url": "Base64URL",
+    "formatCustom": "カスタム",
+    "encodingLabel": "エンコーディング",
+    "encodingBase64url": "Base64URL（パディングなし）",
+    "encodingBase62": "Base62（英数字）",
+    "encodingHex": "Hex（小文字）",
+    "lengthLabel": "長さ（文字数）",
+    "lengthHint": "{min}から{max}までの整数を入力してください。",
+    "bytesLabel": "ランダムバイト数",
+    "bytesHint": "{min}から{max}までの整数を入力してください。32バイト = 256ビット。",
+    "countLabel": "バッチの件数",
+    "countHint": "バッチごとに{min}～{max}個のキーを生成します。",
+    "prefixLabel": "プレフィックス（任意）",
+    "prefixPlaceholder": "例：sk_live_",
+    "prefixHint": "空白を含まない{max}文字まで。プレフィックスは読みやすさを高めますが、エントロピーは増えません。",
+    "clearPrefix": "プレフィックスを消去",
+    "customAlphabetLabel": "カスタム文字セット",
+    "customAlphabetPlaceholder": "重複しない文字を2–256個入力",
+    "customAlphabetHint": "重複した文字は、抽出の前に自動で取り除かれます。",
+    "dedupedNotice": "重複した文字を{removed}個削除しました。有効な文字セットのサイズは{size}です。",
+    "regenerate": "再生成",
+    "outputHeading": "生成されたキー",
+    "generatingPlaceholder": "ブラウザで安全なキーを生成しています…",
+    "entropyLabel": "エントロピー（ビット）",
+    "alphabetSizeLabel": "文字セットのサイズ",
+    "secretLengthLabel": "シークレットの長さ",
+    "collisionLabel": "衝突確率1%のしきい値",
+    "collisionNote": "誕生日のパラドックスに基づく推定：いずれかのキーが衝突する確率が1%になるまでに、約{value}個のキーを生成できます。",
+    "bitsUnit": "ビット",
+    "charsUnit": "文字",
+    "bytesUnit": "バイト",
+    "keysGenerated": "{count}個のキーを用意しました",
+    "downloadFilename": "api-keys.txt",
+    "errorInvalidFormat": "有効なキー形式を選んでください。",
+    "errorInvalidEncoding": "APIキーの有効なエンコーディングを選んでください。",
+    "errorInvalidLength": "長さは{min}から{max}までの整数にしてください。",
+    "errorInvalidBytes": "バイト数は{min}から{max}までの整数にしてください。",
+    "errorInvalidCount": "バッチの件数は{min}から{max}までの整数にしてください。",
+    "errorInvalidPrefix": "プレフィックスは{max}文字以内で、空白や制御文字を含めないでください。",
+    "errorInvalidAlphabet": "カスタム文字セットには、重複しない文字を{min}個から{max}個まで含めてください。",
+    "errorRngUnavailable": "このブラウザ環境ではWeb Crypto（crypto.getRandomValues）を利用できません。",
+    "errorRngFailed": "暗号学的乱数生成器から偏りのないランダムバイトを取得できませんでした。もう一度お試しください。"
+  }
+}

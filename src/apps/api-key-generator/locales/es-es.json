@@ -1,0 +1,77 @@
+{
+  "name": "Generador de claves API y NanoID",
+  "title": "Generador de claves API y NanoID criptográficos",
+  "summary": "Genere en local NanoID sin sesgo, claves API con prefijo y secretos en Hex, Base64URL o con alfabeto personalizado mediante el CSPRNG de Web Crypto.",
+  "description": "Cree NanoID, claves API con prefijo, tokens hex y Base64URL o ID con alfabeto propio en su navegador con Web Crypto. Muestra entropía y riesgo de colisión.",
+  "keywords": "generador de claves api, generador nanoid, token aleatorio criptográfico, generador base64url, clave api base62, generador de secretos hex, web crypto csprng, calculadora de bits de entropía, id con alfabeto personalizado",
+  "steps": [
+    "Elija una pestaña de formato: NanoID, Clave API (con prefijo y codificación opcionales), Hex, Base64URL o Alfabeto personalizado.",
+    "Ajuste la longitud del secreto o el tamaño en bytes, el número de claves del lote (1–50) y, si lo desea, el prefijo o el juego de caracteres según los requisitos de su sistema.",
+    "Revise los bits de entropía, el tamaño del alfabeto y el umbral de colisión del 1 %; después copie el lote, descargue un archivo .txt o vuelva a generar claves."
+  ],
+  "example": "Un NanoID predeterminado de 21 caracteres utiliza el alfabeto de 64 caracteres apto para URL (_-0-9a-zA-Z) y aporta exactamente 21 × log₂(64) = 126 bits de entropía (~1.30 × 10^18 claves antes de alcanzar un 1 % de probabilidad de colisión). Un token Base64URL de 32 bytes codifica 32 × 8 = 256 bits de aleatoriedad en 43 caracteres sin relleno (~4.81 × 10^37 claves antes de alcanzar un 1 % de probabilidad de colisión).",
+  "faqs": [
+    {
+      "q": "¿Por qué usar muestreo por rechazo en vez del módulo (%) al asignar bytes aleatorios a un alfabeto personalizado?",
+      "a": "Un único byte aleatorio tiene 256 valores posibles. Cuando el tamaño del alfabeto no divide de forma exacta a 256 (por ejemplo, Base62), calcular byte % 62 asigna 5 valores a cada uno de los primeros 8 caracteres y solo 4 valores a los 54 caracteres restantes, lo que genera un sesgo de módulo. El muestreo por rechazo descarta los bytes mayores o iguales que el mayor múltiplo del tamaño del alfabeto inferior a 256 (248 en Base62), de manera que todos los caracteres tienen exactamente la misma probabilidad."
+    },
+    {
+      "q": "¿Por qué Math.random() no es segura para claves API y tokens de sesión?",
+      "a": "Math.random() es un generador de números pseudoaleatorios (PRNG) no criptográfico, pensado para la velocidad y las simulaciones, no para la seguridad. Con frecuencia su estado interno puede recuperarse a partir de unas pocas salidas, lo que permite a un atacante predecir claves futuras. Esta herramienta usa crypto.getRandomValues() (un CSPRNG con semilla del sistema operativo), de modo que cada byte generado es impredecible."
+    },
+    {
+      "q": "¿Qué buenas prácticas conviene seguir con prefijos de claves API como sk_live_?",
+      "a": "Los prefijos cortos y estructurados (por ejemplo, sk_live_, sk_test_ o pk_live_) permiten identificar fácilmente las claves en los registros, imponen la separación entre entornos y ayudan a las herramientas de análisis de secretos a detectar pronto las credenciales filtradas. Los prefijos son metadatos públicos y no aportan entropía, así que combínelos siempre con un secreto de alta entropía (normalmente de 24–32 bytes aleatorios, o 192–256 bits) y evite los espacios en blanco y los caracteres de control."
+    }
+  ],
+  "ui": {
+    "privacyBanner": "Generación 100 % local: las claves se crean en su navegador con Web Crypto (crypto.getRandomValues), nunca se envían a un servidor y nunca se guardan en el almacenamiento del navegador.",
+    "controlsHeading": "Configuración",
+    "formatLabel": "Formato de la clave",
+    "formatNanoid": "NanoID",
+    "formatApiKey": "Clave API",
+    "formatHex": "Hex",
+    "formatBase64url": "Base64URL",
+    "formatCustom": "Personalizado",
+    "encodingLabel": "Codificación",
+    "encodingBase64url": "Base64URL (sin relleno)",
+    "encodingBase62": "Base62 (alfanumérico)",
+    "encodingHex": "Hex (minúsculas)",
+    "lengthLabel": "Longitud (caracteres)",
+    "lengthHint": "Introduzca un número entero de {min} a {max}.",
+    "bytesLabel": "Bytes aleatorios",
+    "bytesHint": "Introduzca un número entero de {min} a {max}. 32 bytes = 256 bits.",
+    "countLabel": "Claves por lote",
+    "countHint": "Se generan de {min} a {max} claves por lote.",
+    "prefixLabel": "Prefijo (opcional)",
+    "prefixPlaceholder": "p. ej., sk_live_",
+    "prefixHint": "Hasta {max} caracteres sin espacios. Los prefijos mejoran la legibilidad, pero no añaden entropía.",
+    "clearPrefix": "Borrar prefijo",
+    "customAlphabetLabel": "Alfabeto personalizado",
+    "customAlphabetPlaceholder": "Introduzca de 2 a 256 caracteres únicos",
+    "customAlphabetHint": "Los caracteres duplicados se eliminan automáticamente antes del muestreo.",
+    "dedupedNotice": "Caracteres duplicados eliminados: {removed}; tamaño del alfabeto activo: {size}.",
+    "regenerate": "Volver a generar",
+    "outputHeading": "Claves generadas",
+    "generatingPlaceholder": "Generando claves seguras en su navegador…",
+    "entropyLabel": "Bits de entropía",
+    "alphabetSizeLabel": "Tamaño del alfabeto",
+    "secretLengthLabel": "Longitud del secreto",
+    "collisionLabel": "Umbral de colisión del 1 %",
+    "collisionNote": "Estimación basada en la paradoja del cumpleaños: ~{value} claves generadas antes de alcanzar un 1 % de probabilidad de que se produzca alguna colisión.",
+    "bitsUnit": "bits",
+    "charsUnit": "caracteres",
+    "bytesUnit": "bytes",
+    "keysGenerated": "Claves listas: {count}",
+    "downloadFilename": "api-keys.txt",
+    "errorInvalidFormat": "Elija un formato de clave válido.",
+    "errorInvalidEncoding": "Elija una codificación de clave API válida.",
+    "errorInvalidLength": "La longitud debe ser un número entero comprendido entre {min} y {max}.",
+    "errorInvalidBytes": "El tamaño en bytes debe ser un número entero comprendido entre {min} y {max}.",
+    "errorInvalidCount": "El número de claves por lote debe ser un entero comprendido entre {min} y {max}.",
+    "errorInvalidPrefix": "El prefijo debe tener como máximo {max} caracteres, sin espacios ni caracteres de control.",
+    "errorInvalidAlphabet": "El alfabeto personalizado debe contener entre {min} y {max} caracteres únicos.",
+    "errorRngUnavailable": "Web Crypto (crypto.getRandomValues) no está disponible en este contexto del navegador.",
+    "errorRngFailed": "No se han podido obtener bytes aleatorios sin sesgo del generador criptográfico. Inténtelo de nuevo."
+  }
+}
