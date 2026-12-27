@@ -33,7 +33,7 @@
     "presetFruitTrees": "Árvores de fruto",
     "presetHedgeLine": "Sebe com gota a gota",
     "unitsLabel": "Sistema de unidades",
-    "unitsImperial": "Sistema imperial (GPH / gal / ft² / in)",
+    "unitsImperial": "Sistema imperial, galões dos EUA (GPH / gal / ft² / in)",
     "unitsMetric": "Sistema métrico (L/h / L / m² / mm)",
     "modeLabel": "Modo de cálculo",
     "modeTargetVolume": "Água pretendida → tempo",

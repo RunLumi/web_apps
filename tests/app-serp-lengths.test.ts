@@ -66,6 +66,7 @@ const APPS = [
   'drip-irrigation-calculator',
   'serp-snippet-preview',
   'aquarium-volume-calculator',
+  'sourdough-calculator',
 ] as const;
 
 for (const slug of APPS) {

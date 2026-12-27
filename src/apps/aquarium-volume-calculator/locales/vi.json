@@ -32,7 +32,7 @@
     "shapeCylinder": "Trụ tròn",
     "shapeBowfront": "Mặt cong",
     "unitsLabel": "Hệ đơn vị",
-    "unitsImperial": "Hệ Anh (in, gal, lb, °F)",
+    "unitsImperial": "Hệ Anh (in, US gal, lb, °F)",
     "unitsMetric": "Hệ mét (cm, L, kg, °C)",
     "presetsLabel": "Mẫu hồ phổ biến",
     "preset10Std": "10 gal chuẩn",

@@ -33,7 +33,7 @@
     "presetFruitTrees": "Árboles frutales",
     "presetHedgeLine": "Línea de goteo para setos",
     "unitsLabel": "Sistema de unidades",
-    "unitsImperial": "Sistema imperial (GPH / gal / ft² / in)",
+    "unitsImperial": "Sistema imperial, galones de EE. UU. (GPH / gal / ft² / in)",
     "unitsMetric": "Métrico (L/h / L / m² / mm)",
     "modeLabel": "Modo de cálculo",
     "modeTargetVolume": "Agua objetivo → tiempo de riego",

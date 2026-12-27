@@ -33,7 +33,7 @@
     "presetFruitTrees": "Alberi da frutto",
     "presetHedgeLine": "Siepe con ala gocciolante",
     "unitsLabel": "Sistema di unità",
-    "unitsImperial": "Imperiale (GPH / gal / ft² / in)",
+    "unitsImperial": "Imperiale, galloni USA (GPH / gal / ft² / in)",
     "unitsMetric": "Metrico (L/h / L / m² / mm)",
     "modeLabel": "Modalità di calcolo",
     "modeTargetVolume": "Acqua desiderata → durata",

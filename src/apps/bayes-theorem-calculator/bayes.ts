@@ -433,6 +433,17 @@ export function formatCount(value: number, lang: LocaleId = 'en'): string {
   return formatNumber(lang, Math.round(value));
 }
 
+/**
+ * The share of true positives among positive results. The counts are rounded, so the fraction is
+ * shown only when it reproduces the exact posterior: never "0 / 0 = 100%" or "2 / 9 = 16.67%".
+ */
+export function formatPositiveShare(result: BayesResult, lang: LocaleId = 'en') {
+  const { tp, totalPositive } = result.frequencies;
+  const exact = formatPercent(result.posterior, 2, lang);
+  if (totalPositive === 0 || formatPercent(tp / totalPositive, 2, lang) !== exact) return exact;
+  return `${formatCount(tp, lang)} / ${formatCount(totalPositive, lang)} = ${exact}`;
+}
+
 /** The text of the "Copy summary" button, with the same "Undefined" wording as the page. */
 export function buildSummary(result: BayesResult, ui: Record<string, string>, lang: LocaleId = 'en') {
   const freq = result.frequencies;

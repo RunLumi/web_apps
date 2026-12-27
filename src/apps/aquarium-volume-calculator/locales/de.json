@@ -32,7 +32,7 @@
     "shapeCylinder": "Zylinder",
     "shapeBowfront": "Gewölbte Front",
     "unitsLabel": "Einheitensystem",
-    "unitsImperial": "Imperial (in, gal, lb, °F)",
+    "unitsImperial": "US-Einheiten (in, US gal, lb, °F)",
     "unitsMetric": "Metrisch (cm, L, kg, °C)",
     "presetsLabel": "Gängige Beckengrößen",
     "preset10Std": "10 gal Standard",

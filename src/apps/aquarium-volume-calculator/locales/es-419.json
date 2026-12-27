@@ -32,7 +32,7 @@
     "shapeCylinder": "Cilindro",
     "shapeBowfront": "Frontal curvo",
     "unitsLabel": "Sistema de unidades",
-    "unitsImperial": "Imperial (in, gal, lb, °F)",
+    "unitsImperial": "Sistema imperial (in, US gal, lb, °F)",
     "unitsMetric": "Métrico (cm, L, kg, °C)",
     "presetsLabel": "Tamaños de acuario habituales",
     "preset10Std": "10 gal estándar",

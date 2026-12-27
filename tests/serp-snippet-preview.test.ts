@@ -231,3 +231,28 @@ test('a date without a description stays empty, while a short description does n
   const long = analyzeSerpSnippet({ ...base, description: 'word '.repeat(120), date: '' });
   assert.equal(long.descriptionStatus, 'over');
 });
+
+test('with a date, the description status and truncation agree at the pixel limit', () => {
+  const base = { title: '', url: '', keyword: '', device: 'desktop' as const };
+  const words = (count: number) => 'word '.repeat(40).slice(0, count);
+  // Rounded as one string this was 920 px against a 920 px limit: cut, yet reading "good".
+  const over = analyzeSerpSnippet({
+    ...base,
+    date: 'May 1, 2026',
+    description: `${words(102)}WWWWWWWWW`,
+  });
+  // This one used to read "over" while the preview was not cut.
+  const fits = analyzeSerpSnippet({
+    ...base,
+    date: 'Sep 9, 2024',
+    description: `${words(101)}mmmmmmmmmmm`,
+  });
+  assert.equal(over.descriptionStatus, 'over');
+  assert.equal(over.descriptionPreview.truncated, true);
+  assert.equal(fits.descriptionStatus, 'good');
+  assert.equal(fits.descriptionPreview.truncated, false);
+  for (const result of [over, fits]) {
+    assert.equal(result.descriptionStatus === 'over', result.descriptionPreview.truncated);
+    assert.equal(result.descriptionPx, result.datePrefixPx + result.descriptionRawPx);
+  }
+});
