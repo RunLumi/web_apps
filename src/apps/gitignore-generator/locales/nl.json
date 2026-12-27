@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore-generator per stack",
+  "title": ".gitignore-generator voor Node.js, Python, Rust en Docker",
+  "summary": "Combineer 30 samengestelde .gitignore-sjablonen, met ontdubbeling, eigen regels, zoeken en direct downloaden.",
+  "description": "Maak een .gitignore in je browser uit 30 sjablonen: Node.js, Python, Rust, Docker, VS Code en .env. Verwijder dubbele regels en voeg eigen regels toe.",
+  "keywords": "gitignore generator gitignore maken gitignore voorbeeld sjabloon nodejs python rust docker terraform vscode env geheimen git",
+  "steps": [
+    "Kies een snelle combinatie of zoek en schakel een van de 30 sjablonen in of uit: talen, frameworks, IDE's, besturingssystemen en geheimen.",
+    "Voeg eventueel eigen regels voor je project toe in het vak voor eigen patronen en laat ontdubbeling aan om overlappende regels te schrappen; de sectiekoppen blijven staan.",
+    "Bekijk het voorbeeld van de .gitignore en de aantallen regels, kopieer daarna het resultaat naar je klembord of download het .gitignore-bestand."
+  ],
+  "example": "De combinatie Full-stack-monorepo (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows en .env / Secrets) voegt 8 sjablonen met 101 regels samen. Met ontdubbeling worden 10 overlappende regels (waaronder dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log en *.pid) verwijderd, terwijl de sectiekoppen blijven staan. Het resultaat telt 91 unieke regels op 106 tekstregels, met !.env.example direct na .env.*.",
+  "faqs": [
+    {
+      "q": "Een bestand staat in .gitignore, maar Git volgt het nog steeds. Hoe los ik dat op?",
+      "a": "Een patroon in .gitignore werkt alleen voor bestanden die Git nog niet volgt. Wil je een al gecommit bestand niet meer volgen maar wel op schijf houden, voer dan `git rm --cached path/to/file` uit (of `git rm -r --cached path/to/dir` voor een map) en commit de wijziging. Latere aanpassingen aan dat bestand worden genegeerd."
+    },
+    {
+      "q": "Waarom moet ik .env-bestanden negeren maar .env.example wel committen?",
+      "a": "Echte .env-bestanden bevatten vaak API-sleutels, database-URL's en privétokens die nooit in de Git-geschiedenis mogen komen. Een opgeschoonde .env.example met voorbeeldwaarden documenteert elke benodigde variabele voor teamgenoten en CI-pipelines. Deze generator zet !.env.example, !.env.sample en !.env.template direct na .env.*, zodat je voorbeeldbestanden gevolgd blijven."
+    },
+    {
+      "q": "Wat hoort in een globale .gitignore en wat in de .gitignore van de repository?",
+      "a": "Zet projectgebonden buildbestanden, mappen met afhankelijkheden en gedeelde framework-uitvoer (zoals node_modules/, dist/, __pycache__/ en target/) in de .gitignore van de repository, zodat iedereen dezelfde regels deelt. Zet persoonlijke editorbestanden of ruis van je besturingssysteem (zoals .DS_Store, Thumbs.db of Vim-swapbestanden) in een globaal ignore-bestand dat je instelt met `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Stacks zoeken",
+    "searchPlaceholder": "Bijv. Node, Python, VS Code, Docker...",
+    "presetsHeading": "Snelle combinaties",
+    "presetJsTsWeb": "JS/TS-webapp",
+    "presetPythonDataApi": "Python voor data/API",
+    "presetRustCli": "Rust-CLI",
+    "presetFullstackMonorepo": "Full-stack-monorepo",
+    "templatesHeading": "Stacksjablonen",
+    "selectDefault": "Standaardkeuze herstellen",
+    "clearAll": "Alles wissen",
+    "noSearchMatches": "Geen sjablonen gevonden voor je zoekopdracht.",
+    "groupLanguages": "Talen en runtimes",
+    "groupFrameworks": "Frameworks en builds",
+    "groupIdes": "IDE's en editors",
+    "groupOs": "Besturingssysteem en geheimen",
+    "customRulesLabel": "Eigen patronen (één per regel)",
+    "customRulesPlaceholder": "# Regels voor dit project\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Ondersteunt opmerkingen met #, een afsluitende / voor mappen en ! om bestanden weer op te nemen.",
+    "deduplicateLabel": "Overlappende regels ontdubbelen",
+    "outputHeading": "Gegenereerde .gitignore",
+    "previewLabel": "Voorbeeld van .gitignore",
+    "statTemplates": "Sjablonen",
+    "statRules": "Regels",
+    "statDuplicates": "Verwijderde duplicaten",
+    "statLines": "Tekstregels",
+    "selectedHeading": "Geselecteerd",
+    "noSelected": "Geen",
+    "emptyState": "Selecteer een of meer stacksjablonen of voeg eigen patronen toe om je .gitignore-bestand te maken.",
+    "errorCustomTooLong": "Eigen patronen zijn langer dan de limiet van 4.000 tekens.",
+    "errorTooManyTemplates": "Je kunt maximaal 30 sjablonen tegelijk selecteren."
+  }
+}

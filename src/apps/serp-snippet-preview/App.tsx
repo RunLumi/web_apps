@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import {
   IconDeviceDesktop,
   IconDeviceMobile,
@@ -20,6 +20,19 @@ import {
   type SerpDevice,
   type SerpTheme,
 } from './serp';
+
+// An empty live region stays in the accessibility tree but takes no space, so it adds no flex gap.
+const emptyLiveRegionStyle: CSSProperties = {
+  position: 'absolute',
+  width: 1,
+  height: 1,
+  margin: -1,
+  padding: 0,
+  overflow: 'hidden',
+  clipPath: 'inset(50%)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 
 const STATUS_COLORS: Record<BudgetStatus, string> = {
   empty: '#94a3b8',
@@ -133,7 +146,6 @@ function PixelMeter({
           </span>
           <span
             style={{
-              color: fillColor,
               fontWeight: 600,
               fontSize: '0.8rem',
             }}
@@ -424,6 +436,8 @@ export default function App({ ui, common }: AppProps) {
             </div>
 
             <div
+              role="group"
+              aria-label={ui.previewHeading}
               style={{
                 background: palette.bg,
                 border: `1px solid ${palette.border}`,
@@ -491,7 +505,8 @@ export default function App({ ui, common }: AppProps) {
                   </div>
                 </div>
                 <span
-                  aria-label={ui.menuAriaLabel}
+                  aria-hidden="true"
+                  title={ui.menuAriaLabel}
                   style={{ color: palette.dots, display: 'inline-flex', flexShrink: 0 }}
                 >
                   <IconDotsVertical size={16} aria-hidden />
@@ -505,7 +520,6 @@ export default function App({ ui, common }: AppProps) {
                   lineHeight: 1.3,
                   fontWeight: 400,
                   marginBottom: '0.3rem',
-                  opacity: analysis.titlePreview.text ? 1 : 0.6,
                   maxWidth: isMobile ? '100%' : '580px',
                 }}
               >
@@ -517,7 +531,6 @@ export default function App({ ui, common }: AppProps) {
                   color: palette.desc,
                   fontSize: '14px',
                   lineHeight: 1.58,
-                  opacity: analysis.descriptionPreview.text ? 1 : 0.65,
                   maxWidth: isMobile ? '100%' : '600px',
                 }}
               >
@@ -573,16 +586,26 @@ export default function App({ ui, common }: AppProps) {
               />
             </div>
 
-            {analysis.titlePreview.truncated && (
-              <p role="status" className="meta" style={{ color: '#dc2626', margin: 0 }}>
-                {ui.truncatedWarningTitle}
-              </p>
-            )}
-            {analysis.descriptionPreview.truncated && (
-              <p role="status" className="meta" style={{ color: '#dc2626', margin: 0 }}>
-                {ui.truncatedWarningDesc}
-              </p>
-            )}
+            {/* Stays mounted so screen readers announce warnings as they appear; takes no space while empty. */}
+            <div
+              role="status"
+              style={
+                analysis.titlePreview.truncated || analysis.descriptionPreview.truncated
+                  ? undefined
+                  : emptyLiveRegionStyle
+              }
+            >
+              {analysis.titlePreview.truncated && (
+                <p className="meta" style={{ color: '#dc2626', margin: 0 }}>
+                  {ui.truncatedWarningTitle}
+                </p>
+              )}
+              {analysis.descriptionPreview.truncated && (
+                <p className="meta" style={{ color: '#dc2626', margin: 0 }}>
+                  {ui.truncatedWarningDesc}
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="panel stack" style={{ minWidth: 0 }}>

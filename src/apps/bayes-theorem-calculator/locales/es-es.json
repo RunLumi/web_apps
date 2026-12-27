@@ -91,6 +91,6 @@
     "errRangeProbability": "Introduce una probabilidad de 0 a 1.",
     "errNotInteger": "Introduce un número entero.",
     "errPopulationRange": "Introduce un número entero entre 10 y 100.000.000.",
-    "errZeroEvidence": "La probabilidad total de evidencia positiva P(E) es 0\u00a0%, así que la probabilidad a posteriori P(H|E) no está definida (división entre cero). Sube la sensibilidad, la tasa de falsos positivos o la probabilidad a priori por encima de 0."
+    "errZeroEvidence": "Con estos datos no es posible ningún resultado positivo: P(E) es 0\u00a0%, así que P(H|E) no está definida (división entre cero). Se necesita una sensibilidad mayor que 0 con una probabilidad a priori mayor que 0, o una tasa de falsos positivos mayor que 0 con una probabilidad a priori menor que 100\u00a0%."
   }
 }

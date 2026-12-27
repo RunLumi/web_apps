@@ -559,7 +559,10 @@ export function analyzeSerpSnippet(input: SerpAnalysisInput): SerpAnalysis {
     datePrefixPx,
     descriptionPx,
     descriptionPercent: Math.round((descriptionPx / budget.descriptionMaxPx) * 100),
-    descriptionStatus: evaluateBudgetStatus(descriptionPx, budget.descriptionMaxPx),
+    // A date prefix alone is not a description.
+    descriptionStatus: descriptionText
+      ? evaluateBudgetStatus(descriptionPx, budget.descriptionMaxPx)
+      : 'empty',
     descriptionPreview,
     breadcrumb,
     metaTagsHtml,

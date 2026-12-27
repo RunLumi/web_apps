@@ -27,6 +27,10 @@ function placeholders(value) {
 const brandSuffixExempt = new Set([
   'apps/serp-snippet-preview/en.example',
   'apps/serp-snippet-preview/vi.example',
+  'apps/serp-snippet-preview/de.example',
+  'apps/serp-snippet-preview/es-419.example',
+  'apps/serp-snippet-preview/es-es.example',
+  'apps/serp-snippet-preview/ja.example',
 ]);
 
 function checkTextQuality(label, value, errors) {

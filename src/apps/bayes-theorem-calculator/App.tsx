@@ -11,6 +11,7 @@ import {
   DEFAULT_SENSITIVITY_PERCENT,
   MAX_POPULATION,
   MIN_POPULATION,
+  buildSummary,
   calculateBayes,
   convertInputValue,
   formatCount,
@@ -460,21 +461,7 @@ export default function App({ lang, ui, common }: AppProps) {
     setPopulationInput(String(DEFAULT_POPULATION));
   }
 
-  const summaryText = useMemo(() => {
-    if (!result) return '';
-    const freq = result.frequencies;
-    return [
-      `${ui.statPosteriorLabel}: ${formatPercent(result.posterior, 2, lang)} (${formatProbability(result.posterior, 4, lang)})`,
-      `${ui.statEvidenceLabel}: ${formatPercent(result.evidencePositive, 2, lang)} (${formatProbability(result.evidencePositive, 4, lang)})`,
-      `${ui.statNpvLabel}: ${formatPercent(result.npv, 2, lang)}`,
-      `${ui.statLrPosLabel}: ${formatRatio(result.lrPositive, lang)}`,
-      `${ui.statLrNegLabel}: ${formatRatio(result.lrNegative, lang)}`,
-      `${ui.inputPriorLabel}: ${formatPercent(result.prior, 2, lang)}`,
-      `${ui.inputSensitivityLabel}: ${formatPercent(result.sensitivity, 2, lang)}`,
-      `${ui.inputFalsePositiveLabel}: ${formatPercent(result.falsePositiveRate, 2, lang)}`,
-      `${ui.tableHeading} (${formatCount(freq.population, lang)}): ${ui.abbrTp}=${formatCount(freq.tp, lang)}, ${ui.abbrFn}=${formatCount(freq.fn, lang)}, ${ui.abbrFp}=${formatCount(freq.fp, lang)}, ${ui.abbrTn}=${formatCount(freq.tn, lang)}`,
-    ].join('\n');
-  }, [result, ui, lang]);
+  const summaryText = useMemo(() => (result ? buildSummary(result, ui, lang) : ''), [result, ui, lang]);
 
   const unitSuffix = mode === 'percent' ? '%' : '0–1';
 

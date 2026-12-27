@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore 技术栈文件生成器",
+  "title": ".gitignore 生成器：Node.js、Python、Rust、Docker",
+  "summary": "组合 30 个精选 .gitignore 模板，支持去重、自定义规则、搜索和即时下载。",
+  "description": "在浏览器中用 30 个精选模板生成 .gitignore：Node.js、Python、Rust、Docker、VS Code 和 .env。可删除重复规则，并添加自己的规则。",
+  "keywords": "gitignore 生成器 在线生成 gitignore 模板 nodejs python rust docker terraform vscode env 密钥 git 忽略文件",
+  "steps": [
+    "选择一个快捷组合，或搜索并开关 30 个精选模板，涵盖编程语言、框架、IDE、操作系统和机密信息。",
+    "可在自定义规则框中添加项目专属规则，并保持开启去重，以删除重复条目，同时保留各节标题。",
+    "查看生成的 .gitignore 预览和规则数量，然后将结果复制到剪贴板，或直接下载 .gitignore 文件。"
+  ],
+  "example": "选择“全栈 Monorepo”组合（Node.js、TypeScript、Next.js、Docker、VS Code、macOS、Windows 和 .env / Secrets）会合并 8 个模板、共 101 条原始规则。开启去重后，10 条重复条目（包括 dist/、build/、out/、coverage/、*.tsbuildinfo、node_modules/、*.log 和 *.pid）被删除，各节标题保留，最终得到 106 行、91 条唯一规则，且 !.env.example 紧跟在 .env.* 之后。",
+  "faqs": [
+    {
+      "q": "文件已经写进 .gitignore，Git 却仍在跟踪它，怎么办？",
+      "a": "向 .gitignore 添加规则只对未跟踪的文件生效。若要停止跟踪已提交的文件、同时保留磁盘上的副本，请运行 `git rm --cached path/to/file`（文件夹用 `git rm -r --cached path/to/dir`），然后提交更改。此后对该文件的修改会被忽略。"
+    },
+    {
+      "q": "为什么要忽略 .env 文件，却提交 .env.example？",
+      "a": "真实的 .env 文件常包含 API 密钥、数据库 URL 和私有令牌，绝不能进入 Git 历史。提交一个只含占位值的 .env.example，可以向队友和 CI 流水线说明所有必需的变量。本生成器把 !.env.example、!.env.sample 和 !.env.template 紧放在 .env.* 之后，让示例文件继续被跟踪。"
+    },
+    {
+      "q": "全局 .gitignore 和仓库 .gitignore 分别应该放什么？",
+      "a": "项目的构建产物、依赖文件夹和团队共用的框架输出（如 node_modules/、dist/、__pycache__/ 和 target/）应放在仓库的 .gitignore 中，让每位贡献者使用同一套规则。个人编辑器文件或操作系统杂项（如 .DS_Store、Thumbs.db 或 Vim 交换文件）应放在通过 `git config --global core.excludesfile ~/.gitignore_global` 配置的全局忽略文件中。"
+    }
+  ],
+  "ui": {
+    "searchLabel": "搜索技术栈",
+    "searchPlaceholder": "例如：Node, Python, VS Code, Docker...",
+    "presetsHeading": "快捷组合",
+    "presetJsTsWeb": "JS/TS Web 应用",
+    "presetPythonDataApi": "Python 数据/API",
+    "presetRustCli": "Rust 命令行工具",
+    "presetFullstackMonorepo": "全栈 Monorepo",
+    "templatesHeading": "技术栈模板",
+    "selectDefault": "恢复默认选择",
+    "clearAll": "全部清除",
+    "noSearchMatches": "没有与搜索匹配的模板。",
+    "groupLanguages": "语言与运行时",
+    "groupFrameworks": "框架与构建",
+    "groupIdes": "IDE 与编辑器",
+    "groupOs": "操作系统与机密",
+    "customRulesLabel": "自定义规则（每行一条）",
+    "customRulesPlaceholder": "# 项目专属忽略规则\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "支持 # 注释、表示目录的结尾 /，以及用于重新包含文件的 !。",
+    "deduplicateLabel": "删除重复的规则",
+    "outputHeading": "生成的 .gitignore",
+    "previewLabel": ".gitignore 预览",
+    "statTemplates": "模板数",
+    "statRules": "规则数",
+    "statDuplicates": "已删除的重复项",
+    "statLines": "行数",
+    "selectedHeading": "已选",
+    "noSelected": "无",
+    "emptyState": "请选择一个或多个技术栈模板，或添加自定义规则，以生成 .gitignore 文件。",
+    "errorCustomTooLong": "自定义规则超过了 4,000 个字符的上限。",
+    "errorTooManyTemplates": "一次最多可选择 30 个模板。"
+  }
+}

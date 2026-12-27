@@ -217,3 +217,17 @@ test('date prefix consumes description pixel budget and empty inputs stay safe',
   assert.equal(empty.breadcrumb.valid, true);
   assert.equal(empty.breadcrumb.display, '');
 });
+
+test('a date without a description stays empty, while a short description does not', () => {
+  const base = { title: '', url: '', keyword: '', device: 'desktop' as const };
+  const dateOnly = analyzeSerpSnippet({ ...base, description: '  ', date: 'Apr 19, 2026' });
+  assert.equal(dateOnly.descriptionStatus, 'empty');
+  assert.ok(dateOnly.datePrefixPx > 0);
+  assert.equal(dateOnly.descriptionPreview.truncated, false);
+
+  const oneChar = analyzeSerpSnippet({ ...base, description: 'a', date: 'Apr 19, 2026' });
+  assert.equal(oneChar.descriptionStatus, 'short');
+
+  const long = analyzeSerpSnippet({ ...base, description: 'word '.repeat(120), date: '' });
+  assert.equal(long.descriptionStatus, 'over');
+});

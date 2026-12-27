@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore 스택 파일 생성기",
+  "title": ".gitignore 생성기 - Node.js, Python, Rust, Docker",
+  "summary": "엄선한 .gitignore 템플릿 30개를 조합하고 중복 제거, 사용자 규칙, 검색, 바로 다운로드까지 지원합니다.",
+  "description": "Node.js, Python, Rust, Docker, VS Code, .env 등 30개 템플릿으로 브라우저에서 .gitignore를 만드세요. 중복 규칙을 제거하고 나만의 규칙을 추가할 수 있습니다.",
+  "keywords": "gitignore 생성기 gitignore 만들기 gitignore 템플릿 nodejs python rust docker terraform vscode env 비밀 키 git",
+  "steps": [
+    "빠른 조합을 고르거나, 언어, 프레임워크, IDE, 운영체제, 비밀 정보에 걸친 템플릿 30개를 검색해 켜고 끄세요.",
+    "필요하면 사용자 패턴 칸에 프로젝트 전용 규칙을 추가하고, 중복 제거를 켜 두면 섹션 제목은 유지한 채 겹치는 항목이 빠집니다.",
+    "생성된 .gitignore 미리보기와 규칙 수를 확인한 뒤, 결과를 클립보드에 복사하거나 .gitignore 파일을 바로 다운로드하세요."
+  ],
+  "example": "풀스택 모노레포 조합(Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows, .env / Secrets)은 템플릿 8개, 원본 규칙 101개를 합칩니다. 중복 제거를 켜면 겹치는 항목 10개(dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log, *.pid 등)가 섹션 제목은 유지한 채 삭제되어, 106줄에 고유 규칙 91개가 남고 !.env.example은 .env.* 바로 뒤에 놓입니다.",
+  "faqs": [
+    {
+      "q": ".gitignore에 적었는데도 Git이 계속 파일을 추적합니다. 어떻게 해결하나요?",
+      "a": ".gitignore에 패턴을 추가해도 아직 추적되지 않는 파일에만 적용됩니다. 이미 커밋한 파일을 디스크에는 남기고 추적만 멈추려면 `git rm --cached path/to/file`(폴더는 `git rm -r --cached path/to/dir`)을 실행한 뒤 변경 사항을 커밋하세요. 이후 해당 파일의 수정은 무시됩니다."
+    },
+    {
+      "q": "왜 .env 파일은 무시하고 .env.example은 커밋해야 하나요?",
+      "a": "실제 .env 파일에는 Git 기록에 절대 남아서는 안 되는 API 키, 데이터베이스 URL, 개인 토큰이 담겨 있는 경우가 많습니다. 자리표시자 값만 넣은 .env.example을 커밋하면 필요한 모든 변수를 팀원과 CI 파이프라인에 알려 줄 수 있습니다. 이 생성기는 !.env.example, !.env.sample, !.env.template을 .env.* 바로 뒤에 두어 예시 파일이 계속 추적되게 합니다."
+    },
+    {
+      "q": "전역 .gitignore와 저장소 .gitignore에는 각각 무엇을 넣어야 하나요?",
+      "a": "프로젝트 빌드 산출물, 의존성 폴더, 공용 프레임워크 출력(node_modules/, dist/, __pycache__/, target/ 등)은 저장소의 .gitignore에 넣어 모든 기여자가 같은 규칙을 쓰게 하세요. 개인 편집기 파일이나 운영체제 부산물(.DS_Store, Thumbs.db, Vim 스왑 파일 등)은 `git config --global core.excludesfile ~/.gitignore_global`로 설정한 전역 무시 파일에 넣으세요."
+    }
+  ],
+  "ui": {
+    "searchLabel": "스택 검색",
+    "searchPlaceholder": "예: Node, Python, VS Code, Docker...",
+    "presetsHeading": "빠른 조합",
+    "presetJsTsWeb": "JS/TS 웹 앱",
+    "presetPythonDataApi": "Python 데이터/API",
+    "presetRustCli": "Rust 명령줄 도구",
+    "presetFullstackMonorepo": "풀스택 모노레포",
+    "templatesHeading": "스택 템플릿",
+    "selectDefault": "기본값으로 되돌리기",
+    "clearAll": "모두 지우기",
+    "noSearchMatches": "검색과 일치하는 템플릿이 없습니다.",
+    "groupLanguages": "언어와 런타임",
+    "groupFrameworks": "프레임워크와 빌드",
+    "groupIdes": "IDE와 편집기",
+    "groupOs": "운영체제와 비밀 정보",
+    "customRulesLabel": "사용자 패턴(한 줄에 하나)",
+    "customRulesPlaceholder": "# 프로젝트 전용 무시 규칙\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# 주석, 디렉터리를 뜻하는 끝의 /, 파일을 다시 포함하는 !를 지원합니다.",
+    "deduplicateLabel": "겹치는 규칙 중복 제거",
+    "outputHeading": "생성된 .gitignore",
+    "previewLabel": ".gitignore 미리보기",
+    "statTemplates": "템플릿 수",
+    "statRules": "규칙 수",
+    "statDuplicates": "제거된 중복 수",
+    "statLines": "줄 수",
+    "selectedHeading": "선택한 항목",
+    "noSelected": "없음",
+    "emptyState": "스택 템플릿을 하나 이상 선택하거나 사용자 패턴을 추가하면 .gitignore 파일이 생성됩니다.",
+    "errorCustomTooLong": "사용자 패턴이 4,000자 제한을 초과했습니다.",
+    "errorTooManyTemplates": "템플릿은 한 번에 최대 30개까지 선택할 수 있습니다."
+  }
+}

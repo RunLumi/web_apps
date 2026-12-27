@@ -91,6 +91,6 @@
     "errRangeProbability": "Nhập giá trị xác suất từ 0 đến 1.",
     "errNotInteger": "Vui lòng nhập số nguyên.",
     "errPopulationRange": "Nhập số nguyên từ 10 đến 100.000.000.",
-    "errZeroEvidence": "Tổng xác suất bằng chứng dương tính P(E) bằng 0% nên xác suất hậu nghiệm P(H|E) không xác định (chia cho 0). Hãy tăng độ nhạy, tỷ lệ dương tính giả hoặc xác suất tiên nghiệm lớn hơn 0."
+    "errZeroEvidence": "Với dữ liệu này không thể có kết quả dương tính: P(E) bằng 0% nên P(H|E) không xác định (chia cho 0). Cần độ nhạy lớn hơn 0 cùng tiên nghiệm lớn hơn 0, hoặc tỷ lệ dương tính giả lớn hơn 0 cùng tiên nghiệm nhỏ hơn 100%."
   }
 }

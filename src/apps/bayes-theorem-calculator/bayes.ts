@@ -391,20 +391,33 @@ function formatFixed(lang: LocaleId, value: number, decimals: number): string {
   });
 }
 
+/**
+ * Prints a value in [0, limit] without rounding it onto a bound it does not reach:
+ * a tiny non-zero value reads "<0.01%", and one just under 1 reads ">99.99%".
+ */
+function withinBounds(value: number, step: number, print: (n: number) => string, top?: number) {
+  const text = print(value + 0); // + 0 turns -0 into 0
+  if (value > 0 && text === print(0)) return `<${print(step)}`;
+  if (top !== undefined && value < top && text === print(top)) return `>${print(top - step)}`;
+  return text;
+}
+
 export function formatPercent(value: number | null, decimals = 2, lang: LocaleId = 'en'): string {
   if (value === null || Number.isNaN(value)) return '—';
   if (!Number.isFinite(value)) return '∞';
-  return formatNumber(lang, value, {
-    style: 'percent',
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  });
+  const print = (n: number) =>
+    formatNumber(lang, n, {
+      style: 'percent',
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+  return withinBounds(value, 10 ** -(decimals + 2), print, 1);
 }
 
 export function formatProbability(value: number | null, decimals = 4, lang: LocaleId = 'en'): string {
   if (value === null || Number.isNaN(value)) return '—';
   if (!Number.isFinite(value)) return '∞';
-  return formatFixed(lang, value, decimals);
+  return withinBounds(value, 10 ** -decimals, (n) => formatFixed(lang, n, decimals), 1);
 }
 
 export function formatRatio(value: number | null, lang: LocaleId = 'en'): string {
@@ -413,9 +426,29 @@ export function formatRatio(value: number | null, lang: LocaleId = 'en'): string
   if (value === 0) return '0';
   if (value >= 100) return formatFixed(lang, value, 1);
   if (value >= 1) return formatFixed(lang, value, 2);
-  return formatFixed(lang, value, 4);
+  return withinBounds(value, 0.0001, (n) => formatFixed(lang, n, 4));
 }
 
 export function formatCount(value: number, lang: LocaleId = 'en'): string {
   return formatNumber(lang, Math.round(value));
+}
+
+/** The text of the "Copy summary" button, with the same "Undefined" wording as the page. */
+export function buildSummary(result: BayesResult, ui: Record<string, string>, lang: LocaleId = 'en') {
+  const freq = result.frequencies;
+  const orUndefined = (value: number | null, print: (n: number) => string) =>
+    value === null ? ui.undefinedValue : print(value);
+  const percent = (value: number) => formatPercent(value, 2, lang);
+  const ratio = (value: number) => formatRatio(value, lang);
+  return [
+    `${ui.statPosteriorLabel}: ${percent(result.posterior)} (${formatProbability(result.posterior, 4, lang)})`,
+    `${ui.statEvidenceLabel}: ${percent(result.evidencePositive)} (${formatProbability(result.evidencePositive, 4, lang)})`,
+    `${ui.statNpvLabel}: ${orUndefined(result.npv, percent)}`,
+    `${ui.statLrPosLabel}: ${orUndefined(result.lrPositive, ratio)}`,
+    `${ui.statLrNegLabel}: ${orUndefined(result.lrNegative, ratio)}`,
+    `${ui.inputPriorLabel}: ${percent(result.prior)}`,
+    `${ui.inputSensitivityLabel}: ${percent(result.sensitivity)}`,
+    `${ui.inputFalsePositiveLabel}: ${percent(result.falsePositiveRate)}`,
+    `${ui.tableHeading} (${formatCount(freq.population, lang)}): ${ui.abbrTp}=${formatCount(freq.tp, lang)}, ${ui.abbrFn}=${formatCount(freq.fn, lang)}, ${ui.abbrFp}=${formatCount(freq.fp, lang)}, ${ui.abbrTn}=${formatCount(freq.tn, lang)}`,
+  ].join('\n');
 }

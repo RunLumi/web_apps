@@ -227,6 +227,35 @@ export const DEFAULT_AQUARIUM_INPUT: AquariumInput = {
   targetTemp: 78,
 };
 
+export type DecimalSeparator = '.' | ',';
+
+/**
+ * Reads a typed number in the page locale. Comma-decimal locales read "1,5" and "1.5" as 1.5 and
+ * "1.000" as 1000; point-decimal locales accept a comma only between groups of three digits.
+ * Returns NaN for anything else.
+ */
+export function parseDecimal(raw: string, decimal: DecimalSeparator): number {
+  const text = raw.trim();
+  const grouped =
+    decimal === ','
+      ? /^-?[1-9]\d{0,2}([.\s])\d{3}(?:\1\d{3})*(?:,\d+)?$/
+      : /^-?[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/;
+  if (grouped.test(text)) {
+    const plain =
+      decimal === ',' ? text.replace(/[.\s]/g, '').replace(',', '.') : text.replace(/,/g, '');
+    return Number(plain);
+  }
+  const normalized = decimal === ',' ? text.replace(',', '.') : text;
+  return /^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized) ? Number(normalized) : Number.NaN;
+}
+
+/** Writes a number into an input field so that parseDecimal reads the same value back. */
+export function toFieldValue(value: number, decimal: DecimalSeparator): string {
+  const text = String(value);
+  if (decimal === '.') return text;
+  return text.replace('.', ',');
+}
+
 export function toCm(value: number, units: UnitSystem): number {
   return units === 'imperial' ? value * CM_PER_INCH : value;
 }
@@ -455,8 +484,11 @@ export function calculateAquarium(input: AquariumInput): AquariumResult {
     ) {
       return { ok: false, error: 'dimensions_too_large' };
     }
-    if (bowDepthCm > lengthCm / 2 || widthCm + bowDepthCm > MAX_DIMENSION_CM) {
+    if (bowDepthCm > lengthCm / 2) {
       return { ok: false, error: 'invalid_bow_depth' };
+    }
+    if (widthCm + bowDepthCm > MAX_DIMENSION_CM) {
+      return { ok: false, error: 'dimensions_too_large' };
     }
     const innerL = lengthCm - 2 * tCm;
     const innerW = widthCm - 2 * tCm;

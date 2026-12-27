@@ -7,8 +7,10 @@ import {
   convertLengthUnit,
   convertTempUnit,
   DEFAULT_AQUARIUM_INPUT,
+  parseDecimal,
   recommendHeater,
   roundUpStandardHeater,
+  toFieldValue,
   type AquariumInput,
 } from '../src/apps/aquarium-volume-calculator/aquarium.ts';
 
@@ -335,4 +337,52 @@ test('validation rejects invalid dimensions, thick glass, no water depth, and ba
   const badTemp = calculateAquarium({ ...DEFAULT_AQUARIUM_INPUT, targetTemp: 200 });
   assert.equal(badTemp.ok, false);
   if (!badTemp.ok) assert.equal(badTemp.error, 'invalid_temperature');
+});
+
+test('comma-decimal locales read a comma or a point as decimal and grouped points as thousands', () => {
+  assert.equal(parseDecimal('1,5', ','), 1.5);
+  assert.equal(parseDecimal('1.5', ','), 1.5);
+  assert.equal(parseDecimal('1.000', ','), 1000);
+  assert.equal(parseDecimal('1 000,5', ','), 1000.5);
+  assert.equal(parseDecimal('0.125', ','), 0.125);
+  assert.equal(parseDecimal('-4,5', ','), -4.5);
+});
+
+test('point-decimal locales accept a comma only as a thousands separator', () => {
+  assert.equal(parseDecimal('1.5', '.'), 1.5);
+  assert.equal(parseDecimal('1,000', '.'), 1000);
+  assert.ok(Number.isNaN(parseDecimal('1,5', '.')));
+});
+
+test('unreadable field text is rejected', () => {
+  for (const raw of ['', '  ', 'abc', '1,2,3', '1 5', '12cm', '1e3', 'Infinity']) {
+    assert.ok(Number.isNaN(parseDecimal(raw, ',')), raw);
+    assert.ok(Number.isNaN(parseDecimal(raw, '.')), raw);
+  }
+});
+
+test('field values read back unchanged in both notations', () => {
+  for (const value of [0, 1.5, 1.125, 91.44, 1000, -20]) {
+    assert.equal(parseDecimal(toFieldValue(value, ','), ','), value);
+    assert.equal(parseDecimal(toFieldValue(value, '.'), '.'), value);
+  }
+});
+
+test('a bowfront deeper than the size limit reports the size limit', () => {
+  const input: AquariumInput = {
+    ...DEFAULT_AQUARIUM_INPUT,
+    shape: 'bowfront',
+    units: 'metric',
+    length: 500,
+    width: 990,
+    height: 50,
+    bowDepth: 10,
+    roomTemp: 20,
+    targetTemp: 25,
+  };
+  assert.equal(calculateAquarium(input).ok, true);
+  const over = calculateAquarium({ ...input, width: 998 });
+  assert.equal(over.ok === false && over.error, 'dimensions_too_large');
+  const bulge = calculateAquarium({ ...input, width: 40, bowDepth: 251 });
+  assert.equal(bulge.ok === false && bulge.error, 'invalid_bow_depth');
 });

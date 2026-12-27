@@ -91,6 +91,6 @@
     "errRangeProbability": "Enter a probability from 0 to 1.",
     "errNotInteger": "Enter a whole integer.",
     "errPopulationRange": "Enter an integer between 10 and 100,000,000.",
-    "errZeroEvidence": "Total probability of positive evidence P(E) is 0%, so posterior P(H|E) is undefined (division by zero). Increase sensitivity, false positive rate, or prior above 0."
+    "errZeroEvidence": "No positive result is possible with these inputs: P(E) is 0%, so P(H|E) is undefined (division by zero). You need sensitivity above 0 with a prior above 0, or a false positive rate above 0 with a prior below 100%."
   }
 }

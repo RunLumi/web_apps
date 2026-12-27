@@ -1,0 +1,74 @@
+{
+  "name": "Vista previa de fragmentos de Google",
+  "title": "Simulador SERP: vista previa de título y metadescripción",
+  "summary": "Estima el ancho en píxeles del título y la metadescripción, previsualiza el fragmento de Google en ordenador y móvil y copia las etiquetas HTML.",
+  "description": "Previsualiza título, URL y metadescripción como en Google en ordenador y móvil, con ancho estimado en píxeles, recorte y etiquetas meta HTML.",
+  "keywords": "simulador serp vista previa google título seo longitud píxeles contador metadescripción fragmento herramienta seo 580px 920px móvil ordenador",
+  "steps": [
+    "Introduce el título de la página, la URL y la metadescripción; si quieres, añade una fecha de publicación o una palabra clave para imitar un resultado real.",
+    "Cambia entre Ordenador (título 580 px, descripción 920 px) y Móvil (título 580 px, descripción 680 px), y entre fondo claro y oscuro, para detectar recortes.",
+    "Ajusta el texto hasta que las dos barras de píxeles queden en la zona segura y copia las etiquetas HTML escapadas de título, metadescripción y canonical."
+  ],
+  "example": "El título de ejemplo «Free Image Compressor Online — Shrink PNG & JPG | Lumi» tiene 54 caracteres y mide 540 px (93 % del límite de 580 px que usa esta herramienta), así que cabe sin recortes. Su descripción de 132 caracteres mide 847 px (92 % del límite de 920 px en ordenador); en móvil (680 px) se corta entre palabras a 652 px y termina en «compare …».",
+  "faqs": [
+    {
+      "q": "¿Por qué en los títulos SEO importa más el ancho en píxeles que el número de caracteres?",
+      "a": "Google muestra los resultados con fuentes proporcionales (como Arial de 20 px para títulos y 14 px para fragmentos), no monoespaciadas. Diez «W» mayúsculas ocupan 189 px y diez «i» minúsculas solo 44 px, así que dos títulos de 55 caracteres pueden comportarse de forma muy distinta en el corte de 580 px."
+    },
+    {
+      "q": "¿Por qué Google a veces reescribe mi título o mi metadescripción?",
+      "a": "Aunque las etiquetas quepan en los límites de píxeles, Google puede reescribir el título o usar otro fragmento de la página si el texto es muy repetitivo, no responde a la intención de búsqueda, repite el nombre de marca de forma mecánica o difiere mucho del encabezado H1."
+    },
+    {
+      "q": "¿Cómo afectan los caracteres CJK y de ancho completo a los límites de píxeles?",
+      "a": "Los caracteres chinos, japoneses, coreanos y la puntuación de ancho completo ocupan casi un cuadratín (unos 20 px en un título de 20 px y 14 px en un fragmento de 14 px), cerca del doble que una letra latina media. Por eso, un título CJK de 30 caracteres ya puede alcanzar el límite de 580 px usado aquí."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Datos del fragmento",
+    "titleLabel": "Etiqueta de título",
+    "titlePlaceholder": "Escribe el título SEO…",
+    "urlLabel": "URL de la página",
+    "urlPlaceholder": "https://example.com/categoria/pagina",
+    "descriptionLabel": "Metadescripción",
+    "descriptionPlaceholder": "Escribe un resumen breve que invite a hacer clic…",
+    "dateLabel": "Fecha de publicación (opcional)",
+    "datePlaceholder": "p. ej., 19 abr 2026",
+    "dateHint": "Aparece antes del fragmento y se descuenta de los píxeles disponibles para la descripción.",
+    "keywordLabel": "Palabra clave principal (opcional)",
+    "keywordPlaceholder": "p. ej., comprimir imágenes",
+    "keywordHint": "Los términos coincidentes se muestran en negrita en la descripción de la vista previa.",
+    "loadSample": "Cargar ejemplo",
+    "clearAll": "Borrar",
+    "previewHeading": "Vista previa en Google",
+    "deviceGroupLabel": "Dispositivo de vista previa",
+    "deviceDesktop": "Ordenador",
+    "deviceMobile": "Móvil",
+    "themeGroupLabel": "Fondo de la vista previa",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "titleBudgetLabel": "Ancho del título",
+    "descriptionBudgetLabel": "Ancho de la descripción",
+    "desktopLimitNote": "Límite en ordenador",
+    "mobileLimitNote": "Límite en móvil",
+    "charsUnit": "caracteres",
+    "pxUnit": "px",
+    "targetRangeLabel": "Objetivo",
+    "dateDeductionLabel": "Prefijo de fecha",
+    "statusEmpty": "Vacío",
+    "statusShort": "Corto",
+    "statusGood": "Buen ajuste",
+    "statusOver": "Recortado",
+    "truncatedWarningTitle": "El título supera el límite de píxeles y aparece recortado en la vista previa.",
+    "truncatedWarningDesc": "La descripción supera el límite de píxeles y aparece recortada en la vista previa.",
+    "emptyTitlePreview": "Aquí aparecerá el título de tu página",
+    "emptyDescPreview": "Aquí aparecerá tu metadescripción. Explica un beneficio claro y usa las palabras clave con naturalidad.",
+    "emptyUrlPreview": "example.com › tu-pagina",
+    "menuAriaLabel": "Opciones del resultado",
+    "exportHeading": "Etiquetas meta HTML",
+    "copyHtml": "Copiar etiquetas HTML",
+    "errUrlInvalid": "Introduce una URL http(s) válida (por ejemplo, https://runlumi.app/webapps/image-compressor).",
+    "errTitleTooLong": "El título superaba la longitud máxima y se ha acortado.",
+    "errDescriptionTooLong": "La descripción superaba la longitud máxima y se ha acortado."
+  }
+}

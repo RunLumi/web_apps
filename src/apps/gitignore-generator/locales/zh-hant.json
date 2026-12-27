@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore 技術堆疊檔案產生器",
+  "title": ".gitignore 產生器：Node.js、Python、Rust、Docker",
+  "summary": "組合 30 個精選 .gitignore 範本，支援去除重複、自訂規則、搜尋與即時下載。",
+  "description": "在瀏覽器中用 30 個精選範本產生 .gitignore：Node.js、Python、Rust、Docker、VS Code 與 .env。可移除重複規則，並加入自己的規則。",
+  "keywords": "gitignore 產生器 線上產生 gitignore 範本 nodejs python rust docker terraform vscode env 金鑰 git 忽略檔案",
+  "steps": [
+    "選擇一個快速組合，或搜尋並開關 30 個精選範本，涵蓋程式語言、框架、IDE、作業系統與機密資訊。",
+    "可在自訂規則欄位中加入專案專屬規則，並保持開啟去除重複，以刪除重疊項目，同時保留各區段標題。",
+    "查看產生的 .gitignore 預覽與規則數量，然後將結果複製到剪貼簿，或直接下載 .gitignore 檔案。"
+  ],
+  "example": "選擇「全端 Monorepo」組合（Node.js、TypeScript、Next.js、Docker、VS Code、macOS、Windows 與 .env / Secrets）會合併 8 個範本、共 101 條原始規則。開啟去除重複後，10 個重疊項目（包括 dist/、build/、out/、coverage/、*.tsbuildinfo、node_modules/、*.log 與 *.pid）會被移除，各區段標題保留，最後得到 106 行、91 條唯一規則，且 !.env.example 緊接在 .env.* 之後。",
+  "faqs": [
+    {
+      "q": "檔案已寫進 .gitignore，Git 卻仍在追蹤它，該怎麼辦？",
+      "a": "在 .gitignore 加入規則只對未追蹤的檔案有效。若要停止追蹤已提交的檔案、同時保留磁碟上的檔案，請執行 `git rm --cached path/to/file`（資料夾用 `git rm -r --cached path/to/dir`），再提交變更。之後對該檔案的修改就會被忽略。"
+    },
+    {
+      "q": "為什麼要忽略 .env 檔案，卻提交 .env.example？",
+      "a": "真正的 .env 檔案常含有 API 金鑰、資料庫 URL 與私密權杖，絕不能進入 Git 歷史紀錄。提交只含預留值的 .env.example，可讓隊友與 CI 流水線知道所有必要的變數。本產生器會把 !.env.example、!.env.sample 與 !.env.template 緊接放在 .env.* 之後，讓範例檔案持續被追蹤。"
+    },
+    {
+      "q": "全域 .gitignore 與儲存庫 .gitignore 各該放什麼？",
+      "a": "專案的建置產物、相依套件資料夾與共用的框架輸出（如 node_modules/、dist/、__pycache__/ 與 target/）應放在儲存庫的 .gitignore，讓每位貢獻者使用同一套規則。個人編輯器檔案或作業系統雜項（如 .DS_Store、Thumbs.db 或 Vim 交換檔）應放在透過 `git config --global core.excludesfile ~/.gitignore_global` 設定的全域忽略檔中。"
+    }
+  ],
+  "ui": {
+    "searchLabel": "搜尋技術堆疊",
+    "searchPlaceholder": "例如：Node, Python, VS Code, Docker...",
+    "presetsHeading": "快速組合",
+    "presetJsTsWeb": "JS/TS 網頁應用程式",
+    "presetPythonDataApi": "Python 資料/API",
+    "presetRustCli": "Rust 命令列工具",
+    "presetFullstackMonorepo": "全端 Monorepo",
+    "templatesHeading": "技術堆疊範本",
+    "selectDefault": "還原預設選取",
+    "clearAll": "全部清除",
+    "noSearchMatches": "沒有符合搜尋的範本。",
+    "groupLanguages": "語言與執行環境",
+    "groupFrameworks": "框架與建置",
+    "groupIdes": "IDE 與編輯器",
+    "groupOs": "作業系統與機密",
+    "customRulesLabel": "自訂規則（每行一條）",
+    "customRulesPlaceholder": "# 專案專屬忽略規則\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "支援 # 註解、表示目錄的結尾 /，以及用來重新納入檔案的 !。",
+    "deduplicateLabel": "移除重疊的規則",
+    "outputHeading": "產生的 .gitignore",
+    "previewLabel": ".gitignore 預覽",
+    "statTemplates": "範本數",
+    "statRules": "規則數",
+    "statDuplicates": "已移除的重複項目",
+    "statLines": "行數",
+    "selectedHeading": "已選取",
+    "noSelected": "無",
+    "emptyState": "請選擇一個或多個技術堆疊範本，或加入自訂規則，以產生 .gitignore 檔案。",
+    "errorCustomTooLong": "自訂規則超過 4,000 個字元的上限。",
+    "errorTooManyTemplates": "一次最多可選取 30 個範本。"
+  }
+}

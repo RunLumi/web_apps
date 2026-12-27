@@ -91,6 +91,6 @@
     "errRangeProbability": "Geben Sie eine Wahrscheinlichkeit von 0 bis 1 ein.",
     "errNotInteger": "Geben Sie eine ganze Zahl ein.",
     "errPopulationRange": "Geben Sie eine ganze Zahl zwischen 10 und 100.000.000 ein.",
-    "errZeroEvidence": "Die totale Wahrscheinlichkeit positiver Evidenz P(E) ist 0\u00a0%, daher ist P(H|E) nicht definiert (Division durch null). Erhöhen Sie die Sensitivität, die Falsch-positiv-Rate oder die A-priori-Wahrscheinlichkeit über 0."
+    "errZeroEvidence": "Mit diesen Eingaben ist kein positives Ergebnis möglich: P(E) ist 0\u00a0%, daher ist P(H|E) nicht definiert (Division durch null). Nötig ist eine Sensitivität über 0 bei einer A-priori-Wahrscheinlichkeit über 0 oder eine Falsch-Positiv-Rate über 0 bei einer A-priori-Wahrscheinlichkeit unter 100\u00a0%."
   }
 }

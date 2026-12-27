@@ -867,7 +867,11 @@ export function generateGitignore(options: GitignoreOptions): GitignoreResult {
   const lastCustomIndex = { ignore: -1, include: -1 };
   for (const rawLine of customLinesRaw) {
     const line = sanitizeLine(rawLine);
-    if (!line) continue;
+    if (!line) {
+      // Keep one blank line between the user's own groups.
+      if (customKeptLines.length > 0 && customKeptLines.at(-1) !== '') customKeptLines.push('');
+      continue;
+    }
 
     if (isRuleLine(line)) {
       const negated = line.startsWith('!');
@@ -884,7 +888,9 @@ export function generateGitignore(options: GitignoreOptions): GitignoreResult {
     customKeptLines.push(line);
   }
 
-  // Drop dangling comment-only custom sections only if there are no lines at all.
+  if (customKeptLines.at(-1) === '') customKeptLines.pop();
+
+  // Comments are kept, so a comment-only custom section is still written.
   if (customKeptLines.length > 0) {
     sections.push({
       id: 'custom',
