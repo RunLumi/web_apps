@@ -2,7 +2,7 @@
   "name": "Calendario PDF da stampare",
   "title": "Calendario PDF da stampare: generatore mensile e annuale",
   "summary": "Genera calendari PDF da stampare, mensili o annuali di 12 pagine, in formato A4 o US Letter.",
-  "description": "Crea calendari PDF da stampare, mensili o annuali: A4 o US Letter, orizzontale o verticale, inizio lunedì o domenica, settimane ISO e righe per note.",
+  "description": "Calendari PDF da stampare, mensili o annuali: A4 o US Letter, orizzontali o verticali, inizio lunedì o domenica, settimane ISO, righe per note (mensile).",
   "keywords": "calendario da stampare pdf mensile annuale planner agenda a4 us letter settimana iso",
   "steps": [
     "Scegli un solo mese o l'anno intero (12 pagine), poi seleziona l'anno e il mese.",

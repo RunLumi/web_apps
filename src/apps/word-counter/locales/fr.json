@@ -1,8 +1,8 @@
 {
   "name": "Compteur de mots, de caractères et de phrases",
-  "title": "Compteur de mots en ligne : mots, caractères, phrases et densité des mots-clés en temps réel",
+  "title": "Compteur de mots, signes et densité de mots-clés en direct",
   "summary": "Comptez les mots Unicode, les caractères, les octets UTF-8, les phrases, les paragraphes, le temps de lecture, les limites de caractères des plateformes et les mots-clés les plus fréquents, hors ligne dans votre navigateur.",
-  "description": "Analysez votre texte en direct dans le navigateur : mots selon les règles Unicode, caractères (graphèmes visibles), octets UTF-8, phrases et paragraphes, temps de lecture et temps d’élocution, limites de caractères pour le référencement et les réseaux sociaux, et densité des dix mots-clés les plus fréquents.",
+  "description": "Dans le navigateur : mots Unicode, graphèmes, octets UTF-8, phrases, temps de lecture, limites SEO et réseaux sociaux, top 10 de densité des mots-clés.",
   "keywords": "compteur de mots compteur de caractères compteur de phrases compter les paragraphes octets utf-8 temps de lecture densité de mots-clés seo longueur meta limite de caractères en ligne",
   "steps": [
     "Collez ou saisissez jusqu’à 500 000 caractères, ou cliquez sur « Charger un exemple » pour voir immédiatement des statistiques réalistes.",

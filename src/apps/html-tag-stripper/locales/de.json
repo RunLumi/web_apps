@@ -2,7 +2,7 @@
   "name": "HTML-Tag-Entferner",
   "title": "HTML-Tags entfernen: HTML online in reinen Text umwandeln",
   "summary": "HTML-Code in reinen Text umwandeln: Tags, Kommentare und Skripte entfernen und HTML-Entities dekodieren.",
-  "description": "HTML einfügen und reinen Text erhalten: Tags, Kommentare sowie Script-, Style- und SVG-Blöcke entfernen, Zeilenumbrüche und sichere Links behalten. Läuft lokal im Browser.",
+  "description": "HTML einfügen, Tags, Kommentare, Script-, Style- und SVG-Blöcke entfernen, Umbrüche und sichere Links behalten, HTML-Entities lokal im Browser dekodieren.",
   "keywords": "html tags entfernen html in text umwandeln html code bereinigen reiner text aus html html entities dekodieren online",
   "steps": [
     "Füge bis zu 1.000.000 Zeichen HTML-Code in das Eingabefeld ein.",

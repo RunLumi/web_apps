@@ -1,8 +1,8 @@
 {
   "name": "URL-slugs in bulk maken van tekst",
   "title": "URL-slug generator voor bulklijsten, met transliteratie",
-  "summary": "Zet lijsten met titels om in nette, SEO-vriendelijke URL-slugs, met offline transliteratie van Vietnamees, Duits, Pools en Noordse talen.",
-  "description": "Zet artikeltitels, productnamen of categorieën in bulk om in URL-veilige slugs, met verwijdering van accenten, transliteratie van đ/ß/ł/ø/æ/œ, filtering van stopwoorden, slim inkorten, afhandeling van dubbele slugs en export naar CSV of Markdown.",
+  "summary": "Zet lijsten met titels om in nette, SEO-vriendelijke URL-slugs, met accentverwijdering en transliteratie van đ/ß/ł/ø/æ/œ.",
+  "description": "Zet titels in bulk om in URL-veilige slugs: verwijder accenten en stopwoorden, translitereer đ/ß/ł/ø/æ/œ, ontdubbel en exporteer naar CSV of Markdown.",
   "keywords": "url slug generator bulk permalink maken seo transliteratie vietnamees duits pools dubbele verwijderen csv markdown",
   "steps": [
     "Plak één titel of zin per regel (tot 500 KB) in het invoerveld, of laad het ingebouwde voorbeeld.",

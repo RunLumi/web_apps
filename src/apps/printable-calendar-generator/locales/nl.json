@@ -2,7 +2,7 @@
   "name": "Kalender om te printen (PDF)",
   "title": "Kalender maken en printen als PDF (maand en jaar)",
   "summary": "Maak overzichtelijke maandkalenders of jaarkalenders van 12 pagina's als PDF om te printen, in A4 of US Letter.",
-  "description": "Maak een maand- of jaarkalender als PDF: A4 of US Letter, liggend of staand, week vanaf maandag of zondag, ISO-weeknummers en notitielijnen.",
+  "description": "Maak een maand- of jaarkalender als PDF: A4 of US Letter, liggend of staand, week vanaf maandag of zondag, ISO-weeknummers, notitielijnen (maandkalender).",
   "keywords": "kalender printen pdf kalender maken maandkalender jaarkalender planner a4 us letter weeknummers iso planning",
   "steps": [
     "Kies een enkele maand of een heel jaar (12 pagina's) en selecteer daarna het jaar en de maand.",

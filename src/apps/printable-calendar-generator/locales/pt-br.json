@@ -2,7 +2,7 @@
   "name": "Calendário PDF para imprimir",
   "title": "Gerador de calendário PDF para imprimir: mensal e anual",
   "summary": "Gere calendários em PDF para imprimir, mensais ou anuais com 12 páginas, em A4 ou US Letter.",
-  "description": "Crie calendários PDF para imprimir, mensais ou anuais: A4 ou US Letter, paisagem ou retrato, início na segunda ou domingo, semana ISO e linhas para notas.",
+  "description": "Calendários PDF para imprimir, mensais ou anuais: A4 ou US Letter, paisagem/retrato, início na segunda ou domingo, semana ISO e linhas para notas mensais.",
   "keywords": "calendário para imprimir pdf mensal anual planner agenda a4 us letter semana iso",
   "steps": [
     "Escolha um único mês ou o ano inteiro (12 páginas) e depois selecione o ano e o mês.",

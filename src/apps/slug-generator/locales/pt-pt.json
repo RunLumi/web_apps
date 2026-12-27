@@ -1,7 +1,7 @@
 {
   "name": "Gerador em lote de slugs de URL a partir de texto",
   "title": "Gerador em lote de slugs de URL com transliteração",
-  "summary": "Converta listas de títulos em slugs de URL limpos e otimizados para SEO, com transliteração para vietnamita, alemão, polaco e nórdico, tudo offline.",
+  "summary": "Converta listas de títulos em slugs de URL limpos e otimizados para SEO, com remoção de acentos e transliteração de đ/ß/ł/ø/æ/œ.",
   "description": "Converta títulos em slugs de URL: retire acentos, transliteração (đ/ß/ł/ø/æ/œ), palavras vazias, corte inteligente, deduplicação e exporte em CSV/Markdown.",
   "keywords": "gerador slug url lote amigável seo transliteração acentos vietnamita alemão polaco deduplicação csv markdown",
   "steps": [

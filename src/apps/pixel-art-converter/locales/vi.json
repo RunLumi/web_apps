@@ -1,8 +1,8 @@
 {
   "name": "Chuyển ảnh sang pixel art",
-  "title": "Chuyển ảnh sang nghệ thuật pixel cổ điển — Bảng màu Game Boy & PICO-8",
+  "title": "Chuyển ảnh thành pixel art: bảng màu Game Boy & PICO-8",
   "summary": "Biến ảnh chụp thành tranh pixel 8-bit sắc nét với bảng màu cổ điển và lưới ô tùy chọn.",
-  "description": "Chuyển ảnh JPEG, PNG hoặc WebP sang phong cách pixel art ngay trên trình duyệt. Tùy chỉnh kích thước ô pixel, áp dụng bảng màu Game Boy, PICO-8, đơn sắc hay hoàng hôn retro rồi tải file PNG.",
+  "description": "Biến ảnh JPEG, PNG, WebP thành pixel art cổ điển ngay trên trình duyệt. Chỉnh cỡ ô và bảng màu (Game Boy, PICO-8, thang xám, hoàng hôn), rồi xuất PNG.",
   "keywords": "chuyển ảnh sang pixel art 8-bit cổ điển gameboy pico8 bảng màu retro",
   "steps": [
     "Kéo thả hoặc chọn ảnh JPEG, PNG hoặc WebP tối đa 20 MB và 24 triệu điểm ảnh.",

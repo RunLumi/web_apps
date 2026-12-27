@@ -1,6 +1,6 @@
 {
   "name": "Interaktiver Regex-Tester, Debugger und Spickzettel",
-  "title": "JavaScript-Regex testen und debuggen mit Live-Hervorhebung und Erfassungsgruppen",
+  "title": "JavaScript-Regex-Tester: Live-Markierung, Erfassungsgruppen",
   "summary": "Treffer finden und hervorheben, Erfassungsgruppen debuggen, Ersetzungen in der Vorschau anzeigen und die Syntax im Browser prüfen.",
   "description": "JavaScript-Regex mit Flags, Gruppen und Ersetzen testen. Muster und Text bleiben im Browser: nie gesendet, gespeichert oder in die URL geschrieben.",
   "keywords": "regex tester regulärer ausdruck regex debugger erfassungsgruppen ersetzen spickzettel javascript muster treffer",

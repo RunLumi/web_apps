@@ -1,8 +1,8 @@
 {
   "name": "Woordenteller, tekenteller & zinnenteller",
-  "title": "Woordenteller online: woorden, tekens, zinnen en keyworddichtheid in realtime",
+  "title": "Woordenteller live: woorden, tekens en keyworddichtheid",
   "summary": "Tel Unicode-woorden, tekens, UTF-8-bytes, zinnen, alinea’s, leestijd, tekenlimieten per platform en de meest voorkomende keywords, offline.",
-  "description": "Analyseer je tekst live in de browser met woordtellingen volgens Unicode, tekens (zichtbare grafemen), UTF-8-bytes, zinnen en alinea’s, lees- en spreektijd, tekenlimieten voor SEO en sociale media en keyworddichtheid van de top 10.",
+  "description": "In je browser: Unicode-woorden, grafemen, UTF-8-bytes en zinnen tellen, met leestijd, limieten voor SEO en sociale media en keyworddichtheid top 10.",
   "keywords": "woordenteller tekenteller zinnenteller woorden tellen tekens tellen aantal woorden alinea's tellen utf8 bytes leestijd keyworddichtheid seo metalengte tekenlimiet online",
   "steps": [
     "Plak of typ tekst van maximaal 500.000 tekens, of klik op „Laad voorbeeld” om meteen realistische statistieken te bekijken.",

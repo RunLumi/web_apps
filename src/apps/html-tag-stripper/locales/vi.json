@@ -1,8 +1,8 @@
 {
   "name": "Gỡ thẻ HTML thành văn bản thuần",
-  "title": "Gỡ thẻ HTML, lọc mã script và chuyển thành văn bản thuần trên trình duyệt",
+  "title": "Gỡ thẻ HTML, lọc mã script và lấy văn bản thuần",
   "summary": "Chuyển mã nguồn HTML thành văn bản thuần túy bằng cách xóa thẻ, chú thích, mã script và giải mã thực thể HTML.",
-  "description": "Dán đoạn mã HTML để loại bỏ toàn bộ thẻ đánh dấu, chú thích ẩn, nội dung script/style/SVG, giữ lại xuống dòng và liên kết an toàn, đồng thời giải mã ký tự đặc biệt ngay trên trình duyệt.",
+  "description": "Dán HTML để gỡ thẻ, chú thích, khối script/style/SVG, giữ xuống dòng và liên kết an toàn, giải mã thực thể HTML ngay trên trình duyệt.",
   "keywords": "go the html xoa tag html chuyen html sang text giai ma thuc the html van ban sach",
   "steps": [
     "Dán mã HTML tối đa 1.000.000 ký tự vào ô nhập liệu.",

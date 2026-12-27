@@ -1,8 +1,8 @@
 {
   "name": "Number to English Words Speller",
-  "title": "Spell numbers as English words for bank checks, currency, and ordinals",
+  "title": "Number to words for bank checks, currency and ordinals",
   "summary": "Convert any number up to 999 undecillion into standard English words, bank check-writing format, full currency wording, or ordinals with instant preview.",
-  "description": "Free offline English number-to-words speller with BigInt precision up to 10^39 − 1. Format bank checks with cents as fractions (56/100), spell out USD/EUR/GBP/CAD/AUD currency, toggle British \"and\", switch casing styles, and generate ordinals right in your browser.",
+  "description": "Free English number words up to 10^39 − 1 exactly. Bank-check cents as 56/100, USD/EUR/GBP/CAD/AUD, British \"and\", casing and ordinals in your browser.",
   "keywords": "number to words check writing helper spell out numbers dollars cents fraction ordinal english currency invoice",
   "steps": [
     "Enter or paste any number (commas, spaces, minus signs, and currency symbols like $, €, or £ are supported), or pick a quick preset.",

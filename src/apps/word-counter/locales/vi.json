@@ -1,8 +1,8 @@
 {
   "name": "Đếm từ, ký tự & số câu",
-  "title": "Đếm từ, ký tự, số câu theo thời gian thực và phân tích mật độ từ khóa",
+  "title": "Đếm từ và ký tự theo thời gian thực, mật độ từ khóa",
   "summary": "Đếm chính xác từ Unicode, ký tự, byte UTF-8, câu, đoạn văn, thời gian đọc/nói, giới hạn nền tảng và mật độ từ khóa ngay trên trình duyệt.",
-  "description": "Phân tích văn bản tức thì với bộ đếm từ hỗ trợ tiếng Việt và đa ngôn ngữ, đếm ký tự grapheme, byte UTF-8, câu, đoạn văn, ước tính thời gian đọc/nói, thanh đo giới hạn SEO/mạng xã hội và bảng 10 từ khóa xuất hiện nhiều nhất.",
+  "description": "Đếm từ Unicode, ký tự grapheme, byte UTF-8 và câu ngay trong trình duyệt, kèm thời gian đọc, giới hạn SEO/mạng xã hội và mật độ 10 từ khóa hàng đầu.",
   "keywords": "dem tu dem ky tu dem so cau mat do tu khoa thoi gian doc utf8 byte seo meta title",
   "steps": [
     "Dán hoặc nhập văn bản tối đa 500.000 ký tự, hoặc nhấn Dùng mẫu để xem thử ngay các số liệu thực tế.",

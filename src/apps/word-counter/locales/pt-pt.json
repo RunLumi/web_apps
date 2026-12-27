@@ -2,7 +2,7 @@
   "name": "Contador de palavras, caracteres e frases",
   "title": "Contador de palavras, caracteres e frases em tempo real",
   "summary": "Conte palavras em Unicode, caracteres, bytes UTF-8, frases, parágrafos, tempo de leitura, limites por plataforma e palavras-chave, offline.",
-  "description": "Analise a escrita em tempo real no browser: palavras, caracteres (grafemas), bytes UTF-8, frases, parágrafos, tempo de leitura e de fala, limites de caracteres para SEO e redes sociais e densidade das 10 palavras-chave principais.",
+  "description": "No browser: palavras Unicode, grafemas, bytes UTF-8, frases, tempo de leitura, limites de SEO e redes sociais e top 10 de densidade de palavras-chave.",
   "keywords": "contador de palavras contar palavras contador de caracteres contar caracteres contar frases contar parágrafos bytes utf8 tempo de leitura densidade de palavras-chave limite de caracteres seo meta description",
   "steps": [
     "Cole ou escreva um texto com até 500 000 caracteres ou clique em Carregar exemplo para ver de imediato estatísticas realistas.",

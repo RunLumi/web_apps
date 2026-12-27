@@ -1,7 +1,7 @@
 {
   "name": "Générateur de slugs d’URL en masse à partir de texte",
   "title": "Générateur de slugs d’URL en masse avec translittération",
-  "summary": "Convertissez des listes de titres en slugs d’URL propres et optimisés pour le SEO, avec une translittération vietnamienne, allemande, polonaise et nordique, hors ligne.",
+  "summary": "Convertissez des listes de titres en slugs d’URL propres et optimisés pour le SEO, avec suppression des accents et translittération de đ/ß/ł/ø/æ/œ.",
   "description": "Convertissez en lot des titres en slugs d’URL\u00a0: accents supprimés, đ/ß/ł/ø/æ/œ, mots vides, troncature intelligente, dédoublonnage, export CSV ou Markdown.",
   "keywords": "générateur slug url masse permalien seo translittération vietnamien allemand polonais dédoublonnage csv markdown",
   "steps": [

@@ -2,7 +2,7 @@
   "name": "Marketing funnel calculator",
   "title": "CPM, CPC, CTR, CPA & ROAS marketing funnel calculator",
   "summary": "Calculate CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, net profit, and ROI across your ad funnel.",
-  "description": "Evaluate paid advertising performance in your browser. Enter ad spend, impressions, clicks, conversions, and revenue to compute CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, net profit, ROI, and export a CSV report.",
+  "description": "Evaluate paid advertising performance in your browser. Compute CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, net profit and ROI, and export a CSV report.",
   "keywords": "marketing funnel calculator cpm cpc ctr cvr cpa roas roi aov epc advertising metrics",
   "steps": [
     "Enter your total ad spend along with impressions, clicks, conversions, and attributed revenue.",

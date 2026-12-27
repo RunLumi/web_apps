@@ -1,8 +1,8 @@
 {
   "name": "Limpiador de etiquetas HTML",
-  "title": "Eliminar etiquetas HTML y pasar el código a texto plano online",
+  "title": "Eliminar etiquetas HTML y pasar a texto plano online",
   "summary": "Extrae texto plano de un código HTML: elimina etiquetas, comentarios y scripts y descodifica las entidades.",
-  "description": "Elimina las etiquetas de un código HTML y quédate con el texto plano. Descarta comentarios, scripts, estilos y SVG, respeta los saltos de línea y los enlaces seguros, sin salir del navegador.",
+  "description": "Pega HTML: elimina etiquetas, comentarios y bloques script, style y SVG, conserva saltos de línea y enlaces seguros y decodifica entidades en el navegador.",
   "keywords": "eliminar etiquetas html quitar html de un texto pasar html a texto plano limpiar código html descodificar entidades html online",
   "steps": [
     "Pega el código HTML en el cuadro de entrada (admite hasta 1.000.000 de caracteres).",

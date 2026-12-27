@@ -1,8 +1,8 @@
 {
   "name": "Đọc số thành chữ tiếng Anh (Hỗ trợ viết séc)",
-  "title": "Đọc số thành chữ tiếng Anh chuẩn để viết séc, tiền tệ và số thứ tự",
+  "title": "Đọc số thành chữ tiếng Anh: viết séc, tiền tệ, số thứ tự",
   "summary": "Chuyển đổi mọi con số lên đến 999 undecillion thành chữ tiếng Anh chuẩn, định dạng viết séc ngân hàng, đọc tiền tệ đầy đủ hoặc số thứ tự kèm bản xem trước.",
-  "description": "Công cụ đọc số thành chữ tiếng Anh hoạt động hoàn toàn ngoại tuyến bằng BigInt chính xác đến 10^39 − 1. Hỗ trợ định dạng viết séc có phần lẻ dạng phân số (56/100), tiền tệ USD/EUR/GBP/CAD/AUD, tùy chọn \"and\" kiểu Anh, kiểu chữ hoa/thường và số thứ tự.",
+  "description": "Đọc số thành chữ tiếng Anh miễn phí trên trình duyệt, chính xác đến 10^39 − 1. Séc: xu 56/100, USD/EUR/GBP/CAD/AUD, \"and\" kiểu Anh, hoa/thường, số thứ tự.",
   "keywords": "đọc số thành chữ tiếng anh viết séc chuyển số thành chữ tiền tệ usd eur gbp số thứ tự ordinal hóa đơn",
   "steps": [
     "Nhập hoặc dán con số cần đọc (hỗ trợ dấu phẩy, khoảng trắng, dấu trừ và ký hiệu $, €, £), hoặc chọn nhanh một mức mẫu.",

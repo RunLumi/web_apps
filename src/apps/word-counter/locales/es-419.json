@@ -1,8 +1,8 @@
 {
   "name": "Contador de palabras, caracteres y oraciones",
-  "title": "Contador de palabras y caracteres en tiempo real con densidad de palabras clave",
+  "title": "Contador de palabras y caracteres en vivo y palabras clave",
   "summary": "Cuenta palabras Unicode, caracteres, bytes UTF-8, oraciones, párrafos, tiempo de lectura, límites por plataforma y palabras clave principales, sin conexión.",
-  "description": "Analiza tu texto al instante en el navegador: cuenta palabras con soporte Unicode, caracteres visibles (grafemas), bytes UTF-8, oraciones y párrafos; calcula el tiempo de lectura y de habla, revisa los límites de caracteres para SEO y redes sociales, y mide la densidad de las 10 palabras clave principales.",
+  "description": "En el navegador: palabras Unicode, grafemas, bytes UTF-8 y oraciones, tiempo de lectura, límites SEO y de redes y top 10 de densidad de palabras clave.",
   "keywords": "contador de palabras contador de caracteres contador de oraciones contador de párrafos contar palabras bytes utf8 tiempo de lectura densidad de palabras clave longitud meta seo límite de caracteres",
   "steps": [
     "Pega o escribe un texto de hasta 500,000 caracteres, o haz clic en Cargar ejemplo para ver de inmediato estadísticas realistas.",

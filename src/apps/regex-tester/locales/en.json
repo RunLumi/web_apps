@@ -1,6 +1,6 @@
 {
   "name": "Interactive Regex Tester, Debugger & Cheatsheet",
-  "title": "Test and debug JavaScript regular expressions with live highlights and capture groups",
+  "title": "JavaScript regex tester: live highlights and capture groups",
   "summary": "Match, highlight, debug capture groups, preview replacements, and check syntax in your browser.",
   "description": "Test JavaScript regex with flags, capture groups and replace preview. Pattern and text stay in your browser: never sent, saved or put in the URL.",
   "keywords": "regex tester regular expression debugger capture groups replace cheatsheet javascript pattern matcher",

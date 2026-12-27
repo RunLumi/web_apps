@@ -1,8 +1,8 @@
 {
   "name": "Tạo slug URL hàng loạt từ văn bản",
-  "title": "Công cụ tạo slug URL hàng loạt, chuyển tự tiếng Việt và chống trùng lặp",
-  "summary": "Chuyển danh sách tiêu đề thành slug URL chuẩn SEO với hỗ trợ chuyển tự tiếng Việt, Đức, Ba Lan, Bắc Âu ngay trên trình duyệt.",
-  "description": "Chuyển hàng loạt tiêu đề bài viết, tên sản phẩm hoặc danh mục sang slug thân thiện với URL: bỏ dấu, đổi đ/ß/ł/ø/æ/œ, lược từ dừng tiếng Anh, cắt theo ranh giới từ, tự đánh số chống trùng và xuất CSV/Markdown.",
+  "title": "Công cụ tạo slug URL hàng loạt, bỏ dấu và chuyển tự",
+  "summary": "Chuyển danh sách tiêu đề thành slug URL chuẩn SEO, bỏ dấu và chuyển tự đ/ß/ł/ø/æ/œ ngay trên trình duyệt.",
+  "description": "Chuyển hàng loạt tiêu đề sang slug an toàn cho URL: bỏ dấu, chuyển tự đ/ß/ł/ø/æ/œ, lược từ dừng tiếng Anh, loại bỏ trùng lặp và xuất CSV hoặc Markdown.",
   "keywords": "tao slug url hang loat chuyen tu tieng viet chong trung lap seo permalink csv markdown",
   "steps": [
     "Dán mỗi tiêu đề hoặc cụm từ trên một dòng (tối đa 500 KB) vào ô nhập liệu, hoặc dùng dữ liệu mẫu có sẵn.",

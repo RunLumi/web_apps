@@ -2,7 +2,7 @@
   "name": "Printable calendar PDF",
   "title": "Printable Calendar PDF Generator (Monthly & Yearly)",
   "summary": "Generate clean monthly or 12-page yearly printable calendar PDFs in A4 or US Letter.",
-  "description": "Create printable monthly or full-year PDF calendars with A4 or US Letter sizing, landscape or portrait orientation, Monday or Sunday week start, ISO week numbers, and ruled notes.",
+  "description": "Printable monthly or yearly PDF calendars: A4 or US Letter, landscape or portrait, Monday or Sunday start, ISO week numbers, ruled notes on monthly pages.",
   "keywords": "printable calendar pdf monthly yearly planner a4 us letter iso week schedule",
   "steps": [
     "Choose single-month or full-year (12 pages) layout, then pick the year and month.",

@@ -2,7 +2,7 @@
   "name": "Tạo lịch PDF in sẵn",
   "title": "Tạo lịch PDF in sẵn theo tháng hoặc cả năm (A4 / Letter)",
   "summary": "Xuất lịch PDF vector rõ nét cho 1 tháng hoặc trọn bộ 12 tháng trên khổ A4 hoặc US Letter.",
-  "description": "Tạo lịch PDF in sẵn theo tháng hoặc cả năm với khổ giấy A4 hoặc US Letter, hướng ngang hoặc dọc, tùy chọn ngày đầu tuần, số tuần ISO và dòng ghi chú.",
+  "description": "Tạo lịch PDF để in, theo tháng hoặc cả năm, A4 hoặc US Letter, ngang hoặc dọc, tuần từ Thứ Hai hoặc Chủ Nhật, số tuần ISO, dòng ghi chú (lịch tháng).",
   "keywords": "lịch pdf in sẵn lịch tháng lịch năm a4 letter số tuần iso kế hoạch",
   "steps": [
     "Chọn bố cục một tháng hoặc cả năm (12 trang), sau đó chọn năm và tháng cần in.",

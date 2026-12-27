@@ -2,7 +2,7 @@
   "name": "HTML Tag Stripper",
   "title": "Strip HTML tags, remove scripts and extract plain text",
   "summary": "Convert raw HTML markup into clean plain text by stripping tags, comments, scripts, and decoding HTML entities.",
-  "description": "Paste HTML code to remove markup tags, comments, script/style/SVG blocks, preserve readable line breaks and safe link URLs, and decode HTML entities locally in your browser.",
+  "description": "Paste HTML to strip tags, comments and script/style/SVG blocks, keep readable line breaks and safe links, and decode HTML entities locally in your browser.",
   "keywords": "strip html tags remove html markup html to plain text decode html entities clean text",
   "steps": [
     "Paste HTML markup up to 1,000,000 characters into the input box.",
