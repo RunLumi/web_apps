@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Why use rejection sampling instead of modulo (%) when mapping random bytes to a custom alphabet?",
-      "a": "A single random byte has 256 possible values. When an alphabet size does not evenly divide 256 (for example, Base62), taking byte % 62 maps 5 values each to the first 8 characters and only 4 values to the remaining 54 characters—creating modulo bias. Rejection sampling discards bytes greater than or equal to the largest multiple of the alphabet size below 256 (248 for Base62), ensuring every character has the exact same probability."
+      "a": "A single random byte has 256 possible values. When an alphabet size does not evenly divide 256 (for example, Base62), taking byte % 62 maps 5 values each to the first 8 characters and only 4 values to the remaining 54 characters—creating modulo bias. Rejection sampling discards bytes greater than or equal to the largest multiple of the alphabet size not exceeding 256 (248 for Base62), ensuring every character has the exact same probability."
     },
     {
       "q": "Why is Math.random() unsafe for API keys and session tokens?",
@@ -25,7 +25,7 @@
     }
   ],
   "ui": {
-    "privacyBanner": "100% local generation — keys are created in your browser using Web Crypto (crypto.getRandomValues), never sent to a server, and never saved to browser storage.",
+    "privacyBanner": "Keys are generated in your browser using Web Crypto (crypto.getRandomValues). The keys and your custom alphabet are never sent to a server or saved to browser storage.",
     "controlsHeading": "Configuration",
     "formatLabel": "Key format",
     "formatNanoid": "NanoID",

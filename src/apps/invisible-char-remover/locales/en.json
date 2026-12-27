@@ -1,8 +1,8 @@
 {
   "name": "Invisible Character & Zero-Width Space Remover",
-  "title": "Detect and remove zero-width spaces, BOM, NBSP, and hidden bidi Unicode characters",
-  "summary": "Reveal invisible Unicode traps like ZWSP, BOM, soft hyphens, non-breaking spaces, and Trojan Source bidi controls, then safely clean your text offline.",
-  "description": "Free client-side invisible character detector and sanitizer. Inspect revealed markers for zero-width spaces, BOM, NBSP, control codes, variation selectors, and Trojan Source bidi overrides while optionally preserving emoji ZWJ sequences.",
+  "title": "Remove zero-width spaces, BOM, NBSP & hidden bidi text",
+  "summary": "Reveal invisible Unicode traps like ZWSP, BOM, soft hyphens, non-breaking spaces, and Trojan Source bidi controls, then safely clean your text in your browser.",
+  "description": "Free browser tool to detect and remove zero-width spaces, BOM, NBSP and hidden bidi characters. See each one marked, clean your text and keep emoji intact.",
   "keywords": "invisible character detector zero-width space remover zwsp bom nbsp bidi trojan source unicode sanitizer hidden text",
   "steps": [
     "Paste text, code, JSON, or copy-pasted web content (up to 500 KB) into the input box, or load the built-in sample.",
@@ -48,7 +48,7 @@
     "tabCleaned": "Cleaned text",
     "tabRevealed": "Revealed markers",
     "bidiAlertStrong": "Security warning (Trojan Source): bidirectional override or isolate controls detected. These characters can reorder displayed code and hide logic from reviewers.",
-    "bidiAlertMark": "Warning: bidirectional directional marks (LRM/RLM) were detected in this text. Verify they are intentional.",
+    "bidiAlertMark": "Warning: bidirectional directional marks (LRM/RLM/ALM) were detected in this text. Verify they are intentional.",
     "bidiDetectedCount": "Bidi controls found:",
     "emptyPrompt": "Enter or paste text to detect invisible characters.",
     "cleanStatus": "No invisible or suspicious Unicode characters found.",

@@ -2,7 +2,7 @@
   "name": "So sánh kích thước lốp xe",
   "title": "So sánh đường kính lốp xe & sai số đồng hồ tốc độ",
   "summary": "So sánh hai thông số lốp xe, kiểm tra ngưỡng ±3%, xem chồng hình bánh xe theo tỉ lệ và bảng hiệu chuẩn tốc độ.",
-  "description": "So sánh lốp nguyên bản và lốp thay thế chi tiết: tính đường kính tổng thể, chiều cao thành lốp, chu vi, khoảng sáng gầm, số vòng quay/km hoặc dặm, hình vẽ đồng tâm và bảng sai số đồng hồ công-tơ-mét.",
+  "description": "So sánh lốp nguyên bản và lốp thay thế: đường kính tổng, chu vi, số vòng quay/km hoặc dặm và sai số đồng hồ tốc độ. Chạy ngay trên trình duyệt.",
   "keywords": "so sanh kich thuoc lop xe duong kinh lop sai so dong ho toc do cong to met 205/55R16 225/45R17 do mam len lop o to",
   "steps": [
     "Chọn hệ đơn vị mét (mm / km/h) hoặc Anh (in / mph) rồi chọn nhanh bộ thông số mẫu hoặc tự nhập kích cỡ lốp.",

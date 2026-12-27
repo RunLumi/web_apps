@@ -1,8 +1,8 @@
 {
   "name": "One-Rep Max (1RM) Calculator",
-  "title": "One-Rep Max (1RM) Calculator & Training Percentage Table (7 Formulas)",
+  "title": "1RM Calculator: One-Rep Max & Training Percentages",
   "summary": "Estimate your one-rep max across 7 established strength formulas (Epley, Brzycki, Lombardi, Mayhew, O'Conner, Wathan, Lander), check bodyweight ratio, apply barbell plate rounding, and build a 50%–100% training table with CSV export.",
-  "description": "Free browser-based 1RM calculator comparing Epley, Brzycki, Lombardi, Mayhew, O'Conner, Wathan, and Lander formulas. Supports kg/lb units, barbell plate rounding, bodyweight strength ratios, a full 50%–100% training percentage table, and CSV download.",
+  "description": "Free browser-based 1RM calculator: compare 7 one-rep max formulas in kg or lb, round to barbell plates and get a training percentage table.",
   "keywords": "one rep max calculator 1rm calculator epley brzycki lombardi mayhew oconner wathan lander training percentage table strength weightlifting powerlifting gym barbell rounding",
   "steps": [
     "Choose kg or lb, then enter the weight lifted and the number of completed repetitions (1–20) performed with clean form.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "What is the difference between the Epley and Brzycki formulas?",
-      "a": "Epley (w × (1 + r / 30)) uses a simple linear multiplier and tends to estimate slightly higher maxes at mid-to-high rep ranges, making it the default benchmark for general strength programs. Brzycki (w × 36 / (37 − r)) grows more sharply at higher reps and gives more conservative numbers under 10 reps—for example, 100 kg × 5 yields 116.7 kg with Epley versus 112.5 kg with Brzycki. Comparing both with the 7-formula average gives a balanced target."
+      "a": "Epley (w × (1 + r / 30)) uses a simple linear multiplier and estimates slightly higher maxes than Brzycki from 2 to 9 reps, the same at 10 and lower ones above 10; it is the default benchmark for general strength programs. Brzycki (w × 36 / (37 − r)) grows more sharply at higher reps and gives more conservative numbers under 10 reps—for example, 100 kg × 5 yields 116.7 kg with Epley versus 112.5 kg with Brzycki. Comparing both with the 7-formula average gives a balanced target."
     },
     {
       "q": "Why do 1RM estimates lose accuracy above 10 repetitions?",

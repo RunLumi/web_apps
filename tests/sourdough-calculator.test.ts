@@ -5,6 +5,7 @@ import {
   PRESETS,
   buildLevainSchedule,
   calculateSourdough,
+  formatBlendSum,
   formatRecipeSummary,
 } from '../src/apps/sourdough-calculator/sourdough.ts';
 
@@ -297,5 +298,35 @@ test('each bound named in the error messages is accepted and the next step past 
       assert.equal(res.ok, false, `${field} ${value}`);
       if (!res.ok) assert.equal(res.error, error);
     }
+  }
+});
+
+test('a blend within the sum tolerance never adds or removes flour the user did not ask for', () => {
+  for (const [breadFlourPct, wholeWheatPct] of [
+    [50, 49.995],
+    [50.005, 50],
+  ]) {
+    const res = calculateSourdough({
+      ...DEFAULT_INPUT,
+      loaves: 50,
+      totalFlourPerLoaf: 50000,
+      flourBlend: { breadFlourPct, wholeWheatPct, ryePct: 0 },
+    });
+    if (!res.ok) assert.fail(res.error);
+    const { flourMix, mainFlour } = res.value;
+    assert.equal(flourMix.ryeGrams, 0);
+    assertClose(flourMix.breadFlourGrams + flourMix.wholeWheatGrams, mainFlour);
+  }
+});
+
+test('a rejected blend sum is never printed as 100%', () => {
+  const fmt = (n: number, d = 1) => String(Number(n.toFixed(d)));
+  for (const wholeWheatPct of [49.96, 49.98, 50.02]) {
+    const res = calculateSourdough({
+      ...DEFAULT_INPUT,
+      flourBlend: { breadFlourPct: 50, wholeWheatPct, ryePct: 0 },
+    });
+    if (res.ok) assert.fail('expected blend_sum');
+    assert.notEqual(formatBlendSum(res.blendSum!, fmt), '100%');
   }
 });

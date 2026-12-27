@@ -92,8 +92,9 @@ export const TIRE_PRESETS: readonly TirePreset[] = [
   { id: 'suvOversize', original: '245/70R16', next: '265/70R17' },
 ];
 
+// After the size, a sidewall may also print C (commercial), XL and the load index with speed symbol.
 const TIRE_CODE_RE =
-  /^(?:P|LT|ST|C)?\s*(\d{3}(?:\.\d+)?)\s*\/\s*(\d{2,3}(?:\.\d+)?)\s*(?:Z|V|H|S|T|W|Y)?\s*[RDB-]\s*(\d{2}(?:\.\d+)?)$/i;
+  /^(?:P|LT|ST|C)?\s*(\d{3}(?:\.\d+)?)\s*\/\s*(\d{2,3}(?:\.\d+)?)\s*(?:Z|V|H|S|T|W|Y)?\s*[RDB-]\s*(\d{2}(?:\.\d+)?)(?:\s*C\b)?(?:\s+XL)?(?:\s+(?:\d{2,3}(?:\/\d{2,3})?\s*[HJ-NP-WY]|\(\d{2,3}(?:\/\d{2,3})?\s*[HJ-NP-WY]\)))?(?:\s+XL)?$/i;
 
 export function formatTireCode(spec: TireSpec): string {
   const width = formatNumber(spec.widthMm, 1);

@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type WeightUnit = 'kg' | 'lb';
 
 export type FormulaId =
@@ -273,7 +275,8 @@ export function calculateOneRm(input: OneRmInput): OneRmResult {
   }));
 
   const sumRaw = rawByFormula.reduce((acc, entry) => acc + entry.raw, 0);
-  const averageRaw = sumRaw / rawByFormula.length;
+  // One rep is the lifted weight itself; summing and dividing would drift by a few ulps.
+  const averageRaw = reps === 1 ? weight : sumRaw / rawByFormula.length;
   const averageRounded = plateStep > 0 ? roundToIncrement(averageRaw, plateStep) : averageRaw;
 
   const minRaw = Math.min(...rawByFormula.map((entry) => entry.raw));
@@ -357,9 +360,9 @@ export type OneRmCsvLabels = {
   bwSuffix: string;
 };
 
-function csvEscape(value: string | number): string {
+function csvEscape(value: string | number, delimiter: string): string {
   const str = String(value);
-  if (/[",\r\n]/.test(str)) {
+  if (str.includes(delimiter) || /["\r\n]/.test(str)) {
     return `"${str.replaceAll('"', '""')}"`;
   }
   return str;
@@ -371,64 +374,72 @@ function formatCsvNumber(value: number, plateStep: number): string {
   return rounded.toFixed(decimals);
 }
 
-export function oneRmToCsv(analysis: OneRmAnalysis, labels: OneRmCsvLabels): string {
+export function oneRmToCsv(
+  analysis: OneRmAnalysis,
+  labels: OneRmCsvLabels,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
   const lines: string[] = [];
+  const cell = (value: string | number) => csvEscape(value, layout.delimiter);
+  const num = (value: string) => value.replace('.', layout.decimal);
 
-  lines.push(csvEscape(labels.sectionFormulas));
+  lines.push(cell(labels.sectionFormulas));
   lines.push(
     [
-      csvEscape(labels.colFormula),
-      csvEscape(labels.colEquation),
-      csvEscape(`${labels.colEstimated1rm} (${labels.unitLabel})`),
-      csvEscape(labels.colBwRatio),
-    ].join(','),
+      cell(labels.colFormula),
+      cell(labels.colEquation),
+      cell(`${labels.colEstimated1rm} (${labels.unitLabel})`),
+      cell(labels.colBwRatio),
+    ].join(layout.delimiter),
   );
 
   for (const row of analysis.formulas) {
     lines.push(
       [
-        csvEscape(labels.formulaNames[row.id]),
-        csvEscape(row.equation),
-        csvEscape(formatCsvNumber(row.rounded, analysis.plateStep)),
-        csvEscape(
-          row.bwRatio !== null ? `${row.bwRatio.toFixed(2)}${labels.bwSuffix}` : labels.notApplicable,
+        cell(labels.formulaNames[row.id]),
+        cell(row.equation),
+        cell(num(formatCsvNumber(row.rounded, analysis.plateStep))),
+        cell(
+          row.bwRatio !== null
+            ? `${num(row.bwRatio.toFixed(2))}${labels.bwSuffix}`
+            : labels.notApplicable,
         ),
-      ].join(','),
+      ].join(layout.delimiter),
     );
   }
 
   lines.push(
     [
-      csvEscape(labels.averageLabel),
-      csvEscape('—'),
-      csvEscape(formatCsvNumber(analysis.averageRounded, analysis.plateStep)),
-      csvEscape(
+      cell(labels.averageLabel),
+      cell('—'),
+      cell(num(formatCsvNumber(analysis.averageRounded, analysis.plateStep))),
+      cell(
         analysis.averageBwRatio !== null
-          ? `${analysis.averageBwRatio.toFixed(2)}${labels.bwSuffix}`
+          ? `${num(analysis.averageBwRatio.toFixed(2))}${labels.bwSuffix}`
           : labels.notApplicable,
       ),
-    ].join(','),
+    ].join(layout.delimiter),
   );
 
   lines.push('');
-  lines.push(csvEscape(labels.sectionPercentages));
+  lines.push(cell(labels.sectionPercentages));
   lines.push(
     [
-      csvEscape(labels.colPercent),
-      csvEscape(`${labels.colWeight} (${labels.unitLabel})`),
-      csvEscape(labels.colTypicalReps),
-      csvEscape(labels.colGoal),
-    ].join(','),
+      cell(labels.colPercent),
+      cell(`${labels.colWeight} (${labels.unitLabel})`),
+      cell(labels.colTypicalReps),
+      cell(labels.colGoal),
+    ].join(layout.delimiter),
   );
 
   for (const row of analysis.percentageTable) {
     lines.push(
       [
-        csvEscape(`${row.pct}%`),
-        csvEscape(formatCsvNumber(row.roundedWeight, analysis.plateStep)),
-        csvEscape(row.typicalReps),
-        csvEscape(labels.goalNames[row.goal]),
-      ].join(','),
+        cell(`${row.pct}%`),
+        cell(num(formatCsvNumber(row.roundedWeight, analysis.plateStep))),
+        cell(row.typicalReps),
+        cell(labels.goalNames[row.goal]),
+      ].join(layout.delimiter),
     );
   }
 

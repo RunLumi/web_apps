@@ -2,12 +2,12 @@
   "name": "Tire size calculator",
   "title": "Tire size diameter & speedometer error comparator",
   "summary": "Compare two metric tire sizes, check the ±3% diameter rule, preview scaled wheel profiles and inspect speedometer calibration.",
-  "description": "Compare original and replacement tire sizes side by side. Calculate overall diameter, sidewall height, circumference, ground clearance, revs per km/mile, scaled concentric wheel overlay and speedometer error table.",
+  "description": "Compare original and replacement tire sizes: overall diameter, circumference, revs per km or mile and speedometer error. Runs in your browser.",
   "keywords": "tire size calculator tyre diameter speedometer error comparator 205/55R16 225/45R17 plus one sizing wheel rim clearance revs per mile",
   "steps": [
     "Choose metric (mm / km/h) or imperial (in / mph) units and pick a quick tire preset or enter your own sizes.",
     "Edit the tire code string (such as 205/55R16) or adjust width, aspect ratio and rim diameter directly for Original and New tires.",
-    "Check the ±3% fitment guideline badge, scaled concentric wheel overlay, dimension comparison table and speedometer calibration chart."
+    "Check the ±3% fitment guideline badge, scaled concentric wheel overlay, dimension comparison table and speedometer calibration table."
   ],
   "example": "Upgrading from 205/55R16 (631.9 mm / 24.88 in diameter) to 225/45R17 (634.3 mm / 24.97 in) changes overall diameter by +2.4 mm (+0.38%), well within the ±3% guideline. Ground clearance rises by +1.2 mm, and when the speedometer reads 60 your actual speed is 60.2 (km/h or mph).",
   "faqs": [

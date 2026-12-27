@@ -315,3 +315,33 @@ test('compareTires propagates invalid side metadata and formatting helpers clean
   assert.equal(formatSigned(-11.5, 1), '-11.5');
   assert.equal(formatSigned(Number.POSITIVE_INFINITY, 1), '—');
 });
+
+
+test('parseTireString accepts the load index, speed symbol, C and XL printed on the sidewall', () => {
+  const cases = [
+    ['205/55R16 91V', '205/55R16'],
+    ['225/45 ZR17 94W XL', '225/45R17'],
+    ['225/45R17 XL', '225/45R17'],
+    ['LT275/70R18 125/122S', '275/70R18'],
+    ['195/70R15C', '195/70R15'],
+    ['195/70 R15C 104/102R', '195/70R15'],
+    ['P215/65R15 95H XL', '215/65R15'],
+    ['205/55ZR16 (96W)', '205/55R16'],
+  ] as const;
+  for (const [raw, code] of cases) {
+    const res = computeTireMetrics(raw);
+    if (!res.ok) assert.fail(`${raw}: ${res.error}`);
+    assert.equal(res.value.code, code, raw);
+  }
+
+  for (const raw of [
+    '205/55R16 abc',
+    '205/55R1691V',
+    '205/55R16 91',
+    '205/55R165',
+    '205/55R16 (96W',
+    '205/55R16 96W)',
+  ]) {
+    assert.equal(parseTireString(raw).ok, false, raw);
+  }
+});

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { calculateSourdough, DEFAULT_INPUT } from '../src/apps/sourdough-calculator/sourdough.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'nl', 'ko', 'zh-hans', 'zh-hant'] as const;
 const dir = new URL('../src/apps/sourdough-calculator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -60,7 +60,7 @@ test('no translated leaf is left in English', () => {
 
 test('no pack makes an upload or offline claim', () => {
   const claim =
-    /offline|upload|sin conexión|ngoại tuyến|tải lên|hochlad|hochgeladen|オフライン|アップロード/i;
+    /offline|upload|sin conexión|ngoại tuyến|tải lên|hochlad|hochgeladen|オフライン|アップロード|geüpload|uploaden|오프라인|업로드|离线|離線|上传|上傳/i;
   for (const [id, pack] of packs)
     for (const [key, text] of leaves(pack)) assert.doesNotMatch(text, claim, `${id} ${key}`);
 });
