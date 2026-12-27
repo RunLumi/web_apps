@@ -1,0 +1,77 @@
+{
+  "name": "API-Schlüssel- und NanoID-Generator",
+  "title": "NanoID- und kryptografischer API-Schlüssel-Generator",
+  "summary": "Erzeugen Sie lokal mit dem CSPRNG von Web Crypto unverzerrte NanoIDs, API-Schlüssel mit Präfix sowie Geheimnisse in Hex, Base64URL oder eigenem Alphabet.",
+  "description": "NanoIDs, API-Schlüssel mit Präfix, Hex- und Base64URL-Tokens, IDs mit eigenem Alphabet: im Browser per Web Crypto, mit Entropie und Kollisionsrisiko.",
+  "keywords": "api schlüssel generator, api key generator, nanoid generator, kryptografisch sicherer zufallstoken, base64url generator, base62 api schlüssel, hex secret generator, web crypto csprng, entropie rechner bits, id mit eigenem alphabet",
+  "steps": [
+    "Wählen Sie einen Format-Tab: NanoID, API-Schlüssel (mit optionalem Präfix und wählbarer Kodierung), Hex, Base64URL oder eigenes Alphabet.",
+    "Passen Sie die Länge des Geheimnisses oder die Byte-Größe, die Stapelgröße (1–50) und bei Bedarf das Präfix oder den Zeichensatz an die Anforderungen Ihres Systems an.",
+    "Prüfen Sie die Entropie in Bit, die Alphabetgröße und die 1-%-Kollisionsschwelle. Kopieren Sie dann den Stapel, laden Sie eine .txt-Datei herunter oder erzeugen Sie neue Schlüssel."
+  ],
+  "example": "Eine NanoID in der Standardlänge von 21 Zeichen nutzt das URL-sichere Alphabet mit 64 Zeichen (_-0-9a-zA-Z) und liefert genau 21 × log₂(64) = 126 Bit Entropie (~1.30 × 10^18 Schlüssel bis zu einer Kollisionswahrscheinlichkeit von 1 %). Ein Base64URL-Token aus 32 Byte kodiert 32 × 8 = 256 Bit Zufall in 43 Zeichen ohne Padding (~4.81 × 10^37 Schlüssel bis zu einer Kollisionswahrscheinlichkeit von 1 %).",
+  "faqs": [
+    {
+      "q": "Warum Rejection Sampling statt Modulo (%), wenn Zufallsbytes auf ein eigenes Alphabet abgebildet werden?",
+      "a": "Ein einzelnes Zufallsbyte hat 256 mögliche Werte. Wenn die Alphabetgröße kein Teiler von 256 ist (zum Beispiel bei Base62), ordnet byte % 62 den ersten 8 Zeichen jeweils 5 Werte zu und den übrigen 54 Zeichen nur 4 Werte. So entsteht eine Modulo-Verzerrung. Rejection Sampling verwirft alle Bytes, die größer oder gleich dem größten Vielfachen der Alphabetgröße unterhalb von 256 sind (248 bei Base62). Dadurch hat jedes Zeichen exakt dieselbe Wahrscheinlichkeit."
+    },
+    {
+      "q": "Warum ist Math.random() für API-Schlüssel und Sitzungstoken unsicher?",
+      "a": "Math.random() ist ein nicht kryptografischer Pseudozufallszahlengenerator (PRNG), der für Geschwindigkeit und Simulationen ausgelegt ist, nicht für Sicherheit. Sein interner Zustand lässt sich oft aus wenigen Ausgaben rekonstruieren, sodass Angreifer künftige Schlüssel vorhersagen können. Dieses Tool verwendet crypto.getRandomValues() (einen vom Betriebssystem mit einem Startwert versorgten CSPRNG), daher ist jedes erzeugte Byte unvorhersehbar."
+    },
+    {
+      "q": "Was sind bewährte Vorgehensweisen für API-Schlüssel-Präfixe wie sk_live_?",
+      "a": "Kurze, strukturierte Präfixe (zum Beispiel sk_live_, sk_test_ oder pk_live_) machen Schlüssel in Protokollen leicht erkennbar, sorgen für eine Trennung der Umgebungen und helfen Secret-Scanning-Tools, geleakte Zugangsdaten schnell zu finden. Präfixe sind öffentliche Metadaten und tragen keine Entropie bei. Kombinieren Sie sie deshalb immer mit einem Geheimnis mit hoher Entropie (üblicherweise 24–32 Zufallsbytes bzw. 192–256 Bit) und vermeiden Sie Leerraum und Steuerzeichen."
+    }
+  ],
+  "ui": {
+    "privacyBanner": "100 % lokale Erzeugung – Schlüssel werden mit Web Crypto (crypto.getRandomValues) in Ihrem Browser erstellt, niemals an einen Server gesendet und niemals im Browserspeicher abgelegt.",
+    "controlsHeading": "Einstellungen",
+    "formatLabel": "Schlüsselformat",
+    "formatNanoid": "NanoID",
+    "formatApiKey": "API-Schlüssel",
+    "formatHex": "Hex",
+    "formatBase64url": "Base64URL",
+    "formatCustom": "Eigenes",
+    "encodingLabel": "Kodierung",
+    "encodingBase64url": "Base64URL (ohne Padding)",
+    "encodingBase62": "Base62 (alphanumerisch)",
+    "encodingHex": "Hex (Kleinbuchstaben)",
+    "lengthLabel": "Länge (Zeichen)",
+    "lengthHint": "Geben Sie eine ganze Zahl von {min} bis {max} ein.",
+    "bytesLabel": "Zufallsbytes",
+    "bytesHint": "Geben Sie eine ganze Zahl von {min} bis {max} ein. 32 Byte = 256 Bit.",
+    "countLabel": "Stapelgröße",
+    "countHint": "Pro Stapel {min} bis {max} Schlüssel erzeugen.",
+    "prefixLabel": "Präfix (optional)",
+    "prefixPlaceholder": "z. B. sk_live_",
+    "prefixHint": "Bis zu {max} Zeichen ohne Leerraum. Präfixe verbessern die Lesbarkeit, erhöhen aber nicht die Entropie.",
+    "clearPrefix": "Präfix löschen",
+    "customAlphabetLabel": "Eigenes Alphabet",
+    "customAlphabetPlaceholder": "2–256 verschiedene Zeichen eingeben",
+    "customAlphabetHint": "Doppelte Zeichen werden vor der Zufallsauswahl automatisch entfernt.",
+    "dedupedNotice": "Entfernte doppelte Zeichen: {removed}; aktive Alphabetgröße: {size}.",
+    "regenerate": "Neu erzeugen",
+    "outputHeading": "Erzeugte Schlüssel",
+    "generatingPlaceholder": "Sichere Schlüssel werden in Ihrem Browser erzeugt …",
+    "entropyLabel": "Entropie in Bit",
+    "alphabetSizeLabel": "Alphabetgröße",
+    "secretLengthLabel": "Länge des Geheimnisses",
+    "collisionLabel": "1-%-Kollisionsschwelle",
+    "collisionNote": "Schätzung nach dem Geburtstagsparadoxon: ~{value} erzeugte Schlüssel, bevor die Wahrscheinlichkeit für irgendeine Kollision 1 % erreicht.",
+    "bitsUnit": "Bit",
+    "charsUnit": "Zeichen",
+    "bytesUnit": "Byte",
+    "keysGenerated": "Fertige Schlüssel: {count}",
+    "downloadFilename": "api-keys.txt",
+    "errorInvalidFormat": "Bitte wählen Sie ein gültiges Schlüsselformat.",
+    "errorInvalidEncoding": "Bitte wählen Sie eine gültige Kodierung für den API-Schlüssel.",
+    "errorInvalidLength": "Die Länge muss eine ganze Zahl zwischen {min} und {max} sein.",
+    "errorInvalidBytes": "Die Byte-Größe muss eine ganze Zahl zwischen {min} und {max} sein.",
+    "errorInvalidCount": "Die Stapelgröße muss eine ganze Zahl zwischen {min} und {max} sein.",
+    "errorInvalidPrefix": "Das Präfix darf höchstens {max} Zeichen lang sein und keine Leerzeichen oder Steuerzeichen enthalten.",
+    "errorInvalidAlphabet": "Das eigene Alphabet muss zwischen {min} und {max} verschiedene Zeichen enthalten.",
+    "errorRngUnavailable": "Web Crypto (crypto.getRandomValues) ist in diesem Browserkontext nicht verfügbar.",
+    "errorRngFailed": "Vom kryptografischen Generator konnten keine unverzerrten Zufallsbytes bezogen werden. Bitte versuchen Sie es erneut."
+  }
+}

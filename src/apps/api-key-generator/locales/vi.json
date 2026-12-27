@@ -2,7 +2,7 @@
   "name": "Tạo API Key & NanoID",
   "title": "Trình Tạo NanoID & API Key Mật Mã Ngẫu Nhiên — Chạy Cục Bộ",
   "summary": "Tạo mã NanoID, API key có tiền tố, Hex, Base64URL và chuỗi ký tự tùy chỉnh không thiên lệch ngay trên trình duyệt bằng Web Crypto CSPRNG.",
-  "description": "Công cụ tạo khóa mật mã miễn phí chạy hoàn toàn offline. Tạo NanoID, API key kèm tiền tố (Base64URL, Base62, Hex), token Hex/Base64URL thô và mã theo bảng chữ cái tùy chỉnh kèm số bit entropy và ngưỡng va chạm 1% bằng Web Crypto.",
+  "description": "Tạo NanoID, API key có tiền tố, token Hex/Base64URL và ID theo bảng chữ cái riêng ngay trong trình duyệt bằng Web Crypto, kèm entropy và xác suất va chạm.",
   "keywords": "tạo api key, tạo nanoid, mã ngẫu nhiên bảo mật, tạo token base64url, api key base62, tạo secret hex, web crypto csprng, tính entropy, bảng chữ cái tùy chỉnh",
   "steps": [
     "Chọn tab định dạng mong muốn: NanoID, API Key (có thể gắn tiền tố và chọn kiểu mã hóa), Hex, Base64URL hoặc Tùy chỉnh.",

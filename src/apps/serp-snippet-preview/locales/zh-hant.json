@@ -1,0 +1,74 @@
+{
+  "name": "Google 搜尋結果摘要預覽",
+  "title": "Google 搜尋結果預覽工具：標題標籤與 meta 描述像素寬度",
+  "summary": "估算標題標籤和 meta 描述的像素寬度，預覽電腦版與行動版的 Google 搜尋結果摘要，並複製跳脫處理後的 HTML 標籤。",
+  "description": "預覽標題標籤、網址和 meta 描述在電腦版與行動版 Google 搜尋結果中的呈現方式，查看以 Arial 估算的像素寬度、截斷位置與 HTML meta 標籤。",
+  "keywords": "google 搜尋結果預覽 SERP 模擬器 標題標籤長度 像素寬度 meta 描述字數檢查 摘要預覽 SEO 工具 580px 920px 手機 電腦",
+  "steps": [
+    "輸入網頁標題、網址和 meta 描述；也可以加上發布日期或焦點關鍵字，讓預覽更接近真實的搜尋結果摘要。",
+    "在電腦版（標題 580 px、描述 920 px）和行動版（標題 580 px、描述 680 px）之間切換，並切換淺色或深色模式，找出被截斷的地方。",
+    "調整用字，直到兩個像素量表都落在安全範圍，再複製跳脫處理後的 HTML 標題標籤、meta 描述和 canonical 標籤。"
+  ],
+  "example": "範例標題「Free Image Compressor Online — Shrink PNG & JPG | Lumi」共 54 個字元，寬度為 540 px（占這裡採用的 580 px 預算的 93%），不會被截斷。它的描述有 132 個字元，寬度為 847 px（占電腦版上限 920 px 的 92%）；在行動版（680 px）上，則會在單字邊界截斷為 652 px，結尾顯示為「compare …」。",
+  "faqs": [
+    {
+      "q": "撰寫 SEO 標題時，為什麼像素寬度比字元數更重要？",
+      "a": "Google 以比例字型（例如標題 20 px、摘要 14 px 的 Arial）呈現搜尋結果，而不是等寬字元。10 個大寫字母「W」占 189 px，10 個小寫字母「i」卻只占 44 px，因此兩個同樣是 55 個字元的標題，在 580 px 的截斷線上表現可能大不相同。"
+    },
+    {
+      "q": "為什麼 Google 有時會改寫我的標題標籤或 meta 描述？",
+      "a": "即使標籤沒有超過像素上限，如果文字看起來過度重複、不符合使用者的搜尋意圖、一再套用制式的品牌用語，或和網頁的 H1 主標題差異很大，Google 仍可能改寫標題，或改用網頁中的文字作為摘要。"
+    },
+    {
+      "q": "中日韓字元和全形字元會如何影響搜尋結果的像素上限？",
+      "a": "中文、日文、韓文字元和全形標點大約占一個完整的字身寬度（在 20 px 的標題中約 20 px，在 14 px 的摘要中約 14 px），大約是一般拉丁字母的兩倍寬。因此，30 個字元的中日韓文標題就可能達到這裡採用的 580 px 上限。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "摘要內容",
+    "titleLabel": "標題標籤",
+    "titlePlaceholder": "輸入 SEO 標題標籤…",
+    "urlLabel": "網頁網址",
+    "urlPlaceholder": "https://example.com/category/page",
+    "descriptionLabel": "meta 描述",
+    "descriptionPlaceholder": "寫一段能吸引點擊的精簡摘要…",
+    "dateLabel": "發布日期（選填）",
+    "datePlaceholder": "例如 2026年4月19日",
+    "dateHint": "顯示在摘要前方，並從描述的像素預算中扣除。",
+    "keywordLabel": "焦點關鍵字（選填）",
+    "keywordPlaceholder": "例如 圖片壓縮",
+    "keywordHint": "相符的字詞會在預覽描述中以粗體顯示。",
+    "loadSample": "使用範例",
+    "clearAll": "清除",
+    "previewHeading": "Google 搜尋結果預覽",
+    "deviceGroupLabel": "預覽裝置",
+    "deviceDesktop": "電腦版",
+    "deviceMobile": "行動版",
+    "themeGroupLabel": "預覽背景",
+    "themeLight": "淺色",
+    "themeDark": "深色",
+    "titleBudgetLabel": "標題寬度",
+    "descriptionBudgetLabel": "描述寬度",
+    "desktopLimitNote": "電腦版上限",
+    "mobileLimitNote": "行動版上限",
+    "charsUnit": "個字元",
+    "pxUnit": "px",
+    "targetRangeLabel": "目標範圍",
+    "dateDeductionLabel": "日期前綴",
+    "statusEmpty": "未填寫",
+    "statusShort": "偏短",
+    "statusGood": "長度適中",
+    "statusOver": "已截斷",
+    "truncatedWarningTitle": "標題超過像素上限，在預覽中已被截斷。",
+    "truncatedWarningDesc": "描述超過像素上限，在預覽中已被截斷。",
+    "emptyTitlePreview": "網頁標題會顯示在這裡",
+    "emptyDescPreview": "meta 描述摘要會顯示在這裡。請清楚寫出能帶來的好處，並自然地使用關鍵字。",
+    "emptyUrlPreview": "example.com › 你的網頁",
+    "menuAriaLabel": "搜尋結果選項",
+    "exportHeading": "HTML meta 標籤",
+    "copyHtml": "複製 HTML 標籤",
+    "errUrlInvalid": "請輸入有效的 http(s) 網址（例如 https://runlumi.app/webapps/image-compressor）。",
+    "errTitleTooLong": "標題超過允許的長度上限，超出的部分已截掉。",
+    "errDescriptionTooLong": "描述超過允許的長度上限，超出的部分已截掉。"
+  }
+}

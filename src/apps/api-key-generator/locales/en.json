@@ -1,8 +1,8 @@
 {
   "name": "API Key & NanoID Generator",
-  "title": "NanoID & Random Cryptographic API Key Generator — Local CSPRNG",
+  "title": "NanoID & Cryptographic API Key Generator",
   "summary": "Generate unbiased NanoIDs, prefixed API keys, Hex, Base64URL, and custom-alphabet secrets locally using Web Crypto CSPRNG.",
-  "description": "Free offline cryptographic key generator for developers. Create NanoIDs, prefixed API keys (Base64URL, Base62, Hex), raw Hex/Base64URL tokens, and custom-alphabet IDs with exact entropy bits and birthday-bound collision estimates—all inside your browser via Web Crypto.",
+  "description": "Generate NanoIDs, prefixed API keys, hex and Base64URL tokens, or custom-alphabet IDs in your browser with Web Crypto. Shows entropy and collision odds.",
   "keywords": "api key generator, nanoid generator, cryptographic random token, base64url generator, base62 api key, hex secret generator, web crypto csprng, entropy bits calculator, custom alphabet id",
   "steps": [
     "Choose a format tab: NanoID, API Key (with optional prefix and encoding), Hex, Base64URL, or Custom alphabet.",

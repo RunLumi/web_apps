@@ -1,8 +1,8 @@
 {
   "name": "Kleurconverter voor HEX / RGB / HSL / OKLCH",
-  "title": "Kleurconverter voor HEX, RGB, HSL, OKLCH en CMYK met WCAG-contrast",
+  "title": "Kleurconverter: HEX, RGB, HSL, OKLCH en WCAG-contrast",
   "summary": "Zet kleuren om tussen HEX, RGB, HSL, HSV, OKLCH en CMYK, met alfakanaal, gamutwaarschuwingen, lichtere en donkere tinten en WCAG-contrastlabels.",
-  "description": "Leest HEX (#rgb, #rgba, #rrggbb, #rrggbbaa), rgb(), hsl(), hsv(), oklch() en CSS-kleurnamen. Bekijk live kleurvlakken, controleer hoe kleuren buiten het sRGB-gamut worden omgezet, toets het WCAG 2.1-contrast met wit en zwart en kopieer de opgemaakte waarden.",
+  "description": "Zet HEX, RGB, HSL, HSV, OKLCH en CSS-kleurnamen om, toets het WCAG 2.1-contrast met wit en zwart en kopieer opgemaakte waarden in je browser.",
   "keywords": "kleurconverter kleurcode omzetten hex rgb hsl hsv oklch cmyk wcag contrastverhouding alfa rrggbbaa css kleurnamen tinten",
   "steps": [
     "Typ of plak een kleurwaarde (HEX, RGB, HSL, HSV, OKLCH of een CSS-kleurnaam), kies een kleur visueel of kies een van de snelle voorinstellingen.",
