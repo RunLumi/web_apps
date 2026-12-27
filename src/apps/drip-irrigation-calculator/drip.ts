@@ -234,6 +234,28 @@ export function convertDripInputUnits(input: DripInput, nextUnits: UnitSystem): 
   };
 }
 
+/** Largest value accepted for the field an error names, in the selected units. */
+export function errorLimit(error: DripValidationError, units: UnitSystem): number | null {
+  const imperial = units === 'imperial';
+  switch (error) {
+    case 'invalidFlowRate':
+      return imperial ? MAX_FLOW_RATE_GPH : MAX_FLOW_RATE_LH;
+    case 'invalidTargetAmount':
+      return imperial ? MAX_VOLUME_GAL : MAX_VOLUME_L;
+    case 'invalidArea':
+      return imperial ? MAX_AREA_SQFT : MAX_AREA_SQM;
+    case 'invalidMaxFlowLimit':
+      return imperial ? MAX_FLOW_LIMIT_GPH : MAX_FLOW_LIMIT_LH;
+    default:
+      return null;
+  }
+}
+
+/** A solved runtime can exceed a day; the fixed-runtime input is already capped at one. */
+export function runsPastOneDay(runtimeMinutes: number): boolean {
+  return runtimeMinutes > MAX_RUNTIME_MINUTES + 1e-9;
+}
+
 export function formatDurationHhMm(minutes: number): string {
   const totalMinutes = Math.max(0, Math.round(minutes));
   const hours = Math.floor(totalMinutes / 60);

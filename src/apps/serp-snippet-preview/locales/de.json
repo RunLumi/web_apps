@@ -1,0 +1,74 @@
+{
+  "name": "Google-SERP-Snippet-Vorschau",
+  "title": "SERP-Snippet-Generator: Title und Meta-Description prüfen",
+  "summary": "Pixelbreite von Title und Meta-Description schätzen, Google-Snippets für Desktop und Mobil ansehen und maskierte HTML-Tags kopieren.",
+  "description": "Snippet-Vorschau für Google: Title, URL und Meta-Description für Desktop und Mobil, mit geschätzter Pixelbreite, Kürzung und HTML-Meta-Tags.",
+  "keywords": "serp snippet generator google snippet vorschau title tag länge pixel meta description länge prüfen seo tool 580px 920px mobil desktop",
+  "steps": [
+    "Seitentitel, URL und Meta-Description eingeben; optional ein Veröffentlichungsdatum oder Fokus-Keyword ergänzen, um ein echtes Suchergebnis nachzubilden.",
+    "Zwischen Desktop (580 px Titel, 920 px Beschreibung) und Mobil (580 px Titel, 680 px Beschreibung) sowie hellem und dunklem Modus wechseln, um Kürzungen zu erkennen.",
+    "Formulierungen anpassen, bis beide Pixelanzeigen im sicheren Bereich liegen, und dann die maskierten HTML-Tags für Titel, Meta-Description und Canonical kopieren."
+  ],
+  "example": "Der Beispieltitel „Free Image Compressor Online — Shrink PNG & JPG | Lumi“ ist 54 Zeichen lang und misst 540 px (93 % des hier verwendeten Budgets von 580 px), er passt also ohne Kürzung. Die Beschreibung mit 132 Zeichen misst 847 px (92 % der Desktop-Grenze von 920 px); mobil (680 px) wird sie an einer Wortgrenze auf 652 px gekürzt und endet auf „compare …“.",
+  "faqs": [
+    {
+      "q": "Warum zählt bei SEO-Titeln die Pixelbreite mehr als die Zeichenzahl?",
+      "a": "Google stellt Suchergebnisse in Proportionalschriften dar (etwa Arial mit 20 px für Titel und 14 px für Snippets), nicht in Festbreitenschrift. Zehn große „W“ belegen 189 px, zehn kleine „i“ nur 44 px. Zwei Titel mit je 55 Zeichen können sich an der Kürzungsgrenze von 580 px daher sehr unterschiedlich verhalten."
+    },
+    {
+      "q": "Warum schreibt Google manchmal meinen Title oder meine Meta-Description um?",
+      "a": "Auch wenn deine Tags innerhalb der Pixelgrenzen liegen, kann Google den Titel umschreiben oder einen Textausschnitt der Seite verwenden, wenn der Text stark repetitiv wirkt, die Suchintention verfehlt, Markenfloskeln wiederholt oder deutlich von der H1-Überschrift der Seite abweicht."
+    },
+    {
+      "q": "Wie wirken sich CJK- und Vollbreitenzeichen auf die Pixelgrenzen aus?",
+      "a": "Chinesische, japanische und koreanische Zeichen sowie vollbreite Satzzeichen belegen etwa ein ganzes Geviert (rund 20 px bei 20-px-Titeln und 14 px bei 14-px-Snippets), ungefähr doppelt so viel wie durchschnittliche lateinische Buchstaben. Deshalb kann schon ein CJK-Titel mit 30 Zeichen die hier verwendete Grenze von 580 px erreichen."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Snippet-Eingaben",
+    "titleLabel": "Title-Tag",
+    "titlePlaceholder": "SEO-Title-Tag eingeben…",
+    "urlLabel": "Seiten-URL",
+    "urlPlaceholder": "https://example.com/kategorie/seite",
+    "descriptionLabel": "Meta-Description",
+    "descriptionPlaceholder": "Kurze Zusammenfassung schreiben, die zum Klicken einlädt…",
+    "dateLabel": "Veröffentlichungsdatum (optional)",
+    "datePlaceholder": "z. B. 19.04.2026",
+    "dateHint": "Steht vor dem Snippet und wird vom Pixelbudget der Beschreibung abgezogen.",
+    "keywordLabel": "Fokus-Keyword (optional)",
+    "keywordPlaceholder": "z. B. Bilder komprimieren",
+    "keywordHint": "Passende Begriffe werden in der Vorschaubeschreibung fett hervorgehoben.",
+    "loadSample": "Beispiel laden",
+    "clearAll": "Leeren",
+    "previewHeading": "Google-SERP-Vorschau",
+    "deviceGroupLabel": "Vorschaugerät",
+    "deviceDesktop": "Desktop",
+    "deviceMobile": "Mobil",
+    "themeGroupLabel": "Vorschauhintergrund",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "titleBudgetLabel": "Titelbreite",
+    "descriptionBudgetLabel": "Beschreibungsbreite",
+    "desktopLimitNote": "Desktop-Grenze",
+    "mobileLimitNote": "Mobil-Grenze",
+    "charsUnit": "Zeichen",
+    "pxUnit": "px",
+    "targetRangeLabel": "Zielbereich",
+    "dateDeductionLabel": "Datumspräfix",
+    "statusEmpty": "Leer",
+    "statusShort": "Kurz",
+    "statusGood": "Passt gut",
+    "statusOver": "Gekürzt",
+    "truncatedWarningTitle": "Der Titel überschreitet die Pixelgrenze und wird in der Vorschau gekürzt.",
+    "truncatedWarningDesc": "Die Beschreibung überschreitet die Pixelgrenze und wird in der Vorschau gekürzt.",
+    "emptyTitlePreview": "Hier erscheint dein Seitentitel",
+    "emptyDescPreview": "Hier erscheint dein Meta-Description-Snippet. Nenne einen klaren Nutzen und verwende Keywords natürlich.",
+    "emptyUrlPreview": "example.com › deine-seite",
+    "menuAriaLabel": "Ergebnisoptionen",
+    "exportHeading": "HTML-Meta-Tags",
+    "copyHtml": "HTML-Tags kopieren",
+    "errUrlInvalid": "Gib eine gültige http(s)-URL ein (zum Beispiel https://runlumi.app/webapps/image-compressor).",
+    "errTitleTooLong": "Der Titel hat die maximale Länge überschritten und wurde abgeschnitten.",
+    "errDescriptionTooLong": "Die Beschreibung hat die maximale Länge überschritten und wurde abgeschnitten."
+  }
+}

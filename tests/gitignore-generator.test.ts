@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   DEFAULT_SELECTION,
@@ -271,5 +272,40 @@ describe('gitignore-generator custom pattern semantics', () => {
     });
     assert.equal(plain.duplicateRemovedCount, 2);
     assert.equal(plain.content.split('\n').filter((line) => line === '*.tmp').length, 1);
+  });
+});
+
+describe('gitignore-generator custom blank lines', () => {
+  const custom = (customRules: string) => generateGitignore({ selectedIds: [], customRules }).content;
+
+  it('keeps one blank line between custom groups', () => {
+    assert.equal(custom('# a\nfoo\n\n\n# b\nbar'), '# === Custom ===\n# a\nfoo\n\n# b\nbar\n');
+  });
+
+  it('drops leading and trailing blank lines, including ones left by deduplication', () => {
+    assert.equal(custom('\n\nfoo\n\nfoo\n\n'), '# === Custom ===\nfoo\n');
+  });
+
+  it('writes nothing for blank lines only', () => {
+    assert.equal(custom('\n \n\n'), '');
+  });
+});
+
+describe('gitignore-generator picker accessibility', () => {
+  const app = fs.readFileSync(
+    new URL('../src/apps/gitignore-generator/App.tsx', import.meta.url),
+    'utf8',
+  );
+
+  it('names each button group and keeps the no-match status mounted', () => {
+    assert.equal(app.match(/role="group"/g)?.length, 2);
+    assert.match(
+      app,
+      /role="status"\s*style=\{groupedTemplates\.length === 0 \? undefined : emptyLiveRegionStyle\}\s*>\s*\{groupedTemplates\.length === 0 \? ui\.noSearchMatches/,
+    );
+  });
+
+  it('lets the keyboard reach the scrollable preview', () => {
+    assert.match(app, /tabIndex=\{0\}\s*role="region"\s*aria-label=\{ui\.previewLabel\}/);
   });
 });

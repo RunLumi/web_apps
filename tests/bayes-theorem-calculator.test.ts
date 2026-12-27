@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   BAYES_PRESETS,
+  buildSummary,
   DEFAULT_FALSE_POSITIVE_PERCENT,
   DEFAULT_POPULATION,
   DEFAULT_PRIOR_PERCENT,
@@ -280,4 +281,50 @@ test('validation rejects empty, non-numeric, out-of-range, and invalid populatio
     assert.equal(directInvalid.field, 'prior');
     assert.equal(directInvalid.error, 'out_of_range_probability');
   }
+});
+
+function compute(prior: number, sensitivity: number, falsePositiveRate: number) {
+  const res = calculateBayes({ prior, sensitivity, falsePositiveRate, population: 10000 });
+  if (!res.ok) assert.fail(res.error);
+  return res.value;
+}
+
+test('values that are not 0 or 1 are never printed as 0% or 100%', () => {
+  const rare = compute(0.000001, 0.99, 0.05);
+  assert.equal(formatPercent(rare.posterior), '<0.01%');
+  assert.equal(formatProbability(rare.posterior), '<0.0001');
+  assert.equal(formatRatio(rare.priorOdds), '<0.0001');
+  assert.equal(formatPercent(rare.npv), '>99.99%');
+  assert.equal(formatProbability(rare.npv), '>0.9999');
+  assert.equal(formatPercent(rare.posterior, 2, 'de'), '<0,01\u00a0%');
+  // The bounds themselves, and values that round inside them, are unchanged.
+  assert.equal(formatPercent(0), '0.00%');
+  assert.equal(formatPercent(1), '100.00%');
+  assert.equal(formatProbability(1), '1.0000');
+  assert.equal(formatPercent(0.0001), '0.01%');
+  assert.equal(formatPercent(9405 / 9406), '99.99%');
+});
+
+test('a prior typed as -0 prints as zero, and a negative prior is still rejected', () => {
+  const zero = parseAndValidateInputs('-0', '99', '5', '10000', 'percent');
+  if (!zero.ok) assert.fail(zero.error);
+  const res = calculateBayes(zero.value);
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(formatPercent(res.value.posterior), '0.00%');
+  assert.equal(parseAndValidateInputs('-1', '99', '5', '10000', 'percent').ok, false);
+});
+
+test('copy summary says Undefined where the page does, and prints infinity', () => {
+  const ui = {
+    undefinedValue: 'Undefined',
+    statNpvLabel: 'NPV',
+    statLrPosLabel: 'LR+',
+    statLrNegLabel: 'LR-',
+  };
+  const allPositive = buildSummary(compute(0.4, 1, 1), ui);
+  assert.match(allPositive, /^NPV: Undefined$/m);
+  assert.match(allPositive, /^LR-: Undefined$/m);
+  assert.match(allPositive, /^LR\+: 1\.00$/m);
+  assert.ok(!allPositive.includes('—'));
+  assert.match(buildSummary(compute(0.1, 0.8, 0), ui), /^LR\+: ∞$/m);
 });

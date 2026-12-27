@@ -11,8 +11,8 @@ import {
   parseAndValidateInputs,
 } from '../src/apps/bayes-theorem-calculator/bayes.ts';
 
-type Lang = 'en' | 'vi' | 'es-419' | 'es-es' | 'de' | 'ja';
-const LANGS: Lang[] = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'];
+type Lang = 'en' | 'vi' | 'es-419' | 'es-es' | 'de' | 'ja' | 'fr' | 'pt-br' | 'pt-pt' | 'it';
+const LANGS: Lang[] = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'];
 const dir = new URL('../src/apps/bayes-theorem-calculator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs

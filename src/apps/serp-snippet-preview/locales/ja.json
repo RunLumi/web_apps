@@ -1,0 +1,74 @@
+{
+  "name": "Google検索結果スニペットプレビュー",
+  "title": "Google検索結果シミュレーター｜タイトルと説明文の文字幅確認",
+  "summary": "titleタグとmeta descriptionのピクセル幅を概算し、PC・スマホのGoogle検索結果表示を確認して、エスケープ済みHTMLタグをコピーできます。",
+  "description": "titleタグ、URL、meta descriptionがPCとスマホのGoogle検索結果でどう見えるかを確認。ピクセル幅の概算、省略位置、HTMLメタタグの出力に対応します。",
+  "keywords": "google 検索結果 プレビュー シミュレーター タイトル 文字数 ピクセル meta description 文字数チェック スニペット seo ツール 580px 920px スマホ PC",
+  "steps": [
+    "ページのタイトル、URL、meta descriptionを入力します。必要に応じて公開日や対策キーワードを加えると、実際の検索結果に近づきます。",
+    "PC（タイトル580 px、説明文920 px）とスマホ（タイトル580 px、説明文680 px）、ライトとダークを切り替えて、省略される箇所を確認します。",
+    "2つのピクセルメーターが安全な範囲に収まるまで文言を調整し、エスケープ済みのtitle、meta description、canonicalタグをコピーします。"
+  ],
+  "example": "サンプルのタイトル「Free Image Compressor Online — Shrink PNG & JPG | Lumi」は54文字で540 px（このツールで使う580 pxの上限の93%）となり、省略されずに収まります。132文字の説明文は847 px（PCの上限920 pxの92%）ですが、スマホ（680 px）では単語の区切りで652 pxに省略され、末尾は「compare …」になります。",
+  "faqs": [
+    {
+      "q": "SEOタイトルで文字数よりピクセル幅が重要なのはなぜですか？",
+      "a": "Googleの検索結果は等幅ではなくプロポーショナルフォント（タイトルは20 px、スニペットは14 pxのArialなど）で表示されます。大文字の「W」10個は189 pxですが、小文字の「i」10個は44 pxしかありません。そのため同じ55文字のタイトルでも、580 pxの省略ラインでの結果は大きく変わります。"
+    },
+    {
+      "q": "Googleがtitleタグやmeta descriptionを書き換えることがあるのはなぜですか？",
+      "a": "ピクセル幅の上限に収まっていても、文章の繰り返しが多い、検索意図に合っていない、定型のブランド文言を繰り返している、ページのH1見出しと大きく違うといった場合、Googleはタイトルを書き換えたり、本文の一部をスニペットに使ったりすることがあります。"
+    },
+    {
+      "q": "全角文字やCJK文字はピクセル幅の上限にどう影響しますか？",
+      "a": "中国語、日本語、韓国語の文字と全角の句読点は、ほぼ1文字分の正方形（20 pxのタイトルで約20 px、14 pxのスニペットで約14 px）を占め、平均的な欧文文字の約2倍の幅になります。そのため30文字の日本語タイトルでも、このツールの580 pxの上限に達することがあります。"
+    }
+  ],
+  "ui": {
+    "inputsHeading": "スニペットの入力",
+    "titleLabel": "titleタグ",
+    "titlePlaceholder": "SEO用のタイトルを入力…",
+    "urlLabel": "ページのURL",
+    "urlPlaceholder": "https://example.com/category/page",
+    "descriptionLabel": "meta description",
+    "descriptionPlaceholder": "クリックしたくなる簡潔な要約を入力…",
+    "dateLabel": "公開日（任意）",
+    "datePlaceholder": "例: 2026年4月19日",
+    "dateHint": "スニペットの前に表示され、説明文に使えるピクセル幅から差し引かれます。",
+    "keywordLabel": "対策キーワード（任意）",
+    "keywordPlaceholder": "例: 画像 圧縮",
+    "keywordHint": "一致する語はプレビューの説明文で太字になります。",
+    "loadSample": "サンプルを読み込む",
+    "clearAll": "クリア",
+    "previewHeading": "Google検索結果プレビュー",
+    "deviceGroupLabel": "プレビューする端末",
+    "deviceDesktop": "PC",
+    "deviceMobile": "スマホ",
+    "themeGroupLabel": "プレビューの背景",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "titleBudgetLabel": "タイトルの幅",
+    "descriptionBudgetLabel": "説明文の幅",
+    "desktopLimitNote": "PCの上限",
+    "mobileLimitNote": "スマホの上限",
+    "charsUnit": "文字",
+    "pxUnit": "px",
+    "targetRangeLabel": "目安",
+    "dateDeductionLabel": "日付の表示幅",
+    "statusEmpty": "未入力",
+    "statusShort": "短め",
+    "statusGood": "適切",
+    "statusOver": "省略あり",
+    "truncatedWarningTitle": "タイトルがピクセル幅の上限を超えたため、プレビューでは省略されています。",
+    "truncatedWarningDesc": "説明文がピクセル幅の上限を超えたため、プレビューでは省略されています。",
+    "emptyTitlePreview": "ここにページタイトルが表示されます",
+    "emptyDescPreview": "ここにmeta descriptionのスニペットが表示されます。利点を明確に示し、キーワードは自然に使いましょう。",
+    "emptyUrlPreview": "example.com › ページ名",
+    "menuAriaLabel": "検索結果のオプション",
+    "exportHeading": "HTMLメタタグ",
+    "copyHtml": "HTMLタグをコピー",
+    "errUrlInvalid": "有効なhttp(s)のURLを入力してください（例: https://runlumi.app/webapps/image-compressor）。",
+    "errTitleTooLong": "タイトルが入力できる最大の長さを超えたため、切り詰めました。",
+    "errDescriptionTooLong": "説明文が入力できる最大の長さを超えたため、切り詰めました。"
+  }
+}

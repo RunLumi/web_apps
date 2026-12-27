@@ -54,6 +54,8 @@ const APPS = [
   'gitignore-generator',
   'bayes-theorem-calculator',
   'drip-irrigation-calculator',
+  'serp-snippet-preview',
+  'aquarium-volume-calculator',
 ] as const;
 
 for (const slug of APPS) {

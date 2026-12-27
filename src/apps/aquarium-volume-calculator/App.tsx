@@ -9,13 +9,15 @@ import {
   convertLengthUnit,
   convertTempUnit,
   DEFAULT_AQUARIUM_INPUT,
-  MAX_GLASS_THICKNESS_MM,
+  parseDecimal,
   SQ_CM_PER_SQ_M,
   SQ_IN_PER_SQ_FT,
+  toFieldValue,
   type AquariumErrorCode,
   type AquariumInput,
   type AquariumPreset,
   type AquariumPresetId,
+  type DecimalSeparator,
   type TankShape,
   type UnitSystem,
   type WaterType,
@@ -38,62 +40,72 @@ type FormState = {
   activePreset: AquariumPresetId | null;
 };
 
-function toFormState(input: AquariumInput, activePreset: AquariumPresetId | null): FormState {
+function toFormState(
+  input: AquariumInput,
+  activePreset: AquariumPresetId | null,
+  decimal: DecimalSeparator,
+): FormState {
   return {
     shape: input.shape,
     units: input.units,
-    length: String(input.length),
-    width: String(input.width),
-    height: String(input.height),
-    diameter: String(input.diameter),
-    bowDepth: String(input.bowDepth),
-    glassThicknessMm: String(input.glassThicknessMm),
-    headroom: String(input.headroom),
-    substrateDepth: String(input.substrateDepth),
+    length: toFieldValue(input.length, decimal),
+    width: toFieldValue(input.width, decimal),
+    height: toFieldValue(input.height, decimal),
+    diameter: toFieldValue(input.diameter, decimal),
+    bowDepth: toFieldValue(input.bowDepth, decimal),
+    glassThicknessMm: toFieldValue(input.glassThicknessMm, decimal),
+    headroom: toFieldValue(input.headroom, decimal),
+    substrateDepth: toFieldValue(input.substrateDepth, decimal),
     waterType: input.waterType,
-    roomTemp: String(input.roomTemp),
-    targetTemp: String(input.targetTemp),
+    roomTemp: toFieldValue(input.roomTemp, decimal),
+    targetTemp: toFieldValue(input.targetTemp, decimal),
     activePreset,
   };
 }
 
-function parseField(raw: string): number {
-  return raw.trim() === '' ? Number.NaN : Number(raw);
-}
-
-function formatConverted(value: number, decimals = 2): string {
+function formatConverted(value: number, decimal: DecimalSeparator, decimals = 2): string {
   const factor = 10 ** decimals;
   const rounded = Math.round(value * factor) / factor;
-  return String(rounded);
+  return toFieldValue(rounded, decimal);
 }
 
-function convertLenField(raw: string, from: UnitSystem, to: UnitSystem): string {
-  const n = parseField(raw);
+function convertLenField(
+  raw: string,
+  from: UnitSystem,
+  to: UnitSystem,
+  decimal: DecimalSeparator,
+): string {
+  const n = parseDecimal(raw, decimal);
   if (!Number.isFinite(n) || n < 0) return raw;
-  return formatConverted(convertLengthUnit(n, from, to), 2);
+  return formatConverted(convertLengthUnit(n, from, to), decimal, 2);
 }
 
-function convertTempField(raw: string, from: UnitSystem, to: UnitSystem): string {
-  const n = parseField(raw);
+function convertTempField(
+  raw: string,
+  from: UnitSystem,
+  to: UnitSystem,
+  decimal: DecimalSeparator,
+): string {
+  const n = parseDecimal(raw, decimal);
   if (!Number.isFinite(n)) return raw;
-  return formatConverted(convertTempUnit(n, from, to), 1);
+  return formatConverted(convertTempUnit(n, from, to), decimal, 1);
 }
 
-function toAquariumInput(form: FormState): AquariumInput {
+function toAquariumInput(form: FormState, decimal: DecimalSeparator): AquariumInput {
   return {
     shape: form.shape,
     units: form.units,
-    length: parseField(form.length),
-    width: parseField(form.width),
-    height: parseField(form.height),
-    diameter: parseField(form.diameter),
-    bowDepth: parseField(form.bowDepth),
-    glassThicknessMm: parseField(form.glassThicknessMm),
-    headroom: parseField(form.headroom),
-    substrateDepth: parseField(form.substrateDepth),
+    length: parseDecimal(form.length, decimal),
+    width: parseDecimal(form.width, decimal),
+    height: parseDecimal(form.height, decimal),
+    diameter: parseDecimal(form.diameter, decimal),
+    bowDepth: parseDecimal(form.bowDepth, decimal),
+    glassThicknessMm: parseDecimal(form.glassThicknessMm, decimal),
+    headroom: parseDecimal(form.headroom, decimal),
+    substrateDepth: parseDecimal(form.substrateDepth, decimal),
     waterType: form.waterType,
-    roomTemp: parseField(form.roomTemp),
-    targetTemp: parseField(form.targetTemp),
+    roomTemp: parseDecimal(form.roomTemp, decimal),
+    targetTemp: parseDecimal(form.targetTemp, decimal),
   };
 }
 
@@ -140,8 +152,9 @@ function formatTemplate(template: string, vars: Record<string, string | number>)
 }
 
 export default function App({ lang, ui, common }: AppProps) {
+  const decimal: DecimalSeparator = formatNumber(lang, 1.5).includes(',') ? ',' : '.';
   const [form, setForm] = useState<FormState>(() =>
-    toFormState(DEFAULT_AQUARIUM_INPUT, '40gal-breeder'),
+    toFormState(DEFAULT_AQUARIUM_INPUT, '40gal-breeder', decimal),
   );
 
   const setUnits = (nextUnits: UnitSystem) => {
@@ -150,15 +163,15 @@ export default function App({ lang, ui, common }: AppProps) {
       return {
         ...prev,
         units: nextUnits,
-        length: convertLenField(prev.length, prev.units, nextUnits),
-        width: convertLenField(prev.width, prev.units, nextUnits),
-        height: convertLenField(prev.height, prev.units, nextUnits),
-        diameter: convertLenField(prev.diameter, prev.units, nextUnits),
-        bowDepth: convertLenField(prev.bowDepth, prev.units, nextUnits),
-        headroom: convertLenField(prev.headroom, prev.units, nextUnits),
-        substrateDepth: convertLenField(prev.substrateDepth, prev.units, nextUnits),
-        roomTemp: convertTempField(prev.roomTemp, prev.units, nextUnits),
-        targetTemp: convertTempField(prev.targetTemp, prev.units, nextUnits),
+        length: convertLenField(prev.length, prev.units, nextUnits, decimal),
+        width: convertLenField(prev.width, prev.units, nextUnits, decimal),
+        height: convertLenField(prev.height, prev.units, nextUnits, decimal),
+        diameter: convertLenField(prev.diameter, prev.units, nextUnits, decimal),
+        bowDepth: convertLenField(prev.bowDepth, prev.units, nextUnits, decimal),
+        headroom: convertLenField(prev.headroom, prev.units, nextUnits, decimal),
+        substrateDepth: convertLenField(prev.substrateDepth, prev.units, nextUnits, decimal),
+        roomTemp: convertTempField(prev.roomTemp, prev.units, nextUnits, decimal),
+        targetTemp: convertTempField(prev.targetTemp, prev.units, nextUnits, decimal),
       };
     });
   };
@@ -168,33 +181,33 @@ export default function App({ lang, ui, common }: AppProps) {
       ...prev,
       shape: preset.shape,
       units: preset.units,
-      length: String(preset.length),
-      width: String(preset.width),
-      height: String(preset.height),
-      glassThicknessMm: String(preset.glassThicknessMm),
-      headroom: String(preset.headroom),
-      substrateDepth: String(preset.substrateDepth),
+      length: toFieldValue(preset.length, decimal),
+      width: toFieldValue(preset.width, decimal),
+      height: toFieldValue(preset.height, decimal),
+      glassThicknessMm: toFieldValue(preset.glassThicknessMm, decimal),
+      headroom: toFieldValue(preset.headroom, decimal),
+      substrateDepth: toFieldValue(preset.substrateDepth, decimal),
       roomTemp:
         prev.units === preset.units
           ? prev.roomTemp
-          : convertTempField(prev.roomTemp, prev.units, preset.units),
+          : convertTempField(prev.roomTemp, prev.units, preset.units, decimal),
       targetTemp:
         prev.units === preset.units
           ? prev.targetTemp
-          : convertTempField(prev.targetTemp, prev.units, preset.units),
+          : convertTempField(prev.targetTemp, prev.units, preset.units, decimal),
       activePreset: preset.id,
     }));
   };
 
   const reset = () => {
-    setForm(toFormState(DEFAULT_AQUARIUM_INPUT, '40gal-breeder'));
+    setForm(toFormState(DEFAULT_AQUARIUM_INPUT, '40gal-breeder', decimal));
   };
 
   const updateField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((prev) => ({ ...prev, [key]: value, activePreset: null }));
   };
 
-  const result = calculateAquarium(toAquariumInput(form));
+  const result = calculateAquarium(toAquariumInput(form, decimal));
   const lenUnit = form.units === 'imperial' ? ui.unitIn : ui.unitCm;
   const tempUnit = form.units === 'imperial' ? ui.unitDegF : ui.unitDegC;
 
@@ -320,9 +333,8 @@ export default function App({ lang, ui, common }: AppProps) {
             <label>
               {`${ui.diameterLabel} (${lenUnit})`}
               <input
-                type="number"
-                min={0.1}
-                step="any"
+                type="text"
+                inputMode="decimal"
                 value={form.diameter}
                 onChange={(e) => updateField('diameter', e.target.value)}
               />
@@ -330,9 +342,8 @@ export default function App({ lang, ui, common }: AppProps) {
             <label>
               {`${ui.heightLabel} (${lenUnit})`}
               <input
-                type="number"
-                min={0.1}
-                step="any"
+                type="text"
+                inputMode="decimal"
                 value={form.height}
                 onChange={(e) => updateField('height', e.target.value)}
               />
@@ -344,9 +355,8 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {`${ui.sideLengthLabel} (${lenUnit})`}
             <input
-              type="number"
-              min={0.1}
-              step="any"
+              type="text"
+              inputMode="decimal"
               value={form.length}
               onChange={(e) => updateField('length', e.target.value)}
             />
@@ -358,9 +368,8 @@ export default function App({ lang, ui, common }: AppProps) {
             <label>
               {`${ui.lengthLabel} (${lenUnit})`}
               <input
-                type="number"
-                min={0.1}
-                step="any"
+                type="text"
+                inputMode="decimal"
                 value={form.length}
                 onChange={(e) => updateField('length', e.target.value)}
               />
@@ -368,9 +377,8 @@ export default function App({ lang, ui, common }: AppProps) {
             <label>
               {`${form.shape === 'bowfront' ? ui.sideWidthLabel : ui.widthLabel} (${lenUnit})`}
               <input
-                type="number"
-                min={0.1}
-                step="any"
+                type="text"
+                inputMode="decimal"
                 value={form.width}
                 onChange={(e) => updateField('width', e.target.value)}
               />
@@ -383,9 +391,8 @@ export default function App({ lang, ui, common }: AppProps) {
             <label>
               {`${ui.heightLabel} (${lenUnit})`}
               <input
-                type="number"
-                min={0.1}
-                step="any"
+                type="text"
+                inputMode="decimal"
                 value={form.height}
                 onChange={(e) => updateField('height', e.target.value)}
               />
@@ -394,9 +401,8 @@ export default function App({ lang, ui, common }: AppProps) {
               <label>
                 {`${ui.bowDepthLabel} (${lenUnit})`}
                 <input
-                  type="number"
-                  min={0}
-                  step="any"
+                  type="text"
+                  inputMode="decimal"
                   value={form.bowDepth}
                   onChange={(e) => updateField('bowDepth', e.target.value)}
                 />
@@ -405,10 +411,8 @@ export default function App({ lang, ui, common }: AppProps) {
               <label>
                 {ui.glassThicknessLabel}
                 <input
-                  type="number"
-                  min={0}
-                  max={MAX_GLASS_THICKNESS_MM}
-                  step="any"
+                  type="text"
+                  inputMode="decimal"
                   value={form.glassThicknessMm}
                   onChange={(e) => updateField('glassThicknessMm', e.target.value)}
                 />
@@ -421,10 +425,8 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {ui.glassThicknessLabel}
             <input
-              type="number"
-              min={0}
-              max={MAX_GLASS_THICKNESS_MM}
-              step="any"
+              type="text"
+              inputMode="decimal"
               value={form.glassThicknessMm}
               onChange={(e) => updateField('glassThicknessMm', e.target.value)}
             />
@@ -437,9 +439,8 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {`${ui.headroomLabel} (${lenUnit})`}
             <input
-              type="number"
-              min={0}
-              step="any"
+              type="text"
+              inputMode="decimal"
               value={form.headroom}
               onChange={(e) => updateField('headroom', e.target.value)}
             />
@@ -447,9 +448,8 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {`${ui.substrateLabel} (${lenUnit})`}
             <input
-              type="number"
-              min={0}
-              step="any"
+              type="text"
+              inputMode="decimal"
               value={form.substrateDepth}
               onChange={(e) => updateField('substrateDepth', e.target.value)}
             />
@@ -471,8 +471,7 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {`${ui.roomTempLabel} (${tempUnit})`}
             <input
-              type="number"
-              step="any"
+              type="text"
               value={form.roomTemp}
               onChange={(e) => updateField('roomTemp', e.target.value)}
             />
@@ -480,8 +479,7 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {`${ui.targetTempLabel} (${tempUnit})`}
             <input
-              type="number"
-              step="any"
+              type="text"
               value={form.targetTemp}
               onChange={(e) => updateField('targetTemp', e.target.value)}
             />

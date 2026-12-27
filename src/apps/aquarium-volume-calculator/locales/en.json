@@ -1,8 +1,8 @@
 {
   "name": "Aquarium Volume, Weight & Heater Calculator",
   "title": "Aquarium Water Volume, Glass Weight & Heater Sizer",
-  "summary": "Calculate exact gross and net fish tank water volume (L, US gal, UK gal), empty glass weight, filled stand/floor load, and recommended heater wattage.",
-  "description": "Free aquarium calculator for rectangular, cube, cylinder, and bowfront tanks. Deduct glass thickness, headroom, and substrate to find net gallons, liters, empty glass weight, total filled weight, and standard heater wattage.",
+  "summary": "Calculate gross and net fish tank water volume (L, US gal, UK gal), empty glass weight, filled stand/floor load, and recommended heater wattage.",
+  "description": "Free aquarium calculator for rectangular, cube, cylinder and bowfront tanks: net gallons and liters, glass weight, filled weight and heater wattage.",
   "keywords": "aquarium volume calculator fish tank gallons liters glass weight floor load heater wattage sizing bowfront cylinder reef",
   "steps": [
     "Choose a tank shape (rectangular, cube, cylinder, or bowfront), pick Imperial or Metric units, or tap a common tank preset such as 40 gal Breeder or 60 cm Rimless.",

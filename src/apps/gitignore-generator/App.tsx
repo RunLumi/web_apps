@@ -1,6 +1,19 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState, type CSSProperties } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
+
+// An empty live region stays in the accessibility tree but takes no space, so it adds no flex gap.
+const emptyLiveRegionStyle: CSSProperties = {
+  position: 'absolute',
+  width: 1,
+  height: 1,
+  margin: -1,
+  padding: 0,
+  overflow: 'hidden',
+  clipPath: 'inset(50%)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
 import {
   DEFAULT_SELECTION,
   DOWNLOAD_FILENAME,
@@ -27,6 +40,7 @@ export default function App({ ui, common }: AppProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [customRules, setCustomRules] = useState('');
   const [deduplicate, setDeduplicate] = useState(true);
+  const headingId = useId();
 
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
@@ -110,7 +124,7 @@ export default function App({ ui, common }: AppProps) {
       <div className="stack">
         <div className="panel stack">
           <div className="row">
-            <h2>{ui.presetsHeading}</h2>
+            <h2 id={`${headingId}-presets`}>{ui.presetsHeading}</h2>
             <div className="actions">
               <button type="button" className="btn" onClick={resetDefaults}>
                 {ui.selectDefault}
@@ -120,7 +134,7 @@ export default function App({ ui, common }: AppProps) {
               </button>
             </div>
           </div>
-          <div className="actions">
+          <div className="actions" role="group" aria-labelledby={`${headingId}-presets`}>
             {GITIGNORE_PRESETS.map((preset) => {
               const active = arraysMatchAsSet(selectedIds, preset.templateIds);
               return (
@@ -152,31 +166,34 @@ export default function App({ ui, common }: AppProps) {
 
         <div className="panel stack">
           <h2>{ui.templatesHeading}</h2>
-          {groupedTemplates.length === 0 ? (
-            <p className="meta">{ui.noSearchMatches}</p>
-          ) : (
-            groupedTemplates.map((group) => (
-              <div key={group.groupId} className="stack">
-                <h3>{groupLabel(group.groupId)}</h3>
-                <div className="actions">
-                  {group.items.map((template) => {
-                    const active = selectedSet.has(template.id);
-                    return (
-                      <button
-                        key={template.id}
-                        type="button"
-                        className={active ? 'btn primary' : 'btn'}
-                        aria-pressed={active}
-                        onClick={() => toggleTemplate(template.id)}
-                      >
-                        {template.label}
-                      </button>
-                    );
-                  })}
-                </div>
+          <p
+            className="meta"
+            role="status"
+            style={groupedTemplates.length === 0 ? undefined : emptyLiveRegionStyle}
+          >
+            {groupedTemplates.length === 0 ? ui.noSearchMatches : ''}
+          </p>
+          {groupedTemplates.map((group) => (
+            <div key={group.groupId} className="stack">
+              <h3 id={`${headingId}-${group.groupId}`}>{groupLabel(group.groupId)}</h3>
+              <div className="actions" role="group" aria-labelledby={`${headingId}-${group.groupId}`}>
+                {group.items.map((template) => {
+                  const active = selectedSet.has(template.id);
+                  return (
+                    <button
+                      key={template.id}
+                      type="button"
+                      className={active ? 'btn primary' : 'btn'}
+                      aria-pressed={active}
+                      onClick={() => toggleTemplate(template.id)}
+                    >
+                      {template.label}
+                    </button>
+                  );
+                })}
               </div>
-            ))
-          )}
+            </div>
+          ))}
         </div>
 
         <div className="panel stack">
@@ -274,6 +291,9 @@ export default function App({ ui, common }: AppProps) {
             <pre
               className="output"
               dir="ltr"
+              tabIndex={0}
+              role="region"
+              aria-label={ui.previewLabel}
               style={{ maxHeight: '30rem', overflow: 'auto', margin: 0 }}
             >
               {result.content}

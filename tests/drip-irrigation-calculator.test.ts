@@ -5,6 +5,8 @@ import {
   buildDripCsv,
   calculateDrip,
   convertDripInputUnits,
+  errorLimit,
+  runsPastOneDay,
   DEFAULT_DRIP_INPUT,
   formatDurationHhMm,
   GAL_PER_SQFT_INCH,
@@ -337,4 +339,42 @@ test('zone count label reads correctly for one zone and for several', () => {
   );
   assert.equal(defaultResult().recommendedZones, 1);
   assert.equal(en.ui.unitZones, 'zone(s)');
+});
+
+test('errorLimit names the accepted maximum in the selected units', () => {
+  assert.equal(errorLimit('invalidFlowRate', 'imperial'), 1000);
+  assert.equal(errorLimit('invalidFlowRate', 'metric'), 4000);
+  assert.equal(errorLimit('invalidArea', 'metric'), 100000);
+  assert.equal(errorLimit('invalidTargetAmount', 'imperial'), 100000);
+  assert.equal(errorLimit('invalidMaxFlowLimit', 'metric'), 40000);
+  assert.equal(errorLimit('invalidEmitterCount', 'imperial'), null);
+
+  const at = calculateDrip({ ...DEFAULT_DRIP_INPUT, area: 1000000 });
+  const over = calculateDrip({ ...DEFAULT_DRIP_INPUT, area: 1000001 });
+  assert.equal(at.ok, true);
+  assert.equal(over.ok, false);
+});
+
+test('a solved runtime longer than a day is flagged', () => {
+  assert.equal(runsPastOneDay(30), false);
+  assert.equal(runsPastOneDay(1440), false);
+  assert.equal(runsPastOneDay(1440.5), true);
+  const long = calculateDrip({
+    ...DEFAULT_DRIP_INPUT,
+    targetBasis: 'total-zone',
+    targetAmount: 100000,
+  });
+  if (!long.ok) assert.fail(long.error);
+  assert.equal(long.value.runtimeFormatted, '5000:00');
+  assert.equal(runsPastOneDay(long.value.runtimeMinutes), true);
+});
+
+test('every pack keeps the {max} placeholder in the limit messages', () => {
+  const dir = new URL('../src/apps/drip-irrigation-calculator/locales/', import.meta.url);
+  for (const id of ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it']) {
+    const { ui } = JSON.parse(readFileSync(new URL(`${id}.json`, dir), 'utf8'));
+    for (const key of ['FlowRate', 'TargetAmount', 'Area', 'MaxFlowLimit']) {
+      assert.match(ui[`errorInvalid${key}`], /\{max\}/, `${id} ${key}`);
+    }
+  }
 });

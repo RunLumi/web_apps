@@ -1,8 +1,8 @@
 {
   "name": "Tính Thể Tích, Trọng Lượng Kính & Sưởi Hồ Cá",
-  "title": "Máy Tính Thể Tích Nước, Trọng Lượng Kính & Công Suất Sưởi Hồ Cá",
-  "summary": "Tính chính xác thể tích tổng và thể tích nước thực (L, US gal, UK gal), khối lượng hồ kính rỗng, tổng tải trọng khi đầy nước và công suất thanh sưởi nên dùng.",
-  "description": "Công cụ tính hồ cá miễn phí cho bể chữ nhật, lập phương, trụ tròn và mặt cong. Trừ hao độ dày kính, khoảng hở mực nước và nền sỏi để tính lít, gallon, cân nặng kính, tổng tải sàn và cỡ sưởi chuẩn.",
+  "title": "Tính Thể Tích Nước, Trọng Lượng Kính & Công Suất Sưởi Hồ Cá",
+  "summary": "Tính thể tích tổng và thể tích nước thực (L, US gal, UK gal), khối lượng hồ kính rỗng, tổng tải trọng khi đầy nước và công suất thanh sưởi nên dùng.",
+  "description": "Tính hồ cá chữ nhật, lập phương, trụ tròn, mặt cong: lít và gallon nước thực, cân nặng kính, tổng tải khi đầy và công suất sưởi. Miễn phí.",
   "keywords": "tinh the tich ho ca tinh lit be ca trong luong kinh tinh cong suat suoi ho ca thuy sinh ca bien gallon liter",
   "steps": [
     "Chọn dáng hồ (chữ nhật, lập phương, trụ tròn hoặc mặt cong), hệ đơn vị (Hệ Anh hoặc Hệ mét) hoặc bấm nhanh mẫu hồ phổ biến như 40 gal Breeder hay 60 cm Rimless.",

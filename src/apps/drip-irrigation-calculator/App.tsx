@@ -7,9 +7,11 @@ import {
   calculateDrip,
   convertDripInputUnits,
   DEFAULT_DRIP_INPUT,
+  errorLimit,
   getPresetInput,
   MAX_GROUPS,
   PRESET_IDS,
+  runsPastOneDay,
   type DripInput,
   type DripValidationError,
   type EmitterGroup,
@@ -257,6 +259,21 @@ export default function App({ lang, ui, common }: AppProps) {
         : '#15803d'
     : '#15803d';
 
+  let errorMessage = '';
+  if (!outcome.ok) {
+    errorMessage = ui[errorMessageKey(outcome.error)];
+    const limit = errorLimit(outcome.error, form.units);
+    if (limit !== null) {
+      const units: Partial<Record<DripValidationError, string>> = {
+        invalidFlowRate: flowUnit,
+        invalidTargetAmount: volUnit,
+        invalidArea: areaUnit,
+        invalidMaxFlowLimit: flowUnit,
+      };
+      errorMessage = errorMessage.replace('{max}', `${fmt(limit, 0)} ${units[outcome.error]}`);
+    }
+  }
+
   return (
     <div className="split">
       <div className="stack">
@@ -326,13 +343,19 @@ export default function App({ lang, ui, common }: AppProps) {
         <div className="stack">
           <h3>{ui.emittersSection}</h3>
           {form.groups.map((group, idx) => (
-            <div key={group.id} className="panel stack">
+            <div
+              key={group.id}
+              className="panel stack"
+              role="group"
+              aria-label={`${ui.groupDefaultPrefix} ${idx + 1}`}
+            >
               <div className="row">
                 <strong>{`${ui.groupDefaultPrefix} ${idx + 1}`}</strong>
                 {form.groups.length > 1 && (
                   <button
                     type="button"
                     className="btn"
+                    aria-label={`${ui.removeGroup}: ${ui.groupDefaultPrefix} ${idx + 1}`}
                     onClick={() => removeGroup(group.id)}
                   >
                     {ui.removeGroup}
@@ -546,6 +569,8 @@ export default function App({ lang, ui, common }: AppProps) {
               </span>
             </div>
 
+            {runsPastOneDay(result.runtimeMinutes) && <p role="alert">{ui.runtimeOverDayWarning}</p>}
+
             <h3>{ui.zoneSummaryHeading}</h3>
             <div className="stack">
               <div className="row">
@@ -684,7 +709,7 @@ export default function App({ lang, ui, common }: AppProps) {
             </div>
           </div>
         ) : !outcome.ok ? (
-          <p role="alert">{ui[errorMessageKey(outcome.error)]}</p>
+          <p role="alert">{errorMessage}</p>
         ) : null}
       </div>
     </div>
