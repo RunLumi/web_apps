@@ -1,0 +1,82 @@
+{
+  "name": "进制转换器",
+  "title": "进制转换器：二进制、八进制、十进制、十六进制互转",
+  "summary": "将最长 512 位的整数在二进制、八进制、十进制、十六进制和自定义进制（2～36）之间转换，使用 BigInt 精确计算，并可查看补码。",
+  "description": "将 512 位以内的整数在二进制、八进制、十进制、十六进制和 2～36 进制之间转换，BigInt 精确计算，附补码视图和 ASCII 字符预览。",
+  "keywords": "进制转换器 进制转换 二进制转十进制 十进制转二进制 十六进制转十进制 八进制 补码 bigint 8位 16位 32位 64位 ascii",
+  "steps": [
+    "选择输入进制（二进制、八进制、十进制、十六进制或 2～36 的自定义进制），然后输入整数。空格和下划线会自动去除；前缀 0b、0o、0x 在与输入进制一致或输入进制为十进制时也会去除。",
+    "按需开启或关闭数字分组和大写字母，或显示一个 2～36 的自定义输出进制。",
+    "查看各进制的精确转换结果，核对 8、16、32、64 位补码的位模式和可打印的 ASCII 字符，并可一键复制任一进制的结果。"
+  ],
+  "example": "将十进制 255 进行转换，得到二进制 11111111（分组为 1111 1111）、八进制 377 和十六进制 FF。在固定 8 位的补码中，这些相同的位按无符号字节表示 255，按有符号整数表示 -1（0xFF）。",
+  "faqs": [
+    {
+      "q": "为什么处理超大整数时不会出现浮点舍入误差？",
+      "a": "JavaScript 的普通数字在超过 2^53 - 1（9,007,199,254,740,991）后会丢失整数精度。本工具使用最高 512 位的精确 BigInt 运算，因此 64、128、256 和 512 位整数转换时不会舍入任何一位。"
+    },
+    {
+      "q": "补码如何表示负数？",
+      "a": "在固定的 N 位宽度下，最高位是权重为 -2^(N-1) 的符号位。例如在 8 位补码中，-1 写作 11111111（0xFF），与无符号数 255 的位模式完全相同。"
+    },
+    {
+      "q": "可以粘贴 0xFF 这样带前缀的值，或 0b1010_1010 这样带下划线的数字吗？",
+      "a": "可以。作为分隔符的空格和下划线会自动忽略。前缀 0b、0o、0x 与输入进制一致时会去除。输入进制为十进制时，工具会识别前缀，并按二进制、八进制或十六进制解析。在其他输入进制下，它们会被当作普通数字字符读取。"
+    }
+  ],
+  "ui": {
+    "inputBaseLabel": "输入进制",
+    "baseBinary": "二进制",
+    "baseOctal": "八进制",
+    "baseDecimal": "十进制",
+    "baseHex": "十六进制",
+    "baseCustom": "自定义（2～36）",
+    "customInputBaseLabel": "输入进制（2～36）",
+    "valueLabel": "整数值",
+    "valuePlaceholder": "例如 255、0xFF、0b1010_1010 或 -1",
+    "prefixHint": "自动去除空格、下划线（_）以及与所选进制一致的前缀 0b、0o、0x（十进制下三种都去除）。",
+    "detectedBaseNote": "已识别前缀，按 {base} 进制解析。",
+    "presetsLabel": "快捷示例",
+    "preset255": "255（十六进制 0xFF）",
+    "preset42": "42（十六进制 0x2A）",
+    "preset65535": "65535（16 位最大值）",
+    "presetInt32Max": "2147483647（INT32 最大值）",
+    "presetNegOne": "-1（有符号）",
+    "optionsHeading": "显示选项",
+    "groupToggle": "数字分组（二进制每 4 位、十六进制每 4 个字符、十进制用逗号）",
+    "uppercaseToggle": "使用大写字母（A–F、A–Z）",
+    "showCustomToggle": "显示自定义输出进制",
+    "customOutputBaseLabel": "自定义输出进制（2～36）",
+    "resultHeading": "转换结果",
+    "bitLengthLabel": "绝对值位长",
+    "bitsUnit": "位",
+    "colBase": "进制",
+    "colValue": "数值",
+    "colAction": "操作",
+    "rowBinary": "二进制（基数 2）",
+    "rowOctal": "八进制（基数 8）",
+    "rowDecimal": "十进制（基数 10）",
+    "rowHex": "十六进制（基数 16）",
+    "rowCustom": "{base} 进制",
+    "twosHeading": "有符号数 / 补码",
+    "twosNote": "固定位宽的位模式将相同的位解释为无符号数或有符号补码。",
+    "colWidth": "位宽",
+    "colUnsigned": "无符号",
+    "colSigned": "有符号",
+    "colBits": "位模式",
+    "colHex": "十六进制值",
+    "widthLabel": "{bits} 位",
+    "overflowLabel": "超出范围",
+    "asciiHeading": "ASCII / UTF-8 预览",
+    "asciiCharLabel": "字符",
+    "asciiSpaceLabel": "空格",
+    "asciiCodeLabel": "码位 / UTF-8",
+    "asciiOutOfRange": "超出可打印 ASCII 范围（32～126）。",
+    "errorEmpty": "请输入要进行进制转换的整数。",
+    "errorInvalidBase": "请选择 2 到 36 之间的整数进制。",
+    "errorInvalidDigit": "所选进制中的无效数字：{detail}。",
+    "invalidDigitDetail": "{digit}（{base} 进制）",
+    "errorTooLong": "输入超过最大长度 {max} 个字符。",
+    "errorTooLarge": "数值大小超过了所支持的 BigInt {max} 位上限。"
+  }
+}

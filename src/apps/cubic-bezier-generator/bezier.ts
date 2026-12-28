@@ -323,6 +323,38 @@ export function matchPreset(points: BezierPoints): BezierPreset | null {
   return PRESETS.find((preset) => bezierMatches(points, preset.points)) ?? null;
 }
 
+const ARROW_STEPS: Record<string, readonly [number, number]> = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, 1],
+  ArrowDown: [0, -1],
+};
+
+/**
+ * Moves one control point for an arrow key (0.01, or 0.1 with Shift). Returns null for other keys
+ * and for Alt, Ctrl or Meta combinations, so browser shortcuts such as Alt+Left keep working.
+ */
+export function nudgeHandle(
+  points: BezierPoints,
+  handle: 'p1' | 'p2',
+  event: { key: string; shiftKey?: boolean; altKey?: boolean; ctrlKey?: boolean; metaKey?: boolean },
+): BezierPoints | null {
+  if (event.altKey || event.ctrlKey || event.metaKey) return null;
+  if (!Object.hasOwn(ARROW_STEPS, event.key)) return null;
+  const [dx, dy] = ARROW_STEPS[event.key];
+  const step = event.shiftKey ? 0.1 : 0.01;
+  const x = handle === 'p1' ? points.x1 : points.x2;
+  const y = handle === 'p1' ? points.y1 : points.y2;
+  const nextX = roundTo(clampCoord(x + dx * step, X_MIN, X_MAX), 2);
+  const nextY = roundTo(clampCoord(y + dy * step, Y_MIN, Y_MAX), 2);
+  return handle === 'p1' ? { ...points, x1: nextX, y1: nextY } : { ...points, x2: nextX, y2: nextY };
+}
+
+/** Screen-reader value of a handle. A bare pair of numbers would not say which is time. */
+export function handleValueText(x: number, y: number, xLabel: string, yLabel: string): string {
+  return `${xLabel}: ${formatCoord(x)}, ${yLabel}: ${formatCoord(y)}`;
+}
+
 export function formatBezierFunction(points: BezierPoints): Result<string> {
   const checked = validateBezier(points);
   if (!checked.ok) return checked;

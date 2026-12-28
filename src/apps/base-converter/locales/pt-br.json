@@ -1,0 +1,82 @@
+{
+  "name": "Conversor de bases numéricas",
+  "title": "Conversor de base: binário, octal, decimal e hexadecimal",
+  "summary": "Converta números inteiros de até 512 bits entre binário, octal, decimal, hexadecimal e bases personalizadas (2–36), com BigInt exato e complemento de dois.",
+  "description": "Converta inteiros de até 512 bits entre binário, octal, decimal, hexa e bases 2–36 com BigInt exato, complemento de dois e prévia ASCII.",
+  "keywords": "conversor de base numérica binário para decimal decimal para binário hexadecimal para decimal octal complemento de dois bigint 8 bits 16 bits 32 bits 64 bits ascii",
+  "steps": [
+    "Escolha a base de entrada (binário, octal, decimal, hexadecimal ou uma base personalizada de 2 a 36) e digite o número inteiro. Espaços e sublinhados são removidos automaticamente, assim como os prefixos 0b, 0o ou 0x quando combinam com a base ou quando a base é decimal.",
+    "Se quiser, ative ou desative o agrupamento de dígitos e as letras maiúsculas, ou mostre uma base de saída personalizada entre 2 e 36.",
+    "Veja as conversões exatas em todas as bases, confira os padrões de bits em complemento de dois de 8, 16, 32 e 64 bits e a prévia ASCII imprimível, e copie o resultado de qualquer base com um clique."
+  ],
+  "example": "Ao converter o decimal 255, o resultado é binário 11111111 (agrupado como 1111 1111), octal 377 e hexadecimal FF. Em complemento de dois de 8 bits, esses mesmos bits representam 255 como byte sem sinal ou -1 como inteiro com sinal (0xFF).",
+  "faqs": [
+    {
+      "q": "Por que este conversor não tem erros de arredondamento com inteiros muito grandes?",
+      "a": "Os números comuns do JavaScript perdem precisão inteira acima de 2^53 - 1 (9,007,199,254,740,991). Esta ferramenta usa aritmética BigInt exata até 512 bits, então inteiros de 64, 128, 256 e 512 bits são convertidos sem arredondar nenhum bit."
+    },
+    {
+      "q": "Como o complemento de dois representa números negativos?",
+      "a": "Com uma largura fixa de N bits, o bit mais alto funciona como bit de sinal, com peso -2^(N-1). Por exemplo, em complemento de dois de 8 bits, -1 é escrito como 11111111 (0xFF), exatamente o mesmo padrão de bits de 255 sem sinal."
+    },
+    {
+      "q": "Posso colar valores com prefixo, como 0xFF, ou com sublinhado, como 0b1010_1010?",
+      "a": "Sim. Espaços e sublinhados usados como separadores são ignorados automaticamente. Os prefixos 0b, 0o e 0x são removidos quando combinam com a base de entrada. Quando a base de entrada é decimal (10), eles são detectados e o número é lido na base 2, 8 ou 16. Em qualquer outra base de entrada, são lidos como dígitos comuns."
+    }
+  ],
+  "ui": {
+    "inputBaseLabel": "Base de entrada",
+    "baseBinary": "Binário (2)",
+    "baseOctal": "Octal (8)",
+    "baseDecimal": "Decimal (10)",
+    "baseHex": "Hexadecimal (16)",
+    "baseCustom": "Personalizada (2–36)",
+    "customInputBaseLabel": "Base de entrada (2–36)",
+    "valueLabel": "Valor inteiro",
+    "valuePlaceholder": "ex.: 255, 0xFF, 0b1010_1010 ou -1",
+    "prefixHint": "Espaços, sublinhados (_) e os prefixos 0b, 0o, 0x da base escolhida (todos, se for decimal) são removidos.",
+    "detectedBaseNote": "Prefixo detectado: lido como base {base}.",
+    "presetsLabel": "Exemplos rápidos",
+    "preset255": "255 (0xFF)",
+    "preset42": "42 (0x2A)",
+    "preset65535": "65535 (máximo de 16 bits)",
+    "presetInt32Max": "2147483647 (máximo de INT32)",
+    "presetNegOne": "-1 (com sinal)",
+    "optionsHeading": "Opções de exibição",
+    "groupToggle": "Agrupar dígitos (grupos de 4 bits, hexa de 4 caracteres, vírgulas no decimal)",
+    "uppercaseToggle": "Letras maiúsculas (A–F, A–Z)",
+    "showCustomToggle": "Mostrar base de saída personalizada",
+    "customOutputBaseLabel": "Base de saída personalizada (2–36)",
+    "resultHeading": "Valores convertidos",
+    "bitLengthLabel": "Largura da magnitude",
+    "bitsUnit": "bits",
+    "colBase": "Base",
+    "colValue": "Valor",
+    "colAction": "Ação",
+    "rowBinary": "Binário (2)",
+    "rowOctal": "Octal (8)",
+    "rowDecimal": "Decimal (10)",
+    "rowHex": "Hexadecimal (16)",
+    "rowCustom": "Base {base}",
+    "twosHeading": "Com sinal / complemento de dois",
+    "twosNote": "Os padrões de largura fixa interpretam os mesmos bits como número sem sinal ou em complemento de dois com sinal.",
+    "colWidth": "Largura",
+    "colUnsigned": "Sem sinal",
+    "colSigned": "Com sinal",
+    "colBits": "Padrão de bits",
+    "colHex": "Hexa",
+    "widthLabel": "{bits} bits",
+    "overflowLabel": "Fora do intervalo",
+    "asciiHeading": "Prévia ASCII / UTF-8",
+    "asciiCharLabel": "Caractere",
+    "asciiSpaceLabel": "Espaço",
+    "asciiCodeLabel": "Ponto de código / UTF-8",
+    "asciiOutOfRange": "Fora do intervalo ASCII imprimível (32–126).",
+    "errorEmpty": "Digite um número inteiro para converter entre bases.",
+    "errorInvalidBase": "Escolha uma base inteira entre 2 e 36.",
+    "errorInvalidDigit": "Dígito inválido para a base selecionada: {detail}.",
+    "invalidDigitDetail": "{digit} (base {base})",
+    "errorTooLong": "A entrada ultrapassa o tamanho máximo de {max} caracteres.",
+    "errorTooLarge": "A magnitude ultrapassa o limite de {max} bits do BigInt aceito."
+  }
+}

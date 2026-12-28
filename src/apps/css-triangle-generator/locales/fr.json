@@ -1,0 +1,74 @@
+{
+  "name": "Générateur de triangle CSS",
+  "title": "Générateur de triangle CSS et flèche d'infobulle (clip-path)",
+  "summary": "Créez des triangles CSS nets et des flèches d'infobulle dans 8 directions, avec l'astuce des bordures ou avec clip-path.",
+  "description": "Triangles CSS et flèches d'infobulle ::after dans 8 directions, avec bordures ou clip-path. Réglez forme, taille et couleur, puis copiez ou téléchargez.",
+  "keywords": "generateur triangle css fleche infobulle tooltip astuce des bordures clip-path polygon 8 directions bulle de dialogue",
+  "steps": [
+    "Cliquez sur l'une des 8 flèches de la boussole pour orienter le triangle vers un côté ou un coin, puis choisissez Astuce des bordures ou clip-path.",
+    "Choisissez une forme isocèle, équilatérale ou scalène, réglez les curseurs de taille et indiquez une couleur de remplissage hexadécimale.",
+    "Activez la règle ::after pour obtenir une flèche d'infobulle, puis copiez la règle CSS ou téléchargez le fichier .css."
+  ],
+  "example": "Un triangle isocèle pointant vers le haut, de 40 × 24 px et de couleur #2563eb, donne width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; La base de 40 px est répartie entre deux bordures latérales transparentes de 20 px, tandis que la bordure inférieure de 24 px forme la pointe bleue visible.",
+  "faqs": [
+    {
+      "q": "Comment l'astuce des bordures CSS dessine-t-elle un triangle ?",
+      "a": "Quand un élément a width: 0 et height: 0, ses quatre bordures se rejoignent en diagonale dans une boîte de contenu de taille nulle. En colorant une bordure et en rendant les bordures voisines transparentes, on masque trois pans et il reste un triangle net, dont la base et la hauteur dépendent directement de border-width."
+    },
+    {
+      "q": "Faut-il utiliser l'astuce des bordures ou clip-path: polygon() ?",
+      "a": "Prenez l'astuce des bordures si vous devez prendre en charge d'anciens navigateurs, car elle n'utilise que des bordures CSS de base ; pour les e-mails HTML, testez dans les messageries visées, car la prise en charge varie. Préférez clip-path: polygon() pour les interfaces modernes si vous voulez des dégradés, des images de fond, une ombre filter: drop-shadow() (appliquée à un élément parent) ou des tailles fluides en pourcentage."
+    },
+    {
+      "q": "Comment positionner la flèche d'une infobulle CSS avec ::after ?",
+      "a": "Donnez position: relative à la boîte de l'infobulle, puis content: \"\" et position: absolute à .tooltip::after. Pour une flèche en haut, ajoutez bottom: 100%; left: 50%; transform: translateX(-50%); afin que la base plate de la flèche touche le bord supérieur et reste centrée horizontalement."
+    }
+  ],
+  "ui": {
+    "directionLabel": "Direction",
+    "dirTop": "Haut",
+    "dirTopRight": "En haut à droite",
+    "dirRight": "Droite",
+    "dirBottomRight": "En bas à droite",
+    "dirBottom": "Bas",
+    "dirBottomLeft": "En bas à gauche",
+    "dirLeft": "Gauche",
+    "dirTopLeft": "En haut à gauche",
+    "techniqueLabel": "Technique CSS",
+    "techniqueBorder": "Astuce des bordures",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "Type de triangle",
+    "shapeIsosceles": "Isocèle",
+    "shapeEquilateral": "Équilatéral",
+    "shapeScalene": "Scalène",
+    "dimensionsLabel": "Dimensions",
+    "sideLength": "Longueur du côté",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "offsetLeft": "Décalage gauche",
+    "offsetRight": "Décalage droit",
+    "offsetTop": "Décalage haut",
+    "offsetBottom": "Décalage bas",
+    "computedHeight": "Hauteur calculée",
+    "computedTotalWidth": "Largeur totale",
+    "computedTotalHeight": "Hauteur totale",
+    "equilateralCornerNote": "Les triangles de coin ont deux côtés égaux (triangle rectangle 45-45-90).",
+    "colorLabel": "Couleur de remplissage",
+    "colorPickerLabel": "Sélecteur de couleur",
+    "hexLabel": "Couleur hexadécimale",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "Inclure la règle ::after de la flèche d'infobulle",
+    "selectorLabel": "Sélecteur CSS",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "Aperçu en direct",
+    "tooltipSampleText": "Texte de l'infobulle",
+    "boxSizeMeta": "Taille de la boîte",
+    "outputLabel": "CSS généré",
+    "copyCss": "Copier le CSS",
+    "errorHex": "Saisissez une couleur hexadécimale valide à 3 ou 6 caractères, par exemple #2563eb ou #fff.",
+    "errorDimension": "La taille doit être comprise entre 4 px et 400 px.",
+    "errorOffset": "Les décalages doivent être compris entre 0 et 400 px et totaliser au moins 4 px.",
+    "errorSelector": "Saisissez un sélecteur CSS valide, par exemple .triangle ou .tooltip."
+  }
+}

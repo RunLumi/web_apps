@@ -5,7 +5,7 @@
   "description": "Convertissez des entiers jusqu’à 512 bits en binaire, octal, décimal, hexa ou base 2–36 : calcul BigInt exact, complément à deux et aperçu ASCII.",
   "keywords": "convertisseur de base numérique binaire octal décimal hexadécimal changement de base conversion décimal en binaire complément à deux bigint 8 bits 16 bits 32 bits 64 bits ascii",
   "steps": [
-    "Choisissez la base d’entrée (binaire, octal, décimal, hexadécimal ou une base personnalisée de 2 à 36) et saisissez votre entier. Les préfixes tels que 0x, 0b ou 0o et les séparateurs comme les espaces ou les tirets bas sont retirés automatiquement.",
+    "Choisissez la base d’entrée (binaire, octal, décimal, hexadécimal ou une base personnalisée de 2 à 36) et saisissez votre entier. Les espaces et les tirets bas sont retirés automatiquement, tout comme les préfixes 0b, 0o ou 0x lorsqu’ils correspondent à la base d’entrée ou que celle-ci est décimale.",
     "Au besoin, activez ou désactivez le groupement des chiffres et les majuscules ou minuscules, ou ajoutez une base de sortie personnalisée entre 2 et 36.",
     "Lisez les conversions BigInt exactes dans toutes les bases, examinez les motifs de bits en complément à deux signé sur 8, 16, 32 et 64 bits et l’aperçu des caractères ASCII imprimables, puis copiez le résultat de chaque base en un clic."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "Puis-je coller des valeurs préfixées comme 0xFF ou avec des tirets bas comme 0b1010_1010 ?",
-      "a": "Oui. Les espaces et les tirets bas utilisés comme séparateurs sont ignorés automatiquement. Les préfixes 0b, 0o et 0x sont retirés pour la base correspondante et, collés dans le champ décimal, ils sont détectés et lus en base 2, 8 ou 16."
+      "a": "Oui. Les espaces et les tirets bas utilisés comme séparateurs sont ignorés automatiquement. Les préfixes 0b, 0o et 0x sont retirés lorsqu’ils correspondent à la base d’entrée. Lorsque la base d’entrée est décimale (10), ils sont détectés et le nombre est lu en base 2, 8 ou 16. Avec toute autre base d’entrée, ils sont lus comme des chiffres ordinaires."
     }
   ],
   "ui": {
@@ -34,7 +34,7 @@
     "customInputBaseLabel": "Base d’entrée (2–36)",
     "valueLabel": "Valeur entière",
     "valuePlaceholder": "p. ex. 255, 0xFF, 0b1010_1010 ou -1",
-    "prefixHint": "Les préfixes 0b, 0o, 0x, les espaces et les tirets bas (_) sont retirés automatiquement.",
+    "prefixHint": "Les espaces, les tirets bas (_) et les préfixes 0b, 0o, 0x de la base choisie (les trois en décimal) sont retirés.",
     "detectedBaseNote": "Préfixe détecté : lecture en base {base}.",
     "presetsLabel": "Exemples rapides",
     "preset255": "255 (soit 0xFF)",
@@ -75,6 +75,7 @@
     "errorEmpty": "Saisissez un entier à convertir d’une base à l’autre.",
     "errorInvalidBase": "Choisissez une base entière entre 2 et 36.",
     "errorInvalidDigit": "Chiffre non valide pour la base choisie : {detail}.",
+    "invalidDigitDetail": "{digit} (base {base})",
     "errorTooLong": "La saisie dépasse la longueur maximale de {max} caractères.",
     "errorTooLarge": "La valeur dépasse la limite BigInt prise en charge de {max} bits."
   }

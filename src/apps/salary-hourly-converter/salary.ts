@@ -74,6 +74,9 @@ export const BIWEEKLY_PERIODS_PER_YEAR = 26;
 export const SEMIMONTHLY_PERIODS_PER_YEAR = 24;
 export const MONTHS_PER_YEAR = 12;
 
+// Absorbs float error: 1.1 weeks x 3 days is 3.3000000000000003, not 3.3.
+const DAY_TOLERANCE = 1e-9;
+
 export const LIMITS = {
   minAmount: 0,
   maxAmount: 100_000_000,
@@ -174,7 +177,7 @@ export function calculateSalary(input: SalaryInput): SalaryCalculationResult {
   const totalUnpaidDays = input.unpaidVacationDays + input.unpaidHolidays;
   const totalUnpaidHours = totalUnpaidDays * hoursPerDay;
 
-  if (totalUnpaidDays >= totalScheduledDays) {
+  if (totalUnpaidDays >= totalScheduledDays - DAY_TOLERANCE) {
     return { ok: false, error: 'unpaidExceedsScheduledDays' };
   }
 
@@ -185,7 +188,7 @@ export function calculateSalary(input: SalaryInput): SalaryCalculationResult {
   const totalPaidTimeOffDays = input.paidPtoDays + input.paidHolidays;
   const totalPaidTimeOffHours = totalPaidTimeOffDays * hoursPerDay;
 
-  if (totalPaidTimeOffDays >= paidDays) {
+  if (totalPaidTimeOffDays >= paidDays - DAY_TOLERANCE) {
     return { ok: false, error: 'paidTimeOffExceedsPaidDays' };
   }
 

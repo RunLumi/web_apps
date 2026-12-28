@@ -7,6 +7,7 @@ import {
   computeAsciiPreview,
   computeTwosComplement,
   convertBase,
+  formatError,
   getAllowedDigits,
 } from '../src/apps/base-converter/base.ts';
 
@@ -246,5 +247,30 @@ describe('base-converter', () => {
     const tooLarge = convertBase((MAX_MAGNITUDE + 1n).toString(16), 16);
     assert.equal(tooLarge.ok, false);
     if (!tooLarge.ok) assert.equal(tooLarge.error, 'tooLarge');
+  });
+
+  it('builds the invalid-digit message from the localized template', () => {
+    const ui = {
+      errorInvalidDigit: 'Chữ số không hợp lệ: {detail}.',
+      invalidDigitDetail: '{digit} (hệ {base})',
+    };
+    const message = (input: string, base: number) => {
+      const res = convertBase(input, base);
+      if (res.ok) assert.fail('expected an error');
+      return formatError(ui, res);
+    };
+    assert.equal(message('102', 2), 'Chữ số không hợp lệ: 2 (hệ 2).');
+    // A detected prefix reports the detected base, not the selected one.
+    assert.equal(message('0b12', 10), 'Chữ số không hợp lệ: 2 (hệ 2).');
+    // A typed "$" must be shown as typed.
+    assert.equal(message('1$', 10), 'Chữ số không hợp lệ: $ (hệ 10).');
+  });
+
+  it('reports an astral character whole in the invalid-digit detail', () => {
+    const res = convertBase('1😀', 10);
+    if (res.ok) assert.fail('expected an error');
+    assert.equal(res.error, 'invalidDigit');
+    assert.equal(res.detail, '😀');
+    assert.equal(res.base, 10);
   });
 });

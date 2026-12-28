@@ -5,7 +5,7 @@
   "description": "Converti interi fino a 512 bit tra binario, ottale, decimale, hex e basi 2–36 con BigInt esatto, complemento a due e anteprima ASCII.",
   "keywords": "convertitore sistemi numerici convertitore binario ottale decimale esadecimale convertitore di basi numeriche complemento a due bigint 8 bit 16 bit 32 bit 64 bit ascii",
   "steps": [
-    "Scegli la base di input (binario, ottale, decimale, esadecimale o una base personalizzata da 2 a 36) e inserisci il numero intero: i prefissi come 0x, 0b o 0o e i separatori come spazi o trattini bassi vengono rimossi automaticamente.",
+    "Scegli la base di input (binario, ottale, decimale, esadecimale o una base personalizzata da 2 a 36) e inserisci il numero intero. Gli spazi e i trattini bassi vengono rimossi automaticamente, così come i prefissi 0b, 0o o 0x quando corrispondono alla base di input o quando questa è decimale.",
     "Facoltativamente, attiva o disattiva il raggruppamento delle cifre e le lettere maiuscole o minuscole, oppure attiva una base di output personalizzata tra 2 e 36.",
     "Consulta le conversioni esatte con BigInt in tutte le basi, controlla i pattern di complemento a due con segno a 8, 16, 32 e 64 bit e l'anteprima ASCII stampabile, e copia il risultato di ogni base con un clic."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "Posso incollare letterali con prefisso come 0xFF o numeri con trattini bassi come 0b1010_1010?",
-      "a": "Sì. Gli spazi e i trattini bassi usati come separatori vengono ignorati automaticamente. I prefissi 0b, 0o e 0x vengono rimossi per le basi corrispondenti e, se incollati nel campo decimale, vengono riconosciuti e analizzati come base 2, 8 o 16."
+      "a": "Sì. Gli spazi e i trattini bassi usati come separatori vengono ignorati automaticamente. I prefissi 0b, 0o e 0x vengono rimossi quando corrispondono alla base di input. Quando la base di input è decimale (10), vengono riconosciuti e il numero viene analizzato in base 2, 8 o 16. Con qualsiasi altra base di input vengono letti come normali cifre."
     }
   ],
   "ui": {
@@ -34,7 +34,7 @@
     "customInputBaseLabel": "Base di input (2–36)",
     "valueLabel": "Valore intero",
     "valuePlaceholder": "es. 255, 0xFF, 0b1010_1010 o -1",
-    "prefixHint": "I prefissi 0b, 0o, 0x, gli spazi e i trattini bassi (_) vengono rimossi automaticamente.",
+    "prefixHint": "Spazi, trattini bassi (_) e i prefissi 0b, 0o, 0x della base scelta (tutti e tre in decimale) vengono rimossi.",
     "detectedBaseNote": "Prefisso rilevato: analizzato come base {base}.",
     "presetsLabel": "Preset rapidi",
     "preset255": "255 (0xFF)",
@@ -75,6 +75,7 @@
     "errorEmpty": "Inserisci un numero intero da convertire tra le basi.",
     "errorInvalidBase": "Scegli una base intera tra 2 e 36.",
     "errorInvalidDigit": "Cifra non valida per la base selezionata: {detail}.",
+    "invalidDigitDetail": "{digit} (base {base})",
     "errorTooLong": "L'input supera la lunghezza massima di {max} caratteri.",
     "errorTooLarge": "Il valore assoluto supera il limite BigInt supportato di {max} bit."
   }

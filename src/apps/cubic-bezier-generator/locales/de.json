@@ -1,0 +1,70 @@
+{
+  "name": "CSS cubic-bezier Visualisierer",
+  "title": "CSS cubic-bezier Generator für Easing-Kurven",
+  "summary": "Ziehen Sie die Kontrollpunkte, um CSS-Easing-Kurven zu formen, das Überschwingen mit linearer Bewegung zu vergleichen und die Regel zu kopieren.",
+  "description": "CSS cubic-bezier(x1, y1, x2, y2) erstellen: P1 und P2 ziehen, Überschwingen mit linearer Bewegung vergleichen, Kurve umkehren und CSS kopieren.",
+  "keywords": "css cubic-bezier generator easing kurve animation transition timing funktion overshoot überschwingen",
+  "steps": [
+    "Wählen Sie eine Vorlage oder ziehen Sie die Punkte P1 und P2 (oder nutzen Sie die vier Schieberegler), um die Easing-Kurve zu formen.",
+    "Stellen Sie die Dauer des Übergangs zwischen 150 und 2000 ms ein und klicken Sie auf Abspielen, um Ihre Kurve mit linearer Bewegung zu vergleichen.",
+    "Klicken Sie auf Kurve umkehren, um den Zeitverlauf rechnerisch zu spiegeln, und kopieren Sie dann die CSS-Regel für die Timing-Funktion oder die ganze transition."
+  ],
+  "example": "Ease Out Back verwendet cubic-bezier(0.34, 1.56, 0.64, 1). Zur Hälfte der Zeit (x = 0.5) erreicht y 1.0874, steigt bis zum Maximum von 1.098 (9.8 % über das Ziel hinaus) und kommt dann bei 1 zur Ruhe. Umgekehrt ergibt sich cubic-bezier(0.36, 0, 0.66, -0.56).",
+  "faqs": [
+    {
+      "q": "Warum müssen x1 und x2 zwischen 0 und 1 liegen, während y1 und y2 überschwingen dürfen?",
+      "a": "In CSS Easing Functions steht die waagerechte x-Achse für die normierte verstrichene Zeit, die nur vorwärts laufen kann. Die senkrechte y-Achse steht für den Fortschritt der Ausgabe, daher erzeugen Werte über 1 oder unter 0 realistische Effekte wie Überschwingen und Ausholen."
+    },
+    {
+      "q": "Worin unterscheidet sich eine CSS-cubic-bezier-Kurve von Federphysik?",
+      "a": "Eine cubic-bezier-Kurve läuft immer über eine feste Dauer und hat höchstens zwei Kontrollpunkte, wodurch sie für übliche Übergänge in Oberflächen schnell und vorhersehbar ist. Federphysik simuliert Steifigkeit, Dämpfung und Masse, sodass die Bewegung über unterschiedlich lange Zeit natürlich ausklingt und bei einer Unterbrechung weich reagiert."
+    },
+    {
+      "q": "Sollte ich bei Easing-Kurven trotzdem prefers-reduced-motion berücksichtigen?",
+      "a": "Ja. Überschwingen und weite Bewegungen können für bewegungsempfindliche Menschen unangenehm sein. Setzen Sie ausdrucksstarke Animationen in einen Block @media (prefers-reduced-motion: no-preference), oder verkürzen Sie die Dauer und wechseln Sie zu dezenten Deckkraft-Überblendungen, wenn weniger Bewegung gewünscht ist."
+    }
+  ],
+  "ui": {
+    "graphLabel": "Interaktives Diagramm der cubic-bezier-Easing-Kurve",
+    "p1HandleLabel": "Anfasser für Kontrollpunkt P1",
+    "p2HandleLabel": "Anfasser für Kontrollpunkt P2",
+    "axisTime": "Zeit (x)",
+    "presetsLabel": "Vorlagen",
+    "presetEase": "ease",
+    "presetEaseIn": "ease-in",
+    "presetEaseOut": "ease-out",
+    "presetEaseInOut": "ease-in-out",
+    "presetLinear": "linear",
+    "presetEaseOutBack": "Ease Out Back",
+    "presetSnappyUi": "Knackige UI",
+    "presetSmoothDecel": "Sanftes Abbremsen",
+    "presetMaterialStandard": "Material-Standard",
+    "x1Label": "x1 (Zeit)",
+    "y1Label": "y1 (Fortschritt)",
+    "x2Label": "x2 (Zeit)",
+    "y2Label": "y2 (Fortschritt)",
+    "durationLabel": "Dauer",
+    "msUnit": "ms",
+    "reverseBtn": "Kurve umkehren",
+    "previewLabel": "Bewegungsvorschau",
+    "customTrack": "Eigene Kurve",
+    "linearTrack": "Lineare Referenz",
+    "playBtn": "Abspielen",
+    "replayBtn": "Erneut abspielen",
+    "statusLabel": "Kurvenprofil",
+    "statusStandard": "Normal",
+    "statusOvershoot": "Überschwingen",
+    "minYLabel": "Y-Minimum",
+    "maxYLabel": "Y-Maximum",
+    "keywordLabel": "Passende Vorlage",
+    "keywordNone": "Benutzerdefiniert",
+    "timingLabel": "Timing-Funktion",
+    "transitionLabel": "Vollständige transition",
+    "copyTiming": "Timing kopieren",
+    "copyTransition": "transition kopieren",
+    "errInvalidNumber": "Bitte geben Sie gültige endliche Zahlen ein.",
+    "errXOutOfRange": "X-Koordinaten müssen zwischen 0 und 1 liegen.",
+    "errYOutOfRange": "Y-Koordinaten müssen zwischen -0.6 und 1.6 liegen.",
+    "errDurationOutOfRange": "Die Dauer muss zwischen 150 und 2000 ms liegen."
+  }
+}

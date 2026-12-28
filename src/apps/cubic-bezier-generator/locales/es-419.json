@@ -1,0 +1,70 @@
+{
+  "name": "Visualizador CSS cubic-bezier",
+  "title": "Generador CSS cubic-bezier: curvas de easing",
+  "summary": "Arrastra los puntos de control para dar forma a curvas de easing CSS, compara el rebote con el movimiento lineal y copia la regla.",
+  "description": "Crea funciones CSS cubic-bezier(x1, y1, x2, y2): arrastra P1 y P2, compara el rebote con el movimiento lineal, invierte la curva y copia el CSS.",
+  "keywords": "css cubic-bezier easing curva de animación transition función de temporización rebote overshoot generador",
+  "steps": [
+    "Elige un ajuste predefinido o arrastra los puntos P1 y P2 (o usa los cuatro controles deslizantes) para modelar la curva de easing.",
+    "Define la duración de la transición entre 150 y 2000 ms y presiona Reproducir para comparar tu curva con el movimiento lineal.",
+    "Haz clic en Invertir curva para reflejar matemáticamente la temporización y luego copia la regla CSS de la función de temporización o la transition completa."
+  ],
+  "example": "Ease Out Back usa cubic-bezier(0.34, 1.56, 0.64, 1). A la mitad del tiempo (x = 0.5), y vale 1.0874 y llega a un máximo de 1.098 (un 9.8% más allá del destino) antes de asentarse en 1. Al invertirla se obtiene cubic-bezier(0.36, 0, 0.66, -0.56).",
+  "faqs": [
+    {
+      "q": "¿Por qué x1 y x2 deben estar entre 0 y 1 mientras que y1 e y2 pueden salirse de ese rango?",
+      "a": "En CSS Easing Functions, el eje horizontal x representa el tiempo transcurrido normalizado, que debe avanzar sin retroceder. El eje vertical y representa el progreso de salida, así que los valores mayores que 1 o menores que 0 crean efectos realistas de rebote y anticipación."
+    },
+    {
+      "q": "¿En qué se diferencia una curva CSS cubic-bezier de la física de resortes?",
+      "a": "Una curva cubic-bezier siempre dura un tiempo fijo y tiene como máximo dos puntos de control, por lo que es rápida y predecible para las transiciones de interfaz habituales. La física de resortes simula rigidez, amortiguación y masa, de modo que el movimiento se asienta de forma natural con duraciones variables y reacciona con suavidad si se interrumpe a la mitad."
+    },
+    {
+      "q": "¿Debo seguir respetando prefers-reduced-motion al usar curvas de easing?",
+      "a": "Sí. El rebote y las transiciones de largo recorrido pueden incomodar a las personas sensibles al movimiento. Coloca las animaciones expresivas dentro de un bloque @media (prefers-reduced-motion: no-preference), o acorta las duraciones y cambia a fundidos sutiles de opacidad cuando se pida menos movimiento."
+    }
+  ],
+  "ui": {
+    "graphLabel": "Gráfico interactivo de la curva de easing cubic-bezier",
+    "p1HandleLabel": "Punto de control P1",
+    "p2HandleLabel": "Punto de control P2",
+    "axisTime": "Tiempo (x)",
+    "presetsLabel": "Ajustes predefinidos",
+    "presetEase": "ease",
+    "presetEaseIn": "ease-in",
+    "presetEaseOut": "ease-out",
+    "presetEaseInOut": "ease-in-out",
+    "presetLinear": "linear",
+    "presetEaseOutBack": "Ease Out Back",
+    "presetSnappyUi": "Interfaz ágil",
+    "presetSmoothDecel": "Desaceleración suave",
+    "presetMaterialStandard": "Material estándar",
+    "x1Label": "x1 (tiempo)",
+    "y1Label": "y1 (progreso)",
+    "x2Label": "x2 (tiempo)",
+    "y2Label": "y2 (progreso)",
+    "durationLabel": "Duración",
+    "msUnit": "ms",
+    "reverseBtn": "Invertir curva",
+    "previewLabel": "Vista previa del movimiento",
+    "customTrack": "Curva personalizada",
+    "linearTrack": "Referencia lineal",
+    "playBtn": "Reproducir",
+    "replayBtn": "Repetir",
+    "statusLabel": "Perfil de la curva",
+    "statusStandard": "Estándar",
+    "statusOvershoot": "Con rebote",
+    "minYLabel": "Y mínima",
+    "maxYLabel": "Y máxima",
+    "keywordLabel": "Ajuste coincidente",
+    "keywordNone": "Personalizado",
+    "timingLabel": "Función de temporización",
+    "transitionLabel": "Transition completa",
+    "copyTiming": "Copiar función",
+    "copyTransition": "Copiar transition",
+    "errInvalidNumber": "Ingresa números finitos válidos.",
+    "errXOutOfRange": "Las coordenadas X deben estar entre 0 y 1.",
+    "errYOutOfRange": "Las coordenadas Y deben estar entre -0.6 y 1.6.",
+    "errDurationOutOfRange": "La duración debe estar entre 150 y 2000 ms."
+  }
+}

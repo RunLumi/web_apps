@@ -107,6 +107,7 @@
     "errFieldMaxSize": "最大サイズ：",
     "errFieldMinViewport": "最小ビューポート：",
     "errFieldMaxViewport": "最大ビューポート：",
-    "errFieldRootFontSize": "ルートのフォントサイズ："
+    "errFieldRootFontSize": "ルートのフォントサイズ：",
+    "fieldError": "{label}：{message}"
   }
 }

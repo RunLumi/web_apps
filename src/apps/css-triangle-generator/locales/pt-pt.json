@@ -1,0 +1,74 @@
+{
+  "name": "Gerador de triângulos CSS",
+  "title": "Gerador de triângulos CSS e setas de tooltip (clip-path)",
+  "summary": "Crie triângulos CSS nítidos e setas de tooltip em 8 direções com o truque dos rebordos ou com clip-path.",
+  "description": "Crie triângulos CSS e setas ::after para tooltips em 8 direções, com rebordos ou clip-path. Escolha forma, tamanho e cor e copie ou transfira o CSS.",
+  "keywords": "gerador triangulos css seta dica de ferramenta tooltip truque dos rebordos border clip-path polygon 8 direcoes balao",
+  "steps": [
+    "Carregue numa das 8 setas da bússola para apontar o triângulo para um lado ou um canto e escolha Truque dos rebordos ou clip-path.",
+    "Escolha a forma isósceles, equilátera ou escalena, arraste os controlos de tamanho e indique uma cor de preenchimento hexadecimal.",
+    "Ative a regra ::after se precisar de uma seta de balão e, em seguida, copie a regra CSS ou transfira o ficheiro .css."
+  ],
+  "example": "Um triângulo isósceles a apontar para cima, com 40 × 24 px e a cor #2563eb, produz width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; A base de 40 px é repartida por dois rebordos laterais transparentes de 20 px, enquanto o rebordo inferior de 24 px forma o vértice azul visível.",
+  "faqs": [
+    {
+      "q": "Como é que o truque dos rebordos em CSS desenha um triângulo?",
+      "a": "Quando um elemento tem width: 0 e height: 0, os seus quatro rebordos encontram-se em diagonais dentro de uma caixa de conteúdo sem dimensão. Ao dar cor a um rebordo e deixar transparentes os adjacentes, ocultam-se três cunhas e fica um triângulo nítido, cuja base e altura são controladas diretamente por border-width."
+    },
+    {
+      "q": "Devo usar o truque dos rebordos ou clip-path: polygon()?",
+      "a": "Use o truque dos rebordos quando precisar de suportar navegadores antigos, pois usa apenas rebordos CSS básicos; no e-mail HTML, teste nos clientes de destino, porque o suporte varia. Escolha clip-path: polygon() em interfaces modernas quando quiser gradientes, imagens de fundo, sombra com filter: drop-shadow() (aplicado a um elemento pai) ou tamanhos fluidos em percentagem."
+    },
+    {
+      "q": "Como posiciono a seta de um tooltip em CSS com ::after?",
+      "a": "Defina position: relative na caixa do tooltip e aplique content: \"\" e position: absolute a .tooltip::after. Para uma seta em cima, use bottom: 100%; left: 50%; transform: translateX(-50%); para que a base plana da seta fique unida ao topo da caixa e centrada na horizontal."
+    }
+  ],
+  "ui": {
+    "directionLabel": "Direção",
+    "dirTop": "Para cima",
+    "dirTopRight": "Canto superior direito",
+    "dirRight": "Para a direita",
+    "dirBottomRight": "Canto inferior direito",
+    "dirBottom": "Para baixo",
+    "dirBottomLeft": "Canto inferior esquerdo",
+    "dirLeft": "Para a esquerda",
+    "dirTopLeft": "Canto superior esquerdo",
+    "techniqueLabel": "Técnica CSS",
+    "techniqueBorder": "Truque dos rebordos",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "Tipo de triângulo",
+    "shapeIsosceles": "Isósceles",
+    "shapeEquilateral": "Equilátero",
+    "shapeScalene": "Escaleno",
+    "dimensionsLabel": "Dimensões",
+    "sideLength": "Comprimento do lado",
+    "width": "Largura",
+    "height": "Altura",
+    "offsetLeft": "Desvio à esquerda",
+    "offsetRight": "Desvio à direita",
+    "offsetTop": "Desvio superior",
+    "offsetBottom": "Desvio inferior",
+    "computedHeight": "Altura calculada",
+    "computedTotalWidth": "Largura total",
+    "computedTotalHeight": "Altura total",
+    "equilateralCornerNote": "Os triângulos de canto usam catetos iguais (triângulo retângulo 45-45-90).",
+    "colorLabel": "Cor de preenchimento",
+    "colorPickerLabel": "Seletor de cores",
+    "hexLabel": "Cor hexadecimal",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "Incluir a regra ::after da seta do tooltip",
+    "selectorLabel": "Seletor CSS",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "Pré-visualização em direto",
+    "tooltipSampleText": "Dica de exemplo",
+    "boxSizeMeta": "Tamanho da caixa",
+    "outputLabel": "CSS gerado",
+    "copyCss": "Copiar CSS",
+    "errorHex": "Introduza uma cor hexadecimal válida com 3 ou 6 dígitos, como #2563eb ou #fff.",
+    "errorDimension": "O tamanho tem de estar entre 4 px e 400 px.",
+    "errorOffset": "Os desvios têm de estar entre 0 e 400 px e somar pelo menos 4 px.",
+    "errorSelector": "Introduza um seletor CSS válido, como .triangle ou .tooltip."
+  }
+}

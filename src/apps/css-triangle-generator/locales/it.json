@@ -1,0 +1,74 @@
+{
+  "name": "Generatore di triangoli CSS",
+  "title": "Generatore di triangoli CSS e frecce tooltip (clip-path)",
+  "summary": "Crea triangoli CSS nitidi e frecce per tooltip in 8 direzioni con il trucco dei bordi oppure con clip-path.",
+  "description": "Triangoli CSS e frecce ::after per tooltip in 8 direzioni, con bordi o clip-path. Scegli forma, misure e colore hex, poi copia o scarica il CSS.",
+  "keywords": "generatore triangoli css freccia tooltip trucco dei bordi clip-path polygon 8 direzioni fumetto",
+  "steps": [
+    "Fai clic su una delle 8 frecce della bussola per puntare il triangolo verso un lato o un angolo, poi scegli Trucco dei bordi o clip-path.",
+    "Scegli la forma isoscele, equilatera o scalena, trascina i cursori delle misure e inserisci un colore di riempimento esadecimale.",
+    "Attiva la regola ::after se ti serve la freccia di un fumetto, poi copia la regola CSS o scarica il file .css."
+  ],
+  "example": "Un triangolo isoscele che punta verso l’alto, di 40 × 24 px e di colore #2563eb, produce width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; La base di 40 px è divisa in due bordi laterali trasparenti di 20 px, mentre il bordo inferiore di 24 px forma la punta blu visibile.",
+  "faqs": [
+    {
+      "q": "Come fa il trucco dei bordi CSS a disegnare un triangolo?",
+      "a": "Quando un elemento ha width: 0 e height: 0, i suoi quattro bordi si incontrano lungo diagonali in un riquadro di contenuto senza dimensioni. Colorando un bordo e rendendo trasparenti quelli adiacenti si nascondono tre spicchi e resta un triangolo nitido, con base e altezza controllate direttamente da border-width."
+    },
+    {
+      "q": "Meglio il trucco dei bordi o clip-path: polygon()?",
+      "a": "Usa il trucco dei bordi quando devi supportare browser datati, perché sfrutta solo i normali bordi CSS; per le e-mail HTML, fai una prova nei client di destinazione, perché il supporto varia. Scegli clip-path: polygon() nelle interfacce moderne se vuoi sfumature, immagini di sfondo, ombre con filter: drop-shadow() (applicato a un elemento genitore) o misure fluide in percentuale."
+    },
+    {
+      "q": "Come si posiziona la freccia di un tooltip CSS con ::after?",
+      "a": "Assegna position: relative al riquadro del tooltip, poi content: \"\" e position: absolute a .tooltip::after. Per una freccia in alto imposta bottom: 100%; left: 50%; transform: translateX(-50%); così la base piatta della freccia aderisce al bordo superiore e resta centrata in orizzontale."
+    }
+  ],
+  "ui": {
+    "directionLabel": "Direzione",
+    "dirTop": "In alto",
+    "dirTopRight": "In alto a destra",
+    "dirRight": "A destra",
+    "dirBottomRight": "In basso a destra",
+    "dirBottom": "In basso",
+    "dirBottomLeft": "In basso a sinistra",
+    "dirLeft": "A sinistra",
+    "dirTopLeft": "In alto a sinistra",
+    "techniqueLabel": "Tecnica CSS",
+    "techniqueBorder": "Trucco dei bordi",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "Tipo di triangolo",
+    "shapeIsosceles": "Isoscele",
+    "shapeEquilateral": "Equilatero",
+    "shapeScalene": "Scaleno",
+    "dimensionsLabel": "Misure",
+    "sideLength": "Lunghezza del lato",
+    "width": "Larghezza",
+    "height": "Altezza",
+    "offsetLeft": "Scostamento sinistro",
+    "offsetRight": "Scostamento destro",
+    "offsetTop": "Scostamento superiore",
+    "offsetBottom": "Scostamento inferiore",
+    "computedHeight": "Altezza calcolata",
+    "computedTotalWidth": "Larghezza totale",
+    "computedTotalHeight": "Altezza totale",
+    "equilateralCornerNote": "I triangoli d’angolo hanno cateti uguali (triangolo rettangolo 45-45-90).",
+    "colorLabel": "Colore di riempimento",
+    "colorPickerLabel": "Selettore colore",
+    "hexLabel": "Colore esadecimale",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "Includi la regola ::after per la freccia del tooltip",
+    "selectorLabel": "Selettore CSS",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "Anteprima dal vivo",
+    "tooltipSampleText": "Suggerimento di esempio",
+    "boxSizeMeta": "Dimensioni del riquadro",
+    "outputLabel": "CSS generato",
+    "copyCss": "Copia CSS",
+    "errorHex": "Inserisci un colore esadecimale valido di 3 o 6 cifre, per esempio #2563eb o #fff.",
+    "errorDimension": "La misura deve essere compresa tra 4 px e 400 px.",
+    "errorOffset": "Gli scostamenti devono essere tra 0 e 400 px e sommare almeno 4 px.",
+    "errorSelector": "Inserisci un selettore CSS valido, per esempio .triangle o .tooltip."
+  }
+}

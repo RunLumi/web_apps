@@ -5,7 +5,7 @@
   "description": "Ganzzahlen bis 512 Bit zwischen Binär, Oktal, Dezimal, Hex und Basis 2–36 umrechnen: exakt mit BigInt, mit Zweierkomplement und ASCII-Vorschau.",
   "keywords": "zahlensystem umrechner binär oktal dezimal hexadezimal basis umrechnen dezimal in binär hex rechner zweierkomplement bigint 8 bit 16 bit 32 bit 64 bit ascii",
   "steps": [
-    "Wähle die Eingabebasis (Binär, Oktal, Dezimal, Hexadezimal oder eine eigene Basis von 2 bis 36) und gib deine Ganzzahl ein. Präfixe wie 0x, 0b oder 0o und Trennzeichen wie Leerzeichen oder Unterstriche werden automatisch entfernt.",
+    "Wähle die Eingabebasis (Binär, Oktal, Dezimal, Hexadezimal oder eine eigene Basis von 2 bis 36) und gib deine Ganzzahl ein. Leerzeichen und Unterstriche werden automatisch entfernt, die Präfixe 0b, 0o und 0x dann, wenn sie zur Eingabebasis passen oder diese Dezimal ist.",
     "Schalte bei Bedarf die Zifferngruppierung und die Groß- oder Kleinschreibung um oder aktiviere eine eigene Ausgabebasis zwischen 2 und 36.",
     "Lies die exakten BigInt-Ergebnisse für alle Basen ab, prüfe die Zweierkomplement-Bitmuster mit Vorzeichen für 8, 16, 32 und 64 Bit sowie die Vorschau druckbarer ASCII-Zeichen und kopiere das Ergebnis jeder Basis mit einem Klick."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "Kann ich Werte mit Präfix wie 0xFF oder mit Unterstrichen wie 0b1010_1010 einfügen?",
-      "a": "Ja. Leerzeichen und Unterstriche als Trennzeichen werden automatisch ignoriert. Die Präfixe 0b, 0o und 0x werden bei der passenden Basis entfernt; fügst du sie in das Dezimalfeld ein, werden sie erkannt und als Basis 2, 8 oder 16 gelesen."
+      "a": "Ja. Leerzeichen und Unterstriche als Trennzeichen werden automatisch ignoriert. Die Präfixe 0b, 0o und 0x werden entfernt, wenn sie zur Eingabebasis passen. Ist die Eingabebasis Dezimal (10), werden sie erkannt und die Zahl wird zur Basis 2, 8 oder 16 gelesen. Bei jeder anderen Eingabebasis gelten sie als normale Ziffern."
     }
   ],
   "ui": {
@@ -34,7 +34,7 @@
     "customInputBaseLabel": "Eingabebasis (2–36)",
     "valueLabel": "Ganzzahl",
     "valuePlaceholder": "z. B. 255, 0xFF, 0b1010_1010 oder -1",
-    "prefixHint": "Die Präfixe 0b, 0o, 0x, Leerzeichen und Unterstriche (_) werden automatisch entfernt.",
+    "prefixHint": "Leerzeichen, Unterstriche (_) und die zur Basis passenden Präfixe 0b, 0o, 0x (bei Dezimal alle) werden entfernt.",
     "detectedBaseNote": "Präfix erkannt – als Basis {base} gelesen.",
     "presetsLabel": "Schnellbeispiele",
     "preset255": "255 (hex 0xFF)",
@@ -75,6 +75,7 @@
     "errorEmpty": "Gib eine Ganzzahl ein, um sie zwischen den Basen umzurechnen.",
     "errorInvalidBase": "Wähle eine ganzzahlige Basis zwischen 2 und 36.",
     "errorInvalidDigit": "Ungültige Ziffer für die gewählte Basis: {detail}.",
+    "invalidDigitDetail": "{digit} (Basis {base})",
     "errorTooLong": "Die Eingabe überschreitet die maximale Länge von {max} Zeichen.",
     "errorTooLarge": "Der Betrag überschreitet das unterstützte BigInt-Limit von {max} Bit."
   }

@@ -293,3 +293,17 @@ test('buildSalaryCsv defaults to the comma layout with decimal points', () => {
     buildSalaryCsv(res.data, SAMPLE_LABELS, { delimiter: ',', decimal: '.' }),
   );
 });
+
+test('time off equal to a fractional schedule is rejected despite float error', () => {
+  // 1.1 weeks x 3 days is 3.3000000000000003 in floating point.
+  const short = { ...DEFAULT_INPUT, weeksPerYear: 1.1, daysPerWeek: 3, hoursPerWeek: 24 };
+
+  const unpaid = calculateSalary({ ...short, unpaidVacationDays: 3.3, paidPtoDays: 0, paidHolidays: 0 });
+  assert.deepEqual(unpaid, { ok: false, error: 'unpaidExceedsScheduledDays' });
+
+  const paid = calculateSalary({ ...short, paidPtoDays: 3.3, paidHolidays: 0 });
+  assert.deepEqual(paid, { ok: false, error: 'paidTimeOffExceedsPaidDays' });
+
+  const justBelow = calculateSalary({ ...short, paidPtoDays: 3.2, paidHolidays: 0 });
+  assert.ok(justBelow.ok);
+});

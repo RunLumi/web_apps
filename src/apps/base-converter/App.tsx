@@ -3,11 +3,9 @@ import { Copy } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
 import {
   MAX_BASE,
-  MAX_BITS,
-  MAX_INPUT_LENGTH,
   MIN_BASE,
   convertBase,
-  type BaseErrorCode,
+  formatError,
 } from './base';
 
 type InputBaseMode = '2' | '8' | '10' | '16' | 'custom';
@@ -26,25 +24,6 @@ const PRESETS: readonly Preset[] = [
   { id: 'int32-max', value: '2147483647', baseMode: '10', labelKey: 'presetInt32Max' },
   { id: 'neg-one', value: '-1', baseMode: '10', labelKey: 'presetNegOne' },
 ];
-
-function formatError(
-  ui: Record<string, string>,
-  error: BaseErrorCode,
-  detail?: string,
-): string {
-  switch (error) {
-    case 'empty':
-      return ui.errorEmpty;
-    case 'invalidBase':
-      return ui.errorInvalidBase;
-    case 'invalidDigit':
-      return ui.errorInvalidDigit.replace('{detail}', detail ?? '');
-    case 'tooLong':
-      return ui.errorTooLong.replace('{max}', detail ?? String(MAX_INPUT_LENGTH));
-    case 'tooLarge':
-      return ui.errorTooLarge.replace('{max}', detail ?? String(MAX_BITS));
-  }
-}
 
 export default function App({ ui, common }: AppProps) {
   const [inputValue, setInputValue] = useState('255');
@@ -218,7 +197,7 @@ export default function App({ ui, common }: AppProps) {
         </div>
 
         {!result.ok ? (
-          <p role="alert">{formatError(ui, result.error, result.detail)}</p>
+          <p role="alert">{formatError(ui, result)}</p>
         ) : (
           <div className="stack" aria-live="polite">
             <div className="table-scroll">

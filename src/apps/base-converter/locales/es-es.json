@@ -5,7 +5,7 @@
   "description": "Pasa enteros de hasta 512 bits entre binario, octal, decimal, hexadecimal y bases 2–36 con BigInt exacto, complemento a dos y vista previa ASCII.",
   "keywords": "conversor de bases numéricas sistemas de numeración binario octal decimal hexadecimal pasar de decimal a binario complemento a dos bigint 8 bits 16 bits 32 bits 64 bits ascii",
   "steps": [
-    "Elige la base de entrada (binario, octal, decimal, hexadecimal o una base personalizada de 2 a 36) e introduce el número entero. Los prefijos como 0x, 0b u 0o y los separadores como espacios o guiones bajos se eliminan automáticamente.",
+    "Elige la base de entrada (binario, octal, decimal, hexadecimal o una base personalizada de 2 a 36) e introduce el número entero. Los espacios y los guiones bajos se eliminan automáticamente, al igual que los prefijos 0b, 0o o 0x cuando coinciden con la base de entrada o cuando esta es decimal.",
     "Si quieres, activa o desactiva la agrupación de cifras y las mayúsculas o minúsculas, o añade una base de salida personalizada entre 2 y 36.",
     "Consulta las conversiones exactas con BigInt en todas las bases, revisa los patrones de bits en complemento a dos con signo de 8, 16, 32 y 64 bits y la vista previa de ASCII imprimible, y copia el resultado de cada base con un clic."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "¿Puedo pegar literales con prefijo como 0xFF o números con guiones bajos como 0b1010_1010?",
-      "a": "Sí. Los espacios y los guiones bajos usados como separadores se ignoran automáticamente. Los prefijos 0b, 0o y 0x se eliminan en su base correspondiente y, si los pegas en el campo decimal, se detectan y se interpretan en base 2, 8 o 16."
+      "a": "Sí. Los espacios y los guiones bajos usados como separadores se ignoran automáticamente. Los prefijos 0b, 0o y 0x se eliminan cuando coinciden con la base de entrada. Si la base de entrada es decimal (10), se detectan y el número se interpreta en base 2, 8 o 16. Con cualquier otra base de entrada, se leen como cifras normales."
     }
   ],
   "ui": {
@@ -34,7 +34,7 @@
     "customInputBaseLabel": "Base de entrada (2–36)",
     "valueLabel": "Número entero",
     "valuePlaceholder": "p. ej., 255, 0xFF, 0b1010_1010 o -1",
-    "prefixHint": "Los prefijos 0b, 0o, 0x, los espacios y los guiones bajos (_) se eliminan automáticamente.",
+    "prefixHint": "Se eliminan los espacios, los guiones bajos (_) y los prefijos 0b, 0o, 0x de la base elegida (en decimal, los tres).",
     "detectedBaseNote": "Prefijo detectado: se ha interpretado en base {base}.",
     "presetsLabel": "Ejemplos rápidos",
     "preset255": "255 (0xFF en hex)",
@@ -75,6 +75,7 @@
     "errorEmpty": "Introduce un número entero para convertirlo entre bases.",
     "errorInvalidBase": "Elige una base entera entre 2 y 36.",
     "errorInvalidDigit": "Cifra no válida para la base seleccionada: {detail}.",
+    "invalidDigitDetail": "{digit} (base {base})",
     "errorTooLong": "La entrada supera la longitud máxima de {max} caracteres.",
     "errorTooLarge": "La magnitud supera el límite de {max} bits admitido con BigInt."
   }

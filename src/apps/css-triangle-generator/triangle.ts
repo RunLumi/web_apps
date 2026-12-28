@@ -175,9 +175,29 @@ export function validateHexColor(raw: string): Result<string, 'invalid_hex'> {
   return { ok: true, value: trimmed.toLowerCase() };
 }
 
+/** Splits a selector list at its commas, leaving commas inside quoted attribute values alone. */
+export function splitSelectorList(selector: string): string[] {
+  return selector.split(/,(?=(?:[^"']|"[^"]*"|'[^']*')*$)/).map((part) => part.trim());
+}
+
+/** Accessible name of the triangle preview, built from labels that are already translated. */
+export function previewName(
+  previewLabel: string,
+  directionName: string,
+  boxWidth: number,
+  boxHeight: number,
+): string {
+  return `${previewLabel}: ${directionName}, ${boxWidth} × ${boxHeight} px`;
+}
+
 export function validateSelector(raw: string): Result<string, 'invalid_selector'> {
   const trimmed = raw.trim();
-  if (!trimmed || trimmed.length > 64 || !SELECTOR_PATTERN.test(trimmed)) {
+  if (
+    !trimmed ||
+    trimmed.length > 64 ||
+    !SELECTOR_PATTERN.test(trimmed) ||
+    splitSelectorList(trimmed).some((part) => !part)
+  ) {
     return { ok: false, error: 'invalid_selector' };
   }
   return { ok: true, value: trimmed };
@@ -467,7 +487,10 @@ export function generateTriangle(input: TriangleInput): Result<TriangleOutput> {
       '  border-radius: 6px;',
       '}',
       '',
-      `${selector}::after {`,
+      // Every selector of a list needs its own ::after, not only the last one.
+      `${splitSelectorList(selector)
+        .map((part) => `${part}::after`)
+        .join(', ')} {`,
       '  content: "";',
       '  position: absolute;',
       ...posLines,

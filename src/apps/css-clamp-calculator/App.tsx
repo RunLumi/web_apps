@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { IconAlertTriangle, IconArrowsExchange, IconCheck, IconRestore } from '@tabler/icons-react';
 import { Copy, Range } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
@@ -10,7 +10,10 @@ import {
   CSS_PROPERTIES,
   DEFAULT_INPUT,
   evaluateAtViewport,
+  formatFieldError,
   formatNum,
+  invalidAttrs,
+  joinLabelledError,
   parseNumericField,
   type ClampOutput,
   type ClampPreset,
@@ -113,7 +116,7 @@ function getPresetLabel(ui: Record<string, string>, key: ClampPreset['labelKey']
 }
 
 function formatErrorText(ui: Record<string, string>, err: FieldError): string {
-  return `${getFieldLabel(ui, err.field)} ${getErrorMessage(ui, err.code)}`;
+  return joinLabelledError(getFieldLabel(ui, err.field), getErrorMessage(ui, err.code));
 }
 
 function zoneBadgeStyle(zone: ClampZone): {
@@ -398,6 +401,8 @@ function CurvePlot({
 }
 
 export default function App({ ui, common }: AppProps) {
+  const errorId = useId();
+  const scaleErrorId = useId();
   const [unit, setUnit] = useState<SizeUnit>(DEFAULT_INPUT.unit);
   const [property, setProperty] = useState<CssProperty>(DEFAULT_INPUT.property);
   const [minSizeStr, setMinSizeStr] = useState(String(DEFAULT_INPUT.minSize));
@@ -456,7 +461,7 @@ export default function App({ ui, common }: AppProps) {
 
   const scaleState = useMemo(() => {
     if (!calc) {
-      return { ok: false as const, message: '' };
+      return { ok: false as const, message: '', labelKey: null };
     }
     const built = buildTypeScaleFromFields(
       {
@@ -472,8 +477,12 @@ export default function App({ ui, common }: AppProps) {
       },
     );
     if (!built.ok) {
-      const message = `${ui[built.labelKey]}: ${getErrorMessage(ui, built.error)}`;
-      return { ok: false as const, message };
+      const message = formatFieldError(
+        ui.fieldError,
+        ui[built.labelKey],
+        getErrorMessage(ui, built.error),
+      );
+      return { ok: false as const, message, labelKey: built.labelKey };
     }
     return { ok: true as const, value: built.value };
   }, [calc, scaleBaseMinStr, scaleBaseMaxStr, scaleMinRatioStr, scaleMaxRatioStr, ui]);
@@ -524,6 +533,8 @@ export default function App({ ui, common }: AppProps) {
     setScaleMaxRatioStr(DEFAULT_SCALE.maxRatio);
   }
 
+  const errorField = calcResult.ok ? null : calcResult.field;
+  const scaleErrorKey = scaleState.ok ? null : scaleState.labelKey;
   const unitSuffix = unit === 'rem' ? ui.unitRem : ui.unitPx;
   const isBoxPreview =
     property === 'padding' || property === 'gap' || property === 'margin' || property === 'width';
@@ -586,6 +597,7 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={minSizeStr}
+                {...invalidAttrs(errorField === 'minSize', errorId)}
                 onChange={(e) => setMinSizeStr(e.target.value)}
               />
             </label>
@@ -596,6 +608,7 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={maxSizeStr}
+                {...invalidAttrs(errorField === 'maxSize', errorId)}
                 onChange={(e) => setMaxSizeStr(e.target.value)}
               />
             </label>
@@ -609,6 +622,7 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={minViewportStr}
+                {...invalidAttrs(errorField === 'minViewport', errorId)}
                 onChange={(e) => setMinViewportStr(e.target.value)}
               />
             </label>
@@ -619,6 +633,7 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={maxViewportStr}
+                {...invalidAttrs(errorField === 'maxViewport', errorId)}
                 onChange={(e) => setMaxViewportStr(e.target.value)}
               />
             </label>
@@ -631,6 +646,7 @@ export default function App({ ui, common }: AppProps) {
               inputMode="decimal"
               dir="ltr"
               value={rootFontStr}
+              {...invalidAttrs(errorField === 'rootFontSize', errorId)}
               onChange={(e) => setRootFontStr(e.target.value)}
             />
           </label>
@@ -647,7 +663,7 @@ export default function App({ ui, common }: AppProps) {
           </div>
 
           {!calcResult.ok && (
-            <p role="alert" style={{ color: '#b91c1c', fontWeight: 600, margin: 0 }}>
+            <p id={errorId} role="alert" style={{ color: '#b91c1c', fontWeight: 600, margin: 0 }}>
               {formatErrorText(ui, { code: calcResult.error, field: calcResult.field })}
             </p>
           )}
@@ -977,6 +993,7 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={scaleBaseMinStr}
+                {...invalidAttrs(scaleErrorKey === 'scaleBaseMinLabel', scaleErrorId)}
                 onChange={(e) => setScaleBaseMinStr(e.target.value)}
               />
             </label>
@@ -987,6 +1004,7 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={scaleBaseMaxStr}
+                {...invalidAttrs(scaleErrorKey === 'scaleBaseMaxLabel', scaleErrorId)}
                 onChange={(e) => setScaleBaseMaxStr(e.target.value)}
               />
             </label>
@@ -997,6 +1015,7 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={scaleMinRatioStr}
+                {...invalidAttrs(scaleErrorKey === 'scaleMinRatioLabel', scaleErrorId)}
                 onChange={(e) => setScaleMinRatioStr(e.target.value)}
               />
             </label>
@@ -1007,13 +1026,14 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={scaleMaxRatioStr}
+                {...invalidAttrs(scaleErrorKey === 'scaleMaxRatioLabel', scaleErrorId)}
                 onChange={(e) => setScaleMaxRatioStr(e.target.value)}
               />
             </label>
           </div>
 
           {!scaleState.ok ? (
-            <p role="alert" style={{ color: '#b91c1c', fontWeight: 600, margin: 0 }}>
+            <p id={scaleErrorId} role="alert" style={{ color: '#b91c1c', fontWeight: 600, margin: 0 }}>
               {scaleState.message}
             </p>
           ) : (

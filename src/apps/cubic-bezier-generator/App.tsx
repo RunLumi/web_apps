@@ -16,7 +16,9 @@ import {
   clampCoord,
   formatCoord,
   formatCssSnippets,
+  handleValueText,
   matchPreset,
+  nudgeHandle,
   reverseBezier,
   sampleCurve,
   type BezierErrorCode,
@@ -157,30 +159,10 @@ export default function App({ ui, common }: AppProps) {
 
   const handleHandleKeyDown = useCallback(
     (handle: 'p1' | 'p2') => (e: KeyboardEvent<SVGCircleElement>) => {
-      const step = e.shiftKey ? 0.1 : 0.01;
-      let dx = 0;
-      let dy = 0;
-      if (e.key === 'ArrowLeft') dx = -step;
-      else if (e.key === 'ArrowRight') dx = step;
-      else if (e.key === 'ArrowUp') dy = step;
-      else if (e.key === 'ArrowDown') dy = -step;
-      else return;
-
+      if (!nudgeHandle(DEFAULT_POINTS, handle, e)) return;
       e.preventDefault();
-      setPoints((prev) => {
-        if (handle === 'p1') {
-          return {
-            ...prev,
-            x1: Math.round(clampCoord(prev.x1 + dx, X_MIN, X_MAX) * 100) / 100,
-            y1: Math.round(clampCoord(prev.y1 + dy, Y_MIN, Y_MAX) * 100) / 100,
-          };
-        }
-        return {
-          ...prev,
-          x2: Math.round(clampCoord(prev.x2 + dx, X_MIN, X_MAX) * 100) / 100,
-          y2: Math.round(clampCoord(prev.y2 + dy, Y_MIN, Y_MAX) * 100) / 100,
-        };
-      });
+      const { key, shiftKey } = e;
+      setPoints((prev) => nudgeHandle(prev, handle, { key, shiftKey }) ?? prev);
     },
     [],
   );
@@ -520,7 +502,7 @@ export default function App({ ui, common }: AppProps) {
               aria-valuemin={X_MIN}
               aria-valuemax={X_MAX}
               aria-valuenow={points.x1}
-              aria-valuetext={`${formatCoord(points.x1)}, ${formatCoord(points.y1)}`}
+              aria-valuetext={handleValueText(points.x1, points.y1, ui.x1Label, ui.y1Label)}
               style={{ cursor: 'grab' }}
               onPointerDown={handlePointerDown('p1')}
               onKeyDown={handleHandleKeyDown('p1')}
@@ -548,7 +530,7 @@ export default function App({ ui, common }: AppProps) {
               aria-valuemin={X_MIN}
               aria-valuemax={X_MAX}
               aria-valuenow={points.x2}
-              aria-valuetext={`${formatCoord(points.x2)}, ${formatCoord(points.y2)}`}
+              aria-valuetext={handleValueText(points.x2, points.y2, ui.x2Label, ui.y2Label)}
               style={{ cursor: 'grab' }}
               onPointerDown={handlePointerDown('p2')}
               onKeyDown={handleHandleKeyDown('p2')}
