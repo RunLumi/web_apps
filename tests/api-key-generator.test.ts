@@ -16,6 +16,7 @@ import {
   dedupeAlphabet,
   encodeBase64Url,
   estimateCollision1Pct,
+  formatCollision,
   generateKeys,
   sampleFromAlphabet,
   validatePrefix,
@@ -276,5 +277,28 @@ describe('api-key-generator', () => {
     if (!res.ok) assert.fail(res.error);
     assert.equal(res.keys.length, 5);
     assert.equal(new Set(res.keys).size, 5);
+  });
+});
+
+describe('api-key-generator collision figure per locale', () => {
+  it('uses the decimal and grouping marks of the page locale', () => {
+    const large = estimateCollision1Pct(126);
+    assert.equal(formatCollision(large, 'en'), '1.30 × 10^18');
+    assert.equal(formatCollision(large, 'de'), '1,30 × 10^18');
+    // 26 bits: sqrt(0.02 × 2^26) rounds to 1,159.
+    const small = estimateCollision1Pct(26);
+    assert.equal(formatCollision(small, 'en'), '1,159');
+    assert.equal(formatCollision(small, 'de'), '1.159');
+  });
+
+  it('switches to powers of ten at one million', () => {
+    assert.equal(formatCollision(estimateCollision1Pct(45), 'de'), '838.861');
+    assert.equal(formatCollision(estimateCollision1Pct(46), 'de'), '1,19 × 10^6');
+  });
+
+  it('shows zero for unusable entropy', () => {
+    for (const bits of [0, -1, Number.NaN]) {
+      assert.equal(formatCollision(estimateCollision1Pct(bits), 'de'), '0');
+    }
   });
 });

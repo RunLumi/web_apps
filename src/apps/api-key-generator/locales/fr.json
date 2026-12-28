@@ -9,7 +9,7 @@
     "Réglez la longueur du secret ou le nombre d'octets, la taille du lot (1–50) et, au besoin, le préfixe ou le jeu de caractères selon les exigences de votre système.",
     "Vérifiez l'entropie en bits, la taille de l'alphabet et le seuil de collision à 1 %, puis copiez le lot, téléchargez un fichier .txt ou générez de nouvelles clés."
   ],
-  "example": "Un NanoID par défaut de 21 caractères utilise l'alphabet de 64 caractères compatible avec les URL (_-0-9a-zA-Z) et fournit exactement 21 × log₂(64) = 126 bits d'entropie (environ 1.30 × 10^18 clés avant 1 % de risque de collision). Un token Base64URL de 32 octets encode 32 × 8 = 256 bits aléatoires en 43 caractères sans remplissage (environ 4.81 × 10^37 clés avant 1 % de risque de collision).",
+  "example": "Un NanoID par défaut de 21 caractères utilise l'alphabet de 64 caractères compatible avec les URL (_-0-9a-zA-Z) et fournit exactement 21 × log₂(64) = 126 bits d'entropie (environ 1,30 × 10^18 clés avant 1 % de risque de collision). Un token Base64URL de 32 octets encode 32 × 8 = 256 bits aléatoires en 43 caractères sans remplissage (environ 4,81 × 10^37 clés avant 1 % de risque de collision).",
   "faqs": [
     {
       "q": "Pourquoi utiliser l'échantillonnage par rejet plutôt que le modulo (%) pour convertir des octets aléatoires vers un alphabet personnalisé ?",

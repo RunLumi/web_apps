@@ -1,0 +1,77 @@
+{
+  "name": "API 金鑰與 NanoID 產生器",
+  "title": "API 金鑰產生器：NanoID 與安全隨機權杖",
+  "summary": "使用 Web Crypto CSPRNG 在瀏覽器中產生無偏差的 NanoID、加前綴的 API 金鑰、Hex、Base64URL 與自訂字元集密鑰。",
+  "description": "在瀏覽器中用 Web Crypto 產生 NanoID、加前綴的 API 金鑰、Hex 與 Base64URL 權杖或自訂字元 ID，並顯示熵值與碰撞機率。",
+  "keywords": "API 金鑰產生器, NanoID 產生器, 隨機權杖產生, 密鑰產生器, base64url 產生, base62 API key, hex 密鑰產生, web crypto csprng, 熵值計算, 自訂字元 ID",
+  "steps": [
+    "選擇格式分頁：NanoID、API 金鑰（可設前綴與編碼）、Hex、Base64URL 或自訂字元集。",
+    "依系統需求調整密鑰長度或位元組數、每批數量（1–50），以及選用的前綴或自訂字元。",
+    "查看熵位元數、字元集大小與 1% 碰撞門檻，接著複製整批、下載 .txt 檔或重新產生。"
+  ],
+  "example": "預設的 21 字元 NanoID 使用 64 字元的 URL 安全字元集（_-0-9a-zA-Z），熵值正好是 21 × log₂(64) = 126 位元（約 1.30 × 10^18 組金鑰後碰撞機率才達 1%）。32 位元組的 Base64URL 權杖把 32 × 8 = 256 位元隨機資料編碼成 43 個無填充字元（約 4.81 × 10^37 組金鑰後碰撞機率才達 1%）。",
+  "faqs": [
+    {
+      "q": "把隨機位元組對應到自訂字元集時，為什麼用拒絕取樣而不是取餘數（%）？",
+      "a": "一個隨機位元組有 256 種值。當字元集大小無法整除 256 時（例如 Base62），byte % 62 會讓前 8 個字元各對應 5 個值，其餘 54 個字元只對應 4 個值，造成取模偏差。拒絕取樣會捨棄大於或等於「不超過 256 的最大字元集大小倍數」（Base62 為 248）的位元組，讓每個字元的機率完全相同。"
+    },
+    {
+      "q": "為什麼用 Math.random() 產生 API 金鑰與工作階段權杖不安全？",
+      "a": "Math.random() 是非密碼學等級的偽隨機數產生器（PRNG），設計目的是速度與模擬，而非安全。其內部狀態往往能從少量輸出推算出來，攻擊者可藉此預測之後的金鑰。本工具使用 crypto.getRandomValues()（由作業系統提供種子的 CSPRNG），產生的每個位元組都無法預測。"
+    },
+    {
+      "q": "sk_live_ 這類 API 金鑰前綴有哪些最佳做法？",
+      "a": "簡短、有規則的前綴（例如 sk_live_、sk_test_ 或 pk_live_）方便在記錄檔中辨識金鑰、區隔環境，也讓密鑰掃描工具能快速找出外洩的憑證。前綴是公開的中繼資料，不會增加熵，因此務必搭配高熵密鑰（通常為 24–32 個隨機位元組，即 192–256 位元），並避免空白與控制字元。"
+    }
+  ],
+  "ui": {
+    "privacyBanner": "金鑰透過 Web Crypto（crypto.getRandomValues）在您的瀏覽器中產生。產生的金鑰與自訂字元集不會傳送到伺服器，也不會儲存到瀏覽器儲存空間。",
+    "controlsHeading": "設定",
+    "formatLabel": "金鑰格式",
+    "formatNanoid": "NanoID",
+    "formatApiKey": "API 金鑰",
+    "formatHex": "Hex",
+    "formatBase64url": "Base64URL",
+    "formatCustom": "自訂",
+    "encodingLabel": "編碼",
+    "encodingBase64url": "Base64URL（無填充）",
+    "encodingBase62": "Base62（英數字）",
+    "encodingHex": "Hex（小寫）",
+    "lengthLabel": "長度（字元數）",
+    "lengthHint": "請輸入 {min} 到 {max} 的整數。",
+    "bytesLabel": "隨機位元組數",
+    "bytesHint": "請輸入 {min} 到 {max} 的整數。32 位元組 = 256 位元。",
+    "countLabel": "每批數量",
+    "countHint": "每批產生 {min} 到 {max} 組金鑰。",
+    "prefixLabel": "前綴（選填）",
+    "prefixPlaceholder": "例如 sk_live_",
+    "prefixHint": "最多 {max} 個非空白字元。前綴方便辨識，但不會增加熵。",
+    "clearPrefix": "清除前綴",
+    "customAlphabetLabel": "自訂字元集",
+    "customAlphabetPlaceholder": "輸入 2–256 個不同的字元",
+    "customAlphabetHint": "取樣前會自動移除重複字元。",
+    "dedupedNotice": "已移除 {removed} 個重複字元；實際字元集大小為 {size}。",
+    "regenerate": "重新產生",
+    "outputHeading": "產生的金鑰",
+    "generatingPlaceholder": "正在瀏覽器中產生安全金鑰…",
+    "entropyLabel": "熵位元數",
+    "alphabetSizeLabel": "字元集大小",
+    "secretLengthLabel": "密鑰長度",
+    "collisionLabel": "1% 碰撞門檻",
+    "collisionNote": "生日悖論估算：大約產生 {value} 組金鑰後，發生任何碰撞的機率才達 1%。",
+    "bitsUnit": "位元",
+    "charsUnit": "個字元",
+    "bytesUnit": "位元組",
+    "keysGenerated": "已產生 {count} 組金鑰",
+    "downloadFilename": "api-keys.txt",
+    "errorInvalidFormat": "請選擇有效的金鑰格式。",
+    "errorInvalidEncoding": "請選擇有效的 API 金鑰編碼。",
+    "errorInvalidLength": "長度必須是 {min} 到 {max} 之間的整數。",
+    "errorInvalidBytes": "位元組數必須是 {min} 到 {max} 之間的整數。",
+    "errorInvalidCount": "每批數量必須是 {min} 到 {max} 之間的整數。",
+    "errorInvalidPrefix": "前綴最多 {max} 個字元，且不可包含空格或控制字元。",
+    "errorInvalidAlphabet": "自訂字元集必須包含 {min} 到 {max} 個不同的字元。",
+    "errorRngUnavailable": "目前的瀏覽器環境無法使用 Web Crypto（crypto.getRandomValues）。",
+    "errorRngFailed": "無法從密碼學隨機數產生器取得無偏差的隨機位元組，請再試一次。"
+  }
+}

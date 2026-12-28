@@ -1,0 +1,77 @@
+{
+  "name": "API 密钥与 NanoID 生成器",
+  "title": "API 密钥生成器：NanoID 与安全随机令牌",
+  "summary": "使用 Web Crypto CSPRNG 在浏览器中生成无偏的 NanoID、带前缀的 API 密钥、Hex、Base64URL 和自定义字符集密钥。",
+  "description": "在浏览器中用 Web Crypto 生成 NanoID、带前缀的 API 密钥、Hex 和 Base64URL 令牌或自定义字符 ID，并显示熵值与碰撞概率。",
+  "keywords": "API 密钥生成器, NanoID 生成器, 随机令牌生成, 密钥在线生成, base64url 生成, base62 API key, hex 密钥生成, web crypto csprng, 熵值计算, 自定义字符 ID",
+  "steps": [
+    "选择格式标签页：NanoID、API 密钥（可设前缀和编码）、Hex、Base64URL 或自定义字符集。",
+    "按系统要求调整密钥长度或字节数、每批数量（1–50），以及可选的前缀或自定义字符。",
+    "查看熵位数、字符集大小和 1% 碰撞阈值，然后复制整批、下载 .txt 文件或重新生成。"
+  ],
+  "example": "默认的 21 字符 NanoID 使用 64 字符的 URL 安全字符集（_-0-9a-zA-Z），熵值正好是 21 × log₂(64) = 126 位（约 1.30 × 10^18 个密钥后碰撞概率才达到 1%）。32 字节的 Base64URL 令牌把 32 × 8 = 256 位随机数编码为 43 个无填充字符（约 4.81 × 10^37 个密钥后碰撞概率才达到 1%）。",
+  "faqs": [
+    {
+      "q": "把随机字节映射到自定义字符集时，为什么用拒绝采样而不是取模（%）？",
+      "a": "一个随机字节有 256 种取值。当字符集大小不能整除 256 时（例如 Base62），byte % 62 会让前 8 个字符各对应 5 个值，其余 54 个字符只对应 4 个值，从而产生取模偏差。拒绝采样会丢弃大于或等于“不超过 256 的最大字符集大小倍数”（Base62 为 248）的字节，使每个字符的概率完全相同。"
+    },
+    {
+      "q": "为什么用 Math.random() 生成 API 密钥和会话令牌不安全？",
+      "a": "Math.random() 是非密码学伪随机数生成器（PRNG），设计目标是速度和模拟，而不是安全。其内部状态往往能从少量输出中推算出来，攻击者可以据此预测后续密钥。本工具使用 crypto.getRandomValues()（由操作系统提供种子的 CSPRNG），生成的每个字节都不可预测。"
+    },
+    {
+      "q": "sk_live_ 这类 API 密钥前缀有哪些最佳实践？",
+      "a": "简短、有规律的前缀（如 sk_live_、sk_test_ 或 pk_live_）便于在日志中识别密钥、区分环境，并让密钥扫描工具快速发现泄露的凭据。前缀是公开的元数据，不增加任何熵，因此务必搭配高熵密钥（通常为 24–32 个随机字节，即 192–256 位），并避免空白和控制字符。"
+    }
+  ],
+  "ui": {
+    "privacyBanner": "密钥使用 Web Crypto（crypto.getRandomValues）在您的浏览器中生成。生成的密钥和自定义字符集不会发送到服务器，也不会保存到浏览器存储。",
+    "controlsHeading": "配置",
+    "formatLabel": "密钥格式",
+    "formatNanoid": "NanoID",
+    "formatApiKey": "API 密钥",
+    "formatHex": "Hex",
+    "formatBase64url": "Base64URL",
+    "formatCustom": "自定义",
+    "encodingLabel": "编码",
+    "encodingBase64url": "Base64URL（无填充）",
+    "encodingBase62": "Base62（字母和数字）",
+    "encodingHex": "Hex（小写）",
+    "lengthLabel": "长度（字符数）",
+    "lengthHint": "请输入 {min} 到 {max} 的整数。",
+    "bytesLabel": "随机字节数",
+    "bytesHint": "请输入 {min} 到 {max} 的整数。32 字节 = 256 位。",
+    "countLabel": "每批数量",
+    "countHint": "每批生成 {min} 到 {max} 个密钥。",
+    "prefixLabel": "前缀（可选）",
+    "prefixPlaceholder": "例如 sk_live_",
+    "prefixHint": "最多 {max} 个非空白字符。前缀便于识别，但不增加熵。",
+    "clearPrefix": "清除前缀",
+    "customAlphabetLabel": "自定义字符集",
+    "customAlphabetPlaceholder": "输入 2–256 个不同的字符",
+    "customAlphabetHint": "抽样前会自动去除重复字符。",
+    "dedupedNotice": "已去除 {removed} 个重复字符；实际字符集大小为 {size}。",
+    "regenerate": "重新生成",
+    "outputHeading": "生成的密钥",
+    "generatingPlaceholder": "正在浏览器中生成安全密钥…",
+    "entropyLabel": "熵位数",
+    "alphabetSizeLabel": "字符集大小",
+    "secretLengthLabel": "密钥长度",
+    "collisionLabel": "1% 碰撞阈值",
+    "collisionNote": "生日悖论估算：大约生成 {value} 个密钥后，发生任意碰撞的概率才达到 1%。",
+    "bitsUnit": "位",
+    "charsUnit": "个字符",
+    "bytesUnit": "字节",
+    "keysGenerated": "已生成 {count} 个密钥",
+    "downloadFilename": "api-keys.txt",
+    "errorInvalidFormat": "请选择有效的密钥格式。",
+    "errorInvalidEncoding": "请选择有效的 API 密钥编码。",
+    "errorInvalidLength": "长度必须是 {min} 到 {max} 之间的整数。",
+    "errorInvalidBytes": "字节数必须是 {min} 到 {max} 之间的整数。",
+    "errorInvalidCount": "每批数量必须是 {min} 到 {max} 之间的整数。",
+    "errorInvalidPrefix": "前缀最多 {max} 个字符，且不能包含空格或控制字符。",
+    "errorInvalidAlphabet": "自定义字符集必须包含 {min} 到 {max} 个不同的字符。",
+    "errorRngUnavailable": "当前浏览器环境无法使用 Web Crypto（crypto.getRandomValues）。",
+    "errorRngFailed": "无法从密码学随机数生成器获取无偏随机字节，请重试。"
+  }
+}

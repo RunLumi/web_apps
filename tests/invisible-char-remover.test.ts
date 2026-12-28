@@ -255,3 +255,75 @@ test('treats the Arabic Letter Mark U+061C as a bidi control', () => {
   assert.equal(res.data.hasTrojanSourceWarning, false);
   assert.ok(res.data.revealed.includes('[ALM U+061C]'));
 });
+
+test('removes invisible operators, deprecated format controls and annotation marks', () => {
+  const hidden = [
+    0x115f, 0x1160, 0x2061, 0x2062, 0x2063, 0x2064, 0x206a, 0x206f, 0xffa0, 0xfff9, 0xfffb,
+  ];
+  const input = `a${String.fromCodePoint(...hidden)}b`;
+  const res = analyzeInvisibleChars(input);
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(res.data.cleaned, 'ab');
+  assert.equal(res.data.totalRemoved, hidden.length);
+  assert.ok(res.data.revealed.includes('[INV-SEP U+2063]'));
+
+  // Boundary: U+2065 is unassigned and stays; the option turned off keeps everything.
+  const unassigned = analyzeInvisibleChars('a\u2065b');
+  if (!unassigned.ok) assert.fail(unassigned.error);
+  assert.equal(unassigned.data.totalDetected, 0);
+  const off = analyzeInvisibleChars(input, { removeSoftHyphens: false });
+  if (!off.ok) assert.fail(off.error);
+  assert.equal(off.data.cleaned, input);
+  assert.equal(off.data.totalKept, hidden.length);
+});
+
+test('removes hidden tag characters but keeps the three emoji subdivision flags', () => {
+  const tags = (text: string) =>
+    String.fromCodePoint(...Array.from(text, (c) => 0xe0000 + c.charCodeAt(0)));
+  const cancel = '\u{E007F}';
+  const flags = ['gbeng', 'gbsct', 'gbwls'].map((r) => `\u{1F3F4}${tags(r)}${cancel}`).join(' ');
+
+  const kept = analyzeInvisibleChars(flags);
+  if (!kept.ok) assert.fail(kept.error);
+  assert.equal(kept.data.cleaned, flags);
+  assert.equal(kept.data.totalKept, 18);
+
+  const strict = analyzeInvisibleChars(flags, { preserveEmojiZwj: false });
+  if (!strict.ok) assert.fail(strict.error);
+  assert.equal(strict.data.cleaned, '\u{1F3F4} \u{1F3F4} \u{1F3F4}');
+
+  // Smuggled text, with or without a black flag in front, and an unterminated flag.
+  for (const [input, cleaned] of [
+    [`Hi${tags('do it')}`, 'Hi'],
+    [`\u{1F3F4}${tags('secret')}${cancel}`, '\u{1F3F4}'],
+    [`\u{1F3F4}${tags('gbeng')}`, '\u{1F3F4}'],
+    [`\u{1F3F4}${tags('gbeng')}${cancel}${tags('x')}`, `\u{1F3F4}${tags('gbeng')}${cancel}`],
+  ]) {
+    const res = analyzeInvisibleChars(input);
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(res.data.cleaned, cleaned);
+  }
+});
+
+test('per-character counts add up to the totals on mixed input', () => {
+  const res = analyzeInvisibleChars('\uFEFF\u200B\u200B\u00A0\u2063\u{E0061}👩\u200D💻\u0007');
+  if (!res.ok) assert.fail(res.error);
+  const sum = (key: 'count' | 'removedCount' | 'replacedCount' | 'keptCount') =>
+    res.data.summary.reduce((total, row) => total + row[key], 0);
+  assert.equal(res.data.totalDetected, 8);
+  assert.equal(sum('count'), res.data.totalDetected);
+  assert.equal(sum('removedCount'), res.data.totalRemoved);
+  assert.equal(sum('replacedCount'), res.data.totalReplaced);
+  assert.equal(sum('keptCount'), res.data.totalKept);
+});
+
+test('scans a maximum-size run of tag characters without stalling', () => {
+  const input = '\u{E0061}'.repeat(MAX_INPUT_BYTES / 4);
+  const started = performance.now();
+  const res = analyzeInvisibleChars(input);
+  const elapsed = performance.now() - started;
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(res.data.totalRemoved, MAX_INPUT_BYTES / 4);
+  // A quadratic look-back took over 10 s here; a linear scan takes well under 1 s.
+  assert.ok(elapsed < 5000, `${Math.round(elapsed)} ms`);
+});

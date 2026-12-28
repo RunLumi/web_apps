@@ -18,6 +18,7 @@ import {
   MIN_BYTES,
   MIN_COUNT,
   MIN_LENGTH,
+  formatCollision,
   generateKeys,
   type ApiKeyEncoding,
   type KeyFormat,
@@ -455,13 +456,13 @@ export default function App({ lang, ui, common }: AppProps) {
                 </div>
                 <div className="stat">
                   <span className="meta">{ui.collisionLabel}</span>
-                  <strong dir="ltr">{result.collision1Pct.formatted}</strong>
+                  <strong dir="ltr">{formatCollision(result.collision1Pct, lang)}</strong>
                 </div>
               </div>
 
               <p className="meta" style={{ margin: 0 }}>
                 {fillTemplate(ui.collisionNote, {
-                  value: result.collision1Pct.formatted,
+                  value: formatCollision(result.collision1Pct, lang),
                 })}
               </p>
 

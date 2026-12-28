@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import {
   IconAlertTriangle,
   IconArrowsExchange,
@@ -15,6 +15,7 @@ import {
   formatNumber,
   formatSigned,
   formatTireCode,
+  invalidInput,
   parseTireField,
   parseTireString,
   type MetricDelta,
@@ -308,6 +309,10 @@ export default function App({ ui, common }: AppProps) {
     [originalState],
   );
   const newParsed = useMemo(() => resolveTireInput(newState, 'new'), [newState]);
+  const originalInvalid = invalidInput(originalParsed, originalState.mode);
+  const newInvalid = invalidInput(newParsed, newState.mode);
+  const originalErrorId = useId();
+  const newErrorId = useId();
 
   const comparisonResult = useMemo(() => {
     if (!originalParsed.ok) return originalParsed;
@@ -457,6 +462,7 @@ export default function App({ ui, common }: AppProps) {
                 key={preset.id}
                 type="button"
                 className={activePresetId === preset.id ? 'btn primary' : 'btn'}
+                aria-pressed={activePresetId === preset.id}
                 onClick={() => handlePreset(preset)}
               >
                 {presetLabel(ui, preset.id)}{' '}
@@ -478,6 +484,8 @@ export default function App({ ui, common }: AppProps) {
               type="text"
               dir="ltr"
               value={originalState.code}
+              aria-invalid={originalInvalid === 'code'}
+              aria-describedby={originalInvalid === 'code' ? originalErrorId : undefined}
               placeholder={ui.codePlaceholder}
               onChange={(e) => updateCode('original', e.target.value, setOriginalState, originalState)}
             />
@@ -490,6 +498,8 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={originalState.width}
+                aria-invalid={originalInvalid === 'width'}
+                aria-describedby={originalInvalid === 'width' ? originalErrorId : undefined}
                 onChange={(e) =>
                   updateField('original', 'width', e.target.value, setOriginalState, originalState)
                 }
@@ -502,6 +512,8 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={originalState.aspect}
+                aria-invalid={originalInvalid === 'aspect'}
+                aria-describedby={originalInvalid === 'aspect' ? originalErrorId : undefined}
                 onChange={(e) =>
                   updateField('original', 'aspect', e.target.value, setOriginalState, originalState)
                 }
@@ -514,6 +526,8 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={originalState.rim}
+                aria-invalid={originalInvalid === 'rim'}
+                aria-describedby={originalInvalid === 'rim' ? originalErrorId : undefined}
                 onChange={(e) =>
                   updateField('original', 'rim', e.target.value, setOriginalState, originalState)
                 }
@@ -521,7 +535,7 @@ export default function App({ ui, common }: AppProps) {
             </label>
           </div>
           {!originalParsed.ok && (
-            <p role="alert" style={{ color: '#b91c1c', margin: 0 }}>
+            <p id={originalErrorId} role="alert" style={{ color: '#b91c1c', margin: 0 }}>
               {formatErrorMessage(ui, originalParsed.error, originalParsed.field, originalParsed.side)}
             </p>
           )}
@@ -535,6 +549,8 @@ export default function App({ ui, common }: AppProps) {
               type="text"
               dir="ltr"
               value={newState.code}
+              aria-invalid={newInvalid === 'code'}
+              aria-describedby={newInvalid === 'code' ? newErrorId : undefined}
               placeholder={ui.codePlaceholder}
               onChange={(e) => updateCode('new', e.target.value, setNewState, newState)}
             />
@@ -547,6 +563,8 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={newState.width}
+                aria-invalid={newInvalid === 'width'}
+                aria-describedby={newInvalid === 'width' ? newErrorId : undefined}
                 onChange={(e) =>
                   updateField('new', 'width', e.target.value, setNewState, newState)
                 }
@@ -559,6 +577,8 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={newState.aspect}
+                aria-invalid={newInvalid === 'aspect'}
+                aria-describedby={newInvalid === 'aspect' ? newErrorId : undefined}
                 onChange={(e) =>
                   updateField('new', 'aspect', e.target.value, setNewState, newState)
                 }
@@ -571,12 +591,14 @@ export default function App({ ui, common }: AppProps) {
                 inputMode="decimal"
                 dir="ltr"
                 value={newState.rim}
+                aria-invalid={newInvalid === 'rim'}
+                aria-describedby={newInvalid === 'rim' ? newErrorId : undefined}
                 onChange={(e) => updateField('new', 'rim', e.target.value, setNewState, newState)}
               />
             </label>
           </div>
           {!newParsed.ok && (
-            <p role="alert" style={{ color: '#b91c1c', margin: 0 }}>
+            <p id={newErrorId} role="alert" style={{ color: '#b91c1c', margin: 0 }}>
               {formatErrorMessage(ui, newParsed.error, newParsed.field, newParsed.side)}
             </p>
           )}

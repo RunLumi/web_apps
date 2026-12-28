@@ -9,6 +9,7 @@ import {
   KG_TO_LB,
   oneRmToCsv,
   roundToIncrement,
+  switchFieldUnit,
   toKg,
   type FormulaId,
   type TrainingGoalId,
@@ -322,4 +323,28 @@ test('CSV export follows the locale layout: ";" delimiter with decimal commas', 
 
   // The default layout is unchanged.
   assert.match(oneRmToCsv(res.value, labels), /^85%,99\.2,5–6,strength$/m);
+});
+
+test('switching the unit and back restores the typed value', () => {
+  for (const [from, to] of [
+    ['lb', 'kg'],
+    ['kg', 'lb'],
+  ] as const) {
+    for (let value = 5; value <= 2000; value += 0.5) {
+      const there = switchFieldUnit(String(value), from, to);
+      const back = switchFieldUnit(there.text, to, from, there.memo);
+      assert.equal(back.text, String(value), `${value} ${from}`);
+      assert.equal(switchFieldUnit(back.text, from, to, back.memo).text, there.text);
+    }
+  }
+});
+
+test('an edited field is converted afresh, and unusable text is left alone', () => {
+  const there = switchFieldUnit('135', 'lb', 'kg');
+  assert.equal(there.text, '61.2');
+  assert.equal(switchFieldUnit('62', 'kg', 'lb', there.memo).text, '136.7');
+  assert.equal(switchFieldUnit('61.2', 'kg', 'kg', there.memo).text, '61.2');
+  for (const raw of ['', 'abc', '0', '-5']) {
+    assert.deepEqual(switchFieldUnit(raw, 'kg', 'lb', there.memo), { text: raw });
+  }
 });

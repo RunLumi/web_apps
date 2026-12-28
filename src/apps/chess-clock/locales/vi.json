@@ -1,8 +1,8 @@
 {
   "name": "Đồng hồ cờ vua",
-  "title": "Đồng hồ cờ vua hai người chơi — chế độ Fischer, Bronstein và trễ giờ",
-  "summary": "Đồng hồ bấm giờ cờ vua và board game ngoại tuyến cho hai người chơi, hỗ trợ cộng giờ Fischer, trễ Bronstein, trễ đơn giản, bộ đếm nước đi và phím tắt.",
-  "description": "Sử dụng đồng hồ cờ vua chính xác ngay trên trình duyệt cho cờ siêu chớp, cờ chớp, cờ nhanh, cờ tiêu chuẩn và các trò chơi bàn cờ. Chuyển đổi linh hoạt giữa Fischer, Bronstein và Simple Delay, bấm hai vùng đồng hồ tương phản cao hoặc dùng Space/Enter để đổi lượt và xem phần mười giây khi còn dưới 20 giây.",
+  "title": "Đồng hồ cờ vua: Fischer, Bronstein và trễ giờ",
+  "summary": "Đồng hồ bấm giờ cờ vua và board game cho hai người chơi, hỗ trợ cộng giờ Fischer, trễ Bronstein, trễ đơn giản, bộ đếm nước đi và phím tắt.",
+  "description": "Đồng hồ cờ vua hai người cho cờ chớp, cờ nhanh, cờ tiêu chuẩn: cộng giờ Fischer, trễ Bronstein, trễ đơn giản, mẫu sẵn, đếm nước đi và phím tắt.",
   "keywords": "dong ho co vua dong ho board game fischer bronstein simple delay co chop co nhanh bam gio hai nguoi",
   "steps": [
     "Chọn nhanh một chế độ có sẵn như Cờ chớp 3+2 hoặc Cờ nhanh 15+10, hoặc tự nhập số phút, giây cộng/trễ và kiểu tính giờ.",

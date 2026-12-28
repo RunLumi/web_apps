@@ -1,0 +1,77 @@
+{
+  "name": "API-sleutel- en NanoID-generator",
+  "title": "API-sleutelgenerator: NanoID en veilige tokens",
+  "summary": "Genereer NanoID’s, API-sleutels met voorvoegsel, Hex, Base64URL en geheimen met een eigen tekenset, zonder vertekening, in je browser met de CSPRNG van Web Crypto.",
+  "description": "Maak NanoID’s, API-sleutels met voorvoegsel, Hex- en Base64URL-tokens of ID’s met eigen tekens in je browser met Web Crypto. Met entropie en botsingskans.",
+  "keywords": "api sleutel generator, api key generator, nanoid generator, willekeurige token genereren, base64url generator, base62 api sleutel, hex secret generator, web crypto csprng, entropie berekenen bits, id met eigen alfabet",
+  "steps": [
+    "Kies een tabblad: NanoID, API-sleutel (met optioneel voorvoegsel en codering), Hex, Base64URL of Aangepast alfabet.",
+    "Stel de lengte van het geheim of het aantal bytes in, het aantal per reeks (1–50) en eventueel het voorvoegsel of de eigen tekenset, passend bij je systeem.",
+    "Bekijk de entropie in bits, de alfabetgrootte en de botsingsdrempel van 1%. Kopieer daarna de reeks, download een .txt-bestand of genereer nieuwe sleutels."
+  ],
+  "example": "Een standaard NanoID van 21 tekens gebruikt het URL-veilige alfabet van 64 tekens (_-0-9a-zA-Z) en levert precies 21 × log₂(64) = 126 bits entropie (~1,30 × 10^18 sleutels vóór een botsingskans van 1%). Een Base64URL-token van 32 bytes codeert 32 × 8 = 256 bits willekeur in 43 tekens zonder opvulling (~4,81 × 10^37 sleutels vóór een botsingskans van 1%).",
+  "faqs": [
+    {
+      "q": "Waarom rejection sampling in plaats van modulo (%) bij het omzetten van willekeurige bytes naar een eigen alfabet?",
+      "a": "Eén willekeurige byte heeft 256 mogelijke waarden. Als de alfabetgrootte geen deler van 256 is (bijvoorbeeld Base62), geeft byte % 62 aan elk van de eerste 8 tekens 5 waarden en aan de overige 54 tekens maar 4, waardoor modulo-bias ontstaat. Rejection sampling verwerpt bytes die groter zijn dan of gelijk zijn aan het grootste veelvoud van de alfabetgrootte dat niet boven 256 uitkomt (248 voor Base62), zodat elk teken precies dezelfde kans heeft."
+    },
+    {
+      "q": "Waarom is Math.random() onveilig voor API-sleutels en sessietokens?",
+      "a": "Math.random() is een niet-cryptografische pseudowillekeurige generator (PRNG), bedoeld voor snelheid en simulaties, niet voor beveiliging. De interne toestand is vaak uit een klein aantal uitkomsten te herleiden, waardoor aanvallers toekomstige sleutels kunnen voorspellen. Deze tool gebruikt crypto.getRandomValues() (een CSPRNG die door het besturingssysteem wordt gevoed), zodat elke gegenereerde byte onvoorspelbaar is."
+    },
+    {
+      "q": "Wat zijn goede gewoontes voor voorvoegsels van API-sleutels zoals sk_live_?",
+      "a": "Met korte, vaste voorvoegsels (bijvoorbeeld sk_live_, sk_test_ of pk_live_) herken je sleutels snel in logbestanden, houd je omgevingen gescheiden en kunnen tools voor secret scanning gelekte inloggegevens snel opsporen. Voorvoegsels zijn openbare metadata en voegen geen entropie toe. Combineer ze daarom altijd met een geheim met hoge entropie (meestal 24–32 willekeurige bytes, oftewel 192–256 bits) en vermijd witruimte en stuurtekens."
+    }
+  ],
+  "ui": {
+    "privacyBanner": "Sleutels worden in je browser gegenereerd met Web Crypto (crypto.getRandomValues). De sleutels en je eigen alfabet worden nooit naar een server gestuurd of in de browseropslag bewaard.",
+    "controlsHeading": "Instellingen",
+    "formatLabel": "Sleutelformaat",
+    "formatNanoid": "NanoID",
+    "formatApiKey": "API-sleutel",
+    "formatHex": "Hex",
+    "formatBase64url": "Base64URL",
+    "formatCustom": "Aangepast",
+    "encodingLabel": "Codering",
+    "encodingBase64url": "Base64URL (zonder opvulling)",
+    "encodingBase62": "Base62 (alfanumeriek)",
+    "encodingHex": "Hex (kleine letters)",
+    "lengthLabel": "Lengte (tekens)",
+    "lengthHint": "Voer een geheel getal van {min} tot en met {max} in.",
+    "bytesLabel": "Willekeurige bytes",
+    "bytesHint": "Voer een geheel getal van {min} tot en met {max} in. 32 bytes = 256 bits.",
+    "countLabel": "Aantal per reeks",
+    "countHint": "Genereer {min} tot {max} sleutels per reeks.",
+    "prefixLabel": "Voorvoegsel (optioneel)",
+    "prefixPlaceholder": "bijv. sk_live_",
+    "prefixHint": "Maximaal {max} tekens zonder witruimte. Voorvoegsels maken sleutels herkenbaar, maar voegen geen entropie toe.",
+    "clearPrefix": "Voorvoegsel wissen",
+    "customAlphabetLabel": "Eigen alfabet",
+    "customAlphabetPlaceholder": "Voer 2–256 verschillende tekens in",
+    "customAlphabetHint": "Dubbele tekens worden automatisch verwijderd vóór de willekeurige keuze.",
+    "dedupedNotice": "Dubbele tekens verwijderd: {removed}; actieve alfabetgrootte: {size}.",
+    "regenerate": "Opnieuw genereren",
+    "outputHeading": "Gegenereerde sleutels",
+    "generatingPlaceholder": "Veilige sleutels worden in je browser gegenereerd…",
+    "entropyLabel": "Entropie in bits",
+    "alphabetSizeLabel": "Alfabetgrootte",
+    "secretLengthLabel": "Lengte van het geheim",
+    "collisionLabel": "Botsingsdrempel van 1%",
+    "collisionNote": "Schatting volgens de verjaardagsparadox: ~{value} gegenereerde sleutels voordat de kans op een botsing 1% is.",
+    "bitsUnit": "bits",
+    "charsUnit": "tekens",
+    "bytesUnit": "bytes",
+    "keysGenerated": "Aantal sleutels klaar: {count}",
+    "downloadFilename": "api-keys.txt",
+    "errorInvalidFormat": "Kies een geldig sleutelformaat.",
+    "errorInvalidEncoding": "Kies een geldige codering voor de API-sleutel.",
+    "errorInvalidLength": "De lengte moet een geheel getal tussen {min} en {max} zijn.",
+    "errorInvalidBytes": "Het aantal bytes moet een geheel getal tussen {min} en {max} zijn.",
+    "errorInvalidCount": "Het aantal per reeks moet een geheel getal tussen {min} en {max} zijn.",
+    "errorInvalidPrefix": "Het voorvoegsel mag maximaal {max} tekens zijn, zonder spaties of stuurtekens.",
+    "errorInvalidAlphabet": "Het eigen alfabet moet {min} tot {max} verschillende tekens bevatten.",
+    "errorRngUnavailable": "Web Crypto (crypto.getRandomValues) is niet beschikbaar in deze browsercontext.",
+    "errorRngFailed": "Er konden geen onvertekende willekeurige bytes uit de cryptografische generator worden gehaald. Probeer het opnieuw."
+  }
+}

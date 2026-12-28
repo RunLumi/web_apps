@@ -6,20 +6,19 @@ import {
   calculateOneRm,
   DEFAULT_ONERM_INPUT,
   FORMULA_IDS,
-  fromKg,
   getBodyweightBounds,
   getWeightBounds,
   MAX_REPS,
   MIN_REPS,
   oneRmToCsv,
   ROUNDING_MODES,
-  roundToTenth,
-  toKg,
+  switchFieldUnit,
   type FormulaId,
   type OneRmErrorCode,
   type PrimaryMetricId,
   type RoundingMode,
   type TrainingGoalId,
+  type UnitMemo,
   type WeightUnit,
 } from './onerm';
 
@@ -30,6 +29,8 @@ type FormState = {
   bodyweight: string;
   primaryFormula: PrimaryMetricId;
   roundingMode: RoundingMode;
+  weightMemo?: UnitMemo;
+  bodyweightMemo?: UnitMemo;
 };
 
 const INITIAL_FORM: FormState = {
@@ -59,16 +60,15 @@ export default function App({ lang, ui, common }: AppProps) {
   const setUnit = (nextUnit: WeightUnit) => {
     setForm((prev) => {
       if (prev.unit === nextUnit) return prev;
-      const convert = (raw: string): string => {
-        const num = parseNumberField(raw);
-        if (!Number.isFinite(num) || num <= 0) return raw;
-        return String(roundToTenth(fromKg(toKg(num, prev.unit), nextUnit)));
-      };
+      const weight = switchFieldUnit(prev.weight, prev.unit, nextUnit, prev.weightMemo);
+      const bodyweight = switchFieldUnit(prev.bodyweight, prev.unit, nextUnit, prev.bodyweightMemo);
       return {
         ...prev,
         unit: nextUnit,
-        weight: convert(prev.weight),
-        bodyweight: convert(prev.bodyweight),
+        weight: weight.text,
+        weightMemo: weight.memo,
+        bodyweight: bodyweight.text,
+        bodyweightMemo: bodyweight.memo,
       };
     });
   };

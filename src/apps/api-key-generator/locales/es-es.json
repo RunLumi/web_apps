@@ -9,7 +9,7 @@
     "Ajuste la longitud del secreto o el tamaño en bytes, el número de claves del lote (1–50) y, si lo desea, el prefijo o el juego de caracteres según los requisitos de su sistema.",
     "Revise los bits de entropía, el tamaño del alfabeto y el umbral de colisión del 1 %; después copie el lote, descargue un archivo .txt o vuelva a generar claves."
   ],
-  "example": "Un NanoID predeterminado de 21 caracteres utiliza el alfabeto de 64 caracteres apto para URL (_-0-9a-zA-Z) y aporta exactamente 21 × log₂(64) = 126 bits de entropía (~1.30 × 10^18 claves antes de alcanzar un 1 % de probabilidad de colisión). Un token Base64URL de 32 bytes codifica 32 × 8 = 256 bits de aleatoriedad en 43 caracteres sin relleno (~4.81 × 10^37 claves antes de alcanzar un 1 % de probabilidad de colisión).",
+  "example": "Un NanoID predeterminado de 21 caracteres utiliza el alfabeto de 64 caracteres apto para URL (_-0-9a-zA-Z) y aporta exactamente 21 × log₂(64) = 126 bits de entropía (~1,30 × 10^18 claves antes de alcanzar un 1 % de probabilidad de colisión). Un token Base64URL de 32 bytes codifica 32 × 8 = 256 bits de aleatoriedad en 43 caracteres sin relleno (~4,81 × 10^37 claves antes de alcanzar un 1 % de probabilidad de colisión).",
   "faqs": [
     {
       "q": "¿Por qué usar muestreo por rechazo en vez del módulo (%) al asignar bytes aleatorios a un alfabeto personalizado?",

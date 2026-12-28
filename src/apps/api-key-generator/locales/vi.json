@@ -9,7 +9,7 @@
     "Điều chỉnh độ dài ký tự hoặc số byte ngẫu nhiên, số lượng mỗi lượt (1–50), cùng tiền tố hoặc bảng ký tự riêng theo chuẩn hệ thống của bạn.",
     "Kiểm tra số bit entropy, kích thước bảng ký tự và ngưỡng va chạm 1%, sau đó sao chép, tải file .txt hoặc tạo lại lô khóa mới."
   ],
-  "example": "Một mã NanoID mặc định dài 21 ký tự dùng bảng 64 ký tự an toàn URL (_-0-9a-zA-Z), mang đúng 21 × log₂(64) = 126 bit entropy (khoảng 1.30 × 10^18 mã mới đạt xác suất va chạm 1%). Một token Base64URL 32 byte mã hóa 32 × 8 = 256 bit ngẫu nhiên thành 43 ký tự không đệm (khoảng 4.81 × 10^37 mã trước khi chạm ngưỡng va chạm 1%).",
+  "example": "Một mã NanoID mặc định dài 21 ký tự dùng bảng 64 ký tự an toàn URL (_-0-9a-zA-Z), mang đúng 21 × log₂(64) = 126 bit entropy (khoảng 1,30 × 10^18 mã mới đạt xác suất va chạm 1%). Một token Base64URL 32 byte mã hóa 32 × 8 = 256 bit ngẫu nhiên thành 43 ký tự không đệm (khoảng 4,81 × 10^37 mã trước khi chạm ngưỡng va chạm 1%).",
   "faqs": [
     {
       "q": "Vì sao nên dùng lấy mẫu loại bỏ (rejection sampling) thay vì phép chia lấy dư (%)?",

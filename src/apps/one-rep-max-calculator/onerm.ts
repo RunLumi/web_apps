@@ -159,6 +159,28 @@ export function fromKg(valueKg: number, unit: WeightUnit): number {
   return unit === 'kg' ? valueKg : valueKg * KG_TO_LB;
 }
 
+export type UnitMemo = { unit: WeightUnit; source: string; shown: string };
+
+/**
+ * Converts a form field to another unit, to one decimal. Switching back without editing restores
+ * the typed text, because converting the rounded number again drifts (135 lb, 61.2 kg, 134.9 lb).
+ */
+export function switchFieldUnit(
+  raw: string,
+  from: WeightUnit,
+  to: WeightUnit,
+  memo?: UnitMemo,
+): { text: string; memo?: UnitMemo } {
+  if (from === to) return { text: raw, memo };
+  if (memo && memo.unit === to && memo.shown === raw) {
+    return { text: memo.source, memo: { unit: from, source: raw, shown: memo.source } };
+  }
+  const value = Number(raw.trim());
+  if (!Number.isFinite(value) || value <= 0) return { text: raw };
+  const text = String(roundToTenth(fromKg(toKg(value, from), to)));
+  return { text, memo: { unit: from, source: raw, shown: text } };
+}
+
 export function getWeightBounds(unit: WeightUnit): { min: number; max: number } {
   if (unit === 'kg') {
     return { min: MIN_WEIGHT_KG, max: MAX_WEIGHT_KG };

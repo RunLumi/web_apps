@@ -72,6 +72,7 @@ const APPS = [
   'invisible-char-remover',
   'one-rep-max-calculator',
   'tire-size-calculator',
+  'chess-clock',
 ] as const;
 
 for (const slug of APPS) {

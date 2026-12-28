@@ -1,8 +1,8 @@
 {
   "name": "Chess clock",
-  "title": "Chess clock — two-player timer with Fischer, Bronstein, and delay modes",
-  "summary": "Offline two-player chess and board game clock supporting Fischer increment, Bronstein delay, simple delay, presets, move counters, and keyboard shortcuts.",
-  "description": "Use this drift-free browser chess clock for blitz, rapid, classical, and tabletop games. Switch between Fischer increment, Bronstein delay, and simple delay, tap large high-contrast player pads or press Space/Enter to end a turn, and see tenths of a second below 20 seconds.",
+  "title": "Chess clock: Fischer, Bronstein and delay timer",
+  "summary": "Two-player chess and board game clock supporting Fischer increment, Bronstein delay, simple delay, presets, move counters, and keyboard shortcuts.",
+  "description": "Two-player chess clock for blitz, rapid and classical games. Fischer increment, Bronstein or simple delay, presets, move counts and keyboard shortcuts.",
   "keywords": "chess clock board game timer fischer increment bronstein delay simple delay blitz rapid bullet clock",
   "steps": [
     "Choose a preset such as Blitz 3+2 or Rapid 15+10, or enter custom minutes, increment/delay seconds, and time-control mode.",

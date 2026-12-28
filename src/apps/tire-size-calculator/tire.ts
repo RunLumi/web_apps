@@ -62,6 +62,9 @@ export type Result<T> =
   | { ok: true; value: T }
   | { ok: false; error: TireErrorCode; field?: TireField; side?: TireSide };
 
+export type TireInputMode = 'code' | 'fields';
+export type TireInputKey = 'code' | 'width' | 'aspect' | 'rim';
+
 export type TirePreset = {
   id: 'sedanPlusOne' | 'economyPlusOne' | 'hatchLowProfile' | 'sportPlusOne' | 'suvOversize';
   original: string;
@@ -173,6 +176,17 @@ export function parseTireField(
     return { ok: false, error: 'out_of_range', field, side };
   }
   return { ok: true, value };
+}
+
+// Which input the user has to correct. A size typed as a code is corrected in the code input,
+// even when the error names one of its dimensions.
+export function invalidInput(result: Result<unknown>, mode: TireInputMode): TireInputKey | undefined {
+  if (result.ok) return undefined;
+  if (mode === 'code') return 'code';
+  if (result.field === 'widthMm') return 'width';
+  if (result.field === 'aspectRatioPct') return 'aspect';
+  if (result.field === 'rimInches') return 'rim';
+  return 'code';
 }
 
 export function parseTireString(raw: string, side?: TireSide): Result<TireSpec> {

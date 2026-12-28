@@ -212,6 +212,45 @@ export function togglePause(state: ClockState): ClockState {
   };
 }
 
+/** Charges the time since the last update first, so a late press cannot escape a flag fall. */
+export function pressClockAt(
+  state: ClockState,
+  player: Player,
+  elapsedMs: number,
+): { state: ClockState; switched: boolean } {
+  const ticked = tickClock(state, elapsedMs);
+  const next = pressClock(ticked, player);
+  return { state: next, switched: next !== ticked };
+}
+
+export function togglePauseAt(state: ClockState, elapsedMs: number): ClockState {
+  return togglePause(tickClock(state, elapsedMs));
+}
+
+export type ShortcutInput = {
+  key: string;
+  code?: string;
+  repeat?: boolean;
+  targetTag?: string;
+  editable?: boolean;
+};
+
+export type ShortcutResult = { preventDefault: boolean; action: 'press' | 'toggle-pause' | null };
+
+/** A held key is swallowed (no page scroll) but acts only once. */
+export function shortcutAction(input: ShortcutInput, state: ClockState): ShortcutResult {
+  const ignored: ShortcutResult = { preventDefault: false, action: null };
+  const tag = input.targetTag;
+  if (input.editable || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return ignored;
+  if (input.key === 'p' || input.key === 'P') {
+    return { preventDefault: true, action: input.repeat ? null : 'toggle-pause' };
+  }
+  if (input.code !== 'Space' && input.key !== ' ' && input.key !== 'Enter') return ignored;
+  if (tag === 'BUTTON' || tag === 'A') return ignored;
+  if (state.flaggedPlayer !== null || state.paused) return ignored;
+  return { preventDefault: true, action: input.repeat ? null : 'press' };
+}
+
 export function resetClock(state: ClockState, nextConfig?: ClockConfig): ClockState {
   return createInitialClock(nextConfig ?? state.config);
 }

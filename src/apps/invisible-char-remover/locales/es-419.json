@@ -21,7 +21,7 @@
     },
     {
       "q": "¿Puedo eliminar caracteres de ancho cero sin romper los emojis?",
-      "a": "Sí. Los emojis compuestos, como 👩‍💻 o los de familia, usan U+200D (ZWJ) y U+FE0F (VS16) para unir los símbolos. Deja activada la opción \"Conservar secuencias ZWJ de emojis y sus selectores de variación\" para mantener el ZWJ y los selectores legítimos junto a los emojis, mientras se eliminan los caracteres de ancho cero sueltos en el texto."
+      "a": "Sí. Los emojis compuestos, como 👩‍💻 o los de familia, usan U+200D (ZWJ) y U+FE0F (VS16) para unir los símbolos. Deja activada la opción \"Conservar secuencias ZWJ, selectores de variación y etiquetas de banderas de emojis\" para mantener el ZWJ y los selectores legítimos junto a los emojis, mientras se eliminan los caracteres de ancho cero sueltos en el texto."
     }
   ],
   "ui": {
@@ -31,9 +31,9 @@
     "placeholder": "Pega texto o código para buscar caracteres Unicode invisibles…",
     "optionsHeading": "Opciones de limpieza",
     "optRemoveZeroWidth": "Eliminar caracteres de ancho cero (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
-    "optPreserveEmojiZwj": "Conservar secuencias ZWJ de emojis y sus selectores de variación",
+    "optPreserveEmojiZwj": "Conservar secuencias ZWJ, selectores de variación y etiquetas de banderas de emojis",
     "optRemoveBidi": "Eliminar controles de dirección bidi / Trojan Source",
-    "optRemoveSoftHyphens": "Eliminar guiones suaves, caracteres de relleno y selectores de variación invisibles",
+    "optRemoveSoftHyphens": "Eliminar guiones suaves, rellenos, operadores invisibles, caracteres de etiqueta y selectores de variación",
     "optRemoveControls": "Eliminar caracteres de control ASCII (conserva tabulaciones y saltos de línea)",
     "optReplaceSpaces": "Convertir espacios Unicode especiales (NBSP, fino, em, ideográfico) en espacios ASCII",
     "optReplaceTabs": "Reemplazar tabulaciones (TAB U+0009) por un espacio ASCII",
