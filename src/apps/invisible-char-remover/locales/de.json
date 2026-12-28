@@ -31,7 +31,7 @@
     "placeholder": "Text oder Code einfügen, um unsichtbare Unicode-Zeichen zu finden…",
     "optionsHeading": "Bereinigungsoptionen",
     "optRemoveZeroWidth": "Zeichen ohne Breite entfernen (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
-    "optPreserveEmojiZwj": "ZWJ-Sequenzen, Variationsselektoren und Flaggen-Tags von Emojis behalten",
+    "optPreserveEmojiZwj": "ZWJ-Sequenzen, Variationsselektoren und Flaggen-Tags von Emojis behalten sowie Verbinder in arabisch geschriebenen und indischen Wörtern",
     "optRemoveBidi": "Bidi- bzw. Trojan-Source-Richtungssteuerzeichen entfernen",
     "optRemoveSoftHyphens": "Weiche Trennstriche, Füllzeichen, unsichtbare Operatoren, Tag-Zeichen und Variationsselektoren entfernen",
     "optRemoveControls": "ASCII-Steuerzeichen entfernen (Tabs und Zeilenumbrüche bleiben)",

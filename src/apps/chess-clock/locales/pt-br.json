@@ -1,0 +1,75 @@
+{
+  "name": "Relógio de xadrez",
+  "title": "Relógio de xadrez online com Fischer e Bronstein",
+  "summary": "Relógio de xadrez e jogos de tabuleiro para dois jogadores com incremento Fischer, atraso Bronstein, atraso simples, ritmos prontos, contador de lances e atalhos.",
+  "description": "Relógio de xadrez para dois: blitz, rápidas e clássicas. Incremento Fischer, atraso Bronstein ou simples, ritmos prontos, contagem de lances e atalhos.",
+  "keywords": "relógio de xadrez online cronômetro jogo de tabuleiro incremento fischer atraso bronstein delay blitz rápidas bullet ritmo",
+  "steps": [
+    "Escolha um ritmo pronto, como Blitz 3+2 ou Rápidas 15+10, ou digite os minutos, os segundos de incremento ou atraso e o modo de tempo.",
+    "Toque no relógio de um dos jogadores para iniciar a vez do adversário, como em um relógio de torneio.",
+    "Depois de cada lance, toque no seu relógio ou pressione Espaço ou Enter. Pressione P para pausar e use Reiniciar quando a seta cair ou para começar outra partida."
+  ],
+  "example": "Comece com 03:00 (180 s). No Fischer 3+2, um lance de 1 s soma os 2 s inteiros e o relógio sobe para 03:01 (181 s); o lance seguinte de 6 s o leva a 02:57 (177 s). No Bronstein com atraso de 5 s, um lance de 1 s devolve só 1 s e o relógio fica em 03:00 (180 s), nunca acima do tempo anterior ao lance; um lance de 6 s devolve os 5 s inteiros e o relógio marca 02:59 (179 s).",
+  "faqs": [
+    {
+      "q": "Qual é a diferença entre Fischer, Bronstein e atraso simples?",
+      "a": "O incremento Fischer soma todo o bônus depois de cada lance, então quem joga rápido pode passar do tempo inicial. O atraso Bronstein devolve apenas o tempo gasto no lance, até o limite do atraso, por isso o tempo nunca passa do que havia antes do lance. O atraso simples congela o tempo principal durante o atraso no começo de cada vez, antes de descontar."
+    },
+    {
+      "q": "Quais atalhos de teclado existem?",
+      "a": "Pressione Espaço ou Enter para encerrar a vez do jogador ativo (ou iniciar a partida com o relógio das brancas). Pressione P para pausar ou continuar. Os atalhos são ignorados enquanto você digita em um campo."
+    },
+    {
+      "q": "Por que aparecem décimos de segundo abaixo de 20 segundos?",
+      "a": "Como nos relógios digitais de torneio, o visor passa a mostrar décimos quando um jogador fica com menos de 20 segundos, para que os dois jogadores acompanhem o apuro de tempo com precisão até o relógio chegar a 00:00.0 e a seta cair."
+    }
+  ],
+  "ui": {
+    "playerWhite": "Brancas · Jogador 1",
+    "playerBlack": "Pretas · Jogador 2",
+    "whiteLabel": "Brancas",
+    "blackLabel": "Pretas",
+    "statusReady": "Toque em um relógio para começar",
+    "statusTurn": "Na vez",
+    "statusWaiting": "Aguardando",
+    "statusPaused": "Pausado",
+    "statusFlagged": "Seta caída — tempo esgotado",
+    "statusWinner": "Vitória no tempo",
+    "movesLabel": "Lances",
+    "delayLabel": "Atraso",
+    "tapToEndTurn": "Toque ou pressione Espaço para encerrar a vez",
+    "tapToStartOpponent": "Toque para iniciar o relógio do adversário",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "reset": "Reiniciar",
+    "soundOn": "Som ligado",
+    "soundOff": "Som desligado",
+    "keyboardHint": "Atalhos: Espaço / Enter passa a vez · P pausa ou continua",
+    "presetsTitle": "Ritmos prontos",
+    "presetBullet10": "Bullet 1+0",
+    "presetBlitz32": "Blitz 3+2",
+    "presetBlitz50": "Blitz 5+0",
+    "presetRapid100": "Rápidas 10+0",
+    "presetRapid1510": "Rápidas 15+10",
+    "presetClassical300": "Clássicas 30+0",
+    "settingsTitle": "Ritmo personalizado",
+    "modeLabel": "Modo de tempo",
+    "modeFischer": "Incremento Fischer",
+    "modeBronstein": "Atraso Bronstein",
+    "modeSimpleDelay": "Atraso simples",
+    "modeFischerDesc": "Soma o incremento completo após cada lance. O tempo restante pode passar do inicial.",
+    "modeBronsteinDesc": "Devolve o tempo gasto no lance até o limite do atraso. Nunca passa do tempo anterior.",
+    "modeSimpleDelayDesc": "Congela o relógio principal durante o atraso inicial de cada vez antes de descontar.",
+    "baseMinutesLabel": "Minutos por jogador",
+    "incrementSecondsLabel": "Incremento / atraso (segundos)",
+    "applySettings": "Aplicar e reiniciar",
+    "secondsShort": "s",
+    "errorBaseMinutes": "Digite um tempo inicial entre 0,5 e 180 minutos.",
+    "errorIncrement": "Digite um incremento ou atraso entre 0 e 300 segundos.",
+    "lockedHint": "Para mudar os ajustes durante a partida, clique em Aplicar e reiniciar.",
+    "lastDeltaPrefix": "Último lance",
+    "turnAnnouncement": "Vez de:",
+    "gameOverLabel": "Tempo esgotado para",
+    "activeControlLabel": "Ritmo atual"
+  }
+}

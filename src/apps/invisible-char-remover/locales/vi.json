@@ -31,7 +31,7 @@
     "placeholder": "Dán văn bản hoặc mã nguồn để quét ký tự Unicode ẩn…",
     "optionsHeading": "Tùy chọn làm sạch",
     "optRemoveZeroWidth": "Xóa ký tự độ rộng 0 (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
-    "optPreserveEmojiZwj": "Giữ nguyên chuỗi emoji ZWJ, bộ chọn biến thể và thẻ cờ của emoji",
+    "optPreserveEmojiZwj": "Giữ nguyên chuỗi emoji ZWJ, bộ chọn biến thể và thẻ cờ của emoji, cùng ký tự nối trong từ chữ Ả Rập và chữ Ấn Độ",
     "optRemoveBidi": "Xóa mã điều khiển hướng bidi / Trojan Source",
     "optRemoveSoftHyphens": "Xóa gạch nối mềm, ký tự lấp chỗ, toán tử vô hình, ký tự thẻ & bộ chọn biến thể",
     "optRemoveControls": "Xóa mã điều khiển ASCII (giữ nguyên Tab và xuống dòng)",

@@ -1,8 +1,8 @@
 {
   "name": "CSS clamp() calculator",
-  "title": "CSS clamp() fluid typography & responsive spacing calculator",
+  "title": "CSS clamp() Calculator: Fluid Type and Spacing",
   "summary": "Generate fluid CSS clamp() rules with live viewport preview, WCAG 1.4.4 zoom check, curve plot, and breakpoint table.",
-  "description": "Compute exact linear CSS clamp(min, preferred, max) rules in rem and vw for font-size, padding, gap, margin, or width. Check WCAG 1.4.4 zoom ratios, test across viewports with an interactive slider, inspect the scaling curve, and export a fluid type scale.",
+  "description": "Build CSS clamp() rules in rem and vw for font-size, padding, gap, margin or width. Check the WCAG 1.4.4 zoom ratio and preview any viewport.",
   "keywords": "css clamp calculator fluid typography responsive font size rem vw viewport linear interpolation wcag zoom type scale generator",
   "steps": [
     "Choose a CSS property (or value only), pick px or rem units, and enter your minimum/maximum sizes and viewport range.",
@@ -64,7 +64,7 @@
     "wcagWarnBadge": "Warning (> 2.5×)",
     "wcagPassDetail": "Max/min ratio stays within 2.5× so browser zoom scales comfortably.",
     "wcagWarnDetail": "Ratio exceeds 2.5×. Heavy vw scaling can break 200% browser zoom on text — increase the min size or reduce the max size.",
-    "wcagZeroWarnDetail": "Lower bound is 0 with a non-zero maximum, so the ratio is unbounded. Verify accessibility carefully for text.",
+    "wcagZeroWarnDetail": "Lower bound is 0 but the maximum is above 0, so the ratio is unbounded. Verify accessibility carefully for text.",
     "previewHeading": "Live viewport preview",
     "previewViewportLabel": "Simulated viewport width",
     "previewSizeLabel": "Computed size",

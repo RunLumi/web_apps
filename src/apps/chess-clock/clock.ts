@@ -237,6 +237,14 @@ export type ShortcutInput = {
 
 export type ShortcutResult = { preventDefault: boolean; action: 'press' | 'toggle-pause' | null };
 
+/**
+ * A pointer click reports a click count of 1 or more; keyboard activation reports 0. A pointer
+ * user's focus is released so that the next Space or Enter switches the turn.
+ */
+export function releasesFocusAfterClick(clickDetail: number): boolean {
+  return clickDetail > 0;
+}
+
 /** A held key is swallowed (no page scroll) but acts only once. */
 export function shortcutAction(input: ShortcutInput, state: ClockState): ShortcutResult {
   const ignored: ShortcutResult = { preventDefault: false, action: null };
@@ -246,7 +254,7 @@ export function shortcutAction(input: ShortcutInput, state: ClockState): Shortcu
     return { preventDefault: true, action: input.repeat ? null : 'toggle-pause' };
   }
   if (input.code !== 'Space' && input.key !== ' ' && input.key !== 'Enter') return ignored;
-  if (tag === 'BUTTON' || tag === 'A') return ignored;
+  if (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY') return ignored;
   if (state.flaggedPlayer !== null || state.paused) return ignored;
   return { preventDefault: true, action: input.repeat ? null : 'press' };
 }
@@ -290,11 +298,7 @@ export function formatDelaySeconds(ms: number): string {
 }
 
 export function formatTimeControlSummary(config: ClockConfig): string {
-  const baseLabel = Number.isInteger(config.baseMinutes)
-    ? String(config.baseMinutes)
-    : config.baseMinutes.toFixed(1);
-  const incLabel = Number.isInteger(config.incrementSeconds)
-    ? String(config.incrementSeconds)
-    : config.incrementSeconds.toFixed(1);
-  return `${baseLabel}+${incLabel}`;
+  // At most two decimals: one would show 0.75 minutes as 0.8.
+  const label = (value: number) => String(Math.round(value * 100) / 100);
+  return `${label(config.baseMinutes)}+${label(config.incrementSeconds)}`;
 }

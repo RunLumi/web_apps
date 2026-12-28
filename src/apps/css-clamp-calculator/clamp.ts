@@ -400,3 +400,52 @@ export function buildTypeScale(input: TypeScaleInput): Result<TypeScaleOutput> {
   const snippet = `:root {\n${steps.map((s) => `  ${s.cssVar}`).join('\n')}\n}`;
   return { ok: true, value: { steps, snippet } };
 }
+
+export type ScaleLabelKey =
+  'scaleBaseMinLabel' | 'scaleBaseMaxLabel' | 'scaleMinRatioLabel' | 'scaleMaxRatioLabel';
+
+export type ScaleFieldsInput = {
+  baseMin: string;
+  baseMax: string;
+  minRatio: string;
+  maxRatio: string;
+};
+
+export type ScaleFieldsResult =
+  | { ok: true; value: TypeScaleOutput }
+  | { ok: false; error: ValidationErrorCode; labelKey: ScaleLabelKey };
+
+/** Type scale from the raw text fields; an error names the scale field to fix. */
+export function buildTypeScaleFromFields(
+  range: Pick<TypeScaleInput, 'minViewport' | 'maxViewport' | 'rootFontSize'>,
+  fields: ScaleFieldsInput,
+): ScaleFieldsResult {
+  const read = (raw: string, labelKey: ScaleLabelKey, isRatio: boolean) => {
+    const res = parseNumericField(raw, 'minSize');
+    if (!res.ok) return { ok: false as const, error: res.error, labelKey };
+    if (isRatio && res.value <= 0) {
+      return { ok: false as const, error: 'invalid_number' as const, labelKey };
+    }
+    return res;
+  };
+
+  const baseMin = read(fields.baseMin, 'scaleBaseMinLabel', false);
+  if (!baseMin.ok) return baseMin;
+  const baseMax = read(fields.baseMax, 'scaleBaseMaxLabel', false);
+  if (!baseMax.ok) return baseMax;
+  const minRatio = read(fields.minRatio, 'scaleMinRatioLabel', true);
+  if (!minRatio.ok) return minRatio;
+  const maxRatio = read(fields.maxRatio, 'scaleMaxRatioLabel', true);
+  if (!maxRatio.ok) return maxRatio;
+
+  const built = buildTypeScale({
+    ...range,
+    baseMinPx: baseMin.value,
+    baseMaxPx: baseMax.value,
+    minRatio: minRatio.value,
+    maxRatio: maxRatio.value,
+  });
+  if (built.ok) return built;
+  const labelKey = built.field === 'maxSize' ? 'scaleBaseMaxLabel' : 'scaleBaseMinLabel';
+  return { ok: false, error: built.error, labelKey };
+}

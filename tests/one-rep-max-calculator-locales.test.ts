@@ -4,7 +4,22 @@ import test from 'node:test';
 import { getLocale } from '../src/lib/i18n/locales.ts';
 import { calculateOneRm, FORMULA_IDS } from '../src/apps/one-rep-max-calculator/onerm.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
+const LANGS = [
+  'en',
+  'vi',
+  'es-419',
+  'es-es',
+  'de',
+  'ja',
+  'fr',
+  'pt-br',
+  'pt-pt',
+  'it',
+  'nl',
+  'ko',
+  'zh-hans',
+  'zh-hant',
+] as const;
 const dir = new URL('../src/apps/one-rep-max-calculator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs

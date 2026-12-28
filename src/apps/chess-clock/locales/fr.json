@@ -1,0 +1,75 @@
+{
+  "name": "Pendule d'échecs",
+  "title": "Pendule d'échecs en ligne : Fischer, Bronstein, délai",
+  "summary": "Pendule d'échecs et de jeux de société pour deux joueurs : incrément Fischer, délai Bronstein, délai simple, cadences prédéfinies, compteur de coups et raccourcis.",
+  "description": "Pendule d'échecs à deux : blitz, rapide, classique. Incrément Fischer, délai Bronstein ou simple, cadences prédéfinies, compteur de coups, raccourcis.",
+  "keywords": "pendule d'échecs en ligne horloge d'échecs chronomètre jeu de société incrément fischer délai bronstein blitz rapide bullet cadence",
+  "steps": [
+    "Choisissez une cadence prédéfinie, comme Blitz 3+2 ou Rapide 15+10, ou saisissez vos minutes, les secondes d'incrément ou de délai et le type de cadence.",
+    "Touchez la pendule de l'un des deux joueurs pour lancer le tour de l'adversaire, comme sur une vraie pendule de tournoi.",
+    "Après chaque coup, touchez votre pendule ou appuyez sur Espace ou Entrée. Appuyez sur P pour mettre en pause, et sur Réinitialiser quand un drapeau tombe ou pour une nouvelle partie."
+  ],
+  "example": "Départ à 03:00 (180 s). En Fischer 3+2, un coup joué en 1 s ajoute les 2 s entières et la pendule monte à 03:01 (181 s) ; un coup suivant de 6 s la fait descendre à 02:57 (177 s). En Bronstein avec un délai de 5 s, un coup de 1 s ne rend que 1 s : la pendule reste à 03:00 (180 s), sans jamais dépasser le temps d'avant le coup ; un coup de 6 s rend les 5 s entières et la pendule affiche 02:59 (179 s).",
+  "faqs": [
+    {
+      "q": "Quelle différence entre Fischer, Bronstein et le délai simple ?",
+      "a": "L'incrément Fischer ajoute la totalité du bonus après chaque coup : un joueur rapide peut donc dépasser son temps de départ. Le délai Bronstein ne rend que le temps réellement utilisé pour le coup, dans la limite du délai, si bien que le temps restant ne dépasse jamais celui d'avant le coup. Le délai simple fige le temps principal pendant le délai au début de chaque tour, puis le décompte commence."
+    },
+    {
+      "q": "Quels sont les raccourcis clavier ?",
+      "a": "Appuyez sur Espace ou Entrée pour terminer le tour du joueur au trait (ou démarrer la partie avec la pendule des Blancs). Appuyez sur P pour mettre en pause ou reprendre. Les raccourcis sont ignorés pendant la saisie dans un champ."
+    },
+    {
+      "q": "Pourquoi les dixièmes de seconde apparaissent-ils sous 20 secondes ?",
+      "a": "Comme sur les pendules électroniques de tournoi, l'affichage passe aux dixièmes de seconde quand un joueur descend sous 20 secondes, pour que les deux joueurs suivent précisément le zeitnot jusqu'à ce que la pendule atteigne 00:00.0 et que le drapeau tombe."
+    }
+  ],
+  "ui": {
+    "playerWhite": "Blancs · Joueur 1",
+    "playerBlack": "Noirs · Joueur 2",
+    "whiteLabel": "Blancs",
+    "blackLabel": "Noirs",
+    "statusReady": "Touchez une pendule pour commencer",
+    "statusTurn": "Au trait",
+    "statusWaiting": "En attente",
+    "statusPaused": "En pause",
+    "statusFlagged": "Drapeau tombé — temps écoulé",
+    "statusWinner": "Victoire au temps",
+    "movesLabel": "Coups",
+    "delayLabel": "Délai",
+    "tapToEndTurn": "Touchez ou appuyez sur Espace pour finir le tour",
+    "tapToStartOpponent": "Touchez pour lancer la pendule adverse",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "reset": "Réinitialiser",
+    "soundOn": "Son activé",
+    "soundOff": "Son coupé",
+    "keyboardHint": "Raccourcis : Espace / Entrée change de tour · P met en pause ou reprend",
+    "presetsTitle": "Cadences prédéfinies",
+    "presetBullet10": "Bullet 1+0",
+    "presetBlitz32": "Blitz 3+2",
+    "presetBlitz50": "Blitz 5+0",
+    "presetRapid100": "Rapide 10+0",
+    "presetRapid1510": "Rapide 15+10",
+    "presetClassical300": "Classique 30+0",
+    "settingsTitle": "Cadence personnalisée",
+    "modeLabel": "Type de cadence",
+    "modeFischer": "Incrément Fischer",
+    "modeBronstein": "Délai Bronstein",
+    "modeSimpleDelay": "Délai simple",
+    "modeFischerDesc": "Ajoute l'incrément complet après chaque coup. Le temps restant peut dépasser le temps de départ.",
+    "modeBronsteinDesc": "Rend le temps utilisé pour le coup, dans la limite du délai. Jamais plus qu'avant le coup.",
+    "modeSimpleDelayDesc": "Fige le temps principal pendant le délai au début de chaque tour, puis décompte.",
+    "baseMinutesLabel": "Minutes par joueur",
+    "incrementSecondsLabel": "Incrément / délai (secondes)",
+    "applySettings": "Appliquer et réinitialiser",
+    "secondsShort": "s",
+    "errorBaseMinutes": "Saisissez un temps de départ entre 0,5 et 180 minutes.",
+    "errorIncrement": "Saisissez un incrément ou un délai entre 0 et 300 secondes.",
+    "lockedHint": "En cours de partie, un changement exige Appliquer et réinitialiser.",
+    "lastDeltaPrefix": "Dernier coup",
+    "turnAnnouncement": "Au trait :",
+    "gameOverLabel": "Temps écoulé pour",
+    "activeControlLabel": "Cadence active"
+  }
+}

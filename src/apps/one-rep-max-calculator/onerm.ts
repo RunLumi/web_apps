@@ -159,6 +159,23 @@ export function fromKg(valueKg: number, unit: WeightUnit): number {
   return unit === 'kg' ? valueKg : valueKg * KG_TO_LB;
 }
 
+export type DecimalSeparator = '.' | ',';
+
+/**
+ * Reads a typed weight. A point or a comma marks the decimals. The other locale's mark before exactly
+ * three digits ("1,000" with a decimal point, "1.000" with a decimal comma) looks like a thousands
+ * group, so it is NaN instead of being read as 1. Other text without a comma is read by Number().
+ */
+export function parseDecimalField(raw: string, decimal: DecimalSeparator = '.'): number {
+  const text = raw.trim();
+  if (text === '') return Number.NaN;
+  if (decimal === ',' && /^[1-9]\d{0,2}(?:\.\d{3})+$/.test(text)) return Number.NaN;
+  if (!text.includes(',')) return Number(text);
+  if (!/^(?:\d+,\d*|,\d+)$/.test(text)) return Number.NaN;
+  if (decimal === '.' && /^[1-9]\d{0,2},\d{3}$/.test(text)) return Number.NaN;
+  return Number(text.replace(',', '.'));
+}
+
 export type UnitMemo = { unit: WeightUnit; source: string; shown: string };
 
 /**
@@ -170,35 +187,16 @@ export function switchFieldUnit(
   from: WeightUnit,
   to: WeightUnit,
   memo?: UnitMemo,
+  decimal: DecimalSeparator = '.',
 ): { text: string; memo?: UnitMemo } {
   if (from === to) return { text: raw, memo };
   if (memo && memo.unit === to && memo.shown === raw) {
     return { text: memo.source, memo: { unit: from, source: raw, shown: memo.source } };
   }
-  const value = Number(raw.trim());
+  const value = parseDecimalField(raw, decimal);
   if (!Number.isFinite(value) || value <= 0) return { text: raw };
-  const text = String(roundToTenth(fromKg(toKg(value, from), to)));
+  const text = String(roundToTenth(fromKg(toKg(value, from), to))).replace('.', decimal);
   return { text, memo: { unit: from, source: raw, shown: text } };
-}
-
-export function getWeightBounds(unit: WeightUnit): { min: number; max: number } {
-  if (unit === 'kg') {
-    return { min: MIN_WEIGHT_KG, max: MAX_WEIGHT_KG };
-  }
-  return {
-    min: Math.round(fromKg(MIN_WEIGHT_KG, 'lb') * 10) / 10,
-    max: Math.round(fromKg(MAX_WEIGHT_KG, 'lb') * 10) / 10,
-  };
-}
-
-export function getBodyweightBounds(unit: WeightUnit): { min: number; max: number } {
-  if (unit === 'kg') {
-    return { min: MIN_BODYWEIGHT_KG, max: MAX_BODYWEIGHT_KG };
-  }
-  return {
-    min: Math.round(fromKg(MIN_BODYWEIGHT_KG, 'lb') * 10) / 10,
-    max: Math.round(fromKg(MAX_BODYWEIGHT_KG, 'lb') * 10) / 10,
-  };
 }
 
 export function getPlateStep(mode: RoundingMode, unit: WeightUnit): number {

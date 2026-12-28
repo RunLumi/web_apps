@@ -1,0 +1,76 @@
+{
+  "name": "不可见字符与零宽空格清除工具",
+  "title": "清除零宽空格、BOM、NBSP 和隐藏的双向控制字符",
+  "summary": "显示 ZWSP、BOM、软连字符、不间断空格和 Trojan Source 双向控制字符等不可见 Unicode 字符，并在浏览器中安全地清理文本。",
+  "description": "免费在线工具，检测并删除零宽空格、BOM、NBSP 和隐藏的双向控制字符。逐个标记字符位置，清理文本的同时保留表情符号。",
+  "keywords": "不可见字符检测 零宽空格清除 零宽字符删除 隐藏字符 zwsp bom nbsp 双向控制字符 trojan source unicode 文本清理",
+  "steps": [
+    "将文本、代码、JSON 或从网页复制的内容（最多 500 KB）粘贴到输入框，或载入内置示例。",
+    "选择清理规则：删除零宽字符、保留表情符号的 ZWJ 组合、删除双向控制字符、软连字符和填充字符、ASCII 控制字符，替换特殊空格或制表符。",
+    "在“清理后的文本”和“标记视图”之间切换，查看按码位汇总的表格，然后复制或下载清理后的 .txt 文件。"
+  ],
+  "example": "扫描默认示例 \"\\uFEFFHello\\u200B \\u00A0World\\u00AD!\\u200E\"（25 字节）会检测到 5 个隐藏字符：BOM (U+FEFF)、ZWSP (U+200B)、NBSP (U+00A0)、SHY (U+00AD) 和 LRM (U+200E)。按默认规则，标记视图为 \"[BOM U+FEFF]Hello[ZWSP U+200B] [NBSP U+00A0]World[SHY U+00AD]![LRM U+200E]\"，删除 4 个字符，并把 NBSP 换成普通空格，结果为 \"Hello  World!\"（13 字节，减少 12 字节）。",
+  "faqs": [
+    {
+      "q": "零宽空格 (ZWSP) 和 BOM 为什么会让代码和解析器出错？",
+      "a": "U+200B (ZWSP) 和 U+FEFF (BOM) 这类不可见字符在屏幕上看不到，却占用字节。它们混进 JSON、CSV 表头、SQL 查询、网址或源代码标识符时，会引起语法错误、键名不匹配、正则表达式失效，或让看起来相同的字符串比较结果不相等。"
+    },
+    {
+      "q": "双向控制字符带来的 Trojan Source 风险是什么？",
+      "a": "双向覆盖与隔离控制字符（U+202A–U+202E 和 U+2066–U+2069）会改变字符的显示顺序，而字节的逻辑顺序保持不变。攻击者可借此在代码审查中掩盖恶意逻辑或伪装文件扩展名（CVE-2021-42574）。删除不可信的双向控制字符能保护编译器和审查者。"
+    },
+    {
+      "q": "能在不破坏表情符号的情况下删除零宽字符吗？",
+      "a": "可以。👩‍💻 或家庭表情这类组合表情在内部使用 U+200D (ZWJ) 和 U+FE0F (VS16) 拼接图形。保持开启“保留表情符号的 ZWJ 组合、变体选择符和旗帜标签”，即可保留表情所需的 ZWJ 和选择符，同时清除普通文本中多余的零宽字符。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "输入文本",
+    "clear": "清空",
+    "loadSample": "载入示例",
+    "placeholder": "粘贴要检查不可见 Unicode 字符的文本或代码…",
+    "optionsHeading": "清理选项",
+    "optRemoveZeroWidth": "删除零宽字符（ZWSP、ZWNJ、ZWJ、WJ、BOM）",
+    "optPreserveEmojiZwj": "保留表情符号的 ZWJ 组合、变体选择符和旗帜标签，以及阿拉伯文字和印度系文字单词中的连接符",
+    "optRemoveBidi": "删除双向 (bidi) / Trojan Source 方向控制字符",
+    "optRemoveSoftHyphens": "删除软连字符、填充字符、不可见运算符、标签字符和变体选择符",
+    "optRemoveControls": "删除 ASCII 控制字符（保留制表符和换行）",
+    "optReplaceSpaces": "将特殊 Unicode 空格（NBSP、窄空格、em 空格、全角空格）替换为 ASCII 空格",
+    "optReplaceTabs": "将制表符 (TAB U+0009) 替换为 ASCII 空格",
+    "outputHeading": "清理结果",
+    "statDetected": "发现的隐藏字符",
+    "statChanged": "已删除 / 替换",
+    "statBytesSaved": "减少的字节",
+    "bytesUnit": "B",
+    "bytesBreakdownBefore": "清理前：",
+    "bytesBreakdownAfter": "清理后：",
+    "viewTabsLabel": "结果视图",
+    "tabCleaned": "清理后的文本",
+    "tabRevealed": "标记视图",
+    "bidiAlertStrong": "安全警告 (Trojan Source)：检测到双向覆盖或隔离控制字符。这些字符会打乱代码的显示顺序，向审查者隐藏逻辑。",
+    "bidiAlertMark": "注意：文本中检测到双向方向标记 (LRM/RLM/ALM)。请确认它们是有意使用的。",
+    "bidiDetectedCount": "发现的双向控制字符数：",
+    "emptyPrompt": "输入或粘贴文本即可检测不可见字符。",
+    "cleanStatus": "未发现不可见或可疑的 Unicode 字符。",
+    "foundStatusPrefix": "检测到",
+    "foundStatusMiddle": "个隐藏字符，涉及",
+    "foundStatusSuffix": "种码位。",
+    "errorTooLarge": "输入超过 500 KB 上限。请粘贴较短的内容。",
+    "tableHeading": "检测到的码位",
+    "colCodepoint": "码位",
+    "colName": "名称",
+    "colCategory": "类别",
+    "colCount": "数量",
+    "colAction": "处理方式",
+    "catZeroWidth": "零宽",
+    "catBidi": "双向控制",
+    "catInvisibleFormat": "不可见格式",
+    "catSpecialSpace": "特殊空格",
+    "catControl": "ASCII 控制",
+    "catVariationSelector": "变体选择符",
+    "actRemoved": "已删除",
+    "actReplaced": "替换为空格",
+    "actKept": "已保留",
+    "actMixed": "混合"
+  }
+}

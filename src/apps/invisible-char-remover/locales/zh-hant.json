@@ -1,0 +1,76 @@
+{
+  "name": "隱形字元與零寬空格清除工具",
+  "title": "清除零寬空格、BOM、NBSP 與隱藏的雙向控制字元",
+  "summary": "顯示 ZWSP、BOM、軟連字號、不換行空格與 Trojan Source 雙向控制字元等看不見的 Unicode 字元，並在瀏覽器中安全地清理文字。",
+  "description": "免費線上工具，偵測並刪除零寬空格、BOM、NBSP 與隱藏的雙向控制字元。逐一標示字元位置，清理文字時保留表情符號。",
+  "keywords": "隱形字元偵測 零寬空格清除 零寬字元刪除 看不見的字元 zwsp bom nbsp 雙向控制字元 trojan source unicode 文字清理",
+  "steps": [
+    "將文字、程式碼、JSON 或從網頁複製的內容（最多 500 KB）貼到輸入欄位，或載入內建範例。",
+    "選擇清理規則：刪除零寬字元、保留表情符號的 ZWJ 組合、刪除雙向控制字元、軟連字號與填充字元、ASCII 控制字元，取代特殊空格或定位字元。",
+    "在「清理後的文字」與「標記檢視」之間切換，查看依碼位彙整的表格，接著複製或下載清理後的 .txt 檔案。"
+  ],
+  "example": "掃描預設範例 \"\\uFEFFHello\\u200B \\u00A0World\\u00AD!\\u200E\"（25 位元組）會偵測到 5 個隱藏字元：BOM (U+FEFF)、ZWSP (U+200B)、NBSP (U+00A0)、SHY (U+00AD) 和 LRM (U+200E)。依預設規則，標記檢視為 \"[BOM U+FEFF]Hello[ZWSP U+200B] [NBSP U+00A0]World[SHY U+00AD]![LRM U+200E]\"，刪除 4 個字元，並將 NBSP 換成一般空格，結果為 \"Hello  World!\"（13 位元組，減少 12 位元組）。",
+  "faqs": [
+    {
+      "q": "零寬空格 (ZWSP) 和 BOM 為什麼會讓程式碼和剖析器出錯？",
+      "a": "U+200B (ZWSP) 和 U+FEFF (BOM) 這類隱形字元在畫面上看不到，卻會占用位元組。它們混入 JSON、CSV 標題列、SQL 查詢、網址或原始碼識別字時，會造成語法錯誤、鍵名不符、規則運算式失效，或讓外觀相同的字串比對結果不相等。"
+    },
+    {
+      "q": "雙向控制字元帶來的 Trojan Source 風險是什麼？",
+      "a": "雙向覆寫與隔離控制字元（U+202A–U+202E 和 U+2066–U+2069）會改變字元的顯示順序，位元組的邏輯順序則維持不變。攻擊者可藉此在程式碼審查時掩蓋惡意邏輯或偽裝副檔名（CVE-2021-42574）。刪除不可信的雙向控制字元可保護編譯器與審查者。"
+    },
+    {
+      "q": "能在不破壞表情符號的情況下刪除零寬字元嗎？",
+      "a": "可以。👩‍💻 或家庭表情這類組合表情符號在內部使用 U+200D (ZWJ) 和 U+FE0F (VS16) 來拼接圖形。保持開啟「保留表情符號的 ZWJ 組合、變體選擇器與旗幟標籤」，即可保留表情所需的 ZWJ 與選擇器，同時清除一般文字中多餘的零寬字元。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "輸入文字",
+    "clear": "清除",
+    "loadSample": "載入範例",
+    "placeholder": "貼上要檢查隱形 Unicode 字元的文字或程式碼…",
+    "optionsHeading": "清理選項",
+    "optRemoveZeroWidth": "刪除零寬字元（ZWSP、ZWNJ、ZWJ、WJ、BOM）",
+    "optPreserveEmojiZwj": "保留表情符號的 ZWJ 組合、變體選擇器與旗幟標籤，以及阿拉伯文字和印度系文字詞語中的連接字元",
+    "optRemoveBidi": "刪除雙向 (bidi) / Trojan Source 方向控制字元",
+    "optRemoveSoftHyphens": "刪除軟連字號、填充字元、隱形運算子、標籤字元與變體選擇器",
+    "optRemoveControls": "刪除 ASCII 控制字元（保留定位字元與換行）",
+    "optReplaceSpaces": "將特殊 Unicode 空格（NBSP、窄空格、em 空格、全形空格）換成 ASCII 空格",
+    "optReplaceTabs": "將定位字元 (TAB U+0009) 換成 ASCII 空格",
+    "outputHeading": "清理結果",
+    "statDetected": "發現的隱藏字元",
+    "statChanged": "已刪除 / 取代",
+    "statBytesSaved": "減少的位元組",
+    "bytesUnit": "B",
+    "bytesBreakdownBefore": "清理前：",
+    "bytesBreakdownAfter": "清理後：",
+    "viewTabsLabel": "結果檢視",
+    "tabCleaned": "清理後的文字",
+    "tabRevealed": "標記檢視",
+    "bidiAlertStrong": "安全警告 (Trojan Source)：偵測到雙向覆寫或隔離控制字元。這些字元可能打亂程式碼的顯示順序，向審查者隱藏邏輯。",
+    "bidiAlertMark": "注意：文字中偵測到雙向方向標記 (LRM/RLM/ALM)。請確認它們是刻意使用的。",
+    "bidiDetectedCount": "發現的雙向控制字元數：",
+    "emptyPrompt": "輸入或貼上文字即可偵測隱形字元。",
+    "cleanStatus": "沒有發現隱形或可疑的 Unicode 字元。",
+    "foundStatusPrefix": "偵測到",
+    "foundStatusMiddle": "個隱藏字元，涵蓋",
+    "foundStatusSuffix": "種碼位。",
+    "errorTooLarge": "輸入超過 500 KB 上限。請貼上較短的內容。",
+    "tableHeading": "偵測到的碼位",
+    "colCodepoint": "碼位",
+    "colName": "名稱",
+    "colCategory": "類別",
+    "colCount": "數量",
+    "colAction": "處理方式",
+    "catZeroWidth": "零寬",
+    "catBidi": "雙向控制",
+    "catInvisibleFormat": "隱形格式",
+    "catSpecialSpace": "特殊空格",
+    "catControl": "ASCII 控制",
+    "catVariationSelector": "變體選擇器",
+    "actRemoved": "已刪除",
+    "actReplaced": "換成空格",
+    "actKept": "已保留",
+    "actMixed": "混合"
+  }
+}

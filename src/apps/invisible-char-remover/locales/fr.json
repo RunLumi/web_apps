@@ -31,7 +31,7 @@
     "placeholder": "Collez un texte ou du code pour repérer les caractères Unicode invisibles…",
     "optionsHeading": "Options de nettoyage",
     "optRemoveZeroWidth": "Supprimer les caractères sans chasse (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
-    "optPreserveEmojiZwj": "Conserver les séquences ZWJ, les sélecteurs de variante et les drapeaux des emojis",
+    "optPreserveEmojiZwj": "Conserver les séquences ZWJ, les sélecteurs de variante et les drapeaux des emojis, ainsi que les liants dans les mots en écriture arabe ou indienne",
     "optRemoveBidi": "Supprimer les contrôles de direction bidi / Trojan Source",
     "optRemoveSoftHyphens": "Supprimer traits d’union conditionnels, remplissages, opérateurs invisibles, caractères tag et sélecteurs de variante",
     "optRemoveControls": "Supprimer les caractères de contrôle ASCII (tabulations et sauts de ligne conservés)",

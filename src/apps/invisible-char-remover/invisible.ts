@@ -220,6 +220,45 @@ function isEmojiZwjAt(codePoints: readonly number[], index: number): boolean {
   return isEmojiBase(codePoints[right]);
 }
 
+// Scripts whose spelling relies on ZWNJ or ZWJ between or after letters.
+const JOINER_LETTER_RE = new RegExp(
+  `(?=[\\p{L}\\p{M}])[${[
+    'Arabic',
+    'Syriac',
+    'Nko',
+    'Devanagari',
+    'Bengali',
+    'Gurmukhi',
+    'Gujarati',
+    'Oriya',
+    'Tamil',
+    'Telugu',
+    'Kannada',
+    'Malayalam',
+    'Sinhala',
+  ]
+    .map((script) => `\\p{Script_Extensions=${script}}`)
+    .join('')}]`,
+  'u',
+);
+
+// Indic viramas: a ZWJ after one asks for a half or chillu form, even at the end of a word.
+const INDIC_VIRAMAS = new Set([
+  0x094d, 0x09cd, 0x0a4d, 0x0acd, 0x0b4d, 0x0bcd, 0x0c4d, 0x0ccd, 0x0d4d, 0x0dca,
+]);
+
+function isScriptJoinerAt(codePoints: readonly number[], index: number): boolean {
+  const left = codePoints[index - 1];
+  if (left === undefined) return false;
+  if (codePoints[index] === 0x200d && INDIC_VIRAMAS.has(left)) return true;
+  const right = codePoints[index + 1];
+  return (
+    right !== undefined &&
+    JOINER_LETTER_RE.test(String.fromCodePoint(left)) &&
+    JOINER_LETTER_RE.test(String.fromCodePoint(right))
+  );
+}
+
 function isEmojiVariationSelectorAt(codePoints: readonly number[], index: number): boolean {
   const cp = codePoints[index];
   if (cp !== 0xfe0e && cp !== 0xfe0f) return false;
@@ -408,7 +447,11 @@ export function analyzeInvisibleChars(
     switch (descriptor.category) {
       case 'zero-width':
         if (options.removeZeroWidth) {
-          if (cp === 0x200d && options.preserveEmojiZwj && isEmojiZwjAt(codePoints, i)) {
+          if (
+            options.preserveEmojiZwj &&
+            ((cp === 0x200d && isEmojiZwjAt(codePoints, i)) ||
+              ((cp === 0x200c || cp === 0x200d) && isScriptJoinerAt(codePoints, i)))
+          ) {
             stepAction = 'kept';
           } else {
             stepAction = 'removed';

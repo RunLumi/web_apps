@@ -31,7 +31,7 @@
     "placeholder": "見えないUnicode文字を調べたいテキストやコードを貼り付けてください…",
     "optionsHeading": "整形オプション",
     "optRemoveZeroWidth": "ゼロ幅文字を削除する（ZWSP、ZWNJ、ZWJ、WJ、BOM）",
-    "optPreserveEmojiZwj": "絵文字のZWJシーケンス、異体字セレクタ、旗のタグを保持する",
+    "optPreserveEmojiZwj": "絵文字のZWJシーケンス、異体字セレクタ、旗のタグを保持する（アラビア文字系・インド系の単語内の接合子も保持）",
     "optRemoveBidi": "双方向制御文字（Trojan Source）を削除する",
     "optRemoveSoftHyphens": "ソフトハイフン、フィラー、不可視演算子、タグ文字、異体字セレクタを削除する",
     "optRemoveControls": "ASCII制御文字を削除する（タブと改行は残します）",

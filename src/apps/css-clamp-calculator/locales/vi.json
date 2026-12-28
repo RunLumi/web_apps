@@ -1,8 +1,8 @@
 {
   "name": "Tính CSS clamp()",
-  "title": "Tính CSS clamp() cho chữ co giãn mượt và khoảng cách responsive",
+  "title": "Tính CSS clamp() cho cỡ chữ và khoảng cách co giãn",
   "summary": "Tạo mã CSS clamp() tuyến tính kèm thanh trượt xem trước theo viewport, kiểm tra zoom WCAG 1.4.4, đồ thị và bảng kích thước.",
-  "description": "Tính chính xác biểu thức CSS clamp(min, preferred, max) theo đơn vị rem và vw cho font-size, padding, gap, margin hoặc width. Kiểm tra tỉ lệ zoom WCAG 1.4.4, xem trước theo thời gian thực, vẽ đường cong nội suy và tạo bộ thang cỡ chữ linh hoạt.",
+  "description": "Tạo clamp() theo rem và vw cho font-size, padding, gap, margin hoặc width. Kiểm tra tỉ lệ zoom WCAG 1.4.4 và xem trước theo viewport.",
   "keywords": "tinh css clamp fluid typography chu co gian responsive font size rem vw viewport noi suy tuyen tinh wcag zoom thang co chu",
   "steps": [
     "Chọn thuộc tính CSS (hoặc chỉ lấy giá trị), chọn đơn vị px hay rem rồi nhập kích thước nhỏ nhất, lớn nhất cùng khoảng viewport.",
