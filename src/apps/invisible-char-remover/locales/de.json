@@ -21,7 +21,7 @@
     },
     {
       "q": "Kann ich Zeichen ohne Breite entfernen, ohne Emojis zu zerstören?",
-      "a": "Ja. Zusammengesetzte Emojis wie 👩‍💻 oder Familien-Emojis nutzen intern U+200D (ZWJ) und U+FE0F (VS16), um Symbole zu verbinden. Lassen Sie die Option „ZWJ-Sequenzen und Variationsselektoren von Emojis behalten“ aktiviert, damit gültige ZWJ und Selektoren an Emojis erhalten bleiben, während einzelne Zeichen ohne Breite im Fließtext entfernt werden."
+      "a": "Ja. Zusammengesetzte Emojis wie 👩‍💻 oder Familien-Emojis nutzen intern U+200D (ZWJ) und U+FE0F (VS16), um Symbole zu verbinden. Lassen Sie die Option „ZWJ-Sequenzen, Variationsselektoren und Flaggen-Tags von Emojis behalten“ aktiviert, damit gültige ZWJ und Selektoren an Emojis erhalten bleiben, während einzelne Zeichen ohne Breite im Fließtext entfernt werden."
     }
   ],
   "ui": {
@@ -31,9 +31,9 @@
     "placeholder": "Text oder Code einfügen, um unsichtbare Unicode-Zeichen zu finden…",
     "optionsHeading": "Bereinigungsoptionen",
     "optRemoveZeroWidth": "Zeichen ohne Breite entfernen (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
-    "optPreserveEmojiZwj": "ZWJ-Sequenzen und Variationsselektoren von Emojis behalten",
+    "optPreserveEmojiZwj": "ZWJ-Sequenzen, Variationsselektoren und Flaggen-Tags von Emojis behalten",
     "optRemoveBidi": "Bidi- bzw. Trojan-Source-Richtungssteuerzeichen entfernen",
-    "optRemoveSoftHyphens": "Weiche Trennstriche, Füllzeichen und unsichtbare Variationsselektoren entfernen",
+    "optRemoveSoftHyphens": "Weiche Trennstriche, Füllzeichen, unsichtbare Operatoren, Tag-Zeichen und Variationsselektoren entfernen",
     "optRemoveControls": "ASCII-Steuerzeichen entfernen (Tabs und Zeilenumbrüche bleiben)",
     "optReplaceSpaces": "Besondere Unicode-Leerzeichen (NBSP, schmal, Geviert, ideografisch) durch ASCII-Leerzeichen ersetzen",
     "optReplaceTabs": "Tabulatorzeichen (TAB U+0009) durch ASCII-Leerzeichen ersetzen",

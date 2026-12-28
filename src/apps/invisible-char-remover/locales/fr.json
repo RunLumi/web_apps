@@ -1,0 +1,76 @@
+{
+  "name": "Suppression des caractères invisibles et espaces sans chasse",
+  "title": "Supprimer les caractères invisibles et espaces sans chasse",
+  "summary": "Affichez les caractères Unicode invisibles (ZWSP, BOM, traits d’union conditionnels, espaces insécables, contrôles bidi Trojan Source) et nettoyez votre texte dans votre navigateur.",
+  "description": "Outil gratuit : détectez et supprimez espaces sans chasse, BOM, NBSP et caractères bidi cachés. Chaque caractère est marqué et les emojis restent intacts.",
+  "keywords": "supprimer caractères invisibles espace sans chasse espace de largeur nulle zwsp bom nbsp bidi trojan source unicode nettoyer texte caché",
+  "steps": [
+    "Collez un texte, du code, du JSON ou un contenu copié sur le Web (jusqu’à 500 Ko) dans la zone de saisie, ou chargez l’exemple fourni.",
+    "Choisissez vos règles de nettoyage : suppression des caractères sans chasse, conservation des séquences ZWJ des emojis, retrait des contrôles bidi, des traits d’union conditionnels et caractères de remplissage, des caractères de contrôle ASCII, normalisation des espaces spéciales ou remplacement des tabulations.",
+    "Passez du texte nettoyé à la vue avec marqueurs, consultez le tableau par point de code, puis copiez ou téléchargez le fichier .txt nettoyé."
+  ],
+  "example": "L’analyse de l’exemple par défaut \"\\uFEFFHello\\u200B \\u00A0World\\u00AD!\\u200E\" (25 octets) détecte 5 caractères cachés : BOM (U+FEFF), ZWSP (U+200B), NBSP (U+00A0), SHY (U+00AD) et LRM (U+200E). Avec les règles par défaut, la vue avec marqueurs affiche \"[BOM U+FEFF]Hello[ZWSP U+200B] [NBSP U+00A0]World[SHY U+00AD]![LRM U+200E]\", 4 caractères sont supprimés, l’espace insécable devient une espace normale et le résultat est \"Hello  World!\" (13 octets, soit 12 octets de moins).",
+  "faqs": [
+    {
+      "q": "Pourquoi les espaces sans chasse (ZWSP) et le BOM cassent-ils le code et les analyseurs ?",
+      "a": "Des caractères invisibles comme U+200B (ZWSP) et U+FEFF (BOM) occupent des octets sans apparaître à l’écran. Dans un JSON, un en-tête CSV, une requête SQL, une URL ou un identifiant du code source, ils provoquent des erreurs de syntaxe, des clés qui ne correspondent pas, des expressions régulières en échec ou des chaînes d’apparence identique qui ne sont pas égales."
+    },
+    {
+      "q": "Quel est le risque Trojan Source lié aux caractères de contrôle bidi ?",
+      "a": "Les contrôles bidirectionnels de forçage et d’isolation (U+202A–U+202E et U+2066–U+2069) changent l’ordre d’affichage des caractères sans modifier l’ordre réel des octets. Un attaquant peut ainsi masquer une logique malveillante ou falsifier une extension de fichier lors d’une relecture de code (CVE-2021-42574). Supprimer les contrôles bidi non fiables protège les relecteurs et les compilateurs."
+    },
+    {
+      "q": "Puis-je supprimer les caractères sans chasse sans casser les emojis ?",
+      "a": "Oui. Les emojis composés comme 👩‍💻 ou les emojis de famille utilisent U+200D (ZWJ) et U+FE0F (VS16) pour assembler les symboles. Laissez l’option « Conserver les séquences ZWJ, les sélecteurs de variante et les drapeaux des emojis » activée pour garder les caractères légitimes liés aux emojis tout en supprimant les caractères sans chasse isolés dans le texte."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texte à analyser",
+    "clear": "Effacer",
+    "loadSample": "Charger l’exemple",
+    "placeholder": "Collez un texte ou du code pour repérer les caractères Unicode invisibles…",
+    "optionsHeading": "Options de nettoyage",
+    "optRemoveZeroWidth": "Supprimer les caractères sans chasse (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
+    "optPreserveEmojiZwj": "Conserver les séquences ZWJ, les sélecteurs de variante et les drapeaux des emojis",
+    "optRemoveBidi": "Supprimer les contrôles de direction bidi / Trojan Source",
+    "optRemoveSoftHyphens": "Supprimer traits d’union conditionnels, remplissages, opérateurs invisibles, caractères tag et sélecteurs de variante",
+    "optRemoveControls": "Supprimer les caractères de contrôle ASCII (tabulations et sauts de ligne conservés)",
+    "optReplaceSpaces": "Remplacer les espaces Unicode spéciales (insécable, fine, cadratin, idéographique) par une espace ASCII",
+    "optReplaceTabs": "Remplacer les tabulations (TAB U+0009) par une espace ASCII",
+    "outputHeading": "Résultat nettoyé",
+    "statDetected": "Caractères cachés",
+    "statChanged": "Supprimés / normalisés",
+    "statBytesSaved": "Octets économisés",
+    "bytesUnit": "o",
+    "bytesBreakdownBefore": "Avant :",
+    "bytesBreakdownAfter": "Après :",
+    "viewTabsLabel": "Affichage du résultat",
+    "tabCleaned": "Texte nettoyé",
+    "tabRevealed": "Marqueurs visibles",
+    "bidiAlertStrong": "Alerte de sécurité (Trojan Source) : des contrôles bidirectionnels de forçage ou d’isolation ont été détectés. Ils peuvent réordonner le code affiché et cacher une logique aux relecteurs.",
+    "bidiAlertMark": "Attention : des marques de direction bidirectionnelle (LRM/RLM/ALM) ont été détectées dans ce texte. Vérifiez qu’elles sont voulues.",
+    "bidiDetectedCount": "Contrôles bidi trouvés :",
+    "emptyPrompt": "Saisissez ou collez un texte pour détecter les caractères invisibles.",
+    "cleanStatus": "Aucun caractère Unicode invisible ou suspect n’a été trouvé.",
+    "foundStatusPrefix": "Caractères cachés détectés :",
+    "foundStatusMiddle": "pour",
+    "foundStatusSuffix": "point(s) de code distinct(s).",
+    "errorTooLarge": "Le texte dépasse la limite de 500 Ko. Collez un extrait plus court.",
+    "tableHeading": "Points de code détectés",
+    "colCodepoint": "Point de code",
+    "colName": "Nom",
+    "colCategory": "Catégorie",
+    "colCount": "Nombre",
+    "colAction": "Action",
+    "catZeroWidth": "Sans chasse",
+    "catBidi": "Contrôle bidi",
+    "catInvisibleFormat": "Format invisible",
+    "catSpecialSpace": "Espace spéciale",
+    "catControl": "Contrôle ASCII",
+    "catVariationSelector": "Sélecteur de variante",
+    "actRemoved": "Supprimé",
+    "actReplaced": "Remplacé → espace",
+    "actKept": "Conservé",
+    "actMixed": "Mixte"
+  }
+}

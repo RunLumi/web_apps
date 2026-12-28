@@ -134,6 +134,24 @@ const SPECIAL_CHARS: Readonly<Record<number, readonly [string, string, HiddenCat
   0x180e: ['MVS', 'Mongolian Vowel Separator', 'invisible-format'],
   0x2800: ['BRAILLE-BLANK', 'Braille Pattern Blank', 'invisible-format'],
   0x3164: ['HANGUL-FILLER', 'Hangul Filler', 'invisible-format'],
+  0x115f: ['HCF', 'Hangul Choseong Filler', 'invisible-format'],
+  0x1160: ['HJF', 'Hangul Jungseong Filler', 'invisible-format'],
+  0x2061: ['FUNC-APP', 'Function Application', 'invisible-format'],
+  0x2062: ['INV-TIMES', 'Invisible Times', 'invisible-format'],
+  0x2063: ['INV-SEP', 'Invisible Separator', 'invisible-format'],
+  0x2064: ['INV-PLUS', 'Invisible Plus', 'invisible-format'],
+  0x206a: ['ISS', 'Inhibit Symmetric Swapping', 'invisible-format'],
+  0x206b: ['ASS', 'Activate Symmetric Swapping', 'invisible-format'],
+  0x206c: ['IAFS', 'Inhibit Arabic Form Shaping', 'invisible-format'],
+  0x206d: ['AAFS', 'Activate Arabic Form Shaping', 'invisible-format'],
+  0x206e: ['NADS', 'National Digit Shapes', 'invisible-format'],
+  0x206f: ['NODS', 'Nominal Digit Shapes', 'invisible-format'],
+  0xffa0: ['HW-HANGUL-FILLER', 'Halfwidth Hangul Filler', 'invisible-format'],
+  0xfff9: ['IAA', 'Interlinear Annotation Anchor', 'invisible-format'],
+  0xfffa: ['IAS', 'Interlinear Annotation Separator', 'invisible-format'],
+  0xfffb: ['IAT', 'Interlinear Annotation Terminator', 'invisible-format'],
+  0xe0001: ['LANG-TAG', 'Language Tag', 'invisible-format'],
+  0xe007f: ['CANCEL-TAG', 'Cancel Tag', 'invisible-format'],
 
   // Non-standard Unicode spaces
   0x00a0: ['NBSP', 'No-Break Space', 'special-space'],
@@ -219,6 +237,29 @@ function isEmojiVariationSelectorAt(codePoints: readonly number[], index: number
   return left >= 0 && isEmojiBase(codePoints[left]);
 }
 
+// The only tag sequences recommended as emoji: England, Scotland and Wales flags.
+const EMOJI_FLAG_TAGS = ['gbeng', 'gbsct', 'gbwls'].map((region) => [
+  0x1f3f4,
+  ...Array.from(region, (letter) => 0xe0000 + letter.charCodeAt(0)),
+  0xe007f,
+]);
+
+function isEmojiFlagTagAt(codePoints: readonly number[], index: number): boolean {
+  let start = index;
+  // A flag is 7 code points; looking no further keeps long tag runs linear.
+  while (
+    start > 0 &&
+    index - start < 7 &&
+    codePoints[start] >= 0xe0020 &&
+    codePoints[start] <= 0xe007f
+  ) {
+    start--;
+  }
+  return EMOJI_FLAG_TAGS.some(
+    (flag) => index - start < flag.length && flag.every((cp, i) => codePoints[start + i] === cp),
+  );
+}
+
 export function describeHiddenChar(
   codePoint: number,
   includeTabs = false,
@@ -253,6 +294,18 @@ export function describeHiddenChar(
       tag: `VS${index}`,
       name: `Variation Selector-${index}`,
       category: 'variation-selector',
+    };
+  }
+
+  // Tag characters mirror printable ASCII and render as nothing outside emoji flags.
+  if (codePoint >= 0xe0020 && codePoint <= 0xe007e) {
+    const mirrored = codePoint === 0xe0020 ? 'SP' : String.fromCharCode(codePoint - 0xe0000);
+    return {
+      codePoint,
+      hex: formatCodePointHex(codePoint),
+      tag: `TAG-${mirrored}`,
+      name: `Tag Character (${mirrored})`,
+      category: 'invisible-format',
     };
   }
 
@@ -369,7 +422,7 @@ export function analyzeInvisibleChars(
         break;
       case 'invisible-format':
         if (options.removeSoftHyphens) {
-          stepAction = 'removed';
+          stepAction = options.preserveEmojiZwj && isEmojiFlagTagAt(codePoints, i) ? 'kept' : 'removed';
         }
         break;
       case 'variation-selector':

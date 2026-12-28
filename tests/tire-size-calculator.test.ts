@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   DEFAULT_NEW_CODE,
@@ -16,6 +17,7 @@ import {
   formatNumber,
   formatSigned,
   formatTireCode,
+  invalidInput,
   parseTireField,
   parseTireString,
   validateTireSpec,
@@ -344,4 +346,31 @@ test('parseTireString accepts the load index, speed symbol, C and XL printed on 
   ]) {
     assert.equal(parseTireString(raw).ok, false, raw);
   }
+});
+
+test('invalidInput names the input to correct', () => {
+  assert.equal(invalidInput(parseTireString('205/55R16'), 'code'), undefined);
+  // An out-of-range dimension typed inside a code is fixed in the code input.
+  assert.equal(invalidInput(parseTireString('205/55R31'), 'code'), 'code');
+  assert.equal(invalidInput(parseTireField('99', 'widthMm'), 'fields'), 'width');
+  assert.equal(invalidInput(parseTireField('', 'aspectRatioPct'), 'fields'), 'aspect');
+  assert.equal(invalidInput(parseTireField('31', 'rimInches'), 'fields'), 'rim');
+});
+
+test('inputs and presets expose their state to assistive technology', () => {
+  const source = readFileSync(
+    new URL('../src/apps/tire-size-calculator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  for (const side of ['original', 'new']) {
+    for (const key of ['code', 'width', 'aspect', 'rim']) {
+      assert.ok(source.includes(`aria-invalid={${side}Invalid === '${key}'}`), `${side} ${key}`);
+      assert.ok(
+        source.includes(`aria-describedby={${side}Invalid === '${key}' ? ${side}ErrorId : undefined}`),
+        `${side} ${key}`,
+      );
+    }
+    assert.ok(source.includes(`id={${side}ErrorId} role="alert"`), side);
+  }
+  assert.ok(source.includes('aria-pressed={activePresetId === preset.id}'));
 });

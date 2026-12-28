@@ -9,7 +9,7 @@
     "Passen Sie die Länge des Geheimnisses oder die Byte-Größe, die Stapelgröße (1–50) und bei Bedarf das Präfix oder den Zeichensatz an die Anforderungen Ihres Systems an.",
     "Prüfen Sie die Entropie in Bit, die Alphabetgröße und die 1-%-Kollisionsschwelle. Kopieren Sie dann den Stapel, laden Sie eine .txt-Datei herunter oder erzeugen Sie neue Schlüssel."
   ],
-  "example": "Eine NanoID in der Standardlänge von 21 Zeichen nutzt das URL-sichere Alphabet mit 64 Zeichen (_-0-9a-zA-Z) und liefert genau 21 × log₂(64) = 126 Bit Entropie (~1.30 × 10^18 Schlüssel bis zu einer Kollisionswahrscheinlichkeit von 1 %). Ein Base64URL-Token aus 32 Byte kodiert 32 × 8 = 256 Bit Zufall in 43 Zeichen ohne Padding (~4.81 × 10^37 Schlüssel bis zu einer Kollisionswahrscheinlichkeit von 1 %).",
+  "example": "Eine NanoID in der Standardlänge von 21 Zeichen nutzt das URL-sichere Alphabet mit 64 Zeichen (_-0-9a-zA-Z) und liefert genau 21 × log₂(64) = 126 Bit Entropie (~1,30 × 10^18 Schlüssel bis zu einer Kollisionswahrscheinlichkeit von 1 %). Ein Base64URL-Token aus 32 Byte kodiert 32 × 8 = 256 Bit Zufall in 43 Zeichen ohne Padding (~4,81 × 10^37 Schlüssel bis zu einer Kollisionswahrscheinlichkeit von 1 %).",
   "faqs": [
     {
       "q": "Warum Rejection Sampling statt Modulo (%), wenn Zufallsbytes auf ein eigenes Alphabet abgebildet werden?",

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { compareTires, formatSigned } from '../src/apps/tire-size-calculator/tire.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
 const dir = new URL('../src/apps/tire-size-calculator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs

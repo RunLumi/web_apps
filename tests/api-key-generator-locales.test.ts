@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { estimateCollision1Pct, formatCollision } from '../src/apps/api-key-generator/keygen.ts';
+import type { LocaleId } from '../src/lib/i18n/locales.ts';
 
 const dir = new URL('../src/apps/api-key-generator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
@@ -23,7 +25,8 @@ const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().joi
 
 test('every pack matches en.json and fits the search result limits', () => {
   const source = leaves(packs.get('en'));
-  for (const id of ['fr', 'pt-br', 'pt-pt', 'it']) assert.ok(packs.has(id), id);
+  for (const id of ['fr', 'pt-br', 'pt-pt', 'it', 'nl', 'ko', 'zh-hans', 'zh-hant'])
+    assert.ok(packs.has(id), id);
   for (const [id, pack] of packs) {
     const target = leaves(pack);
     assert.deepEqual([...target.keys()], [...source.keys()], id);
@@ -39,4 +42,13 @@ test('every pack matches en.json and fits the search result limits', () => {
 test('the two Portuguese packs have their own titles and descriptions', () => {
   for (const field of ['title', 'description'])
     assert.notEqual(packs.get('pt-br')![field], packs.get('pt-pt')![field], field);
+});
+
+test('each example quotes the collision figures the way the page prints them', () => {
+  for (const [id, pack] of packs) {
+    for (const bits of [126, 256]) {
+      const figure = formatCollision(estimateCollision1Pct(bits), id as LocaleId);
+      assert.ok((pack as { example: string }).example.includes(figure), `${id} ${figure}`);
+    }
+  }
 });

@@ -1,0 +1,75 @@
+{
+  "name": "Schachuhr",
+  "title": "Schachuhr online: Fischer, Bronstein und Verzögerung",
+  "summary": "Schachuhr und Spieluhr für zwei Personen mit Fischer-Inkrement, Bronstein-Modus, einfacher Verzögerung, Voreinstellungen, Zugzähler und Tastenkürzeln.",
+  "description": "Schachuhr für zwei: Blitz, Schnellschach, Klassik. Fischer-Inkrement, Bronstein oder einfache Verzögerung, Vorlagen, Zugzähler und Tastenkürzel.",
+  "keywords": "schachuhr online spieluhr brettspiel timer fischer inkrement bronstein verzögerung blitzschach schnellschach bullet bedenkzeit",
+  "steps": [
+    "Wähle eine Voreinstellung wie Blitz 3+2 oder Schnellschach 15+10, oder gib Minuten, Inkrement bzw. Verzögerung in Sekunden und den Zeitmodus selbst ein.",
+    "Tippe auf eines der beiden Uhrenfelder, um den Zug des Gegners zu starten – wie bei einer Turnieruhr.",
+    "Tippe nach jedem Zug auf dein Feld oder drücke Leertaste oder Enter. Mit P pausierst du; drücke Zurücksetzen, wenn ein Blättchen fällt oder eine neue Partie beginnt."
+  ],
+  "example": "Start bei 03:00 (180 s). Bei Fischer 3+2 bringt ein Zug von 1 s die vollen 2 s, die Uhr steigt auf 03:01 (181 s); ein folgender Zug von 6 s senkt sie auf 02:57 (177 s). Bei Bronstein mit 5 s Verzögerung werden nach einem Zug von 1 s nur 1 s gutgeschrieben, die Uhr bleibt bei 03:00 (180 s) und liegt nie über dem Stand vor dem Zug; ein Zug von 6 s bringt die vollen 5 s zurück, die Uhr steht bei 02:59 (179 s).",
+  "faqs": [
+    {
+      "q": "Was ist der Unterschied zwischen Fischer, Bronstein und einfacher Verzögerung?",
+      "a": "Beim Fischer-Inkrement kommt nach jedem Zug der volle Bonus hinzu, sodass die Restzeit über die Startzeit steigen kann. Bronstein schreibt nur die im Zug verbrauchte Zeit bis zur Höhe der Verzögerung gut; die Restzeit übersteigt nie den Stand vor dem Zug. Bei der einfachen Verzögerung steht die Hauptzeit zu Beginn jedes Zuges für die Dauer der Verzögerung still, bevor sie abläuft."
+    },
+    {
+      "q": "Welche Tastenkürzel gibt es?",
+      "a": "Mit Leertaste oder Enter beendest du den Zug des aktiven Spielers (oder startest die Partie mit der Uhr von Weiß). Mit P pausierst du oder setzt fort. Beim Tippen in Eingabefeldern werden die Kürzel ignoriert."
+    },
+    {
+      "q": "Warum erscheinen unter 20 Sekunden Zehntelsekunden?",
+      "a": "Wie bei digitalen Turnieruhren zeigt die Anzeige unter 20 Sekunden Zehntel an, damit beide die Zeitnot genau verfolgen können, bis die Uhr 00:00.0 erreicht und das Blättchen fällt."
+    }
+  ],
+  "ui": {
+    "playerWhite": "Weiß · Spieler 1",
+    "playerBlack": "Schwarz · Spieler 2",
+    "whiteLabel": "Weiß",
+    "blackLabel": "Schwarz",
+    "statusReady": "Zum Starten auf ein Feld tippen",
+    "statusTurn": "Am Zug",
+    "statusWaiting": "Wartet",
+    "statusPaused": "Pausiert",
+    "statusFlagged": "Blättchen gefallen – Zeit abgelaufen",
+    "statusWinner": "Gewinnt auf Zeit",
+    "movesLabel": "Züge",
+    "delayLabel": "Verzögerung",
+    "tapToEndTurn": "Tippen oder Leertaste, um den Zug zu beenden",
+    "tapToStartOpponent": "Tippen, um die Uhr des Gegners zu starten",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "reset": "Zurücksetzen",
+    "soundOn": "Ton an",
+    "soundOff": "Ton aus",
+    "keyboardHint": "Tasten: Leertaste / Enter wechselt den Zug · P pausiert oder setzt fort",
+    "presetsTitle": "Voreingestellte Bedenkzeiten",
+    "presetBullet10": "Bullet 1+0",
+    "presetBlitz32": "Blitz 3+2",
+    "presetBlitz50": "Blitz 5+0",
+    "presetRapid100": "Schnellschach 10+0",
+    "presetRapid1510": "Schnellschach 15+10",
+    "presetClassical300": "Klassisch 30+0",
+    "settingsTitle": "Eigene Bedenkzeit",
+    "modeLabel": "Zeitmodus",
+    "modeFischer": "Fischer-Inkrement",
+    "modeBronstein": "Bronstein-Modus",
+    "modeSimpleDelay": "Einfache Verzögerung",
+    "modeFischerDesc": "Addiert nach jedem Zug das volle Inkrement. Die Restzeit kann die Startzeit übersteigen.",
+    "modeBronsteinDesc": "Schreibt die verbrauchte Zeit bis zur Verzögerungsgrenze gut. Nie mehr als vor dem Zug.",
+    "modeSimpleDelayDesc": "Die Hauptuhr steht während der Verzögerung am Zugbeginn und läuft erst danach.",
+    "baseMinutesLabel": "Minuten pro Spieler",
+    "incrementSecondsLabel": "Inkrement / Verzögerung (Sekunden)",
+    "applySettings": "Übernehmen und zurücksetzen",
+    "secondsShort": "s",
+    "errorBaseMinutes": "Gib eine Startzeit zwischen 0,5 und 180 Minuten ein.",
+    "errorIncrement": "Gib ein Inkrement oder eine Verzögerung zwischen 0 und 300 Sekunden ein.",
+    "lockedHint": "Änderungen während der Partie greifen erst mit „Übernehmen und zurücksetzen“.",
+    "lastDeltaPrefix": "Letzter Zug",
+    "turnAnnouncement": "Am Zug:",
+    "gameOverLabel": "Zeit abgelaufen für",
+    "activeControlLabel": "Aktive Bedenkzeit"
+  }
+}

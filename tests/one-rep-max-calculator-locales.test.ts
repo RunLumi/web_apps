@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { getLocale } from '../src/lib/i18n/locales.ts';
 import { calculateOneRm, FORMULA_IDS } from '../src/apps/one-rep-max-calculator/onerm.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
 const dir = new URL('../src/apps/one-rep-max-calculator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -49,7 +50,7 @@ test('examples show the numbers the calculator returns', () => {
     ...percentageTable.filter((row) => row.pct === 85 || row.pct === 75).map((r) => r.rawWeight),
   ];
   for (const lang of LANGS) {
-    const fmt = new Intl.NumberFormat(lang, {
+    const fmt = new Intl.NumberFormat(getLocale(lang).code, {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
     });

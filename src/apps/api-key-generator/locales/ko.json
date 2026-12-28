@@ -1,0 +1,77 @@
+{
+  "name": "API 키·NanoID 생성기",
+  "title": "API 키 생성기: NanoID·암호학적 랜덤 토큰",
+  "summary": "Web Crypto CSPRNG로 편향 없는 NanoID, 접두사가 붙은 API 키, Hex, Base64URL, 사용자 지정 문자 집합 시크릿을 브라우저에서 생성합니다.",
+  "description": "NanoID, 접두사 API 키, Hex·Base64URL 토큰, 사용자 지정 문자 ID를 브라우저에서 Web Crypto로 생성합니다. 엔트로피와 충돌 확률도 보여 줍니다.",
+  "keywords": "API 키 생성기, NanoID 생성기, 랜덤 토큰 생성, 시크릿 키 생성, base64url 생성기, base62 API 키, hex 시크릿 생성, web crypto csprng, 엔트로피 비트 계산, 사용자 지정 문자 ID",
+  "steps": [
+    "형식 탭을 선택하세요: NanoID, API 키(접두사와 인코딩 선택 가능), Hex, Base64URL, 사용자 지정 문자 집합.",
+    "시스템 요구 사항에 맞게 시크릿 길이 또는 바이트 수, 한 번에 생성할 개수(1–50), 필요하면 접두사나 사용할 문자를 조정하세요.",
+    "엔트로피 비트, 문자 집합 크기, 충돌 확률 1% 기준을 확인한 뒤 전체를 복사하거나 .txt 파일로 내려받거나 새 키를 다시 생성하세요."
+  ],
+  "example": "기본 21자 NanoID는 URL에 안전한 64자 문자 집합(_-0-9a-zA-Z)을 사용하며 정확히 21 × log₂(64) = 126비트의 엔트로피를 가집니다(충돌 확률이 1%가 되기까지 약 1.30 × 10^18개). 32바이트 Base64URL 토큰은 32 × 8 = 256비트의 난수를 패딩 없는 43자로 인코딩합니다(충돌 확률이 1%가 되기까지 약 4.81 × 10^37개).",
+  "faqs": [
+    {
+      "q": "랜덤 바이트를 사용자 지정 문자에 대응시킬 때 왜 나머지(%) 연산 대신 거부 샘플링을 쓰나요?",
+      "a": "랜덤 바이트 하나는 256가지 값을 가집니다. 문자 집합 크기로 256이 나누어떨어지지 않으면(예: Base62) byte % 62는 앞의 8개 문자에는 값을 5개씩, 나머지 54개 문자에는 4개씩만 배정해 모듈로 편향이 생깁니다. 거부 샘플링은 256을 넘지 않는 문자 집합 크기의 가장 큰 배수(Base62는 248) 이상인 바이트를 버리므로 모든 문자의 확률이 정확히 같습니다."
+    },
+    {
+      "q": "API 키와 세션 토큰에 Math.random()을 쓰면 왜 위험한가요?",
+      "a": "Math.random()은 암호학용이 아닌 의사 난수 생성기(PRNG)로, 보안이 아니라 속도와 시뮬레이션을 위해 만들어졌습니다. 적은 수의 출력만으로 내부 상태를 복원할 수 있는 경우가 많아 공격자가 이후의 키를 예측할 수 있습니다. 이 도구는 운영체제가 시드를 제공하는 CSPRNG인 crypto.getRandomValues()를 사용하므로 생성되는 모든 바이트를 예측할 수 없습니다."
+    },
+    {
+      "q": "sk_live_ 같은 API 키 접두사는 어떻게 쓰는 것이 좋나요?",
+      "a": "sk_live_, sk_test_, pk_live_처럼 짧고 규칙적인 접두사를 붙이면 로그에서 키를 쉽게 식별하고, 환경을 분리하고, 시크릿 스캐닝 도구가 유출된 자격 증명을 빠르게 찾을 수 있습니다. 접두사는 공개되는 메타데이터라 엔트로피를 더하지 않으므로 반드시 엔트로피가 높은 시크릿(보통 랜덤 24–32바이트, 즉 192–256비트)과 함께 쓰고 공백이나 제어 문자는 피하세요."
+    }
+  ],
+  "ui": {
+    "privacyBanner": "키는 브라우저에서 Web Crypto(crypto.getRandomValues)로 생성됩니다. 생성된 키와 사용자 지정 문자 집합은 서버로 전송되거나 브라우저 저장소에 저장되지 않습니다.",
+    "controlsHeading": "설정",
+    "formatLabel": "키 형식",
+    "formatNanoid": "NanoID",
+    "formatApiKey": "API 키",
+    "formatHex": "Hex",
+    "formatBase64url": "Base64URL",
+    "formatCustom": "사용자 지정",
+    "encodingLabel": "인코딩",
+    "encodingBase64url": "Base64URL(패딩 없음)",
+    "encodingBase62": "Base62(영문·숫자)",
+    "encodingHex": "Hex(소문자)",
+    "lengthLabel": "길이(문자 수)",
+    "lengthHint": "{min}에서 {max} 사이의 정수를 입력하세요.",
+    "bytesLabel": "랜덤 바이트 수",
+    "bytesHint": "{min}에서 {max} 사이의 정수를 입력하세요. 32바이트 = 256비트.",
+    "countLabel": "생성 개수",
+    "countHint": "한 번에 {min}~{max}개의 키를 생성합니다.",
+    "prefixLabel": "접두사(선택)",
+    "prefixPlaceholder": "예: sk_live_",
+    "prefixHint": "공백 없이 최대 {max}자. 접두사는 식별을 돕지만 엔트로피를 더하지 않습니다.",
+    "clearPrefix": "접두사 지우기",
+    "customAlphabetLabel": "사용자 지정 문자 집합",
+    "customAlphabetPlaceholder": "서로 다른 문자 2–256개 입력",
+    "customAlphabetHint": "중복 문자는 샘플링 전에 자동으로 제거됩니다.",
+    "dedupedNotice": "중복 문자 {removed}개를 제거했습니다. 사용 중인 문자 집합 크기는 {size}입니다.",
+    "regenerate": "다시 생성",
+    "outputHeading": "생성된 키",
+    "generatingPlaceholder": "브라우저에서 안전한 키를 생성하는 중…",
+    "entropyLabel": "엔트로피 비트",
+    "alphabetSizeLabel": "문자 집합 크기",
+    "secretLengthLabel": "시크릿 길이",
+    "collisionLabel": "충돌 확률 1% 기준",
+    "collisionNote": "생일 문제에 따른 추정: 충돌 확률이 1%가 되기까지 약 {value}개의 키를 생성할 수 있습니다.",
+    "bitsUnit": "비트",
+    "charsUnit": "자",
+    "bytesUnit": "바이트",
+    "keysGenerated": "키 {count}개 준비 완료",
+    "downloadFilename": "api-keys.txt",
+    "errorInvalidFormat": "올바른 키 형식을 선택하세요.",
+    "errorInvalidEncoding": "올바른 API 키 인코딩을 선택하세요.",
+    "errorInvalidLength": "길이는 {min}에서 {max} 사이의 정수여야 합니다.",
+    "errorInvalidBytes": "바이트 수는 {min}에서 {max} 사이의 정수여야 합니다.",
+    "errorInvalidCount": "생성 개수는 {min}에서 {max} 사이의 정수여야 합니다.",
+    "errorInvalidPrefix": "접두사는 {max}자 이하여야 하며 공백이나 제어 문자를 포함할 수 없습니다.",
+    "errorInvalidAlphabet": "사용자 지정 문자 집합에는 서로 다른 문자가 {min}~{max}개 있어야 합니다.",
+    "errorRngUnavailable": "이 브라우저 환경에서는 Web Crypto(crypto.getRandomValues)를 사용할 수 없습니다.",
+    "errorRngFailed": "암호학적 난수 생성기에서 편향 없는 랜덤 바이트를 가져오지 못했습니다. 다시 시도하세요."
+  }
+}

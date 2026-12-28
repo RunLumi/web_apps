@@ -21,7 +21,7 @@
     },
     {
       "q": "絵文字を壊さずにゼロ幅文字を削除できますか？",
-      "a": "はい。👩‍💻や家族の絵文字のような組み合わせ絵文字は、内部でU+200D（ZWJ）とU+FE0F（VS16）を使って記号をつないでいます。「絵文字のZWJシーケンスと異体字セレクタを保持する」をオンにしておくと、絵文字に付く正しいZWJとセレクタを残しながら、本文に紛れたゼロ幅文字は削除します。"
+      "a": "はい。👩‍💻や家族の絵文字のような組み合わせ絵文字は、内部でU+200D（ZWJ）とU+FE0F（VS16）を使って記号をつないでいます。「絵文字のZWJシーケンス、異体字セレクタ、旗のタグを保持する」をオンにしておくと、絵文字に付く正しいZWJとセレクタを残しながら、本文に紛れたゼロ幅文字は削除します。"
     }
   ],
   "ui": {
@@ -31,9 +31,9 @@
     "placeholder": "見えないUnicode文字を調べたいテキストやコードを貼り付けてください…",
     "optionsHeading": "整形オプション",
     "optRemoveZeroWidth": "ゼロ幅文字を削除する（ZWSP、ZWNJ、ZWJ、WJ、BOM）",
-    "optPreserveEmojiZwj": "絵文字のZWJシーケンスと異体字セレクタを保持する",
+    "optPreserveEmojiZwj": "絵文字のZWJシーケンス、異体字セレクタ、旗のタグを保持する",
     "optRemoveBidi": "双方向制御文字（Trojan Source）を削除する",
-    "optRemoveSoftHyphens": "ソフトハイフン、フィラー、見えない異体字セレクタを削除する",
+    "optRemoveSoftHyphens": "ソフトハイフン、フィラー、不可視演算子、タグ文字、異体字セレクタを削除する",
     "optRemoveControls": "ASCII制御文字を削除する（タブと改行は残します）",
     "optReplaceSpaces": "特殊なUnicode空白（NBSP、細い空白、全角空白など）をASCII空白に置き換える",
     "optReplaceTabs": "タブ文字（TAB U+0009）をASCII空白に置き換える",

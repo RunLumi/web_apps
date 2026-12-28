@@ -1,3 +1,6 @@
+import { formatNumber } from '../../lib/i18n/format.ts';
+import type { LocaleId } from '../../lib/i18n/locales.ts';
+
 export type KeyFormat = 'nanoid' | 'api-key' | 'hex' | 'base64url' | 'custom';
 export type ApiKeyEncoding = 'base64url' | 'base62' | 'hex';
 export type GetBytesFn = (length: number) => Uint8Array;
@@ -271,6 +274,22 @@ export function estimateCollision1Pct(entropyBits: number): CollisionEstimate {
     log10: log10N,
     formatted,
   };
+}
+
+/**
+ * The threshold as the page shows it, with the locale's separators: an en-US "1,265" reads as
+ * one point something where the comma is the decimal mark.
+ */
+export function formatCollision(estimate: CollisionEstimate, lang: LocaleId): string {
+  if (estimate.mantissa === 0) return formatNumber(lang, 0);
+  if (estimate.exponent >= 6) {
+    const mantissa = formatNumber(lang, estimate.mantissa, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    return `${mantissa} × 10^${estimate.exponent}`;
+  }
+  return formatNumber(lang, Math.round(Math.pow(10, estimate.log10)));
 }
 
 export function base62LengthForBytes(bytes: number): number {

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   CLOCK_PRESETS,
@@ -12,6 +13,9 @@ import {
   formatDelaySeconds,
   formatTimeControlSummary,
   pressClock,
+  pressClockAt,
+  shortcutAction,
+  togglePauseAt,
   resetClock,
   tickClock,
   togglePause,
@@ -267,5 +271,49 @@ describe('chess-clock formatting helpers', () => {
       formatTimeControlSummary({ baseMinutes: 0.5, incrementSeconds: 1.5, mode: 'bronstein' }),
       '0.5+1.5',
     );
+  });
+});
+
+describe('chess-clock uncharged time and keyboard shortcuts', () => {
+  const running = () =>
+    pressClock(createInitialClock({ baseMinutes: 0.5, incrementSeconds: 2, mode: 'fischer' }), 'black');
+
+  it('charges the time since the last update before a press or pause', () => {
+    const state = tickClock(running(), 29_990);
+    const inTime = pressClockAt(state, 'white', 9);
+    assert.equal(inTime.switched, true);
+    assert.equal(inTime.state.remainingMs.white, 2_001);
+    const late = pressClockAt(state, 'white', 10);
+    assert.equal(late.switched, false);
+    assert.equal(late.state.flaggedPlayer, 'white');
+    assert.equal(late.state.remainingMs.white, 0);
+    assert.equal(togglePauseAt(running(), 16).remainingMs.white, 29_984);
+    assert.equal(togglePauseAt(state, 10).paused, false);
+    assert.equal(pressClockAt(running(), 'white', 0).state.remainingMs.white, 32_000);
+  });
+
+  it('acts once on a held key and leaves form fields, buttons and a stopped clock alone', () => {
+    const state = running();
+    const space = { key: ' ', code: 'Space' };
+    assert.deepEqual(shortcutAction(space, state), { preventDefault: true, action: 'press' });
+    assert.deepEqual(shortcutAction({ ...space, repeat: true }, state), {
+      preventDefault: true,
+      action: null,
+    });
+    assert.equal(shortcutAction({ key: 'Enter' }, state).action, 'press');
+    assert.equal(shortcutAction({ key: 'p' }, state).action, 'toggle-pause');
+    assert.equal(shortcutAction({ key: 'P', repeat: true }, state).action, null);
+    const ignored = { preventDefault: false, action: null };
+    assert.deepEqual(shortcutAction({ ...space, targetTag: 'INPUT' }, state), ignored);
+    assert.deepEqual(shortcutAction({ ...space, targetTag: 'BUTTON' }, state), ignored);
+    assert.deepEqual(shortcutAction(space, togglePause(state)), ignored);
+    assert.deepEqual(shortcutAction({ key: 'a' }, state), ignored);
+  });
+
+  it('wires the component to these helpers', () => {
+    const app = fs.readFileSync(new URL('../src/apps/chess-clock/App.tsx', import.meta.url), 'utf8');
+    for (const call of ['shortcutAction(', 'pressClockAt(', 'togglePauseAt(', 'repeat: e.repeat']) {
+      assert.ok(app.includes(call), call);
+    }
   });
 });

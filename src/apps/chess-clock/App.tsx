@@ -20,10 +20,11 @@ import {
   formatDelaySeconds,
   formatTimeControlSummary,
   opponent,
-  pressClock,
+  pressClockAt,
   resetClock,
+  shortcutAction,
   tickClock,
-  togglePause,
+  togglePauseAt,
   validateClockConfig,
   type ClockConfig,
   type ClockState,
@@ -81,6 +82,20 @@ export default function App({ ui }: AppProps) {
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
+
+  const clockRef = useRef(clock);
+  useEffect(() => {
+    clockRef.current = clock;
+  }, [clock]);
+
+  // Time not yet charged to the clock. Read it in the event, not inside a state updater.
+  const takeElapsed = useCallback(() => {
+    const last = lastFrameRef.current;
+    if (last === null) return 0;
+    const now = performance.now();
+    lastFrameRef.current = now;
+    return Math.max(0, now - last);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -151,10 +166,8 @@ export default function App({ ui }: AppProps) {
     lastFrameRef.current = performance.now();
     let rafId = 0;
 
-    const loop = (now: number) => {
-      const prev = lastFrameRef.current ?? now;
-      lastFrameRef.current = now;
-      const delta = Math.max(0, now - prev);
+    const loop = () => {
+      const delta = takeElapsed();
       if (delta > 0) {
         setClock((current) => tickClock(current, delta));
       }
@@ -166,31 +179,24 @@ export default function App({ ui }: AppProps) {
       cancelAnimationFrame(rafId);
       lastFrameRef.current = null;
     };
-  }, [isRunning]);
+  }, [isRunning, takeElapsed]);
 
   const handlePress = useCallback(
     (player: Player) => {
+      const elapsed = takeElapsed();
       setClock((current) => {
-        const next = pressClock(current, player);
-        if (next !== current) {
-          lastFrameRef.current = performance.now();
-          playClick();
-        }
-        return next;
+        const next = pressClockAt(current, player, elapsed);
+        if (next.switched) playClick();
+        return next.state;
       });
     },
-    [playClick],
+    [playClick, takeElapsed],
   );
 
   const handleTogglePause = useCallback(() => {
-    setClock((current) => {
-      const next = togglePause(current);
-      if (next !== current) {
-        lastFrameRef.current = next.paused ? null : performance.now();
-      }
-      return next;
-    });
-  }, []);
+    const elapsed = takeElapsed();
+    setClock((current) => togglePauseAt(current, elapsed));
+  }, [takeElapsed]);
 
   const handleReset = useCallback(() => {
     lastFrameRef.current = null;
@@ -232,37 +238,32 @@ export default function App({ ui }: AppProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
-      const tag = target?.tagName;
-      const isFormField =
-        tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(target?.isContentEditable);
-      if (isFormField) return;
-
-      if (e.key === 'p' || e.key === 'P') {
-        e.preventDefault();
-        handleTogglePause();
-        return;
-      }
-
-      if (e.code === 'Space' || e.key === ' ' || e.key === 'Enter') {
-        if (tag === 'BUTTON' || tag === 'A') return;
+      const { preventDefault, action } = shortcutAction(
+        {
+          key: e.key,
+          code: e.code,
+          repeat: e.repeat,
+          targetTag: target?.tagName,
+          editable: target?.isContentEditable,
+        },
+        clockRef.current,
+      );
+      if (preventDefault) e.preventDefault();
+      if (action === 'toggle-pause') handleTogglePause();
+      if (action === 'press') {
+        const elapsed = takeElapsed();
         setClock((current) => {
-          if (current.flaggedPlayer !== null || current.paused) return current;
-          e.preventDefault();
           // First shortcut press starts White's clock (pressing Black starts White).
-          const presser = current.activePlayer === null ? 'black' : current.activePlayer;
-          const next = pressClock(current, presser);
-          if (next !== current) {
-            lastFrameRef.current = performance.now();
-            playClick();
-          }
-          return next;
+          const next = pressClockAt(current, current.activePlayer ?? 'black', elapsed);
+          if (next.switched) playClick();
+          return next.state;
         });
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleTogglePause, playClick]);
+  }, [handleTogglePause, playClick, takeElapsed]);
 
   const playerShortName = (player: Player) =>
     player === 'white' ? ui.whiteLabel : ui.blackLabel;

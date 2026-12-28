@@ -9,7 +9,7 @@
     "Regola la lunghezza del segreto o il numero di byte, la dimensione del lotto (1–50) e, se serve, il prefisso o il set di caratteri in base ai requisiti del tuo sistema.",
     "Controlla i bit di entropia, la dimensione dell'alfabeto e la soglia di collisione dell'1%, poi copia il lotto, scarica un file .txt o genera nuove chiavi."
   ],
-  "example": "Un NanoID predefinito di 21 caratteri usa l'alfabeto di 64 caratteri sicuro per gli URL (_-0-9a-zA-Z) e fornisce esattamente 21 × log₂(64) = 126 bit di entropia (circa 1.30 × 10^18 chiavi prima di avere l'1% di probabilità di collisione). Un token Base64URL di 32 byte codifica 32 × 8 = 256 bit casuali in 43 caratteri senza padding (circa 4.81 × 10^37 chiavi prima di avere l'1% di probabilità di collisione).",
+  "example": "Un NanoID predefinito di 21 caratteri usa l'alfabeto di 64 caratteri sicuro per gli URL (_-0-9a-zA-Z) e fornisce esattamente 21 × log₂(64) = 126 bit di entropia (circa 1,30 × 10^18 chiavi prima di avere l'1% di probabilità di collisione). Un token Base64URL di 32 byte codifica 32 × 8 = 256 bit casuali in 43 caratteri senza padding (circa 4,81 × 10^37 chiavi prima di avere l'1% di probabilità di collisione).",
   "faqs": [
     {
       "q": "Perché usare il campionamento con rifiuto invece del modulo (%) per convertire byte casuali in un alfabeto personalizzato?",
