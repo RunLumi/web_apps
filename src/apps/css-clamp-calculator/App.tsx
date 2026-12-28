@@ -3,7 +3,7 @@ import { IconAlertTriangle, IconArrowsExchange, IconCheck, IconRestore } from '@
 import { Copy, Range } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
 import {
-  buildTypeScale,
+  buildTypeScaleFromFields,
   calculateClamp,
   CLAMP_PRESETS,
   convertSizeValue,
@@ -458,51 +458,22 @@ export default function App({ ui, common }: AppProps) {
     if (!calc) {
       return { ok: false as const, message: '' };
     }
-    const rBaseMin = parseNumericField(scaleBaseMinStr, 'minSize');
-    if (!rBaseMin.ok) {
-      return { ok: false as const, message: formatErrorText(ui, { code: rBaseMin.error, field: rBaseMin.field }) };
-    }
-    const rBaseMax = parseNumericField(scaleBaseMaxStr, 'maxSize');
-    if (!rBaseMax.ok) {
-      return { ok: false as const, message: formatErrorText(ui, { code: rBaseMax.error, field: rBaseMax.field }) };
-    }
-    const rMinRatio = parseNumericField(scaleMinRatioStr, 'minSize');
-    if (!rMinRatio.ok) {
-      return {
-        ok: false as const,
-        message: `${ui.scaleMinRatioLabel}: ${getErrorMessage(ui, rMinRatio.error)}`,
-      };
-    }
-    const rMaxRatio = parseNumericField(scaleMaxRatioStr, 'maxSize');
-    if (!rMaxRatio.ok) {
-      return {
-        ok: false as const,
-        message: `${ui.scaleMaxRatioLabel}: ${getErrorMessage(ui, rMaxRatio.error)}`,
-      };
-    }
-    if (rMinRatio.value <= 0) {
-      return {
-        ok: false as const,
-        message: `${ui.scaleMinRatioLabel}: ${ui.errInvalidNumber}`,
-      };
-    }
-    if (rMaxRatio.value <= 0) {
-      return {
-        ok: false as const,
-        message: `${ui.scaleMaxRatioLabel}: ${ui.errInvalidNumber}`,
-      };
-    }
-    const built = buildTypeScale({
-      minViewport: calc.minViewport,
-      maxViewport: calc.maxViewport,
-      rootFontSize: calc.rootFontSize,
-      baseMinPx: rBaseMin.value,
-      baseMaxPx: rBaseMax.value,
-      minRatio: rMinRatio.value,
-      maxRatio: rMaxRatio.value,
-    });
+    const built = buildTypeScaleFromFields(
+      {
+        minViewport: calc.minViewport,
+        maxViewport: calc.maxViewport,
+        rootFontSize: calc.rootFontSize,
+      },
+      {
+        baseMin: scaleBaseMinStr,
+        baseMax: scaleBaseMaxStr,
+        minRatio: scaleMinRatioStr,
+        maxRatio: scaleMaxRatioStr,
+      },
+    );
     if (!built.ok) {
-      return { ok: false as const, message: formatErrorText(ui, { code: built.error, field: built.field }) };
+      const message = `${ui[built.labelKey]}: ${getErrorMessage(ui, built.error)}`;
+      return { ok: false as const, message };
     }
     return { ok: true as const, value: built.value };
   }, [calc, scaleBaseMinStr, scaleBaseMaxStr, scaleMinRatioStr, scaleMaxRatioStr, ui]);

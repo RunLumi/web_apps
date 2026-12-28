@@ -8,6 +8,7 @@ import {
   getPlateStep,
   KG_TO_LB,
   oneRmToCsv,
+  parseDecimalField,
   roundToIncrement,
   switchFieldUnit,
   toKg,
@@ -347,4 +348,40 @@ test('an edited field is converted afresh, and unusable text is left alone', () 
   for (const raw of ['', 'abc', '0', '-5']) {
     assert.deepEqual(switchFieldUnit(raw, 'kg', 'lb', there.memo), { text: raw });
   }
+});
+
+test('weight fields accept a decimal comma and leave point input unchanged', () => {
+  for (const decimal of ['.', ','] as const) {
+    assert.equal(parseDecimalField('102,5', decimal), 102.5);
+    assert.equal(parseDecimalField(' 102.5 ', decimal), 102.5);
+    assert.equal(parseDecimalField('100,', decimal), 100);
+    for (const raw of ['', '1,2,3', '1.000,5', '1,000.5', '-1,5', ',', 'abc']) {
+      assert.ok(Number.isNaN(parseDecimalField(raw, decimal)), `${decimal} "${raw}"`);
+    }
+  }
+});
+
+test('a comma before three digits is a decimal only where the locale uses decimal commas', () => {
+  assert.equal(parseDecimalField('1,000', ','), 1);
+  assert.ok(Number.isNaN(parseDecimalField('1,000', '.')));
+  assert.equal(parseDecimalField('1,25', '.'), 1.25);
+  assert.equal(parseDecimalField('0,125', '.'), 0.125);
+});
+
+test('a point before three digits is rejected only where the locale uses decimal commas', () => {
+  assert.equal(parseDecimalField('1,5', ','), 1.5);
+  assert.equal(parseDecimalField('1.5', ','), 1.5);
+  assert.equal(parseDecimalField('0.125', ','), 0.125);
+  assert.ok(Number.isNaN(parseDecimalField('1.000', ',')));
+  assert.ok(Number.isNaN(parseDecimalField('1.000.000', ',')));
+  assert.ok(Number.isNaN(parseDecimalField('1,000', '.')));
+  assert.equal(parseDecimalField('1.000', '.'), 1);
+});
+
+test('switching the unit converts a comma weight and writes the locale decimal mark', () => {
+  const there = switchFieldUnit('62,5', 'kg', 'lb', undefined, ',');
+  assert.equal(there.text, '137,8');
+  assert.equal(switchFieldUnit(there.text, 'lb', 'kg', there.memo, ',').text, '62,5');
+  assert.equal(switchFieldUnit('137,8', 'lb', 'kg', undefined, ',').text, '62,5');
+  assert.deepEqual(switchFieldUnit('1,000', 'kg', 'lb'), { text: '1,000' });
 });

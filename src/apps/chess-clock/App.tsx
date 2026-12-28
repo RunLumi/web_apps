@@ -21,6 +21,7 @@ import {
   formatTimeControlSummary,
   opponent,
   pressClockAt,
+  releasesFocusAfterClick,
   resetClock,
   shortcutAction,
   tickClock,
@@ -283,7 +284,13 @@ export default function App({ ui }: AppProps) {
   const activeModeLabel = getModeLabel(ui, clock.config.mode);
 
   return (
-    <div className="stack">
+    <div
+      className="stack"
+      onClick={(e) => {
+        const button = (e.target as Element).closest('button');
+        if (button && releasesFocusAfterClick(e.detail)) button.blur();
+      }}
+    >
       <div className="panel stack" style={{ gap: '1rem' }}>
         <div className="row" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
           <p

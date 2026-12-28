@@ -6,13 +6,13 @@ import {
   calculateOneRm,
   DEFAULT_ONERM_INPUT,
   FORMULA_IDS,
-  getBodyweightBounds,
-  getWeightBounds,
   MAX_REPS,
   MIN_REPS,
   oneRmToCsv,
+  parseDecimalField,
   ROUNDING_MODES,
   switchFieldUnit,
+  type DecimalSeparator,
   type FormulaId,
   type OneRmErrorCode,
   type PrimaryMetricId,
@@ -42,26 +42,25 @@ const INITIAL_FORM: FormState = {
   roundingMode: DEFAULT_ONERM_INPUT.roundingMode,
 };
 
-function parseNumberField(raw: string): number {
-  const trimmed = raw.trim();
-  if (trimmed === '') return Number.NaN;
-  return Number(trimmed);
-}
-
-function parseOptionalNumberField(raw: string): number | null {
-  const trimmed = raw.trim();
-  if (trimmed === '') return null;
-  return Number(trimmed);
+function parseOptionalNumberField(raw: string, decimal: DecimalSeparator): number | null {
+  return raw.trim() === '' ? null : parseDecimalField(raw, decimal);
 }
 
 export default function App({ lang, ui, common }: AppProps) {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const decimal: DecimalSeparator = formatNumber(lang, 1.5).includes(',') ? ',' : '.';
 
   const setUnit = (nextUnit: WeightUnit) => {
     setForm((prev) => {
       if (prev.unit === nextUnit) return prev;
-      const weight = switchFieldUnit(prev.weight, prev.unit, nextUnit, prev.weightMemo);
-      const bodyweight = switchFieldUnit(prev.bodyweight, prev.unit, nextUnit, prev.bodyweightMemo);
+      const weight = switchFieldUnit(prev.weight, prev.unit, nextUnit, prev.weightMemo, decimal);
+      const bodyweight = switchFieldUnit(
+        prev.bodyweight,
+        prev.unit,
+        nextUnit,
+        prev.bodyweightMemo,
+        decimal,
+      );
       return {
         ...prev,
         unit: nextUnit,
@@ -78,10 +77,10 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const calc = calculateOneRm({
-    weight: parseNumberField(form.weight),
-    reps: parseNumberField(form.reps),
+    weight: parseDecimalField(form.weight, decimal),
+    reps: parseDecimalField(form.reps),
     unit: form.unit,
-    bodyweight: parseOptionalNumberField(form.bodyweight),
+    bodyweight: parseOptionalNumberField(form.bodyweight, decimal),
     primaryFormula: form.primaryFormula,
     roundingMode: form.roundingMode,
   });
@@ -139,8 +138,6 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const unitText = form.unit === 'kg' ? ui.unitKg : ui.unitLb;
-  const weightBounds = getWeightBounds(form.unit);
-  const bwBounds = getBodyweightBounds(form.unit);
 
   const fmtWeight = (value: number, plateStep: number): string => {
     if (plateStep === 0) {
@@ -246,10 +243,8 @@ export default function App({ lang, ui, common }: AppProps) {
           <label>
             {`${ui.weightLabel} (${unitText})`}
             <input
-              type="number"
-              min={weightBounds.min}
-              max={weightBounds.max}
-              step="0.5"
+              type="text"
+              inputMode="decimal"
               value={form.weight}
               onChange={(e) => setForm((prev) => ({ ...prev, weight: e.target.value }))}
             />
@@ -272,10 +267,8 @@ export default function App({ lang, ui, common }: AppProps) {
         <label>
           {`${ui.bodyweightLabel} (${unitText})`}
           <input
-            type="number"
-            min={bwBounds.min}
-            max={bwBounds.max}
-            step="0.5"
+            type="text"
+            inputMode="decimal"
             placeholder={ui.bodyweightPlaceholder}
             value={form.bodyweight}
             onChange={(e) => setForm((prev) => ({ ...prev, bodyweight: e.target.value }))}

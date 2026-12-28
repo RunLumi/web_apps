@@ -14,6 +14,7 @@ import {
   formatTimeControlSummary,
   pressClock,
   pressClockAt,
+  releasesFocusAfterClick,
   shortcutAction,
   togglePauseAt,
   resetClock,
@@ -271,6 +272,14 @@ describe('chess-clock formatting helpers', () => {
       formatTimeControlSummary({ baseMinutes: 0.5, incrementSeconds: 1.5, mode: 'bronstein' }),
       '0.5+1.5',
     );
+    assert.equal(
+      formatTimeControlSummary({ baseMinutes: 0.75, incrementSeconds: 1.25, mode: 'fischer' }),
+      '0.75+1.25',
+    );
+    assert.equal(
+      formatTimeControlSummary({ baseMinutes: 180, incrementSeconds: 0.333, mode: 'fischer' }),
+      '180+0.33',
+    );
   });
 });
 
@@ -310,9 +319,43 @@ describe('chess-clock uncharged time and keyboard shortcuts', () => {
     assert.deepEqual(shortcutAction({ key: 'a' }, state), ignored);
   });
 
+  it('releases focus after a pointer click so Space and Enter switch the turn', () => {
+    const state = running();
+    // What the next key sees: the page body after a released click, the button otherwise.
+    const targetAfterClick = (detail: number) => (releasesFocusAfterClick(detail) ? 'BODY' : 'BUTTON');
+    for (const key of [' ', 'Enter']) {
+      for (const detail of [1, 2]) {
+        const result = shortcutAction({ key, targetTag: targetAfterClick(detail) }, state);
+        assert.equal(result.action, 'press', `${key} after click ${detail}`);
+      }
+      // Keyboard activation (detail 0) keeps focus, so the button keeps its own behaviour.
+      const kept = shortcutAction({ key, targetTag: targetAfterClick(0) }, state);
+      assert.deepEqual(kept, { preventDefault: false, action: null });
+    }
+    assert.equal(releasesFocusAfterClick(Number.NaN), false);
+    const resume = shortcutAction({ key: 'p', targetTag: 'BODY' }, togglePause(state));
+    assert.equal(resume.action, 'toggle-pause');
+  });
+
+  it('leaves Space and Enter to a focused disclosure summary', () => {
+    const ignored = { preventDefault: false, action: null };
+    for (const key of [' ', 'Enter']) {
+      assert.deepEqual(shortcutAction({ key, targetTag: 'SUMMARY' }, running()), ignored);
+    }
+    assert.equal(shortcutAction({ key: 'p', targetTag: 'SUMMARY' }, running()).action, 'toggle-pause');
+    assert.equal(shortcutAction({ key: ' ', targetTag: 'DIV' }, running()).action, 'press');
+  });
+
   it('wires the component to these helpers', () => {
     const app = fs.readFileSync(new URL('../src/apps/chess-clock/App.tsx', import.meta.url), 'utf8');
-    for (const call of ['shortcutAction(', 'pressClockAt(', 'togglePauseAt(', 'repeat: e.repeat']) {
+    const calls = [
+      'shortcutAction(',
+      'pressClockAt(',
+      'togglePauseAt(',
+      'releasesFocusAfterClick(e.detail)',
+      'repeat: e.repeat',
+    ];
+    for (const call of calls) {
       assert.ok(app.includes(call), call);
     }
   });

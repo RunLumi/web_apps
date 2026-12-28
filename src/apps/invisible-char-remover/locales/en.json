@@ -31,7 +31,7 @@
     "placeholder": "Paste text or code to scan for invisible Unicode characters…",
     "optionsHeading": "Cleanup options",
     "optRemoveZeroWidth": "Remove zero-width characters (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
-    "optPreserveEmojiZwj": "Preserve emoji ZWJ sequences, emoji variation selectors and flag tags",
+    "optPreserveEmojiZwj": "Preserve emoji ZWJ sequences, emoji variation selectors and flag tags, plus joiners in Arabic-script and Indic words",
     "optRemoveBidi": "Remove bidi / Trojan Source directional controls",
     "optRemoveSoftHyphens": "Remove soft hyphens, fillers, invisible operators, tag characters & variation selectors",
     "optRemoveControls": "Remove ASCII control characters (keeps tabs & newlines)",

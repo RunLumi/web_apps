@@ -697,16 +697,18 @@ export default function App({ ui, common }: AppProps) {
               <table>
                 <thead>
                   <tr>
-                    <th>{ui.colMetric}</th>
-                    <th>{ui.colOriginal}</th>
-                    <th>{ui.colNew}</th>
-                    <th>{ui.colDiff}</th>
-                    <th>{ui.colChange}</th>
+                    <th scope="col">{ui.colMetric}</th>
+                    <th scope="col">{ui.colOriginal}</th>
+                    <th scope="col">{ui.colNew}</th>
+                    <th scope="col">{ui.colDiff}</th>
+                    <th scope="col">{ui.colChange}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>{ui.rowDiameter}</td>
+                    <th scope="row" className="row-head">
+                      {ui.rowDiameter}
+                    </th>
                     <td dir="ltr">
                       {formatDimension(
                         comparison.original.diameterMm,
@@ -732,7 +734,9 @@ export default function App({ ui, common }: AppProps) {
                     </td>
                   </tr>
                   <tr>
-                    <td>{ui.rowSidewall}</td>
+                    <th scope="row" className="row-head">
+                      {ui.rowSidewall}
+                    </th>
                     <td dir="ltr">
                       {formatDimension(
                         comparison.original.sidewallMm,
@@ -758,7 +762,9 @@ export default function App({ ui, common }: AppProps) {
                     </td>
                   </tr>
                   <tr>
-                    <td>{ui.rowWidth}</td>
+                    <th scope="row" className="row-head">
+                      {ui.rowWidth}
+                    </th>
                     <td dir="ltr">
                       {formatDimension(
                         comparison.original.widthMm,
@@ -782,7 +788,9 @@ export default function App({ ui, common }: AppProps) {
                     </td>
                   </tr>
                   <tr>
-                    <td>{ui.rowRim}</td>
+                    <th scope="row" className="row-head">
+                      {ui.rowRim}
+                    </th>
                     <td dir="ltr">
                       {formatDimension(
                         comparison.original.rimMm,
@@ -806,7 +814,9 @@ export default function App({ ui, common }: AppProps) {
                     </td>
                   </tr>
                   <tr>
-                    <td>{ui.rowCircumference}</td>
+                    <th scope="row" className="row-head">
+                      {ui.rowCircumference}
+                    </th>
                     <td dir="ltr">
                       {formatDimension(
                         comparison.original.circumferenceMm,
@@ -832,7 +842,9 @@ export default function App({ ui, common }: AppProps) {
                     </td>
                   </tr>
                   <tr>
-                    <td>{ui.rowClearance}</td>
+                    <th scope="row" className="row-head">
+                      {ui.rowClearance}
+                    </th>
                     <td dir="ltr">—</td>
                     <td dir="ltr">—</td>
                     <td dir="ltr">
@@ -843,7 +855,9 @@ export default function App({ ui, common }: AppProps) {
                     <td dir="ltr">—</td>
                   </tr>
                   <tr>
-                    <td>{ui.rowRevsKm}</td>
+                    <th scope="row" className="row-head">
+                      {ui.rowRevsKm}
+                    </th>
                     <td dir="ltr">
                       {comparison.original.revsPerKm.toFixed(1)} {ui.unitRevs}
                     </td>
@@ -862,7 +876,9 @@ export default function App({ ui, common }: AppProps) {
                     </td>
                   </tr>
                   <tr>
-                    <td>{ui.rowRevsMile}</td>
+                    <th scope="row" className="row-head">
+                      {ui.rowRevsMile}
+                    </th>
                     <td dir="ltr">
                       {comparison.original.revsPerMile.toFixed(1)} {ui.unitRevs}
                     </td>
@@ -897,13 +913,13 @@ export default function App({ ui, common }: AppProps) {
               <table>
                 <thead>
                   <tr>
-                    <th>
+                    <th scope="col">
                       {ui.colIndicated} ({speedUnit})
                     </th>
-                    <th>
+                    <th scope="col">
                       {ui.colActual} ({speedUnit})
                     </th>
-                    <th>
+                    <th scope="col">
                       {ui.colSpeedDiff} ({speedUnit})
                     </th>
                   </tr>
@@ -911,7 +927,9 @@ export default function App({ ui, common }: AppProps) {
                 <tbody>
                   {comparison.speedometerRows.map((row) => (
                     <tr key={row.indicated}>
-                      <td dir="ltr">{row.indicated}</td>
+                      <th scope="row" className="row-head" dir="ltr">
+                        {row.indicated}
+                      </th>
                       <td dir="ltr">{row.actual.toFixed(1)}</td>
                       <td dir="ltr">{formatSigned(row.diff, 1)}</td>
                     </tr>

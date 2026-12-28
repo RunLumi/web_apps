@@ -374,3 +374,17 @@ test('inputs and presets expose their state to assistive technology', () => {
   }
   assert.ok(source.includes('aria-pressed={activePresetId === preset.id}'));
 });
+
+test('table headers name their column or row for assistive technology', () => {
+  const source = readFileSync(
+    new URL('../src/apps/tire-size-calculator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  const count = (re: RegExp) => source.match(re)?.length ?? 0;
+  // Five comparison columns and three speedometer columns.
+  assert.equal(count(/<th scope="col">/g), 8);
+  assert.equal(count(/<th(?![a-z])(?! scope=)/g), 0);
+  // Eight comparison rows and the indicated speed of each speedometer row.
+  assert.equal(count(/<th scope="row" className="row-head"/g), 9);
+  assert.equal(count(/<td>\{ui\.row/g), 0);
+});

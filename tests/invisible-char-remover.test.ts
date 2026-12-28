@@ -327,3 +327,32 @@ test('scans a maximum-size run of tag characters without stalling', () => {
   // A quadratic look-back took over 10 s here; a linear scan takes well under 1 s.
   assert.ok(elapsed < 5000, `${Math.round(elapsed)} ms`);
 });
+
+test('keeps the joiners that Persian and Indic words need', () => {
+  // Persian ZWNJ, Devanagari half form, Sinhala conjunct, Malayalam word-final chillu.
+  const input = 'می\u200Cروم क्\u200Dष ශ්\u200Dරී ന്\u200D.';
+  const res = analyzeInvisibleChars(input);
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(res.data.cleaned, input);
+  assert.equal(res.data.totalKept, 4);
+
+  const strict = analyzeInvisibleChars(input, { preserveEmojiZwj: false });
+  if (!strict.ok) assert.fail(strict.error);
+  assert.equal(strict.data.totalRemoved, 4);
+});
+
+test('strips joiners that have no script word around them', () => {
+  // Latin text, text edges, one Persian side only, and a doubled joiner.
+  for (const [input, cleaned] of [
+    ['pass\u200Cword\u200D', 'password'],
+    ['\u200Cمی\u200C', 'می'],
+    ['می\u200C abc', 'می abc'],
+    ['a\u200Cی', 'aی'],
+    ['می\u200C\u200Cروم', 'میروم'],
+    ['۱\u200C۲', '۱۲'],
+  ]) {
+    const res = analyzeInvisibleChars(input);
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(res.data.cleaned, cleaned);
+  }
+});

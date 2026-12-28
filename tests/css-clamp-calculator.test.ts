@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   buildTypeScale,
+  buildTypeScaleFromFields,
   calculateClamp,
   convertSizeValue,
   DEFAULT_INPUT,
@@ -214,4 +215,30 @@ test('helper functions parseNumericField, convertSizeValue, formatPreferred, and
   assert.ok(scale.value.snippet.startsWith(':root {\n'));
   assert.ok(scale.value.snippet.includes('--text-body: clamp('));
   assert.ok(scale.value.snippet.endsWith('\n}'));
+});
+
+test('type scale errors name the scale field, not the clamp size field', () => {
+  const range = { minViewport: 320, maxViewport: 1280, rootFontSize: 16 };
+  const fields = { baseMin: '16', baseMax: '18', minRatio: '1,2', maxRatio: '1.25' };
+
+  const valid = buildTypeScaleFromFields(range, fields);
+  if (!valid.ok) assert.fail(valid.error);
+  assert.equal(valid.value.steps.length, 6);
+
+  const cases = [
+    [{ baseMin: '' }, 'empty', 'scaleBaseMinLabel'],
+    [{ baseMax: '18px' }, 'invalid_number', 'scaleBaseMaxLabel'],
+    [{ minRatio: '0' }, 'invalid_number', 'scaleMinRatioLabel'],
+    [{ maxRatio: '' }, 'empty', 'scaleMaxRatioLabel'],
+    [{ baseMin: '-1' }, 'negative_size', 'scaleBaseMinLabel'],
+    [{ baseMax: '9000' }, 'size_too_large', 'scaleBaseMaxLabel'],
+  ] as const;
+  for (const [change, error, labelKey] of cases) {
+    const res = buildTypeScaleFromFields(range, { ...fields, ...change });
+    assert.deepEqual(res, { ok: false, error, labelKey });
+  }
+
+  // Boundary: the largest step is exactly the 10,000 px limit.
+  const limit = buildTypeScaleFromFields(range, { ...fields, baseMax: '10000', maxRatio: '1' });
+  assert.equal(limit.ok, true);
 });

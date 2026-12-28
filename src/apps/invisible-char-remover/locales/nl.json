@@ -1,0 +1,76 @@
+{
+  "name": "Onzichtbare tekens en nulbreedtespaties verwijderen",
+  "title": "Nulbreedtespaties, BOM, NBSP en bidi-tekens verwijderen",
+  "summary": "Maak onzichtbare Unicode-tekens zoals ZWSP, BOM, zachte afbreekstreepjes, vaste spaties en bidi-besturingstekens (Trojan Source) zichtbaar en schoon je tekst veilig op in je browser.",
+  "description": "Gratis browsertool om nulbreedtespaties, BOM, NBSP en verborgen bidi-tekens te vinden en te verwijderen. Zie elk teken gemarkeerd en houd emoji intact.",
+  "keywords": "onzichtbare tekens verwijderen nulbreedtespatie zero width space verborgen tekens zwsp bom nbsp bidi trojan source unicode tekst opschonen",
+  "steps": [
+    "Plak tekst, code, JSON of gekopieerde webinhoud (tot 500 KB) in het invoerveld, of laad het ingebouwde voorbeeld.",
+    "Kies de opschoonregels: tekens met nulbreedte verwijderen, emoji-ZWJ-reeksen behouden, bidi-besturingstekens verwijderen, zachte afbreekstreepjes en vultekens verwijderen, ASCII-besturingstekens verwijderen, afwijkende spaties of tabs vervangen.",
+    "Wissel tussen Opgeschoonde tekst en Zichtbare markeringen, bekijk het overzicht per codepunt en kopieer of download het opgeschoonde .txt-bestand."
+  ],
+  "example": "Het scannen van het standaardvoorbeeld \"\\uFEFFHello\\u200B \\u00A0World\\u00AD!\\u200E\" (25 bytes) vindt 5 verborgen tekens: BOM (U+FEFF), ZWSP (U+200B), NBSP (U+00A0), SHY (U+00AD) en LRM (U+200E). Met de standaardregels toont de markering \"[BOM U+FEFF]Hello[ZWSP U+200B] [NBSP U+00A0]World[SHY U+00AD]![LRM U+200E]\", worden 4 tekens verwijderd, wordt NBSP een gewone spatie en is de uitvoer \"Hello  World!\" (13 bytes, dus 12 bytes minder).",
+  "faqs": [
+    {
+      "q": "Hoe maken nulbreedtespaties (ZWSP) en BOM-tekens code en parsers kapot?",
+      "a": "Onzichtbare tekens zoals U+200B (ZWSP) en U+FEFF (BOM) nemen bytes in zonder dat je ze ziet. In JSON, CSV-kopregels, SQL-query’s, URL’s of namen in broncode veroorzaken ze syntaxisfouten, niet-overeenkomende sleutels, mislukte reguliere expressies of tekenreeksen die er gelijk uitzien maar niet gelijk zijn."
+    },
+    {
+      "q": "Wat is het Trojan Source-risico van bidi-besturingstekens?",
+      "a": "Bidirectionele override- en isolatietekens (U+202A–U+202E en U+2066–U+2069) veranderen de volgorde waarin tekens worden weergegeven, terwijl de logische volgorde van de bytes gelijk blijft. Aanvallers kunnen zo bij een codereview schadelijke logica verhullen of bestandsextensies vervalsen (CVE-2021-42574). Niet-vertrouwde bidi-tekens verwijderen beschermt compilers en reviewers."
+    },
+    {
+      "q": "Kan ik verborgen nulbreedtetekens verwijderen zonder emoji te beschadigen?",
+      "a": "Ja. Samengestelde emoji zoals 👩‍💻 of gezinsemoji gebruiken intern U+200D (ZWJ) en U+FE0F (VS16) om symbolen te combineren. Laat de optie \"Emoji-ZWJ-reeksen, variatieselectors en vlagtags behouden\" aan om de juiste ZWJ en selectors bij emoji te bewaren, terwijl losse nulbreedtetekens in gewone tekst verdwijnen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Invoertekst",
+    "clear": "Wissen",
+    "loadSample": "Voorbeeld laden",
+    "placeholder": "Plak tekst of code om op onzichtbare Unicode-tekens te controleren…",
+    "optionsHeading": "Opschoonopties",
+    "optRemoveZeroWidth": "Tekens met nulbreedte verwijderen (ZWSP, ZWNJ, ZWJ, WJ, BOM)",
+    "optPreserveEmojiZwj": "Emoji-ZWJ-reeksen, variatieselectors en vlagtags behouden, plus verbindingstekens in woorden in Arabische en Indische schriften",
+    "optRemoveBidi": "Bidi-/Trojan Source-richtingstekens verwijderen",
+    "optRemoveSoftHyphens": "Zachte afbreekstreepjes, vultekens, onzichtbare operatoren, tagtekens en variatieselectors verwijderen",
+    "optRemoveControls": "ASCII-besturingstekens verwijderen (tabs en regeleinden blijven)",
+    "optReplaceSpaces": "Afwijkende Unicode-spaties (NBSP, smal, em, ideografisch) vervangen door een ASCII-spatie",
+    "optReplaceTabs": "Tabtekens (TAB U+0009) vervangen door een ASCII-spatie",
+    "outputHeading": "Opgeschoond resultaat",
+    "statDetected": "Verborgen gevonden",
+    "statChanged": "Verwijderd / vervangen",
+    "statBytesSaved": "Bytes minder",
+    "bytesUnit": "B",
+    "bytesBreakdownBefore": "Voor:",
+    "bytesBreakdownAfter": "Na:",
+    "viewTabsLabel": "Weergave van de uitvoer",
+    "tabCleaned": "Opgeschoonde tekst",
+    "tabRevealed": "Zichtbare markeringen",
+    "bidiAlertStrong": "Beveiligingswaarschuwing (Trojan Source): bidirectionele override- of isolatietekens gevonden. Deze tekens kunnen de weergegeven code herordenen en logica voor reviewers verbergen.",
+    "bidiAlertMark": "Waarschuwing: er zijn bidirectionele richtingsmarkeringen (LRM/RLM/ALM) in deze tekst gevonden. Controleer of ze bedoeld zijn.",
+    "bidiDetectedCount": "Bidi-tekens gevonden:",
+    "emptyPrompt": "Typ of plak tekst om onzichtbare tekens te vinden.",
+    "cleanStatus": "Geen onzichtbare of verdachte Unicode-tekens gevonden.",
+    "foundStatusPrefix": "Gevonden:",
+    "foundStatusMiddle": "verborgen teken(s), verdeeld over",
+    "foundStatusSuffix": "unieke codepunt(en).",
+    "errorTooLarge": "De invoer is groter dan de limiet van 500 KB. Plak een kleiner fragment.",
+    "tableHeading": "Gevonden codepunten",
+    "colCodepoint": "Codepunt",
+    "colName": "Naam",
+    "colCategory": "Categorie",
+    "colCount": "Aantal",
+    "colAction": "Actie",
+    "catZeroWidth": "Nulbreedte",
+    "catBidi": "Bidi-besturing",
+    "catInvisibleFormat": "Onzichtbare opmaak",
+    "catSpecialSpace": "Speciale spatie",
+    "catControl": "ASCII-besturing",
+    "catVariationSelector": "Variatieselector",
+    "actRemoved": "Verwijderd",
+    "actReplaced": "Vervangen → spatie",
+    "actKept": "Behouden",
+    "actMixed": "Gemengd"
+  }
+}

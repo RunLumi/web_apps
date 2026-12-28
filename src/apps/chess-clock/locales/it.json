@@ -1,0 +1,75 @@
+{
+  "name": "Orologio per scacchi",
+  "title": "Orologio per scacchi online: Fischer, Bronstein e ritardo",
+  "summary": "Orologio per scacchi e giochi da tavolo per due giocatori con incremento Fischer, ritardo Bronstein, ritardo semplice, cadenze predefinite, conta mosse e scorciatoie.",
+  "description": "Orologio da scacchi per due: blitz, rapid e classiche. Incremento Fischer, ritardo Bronstein o semplice, cadenze predefinite, conta mosse e tasti rapidi.",
+  "keywords": "orologio per scacchi online orologio da scacchi timer giochi da tavolo incremento fischer ritardo bronstein blitz rapid bullet cadenza",
+  "steps": [
+    "Scegli una cadenza predefinita, come Blitz 3+2 o Rapido 15+10, oppure inserisci minuti, secondi di incremento o ritardo e modalità di tempo.",
+    "Tocca l'orologio di uno dei due giocatori per avviare il turno dell'avversario, come con un vero orologio da torneo.",
+    "Dopo ogni mossa tocca il tuo orologio o premi Spazio o Invio. Premi P per mettere in pausa e Azzera quando cade una bandierina o per una nuova partita."
+  ],
+  "example": "Si parte da 03:00 (180 s). Con Fischer 3+2, una mossa di 1 s aggiunge i 2 s interi e l'orologio sale a 03:01 (181 s); la mossa successiva di 6 s lo porta a 02:57 (177 s). Con Bronstein e un ritardo di 5 s, una mossa di 1 s restituisce solo 1 s e l'orologio resta a 03:00 (180 s), mai oltre il tempo di prima della mossa; una mossa di 6 s restituisce i 5 s interi e l'orologio segna 02:59 (179 s).",
+  "faqs": [
+    {
+      "q": "Che differenza c'è tra Fischer, Bronstein e ritardo semplice?",
+      "a": "L'incremento Fischer aggiunge tutto il bonus dopo ogni mossa, quindi chi gioca veloce può superare il tempo iniziale. Il ritardo Bronstein restituisce solo il tempo speso per la mossa, fino al limite del ritardo, perciò il tempo residuo non supera mai quello di prima della mossa. Il ritardo semplice blocca il tempo principale per la durata del ritardo all'inizio di ogni turno, poi parte il conto alla rovescia."
+    },
+    {
+      "q": "Quali scorciatoie da tastiera ci sono?",
+      "a": "Premi Spazio o Invio per chiudere il turno del giocatore attivo (o iniziare la partita con l'orologio del Bianco). Premi P per mettere in pausa o riprendere. Le scorciatoie sono ignorate mentre scrivi in un campo di testo."
+    },
+    {
+      "q": "Perché sotto i 20 secondi compaiono i decimi di secondo?",
+      "a": "Come negli orologi digitali da torneo, sotto i 20 secondi il display passa ai decimi, così entrambi seguono con precisione lo zeitnot finché l'orologio arriva a 00:00.0 e cade la bandierina."
+    }
+  ],
+  "ui": {
+    "playerWhite": "Bianco · Giocatore 1",
+    "playerBlack": "Nero · Giocatore 2",
+    "whiteLabel": "Bianco",
+    "blackLabel": "Nero",
+    "statusReady": "Tocca un orologio per iniziare",
+    "statusTurn": "Tocca a questo giocatore",
+    "statusWaiting": "In attesa",
+    "statusPaused": "In pausa",
+    "statusFlagged": "Bandierina caduta: tempo scaduto",
+    "statusWinner": "Vince per il tempo",
+    "movesLabel": "Mosse",
+    "delayLabel": "Ritardo",
+    "tapToEndTurn": "Tocca o premi Spazio per finire il turno",
+    "tapToStartOpponent": "Tocca per avviare l'orologio avversario",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "reset": "Azzera",
+    "soundOn": "Audio attivo",
+    "soundOff": "Audio disattivato",
+    "keyboardHint": "Tasti: Spazio / Invio passa il turno · P mette in pausa o riprende",
+    "presetsTitle": "Cadenze predefinite",
+    "presetBullet10": "Bullet 1+0",
+    "presetBlitz32": "Blitz 3+2",
+    "presetBlitz50": "Blitz 5+0",
+    "presetRapid100": "Rapido 10+0",
+    "presetRapid1510": "Rapido 15+10",
+    "presetClassical300": "Classica 30+0",
+    "settingsTitle": "Cadenza personalizzata",
+    "modeLabel": "Modalità di tempo",
+    "modeFischer": "Incremento Fischer",
+    "modeBronstein": "Ritardo Bronstein",
+    "modeSimpleDelay": "Ritardo semplice",
+    "modeFischerDesc": "Aggiunge l'incremento intero dopo ogni mossa. Il tempo residuo può superare quello iniziale.",
+    "modeBronsteinDesc": "Restituisce il tempo speso per la mossa, fino al ritardo. Mai più di prima della mossa.",
+    "modeSimpleDelayDesc": "Blocca il tempo principale durante il ritardo a inizio turno, poi conta alla rovescia.",
+    "baseMinutesLabel": "Minuti per giocatore",
+    "incrementSecondsLabel": "Incremento / ritardo (secondi)",
+    "applySettings": "Applica e azzera",
+    "secondsShort": "s",
+    "errorBaseMinutes": "Inserisci un tempo iniziale tra 0,5 e 180 minuti.",
+    "errorIncrement": "Inserisci un incremento o ritardo tra 0 e 300 secondi.",
+    "lockedHint": "A partita in corso, le modifiche valgono solo con Applica e azzera.",
+    "lastDeltaPrefix": "Ultima mossa",
+    "turnAnnouncement": "Tocca a:",
+    "gameOverLabel": "Tempo scaduto per",
+    "activeControlLabel": "Cadenza attiva"
+  }
+}
