@@ -1,13 +1,13 @@
 {
   "name": "Getalstelselomzetter",
-  "title": "Getalstelselomzetter: binair, octaal, decimaal, hexadecimaal en tweecomplement",
+  "title": "Getalstelsels omzetten: binair, octaal, decimaal, hex",
   "summary": "Zet gehele getallen tot 512 bits om tussen binair, octaal, decimaal, hexadecimaal en eigen grondtallen (2–36), met exacte BigInt-rekenkunde en tweecomplementweergaven.",
-  "description": "Gratis omzetter voor getalstelsels die aan de clientkant draait, met exacte BigInt-rekenkunde zonder precisieverlies. Verwijdert de voorvoegsels 0b/0o/0x en scheidingstekens, groepeert de cijfers, toont tweecomplementbitpatronen met teken van 8, 16, 32 en 64 bits en geeft een voorbeeld van afdrukbare ASCII-tekens.",
+  "description": "Zet gehele getallen tot 512 bits om tussen binair, octaal, decimaal, hex en grondtal 2–36 met exacte BigInt, tweecomplement en ASCII-voorbeeld.",
   "keywords": "omzetter getalstelsels binair octaal decimaal hexadecimaal grondtal omzetter tweecomplement bigint 8-bit 16-bit 32-bit 64-bit ascii",
   "steps": [
     "Kies het invoergrondtal (binair, octaal, decimaal, hexadecimaal of een eigen grondtal van 2 tot 36) en voer je geheel getal in. Voorvoegsels zoals 0x, 0b of 0o en scheidingstekens zoals spaties of underscores worden automatisch verwijderd.",
     "Zet optioneel de cijfergroepering en de hoofdletters of kleine letters aan of uit, of schakel een eigen uitvoergrondtal tussen 2 en 36 in.",
-    "Bekijk de exacte BigInt-omzettingen voor alle grondtallen, controleer de tweecomplementbitpatronen met teken van 8, 16, 32 en 64 bits en het voorbeeld van afdrukbare ASCII, en kopieer elke uitvoer met één klik."
+    "Bekijk de exacte BigInt-omzettingen voor alle grondtallen, controleer de tweecomplementbitpatronen met teken van 8, 16, 32 en 64 bits en het voorbeeld van afdrukbare ASCII, en kopieer het resultaat van elk grondtal met één klik."
   ],
   "example": "Als je decimaal 255 omzet, krijg je binair 11111111 (gegroepeerd als 1111 1111), octaal 377 en hexadecimaal FF. In vast 8-bits tweecomplement stellen dezelfde bits 255 voor als byte zonder teken, of -1 als geheel getal met teken (0xFF).",
   "faqs": [
@@ -17,7 +17,7 @@
     },
     {
       "q": "Hoe stelt tweecomplement negatieve getallen voor?",
-      "a": "Bij een vaste breedte van N bits is de hoogste bit het tekenbit met waarde -2^(N-1). In 8-bits tweecomplement wordt -1 bijvoorbeeld opgeslagen als 11111111 (0xFF), precies hetzelfde bitpatroon als 255 zonder teken."
+      "a": "Bij een vaste breedte van N bits is de hoogste bit het tekenbit met waarde -2^(N-1). In 8-bits tweecomplement wordt -1 bijvoorbeeld geschreven als 11111111 (0xFF), precies hetzelfde bitpatroon als 255 zonder teken."
     },
     {
       "q": "Kan ik voorvoegsels zoals 0xFF of getallen met underscores zoals 0b1010_1010 plakken?",
@@ -43,7 +43,7 @@
     "presetInt32Max": "2147483647 (INT32-maximum)",
     "presetNegOne": "-1 (met teken)",
     "optionsHeading": "Weergaveopties",
-    "groupToggle": "Cijfers groeperen (4-bits nibbles, hex in blokken van 4, decimale komma's)",
+    "groupToggle": "Cijfers groeperen (4-bits nibbles, hex in blokken van 4, komma's bij decimaal)",
     "uppercaseToggle": "Hoofdletters (A–F, A–Z)",
     "showCustomToggle": "Eigen uitvoergrondtal tonen",
     "customOutputBaseLabel": "Eigen uitvoergrondtal (2–36)",

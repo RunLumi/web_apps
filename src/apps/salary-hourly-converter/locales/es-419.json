@@ -1,8 +1,8 @@
 {
   "name": "Calculadora de sueldo por hora a salario",
-  "title": "Calculadora de sueldo por hora a salario anual con PTO y feriados",
+  "title": "Calculadora de sueldo por hora a anual con PTO y feriados",
   "summary": "Convierte tu pago por hora, día, semana, catorcena, quincena, mes y año, tomando en cuenta los días libres sin goce de sueldo, el PTO pagado y los feriados pagados.",
-  "description": "Convertidor gratuito y sin conexión de sueldo por hora a salario, con conversión en ambos sentidos entre 7 periodos de pago. Ajusta por vacaciones y feriados sin goce de sueldo, consulta tu tarifa efectiva por hora realmente trabajada, compara con un año de 52 semanas y exporta a CSV.",
+  "description": "Gratis: sueldo por hora a anual y viceversa, 7 periodos. Ajusta vacaciones y feriados sin goce, ve tu pago por hora trabajada, compara 52 semanas, CSV.",
   "keywords": "calculadora de sueldo por hora a salario anual calcular salario por hora sueldo mensual quincenal catorcenal pto feriados pagados vacaciones sin goce de sueldo valor hora de trabajo",
   "steps": [
     "Ingresa el monto de tu pago, elige el periodo de pago de origen (por hora, diario, semanal, catorcenal, quincenal, mensual o anual) y ajusta las horas por semana, los días por semana y las semanas por año.",

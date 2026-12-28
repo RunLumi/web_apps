@@ -1,0 +1,74 @@
+{
+  "name": "Generador de triángulos CSS",
+  "title": "Crear triángulos CSS y flechas de tooltip (clip-path)",
+  "summary": "Crea triángulos CSS nítidos y flechas de tooltip en 8 direcciones con el clásico truco del borde o con el moderno clip-path.",
+  "description": "Genera triángulos en CSS y flechas ::after para tooltips en 8 direcciones con el truco del borde o clip-path. Elige forma, medidas y color hex.",
+  "keywords": "crear triangulo css flecha tooltip css truco del borde clip-path polygon 8 direcciones bocadillo",
+  "steps": [
+    "Pulsa una de las 8 flechas de la brújula para orientar el triángulo hacia un lado o una esquina y elige Truco del borde o clip-path.",
+    "Escoge la forma Isósceles, Equilátero o Escaleno, arrastra los deslizadores de tamaño e indica un color de relleno hexadecimal.",
+    "Activa la opción de la regla ::after si necesitas una flecha de bocadillo y, después, copia la regla CSS o descarga el archivo .css."
+  ],
+  "example": "Un triángulo isósceles apuntando hacia arriba, de 40 × 24 px y con color #2563eb, produce width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; — la base de 40 px se reparte en dos bordes laterales transparentes de 20 px, mientras que el borde inferior de 24 px forma el vértice azul visible.",
+  "faqs": [
+    {
+      "q": "¿Cómo consigue el truco del borde de CSS dibujar un triángulo?",
+      "a": "Cuando un elemento tiene width: 0 y height: 0, sus cuatro bordes se encuentran en diagonales dentro de una caja de contenido sin tamaño. Al dar color a un borde y dejar transparentes los contiguos, se ocultan tres cuñas y queda un único triángulo nítido cuya base y altura se controlan con border-width."
+    },
+    {
+      "q": "¿Es mejor usar el truco del borde o clip-path: polygon()?",
+      "a": "Usa el truco del borde cuando necesites la máxima compatibilidad con navegadores antiguos o clientes de correo HTML. Elige clip-path: polygon() en interfaces modernas si quieres degradados, imágenes de fondo, sombras con filter: drop-shadow() (aplicado a un elemento padre) o tamaños fluidos en porcentaje."
+    },
+    {
+      "q": "¿Cómo coloco la flecha de un tooltip CSS con ::after?",
+      "a": "Pon position: relative en la caja del tooltip y aplica content: \"\" y position: absolute a .tooltip::after. Para una flecha superior, define bottom: 100%; left: 50%; transform: translateX(-50%); de modo que la base plana de la flecha quede unida al borde superior y centrada en horizontal."
+    }
+  ],
+  "ui": {
+    "directionLabel": "Dirección",
+    "dirTop": "Arriba",
+    "dirTopRight": "Arriba a la derecha",
+    "dirRight": "Derecha",
+    "dirBottomRight": "Abajo a la derecha",
+    "dirBottom": "Abajo",
+    "dirBottomLeft": "Abajo a la izquierda",
+    "dirLeft": "Izquierda",
+    "dirTopLeft": "Arriba a la izquierda",
+    "techniqueLabel": "Técnica CSS",
+    "techniqueBorder": "Truco del borde",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "Tipo de triángulo",
+    "shapeIsosceles": "Isósceles",
+    "shapeEquilateral": "Equilátero",
+    "shapeScalene": "Escaleno",
+    "dimensionsLabel": "Medidas",
+    "sideLength": "Longitud del lado",
+    "width": "Anchura",
+    "height": "Altura",
+    "offsetLeft": "Desfase izquierdo",
+    "offsetRight": "Desfase derecho",
+    "offsetTop": "Desfase superior",
+    "offsetBottom": "Desfase inferior",
+    "computedHeight": "Altura calculada",
+    "computedTotalWidth": "Anchura total",
+    "computedTotalHeight": "Altura total",
+    "equilateralCornerNote": "Los triángulos de esquina usan catetos iguales (triángulo rectángulo 45-45-90).",
+    "colorLabel": "Color de relleno",
+    "colorPickerLabel": "Selector de color",
+    "hexLabel": "Color hexadecimal",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "Incluir la regla ::after para la flecha del tooltip",
+    "selectorLabel": "Selector CSS",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "Vista previa en directo",
+    "tooltipSampleText": "Tooltip de ayuda",
+    "boxSizeMeta": "Tamaño de la caja",
+    "outputLabel": "CSS generado",
+    "copyCss": "Copiar CSS",
+    "errorHex": "Introduce un color hexadecimal válido de 3 o 6 dígitos, como #2563eb o #fff.",
+    "errorDimension": "El tamaño debe estar entre 4 px y 400 px.",
+    "errorOffset": "Los desfases deben estar entre 0 y 400 px y sumar al menos 4 px.",
+    "errorSelector": "Introduce un selector CSS válido, como .triangle o .tooltip."
+  }
+}

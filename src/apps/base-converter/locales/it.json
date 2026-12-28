@@ -1,13 +1,13 @@
 {
   "name": "Convertitore di sistemi numerici",
-  "title": "Convertitore di sistemi numerici: binario, ottale, decimale, esadecimale e complemento a due",
+  "title": "Convertitore di basi: binario, ottale, decimale, hex",
   "summary": "Converte interi di fino a 512 bit tra binario, ottale, decimale, esadecimale e basi personalizzate (2–36), con aritmetica BigInt esatta e viste in complemento a due.",
-  "description": "Convertitore di sistemi numerici gratuito lato client, con aritmetica BigInt esatta e nessuna perdita di precisione. Rimuove i prefissi 0b/0o/0x e i separatori, raggruppa le cifre, mostra i pattern di bit in complemento a due con segno a 8, 16, 32 e 64 bit e offre un'anteprima dei caratteri ASCII stampabili.",
+  "description": "Converti interi fino a 512 bit tra binario, ottale, decimale, hex e basi 2–36 con BigInt esatto, complemento a due e anteprima ASCII.",
   "keywords": "convertitore sistemi numerici convertitore binario ottale decimale esadecimale convertitore di basi numeriche complemento a due bigint 8 bit 16 bit 32 bit 64 bit ascii",
   "steps": [
     "Scegli la base di input (binario, ottale, decimale, esadecimale o una base personalizzata da 2 a 36) e inserisci il numero intero: i prefissi come 0x, 0b o 0o e i separatori come spazi o trattini bassi vengono rimossi automaticamente.",
     "Facoltativamente, attiva o disattiva il raggruppamento delle cifre e le lettere maiuscole o minuscole, oppure attiva una base di output personalizzata tra 2 e 36.",
-    "Consulta le conversioni esatte con BigInt in tutte le basi, controlla i pattern di complemento a due con segno a 8, 16, 32 e 64 bit e l'anteprima ASCII stampabile, e copia ogni risultato con un clic."
+    "Consulta le conversioni esatte con BigInt in tutte le basi, controlla i pattern di complemento a due con segno a 8, 16, 32 e 64 bit e l'anteprima ASCII stampabile, e copia il risultato di ogni base con un clic."
   ],
   "example": "Convertendo il decimale 255 si ottengono il binario 11111111 (raggruppato come 1111 1111), l'ottale 377 e l'esadecimale FF. In complemento a due a 8 bit fissi, gli stessi bit rappresentano 255 come byte senza segno oppure -1 come intero con segno (0xFF).",
   "faqs": [
@@ -17,7 +17,7 @@
     },
     {
       "q": "Come rappresenta il complemento a due i numeri negativi?",
-      "a": "Con una larghezza fissa di N bit, il bit più alto funziona come bit di segno con peso -2^(N-1). Ad esempio, in complemento a due a 8 bit, -1 è memorizzato come 11111111 (0xFF), esattamente lo stesso pattern di bit del 255 senza segno."
+      "a": "Con una larghezza fissa di N bit, il bit più alto funziona come bit di segno con peso -2^(N-1). Ad esempio, in complemento a due a 8 bit, -1 si scrive 11111111 (0xFF), esattamente lo stesso pattern di bit del 255 senza segno."
     },
     {
       "q": "Posso incollare letterali con prefisso come 0xFF o numeri con trattini bassi come 0b1010_1010?",
@@ -43,7 +43,7 @@
     "presetInt32Max": "2147483647 (massimo INT32)",
     "presetNegOne": "-1 (con segno)",
     "optionsHeading": "Opzioni di visualizzazione",
-    "groupToggle": "Raggruppa le cifre (nibble da 4 bit, hex a 4 caratteri, virgole decimali)",
+    "groupToggle": "Raggruppa le cifre (nibble da 4 bit, hex a 4 caratteri, virgole nel decimale)",
     "uppercaseToggle": "Lettere maiuscole (A–F, A–Z)",
     "showCustomToggle": "Mostra la base di output personalizzata",
     "customOutputBaseLabel": "Base di output personalizzata (2–36)",
@@ -59,7 +59,7 @@
     "rowHex": "Esadecimale (16)",
     "rowCustom": "Base {base}",
     "twosHeading": "Con segno / complemento a due",
-    "twosNote": "I pattern di bit a larghezza fissa interpretano gli stessi bit come complemento a due senza segno o con segno.",
+    "twosNote": "I pattern di bit a larghezza fissa interpretano gli stessi bit come numero senza segno o in complemento a due con segno.",
     "colWidth": "Larghezza",
     "colUnsigned": "Senza segno",
     "colSigned": "Con segno",

@@ -1,0 +1,75 @@
+{
+  "name": "Schaakklok",
+  "title": "Schaakklok online: Fischer, Bronstein en delay",
+  "summary": "Klok voor twee spelers bij schaken en bordspellen, met Fischer-increment, Bronstein-delay, eenvoudige delay, voorinstellingen, zettenteller en sneltoetsen.",
+  "description": "Schaakklok voor twee: blitz, rapid en klassiek. Fischer-increment, Bronstein of eenvoudige delay, voorinstellingen, zettenteller en sneltoetsen.",
+  "keywords": "schaakklok online schaaktimer bordspel klok fischer increment bronstein delay bedenktijd blitz snelschaak rapid bullet",
+  "steps": [
+    "Kies een voorinstelling zoals Blitz 3+2 of Rapidschaak 15+10, of vul zelf de minuten, het increment of de delay in seconden en het tijdsysteem in.",
+    "Tik op een van beide klokvlakken om de beurt van de tegenstander te starten, net als bij een toernooiklok.",
+    "Tik na elke zet op je eigen vlak of druk op de spatiebalk of Enter. Druk op P om te pauzeren en op Resetten als er een vlag valt of om een nieuwe partij te beginnen."
+  ],
+  "example": "Begin op 03:00 (180 s). Bij Fischer 3+2 levert een zet van 1 s de volle 2 s op, zodat de klok naar 03:01 (181 s) stijgt; een volgende zet van 6 s brengt hem naar 02:57 (177 s). Bij Bronstein met 5 s delay krijg je na een zet van 1 s alleen die 1 s terug, dus de klok blijft op 03:00 (180 s), nooit boven de tijd van vóór de zet. Na een zet van 6 s krijg je de volle 5 s terug en staat de klok op 02:59 (179 s).",
+  "faqs": [
+    {
+      "q": "Wat is het verschil tussen Fischer, Bronstein en eenvoudige delay?",
+      "a": "Bij Fischer-increment komen na elke zet alle bonusseconden erbij, waardoor de resterende tijd van een snelle speler boven de starttijd kan uitkomen. Bronstein-delay geeft alleen de tijd terug die je aan die zet hebt besteed, tot aan de ingestelde delay, dus je houdt nooit meer over dan vóór de zet. Bij eenvoudige delay staat de hoofdklok aan het begin van elke beurt stil gedurende de delay en telt daarna pas af."
+    },
+    {
+      "q": "Welke sneltoetsen zijn er?",
+      "a": "Druk op de spatiebalk of Enter om de beurt van de actieve speler te beëindigen (of om de partij te starten met de klok van wit). Druk op P om de lopende klok te pauzeren of te hervatten. Terwijl je in een invoerveld typt, worden de sneltoetsen genegeerd."
+    },
+    {
+      "q": "Waarom verschijnen er onder de 20 seconden tienden van seconden?",
+      "a": "Net als bij digitale toernooiklokken toont het scherm tienden zodra een speler minder dan 20 seconden heeft, zodat beide spelers de tijdnood nauwkeurig kunnen volgen tot de klok op 00:00.0 staat en de vlag valt."
+    }
+  ],
+  "ui": {
+    "playerWhite": "Wit · Speler 1",
+    "playerBlack": "Zwart · Speler 2",
+    "whiteLabel": "Wit",
+    "blackLabel": "Zwart",
+    "statusReady": "Tik op een klok om te beginnen",
+    "statusTurn": "Aan zet",
+    "statusWaiting": "Wacht",
+    "statusPaused": "Gepauzeerd",
+    "statusFlagged": "Vlag gevallen — tijd verstreken",
+    "statusWinner": "Wint op tijd",
+    "movesLabel": "Zetten",
+    "delayLabel": "Vertraging",
+    "tapToEndTurn": "Tik of druk op spatie om je beurt te beëindigen",
+    "tapToStartOpponent": "Tik om de klok van de tegenstander te starten",
+    "pause": "Pauzeren",
+    "resume": "Hervatten",
+    "reset": "Resetten",
+    "soundOn": "Geluid aan",
+    "soundOff": "Geluid uit",
+    "keyboardHint": "Sneltoetsen: spatie / Enter wisselt de beurt · P pauzeert of hervat",
+    "presetsTitle": "Voorinstellingen speeltempo",
+    "presetBullet10": "Bullet 1+0",
+    "presetBlitz32": "Blitz 3+2",
+    "presetBlitz50": "Blitz 5+0",
+    "presetRapid100": "Rapidschaak 10+0",
+    "presetRapid1510": "Rapidschaak 15+10",
+    "presetClassical300": "Klassiek 30+0",
+    "settingsTitle": "Eigen speeltempo",
+    "modeLabel": "Tijdsysteem",
+    "modeFischer": "Fischer-increment",
+    "modeBronstein": "Bronstein-delay",
+    "modeSimpleDelay": "Eenvoudige delay",
+    "modeFischerDesc": "Telt na elke zet het volledige increment erbij op. De resterende tijd kan boven de starttijd uitkomen.",
+    "modeBronsteinDesc": "Geeft de aan de zet bestede tijd terug tot aan de delaylimiet. Je houdt nooit meer over dan vóór de zet.",
+    "modeSimpleDelayDesc": "Houdt de hoofdklok tijdens de delay aan het begin van elke beurt stil en telt daarna af.",
+    "baseMinutesLabel": "Minuten per speler",
+    "incrementSecondsLabel": "Increment / delay (seconden)",
+    "applySettings": "Toepassen en resetten",
+    "secondsShort": "s",
+    "errorBaseMinutes": "Vul een starttijd in van 0,5 tot 180 minuten.",
+    "errorIncrement": "Vul een increment of delay in van 0 tot 300 seconden.",
+    "lockedHint": "Instellingen tijdens een partij wijzigen gaat pas in na Toepassen en resetten.",
+    "lastDeltaPrefix": "Laatste zet",
+    "turnAnnouncement": "Aan zet:",
+    "gameOverLabel": "Tijd verstreken voor",
+    "activeControlLabel": "Actief speeltempo"
+  }
+}

@@ -1,13 +1,13 @@
 {
   "name": "Number Base Converter",
-  "title": "Number base converter — binary, octal, decimal, hex & two's complement",
+  "title": "Number base converter: binary, octal, decimal, hex",
   "summary": "Convert integers of any size up to 512 bits between binary, octal, decimal, hexadecimal, and custom bases (2–36) with exact BigInt math and two's complement views.",
-  "description": "Free client-side radix converter using exact BigInt arithmetic with zero precision loss. Strips 0b/0o/0x prefixes and separators, groups nibbles, displays 8/16/32/64-bit signed two's complement bit patterns, and previews printable ASCII characters.",
+  "description": "Convert integers up to 512 bits between binary, octal, decimal, hex and bases 2–36 with exact BigInt math, two's complement views and an ASCII preview.",
   "keywords": "number base converter binary octal decimal hexadecimal radix converter twos complement bigint 8-bit 16-bit 32-bit 64-bit ascii",
   "steps": [
     "Choose the input base (binary, octal, decimal, hexadecimal, or a custom radix from 2 to 36) and enter your integer—prefixes like 0x, 0b, or 0o and separators such as spaces or underscores are stripped automatically.",
     "Optionally toggle digit grouping, uppercase or lowercase letters, or enable a custom output base between 2 and 36.",
-    "Read the exact BigInt conversions across all bases, inspect the 8/16/32/64-bit signed two's complement bit patterns and printable ASCII preview, and copy any output with one click."
+    "Read the exact BigInt conversions across all bases, inspect the 8/16/32/64-bit signed two's complement bit patterns and printable ASCII preview, and copy any base result with one click."
   ],
   "example": "Converting decimal 255 produces binary 11111111 (grouped as 1111 1111), octal 377, and hexadecimal FF. In fixed 8-bit two's complement, those same bits represent 255 as an unsigned byte or -1 as a signed integer (0xFF).",
   "faqs": [
@@ -17,7 +17,7 @@
     },
     {
       "q": "How does two's complement represent negative numbers?",
-      "a": "For a fixed width of N bits, the highest bit acts as the sign bit with weight -2^(N-1). For example, in 8-bit two's complement, -1 is stored as 11111111 (0xFF)—the exact same bit pattern as unsigned 255."
+      "a": "For a fixed width of N bits, the highest bit acts as the sign bit with weight -2^(N-1). For example, in 8-bit two's complement, -1 is written as 11111111 (0xFF)—the exact same bit pattern as unsigned 255."
     },
     {
       "q": "Can I paste prefixed literals like 0xFF or underscored numbers like 0b1010_1010?",

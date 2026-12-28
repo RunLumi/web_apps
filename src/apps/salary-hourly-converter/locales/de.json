@@ -1,8 +1,8 @@
 {
   "name": "Stundenlohn-Gehalt-Rechner",
-  "title": "Stundenlohn in Jahresgehalt umrechnen – mit Urlaub & Feiertagen",
+  "title": "Stundenlohn in Jahresgehalt umrechnen, mit Urlaub & Feiertag",
   "summary": "Rechnen Sie Lohn zwischen Stunde, Tag, Woche, zwei Wochen, halbem Monat, Monat und Jahr um – mit unbezahlten freien Tagen, bezahltem Urlaub (PTO) und bezahlten Feiertagen.",
-  "description": "Kostenloser Offline-Rechner: Stundenlohn in Gehalt und zurück, für 7 Abrechnungszeiträume. Berücksichtigen Sie unbezahlten Urlaub und Feiertage, sehen Sie Ihren effektiven Stundenlohn je tatsächlich gearbeiteter Stunde, vergleichen Sie mit einem 52-Wochen-Jahr und exportieren Sie CSV.",
+  "description": "Gratis: Stundenlohn und Gehalt in beide Richtungen, 7 Zeiträume. Unbezahlter Urlaub und Feiertage, Lohn je Arbeitsstunde, 52-Wochen-Vergleich, CSV-Export.",
   "keywords": "stundenlohn in jahresgehalt umrechnen gehaltsrechner stundenlohnrechner jahresgehalt berechnen monatsgehalt stundenlohn bezahlter urlaub pto feiertage unbezahlter urlaub effektiver stundenlohn 14-tägig halbmonatlich",
   "steps": [
     "Geben Sie Ihren Lohnbetrag ein, wählen Sie den Ausgangszeitraum (Stunde, Tag, Woche, zweiwöchentlich, halbmonatlich, Monat oder Jahr) und passen Sie Stunden pro Woche, Tage pro Woche und Wochen pro Jahr an.",

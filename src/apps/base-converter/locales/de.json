@@ -1,0 +1,81 @@
+{
+  "name": "Zahlensystem-Umrechner",
+  "title": "Zahlensystem-Umrechner: Binär, Oktal, Dezimal, Hex",
+  "summary": "Ganzzahlen bis 512 Bit zwischen Binär, Oktal, Dezimal, Hexadezimal und eigenen Basen (2–36) umrechnen, mit exakter BigInt-Arithmetik und Zweierkomplement-Ansicht.",
+  "description": "Ganzzahlen bis 512 Bit zwischen Binär, Oktal, Dezimal, Hex und Basis 2–36 umrechnen: exakt mit BigInt, mit Zweierkomplement und ASCII-Vorschau.",
+  "keywords": "zahlensystem umrechner binär oktal dezimal hexadezimal basis umrechnen dezimal in binär hex rechner zweierkomplement bigint 8 bit 16 bit 32 bit 64 bit ascii",
+  "steps": [
+    "Wähle die Eingabebasis (Binär, Oktal, Dezimal, Hexadezimal oder eine eigene Basis von 2 bis 36) und gib deine Ganzzahl ein. Präfixe wie 0x, 0b oder 0o und Trennzeichen wie Leerzeichen oder Unterstriche werden automatisch entfernt.",
+    "Schalte bei Bedarf die Zifferngruppierung und die Groß- oder Kleinschreibung um oder aktiviere eine eigene Ausgabebasis zwischen 2 und 36.",
+    "Lies die exakten BigInt-Ergebnisse für alle Basen ab, prüfe die Zweierkomplement-Bitmuster mit Vorzeichen für 8, 16, 32 und 64 Bit sowie die Vorschau druckbarer ASCII-Zeichen und kopiere das Ergebnis jeder Basis mit einem Klick."
+  ],
+  "example": "Die Dezimalzahl 255 ergibt binär 11111111 (gruppiert als 1111 1111), oktal 377 und hexadezimal FF. Im festen 8-Bit-Zweierkomplement stehen dieselben Bits für 255 als Byte ohne Vorzeichen oder für -1 als Ganzzahl mit Vorzeichen (0xFF).",
+  "faqs": [
+    {
+      "q": "Warum entstehen bei sehr großen Ganzzahlen keine Gleitkomma-Rundungsfehler?",
+      "a": "Normale JavaScript-Zahlen verlieren oberhalb von 2^53 - 1 (9,007,199,254,740,991) die Ganzzahlgenauigkeit. Dieses Tool rechnet mit exakter BigInt-Arithmetik bis 512 Bit, sodass Ganzzahlen mit 64, 128, 256 und 512 Bit umgerechnet werden, ohne ein einziges Bit zu runden."
+    },
+    {
+      "q": "Wie stellt das Zweierkomplement negative Zahlen dar?",
+      "a": "Bei einer festen Breite von N Bit dient das höchste Bit als Vorzeichenbit mit der Wertigkeit -2^(N-1). Im 8-Bit-Zweierkomplement wird -1 zum Beispiel als 11111111 (0xFF) geschrieben, also mit genau demselben Bitmuster wie 255 ohne Vorzeichen."
+    },
+    {
+      "q": "Kann ich Werte mit Präfix wie 0xFF oder mit Unterstrichen wie 0b1010_1010 einfügen?",
+      "a": "Ja. Leerzeichen und Unterstriche als Trennzeichen werden automatisch ignoriert. Die Präfixe 0b, 0o und 0x werden bei der passenden Basis entfernt; fügst du sie in das Dezimalfeld ein, werden sie erkannt und als Basis 2, 8 oder 16 gelesen."
+    }
+  ],
+  "ui": {
+    "inputBaseLabel": "Eingabebasis",
+    "baseBinary": "Binär (2)",
+    "baseOctal": "Oktal (8)",
+    "baseDecimal": "Dezimal (10)",
+    "baseHex": "Hexadezimal (16)",
+    "baseCustom": "Eigene Basis (2–36)",
+    "customInputBaseLabel": "Eingabebasis (2–36)",
+    "valueLabel": "Ganzzahl",
+    "valuePlaceholder": "z. B. 255, 0xFF, 0b1010_1010 oder -1",
+    "prefixHint": "Die Präfixe 0b, 0o, 0x, Leerzeichen und Unterstriche (_) werden automatisch entfernt.",
+    "detectedBaseNote": "Präfix erkannt – als Basis {base} gelesen.",
+    "presetsLabel": "Schnellbeispiele",
+    "preset255": "255 (hex 0xFF)",
+    "preset42": "42 (hex 0x2A)",
+    "preset65535": "65535 (16-Bit-Maximum)",
+    "presetInt32Max": "2147483647 (INT32-Maximum)",
+    "presetNegOne": "-1 (mit Vorzeichen)",
+    "optionsHeading": "Anzeigeoptionen",
+    "groupToggle": "Ziffern gruppieren (4-Bit-Nibbles, Hex in Viererblöcken, Kommas bei Dezimal)",
+    "uppercaseToggle": "Großbuchstaben (A–F, A–Z)",
+    "showCustomToggle": "Eigene Ausgabebasis anzeigen",
+    "customOutputBaseLabel": "Eigene Ausgabebasis (2–36)",
+    "resultHeading": "Umgerechnete Werte",
+    "bitLengthLabel": "Breite des Betrags",
+    "bitsUnit": "Bit",
+    "colBase": "Basis",
+    "colValue": "Wert",
+    "colAction": "Aktion",
+    "rowBinary": "Binär (2)",
+    "rowOctal": "Oktal (8)",
+    "rowDecimal": "Dezimal (10)",
+    "rowHex": "Hexadezimal (16)",
+    "rowCustom": "Basis {base}",
+    "twosHeading": "Mit Vorzeichen / Zweierkomplement",
+    "twosNote": "Bitmuster mit fester Breite lesen dieselben Bits als Zahl ohne Vorzeichen oder im Zweierkomplement mit Vorzeichen.",
+    "colWidth": "Breite",
+    "colUnsigned": "Ohne Vorzeichen",
+    "colSigned": "Mit Vorzeichen",
+    "colBits": "Bitmuster",
+    "colHex": "Hex-Wert",
+    "widthLabel": "{bits} Bit",
+    "overflowLabel": "Außerhalb des Bereichs",
+    "asciiHeading": "ASCII-/UTF-8-Vorschau",
+    "asciiCharLabel": "Zeichen",
+    "asciiSpaceLabel": "Leerzeichen",
+    "asciiCodeLabel": "Codepunkt / UTF-8",
+    "asciiOutOfRange": "Außerhalb der druckbaren ASCII-Zeichen (32–126).",
+    "errorEmpty": "Gib eine Ganzzahl ein, um sie zwischen den Basen umzurechnen.",
+    "errorInvalidBase": "Wähle eine ganzzahlige Basis zwischen 2 und 36.",
+    "errorInvalidDigit": "Ungültige Ziffer für die gewählte Basis: {detail}.",
+    "errorTooLong": "Die Eingabe überschreitet die maximale Länge von {max} Zeichen.",
+    "errorTooLarge": "Der Betrag überschreitet das unterstützte BigInt-Limit von {max} Bit."
+  }
+}

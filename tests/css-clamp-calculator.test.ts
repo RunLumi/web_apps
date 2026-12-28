@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import {
   buildTypeScale,
@@ -241,4 +242,20 @@ test('type scale errors name the scale field, not the clamp size field', () => {
   // Boundary: the largest step is exactly the 10,000 px limit.
   const limit = buildTypeScaleFromFields(range, { ...fields, baseMax: '10000', maxRatio: '1' });
   assert.equal(limit.ok, true);
+});
+
+test('limit messages print a number the fields read back', () => {
+  const dir = new URL('../src/apps/css-clamp-calculator/locales/', import.meta.url);
+  const limits = [
+    { key: 'errSizeTooLarge', field: 'maxSize' },
+    { key: 'errViewportTooLarge', field: 'maxViewport' },
+  ] as const;
+  for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+    const { ui } = JSON.parse(fs.readFileSync(new URL(file, dir), 'utf8'));
+    for (const { key, field } of limits) {
+      // Grouping marks and spaces stay in the match, so a grouped number is caught.
+      const printed = /\d(?:[\d.,\s\u00a0\u202f]*\d)?/.exec(ui[key])?.[0] ?? '';
+      assert.deepEqual(parseNumericField(printed, field), { ok: true, value: 10000 }, `${file} ${key}`);
+    }
+  }
 });
