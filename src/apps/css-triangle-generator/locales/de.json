@@ -17,7 +17,7 @@
     },
     {
       "q": "Sollte ich den Border-Trick oder clip-path: polygon() verwenden?",
-      "a": "Nimm den Border-Trick, wenn du maximale Kompatibilität mit älteren Browsern oder HTML-E-Mail-Programmen brauchst. Wähle clip-path: polygon() für moderne Weboberflächen, wenn du Verläufe, Hintergrundbilder, filter: drop-shadow() (auf ein Elternelement angewendet) oder flexible Prozentgrößen möchtest."
+      "a": "Nimm den Border-Trick, wenn du ältere Browser unterstützen musst, denn er nutzt nur einfache CSS-Rahmen. Für HTML-E-Mails solltest du in den Zielprogrammen testen, weil die Unterstützung variiert. Wähle clip-path: polygon() für moderne Weboberflächen, wenn du Verläufe, Hintergrundbilder, filter: drop-shadow() (auf ein Elternelement angewendet) oder flexible Prozentgrößen möchtest."
     },
     {
       "q": "Wie positioniere ich einen CSS-Tooltip-Pfeil mit ::after?",

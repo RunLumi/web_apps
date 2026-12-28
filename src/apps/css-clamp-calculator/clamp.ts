@@ -449,3 +449,18 @@ export function buildTypeScaleFromFields(
   const labelKey = built.field === 'maxSize' ? 'scaleBaseMaxLabel' : 'scaleBaseMinLabel';
   return { ok: false, error: built.error, labelKey };
 }
+
+/** Fills the localized "{label}: {message}" template of a scale field error. */
+export function formatFieldError(template: string, label: string, message: string): string {
+  return template.replace(/\{(label|message)\}/g, (_, key) => (key === 'label' ? label : message));
+}
+
+/** Joins a label that ends in its own colon; a full-width colon takes no space after it. */
+export function joinLabelledError(label: string, message: string): string {
+  return label.endsWith('：') ? `${label}${message}` : `${label} ${message}`;
+}
+
+/** ARIA attributes that tie a rejected input to its error message. */
+export function invalidAttrs(invalid: boolean, errorId: string) {
+  return invalid ? { 'aria-invalid': true, 'aria-describedby': errorId } : {};
+}

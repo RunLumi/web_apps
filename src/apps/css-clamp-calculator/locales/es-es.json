@@ -107,6 +107,7 @@
     "errFieldMaxSize": "Tamaño máximo:",
     "errFieldMinViewport": "Viewport mínimo:",
     "errFieldMaxViewport": "Viewport máximo:",
-    "errFieldRootFontSize": "Tamaño de letra raíz:"
+    "errFieldRootFontSize": "Tamaño de letra raíz:",
+    "fieldError": "{label}: {message}"
   }
 }

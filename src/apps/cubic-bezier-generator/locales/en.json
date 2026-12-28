@@ -2,7 +2,7 @@
   "name": "CSS cubic-bezier visualizer",
   "title": "CSS cubic-bezier easing curve visualizer & generator",
   "summary": "Drag control handles to shape CSS easing curves, preview overshoot motion against linear, and copy the rule.",
-  "description": "Visualize and craft CSS cubic-bezier(x1, y1, x2, y2) timing functions interactively. Drag P1 and P2 handles, test overshoot bounce curves on a live race track, invert curves, and copy ready-to-use CSS.",
+  "description": "Shape a CSS cubic-bezier(x1, y1, x2, y2) timing function: drag P1 and P2, compare overshoot with linear motion, reverse the curve and copy the CSS.",
   "keywords": "css cubic-bezier easing curve animation transition timing function overshoot visualizer generator",
   "steps": [
     "Choose a built-in preset or drag the P1 and P2 handles (or adjust the four sliders) to sculpt the easing curve.",

@@ -77,6 +77,7 @@ const APPS = [
   'css-triangle-generator',
   'base-converter',
   'salary-hourly-converter',
+  'cubic-bezier-generator',
 ] as const;
 
 for (const slug of APPS) {

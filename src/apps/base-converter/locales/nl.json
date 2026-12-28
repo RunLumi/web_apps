@@ -5,7 +5,7 @@
   "description": "Zet gehele getallen tot 512 bits om tussen binair, octaal, decimaal, hex en grondtal 2–36 met exacte BigInt, tweecomplement en ASCII-voorbeeld.",
   "keywords": "omzetter getalstelsels binair octaal decimaal hexadecimaal grondtal omzetter tweecomplement bigint 8-bit 16-bit 32-bit 64-bit ascii",
   "steps": [
-    "Kies het invoergrondtal (binair, octaal, decimaal, hexadecimaal of een eigen grondtal van 2 tot 36) en voer je geheel getal in. Voorvoegsels zoals 0x, 0b of 0o en scheidingstekens zoals spaties of underscores worden automatisch verwijderd.",
+    "Kies het invoergrondtal (binair, octaal, decimaal, hexadecimaal of een eigen grondtal van 2 tot 36) en voer je geheel getal in. Spaties en underscores worden automatisch verwijderd, net als de voorvoegsels 0b, 0o of 0x als ze bij het invoergrondtal passen of als dat decimaal is.",
     "Zet optioneel de cijfergroepering en de hoofdletters of kleine letters aan of uit, of schakel een eigen uitvoergrondtal tussen 2 en 36 in.",
     "Bekijk de exacte BigInt-omzettingen voor alle grondtallen, controleer de tweecomplementbitpatronen met teken van 8, 16, 32 en 64 bits en het voorbeeld van afdrukbare ASCII, en kopieer het resultaat van elk grondtal met één klik."
   ],
@@ -21,7 +21,7 @@
     },
     {
       "q": "Kan ik voorvoegsels zoals 0xFF of getallen met underscores zoals 0b1010_1010 plakken?",
-      "a": "Ja. Spaties en underscores als scheidingsteken worden automatisch genegeerd. De voorvoegsels 0b, 0o en 0x worden verwijderd bij het bijbehorende grondtal, en als je ze in het decimale veld plakt, worden ze herkend en verwerkt als grondtal 2, 8 of 16."
+      "a": "Ja. Spaties en underscores als scheidingsteken worden automatisch genegeerd. De voorvoegsels 0b, 0o en 0x worden verwijderd als ze bij het invoergrondtal passen. Is het invoergrondtal decimaal (10), dan worden ze herkend en wordt het getal verwerkt als grondtal 2, 8 of 16. Bij elk ander invoergrondtal worden ze als gewone cijfers gelezen."
     }
   ],
   "ui": {
@@ -34,7 +34,7 @@
     "customInputBaseLabel": "Invoergrondtal (2–36)",
     "valueLabel": "Geheel getal",
     "valuePlaceholder": "bijv. 255, 0xFF, 0b1010_1010 of -1",
-    "prefixHint": "Voorvoegsels 0b, 0o, 0x, spaties en underscores (_) worden automatisch verwijderd.",
+    "prefixHint": "Spaties, underscores (_) en bij het grondtal passende voorvoegsels 0b, 0o, 0x (decimaal: alle drie) worden verwijderd.",
     "detectedBaseNote": "Voorvoegsel gedetecteerd: verwerkt als grondtal {base}.",
     "presetsLabel": "Snelkeuzes",
     "preset255": "255 (0xFF)",
@@ -75,6 +75,7 @@
     "errorEmpty": "Voer een geheel getal in om het tussen grondtallen om te zetten.",
     "errorInvalidBase": "Kies een geheel grondtal tussen 2 en 36.",
     "errorInvalidDigit": "Ongeldig cijfer voor het gekozen grondtal: {detail}.",
+    "invalidDigitDetail": "{digit} (grondtal {base})",
     "errorTooLong": "De invoer overschrijdt de maximale lengte van {max} tekens.",
     "errorTooLarge": "De absolute waarde overschrijdt de ondersteunde BigInt-limiet van {max} bits."
   }

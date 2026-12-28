@@ -8,7 +8,10 @@ import {
   convertSizeValue,
   DEFAULT_INPUT,
   evaluateAtViewport,
+  formatFieldError,
   formatPreferred,
+  invalidAttrs,
+  joinLabelledError,
   parseNumericField,
 } from '../src/apps/css-clamp-calculator/clamp.ts';
 
@@ -258,4 +261,44 @@ test('limit messages print a number the fields read back', () => {
       assert.deepEqual(parseNumericField(printed, field), { ok: true, value: 10000 }, `${file} ${key}`);
     }
   }
+});
+
+test('a scale field error is joined by the template of each locale', () => {
+  const dir = new URL('../src/apps/css-clamp-calculator/locales/', import.meta.url);
+  const ui = (id: string) => JSON.parse(fs.readFileSync(new URL(`${id}.json`, dir), 'utf8')).ui;
+  const join = (id: string) => formatFieldError(ui(id).fieldError, 'A (px)', 'B.');
+
+  assert.equal(join('en'), 'A (px): B.');
+  assert.equal(join('fr'), 'A (px)\u00a0: B.');
+  for (const id of ['ja', 'zh-hans', 'zh-hant']) assert.equal(join(id), 'A (px)：B.', id);
+  // Placeholder-like or "$" text in the inserted values is left as it is.
+  assert.equal(formatFieldError('{label}: {message}', '{message}', '$& B'), '{message}: $& B');
+
+  assert.equal(joinLabelledError('Min size:', 'Enter a value.'), 'Min size: Enter a value.');
+  assert.equal(
+    joinLabelledError(ui('ja').errFieldMinSize, ui('ja').errEmpty),
+    '最小サイズ：値を入力してください。',
+  );
+});
+
+test('only the rejected input is marked invalid and points at its message', () => {
+  assert.deepEqual(invalidAttrs(true, 'e1'), { 'aria-invalid': true, 'aria-describedby': 'e1' });
+  assert.deepEqual(invalidAttrs(false, 'e1'), {});
+
+  const app = fs.readFileSync(
+    new URL('../src/apps/css-clamp-calculator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  const fields = ['minSize', 'maxSize', 'minViewport', 'maxViewport', 'rootFontSize'];
+  for (const field of fields)
+    assert.ok(app.includes(`invalidAttrs(errorField === '${field}', errorId)`), field);
+  for (const key of [
+    'scaleBaseMinLabel',
+    'scaleBaseMaxLabel',
+    'scaleMinRatioLabel',
+    'scaleMaxRatioLabel',
+  ]) {
+    assert.ok(app.includes(`invalidAttrs(scaleErrorKey === '${key}', scaleErrorId)`), key);
+  }
+  assert.ok(app.includes('id={errorId}') && app.includes('id={scaleErrorId}'));
 });

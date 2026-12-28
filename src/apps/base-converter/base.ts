@@ -64,7 +64,7 @@ export type BaseConversionData = {
 
 export type BaseConversionResult =
   | { ok: true; data: BaseConversionData }
-  | { ok: false; error: BaseErrorCode; detail?: string };
+  | { ok: false; error: BaseErrorCode; detail?: string; base?: number };
 
 const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyz';
 
@@ -202,7 +202,8 @@ function parseMagnitude(digits: string, base: number): { ok: true; value: bigint
     const ch = digits[i];
     const d = charToDigit(ch);
     if (d < 0 || d >= base) {
-      return { ok: false, badChar: ch };
+      // Report the whole character, not half of a surrogate pair.
+      return { ok: false, badChar: String.fromCodePoint(digits.codePointAt(i)!) };
     }
     acc = acc * bigBase + BigInt(d);
     if (acc > MAX_MAGNITUDE) {
@@ -283,7 +284,8 @@ export function convertBase(
     return {
       ok: false,
       error: 'invalidDigit',
-      detail: `${parsed.badChar} (base ${effectiveBase})`,
+      detail: parsed.badChar,
+      base: effectiveBase,
     };
   }
 
@@ -332,4 +334,28 @@ export function convertBase(
 export function getAllowedDigits(base: number): string {
   if (!isValidBase(base)) return '';
   return DIGITS.slice(0, base).toUpperCase();
+}
+
+export function formatError(
+  ui: Record<string, string>,
+  failure: Extract<BaseConversionResult, { ok: false }>,
+): string {
+  const { error, detail, base } = failure;
+  switch (error) {
+    case 'empty':
+      return ui.errorEmpty;
+    case 'invalidBase':
+      return ui.errorInvalidBase;
+    case 'invalidDigit': {
+      // Replacer functions keep a typed "$" from being read as a replacement pattern.
+      const digit = ui.invalidDigitDetail
+        .replace('{base}', () => String(base))
+        .replace('{digit}', () => detail ?? '');
+      return ui.errorInvalidDigit.replace('{detail}', () => digit);
+    }
+    case 'tooLong':
+      return ui.errorTooLong.replace('{max}', detail ?? String(MAX_INPUT_LENGTH));
+    case 'tooLarge':
+      return ui.errorTooLarge.replace('{max}', detail ?? String(MAX_BITS));
+  }
 }

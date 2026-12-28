@@ -1,8 +1,8 @@
 {
   "name": "Trực quan hóa cubic-bezier CSS",
-  "title": "Công cụ trực quan hóa và tạo đường cong easing cubic-bezier CSS",
+  "title": "Tạo đường cong easing cubic-bezier CSS trực quan",
   "summary": "Kéo điểm điều khiển để uốn đường cong CSS, xem trước độ nảy vượt ngưỡng so với chuyển động đều và chép mã.",
-  "description": "Tạo và trực quan hóa hàm thời gian cubic-bezier(x1, y1, x2, y2) trong CSS. Kéo tay cầm P1, P2, thử hiệu ứng nảy vượt đích trên đường đua trực tiếp, đảo ngược đường cong và sao chép mã CSS.",
+  "description": "Tạo hàm cubic-bezier(x1, y1, x2, y2) cho CSS: kéo P1, P2, so độ vượt đích với chuyển động tuyến tính, đảo đường cong và chép mã.",
   "keywords": "css cubic-bezier easing đường cong chuyển động animation transition nảy overshoot trực quan",
   "steps": [
     "Chọn một mẫu có sẵn hoặc kéo hai điểm điều khiển P1, P2 (hoặc chỉnh bốn thanh trượt) để tạo dáng đường cong.",

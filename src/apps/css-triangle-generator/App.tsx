@@ -26,6 +26,7 @@ import {
   isCardinalDirection,
   isHorizontalCardinal,
   isVerticalCardinal,
+  previewName,
   validateHexColor,
   type Direction,
   type Shape,
@@ -548,7 +549,16 @@ export default function App({ ui, common }: AppProps) {
                   <span aria-hidden="true" style={tooltipArrowStyle} />
                 </div>
               ) : (
-                <div aria-hidden="true" style={triangleStyle} />
+                <div
+                  role="img"
+                  aria-label={previewName(
+                    ui.previewLabel,
+                    getDirectionLabel(input.direction, ui),
+                    result.value.boxWidth,
+                    result.value.boxHeight,
+                  )}
+                  style={triangleStyle}
+                />
               ))}
           </div>
         </div>

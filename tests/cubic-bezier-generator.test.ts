@@ -8,7 +8,9 @@ import {
   evaluateBezierY,
   formatBezierFunction,
   formatCssSnippets,
+  handleValueText,
   matchPreset,
+  nudgeHandle,
   reverseBezier,
   sampleCurve,
   validateBezier,
@@ -165,5 +167,36 @@ describe('cubic-bezier-generator pure logic', () => {
     const badDurHigh = formatCssSnippets(DEFAULT_POINTS, 2500);
     assert.equal(badDurHigh.ok, false);
     if (!badDurHigh.ok) assert.equal(badDurHigh.error, 'DURATION_OUT_OF_RANGE');
+  });
+
+  it('nudges one handle with arrow keys and stops at the bounds', () => {
+    const start = { x1: 0.25, y1: 0.1, x2: 0.25, y2: 1 };
+    assert.deepEqual(nudgeHandle(start, 'p1', { key: 'ArrowRight' }), { ...start, x1: 0.26 });
+    assert.deepEqual(nudgeHandle(start, 'p2', { key: 'ArrowDown', shiftKey: true }), {
+      ...start,
+      y2: 0.9,
+    });
+    const edge = { x1: 0, y1: -0.6, x2: 1, y2: 1.6 };
+    assert.deepEqual(nudgeHandle(edge, 'p1', { key: 'ArrowLeft' }), edge);
+    assert.deepEqual(nudgeHandle(edge, 'p2', { key: 'ArrowUp', shiftKey: true }), edge);
+  });
+
+  it('leaves other keys and browser shortcuts alone', () => {
+    for (const event of [
+      { key: 'Tab' },
+      { key: 'toString' },
+      { key: 'ArrowLeft', altKey: true },
+      { key: 'ArrowRight', ctrlKey: true },
+      { key: 'ArrowUp', metaKey: true },
+    ]) {
+      assert.equal(nudgeHandle(DEFAULT_POINTS, 'p1', event), null, JSON.stringify(event));
+    }
+  });
+
+  it('names both coordinates in the handle value text', () => {
+    assert.equal(
+      handleValueText(0.34, -0.5, 'x1 (time)', 'y1 (progress)'),
+      'x1 (time): 0.34, y1 (progress): -0.5',
+    );
   });
 });

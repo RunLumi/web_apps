@@ -2,7 +2,7 @@
   "name": "Calculateur clamp() CSS",
   "title": "Calculateur clamp() CSS : typographie et espaces fluides",
   "summary": "Créez des règles CSS clamp() fluides avec aperçu du viewport en direct, contrôle du zoom WCAG 1.4.4, courbe et tableau des points de rupture.",
-  "description": "Créez des règles clamp() en rem et vw pour font-size, padding, gap, margin ou width. Vérifiez le zoom WCAG 1.4.4 et testez n'importe quel viewport.",
+  "description": "Créez des règles clamp() en rem et vw pour font-size, padding, gap, margin ou width. Vérifiez le zoom WCAG 1.4.4 et testez différents viewports.",
   "keywords": "calculateur clamp css typographie fluide taille de police responsive rem vw viewport interpolation linéaire zoom wcag générateur échelle typographique",
   "steps": [
     "Choisissez une propriété CSS (ou la valeur seule), l'unité px ou rem, puis saisissez les tailles minimale et maximale et la plage de viewport.",
@@ -107,6 +107,7 @@
     "errFieldMaxSize": "Taille maximale :",
     "errFieldMinViewport": "Viewport minimal :",
     "errFieldMaxViewport": "Viewport maximal :",
-    "errFieldRootFontSize": "Taille de police racine :"
+    "errFieldRootFontSize": "Taille de police racine :",
+    "fieldError": "{label} : {message}"
   }
 }

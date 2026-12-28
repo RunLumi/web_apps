@@ -13,6 +13,8 @@ import {
   equilateralHeight,
   generateTriangle,
   getTooltipPosition,
+  previewName,
+  splitSelectorList,
   validateDimension,
   validateHexColor,
   validateOffset,
@@ -260,4 +262,27 @@ test('dimension/offset clamping and validation errors enforce bounds', () => {
 
   const badSelectorRes = generateTriangle({ ...createDefaultInput(), selector: '999!' });
   assert.deepEqual(badSelectorRes, { ok: false, error: 'invalid_selector' });
+});
+
+test('tooltip mode adds ::after to every selector of a list', () => {
+  const res = generateTriangle({
+    ...createDefaultInput(),
+    tooltip: true,
+    selector: '.tip, .hint[data-x="a,b"]',
+  });
+  if (!res.ok) assert.fail(res.error);
+  assert.ok(res.value.css.includes('\n.tip::after, .hint[data-x="a,b"]::after {\n'));
+  assert.deepEqual(splitSelectorList('.a'), ['.a']);
+});
+
+test('a selector list with an empty entry is rejected', () => {
+  for (const bad of ['.a,', '.a,,.b', '.a, ']) {
+    assert.deepEqual(validateSelector(bad), { ok: false, error: 'invalid_selector' }, bad);
+  }
+  assert.deepEqual(validateSelector('.a, .b'), { ok: true, value: '.a, .b' });
+});
+
+test('preview accessible name carries the direction and box size', () => {
+  assert.equal(previewName('Live preview', 'Top', 40, 24), 'Live preview: Top, 40 × 24 px');
+  assert.equal(previewName('Aperçu', 'Droite', 34.6, 40), 'Aperçu: Droite, 34.6 × 40 px');
 });

@@ -17,7 +17,7 @@
     },
     {
       "q": "Should I use the border trick or clip-path: polygon()?",
-      "a": "Use the border trick when you need maximum compatibility in older browsers or HTML email clients. Choose clip-path: polygon() for modern web UIs where you want gradients, background images, filter: drop-shadow() effects (applied to a parent element), or fluid percentage sizing."
+      "a": "Use the border trick when you need to support older browsers, since it relies only on basic CSS borders; for HTML email, test in your target clients, because support varies. Choose clip-path: polygon() for modern web UIs where you want gradients, background images, filter: drop-shadow() effects (applied to a parent element), or fluid percentage sizing."
     },
     {
       "q": "How do I position a CSS tooltip arrow with ::after?",

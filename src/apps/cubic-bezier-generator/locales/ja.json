@@ -1,0 +1,70 @@
+{
+  "name": "CSS cubic-bezier 可視化ツール",
+  "title": "CSS cubic-bezier ジェネレーター｜イージング曲線",
+  "summary": "制御点をドラッグしてCSSのイージング曲線を作り、オーバーシュートを等速の動きと見比べて、コードをコピーできます。",
+  "description": "CSSのcubic-bezier(x1, y1, x2, y2)を作成。P1とP2をドラッグし、オーバーシュートを等速の動きと比較。曲線の反転とCSSのコピーもできます。",
+  "keywords": "css cubic-bezier ジェネレーター イージング ベジェ曲線 animation transition タイミング関数 オーバーシュート",
+  "steps": [
+    "プリセットを選ぶか、P1とP2のハンドルをドラッグして（または4本のスライダーを操作して）イージング曲線の形を整えます。",
+    "トランジションの継続時間を150～2000 msで設定し、「再生」を押して自分の曲線と等速の動きを並べて比べます。",
+    "「曲線を反転」を押すとタイミングが数学的に反転します。続いてタイミング関数のみ、またはtransition全体のCSSをコピーします。"
+  ],
+  "example": "Ease Out Back は cubic-bezier(0.34, 1.56, 0.64, 1) です。時間の半分（x = 0.5）でyは1.0874に達し、最大1.098（目標を9.8%超える）まで行き過ぎてから1に落ち着きます。反転すると cubic-bezier(0.36, 0, 0.66, -0.56) になります。",
+  "faqs": [
+    {
+      "q": "x1とx2は0～1に限られるのに、y1とy2は行き過ぎられるのはなぜですか。",
+      "a": "CSS Easing Functionsでは、横軸のxは正規化した経過時間を表すため、時間は戻らず前に進む必要があります。縦軸のyは出力の進み具合を表すので、1より大きい値や0より小さい値を使うと、行き過ぎや予備動作のような自然な効果になります。"
+    },
+    {
+      "q": "CSSのcubic-bezier曲線とばね（スプリング）の物理演算はどう違いますか。",
+      "a": "cubic-bezier曲線は常に決まった時間で動き、制御点は最大2つなので、一般的なUIトランジションでは軽快で予測しやすい方式です。ばねの物理演算は剛性、減衰、質量を模擬するため、時間が固定されず自然に収束し、途中で中断してもなめらかに反応します。"
+    },
+    {
+      "q": "イージング曲線を使う場合も prefers-reduced-motion に対応すべきですか。",
+      "a": "はい。行き過ぎる動きや長い移動は、動きに敏感な人に不快感を与えることがあります。派手なアニメーションは @media (prefers-reduced-motion: no-preference) ブロックで囲むか、動きを減らす設定のときは時間を短くして控えめな不透明度のフェードに切り替えてください。"
+    }
+  ],
+  "ui": {
+    "graphLabel": "cubic-bezierイージング曲線の操作グラフ",
+    "p1HandleLabel": "制御点P1のハンドル",
+    "p2HandleLabel": "制御点P2のハンドル",
+    "axisTime": "時間 (x)",
+    "presetsLabel": "プリセット",
+    "presetEase": "ease",
+    "presetEaseIn": "ease-in",
+    "presetEaseOut": "ease-out",
+    "presetEaseInOut": "ease-in-out",
+    "presetLinear": "linear",
+    "presetEaseOutBack": "Ease Out Back",
+    "presetSnappyUi": "キビキビUI",
+    "presetSmoothDecel": "なめらか減速",
+    "presetMaterialStandard": "Material標準",
+    "x1Label": "x1（時間）",
+    "y1Label": "y1（進み具合）",
+    "x2Label": "x2（時間）",
+    "y2Label": "y2（進み具合）",
+    "durationLabel": "継続時間",
+    "msUnit": "ms",
+    "reverseBtn": "曲線を反転",
+    "previewLabel": "動きのプレビュー",
+    "customTrack": "作成した曲線",
+    "linearTrack": "等速の基準",
+    "playBtn": "再生",
+    "replayBtn": "もう一度再生",
+    "statusLabel": "曲線の特性",
+    "statusStandard": "標準",
+    "statusOvershoot": "オーバーシュート",
+    "minYLabel": "Y最小値",
+    "maxYLabel": "Y最大値",
+    "keywordLabel": "一致するプリセット",
+    "keywordNone": "カスタム",
+    "timingLabel": "タイミング関数",
+    "transitionLabel": "transition全体",
+    "copyTiming": "タイミング関数をコピー",
+    "copyTransition": "transitionをコピー",
+    "errInvalidNumber": "有効な有限の数値を入力してください。",
+    "errXOutOfRange": "X座標は0～1の範囲にしてください。",
+    "errYOutOfRange": "Y座標は-0.6～1.6の範囲にしてください。",
+    "errDurationOutOfRange": "継続時間は150～2000 msの範囲にしてください。"
+  }
+}

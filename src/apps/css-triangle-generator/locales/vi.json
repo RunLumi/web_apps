@@ -17,7 +17,7 @@
     },
     {
       "q": "Nên chọn kỹ thuật border hay clip-path: polygon()?",
-      "a": "Hãy dùng mẹo border khi cần độ tương thích tối đa với trình duyệt cũ hoặc email HTML. Chọn clip-path: polygon() cho giao diện web hiện đại khi bạn muốn dùng màu chuyển sắc, ảnh nền, đổ bóng bằng filter: drop-shadow() (đặt trên phần tử cha) hoặc co giãn linh hoạt theo phần trăm."
+      "a": "Hãy dùng mẹo border khi cần hỗ trợ trình duyệt cũ, vì cách này chỉ dùng đường viền CSS cơ bản; với email HTML, hãy thử trên các ứng dụng thư bạn nhắm tới vì mức hỗ trợ khác nhau. Chọn clip-path: polygon() cho giao diện web hiện đại khi bạn muốn dùng màu chuyển sắc, ảnh nền, đổ bóng bằng filter: drop-shadow() (đặt trên phần tử cha) hoặc co giãn linh hoạt theo phần trăm."
     },
     {
       "q": "Căn vị trí mũi tên tooltip bằng ::after thế nào cho khít?",

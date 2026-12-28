@@ -17,7 +17,7 @@
     },
     {
       "q": "¿Es mejor usar el truco del borde o clip-path: polygon()?",
-      "a": "Usa el truco del borde cuando necesites la máxima compatibilidad con navegadores antiguos o clientes de correo HTML. Elige clip-path: polygon() en interfaces modernas si quieres degradados, imágenes de fondo, sombras con filter: drop-shadow() (aplicado a un elemento padre) o tamaños fluidos en porcentaje."
+      "a": "Usa el truco del borde cuando necesites dar soporte a navegadores antiguos, ya que solo usa bordes CSS básicos; en correo HTML, pruébalo en los clientes de destino, porque la compatibilidad varía. Elige clip-path: polygon() en interfaces modernas si quieres degradados, imágenes de fondo, sombras con filter: drop-shadow() (aplicado a un elemento padre) o tamaños fluidos en porcentaje."
     },
     {
       "q": "¿Cómo coloco la flecha de un tooltip CSS con ::after?",

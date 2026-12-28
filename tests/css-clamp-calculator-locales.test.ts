@@ -2,7 +2,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'pt-br', 'pt-pt', 'fr', 'de', 'it', 'ja'] as const;
+const LANGS = [
+  'en',
+  'vi',
+  'es-419',
+  'es-es',
+  'pt-br',
+  'pt-pt',
+  'fr',
+  'de',
+  'it',
+  'ja',
+  'nl',
+  'ko',
+  'zh-hans',
+  'zh-hant',
+] as const;
 const dir = new URL('../src/apps/css-clamp-calculator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -36,9 +51,11 @@ const SHARED_TOKENS = new Set([
   'CSS clamp()',
   'Viewport',
   'Token',
+  // The punctuation template that joins a field label and its error message.
+  '{label}: {message}',
 ]);
 const CLAIMS =
-  /100\s?%|offline|upload|zero|network|server|cookie|storage|stored|saved|ngoại tuyến|sin conexión|オフライン/i;
+  /100\s?%|offline|upload|zero|network|server|cookie|storage|stored|saved|ngoại tuyến|sin conexión|オフライン|오프라인|서버|쿠키|离线|離線|服务器|伺服器/i;
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {
   const source = leaves(packs.get('en'));

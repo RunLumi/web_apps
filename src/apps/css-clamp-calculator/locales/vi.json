@@ -107,6 +107,7 @@
     "errFieldMaxSize": "Kích thước cuối:",
     "errFieldMinViewport": "Viewport đầu:",
     "errFieldMaxViewport": "Viewport cuối:",
-    "errFieldRootFontSize": "Cỡ chữ gốc:"
+    "errFieldRootFontSize": "Cỡ chữ gốc:",
+    "fieldError": "{label}: {message}"
   }
 }
