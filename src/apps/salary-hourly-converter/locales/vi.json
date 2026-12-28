@@ -1,8 +1,8 @@
 {
   "name": "Quy đổi lương giờ sang lương năm",
-  "title": "Công cụ quy đổi lương giờ sang lương năm (tính cả PTO & ngày nghỉ)",
+  "title": "Quy đổi lương giờ sang lương năm (tính PTO & ngày nghỉ)",
   "summary": "Quy đổi hai chiều giữa lương theo giờ, ngày, tuần, 2 tuần, nửa tháng, tháng và năm; tính rõ ảnh hưởng của ngày nghỉ không lương, phép năm có lương và ngày lễ.",
-  "description": "Công cụ quy đổi lương giờ sang lương năm miễn phí chạy ngay trên trình duyệt. Hỗ trợ cả 7 kỳ trả lương, trừ ngày nghỉ không lương, tính đơn giá thực nhận trên mỗi giờ làm việc thực tế, so sánh với chuẩn 52 tuần và xuất CSV.",
+  "description": "Quy đổi lương giờ và lương năm hai chiều, miễn phí, 7 kỳ, ngay trên trình duyệt. Trừ nghỉ không lương, lương mỗi giờ làm thực, so 52 tuần, xuất CSV.",
   "keywords": "quy doi luong gio sang luong nam tinh luong pto ngay phep co luong nghi khong luong don gia gio thuc te 2 tuan nua thang",
   "steps": [
     "Nhập mức thu nhập, chọn kỳ lương gốc (theo giờ, ngày, tuần, 2 tuần, nửa tháng, tháng hoặc năm), rồi điều chỉnh số giờ/tuần, số ngày/tuần và số tuần/năm.",

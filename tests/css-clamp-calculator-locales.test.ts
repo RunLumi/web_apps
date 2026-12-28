@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'pt-br', 'pt-pt', 'fr', 'de', 'it', 'ja'] as const;
 const dir = new URL('../src/apps/css-clamp-calculator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs

@@ -1,11 +1,11 @@
 {
   "name": "CSS triangle generator",
-  "title": "CSS triangle and tooltip arrow generator (border & clip-path)",
+  "title": "CSS triangle & tooltip arrow generator (border, clip-path)",
   "summary": "Build crisp 8-direction CSS triangles and tooltip arrows using the classic border trick or modern clip-path.",
-  "description": "Generate pure CSS triangles and ready-to-paste tooltip ::after arrows in all 8 directions. Switch between the zero-box border trick and clip-path polygon, pick equilateral, isosceles, or scalene geometry, customize hex color and dimensions, preview live, and copy or download clean CSS.",
+  "description": "Make CSS triangles and tooltip ::after arrows in 8 directions with the border trick or clip-path. Set shape, size and hex color, then copy or download CSS.",
   "keywords": "css triangle generator tooltip arrow css border trick clip-path polygon 8 directions speech bubble tail",
   "steps": [
-    "Click one of the 8 compass arrows to aim your triangle or corner notch, then pick Border trick or clip-path.",
+    "Click one of the 8 compass arrows to aim your triangle at a side or a corner, then pick Border trick or clip-path.",
     "Choose Isosceles, Equilateral, or Scalene geometry, drag the size sliders, and set a hex fill color.",
     "Toggle Tooltip ::after mode if you need a speech-bubble arrow, then copy the CSS rule or download the .css file."
   ],
@@ -17,7 +17,7 @@
     },
     {
       "q": "Should I use the border trick or clip-path: polygon()?",
-      "a": "Use the border trick when you need maximum compatibility in older browsers or HTML email clients. Choose clip-path: polygon() for modern web UIs where you want gradients, background images, outlines, clean filter: drop-shadow() effects, or fluid percentage sizing."
+      "a": "Use the border trick when you need maximum compatibility in older browsers or HTML email clients. Choose clip-path: polygon() for modern web UIs where you want gradients, background images, filter: drop-shadow() effects (applied to a parent element), or fluid percentage sizing."
     },
     {
       "q": "How do I position a CSS tooltip arrow with ::after?",

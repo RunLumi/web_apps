@@ -1,15 +1,15 @@
 {
   "name": "Conversor de salario por hora a anual",
-  "title": "Calculadora de salario por hora a anual con vacaciones y festivos",
+  "title": "Calcular salario por hora a anual con vacaciones y festivos",
   "summary": "Convierte tu sueldo entre pago por hora, diario, semanal, cada dos semanas, quincenal, mensual y anual, teniendo en cuenta los días libres sin sueldo, las vacaciones retribuidas y los festivos pagados.",
-  "description": "Conversor gratuito y sin conexión de salario por hora a salario anual, con conversión en ambos sentidos entre 7 periodos de pago. Ajusta las vacaciones y festivos no pagados, consulta tu precio efectivo por hora realmente trabajada, compáralo con un año de 52 semanas y exporta en CSV.",
+  "description": "Conversor gratis de salario por hora a anual y al revés, 7 periodos. Ajusta días sin sueldo, ve tu precio por hora trabajada, compara 52 semanas; CSV.",
   "keywords": "calculadora salario por hora a anual convertir sueldo bruto anual a precio hora calcular sueldo mensual quincenal vacaciones pagadas festivos días sin sueldo precio hora efectivo nómina",
   "steps": [
     "Introduce el importe de tu sueldo, elige el periodo de pago de origen (por hora, diario, semanal, cada dos semanas, quincenal, mensual o anual) y ajusta las horas por semana, los días por semana y las semanas por año.",
     "Añade los días de vacaciones o festivos sin sueldo (que reducen el salario bruto anual) y los días de vacaciones retribuidas o festivos pagados (que se cobran igual, pero reducen las horas realmente trabajadas).",
     "Revisa la tabla de conversión de 7 periodos, el precio efectivo por hora trabajada, la comparación con 52 semanas cuando indiques días libres sin sueldo y la barra de distribución del tiempo; después copia o descarga el CSV."
   ],
-  "example": "Con $50,00 por hora, trabajando 40 horas por semana, 5 días por semana y 52 semanas al año, con 0 días libres sin sueldo: el salario bruto anual es de $104.000,00, el mensual de $8.666,67, el quincenal de $4.333,33, el de cada dos semanas de $4.000,00, el semanal de $2.000,00 y el diario de $400,00, sobre 2.080 horas pagadas. Con 15 días de vacaciones retribuidas y 10 festivos pagados (25 días pagados = 200 horas libres), en realidad trabajas 235 días (1.880 horas), lo que sube tu precio efectivo por hora a $55,32 (+10,6 %). Si en cambio tomas 10 días de vacaciones sin sueldo, las horas pagadas bajan a 2.000 y el salario anual a $100.000,00 ($8.333,33 al mes), es decir, $4.000,00 (-3,8 %) menos que un año de 52 semanas sin ajustes.",
+  "example": "Con $50,00 por hora, trabajando 40 horas por semana, 5 días por semana y 52 semanas al año, con 0 días libres sin sueldo: el salario bruto anual es de $104.000,00, el mensual de $8666,67, el quincenal de $4333,33, el de cada dos semanas de $4000,00, el semanal de $2000,00 y el diario de $400,00, sobre 2080 horas pagadas. Con 15 días de vacaciones retribuidas y 10 festivos pagados (25 días pagados = 200 horas libres), en realidad trabajas 235 días (1880 horas), lo que sube tu precio efectivo por hora a $55,32 (+10,6 %). Si en cambio tomas 10 días de vacaciones sin sueldo, las horas pagadas bajan a 2000 y el salario anual a $100.000,00 ($8333,33 al mes), es decir, $4000,00 (-3,8 %) menos que un año de 52 semanas sin ajustes.",
   "faqs": [
     {
       "q": "¿Qué diferencia hay entre los días libres sin sueldo y las vacaciones retribuidas?",
@@ -17,11 +17,11 @@
     },
     {
       "q": "¿Cómo se calcula el precio efectivo por hora?",
-      "a": "El precio efectivo por hora es el salario bruto anual dividido entre las horas realmente trabajadas (las horas pagadas menos las horas de vacaciones retribuidas y de festivos pagados). Con un salario de $104.000, 2.080 horas pagadas y 25 días libres pagados (200 horas), las horas trabajadas bajan a 1.880, así que $104.000 ÷ 1.880 = $55,32 por hora."
+      "a": "El precio efectivo por hora es el salario bruto anual dividido entre las horas realmente trabajadas (las horas pagadas menos las horas de vacaciones retribuidas y de festivos pagados). Con un salario de $104.000, 2080 horas pagadas y 25 días libres pagados (200 horas), las horas trabajadas bajan a 1880, así que $104.000 ÷ 1880 = $55,32 por hora."
     },
     {
       "q": "¿En qué se diferencian el pago cada dos semanas y el quincenal?",
-      "a": "El pago cada dos semanas supone 26 nóminas al año ($4.000,00 con un salario de $104.000), por lo que dos meses al año tienen tres días de cobro. El pago quincenal se hace dos veces al mes, con 24 nóminas al año ($4.333,33 con un salario de $104.000)."
+      "a": "El pago cada dos semanas supone 26 nóminas al año ($4000,00 con un salario de $104.000), por lo que dos meses al año tienen tres días de cobro. El pago quincenal se hace dos veces al mes, con 24 nóminas al año ($4333,33 con un salario de $104.000)."
     }
   ],
   "ui": {

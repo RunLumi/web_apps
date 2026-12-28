@@ -1,0 +1,81 @@
+{
+  "name": "Convertisseur de base numérique",
+  "title": "Convertisseur de base : binaire, octal, décimal, hexa",
+  "summary": "Convertissez des entiers jusqu’à 512 bits entre binaire, octal, décimal, hexadécimal et bases personnalisées (2–36), avec calcul BigInt exact et complément à deux.",
+  "description": "Convertissez des entiers jusqu’à 512 bits en binaire, octal, décimal, hexa ou base 2–36 : calcul BigInt exact, complément à deux et aperçu ASCII.",
+  "keywords": "convertisseur de base numérique binaire octal décimal hexadécimal changement de base conversion décimal en binaire complément à deux bigint 8 bits 16 bits 32 bits 64 bits ascii",
+  "steps": [
+    "Choisissez la base d’entrée (binaire, octal, décimal, hexadécimal ou une base personnalisée de 2 à 36) et saisissez votre entier. Les préfixes tels que 0x, 0b ou 0o et les séparateurs comme les espaces ou les tirets bas sont retirés automatiquement.",
+    "Au besoin, activez ou désactivez le groupement des chiffres et les majuscules ou minuscules, ou ajoutez une base de sortie personnalisée entre 2 et 36.",
+    "Lisez les conversions BigInt exactes dans toutes les bases, examinez les motifs de bits en complément à deux signé sur 8, 16, 32 et 64 bits et l’aperçu des caractères ASCII imprimables, puis copiez le résultat de chaque base en un clic."
+  ],
+  "example": "La conversion du nombre décimal 255 donne 11111111 en binaire (groupé en 1111 1111), 377 en octal et FF en hexadécimal. En complément à deux sur 8 bits, ces mêmes bits représentent 255 en octet non signé ou -1 en entier signé (0xFF).",
+  "faqs": [
+    {
+      "q": "Pourquoi ce convertisseur évite-t-il les erreurs d’arrondi en virgule flottante sur les très grands entiers ?",
+      "a": "Les nombres JavaScript ordinaires perdent leur précision entière au-delà de 2^53 - 1 (9,007,199,254,740,991). Cet outil emploie une arithmétique BigInt exacte jusqu’à 512 bits : les entiers de 64, 128, 256 et 512 bits sont convertis sans qu’un seul bit soit arrondi."
+    },
+    {
+      "q": "Comment le complément à deux représente-t-il les nombres négatifs ?",
+      "a": "Pour une largeur fixe de N bits, le bit de poids fort sert de bit de signe avec un poids de -2^(N-1). Par exemple, en complément à deux sur 8 bits, -1 s’écrit 11111111 (0xFF), exactement le même motif de bits que 255 non signé."
+    },
+    {
+      "q": "Puis-je coller des valeurs préfixées comme 0xFF ou avec des tirets bas comme 0b1010_1010 ?",
+      "a": "Oui. Les espaces et les tirets bas utilisés comme séparateurs sont ignorés automatiquement. Les préfixes 0b, 0o et 0x sont retirés pour la base correspondante et, collés dans le champ décimal, ils sont détectés et lus en base 2, 8 ou 16."
+    }
+  ],
+  "ui": {
+    "inputBaseLabel": "Base d’entrée",
+    "baseBinary": "Binaire (base 2)",
+    "baseOctal": "Octal (base 8)",
+    "baseDecimal": "Décimal (base 10)",
+    "baseHex": "Hexadécimal (base 16)",
+    "baseCustom": "Personnalisée (2–36)",
+    "customInputBaseLabel": "Base d’entrée (2–36)",
+    "valueLabel": "Valeur entière",
+    "valuePlaceholder": "p. ex. 255, 0xFF, 0b1010_1010 ou -1",
+    "prefixHint": "Les préfixes 0b, 0o, 0x, les espaces et les tirets bas (_) sont retirés automatiquement.",
+    "detectedBaseNote": "Préfixe détecté : lecture en base {base}.",
+    "presetsLabel": "Exemples rapides",
+    "preset255": "255 (soit 0xFF)",
+    "preset42": "42 (soit 0x2A)",
+    "preset65535": "65535 (maximum sur 16 bits)",
+    "presetInt32Max": "2147483647 (maximum INT32)",
+    "presetNegOne": "-1 (signé)",
+    "optionsHeading": "Options d’affichage",
+    "groupToggle": "Grouper les chiffres (quartets de 4 bits, hexa par 4, virgules en décimal)",
+    "uppercaseToggle": "Lettres majuscules (A–F, A–Z)",
+    "showCustomToggle": "Afficher une base de sortie personnalisée",
+    "customOutputBaseLabel": "Base de sortie personnalisée (2–36)",
+    "resultHeading": "Valeurs converties",
+    "bitLengthLabel": "Largeur de la valeur absolue",
+    "bitsUnit": "bits",
+    "colBase": "Système",
+    "colValue": "Valeur",
+    "colAction": "Copie",
+    "rowBinary": "Binaire (base 2)",
+    "rowOctal": "Octal (base 8)",
+    "rowDecimal": "Décimal (base 10)",
+    "rowHex": "Hexadécimal (base 16)",
+    "rowCustom": "En base {base}",
+    "twosHeading": "Signé / complément à deux",
+    "twosNote": "Les motifs de bits à largeur fixe lisent les mêmes bits comme un nombre non signé ou en complément à deux signé.",
+    "colWidth": "Largeur",
+    "colUnsigned": "Non signé",
+    "colSigned": "Signé",
+    "colBits": "Motif de bits",
+    "colHex": "Hexa",
+    "widthLabel": "{bits} bits",
+    "overflowLabel": "Hors limites",
+    "asciiHeading": "Aperçu ASCII / UTF-8",
+    "asciiCharLabel": "Caractère",
+    "asciiSpaceLabel": "Espace",
+    "asciiCodeLabel": "Point de code / UTF-8",
+    "asciiOutOfRange": "Hors de la plage ASCII imprimable (32–126).",
+    "errorEmpty": "Saisissez un entier à convertir d’une base à l’autre.",
+    "errorInvalidBase": "Choisissez une base entière entre 2 et 36.",
+    "errorInvalidDigit": "Chiffre non valide pour la base choisie : {detail}.",
+    "errorTooLong": "La saisie dépasse la longueur maximale de {max} caractères.",
+    "errorTooLarge": "La valeur dépasse la limite BigInt prise en charge de {max} bits."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "CSS-Dreieck-Generator",
+  "title": "CSS-Dreieck-Generator: Tooltip-Pfeile mit clip-path",
+  "summary": "Erzeuge scharfe CSS-Dreiecke und Tooltip-Pfeile in 8 Richtungen, mit dem klassischen Border-Trick oder modernem clip-path.",
+  "description": "CSS-Dreiecke und Tooltip-Pfeile (::after) in 8 Richtungen per Border-Trick oder clip-path. Form, Größe, Hex-Farbe wählen, CSS kopieren, herunterladen.",
+  "keywords": "css dreieck generator tooltip pfeil css border trick clip-path polygon 8 richtungen sprechblase",
+  "steps": [
+    "Klicke auf einen der 8 Kompasspfeile, um das Dreieck zu einer Seite oder Ecke auszurichten, und wähle dann Border-Trick oder clip-path.",
+    "Wähle Gleichschenklig, Gleichseitig oder Ungleichseitig, stelle die Größe mit den Schiebereglern ein und lege eine Hex-Füllfarbe fest.",
+    "Aktiviere die ::after-Regel für Tooltips, wenn du einen Sprechblasenpfeil brauchst, und kopiere dann die CSS-Regel oder lade die .css-Datei herunter."
+  ],
+  "example": "Ein nach oben zeigendes gleichschenkliges Dreieck mit 40 × 24 px und der Farbe #2563eb ergibt width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; — die 40 px breite Basis wird in zwei transparente Seitenrahmen zu je 20 px geteilt, während der 24 px starke untere Rahmen die sichtbare blaue Spitze bildet.",
+  "faqs": [
+    {
+      "q": "Wie zeichnet der klassische CSS-Border-Trick ein Dreieck?",
+      "a": "Hat ein Element width: 0 und height: 0, treffen seine vier Rahmen an schrägen Nähten in einer Inhaltsbox ohne Ausdehnung aufeinander. Gibst du einem Rahmen eine deckende Farbe und machst die benachbarten transparent, verschwinden drei Keile und es bleibt ein scharfes Dreieck, dessen Basis und Höhe direkt über border-width gesteuert werden."
+    },
+    {
+      "q": "Sollte ich den Border-Trick oder clip-path: polygon() verwenden?",
+      "a": "Nimm den Border-Trick, wenn du maximale Kompatibilität mit älteren Browsern oder HTML-E-Mail-Programmen brauchst. Wähle clip-path: polygon() für moderne Weboberflächen, wenn du Verläufe, Hintergrundbilder, filter: drop-shadow() (auf ein Elternelement angewendet) oder flexible Prozentgrößen möchtest."
+    },
+    {
+      "q": "Wie positioniere ich einen CSS-Tooltip-Pfeil mit ::after?",
+      "a": "Gib der Tooltip-Box position: relative und setze bei .tooltip::after content: \"\" sowie position: absolute. Für einen oberen Pfeil verwendest du bottom: 100%; left: 50%; transform: translateX(-50%); damit die flache Basis bündig an der Oberkante sitzt und horizontal zentriert bleibt."
+    }
+  ],
+  "ui": {
+    "directionLabel": "Richtung",
+    "dirTop": "Oben",
+    "dirTopRight": "Oben rechts",
+    "dirRight": "Rechts",
+    "dirBottomRight": "Unten rechts",
+    "dirBottom": "Unten",
+    "dirBottomLeft": "Unten links",
+    "dirLeft": "Links",
+    "dirTopLeft": "Oben links",
+    "techniqueLabel": "CSS-Technik",
+    "techniqueBorder": "Border-Trick",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "Dreieckstyp",
+    "shapeIsosceles": "Gleichschenklig",
+    "shapeEquilateral": "Gleichseitig",
+    "shapeScalene": "Ungleichseitig",
+    "dimensionsLabel": "Abmessungen",
+    "sideLength": "Seitenlänge",
+    "width": "Breite",
+    "height": "Höhe",
+    "offsetLeft": "Versatz links",
+    "offsetRight": "Versatz rechts",
+    "offsetTop": "Versatz oben",
+    "offsetBottom": "Versatz unten",
+    "computedHeight": "Berechnete Höhe",
+    "computedTotalWidth": "Gesamtbreite",
+    "computedTotalHeight": "Gesamthöhe",
+    "equilateralCornerNote": "Eckdreiecke haben gleich lange Katheten (rechtwinkliges 45-45-90-Dreieck).",
+    "colorLabel": "Füllfarbe",
+    "colorPickerLabel": "Farbwähler",
+    "hexLabel": "Hex-Farbe",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "::after-Regel für den Tooltip-Pfeil einschließen",
+    "selectorLabel": "CSS-Selektor",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "Live-Vorschau",
+    "tooltipSampleText": "Hilfreicher Tooltip",
+    "boxSizeMeta": "Boxgröße",
+    "outputLabel": "Erzeugtes CSS",
+    "copyCss": "CSS kopieren",
+    "errorHex": "Gib eine gültige 3- oder 6-stellige Hex-Farbe ein, etwa #2563eb oder #fff.",
+    "errorDimension": "Die Größe muss zwischen 4 px und 400 px liegen.",
+    "errorOffset": "Versätze müssen zwischen 0 und 400 px liegen und zusammen mindestens 4 px ergeben.",
+    "errorSelector": "Gib einen gültigen CSS-Selektor ein, etwa .triangle oder .tooltip."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "CSS三角形ジェネレーター",
+  "title": "CSS三角形ジェネレーター｜吹き出し・ツールチップの矢印作成",
+  "summary": "定番のborderテクニックやclip-pathで、8方向のくっきりしたCSS三角形とツールチップの矢印を作成できます。",
+  "description": "CSSの三角形やツールチップの矢印（::after）を8方向で作成。borderかclip-pathを選び、形・サイズ・色コードを指定して、CSSをコピーまたはダウンロードできます。",
+  "keywords": "css 三角形 ジェネレーター 吹き出し 矢印 ツールチップ border clip-path polygon 8方向",
+  "steps": [
+    "8方向の矢印ボタンから三角形を向ける辺または角を選び、「borderテクニック」か「clip-path」を指定します。",
+    "二等辺三角形・正三角形・不等辺三角形から形を選び、スライダーでサイズを調整して、塗りつぶし色を16進数で指定します。",
+    "吹き出しの矢印が必要な場合はツールチップの::afterルールを有効にし、CSSをコピーするか.cssファイルをダウンロードします。"
+  ],
+  "example": "幅40 × 高さ24 px、色#2563ebの上向き二等辺三角形では、width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; が出力されます。40 pxの底辺は左右20 pxずつの透明なborderに分かれ、24 pxの下borderが青い頂点として表示されます。",
+  "faqs": [
+    {
+      "q": "CSSのborderテクニックはどうやって三角形を描くのですか？",
+      "a": "要素をwidth: 0、height: 0にすると、大きさのないコンテンツ領域で4辺のborderが斜めの境目で接します。1辺だけに色を付け、隣り合うborderを透明にすると3つのくさび形が隠れ、くっきりした三角形が1つ残ります。底辺と高さはborder-widthで直接調整できます。"
+    },
+    {
+      "q": "borderテクニックとclip-path: polygon()はどちらを使うべきですか？",
+      "a": "古いブラウザーやHTMLメールソフトとの互換性を最優先するならborderテクニックが適しています。グラデーション、背景画像、filter: drop-shadow()（親要素に指定）、パーセント指定の可変サイズを使いたい最近のWeb UIには、clip-path: polygon()を選びましょう。"
+    },
+    {
+      "q": "::afterでツールチップの矢印を配置するにはどうすればよいですか？",
+      "a": "ツールチップ本体にposition: relativeを指定し、.tooltip::afterにcontent: \"\"とposition: absoluteを指定します。上側の矢印なら、bottom: 100%; left: 50%; transform: translateX(-50%); とすると、矢印の底辺が上端にぴったり付き、左右中央に配置されます。"
+    }
+  ],
+  "ui": {
+    "directionLabel": "向き",
+    "dirTop": "上",
+    "dirTopRight": "右上",
+    "dirRight": "右",
+    "dirBottomRight": "右下",
+    "dirBottom": "下",
+    "dirBottomLeft": "左下",
+    "dirLeft": "左",
+    "dirTopLeft": "左上",
+    "techniqueLabel": "CSSの方式",
+    "techniqueBorder": "borderテクニック",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "三角形の種類",
+    "shapeIsosceles": "二等辺三角形",
+    "shapeEquilateral": "正三角形",
+    "shapeScalene": "不等辺三角形",
+    "dimensionsLabel": "寸法",
+    "sideLength": "辺の長さ",
+    "width": "幅",
+    "height": "高さ",
+    "offsetLeft": "左側の幅",
+    "offsetRight": "右側の幅",
+    "offsetTop": "上側の高さ",
+    "offsetBottom": "下側の高さ",
+    "computedHeight": "計算された高さ",
+    "computedTotalWidth": "全体の幅",
+    "computedTotalHeight": "全体の高さ",
+    "equilateralCornerNote": "角の三角形は2辺の長さが等しい直角二等辺三角形（45-45-90）になります。",
+    "colorLabel": "塗りつぶし色",
+    "colorPickerLabel": "カラーピッカー",
+    "hexLabel": "16進カラーコード",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "ツールチップの矢印用::afterルールを含める",
+    "selectorLabel": "CSSセレクター",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "ライブプレビュー",
+    "tooltipSampleText": "ツールチップの例",
+    "boxSizeMeta": "ボックスサイズ",
+    "outputLabel": "生成されたCSS",
+    "copyCss": "CSSをコピー",
+    "errorHex": "#2563ebや#fffのように、3桁または6桁の正しい16進カラーコードを入力してください。",
+    "errorDimension": "サイズは4 px～400 pxの範囲で指定してください。",
+    "errorOffset": "左右の幅と上下の高さは0～400 pxとし、それぞれの組の合計を4 px以上にしてください。",
+    "errorSelector": ".triangleや.tooltipのような正しいCSSセレクターを入力してください。"
+  }
+}

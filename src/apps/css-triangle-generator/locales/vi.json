@@ -1,11 +1,11 @@
 {
   "name": "Tạo tam giác CSS",
-  "title": "Công cụ tạo tam giác và mũi tên tooltip CSS (border & clip-path)",
+  "title": "Tạo tam giác CSS và mũi tên tooltip (border, clip-path)",
   "summary": "Tạo tam giác CSS 8 hướng và mũi tên tooltip sắc nét bằng mẹo border kinh điển hoặc clip-path hiện đại.",
-  "description": "Sinh mã CSS tạo hình tam giác và mũi tên ::after cho tooltip theo đủ 8 hướng. Dễ dàng chuyển giữa kỹ thuật border không kích thước và clip-path polygon, chọn tam giác cân, đều hoặc thường, tùy chỉnh màu hex, kích thước, xem trước trực tiếp và sao chép hoặc tải tệp .css.",
+  "description": "Tạo tam giác CSS và mũi tên tooltip ::after theo 8 hướng bằng mẹo border hoặc clip-path. Chọn dạng, kích thước, màu hex rồi chép hoặc tải tệp CSS.",
   "keywords": "tao tam giac css mui ten tooltip border hack clip-path polygon 8 huong khung hoi thoai",
   "steps": [
-    "Bấm chọn một trong 8 hướng trên la bàn mũi tên, sau đó chọn kỹ thuật Mẹo border hoặc clip-path.",
+    "Bấm một trong 8 mũi tên la bàn để hướng tam giác về một cạnh hoặc một góc, rồi chọn kỹ thuật Mẹo border hoặc clip-path.",
     "Chọn loại tam giác (Cân, Đều hoặc Thường), kéo thanh trượt kích thước và nhập mã màu hex.",
     "Bật chế độ mũi tên Tooltip ::after nếu cần gắn vào hộp chú thích, rồi sao chép mã CSS hoặc tải tệp .css."
   ],
@@ -17,7 +17,7 @@
     },
     {
       "q": "Nên chọn kỹ thuật border hay clip-path: polygon()?",
-      "a": "Hãy dùng mẹo border khi cần độ tương thích tối đa với trình duyệt cũ hoặc email HTML. Chọn clip-path: polygon() cho giao diện web hiện đại khi bạn muốn dùng màu chuyển sắc, ảnh nền, đổ bóng filter: drop-shadow() gọn gàng hoặc co giãn linh hoạt theo phần trăm."
+      "a": "Hãy dùng mẹo border khi cần độ tương thích tối đa với trình duyệt cũ hoặc email HTML. Chọn clip-path: polygon() cho giao diện web hiện đại khi bạn muốn dùng màu chuyển sắc, ảnh nền, đổ bóng bằng filter: drop-shadow() (đặt trên phần tử cha) hoặc co giãn linh hoạt theo phần trăm."
     },
     {
       "q": "Căn vị trí mũi tên tooltip bằng ::after thế nào cho khít?",

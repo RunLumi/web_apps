@@ -74,6 +74,9 @@ const APPS = [
   'tire-size-calculator',
   'chess-clock',
   'css-clamp-calculator',
+  'css-triangle-generator',
+  'base-converter',
+  'salary-hourly-converter',
 ] as const;
 
 for (const slug of APPS) {

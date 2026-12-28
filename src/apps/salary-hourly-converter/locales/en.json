@@ -1,8 +1,8 @@
 {
   "name": "Hourly wage to salary converter",
-  "title": "Hourly wage to annual salary converter with PTO & unpaid holidays",
+  "title": "Hourly to annual salary converter with PTO & unpaid holidays",
   "summary": "Convert pay across hourly, daily, weekly, biweekly, semi-monthly, monthly, and annual schedules while accounting for unpaid days off, paid PTO, and paid holidays.",
-  "description": "Free offline hourly-to-salary converter with bidirectional conversion across 7 pay periods. Adjust for unpaid vacation and holidays, see your effective hourly rate per actually worked hour, compare against a 52-week year, and export CSV.",
+  "description": "Free two-way hourly to salary converter, 7 pay periods. Adjust unpaid vacation and holidays, see your rate per worked hour, compare 52 weeks, export CSV.",
   "keywords": "hourly to salary converter annual wage calculator pto paid holidays unpaid vacation effective hourly rate biweekly semimonthly monthly paycheck",
   "steps": [
     "Enter your pay amount, select the source pay period (hourly, daily, weekly, biweekly, semi-monthly, monthly, or annual), and adjust hours per week, days per week, and weeks per year.",
