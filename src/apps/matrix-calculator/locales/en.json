@@ -9,7 +9,7 @@
     "Pick a single-matrix operation (Determinant, Inverse, Transpose, Trace, Rank, RREF, or Scalar × A) or a two-matrix operation (A + B, A − B, or A × B) and edit Matrix B if needed.",
     "Inspect det(A), trace(A), rank(A), and the full bracketed result matrix, then copy the result as formatted text or CSV—or send it back to Matrix A to chain operations."
   ],
-  "example": "For the default 3×3 matrix A = [[2, 1, 1], [1, 3, 2], [1, 0, 0]], partial-pivot Gaussian elimination gives det(A) = -1, trace(A) = 2 + 3 + 0 = 5, and rank(A) = 3. Because det(A) ≠ 0, A is invertible with exact integer inverse A⁻¹ = [[0, 0, 1], [-2, 1, 3], [3, -1, -5]]. Multiplying A × A⁻¹ returns the 3×3 identity matrix I.",
+  "example": "For the default 3×3 matrix A = [[2, 1, 1], [1, 3, 2], [1, 0, 0]], exact integer arithmetic gives det(A) = -1, trace(A) = 2 + 3 + 0 = 5, and rank(A) = 3. Because det(A) ≠ 0, A is invertible with exact integer inverse A⁻¹ = [[0, 0, 1], [-2, 1, 3], [3, -1, -5]]. Multiplying A × A⁻¹ returns the 3×3 identity matrix I.",
   "faqs": [
     {
       "q": "Why does my matrix say it is singular and has no inverse?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "How does this calculator avoid floating-point noise like -0 or 1e-16?",
-      "a": "Determinant, inverse, rank, and RREF all use Gaussian elimination with partial pivoting for improved numerical stability. Negative zero is shown as 0, and result matrices snap residues up to 1×10⁻¹² to zero or a whole number. A determinant within rounding error of zero counts as 0; other small determinants are shown as they are."
+      "a": "With whole-number entries, the determinant, inverse, rank, and RREF are computed with exact integer arithmetic; otherwise they use Gaussian elimination with partial pivoting for improved numerical stability. Negative zero is shown as 0, and result matrices snap residues up to 1×10⁻¹² to zero or a whole number. With non-whole entries, a determinant within rounding error of zero counts as 0; other small determinants are shown as they are."
     }
   ],
   "ui": {

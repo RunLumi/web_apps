@@ -2,7 +2,7 @@
   "name": "Tính timecode & tốc độ khung hình phim",
   "title": "Tính timecode SMPTE (23.976, 24, 25, 29.97 DF, 30 & 60 fps)",
   "summary": "Cộng, trừ, tính tổng danh sách clip và quy đổi timecode SMPTE, tổng số frame cùng thời gian thực (giây) trên các chuẩn fps điện ảnh và truyền hình như 29.97 DF, 59.94 DF.",
-  "description": "Công cụ tính timecode SMPTE và tốc độ khung hình cho dựng phim và hậu kỳ. Hỗ trợ 23.976, 24, 25, 29.97 NDF/DF, 30, 50, 59.94 NDF/DF, 60 và 120 fps kèm kiểm tra drop-frame, cộng nhiều clip và bảng quy đổi chéo fps.",
+  "description": "Tính timecode SMPTE miễn phí cho dựng phim: 23.976 đến 120 fps, kiểm tra drop-frame 29.97 và 59.94, cộng nhiều clip, bảng quy đổi chéo fps.",
   "keywords": "tính timecode smpte drop frame 29.97 df 59.94 df 23.976 24 fps 30 fps 60 fps đổi frame sang timecode cộng trừ timecode dựng phim hậu kỳ",
   "steps": [
     "Chọn chế độ phù hợp: Cộng / Trừ hai timecode (để đo thời lượng hoặc khoảng In/Out), Quy đổi & Frame (timecode, tổng số frame hoặc giây thực), hoặc Cộng nhiều clip từ danh sách dán vào.",

@@ -1,0 +1,60 @@
+{
+  "name": "層級陰影",
+  "title": "陰影層級參考：Material、iOS、Tailwind 的 box-shadow",
+  "summary": "比較 Material、iOS、Tailwind v4 與 SaaS 的陰影層級，調整色調與不透明度，並匯出設計權杖。",
+  "description": "在淺色或深色背景上比較 Material、iOS、Tailwind v4 與 SaaS 的 box-shadow 層級，調整陰影色調與不透明度，再複製 CSS 或匯出設計權杖。",
+  "keywords": "box-shadow 陰影 Material Design 陰影層級 iOS macOS Tailwind CSS v4 設計權杖 深色模式 CSS陰影",
+  "steps": [
+    "選擇一套設計系統的陰影層級（Material、iOS / macOS、Tailwind 或 Minimal SaaS），並在淺色與深色預覽背景之間切換。",
+    "調整陰影色調、不透明度倍率（0.5× 到 2.0×），以及可選的深色模式內側邊框高光。",
+    "選取任一浮起的卡片，然後按「複製 box-shadow」複製其完整宣告；也可以將整套層級匯出為 CSS 變數、Tailwind v4 @theme 權杖或 JSON。"
+  ],
+  "example": "選擇 Material 第 4 級，色調設為冷岩灰（#0f172a），不透明度為 1.5×，會得到：box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "為什麼陰影層級系統要疊加主光陰影和環境光陰影？",
+      "a": "單一投影常顯得扁平或混濁。把較緊、較深的主光陰影（方向性光源）與較柔、較寬的環境光陰影（室內漫射光）結合，能模擬真實表面投射陰影的方式，讓小幅與大幅的層級差都清楚可辨。"
+    },
+    {
+      "q": "深色模式下該如何處理層級？",
+      "a": "深色陰影會融入接近全黑的背景，失去視覺區隔。啟用深色模式邊框高光後會附加 inset 0 0 0 1px rgba(255, 255, 255, 0.08)，搭配稍淺的表面填色，讓浮起的卡片擁有清晰的半透明邊緣。"
+    },
+    {
+      "q": "Tailwind v4 的 @theme 陰影權杖如何運作？",
+      "a": "在 Tailwind CSS v4 中，於 @theme 區塊內定義 --shadow-* 變數，就會自動產生對應的 shadow-* 工具類別。匯出 Tailwind v4 層級並貼到主要樣式表，即可在標記中直接使用 shadow-md 或 shadow-material-4 等權杖。"
+    }
+  ],
+  "ui": {
+    "systemLabel": "設計系統",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "陰影色調",
+    "tintBlack": "純黑",
+    "tintSlate": "冷岩灰",
+    "tintIndigo": "深靛藍",
+    "tintMidnight": "午夜藍",
+    "tintHexLabel": "自訂十六進位色碼",
+    "invalidTint": "請輸入有效的 3 位或 6 位十六進位色碼（例如 #0f172a）。",
+    "opacityLabel": "不透明度倍率",
+    "surfaceLabel": "預覽背景",
+    "surfaceLight": "淺色",
+    "surfaceDark": "深色",
+    "darkHighlight": "深色模式邊框高光",
+    "darkHighlightHint": "加上一道細微的內側邊緣，讓浮起的卡片在深色背景上依然清晰：",
+    "galleryTitle": "層級展示",
+    "galleryHint": "選取任一卡片，即可查看並複製其完整的 box-shadow 規則。",
+    "layerSingular": "層",
+    "layerPlural": "層",
+    "layerNone": "無陰影",
+    "inspectorTitle": "目前層級",
+    "levelLabel": "級別",
+    "copyRule": "複製 box-shadow",
+    "exportTitle": "匯出整套層級",
+    "formatCss": "CSS 變數",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "複製整套層級"
+  }
+}

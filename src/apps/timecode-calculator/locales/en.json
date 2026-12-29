@@ -1,8 +1,8 @@
 {
   "name": "Film Frame Rate & Timecode Calculator",
-  "title": "SMPTE Timecode Calculator (23.976, 24, 25, 29.97 DF, 30 & 60 fps)",
+  "title": "SMPTE Timecode Calculator (23.976–120 fps, 29.97 DF)",
   "summary": "Add, subtract, sum, and convert SMPTE timecodes, total frame counts, and real wall-clock seconds across cinema and broadcast frame rates including 29.97 DF and 59.94 DF.",
-  "description": "Free SMPTE timecode and frame-rate calculator for editors and filmmakers. Supports 23.976, 24, 25, 29.97 NDF/DF, 30, 50, 59.94 NDF/DF, 60, and 120 fps with drop-frame validation, multi-clip summing, and a cross-fps comparison table.",
+  "description": "Free SMPTE timecode calculator for video editors: 23.976 to 120 fps, 29.97 and 59.94 drop-frame checks, multi-clip sums and a cross-fps table.",
   "keywords": "smpte timecode calculator drop frame 29.97 df 59.94 df 23.976 24 fps 30 fps 60 fps frames to timecode add subtract timecode sum clip durations video editing",
   "steps": [
     "Choose your task: Add / Subtract two timecodes (for durations or In/Out offsets), Convert & Frames (timecode, total frames, or seconds), or Sum clips from a pasted list.",

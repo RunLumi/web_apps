@@ -1,0 +1,60 @@
+{
+  "name": "Schaduwen voor elevatie",
+  "title": "Box-shadow per niveau: Material, iOS en Tailwind",
+  "summary": "Vergelijk schaduwschalen van Material, iOS, Tailwind v4 en SaaS, pas tint en dekking aan en exporteer de tokens.",
+  "description": "Vergelijk box-shadow-schalen van Material, iOS, Tailwind v4 en SaaS op lichte of donkere vlakken, pas tint en dekking aan, kopieer CSS of exporteer tokens.",
+  "keywords": "box shadow material design elevation elevatie schaduw ios macos tailwind css v4 design tokens donkere modus schaduwen",
+  "steps": [
+    "Kies een schaal van een ontwerpsysteem (Material, iOS / macOS, Tailwind of Minimal SaaS) en wissel tussen een licht en een donker voorbeeldvlak.",
+    "Pas de tintkleur van de schaduw, de dekkingsfactor (0,5× tot 2,0×) en eventueel het randaccent aan de binnenkant voor de donkere modus aan.",
+    "Selecteer een verhoogde kaart en druk op “Box-shadow kopiëren” om precies die declaratie te kopiëren, of exporteer de hele schaal als CSS-variabelen, Tailwind v4 @theme-tokens of JSON."
+  ],
+  "example": "Material-niveau 4 met de tint Koel leigrijs (#0f172a) op 1,5× dekking geeft: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Waarom stapelen elevatiesystemen een hoofdschaduw en een omgevingsschaduw?",
+      "a": "Eén enkele slagschaduw oogt vaak vlak of modderig. Door een strakkere, donkerdere hoofdschaduw (gericht licht) te combineren met een zachtere, bredere omgevingsschaduw (verstrooid kamerlicht) boots je na hoe echte oppervlakken schaduw werpen en blijft de diepte leesbaar bij zowel kleine als grote niveauverschillen."
+    },
+    {
+      "q": "Hoe ga ik om met elevatie in de donkere modus?",
+      "a": "Donkere schaduwen vervagen in bijna zwarte achtergronden en verliezen hun visuele scheiding. Met het randaccent voor de donkere modus wordt inset 0 0 0 1px rgba(255, 255, 255, 0.08) toegevoegd, wat verhoogde kaarten samen met een iets lichtere vlakvulling een scherpe, doorschijnende rand geeft."
+    },
+    {
+      "q": "Hoe werken de @theme-schaduwtokens van Tailwind v4?",
+      "a": "In Tailwind CSS v4 levert het definiëren van --shadow-*-variabelen binnen een @theme-blok automatisch bijbehorende shadow-*-utilityklassen op. Exporteer de Tailwind v4-schaal en plak die in je hoofdstylesheet om tokens als shadow-md of shadow-material-4 direct in je markup te gebruiken."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Ontwerpsysteem",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Schaduwtint",
+    "tintBlack": "Zuiver zwart",
+    "tintSlate": "Koel leigrijs",
+    "tintIndigo": "Diep indigo",
+    "tintMidnight": "Middernachtblauw",
+    "tintHexLabel": "Eigen hexkleur",
+    "invalidTint": "Voer een geldige hexkleur van 3 of 6 tekens in (bijvoorbeeld #0f172a).",
+    "opacityLabel": "Dekkingsfactor",
+    "surfaceLabel": "Voorbeeldvlak",
+    "surfaceLight": "Licht",
+    "surfaceDark": "Donker",
+    "darkHighlight": "Randaccent voor donkere modus",
+    "darkHighlightHint": "Voegt een subtiele binnenrand toe zodat verhoogde kaarten scherp blijven op donkere achtergronden:",
+    "galleryTitle": "Elevatiegalerij",
+    "galleryHint": "Selecteer een kaart om de exacte box-shadow-regel te bekijken en te kopiëren.",
+    "layerSingular": "laag",
+    "layerPlural": "lagen",
+    "layerNone": "vlak",
+    "inspectorTitle": "Geselecteerde elevatie",
+    "levelLabel": "Niveau",
+    "copyRule": "Box-shadow kopiëren",
+    "exportTitle": "Hele schaal exporteren",
+    "formatCss": "CSS-variabelen",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Schaal kopiëren"
+  }
+}

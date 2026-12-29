@@ -2,7 +2,7 @@
   "name": "Lập kế hoạch trả nợ thẻ",
   "title": "Tính toán trả nợ thẻ tín dụng: so sánh Snowball và Avalanche",
   "summary": "So sánh song song chiến lược trả nợ Snowball (quả cầu tuyết), Avalanche (tuyết lở) và chỉ trả tối thiểu, kèm dồn tiền tự động, thứ tự tất toán, biểu đồ dư nợ và xuất CSV.",
-  "description": "Công cụ lập kế hoạch trả nợ thẻ tín dụng miễn phí chạy ngay trên trình duyệt. Nhập dư nợ, lãi suất APR, khoản trả tối thiểu và tiền trả thêm mỗi tháng để so sánh Snowball với Avalanche chính xác từng xu, xem đường cong dư nợ và tải lịch trả nợ CSV.",
+  "description": "Lập kế hoạch trả nợ thẻ miễn phí: nhập dư nợ, APR, mức tối thiểu và tiền trả thêm, so sánh Snowball với Avalanche, tải lịch trả nợ CSV.",
   "keywords": "tinh toan tra no the tin dung snowball avalanche tra no qua cau tuyet tuyet lo tiet kiem lai suat apr thu tu tat toan",
   "steps": [
     "Nhập tên khoản nợ, dư nợ hiện tại, lãi suất APR và khoản thanh toán tối thiểu hằng tháng. Bạn có thể thêm hoặc xóa dòng để khớp đúng danh sách (tối đa 20 khoản nợ).",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Snowball và Avalanche: nên chọn phương pháp trả nợ nào?",
-      "a": "Về mặt toán học, Avalanche (trả khoản có lãi suất APR cao nhất trước) luôn tốn ít tiền lãi nhất hoặc bằng Snowball nếu các khoản có cùng lãi suất. Về mặt tâm lý, Snowball (trả khoản có dư nợ nhỏ nhất trước) tạo động lực sớm hơn nhờ xóa gọn từng tài khoản—trong ví dụ mặc định, bạn tất toán Thẻ cửa hàng ở tháng 6 thay vì tháng 16, chỉ đánh đổi 31,28 tiền lãi chênh lệch. Phương pháp tốt nhất là phương pháp bạn duy trì được đến cùng."
+      "a": "Về mặt toán học, Avalanche (trả khoản có lãi suất APR cao nhất trước) luôn tốn ít tiền lãi nhất hoặc bằng Snowball nếu các khoản có cùng lãi suất. Về mặt tâm lý, Snowball (trả khoản có dư nợ nhỏ nhất trước) tạo động lực sớm hơn nhờ xóa gọn từng tài khoản—trong ví dụ mặc định, khoản nợ đầu tiên (Thẻ cửa hàng) được tất toán ở tháng 6, còn với Avalanche khoản đầu tiên phải đến tháng 16, chỉ đánh đổi 31,28 tiền lãi chênh lệch. Phương pháp tốt nhất là phương pháp bạn duy trì được đến cùng."
     },
     {
       "q": "Cơ chế dồn tiền tự động (rollover) giúp trả nợ nhanh hơn ra sao?",

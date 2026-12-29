@@ -1,0 +1,60 @@
+{
+  "name": "层级阴影",
+  "title": "阴影层级参考：Material、iOS、Tailwind 的 box-shadow",
+  "summary": "比较 Material、iOS、Tailwind v4 和 SaaS 的阴影层级，调整色调与不透明度，并导出设计令牌。",
+  "description": "在浅色或深色背景上比较 Material、iOS、Tailwind v4 和 SaaS 的 box-shadow 层级，调整阴影色调与不透明度，然后复制 CSS 或导出设计令牌。",
+  "keywords": "box-shadow 阴影 Material Design 阴影层级 iOS macOS Tailwind CSS v4 设计令牌 深色模式 CSS阴影",
+  "steps": [
+    "选择一套设计系统的阴影层级（Material、iOS / macOS、Tailwind 或 Minimal SaaS），并在浅色和深色预览背景之间切换。",
+    "调整阴影色调、不透明度倍数（0.5× 到 2.0×），以及可选的深色模式内侧描边高亮。",
+    "选择任一抬升卡片，然后点击“复制 box-shadow”复制其完整声明；也可以将整套层级导出为 CSS 变量、Tailwind v4 @theme 令牌或 JSON。"
+  ],
+  "example": "选择 Material 第 4 级，色调设为冷岩灰（#0f172a），不透明度为 1.5×，得到：box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "为什么阴影层级系统要叠加主光阴影和环境光阴影？",
+      "a": "单一投影往往显得扁平或浑浊。把更紧、更深的主光阴影（定向光）与更柔、更宽的环境光阴影（室内漫射光）结合起来，能模拟真实表面投下阴影的方式，让小层级和大层级的纵深都清晰可辨。"
+    },
+    {
+      "q": "深色模式下应该如何处理层级？",
+      "a": "深色阴影会融入接近纯黑的背景，失去视觉区分。启用深色模式描边高亮后会追加 inset 0 0 0 1px rgba(255, 255, 255, 0.08)，配合略浅的表面填充色，让抬升的卡片拥有清晰的半透明边缘。"
+    },
+    {
+      "q": "Tailwind v4 的 @theme 阴影令牌是如何工作的？",
+      "a": "在 Tailwind CSS v4 中，在 @theme 块内定义 --shadow-* 变量，会自动生成对应的 shadow-* 工具类。导出 Tailwind v4 层级并粘贴到主样式表中，即可在标记中直接使用 shadow-md 或 shadow-material-4 等令牌。"
+    }
+  ],
+  "ui": {
+    "systemLabel": "设计系统",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "阴影色调",
+    "tintBlack": "纯黑",
+    "tintSlate": "冷岩灰",
+    "tintIndigo": "深靛蓝",
+    "tintMidnight": "午夜蓝",
+    "tintHexLabel": "自定义十六进制颜色",
+    "invalidTint": "请输入有效的 3 位或 6 位十六进制颜色（例如 #0f172a）。",
+    "opacityLabel": "不透明度倍数",
+    "surfaceLabel": "预览背景",
+    "surfaceLight": "浅色",
+    "surfaceDark": "深色",
+    "darkHighlight": "深色模式描边高亮",
+    "darkHighlightHint": "添加一条细微的内侧边缘，让抬升的卡片在深色背景上依然清晰：",
+    "galleryTitle": "层级展示",
+    "galleryHint": "选择任一卡片，查看并复制其完整的 box-shadow 规则。",
+    "layerSingular": "层",
+    "layerPlural": "层",
+    "layerNone": "无阴影",
+    "inspectorTitle": "当前层级",
+    "levelLabel": "级别",
+    "copyRule": "复制 box-shadow",
+    "exportTitle": "导出整套层级",
+    "formatCss": "CSS 变量",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "复制整套层级"
+  }
+}

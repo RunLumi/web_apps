@@ -451,3 +451,113 @@ test('rank and RREF agree with the singular badge when round-off leaves a residu
   assert.deepEqual(reduced.value.pivotCols, [0, 1, 2]);
   assert.deepEqual(reduced.value.matrix[3], [0, 0, 0, 0]);
 });
+
+test('integer matrices with a tiny determinant beside large entries are not singular', () => {
+  const near: Matrix = [
+    [100000001, 100000000],
+    [100000000, 99999999],
+  ];
+  assert.deepEqual(determinant(near), { ok: true, value: -1 });
+  assert.deepEqual(rank(near), { ok: true, value: 2 });
+});
+
+test('integer determinant and inverse carry no round-off', () => {
+  const matrix: Matrix = [
+    [1000000, 999999],
+    [999999, 999998],
+  ];
+  assert.deepEqual(determinant(matrix), { ok: true, value: -1 });
+  assert.deepEqual(inverse(matrix), {
+    ok: true,
+    value: [
+      [-999998, 999999],
+      [999999, -1000000],
+    ],
+  });
+});
+
+// Independent oracle: cofactor expansion, not the elimination the app uses.
+function cofactorDet(m: bigint[][]): bigint {
+  if (m.length === 1) return m[0][0];
+  return m[0].reduce((sum, value, c) => {
+    const minor = m.slice(1).map((row) => row.filter((_, j) => j !== c));
+    return sum + (c % 2 === 0 ? value : -value) * cofactorDet(minor);
+  }, 0n);
+}
+
+test('seeded integer matrices match an exact BigInt oracle', () => {
+  let seed = 1;
+  const random = (n: number) => {
+    seed = (seed * 48271) % 2147483647;
+    return seed % n;
+  };
+  for (let t = 0; t < 400; t++) {
+    const n = 2 + (t % 2);
+    const first = Array.from({ length: n }, () => 1000000 + random(90000000));
+    // Rows close to the first one give small determinants beside large entries.
+    const matrix: Matrix = [first];
+    for (let r = 1; r < n; r++) matrix.push(first.map((v) => v + random(7) - 3));
+    const exact = matrix.map((row) => row.map((v) => BigInt(v)));
+    const det = cofactorDet(exact);
+    const label = JSON.stringify(matrix);
+    assert.deepEqual(determinant(matrix), { ok: true, value: Number(det) }, label);
+    const inv = inverse(matrix);
+    assert.equal(inv.ok, det !== 0n, label);
+    if (!inv.ok) continue;
+    assert.deepEqual(rank(matrix), { ok: true, value: n }, label);
+    // A times the adjugate is det times I, so each inverse entry times det must be an integer.
+    inv.value.forEach((row, r) =>
+      row.forEach((value, c) => {
+        const minor = exact.filter((_, i) => i !== c).map((line) => line.filter((_, j) => j !== r));
+        const cofactor = ((r + c) % 2 === 0 ? 1n : -1n) * cofactorDet(minor);
+        const expected = Number(cofactor) / Number(det);
+        assert.ok(Math.abs(value - expected) <= Math.max(1e-12, Math.abs(expected) * 1e-12), label);
+      }),
+    );
+  }
+});
+
+test('integer RREF is exact and has as many non-zero rows as the rank', () => {
+  const near = rref([
+    [100000001, 100000000],
+    [100000000, 99999999],
+  ]);
+  if (!near.ok) assert.fail(near.error);
+  assert.deepEqual(near.value, {
+    matrix: [
+      [1, 0],
+      [0, 1],
+    ],
+    rank: 2,
+    pivotCols: [0, 1],
+  });
+
+  let seed = 1;
+  const random = (n: number) => {
+    seed = (seed * 48271) % 2147483647;
+    return seed % n;
+  };
+  for (let t = 0; t < 400; t++) {
+    const rows = 2 + random(3);
+    const cols = 2 + random(3);
+    const first = Array.from({ length: cols }, () => 1000000 + random(90000000));
+    const matrix: Matrix = [first];
+    for (let r = 1; r < rows; r++) {
+      // Every third matrix repeats a multiple of the first row, so some are rank deficient.
+      matrix.push(
+        r === 1 && t % 3 === 0 ? first.map((v) => 2 * v) : first.map((v) => v + random(7) - 3),
+      );
+    }
+    const label = JSON.stringify(matrix);
+    const reduced = rref(matrix);
+    const rankRes = rank(matrix);
+    if (!reduced.ok || !rankRes.ok) assert.fail(label);
+    const nonZeroRows = reduced.value.matrix.filter((row) => row.some((v) => v !== 0)).length;
+    assert.equal(nonZeroRows, rankRes.value, label);
+    if (rows === cols) {
+      const det = determinant(matrix);
+      if (!det.ok) assert.fail(det.error);
+      assert.equal(rankRes.value === rows, det.value !== 0, label);
+    }
+  }
+});

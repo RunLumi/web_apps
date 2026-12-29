@@ -1,8 +1,8 @@
 {
   "name": "Debt payoff calculator",
-  "title": "Credit card debt payoff planner: snowball vs. avalanche calculator",
+  "title": "Credit card debt payoff: snowball vs. avalanche",
   "summary": "Compare debt snowball, debt avalanche, and minimum-only repayment side by side with automatic payment rollover, payoff order timelines, interactive balance chart, and CSV export.",
-  "description": "Free browser-based credit card debt payoff planner. Enter your balances, APRs, minimum payments, and extra monthly budget to compare Snowball vs. Avalanche strategies cent-for-cent, visualize balance payoff curves, see when each debt reaches $0, and export the monthly schedule CSV.",
+  "description": "Free credit card debt payoff planner: enter balances, APRs, minimums and extra budget, compare snowball vs. avalanche, and export the schedule as CSV.",
   "keywords": "debt payoff calculator snowball vs avalanche credit card payoff planner extra payment rollover interest savings apr payoff order",
   "steps": [
     "Enter each debt's name, current balance, APR, and required minimum monthly payment. Add or remove rows to match your accounts (up to 20 debts).",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Snowball vs. Avalanche: which debt payoff method is better?",
-      "a": "Mathematically, the Avalanche method (targeting the highest APR first) always minimizes total interest paid or ties Snowball when interest rates match. Psychologically, the Snowball method (targeting the smallest balance first) delivers faster early wins by eliminating entire accounts sooner—in the default example, clearing the Store Card in month 6 instead of month 16 for only $31.28 more in total interest. The best method is the one you will consistently stick with."
+      "a": "Mathematically, the Avalanche method (targeting the highest APR first) always minimizes total interest paid or ties Snowball when interest rates match. Psychologically, the Snowball method (targeting the smallest balance first) delivers faster early wins by eliminating entire accounts sooner—in the default example, the first account (the Store Card) is cleared in month 6, while under Avalanche the first one is cleared in month 16, for only $31.28 more in total interest. The best method is the one you will consistently stick with."
     },
     {
       "q": "How does automatic payment rollover speed up debt payoff?",

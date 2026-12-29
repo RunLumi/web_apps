@@ -1,0 +1,60 @@
+{
+  "name": "엘리베이션 그림자",
+  "title": "엘리베이션 그림자 모음: Material, iOS, Tailwind",
+  "summary": "Material, iOS, Tailwind v4, SaaS의 그림자 단계를 비교하고 색조와 불투명도를 조절해 토큰을 내보냅니다.",
+  "description": "Material, iOS, Tailwind v4, SaaS의 box-shadow 단계를 밝은 배경과 어두운 배경에서 비교하고, 색조와 불투명도를 조절해 CSS를 복사하거나 토큰을 내보내세요.",
+  "keywords": "box-shadow 그림자 머티리얼 디자인 엘리베이션 iOS macOS Tailwind CSS v4 디자인 토큰 다크 모드 그림자",
+  "steps": [
+    "디자인 시스템의 그림자 단계(Material, iOS / macOS, Tailwind, Minimal SaaS)를 선택하고 미리보기 배경을 라이트와 다크로 전환합니다.",
+    "그림자 색조, 불투명도 배율(0.5×~2.0×), 필요하면 다크 모드용 안쪽 테두리 강조를 조절합니다.",
+    "떠 있는 카드를 선택한 뒤 “box-shadow 복사”를 눌러 해당 선언을 그대로 복사하거나, 전체 단계를 CSS 변수, Tailwind v4 @theme 토큰 또는 JSON으로 내보냅니다."
+  ],
+  "example": "Material 레벨 4에서 쿨 슬레이트(#0f172a) 색조와 1.5× 불투명도를 선택하면 다음과 같습니다: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "엘리베이션 시스템은 왜 키 그림자와 주변광 그림자를 겹쳐 쓰나요?",
+      "a": "그림자 하나만 쓰면 평평하거나 탁해 보이기 쉽습니다. 좁고 진한 키 그림자(방향이 있는 빛)에 부드럽고 넓은 주변광 그림자(실내의 확산광)를 더하면 실제 표면이 그림자를 드리우는 방식과 비슷해지고, 작은 단차든 큰 단차든 깊이를 알아보기 쉽습니다."
+    },
+    {
+      "q": "다크 모드에서는 엘리베이션을 어떻게 처리해야 하나요?",
+      "a": "어두운 그림자는 검정에 가까운 배경에 묻혀 구분이 약해집니다. 다크 모드 테두리 강조를 켜면 inset 0 0 0 1px rgba(255, 255, 255, 0.08)이 추가되어, 조금 더 밝은 면 색과 함께 떠 있는 카드에 또렷한 반투명 가장자리가 생깁니다."
+    },
+    {
+      "q": "Tailwind v4의 @theme 그림자 토큰은 어떻게 작동하나요?",
+      "a": "Tailwind CSS v4에서는 @theme 블록 안에 --shadow-* 변수를 정의하면 대응하는 shadow-* 유틸리티 클래스가 자동으로 생성됩니다. Tailwind v4 단계를 내보내 메인 스타일시트에 붙여 넣으면 shadow-md나 shadow-material-4 같은 토큰을 마크업에서 바로 사용할 수 있습니다."
+    }
+  ],
+  "ui": {
+    "systemLabel": "디자인 시스템",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "그림자 색조",
+    "tintBlack": "순수한 검정",
+    "tintSlate": "쿨 슬레이트",
+    "tintIndigo": "딥 인디고",
+    "tintMidnight": "미드나이트 블루",
+    "tintHexLabel": "사용자 지정 16진수 색상",
+    "invalidTint": "3자리 또는 6자리의 올바른 16진수 색상을 입력하세요(예: #0f172a).",
+    "opacityLabel": "불투명도 배율",
+    "surfaceLabel": "미리보기 배경",
+    "surfaceLight": "라이트",
+    "surfaceDark": "다크",
+    "darkHighlight": "다크 모드 테두리 강조",
+    "darkHighlightHint": "은은한 안쪽 가장자리를 더해 어두운 배경에서도 떠 있는 카드가 또렷하게 보입니다:",
+    "galleryTitle": "엘리베이션 갤러리",
+    "galleryHint": "카드를 선택하면 정확한 box-shadow 규칙을 확인하고 복사할 수 있습니다.",
+    "layerSingular": "레이어",
+    "layerPlural": "레이어",
+    "layerNone": "평면",
+    "inspectorTitle": "선택한 엘리베이션",
+    "levelLabel": "레벨",
+    "copyRule": "box-shadow 복사",
+    "exportTitle": "전체 단계 내보내기",
+    "formatCss": "CSS 변수",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "전체 단계 복사"
+  }
+}

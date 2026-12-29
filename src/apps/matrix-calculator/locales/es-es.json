@@ -9,7 +9,7 @@
     "Elige una operación con una matriz (Determinante, Inversa, Traspuesta, Traza, Rango, RREF o Escalar × A) o con dos matrices (A + B, A − B o A × B) y edita la matriz B si hace falta.",
     "Revisa det(A), trace(A), rank(A) y la matriz resultado completa entre corchetes; después, copia el resultado como texto con formato o CSV, o llévalo a la matriz A para encadenar operaciones."
   ],
-  "example": "Para la matriz 3×3 predeterminada A = [[2, 1, 1], [1, 3, 2], [1, 0, 0]], la eliminación gaussiana con pivoteo parcial da det(A) = -1, trace(A) = 2 + 3 + 0 = 5 y rank(A) = 3. Como det(A) ≠ 0, A es invertible, con inversa entera exacta A⁻¹ = [[0, 0, 1], [-2, 1, 3], [3, -1, -5]]. Al multiplicar A × A⁻¹ se obtiene la matriz identidad I de 3×3.",
+  "example": "Para la matriz 3×3 predeterminada A = [[2, 1, 1], [1, 3, 2], [1, 0, 0]], la aritmética entera exacta da det(A) = -1, trace(A) = 2 + 3 + 0 = 5 y rank(A) = 3. Como det(A) ≠ 0, A es invertible, con inversa entera exacta A⁻¹ = [[0, 0, 1], [-2, 1, 3], [3, -1, -5]]. Al multiplicar A × A⁻¹ se obtiene la matriz identidad I de 3×3.",
   "faqs": [
     {
       "q": "¿Por qué mi matriz es singular y no tiene inversa?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "¿Cómo evita la calculadora el ruido de coma flotante, como -0 o 1e-16?",
-      "a": "El determinante, la inversa, el rango y la RREF usan eliminación gaussiana con pivoteo parcial para mejorar la estabilidad numérica. El cero negativo se muestra como 0, y las matrices resultado ajustan los residuos de hasta 1×10⁻¹² a cero o a un número entero. Un determinante que solo difiere de cero por el error de redondeo cuenta como 0; el resto de determinantes pequeños se muestran tal cual."
+      "a": "Con entradas enteras, el determinante, la inversa, el rango y la RREF se calculan con aritmética entera exacta; en los demás casos se usa eliminación gaussiana con pivoteo parcial para mejorar la estabilidad numérica. El cero negativo se muestra como 0, y las matrices resultado ajustan los residuos de hasta 1×10⁻¹² a cero o a un número entero. Con entradas no enteras, un determinante que solo difiere de cero por el error de redondeo cuenta como 0; el resto de determinantes pequeños se muestran tal cual."
     }
   ],
   "ui": {

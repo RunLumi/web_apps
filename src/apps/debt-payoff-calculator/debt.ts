@@ -396,16 +396,18 @@ export function calculateDebtPayoff(input: PayoffInput): DebtResult<DebtPayoffRe
     }
   }
 
-  const interestDiffCents = toCents(snowball.totalInterest) - toCents(avalanche.totalInterest);
+  // An unfinished run stops at an arbitrary month, so its totals cannot be compared.
+  const comparable = avalanche.paidOff && snowball.paidOff;
+  const interestDiffCents = comparable
+    ? toCents(snowball.totalInterest) - toCents(avalanche.totalInterest)
+    : 0;
   const interestDiffBetweenStrategies = fromCents(interestDiffCents);
-  const monthsDiffBetweenStrategies = snowball.monthsToPayoff - avalanche.monthsToPayoff;
+  const monthsDiffBetweenStrategies = comparable
+    ? snowball.monthsToPayoff - avalanche.monthsToPayoff
+    : 0;
 
   let recommendedStrategy: 'avalanche' | 'snowball' | 'tie' = 'tie';
-  if (avalanche.paidOff && !snowball.paidOff) {
-    recommendedStrategy = 'avalanche';
-  } else if (!avalanche.paidOff && snowball.paidOff) {
-    recommendedStrategy = 'snowball';
-  } else if (interestDiffCents > 0) {
+  if (interestDiffCents > 0) {
     recommendedStrategy = 'avalanche';
   } else if (interestDiffCents < 0) {
     recommendedStrategy = 'snowball';

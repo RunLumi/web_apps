@@ -9,7 +9,7 @@
     "Chọn phép toán một ma trận (Định thức, Nghịch đảo, Chuyển vị, Vết, Hạng, RREF, k × A) hoặc hai ma trận (A + B, A − B, A × B) rồi nhập ma trận B khi cần.",
     "Xem nhanh det(A), vết, hạng và ma trận kết quả trong dấu ngoặc, sau đó sao chép dạng văn bản, CSV hoặc đưa kết quả về làm ma trận A để tính tiếp."
   ],
-  "example": "Với ma trận mặc định 3×3 A = [[2, 1, 1], [1, 3, 2], [1, 0, 0]], khử Gauss có chọn trụ từng phần cho det(A) = -1, vết(A) = 2 + 3 + 0 = 5 và hạng(A) = 3. Vì det(A) ≠ 0 nên A khả nghịch với ma trận nghịch đảo nguyên chính xác A⁻¹ = [[0, 0, 1], [-2, 1, 3], [3, -1, -5]]. Tích A × A⁻¹ bằng ma trận đơn vị I cấp 3.",
+  "example": "Với ma trận mặc định 3×3 A = [[2, 1, 1], [1, 3, 2], [1, 0, 0]], phép tính số nguyên chính xác cho det(A) = -1, vết(A) = 2 + 3 + 0 = 5 và hạng(A) = 3. Vì det(A) ≠ 0 nên A khả nghịch với ma trận nghịch đảo nguyên chính xác A⁻¹ = [[0, 0, 1], [-2, 1, 3], [3, -1, -5]]. Tích A × A⁻¹ bằng ma trận đơn vị I cấp 3.",
   "faqs": [
     {
       "q": "Tại sao ma trận báo suy biến và không có nghịch đảo?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Công cụ xử lý sai số dấu phẩy động như -0 hay 1e-16 thế nào?",
-      "a": "Các phép tính định thức, nghịch đảo, hạng và RREF đều dùng khử Gauss có chọn trụ từng phần để ổn định số học. Số -0 được hiển thị là 0, và ma trận kết quả làm tròn các sai số đến 1×10⁻¹² về 0 hoặc số nguyên. Định thức nằm trong sai số làm tròn quanh 0 được tính là 0; các định thức nhỏ khác được giữ nguyên."
+      "a": "Khi mọi phần tử là số nguyên, định thức, nghịch đảo, hạng và RREF được tính bằng số học số nguyên chính xác; nếu không, chúng dùng khử Gauss có chọn trụ từng phần để ổn định số học. Số -0 được hiển thị là 0, và ma trận kết quả làm tròn các sai số đến 1×10⁻¹² về 0 hoặc số nguyên. Khi có phần tử không nguyên, định thức nằm trong sai số làm tròn quanh 0 được tính là 0; các định thức nhỏ khác được giữ nguyên."
     }
   ],
   "ui": {

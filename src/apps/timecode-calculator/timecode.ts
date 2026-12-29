@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type FrameRateId =
   | '23.976'
   | '24'
@@ -714,13 +716,39 @@ export function buildCrossFpsTable(frames: number, sourceRateId: FrameRateId): C
   });
 }
 
-export function formatCsvRow(fields: readonly string[]): string {
+export function formatCsvRow(
+  fields: readonly string[],
+  delimiter: CsvLayout['delimiter'] = ',',
+): string {
   return fields
     .map((field) => {
-      if (/[",\n\r]/.test(field)) {
+      // A drop-frame timecode holds ';', so it needs quotes in a ';' file.
+      if (field.includes(delimiter) || /["\n\r]/.test(field)) {
         return `"${field.replaceAll('"', '""')}"`;
       }
       return field;
     })
-    .join(',');
+    .join(delimiter);
+}
+
+export function buildCrossFpsCsv(
+  rows: readonly CrossFpsRow[],
+  header: readonly string[],
+  rateLabel: (id: FrameRateId) => string,
+  layout: CsvLayout,
+): string {
+  if (rows.length === 0) return '';
+  const lines = rows.map((row) =>
+    formatCsvRow(
+      [
+        rateLabel(row.rate.id),
+        row.sameDurationTimecode,
+        String(row.sameDurationFrames),
+        row.sameFramesTimecode,
+        row.sameFramesRealSeconds.toFixed(3).replace('.', layout.decimal),
+      ],
+      layout.delimiter,
+    ),
+  );
+  return [formatCsvRow(header, layout.delimiter), ...lines].join('\n');
 }

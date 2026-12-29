@@ -83,6 +83,8 @@ const APPS = [
   'elevation-shadows',
   'prime-gcd-lcm-calculator',
   'matrix-calculator',
+  'timecode-calculator',
+  'debt-payoff-calculator',
 ] as const;
 
 for (const slug of APPS) {

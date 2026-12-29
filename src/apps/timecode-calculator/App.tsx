@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   DEFAULT_CLIP_LIST,
@@ -9,12 +9,12 @@ import {
   DEFAULT_TC_B,
   DEFAULT_TIMECODE,
   FRAME_RATES,
+  buildCrossFpsCsv,
   buildCrossFpsTable,
   calculateBinary,
   convertFromFrames,
   convertFromSeconds,
   convertFromTimecode,
-  formatCsvRow,
   getExactFps,
   getFrameRate,
   sumClipList,
@@ -171,7 +171,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const formatSignedSec = (value: number) => {
     const abs = fmtSec(Math.abs(value));
-    if (Math.abs(value) < 0.0005) return `0.000 ${ui.unitSec}`;
+    if (Math.abs(value) < 0.0005) return `${fmtSec(0)} ${ui.unitSec}`;
     const sign = value > 0 ? '+' : '\u2212';
     return `${sign}${abs} ${ui.unitSec}`;
   };
@@ -257,26 +257,22 @@ export default function App({ lang, ui, common }: AppProps) {
         ].join('\n')
       : '';
 
-  const csvText = useMemo(() => {
-    if (crossFpsRows.length === 0) return '';
-    const header = formatCsvRow([
-      ui.csvHeaderRate,
-      ui.csvHeaderSameDurTc,
-      ui.csvHeaderSameDurFrames,
-      ui.csvHeaderSameFramesTc,
-      ui.csvHeaderSameFramesSec,
-    ]);
-    const rows = crossFpsRows.map((row) =>
-      formatCsvRow([
-        getRateShortLabel(row.rate.id, ui),
-        row.sameDurationTimecode,
-        String(row.sameDurationFrames),
-        row.sameFramesTimecode,
-        row.sameFramesRealSeconds.toFixed(3),
-      ]),
-    );
-    return [header, ...rows].join('\n');
-  }, [crossFpsRows, ui]);
+  const csvText = useMemo(
+    () =>
+      buildCrossFpsCsv(
+        crossFpsRows,
+        [
+          ui.csvHeaderRate,
+          ui.csvHeaderSameDurTc,
+          ui.csvHeaderSameDurFrames,
+          ui.csvHeaderSameFramesTc,
+          ui.csvHeaderSameFramesSec,
+        ],
+        (id) => getRateShortLabel(id, ui),
+        csvLayoutFor(lang),
+      ),
+    [crossFpsRows, ui, lang],
+  );
 
   const handleReset = () => {
     setRateId(DEFAULT_RATE_ID);

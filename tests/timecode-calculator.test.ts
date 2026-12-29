@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   DEFAULT_CLIP_LIST,
   FRAME_RATES,
+  buildCrossFpsCsv,
   buildCrossFpsTable,
   calculateBinary,
   convertFromFrames,
@@ -14,6 +15,8 @@ import {
   parseTimecode,
   sumClipList,
 } from '../src/apps/timecode-calculator/timecode.ts';
+import { readFileSync } from 'node:fs';
+import { csvLayoutFor } from '../src/lib/i18n/format.ts';
 
 function expectClose(actual: number, expected: number, tolerance = 1e-3): void {
   assert.ok(
@@ -287,5 +290,42 @@ describe('Strict validation and error paths', () => {
     const hugeSec = convertFromSeconds(9_999_999, '24');
     assert.equal(hugeSec.ok, false);
     if (!hugeSec.ok) assert.equal(hugeSec.error.code, 'overflow');
+  });
+});
+
+describe('Cross-FPS CSV download', () => {
+  const csvLines = (lang: 'en' | 'de'): string[] => {
+    const url = new URL(`../src/apps/timecode-calculator/locales/${lang}.json`, import.meta.url);
+    const { ui } = JSON.parse(readFileSync(url, 'utf8')) as { ui: Record<string, string> };
+    return buildCrossFpsCsv(
+      buildCrossFpsTable(2160, '24'),
+      [
+        ui.csvHeaderRate,
+        ui.csvHeaderSameDurTc,
+        ui.csvHeaderSameDurFrames,
+        ui.csvHeaderSameFramesTc,
+        ui.csvHeaderSameFramesSec,
+      ],
+      (id) => (id === '29.97-df' ? ui.rateShort2997Df : id),
+      csvLayoutFor(lang),
+    ).split('\n');
+  };
+
+  it("keeps ',' and decimal points for en", () => {
+    const lines = csvLines('en');
+    assert.equal(
+      lines[0],
+      'Frame rate,Same duration timecode,Same duration frames,Same frame count timecode,Same frame count seconds',
+    );
+    assert.equal(lines[5], '29.97 DF,00:01:29;29,2697,00:01:12;02,72.072');
+  });
+
+  it("uses ';' and decimal commas for de, quoting drop-frame timecodes", () => {
+    const lines = csvLines('de');
+    assert.equal(
+      lines[0],
+      'Bildrate;Timecode bei gleicher Dauer;Frames bei gleicher Dauer;Timecode bei gleicher Framezahl;Sekunden bei gleicher Framezahl',
+    );
+    assert.equal(lines[5], '29.97 DF;"00:01:29;29";2697;"00:01:12;02";72,072');
   });
 });
