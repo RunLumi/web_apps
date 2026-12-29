@@ -457,7 +457,7 @@ test('plain destinations keep the same query handling on Nginx and Apache', () =
   );
 });
 
-test('keeps a destination fragment last: Nginx puts the query before it and Apache adds NE', () => {
+test('keeps a destination fragment last, with the query placed before it on Nginx and Apache', () => {
   const keep = { defaultStatus: 301, preserveQuery: true } as const;
   const drop = { defaultStatus: 301, preserveQuery: false } as const;
 
@@ -484,17 +484,29 @@ test('keeps a destination fragment last: Nginx puts the query before it and Apac
     outputFor('/old -> /new#top 302', { platform: 'nginx', wildcardTrailingSlash: true, ...keep }),
     'location ~ ^/old/?$ { return 302 /new$is_args$args#top; }',
   );
+  const apacheFragment = [
+    'RewriteEngine On',
+    '',
+    'RewriteCond %{QUERY_STRING} .',
+    'RewriteRule ^old$ /new?%{QUERY_STRING}#top [R=301,L,NE]',
+    'RewriteRule ^old$ /new#top [R=301,L,NE]',
+  ].join('\n');
+  assert.equal(outputFor('/old -> /new#top', { platform: 'htaccess', ...keep }), apacheFragment);
+  // With no '?' in the destination, Apache passes the request query through even with preserve off.
+  assert.equal(outputFor('/old -> /new#top', { platform: 'htaccess', ...drop }), apacheFragment);
   assert.equal(
-    outputFor('/old -> /new#top', { platform: 'htaccess', ...keep }),
-    'RewriteEngine On\n\nRewriteRule ^old$ /new#top [R=301,L,QSA,NE]',
-  );
-  assert.equal(
-    outputFor('/old -> /new#top', { platform: 'htaccess', ...drop }),
-    'RewriteEngine On\n\nRewriteRule ^old$ /new#top [R=301,L,NE]',
+    outputFor('/old -> /new#top', { platform: 'htaccess', wildcardTrailingSlash: true, ...keep }),
+    [
+      'RewriteEngine On',
+      '',
+      'RewriteCond %{QUERY_STRING} .',
+      'RewriteRule ^old/?$ /new?%{QUERY_STRING}#top [R=301,L,NE]',
+      'RewriteRule ^old/?$ /new#top [R=301,L,NE]',
+    ].join('\n'),
   );
 });
 
-test('keeps a destination query as written on Nginx and sets QSA on Apache', () => {
+test('keeps a destination query as written on Nginx and combines it with the request query on Apache', () => {
   const keep = { defaultStatus: 301, preserveQuery: true } as const;
 
   assert.equal(
@@ -509,8 +521,20 @@ test('keeps a destination query as written on Nginx and sets QSA on Apache', () 
     outputFor('/old -> /new?ref=1', { platform: 'htaccess', ...keep }),
     'RewriteEngine On\n\nRewriteRule ^old$ /new?ref=1 [R=301,L,QSA]',
   );
+  const drop = { defaultStatus: 301, preserveQuery: false } as const;
   assert.equal(
     outputFor('/old -> /new?ref=1#top', { platform: 'htaccess', ...keep }),
-    'RewriteEngine On\n\nRewriteRule ^old$ /new?ref=1#top [R=301,L,QSA,NE]',
+    [
+      'RewriteEngine On',
+      '',
+      'RewriteCond %{QUERY_STRING} .',
+      'RewriteRule ^old$ /new?ref=1&%{QUERY_STRING}#top [R=301,L,NE]',
+      'RewriteRule ^old$ /new?ref=1#top [R=301,L,NE]',
+    ].join('\n'),
+  );
+  // With preserve off, Apache drops the request query when the destination has its own query.
+  assert.equal(
+    outputFor('/old -> /new?ref=1#top', { platform: 'htaccess', ...drop }),
+    'RewriteEngine On\n\nRewriteRule ^old$ /new?ref=1#top [R=301,L,NE]',
   );
 });
