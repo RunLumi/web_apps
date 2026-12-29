@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   DEFAULT_DURATION_MS,
@@ -11,6 +12,7 @@ import {
   handleValueText,
   matchPreset,
   nudgeHandle,
+  previewTrack,
   reverseBezier,
   sampleCurve,
   validateBezier,
@@ -66,6 +68,47 @@ describe('cubic-bezier-generator pure logic', () => {
     const revRes = reverseBezier(p);
     if (!revRes.ok) assert.fail(revRes.error);
     assert.deepEqual(revRes.value, { x1: 0.36, y1: 0, x2: 0.66, y2: -0.56 });
+  });
+
+  it('keeps the numbers in the English example equal to what the code computes', () => {
+    const url = new URL('../src/apps/cubic-bezier-generator/locales/en.json', import.meta.url);
+    const { example } = JSON.parse(fs.readFileSync(url, 'utf8')) as { example: string };
+    const points = PRESETS.find((preset) => preset.id === 'ease-out-back')!.points;
+    const sample = sampleCurve(points);
+    const reversed = reverseBezier(points);
+    const forward = formatBezierFunction(points);
+    if (!sample.ok || !reversed.ok || !forward.ok) assert.fail('preset must be valid');
+    const backward = formatBezierFunction(reversed.value);
+    if (!backward.ok) assert.fail(backward.error);
+    const halfway = evaluateBezierY(0.5, points.x1, points.y1, points.x2, points.y2);
+    const overshoot = ((sample.value.maxY - 1) * 100).toFixed(1);
+    for (const fact of [
+      forward.value,
+      `y reaches ${halfway.toFixed(4)}`,
+      `peaks at ${sample.value.maxY}`,
+      `(${overshoot}% overshoot`,
+      backward.value,
+    ]) {
+      assert.ok(example.includes(fact), fact);
+    }
+  });
+
+  it('scales the motion preview so overshoot stays inside the track', () => {
+    assert.deepEqual(previewTrack(0, 1), { start: 0, span: 1 });
+    for (const points of [
+      { x1: 0.34, y1: 1.6, x2: 0.64, y2: 1.6 },
+      { x1: 0.6, y1: -0.6, x2: 0.75, y2: 0.1 },
+      { x1: 0.3, y1: -0.6, x2: 0.7, y2: 1.6 },
+    ]) {
+      const sample = sampleCurve(points);
+      if (!sample.ok) assert.fail(sample.error);
+      const { minY, maxY } = sample.value;
+      const { start, span } = previewTrack(minY, maxY);
+      for (const y of [0, 1, minY, maxY]) {
+        const position = start + y * span;
+        assert.ok(position >= -1e-9 && position <= 1 + 1e-9, `${y} at ${position}`);
+      }
+    }
   });
 
   it('detects undershoot when y control point is negative', () => {

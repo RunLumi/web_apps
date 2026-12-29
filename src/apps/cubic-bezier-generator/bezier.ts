@@ -350,6 +350,16 @@ export function nudgeHandle(
   return handle === 'p1' ? { ...points, x1: nextX, y1: nextY } : { ...points, x2: nextX, y2: nextY };
 }
 
+/**
+ * Scale of the motion preview, as fractions of the rail: where progress 0 sits and how far progress 1
+ * is from it. The whole range from minY to maxY fits, so overshoot never leaves the clipped track.
+ */
+export function previewTrack(minY: number, maxY: number): { start: number; span: number } {
+  const low = Math.min(0, minY);
+  const span = 1 / (Math.max(1, maxY) - low);
+  return { start: low === 0 ? 0 : -low * span, span };
+}
+
 /** Screen-reader value of a handle. A bare pair of numbers would not say which is time. */
 export function handleValueText(x: number, y: number, xLabel: string, yLabel: string): string {
   return `${xLabel}: ${formatCoord(x)}, ${yLabel}: ${formatCoord(y)}`;

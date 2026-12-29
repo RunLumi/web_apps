@@ -1,0 +1,82 @@
+{
+  "name": "進位轉換器",
+  "title": "進位轉換器：二進位、八進位、十進位、十六進位互轉",
+  "summary": "將最大 512 位元的整數在二進位、八進位、十進位、十六進位與自訂進位（2～36）之間轉換，以 BigInt 精確運算，並可查看二補數。",
+  "description": "線上進位換算：512 位元以內的整數可在二、八、十、十六進位與 2～36 進位間互轉，以 BigInt 精確運算，附二補數與 ASCII 字元預覽。",
+  "keywords": "進位轉換器 進位換算 二進位轉十進位 十進位轉二進位 十六進位轉十進位 八進位 二補數 2的補數 bigint 8位元 16位元 32位元 64位元 ascii",
+  "steps": [
+    "選擇輸入進位（二進位、八進位、十進位、十六進位，或 2～36 的自訂進位），然後輸入整數。空格和底線會自動移除；前綴 0b、0o、0x 與輸入進位相符，或輸入進位為十進位時，也會移除。",
+    "視需要開啟或關閉數字分組與大寫字母，或顯示 2～36 的自訂輸出進位。",
+    "查看各進位的精確轉換結果，檢視 8、16、32、64 位元有號二補數的位元樣式與可列印的 ASCII 字元，任一進位的結果都能一鍵複製。"
+  ],
+  "example": "轉換十進位的 255，會得到二進位 11111111（分組顯示為 1111 1111）、八進位 377 和十六進位 FF。在固定 8 位元的二補數中，同樣這些位元視為無號位元組是 255，視為有號整數則是 -1（0xFF）。",
+  "faqs": [
+    {
+      "q": "為什麼轉換超大整數時不會出現浮點數捨入誤差？",
+      "a": "JavaScript 的一般數字超過 2^53 - 1（9,007,199,254,740,991）後，就會失去整數精確度。本工具使用最高 512 位元的 BigInt 精確運算，因此 64、128、256 和 512 位元的整數轉換時，任何一個位元都不會被捨入。"
+    },
+    {
+      "q": "二補數如何表示負數？",
+      "a": "在固定 N 位元的寬度下，最高位元是符號位元，權重為 -2^(N-1)。例如在 8 位元二補數中，-1 寫成 11111111（0xFF），位元樣式與無號數 255 完全相同。"
+    },
+    {
+      "q": "可以貼上 0xFF 這種帶前綴的值，或 0b1010_1010 這種帶底線的數字嗎？",
+      "a": "可以。用來分隔的空格和底線會自動忽略。前綴 0b、0o、0x 與輸入進位相符時會移除。輸入進位為十進位（10）時，工具會偵測前綴，改以二進位、八進位或十六進位解析。其他輸入進位下，前綴會被當成一般數字讀取。"
+    }
+  ],
+  "ui": {
+    "inputBaseLabel": "輸入進位",
+    "baseBinary": "二進位（2）",
+    "baseOctal": "八進位（8）",
+    "baseDecimal": "十進位（10）",
+    "baseHex": "十六進位（16）",
+    "baseCustom": "自訂（2～36）",
+    "customInputBaseLabel": "輸入基數（2～36）",
+    "valueLabel": "整數值",
+    "valuePlaceholder": "例如 255、0xFF、0b1010_1010 或 -1",
+    "prefixHint": "自動移除空格、底線（_），以及與所選進位相符的前綴 0b、0o、0x（十進位下三種都會移除）。",
+    "detectedBaseNote": "偵測到前綴，以 {base} 進位解析。",
+    "presetsLabel": "快速範例",
+    "preset255": "255（十六進位 0xFF）",
+    "preset42": "42（十六進位 0x2A）",
+    "preset65535": "65535（16 位元最大值）",
+    "presetInt32Max": "2147483647（INT32 最大值）",
+    "presetNegOne": "-1（有號）",
+    "optionsHeading": "顯示選項",
+    "groupToggle": "數字分組（二進位每 4 位元、十六進位每 4 個字元、十進位用逗號）",
+    "uppercaseToggle": "使用大寫字母（A–F、A–Z）",
+    "showCustomToggle": "顯示自訂輸出進位",
+    "customOutputBaseLabel": "自訂輸出基數（2～36）",
+    "resultHeading": "轉換結果",
+    "bitLengthLabel": "絕對值位元長度",
+    "bitsUnit": "位元",
+    "colBase": "進位制",
+    "colValue": "數值",
+    "colAction": "操作",
+    "rowBinary": "二進位（基數 2）",
+    "rowOctal": "八進位（基數 8）",
+    "rowDecimal": "十進位（基數 10）",
+    "rowHex": "十六進位（基數 16）",
+    "rowCustom": "{base} 進位",
+    "twosHeading": "有號數／二補數",
+    "twosNote": "固定寬度的位元樣式，可將相同的位元解讀為無號數或有號二補數。",
+    "colWidth": "寬度",
+    "colUnsigned": "無號",
+    "colSigned": "有號",
+    "colBits": "位元樣式",
+    "colHex": "十六進位值",
+    "widthLabel": "{bits} 位元",
+    "overflowLabel": "超出範圍",
+    "asciiHeading": "ASCII / UTF-8 預覽",
+    "asciiCharLabel": "字元",
+    "asciiSpaceLabel": "空格",
+    "asciiCodeLabel": "碼位 / UTF-8",
+    "asciiOutOfRange": "超出可列印的 ASCII 範圍（32～126）。",
+    "errorEmpty": "請輸入要轉換進位的整數。",
+    "errorInvalidBase": "請選擇 2 到 36 之間的整數作為進位。",
+    "errorInvalidDigit": "所選進位不接受此數字：{detail}。",
+    "invalidDigitDetail": "{digit}（{base} 進位）",
+    "errorTooLong": "輸入超過長度上限 {max} 個字元。",
+    "errorTooLarge": "數值超過支援的 BigInt {max} 位元上限。"
+  }
+}

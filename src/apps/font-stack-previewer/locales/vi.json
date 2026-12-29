@@ -2,7 +2,7 @@
   "name": "Xem trước bộ font hệ thống",
   "title": "Xem trước bộ font hệ thống & kiểm tra chuỗi fallback CSS",
   "summary": "Thử nghiệm 12 bộ font hệ thống không cần tải mạng với dấu tiếng Việt, số tabular-nums, kiểm tra chuỗi tùy chỉnh và xuất CSS/Tailwind v4.",
-  "description": "So sánh song song 12 bộ font hệ thống lấy cảm hứng từ Modern Font Stacks mà không tải bất kỳ file web font nào. Kiểm tra an toàn chuỗi font-family tùy chỉnh, đổi mẫu chữ tiếng Anh, tiếng Việt đầy đủ dấu câu, code, số liệu dashboard và đoạn văn; tùy chỉnh cỡ chữ, độ đậm, giãn dòng, giãn chữ và sao chép CSS hoặc Tailwind v4 @theme.",
+  "description": "So sánh 12 bộ font hệ thống chọn lọc, không tải web font; thử font-family tùy chỉnh, xem mẫu chữ và fallback, xuất CSS hoặc Tailwind v4.",
   "keywords": "xem truoc font he thong system font stack fallback css modern font stacks khong tai font tailwind v4 tabular nums dau tieng viet typography",
   "steps": [
     "Lọc theo Sans, Serif, Mono hoặc Display rồi chọn một trong 12 bộ font hệ thống không cần tải — hoặc nhập chuỗi font-family tùy chỉnh để kiểm tra an toàn.",

@@ -2,12 +2,12 @@
   "name": "Color Blindness Simulator",
   "title": "Color blindness simulator for palettes and photos online",
   "summary": "Preview how UI palettes and photos look with protanopia, deuteranopia, tritanopia, and monochrome vision.",
-  "description": "Test UI color palettes and local photos under protanopia, deuteranopia, tritanopia, anomalous trichromacy, and achromatopsia using linear-RGB simulation matrices right in your browser.",
+  "description": "Test palettes and local photos for protanopia, deuteranopia, tritanopia, anomalous trichromacy and achromatopsia, simulated in linear RGB in your browser.",
   "keywords": "color blindness simulator protanopia deuteranopia tritanopia achromatopsia accessibility wcag palette checker cvd",
   "steps": [
     "Choose a vision deficiency type such as Deuteranopia, Protanopia, Tritanopia, or Achromatopsia to inspect approximate prevalence and color shifts.",
     "Stay on the Palette checker tab to compare UI status colors side by side and spot pairs whose perceptual distance (ΔE*76) collapses.",
-    "Switch to the Upload photo tab to simulate JPEG, PNG, or WebP images locally on your device and download the simulated PNG."
+    "Switch to the Open photo tab to simulate JPEG, PNG, or WebP images locally on your device and download the simulated PNG."
   ],
   "example": "Under Deuteranopia simulation, #dc2626 (Error) shifts to #8f801b and #16a34a (Success) shifts to #958951. Their CIE76 perceptual distance (ΔE*76) drops from 122.3 to 21.1 (17% retained), flagging low distinction.",
   "faqs": [
@@ -20,14 +20,14 @@
       "a": "Roughly 1 in 12 men and 1 in 200 women experience some form of color vision deficiency, most commonly red-green confusion. Following WCAG 1.4.1, always pair status colors with icons, text labels, borders, or patterns so meaning remains clear."
     },
     {
-      "q": "Are my uploaded photos sent to a server?",
+      "q": "Are my photos sent to a server?",
       "a": "No. Decoding, pixel simulation, and PNG export run entirely inside your browser using the local Canvas API. Your photos never leave your device."
     }
   ],
   "ui": {
     "tabsLabel": "Simulator mode",
     "tabPalette": "Palette checker",
-    "tabPhoto": "Upload photo",
+    "tabPhoto": "Open photo",
     "visionLabel": "Vision simulation",
     "cvdNormal": "Normal trichromatic",
     "cvdNormalDesc": "Baseline color vision with no simulated deficiency (identity matrix).",
@@ -95,7 +95,7 @@
     "errorEncode": "Cannot process this image. Try another photo under 24 megapixels.",
     "processing": "Simulating image…",
     "emptyPhotoPrompt": "Choose a photo to compare original and simulated views side by side.",
-    "originalAlt": "Original uploaded photo",
+    "originalAlt": "Original photo",
     "simulatedAlt": "Photo simulated for selected vision type",
     "downloadPng": "Download simulated PNG",
     "clearPhoto": "Clear photo",

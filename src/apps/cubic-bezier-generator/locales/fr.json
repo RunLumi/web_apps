@@ -1,0 +1,70 @@
+{
+  "name": "Visualiseur CSS cubic-bezier",
+  "title": "Générateur CSS cubic-bezier : courbes d’accélération",
+  "summary": "Faites glisser les points de contrôle pour façonner des courbes d’accélération CSS, comparez le dépassement au mouvement linéaire et copiez la règle.",
+  "description": "Créez une fonction CSS cubic-bezier(x1, y1, x2, y2) : déplacez P1 et P2, comparez le dépassement au mouvement linéaire, inversez la courbe, copiez le CSS.",
+  "keywords": "css cubic-bezier générateur courbe de bézier courbe d’accélération easing animation transition fonction de temporisation dépassement overshoot",
+  "steps": [
+    "Choisissez un préréglage ou faites glisser les points P1 et P2 (ou réglez les quatre curseurs) pour modeler la courbe d’accélération.",
+    "Réglez la durée de la transition entre 150 et 2000 ms, puis appuyez sur Lecture pour comparer côte à côte votre courbe et le mouvement linéaire.",
+    "Cliquez sur Inverser la courbe pour retourner mathématiquement la temporisation, puis copiez la règle CSS de la fonction de temporisation ou la transition complète."
+  ],
+  "example": "Ease Out Back utilise cubic-bezier(0.34, 1.56, 0.64, 1). À mi-parcours (x = 0.5), y vaut 1.0874 et culmine à 1.098 (9.8 % au-delà de la destination) avant de se stabiliser à 1. Une fois inversée, la courbe devient cubic-bezier(0.36, 0, 0.66, -0.56).",
+  "faqs": [
+    {
+      "q": "Pourquoi x1 et x2 doivent-ils rester entre 0 et 1 alors que y1 et y2 peuvent dépasser ?",
+      "a": "Dans la spécification CSS Easing Functions, l’axe horizontal x représente le temps écoulé normalisé, qui ne peut qu’avancer. L’axe vertical y représente la progression en sortie : des valeurs supérieures à 1 ou inférieures à 0 créent donc des effets réalistes de dépassement et d’anticipation."
+    },
+    {
+      "q": "Quelle différence entre une courbe cubic-bezier CSS et une animation à ressort ?",
+      "a": "Une courbe cubic-bezier s’exécute toujours sur une durée fixe et compte au plus deux points de contrôle, ce qui la rend rapide et prévisible pour les transitions d’interface courantes. La physique des ressorts simule la raideur, l’amortissement et la masse : le mouvement se stabilise naturellement sur des durées variables et réagit en douceur s’il est interrompu en cours de route."
+    },
+    {
+      "q": "Faut-il toujours prendre en compte prefers-reduced-motion avec des courbes d’accélération ?",
+      "a": "Oui. Le dépassement et les longs déplacements peuvent gêner les personnes sensibles au mouvement. Placez les animations expressives dans un bloc @media (prefers-reduced-motion: no-preference), ou raccourcissez les durées et passez à de légers fondus d’opacité quand la réduction des animations est demandée."
+    }
+  ],
+  "ui": {
+    "graphLabel": "Graphique interactif de la courbe d’accélération cubic-bezier",
+    "p1HandleLabel": "Poignée du point de contrôle P1",
+    "p2HandleLabel": "Poignée du point de contrôle P2",
+    "axisTime": "Temps (x)",
+    "presetsLabel": "Préréglages",
+    "presetEase": "ease",
+    "presetEaseIn": "ease-in",
+    "presetEaseOut": "ease-out",
+    "presetEaseInOut": "ease-in-out",
+    "presetLinear": "linear",
+    "presetEaseOutBack": "Ease Out Back",
+    "presetSnappyUi": "Interface vive",
+    "presetSmoothDecel": "Décélération douce",
+    "presetMaterialStandard": "Material standard",
+    "x1Label": "x1 (temps)",
+    "y1Label": "y1 (progression)",
+    "x2Label": "x2 (temps)",
+    "y2Label": "y2 (progression)",
+    "durationLabel": "Durée",
+    "msUnit": "ms",
+    "reverseBtn": "Inverser la courbe",
+    "previewLabel": "Aperçu du mouvement",
+    "customTrack": "Courbe personnalisée",
+    "linearTrack": "Référence linéaire",
+    "playBtn": "Lecture",
+    "replayBtn": "Rejouer",
+    "statusLabel": "Profil de la courbe",
+    "statusStandard": "Classique",
+    "statusOvershoot": "Dépassement",
+    "minYLabel": "Y minimal",
+    "maxYLabel": "Y maximal",
+    "keywordLabel": "Préréglage correspondant",
+    "keywordNone": "Personnalisé",
+    "timingLabel": "Fonction de temporisation",
+    "transitionLabel": "Transition complète",
+    "copyTiming": "Copier la fonction",
+    "copyTransition": "Copier la transition",
+    "errInvalidNumber": "Saisissez des nombres finis valides.",
+    "errXOutOfRange": "Les coordonnées X doivent rester entre 0 et 1.",
+    "errYOutOfRange": "Les coordonnées Y doivent rester entre -0.6 et 1.6.",
+    "errDurationOutOfRange": "La durée doit rester entre 150 et 2000 ms."
+  }
+}

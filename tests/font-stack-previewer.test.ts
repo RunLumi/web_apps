@@ -166,3 +166,13 @@ test('platform helper classifies generic and OS fonts', () => {
   assert.equal(getFamilyPlatform('Ubuntu'), 'linux');
   assert.equal(getFamilyPlatform('Roboto'), 'android');
 });
+
+test('parseCustomFontStack accepts -apple-system and exports it unquoted', () => {
+  const result = parseCustomFontStack("-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif");
+  assert.equal(result.ok, true);
+  if (result.ok) {
+    assert.equal(result.value.cssValue, "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif");
+  }
+  assert.equal(getFamilyPlatform('-apple-system'), 'apple');
+  assert.deepEqual(parseCustomFontStack('-other, serif'), { ok: false, error: 'invalid_family' });
+});

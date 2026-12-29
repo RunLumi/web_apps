@@ -1,0 +1,74 @@
+{
+  "name": "CSS 三角形生成器",
+  "title": "CSS 三角形生成器：气泡与提示框箭头（border、clip-path）",
+  "summary": "用经典的 border 技巧或现代的 clip-path，制作 8 个方向的清晰 CSS 三角形和提示框箭头。",
+  "description": "用 border 技巧或 clip-path 在线生成 8 个方向的 CSS 三角形和提示框 ::after 箭头。设置形状、尺寸和十六进制颜色，然后复制或下载 CSS 代码。",
+  "keywords": "css 三角形生成器 css画三角形 气泡箭头 提示框小三角 tooltip border 三角形 clip-path polygon 8个方向",
+  "steps": [
+    "点击 8 个方向箭头之一，让三角形指向某条边或某个角，然后选择“border 技巧”或“clip-path”。",
+    "选择等腰、等边或不等边三角形，拖动尺寸滑块，并设置十六进制填充颜色。",
+    "如需气泡对话框的箭头，请开启提示框 ::after 规则，然后复制 CSS 规则或下载 .css 文件。"
+  ],
+  "example": "一个 40 × 24 px、颜色为 #2563eb、朝上的等腰三角形会生成 width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; 其中 40 px 的底边分成左右两条 20 px 的透明边框，而 24 px 的下边框构成可见的蓝色尖角。",
+  "faqs": [
+    {
+      "q": "经典的 CSS border 技巧是怎样画出三角形的？",
+      "a": "当元素的 width: 0 且 height: 0 时，四条边框会在尺寸为零的内容区周围沿斜线相接。给其中一条边框设置实色，并把相邻边框设为透明，就能隐藏三个楔形，只留下一个清晰的三角形，其底边和高度直接由 border-width 控制。"
+    },
+    {
+      "q": "应该用 border 技巧还是 clip-path: polygon()？",
+      "a": "如果需要兼容较旧的浏览器，请用 border 技巧，因为它只依赖基本的 CSS 边框；用于 HTML 邮件时，请在目标邮件客户端中测试，因为各家支持情况不同。在现代网页界面中，如果想使用渐变、背景图片、filter: drop-shadow() 阴影效果（应用在父元素上）或按百分比缩放的尺寸，请选择 clip-path: polygon()。"
+    },
+    {
+      "q": "如何用 ::after 定位 CSS 提示框箭头？",
+      "a": "给提示框设置 position: relative，再给 .tooltip::after 设置 content: \"\" 和 position: absolute。如果箭头在顶部，请设置 bottom: 100%; left: 50%; transform: translateX(-50%); 这样箭头平直的底边会紧贴提示框上沿，并保持水平居中。"
+    }
+  ],
+  "ui": {
+    "directionLabel": "方向",
+    "dirTop": "上",
+    "dirTopRight": "右上",
+    "dirRight": "右",
+    "dirBottomRight": "右下",
+    "dirBottom": "下",
+    "dirBottomLeft": "左下",
+    "dirLeft": "左",
+    "dirTopLeft": "左上",
+    "techniqueLabel": "CSS 实现方式",
+    "techniqueBorder": "border 技巧",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "三角形类型",
+    "shapeIsosceles": "等腰",
+    "shapeEquilateral": "等边",
+    "shapeScalene": "不等边",
+    "dimensionsLabel": "尺寸",
+    "sideLength": "边长",
+    "width": "宽度",
+    "height": "高度",
+    "offsetLeft": "左侧偏移",
+    "offsetRight": "右侧偏移",
+    "offsetTop": "上方偏移",
+    "offsetBottom": "下方偏移",
+    "computedHeight": "计算出的高度",
+    "computedTotalWidth": "总宽度",
+    "computedTotalHeight": "总高度",
+    "equilateralCornerNote": "角落三角形的两条直角边相等（45-45-90 直角三角形）。",
+    "colorLabel": "填充颜色",
+    "colorPickerLabel": "取色器",
+    "hexLabel": "十六进制颜色",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "包含提示框箭头的 ::after 规则",
+    "selectorLabel": "CSS 选择器",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "实时预览",
+    "tooltipSampleText": "提示信息",
+    "boxSizeMeta": "盒子尺寸",
+    "outputLabel": "生成的 CSS",
+    "copyCss": "复制 CSS",
+    "errorHex": "请输入有效的 3 位或 6 位十六进制颜色，例如 #2563eb 或 #fff。",
+    "errorDimension": "尺寸必须在 4 px 到 400 px 之间。",
+    "errorOffset": "偏移量必须在 0 到 400 px 之间，且两者之和至少为 4 px。",
+    "errorSelector": "请输入有效的 CSS 选择器，例如 .triangle 或 .tooltip。"
+  }
+}

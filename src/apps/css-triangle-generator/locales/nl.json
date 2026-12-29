@@ -1,0 +1,74 @@
+{
+  "name": "CSS-driehoekgenerator",
+  "title": "CSS-driehoekgenerator: tooltip-pijlen (border, clip-path)",
+  "summary": "Maak scherpe CSS-driehoeken en tooltip-pijlen in 8 richtingen met de klassieke bordertruc of het moderne clip-path.",
+  "description": "Maak CSS-driehoeken en ::after-pijlen voor tooltips in 8 richtingen, met borders of clip-path. Kies vorm, maat en hexkleur en kopieer of download de CSS.",
+  "keywords": "css driehoek generator css triangle tooltip pijl bordertruc border clip-path polygon 8 richtingen tekstballon staartje",
+  "steps": [
+    "Klik op een van de 8 kompaspijlen om je driehoek naar een zijde of hoek te richten en kies Bordertruc of clip-path.",
+    "Kies een gelijkbenige, gelijkzijdige of ongelijkzijdige vorm, versleep de schuifregelaars voor de maat en stel een hex-vulkleur in.",
+    "Zet de ::after-regel voor tooltips aan als je een pijl voor een tekstballon nodig hebt, en kopieer de CSS-regel of download het .css-bestand."
+  ],
+  "example": "Een gelijkbenige driehoek van 40 × 24 px die naar boven wijst, met kleur #2563eb, levert width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; op. De basis van 40 px wordt verdeeld over twee transparante zijborders van 20 px, terwijl de onderborder van 24 px de zichtbare blauwe punt vormt.",
+  "faqs": [
+    {
+      "q": "Hoe tekent de klassieke CSS-bordertruc een driehoek?",
+      "a": "Als een element width: 0 en height: 0 heeft, komen de vier borders met schuine naden samen in een inhoudsvak zonder afmetingen. Geef je één border een effen kleur en maak je de aangrenzende borders transparant, dan verdwijnen drie wiggen en blijft er één scherpe driehoek over, waarvan je de basis en hoogte direct met border-width bepaalt."
+    },
+    {
+      "q": "Moet ik de bordertruc of clip-path: polygon() gebruiken?",
+      "a": "Gebruik de bordertruc als je oudere browsers moet ondersteunen, omdat die alleen op gewone CSS-borders steunt; test bij HTML-e-mail in de mailprogramma's die je wilt bereiken, want de ondersteuning verschilt. Kies clip-path: polygon() voor moderne webinterfaces als je verlopen, achtergrondafbeeldingen, filter: drop-shadow() (toegepast op een bovenliggend element) of vloeiende percentagematen wilt."
+    },
+    {
+      "q": "Hoe positioneer ik een CSS-pijl voor een tooltip met ::after?",
+      "a": "Geef het tooltipvak position: relative en zet daarna content: \"\" en position: absolute op .tooltip::after. Voor een pijl bovenaan stel je bottom: 100%; left: 50%; transform: translateX(-50%); in, zodat de vlakke basis van de pijl precies op de bovenrand aansluit en horizontaal gecentreerd blijft."
+    }
+  ],
+  "ui": {
+    "directionLabel": "Richting",
+    "dirTop": "Boven",
+    "dirTopRight": "Rechtsboven",
+    "dirRight": "Rechts",
+    "dirBottomRight": "Rechtsonder",
+    "dirBottom": "Onder",
+    "dirBottomLeft": "Linksonder",
+    "dirLeft": "Links",
+    "dirTopLeft": "Linksboven",
+    "techniqueLabel": "CSS-techniek",
+    "techniqueBorder": "Bordertruc",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "Type driehoek",
+    "shapeIsosceles": "Gelijkbenig",
+    "shapeEquilateral": "Gelijkzijdig",
+    "shapeScalene": "Ongelijkzijdig",
+    "dimensionsLabel": "Afmetingen",
+    "sideLength": "Zijdelengte",
+    "width": "Breedte",
+    "height": "Hoogte",
+    "offsetLeft": "Afstand links",
+    "offsetRight": "Afstand rechts",
+    "offsetTop": "Afstand boven",
+    "offsetBottom": "Afstand onder",
+    "computedHeight": "Berekende hoogte",
+    "computedTotalWidth": "Totale breedte",
+    "computedTotalHeight": "Totale hoogte",
+    "equilateralCornerNote": "Hoekdriehoeken hebben twee gelijke benen (rechthoekige driehoek van 45-45-90).",
+    "colorLabel": "Vulkleur",
+    "colorPickerLabel": "Kleurkiezer",
+    "hexLabel": "Hexkleur",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "::after-regel voor tooltip-pijl toevoegen",
+    "selectorLabel": "CSS-selector",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "Live voorbeeld",
+    "tooltipSampleText": "Handige tooltip",
+    "boxSizeMeta": "Afmeting van het vak",
+    "outputLabel": "Gegenereerde CSS",
+    "copyCss": "CSS kopiëren",
+    "errorHex": "Vul een geldige hexkleur van 3 of 6 tekens in, zoals #2563eb of #fff.",
+    "errorDimension": "De maat moet tussen 4 px en 400 px liggen.",
+    "errorOffset": "De afstanden moeten tussen 0 en 400 px liggen en samen minstens 4 px zijn.",
+    "errorSelector": "Vul een geldige CSS-selector in, zoals .triangle of .tooltip."
+  }
+}

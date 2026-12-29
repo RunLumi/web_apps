@@ -226,3 +226,12 @@ test('formatCssPalette generates CSS custom properties with simulated hex codes'
   assert.match(css, /--color-error: #8f801b; \/\* original: #dc2626 \*\//);
   assert.match(css, /--color-success: #958951; \/\* original: #16a34a \*\//);
 });
+
+test('formatCssPalette keeps non-ASCII letters in variable names', () => {
+  const names = ['Lỗi', 'Thành công', 'Información', 'エラー'];
+  const items = names.map((name, i) => ({ id: `c${i}`, hex: '#dc2626', name }));
+  const css = formatCssPalette(items, 'normal', (item) => item.name!);
+  for (const slug of ['lỗi', 'thành-công', 'información', 'エラー']) {
+    assert.ok(css.includes(`--color-${slug}: #dc2626;`), slug);
+  }
+});

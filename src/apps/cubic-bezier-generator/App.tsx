@@ -19,6 +19,7 @@ import {
   handleValueText,
   matchPreset,
   nudgeHandle,
+  previewTrack,
   reverseBezier,
   sampleCurve,
   type BezierErrorCode,
@@ -205,6 +206,12 @@ export default function App({ ui, common }: AppProps) {
   const linearTransition = transitionActive
     ? `transform ${durationMs}ms linear`
     : 'none';
+  // Both balls share one scale, so the custom curve stays comparable with the linear one.
+  const track = sampleResult.ok
+    ? previewTrack(sampleResult.value.minY, sampleResult.value.maxY)
+    : previewTrack(0, 1);
+  const trackLeft = `calc((100% - 20px) * ${track.start})`;
+  const trackWidth = `calc((100% - 20px) * ${track.span})`;
 
   return (
     <div className="split">
@@ -611,8 +618,8 @@ export default function App({ ui, common }: AppProps) {
                   style={{
                     position: 'absolute',
                     top: -9,
-                    right: 20,
-                    left: 0,
+                    left: trackLeft,
+                    width: trackWidth,
                     height: 20,
                     transform: trackTransform,
                     transition: customTransition,
@@ -660,8 +667,8 @@ export default function App({ ui, common }: AppProps) {
                   style={{
                     position: 'absolute',
                     top: -9,
-                    right: 20,
-                    left: 0,
+                    left: trackLeft,
+                    width: trackWidth,
                     height: 20,
                     transform: trackTransform,
                     transition: linearTransition,

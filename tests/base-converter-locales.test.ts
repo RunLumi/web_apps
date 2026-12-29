@@ -16,6 +16,7 @@ const LANGS = [
   'nl',
   'ko',
   'zh-hans',
+  'zh-hant',
 ] as const;
 const dir = new URL('../src/apps/base-converter/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
