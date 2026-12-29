@@ -489,7 +489,7 @@ export default function App({ ui, common }: AppProps) {
                       {formatBigInt(stage.right)})
                     </strong>
                     <span className="meta" dir="ltr">
-                      {ui.stageResultPrefix} GCD = {formatBigInt(stage.gcd)} · LCM ={' '}
+                      {ui.stageResultPrefix} {ui.gcdShort} = {formatBigInt(stage.gcd)} · {ui.lcmShort} ={' '}
                       {formatBigInt(stage.lcm)}
                     </span>
                   </div>

@@ -81,7 +81,6 @@ export const PRESETS: readonly BezierPreset[] = [
 const EPSILON = 1e-7;
 const NEWTON_ITERATIONS = 8;
 const BISECTION_ITERATIONS = 32;
-const OVERSHOOT_TOLERANCE = 1e-4;
 
 function isFiniteNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value);
@@ -279,15 +278,18 @@ export function sampleCurve(points: BezierPoints, steps = 60): Result<CurveSampl
     }
   }
 
-  const hasOvershootHigh = maxY > 1 + OVERSHOOT_TOLERANCE;
-  const hasOvershootLow = minY < -OVERSHOOT_TOLERANCE;
+  // Judge overshoot on the rounded values the app prints, so "Overshoot" never sits beside "0 / 1".
+  const low = roundTo(minY, 3);
+  const high = roundTo(maxY, 3);
+  const hasOvershootHigh = high > 1;
+  const hasOvershootLow = low < 0;
 
   return {
     ok: true,
     value: {
       points: samples,
-      minY: roundTo(minY, 3),
-      maxY: roundTo(maxY, 3),
+      minY: low,
+      maxY: high,
       hasOvershootHigh,
       hasOvershootLow,
       hasOvershoot: hasOvershootHigh || hasOvershootLow,

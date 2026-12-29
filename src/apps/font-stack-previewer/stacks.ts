@@ -323,6 +323,8 @@ export function isGenericFamily(family: string): boolean {
 export function formatFamilyToken(family: string): string {
   const trimmed = family.trim();
   if (isGenericFamily(trimmed)) return trimmed.toLowerCase();
+  // A bare CSS-wide keyword would make the whole declaration invalid.
+  if (/^(?:inherit|initial|unset|revert|revert-layer|default)$/i.test(trimmed)) return `'${trimmed}'`;
   // Safe identifier without spaces or special punctuation stays unquoted
   if (/^(?:-apple-system|[A-Za-z][A-Za-z0-9_-]*)$/.test(trimmed)) return trimmed;
   return `'${trimmed}'`;
@@ -341,8 +343,9 @@ export function parseCustomFontStack(input: string): ParseResult<ParsedCustomSta
   if (UNSAFE_PATTERN.test(raw)) return { ok: false, error: 'unsafe_chars' };
 
   // Split by comma outside matching quotes
-  const segments: string[] = [];
+  const segments: { text: string; quoted: boolean }[] = [];
   let current = '';
+  let quoted = false;
   let quote: '"' | "'" | null = null;
 
   for (let i = 0; i < raw.length; i++) {
@@ -357,32 +360,41 @@ export function parseCustomFontStack(input: string): ParseResult<ParsedCustomSta
     }
     if (ch === '"' || ch === "'") {
       quote = ch;
+      quoted = true;
       continue;
     }
     if (ch === ',') {
-      segments.push(current);
+      segments.push({ text: current, quoted });
       current = '';
+      quoted = false;
       continue;
     }
     current += ch;
   }
 
   if (quote !== null) return { ok: false, error: 'unbalanced_quotes' };
-  segments.push(current);
+  segments.push({ text: current, quoted });
 
   if (segments.length > MAX_CUSTOM_FAMILIES) return { ok: false, error: 'too_many_families' };
 
   const families: string[] = [];
   for (const seg of segments) {
-    const cleaned = seg.trim().replace(/\s+/g, ' ');
+    const cleaned = seg.text.trim().replace(/\s+/g, ' ');
     if (!cleaned) return { ok: false, error: 'empty_family' };
     if (!SAFE_FAMILY_PATTERN.test(cleaned)) return { ok: false, error: 'invalid_family' };
-    families.push(isGenericFamily(cleaned) ? cleaned.toLowerCase() : cleaned);
+    // A quoted generic ('serif') names an installed font, not the generic keyword: keep its quotes.
+    if (isGenericFamily(cleaned)) families.push(seg.quoted ? `'${cleaned}'` : cleaned.toLowerCase());
+    else families.push(cleaned);
   }
 
   const last = families[families.length - 1];
   const hasGenericFallback = isGenericFamily(last);
-  const cssValue = families.map(formatFamilyToken).join(', ');
+  // A stack of one CSS-wide keyword stays bare, so `font-family: inherit` keeps its meaning. In a list it must be quoted.
+  const loneKeyword =
+    families.length === 1 && /^(?:inherit|initial|unset|revert|revert-layer)$/i.test(last);
+  const cssValue = loneKeyword
+    ? last.toLowerCase()
+    : families.map((family) => (family.startsWith("'") ? family : formatFamilyToken(family))).join(', ');
 
   return {
     ok: true,

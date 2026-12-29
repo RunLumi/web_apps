@@ -9,7 +9,7 @@
     "Stay on the Palette checker tab to compare UI status colors side by side and spot pairs whose perceptual distance (ΔE*76) collapses.",
     "Switch to the Open photo tab to simulate JPEG, PNG, or WebP images locally on your device and download the simulated PNG."
   ],
-  "example": "Under Deuteranopia simulation, #dc2626 (Error) shifts to #8f801b and #16a34a (Success) shifts to #958951. Their CIE76 perceptual distance (ΔE*76) drops from 122.3 to 21.1 (17% retained), flagging low distinction.",
+  "example": "Under Deuteranopia simulation, #dc2626 (Error) shifts to #8f801b and #16a34a (Success) shifts to #958951. Their CIE76 perceptual distance (ΔE*76) drops from 122.3 to 21.1 (17% retained), so the pair is marked Caution.",
   "faqs": [
     {
       "q": "How does the color blindness matrix simulation work?",

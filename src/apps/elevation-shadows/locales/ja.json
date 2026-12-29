@@ -1,0 +1,60 @@
+{
+  "name": "エレベーションシャドウ",
+  "title": "エレベーションの影一覧:Material・iOS・Tailwind",
+  "summary": "Material、iOS、Tailwind v4、SaaS向けの影のスケールを比較し、色味と不透明度を調整してトークンを書き出せます。",
+  "description": "Material、iOS、Tailwind v4、SaaSのbox-shadowスケールを明暗の背景で比較。影の色と不透明度を調整し、CSSのコピーやトークンの書き出しができます。",
+  "keywords": "エレベーション ドロップシャドウ box-shadow マテリアルデザイン iOS macOS Tailwind CSS v4 デザイントークン ダークモード",
+  "steps": [
+    "デザインシステムのスケール(Material、iOS / macOS、Tailwind、Minimal SaaS)を選び、プレビューの背景をライトとダークで切り替えます。",
+    "影の色味、不透明度の倍率(0.5×〜2.0×)、必要に応じてダークモード用の内側の縁取りを調整します。",
+    "浮き上がったカードを選んで「box-shadow をコピー」を押すと、その宣言をそのままコピーできます。スケール全体はCSS変数、Tailwind v4の@themeトークン、JSONとして書き出せます。"
+  ],
+  "example": "Materialのレベル4で、色味にクールスレート(#0f172a)、不透明度1.5×を選ぶと次のようになります:box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "エレベーションシステムでキーシャドウと環境光の影を重ねるのはなぜですか?",
+      "a": "ドロップシャドウ1枚だけでは、平板に見えたり濁って見えたりしがちです。狭くて濃いキーシャドウ(方向のある光)に、柔らかく広い環境光の影(部屋の拡散光)を重ねると、現実の面が落とす影に近づき、小さい段差でも大きい段差でも奥行きが読み取りやすくなります。"
+    },
+    {
+      "q": "ダークモードではエレベーションをどう扱えばよいですか?",
+      "a": "暗い影は黒に近い背景に溶け込み、見た目の区切りが弱くなります。ダークモード用の縁取りを有効にすると inset 0 0 0 1px rgba(255, 255, 255, 0.08) が追加され、少し明るい面の塗りと合わせて、浮き上がったカードにくっきりした半透明の縁が付きます。"
+    },
+    {
+      "q": "Tailwind v4の@themeシャドウトークンはどのように働きますか?",
+      "a": "Tailwind CSS v4では、@themeブロック内で --shadow-* 変数を定義すると、対応する shadow-* ユーティリティクラスが自動的に生成されます。Tailwind v4形式のスケールを書き出してメインのスタイルシートに貼り付ければ、shadow-md や shadow-material-4 などのトークンをマークアップで直接使えます。"
+    }
+  ],
+  "ui": {
+    "systemLabel": "デザインシステム",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "影の色味",
+    "tintBlack": "純粋な黒",
+    "tintSlate": "クールスレート",
+    "tintIndigo": "ディープインディゴ",
+    "tintMidnight": "ミッドナイトブルー",
+    "tintHexLabel": "カスタム16進カラー",
+    "invalidTint": "3桁または6桁の有効な16進カラーを入力してください(例:#0f172a)。",
+    "opacityLabel": "不透明度の倍率",
+    "surfaceLabel": "プレビューの背景",
+    "surfaceLight": "ライト",
+    "surfaceDark": "ダーク",
+    "darkHighlight": "ダークモード用の縁取り",
+    "darkHighlightHint": "内側に控えめな縁を加え、暗い背景でも浮き上がったカードがくっきり見えるようにします:",
+    "galleryTitle": "エレベーション一覧",
+    "galleryHint": "カードを選ぶと、そのbox-shadowルールを確認してコピーできます。",
+    "layerSingular": "レイヤー",
+    "layerPlural": "レイヤー",
+    "layerNone": "フラット",
+    "inspectorTitle": "選択中のエレベーション",
+    "levelLabel": "レベル",
+    "copyRule": "box-shadow をコピー",
+    "exportTitle": "スケール全体を書き出す",
+    "formatCss": "CSS変数",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "スケールをコピー"
+  }
+}

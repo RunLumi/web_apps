@@ -231,6 +231,7 @@ export default function App({ ui, common }: AppProps) {
                   <input
                     type="text"
                     dir="ltr"
+                    aria-label={ui.tintHexLabel}
                     value={tintInput}
                     aria-invalid={tintInvalid}
                     onChange={(e) => handleTintTextChange(e.target.value)}

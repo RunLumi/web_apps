@@ -1,0 +1,70 @@
+{
+  "name": "CSS cubic-bezier 視覺化工具",
+  "title": "CSS cubic-bezier 產生器：緩動曲線視覺化",
+  "summary": "拖曳控制點調整 CSS 緩動曲線，將過衝動畫與等速運動對照預覽，並複製程式碼。",
+  "description": "製作 CSS cubic-bezier(x1, y1, x2, y2) 時間函式：拖曳 P1 與 P2，比較過衝與等速運動，反轉曲線並複製 CSS。",
+  "keywords": "css cubic-bezier 產生器 緩動曲線 貝茲曲線 動畫 transition 時間函式 過衝",
+  "steps": [
+    "選擇一個內建預設組合，或拖曳 P1、P2 控制把手（也可調整四個滑桿）來塑造緩動曲線。",
+    "將轉場時間長度設在 150 到 2000 ms 之間，按下「播放」，把你的曲線與等速運動並排比較。",
+    "按下「反轉曲線」以數學方式鏡射時間變化，接著複製時間函式或完整的 transition CSS 規則。"
+  ],
+  "example": "Ease Out Back 使用 cubic-bezier(0.34, 1.56, 0.64, 1)。時間過半時（x = 0.5），y 達到 1.0874，最高升至 1.098（超出終點 9.8%），之後回到 1。反轉後得到 cubic-bezier(0.36, 0, 0.66, -0.56)。",
+  "faqs": [
+    {
+      "q": "為什麼 x1 和 x2 必須介於 0 到 1 之間，y1 和 y2 卻可以超出？",
+      "a": "在 CSS Easing Functions 中，橫軸 x 代表正規化的經過時間，時間只能往前推進，不能折返。縱軸 y 代表輸出進度，因此大於 1 或小於 0 的值會產生逼真的過衝與預備動作式的回彈效果。"
+    },
+    {
+      "q": "CSS cubic-bezier 曲線和彈簧物理動畫有什麼不同？",
+      "a": "cubic-bezier 曲線一律依固定的時間長度執行，最多只有兩個控制點，因此用於一般介面轉場時快速又可預期。彈簧物理動畫模擬剛性、阻尼和質量，讓動作能在長短不一的時間內自然靜止，並在中途被打斷時流暢回應。"
+    },
+    {
+      "q": "使用緩動曲線時，還需要支援 prefers-reduced-motion 嗎？",
+      "a": "需要。過衝和長距離轉場可能讓對動態敏感的使用者感到不適。請將表現力強的動畫包在 @media (prefers-reduced-motion: no-preference) 區塊中，或在使用者要求減少動態效果時縮短時間長度，改用細微的透明度淡入淡出。"
+    }
+  ],
+  "ui": {
+    "graphLabel": "可互動的 cubic-bezier 緩動曲線圖",
+    "p1HandleLabel": "控制點 P1 控制把手",
+    "p2HandleLabel": "控制點 P2 控制把手",
+    "axisTime": "時間 (x)",
+    "presetsLabel": "預設組合",
+    "presetEase": "ease",
+    "presetEaseIn": "ease-in",
+    "presetEaseOut": "ease-out",
+    "presetEaseInOut": "ease-in-out",
+    "presetLinear": "linear",
+    "presetEaseOutBack": "Ease Out Back",
+    "presetSnappyUi": "俐落 UI",
+    "presetSmoothDecel": "平順減速",
+    "presetMaterialStandard": "Material 標準",
+    "x1Label": "x1（時間）",
+    "y1Label": "y1（進度）",
+    "x2Label": "x2（時間）",
+    "y2Label": "y2（進度）",
+    "durationLabel": "時間長度",
+    "msUnit": "ms",
+    "reverseBtn": "反轉曲線",
+    "previewLabel": "動畫預覽",
+    "customTrack": "自訂曲線",
+    "linearTrack": "等速參考",
+    "playBtn": "播放",
+    "replayBtn": "重新播放",
+    "statusLabel": "曲線類型",
+    "statusStandard": "標準",
+    "statusOvershoot": "過衝",
+    "minYLabel": "Y 最小值",
+    "maxYLabel": "Y 最大值",
+    "keywordLabel": "相符的預設組合",
+    "keywordNone": "自訂",
+    "timingLabel": "時間函式",
+    "transitionLabel": "完整 transition",
+    "copyTiming": "複製時間函式",
+    "copyTransition": "複製 transition",
+    "errInvalidNumber": "請輸入有效的有限數值。",
+    "errXOutOfRange": "X 座標必須介於 0 到 1 之間。",
+    "errYOutOfRange": "Y 座標必須介於 -0.6 到 1.6 之間。",
+    "errDurationOutOfRange": "時間長度必須介於 150 到 2000 ms 之間。"
+  }
+}

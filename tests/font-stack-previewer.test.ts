@@ -176,3 +176,34 @@ test('parseCustomFontStack accepts -apple-system and exports it unquoted', () =>
   assert.equal(getFamilyPlatform('-apple-system'), 'apple');
   assert.deepEqual(parseCustomFontStack('-other, serif'), { ok: false, error: 'invalid_family' });
 });
+
+test('a quoted generic name stays a quoted family and is not a generic fallback', () => {
+  const quoted = parseCustomFontStack('Inter, "sans-serif"');
+  assert.ok(quoted.ok);
+  assert.equal(quoted.value.cssValue, "Inter, 'sans-serif'");
+  assert.equal(quoted.value.hasGenericFallback, false);
+  assert.equal(quoted.value.genericFallback, null);
+  assert.equal(getFamilyPlatform(quoted.value.families[1]), 'cross');
+
+  const bare = parseCustomFontStack("'serif', Sans-Serif");
+  assert.ok(bare.ok);
+  assert.equal(bare.value.cssValue, "'serif', sans-serif");
+  assert.equal(bare.value.genericFallback, 'sans-serif');
+});
+
+test('CSS-wide keywords are quoted so the exported declaration stays valid', () => {
+  for (const word of ['inherit', 'Initial', 'unset', 'revert', 'revert-layer', 'default']) {
+    const result = parseCustomFontStack(`${word}, serif`);
+    assert.ok(result.ok, word);
+    assert.equal(result.value.cssValue, `'${word}', serif`);
+  }
+  const lone = parseCustomFontStack('Inherit');
+  assert.ok(lone.ok);
+  assert.equal(lone.value.cssValue, 'inherit');
+  const loneDefault = parseCustomFontStack('default');
+  assert.ok(loneDefault.ok);
+  assert.equal(loneDefault.value.cssValue, "'default'");
+  const near = parseCustomFontStack('Inherited, serif');
+  assert.ok(near.ok);
+  assert.equal(near.value.cssValue, 'Inherited, serif');
+});

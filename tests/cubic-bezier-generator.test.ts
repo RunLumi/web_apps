@@ -111,6 +111,27 @@ describe('cubic-bezier-generator pure logic', () => {
     }
   });
 
+  it('reports overshoot only when the printed min or max Y leaves 0 to 1', () => {
+    for (const [y1, y2, expected, extreme] of [
+      [-0.02, 0.57, false, 0],
+      [0.43, 1.02, false, 1],
+      [-0.05, 0.57, true, -0.003],
+      [0.43, 1.05, true, 1.003],
+    ] as const) {
+      const res = sampleCurve({ x1: 0.5, y1, x2: 0.5, y2 });
+      if (!res.ok) assert.fail(res.error);
+      const low = y1 < 0;
+      assert.equal(low ? res.value.minY : res.value.maxY, extreme, `${y1}, ${y2}`);
+      assert.equal(res.value.hasOvershoot, expected, `${y1}, ${y2}`);
+    }
+  });
+
+  it('calls x = 0.5 the halfway time in the English example', () => {
+    const url = new URL('../src/apps/cubic-bezier-generator/locales/en.json', import.meta.url);
+    const { example } = JSON.parse(fs.readFileSync(url, 'utf8')) as { example: string };
+    assert.ok(example.includes('Halfway through the duration (x = 0.5)'), example);
+  });
+
   it('detects undershoot when y control point is negative', () => {
     const res = sampleCurve({ x1: 0.6, y1: -0.45, x2: 0.75, y2: 0.1 }, 60);
     if (!res.ok) assert.fail(res.error);
