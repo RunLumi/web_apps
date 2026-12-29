@@ -2,12 +2,12 @@
   "name": "Mô phỏng mù màu",
   "title": "Mô phỏng mù màu cho bảng màu UI và ảnh ngay trên trình duyệt",
   "summary": "Xem trước bảng màu giao diện và ảnh dưới góc nhìn mù đỏ, mù lục, mù lam và đơn sắc.",
-  "description": "Kiểm tra bảng màu UI và ảnh cá nhân theo các dạng mù màu protanopia, deuteranopia, tritanopia, giảm nhạy màu và đơn sắc bằng ma trận RGB tuyến tính trực tiếp trên thiết bị.",
+  "description": "Kiểm tra bảng màu UI và ảnh với protanopia, deuteranopia, tritanopia, giảm nhạy màu và đơn sắc bằng mô phỏng RGB tuyến tính ngay trong trình duyệt.",
   "keywords": "mô phỏng mù màu protanopia deuteranopia tritanopia đơn sắc kiểm tra bảng màu wcag khả năng tiếp cận",
   "steps": [
     "Chọn một dạng khiếm khuyết thị giác màu như Deuteranopia (mù lục), Protanopia (mù đỏ), Tritanopia (mù lam) hoặc Đơn sắc để xem tỷ lệ tham khảo và độ lệch màu.",
     "Ở tab Kiểm tra bảng màu, so sánh màu trạng thái gốc và sau mô phỏng để phát hiện cặp màu có khoảng cách cảm nhận (ΔE*76) bị suy giảm.",
-    "Chuyển sang tab Tải ảnh lên để mô phỏng ảnh JPEG, PNG hoặc WebP trực tiếp trên máy và tải về ảnh PNG kết quả."
+    "Chuyển sang tab Mở ảnh để mô phỏng ảnh JPEG, PNG hoặc WebP trực tiếp trên máy và tải về ảnh PNG kết quả."
   ],
   "example": "Với mô phỏng Deuteranopia (mù lục), màu Đỏ lỗi #dc2626 chuyển thành #8f801b và màu Xanh thành công #16a34a chuyển thành #958951. Khoảng cách cảm nhận CIE76 (ΔE*76) giảm từ 122,3 xuống 21,1 (còn 17%), cho thấy hai màu dễ bị nhầm lẫn.",
   "faqs": [
@@ -20,14 +20,14 @@
       "a": "Khoảng 1 trên 12 nam giới và 1 trên 200 nữ giới gặp một dạng rối loạn sắc giác, phổ biến nhất là khó phân biệt đỏ và xanh lá. Theo tiêu chuẩn WCAG 1.4.1, hãy luôn kết hợp màu với biểu tượng, nhãn chữ, đường viền hoặc hoa văn."
     },
     {
-      "q": "Ảnh tôi tải lên có được gửi về máy chủ không?",
+      "q": "Ảnh của tôi có được gửi về máy chủ không?",
       "a": "Không. Toàn bộ quá trình giải mã ảnh, tính toán từng điểm ảnh và xuất file PNG đều chạy cục bộ bằng Canvas API trong trình duyệt. Ảnh không bao giờ rời khỏi thiết bị của bạn."
     }
   ],
   "ui": {
     "tabsLabel": "Chế độ mô phỏng",
     "tabPalette": "Kiểm tra bảng màu",
-    "tabPhoto": "Tải ảnh lên",
+    "tabPhoto": "Mở ảnh",
     "visionLabel": "Dạng thị giác mô phỏng",
     "cvdNormal": "Thị giác bình thường",
     "cvdNormalDesc": "Thị giác màu chuẩn không có mô phỏng khiếm khuyết (ma trận đơn vị).",

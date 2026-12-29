@@ -475,7 +475,7 @@ export function formatCssPalette(
     ...items.map((item) => {
       const slug = resolveLabel(item)
         .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
         .replace(/^-+|-+$/g, '') || item.id;
       const sim = simulateColorHex(item.hex, type);
       return `--color-${slug}: ${sim}; /* original: ${normalizeHex(item.hex) ?? item.hex} */`;

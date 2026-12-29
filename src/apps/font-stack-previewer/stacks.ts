@@ -256,6 +256,7 @@ export const METRIC_ROWS: readonly MetricRow[] = [
 ];
 
 const FAMILY_PLATFORM_MAP: Record<string, PlatformId> = {
+  '-apple-system': 'apple',
   'helvetica neue': 'apple',
   avenir: 'apple',
   seravek: 'apple',
@@ -323,14 +324,15 @@ export function formatFamilyToken(family: string): string {
   const trimmed = family.trim();
   if (isGenericFamily(trimmed)) return trimmed.toLowerCase();
   // Safe identifier without spaces or special punctuation stays unquoted
-  if (/^[A-Za-z][A-Za-z0-9_-]*$/.test(trimmed)) return trimmed;
+  if (/^(?:-apple-system|[A-Za-z][A-Za-z0-9_-]*)$/.test(trimmed)) return trimmed;
   return `'${trimmed}'`;
 }
 
 // Rejects CSS injection characters: ; { } newlines, null bytes, angle brackets, backslashes, comments, url(, @, :
 const UNSAFE_PATTERN = /[;{}\r\n\0<>\\@:]|\/\*|\*\/|\burl\s*\(/i;
 // Safe individual family name characters (Unicode letters, digits, spaces, hyphen, underscore, dot, plus)
-const SAFE_FAMILY_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N} ._+-]*$/u;
+// -apple-system is the one hyphen-led name allowed: Safari only honours it unquoted.
+const SAFE_FAMILY_PATTERN = /^(?:-apple-system|[\p{L}\p{N}][\p{L}\p{N} ._+-]*)$/u;
 
 export function parseCustomFontStack(input: string): ParseResult<ParsedCustomStack> {
   const raw = input.trim();

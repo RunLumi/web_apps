@@ -1,0 +1,74 @@
+{
+  "name": "CSS 三角形產生器",
+  "title": "CSS 三角形產生器：對話泡泡與工具提示箭頭（border、clip-path）",
+  "summary": "用經典的 border 技巧或現代的 clip-path，製作 8 個方向的清晰 CSS 三角形與工具提示箭頭。",
+  "description": "用 border 技巧或 clip-path 線上產生 8 個方向的 CSS 三角形與工具提示 ::after 箭頭。設定形狀、大小與十六進位色碼，再複製或下載 CSS 程式碼。",
+  "keywords": "css 三角形產生器 css畫三角形 對話泡泡箭頭 工具提示小三角 tooltip border 三角形 clip-path polygon 8個方向",
+  "steps": [
+    "按一下 8 個方向箭頭的其中一個，讓三角形指向某一邊或某個角落，再選擇「border 技巧」或「clip-path」。",
+    "選擇等腰、正三角形或不等邊三角形，拖曳尺寸滑桿，並設定十六進位填滿色彩。",
+    "如果需要對話泡泡的箭頭，請開啟工具提示 ::after 規則，接著複製 CSS 規則或下載 .css 檔案。"
+  ],
+  "example": "一個 40 × 24 px、色碼為 #2563eb、尖端朝上的等腰三角形會產生 width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; 其中 40 px 的底邊分成左右兩條 20 px 的透明邊框，而 24 px 的下邊框則形成看得見的藍色尖角。",
+  "faqs": [
+    {
+      "q": "經典的 CSS border 技巧是怎麼畫出三角形的？",
+      "a": "當元素設為 width: 0 和 height: 0 時，四條邊框會圍著大小為零的內容區，沿斜線彼此相接。只替其中一條邊框上色，並把相鄰的邊框設為透明，就能隱藏三個楔形，留下一個清晰的三角形，底邊與高度直接由 border-width 控制。"
+    },
+    {
+      "q": "該用 border 技巧還是 clip-path: polygon()？",
+      "a": "需要支援舊版瀏覽器時請用 border 技巧，因為它只靠基本的 CSS 邊框；用在 HTML 電子郵件時，請在目標郵件軟體中實際測試，因為支援程度不一。若是現代網頁介面，想使用漸層、背景圖片、filter: drop-shadow() 陰影效果（套用在父元素上）或以百分比縮放的尺寸，請選擇 clip-path: polygon()。"
+    },
+    {
+      "q": "如何用 ::after 定位 CSS 工具提示箭頭？",
+      "a": "先替工具提示設定 position: relative，再對 .tooltip::after 設定 content: \"\" 和 position: absolute。若箭頭要放在上方，請設定 bottom: 100%; left: 50%; transform: translateX(-50%); 箭頭平直的底邊就會緊貼工具提示上緣，並維持水平置中。"
+    }
+  ],
+  "ui": {
+    "directionLabel": "方向",
+    "dirTop": "上",
+    "dirTopRight": "右上",
+    "dirRight": "右",
+    "dirBottomRight": "右下",
+    "dirBottom": "下",
+    "dirBottomLeft": "左下",
+    "dirLeft": "左",
+    "dirTopLeft": "左上",
+    "techniqueLabel": "CSS 做法",
+    "techniqueBorder": "border 技巧",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "三角形類型",
+    "shapeIsosceles": "等腰",
+    "shapeEquilateral": "正三角形",
+    "shapeScalene": "不等邊",
+    "dimensionsLabel": "尺寸",
+    "sideLength": "邊長",
+    "width": "寬度",
+    "height": "高度",
+    "offsetLeft": "左側偏移量",
+    "offsetRight": "右側偏移量",
+    "offsetTop": "上方偏移量",
+    "offsetBottom": "下方偏移量",
+    "computedHeight": "計算出的高度",
+    "computedTotalWidth": "總寬度",
+    "computedTotalHeight": "總高度",
+    "equilateralCornerNote": "角落三角形的兩股等長（45-45-90 直角三角形）。",
+    "colorLabel": "填滿色彩",
+    "colorPickerLabel": "檢色器",
+    "hexLabel": "十六進位色碼",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "加入工具提示箭頭的 ::after 規則",
+    "selectorLabel": "CSS 選取器",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "即時預覽",
+    "tooltipSampleText": "提示文字",
+    "boxSizeMeta": "方塊大小",
+    "outputLabel": "產生的 CSS",
+    "copyCss": "複製 CSS",
+    "errorHex": "請輸入有效的 3 位或 6 位十六進位色碼，例如 #2563eb 或 #fff。",
+    "errorDimension": "大小必須介於 4 px 到 400 px 之間。",
+    "errorOffset": "偏移量必須介於 0 到 400 px 之間，且兩者合計至少 4 px。",
+    "errorSelector": "請輸入有效的 CSS 選取器，例如 .triangle 或 .tooltip。"
+  }
+}

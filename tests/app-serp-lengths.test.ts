@@ -78,6 +78,8 @@ const APPS = [
   'base-converter',
   'salary-hourly-converter',
   'cubic-bezier-generator',
+  'font-stack-previewer',
+  'color-blindness-simulator',
 ] as const;
 
 for (const slug of APPS) {

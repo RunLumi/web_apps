@@ -192,11 +192,15 @@ export function previewName(
 
 export function validateSelector(raw: string): Result<string, 'invalid_selector'> {
   const trimmed = raw.trim();
+  // Quoted attribute values are masked so that their brackets and commas are not counted.
+  const bare = trimmed.replace(/"[^"]*"|'[^']*'/g, 'q');
   if (
     !trimmed ||
     trimmed.length > 64 ||
     !SELECTOR_PATTERN.test(trimmed) ||
-    splitSelectorList(trimmed).some((part) => !part)
+    // An open quote or bracket would swallow the rule and the CSS pasted after it.
+    /["'[\]]/.test(bare.replace(/\[[^[\]"']*\]/g, '')) ||
+    splitSelectorList(bare).some((part) => !part || /[>+~.:]$/.test(part))
   ) {
     return { ok: false, error: 'invalid_selector' };
   }

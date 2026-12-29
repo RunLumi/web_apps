@@ -1,0 +1,74 @@
+{
+  "name": "CSS 삼각형 생성기",
+  "title": "CSS 삼각형 생성기: 말풍선·툴팁 화살표 만들기",
+  "summary": "고전적인 border 기법이나 최신 clip-path로 8방향의 선명한 CSS 삼각형과 툴팁 화살표를 만드세요.",
+  "description": "border 기법이나 clip-path로 8방향 CSS 삼각형과 툴팁 ::after 화살표를 만드세요. 모양, 크기, HEX 색상을 정하고 CSS를 복사하거나 다운로드할 수 있습니다.",
+  "keywords": "css 삼각형 생성기 말풍선 꼬리 툴팁 화살표 border 삼각형 clip-path polygon 8방향",
+  "steps": [
+    "8개의 방향 화살표 중 하나를 눌러 삼각형이 향할 변이나 모서리를 정한 다음, border 기법 또는 clip-path를 선택합니다.",
+    "이등변삼각형, 정삼각형, 부등변삼각형 중에서 모양을 고르고 슬라이더로 크기를 조절한 뒤 HEX 채우기 색상을 지정합니다.",
+    "말풍선 화살표가 필요하면 툴팁 ::after 규칙을 켠 다음, CSS 규칙을 복사하거나 .css 파일을 다운로드합니다."
+  ],
+  "example": "40 × 24 px 크기에 색상이 #2563eb인 위쪽 방향 이등변삼각형은 width: 0; height: 0; border-style: solid; border-width: 0 20px 24px 20px; border-color: transparent transparent #2563eb transparent; 코드를 만듭니다. 40 px 밑변은 투명한 좌우 border 20 px씩으로 나뉘고, 24 px 아래쪽 border가 눈에 보이는 파란 꼭짓점을 이룹니다.",
+  "faqs": [
+    {
+      "q": "CSS border 기법은 어떻게 삼각형을 그리나요?",
+      "a": "요소에 width: 0과 height: 0을 지정하면 크기가 없는 콘텐츠 영역에서 네 개의 border가 대각선 경계로 맞닿습니다. 한쪽 border에만 색을 넣고 인접한 border를 투명하게 하면 세 조각이 가려져 선명한 삼각형 하나만 남으며, 밑변과 높이는 border-width로 바로 조절합니다."
+    },
+    {
+      "q": "border 기법과 clip-path: polygon() 중 무엇을 써야 하나요?",
+      "a": "오래된 브라우저를 지원해야 한다면 기본 CSS border만 사용하는 border 기법을 쓰세요. HTML 이메일은 지원 수준이 제각각이므로 대상 메일 프로그램에서 테스트해야 합니다. 그라데이션, 배경 이미지, filter: drop-shadow() 효과(부모 요소에 적용), 퍼센트 기반의 유동적인 크기가 필요한 최신 웹 UI에는 clip-path: polygon()을 선택하세요."
+    },
+    {
+      "q": "::after로 CSS 툴팁 화살표의 위치를 어떻게 잡나요?",
+      "a": "툴팁 상자에 position: relative를 지정한 다음, .tooltip::after에 content: \"\"와 position: absolute를 적용합니다. 위쪽 화살표라면 bottom: 100%; left: 50%; transform: translateX(-50%); 를 설정하세요. 그러면 화살표의 평평한 밑변이 위쪽 가장자리에 딱 붙고 가로 중앙에 놓입니다."
+    }
+  ],
+  "ui": {
+    "directionLabel": "방향",
+    "dirTop": "위",
+    "dirTopRight": "오른쪽 위",
+    "dirRight": "오른쪽",
+    "dirBottomRight": "오른쪽 아래",
+    "dirBottom": "아래",
+    "dirBottomLeft": "왼쪽 아래",
+    "dirLeft": "왼쪽",
+    "dirTopLeft": "왼쪽 위",
+    "techniqueLabel": "CSS 방식",
+    "techniqueBorder": "border 기법",
+    "techniqueClipPath": "clip-path",
+    "shapeLabel": "삼각형 종류",
+    "shapeIsosceles": "이등변삼각형",
+    "shapeEquilateral": "정삼각형",
+    "shapeScalene": "부등변삼각형",
+    "dimensionsLabel": "크기",
+    "sideLength": "한 변의 길이",
+    "width": "너비",
+    "height": "높이",
+    "offsetLeft": "왼쪽 오프셋",
+    "offsetRight": "오른쪽 오프셋",
+    "offsetTop": "위쪽 오프셋",
+    "offsetBottom": "아래쪽 오프셋",
+    "computedHeight": "계산된 높이",
+    "computedTotalWidth": "전체 너비",
+    "computedTotalHeight": "전체 높이",
+    "equilateralCornerNote": "모서리 삼각형은 두 변의 길이가 같은 직각이등변삼각형(45-45-90)입니다.",
+    "colorLabel": "채우기 색상",
+    "colorPickerLabel": "색상 선택기",
+    "hexLabel": "HEX 색상",
+    "hexPlaceholder": "#2563eb",
+    "tooltipToggle": "툴팁 화살표용 ::after 규칙 포함",
+    "selectorLabel": "CSS 선택자",
+    "selectorPlaceholder": ".triangle",
+    "selectorTooltipPlaceholder": ".tooltip",
+    "previewLabel": "실시간 미리보기",
+    "tooltipSampleText": "도움말 툴팁",
+    "boxSizeMeta": "상자 크기",
+    "outputLabel": "생성된 CSS",
+    "copyCss": "CSS 복사",
+    "errorHex": "#2563eb 또는 #fff처럼 3자리나 6자리의 올바른 HEX 색상을 입력하세요.",
+    "errorDimension": "크기는 4 px에서 400 px 사이여야 합니다.",
+    "errorOffset": "오프셋은 0에서 400 px 사이여야 하며 합계가 4 px 이상이어야 합니다.",
+    "errorSelector": ".triangle 또는 .tooltip처럼 올바른 CSS 선택자를 입력하세요."
+  }
+}

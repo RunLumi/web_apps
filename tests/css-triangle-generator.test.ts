@@ -282,6 +282,15 @@ test('a selector list with an empty entry is rejected', () => {
   assert.deepEqual(validateSelector('.a, .b'), { ok: true, value: '.a, .b' });
 });
 
+test('a selector that would break the generated rule is rejected', () => {
+  for (const bad of ['.a[', '.a]', '.a[data-x="y"', '.a"', ".a[x='y]", '.a >', '.a., .b', '.a:']) {
+    assert.deepEqual(validateSelector(bad), { ok: false, error: 'invalid_selector' }, bad);
+  }
+  for (const good of ['.a[data-x="]"]', ".a[x='[']", '.a > .b', '#a:hover', '.a-']) {
+    assert.deepEqual(validateSelector(good), { ok: true, value: good }, good);
+  }
+});
+
 test('preview accessible name carries the direction and box size', () => {
   assert.equal(previewName('Live preview', 'Top', 40, 24), 'Live preview: Top, 40 × 24 px');
   assert.equal(previewName('Aperçu', 'Droite', 34.6, 40), 'Aperçu: Droite, 34.6 × 40 px');

@@ -1,0 +1,70 @@
+{
+  "name": "Visualizador CSS cubic-bezier",
+  "title": "Gerador cubic-bezier CSS: curvas de aceleração",
+  "summary": "Arraste os pontos de controlo para moldar curvas de aceleração em CSS, compare a ultrapassagem com o movimento linear e copie a regra.",
+  "description": "Desenhe funções CSS cubic-bezier(x1, y1, x2, y2): mova P1 e P2, compare a ultrapassagem com o movimento linear, inverta a curva e copie o CSS.",
+  "keywords": "css cubic-bezier gerador curva de bézier curva de aceleração easing animação transition função de temporização overshoot",
+  "steps": [
+    "Escolha uma predefinição ou arraste os pontos P1 e P2 (ou ajuste os quatro controlos deslizantes) para dar forma à curva de aceleração.",
+    "Defina a duração da transição entre 150 e 2000 ms e prima Reproduzir para comparar a sua curva lado a lado com o movimento linear.",
+    "Clique em Inverter curva para espelhar matematicamente a temporização e, em seguida, copie a regra CSS da função de temporização ou a transition completa."
+  ],
+  "example": "Ease Out Back utiliza cubic-bezier(0.34, 1.56, 0.64, 1). A meio do tempo (x = 0.5), y vale 1.0874 e atinge um máximo de 1.098 (9.8% para lá do destino) antes de estabilizar em 1. Ao inverter a curva, obtém-se cubic-bezier(0.36, 0, 0.66, -0.56).",
+  "faqs": [
+    {
+      "q": "Porque é que x1 e x2 têm de estar entre 0 e 1, mas y1 e y2 podem sair desse intervalo?",
+      "a": "Na especificação CSS Easing Functions, o eixo horizontal x representa o tempo decorrido normalizado, que só pode avançar. O eixo vertical y representa o progresso do resultado, pelo que valores acima de 1 ou abaixo de 0 criam efeitos realistas de ultrapassagem e antecipação."
+    },
+    {
+      "q": "Em que difere uma curva cubic-bezier de CSS da física de molas?",
+      "a": "Uma curva cubic-bezier tem sempre uma duração fixa e no máximo dois pontos de controlo, o que a torna rápida e previsível nas transições de interface habituais. A física de molas simula rigidez, amortecimento e massa, pelo que o movimento assenta naturalmente em durações variáveis e reage com suavidade quando é interrompido a meio."
+    },
+    {
+      "q": "Devo respeitar prefers-reduced-motion ao usar curvas de aceleração?",
+      "a": "Sim. A ultrapassagem e as deslocações longas podem causar desconforto a quem é sensível ao movimento. Coloque as animações expressivas num bloco @media (prefers-reduced-motion: no-preference), ou encurte as durações e passe para esbatimentos subtis de opacidade quando for pedido movimento reduzido."
+    }
+  ],
+  "ui": {
+    "graphLabel": "Gráfico interativo da curva de aceleração cubic-bezier",
+    "p1HandleLabel": "Pega do ponto de controlo P1",
+    "p2HandleLabel": "Pega do ponto de controlo P2",
+    "axisTime": "Tempo (x)",
+    "presetsLabel": "Predefinições",
+    "presetEase": "ease",
+    "presetEaseIn": "ease-in",
+    "presetEaseOut": "ease-out",
+    "presetEaseInOut": "ease-in-out",
+    "presetLinear": "linear",
+    "presetEaseOutBack": "Ease Out Back",
+    "presetSnappyUi": "Interface rápida",
+    "presetSmoothDecel": "Abrandamento suave",
+    "presetMaterialStandard": "Material padrão",
+    "x1Label": "x1 (tempo)",
+    "y1Label": "y1 (progresso)",
+    "x2Label": "x2 (tempo)",
+    "y2Label": "y2 (progresso)",
+    "durationLabel": "Duração",
+    "msUnit": "ms",
+    "reverseBtn": "Inverter curva",
+    "previewLabel": "Pré-visualização do movimento",
+    "customTrack": "A sua curva",
+    "linearTrack": "Referência linear",
+    "playBtn": "Reproduzir",
+    "replayBtn": "Reproduzir novamente",
+    "statusLabel": "Perfil da curva",
+    "statusStandard": "Normal",
+    "statusOvershoot": "Com ultrapassagem",
+    "minYLabel": "Y mínimo",
+    "maxYLabel": "Y máximo",
+    "keywordLabel": "Predefinição correspondente",
+    "keywordNone": "Personalizada",
+    "timingLabel": "Função de temporização",
+    "transitionLabel": "Transition completa",
+    "copyTiming": "Copiar função",
+    "copyTransition": "Copiar transition",
+    "errInvalidNumber": "Introduza números finitos válidos.",
+    "errXOutOfRange": "As coordenadas X têm de estar entre 0 e 1.",
+    "errYOutOfRange": "As coordenadas Y têm de estar entre -0.6 e 1.6.",
+    "errDurationOutOfRange": "A duração tem de estar entre 150 e 2000 ms."
+  }
+}

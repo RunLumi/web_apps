@@ -2,7 +2,7 @@
   "name": "System font stack previewer",
   "title": "System font stack previewer & CSS fallback chain tester",
   "summary": "Preview 12 zero-download system font stacks with Vietnamese diacritics, tabular numbers, custom stack validation, and CSS or Tailwind v4 export.",
-  "description": "Compare 12 Modern Font Stacks-inspired system font stacks side by side with zero web font downloads. Test custom CSS font-family strings safely, switch between English, Vietnamese diacritics, code, UI metrics, and paragraph specimens, tweak size/weight/leading/tracking, inspect fallback chains, and copy CSS or Tailwind v4 @theme rules.",
+  "description": "Compare 12 curated system font stacks with no web font downloads, test a custom font-family, view specimens and fallbacks, and export CSS or Tailwind v4.",
   "keywords": "system font stack previewer modern font stacks css fallback chain tester zero download fonts tailwind v4 theme tabular nums vietnamese diacritics typography",
   "steps": [
     "Filter by Sans, Serif, Mono, or Display and click one of the 12 curated zero-download font stacks — or enter a custom CSS font-family list to test safely.",
