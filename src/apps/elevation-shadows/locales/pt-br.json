@@ -1,0 +1,60 @@
+{
+  "name": "Sombras de elevação",
+  "title": "Sombras de elevação: Material, iOS e Tailwind",
+  "summary": "Compare escalas de sombra do Material, iOS, Tailwind v4 e SaaS, ajuste a cor e a opacidade e exporte tokens.",
+  "description": "Compare box-shadow do Material, iOS, Tailwind v4 e SaaS em fundo claro ou escuro, ajuste a cor e a opacidade e copie o CSS ou exporte tokens.",
+  "keywords": "sombras de elevação material design ios macos tailwind css v4 design tokens modo escuro box-shadow sombra css",
+  "steps": [
+    "Escolha a escala de um sistema de design (Material, iOS / macOS, Tailwind ou Minimal SaaS) e alterne entre as superfícies de prévia clara e escura.",
+    "Ajuste a cor da sombra, o multiplicador de opacidade (de 0,5× a 2,0×) e, se quiser, o destaque de borda interna para o modo escuro.",
+    "Selecione um cartão elevado e clique em “Copiar box-shadow” para copiar exatamente a declaração dele, ou exporte a escala completa como variáveis CSS, tokens @theme do Tailwind v4 ou JSON."
+  ],
+  "example": "Ao selecionar o nível 4 do Material com a cor Ardósia fria (#0f172a) e opacidade de 1,5×, o resultado é: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Por que os sistemas de elevação combinam sombra principal e sombra ambiente?",
+      "a": "Uma única sombra projetada costuma parecer chapada ou suja. Combinar uma sombra principal mais justa e escura (luz direcional) com uma sombra ambiente mais suave e ampla (luz difusa do ambiente) imita como superfícies reais projetam sombras e mantém a profundidade legível tanto em níveis baixos quanto em altos."
+    },
+    {
+      "q": "Como devo tratar a elevação no modo escuro?",
+      "a": "Sombras escuras se misturam a fundos quase pretos e perdem a separação visual. Ao ativar o destaque de borda para o modo escuro, é acrescentado inset 0 0 0 1px rgba(255, 255, 255, 0.08), que dá aos cartões elevados uma borda translúcida nítida, junto com superfícies um pouco mais claras."
+    },
+    {
+      "q": "Como funcionam os tokens de sombra @theme do Tailwind v4?",
+      "a": "No Tailwind CSS v4, definir variáveis --shadow-* dentro de um bloco @theme gera automaticamente as classes utilitárias shadow-* correspondentes. Exporte a escala no formato Tailwind v4 e cole na sua folha de estilo principal para usar tokens como shadow-md ou shadow-material-4 direto na marcação."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Sistema de design",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Cor da sombra",
+    "tintBlack": "Preto puro",
+    "tintSlate": "Ardósia fria",
+    "tintIndigo": "Índigo profundo",
+    "tintMidnight": "Azul meia-noite",
+    "tintHexLabel": "Cor hex personalizada",
+    "invalidTint": "Digite uma cor hexadecimal válida com 3 ou 6 dígitos (por exemplo, #0f172a).",
+    "opacityLabel": "Multiplicador de opacidade",
+    "surfaceLabel": "Superfície de prévia",
+    "surfaceLight": "Clara",
+    "surfaceDark": "Escura",
+    "darkHighlight": "Destaque de borda no modo escuro",
+    "darkHighlightHint": "Adiciona uma borda interna sutil para que os cartões elevados continuem nítidos em fundos escuros:",
+    "galleryTitle": "Galeria de elevações",
+    "galleryHint": "Selecione um cartão para ver e copiar a regra box-shadow exata.",
+    "layerSingular": "camada",
+    "layerPlural": "camadas",
+    "layerNone": "plano",
+    "inspectorTitle": "Elevação selecionada",
+    "levelLabel": "Nível",
+    "copyRule": "Copiar box-shadow",
+    "exportTitle": "Exportar escala completa",
+    "formatCss": "Variáveis CSS",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Copiar escala"
+  }
+}

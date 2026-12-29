@@ -72,6 +72,8 @@ function getCustomErrorMessage(ui: Record<string, string>, code: CustomStackErro
       return ui.errUnbalancedQuotes;
     case 'empty_family':
       return ui.errEmptyFamily;
+    case 'missing_comma':
+      return ui.errMissingComma;
     case 'invalid_family':
       return ui.errInvalidFamily;
     case 'too_many_families':

@@ -31,6 +31,7 @@ export type CustomStackErrorCode =
   | 'unsafe_chars'
   | 'unbalanced_quotes'
   | 'empty_family'
+  | 'missing_comma'
   | 'invalid_family'
   | 'too_many_families';
 
@@ -332,9 +333,9 @@ export function formatFamilyToken(family: string): string {
 
 // Rejects CSS injection characters: ; { } newlines, null bytes, angle brackets, backslashes, comments, url(, @, :
 const UNSAFE_PATTERN = /[;{}\r\n\0<>\\@:]|\/\*|\*\/|\burl\s*\(/i;
-// Safe individual family name characters (Unicode letters, digits, spaces, hyphen, underscore, dot, plus)
+// Safe individual family name characters (Unicode letters and combining marks, digits, spaces, hyphen, underscore, dot, plus)
 // -apple-system is the one hyphen-led name allowed: Safari only honours it unquoted.
-const SAFE_FAMILY_PATTERN = /^(?:-apple-system|[\p{L}\p{N}][\p{L}\p{N} ._+-]*)$/u;
+const SAFE_FAMILY_PATTERN = /^(?:-apple-system|[\p{L}\p{N}][\p{L}\p{M}\p{N} ._+-]*)$/u;
 
 export function parseCustomFontStack(input: string): ParseResult<ParsedCustomStack> {
   const raw = input.trim();
@@ -347,6 +348,8 @@ export function parseCustomFontStack(input: string): ParseResult<ParsedCustomSta
   let current = '';
   let quoted = false;
   let quote: '"' | "'" | null = null;
+  // A quoted name must be a whole list entry; text beside it means a comma is missing.
+  let missingComma = false;
 
   for (let i = 0; i < raw.length; i++) {
     const ch = raw[i];
@@ -359,6 +362,7 @@ export function parseCustomFontStack(input: string): ParseResult<ParsedCustomSta
       continue;
     }
     if (ch === '"' || ch === "'") {
+      if (quoted || current.trim()) missingComma = true;
       quote = ch;
       quoted = true;
       continue;
@@ -369,10 +373,12 @@ export function parseCustomFontStack(input: string): ParseResult<ParsedCustomSta
       quoted = false;
       continue;
     }
+    if (quoted && ch.trim()) missingComma = true;
     current += ch;
   }
 
   if (quote !== null) return { ok: false, error: 'unbalanced_quotes' };
+  if (missingComma) return { ok: false, error: 'missing_comma' };
   segments.push({ text: current, quoted });
 
   if (segments.length > MAX_CUSTOM_FAMILIES) return { ok: false, error: 'too_many_families' };

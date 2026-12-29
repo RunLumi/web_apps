@@ -366,3 +366,88 @@ test('epsilon cleanup, parsing, bounds validation, resize, and formatting', () =
     '1,-2\n3,4',
   );
 });
+
+test('a small but non-zero determinant is not reported as singular', () => {
+  const small: Matrix = [
+    [1e-4, 0, 0],
+    [0, 1e-4, 0],
+    [0, 0, 1e-4],
+  ];
+  const det = determinant(small);
+  if (!det.ok) assert.fail(det.error);
+  assert.ok(det.value !== 0 && Math.abs(det.value - 1e-12) < 1e-20);
+  assert.equal(formatNumber(det.value), '1e-12');
+  assert.equal(inverse(small).ok, true);
+
+  const dependent = determinant([
+    [0.1, 0.2],
+    [0.3, 0.6],
+  ]);
+  if (!dependent.ok) assert.fail(dependent.error);
+  assert.equal(dependent.value, 0);
+});
+
+test('cells and scalar accept a decimal comma but not an ambiguous grouped thousand', () => {
+  for (const [raw, value] of [
+    ['1,5', 1.5],
+    ['-0,125', -0.125],
+    [',5', 0.5],
+  ] as const) {
+    assert.deepEqual(parseCellValue(raw), { ok: true, value }, raw);
+    assert.deepEqual(parseScalarValue(raw), { ok: true, value }, raw);
+  }
+  for (const raw of ['1,000', '-12,500', '1,2,3', '1.234,5']) {
+    assert.equal(parseCellValue(raw).ok, false, raw);
+    assert.equal(parseScalarValue(raw).ok, false, raw);
+  }
+});
+
+test('singular matrices read as singular despite round-off, and are never inverted', () => {
+  const singular: Matrix[] = [
+    [
+      [1, 2, 3],
+      [4, 5, 6],
+      [7, 8, 9],
+    ],
+    [
+      [0.1, 0.2, 0.3],
+      [0.4, 0.5, 0.6],
+      [0.7, 0.8, 0.9],
+    ],
+    // One row is an integer combination of the others; elimination leaves a determinant near 291.
+    [
+      [-16457, -10602, -4058, -81186],
+      [86827, -83919, 91530, 36193],
+      [44182, -32531, 41476, 116551],
+      [40819, -74128, 60416, -45407],
+    ],
+  ];
+  for (const matrix of singular) {
+    const det = determinant(matrix);
+    if (!det.ok) assert.fail(det.error);
+    assert.equal(det.value, 0);
+    const inv = inverse(matrix);
+    assert.equal(!inv.ok && inv.code, 'singular');
+  }
+});
+
+test('rank and RREF agree with the singular badge when round-off leaves a residue pivot', () => {
+  const residue: Matrix = [
+    [-16457, -10602, -4058, -81186],
+    [86827, -83919, 91530, 36193],
+    [44182, -32531, 41476, 116551],
+    [40819, -74128, 60416, -45407],
+  ];
+  const det = determinant(residue);
+  if (!det.ok) assert.fail(det.error);
+  assert.equal(det.value, 0);
+
+  const rankRes = rank(residue);
+  if (!rankRes.ok) assert.fail(rankRes.error);
+  assert.equal(rankRes.value, 3);
+
+  const reduced = rref(residue);
+  if (!reduced.ok) assert.fail(reduced.error);
+  assert.deepEqual(reduced.value.pivotCols, [0, 1, 2]);
+  assert.deepEqual(reduced.value.matrix[3], [0, 0, 0, 0]);
+});

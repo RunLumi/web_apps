@@ -9,7 +9,7 @@
     "Mit den Schnellbeispielen 360, 28 (vollkommene Zahl), 97 (Primzahl), 2026 oder 12, 18, 24 sehen Sie sofort die kanonische Zerlegung, die eulersche φ-Funktion φ(n) und ob die Zahlen teilerfremd sind.",
     "Blenden Sie den Rechenweg ein, um die schrittweise Division durch Primzahlen oder die Stufen des euklidischen Algorithmus zu prüfen, und kopieren Sie eine Zerlegung, die Teilerliste oder die ganze Zusammenfassung."
   ],
-  "example": "Die Zerlegung von 360 ergibt 2³ × 3² × 5 (2 × 2 × 2 × 3 × 3 × 5) mit 24 positiven Teilern, der Teilersumme σ(360) = 1170 (echte Teilersumme 810, abundant) und φ(360) = 96. Für die Liste 12, 18, 24 ist der ggT genau 6 und das kgV 72 (nicht teilerfremd).",
+  "example": "Die Zerlegung von 360 ergibt 2³ × 3² × 5 (2 × 2 × 2 × 3 × 3 × 5) mit 24 positiven Teilern, der Teilersumme σ(360) = 1.170 (echte Teilersumme 810, abundant) und φ(360) = 96. Für die Liste 12, 18, 24 ist der ggT genau 6 und das kgV 72 (nicht teilerfremd).",
   "faqs": [
     {
       "q": "Wie hängt die Primfaktorzerlegung mit ggT und kgV zusammen?",

@@ -17,6 +17,8 @@ import {
   simulateRgb,
   srgbToLinear,
   linearToSrgb,
+  nameFieldValue,
+  resultForType,
   type CvdType,
 } from '../src/apps/color-blindness-simulator/cvd.ts';
 
@@ -256,4 +258,18 @@ test('a typed hex draft is invalid when empty or incomplete, not when absent or 
   assert.equal(isInvalidDraft('#123'), false);
   assert.equal(isInvalidDraft('#dc2626'), false);
   assert.equal(isInvalidDraft(undefined), false);
+});
+
+test('the name field keeps spaces and an emptied value while typing', () => {
+  const item = { id: 'error', hex: '#dc2626', labelKey: 'swatchError' };
+  assert.equal(nameFieldValue(item, 'Error'), 'Error');
+  assert.equal(nameFieldValue({ ...item, name: 'My ' }, 'My'), 'My ');
+  assert.equal(nameFieldValue({ ...item, name: '' }, 'Color'), '');
+});
+
+test('a simulated photo of another vision type is not offered', () => {
+  const result = { type: 'deuteranopia' as const, url: 'blob:x' };
+  assert.equal(resultForType(result, 'deuteranopia'), result);
+  assert.equal(resultForType(result, 'protanopia'), undefined);
+  assert.equal(resultForType(undefined, 'normal'), undefined);
 });

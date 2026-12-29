@@ -51,7 +51,7 @@ function getGcdLcmErrorMessage(
   }
 }
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
   const [mode, setMode] = useState<CalculatorMode>(DEFAULT_MODE);
   const [singleInput, setSingleInput] = useState(DEFAULT_FACTORIZE_INPUT);
   const [listInput, setListInput] = useState(DEFAULT_GCD_LCM_INPUT);
@@ -87,31 +87,31 @@ export default function App({ ui, common }: AppProps) {
             ? ui.aliquotAbundant
             : ui.aliquotDeficient;
       return [
-        `${factorResult.formattedN} = ${factorResult.exponential}`,
+        `${formatBigInt(lang, factorResult.n)} = ${factorResult.exponential}`,
         `${ui.caretNotationLabel}: ${factorResult.caret}`,
         `${ui.expandedLabel}: ${factorResult.expanded}`,
         `${ui.classificationLabel}: ${primeLabel} · ${aliquotLabel}`,
-        `${ui.divisorCountLabel}: ${formatBigInt(factorResult.divisorCount)}`,
-        `${ui.sumOfDivisorsLabel}: ${formatBigInt(factorResult.sumOfDivisors)}`,
-        `${ui.properDivisorSumLabel}: ${formatBigInt(factorResult.properDivisorSum)}`,
-        `${ui.totientLabel}: ${formatBigInt(factorResult.eulerTotient)}`,
+        `${ui.divisorCountLabel}: ${formatBigInt(lang, factorResult.divisorCount)}`,
+        `${ui.sumOfDivisorsLabel}: ${formatBigInt(lang, factorResult.sumOfDivisors)}`,
+        `${ui.properDivisorSumLabel}: ${formatBigInt(lang, factorResult.properDivisorSum)}`,
+        `${ui.totientLabel}: ${formatBigInt(lang, factorResult.eulerTotient)}`,
       ].join('\n');
     }
     if (mode === 'gcd-lcm' && gcdLcmResult) {
       return [
-        `${gcdLcmResult.values.map(formatBigInt).join(', ')}`,
-        `${ui.gcdLabel}: ${formatBigInt(gcdLcmResult.gcd)}`,
-        `${ui.lcmLabel}: ${formatBigInt(gcdLcmResult.lcm)}`,
+        `${gcdLcmResult.values.map((v) => formatBigInt(lang, v)).join(', ')}`,
+        `${ui.gcdLabel}: ${formatBigInt(lang, gcdLcmResult.gcd)}`,
+        `${ui.lcmLabel}: ${formatBigInt(lang, gcdLcmResult.lcm)}`,
         `${ui.coprimeStatusLabel}: ${gcdLcmResult.isCoprime ? ui.coprimeYes : ui.coprimeNo}`,
       ].join('\n');
     }
     return '';
-  }, [mode, factorResult, gcdLcmResult, ui]);
+  }, [mode, factorResult, gcdLcmResult, ui, lang]);
 
   const divisorsText = useMemo(() => {
     if (!factorResult) return '';
-    return factorResult.divisors.map(formatBigInt).join(', ');
-  }, [factorResult]);
+    return factorResult.divisors.map((d) => formatBigInt(lang, d)).join(', ');
+  }, [factorResult, lang]);
 
   function handlePreset(presetMode: CalculatorMode, input: string) {
     setMode(presetMode);
@@ -233,6 +233,14 @@ export default function App({ ui, common }: AppProps) {
         </div>
       </div>
 
+      {/* Always mounted, so that screen readers hear each new result. */}
+      <p className="tw:sr-only" role="status">
+        {mode === 'factorize'
+          ? factorResult && `${formatBigInt(lang, factorResult.n)} = ${factorResult.exponential}`
+          : gcdLcmResult &&
+            `${ui.gcdShort} = ${formatBigInt(lang, gcdLcmResult.gcd)} · ${ui.lcmShort} = ${formatBigInt(lang, gcdLcmResult.lcm)}`}
+      </p>
+
       {mode === 'factorize' && factorResult && (
         <>
           <div className="panel stack" style={{ gap: '0.75rem' }}>
@@ -251,7 +259,7 @@ export default function App({ ui, common }: AppProps) {
               dir="ltr"
               style={{ fontSize: '1.3rem', fontWeight: 700, wordBreak: 'break-word' }}
             >
-              {factorResult.exponential} = {factorResult.formattedN}
+              {factorResult.exponential} = {formatBigInt(lang, factorResult.n)}
             </code>
 
             <div className="pair">
@@ -285,23 +293,23 @@ export default function App({ ui, common }: AppProps) {
               </div>
               <div className="stat">
                 <span className="meta">{ui.divisorCountLabel}</span>
-                <strong dir="ltr">{formatBigInt(factorResult.divisorCount)}</strong>
+                <strong dir="ltr">{formatBigInt(lang, factorResult.divisorCount)}</strong>
               </div>
             </div>
 
             <div className="panel stack" style={{ gap: '0.6rem', minWidth: 0 }}>
               <div className="stat">
                 <span className="meta">{ui.totientLabel}</span>
-                <strong dir="ltr">{formatBigInt(factorResult.eulerTotient)}</strong>
+                <strong dir="ltr">{formatBigInt(lang, factorResult.eulerTotient)}</strong>
               </div>
               <div className="pair">
                 <div className="stat">
                   <span className="meta">{ui.sumOfDivisorsLabel}</span>
-                  <strong dir="ltr">{formatBigInt(factorResult.sumOfDivisors)}</strong>
+                  <strong dir="ltr">{formatBigInt(lang, factorResult.sumOfDivisors)}</strong>
                 </div>
                 <div className="stat">
                   <span className="meta">{ui.properDivisorSumLabel}</span>
-                  <strong dir="ltr">{formatBigInt(factorResult.properDivisorSum)}</strong>
+                  <strong dir="ltr">{formatBigInt(lang, factorResult.properDivisorSum)}</strong>
                 </div>
               </div>
             </div>
@@ -313,7 +321,7 @@ export default function App({ ui, common }: AppProps) {
               style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}
             >
               <strong>
-                {ui.divisorsHeading} ({formatBigInt(factorResult.divisorCount)})
+                {ui.divisorsHeading} ({formatBigInt(lang, factorResult.divisorCount)})
               </strong>
               {divisorsText && (
                 <Copy common={common} text={divisorsText}>
@@ -324,8 +332,8 @@ export default function App({ ui, common }: AppProps) {
 
             {factorResult.divisorsTruncated && (
               <p className="meta" style={{ margin: 0 }}>
-                {ui.divisorsTruncatedPrefix} {factorResult.divisors.length}{' '}
-                {ui.divisorsTruncatedSuffix} {formatBigInt(factorResult.divisorCount)}.
+                {ui.divisorsTruncatedPrefix} {factorResult.divisors.length} {ui.divisorsTruncatedSuffix}{' '}
+                {formatBigInt(lang, factorResult.divisorCount)}.
               </p>
             )}
 
@@ -363,11 +371,11 @@ export default function App({ ui, common }: AppProps) {
                     {factorResult.divisionSteps.map((step, idx) => (
                       <tr key={idx}>
                         <td dir="ltr">{idx + 1}</td>
-                        <td dir="ltr">{formatBigInt(step.dividend)}</td>
+                        <td dir="ltr">{formatBigInt(lang, step.dividend)}</td>
                         <td dir="ltr">
-                          <strong>{formatBigInt(step.divisor)}</strong>
+                          <strong>{formatBigInt(lang, step.divisor)}</strong>
                         </td>
-                        <td dir="ltr">{formatBigInt(step.quotient)}</td>
+                        <td dir="ltr">{formatBigInt(lang, step.quotient)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -385,7 +393,7 @@ export default function App({ ui, common }: AppProps) {
               <div className="stat">
                 <span className="meta">{ui.gcdLabel}</span>
                 <strong dir="ltr" style={{ fontSize: '1.35rem', wordBreak: 'break-all' }}>
-                  {formatBigInt(gcdLcmResult.gcd)}
+                  {formatBigInt(lang, gcdLcmResult.gcd)}
                 </strong>
               </div>
               {gcdLcmResult.factorGcdExpression && (
@@ -404,7 +412,7 @@ export default function App({ ui, common }: AppProps) {
               <div className="stat">
                 <span className="meta">{ui.lcmLabel}</span>
                 <strong dir="ltr" style={{ fontSize: '1.35rem', wordBreak: 'break-all' }}>
-                  {formatBigInt(gcdLcmResult.lcm)}
+                  {formatBigInt(lang, gcdLcmResult.lcm)}
                 </strong>
               </div>
               {gcdLcmResult.factorLcmExpression && (
@@ -454,7 +462,7 @@ export default function App({ ui, common }: AppProps) {
                   {gcdLcmResult.items.map((item, idx) => (
                     <tr key={idx}>
                       <td dir="ltr" style={{ wordBreak: 'break-all' }}>
-                        {item.formattedValue}
+                        {formatBigInt(lang, item.value)}
                       </td>
                       <td dir="ltr" style={{ wordBreak: 'break-word' }}>
                         {item.tooLargeToFactor ? ui.tooLargeToFactor : item.exponential}
@@ -485,12 +493,12 @@ export default function App({ ui, common }: AppProps) {
                     style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}
                   >
                     <strong dir="ltr">
-                      {ui.stageLabel} {sIdx + 1}: ({formatBigInt(stage.left)},{' '}
-                      {formatBigInt(stage.right)})
+                      {ui.stageLabel} {sIdx + 1}: ({formatBigInt(lang, stage.left)},{' '}
+                      {formatBigInt(lang, stage.right)})
                     </strong>
                     <span className="meta" dir="ltr">
-                      {ui.stageResultPrefix} {ui.gcdShort} = {formatBigInt(stage.gcd)} · {ui.lcmShort} ={' '}
-                      {formatBigInt(stage.lcm)}
+                      {ui.stageResultPrefix} {ui.gcdShort} = {formatBigInt(lang, stage.gcd)} ·{' '}
+                      {ui.lcmShort} = {formatBigInt(lang, stage.lcm)}
                     </span>
                   </div>
                   <div className="table-scroll">
@@ -507,11 +515,11 @@ export default function App({ ui, common }: AppProps) {
                           <tr key={i}>
                             <td dir="ltr">{i + 1}</td>
                             <td dir="ltr" style={{ whiteSpace: 'nowrap' }}>
-                              {formatBigInt(step.a)} = {formatBigInt(step.quotient)} ×{' '}
-                              {formatBigInt(step.b)} + {formatBigInt(step.remainder)}
+                              {formatBigInt(lang, step.a)} = {formatBigInt(lang, step.quotient)} ×{' '}
+                              {formatBigInt(lang, step.b)} + {formatBigInt(lang, step.remainder)}
                             </td>
                             <td dir="ltr">
-                              <strong>{formatBigInt(step.remainder)}</strong>
+                              <strong>{formatBigInt(lang, step.remainder)}</strong>
                             </td>
                           </tr>
                         ))}

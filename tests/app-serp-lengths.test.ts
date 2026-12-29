@@ -82,6 +82,7 @@ const APPS = [
   'color-blindness-simulator',
   'elevation-shadows',
   'prime-gcd-lcm-calculator',
+  'matrix-calculator',
 ] as const;
 
 for (const slug of APPS) {

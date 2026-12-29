@@ -3,7 +3,22 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { analyzePalettePairs, DEFAULT_PALETTE } from '../src/apps/color-blindness-simulator/cvd.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
+const LANGS = [
+  'en',
+  'vi',
+  'es-419',
+  'es-es',
+  'de',
+  'ja',
+  'fr',
+  'pt-br',
+  'pt-pt',
+  'it',
+  'nl',
+  'ko',
+  'zh-hans',
+  'zh-hant',
+] as const;
 const dir = new URL('../src/apps/color-blindness-simulator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -46,9 +61,10 @@ const SAME_WORD: Record<string, string[]> = {
   fr: ['Original', 'Dimensions'],
   'pt-br': ['Original', 'Status'],
   'pt-pt': ['Original'],
+  nl: ['Info', 'Status'],
 };
 const UPLOAD =
-  /upload|tải (ảnh )?lên|\bsub(ir|e|es|en|ido|ida)\b|hochl[aä]d|hochgeladen|アップロード|téléverse|(?<!télé)\bcharg|\bcarreg|\bcaric/i;
+  /upload|tải (ảnh )?lên|\bsub(ir|e|es|en|ido|ida)\b|hochl[aä]d|hochgeladen|アップロード|téléverse|geüpload|업로드|上传|上傳|(?<!télé)\bcharg|\bcarreg|\bcaric/i;
 const CLAIMS = new RegExp(
   [
     '100\\s?%',
@@ -62,6 +78,11 @@ const CLAIMS = new RegExp(
     'keine Netzwerk',
     'サーバー(不要|なし|を使わ)',
     '通信(なし|ゼロ)',
+    'geen server',
+    '오프라인',
+    '서버 (없이|불필요)',
+    '离线|離線',
+    '无需服务器|無需伺服器',
   ].join('|'),
   'i',
 );
@@ -77,6 +98,10 @@ const DENIAL: Record<string, RegExp> = {
   'pt-br': /nada é enviado/i,
   'pt-pt': /nada é enviado/i,
   it: /nulla viene inviato/i,
+  nl: /niets geüpload/i,
+  ko: /업로드되지 않아요/,
+  'zh-hans': /不会上传/,
+  'zh-hant': /不會上傳/,
 };
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {

@@ -43,6 +43,7 @@
     "errUnsafeChars": "Caracteres inseguros bloqueados (;, {, }, quebras de linha, comentários, :, @ ou url()).",
     "errUnbalancedQuotes": "Verifique as aspas simples ou duplas: há uma sem fechar.",
     "errEmptyFamily": "Remova as entradas vazias causadas por vírgulas no início, no fim ou duplicadas.",
+    "errMissingComma": "Adicione uma vírgula entre os nomes de fontes: um nome entre aspas deve ser uma entrada completa.",
     "errInvalidFamily": "Um ou mais nomes de fonte contêm caracteres não aceitos.",
     "errTooManyFamilies": "Use no máximo 20 famílias de fontes em uma pilha.",
     "controlsHeading": "Amostra e controles tipográficos",

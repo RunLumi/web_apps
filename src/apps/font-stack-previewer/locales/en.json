@@ -43,6 +43,7 @@
     "errUnsafeChars": "Blocked unsafe characters (;, {, }, newlines, comments, :, @, or url()).",
     "errUnbalancedQuotes": "Check your single or double quotes — one quote is unclosed.",
     "errEmptyFamily": "Remove empty entries caused by leading, trailing, or doubled commas.",
+    "errMissingComma": "Add a comma between font names: a quoted name must be a whole entry on its own.",
     "errInvalidFamily": "One or more font names contain unsupported characters.",
     "errTooManyFamilies": "Use 20 font families or fewer in one stack.",
     "controlsHeading": "Specimen & typography controls",

@@ -9,7 +9,7 @@
     "Chọn nhanh các mẫu như 360, 28 (số hoàn hảo), 97 (số nguyên tố), 2026 hay 12, 18, 24 để xem ngay dạng lũy thừa nguyên tố, hàm Euler φ(n) và kiểm tra nguyên tố cùng nhau.",
     "Bật phần lời giải từng bước để xem bảng chia dọc thừa số nguyên tố hoặc thuật toán Euclid, sau đó sao chép dạng phân tích, danh sách ước hoặc toàn bộ tóm tắt."
   ],
-  "example": "Phân tích 360 thu được 2³ × 3² × 5 (2 × 2 × 2 × 3 × 3 × 5) với 24 ước số dương, tổng ước σ(360) = 1,170 (tổng ước thực sự 810, số thừa) và hàm Euler φ(360) = 96. Với dãy 12, 18, 24: ƯCLN = 6 và BCNN = 72 (không nguyên tố cùng nhau).",
+  "example": "Phân tích 360 thu được 2³ × 3² × 5 (2 × 2 × 2 × 3 × 3 × 5) với 24 ước số dương, tổng ước σ(360) = 1.170 (tổng ước thực sự 810, số thừa) và hàm Euler φ(360) = 96. Với dãy 12, 18, 24: ƯCLN = 6 và BCNN = 72 (không nguyên tố cùng nhau).",
   "faqs": [
     {
       "q": "Phân tích thừa số nguyên tố liên hệ thế nào với ƯCLN và BCNN?",
@@ -29,7 +29,7 @@
     "modeGcdLcm": "ƯCLN & BCNN",
     "singleInputLabel": "Số nguyên dương (n)",
     "singleInputPlaceholder": "VD: 360",
-    "singleInputHint": "Phạm vi: 2 đến 1,000,000,000,000 (10^12)",
+    "singleInputHint": "Phạm vi: 2 đến 10^12 (một nghìn tỷ)",
     "listInputLabel": "Các số nguyên dương (2 đến 20 số)",
     "listInputPlaceholder": "VD: 12, 18, 24",
     "listInputHint": "Ngăn cách bằng dấu phẩy, khoảng trắng, chấm phẩy hoặc xuống dòng",
@@ -88,7 +88,7 @@
     "errFactorEmpty": "Vui lòng nhập một số nguyên dương cần phân tích.",
     "errFactorInvalid": "Hãy nhập số nguyên hợp lệ (không có dấu thập phân, dấu âm hay chữ cái).",
     "errFactorTooSmall": "Giá trị phải lớn hơn hoặc bằng 2.",
-    "errFactorTooLarge": "Giới hạn phân tích nhanh là 1,000,000,000,000 (10^12).",
+    "errFactorTooLarge": "Giới hạn phân tích nhanh là 10^12 (một nghìn tỷ).",
     "errListEmpty": "Vui lòng nhập từ 2 đến 20 số nguyên dương.",
     "errListInvalidToken": "Giá trị không hợp lệ:",
     "errListZero": "Không chấp nhận số 0; hãy nhập số nguyên dương từ 1 trở lên.",

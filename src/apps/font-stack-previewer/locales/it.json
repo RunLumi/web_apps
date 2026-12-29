@@ -43,6 +43,7 @@
     "errUnsafeChars": "Caratteri non sicuri bloccati (;, {, }, a capo, commenti, :, @ o url()).",
     "errUnbalancedQuotes": "Controlla gli apici singoli o doppi: uno non è chiuso.",
     "errEmptyFamily": "Rimuovi le voci vuote dovute a virgole iniziali, finali o doppie.",
+    "errMissingComma": "Aggiungi una virgola tra i nomi dei font: un nome tra virgolette deve essere una voce a sé.",
     "errInvalidFamily": "Uno o più nomi di font contengono caratteri non supportati.",
     "errTooManyFamilies": "Usa al massimo 20 famiglie di font in uno stack.",
     "controlsHeading": "Specimen e controlli tipografici",

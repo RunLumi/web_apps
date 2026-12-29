@@ -6,10 +6,10 @@
   "keywords": "elevation schatten box-shadow material design ios macos tailwind css v4 design tokens dark mode schlagschatten",
   "steps": [
     "Wähle die Skala eines Designsystems (Material, iOS / macOS, Tailwind oder Minimal SaaS) und wechsle zwischen heller und dunkler Vorschaufläche.",
-    "Passe den Farbton des Schattens, den Deckkraft-Multiplikator (0.5× bis 2.0×) und bei Bedarf den inneren Randakzent für den Dark Mode an.",
+    "Passe den Farbton des Schattens, den Deckkraft-Multiplikator (0,5× bis 2,0×) und bei Bedarf den inneren Randakzent für den Dark Mode an.",
     "Wähle eine erhöhte Karte aus und klicke auf „box-shadow kopieren“, um genau ihre Deklaration zu kopieren, oder exportiere die ganze Skala als CSS-Variablen, Tailwind-v4-@theme-Tokens oder JSON."
   ],
-  "example": "Material-Stufe 4 mit dem Farbton Kühles Schiefergrau (#0f172a) und dem Deckkraft-Multiplikator 1.5× ergibt: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "example": "Material-Stufe 4 mit dem Farbton Kühles Schiefergrau (#0f172a) und dem Deckkraft-Multiplikator 1,5× ergibt: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
   "faqs": [
     {
       "q": "Warum schichten Elevation-Systeme Haupt- und Umgebungsschatten übereinander?",

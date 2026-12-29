@@ -15,6 +15,7 @@ import {
   exportScale,
   formatBoxShadowRule,
   formatLevelValue,
+  formatMultiplier,
   getExportFileName,
   getTokenVarName,
   isValidHexColor,
@@ -24,7 +25,7 @@ import {
   type SurfaceMode,
 } from './shadows';
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
   const [systemId, setSystemId] = useState<ElevationSystemId>('material');
   const [selectedToken, setSelectedToken] = useState<string>(
     ELEVATION_SYSTEMS.material.defaultLevel,
@@ -259,6 +260,7 @@ export default function App({ ui, common }: AppProps) {
               max={OPACITY_MAX}
               step={OPACITY_STEP}
               unit="×"
+              format={(value) => formatMultiplier(value, lang)}
               onChange={setOpacity}
             />
             <label className="check" style={{ alignItems: 'start' }}>

@@ -90,6 +90,20 @@ export const MATRIX_PRESETS: readonly MatrixPreset[] = [
 
 const NUMBER_PATTERN = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 
+// A grouped thousand such as 1,000 is ambiguous, so it stays invalid rather than being read as 1.
+const GROUPED_THOUSAND = /^[+-]?[1-9]\d{0,2},\d{3}$/;
+
+// Decimal keypads in many locales offer only a comma.
+function normalizeNumberInput(raw: string): string {
+  const trimmed = raw.trim();
+  return GROUPED_THOUSAND.test(trimmed) ? trimmed : trimmed.replace(',', '.');
+}
+
+// Snaps floating-point noise to a nearby integer, but never turns a small non-zero value into 0.
+function snapInteger(value: number): number {
+  return Math.round(value) === 0 ? value : cleanNumber(value);
+}
+
 function fail<T>(code: MatrixErrorCode, error: string): MatrixResult<T> {
   return { ok: false, code, error };
 }
@@ -127,7 +141,7 @@ export function resizeGrid(grid: string[][], rows: number, cols: number): string
 }
 
 export function parseCellValue(raw: string): MatrixResult<number> {
-  const trimmed = raw.trim();
+  const trimmed = normalizeNumberInput(raw);
   if (!trimmed || !NUMBER_PATTERN.test(trimmed)) {
     return fail('invalidCell', `Invalid number: "${raw}".`);
   }
@@ -139,7 +153,7 @@ export function parseCellValue(raw: string): MatrixResult<number> {
 }
 
 export function parseScalarValue(raw: string): MatrixResult<number> {
-  const trimmed = raw.trim();
+  const trimmed = normalizeNumberInput(raw);
   if (!trimmed || !NUMBER_PATTERN.test(trimmed)) {
     return fail('invalidScalar', `Invalid scalar value: "${raw}".`);
   }
@@ -273,7 +287,12 @@ export function determinant(m: Matrix): MatrixResult<number> {
     }
   }
 
-  const result = cleanNumber(sign * det);
+  // A determinant within round-off of zero, relative to the row sizes, means the matrix is singular.
+  const scale = data.reduce((product, row) => product * Math.max(...row.map(Math.abs)), 1);
+  if (Math.abs(det) <= rows * Number.EPSILON * scale) {
+    return { ok: true, value: 0 };
+  }
+  const result = snapInteger(sign * det);
   if (!Number.isFinite(result)) {
     return fail('nonFiniteResult', 'Determinant overflowed floating-point range.');
   }
@@ -286,6 +305,12 @@ export function inverse(m: Matrix): MatrixResult<Matrix> {
   const { rows, cols, data } = v.value;
   if (rows !== cols) {
     return fail('notSquare', `Inverse requires a square matrix, got ${rows}×${cols}.`);
+  }
+
+  // The same test as the singular badge, so the two never disagree.
+  const det = determinant(data);
+  if (det.ok && det.value === 0) {
+    return fail('singular', 'Matrix is singular (determinant is 0) and has no inverse.');
   }
 
   const n = rows;
@@ -383,6 +408,9 @@ export function rref(m: Matrix): MatrixResult<RrefValue> {
   const tol = pivotTolerance(a);
   const pivotCols: number[] = [];
   let pivotRow = 0;
+  // Uses the determinant's zero test, so rank and RREF agree with the singular badge.
+  const det = rows === cols ? determinant(data) : null;
+  const singular = det !== null && det.ok && det.value === 0;
 
   for (let col = 0; col < cols && pivotRow < rows; col++) {
     let bestRow = pivotRow;
@@ -395,7 +423,8 @@ export function rref(m: Matrix): MatrixResult<RrefValue> {
       }
     }
 
-    if (maxAbs <= tol) {
+    // In a singular matrix, a pivot that would complete full rank is round-off.
+    if (maxAbs <= tol || (singular && pivotRow === rows - 1)) {
       for (let r = pivotRow; r < rows; r++) {
         a[r][col] = 0;
       }
@@ -554,7 +583,8 @@ export function multiplyMatrices(a: Matrix, b: Matrix): MatrixResult<Matrix> {
 }
 
 export function formatNumber(value: number, maxDecimals = 6): string {
-  const cleaned = cleanNumber(value);
+  // Matrix results arrive already cleaned; a tiny determinant must not print as 0.
+  const cleaned = snapInteger(value);
   if (!Number.isFinite(cleaned)) return String(cleaned);
   if (cleaned === 0) return '0';
   const abs = Math.abs(cleaned);

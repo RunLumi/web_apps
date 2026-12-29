@@ -470,6 +470,22 @@ export function analyzePalettePairs(
   return pairs;
 }
 
+/**
+ * Text shown in the editable name field. A typed name is kept as typed, so a
+ * space or an emptied field is not trimmed or refilled while the user edits.
+ */
+export function nameFieldValue(item: PaletteItem, fallback: string): string {
+  return item.name ?? fallback;
+}
+
+/** A simulated photo is current only while its type is still the selected one. */
+export function resultForType<T extends { type: CvdType }>(
+  result: T | undefined,
+  type: CvdType,
+): T | undefined {
+  return result?.type === type ? result : undefined;
+}
+
 export function formatCssPalette(
   items: readonly PaletteItem[],
   type: CvdType,

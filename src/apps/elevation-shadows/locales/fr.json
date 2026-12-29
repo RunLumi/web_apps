@@ -1,0 +1,60 @@
+{
+  "name": "Ombres d’élévation",
+  "title": "Ombres d’élévation Material, iOS et Tailwind : référence",
+  "summary": "Comparez les échelles d’ombres Material, iOS, Tailwind v4 et SaaS, réglez teinte et opacité, puis exportez les tokens.",
+  "description": "Comparez les box-shadow Material, iOS, Tailwind v4 et SaaS sur fond clair ou sombre, réglez teinte et opacité, puis copiez le CSS ou exportez les tokens.",
+  "keywords": "ombres d’élévation material design ios macos tailwind css v4 design tokens mode sombre box-shadow ombre portée",
+  "steps": [
+    "Choisissez l’échelle d’un système de design (Material, iOS / macOS, Tailwind ou Minimal SaaS) et basculez entre les surfaces d’aperçu claire et sombre.",
+    "Réglez la teinte de l’ombre, le multiplicateur d’opacité (de 0,5× à 2,0×) et, si vous le souhaitez, le liseré intérieur pour le mode sombre.",
+    "Sélectionnez une carte surélevée, puis cliquez sur « Copier box-shadow » pour copier exactement sa déclaration, ou exportez toute l’échelle en variables CSS, en tokens @theme Tailwind v4 ou en JSON."
+  ],
+  "example": "Le niveau 4 de Material avec la teinte Ardoise froide (#0f172a) et une opacité de 1,5× donne : box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Pourquoi les systèmes d’élévation superposent-ils ombre principale et ombre ambiante ?",
+      "a": "Une seule ombre portée paraît souvent plate ou terne. Associer une ombre principale plus resserrée et plus foncée (lumière directionnelle) à une ombre ambiante plus douce et plus large (lumière diffuse de la pièce) imite la façon dont les surfaces réelles projettent leurs ombres et garde la profondeur lisible des petits niveaux d’élévation aux grands."
+    },
+    {
+      "q": "Comment gérer l’élévation en mode sombre ?",
+      "a": "Les ombres foncées se fondent dans les arrière-plans presque noirs et ne séparent plus visuellement les plans. Activer le liseré pour le mode sombre ajoute inset 0 0 0 1px rgba(255, 255, 255, 0.08), ce qui donne aux cartes surélevées un bord translucide net, en complément de surfaces légèrement plus claires."
+    },
+    {
+      "q": "Comment fonctionnent les tokens d’ombre @theme de Tailwind v4 ?",
+      "a": "Dans Tailwind CSS v4, définir des variables --shadow-* dans un bloc @theme génère automatiquement les classes utilitaires shadow-* correspondantes. Exportez l’échelle au format Tailwind v4 et collez-la dans votre feuille de style principale pour utiliser des tokens comme shadow-md ou shadow-material-4 directement dans le balisage."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Système de design",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Teinte de l’ombre",
+    "tintBlack": "Noir pur",
+    "tintSlate": "Ardoise froide",
+    "tintIndigo": "Indigo profond",
+    "tintMidnight": "Bleu nuit",
+    "tintHexLabel": "Couleur hex personnalisée",
+    "invalidTint": "Saisissez une couleur hexadécimale valide à 3 ou 6 chiffres (par exemple #0f172a).",
+    "opacityLabel": "Multiplicateur d’opacité",
+    "surfaceLabel": "Surface d’aperçu",
+    "surfaceLight": "Claire",
+    "surfaceDark": "Sombre",
+    "darkHighlight": "Liseré pour le mode sombre",
+    "darkHighlightHint": "Ajoute un fin bord intérieur pour que les cartes surélevées restent nettes sur fond sombre :",
+    "galleryTitle": "Galerie d’élévations",
+    "galleryHint": "Sélectionnez une carte pour examiner et copier sa règle box-shadow exacte.",
+    "layerSingular": "couche",
+    "layerPlural": "couches",
+    "layerNone": "à plat",
+    "inspectorTitle": "Élévation sélectionnée",
+    "levelLabel": "Niveau",
+    "copyRule": "Copier box-shadow",
+    "exportTitle": "Exporter toute l’échelle",
+    "formatCss": "Variables CSS",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Copier l’échelle"
+  }
+}
