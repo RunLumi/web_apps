@@ -254,6 +254,11 @@ export function isValidHex(hex: string): boolean {
   return parseHex(hex) !== null;
 }
 
+/** True when a typed hex draft exists (even an empty one) and is not a color. */
+export function isInvalidDraft(draft: string | undefined): boolean {
+  return draft !== undefined && !isValidHex(draft);
+}
+
 export function normalizeHex(hex: string): string | null {
   const rgb = parseHex(hex);
   return rgb ? rgbToHex(rgb) : null;
@@ -470,6 +475,7 @@ export function formatCssPalette(
   type: CvdType,
   resolveLabel: (item: PaletteItem) => string,
 ): string {
+  const used = new Set<string>();
   const lines = [
     `/* Simulated: ${type} */`,
     ...items.map((item) => {
@@ -477,8 +483,12 @@ export function formatCssPalette(
         .toLowerCase()
         .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
         .replace(/^-+|-+$/g, '') || item.id;
+      // A repeated property name would silently override the earlier color.
+      let name = slug;
+      for (let n = 2; used.has(name); n++) name = `${slug}-${n}`;
+      used.add(name);
       const sim = simulateColorHex(item.hex, type);
-      return `--color-${slug}: ${sim}; /* original: ${normalizeHex(item.hex) ?? item.hex} */`;
+      return `--color-${name}: ${sim}; /* original: ${normalizeHex(item.hex) ?? item.hex} */`;
     }),
   ];
   return lines.join('\n');

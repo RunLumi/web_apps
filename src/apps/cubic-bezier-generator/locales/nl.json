@@ -1,0 +1,70 @@
+{
+  "name": "CSS cubic-bezier-visualisatie",
+  "title": "CSS cubic-bezier generator voor easingcurves",
+  "summary": "Sleep de controlepunten om CSS-easingcurves te vormen, vergelijk de overshoot met lineaire beweging en kopieer de regel.",
+  "description": "Maak een CSS-timingfunctie met cubic-bezier(x1, y1, x2, y2): sleep P1 en P2, vergelijk de overshoot met lineair, keer de curve om en kopieer de CSS.",
+  "keywords": "css cubic-bezier generator easing curve animatie transition timingfunctie overshoot bezier",
+  "steps": [
+    "Kies een voorinstelling of sleep de handgrepen P1 en P2 (of gebruik de vier schuifregelaars) om de easingcurve te vormen.",
+    "Stel de duur van de overgang in tussen 150 en 2000 ms en klik op Afspelen om je curve naast een lineaire beweging te vergelijken.",
+    "Klik op Curve omkeren om de timing wiskundig te spiegelen en kopieer daarna alleen de timingfunctie of de volledige CSS-regel voor de transition."
+  ],
+  "example": "Ease Out Back gebruikt cubic-bezier(0.34, 1.56, 0.64, 1). Halverwege de tijd (x = 0.5) bereikt y 1.0874, piekt op 1.098 (9.8% voorbij de eindpositie) en komt daarna tot rust op 1. Omgekeerd levert dit cubic-bezier(0.36, 0, 0.66, -0.56) op.",
+  "faqs": [
+    {
+      "q": "Waarom moeten x1 en x2 tussen 0 en 1 blijven, terwijl y1 en y2 mogen doorschieten?",
+      "a": "In CSS Easing Functions stelt de horizontale x-as de genormaliseerde verstreken tijd voor, die vooruit moet lopen zonder terug te gaan in de tijd. De verticale y-as stelt de voortgang van de uitvoer voor, dus waarden boven 1 of onder 0 geven realistische bounce-effecten met overshoot en anticipatie."
+    },
+    {
+      "q": "Wat is het verschil tussen een CSS cubic-bezier-curve en veerfysica?",
+      "a": "Een cubic-bezier-curve loopt altijd gedurende een vaste duur en heeft hoogstens twee controlepunten, waardoor ze snel en voorspelbaar is voor gewone UI-overgangen. Veerfysica simuleert stijfheid, demping en massa, zodat de beweging over een wisselende duur natuurlijk tot rust komt en soepel reageert als ze onderweg wordt onderbroken."
+    },
+    {
+      "q": "Moet ik prefers-reduced-motion nog ondersteunen als ik easingcurves gebruik?",
+      "a": "Ja. Overshoot en overgangen over grote afstanden kunnen onaangenaam zijn voor gebruikers die gevoelig zijn voor beweging. Zet opvallende animaties in een blok @media (prefers-reduced-motion: no-preference), of verkort de duur en schakel over op subtiele opacity-fades wanneer om minder beweging wordt gevraagd."
+    }
+  ],
+  "ui": {
+    "graphLabel": "Interactieve grafiek van de cubic-bezier-easingcurve",
+    "p1HandleLabel": "Handgreep van controlepunt P1",
+    "p2HandleLabel": "Handgreep van controlepunt P2",
+    "axisTime": "Tijd (x)",
+    "presetsLabel": "Voorinstellingen",
+    "presetEase": "ease",
+    "presetEaseIn": "ease-in",
+    "presetEaseOut": "ease-out",
+    "presetEaseInOut": "ease-in-out",
+    "presetLinear": "linear",
+    "presetEaseOutBack": "Ease Out Back",
+    "presetSnappyUi": "Snelle UI",
+    "presetSmoothDecel": "Vloeiend afremmen",
+    "presetMaterialStandard": "Material-standaard",
+    "x1Label": "x1 (tijd)",
+    "y1Label": "y1 (voortgang)",
+    "x2Label": "x2 (tijd)",
+    "y2Label": "y2 (voortgang)",
+    "durationLabel": "Duur",
+    "msUnit": "ms",
+    "reverseBtn": "Curve omkeren",
+    "previewLabel": "Bewegingsvoorbeeld",
+    "customTrack": "Eigen curve",
+    "linearTrack": "Lineaire referentie",
+    "playBtn": "Afspelen",
+    "replayBtn": "Opnieuw afspelen",
+    "statusLabel": "Curveprofiel",
+    "statusStandard": "Standaard",
+    "statusOvershoot": "Met overshoot",
+    "minYLabel": "Laagste Y",
+    "maxYLabel": "Hoogste Y",
+    "keywordLabel": "Overeenkomende voorinstelling",
+    "keywordNone": "Aangepast",
+    "timingLabel": "Timingfunctie",
+    "transitionLabel": "Volledige transition",
+    "copyTiming": "Timing kopiëren",
+    "copyTransition": "Transition kopiëren",
+    "errInvalidNumber": "Voer geldige, eindige getallen in.",
+    "errXOutOfRange": "X-coördinaten moeten tussen 0 en 1 liggen.",
+    "errYOutOfRange": "Y-coördinaten moeten tussen -0.6 en 1.6 liggen.",
+    "errDurationOutOfRange": "De duur moet tussen 150 en 2000 ms liggen."
+  }
+}

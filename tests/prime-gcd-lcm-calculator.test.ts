@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import fs from 'node:fs';
 import {
   MAX_DISPLAY_DIVISORS,
   MAX_FACTORIZE,
@@ -230,4 +231,58 @@ test('rejects invalid, zero, and out-of-bounds inputs', () => {
   const overVal = parseGcdLcmInput('12, ' + '9'.repeat(31));
   assert.equal(overVal.ok, false);
   if (!overVal.ok) assert.equal(overVal.error, 'value_too_large');
+});
+
+test('accepts ideographic and full-width list separators', () => {
+  const parsed = parseGcdLcmInput('12\u300118\uFF0C24\uFF1B30');
+  if (!parsed.ok) assert.fail(parsed.error);
+  assert.deepEqual(parsed.value, [12n, 18n, 24n, 30n]);
+
+  const bad = parseGcdLcmInput('12\u3001abc');
+  assert.equal(bad.ok, false);
+  if (!bad.ok) assert.equal(bad.detail, 'abc');
+});
+
+test('bounds huge tokens and shortens the echoed detail', () => {
+  const limit = `1${'0'.repeat(30)}`;
+  const atLimit = parseGcdLcmInput(`000${limit}, 2`);
+  if (!atLimit.ok) assert.fail(atLimit.error);
+  assert.equal(atLimit.value[0], 10n ** 30n);
+
+  for (const [token, error] of [
+    ['9'.repeat(5000), 'value_too_large'],
+    ['x'.repeat(5000), 'invalid_token'],
+    ['0'.repeat(5000), 'zero_not_allowed'],
+  ]) {
+    const res = parseGcdLcmInput(`12 ${token}`);
+    assert.equal(res.ok, false);
+    if (!res.ok) {
+      assert.equal(res.error, error);
+      assert.equal(res.detail, `${token.slice(0, 40)}\u2026`);
+    }
+  }
+
+  const single = parseFactorizeInput('9'.repeat(5000));
+  assert.equal(single.ok, false);
+  if (!single.ok) assert.equal(single.error, 'too_large');
+});
+
+test('the echoed detail never ends in half of a surrogate pair', () => {
+  const token = `${'x'.repeat(39)}\u{1F600}`;
+  const res = parseGcdLcmInput(`12 ${token}`);
+  assert.equal(res.ok, false);
+  if (!res.ok) assert.equal(res.detail, `${'x'.repeat(39)}\u2026`);
+});
+
+test('Euclidean stage results use the localized GCD and LCM abbreviations', () => {
+  const read = (file: string) =>
+    fs.readFileSync(new URL(`../src/apps/prime-gcd-lcm-calculator/${file}`, import.meta.url), 'utf8');
+  const app = read('App.tsx');
+  assert.match(app, /\{ui\.gcdShort\} = /);
+  assert.match(app, /\{ui\.lcmShort\} =/);
+  assert.doesNotMatch(app, /GCD = \{|LCM =\{/);
+
+  const vi = JSON.parse(read('locales/vi.json')) as { ui: Record<string, string> };
+  assert.equal(vi.ui.gcdShort, '\u01AFCLN');
+  assert.equal(vi.ui.lcmShort, 'BCNN');
 });

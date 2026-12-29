@@ -2,12 +2,12 @@
   "name": "Elevation shadows",
   "title": "Material, iOS & Tailwind Elevation Shadow Reference",
   "summary": "Compare Material, iOS, Tailwind v4, and SaaS shadow scales, tune tint and opacity, and export tokens.",
-  "description": "Browse curated Material Design, Apple iOS/macOS, Tailwind CSS v4, and Minimal SaaS elevation shadows on light or dark surfaces. Customize shadow tint, opacity multiplier, and dark-mode border highlight, then copy single rules or export CSS variables, Tailwind @theme tokens, and JSON.",
+  "description": "Compare Material, iOS, Tailwind v4 and SaaS box-shadow scales on light or dark surfaces, tune tint and opacity, then copy CSS or export tokens.",
   "keywords": "elevation shadows material design ios macos tailwind css v4 design tokens dark mode box shadow",
   "steps": [
     "Choose a design system scale (Material, iOS / macOS, Tailwind, or Minimal SaaS) and switch between light and dark preview surfaces.",
     "Adjust the shadow tint color, opacity multiplier (0.5× to 2.0×), and optional dark-mode inset border highlight.",
-    "Click any elevated card to copy its exact box-shadow declaration, or export the full scale as CSS variables, Tailwind v4 @theme tokens, or JSON."
+    "Select any elevated card, then press “Copy box-shadow” to copy its exact declaration, or export the full scale as CSS variables, Tailwind v4 @theme tokens, or JSON."
   ],
   "example": "Selecting Material level 4 with Cool slate (#0f172a) tint at 1.5× opacity produces: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
   "faqs": [

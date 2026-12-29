@@ -104,6 +104,7 @@ export const MAX_GCD_LCM_COUNT = 20;
 export const MIN_GCD_LCM_VALUE = 1n;
 export const MAX_GCD_LCM_VALUE = 1_000_000_000_000_000_000_000_000_000_000n; // 10^30
 export const MAX_DISPLAY_DIVISORS = 200;
+export const MAX_ERROR_DETAIL_LENGTH = 40;
 const MAX_ENUMERATE_DIVISORS = 10_000n;
 
 export const PRESETS: readonly PresetItem[] = [
@@ -220,6 +221,10 @@ export function parseFactorizeInput(raw: string): Result<bigint, FactorizeErrorC
     return { ok: false, error: 'invalid_integer' };
   }
 
+  if (exceedsDigits(normalized, MAX_FACTORIZE)) {
+    return { ok: false, error: 'too_large' };
+  }
+
   const value = BigInt(normalized);
   if (value < MIN_FACTORIZE) {
     return { ok: false, error: 'too_small' };
@@ -230,13 +235,25 @@ export function parseFactorizeInput(raw: string): Result<bigint, FactorizeErrorC
   return { ok: true, value };
 }
 
+// A pasted token can be huge: keep the echoed part short enough to read.
+function shortenDetail(token: string): string {
+  return token.length > MAX_ERROR_DETAIL_LENGTH
+    ? `${token.slice(0, MAX_ERROR_DETAIL_LENGTH).replace(/[\uD800-\uDBFF]$/, '')}…`
+    : token;
+}
+
+// Digit count without leading zeros, checked before the costly BigInt conversion.
+function exceedsDigits(digits: string, max: bigint): boolean {
+  return digits.replace(/^0+/, '').length > max.toString().length;
+}
+
 export function parseGcdLcmInput(raw: string): Result<bigint[], GcdLcmErrorCode> {
   const trimmed = raw.trim();
   if (!trimmed) {
     return { ok: false, error: 'empty' };
   }
 
-  const tokens = trimmed.split(/[\s,;]+/).filter(Boolean);
+  const tokens = trimmed.split(/[\s,;\u3001\uFF0C\uFF1B]+/).filter(Boolean);
   if (tokens.length === 0) {
     return { ok: false, error: 'empty' };
   }
@@ -247,14 +264,17 @@ export function parseGcdLcmInput(raw: string): Result<bigint[], GcdLcmErrorCode>
   const values: bigint[] = [];
   for (const token of tokens) {
     if (!/^\d+$/.test(token)) {
-      return { ok: false, error: 'invalid_token', detail: token };
+      return { ok: false, error: 'invalid_token', detail: shortenDetail(token) };
+    }
+    if (exceedsDigits(token, MAX_GCD_LCM_VALUE)) {
+      return { ok: false, error: 'value_too_large', detail: shortenDetail(token) };
     }
     const val = BigInt(token);
     if (val === 0n) {
-      return { ok: false, error: 'zero_not_allowed', detail: token };
+      return { ok: false, error: 'zero_not_allowed', detail: shortenDetail(token) };
     }
     if (val > MAX_GCD_LCM_VALUE) {
-      return { ok: false, error: 'value_too_large', detail: token };
+      return { ok: false, error: 'value_too_large', detail: shortenDetail(token) };
     }
     values.push(val);
   }

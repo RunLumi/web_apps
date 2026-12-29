@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { analyzePalettePairs, DEFAULT_PALETTE } from '../src/apps/color-blindness-simulator/cvd.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
 const dir = new URL('../src/apps/color-blindness-simulator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -42,8 +43,12 @@ const SAME_WORD: Record<string, string[]> = {
   'es-419': ['Error', 'Color', 'Original'],
   'es-es': ['Error', 'Color', 'Original'],
   de: ['Original', 'Status'],
+  fr: ['Original', 'Dimensions'],
+  'pt-br': ['Original', 'Status'],
+  'pt-pt': ['Original'],
 };
-const UPLOAD = /upload|tải (ảnh )?lên|\bsub(ir|e|es|en|ido|ida)\b|hochl[aä]d|hochgeladen|アップロード/i;
+const UPLOAD =
+  /upload|tải (ảnh )?lên|\bsub(ir|e|es|en|ido|ida)\b|hochl[aä]d|hochgeladen|アップロード|téléverse|(?<!télé)\bcharg|\bcarreg|\bcaric/i;
 const CLAIMS = new RegExp(
   [
     '100\\s?%',
@@ -68,6 +73,10 @@ const DENIAL: Record<string, RegExp> = {
   'es-es': /no se sube nada/i,
   de: /nichts wird hochgeladen/i,
   ja: /アップロードされません/,
+  fr: /rien n’est envoyé/i,
+  'pt-br': /nada é enviado/i,
+  'pt-pt': /nada é enviado/i,
+  it: /nulla viene inviato/i,
 };
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {
@@ -106,5 +115,16 @@ test('worked examples keep the colors and distances the app gives', () => {
     for (const result of [...results, number.format(122.3), number.format(21.1)]) {
       assert.ok(example.includes(result), `${id} ${result}`);
     }
+  }
+});
+
+test('each worked example names the status the app gives the pair', () => {
+  const pair = analyzePalettePairs(DEFAULT_PALETTE, 'deuteranopia').find(
+    (item) => item.id === 'error-success',
+  );
+  assert.equal(pair?.status, 'caution');
+  for (const id of LANGS) {
+    const { example, ui } = packs.get(id) as { example: string; ui: Record<string, string> };
+    assert.ok(example.includes(ui.statusCaution), id);
   }
 });

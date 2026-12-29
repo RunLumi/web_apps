@@ -7,6 +7,7 @@ import {
   deltaE76,
   formatCssPalette,
   isCvdType,
+  isInvalidDraft,
   isValidHex,
   normalizeHex,
   parseHex,
@@ -234,4 +235,25 @@ test('formatCssPalette keeps non-ASCII letters in variable names', () => {
   for (const slug of ['lỗi', 'thành-công', 'información', 'エラー']) {
     assert.ok(css.includes(`--color-${slug}: #dc2626;`), slug);
   }
+});
+
+test('formatCssPalette never repeats a variable name', () => {
+  const names = ['Color 6', 'color 6', 'Color 6-2', 'Info'];
+  const items = names.map((name, i) => ({ id: `c${i}`, hex: '#dc2626', name }));
+  const css = formatCssPalette(items, 'normal', (item) => item.name!);
+  const variables = [...css.matchAll(/^(--color-[^:]+):/gm)].map((match) => match[1]);
+  assert.deepEqual(variables, [
+    '--color-color-6',
+    '--color-color-6-2',
+    '--color-color-6-2-2',
+    '--color-info',
+  ]);
+});
+
+test('a typed hex draft is invalid when empty or incomplete, not when absent or valid', () => {
+  assert.equal(isInvalidDraft(''), true);
+  assert.equal(isInvalidDraft('#12'), true);
+  assert.equal(isInvalidDraft('#123'), false);
+  assert.equal(isInvalidDraft('#dc2626'), false);
+  assert.equal(isInvalidDraft(undefined), false);
 });

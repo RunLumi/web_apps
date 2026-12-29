@@ -1,8 +1,8 @@
 {
   "name": "Prime factorization, GCD & LCM calculator",
-  "title": "Prime factorization, GCD & LCM calculator with BigInt precision",
+  "title": "Prime factorization, GCD & LCM calculator",
   "summary": "Factorize integers up to 10^12 with divisors, Euler's totient, division ladder, and exact BigInt GCD/LCM.",
-  "description": "Compute prime factorization with exponents, sorted positive divisors, sum of divisors, Euler's totient φ(n), perfect/abundant/deficient classification, division ladder steps, and exact BigInt GCD & LCM for 2 to 20 integers.",
+  "description": "Factorize integers up to 10^12 with divisors, σ(n), Euler's totient and division steps. Exact BigInt GCD and LCM for 2 to 20 integers.",
   "keywords": "prime factorization calculator gcd lcm greatest common divisor least common multiple divisors euler totient perfect number euclidean algorithm bigint",
   "steps": [
     "Choose Prime Factorization to analyze a single integer (2 to 10^12), or switch to GCD & LCM to evaluate 2 to 20 positive integers separated by commas, spaces, or newlines.",
@@ -66,6 +66,8 @@
     "colQuotient": "Quotient",
     "gcdLabel": "Greatest common divisor (GCD)",
     "lcmLabel": "Least common multiple (LCM)",
+    "gcdShort": "GCD",
+    "lcmShort": "LCM",
     "coprimeStatusLabel": "Coprime check (GCD = 1)",
     "coprimeYes": "Yes — coprime",
     "coprimeNo": "No — share a common factor",

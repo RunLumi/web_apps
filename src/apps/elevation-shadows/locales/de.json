@@ -1,0 +1,60 @@
+{
+  "name": "Elevation-Schatten",
+  "title": "Elevation-Schatten: Material, iOS & Tailwind im Vergleich",
+  "summary": "Schattenskalen von Material, iOS, Tailwind v4 und SaaS vergleichen, Farbton und Deckkraft anpassen und Tokens exportieren.",
+  "description": "Schatten von Material, iOS, Tailwind v4 und SaaS auf hellem oder dunklem Grund vergleichen, Farbe und Deckkraft anpassen, CSS kopieren, Tokens exportieren.",
+  "keywords": "elevation schatten box-shadow material design ios macos tailwind css v4 design tokens dark mode schlagschatten",
+  "steps": [
+    "Wähle die Skala eines Designsystems (Material, iOS / macOS, Tailwind oder Minimal SaaS) und wechsle zwischen heller und dunkler Vorschaufläche.",
+    "Passe den Farbton des Schattens, den Deckkraft-Multiplikator (0.5× bis 2.0×) und bei Bedarf den inneren Randakzent für den Dark Mode an.",
+    "Wähle eine erhöhte Karte aus und klicke auf „box-shadow kopieren“, um genau ihre Deklaration zu kopieren, oder exportiere die ganze Skala als CSS-Variablen, Tailwind-v4-@theme-Tokens oder JSON."
+  ],
+  "example": "Material-Stufe 4 mit dem Farbton Kühles Schiefergrau (#0f172a) und dem Deckkraft-Multiplikator 1.5× ergibt: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Warum schichten Elevation-Systeme Haupt- und Umgebungsschatten übereinander?",
+      "a": "Ein einzelner Schlagschatten wirkt oft flach oder schmutzig. Ein engerer, dunklerer Hauptschatten (gerichtetes Licht) zusammen mit einem weicheren, breiteren Umgebungsschatten (diffuses Raumlicht) ahmt nach, wie reale Oberflächen Schatten werfen, und hält die Tiefe über kleine und große Elevation-Stufen hinweg erkennbar."
+    },
+    {
+      "q": "Wie gehe ich mit Elevation im Dark Mode um?",
+      "a": "Dunkle Schatten verschwimmen auf fast schwarzen Hintergründen und trennen die Ebenen optisch nicht mehr. Der Randakzent für den Dark Mode hängt inset 0 0 0 1px rgba(255, 255, 255, 0.08) an und gibt erhöhten Karten eine klare, durchscheinende Kante, ergänzend zu etwas helleren Flächenfarben."
+    },
+    {
+      "q": "Wie funktionieren @theme-Schatten-Tokens in Tailwind v4?",
+      "a": "In Tailwind CSS v4 erzeugen --shadow-*-Variablen innerhalb eines @theme-Blocks automatisch die passenden shadow-*-Utility-Klassen. Exportiere die Skala im Format Tailwind v4 und füge sie in dein Haupt-Stylesheet ein, um Tokens wie shadow-md oder shadow-material-4 direkt im Markup zu verwenden."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Designsystem",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Farbton des Schattens",
+    "tintBlack": "Reines Schwarz",
+    "tintSlate": "Kühles Schiefergrau",
+    "tintIndigo": "Tiefes Indigo",
+    "tintMidnight": "Mitternachtsblau",
+    "tintHexLabel": "Eigene Hex-Farbe",
+    "invalidTint": "Gib eine gültige Hex-Farbe mit 3 oder 6 Stellen ein (zum Beispiel #0f172a).",
+    "opacityLabel": "Deckkraft-Multiplikator",
+    "surfaceLabel": "Vorschaufläche",
+    "surfaceLight": "Hell",
+    "surfaceDark": "Dunkel",
+    "darkHighlight": "Randakzent für den Dark Mode",
+    "darkHighlightHint": "Ergänzt eine feine Innenkante, damit erhöhte Karten auf dunklen Hintergründen klar abgegrenzt bleiben:",
+    "galleryTitle": "Elevation-Galerie",
+    "galleryHint": "Wähle eine Karte aus, um ihre genaue box-shadow-Regel zu prüfen und zu kopieren.",
+    "layerSingular": "Ebene",
+    "layerPlural": "Ebenen",
+    "layerNone": "flach",
+    "inspectorTitle": "Ausgewählte Elevation",
+    "levelLabel": "Stufe",
+    "copyRule": "box-shadow kopieren",
+    "exportTitle": "Ganze Skala exportieren",
+    "formatCss": "CSS-Variablen",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Skala kopieren"
+  }
+}

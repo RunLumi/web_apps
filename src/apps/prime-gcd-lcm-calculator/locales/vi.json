@@ -1,8 +1,8 @@
 {
   "name": "Phân tích thừa số nguyên tố, ƯCLN & BCNN",
-  "title": "Tính thừa số nguyên tố, ƯCLN (GCD) và BCNN (LCM) chính xác bằng BigInt",
+  "title": "Phân tích thừa số nguyên tố, tính ƯCLN và BCNN",
   "summary": "Phân tích số đến 10^12 kèm ước số, hàm Euler φ(n), bảng chia dọc và tính ƯCLN/BCNN BigInt chính xác.",
-  "description": "Công cụ phân tích thừa số nguyên tố dạng lũy thừa, liệt kê ước số dương, tổng ước số, hàm Euler φ(n), phân loại số hoàn hảo/thừa/thiếu, các bước chia dọc và tính ƯCLN & BCNN chính xác cho 2 đến 20 số nguyên.",
+  "description": "Phân tích số đến 10^12 ra thừa số nguyên tố, ước số, σ(n), φ(n) và các bước chia. Tính chính xác ƯCLN, BCNN bằng BigInt cho 2 đến 20 số.",
   "keywords": "phan tich thua so nguyen to ucln bcnn gcd lcm uoc so nguyen to ham euler so hoan hao thuat toan euclid bigint",
   "steps": [
     "Chọn Phân tích thừa số để xét một số nguyên dương (từ 2 đến 10^12), hoặc chuyển sang ƯCLN & BCNN để tính cho 2 đến 20 số nguyên dương cách nhau bằng dấu phẩy, khoảng trắng hoặc xuống dòng.",
@@ -66,6 +66,8 @@
     "colQuotient": "Thương",
     "gcdLabel": "Ước chung lớn nhất (ƯCLN)",
     "lcmLabel": "Bội chung nhỏ nhất (BCNN)",
+    "gcdShort": "ƯCLN",
+    "lcmShort": "BCNN",
     "coprimeStatusLabel": "Nguyên tố cùng nhau (ƯCLN = 1)",
     "coprimeYes": "Có — nguyên tố cùng nhau",
     "coprimeNo": "Không — có ước chung > 1",

@@ -80,6 +80,8 @@ const APPS = [
   'cubic-bezier-generator',
   'font-stack-previewer',
   'color-blindness-simulator',
+  'elevation-shadows',
+  'prime-gcd-lcm-calculator',
 ] as const;
 
 for (const slug of APPS) {

@@ -9,7 +9,7 @@
     "En la pestaña Revisar paleta, compara los colores de estado lado a lado y detecta los pares cuya distancia perceptual (ΔE*76) se reduce mucho.",
     "Cambia a la pestaña Abrir foto para simular imágenes JPEG, PNG o WebP en tu propio dispositivo y descargar el PNG simulado."
   ],
-  "example": "Al simular deuteranopia, #dc2626 (Error) pasa a #8f801b y #16a34a (Éxito) pasa a #958951. Su distancia perceptual CIE76 (ΔE*76) baja de 122.3 a 21.1 (se conserva el 17%), lo que indica que cuesta distinguirlos.",
+  "example": "Al simular deuteranopia, #dc2626 (Error) pasa a #8f801b y #16a34a (Éxito) pasa a #958951. Su distancia perceptual CIE76 (ΔE*76) baja de 122.3 a 21.1 (se conserva el 17%), por lo que el par se marca como Precaución.",
   "faqs": [
     {
       "q": "¿Cómo funciona la simulación de daltonismo con matrices?",

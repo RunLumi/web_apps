@@ -9,7 +9,7 @@
     "Vergleichen Sie im Tab „Palette prüfen“ die Statusfarben nebeneinander und finden Sie Paare, deren Wahrnehmungsabstand (ΔE*76) stark schrumpft.",
     "Wechseln Sie zum Tab „Foto öffnen“, um JPEG-, PNG- oder WebP-Bilder lokal auf Ihrem Gerät zu simulieren und das Ergebnis als PNG herunterzuladen."
   ],
-  "example": "In der Deuteranopie-Simulation wird #dc2626 (Fehler) zu #8f801b und #16a34a (Erfolg) zu #958951. Der CIE76-Farbabstand (ΔE*76) sinkt von 122,3 auf 21,1 (17 % bleiben erhalten), die Farben sind also schwer zu unterscheiden.",
+  "example": "In der Deuteranopie-Simulation wird #dc2626 (Fehler) zu #8f801b und #16a34a (Erfolg) zu #958951. Der CIE76-Farbabstand (ΔE*76) sinkt von 122,3 auf 21,1 (17 % bleiben erhalten), daher wird das Paar mit „Vorsicht“ markiert.",
   "faqs": [
     {
       "q": "Wie funktioniert die Simulation der Farbenblindheit mit Matrizen?",

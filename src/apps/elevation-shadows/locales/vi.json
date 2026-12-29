@@ -2,12 +2,12 @@
   "name": "Hệ thống bóng đổ Elevation",
   "title": "Bảng tra cứu bóng đổ Material, iOS & Tailwind v4",
   "summary": "So sánh thang bóng đổ Material, iOS, Tailwind v4 và SaaS; chỉnh màu, độ đậm và xuất design token.",
-  "description": "Xem trước các thang bóng đổ chuẩn từ Material Design, Apple iOS/macOS, Tailwind CSS v4 và Minimal SaaS trên nền sáng hoặc tối. Tùy chỉnh màu bóng, hệ số độ đậm và viền sáng dark mode, sau đó sao chép từng quy tắc box-shadow hoặc xuất biến CSS, Tailwind @theme và JSON.",
+  "description": "So sánh thang box-shadow Material, iOS, Tailwind v4 và SaaS trên nền sáng hoặc tối, chỉnh màu và độ đậm bóng, rồi chép CSS hoặc xuất token.",
   "keywords": "bóng đổ elevation material design ios macos tailwind css v4 design token dark mode box shadow",
   "steps": [
     "Chọn hệ thống thiết kế (Material, iOS / macOS, Tailwind hoặc Minimal SaaS) và chuyển đổi giữa nền xem trước sáng hoặc tối.",
     "Chỉnh màu nhuộm bóng, hệ số độ đậm (từ 0.5× đến 2.0×) và bật tùy chọn viền sáng trong cho chế độ tối nếu cần.",
-    "Nhấp vào bất kỳ thẻ nào để xem và sao chép đúng thuộc tính box-shadow, hoặc xuất toàn bộ thang bóng sang CSS variables, Tailwind v4 @theme hay JSON."
+    "Chọn một thẻ bất kỳ rồi nhấn “Chép box-shadow” để chép đúng khai báo đó, hoặc xuất toàn bộ thang bóng sang biến CSS, token @theme của Tailwind v4 hoặc JSON."
   ],
   "example": "Chọn mức Material 4 với màu Cool slate (#0f172a) và hệ số độ đậm 1.5× sẽ cho kết quả: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
   "faqs": [

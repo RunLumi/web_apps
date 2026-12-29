@@ -10,6 +10,7 @@ import {
   DEFAULT_PALETTE,
   formatCssPalette,
   isCvdType,
+  isInvalidDraft,
   isValidHex,
   MAX_FILE_BYTES,
   MAX_MEGAPIXELS,
@@ -459,7 +460,7 @@ export default function App({ lang, ui, common }: AppProps) {
                           dir="ltr"
                           value={draftValue}
                           maxLength={7}
-                          aria-invalid={Boolean(hexDrafts[item.id] && !isValidHex(hexDrafts[item.id]))}
+                          aria-invalid={isInvalidDraft(hexDrafts[item.id])}
                           onChange={(e) => handleHexChange(item.id, e.target.value)}
                         />
                       </label>

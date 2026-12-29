@@ -9,7 +9,7 @@
     "Ở tab Kiểm tra bảng màu, so sánh màu trạng thái gốc và sau mô phỏng để phát hiện cặp màu có khoảng cách cảm nhận (ΔE*76) bị suy giảm.",
     "Chuyển sang tab Mở ảnh để mô phỏng ảnh JPEG, PNG hoặc WebP trực tiếp trên máy và tải về ảnh PNG kết quả."
   ],
-  "example": "Với mô phỏng Deuteranopia (mù lục), màu Đỏ lỗi #dc2626 chuyển thành #8f801b và màu Xanh thành công #16a34a chuyển thành #958951. Khoảng cách cảm nhận CIE76 (ΔE*76) giảm từ 122,3 xuống 21,1 (còn 17%), cho thấy hai màu dễ bị nhầm lẫn.",
+  "example": "Với mô phỏng Deuteranopia (mù lục), màu Đỏ lỗi #dc2626 chuyển thành #8f801b và màu Xanh thành công #16a34a chuyển thành #958951. Khoảng cách cảm nhận CIE76 (ΔE*76) giảm từ 122,3 xuống 21,1 (còn 17%), nên cặp màu này được đánh giá là Cần lưu ý.",
   "faqs": [
     {
       "q": "Ma trận mô phỏng mù màu hoạt động như thế nào?",
