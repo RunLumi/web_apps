@@ -43,6 +43,7 @@
     "errUnsafeChars": "Caractères dangereux bloqués (;, {, }, retours à la ligne, commentaires, :, @ ou url()).",
     "errUnbalancedQuotes": "Vérifiez vos guillemets simples ou doubles : l'un d'eux n'est pas fermé.",
     "errEmptyFamily": "Supprimez les entrées vides dues à des virgules en début, en fin ou doublées.",
+    "errMissingComma": "Ajoutez une virgule entre les noms de polices : un nom entre guillemets doit former une entrée à lui seul.",
     "errInvalidFamily": "Un ou plusieurs noms de police contiennent des caractères non pris en charge.",
     "errTooManyFamilies": "Utilisez 20 familles de polices au maximum dans une pile.",
     "controlsHeading": "Spécimen et réglages typographiques",

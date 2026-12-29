@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
 const app = new URL('../src/apps/elevation-shadows/', import.meta.url);
 const dir = new URL('locales/', app);
 const packs = new Map<string, Record<string, unknown>>(
@@ -75,4 +75,13 @@ test('worked examples keep the CSS rule of en.json', () => {
     (packs.get(id) as { example: string }).example.match(/box-shadow: .*;$/)?.[0];
   assert.ok(rule('en'));
   for (const id of LANGS) assert.equal(rule(id), rule('en'), id);
+});
+
+test('multipliers in the copy read like the slider does in that language', () => {
+  for (const [id, pack] of packs) {
+    const { steps, example } = pack as { steps: string[]; example: string };
+    const comma = new Intl.NumberFormat(id).format(1.5) === '1,5';
+    assert.ok(example.includes(comma ? '1,5×' : '1.5×'), id);
+    assert.doesNotMatch(steps[1], comma ? /\d\.\d×/ : /\d,\d×/, id);
+  }
 });

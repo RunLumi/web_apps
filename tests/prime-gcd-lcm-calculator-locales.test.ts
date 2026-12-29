@@ -4,10 +4,11 @@ import test from 'node:test';
 import {
   calculateGcdLcm,
   factorizeInteger,
+  formatBigInt,
   parseGcdLcmInput,
 } from '../src/apps/prime-gcd-lcm-calculator/primes.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
 const dir = new URL('../src/apps/prime-gcd-lcm-calculator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -31,9 +32,11 @@ const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().joi
 //   Dividend      the German term for dividend is spelled the same.
 //   Quotient      the German term for quotient is spelled the same.
 //   Abundant      the German number-theory term is spelled the same.
+//   Quotient, Type  spelled the same in French.
 const SHARED_TOKENS = new Set(['2026']);
 const SHARED_BY_LANG: Record<string, Set<string>> = {
   de: new Set(['Dividend', 'Quotient', 'Abundant']),
+  fr: new Set(['Quotient', 'Type']),
 };
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {
@@ -75,8 +78,7 @@ test('worked examples quote the values the module computes', () => {
     assert.ok(example.includes(exponential), id);
     assert.ok(example.includes(expanded), id);
     assert.ok(example.includes('12, 18, 24'), id);
-    // German and European Spanish leave four-digit numbers ungrouped.
-    assert.ok(example.replace('1,170', '1170').includes(`= ${sumOfDivisors}`), id);
+    assert.ok(example.includes(`= ${formatBigInt(id, sumOfDivisors)}`), id);
     const values = [divisorCount, properDivisorSum, eulerTotient, list.value.gcd, list.value.lcm];
     for (const value of values) assert.match(example, new RegExp(`(?<!\\d)${value}(?!\\d)`), id);
   }

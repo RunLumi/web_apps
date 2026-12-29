@@ -43,6 +43,7 @@
     "errUnsafeChars": "Carateres inseguros bloqueados (;, {, }, quebras de linha, comentários, :, @ ou url()).",
     "errUnbalancedQuotes": "Verifique as aspas simples ou duplas: há uma por fechar.",
     "errEmptyFamily": "Remova as entradas vazias causadas por vírgulas no início, no fim ou duplicadas.",
+    "errMissingComma": "Adicione uma vírgula entre os nomes de tipos de letra: um nome entre aspas tem de ser uma entrada completa.",
     "errInvalidFamily": "Um ou mais nomes de tipos de letra contêm carateres não suportados.",
     "errTooManyFamilies": "Utilize no máximo 20 famílias de tipos de letra numa pilha.",
     "controlsHeading": "Amostra e controlos tipográficos",

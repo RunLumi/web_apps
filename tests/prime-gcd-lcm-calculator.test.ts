@@ -166,7 +166,7 @@ test('handles boundary values and divisor truncation', () => {
   if (!bigList.ok) assert.fail(bigList.error);
   assert.equal(bigList.value.items[0].tooLargeToFactor, true);
   assert.equal(bigList.value.factorGcdExpression, null);
-  assert.equal(formatBigInt(bigList.value.gcd), '500,000,000,000,000,000');
+  assert.equal(formatBigInt('en', bigList.value.gcd), '500,000,000,000,000,000');
 
   // Comma-grouped single integer parsing
   const grouped = parseFactorizeInput('1,000,000');
@@ -285,4 +285,65 @@ test('Euclidean stage results use the localized GCD and LCM abbreviations', () =
   const vi = JSON.parse(read('locales/vi.json')) as { ui: Record<string, string> };
   assert.equal(vi.ui.gcdShort, '\u01AFCLN');
   assert.equal(vi.ui.lcmShort, 'BCNN');
+});
+
+test('accepts full-width digits from Japanese and Chinese input methods', () => {
+  const single = parseFactorizeInput('\uFF13\uFF16\uFF10');
+  if (!single.ok) assert.fail(single.error);
+  assert.equal(single.value, 360n);
+
+  const grouped = parseFactorizeInput('\uFF11\uFF0C\uFF10\uFF10\uFF10');
+  if (!grouped.ok) assert.fail(grouped.error);
+  assert.equal(grouped.value, 1000n);
+
+  const list = parseGcdLcmInput('\uFF11\uFF12\uFF0C\uFF11\uFF18\u3000\uFF12\uFF14');
+  if (!list.ok) assert.fail(list.error);
+  assert.deepEqual(list.value, [12n, 18n, 24n]);
+
+  // Superscripts are not digits: 10\u00B2 must not be read as 102.
+  const superscript = parseFactorizeInput('10\u00B2');
+  assert.equal(superscript.ok, false);
+});
+
+test('announces each result to screen readers through a live region', () => {
+  const app = fs.readFileSync(
+    new URL('../src/apps/prime-gcd-lcm-calculator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(app, /<p className="tw:sr-only" role="status">/);
+});
+
+test('groups digits the way each locale reads them', () => {
+  for (const [id, code] of [
+    ['de', 'de'],
+    ['fr', 'fr'],
+    ['es-es', 'es-ES'],
+  ] as const) {
+    for (const value of [1170n, 1_000_000_000_000n, 10n ** 30n + 1n]) {
+      assert.equal(formatBigInt(id, value), new Intl.NumberFormat(code).format(value), id);
+    }
+  }
+  assert.equal(formatBigInt('de', 10n ** 30n + 1n), '1.000.000.000.000.000.000.000.000.000.001');
+  assert.equal(formatBigInt('en', 1170n), '1,170');
+});
+
+test('reads back a grouped integer in the single-number field, but not a decimal', () => {
+  for (const [input, value] of [
+    ['1,170', 1170n],
+    ['1.170', 1170n],
+    ['1\u202F170', 1170n],
+    ['1\u00A0170', 1170n],
+    ['1 170', 1170n],
+    ['12.345', 12345n],
+    ['1.000.000.000.000', MAX_FACTORIZE],
+  ] as const) {
+    const res = parseFactorizeInput(input);
+    if (!res.ok) assert.fail(`${input} ${res.error}`);
+    assert.equal(res.value, value, input);
+  }
+  for (const input of ['1.5', '12.5', '0.500', '1.00', '1,000.000', '1 17', '1.170,5']) {
+    const res = parseFactorizeInput(input);
+    assert.equal(res.ok, false, input);
+    if (!res.ok) assert.equal(res.error, 'invalid_integer', input);
+  }
 });

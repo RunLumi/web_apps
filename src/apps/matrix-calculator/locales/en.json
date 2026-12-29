@@ -1,8 +1,8 @@
 {
   "name": "Matrix Calculator",
-  "title": "Matrix determinant, inverse, rank & multiplication calculator",
+  "title": "Matrix Calculator: Determinant, Inverse, Rank & Multiply",
   "summary": "Compute determinants, inverses, transpose, trace, rank, RREF, and matrix arithmetic up to 5×5.",
-  "description": "Free browser-based linear algebra calculator supporting 1×1 to 5×5 matrices. Calculate determinant, inverse, transpose, trace, rank, reduced row echelon form (RREF), scalar scaling, addition, subtraction, and multiplication locally with partial-pivot Gaussian elimination.",
+  "description": "Find the determinant, inverse, transpose, trace, rank or RREF, and add, subtract or multiply matrices up to 5×5 right in your browser.",
   "keywords": "matrix calculator determinant inverse transpose trace rank rref matrix multiplication linear algebra gaussian elimination singular matrix",
   "steps": [
     "Choose matrix dimensions (1×1 up to 5×5) and fill in Matrix A—or load a quick preset such as Invertible 3×3 or Singular 3×3.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "How does this calculator avoid floating-point noise like -0 or 1e-16?",
-      "a": "Determinant, inverse, rank, and RREF all use Gaussian elimination with partial pivoting for improved numerical stability. Final outputs clean negative zero to 0 and snap residues smaller than 1×10⁻¹² to exact integers or zero."
+      "a": "Determinant, inverse, rank, and RREF all use Gaussian elimination with partial pivoting for improved numerical stability. Negative zero is shown as 0, and result matrices snap residues up to 1×10⁻¹² to zero or a whole number. A determinant within rounding error of zero counts as 0; other small determinants are shown as they are."
     }
   ],
   "ui": {
@@ -66,7 +66,7 @@
     "resultTrace": "Trace of A",
     "resultRank": "Rank of A",
     "resultRref": "Reduced row echelon form (RREF)",
-    "resultScalar": "Scalar product {k} × A",
+    "resultScalar": "Scalar multiple {k} × A",
     "resultAdd": "Sum A + B",
     "resultSub": "Difference A − B",
     "resultMul": "Product A × B",
@@ -79,8 +79,8 @@
     "copyText": "Copy text",
     "copyCsv": "Copy CSV",
     "errorInvalidSize": "Matrix dimensions must be between 1×1 and 5×5.",
-    "errorInvalidCell": "Enter valid real numbers (up to ±1,000,000,000) in every matrix cell.",
-    "errorInvalidScalar": "Enter a valid real scalar value (up to ±1,000,000,000).",
+    "errorInvalidCell": "Enter valid real numbers (up to ±1000000000) in every matrix cell.",
+    "errorInvalidScalar": "Enter a valid real scalar value (up to ±1000000000).",
     "errorNotSquare": "This operation requires a square matrix, but {name} is {rows}×{cols}.",
     "errorSingular": "Matrix A is singular (det = 0) and does not have an inverse.",
     "errorDimensionMismatchAdd": "Cannot add A ({aRows}×{aCols}) and B ({bRows}×{bCols}). Both matrices must have identical dimensions.",

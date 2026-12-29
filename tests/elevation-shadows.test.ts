@@ -12,6 +12,7 @@ import {
   exportTailwindV4Theme,
   formatBoxShadowRule,
   formatLevelValue,
+  formatMultiplier,
   getExportFileName,
   hexToRgb,
   isValidHexColor,
@@ -112,6 +113,17 @@ describe('tint color and opacity handling', () => {
       formatLevelValue(ios3, { tint: '#000000', opacity: 3.5, darkHighlight: false }),
       '0 6px 16px -2px rgba(0, 0, 0, 0.16), 0 2px 6px -1px rgba(0, 0, 0, 0.1)',
     );
+  });
+});
+
+describe('opacity multiplier readout', () => {
+  it('uses the decimal convention of the page language, within the slider bounds', () => {
+    assert.equal(formatMultiplier(1.5, 'en'), '1.5');
+    assert.equal(formatMultiplier(1.5, 'fr'), '1,5');
+    assert.equal(formatMultiplier(1.05, 'pt-br'), '1,05');
+    assert.equal(formatMultiplier(2, 'it'), '2');
+    assert.equal(formatMultiplier(9, 'de'), '2');
+    assert.equal(formatMultiplier(Number.NaN, 'de'), '1');
   });
 });
 

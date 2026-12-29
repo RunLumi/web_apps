@@ -43,6 +43,7 @@
     "errUnsafeChars": "Se han bloqueado caracteres no seguros (;, {, }, saltos de línea, comentarios, :, @ o url()).",
     "errUnbalancedQuotes": "Revisa las comillas simples o dobles: hay una sin cerrar.",
     "errEmptyFamily": "Elimina las entradas vacías causadas por comas al principio, al final o duplicadas.",
+    "errMissingComma": "Añade una coma entre los nombres de fuentes: un nombre entre comillas debe ser una entrada completa.",
     "errInvalidFamily": "Uno o varios nombres de fuente contienen caracteres no admitidos.",
     "errTooManyFamilies": "Usa como máximo 20 familias tipográficas en una pila.",
     "controlsHeading": "Muestra y controles tipográficos",

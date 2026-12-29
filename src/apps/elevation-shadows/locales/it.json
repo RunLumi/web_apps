@@ -1,0 +1,60 @@
+{
+  "name": "Ombre di elevazione",
+  "title": "Ombre di elevazione Material, iOS e Tailwind a confronto",
+  "summary": "Confronta le scale di ombre Material, iOS, Tailwind v4 e SaaS, regola tinta e opacità ed esporta i token.",
+  "description": "Confronta i box-shadow di Material, iOS, Tailwind v4 e SaaS su fondo chiaro o scuro, regola tinta e opacità, poi copia il CSS o esporta i token.",
+  "keywords": "ombre di elevazione material design ios macos tailwind css v4 design token modalità scura box-shadow ombra css",
+  "steps": [
+    "Scegli la scala di un sistema di design (Material, iOS / macOS, Tailwind o Minimal SaaS) e passa dalla superficie di anteprima chiara a quella scura.",
+    "Regola la tinta dell’ombra, il moltiplicatore di opacità (da 0,5× a 2,0×) e, se vuoi, il bordo interno luminoso per la modalità scura.",
+    "Seleziona una scheda in rilievo, poi premi “Copia box-shadow” per copiarne l’esatta dichiarazione, oppure esporta l’intera scala come variabili CSS, token @theme di Tailwind v4 o JSON."
+  ],
+  "example": "Selezionando il livello 4 di Material con la tinta Ardesia fredda (#0f172a) e opacità 1,5× si ottiene: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Perché i sistemi di elevazione sovrappongono ombra principale e ombra ambientale?",
+      "a": "Una sola ombra proiettata spesso risulta piatta o impastata. Unire un’ombra principale più stretta e scura (luce direzionale) a un’ombra ambientale più morbida e ampia (luce diffusa della stanza) imita il modo in cui le superfici reali proiettano ombre e mantiene leggibile la profondità sia nei livelli bassi sia in quelli alti."
+    },
+    {
+      "q": "Come si gestisce l’elevazione in modalità scura?",
+      "a": "Le ombre scure si confondono con sfondi quasi neri e perdono la separazione visiva. Attivando il bordo luminoso per la modalità scura si aggiunge inset 0 0 0 1px rgba(255, 255, 255, 0.08), che dà alle schede in rilievo un profilo traslucido netto, insieme a superfici leggermente più chiare."
+    },
+    {
+      "q": "Come funzionano i token di ombra @theme di Tailwind v4?",
+      "a": "In Tailwind CSS v4, definire variabili --shadow-* dentro un blocco @theme genera automaticamente le classi di utilità shadow-* corrispondenti. Esporta la scala in formato Tailwind v4 e incollala nel foglio di stile principale per usare token come shadow-md o shadow-material-4 direttamente nel markup."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Sistema di design",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Tinta dell’ombra",
+    "tintBlack": "Nero puro",
+    "tintSlate": "Ardesia fredda",
+    "tintIndigo": "Indaco intenso",
+    "tintMidnight": "Blu notte",
+    "tintHexLabel": "Colore hex personalizzato",
+    "invalidTint": "Inserisci un colore esadecimale valido di 3 o 6 cifre (per esempio #0f172a).",
+    "opacityLabel": "Moltiplicatore di opacità",
+    "surfaceLabel": "Superficie di anteprima",
+    "surfaceLight": "Chiara",
+    "surfaceDark": "Scura",
+    "darkHighlight": "Bordo luminoso per la modalità scura",
+    "darkHighlightHint": "Aggiunge un sottile bordo interno perché le schede in rilievo restino nitide sugli sfondi scuri:",
+    "galleryTitle": "Galleria delle elevazioni",
+    "galleryHint": "Seleziona una scheda per esaminare e copiare la sua regola box-shadow esatta.",
+    "layerSingular": "strato",
+    "layerPlural": "strati",
+    "layerNone": "piatto",
+    "inspectorTitle": "Elevazione selezionata",
+    "levelLabel": "Livello",
+    "copyRule": "Copia box-shadow",
+    "exportTitle": "Esporta l’intera scala",
+    "formatCss": "Variabili CSS",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Copia scala"
+  }
+}

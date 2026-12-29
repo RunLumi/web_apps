@@ -1,3 +1,5 @@
+import { getLocale, type LocaleId } from '../../lib/i18n/locales.ts';
+
 export type CalculatorMode = 'factorize' | 'gcd-lcm';
 
 export type FactorizeErrorCode =
@@ -33,7 +35,6 @@ export type AliquotType = 'perfect' | 'abundant' | 'deficient';
 
 export type FactorizationResult = {
   n: bigint;
-  formattedN: string;
   isPrime: boolean;
   factors: PrimeFactor[];
   exponential: string;
@@ -66,7 +67,6 @@ export type EuclideanStage = {
 
 export type GcdLcmItem = {
   value: bigint;
-  formattedValue: string;
   isOne: boolean;
   tooLargeToFactor: boolean;
   isPrime: boolean | null;
@@ -137,11 +137,12 @@ export function toSuperscript(value: number | bigint): string {
     .join('');
 }
 
-export function formatBigInt(value: bigint): string {
-  const negative = value < 0n;
-  const digits = (negative ? -value : value).toString();
-  const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return negative ? `-${grouped}` : grouped;
+export function formatBigInt(lang: LocaleId, value: bigint): string {
+  try {
+    return new Intl.NumberFormat(getLocale(lang).code).format(value);
+  } catch {
+    return new Intl.NumberFormat('en').format(value);
+  }
 }
 
 export function bigIntAbs(value: bigint): bigint {
@@ -206,8 +207,13 @@ export function formatFactorizationExpanded(factors: readonly PrimeFactor[]): st
   return parts.join(' × ');
 }
 
+// Japanese and Chinese input methods type full-width digits and commas.
+function toAsciiDigits(text: string): string {
+  return text.replace(/[\uFF10-\uFF19\uFF0C]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+}
+
 export function parseFactorizeInput(raw: string): Result<bigint, FactorizeErrorCode> {
-  const trimmed = raw.trim();
+  const trimmed = toAsciiDigits(raw).trim();
   if (!trimmed) {
     return { ok: false, error: 'empty' };
   }
@@ -215,8 +221,9 @@ export function parseFactorizeInput(raw: string): Result<bigint, FactorizeErrorC
   let normalized: string;
   if (/^\d+$/.test(trimmed)) {
     normalized = trimmed;
-  } else if (/^\d{1,3}(,\d{3})+$/.test(trimmed)) {
-    normalized = trimmed.replaceAll(',', '');
+  } else if (/^[1-9]\d{0,2}([,. \u00A0\u202F])\d{3}(\1\d{3})*$/.test(trimmed)) {
+    // Grouped as any locale prints it, with one separator throughout.
+    normalized = trimmed.replace(/\D/g, '');
   } else {
     return { ok: false, error: 'invalid_integer' };
   }
@@ -248,7 +255,7 @@ function exceedsDigits(digits: string, max: bigint): boolean {
 }
 
 export function parseGcdLcmInput(raw: string): Result<bigint[], GcdLcmErrorCode> {
-  const trimmed = raw.trim();
+  const trimmed = toAsciiDigits(raw).trim();
   if (!trimmed) {
     return { ok: false, error: 'empty' };
   }
@@ -393,7 +400,6 @@ export function factorizeInteger(n: bigint): Result<FactorizationResult, Factori
     ok: true,
     value: {
       n,
-      formattedN: formatBigInt(n),
       isPrime,
       factors,
       exponential: formatFactorizationExponential(factors),
@@ -471,7 +477,6 @@ export function calculateGcdLcm(values: readonly bigint[]): Result<GcdLcmResult,
     if (val === 1n) {
       return {
         value: val,
-        formattedValue: '1',
         isOne: true,
         tooLargeToFactor: false,
         isPrime: false,
@@ -483,7 +488,6 @@ export function calculateGcdLcm(values: readonly bigint[]): Result<GcdLcmResult,
     if (val > MAX_FACTORIZE) {
       return {
         value: val,
-        formattedValue: formatBigInt(val),
         isOne: false,
         tooLargeToFactor: true,
         isPrime: null,
@@ -496,7 +500,6 @@ export function calculateGcdLcm(values: readonly bigint[]): Result<GcdLcmResult,
     const isPrime = factors.length === 1 && factors[0].exponent === 1;
     return {
       value: val,
-      formattedValue: formatBigInt(val),
       isOne: false,
       tooLargeToFactor: false,
       isPrime,

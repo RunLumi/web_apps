@@ -43,6 +43,7 @@
     "errUnsafeChars": "Unsichere Zeichen blockiert (;, {, }, Zeilenumbrüche, Kommentare, :, @ oder url()).",
     "errUnbalancedQuotes": "Einfache oder doppelte Anführungszeichen prüfen – eines ist nicht geschlossen.",
     "errEmptyFamily": "Leere Einträge durch führende, abschließende oder doppelte Kommas entfernen.",
+    "errMissingComma": "Kommas zwischen Schriftnamen setzen: Ein Name in Anführungszeichen muss ein eigener Eintrag sein.",
     "errInvalidFamily": "Mindestens ein Schriftname enthält nicht unterstützte Zeichen.",
     "errTooManyFamilies": "Höchstens 20 Schriftfamilien pro Stack verwenden.",
     "controlsHeading": "Mustertext & Typografie",

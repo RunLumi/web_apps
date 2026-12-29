@@ -1,12 +1,12 @@
 {
   "name": "Máy tính ma trận",
-  "title": "Máy tính định thức, nghịch đảo, hạng và nhân ma trận",
+  "title": "Máy tính ma trận: định thức, nghịch đảo, hạng, phép nhân",
   "summary": "Tính định thức, nghịch đảo, chuyển vị, vết, hạng, RREF và phép toán ma trận đến 5×5.",
-  "description": "Công cụ đại số tuyến tính chạy trực tiếp trên trình duyệt cho ma trận từ 1×1 đến 5×5. Tính định thức, ma trận nghịch đảo, chuyển vị, vết, hạng, dạng bậc thang rút gọn (RREF), nhân vô hướng, cộng, trừ và nhân ma trận bằng khử Gauss có chọn trụ từng phần.",
+  "description": "Tính định thức, nghịch đảo, chuyển vị, vết, hạng, RREF và cộng, trừ, nhân ma trận đến 5×5 ngay trên trình duyệt.",
   "keywords": "máy tính ma trận định thức nghịch đảo chuyển vị vết hạng rref nhân ma trận đại số tuyến tính khử gauss ma trận suy biến",
   "steps": [
     "Chọn kích thước ma trận (từ 1×1 đến 5×5) và nhập giá trị cho ma trận A, hoặc chọn nhanh một mẫu có sẵn như Khả nghịch 3×3 hay Suy biến 3×3.",
-    "Chọn phép toán một ma trận (Định thức, Nghịch đảo, Chuyển vị, Vết, Hạng, RREF, Nhân vô hướng) hoặc hai ma trận (A + B, A − B, A × B) rồi nhập ma trận B khi cần.",
+    "Chọn phép toán một ma trận (Định thức, Nghịch đảo, Chuyển vị, Vết, Hạng, RREF, k × A) hoặc hai ma trận (A + B, A − B, A × B) rồi nhập ma trận B khi cần.",
     "Xem nhanh det(A), vết, hạng và ma trận kết quả trong dấu ngoặc, sau đó sao chép dạng văn bản, CSV hoặc đưa kết quả về làm ma trận A để tính tiếp."
   ],
   "example": "Với ma trận mặc định 3×3 A = [[2, 1, 1], [1, 3, 2], [1, 0, 0]], khử Gauss có chọn trụ từng phần cho det(A) = -1, vết(A) = 2 + 3 + 0 = 5 và hạng(A) = 3. Vì det(A) ≠ 0 nên A khả nghịch với ma trận nghịch đảo nguyên chính xác A⁻¹ = [[0, 0, 1], [-2, 1, 3], [3, -1, -5]]. Tích A × A⁻¹ bằng ma trận đơn vị I cấp 3.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Công cụ xử lý sai số dấu phẩy động như -0 hay 1e-16 thế nào?",
-      "a": "Các phép tính định thức, nghịch đảo, hạng và RREF đều dùng khử Gauss có chọn trụ từng phần để ổn định số học. Kết quả cuối tự động đổi -0 thành 0 và làm tròn các sai số nhỏ hơn 1×10⁻¹² về đúng 0 hoặc số nguyên."
+      "a": "Các phép tính định thức, nghịch đảo, hạng và RREF đều dùng khử Gauss có chọn trụ từng phần để ổn định số học. Số -0 được hiển thị là 0, và ma trận kết quả làm tròn các sai số đến 1×10⁻¹² về 0 hoặc số nguyên. Định thức nằm trong sai số làm tròn quanh 0 được tính là 0; các định thức nhỏ khác được giữ nguyên."
     }
   ],
   "ui": {
@@ -66,7 +66,7 @@
     "resultTrace": "Vết của A",
     "resultRank": "Hạng của A",
     "resultRref": "Dạng bậc thang rút gọn (RREF)",
-    "resultScalar": "Tích vô hướng {k} × A",
+    "resultScalar": "Tích của {k} với A",
     "resultAdd": "Tổng A + B",
     "resultSub": "Hiệu A − B",
     "resultMul": "Tích A × B",
@@ -79,8 +79,8 @@
     "copyText": "Sao chép văn bản",
     "copyCsv": "Sao chép CSV",
     "errorInvalidSize": "Kích thước ma trận phải nằm trong khoảng từ 1×1 đến 5×5.",
-    "errorInvalidCell": "Hãy nhập số thực hợp lệ (trong phạm vi ±1.000.000.000) cho tất cả ô ma trận.",
-    "errorInvalidScalar": "Hãy nhập hệ số vô hướng thực hợp lệ (trong phạm vi ±1.000.000.000).",
+    "errorInvalidCell": "Hãy nhập số thực hợp lệ (trong phạm vi ±1000000000) cho tất cả ô ma trận.",
+    "errorInvalidScalar": "Hãy nhập hệ số vô hướng thực hợp lệ (trong phạm vi ±1000000000).",
     "errorNotSquare": "Phép toán này yêu cầu ma trận vuông, nhưng {name} có kích thước {rows}×{cols}.",
     "errorSingular": "Ma trận A suy biến (det = 0) nên không có ma trận nghịch đảo.",
     "errorDimensionMismatchAdd": "Không thể cộng A ({aRows}×{aCols}) với B ({bRows}×{bCols}). Hai ma trận phải cùng kích thước.",

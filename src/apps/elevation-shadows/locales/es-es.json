@@ -6,10 +6,10 @@
   "keywords": "sombras de elevación material design ios macos tailwind css v4 design tokens modo oscuro box-shadow",
   "steps": [
     "Elige una escala de sistema de diseño (Material, iOS / macOS, Tailwind o Minimal SaaS) y alterna entre las superficies de vista previa clara y oscura.",
-    "Ajusta el tinte de la sombra, el multiplicador de opacidad (de 0.5× a 2.0×) y, si quieres, el borde interior resaltado para el modo oscuro.",
+    "Ajusta el tinte de la sombra, el multiplicador de opacidad (de 0,5× a 2,0×) y, si quieres, el borde interior resaltado para el modo oscuro.",
     "Selecciona cualquier tarjeta elevada y pulsa «Copiar box-shadow» para copiar su declaración exacta, o exporta la escala completa como variables CSS, tokens @theme de Tailwind v4 o JSON."
   ],
-  "example": "Si seleccionas el nivel 4 de Material con el tinte pizarra fría (#0f172a) y una opacidad de 1.5×, obtienes: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "example": "Si seleccionas el nivel 4 de Material con el tinte pizarra fría (#0f172a) y una opacidad de 1,5×, obtienes: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
   "faqs": [
     {
       "q": "¿Por qué los sistemas de elevación combinan sombras principales y ambientales?",

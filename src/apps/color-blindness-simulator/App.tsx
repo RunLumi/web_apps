@@ -16,7 +16,9 @@ import {
   MAX_MEGAPIXELS,
   MAX_PALETTE_COLORS,
   MIN_PALETTE_COLORS,
+  nameFieldValue,
   normalizeHex,
+  resultForType,
   simulateColorHex,
   simulateImageBuffer,
   type CvdType,
@@ -35,6 +37,7 @@ type SourceImage = {
 
 type SimulatedResult = {
   url: string;
+  type: CvdType;
   bytes: number;
   width: number;
   height: number;
@@ -61,7 +64,9 @@ export default function App({ lang, ui, common }: AppProps) {
   const [file, setFile] = useState<File>();
   const [over, setOver] = useState(false);
   const [source, setSource] = useState<SourceImage>();
-  const [simResult, setSimResult] = useState<SimulatedResult>();
+  const [storedResult, setSimResult] = useState<SimulatedResult>();
+  // After a type change the old PNG must not be shown or saved under the new name.
+  const simResult = resultForType(storedResult, cvdType);
   const [photoError, setPhotoError] = useState('');
   const [processing, setProcessing] = useState(false);
   const originalUrlRef = useRef('');
@@ -235,6 +240,7 @@ export default function App({ lang, ui, common }: AppProps) {
         simulatedUrlRef.current = nextUrl;
         setSimResult({
           url: nextUrl,
+          type: cvdType,
           bytes: blob.size,
           width: source.width,
           height: source.height,
@@ -448,7 +454,7 @@ export default function App({ lang, ui, common }: AppProps) {
                         <span className="meta">{ui.colorNameLabel}</span>
                         <input
                           type="text"
-                          value={label}
+                          value={nameFieldValue(item, label)}
                           maxLength={24}
                           onChange={(e) => handleNameChange(item.id, e.target.value)}
                         />

@@ -207,3 +207,30 @@ test('CSS-wide keywords are quoted so the exported declaration stays valid', () 
   assert.ok(near.ok);
   assert.equal(near.value.cssValue, 'Inherited, serif');
 });
+
+test('a quoted name with text beside it is reported as a missing comma', () => {
+  for (const input of [
+    "'Segoe UI' Arial, sans-serif",
+    'Inter"Arial", serif',
+    "Arial 'Segoe UI'",
+    "'Segoe UI' 'Arial', serif",
+  ]) {
+    assert.deepEqual(parseCustomFontStack(input), { ok: false, error: 'missing_comma' }, input);
+  }
+  const spaced = parseCustomFontStack("  'Segoe UI'  , Segoe UI Emoji , serif");
+  assert.ok(spaced.ok);
+  assert.equal(spaced.value.cssValue, "'Segoe UI', 'Segoe UI Emoji', serif");
+});
+
+test('family names with combining marks are accepted and quoted', () => {
+  for (const name of [
+    '\u0e2a\u0e32\u0e23\u0e1a\u0e31\u0e0d',
+    '\u092e\u0902\u0917\u0932',
+    'Tie\u0302\u0301ng',
+  ]) {
+    const result = parseCustomFontStack(`${name}, serif`);
+    assert.ok(result.ok, name);
+    assert.equal(result.value.cssValue, `'${name}', serif`);
+  }
+  assert.deepEqual(parseCustomFontStack('\u0301Inter, serif'), { ok: false, error: 'invalid_family' });
+});

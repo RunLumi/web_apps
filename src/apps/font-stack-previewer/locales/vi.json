@@ -43,6 +43,7 @@
     "errUnsafeChars": "Đã chặn ký tự không an toàn (;, {, }, xuống dòng, chú thích, :, @ hoặc url()).",
     "errUnbalancedQuotes": "Kiểm tra lại dấu nháy đơn hoặc nháy kép — có dấu chưa đóng.",
     "errEmptyFamily": "Có mục trống do dấu phẩy thừa ở đầu, cuối hoặc lặp liên tiếp.",
+    "errMissingComma": "Hãy thêm dấu phẩy giữa các tên font: tên đặt trong dấu nháy phải đứng riêng thành một mục.",
     "errInvalidFamily": "Tên font chứa ký tự không được hỗ trợ.",
     "errTooManyFamilies": "Chỉ nên dùng tối đa 20 font trong một chuỗi.",
     "controlsHeading": "Mẫu hiển thị & tùy chỉnh chữ",

@@ -310,6 +310,11 @@ export function clampOpacity(value: number): number {
   return Math.round(clamped * 100) / 100;
 }
 
+/** Slider readout in the page's own decimal convention, matching the localized copy. */
+export function formatMultiplier(value: number, lang: string): string {
+  return new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(clampOpacity(value));
+}
+
 export function formatAlpha(alpha: number): string {
   const clamped = Math.min(1, Math.max(0, alpha));
   const rounded = Math.round(clamped * 1000) / 1000;
