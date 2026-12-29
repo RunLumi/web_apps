@@ -223,14 +223,18 @@ export default function App({ lang, ui, common }: AppProps) {
         </div>
 
         <div className="stack" style={{ gap: '0.35rem' }}>
-          <div className="row">
-            <span>{ui.totalInterestLabel}</span>
-            <strong dir="ltr">{formatMoney(summary.totalInterest)}</strong>
-          </div>
-          <div className="row">
-            <span>{ui.totalPaidLabel}</span>
-            <strong dir="ltr">{formatMoney(summary.totalPaid)}</strong>
-          </div>
+          {summary.paidOff && (
+            <>
+              <div className="row">
+                <span>{ui.totalInterestLabel}</span>
+                <strong dir="ltr">{formatMoney(summary.totalInterest)}</strong>
+              </div>
+              <div className="row">
+                <span>{ui.totalPaidLabel}</span>
+                <strong dir="ltr">{formatMoney(summary.totalPaid)}</strong>
+              </div>
+            </>
+          )}
           {summary.id !== 'minimums' && summary.interestSavedVsMinimum !== null && (
             <div className="row">
               <span>{ui.savedVsMinimumLabel}</span>
@@ -682,25 +686,27 @@ export default function App({ lang, ui, common }: AppProps) {
               )}
             </div>
 
-            <div className="panel row">
-              {calc.data.interestDiffBetweenStrategies > 0 ? (
-                <>
-                  <span>{ui.avalancheSavesLabel}</span>
-                  <strong dir="ltr">
-                    {formatMoney(calc.data.interestDiffBetweenStrategies)}
-                  </strong>
-                </>
-              ) : calc.data.interestDiffBetweenStrategies < 0 ? (
-                <>
-                  <span>{ui.snowballSavesLabel}</span>
-                  <strong dir="ltr">
-                    {formatMoney(Math.abs(calc.data.interestDiffBetweenStrategies))}
-                  </strong>
-                </>
-              ) : (
-                <span>{ui.strategiesTieLabel}</span>
-              )}
-            </div>
+            {calc.data.avalanche.paidOff && calc.data.snowball.paidOff && (
+              <div className="panel row">
+                {calc.data.interestDiffBetweenStrategies > 0 ? (
+                  <>
+                    <span>{ui.avalancheSavesLabel}</span>
+                    <strong dir="ltr">
+                      {formatMoney(calc.data.interestDiffBetweenStrategies)}
+                    </strong>
+                  </>
+                ) : calc.data.interestDiffBetweenStrategies < 0 ? (
+                  <>
+                    <span>{ui.snowballSavesLabel}</span>
+                    <strong dir="ltr">
+                      {formatMoney(Math.abs(calc.data.interestDiffBetweenStrategies))}
+                    </strong>
+                  </>
+                ) : (
+                  <span>{ui.strategiesTieLabel}</span>
+                )}
+              </div>
+            )}
           </section>
 
           {renderChart()}
@@ -768,7 +774,11 @@ export default function App({ lang, ui, common }: AppProps) {
                             ui.notPaidOffLabel
                           )}
                         </td>
-                        <td dir="ltr">{formatMoney(item.totalInterestPaid)}</td>
+                        <td dir="ltr">
+                          {activeSummary.paidOff || item.payoffMonth !== null
+                            ? formatMoney(item.totalInterestPaid)
+                            : '—'}
+                        </td>
                       </tr>
                     ))}
                   </tbody>

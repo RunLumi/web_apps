@@ -234,6 +234,85 @@ function pivotTolerance(m: Matrix): number {
   return Math.max(EPSILON, scale * 1e-12);
 }
 
+// All-integer input is solved exactly: double elimination can call an invertible matrix singular.
+function toExact(data: Matrix): bigint[][] | null {
+  return data.every((row) => row.every(Number.isInteger))
+    ? data.map((row) => row.map((v) => BigInt(v)))
+    : null;
+}
+
+// Bareiss elimination: every division is exact, so the determinant is too.
+function exactDeterminant(m: bigint[][]): bigint {
+  const a = m.map((row) => row.slice());
+  const n = a.length;
+  let sign = 1n;
+  let previous = 1n;
+  for (let k = 0; k < n - 1; k++) {
+    const pivotRow = a.findIndex((row, r) => r >= k && row[k] !== 0n);
+    if (pivotRow < 0) return 0n;
+    if (pivotRow !== k) {
+      [a[k], a[pivotRow]] = [a[pivotRow], a[k]];
+      sign = -sign;
+    }
+    for (let r = k + 1; r < n; r++) {
+      for (let c = k + 1; c < n; c++) {
+        a[r][c] = (a[r][c] * a[k][k] - a[r][k] * a[k][c]) / previous;
+      }
+    }
+    previous = a[k][k];
+  }
+  return sign * a[n - 1][n - 1];
+}
+
+function gcd(a: bigint, b: bigint): bigint {
+  while (b !== 0n) [a, b] = [b, a % b];
+  return a < 0n ? -a : a;
+}
+
+type Fraction = { num: bigint; den: bigint };
+
+function fraction(num: bigint, den: bigint): Fraction {
+  const divisor = gcd(num, den) * (den < 0n ? -1n : 1n);
+  return { num: num / divisor, den: den / divisor };
+}
+
+// Gauss-Jordan on fractions: only a true zero is skipped, so the rank is exact.
+function exactRref(m: bigint[][]): RrefValue {
+  const a = m.map((row) => row.map((v) => fraction(v, 1n)));
+  const pivotCols: number[] = [];
+  for (let col = 0; col < a[0].length && pivotCols.length < a.length; col++) {
+    const top = pivotCols.length;
+    const found = a.findIndex((row, r) => r >= top && row[col].num !== 0n);
+    if (found < 0) continue;
+    [a[top], a[found]] = [a[found], a[top]];
+    const pivot = a[top][col];
+    a[top] = a[top].map((v) => fraction(v.num * pivot.den, v.den * pivot.num));
+    for (let r = 0; r < a.length; r++) {
+      const factor = a[r][col];
+      if (r === top || factor.num === 0n) continue;
+      a[r] = a[r].map((v, c) => {
+        const den = factor.den * a[top][c].den;
+        return fraction(v.num * den - factor.num * a[top][c].num * v.den, v.den * den);
+      });
+    }
+    pivotCols.push(col);
+  }
+  const matrix = a.map((row) => row.map((v) => cleanNumber(Number(v.num) / Number(v.den))));
+  return { matrix, rank: pivotCols.length, pivotCols };
+}
+
+// Adjugate divided by the determinant, converted to Number only at the end.
+function exactInverse(m: bigint[][], det: bigint): Matrix {
+  const n = m.length;
+  return m.map((_, r) =>
+    m.map((__, c) => {
+      const minor = m.filter((___, i) => i !== c).map((row) => row.filter((___, j) => j !== r));
+      const cofactor = (n === 1 ? 1n : exactDeterminant(minor)) * ((r + c) % 2 === 0 ? 1n : -1n);
+      return cleanNumber(Number(cofactor) / Number(det));
+    }),
+  );
+}
+
 export function determinant(m: Matrix): MatrixResult<number> {
   const v = validateMatrix(m);
   if (!v.ok) return v;
@@ -244,6 +323,9 @@ export function determinant(m: Matrix): MatrixResult<number> {
   if (rows === 1) {
     return { ok: true, value: cleanNumber(data[0][0]) };
   }
+
+  const exact = toExact(data);
+  if (exact) return { ok: true, value: Number(exactDeterminant(exact)) };
 
   const a = cloneMatrix(data);
   const tol = pivotTolerance(a);
@@ -312,6 +394,9 @@ export function inverse(m: Matrix): MatrixResult<Matrix> {
   if (det.ok && det.value === 0) {
     return fail('singular', 'Matrix is singular (determinant is 0) and has no inverse.');
   }
+
+  const exact = toExact(data);
+  if (exact) return { ok: true, value: exactInverse(exact, exactDeterminant(exact)) };
 
   const n = rows;
   const tol = pivotTolerance(data);
@@ -404,6 +489,8 @@ export function rref(m: Matrix): MatrixResult<RrefValue> {
   const v = validateMatrix(m);
   if (!v.ok) return v;
   const { rows, cols, data } = v.value;
+  const exact = toExact(data);
+  if (exact) return { ok: true, value: exactRref(exact) };
   const a = cloneMatrix(data);
   const tol = pivotTolerance(a);
   const pivotCols: number[] = [];

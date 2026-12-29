@@ -261,3 +261,21 @@ test('exports RFC-4180 compliant CSV with escaped headers and exact row count', 
   assert.equal(rows[1], '0,11700.00,0.00,11700.00,0.00,11700.00,0.00');
   assert.ok(rows[rows.length - 1].startsWith('58,0.00,0.00,0.00,0.00,0.00,'));
 });
+
+test('runs that never pay off are not compared with each other', () => {
+  // Both runs stop at the simulation guard in different months (561 and 560).
+  const res = calculateDebtPayoff({
+    debts: [
+      { id: 'a', name: 'a', balance: 10000, aprPct: 36, minPayment: 100 },
+      { id: 'b', name: 'b', balance: 5000, aprPct: 12, minPayment: 10 },
+    ],
+    extraMonthlyPayment: 10,
+  });
+  if (!res.ok) assert.fail(res.error);
+
+  assert.equal(res.data.avalanche.unreachable, true);
+  assert.equal(res.data.snowball.unreachable, true);
+  assert.equal(res.data.recommendedStrategy, 'tie');
+  assert.equal(res.data.interestDiffBetweenStrategies, 0);
+  assert.equal(res.data.monthsDiffBetweenStrategies, 0);
+});
