@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
 const dir = new URL('../src/apps/tone-generator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -43,6 +43,11 @@ const SHARED_BY_LANG: Record<string, string[]> = {
   // "cents" is the Spanish term too; "Sine" is the label the Vietnamese pack uses.
   'es-419': ['cents'],
   'es-es': ['cents'],
+  // "Volume", "cents" and "cycles" are also the French or Portuguese terms; Italian keeps "Volume".
+  fr: ['Volume', 'cents', '2 cycles'],
+  'pt-br': ['Volume', 'cents'],
+  'pt-pt': ['Volume', 'cents'],
+  it: ['Volume'],
   vi: ['Sine', '100 Hz (Sub/Bass)'],
 };
 

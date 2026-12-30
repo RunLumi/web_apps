@@ -1,8 +1,8 @@
 {
   "name": "Garden plant spacing & raised bed planner",
-  "title": "Garden plant spacing & raised bed yield, layout & soil volume planner",
+  "title": "Raised bed plant spacing, layout & soil volume planner",
   "summary": "Calculate how many vegetables fit in a raised bed using square grid or triangular staggered spacing, preview a scaled bed map, and estimate soil volume and bags.",
-  "description": "Plan raised bed layouts with 12 common vegetable spacing presets or custom spacing in imperial (ft / in) or metric (m / cm). Compare rectangular vs hexagonal staggered planting, view a scaled SVG layout map, estimate soil volume and bag counts, and export CSV.",
+  "description": "Plan a raised bed with 12 vegetable spacing presets: square or staggered layout, scaled map, soil volume, bag counts and CSV export. Imperial or metric.",
   "keywords": "garden plant spacing calculator raised bed planner square foot gardening hexagonal staggered planting soil volume calculator soil bags vegetables",
   "steps": [
     "Choose Imperial (ft / in) or Metric (m / cm) units, then pick a raised bed preset (4×4 ft, 4×8 ft, 2×6 ft, or 120×240 cm) or enter custom bed width, length, and soil depth.",
@@ -17,7 +17,7 @@
     },
     {
       "q": "How close to the raised bed edge should I plant?",
-      "a": "For a classic rectangular grid, plants are centered with half a spacing from every inner wall (for example, 4 in from the wall for 8 in lettuce). On triangular staggered beds, outer rows may sit slightly closer to the wood rim (down to roughly 0.25 × s), which works well for leafy greens and herbs whose leaves can spill slightly over the raised bed frame without crowding neighboring stems."
+      "a": "For a classic rectangular grid, plants are centered, at least half a spacing from every inner wall (for example, 4 in from the wall for 8 in lettuce). On triangular staggered beds, outer rows may sit slightly closer to the wood rim (down to roughly 0.25 × s), which works well for leafy greens and herbs whose leaves can spill slightly over the raised bed frame without crowding neighboring stems."
     },
     {
       "q": "How deep should my raised bed soil be for different crops?",

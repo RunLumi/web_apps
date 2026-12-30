@@ -1,8 +1,8 @@
 {
   "name": "Lập kế hoạch mật độ trồng & thể tích đất luống rau",
-  "title": "Tính khoảng cách trồng cây, sơ đồ luống rau nâng & số bao đất cần dùng",
+  "title": "Tính khoảng cách trồng cây, sơ đồ luống rau và số bao đất",
   "summary": "Tính nhanh số cây trồng vừa trong luống rau theo kiểu lưới vuông hoặc so le tam giác, xem sơ đồ tỷ lệ trực quan và ước tính thể tích đất cùng số bao cần mua.",
-  "description": "Lập sơ đồ luống rau nâng với 12 loại rau củ phổ biến hoặc khoảng cách tùy chỉnh theo hệ Anh (ft / in) và hệ mét (m / cm). So sánh trồng lưới vuông với trồng so le hình lục giác, xem bản vẽ SVG theo tỷ lệ, tính khối lượng đất và xuất CSV.",
+  "description": "Lập sơ đồ luống rau với 12 loại rau hoặc khoảng cách tùy chỉnh: lưới vuông hay so le, bản vẽ theo tỷ lệ, thể tích đất, số bao và xuất CSV.",
   "keywords": "tính khoảng cách trồng cây sơ đồ luống rau nâng trồng rau sạch mật độ trồng cây trồng so le tam giác tính thể tích đất trồng cây số bao đất",
   "steps": [
     "Chọn hệ đơn vị Hệ Anh (ft / in) hoặc Hệ mét (m / cm), sau đó chọn nhanh kích thước luống mẫu (4×4 ft, 4×8 ft, 2×6 ft hoặc 120×240 cm) hay tự nhập chiều rộng, chiều dài và độ sâu đất.",
@@ -17,7 +17,7 @@
     },
     {
       "q": "Nên chừa mép thành luống bao nhiêu khi trồng cây?",
-      "a": "Với lưới vuông truyền thống, các cây ngoài cùng thường cách thành trong của luống nửa khoảng cách trồng (ví dụ 4 in đối với xà lách cách nhau 8 in). Với kiểu so le tam giác tối ưu diện tích, hàng ngoài có thể sát thành luống hơn (khoảng 0,25 × s), rất phù hợp với các loại rau ăn lá hoặc rau thơm có tán vươn nhẹ qua mép gỗ mà gốc vẫn thoáng."
+      "a": "Với lưới vuông truyền thống, khối cây được căn giữa, cách mỗi thành trong của luống ít nhất nửa khoảng cách trồng (ví dụ 4 in đối với xà lách cách nhau 8 in). Với kiểu so le tam giác tối ưu diện tích, hàng ngoài có thể sát thành luống hơn (khoảng 0,25 × s), rất phù hợp với các loại rau ăn lá hoặc rau thơm có tán vươn nhẹ qua mép gỗ mà gốc vẫn thoáng."
     },
     {
       "q": "Độ sâu lớp đất trong luống nâng nên bao nhiêu là hợp lý?",
@@ -68,7 +68,7 @@
     "sameCountNote": "Cùng số lượng cây với kích thước này",
     "mapHeading": "Sơ đồ luống rau theo tỷ lệ",
     "mapAriaLabel": "Sơ đồ tỷ lệ hiển thị kích thước luống rau nâng và vị trí từng gốc cây",
-    "mapTruncatedNote": "Sơ đồ minh họa tạm ẩn khi vượt quá 600 cây để tránh giật trình duyệt; số liệu cây và thể tích đất vẫn chính xác tuyệt đối.",
+    "mapTruncatedNote": "Sơ đồ minh họa tạm ẩn khi vượt quá 600 cây để tránh giật trình duyệt; số cây và thể tích đất vẫn được tính đầy đủ.",
     "mapLegendSpacing": "Khoảng cách giữa tâm hai cây",
     "comparisonHeading": "So sánh kiểu trồng",
     "tableMetricHeader": "Hạng mục",
@@ -79,7 +79,7 @@
     "rowGainLabel": "Số cây cộng thêm khi xếp so le",
     "rowRectNote": "Hàng và cột thẳng đều truyền thống",
     "rowTriNote": "Hàng lẻ lệch nửa nhịp (cách hàng ~0,866×)",
-    "rowGainNote": "Tăng năng suất mà không thu hẹp khoảng cách cây",
+    "rowGainNote": "Nhiều cây hơn với cùng khoảng cách giữa các cây",
     "soilTableHeading": "Chi tiết thể tích & số bao đất",
     "soilUnitHeader": "Đơn vị / quy cách bao",
     "soilQtyHeader": "Số lượng cần chuẩn bị",
@@ -87,8 +87,8 @@
     "bag2CuFt": "Bao 2,0 cu ft",
     "bag40L": "Bao 40 L",
     "bag50L": "Bao 50 L",
-    "soilCuFtRow": "Cubic feet",
-    "soilCuYdRow": "Cubic yards",
+    "soilCuFtRow": "Foot khối",
+    "soilCuYdRow": "Yard khối",
     "soilLitersRow": "Lít",
     "soilUsGalRow": "US gallon",
     "unitFt": "ft",

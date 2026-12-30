@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   BED_PRESETS,
   buildGardenCsv,
   calculateGardenPlan,
   CM_PER_IN,
+  convertFieldUnits,
   CROP_PRESETS,
   DEFAULT_GARDEN_INPUT,
   getCropColor,
@@ -76,14 +77,6 @@ function toFormState(input: GardenInput): FormState {
 
 function parseField(raw: string): number {
   return raw.trim() === '' ? Number.NaN : Number(raw);
-}
-
-function convertValue(raw: string, factor: number, decimals: number): string {
-  const num = parseField(raw);
-  if (!Number.isFinite(num) || num <= 0) return raw;
-  const scale = 10 ** decimals;
-  const rounded = Math.round(num * factor * scale) / scale;
-  return String(rounded > 0 ? rounded : num * factor);
 }
 
 function BedLayoutSvg({
@@ -288,16 +281,13 @@ export default function App({ lang, ui, common }: AppProps) {
   const setUnits = (nextUnits: UnitSystem) => {
     setForm((prev) => {
       if (prev.units === nextUnits) return prev;
-      const bedFactor = nextUnits === 'metric' ? M_PER_FT : 1 / M_PER_FT;
-      const smallFactor = nextUnits === 'metric' ? CM_PER_IN : 1 / CM_PER_IN;
-
       return {
         ...prev,
         units: nextUnits,
-        width: convertValue(prev.width, bedFactor, 3),
-        length: convertValue(prev.length, bedFactor, 3),
-        depth: convertValue(prev.depth, smallFactor, 2),
-        spacing: convertValue(prev.spacing, smallFactor, 2),
+        width: convertFieldUnits(prev.width, 'bed', nextUnits),
+        length: convertFieldUnits(prev.length, 'bed', nextUnits),
+        depth: convertFieldUnits(prev.depth, 'depth', nextUnits),
+        spacing: convertFieldUnits(prev.spacing, 'spacing', nextUnits),
       };
     });
   };
@@ -310,11 +300,7 @@ export default function App({ lang, ui, common }: AppProps) {
         ? String(preset.units === 'imperial' ? cropPreset.spacingIn : cropPreset.spacingCm)
         : prev.units === preset.units
           ? prev.spacing
-          : convertValue(
-              prev.spacing,
-              preset.units === 'metric' ? CM_PER_IN : 1 / CM_PER_IN,
-              2,
-            );
+          : convertFieldUnits(prev.spacing, 'spacing', preset.units);
       return {
         ...prev,
         units: preset.units,
@@ -382,7 +368,9 @@ export default function App({ lang, ui, common }: AppProps) {
   const patternLabel =
     form.pattern === 'triangular' ? ui.patternTriangular : ui.patternRectangular;
 
-  const csv = result.ok ? buildGardenCsv(result.value, cropLabel, patternLabel, ui) : '';
+  const csv = result.ok
+    ? buildGardenCsv(result.value, cropLabel, patternLabel, ui, csvLayoutFor(lang))
+    : '';
 
   const fmtInt = (v: number) => formatNumber(lang, v, { maximumFractionDigits: 0 });
   const fmt1 = (v: number) =>

@@ -124,6 +124,7 @@
     "errorInvalidTargetSize": "Saisissez une taille de fichier visée supérieure à 0.",
     "errorTargetSizeTooLarge": "La taille visée dépasse la limite prise en charge (1 000 TB).",
     "errorAudioExceedsBudget": "Le débit audio dépasse à lui seul le budget total. Augmentez la taille visée, raccourcissez la durée ou baissez le débit audio.",
+    "errorVideoBitrateTooLow": "Il reste moins de 0,01 Mbps pour la vidéo. Augmentez la taille visée, raccourcissez la durée ou réduisez le nombre de clips ou le débit audio.",
     "errorInvalidStorage": "Saisissez une capacité de carte ou de disque supérieure à 0.",
     "errorStorageTooLarge": "La capacité dépasse la limite prise en charge (1 000 TB).",
     "errorInvalidUsablePercent": "La capacité utilisable doit être comprise entre 50 % et 100 %.",

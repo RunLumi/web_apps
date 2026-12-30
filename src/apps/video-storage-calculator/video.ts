@@ -86,6 +86,7 @@ export type ValidationErrorCode =
   | 'invalidTargetSize'
   | 'targetSizeTooLarge'
   | 'audioExceedsBudget'
+  | 'videoBitrateTooLow'
   | 'invalidStorage'
   | 'storageTooLarge'
   | 'invalidUsablePercent';
@@ -251,7 +252,9 @@ export function sizeUnitToBytesFactor(unit: SizeUnit): number | null {
 }
 
 export function formatDuration(totalSeconds: number): string {
-  const safe = Number.isFinite(totalSeconds) && totalSeconds > 0 ? Math.floor(totalSeconds) : 0;
+  // Snap float error first: 8399.999999999998 is 02:20:00, not 02:19:59.
+  const snapped = Math.round(totalSeconds * 1e6) / 1e6;
+  const safe = Number.isFinite(snapped) && snapped > 0 ? Math.floor(snapped) : 0;
   const hours = Math.floor(safe / 3600);
   const minutes = Math.floor((safe % 3600) / 60);
   const seconds = safe % 60;
@@ -466,6 +469,9 @@ export function calculateVideo(input: VideoInput): VideoResult<VideoEstimate> {
     }
 
     const videoBps = totalBitsPerSecond - audioBps;
+    if (videoBps < MIN_VIDEO_BITRATE_MBPS * DECIMAL_MB) {
+      return { ok: false, error: 'videoBitrateTooLow' };
+    }
     const totalBitrateMbps = totalBitsPerSecond / DECIMAL_MB;
     const totalBitrateKbps = totalBitsPerSecond / DECIMAL_KB;
     const videoBitrateMbps = videoBps / DECIMAL_MB;

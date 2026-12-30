@@ -124,6 +124,7 @@
     "errorInvalidTargetSize": "Enter a target file size greater than 0.",
     "errorTargetSizeTooLarge": "Target file size exceeds the supported limit (1,000 TB).",
     "errorAudioExceedsBudget": "Audio bitrate alone exceeds the total bitrate budget. Increase target size, shorten duration, or lower audio bitrate.",
+    "errorVideoBitrateTooLow": "Less than 0.01 Mbps is left for video. Increase the target size, shorten the duration, or lower the clip count or audio bitrate.",
     "errorInvalidStorage": "Enter a card or drive capacity greater than 0.",
     "errorStorageTooLarge": "Capacity exceeds the supported limit (1,000 TB).",
     "errorInvalidUsablePercent": "Usable capacity must be between 50% and 100%.",

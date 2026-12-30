@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type UnitSystem = 'imperial' | 'metric';
 export type PlantingPattern = 'rectangular' | 'triangular';
 
@@ -174,6 +176,47 @@ export function getCropPreset(id: CropId): CropPreset | undefined {
 
 export function getCropColor(id: CropId): string {
   return getCropPreset(id)?.color ?? '#0f766e';
+}
+
+type FieldKind = 'bed' | 'depth' | 'spacing';
+
+const FIELD_LIMITS: Record<FieldKind, Record<UnitSystem, readonly [number, number]>> = {
+  bed: {
+    imperial: [LIMITS.minBedFt, LIMITS.maxBedFt],
+    metric: [LIMITS.minBedM, LIMITS.maxBedM],
+  },
+  depth: {
+    imperial: [LIMITS.minDepthIn, LIMITS.maxDepthIn],
+    metric: [LIMITS.minDepthCm, LIMITS.maxDepthCm],
+  },
+  spacing: {
+    imperial: [LIMITS.minSpacingIn, LIMITS.maxSpacingIn],
+    metric: [LIMITS.minSpacingCm, LIMITS.maxSpacingCm],
+  },
+};
+
+/**
+ * Converts a form value to the other unit system. The limits of the two systems are rounded
+ * differently (72 in is 182.88 cm, but the metric maximum is 180 cm), so a value that was valid
+ * before the switch is kept inside the new limits.
+ */
+export function convertFieldUnits(raw: string, kind: FieldKind, to: UnitSystem): string {
+  const num = raw.trim() === '' ? Number.NaN : Number(raw);
+  if (!Number.isFinite(num) || num <= 0) return raw;
+
+  const from: UnitSystem = to === 'metric' ? 'imperial' : 'metric';
+  const toMetric = kind === 'bed' ? M_PER_FT : CM_PER_IN;
+  const decimals = kind === 'bed' ? 3 : 2;
+  const exact = num * (to === 'metric' ? toMetric : 1 / toMetric);
+  const scale = 10 ** decimals;
+  let next = Math.round(exact * scale) / scale || exact;
+
+  const [fromMin, fromMax] = FIELD_LIMITS[kind][from];
+  if (num >= fromMin && num <= fromMax) {
+    const [min, max] = FIELD_LIMITS[kind][to];
+    next = Math.min(max, Math.max(min, next));
+  }
+  return String(next);
 }
 
 function computeRectangular(
@@ -408,8 +451,8 @@ export function calculateGardenPlan(input: GardenInput): GardenResult {
   };
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+function escapeCsvCell(value: string, delimiter: string): string {
+  if (/["\r\n]/.test(value) || value.includes(delimiter)) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
@@ -420,7 +463,15 @@ export function buildGardenCsv(
   cropLabel: string,
   patternLabel: string,
   labels: Record<string, string>,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
 ): string {
+  const fixed = (value: number, digits: number) => value.toFixed(digits).replace('.', layout.decimal);
+  const { rows: activeRows, cols, evenRowCols, oddRowCols } = plan.active;
+  // Staggered rows can differ in length, so "rows x cols" alone would not match the plant count.
+  const grid =
+    evenRowCols === oddRowCols || activeRows < 2
+      ? `${activeRows} x ${cols}`
+      : `${activeRows} x ${evenRowCols}/${oddRowCols}`;
   const widthFt = plan.widthIn / IN_PER_FT;
   const lengthFt = plan.lengthIn / IN_PER_FT;
   const widthM = widthFt * M_PER_FT;
@@ -435,36 +486,38 @@ export function buildGardenCsv(
     [
       labels.csvBedDimensions,
       plan.units === 'imperial'
-        ? `${widthFt.toFixed(2)} x ${lengthFt.toFixed(2)} ${labels.unitFt}`
-        : `${widthM.toFixed(2)} x ${lengthM.toFixed(2)} ${labels.unitM}`,
+        ? `${fixed(widthFt, 2)} x ${fixed(lengthFt, 2)} ${labels.unitFt}`
+        : `${fixed(widthM, 2)} x ${fixed(lengthM, 2)} ${labels.unitM}`,
     ],
     [
       labels.depthLabel,
       plan.units === 'imperial'
-        ? `${plan.depthIn.toFixed(2)} ${labels.unitIn}`
-        : `${depthCm.toFixed(1)} ${labels.unitCm}`,
+        ? `${fixed(plan.depthIn, 2)} ${labels.unitIn}`
+        : `${fixed(depthCm, 1)} ${labels.unitCm}`,
     ],
     [
       labels.spacingLabel,
       plan.units === 'imperial'
-        ? `${plan.spacingIn.toFixed(2)} ${labels.unitIn}`
-        : `${spacingCm.toFixed(1)} ${labels.unitCm}`,
+        ? `${fixed(plan.spacingIn, 2)} ${labels.unitIn}`
+        : `${fixed(spacingCm, 1)} ${labels.unitCm}`,
     ],
-    [labels.bedAreaLabel, `${plan.areaSqFt.toFixed(2)} ${labels.unitSqFt} / ${plan.areaSqM.toFixed(2)} ${labels.unitSqM}`],
-    [labels.csvActiveRowsCols, `${plan.active.rows} x ${plan.active.cols}`],
+    [labels.bedAreaLabel, `${fixed(plan.areaSqFt, 2)} ${labels.unitSqFt} / ${fixed(plan.areaSqM, 2)} ${labels.unitSqM}`],
+    [labels.csvActiveRowsCols, grid],
     [labels.plantsFitLabel, String(plan.active.totalPlants)],
     [labels.patternRectangular, String(plan.rectangular.totalPlants)],
     [labels.patternTriangular, String(plan.triangular.totalPlants)],
-    [labels.extraPlantsLabel, `+${plan.extraPlantsTriangular} (${plan.efficiencyGainPct.toFixed(1)}%)`],
-    [labels.csvSoilCuFt, plan.soil.cuFt.toFixed(2)],
-    [labels.csvSoilCuYd, plan.soil.cuYd.toFixed(2)],
-    [labels.csvSoilLiters, plan.soil.liters.toFixed(1)],
-    [labels.csvSoilUsGal, plan.soil.usGal.toFixed(1)],
+    [labels.extraPlantsLabel, `+${plan.extraPlantsTriangular} (${fixed(plan.efficiencyGainPct, 1)}%)`],
+    [labels.csvSoilCuFt, fixed(plan.soil.cuFt, 2)],
+    [labels.csvSoilCuYd, fixed(plan.soil.cuYd, 2)],
+    [labels.csvSoilLiters, fixed(plan.soil.liters, 1)],
+    [labels.csvSoilUsGal, fixed(plan.soil.usGal, 1)],
     [labels.bag15CuFt, String(plan.soil.bags15CuFt)],
     [labels.bag2CuFt, String(plan.soil.bags2CuFt)],
     [labels.bag40L, String(plan.soil.bags40L)],
     [labels.bag50L, String(plan.soil.bags50L)],
   ];
 
-  return rows.map((pair) => pair.map(escapeCsvCell).join(',')).join('\n');
+  return rows
+    .map((pair) => pair.map((cell) => escapeCsvCell(cell, layout.delimiter)).join(layout.delimiter))
+    .join('\n');
 }

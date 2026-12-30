@@ -242,9 +242,8 @@ export function buildGridFilename(
 ): string {
   const patternPart = patternFilenameSlug(config.pattern);
   const paperPart = config.paperSize.toLowerCase();
-  const spacingRaw = Number.isInteger(config.spacingMm)
-    ? String(config.spacingMm)
-    : config.spacingMm.toFixed(1).replace(/\.0$/, '').replace('.', '-');
+  // Up to two decimals, so a 6.25 mm sheet is not named as 6.3 mm.
+  const spacingRaw = String(Math.round(config.spacingMm * 100) / 100).replace('.', '-');
   const orientationPart = config.orientation === 'landscape' ? '-landscape' : '';
   return `${patternPart}-${paperPart}-${spacingRaw}mm${orientationPart}.pdf`;
 }

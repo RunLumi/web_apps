@@ -1,8 +1,8 @@
 {
   "name": "Circle profile picture cropper",
-  "title": "Circle PFP Cropper with Gradient Border & Ring Gap — Export PNG/WebP",
+  "title": "Circle PFP Cropper: Gradient Border & Ring Gap, PNG/WebP",
   "summary": "Crop any photo into a crisp circular avatar with pan, zoom, rotation, solid or gradient borders, ring gap, and live Discord/Slack/GitHub size previews.",
-  "description": "Create round profile pictures directly in your browser. Drag to pan, zoom 1×–5×, rotate or flip, add a solid, linear gradient, or double-ring border, preview at 128/64/32 px, and export up to 2048 px PNG or WebP.",
+  "description": "Make a round profile picture: pan, zoom 1×–5×, rotate, flip, add a solid, gradient or ring border, preview at 128/64/32 px, export PNG/WebP to 2048 px.",
   "keywords": "circle pfp cropper profile picture avatar maker round border gradient ring discord slack github x",
   "steps": [
     "Upload a JPEG, PNG, or WebP photo (or use the built-in sample illustration), then drag the preview to position your subject inside the circle.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Are my profile photos uploaded anywhere?",
-      "a": "No. Image decoding, cropping, border rendering, social thumbnail previews, and PNG/WebP encoding all happen locally inside your browser using HTML5 Canvas."
+      "a": "No. Your browser decodes, crops and exports the photo with HTML5 Canvas. The photo you choose is never sent, saved or added to the page address."
     }
   ],
   "ui": {
@@ -96,6 +96,7 @@
     "errorDimensions": "Image dimensions must be valid and positive.",
     "errorPixels": "Image exceeds the 24 megapixel limit.",
     "errorDecode": "Could not decode or export this image. Try another photo.",
-    "scaleNote": "Border & gap scale proportionally from a 512 px base."
+    "scaleNote": "Border & gap scale proportionally from a 512 px base.",
+    "webpUnsupported": "This browser cannot save WebP, so the download is a PNG file."
   }
 }
