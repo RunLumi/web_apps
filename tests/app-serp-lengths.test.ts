@@ -91,6 +91,7 @@ const APPS = [
   'graph-paper-pdf',
   'garden-spacing-planner',
   'circle-pfp-cropper',
+  'youtube-timestamp-validator',
 ] as const;
 
 for (const slug of APPS) {

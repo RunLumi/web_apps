@@ -1,8 +1,8 @@
 {
   "name": "YouTube Description Timestamp Validator & Generator",
-  "title": "YouTube Timestamp & Chapter Validator (Rules Check & Auto-Fix)",
+  "title": "YouTube Timestamp & Chapter Validator with Auto-Fix",
   "summary": "Validate YouTube description timestamps against official chapter rules, spot gaps under 10 seconds or out-of-order entries, auto-fix formatting, visualize chapter length, and export clean descriptions.",
-  "description": "Free browser-based YouTube description timestamp validator and chapter generator. Checks the 0:00 start, 3-chapter minimum, ascending order, 10-second duration rule, title warnings, and video length bounds with one-click auto-fix, timeline preview, and TXT/CSV export.",
+  "description": "Check YouTube description timestamps: 0:00 start, 3-chapter minimum, order and the 10-second rule. Auto-fix, preview a timeline and export TXT or CSV.",
   "keywords": "youtube timestamp validator youtube chapter generator youtube description chapters check 0:00 rule 10 second chapter rule fix youtube timestamps sort timestamps shift timestamps",
   "steps": [
     "Paste your raw YouTube video description or standalone timestamp list into the input box. Mixed prose lines, bullets, brackets ([02:10]), dashes, pipes, and H:MM:SS formats are parsed automatically.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "How does the Shift Timestamps tool work when I trim the intro of a video?",
-      "a": "Enter a negative offset (for example -15) to pull timestamps earlier after cutting 15 seconds, or a positive offset to push them later after inserting a bumper. Enable the Preserve 0:00 option so your opening chapter remains anchored at 0:00 as YouTube requires."
+      "a": "Enter a negative offset (for example -15) to pull timestamps earlier after cutting 15 seconds, or a positive offset to push them later after inserting a bumper. Enable the Keep 0:00 anchored option so your opening chapter remains anchored at 0:00 as YouTube requires."
     }
   ],
   "ui": {
@@ -62,7 +62,7 @@
     "statusUnknown": "—",
     "summaryErrorsLabel": "Errors",
     "summaryWarningsLabel": "Warnings",
-    "allClearNote": "All YouTube chapter rules pass with no errors or warnings.",
+    "allClearNote": "All checked YouTube chapter rules pass with no errors or warnings.",
     "validWithWarningsNote": "Required chapter rules pass, but review the warnings below.",
     "timelineHeading": "Chapter timeline",
     "timelineHint": "Red segments indicate chapters shorter than 10 seconds.",

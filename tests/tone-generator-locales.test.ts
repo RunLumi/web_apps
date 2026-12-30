@@ -2,7 +2,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
+const LANGS = [
+  'en',
+  'vi',
+  'es-419',
+  'es-es',
+  'de',
+  'ja',
+  'fr',
+  'pt-br',
+  'pt-pt',
+  'it',
+  'nl',
+  'ko',
+  'zh-hans',
+  'zh-hant',
+] as const;
 const dir = new URL('../src/apps/tone-generator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -49,6 +64,8 @@ const SHARED_BY_LANG: Record<string, string[]> = {
   'pt-pt': ['Volume', 'cents'],
   it: ['Volume'],
   vi: ['Sine', '100 Hz (Sub/Bass)'],
+  // "Links" and "Rechts" abbreviate to L and R; "Volume" is also the Dutch word.
+  nl: ['L', 'R', 'Volume'],
 };
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {

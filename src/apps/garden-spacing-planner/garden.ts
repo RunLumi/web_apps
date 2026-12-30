@@ -206,7 +206,8 @@ export function convertFieldUnits(raw: string, kind: FieldKind, to: UnitSystem):
 
   const from: UnitSystem = to === 'metric' ? 'imperial' : 'metric';
   const toMetric = kind === 'bed' ? M_PER_FT : CM_PER_IN;
-  const decimals = kind === 'bed' ? 3 : 2;
+  // 4 and 2 decimals hold ft to m and in to cm exactly; rounding more loses a row of plants.
+  const decimals = kind === 'bed' ? 4 : 2;
   const exact = num * (to === 'metric' ? toMetric : 1 / toMetric);
   const scale = 10 ** decimals;
   let next = Math.round(exact * scale) / scale || exact;

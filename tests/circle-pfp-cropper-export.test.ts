@@ -27,6 +27,28 @@ describe('circle-pfp-cropper export', () => {
     assert.equal(cropper.buildExportFilename('!!!.png', 512, 'png'), 'avatar-pfp-512.png');
   });
 
+  it('moves to MB instead of printing 1024.0 KB', () => {
+    assert.equal(cropper.formatByteSize(1_048_524), '1023.9 KB');
+    assert.equal(cropper.formatByteSize(1_048_525), '1.00 MB');
+    assert.equal(cropper.formatByteSize(1_048_575), '1.00 MB');
+  });
+
+  it('ignores a slow decode once a newer image choice was made', () => {
+    const beginLoad = cropper.createLatestGuard();
+    const first = beginLoad();
+    assert.equal(first(), true);
+    const second = beginLoad();
+    assert.equal(first(), false);
+    assert.equal(second(), true);
+    const between = (from: string, to: string) => app.slice(app.indexOf(from), app.indexOf(to));
+    assert.match(between('const loadSample', '// Auto-load'), /beginLoad\(\)/);
+    assert.match(between('const handleClear', 'const handleResetAll'), /beginLoad\(\)/);
+    assert.match(
+      between('const handleFile', '// Compute exact output'),
+      /await createImageBitmap\(file\);\s+if \(!isLatest\(\)\)/,
+    );
+  });
+
   it('drops the old download link before encoding again', () => {
     const effect = app.slice(
       app.indexOf('// Debounced full-resolution'),

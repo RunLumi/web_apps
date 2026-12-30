@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
 const dir = new URL('../src/apps/circle-pfp-cropper/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -22,7 +22,7 @@ function leaves(value: unknown, path = '', out = new Map<string, string>()): Map
 
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join(',');
 // units, format names and pixel labels, plus words spelled the same in another language
-const SHARED_TOKENS = new Set(['×', '°', ' px', '%', '128 px', '64 px', '32 px', 'Zoom']);
+const SHARED_TOKENS = new Set(['×', '°', ' px', '%', '128 px', '64 px', '32 px', 'Zoom', 'Rotation']);
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {
   const source = leaves(packs.get('en'));

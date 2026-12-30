@@ -249,3 +249,28 @@ test('formatTimestamp and formatDuration format hours and minutes correctly', ()
   assert.equal(formatDuration(7), '0:07');
   assert.equal(formatDuration(750), '12:30');
 });
+
+test('a colon followed by more digits is a malformed timestamp, not a title', () => {
+  const res = validateDescription(
+    '0:00 Intro\n1:02:3 Demo\n2:00:345 Outro\n3:00: Wrap up\n4:00:Credits',
+  );
+  if (!res.ok) assert.fail(res.error.code);
+
+  assert.deepEqual(
+    res.value.chapters.map((c) => [c.seconds, c.title]),
+    [
+      [0, 'Intro'],
+      [180, 'Wrap up'],
+      [240, 'Credits'],
+    ],
+  );
+  const invalid = res.value.diagnostics.filter((d) => d.code === 'invalidTimestampValue');
+  assert.deepEqual(
+    invalid.map((d) => [d.line, d.timestamp]),
+    [
+      [2, '1:02:3'],
+      [3, '2:00:345'],
+    ],
+  );
+  assert.equal(res.value.isValid, false);
+});

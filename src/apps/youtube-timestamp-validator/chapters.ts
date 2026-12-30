@@ -120,6 +120,10 @@ const TIMESTAMP_LINE_RE =
 const DURATION_THREE_PART_RE = /^(\d{1,3}):(\d{2}):(\d{2})$/;
 const DURATION_TWO_PART_RE = /^(\d{1,3}):(\d{2})$/;
 
+// "1:02:3" or "2:00:345": without this check the extra digits are read as the chapter title.
+const MALFORMED_TIMESTAMP_RE =
+  /^\s*(?:[-*•]\s+)?(?:[\[(\u3010]\s*)?(\d{1,2}:\d{2}(?::\d(?!\d)|:\d{3,}|:\d{2}:\d+))/u;
+
 function pad2(n: number): string {
   return String(Math.floor(Math.max(0, n))).padStart(2, '0');
 }
@@ -223,6 +227,11 @@ function parseTimestampLine(line: string): RawLineParse {
   const trimmed = line.trim();
   if (!trimmed || /^https?:\/\//i.test(trimmed)) {
     return { kind: 'prose' };
+  }
+
+  const malformed = MALFORMED_TIMESTAMP_RE.exec(line);
+  if (malformed) {
+    return { kind: 'invalidTimestamp', rawTimestamp: malformed[1] };
   }
 
   const match = TIMESTAMP_LINE_RE.exec(line);

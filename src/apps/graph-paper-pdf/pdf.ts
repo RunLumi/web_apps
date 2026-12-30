@@ -41,7 +41,7 @@ export async function generateGridPdf(config: GridConfig): Promise<GeneratedGrid
   const geometry = result.value;
 
   try {
-    const { PDFDocument, rgb } = await import('pdf-lib');
+    const { PDFDocument, PDFName, rgb } = await import('pdf-lib');
     const doc = await PDFDocument.create();
     doc.setTitle(geometry.filename.replace(/\.pdf$/i, ''));
     doc.setCreator('Lumi Web Apps');
@@ -56,28 +56,37 @@ export async function generateGridPdf(config: GridConfig): Promise<GeneratedGrid
       return c;
     };
 
+    const size: [number, number] = [geometry.pageWidthPt, geometry.pageHeightPt];
+    const first = doc.addPage(size);
+
+    for (const line of geometry.lines) {
+      first.drawLine({
+        start: { x: line.x1, y: line.y1 },
+        end: { x: line.x2, y: line.y2 },
+        thickness: line.thicknessPt,
+        color: resolveColor(line.colorHex),
+        opacity: line.opacity,
+      });
+    }
+
+    for (const dot of geometry.dots) {
+      first.drawCircle({
+        x: dot.x,
+        y: dot.y,
+        size: dot.radiusPt,
+        color: resolveColor(dot.colorHex),
+        opacity: dot.opacity,
+      });
+    }
+
+    // Every sheet is identical, so later pages reference the first page's drawing
+    // instead of repeating it.
+    const contents = first.node.get(PDFName.Contents)!;
+    const resources = doc.context.register(first.node.Resources()!);
     for (let pageIdx = 0; pageIdx < geometry.config.pageCount; pageIdx++) {
-      const page = doc.addPage([geometry.pageWidthPt, geometry.pageHeightPt]);
-
-      for (const line of geometry.lines) {
-        page.drawLine({
-          start: { x: line.x1, y: line.y1 },
-          end: { x: line.x2, y: line.y2 },
-          thickness: line.thicknessPt,
-          color: resolveColor(line.colorHex),
-          opacity: line.opacity,
-        });
-      }
-
-      for (const dot of geometry.dots) {
-        page.drawCircle({
-          x: dot.x,
-          y: dot.y,
-          size: dot.radiusPt,
-          color: resolveColor(dot.colorHex),
-          opacity: dot.opacity,
-        });
-      }
+      const page = pageIdx === 0 ? first : doc.addPage(size);
+      page.node.set(PDFName.Contents, contents);
+      page.node.set(PDFName.Resources, resources);
     }
 
     const bytes = await doc.save();

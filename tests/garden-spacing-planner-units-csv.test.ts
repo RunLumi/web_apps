@@ -34,7 +34,7 @@ test('switching units keeps a value at a limit valid', () => {
 
 test('switching units converts ordinary values and leaves invalid input alone', () => {
   assert.equal(convertFieldUnits('8', 'spacing', 'metric'), '20.32');
-  assert.equal(convertFieldUnits('4', 'bed', 'metric'), '1.219');
+  assert.equal(convertFieldUnits('4', 'bed', 'metric'), '1.2192');
   assert.equal(convertFieldUnits('', 'bed', 'metric'), '');
   assert.equal(convertFieldUnits('-3', 'depth', 'metric'), '-3');
   // Already out of range: not silently pulled into range.

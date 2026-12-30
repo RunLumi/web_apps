@@ -1,8 +1,8 @@
 {
   "name": "Kiểm tra & tạo mốc thời gian mô tả YouTube",
-  "title": "Kiểm tra Timestamp & Chapter YouTube (Chuẩn luật & Tự động sửa)",
+  "title": "Kiểm tra timestamp & chapter YouTube, tự động sửa",
   "summary": "Kiểm tra mốc thời gian trong mô tả YouTube theo đúng quy tắc chia chương (chapters), phát hiện đoạn ngắn dưới 10 giây hoặc sai thứ tự, tự động chuẩn hóa, xem thanh thời lượng và xuất bản sạch.",
-  "description": "Công cụ kiểm tra mốc thời gian và tạo chapter YouTube chạy ngay trên trình duyệt. Xác thực quy tắc bắt đầu 0:00, tối thiểu 3 chương, thứ tự tăng dần, độ dài tối thiểu 10 giây, cảnh báo tiêu đề và thời lượng video kèm nút tự động sửa, biểu đồ timeline và xuất TXT/CSV.",
+  "description": "Kiểm tra mốc thời gian mô tả YouTube: bắt đầu 0:00, tối thiểu 3 chương, tăng dần, mỗi chương từ 10 giây. Tự sửa, xem timeline, xuất TXT/CSV.",
   "keywords": "kiểm tra timestamp youtube tạo chapter youtube mốc thời gian mô tả video quy tắc 0:00 quy tắc 10 giây sửa lỗi chapter youtube sắp xếp timestamp dịch chuyển mốc thời gian",
   "steps": [
     "Dán toàn bộ mô tả video YouTube hoặc danh sách mốc thời gian vào ô nhập. Công cụ tự tách nội dung mô tả xung quanh và hỗ trợ nhiều kiểu ghi như 0:00 Intro, 00:01:25 - Chủ đề, [02:10] Demo, dấu gạch đầu dòng hoặc H:MM:SS.",
@@ -62,7 +62,7 @@
     "statusUnknown": "—",
     "summaryErrorsLabel": "Lỗi",
     "summaryWarningsLabel": "Cảnh báo",
-    "allClearNote": "Tất cả quy tắc chia chương YouTube đều đạt, không có lỗi hay cảnh báo.",
+    "allClearNote": "Tất cả quy tắc chia chương YouTube đã kiểm tra đều đạt, không có lỗi hay cảnh báo.",
     "validWithWarningsNote": "Các quy tắc bắt buộc đều đạt, nhưng bạn nên xem lại cảnh báo bên dưới.",
     "timelineHeading": "Thanh thời lượng chương",
     "timelineHint": "Đoạn màu đỏ đánh dấu chương ngắn hơn 10 giây.",

@@ -521,7 +521,7 @@ export default function App({ lang, ui, common }: AppProps) {
               const spacingDisplay =
                 form.units === 'imperial'
                   ? `${crop.spacingIn} ${ui.unitIn}`
-                  : `${crop.spacingCm} ${ui.unitCm}`;
+                  : `${formatNumber(lang, crop.spacingCm)} ${ui.unitCm}`;
               return (
                 <button
                   key={crop.id}
