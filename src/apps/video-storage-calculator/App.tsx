@@ -137,6 +137,8 @@ function getErrorMessage(code: ValidationErrorCode, ui: Record<string, string>):
       return ui.errorTargetSizeTooLarge;
     case 'audioExceedsBudget':
       return ui.errorAudioExceedsBudget;
+    case 'videoBitrateTooLow':
+      return ui.errorVideoBitrateTooLow;
     case 'invalidStorage':
       return ui.errorInvalidStorage;
     case 'storageTooLarge':

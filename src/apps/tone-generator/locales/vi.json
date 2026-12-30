@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Làm sao để bảo vệ thính giác khi dùng bộ phát tần số bằng tai nghe?",
-      "a": "Luôn bắt đầu ở mức âm lượng hệ thống thấp — công cụ này cũng mặc định giới hạn ở mức 25% — và tránh nghe lâu các tần số cao (trên 2.000 Hz) hoặc sóng vuông, sóng răng cưa có âm sắc gắt. Mức âm được tăng/giảm dần để tránh tiếng click đột ngột, nhưng hãy hạ âm lượng hoặc tháo tai nghe ngay nếu cảm thấy khó chịu."
+      "a": "Luôn bắt đầu ở mức âm lượng hệ thống thấp — công cụ này cũng mặc định ở mức 25% — và tránh nghe lâu các tần số cao (trên 2.000 Hz) hoặc sóng vuông, sóng răng cưa có âm sắc gắt. Mức âm được tăng/giảm dần để tránh tiếng click đột ngột, nhưng hãy hạ âm lượng hoặc tháo tai nghe ngay nếu cảm thấy khó chịu."
     },
     {
       "q": "Sóng sine, sóng vuông, sóng răng cưa và sóng tam giác khác nhau thế nào?",

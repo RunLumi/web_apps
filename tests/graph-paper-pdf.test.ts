@@ -275,3 +275,12 @@ test('rejects invalid spacing, margin, thickness, opacity, color, and page count
     }
   }
 });
+
+test('filename keeps two-decimal spacing instead of rounding it to one decimal', () => {
+  const name = (spacingMm: number) =>
+    buildGridFilename({ pattern: 'graph', paperSize: 'A4', orientation: 'portrait', spacingMm });
+  assert.equal(name(6.25), 'graph-paper-a4-6-25mm.pdf');
+  assert.equal(name(2), 'graph-paper-a4-2mm.pdf');
+  // binary floating point noise must not reach the name
+  assert.equal(name(7.000000001), 'graph-paper-a4-7mm.pdf');
+});

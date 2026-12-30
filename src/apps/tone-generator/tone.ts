@@ -1,3 +1,6 @@
+import { formatNumber, formatPercent } from '../../lib/i18n/format.ts';
+import type { LocaleId } from '../../lib/i18n/locales.ts';
+
 export type Waveform = 'sine' | 'square' | 'sawtooth' | 'triangle';
 
 export type PresetId =
@@ -153,6 +156,25 @@ export function scaleFrequency(hz: number, factor: 0.5 | 2): FrequencyValidation
 export function clampPan(pan: number): number {
   if (!Number.isFinite(pan)) return DEFAULT_PAN;
   return Math.max(MIN_PAN, Math.min(MAX_PAN, pan));
+}
+
+/** Text for the frequency field, written with the locale's decimal mark. */
+export function formatFrequencyInput(hz: number, decimalMark: '.' | ','): string {
+  return String(hz).replace('.', decimalMark);
+}
+
+export function decimalMarkFor(lang: LocaleId): '.' | ',' {
+  return formatNumber(lang, 1.5).includes(',') ? ',' : '.';
+}
+
+export function formatPanText(
+  lang: LocaleId,
+  pan: number,
+  words: { left: string; center: string; right: string },
+): string {
+  const pct = Math.round(Math.abs(pan) * 100);
+  if (pct === 0) return words.center;
+  return `${pan < 0 ? words.left : words.right} ${formatPercent(lang, pct / 100)}`;
 }
 
 export function hzToSliderPos(hz: number): number {

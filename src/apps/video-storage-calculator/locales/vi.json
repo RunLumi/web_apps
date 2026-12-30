@@ -124,6 +124,7 @@
     "errorInvalidTargetSize": "Vui lòng nhập dung lượng mục tiêu lớn hơn 0.",
     "errorTargetSizeTooLarge": "Dung lượng mục tiêu vượt quá giới hạn hỗ trợ (1.000 TB).",
     "errorAudioExceedsBudget": "Riêng bitrate âm thanh đã vượt quá tổng ngân sách bitrate. Hãy tăng dung lượng mục tiêu, rút ngắn thời lượng hoặc giảm bitrate âm thanh.",
+    "errorVideoBitrateTooLow": "Phần còn lại cho video chưa đến 0,01 Mbps. Hãy tăng dung lượng mục tiêu, rút ngắn thời lượng, hoặc giảm số clip hay bitrate âm thanh.",
     "errorInvalidStorage": "Vui lòng nhập dung lượng thẻ nhớ hoặc ổ đĩa lớn hơn 0.",
     "errorStorageTooLarge": "Dung lượng vượt quá giới hạn hỗ trợ (1.000 TB).",
     "errorInvalidUsablePercent": "Tỷ lệ khả dụng phải nằm trong khoảng từ 50% đến 100%.",

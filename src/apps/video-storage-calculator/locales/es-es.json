@@ -124,6 +124,7 @@
     "errorInvalidTargetSize": "Introduce un tamaño de archivo objetivo mayor que 0.",
     "errorTargetSizeTooLarge": "El tamaño objetivo supera el límite admitido (1000 TB).",
     "errorAudioExceedsBudget": "El bitrate de audio por sí solo supera el presupuesto total. Aumenta el tamaño objetivo, acorta la duración o reduce el bitrate de audio.",
+    "errorVideoBitrateTooLow": "Quedan menos de 0,01 Mbps para el vídeo. Aumenta el tamaño objetivo, acorta la duración o reduce el número de clips o el bitrate de audio.",
     "errorInvalidStorage": "Introduce una capacidad de tarjeta o disco mayor que 0.",
     "errorStorageTooLarge": "La capacidad supera el límite admitido (1000 TB).",
     "errorInvalidUsablePercent": "La capacidad útil debe estar entre el 50 % y el 100 %.",

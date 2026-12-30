@@ -88,6 +88,9 @@ const APPS = [
   'video-storage-calculator',
   'mortgage-payoff-calculator',
   'tone-generator',
+  'graph-paper-pdf',
+  'garden-spacing-planner',
+  'circle-pfp-cropper',
 ] as const;
 
 for (const slug of APPS) {

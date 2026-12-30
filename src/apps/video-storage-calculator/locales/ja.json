@@ -124,6 +124,7 @@
     "errorInvalidTargetSize": "目標ファイルサイズは0より大きい値を入力してください。",
     "errorTargetSizeTooLarge": "目標サイズが対応上限（1,000 TB）を超えています。",
     "errorAudioExceedsBudget": "音声ビットレートだけで合計の割り当てを超えています。目標サイズを大きくするか、再生時間を短くするか、音声ビットレートを下げてください。",
+    "errorVideoBitrateTooLow": "映像に使えるビットレートが0.01 Mbps未満です。目標サイズを大きくするか、再生時間、クリップ数、音声ビットレートのいずれかを減らしてください。",
     "errorInvalidStorage": "カードまたはドライブの容量は0より大きい値を入力してください。",
     "errorStorageTooLarge": "容量が対応上限（1,000 TB）を超えています。",
     "errorInvalidUsablePercent": "使用可能な容量は50%～100%の範囲で指定してください。",

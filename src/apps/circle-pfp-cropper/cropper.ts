@@ -136,7 +136,7 @@ const ACCEPTED_TYPE_SET: ReadonlySet<string> = new Set(ACCEPTED_MIME_TYPES);
 const OUTPUT_SIZE_SET: ReadonlySet<number> = new Set(OUTPUT_SIZES);
 const HEX_3_RE = /^#([0-9a-f]{3})$/i;
 const HEX_6_RE = /^#([0-9a-f]{6})$/i;
-const UNSAFE_FILENAME_RE = /[^\p{L}\p{N}_-]+/gu;
+const UNSAFE_FILENAME_RE = /[^\p{L}\p{M}\p{N}_-]+/gu;
 
 function clamp(value: number, min: number, max: number, fallback: number): number {
   if (!Number.isFinite(value)) return fallback;
@@ -236,6 +236,14 @@ export function validateExportConfig(
 
 export function getCanvasMimeType(format: ExportFormat): 'image/png' | 'image/webp' {
   return format === 'webp' ? 'image/webp' : 'image/png';
+}
+
+/**
+ * Reports what the browser really encoded. `canvas.toBlob` returns a PNG when it
+ * cannot write the requested type, so the file name must follow the blob.
+ */
+export function resolveEncodedFormat(blobType: string): ExportFormat {
+  return blobType === 'image/webp' ? 'webp' : 'png';
 }
 
 /**

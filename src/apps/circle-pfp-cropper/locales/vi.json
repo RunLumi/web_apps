@@ -1,8 +1,8 @@
 {
   "name": "Cắt ảnh đại diện hình tròn",
-  "title": "Cắt Avatar tròn có viền chuyển sắc & khe vòng — Xuất PNG/WebP sắc nét",
+  "title": "Cắt avatar tròn viền chuyển sắc, khe vòng — PNG/WebP",
   "summary": "Cắt ảnh đại diện hình tròn trực tiếp trên trình duyệt với kéo thả căn khung, phóng to, xoay, viền màu trơn hoặc gradient, khe vòng đôi và xem trước cỡ Discord/Slack/GitHub.",
-  "description": "Tạo ảnh đại diện tròn chuẩn mạng xã hội ngay trong trình duyệt. Kéo để di chuyển, thu phóng 1×–5×, xoay hoặc lật ảnh, thêm viền đơn sắc, gradient 2 màu hoặc vòng tách lớp, xem trước 128/64/32 px và xuất PNG hoặc WebP tới 2048 px.",
+  "description": "Tạo avatar tròn: kéo, phóng 1×–5×, xoay, lật, thêm viền đơn sắc, chuyển sắc hoặc khe vòng, xem trước 128/64/32 px, xuất PNG/WebP tới 2048 px.",
   "keywords": "cắt ảnh đại diện tròn avatar pfp viền gradient vòng tròn discord slack github x",
   "steps": [
     "Tải lên ảnh JPEG, PNG hoặc WebP (hoặc dùng ảnh mẫu dựng sẵn), rồi kéo trực tiếp trên khung xem trước để căn chủ thể vào giữa vòng tròn.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Độ dày viền và khe vòng có tự đổi tỉ lệ khi xuất 1024 px hoặc 2048 px không?",
-      "a": "Có. Các thông số được tính trên mốc chuẩn 512 px và tự động nhân theo tỉ lệ outputSize / 512. Viền 12 px khi xuất ở 1024 px sẽ thành 24 px để bố cục ảnh đại diện đồng đều ở mọi độ phân giải."
+      "a": "Có. Các thông số được tính trên mốc chuẩn 512 px và tự động nhân theo tỉ lệ kích thước xuất / 512. Viền 12 px khi xuất ở 1024 px sẽ thành 24 px để bố cục ảnh đại diện đồng đều ở mọi độ phân giải."
     },
     {
       "q": "Nên xuất ảnh đại diện ở định dạng PNG hay WebP?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Ảnh chân dung của tôi có bị tải lên máy chủ không?",
-      "a": "Không. Toàn bộ việc giải mã ảnh, cắt hình tròn, vẽ viền, tạo bản xem trước nhỏ và xuất tệp PNG/WebP đều diễn ra hoàn toàn cục bộ trên trình duyệt bằng HTML5 Canvas."
+      "a": "Không. Trình duyệt của bạn giải mã, cắt và xuất ảnh bằng HTML5 Canvas. Ảnh bạn chọn không bao giờ được gửi đi, lưu lại hay đưa vào địa chỉ trang."
     }
   ],
   "ui": {
@@ -96,6 +96,7 @@
     "errorDimensions": "Kích thước ảnh không hợp lệ.",
     "errorPixels": "Ảnh vượt quá giới hạn 24 triệu điểm ảnh.",
     "errorDecode": "Không thể giải mã hoặc xuất ảnh này. Hãy thử ảnh khác.",
-    "scaleNote": "Viền và khe vòng tự tỉ lệ theo kích thước chuẩn 512 px."
+    "scaleNote": "Viền và khe vòng tự tỉ lệ theo kích thước chuẩn 512 px.",
+    "webpUnsupported": "Trình duyệt này không lưu được WebP nên tệp tải về là PNG."
   }
 }

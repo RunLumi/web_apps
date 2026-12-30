@@ -84,7 +84,8 @@ function presetLabel(id: ColorPreset['id'], ui: Record<string, string>): string 
   }
 }
 
-function mapGridError(error: GridError, ui: Record<string, string>): string {
+function mapGridError(error: GridError, ui: Record<string, string>, numFmt: Intl.NumberFormat): string {
+  const limit = (value: number) => numFmt.format(value);
   switch (error.code) {
     case 'invalidPattern':
       return ui.errorInvalidPattern;
@@ -94,34 +95,34 @@ function mapGridError(error: GridError, ui: Record<string, string>): string {
       return ui.errorInvalidOrientation;
     case 'invalidSpacing':
       return formatTemplate(ui.errorInvalidSpacing, {
-        min: error.min ?? MIN_SPACING_MM,
-        max: error.max ?? MAX_SPACING_MM,
+        min: limit(error.min ?? MIN_SPACING_MM),
+        max: limit(error.max ?? MAX_SPACING_MM),
       });
     case 'invalidMargin':
       return formatTemplate(ui.errorInvalidMargin, {
-        min: error.min ?? MIN_MARGIN_MM,
-        max: error.max ?? MAX_MARGIN_MM,
+        min: limit(error.min ?? MIN_MARGIN_MM),
+        max: limit(error.max ?? MAX_MARGIN_MM),
       });
     case 'marginTooLarge':
       return formatTemplate(ui.errorMarginTooLarge, {
-        max: error.max ?? 0,
+        max: limit(error.max ?? 0),
       });
     case 'invalidThickness':
       return formatTemplate(ui.errorInvalidThickness, {
-        min: error.min ?? MIN_THICKNESS_PT,
-        max: error.max ?? MAX_THICKNESS_PT,
+        min: limit(error.min ?? MIN_THICKNESS_PT),
+        max: limit(error.max ?? MAX_THICKNESS_PT),
       });
     case 'invalidOpacity':
       return formatTemplate(ui.errorInvalidOpacity, {
-        min: error.min ?? MIN_OPACITY,
-        max: error.max ?? MAX_OPACITY,
+        min: limit(error.min ?? MIN_OPACITY),
+        max: limit(error.max ?? MAX_OPACITY),
       });
     case 'invalidColor':
       return ui.errorInvalidColor;
     case 'invalidPageCount':
       return formatTemplate(ui.errorInvalidPageCount, {
-        min: error.min ?? MIN_PAGE_COUNT,
-        max: error.max ?? MAX_PAGE_COUNT,
+        min: limit(error.min ?? MIN_PAGE_COUNT),
+        max: limit(error.max ?? MAX_PAGE_COUNT),
       });
     default:
       return ui.errorPdfFailed;
@@ -239,7 +240,7 @@ export default function App({ lang, ui }: AppProps) {
   ]);
 
   const result = useMemo(() => buildGridGeometry(config), [config]);
-  const validationError = !result.ok ? mapGridError(result.error, ui) : '';
+  const validationError = !result.ok ? mapGridError(result.error, ui, numFmt) : '';
   const geometry = result.ok ? result.value : null;
 
   const svgLineGroups = useMemo(
@@ -283,7 +284,7 @@ export default function App({ lang, ui }: AppProps) {
       );
     } catch (err) {
       if (err instanceof GridPdfError && err.code === 'invalidConfig' && err.gridError) {
-        setPdfError(mapGridError(err.gridError, ui));
+        setPdfError(mapGridError(err.gridError, ui, numFmt));
       } else {
         setPdfError(ui.errorPdfFailed);
       }

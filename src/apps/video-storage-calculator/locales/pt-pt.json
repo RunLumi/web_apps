@@ -124,6 +124,7 @@
     "errorInvalidTargetSize": "Introduza um tamanho de ficheiro pretendido superior a 0.",
     "errorTargetSizeTooLarge": "O tamanho pretendido excede o limite suportado (1000 TB).",
     "errorAudioExceedsBudget": "Só o débito de áudio já excede o débito total disponível. Aumente o tamanho pretendido, encurte a duração ou reduza o débito de áudio.",
+    "errorVideoBitrateTooLow": "Sobram menos de 0,01 Mbps para o vídeo. Aumente o tamanho pretendido, reduza a duração, o número de clipes ou o débito de áudio.",
     "errorInvalidStorage": "Introduza uma capacidade de cartão ou disco superior a 0.",
     "errorStorageTooLarge": "A capacidade excede o limite suportado (1000 TB).",
     "errorInvalidUsablePercent": "A capacidade utilizável tem de estar entre 50% e 100%.",

@@ -5,7 +5,7 @@ import {
   IconPlayerStop,
   IconVolume,
 } from '@tabler/icons-react';
-import { formatNumber } from '../../lib/i18n/format';
+import { formatNumber, formatPercent } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   DEFAULT_FREQUENCY,
@@ -27,6 +27,9 @@ import {
   buildWaveformPath,
   clampPan,
   computeAcoustics,
+  decimalMarkFor,
+  formatFrequencyInput,
+  formatPanText,
   formatWavFilename,
   hzToSliderPos,
   parseFrequencyInput,
@@ -252,15 +255,14 @@ export default function App({ lang, ui }: AppProps) {
   const applyFrequency = (nextHz: number) => {
     const clean = Math.round(nextHz * 100) / 100;
     setFreq(clean);
-    setFreqInput(String(clean));
+    setFreqInput(formatFrequencyInput(clean, decimalMarkFor(lang)));
     setInputError(null);
     setWavError(false);
   };
 
   const handleFreqInputChange = (raw: string) => {
     setFreqInput(raw);
-    const decimalMark = formatNumber(lang, 1.5).includes(',') ? ',' : '.';
-    const parsed = parseFrequencyInput(raw, decimalMark);
+    const parsed = parseFrequencyInput(raw, decimalMarkFor(lang));
     if (!parsed.ok) {
       setInputError(parsed.error);
       return;
@@ -331,11 +333,10 @@ export default function App({ lang, ui }: AppProps) {
     [lang],
   );
 
-  const panLabelText = useMemo(() => {
-    const pct = Math.round(Math.abs(pan) * 100);
-    if (pct === 0) return ui.panCenter;
-    return pan < 0 ? `${ui.panLeft} ${formatNumber(lang, pct)}%` : `${ui.panRight} ${formatNumber(lang, pct)}%`;
-  }, [lang, pan, ui.panCenter, ui.panLeft, ui.panRight]);
+  const panLabelText = useMemo(
+    () => formatPanText(lang, pan, { left: ui.panLeft, center: ui.panCenter, right: ui.panRight }),
+    [lang, pan, ui.panCenter, ui.panLeft, ui.panRight],
+  );
 
   const centsLabelText = useMemo(() => {
     if (!acoustics.ok) return '';
@@ -468,6 +469,7 @@ export default function App({ lang, ui }: AppProps) {
           <input
             type="range"
             aria-label={ui.freqSliderLabel}
+            aria-valuetext={`${fmtHz(freq)} ${ui.hzUnit}`}
             min={0}
             max={1000}
             step={1}
@@ -480,11 +482,12 @@ export default function App({ lang, ui }: AppProps) {
           <label className="range">
             <span className="row">
               {ui.volumeLabel}
-              <strong dir="ltr">{formatNumber(lang, volumePct)}%</strong>
+              <strong dir="ltr">{formatPercent(lang, volumePct / 100)}</strong>
             </span>
             <input
               type="range"
               aria-label={ui.volumeLabel}
+              aria-valuetext={formatPercent(lang, volumePct / 100)}
               min={MIN_VOLUME_PCT}
               max={MAX_VOLUME_PCT}
               step={1}
@@ -501,6 +504,7 @@ export default function App({ lang, ui }: AppProps) {
             <input
               type="range"
               aria-label={ui.panLabel}
+              aria-valuetext={panLabelText}
               min={MIN_PAN}
               max={MAX_PAN}
               step={0.05}

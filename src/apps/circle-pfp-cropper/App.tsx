@@ -34,6 +34,7 @@ import {
   normalizeHexColor,
   OUTPUT_SIZES,
   PREVIEW_THUMB_SIZES,
+  resolveEncodedFormat,
   validateImageDimensions,
   validateImageFileMeta,
   type BackgroundMode,
@@ -58,6 +59,7 @@ type ExportState = {
   url: string;
   bytes: number;
   filename: string;
+  format: ExportFormat;
 };
 
 const PREVIEW_CANVAS_SIZE = 512;
@@ -493,6 +495,8 @@ export default function App({ ui, common }: AppProps) {
 
     let cancelled = false;
     let objectUrl = '';
+    // The previous link's object URL is revoked by the cleanup below, so drop it now.
+    setExportState(null);
 
     const timer = window.setTimeout(async () => {
       try {
@@ -513,10 +517,12 @@ export default function App({ ui, common }: AppProps) {
           return;
         }
         objectUrl = URL.createObjectURL(blob);
+        const encoded = resolveEncodedFormat(blob.type);
         setExportState({
           url: objectUrl,
           bytes: blob.size,
-          filename: buildExportFilename(asset.name, outputSize, format),
+          filename: buildExportFilename(asset.name, outputSize, encoded),
+          format: encoded,
         });
       } catch {
         if (!cancelled) setError(ui.errorDecode);
@@ -1010,7 +1016,7 @@ export default function App({ ui, common }: AppProps) {
               {exportState ? (
                 <a href={exportState.url} download={exportState.filename} className="btn primary">
                   <IconDownload size={18} aria-hidden />
-                  {`${ui.downloadLabel} .${format}`}
+                  {`${ui.downloadLabel} .${exportState.format}`}
                 </a>
               ) : (
                 <button type="button" className="btn primary" disabled>
@@ -1022,6 +1028,7 @@ export default function App({ ui, common }: AppProps) {
                 {ui.clear}
               </button>
             </div>
+            {exportState && exportState.format !== format && <p role="status">{ui.webpUnsupported}</p>}
 
             <div className="stack">
               <h3>{ui.socialPreviewHeading}</h3>
