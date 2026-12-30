@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildPayoffCsv,
@@ -149,15 +149,19 @@ export default function App({ lang, ui, common }: AppProps) {
   });
 
   const csv = calc.ok
-    ? buildPayoffCsv(calc.data.combinedSeries, {
-        month: ui.csvMonth,
-        avalancheBalance: ui.csvAvalancheBalance,
-        avalancheInterest: ui.csvAvalancheInterest,
-        snowballBalance: ui.csvSnowballBalance,
-        snowballInterest: ui.csvSnowballInterest,
-        minimumsBalance: ui.csvMinimumsBalance,
-        minimumsInterest: ui.csvMinimumsInterest,
-      })
+    ? buildPayoffCsv(
+        calc.data.combinedSeries,
+        {
+          month: ui.csvMonth,
+          avalancheBalance: ui.csvAvalancheBalance,
+          avalancheInterest: ui.csvAvalancheInterest,
+          snowballBalance: ui.csvSnowballBalance,
+          snowballInterest: ui.csvSnowballInterest,
+          minimumsBalance: ui.csvMinimumsBalance,
+          minimumsInterest: ui.csvMinimumsInterest,
+        },
+        csvLayoutFor(lang),
+      )
     : '';
 
   const renderStrategyCard = (

@@ -63,7 +63,7 @@
     "snowballSavesLabel": "Snowball tiết kiệm hơn Avalanche",
     "strategiesTieLabel": "Avalanche và Snowball có cùng tổng tiền lãi.",
     "unreachableBadge": "Không thể tất toán (600+ tháng)",
-    "unreachableWarning": "Có ít nhất một chiến lược không thể trả hết nợ trong 600 tháng do số tiền trả không vượt qua tiền lãi phát sinh mỗi tháng. Hãy tăng mức trả tối thiểu hoặc tiền trả thêm.",
+    "unreachableWarning": "Có ít nhất một chiến lược không thể trả hết nợ trong 600 tháng do số tiền trả quá nhỏ so với dư nợ và tiền lãi phát sinh mỗi tháng. Hãy tăng mức trả tối thiểu hoặc tiền trả thêm.",
     "chartTitle": "Dư nợ còn lại theo thời gian",
     "chartAriaLabel": "Biểu đồ đường so sánh tổng dư nợ còn lại theo thời gian giữa Avalanche, Snowball và chỉ trả tối thiểu",
     "chartLegendAvalanche": "Avalanche (APR cao nhất)",

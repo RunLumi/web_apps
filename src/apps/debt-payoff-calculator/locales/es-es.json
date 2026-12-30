@@ -63,7 +63,7 @@
     "snowballSavesLabel": "Ahorro de Bola de nieve frente a Avalancha",
     "strategiesTieLabel": "Avalancha y Bola de nieve generan exactamente los mismos intereses.",
     "unreachableBadge": "Inalcanzable (600+ meses)",
-    "unreachableWarning": "Una o varias estrategias no logran saldar todas las deudas en 600 meses porque los pagos no superan los intereses que se generan cada mes. Aumenta el pago mínimo o la aportación extra mensual.",
+    "unreachableWarning": "Una o varias estrategias no logran saldar todas las deudas en 600 meses porque los pagos son demasiado bajos para los saldos y los intereses mensuales. Aumenta el pago mínimo o la aportación extra mensual.",
     "chartTitle": "Saldo pendiente a lo largo del tiempo",
     "chartAriaLabel": "Gráfico de líneas que compara el saldo total pendiente a lo largo del tiempo con las estrategias Avalancha, Bola de nieve y Solo mínimos",
     "chartLegendAvalanche": "Avalancha (TIN más alto)",

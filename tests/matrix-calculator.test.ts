@@ -11,6 +11,7 @@ import {
   formatMatrixText,
   formatNumber,
   inverse,
+  matrixToGrid,
   multiplyMatrices,
   parseCellValue,
   parseMatrixGrid,
@@ -560,4 +561,26 @@ test('integer RREF is exact and has as many non-zero rows as the rank', () => {
       assert.equal(rankRes.value === rows, det.value !== 0, label);
     }
   }
+});
+
+test('a result reused as Matrix A keeps enough precision to invert back', () => {
+  // Cut to 8 decimals, 1/3000 inverts back to 3000.030000.
+  const third = inverse([[3000]]);
+  if (!third.ok) assert.fail(third.error);
+  const reused = parseMatrixGrid(matrixToGrid(third.value));
+  if (!reused.ok) assert.fail(reused.error);
+  const back = inverse(reused.value);
+  if (!back.ok) assert.fail(back.error);
+  assert.equal(formatNumber(back.value[0][0]), '3000');
+});
+
+test('grid text stays short for round-off and parses at the value bounds', () => {
+  assert.deepEqual(matrixToGrid([[0.1 + 0.2, -0, 1e-7, -1e9]]), [['0.3', '0', '1e-7', '-1000000000']]);
+  const parsed = parseMatrixGrid(matrixToGrid([[1e-7, -1e9]]));
+  assert.deepEqual(parsed, { ok: true, value: [[1e-7, -1e9]] });
+});
+
+test('a reused result outside the input bounds is rejected, not rounded into range', () => {
+  const parsed = parseMatrixGrid(matrixToGrid([[1e9 + 1]]));
+  assert.equal(!parsed.ok && parsed.code, 'invalidCell');
 });

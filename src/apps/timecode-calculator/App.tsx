@@ -131,6 +131,9 @@ function formatError(error: TimecodeError, ui: Record<string, string>): string {
       break;
   }
 
+  if (error.field) {
+    return `${error.field === 'a' ? ui.tcALabel : ui.tcBLabel}: ${message}`;
+  }
   if (error.line !== undefined) {
     return `${ui.unitLine} ${error.line}: ${message}`;
   }

@@ -63,7 +63,7 @@
     "snowballSavesLabel": "Ersparnis des Schneeballs ggü. Lawine",
     "strategiesTieLabel": "Lawine und Schneeball ergeben genau dieselben Gesamtzinsen.",
     "unreachableBadge": "Nicht erreichbar (600+ Monate)",
-    "unreachableWarning": "Mindestens eine Strategie kann nicht alle Salden innerhalb von 600 Monaten tilgen, weil die Zahlungen die monatlich anfallenden Zinsen nicht übersteigen. Erhöhe die Mindestrate oder die monatliche Extrazahlung.",
+    "unreachableWarning": "Mindestens eine Strategie kann nicht alle Salden innerhalb von 600 Monaten tilgen, weil die Zahlungen für die Salden und die monatlichen Zinsen zu niedrig sind. Erhöhe die Mindestrate oder die monatliche Extrazahlung.",
     "chartTitle": "Restschuld im Zeitverlauf",
     "chartAriaLabel": "Liniendiagramm, das die gesamte Restschuld im Zeitverlauf für die Strategien Lawine, Schneeball und Nur Mindestraten vergleicht",
     "chartLegendAvalanche": "Lawine (höchster Zins)",

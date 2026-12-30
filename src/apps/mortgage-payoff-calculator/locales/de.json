@@ -1,8 +1,8 @@
 {
   "name": "Sondertilgungsrechner",
-  "title": "Sondertilgung berechnen: Kredit früher abbezahlen & Zinsen sparen",
+  "title": "Sondertilgung berechnen: früher abbezahlen, Zinsen sparen",
   "summary": "Vergleichen Sie die normale und die beschleunigte Rückzahlung Ihres Immobilienkredits mit monatlichen, jährlichen oder einmaligen Sondertilgungen, zweiwöchentlicher Zahlweise, Restschuld-Diagramm und CSV-Tilgungsplan.",
-  "description": "Kostenloser Sondertilgungsrechner für die Baufinanzierung direkt im Browser. Simulieren Sie monatliche, jährliche oder einmalige Sondertilgungen und zweiwöchentliche halbe Raten und sehen Sie die gesparten Zinsen, die gewonnenen Jahre, ein Tilgungsdiagramm mit zwei Linien und CSV-Tilgungspläne zum Herunterladen.",
+  "description": "Kostenloser Sondertilgungsrechner: monatliche, jährliche, einmalige oder zweiwöchentliche Zahlungen testen; gesparte Zinsen und Zeit, Diagramm, CSV.",
   "keywords": "sondertilgungsrechner sondertilgung berechnen tilgungsrechner baufinanzierung kredit früher abbezahlen zinsen sparen immobilienkredit hypothek tilgungsplan 14-tägige rate einmalzahlung restschuld",
   "steps": [
     "Geben Sie die Restschuld, den jährlichen Zinssatz (auch 0\u00a0% möglich) und die Restlaufzeit in Jahren ein oder tippen Sie auf eine Laufzeit-Vorgabe von 10 bis 30 Jahren.",

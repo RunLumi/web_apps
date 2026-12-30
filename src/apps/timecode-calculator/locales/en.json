@@ -7,7 +7,7 @@
   "steps": [
     "Choose your task: Add / Subtract two timecodes (for durations or In/Out offsets), Convert & Frames (timecode, total frames, or seconds), or Sum clips from a pasted list.",
     "Select the frame rate from standard cinema and broadcast presets (23.976, 24, 25 PAL, 29.97 NDF/DF, 30, 50, 59.94 NDF/DF, 60, or 120 fps). Drop-frame rates use a semicolon (;) separator and automatically reject skipped frame numbers.",
-    "Read the resulting timecode, exact total frames, wall-clock duration (HH:MM:SS.mmm), and real-time drift, then compare equivalent timings across all 11 rates or copy the summary and CSV table."
+    "Read the resulting timecode, exact total frames, wall-clock duration (HH:MM:SS.mmm), and real-time drift, then compare equivalent timings across all 11 rates, copy the summary or download the CSV table."
   ],
   "example": "At 24 fps, the timecode 00:01:30:00 equals 90 × 24 = 2,160 frames and exactly 90.000 seconds (00:01:30.000). At 23.976 fps (24000/1001), those same 2,160 frames take 90.090 seconds (+0.090 s real-time drift). In broadcast 29.97 DF (30000/1001), 00:10:00;00 equals 10 × 1,800 − 18 skipped labels = 17,982 frames, lasting 599.999 s — keeping the clock within a millisecond of 10 real minutes.",
   "faqs": [

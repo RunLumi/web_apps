@@ -56,6 +56,8 @@ export type TimecodeError = {
   nominalFps?: number;
   dropFrames?: number;
   line?: number;
+  /** Which Add / Subtract field failed. That mode has no lines to number. */
+  field?: 'a' | 'b';
   input?: string;
 };
 
@@ -579,12 +581,12 @@ export function calculateBinary(
 
   const parsedA = parseTimecode(tcA, rateId);
   if (!parsedA.ok) {
-    return { ok: false, error: { ...parsedA.error, line: 1 } };
+    return { ok: false, error: { ...parsedA.error, field: 'a' } };
   }
 
   const parsedB = parseTimecode(tcB, rateId);
   if (!parsedB.ok) {
-    return { ok: false, error: { ...parsedB.error, line: 2 } };
+    return { ok: false, error: { ...parsedB.error, field: 'b' } };
   }
 
   const maxFrames = getMaxFrames(rate);

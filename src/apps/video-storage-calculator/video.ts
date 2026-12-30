@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type VideoMode = 'size' | 'bitrate' | 'duration';
 
 export type SizeUnit = 'MB' | 'GB' | 'TB' | 'MiB' | 'GiB' | 'TiB';
@@ -14,6 +16,7 @@ export const BINARY_GIB = 1_073_741_824;
 export const BINARY_TIB = 1_099_511_627_776;
 
 export const MAX_DURATION_SECONDS = 36_000_000; // 10,000 hours
+export const MIN_VIDEO_BITRATE_MBPS = 0.01;
 export const MAX_VIDEO_BITRATE_MBPS = 100_000; // 100 Gbps
 export const MAX_AUDIO_BITRATE_KBPS = 20_000; // 20 Mbps
 export const MAX_CLIP_COUNT = 100_000;
@@ -281,7 +284,7 @@ function validateDuration(hours: number, minutes: number, seconds: number): Vide
 function validateVideoBitrate(videoBitrateMbps: number): VideoResult<number> {
   if (
     !Number.isFinite(videoBitrateMbps) ||
-    videoBitrateMbps <= 0 ||
+    videoBitrateMbps < MIN_VIDEO_BITRATE_MBPS ||
     videoBitrateMbps > MAX_VIDEO_BITRATE_MBPS
   ) {
     return { ok: false, error: 'invalidVideoBitrate' };
@@ -552,9 +555,9 @@ export function calculateVideo(input: VideoInput): VideoResult<VideoEstimate> {
   };
 }
 
-export function csvEscape(value: string | number): string {
+export function csvEscape(value: string | number, delimiter: CsvLayout['delimiter'] = ','): string {
   const str = String(value);
-  if (/[",\r\n]/.test(str)) {
+  if (str.includes(delimiter) || /["\r\n]/.test(str)) {
     return `"${str.replaceAll('"', '""')}"`;
   }
   return str;
@@ -575,7 +578,10 @@ export function buildComparisonCsv(
   rows: readonly ComparisonPresetRow[],
   presetLabels: Readonly<Record<VideoPresetId, string>>,
   headers: ComparisonCsvHeaders,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
 ): string {
+  const escape = (value: string) => csvEscape(value, layout.delimiter);
+  const fixed = (value: number, digits: number) => value.toFixed(digits).replace('.', layout.decimal);
   const headerLine = [
     headers.preset,
     headers.videoMbps,
@@ -586,22 +592,22 @@ export function buildComparisonCsv(
     headers.binaryGiB,
     headers.maxDuration,
   ]
-    .map(csvEscape)
-    .join(',');
+    .map(escape)
+    .join(layout.delimiter);
 
   const lines = rows.map((row) =>
     [
       presetLabels[row.id],
-      row.videoBitrateMbps.toFixed(1),
-      row.totalBitrateMbps.toFixed(3),
-      row.mbPerMinute.toFixed(2),
-      row.gbPerHour.toFixed(3),
-      row.decimalGB.toFixed(3),
-      row.binaryGiB.toFixed(3),
+      fixed(row.videoBitrateMbps, 1),
+      fixed(row.totalBitrateMbps, 3),
+      fixed(row.mbPerMinute, 2),
+      fixed(row.gbPerHour, 3),
+      fixed(row.decimalGB, 3),
+      fixed(row.binaryGiB, 3),
       row.formattedMaxDuration,
     ]
-      .map(csvEscape)
-      .join(','),
+      .map(escape)
+      .join(layout.delimiter),
   );
 
   return [headerLine, ...lines].join('\r\n');

@@ -1,15 +1,15 @@
 {
   "name": "Tính bitrate & dung lượng video",
-  "title": "Công cụ tính dung lượng lưu trữ & bitrate video (4K, H.264, ProRes)",
+  "title": "Tính dung lượng và bitrate video (4K, H.264, ProRes)",
   "summary": "Ước tính dung lượng file video, tính bitrate video mục tiêu theo giới hạn dung lượng upload, hoặc xem thời lượng quay tối đa của thẻ nhớ với preset thực tế.",
-  "description": "Tính dung lượng video theo hệ thập phân (GB/TB) và nhị phân (GiB/TiB) từ thời lượng, Mbps video, kbps âm thanh và số clip. Có chế độ tính ngược bitrate, thời lượng thẻ nhớ, thời gian tải lên, bảng so sánh preset và xuất CSV.",
+  "description": "Tính dung lượng video từ thời lượng và bitrate, bitrate theo giới hạn file hoặc thời gian quay của thẻ SD. Có GB, GiB và xuất CSV.",
   "keywords": "tính dung lượng video tính bitrate video ước tính bộ nhớ quay 4k h264 prores raw thời lượng quay thẻ nhớ bitrate discord đổi mbps sang gb",
   "steps": [
     "Chọn chế độ: ước tính dung lượng từ thời lượng và bitrate, tính bitrate mục tiêu cho giới hạn file, hoặc tính thời lượng quay tối đa cho thẻ nhớ.",
     "Nhập thời lượng (HH:MM:SS), dung lượng mục tiêu hoặc cỡ thẻ nhớ, rồi chọn preset codec tiêu biểu hoặc tự chỉnh Mbps video, kbps âm thanh và số clip.",
     "Xem kết quả theo GB/TB và GiB/TiB, tốc độ dữ liệu, thời gian tải lên và bảng so sánh 7 preset, sau đó sao chép tóm tắt hoặc tải tệp CSV."
   ],
-  "example": "Với 1 giờ (01:00:00, tức 3.600 giây) video 4K30 ở mức 40 Mbps kèm âm thanh 192 kbps: tổng bitrate là 40,192 Mbps (5,024 MB/giây, 301,44 MB/phút hoặc 18,086 GB/giờ). Dung lượng tệp là 18.086.400.000 byte — tương đương 18,09 GB hệ thập phân (chính xác 18,086 GB) hoặc 16,84 GiB hệ nhị phân (chính xác 16,844 GiB). Thời gian tải lên khoảng 4 giờ 1 phút ở mạng 10 Mbps, 48 phút ở 50 Mbps, 24 phút ở 100 Mbps hoặc 2 phút 25 giây ở 1.000 Mbps.",
+  "example": "Với 1 giờ (01:00:00, tức 3.600 giây) video 4K30 ở mức 40 Mbps kèm âm thanh 192 kbps: tổng bitrate là 40,192 Mbps (5,024 MB/giây, 301,44 MB/phút hoặc 18,086 GB/giờ). Dung lượng tệp là 18.086.400.000 byte — tương đương 18,086 GB hệ thập phân hoặc 16,844 GiB hệ nhị phân. Thời gian tải lên là 04:01:09 ở mạng 10 Mbps, 48,2 phút ở 50 Mbps, 24,1 phút ở 100 Mbps hoặc 2,4 phút ở 1.000 Mbps.",
   "faqs": [
     {
       "q": "Vì sao phải chia Mbps cho 8 để đổi sang MB/s?",

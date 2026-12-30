@@ -174,6 +174,32 @@ describe('Add / Subtract operations', () => {
   });
 });
 
+describe('Add / Subtract error location', () => {
+  it('leaves a valid pair without an error', () => {
+    assert.equal(calculateBinary('00:00:01:00', '00:00:01:00', 'add', '24').ok, true);
+  });
+
+  it('names the failing field instead of a list line number', () => {
+    const cases = [
+      { a: '00:00:00:24', b: '00:00:01:00', field: 'a' },
+      { a: '00:00:01:00', b: '', field: 'b' },
+    ];
+    for (const c of cases) {
+      const res = calculateBinary(c.a, c.b, 'add', '24');
+      if (res.ok) assert.fail('expected an error');
+      assert.equal(res.error.field, c.field);
+      assert.equal(res.error.line, undefined);
+    }
+  });
+
+  it('reports field a first when both fields are wrong at a drop-frame boundary', () => {
+    const res = calculateBinary('00:01:00;01', 'x', 'subtract', '29.97-df');
+    if (res.ok) assert.fail('expected an error');
+    assert.equal(res.error.code, 'invalidDropFrame');
+    assert.equal(res.error.field, 'a');
+  });
+});
+
 describe('Bidirectional conversions and cross-FPS table', () => {
   it('converts frames and seconds back and forth accurately', () => {
     const fromFrames = convertFromFrames(17982, '29.97-df');

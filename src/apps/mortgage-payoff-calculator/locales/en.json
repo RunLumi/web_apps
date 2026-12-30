@@ -2,7 +2,7 @@
   "name": "Mortgage payoff calculator",
   "title": "Extra mortgage payment & early payoff savings calculator",
   "summary": "Compare standard versus accelerated mortgage payoff with extra monthly, yearly, or one-time lump-sum principal payments, biweekly mode, a balance chart, and a CSV schedule.",
-  "description": "Free browser-based mortgage payoff calculator. Model extra monthly, annual, or lump-sum payments and biweekly half-payments to see exact interest saved, years shaved off, a dual-line amortization chart, and downloadable CSV schedules.",
+  "description": "Free mortgage payoff calculator: test extra monthly, yearly, lump-sum or biweekly payments and see interest saved, time saved, a chart and a CSV schedule.",
   "keywords": "mortgage payoff calculator extra payment early payoff savings biweekly amortization schedule interest saved lump sum home loan",
   "steps": [
     "Enter your remaining loan balance, annual interest rate (supports 0%), and remaining term in years, or tap a term preset from 10 to 30 years.",

@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format.ts';
+
 export type StrategyId = 'avalanche' | 'snowball' | 'minimums';
 
 export type DebtInput = {
@@ -454,14 +456,22 @@ export function calculateDebtPayoff(input: PayoffInput): DebtResult<DebtPayoffRe
   };
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) {
+function escapeCsvCell(value: string, delimiter: string): string {
+  if (value.includes(delimiter) || /["\r\n]/.test(value)) {
     return '"' + value.replaceAll('"', '""') + '"';
   }
   return value;
 }
 
-export function buildPayoffCsv(series: readonly CombinedSeriesPoint[], labels: CsvLabels): string {
+export function buildPayoffCsv(
+  series: readonly CombinedSeriesPoint[],
+  labels: CsvLabels,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
+  const { delimiter, decimal } = layout;
+  const cell = (value: string) => escapeCsvCell(value, delimiter);
+  const amount = (value: number) => value.toFixed(2).replace('.', decimal);
+
   const header = [
     labels.month,
     labels.avalancheBalance,
@@ -471,21 +481,21 @@ export function buildPayoffCsv(series: readonly CombinedSeriesPoint[], labels: C
     labels.minimumsBalance,
     labels.minimumsInterest,
   ]
-    .map(escapeCsvCell)
-    .join(',');
+    .map(cell)
+    .join(delimiter);
 
   const lines = series.map((row) =>
     [
       String(row.month),
-      row.avalancheBalance.toFixed(2),
-      row.avalancheInterest.toFixed(2),
-      row.snowballBalance.toFixed(2),
-      row.snowballInterest.toFixed(2),
-      row.minimumsBalance.toFixed(2),
-      row.minimumsInterest.toFixed(2),
+      amount(row.avalancheBalance),
+      amount(row.avalancheInterest),
+      amount(row.snowballBalance),
+      amount(row.snowballInterest),
+      amount(row.minimumsBalance),
+      amount(row.minimumsInterest),
     ]
-      .map(escapeCsvCell)
-      .join(','),
+      .map(cell)
+      .join(delimiter),
   );
 
   return [header, ...lines].join('\r\n');

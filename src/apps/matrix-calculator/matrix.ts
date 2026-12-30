@@ -125,7 +125,8 @@ export function cloneMatrix(m: Matrix): Matrix {
 }
 
 export function matrixToGrid(m: Matrix): string[][] {
-  return m.map((row) => row.map((v) => formatNumber(v, 8)));
+  // Rounding harder than this skews chained results: 1/3 cut to 8 places inverts back to 3.00000003.
+  return m.map((row) => row.map((v) => String(Number(v.toPrecision(15)))));
 }
 
 export function resizeMatrix(m: Matrix, rows: number, cols: number): Matrix {
