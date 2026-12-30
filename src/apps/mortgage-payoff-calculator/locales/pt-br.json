@@ -79,7 +79,7 @@
     "interestCol": "Juros",
     "endingBalanceCol": "Saldo final",
     "copyCsv": "Copiar cronograma em CSV",
-    "formulaNote": "Capitalização mensal, com precisão de centavos, considerando apenas amortização e juros (sem impostos, seguro nem taxa de condomínio). O modo quinzenal soma exatamente 1 parcela cheia a mais por ano (distribuída mês a mês, com os centavos restantes no 12º mês). O pagamento extra anual entra a cada 12 meses.",
+    "formulaNote": "Os juros são calculados todo mês sobre o saldo devedor e arredondados para o centavo (sem impostos, seguro nem taxa de condomínio). O modo quinzenal soma exatamente 1 parcela cheia a mais por ano (distribuída mês a mês, com os centavos restantes no 12º mês). O pagamento extra anual entra a cada 12 meses.",
     "disclaimer": "Apenas estimativas, não é consultoria financeira, tributária nem de crédito. Confirme com o banco multas por antecipação, juros calculados por dia, ajustes da conta de reserva para impostos e seguro (escrow) e se o valor extra reduz direto o saldo devedor.",
     "err_invalidNumber": "Digite números válidos em todos os campos.",
     "err_loanBalanceRange": "O saldo devedor deve estar entre 1.000 e 100.000.000.",

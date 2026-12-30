@@ -62,12 +62,13 @@ export type StrategySummary = {
 
 export type CombinedSeriesPoint = {
   month: number;
-  avalancheBalance: number;
-  avalancheInterest: number;
-  snowballBalance: number;
-  snowballInterest: number;
-  minimumsBalance: number;
-  minimumsInterest: number;
+  // null: that run stopped early at the simulation guard, so the month was never simulated.
+  avalancheBalance: number | null;
+  avalancheInterest: number | null;
+  snowballBalance: number | null;
+  snowballInterest: number | null;
+  minimumsBalance: number | null;
+  minimumsInterest: number | null;
 };
 
 export type DebtPayoffReport = {
@@ -421,6 +422,8 @@ export function calculateDebtPayoff(input: PayoffInput): DebtResult<DebtPayoffRe
     minimums.monthlySeries.length - 1,
   );
 
+  // A paid-off run stays at zero; an unfinished run has no values after its last month.
+  const afterEnd = (summary: StrategySummary) => (summary.paidOff ? 0 : null);
   const combinedSeries: CombinedSeriesPoint[] = [];
   for (let m = 0; m <= maxSimulatedMonths; m++) {
     const aPt = avalanche.monthlySeries[m];
@@ -428,12 +431,12 @@ export function calculateDebtPayoff(input: PayoffInput): DebtResult<DebtPayoffRe
     const mPt = minimums.monthlySeries[m];
     combinedSeries.push({
       month: m,
-      avalancheBalance: aPt ? aPt.remainingBalance : 0,
-      avalancheInterest: aPt ? aPt.interestPaid : 0,
-      snowballBalance: sPt ? sPt.remainingBalance : 0,
-      snowballInterest: sPt ? sPt.interestPaid : 0,
-      minimumsBalance: mPt ? mPt.remainingBalance : 0,
-      minimumsInterest: mPt ? mPt.interestPaid : 0,
+      avalancheBalance: aPt ? aPt.remainingBalance : afterEnd(avalanche),
+      avalancheInterest: aPt ? aPt.interestPaid : afterEnd(avalanche),
+      snowballBalance: sPt ? sPt.remainingBalance : afterEnd(snowball),
+      snowballInterest: sPt ? sPt.interestPaid : afterEnd(snowball),
+      minimumsBalance: mPt ? mPt.remainingBalance : afterEnd(minimums),
+      minimumsInterest: mPt ? mPt.interestPaid : afterEnd(minimums),
     });
   }
 
@@ -456,6 +459,14 @@ export function calculateDebtPayoff(input: PayoffInput): DebtResult<DebtPayoffRe
   };
 }
 
+/** Default name for an added row, numbered so it does not repeat an existing name. */
+export function nextDebtName(base: string, names: readonly string[]): string {
+  const taken = new Set(names.map((name) => name.trim()));
+  let number = names.length + 1;
+  while (taken.has(`${base} ${number}`)) number++;
+  return `${base} ${number}`;
+}
+
 function escapeCsvCell(value: string, delimiter: string): string {
   if (value.includes(delimiter) || /["\r\n]/.test(value)) {
     return '"' + value.replaceAll('"', '""') + '"';
@@ -470,7 +481,8 @@ export function buildPayoffCsv(
 ): string {
   const { delimiter, decimal } = layout;
   const cell = (value: string) => escapeCsvCell(value, delimiter);
-  const amount = (value: number) => value.toFixed(2).replace('.', decimal);
+  const amount = (value: number | null) =>
+    value === null ? '' : value.toFixed(2).replace('.', decimal);
 
   const header = [
     labels.month,

@@ -7,6 +7,7 @@ import {
   calculateDebtPayoff,
   DEFAULT_INPUT,
   LIMITS,
+  nextDebtName,
   type CombinedSeriesPoint,
   type DebtInput,
   type StrategyId,
@@ -48,7 +49,7 @@ function toDebtInputs(rows: readonly EditableDebt[]): DebtInput[] {
 
 function buildPolylinePoints(
   series: readonly CombinedSeriesPoint[],
-  accessor: (point: CombinedSeriesPoint) => number,
+  accessor: (point: CombinedSeriesPoint) => number | null,
   maxMonths: number,
   maxBalance: number,
   padLeft: number,
@@ -58,20 +59,21 @@ function buildPolylinePoints(
 ): string {
   const safeMaxM = Math.max(1, maxMonths);
   const safeMaxB = Math.max(1, maxBalance);
-  const step = Math.max(1, Math.floor(series.length / 200));
+  const simulated = series.filter((pt) => accessor(pt) !== null);
+  const step = Math.max(1, Math.floor(simulated.length / 200));
   const coords: string[] = [];
 
-  for (let i = 0; i < series.length; i += step) {
-    const pt = series[i];
+  for (let i = 0; i < simulated.length; i += step) {
+    const pt = simulated[i];
     const x = padLeft + (pt.month / safeMaxM) * plotW;
-    const y = padTop + plotH - (Math.min(accessor(pt), safeMaxB) / safeMaxB) * plotH;
+    const y = padTop + plotH - (Math.min(accessor(pt) ?? 0, safeMaxB) / safeMaxB) * plotH;
     coords.push(`${x.toFixed(1)},${y.toFixed(1)}`);
   }
 
-  const last = series[series.length - 1];
-  if (last && (series.length - 1) % step !== 0) {
+  const last = simulated[simulated.length - 1];
+  if (last && (simulated.length - 1) % step !== 0) {
     const x = padLeft + (last.month / safeMaxM) * plotW;
-    const y = padTop + plotH - (Math.min(accessor(last), safeMaxB) / safeMaxB) * plotH;
+    const y = padTop + plotH - (Math.min(accessor(last) ?? 0, safeMaxB) / safeMaxB) * plotH;
     coords.push(`${x.toFixed(1)},${y.toFixed(1)}`);
   }
 
@@ -123,7 +125,10 @@ export default function App({ lang, ui, common }: AppProps) {
       ...prev,
       {
         id: `debt-${idNum}`,
-        name: `${ui.newDebtDefaultName} ${prev.length + 1}`,
+        name: nextDebtName(
+          ui.newDebtDefaultName,
+          prev.map((row) => row.name),
+        ),
         balance: '1000',
         aprPct: '19.9',
         minPayment: '35',
@@ -274,9 +279,9 @@ export default function App({ lang, ui, common }: AppProps) {
 
     let maxBal = totalBalance;
     for (const pt of combinedSeries) {
-      if (pt.avalancheBalance > maxBal) maxBal = pt.avalancheBalance;
-      if (pt.snowballBalance > maxBal) maxBal = pt.snowballBalance;
-      if (pt.minimumsBalance > maxBal) maxBal = pt.minimumsBalance;
+      maxBal = Math.max(maxBal, pt.avalancheBalance ?? 0);
+      maxBal = Math.max(maxBal, pt.snowballBalance ?? 0);
+      maxBal = Math.max(maxBal, pt.minimumsBalance ?? 0);
     }
     if (maxBal <= 0) maxBal = 1;
 

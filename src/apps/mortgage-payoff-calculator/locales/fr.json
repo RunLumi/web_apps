@@ -79,7 +79,7 @@
     "interestCol": "Intérêts",
     "endingBalanceCol": "Capital restant dû",
     "copyCsv": "Copier le tableau CSV",
-    "formulaNote": "Capitalisation mensuelle au centime près, portant uniquement sur le capital et les intérêts (hors impôts, assurance et charges de copropriété). Le mode toutes les deux semaines ajoute exactement 1 mensualité complète par an (répartie chaque mois, le reste en centimes au 12e mois). Le versement annuel s'applique tous les 12 mois.",
+    "formulaNote": "Les intérêts sont calculés chaque mois sur le capital restant dû et arrondis au centime (hors impôts, assurance et charges de copropriété). Le mode toutes les deux semaines ajoute exactement 1 mensualité complète par an (répartie chaque mois, le reste en centimes au 12e mois). Le versement annuel s'applique tous les 12 mois.",
     "disclaimer": "Estimations uniquement : ce n'est pas un conseil financier, fiscal ou de crédit. Vérifiez auprès de votre prêteur les indemnités de remboursement anticipé, le calcul quotidien des intérêts, les ajustements du compte de provisions pour taxes et assurance (escrow) et que les sommes en plus réduisent bien le capital.",
     "err_invalidNumber": "Veuillez saisir des nombres valides dans tous les champs.",
     "err_loanBalanceRange": "Le capital restant dû doit être compris entre 1 000 et 100 000 000.",

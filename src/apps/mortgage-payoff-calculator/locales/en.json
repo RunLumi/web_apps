@@ -79,7 +79,7 @@
     "interestCol": "Interest",
     "endingBalanceCol": "Ending balance",
     "copyCsv": "Copy schedule CSV",
-    "formulaNote": "Uses cent-exact monthly compounding on principal and interest (excluding taxes, insurance, and HOA). Biweekly mode applies exactly 1 extra full monthly P&I payment per year (distributed monthly with penny remainder in month 12). Yearly extra payments apply every month 12.",
+    "formulaNote": "Interest is calculated each month on the remaining balance and rounded to the cent (taxes, insurance, and HOA excluded). Biweekly mode applies exactly 1 extra full monthly P&I payment per year (distributed monthly with penny remainder in month 12). Yearly extra payments apply every month 12.",
     "disclaimer": "Estimates only—not financial, tax, or mortgage advice. Check with your lender about prepayment penalties, daily interest accrual, escrow adjustments, and ensuring extra funds apply directly to principal.",
     "err_invalidNumber": "Please enter valid finite numbers in all fields.",
     "err_loanBalanceRange": "Loan balance must be between 1,000 and 100,000,000.",

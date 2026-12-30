@@ -79,7 +79,7 @@
     "interestCol": "Interessi",
     "endingBalanceCol": "Debito finale",
     "copyCsv": "Copia il piano in CSV",
-    "formulaNote": "Capitalizzazione mensile al centesimo, considerando solo capitale e interessi (escluse imposte, assicurazione e spese condominiali). La modalità quindicinale aggiunge esattamente 1 rata intera all'anno (distribuita mese per mese, con i centesimi di resto nel 12º mese). Il versamento annuale si applica ogni 12 mesi.",
+    "formulaNote": "Gli interessi sono calcolati ogni mese sul debito residuo e arrotondati al centesimo (escluse imposte, assicurazione e spese condominiali). La modalità quindicinale aggiunge esattamente 1 rata intera all'anno (distribuita mese per mese, con i centesimi di resto nel 12º mese). Il versamento annuale si applica ogni 12 mesi.",
     "disclaimer": "Solo stime, non è consulenza finanziaria, fiscale o sul credito. Verifica con la banca penali di estinzione anticipata, interessi maturati giorno per giorno, conguagli degli accantonamenti per imposte e assicurazione (escrow) e che le somme extra riducano direttamente il capitale.",
     "err_invalidNumber": "Inserisci numeri validi in tutti i campi.",
     "err_loanBalanceRange": "Il debito residuo deve essere compreso tra 1000 e 100.000.000.",

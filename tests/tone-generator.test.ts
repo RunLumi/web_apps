@@ -19,6 +19,7 @@ import {
   sliderPosToHz,
   validateFrequency,
 } from '../src/apps/tone-generator/tone.ts';
+import * as tone from '../src/apps/tone-generator/tone.ts';
 
 function readAscii(bytes: Uint8Array, offset: number, length: number): string {
   return String.fromCharCode(...bytes.slice(offset, offset + length));
@@ -207,5 +208,31 @@ describe('tone-generator pure math', () => {
     assert.deepEqual(presetHz, [100, 256, 432, 440, 528, 1000, 4000, 8000]);
     assert.equal(formatWavFilename(440, 'sine', 3), 'tone-440hz-sine-3s.wav');
     assert.equal(formatWavFilename(261.63, 'triangle', 5), 'tone-261p63hz-triangle-5s.wav');
+  });
+
+  it('reads a dot as a thousands separator in decimal-comma locales', () => {
+    const hz = (raw: string) => {
+      const res = parseFrequencyInput(raw, ',');
+      return res.ok ? res.hz : res.error;
+    };
+    assert.equal(hz('20.000'), 20000);
+    assert.equal(hz('1.000'), 1000);
+    assert.equal(hz('1.000,5'), 1000.5);
+    assert.equal(hz('261,63'), 261.63);
+    assert.equal(hz('261.63'), 261.63);
+    assert.equal(hz('1,000'), 'out_of_range');
+    assert.equal(hz('20.001'), 'out_of_range');
+    assert.equal(hz('1,000.5'), 'not_a_number');
+
+    const dotLocale = parseFrequencyInput('20.000');
+    assert.deepEqual(dotLocale, { ok: true, hz: 20 });
+  });
+
+  it('shows both decimals of a frequency below 100 Hz', () => {
+    assert.ok(tone.HZ_FORMAT);
+    const show = (value: number) => new Intl.NumberFormat('en', tone.HZ_FORMAT).format(value);
+    assert.equal(show(99.99), '99.99');
+    assert.equal(show(27.25), '27.25');
+    assert.equal(show(440), '440');
   });
 });

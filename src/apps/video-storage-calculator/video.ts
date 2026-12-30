@@ -1,4 +1,5 @@
-import type { CsvLayout } from '../../lib/i18n/format';
+import { formatNumber, type CsvLayout } from '../../lib/i18n/format.ts';
+import type { LocaleId } from '../../lib/i18n/locales.ts';
 
 export type VideoMode = 'size' | 'bitrate' | 'duration';
 
@@ -258,6 +259,21 @@ export function formatDuration(totalSeconds: number): string {
   const mm = String(minutes).padStart(2, '0');
   const ss = String(seconds).padStart(2, '0');
   return `${hh}:${mm}:${ss}`;
+}
+
+/**
+ * Unit and value for an upload time shown with one decimal. The limits sit where rounding would
+ * otherwise print "60.0 s" or "60.0 min".
+ */
+export function transferTime(seconds: number): { unit: 's' | 'min' | 'clock'; value: number } {
+  if (seconds < 59.95) return { unit: 's', value: seconds };
+  if (seconds < 59.95 * 60) return { unit: 'min', value: seconds / 60 };
+  return { unit: 'clock', value: seconds };
+}
+
+/** The typed card capacity, written with the page locale's decimal separator. */
+export function formatCapacity(lang: LocaleId, value: number): string {
+  return formatNumber(lang, value, { maximumFractionDigits: 20 });
 }
 
 function validateDuration(hours: number, minutes: number, seconds: number): VideoResult<number> {

@@ -87,6 +87,7 @@ const APPS = [
   'debt-payoff-calculator',
   'video-storage-calculator',
   'mortgage-payoff-calculator',
+  'tone-generator',
 ] as const;
 
 for (const slug of APPS) {

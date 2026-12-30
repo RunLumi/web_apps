@@ -79,7 +79,7 @@
     "interestCol": "Interés",
     "endingBalanceCol": "Saldo final",
     "copyCsv": "Copiar calendario CSV",
-    "formulaNote": "Usa capitalización mensual exacta al centavo sobre capital e intereses (sin impuestos, seguro ni cuotas HOA). El modo cada dos semanas aplica exactamente 1 pago mensual completo extra de capital e intereses al año (repartido por mes, con el remanente de centavos en el mes 12). Los abonos extra anuales se aplican cada mes 12.",
+    "formulaNote": "El interés se calcula cada mes sobre el saldo restante y se redondea al centavo (sin impuestos, seguro ni cuotas HOA). El modo cada dos semanas aplica exactamente 1 pago mensual completo extra de capital e intereses al año (repartido por mes, con el remanente de centavos en el mes 12). Los abonos extra anuales se aplican cada mes 12.",
     "disclaimer": "Son solo estimaciones, no asesoría financiera, fiscal ni hipotecaria. Consulta con tu entidad de crédito sobre penalizaciones por pago anticipado, acumulación diaria de intereses, ajustes de la cuenta escrow y cómo asegurar que el dinero extra se aplique directamente a capital.",
     "err_invalidNumber": "Ingresa números finitos válidos en todos los campos.",
     "err_loanBalanceRange": "El saldo del préstamo debe estar entre 1,000 y 100,000,000.",
