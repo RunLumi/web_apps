@@ -79,7 +79,7 @@
     "interestCol": "Tiền lãi",
     "endingBalanceCol": "Dư nợ cuối kỳ",
     "copyCsv": "Sao chép lịch CSV",
-    "formulaNote": "Tính lãi kép theo tháng trên gốc và lãi (chưa gồm thuế nhà, bảo hiểm hay phí quản lý), cân đối chính xác từng xu ở kỳ cuối. Chế độ 2 tuần/lần cộng thêm đúng 1 kỳ góp đầy đủ mỗi năm (chia đều từng tháng và cộng phần lẻ ở tháng 12). Khoản thêm hàng năm áp dụng vào tháng 12.",
+    "formulaNote": "Lãi được tính hàng tháng trên dư nợ còn lại và làm tròn đến từng xu (chưa gồm thuế nhà, bảo hiểm hay phí quản lý). Chế độ 2 tuần/lần cộng thêm đúng 1 kỳ góp đầy đủ mỗi năm (chia đều từng tháng và cộng phần lẻ ở tháng 12). Khoản thêm hàng năm áp dụng vào tháng 12.",
     "disclaimer": "Số liệu chỉ mang tính ước tính, không phải tư vấn tài chính, thuế hay tín dụng. Hãy kiểm tra với ngân hàng về phí phạt trả trước hạn, cách tính lãi theo ngày, bảo hiểm và đảm bảo khoản trả dư trừ thẳng vào tiền gốc.",
     "err_invalidNumber": "Vui lòng nhập số hợp lệ vào tất cả các ô.",
     "err_loanBalanceRange": "Dư nợ vay phải nằm trong khoảng từ 1.000 đến 100.000.000.",

@@ -2,7 +2,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
+const LANGS = [
+  'en',
+  'vi',
+  'es-419',
+  'es-es',
+  'de',
+  'ja',
+  'fr',
+  'pt-br',
+  'pt-pt',
+  'it',
+  'nl',
+  'ko',
+  'zh-hans',
+  'zh-hant',
+] as const;
 const app = new URL('../src/apps/timecode-calculator/', import.meta.url);
 const dir = new URL('locales/', app);
 const packs = new Map<string, Record<string, unknown>>(
@@ -46,6 +61,7 @@ const SHARED_TOKENS = new Set([
 // Words and labels these languages take over from English unchanged.
 const SHARED_BY_LANG: Record<string, string[]> = {
   de: ['Timecode', 'Frames'],
+  nl: ['Timecode', 'Frames', 'frames'],
   vi: ['Timecode', '50 fps (PAL HFR NDF)'],
 };
 

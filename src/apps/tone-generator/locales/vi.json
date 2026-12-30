@@ -2,11 +2,11 @@
   "name": "Bộ phát tần số âm thanh thuần",
   "title": "Bộ phát âm thanh thuần và tần số sóng sine, vuông, răng cưa",
   "summary": "Phát sóng sine, vuông, răng cưa và tam giác trực tiếp từ 20 Hz đến 20.000 Hz kèm nốt nhạc gần nhất, bước sóng, cân bằng trái/phải và xuất tệp WAV.",
-  "description": "Tạo âm thanh tần số thuần từ 20 Hz đến 20.000 Hz ngay trong trình duyệt bằng Web Audio API. Chọn dạng sóng sine, vuông, răng cưa hoặc tam giác, điều chỉnh pan stereo, xem nốt nhạc, độ lệch cent, chu kỳ, bước sóng và tải tệp WAV 16-bit mono không tiếng nổ.",
+  "description": "Phát âm từ 20 Hz đến 20.000 Hz trong trình duyệt bằng Web Audio: sóng sine, vuông, răng cưa, tam giác và tải tệp WAV 16-bit mono.",
   "keywords": "bộ phát tần số âm thanh thuần phát sóng sine sóng vuông sóng răng cưa tam giác hz test loa kiểm tra tai nghe bước sóng xuất wav",
   "steps": [
     "Chọn dạng sóng (sine, vuông, răng cưa hoặc tam giác) rồi đặt tần số từ 20 Hz đến 20.000 Hz bằng ô nhập, thanh trượt logarit, nút quãng tám hoặc các mức mẫu.",
-    "Điều chỉnh âm lượng (mặc định giới hạn nhẹ ở 25%) và pan stereo, sau đó nhấn Phát âm thanh để nghe với hiệu ứng tăng/giảm mượt mà, không gây tiếng bụp.",
+    "Điều chỉnh âm lượng (mặc định ở 25%) và pan stereo, sau đó nhấn Phát âm thanh để nghe với hiệu ứng tăng/giảm mượt mà, không gây tiếng bụp.",
     "Theo dõi biểu đồ dạng sóng, nốt nhạc gần nhất, chu kỳ và bước sóng, hoặc xuất tệp .wav 16-bit mono dài từ 1 đến 10 giây."
   ],
   "example": "Ở tần số 440 Hz (cao độ chuẩn A4, lệch 0 cent), một chu kỳ sóng kéo dài 2,273 ms (1000 ÷ 440) và bước sóng trong không khí ở 20°C (343 m/s) là 0,780 m (2,558 ft). Tệp WAV 16-bit mono 44,1 kHz dài 3 giây gồm 132.300 mẫu âm và có dung lượng chính xác 264.644 byte (đã tính phần tiêu đề 44 byte).",
@@ -28,7 +28,7 @@
     "controlsHeading": "Điều khiển âm thanh",
     "previewHeading": "Dạng sóng & âm học",
     "safetyTitle": "An toàn thính giác:",
-    "safetyBody": "Âm lượng mặc định được giới hạn ở 25%. Hãy giữ âm lượng tai nghe vừa phải, nhất là khi phát sóng vuông/răng cưa hoặc tần số trên 2.000 Hz.",
+    "safetyBody": "Mức âm lượng mặc định là 25%. Hãy giữ âm lượng tai nghe vừa phải, nhất là khi phát sóng vuông/răng cưa hoặc tần số trên 2.000 Hz.",
     "playButton": "Phát âm thanh",
     "stopButton": "Dừng âm thanh",
     "playingStatus": "Đang phát",

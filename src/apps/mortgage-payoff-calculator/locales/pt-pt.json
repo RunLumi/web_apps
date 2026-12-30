@@ -79,7 +79,7 @@
     "interestCol": "Juros",
     "endingBalanceCol": "Capital final",
     "copyCsv": "Copiar o plano em CSV",
-    "formulaNote": "Capitalização mensal, ao cêntimo, considerando apenas capital e juros (sem impostos, seguro nem quotas de condomínio). O modo quinzenal acrescenta exatamente 1 prestação completa por ano (distribuída pelos meses, com o resto em cêntimos no 12.º mês). A entrega anual aplica-se de 12 em 12 meses.",
+    "formulaNote": "Os juros são calculados todos os meses sobre o capital em dívida e arredondados ao cêntimo (sem impostos, seguro nem quotas de condomínio). O modo quinzenal acrescenta exatamente 1 prestação completa por ano (distribuída pelos meses, com o resto em cêntimos no 12.º mês). A entrega anual aplica-se de 12 em 12 meses.",
     "disclaimer": "Apenas estimativas, não é aconselhamento financeiro, fiscal ou de crédito. Confirme junto do banco as comissões de reembolso antecipado, o cálculo diário de juros, os ajustes da conta de provisão para impostos e seguro (escrow) e se o valor extra reduz diretamente o capital.",
     "err_invalidNumber": "Introduza números válidos em todos os campos.",
     "err_loanBalanceRange": "O capital em dívida deve estar entre 1000 e 100 000 000.",

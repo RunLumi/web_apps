@@ -135,7 +135,6 @@ export type SumClipsResult = {
 
 export const MAX_HOURS = 999;
 export const MAX_CLIPS = 500;
-export const MAX_SECONDS = (MAX_HOURS + 1) * 3600;
 
 export const DEFAULT_RATE_ID: FrameRateId = '24';
 export const DEFAULT_TIMECODE = '00:01:30:00';
@@ -539,10 +538,6 @@ export function convertFromSeconds(rawSeconds: number, rateId: FrameRateId): Res
   if (rawSeconds < 0) {
     return { ok: false, error: { code: 'negativeNotAllowed', rateId } };
   }
-  if (rawSeconds > MAX_SECONDS) {
-    return { ok: false, error: { code: 'overflow', rateId } };
-  }
-
   const totalFrames = realSecondsToFrames(rawSeconds, rate);
   if (totalFrames > getMaxFrames(rate)) {
     return { ok: false, error: { code: 'overflow', rateId } };

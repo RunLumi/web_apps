@@ -7,7 +7,9 @@ import {
   buildComparisonRows,
   calculateVideo,
   csvEscape,
+  formatCapacity,
   formatDuration,
+  transferTime,
   type VideoPresetId,
 } from '../src/apps/video-storage-calculator/video.ts';
 
@@ -444,4 +446,23 @@ test('CSV export uses semicolons and decimal commas for locales that need them',
   assert.ok(lines[3].startsWith('4K30 YouTube H.264;40,0;40,192;301,44;18,086;18,086;16,844;'));
   assert.equal(csvEscape('a;b'), 'a;b');
   assert.equal(csvEscape('a,b', ';'), 'a,b');
+});
+
+test('upload times never round up to 60.0 of the smaller unit', () => {
+  assert.deepEqual(transferTime(30), { unit: 's', value: 30 });
+  assert.equal(transferTime(59.9).unit, 's');
+  assert.deepEqual(transferTime(59.97), { unit: 'min', value: 59.97 / 60 });
+  assert.equal(transferTime(3596).unit, 'min');
+  // 00:59:59 of 10 Mbps video uploaded at 10 Mbps: "60.0 min" before the fix
+  assert.deepEqual(transferTime(3599), { unit: 'clock', value: 3599 });
+  assert.equal(formatDuration(transferTime(3599).value), '00:59:59');
+  assert.equal(transferTime(3600).unit, 'clock');
+});
+
+test('copied summary writes the card capacity with the locale decimal separator', () => {
+  assert.equal(formatCapacity('en', 1.5), '1.5');
+  assert.equal(formatCapacity('fr', 1.5), '1,5');
+  assert.equal(formatCapacity('de', 0.1), '0,1');
+  assert.equal(formatCapacity('it', 128), '128');
+  assert.equal(formatCapacity('en', 0.0000001), '0.0000001');
 });

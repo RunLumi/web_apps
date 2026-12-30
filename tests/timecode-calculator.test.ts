@@ -319,6 +319,34 @@ describe('Strict validation and error paths', () => {
   });
 });
 
+describe('Seconds input at the top of the 999-hour range', () => {
+  it('accepts the real seconds of the last frame at NTSC rates, past 3,600,000 s', () => {
+    for (const rateId of ['23.976', '29.97-ndf', '59.94-ndf'] as const) {
+      const rate = getFrameRate(rateId);
+      assert.ok(rate);
+      const last = convertFromFrames(1000 * 3600 * rate.nominalFps - 1, rateId);
+      if (!last.ok) assert.fail(last.error.code);
+      const seconds = Number(last.value.realSeconds.toFixed(3));
+      assert.ok(seconds > 3_600_000);
+      const back = convertFromSeconds(seconds, rateId);
+      if (!back.ok) assert.fail(`${rateId} ${back.error.code}`);
+      assert.equal(back.value.totalFrames, last.value.totalFrames);
+    }
+  });
+
+  it('still rejects the first frame past the range and huge values', () => {
+    for (const [seconds, rateId] of [
+      [3_600_000, '24'],
+      [3_603_600, '23.976'],
+      [Number.MAX_VALUE, '120'],
+    ] as const) {
+      const res = convertFromSeconds(seconds, rateId);
+      if (res.ok) assert.fail(`${seconds} @ ${rateId}`);
+      assert.equal(res.error.code, 'overflow');
+    }
+  });
+});
+
 describe('Cross-FPS CSV download', () => {
   const csvLines = (lang: 'en' | 'de'): string[] => {
     const url = new URL(`../src/apps/timecode-calculator/locales/${lang}.json`, import.meta.url);

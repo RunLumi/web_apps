@@ -15,6 +15,7 @@ import {
   DEFAULT_WAVEFORM,
   DEFAULT_WAV_DURATION_SEC,
   FREQUENCY_PRESETS,
+  HZ_FORMAT,
   MAX_PAN,
   MAX_VOLUME_PCT,
   MAX_WAV_DURATION_SEC,
@@ -258,7 +259,8 @@ export default function App({ lang, ui }: AppProps) {
 
   const handleFreqInputChange = (raw: string) => {
     setFreqInput(raw);
-    const parsed = parseFrequencyInput(raw);
+    const decimalMark = formatNumber(lang, 1.5).includes(',') ? ',' : '.';
+    const parsed = parseFrequencyInput(raw, decimalMark);
     if (!parsed.ok) {
       setInputError(parsed.error);
       return;
@@ -309,14 +311,7 @@ export default function App({ lang, ui }: AppProps) {
   const canHalve = scaleFrequency(freq, 0.5).ok;
   const canDouble = scaleFrequency(freq, 2).ok;
 
-  const fmtHz = useCallback(
-    (value: number) =>
-      formatNumber(lang, value, {
-        minimumFractionDigits: 0,
-        maximumFractionDigits: value < 100 ? 1 : 2,
-      }),
-    [lang],
-  );
+  const fmtHz = useCallback((value: number) => formatNumber(lang, value, HZ_FORMAT), [lang]);
 
   const fmtMs = useCallback(
     (value: number) =>

@@ -78,6 +78,8 @@ export const SPEED_OF_SOUND_M_S = 343;
 export const METERS_TO_FEET = 3.28084;
 export const A4_FREQUENCY = 440;
 export const A4_MIDI = 69;
+/** Readout format: keeps the two decimals that the generator plays, also below 100 Hz. */
+export const HZ_FORMAT: Intl.NumberFormatOptions = { maximumFractionDigits: 2 };
 
 export const WAVEFORMS: readonly Waveform[] = ['sine', 'square', 'sawtooth', 'triangle'];
 
@@ -110,15 +112,27 @@ export function validateFrequency(hz: number): FrequencyValidationResult {
   return { ok: true, hz };
 }
 
-export function parseFrequencyInput(raw: string): FrequencyValidationResult {
+/**
+ * `decimalMark` is the locale's decimal mark. With ',', a dot groups thousands (20.000 is 20000 Hz)
+ * and a comma is always the decimal mark.
+ */
+export function parseFrequencyInput(
+  raw: string,
+  decimalMark: '.' | ',' = '.',
+): FrequencyValidationResult {
   const trimmed = raw.trim();
   if (!trimmed) {
     return { ok: false, error: 'empty' };
   }
   const cleaned = trimmed.replace(/\s+/g, '');
-  const normalized = /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(cleaned)
-    ? cleaned.replace(/,/g, '')
-    : cleaned.replace(',', '.');
+  let normalized: string;
+  if (decimalMark === ',' && /^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(cleaned)) {
+    normalized = cleaned.replace(/\./g, '').replace(',', '.');
+  } else if (decimalMark === '.' && /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(cleaned)) {
+    normalized = cleaned.replace(/,/g, '');
+  } else {
+    normalized = cleaned.replace(',', '.');
+  }
 
   if (!/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(normalized)) {
     return { ok: false, error: 'not_a_number' };

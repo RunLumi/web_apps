@@ -79,7 +79,7 @@
     "interestCol": "Intereses",
     "endingBalanceCol": "Saldo final",
     "copyCsv": "Copiar cuadro en CSV",
-    "formulaNote": "Usa capitalización mensual exacta al céntimo sobre capital e intereses (sin impuestos, seguros ni gastos de comunidad). El modo cada dos semanas aplica exactamente 1 cuota mensual completa extra de capital e intereses al año (repartida por meses, con el resto de céntimos en el mes 12). Las aportaciones extra anuales se aplican cada 12 meses.",
+    "formulaNote": "El interés se calcula cada mes sobre el capital pendiente y se redondea al céntimo (sin impuestos, seguros ni gastos de comunidad). El modo cada dos semanas aplica exactamente 1 cuota mensual completa extra de capital e intereses al año (repartida por meses, con el resto de céntimos en el mes 12). Las aportaciones extra anuales se aplican cada 12 meses.",
     "disclaimer": "Solo son estimaciones; no constituyen asesoramiento financiero, fiscal ni hipotecario. Consulta con tu entidad las comisiones por amortización anticipada, el devengo diario de intereses, los ajustes del depósito en garantía y que el dinero extra se aplique directamente al capital.",
     "err_invalidNumber": "Introduce números válidos en todos los campos.",
     "err_loanBalanceRange": "El capital pendiente debe estar entre 1.000 y 100.000.000.",

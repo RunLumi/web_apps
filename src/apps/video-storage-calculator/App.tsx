@@ -23,7 +23,9 @@ import {
   VIDEO_PRESETS,
   buildComparisonCsv,
   calculateVideo,
+  formatCapacity,
   formatDuration,
+  transferTime,
   type CardSizeUnit,
   type SizeUnit,
   type TargetSizeUnit,
@@ -221,13 +223,14 @@ export default function App({ lang, ui, common }: AppProps) {
   };
 
   const formatTransferTime = (seconds: number) => {
-    if (seconds < 60) {
-      return `${fmtOne(seconds)} ${ui.unitSec}`;
+    const time = transferTime(seconds);
+    if (time.unit === 's') {
+      return `${fmtOne(time.value)} ${ui.unitSec}`;
     }
-    if (seconds < 3600) {
-      return `${fmtOne(seconds / 60)} ${ui.unitMin}`;
+    if (time.unit === 'min') {
+      return `${fmtOne(time.value)} ${ui.unitMin}`;
     }
-    return formatDuration(seconds);
+    return formatDuration(time.value);
   };
 
   const presetLabels = getPresetLabels(ui);
@@ -270,7 +273,7 @@ export default function App({ lang, ui, common }: AppProps) {
       summaryText = [
         ui.summaryTitle,
         `${ui.modeLabel}: ${ui.modeDuration}`,
-        `${ui.rawCapacityLabel}: ${form.storageValue} ${getUnitLabel(form.storageUnit, ui)}`,
+        `${ui.rawCapacityLabel}: ${formatCapacity(lang, parseField(form.storageValue))} ${getUnitLabel(form.storageUnit, ui)}`,
         `${ui.usablePercentLabel}: ${fmtOne(est.usablePercent)}%`,
         `${ui.videoBitrateLabel}: ${fmtTwo(est.videoBitrateMbps)} ${ui.unitMbps}`,
         `${ui.audioBitrateLabel}: ${fmtInt(est.audioBitrateKbps)} ${ui.unitKbps}`,
