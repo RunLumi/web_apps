@@ -668,7 +668,6 @@ export default function App({ lang, ui }: AppProps) {
                   stroke={group.colorHex}
                   strokeWidth={group.thicknessPt}
                   strokeOpacity={group.opacity}
-                  strokeLinecap="square"
                 />
               ))}
               {svgDotsPath && (

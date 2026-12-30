@@ -127,7 +127,12 @@ export function parseFrequencyInput(
   if (!trimmed) {
     return { ok: false, error: 'empty' };
   }
-  const cleaned = trimmed.replace(/\s+/g, '');
+  // CJK input methods can type full-width digits and separators (U+FF01 to U+FF5E), and the
+  // ideographic full stop (U+3002) for a decimal point.
+  const cleaned = trimmed
+    .replace(/[\uff01-\uff5e]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0xfee0))
+    .replace(/\u3002/g, '.')
+    .replace(/\s+/g, '');
   let normalized: string;
   if (decimalMark === ',' && /^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(cleaned)) {
     normalized = cleaned.replace(/\./g, '').replace(',', '.');

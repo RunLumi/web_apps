@@ -491,9 +491,22 @@ export function formatByteSize(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
   if (bytes < 1024) return `${Math.round(bytes)} B`;
   const kb = bytes / 1024;
-  if (kb < 1024) return `${kb.toFixed(1)} KB`;
+  // From 1023.95 KB up, one decimal would round to "1024.0 KB".
+  if (kb < 1023.95) return `${kb.toFixed(1)} KB`;
   const mb = kb / 1024;
   return `${mb.toFixed(2)} MB`;
+}
+
+/**
+ * Each call starts a new load and returns a check that stays true until the
+ * next one starts, so a slow decode cannot replace a newer choice.
+ */
+export function createLatestGuard(): () => () => boolean {
+  let latest = 0;
+  return () => {
+    const mine = ++latest;
+    return () => mine === latest;
+  };
 }
 
 export function buildExportFilename(

@@ -18,6 +18,7 @@ import {
   computeDrawTransform,
   computeGradientLine,
   computeMaxPanOffset,
+  createLatestGuard,
   DEFAULT_BORDER,
   DEFAULT_TRANSFORM,
   formatByteSize,
@@ -387,7 +388,10 @@ export default function App({ ui, common }: AppProps) {
     current?.bitmap?.close();
   }, []);
 
+  const [beginLoad] = useState(createLatestGuard);
+
   const loadSample = useCallback(() => {
+    beginLoad();
     setError('');
     const sampleCanvas = createSamplePortraitCanvas();
     setAsset((prev) => {
@@ -401,7 +405,7 @@ export default function App({ ui, common }: AppProps) {
       };
     });
     setTransform(DEFAULT_TRANSFORM);
-  }, [disposeAsset]);
+  }, [beginLoad, disposeAsset]);
 
   // Auto-load the built-in procedural sample once so users can test immediately
   useEffect(() => {
@@ -413,6 +417,7 @@ export default function App({ ui, common }: AppProps) {
 
   const handleFile = useCallback(
     async (file: File) => {
+      const isLatest = beginLoad();
       setError('');
       const metaCheck = validateImageFileMeta(file.type, file.size);
       if (!metaCheck.ok) {
@@ -423,6 +428,10 @@ export default function App({ ui, common }: AppProps) {
       let bmp: ImageBitmap | undefined;
       try {
         bmp = await createImageBitmap(file);
+        if (!isLatest()) {
+          bmp.close();
+          return;
+        }
         const dimCheck = validateImageDimensions(bmp.width, bmp.height);
         if (!dimCheck.ok) {
           bmp.close();
@@ -445,10 +454,18 @@ export default function App({ ui, common }: AppProps) {
         setTransform(DEFAULT_TRANSFORM);
       } catch {
         bmp?.close();
-        setError(ui.errorDecode);
+        if (isLatest()) setError(ui.errorDecode);
       }
     },
-    [disposeAsset, ui.errorDecode, ui.errorDimensions, ui.errorPixels, ui.errorSize, ui.errorType],
+    [
+      beginLoad,
+      disposeAsset,
+      ui.errorDecode,
+      ui.errorDimensions,
+      ui.errorPixels,
+      ui.errorSize,
+      ui.errorType,
+    ],
   );
 
   // Compute exact output geometry for display stats and table
@@ -620,6 +637,7 @@ export default function App({ ui, common }: AppProps) {
   };
 
   const handleClear = () => {
+    beginLoad();
     setError('');
     setExportState(null);
     setAsset((prev) => {

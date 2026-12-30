@@ -371,7 +371,6 @@ export default function App({ lang, ui }: AppProps) {
           <button
             type="button"
             className="btn primary"
-            aria-pressed={isPlaying}
             onClick={togglePlayback}
             style={{
               minHeight: '3.75rem',
