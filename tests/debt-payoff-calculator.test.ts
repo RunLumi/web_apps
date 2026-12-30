@@ -279,3 +279,36 @@ test('runs that never pay off are not compared with each other', () => {
   assert.equal(res.data.interestDiffBetweenStrategies, 0);
   assert.equal(res.data.monthsDiffBetweenStrategies, 0);
 });
+
+test('CSV follows a semicolon layout with decimal commas and quotes only what needs it', () => {
+  const labels = {
+    month: 'Month',
+    avalancheBalance: 'Balance; avalanche',
+    avalancheInterest: 'Interest, avalanche',
+    snowballBalance: 'Say "snow"',
+    snowballInterest: 'd',
+    minimumsBalance: 'e',
+    minimumsInterest: 'f',
+  };
+  const point = {
+    month: 1,
+    avalancheBalance: 1234.5,
+    avalancheInterest: 0.07,
+    snowballBalance: 10_000_000,
+    snowballInterest: 0,
+    minimumsBalance: 2,
+    minimumsInterest: 3,
+  };
+  const semicolon = { delimiter: ';', decimal: ',' } as const;
+  const rows = buildPayoffCsv([point], labels, semicolon).split('\r\n');
+  assert.equal(rows[0], 'Month;"Balance; avalanche";Interest, avalanche;"Say ""snow""";d;e;f');
+  assert.equal(rows[1], '1;1234,50;0,07;10000000,00;0,00;2,00;3,00');
+
+  // Boundary: an empty series is the header alone.
+  assert.equal(buildPayoffCsv([], labels, semicolon).split('\r\n').length, 1);
+
+  // Failure path: with the default layout a comma label is quoted and a semicolon label is not.
+  assert.ok(
+    buildPayoffCsv([point], labels).startsWith('Month,Balance; avalanche,"Interest, avalanche",'),
+  );
+});

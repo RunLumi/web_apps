@@ -85,6 +85,8 @@ const APPS = [
   'matrix-calculator',
   'timecode-calculator',
   'debt-payoff-calculator',
+  'video-storage-calculator',
+  'mortgage-payoff-calculator',
 ] as const;
 
 for (const slug of APPS) {

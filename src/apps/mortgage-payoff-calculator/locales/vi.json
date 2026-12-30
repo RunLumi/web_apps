@@ -1,8 +1,8 @@
 {
   "name": "Máy tính tất toán sớm vay mua nhà",
-  "title": "Máy tính trả thêm gốc vay mua nhà & tiết kiệm lãi tất toán sớm",
+  "title": "Máy tính trả thêm gốc vay mua nhà & tiết kiệm lãi",
   "summary": "So sánh lộ trình vay mua nhà thông thường và trả nhanh khi thêm gốc hàng tháng, hàng năm, một lần hoặc chế độ 2 tuần/lần, kèm biểu đồ dư nợ và lịch trả nợ CSV.",
-  "description": "Công cụ tính trả thêm gốc vay mua nhà miễn phí chạy ngay trên trình duyệt. Mô phỏng trả thêm hàng tháng, hàng năm, một lần hoặc nửa kỳ mỗi 2 tuần để xem chính xác tiền lãi tiết kiệm, số năm rút ngắn, biểu đồ dư nợ 2 đường và tải xuống file CSV.",
+  "description": "Tính trả thêm gốc vay mua nhà miễn phí: thử trả thêm hàng tháng, hàng năm, một lần hoặc 2 tuần/lần, xem lãi và thời gian tiết kiệm, biểu đồ, file CSV.",
   "keywords": "may tinh tat toan som vay mua nha tra them goc the chap tiet kiem lai bieu do du no lich tra no csv 2 tuan lan",
   "steps": [
     "Nhập dư nợ gốc còn lại, lãi suất năm (hỗ trợ cả 0%) và thời hạn vay còn lại theo năm, hoặc chọn nhanh mốc 10 đến 30 năm.",

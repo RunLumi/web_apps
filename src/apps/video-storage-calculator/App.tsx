@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   AUDIO_BITRATE_PRESETS_KBPS,
@@ -18,6 +18,7 @@ import {
   MAX_USABLE_PERCENT,
   MAX_VIDEO_BITRATE_MBPS,
   MIN_USABLE_PERCENT,
+  MIN_VIDEO_BITRATE_MBPS,
   TARGET_SIZE_UNITS,
   VIDEO_PRESETS,
   buildComparisonCsv,
@@ -279,16 +280,21 @@ export default function App({ lang, ui, common }: AppProps) {
       ].join('\n');
     }
 
-    csvText = buildComparisonCsv(est.comparison, presetLabels, {
-      preset: ui.csvHeaderPreset,
-      videoMbps: ui.csvHeaderVideoMbps,
-      totalMbps: ui.csvHeaderTotalMbps,
-      mbPerMin: ui.csvHeaderMbPerMin,
-      gbPerHour: ui.csvHeaderGbPerHr,
-      decimalGB: ui.csvHeaderDecimalGB,
-      binaryGiB: ui.csvHeaderBinaryGiB,
-      maxDuration: ui.csvHeaderMaxDuration,
-    });
+    csvText = buildComparisonCsv(
+      est.comparison,
+      presetLabels,
+      {
+        preset: ui.csvHeaderPreset,
+        videoMbps: ui.csvHeaderVideoMbps,
+        totalMbps: ui.csvHeaderTotalMbps,
+        mbPerMin: ui.csvHeaderMbPerMin,
+        gbPerHour: ui.csvHeaderGbPerHr,
+        decimalGB: ui.csvHeaderDecimalGB,
+        binaryGiB: ui.csvHeaderBinaryGiB,
+        maxDuration: ui.csvHeaderMaxDuration,
+      },
+      csvLayoutFor(lang),
+    );
   }
 
   return (
@@ -524,7 +530,7 @@ export default function App({ lang, ui, common }: AppProps) {
               {ui.videoBitrateLabel}
               <input
                 type="number"
-                min={0.01}
+                min={MIN_VIDEO_BITRATE_MBPS}
                 max={MAX_VIDEO_BITRATE_MBPS}
                 step="any"
                 inputMode="decimal"

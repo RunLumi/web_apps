@@ -406,3 +406,42 @@ test('validation rejects out-of-bounds and invalid inputs cleanly', () => {
     { ok: false, error: 'invalidUsablePercent' },
   );
 });
+
+test('video bitrate lower bound matches the 0.01 Mbps the error message states', () => {
+  const run = (videoBitrateMbps: number) =>
+    calculateVideo({
+      mode: 'size',
+      hours: 1,
+      minutes: 0,
+      seconds: 0,
+      videoBitrateMbps,
+      audioBitrateKbps: 0,
+      clipCount: 1,
+    });
+
+  assert.equal(run(1).ok, true);
+  assert.equal(run(0.01).ok, true);
+  assert.deepEqual(run(0.009), { ok: false, error: 'invalidVideoBitrate' });
+});
+
+test('CSV export uses semicolons and decimal commas for locales that need them', () => {
+  const rows = buildComparisonRows(3600, 1, 128_000_000_000, 192);
+  const headers = {
+    preset: 'Preset',
+    videoMbps: 'Video',
+    totalMbps: 'Total',
+    mbPerMin: 'MB/min',
+    gbPerHour: 'GB/h',
+    decimalGB: 'GB',
+    binaryGiB: 'GiB',
+    maxDuration: 'Max; time',
+  };
+  const lines = buildComparisonCsv(rows, PRESET_LABELS, headers, { delimiter: ';', decimal: ',' }).split(
+    '\r\n',
+  );
+
+  assert.equal(lines[0], 'Preset;Video;Total;MB/min;GB/h;GB;GiB;"Max; time"');
+  assert.ok(lines[3].startsWith('4K30 YouTube H.264;40,0;40,192;301,44;18,086;18,086;16,844;'));
+  assert.equal(csvEscape('a;b'), 'a;b');
+  assert.equal(csvEscape('a,b', ';'), 'a,b');
+});

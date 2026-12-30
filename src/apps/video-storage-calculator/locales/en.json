@@ -1,15 +1,15 @@
 {
   "name": "Video Bitrate & Storage Calculator",
-  "title": "Video Bitrate & Storage Requirement Calculator (4K, H.264, ProRes)",
+  "title": "Video Bitrate & Storage Calculator (4K, H.264, ProRes)",
   "summary": "Estimate video file sizes, solve the target bitrate for upload limits, or calculate maximum SD card recording time with real-world codec presets.",
-  "description": "Calculate video storage in decimal GB/TB and binary GiB/TiB from duration, video Mbps, audio kbps, and clip count. Includes target bitrate mode, camera card runtime, upload estimates, codec comparison table, and CSV export.",
+  "description": "Calculate video file size from duration and bitrate, the bitrate for a size limit, or SD card recording time. Decimal GB and binary GiB, with CSV export.",
   "keywords": "video bitrate calculator video storage calculator video file size estimator 4k storage h264 prores raw camera card recording time discord video bitrate mbps to gb",
   "steps": [
     "Choose a mode: estimate storage from duration and bitrate, calculate the target bitrate for a file-size limit, or find max recording time for a memory card.",
     "Enter duration (HH:MM:SS), target size, or card capacity, then pick a typical codec preset or set custom video Mbps, audio kbps, and clip count.",
     "Check decimal GB/TB alongside binary GiB/TiB, data rates, upload times, and the 7-preset comparison table, then copy the summary or download CSV."
   ],
-  "example": "For 1 hour (01:00:00, 3,600 seconds) of 4K30 video at 40 Mbps plus 192 kbps audio: the combined bitrate is 40.192 Mbps (5.024 MB/s, 301.44 MB/min, or 18.086 GB/hr). The resulting file totals 18,086,400,000 bytes — equal to 18.09 GB decimal (18.086 GB exact) or 16.84 GiB binary (16.844 GiB exact). Uploading that clip takes about 4 hours 1 minute at 10 Mbps, 48 minutes at 50 Mbps, 24 minutes at 100 Mbps, or 2 minutes 25 seconds at 1,000 Mbps.",
+  "example": "For 1 hour (01:00:00, 3,600 seconds) of 4K30 video at 40 Mbps plus 192 kbps audio: the combined bitrate is 40.192 Mbps (5.024 MB/s, 301.44 MB/min, or 18.086 GB/hr). The resulting file totals 18,086,400,000 bytes — equal to 18.086 GB decimal or 16.844 GiB binary. Uploading that clip takes 04:01:09 at 10 Mbps, 48.2 min at 50 Mbps, 24.1 min at 100 Mbps, or 2.4 min at 1,000 Mbps.",
   "faqs": [
     {
       "q": "Why do you divide Mbps by 8 to get MB/s?",

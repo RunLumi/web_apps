@@ -63,7 +63,7 @@
     "snowballSavesLabel": "Snowball saves vs. Avalanche",
     "strategiesTieLabel": "Avalanche and Snowball result in identical total interest.",
     "unreachableBadge": "Unreachable (600+ mo)",
-    "unreachableWarning": "One or more strategies cannot pay off all balances within 600 months because payments do not exceed accruing monthly interest. Increase the minimum or extra monthly payment.",
+    "unreachableWarning": "One or more strategies cannot pay off all balances within 600 months because the payments are too small for the balances and monthly interest. Increase the minimum or extra monthly payment.",
     "chartTitle": "Remaining balance over time",
     "chartAriaLabel": "Line chart comparing remaining total debt balance over time for Avalanche, Snowball, and Minimums only strategies",
     "chartLegendAvalanche": "Avalanche (highest APR)",

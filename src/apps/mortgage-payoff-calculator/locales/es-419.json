@@ -1,8 +1,8 @@
 {
   "name": "Calculadora de pago anticipado de hipoteca",
-  "title": "Calculadora de abonos a capital y pago anticipado de hipoteca",
+  "title": "Calculadora de abonos a capital y pago anticipado hipoteca",
   "summary": "Compara el pago normal de tu hipoteca con el pago acelerado mediante abonos extra mensuales, anuales o únicos a capital, modo de pago cada dos semanas, una gráfica del saldo y un calendario en CSV.",
-  "description": "Calculadora gratuita de liquidación de hipoteca en tu navegador. Simula abonos extra mensuales, anuales o únicos y medios pagos cada dos semanas para ver el interés exacto ahorrado, los años que recortas, una gráfica de amortización de dos líneas y calendarios CSV descargables.",
+  "description": "Calculadora gratis de hipoteca: prueba abonos extra mensuales, anuales, únicos o cada 2 semanas y ve interés y tiempo ahorrados, gráfica y CSV.",
   "keywords": "calculadora de hipoteca abonos a capital pago anticipado de hipoteca liquidar crédito hipotecario tabla de amortización ahorro de intereses pago quincenal préstamo de vivienda",
   "steps": [
     "Ingresa el saldo pendiente de tu préstamo, la tasa de interés anual (admite 0%) y el plazo restante en años, o toca un plazo predefinido de 10 a 30 años.",
