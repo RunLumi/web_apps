@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Qual é a diferença entre Ajustar, Preencher, Esticar e Centrar original?",
-      "a": "Ajustar reduz ou amplia cada página proporcionalmente para que todo o original fique visível dentro das margens, sem cortes. Preencher cobre a área útil proporcionalmente e corta o que sobra no lado mais comprido. Esticar iguala exatamente a largura e a altura, o que pode deformar texto ou imagens se as proporções forem diferentes. Centrar original mantém a escala física de 100% e apenas acrescenta espaço em branco ou corta."
+      "a": "Ajustar reduz ou amplia cada página proporcionalmente para que todo o original fique visível dentro das margens, sem cortes. Preencher cobre a área útil proporcionalmente e corta o que ultrapassa os limites dela. Esticar iguala exatamente a largura e a altura, o que pode deformar texto ou imagens se as proporções forem diferentes. Centrar original mantém a escala física de 100% e apenas acrescenta espaço em branco ou corta."
     },
     {
       "q": "Como é que a orientação Automática trata PDF com páginas verticais e horizontais?",
@@ -129,7 +129,7 @@
     "errorInvalidOrientation": "Escolha Automática, Vertical ou Horizontal.",
     "errorInvalidFitMode": "Escolha um modo de ajuste compatível.",
     "errorInvalidAlignment": "Escolha o alinhamento Centrado ou Em cima à esquerda.",
-    "errorInvalidCustomSize": "A largura e a altura personalizadas têm de corresponder a um valor entre {min} pt e {max} pt (0,5–200 in).",
+    "errorInvalidCustomSize": "A largura e a altura personalizadas têm de corresponder a um valor entre {min} pt e {max} pt (0.5–200 in).",
     "errorInvalidMargin": "A margem tem de ser 0 ou superior.",
     "errorMarginTooLarge": "A margem é demasiado grande para o papel de destino. A margem máxima permitida é {max} {unit}.",
     "errorInvalidPageCount": "Este PDF não contém páginas legíveis.",

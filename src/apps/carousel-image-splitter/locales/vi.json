@@ -62,7 +62,7 @@
     "qualityLabel": "Chất lượng nén",
     "previewHeading": "Xem trước panorama & các slide",
     "previewCanvasAria": "Khung xem trước toàn bộ ảnh panorama kèm đường ranh giới cắt và vùng chồng mép giữa các slide.",
-    "emptyPrompt": "Hãy mở một ảnh ngang rộng hoặc nạp banner mẫu để bắt đầu cắt.",
+    "emptyPrompt": "Hãy mở một ảnh ngang rộng hoặc dùng banner mẫu để bắt đầu cắt.",
     "statStripSize": "Cỡ dải ảnh",
     "statSlideSize": "Cỡ mỗi slide",
     "statSlideCount": "Tổng số slide",

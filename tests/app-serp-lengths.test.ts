@@ -101,6 +101,7 @@ const APPS = [
   'env-file-validator',
   'pdf-page-resizer',
   'css-grid-builder',
+  'css-flexbox-playground',
 ] as const;
 
 for (const slug of APPS) {

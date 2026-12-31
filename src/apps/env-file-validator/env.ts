@@ -434,7 +434,8 @@ export function parseEnv(input: string): ParseResult {
       if (!quoted.closed) {
         issues.push({
           line: lineNum,
-          endLine: quoted.endLineIdx + 1,
+          // lineTotal drops the empty slot that follows a final newline.
+          endLine: Math.min(quoted.endLineIdx + 1, lineTotal),
           severity: 'error',
           code: 'unclosedQuote',
           key,
@@ -700,13 +701,19 @@ export function generateJsonOutput(entries: readonly EnvEntry[], sortKeys = true
 }
 
 function escapeComposeValue(value: string): string {
-  return value
-    .replace(/\\/g, '\\\\')
-    .replace(/"/g, '\\"')
-    .replace(/\$/g, '$$$$')
-    .replace(/\r/g, '\\r')
-    .replace(/\n/g, '\\n')
-    .replace(/\t/g, '\\t');
+  return (
+    value
+      .replace(/\\/g, '\\\\')
+      .replace(/"/g, '\\"')
+      .replace(/\$/g, '$$$$')
+      .replace(/\r/g, '\\r')
+      .replace(/\n/g, '\\n')
+      .replace(/\t/g, '\\t')
+      // Other control characters are not printable in YAML, so they become \xNN escapes.
+      .replace(/[\u0000-\u001f\u007f-\u009f]/g, (ch) => {
+        return '\\x' + ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0');
+      })
+  );
 }
 
 export function generateDockerComposeOutput(

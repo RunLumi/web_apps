@@ -288,12 +288,15 @@ test('HTML, CSS, Tailwind, and full document generators format and escape proper
   assert.ok(analysis.htmlOutput.includes('&lt;Hero &amp; &quot;Main&quot;&gt;'));
   assert.equal(analysis.htmlOutput.includes('<Hero'), false);
 
-  assert.ok(analysis.tailwindOutput.includes('grid grid-cols-3 grid-rows-2 gap-x-4 gap-y-[18px]'));
+  assert.ok(
+    analysis.tailwindOutput.includes('grid grid-cols-[repeat(3,1fr)] grid-rows-2 gap-x-4 gap-y-[18px]'),
+  );
   assert.ok(analysis.tailwindOutput.includes('col-start-1 col-span-2 row-start-1 row-span-1'));
 
   const mobileAnalysis = analyzeGrid({ ...custom, colGap: 16, rowGap: 16, mobileStack: true });
-  assert.ok(mobileAnalysis.tailwindOutput.includes('grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4'));
-  assert.ok(mobileAnalysis.tailwindOutput.includes('md:col-start-1 md:col-span-2'));
+  const mobileGrid = 'grid-cols-1 min-[769px]:grid-cols-[repeat(3,1fr)] min-[769px]:grid-rows-2 gap-4';
+  assert.ok(mobileAnalysis.tailwindOutput.includes(mobileGrid));
+  assert.ok(mobileAnalysis.tailwindOutput.includes('min-[769px]:col-start-1 min-[769px]:col-span-2'));
 
   const doc = buildFullHtmlDocument('Grid <Demo>', analysis.cssOutput, analysis.htmlOutput);
   assert.ok(doc.startsWith('<!doctype html>'));
@@ -305,6 +308,52 @@ test('HTML, CSS, Tailwind, and full document generators format and escape proper
 test('full HTML document declares the page language and defaults to en', () => {
   assert.ok(buildFullHtmlDocument('Raster', '', '', 'de').includes('<html lang="de">'));
   assert.ok(buildFullHtmlDocument('Grid', '', '').includes('<html lang="en">'));
+});
+
+test('Tailwind export keeps the selected column tracks', () => {
+  const threeCols = {
+    ...getPresetConfig('feature-3col'),
+    templateMode: 'custom' as const,
+    customColTemplate: '240px minmax(0, 1fr) 300px',
+    mobileStack: false,
+  };
+  const custom = analyzeGrid(threeCols);
+  assert.ok(custom.tailwindOutput.includes('grid-cols-[240px_minmax(0,1fr)_300px]'));
+  assert.equal(custom.tailwindOutput.includes('grid-cols-3'), false);
+
+  const equal = analyzeGrid({ ...threeCols, templateMode: 'fr' as const });
+  assert.ok(equal.tailwindOutput.includes('grid-cols-[repeat(3,1fr)]'));
+
+  const fallback = analyzeGrid({ ...threeCols, customColTemplate: 'bad;value' });
+  assert.equal(fallback.cssTemplateColumns, 'repeat(3, minmax(0, 1fr))');
+  assert.ok(fallback.tailwindOutput.includes('grid-cols-3'));
+});
+
+test('sanitizeIdentifier avoids CSS keywords that grid-area would misread', () => {
+  const used = new Set<string>();
+  assert.equal(sanitizeIdentifier('Auto', 1, used), 'area-auto');
+  assert.equal(sanitizeIdentifier('Span', 2, used), 'area-span');
+  assert.equal(sanitizeIdentifier('Inherit', 3, used), 'area-inherit');
+  assert.equal(sanitizeIdentifier('Default', 5, used), 'area-default');
+  assert.equal(sanitizeIdentifier('Auto', 4, used), 'area-auto-2');
+});
+
+test('named-area CSS places a tile called Auto in its own area', () => {
+  const analysis = analyzeGrid({
+    columns: 2,
+    rows: 1,
+    templateMode: 'minmax',
+    customColTemplate: '',
+    colGap: 16,
+    rowGap: 16,
+    minHeight: 0,
+    mobileStack: false,
+    tiles: [{ id: 'a', label: 'Auto', colStart: 1, rowStart: 1, colSpan: 2, rowSpan: 1, accent: 0 }],
+  });
+  assert.equal(analysis.areasValid, true);
+  assert.ok(analysis.areasOutput.includes('"area-auto area-auto"'));
+  assert.ok(analysis.areasOutput.includes('grid-area: area-auto;'));
+  assert.equal(analysis.areasOutput.includes('grid-area: auto;'), false);
 });
 
 test('every locale title and description fits the search result limits', () => {

@@ -127,6 +127,17 @@ const TAILWIND_GAP_SCALE: Readonly<Record<number, string>> = {
   128: '32',
 };
 
+// Words that grid-area or grid-row would read as keywords instead of area names.
+const CSS_RESERVED_AREA_NAMES: ReadonlySet<string> = new Set([
+  'auto',
+  'span',
+  'inherit',
+  'initial',
+  'unset',
+  'revert',
+  'revert-layer',
+  'default',
+]);
 const SAFE_TEMPLATE_PATTERN = /^[a-zA-Z0-9\s().%,/\-+*]+$/;
 const COMBINING_MARKS_PATTERN = /\p{M}/gu;
 const NON_ALNUM_PATTERN = /[^a-z0-9]+/g;
@@ -368,7 +379,7 @@ export function sanitizeIdentifier(label: string, fallbackIndex: number, used: S
 
   const prefixed = !baseRaw
     ? `item-${fallbackIndex}`
-    : /^[0-9]/.test(baseRaw)
+    : /^[0-9]/.test(baseRaw) || CSS_RESERVED_AREA_NAMES.has(baseRaw)
       ? `area-${baseRaw}`
       : baseRaw;
 
@@ -703,21 +714,34 @@ export function generateHtmlCode(
   return lines.join('\n');
 }
 
+// Tailwind's grid-cols-N expands to repeat(N, minmax(0, 1fr)). Any other track list (1fr or
+// custom) needs an arbitrary value, so the export keeps the columns the CSS tab shows.
+function tailwindColumnClass(template: string, safeCols: number): string {
+  if (template === `repeat(${safeCols}, minmax(0, 1fr))`) {
+    return `grid-cols-${safeCols}`;
+  }
+  return `grid-cols-[${template.replace(/\s*,\s*/g, ',').replace(/\s+/g, '_')}]`;
+}
+
 export function generateTailwindCode(config: GridConfig): string {
   const safeCols = clampInt(config.columns, MIN_COLUMNS, MAX_COLUMNS);
   const safeRows = clampInt(config.rows, MIN_ROWS, MAX_ROWS);
   const safeColGap = clampInt(config.colGap, MIN_GAP_PX, MAX_GAP_PX);
   const safeRowGap = clampInt(config.rowGap, MIN_GAP_PX, MAX_GAP_PX);
   const safeMinH = clampInt(config.minHeight, MIN_HEIGHT_PX, MAX_HEIGHT_PX);
+  const columnClass = tailwindColumnClass(
+    resolveTemplateColumns(safeCols, config.templateMode, config.customColTemplate),
+    safeCols,
+  );
 
   const containerClasses: string[] = ['grid'];
   if (config.mobileStack) {
-    containerClasses.push('grid-cols-1', `md:grid-cols-${safeCols}`);
+    containerClasses.push('grid-cols-1', `min-[769px]:${columnClass}`);
   } else {
-    containerClasses.push(`grid-cols-${safeCols}`);
+    containerClasses.push(columnClass);
   }
   if (config.mobileStack) {
-    containerClasses.push(`md:grid-rows-${safeRows}`);
+    containerClasses.push(`min-[769px]:grid-rows-${safeRows}`);
   } else {
     containerClasses.push(`grid-rows-${safeRows}`);
   }
@@ -734,7 +758,7 @@ export function generateTailwindCode(config: GridConfig): string {
   }
 
   const lines: string[] = [`<div class="${containerClasses.join(' ')}">`];
-  const prefix = config.mobileStack ? 'md:' : '';
+  const prefix = config.mobileStack ? 'min-[769px]:' : '';
 
   for (const rawTile of config.tiles) {
     const tile = clampTile(rawTile, safeCols, safeRows);

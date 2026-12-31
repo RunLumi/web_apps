@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Quelle différence entre Ajuster, Remplir, Étirer et Centrer l’original ?",
-      "a": "Ajuster réduit ou agrandit chaque page proportionnellement pour que tout l’original reste visible à l’intérieur des marges, sans rognage. Remplir couvre la zone utile proportionnellement et rogne ce qui dépasse sur le côté le plus long. Étirer fait correspondre exactement la largeur et la hauteur, ce qui peut déformer le texte ou les images si les proportions diffèrent. Centrer l’original conserve l’échelle physique à 100 % et se contente d’ajouter du vide ou de rogner."
+      "a": "Ajuster réduit ou agrandit chaque page proportionnellement pour que tout l’original reste visible à l’intérieur des marges, sans rognage. Remplir couvre la zone utile proportionnellement et rogne tout ce qui dépasse de ses bords. Étirer fait correspondre exactement la largeur et la hauteur, ce qui peut déformer le texte ou les images si les proportions diffèrent. Centrer l’original conserve l’échelle physique à 100 % et se contente d’ajouter du vide ou de rogner."
     },
     {
       "q": "Comment l’orientation Automatique traite-t-elle un PDF mêlant pages portrait et paysage ?",
@@ -129,7 +129,7 @@
     "errorInvalidOrientation": "Choisissez Automatique, Portrait ou Paysage.",
     "errorInvalidFitMode": "Choisissez un mode d’ajustement pris en charge.",
     "errorInvalidAlignment": "Choisissez l’alignement Centré ou En haut à gauche.",
-    "errorInvalidCustomSize": "La largeur et la hauteur personnalisées doivent correspondre à une valeur comprise entre {min} pt et {max} pt (0,5–200 in).",
+    "errorInvalidCustomSize": "La largeur et la hauteur personnalisées doivent correspondre à une valeur comprise entre {min} pt et {max} pt (0.5–200 in).",
     "errorInvalidMargin": "La marge doit être supérieure ou égale à 0.",
     "errorMarginTooLarge": "La marge est trop grande pour le format cible. La marge maximale autorisée est de {max} {unit}.",
     "errorInvalidPageCount": "Ce PDF ne contient aucune page lisible.",

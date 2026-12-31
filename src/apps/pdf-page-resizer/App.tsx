@@ -17,6 +17,7 @@ import {
   formatDimensionsPt,
   fromPoints,
   isLargePdfFile,
+  formatInputNumber,
   MAX_CUSTOM_PT,
   MIN_CUSTOM_PT,
   ORIENTATION_MODES,
@@ -172,12 +173,7 @@ function fitStatusLabel(page: PageResizePlan, ui: Record<string, string>): strin
   return ui.statusExact;
 }
 
-function mapResizeError(
-  error: ResizeError,
-  marginUnit: SizeUnit,
-  ui: Record<string, string>,
-  lang: LocaleId,
-): string {
+function mapResizeError(error: ResizeError, marginUnit: SizeUnit, ui: Record<string, string>): string {
   switch (error.code) {
     case 'invalidPreset':
       return ui.errorInvalidPreset;
@@ -198,7 +194,7 @@ function mapResizeError(
       return ui.errorInvalidMargin;
     case 'marginTooLarge':
       return formatTemplate(ui.errorMarginTooLarge, {
-        max: formatNumber(lang, error.max ?? 0, { maximumFractionDigits: 1 }),
+        max: formatInputNumber(error.max ?? 0),
         unit: unitLabel(marginUnit, ui),
       });
     case 'invalidPageCount':
@@ -210,17 +206,12 @@ function mapResizeError(
   }
 }
 
-function mapPdfError(
-  err: unknown,
-  marginUnit: SizeUnit,
-  ui: Record<string, string>,
-  lang: LocaleId,
-): string {
+function mapPdfError(err: unknown, marginUnit: SizeUnit, ui: Record<string, string>): string {
   if (err instanceof PdfResizeError) {
     if (err.code === 'encrypted') return ui.errorEncrypted;
     if (err.code === 'corrupt') return ui.errorCorrupt;
     if (err.code === 'invalidOptions' && err.resizeError) {
-      return mapResizeError(err.resizeError, marginUnit, ui, lang);
+      return mapResizeError(err.resizeError, marginUnit, ui);
     }
   }
   return ui.errorPdfFailed;
@@ -503,7 +494,7 @@ export default function App({ lang, ui, common }: AppProps) {
     : '';
 
   const largeFile = fileSize > 0 && isLargePdfFile(fileSize);
-  const validationError = !planResult.ok ? mapResizeError(planResult.error, marginUnit, ui, lang) : '';
+  const validationError = !planResult.ok ? mapResizeError(planResult.error, marginUnit, ui) : '';
 
   const safeSelectedIndex = planResult.ok
     ? Math.min(Math.max(0, selectedPageIndex), planResult.value.pages.length - 1)
@@ -566,7 +557,7 @@ export default function App({ lang, ui, common }: AppProps) {
       setPdfBytes(null);
       setPages([]);
       setSelectedPageIndex(0);
-      setPdfError(mapPdfError(err, marginUnit, ui, lang));
+      setPdfError(mapPdfError(err, marginUnit, ui));
     } finally {
       setLoadingPdf(false);
     }
@@ -589,7 +580,7 @@ export default function App({ lang, ui, common }: AppProps) {
         }),
       );
     } catch (err) {
-      setPdfError(mapPdfError(err, marginUnit, ui, lang));
+      setPdfError(mapPdfError(err, marginUnit, ui));
     } finally {
       setCreatingSample(false);
     }
@@ -658,7 +649,7 @@ export default function App({ lang, ui, common }: AppProps) {
         }),
       );
     } catch (err) {
-      setPdfError(mapPdfError(err, marginUnit, ui, lang));
+      setPdfError(mapPdfError(err, marginUnit, ui));
     } finally {
       setSaving(false);
     }

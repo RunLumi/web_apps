@@ -8,6 +8,11 @@ export const MAX_CUSTOM_PT = 14400; // PDF max user unit (200 in)
 export const MIN_DRAWABLE_PT = 10;
 export const EPS = 0.01;
 
+/** Formats a size or margin the way the inputs read it back: a dot decimal in every locale. */
+export function formatInputNumber(value: number, fractionDigits = 1): string {
+  return String(Number(value.toFixed(fractionDigits)));
+}
+
 export const UNIT_IDS = ['mm', 'in', 'pt'] as const;
 export type SizeUnit = (typeof UNIT_IDS)[number];
 
@@ -222,6 +227,10 @@ export function classifyOrientation(width: number, height: number): 'portrait' |
   return width > height ? 'landscape' : 'portrait';
 }
 
+function clampToCustomRange(pt: number): number {
+  return Math.min(MAX_CUSTOM_PT, Math.max(MIN_CUSTOM_PT, pt));
+}
+
 export function resolveBaseTargetSize(options: Pick<
   ResizeOptions,
   'preset' | 'customWidth' | 'customHeight' | 'customUnit'
@@ -261,11 +270,12 @@ export function resolveBaseTargetSize(options: Pick<
   const widthPt = toPoints(options.customWidth, options.customUnit);
   const heightPt = toPoints(options.customHeight, options.customUnit);
 
+  // Tolerate float noise at the limits: 5080 mm * (72 / 25.4) is 14400.000000000002 (200 in).
   if (
-    widthPt < MIN_CUSTOM_PT ||
-    widthPt > MAX_CUSTOM_PT ||
-    heightPt < MIN_CUSTOM_PT ||
-    heightPt > MAX_CUSTOM_PT
+    widthPt < MIN_CUSTOM_PT - EPS ||
+    widthPt > MAX_CUSTOM_PT + EPS ||
+    heightPt < MIN_CUSTOM_PT - EPS ||
+    heightPt > MAX_CUSTOM_PT + EPS
   ) {
     return {
       ok: false,
@@ -279,7 +289,10 @@ export function resolveBaseTargetSize(options: Pick<
 
   return {
     ok: true,
-    value: { width: widthPt, height: heightPt },
+    value: {
+      width: clampToCustomRange(widthPt),
+      height: clampToCustomRange(heightPt),
+    },
   };
 }
 

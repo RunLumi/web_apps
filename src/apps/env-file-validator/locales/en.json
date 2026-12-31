@@ -7,7 +7,7 @@
   "steps": [
     "Paste your .env content, click Load sample to inspect a harmless demo file, or open a local .env file directly in your browser.",
     "Review the line-by-line validation table for syntax errors, duplicate keys, non-standard names, empty values, unquoted special characters, and possible secret flags.",
-    "Switch between output tabs to copy or download a masked .env.example, sorted JSON, Docker Compose YAML, shell export script, or a diff against your .env.example template."
+    "Switch between output tabs to copy or download a masked .env.example, sorted JSON, Docker Compose YAML or a shell export script, or compare your .env with the .env.example template."
   ],
   "example": "Validating the built-in 19-line sample .env parses 13 keys (12 unique keys, because PORT appears on lines 3 and 15) and flags 1 syntax error (missing = on line 19) plus 9 warnings: 4 possible secret heuristics (API_KEY, JWT_SECRET, DATABASE_URL, PRIVATE_KEY), 1 lowercase key name (debug_mode on line 14), 1 duplicate key (PORT), 1 empty value (EMPTY_WEBHOOK on line 16), and 2 unquoted space/special character issues (BAD_UNQUOTED on line 17 and COLOR on line 18). Comparing it against the 9-key sample .env.example reports 1 missing key (SMTP_HOST), 1 empty key (EMPTY_WEBHOOK), 4 extra keys (BAD_UNQUOTED, COLOR, PRIVATE_KEY, debug_mode), and 7 matched keys.",
   "faqs": [

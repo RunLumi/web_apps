@@ -7,7 +7,7 @@
   "steps": [
     ".envの内容を貼り付けるか、「サンプルを表示」で無害なデモファイルを確認するか、手元の.envファイルをブラウザで直接開きます。",
     "行ごとの検証結果の表で、構文エラー、キーの重複、標準外の名前、空の値、引用符のない特殊文字、機密情報の可能性を確認します。",
-    "出力タブを切り替えて、値をマスクした.env.example、並べ替えたJSON、Docker ComposeのYAML、シェルのexportスクリプトをコピーまたはダウンロードするか、.env.exampleテンプレートとの差分を確認します。"
+    "出力タブを切り替えて、値をマスクした.env.example、並べ替えたJSON、Docker ComposeのYAML、シェルのexportスクリプトをコピーまたはダウンロードするか、.env.exampleテンプレートと比較します。"
   ],
   "example": "内蔵の19行のサンプル.envを検証すると、13個のキーが解析され(PORTが3行目と15行目にあるため一意のキーは12個)、構文エラー1件(19行目に=がない)と警告9件が出ます。内訳は、機密情報の可能性4件(API_KEY、JWT_SECRET、DATABASE_URL、PRIVATE_KEY)、小文字のキー名1件(14行目のdebug_mode)、重複キー1件(PORT)、空の値1件(16行目のEMPTY_WEBHOOK)、引用符のないスペースや特殊文字2件(17行目のBAD_UNQUOTEDと18行目のCOLOR)です。9個のキーを持つサンプル.env.exampleと比較すると、不足キー1件(SMTP_HOST)、空のキー1件(EMPTY_WEBHOOK)、余分なキー4件(BAD_UNQUOTED、COLOR、PRIVATE_KEY、debug_mode)、一致キー7件になります。",
   "faqs": [

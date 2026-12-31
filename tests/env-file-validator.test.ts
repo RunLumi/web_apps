@@ -326,3 +326,26 @@ test('a final newline does not count toward the line limit', () => {
   assert.equal(parseEnv(`${lines}\r\n`).ok, true);
   assert.equal(parseEnv(`${lines}\n\n`).ok, false);
 });
+
+test('an unclosed quote reports the last real line, not the slot after a final newline', () => {
+  const single = parseEnv('A="x\n');
+  if (!single.ok) assert.fail(single.error);
+  const singleIssue = single.issues.find((i) => i.code === 'unclosedQuote');
+  assert.equal(singleIssue?.line, 1);
+  assert.equal(singleIssue?.endLine, 1);
+
+  const multi = parseEnv('A="x\nB=2\n');
+  if (!multi.ok) assert.fail(multi.error);
+  const multiIssue = multi.issues.find((i) => i.code === 'unclosedQuote');
+  assert.equal(multiIssue?.endLine, 2);
+});
+
+test('Docker Compose output escapes control characters so the YAML stays valid', () => {
+  const res = parseEnv('TITLE="ready\u001b[0m\u000bdone"');
+  if (!res.ok) assert.fail(res.error);
+
+  const compose = generateDockerComposeOutput(res.uniqueEntries, true);
+  assert.equal(compose, 'environment:\n  TITLE: "ready\\x1B[0m\\x0Bdone"');
+  assert.equal(compose.includes('\u001b'), false);
+  assert.equal(compose.includes('\u000b'), false);
+});

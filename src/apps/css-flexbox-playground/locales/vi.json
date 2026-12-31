@@ -2,7 +2,7 @@
   "name": "Sân chơi CSS Flexbox",
   "title": "Sân chơi CSS Flexbox tương tác và tạo mã tự động",
   "summary": "Thử nghiệm trực quan trục chính, khoảng cách, xuống dòng và kích thước phần tử Flexbox rồi xuất mã CSS, HTML hoặc Tailwind.",
-  "description": "Khám phá trực tiếp các thuộc tính container và item của CSS Flexbox trên vùng xem trước có mũi tên chỉ hướng trục chính và trục phụ. Chọn nhanh mẫu bố cục, tùy chỉnh tối đa 12 phần tử và sao chép hoặc tải mã CSS, HTML, Tailwind.",
+  "description": "Dựng bố cục Flexbox với đường hướng dẫn trục chính và trục phụ trên khung xem trước, rồi sao chép mã CSS, HTML hoặc lớp Tailwind, hoặc tải tệp CSS và HTML.",
   "keywords": "css flexbox san choi tao ma bo cuc flex-direction justify-content align-items gap tailwind tuong tac",
   "steps": [
     "Chọn một mẫu bố cục có sẵn như Thanh điều hướng, Cột chân trang dính hay Các cột bằng nhau, hoặc tự chỉnh hướng, xuống dòng, căn chỉnh, khoảng cách, chiều cao và vùng đệm của khung chứa.",
@@ -17,11 +17,11 @@
     },
     {
       "q": "Vì sao flex: 1 1 0px chia cột đều tuyệt đối còn flex: 1 1 auto có thể lệch?",
-      "a": "Khi flex-basis là 0px, Flexbox bỏ qua kích thước nội dung gốc và chia toàn bộ không gian khả dụng thuần theo tỷ lệ flex-grow. Với giá trị auto, Flexbox tính từ độ rộng nội dung trước rồi mới chia phần dư nên mục có chữ dài sẽ rộng hơn."
+      "a": "Khi flex-basis là 0px, mỗi mục bắt đầu từ 0 và Flexbox chia phần không gian còn lại sau khoảng cách và vùng đệm theo tỷ lệ flex-grow. Mặc định, mục không thể co nhỏ hơn độ rộng nội dung tối thiểu (min-width: auto), nên một từ dài không ngắt được vẫn có thể làm mục rộng hơn. Với giá trị auto, Flexbox tính từ độ rộng nội dung trước rồi mới chia phần dư nên mục có chữ dài sẽ rộng hơn."
     },
     {
       "q": "Khi nào nên bật chế độ xuất CSS đầy đủ thay vì CSS gọn?",
-      "a": "CSS gọn lược bỏ các giá trị mặc định của trình duyệt như flex-direction: row hay flex-wrap: nowrap để mã sạch và dễ bảo trì. Chế độ đầy đủ hữu ích khi bạn cần ghi đè quy tắc kế thừa hoặc muốn quan sát rõ mọi thuộc tính đang hoạt động."
+      "a": "CSS gọn lược bỏ các giá trị mặc định của trình duyệt như flex-direction: row hay flex-wrap: nowrap để mã sạch và dễ bảo trì. Chế độ đầy đủ hữu ích khi bạn cần ghi đè quy tắc từ các tệp CSS khác hoặc muốn quan sát rõ mọi thuộc tính đang hoạt động."
     }
   ],
   "ui": {
@@ -95,7 +95,7 @@
     "errPaddingOutOfRange": "Vùng đệm khung chứa phải nằm trong khoảng 0 đến 64 px.",
     "errItemCountOutOfRange": "Bố cục phải có từ 1 đến 12 phần tử con.",
     "errInvalidItem": "Một hoặc nhiều thuộc tính của phần tử con không hợp lệ.",
-    "errOrderOutOfRange": "order phải nằm trong khoảng -10 đến 10.",
+    "errOrderOutOfRange": "order phải là số nguyên trong khoảng -10 đến 10.",
     "errGrowOutOfRange": "flex-grow phải nằm trong khoảng 0 đến 10.",
     "errShrinkOutOfRange": "flex-shrink phải nằm trong khoảng 0 đến 10.",
     "errInvalidBasis": "flex-basis phải là auto, 0–600px hoặc 0–100%.",
