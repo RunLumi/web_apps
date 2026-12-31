@@ -792,7 +792,8 @@ function FeedCardPreview({
     display: horizontal ? 'flex' : 'block',
     gap: horizontal ? '10px' : undefined,
     alignItems: horizontal ? 'flex-start' : undefined,
-    minWidth: 0,
+    // The sidebar card scrolls inside its own wrapper instead of squeezing its text to nothing.
+    minWidth: horizontal ? '280px' : 0,
   };
 
   return (
@@ -2227,7 +2228,7 @@ export default function App({ lang, ui }: AppProps) {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
               gap: '16px',
               background: YOUTUBE_THEMES[theme].surfaceElevated,
               padding: '16px',
@@ -2293,7 +2294,7 @@ export default function App({ lang, ui }: AppProps) {
               borderRadius: '14px',
               border: `1px solid ${YOUTUBE_THEMES[theme].border}`,
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
               gap: '20px',
               alignItems: 'start',
             }}

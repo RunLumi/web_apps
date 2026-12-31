@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { PDFDocument } from 'pdf-lib';
 import sharp from 'sharp';
 
 const root = '/webapps';
@@ -33,25 +34,34 @@ test('pour-over announces the step label with its pour target', async ({ page })
   await expect(page.getByText('Pour 2 / 4')).toHaveAttribute('aria-live', 'polite');
 });
 
-// Malay copy is longer than English in places, so the Malay pages are measured too.
-const narrowSlugs = [
-  'image-compressor',
-  'json-to-csv',
-  'focus-timer',
-  'pour-over-coffee',
-  'subtitle-shifter',
+// Each tool is measured in English and in a locale whose copy is longer than English in places.
+// The Vietnamese group has no Malay translation.
+const narrowPages = [
+  ...['image-compressor', 'json-to-csv', 'focus-timer', 'pour-over-coffee', 'subtitle-shifter'].flatMap(
+    (slug) => [slug, `ms/${slug}`],
+  ),
+  ...[
+    'image-to-coloring-page',
+    'cover-letter-pdf-exporter',
+    'dna-rna-codon-translator',
+    'youtube-thumbnail-safe-zone',
+  ].flatMap((slug) => [slug, `vi/${slug}`]),
 ];
-for (const width of [320, 375]) {
-  for (const prefix of ['', 'ms/']) {
-    for (const slug of narrowSlugs) {
-      test(`${prefix || 'en/'}${slug} has no sideways scrolling at ${width} px`, async ({ page }) => {
-        await page.setViewportSize({ width, height: 800 });
-        await open(page, `/${prefix}${slug}`);
-        const overflow = await page.evaluate(
-          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        );
-        expect(overflow).toBeLessThanOrEqual(0);
-      });
-    }
+for (const width of [320, 375, 768, 1440]) {
+  for (const path of narrowPages) {
+    test(`${path} has no sideways scrolling at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page, `/${path}`);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
   }
 }
+
+test('cover letter prints on a single page', async ({ page }) => {
+  await open(page, '/cover-letter-pdf-exporter');
+  const printed = await PDFDocument.load(await page.pdf({ format: 'Letter' }));
+  expect(printed.getPageCount()).toBe(1);
+});
