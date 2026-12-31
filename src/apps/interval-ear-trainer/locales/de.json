@@ -9,7 +9,7 @@
     "Klicke auf „Intervall abspielen“, um die zwei Töne ohne Knackser zu hören, und wähle das passende Intervall. Liedhinweise kannst du jederzeit als Eselsbrücke einblenden.",
     "Verfolge Punktestand, Trefferquote und Serien in der Tabelle je Intervall, oder wechsle zur Referenzklaviatur, um Intervalle direkt nebeneinander anzuhören und zu vergleichen."
   ],
-  "example": "Von C4 (MIDI 60, 261,63 Hz) aufwärts zu G4 (MIDI 67, 392,00 Hz) sind es 7 Halbtöne: eine reine Quinte (P5) mit einem gleichstufigen Frequenzverhältnis von 1,4983 (fast rein 3:2). Beantwortest du in einer Runde mit 4 Fragen P5 richtig, m6 falsch sowie M3 und P8 richtig, zeigt die Statistik Punktestand 3 / 4, Trefferquote 75%, Aktuelle Serie 2 und Beste Serie 2.",
+  "example": "Von C4 (MIDI 60, 261,6 Hz) aufwärts zu G4 (MIDI 67, 392,0 Hz) sind es 7 Halbtöne: eine reine Quinte (P5) mit einem gleichstufigen Frequenzverhältnis von 1,4983 (fast rein 3:2). Beantwortest du in einer Runde mit 4 Fragen P5 richtig, m6 falsch sowie M3 und P8 richtig, zeigt die Statistik Punktestand 3 / 4, Trefferquote 75%, Aktuelle Serie 2 und Beste Serie 2.",
   "faqs": [
     {
       "q": "Mit welchen Intervallen fängt man beim Gehörtraining am besten an?",

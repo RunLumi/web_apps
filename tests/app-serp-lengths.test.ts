@@ -93,6 +93,9 @@ const APPS = [
   'circle-pfp-cropper',
   'youtube-timestamp-validator',
   'interval-ear-trainer',
+  'csv-to-json-sql',
+  'regex-find-replace',
+  'word-frequency-analyzer',
 ] as const;
 
 for (const slug of APPS) {

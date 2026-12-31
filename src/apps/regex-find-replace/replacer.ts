@@ -44,6 +44,7 @@ export type RuleErrorCode =
   | 'sourceTooLong'
   | 'tooManyRules'
   | 'patternTooLong'
+  | 'outputTooLong'
   | 'invalidRegex';
 
 export type ReplaceWarning = 'matchLimitReached' | 'zeroLengthAdjusted';
@@ -102,6 +103,7 @@ export const MAX_SOURCE_LENGTH = 500_000;
 export const MAX_PATTERN_LENGTH = 10_000;
 export const MAX_RULES = 20;
 export const DEFAULT_MAX_MATCHES = 10_000;
+export const MAX_OUTPUT_LENGTH = 5_000_000;
 
 export const DEFAULT_FLAGS: RegexFlags = {
   g: true,
@@ -115,7 +117,7 @@ export const DEFAULT_SAMPLE = `Ada Lovelace  <ada@example.com>
 Alan Turing   <alan@example.org>
 Grace Hopper  <grace@example.net>
 
-Visit https://runlumi.app for offline tools.`;
+Visit https://runlumi.app for more tools.`;
 
 export const DEFAULT_RULE: ReplaceRule = {
   id: 'rule-1',
@@ -292,13 +294,15 @@ export function applyRegexReplacementTemplate(
   match: RegExpExecArray,
   input: string,
   template: string,
+  maxLength: number = MAX_OUTPUT_LENGTH,
 ): string {
   let out = '';
   const matchText = match[0];
   const matchStart = match.index;
   const matchEnd = matchStart + matchText.length;
 
-  for (let i = 0; i < template.length; i += 1) {
+  // Stops once past maxLength: repeated $` or $' tokens can outgrow the largest JavaScript string.
+  for (let i = 0; i < template.length && out.length <= maxLength; i += 1) {
     const ch = template[i];
     if (ch !== '$' || i + 1 >= template.length) {
       out += ch;
@@ -493,6 +497,7 @@ function runSingleRule(
   let cursor = 0;
   let zeroLengthCount = 0;
   let truncated = false;
+  let outputLength = 0;
 
   regex.lastIndex = 0;
 
@@ -513,6 +518,11 @@ function runSingleRule(
       rule.mode === 'plain'
         ? template
         : applyRegexReplacementTemplate(execResult, input, template);
+
+    outputLength += start - cursor + replacementText.length;
+    if (outputLength > MAX_OUTPUT_LENGTH) {
+      return { ok: false, error: 'outputTooLong', ruleIndex };
+    }
 
     const { line, column } = getLineCol(lineStarts, start);
 
@@ -543,6 +553,9 @@ function runSingleRule(
     }
   }
 
+  if (outputLength + input.length - cursor > MAX_OUTPUT_LENGTH) {
+    return { ok: false, error: 'outputTooLong', ruleIndex };
+  }
   parts.push(input.slice(cursor));
 
   return {
@@ -588,23 +601,8 @@ export function runReplaceRules(
 
     activeRules += 1;
     const remaining = Math.max(0, limit - allMatches.length);
-    if (remaining === 0) {
-      // Validate remaining active rules for syntax errors even if budget reached
-      const validation = compileRuleRegex(rule);
-      if (!validation.ok) {
-        return {
-          ok: false,
-          error: validation.error,
-          ruleIndex: ruleNumber,
-          detail: validation.detail,
-        };
-      }
-      perRuleMatches.push(0);
-      truncated = true;
-      warningSet.add('matchLimitReached');
-      continue;
-    }
-
+    // With no budget left the rule still runs: it validates the pattern and reports
+    // the limit only if there was a match to skip.
     const res = runSingleRule(current, rule, ruleNumber, remaining, allMatches.length + 1);
     if (!res.ok) {
       return res;

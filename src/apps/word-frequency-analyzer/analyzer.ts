@@ -71,9 +71,13 @@ export const TOP_N_OPTIONS: readonly number[] = [25, 50, 100, 0];
 export const DEFAULT_SAMPLE_TEXT =
   'Search engine optimization starts with clear, helpful content. Strong content marketing builds trust when readers find practical answers to search queries. To improve search engine visibility, focus on topic depth, readable structure, and natural keyword placement rather than keyword stuffing. Consistent content marketing turns casual visitors into loyal readers, and clear keyword research guides every content strategy.';
 
-const WORD_REGEX = /\p{L}[\p{L}\p{N}'’-]*/gu;
+// Combining marks (\p{M}) are part of a word. A run may start with a digit ("3rd") but needs a letter.
+// "." or "," between two digits stays inside, so "3.5mm" is not counted as "5mm".
+const WORD_REGEX = /[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}'’-]|(?<=\p{N})[.,](?=\p{N}))*/gu;
+const LETTER_REGEX = /\p{L}/u;
 const EDGE_PUNCT_REGEX = /^['’-]+|['’-]+$/gu;
-const VI_SPECIFIC_REGEX = /[ăâđêôơư]/iu;
+// Not â, ê or ô: French and Portuguese use them too.
+const VI_SPECIFIC_REGEX = /[ăđơư\u1EA0-\u1EF9]/iu;
 const CUSTOM_SPLIT_REGEX = /[\s,;\n\r]+/u;
 
 export const EN_STOP_WORDS: ReadonlySet<string> = new Set([
@@ -356,7 +360,7 @@ export function tokenizeWords(text: string): string[] {
   const tokens: string[] = [];
   for (const raw of matches) {
     const cleaned = raw.replace(EDGE_PUNCT_REGEX, '');
-    if (cleaned.length > 0) {
+    if (LETTER_REGEX.test(cleaned)) {
       tokens.push(cleaned);
     }
   }

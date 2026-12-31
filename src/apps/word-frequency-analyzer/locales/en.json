@@ -1,8 +1,8 @@
 {
   "name": "Word Frequency & N-Gram Density Analyzer",
-  "title": "Word frequency counter and 1–4 n-gram SEO keyword density analyzer",
-  "summary": "Measure Unicode word frequency, 1- to 4-word phrases, lexical diversity, and SEO keyword density offline with EN/VI stop words and CSV/JSON export.",
-  "description": "Inspect Unicode-aware word counts, bigrams, trigrams, and 4-grams directly in your browser with English and Vietnamese stop-word filtering, custom exclusions, sortable density bars, and instant CSV or JSON exports.",
+  "title": "Word frequency counter and SEO keyword density, 1–4 n-grams",
+  "summary": "Measure Unicode word frequency, 1- to 4-word phrases, lexical diversity, and SEO keyword density in your browser with EN/VI stop words and CSV/JSON export.",
+  "description": "Count words and 2–4 word phrases, check keyword density, filter English, Vietnamese or custom stop words, sort the table and export CSV or JSON.",
   "keywords": "word frequency analyzer ngram extractor bigram trigram keyword density calculator lexical diversity ttr seo phrase counter stop words",
   "steps": [
     "Paste or type text up to 500,000 characters, or click Load sample to inspect word and phrase frequencies right away.",
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "What is the difference between SEO density and share of n-grams?",
-      "a": "SEO density uses (count × n / total words) × 100, measuring what percentage of the document's words are covered by occurrences of that n-word phrase. Share of n-grams uses (count / total n-gram windows) × 100, where total windows equal total words − n + 1. For single words (1-grams), both formulas match; for overlapping repeated phrases like \"a a a\", SEO density can exceed 100%."
+      "a": "SEO density uses (count × n / total words) × 100, measuring what percentage of the document's words are covered by occurrences of that n-word phrase. Share of n-grams uses (count / total n-gram windows) × 100, where total windows equal total words − n + 1. For single words (1-grams), both formulas match; for overlapping repeated phrases like \"ha ha ha\", SEO density can exceed 100%."
     },
     {
       "q": "How are stop words handled for multi-word phrases (2-grams to 4-grams)?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Does the analyzer support Vietnamese and other Unicode scripts accurately?",
-      "a": "Yes. Input text is normalized to NFC and tokenized with a Unicode letter pattern so accented Vietnamese, European diacritics, Cyrillic, Greek, and apostrophe or hyphenated terms stay intact without splitting inside words. Everything runs locally in your browser with no data uploaded."
+      "a": "Yes. Input text is normalized to NFC and tokenized with a Unicode letter pattern so accented Vietnamese, European diacritics, Cyrillic, Greek, and apostrophe or hyphenated terms stay intact without splitting inside words. Scripts without spaces between words, such as Chinese or Japanese, are not split into words. This tool does not send or store your text."
     }
   ],
   "ui": {

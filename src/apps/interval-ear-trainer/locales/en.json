@@ -9,7 +9,7 @@
     "Press Play Interval to hear the two notes synthesized locally with click-free envelopes, then select the matching interval—enable song hints whenever you want classic mnemonic cues.",
     "Track your score, accuracy, and streaks across the session breakdown table, or switch to the Reference Keyboard tab to audition and compare any interval side by side."
   ],
-  "example": "From C4 (MIDI 60, 261.63 Hz) ascending to G4 (MIDI 67, 392.00 Hz) spans 7 semitones—a Perfect 5th (P5) with an equal-temperament frequency ratio of 1.4983 (nearly pure 3:2). In a 4-question drill where you answer P5 correctly, miss m6, and answer M3 and P8 correctly, your stats show Score 3 / 4, Accuracy 75%, Current Streak 2, and Best Streak 2.",
+  "example": "From C4 (MIDI 60, 261.6 Hz) ascending to G4 (MIDI 67, 392.0 Hz) spans 7 semitones—a Perfect 5th (P5) with an equal-temperament frequency ratio of 1.4983 (nearly pure 3:2). In a 4-question drill where you answer P5 correctly, miss m6, and answer M3 and P8 correctly, your stats show Score 3 / 4, Accuracy 75%, Current Streak 2, and Best Streak 2.",
   "faqs": [
     {
       "q": "Which intervals are best to start with for ear training?",

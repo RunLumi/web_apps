@@ -9,7 +9,7 @@
     "Nhấn Phát quãng để nghe hai nốt nhạc được tổng hợp cục bộ êm tai, rồi chọn tên quãng tương ứng — bật gợi ý bài hát bất kỳ lúc nào để nhớ giai điệu quen thuộc.",
     "Theo dõi điểm số, độ chính xác, chuỗi đúng và bảng thống kê từng quãng, hoặc chuyển sang thẻ Bàn phím mẫu để nghe và so sánh trực tiếp mọi quãng."
   ],
-  "example": "Từ nốt C4 (MIDI 60, 261,63 Hz) đi lên nốt G4 (MIDI 67, 392,00 Hz) cách nhau 7 nửa cung — là Quãng 5 đúng (P5) với tỉ số tần số bình quân luật 1,4983 (gần sát 3:2). Trong phiên tập 4 câu gồm trả lời đúng P5, sai m6, rồi đúng M3 và P8, bảng thống kê hiển thị Điểm 3 / 4, Chính xác 75%, Chuỗi hiện tại 2 và Kỷ lục 2.",
+  "example": "Từ nốt C4 (MIDI 60, 261,6 Hz) đi lên nốt G4 (MIDI 67, 392,0 Hz) cách nhau 7 nửa cung — là Quãng 5 đúng (P5) với tỉ số tần số bình quân luật 1,4983 (gần sát 3:2). Trong phiên tập 4 câu gồm trả lời đúng P5, sai m6, rồi đúng M3 và P8, bảng thống kê hiển thị Điểm 3 / 4, Chính xác 75%, Chuỗi hiện tại 2 và Kỷ lục 2.",
   "faqs": [
     {
       "q": "Nên bắt đầu luyện nghe từ những quãng nhạc nào trước?",

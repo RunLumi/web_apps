@@ -245,3 +245,26 @@ describe('validation errors and exports', () => {
     assert.equal(parsed.items[0]!.sharePct, 50);
   });
 });
+
+describe('tokenizer marks, digit-led words and Vietnamese detection', () => {
+  it('keeps combining marks inside words and digit-led words whole', () => {
+    assert.deepEqual(tokenizeWords('हिन्दी भाषा'), ['हिन्दी', 'भाषा']);
+    assert.deepEqual(tokenizeWords('the 3rd 4K video'), ['the', '3rd', '4K', 'video']);
+  });
+
+  it('still ignores runs without a letter at the boundary', () => {
+    assert.deepEqual(tokenizeWords('2026 3.5 1,000 10-20 5 x 7a'), ['x', '7a']);
+    assert.deepEqual(tokenizeWords('\u0301 123'), []);
+  });
+
+  it('keeps decimal and grouped numbers attached to their letters', () => {
+    assert.deepEqual(tokenizeWords('3.5mm 1,000th v2.0'), ['3.5mm', '1,000th', 'v2.0']);
+    assert.deepEqual(tokenizeWords('2. a,b end.3 4,x'), ['a', 'b', 'end', 'x']);
+  });
+
+  it('does not take French circumflexes for Vietnamese', () => {
+    assert.equal(detectStopWordLanguage(tokenizeWords('Être prêt, bientôt.')), 'en');
+    assert.equal(detectStopWordLanguage(tokenizeWords('Đà Nẵng')), 'vi');
+    assert.equal(detectStopWordLanguage(tokenizeWords('Hà Nội')), 'vi');
+  });
+});

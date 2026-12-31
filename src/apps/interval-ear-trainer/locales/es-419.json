@@ -9,7 +9,7 @@
     "Presiona «Reproducir intervalo» para oír las dos notas, generadas con una envolvente suave y sin clics, y elige el intervalo que corresponda. Activa las pistas de canciones cuando quieras apoyarte en melodías conocidas.",
     "Sigue tu puntuación, precisión y rachas en la tabla por intervalo, o pasa a la pestaña «Teclado de referencia» para escuchar y comparar cualquier intervalo."
   ],
-  "example": "De C4 (do, MIDI 60, 261.63 Hz) en sentido ascendente a G4 (sol, MIDI 67, 392.00 Hz) hay 7 semitonos: una quinta justa (P5), con una relación de frecuencias de 1.4983 en temperamento igual (casi la proporción pura 3:2). En una ronda de 4 preguntas en la que aciertas P5, fallas m6 y aciertas M3 y P8, verás Puntuación 3 / 4, Precisión 75%, Racha actual 2 y Mejor racha 2.",
+  "example": "De C4 (do, MIDI 60, 261.6 Hz) en sentido ascendente a G4 (sol, MIDI 67, 392.0 Hz) hay 7 semitonos: una quinta justa (P5), con una relación de frecuencias de 1.4983 en temperamento igual (casi la proporción pura 3:2). En una ronda de 4 preguntas en la que aciertas P5, fallas m6 y aciertas M3 y P8, verás Puntuación 3 / 4, Precisión 75%, Racha actual 2 y Mejor racha 2.",
   "faqs": [
     {
       "q": "¿Con qué intervalos conviene empezar el entrenamiento auditivo?",

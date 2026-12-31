@@ -33,6 +33,7 @@ import {
   detectPreset,
   generateQuestion,
   getAccuracyPct,
+  getIntervalButtonLabel,
   getIntervalDef,
   getPresetIntervals,
   getRootNoteOptions,
@@ -623,7 +624,7 @@ export default function App({ lang, ui, common }: AppProps) {
                         type="button"
                         className="btn"
                         aria-pressed={isActive}
-                        aria-label={`${code} ${getIntervalName(code, ui)}`}
+                        aria-label={getIntervalButtonLabel(code, ui)}
                         onClick={() => handleToggleInterval(code)}
                         style={{
                           padding: '0.35rem 0.65rem',
@@ -1230,6 +1231,7 @@ export default function App({ lang, ui, common }: AppProps) {
                   type="button"
                   className={sandboxInterval === code ? 'btn primary' : 'btn'}
                   aria-pressed={sandboxInterval === code}
+                  aria-label={getIntervalButtonLabel(code, ui)}
                   onClick={() => handleSandboxSelectInterval(code)}
                 >
                   <span dir="ltr">{code}</span>

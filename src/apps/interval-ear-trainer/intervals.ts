@@ -183,6 +183,12 @@ export function getIntervalDef(code: IntervalCode): IntervalDef {
   return def;
 }
 
+/** Accessible button name. The code alone is not enough: "m3" and "M3" sound the same when read aloud. */
+export function getIntervalButtonLabel(code: IntervalCode, ui: Record<string, string>): string {
+  const name = ui[`name_${code}`];
+  return name ? `${code} ${name}` : code;
+}
+
 export function getPresetIntervals(preset: Exclude<DifficultyPreset, 'custom'>): IntervalCode[] {
   return [...PRESET_INTERVALS[preset]];
 }
@@ -448,7 +454,10 @@ export function getAccuracyPct(correct: number, total: number): number {
     return 0;
   }
   const bounded = Math.max(0, Math.min(total, correct));
-  return Math.round((bounded / total) * 100);
+  const pct = Math.round((bounded / total) * 100);
+  // Rounding must not show a perfect or an empty score when the session had both hits and misses.
+  if (bounded > 0 && bounded < total) return Math.min(99, Math.max(1, pct));
+  return pct;
 }
 
 export function computeMelodicGapSec(durationSec: number): number {

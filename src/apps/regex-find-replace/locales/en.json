@@ -1,8 +1,8 @@
 {
   "name": "Find & Replace Text with Regex",
-  "title": "Find and replace text with regex patterns and rule chains online",
+  "title": "Find and replace text with regex and rule chains online",
   "summary": "Bulk find and replace plain text or regular expressions with flags, escape sequences, multi-step rules, live match highlighting, and match location tables.",
-  "description": "Search and replace text offline using plain-text or JavaScript regular expressions (g, i, m, s, u). Chain sequential rules, expand \\n and \\t escapes, preview highlighted matches, inspect line:col tables, and copy or download the result.",
+  "description": "Find and replace with plain text or JavaScript regex (g, i, m, s, u). Chain rules, preview highlighted matches, then copy or download the result.",
   "keywords": "find and replace regex online text replacer bulk edit regular expression replace capture groups multiline",
   "steps": [
     "Paste your source text into the input box (up to 500,000 characters), or pick one of the quick preset patterns.",
@@ -17,7 +17,7 @@
     },
     {
       "q": "What happens when a regex matches empty strings like ^ or x*?",
-      "a": "Zero-length matches can easily cause infinite loops in naive replacement loops. This tool safely advances the scan position by one character (or one full Unicode code point when the u flag is active), shows a warning note, and caps total matches at 10,000 per run so your browser tab stays responsive."
+      "a": "Zero-length matches can easily cause infinite loops in naive replacement loops. This tool safely advances the scan position by one character (or one full Unicode code point when the u flag is active), shows a warning note, and caps total matches at 10,000 per run."
     },
     {
       "q": "How do multi-step rule chains process my text?",
@@ -92,6 +92,7 @@
     "errorSourceTooLong": "Source text exceeds the {limit}-character limit. Shorten the input and try again.",
     "errorTooManyRules": "Too many rules. Keep at most {limit} rules in one chain.",
     "errorPatternTooLong": "Rule #{rule}: pattern exceeds the {limit}-character limit.",
+    "errorOutputTooLong": "Rule #{rule}: the result would exceed the {limit}-character output limit. Use a shorter replacement or match less text.",
     "errorInvalidRegex": "Rule #{rule}: invalid regular expression — {detail}",
     "ruleLimitHint": "Maximum of {limit} rules reached.",
     "ruleMatchesBadge": "{count} matches"
