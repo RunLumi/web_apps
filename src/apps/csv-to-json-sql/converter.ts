@@ -729,6 +729,13 @@ export function convertCsv(rawInput: string, options: ConvertOptions): ConvertRe
     }
 
     const effectiveType: InferredType = colType === 'null' ? 'string' : colType;
+    // A mixed column is written as its source text, so size it from that text.
+    if (effectiveType === 'string') {
+      for (let r = 0; r < typedRows.length; r++) {
+        if (typedRows[r][colIdx] === null) continue;
+        maxStringLength = Math.max(maxStringLength, normalizedRawRows[r][colIdx].length);
+      }
+    }
     const cleaned = sanitizeColumnIdentifier(name, `col_${colIdx + 1}`);
     const sqlName = makeUniqueName(cleaned, usedSqlNames, foldSqlName);
     if (sqlName !== name) sanitizedColumns = true;
@@ -765,9 +772,15 @@ export function convertCsv(rawInput: string, options: ConvertOptions): ConvertRe
     if (rawTable.length === 0 || safeTable.length === 0) {
       return { ok: false, error: 'invalid-table-name' };
     }
+    // In a text column, write the source text: the inferred value would turn 1.10 into 1.1.
+    const sqlRows = typedRows.map((row, r) =>
+      row.map((value, c) =>
+        value !== null && schema[c].type === 'string' ? normalizedRawRows[r][c] : value,
+      ),
+    );
     output = buildSqlOutput(
       schema,
-      typedRows,
+      sqlRows,
       safeTable,
       options.sqlDialect,
       options.batchSize,

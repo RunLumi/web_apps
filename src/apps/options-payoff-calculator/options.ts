@@ -843,7 +843,13 @@ export function buildChartGeometry(
     const y1 = mapY(b.pnl).toFixed(2);
     const zy = zeroY.toFixed(2);
 
-    if (maxSeg > eps && minSeg >= -eps) {
+    if (maxSeg > eps && minSeg < -eps) {
+      // A breakeven rounded to 4 decimals can miss zero, so split a crossing segment at zero.
+      const zeroPrice = a.price + (a.pnl / (a.pnl - b.pnl)) * (b.price - a.price);
+      const xz = mapX(zeroPrice).toFixed(2);
+      (a.pnl > 0 ? profitAreaPaths : lossAreaPaths).push(`M${x0},${zy} L${x0},${y0} L${xz},${zy} Z`);
+      (b.pnl > 0 ? profitAreaPaths : lossAreaPaths).push(`M${xz},${zy} L${x1},${y1} L${x1},${zy} Z`);
+    } else if (maxSeg > eps && minSeg >= -eps) {
       profitAreaPaths.push(`M${x0},${zy} L${x0},${y0} L${x1},${y1} L${x1},${zy} Z`);
     } else if (minSeg < -eps && maxSeg <= eps) {
       lossAreaPaths.push(`M${x0},${zy} L${x0},${y0} L${x1},${y1} L${x1},${zy} Z`);
@@ -1000,7 +1006,7 @@ export function buildPayoffSummaryText(
     `${labels.breakevenLabel}: ${beText}`,
     `${labels.currentPnlLabel}: ${formatMoney(report.currentPnl)}`,
     ...(report.riskRewardRatio !== null
-      ? [`${labels.riskRewardLabel}: ${report.riskRewardRatio.toFixed(2)} : 1`]
+      ? [`${labels.riskRewardLabel}: ${formatPrice(report.riskRewardRatio)} : 1`]
       : []),
     '',
     labels.disclaimer,

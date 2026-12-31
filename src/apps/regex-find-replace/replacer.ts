@@ -270,7 +270,11 @@ export function compileRuleRegex(
   if (rule.mode === 'plain') {
     const escaped = escapeRegex(rule.find);
     if (rule.wholeWord) {
-      pattern = `(?<![\\p{L}\\p{N}_])${escaped}(?![\\p{L}\\p{N}_])`;
+      // A combining mark (NFD accent, Indic vowel sign) belongs to the letter or number before
+      // it, so it counts as part of that word. Marks after a symbol or emoji do not.
+      const wordChar = '[\\p{L}\\p{N}_]';
+      const afterWord = `(?<=${wordChar}\\p{M}*)`;
+      pattern = `(?<!${wordChar}\\p{M}*)${escaped}(?!${wordChar})(?!${afterWord}\\p{M})`;
       forceUnicode = true;
     } else {
       pattern = escaped;

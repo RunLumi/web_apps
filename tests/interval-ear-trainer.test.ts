@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
+import ts from 'typescript';
 import { formatNumber } from '../src/lib/i18n/format.ts';
 import {
   DEFAULT_MAX_ROOT_MIDI,
@@ -330,4 +331,88 @@ test('every pack example prints frequencies and ratio as the UI does', () => {
       );
     }
   }
+});
+
+// Runs the real App component with a minimal hook runtime, so clicks reach the real handlers.
+async function renderTrainer() {
+  const source = readFileSync(new URL('App.tsx', APP_DIR), 'utf8');
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      jsx: ts.JsxEmit.ReactJSX,
+      target: ts.ScriptTarget.ES2022,
+    },
+  });
+  const slots: unknown[] = [];
+  let cursor = 0;
+  const react = {
+    useState(initial: unknown) {
+      const i = cursor++;
+      if (i >= slots.length) slots.push(typeof initial === 'function' ? initial() : initial);
+      const set = (next: unknown) => {
+        slots[i] = typeof next === 'function' ? next(slots[i]) : next;
+      };
+      return [slots[i], set];
+    },
+    useRef: (current: unknown) => ({ current }),
+    useMemo: (make: () => unknown) => make(),
+    useCallback: (fn: unknown) => fn,
+    useEffect: () => {},
+  };
+  const element = (type: unknown, props: Record<string, unknown>) => ({ type, props });
+  const modules: Record<string, unknown> = {
+    react,
+    'react/jsx-runtime': { jsx: element, jsxs: element, Fragment: 'fragment' },
+    '@tabler/icons-react': {},
+    '../../components/Controls': {},
+    '../../lib/i18n/format': { formatNumber },
+    './intervals': await import('../src/apps/interval-ear-trainer/intervals.ts'),
+  };
+  const mod = { exports: {} as { default: (props: object) => unknown } };
+  new Function('require', 'module', 'exports', outputText)(
+    (id: string) => modules[id],
+    mod,
+    mod.exports,
+  );
+
+  const ui = JSON.parse(readFileSync(new URL('locales/en.json', APP_DIR), 'utf8')).ui;
+  type Node = { type: unknown; props: { children?: unknown; onClick?: () => void } };
+  const textOf = (node: unknown): string => {
+    if (Array.isArray(node)) return node.map(textOf).join('');
+    if (typeof node === 'string' || typeof node === 'number') return String(node);
+    return node && typeof node === 'object' ? textOf((node as Node).props.children) : '';
+  };
+  const findAll = (node: unknown, type: string): Node[] => {
+    if (Array.isArray(node)) return node.flatMap((child) => findAll(child, type));
+    if (!node || typeof node !== 'object') return [];
+    const el = node as Node;
+    return [...(el.type === type ? [el] : []), ...findAll(el.props.children, type)];
+  };
+  const render = () => {
+    cursor = 0;
+    return mod.exports.default({ lang: 'en', ui, common: {} });
+  };
+  return {
+    ui,
+    click(label: string) {
+      const button = findAll(render(), 'button').find((b) => textOf(b) === label);
+      assert.ok(button?.props.onClick, `button ${label}`);
+      button.props.onClick();
+    },
+    // The answer code is the first <code> shown once the question is revealed.
+    revealedCode: () => textOf(findAll(render(), 'code')[0]) as IntervalCode,
+  };
+}
+
+test('changing the playback mode does not repeat the interval just asked', async (t) => {
+  const app = await renderTrainer();
+  app.click(app.ui.revealButton);
+  const before = app.revealedCode();
+  const index = PRESET_INTERVALS.beginner.indexOf(before);
+  assert.ok(index >= 0);
+  // A draw that lands on the previous interval unless it is left out of the pool.
+  t.mock.method(Math, 'random', () => (index + 0.5) / PRESET_INTERVALS.beginner.length);
+  app.click(app.ui.dirDescending);
+  app.click(app.ui.revealButton);
+  assert.notEqual(app.revealedCode(), before);
 });

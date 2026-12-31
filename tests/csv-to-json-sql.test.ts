@@ -443,3 +443,44 @@ describe('decimals that a JavaScript number cannot hold', () => {
     assert.equal(infer('007e2', false), 700);
   });
 });
+
+describe('SQL values in mixed-type text columns', () => {
+  it('writes the source text, not the inferred value', () => {
+    const csv = 'version,flag,zip\n1.10,TRUE,01234\n2.0.1,maybe,70000\n,,';
+    for (const sqlDialect of ['postgresql', 'mysql', 'sqlite', 'sqlserver'] as const) {
+      const res = convertCsv(
+        csv,
+        baseOptions({ outputFormat: 'sql', sqlDialect, skipEmptyLines: false }),
+      );
+      if (!res.ok) assert.fail(res.error);
+      assert.ok(res.output.includes("VALUES ('1.10', 'TRUE', '01234');"), res.output);
+      assert.ok(res.output.includes("VALUES ('2.0.1', 'maybe', '70000');"), res.output);
+      assert.ok(res.output.includes('VALUES (NULL, NULL, NULL);'), res.output);
+    }
+  });
+
+  it('keeps typed literals in numeric columns and typed values in JSON', () => {
+    const sql = convertCsv('price\n1.10\n2', baseOptions({ outputFormat: 'sql' }));
+    if (!sql.ok) assert.fail(sql.error);
+    assert.ok(sql.output.includes('VALUES (1.1);'), sql.output);
+
+    const json = convertCsv('version\n1.10\n2.0.1', baseOptions({ jsonIndent: 0 }));
+    if (!json.ok) assert.fail(json.error);
+    assert.equal(json.output, '[{"version":1.1},{"version":"2.0.1"}]');
+  });
+
+  it('sizes a text column from the source text it writes', () => {
+    const longInteger = '1'.padStart(300, '0');
+    const res = convertCsv(
+      `code\n${longInteger}\nabc`,
+      baseOptions({
+        outputFormat: 'sql',
+        sqlDialect: 'mysql',
+        preserveLeadingZeros: false,
+        includeCreateTable: true,
+      }),
+    );
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(res.schema[0].sqlType, 'TEXT');
+  });
+});

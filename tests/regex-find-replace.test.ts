@@ -389,3 +389,23 @@ test('a later rule reports the match limit only when it had a match to skip', ()
   if (invalid.ok) assert.fail('Expected invalidRegex failure');
   assert.equal(invalid.ruleIndex, 2);
 });
+
+test('plain whole word treats combining marks as part of the word', () => {
+  const run = (source: string, find: string) => {
+    const res = runReplaceRules(source, [
+      createRule('r1', { find, replace: 'X', mode: 'plain', wholeWord: true }),
+    ]);
+    if (!res.ok) assert.fail(res.error);
+    return res.output;
+  };
+
+  // Decomposed accent right after the match: "ba" is not a word inside "báo".
+  const decomposed = 'báo'.normalize('NFD');
+  assert.equal(run(`${decomposed} ba`, 'ba'), `${decomposed} X`);
+  // Devanagari vowel sign after the match, and before it.
+  assert.equal(run('की क', 'क'), 'की X');
+  assert.equal(run('किताब ताब', 'ताब'), 'किताब X');
+  // A variation selector after an emoji does not join the next or previous word.
+  assert.equal(run('❤️cat', 'cat'), '❤️X');
+  assert.equal(run('I ❤️ it', '❤'), 'I X\uFE0F it');
+});
