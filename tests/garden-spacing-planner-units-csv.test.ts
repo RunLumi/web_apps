@@ -62,3 +62,18 @@ test('CSV follows a semicolon and decimal comma layout', () => {
   assert.ok(lines.includes('patternLabel;x, y'));
   assert.ok(buildGardenCsv(plan({}), 'c', 'p', labels).includes('csvSoilCuFt,32.00'));
 });
+
+test('switching to imperial does not drop a row or column of plants', () => {
+  const metric = { units: 'metric', width: 1.2, length: 2.4, depth: 30, spacing: 10 } as const;
+  const imperial = plan({
+    units: 'imperial',
+    width: Number(convertFieldUnits('1.2', 'bed', 'imperial')),
+    length: Number(convertFieldUnits('2.4', 'bed', 'imperial')),
+    spacing: Number(convertFieldUnits('10', 'spacing', 'imperial')),
+  });
+  assert.equal(plan(metric).rectangular.totalPlants, 12 * 24);
+  assert.equal(imperial.rectangular.totalPlants, 12 * 24);
+  // Boundary: a bed that is a whole number of feet stays whole.
+  assert.equal(convertFieldUnits('1.2192', 'bed', 'imperial'), '4');
+  assert.equal(convertFieldUnits('10.16', 'spacing', 'imperial'), '4');
+});

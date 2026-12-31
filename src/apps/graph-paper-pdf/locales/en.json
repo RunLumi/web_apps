@@ -5,7 +5,7 @@
   "description": "Make printable graph paper, dot grid, lined, isometric and hexagon pages as vector PDFs. A4, Letter, A5 or Legal, with custom spacing, margins and color.",
   "keywords": "graph paper pdf generator dot grid printable bullet journal paper isometric grid pdf hexagon grid pdf lined paper template custom spacing a4 letter",
   "steps": [
-    "Select a printable pattern tab: Dot grid, Graph, Lined, Isometric, or Hexagon.",
+    "Select a printable pattern button: Dot grid, Graph, Lined, Isometric, or Hexagon.",
     "Pick a paper size and orientation, then customize spacing, margin, thickness, opacity, color preset or hex code, and page count.",
     "Inspect the live scaled sheet preview and geometry stats, then click Download PDF to save your multi-page vector file locally."
   ],

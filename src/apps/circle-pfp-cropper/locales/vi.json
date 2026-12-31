@@ -5,7 +5,7 @@
   "description": "Tạo avatar tròn: kéo, phóng 1×–5×, xoay, lật, thêm viền đơn sắc, chuyển sắc hoặc khe vòng, xem trước 128/64/32 px, xuất PNG/WebP tới 2048 px.",
   "keywords": "cắt ảnh đại diện tròn avatar pfp viền gradient vòng tròn discord slack github x",
   "steps": [
-    "Tải lên ảnh JPEG, PNG hoặc WebP (hoặc dùng ảnh mẫu dựng sẵn), rồi kéo trực tiếp trên khung xem trước để căn chủ thể vào giữa vòng tròn.",
+    "Mở ảnh JPEG, PNG hoặc WebP (hoặc dùng ảnh mẫu dựng sẵn), rồi kéo trực tiếp trên khung xem trước để căn chủ thể vào giữa vòng tròn.",
     "Điều chỉnh thu phóng, góc xoay, lật ngang/dọc rồi tùy biến kiểu viền (màu trơn, chuyển sắc 2 màu hoặc khe vòng) và màu nền.",
     "Kiểm tra bản xem trước ở cỡ 128 px, 64 px và 32 px, chọn độ phân giải xuất (256–2048 px) cùng định dạng PNG hoặc WebP rồi tải về."
   ],
@@ -70,7 +70,7 @@
     "previewHeading": "Xem trước trực tiếp",
     "canvasAriaLabel": "Khung xem trước ảnh đại diện hình tròn. Kéo chuột hoặc nhấn phím mũi tên để di chuyển ảnh.",
     "dragHint": "Kéo trong vòng tròn để căn vị trí · Dùng phím mũi tên để nhích tinh chỉnh",
-    "emptyPrompt": "Hãy tải ảnh lên hoặc nạp ảnh mẫu để bắt đầu cắt.",
+    "emptyPrompt": "Hãy mở một ảnh hoặc nạp ảnh mẫu để bắt đầu cắt.",
     "statResolution": "Kích thước xuất",
     "statFileSize": "Dung lượng tệp",
     "statClipDiameter": "Đường kính ảnh",

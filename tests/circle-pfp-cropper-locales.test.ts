@@ -2,7 +2,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
+const LANGS = [
+  'en',
+  'vi',
+  'es-419',
+  'es-es',
+  'de',
+  'ja',
+  'fr',
+  'pt-br',
+  'pt-pt',
+  'it',
+  'nl',
+  'ko',
+  'zh-hans',
+  'zh-hant',
+] as const;
 const dir = new URL('../src/apps/circle-pfp-cropper/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -44,5 +59,25 @@ test('every pack matches en.json, is translated and fits the search result limit
   for (const field of ['title', 'description']) {
     const values = [...packs.values()].map((pack) => pack[field]);
     assert.equal(new Set(values).size, values.length, field);
+  }
+});
+
+// Opening a file happens in the browser, so no pack may word it as an upload.
+test('the open-file instructions never say upload', () => {
+  const uploadVerbs: Record<string, RegExp> = {
+    en: /upload/i,
+    vi: /tải (ảnh )?lên/i,
+    it: /^carica/i,
+    'pt-br': /^envie/i,
+    'pt-pt': /^carregue/i,
+    nl: /upload/i,
+    ko: /업로드/,
+    'zh-hans': /上传/,
+    'zh-hant': /上傳/,
+  };
+  for (const [id, verb] of Object.entries(uploadVerbs)) {
+    const { steps, ui } = packs.get(id) as { steps: string[]; ui: { emptyPrompt: string } };
+    assert.doesNotMatch(steps[0], verb, id);
+    assert.doesNotMatch(ui.emptyPrompt.replace(/^Hãy /, ''), verb, id);
   }
 });

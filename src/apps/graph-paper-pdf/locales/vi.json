@@ -5,7 +5,7 @@
   "description": "Tạo giấy ô ly, chấm bi, kẻ ngang, lưới isometric và lục giác dạng PDF vector để in. Khổ A4, Letter, A5, Legal; tùy chỉnh khoảng cách, lề và màu sắc.",
   "keywords": "tạo pdf giấy ô ly giấy chấm bi dot grid bullet journal giấy kẻ ngang lưới isometric lưới lục giác mẫu giấy in a4 letter tùy chỉnh",
   "steps": [
-    "Chọn một trong 5 mẫu giấy ở thanh tab: Chấm bi, Ô ly vuông, Dòng kẻ, Isometric hoặc Lục giác.",
+    "Chọn một trong 5 mẫu giấy bằng các nút: Chấm bi, Ô ly vuông, Dòng kẻ, Isometric hoặc Lục giác.",
     "Chọn khổ giấy và hướng trang, sau đó tùy chỉnh khoảng cách ô, lề, độ dày nét hoặc bán kính chấm, độ mờ, màu sắc và số trang.",
     "Kiểm tra bản xem trước thu nhỏ theo tỷ lệ cùng thông số hình học rồi bấm Tải PDF để lưu tệp vector nhiều trang về thiết bị."
   ],

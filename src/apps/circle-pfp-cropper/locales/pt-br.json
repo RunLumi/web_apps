@@ -5,7 +5,7 @@
   "description": "Faça sua foto de perfil redonda: mova, amplie 1×–5×, gire, espelhe, coloque borda, degradê ou anel e baixe em PNG ou WebP com até 2048 px.",
   "keywords": "cortar foto em círculo foto de perfil redonda criar avatar redondo borda degradê anel pfp discord slack github x",
   "steps": [
-    "Envie uma foto JPEG, PNG ou WebP (ou use o retrato de exemplo) e arraste a prévia para posicionar o assunto dentro do círculo.",
+    "Abra uma foto JPEG, PNG ou WebP (ou use o retrato de exemplo) e arraste a prévia para posicionar o assunto dentro do círculo.",
     "Ajuste o zoom, a rotação e o espelhamento horizontal ou vertical e depois personalize a borda (cor sólida, degradê de 2 cores ou anel com espaço) e o fundo.",
     "Confira as prévias em 128 px, 64 px e 32 px, escolha a resolução de saída (256–2048 px) e o formato (PNG ou WebP) e baixe."
   ],
@@ -70,7 +70,7 @@
     "previewHeading": "Prévia em tempo real",
     "canvasAriaLabel": "Prévia do corte redondo da foto de perfil. Arraste ou use as setas do teclado para mover a imagem.",
     "dragHint": "Arraste dentro do círculo para mover a foto · Use as setas para ajustes finos",
-    "emptyPrompt": "Envie uma foto ou carregue o retrato de exemplo para começar a cortar.",
+    "emptyPrompt": "Abra uma foto ou carregue o retrato de exemplo para começar a cortar.",
     "statResolution": "Tamanho de saída",
     "statFileSize": "Tamanho do arquivo",
     "statClipDiameter": "Diâmetro da foto",

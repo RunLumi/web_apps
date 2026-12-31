@@ -5,7 +5,7 @@
   "description": "Make a round profile picture: pan, zoom 1×–5×, rotate, flip, add a solid, gradient or ring border, preview at 128/64/32 px, export PNG/WebP to 2048 px.",
   "keywords": "circle pfp cropper profile picture avatar maker round border gradient ring discord slack github x",
   "steps": [
-    "Upload a JPEG, PNG, or WebP photo (or use the built-in sample illustration), then drag the preview to position your subject inside the circle.",
+    "Open a JPEG, PNG, or WebP photo (or use the built-in sample illustration), then drag the preview to position your subject inside the circle.",
     "Fine-tune zoom, rotation, and horizontal/vertical flips, then customize the border style (solid, 2-color gradient, or ring gap) and background fill.",
     "Check the 128 px, 64 px, and 32 px social-size previews, pick your output resolution (256–2048 px) and format (PNG or WebP), and download."
   ],
@@ -70,7 +70,7 @@
     "previewHeading": "Live preview",
     "canvasAriaLabel": "Circular profile picture crop preview. Drag or use arrow keys to pan.",
     "dragHint": "Drag inside the circle to pan · Use arrow keys for fine nudging",
-    "emptyPrompt": "Upload a photo or load the sample portrait to start cropping.",
+    "emptyPrompt": "Open a photo or load the sample portrait to start cropping.",
     "statResolution": "Output size",
     "statFileSize": "File size",
     "statClipDiameter": "Photo diameter",

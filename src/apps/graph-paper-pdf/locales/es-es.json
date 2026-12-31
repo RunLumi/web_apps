@@ -5,7 +5,7 @@
   "description": "Genera papel cuadriculado, de puntos, pautado, isométrico y hexagonal en PDF vectorial. A4, Carta, A5 o Legal, con espaciado, márgenes y color a medida.",
   "keywords": "papel cuadriculado para imprimir folios de puntos pdf bullet journal papel pautado plantilla isométrica papel hexagonal cuadrícula a4 generador",
   "steps": [
-    "Elige una pestaña de diseño: Puntos, Cuadrícula, Pautado, Isométrico o Hexagonal.",
+    "Elige un botón de diseño: Puntos, Cuadrícula, Pautado, Isométrico o Hexagonal.",
     "Selecciona el tamaño del papel y la orientación y ajusta el espaciado, el margen, el grosor, la opacidad, el color predefinido o código hex y el número de páginas.",
     "Comprueba la vista previa a escala y los datos de la hoja y pulsa Descargar PDF para guardar en tu equipo el archivo vectorial de varias páginas."
   ],

@@ -274,3 +274,30 @@ test('a colon followed by more digits is a malformed timestamp, not a title', ()
   );
   assert.equal(res.value.isValid, false);
 });
+
+test('keeps a leading dot that belongs to the chapter title', () => {
+  const text = '0:00 Intro\n1:00 .NET setup\n2:00 - .env file';
+  const res = validateDescription(text);
+  if (!res.ok) assert.fail(res.error.code);
+  assert.deepEqual(
+    res.value.chapters.map((c) => c.title),
+    ['Intro', '.NET setup', '.env file'],
+  );
+  assert.equal(normalizeChapters(text, 'plain'), '0:00 Intro\n1:00 .NET setup\n2:00 .env file');
+
+  // a dot after another separator is removed too, with or without a space before it
+  const mixed = validateDescription('0:00 -. Intro\n1:00 - . Setup');
+  if (!mixed.ok) assert.fail(mixed.error.code);
+  assert.deepEqual(
+    mixed.value.chapters.map((c) => c.title),
+    ['Intro', 'Setup'],
+  );
+
+  // a dot used as a separator is still removed
+  const dotted = validateDescription('0:00. Intro\n1:00 . Setup\n2:00.Outro');
+  if (!dotted.ok) assert.fail(dotted.error.code);
+  assert.deepEqual(
+    dotted.value.chapters.map((c) => c.title),
+    ['Intro', 'Setup', 'Outro'],
+  );
+});

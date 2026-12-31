@@ -312,7 +312,7 @@ export default function App({ lang, ui }: AppProps) {
         <div className="stack" style={{ gap: '0.4rem' }}>
           <span style={{ fontSize: '0.9rem', fontWeight: 500 }}>{ui.patternLabel}</span>
           <div
-            role="tablist"
+            role="group"
             aria-label={ui.patternLabel}
             style={{
               display: 'flex',
@@ -326,8 +326,7 @@ export default function App({ lang, ui }: AppProps) {
                 <button
                   key={item}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   className={active ? 'btn primary' : 'btn'}
                   onClick={() => {
                     setPattern(item);
