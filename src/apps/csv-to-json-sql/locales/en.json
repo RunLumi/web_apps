@@ -2,10 +2,10 @@
   "name": "CSV to JSON & SQL",
   "title": "CSV to JSON and SQL INSERT Converter — Browser Tool",
   "summary": "Parse RFC 4180 CSV or TSV into typed JSON or SQL INSERT statements with optional CREATE TABLE DDL.",
-  "description": "Convert CSV and TSV files locally into JSON arrays, keyed objects, 2D matrices, or dialect-aware SQL INSERT and CREATE TABLE statements for PostgreSQL, MySQL, SQLite, and SQL Server.",
+  "description": "Convert CSV or TSV in your browser to JSON arrays, keyed objects or 2D matrices, or SQL INSERT and CREATE TABLE for PostgreSQL, MySQL, SQLite, SQL Server.",
   "keywords": "csv to json, csv to sql, sql insert generator, create table ddl, rfc 4180 csv parser, tsv converter, postgresql mysql sqlite sql server",
   "steps": [
-    "Paste CSV or TSV text, upload a .csv/.tsv/.txt file, or click Sample CSV. The delimiter (comma, semicolon, tab, or pipe) is detected automatically.",
+    "Paste CSV or TSV text, open a .csv/.tsv/.txt file, or click Sample CSV. The delimiter (comma, semicolon, tab, or pipe) is detected automatically.",
     "Adjust parsing and type options—toggle header rows, cell trimming, type inference, and leading-zero preservation for ZIP codes or IDs.",
     "Choose JSON (array of objects, 2D matrix, or keyed object) or SQL INSERT (PostgreSQL, MySQL, SQLite, or SQL Server with optional CREATE TABLE DDL), then copy or download the result."
   ],
@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "How are ZIP codes and numeric IDs with leading zeros handled?",
-      "a": "When \"Preserve leading-zero IDs as strings\" is enabled alongside type inference, values like 01234 or 00501 remain strings instead of becoming integers. Values above JavaScript's safe integer limit are also kept as strings to avoid precision loss."
+      "a": "When \"Preserve leading-zero IDs as strings\" is enabled alongside type inference, values like 01234 or 00501 remain strings instead of becoming integers. Values above JavaScript's safe integer limit are also kept as strings to avoid precision loss. Decimals need a point (3,5 stays text), and a decimal with too many digits for a JavaScript number also stays text."
     },
     {
       "q": "How does SQL escaping differ between database dialects?",
@@ -21,14 +21,14 @@
     },
     {
       "q": "Does the converter handle quotes, commas, and line breaks inside CSV cells?",
-      "a": "Yes. The built-in RFC 4180 parser supports quoted fields, doubled quotes (\"\") for literal quotes, delimiters inside quotes, and multi-line cells across LF, CRLF, and CR line endings—all processed locally in your browser with no uploads."
+      "a": "Yes. The built-in RFC 4180 parser supports quoted fields, doubled quotes (\"\") for literal quotes, delimiters inside quotes, and multi-line cells across LF, CRLF, and CR line endings. Parsing runs in your browser; this tool does not send or store your input."
     }
   ],
   "ui": {
     "inputHeading": "CSV / TSV input",
     "inputLabel": "CSV or TSV source data",
-    "inputPlaceholder": "Paste CSV or TSV rows here, or upload a file…",
-    "uploadCsv": "Upload file",
+    "inputPlaceholder": "Paste CSV or TSV rows here, or open a file…",
+    "uploadCsv": "Open file",
     "loadSample": "Sample CSV",
     "clear": "Clear",
     "parsingOptions": "Parsing & type options",
@@ -79,7 +79,7 @@
     "delimiterLabelSpace": "Space",
     "previewHeading": "Data preview",
     "previewHint": "Showing first {shown} of {total} data rows.",
-    "emptyPrompt": "Paste CSV or TSV data, upload a file, or load the sample to convert.",
+    "emptyPrompt": "Paste CSV or TSV data, open a file, or load the sample to convert.",
     "warningDuplicateKeys": "{count} duplicate key(s) detected; later rows overwrote earlier entries.",
     "warningSanitizedColumns": "Some column names were sanitized to valid SQL identifiers.",
     "warningRaggedRows": "{count} row(s) had a different column count and were padded.",
@@ -93,7 +93,7 @@
     "errorNoColumns": "No columns could be detected from the input.",
     "errorMissingKeyColumn": "Selected key column was not found in the headers.",
     "errorInvalidBatchSize": "Batch size must be an integer between 1 and 1,000.",
-    "errorInvalidTableName": "Enter a valid table name containing at least one letter, number, or underscore.",
+    "errorInvalidTableName": "Enter a valid table name containing at least one letter or number.",
     "errorFileRead": "Could not read the selected file. Try again with a UTF-8 text file.",
     "errorFileSize": "Selected file is larger than 2 MB.",
     "bytesUnit": "B",

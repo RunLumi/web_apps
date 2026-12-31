@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   DEFAULT_RULE,
   DEFAULT_SAMPLE,
+  MAX_OUTPUT_LENGTH,
   MAX_PATTERN_LENGTH,
   MAX_RULES,
   MAX_SOURCE_LENGTH,
@@ -58,7 +59,7 @@ test('default sample and default rule transform contact lines cleanly', () => {
   assert.match(res.output, /^Lovelace, Ada \(ada@example\.com\)/m);
   assert.match(res.output, /^Turing, Alan \(alan@example\.org\)/m);
   assert.match(res.output, /^Hopper, Grace \(grace@example\.net\)/m);
-  assert.match(res.output, /Visit https:\/\/runlumi\.app for offline tools\.$/);
+  assert.match(res.output, /Visit https:\/\/runlumi\.app for more tools\.$/);
 });
 
 test('plain text mode escapes regex metacharacters and keeps $ literal', () => {
@@ -346,4 +347,45 @@ test('line and column positions track CRLF and LF accurately', () => {
       ['hit2', 3, 1],
     ],
   );
+});
+
+test('output is capped instead of throwing on an expanding replacement', () => {
+  const small = runReplaceRules('ab', [createRule('r1', { find: 'a', replace: "$'$'" })]);
+  if (!small.ok) assert.fail(small.error);
+  assert.equal(small.output, 'bbb');
+
+  // Boundary: exactly the cap is allowed, one character more is not.
+  const source = 'a'.repeat(10);
+  const rule = createRule('r1', { find: 'a{10}', mode: 'regex' });
+  const atCap = runReplaceRules(source, [{ ...rule, replace: 'x'.repeat(MAX_OUTPUT_LENGTH) }]);
+  assert.equal(atCap.ok, true);
+  const overCap = runReplaceRules(`${source}b`, [{ ...rule, replace: 'x'.repeat(MAX_OUTPUT_LENGTH) }]);
+  assert.deepEqual(overCap, { ok: false, error: 'outputTooLong', ruleIndex: 1 });
+
+  // Failure: this used to throw RangeError: Invalid string length.
+  const huge = 'a'.repeat(MAX_SOURCE_LENGTH);
+  for (const replace of ["$'", "$'".repeat(5_000)]) {
+    const res = runReplaceRules(huge, [createRule('r1', { find: 'a', replace })]);
+    assert.deepEqual(res, { ok: false, error: 'outputTooLong', ruleIndex: 1 });
+  }
+});
+
+test('a later rule reports the match limit only when it had a match to skip', () => {
+  const first = createRule('r1', { find: 'a', replace: 'b', mode: 'plain' });
+
+  const nothingSkipped = runReplaceRules('a a', [first, createRule('r2', { find: 'zzz' })], 2);
+  if (!nothingSkipped.ok) assert.fail(nothingSkipped.error);
+  assert.equal(nothingSkipped.truncated, false);
+  assert.deepEqual(nothingSkipped.warnings, []);
+
+  const skipped = runReplaceRules('a a', [first, createRule('r2', { find: 'b' })], 2);
+  if (!skipped.ok) assert.fail(skipped.error);
+  assert.equal(skipped.output, 'b b');
+  assert.equal(skipped.truncated, true);
+  assert.deepEqual(skipped.warnings, ['matchLimitReached']);
+  assert.deepEqual(skipped.perRuleMatches, [2, 0]);
+
+  const invalid = runReplaceRules('a a', [first, createRule('r2', { find: '(' })], 2);
+  if (invalid.ok) assert.fail('Expected invalidRegex failure');
+  assert.equal(invalid.ruleIndex, 2);
 });

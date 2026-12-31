@@ -8,6 +8,7 @@ import {
   DEFAULT_RULE,
   DEFAULT_SAMPLE,
   ESCAPE_TOKENS,
+  MAX_OUTPUT_LENGTH,
   MAX_PATTERN_LENGTH,
   MAX_RULES,
   MAX_SOURCE_LENGTH,
@@ -178,6 +179,11 @@ export default function App({ lang, ui, common }: AppProps) {
         return fillTemplate(ui.errorPatternTooLong, {
           rule: result.ruleIndex ?? 1,
           limit: formatNumber(lang, MAX_PATTERN_LENGTH),
+        });
+      case 'outputTooLong':
+        return fillTemplate(ui.errorOutputTooLong, {
+          rule: result.ruleIndex ?? 1,
+          limit: formatNumber(lang, MAX_OUTPUT_LENGTH),
         });
       case 'invalidRegex':
         return fillTemplate(ui.errorInvalidRegex, {

@@ -301,3 +301,43 @@ test('keeps a leading dot that belongs to the chapter title', () => {
     ['Intro', 'Setup', 'Outro'],
   );
 });
+
+test('a chapter followed only by a timestamp past the video end runs to the end', () => {
+  const durations = (last: string) => {
+    const res = validateDescription(`0:00 A\n0:30 B\n${last} C\n5:00 D`, '2:00');
+    if (!res.ok) assert.fail(res.error.code);
+    return res.value;
+  };
+
+  const valid = durations('1:00');
+  assert.equal(valid.isValid, true);
+  assert.deepEqual(
+    valid.chapters.map((c) => c.durationSeconds),
+    [30, 30, 60, null],
+  );
+
+  const boundary = durations('1:50');
+  assert.equal(boundary.chapters[2].durationSeconds, 10);
+  assert.equal(boundary.isValid, true);
+
+  const short = durations('1:51');
+  assert.equal(short.chapters[2].durationSeconds, 9);
+  assert.deepEqual(short.chapters[2].errorCodes, ['lastChapterTooShort']);
+  assert.equal(short.isValid, false);
+
+  const atEnd = durations('2:00');
+  assert.equal(atEnd.chapters[2].durationSeconds, 0);
+  assert.equal(atEnd.isValid, false);
+});
+
+test('title length counts characters, not UTF-16 code units', () => {
+  const titleDiag = (title: string) => {
+    const res = validateDescription(`0:00 ${title}\n0:30 B\n1:00 C`);
+    if (!res.ok) assert.fail(res.error.code);
+    return res.value.diagnostics.find((d) => d.code === 'titleTooLong');
+  };
+
+  assert.equal(titleDiag('🎬'.repeat(51)), undefined);
+  assert.equal(titleDiag('🎬'.repeat(100)), undefined);
+  assert.equal(titleDiag('🎬'.repeat(101))?.titleLength, 101);
+});

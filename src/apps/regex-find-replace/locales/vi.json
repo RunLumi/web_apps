@@ -1,8 +1,8 @@
 {
   "name": "Tìm & Thay thế văn bản bằng Regex",
-  "title": "Tìm và thay thế văn bản bằng Regex và chuỗi quy tắc trực tuyến",
+  "title": "Tìm và thay thế văn bản bằng Regex, nhiều quy tắc nối tiếp",
   "summary": "Tìm và thay thế hàng loạt bằng văn bản thuần hoặc biểu thức chính quy (Regex) kèm cờ tùy chọn, chuỗi thoát, nhiều bước liên tiếp, tô sáng và bảng vị trí khớp.",
-  "description": "Tìm và thay thế văn bản ngay trên trình duyệt bằng chế độ thường hoặc Regex JavaScript (g, i, m, s, u). Hỗ trợ xâu chuỗi nhiều quy tắc, diễn giải \\n và \\t, tô sáng đoạn khớp, xem bảng dòng:cột và tải file .txt.",
+  "description": "Tìm và thay thế bằng văn bản thuần hoặc Regex JavaScript (g, i, m, s, u). Nối nhiều quy tắc, tô sáng đoạn khớp, rồi sao chép hoặc tải kết quả.",
   "keywords": "tim va thay the regex bieu thuc chinh quy thay the hang loat van ban multiline capture group",
   "steps": [
     "Dán văn bản gốc vào ô nhập liệu (tối đa 500.000 ký tự), hoặc chọn nhanh một mẫu quy tắc có sẵn.",
@@ -17,7 +17,7 @@
     },
     {
       "q": "Chuyện gì xảy ra khi Regex khớp chuỗi rỗng như ^ hoặc x*?",
-      "a": "Các mẫu khớp độ dài bằng 0 dễ gây vòng lặp vô hạn nếu xử lý sơ sài. Công cụ này tự động đẩy vị trí quét lên 1 ký tự (hoặc trọn 1 điểm mã Unicode khi bật cờ u), hiển thị cảnh báo và giới hạn tối đa 10.000 lần khớp mỗi lượt để trình duyệt luôn mượt mà."
+      "a": "Các mẫu khớp độ dài bằng 0 dễ gây vòng lặp vô hạn nếu xử lý sơ sài. Công cụ này tự động đẩy vị trí quét lên 1 ký tự (hoặc trọn 1 điểm mã Unicode khi bật cờ u), hiển thị cảnh báo và giới hạn tối đa 10.000 lần khớp mỗi lượt."
     },
     {
       "q": "Chuỗi nhiều quy tắc xử lý văn bản theo thứ tự nào?",
@@ -92,6 +92,7 @@
     "errorSourceTooLong": "Văn bản gốc vượt quá giới hạn {limit} ký tự. Hãy rút gọn rồi thử lại.",
     "errorTooManyRules": "Quá nhiều quy tắc. Tối đa {limit} quy tắc trong một chuỗi.",
     "errorPatternTooLong": "Quy tắc #{rule}: mẫu tìm kiếm vượt quá {limit} ký tự.",
+    "errorOutputTooLong": "Quy tắc #{rule}: kết quả sẽ vượt quá giới hạn đầu ra {limit} ký tự. Hãy rút ngắn chuỗi thay thế hoặc khớp ít văn bản hơn.",
     "errorInvalidRegex": "Quy tắc #{rule}: biểu thức chính quy không hợp lệ — {detail}",
     "ruleLimitHint": "Đã đạt giới hạn tối đa {limit} quy tắc.",
     "ruleMatchesBadge": "{count} khớp"

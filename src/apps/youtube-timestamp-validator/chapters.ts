@@ -431,15 +431,21 @@ export function validateDescription(
 
     if (i < chapters.length - 1) {
       const next = chapters[i + 1];
-      const gap = next.seconds - curr.seconds;
-      if (gap > 0) {
+      // A next timestamp past the video end does not exist in the video: this chapter runs to the end.
+      const endsAtVideoEnd =
+        totalDurationSeconds !== null &&
+        curr.seconds <= totalDurationSeconds &&
+        next.seconds > totalDurationSeconds;
+      const gap = (endsAtVideoEnd ? totalDurationSeconds : next.seconds) - curr.seconds;
+      if (gap >= 0 && next.seconds > curr.seconds) {
         curr.durationSeconds = gap;
         if (gap < MIN_CHAPTER_DURATION) {
+          const code = endsAtVideoEnd ? 'lastChapterTooShort' : 'chapterTooShort';
           curr.hasError = true;
-          pushUniqueCode(curr.errorCodes, 'chapterTooShort');
+          pushUniqueCode(curr.errorCodes, code);
           diagnostics.push({
             severity: 'error',
-            code: 'chapterTooShort',
+            code,
             line: curr.lineNumber,
             chapterIndex: i,
             timestamp: curr.rawTimestamp,
@@ -492,7 +498,7 @@ export function validateDescription(
         chapterIndex: i,
         timestamp: curr.rawTimestamp,
       });
-    } else if (curr.title.length > MAX_TITLE_LENGTH) {
+    } else if ([...curr.title].length > MAX_TITLE_LENGTH) {
       curr.hasWarning = true;
       pushUniqueCode(curr.warningCodes, 'titleTooLong');
       diagnostics.push({
@@ -501,7 +507,7 @@ export function validateDescription(
         line: curr.lineNumber,
         chapterIndex: i,
         timestamp: curr.rawTimestamp,
-        titleLength: curr.title.length,
+        titleLength: [...curr.title].length,
       });
     }
   }

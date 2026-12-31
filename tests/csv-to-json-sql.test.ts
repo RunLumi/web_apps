@@ -382,3 +382,64 @@ describe('bounds, sample data, and error paths', () => {
     if (!tooManyCols.ok) assert.equal(tooManyCols.error, 'limit-columns');
   });
 });
+
+describe('SQL column names that differ only by case', () => {
+  const columns = (csv: string, sqlDialect: ConvertOptions['sqlDialect']) => {
+    const res = convertCsv(csv, baseOptions({ outputFormat: 'sql', sqlDialect }));
+    if (!res.ok) assert.fail(res.error);
+    return { names: res.schema.map((col) => col.sqlName), warned: res.warnings.sanitizedColumns };
+  };
+
+  it('suffixes case collisions for case-insensitive dialects', () => {
+    for (const dialect of ['mysql', 'sqlite', 'sqlserver'] as const) {
+      assert.deepEqual(columns('ID,id\n1,2', dialect), { names: ['ID', 'id_2'], warned: true });
+    }
+  });
+
+  it('skips a suffix that collides only by case', () => {
+    assert.deepEqual(columns('a,A,A_2\n1,2,3', 'mysql').names, ['a', 'A_2', 'A_2_2']);
+  });
+
+  it('leaves quoted PostgreSQL names, which are case-sensitive, unchanged', () => {
+    assert.deepEqual(columns('ID,id\n1,2', 'postgresql'), { names: ['ID', 'id'], warned: false });
+  });
+});
+
+describe('decimals that a JavaScript number cannot hold', () => {
+  const infer = (cell: string, preserveLeadingZeros = true) => {
+    const res = convertCsv(`v\n${cell}`, baseOptions({ preserveLeadingZeros }));
+    if (!res.ok) assert.fail(res.error);
+    return res.typedRows[0][0];
+  };
+
+  it('still converts decimals that survive the conversion', () => {
+    assert.equal(infer('1.50'), 1.5);
+    assert.equal(infer('-0.0'), 0);
+    assert.equal(infer('+2.5E-3'), 0.0025);
+    assert.equal(infer('1.7976931348623157e308'), 1.7976931348623157e308);
+  });
+
+  it('converts 17-digit round-trip exports, but not an 18th digit', () => {
+    assert.equal(infer('0.10000000000000001'), 0.1);
+    assert.equal(infer('0.100000000000000012'), '0.100000000000000012');
+  });
+
+  it('handles a long run of zeros without stalling', { timeout: 5000 }, () => {
+    const cell = `0.1${'0'.repeat(200_000)}1`;
+    const start = performance.now();
+    assert.equal(infer(cell), cell);
+    assert.ok(performance.now() - start < 2000);
+  });
+
+  it('keeps extra precision and underflow as text', () => {
+    assert.equal(infer('3.14159265358979323846'), '3.14159265358979323846');
+    assert.equal(infer('9007199254740993.5'), '9007199254740993.5');
+    assert.equal(infer('1e-400'), '1e-400');
+    assert.equal(infer('1e400'), '1e400');
+  });
+
+  it('keeps a leading-zero exponent code as text unless preservation is off', () => {
+    assert.equal(infer('007e2'), '007e2');
+    assert.equal(infer('007e2', false), 700);
+  });
+});

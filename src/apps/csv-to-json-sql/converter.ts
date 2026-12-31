@@ -101,7 +101,7 @@ const encoder = new TextEncoder();
 const INT_STRICT_RE = /^[+-]?(?:0|[1-9]\d*)$/;
 const INT_LOOSE_RE = /^[+-]?\d+$/;
 const FLOAT_RE = /^[+-]?(?:\d+\.\d+|\d+[eE][+-]?\d+|\d+\.\d+[eE][+-]?\d+)$/;
-const FLOAT_LEADING_ZERO_RE = /^[+-]?0\d+\./;
+const FLOAT_LEADING_ZERO_RE = /^[+-]?0\d+[.eE]/;
 const INT32_MIN = -2_147_483_648;
 const INT32_MAX = 2_147_483_647;
 const ASCII_ONLY_RE = /^[\x00-\x7f]*$/;
@@ -363,17 +363,16 @@ export function parseCsv(rawInput: string, options: ParseOptions): ParseResult {
   return { ok: true, rows, delimiter };
 }
 
-function makeUniqueName(base: string, used: Set<string>): string {
-  if (!used.has(base)) {
-    used.add(base);
-    return base;
+function makeUniqueName(
+  base: string,
+  used: Set<string>,
+  fold: (name: string) => string = (name) => name,
+): string {
+  let unique = base;
+  for (let suffix = 2; used.has(fold(unique)); suffix++) {
+    unique = `${base}_${suffix}`;
   }
-  let suffix = 2;
-  while (used.has(`${base}_${suffix}`)) {
-    suffix++;
-  }
-  const unique = `${base}_${suffix}`;
-  used.add(unique);
+  used.add(fold(unique));
   return unique;
 }
 
@@ -399,6 +398,20 @@ function sanitizeColumnIdentifier(raw: string, fallback: string): string {
   if (cleaned.length === 0) return fallback;
   if (/^\d/.test(cleaned)) return `col_${cleaned}`;
   return cleaned;
+}
+
+/** Significant digits and power of ten of a decimal literal, ignoring sign and padding zeros. */
+function decimalKey(text: string): string {
+  const [mantissa, exponent = '0'] = text.replace(/^[+-]/, '').toLowerCase().split('e');
+  const [whole, fraction = ''] = mantissa.split('.');
+  const digits = (whole + fraction).replace(/^0+/, '');
+  // A loop, not /0+$/: that regex is quadratic on a long run of zeros inside a number.
+  let end = digits.length;
+  while (end > 0 && digits[end - 1] === '0') end--;
+  const significant = digits.slice(0, end);
+  if (significant === '') return '0';
+  const power = Number(exponent) - fraction.length + digits.length - significant.length;
+  return `${significant}e${power}`;
 }
 
 function inferCellValue(
@@ -431,7 +444,13 @@ function inferCellValue(
       return raw;
     }
     const num = Number(trimmed);
-    if (Number.isFinite(num)) {
+    // Keep the text when a double cannot hold the written value (extra digits, underflow).
+    // The 17-digit form is accepted too: exporters write 0.1 as 0.10000000000000001.
+    const key = decimalKey(trimmed);
+    if (
+      Number.isFinite(num) &&
+      (key === decimalKey(String(num)) || key === decimalKey(num.toPrecision(17)))
+    ) {
       return Object.is(num, -0) ? 0 : num;
     }
   }
@@ -685,6 +704,9 @@ export function convertCsv(rawInput: string, options: ConvertOptions): ConvertRe
 
   // Build column schema with inferred SQL types
   const usedSqlNames = new Set<string>();
+  // MySQL, SQLite and SQL Server (default collation) treat "ID" and "id" as one column.
+  const foldSqlName =
+    options.sqlDialect === 'postgresql' ? undefined : (name: string) => name.toLowerCase();
   let sanitizedColumns = false;
   const schema: ColumnSchema[] = headers.map((name, colIdx) => {
     let colType: InferredType = 'null';
@@ -708,7 +730,7 @@ export function convertCsv(rawInput: string, options: ConvertOptions): ConvertRe
 
     const effectiveType: InferredType = colType === 'null' ? 'string' : colType;
     const cleaned = sanitizeColumnIdentifier(name, `col_${colIdx + 1}`);
-    const sqlName = makeUniqueName(cleaned, usedSqlNames);
+    const sqlName = makeUniqueName(cleaned, usedSqlNames, foldSqlName);
     if (sqlName !== name) sanitizedColumns = true;
 
     return {

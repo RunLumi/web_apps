@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
+import { formatNumber } from '../src/lib/i18n/format.ts';
 import {
   DEFAULT_MAX_ROOT_MIDI,
   DEFAULT_MIN_ROOT_MIDI,
@@ -17,6 +19,7 @@ import {
   detectPreset,
   generateQuestion,
   getAccuracyPct,
+  getIntervalButtonLabel,
   getIntervalDef,
   getPresetIntervals,
   getRootNoteOptions,
@@ -274,4 +277,57 @@ test('stats edge cases, melodic gap, waveform gain scales, and interval lookup',
   assert.ok(getWaveformGainScale('rhodes') < getWaveformGainScale('sine'));
   assert.equal(getIntervalDef('TT').semitones, 6);
   assert.equal(getIntervalDef('P8').ratioLabel, '2:1');
+});
+
+test('accuracy never rounds a mixed session to 100% or 0%', () => {
+  assert.equal(getAccuracyPct(3, 4), 75);
+  assert.equal(getAccuracyPct(199, 200), 99);
+  assert.equal(getAccuracyPct(200, 200), 100);
+  assert.equal(getAccuracyPct(1, 201), 1);
+  assert.equal(getAccuracyPct(0, 201), 0);
+  assert.equal(getAccuracyPct(Number.NaN, 200), 0);
+});
+
+test('interval buttons are named with the code and the full interval name', () => {
+  const ui = { name_m3: 'Minor 3rd', name_M3: 'Major 3rd' };
+  assert.equal(getIntervalButtonLabel('m3', ui), 'm3 Minor 3rd');
+  assert.equal(getIntervalButtonLabel('M3', ui), 'M3 Major 3rd');
+  assert.equal(getIntervalButtonLabel('P5', ui), 'P5');
+});
+
+const APP_DIR = new URL('../src/apps/interval-ear-trainer/', import.meta.url);
+
+function readPack(file: string): { example: string; ui: Record<string, string> } {
+  return JSON.parse(readFileSync(new URL(`locales/${file}`, APP_DIR), 'utf8'));
+}
+
+test('interval button names come from the locale pack', () => {
+  assert.equal(getIntervalButtonLabel('m3', readPack('fr.json').ui), 'm3 Tierce mineure');
+  assert.equal(getIntervalButtonLabel('M3', readPack('it.json').ui), 'M3 Terza maggiore');
+  assert.equal(getIntervalButtonLabel('P5', readPack('pt-pt.json').ui), 'P5 Quinta perfeita');
+  // Both rows of code-only buttons (quiz toggles and reference tab) need the full name.
+  const app = readFileSync(new URL('App.tsx', APP_DIR), 'utf8');
+  assert.equal(app.split('aria-label={getIntervalButtonLabel(code, ui)}').length - 1, 2);
+});
+
+test('every pack example prints frequencies and ratio as the UI does', () => {
+  for (const file of readdirSync(new URL('locales/', APP_DIR))) {
+    const lang = file.replace('.json', '') as Parameters<typeof formatNumber>[0];
+    const { example } = readPack(file);
+    for (const [value, digits] of [
+      [midiToHz(60), 1],
+      [midiToHz(67), 1],
+      [2 ** (7 / 12), 4],
+    ]) {
+      const printed = formatNumber(lang, value, {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      });
+      assert.match(
+        example,
+        new RegExp(`(?<![0-9])${printed.replace('.', '\\.')}(?![0-9])`),
+        `${file}: ${printed}`,
+      );
+    }
+  }
 });
