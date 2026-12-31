@@ -183,7 +183,9 @@ export default function App({ lang, ui, common }: AppProps) {
   const previewColGap = Math.min(config.colGap, 32);
   const previewRowGap = Math.min(config.rowGap, 32);
   const previewMinHeight = Math.max(220, Math.min(config.minHeight || 280, 440));
-  const canvasMinWidth = config.columns >= 9 ? 640 : config.columns >= 6 ? 480 : 0;
+  // Fixed pixel tracks would squeeze the fr columns to nothing on a narrow screen.
+  const hasFixedTracks = config.templateMode === 'custom' && analysis.cssTemplateColumns.includes('px');
+  const canvasMinWidth = config.columns >= 9 || hasFixedTracks ? 640 : config.columns >= 6 ? 480 : 0;
 
   function applyPreset(id: PresetId) {
     const next = getPresetConfig(id);

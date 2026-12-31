@@ -187,7 +187,7 @@ export const GRID_PRESETS: readonly GridPreset[] = [
     config: {
       columns: 4,
       rows: 3,
-      templateMode: 'fr',
+      templateMode: 'custom',
       customColTemplate: '220px repeat(2, minmax(0, 1fr)) 220px',
       colGap: 16,
       rowGap: 16,
@@ -228,7 +228,7 @@ export const GRID_PRESETS: readonly GridPreset[] = [
     config: {
       columns: 4,
       rows: 3,
-      templateMode: 'minmax',
+      templateMode: 'custom',
       customColTemplate: '240px repeat(3, minmax(0, 1fr))',
       colGap: 16,
       rowGap: 16,
@@ -302,8 +302,9 @@ export function parseBoundedInt(
   if (!trimmed) {
     return { ok: false, error: 'invalid_number' };
   }
-  const num = Number(trimmed);
-  if (!Number.isFinite(num) || !Number.isInteger(num)) {
+  // Number() alone would also read '0x4', '1e1' and '4.0' as integers.
+  const num = /^-?\d+$/.test(trimmed) ? Number(trimmed) : Number.NaN;
+  if (!Number.isInteger(num)) {
     return { ok: false, error: 'invalid_number' };
   }
   if (num < min || num > max) {
@@ -344,8 +345,21 @@ export function clampTile(tile: GridTile, columns: number, rows: number): GridTi
 export function resizeGrid(config: GridConfig, nextColumns: number, nextRows: number): GridConfig {
   const columns = clampInt(nextColumns, MIN_COLUMNS, MAX_COLUMNS);
   const rows = clampInt(nextRows, MIN_ROWS, MAX_ROWS);
+  // A preset's sidebar tracks only fit its own column count.
+  const dropPresetTracks =
+    columns !== config.columns &&
+    config.templateMode === 'custom' &&
+    GRID_PRESETS.some(
+      (preset) =>
+        preset.config.templateMode === 'custom' &&
+        preset.config.customColTemplate === config.customColTemplate,
+    );
   return {
     ...config,
+    ...(dropPresetTracks && {
+      templateMode: 'minmax' as const,
+      customColTemplate: `repeat(${columns}, minmax(0, 1fr))`,
+    }),
     columns,
     rows,
     tiles: config.tiles.map((tile) => clampTile(tile, columns, rows)),

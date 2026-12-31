@@ -9,7 +9,7 @@
     "Haz clic en cualquier elemento de la vista previa o de la lista para editar su etiqueta, order, flex-grow, flex-shrink, flex-basis, align-self y min-width, o agrega y quita elementos (hasta 12).",
     "Cambia entre las pestañas CSS, HTML y Tailwind (activa el modo detallado para incluir los valores por defecto) y luego copia el código o descarga los archivos .css y .html."
   ],
-  "example": "En el preset Columnas de igual ancho (3 elementos, gap: 16px, padding: 16px, cada elemento con flex: 1 1 0px), un contenedor de 640px de ancho deja 640 − 32 = 608px de ancho interior. Al restar dos espacios de 16px quedan 576px, así que cada columna mide exactamente 192px de ancho. El CSS limpio genera display: flex; gap: 16px; min-height: 240px; padding: 16px. Tailwind produce flex gap-4 min-h-[240px] p-4 en el contenedor y grow basis-[0px] en cada hijo.",
+  "example": "En el preset Columnas de igual ancho (3 elementos, gap: 16px, padding: 16px, cada elemento con flex: 1 1 0px), un contenedor de 640px de ancho deja 640 − 32 = 608px de ancho interior. Al restar dos espacios de 16px quedan 576px, así que cada columna mide exactamente 192px de ancho. El CSS limpio genera display: flex; gap: 16px; min-height: 240px; padding: 16px; box-sizing: border-box. Tailwind produce flex gap-4 min-h-[240px] p-4 box-border en el contenedor y grow basis-[0px] box-border en cada hijo.",
   "faqs": [
     {
       "q": "¿Cuál es la diferencia entre align-items y align-content en Flexbox?",

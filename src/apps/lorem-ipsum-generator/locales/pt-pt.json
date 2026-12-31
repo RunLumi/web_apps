@@ -1,0 +1,70 @@
+{
+  "name": "Gerador de lorem ipsum e texto de preenchimento temático",
+  "title": "Gerador de lorem ipsum e texto fictício com HTML e Markdown",
+  "summary": "Crie texto de preenchimento reproduzível em seis temas: latim clássico, quatro temas em inglês (SaaS, café, startup, design) e vietnamita, em texto simples, HTML ou Markdown.",
+  "description": "Crie lorem ipsum ou texto fictício por tema em parágrafos, frases, palavras ou listas. Repita com uma semente e transfira em .txt, .html ou .md.",
+  "keywords": "gerador de lorem ipsum texto de preenchimento texto fictício texto de exemplo html markdown semente Mulberry32 vietnamita",
+  "steps": [
+    "Escolha um tema (latim clássico, SaaS moderno, café artesanal, startup tecnológica, estúdio de design ou vietnamita), a unidade (parágrafos, frases, palavras ou itens de lista) e a quantidade pretendida.",
+    "Ajuste o comprimento, o formato de saída (texto simples, HTML ou Markdown) e as opções da frase clássica de abertura e dos subtítulos. Introduza uma semente inteira para repetir o mesmo texto com as mesmas definições ou clique em Gerar de novo para obter outra variação.",
+    "Consulte em direto o número de palavras, caracteres e frases e o tempo de leitura a 200 palavras por minuto, depois copie o texto ou transfira-o como ficheiro .txt, .html ou .md."
+  ],
+  "example": "Ao gerar 1 parágrafo curto de latim clássico em texto simples, com a opção «Começar com “Lorem ipsum dolor sit amet…”» ativada, sem subtítulos e com a semente 42, o resultado é: «Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ex enim non voluptas laborum lorem sint adipisci. Id sit ullamco adipiscing aliqua nesciunt.» Este resultado tem 33 palavras, 216 caracteres, 3 frases e um tempo de leitura estimado de 10 s a 200 palavras por minuto.",
+  "faqs": [
+    {
+      "q": "Porquê usar uma semente numérica com Mulberry32 para gerar texto fictício?",
+      "a": "O gerador pseudoaleatório Mulberry32 com semente torna o texto fictício determinístico e repetível. Se partilhar a semente e as definições com a equipa, as maquetas, revisões de design e testes de regressão visual recebem sempre os mesmos parágrafos, sem ser preciso guardar o texto para o passar a alguém."
+    },
+    {
+      "q": "As etiquetas HTML ou as marcações Markdown contam para as palavras e os caracteres?",
+      "a": "Não. As estatísticas são calculadas sobre a versão em texto simples: etiquetas como <p> e <li> e os prefixos ## não contam, e os números não mudam quando troca de formato. A contagem de caracteres inclui as quebras de linha e o «- » dos itens de lista no texto simples."
+    },
+    {
+      "q": "Quando devo escolher outro tema em vez do latim clássico?",
+      "a": "O latim clássico mantém quem revê concentrado apenas na composição da página. Os temas SaaS, café e padaria, tecnologia e startups e estúdio de design geram texto em inglês, e o tema vietnamita gera texto em vietnamita: mostram quebras de linha, maiúsculas, acentos (no vietnamita) e um tom realistas para painéis, páginas de destino e modelos editoriais. Nenhum tema gera texto em português."
+    }
+  ],
+  "ui": {
+    "settingsHeading": "Opções do gerador",
+    "themeLabel": "Tema",
+    "themeLatin": "Latim clássico",
+    "themeSaas": "Produto moderno / SaaS (inglês)",
+    "themeCoffee": "Café artesanal e padaria (inglês)",
+    "themeStartup": "Tecnologia e startups (inglês)",
+    "themeEditorial": "Estúdio de design / editorial (inglês)",
+    "themeVietnamese": "Revista em vietnamita",
+    "unitLabel": "Unidade",
+    "unitParagraphs": "Parágrafos",
+    "unitSentences": "Frases",
+    "unitWords": "Palavras",
+    "unitList": "Itens de lista",
+    "amountLabel": "Quantidade",
+    "amountSliderLabel": "Ajustar a quantidade",
+    "lengthLabel": "Extensão do texto",
+    "lengthShort": "Curto",
+    "lengthMedium": "Médio",
+    "lengthLong": "Longo",
+    "formatLabel": "Formato de saída",
+    "formatPlain": "Texto simples",
+    "formatHtml": "Etiquetas HTML",
+    "formatMarkdown": "Markdown",
+    "startWithClassic": "Começar com «Lorem ipsum dolor sit amet…» (tema latino)",
+    "includeSubheadings": "Incluir subtítulos aleatórios",
+    "seedLabel": "Semente (resultado reproduzível)",
+    "seedPlaceholder": "por ex.: 42",
+    "seedHint": "Use o mesmo número inteiro (0–4 294 967 295) e as mesmas definições para recriar o texto em qualquer altura.",
+    "seedBadge": "Semente: {seed}",
+    "regenerateButton": "Gerar de novo",
+    "outputHeading": "Texto gerado",
+    "statWords": "Palavras",
+    "statCharacters": "Caracteres",
+    "statSentences": "Frases",
+    "statReadingTime": "Tempo de leitura",
+    "readingSeconds": "{s} s",
+    "readingMinutes": "{m} min",
+    "readingMinutesSeconds": "{m} min {s} s",
+    "errorAmount": "Introduza um número inteiro entre {min} e {max} para esta unidade.",
+    "errorSeed": "Introduza uma semente inteira entre 0 e {max}.",
+    "errorGeneric": "Não é possível gerar texto com as definições atuais."
+  }
+}

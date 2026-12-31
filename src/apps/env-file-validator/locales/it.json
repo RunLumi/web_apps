@@ -17,7 +17,7 @@
     },
     {
       "q": "Perché il linter avvisa di spazi, #, $ o & senza virgolette?",
-      "a": "I parser dotenv di Node.js, Python, Docker Compose e delle shell POSIX interpretano in modo diverso i caratteri speciali senza virgolette. Un # senza spazio prima può avviare un commento oppure restare un carattere normale, $ può attivare la sostituzione di variabili, e spazi o & causano errori quando una shell legge il valore. Racchiudere il valore tra virgolette doppie o singole garantisce un comportamento coerente."
+      "a": "I parser dotenv di Node.js, Python, Docker Compose e delle shell POSIX interpretano in modo diverso i caratteri speciali senza virgolette. Un # senza spazio prima può avviare un commento oppure restare un carattere normale, $ può attivare la sostituzione di variabili, e spazi o & causano errori quando una shell legge il valore. Le virgolette mantengono spazi, # e & all’interno del valore. Se un $ deve restare letterale, usa le virgolette singole, perché Docker Compose e le shell POSIX possono comunque sostituire le variabili tra virgolette doppie."
     },
     {
       "q": "Come funziona il rilevamento dei possibili segreti?",
@@ -69,7 +69,7 @@
     "preserveSafeKeysLabel": "Mantieni i valori predefiniti sicuri (PORT, NODE_ENV, LOG_LEVEL ecc.)",
     "preserveCommentsLabel": "Mantieni commenti e righe vuote",
     "preserveExportLabel": "Mantieni il prefisso export",
-    "sortKeysLabel": "Ordina le chiavi in ordine alfabetico (A–Z)",
+    "sortKeysLabel": "Ordina le chiavi per codice carattere (A–Z prima di a–z)",
     "emptyOutput": "Nessuna voce ancora letta.",
     "compareHeading": "Confronta con .env.example",
     "compareLoadSample": "Usa il modello di esempio",

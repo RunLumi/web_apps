@@ -102,6 +102,7 @@ const APPS = [
   'pdf-page-resizer',
   'css-grid-builder',
   'css-flexbox-playground',
+  'lorem-ipsum-generator',
 ] as const;
 
 for (const slug of APPS) {

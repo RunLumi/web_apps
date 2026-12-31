@@ -72,6 +72,11 @@ describe('css-flexbox-playground pure logic', () => {
         '  gap: 16px;',
         '  min-height: 240px;',
         '  padding: 16px;',
+        '  box-sizing: border-box;',
+        '}',
+        '',
+        '.flex-item {',
+        '  box-sizing: border-box;',
         '}',
         '',
         '.flex-item:nth-child(1) {',
@@ -93,10 +98,10 @@ describe('css-flexbox-playground pure logic', () => {
     assert.equal(
       twRes.value,
       [
-        '<div class="flex gap-4 min-h-[240px] p-4">',
-        '  <div class="grow basis-[0px]">Col 1</div>',
-        '  <div class="grow basis-[0px]">Col 2</div>',
-        '  <div class="grow basis-[0px]">Col 3</div>',
+        '<div class="flex gap-4 min-h-[240px] p-4 box-border">',
+        '  <div class="grow basis-[0px] box-border">Col 1</div>',
+        '  <div class="grow basis-[0px] box-border">Col 2</div>',
+        '  <div class="grow basis-[0px] box-border">Col 3</div>',
         '</div>',
       ].join('\n'),
     );
@@ -200,8 +205,8 @@ describe('css-flexbox-playground pure logic', () => {
     assert.equal(
       cleanTw.value,
       [
-        '<div class="flex flex-col-reverse flex-wrap justify-between items-center content-around gap-y-2.5 gap-x-4 min-h-[300px] p-[18px]">',
-        '  <div class="order-[-2] grow-[2] shrink-0 basis-[50%] self-end min-w-[140px]">Hero</div>',
+        '<div class="flex flex-col-reverse flex-wrap justify-between items-center content-around gap-y-2.5 gap-x-4 min-h-[300px] p-[18px] box-border">',
+        '  <div class="order-[-2] grow-[2] shrink-0 basis-[50%] self-end min-w-[140px] box-border">Hero</div>',
         '</div>',
       ].join('\n'),
     );
@@ -351,6 +356,24 @@ describe('css-flexbox-playground pure logic', () => {
     assert.equal(validateItem({ ...createDefaultItem(1), order: 2 }).ok, true);
     const css = generateCss(DEFAULT_CONTAINER, [{ ...createDefaultItem(1), order: 2.5 }], false);
     assert.equal(css.ok, false);
+  });
+
+  it('exports border-box for the container and every item, like the preview stage', () => {
+    // No padding and no item overrides: the case where no item rule is otherwise emitted.
+    const container: FlexContainer = { ...DEFAULT_CONTAINER, padding: 0 };
+    const items = [createDefaultItem(1), createDefaultItem(2, { flexGrow: 1 })];
+    for (const verbose of [false, true]) {
+      const css = generateCss(container, items, verbose);
+      if (!css.ok) assert.fail(css.error);
+      assert.match(css.value, /\.flex-container \{[^}]*box-sizing: border-box;/);
+      assert.match(css.value, /\.flex-item \{\n  box-sizing: border-box;\n\}/);
+
+      const tw = generateTailwind(container, items, verbose);
+      if (!tw.ok) assert.fail(tw.error);
+      const classLists = [...tw.value.matchAll(/<div class="([^"]*)"/g)].map((m) => m[1].split(' '));
+      assert.equal(classLists.length, items.length + 1);
+      for (const classes of classLists) assert.ok(classes.includes('box-border'));
+    }
   });
 
   it('computes nextItemId and detects item overrides accurately', () => {

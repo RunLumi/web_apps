@@ -17,7 +17,7 @@
     },
     {
       "q": "Pourquoi le linter signale-t-il les espaces, #, $ ou & sans guillemets\u00a0?",
-      "a": "Les analyseurs dotenv de Node.js, Python, Docker Compose et des shells POSIX n’interprètent pas les caractères spéciaux sans guillemets de la même façon. Un # sans espace avant peut commencer un commentaire ou rester littéral, $ peut déclencher une substitution de variable, et les espaces ou & cassent la valeur lorsqu’un shell la lit. Mettre la valeur entre guillemets doubles ou simples garantit un comportement cohérent."
+      "a": "Les analyseurs dotenv de Node.js, Python, Docker Compose et des shells POSIX n’interprètent pas les caractères spéciaux sans guillemets de la même façon. Un # sans espace avant peut commencer un commentaire ou rester littéral, $ peut déclencher une substitution de variable, et les espaces ou & cassent la valeur lorsqu’un shell la lit. Les guillemets conservent les espaces, # et & dans la valeur. Pour qu’un $ reste littéral, utilisez des guillemets simples, car Docker Compose et les shells POSIX peuvent encore substituer des variables entre guillemets doubles."
     },
     {
       "q": "Comment fonctionne la détection des secrets possibles\u00a0?",
@@ -69,7 +69,7 @@
     "preserveSafeKeysLabel": "Conserver les valeurs par défaut sûres (PORT, NODE_ENV, LOG_LEVEL, etc.)",
     "preserveCommentsLabel": "Conserver les commentaires et les lignes vides",
     "preserveExportLabel": "Conserver le préfixe export",
-    "sortKeysLabel": "Trier les clés par ordre alphabétique (A–Z)",
+    "sortKeysLabel": "Trier les clés par code de caractère (A–Z avant a–z)",
     "emptyOutput": "Aucune entrée lue pour l’instant.",
     "compareHeading": "Comparer avec .env.example",
     "compareLoadSample": "Utiliser le modèle d’exemple",

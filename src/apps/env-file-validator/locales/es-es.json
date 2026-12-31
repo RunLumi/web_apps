@@ -17,7 +17,7 @@
     },
     {
       "q": "¿Por qué el linter advierte sobre espacios, #, $ o & sin comillas?",
-      "a": "Los analizadores dotenv de Node.js, Python, Docker Compose y las shells POSIX no interpretan igual los caracteres especiales sin comillas. Un # sin un espacio delante puede iniciar un comentario o quedar como texto, $ puede activar la expansión de variables, y los espacios o & dan error al cargar el archivo en una shell. Poner el valor entre comillas dobles o simples asegura un comportamiento coherente."
+      "a": "Los analizadores dotenv de Node.js, Python, Docker Compose y las shells POSIX no interpretan igual los caracteres especiales sin comillas. Un # sin un espacio delante puede iniciar un comentario o quedar como texto, $ puede activar la expansión de variables, y los espacios o & dan error al cargar el archivo en una shell. Las comillas mantienen los espacios, # y & dentro del valor. Si un $ debe quedar tal cual, usa comillas simples, porque Docker Compose y las shells POSIX todavía pueden expandir variables dentro de comillas dobles."
     },
     {
       "q": "¿Cómo funciona la detección de posibles secretos?",
@@ -69,7 +69,7 @@
     "preserveSafeKeysLabel": "Conservar valores seguros (PORT, NODE_ENV, LOG_LEVEL, etc.)",
     "preserveCommentsLabel": "Conservar comentarios y líneas en blanco",
     "preserveExportLabel": "Conservar el prefijo export",
-    "sortKeysLabel": "Ordenar claves alfabéticamente (A–Z)",
+    "sortKeysLabel": "Ordenar claves por código de carácter (A–Z antes que a–z)",
     "emptyOutput": "Todavía no hay entradas analizadas.",
     "compareHeading": "Comparar con .env.example",
     "compareLoadSample": "Usar plantilla de ejemplo",

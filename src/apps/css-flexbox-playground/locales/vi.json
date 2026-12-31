@@ -9,7 +9,7 @@
     "Nhấp vào bất kỳ phần tử nào trên khung xem trước hoặc danh sách bên cạnh để đổi nhãn, order, flex-grow, flex-shrink, flex-basis, align-self và min-width, hoặc thêm/xóa phần tử (tối đa 12).",
     "Chuyển qua lại giữa các thẻ mã CSS gọn, HTML và Tailwind (bật Chế độ đầy đủ nếu muốn xuất cả giá trị mặc định), rồi sao chép hoặc tải tệp .css và .html."
   ],
-  "example": "Với mẫu Các cột bằng nhau (3 phần tử, gap: 16px, padding: 16px, mỗi phần tử flex: 1 1 0px), khung chứa rộng 640px có chiều rộng bên trong là 640 − 32 = 608px. Trừ đi hai khe hở 16px còn 576px, nên mỗi cột đạt đúng 192px. Mã CSS gọn xuất display: flex; gap: 16px; min-height: 240px; padding: 16px; còn Tailwind xuất flex gap-4 min-h-[240px] p-4 với grow basis-[0px] cho từng cột.",
+  "example": "Với mẫu Các cột bằng nhau (3 phần tử, gap: 16px, padding: 16px, mỗi phần tử flex: 1 1 0px), khung chứa rộng 640px có chiều rộng bên trong là 640 − 32 = 608px. Trừ đi hai khe hở 16px còn 576px, nên mỗi cột đạt đúng 192px. Mã CSS gọn xuất display: flex; gap: 16px; min-height: 240px; padding: 16px; box-sizing: border-box; còn Tailwind xuất flex gap-4 min-h-[240px] p-4 box-border với grow basis-[0px] box-border cho từng cột.",
   "faqs": [
     {
       "q": "align-items và align-content khác nhau thế nào trong Flexbox?",

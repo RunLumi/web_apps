@@ -547,8 +547,13 @@ export function generateCss(
   if (verbose || container.padding > 0) {
     containerLines.push(`  padding: ${container.padding}px;`);
   }
+  // The preview stage sizes every box as border-box, so the export must too.
+  containerLines.push('  box-sizing: border-box;');
 
-  const blocks: string[] = [`.flex-container {\n${containerLines.join('\n')}\n}`];
+  const blocks: string[] = [
+    `.flex-container {\n${containerLines.join('\n')}\n}`,
+    '.flex-item {\n  box-sizing: border-box;\n}',
+  ];
 
   items.forEach((item, index) => {
     const nth = index + 1;
@@ -730,6 +735,7 @@ export function generateTailwind(
   if (verbose || container.padding > 0) {
     containerClasses.push(`p-${twSpaceToken(container.padding)}`);
   }
+  containerClasses.push('box-border');
 
   const itemLines = items.map((item, idx) => {
     const classes: string[] = [];
@@ -756,10 +762,10 @@ export function generateTailwind(
     if (verbose || item.minWidth > 0) {
       classes.push(`min-w-[${item.minWidth}px]`);
     }
+    classes.push('box-border');
 
     const raw = item.label.trim() || `${fallbackLabel} ${idx + 1}`;
-    const classAttr = classes.length > 0 ? ` class="${classes.join(' ')}"` : '';
-    return `  <div${classAttr}>${escapeHtml(raw)}</div>`;
+    return `  <div class="${classes.join(' ')}">${escapeHtml(raw)}</div>`;
   });
 
   return {

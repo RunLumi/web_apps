@@ -238,6 +238,50 @@ test('validateCustomTemplate accepts safe tracks and rejects unsafe characters',
   );
 });
 
+test('dashboard and holy grail presets apply their sidebar tracks', () => {
+  const tracks = {
+    dashboard: '240px repeat(3, minmax(0, 1fr))',
+    'holy-grail': '220px repeat(2, minmax(0, 1fr)) 220px',
+  } as const;
+  const tailwind = {
+    dashboard: 'min-[769px]:grid-cols-[240px_repeat(3,minmax(0,1fr))]',
+    'holy-grail': 'min-[769px]:grid-cols-[220px_repeat(2,minmax(0,1fr))_220px]',
+  } as const;
+  for (const id of ['dashboard', 'holy-grail'] as const) {
+    const analysis = analyzeGrid(getPresetConfig(id));
+    assert.equal(analysis.cssTemplateColumns, tracks[id]);
+    assert.ok(analysis.cssOutput.includes(`grid-template-columns: ${tracks[id]};`));
+    assert.ok(analysis.areasOutput.includes(`grid-template-columns: ${tracks[id]};`));
+    assert.ok(analysis.tailwindOutput.includes(tailwind[id]));
+  }
+});
+
+test('changing the column count drops preset sidebar tracks but keeps typed ones', () => {
+  const dashboard = getPresetConfig('dashboard');
+  assert.equal(resizeGrid(dashboard, 4, 2).customColTemplate, dashboard.customColTemplate);
+
+  const wider = analyzeGrid(resizeGrid(dashboard, 6, 3));
+  assert.equal(wider.cssTemplateColumns, 'repeat(6, minmax(0, 1fr))');
+
+  assert.equal(resizeGrid(getPresetConfig('holy-grail'), 6, 3).templateMode, 'minmax');
+
+  const typed = { ...dashboard, customColTemplate: '100px 1fr 1fr 1fr' };
+  assert.equal(resizeGrid(typed, 6, 3).customColTemplate, '100px 1fr 1fr 1fr');
+});
+
+test('parseBoundedInt accepts only plain decimal integer text', () => {
+  for (const bad of ['0x4', '4.5', '4.0', '1e0', '+4', '']) {
+    assert.deepEqual(
+      parseBoundedInt(bad, 1, MAX_ROWS, 'invalid_rows'),
+      { ok: false, error: 'invalid_number' },
+      `Should reject ${JSON.stringify(bad)}`,
+    );
+  }
+  for (const good of [' 4 ', '4']) {
+    assert.deepEqual(parseBoundedInt(good, 1, MAX_ROWS, 'invalid_rows'), { ok: true, value: 4 });
+  }
+});
+
 test('parseBoundedInt checks integers and range bounds', () => {
   const valid = parseBoundedInt('6', 1, MAX_COLUMNS, 'invalid_columns');
   if (!valid.ok) assert.fail(valid.error);

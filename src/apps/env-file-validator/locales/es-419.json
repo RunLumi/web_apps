@@ -12,12 +12,12 @@
   "example": "Al validar el .env de ejemplo incluido, de 19 líneas, se analizan 13 claves (12 claves únicas, porque PORT aparece en las líneas 3 y 15) y se marcan 1 error de sintaxis (falta = en la línea 19) y 9 advertencias: 4 posibles secretos (API_KEY, JWT_SECRET, DATABASE_URL, PRIVATE_KEY), 1 nombre de clave en minúsculas (debug_mode en la línea 14), 1 clave duplicada (PORT), 1 valor vacío (EMPTY_WEBHOOK en la línea 16) y 2 avisos por espacios o caracteres especiales sin comillas (BAD_UNQUOTED en la línea 17 y COLOR en la línea 18). Al compararlo con el .env.example de ejemplo, de 9 claves, se obtiene 1 clave faltante (SMTP_HOST), 1 clave vacía (EMPTY_WEBHOOK), 4 claves sobrantes (BAD_UNQUOTED, COLOR, PRIVATE_KEY, debug_mode) y 7 claves coincidentes.",
   "faqs": [
     {
-      "q": "¿Se suben mis secretos del .env a algún lado al usar este validador?",
+      "q": "¿Se envían mis secretos del .env a algún lado al usar este validador?",
       "a": "No. El análisis, la revisión, el enmascarado, la comparación y la exportación se ejecutan en la pestaña de tu navegador con JavaScript puro. Esta herramienta nunca envía ni guarda el contenido de tu .env. Aun así, revisa siempre los resultados generados y rota las credenciales reales de producción si crees que llegaron a incluirse en un commit."
     },
     {
       "q": "¿Por qué el linter advierte sobre espacios, #, $ o & sin comillas?",
-      "a": "Los analizadores dotenv de Node.js, Python, Docker Compose y las shells POSIX no interpretan igual los caracteres especiales sin comillas. Un # sin un espacio delante puede iniciar un comentario o quedar como texto, $ puede activar la expansión de variables, y los espacios o & dan error al cargar el archivo en una shell. Poner el valor entre comillas dobles o simples asegura un comportamiento coherente."
+      "a": "Los analizadores dotenv de Node.js, Python, Docker Compose y las shells POSIX no interpretan igual los caracteres especiales sin comillas. Un # sin un espacio delante puede iniciar un comentario o quedar como texto, $ puede activar la expansión de variables, y los espacios o & dan error al cargar el archivo en una shell. Las comillas mantienen los espacios, # y & dentro del valor. Si un $ debe quedar tal cual, usa comillas simples, porque Docker Compose y las shells POSIX aún pueden expandir variables dentro de comillas dobles."
     },
     {
       "q": "¿Cómo funciona la detección de posibles secretos?",
@@ -69,7 +69,7 @@
     "preserveSafeKeysLabel": "Conservar valores seguros (PORT, NODE_ENV, LOG_LEVEL, etc.)",
     "preserveCommentsLabel": "Conservar comentarios y líneas en blanco",
     "preserveExportLabel": "Conservar el prefijo export",
-    "sortKeysLabel": "Ordenar claves alfabéticamente (A–Z)",
+    "sortKeysLabel": "Ordenar claves por código de carácter (A–Z antes que a–z)",
     "emptyOutput": "Todavía no hay entradas analizadas.",
     "compareHeading": "Comparar con .env.example",
     "compareLoadSample": "Usar plantilla de ejemplo",

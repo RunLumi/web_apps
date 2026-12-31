@@ -12,12 +12,12 @@
   "example": "Die Prüfung der integrierten 19-zeiligen Beispiel-.env ergibt 13 Schlüssel (12 eindeutige, weil PORT in Zeile 3 und 15 steht), 1 Syntaxfehler (fehlendes = in Zeile 19) und 9 Warnungen: 4 mögliche Secrets (API_KEY, JWT_SECRET, DATABASE_URL, PRIVATE_KEY), 1 kleingeschriebener Schlüsselname (debug_mode in Zeile 14), 1 doppelter Schlüssel (PORT), 1 leerer Wert (EMPTY_WEBHOOK in Zeile 16) und 2 Hinweise auf Leerzeichen oder Sonderzeichen ohne Anführungszeichen (BAD_UNQUOTED in Zeile 17 und COLOR in Zeile 18). Der Vergleich mit der Beispiel-.env.example mit 9 Schlüsseln meldet 1 fehlenden Schlüssel (SMTP_HOST), 1 leeren Schlüssel (EMPTY_WEBHOOK), 4 zusätzliche Schlüssel (BAD_UNQUOTED, COLOR, PRIVATE_KEY, debug_mode) und 7 übereinstimmende Schlüssel.",
   "faqs": [
     {
-      "q": "Werden meine .env-Secrets bei der Nutzung dieses Validators irgendwohin hochgeladen?",
+      "q": "Werden meine .env-Secrets bei der Nutzung dieses Validators irgendwohin gesendet?",
       "a": "Nein. Parsen, Prüfen, Maskieren, Vergleichen und Exportieren laufen vollständig in Ihrem Browser-Tab mit reinem JavaScript. Dieses Tool sendet und speichert Ihre .env-Eingabe nie. Prüfen Sie dennoch die erzeugten Ausgaben und rotieren Sie echte Produktions-Zugangsdaten, falls Sie vermuten, dass sie jemals committet wurden."
     },
     {
       "q": "Warum warnt der Linter vor Leerzeichen, #, $ oder & ohne Anführungszeichen?",
-      "a": "Die dotenv-Parser von Node.js, Python, Docker Compose und POSIX-Shells behandeln Sonderzeichen ohne Anführungszeichen unterschiedlich. Ein # ohne Leerzeichen davor kann einen Kommentar beginnen oder wörtlich bleiben, $ kann eine Variablenersetzung auslösen, und Leerzeichen oder & führen beim Einlesen in eine Shell zu Fehlern. Werte in doppelten oder einfachen Anführungszeichen verhalten sich einheitlich."
+      "a": "Die dotenv-Parser von Node.js, Python, Docker Compose und POSIX-Shells behandeln Sonderzeichen ohne Anführungszeichen unterschiedlich. Ein # ohne Leerzeichen davor kann einen Kommentar beginnen oder wörtlich bleiben, $ kann eine Variablenersetzung auslösen, und Leerzeichen oder & führen beim Einlesen in eine Shell zu Fehlern. Anführungszeichen halten Leerzeichen, # und & im Wert. Soll ein $ wörtlich bleiben, verwenden Sie einfache Anführungszeichen, denn Docker Compose und POSIX-Shells können Variablen auch innerhalb doppelter Anführungszeichen ersetzen."
     },
     {
       "q": "Wie funktioniert die Erkennung möglicher Secrets?",
@@ -69,7 +69,7 @@
     "preserveSafeKeysLabel": "Sichere Standardwerte behalten (PORT, NODE_ENV, LOG_LEVEL usw.)",
     "preserveCommentsLabel": "Kommentare und Leerzeilen behalten",
     "preserveExportLabel": "export-Präfix behalten",
-    "sortKeysLabel": "Schlüssel alphabetisch sortieren (A–Z)",
+    "sortKeysLabel": "Schlüssel nach Zeichencode sortieren (A–Z vor a–z)",
     "emptyOutput": "Noch keine Einträge geparst.",
     "compareHeading": "Mit .env.example vergleichen",
     "compareLoadSample": "Beispielvorlage einfügen",

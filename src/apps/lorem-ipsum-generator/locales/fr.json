@@ -1,0 +1,70 @@
+{
+  "name": "Générateur de lorem ipsum et de faux texte par thème",
+  "title": "Générateur de lorem ipsum et faux texte : HTML et Markdown",
+  "summary": "Créez un faux texte reproductible avec six thèmes : latin classique, quatre thèmes en anglais (SaaS, café, startup, design) et vietnamien, en texte brut, HTML ou Markdown.",
+  "description": "Générez du lorem ipsum ou du faux texte thématique en paragraphes, phrases, mots ou listes. Graine reproductible et export en .txt, .html ou .md.",
+  "keywords": "générateur lorem ipsum faux texte texte de remplissage texte factice html markdown graine Mulberry32 vietnamien",
+  "steps": [
+    "Choisissez un thème (latin classique, SaaS moderne, café artisanal, startup tech, studio de design ou vietnamien), l’unité (paragraphes, phrases, mots ou éléments de liste) et la quantité voulue.",
+    "Réglez la longueur, le format de sortie (texte brut, HTML ou Markdown) et les options : phrase d’ouverture classique et intertitres. Saisissez une graine entière pour retrouver le même texte avec les mêmes réglages, ou cliquez sur Régénérer pour obtenir une autre variante.",
+    "Consultez en direct le nombre de mots, de caractères et de phrases ainsi que le temps de lecture à 200 mots par minute, puis copiez le texte ou téléchargez-le en .txt, .html ou .md."
+  ],
+  "example": "En générant 1 paragraphe court en latin classique au format texte brut, avec l’option « Commencer par “Lorem ipsum dolor sit amet…” » activée, sans intertitres et avec la graine 42, on obtient : « Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ex enim non voluptas laborum lorem sint adipisci. Id sit ullamco adipiscing aliqua nesciunt. » Ce résultat compte 33 mots, 216 caractères, 3 phrases et un temps de lecture estimé à 10 s à 200 mots par minute.",
+  "faqs": [
+    {
+      "q": "Pourquoi utiliser une graine numérique avec Mulberry32 pour générer du faux texte ?",
+      "a": "Le générateur pseudo-aléatoire Mulberry32, initialisé par une graine, rend le faux texte déterministe et reproductible. En partageant la graine et les réglages avec votre équipe, vos maquettes, revues de design et tests de régression visuelle reçoivent à chaque fois les mêmes paragraphes, sans avoir à enregistrer le texte pour le transmettre."
+    },
+    {
+      "q": "Les balises HTML ou la syntaxe Markdown comptent-elles dans les mots et les caractères ?",
+      "a": "Non. Les statistiques sont calculées sur la version en texte brut : les balises telles que <p> ou <li> et les préfixes ## ne comptent pas, et les chiffres ne changent pas quand vous changez de format. Le nombre de caractères inclut les sauts de ligne et le « - » placé devant les éléments de liste en texte brut."
+    },
+    {
+      "q": "Quand choisir un autre thème que le latin classique ?",
+      "a": "Le latin classique permet aux relecteurs de se concentrer uniquement sur la mise en page. Les thèmes SaaS, café et boulangerie, tech et startup et studio de design produisent un texte en anglais, et le thème vietnamien un texte en vietnamien : ils montrent des retours à la ligne, des majuscules, des accents (en vietnamien) et un ton réalistes pour des tableaux de bord, des pages d’atterrissage et des gabarits éditoriaux. Aucun thème ne produit de texte en français."
+    }
+  ],
+  "ui": {
+    "settingsHeading": "Options du générateur",
+    "themeLabel": "Thème",
+    "themeLatin": "Latin classique",
+    "themeSaas": "Produit moderne / SaaS (anglais)",
+    "themeCoffee": "Café artisanal et boulangerie (anglais)",
+    "themeStartup": "Tech et startup (anglais)",
+    "themeEditorial": "Studio de design / éditorial (anglais)",
+    "themeVietnamese": "Magazine en vietnamien",
+    "unitLabel": "Unité",
+    "unitParagraphs": "Paragraphes",
+    "unitSentences": "Phrases",
+    "unitWords": "Mots",
+    "unitList": "Éléments de liste",
+    "amountLabel": "Quantité",
+    "amountSliderLabel": "Ajuster la quantité",
+    "lengthLabel": "Longueur prédéfinie",
+    "lengthShort": "Courte",
+    "lengthMedium": "Moyenne",
+    "lengthLong": "Longue",
+    "formatLabel": "Format de sortie",
+    "formatPlain": "Texte brut",
+    "formatHtml": "Balises HTML",
+    "formatMarkdown": "Markdown",
+    "startWithClassic": "Commencer par « Lorem ipsum dolor sit amet… » (thème latin)",
+    "includeSubheadings": "Inclure des intertitres aléatoires",
+    "seedLabel": "Graine (résultat reproductible)",
+    "seedPlaceholder": "ex. : 42",
+    "seedHint": "Avec le même entier (0 à 4 294 967 295) et les mêmes réglages, vous retrouvez le même texte à tout moment.",
+    "seedBadge": "Graine : {seed}",
+    "regenerateButton": "Régénérer",
+    "outputHeading": "Texte généré",
+    "statWords": "Mots",
+    "statCharacters": "Caractères",
+    "statSentences": "Phrases",
+    "statReadingTime": "Temps de lecture",
+    "readingSeconds": "{s} s",
+    "readingMinutes": "{m} min",
+    "readingMinutesSeconds": "{m} min {s} s",
+    "errorAmount": "Saisissez un nombre entier entre {min} et {max} pour cette unité.",
+    "errorSeed": "Saisissez une graine entière comprise entre 0 et {max}.",
+    "errorGeneric": "Impossible de générer du texte avec les réglages actuels."
+  }
+}
