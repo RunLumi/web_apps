@@ -9,7 +9,7 @@
     "プレビューまたは一覧のアイテムをクリックして、ラベル、order、flex-grow、flex-shrink、flex-basis、align-self、min-width を編集できます。アイテムの追加と削除も可能です（最大12個）。",
     "CSS、HTML、Tailwindの出力タブを切り替えます（詳細モードをオンにすると既定値も明示的に出力されます）。コードをコピーするか、.css と .html のファイルをダウンロードしてください。"
   ],
-  "example": "「等幅の列」プリセット（3個のアイテム、gap: 16px、padding: 16px、各アイテム flex: 1 1 0px）では、幅640pxのコンテナの内側の幅は640 − 32 = 608pxになります。2つの16pxの間隔を引くと576pxが残るため、各列の幅はちょうど192pxになります。シンプルなCSSでは display: flex; gap: 16px; min-height: 240px; padding: 16px が出力され、Tailwindではコンテナに flex gap-4 min-h-[240px] p-4、各子要素に grow basis-[0px] が付きます。",
+  "example": "「等幅の列」プリセット（3個のアイテム、gap: 16px、padding: 16px、各アイテム flex: 1 1 0px）では、幅640pxのコンテナの内側の幅は640 − 32 = 608pxになります。2つの16pxの間隔を引くと576pxが残るため、各列の幅はちょうど192pxになります。シンプルなCSSでは display: flex; gap: 16px; min-height: 240px; padding: 16px; box-sizing: border-box が出力され、Tailwindではコンテナに flex gap-4 min-h-[240px] p-4 box-border、各子要素に grow basis-[0px] box-border が付きます。",
   "faqs": [
     {
       "q": "Flexboxのalign-itemsとalign-contentの違いは何ですか。",

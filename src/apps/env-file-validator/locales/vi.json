@@ -17,7 +17,7 @@
     },
     {
       "q": "Vì sao công cụ cảnh báo khi có khoảng trắng hoặc ký tự #, $, & không nằm trong ngoặc?",
-      "a": "Các thư viện dotenv trên Node.js, Python, Docker Compose và shell POSIX xử lý ký tự đặc biệt không bọc ngoặc rất khác nhau. Dấu # liền kề có thể bị cắt thành chú thích hoặc giữ nguyên, dấu $ dễ kích hoạt nội suy biến, còn khoảng trắng hoặc & làm lỗi khi nạp vào shell. Bọc giá trị trong ngoặc kép hoặc ngoặc đơn giúp cấu hình nhất quán hơn."
+      "a": "Các thư viện dotenv trên Node.js, Python, Docker Compose và shell POSIX xử lý ký tự đặc biệt không bọc ngoặc rất khác nhau. Dấu # liền kề có thể bị cắt thành chú thích hoặc giữ nguyên, dấu $ dễ kích hoạt nội suy biến, còn khoảng trắng hoặc & làm lỗi khi nạp vào shell. Đặt trong ngoặc kép hoặc ngoặc đơn sẽ giữ khoảng trắng, # và & nằm trong giá trị. Nếu muốn giữ nguyên ký tự $, hãy dùng ngoặc đơn, vì Docker Compose và shell POSIX vẫn có thể nội suy biến bên trong ngoặc kép."
     },
     {
       "q": "Tính năng phát hiện khóa nhạy cảm hoạt động như thế nào?",
@@ -69,7 +69,7 @@
     "preserveSafeKeysLabel": "Giữ nguyên mặc định an toàn (PORT, NODE_ENV, LOG_LEVEL...)",
     "preserveCommentsLabel": "Giữ nguyên chú thích và dòng trống",
     "preserveExportLabel": "Giữ tiền tố export",
-    "sortKeysLabel": "Sắp xếp khóa theo thứ tự A–Z",
+    "sortKeysLabel": "Sắp xếp khóa theo mã ký tự (A–Z trước a–z)",
     "emptyOutput": "Chưa có khóa nào được phân tích.",
     "compareHeading": "Đối chiếu với .env.example",
     "compareLoadSample": "Tải tệp mẫu",

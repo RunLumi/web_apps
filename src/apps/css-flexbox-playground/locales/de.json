@@ -9,7 +9,7 @@
     "Klicken Sie in der Live-Vorschau oder in der Auswahlliste auf ein Element, um Beschriftung, order, flex-grow, flex-shrink, flex-basis, align-self und min-width zu bearbeiten, oder fügen Sie Elemente hinzu und entfernen Sie sie (bis zu 12).",
     "Wechseln Sie zwischen den Tabs CSS, HTML und Tailwind (mit dem ausführlichen Modus geben Sie Standardwerte ausdrücklich aus) und kopieren Sie den Code oder laden Sie die Dateien .css und .html herunter."
   ],
-  "example": "Bei der Vorlage Gleich breite Spalten (3 Elemente, gap: 16px, padding: 16px, jedes Element flex: 1 1 0px) bleibt in einem 640px breiten Container eine Innenbreite von 640 − 32 = 608px. Nach Abzug von zwei Lücken zu je 16px bleiben 576px, sodass jede Spalte genau 192px breit wird. Das schlanke CSS enthält display: flex; gap: 16px; min-height: 240px; padding: 16px. Tailwind gibt am Container flex gap-4 min-h-[240px] p-4 und an jedem Kind-Element grow basis-[0px] aus.",
+  "example": "Bei der Vorlage Gleich breite Spalten (3 Elemente, gap: 16px, padding: 16px, jedes Element flex: 1 1 0px) bleibt in einem 640px breiten Container eine Innenbreite von 640 − 32 = 608px. Nach Abzug von zwei Lücken zu je 16px bleiben 576px, sodass jede Spalte genau 192px breit wird. Das schlanke CSS enthält display: flex; gap: 16px; min-height: 240px; padding: 16px; box-sizing: border-box. Tailwind gibt am Container flex gap-4 min-h-[240px] p-4 box-border und an jedem Kind-Element grow basis-[0px] box-border aus.",
   "faqs": [
     {
       "q": "Worin unterscheiden sich align-items und align-content in Flexbox?",

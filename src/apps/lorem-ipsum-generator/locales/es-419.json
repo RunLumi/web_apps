@@ -1,8 +1,8 @@
 {
   "name": "Generador de lorem ipsum y texto de relleno por temas",
-  "title": "Generador de lorem ipsum y texto de relleno por temas, con HTML y Markdown",
+  "title": "Generador de lorem ipsum y texto de relleno: HTML, Markdown",
   "summary": "Genera texto de relleno reproducible en seis temas seleccionados (latín clásico, SaaS, café y panadería, startups, diseño editorial y vietnamita), con exportación en texto plano, HTML y Markdown.",
-  "description": "Crea texto de relleno en párrafos, oraciones, palabras o elementos de lista con una semilla determinista Mulberry32. Cambia entre latín clásico y cinco temas de nicho, agrega subtítulos, revisa estadísticas de lectura y descarga archivos .txt, .html o .md sin conexión.",
+  "description": "Crea lorem ipsum o texto de relleno temático en párrafos, oraciones, palabras o listas. Repítelo con una semilla y descarga .txt, .html o .md sin conexión.",
   "keywords": "generador lorem ipsum texto de relleno texto de muestra texto ficticio html markdown semilla mulberry32 vietnamita",
   "steps": [
     "Elige un tema (latín clásico, SaaS moderno, café artesanal, startup tecnológica, diseño editorial o vietnamita), selecciona la unidad (párrafos, oraciones, palabras o elementos de lista) y define la cantidad.",
@@ -17,11 +17,11 @@
     },
     {
       "q": "¿Las etiquetas HTML o los marcadores Markdown afectan el conteo de palabras y caracteres?",
-      "a": "No. Las estadísticas en vivo miden solo el texto generado (títulos, párrafos y elementos de lista), sin contar el marcado como <p>, <li> o los prefijos ##. Así, tus estimaciones de texto siguen siendo exactas al cambiar de formato."
+      "a": "No. Las estadísticas se calculan sobre la versión en texto plano: las etiquetas como <p> y <li> y los prefijos ## no cuentan, y las cifras no cambian al cambiar de formato. El conteo de caracteres incluye los saltos de línea y el «- » de los elementos de lista en texto plano."
     },
     {
       "q": "¿Cuándo conviene elegir un tema de nicho en lugar del latín clásico?",
-      "a": "El latín clásico mantiene a quien revisa enfocado solo en la maquetación. Los temas de nicho, como Producto moderno / SaaS, Café artesanal y panadería, Tecnología y startups, Estudio de diseño o Editorial vietnamita, muestran saltos de línea, mayúsculas, acentos y tono reales para paneles, páginas de destino y plantillas editoriales."
+      "a": "El latín clásico mantiene a quien revisa enfocado solo en la maquetación. Los temas de nicho, como Producto moderno / SaaS, Café artesanal y panadería, Tecnología y startups, Estudio de diseño o Editorial vietnamita, muestran saltos de línea, mayúsculas, acentos y tono reales para paneles, páginas de destino y plantillas editoriales. Los temas de SaaS, café, startups y estudio de diseño generan texto en inglés, y el tema vietnamita, en vietnamita."
     }
   ],
   "ui": {

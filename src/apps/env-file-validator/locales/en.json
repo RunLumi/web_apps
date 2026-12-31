@@ -12,12 +12,12 @@
   "example": "Validating the built-in 19-line sample .env parses 13 keys (12 unique keys, because PORT appears on lines 3 and 15) and flags 1 syntax error (missing = on line 19) plus 9 warnings: 4 possible secret heuristics (API_KEY, JWT_SECRET, DATABASE_URL, PRIVATE_KEY), 1 lowercase key name (debug_mode on line 14), 1 duplicate key (PORT), 1 empty value (EMPTY_WEBHOOK on line 16), and 2 unquoted space/special character issues (BAD_UNQUOTED on line 17 and COLOR on line 18). Comparing it against the 9-key sample .env.example reports 1 missing key (SMTP_HOST), 1 empty key (EMPTY_WEBHOOK), 4 extra keys (BAD_UNQUOTED, COLOR, PRIVATE_KEY, debug_mode), and 7 matched keys.",
   "faqs": [
     {
-      "q": "Are my .env secrets uploaded anywhere when I use this validator?",
+      "q": "Are my .env secrets sent anywhere when I use this validator?",
       "a": "No. Every parsing, linting, masking, comparison, and export step runs inside your browser tab using pure JavaScript. Your .env input is never sent or stored by this tool. Even so, you should always review generated outputs and rotate real production credentials if you think they were ever committed."
     },
     {
       "q": "Why does the linter warn on unquoted spaces, #, $, or & characters?",
-      "a": "Dotenv parsers across Node.js, Python, Docker Compose, and POSIX shells disagree on how to interpret unquoted special characters. A # without preceding whitespace may start a comment or stay literal, $ can trigger variable expansion, and spaces or & break when sourced in a shell. Wrapping values in double or single quotes ensures consistent behavior."
+      "a": "Dotenv parsers across Node.js, Python, Docker Compose, and POSIX shells disagree on how to interpret unquoted special characters. A # without preceding whitespace may start a comment or stay literal, $ can trigger variable expansion, and spaces or & break when sourced in a shell. Quotes keep spaces, # and & inside the value. For a literal $, use single quotes, because Docker Compose and POSIX shells can still expand variables inside double quotes."
     },
     {
       "q": "How does the possible secret detection work?",
@@ -69,7 +69,7 @@
     "preserveSafeKeysLabel": "Preserve safe defaults (PORT, NODE_ENV, LOG_LEVEL, etc.)",
     "preserveCommentsLabel": "Preserve comments and blank lines",
     "preserveExportLabel": "Preserve export prefix",
-    "sortKeysLabel": "Sort keys alphabetically (A–Z)",
+    "sortKeysLabel": "Sort keys by character code (A–Z before a–z)",
     "emptyOutput": "No parsed entries yet.",
     "compareHeading": "Compare against .env.example",
     "compareLoadSample": "Load sample template",

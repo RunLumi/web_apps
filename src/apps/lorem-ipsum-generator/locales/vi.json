@@ -1,8 +1,8 @@
 {
   "name": "Trình tạo văn bản mẫu Lorem Ipsum & theo chủ đề",
-  "title": "Tạo văn bản mẫu lorem ipsum theo chủ đề, xuất HTML và Markdown",
+  "title": "Tạo văn bản mẫu lorem ipsum theo chủ đề: HTML, Markdown",
   "summary": "Sinh văn bản giả có thể tái lập theo sáu chủ đề chọn lọc—Latin cổ điển, SaaS, cà phê & bánh, startup, tạp chí thiết kế và tiếng Việt—hỗ trợ xuất văn bản thuần, HTML và Markdown.",
-  "description": "Tạo nội dung giữ chỗ theo đoạn văn, câu, từ hoặc danh sách bằng hạt giống Mulberry32 cố định. Chọn chủ đề Latin hoặc 5 chủ đề chuyên biệt, thêm tiêu đề phụ, xem thống kê thời gian đọc và tải file .txt, .html, .md ngoại tuyến.",
+  "description": "Tạo lorem ipsum hoặc văn bản mẫu theo chủ đề thành đoạn, câu, từ hay danh sách. Lặp lại kết quả bằng seed và tải .txt, .html, .md ngoại tuyến.",
   "keywords": "tao lorem ipsum van ban mau dummy text placeholder chu de tieng viet html markdown seed",
   "steps": [
     "Chọn chủ đề (Latin cổ điển, Sản phẩm SaaS, Cà phê & Tiệm bánh, Công nghệ & Startup, Tạp chí Thiết kế hoặc Tiếng Việt), chọn đơn vị (đoạn văn, câu, từ hoặc mục danh sách) và nhập số lượng cần tạo.",
@@ -17,11 +17,11 @@
     },
     {
       "q": "Thẻ HTML hay ký hiệu Markdown có làm lệch số từ và ký tự không?",
-      "a": "Không. Bảng thống kê chỉ tính phần nội dung chữ thực tế gồm tiêu đề phụ, đoạn văn và mục danh sách, không tính các thẻ <p>, <li> hay tiền tố ## để bạn ước lượng dung lượng văn bản chính xác khi chuyển đổi định dạng."
+      "a": "Không. Số liệu được tính trên bản văn bản thuần: các thẻ như <p>, <li> và tiền tố ## không được tính, và con số không đổi khi bạn chuyển định dạng. Số ký tự bao gồm các dấu xuống dòng và \"- \" đứng trước mục danh sách trong văn bản thuần."
     },
     {
       "q": "Khi nào nên dùng chủ đề riêng thay cho Latin cổ điển?",
-      "a": "Latin cổ điển giúp người xem tập trung hoàn toàn vào bố cục. Trong khi đó, các chủ đề như SaaS, Cà phê & Tiệm bánh, Startup, Thiết kế biên tập và Tiếng Việt phản ánh chân thực cách xuống dòng, dấu tiếng Việt, viết hoa và giọng văn thực tế cho trang đích, bảng điều khiển và ấn phẩm."
+      "a": "Latin cổ điển giúp người xem tập trung hoàn toàn vào bố cục. Trong khi đó, các chủ đề như SaaS, Cà phê & Tiệm bánh, Startup, Thiết kế biên tập và Tiếng Việt phản ánh chân thực cách xuống dòng, dấu tiếng Việt, viết hoa và giọng văn thực tế cho trang đích, bảng điều khiển và ấn phẩm. Các chủ đề SaaS, cà phê, startup và thiết kế tạo văn bản tiếng Anh, còn chủ đề tiếng Việt tạo văn bản tiếng Việt."
     }
   ],
   "ui": {

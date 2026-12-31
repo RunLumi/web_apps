@@ -1,0 +1,70 @@
+{
+  "name": "Lorem Ipsum・テーマ別ダミーテキスト生成ツール",
+  "title": "Lorem Ipsum・テーマ別ダミーテキスト生成（HTML・Markdown対応）",
+  "summary": "クラシックラテン、英語の4テーマ（SaaS、コーヒーとベーカリー、スタートアップ、デザイン誌）、ベトナム語の計6テーマで再現できるダミー文章を作り、テキスト・HTML・Markdownで書き出せます。",
+  "description": "Lorem Ipsumや英語・ベトナム語のテーマ別ダミーテキストを段落・文・単語・リストで生成。シード値で同じ出力を再現し、.txt・.html・.mdで保存できます。",
+  "keywords": "lorem ipsum ジェネレーター ダミーテキスト 生成 ダミー文章 仮テキスト HTML Markdown シード値 Mulberry32 ベトナム語",
+  "steps": [
+    "テーマ（クラシックラテン、モダンSaaS、クラフトコーヒー、テックスタートアップ、デザインスタジオ、ベトナム語）と単位（段落、文、単語、リスト項目）を選び、数量を指定します。",
+    "長さ、出力形式（プレーンテキスト、HTML、Markdown）、定型の書き出し文や小見出しの有無を設定します。整数のシード値を入力すると同じ設定で同じ出力を再現でき、「再生成」を押すと別のパターンになります。",
+    "単語数、文字数、文の数、読了時間（1分あたり200語で計算）を確認し、出力をコピーするか、.txt・.html・.mdファイルとしてダウンロードします。"
+  ],
+  "example": "クラシックラテンの短い段落を1つ、プレーンテキストで、「『Lorem ipsum dolor sit amet…』で始める」をオン、小見出しをオフ、シード値42で生成すると、出力は次のとおりです。「Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ex enim non voluptas laborum lorem sint adipisci. Id sit ullamco adipiscing aliqua nesciunt.」この結果は33語、216文字、3文で、読了時間の目安は10秒（1分あたり200語）です。",
+  "faqs": [
+    {
+      "q": "ダミーテキストの生成にMulberry32の数値シードを使うのはなぜですか？",
+      "a": "シード値を使う擬似乱数生成器Mulberry32なら、ダミー文章を何度でも同じ内容で再現できます。シード値と設定をチームで共有すれば、モックアップ、デザインレビュー、ビジュアルリグレッションテストで毎回同じ段落を使えます。生成した文章を保存して配る必要はありません。"
+    },
+    {
+      "q": "HTMLタグやMarkdownの記号は単語数や文字数に含まれますか？",
+      "a": "含まれません。統計はプレーンテキスト版をもとに計算するため、<p>や<li>などのタグ、見出しの##は数えず、出力形式を切り替えても数値は変わりません。文字数には、プレーンテキストの改行とリスト項目の先頭の「- 」が含まれます。"
+    },
+    {
+      "q": "クラシックラテンではなく別のテーマを選ぶのはどんなときですか？",
+      "a": "クラシックラテンは、レビューする人がレイアウトだけに集中したいときに向いています。モダンSaaS、コーヒーとベーカリー、テック・スタートアップ、デザインスタジオの4テーマは英語の文章、ベトナム語テーマはベトナム語の文章で、ダッシュボード、ランディングページ、誌面テンプレートでの改行位置、大文字の使い方、声調記号、文章の雰囲気を確認できます。日本語の文章は生成しません。"
+    }
+  ],
+  "ui": {
+    "settingsHeading": "生成オプション",
+    "themeLabel": "テーマ",
+    "themeLatin": "クラシックラテン",
+    "themeSaas": "モダンプロダクト／SaaS（英語）",
+    "themeCoffee": "クラフトコーヒーとベーカリー（英語）",
+    "themeStartup": "テック・スタートアップ（英語）",
+    "themeEditorial": "デザインスタジオ／エディトリアル（英語）",
+    "themeVietnamese": "ベトナム語の読み物",
+    "unitLabel": "単位",
+    "unitParagraphs": "段落",
+    "unitSentences": "文",
+    "unitWords": "単語",
+    "unitList": "リスト項目",
+    "amountLabel": "数量",
+    "amountSliderLabel": "数量を調整",
+    "lengthLabel": "長さの設定",
+    "lengthShort": "短め",
+    "lengthMedium": "標準",
+    "lengthLong": "長め",
+    "formatLabel": "出力形式",
+    "formatPlain": "プレーンテキスト",
+    "formatHtml": "HTMLタグ付き",
+    "formatMarkdown": "Markdown",
+    "startWithClassic": "「Lorem ipsum dolor sit amet…」で始める（ラテン語テーマ）",
+    "includeSubheadings": "ランダムな小見出しを入れる",
+    "seedLabel": "シード値（出力を再現）",
+    "seedPlaceholder": "例：42",
+    "seedHint": "同じ整数（0〜4,294,967,295）と同じ設定を使えば、いつでも同じテキストを再現できます。",
+    "seedBadge": "シード値：{seed}",
+    "regenerateButton": "再生成",
+    "outputHeading": "生成されたテキスト",
+    "statWords": "単語数",
+    "statCharacters": "文字数",
+    "statSentences": "文の数",
+    "statReadingTime": "読了時間",
+    "readingSeconds": "{s}秒",
+    "readingMinutes": "{m}分",
+    "readingMinutesSeconds": "{m}分{s}秒",
+    "errorAmount": "この単位では{min}〜{max}の整数を入力してください。",
+    "errorSeed": "シード値には0〜{max}の整数を入力してください。",
+    "errorGeneric": "現在の設定ではテキストを生成できません。"
+  }
+}

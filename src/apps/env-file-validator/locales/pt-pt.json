@@ -17,7 +17,7 @@
     },
     {
       "q": "Porque é que o linter avisa sobre espaços, #, $ ou & sem aspas?",
-      "a": "Os parsers dotenv do Node.js, do Python, do Docker Compose e dos shells POSIX interpretam de forma diferente os caracteres especiais sem aspas. Um # sem espaço antes pode iniciar um comentário ou ficar como texto, o $ pode acionar a substituição de variáveis, e os espaços ou o & causam erros quando o shell lê o valor. Pôr o valor entre aspas duplas ou simples torna o comportamento consistente."
+      "a": "Os parsers dotenv do Node.js, do Python, do Docker Compose e dos shells POSIX interpretam de forma diferente os caracteres especiais sem aspas. Um # sem espaço antes pode iniciar um comentário ou ficar como texto, o $ pode acionar a substituição de variáveis, e os espaços ou o & causam erros quando o shell lê o valor. As aspas mantêm os espaços, # e & dentro do valor. Para um $ ficar literal, use aspas simples, porque o Docker Compose e os shells POSIX ainda podem expandir variáveis dentro de aspas duplas."
     },
     {
       "q": "Como funciona a deteção de possíveis segredos?",
@@ -69,7 +69,7 @@
     "preserveSafeKeysLabel": "Manter valores predefinidos seguros (PORT, NODE_ENV, LOG_LEVEL, etc.)",
     "preserveCommentsLabel": "Manter comentários e linhas em branco",
     "preserveExportLabel": "Manter o prefixo export",
-    "sortKeysLabel": "Ordenar chaves por ordem alfabética (A–Z)",
+    "sortKeysLabel": "Ordenar chaves por código de carácter (A–Z antes de a–z)",
     "emptyOutput": "Ainda não há entradas lidas.",
     "compareHeading": "Comparar com .env.example",
     "compareLoadSample": "Usar modelo de exemplo",
