@@ -32,6 +32,10 @@
     "columns": "Mga column",
     "firstFiveRows": "Unang 5 row",
     "converting": "Nagko-convert…",
-    "emptyPrompt": "I-paste ang JSON para magsimula."
+    "emptyPrompt": "I-paste ang JSON para magsimula.",
+    "inputFormat": "Format ng input",
+    "formatAuto": "Awtomatikong tukuyin",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

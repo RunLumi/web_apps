@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
 import { formatNumber, localeDefaults } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
-import type { convert } from './convert';
+import type { InputFormat, convert } from './convert';
 
 const sample = JSON.stringify(
   [
@@ -17,6 +17,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const [source, setSource] = useState(sample);
   const [sep, setSep] = useState<string>(() => localeDefaults(lang).csvDelimiter);
   const [safe, setSafe] = useState(true);
+  const [format, setFormat] = useState<InputFormat>('auto');
   const [out, setOut] = useState<ReturnType<typeof convert>>();
   const [error, setError] = useState('');
   const errorId = useId();
@@ -36,7 +37,7 @@ export default function App({ lang, ui, common }: AppProps) {
           worker?.terminate();
         };
         worker.onerror = () => setError('worker');
-        worker.postMessage({ source, sep, safe });
+        worker.postMessage({ source, sep, safe, format });
       } catch {
         setError('worker');
       }
@@ -45,7 +46,7 @@ export default function App({ lang, ui, common }: AppProps) {
       clearTimeout(timer);
       worker?.terminate();
     };
-  }, [source, sep, safe]);
+  }, [source, sep, safe, format]);
 
   const errors: Record<string, string> = {
     limit: ui.errorLimit,
@@ -73,6 +74,14 @@ export default function App({ lang, ui, common }: AppProps) {
           onChange={(e) => setSource(e.target.value)}
         />
         <label>
+          {ui.inputFormat}
+          <select value={format} onChange={(e) => setFormat(e.target.value as InputFormat)}>
+            <option value="auto">{ui.formatAuto}</option>
+            <option value="json">{ui.formatJson}</option>
+            <option value="jsonl">{ui.formatJsonl}</option>
+          </select>
+        </label>
+        <label>
           {ui.delimiter}
           <select value={sep} onChange={(e) => setSep(e.target.value)}>
             <option value=",">{ui.comma} (,)</option>
@@ -95,7 +104,7 @@ export default function App({ lang, ui, common }: AppProps) {
             <p className="meta">
               {/* Label first: a noun after a count changes form by number in many languages. */}
               {ui.rows}: {formatNumber(lang, out.rows)} · {ui.columns}: {formatNumber(lang, out.columns)}{' '}
-              · {ui.firstFiveRows}
+              · {out.format === 'jsonl' ? ui.formatJsonl : ui.formatJson} · {ui.firstFiveRows}
             </p>
           ) : (
             <p>{source.trim() ? ui.converting : ui.emptyPrompt}</p>

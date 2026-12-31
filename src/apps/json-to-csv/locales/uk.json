@@ -32,6 +32,10 @@
     "columns": "Стовпці",
     "firstFiveRows": "Перші 5 рядків",
     "converting": "Перетворення…",
-    "emptyPrompt": "Вставте JSON, щоб почати."
+    "emptyPrompt": "Вставте JSON, щоб почати.",
+    "inputFormat": "Вхідний формат",
+    "formatAuto": "Автоматичне визначення",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

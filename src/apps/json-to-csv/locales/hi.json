@@ -32,6 +32,10 @@
     "columns": "कॉलम",
     "firstFiveRows": "पहली 5 पंक्तियां",
     "converting": "बदला जा रहा है…",
-    "emptyPrompt": "शुरू करने के लिए JSON चिपकाएं।"
+    "emptyPrompt": "शुरू करने के लिए JSON चिपकाएं।",
+    "inputFormat": "इनपुट फ़ॉर्मैट",
+    "formatAuto": "अपने-आप पहचानें",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

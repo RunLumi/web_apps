@@ -32,6 +32,10 @@
     "columns": "colonne",
     "firstFiveRows": "Prime 5 righe",
     "converting": "Conversione in corso…",
-    "emptyPrompt": "Incolla un JSON per iniziare."
+    "emptyPrompt": "Incolla un JSON per iniziare.",
+    "inputFormat": "Formato di input",
+    "formatAuto": "Rilevamento automatico",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }
