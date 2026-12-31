@@ -15,6 +15,9 @@ import {
   type InputMode,
   type PresetId,
 } from './ieee754';
+// A linked file, not <style>: the site's CSP blocks inline style elements.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 const PRESET_LIST: readonly { id: PresetId; labelKey: string }[] = [
   { id: 'pointOne', labelKey: 'presetPointOne' },
@@ -28,165 +31,6 @@ const PRESET_LIST: readonly { id: PresetId; labelKey: string }[] = [
   { id: 'minSubnormal', labelKey: 'presetMinSubnormal' },
   { id: 'one', labelKey: 'presetOne' },
 ];
-
-const BIT_GRID_CSS = `
-.ieee754-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.ieee754-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
-  font-size: 0.875rem;
-}
-.ieee754-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.ieee754-swatch {
-  width: 0.85rem;
-  height: 0.85rem;
-  border-radius: 3px;
-  display: inline-block;
-  border: 1px solid transparent;
-}
-.ieee754-swatch-sign {
-  background: #dc2626;
-  border-color: #b91c1c;
-}
-.ieee754-swatch-exp {
-  background: #0284c7;
-  border-color: #0369a1;
-}
-.ieee754-swatch-mant {
-  background: #16a34a;
-  border-color: #15803d;
-}
-.ieee754-bit-groups {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  align-items: flex-start;
-  direction: ltr;
-}
-.ieee754-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  min-width: 0;
-  max-width: 100%;
-}
-.ieee754-group-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  opacity: 0.85;
-}
-.ieee754-bits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem;
-}
-.ieee754-bit {
-  width: 1.75rem;
-  height: 2.05rem;
-  padding: 0;
-  border-radius: 5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.08rem;
-  transition: transform 0.08s ease, filter 0.12s ease;
-  color: inherit;
-}
-.ieee754-bit:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-}
-.ieee754-bit:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-.ieee754-bit-idx {
-  font-size: 0.5rem;
-  font-weight: 500;
-  opacity: 0.72;
-}
-.ieee754-bit-sign {
-  background: rgba(220, 38, 38, 0.12);
-  border: 1px solid rgba(220, 38, 38, 0.55);
-  color: #dc2626;
-}
-.ieee754-bit-sign[aria-pressed='true'] {
-  background: #dc2626;
-  border-color: #991b1b;
-  color: #fff;
-}
-.ieee754-bit-exp {
-  background: rgba(2, 132, 199, 0.12);
-  border: 1px solid rgba(2, 132, 199, 0.55);
-  color: #0284c7;
-}
-.ieee754-bit-exp[aria-pressed='true'] {
-  background: #0284c7;
-  border-color: #075985;
-  color: #fff;
-}
-.ieee754-bit-mant {
-  background: rgba(22, 163, 74, 0.12);
-  border: 1px solid rgba(22, 163, 74, 0.55);
-  color: #16a34a;
-}
-.ieee754-bit-mant[aria-pressed='true'] {
-  background: #16a34a;
-  border-color: #166534;
-  color: #fff;
-}
-.ieee754-bit-nibble-gap {
-  margin-inline-end: 0.28rem;
-}
-.ieee754-exact {
-  word-break: break-all;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-.ieee754-formula {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-.ieee754-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.75rem;
-}
-.ieee754-stat-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-.ieee754-stat-value {
-  word-break: break-word;
-  overflow-wrap: anywhere;
-}
-@media (max-width: 480px) {
-  .ieee754-bit {
-    width: 1.55rem;
-    height: 1.9rem;
-    font-size: 0.82rem;
-  }
-}
-`;
 
 function formatError(
   ui: Record<string, string>,
@@ -430,7 +274,7 @@ export default function App({ ui, common }: AppProps) {
 
   return (
     <div className="stack">
-      <style>{BIT_GRID_CSS}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       <div className="panel stack">
         <div className="stack">

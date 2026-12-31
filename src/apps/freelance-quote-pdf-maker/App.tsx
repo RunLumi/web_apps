@@ -68,6 +68,9 @@ import {
   type ValidationIssue,
   type ValidityDays,
 } from './quote';
+// A linked file, not <style>: the site's CSP blocks inline style elements.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 function formatFileSize(
   bytes: number,
@@ -455,172 +458,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div className="stack fqpm-root">
-      <style>{`
-        .fqpm-swatches {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.45rem;
-        }
-        .fqpm-swatch {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.4rem;
-          padding: 0.35rem 0.65rem;
-          border-radius: 999px;
-          border: 1px solid var(--border, #cbd5e1);
-          background: transparent;
-          color: inherit;
-          cursor: pointer;
-          font-size: 0.85rem;
-        }
-        .fqpm-swatch[aria-pressed="true"] {
-          border-width: 2px;
-          font-weight: 600;
-        }
-        .fqpm-dot {
-          width: 0.75rem;
-          height: 0.75rem;
-          border-radius: 999px;
-          display: inline-block;
-        }
-        .fqpm-templates {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-          gap: 0.55rem;
-        }
-        .fqpm-template-btn {
-          text-align: start;
-          padding: 0.65rem 0.75rem;
-          border-radius: 0.6rem;
-          border: 1px solid var(--border, #cbd5e1);
-          background: transparent;
-          color: inherit;
-          cursor: pointer;
-          display: grid;
-          gap: 0.2rem;
-        }
-        .fqpm-template-btn[aria-pressed="true"] {
-          border-width: 2px;
-          font-weight: 600;
-        }
-        .fqpm-item-card {
-          border: 1px solid var(--border, #cbd5e1);
-          border-radius: 0.65rem;
-          padding: 0.75rem;
-          display: grid;
-          gap: 0.55rem;
-        }
-        .fqpm-item-card.is-optional {
-          border-style: dashed;
-        }
-        .fqpm-item-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
-          gap: 0.5rem;
-        }
-        .fqpm-check-row {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 0.9rem;
-        }
-        .fqpm-check-label {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.35rem;
-          font-size: 0.88rem;
-          cursor: pointer;
-        }
-        .fqpm-preview-shell {
-          position: sticky;
-          top: 1rem;
-        }
-        .fqpm-paper {
-          background: #ffffff;
-          color: #1e293b;
-          border-radius: 0.5rem;
-          border: 1px solid #d1d5db;
-          box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
-          overflow: hidden;
-          font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-          font-size: clamp(0.68rem, 0.78vw, 0.8rem);
-          line-height: 1.42;
-        }
-        .fqpm-paper-body {
-          padding: 1.35rem 1.45rem;
-          display: grid;
-          gap: 1rem;
-        }
-        .fqpm-paper table {
-          width: 100%;
-          border-collapse: collapse;
-          font-size: 0.88em;
-        }
-        .fqpm-paper th,
-        .fqpm-paper td {
-          padding: 0.38rem 0.35rem;
-          border-bottom: 1px solid #e2e8f0;
-          vertical-align: top;
-        }
-        .fqpm-paper th {
-          font-size: 0.78em;
-          letter-spacing: 0.04em;
-          text-transform: uppercase;
-        }
-        .fqpm-num {
-          text-align: end;
-          white-space: nowrap;
-        }
-        .fqpm-badge {
-          display: inline-block;
-          font-size: 0.75em;
-          font-weight: 700;
-          padding: 0.1rem 0.45rem;
-          border-radius: 999px;
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
-        }
-        .fqpm-sig-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 1.25rem;
-          margin-top: 0.45rem;
-        }
-        .fqpm-sig-line {
-          border-bottom: 1px dashed #64748b;
-          height: 1.9rem;
-        }
-        @media (max-width: 900px) {
-          .fqpm-preview-shell {
-            position: static;
-          }
-        }
-        @media (max-width: 480px) {
-          .fqpm-sig-grid {
-            grid-template-columns: 1fr;
-          }
-          .fqpm-paper-body {
-            padding: 1rem;
-          }
-        }
-        @media print {
-          body * {
-            visibility: hidden !important;
-          }
-          .fqpm-paper,
-          .fqpm-paper * {
-            visibility: visible !important;
-          }
-          .fqpm-paper {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            box-shadow: none !important;
-            border: none !important;
-            border-radius: 0 !important;
-          }
-        }
-      `}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {/* Starter Samples & Draft IO Bar */}
       <div className="panel stack">
@@ -1433,7 +1271,7 @@ export default function App({ lang, ui, common }: AppProps) {
           </div>
 
           {/* LIVE EDITORIAL PAPER PREVIEW */}
-          <article className="fqpm-paper" aria-label={ui.previewHeading}>
+          <article className="fqpm-paper" data-print-area aria-label={ui.previewHeading}>
             {/* Template-specific Header */}
             {form.templateId === 'executive_split' && (
               <>

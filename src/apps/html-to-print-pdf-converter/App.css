@@ -1,0 +1,20 @@
+@media print {
+  .html-pdf-print-sheet {
+    display: block !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .html-pdf-print-sheet thead {
+    display: table-header-group;
+  }
+  .html-pdf-print-sheet tr,
+  .html-pdf-print-sheet blockquote,
+  .html-pdf-print-sheet pre {
+    break-inside: avoid;
+  }
+}

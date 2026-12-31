@@ -29,6 +29,9 @@ import {
   type MatterPhase,
   type PeriodicElement,
 } from './elements';
+// A linked file, not <style>: the site's CSP blocks inline style elements.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 function getCategoryLabel(ui: Record<string, string>, category: ElementCategory): string {
   switch (category) {
@@ -254,152 +257,6 @@ function BohrDiagram({
   );
 }
 
-const PT_CSS = `
-.pt-grid-wrap {
-  padding-bottom: 0.4rem;
-}
-.pt-grid {
-  display: grid;
-  grid-template-columns: repeat(18, minmax(44px, 1fr));
-  grid-template-rows: repeat(7, auto) 12px repeat(2, auto);
-  gap: 3px;
-  min-width: 830px;
-}
-.pt-cell {
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 56px;
-  padding: 3px 2px 4px;
-  border-radius: 6px;
-  border: 1.5px solid transparent;
-  cursor: pointer;
-  font: inherit;
-  line-height: 1.1;
-  transition: transform 120ms ease, opacity 140ms ease, box-shadow 120ms ease;
-  position: relative;
-  text-align: center;
-}
-.pt-cell:hover {
-  transform: translateY(-1px) scale(1.04);
-  z-index: 2;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
-}
-.pt-cell:focus-visible {
-  outline: 2.5px solid currentColor;
-  outline-offset: 2px;
-  z-index: 3;
-}
-.pt-cell-selected {
-  box-shadow: 0 0 0 2.5px #0f172a, 0 4px 14px rgba(15, 23, 42, 0.22);
-  z-index: 4;
-}
-.pt-cell-dimmed {
-  opacity: 0.2;
-}
-.pt-cell-top {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 2px;
-  font-size: 0.62rem;
-  font-weight: 600;
-}
-.pt-phase-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  flex-shrink: 0;
-}
-.pt-cell-symbol {
-  font-size: 0.98rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.pt-cell-metric {
-  font-size: 0.56rem;
-  opacity: 0.86;
-  font-variant-numeric: tabular-nums;
-}
-.pt-series-marker {
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  border: 1.5px dashed;
-  padding: 4px 2px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  cursor: pointer;
-  min-height: 56px;
-  line-height: 1.2;
-}
-.pt-series-label {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-inline-end: 6px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  opacity: 0.78;
-}
-.pt-bohr-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-.pt-bohr-svg {
-  width: 100%;
-  max-width: 280px;
-  height: auto;
-  display: block;
-}
-.pt-chip-active {
-  font-weight: 700;
-  box-shadow: inset 0 0 0 2px currentColor;
-}
-.pt-phase-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.28rem 0.62rem;
-  border-radius: 999px;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-.pt-inspector-grid {
-  display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-@media (max-width: 720px) {
-  .pt-inspector-grid {
-    grid-template-columns: 1fr;
-  }
-}
-@keyframes pt-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pt-cell {
-    transition: none;
-  }
-  .pt-bohr-svg g {
-    animation: none !important;
-  }
-}
-`;
-
 export default function App({ lang, ui, common }: AppProps) {
   const [selectedZ, setSelectedZ] = useState<number>(DEFAULT_ELEMENT_Z);
   const [temperatureK, setTemperatureK] = useState<number>(ROOM_TEMP_K);
@@ -500,7 +357,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div className="stack">
-      <style>{PT_CSS}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {/* Controls panel */}
       <div className="panel stack">

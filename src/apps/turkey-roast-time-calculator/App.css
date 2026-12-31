@@ -1,0 +1,14 @@
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .kitchen-print-card {
+    border: 1px solid #111827 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}

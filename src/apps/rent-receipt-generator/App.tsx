@@ -46,23 +46,9 @@ import {
   type RentReceiptInput,
   type RentReceiptTotals,
 } from './receipt';
-
-const PRINT_CSS = `
-@media print {
-  body * { visibility: hidden !important; }
-  .rent-receipt-print-zone, .rent-receipt-print-zone * { visibility: visible !important; }
-  .rent-receipt-print-zone {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0.25in !important;
-    background: #ffffff !important;
-    z-index: 99999 !important;
-  }
-  .rent-receipt-no-print { display: none !important; }
-}
-`;
+// A linked file, not <style>: the site's CSP blocks inline style elements.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 function formatTemplate(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (match, key) =>
@@ -817,7 +803,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div className="split" dir={dir}>
-      <style>{PRINT_CSS}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {/* Left: Structured Form Panels */}
       <div className="stack rent-receipt-no-print">
@@ -1314,7 +1300,7 @@ export default function App({ lang, ui, common }: AppProps) {
                 </span>
               </div>
 
-              <div className="rent-receipt-print-zone stack" style={{ gap: '0.75rem' }}>
+              <div className="rent-receipt-print-zone stack" data-print-area style={{ gap: '0.75rem' }}>
                 {receipt.layoutMode === 'duplicate' ? (
                   <>
                     <ReceiptPreviewCard

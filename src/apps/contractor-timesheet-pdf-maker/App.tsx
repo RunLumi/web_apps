@@ -52,26 +52,9 @@ import {
   type TimesheetInput,
   type TimesheetTotals,
 } from './timesheet';
-
-const PRINT_CSS = `
-@media print {
-  body * { visibility: hidden !important; }
-  .ts-print-zone, .ts-print-zone * { visibility: visible !important; }
-  .ts-print-zone {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0.25in !important;
-    background: #ffffff !important;
-    color: #111827 !important;
-    z-index: 99999 !important;
-    box-shadow: none !important;
-    border: none !important;
-  }
-  .ts-no-print { display: none !important; }
-}
-`;
+// A linked file, not <style>: the site's CSP blocks inline style elements.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 function formatTemplate(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (match, key) =>
@@ -462,6 +445,7 @@ function TimesheetPreview({
   return (
     <div
       className="ts-print-zone"
+      data-print-area
       style={{
         background: '#ffffff',
         color: '#111827',
@@ -953,7 +937,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div dir={dir} className="stack" style={{ gap: '1.25rem' }}>
-      <style>{PRINT_CSS}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {/* Honesty / W-9 Scope Notice */}
       <div

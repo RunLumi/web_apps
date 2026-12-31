@@ -54,6 +54,9 @@ import {
   type OperationId,
   type StrategyHint,
 } from './drill';
+// A linked file, not <style>: the site's CSP blocks inline style elements.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 type Phase = 'ready' | 'running' | 'finished';
 
@@ -720,58 +723,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div className="stack mm-root">
-      <style>{`
-        .mm-ops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-        .mm-op-btn { min-height: 48px; padding: 8px 10px; justify-content: flex-start; gap: 8px; text-align: start; font-size: 14px; }
-        .mm-op-sym { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; font-weight: 700; font-size: 16px; background: #eef2f6; color: var(--navy); flex-shrink: 0; }
-        .mm-op-btn[aria-pressed='true'] .mm-op-sym { background: var(--blue); color: white; }
-        .mm-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-        .mm-pill { min-height: 40px; padding: 6px 12px; font-size: 14px; }
-        .mm-preview-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 20px; text-align: center; display: grid; gap: 8px; }
-        .mm-badge { display: inline-flex; align-items: center; justify-self: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--blue); font-size: 12px; font-weight: 600; }
-        .mm-equation-preview { font-size: clamp(32px, 5vw, 48px); font-weight: 700; color: var(--navy); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-        .mm-chart-wrap { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: grid; gap: 10px; }
-        .mm-svg { display: block; width: 100%; height: auto; max-width: 100%; }
-        .mm-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
-        .mm-progress-track { width: 100%; height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
-        .mm-progress-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.15s ease-out; }
-        .mm-live-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-        .mm-mini-stat { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; min-width: 0; }
-        .mm-mini-stat .meta { display: block; font-size: 11px; }
-        .mm-mini-val { display: block; font-size: clamp(20px, 3vw, 26px); font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.25; }
-        .mm-arena { background: white; border: 2px solid var(--border); border-radius: 12px; padding: 24px 18px; display: grid; gap: 18px; justify-items: center; transition: border-color 0.15s, background-color 0.15s; }
-        .mm-arena.flash-correct { border-color: #16a34a; background: #f0fdf4; }
-        .mm-arena.flash-wrong { border-color: var(--risk); background: #fef2f2; }
-        .mm-prompt-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; width: 100%; }
-        .mm-equation-live { font-size: clamp(34px, 7vw, 56px); font-weight: 700; color: var(--navy); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-        .mm-answer-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
-        .mm-answer-input { width: min(200px, 58vw) !important; font-size: clamp(26px, 5vw, 38px) !important; font-weight: 700 !important; text-align: center; font-variant-numeric: tabular-nums; padding: 10px 14px !important; }
-        .mm-feedback { font-size: 14px; font-weight: 600; min-height: 22px; display: inline-flex; align-items: center; gap: 6px; }
-        .mm-feedback.correct { color: #15803d; }
-        .mm-feedback.wrong, .mm-feedback.skipped { color: var(--risk); }
-        .mm-numpad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(320px, 100%); }
-        .mm-key { min-height: 48px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
-        .mm-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-        .mm-stat-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 14px; min-width: 0; }
-        .mm-stat-card .stat { font-size: clamp(26px, 3.6vw, 40px); letter-spacing: -0.03em; }
-        .mm-status-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-        .mm-status-pill.ok { background: #dcfce7; color: #166534; }
-        .mm-status-pill.err { background: #fee2e2; color: #991b1b; }
-        .mm-status-pill.slow { background: #fef3c7; color: #92400e; }
-        .mm-details { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; background: white; }
-        .mm-details summary { cursor: pointer; font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: 8px; list-style: none; }
-        .mm-details-body { margin-top: 14px; display: grid; gap: 12px; }
-        .mm-range-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-        @media (max-width: 720px) {
-          .mm-ops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .mm-live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .mm-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (max-width: 420px) {
-          .mm-range-grid { grid-template-columns: 1fr; }
-          .mm-ops { grid-template-columns: 1fr; }
-        }
-      `}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {phase === 'ready' && (
         <div className="split">

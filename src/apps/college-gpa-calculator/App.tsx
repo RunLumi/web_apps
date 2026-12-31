@@ -48,6 +48,9 @@ import {
   type StandingThresholds,
   type ValidationIssue,
 } from './gpa';
+// A linked file, not <style>: the site's CSP blocks inline style elements.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 const SCALE_LABEL_KEYS: Record<ScaleId, string> = {
   'us-4-pm': 'scaleUs4Pm',
@@ -89,119 +92,6 @@ const ISSUE_LABEL_KEYS: Record<ValidationIssue['code'], string> = {
   'threshold-order': 'errThresholdOrder',
   'repeat-exceeds-prior': 'errRepeatExceedsPrior',
 };
-
-const PRINT_CSS = `
-.gpa-root .gpa-kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0.75rem;
-}
-.gpa-root .gpa-kpi {
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--line, #d8dee4);
-  border-radius: 12px;
-  background: var(--bg, transparent);
-}
-.gpa-root .gpa-kpi-val {
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-.gpa-root .gpa-kpi-sub {
-  font-size: 0.82rem;
-  opacity: 0.78;
-  margin-top: 0.15rem;
-}
-.gpa-root .gpa-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  border: 1px solid currentColor;
-  white-space: nowrap;
-}
-.gpa-root .gpa-badge-good { color: #0f766e; background: rgba(15,118,110,0.08); }
-.gpa-root .gpa-badge-warn { color: #b45309; background: rgba(180,83,9,0.08); }
-.gpa-root .gpa-badge-bad { color: #b91c1c; background: rgba(185,28,28,0.08); }
-.gpa-root .gpa-badge-info { color: #1d4ed8; background: rgba(29,78,216,0.08); }
-.gpa-root .gpa-course-table input,
-.gpa-root .gpa-course-table select {
-  width: 100%;
-  min-width: 0;
-  font-size: 0.88rem;
-  padding: 0.35rem 0.45rem;
-}
-.gpa-root .gpa-course-table th {
-  font-size: 0.78rem;
-  white-space: nowrap;
-}
-.gpa-root .gpa-course-table td {
-  vertical-align: middle;
-}
-.gpa-root .gpa-repeat-row td {
-  background: rgba(29,78,216,0.04);
-  padding: 0.45rem 0.6rem;
-}
-.gpa-root .gpa-scale-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-.gpa-root .gpa-pill {
-  padding: 0.4rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--line, #cbd5e1);
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-.gpa-root .gpa-pill[aria-pressed="true"] {
-  background: var(--accent, #2563eb);
-  border-color: var(--accent, #2563eb);
-  color: #fff;
-}
-.gpa-root .gpa-sem-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-.gpa-root .gpa-sem-title-input {
-  font-weight: 700;
-  font-size: 1rem;
-  max-width: 240px;
-  padding: 0.3rem 0.5rem;
-}
-.gpa-root .gpa-solver-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.75rem;
-}
-.gpa-root .gpa-alert {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: 10px;
-  border: 1px solid #d97706;
-  background: rgba(217,119,6,0.08);
-  font-size: 0.88rem;
-}
-.gpa-root .gpa-print-only { display: none; }
-@media print {
-  .gpa-root .gpa-no-print { display: none !important; }
-  .gpa-root .gpa-print-only { display: block !important; font-size: 0.82rem; opacity: 0.8; margin-top: 1rem; }
-  .gpa-root .panel { break-inside: avoid; border-color: #cbd5e1 !important; box-shadow: none !important; }
-  .gpa-root input, .gpa-root select { border: none !important; background: transparent !important; padding: 0 !important; appearance: none !important; -webkit-appearance: none !important; }
-}
-`;
 
 function fmtDec(lang: AppProps['lang'], value: number, digits = 2): string {
   return formatNumber(lang, value, {
@@ -680,8 +570,8 @@ export default function App({ lang, ui, common }: AppProps) {
   })();
 
   return (
-    <div className="gpa-root stack" dir={dir} style={{ gap: '1.15rem' }}>
-      <style>{PRINT_CSS}</style>
+    <div className="gpa-root stack" data-print-area dir={dir} style={{ gap: '1.15rem' }}>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {/* Scale Selector & Top Actions */}
       <section className="panel stack gpa-no-print" style={{ gap: '0.75rem' }}>
