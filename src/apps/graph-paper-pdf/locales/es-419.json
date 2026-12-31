@@ -5,7 +5,7 @@
   "description": "Crea hojas cuadriculadas, punteadas, rayadas, isométricas y hexagonales en PDF vectorial. A4, Carta, A5 o Legal; ajusta espaciado, margen y color.",
   "keywords": "papel cuadriculado para imprimir hoja punteada pdf bullet journal hojas rayadas papel isométrico papel hexagonal cuadrícula carta a4 generador pdf",
   "steps": [
-    "Elige una pestaña de diseño: Puntos, Cuadrícula, Rayado, Isométrico o Hexagonal.",
+    "Elige un botón de diseño: Puntos, Cuadrícula, Rayado, Isométrico o Hexagonal.",
     "Selecciona el tamaño de papel y la orientación, y luego ajusta espaciado, margen, grosor, opacidad, color predefinido o código hex y cantidad de páginas.",
     "Revisa la vista previa a escala y los datos de la hoja, y haz clic en Descargar PDF para guardar tu archivo vectorial de varias páginas."
   ],

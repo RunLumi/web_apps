@@ -2,10 +2,10 @@
   "name": "Luyện nghe quãng nhạc",
   "title": "Bài tập luyện tai nghe quãng nhạc trực tuyến",
   "summary": "Rèn tai nghe toàn bộ 13 quãng nhạc từ quãng 1 đến quãng 8 với chế độ đi lên, đi xuống, hòa âm, âm sắc ấm, gợi ý bài hát, thống kê phiên tập và bàn phím mẫu.",
-  "description": "Luyện nhận diện các quãng nhạc từ P1 (quãng 1 đúng) đến P8 (quãng 8 đúng) ngay trong trình duyệt bằng Web Audio API. Chọn mức cơ bản, trung bình, tất cả hoặc tùy chỉnh, đổi hướng phát, âm sắc, thời lượng, quãng nốt gốc, nghe so sánh trực tiếp trên bàn phím mẫu và theo dõi độ chính xác cùng chuỗi trả lời đúng.",
+  "description": "Luyện tai nghe quãng nhạc từ quãng 1 đến quãng 8. Chọn bộ quãng và hướng phát, rồi theo dõi độ chính xác cùng chuỗi trả lời đúng.",
   "keywords": "luyện nghe quãng nhạc luyện tai âm nhạc nhạc lý nhận diện cao độ cảm âm tương đối quãng 5 quãng 3 bài tập nghe bàn phím mẫu",
   "steps": [
-    "Chọn mức độ khó (Cơ bản, Trung bình, Tất cả 13 quãng hoặc bật/tắt từng quãng Tùy chỉnh), chọn hướng phát (đi lên, đi xuống, hòa âm hoặc ngẫu nhiên), sau đó chỉnh âm sắc, thời lượng nốt và dải nốt gốc (C3–C5).",
+    "Chọn mức độ khó (Cơ bản (5), Trung bình (10) hoặc Tất cả 13), hoặc bật/tắt từng quãng để tạo bộ Tùy chỉnh. Chọn chế độ phát (Đi lên, Đi xuống, Hòa âm hoặc Ngẫu nhiên), rồi chỉnh âm sắc, thời lượng mỗi nốt và dải nốt gốc (C3–C5).",
     "Nhấn Phát quãng để nghe hai nốt nhạc được tổng hợp cục bộ êm tai, rồi chọn tên quãng tương ứng — bật gợi ý bài hát bất kỳ lúc nào để nhớ giai điệu quen thuộc.",
     "Theo dõi điểm số, độ chính xác, chuỗi đúng và bảng thống kê từng quãng, hoặc chuyển sang thẻ Bàn phím mẫu để nghe và so sánh trực tiếp mọi quãng."
   ],

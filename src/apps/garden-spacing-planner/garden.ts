@@ -210,7 +210,17 @@ export function convertFieldUnits(raw: string, kind: FieldKind, to: UnitSystem):
   const decimals = kind === 'bed' ? 4 : 2;
   const exact = num * (to === 'metric' ? toMetric : 1 / toMetric);
   const scale = 10 ** decimals;
-  let next = Math.round(exact * scale) / scale || exact;
+  // Back to imperial the values are inexact: round the bed up and the spacing down, so a plant that
+  // fit before still fits (10 cm is 3.937 in, and 3.94 in would drop a row). The 1 in minimum
+  // spacing is the exception: smaller spacings are raised to it.
+  const round =
+    to === 'metric' || kind === 'depth'
+      ? Math.round
+      : kind === 'bed'
+        ? (v: number) => Math.ceil(v - 1e-6)
+        : (v: number) => Math.floor(v + 1e-6);
+  const places = to === 'imperial' && kind === 'spacing' ? 10 ** 4 : scale;
+  let next = round(exact * places) / places || exact;
 
   const [fromMin, fromMax] = FIELD_LIMITS[kind][from];
   if (num >= fromMin && num <= fromMax) {

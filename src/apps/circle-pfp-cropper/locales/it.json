@@ -5,7 +5,7 @@
   "description": "Crea una foto profilo rotonda: sposta, zoom 1×–5×, ruota, capovolgi, aggiungi bordo, sfumatura o anello ed esporta in PNG o WebP fino a 2048 px.",
   "keywords": "ritagliare foto a cerchio foto profilo rotonda creare avatar rotondo bordo sfumato anello pfp discord slack github x",
   "steps": [
-    "Carica una foto JPEG, PNG o WebP (o usa il ritratto di esempio), poi trascina l’anteprima per posizionare il soggetto nel cerchio.",
+    "Apri una foto JPEG, PNG o WebP (o usa il ritratto di esempio), poi trascina l’anteprima per posizionare il soggetto nel cerchio.",
     "Regola zoom, rotazione e capovolgimento orizzontale o verticale, poi personalizza il bordo (tinta unita, sfumatura a 2 colori o anello con spazio) e lo sfondo.",
     "Controlla le anteprime a 128 px, 64 px e 32 px, scegli la risoluzione di uscita (256–2048 px) e il formato (PNG o WebP), quindi scarica."
   ],
@@ -70,7 +70,7 @@
     "previewHeading": "Anteprima in tempo reale",
     "canvasAriaLabel": "Anteprima del ritaglio rotondo della foto profilo. Trascina o usa i tasti freccia per spostare l’immagine.",
     "dragHint": "Trascina nel cerchio per spostare la foto · Usa le frecce per ritocchi precisi",
-    "emptyPrompt": "Carica una foto o il ritratto di esempio per iniziare a ritagliare.",
+    "emptyPrompt": "Apri una foto o usa il ritratto di esempio per iniziare a ritagliare.",
     "statResolution": "Dimensione di uscita",
     "statFileSize": "Dimensione del file",
     "statClipDiameter": "Diametro della foto",

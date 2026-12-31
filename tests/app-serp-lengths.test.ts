@@ -92,6 +92,7 @@ const APPS = [
   'garden-spacing-planner',
   'circle-pfp-cropper',
   'youtube-timestamp-validator',
+  'interval-ear-trainer',
 ] as const;
 
 for (const slug of APPS) {

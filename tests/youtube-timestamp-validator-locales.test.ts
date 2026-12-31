@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
 const app = new URL('../src/apps/youtube-timestamp-validator/', import.meta.url);
 const dir = new URL('locales/', app);
 const packs = new Map<string, Record<string, unknown>>(
@@ -32,6 +32,8 @@ const SHARED_TOKENS = new Set([
   'Error',
   'General',
   'Status',
+  // loan word used by fr, it and pt-br
+  'Timestamp',
 ]);
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {

@@ -2,10 +2,10 @@
   "name": "Interval ear trainer",
   "title": "Musical interval and ear training audio drill",
   "summary": "Train your ear on all 13 musical intervals from unison to octave with ascending, descending, and harmonic playback, warm synth tones, song mnemonics, session stats, and a reference keyboard.",
-  "description": "Practice identifying musical intervals from P1 (unison) to P8 (octave) directly in your browser using Web Audio API. Switch between beginner, intermediate, full, or custom interval sets, adjust playback direction, waveform, duration, and root range, compare intervals on an interactive reference keyboard, and track accuracy and streaks.",
+  "description": "Practice musical intervals by ear, from unison to octave. Choose an interval set and playback direction, then track your accuracy and streaks.",
   "keywords": "ear training interval trainer music theory pitch recognition relative pitch intervals p5 m3 audio quiz reference keyboard sight singing",
   "steps": [
-    "Choose a difficulty preset (Beginner, Intermediate, All 13, or click Custom pills), pick a playback direction (ascending, descending, harmonic, or random), and adjust tone, duration, and root range (C3–C5).",
+    "Choose a difficulty preset (Beginner (5), Intermediate (10) or All 13), or toggle single intervals to make a Custom set. Pick a playback mode (Ascending, Descending, Harmonic or Random), then adjust the sound, note duration and root note range (C3–C5).",
     "Press Play Interval to hear the two notes synthesized locally with click-free envelopes, then select the matching interval—enable song hints whenever you want classic mnemonic cues.",
     "Track your score, accuracy, and streaks across the session breakdown table, or switch to the Reference Keyboard tab to audition and compare any interval side by side."
   ],

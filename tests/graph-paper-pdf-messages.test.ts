@@ -30,3 +30,13 @@ test('limit messages use the decimal separator of the page locale', () => {
   assert.match(message('es-es', { opacity: 0 }), /entre 0,1 y 1\./);
   assert.match(message('en', { opacity: 0 }), /between 0\.1 and 1\./);
 });
+
+// The pattern switch has no tab panels or arrow-key handling, so it must not announce itself as tabs.
+test('the pattern switch is a group of pressed-state buttons, not an incomplete tab list', () => {
+  assert.doesNotMatch(source, /role="tab(list)?"|aria-selected/);
+  assert.match(source, /role="group"\s+aria-label=\{ui\.patternLabel\}/);
+  assert.match(
+    source,
+    /aria-pressed=\{active\}\s+className=\{active \? 'btn primary' : 'btn'\}\s+onClick=\{\(\) => \{\s+setPattern\(item\);/,
+  );
+});

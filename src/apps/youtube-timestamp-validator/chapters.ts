@@ -114,8 +114,9 @@ export const SAMPLE_WITH_ISSUES = [
 ].join('\n');
 
 // Matches leading YouTube timestamp lines with optional bullet, brackets, and separator.
+// A dot after a space that touches the next word belongs to the title (".NET setup").
 const TIMESTAMP_LINE_RE =
-  /^\s*(?:[-*•]\s+)?(?:([\[(\u3010])\s*)?(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*[\])\u3011])?(?:\s*[-–—|:.\/]+\s*|\s+|$)(.*)$/u;
+  /^\s*(?:[-*•]\s+)?(?:([\[(\u3010])\s*)?(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*[\])\u3011])?(?:\s*[-–—|:\/]+(?:\s*\.+(?=\s))?\s*|\.+\s*|\s+\.+(?=\s|$)\s*|\s+|$)(.*)$/u;
 
 const DURATION_THREE_PART_RE = /^(\d{1,3}):(\d{2}):(\d{2})$/;
 const DURATION_TWO_PART_RE = /^(\d{1,3}):(\d{2})$/;
