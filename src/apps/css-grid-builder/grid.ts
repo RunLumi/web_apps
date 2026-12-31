@@ -755,11 +755,12 @@ export function buildFullHtmlDocument(
   title: string,
   cssCode: string,
   htmlCode: string,
+  lang = 'en',
 ): string {
   const safeTitle = escapeHtml(title.trim() || 'CSS Grid Layout');
   return [
     '<!doctype html>',
-    '<html lang="en">',
+    `<html lang="${escapeHtml(lang)}">`,
     '<head>',
     '  <meta charset="utf-8" />',
     '  <meta name="viewport" content="width=device-width, initial-scale=1" />',

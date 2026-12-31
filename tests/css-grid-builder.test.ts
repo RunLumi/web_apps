@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   addTile,
@@ -299,4 +300,18 @@ test('HTML, CSS, Tailwind, and full document generators format and escape proper
   assert.ok(doc.includes('<title>Grid &lt;Demo&gt;</title>'));
   assert.ok(doc.includes('<style>'));
   assert.ok(doc.includes('.grid-layout {'));
+});
+
+test('full HTML document declares the page language and defaults to en', () => {
+  assert.ok(buildFullHtmlDocument('Raster', '', '', 'de').includes('<html lang="de">'));
+  assert.ok(buildFullHtmlDocument('Grid', '', '').includes('<html lang="en">'));
+});
+
+test('every locale title and description fits the search result limits', () => {
+  const dir = new URL('../src/apps/css-grid-builder/locales/', import.meta.url);
+  for (const file of readdirSync(dir)) {
+    const pack = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+    assert.ok([...pack.title].length <= 60, `${file} title`);
+    assert.ok([...pack.description].length <= 155, `${file} description`);
+  }
 });

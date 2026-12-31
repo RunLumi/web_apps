@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   ASPECT_PRESETS,
@@ -13,6 +14,7 @@ import {
   computeStripWidth,
   formatByteSize,
   formatDimensions,
+  formatPercent,
   getCanvasMimeType,
   MAX_FILE_BYTES,
   MAX_IMAGE_PIXELS,
@@ -352,4 +354,25 @@ test('formatting, filename, MIME, and clamp helpers behave cleanly', () => {
   assert.equal(formatByteSize(512), '512 B');
   assert.equal(formatByteSize(2048), '2.0 KB');
   assert.equal(formatByteSize(2 * 1024 * 1024), '2.00 MB');
+});
+
+test('file sizes and percentages use the decimal separator of the page locale', () => {
+  assert.equal(formatByteSize(2048, 'de'), '2,0 KB');
+  assert.equal(formatByteSize(2 * 1024 * 1024, 'es-es'), '2,00 MB');
+  assert.equal(formatByteSize(2048, 'es-419'), '2.0 KB');
+  assert.equal(formatByteSize(512, 'de'), '512 B');
+  assert.equal(formatPercent(0.81, 'de'), '81,0');
+  assert.equal(formatPercent(1, 'ja'), '100.0');
+  assert.equal(formatPercent(Number.NaN, 'de'), '0,0');
+});
+
+test('copy does not call opening a local image an upload', () => {
+  const en = JSON.parse(
+    readFileSync(
+      new URL('../src/apps/carousel-image-splitter/locales/en.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  assert.doesNotMatch(en.steps[0], /upload/i);
+  assert.doesNotMatch(en.ui.emptyPrompt, /upload/i);
 });

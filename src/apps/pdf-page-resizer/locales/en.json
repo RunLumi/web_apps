@@ -1,8 +1,8 @@
 {
   "name": "Resize PDF to A4 / US Letter",
-  "title": "Resize PDF Pages to A4 or US Letter Locally (Margins, Fit Modes & Preview)",
+  "title": "Resize PDF Pages to A4 or US Letter",
   "summary": "Convert PDF pages to A4, US Letter, Legal, A3, A5, Tabloid, B5, or custom dimensions privately in your browser with contain, cover, stretch, or center scaling.",
-  "description": "Resize any PDF to A4, US Letter, Legal, A3, A5, Tabloid, B5, or custom dimensions inside your browser. Match page orientation automatically, adjust margins and alignment, preview scaling and clipping per page, and download with zero uploads.",
+  "description": "Resize a PDF to A4, US Letter, Legal, A3 or a custom size. Set orientation and margins and check the preview. The page does not send your file.",
   "keywords": "resize pdf to a4 resize pdf to us letter change pdf paper size pdf page resizer scale pdf pages fit pdf to print convert letter to a4 local browser pdf tool",
   "steps": [
     "Choose or drop a local PDF file, or click Create sample multi-size PDF to test with a 4-page document containing mixed paper sizes and orientations.",

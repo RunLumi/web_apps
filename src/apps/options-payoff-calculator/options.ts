@@ -958,6 +958,7 @@ export function buildPayoffSummaryText(
   labels: SummaryLabels,
   formatMoney: (value: number) => string,
   formatPrice: (value: number) => string,
+  formatCount: (value: number) => string = String,
 ): string {
   const entryTag = (cashFlow: number): string => {
     if (cashFlow > 0) return `${formatMoney(cashFlow)} (${labels.netCreditTag})`;
@@ -997,7 +998,7 @@ export function buildPayoffSummaryText(
   const lines = [
     labels.title,
     `${labels.strategyLabel}: ${labels.strategyName}`,
-    `${labels.underlyingLabel}: ${formatPrice(report.currentPrice)} | ${labels.multiplierLabel}: ${report.multiplier}`,
+    `${labels.underlyingLabel}: ${formatPrice(report.currentPrice)} | ${labels.multiplierLabel}: ${formatCount(report.multiplier)}`,
     '',
     `${labels.legsHeading}:`,
     ...legLines,

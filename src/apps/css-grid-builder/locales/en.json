@@ -1,8 +1,8 @@
 {
   "name": "CSS Grid & bento builder",
-  "title": "CSS Grid visual layout & bento grid builder with Tailwind export",
+  "title": "CSS Grid & bento grid builder with Tailwind export",
   "summary": "Visually design CSS Grid and bento layouts with live overlap detection, one-click presets, and copy-ready CSS, HTML, Tailwind, and named-area code.",
-  "description": "Build responsive CSS Grid and bento box layouts interactively in your browser. Adjust columns, rows, gaps, track templates, and tile spans with real-time overlap warnings, then export clean CSS, grid-template-areas, HTML markup, or Tailwind classes.",
+  "description": "Design CSS Grid and bento layouts visually, get overlap warnings, and copy CSS, grid-template-areas, HTML or Tailwind classes.",
   "keywords": "css grid builder bento grid generator visual layout tool grid-template-areas tailwind grid generator responsive css layout overlap detector",
   "steps": [
     "Pick a preset like Classic Bento or Dashboard, or set your own columns (1–12), rows (1–8), gaps, track template, and mobile stacking option.",

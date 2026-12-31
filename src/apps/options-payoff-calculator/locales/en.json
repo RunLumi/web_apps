@@ -1,8 +1,8 @@
 {
   "name": "Options payoff calculator",
-  "title": "Options profit & loss payoff diagram calculator at expiration",
+  "title": "Options profit and loss payoff calculator at expiration",
   "summary": "Build multi-leg call, put, and stock strategies with one-click presets, exact analytical breakevens, max profit and loss, interactive SVG payoff chart, scenario P/L table, and CSV export.",
-  "description": "Free browser-based options profit and loss payoff diagram calculator. Model up to 6 call, put, or stock legs across 11 classic strategies including iron condor and straddle. Computes exact piecewise-linear breakevens, max profit, max loss, net debit or credit, reward-to-risk ratio, interactive expiration curve, and CSV export—with zero data sent to a server.",
+  "description": "Options payoff at expiration: up to 6 legs, 11 strategies, exact breakevens, max profit and loss, and CSV export. Your inputs are never sent.",
   "keywords": "options payoff diagram calculator profit loss expiration breakeven bull call spread iron condor straddle strangle covered call protective put multi-leg options",
   "steps": [
     "Choose one of the 11 strategy presets—such as Bull Call Spread, Iron Condor, Covered Call, or Long Straddle—or customize up to 6 Call, Put, and Stock legs manually.",

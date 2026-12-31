@@ -166,8 +166,8 @@ export default function App({ lang, ui, common }: AppProps) {
   const activeCssForDownload = outputTab === 'areas' ? analysis.areasOutput : analysis.cssOutput;
 
   const fullHtmlDownload = useMemo(
-    () => buildFullHtmlDocument(ui.outputHeading, activeCssForDownload, analysis.htmlOutput),
-    [ui.outputHeading, activeCssForDownload, analysis.htmlOutput],
+    () => buildFullHtmlDocument(ui.outputHeading, activeCssForDownload, analysis.htmlOutput, lang),
+    [ui.outputHeading, activeCssForDownload, analysis.htmlOutput, lang],
   );
 
   const coverageDisplay = useMemo(

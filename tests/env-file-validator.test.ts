@@ -310,3 +310,19 @@ test('safe key and sensitive key helpers classify common names accurately', () =
   assert.equal(isSensitiveKey('PWD'), false);
   assert.equal(isSensitiveKey('PORT'), false);
 });
+
+test('JSON output keeps a key named __proto__', () => {
+  const res = parseEnv('__proto__=a\nB=2');
+  if (!res.ok) assert.fail(res.error);
+
+  const json = generateJsonOutput(res.uniqueEntries, true);
+  assert.deepEqual(Object.keys(JSON.parse(json)), ['B', '__proto__']);
+});
+
+test('a final newline does not count toward the line limit', () => {
+  const lines = Array.from({ length: MAX_LINES }, (_, i) => `K${i}=${i}`).join('\n');
+
+  assert.equal(parseEnv(`${lines}\n`).ok, true);
+  assert.equal(parseEnv(`${lines}\r\n`).ok, true);
+  assert.equal(parseEnv(`${lines}\n\n`).ok, false);
+});

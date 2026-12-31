@@ -1,8 +1,8 @@
 {
   "name": "Đổi khổ giấy PDF sang A4 / US Letter",
-  "title": "Đổi khổ trang PDF sang A4 hoặc US Letter cục bộ (Chỉnh lề, tỷ lệ & xem trước)",
+  "title": "Đổi khổ trang PDF sang A4 hoặc US Letter",
   "summary": "Chuyển khổ trang PDF sang A4, US Letter, Legal, A3, A5, Tabloid, B5 hoặc kích thước tùy chỉnh ngay trên trình duyệt với các chế độ co giãn Vừa khung, Phủ kín, Kéo giãn và Giữ nguyên tỷ lệ.",
-  "description": "Đổi kích thước trang PDF sang A4, US Letter, Legal, A3, A5, Tabloid, B5 hoặc khổ tùy chỉnh hoàn toàn trong trình duyệt. Tự động khớp hướng giấy ngang/dọc, chỉnh lề và căn lề, xem trước từng trang và tải xuống mà không tải tệp lên máy chủ.",
+  "description": "Đổi PDF sang A4, US Letter, Legal, A3 hoặc khổ tùy chỉnh. Chỉnh hướng giấy và lề, xem trước từng trang. Trang không gửi tệp của bạn đi.",
   "keywords": "đổi khổ giấy pdf chuyển pdf sang a4 chuyển pdf sang us letter thay đổi kích thước trang pdf căn chỉnh lề in pdf công cụ pdf chạy cục bộ trình duyệt",
   "steps": [
     "Chọn hoặc kéo thả tệp PDF từ thiết bị, hoặc bấm Tạo PDF mẫu nhiều khổ giấy để thử ngay với tài liệu 4 trang có kích thước và hướng giấy khác nhau.",

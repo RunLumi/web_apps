@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   buildChartGeometry,
@@ -489,4 +490,24 @@ test('buildScenarioCsv follows a semicolon and decimal comma layout', () => {
     lines.find((line) => line.startsWith('80,00;')),
     "80,00;-20,00;-400,00;-100,00;'-20%",
   );
+});
+
+test('summary writes a fractional multiplier with the caller number format', () => {
+  const res = calculatePayoff({ ...presetInput('bull-call-spread'), multiplier: 2.5 });
+  if (!res.ok) assert.fail(res.error);
+
+  const comma = (v: number) => String(v).replace('.', ',');
+  const labels = { multiplierLabel: 'M' } as Parameters<typeof buildPayoffSummaryText>[1];
+  const text = buildPayoffSummaryText(res.data, labels, comma, comma, comma);
+  assert.ok(text.includes('M: 2,5\n'), text);
+});
+
+test('en and vi metadata fit search limits and make no zero-data claim', () => {
+  for (const id of ['en', 'vi']) {
+    const url = new URL(`../src/apps/options-payoff-calculator/locales/${id}.json`, import.meta.url);
+    const pack = JSON.parse(readFileSync(url, 'utf8')) as { title: string; description: string };
+    assert.ok(pack.title.length <= 60, `${id} title: ${pack.title.length}`);
+    assert.ok(pack.description.length <= 155, `${id} description: ${pack.description.length}`);
+    assert.doesNotMatch(pack.description, /zero data|hoàn toàn riêng tư/);
+  }
 });

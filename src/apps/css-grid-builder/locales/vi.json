@@ -1,8 +1,8 @@
 {
   "name": "Thiết kế CSS Grid & Bento",
-  "title": "Công cụ thiết kế bố cục CSS Grid & lưới bento kèm xuất Tailwind",
+  "title": "Tạo bố cục CSS Grid & lưới bento, xuất mã Tailwind",
   "summary": "Thiết kế trực quan bố cục CSS Grid và bento có cảnh báo chồng lấn, mẫu dựng sẵn và xuất mã CSS, HTML, Tailwind, grid-template-areas.",
-  "description": "Xây dựng bố cục CSS Grid và lưới bento responsive ngay trên trình duyệt. Tùy chỉnh số cột, hàng, khoảng cách, track template và kích thước từng ô kèm phát hiện chồng lấn tức thì, sau đó xuất mã CSS, grid-template-areas, HTML hoặc lớp Tailwind sạch gọn.",
+  "description": "Thiết kế trực quan bố cục CSS Grid và lưới bento, cảnh báo chồng lấn, chép mã CSS, grid-template-areas, HTML hoặc lớp Tailwind.",
   "keywords": "thiet ke css grid tao luoi bento cong cu bo cuc truc quan grid-template-areas xuat tailwind responsive phat hien chong lan",
   "steps": [
     "Chọn nhanh một mẫu như Bento cổ điển hoặc Dashboard, hoặc tự chỉnh số cột (1–12), số hàng (1–8), khoảng cách gap, kiểu cột và tùy chọn xếp dọc trên mobile.",
