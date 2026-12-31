@@ -473,11 +473,23 @@ export function formatDimensions(width: number, height: number): string {
   return `${w} × ${h} px`;
 }
 
-export function formatByteSize(bytes: number): string {
+function formatFixed(value: number, digits: number, locale: string): string {
+  return new Intl.NumberFormat(locale, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+    useGrouping: false,
+  }).format(value);
+}
+
+export function formatPercent(ratio: number, locale = 'en'): string {
+  return formatFixed(Number.isFinite(ratio) ? ratio * 100 : 0, 1, locale);
+}
+
+export function formatByteSize(bytes: number, locale = 'en'): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
   if (bytes < 1024) return `${Math.round(bytes)} B`;
   const kb = bytes / 1024;
-  if (kb < 1024) return `${kb.toFixed(1)} KB`;
+  if (kb < 1024) return `${formatFixed(kb, 1, locale)} KB`;
   const mb = kb / 1024;
-  return `${mb.toFixed(2)} MB`;
+  return `${formatFixed(mb, 2, locale)} MB`;
 }

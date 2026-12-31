@@ -257,6 +257,7 @@ export default function App({ lang, ui, common }: AppProps) {
       },
       formatSignedMoney,
       formatPrice,
+      (value) => formatNumber(lang, value, { maximumFractionDigits: 20 }),
     );
   }, [calc, activeStrategyLabel, lang, ui]);
 

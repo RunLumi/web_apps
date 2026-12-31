@@ -2,7 +2,7 @@
   "name": "Biểu đồ lời lỗ quyền chọn",
   "title": "Tính toán lời lỗ và biểu đồ payoff quyền chọn khi đáo hạn",
   "summary": "Thiết lập chiến lược quyền chọn mua (Call), bán (Put) và cổ phiếu tối đa 6 chân với 11 mẫu có sẵn, tính chính xác điểm hòa vốn, lời/lỗ tối đa, biểu đồ SVG tương tác, bảng kịch bản và xuất CSV.",
-  "description": "Công cụ vẽ biểu đồ lời lỗ (payoff) quyền chọn miễn phí chạy ngay trên trình duyệt. Mô phỏng tối đa 6 chân Call, Put hoặc cổ phiếu với 11 chiến lược phổ biến như Iron Condor và Straddle. Tính giải tích chính xác điểm hòa vốn, lợi nhuận tối đa, lỗ tối đa, chi phí ròng debit/credit, tỷ lệ lợi nhuận/rủi ro và tải CSV hoàn toàn riêng tư.",
+  "description": "Biểu đồ lời lỗ quyền chọn khi đáo hạn: tối đa 6 chân, 11 chiến lược, hòa vốn chính xác, lời/lỗ tối đa, xuất CSV. Dữ liệu nhập không được gửi đi.",
   "keywords": "bieu do loi lo quyen chon payoff calculator diem hoa von bull call spread iron condor straddle strangle covered call protective put quyen chon da chan",
   "steps": [
     "Chọn nhanh một trong 11 chiến lược mẫu—như Bull Call Spread, Iron Condor, Covered Call hay Long Straddle—hoặc tự thêm, sửa tối đa 6 chân Call, Put và cổ phiếu.",

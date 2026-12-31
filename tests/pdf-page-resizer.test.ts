@@ -335,3 +335,26 @@ describe('pdf-page-resizer validation errors and helpers', () => {
     assert.equal(isLargePdfFile(Number.NaN), false);
   });
 });
+
+describe('pdf-page-resizer distortion detection and localized limits', () => {
+  it('flags stretch distortion on very large pages where both scales are tiny', () => {
+    const res = planPdfResize([{ width: 10000, height: 14000 }], { preset: 'a5', fitMode: 'stretch' });
+    if (!res.ok) assert.fail(`Unexpected error: ${res.error.code}`);
+    assert.equal(res.value.pages[0].aspectDistorted, true);
+  });
+
+  it('does not flag a rounded A4 page stretched onto A4', () => {
+    const res = planPdfResize([{ width: 595, height: 842 }], { preset: 'a4', fitMode: 'stretch' });
+    if (!res.ok) assert.fail(`Unexpected error: ${res.error.code}`);
+    assert.equal(res.value.pages[0].aspectDistorted, false);
+  });
+
+  it('formats the maximum margin in the error message for the page locale', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const source = await readFile(
+      new URL('../src/apps/pdf-page-resizer/App.tsx', import.meta.url),
+      'utf8',
+    );
+    assert.match(source, /max: formatNumber\(lang, error\.max \?\? 0/);
+  });
+});

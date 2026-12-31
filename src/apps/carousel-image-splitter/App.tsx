@@ -18,6 +18,7 @@ import {
   DEFAULT_SLIDES,
   formatByteSize,
   formatDimensions,
+  formatPercent,
   getCanvasMimeType,
   MAX_OVERLAP_PX,
   MAX_SLIDES,
@@ -446,7 +447,7 @@ function revokeBundle(bundle: RenderBundle | null): void {
   }
 }
 
-export default function App({ ui, common }: AppProps) {
+export default function App({ lang, ui, common }: AppProps) {
   const [asset, setAsset] = useState<SourceAsset | null>(null);
   const [over, setOver] = useState(false);
   const [error, setError] = useState('');
@@ -957,7 +958,7 @@ export default function App({ ui, common }: AppProps) {
               </div>
               <div className="stat">
                 <span>{coverageLabel}</span>
-                <strong dir="ltr">{`${(plan.coverageRatio * 100).toFixed(1)}${ui.percentUnit}`}</strong>
+                <strong dir="ltr">{`${formatPercent(plan.coverageRatio, lang)}${ui.percentUnit}`}</strong>
               </div>
             </div>
 
@@ -983,7 +984,7 @@ export default function App({ ui, common }: AppProps) {
                   className="btn"
                 >
                   <IconLayoutColumns size={18} aria-hidden />
-                  {`${ui.downloadStitched} (${formatByteSize(bundle.stripBytes)})`}
+                  {`${ui.downloadStitched} (${formatByteSize(bundle.stripBytes, lang)})`}
                 </a>
               )}
 
@@ -1032,7 +1033,7 @@ export default function App({ ui, common }: AppProps) {
                         <div className="row" style={{ justifyContent: 'space-between', gap: 6 }}>
                           <strong>{`${ui.slidePrefix} ${slide.number}`}</strong>
                           <span className="meta" dir="ltr">
-                            {formatByteSize(slide.bytes)}
+                            {formatByteSize(slide.bytes, lang)}
                           </span>
                         </div>
                         <span className="meta" dir="ltr">

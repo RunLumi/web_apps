@@ -176,6 +176,7 @@ function mapResizeError(
   error: ResizeError,
   marginUnit: SizeUnit,
   ui: Record<string, string>,
+  lang: LocaleId,
 ): string {
   switch (error.code) {
     case 'invalidPreset':
@@ -197,7 +198,7 @@ function mapResizeError(
       return ui.errorInvalidMargin;
     case 'marginTooLarge':
       return formatTemplate(ui.errorMarginTooLarge, {
-        max: error.max ?? 0,
+        max: formatNumber(lang, error.max ?? 0, { maximumFractionDigits: 1 }),
         unit: unitLabel(marginUnit, ui),
       });
     case 'invalidPageCount':
@@ -209,12 +210,17 @@ function mapResizeError(
   }
 }
 
-function mapPdfError(err: unknown, marginUnit: SizeUnit, ui: Record<string, string>): string {
+function mapPdfError(
+  err: unknown,
+  marginUnit: SizeUnit,
+  ui: Record<string, string>,
+  lang: LocaleId,
+): string {
   if (err instanceof PdfResizeError) {
     if (err.code === 'encrypted') return ui.errorEncrypted;
     if (err.code === 'corrupt') return ui.errorCorrupt;
     if (err.code === 'invalidOptions' && err.resizeError) {
-      return mapResizeError(err.resizeError, marginUnit, ui);
+      return mapResizeError(err.resizeError, marginUnit, ui, lang);
     }
   }
   return ui.errorPdfFailed;
@@ -497,9 +503,7 @@ export default function App({ lang, ui, common }: AppProps) {
     : '';
 
   const largeFile = fileSize > 0 && isLargePdfFile(fileSize);
-  const validationError = !planResult.ok
-    ? mapResizeError(planResult.error, marginUnit, ui)
-    : '';
+  const validationError = !planResult.ok ? mapResizeError(planResult.error, marginUnit, ui, lang) : '';
 
   const safeSelectedIndex = planResult.ok
     ? Math.min(Math.max(0, selectedPageIndex), planResult.value.pages.length - 1)
@@ -512,13 +516,12 @@ export default function App({ lang, ui, common }: AppProps) {
     const lines = planResult.value.pages.map((p) => {
       const src = formatDimensionsPt(p.sourceWidthPt, p.sourceHeightPt, displayUnit);
       const dst = formatDimensionsPt(p.targetWidthPt, p.targetHeightPt, displayUnit);
-      const scaleStr =
-        Math.abs(p.scaleX - p.scaleY) > 0.001
-          ? formatTemplate(ui.scalePair, {
-              sx: formatPct(p.scaleX, lang),
-              sy: formatPct(p.scaleY, lang),
-            })
-          : formatPct(p.scaleX, lang);
+      const scaleStr = p.aspectDistorted
+        ? formatTemplate(ui.scalePair, {
+            sx: formatPct(p.scaleX, lang),
+            sy: formatPct(p.scaleY, lang),
+          })
+        : formatPct(p.scaleX, lang);
 
       return formatTemplate(ui.summaryPageLine, {
         page: p.pageNumber,
@@ -563,7 +566,7 @@ export default function App({ lang, ui, common }: AppProps) {
       setPdfBytes(null);
       setPages([]);
       setSelectedPageIndex(0);
-      setPdfError(mapPdfError(err, marginUnit, ui));
+      setPdfError(mapPdfError(err, marginUnit, ui, lang));
     } finally {
       setLoadingPdf(false);
     }
@@ -586,7 +589,7 @@ export default function App({ lang, ui, common }: AppProps) {
         }),
       );
     } catch (err) {
-      setPdfError(mapPdfError(err, marginUnit, ui));
+      setPdfError(mapPdfError(err, marginUnit, ui, lang));
     } finally {
       setCreatingSample(false);
     }
@@ -655,7 +658,7 @@ export default function App({ lang, ui, common }: AppProps) {
         }),
       );
     } catch (err) {
-      setPdfError(mapPdfError(err, marginUnit, ui));
+      setPdfError(mapPdfError(err, marginUnit, ui, lang));
     } finally {
       setSaving(false);
     }

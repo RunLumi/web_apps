@@ -96,6 +96,11 @@ const APPS = [
   'csv-to-json-sql',
   'regex-find-replace',
   'word-frequency-analyzer',
+  'options-payoff-calculator',
+  'carousel-image-splitter',
+  'env-file-validator',
+  'pdf-page-resizer',
+  'css-grid-builder',
 ] as const;
 
 for (const slug of APPS) {

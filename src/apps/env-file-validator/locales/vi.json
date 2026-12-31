@@ -2,10 +2,10 @@
   "name": "Kiểm tra, phân tích & ẩn khóa tệp .env",
   "title": "Kiểm tra tệp .env, phân tích cú pháp và tạo mẫu .env.example",
   "summary": "Phân tích, bắt lỗi, so sánh và ẩn giá trị nhạy cảm trong tệp .env sang .env.example, JSON, Docker Compose hoặc lệnh export ngay trên trình duyệt.",
-  "description": "Kiểm tra tệp dotenv cục bộ với chẩn đoán lỗi cú pháp theo từng dòng, cảnh báo khóa trùng lặp, ký tự đặc biệt chưa đặt trong ngoặc và phát hiện khóa có thể chứa bí mật. Tạo tệp .env.example đã ẩn giá trị, JSON sắp xếp, Docker Compose YAML hoặc script export shell và đối chiếu với tệp mẫu mà không gửi hoặc lưu lại nội dung bạn nhập.",
+  "description": "Kiểm tra tệp .env theo từng dòng, phát hiện khóa trùng và khóa nhạy cảm, tạo .env.example đã ẩn giá trị. Nội dung nhập không bị gửi hay lưu.",
   "keywords": "kiem tra file env dotenv parser tao env example an secret env linter docker compose json export so sanh env",
   "steps": [
-    "Dán nội dung tệp .env, bấm Tải mẫu để thử với dữ liệu giả lập an toàn hoặc tải lên tệp .env từ máy tính.",
+    "Dán nội dung tệp .env, bấm Tải mẫu để thử với dữ liệu giả lập an toàn hoặc mở tệp .env từ máy tính.",
     "Xem bảng chẩn đoán theo từng dòng để phát hiện lỗi cú pháp, khóa trùng lặp, tên khóa sai chuẩn, giá trị rỗng, ký tự đặc biệt không bọc ngoặc và cảnh báo khóa nhạy cảm.",
     "Chuyển giữa các thẻ đầu ra để sao chép hoặc tải về tệp .env.example đã ẩn giá trị, JSON, Docker Compose YAML, lệnh shell export hoặc bảng so sánh với tệp mẫu."
   ],
@@ -29,7 +29,7 @@
     "inputLabel": "Dán hoặc chỉnh sửa tệp .env",
     "inputPlaceholder": "PORT=3000\nNODE_ENV=development\nAPI_KEY=demo_example_value",
     "loadSample": "Tải mẫu",
-    "uploadFile": "Tải lên .env",
+    "uploadFile": "Mở tệp .env",
     "clearInput": "Xóa",
     "privacyNotice": "Xử lý ngay trên trình duyệt của bạn. Nội dung .env bạn nhập không bao giờ được công cụ này gửi đi hoặc lưu lại.",
     "issuesHeading": "Chẩn đoán kiểm tra",

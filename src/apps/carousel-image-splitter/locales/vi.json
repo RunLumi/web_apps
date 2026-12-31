@@ -1,11 +1,11 @@
 {
   "name": "Cắt ảnh carousel Instagram liền mạch",
-  "title": "Cắt ảnh Carousel Instagram liền mạch — Tách panorama thành 2–10 trang",
+  "title": "Cắt ảnh carousel Instagram — Panorama thành 2–10 trang",
   "summary": "Cắt ảnh ngang hoặc panorama thành 2–10 trang carousel liền mạch cho Instagram, LinkedIn và Story với đường kẻ ranh giới trực quan, chế độ Cover/Contain, độ chồng mép và xuất PNG/JPEG/WebP.",
-  "description": "Chia nhỏ ảnh panorama rộng thành các slide vuốt liền mạch ngay trong trình duyệt. Hỗ trợ tỉ lệ dọc 4:5, vuông 1:1, đứng 3:4, ngang 1.91:1 và Story 9:16, tự tính số slide tối ưu, chỉnh vị trí cắt, chồng mép và tải từng trang cục bộ.",
+  "description": "Cắt ảnh ngang hoặc panorama thành 2–10 slide carousel Instagram liền mạch ngay trong trình duyệt. Tỉ lệ 4:5, 1:1, 9:16; xuất PNG, JPEG, WebP.",
   "keywords": "cắt ảnh carousel instagram liền mạch tách panorama chia slide 4:5 1:1 9:16 linkedin vuốt ngang",
   "steps": [
-    "Tải lên ảnh panorama định dạng JPEG, PNG hoặc WebP (hoặc dùng banner hoàng hôn mẫu dựng sẵn) để xem trước toàn bộ bố cục.",
+    "Mở ảnh panorama định dạng JPEG, PNG hoặc WebP (hoặc dùng banner hoàng hôn mẫu dựng sẵn) để xem trước toàn bộ bố cục.",
     "Chọn tỉ lệ khung hình mỗi slide, chọn số lượng 2–10 trang (hoặc nhấn Tự tính số slide tối ưu), sau đó chỉnh chế độ Cover/Contain, vị trí căn lề, độ chồng mép và đường kẻ cắt.",
     "Chọn định dạng PNG, JPEG hoặc WebP (kèm thanh chất lượng nén cho JPEG/WebP), kiểm tra từng ảnh thu nhỏ rồi tải riêng lẻ, tải tất cả hoặc tải dải ảnh ghép hoàn chỉnh."
   ],
@@ -62,7 +62,7 @@
     "qualityLabel": "Chất lượng nén",
     "previewHeading": "Xem trước panorama & các slide",
     "previewCanvasAria": "Khung xem trước toàn bộ ảnh panorama kèm đường ranh giới cắt và vùng chồng mép giữa các slide.",
-    "emptyPrompt": "Hãy tải lên một ảnh ngang rộng hoặc nạp banner mẫu để bắt đầu cắt.",
+    "emptyPrompt": "Hãy mở một ảnh ngang rộng hoặc nạp banner mẫu để bắt đầu cắt.",
     "statStripSize": "Cỡ dải ảnh",
     "statSlideSize": "Cỡ mỗi slide",
     "statSlideCount": "Tổng số slide",

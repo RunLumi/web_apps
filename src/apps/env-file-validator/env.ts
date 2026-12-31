@@ -350,7 +350,8 @@ export function parseEnv(input: string): ParseResult {
 
   const normalized = input.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
   const lines = normalized.split('\n');
-  if (lines.length > MAX_LINES) {
+  const lineTotal = normalized.endsWith('\n') ? lines.length - 1 : lines.length;
+  if (lineTotal > MAX_LINES) {
     return { ok: false, error: 'tooManyLines' };
   }
 
@@ -693,10 +694,8 @@ function getOrderedEntries(entries: readonly EnvEntry[], sortKeys: boolean): Env
 
 export function generateJsonOutput(entries: readonly EnvEntry[], sortKeys = true): string {
   const ordered = getOrderedEntries(entries, sortKeys);
-  const record: Record<string, string> = {};
-  for (const entry of ordered) {
-    record[entry.key] = entry.value;
-  }
+  // fromEntries defines own properties, so a key such as __proto__ is kept.
+  const record = Object.fromEntries(ordered.map((entry) => [entry.key, entry.value]));
   return JSON.stringify(record, null, 2);
 }
 

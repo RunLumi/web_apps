@@ -471,7 +471,7 @@ export function computePagePlacement(params: {
     x + drawWidthPt > target.width + EPS ||
     y + drawHeightPt > target.height + EPS;
   const padded = padHorizontalPt > EPS || padVerticalPt > EPS;
-  const aspectDistorted = Math.abs(scaleX - scaleY) > 0.001;
+  const aspectDistorted = Math.abs(scaleX - scaleY) > 0.001 * Math.max(scaleX, scaleY);
 
   return {
     pageIndex,
