@@ -21,6 +21,9 @@ import {
   type ParseFailure,
   type ReadingFrameId,
 } from './genetics';
+// A linked file, not <style>: the site's CSP blocks inline style elements.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 function fmtTemplate(template: string, values: Record<string, string | number>): string {
   let out = template;
@@ -231,189 +234,6 @@ function AminoAcidBarChart({
   );
 }
 
-const CODON_CSS = `
-.gc-textarea {
-  width: 100%;
-  min-height: 6.2rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.92rem;
-  line-height: 1.45;
-  resize: vertical;
-}
-.gc-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  border: 1px solid rgba(15, 23, 42, 0.16);
-}
-.gc-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.75rem;
-}
-.gc-gc-track {
-  width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.28);
-  overflow: hidden;
-  margin-top: 0.35rem;
-}
-.gc-gc-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #0ea5e9, #10b981);
-}
-.gc-seq-list {
-  display: grid;
-  gap: 0.85rem;
-}
-.gc-seq-block {
-  display: grid;
-  gap: 0.35rem;
-}
-.gc-seq-output {
-  display: block;
-  width: 100%;
-  max-height: 7.5rem;
-  overflow: auto;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-size: 0.86rem;
-  line-height: 1.5;
-}
-.gc-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-.gc-legend-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  border: 1.5px solid transparent;
-}
-.gc-codon-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
-  gap: 0.4rem;
-}
-.gc-codon-tile {
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.1rem;
-  padding: 0.42rem 0.28rem;
-  border-radius: 8px;
-  border: 1.5px solid transparent;
-  cursor: pointer;
-  font: inherit;
-  line-height: 1.15;
-  text-align: center;
-  transition: transform 110ms ease, box-shadow 110ms ease;
-}
-.gc-codon-tile:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
-}
-.gc-codon-tile:focus-visible {
-  outline: 2.5px solid currentColor;
-  outline-offset: 2px;
-}
-.gc-codon-tile-orf {
-  box-shadow: inset 0 0 0 1.5px rgba(22, 163, 74, 0.75);
-}
-.gc-codon-tile-selected {
-  box-shadow: 0 0 0 2.5px #0f172a, 0 4px 12px rgba(15, 23, 42, 0.2);
-}
-.gc-codon-pos {
-  font-size: 0.62rem;
-  opacity: 0.72;
-  font-variant-numeric: tabular-nums;
-}
-.gc-codon-triplet {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-}
-.gc-codon-aa {
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-.gc-orf-banner {
-  padding: 0.75rem 0.9rem;
-  border-radius: 10px;
-  border: 1.5px solid #16a34a;
-  background: #dcfce7;
-  color: #14532d;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-}
-.gc-orf-banner-empty {
-  border-color: rgba(148, 163, 184, 0.5);
-  background: transparent;
-  color: inherit;
-}
-.gc-inspector {
-  padding: 0.65rem 0.85rem;
-  border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.45);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 1.25rem;
-  align-items: center;
-}
-.gc-chart-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
-.gc-chart-svg {
-  display: block;
-  width: 100%;
-  min-width: 320px;
-  max-width: 720px;
-  height: auto;
-}
-.gc-chart-bar-group {
-  cursor: pointer;
-}
-.gc-chart-bar-group:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-.gc-frame-row-active {
-  background: rgba(59, 130, 246, 0.1);
-}
-.gc-preview-cell {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.82rem;
-  max-width: 18rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-@media (prefers-reduced-motion: reduce) {
-  .gc-codon-tile {
-    transition: none;
-  }
-}
-`;
-
 export default function App({ lang, ui, common }: AppProps) {
   const defaultPreset = SEQUENCE_PRESETS[0];
   const [rawInput, setRawInput] = useState<string>(defaultPreset.raw);
@@ -540,7 +360,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div className="stack">
-      <style>{CODON_CSS}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {/* Input & Controls Panel */}
       <div className="panel stack">

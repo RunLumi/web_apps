@@ -1,0 +1,195 @@
+.cl-wrap {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.cl-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.cl-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 0.65rem;
+}
+.cl-meter {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.28);
+  overflow: hidden;
+  margin-top: 0.35rem;
+}
+.cl-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 160ms ease;
+}
+.cl-templates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+@media (max-width: 520px) {
+  .cl-templates {
+    grid-template-columns: 1fr;
+  }
+}
+.cl-tpl-btn {
+  text-align: start;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.42);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 0.15rem;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+}
+.cl-tpl-btn:hover {
+  border-color: rgba(100, 116, 139, 0.85);
+}
+.cl-tpl-btn[aria-pressed='true'] {
+  border-width: 2px;
+  border-color: currentColor;
+  background: rgba(59, 130, 246, 0.08);
+}
+.cl-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.cl-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.48);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+.cl-swatch[aria-pressed='true'] {
+  border-width: 2px;
+  font-weight: 600;
+}
+.cl-swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+  flex: none;
+}
+.cl-field {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+  min-width: 0;
+}
+.cl-field input,
+.cl-field select,
+.cl-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.cl-bullet-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem;
+  align-items: start;
+}
+.cl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.cl-chip {
+  font-size: 0.78rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  line-height: 1.3;
+}
+.cl-chip-hit {
+  background: rgba(16, 185, 129, 0.14);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.cl-chip-miss {
+  background: rgba(245, 158, 11, 0.14);
+  color: #92400e;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+.cl-preview-frame {
+  background: #e8edf2;
+  border-radius: 12px;
+  padding: clamp(0.5rem, 2vw, 1rem);
+  overflow: hidden;
+}
+.cl-paper {
+  background: #ffffff;
+  color: #1f2937;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.14),
+    0 1px 4px rgba(15, 23, 42, 0.08);
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+  position: relative;
+}
+.cl-alert {
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.86rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.cl-alert-err {
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  color: #991b1b;
+}
+.cl-alert-warn {
+  background: rgba(217, 119, 6, 0.1);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: #92400e;
+}
+.cl-alert-ok {
+  background: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #065f46;
+}
+@media print {
+  /* The hidden page must not add sheets: the fixed print area repeats on every one. */
+  html,
+  body {
+    height: 100vh;
+    overflow: hidden;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .cl-print-area,
+  .cl-print-area * {
+    visibility: visible !important;
+  }
+  .cl-print-area {
+    position: fixed !important;
+    inset: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+  }
+}
