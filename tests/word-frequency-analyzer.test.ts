@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   analyzeFrequencies,
+  csvDownloadText,
   DEFAULT_SAMPLE_TEXT,
   detectStopWordLanguage,
   formatCsv,
@@ -300,5 +301,37 @@ describe('straight and curly apostrophes', () => {
       if (!res.ok) assert.fail(res.error);
       assert.equal(res.data.matchedTerms, 1);
     }
+  });
+});
+
+describe('CSV layout and byte-order mark', () => {
+  const sixteenWords =
+    'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa';
+  const european = { delimiter: ';', decimal: ',' } as const;
+
+  it('writes the delimiter and decimal separator of a semicolon layout', () => {
+    const res = analyzeFrequencies(sixteenWords, { ignoreStopWords: false, topN: 1 });
+    if (!res.ok) assert.fail(res.error);
+    assert.deepEqual(formatCsv(res.data, european).split('\n'), [
+      'rank;term;count;seo_density_pct;share_pct',
+      '1;alpha;1;6,25;6,25',
+    ]);
+  });
+
+  it('quotes a term that contains the semicolon delimiter', () => {
+    const res = analyzeFrequencies('alpha', { ignoreStopWords: false });
+    if (!res.ok) assert.fail(res.error);
+    const result = {
+      ...res.data,
+      items: [{ rank: 1, term: 'a;b', count: 1, seoDensity: 1, share: 1 }],
+    };
+    assert.equal(formatCsv(result, european).split('\n')[1], '1;"a;b";1;100,00;100,00');
+    assert.equal(formatCsv(result).split('\n')[1], '1,a;b,1,100.00,100.00');
+  });
+
+  it('prefixes the download text with a UTF-8 byte-order mark', () => {
+    const text = csvDownloadText('a,b');
+    assert.equal(text.charCodeAt(0), 0xfeff);
+    assert.equal(text.slice(1), 'a,b');
   });
 });

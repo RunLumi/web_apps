@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type LegSide = 'long' | 'short';
 export type LegType = 'call' | 'put' | 'stock';
 
@@ -910,11 +912,11 @@ export function buildChartGeometry(
   };
 }
 
-function csvCell(value: string | number): string {
-  const str = String(value);
-  const safe =
-    /^[=+\-@\t\r]/.test(str) && typeof value !== 'number' ? `'${str}` : str;
-  if (safe.includes(',') || safe.includes('"') || safe.includes('\n')) {
+// Spreadsheet formula guard for text only: a plain number such as -250.00 or -250,00 stays numeric.
+function csvCell(value: string, delimiter: CsvLayout['delimiter']): string {
+  const isNumber = /^-?\d+(?:[.,]\d+)?$/.test(value);
+  const safe = !isNumber && /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  if (safe.includes(delimiter) || /["\r\n]/.test(safe)) {
     return `"${safe.replaceAll('"', '""')}"`;
   }
   return safe;
@@ -924,23 +926,28 @@ export function buildScenarioCsv(
   rows: readonly ScenarioRow[],
   labels: CsvLabels,
   formatTags: (tags: readonly ScenarioTag[]) => string,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
 ): string {
-  const header = [
-    csvCell(labels.price),
-    csvCell(labels.changePct),
-    csvCell(labels.pnl),
-    csvCell(labels.returnOnRiskPct),
-    csvCell(labels.markers),
-  ].join(',');
+  const line = (cells: string[]) =>
+    cells.map((value) => csvCell(value, layout.delimiter)).join(layout.delimiter);
+  const num = (value: number) => value.toFixed(2).replace('.', layout.decimal);
+
+  const header = line([
+    labels.price,
+    labels.changePct,
+    labels.pnl,
+    labels.returnOnRiskPct,
+    labels.markers,
+  ]);
 
   const body = rows.map((row) =>
-    [
-      csvCell(row.price.toFixed(2)),
-      csvCell(row.changePct.toFixed(2)),
-      csvCell(row.pnl.toFixed(2)),
-      csvCell(row.returnOnRiskPct === null ? '' : row.returnOnRiskPct.toFixed(2)),
-      csvCell(formatTags(row.tags)),
-    ].join(','),
+    line([
+      num(row.price),
+      num(row.changePct),
+      num(row.pnl),
+      row.returnOnRiskPct === null ? '' : num(row.returnOnRiskPct),
+      formatTags(row.tags),
+    ]),
   );
 
   return [header, ...body].join('\n');

@@ -455,3 +455,38 @@ test('summary writes the reward/risk ratio with the caller number format', () =>
   const text = buildPayoffSummaryText(res.data, labels, comma, comma);
   assert.ok(text.includes('R/R: 1,50 : 1'), text);
 });
+
+const csvTestLabels = {
+  price: 'Price',
+  changePct: 'Change (%)',
+  pnl: 'P/L',
+  returnOnRiskPct: 'RoR (%)',
+  markers: 'Markers',
+};
+
+function bullCallRows() {
+  const res = calculatePayoff(presetInput('bull-call-spread'));
+  if (!res.ok) assert.fail(res.error);
+  return res.data.scenarioRows;
+}
+
+test('buildScenarioCsv writes negative numbers without a formula apostrophe', () => {
+  const csv = buildScenarioCsv(bullCallRows(), csvTestLabels, () => '=SUM(A1)');
+  const losing = csv.split('\n').find((line) => line.startsWith('80.00,'));
+  assert.equal(losing, "80.00,-20.00,-400.00,-100.00,'=SUM(A1)");
+});
+
+test('buildScenarioCsv follows a semicolon and decimal comma layout', () => {
+  const csv = buildScenarioCsv(
+    bullCallRows(),
+    { ...csvTestLabels, markers: 'Markers; key' },
+    () => '-20%',
+    { delimiter: ';', decimal: ',' },
+  );
+  const lines = csv.split('\n');
+  assert.equal(lines[0], 'Price;Change (%);P/L;RoR (%);"Markers; key"');
+  assert.equal(
+    lines.find((line) => line.startsWith('80,00;')),
+    "80,00;-20,00;-400,00;-100,00;'-20%",
+  );
+});

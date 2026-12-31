@@ -1,3 +1,5 @@
+import type { CsvLayout } from '../../lib/i18n/format';
+
 export type NgramSize = 1 | 2 | 3 | 4;
 export type StopWordLanguage = 'auto' | 'en' | 'vi' | 'none';
 export type DetectedStopWordLanguage = 'en' | 'vi' | 'none';
@@ -566,27 +568,36 @@ export function analyzeFrequencies(text: string, options: AnalyzeOptions = {}): 
   };
 }
 
-function escapeCsvCell(value: string): string {
-  if (/[",\n\r]/.test(value)) {
+function escapeCsvCell(value: string, delimiter: CsvLayout['delimiter']): string {
+  if (value.includes(delimiter) || /["\n\r]/.test(value)) {
     return `"${value.replaceAll('"', '""')}"`;
   }
   return value;
 }
 
-export function formatCsv(result: AnalysisResult): string {
-  const header = 'rank,term,count,seo_density_pct,share_pct';
+export function formatCsv(
+  result: AnalysisResult,
+  layout: CsvLayout = { delimiter: ',', decimal: '.' },
+): string {
+  const header = ['rank', 'term', 'count', 'seo_density_pct', 'share_pct'].join(layout.delimiter);
+  const percent = (ratio: number): string => (ratio * 100).toFixed(2).replace('.', layout.decimal);
   const rows = result.items.map((entry) => {
-    const seoPct = (entry.seoDensity * 100).toFixed(2);
-    const sharePct = (entry.share * 100).toFixed(2);
+    const seoPct = percent(entry.seoDensity);
+    const sharePct = percent(entry.share);
     return [
       String(entry.rank),
-      escapeCsvCell(entry.term),
+      escapeCsvCell(entry.term, layout.delimiter),
       String(entry.count),
       seoPct,
       sharePct,
-    ].join(',');
+    ].join(layout.delimiter);
   });
   return [header, ...rows].join('\n');
+}
+
+/** Byte-order mark so spreadsheets read the downloaded file as UTF-8. */
+export function csvDownloadText(csv: string): string {
+  return '\ufeff' + csv;
 }
 
 export function formatJson(result: AnalysisResult): string {

@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   analyzeFrequencies,
+  csvDownloadText,
   DEFAULT_SAMPLE_TEXT,
   formatCsv,
   formatJson,
@@ -109,8 +110,8 @@ export default function App({ lang, ui, common }: AppProps) {
   const errorMessage = !response.ok ? ui[ERROR_KEYS[response.error]] ?? response.error : null;
 
   const csvOutput = useMemo(
-    () => (result && result.items.length > 0 ? formatCsv(result) : ''),
-    [result],
+    () => (result && result.items.length > 0 ? formatCsv(result, csvLayoutFor(lang)) : ''),
+    [result, lang],
   );
   const jsonOutput = useMemo(
     () => (result && result.items.length > 0 ? formatJson(result) : ''),
@@ -395,7 +396,7 @@ export default function App({ lang, ui, common }: AppProps) {
             </Copy>
             <Download
               common={common}
-              text={csvOutput}
+              text={csvOutput ? csvDownloadText(csvOutput) : ''}
               name={`word-frequency-${ngramSize}gram.csv`}
               type="text/csv"
             />

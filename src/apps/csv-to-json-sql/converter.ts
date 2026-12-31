@@ -363,14 +363,41 @@ export function parseCsv(rawInput: string, options: ParseOptions): ParseResult {
   return { ok: true, rows, delimiter };
 }
 
+/**
+ * Longest identifier each database accepts, and how it measures one character.
+ * PostgreSQL silently cuts at 63 bytes; MySQL and SQL Server reject longer names.
+ * SQL Server counts UTF-16 units. SQLite has no limit.
+ */
+const IDENTIFIER_LIMITS: Record<SqlDialect, { max: number; size: (char: string) => number }> = {
+  postgresql: { max: 63, size: (char) => encoder.encode(char).length },
+  mysql: { max: 64, size: () => 1 },
+  sqlite: { max: Infinity, size: () => 1 },
+  sqlserver: { max: 128, size: (char) => char.length },
+};
+
+/** Cuts a name to the dialect's limit, between characters, leaving `reserved` for a suffix. */
+function limitIdentifier(name: string, dialect: SqlDialect, reserved = 0): string {
+  const { max, size } = IDENTIFIER_LIMITS[dialect];
+  let used = reserved;
+  let end = 0;
+  for (const char of name) {
+    used += size(char);
+    if (used > max) break;
+    end += char.length;
+  }
+  return name.slice(0, end);
+}
+
 function makeUniqueName(
   base: string,
   used: Set<string>,
   fold: (name: string) => string = (name) => name,
+  limit: (name: string, reserved: number) => string = (name) => name,
 ): string {
-  let unique = base;
+  let unique = limit(base, 0);
   for (let suffix = 2; used.has(fold(unique)); suffix++) {
-    unique = `${base}_${suffix}`;
+    const tail = `_${suffix}`;
+    unique = `${limit(base, tail.length)}${tail}`;
   }
   used.add(fold(unique));
   return unique;
@@ -737,7 +764,9 @@ export function convertCsv(rawInput: string, options: ConvertOptions): ConvertRe
       }
     }
     const cleaned = sanitizeColumnIdentifier(name, `col_${colIdx + 1}`);
-    const sqlName = makeUniqueName(cleaned, usedSqlNames, foldSqlName);
+    const sqlName = makeUniqueName(cleaned, usedSqlNames, foldSqlName, (text, reserved) =>
+      limitIdentifier(text, options.sqlDialect, reserved),
+    );
     if (sqlName !== name) sanitizedColumns = true;
 
     return {
@@ -781,7 +810,7 @@ export function convertCsv(rawInput: string, options: ConvertOptions): ConvertRe
     output = buildSqlOutput(
       schema,
       sqlRows,
-      safeTable,
+      limitIdentifier(safeTable, options.sqlDialect),
       options.sqlDialect,
       options.batchSize,
       options.includeCreateTable,
