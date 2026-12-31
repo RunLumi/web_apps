@@ -175,6 +175,31 @@ a.primary:hover,
   font-weight: 550;
   overflow-wrap: anywhere;
 }
+/* A .stat block with several children wraps a label, a value and often a note, rather
+   than holding one large number itself: stack the parts and enlarge only the value.
+   Grid, not a flex column, so blocks that set display: flex themselves stay rows. */
+div.stat:has(> * + *) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.5;
+  color: var(--slate);
+}
+div.stat.row:has(> * + *) {
+  display: flex;
+}
+div.stat > strong {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--navy);
+}
 .meta {
   font: 500 13px/1.6 var(--mono);
   color: var(--slate);

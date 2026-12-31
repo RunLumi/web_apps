@@ -299,6 +299,41 @@ describe('Vector SVG card & print-sheet generator (wifiCard.ts)', () => {
     assert.ok(wrapped[0].length <= 18);
   });
 
+  it('keeps every word on the last allowed line and shortens it only when it does not fit', () => {
+    assert.deepEqual(wrapSvgText('Hướng camera vào mã QR để tự động kết nối.', 36, 2), [
+      'Hướng camera vào mã QR để tự động',
+      'kết nối.',
+    ]);
+    // The second line is exactly at the limit, so nothing is cut.
+    assert.deepEqual(wrapSvgText('aaaa bb cc', 5, 2), ['aaaa', 'bb cc']);
+    assert.deepEqual(wrapSvgText('aaaa bbbb cc dd', 5, 2), ['aaaa', 'bbbb…']);
+    assert.deepEqual(wrapSvgText('one two three', 7, 1), ['one tw…']);
+    // A word longer than a line continues on the next one, without a mark if nothing is cut.
+    assert.deepEqual(wrapSvgText('abcdefg', 6, 2), ['abcdef', 'g']);
+    assert.deepEqual(wrapSvgText('abcdefghij kl', 6, 2), ['abcdef', 'ghij…']);
+    assert.deepEqual(wrapSvgText('   ', 10, 2), []);
+  });
+
+  it('prints the whole Vietnamese footer in the compact layouts', () => {
+    const { matrix } = evaluateWifiCard(DEFAULT_WIFI_INPUT);
+    assert.ok(matrix);
+    const footer = 'Hướng camera vào mã QR để tự động kết nối.';
+    const variants = [
+      { layout: 'half', template: 'minimal' },
+      { layout: 'quad', template: 'minimal' },
+      { layout: 'single', template: 'tent' },
+    ] as const;
+    for (const variant of variants) {
+      const svg = buildSheetSvg({
+        matrix,
+        input: DEFAULT_WIFI_INPUT,
+        design: { ...BASE_DESIGN, ...variant, footer },
+        labels: SAMPLE_LABELS,
+      });
+      assert.match(svg, />kết nối\.</);
+    }
+  });
+
   it('renders crisp standalone SVG for all 5 templates without embedded raster images', () => {
     const evaluation = evaluateWifiCard(DEFAULT_WIFI_INPUT);
     assert.ok(evaluation.matrix !== null);
