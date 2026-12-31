@@ -414,18 +414,35 @@ function advanceIndex(text: string, index: number, unicode: boolean): number {
   return index + 1;
 }
 
+// Lines changed, estimated by content: lines are matched by content, not by position, so one
+// inserted or removed line does not mark every later line as changed. The result is the larger
+// of the unmatched source lines and the unmatched output lines. Lines that only moved (for
+// example two swapped lines) are counted by position instead.
 function countLinesChanged(source: string, output: string): number {
   if (source === output) return 0;
-  const sourceLines = source.split('\n');
+  const unused = new Map<string, number>();
   const outputLines = output.split('\n');
-  const maxLen = Math.max(sourceLines.length, outputLines.length);
-  let changed = 0;
-  for (let i = 0; i < maxLen; i += 1) {
-    if (sourceLines[i] !== outputLines[i]) {
-      changed += 1;
+  for (const line of outputLines) unused.set(line, (unused.get(line) ?? 0) + 1);
+  let sourceOnly = 0;
+  let matched = 0;
+  const sourceLines = source.split('\n');
+  for (const line of sourceLines) {
+    const count = unused.get(line) ?? 0;
+    if (count > 0) {
+      unused.set(line, count - 1);
+      matched += 1;
+    } else {
+      sourceOnly += 1;
     }
   }
-  return changed;
+  const changed = Math.max(sourceOnly, outputLines.length - matched);
+  if (changed > 0) return changed;
+  // The same lines in another order: count the positions whose line differs.
+  let moved = 0;
+  for (let i = 0; i < outputLines.length; i += 1) {
+    if (outputLines[i] !== sourceLines[i]) moved += 1;
+  }
+  return moved;
 }
 
 function buildSegments(source: string, matches: readonly MatchRecord[]): HighlightSegment[] {

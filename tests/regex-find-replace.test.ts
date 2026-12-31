@@ -409,3 +409,30 @@ test('plain whole word treats combining marks as part of the word', () => {
   assert.equal(run('❤️cat', 'cat'), '❤️X');
   assert.equal(run('I ❤️ it', '❤'), 'I X\uFE0F it');
 });
+
+test('lines changed counts removed, added and rewritten lines, not shifted ones', () => {
+  const changed = (source: string, find: string, replace: string) => {
+    const res = runReplaceRules(source, [createRule('r1', { find, replace, interpretEscapes: true })]);
+    if (!res.ok) assert.fail(res.error);
+    return res.stats.linesChanged;
+  };
+  const ten = Array.from({ length: 10 }, (_, i) => `line ${i + 1}`).join('\n');
+
+  assert.equal(changed(ten, '^line 2\\n', ''), 1, 'remove one line');
+  assert.equal(changed('foo\nkeep\nfoo', 'foo', 'bar'), 2, 'change two lines');
+  assert.equal(changed(ten, '^(line 2)$', '$1\\nnew'), 1, 'insert one line');
+  assert.equal(changed(ten, '^line 2$', 'rewritten'), 1, 'rewrite one line');
+  assert.equal(changed('a\nb c\nd', ' ', '\\n'), 2, 'split one line into two');
+  assert.equal(changed('a\nb\nc\nd', 'b\\nc', 'b c'), 2, 'join two lines into one');
+  assert.equal(changed(ten, 'line 2$', 'line 2'), 0, 'identical text');
+
+  const blanks = runReplaceRules('a\n\nb\n   \nc\n\nd', [
+    createRule('p1', getPreset('removeBlankLines')),
+  ]);
+  if (!blanks.ok) assert.fail(blanks.error);
+  assert.equal(blanks.output, 'a\nb\nc\nd');
+  assert.equal(blanks.stats.linesChanged, 3);
+
+  // Reordered lines still change the text, so they are counted by position.
+  assert.equal(changed('a\nb', '^(a)\\n(b)$', '$2\\n$1'), 2, 'swap two lines');
+});

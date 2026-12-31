@@ -561,9 +561,7 @@ export function buildResizedPdfFilename(filename: string, preset: PaperPresetId)
     return `document-${suffix}.pdf`;
   }
 
-  const pdfExtIndex = leaf.toLowerCase().lastIndexOf('.pdf');
-  const baseName = pdfExtIndex > 0 ? leaf.slice(0, pdfExtIndex) : leaf.replace(/\.pdf$/i, '');
-  const safeBase = baseName.trim() || 'document';
+  const safeBase = leaf.replace(/\.pdf$/i, '').trim() || 'document';
 
   if (safeBase.toLowerCase().endsWith(`-${suffix}`)) {
     return `${safeBase}.pdf`;

@@ -484,3 +484,79 @@ describe('SQL values in mixed-type text columns', () => {
     assert.equal(res.schema[0].sqlType, 'TEXT');
   });
 });
+
+describe('SQL identifier length limits', () => {
+  const dialects = ['postgresql', 'mysql', 'sqlite', 'sqlserver'] as const;
+  const utf8 = (text: string) => new TextEncoder().encode(text).length;
+  const run = (csv: string, sqlDialect: ConvertOptions['sqlDialect'], tableName = 'users') => {
+    const res = convertCsv(
+      csv,
+      baseOptions({ outputFormat: 'sql', sqlDialect, tableName, includeCreateTable: true }),
+    );
+    if (!res.ok) assert.fail(res.error);
+    return { ...res, names: res.schema.map((col) => col.sqlName) };
+  };
+
+  it('keeps PostgreSQL names distinct within 63 bytes', () => {
+    const shared = 'a'.repeat(65);
+    const res = run(`${shared}bbbbb,${shared}ccccc\n1,2`, 'postgresql');
+    assert.deepEqual(res.names, ['a'.repeat(63), `${'a'.repeat(61)}_2`]);
+    assert.equal(res.warnings.sanitizedColumns, true);
+  });
+
+  it('cuts MySQL names to 64 characters and leaves 64-character names', () => {
+    const long = run(`${'m'.repeat(70)}\n1`, 'mysql');
+    assert.deepEqual(long.names, ['m'.repeat(64)]);
+    assert.equal(long.warnings.sanitizedColumns, true);
+    const exact = run(`${'m'.repeat(64)}\n1`, 'mysql');
+    assert.deepEqual(exact.names, ['m'.repeat(64)]);
+    assert.equal(exact.warnings.sanitizedColumns, false);
+  });
+
+  it('keeps MySQL suffixes within the limit and case-insensitive', () => {
+    const res = run(`${'M'.repeat(70)},${'m'.repeat(70)}\n1,2`, 'mysql');
+    assert.deepEqual(res.names, ['M'.repeat(64), `${'m'.repeat(62)}_2`]);
+  });
+
+  it('cuts multibyte PostgreSQL names between characters', () => {
+    const res = run(`${'列'.repeat(40)}\n1`, 'postgresql');
+    assert.deepEqual(res.names, ['列'.repeat(21)]);
+    assert.ok(utf8(res.names[0]) <= 63);
+    const astral = run(`${'𠮷'.repeat(20)}\n1`, 'postgresql');
+    assert.deepEqual(astral.names, ['𠮷'.repeat(15)]);
+  });
+
+  it('cuts SQL Server names to 128 characters without splitting a surrogate pair', () => {
+    assert.deepEqual(run(`${'s'.repeat(130)}\n1`, 'sqlserver').names, ['s'.repeat(128)]);
+    assert.deepEqual(run(`s${'𠮷'.repeat(70)}\n1`, 'sqlserver').names, [`s${'𠮷'.repeat(63)}`]);
+  });
+
+  it('does not limit SQLite names', () => {
+    const name = 'q'.repeat(300);
+    assert.deepEqual(run(`${name}\n1`, 'sqlite', name).names, [name]);
+    assert.ok(run('a\n1', 'sqlite', name).output.includes(`CREATE TABLE "${name}" (`));
+  });
+
+  it('applies the same limit to the table name', () => {
+    const table = 't'.repeat(200);
+    const output = (dialect: ConvertOptions['sqlDialect']) => run('a\n1', dialect, table).output;
+    assert.ok(output('postgresql').includes(`INSERT INTO "${'t'.repeat(63)}" (`));
+    assert.ok(output('mysql').includes(`CREATE TABLE \`${'t'.repeat(64)}\` (`));
+    assert.ok(output('sqlserver').includes(`CREATE TABLE [${'t'.repeat(128)}] (`));
+  });
+
+  it('leaves JSON keys at full length', () => {
+    const name = 'j'.repeat(200);
+    const res = convertCsv(`${name}\n1`, baseOptions({ jsonIndent: 0 }));
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(res.output, `[{"${name}":1}]`);
+  });
+
+  it('leaves short names unchanged in every dialect', () => {
+    for (const dialect of dialects) {
+      const res = run('id,full_name\n1,An', dialect);
+      assert.deepEqual(res.names, ['id', 'full_name']);
+      assert.equal(res.warnings.sanitizedColumns, false);
+    }
+  });
+});

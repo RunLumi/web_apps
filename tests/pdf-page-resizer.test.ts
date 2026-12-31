@@ -321,6 +321,14 @@ describe('pdf-page-resizer validation errors and helpers', () => {
     assert.equal(buildResizedPdfFilename('poster.pdf', 'custom'), 'poster-resized.pdf');
   });
 
+  it('strips only a trailing .pdf from the original name', () => {
+    assert.equal(buildResizedPdfFilename('İzmir.pdf', 'a4'), 'İzmir-a4.pdf');
+    assert.equal(buildResizedPdfFilename('Report.PDF', 'letter'), 'Report-letter.pdf');
+    assert.equal(buildResizedPdfFilename('notes.pdf.bak', 'a4'), 'notes.pdf.bak-a4.pdf');
+    assert.equal(buildResizedPdfFilename('.pdf', 'a4'), 'document-a4.pdf');
+    assert.equal(buildResizedPdfFilename('x-a4.pdf', 'a4'), 'x-a4.pdf');
+  });
+
   it('detects large PDF files above 50 MB', () => {
     assert.equal(isLargePdfFile(LARGE_PDF_BYTES), false);
     assert.equal(isLargePdfFile(LARGE_PDF_BYTES + 1), true);

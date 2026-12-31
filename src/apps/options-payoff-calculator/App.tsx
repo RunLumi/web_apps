@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Copy, Download } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildChartGeometry,
@@ -217,8 +217,9 @@ export default function App({ lang, ui, common }: AppProps) {
         markers: ui.csvMarkers,
       },
       formatTags,
+      csvLayoutFor(lang),
     );
-  }, [calc, ui]);
+  }, [calc, lang, ui]);
 
   const summaryText = useMemo(() => {
     if (!calc.ok) return '';
