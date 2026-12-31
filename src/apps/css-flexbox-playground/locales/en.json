@@ -2,7 +2,7 @@
   "name": "CSS Flexbox playground",
   "title": "CSS Flexbox interactive playground & code generator",
   "summary": "Explore CSS Flexbox axes, spacing, wrapping, and item sizing interactively, then export clean CSS, HTML, or Tailwind.",
-  "description": "Experiment with CSS Flexbox container and item properties in a live visual stage with main-axis and cross-axis guides. Load layout presets, customize up to 12 items, and copy or download clean CSS, HTML, or Tailwind utility classes.",
+  "description": "Build Flexbox layouts with live main-axis and cross-axis guides, then copy clean CSS, HTML, or Tailwind classes, or download the CSS and HTML files.",
   "keywords": "css flexbox playground generator layout flex-direction justify-content align-items gap tailwind interactive",
   "steps": [
     "Start with a one-click layout preset such as Navbar, Sticky Footer Column, or Equal-Width Columns, or tweak the container direction, wrap, alignment, gap, height, and padding controls directly.",
@@ -17,11 +17,11 @@
     },
     {
       "q": "Why does flex: 1 1 0px produce equal-width columns while flex: 1 1 auto may not?",
-      "a": "With a flex-basis of 0px, Flexbox ignores each item's intrinsic content size and divides the entire available space purely by flex-grow ratios. With auto, Flexbox starts from each item's content width before sharing leftover space, so longer labels end up wider."
+      "a": "With a flex-basis of 0px, each item starts at 0 and Flexbox shares the space left after gaps and padding by flex-grow ratios. By default an item cannot shrink below its minimum content width (min-width: auto), so a long unbreakable word can still make it wider. With auto, Flexbox starts from each item's content width before sharing leftover space, so longer labels end up wider."
     },
     {
       "q": "When should I use verbose CSS output instead of clean CSS?",
-      "a": "Clean CSS omits browser defaults such as flex-direction: row and flex-wrap: nowrap so stylesheets stay concise and easy to maintain. Verbose mode is helpful when overriding inherited rules or learning every active Flexbox property explicitly."
+      "a": "Clean CSS omits browser defaults such as flex-direction: row and flex-wrap: nowrap so stylesheets stay concise and easy to maintain. Verbose mode is helpful when overriding rules from other stylesheets or learning every active Flexbox property explicitly."
     }
   ],
   "ui": {
@@ -95,7 +95,7 @@
     "errPaddingOutOfRange": "Container padding must stay between 0 and 64 px.",
     "errItemCountOutOfRange": "A layout must contain between 1 and 12 flex items.",
     "errInvalidItem": "One or more flex item properties are invalid.",
-    "errOrderOutOfRange": "Item order must stay between -10 and 10.",
+    "errOrderOutOfRange": "Item order must be a whole number between -10 and 10.",
     "errGrowOutOfRange": "flex-grow must stay between 0 and 10.",
     "errShrinkOutOfRange": "flex-shrink must stay between 0 and 10.",
     "errInvalidBasis": "flex-basis must be auto, 0–600px, or 0–100%.",

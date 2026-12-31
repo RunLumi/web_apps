@@ -7,7 +7,7 @@
   "steps": [
     "Dán nội dung tệp .env, bấm Tải mẫu để thử với dữ liệu giả lập an toàn hoặc mở tệp .env từ máy tính.",
     "Xem bảng chẩn đoán theo từng dòng để phát hiện lỗi cú pháp, khóa trùng lặp, tên khóa sai chuẩn, giá trị rỗng, ký tự đặc biệt không bọc ngoặc và cảnh báo khóa nhạy cảm.",
-    "Chuyển giữa các thẻ đầu ra để sao chép hoặc tải về tệp .env.example đã ẩn giá trị, JSON, Docker Compose YAML, lệnh shell export hoặc bảng so sánh với tệp mẫu."
+    "Chuyển giữa các thẻ đầu ra để sao chép hoặc tải về tệp .env.example đã ẩn giá trị, JSON, Docker Compose YAML hoặc lệnh shell export, hoặc so sánh tệp .env với tệp mẫu .env.example."
   ],
   "example": "Khi kiểm tra tệp .env mẫu 19 dòng tích hợp sẵn, công cụ phân tích được 13 khóa (12 khóa duy nhất vì PORT xuất hiện ở dòng 3 và 15), báo 1 lỗi cú pháp (thiếu dấu = ở dòng 19) và 9 cảnh báo: 4 cảnh báo khóa có thể chứa bí mật (API_KEY, JWT_SECRET, DATABASE_URL, PRIVATE_KEY), 1 tên khóa viết thường (debug_mode ở dòng 14), 1 khóa trùng lặp (PORT), 1 giá trị rỗng (EMPTY_WEBHOOK ở dòng 16) và 2 cảnh báo khoảng trắng/ký tự đặc biệt chưa bọc ngoặc (BAD_UNQUOTED ở dòng 17 và COLOR ở dòng 18). Khi so sánh với tệp .env.example mẫu 9 khóa, kết quả ghi nhận 1 khóa thiếu (SMTP_HOST), 1 khóa rỗng (EMPTY_WEBHOOK), 4 khóa dư (BAD_UNQUOTED, COLOR, PRIVATE_KEY, debug_mode) và 7 khóa khớp.",
   "faqs": [

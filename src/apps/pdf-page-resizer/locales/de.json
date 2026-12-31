@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Was ist der Unterschied zwischen Einpassen, Ausfüllen, Strecken und Original zentrieren?",
-      "a": "Einpassen verkleinert oder vergrößert jede Seite proportional, sodass das gesamte Original innerhalb der Ränder sichtbar bleibt und nichts abgeschnitten wird. Ausfüllen füllt die nutzbare Fläche proportional und schneidet den Überstand an der längeren Seite ab. Strecken passt Breite und Höhe genau an, was Text oder Bilder verzerren kann, wenn die Seitenverhältnisse abweichen. Original zentrieren behält die physische Größe von 100 % bei und ergänzt nur Leerraum oder schneidet ab."
+      "a": "Einpassen verkleinert oder vergrößert jede Seite proportional, sodass das gesamte Original innerhalb der Ränder sichtbar bleibt und nichts abgeschnitten wird. Ausfüllen füllt die nutzbare Fläche proportional und schneidet alles ab, was über ihre Ränder hinausragt. Strecken passt Breite und Höhe genau an, was Text oder Bilder verzerren kann, wenn die Seitenverhältnisse abweichen. Original zentrieren behält die physische Größe von 100 % bei und ergänzt nur Leerraum oder schneidet ab."
     },
     {
       "q": "Wie behandelt die automatische Ausrichtung PDFs mit Hoch- und Querformatseiten?",
@@ -129,7 +129,7 @@
     "errorInvalidOrientation": "Wählen Sie Automatisch, Hochformat oder Querformat.",
     "errorInvalidFitMode": "Wählen Sie einen unterstützten Skalierungsmodus.",
     "errorInvalidAlignment": "Wählen Sie die Position Mitte oder Oben links.",
-    "errorInvalidCustomSize": "Eigene Breite und Höhe müssen umgerechnet zwischen {min} pt und {max} pt liegen (0,5–200 in).",
+    "errorInvalidCustomSize": "Eigene Breite und Höhe müssen umgerechnet zwischen {min} pt und {max} pt liegen (0.5–200 in).",
     "errorInvalidMargin": "Der Rand muss 0 oder größer sein.",
     "errorMarginTooLarge": "Der Rand ist für das Zielpapierformat zu groß. Maximal zulässig sind {max} {unit}.",
     "errorInvalidPageCount": "Dieses PDF enthält keine lesbaren Seiten.",

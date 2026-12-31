@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "¿Qué diferencia hay entre Ajustar, Rellenar, Estirar y Centrar original?",
-      "a": "Ajustar reduce o amplía cada página en proporción para que todo el original quede visible dentro de los márgenes, sin recortes. Rellenar cubre el área útil en proporción y recorta lo que sobra en el lado más largo. Estirar iguala exactamente el ancho y el alto, lo que puede deformar el texto o las imágenes si las proporciones difieren. Centrar original conserva la escala física del 100% y solo agrega espacio en blanco o recorta."
+      "a": "Ajustar reduce o amplía cada página en proporción para que todo el original quede visible dentro de los márgenes, sin recortes. Rellenar cubre el área útil en proporción y recorta lo que sobresale de sus bordes. Estirar iguala exactamente el ancho y el alto, lo que puede deformar el texto o las imágenes si las proporciones difieren. Centrar original conserva la escala física del 100% y solo agrega espacio en blanco o recorta."
     },
     {
       "q": "¿Cómo maneja la orientación Automática los PDF con páginas verticales y horizontales?",

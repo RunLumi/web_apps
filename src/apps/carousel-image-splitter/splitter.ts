@@ -487,9 +487,10 @@ export function formatPercent(ratio: number, locale = 'en'): string {
 
 export function formatByteSize(bytes: number, locale = 'en'): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
-  if (bytes < 1024) return `${Math.round(bytes)} B`;
+  if (Math.round(bytes) < 1024) return `${Math.round(bytes)} B`;
   const kb = bytes / 1024;
-  if (kb < 1024) return `${formatFixed(kb, 1, locale)} KB`;
+  // Pick the unit from the printed value, so 1023.96 KB shows as 1.00 MB, not 1024.0 KB.
+  if (Math.round(kb * 10) < 1024 * 10) return `${formatFixed(kb, 1, locale)} KB`;
   const mb = kb / 1024;
   return `${formatFixed(mb, 2, locale)} MB`;
 }

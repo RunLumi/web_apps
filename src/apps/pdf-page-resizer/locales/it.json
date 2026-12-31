@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Che differenza c’è tra Adatta, Riempi, Allunga e Centra originale?",
-      "a": "Adatta riduce o ingrandisce ogni pagina in proporzione, così l’intero originale resta visibile entro i margini senza ritagli. Riempi copre l’area utile in proporzione e taglia l’eccedenza sul lato più lungo. Allunga fa coincidere esattamente larghezza e altezza, il che può deformare testo o immagini se le proporzioni sono diverse. Centra originale mantiene la scala fisica del 100% e si limita ad aggiungere spazio vuoto o a ritagliare."
+      "a": "Adatta riduce o ingrandisce ogni pagina in proporzione, così l’intero originale resta visibile entro i margini senza ritagli. Riempi copre l’area utile in proporzione e taglia ciò che sporge oltre i suoi bordi. Allunga fa coincidere esattamente larghezza e altezza, il che può deformare testo o immagini se le proporzioni sono diverse. Centra originale mantiene la scala fisica del 100% e si limita ad aggiungere spazio vuoto o a ritagliare."
     },
     {
       "q": "Come gestisce l’orientamento Automatico i PDF con pagine verticali e orizzontali?",
@@ -129,7 +129,7 @@
     "errorInvalidOrientation": "Scegli Automatico, Verticale o Orizzontale.",
     "errorInvalidFitMode": "Scegli una modalità di adattamento supportata.",
     "errorInvalidAlignment": "Scegli l’allineamento Al centro o In alto a sinistra.",
-    "errorInvalidCustomSize": "Larghezza e altezza personalizzate devono corrispondere a un valore compreso tra {min} pt e {max} pt (0,5–200 in).",
+    "errorInvalidCustomSize": "Larghezza e altezza personalizzate devono corrispondere a un valore compreso tra {min} pt e {max} pt (0.5–200 in).",
     "errorInvalidMargin": "Il margine deve essere 0 o maggiore.",
     "errorMarginTooLarge": "Il margine è troppo grande per il formato di destinazione. Il margine massimo consentito è {max} {unit}.",
     "errorInvalidPageCount": "Questo PDF non contiene pagine leggibili.",

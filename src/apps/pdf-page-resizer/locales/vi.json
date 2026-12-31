@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "Khác biệt giữa Vừa khung, Phủ kín, Kéo giãn và Giữ nguyên 100% là gì?",
-      "a": "Vừa khung (Contain) phóng to hoặc thu nhỏ đều để toàn bộ nội dung gốc nằm gọn trong vùng lề mà không bị cắt. Phủ kín (Cover) giữ đúng tỷ lệ nhưng phóng đầy khung và cắt phần thừa ở cạnh dài hơn. Kéo giãn (Stretch) ép khít cả chiều ngang lẫn dọc nên có thể làm méo hình nếu khác tỷ lệ. Giữ nguyên 100% không co giãn mà chỉ bù trắng hoặc cắt mép."
+      "a": "Vừa khung (Contain) phóng to hoặc thu nhỏ đều để toàn bộ nội dung gốc nằm gọn trong vùng lề mà không bị cắt. Phủ kín (Cover) giữ đúng tỷ lệ nhưng phóng đầy khung và cắt phần vượt ra ngoài các cạnh của khung. Kéo giãn (Stretch) ép khít cả chiều ngang lẫn dọc nên có thể làm méo hình nếu khác tỷ lệ. Giữ nguyên 100% không co giãn mà chỉ bù trắng hoặc cắt mép."
     },
     {
       "q": "Chế độ hướng giấy Tự động xử lý tệp có cả trang dọc lẫn trang ngang như thế nào?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Tệp PDF của tôi có bị gửi lên mạng không, và có xử lý được PDF đặt mật khẩu không?",
-      "a": "Không. Mọi thao tác đọc trang, nhúng nội dung, đổi tỷ lệ và lưu tệp đều diễn ra trong bộ nhớ trình duyệt. Tệp PDF có mã hóa hoặc mật khẩu không thể chỉnh trực tiếp; hãy mở khóa tệp bằng trình xem PDF trước rồi tải lại bản đã mở khóa."
+      "a": "Không. Trang này không gửi và cũng không lưu tệp của bạn. Mọi thao tác đọc trang, nhúng nội dung và đổi tỷ lệ đều diễn ra trong bộ nhớ trình duyệt. Tệp PDF có mã hóa hoặc mật khẩu không thể chỉnh trực tiếp; hãy mở khóa tệp bằng trình xem PDF trước rồi tải lại bản đã mở khóa."
     }
   ],
   "ui": {
@@ -110,10 +110,10 @@
     "statusStretched": "Kéo giãn",
     "downloadButton": "Đổi khổ & tải PDF",
     "savingPdf": "Đang đổi khổ các trang PDF…",
-    "uploadPromptHint": "Hãy tải tệp PDF lên hoặc tạo PDF mẫu để bật nút tải xuống.",
+    "uploadPromptHint": "Hãy chọn tệp PDF hoặc tạo PDF mẫu để bật nút tải xuống.",
     "savedSuccess": "Đã đổi khổ {count} trang và tải xuống {filename}.",
     "sampleLoaded": "Đã tạo tệp PDF mẫu 4 trang ({filename}) gồm nhiều khổ và hướng giấy.",
-    "privacyNote": "Xử lý 100% cục bộ trên trình duyệt, không tải tệp lên mạng.",
+    "privacyNote": "Xử lý trong trình duyệt của bạn. Trang này không gửi và cũng không lưu PDF của bạn.",
     "unitBytes": "B",
     "unitKb": "KB",
     "unitMb": "MB",
@@ -129,7 +129,7 @@
     "errorInvalidOrientation": "Vui lòng chọn hướng Tự động, Dọc hoặc Ngang.",
     "errorInvalidFitMode": "Vui lòng chọn chế độ co giãn hợp lệ.",
     "errorInvalidAlignment": "Vui lòng chọn căn Giữa hoặc Trên trái.",
-    "errorInvalidCustomSize": "Chiều rộng và chiều cao tùy chỉnh phải tương đương từ {min} pt đến {max} pt (0,5–200 in).",
+    "errorInvalidCustomSize": "Chiều rộng và chiều cao tùy chỉnh phải tương đương từ {min} pt đến {max} pt (0.5–200 in).",
     "errorInvalidMargin": "Giá trị lề phải lớn hơn hoặc bằng 0.",
     "errorMarginTooLarge": "Lề quá lớn so với khổ giấy đích. Mức lề tối đa cho phép là {max} {unit}.",
     "errorInvalidPageCount": "Tệp PDF này không chứa trang hợp lệ.",

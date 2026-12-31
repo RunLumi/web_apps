@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "What is the difference between Contain, Cover, Stretch, and Center original?",
-      "a": "Contain shrinks or enlarges each page proportionally so the entire original stays visible inside the margins without cropping. Cover fills the drawable area proportionally and trims any overflow on the longer side. Stretch matches both width and height exactly, which can distort text or images if aspect ratios differ. Center original keeps the exact 100% physical scale and only pads or crops."
+      "a": "Contain shrinks or enlarges each page proportionally so the entire original stays visible inside the margins without cropping. Cover fills the drawable area proportionally and trims whatever extends past its edges. Stretch matches both width and height exactly, which can distort text or images if aspect ratios differ. Center original keeps the exact 100% physical scale and only pads or crops."
     },
     {
       "q": "How does Auto orientation handle PDFs with mixed portrait and landscape pages?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Are my PDF files uploaded anywhere, and what happens with password-protected PDFs?",
-      "a": "No. Every page is read, embedded, scaled, and saved entirely in local browser memory with zero network uploads. Encrypted or password-protected PDFs cannot be modified directly; unlock them in a PDF viewer first, then reload the unlocked copy here."
+      "a": "No. This page never sends or saves your file. Every page is read, embedded, and scaled in browser memory. Encrypted or password-protected PDFs cannot be modified directly; unlock them in a PDF viewer first, then reload the unlocked copy here."
     }
   ],
   "ui": {
@@ -110,10 +110,10 @@
     "statusStretched": "Stretched",
     "downloadButton": "Resize & download PDF",
     "savingPdf": "Resizing PDF pages…",
-    "uploadPromptHint": "Upload a PDF or create a sample PDF to enable download.",
+    "uploadPromptHint": "Choose a PDF or create a sample PDF to enable download.",
     "savedSuccess": "Resized {count} page(s) and downloaded {filename}.",
     "sampleLoaded": "Loaded 4-page sample PDF ({filename}) with mixed sizes and orientations.",
-    "privacyNote": "Processed 100% locally in your browser with zero uploads.",
+    "privacyNote": "Processed in your browser. This page never sends or saves your PDF.",
     "unitBytes": "B",
     "unitKb": "KB",
     "unitMb": "MB",

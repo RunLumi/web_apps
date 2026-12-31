@@ -6,6 +6,7 @@ import {
   classifyOrientation,
   DEFAULT_OPTIONS,
   formatDimensionsPt,
+  formatInputNumber,
   fromPoints,
   isLargePdfFile,
   LARGE_PDF_BYTES,
@@ -349,12 +350,56 @@ describe('pdf-page-resizer distortion detection and localized limits', () => {
     assert.equal(res.value.pages[0].aspectDistorted, false);
   });
 
-  it('formats the maximum margin in the error message for the page locale', async () => {
-    const { readFile } = await import('node:fs/promises');
-    const source = await readFile(
-      new URL('../src/apps/pdf-page-resizer/App.tsx', import.meta.url),
-      'utf8',
-    );
-    assert.match(source, /max: formatNumber\(lang, error\.max \?\? 0/);
+  it('prints a margin limit with a dot decimal, the form the margin input reads back', () => {
+    assert.equal(formatInputNumber(103.2), '103.2');
+    assert.equal(formatInputNumber(300), '300');
+    assert.equal(formatInputNumber(12.26), '12.3');
+    for (const value of [0, 0.5, 42.7, 103.2, 396]) {
+      assert.equal(Number(formatInputNumber(value)), value);
+    }
+  });
+});
+
+describe('pdf-page-resizer custom size limits', () => {
+  it('accepts custom sizes at the 0.5 in and 200 in limits when entered in mm', () => {
+    // 5080 mm * (72 / 25.4) is 14400.000000000002 in floating point, so a strict check rejected 200 in.
+    const atMax = planPdfResize([{ width: 612, height: 792 }], {
+      preset: 'custom',
+      customWidth: 5080,
+      customHeight: 5080,
+      customUnit: 'mm',
+    });
+    if (!atMax.ok) assert.fail('Unexpected error: ' + atMax.error.code);
+    approx(atMax.value.baseTargetWidthPt, 14400, 1e-6);
+    approx(atMax.value.baseTargetHeightPt, 14400, 1e-6);
+
+    const atMin = planPdfResize([{ width: 612, height: 792 }], {
+      preset: 'custom',
+      customWidth: 12.7,
+      customHeight: 12.7,
+      customUnit: 'mm',
+    });
+    if (!atMin.ok) assert.fail('Unexpected error: ' + atMin.error.code);
+    approx(atMin.value.baseTargetWidthPt, 36, 1e-6);
+  });
+
+  it('still rejects custom sizes just beyond the 0.5 in and 200 in limits', () => {
+    const tooLarge = planPdfResize([{ width: 612, height: 792 }], {
+      preset: 'custom',
+      customWidth: 5081,
+      customHeight: 5080,
+      customUnit: 'mm',
+    });
+    if (tooLarge.ok) assert.fail('Expected 5081 mm to exceed the 200 in limit');
+    assert.equal(tooLarge.error.code, 'invalidCustomSize');
+
+    const tooSmall = planPdfResize([{ width: 612, height: 792 }], {
+      preset: 'custom',
+      customWidth: 12.6,
+      customHeight: 12.7,
+      customUnit: 'mm',
+    });
+    if (tooSmall.ok) assert.fail('Expected 12.6 mm to fall below the 0.5 in limit');
+    assert.equal(tooSmall.error.code, 'invalidCustomSize');
   });
 });

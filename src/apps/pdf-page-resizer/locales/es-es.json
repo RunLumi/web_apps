@@ -13,7 +13,7 @@
   "faqs": [
     {
       "q": "¿Qué diferencia hay entre Ajustar, Rellenar, Estirar y Centrar original?",
-      "a": "Ajustar reduce o amplía cada página de forma proporcional para que todo el original quede visible dentro de los márgenes, sin recortes. Rellenar cubre el área útil de forma proporcional y recorta lo que sobra en el lado más largo. Estirar iguala exactamente el ancho y el alto, lo que puede deformar el texto o las imágenes si las proporciones son distintas. Centrar original mantiene la escala física del 100 % y solo añade espacio en blanco o recorta."
+      "a": "Ajustar reduce o amplía cada página de forma proporcional para que todo el original quede visible dentro de los márgenes, sin recortes. Rellenar cubre el área útil de forma proporcional y recorta lo que sobresale de sus bordes. Estirar iguala exactamente el ancho y el alto, lo que puede deformar el texto o las imágenes si las proporciones son distintas. Centrar original mantiene la escala física del 100 % y solo añade espacio en blanco o recorta."
     },
     {
       "q": "¿Cómo trata la orientación Automática los PDF con páginas verticales y horizontales?",
@@ -129,7 +129,7 @@
     "errorInvalidOrientation": "Elige Automática, Vertical u Horizontal.",
     "errorInvalidFitMode": "Elige un modo de ajuste compatible.",
     "errorInvalidAlignment": "Elige la alineación Centrada o Arriba a la izquierda.",
-    "errorInvalidCustomSize": "La anchura y la altura personalizadas deben equivaler a entre {min} pt y {max} pt (0,5–200 in).",
+    "errorInvalidCustomSize": "La anchura y la altura personalizadas deben equivaler a entre {min} pt y {max} pt (0.5–200 in).",
     "errorInvalidMargin": "El margen debe ser 0 o mayor.",
     "errorMarginTooLarge": "El margen es demasiado grande para el papel de destino. El máximo permitido es {max} {unit}.",
     "errorInvalidPageCount": "Este PDF no contiene páginas legibles.",

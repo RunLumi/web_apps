@@ -314,10 +314,12 @@ export function parseFlexBasis(basis: string): Result<ParsedBasis> {
 
 export function formatFlexBasis(mode: BasisMode, value: number): string {
   if (mode === 'auto') return 'auto';
+  // NaN falls back to 0 so the result is always a valid basis.
+  const n = Number.isNaN(value) ? 0 : value;
   const clamped =
     mode === 'px'
-      ? Math.min(BASIS_PX_MAX, Math.max(BASIS_PX_MIN, Math.round(value)))
-      : Math.min(BASIS_PERCENT_MAX, Math.max(BASIS_PERCENT_MIN, Math.round(value)));
+      ? Math.min(BASIS_PX_MAX, Math.max(BASIS_PX_MIN, Math.round(n)))
+      : Math.min(BASIS_PERCENT_MAX, Math.max(BASIS_PERCENT_MIN, Math.round(n)));
   return mode === 'px' ? `${clamped}px` : `${clamped}%`;
 }
 
@@ -404,7 +406,8 @@ export function validateItem(item: FlexItem): Result<FlexItem> {
   if (!ALIGN_SELFS.includes(item.alignSelf)) {
     return { ok: false, error: 'INVALID_ITEM_PROPERTY' };
   }
-  if (!Number.isFinite(item.order) || item.order < ORDER_MIN || item.order > ORDER_MAX) {
+  // CSS order takes an integer, so a fractional value is rejected.
+  if (!Number.isInteger(item.order) || item.order < ORDER_MIN || item.order > ORDER_MAX) {
     return { ok: false, error: 'ORDER_OUT_OF_RANGE' };
   }
   if (!Number.isFinite(item.flexGrow) || item.flexGrow < GROW_MIN || item.flexGrow > GROW_MAX) {

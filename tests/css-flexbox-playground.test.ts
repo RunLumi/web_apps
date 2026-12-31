@@ -338,6 +338,21 @@ describe('css-flexbox-playground pure logic', () => {
     if (!nanRes.ok) assert.equal(nanRes.error, 'GAP_OUT_OF_RANGE');
   });
 
+  it('keeps formatted flex-basis values valid when the number is NaN', () => {
+    assert.equal(formatFlexBasis('px', Number.NaN), '0px');
+    assert.equal(formatFlexBasis('percent', Number.NaN), '0%');
+    assert.equal(parseFlexBasis(formatFlexBasis('px', Number.NaN)).ok, true);
+  });
+
+  it('rejects a fractional item order, because CSS order takes an integer', () => {
+    const fractional = validateItem({ ...createDefaultItem(1), order: 2.5 });
+    assert.equal(fractional.ok, false);
+    if (!fractional.ok) assert.equal(fractional.error, 'ORDER_OUT_OF_RANGE');
+    assert.equal(validateItem({ ...createDefaultItem(1), order: 2 }).ok, true);
+    const css = generateCss(DEFAULT_CONTAINER, [{ ...createDefaultItem(1), order: 2.5 }], false);
+    assert.equal(css.ok, false);
+  });
+
   it('computes nextItemId and detects item overrides accurately', () => {
     const base = createDefaultItem(1);
     assert.equal(itemHasOverrides(base), false);

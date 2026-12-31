@@ -366,6 +366,15 @@ test('file sizes and percentages use the decimal separator of the page locale', 
   assert.equal(formatPercent(Number.NaN, 'de'), '0,0');
 });
 
+test('byte sizes switch units on the printed value, not on the raw value', () => {
+  assert.equal(formatByteSize(1023, 'en'), '1023 B');
+  assert.equal(formatByteSize(1023.6, 'en'), '1.0 KB');
+  assert.equal(formatByteSize(1048524, 'en'), '1023.9 KB');
+  assert.equal(formatByteSize(1048570, 'en'), '1.00 MB');
+  assert.equal(formatByteSize(1048576, 'en'), '1.00 MB');
+  assert.equal(formatByteSize(1048570, 'de'), '1,00 MB');
+});
+
 test('copy does not call opening a local image an upload', () => {
   const en = JSON.parse(
     readFileSync(
@@ -374,5 +383,6 @@ test('copy does not call opening a local image an upload', () => {
     ),
   );
   assert.doesNotMatch(en.steps[0], /upload/i);
-  assert.doesNotMatch(en.ui.emptyPrompt, /upload/i);
+  assert.doesNotMatch(en.ui.emptyPrompt, /upload|load|charge/i);
+  assert.doesNotMatch(en.ui.loadSample, /load|upload|charge/i);
 });
