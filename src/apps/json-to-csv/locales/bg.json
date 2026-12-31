@@ -32,6 +32,10 @@
     "columns": "Колони",
     "firstFiveRows": "Първите 5 реда",
     "converting": "Превръщане…",
-    "emptyPrompt": "Поставете JSON, за да започнете."
+    "emptyPrompt": "Поставете JSON, за да започнете.",
+    "inputFormat": "Входен формат",
+    "formatAuto": "Автоматично разпознаване",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

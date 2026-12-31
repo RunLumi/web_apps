@@ -32,6 +32,10 @@
     "columns": "coloane",
     "firstFiveRows": "Primele 5 rânduri",
     "converting": "Se convertește…",
-    "emptyPrompt": "Lipește JSON ca să începi."
+    "emptyPrompt": "Lipește JSON ca să începi.",
+    "inputFormat": "Format de intrare",
+    "formatAuto": "Detectare automată",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

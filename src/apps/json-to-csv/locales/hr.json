@@ -32,6 +32,10 @@
     "columns": "Stupci",
     "firstFiveRows": "Prvih 5 redaka",
     "converting": "Pretvaranje…",
-    "emptyPrompt": "Zalijepite JSON za početak."
+    "emptyPrompt": "Zalijepite JSON za početak.",
+    "inputFormat": "Ulazni format",
+    "formatAuto": "Automatsko prepoznavanje",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

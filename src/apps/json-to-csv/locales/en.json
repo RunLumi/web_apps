@@ -1,12 +1,12 @@
 {
   "name": "JSON to CSV",
-  "title": "Convert a JSON array to CSV in your browser",
-  "summary": "Flatten nested JSON into a spreadsheet-ready table.",
-  "description": "Paste a JSON object or array of records. Preview the columns and export CSV with commas or semicolons, all in this tab.",
-  "keywords": "convert converter spreadsheet excel nested objects flatten array table delimiter",
+  "title": "Convert JSON or JSON Lines to CSV in your browser",
+  "summary": "Flatten nested JSON or NDJSON streams into a spreadsheet-ready table.",
+  "description": "Paste a JSON object, array of records, or newline-delimited JSON Lines (NDJSON). Preview the columns and export CSV with commas or semicolons, all in this tab.",
+  "keywords": "convert converter spreadsheet excel nested objects flatten array table delimiter jsonl ndjson json lines",
   "steps": [
-    "Paste JSON up to 2 MB. Use one object or an array of objects.",
-    "Choose a delimiter and check the first rows for nested columns.",
+    "Paste JSON or JSON Lines (NDJSON) up to 2 MB: one object, an array of objects, or one object per line.",
+    "Choose the input format (or leave Auto-detect), delimiter, and check the first rows for nested columns.",
     "Copy the CSV or download a UTF-8 file. Keep formula protection on for unfamiliar text."
   ],
   "example": "The object {\"city\":{\"name\":\"Huế\"},\"days\":[1,2]} produces two columns, city.name and days. The list stays in a single cell.",
@@ -19,6 +19,10 @@
   "ui": {
     "clear": "Clear",
     "loadExample": "Load example",
+    "inputFormat": "Input format",
+    "formatAuto": "Auto-detect",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)",
     "delimiter": "Delimiter",
     "comma": "Comma",
     "semicolon": "Semicolon",

@@ -166,6 +166,18 @@ test('JSON worker validates, converts and exports local data', async ({ page }) 
   await expect(page.getByRole('alert')).toContainText('Invalid JSON');
   await expect(page.getByRole('button', { name: 'Download .csv' })).toBeDisabled();
 });
+test('JSON worker auto-detects and converts JSON Lines (NDJSON)', async ({ page }) => {
+  await open(page, '/json-to-csv');
+  await page.getByLabel('JSON', { exact: true }).fill('{"city":"Huế","qty":2}\n{"city":"Đà Nẵng","qty":5}');
+  await expect(page.locator('.meta')).toContainText('JSON Lines (NDJSON)');
+  const file = await download(page, /Download .csv/);
+  expect(file.toString()).toContain('"Huế","2"');
+  expect(file.toString()).toContain('"Đà Nẵng","5"');
+  await page.getByLabel('Input format').selectOption('json');
+  await expect(page.getByRole('alert')).toContainText('Invalid JSON');
+  await page.getByLabel('Input format').selectOption('jsonl');
+  await expect(page.locator('.meta')).toContainText('Rows: 2');
+});
 test('subtitle export and clipped cue feedback', async ({ page }) => {
   await open(page, '/subtitle-shifter');
   await expect(page.locator('pre')).toContainText('00:00:02,500');

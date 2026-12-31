@@ -32,6 +32,10 @@
     "columns": "Lajur",
     "firstFiveRows": "5 baris pertama",
     "converting": "Menukar…",
-    "emptyPrompt": "Tampal JSON untuk bermula."
+    "emptyPrompt": "Tampal JSON untuk bermula.",
+    "inputFormat": "Format input",
+    "formatAuto": "Kesan automatik",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }
