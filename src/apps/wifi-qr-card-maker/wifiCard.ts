@@ -498,6 +498,18 @@ function buildWifiIconSvg(cx: number, cy: number, color: string, scale = 1): str
   ].join('');
 }
 
+export function getCardHeaderSpacing(compact: boolean): {
+  venueToHeading: number;
+  headingLineStep: number;
+  headingToQr: number;
+  emptyHeadingToQr: number;
+} {
+  // Extra vertical clearance keeps stacked diacritics (e.g. Vietnamese "ễ") clear of venue/prior lines.
+  return compact
+    ? { venueToHeading: 26, headingLineStep: 27, headingToQr: 18, emptyHeadingToQr: 6 }
+    : { venueToHeading: 38, headingLineStep: 38, headingToQr: 26, emptyHeadingToQr: 12 };
+}
+
 function buildCardFaceMarkup(params: {
   x: number;
   y: number;
@@ -562,26 +574,30 @@ function buildCardFaceMarkup(params: {
   lines.push(buildWifiIconSvg(cx, cursorY + iconBadgeR - 6, accent, compact ? 0.78 : 1));
   cursorY += iconBadgeR * 2 + (compact ? 8 : 14);
 
+  const headerSpacing = getCardHeaderSpacing(compact);
+
   // Venue subtitle (above heading for hotel/cafe editorial feel)
   const venueText = design.venue.trim();
   if (venueText) {
     lines.push(
       `<text x="${cx}" y="${cursorY}" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="${compact ? 10 : 12}" font-weight="700" letter-spacing="1.8" fill="${accent}">${xmlEscape(venueText.toUpperCase().slice(0, 38))}</text>`,
     );
-    cursorY += compact ? 18 : 26;
+    cursorY += headerSpacing.venueToHeading;
   }
 
-  // Heading
+  // Heading (extra vertical clearance for stacked diacritics such as Vietnamese "ễ")
   const headingLines = wrapSvgText(design.heading, compact ? 22 : 24, 2);
-  for (const hLine of headingLines) {
+  headingLines.forEach((hLine, i) => {
     lines.push(
       `<text x="${cx}" y="${cursorY}" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="${compact ? 20 : 28}" font-weight="800" fill="${palette.text}">${xmlEscape(hLine)}</text>`,
     );
-    cursorY += compact ? 24 : 33;
-  }
+    if (i < headingLines.length - 1) {
+      cursorY += headerSpacing.headingLineStep;
+    }
+  });
 
   // Space before QR box
-  cursorY += compact ? 6 : 12;
+  cursorY += headingLines.length > 0 ? headerSpacing.headingToQr : headerSpacing.emptyHeadingToQr;
 
   // Compute remaining vertical space for QR + credentials + footer
   const showSsidRow = design.showSsid;

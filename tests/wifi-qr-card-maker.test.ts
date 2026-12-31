@@ -334,6 +334,55 @@ describe('Vector SVG card & print-sheet generator (wifiCard.ts)', () => {
     }
   });
 
+  it('leaves clear vertical separation for Vietnamese diacritics between venue, heading, and wrapped heading lines', () => {
+    const evaluation = evaluateWifiCard(DEFAULT_WIFI_INPUT);
+    assert.ok(evaluation.matrix !== null);
+    const readY = (svg: string, text: string) => {
+      const escaped = text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const m = svg.match(new RegExp(`<text[^>]*\\by="([0-9.]+)"[^>]*>${escaped}</text>`));
+      assert.ok(m, `Expected text "${text}" in SVG`);
+      return Number(m[1]);
+    };
+
+    const singleSvg = buildCardSvg({
+      matrix: evaluation.matrix,
+      input: DEFAULT_WIFI_INPUT,
+      design: { ...BASE_DESIGN, venue: 'Cà Phê Mộc', heading: 'Wi-Fi Miễn Phí' },
+      labels: SAMPLE_LABELS,
+    });
+    assert.ok(
+      readY(singleSvg, 'Wi-Fi Miễn Phí') - readY(singleSvg, 'CÀ PHÊ MỘC') >= 38,
+      'Single card needs >= 38px baseline gap between venue and Vietnamese heading',
+    );
+
+    const tentSvg = buildCardSvg({
+      matrix: evaluation.matrix,
+      input: DEFAULT_WIFI_INPUT,
+      design: { ...BASE_DESIGN, template: 'tent', venue: 'Cà Phê Mộc', heading: 'Wi-Fi Miễn Phí' },
+      labels: SAMPLE_LABELS,
+    });
+    assert.ok(
+      readY(tentSvg, 'Wi-Fi Miễn Phí') - readY(tentSvg, 'CÀ PHÊ MỘC') >= 26,
+      'Compact tent card needs >= 26px baseline gap between venue and Vietnamese heading',
+    );
+
+    const twoLineSvg = buildCardSvg({
+      matrix: evaluation.matrix,
+      input: DEFAULT_WIFI_INPUT,
+      design: {
+        ...BASE_DESIGN,
+        venue: 'Cà Phê Mộc',
+        heading: 'Kết Nối Wi-Fi Miễn Phí Dành Cho Khách',
+      },
+      labels: SAMPLE_LABELS,
+    });
+    const headingYs = [...twoLineSvg.matchAll(/<text[^>]*\by="([0-9.]+)"[^>]*font-size="28"[^>]*>/g)].map(
+      (m) => Number(m[1]),
+    );
+    assert.equal(headingYs.length, 2);
+    assert.ok(headingYs[1] - headingYs[0] >= 38, 'Wrapped heading lines need >= 38px spacing');
+  });
+
   it('renders crisp standalone SVG for all 5 templates without embedded raster images', () => {
     const evaluation = evaluateWifiCard(DEFAULT_WIFI_INPUT);
     assert.ok(evaluation.matrix !== null);

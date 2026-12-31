@@ -30,6 +30,7 @@ import {
   DEFAULT_TENT_WIDTH,
   DEFAULT_WIFI_INPUT,
   evaluateWifiCard,
+  getCardHeaderSpacing,
   getLayoutCount,
   isValidHexColor,
   normalizeHexColor,
@@ -141,16 +142,19 @@ function CardFaceSvg({
   const iconCenterY = cursorY + iconBadgeR - 4;
   cursorY += iconBadgeR * 2 + (compact ? 8 : 14);
 
+  const headerSpacing = getCardHeaderSpacing(compact);
   const venueText = design.venue.trim();
   const venueY = cursorY;
   if (venueText) {
-    cursorY += compact ? 18 : 26;
+    cursorY += headerSpacing.venueToHeading;
   }
 
   const headingLines = wrapSvgText(design.heading, compact ? 22 : 24, 2);
   const headingStartY = cursorY;
-  cursorY += headingLines.length * (compact ? 24 : 33);
-  cursorY += compact ? 6 : 12;
+  cursorY +=
+    headingLines.length > 0
+      ? (headingLines.length - 1) * headerSpacing.headingLineStep + headerSpacing.headingToQr
+      : headerSpacing.emptyHeadingToQr;
 
   const showSsidRow = design.showSsid;
   const showPwdRow = design.showPassword;
@@ -309,7 +313,7 @@ function CardFaceSvg({
         <text
           key={`h-${i}`}
           x={cx}
-          y={headingStartY + i * (compact ? 24 : 33)}
+          y={headingStartY + i * headerSpacing.headingLineStep}
           textAnchor="middle"
           fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
           fontSize={compact ? 20 : 28}
