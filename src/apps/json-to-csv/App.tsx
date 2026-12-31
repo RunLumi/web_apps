@@ -104,7 +104,7 @@ export default function App({ lang, ui, common }: AppProps) {
             <p className="meta">
               {/* Label first: a noun after a count changes form by number in many languages. */}
               {ui.rows}: {formatNumber(lang, out.rows)} · {ui.columns}: {formatNumber(lang, out.columns)}{' '}
-              · {out.format === 'jsonl' ? ui.formatJsonl : ui.formatJson} · {ui.firstFiveRows}
+              · {ui.firstFiveRows} · {out.format === 'jsonl' ? ui.formatJsonl : ui.formatJson}
             </p>
           ) : (
             <p>{source.trim() ? ui.converting : ui.emptyPrompt}</p>
