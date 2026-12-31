@@ -20,7 +20,50 @@ const analyticsScript = read(`${dist}/landing-analytics.js`);
 assert(analyticsScript.includes('G-V8Y0WNBFML'), 'site analytics asset uses the shared measurement ID');
 assert(analyticsScript.includes('location.pathname') && !analyticsScript.includes('location.search'), 'analytics page URLs omit query values');
 const siteHeaders = read('scripts/headers');
-assert(siteHeaders.includes('https://www.googletagmanager.com') && siteHeaders.includes('https://www.google-analytics.com'), 'site CSP allows Google Analytics');
+const cspMatch = siteHeaders.match(/^\s*Content-Security-Policy:\s*(.+)$/m);
+assert(cspMatch, 'scripts/headers must define a Content-Security-Policy header');
+const cspDirectives = new Map(
+  cspMatch[1]
+    .split(';')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const [name, ...values] = part.split(/\s+/);
+      return [name, new Set(values)];
+    }),
+);
+const ga4Hosts = [
+  'https://www.google-analytics.com',
+  'https://*.google-analytics.com',
+  'https://analytics.google.com',
+  'https://*.analytics.google.com',
+];
+assert(
+  cspDirectives.get('script-src')?.has("'self'") &&
+    cspDirectives.get('script-src')?.has('https://www.googletagmanager.com'),
+  'CSP script-src must allow self and googletagmanager.com for GA4',
+);
+assert(
+  cspDirectives.get('style-src')?.has("'self'") &&
+    cspDirectives.get('style-src')?.has("'unsafe-inline'") &&
+    ![...(cspDirectives.get('style-src') ?? [])].some((t) => /^'(?:sha256|sha384|sha512|nonce)-/.test(t)),
+  "CSP style-src must allow 'unsafe-inline' without hashes/nonces that override it",
+);
+for (const dir of ['connect-src', 'img-src']) {
+  for (const host of ga4Hosts) {
+    assert(cspDirectives.get(dir)?.has(host), `CSP ${dir} must allow ${host}`);
+  }
+}
+assert(
+  cspDirectives.get('img-src')?.has('https://www.googletagmanager.com'),
+  'CSP img-src must allow https://www.googletagmanager.com',
+);
+for (const dir of ['frame-ancestors', 'form-action', 'base-uri', 'object-src']) {
+  assert.deepEqual([...(cspDirectives.get(dir) ?? [])], ["'none'"], `CSP ${dir} must be 'none'`);
+}
+for (const blocked of ['doubleclick.net', 'googleadservices', 'googlesyndication', 'www.google.com', '*.google.com']) {
+  assert(!cspMatch[1].includes(blocked), `CSP must exclude advertising host ${blocked}`);
+}
 const expected = new Set();
 const titles = new Set();
 const descriptions = new Set();
@@ -123,6 +166,13 @@ for (const lang of activeLocales) {
       node.childNodes?.forEach(visit);
     }
     visit(parse(html));
+    assert(
+      !nodes.some(
+        (n) =>
+          n.tag === 'meta' && n.attrs['http-equiv']?.toLowerCase() === 'content-security-policy',
+      ),
+      'Unexpected meta CSP tag; scripts/headers is the single authoritative CSP: ' + canonical,
+    );
     assert(
       nodes.some((n) => n.tag === 'a' && n.attrs.href === llmsTxtPath(lang)),
       'Missing llms.txt footer link on ' + canonical,

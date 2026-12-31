@@ -20,7 +20,13 @@ test('Cloudflare serves only scoped assets with redirects, security headers and 
   const entry = await request.get(root);
   expect(entry.status()).toBe(200);
   expect(entry.headers()['referrer-policy']).toBe('no-referrer');
-  expect(entry.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
+  const csp = entry.headers()['content-security-policy'];
+  expect(csp).toContain("frame-ancestors 'none'");
+  expect(csp).toContain('https://www.googletagmanager.com');
+  expect(csp).toContain('https://*.google-analytics.com');
+  expect(csp).toContain('https://analytics.google.com');
+  expect(csp).toContain('https://*.analytics.google.com');
+  expect(csp).toContain("style-src 'self' 'unsafe-inline'");
   expect((await request.get(root + '/running-pace/')).url()).toMatch(/\/webapps\/running-pace$/);
   expect((await request.get(root + '/sitemap.xml')).headers()['content-type']).toContain('xml');
   expect((await request.get(root + '/sitemaps/en.xml')).status()).toBe(200);
@@ -2805,6 +2811,45 @@ test('wifi-qr-card-maker smoke', async ({ page }) => {
   await open(page, '/wifi-qr-card-maker');
   await expect(page.locator('svg[role="img"]').first()).toBeVisible();
   await expect(page.locator('body')).toContainText('Live Card Preview');
+});
+
+test('wifi-qr-card-maker applies component styles and spaces Vietnamese heading without CSP blocks', async ({
+  page,
+}) => {
+  const cspViolations: string[] = [];
+  await page.addInitScript(() => {
+    window.addEventListener('securitypolicyviolation', (e) => {
+      (window as unknown as { __cspViolations?: string[] }).__cspViolations ??= [];
+      (window as unknown as { __cspViolations: string[] }).__cspViolations.push(
+        `${e.violatedDirective}: ${e.blockedURI}`,
+      );
+    });
+  });
+  page.on('console', (msg) => {
+    if (msg.type() === 'error' && /content security policy/i.test(msg.text())) {
+      cspViolations.push(msg.text());
+    }
+  });
+  await open(page, '/vi/wifi-qr-card-maker');
+  await expect(page.locator('meta[http-equiv="content-security-policy" i]')).toHaveCount(0);
+  await expect(page.locator('.wifi-templates')).toHaveCSS('display', 'grid');
+  await expect(page.locator('.wifi-tpl-btn').first()).toHaveCSS('display', 'flex');
+  await page.getByLabel('Tên quán / Phụ đề').fill('Cà Phê Mộc');
+  const svg = page.locator('svg[role="img"]').first();
+  await expect(svg).toContainText('CÀ PHÊ MỘC');
+  await expect(svg).toContainText('Wi-Fi Miễn Phí');
+  const gap = await svg.evaluate((el) => {
+    const texts = Array.from(el.querySelectorAll('text'));
+    const venue = texts.find((t) => t.textContent?.trim() === 'CÀ PHÊ MỘC');
+    const heading = texts.find((t) => t.textContent?.trim() === 'Wi-Fi Miễn Phí');
+    if (!venue || !heading) return 0;
+    return Number(heading.getAttribute('y')) - Number(venue.getAttribute('y'));
+  });
+  expect(gap).toBeGreaterThanOrEqual(38);
+  const events = await page.evaluate(
+    () => (window as unknown as { __cspViolations?: string[] }).__cspViolations ?? [],
+  );
+  expect([...events, ...cspViolations]).toEqual([]);
 });
 
 test('uuid-ulid-bulk-generator smoke', async ({ page }) => {
