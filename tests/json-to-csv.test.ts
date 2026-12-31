@@ -171,3 +171,46 @@ test('every translated example quotes the same JSON object, so its columns can b
     assert.ok(pack.example.includes(object), `${file} example keeps the JSON object`);
   }
 });
+
+test('auto-detect parses JSON Lines (NDJSON) with nested fields, blank lines, CRLF, BOM and BigInts', () => {
+  const input =
+    '\uFEFF{"id":12345678901234567890,"user":{"name":"Lan"}}\r\n\r\n' +
+    '  {"id":12345678901234567891,"user":{"name":"An"},"role":"ops"}  \n';
+  const out = convert(input);
+  assert.equal(out.format, 'jsonl');
+  assert.equal(out.rows, 2);
+  assert.equal(out.columns, 3);
+  assert.equal(
+    out.csv,
+    '"id","user.name","role"\r\n"12345678901234567890","Lan",""\r\n"12345678901234567891","An","ops"',
+  );
+  assert.equal(convert('[{"id":1}]').format, 'json');
+  assert.equal(convert('{"id":1}').format, 'json');
+});
+
+test('explicit jsonl mode accepts a single-line record while explicit json mode rejects NDJSON', () => {
+  const single = convert('{"city":"Huế"}', ',', true, 'jsonl');
+  assert.equal(single.format, 'jsonl');
+  assert.equal(single.rows, 1);
+  assert.equal(single.csv, '"city"\r\n"Huế"');
+
+  const multi = '{"a":1}\n{"a":2}';
+  assert.throws(() => convert(multi, ',', true, 'json'), SyntaxError);
+  assert.equal(convert(multi, ',', true, 'jsonl').rows, 2);
+  assert.equal(convert(multi, ';', true, 'jsonl').csv, '"a"\r\n"1"\r\n"2"');
+});
+
+test('JSON Lines enforces row limits, non-object rejection, formula guards and strict error handling', () => {
+  const twentyThousand = Array.from({ length: 20_000 }, (_, i) => JSON.stringify({ i })).join('\n');
+  assert.equal(convert(twentyThousand, ',', true, 'jsonl').rows, 20_000);
+  assert.throws(() => convert(twentyThousand + '\n{"i":20000}', ',', true, 'jsonl'), /limit/);
+
+  assert.throws(() => convert('{"a":1}\n[1,2]', ',', true, 'jsonl'), /shape/);
+  assert.throws(() => convert('{"a":1}\n"text"', ',', true, 'jsonl'), /shape/);
+  assert.throws(() => convert('{"a":1}\n{bad}', ',', true, 'auto'), SyntaxError);
+  assert.throws(() => convert('{"a":\n', ',', true, 'auto'), SyntaxError);
+  assert.throws(() => convert('   \n  ', ',', true, 'jsonl'), /shape/);
+
+  const guarded = convert('{"v":"=1+1"}\n{"v":"+2"}', ',', true, 'jsonl');
+  assert.equal(guarded.csv, '"v"\r\n"\'=1+1"\r\n"\'+2"');
+});

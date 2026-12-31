@@ -5,6 +5,8 @@ const record = (v: unknown): v is Record<string, unknown> =>
 
 const plainInteger = /^-?\d+$/;
 
+export type InputFormat = 'auto' | 'json' | 'jsonl';
+
 /**
  * Parses JSON but keeps integers beyond 2^53 as exact BigInts. A plain number would round their
  * digits, which corrupts long IDs such as 18-digit Discord snowflakes. Engines without source
@@ -25,6 +27,23 @@ function parseExact(source: string): unknown {
     if (e instanceof RangeError) throw Error('limit');
     throw e;
   }
+}
+
+/**
+ * Parses newline-delimited JSON (JSON Lines / NDJSON), one JSON object per non-empty line.
+ * Blank lines are ignored; malformed or non-object lines fail loudly rather than being skipped.
+ */
+function parseJsonLines(source: string): Record<string, unknown>[] {
+  const rows: Record<string, unknown>[] = [];
+  for (const rawLine of source.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const parsed = parseExact(line);
+    if (!record(parsed)) throw Error('shape');
+    rows.push(parsed);
+    if (rows.length > 20_000) throw Error('limit');
+  }
+  return rows;
 }
 
 /**
@@ -52,14 +71,38 @@ function serialize(value: unknown, level: number): string {
   return JSON.stringify(value);
 }
 
-export function convert(source: string, separator = ',', safe = true) {
+export function convert(
+  source: string,
+  separator = ',',
+  safe = true,
+  format: InputFormat = 'auto',
+) {
   // Semicolon files are for spreadsheets in decimal-comma regions, so their decimals use a comma too.
   const decimalComma = separator === ';';
   if (source.length > 2_000_000 || new TextEncoder().encode(source).length > 2_000_000)
     throw Error('limit');
   // A byte-order mark from a UTF-8 file is not JSON whitespace, so drop one leading U+FEFF first.
-  const parsed = parseExact(source.replace(/^\uFEFF/, ''));
-  const data = Array.isArray(parsed) ? parsed : [parsed];
+  const cleaned = source.replace(/^\uFEFF/, '');
+  let data: unknown[];
+  let detectedFormat: 'json' | 'jsonl' = 'json';
+  if (format === 'jsonl') {
+    data = parseJsonLines(cleaned);
+    detectedFormat = 'jsonl';
+  } else if (format === 'json') {
+    const parsed = parseExact(cleaned);
+    data = Array.isArray(parsed) ? parsed : [parsed];
+  } else {
+    try {
+      const parsed = parseExact(cleaned);
+      data = Array.isArray(parsed) ? parsed : [parsed];
+    } catch (e) {
+      if (!(e instanceof SyntaxError)) throw e;
+      const lines = cleaned.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length < 2) throw e;
+      data = parseJsonLines(cleaned);
+      detectedFormat = 'jsonl';
+    }
+  }
   if (data.length > 20_000) throw Error('limit');
   if (!data.length || !data.every(record)) throw Error('shape');
   const keys = new Set<string>();
@@ -104,5 +147,6 @@ export function convert(source: string, separator = ',', safe = true) {
     preview: clipText(lines.slice(0, 6).join('\n'), 2000),
     rows: data.length,
     columns: columns.length,
+    format: detectedFormat,
   };
 }

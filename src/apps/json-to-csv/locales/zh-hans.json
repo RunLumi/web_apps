@@ -32,6 +32,10 @@
     "columns": "列",
     "firstFiveRows": "前 5 行",
     "converting": "正在转换…",
-    "emptyPrompt": "粘贴 JSON 即可开始。"
+    "emptyPrompt": "粘贴 JSON 即可开始。",
+    "inputFormat": "输入格式",
+    "formatAuto": "自动检测",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

@@ -32,6 +32,10 @@
     "columns": "Spalten",
     "firstFiveRows": "Erste 5 Zeilen",
     "converting": "Wird umgewandelt…",
-    "emptyPrompt": "JSON einfügen, um zu beginnen."
+    "emptyPrompt": "JSON einfügen, um zu beginnen.",
+    "inputFormat": "Eingabeformat",
+    "formatAuto": "Automatisch erkennen",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

@@ -32,6 +32,10 @@
     "columns": "列",
     "firstFiveRows": "先頭5行",
     "converting": "変換中…",
-    "emptyPrompt": "JSONを貼り付けてください。"
+    "emptyPrompt": "JSONを貼り付けてください。",
+    "inputFormat": "入力形式",
+    "formatAuto": "自動検出",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

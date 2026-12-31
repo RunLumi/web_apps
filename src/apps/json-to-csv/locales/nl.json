@@ -32,6 +32,10 @@
     "columns": "kolommen",
     "firstFiveRows": "Eerste 5 rijen",
     "converting": "Bezig met omzetten…",
-    "emptyPrompt": "Plak JSON om te beginnen."
+    "emptyPrompt": "Plak JSON om te beginnen.",
+    "inputFormat": "Invoerformaat",
+    "formatAuto": "Automatisch detecteren",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

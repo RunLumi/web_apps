@@ -32,6 +32,10 @@
     "columns": "cột",
     "firstFiveRows": "5 dòng đầu",
     "converting": "Đang chuyển…",
-    "emptyPrompt": "Dán JSON để bắt đầu."
+    "emptyPrompt": "Dán JSON để bắt đầu.",
+    "inputFormat": "Định dạng đầu vào",
+    "formatAuto": "Tự động nhận diện",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }

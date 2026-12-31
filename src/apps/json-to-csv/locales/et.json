@@ -32,6 +32,10 @@
     "columns": "Veerud",
     "firstFiveRows": "Esimesed 5 rida",
     "converting": "Teisendan…",
-    "emptyPrompt": "Alustamiseks kleebi JSON."
+    "emptyPrompt": "Alustamiseks kleebi JSON.",
+    "inputFormat": "Sisendvorming",
+    "formatAuto": "Tuvasta automaatselt",
+    "formatJson": "JSON",
+    "formatJsonl": "JSON Lines (NDJSON)"
   }
 }
