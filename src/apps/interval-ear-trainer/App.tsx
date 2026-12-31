@@ -432,7 +432,7 @@ export default function App({ lang, ui, common }: AppProps) {
       minRootMidi,
       maxRootMidi,
       false,
-      undefined,
+      question.code,
       question.id + 1,
     );
   };

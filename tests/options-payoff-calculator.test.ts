@@ -417,3 +417,41 @@ test('validation rejects invalid inputs with exact error codes and legIndex', ()
   assert.equal(badContracts.error, 'contractsRange');
   assert.equal(badContracts.legIndex, 0);
 });
+
+test('chart shades both sides of a breakeven that does not round exactly', () => {
+  for (const [side, other] of [
+    ['long', 'short'],
+    ['short', 'long'],
+  ] as const) {
+    // Breakeven is 104.333..., so the rounded vertex sits 0.01 away from zero.
+    const res = calculatePayoff({
+      legs: [
+        { id: 'a', side, type: 'call', strike: 100, premium: 5, contracts: 3 },
+        { id: 'b', side: other, type: 'call', strike: 110, premium: 2, contracts: 1 },
+      ],
+      currentPrice: 100,
+      minPrice: 70,
+      maxPrice: 130,
+      multiplier: 100,
+    });
+    if (!res.ok) assert.fail(res.error);
+
+    const geom = buildChartGeometry(res.data);
+    const above = side === 'long' ? geom.profitAreaPaths : geom.lossAreaPaths;
+    const startX = Math.min(...above.map((d) => Number(d.slice(1, d.indexOf(',')))));
+    assert.ok(
+      Math.abs(startX - geom.breakevenMarkers[0].x) < 0.1,
+      `${side}: shading starts at ${startX}`,
+    );
+  }
+});
+
+test('summary writes the reward/risk ratio with the caller number format', () => {
+  const res = calculatePayoff(presetInput('bull-call-spread'));
+  if (!res.ok) assert.fail(res.error);
+
+  const comma = (v: number) => v.toFixed(2).replace('.', ',');
+  const labels = { riskRewardLabel: 'R/R' } as Parameters<typeof buildPayoffSummaryText>[1];
+  const text = buildPayoffSummaryText(res.data, labels, comma, comma);
+  assert.ok(text.includes('R/R: 1,50 : 1'), text);
+});

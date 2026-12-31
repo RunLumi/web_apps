@@ -268,3 +268,37 @@ describe('tokenizer marks, digit-led words and Vietnamese detection', () => {
     assert.equal(detectStopWordLanguage(tokenizeWords('Hà Nội')), 'vi');
   });
 });
+
+describe('straight and curly apostrophes', () => {
+  it('counts both spellings as one term, with and without case sensitivity', () => {
+    const text = "don't don’t Don’t";
+    const folded = analyzeFrequencies(text, { ignoreStopWords: false });
+    if (!folded.ok) assert.fail(folded.error);
+    assert.equal(folded.data.uniqueWords, 1);
+    assert.deepEqual(
+      folded.data.items.map((e) => [e.term, e.count]),
+      [["don't", 3]],
+    );
+
+    const sensitive = analyzeFrequencies(text, { ignoreStopWords: false, caseSensitive: true });
+    if (!sensitive.ok) assert.fail(sensitive.error);
+    assert.deepEqual(
+      sensitive.data.items.map((e) => [e.term, e.count]),
+      [
+        ["don't", 2],
+        ["Don't", 1],
+      ],
+    );
+  });
+
+  it('finds a term whichever apostrophe the text or the search box uses', () => {
+    for (const [text, search] of [
+      ['l’acqua', "l'acqua"],
+      ["l'acqua", 'l’acqua'],
+    ] as const) {
+      const res = analyzeFrequencies(text, { search });
+      if (!res.ok) assert.fail(res.error);
+      assert.equal(res.data.matchedTerms, 1);
+    }
+  });
+});

@@ -441,11 +441,12 @@ export function analyzeFrequencies(text: string, options: AnalyzeOptions = {}): 
   const sortBy: SortField = options.sortBy ?? 'count';
   const sortDir: SortDirection = options.sortDir ?? (sortBy === 'count' ? 'desc' : 'asc');
   const topN = options.topN ?? 25;
-  const searchQuery = (options.search ?? '').normalize('NFC').trim().toLowerCase();
+  const searchQuery = (options.search ?? '').normalize('NFC').trim().toLowerCase().replaceAll('’', "'");
 
   const rawTokens = tokenizeWords(text);
   const totalWords = rawTokens.length;
-  const displayTokens = caseSensitive ? rawTokens : rawTokens.map((t) => t.toLowerCase());
+  // ’ and ' spell the same word, so terms are counted and shown with '.
+  const displayTokens = rawTokens.map((t) => (caseSensitive ? t.replaceAll('’', "'") : normalizeKey(t)));
   const lowerKeys = rawTokens.map((t) => normalizeKey(t));
 
   const uniqueWordSet = new Set<string>(displayTokens);
