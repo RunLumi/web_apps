@@ -390,42 +390,32 @@ export function getLayoutCount(layout: PrintLayoutId): number {
   return 1;
 }
 
+function fitLine(text: string, maxChars: number): string {
+  if (text.length <= maxChars) return text;
+  return `${text.slice(0, Math.max(1, maxChars - 1)).trimEnd()}…`;
+}
+
 // Wrap plain text into at most maxLines lines for crisp fixed-width SVG typography.
+// The last line takes all remaining words and ends in an ellipsis only when they do not fit.
 export function wrapSvgText(text: string, maxCharsPerLine: number, maxLines = 2): string[] {
-  const cleaned = text.trim().replace(/\s+/g, ' ');
-  if (!cleaned) return [];
-  const words = cleaned.split(' ');
   const lines: string[] = [];
-  let current = '';
+  let rest = text.trim().replace(/\s+/g, ' ');
 
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length <= maxCharsPerLine) {
-      current = candidate;
-      continue;
+  while (rest && lines.length < maxLines) {
+    if (lines.length === maxLines - 1 || rest.length <= maxCharsPerLine) {
+      return [...lines, fitLine(rest, maxCharsPerLine)];
     }
-    if (current) {
-      lines.push(current);
-      if (lines.length === maxLines - 1) {
-        current = word;
-        break;
-      }
-      current = word;
+    const breakAt = rest.lastIndexOf(' ', maxCharsPerLine);
+    if (breakAt > 0) {
+      lines.push(rest.slice(0, breakAt));
+      rest = rest.slice(breakAt + 1);
     } else {
-      lines.push(word.slice(0, maxCharsPerLine - 1) + '…');
-      if (lines.length === maxLines) return lines;
-      current = word.slice(maxCharsPerLine - 1);
+      // A single word longer than the line continues on the next one.
+      lines.push(rest.slice(0, maxCharsPerLine));
+      rest = rest.slice(maxCharsPerLine);
     }
   }
-
-  if (current) {
-    lines.push(
-      current.length > maxCharsPerLine
-        ? current.slice(0, Math.max(1, maxCharsPerLine - 1)) + '…'
-        : current,
-    );
-  }
-  return lines.slice(0, maxLines);
+  return lines;
 }
 
 export function xmlEscape(value: string): string {
