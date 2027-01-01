@@ -1,0 +1,54 @@
+{
+  "name": "Sütő- és air fryer-átváltó",
+  "title": "Sütőhőfok (°F, °C, Gas Mark) és air fryer-idő",
+  "summary": "Váltsd át a sütési hőmérsékletet °F, °C és brit Gas Mark között, légkeveréses és air fryer időszámítással.",
+  "description": "Hőfok és idő átszámítása hagyományos sütő, légkeverés, air fryer és Gas Mark 1/4–10 között: −20 °C (−25 °F) és 20%-kal rövidebb air fryer-idő.",
+  "keywords": "sütő hőmérséklet átváltó fahrenheit celsius gas mark air fryer idő légkeverés",
+  "steps": [
+    "Válaszd ki a receptben szereplő sütőt (hagyományos sütő, légkeveréses sütő vagy air fryer).",
+    "Add meg a hőmérsékletet és válassz °F vagy °C egységet, vagy koppints egy gyorsbeállításra (325°F–425°F).",
+    "Írd be a sütési időt percben (0, ha csak hőfok kell) az air fryer érték, a légkeverés és a legközelebbi Gas Mark megtekintéséhez."
+  ],
+  "example": "Egy hagyományos sütős recept 350°F (177°C) hőfokon 30 percig légkeveréssel 163°C (325°F) 30 perc, air fryerben 163°C (325°F) 24 perc, és brit Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Hogyan alakítsak át hagyományos receptet air fryerre?",
+      "a": "Az air fryer kompakt kosárban keringeti a forró levegőt, így gyorsabban süt. Csökkentsd a hőfokot 20 °C-kal (25 °F) és rövidítsd az időt 20%-kal (szorozd a perceket 0,80-nal), majd ellenőrizd az ételt néhány perccel hamarabb."
+    },
+    {
+      "q": "Mi a különbség a hagyományos és a légkeveréses sütő között?",
+      "a": "A hagyományos sütő alul-felül fűt álló levegőben, míg a légkeveréses ventilátorral oszlatja el a hőt. Légkeveréshez csökkentsd a hőfokot 20 °C-kal (25 °F) változatlan időnél, vagy tartsd a hőfokot 15%-kal rövidebb idővel."
+    },
+    {
+      "q": "Mik azok a brit Gas Mark értékek?",
+      "a": "A Gas Mark gázsütőkön használt skála az Egyesült Királyságban és a Nemzetközösségben 1/4 (110°C / 225°F) és 10 (260°C / 500°F) között. 1-es fokozattól minden egész lépés 25°F (10–20°C); a Gas Mark 4 pontosan 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Recept beállításai",
+    "sourceModeLabel": "Forráskészülék",
+    "mode_conventional": "Hagyományos sütő",
+    "mode_fan": "Légkeveréses sütő",
+    "mode_airFryer": "Air fryer",
+    "tempLabel": "Hőmérséklet",
+    "unitLabel": "Hőmérséklet-egység",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Gyors Fahrenheit-értékek",
+    "minutesLabel": "Sütési idő (perc)",
+    "minutesHint": "Használj 0 értéket, ha csak hőmérsékletet váltasz át.",
+    "errorTempRange": "Adj meg érvényes sütési hőmérsékletet (100°F–600°F vagy 40°C–315°C).",
+    "errorMinutesRange": "Adj meg 0 és 1 440 perc közötti sütési időt.",
+    "airFryerTargetHeading": "Air fryer célbeállítás",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Légkeveréses tipp: tartsd meg a hagyományos hőfokot és csökkentsd az időt 15%-kal (× 0,85).",
+    "comparisonHeading": "Minden sütő-megfelelő",
+    "colSetting": "Beállítás",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Idő",
+    "minShort": "perc",
+    "gasMarkTableHeading": "Gas Mark gyorssegédlet",
+    "colGasMark": "Gas Mark"
+  }
+}

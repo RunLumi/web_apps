@@ -1,0 +1,54 @@
+{
+  "name": "Prevodník rúry a airfryera",
+  "title": "Prevod teploty rúry (°F, °C, Gas Mark) a času airfryer",
+  "summary": "Prepočítajte teploty pečenia medzi °F, °C a britským Gas Mark vrátane časov pre teplovzduch a teplovzdušnú fritézu.",
+  "description": "Prevod stupňov a minút pre klasickú rúru, teplovzdušnú rúru, airfryer a Gas Mark 1/4–10 podľa pravidla −20 °C (−25 °F) a o 20 % kratšieho času.",
+  "keywords": "prevodník teploty rúry f na c gas mark airfryer teplovzdušná fritéza pečenie",
+  "steps": [
+    "Vyberte východiskový spotrebič z receptu (klasická rúra, teplovzdušná rúra alebo airfryer).",
+    "Zadajte teplotu a zvoľte °F alebo °C, prípadne ťuknite na rýchlu predvoľbu (325°F–425°F).",
+    "Zadajte čas pečenia v minútach (0 len pre prevod teploty) pre zobrazenie cieľa airfryera, teplovzduchu a najbližšieho Gas Mark."
+  ],
+  "example": "Recept do klasickej rúry na 350°F (177°C) na 30 minút zodpovedá teplovzdušnej rúre na 163°C (325°F) 30 min, airfryeru na 163°C (325°F) 24 min a britskému Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Ako previesť recept z klasickej rúry do airfryera?",
+      "a": "Teplovzdušná fritéza prudko cirkuluje horúci vzduch v malom koši, preto pečie rýchlejšie. Znížte teplotu o 20 °C (25 °F) a skráťte čas o 20 % (vynásobte minúty 0,80), potom jedlo o pár minút skôr skontrolujte."
+    },
+    {
+      "q": "Aký je rozdiel medzi klasickou a teplovzdušnou rúrou?",
+      "a": "Klasická rúra hreje horným a dolným ohrevom v pokojnom vzduchu, zatiaľ čo teplovzdušná rozháňa teplo ventilátorom. Pri teplovzduchu znížte teplotu o 20 °C (25 °F) na rovnaký čas alebo nechajte teplotu a skráťte čas asi o 15 %."
+    },
+    {
+      "q": "Čo sú britské stupne Gas Mark?",
+      "a": "Gas Mark je teplotná stupnica plynových rúr v Spojenom kráľovstve a Commonwealthe od 1/4 (110°C / 225°F) do 10 (260°C / 500°F). Od stupňa 1 pridáva každý celý stupeň 25°F (10–20°C); Gas Mark 4 je 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Nastavenia receptu",
+    "sourceModeLabel": "Východiskový spotrebič",
+    "mode_conventional": "Klasická rúra",
+    "mode_fan": "Teplovzdušná rúra",
+    "mode_airFryer": "Airfryer",
+    "tempLabel": "Teplota",
+    "unitLabel": "Jednotka teploty",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Rýchle predvoľby vo °F",
+    "minutesLabel": "Čas pečenia (minúty)",
+    "minutesHint": "Zadajte 0, ak potrebujete iba prevod teploty.",
+    "errorTempRange": "Zadajte platnú teplotu pečenia (100°F–600°F alebo 40°C–315°C).",
+    "errorMinutesRange": "Zadajte čas pečenia medzi 0 a 1 440 minútami.",
+    "airFryerTargetHeading": "Cieľ pre airfryer",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternatíva pre teplovzduch: zachovajte klasickú teplotu a skráťte čas o 15 % (× 0,85).",
+    "comparisonHeading": "Všetky ekvivalenty rúry",
+    "colSetting": "Nastavenie",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Čas",
+    "minShort": "min",
+    "gasMarkTableHeading": "Rýchly prehľad Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

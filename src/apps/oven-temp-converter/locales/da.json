@@ -1,0 +1,54 @@
+{
+  "name": "Ovns- og airfryer-omregner",
+  "title": "Beregning af ovntemperatur (°F, °C, Gas Mark) og airfryer",
+  "summary": "Omregn bagetemperaturer mellem °F, °C og britisk Gas Mark samt tider til varmluft og airfryer.",
+  "description": "Omregn grader og tilberedningstid for almindelig ovn, varmluft, airfryer og Gas Mark 1/4–10 med reglen −20 °C (−25 °F) og 20 % kortere airfryer-tid.",
+  "keywords": "ovntemperatur omregner f til c gas mark airfryer tid varmluft bagning",
+  "steps": [
+    "Vælg ovntype fra opskriften (almindelig ovn, varmluftsovn eller airfryer).",
+    "Indtast temperaturen og vælg °F eller °C, eller klik på et hurtigvalg (325°F–425°F).",
+    "Indtast tilberedningstiden i minutter (brug 0 for kun temperatur) for at se airfryer-mål, varmluft og nærmeste Gas Mark."
+  ],
+  "example": "En opskrift i almindelig ovn ved 350°F (177°C) i 30 minutter svarer til varmluft ved 163°C (325°F) i 30 minutter, airfryer ved 163°C (325°F) i 24 minutter og britisk Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Hvordan omregner man en ovnopskrift til airfryer?",
+      "a": "Fordi en airfryer cirkulerer koncentreret varm luft i en lille kurv, tilbereder den hurtigere. Sænk temperaturen med 20 °C (25 °F) og skær 20 % af tiden (gang minutterne med 0,80), og tjek maden lidt før."
+    },
+    {
+      "q": "Hvad er forskellen på almindelig ovn og varmluft?",
+      "a": "Almindelig ovn varmer fra over- og undervarme i stillestående luft, mens varmluft fordeler varmen med ventilator. Sænk temperaturen med 20 °C (25 °F) ved samme tid, eller behold varmen og forkort tiden cirka 15 %."
+    },
+    {
+      "q": "Hvad er britiske Gas Mark-temperaturer?",
+      "a": "Gas Mark er en temperaturskala på gasovne i Storbritannien og Commonwealth, fra 1/4 (110°C / 225°F) til 10 (260°C / 500°F). Fra Gas Mark 1 øges hvert helt trin med 25°F (10–20°C), hvor Gas Mark 4 svarer til 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Opskriftsindstillinger",
+    "sourceModeLabel": "Oprindeligt apparat",
+    "mode_conventional": "Almindelig ovn",
+    "mode_fan": "Varmluftsovn",
+    "mode_airFryer": "Airfryer",
+    "tempLabel": "Temperatur",
+    "unitLabel": "Temperaturenhed",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Hurtigvalg i Fahrenheit",
+    "minutesLabel": "Tilberedningstid (minutter)",
+    "minutesHint": "Brug 0, hvis du kun vil omregne temperaturen.",
+    "errorTempRange": "Indtast en gyldig tilberedningstemperatur (100°F–600°F eller 40°C–315°C).",
+    "errorMinutesRange": "Indtast en tilberedningstid mellem 0 og 1.440 minutter.",
+    "airFryerTargetHeading": "Airfryer-mål",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Varmluftsalternativ: behold temperaturen for almindelig ovn og forkort tiden med 15 % (× 0,85).",
+    "comparisonHeading": "Alle ovn-ækvivalenter",
+    "colSetting": "Indstilling",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Tid",
+    "minShort": "min",
+    "gasMarkTableHeading": "Hurtigoversigt over Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

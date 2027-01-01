@@ -1,0 +1,54 @@
+{
+  "name": "Conversor de forn i fregidora d'aire",
+  "title": "Temperatura de forn (°F, °C, Gas Mark) i fregidora d'aire",
+  "summary": "Converteix temperatures de cocció entre °F, °C i Gas Mark britànic, i ajusta el temps per a ventilador i air fryer.",
+  "description": "Converteix graus i minuts per a forn convencional, ventilador, fregidora d'aire i Gas Mark 1/4–10 amb −20 °C (−25 °F) i un 20% menys de temps.",
+  "keywords": "conversor temperatura forn fahrenheit celsius gas mark fregidora aire ventilador cocció",
+  "steps": [
+    "Selecciona l'aparell d'origen de la recepta (forn convencional, amb ventilador o fregidora d'aire).",
+    "Introdueix la temperatura i tria °F o °C, o prem una preselecció ràpida (325°F–425°F).",
+    "Indica el temps en minuts (posa 0 si només vols graus) per veure l'equivalent en air fryer, ventilador i Gas Mark."
+  ],
+  "example": "Una recepta de forn convencional a 350°F (177°C) durant 30 minuts equival a forn amb ventilador a 163°C (325°F) 30 min, fregidora d'aire a 163°C (325°F) 24 min i Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Com es passa una recepta de forn a fregidora d'aire?",
+      "a": "La fregidora d'aire fa circular aire molt calent en un cistell compacte i cou més de pressa. Baixa la temperatura 20 °C (25 °F) i redueix el temps un 20% (multiplica els minuts per 0,80), i comprova el punt uns minuts abans."
+    },
+    {
+      "q": "Quina diferència hi ha entre forn convencional i ventilador?",
+      "a": "El forn convencional escalfa de dalt i de baix amb aire quiet, mentre que el ventilador distribueix la calor de manera uniforme. Baixa la temperatura 20 °C (25 °F) mantenint el temps, o conserva els graus reduint el temps un 15%."
+    },
+    {
+      "q": "Què són les temperatures Gas Mark britàniques?",
+      "a": "Gas Mark és l'escala dels forns de gas al Regne Unit i la Commonwealth, d'1/4 (110°C / 225°F) a 10 (260°C / 500°F). A partir de Gas Mark 1, cada graó suma 25°F (10–20°C); Gas Mark 4 equival a 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Configuració de la recepta",
+    "sourceModeLabel": "Aparell d'origen",
+    "mode_conventional": "Forn convencional",
+    "mode_fan": "Forn amb ventilador",
+    "mode_airFryer": "Fregidora d'aire",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Unitat de temperatura",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Valors ràpids en Fahrenheit",
+    "minutesLabel": "Temps de cocció (minuts)",
+    "minutesHint": "Posa 0 si només necessites convertir la temperatura.",
+    "errorTempRange": "Introdueix una temperatura vàlida (100°F–600°F o 40°C–315°C).",
+    "errorMinutesRange": "Introdueix un temps entre 0 i 1.440 minuts.",
+    "airFryerTargetHeading": "Objectiu per a fregidora d'aire",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternativa amb ventilador: mantén la temperatura convencional i redueix el temps un 15% (× 0,85).",
+    "comparisonHeading": "Tots els equivalents de forn",
+    "colSetting": "Mode",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Temps",
+    "minShort": "min",
+    "gasMarkTableHeading": "Guia ràpida de Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

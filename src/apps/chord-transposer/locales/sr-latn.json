@@ -1,0 +1,54 @@
+{
+  "name": "Transponovanje akorada",
+  "title": "Transponujte akorde pesme naviše ili naniže po polutonovima",
+  "summary": "Prebacite gitarske i klavirske akorde u bilo koji tonalitet za par sekundi.",
+  "description": "Transponujte akorde iznad teksta i ChordPro zapise po polutonovima, izaberite povisilice ili snizilice, sačuvajte razmake i dobijte predlog za kapodaster.",
+  "keywords": "transponovanje akorada gitara polutonovi kapodaster chordpro povisilice snizilice tonalitet",
+  "steps": [
+    "Nalepite zapis akorada iznad teksta ili ChordPro pesmu u polje za unos.",
+    "Koristite dugmad ili klizač polutonova (−11 do +11) i izaberite auto, povisilice ili snizilice.",
+    "Proverite predlog za kapodaster i listu jedinstvenih akorada, pa kopirajte ili preuzmite zapis."
+  ],
+  "example": "Transponovanje G, D/F#, Em7 i C za +2 polutona daje A, E/G#, F#m7 i D. Spuštanje za −2 polutona predlaže kapodaster na 2. pragu kako bi zvučalo u originalnoj visini.",
+  "faqs": [
+    {
+      "q": "Kako funkcioniše predlog za kapodaster?",
+      "a": "Ako je pesma previsoka ili ima zahtevne barre akorde, spustite oblike za N polutonova i stavite kapodaster na N. prag. Npr. −2 polutona daje kapodaster na 2. pragu za originalni tonalitet."
+    },
+    {
+      "q": "Kada izabrati povisilice (#), a kada snizilice (b)?",
+      "a": "Automatski režim čuva snizilice pri spuštanju ili kod sniženih akorada, a povisilice pri podizanju. Ručno prebacite ako ciljni tonalitet zahteva jedan zapis (npr. Bb umesto A#)."
+    },
+    {
+      "q": "Da li ostaju očuvani stihovi i poravnanje kolona?",
+      "a": "Da. Obični redovi teksta i oznake delova poput [Verse 1] ostaju neizmenjeni. Zasebni redovi akorada automatski prilagođavaju razmake kada se dužina naziva akorda promeni."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Unos akorada",
+    "clear": "Obriši",
+    "loadExample": "Učitaj primer",
+    "placeholder": "Nalepite akorde iznad teksta ili [G]ChordPro [D/F#]stihove ovde...",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Polutonovi",
+    "semitonesUnit": "pt",
+    "stepAriaPrefix": "Pomeraj",
+    "resetShiftAria": "Vrati pomeraj na 0 polutonova",
+    "accidentalLabel": "Pisanje predznaka",
+    "accidentalAuto": "Auto (prema smeru tonaliteta)",
+    "accidentalSharps": "Povisilice (#)",
+    "accidentalFlats": "Snizilice (b)",
+    "outputHeading": "Transponovani zapis akorada",
+    "shiftSummaryLabel": "Pomeraj:",
+    "capoLabel": "Kapodaster prag",
+    "capoNone": "Kapodaster nije potreban",
+    "chordsChangedLabel": "akorada transponovano",
+    "uniqueChordsHeading": "Jedinstveni akordi",
+    "emptyPrompt": "Unesite ili nalepite zapis akorada za transponovanje.",
+    "errorLimit": "Unos premašuje ograničenje od 200.000 znakova."
+  }
+}
