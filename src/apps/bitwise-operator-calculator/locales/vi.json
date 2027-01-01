@@ -1,8 +1,8 @@
 {
   "name": "Máy tính phép toán Bitwise",
-  "title": "Máy tính bitwise — AND, OR, XOR, NOT, dịch bit & xoay bit",
+  "title": "Máy tính Bitwise: AND, OR, XOR, NOT và dịch bit",
   "summary": "Tính toán phép toán bitwise 8, 16, 32 và 64-bit chính xác bằng BigInt, hỗ trợ bù hai có dấu, thanh bit tương tác nhấp để đảo, popcount và quy đổi hệ cơ số tức thì.",
-  "description": "Công cụ tính bitwise chạy trực tiếp trên trình duyệt hỗ trợ AND, OR, XOR, NAND, NOR, XNOR, NOT, dịch bit logic/số học và xoay bit cho số nguyên 8/16/32/64-bit có dấu hoặc không dấu. Nhấp trực tiếp từng bit để thử nghiệm và đối chiếu mọi phép toán song song.",
+  "description": "Tính AND, OR, XOR, NAND, NOT, dịch và xoay bit trên số nguyên 8, 16, 32 hoặc 64 bit, có dấu hoặc không dấu. Nhấp vào từng bit để đảo.",
   "keywords": "máy tính bitwise and or xor nand nor xnor not dịch bit xoay bit popcount mặt nạ bit 8-bit 16-bit 32-bit 64-bit nhị phân hex",
   "steps": [
     "Chọn độ rộng bit (8, 16, 32 hoặc 64-bit), kiểu dấu (không dấu hoặc số bù hai có dấu) và phép toán bitwise cần tính như AND, OR, XOR, NOT, dịch bit hoặc xoay bit.",
@@ -133,7 +133,7 @@
     "summaryHexLine": "Hex",
     "summaryBinLine": "Nhị phân",
     "summaryOctLine": "Bát phân",
-    "summaryPopLine": "Popcount / LZ / TZ",
+    "summaryPopLine": "Popcount / số 0 đầu / số 0 cuối",
     "errorPrefixA": "Toán hạng A",
     "errorPrefixB": "Toán hạng B",
     "errorPrefixShift": "Số bit dịch",

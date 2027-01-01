@@ -394,7 +394,8 @@ export function solveQuadratic(aRaw: number, bRaw: number, cRaw: number): SolveR
   const negCOverA = cleanZero(-c / a);
   const halfBOverA = cleanZero(b / (2 * a));
   const squareAdd = cleanZero(halfBOverA * halfBOverA);
-  const rhsAfterAdd = cleanZero(negCOverA + squareAdd);
+  // Δ / 4a² rather than -c/a + (b/2a)², which cancels to noise when the two roots are close.
+  const rhsAfterAdd = cleanZero(discriminant / (4 * a * a));
 
   const lhsMonic =
     bOverA === 0
@@ -405,9 +406,9 @@ export function solveQuadratic(aRaw: number, bRaw: number, cRaw: number): SolveR
     squareAdd === 0
       ? `${lhsMonic} = ${formatNumberPlain(negCOverA)}`
       : `${lhsMonic} + ${formatNumberPlain(squareAdd)} = ${formatNumberPlain(negCOverA)} + ${formatNumberPlain(squareAdd)}`;
-  const ctsFactored = `${formatXFactorSquare(halfBOverA)} = ${formatNumberPlain(isZeroDisc ? 0 : rhsAfterAdd)}`;
+  const ctsFactored = `${formatXFactorSquare(halfBOverA)} = ${formatNumberPlain(rhsAfterAdd)}`;
 
-  const denomText = formatNumberPlain(cleanZero(2 * a));
+  const denomText = wrapNegative(cleanZero(2 * a));
   const negBText = formatNumberPlain(cleanZero(-b));
   const formulaSub = `x = (${negBText} ± √${wrapNegative(discriminant)}) / (2 × ${wrapNegative(a)})`;
 

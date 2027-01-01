@@ -119,6 +119,19 @@ export const OPERATOR_SYMBOLS: Readonly<Record<BitwiseOperator, string>> = {
   ROR: 'ROR',
 };
 
+/** Rewrites the English parts of an error detail with the page's own labels. */
+export function localizeErrorDetail(ui: Record<string, string>, detail = ''): string {
+  const labels: Record<string, string> = {
+    2: ui.baseBin,
+    8: ui.baseOct,
+    10: ui.baseDec,
+    16: ui.baseHex,
+  };
+  return detail
+    .replace(/ \(base (2|8|10|16)\)$/, (_, base: string) => ` · ${labels[base]}`)
+    .replace(/^(\d+)-bit$/, (_, bits: string) => ui.widthOption.replace('{bits}', bits));
+}
+
 export function isValidBitWidth(value: number): value is BitWidth {
   return (BIT_WIDTHS as readonly number[]).includes(value);
 }
@@ -290,7 +303,8 @@ export function parseOperand(
     }
   }
 
-  if (effectiveBase === 10) {
+  // Commas count only as thousands separators: "1,5" must not become 15.
+  if (effectiveBase === 10 && /^[1-9]\d{0,2}(,\d{3})+$/.test(cleaned)) {
     cleaned = cleaned.replace(/,/g, '');
   }
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import {
   MAX_INPUT_LENGTH,
@@ -8,6 +9,7 @@ import {
   countPopcount,
   countTrailingZeros,
   formatOperandForInput,
+  localizeErrorDetail,
   parseOperand,
   parseShiftAmount,
   toggleBit,
@@ -358,4 +360,33 @@ test('power-of-two and mask-check properties evaluate accurately', () => {
   assert.equal(p2.data.properties.popcount, 1);
   assert.equal(p2.data.properties.leadingZeros, 2);
   assert.equal(p2.data.properties.trailingZeros, 5);
+});
+
+test('decimal commas are accepted only as thousands separators', () => {
+  const grouped = parseOperand('-1,000', 10, 16, 'signed');
+  if (!grouped.ok) assert.fail(grouped.error);
+  assert.equal(grouped.signed, -1000n);
+
+  // A decimal comma or a misplaced comma must not silently become another number.
+  for (const input of ['1,5', '12,34', '1,0000', '0,500', ',5', '5,']) {
+    const res = parseOperand(input, 10, 16, 'unsigned');
+    assert.equal(res.ok, false, input);
+    if (!res.ok) assert.equal(res.error, 'invalidDigit', input);
+  }
+});
+
+test('error details use the page labels, not English words', () => {
+  const app = new URL('../src/apps/bitwise-operator-calculator/', import.meta.url);
+  const { ui } = JSON.parse(fs.readFileSync(new URL('locales/de.json', app), 'utf8'));
+  const detailFor = (input: string) => {
+    const res = parseOperand(input, 10, 8, 'unsigned');
+    assert.equal(res.ok, false, input);
+    return localizeErrorDetail(ui, res.ok ? '' : res.detail);
+  };
+
+  assert.equal(detailFor('1,5'), ', · DEC');
+  assert.equal(detailFor('256'), '8 Bit');
+  assert.equal(detailFor('-1'), '0..255');
+  const source = fs.readFileSync(new URL('App.tsx', app), 'utf8');
+  assert.equal(source.split('localizeErrorDetail(ui, detail)').length - 1, 2);
 });

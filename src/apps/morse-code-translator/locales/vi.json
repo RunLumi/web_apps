@@ -2,7 +2,7 @@
   "name": "Trình phát mã Morse & đèn tín hiệu",
   "title": "Bộ dịch mã Morse, phát âm thanh CW và đèn tín hiệu nhấp nháy",
   "summary": "Chuyển đổi hai chiều giữa văn bản và mã Morse chuẩn ITU-R M.1677 với âm thanh trực tiếp, tốc độ Farnsworth, đèn tín hiệu nhấp nháy và xuất tệp WAV 16-bit.",
-  "description": "Dịch văn bản sang mã Morse quốc tế (CW) hoặc giải mã dấu chấm gạch về văn bản ngay trong trình duyệt. Tùy chỉnh tốc độ ký tự và giãn nhịp Farnsworth từ 5 đến 40 WPM, tần số âm 400–1000 Hz, xem đèn tín hiệu đồng bộ theo từng nhịp tít/te và tải tệp WAV 16-bit mono mượt mà.",
+  "description": "Dịch văn bản sang mã Morse và giải mã chấm gạch. Nghe âm thanh, chỉnh tốc độ Farnsworth, xem đèn tín hiệu nhấp nháy và tải tệp WAV.",
   "keywords": "dịch mã morse trình phát mã morse đèn tín hiệu morse học cw farnsworth xuất wav bảng mã morse quốc tế giải mã chấm gạch",
   "steps": [
     "Chọn chế độ Văn bản → Morse hoặc Morse → Văn bản, sau đó nhập nội dung, dán chuỗi chấm/gạch hoặc chọn nhanh các mẫu như SOS, CQ DE LUMI, HELLO WORLD, 73.",
@@ -20,8 +20,8 @@
       "a": "Một nhịp dit dài 1 đơn vị, nhịp dah dài 3 đơn vị, khoảng nghỉ giữa các phần tử trong cùng một chữ dài 1 đơn vị, khoảng nghỉ giữa hai chữ dài 3 đơn vị và khoảng nghỉ giữa hai từ dài 7 đơn vị. Trong đầu ra văn bản, các chữ cách nhau bằng một khoảng trắng và các từ cách nhau bằng dấu gạch chéo ( / )."
     },
     {
-      "q": "Công cụ xử lý dấu tiếng Việt và xuất tệp WAV như thế nào?",
-      "a": "Hãy bật tùy chọn Bỏ dấu tiếng Việt để tự động tách dấu thanh, dấu mũ và chuyển đ/Đ thành D nhằm phát mã Morse quốc tế rõ ràng. Toàn bộ xử lý diễn ra cục bộ trong trình duyệt: tệp WAV xuất ra là PCM 16-bit mono 44.100 Hz không nén, có đường bao nâng cosine mượt 5 ms ở mỗi nhịp để loại bỏ tiếng click."
+      "q": "Công cụ xử lý chữ có dấu và xuất tệp WAV như thế nào?",
+      "a": "Hãy bật tùy chọn Bỏ dấu để tự động loại bỏ dấu và các dấu phụ khác, kể cả dấu tiếng Việt, đồng thời chuyển đ/Đ thành D nhằm phát mã Morse quốc tế rõ ràng. Toàn bộ xử lý diễn ra cục bộ trong trình duyệt: tệp WAV xuất ra là PCM 16-bit mono 44.100 Hz không nén, có đường bao nâng cosine mượt 5 ms ở mỗi nhịp để loại bỏ tiếng click."
     }
   ],
   "ui": {
@@ -39,7 +39,7 @@
     "inputTextPlaceholder": "Nhập chữ cái, số hoặc dấu câu (vd: SOS RUNLUMI)...",
     "inputMorseLabel": "Chuỗi mã Morse",
     "inputMorsePlaceholder": "Dùng dấu . và -, cách giữa các chữ, / giữa các từ",
-    "stripDiacriticsLabel": "Bỏ dấu tiếng Việt (vd: đ → D) để phát CW chuẩn",
+    "stripDiacriticsLabel": "Bỏ dấu (vd: é → E, đ → D) để phát CW chuẩn",
     "charWpmLabel": "Tốc độ ký tự (WPM)",
     "effectiveWpmLabel": "Tốc độ Farnsworth (WPM)",
     "wpmUnit": "WPM",

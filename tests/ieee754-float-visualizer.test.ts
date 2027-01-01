@@ -291,6 +291,9 @@ describe('ieee754-float-visualizer', () => {
       { id: 'binary32', bits: 0x3dcccccdn }, // 0.1
       { id: 'binary32', bits: 0x40490fdbn }, // Math.fround(Math.PI)
       { id: 'binary16', bits: 0x2e66n }, // 0.1
+      { id: 'binary64', bits: 0xfff8000000000000n }, // -NaN
+      { id: 'binary32', bits: 0xffc00000n }, // -NaN
+      { id: 'binary16', bits: 0xfe00n }, // -NaN
     ];
     for (const { id, bits } of samples) {
       const decoded = decodeBits(id, bits);

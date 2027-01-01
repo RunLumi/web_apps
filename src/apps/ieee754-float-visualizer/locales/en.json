@@ -1,8 +1,8 @@
 {
   "name": "IEEE 754 Float Visualizer",
-  "title": "IEEE 754 floating-point binary visualizer — half, single & double precision",
+  "title": "IEEE 754 Visualizer: Float16, Float32, Float64 Converter",
   "summary": "Inspect and flip individual sign, exponent, and mantissa bits for IEEE 754 Binary16, Binary32, and Binary64 floats with exact BigInt decimal values, rounding error, and ULP.",
-  "description": "Free interactive IEEE 754 floating-point visualizer running locally in your browser. Convert between decimal, hex, and binary for float16, float32, and float64, click any bit to flip it live, see the exact stored mathematical decimal value (like why 0.1 stores 0.100000001490116119384765625), and inspect rounding error, ULP, and formula steps.",
+  "description": "Convert decimal, hex and binary to IEEE 754 float16, float32 and float64. Flip bits and see the exact stored value, rounding error and ULP.",
   "keywords": "ieee 754 visualizer floating point binary converter float32 float64 float16 binary16 binary32 binary64 mantissa exponent ulp rounding error 0.1",
   "steps": [
     "Choose a precision format—Binary16 (half, 16-bit), Binary32 (single, 32-bit), or Binary64 (double, 64-bit)—then pick decimal, hexadecimal, or binary input mode and type a value or select a quick preset.",

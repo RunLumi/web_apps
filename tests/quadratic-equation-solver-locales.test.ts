@@ -3,7 +3,21 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { formatNumberPlain, solveQuadratic } from '../src/apps/quadratic-equation-solver/quadratic.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = [
+  'en',
+  'vi',
+  'es-419',
+  'es-es',
+  'de',
+  'ja',
+  'fr',
+  'pt-br',
+  'pt-pt',
+  'it',
+  'nl',
+  'ko',
+  'zh-hans',
+] as const;
 const app = new URL('../src/apps/quadratic-equation-solver/', import.meta.url);
 const dir = new URL('locales/', app);
 const packs = new Map<string, Record<string, unknown>>(
@@ -24,7 +38,10 @@ function leaves(value: unknown, path = '', out = new Map<string, string>()): Map
 
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join(',');
 // Terms these languages take over from English unchanged.
-const SHARED_BY_LANG: Record<string, string[]> = {};
+const SHARED_BY_LANG: Record<string, string[]> = {
+  it: ['Formula'],
+  nl: ['Discriminant (Δ)'],
+};
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {
   const source = leaves(packs.get('en'));

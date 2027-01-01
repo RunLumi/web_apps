@@ -1,13 +1,29 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { getLocale, type LocaleId } from '../src/lib/i18n/locales.ts';
 import {
   generateShapePlan,
+  stackUnit,
   type ShapeMode,
   type ThicknessMode,
 } from '../src/apps/minecraft-circle-generator/voxel.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt'] as const;
+const LANGS = [
+  'en',
+  'vi',
+  'es-419',
+  'es-es',
+  'de',
+  'ja',
+  'fr',
+  'pt-br',
+  'pt-pt',
+  'it',
+  'nl',
+  'ko',
+  'zh-hans',
+] as const;
 const dir = new URL('../src/apps/minecraft-circle-generator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -30,6 +46,7 @@ const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().joi
 const SHARED_BY_LANG: Record<string, string[]> = {
   de: ['Ellipse'],
   fr: ['Ellipse'],
+  nl: ['Diameter'],
   vi: ['block', 'stack'],
 };
 
@@ -80,9 +97,12 @@ test('every worked example quotes the block counts the planner computes', () => 
   ];
   for (const [id, pack] of packs) {
     const example = String(pack.example);
+    const { ui } = pack as { ui: Record<string, string> };
     for (const { total: blocks, stacks, remainder } of shapes) {
       assert.ok(example.includes(String(blocks)), `${id} ${blocks}`);
-      assert.match(example, new RegExp(`${stacks} \\S+ \\+ ${remainder}`), `${id} ${blocks}`);
+      // The count line exactly as the page prints it in this locale.
+      const unit = stackUnit(getLocale(id as LocaleId).code, stacks, ui.stackOne, ui.stackMany);
+      assert.ok(example.includes(`${stacks} ${unit} + ${remainder}`), `${id} ${blocks}`);
     }
   }
 });

@@ -99,6 +99,16 @@ export function computeStacks(total: number): StackBreakdown {
   };
 }
 
+/** Stack noun for a count by the locale's plural rule (French and pt-BR use the singular for 0). */
+export function stackUnit(code: string, stacks: number, one: string, many: string): string {
+  return new Intl.PluralRules(code).select(stacks) === 'one' ? one : many;
+}
+
+/** Accessible name of a layer row's button. */
+export function viewLayerLabel(view: string, column: string, layer: string): string {
+  return `${view}: ${column} ${layer}`;
+}
+
 export function effectiveThickness(mode: ShapeMode, thickness: ThicknessMode): ThicknessMode {
   if (mode === 'disc') return 'filled';
   return thickness;

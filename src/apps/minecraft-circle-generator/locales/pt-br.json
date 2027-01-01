@@ -9,7 +9,7 @@
     "Ajuste os controles deslizantes de diâmetro, largura e altura (de 3 a 65 blocos). Nos modos Cúpula e Esfera, percorra cada camada Y e ative a sobreposição fantasma da camada anterior para ver onde os novos blocos se apoiam.",
     "Passe o cursor sobre uma célula para ler as coordenadas dos blocos, confira o total de blocos e de pilhas de 64 e, então, baixe o plano SVG, copie o esquema ASCII ou, nos modos Cúpula e Esfera, exporte a tabela CSV por camada."
   ],
-  "example": "Um círculo fino de diâmetro 17 usa exatamente 48 blocos (0 pilhas + 48) e tem uma borda reta de 5 blocos centralizada em cada lado: norte, sul, leste e oeste. Com o mesmo diâmetro 17 em disco preenchido, são 225 blocos (3 pilhas + 33), e um círculo grosso usa 64 blocos (1 pilha + 0). Uma cúpula fina de diâmetro 17 tem 9 camadas (da base Y = 1, com 48 blocos, até o topo Y = 9, com 25 blocos), somando 369 blocos (5 pilhas + 49). Uma esfera fina de diâmetro 17 tem 17 camadas e precisa de 690 blocos (10 pilhas + 50), o que equivale a 2 × 369 − 48.",
+  "example": "Um círculo fino de diâmetro 17 usa exatamente 48 blocos (0 pilha + 48) e tem uma borda reta de 5 blocos centralizada em cada lado: norte, sul, leste e oeste. Com o mesmo diâmetro 17 em disco preenchido, são 225 blocos (3 pilhas + 33), e um círculo grosso usa 64 blocos (1 pilha + 0). Uma cúpula fina de diâmetro 17 tem 9 camadas (da base Y = 1, com 48 blocos, até o topo Y = 9, com 25 blocos), somando 369 blocos (5 pilhas + 49). Uma esfera fina de diâmetro 17 tem 17 camadas e precisa de 690 blocos (10 pilhas + 50), o que equivale a 2 × 369 − 48.",
   "faqs": [
     {
       "q": "Devo usar diâmetro ímpar ou par para círculos e cúpulas no Minecraft?",

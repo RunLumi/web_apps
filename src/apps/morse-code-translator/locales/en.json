@@ -1,8 +1,8 @@
 {
   "name": "Morse code player & light translator",
-  "title": "Morse code audio player, flashing signal lamp, and CW translator",
+  "title": "Morse Code Translator: Audio, Flashing Light & WAV Export",
   "summary": "Translate text to Morse code and back with live ITU-R M.1677 audio playback, Farnsworth speed control, a flashing signal lamp, and 16-bit WAV export.",
-  "description": "Convert text to International Morse code (CW) or decode dots and dashes back into text right in your browser. Adjust character speed and Farnsworth spacing from 5 to 40 WPM, set tone frequency (400–1000 Hz), watch the flashing signal lamp sync with every dit and dah, and download click-free 16-bit mono WAV files.",
+  "description": "Convert text to Morse code or decode dots and dashes. Hear the tone, set Farnsworth speed, watch the signal lamp flash and download a WAV file.",
   "keywords": "morse code translator morse audio player flashing light signal lamp cw trainer farnsworth timing wav export itu morse code decoder",
   "steps": [
     "Choose Text → Morse or Morse → Text, then type a message, paste dots and dashes, or pick a quick preset such as SOS, CQ DE LUMI, HELLO WORLD, or 73.",
@@ -20,8 +20,8 @@
       "a": "A dit lasts 1 unit, a dah lasts 3 units, the gap between elements inside the same character lasts 1 unit, the gap between characters lasts 3 units, and the gap between words lasts 7 units. In standard text output, characters are separated by one space and words by a slash surrounded by spaces ( / )."
     },
     {
-      "q": "How does the tool handle Vietnamese accents and WAV audio exports?",
-      "a": "Enable Strip accents to automatically remove Vietnamese diacritical marks and convert đ/Đ to D so messages translate cleanly into International Morse code. Everything runs locally in your browser: WAV downloads are uncompressed 16-bit mono PCM at 44,100 Hz with a smooth 5 ms raised-cosine ramp on every tone to eliminate key clicks."
+      "q": "How does the tool handle accented letters and WAV audio exports?",
+      "a": "Enable Strip accents to automatically remove accents and other diacritical marks, including Vietnamese ones, and convert đ/Đ to D so messages translate cleanly into International Morse code. Everything runs locally in your browser: WAV downloads are uncompressed 16-bit mono PCM at 44,100 Hz with a smooth 5 ms raised-cosine ramp on every tone to eliminate key clicks."
     }
   ],
   "ui": {
@@ -39,7 +39,7 @@
     "inputTextPlaceholder": "Type letters, numbers, or punctuation (e.g. SOS RUNLUMI)...",
     "inputMorseLabel": "Morse code input",
     "inputMorsePlaceholder": "Use . and -, space between letters, / between words",
-    "stripDiacriticsLabel": "Strip Vietnamese accents (e.g. đ → D) for clean CW",
+    "stripDiacriticsLabel": "Strip accents (e.g. é → E, đ → D) for clean CW",
     "charWpmLabel": "Character speed (WPM)",
     "effectiveWpmLabel": "Farnsworth speed (WPM)",
     "wpmUnit": "WPM",

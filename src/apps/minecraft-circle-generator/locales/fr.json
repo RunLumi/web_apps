@@ -9,7 +9,7 @@
     "Ajustez les curseurs de diamètre, de largeur et de hauteur (de 3 à 65 blocs). Pour les modes Dôme et Sphère, parcourez chaque couche Y et activez la superposition fantôme de la couche précédente pour voir où les nouveaux blocs se posent.",
     "Survolez une case pour lire ses coordonnées, vérifiez le total de blocs et de piles de 64, puis téléchargez le plan SVG, copiez le schéma ASCII ou, pour les modes Dôme et Sphère, exportez le tableau CSV par couche."
   ],
-  "example": "Un cercle fin de diamètre 17 utilise exactement 48 blocs (0 piles + 48) et présente une arête droite de 5 blocs, centrée sur chacun des côtés nord, sud, est et ouest. Avec le même diamètre 17 en disque plein, on compte 225 blocs (3 piles + 33), et un cercle épais en compte 64 (1 pile + 0). Un dôme fin de diamètre 17 compte 9 couches, de Y = 1 avec 48 blocs jusqu’à Y = 9 avec 25 blocs, soit 369 blocs au total (5 piles + 49). Une sphère fine de diamètre 17 compte 17 couches et exige 690 blocs (10 piles + 50), ce qui correspond à 2 × 369 − 48.",
+  "example": "Un cercle fin de diamètre 17 utilise exactement 48 blocs (0 pile + 48) et présente une arête droite de 5 blocs, centrée sur chacun des côtés nord, sud, est et ouest. Avec le même diamètre 17 en disque plein, on compte 225 blocs (3 piles + 33), et un cercle épais en compte 64 (1 pile + 0). Un dôme fin de diamètre 17 compte 9 couches, de Y = 1 avec 48 blocs jusqu’à Y = 9 avec 25 blocs, soit 369 blocs au total (5 piles + 49). Une sphère fine de diamètre 17 compte 17 couches et exige 690 blocs (10 piles + 50), ce qui correspond à 2 × 369 − 48.",
   "faqs": [
     {
       "q": "Faut-il un diamètre impair ou pair pour les cercles et dômes Minecraft\u00a0?",

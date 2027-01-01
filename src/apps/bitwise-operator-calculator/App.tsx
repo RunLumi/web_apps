@@ -11,6 +11,7 @@ import {
   formatOperandForInput,
   isShiftOrRotateOperator,
   isUnaryOperator,
+  localizeErrorDetail,
   parseOperand,
   toggleBit,
   type BitWidth,
@@ -185,11 +186,11 @@ function formatError(
     case 'invalidDigit':
       return ui.errorInvalidDigit
         .replace('{target}', targetLabel)
-        .replace('{detail}', detail ?? '');
+        .replace('{detail}', localizeErrorDetail(ui, detail));
     case 'outOfRange':
       return ui.errorOutOfRange
         .replace('{target}', targetLabel)
-        .replace('{detail}', detail ?? '');
+        .replace('{detail}', localizeErrorDetail(ui, detail));
     case 'invalidShift':
       return ui.errorInvalidShift
         .replace('{target}', targetLabel)

@@ -1,8 +1,8 @@
 {
   "name": "Bitwise Operator Calculator",
-  "title": "Bitwise operator calculator — AND, OR, XOR, NOT, shifts & bit strip",
+  "title": "Bitwise Calculator: AND, OR, XOR, NOT & Bit Shifts",
   "summary": "Evaluate 8, 16, 32, and 64-bit bitwise operations with exact BigInt math, signed two's complement support, clickable binary bit strips, popcount, and instant base readouts.",
-  "description": "Free browser-based bitwise calculator supporting AND, OR, XOR, NAND, NOR, XNOR, NOT, logical and arithmetic shifts, and bit rotations across 8/16/32/64-bit signed or unsigned integers. Toggle individual bits interactively and compare every major operation side by side.",
+  "description": "Calculate AND, OR, XOR, NAND, NOT, bit shifts and rotations on 8, 16, 32 or 64-bit integers, signed or unsigned. Click bits to toggle them.",
   "keywords": "bitwise calculator and or xor nand nor xnor not bit shift logical shift arithmetic shift rotate left rotate right popcount bit mask 8-bit 16-bit 32-bit 64-bit",
   "steps": [
     "Choose the bit width (8, 16, 32, or 64-bit), signedness (unsigned or signed two's complement), and the bitwise operator such as AND, OR, XOR, NOT, shift, or rotate.",

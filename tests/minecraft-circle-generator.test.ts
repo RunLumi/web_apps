@@ -12,7 +12,9 @@ import {
   MAX_SIZE,
   MIN_SIZE,
   STACK_SIZE,
+  stackUnit,
   totalLayersFor,
+  viewLayerLabel,
 } from '../src/apps/minecraft-circle-generator/voxel.ts';
 
 function assertSymmetric4Way(grid: boolean[][], label: string): void {
@@ -368,4 +370,23 @@ test('worked example: diameter 17 circle has a centered 5-block flat edge on eve
   assert.equal(draw(cells[16]), edge);
   assert.equal(draw(cells.map((row) => row[0])), edge);
   assert.equal(draw(cells.map((row) => row[16])), edge);
+});
+
+test('stack noun follows the plural rule of the page locale', () => {
+  const unit = (code: string, n: number) => stackUnit(code, n, 'one', 'many');
+  assert.deepEqual(
+    [0, 1, 2].map((n) => unit('en', n)),
+    ['many', 'one', 'many'],
+  );
+  assert.deepEqual(
+    [0, 1, 2].map((n) => unit('fr', n)),
+    ['one', 'one', 'many'],
+  );
+  for (const n of [0, 1, 2, 64]) assert.equal(unit('ja', n), 'many', String(n));
+});
+
+test('each layer row button has its own accessible name that starts with its visible text', () => {
+  const first = viewLayerLabel('View', 'Layer (Y)', '1');
+  assert.equal(first, 'View: Layer (Y) 1');
+  assert.notEqual(first, viewLayerLabel('View', 'Layer (Y)', '2'));
 });
