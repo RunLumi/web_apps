@@ -1,0 +1,54 @@
+{
+  "name": "Receptomvandlare",
+  "title": "Skala recept per portion med bråk och gram",
+  "summary": "Skala ingredienser mellan olika antal portioner med tydliga köksbråk och valfri omvandling till gram.",
+  "description": "Skala valfritt recept till nya portioner. Läser blandade bråk, Unicode-bråk, intervall och rubriker samt uppskattar gram för mått.",
+  "keywords": "skala recept portionskalkylator dubbla recept halvera recept bakning bråk deciliter gram",
+  "steps": [
+    "Ange ursprungligt och önskat antal portioner, eller klicka på en snabbknapp (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Klistra in ingredienslistan med en rad per ingrediens, inklusive blandade bråk, Unicode-bråk, intervall eller rubriker.",
+    "Välj visningsformat (3/4, ¾ eller 0.75), slå på ungefärliga gram för volymmått och kopiera eller ladda ner .txt-filen."
+  ],
+  "example": "Att skala ett recept från 4 till 6 portioner (1,5×) gör 1 1/2 cups vetemjöl till 2 1/4 cups (~270 g), 2 tbsp socker till 3 tbsp (~38 g) och 1 1/4 cups mjölk till 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Hur fungerar avrundning till köksbråk?",
+      "a": "När skalning ger udda decimaler som 0,333 eller 0,75 avrundar bråkläget dem till vanliga måttsteg (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Mycket små positiva mängder behålls som decimaler så kryddor inte nollas."
+    },
+    {
+      "q": "Varför är det bättre att baka efter vikt i gram?",
+      "a": "Volymmått varierar kraftigt beroende på hur mjöl och socker packas eller siktas. Vägning i gram ger samma resultat varje gång du halverar eller dubblar. Uppskattningarna utgår från US-mått (t.ex. 120 g/cup mjöl, 200 g/cup socker, 227 g/cup smör)."
+    },
+    {
+      "q": "Hur hanterar man ägg och starka kryddor vid skalning?",
+      "a": "För halva ägg, som 1 1/2 stort ägg, vispa ett ägg lätt i en skål och använd ungefär hälften (~25 g). När du dubblar eller tredubblar bör du börja något under mängden salt, chili, vitlök och bakpulver och smaka av."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Portioner & ingredienser",
+    "originalServingsLabel": "Ursprungliga portioner",
+    "targetServingsLabel": "Önskade portioner",
+    "quickMultipliersLabel": "Snabbmultiplikatorer",
+    "formatLabel": "Mängdformat",
+    "formatAscii": "Bråk (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Decimaler (0.75)",
+    "showApproxGramsLabel": "Visa ca gram för cups/tbsp/tsp",
+    "recipeLabel": "Receptingredienser",
+    "recipePlaceholder": "En ingrediens per rad, t.ex. 1 1/2 cups flour eller Glasyr:",
+    "loadSampleButton": "Ladda exempel",
+    "clearButton": "Rensa",
+    "errorServings": "Ange giltigt antal portioner mellan 0,1 och 1 000.",
+    "outputHeading": "Skalat recept",
+    "multiplierLabel": "Skalfaktor",
+    "parsedIngredientsLabel": "Skalade ingredienser",
+    "tableHeading": "Ingrediensöversikt",
+    "colOriginal": "Original",
+    "colScaled": "Skalat",
+    "colApproxGrams": "Ca gram",
+    "colIngredient": "Ingrediens",
+    "gramsNote": "Ungefärliga gramvärden bygger på US-volymmått (1 cup = 16 tbsp = 48 tsp), t.ex. 120 g/cup mjöl, 200 g/cup socker och 227 g/cup smör. Faktisk vikt varierar med packning och luftfuktighet.",
+    "emptyState": "Klistra in ingredienser för att beräkna skalade mängder.",
+    "notAvailable": "—"
+  }
+}

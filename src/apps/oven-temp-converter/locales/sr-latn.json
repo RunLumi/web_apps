@@ -1,0 +1,54 @@
+{
+  "name": "Konvertor rerne i friteze na vruć vazduh",
+  "title": "Pretvaranje temperature rerne (°F, °C, Gas Mark) i airfryer",
+  "summary": "Pretvorite temperature pečenja između °F, °C i britanskog Gas Marka uz prilagođavanje za ventilator i air fryer.",
+  "description": "Preračunajte stepene i minute za običnu rernu, ventilator, air fryer i Gas Mark 1/4–10 uz pravilo −20 °C (−25 °F) i 20% kraće vreme pečenja.",
+  "keywords": "temperatura rerne konvertor f u c gas mark air fryer vreme pečenja ventilator",
+  "steps": [
+    "Izaberite uređaj iz recepta (klasična rerna, rerna sa ventilatorom ili air fryer).",
+    "Unesite temperaturu i izaberite °F ili °C, ili kliknite na brzi izbor (325°F–425°F).",
+    "Upišite vreme pečenja u minutima (0 samo za temperaturu) da vidite postavke za air fryer, ventilator i najbliži Gas Mark."
+  ],
+  "example": "Recept za klasičnu rernu na 350°F (177°C) tokom 30 minuta odgovara ventilatoru na 163°C (325°F) 30 min, air fryeru na 163°C (325°F) 24 min i Gas Marku 4.",
+  "faqs": [
+    {
+      "q": "Kako prilagoditi recept iz rerne za air fryer?",
+      "a": "Air fryer brzo kruži vreo vazduh u maloj korpi pa peče brže. Smanjite temperaturu za 20 °C (25 °F) i skratite vreme za 20% (pomnožite minute sa 0,80), zatim proverite jelo nekoliko minuta ranije."
+    },
+    {
+      "q": "Koja je razlika između klasične rerne i rerne sa ventilatorom?",
+      "a": "Klasična rerna greje odozgo i odozdo u mirnom vazduhu, dok ventilator ravnomerno raspoređuje toplotu. Smanjite temperaturu za 20 °C (25 °F) za isto vreme ili skratite vreme za oko 15%."
+    },
+    {
+      "q": "Šta znače britanske oznake Gas Mark?",
+      "a": "Gas Mark je skala plinskih rerni u Ujedinjenom Kraljevstvu i Komonveltu od 1/4 (110°C / 225°F) do 10 (260°C / 500°F). Od broja 1 svaki pun stepen dodaje 25°F (10–20°C); Gas Mark 4 iznosi 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Postavke recepta",
+    "sourceModeLabel": "Izvorni uređaj",
+    "mode_conventional": "Klasična rerna",
+    "mode_fan": "Rerna sa ventilatorom",
+    "mode_airFryer": "Air fryer",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Jedinica temperature",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Brzi izbori u °F",
+    "minutesLabel": "Vreme pečenja (minuti)",
+    "minutesHint": "Unesite 0 ako vam treba samo pretvaranje temperature.",
+    "errorTempRange": "Unesite ispravnu temperaturu (100°F–600°F ili 40°C–315°C).",
+    "errorMinutesRange": "Unesite vreme između 0 i 1.440 minuta.",
+    "airFryerTargetHeading": "Cilj za air fryer",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternativa za ventilator: zadržite klasičnu temperaturu i skratite vreme za 15% (× 0,85).",
+    "comparisonHeading": "Svi ekvivalenti rerne",
+    "colSetting": "Postavka",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Vreme",
+    "minShort": "min",
+    "gasMarkTableHeading": "Brzi pregled Gas Marka",
+    "colGasMark": "Gas Mark"
+  }
+}

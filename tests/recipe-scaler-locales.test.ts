@@ -8,7 +8,8 @@ const localesDir = new URL('../src/apps/recipe-scaler/locales/', import.meta.url
 // Add only with a comment saying why.
 const ALLOWED_IDENTICAL = new Set<string>([
   '—', // dash used as the empty-cell marker in every language
-  'Original', // the same word in Spanish
+  'Ingredient', // the same word in Catalan
+  'Original', // the same word in Spanish, Swedish, Norwegian, Danish and Catalan
   'Unicode (¾)', // standard name and a sample character, the same in Vietnamese
 ]);
 

@@ -1,0 +1,54 @@
+{
+  "name": "Oppskriftsskalerer",
+  "title": "Skaler oppskrifter til nye porsjoner med brøk og gram",
+  "summary": "Juster ingrediensmengder mellom porsjonsstørrelser med rene kjøkkenbrøker og valgfrie gramanslag.",
+  "description": "Skaler enhver oppskrift til nytt antall porsjoner. Leser blandede brøker, Unicode-brøker, intervaller og overskrifter med gramanslag for mål.",
+  "keywords": "skaler oppskrift porsjonskalkulator doble oppskrift halvere oppskrift baking brøk gram",
+  "steps": [
+    "Skriv inn opprinnelige og ønskede porsjoner, eller trykk på en hurtigknapp (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Lim inn ingredienslisten med én vare per linje, inkludert blandede brøker, Unicode-brøker, intervaller eller seksjonstitler.",
+    "Velg ønsket format (3/4, ¾ eller 0.75), slå på ca. gram for volummål og kopier eller last ned .txt-filen."
+  ],
+  "example": "Å skalere en oppskrift fra 4 til 6 porsjoner (1,5×) gjør 1 1/2 cups hvetemel til 2 1/4 cups (~270 g), 2 tbsp sukker til 3 tbsp (~38 g) og 1 1/4 cups melk til 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Hvordan fungerer avrunding til kjøkkenbrøker?",
+      "a": "Når skaleringen gir desimaler som 0,333 eller 0,75, runder brøkmodusen av til standard måletrinn (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Svært små positive mengder forblir desimaler slik at krydder ikke rundes til null."
+    },
+    {
+      "q": "Hvorfor er det bedre å bake etter vekt i gram?",
+      "a": "Volummål varierer etter hvor hardt mel eller sukker pakkes og siktes. Veiing i gram sikrer lik konsistens når du dobler eller halverer. Anslagene følger US-mål (f.eks. 120 g/cup mel, 200 g/cup sukker, 227 g/cup smør)."
+    },
+    {
+      "q": "Hvordan håndterer man egg og kraftige krydder?",
+      "a": "Ved brøkdeler som 1 1/2 stort egg, pisk ett egg lett og bruk omtrent halvparten (~25 g). Når du dobler eller tredobler, start litt under skalert mengde salt, chili, hvitløk og bakepulver og smak til."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porsjoner og ingredienser",
+    "originalServingsLabel": "Opprinnelige porsjoner",
+    "targetServingsLabel": "Ønskede porsjoner",
+    "quickMultipliersLabel": "Hurtigmultiplikatorer",
+    "formatLabel": "Mengdeformat",
+    "formatAscii": "Brøk (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Desimaler (0.75)",
+    "showApproxGramsLabel": "Vis ca. gram for cups/tbsp/tsp",
+    "recipeLabel": "Ingredienser",
+    "recipePlaceholder": "Én ingrediens per linje, f.eks. 1 1/2 cups flour eller Glasur:",
+    "loadSampleButton": "Last eksempel",
+    "clearButton": "Tøm",
+    "errorServings": "Oppgi gyldige porsjoner mellom 0,1 og 1 000.",
+    "outputHeading": "Skalert oppskrift",
+    "multiplierLabel": "Skaleringsfaktor",
+    "parsedIngredientsLabel": "Skalerte ingredienser",
+    "tableHeading": "Ingrediensoversikt",
+    "colOriginal": "Original",
+    "colScaled": "Skalert",
+    "colApproxGrams": "Ca. gram",
+    "colIngredient": "Ingrediens",
+    "gramsNote": "Omtrentlige gramanslag bruker standard US-mål (1 cup = 16 tbsp = 48 tsp), som 120 g/cup mel, 200 g/cup sukker og 227 g/cup smør. Faktisk vekt varierer med pakking og fuktighet.",
+    "emptyState": "Lim inn ingredienser for å beregne skalerte mengder.",
+    "notAvailable": "—"
+  }
+}

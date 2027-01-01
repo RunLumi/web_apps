@@ -1,0 +1,54 @@
+{
+  "name": "Prepočet porcií receptu",
+  "title": "Prepočítanie receptu podľa porcií: zlomky a gramy",
+  "summary": "Upravte množstvá surovín medzi porciami s prehľadnými kuchynskými zlomkami a odhadom gramov.",
+  "description": "Prepočítajte ľubovoľný recept na nový počet porcií. Číta zmiešané aj Unicode zlomky, rozsahy a nadpisy s odhadom gramov pre odmerky.",
+  "keywords": "prepočet receptu kalkulačka porcií zdvojnásobiť recept polovica receptu pečenie gramy",
+  "steps": [
+    "Zadajte pôvodný a cieľový počet porcií alebo ťuknite na rýchly násobič (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Vložte zoznam surovín po jednej na riadok vrátane zmiešaných zlomkov, Unicode zlomkov, rozsahov alebo nadpisov.",
+    "Vyberte formát (3/4, ¾ alebo 0.75), zapnite odhad gramov a skopírujte alebo stiahnite súbor .txt."
+  ],
+  "example": "Prepočet receptu zo 4 na 6 porcií (1,5×) zmení 1 1/2 cups hladkej múky na 2 1/4 cups (~270 g), 2 tbsp cukru na 3 tbsp (~38 g) a 1 1/4 cups mlieka na 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Ako funguje zaokrúhľovanie na kuchynské zlomky?",
+      "a": "Ak vyjdú desatinné čísla ako 0,333 alebo 0,75, režim zlomkov ich prispôsobí bežným odmerkám (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Veľmi malé kladné dávky zostávajú desatinné, aby sa korenie nestratilo."
+    },
+    {
+      "q": "Prečo je váženie v gramoch presnejšie než šálky?",
+      "a": "Objem múky či cukru sa výrazne mení podľa naberania, utlačenia a preosiatia. Gramy zaručia rovnakú konzistenciu pri polovičení aj násobení. Odhady vychádzajú z US cup hmotností (napr. 120 g/cup múky, 200 g/cup cukru, 227 g/cup masla)."
+    },
+    {
+      "q": "Ako pracovať s vajcami a výrazným korením?",
+      "a": "Pri zlomkových vajciach, napríklad 1 1/2 veľkého vajca, jedno zľahka rozšľahajte a pridajte asi polovicu (~25 g). Pri zdvojnásobení alebo strojnásobení začnite mierne pod množstvom soli, čili, cesnaku a prášku do pečiva."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porcie a suroviny",
+    "originalServingsLabel": "Pôvodné porcie",
+    "targetServingsLabel": "Cieľové porcie",
+    "quickMultipliersLabel": "Rýchle násobiče",
+    "formatLabel": "Formát množstva",
+    "formatAscii": "Zlomky (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Desatinné (0.75)",
+    "showApproxGramsLabel": "Zobraziť pribl. gramy pre cups/tbsp/tsp",
+    "recipeLabel": "Suroviny receptu",
+    "recipePlaceholder": "Jedna surovina na riadok, napr. 1 1/2 cups flour alebo Poleva:",
+    "loadSampleButton": "Načítať ukážku",
+    "clearButton": "Vymazať",
+    "errorServings": "Zadajte platný počet porcií medzi 0,1 a 1 000.",
+    "outputHeading": "Prepočítaný recept",
+    "multiplierLabel": "Faktor zmeny",
+    "parsedIngredientsLabel": "Prepočítané suroviny",
+    "tableHeading": "Rozpis surovín",
+    "colOriginal": "Pôvodné",
+    "colScaled": "Prepočítané",
+    "colApproxGrams": "Pribl. gramy",
+    "colIngredient": "Surovina",
+    "gramsNote": "Približné gramy vychádzajú zo štandardných US váh (1 cup = 16 tbsp = 48 tsp), napr. 120 g/cup múky, 200 g/cup cukru a 227 g/cup masla. Skutočná váha závisí od utlačenia a vlhkosti.",
+    "emptyState": "Vložte suroviny pre výpočet prepočítaných množstiev.",
+    "notAvailable": "—"
+  }
+}

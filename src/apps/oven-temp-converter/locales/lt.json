@@ -1,0 +1,54 @@
+{
+  "name": "Orkaitės ir karšto oro gruzdintuvės keitiklis",
+  "title": "Orkaitės temperatūra (°F, °C, Gas Mark) ir air fryer",
+  "summary": "Konvertuokite kepimo temperatūrą tarp °F, °C ir britiško Gas Mark su konvekcijos bei gruzdintuvės laiko korekcija.",
+  "description": "Perskaičiuokite laipsnius ir minutes įprastai orkaitei, konvekcijai, air fryer ir Gas Mark 1/4–10 (−20 °C / −25 °F ir 20 % trumpesnis laikas).",
+  "keywords": "orkaitės temperatūra keitiklis f į c gas mark air fryer laikas konvekcija kepimas",
+  "steps": [
+    "Pasirinkite recepte nurodytą prietaisą (įprasta orkaitė, konvekcinė orkaitė arba air fryer).",
+    "Įveskite temperatūrą ir pasirinkite °F ar °C, arba paspauskite greitą reikšmę (325°F–425°F).",
+    "Įveskite laiką minutėmis (0 tik temperatūrai), kad matytumėte air fryer, konvekcijos ir artimiausią Gas Mark."
+  ],
+  "example": "Įprastos orkaitės receptas 350°F (177°C) 30 min atitinka konvekciją 163°C (325°F) 30 min, air fryer 163°C (325°F) 24 min ir Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Kaip pritaikyti orkaitės receptą karšto oro gruzdintuvei?",
+      "a": "Gruzdintuvė sparčiai varo karštą orą mažame krepšelyje, todėl iškepa greičiau. Sumažinkite temperatūrą 20 °C (25 °F), o laiką 20 % (padauginkite minutes iš 0,80) ir patikrinkite maistą keliomis minutėmis anksčiau."
+    },
+    {
+      "q": "Kuo skiriasi įprasta orkaitė nuo konvekcinės?",
+      "a": "Įprasta orkaitė šildo iš viršaus ir apačios nejudančiame ore, o konvekcinė ventiliatoriumi paskirsto šilumą tolygiai. Sumažinkite 20 °C (25 °F) tam pačiam laikui arba sutrumpinkite laiką apie 15 %."
+    },
+    {
+      "q": "Kas yra britiški Gas Mark laipsniai?",
+      "a": "Gas Mark – tai dujinių orkaičių skalė JK ir Sandraugos šalyse nuo 1/4 (110°C / 225°F) iki 10 (260°C / 500°F). Nuo 1 padalos kiekvienas žingsnis prideda 25°F (10–20°C); Gas Mark 4 yra 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Recepto nustatymai",
+    "sourceModeLabel": "Pradinis prietaisas",
+    "mode_conventional": "Įprasta orkaitė",
+    "mode_fan": "Konvekcinė orkaitė",
+    "mode_airFryer": "Air fryer",
+    "tempLabel": "Temperatūra",
+    "unitLabel": "Temperatūros vienetas",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Greitos °F reikšmės",
+    "minutesLabel": "Kepimo laikas (minutės)",
+    "minutesHint": "Įveskite 0, jei reikia tik temperatūros konvertavimo.",
+    "errorTempRange": "Įveskite galiojančią temperatūrą (100°F–600°F arba 40°C–315°C).",
+    "errorMinutesRange": "Įveskite laiką nuo 0 iki 1 440 minučių.",
+    "airFryerTargetHeading": "Air fryer tikslas",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Konvekcijos patarimas: palikite įprastą temperatūrą ir sutrumpinkite laiką 15 % (× 0,85).",
+    "comparisonHeading": "Visi orkaitės atitikmenys",
+    "colSetting": "Nustatymas",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Laikas",
+    "minShort": "min",
+    "gasMarkTableHeading": "Trumpa Gas Mark lentelė",
+    "colGasMark": "Gas Mark"
+  }
+}

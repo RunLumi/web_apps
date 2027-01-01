@@ -1,0 +1,54 @@
+{
+  "name": "Escalador de receptes",
+  "title": "Escala receptes per racions amb fraccions i grams",
+  "summary": "Ajusta les quantitats d'ingredients entre racions amb fraccions netes de cuina i estimacions opcionals en grams.",
+  "description": "Escala qualsevol recepta a noves racions. Llegeix fraccions mixtes i Unicode, intervals i títols, i estima grams per a tasses i cullerades.",
+  "keywords": "escalar receptes calculadora racions duplicar recepta meitat recepta pastisseria grams",
+  "steps": [
+    "Introdueix les racions originals i les desitjades, o prem un multiplicador ràpid (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Enganxa la llista d'ingredients amb un element per línia, incloses fraccions mixtes, Unicode, intervals o capçaleres.",
+    "Tria el format (3/4, ¾ o 0.75), activa els grams aproximats i copia o descarrega la recepta en .txt."
+  ],
+  "example": "Escalar una recepta de 4 a 6 racions (1,5×) converteix 1 1/2 cups de farina en 2 1/4 cups (~270 g), 2 tbsp de sucre en 3 tbsp (~38 g) i 1 1/4 cups de llet en 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Com funciona l'arrodoniment a fraccions de cuina?",
+      "a": "Quan l'escalat genera decimals incòmodes com 0,333 o 0,75, el mode fracció els ajusta a mesures habituals (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Les quantitats positives molt petites queden en decimals per no perdre espècies."
+    },
+    {
+      "q": "Per què convé pesar en grams en lloc de mesurar en tasses?",
+      "a": "El volum d'una tassa varia segons si la farina o el sucre es premsen o es tamisen. Pesar en grams garanteix la mateixa textura cada vegada. Les estimacions segueixen pesos US cup (120 g farina, 200 g sucre, 227 g mantega)."
+    },
+    {
+      "q": "Com cal escalar els ous i les espècies intenses?",
+      "a": "Per a fraccions com 1 1/2 ou gran, bat lleugerament un ou i afegeix-ne aproximadament la meitat (~25 g). En duplicar o triplicar, comença una mica per sota amb la sal, el bitxo, l'all i el llevat, i rectifica al gust."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Racions i ingredients",
+    "originalServingsLabel": "Racions originals",
+    "targetServingsLabel": "Racions objectiu",
+    "quickMultipliersLabel": "Multiplicadors ràpids",
+    "formatLabel": "Format de quantitat",
+    "formatAscii": "Fraccions (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Nombres decimals (0.75)",
+    "showApproxGramsLabel": "Mostra grams aprox. per a cups/tbsp/tsp",
+    "recipeLabel": "Ingredients de la recepta",
+    "recipePlaceholder": "Un ingredient per línia, ex. 1 1/2 cups flour o Cobertura:",
+    "loadSampleButton": "Carrega exemple",
+    "clearButton": "Neteja",
+    "errorServings": "Introdueix racions vàlides entre 0,1 i 1.000.",
+    "outputHeading": "Recepta escalada",
+    "multiplierLabel": "Factor d'escala",
+    "parsedIngredientsLabel": "Ingredients escalats",
+    "tableHeading": "Desglossament d'ingredients",
+    "colOriginal": "Original",
+    "colScaled": "Escalat",
+    "colApproxGrams": "Grams aprox.",
+    "colIngredient": "Ingredient",
+    "gramsNote": "Els grams aproximats fan servir pesos estàndard US cup (1 cup = 16 tbsp = 48 tsp), com 120 g/cup de farina, 200 g/cup de sucre i 227 g/cup de mantega. El pes real varia segons la compactació i la humitat.",
+    "emptyState": "Enganxa els ingredients per calcular les quantitats escalades.",
+    "notAvailable": "—"
+  }
+}

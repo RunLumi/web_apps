@@ -1,0 +1,54 @@
+{
+  "name": "Opskriftsberegner",
+  "title": "Omregn opskrifter til nye portioner med brøker",
+  "summary": "Tilpas ingrediensmængder mellem portionsstørrelser med pæne køkkenbrøker og valgfrie gram-estimater.",
+  "description": "Omregn enhver opskrift til nyt antal portioner. Læser blandede brøker, Unicode-brøker, intervaller og overskrifter med gram-estimater.",
+  "keywords": "omregn opskrift portionsberegner fordoble opskrift halvere opskrift bagning brøker gram",
+  "steps": [
+    "Indtast det oprindelige og ønskede antal portioner, eller vælg en hurtigknap (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Indsæt ingredienslisten med én ting per linje, inkl. blandede brøker, Unicode-brøker, intervaller eller overskrifter.",
+    "Vælg format (3/4, ¾ eller 0.75), slå ca. gram til for rummål og kopier eller download den omregnede .txt-fil."
+  ],
+  "example": "At omregne en opskrift fra 4 til 6 portioner (1,5×) ændrer 1 1/2 cups mel til 2 1/4 cups (~270 g), 2 tbsp sukker til 3 tbsp (~38 g) og 1 1/4 cups mælk til 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Hvordan virker afrunding til køkkenbrøker?",
+      "a": "Når beregningen giver skæve decimaltal som 0,333 eller 0,75, runder brøktilstand af til gængse måletrin (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Meget små positive mængder forbliver decimaler, så krydderier ikke rundes til nul."
+    },
+    {
+      "q": "Hvorfor er det bedre at bage efter vægt i gram?",
+      "a": "Rummål svinger meget efter, om mel og sukker pakkes eller sigtes. Afvejning i gram giver ens tekstur hver gang du halverer eller fordobler. Estimaterne bygger på US-mål (fx 120 g/cup mel, 200 g/cup sukker, 227 g/cup smør)."
+    },
+    {
+      "q": "Hvordan håndterer man æg og kraftige krydderier?",
+      "a": "Ved brøkdele som 1 1/2 stort æg piskes ét æg let i en skål, og halvdelen bruges (~25 g). Når du fordobler eller tredobler, start lidt under den omregnede mængde salt, chili, hvidløg og bagepulver, og smag til."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Portioner & ingredienser",
+    "originalServingsLabel": "Oprindelige portioner",
+    "targetServingsLabel": "Ønskede portioner",
+    "quickMultipliersLabel": "Hurtige faktorer",
+    "formatLabel": "Mængdeformat",
+    "formatAscii": "Brøker (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Decimaler (0.75)",
+    "showApproxGramsLabel": "Vis ca. gram for cups/tbsp/tsp",
+    "recipeLabel": "Opskriftens ingredienser",
+    "recipePlaceholder": "Én ingrediens per linje, fx 1 1/2 cups flour eller Glasur:",
+    "loadSampleButton": "Indlæs eksempel",
+    "clearButton": "Ryd",
+    "errorServings": "Indtast gyldige portioner mellem 0,1 og 1.000.",
+    "outputHeading": "Omregnet opskrift",
+    "multiplierLabel": "Skalafaktor",
+    "parsedIngredientsLabel": "Omregnede ingredienser",
+    "tableHeading": "Ingrediensoversigt",
+    "colOriginal": "Original",
+    "colScaled": "Omregnet",
+    "colApproxGrams": "Ca. gram",
+    "colIngredient": "Ingrediens",
+    "gramsNote": "Omtrentlige gramværdier bruger US-rummål (1 cup = 16 tbsp = 48 tsp), fx 120 g/cup mel, 200 g/cup sukker og 227 g/cup smør. Faktisk vægt afhænger af pakning og fugt.",
+    "emptyState": "Indsæt ingredienser for at beregne omregnede mængder.",
+    "notAvailable": "—"
+  }
+}
