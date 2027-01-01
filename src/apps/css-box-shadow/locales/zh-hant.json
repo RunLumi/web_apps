@@ -25,6 +25,12 @@
     "invalidLink": "設定連結無效，目前顯示預設值。",
     "color": "顏色",
     "inset": "內陰影（inset）",
-    "copyCss": "複製 CSS"
+    "copyCss": "複製 CSS",
+    "layers": "圖層",
+    "addLayer": "新增圖層",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "removeLayer": "移除圖層",
+    "layerLabel": "圖層"
   }
 }

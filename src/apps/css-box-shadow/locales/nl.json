@@ -25,6 +25,12 @@
     "invalidLink": "Ongeldige instellingenlink. De standaardwaarden worden getoond.",
     "color": "Kleur",
     "inset": "Inset (binnenschaduw)",
-    "copyCss": "CSS kopiëren"
+    "copyCss": "CSS kopiëren",
+    "layers": "Lagen",
+    "addLayer": "Laag toevoegen",
+    "moveUp": "Omhoog",
+    "moveDown": "Omlaag",
+    "removeLayer": "Laag verwijderen",
+    "layerLabel": "Laag"
   }
 }

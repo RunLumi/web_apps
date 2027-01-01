@@ -25,6 +25,12 @@
     "invalidLink": "설정 링크가 올바르지 않습니다. 기본값을 표시합니다.",
     "color": "색상",
     "inset": "안쪽(inset)",
-    "copyCss": "CSS 복사"
+    "copyCss": "CSS 복사",
+    "layers": "레이어",
+    "addLayer": "레이어 추가",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "removeLayer": "레이어 삭제",
+    "layerLabel": "레이어"
   }
 }

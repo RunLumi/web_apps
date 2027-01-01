@@ -25,6 +25,12 @@
     "invalidLink": "Link alle impostazioni non valido. Vengono mostrati i valori predefiniti.",
     "color": "Colore",
     "inset": "Ombra interna",
-    "copyCss": "Copia CSS"
+    "copyCss": "Copia CSS",
+    "layers": "Livelli",
+    "addLayer": "Aggiungi livello",
+    "moveUp": "Sposta su",
+    "moveDown": "Sposta giù",
+    "removeLayer": "Rimuovi livello",
+    "layerLabel": "Livello"
   }
 }

@@ -25,6 +25,12 @@
     "invalidLink": "Invalid settings link. Showing defaults.",
     "color": "Color",
     "inset": "Inset",
-    "copyCss": "Copy CSS"
+    "copyCss": "Copy CSS",
+    "layers": "Layers",
+    "addLayer": "Add layer",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "removeLayer": "Remove layer",
+    "layerLabel": "Layer"
   }
 }
