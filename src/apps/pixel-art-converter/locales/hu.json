@@ -1,0 +1,53 @@
+{
+  "name": "Pixel art konvertáló",
+  "title": "Fotó pixel arttá: Game Boy és PICO-8 paletták",
+  "summary": "Alakíts bármely fotót éles 8 bites pixel arttá retropalettákkal és ráccsal.",
+  "description": "Alakíts JPEG, PNG vagy WebP képeket retro pixel arttá a böngészőben. Állítsd be a pixelméretet, válassz palettát (Game Boy, PICO-8) és töltsd le PNG-ben.",
+  "keywords": "pixel art konvertáló 8-bit retro fotó pixelesítés gameboy pico8 paletta",
+  "steps": [
+    "Húzz be vagy válassz JPEG, PNG vagy WebP képet legfeljebb 20 MB és 24 megapixel méretig.",
+    "Állítsd be a pixelméret csúszkát, válassz retropalettát, és kapcsold be a rácsot, ha szeretnéd.",
+    "Ellenőrizd az éles előnézetet és a blokkok számát, majd töltsd le a PNG fájlt."
+  ],
+  "example": "Egy 1600 × 1200 méretű fotó 16 px pixelmérettel és Game Boy (4 szín) palettával 100 × 75 rácsot (7 500 blokk) ad négy klasszikus DMG zöld árnyalatban, éles 1600 × 1200 PNG-ként exportálva.",
+  "faqs": [
+    {
+      "q": "Miért tartja meg a letöltött PNG az eredeti képméretet?",
+      "a": "Minden retro blokk éles N × N négyzetként jelenik meg azonos pixelekből, így a kép modern kijelzőkön és közösségi megosztáskor is éles marad homályos felnagyítás nélkül."
+    },
+    {
+      "q": "Hogyan működnek a retro színpaletták?",
+      "a": "Az egyes blokkok látható pixeleinek átlagolása után az eszköz euklideszi RGB-távolsággal kiválasztja a legközelebbi színt—4 színű Game Boy, 16 színű PICO-8, 4 árnyalatú szürke vagy 8 színű retro naplemente palettából."
+    },
+    {
+      "q": "Feltöltődnek a képeim egy szerverre?",
+      "a": "Nem. A dekódolás, blokkosítás, palettakvantálás és PNG-kódolás helyben, a böngésző canvas elemén zajlik."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Húzz ide egy fotót",
+    "chooseImage": "Kép kiválasztása",
+    "replaceImage": "Kép cseréje",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Pixelméret",
+    "pxUnit": " px",
+    "palette": "Paletta",
+    "paletteFull": "Teljes szín",
+    "paletteGameboy": "Game Boy (4 szín)",
+    "palettePico8": "PICO-8 (16 szín)",
+    "paletteGrayscale4": "4 árnyalatú szürkeárnyalat",
+    "paletteSunset8": "Retro naplemente (8 szín)",
+    "showGrid": "Pixelrács megjelenítése",
+    "gridHint": "A rácsvonalak 6 px vagy nagyobb pixelméretnél láthatók.",
+    "preview": "Előnézet",
+    "outputAlt": "Pixel art előnézet",
+    "blocksLabel": "blokk",
+    "downloadPng": "PNG letöltése",
+    "clear": "Törlés",
+    "processing": "Feldolgozás…",
+    "emptyPrompt": "Válassz egy fotót a kezdéshez",
+    "errorFormat": "Válassz JPEG, PNG vagy WebP képet legfeljebb 20 MB méretig.",
+    "errorDimensions": "A kép meghaladja a 24 megapixeles határt.",
+    "errorDecode": "A kép nem dekódolható vagy nem exportálható. Próbálj másikat."
+  }
+}

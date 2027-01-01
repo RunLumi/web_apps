@@ -1,0 +1,53 @@
+{
+  "name": "Převodník pixel artu",
+  "title": "Fotka na pixel art: palety Game Boy a PICO-8",
+  "summary": "Proměňte libovolnou fotku v ostrý 8bitový pixel art s retropaletami a mřížkou.",
+  "description": "Převeďte JPEG, PNG nebo WebP na retro pixel art v prohlížeči. Nastavte velikost pixelu, paletu (Game Boy, PICO-8, šedá, západ) a stáhněte PNG.",
+  "keywords": "převodník pixel art 8-bit retro fotka pixelizace gameboy pico8 paleta",
+  "steps": [
+    "Přetáhněte nebo vyberte obrázek JPEG, PNG či WebP do 20 MB a 24 megapixelů.",
+    "Upravte posuvník velikosti pixelu, vyberte retropaletu a volitelně zapněte mřížku pixelů.",
+    "Zkontrolujte ostrý náhled i počet bloků a poté si stáhněte soubor PNG."
+  ],
+  "example": "Fotka 1600 × 1200 převedená při velikosti pixelu 16 px s paletou Game Boy (4 barvy) vytvoří mřížku 100 × 75 (7 500 bloků) ve čtyřech klasických odstínech DMG zelené a uloží ostré PNG 1600 × 1200.",
+  "faqs": [
+    {
+      "q": "Proč má stažené PNG původní rozměry v pixelech?",
+      "a": "Každý retro blok se vykresluje jako ostrý čtverec N × N stejných pixelů, aby obrázek zůstal ostrý na moderních displejích i při sdílení bez rozmazaného zvětšení."
+    },
+    {
+      "q": "Jak fungují retro barevné palety?",
+      "a": "Po zprůměrování viditelných pixelů v bloku najde převodník nejbližší barvu ve zvolené paletě—4barvý Game Boy, 16barvý PICO-8, 4odstínovou šedou nebo 8barvý retro západ slunce—pomocí euklidovské RGB vzdálenosti."
+    },
+    {
+      "q": "Nahrávají se moje fotky na nějaký server?",
+      "a": "Ne. Dekódování, zmenšení do bloků, kvantizace palety i kódování PNG probíhají lokálně na canvasu vašeho prohlížeče."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Přetáhněte fotku sem",
+    "chooseImage": "Vybrat obrázek",
+    "replaceImage": "Nahradit obrázek",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Velikost pixelu",
+    "pxUnit": " px",
+    "palette": "Paleta",
+    "paletteFull": "Plné barvy",
+    "paletteGameboy": "Game Boy (4 barvy)",
+    "palettePico8": "PICO-8 (16 barev)",
+    "paletteGrayscale4": "4 odstíny šedi",
+    "paletteSunset8": "Retro západ (8 barev)",
+    "showGrid": "Zobrazit mřížku pixelů",
+    "gridHint": "Mřížka se zobrazí od velikosti pixelu 6 px a více.",
+    "preview": "Náhled",
+    "outputAlt": "Náhled pixel artu",
+    "blocksLabel": "bloků",
+    "downloadPng": "Stáhnout PNG",
+    "clear": "Vymazat",
+    "processing": "Zpracování…",
+    "emptyPrompt": "Vyberte fotku a začněte",
+    "errorFormat": "Vyberte obrázek JPEG, PNG nebo WebP do 20 MB.",
+    "errorDimensions": "Obrázek překračuje limit 24 megapixelů.",
+    "errorDecode": "Obrázek nelze dekódovat nebo exportovat. Zkuste jiný."
+  }
+}

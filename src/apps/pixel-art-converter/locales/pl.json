@@ -1,0 +1,53 @@
+{
+  "name": "Konwerter pixel art",
+  "title": "Zdjęcie na pixel art: palety Game Boy i PICO-8",
+  "summary": "Zamień dowolne zdjęcie w ostry pixel art 8-bit z retropaletami i siatką.",
+  "description": "Przekształć JPEG, PNG lub WebP w retro pixel art w przeglądarce. Ustaw rozmiar piksela, paletę (Game Boy, PICO-8, szarość, zachód) i pobierz PNG.",
+  "keywords": "konwerter pixel art 8-bit retro zdjęcie pikselizacja gameboy pico8 paleta",
+  "steps": [
+    "Upuść lub wybierz obraz JPEG, PNG albo WebP do 20 MB i 24 megapikseli.",
+    "Dostosuj suwak rozmiaru piksela, wybierz retropaletę i opcjonalnie włącz siatkę pikseli.",
+    "Sprawdź ostry podgląd i liczbę bloków, a następnie pobierz plik PNG."
+  ],
+  "example": "Zdjęcie 1600 × 1200 przekonwertowane przy rozmiarze piksela 16 px z paletą Game Boy (4 kolory) tworzy siatkę 100 × 75 (7500 bloków) w czterech klasycznych odcieniach DMG i eksportuje ostry PNG 1600 × 1200.",
+  "faqs": [
+    {
+      "q": "Dlaczego pobrany PNG zachowuje oryginalne wymiary?",
+      "a": "Każdy blok retro jest rysowany jako ostry kwadrat N × N identycznych pikseli, więc grafika wygląda wyraźnie na nowoczesnych ekranach i w social mediach bez rozmycia."
+    },
+    {
+      "q": "Jak działają retropalety kolorów?",
+      "a": "Po uśrednieniu widocznych pikseli w bloku konwerter wybiera najbliższy kolor z palety—4-kolorowy Game Boy, 16-kolorowy PICO-8, 4-odcieniowa skala szarości lub 8-kolorowy retro zachód słońca—używając odległości euklidesowej RGB."
+    },
+    {
+      "q": "Czy moje zdjęcia są przesyłane na serwer?",
+      "a": "Nie. Dekodowanie, próbkowanie bloków, kwantyzacja palety i kodowanie PNG odbywają się lokalnie na elemencie canvas w przeglądarce."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Upuść zdjęcie tutaj",
+    "chooseImage": "Wybierz obraz",
+    "replaceImage": "Zmień obraz",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Rozmiar piksela",
+    "pxUnit": " px",
+    "palette": "Paleta",
+    "paletteFull": "Pełny kolor",
+    "paletteGameboy": "Game Boy (4 kolory)",
+    "palettePico8": "PICO-8 (16 kolorów)",
+    "paletteGrayscale4": "4-odcieniowa skala szarości",
+    "paletteSunset8": "Retro zachód (8 kolorów)",
+    "showGrid": "Pokaż siatkę pikseli",
+    "gridHint": "Linie siatki pojawiają się przy rozmiarze 6 px lub większym.",
+    "preview": "Podgląd",
+    "outputAlt": "Podgląd pixel art",
+    "blocksLabel": "bloków",
+    "downloadPng": "Pobierz PNG",
+    "clear": "Wyczyść",
+    "processing": "Przetwarzanie…",
+    "emptyPrompt": "Wybierz zdjęcie, aby rozpocząć",
+    "errorFormat": "Wybierz obraz JPEG, PNG lub WebP do 20 MB.",
+    "errorDimensions": "Obraz przekracza limit 24 megapikseli.",
+    "errorDecode": "Nie można zdekodować ani wyeksportować obrazu. Wybierz inny."
+  }
+}

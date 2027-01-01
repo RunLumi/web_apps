@@ -1,0 +1,52 @@
+{
+  "name": "RPG daugiabriauniai kauliukai",
+  "title": "RPG kauliukų ridentuvas (d4–d100, modifikatoriai, istorija)",
+  "summary": "Ridenkite d4–d100 kauliukus su kh/kl taisyklėmis, vidurkiu ir istorija.",
+  "description": "Ridenkite RPG kauliukus nuo d4 iki d100 arba išraiškas kaip 4d6kh3 ir 2d20kh1+5. Matykite kiekvieną kauliuką, min, maks, vidurkį ir istoriją.",
+  "keywords": "kauliukai rpg dnd d4 d6 d8 d10 d12 d20 d100 4d6kh3 atsitiktinis",
+  "steps": [
+    "Spustelėkite greitą kauliuką (d4–d100) momentiniam ridenimui arba pasirinkite šabloną 4d6kh3 ar 2d20kh1.",
+    "Įveskite išraišką su modifikatoriais arba kh/kl taisyklėmis (pvz., 2d20kh1+5) ir spauskite Ridenti kauliukus.",
+    "Peržiūrėkite sumą, paliktus ir atmestus kauliukus, min/maks/vidurkį, nukopijuokite santrauką arba matykite paskutinius 20 ridenimų."
+  ],
+  "example": "Ridenant 4d6kh3 galima gauti [6, 4, 2, 5]: mažiausias (2) atmetamas, lieka 6 + 5 + 4 = 15 (min 3, maks 18, vidurkis 12.245). 2d20kh1+5 su [14, 7] palieka 14 ir prideda 5 = 19 (min 6, maks 25, vidurkis 18.825).",
+  "faqs": [
+    {
+      "q": "Kaip įrankis užtikrina sąžiningus ir nešališkus metimus?",
+      "a": "Visi metimai naudoja kriptografiškai saugią naršyklės Web Crypto API (crypto.getRandomValues) su atmetimo atranka, tad kiekviena sienelė nuo 1 iki N turi vienodą tikimybę be modulo šališkumo ir serverio."
+    },
+    {
+      "q": "Kokia kauliukų žymėjimo sintaksė palaikoma?",
+      "a": "Sujunkite iki 20 narių su + arba −: įprasti kauliukai (2d6, d100), palikti didžiausius (kh: 4d6kh3), palikti mažiausius (kl: 2d20kl1) ir modifikatoriai (+5, -2). Ribos: 1–100 kauliukų/nariui ir 2–10 000 sienelių."
+    },
+    {
+      "q": "Ar mano ridenimų istorija kur nors išsaugoma ar siunčiama?",
+      "a": "Ne. Iki 20 naujausių metimų lieka tik šio skirtuko atmintyje ir dingsta perkrovus puslapį ar išvalius istoriją. Jie nesaugomi naršyklės saugykloje ir nesiunčiami tinklu."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Greitas ridenimas",
+    "expressionLabel": "Kauliukų išraiška",
+    "expressionPlaceholder": "pvz., 2d20kh1+5",
+    "expressionHint": "Palaiko NdS, kh/kl (palikti didžiausius/mažiausius) ir +/- modifikatorius.",
+    "presetsLabel": "Šablonai",
+    "rollButton": "Ridenti kauliukus",
+    "clearHistoryButton": "Išvalyti istoriją",
+    "resultHeading": "Ridenimo rezultatas",
+    "totalLabel": "Suma",
+    "breakdownLabel": "Kauliukų išklotinė",
+    "keptDie": "paliktas",
+    "droppedDie": "atmestas",
+    "minLabel": "Min",
+    "maxLabel": "Maks",
+    "avgLabel": "Vid.",
+    "historyHeading": "Ridenimų istorija",
+    "historyExpression": "Išraiška",
+    "historyBreakdown": "Metimai",
+    "historyTotal": "Suma",
+    "historyEmpty": "Metimų dar nėra. Spauskite Ridenti kauliukus arba greitą kauliuką.",
+    "errorInvalid": "Įveskite teisingą išraišką (1–100 kauliukų/nariui, 2–10 000 sienelių, iki 20 narių).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, maks {max}, vid. {avg}",
+    "readyToRoll": "Spauskite Ridenti kauliukus, kad pamatytumėte kiekvieną reikšmę."
+  }
+}

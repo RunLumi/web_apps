@@ -1,0 +1,52 @@
+{
+  "name": "Metanje poliedrskih RPG kock",
+  "title": "RPG kocke na spletu (d4–d100, modifikatorji & zgodovina)",
+  "summary": "Mečite kocke d4–d100 s pravili kh/kl, modifikatorji in zgodovino.",
+  "description": "Mečite RPG kocke od d4 do d100 ali izraze kot 4d6kh3 in 2d20kh1+5. Oglejte si vsako kocko, min, maks, povprečje in zadnjih 20 metov.",
+  "keywords": "kocke rpg dnd met d4 d6 d8 d10 d12 d20 d100 4d6kh3 naključno",
+  "steps": [
+    "Kliknite gumb hitre kocke (d4–d100) za takojšen met ali izberite prednastavitev kot 4d6kh3 ali 2d20kh1.",
+    "Vnesite izraz z modifikatorji ali pravili kh/kl (npr. 2d20kh1+5) in pritisnite Vrzi kocke.",
+    "Preverite vsoto, obdržane in zavržene kocke, min/maks/povprečje, kopirajte povzetek ali preglejte zadnjih 20 metov."
+  ],
+  "example": "Met 4d6kh3 lahko vrne [6, 4, 2, 5]: najnižja kocka (2) se zavrže, ostane 6 + 5 + 4 = 15 (min 3, maks 18, povprečje 12.245). 2d20kh1+5 z [14, 7] obdrži 14 in prišteje 5 = 19 (min 6, maks 25, povprečje 18.825).",
+  "faqs": [
+    {
+      "q": "Kako orodje zagotavlja poštene in nepristranske mete kock?",
+      "a": "Vsi meti uporabljajo kriptografsko varen Web Crypto API brskalnika (crypto.getRandomValues) z zavrnitvenim vzorčenjem, tako da ima vsaka ploskev od 1 do N enako verjetnost brez pristranskosti modulo in brez strežnika."
+    },
+    {
+      "q": "Katera sintaksa zapisa kock je podprta?",
+      "a": "Združite do 20 členov z + ali −: standardne kocke (2d6, d100), obdrži najvišje (kh: 4d6kh3), obdrži najnižje (kl: 2d20kl1) in modifikatorji (+5, -2). Omejitve: 1–100 kock na člen in 2–10.000 ploskev."
+    },
+    {
+      "q": "Ali se moja zgodovina metov kam shranjuje ali pošilja?",
+      "a": "Ne. Do 20 zadnjih metov ostane le v pomnilniku tega zavihka in izgine ob osvežitvi ali čiščenju zgodovine. Nikoli se ne shranijo v pomnilnik brskalnika niti ne pošljejo po omrežju."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Hiter met",
+    "expressionLabel": "Izraz za kocke",
+    "expressionPlaceholder": "npr. 2d20kh1+5",
+    "expressionHint": "Podpira NdS, kh/kl (obdrži najvišje/najnižje) in +/- modifikatorje.",
+    "presetsLabel": "Prednastavitve",
+    "rollButton": "Vrzi kocke",
+    "clearHistoryButton": "Počisti zgodovino",
+    "resultHeading": "Rezultat meta",
+    "totalLabel": "Skupaj",
+    "breakdownLabel": "Razčlenitev kock",
+    "keptDie": "obdržano",
+    "droppedDie": "zavrženo",
+    "minLabel": "Min",
+    "maxLabel": "Maks",
+    "avgLabel": "Povp.",
+    "historyHeading": "Zgodovina metov",
+    "historyExpression": "Izraz",
+    "historyBreakdown": "Meti",
+    "historyTotal": "Skupaj",
+    "historyEmpty": "Še ni metov. Kliknite Vrzi kocke ali hitro kocko za začetek.",
+    "errorInvalid": "Vnesite veljaven zapis (1–100 kock/člen, 2–10.000 ploskev, do 20 členov).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, maks {max}, povp. {avg}",
+    "readyToRoll": "Kliknite Vrzi kocke za prikaz posameznih vrednosti."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Pixel art-konverterare",
+  "title": "Foto till pixel art: Game Boy- och PICO-8-paletter",
+  "summary": "Förvandla valfritt foto till skarp 8-bitars pixel art med retropaletter och rutnät.",
+  "description": "Gör om JPEG, PNG eller WebP till retro pixel art i webbläsaren. Ställ in blockstorlek, palett (Game Boy, PICO-8, gråskala, solnedgång) och ladda ner PNG.",
+  "keywords": "pixel art konverterare 8-bit retro foto pixelera gameboy pico8 palett",
+  "steps": [
+    "Släpp eller välj en JPEG-, PNG- eller WebP-bild upp till 20 MB och 24 megapixlar.",
+    "Justera reglaget för pixelstorlek, välj en retropalett och visa pixelrutnätet om du vill.",
+    "Granska den skarpa förhandsvisningen och blockantalet, och ladda sedan ner din PNG."
+  ],
+  "example": "Ett foto på 1600 × 1200 som konverteras med pixelstorlek 16 px och paletten Game Boy (4 färger) ger ett rutnät på 100 × 75 (7 500 block) i fyra klassiska DMG-gröna nyanser och sparas som skarp 1600 × 1200 PNG.",
+  "faqs": [
+    {
+      "q": "Varför behåller den nedladdade PNG-filen originalmåtten?",
+      "a": "Varje retroblock ritas som en skarp N × N-kvadrat av identiska pixlar så att bilden ser knivskarp ut på moderna skärmar och vid delning utan suddig uppskalning."
+    },
+    {
+      "q": "Hur fungerar retropaletterna?",
+      "a": "När medelfärgen i varje block räknats ut väljs närmaste färg i vald palett—som 4-färgs Game Boy-grön, 16-färgs PICO-8, 4-stegs gråskala eller 8-färgs retrosolnedgång—med euklidiskt RGB-avstånd."
+    },
+    {
+      "q": "Laddas mina bilder upp till en server?",
+      "a": "Nej. Avkodning, blockskalning, palettkvantisering och PNG-kodning sker helt lokalt i webbläsarens canvas."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Släpp ett foto här",
+    "chooseImage": "Välj bild",
+    "replaceImage": "Byt bild",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Pixelstorlek",
+    "pxUnit": " px",
+    "palette": "Palett",
+    "paletteFull": "Fullfärg",
+    "paletteGameboy": "Game Boy (4 färger)",
+    "palettePico8": "PICO-8 (16 färger)",
+    "paletteGrayscale4": "4-nyans gråskala",
+    "paletteSunset8": "Retrosolnedgång (8 färger)",
+    "showGrid": "Visa pixelrutnät",
+    "gridHint": "Rutnätslinjer visas vid pixelstorlek 6 px eller större.",
+    "preview": "Förhandsvisning",
+    "outputAlt": "Förhandsvisning av pixel art",
+    "blocksLabel": "block",
+    "downloadPng": "Ladda ner PNG",
+    "clear": "Rensa",
+    "processing": "Bearbetar…",
+    "emptyPrompt": "Välj ett foto för att börja",
+    "errorFormat": "Välj en JPEG-, PNG- eller WebP-bild upp till 20 MB.",
+    "errorDimensions": "Bilden överskrider gränsen på 24 megapixlar.",
+    "errorDecode": "Kunde inte avkoda eller exportera bilden. Prova en annan."
+  }
+}
