@@ -1,0 +1,33 @@
+{
+  "name": "Náhodné tímy",
+  "title": "Generátor náhodných tímov pre triedy, tréningy a skupiny",
+  "summary": "Zamiešajte zoznam mien a rozdeľte ho do rovnomerne veľkých skupín.",
+  "description": "Vložte zoznam účastníkov a zvoľte počet tímov. Zamiešajte ich lokálne v prehliadači, skontrolujte počty v skupinách a skopírujte výsledok bez ukladania mien.",
+  "keywords": "generátor tímov náhodné skupiny rozdelenie do tímov žrebovanie mien trieda žiaci šport",
+  "steps": [
+    "Na každý riadok napíšte jednu osobu. Pri rovnakých menách použite odlišujúce označenie.",
+    "Vyberte od 2 do 50 tímov, najviac podľa počtu účastníkov.",
+    "Vygenerujte tímy a skopírujte výsledok pred zatvorením tejto karty."
+  ],
+  "example": "Pri 11 ľuďoch a 3 tímoch majú dva tímy po štyroch členoch a jeden troch. Každý človek sa zobrazí raz.",
+  "faqs": [
+    {
+      "q": "Skladajú sa tímy podľa zručností?",
+      "a": "Zamiešanie vyrovnáva iba počet osôb. Neberie do úvahy schopnosti, roly ani predchádzajúce dvojice. Opakované mená sa počítajú ako samostatné záznamy."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Tím ",
+    "people": "Účastníci",
+    "clear": "Vymazať",
+    "tryExample": "Skúsiť príklad",
+    "onePerLine": "Jedno meno na riadok",
+    "repeatedNotice": "Opakované mená sa počítajú osobitne.",
+    "numberOfTeams": "Počet tímov",
+    "errorRange": "Zadajte 2–1 000 osôb a 2–50 tímov. Každý tím potrebuje aspoň jedného člena.",
+    "shuffleAgain": "Zamiešať znova",
+    "generateTeams": "Vytvoriť tímy",
+    "teamsHeading": "Tímy",
+    "emptyNote": "Zadajte mená alebo vyskúšajte príklad. Po zatvorení karty sa nič neukladá."
+  }
+}

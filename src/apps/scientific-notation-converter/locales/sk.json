@@ -1,0 +1,43 @@
+{
+  "name": "Prevodník vedeckého zápisu a platných číslic",
+  "title": "Vedecký zápis, E-notácia a inžiniersky zápis — prevodník",
+  "summary": "Prevádzajte čísla medzi desatinným, vedeckým, E-notáciou a inžinierskym zápisom s presným počítaním a zaokrúhľovaním platných číslic.",
+  "description": "Presne spracujte desatinné čísla, E-notáciu a výrazy × 10^, spočítajte platné číslice, zaokrúhlite na 1–15 číslic a skopírujte výsledok.",
+  "keywords": "vedecký zápis prevodník platné číslice e-notácia inžiniersky zápis zaokrúhľovanie rád veľkosti",
+  "steps": [
+    "Zadajte číslo v bežnom desatinnom zápise (0.00450), E-notácii (6.022e23) alebo formáte × 10^ (4.5 × 10^-3), prípadne vyberte rýchly príklad.",
+    "Voliteľne zapnite zaokrúhľovanie na platné číslice a posuňte jazdec medzi 1 a 15.",
+    "Skontrolujte vedecký zápis, E-notáciu, inžiniersky zápis, desatinný tvar, počet platných číslic a rád veľkosti a výsledok skopírujte."
+  ],
+  "example": "Číslo 0.00450 má 3 platné číslice (úvodné nuly sa nepočítajú, koncová nula za desatinnou bodkou áno) a vracia 4.50 × 10^-3, 4.50e-3 a inžiniersky zápis 4.50 × 10^-3. Zaokrúhlením 299792458 na 3 platné číslice získate 3.00 × 10^8 (3.00e8, inžiniersky 300 × 10^6, desatinne 300000000).",
+  "faqs": [
+    {
+      "q": "Ako sa počítajú nuly ako platné číslice?",
+      "a": "Úvodné nuly pred prvou nenulovou číslicou (napr. 0.0045) nie sú platné. Nuly medzi nenulovými číslicami (1005) a koncové nuly za desatinnou bodkou (0.00450 alebo 120.0) sú platné. Koncové nuly v celom čísle bez bodky (1200) nie sú platné, pokiaľ na konci neuvediete bodku (1200.)."
+    },
+    {
+      "q": "Aký je rozdiel medzi vedeckým a inžinierskym zápisom?",
+      "a": "Vedecký zápis normalizuje mantisu medzi 1 a 10 (napr. 1.234 × 10^5), zatiaľ čo inžiniersky zápis obmedzuje exponent na násobok 3, takže mantisa je medzi 1 a 1000 (123.4 × 10^3) a priamo zodpovedá predponám SI kilo, mega, mili a mikro."
+    },
+    {
+      "q": "Ako zaokrúhľovanie rieši prenos pri 9.99 na 2 platné číslice?",
+      "a": "Zaokrúhľovanie používa presnú desatinnú reťazcovú aritmetiku s pravidlom polovice od nuly. Keď prenos prekročí prvú číslicu — ako pri 9.99 na 2 platné číslice — mantisa sa zmení na 1.0 a exponent sa zvýši o 1 na 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Číslo alebo vedecký výraz",
+    "inputPlaceholder": "napr. 0.00450, 6.022e23 alebo 4.5 × 10^-3",
+    "presetsLabel": "Rýchle príklady",
+    "roundToggle": "Zaokrúhliť na platné číslice",
+    "targetSigFigsLabel": "Platné číslice",
+    "resultHeading": "Prevedené formáty",
+    "scientificLabel": "Vedecký zápis",
+    "eNotationLabel": "E-notácia",
+    "engineeringLabel": "Inžiniersky zápis",
+    "decimalLabel": "Desatinný zápis",
+    "sigFigsLabel": "Platné číslice",
+    "orderOfMagnitudeLabel": "Rád veľkosti",
+    "copyENotation": "Kopírovať E-notáciu",
+    "errorInvalidNumber": "Zadajte platné číslo (desatinné, E-notáciu alebo × 10^) s exponentom v rozsahu ±300."
+  }
+}

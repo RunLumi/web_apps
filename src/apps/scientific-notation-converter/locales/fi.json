@@ -1,0 +1,43 @@
+{
+  "name": "Kymmenpotenssimuoto- ja merkitsevien numeroiden muunnin",
+  "title": "Kymmenpotenssimuoto, E-notaatio ja insinöörimuoto",
+  "summary": "Muunna lukuja desimaali-, kymmenpotenssi-, E-notaatio- ja insinöörimuotojen välillä tarkalla merkitsevien numeroiden laskennalla ja pyöristyksellä.",
+  "description": "Jäsennä desimaaliluvut, E-notaatio ja × 10^-lausekkeet tarkasti, laske merkitsevät numerot, pyöristä 1–15 numeroon ja kopioi tulos.",
+  "keywords": "kymmenpotenssimuoto muunnin merkitsevät numerot tieteellinen notaatio e-notaatio insinöörimuoto pyöristys suuruusluokka",
+  "steps": [
+    "Syötä mikä tahansa luku desimaalimuodossa (0.00450), E-notaationa (6.022e23) tai × 10^-muodossa (4.5 × 10^-3), tai valitse pikaesimerkki.",
+    "Ota halutessasi käyttöön pyöristys merkitseviin numeroihin ja säädä liukusäädintä välillä 1–15.",
+    "Lue tieteellinen notaatio, E-notaatio, insinöörimuoto, desimaalimuoto, merkitsevien numeroiden määrä ja suuruusluokka ja kopioi tulos."
+  ],
+  "example": "Luvussa 0.00450 on 3 merkitsevää numeroa (etunollia ei lasketa, desimaalipisteen jälkeinen loppunolla lasketaan), ja se tuottaa 4.50 × 10^-3, 4.50e-3 ja insinöörimuodossa 4.50 × 10^-3. Luku 299792458 pyöristettynä 3 merkitsevään numeroon on 3.00 × 10^8 (3.00e8, insinöörimuoto 300 × 10^6, desimaali 300000000).",
+  "faqs": [
+    {
+      "q": "Miten nollat lasketaan merkitseviksi numeroiksi?",
+      "a": "Ensimmäistä nollasta poikkeavaa numeroa edeltävät nollat (kuten 0.0045) eivät ole merkitseviä. Numeroiden välissä olevat nollat (1005) ja desimaalipisteen jälkeiset loppunollat (0.00450 tai 120.0) ovat merkitseviä. Kokonaisluvun loppunollat ilman pistettä (1200) eivät ole merkitseviä, ellei perään kirjoiteta pistettä (1200.)."
+    },
+    {
+      "q": "Mitä eroa on tieteellisellä ja insinöörimuodolla?",
+      "a": "Tieteellinen notaatio pitää mantissan välillä 1–10 (esim. 1.234 × 10^5), kun taas insinöörimuoto rajoittaa eksponentin kolmen kerrannaiseksi niin että mantissa on välillä 1–1000 (123.4 × 10^3), mikä vastaa suoraan SI-etuliitteitä kilo, mega, milli ja mikro."
+    },
+    {
+      "q": "Miten muistinumero käsitellään esimerkiksi pyöristettäessä 9.99 kahteen merkitsevään numeroon?",
+      "a": "Pyöristys käyttää tarkkaa desimaalimerkkijonojen laskentaa puolivälistä poispäin nollasta -säännöllä. Kun pyöristys ylittyy ensimmäisen numeron yli – kuten 9.99 kahteen merkitsevään numeroon – mantissa muuttuu arvoon 1.0 ja eksponentti kasvaa yhdellä arvoon 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Luku tai tieteellinen lauseke",
+    "inputPlaceholder": "esim. 0.00450, 6.022e23 tai 4.5 × 10^-3",
+    "presetsLabel": "Pikaesimerkit",
+    "roundToggle": "Pyöristä merkitseviin numeroihin",
+    "targetSigFigsLabel": "Merkitsevät numerot",
+    "resultHeading": "Muunnetut muodot",
+    "scientificLabel": "Kymmenpotenssimuoto",
+    "eNotationLabel": "E-notaatio",
+    "engineeringLabel": "Insinöörimuoto",
+    "decimalLabel": "Tavallinen desimaali",
+    "sigFigsLabel": "Merkitsevät numerot",
+    "orderOfMagnitudeLabel": "Suuruusluokka",
+    "copyENotation": "Kopioi E-notaatio",
+    "errorInvalidNumber": "Syötä kelvollinen luku (desimaali-, E-notaatio- tai × 10^-muoto), jonka eksponentti on välillä ±300."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Omformer for standardform og gjeldende sifre",
+  "title": "Omform standardform, E-notasjon og ingeniørnotasjon",
+  "summary": "Gjør om tall mellom desimalform, standardform, E-notasjon og ingeniørnotasjon med nøyaktig telling og avrunding av gjeldende sifre.",
+  "description": "Tolk desimaltall, E-notasjon og × 10^-uttrykk nøyaktig, tell gjeldende sifre, avrund til 1–15 sifre og kopier ferdig resultat.",
+  "keywords": "standardform omformer gjeldende sifre signifikante sifre e-notasjon ingeniørnotasjon avrunding størrelsesorden",
+  "steps": [
+    "Skriv inn et tall i vanlig desimalform (0.00450), E-notasjon (6.022e23) eller × 10^-form (4.5 × 10^-3), eller velg et hurtigeksempel.",
+    "Slå eventuelt på avrunding til gjeldende sifre og dra glidebryteren mellom 1 og 15 sifre.",
+    "Les av standardform, E-notasjon, ingeniørnotasjon, desimaltall, antall gjeldende sifre og størrelsesorden og kopier resultatet."
+  ],
+  "example": "Tallet 0.00450 teller 3 gjeldende sifre (ledende nuller ignoreres, avsluttende null etter desimalpunktet beholdes) og gir 4.50 × 10^-3, 4.50e-3 og ingeniørnotasjon 4.50 × 10^-3. Å runde 299792458 til 3 gjeldende sifre gir 3.00 × 10^8 (3.00e8, ingeniør 300 × 10^6, desimal 300000000).",
+  "faqs": [
+    {
+      "q": "Hvordan telles nuller som gjeldende sifre?",
+      "a": "Ledende nuller før første siffer ulikt null (som 0.0045) er ikke gjeldende. Nuller mellom sifre ulikt null (1005) og avsluttende nuller etter desimalpunktet (0.00450 eller 120.0) er gjeldende. Avsluttende nuller i et heltall uten punktum (1200) regnes ikke med mindre et avsluttende punktum skrives (1200.)."
+    },
+    {
+      "q": "Hva er forskjellen på standardform og ingeniørnotasjon?",
+      "a": "Standardform normaliserer mantissen mellom 1 og 10 (som 1.234 × 10^5), mens ingeniørnotasjon begrenser eksponenten til et multiplum av 3 slik at mantissen ligger mellom 1 og 1000 (123.4 × 10^3), som passer direkte med SI-prefiksene kilo, mega, milli og mikro."
+    },
+    {
+      "q": "Hvordan håndteres overføring når 9.99 rundes til 2 gjeldende sifre?",
+      "a": "Avrundingen bruker nøyaktig desimalstreng-regning med regelen halvt bort fra null. Når avrundingen slår over første siffer – som 9.99 til 2 gjeldende sifre – blir mantissen 1.0 og eksponenten økes med 1 til 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Tall eller vitenskapelig uttrykk",
+    "inputPlaceholder": "f.eks. 0.00450, 6.022e23 eller 4.5 × 10^-3",
+    "presetsLabel": "Hurtigeksempler",
+    "roundToggle": "Rund av til gjeldende sifre",
+    "targetSigFigsLabel": "Gjeldende sifre",
+    "resultHeading": "Konverterte formater",
+    "scientificLabel": "Standardform",
+    "eNotationLabel": "E-notasjon",
+    "engineeringLabel": "Ingeniørnotasjon",
+    "decimalLabel": "Vanlig desimalform",
+    "sigFigsLabel": "Gjeldende sifre",
+    "orderOfMagnitudeLabel": "Størrelsesorden",
+    "copyENotation": "Kopier E-notasjon",
+    "errorInvalidNumber": "Skriv inn et gyldig tall (desimal, E-notasjon eller × 10^-notasjon) med eksponent innenfor ±300."
+  }
+}

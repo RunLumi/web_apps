@@ -1,0 +1,43 @@
+{
+  "name": "Omregner til videnskabelig notation og betydende cifre",
+  "title": "Videnskabelig notation, E-notation og ingeniørnotation",
+  "summary": "Omregn tal mellem decimaltal, videnskabelig notation, E-notation og ingeniørnotation med nøjagtig optælling og afrunding af betydende cifre.",
+  "description": "Fortolk decimaltal, E-notation og × 10^-udtryk nøjagtigt, tæl betydende cifre, afrund til 1–15 cifre og kopiér resultatet.",
+  "keywords": "videnskabelig notation omregner betydende cifre signifikante cifre e-notation ingeniørnotation afrunding størrelsesorden",
+  "steps": [
+    "Indtast et tal i almindelig decimalform (0.00450), E-notation (6.022e23) eller × 10^-form (4.5 × 10^-3), eller vælg et hurtigeksempel.",
+    "Slå eventuelt afrunding til betydende cifre til, og træk skyderen mellem 1 og 15 cifre.",
+    "Aflæs videnskabelig notation, E-notation, ingeniørnotation, decimalform, antal betydende cifre og størrelsesorden, og kopiér resultatet."
+  ],
+  "example": "Tallet 0.00450 har 3 betydende cifre (foranstillede nuller ignoreres, efterstillet nul efter decimalpunkt bevares) og giver 4.50 × 10^-3, 4.50e-3 og ingeniørnotation 4.50 × 10^-3. Afrundes 299792458 til 3 betydende cifre, bliver resultatet 3.00 × 10^8 (3.00e8, ingeniør 300 × 10^6, decimal 300000000).",
+  "faqs": [
+    {
+      "q": "Hvordan tælles nuller som betydende cifre?",
+      "a": "Foranstillede nuller før det første ciffer forskelligt fra nul (som 0.0045) er ikke betydende. Nuller mellem cifre forskellige fra nul (1005) og efterstillede nuller efter decimalpunktet (0.00450 eller 120.0) er betydende. Efterstillede nuller i et heltal uden punktum (1200) tælles ikke, medmindre et afsluttende punktum er angivet (1200.)."
+    },
+    {
+      "q": "Hvad er forskellen på videnskabelig notation og ingeniørnotation?",
+      "a": "Videnskabelig notation normaliserer mantissen mellem 1 og 10 (som 1.234 × 10^5), mens ingeniørnotation låser eksponenten til et multiplum af 3, så mantissen ligger mellem 1 og 1000 (123.4 × 10^3), hvilket passer direkte til SI-præfikser som kilo, mega, milli og mikro."
+    },
+    {
+      "q": "Hvordan håndteres mente ved afrunding som 9.99 til 2 betydende cifre?",
+      "a": "Afrundingen bruger nøjagtig decimalstreng-regning med halvt væk fra nul. Når afrundingen løber forbi første ciffer – som 9.99 til 2 betydende cifre – skifter mantissen til 1.0, og eksponenten stiger med 1 til 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Tal eller videnskabeligt udtryk",
+    "inputPlaceholder": "f.eks. 0.00450, 6.022e23 eller 4.5 × 10^-3",
+    "presetsLabel": "Hurtigeksempler",
+    "roundToggle": "Afrund til betydende cifre",
+    "targetSigFigsLabel": "Betydende cifre",
+    "resultHeading": "Omregnede formater",
+    "scientificLabel": "Videnskabelig notation",
+    "eNotationLabel": "E-notation",
+    "engineeringLabel": "Ingeniørnotation",
+    "decimalLabel": "Almindeligt decimaltal",
+    "sigFigsLabel": "Betydende cifre",
+    "orderOfMagnitudeLabel": "Størrelsesorden",
+    "copyENotation": "Kopiér E-notation",
+    "errorInvalidNumber": "Indtast et gyldigt tal (decimal, E-notation eller × 10^-notation) med en eksponent inden for ±300."
+  }
+}

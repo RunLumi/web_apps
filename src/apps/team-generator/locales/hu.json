@@ -1,0 +1,33 @@
+{
+  "name": "Véletlen csapatok",
+  "title": "Véletlenszerű csapatgenerátor osztályoknak és csoportoknak",
+  "summary": "Keverj meg egy névlistát, és oszd egyenlő méretű csapatokra.",
+  "description": "Illessz be egy résztvevőlistát, és válaszd ki a csapatok számát. Keverj helyben a böngészőben, ellenőrizd a létszámokat, majd másold az eredményt nevek mentése nélkül.",
+  "keywords": "csapatgenerátor véletlen csoportok csapatsorsolás névkeverő osztály diákok sport",
+  "steps": [
+    "Soronként egy személyt írj be. Azonos nevű résztvevőkhez adj megkülönböztető jelzést.",
+    "Válassz 2 és 50 közötti csapatszámot, legfeljebb a résztvevők számáig.",
+    "Hozd létre a csapatokat, és másold ki az eredményt a lap bezárása előtt."
+  ],
+  "example": "11 résztvevő és 3 csapat esetén két csapatba négy, egybe pedig három fő kerül. Mindenki pontosan egyszer szerepel.",
+  "faqs": [
+    {
+      "q": "Képességek alapján osztja el a csapatokat?",
+      "a": "A keverés csak a létszámot egyenlíti ki. Nem veszi figyelembe a tudásszintet, a szerepkört vagy a korábbi beosztást. Az ismétlődő nevek külön résztvevőnek számítanak."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Csapat ",
+    "people": "Résztvevők",
+    "clear": "Törlés",
+    "tryExample": "Példa kipróbálása",
+    "onePerLine": "Soronként egy név",
+    "repeatedNotice": "Az ismétlődő nevek külön számítanak.",
+    "numberOfTeams": "Csapatok száma",
+    "errorRange": "Adj meg 2–1 000 főt és 2–50 csapatot. Minden csapatba legalább egy fő kell.",
+    "shuffleAgain": "Újrakeverés",
+    "generateTeams": "Csapatok létrehozása",
+    "teamsHeading": "Csapatok",
+    "emptyNote": "Írj be neveket, vagy próbáld ki a példát. A lap bezárásakor semmi nem marad mentve."
+  }
+}

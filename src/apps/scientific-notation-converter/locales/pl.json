@@ -1,0 +1,43 @@
+{
+  "name": "Konwerter notacji naukowej i cyfr znaczących",
+  "title": "Notacja naukowa, notacja E i inżynierska — konwerter",
+  "summary": "Przeliczaj liczby między zapisem dziesiętnym, notacją naukową, E-notacją i inżynierską z dokładnym liczeniem i zaokrąglaniem cyfr znaczących.",
+  "description": "Parsuj ułamki dziesiętne, zapis E i wyrażenia × 10^ bez błędów zmiennoprzecinkowych, licz cyfry znaczące, zaokrąglaj do 1–15 cyfr i kopiuj wynik.",
+  "keywords": "notacja naukowa konwerter cyfry znaczące e-notacja notacja inżynierska zaokrąglanie rząd wielkości",
+  "steps": [
+    "Wpisz dowolną liczbę w zapisie dziesiętnym (0.00450), E-notacji (6.022e23) lub formacie × 10^ (4.5 × 10^-3), albo wybierz szybki przykład.",
+    "Opcjonalnie włącz zaokrąglanie do cyfr znaczących i ustaw suwak od 1 do 15 cyfr.",
+    "Odczytaj notację naukową, E-notację, notację inżynierską, postać dziesiętną, liczbę cyfr znaczących i rząd wielkości, a następnie skopiuj wynik."
+  ],
+  "example": "Dla liczby 0.00450 narzędzie zlicza 3 cyfry znaczące (zera wiodące są pomijane, końcowe zero po kropce dziesiętnej jest liczone) i daje 4.50 × 10^-3, 4.50e-3 oraz notację inżynierską 4.50 × 10^-3. Zaokrąglenie 299792458 do 3 cyfr znaczących daje 3.00 × 10^8 (3.00e8, inżyniersko 300 × 10^6, dziesiętnie 300000000).",
+  "faqs": [
+    {
+      "q": "Jak liczone są zera jako cyfry znaczące?",
+      "a": "Zera wiodące przed pierwszą cyfrą różną od zera (np. 0.0045) nie są znaczące. Zera między cyframi niezerowymi (1005) oraz końcowe zera po kropce dziesiętnej (0.00450 lub 120.0) są znaczące. Końcowe zera w liczbie całkowitej bez kropki (1200) nie są znaczące, chyba że dopiszesz kropkę na końcu (1200.)."
+    },
+    {
+      "q": "Czym różni się notacja naukowa od inżynierskiej?",
+      "a": "Notacja naukowa normalizuje mantysę między 1 a 10 (np. 1.234 × 10^5), natomiast notacja inżynierska ogranicza wykładnik do wielokrotności 3, dzięki czemu mantysa mieści się między 1 a 1000 (123.4 × 10^3) i odpowiada przedrostkom SI: kilo, mega, mili oraz mikro."
+    },
+    {
+      "q": "Jak obsługiwane jest przeniesienie przy zaokrąglaniu np. 9.99 do 2 cyfr znaczących?",
+      "a": "Zaokrąglanie wykorzystuje dokładną arytmetykę na ciągach dziesiętnych według zasady half-away-from-zero. Gdy przeniesienie przechodzi przez pierwszą cyfrę — jak w przypadku 9.99 do 2 cyfr znaczących — mantysa zmienia się na 1.0, a wykładnik rośnie o 1 do 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Liczba lub wyrażenie naukowe",
+    "inputPlaceholder": "np. 0.00450, 6.022e23 lub 4.5 × 10^-3",
+    "presetsLabel": "Szybkie przykłady",
+    "roundToggle": "Zaokrąglij do cyfr znaczących",
+    "targetSigFigsLabel": "Cyfry znaczące",
+    "resultHeading": "Przeliczone formaty",
+    "scientificLabel": "Notacja naukowa",
+    "eNotationLabel": "E-notacja",
+    "engineeringLabel": "Notacja inżynierska",
+    "decimalLabel": "Zapis dziesiętny",
+    "sigFigsLabel": "Cyfry znaczące",
+    "orderOfMagnitudeLabel": "Rząd wielkości",
+    "copyENotation": "Kopiuj E-notację",
+    "errorInvalidNumber": "Wpisz poprawną liczbę (dziesiętną, E-notację lub × 10^) z wykładnikiem w zakresie ±300."
+  }
+}
