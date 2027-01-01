@@ -1,0 +1,70 @@
+{
+  "name": "Lorem-ipsum- en plaatshoudertekstgenerator met thema's",
+  "title": "Lorem ipsum generator: opvultekst, HTML en Markdown",
+  "summary": "Maak reproduceerbare opvultekst in zes samengestelde thema's (klassiek Latijn, SaaS, koffie en bakkerij, startup, redactioneel ontwerp en Vietnamees), met export als platte tekst, HTML en Markdown.",
+  "description": "Maak lorem ipsum of thematische plaatshoudertekst als alinea's, zinnen, woorden of lijsten. Herhaal met een seed en download als .txt, .html of .md.",
+  "keywords": "lorem ipsum generator plaatshoudertekst opvultekst dummytekst voorbeeldtekst html markdown seed mulberry32 vietnamees",
+  "steps": [
+    "Kies een thema (Klassiek Latijn, Modern product / SaaS, Ambachtelijke koffie en bakkerij, Tech en startup, Designstudio / redactie of Redactioneel Vietnamees), de eenheid (alinea's, zinnen, woorden of lijstitems) en de gewenste hoeveelheid.",
+    "Stel de lengte, het uitvoerformaat (Platte tekst, HTML-tags of Markdown) en de opties voor de klassieke openingszin of tussenkopjes in. Voer een numerieke seed in om precies dezelfde uitvoer te krijgen of klik op Opnieuw genereren voor een nieuwe variant.",
+    "Bekijk de live statistieken voor woorden, tekens, zinnen en leestijd bij 200 woorden per minuut en kopieer daarna de opgemaakte tekst of download die als .txt-, .html- of .md-bestand."
+  ],
+  "example": "Als je 1 korte alinea klassiek Latijn als platte tekst genereert, met de optie om te beginnen met \"Lorem ipsum…\" ingeschakeld, zonder tussenkopjes en met seed 42, is de uitvoer: \"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ex enim non voluptas laborum lorem sint adipisci. Id sit ullamco adipiscing aliqua nesciunt.\" Dat resultaat bevat 33 woorden, 216 tekens, 3 zinnen en een geschatte leestijd van 10 s bij 200 woorden per minuut.",
+  "faqs": [
+    {
+      "q": "Waarom een numerieke seed met Mulberry32 gebruiken voor plaatshoudertekst?",
+      "a": "Een Mulberry32-pseudowillekeurige generator met seed maakt de opvultekst deterministisch en herhaalbaar. Als je dezelfde seed en instellingen met je team deelt, krijgen mockups, ontwerpreviews en geautomatiseerde visuele regressietests telkens identieke alinea's, zonder iets op een server op te slaan."
+    },
+    {
+      "q": "Tellen HTML-tags of Markdown-tekens mee in het aantal woorden en tekens?",
+      "a": "Nee. De statistieken worden berekend op de versie in platte tekst: tags zoals <p> en <li> en de voorvoegsels ## tellen niet mee, en de cijfers blijven gelijk als je van formaat wisselt. Het aantal tekens omvat regeleinden en de \"- \" voor lijstitems in platte tekst."
+    },
+    {
+      "q": "Wanneer kies je een nichethema in plaats van klassiek Latijn?",
+      "a": "Klassiek Latijn houdt de aandacht van beoordelaars op de lay-out. Nichethema's zoals Modern product / SaaS, Ambachtelijke koffie en bakkerij, Tech en startup, Designstudio / redactie en Redactioneel Vietnamees laten zien hoe echte regelafbreking, hoofdletters en toon uitpakken in dashboards, landingspagina's en redactionele sjablonen. De thema's SaaS, koffie, startup en design leveren Engelse tekst; het Vietnamese thema levert Vietnamese tekst, met accenten."
+    }
+  ],
+  "ui": {
+    "settingsHeading": "Opties van de generator",
+    "themeLabel": "Thema",
+    "themeLatin": "Klassiek Latijn",
+    "themeSaas": "Modern product / SaaS",
+    "themeCoffee": "Ambachtelijke koffie en bakkerij",
+    "themeStartup": "Tech en startup",
+    "themeEditorial": "Designstudio / redactie",
+    "themeVietnamese": "Redactioneel Vietnamees",
+    "unitLabel": "Eenheid",
+    "unitParagraphs": "Alinea's",
+    "unitSentences": "Zinnen",
+    "unitWords": "Woorden",
+    "unitList": "Lijstitems",
+    "amountLabel": "Aantal",
+    "amountSliderLabel": "Aantal aanpassen",
+    "lengthLabel": "Lengte",
+    "lengthShort": "Kort",
+    "lengthMedium": "Gemiddeld",
+    "lengthLong": "Lang",
+    "formatLabel": "Uitvoerformaat",
+    "formatPlain": "Platte tekst",
+    "formatHtml": "HTML-tags",
+    "formatMarkdown": "Markdown",
+    "startWithClassic": "Beginnen met \"Lorem ipsum dolor sit amet…\" (Latijns thema)",
+    "includeSubheadings": "Willekeurige tussenkopjes toevoegen",
+    "seedLabel": "Seed (reproduceerbare uitvoer)",
+    "seedPlaceholder": "bijv. 42",
+    "seedHint": "Gebruik als seed hetzelfde gehele getal (0–4.294.967.295) om op elk moment identieke tekst te maken.",
+    "seedBadge": "Seed: {seed}",
+    "regenerateButton": "Opnieuw genereren",
+    "outputHeading": "Gegenereerde tekst",
+    "statWords": "Woorden",
+    "statCharacters": "Tekens",
+    "statSentences": "Zinnen",
+    "statReadingTime": "Leestijd",
+    "readingSeconds": "{s} s",
+    "readingMinutes": "{m} min",
+    "readingMinutesSeconds": "{m} min {s} s",
+    "errorAmount": "Voer voor deze eenheid een geheel getal in tussen {min} en {max}.",
+    "errorSeed": "Voer als seed een geheel getal in tussen 0 en {max}.",
+    "errorGeneric": "Met de huidige instellingen kan geen tekst worden gegenereerd."
+  }
+}

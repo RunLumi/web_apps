@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   buildBlueprintSvg,
+  centerFootprint,
   computeStacks,
   DEFAULT_DIAMETER,
   generateShapePlan,
@@ -325,4 +326,27 @@ test('invalid dimensions and layers return discriminated errors', () => {
   });
   assert.equal(badLayerHigh.ok, false);
   if (!badLayerHigh.ok) assert.equal(badLayerHigh.error, 'layerOutOfBounds');
+});
+
+test('center footprint follows each axis, so a mixed-parity ellipse is not called odd', () => {
+  assert.deepEqual(centerFootprint(17, 17), { x: 1, z: 1 });
+  assert.deepEqual(centerFootprint(MIN_SIZE, MAX_SIZE - 1), { x: 1, z: 2 });
+  assert.deepEqual(centerFootprint(16, 13), { x: 2, z: 1 });
+
+  const plan = generateShapePlan({ mode: 'ellipse', thickness: 'filled', width: 7, height: 6 });
+  if (!plan.ok) assert.fail(plan.error);
+  assert.equal(plan.value.slice.centerX, 3);
+  assert.equal(plan.value.slice.centerZ, 2.5);
+});
+
+test('worked example: diameter 17 circle has a centered 5-block flat edge on every side', () => {
+  const plan = generateShapePlan({ mode: 'circle', thickness: 'thin', width: 17, height: 17 });
+  if (!plan.ok) assert.fail(plan.error);
+  const { cells } = plan.value.slice;
+  const edge = '......#####......';
+  const draw = (line: boolean[]) => line.map((on) => (on ? '#' : '.')).join('');
+  assert.equal(draw(cells[0]), edge);
+  assert.equal(draw(cells[16]), edge);
+  assert.equal(draw(cells.map((row) => row[0])), edge);
+  assert.equal(draw(cells.map((row) => row[16])), edge);
 });

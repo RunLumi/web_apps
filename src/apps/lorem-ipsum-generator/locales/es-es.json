@@ -2,7 +2,7 @@
   "name": "Generador de lorem ipsum y texto de relleno temático",
   "title": "Generador de lorem ipsum: texto de relleno, HTML y Markdown",
   "summary": "Genera texto de relleno reproducible en seis temas (latín clásico, SaaS, café y pastelería, startups, diseño editorial y vietnamita), con exportación en texto plano, HTML y Markdown.",
-  "description": "Crea lorem ipsum o texto de relleno temático en párrafos, frases, palabras o listas. Repítelo con una semilla y descarga .txt, .html o .md sin conexión.",
+  "description": "Crea lorem ipsum o texto de relleno temático en párrafos, frases, palabras o listas. Repítelo con una semilla y descarga .txt, .html o .md.",
   "keywords": "generador lorem ipsum texto de relleno texto de muestra texto ficticio html markdown semilla mulberry32 vietnamita",
   "steps": [
     "Elige un tema (latín clásico, SaaS moderno, café artesanal, startup tecnológica, diseño editorial o vietnamita), selecciona la unidad (párrafos, frases, palabras o elementos de lista) e indica la cantidad.",

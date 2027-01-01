@@ -565,7 +565,8 @@ export function generateCss(
       itemLines.push(`  flex-shrink: ${item.flexShrink};`);
       itemLines.push(`  flex-basis: ${item.flexBasis.trim()};`);
       itemLines.push(`  align-self: ${item.alignSelf};`);
-      itemLines.push(`  min-width: ${item.minWidth}px;`);
+      // 0 means unset, and the CSS default (and the preview) is auto, not 0px.
+      itemLines.push(`  min-width: ${item.minWidth > 0 ? `${item.minWidth}px` : 'auto'};`);
     } else {
       if (item.order !== 0) {
         itemLines.push(`  order: ${item.order};`);
@@ -611,6 +612,29 @@ export function generateHtml(items: readonly FlexItem[], fallbackLabel = 'Item')
     ok: true,
     value: `<div class="flex-container">\n${lines.join('\n')}\n</div>`,
   };
+}
+
+/**
+ * The downloaded .html file: a whole page around the generateHtml fragment. Without the charset
+ * a browser can misread non-ASCII labels, and without the link the CSS file is never applied.
+ */
+export function toHtmlDocument(fragment: string, cssFile: string): string {
+  if (!fragment) return '';
+  return [
+    '<!doctype html>',
+    '<html>',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>Flexbox layout</title>',
+    `<link rel="stylesheet" href="${escapeHtml(cssFile)}">`,
+    '</head>',
+    '<body>',
+    fragment,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n');
 }
 
 const TAILWIND_SPACING_SCALE: Readonly<Record<number, string>> = {
@@ -760,7 +784,7 @@ export function generateTailwind(
       classes.push(TW_ALIGN_SELF[item.alignSelf]);
     }
     if (verbose || item.minWidth > 0) {
-      classes.push(`min-w-[${item.minWidth}px]`);
+      classes.push(item.minWidth > 0 ? `min-w-[${item.minWidth}px]` : 'min-w-[auto]');
     }
     classes.push('box-border');
 

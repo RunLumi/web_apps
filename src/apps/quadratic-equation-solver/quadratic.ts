@@ -1,7 +1,9 @@
 export const MAX_COEFFICIENT = 1e9;
+// Below this, b² and 4ac underflow to 0 or a root overflows to Infinity.
+export const MIN_NONZERO_COEFFICIENT = 1e-100;
 export const DEFAULT_COEFFICIENTS = { a: 1, b: -5, c: 6 } as const;
 
-export type QuadraticErrorCode = 'invalid-number' | 'out-of-bounds';
+export type QuadraticErrorCode = 'invalid-number' | 'out-of-bounds' | 'too-small';
 
 export type SolutionKind =
   | 'two-real'
@@ -105,6 +107,8 @@ export function parseCoefficient(raw: string): number | null {
   if (!trimmed || !NUMBER_PATTERN.test(trimmed)) return null;
   const parsed = Number(trimmed);
   if (!Number.isFinite(parsed)) return null;
+  // '1e-400' reads as 0; keep it nonzero so the solver reports it instead of dropping the term.
+  if (parsed === 0 && /^[^e]*[1-9]/i.test(trimmed)) return Number.MIN_VALUE;
   return cleanZero(parsed);
 }
 
@@ -116,6 +120,8 @@ export function formatNumberPlain(value: number, maxDecimals = 6): string {
   if (abs >= 1e9 || abs < 1e-6) {
     return cleaned.toExponential(4).replace(/\.?0+(?=e)/, '');
   }
+  // Six decimals would leave one or two digits of a value this small.
+  if (abs < 1e-3) return String(Number(cleaned.toPrecision(5)));
   const factor = 10 ** maxDecimals;
   const rounded = Math.round((cleaned + Number.EPSILON * Math.sign(cleaned)) * factor) / factor;
   if (rounded === 0) return '0';
@@ -231,6 +237,9 @@ export function solveQuadratic(aRaw: number, bRaw: number, cRaw: number): SolveR
     Math.abs(cRaw) > MAX_COEFFICIENT
   ) {
     return { ok: false, error: 'out-of-bounds' };
+  }
+  if ([aRaw, bRaw, cRaw].some((v) => v !== 0 && Math.abs(v) < MIN_NONZERO_COEFFICIENT)) {
+    return { ok: false, error: 'too-small' };
   }
 
   const a = cleanZero(aRaw);

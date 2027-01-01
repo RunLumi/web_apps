@@ -103,6 +103,9 @@ const APPS = [
   'css-grid-builder',
   'css-flexbox-playground',
   'lorem-ipsum-generator',
+  'quadratic-equation-solver',
+  'minecraft-circle-generator',
+  'packing-slip-creator',
 ] as const;
 
 for (const slug of APPS) {

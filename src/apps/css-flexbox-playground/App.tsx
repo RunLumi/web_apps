@@ -51,6 +51,7 @@ import {
   matchPreset,
   nextItemId,
   parseFlexBasis,
+  toHtmlDocument,
   type AlignContent,
   type AlignItems,
   type AlignSelf,
@@ -527,7 +528,8 @@ export default function App({ ui, common }: AppProps) {
             max={MIN_WIDTH_MAX}
             step={10}
             value={selectedItem.minWidth}
-            unit={ui.pxUnit}
+            unit={selectedItem.minWidth > 0 ? ui.pxUnit : ''}
+            format={(val) => (val > 0 ? String(val) : ui.basisModeAuto)}
             onChange={(val) => updateSelectedItem('minWidth', val)}
           />
         </div>
@@ -655,7 +657,7 @@ export default function App({ ui, common }: AppProps) {
                       flexShrink: item.flexShrink,
                       flexBasis: item.flexBasis,
                       alignSelf: item.alignSelf,
-                      minWidth: item.minWidth > 0 ? item.minWidth : undefined,
+                      minWidth: item.minWidth > 0 ? item.minWidth : 'auto',
                       maxWidth: '100%',
                     }}
                   >
@@ -743,7 +745,7 @@ export default function App({ ui, common }: AppProps) {
             />
             <Download
               common={common}
-              text={htmlOutput}
+              text={toHtmlDocument(htmlOutput, 'flexbox-layout.css')}
               name="flexbox-layout.html"
               type="text/html"
             />
@@ -785,8 +787,7 @@ export default function App({ ui, common }: AppProps) {
                       <td dir="ltr">{formatFlexShorthand(item)}</td>
                       <td dir="ltr">{item.alignSelf}</td>
                       <td dir="ltr">
-                        {item.minWidth}
-                        {ui.pxUnit}
+                        {item.minWidth > 0 ? `${item.minWidth}${ui.pxUnit}` : ui.basisModeAuto}
                       </td>
                     </tr>
                   );

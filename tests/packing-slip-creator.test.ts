@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import {
   buildPackingFilename,
   buildPackingTextSummary,
@@ -8,6 +9,7 @@ import {
   createDefaultPacking,
   createSamplePacking,
   formatAddressLines,
+  formatWeight,
   hasNonWinAnsi,
   isWinAnsiChar,
   LABEL_4X6_DIMENSIONS_PT,
@@ -17,6 +19,8 @@ import {
   MAX_QTY,
   MAX_UNIT_WEIGHT,
   PAPER_DIMENSIONS_PT,
+  parseQuantityInput,
+  parseWeightInput,
   sanitizeForWinAnsi,
   type CarrierPreset,
   type DocMode,
@@ -287,4 +291,66 @@ test('address formatter skips blank lines and text summary includes key totals',
   assert.match(summary, /Backordered: 2/);
   assert.match(summary, /Package weight: 2\.10 kg \(4\.63 lb\)/);
   assert.match(summary, /Returns accepted within 30 days\./);
+});
+
+test('quantity text is whole digits, and anything else is an error rather than 0 or 1', () => {
+  assert.equal(parseQuantityInput(' 12 '), 12);
+  assert.equal(parseQuantityInput('0'), 0);
+  assert.equal(parseQuantityInput('-1'), -1);
+  for (const raw of ['', '1.000', '1,000', '2.5', '1e3', 'abc']) {
+    assert.ok(Number.isNaN(parseQuantityInput(raw)), raw);
+  }
+
+  const sample = createSamplePacking();
+  sample.items[0].qtyShipped = parseQuantityInput('');
+  const res = computePacking(sample);
+  assert.equal(res.ok, false);
+  if (!res.ok) assert.equal(res.error.code, 'invalidQtyShipped');
+});
+
+test('unit weight accepts a decimal comma and refuses an ambiguous thousands comma', () => {
+  assert.equal(parseWeightInput('0.35'), 0.35);
+  assert.equal(parseWeightInput('0,35'), 0.35);
+  assert.equal(parseWeightInput('0,350'), 0.35);
+  assert.equal(parseWeightInput('0.'), 0);
+  assert.equal(parseWeightInput(',5'), 0.5);
+  assert.equal(parseWeightInput(''), 0);
+  for (const raw of ['1,250', '1,000.5', '1.000,5', '1e3', 'abc']) {
+    assert.ok(Number.isNaN(parseWeightInput(raw)), raw);
+  }
+
+  const sample = createSamplePacking();
+  sample.items[1].unitWeight = parseWeightInput('1,250');
+  const res = computePacking(sample);
+  assert.equal(res.ok, false);
+  if (!res.ok) assert.equal(res.error.code, 'invalidUnitWeight');
+});
+
+test('a single line shows the same weight as the package total', () => {
+  for (const unitWeight of [1.005, 1.0045, 0.125, 2]) {
+    const sample = createSamplePacking();
+    sample.items = [{ ...sample.items[0], qtyOrdered: 1, qtyShipped: 1, unitWeight }];
+    const res = computePacking(sample);
+    if (!res.ok) assert.fail(res.error.code);
+    assert.equal(
+      formatWeight(res.value.items[0].lineWeight, 'kg'),
+      formatWeight(res.value.totalWeightKg, 'kg'),
+      String(unitWeight),
+    );
+  }
+});
+
+test('the prefilled package number takes the wording the page passes in', () => {
+  assert.equal(createSamplePacking().packageNumber, '1 of 1');
+  assert.equal(createDefaultPacking('2027-01-01').packageNumber, '1 of 1');
+  assert.equal(createSamplePacking('1 von 1').packageNumber, '1 von 1');
+  assert.equal(createDefaultPacking('2027-01-01', '1 sur 1').packageNumber, '1 sur 1');
+});
+
+test('a duplicated row with an invalid number starts with an empty draft, not NaN', () => {
+  const source = readFileSync(
+    new URL('../src/apps/packing-slip-creator/App.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(source, /useState\(\(\) => \(Number\.isNaN\(value\) \? '' : String\(value\)\)\)/);
 });

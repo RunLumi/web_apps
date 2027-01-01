@@ -2,14 +2,14 @@
   "name": "Tạo phiếu đóng gói & nhãn giao hàng",
   "title": "Tạo phiếu đóng gói & nhãn giao hàng — Xuất PDF khổ 4×6 in",
   "summary": "Lập phiếu đóng gói (Letter hoặc A4), nhãn giao hàng nhiệt khổ 4×6 in hoặc tệp PDF gộp 2 trang với tự động tính hàng giao thiếu và quy đổi kg/lb.",
-  "description": "Tạo phiếu đóng gói và nhãn giao hàng khổ 4×6 in gọn gàng ngay trên trình duyệt. Nhập địa chỉ người gửi, người nhận, đơn vị vận chuyển, mã vận đơn, danh sách SKU với số lượng giao thiếu (backorder) tự động và quy đổi khối lượng kg/lb. Xuất PDF cục bộ, không tải dữ liệu lên máy chủ.",
+  "description": "Tạo phiếu đóng gói và nhãn giao hàng 4×6 in dạng PDF trên trình duyệt: nhập địa chỉ, mã vận đơn, SKU; tự tính hàng giao thiếu và cân nặng kg/lb.",
   "keywords": "tạo phiếu đóng gói tạo nhãn giao hàng nhãn nhiệt 4x6 pdf bán hàng online quản lý đơn hàng quy đổi kg lb khổ a4 letter",
   "steps": [
     "Chọn chế độ xuất (Phiếu đóng gói, Nhãn giao hàng 4×6, hoặc Cả hai), chọn khổ giấy phiếu (Letter hoặc A4), rồi điền mã đơn, ngày gửi, hãng vận chuyển, mã vận đơn, số kiện và đơn vị khối lượng.",
     "Nhập thông tin Người gửi và Người nhận, sau đó thêm các dòng hàng SKU với số lượng đặt, số lượng thực giao và khối lượng mỗi sản phẩm để tự động tính hàng giao thiếu và tổng cân nặng.",
     "Kiểm tra bản xem trước phiếu và nhãn 4×6 cùng các chỉ số tổng hợp (đã giao, giao thiếu, khối lượng kg/lb), rồi tải xuống PDF hoặc sao chép tóm tắt văn bản."
   ],
-  "example": "Đơn hàng ORD-2026-4812 giao qua UPS (mã vận đơn 1Z999AA10123456784, kiện 1 of 1) từ Northwind Supply Co. (Portland, OR) đến Cedar Creek Coffee (Seattle, WA): MUG-01 (đặt 4, giao 4, 0.35 kg/chiếc = 1.40 kg), FLT-20 (đặt 5, giao 3, 0.20 kg/chiếc = 0.60 kg, giao thiếu 2), và GRN-05 (đặt 2, giao 2, 0.05 kg/chiếc = 0.10 kg). Tổng cộng: 3 dòng hàng, đặt 11 sản phẩm, giao 9 sản phẩm, giao thiếu 2 sản phẩm và khối lượng kiện hàng là 2.10 kg (4.63 lb).",
+  "example": "Đơn hàng ORD-2026-4812 giao qua UPS (mã vận đơn 1Z999AA10123456784, kiện 1 trên 1) từ Northwind Supply Co. (Portland, OR) đến Cedar Creek Coffee (Seattle, WA): MUG-01 (đặt 4, giao 4, 0.35 kg/chiếc = 1.40 kg), FLT-20 (đặt 5, giao 3, 0.20 kg/chiếc = 0.60 kg, giao thiếu 2), và GRN-05 (đặt 2, giao 2, 0.05 kg/chiếc = 0.10 kg). Tổng cộng: 3 dòng hàng, đặt 11 sản phẩm, giao 9 sản phẩm, giao thiếu 2 sản phẩm và khối lượng kiện hàng là 2.10 kg (4.63 lb).",
   "faqs": [
     {
       "q": "Vì sao nhãn giao hàng 4×6 không có mã vạch?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Địa chỉ khách hàng hoặc tệp PDF có bị gửi lên máy chủ không?",
-      "a": "Không. Mọi phép tính, bản xem trước và xuất tệp PDF đều chạy 100% cục bộ trong bộ nhớ trình duyệt bằng pdf-lib nạp theo nhu cầu. Do phông Helvetica tích hợp trong PDF dùng bảng mã WinAnsi, các ký tự như ₫ hoặc dấu tiếng Việt sẽ được giữ nguyên trên bản xem trước và bản sao chép, đồng thời chuyển sang ASCII sạch sẽ khi xuất PDF."
+      "a": "Không. Mọi phép tính, bản xem trước và xuất tệp PDF đều chạy 100% cục bộ trong bộ nhớ trình duyệt bằng pdf-lib nạp theo nhu cầu. Do phông Helvetica tích hợp trong PDF dùng bảng mã WinAnsi, các ký tự như ₫ hoặc dấu tiếng Việt sẽ được giữ nguyên trên bản xem trước và bản sao chép, còn khi xuất PDF thì được đơn giản hóa, ký tự không có dạng tương đương sẽ hiện thành ?."
     }
   ],
   "ui": {
@@ -44,7 +44,7 @@
     "customCarrierLabel": "Tên đơn vị vận chuyển",
     "customCarrierPlaceholder": "Ví dụ: Giao Hàng Nhanh",
     "packageNumberLabel": "Số kiện",
-    "packageNumberPlaceholder": "1 of 1",
+    "packageNumberPlaceholder": "1 trên 1",
     "weightUnitLabel": "Đơn vị cân nặng",
     "weightUnitKg": "kg",
     "weightUnitLb": "lb",
@@ -100,7 +100,7 @@
     "labelTrackingRefHeading": "Mã vận đơn",
     "labelNoBarcodeNote": "Nhãn địa chỉ nội bộ — không kèm mã vạch bưu điện.",
     "labelNoBarcodeNotice": "Nhãn 4×6 này không vẽ mã vạch giả của hãng vận chuyển mà hiển thị khung Mã đơn hàng và Mã vận đơn rõ nét để dễ đọc và kiểm tra.",
-    "winAnsiNotice": "Lưu ý: Phông Helvetica tích hợp trong PDF dùng bảng mã WinAnsi. Các ký tự đặc biệt (như ₫ hoặc dấu tiếng Việt) vẫn hiển thị đầy đủ trên bản xem trước và bản sao chép văn bản, và sẽ được chuyển đổi không dấu khi xuất PDF.",
+    "winAnsiNotice": "Lưu ý: Phông Helvetica tích hợp trong PDF dùng bảng mã WinAnsi. Các ký tự đặc biệt (như ₫ hoặc dấu tiếng Việt) vẫn hiển thị đầy đủ trên bản xem trước và bản sao chép văn bản, còn trong PDF tải về thì được đơn giản hóa hoặc hiện thành ?.",
     "downloadPdfButton": "Tải xuống PDF",
     "generatingPdf": "Đang tạo PDF…",
     "copySummaryButton": "Sao chép tóm tắt",

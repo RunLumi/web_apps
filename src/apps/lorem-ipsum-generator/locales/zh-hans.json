@@ -1,0 +1,70 @@
+{
+  "name": "Lorem Ipsum 与主题占位文本生成器",
+  "title": "Lorem Ipsum 生成器：主题占位文本、HTML 与 Markdown",
+  "summary": "在六个精选主题（经典拉丁文、SaaS、咖啡与烘焙、创业、编辑设计和越南语）中生成可复现的占位文本，并导出为纯文本、HTML 或 Markdown。",
+  "description": "按段落、句子、单词或列表生成 Lorem Ipsum 或主题占位文本，用种子复现相同结果，并下载为 .txt、.html 或 .md 文件。",
+  "keywords": "lorem ipsum 生成器 占位文本 假文 乱数假文 填充文字 html markdown 种子 mulberry32 越南语",
+  "steps": [
+    "选择主题（经典拉丁文、现代产品 / SaaS、精品咖啡与烘焙、科技与创业、设计工作室 / 编辑设计或越南语杂志风格）、单位（段落、句子、单词或列表项）并设定数量。",
+    "调整长度、输出格式（纯文本、HTML 标签或 Markdown），以及经典开头句和小标题开关。输入数字种子可复现完全相同的结果，或点击“重新生成”获得新版本。",
+    "查看实时的单词数、字符数、句子数和按每分钟 200 词估算的阅读时间，然后复制格式化后的结果，或下载为 .txt、.html、.md 文件。"
+  ],
+  "example": "以纯文本生成 1 个经典拉丁文短段落，开启以“Lorem ipsum…”开头，不加小标题，种子为 42，输出为：“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ex enim non voluptas laborum lorem sint adipisci. Id sit ullamco adipiscing aliqua nesciunt.” 该结果包含 33 个单词、216 个字符、3 个句子，按每分钟 200 词估算的阅读时间为 10 秒。",
+  "faqs": [
+    {
+      "q": "生成占位文本时为什么要用 Mulberry32 数字种子？",
+      "a": "带种子的 Mulberry32 伪随机数生成器让占位文本确定且可重复。与团队成员共享相同的种子和设置后，原型图、设计评审和自动化视觉回归测试每次都能得到一模一样的段落，而且无需在服务器上保存任何内容。"
+    },
+    {
+      "q": "HTML 标签或 Markdown 符号会影响单词数和字符数吗？",
+      "a": "不会。统计基于纯文本版本：<p>、<li> 等标签和 ## 前缀不计入，切换格式时数字保持不变。字符数包含换行符，以及纯文本中列表项前的“- ”。"
+    },
+    {
+      "q": "什么时候应该选择细分领域主题而不是经典拉丁文？",
+      "a": "经典拉丁文让评审者只关注版式。现代产品 / SaaS、精品咖啡与烘焙、科技与创业、设计工作室 / 编辑设计和越南语杂志风格等细分领域主题，则能呈现仪表盘、落地页和编辑模板中真实的换行、大小写和语气。SaaS、咖啡、创业和设计主题生成英文；越南语主题生成带声调符号的越南语。"
+    }
+  ],
+  "ui": {
+    "settingsHeading": "生成选项",
+    "themeLabel": "主题",
+    "themeLatin": "经典拉丁文",
+    "themeSaas": "现代产品 / SaaS",
+    "themeCoffee": "精品咖啡与烘焙",
+    "themeStartup": "科技与创业",
+    "themeEditorial": "设计工作室 / 编辑设计",
+    "themeVietnamese": "越南语杂志风格",
+    "unitLabel": "单位",
+    "unitParagraphs": "段落",
+    "unitSentences": "句子",
+    "unitWords": "单词",
+    "unitList": "列表项",
+    "amountLabel": "数量",
+    "amountSliderLabel": "调整数量",
+    "lengthLabel": "长度",
+    "lengthShort": "短",
+    "lengthMedium": "中",
+    "lengthLong": "长",
+    "formatLabel": "输出格式",
+    "formatPlain": "纯文本",
+    "formatHtml": "HTML 标签",
+    "formatMarkdown": "Markdown",
+    "startWithClassic": "以“Lorem ipsum dolor sit amet…”开头（拉丁文主题）",
+    "includeSubheadings": "插入随机小标题",
+    "seedLabel": "种子（可复现结果）",
+    "seedPlaceholder": "例如 42",
+    "seedHint": "使用相同的整数种子（0–4,294,967,295）即可随时生成完全相同的文本。",
+    "seedBadge": "种子：{seed}",
+    "regenerateButton": "重新生成",
+    "outputHeading": "生成的文本",
+    "statWords": "单词数",
+    "statCharacters": "字符数",
+    "statSentences": "句子数",
+    "statReadingTime": "阅读时间",
+    "readingSeconds": "{s} 秒",
+    "readingMinutes": "{m} 分钟",
+    "readingMinutesSeconds": "{m} 分 {s} 秒",
+    "errorAmount": "请为该单位输入 {min} 到 {max} 之间的整数。",
+    "errorSeed": "请输入 0 到 {max} 之间的整数种子。",
+    "errorGeneric": "当前设置无法生成文本。"
+  }
+}

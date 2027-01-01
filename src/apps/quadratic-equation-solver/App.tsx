@@ -165,8 +165,9 @@ export default function App({ ui, common }: AppProps) {
   } else {
     const res = solveQuadratic(parsedA, parsedB, parsedC);
     if (!res.ok) {
-      errorMsg =
-        res.error === 'out-of-bounds' ? ui.errorOutOfBounds : ui.errorInvalidNumber;
+      if (res.error === 'out-of-bounds') errorMsg = ui.errorOutOfBounds;
+      else if (res.error === 'too-small') errorMsg = ui.errorTooSmall;
+      else errorMsg = ui.errorInvalidNumber;
     } else {
       solution = res.data;
     }

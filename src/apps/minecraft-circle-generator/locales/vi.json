@@ -1,15 +1,15 @@
 {
   "name": "Tạo hình tròn & mái vòm Minecraft",
-  "title": "Công cụ lập kế hoạch hình tròn, mái vòm và hình cầu Minecraft",
+  "title": "Tạo hình tròn, mái vòm và hình cầu Minecraft theo lớp",
   "summary": "Tạo bản vẽ pixel chuẩn xác cho hình tròn, đĩa đặc, elip, mái vòm và hình cầu Minecraft theo từng lớp Y, kèm lớp mờ tham chiếu, tính stack 64 block, xuất SVG và ASCII.",
-  "description": "Công cụ miễn phí lập kế hoạch xây hình tròn, đĩa đặc, elip, mái vòm và hình cầu Minecraft (Java & Bedrock). Chọn đường kính chẵn hoặc lẻ từ 3 đến 65, tùy chỉnh kiểu viền mỏng, dày hoặc đặc, kéo thanh xem từng lớp Y kèm bóng mờ lớp dưới, đếm số stack 64 block và xuất bản vẽ SVG, ASCII hoặc CSV ngay trong trình duyệt.",
+  "description": "Tạo hình tròn, elip, mái vòm và hình cầu Minecraft: đường kính 3–65, xem từng lớp, đếm stack 64 block, xuất SVG, ASCII hoặc CSV.",
   "keywords": "tao hinh tron minecraft ban ve mai vom minecraft hinh cau minecraft tinh block stack 64 elip minecraft pixel circle schematic svg ascii",
   "steps": [
     "Chọn loại hình cần xây (Hình tròn, Đĩa đặc, Elip, Mái vòm hoặc Hình cầu) và chọn độ dày viền Mỏng, Dày hoặc Đặc.",
     "Kéo thanh đường kính, chiều rộng và chiều cao (3–65 block). Với Mái vòm và Hình cầu, kéo thanh lớp Y để soi từng tầng và bật lớp mờ Y − 1 nhằm căn chỉnh vị trí đặt block dễ hơn.",
     "Rê chuột lên ô bất kỳ để xem tọa độ so với tâm, kiểm tra tổng block cùng số stack 64, sau đó tải bản vẽ SVG, sao chép sơ đồ ASCII hoặc xuất bảng CSV theo lớp."
   ],
-  "example": "Hình tròn viền Mỏng đường kính 17 cần đúng 48 block (0 stack + 48), mỗi phía có 1 tâm cân đối và cạnh phẳng 5 block ở 4 hướng bắc, nam, đông, tây. Chuyển cùng đường kính 17 sang Đĩa đặc sẽ tốn 225 block (3 stack + 33), còn viền Dày cần 64 block (1 stack + 0). Khi dựng Mái vòm viền Mỏng đường kính 17, công trình gồm 9 lớp (từ đáy Y = 1 với 48 block đến chóp Y = 9 với 25 block), tổng cộng 369 block (5 stack + 49). Hình cầu rỗng hoàn chỉnh đường kính 17 có 17 lớp với 690 block (10 stack + 50), khớp đúng công thức 2 × 369 − 48.",
+  "example": "Hình tròn viền Mỏng đường kính 17 cần đúng 48 block (0 stack + 48), với một cạnh phẳng 5 block nằm chính giữa mỗi phía bắc, nam, đông, tây. Chuyển cùng đường kính 17 sang Đĩa đặc sẽ tốn 225 block (3 stack + 33), còn viền Dày cần 64 block (1 stack + 0). Khi dựng Mái vòm viền Mỏng đường kính 17, công trình gồm 9 lớp (từ đáy Y = 1 với 48 block đến chóp Y = 9 với 25 block), tổng cộng 369 block (5 stack + 49). Hình cầu rỗng hoàn chỉnh đường kính 17 có 17 lớp với 690 block (10 stack + 50), khớp đúng công thức 2 × 369 − 48.",
   "faqs": [
     {
       "q": "Nên chọn đường kính lẻ hay chẵn khi xây hình tròn và mái vòm Minecraft?",
@@ -44,6 +44,7 @@
     "blocksUnit": "block",
     "parityOdd": "Tâm lẻ (đỉnh 1×1)",
     "parityEven": "Tâm chẵn (đỉnh 2×2)",
+    "parityMixed": "Tâm lệch chẵn lẻ (đỉnh {x}×{z})",
     "overlaysHeading": "Công cụ hỗ trợ bản vẽ",
     "toggleGrid": "Hiện đường lưới",
     "toggleCenter": "Hiện trục tâm",

@@ -2,7 +2,7 @@
   "name": "Packing slip & shipping label creator",
   "title": "Packing Slip & Shipping Label Creator — Printable 4×6 PDF",
   "summary": "Create printable packing slips (Letter or A4), 4×6 in thermal shipping labels, or combined 2-page PDFs with auto backorders and kg/lb weight conversion.",
-  "description": "Generate clean packing slips and 4×6 in thermal shipping labels directly in your browser. Enter sender and recipient addresses, carrier and tracking info, and itemized SKUs with automatic backorder tracking and kg/lb package weight conversion. Export Letter/A4 slips, 4×6 labels, or both as a PDF with zero uploads.",
+  "description": "Make a packing slip and 4×6 shipping label PDF in your browser: add addresses, tracking and SKUs, with backorders and package weight in kg and lb.",
   "keywords": "packing slip creator shipping label generator 4x6 thermal label pdf ecommerce fulfillment backorder tracker weight converter letter a4",
   "steps": [
     "Choose your document mode (Packing Slip, 4×6 Shipping Label, or Both), select paper size (Letter or A4), and fill in order number, ship date, carrier, tracking number, package count, and weight unit.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Are customer addresses or PDFs uploaded to any server?",
-      "a": "No. Every calculation, live preview update, and PDF export runs locally in your browser memory using lazy-loaded pdf-lib. The tool sends no order or address input; this website separately uses Google Analytics to count visits. Standard Helvetica PDF fonts use WinAnsi encoding, so unsupported characters like ₫ or stacked Vietnamese diacritics are cleanly transliterated in the PDF while remaining exact in the preview and copied text."
+      "a": "No. Every calculation, live preview update, and PDF export runs locally in your browser memory using lazy-loaded pdf-lib. The tool sends no order or address input; this website separately uses Google Analytics to count visits. Standard Helvetica PDF fonts use WinAnsi encoding, so characters like ₫ or stacked Vietnamese diacritics are simplified in the PDF, and characters with no equivalent show as ?, while they remain exact in the preview and copied text."
     }
   ],
   "ui": {
@@ -100,7 +100,7 @@
     "labelTrackingRefHeading": "Tracking #",
     "labelNoBarcodeNote": "Address label only — no carrier postage or barcode.",
     "labelNoBarcodeNotice": "This 4×6 label omits fake carrier barcodes and shows clean Order # and Tracking # reference text instead.",
-    "winAnsiNotice": "Note: Built-in PDF Helvetica uses WinAnsi encoding. Unsupported characters (such as ₫ or stacked Vietnamese diacritics) stay exact in the preview and copied text, and are cleanly transliterated in the downloaded PDF.",
+    "winAnsiNotice": "Note: Built-in PDF Helvetica uses WinAnsi encoding. Unsupported characters (such as ₫ or stacked Vietnamese diacritics) stay exact in the preview and copied text; in the downloaded PDF they are simplified or shown as ?.",
     "downloadPdfButton": "Download PDF",
     "generatingPdf": "Generating PDF…",
     "copySummaryButton": "Copy text summary",

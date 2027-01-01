@@ -9,6 +9,7 @@ import {
   formatNumberPlain,
   formatVertexForm,
   MAX_COEFFICIENT,
+  MIN_NONZERO_COEFFICIENT,
   parseCoefficient,
   solveQuadratic,
 } from '../src/apps/quadratic-equation-solver/quadratic.ts';
@@ -238,4 +239,38 @@ test('SVG parabola plot geometry generates valid finite coordinates for all kind
     assert.ok(Number.isFinite(plot.xMin) && Number.isFinite(plot.xMax));
     assert.ok(Number.isFinite(plot.yMin) && Number.isFinite(plot.yMax));
   }
+});
+
+test('nonzero coefficients too small to compute with are rejected, not silently wrong', () => {
+  // b² and 4ac both underflowed to 0, which read as a double root although Δ < 0.
+  const underflow = solveQuadratic(1e-200, 1e-200, 1e-200);
+  assert.deepEqual(underflow, { ok: false, error: 'too-small' });
+  // The root -1e309 overflowed and printed as 0.
+  assert.deepEqual(solveQuadratic(1e-300, 1e9, 1), { ok: false, error: 'too-small' });
+  assert.deepEqual(solveQuadratic(0, -1e-101, 1), { ok: false, error: 'too-small' });
+  assert.deepEqual(solveQuadratic(parseCoefficient('1e-400')!, 2, 1), {
+    ok: false,
+    error: 'too-small',
+  });
+  assert.equal(parseCoefficient('0e5'), 0);
+  assert.equal(parseCoefficient('-0.000'), 0);
+
+  const atLimit = solveQuadratic(MIN_NONZERO_COEFFICIENT, MAX_COEFFICIENT, MAX_COEFFICIENT);
+  if (!atLimit.ok) assert.fail(atLimit.error);
+  assert.equal(atLimit.data.kind, 'two-real');
+  assert.ok(atLimit.data.realRoots.every(Number.isFinite));
+  assert.equal(atLimit.data.root2Text, '-1e+109');
+});
+
+test('small results keep five significant digits instead of six decimals', () => {
+  assert.equal(formatNumberPlain(0.0000014), '0.0000014');
+  assert.equal(formatNumberPlain(-0.000012345678), '-0.000012346');
+  assert.equal(formatNumberPlain(0.000001), '0.000001');
+  assert.equal(formatNumberPlain(0.001), '0.001');
+  assert.equal(formatNumberPlain(1 / 3), '0.333333');
+  assert.equal(formatNumberPlain(5e-7), '5e-7');
+
+  const res = solveQuadratic(1000000, -3.7, 0);
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(res.data.root1Text, '0.0000037');
 });

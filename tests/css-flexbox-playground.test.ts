@@ -16,6 +16,7 @@ import {
   matchPreset,
   nextItemId,
   parseFlexBasis,
+  toHtmlDocument,
   validateContainer,
   validateItem,
   validateItems,
@@ -374,6 +375,33 @@ describe('css-flexbox-playground pure logic', () => {
       assert.equal(classLists.length, items.length + 1);
       for (const classes of classLists) assert.ok(classes.includes('box-border'));
     }
+  });
+
+  it('keeps min-width at the CSS default auto in verbose output until a value is set', () => {
+    const items = [createDefaultItem(1), createDefaultItem(2, { minWidth: 1 })];
+    const css = generateCss(DEFAULT_CONTAINER, items, true);
+    if (!css.ok) assert.fail(css.error);
+    assert.deepEqual(css.value.match(/min-width: [^;]+/g), ['min-width: auto', 'min-width: 1px']);
+
+    const tw = generateTailwind(DEFAULT_CONTAINER, items, true);
+    if (!tw.ok) assert.fail(tw.error);
+    assert.deepEqual(tw.value.match(/min-w-\[[^\]]+\]/g), ['min-w-[auto]', 'min-w-[1px]']);
+
+    const bad = generateCss(DEFAULT_CONTAINER, [createDefaultItem(1, { minWidth: -1 })], true);
+    assert.equal(bad.ok, false);
+  });
+
+  it('wraps the downloaded HTML in a UTF-8 page that links the downloaded CSS', () => {
+    const fragment = generateHtml([createDefaultItem(1, { label: '항목 <1>' })]);
+    if (!fragment.ok) assert.fail(fragment.error);
+    const page = toHtmlDocument(fragment.value, 'flexbox-layout.css');
+    assert.ok(page.startsWith('<!doctype html>\n'));
+    assert.ok(page.includes('<meta charset="utf-8">'));
+    assert.ok(page.includes('<link rel="stylesheet" href="flexbox-layout.css">'));
+    assert.ok(page.includes(`<body>\n${fragment.value}\n</body>`));
+    assert.ok(page.includes('항목 &lt;1&gt;'));
+    // No items means no fragment, so the download stays disabled.
+    assert.equal(toHtmlDocument('', 'flexbox-layout.css'), '');
   });
 
   it('computes nextItemId and detects item overrides accurately', () => {

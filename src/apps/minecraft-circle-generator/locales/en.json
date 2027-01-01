@@ -2,14 +2,14 @@
   "name": "Minecraft circle & dome generator",
   "title": "Minecraft Circle, Dome & Pixel Sphere Block Planner",
   "summary": "Generate pixel-perfect Minecraft circles, discs, ellipses, domes, and hollow spheres with layer-by-layer slices, ghost overlays, block stacks, SVG blueprint, and ASCII export.",
-  "description": "Free Minecraft circle, dome, ellipse, and hollow sphere block planner for Java and Bedrock. Pick odd or even diameters from 3 to 65, switch between thin, thick, and filled styles, scrub 3D layers with ghost previous-layer guides, check exact 64-block stacks, and export SVG, ASCII, or CSV blueprints offline in your browser.",
+  "description": "Free Minecraft circle, dome, ellipse and sphere generator. Sizes 3 to 65, thin, thick or filled, layer guides, stack counts and SVG, ASCII or CSV export.",
   "keywords": "minecraft circle generator pixel circle chart dome generator sphere layer calculator minecraft ellipse blueprint stacks of 64 ascii schematic svg",
   "steps": [
     "Select a shape mode (Circle, Filled Disc, Ellipse, Dome, or Sphere) and choose Thin, Thick, or Filled thickness.",
     "Adjust the diameter, width, and height sliders (3–65 blocks). For Dome and Sphere modes, scrub through each Y layer and toggle the ghost previous-layer overlay to see where new blocks rest.",
     "Hover any square to read its block coordinates, check total blocks and 64-block stacks, then download the SVG blueprint, copy the ASCII schematic, or export the CSV layer table."
   ],
-  "example": "A Thin Circle with diameter 17 uses exactly 48 blocks (0 stacks + 48) with a single centered block on each cardinal side and 5-block flat edges at the north, south, east, and west peaks. Switching the same diameter 17 to a Filled Disc uses 225 blocks (3 stacks + 33), while a Thick Circle uses 64 blocks (1 stack + 0). Building a Thin Dome of diameter 17 produces 9 layers (Y = 1 base with 48 blocks up to Y = 9 cap with 25 blocks) for 369 blocks total (5 stacks + 49). A full Thin Sphere of diameter 17 spans 17 layers and requires 690 blocks (10 stacks + 50), matching 2 × 369 − 48.",
+  "example": "A Thin Circle with diameter 17 uses exactly 48 blocks (0 stacks + 48) with a 5-block flat edge centered on each of the north, south, east, and west sides. Switching the same diameter 17 to a Filled Disc uses 225 blocks (3 stacks + 33), while a Thick Circle uses 64 blocks (1 stack + 0). Building a Thin Dome of diameter 17 produces 9 layers (Y = 1 base with 48 blocks up to Y = 9 cap with 25 blocks) for 369 blocks total (5 stacks + 49). A full Thin Sphere of diameter 17 spans 17 layers and requires 690 blocks (10 stacks + 50), matching 2 × 369 − 48.",
   "faqs": [
     {
       "q": "Should I use an odd or even diameter for Minecraft circles and domes?",
@@ -44,6 +44,7 @@
     "blocksUnit": "blocks",
     "parityOdd": "Odd center (1×1 apex)",
     "parityEven": "Even center (2×2 apex)",
+    "parityMixed": "Mixed center ({x}×{z} apex)",
     "overlaysHeading": "Blueprint helpers",
     "toggleGrid": "Show grid lines",
     "toggleCenter": "Show center crosshairs",
