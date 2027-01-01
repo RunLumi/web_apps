@@ -183,6 +183,21 @@ describe('morse-code-translator pure logic', () => {
     if (!tooLongMorse.ok) assert.equal(tooLongMorse.error, 'input_too_long');
   });
 
+  it('decodes the Morse it produces for the longest accepted message', () => {
+    const encoded = encodeTextToMorse('$'.repeat(MAX_TEXT_LENGTH));
+    if (!encoded.ok) assert.fail(encoded.error);
+
+    const decoded = decodeMorseToText(encoded.morse);
+    if (!decoded.ok) assert.fail(decoded.error);
+    assert.equal(decoded.text, '$'.repeat(MAX_TEXT_LENGTH));
+  });
+
+  it('reads an autocorrected ellipsis as three dots', () => {
+    const decoded = decodeMorseToText('\u2026 --- \u2026');
+    if (!decoded.ok) assert.fail(decoded.error);
+    assert.equal(decoded.text, 'SOS');
+  });
+
   it('validates WPM and Farnsworth timing bounds and supports binary-search event lookup', () => {
     assert.equal(computeTimingParams(4, 4).ok, false);
     assert.equal(computeTimingParams(41, 20).ok, false);

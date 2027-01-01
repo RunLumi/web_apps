@@ -258,6 +258,12 @@ export function currencyDecimals(currency: CurrencySymbol): number {
   return currency === '₫' || currency === '¥' ? 0 : 2;
 }
 
+/** A fuel price such as 1.799 keeps its third decimal, so it agrees with the cost. */
+export function priceDecimals(price: number, currency: CurrencySymbol): number {
+  const dec = currencyDecimals(currency);
+  return dec > 0 && cleanZero(price, 3) !== cleanZero(price, dec) ? 3 : dec;
+}
+
 export function defaultPriceStep(currency: CurrencySymbol): number {
   if (currency === '₫') return 5000;
   if (currency === '¥') return 20;
@@ -641,6 +647,7 @@ export function buildTripCsv(result: TripResult, labels: TripCsvLabels): string 
     result.input.fuelPriceUnit === 'gal' ? result.fuelUsGal : result.fuelLiters;
   const fuelUnit = result.input.fuelPriceUnit === 'gal' ? 'gal (US)' : 'L';
   const ecoUnit = result.input.economyUnit;
+  const priceDec = priceDecimals(result.input.fuelPrice, result.input.currency);
 
   const lines: string[] = [
     [labels.metric, labels.value, labels.unit].map(escapeCsvCell).join(','),
@@ -676,7 +683,7 @@ export function buildTripCsv(result: TripResult, labels: TripCsvLabels): string 
       [
         labels.scenarioNames[row.id],
         formatFixed(pickEconomyValue(row.economyAll, ecoUnit), 2),
-        formatFixed(row.fuelPrice, dec),
+        formatFixed(row.fuelPrice, priceDec),
         formatFixed(rowFuel, 2),
         formatFixed(row.totalCost, dec),
         formatFixed(row.perPerson, dec),

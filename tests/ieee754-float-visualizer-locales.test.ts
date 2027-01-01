@@ -3,7 +3,21 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { parseAndDecode } from '../src/apps/ieee754-float-visualizer/ieee754.ts';
 
-const LANGS = ['en', 'vi', 'de', 'es-419', 'es-es', 'ja', 'fr', 'pt-br', 'pt-pt'] as const;
+const LANGS = [
+  'en',
+  'vi',
+  'de',
+  'es-419',
+  'es-es',
+  'ja',
+  'fr',
+  'pt-br',
+  'pt-pt',
+  'it',
+  'nl',
+  'ko',
+  'zh-hans',
+] as const;
 const dir = new URL('../src/apps/ieee754-float-visualizer/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -40,6 +54,8 @@ const SHARED_BY_LANG: Record<string, string[]> = {
   'es-419': ['bits'],
   'es-es': ['bits'],
   fr: ['bits'],
+  it: ['Mantissa'],
+  nl: ['bits', '0 (exact)', 'Bytes (big-endian)', 'Bytes (little-endian)'],
   'pt-br': ['bits', 'Decimal', 'Mantissa', 'Zero (+0)'],
   'pt-pt': ['bits', 'Decimal', 'Mantissa', 'Zero (+0)'],
   // The existing Vietnamese pack keeps these computing terms in English.

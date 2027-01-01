@@ -661,6 +661,7 @@ export default function App({ ui, common }: AppProps) {
                                 key={idx}
                                 className={isSet ? 'btn primary' : 'btn'}
                                 style={{ ...bitCellStyle, cursor: 'default' }}
+                                role="img"
                                 aria-label={ui.resultBitAria
                                   .replace('{index}', String(idx))
                                   .replace('{value}', bitVal)}

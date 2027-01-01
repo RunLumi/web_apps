@@ -15,6 +15,7 @@ import {
   currencyDecimals,
   formatFixed,
   parseNumericField,
+  priceDecimals,
   type CurrencySymbol,
   type DistanceUnit,
   type EconomyAll,
@@ -290,13 +291,14 @@ function buildTripSummary(result: TripResult, ui: Record<string, string>): strin
   const ecoVal = economyValueForUnit(result.economyAll, input.economyUnit);
   const ecoUnit = economyUnitLabel(ui, input.economyUnit);
   const perDistDec = currencyDecimals(input.currency) === 0 ? 0 : 3;
+  const priceDec = priceDecimals(input.fuelPrice, input.currency);
 
   const lines: string[] = [
     ui.summaryTitle,
     `${ui.summaryRoute}: ${formatFixed(distVal, 1)} ${distUnit} (${tripMode})`,
     `${ui.summaryEconomy}: ${formatFixed(ecoVal, 2)} ${ecoUnit}`,
     `${ui.summaryFuel}: ${formatFixed(fuelVal, 2)} ${fuelUnit} (${ui.statEquals} ${formatFixed(altFuelVal, 2)} ${altFuelUnit})`,
-    `${ui.summaryFuelCost}: ${formatMoney(result.fuelCost, input.currency)} (${formatMoney(input.fuelPrice, input.currency)}/${fuelUnit})`,
+    `${ui.summaryFuelCost}: ${formatMoney(result.fuelCost, input.currency)} (${formatMoney(input.fuelPrice, input.currency, priceDec)}/${fuelUnit})`,
     `${ui.summaryExtras}: ${formatMoney(result.extraCosts, input.currency)}`,
     `${ui.summaryTotal}: ${formatMoney(result.totalCost, input.currency)}`,
     `${ui.summarySplit}: ${result.driverExemptApplied ? ui.summaryDriverExempt : ui.summaryEqualSplit} (${result.payerCount} ${ui.statPayersLabel})`,
@@ -933,6 +935,10 @@ export default function App({ ui, common }: AppProps) {
                         tripResult.input.fuelPriceUnit === 'gal'
                           ? row.fuelUsGal
                           : row.fuelLiters;
+                      const priceDec = priceDecimals(
+                        tripResult.input.fuelPrice,
+                        tripResult.input.currency,
+                      );
                       return (
                         <tr
                           key={row.id}
@@ -954,7 +960,7 @@ export default function App({ ui, common }: AppProps) {
                             {economyUnitLabel(ui, tripResult.input.economyUnit)}
                           </td>
                           <td dir="ltr">
-                            {formatMoney(row.fuelPrice, tripResult.input.currency)}/{fuelUnit}
+                            {formatMoney(row.fuelPrice, tripResult.input.currency, priceDec)}/{fuelUnit}
                           </td>
                           <td dir="ltr">
                             {formatFixed(fuelVal, 2)} {fuelUnit}

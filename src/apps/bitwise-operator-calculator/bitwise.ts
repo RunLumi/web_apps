@@ -321,7 +321,8 @@ export function parseOperand(
   let magnitude = 0n;
 
   for (let i = 0; i < cleaned.length; i++) {
-    const ch = cleaned[i];
+    // A whole code point, so the error never quotes half of a surrogate pair.
+    const ch = String.fromCodePoint(cleaned.codePointAt(i)!);
     const d = charToDigit(ch);
     if (d < 0 || d >= effectiveBase) {
       return { ok: false, error: 'invalidDigit', detail: `${ch} (base ${effectiveBase})` };

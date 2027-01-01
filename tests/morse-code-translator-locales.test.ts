@@ -2,7 +2,21 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const LANGS = ['en', 'vi', 'de', 'es-419', 'es-es', 'ja', 'fr', 'pt-br', 'pt-pt'] as const;
+const LANGS = [
+  'en',
+  'vi',
+  'de',
+  'es-419',
+  'es-es',
+  'ja',
+  'fr',
+  'pt-br',
+  'pt-pt',
+  'it',
+  'nl',
+  'ko',
+  'zh-hans',
+] as const;
 const dir = new URL('../src/apps/morse-code-translator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -38,6 +52,8 @@ const SHARED_BY_LANG: Record<string, string[]> = {
   fr: ['.ui.volumeLabel', '.ui.statusGap', '.ui.referenceCodeCol'],
   'pt-br': ['.ui.volumeLabel'],
   'pt-pt': ['.ui.volumeLabel'],
+  it: ['.ui.volumeLabel', '.ui.stopButton'],
+  nl: ['.ui.volumeLabel', '.ui.stopButton', '.ui.referenceCodeCol', '.ui.referenceLetters'],
 };
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {

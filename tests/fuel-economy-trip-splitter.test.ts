@@ -18,6 +18,7 @@ import {
   defaultPriceStep,
   formatFixed,
   parseNumericField,
+  priceDecimals,
   type LogResult,
   type TripCsvLabels,
 } from '../src/apps/fuel-economy-trip-splitter/fuel.ts';
@@ -147,6 +148,7 @@ test('metric diesel trip in VND uses liter CO2 factor and 0 currency decimals', 
   assert.equal(currencyDecimals('₫'), 0);
   assert.equal(currencyDecimals('¥'), 0);
   assert.equal(currencyDecimals('$'), 2);
+  assert.equal(priceDecimals(3.6, '$'), 2);
   assert.equal(defaultPriceStep('₫'), 5000);
   assert.equal(defaultPriceStep('$'), 0.5);
 });
@@ -382,4 +384,12 @@ test('CSV builders generate well-formed headers, rows, and neutralize formula in
   const lines = logCsv.split('\n');
   assert.equal(lines.length, 2);
   assert.ok(lines[1].startsWith('#1,300.0 mi,10.00 gal (US),30.00,'));
+});
+
+test('a three-decimal fuel price is printed with the precision the cost uses', () => {
+  const res = calculateTrip({ ...DEFAULT_TRIP_INPUT, fuelPrice: 1.799, fuelPriceUnit: 'L' });
+  if (!res.ok) assert.fail(res.error);
+  const csv = buildTripCsv(res.value, SAMPLE_CSV_LABELS);
+  assert.match(csv, /^Baseline,30\.00,1\.799,/m);
+  assert.match(csv, /^Price up,30\.00,2\.299,/m);
 });

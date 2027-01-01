@@ -739,11 +739,11 @@ export default function App({ ui, common }: AppProps) {
                     <td>
                       {result.data.classification === 'normal'
                         ? ui.mantissaImplicitOne
-                            .replace('{frac}', result.data.significandDisplay.slice(2))
+                            .replace('{frac}', '0.' + result.data.significandDisplay.slice(2))
                             .replace('{sig}', result.data.significandDisplay)
                         : result.data.classification === 'subnormal'
                           ? ui.mantissaImplicitZero
-                              .replace('{frac}', result.data.significandDisplay.slice(2))
+                              .replace('{frac}', '0.' + result.data.significandDisplay.slice(2))
                               .replace('{sig}', result.data.significandDisplay)
                           : ui.notApplicable}
                     </td>

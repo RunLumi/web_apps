@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import type { FloatFormatId } from '../src/apps/ieee754-float-visualizer/ieee754.ts';
 import {
@@ -305,5 +306,15 @@ describe('ieee754-float-visualizer', () => {
         `${id} ${decoded.hexPrefixed} becomes ${decoded.shortDecimal} and then a different value`,
       );
     }
+  });
+
+  it('shows the mantissa fraction with its leading 0. in the breakdown table', () => {
+    const app = fs.readFileSync(
+      new URL('../src/apps/ieee754-float-visualizer/App.tsx', import.meta.url),
+      'utf8',
+    );
+    const fractions = [...app.matchAll(/\.replace\('\{frac\}',\s*([^\n]*)/g)].map((m) => m[1]);
+    assert.equal(fractions.length, 2);
+    for (const fraction of fractions) assert.ok(fraction.startsWith("'0.' + "), fraction);
   });
 });
