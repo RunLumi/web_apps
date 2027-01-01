@@ -1,0 +1,54 @@
+{
+  "name": "Akordide transponeerimine",
+  "title": "Transponeeri akorde pooltoonide kaupa üles või alla",
+  "summary": "Vii kitarri- ja klaveriakordid sekunditega mistahes helistikku.",
+  "description": "Transponeeri sõnade kohal olevad akordid ja ChordPro pooltoonide kaupa, vali dieesid või bemollid, säilita joondus ning vaata kapo soovitust.",
+  "keywords": "akordide transponeerimine kitarr pooltoonid kapo chordpro helistik",
+  "steps": [
+    "Kleebi akordileht sõnade kohal või ChordPro vormingus sisestuskasti.",
+    "Kasuta pooltooni nuppe või liugurit (−11 kuni +11) ja vali auto, dieesid või bemollid.",
+    "Kontrolli kapo soovitust ja unikaalseid akorde, seejärel kopeeri või laadi fail alla."
+  ],
+  "example": "G, D/F#, Em7 ja C tõstmine +2 pooltooni annab A, E/G#, F#m7 ja D. Langetamine −2 pooltooni soovitab kapot 2. krihvile algse kõrguse säilitamiseks.",
+  "faqs": [
+    {
+      "q": "Kuidas kapo soovitus töötab?",
+      "a": "Kui laul on liiga kõrge või sisaldab raskeid barree-akorde, transponeeri N pooltooni alla ja pane kapo N. krihvile. Näiteks −2 annab kapo 2. krihvile algses helistikus."
+    },
+    {
+      "q": "Millal valida dieesid (#) või bemollid (b)?",
+      "a": "Automaatrežiim säilitab bemollid alla liikudes või bemollakordidega ning dieesid üles liikudes. Muuda käsitsi, kui sihthelistik eelistab kindlat kirjapilti (nt Bb mitte A#)."
+    },
+    {
+      "q": "Kas laulusõnad ja veergude joondus säilivad?",
+      "a": "Jah. Tavalised sõnaread ja pealkirjad nagu [Verse 1] jäävad puutumata. Akordiread kohandavad tühikuid automaatselt, et jääda õigete silpide kohale."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Akordide sisend",
+    "clear": "Tühjenda",
+    "loadExample": "Laadi näide",
+    "placeholder": "Kleebi akordid sõnade kohal või [G]ChordPro [D/F#]siia…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Pooltoonid",
+    "semitonesUnit": "pt",
+    "stepAriaPrefix": "Nihe",
+    "resetShiftAria": "Lähtesta 0 pooltoonile",
+    "accidentalLabel": "Alteratsioonimärgid",
+    "accidentalAuto": "Auto (suuna järgi)",
+    "accidentalSharps": "Dieesid (#)",
+    "accidentalFlats": "Bemollid (b)",
+    "outputHeading": "Transponeeritud akordid",
+    "shiftSummaryLabel": "Nihe:",
+    "capoLabel": "Kapo krihv",
+    "capoNone": "Kapot pole vaja",
+    "chordsChangedLabel": "akordi muudetud",
+    "uniqueChordsHeading": "Unikaalsed akordid",
+    "emptyPrompt": "Transponeerimiseks sisesta või kleebi akordileht.",
+    "errorLimit": "Sisend ületab 200 000 tähemärgi piiri."
+  }
+}

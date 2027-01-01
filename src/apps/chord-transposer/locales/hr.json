@@ -1,0 +1,54 @@
+{
+  "name": "Transponiranje akorda",
+  "title": "Transponirajte akorde gore ili dolje po polutonovima",
+  "summary": "Prebacite gitarističke i klavirske akorde u bilo koji tonalitet u trenu.",
+  "description": "Transponirajte akorde iznad teksta i ChordPro zapise po polutonovima, odaberite povisilice ili snizilice, zadržite razmake i dobijte prijedlog kapodastera.",
+  "keywords": "transponiranje akorda gitara polutonovi kapodaster chordpro tonalitet",
+  "steps": [
+    "Zalijepite zapis akorda iznad teksta ili ChordPro format u polje za unos.",
+    "Koristite gumbe ili klizač polutonova (−11 do +11) te odaberite auto, povisilice ili snizilice.",
+    "Provjerite prijedlog kapodastera i jedinstvene akorde, pa kopirajte ili preuzmite zapis."
+  ],
+  "example": "Transponiranje G, D/F#, Em7 i C za +2 polutona daje A, E/G#, F#m7 i D. Spuštanje za −2 polutona predlaže kapodaster na 2. polju za izvornu visinu.",
+  "faqs": [
+    {
+      "q": "Kako funkcionira prijedlog kapodastera?",
+      "a": "Ako je pjesma previsoka ili ima teške barre akorde, spustite oblike za N polutonova i stavite kapodaster na N. polje. Npr. −2 predlaže kapodaster na 2. polju za izvorni zvuk."
+    },
+    {
+      "q": "Kada odabrati povisilice (#), a kada snizilice (b)?",
+      "a": "Automatski način čuva snizilice pri spuštanju ili kod sniženih akorda, a povisilice pri podizanju. Ručno promijenite ako ciljni tonalitet traži jedan zapis (npr. Bb umjesto A#)."
+    },
+    {
+      "q": "Čuvaju li se stihovi i poravnanje stupaca?",
+      "a": "Da. Obični stihovi i naslovi poput [Verse 1] ostaju netaknuti. Redci s akordima automatski prilagođavaju razmake kako bi akordi ostali iznad pravih slogova."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Unos akorda",
+    "clear": "Očisti",
+    "loadExample": "Učitaj primjer",
+    "placeholder": "Zalijepite akorde iznad teksta ili [G]ChordPro [D/F#]ovdje…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Polutonovi",
+    "semitonesUnit": "pt",
+    "stepAriaPrefix": "Pomak",
+    "resetShiftAria": "Vrati na 0 polutonova",
+    "accidentalLabel": "Predznaci",
+    "accidentalAuto": "Auto (prema smjeru)",
+    "accidentalSharps": "Povisilice (#)",
+    "accidentalFlats": "Snizilice (b)",
+    "outputHeading": "Transponirani zapis",
+    "shiftSummaryLabel": "Pomak:",
+    "capoLabel": "Kapodaster polje",
+    "capoNone": "Kapodaster nije potreban",
+    "chordsChangedLabel": "akorda promijenjeno",
+    "uniqueChordsHeading": "Jedinstveni akordi",
+    "emptyPrompt": "Upišite ili zalijepite zapis akorda za transponiranje.",
+    "errorLimit": "Unos premašuje ograničenje od 200.000 znakova."
+  }
+}

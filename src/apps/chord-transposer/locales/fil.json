@@ -1,0 +1,54 @@
+{
+  "name": "Chord transposer",
+  "title": "I-transpose ang mga chord ayon sa semitone",
+  "summary": "Ilipat ang guitar at piano chord sheets sa anumang key nang mabilis.",
+  "description": "I-transpose ang chord-over-lyrics at ChordPro brackets ayon sa semitone, pumili ng sharp o flat, panatilihin ang espasyo, at tingnan ang capo fret.",
+  "keywords": "chord transposer transpose guitar chords semitones capo chordpro key",
+  "steps": [
+    "I-paste ang chord-over-lyrics chart o ChordPro song sheet sa input box.",
+    "Gamitin ang semitone buttons o slider (−11 hanggang +11) at pumili ng auto, sharp, o flat.",
+    "Tingnan ang suhestiyon sa capo at listahan ng mga chord, saka kopyahin o i-download."
+  ],
+  "example": "Ang pag-transpose ng G, D/F#, Em7, at C nang +2 semitone ay nagbibigay ng A, E/G#, F#m7, at D. Ang −2 semitone ay nagmumungkahi ng capo sa fret 2 para mapanatili ang orihinal na tono.",
+  "faqs": [
+    {
+      "q": "Paano gumagana ang suhestiyon sa capo?",
+      "a": "Kung mataas masyado ang kanta o mahirap ang barre chords, ibaba ito ng N semitone at maglagay ng capo sa fret N. Halimbawa, ang −2 ay nagbibigay ng capo fret 2 sa orihinal na key."
+    },
+    {
+      "q": "Kailan pipiliin ang sharp (#) o flat (b)?",
+      "a": "Pinapanatili ng Auto ang flat kapag pababa o may flat chord, at sharp kapag pataas. Lumipat nang manu-mano kung mas angkop ang isang baybay sa target key (hal. Bb kaysa A#)."
+    },
+    {
+      "q": "Napapanatili ba ang lyrics at espasyo?",
+      "a": "Oo. Hindi ginagalaw ang karaniwang lyrics at section headers tulad ng [Verse 1]. Kusang inaayos ng chord lines ang espasyo para manatili sa tamang pantig."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input ng chord sheet",
+    "clear": "Burahin",
+    "loadExample": "Mag-load ng halimbawa",
+    "placeholder": "I-paste ang chord-over-lyrics o [G]ChordPro [D/F#]dito…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Mga semitone",
+    "semitonesUnit": "st",
+    "stepAriaPrefix": "Ilipat",
+    "resetShiftAria": "I-reset sa 0 semitone",
+    "accidentalLabel": "Baybay ng accidental",
+    "accidentalAuto": "Auto (ayon sa direksyon)",
+    "accidentalSharps": "Sharps (#)",
+    "accidentalFlats": "Flats (b)",
+    "outputHeading": "Na-transpose na chord sheet",
+    "shiftSummaryLabel": "Paglipat:",
+    "capoLabel": "Capo fret",
+    "capoNone": "Hindi kailangan ng capo",
+    "chordsChangedLabel": "chord na inilipat",
+    "uniqueChordsHeading": "Mga natatanging chord",
+    "emptyPrompt": "Maglagay o mag-paste ng chord sheet para i-transpose.",
+    "errorLimit": "Lumampas ang input sa limitasyong 200,000 character."
+  }
+}
