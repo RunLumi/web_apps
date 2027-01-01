@@ -26,6 +26,7 @@
     "oneMile": "1 miglio",
     "targetPace": "Passo obiettivo",
     "errorRange": "Usa da 0,1 a 500 km e un obiettivo positivo, come 00:50:00, con almeno un secondo per ogni chilometro o miglio.",
-    "raceSplits": "Passaggi di gara"
+    "raceSplits": "Passaggi di gara",
+    "printBand": "Stampa fascia dei passaggi"
   }
 }

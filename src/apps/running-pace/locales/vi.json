@@ -26,6 +26,7 @@
     "oneMile": "1 dặm",
     "targetPace": "Nhịp mục tiêu",
     "errorRange": "Nhập 0,1–500 km và thời gian như 00:50:00, tối thiểu một giây cho mỗi đơn vị cự ly.",
-    "raceSplits": "Từng chặng"
+    "raceSplits": "Từng chặng",
+    "printBand": "In vòng nhịp chạy"
   }
 }

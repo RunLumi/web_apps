@@ -1,8 +1,9 @@
 import { useId, useState } from 'react';
+import { IconPrinter } from '@tabler/icons-react';
 import { Copy, Download } from '../../components/Controls';
 import { formatNumber, localeDefaults } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
-import { csvRows, goalPattern, maxKm, minKm, pace } from './pace';
+import { bandSummary, csvRows, goalPattern, maxKm, minKm, pace } from './pace';
 
 export default function App({ lang, ui, common }: AppProps) {
   const [km, setKm] = useState('10');
@@ -83,10 +84,18 @@ export default function App({ lang, ui, common }: AppProps) {
           </p>
         )}
       </div>
-      <div className="stack panel">
+      <div className="stack panel pace-band" data-print-area={plan ? '' : undefined}>
         <h2>{ui.raceSplits}</h2>
         {plan && (
           <>
+            <p className="pace-band-summary">
+              {bandSummary(
+                formatNumber(lang, +km, { maximumFractionDigits: 4, useGrouping: false }),
+                goal,
+                plan.per,
+                unit,
+              )}
+            </p>
             <div className="table-scroll">
               <table>
                 <thead>
@@ -107,9 +116,13 @@ export default function App({ lang, ui, common }: AppProps) {
                 </tbody>
               </table>
             </div>
-            <div className="actions">
+            <div className="actions pace-band-actions">
               <Download common={common} text={'\ufeff' + csv} type="text/csv" name="splits.csv" />
               <Copy common={common} text={csv} />
+              <button className="btn" type="button" onClick={() => window.print()}>
+                <IconPrinter size={18} aria-hidden />
+                {ui.printBand}
+              </button>
             </div>
           </>
         )}

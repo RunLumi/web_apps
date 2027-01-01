@@ -26,6 +26,7 @@
     "oneMile": "1 mijl",
     "targetPace": "Doeltempo",
     "errorRange": "Gebruik 0,1–500 km en een positief doel zoals 00:50:00, met minstens één seconde per tussentijdeenheid.",
-    "raceSplits": "Tussentijden van de wedstrijd"
+    "raceSplits": "Tussentijden van de wedstrijd",
+    "printBand": "Tempoband afdrukken"
   }
 }

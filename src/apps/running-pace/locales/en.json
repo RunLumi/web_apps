@@ -26,6 +26,7 @@
     "oneMile": "1 mile",
     "targetPace": "Target pace",
     "errorRange": "Use 0.1–500 km and a positive goal like 00:50:00, at least one second per split unit.",
-    "raceSplits": "Race splits"
+    "raceSplits": "Race splits",
+    "printBand": "Print split band"
   }
 }

@@ -26,6 +26,7 @@
     "oneMile": "1\u00a0mile",
     "targetPace": "Allure cible",
     "errorRange": "Indiquez de 0,1 à 500\u00a0km et un objectif positif, par exemple 00:50:00, avec au moins une seconde par unité de passage.",
-    "raceSplits": "Passages de la course"
+    "raceSplits": "Passages de la course",
+    "printBand": "Imprimer le bracelet d’allures"
   }
 }

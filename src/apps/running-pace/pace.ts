@@ -26,3 +26,8 @@ export function csvRows(rows: readonly (readonly string[])[], separator = ','): 
     /["\r\n]/.test(value) || value.includes(separator) ? '"' + value.replaceAll('"', '""') + '"' : value;
   return rows.map((row) => row.map(cell).join(separator)).join('\r\n');
 }
+
+/** Compact one-line summary printed at the top of a cut-out wrist split band. */
+export function bandSummary(distance: string, goal: string, per: string, unit: 'km' | 'mi'): string {
+  return `${distance} km · ${goal} · ${per} / ${unit}`;
+}
