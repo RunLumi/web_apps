@@ -1,0 +1,54 @@
+{
+  "name": "Akordu transponēšana",
+  "title": "Transponē akordus uz augšu vai leju pa pustoņiem",
+  "summary": "Pārcel ģitāras un klavieru akordus uz jebkuru tonalitāti dažās sekundēs.",
+  "description": "Transponē akordus virs teksta un ChordPro pierakstu pa pustoņiem, izvēlies diēzus vai bemolus, saglabā atstarpes un saņem kapo ieteikumu.",
+  "keywords": "akordu transponēšana ģitāra pustoņi kapo chordpro tonalitāte",
+  "steps": [
+    "Ielīmē akordu lapu virs teksta vai ChordPro formātā ievades laukā.",
+    "Izmanto pustoņu pogas vai slīdni (−11 līdz +11) un izvēlies auto, diēzus vai bemolus.",
+    "Pārbaudi kapo ieteikumu un unikālos akordus, tad nokopē vai lejupielādē lapu."
+  ],
+  "example": "Transponējot G, D/F#, Em7 un C par +2 pustoņiem uz augšu, iegūst A, E/G#, F#m7 un D. Nobīde par −2 pustoņiem iesaka kapo uz 2. ladas oriģinālajam augstumam.",
+  "faqs": [
+    {
+      "q": "Kā darbojas kapo ieteikums?",
+      "a": "Ja dziesma ir par augstu vai tajā ir sarežģīti barē akordi, nolaid akordus par N pustoņiem un uzliec kapo uz N. ladas. Piemēram, −2 iesaka kapo uz 2. ladas oriģinālajā tonalitātē."
+    },
+    {
+      "q": "Kad izvēlēties diēzus (#) vai bemolus (b)?",
+      "a": "Automātiskais režīms saglabā bemolus, pazeminot vai izmantojot bemola akordus, un diēzus, paaugstinot. Pārslēdz manuāli, ja tonalitāte prasa vienu pierakstu (piem., Bb nevis A#)."
+    },
+    {
+      "q": "Vai dziesmas vārdi un atstarpes tiek saglabātas?",
+      "a": "Jā. Parastās teksta rindas un virsraksti kā [Verse 1] paliek neskarti. Akordu rindas automātiski pielāgo atstarpes, lai akordi paliktu virs pareizajām zilbēm."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Akordu ievade",
+    "clear": "Notīrīt",
+    "loadExample": "Ielādēt piemēru",
+    "placeholder": "Ielīmē akordus virs teksta vai [G]ChordPro [D/F#]šeit…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Pustoņi",
+    "semitonesUnit": "pt",
+    "stepAriaPrefix": "Nobīde",
+    "resetShiftAria": "Atiestatīt uz 0 pustoņiem",
+    "accidentalLabel": "Alterācijas zīmes",
+    "accidentalAuto": "Auto (pēc virziena)",
+    "accidentalSharps": "Diēzi (#)",
+    "accidentalFlats": "Bemoli (b)",
+    "outputHeading": "Transponētie akordi",
+    "shiftSummaryLabel": "Nobīde:",
+    "capoLabel": "Kapo lada",
+    "capoNone": "Kapo nav vajadzīgs",
+    "chordsChangedLabel": "akordi mainīti",
+    "uniqueChordsHeading": "Unikālie akordi",
+    "emptyPrompt": "Ievadi vai ielīmē akordu lapu, lai transponētu.",
+    "errorLimit": "Ievade pārsniedz 200 000 rakstzīmju ierobežojumu."
+  }
+}

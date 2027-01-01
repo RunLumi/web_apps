@@ -1,0 +1,54 @@
+{
+  "name": "Transposer akor",
+  "title": "Transpos akor lagu naik atau turun per semiton",
+  "summary": "Geser lembar akor gitar dan piano ke nada dasar apa pun dalam hitungan detik.",
+  "description": "Transpos akor di atas lirik dan format ChordPro per semiton, pilih kres atau mol, jaga spasi kolom, dan dapatkan saran capo instan.",
+  "keywords": "transposer akor gitar nada dasar semiton capo chordpro kres mol",
+  "steps": [
+    "Tempel lembar akor di atas lirik atau format ChordPro ke kotak input.",
+    "Gunakan tombol semiton atau slider (−11 hingga +11) lalu pilih otomatis, kres (#), atau mol (b).",
+    "Periksa saran capo serta daftar akor unik, lalu salin atau unduh hasilnya."
+  ],
+  "example": "Mentranspos G, D/F#, Em7, dan C naik +2 semiton menghasilkan A, E/G#, F#m7, dan D. Turun −2 semiton menyarankan capo di fret 2 agar nada tetap sama dengan aslinya.",
+  "faqs": [
+    {
+      "q": "Bagaimana cara kerja saran capo?",
+      "a": "Jika lagu terlalu tinggi atau memiliki akor balok sulit, transpos bentuk akor turun N semiton dan pasang capo di fret N. Contohnya −2 menghasilkan saran capo fret 2 pada nada asli."
+    },
+    {
+      "q": "Kapan memilih kres (#) dibanding mol (b)?",
+      "a": "Mode otomatis menjaga ejaan mol untuk akor mol atau pergeseran turun, dan kres saat naik. Ubah manual jika tangga nada tujuan memakai satu ejaan (mis. Bb bukan A#)."
+    },
+    {
+      "q": "Apakah lirik dan jarak kolom tetap terjaga?",
+      "a": "Ya. Baris lirik biasa dan judul bagian seperti [Verse 1] tidak berubah. Baris akor menyesuaikan spasi secara otomatis agar tetap sejajar di atas suku kata yang tepat."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input lembar akor",
+    "clear": "Bersihkan",
+    "loadExample": "Muat contoh",
+    "placeholder": "Tempel akor di atas lirik atau [G]ChordPro [D/F#]di sini…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Semiton",
+    "semitonesUnit": "st",
+    "stepAriaPrefix": "Geser",
+    "resetShiftAria": "Reset ke 0 semiton",
+    "accidentalLabel": "Tanda aksidental",
+    "accidentalAuto": "Otomatis (sesuai arah)",
+    "accidentalSharps": "Kres (#)",
+    "accidentalFlats": "Mol (b)",
+    "outputHeading": "Lembar akor hasil transpos",
+    "shiftSummaryLabel": "Pergeseran:",
+    "capoLabel": "Capo fret",
+    "capoNone": "Tanpa capo",
+    "chordsChangedLabel": "akor ditranspos",
+    "uniqueChordsHeading": "Akor unik",
+    "emptyPrompt": "Masukkan atau tempel lembar akor untuk mentranspos.",
+    "errorLimit": "Input melebihi batas 200.000 karakter."
+  }
+}

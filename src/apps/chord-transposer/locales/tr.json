@@ -1,0 +1,54 @@
+{
+  "name": "Akor transpoze aracı",
+  "title": "Şarkı akorlarını yarım ses yukarı veya aşağı taşı",
+  "summary": "Gitar ve piyano akor sayfalarını saniyeler içinde istediğiniz tona aktarın.",
+  "description": "Söz üstü akorları ve ChordPro işaretlerini yarım ses olarak transpoze edin, diyez veya bemol seçin, hizalamayı koruyun ve anında kapo önerisi alın.",
+  "keywords": "akor transpoze gitar ton değiştirici yarım ses kapo chordpro",
+  "steps": [
+    "Söz üstü akor tablosunu veya ChordPro formatındaki şarkıyı giriş kutusuna yapıştırın.",
+    "Yarım ses düğmelerini ya da kaydırıcıyı (−11 ile +11) kullanın ve otomatik, diyez veya bemol seçin.",
+    "Kapo önerisini ve benzersiz akor listesini kontrol edip sonucu kopyalayın veya indirin."
+  ],
+  "example": "G, D/F#, Em7 ve C akorlarını +2 yarım ses yukarı taşımak A, E/G#, F#m7 ve D üretir. −2 yarım ses aşağı taşımak orijinal tonda çalmak için 2. perde kapo önerir.",
+  "faqs": [
+    {
+      "q": "Kapo önerisi nasıl çalışır?",
+      "a": "Şarkı tiz kalıyorsa veya zor bare akorlar içeriyorsa şekilleri N yarım ses aşağı taşıyıp N. perdeye kapo takın. Örneğin −2, orijinal tonda 2. perde kapo önerir."
+    },
+    {
+      "q": "Diyez (#) ve bemol (b) ne zaman seçilmeli?",
+      "a": "Otomatik mod, bemollü akorlarda veya aşağı taşımada bemolü, yukarı taşımada diyezi korur. Hedef ton tek bir yazım istiyorsa (örn. A# yerine Bb) elle değiştirin."
+    },
+    {
+      "q": "Şarkı sözleri ve sütun boşlukları korunuyor mu?",
+      "a": "Evet. Normal söz satırları ve [Verse 1] gibi bölüm başlıkları değişmez. Akor satırları akor adları uzayıp kısaldığında boşlukları otomatik ayarlayarak doğru heceler üzerinde kalır."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Akor girişi",
+    "clear": "Temizle",
+    "loadExample": "Örnek yükle",
+    "placeholder": "Söz üstü akorları veya [G]ChordPro [D/F#]satırlarını buraya yapıştırın…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Yarım sesler",
+    "semitonesUnit": "y.s.",
+    "stepAriaPrefix": "Kaydır",
+    "resetShiftAria": "0 yarım sese sıfırla",
+    "accidentalLabel": "Değiştirici işaret",
+    "accidentalAuto": "Otomatik (yöne göre)",
+    "accidentalSharps": "Diyez (#)",
+    "accidentalFlats": "Bemol (b)",
+    "outputHeading": "Transpoze edilmiş akorlar",
+    "shiftSummaryLabel": "Kaydırma:",
+    "capoLabel": "Kapo perde",
+    "capoNone": "Kapo gerekmiyor",
+    "chordsChangedLabel": "akor taşındı",
+    "uniqueChordsHeading": "Benzersiz akorlar",
+    "emptyPrompt": "Transpoze etmek için bir akor sayfası yazın veya yapıştırın.",
+    "errorLimit": "Girdi 200.000 karakter sınırını aşıyor."
+  }
+}

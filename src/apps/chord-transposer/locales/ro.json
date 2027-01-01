@@ -1,0 +1,54 @@
+{
+  "name": "Transpunere acorduri",
+  "title": "Transpune acordurile în sus sau în jos pe semitonuri",
+  "summary": "Mută partiturile de acorduri pentru chitară și pian în orice tonalitate.",
+  "description": "Transpune acorduri peste versuri și ChordPro pe semitonuri, alege diezi sau bemoli, păstrează alinierea și primește sugestie de capodastru.",
+  "keywords": "transpunere acorduri chitară semitonuri capodastru chordpro tonalitate",
+  "steps": [
+    "Lipește o foaie de acorduri peste versuri sau în format ChordPro în caseta de intrare.",
+    "Folosește butoanele sau glisorul (−11 la +11) și alege auto, diezi sau bemoli.",
+    "Verifică sugestia de capodastru și lista de acorduri unice, apoi copiază sau descarcă fișierul."
+  ],
+  "example": "Transpunerea acordurilor G, D/F#, Em7 și C cu +2 semitonuri produce A, E/G#, F#m7 și D. Coborârea cu −2 semitonuri sugerează capodastru pe tasta 2 pentru înălțimea originală.",
+  "faqs": [
+    {
+      "q": "Cum funcționează sugestia de capodastru?",
+      "a": "Dacă melodia este prea înaltă sau are acorduri bare dificile, transpune formele cu N semitonuri în jos și pune capodastru pe tasta N. De exemplu, −2 indică capodastru tasta 2 pentru tonul original."
+    },
+    {
+      "q": "Când să aleg diezi (#) și când bemoli (b)?",
+      "a": "Modul Auto păstrează bemolii la coborâre sau acorduri cu bemol și diezii la urcare. Comută manual dacă tonalitatea țintă preferă o scriere anume (ex. Bb în loc de A#)."
+    },
+    {
+      "q": "Se păstrează versurile și spațierea coloanelor?",
+      "a": "Da. Versurile normale și secțiunile ca [Verse 1] rămân neschimbate. Liniile de acorduri ajustează automat spațiile ca acordurile să stea deasupra silabelor potrivite."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Intrare acorduri",
+    "clear": "Șterge",
+    "loadExample": "Încarcă exemplul",
+    "placeholder": "Lipește acorduri peste versuri sau [G]ChordPro [D/F#]aici…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Semitonuri",
+    "semitonesUnit": "st",
+    "stepAriaPrefix": "Mută",
+    "resetShiftAria": "Resetează la 0 semitonuri",
+    "accidentalLabel": "Alterații",
+    "accidentalAuto": "Auto (după direcție)",
+    "accidentalSharps": "Diezi (#)",
+    "accidentalFlats": "Bemoli (b)",
+    "outputHeading": "Acorduri transpuse",
+    "shiftSummaryLabel": "Deplasare:",
+    "capoLabel": "Capodastru tasta",
+    "capoNone": "Nu este necesar capodastru",
+    "chordsChangedLabel": "acorduri transpuse",
+    "uniqueChordsHeading": "Acorduri unice",
+    "emptyPrompt": "Introdu sau lipește o foaie de acorduri pentru transpunere.",
+    "errorLimit": "Intrarea depășește limita de 200.000 de caractere."
+  }
+}

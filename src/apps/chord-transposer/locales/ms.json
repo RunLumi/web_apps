@@ -1,0 +1,54 @@
+{
+  "name": "Penukar nada kord",
+  "title": "Transposisi kord lagu naik atau turun ikut semiton",
+  "summary": "Tukar lembaran kord gitar dan piano kepada mana-mana nada dalam beberapa saat.",
+  "description": "Transposisi kord di atas lirik dan tanda ChordPro mengikut semiton, pilih syap atau flet, kekalkan jarak serta lihat cadangan kapo segera.",
+  "keywords": "transposisi kord gitar semiton kapo chordpro tukar nada syap flet",
+  "steps": [
+    "Tampal lembaran kord di atas lirik atau format ChordPro ke dalam kotak input.",
+    "Gunakan butang semiton atau peluncur (−11 hingga +11) dan pilih auto, syap atau flet.",
+    "Semak cadangan kapo dan senarai kord unik, kemudian salin atau muat turun hasilnya."
+  ],
+  "example": "Transposisi G, D/F#, Em7 dan C naik +2 semiton menghasilkan A, E/G#, F#m7 dan D. Turun −2 semiton mencadangkan kapo di fret 2 bagi mengekalkan nada asal.",
+  "faqs": [
+    {
+      "q": "Bagaimanakah cadangan kapo berfungsi?",
+      "a": "Jika lagu terlalu tinggi atau sukar dimainkan dengan kord palang, turunkan bentuk kord N semiton dan letakkan kapo pada fret N. Contohnya −2 memberi kapo fret 2 pada nada asal."
+    },
+    {
+      "q": "Bilakah perlu memilih syap (#) atau flet (b)?",
+      "a": "Mod auto mengekalkan flet bagi kord flet atau penurunan nada dan syap apabila menaik. Tukar secara manual jika nada sasaran lebih sesuai dengan satu ejaan (cth. Bb berbanding A#)."
+    },
+    {
+      "q": "Adakah lirik dan jajaran lajur dikekalkan?",
+      "a": "Ya. Baris lirik biasa dan tajuk bahagian seperti [Verse 1] kekal tidak berubah. Baris kord melaras ruang secara automatik agar kekal sejajar di atas suku kata yang betul."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input lembaran kord",
+    "clear": "Kosongkan",
+    "loadExample": "Muat contoh",
+    "placeholder": "Tampal kord di atas lirik atau [G]ChordPro [D/F#]di sini…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Semiton",
+    "semitonesUnit": "st",
+    "stepAriaPrefix": "Anjak",
+    "resetShiftAria": "Set semula ke 0 semiton",
+    "accidentalLabel": "Tanda kromatik",
+    "accidentalAuto": "Auto (ikut arah)",
+    "accidentalSharps": "Syap (#)",
+    "accidentalFlats": "Flet (b)",
+    "outputHeading": "Lembaran kord terubah",
+    "shiftSummaryLabel": "Anjakan:",
+    "capoLabel": "Kapo fret",
+    "capoNone": "Kapo tidak diperlukan",
+    "chordsChangedLabel": "kord ditukar",
+    "uniqueChordsHeading": "Kord unik",
+    "emptyPrompt": "Masukkan atau tampal lembaran kord untuk ditransposisi.",
+    "errorLimit": "Input melebihi had 200,000 aksara."
+  }
+}
