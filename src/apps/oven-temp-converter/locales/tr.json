@@ -1,0 +1,54 @@
+{
+  "name": "Fırın ve airfryer dönüştürücü",
+  "title": "Fırın sıcaklığı (°F, °C, Gas Mark) ve airfryer süresi",
+  "summary": "Pişirme sıcaklıklarını °F, °C ve İngiliz Gas Mark arasında çevirin; fanlı fırın ve airfryer süresini ayarlayın.",
+  "description": "Klasik fırın, fanlı fırın, airfryer ve Gas Mark 1/4–10 için −20 °C (−25 °F) ve %20 daha kısa süre kuralıyla sıcaklık ve zaman çevirici.",
+  "keywords": "fırın sıcaklığı dönüştürücü fahrenheit celsius gas mark airfryer süre fanlı pişirme",
+  "steps": [
+    "Tarifteki kaynak cihazı seçin (klasik fırın, fanlı fırın veya airfryer).",
+    "Sıcaklığı girip °F ya da °C seçin veya hazır ayarlardan birine dokunun (325°F–425°F).",
+    "Airfryer hedefini, fanlı karşılığı ve en yakın Gas Mark değerini görmek için süreyi dakika olarak girin (yalnızca sıcaklık için 0)."
+  ],
+  "example": "Klasik fırında 350°F (177°C) ve 30 dakikalık bir tarif, fanlı fırında 163°C (325°F) 30 dakika, airfryerda 163°C (325°F) 24 dakika ve İngiliz Gas Mark 4 değerine karşılık gelir.",
+  "faqs": [
+    {
+      "q": "Klasik fırın tarifi airfryera nasıl uyarlanır?",
+      "a": "Airfryer küçük sepette yoğun sıcak hava dolaştırdığı için daha hızlı pişirir. Sıcaklığı 20 °C (25 °F) düşürün ve süreyi %20 kısaltın (dakikayı 0,80 ile çarpın), ardından yemeği birkaç dakika erken kontrol edin."
+    },
+    {
+      "q": "Klasik fırın ile fanlı fırın arasındaki fark nedir?",
+      "a": "Klasik fırın durgun havada alt-üst ısıtma yapar; fanlı fırın ise fanla ısıyı eşit dağıtır. Fanlı fırına geçerken aynı sürede sıcaklığı 20 °C (25 °F) düşürün ya da sıcaklığı koruyup süreyi yaklaşık %15 kısaltın."
+    },
+    {
+      "q": "İngiliz Gas Mark dereceleri nedir?",
+      "a": "Gas Mark, Birleşik Krallık ve İngiliz Milletler Topluluğu gazlı fırınlarında 1/4 (110°C / 225°F) ile 10 (260°C / 500°F) arasında kullanılan ölçektir. 1'den sonra her tam kademe 25°F (10–20°C) ekler; Gas Mark 4, 180°C (350°F) demektir."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Tarif ayarları",
+    "sourceModeLabel": "Kaynak cihaz",
+    "mode_conventional": "Klasik fırın",
+    "mode_fan": "Fanlı fırın",
+    "mode_airFryer": "Airfryer",
+    "tempLabel": "Sıcaklık",
+    "unitLabel": "Sıcaklık birimi",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Hızlı Fahrenheit seçimleri",
+    "minutesLabel": "Pişirme süresi (dakika)",
+    "minutesHint": "Yalnızca sıcaklık dönüştürecekseniz 0 girin.",
+    "errorTempRange": "Geçerli bir pişirme sıcaklığı girin (100°F–600°F veya 40°C–315°C).",
+    "errorMinutesRange": "0 ile 1.440 dakika arasında bir süre girin.",
+    "airFryerTargetHeading": "Airfryer hedefi",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Fanlı fırın alternatifi: klasik sıcaklığı koruyup süreyi %15 azaltın (× 0,85).",
+    "comparisonHeading": "Tüm fırın karşılıkları",
+    "colSetting": "Ayar",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Süre",
+    "minShort": "dk",
+    "gasMarkTableHeading": "Gas Mark hızlı tablosu",
+    "colGasMark": "Gas Mark"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Cepeškrāsns un airfryer pārveidotājs",
+  "title": "Cepeškrāsns temperatūra (°F, °C, Gas Mark) un airfryer",
+  "summary": "Pārveidojiet cepšanas temperatūru starp °F, °C un britu Gas Mark, pielāgojot laiku konvekcijai un airfryer.",
+  "description": "Pārrēķiniet grādus un minūtes parastai cepeškrāsnij, konvekcijai, airfryer un Gas Mark 1/4–10 (−20 °C / −25 °F un par 20% īsāks laiks).",
+  "keywords": "cepeškrāsns temperatūra pārveidotājs f uz c gas mark airfryer laiks konvekcija",
+  "steps": [
+    "Izvēlieties receptē norādīto ierīci (parasta cepeškrāsns, konvekcijas krāsns vai airfryer).",
+    "Ievadiet temperatūru un izvēlieties °F vai °C, vai nospiediet ātro iestatījumu (325°F–425°F).",
+    "Ievadiet gatavošanas laiku minūtēs (0 tikai temperatūrai), lai redzētu airfryer, konvekcijas un tuvāko Gas Mark vērtību."
+  ],
+  "example": "Recepte parastai cepeškrāsnij 350°F (177°C) uz 30 minūtēm atbilst konvekcijai 163°C (325°F) 30 min, airfryer 163°C (325°F) 24 min un Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Kā pielāgot cepeškrāsns recepti airfryer?",
+      "a": "Airfryer ātri cirkulē karstu gaisu mazā grozā un gatavo ātrāk. Samaziniet temperatūru par 20 °C (25 °F) un laiku par 20% (reiziniet minūtes ar 0,80), tad pārbaudiet ēdienu dažas minūtes agrāk."
+    },
+    {
+      "q": "Ar ko atšķiras parasta cepeškrāsns no konvekcijas?",
+      "a": "Parasta cepeškrāsns silda no augšas un apakšas nekustīgā gaisā, bet konvekcija vienmērīgi izplata siltumu ar ventilatoru. Samaziniet temperatūru par 20 °C (25 °F) tam pašam laikam vai saīsiniet laiku par aptuveni 15%."
+    },
+    {
+      "q": "Kas ir britu Gas Mark temperatūras?",
+      "a": "Gas Mark ir gāzes cepeškrāšņu skala Apvienotajā Karalistē un Sadraudzības valstīs no 1/4 (110°C / 225°F) līdz 10 (260°C / 500°F). No 1. pakāpes katrs solis pievieno 25°F (10–20°C); Gas Mark 4 ir 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Receptes iestatījumi",
+    "sourceModeLabel": "Avota ierīce",
+    "mode_conventional": "Parasta cepeškrāsns",
+    "mode_fan": "Konvekcijas krāsns",
+    "mode_airFryer": "Airfryer",
+    "tempLabel": "Temperatūra",
+    "unitLabel": "Temperatūras mērvienība",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Ātrās °F vērtības",
+    "minutesLabel": "Gatavošanas laiks (minūtes)",
+    "minutesHint": "Ievadiet 0, ja vēlaties pārvērst tikai temperatūru.",
+    "errorTempRange": "Ievadiet derīgu temperatūru (100°F–600°F vai 40°C–315°C).",
+    "errorMinutesRange": "Ievadiet laiku no 0 līdz 1 440 minūtēm.",
+    "airFryerTargetHeading": "Airfryer iestatījums",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Konvekcijas variants: saglabājiet parasto temperatūru un samaziniet laiku par 15% (× 0,85).",
+    "comparisonHeading": "Visi cepeškrāsns ekvivalenti",
+    "colSetting": "Iestatījums",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Laiks",
+    "minShort": "min",
+    "gasMarkTableHeading": "Ātrais Gas Mark ceļvedis",
+    "colGasMark": "Gas Mark"
+  }
+}

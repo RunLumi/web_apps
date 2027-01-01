@@ -1,0 +1,54 @@
+{
+  "name": "Konverter oven & air fryer",
+  "title": "Konversi suhu oven (°F, °C, Gas Mark) & waktu air fryer",
+  "summary": "Ubah suhu memanggang antara °F, °C, dan Gas Mark Inggris lengkap dengan penyesuaian kipas konveksi dan air fryer.",
+  "description": "Konversi suhu dan waktu oven biasa, oven konveksi, air fryer, dan Gas Mark 1/4–10 dengan aturan −20 °C (−25 °F) serta waktu 20% lebih cepat.",
+  "keywords": "konverter suhu oven f ke c gas mark air fryer waktu panggang konveksi kipas",
+  "steps": [
+    "Pilih alat asal pada resep Anda (oven konvensional, oven konveksi/kipas, atau air fryer).",
+    "Masukkan suhu dan pilih °F atau °C, atau ketuk preset cepat (325°F–425°F).",
+    "Isi waktu memasak dalam menit (gunakan 0 untuk konversi suhu saja) guna melihat target air fryer, kipas, dan Gas Mark terdekat."
+  ],
+  "example": "Resep oven konvensional 350°F (177°C) selama 30 menit setara dengan oven konveksi 163°C (325°F) 30 menit, air fryer 163°C (325°F) 24 menit, dan Gas Mark 4 Inggris.",
+  "faqs": [
+    {
+      "q": "Bagaimana cara mengubah resep oven ke air fryer?",
+      "a": "Karena air fryer mengembuskan udara panas pekat di keranjang kecil, masakan matang lebih cepat. Turunkan suhu sebesar 20 °C (25 °F) dan kurangi waktu 20% (kalikan menit dengan 0,80), lalu cek makanan beberapa menit lebih awal."
+    },
+    {
+      "q": "Apa bedanya oven konvensional dan oven konveksi (kipas)?",
+      "a": "Oven konvensional memanaskan dari elemen atas dan bawah dengan udara tenang, sedangkan konveksi memakai kipas agar panas merata. Turunkan suhu 20 °C (25 °F) untuk durasi sama, atau pertahankan suhu dan kurangi waktu sekitar 15%."
+    },
+    {
+      "q": "Apa itu skala suhu Gas Mark Inggris?",
+      "a": "Gas Mark adalah skala oven gas di Inggris dan Persemakmuran dari 1/4 (110°C / 225°F) hingga 10 (260°C / 500°F). Mulai Gas Mark 1, tiap langkah penuh menambah 25°F (10–20°C), dan Gas Mark 4 setara 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Pengaturan resep",
+    "sourceModeLabel": "Alat sumber",
+    "mode_conventional": "Oven konvensional",
+    "mode_fan": "Oven konveksi / kipas",
+    "mode_airFryer": "Air fryer",
+    "tempLabel": "Suhu",
+    "unitLabel": "Satuan suhu",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Preset cepat Fahrenheit",
+    "minutesLabel": "Waktu memasak (menit)",
+    "minutesHint": "Gunakan 0 jika hanya perlu mengonversi suhu.",
+    "errorTempRange": "Masukkan suhu memasak yang valid (100°F–600°F atau 40°C–315°C).",
+    "errorMinutesRange": "Masukkan waktu memasak antara 0 dan 1.440 menit.",
+    "airFryerTargetHeading": "Target air fryer",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternatif konveksi: pertahankan suhu oven biasa dan kurangi waktu 15% (× 0,85).",
+    "comparisonHeading": "Semua padanan oven",
+    "colSetting": "Mode",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Waktu",
+    "minShort": "mnt",
+    "gasMarkTableHeading": "Referensi cepat Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}
