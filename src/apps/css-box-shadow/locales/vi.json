@@ -25,6 +25,12 @@
     "invalidLink": "Liên kết không hợp lệ. Dùng cấu hình mặc định.",
     "color": "Màu",
     "inset": "Bóng trong",
-    "copyCss": "Chép CSS"
+    "copyCss": "Chép CSS",
+    "layers": "Lớp",
+    "addLayer": "Thêm lớp",
+    "moveUp": "Di chuyển lên",
+    "moveDown": "Di chuyển xuống",
+    "removeLayer": "Xóa lớp",
+    "layerLabel": "Lớp"
   }
 }

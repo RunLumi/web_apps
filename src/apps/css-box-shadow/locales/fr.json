@@ -25,6 +25,12 @@
     "invalidLink": "Lien de réglages non valide. Les valeurs par défaut sont affichées.",
     "color": "Couleur",
     "inset": "Inset (ombre intérieure)",
-    "copyCss": "Copier le CSS"
+    "copyCss": "Copier le CSS",
+    "layers": "Calques",
+    "addLayer": "Ajouter un calque",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "removeLayer": "Supprimer le calque",
+    "layerLabel": "Calque"
   }
 }

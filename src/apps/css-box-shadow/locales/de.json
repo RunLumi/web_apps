@@ -25,6 +25,12 @@
     "invalidLink": "Ungültiger Einstellungslink. Die Standardwerte werden angezeigt.",
     "color": "Farbe",
     "inset": "Innen (inset)",
-    "copyCss": "CSS kopieren"
+    "copyCss": "CSS kopieren",
+    "layers": "Ebenen",
+    "addLayer": "Ebene hinzufügen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "removeLayer": "Ebene entfernen",
+    "layerLabel": "Ebene"
   }
 }

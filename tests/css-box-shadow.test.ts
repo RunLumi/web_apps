@@ -1,6 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { css, initial, parseHash, serialize, stateFromHash } from '../src/apps/css-box-shadow/shadow.ts';
+import { readFileSync } from 'node:fs';
+import {
+  css,
+  cssLayers,
+  initial,
+  layersFromHash,
+  MAX_LAYERS,
+  moveLayer,
+  parseHash,
+  parseLayersHash,
+  serialize,
+  serializeLayers,
+  stateFromHash,
+} from '../src/apps/css-box-shadow/shadow.ts';
 
 const link = (
   x: string,
@@ -65,4 +78,70 @@ test('an empty fragment restores the defaults and a malformed link is flagged', 
     invalid: false,
   });
   assert.deepEqual(stateFromHash('0,12,28'), { shadow: initial, invalid: true });
+});
+
+test('multi-layer links round-trip, preserve single-layer compatibility, and reject invalid/oversized lists', () => {
+  const second = { ...initial, y: 4, blur: 8, alpha: 18, inset: true };
+  assert.equal(serializeLayers([initial]), serialize(initial));
+  const encoded = serializeLayers([initial, second]);
+  assert.deepEqual(parseLayersHash(encoded), [initial, second]);
+  assert.equal(
+    cssLayers([initial, second]),
+    '0px 12px 28px -6px rgb(16 42 67 / 24%), inset 0px 4px 8px -6px rgb(16 42 67 / 18%)',
+  );
+  assert.deepEqual(layersFromHash(''), { layers: [initial], invalid: false });
+  assert.deepEqual(layersFromHash(serialize(initial)), { layers: [initial], invalid: false });
+  assert.deepEqual(layersFromHash(encoded), { layers: [initial, second], invalid: false });
+
+  const tooMany = Array(MAX_LAYERS + 1)
+    .fill(serialize(initial))
+    .join(';');
+  assert.equal(parseLayersHash(tooMany), null);
+  assert.equal(parseLayersHash(`${serialize(initial)};bad`), null);
+  assert.equal(parseLayersHash(`${serialize(initial)};`), null);
+  assert.equal(parseLayersHash('x'.repeat(241)), null);
+  assert.deepEqual(layersFromHash(tooMany), { layers: [initial], invalid: true });
+});
+
+test('moveLayer reorders immutably and ignores out-of-range indices', () => {
+  const a = { ...initial, y: 1 };
+  const b = { ...initial, y: 2 };
+  const c = { ...initial, y: 3 };
+  const original = [a, b, c];
+  assert.deepEqual(moveLayer(original, 2, 0), [c, a, b]);
+  assert.deepEqual(moveLayer(original, 0, 2), [b, c, a]);
+  assert.deepEqual(moveLayer(original, -1, 1), original);
+  assert.deepEqual(moveLayer(original, 0, 3), original);
+  assert.deepEqual(moveLayer(original, 1, 1), original);
+  assert.deepEqual(original, [a, b, c]);
+});
+
+test('all 15 css-box-shadow locales provide translated layer UI labels', () => {
+  const dir = new URL('../src/apps/css-box-shadow/locales/', import.meta.url);
+  const en = JSON.parse(readFileSync(new URL('en.json', dir), 'utf8'));
+  const keys = ['layers', 'addLayer', 'moveUp', 'moveDown', 'removeLayer', 'layerLabel'];
+  const ids = [
+    'de',
+    'el',
+    'en',
+    'es-419',
+    'es-es',
+    'fr',
+    'it',
+    'ja',
+    'ko',
+    'nl',
+    'pt-br',
+    'pt-pt',
+    'vi',
+    'zh-hans',
+    'zh-hant',
+  ];
+  for (const id of ids) {
+    const loc = JSON.parse(readFileSync(new URL(`${id}.json`, dir), 'utf8'));
+    for (const key of keys) {
+      assert.ok(typeof loc.ui[key] === 'string' && loc.ui[key].trim().length > 0, `${id}.${key}`);
+      if (id !== 'en') assert.notEqual(loc.ui[key], en.ui[key], `${id}.${key}`);
+    }
+  }
 });

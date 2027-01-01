@@ -233,6 +233,56 @@ test('CSS settings links round-trip and reject untrusted values', async ({ page,
   await page.goto(root + '/css-box-shadow#malformed');
   await expect(page.getByRole('alert')).toBeVisible();
 });
+test('CSS box shadow supports adding, reordering, sharing, and stylesheet-valid multi-layer output', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await open(page, '/css-box-shadow');
+  await page.getByRole('button', { name: 'Add layer' }).click();
+  await page.getByLabel('Inset').check();
+  const before = await page.locator('code.output').innerText();
+  expect(before).toBe(
+    'box-shadow: 0px 12px 28px -6px rgb(16 42 67 / 24%), inset 0px 16px 28px -6px rgb(16 42 67 / 24%);',
+  );
+  // Move layer 2 above layer 1 and verify CSS declaration order reverses and parses cleanly in a real stylesheet.
+  await page.getByRole('button', { name: 'Move up: Layer 2' }).click();
+  const after = await page.locator('code.output').innerText();
+  expect(after).toBe(
+    'box-shadow: inset 0px 16px 28px -6px rgb(16 42 67 / 24%), 0px 12px 28px -6px rgb(16 42 67 / 24%);',
+  );
+  const applied = await page.evaluate((rule) => {
+    const style = document.createElement('style');
+    style.textContent = `#__shadow_probe { ${rule} }`;
+    document.head.append(style);
+    const probe = document.createElement('div');
+    probe.id = '__shadow_probe';
+    document.body.append(probe);
+    const computed = getComputedStyle(probe).boxShadow;
+    probe.remove();
+    style.remove();
+    return computed;
+  }, after);
+  expect(applied).toContain('inset');
+  expect(applied).toContain('16px');
+  expect(applied).toContain('12px');
+  // Share link round-trips both layers in order across navigation.
+  await page.getByRole('button', { name: 'Copy settings link' }).click();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toMatch(/#0,16,28,-6,24,102a43,1;0,12,28,-6,24,102a43,0$/);
+  await page.goto(root);
+  await page.goto(link);
+  await expect(page.locator('code.output')).toHaveText(after);
+  // Removing the selected layer leaves the remaining layer and preserves single-layer export format.
+  await page.getByRole('button', { name: 'Remove layer: Layer 1' }).click();
+  await expect(page.locator('code.output')).toHaveText(
+    'box-shadow: 0px 12px 28px -6px rgb(16 42 67 / 24%);',
+  );
+  // Invalid multi-layer link (too many layers) falls back with alert.
+  const seven = Array(7).fill('0,12,28,-6,24,102a43,0').join(';');
+  await page.goto(root + '/css-box-shadow#' + seven);
+  await expect(page.getByRole('alert')).toBeVisible();
+});
 test('focus timer uses elapsed time and supports pause and break', async ({ page }) => {
   await page.clock.install();
   await open(page, '/focus-timer');

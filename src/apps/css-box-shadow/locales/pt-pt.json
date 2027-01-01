@@ -25,6 +25,12 @@
     "invalidLink": "Ligação de definições inválida. São apresentados os valores predefinidos.",
     "color": "Cor",
     "inset": "Inset (sombra interior)",
-    "copyCss": "Copiar CSS"
+    "copyCss": "Copiar CSS",
+    "layers": "Camadas",
+    "addLayer": "Adicionar camada",
+    "moveUp": "Mover para cima",
+    "moveDown": "Mover para baixo",
+    "removeLayer": "Remover camada",
+    "layerLabel": "Camada"
   }
 }

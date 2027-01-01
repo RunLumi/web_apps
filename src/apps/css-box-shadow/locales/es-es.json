@@ -25,6 +25,12 @@
     "invalidLink": "Enlace de ajustes no válido. Se muestran los valores por defecto.",
     "color": "Color",
     "inset": "Hacia dentro (inset)",
-    "copyCss": "Copiar el CSS"
+    "copyCss": "Copiar el CSS",
+    "layers": "Capas",
+    "addLayer": "Añadir capa",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "removeLayer": "Eliminar capa",
+    "layerLabel": "Capa"
   }
 }

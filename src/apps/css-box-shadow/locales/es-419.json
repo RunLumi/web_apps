@@ -25,6 +25,12 @@
     "invalidLink": "El enlace de configuración no es válido. Se muestran los valores predeterminados.",
     "color": "Color",
     "inset": "Interior (inset)",
-    "copyCss": "Copiar CSS"
+    "copyCss": "Copiar CSS",
+    "layers": "Capas",
+    "addLayer": "Agregar capa",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "removeLayer": "Quitar capa",
+    "layerLabel": "Capa"
   }
 }

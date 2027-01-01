@@ -25,6 +25,12 @@
     "invalidLink": "設定リンクが無効です。初期値を表示しています。",
     "color": "色",
     "inset": "内側（inset）",
-    "copyCss": "CSSをコピー"
+    "copyCss": "CSSをコピー",
+    "layers": "レイヤー",
+    "addLayer": "レイヤーを追加",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "removeLayer": "レイヤーを削除",
+    "layerLabel": "レイヤー"
   }
 }

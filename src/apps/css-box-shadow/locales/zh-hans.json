@@ -25,6 +25,12 @@
     "invalidLink": "设置链接无效，正在显示默认值。",
     "color": "颜色",
     "inset": "内阴影（inset）",
-    "copyCss": "复制 CSS"
+    "copyCss": "复制 CSS",
+    "layers": "图层",
+    "addLayer": "添加图层",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "removeLayer": "移除图层",
+    "layerLabel": "图层"
   }
 }
