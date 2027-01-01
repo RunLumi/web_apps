@@ -1,0 +1,54 @@
+{
+  "name": "Penukar ketuhar & air fryer",
+  "title": "Penukar suhu ketuhar (°F, °C, Gas Mark) & air fryer",
+  "summary": "Tukar suhu pembakaran antara °F, °C dan Gas Mark UK bersama pelarasan masa kipas serta air fryer.",
+  "description": "Tukar suhu dan masa ketuhar biasa, kipas konveksi, air fryer dan Gas Mark 1/4–10 dengan peraturan −20 °C (−25 °F) serta masa 20% lebih cepat.",
+  "keywords": "penukar suhu ketuhar f ke c gas mark air fryer masa membakar konveksi kipas",
+  "steps": [
+    "Pilih perkakas asal daripada resipi anda (ketuhar biasa, ketuhar kipas/konveksi atau air fryer).",
+    "Masukkan suhu dan pilih °F atau °C, atau tekan pratetap pantas (325°F–425°F).",
+    "Masukkan masa memasak dalam minit (guna 0 untuk suhu sahaja) bagi melihat sasaran air fryer, kipas dan Gas Mark terdekat."
+  ],
+  "example": "Resipi ketuhar biasa 350°F (177°C) selama 30 minit bersamaan ketuhar kipas 163°C (325°F) 30 minit, air fryer 163°C (325°F) 24 minit dan Gas Mark 4 UK.",
+  "faqs": [
+    {
+      "q": "Bagaimana menukar resipi ketuhar kepada air fryer?",
+      "a": "Air fryer mengedarkan udara panas pekat dalam bakul kecil lalu memasak lebih pantas. Turunkan suhu sebanyak 20 °C (25 °F) dan kurangkan masa sebanyak 20% (darab minit dengan 0.80), kemudian periksa makanan beberapa minit awal."
+    },
+    {
+      "q": "Apakah perbezaan ketuhar biasa dan ketuhar kipas?",
+      "a": "Ketuhar biasa memanas dari atas dan bawah dengan udara tenang, manakala ketuhar kipas menyebarkan haba sekata. Turunkan suhu 20 °C (25 °F) bagi masa yang sama atau kekalkan suhu dan kurangkan masa kira-kira 15%."
+    },
+    {
+      "q": "Apakah maksud suhu Gas Mark UK?",
+      "a": "Gas Mark ialah skala ketuhar gas di UK dan Komanwel daripada 1/4 (110°C / 225°F) hingga 10 (260°C / 500°F). Dari Gas Mark 1 ke atas, setiap langkah penuh menambah 25°F (10–20°C); Gas Mark 4 bersamaan 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Tetapan resipi",
+    "sourceModeLabel": "Perkakas asal",
+    "mode_conventional": "Ketuhar biasa",
+    "mode_fan": "Ketuhar kipas / konveksi",
+    "mode_airFryer": "Air fryer",
+    "tempLabel": "Suhu",
+    "unitLabel": "Unit suhu",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Pratetap pantas Fahrenheit",
+    "minutesLabel": "Masa memasak (minit)",
+    "minutesHint": "Guna 0 jika anda hanya mahu menukar suhu.",
+    "errorTempRange": "Masukkan suhu memasak yang sah (100°F–600°F atau 40°C–315°C).",
+    "errorMinutesRange": "Masukkan masa memasak antara 0 hingga 1,440 minit.",
+    "airFryerTargetHeading": "Sasaran air fryer",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternatif ketuhar kipas: kekalkan suhu biasa dan kurangkan masa sebanyak 15% (× 0.85).",
+    "comparisonHeading": "Semua padanan ketuhar",
+    "colSetting": "Tetapan",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Masa",
+    "minShort": "min",
+    "gasMarkTableHeading": "Rujukan pantas Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

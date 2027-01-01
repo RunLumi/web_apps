@@ -1,0 +1,54 @@
+{
+  "name": "Oven at air fryer converter",
+  "title": "Converter ng temp ng oven (°F, °C, Gas Mark) at air fryer",
+  "summary": "I-convert ang baking temp sa pagitan ng °F, °C, at UK Gas Mark, kasama ang pagsasaayos sa fan at air fryer.",
+  "description": "Magpalit ng temp at oras para sa karaniwang oven, convection fan, air fryer, at Gas Mark 1/4–10 gamit ang −20°C (−25°F) at 20% mas mabilis na tuntunin.",
+  "keywords": "oven temperature converter f to c gas mark air fryer oras ng luto convection baking",
+  "steps": [
+    "Piliin ang pinagmulang gamit sa recipe (karaniwang oven, convection/fan oven, o air fryer).",
+    "Ilagay ang temperatura at piliin ang °F o °C, o pindutin ang mabilis na preset (325°F–425°F).",
+    "Ilagay ang oras sa minuto (0 kung temperatura lang) upang makita ang air fryer target, fan equivalent, at pinakamalapit na Gas Mark."
+  ],
+  "example": "Ang recipe sa karaniwang oven na 350°F (177°C) sa 30 minuto ay katumbas ng fan oven na 163°C (325°F) sa 30 minuto, air fryer na 163°C (325°F) sa 24 minuto, at UK Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Paano i-convert ang recipe ng oven sa air fryer?",
+      "a": "Mas mabilis magluto ang air fryer dahil umiikot ang mainit na hangin sa maliit na basket. Ibaba ang temperatura nang 20°C (25°F) at bawasan ang oras nang 20% (i-multiply sa 0.80), saka silipin ang pagkain nang ilang minutong mas maaga."
+    },
+    {
+      "q": "Ano ang kaibahan ng karaniwang oven at convection (fan) oven?",
+      "a": "Ang karaniwang oven ay umiinit mula itaas at ibaba sa tahimik na hangin, habang ang fan oven ay nagpapakalat ng init nang pantay. Ibaba nang 20°C (25°F) sa parehong oras, o panatilihin ang init at bawasan ang oras nang mga 15%."
+    },
+    {
+      "q": "Ano ang mga temperatura ng UK Gas Mark?",
+      "a": "Ang Gas Mark ay sukat ng gas oven sa UK at Commonwealth, mula 1/4 (110°C / 225°F) hanggang 10 (260°C / 500°F). Mula Gas Mark 1 pataas, bawat buong hakbang ay nagdaragdag ng 25°F (10–20°C); ang Gas Mark 4 ay 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Mga setting ng recipe",
+    "sourceModeLabel": "Pinagmulang gamit",
+    "mode_conventional": "Karaniwang oven",
+    "mode_fan": "Convection / Fan oven",
+    "mode_airFryer": "Air fryer",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Yunit ng temperatura",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Mabilisang preset sa Fahrenheit",
+    "minutesLabel": "Oras ng pagluto (minuto)",
+    "minutesHint": "Ilagay ang 0 kung temperatura lang ang kailangan.",
+    "errorTempRange": "Maglagay ng wastong temperatura (100°F–600°F o 40°C–315°C).",
+    "errorMinutesRange": "Maglagay ng oras sa pagitan ng 0 at 1,440 minuto.",
+    "airFryerTargetHeading": "Target sa air fryer",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternatibo sa fan oven: panatilihin ang karaniwang temperatura at bawasan ang oras nang 15% (× 0.85).",
+    "comparisonHeading": "Lahat ng katumbas na oven",
+    "colSetting": "Setting",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Oras",
+    "minShort": "min",
+    "gasMarkTableHeading": "Mabilisang gabay sa Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

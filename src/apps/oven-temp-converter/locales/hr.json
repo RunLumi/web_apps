@@ -1,0 +1,54 @@
+{
+  "name": "Pretvarač pećnice i air fryera",
+  "title": "Temperatura pećnice (°F, °C, Gas Mark) i air fryer",
+  "summary": "Pretvorite temperature pečenja između °F, °C i britanskog Gas Marka uz prilagodbu za ventilator i air fryer.",
+  "description": "Pretvorite stupnjeve i minute za običnu pećnicu, ventilator, air fryer i Gas Mark 1/4–10 uz pravilo −20 °C (−25 °F) i 20% kraće vrijeme.",
+  "keywords": "temperatura pećnice pretvarač f u c gas mark air fryer vrijeme pečenja ventilator",
+  "steps": [
+    "Odaberite uređaj iz recepta (klasična pećnica, pećnica s ventilatorom ili air fryer).",
+    "Unesite temperaturu i odaberite °F ili °C, ili pritisnite brzi odabir (325°F–425°F).",
+    "Upišite vrijeme pečenja u minutama (0 samo za temperaturu) kako biste vidjeli postavke za air fryer, ventilator i najbliži Gas Mark."
+  ],
+  "example": "Recept za klasičnu pećnicu na 350°F (177°C) tijekom 30 minuta odgovara ventilatoru na 163°C (325°F) 30 min, air fryeru na 163°C (325°F) 24 min i Gas Marku 4.",
+  "faqs": [
+    {
+      "q": "Kako prilagoditi recept iz pećnice za air fryer?",
+      "a": "Air fryer brzo kruži vrućim zrakom u maloj košari pa peče brže. Snizite temperaturu za 20 °C (25 °F) i skratite vrijeme za 20% (pomnožite minute s 0,80), zatim provjerite hranu nekoliko minuta ranije."
+    },
+    {
+      "q": "Koja je razlika između klasične pećnice i pećnice s ventilatorom?",
+      "a": "Klasična pećnica grije odozgo i odozdo u mirnom zraku, dok ventilator ravnomjerno širi toplinu. Snizite temperaturu za 20 °C (25 °F) za isto vrijeme ili zadržite stupnjeve i skratite vrijeme za oko 15%."
+    },
+    {
+      "q": "Što znače britanske oznake Gas Mark?",
+      "a": "Gas Mark je ljestvica plinskih pećnica u Ujedinjenom Kraljevstvu i Commonwealthu od 1/4 (110°C / 225°F) do 10 (260°C / 500°F). Od broja 1 svaki puni stupanj dodaje 25°F (10–20°C); Gas Mark 4 iznosi 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Postavke recepta",
+    "sourceModeLabel": "Izvorni uređaj",
+    "mode_conventional": "Klasična pećnica",
+    "mode_fan": "Pećnica s ventilatorom",
+    "mode_airFryer": "Air fryer",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Jedinica temperature",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Brzi odabiri u °F",
+    "minutesLabel": "Vrijeme pečenja (minute)",
+    "minutesHint": "Unesite 0 ako trebate samo pretvorbu temperature.",
+    "errorTempRange": "Unesite valjanu temperaturu (100°F–600°F ili 40°C–315°C).",
+    "errorMinutesRange": "Unesite vrijeme između 0 i 1.440 minuta.",
+    "airFryerTargetHeading": "Cilj za air fryer",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternativa za ventilator: zadržite klasičnu temperaturu i skratite vrijeme za 15% (× 0,85).",
+    "comparisonHeading": "Svi ekvivalenti pećnice",
+    "colSetting": "Postavka",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Vrijeme",
+    "minShort": "min",
+    "gasMarkTableHeading": "Brzi pregled Gas Marka",
+    "colGasMark": "Gas Mark"
+  }
+}

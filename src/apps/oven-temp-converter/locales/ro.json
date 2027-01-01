@@ -1,0 +1,54 @@
+{
+  "name": "Convertor cuptor și air fryer",
+  "title": "Temperatură cuptor (°F, °C, Gas Mark) și timp air fryer",
+  "summary": "Convertește temperaturile de coacere între °F, °C și Gas Mark britanic, cu ajustări pentru ventilație și air fryer.",
+  "description": "Transformă temperatura și timpul pentru cuptor clasic, cu ventilație, air fryer și Gas Mark 1/4–10 (−20 °C / −25 °F și timp cu 20% mai scurt).",
+  "keywords": "convertor temperatura cuptor f in c gas mark air fryer timp coacere ventilatie",
+  "steps": [
+    "Selectează aparatul din rețetă (cuptor clasic, cu ventilație sau air fryer).",
+    "Introdu temperatura și alege °F sau °C, ori apasă o presetare rapidă (325°F–425°F).",
+    "Introdu timpul în minute (0 doar pentru temperatură) pentru a vedea air fryer, ventilație și cel mai apropiat Gas Mark."
+  ],
+  "example": "O rețetă pentru cuptor clasic la 350°F (177°C) timp de 30 de minute echivalează cu cuptor ventilat la 163°C (325°F) 30 min, air fryer la 163°C (325°F) 24 min și Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Cum adaptez o rețetă de cuptor pentru air fryer?",
+      "a": "Deoarece friteuza cu aer cald circulă aer fierbinte într-un coș compact, gătește mai repede. Scade temperatura cu 20 °C (25 °F) și redu timpul cu 20% (înmulțește minutele cu 0,80), verificând mâncarea cu câteva minute mai devreme."
+    },
+    {
+      "q": "Care este diferența dintre cuptorul clasic și cel ventilat?",
+      "a": "Cuptorul clasic încălzește sus și jos în aer liniștit, în timp ce ventilația distribuie căldura uniform cu un ventilator. Pentru ventilație, scade 20 °C (25 °F) la același timp sau păstrează gradele și redu timpul cu circa 15%."
+    },
+    {
+      "q": "Ce sunt treptele britanice Gas Mark?",
+      "a": "Gas Mark este scara cuptoarelor pe gaz din Marea Britanie și Commonwealth, de la 1/4 (110°C / 225°F) la 10 (260°C / 500°F). De la Gas Mark 1 în sus, fiecare treaptă adaugă 25°F (10–20°C); Gas Mark 4 înseamnă 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Setările rețetei",
+    "sourceModeLabel": "Aparat sursă",
+    "mode_conventional": "Cuptor clasic",
+    "mode_fan": "Cuptor cu ventilație",
+    "mode_airFryer": "Air fryer",
+    "tempLabel": "Temperatură",
+    "unitLabel": "Unitate de temperatură",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Presetări rapide în Fahrenheit",
+    "minutesLabel": "Timp de gătire (minute)",
+    "minutesHint": "Pune 0 dacă vrei doar conversia temperaturii.",
+    "errorTempRange": "Introdu o temperatură validă (100°F–600°F sau 40°C–315°C).",
+    "errorMinutesRange": "Introdu un timp între 0 și 1.440 de minute.",
+    "airFryerTargetHeading": "Țintă pentru air fryer",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternativă pentru ventilație: păstrează temperatura clasică și redu timpul cu 15% (× 0,85).",
+    "comparisonHeading": "Toate echivalențele de cuptor",
+    "colSetting": "Mod",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Timp",
+    "minShort": "min",
+    "gasMarkTableHeading": "Ghid rapid Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}
