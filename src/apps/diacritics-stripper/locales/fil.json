@@ -1,0 +1,41 @@
+{
+  "name": "Pantanggal ng Diacritics",
+  "title": "Tanggalin ang accents at diacritics, gawing ASCII",
+  "summary": "Alisin ang mga accent sa tekstong Vietnamese, European, Cyrillic, at Greek o gumawa ng malinis na URL slug.",
+  "description": "Alisin ang Unicode diacritics, palitan ang đ at ł, palawakin ang ß at æ, o gawing ASCII at URL slug ang Cyrillic at Greek.",
+  "keywords": "tanggalin accents diacritics unicode normalize ascii url slug vietnamese",
+  "steps": [
+    "I-paste o i-type ang multilinggwal na teksto hanggang 500,000 character.",
+    "Pumili ng mode (Plain, ASCII romanization, o URL slug) at i-toggle ang ligatures, lowercase, o spaces.",
+    "Kopyahin ang nalinis na output o i-download bilang plain text file."
+  ],
+  "example": "Ang paglagay ng \"Đà Nẵng & Straße\" (16 character) sa Plain mode habang pinalalawak ang ligatures ay nagbibigay ng \"Da Nang & Strasse\" (4 na nabagong character, 17 lahat), at sa URL slug mode ay \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Bakit hindi inaalis ng karaniwang Unicode NFD ang đ, ł, o ø?",
+      "a": "Hinihiwalay lang ng Unicode NFD ang combining accent marks mula sa base letters. Ang mga letrang may guhit tulad ng Vietnamese đ, Polish ł, at Nordic ø ay hiwalay na codepoint, kaya tahasang pinapalitan ito ng tool ng d, l, at o."
+    },
+    {
+      "q": "Ano ang pinagkaiba ng Plain, ASCII, at URL slug modes?",
+      "a": "Inaalis ng Plain mode ang accents habang pinananatili ang bantas, simbolo, at non-Latin scripts. Nira-romanize din ng ASCII ang Cyrillic at Greek. Ginagawa ng URL slug na lowercase na salitang pinagdikit ng gitling ang bawat linya."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Tekstong lilinisin",
+    "clear": "Burahin",
+    "loadExample": "I-load ang halimbawa",
+    "placeholder": "I-paste ang multilinggwal na teksto dito…",
+    "modeLabel": "Output mode",
+    "modePlain": "Alisin ang diacritics (panatilihin ang simbolo)",
+    "modeAscii": "ASCII romanization (Latin + Cyrillic/Greek)",
+    "modeSlug": "URL slug (lowercase na may gitling)",
+    "expandLigatures": "Palawakin ang ligatures (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Gawing lowercase",
+    "collapseSpaces": "Bawasan ang sobrang espasyo",
+    "outputHeading": "Nalinis na teksto",
+    "changedChars": "nabago",
+    "characters": "character",
+    "emptyPrompt": "I-paste ang teksto upang alisin ang diacritics.",
+    "errorLimit": "Masyadong mahaba ang teksto (maximum na 500,000 character)."
+  }
+}

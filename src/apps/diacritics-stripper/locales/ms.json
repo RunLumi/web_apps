@@ -1,0 +1,41 @@
+{
+  "name": "Pembuang Diakritik",
+  "title": "Buang aksen dan diakritik, tukar teks ke ASCII",
+  "summary": "Buang aksen daripada teks Vietnam, Eropah, Cyril dan Greek atau bina slug URL yang bersih.",
+  "description": "Buang diakritik Unicode, tukar đ dan ł, kembangkan ligatur ß dan æ atau rumikan Cyril dan Greek kepada ASCII atau slug URL.",
+  "keywords": "buang aksen diakritik unicode normalisasi ascii url slug vietnam",
+  "steps": [
+    "Tampal atau taip teks berbilang bahasa sehingga 500,000 aksara.",
+    "Pilih mod (Biasa, perumian ASCII atau slug URL) dan togol ligatur, huruf kecil atau ruang.",
+    "Salin output yang telah dibersihkan atau muat turun sebagai fail teks biasa."
+  ],
+  "example": "Memasukkan \"Đà Nẵng & Straße\" (16 aksara) dalam mod Biasa dengan ligatur dikembangkan menghasilkan \"Da Nang & Strasse\" (4 aksara ditukar, 17 jumlah), dan dalam mod slug URL menghasilkan \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Mengapakah Unicode NFD piawai tidak membuang đ, ł atau ø?",
+      "a": "Unicode NFD hanya memisahkan tanda aksen gabungan daripada huruf asas. Huruf bergaris seperti đ Vietnam, ł Poland dan ø Nordik ialah titik kod tunggal, jadi alat ini menukarnya terus kepada d, l dan o."
+    },
+    {
+      "q": "Apakah perbezaan antara mod Biasa, ASCII dan slug URL?",
+      "a": "Mod Biasa membuang aksen sambil mengekalkan tanda baca, simbol dan aksara bukan Latin. ASCII turut merumikan Cyril dan Greek. Slug URL menukar setiap baris kepada huruf kecil yang disambung sempang."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Teks untuk dibersihkan",
+    "clear": "Kosongkan",
+    "loadExample": "Muatkan contoh",
+    "placeholder": "Tampal teks berbilang bahasa di sini…",
+    "modeLabel": "Mod output",
+    "modePlain": "Buang diakritik (kekalkan simbol)",
+    "modeAscii": "Perumian ASCII (Latin + Cyril/Greek)",
+    "modeSlug": "Slug URL (huruf kecil dengan sempang)",
+    "expandLigatures": "Kembangkan ligatur (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Tukar kepada huruf kecil",
+    "collapseSpaces": "Rapatkan ruang berlebihan",
+    "outputHeading": "Teks bersih",
+    "changedChars": "ditukar",
+    "characters": "aksara",
+    "emptyPrompt": "Tampal teks untuk membuang tanda diakritik.",
+    "errorLimit": "Teks terlalu panjang (maksimum 500,000 aksara)."
+  }
+}

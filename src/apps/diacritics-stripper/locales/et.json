@@ -1,0 +1,41 @@
+{
+  "name": "Diakriitikute eemaldaja",
+  "title": "Eemalda rõhumärgid ja diakriitikud ASCII-kujule",
+  "summary": "Eemalda rõhumärgid vietnami, euroopa, kirillitsa ja kreeka tekstist või loo puhtad URL-slugid.",
+  "description": "Eemalda Unicode diakriitikud, asenda đ ja ł, laienda ligatuurid ß ja æ või romaniseeri kirillitsa ja kreeka ASCII või URL-slugiks.",
+  "keywords": "eemalda täpitähed diakriitikud rõhumärgid ascii url slug unicode",
+  "steps": [
+    "Kleebi või sisesta kuni 500 000 märgi pikkune mitmekeelne tekst.",
+    "Vali režiim (Lihtne, ASCII-romaniseerimine või URL-slug) ja määra ligatuurid, väiketähed või tühikud.",
+    "Kopeeri puhastatud väljund või laadi see alla tekstifailina."
+  ],
+  "example": "Sisestades \"Đà Nẵng & Straße\" (16 märki) lihtsas režiimis laiendatud ligatuuridega saadakse \"Da Nang & Strasse\" (4 muudetud märki, kokku 17) ja URL-slugi režiimis \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Miks tavaline Unicode NFD ei eemalda tähti đ, ł ega ø?",
+      "a": "Unicode NFD eraldab põhitähtedest ainult kombineerivad rõhumärgid. Läbikriipsutatud tähed nagu vietnami đ, poola ł ja põhjamaade ø on eraldi koodipunktid, mistõttu tööriist asendab need otseselt tähtedega d, l ja o."
+    },
+    {
+      "q": "Mis vahe on Lihtsal, ASCII ja URL-slugi režiimil?",
+      "a": "Lihtne režiim eemaldab rõhumärgid, säilitades kirjavahemärgid, sümbolid ja mitteladina kirjad. ASCII romaniseerib lisaks kirillitsa ja kreeka tähed. URL-slug muudab iga rea sidekriipsudega väiketähtedeks."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Puhastatav tekst",
+    "clear": "Tühjenda",
+    "loadExample": "Laadi näide",
+    "placeholder": "Kleebi mitmekeelne tekst siia…",
+    "modeLabel": "Väljundrežiim",
+    "modePlain": "Eemalda diakriitikud (säilita sümbolid)",
+    "modeAscii": "ASCII-romaniseerimine (ladina + kirillitsa/kreeka)",
+    "modeSlug": "URL-slug (väiketähed sidekriipsudega)",
+    "expandLigatures": "Laienda ligatuurid (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Teisenda väiketähtedeks",
+    "collapseSpaces": "Ühenda liigsed tühikud",
+    "outputHeading": "Puhastatud tekst",
+    "changedChars": "muudetud",
+    "characters": "märki",
+    "emptyPrompt": "Diakriitikute eemaldamiseks kleebi tekst.",
+    "errorLimit": "Tekst on liiga pikk (maksimaalselt 500 000 märki)."
+  }
+}

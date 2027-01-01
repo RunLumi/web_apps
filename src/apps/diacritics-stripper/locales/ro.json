@@ -1,0 +1,41 @@
+{
+  "name": "Eliminator de diacritice",
+  "title": "Elimină diacritice și accente, convertește în ASCII",
+  "summary": "Elimină accentele din texte vietnameze, europene, chirilice și grecești sau creează sluguri URL curate.",
+  "description": "Șterge diacritice Unicode, convertește đ și ł, extinde ligaturi ca ß și æ sau romanizează chirilica și greaca în ASCII ori slug URL.",
+  "keywords": "elimină diacritice fără diacritice conversie ascii url slug unicode",
+  "steps": [
+    "Lipește sau scrie text multilingv de până la 500.000 de caractere.",
+    "Alege modul (Simplu, romanizare ASCII sau slug URL) și reglează ligaturile, minusculele sau spațiile.",
+    "Copiază textul curățat sau descarcă-l ca fișier text simplu."
+  ],
+  "example": "Introducerea \"Đà Nẵng & Straße\" (16 caractere) în modul Simplu cu ligaturile extinse produce \"Da Nang & Strasse\" (4 caractere schimbate, 17 total), iar în modul slug URL produce \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "De ce Unicode NFD standard nu elimină đ, ł sau ø?",
+      "a": "Unicode NFD separă doar semnele diacritice combinabile de literele de bază. Literele tăiate precum đ vietnamez, ł polonez și ø nordic sunt puncte de cod distincte, așa că instrumentul le convertește explicit în d, l și o."
+    },
+    {
+      "q": "Care este diferența dintre modurile Simplu, ASCII și slug URL?",
+      "a": "Modul Simplu elimină accentele păstrând punctuația, simbolurile și alte alfabete. ASCII romanizează și literele chirilice și grecești. Slug URL transformă fiecare linie în litere mici unite cu cratime."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Text de curățat",
+    "clear": "Șterge",
+    "loadExample": "Încarcă exemplul",
+    "placeholder": "Lipește text multilingv aici…",
+    "modeLabel": "Mod de ieșire",
+    "modePlain": "Elimină diacritice (păstrează simboluri)",
+    "modeAscii": "Romanizare ASCII (latin + chirilic/grec)",
+    "modeSlug": "Slug URL (minuscule cu cratime)",
+    "expandLigatures": "Extinde ligaturile (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Convertește în minuscule",
+    "collapseSpaces": "Restrânge spațiile suplimentare",
+    "outputHeading": "Text curățat",
+    "changedChars": "schimbate",
+    "characters": "caractere",
+    "emptyPrompt": "Lipește text pentru a elimina diacriticele.",
+    "errorLimit": "Textul este prea lung (maxim 500.000 de caractere)."
+  }
+}
