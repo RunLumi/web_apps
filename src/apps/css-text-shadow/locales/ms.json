@@ -1,0 +1,45 @@
+{
+  "name": "Bayang Teks CSS & Cahaya Neon",
+  "title": "Penjana CSS text-shadow & Cahaya Neon dengan Pratonton",
+  "summary": "Lapisan bayang teks CSS atau cahaya neon serta salin kod terus.",
+  "description": "Hasilkan kesan CSS text-shadow dan neon berlapis dengan pratonton langsung. Laras ofset, kabur, kelegapan dan warna lalu salin kod CSS.",
+  "keywords": "penjana css text-shadow cahaya neon bayang teks tipografi reka bentuk",
+  "steps": [
+    "Pilih praset (Lembut, Cahaya neon, Retro tegas atau Ekstrusi 3D) atau sunting teks dan warna.",
+    "Tambah sehingga 6 lapisan bayang dan laras ofset mendatar/menegak, jejari kabur, kelegapan serta warna.",
+    "Salin peraturan CSS text-shadow yang dijana atau kongsi tetapan anda melalui pautan."
+  ],
+  "example": "Dua lapisan tanpa ofset—kabur 6 px dalam #ffffff (95% kelegapan) dan 18 px dalam #22d3ee (85%)—menghasilkan: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Bagaimanakah kesan cahaya neon berfungsi dalam CSS text-shadow?",
+      "a": "Cahaya neon menindih beberapa lapisan bayang tanpa ofset (0px mendatar, 0px menegak) dengan jejari kabur yang meningkat—teras terang dikelilingi lingkaran cahaya tepu yang lebih lebar."
+    },
+    {
+      "q": "Berapakah lapisan bayang yang boleh ditambah dan dikongsi?",
+      "a": "Anda boleh menggabungkan sehingga 6 lapisan bebas. Menyalin pautan tetapan mengekod warna teks, latar belakang dan setiap lapisan pada fragmen URL selepas # tanpa menghantar data ke pelayan."
+    }
+  ],
+  "ui": {
+    "presets": "Praset",
+    "presetSoft": "Lembut",
+    "presetNeon": "Cahaya neon",
+    "presetRetro": "Retro tegas",
+    "presetExtrude": "Ekstrusi 3D",
+    "previewText": "Teks pratonton",
+    "defaultPreviewText": "CAHAYA NEON",
+    "textColor": "Warna teks",
+    "bgColor": "Latar belakang",
+    "layers": "Lapisan bayang",
+    "layer": "Lapisan",
+    "addLayer": "Tambah lapisan",
+    "removeLayer": "Buang lapisan",
+    "x": "Ofset mendatar",
+    "y": "Ofset menegak",
+    "blur": "Jejari kabur",
+    "alpha": "Kelegapan",
+    "layerColor": "Warna lapisan",
+    "invalidLink": "Pautan tetapan tidak sah. Memaparkan nilai lalai.",
+    "copyCss": "Salin CSS"
+  }
+}

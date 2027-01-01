@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow i neonski sjaj",
+  "title": "Generator CSS text-shadow i neonskog sjaja s pregledom",
+  "summary": "Složite CSS sjene teksta ili neonski sjaj u slojeve i kopirajte pravilo.",
+  "description": "Izradite višeslojne CSS text-shadow i neonske efekte s pregledom uživo. Prilagodite pomak, zamućenje, prozirnost i boje te kopirajte CSS kod.",
+  "keywords": "css text-shadow neonski sjaj generator sjena teksta tipografija",
+  "steps": [
+    "Odaberite predložak (Meko, Neonski sjaj, Tvrdi retro ili 3D ekstruzija) ili uredite tekst i boje.",
+    "Dodajte do 6 slojeva sjene te podesite vodoravni/okomiti pomak, radijus zamućenja, neprozirnost i boju.",
+    "Kopirajte generirano pravilo text-shadow CSS ili podijelite postavke putem poveznice."
+  ],
+  "example": "Dva sloja bez pomaka—6 px zamućenja u #ffffff (95% neprozirnosti) i 18 px u #22d3ee (85%)—daju: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Kako funkcionira neonski sjaj u CSS text-shadow?",
+      "a": "Neonski sjaj slaže više slojeva sjene bez pomaka (0px vodoravno, 0px okomito) s rastućim radijusom zamućenja—svijetla jezgra okružena širim zasićenim aureolama."
+    },
+    {
+      "q": "Koliko slojeva sjene mogu dodati i podijeliti?",
+      "a": "Možete kombinirati do 6 neovisnih slojeva. Kopiranje poveznice kodira boju teksta, pozadinu i svaki sloj u fragment URL-a nakon # bez slanja podataka na poslužitelj."
+    }
+  ],
+  "ui": {
+    "presets": "Predlošci",
+    "presetSoft": "Meko",
+    "presetNeon": "Neonski sjaj",
+    "presetRetro": "Tvrdi retro",
+    "presetExtrude": "3D ekstruzija",
+    "previewText": "Tekst pregleda",
+    "defaultPreviewText": "NEONSKI SJAJ",
+    "textColor": "Boja teksta",
+    "bgColor": "Pozadina",
+    "layers": "Slojevi sjene",
+    "layer": "Sloj",
+    "addLayer": "Dodaj sloj",
+    "removeLayer": "Ukloni sloj",
+    "x": "Vodoravni pomak",
+    "y": "Okomiti pomak",
+    "blur": "Radijus zamućenja",
+    "alpha": "Neprozirnost",
+    "layerColor": "Boja sloja",
+    "invalidLink": "Neispravna poveznica postavki. Prikazuju se zadane.",
+    "copyCss": "Kopiraj CSS"
+  }
+}
