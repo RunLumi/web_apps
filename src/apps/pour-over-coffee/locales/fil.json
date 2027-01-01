@@ -29,6 +29,7 @@
     "pourTo": "Magbuhos hanggang ",
     "complete": "Kumpleto na ang recipe",
     "bloom": "Basain muna ang giniling",
-    "pourStep": "Pagbuhos "
+    "pourStep": "Pagbuhos ",
+    "invalidLink": "Hindi wastong link ng mga setting. Ipinapakita ang mga default."
   }
 }

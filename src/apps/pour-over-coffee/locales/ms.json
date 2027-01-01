@@ -29,6 +29,7 @@
     "pourTo": "Tuang sehingga ",
     "complete": "Resipi selesai",
     "bloom": "Kembangkan serbuk kopi",
-    "pourStep": "Tuang "
+    "pourStep": "Tuang ",
+    "invalidLink": "Pautan tetapan tidak sah. Memaparkan nilai lalai."
   }
 }

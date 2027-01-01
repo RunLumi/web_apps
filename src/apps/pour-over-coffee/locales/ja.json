@@ -29,6 +29,7 @@
     "pourTo": "目標 ",
     "complete": "レシピ完了",
     "bloom": "粉を蒸らします",
-    "pourStep": "注ぎ "
+    "pourStep": "注ぎ ",
+    "invalidLink": "設定リンクが無効です。初期値を表示しています。"
   }
 }

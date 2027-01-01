@@ -29,6 +29,7 @@
     "pourTo": "목표 무게까지 붓기: ",
     "complete": "레시피 완료",
     "bloom": "커피 뜸 들이기",
-    "pourStep": "붓기 "
+    "pourStep": "붓기 ",
+    "invalidLink": "설정 링크가 올바르지 않습니다. 기본값을 표시합니다."
   }
 }

@@ -29,6 +29,7 @@
     "pourTo": "Verta até ",
     "complete": "Receita concluída",
     "bloom": "Deixe o café florescer",
-    "pourStep": "Passo "
+    "pourStep": "Passo ",
+    "invalidLink": "Ligação de definições inválida. São apresentados os valores predefinidos."
   }
 }

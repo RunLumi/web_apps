@@ -29,6 +29,7 @@
     "pourTo": "Lijte do ",
     "complete": "Recept je dovršen",
     "bloom": "Natopite kavu",
-    "pourStep": "Lijevanje "
+    "pourStep": "Lijevanje ",
+    "invalidLink": "Nevažeća poveznica s postavkama. Prikazuju se zadane vrijednosti."
   }
 }

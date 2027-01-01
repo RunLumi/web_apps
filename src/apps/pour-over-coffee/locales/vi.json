@@ -29,6 +29,7 @@
     "pourTo": "Rót đến ",
     "complete": "Đã pha xong",
     "bloom": "Ủ cà phê",
-    "pourStep": "Lần rót "
+    "pourStep": "Lần rót ",
+    "invalidLink": "Liên kết không hợp lệ. Dùng cấu hình mặc định."
   }
 }

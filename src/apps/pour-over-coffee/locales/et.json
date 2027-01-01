@@ -29,6 +29,7 @@
     "pourTo": "Vala kuni ",
     "complete": "Retsept on valmis",
     "bloom": "Niisuta kohvipulber",
-    "pourStep": "Vala "
+    "pourStep": "Vala ",
+    "invalidLink": "Vigane seadete link. Kuvan vaikeväärtused."
   }
 }

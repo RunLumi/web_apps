@@ -29,6 +29,7 @@
     "pourTo": "Schenk tot ",
     "complete": "Recept voltooid",
     "bloom": "Laat de gemalen koffie opbloeien",
-    "pourStep": "Opgieting "
+    "pourStep": "Opgieting ",
+    "invalidLink": "Ongeldige instellingenlink. De standaardwaarden worden getoond."
   }
 }

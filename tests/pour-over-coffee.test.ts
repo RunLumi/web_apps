@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { recipe } from '../src/apps/pour-over-coffee/recipe.ts';
+import {
+  brewDurationMs,
+  DEFAULT_SETTINGS,
+  parseRecipeHash,
+  recipe,
+  serializeRecipe,
+  stateFromHash,
+} from '../src/apps/pour-over-coffee/recipe.ts';
 import { formatNumber } from '../src/lib/i18n/format.ts';
 
 test('recipe accepts the dose and ratio limits and rejects one step beyond', () => {
@@ -67,4 +74,47 @@ test('the active pour row is announced as the current step, not only highlighted
   // The highlight class only paints the row; aria-current tells assistive technology which pour is current.
   const app = readFileSync(new URL('../src/apps/pour-over-coffee/App.tsx', import.meta.url), 'utf8');
   assert.match(app, /aria-current=\{!clock\.done && i === index \? 'step' : undefined\}/);
+});
+
+test('serializeRecipe and parseRecipeHash round-trip only dose, ratio and timings', () => {
+  const hash = serializeRecipe(16.5, 15.5, [0, 30, 75, 120]);
+  assert.equal(hash, '16.5,15.5,0,30,75,120');
+  assert.deepEqual(parseRecipeHash(hash), {
+    grams: 16.5,
+    ratio: 15.5,
+    starts: [0, 30, 75, 120],
+  });
+  assert.equal(brewDurationMs([0, 30, 75, 120]), 165000);
+  assert.equal(serializeRecipe(4.9, 16, [0, 45, 90, 135]), '');
+  assert.equal(serializeRecipe(20, 16, [5, 45, 90, 135]), '');
+  assert.equal(serializeRecipe(20, 16, [0, 90, 45, 135]), '');
+  assert.equal(serializeRecipe(20, 16, [0, 45, 90, 601]), '');
+});
+
+test('stateFromHash rejects malformed, out-of-range, extra-field and oversized fragments', () => {
+  assert.deepEqual(stateFromHash(''), { settings: DEFAULT_SETTINGS, invalid: false });
+  assert.deepEqual(stateFromHash('15,16,0,45,90,135'), {
+    settings: { grams: 15, ratio: 16, starts: [0, 45, 90, 135] },
+    invalid: false,
+  });
+  for (const bad of [
+    '#20,16,0,45,90,135',
+    '20,16,0,45,90',
+    '20,16,0,45,90,135,extra',
+    '20,16,0,45,90,135&secret=1',
+    '020,16,0,45,90,135',
+    '20.05,16,0,45,90,135',
+    '20,16.2,0,45,90,135',
+    '4.9,16,0,45,90,135',
+    '100.1,16,0,45,90,135',
+    '20,9.5,0,45,90,135',
+    '20,22.5,0,45,90,135',
+    '20,16,5,45,90,135',
+    '20,16,0,90,45,135',
+    '20,16,0,45,45,135',
+    '20,16,0,45,90,601',
+    '20,16,0,45,90,135' + '0'.repeat(80),
+  ]) {
+    assert.deepEqual(stateFromHash(bad), { settings: DEFAULT_SETTINGS, invalid: true }, bad);
+  }
 });
