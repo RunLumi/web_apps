@@ -32,7 +32,7 @@
     "formatLabel": "Format de quantitat",
     "formatAscii": "Fraccions (3/4)",
     "formatUnicode": "Unicode (¾)",
-    "formatDecimal": "Decimals (0.75)",
+    "formatDecimal": "Nombres decimals (0.75)",
     "showApproxGramsLabel": "Mostra grams aprox. per a cups/tbsp/tsp",
     "recipeLabel": "Ingredients de la recepta",
     "recipePlaceholder": "Un ingredient per línia, ex. 1 1/2 cups flour o Cobertura:",
