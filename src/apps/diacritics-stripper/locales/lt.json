@@ -1,0 +1,41 @@
+{
+  "name": "Diakritinių ženklų šalintuvas",
+  "title": "Pašalinkite diakritiką ir paverskite tekstą ASCII",
+  "summary": "Pašalinkite kirčius iš vietnamiečių, Europos, kirilicos ir graikų teksto arba sukurkite švarius URL adresus.",
+  "description": "Pašalinkite Unicode diakritiką, pakeiskite đ ir ł, išskleiskite ß ir æ arba romanizuokite kirilicą ir graikų tekstą į ASCII ar slugą.",
+  "keywords": "pašalinti diakritiką lietuviškos raidės ascii url slug unicode",
+  "steps": [
+    "Įklijuokite arba įveskite daugiakalbį tekstą iki 500 000 simbolių.",
+    "Pasirinkite režimą (Paprastas, ASCII romanizacija arba URL slugas) ir nustatykite ligatūras, mažąsias raides ar tarpus.",
+    "Nukopijuokite išvalytą tekstą arba atsisiųskite jį kaip tekstinį failą."
+  ],
+  "example": "Įvedus \"Đà Nẵng & Straße\" (16 simbolių) paprastame režime su išskleistomis ligatūromis gaunama \"Da Nang & Strasse\" (4 pakeisti simboliai, iš viso 17), o URL slugo režime — \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Kodėl standartinis Unicode NFD nepašalina đ, ł ar ø?",
+      "a": "Unicode NFD nuo pagrindinių raidžių atskiria tik kombinuojamus ženklus. Perbrauktos raidės, tokios kaip vietnamiečių đ, lenkų ł ir šiaurės ø, yra atskiri kodai, todėl įrankis jas aiškiai pakeičia į d, l ir o."
+    },
+    {
+      "q": "Kuo skiriasi Paprastas, ASCII ir URL slugo režimai?",
+      "a": "Paprastas pašalina diakritiką, bet išlaiko skyrybą, simbolius ir ne lotynų raštus. ASCII dar romanizuoja kirilicą ir graikų raides. URL slugas paverčia kiekvieną eilutę mažosiomis raidėmis su brūkšneliais."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Valomas tekstas",
+    "clear": "Išvalyti",
+    "loadExample": "Įkelti pavyzdį",
+    "placeholder": "Įklijuokite daugiakalbį tekstą čia…",
+    "modeLabel": "Išvesties režimas",
+    "modePlain": "Pašalinti diakritiką (palikti simbolius)",
+    "modeAscii": "ASCII romanizacija (lotynų + kirilica/graikų)",
+    "modeSlug": "URL slugas (mažosios raidės su brūkšneliais)",
+    "expandLigatures": "Išskleisti ligatūras (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Paversti mažosiomis raidėmis",
+    "collapseSpaces": "Suglausti perteklinius tarpus",
+    "outputHeading": "Išvalytas tekstas",
+    "changedChars": "pakeista",
+    "characters": "simboliai",
+    "emptyPrompt": "Įklijuokite tekstą diakritiniams ženklams pašalinti.",
+    "errorLimit": "Tekstas per ilgas (daugiausia 500 000 simbolių)."
+  }
+}

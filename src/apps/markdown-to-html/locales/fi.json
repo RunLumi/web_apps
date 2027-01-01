@@ -1,0 +1,45 @@
+{
+  "name": "Markdown puhtaaksi HTML:ksi",
+  "title": "Muunna Markdown puhtaaksi, XSS-turvalliseksi HTML:ksi",
+  "summary": "Esikatsele Markdownia turvallisesti ja vie puhdasta semanttista HTML:ää.",
+  "description": "Kirjoita tai liitä Markdownia nähdäksesi otsikot, tehtävälistat, koodilohkot ja GFM-taulukot ja vie siisti HTML turvallisesti.",
+  "keywords": "markdown html muunnin esikatselu gfm taulukko tehtävälista vienti",
+  "steps": [
+    "Liitä tai kirjoita enintään 500 000 merkkiä Markdownia, kuten otsikoita, listoja, koodilohkoja ja GFM-taulukoita.",
+    "Valitse lisätäänkö otsikoille slug-tunnisteet tai kääritäänkö tulos itsenäiseksi HTML5-asiakirjaksi.",
+    "Tarkastele esikatselua tai HTML-lähdekoodia ja kopioi koodi tai lataa .html-tiedosto."
+  ],
+  "example": "Syöte \"# Release Notes\" ja \"Ship **safe** [docs](https://runlumi.app).\" otsikkotunnisteet päällä tuottaa <h1 id=\"release-notes\">Release Notes</h1> ja <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 otsikko, 5 sanaa).",
+  "faqs": [
+    {
+      "q": "Miten raa'at HTML-tagit ja vaaralliset linkit käsitellään?",
+      "a": "Kaikki HTML-erikoismerkit (&, <, >, lainausmerkit) muutetaan entiteeteiksi, joten <script>, <iframe> tai onerror-attribuutit eivät voi suorittua. Linkeissä ja kuvissa sallitaan vain https://, http://, mailto:, #-ankkurit ja /-alkuiset polut."
+    },
+    {
+      "q": "Mitä Markdown- ja GFM-ominaisuuksia tuetaan?",
+      "a": "Otsikot (#–######) valinnaisilla slug-tunnisteilla, lihavointi, kursivointi, yliviivaus, sisäinen koodi, koodilohkot, lainaukset, listat, GFM-tehtävälistat (- [x] ja - [ ]), taulukot ja vaakaviivat."
+    },
+    {
+      "q": "Lähteekö Markdown-tekstini tästä välilehdestä?",
+      "a": "Ei. Jäsennys, turvallinen AST-esikatselu ja HTML-vienti tapahtuvat paikallisesti selaimessa. Tekstiä ei lähetetä palvelimelle, tallenneta eikä lisätä osoiteriville."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown-lähdekoodi",
+    "clear": "Tyhjennä",
+    "loadExample": "Lataa esimerkki",
+    "placeholder": "# Otsikko\n\nKirjoita **Markdownia** tähän…",
+    "headingIds": "Lisää otsikoihin id-attribuutit",
+    "fullDocument": "Kääri itsenäiseksi HTML5-asiakirjaksi",
+    "outputHeading": "HTML-tuloste",
+    "previewTab": "Esikatselu",
+    "htmlTab": "HTML-lähdekoodi",
+    "headings": "otsikkoa",
+    "words": "sanaa",
+    "bytes": "tavua",
+    "emptyPrompt": "Kirjoita tai liitä Markdownia esikatsellaksesi ja viedäksesi puhdasta HTML:ää.",
+    "errorLimit": "Syöte ylittää 500 000 merkin rajan.",
+    "sample": "# Projektin yhteenveto\n\nKirjoita **siistejä** ja *helppolukuisia* muistiinpanoja [Lumilla](https://runlumi.app).\n\n- [x] Suojaa raaka HTML\n- [ ] Vie itsenäinen `.html`\n\n```ts\nconst safe = true;\n```\n\n| Ominaisuus | Tila |\n| :--- | :---: |\n| Taulukot | Valmis |\n| Linkit | Suodatettu |"
+  }
+}

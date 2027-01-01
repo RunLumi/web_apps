@@ -1,0 +1,45 @@
+{
+  "name": "Markdown till ren HTML",
+  "title": "Konvertera Markdown till ren och XSS-säker HTML",
+  "summary": "Förhandsgranska Markdown säkert och exportera ren semantisk HTML.",
+  "description": "Skriv eller klistra in Markdown för att se rubriker, uppgiftslistor, kodblock och GFM-tabeller och exportera ren HTML med eskapade skript.",
+  "keywords": "markdown html konverterare förhandsgranskning sanering gfm tabell uppgiftslista export",
+  "steps": [
+    "Klistra in eller skriv Markdown upp till 500 000 tecken, inklusive rubriker, listor, kodblock och GFM-tabeller.",
+    "Välj om rubriker ska få slug-ID:n eller om utdata ska kapslas in i ett fristående HTML5-dokument.",
+    "Granska förhandsgranskningen eller HTML-källkoden och kopiera markeringen eller ladda ned en .html-fil."
+  ],
+  "example": "Om du skriver \"# Release Notes\" följt av \"Ship **safe** [docs](https://runlumi.app).\" med rubrik-ID aktiverat får du <h1 id=\"release-notes\">Release Notes</h1> och <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 rubrik, 5 ord).",
+  "faqs": [
+    {
+      "q": "Hur hanteras råa HTML-taggar och osäkra länkar?",
+      "a": "Alla råa HTML-tecken (&, <, >, citattecken) i Markdown-text escapas till entiteter så att <script>, <iframe> eller onerror-attribut inte kan köras. Länkar och bilder tillåter endast https://, http://, mailto:, #-ankare och relativa sökvägar med inledande /."
+    },
+    {
+      "q": "Vilka Markdown- och GFM-funktioner stöds?",
+      "a": "Rubriker (# till ######) med valfria slug-ID:n, fetstil, kursiv, genomstruken, inline-kod, kodblock, citat, numrerade och onumrerade listor, GFM-uppgiftslistor (- [x] och - [ ]), tabeller med kolumnjustering och vågräta linjer."
+    },
+    {
+      "q": "Lämnar min Markdown denna webbläsarflik?",
+      "a": "Nej. Tolkning, säker AST-förhandsgranskning och HTML-export körs lokalt i webbläsaren. Din Markdown skickas aldrig till en server, sparas inte och läggs inte till i sidans adress."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown-källkod",
+    "clear": "Rensa",
+    "loadExample": "Ladda exempel",
+    "placeholder": "# Rubrik\n\nSkriv **Markdown** här…",
+    "headingIds": "Lägg till id-attribut på rubriker",
+    "fullDocument": "Kapsla in i fristående HTML5-dokument",
+    "outputHeading": "HTML-utdata",
+    "previewTab": "Förhandsgranskning",
+    "htmlTab": "HTML-källkod",
+    "headings": "rubriker",
+    "words": "ord",
+    "bytes": "byte",
+    "emptyPrompt": "Skriv eller klistra in Markdown för att förhandsgranska och exportera ren HTML.",
+    "errorLimit": "Inmatningen överskrider gränsen på 500 000 tecken.",
+    "sample": "# Projektöversikt\n\nSkriv **rena** och *läsbara* anteckningar med [Lumi](https://runlumi.app).\n\n- [x] Eskapa rå HTML\n- [ ] Exportera fristående `.html`\n\n```ts\nconst safe = true;\n```\n\n| Funktion | Status |\n| :--- | :---: |\n| Tabeller | Redo |\n| Länkar | Filtrerade |"
+  }
+}
