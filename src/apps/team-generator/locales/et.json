@@ -1,0 +1,33 @@
+{
+  "name": "Juhuslikud tiimid",
+  "title": "Juhuslike tiimide generaator klassidele ja gruppidele",
+  "summary": "Sega nimekiri ja jaga see võrdse suurusega gruppidesse.",
+  "description": "Kleebi nimed ja vali tiimide arv. Sega kohapeal, kontrolli rühmade suurusi ja kopeeri tulemus nimesid salvestamata.",
+  "keywords": "tiimide generaator juhuslikud grupid rühmade jagamine nimede segamine klass õpilased sport",
+  "steps": [
+    "Kirjuta igale reale üks inimene. Lisa sama nimega inimestele eristav märge.",
+    "Vali 2 kuni 50 tiimi, kuid mitte rohkem kui osalejate arv.",
+    "Loo tiimid ja kopeeri tulemus enne selle vahekaardi sulgemist."
+  ],
+  "example": "11 inimese ja 3 tiimiga saab kaks tiimi neli liiget ja üks kolm. Iga inimene esineb täpselt korra.",
+  "faqs": [
+    {
+      "q": "Kas tiimid jagatakse oskuste järgi?",
+      "a": "Segamine tasakaalustab ainult inimeste arvu. See ei arvesta võimeid, rolle ega varasemaid paare. Korduvad nimed loetakse eraldi."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Tiim ",
+    "people": "Inimesed",
+    "clear": "Tühjenda",
+    "tryExample": "Proovi näidet",
+    "onePerLine": "Üks nimi real",
+    "repeatedNotice": "Korduvad nimed loetakse eraldi.",
+    "numberOfTeams": "Tiimide arv",
+    "errorRange": "Kasuta 2–1 000 inimest ja 2–50 tiimi. Igas tiimis peab olema vähemalt üks inimene.",
+    "shuffleAgain": "Sega uuesti",
+    "generateTeams": "Loo tiimid",
+    "teamsHeading": "Tiimid",
+    "emptyNote": "Sisesta nimed või proovi näidet. Vahekaardi sulgemisel ei salvestata midagi."
+  }
+}

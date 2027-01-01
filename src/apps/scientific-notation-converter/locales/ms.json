@@ -1,0 +1,43 @@
+{
+  "name": "Penukar Tatatanda Saintifik & Angka Bererti",
+  "title": "Penukar tatatanda saintifik, E-notation & kejuruteraan",
+  "summary": "Tukar nombor antara perpuluhan, tatatanda saintifik, E-notation dan kejuruteraan dengan kiraan serta pembundaran angka bererti tepat.",
+  "description": "Huraikan perpuluhan, E-notation dan × 10^ dengan tepat, kira angka bererti, bundarkan kepada 1–15 digit dan salin hasilnya.",
+  "keywords": "penukar tatatanda saintifik angka bererti e-notation tatatanda kejuruteraan pembundaran tertib magnitud",
+  "steps": [
+    "Masukkan nombor dalam perpuluhan biasa (0.00450), E-notation (6.022e23) atau format × 10^ (4.5 × 10^-3), atau pilih contoh pantas.",
+    "Secara pilihan aktifkan pembundaran angka bererti dan laraskan peluncur antara 1 hingga 15 digit.",
+    "Baca tatatanda saintifik, E-notation, kejuruteraan, perpuluhan, bilangan angka bererti dan tertib magnitud, lalu salin hasilnya."
+  ],
+  "example": "Menukar 0.00450 mengira 3 angka bererti (sifar awal diabaikan, sifar hujung selepas titik perpuluhan disimpan) dan menghasilkan 4.50 × 10^-3, 4.50e-3 serta tatatanda kejuruteraan 4.50 × 10^-3. Membundarkan 299792458 kepada 3 angka bererti memberi 3.00 × 10^8 (3.00e8, kejuruteraan 300 × 10^6, perpuluhan 300000000).",
+  "faqs": [
+    {
+      "q": "Bagaimanakah sifar dikira sebagai angka bererti?",
+      "a": "Sifar awal sebelum digit bukan sifar pertama (seperti 0.0045) bukan angka bererti. Sifar di antara digit bukan sifar (1005) dan sifar hujung selepas titik perpuluhan (0.00450 atau 120.0) ialah angka bererti. Sifar hujung bagi nombor bulat tanpa titik (1200) tidak dikira melainkan titik ditulis di hujung (1200.)."
+    },
+    {
+      "q": "Apakah perbezaan antara tatatanda saintifik dan kejuruteraan?",
+      "a": "Tatatanda saintifik menormalkan mantisa antara 1 dan 10 (1.234 × 10^5), manakala tatatanda kejuruteraan mengehadkan eksponen kepada gandaan 3 supaya mantisa berada antara 1 dan 1000 (123.4 × 10^3), selaras dengan awalan SI kilo, mega, mili dan mikro."
+    },
+    {
+      "q": "Bagaimanakah pembundaran mengendalikan bawa seperti 9.99 kepada 2 angka bererti?",
+      "a": "Pembundaran menggunakan aritmetik rentetan perpuluhan tepat dengan peraturan separuh-jauh-dari-sifar. Apabila melepasi digit pertama — seperti 9.99 kepada 2 angka bererti — mantisa menjadi 1.0 dan eksponen bertambah 1 kepada 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Nombor atau ungkapan saintifik",
+    "inputPlaceholder": "cth. 0.00450, 6.022e23 atau 4.5 × 10^-3",
+    "presetsLabel": "Contoh pantas",
+    "roundToggle": "Bundarkan kepada angka bererti",
+    "targetSigFigsLabel": "Angka bererti",
+    "resultHeading": "Format yang ditukar",
+    "scientificLabel": "Tatatanda saintifik",
+    "eNotationLabel": "E-notation",
+    "engineeringLabel": "Tatatanda kejuruteraan",
+    "decimalLabel": "Perpuluhan piawai",
+    "sigFigsLabel": "Angka bererti",
+    "orderOfMagnitudeLabel": "Tertib magnitud",
+    "copyENotation": "Salin E-notation",
+    "errorInvalidNumber": "Masukkan nombor sah (perpuluhan, E-notation atau × 10^) dengan eksponen dalam ±300."
+  }
+}

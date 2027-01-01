@@ -1,0 +1,43 @@
+{
+  "name": "Standardkuju ja tüvenumbrite teisendaja",
+  "title": "Standardkuju, E-notatsioon ja insenerikuju teisendaja",
+  "summary": "Teisenda arve kümnend-, standard-, E-notatsiooni ja insenerikuju vahel täpse tüvenumbrite loendamise ja ümardamisega.",
+  "description": "Analüüsi täpselt kümnendarve, E-notatsiooni ja × 10^ avaldisi, loenda tüvenumbrid, ümarda 1–15 kohani ja kopeeri tulemus.",
+  "keywords": "standardkuju teisendaja tüvenumbrid e-notatsioon insenerikuju ümardamine suurusjärk",
+  "steps": [
+    "Sisesta arv tavalises kümnendkujus (0.00450), E-notatsioonis (6.022e23) või × 10^ kujul (4.5 × 10^-3), või vali kiirnäide.",
+    "Soovi korral lülita sisse tüvenumbrite järgi ümardamine ja sea liugur vahemikku 1 kuni 15.",
+    "Loe standardkuju, E-notatsiooni, insenerikuju, kümnendkuju, tüvenumbrite arvu ja suurusjärku ning kopeeri tulemus."
+  ],
+  "example": "Arvus 0.00450 loendatakse 3 tüvenumbrit (eelnulle ei arvestata, kümnendkoha järel olev lõpunull säilib) ja tulemus on 4.50 × 10^-3, 4.50e-3 ning insenerikuju 4.50 × 10^-3. Arv 299792458 ümardatuna 3 tüvenumbrini on 3.00 × 10^8 (3.00e8, insenerikuju 300 × 10^6, kümnendkuju 300000000).",
+  "faqs": [
+    {
+      "q": "Kuidas loetakse nulle tüvenumbriteks?",
+      "a": "Esimese nullist erineva numbri ees olevad nullid (0.0045) ei ole tüvenumbrid. Nullid numbrite vahel (1005) ja kümnendpunkti järel olevad lõpunullid (0.00450 või 120.0) on tüvenumbrid. Punktita täisarvu lõpunullid (1200) ei loe, kui lõpus ei ole punkti (1200.)."
+    },
+    {
+      "q": "Mis vahe on standardkujul ja insenerikujul?",
+      "a": "Standardkuju hoiab mantissi vahemikus 1 kuni 10 (1.234 × 10^5), insenerikuju aga piirab astendaja 3 kordsega nii, et mantiss jääb vahemikku 1 kuni 1000 (123.4 × 10^3), ühtides SI eesliidetega kilo, mega, milli ja mikro."
+    },
+    {
+      "q": "Kuidas käsitleb ümardamine ülekannet nagu 9.99 kahe tüvenumbrini?",
+      "a": "Ümardamine kasutab täpset kümnendstringi aritmeetikat pool-nullist-eemale reegliga. Kui ülekanne ületab esimese numbri — näiteks 9.99 kahe tüvenumbrini — muutub mantiss 1.0-ks ja astendaja kasvab 1 võrra väärtusele 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Arv või teaduslik avaldis",
+    "inputPlaceholder": "nt 0.00450, 6.022e23 või 4.5 × 10^-3",
+    "presetsLabel": "Kiirnäited",
+    "roundToggle": "Ümarda tüvenumbriteni",
+    "targetSigFigsLabel": "Tüvenumbrid",
+    "resultHeading": "Teisendatud vormingud",
+    "scientificLabel": "Standardkuju",
+    "eNotationLabel": "E-notatsioon",
+    "engineeringLabel": "Insenerikuju",
+    "decimalLabel": "Tavaline kümnendkuju",
+    "sigFigsLabel": "Tüvenumbrid",
+    "orderOfMagnitudeLabel": "Suurusjärk",
+    "copyENotation": "Kopeeri E-notatsioon",
+    "errorInvalidNumber": "Sisesta sobiv arv (kümnend-, E-notatsioon või × 10^), mille astendaja jääb ±300 piiresse."
+  }
+}

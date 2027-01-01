@@ -1,0 +1,33 @@
+{
+  "name": "Mga random na koponan",
+  "title": "Random team generator para sa klase at grupo",
+  "summary": "I-shuffle ang listahan ng mga pangalan sa pantay na laki ng grupo.",
+  "description": "I-paste ang listahan at piliin ang dami ng team. I-shuffle nang lokal, suriin ang laki, at kopyahin nang hindi nagse-save.",
+  "keywords": "random team generator hatiin sa grupo shuffle pangalan klase estudyante laro",
+  "steps": [
+    "Ilagay ang isang tao bawat linya. Magdagdag ng palatandaan kung may parehong pangalan.",
+    "Pumili ng 2 hanggang 50 koponan, hindi lalampas sa dami ng kalahok.",
+    "Bumuo ng mga koponan at kopyahin ang resulta bago isara ang tab na ito."
+  ],
+  "example": "Sa 11 tao at 3 koponan, dalawang koponan ang may apat na miyembro at isa ang may tatlo. Bawat tao ay lumalabas nang minsan lang.",
+  "faqs": [
+    {
+      "q": "Binabalanse ba ang mga koponan ayon sa galing?",
+      "a": "Bilang lang ng tao ang binabalanse ng shuffle. Hindi nito tinitingnan ang kakayahan, papel, o dating grupo. Hiwalay na binibilang ang paulit-ulit na pangalan."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Koponan ",
+    "people": "Mga tao",
+    "clear": "Burahin",
+    "tryExample": "Subukan ang halimbawa",
+    "onePerLine": "Isang pangalan bawat linya",
+    "repeatedNotice": "Hiwalay na binibilang ang mga paulit-ulit na pangalan.",
+    "numberOfTeams": "Bilang ng koponan",
+    "errorRange": "Gumamit ng 2–1,000 tao at 2–50 koponan. Kailangan ng kahit isang tao ang bawat koponan.",
+    "shuffleAgain": "I-shuffle muli",
+    "generateTeams": "Bumuo ng koponan",
+    "teamsHeading": "Mga koponan",
+    "emptyNote": "Maglagay ng pangalan o subukan ang halimbawa. Walang sine-save pagkasara ng tab."
+  }
+}

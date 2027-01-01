@@ -1,0 +1,43 @@
+{
+  "name": "Zinātniskā pieraksta un zīmīgo ciparu pārveidotājs",
+  "title": "Zinātniskais pieraksts, E-notācija un inženierpieraksts",
+  "summary": "Pārveidojiet skaitļus starp decimālo, zinātnisko, E-notācijas un inženierpierakstu ar precīzu zīmīgo ciparu skaitīšanu un noapaļošanu.",
+  "description": "Precīzi apstrādājiet decimālskaitļus, E-notāciju un × 10^ izteiksmes, skaitiet zīmīgos ciparus, noapaļojiet līdz 1–15 cipariem un kopējiet.",
+  "keywords": "zinātniskais pieraksts pārveidotājs zīmīgie cipari e-notācija inženierpieraksts noapaļošana kārta",
+  "steps": [
+    "Ievadiet skaitli decimālformā (0.00450), E-notācijā (6.022e23) vai × 10^ formā (4.5 × 10^-3), vai izvēlieties piemēru.",
+    "Pēc izvēles ieslēdziet noapaļošanu līdz zīmīgajiem cipariem un noregulējiet slīdni no 1 līdz 15.",
+    "Apskatiet zinātnisko, E-notācijas, inženierpierakstu, decimālskaitli, zīmīgo ciparu skaitu un kārtu, tad kopējiet rezultātu."
+  ],
+  "example": "Skaitlī 0.00450 ir 3 zīmīgie cipari (sākuma nulles netiek skaitītas, beigu nulle aiz punkta tiek saglabāta), un tas dod 4.50 × 10^-3, 4.50e-3 un inženierpierakstu 4.50 × 10^-3. Noapaļojot 299792458 līdz 3 zīmīgajiem cipariem, iegūst 3.00 × 10^8 (3.00e8, inženierpierakstā 300 × 10^6, decimāli 300000000).",
+  "faqs": [
+    {
+      "q": "Kā nulles tiek skaitītas kā zīmīgie cipari?",
+      "a": "Sākuma nulles pirms pirmā nenulles cipara (0.0045) nav zīmīgas. Nulles starp nenulles cipariem (1005) un beigu nulles aiz decimālpunkta (0.00450 vai 120.0) ir zīmīgas. Vesela skaitļa beigu nulles bez punkta (1200) netiek skaitītas, ja beigās nav punkta (1200.)."
+    },
+    {
+      "q": "Kāda ir atšķirība starp zinātnisko un inženierpierakstu?",
+      "a": "Zinātniskais pieraksts normalizē mantisu starp 1 un 10 (1.234 × 10^5), savukārt inženierpieraksts ierobežo kāpinātāju līdz 3 daudzkārtnim, lai mantisa būtu starp 1 un 1000 (123.4 × 10^3), atbilstot SI priedēkļiem kilo, mega, mili un mikro."
+    },
+    {
+      "q": "Kā noapaļošana apstrādā pārnesi, piemēram, 9.99 līdz 2 zīmīgajiem cipariem?",
+      "a": "Tiek izmantota precīza decimālvirknēm paredzēta aritmētika ar puses noapaļošanu prom no nulles. Kad pārnese pārsniedz pirmo ciparu — kā 9.99 līdz 2 zīmīgajiem cipariem — mantisa kļūst par 1.0 un kāpinātājs palielinās par 1 līdz 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Skaitlis vai zinātniskā izteiksme",
+    "inputPlaceholder": "piem., 0.00450, 6.022e23 vai 4.5 × 10^-3",
+    "presetsLabel": "Ātrie piemēri",
+    "roundToggle": "Noapaļot līdz zīmīgajiem cipariem",
+    "targetSigFigsLabel": "Zīmīgie cipari",
+    "resultHeading": "Pārveidotie formāti",
+    "scientificLabel": "Zinātniskais pieraksts",
+    "eNotationLabel": "E-notācija",
+    "engineeringLabel": "Inženierpieraksts",
+    "decimalLabel": "Parastais decimālskaitlis",
+    "sigFigsLabel": "Zīmīgie cipari",
+    "orderOfMagnitudeLabel": "Lieluma kārta",
+    "copyENotation": "Kopēt E-notāciju",
+    "errorInvalidNumber": "Ievadiet derīgu skaitli (decimālo, E-notāciju vai × 10^) ar kāpinātāju ±300 robežās."
+  }
+}

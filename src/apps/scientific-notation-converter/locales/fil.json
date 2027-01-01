@@ -1,0 +1,43 @@
+{
+  "name": "Scientific Notation & Sig Figs Converter",
+  "title": "Converter ng scientific, E-notation at engineering",
+  "summary": "I-convert ang mga numero sa pagitan ng decimal, scientific, E-notation, at engineering format na may eksaktong bilang ng sig figs.",
+  "description": "I-parse nang eksakto ang decimal, E-notation, at × 10^, bilangin ang sig figs, i-round sa 1–15 digits, at kopyahin ang resulta.",
+  "keywords": "scientific notation converter significant figures sig figs e-notation engineering notation rounding",
+  "steps": [
+    "Maglagay ng anumang numero sa decimal (0.00450), E-notation (6.022e23), o × 10^ format (4.5 × 10^-3), o pumili ng mabilisang halimbawa.",
+    "Opsyonal na i-on ang rounding sa significant figures at itakda ang slider mula 1 hanggang 15.",
+    "Basahin ang scientific, E-notation, engineering, decimal, bilang ng sig figs, at order of magnitude, saka kopyahin ang resulta."
+  ],
+  "example": "Sa 0.00450, may 3 significant figures (hindi binibilang ang naunang zero, kasama ang dulong zero pagkatapos ng decimal) at nagbibigay ng 4.50 × 10^-3, 4.50e-3, at engineering na 4.50 × 10^-3. Ang 299792458 na ni-round sa 3 sig figs ay 3.00 × 10^8 (3.00e8, engineering 300 × 10^6, decimal 300000000).",
+  "faqs": [
+    {
+      "q": "Paano binibilang ang zero sa significant figures?",
+      "a": "Ang naunang zero bago ang unang hindi-zero na digit (0.0045) ay hindi significant. Ang gitnang zero (1005) at dulong zero pagkatapos ng decimal point (0.00450 o 120.0) ay significant. Ang dulong zero sa buong bilang na walang tuldok (1200) ay hindi significant maliban kung may tuldok sa dulo (1200.)."
+    },
+    {
+      "q": "Ano ang pinagkaiba ng scientific at engineering notation?",
+      "a": "Pinananatili ng scientific notation ang mantissa sa pagitan ng 1 at 10 (1.234 × 10^5), habang nililimitahan ng engineering notation ang exponent sa multiple ng 3 kaya nasa 1 hanggang 1000 ang mantissa (123.4 × 10^3) na tugma sa SI prefixes."
+    },
+    {
+      "q": "Paano hinahawakan ng rounding ang carry gaya ng 9.99 sa 2 sig figs?",
+      "a": "Gumagamit ito ng eksaktong decimal string arithmetic na may half-away-from-zero. Kapag lumampas sa unang digit — gaya ng 9.99 sa 2 sig figs — nagiging 1.0 ang mantissa at tumataas ng 1 ang exponent tungo sa 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Numero o siyentipikong ekspresyon",
+    "inputPlaceholder": "hal. 0.00450, 6.022e23, o 4.5 × 10^-3",
+    "presetsLabel": "Mabilisang halimbawa",
+    "roundToggle": "I-round sa significant figures",
+    "targetSigFigsLabel": "Mga significant figure",
+    "resultHeading": "Mga na-convert na format",
+    "scientificLabel": "Siyentipikong notasyon",
+    "eNotationLabel": "E-notasyon",
+    "engineeringLabel": "Engineering na notasyon",
+    "decimalLabel": "Karaniwang decimal",
+    "sigFigsLabel": "Mga significant figure",
+    "orderOfMagnitudeLabel": "Antas ng laki",
+    "copyENotation": "Kopyahin ang E-notation",
+    "errorInvalidNumber": "Maglagay ng wastong numero (decimal, E-notation, o × 10^) na may exponent sa loob ng ±300."
+  }
+}
