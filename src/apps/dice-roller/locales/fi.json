@@ -1,0 +1,52 @@
+{
+  "name": "RPG-monitahokas noppakone",
+  "title": "RPG-noppakone (d4–d100, muuttujat ja historia)",
+  "summary": "Heitä d4–d100-noppia kh/kl-säännöillä, muuttujilla, todennäköisyyksillä ja historialla.",
+  "description": "Heitä roolipelinoppia d4–d100 tai omia lausekkeita kuten 4d6kh3 ja 2d20kh1+5. Näe jokainen noppa, tarkka min, max, keskiarvo ja viimeiset heitot.",
+  "keywords": "noppakone rpg dnd d4 d6 d8 d10 d12 d20 d100 etu haitta 4d6kh3 satunnainen",
+  "steps": [
+    "Napsauta pikanoppaa (d4–d100) kertaluontoista heittoa varten tai valitse esiasetus kuten 4d6kh3 tai 2d20kh1.",
+    "Kirjoita oma noppalauseke muuttujilla tai kh/kl-säännöillä (esim. 2d20kh1+5 tai 1d20+1d4-2) ja paina Heitä noppia.",
+    "Tarkastele summaa, pidettyjä ja hylättyjä noppia, tarkkaa min/max/keskiarvoa, kopioi yhteenveto tai selaa 20 viimeisintä heittoa."
+  ],
+  "example": "4d6kh3 voi antaa [6, 4, 2, 5]: pienin noppa (2) hylätään, jolloin saadaan 6 + 5 + 4 = 15 (min 3, max 18, tarkka keskiarvo 12.245). 2d20kh1+5 tuloksilla [14, 7] pitää 14 ja lisää 5 = 19 (min 6, max 25, keskiarvo 18.825).",
+  "faqs": [
+    {
+      "q": "Miten noppakone takaa reilut ja puolueettomat heitot?",
+      "a": "Kaikki heitot käyttävät selaimen kryptografisesti turvallista Web Crypto APIa (crypto.getRandomValues) hylkäysotannalla, joten jokaisella sivulla 1–N on täysin sama todennäköisyys ilman modulovinoumaa tai palvelinkutsuja."
+    },
+    {
+      "q": "Mitä noppanotaatiota tuetaan?",
+      "a": "Yhdistä enintään 20 termiä + tai − -merkillä: perusnopat kuten 2d6 tai d100, pidä korkein (kh) kuten 4d6kh3 tai 2d20kh1, pidä alin (kl) kuten 2d20kl1 ja kiinteät lisät kuten +5 tai -2. Rajat: 1–100 noppaa per termi ja 2–10 000 sivua."
+    },
+    {
+      "q": "Tallennetaanko tai lähetetäänkö heittohistoriani jonnekin?",
+      "a": "Ei. Enintään 20 viimeisintä heittoa pidetään vain välilehden muistissa ja ne katoavat, kun päivität sivun tai tyhjennät historian. Heittoja ei tallenneta selainmuistiin eikä lähetetä verkkoon."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Pikaheitto",
+    "expressionLabel": "Noppalauseke",
+    "expressionPlaceholder": "esim. 2d20kh1+5",
+    "expressionHint": "Tukee NdS, kh/kl (pidä korkein/alin) ja +/- muuttujia.",
+    "presetsLabel": "Esiasetukset",
+    "rollButton": "Heitä noppia",
+    "clearHistoryButton": "Tyhjennä historia",
+    "resultHeading": "Heiton tulos",
+    "totalLabel": "Summa",
+    "breakdownLabel": "Noppajakauma",
+    "keptDie": "pidetty",
+    "droppedDie": "hylätty",
+    "minLabel": "Min",
+    "maxLabel": "Max",
+    "avgLabel": "Ka.",
+    "historyHeading": "Heittohistoria",
+    "historyExpression": "Lauseke",
+    "historyBreakdown": "Heitot",
+    "historyTotal": "Summa",
+    "historyEmpty": "Ei heittoja vielä. Aloita napsauttamalla Heitä noppia tai pikanoppaa.",
+    "errorInvalid": "Syötä kelvollinen noppanotaatio (1–100 noppaa/termi, 2–10 000 sivua, enint. 20 termiä, kh/kl noppamäärän rajoissa).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, max {max}, ka. {avg}",
+    "readyToRoll": "Paina Heitä noppia nähdäksesi yksittäiset nopat."
+  }
+}

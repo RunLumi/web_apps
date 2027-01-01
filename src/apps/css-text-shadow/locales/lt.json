@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow ir neono švytėjimas",
+  "title": "CSS text-shadow ir neono švytėjimo generatorius",
+  "summary": "Sluoksniuokite CSS teksto šešėlius arba neono švytėjimą ir kopijuokite.",
+  "description": "Kurkite daugiasluoksnius CSS text-shadow ir neono efektus su tiesiogine peržiūra. Reguliuokite poslinkį, suliejimą, nepermatomumą ir spalvas.",
+  "keywords": "css text-shadow neono švytėjimas generatorius teksto šešėlis dizainas",
+  "steps": [
+    "Pasirinkite šabloną (Švelnus, Neono švytėjimas, Aštrus retro arba 3D iškilimas) arba pakeiskite tekstą ir spalvas.",
+    "Pridėkite iki 6 šešėlio sluoksnių ir reguliuokite X/Y poslinkį, suliejimą, nepermatomumą ir spalvą.",
+    "Nukopijuokite sugeneruotą text-shadow CSS taisyklę arba bendrinkite nustatymus nuoroda."
+  ],
+  "example": "Du sluoksniai be poslinkio—6 px suliejimas #ffffff (95%) ir 18 px #22d3ee (85%)—duoda: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Kaip veikia neono švytėjimas su CSS text-shadow?",
+      "a": "Neono švytėjimas sukrauna kelis šešėlio sluoksnius be poslinkio (0px horizontaliai, 0px vertikaliai) su didėjančiu suliejimu—ryškus branduolys ir platesni sotūs halai."
+    },
+    {
+      "q": "Kiek šešėlio sluoksnių galiu pridėti ir bendrinti?",
+      "a": "Galite derinti iki 6 nepriklausomų sluoksnių. Nuoroda užkoduoja teksto spalvą, foną ir kiekvieną sluoksnį URL dalyje po # nesiunčiant duomenų į serverį."
+    }
+  ],
+  "ui": {
+    "presets": "Šablonai",
+    "presetSoft": "Švelnus",
+    "presetNeon": "Neono švytėjimas",
+    "presetRetro": "Aštrus retro",
+    "presetExtrude": "3D iškilimas",
+    "previewText": "Peržiūros tekstas",
+    "defaultPreviewText": "NEONO ŠVIESA",
+    "textColor": "Teksto spalva",
+    "bgColor": "Fonas",
+    "layers": "Šešėlio sluoksniai",
+    "layer": "Sluoksnis",
+    "addLayer": "Pridėti sluoksnį",
+    "removeLayer": "Pašalinti sluoksnį",
+    "x": "Horizontalus poslinkis",
+    "y": "Vertikalus poslinkis",
+    "blur": "Suliejimo spindulys",
+    "alpha": "Nepermatomumas",
+    "layerColor": "Sluoksnio spalva",
+    "invalidLink": "Neteisinga nustatymų nuoroda. Rodomos numatytosios.",
+    "copyCss": "Kopijuoti CSS"
+  }
+}
