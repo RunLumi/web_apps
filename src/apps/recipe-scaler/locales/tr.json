@@ -1,0 +1,54 @@
+{
+  "name": "Tarif porsiyon ölçekleyici",
+  "title": "Tarif porsiyon hesaplayıcı: kesirler ve gramlar",
+  "summary": "Malzeme miktarlarını porsiyon sayısına göre düzgün mutfak kesirleri ve isteğe bağlı gram tahminiyle ölçekleyin.",
+  "description": "Her tarifi yeni porsiyona uyarlayın. Karma ve Unicode kesirleri, aralıkları ve başlıkları okur; bardak ve kaşıklar için gram tahmini verir.",
+  "keywords": "tarif ölçekleyici porsiyon hesaplayıcı tarifi ikiye katlama yarılama kesirler gram",
+  "steps": [
+    "Mevcut ve hedef porsiyon sayısını girin veya hızlı çarpanlardan birine dokunun (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Malzemeleri her satıra bir tane gelecek şekilde yapıştırın; karma kesirler, Unicode, aralıklar ve başlıklar desteklenir.",
+    "Biçimi seçin (3/4, ¾ veya 0.75), yaklaşık gramları açıp kapatın ve .txt tarifini kopyalayın veya indirin."
+  ],
+  "example": "4 porsiyonluk bir tarifi 6 porsiyona (1,5×) çıkarmak 1 1/2 cups unu 2 1/4 cups (~270 g), 2 tbsp şekeri 3 tbsp (~38 g) ve 1 1/4 cups sütü 1 7/8 cups (~450 g) yapar.",
+  "faqs": [
+    {
+      "q": "Mutfak kesirlerine yuvarlama nasıl çalışır?",
+      "a": "Hesaplama 0,333 veya 0,75 gibi ondalıklar ürettiğinde kesir modu bunları standart ölçü adımlarına (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8) yuvarlar. Çok küçük pozitif değerler baharatların sıfırlanmaması için ondalık kalır."
+    },
+    {
+      "q": "Neden gram ile tartmak bardak ölçüsünden daha iyidir?",
+      "a": "Bardak hacmi un veya şekerin sıkıştırılmasına ya da elenmesine göre çok değişir. Gramla tartmak her büyütme veya küçültmede aynı dokuyu verir. Tahminler US cup ağırlıklarına dayanır (120 g un, 200 g şeker, 227 g tereyağı)."
+    },
+    {
+      "q": "Yumurta ve baskın baharatlar nasıl ölçeklenir?",
+      "a": "1 1/2 büyük yumurta gibi kesirlerde bir yumurtayı hafifçe çırpıp yaklaşık yarısını (~25 g) ekleyin. Tarifi ikiye veya üçe katlarken tuz, acı biber, sarımsak ve kabartma tozunu biraz düşük başlatıp tadına bakarak ayarlayın."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porsiyon ve malzemeler",
+    "originalServingsLabel": "İlk porsiyon",
+    "targetServingsLabel": "Hedef porsiyon",
+    "quickMultipliersLabel": "Hızlı çarpanlar",
+    "formatLabel": "Miktar biçimi",
+    "formatAscii": "Kesirler (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Ondalık (0.75)",
+    "showApproxGramsLabel": "cups/tbsp/tsp için yakl. gram göster",
+    "recipeLabel": "Tarif malzemeleri",
+    "recipePlaceholder": "Her satırda bir malzeme, ör. 1 1/2 cups flour veya Krema:",
+    "loadSampleButton": "Örnek yükle",
+    "clearButton": "Temizle",
+    "errorServings": "0,1 ile 1.000 arasında geçerli porsiyon girin.",
+    "outputHeading": "Ölçeklenmiş tarif",
+    "multiplierLabel": "Ölçek katsayısı",
+    "parsedIngredientsLabel": "Ölçeklenen malzeme",
+    "tableHeading": "Malzeme dökümü",
+    "colOriginal": "Orijinal",
+    "colScaled": "Yeni",
+    "colApproxGrams": "Yakl. gram",
+    "colIngredient": "Malzeme",
+    "gramsNote": "Yaklaşık gramlar standart US cup ağırlıklarını kullanır (1 cup = 16 tbsp = 48 tsp): 120 g/cup un, 200 g/cup şeker, 227 g/cup tereyağı. Gerçek ağırlık sıkışma ve neme göre değişir.",
+    "emptyState": "Ölçeklenmiş miktarları hesaplamak için malzemeleri yapıştırın.",
+    "notAvailable": "—"
+  }
+}

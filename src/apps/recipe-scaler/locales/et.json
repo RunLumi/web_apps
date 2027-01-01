@@ -1,0 +1,54 @@
+{
+  "name": "Retsepti portsjonite kalkulaator",
+  "title": "Retsepti ümberarvutus portsjoniteks: murrud ja grammid",
+  "summary": "Kohanda koostisosade koguseid uue portsjonite arvu järgi selgete murdude ja valikuliste grammidega.",
+  "description": "Arvuta iga retsept uutele portsjonitele. Loeb sega- ja Unicode-murde, vahemikke ja pealkirju ning hindab tasse ja lusikaid grammides.",
+  "keywords": "retsepti skaleerija portsjonite kalkulaator kahekordista retsept poolita retsept murrud grammid",
+  "steps": [
+    "Sisesta algne ja soovitud portsjonite arv või klõpsa kiirkordajat (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Kleebi koostisosad ükshaaval ridadele, sh sega- ja Unicode-murrud, vahemikud või pealkirjad.",
+    "Vali vorming (3/4, ¾ või 0.75), lülita sisse ligikaudsed grammid ja kopeeri või laadi alla .txt-fail."
+  ],
+  "example": "Retsepti skaleerimine 4 portsjonilt 6 portsjonile (1,5×) muudab 1 1/2 cups jahu 2 1/4 cups (~270 g), 2 tbsp suhkrut 3 tbsp (~38 g) ja 1 1/4 cups piima 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Kuidas köögimurdudele ümardamine töötab?",
+      "a": "Kui arvutus annab kümnendmurru nagu 0,333 või 0,75, sobitab murdurežiim selle tavaliste mõõduastmetega (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Väga väikesed kogused jäävad kümnendmurdudena, et maitseained ei kaoks."
+    },
+    {
+      "q": "Miks on grammides kaalumine täpsem kui tassides?",
+      "a": "Tassi maht kõigub suuresti sõltuvalt sellest, kuidas jahu või suhkrut kokku surutakse ja sõelutakse. Grammid tagavad iga kord ühesuguse tekstuuri. Hinnangud järgivad US cup kaale (120 g jahu, 200 g suhkur, 227 g või)."
+    },
+    {
+      "q": "Kuidas kohandada mune ja tugevaid maitseaineid?",
+      "a": "Murruliste munade puhul, nagu 1 1/2 suurt muna, klopi üks muna kergelt lahti ja lisa umbes pool (~25 g). Retsepti kahe- või kolmekordistades alusta soola, tšilli, küüslaugu ja küpsetuspulbriga veidi tagasihoidlikumalt."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Portsjonid ja koostisosad",
+    "originalServingsLabel": "Algsed portsjonid",
+    "targetServingsLabel": "Soovitud portsjonid",
+    "quickMultipliersLabel": "Kiirkordajad",
+    "formatLabel": "Koguse vorming",
+    "formatAscii": "Murrud (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Kümnend (0.75)",
+    "showApproxGramsLabel": "Näita ligik. gramme cups/tbsp/tsp jaoks",
+    "recipeLabel": "Retsepti koostisosad",
+    "recipePlaceholder": "Üks koostisosa real, nt 1 1/2 cups flour või Glasuur:",
+    "loadSampleButton": "Laadi näide",
+    "clearButton": "Tühjenda",
+    "errorServings": "Sisesta sobiv portsjonite arv vahemikus 0,1–1 000.",
+    "outputHeading": "Ümberarvutatud retsept",
+    "multiplierLabel": "Skaalategur",
+    "parsedIngredientsLabel": "Arvutatud koostisosad",
+    "tableHeading": "Koostisosade jaotus",
+    "colOriginal": "Algne",
+    "colScaled": "Uus",
+    "colApproxGrams": "Ligik. grammid",
+    "colIngredient": "Koostisosa",
+    "gramsNote": "Ligikaudsed grammid põhinevad US cup standardkaaludel (1 cup = 16 tbsp = 48 tsp): 120 g jahu, 200 g suhkrut ja 227 g võid. Tegelik kaal sõltub tihedusest ja niiskusest.",
+    "emptyState": "Kleebi koostisosad uute koguste arvutamiseks.",
+    "notAvailable": "—"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Recepšu porciju pārrēķinātājs",
+  "title": "Recepšu pārrēķins porcijām: daļskaitļi un grami",
+  "summary": "Pielāgojiet sastāvdaļu daudzumus jaunam porciju skaitam ar skaidrām daļām un aptuveniem gramiem.",
+  "description": "Pārrēķiniet jebkuru recepti jaunām porcijām. Lasa jaukto un Unicode daļu pierakstu, intervālus un virsrakstus ar gramu aprēķinu tasēm un karotēm.",
+  "keywords": "receptes pārrēķins porciju kalkulators dubultot recepti dalīt recepti daļskaitļi grami",
+  "steps": [
+    "Ievadiet sākotnējo un vēlamo porciju skaitu vai pieskarieties ātrajam reizinātājam (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Ielīmējiet sastāvdaļu sarakstu pa vienai rindā, tostarp jauktas un Unicode daļas, intervālus vai virsrakstus.",
+    "Izvēlieties formātu (3/4, ¾ vai 0.75), ieslēdziet aptuvenos gramus un nokopējiet vai lejupielādējiet .txt failu."
+  ],
+  "example": "Pārrēķinot recepti no 4 uz 6 porcijām (1,5×), 1 1/2 cups miltu kļūst par 2 1/4 cups (~270 g), 2 tbsp cukura par 3 tbsp (~38 g) un 1 1/4 cups piena par 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Kā darbojas noapaļošana uz virtuves daļskaitļiem?",
+      "a": "Ja aprēķins dod decimālskaitļus, piemēram, 0,333 vai 0,75, daļu režīms tos pielāgo standarta mērījumiem (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Ļoti mazi daudzumi paliek decimāli, lai garšvielas nekļūtu par nulli."
+    },
+    {
+      "q": "Kāpēc svēršana gramos ir precīzāka par tasēm?",
+      "a": "Tases tilpums ļoti mainās atkarībā no tā, kā milti vai cukurs tiek sablīvēti un sijāti. Grami garantē vienādu tekstūru katrā reizē. Aprēķini balstās uz US cup svariem (120 g miltu, 200 g cukura, 227 g sviesta)."
+    },
+    {
+      "q": "Kā rīkoties ar olām un spēcīgām garšvielām?",
+      "a": "Daļai olas, piemēram, 1 1/2 lielas olas, viegli sakuliet vienu olu un pievienojiet aptuveni pusi (~25 g). Dubultojot vai trīskāršojot recepti, sāciet ar nedaudz mazāku sāls, čili, ķiploku un cepamā pulvera daudzumu."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porcijas un sastāvdaļas",
+    "originalServingsLabel": "Sākotnējās porcijas",
+    "targetServingsLabel": "Mērķa porcijas",
+    "quickMultipliersLabel": "Ātrie reizinātāji",
+    "formatLabel": "Daudzuma formāts",
+    "formatAscii": "Daļas (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Decimāļi (0.75)",
+    "showApproxGramsLabel": "Rādīt apt. gramus cups/tbsp/tsp",
+    "recipeLabel": "Receptes sastāvdaļas",
+    "recipePlaceholder": "Viena sastāvdaļa rindā, piem. 1 1/2 cups flour vai Glazūra:",
+    "loadSampleButton": "Ielādēt paraugu",
+    "clearButton": "Notīrīt",
+    "errorServings": "Ievadiet derīgu porciju skaitu no 0,1 līdz 1 000.",
+    "outputHeading": "Pārrēķinātā recepte",
+    "multiplierLabel": "Mērogs",
+    "parsedIngredientsLabel": "Pārrēķinātas sastāvdaļas",
+    "tableHeading": "Sastāvdaļu sadalījums",
+    "colOriginal": "Sākotnēji",
+    "colScaled": "Jaunais",
+    "colApproxGrams": "Apt. grami",
+    "colIngredient": "Sastāvdaļa",
+    "gramsNote": "Aptuvenie grami balstās uz standarta US cup svaru (1 cup = 16 tbsp = 48 tsp): 120 g miltu, 200 g cukura, 227 g sviesta. Faktiskais svars ir atkarīgs no blīvuma un mitruma.",
+    "emptyState": "Ielīmējiet sastāvdaļas, lai aprēķinātu jaunos daudzumus.",
+    "notAvailable": "—"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Pengubah porsi resep",
+  "title": "Kalkulator skala porsi resep: pecahan & gram",
+  "summary": "Sesuaikan bahan resep antar ukuran porsi dengan pecahan dapur yang rapi dan perkiraan gram opsional.",
+  "description": "Skalakan resep apa pun ke porsi baru. Membaca pecahan campuran, Unicode, rentang, dan judul bagian plus perkiraan gram untuk cangkir dan sendok.",
+  "keywords": "skala resep kalkulator porsi resep gandakan resep bagi dua resep pecahan dapur gram",
+  "steps": [
+    "Masukkan porsi awal dan porsi tujuan, atau ketuk tombol pengali cepat (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Tempel daftar bahan satu per baris, termasuk pecahan campuran, pecahan Unicode, rentang, atau judul bagian.",
+    "Pilih format (3/4, ¾, atau 0.75), aktifkan perkiraan gram, lalu salin atau unduh resep .txt."
+  ],
+  "example": "Mengubah resep 4 porsi menjadi 6 porsi (1,5×) menjadikan 1 1/2 cups tepung 2 1/4 cups (~270 g), 2 tbsp gula 3 tbsp (~38 g), dan 1 1/4 cups susu 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Bagaimana pembulatan pecahan dapur bekerja?",
+      "a": "Saat penskalaan menghasilkan desimal seperti 0,333 atau 0,75, mode pecahan membulatkannya ke ukuran standar (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Jumlah positif yang sangat kecil tetap desimal agar bumbu tidak menjadi nol."
+    },
+    {
+      "q": "Mengapa menimbang dalam gram lebih akurat daripada cangkir?",
+      "a": "Volume cangkir berubah drastis tergantung cara menyendok atau mengayak tepung dan gula. Berat gram memastikan tekstur konsisten tiap kali resep digandakan atau dibagi dua. Perkiraan memakai standar US cup (120 g tepung, 200 g gula, 227 g mentega)."
+    },
+    {
+      "q": "Bagaimana menangani telur dan bumbu yang kuat?",
+      "a": "Untuk pecahan seperti 1 1/2 telur besar, kocok ringan satu telur lalu pakai sekitar setengahnya (~25 g). Saat menggandakan atau melipatgandakan, mulai sedikit di bawah takaran garam, cabai, bawang putih, dan baking powder."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porsi & bahan",
+    "originalServingsLabel": "Porsi awal",
+    "targetServingsLabel": "Porsi tujuan",
+    "quickMultipliersLabel": "Pengali cepat",
+    "formatLabel": "Format takaran",
+    "formatAscii": "Pecahan (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Desimal (0.75)",
+    "showApproxGramsLabel": "Tampilkan perkiraan gram untuk cups/tbsp/tsp",
+    "recipeLabel": "Bahan resep",
+    "recipePlaceholder": "Satu bahan per baris, mis. 1 1/2 cups flour atau Frosting:",
+    "loadSampleButton": "Muat contoh",
+    "clearButton": "Hapus",
+    "errorServings": "Masukkan jumlah porsi yang valid antara 0,1 dan 1.000.",
+    "outputHeading": "Resep terskala",
+    "multiplierLabel": "Faktor skala",
+    "parsedIngredientsLabel": "Bahan dihitung",
+    "tableHeading": "Rincian bahan",
+    "colOriginal": "Asal",
+    "colScaled": "Hasil",
+    "colApproxGrams": "Perkiraan gram",
+    "colIngredient": "Bahan",
+    "gramsNote": "Perkiraan gram memakai standar berat US cup (1 cup = 16 tbsp = 48 tsp), seperti 120 g/cup tepung, 200 g/cup gula, dan 227 g/cup mentega. Berat aktual bergantung pada kepadatan dan kelembapan.",
+    "emptyState": "Tempel bahan resep untuk menghitung takaran baru.",
+    "notAvailable": "—"
+  }
+}
