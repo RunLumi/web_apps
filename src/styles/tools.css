@@ -280,6 +280,68 @@ div.stat > strong {
   max-height: 340px;
   overflow: auto;
 }
+.pace-band-summary {
+  display: none;
+}
+@media print {
+  .pace-band {
+    display: block;
+    box-sizing: border-box;
+    width: 52mm;
+    padding: 2.5mm !important;
+    border: 1pt dashed #475569 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    font-size: 8pt;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+  .pace-band h2 {
+    margin: 0 0 1mm;
+    font-size: 9pt;
+    line-height: 1.2;
+    color: #000;
+  }
+  .pace-band-summary {
+    display: block;
+    margin: 0 0 1.5mm;
+    font-size: 7.5pt;
+    line-height: 1.2;
+    color: #000;
+  }
+  .pace-band-actions {
+    display: none !important;
+  }
+  .pace-band table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.5pt;
+  }
+  .pace-band thead {
+    display: table-header-group;
+  }
+  .pace-band th {
+    padding: 0.7mm 0.8mm;
+    border-bottom: 0.4pt solid #cbd5e1;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.15;
+    font-size: 6.5pt;
+    color: #000;
+  }
+  .pace-band td {
+    padding: 0.65mm 0.8mm;
+    border-bottom: 0.4pt solid #cbd5e1;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    color: #000;
+  }
+  .pace-band tr {
+    break-inside: avoid;
+  }
+}
 table {
   width: 100%;
   border-collapse: collapse;

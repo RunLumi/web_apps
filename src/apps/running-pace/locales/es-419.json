@@ -26,6 +26,7 @@
     "oneMile": "1 milla",
     "targetPace": "Ritmo objetivo",
     "errorRange": "Usar una distancia de 0.1–500 km y una meta positiva como 00:50:00, con al menos un segundo por cada unidad de parcial.",
-    "raceSplits": "Parciales de la carrera"
+    "raceSplits": "Parciales de la carrera",
+    "printBand": "Imprimir pulsera de parciales"
   }
 }

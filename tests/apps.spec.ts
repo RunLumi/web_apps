@@ -335,6 +335,44 @@ test('pace planner exports the last fractional mile', async ({ page }) => {
   const file = await download(page, /Download .csv/);
   expect(file.toString()).toMatch(/,50:00$/);
 });
+test('pace planner prints a compact wrist split band with controls hidden', async ({ page }) => {
+  await open(page, '/running-pace');
+  await page.evaluate(() => {
+    (window as unknown as { __prints: number }).__prints = 0;
+    window.print = () => {
+      (window as unknown as { __prints: number }).__prints += 1;
+    };
+  });
+  await page.getByRole('button', { name: 'Print split band' }).click();
+  expect(await page.evaluate(() => (window as unknown as { __prints: number }).__prints)).toBe(1);
+  await page.getByRole('button', { name: '42.195 km' }).click();
+  await page.getByLabel('Goal (hh:mm:ss)').fill('03:30:00');
+  await expect(page.locator('tbody tr')).toHaveCount(43);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.pace-band-actions')).toBeHidden();
+  await expect(page.locator('.pace-band-summary')).toBeVisible();
+  await expect(page.locator('.pace-band-summary')).toContainText('42.195 km · 03:30:00 · 04:59 / km');
+  const box = await page.locator('.pace-band').boundingBox();
+  const tableBox = await page.locator('.pace-band table').boundingBox();
+  expect(box && box.width >= 180 && box.width <= 215).toBe(true);
+  expect(tableBox && box && tableBox.x + tableBox.width <= box.x + box.width + 1).toBe(true);
+  const tableOverflow = await page
+    .locator('.pace-band .table-scroll')
+    .evaluate((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+  expect(tableOverflow).toBe(false);
+  // German headers ("Abschnittszeit", "Gesamtzeit") and fractional miles must also stay inside the cut border.
+  await page.emulateMedia({ media: 'screen' });
+  await page.getByLabel('Split every').selectOption('mi');
+  await page.emulateMedia({ media: 'print' });
+  const miBandBox = await page.locator('.pace-band').boundingBox();
+  const miTableBox = await page.locator('.pace-band table').boundingBox();
+  expect(miTableBox && miBandBox && miTableBox.x + miTableBox.width <= miBandBox.x + miBandBox.width + 1).toBe(true);
+  await open(page, '/de/running-pace');
+  await page.emulateMedia({ media: 'print' });
+  const deBandBox = await page.locator('.pace-band').boundingBox();
+  const deTableBox = await page.locator('.pace-band table').boundingBox();
+  expect(deTableBox && deBandBox && deTableBox.x + deTableBox.width <= deBandBox.x + deBandBox.width + 1).toBe(true);
+});
 test('diacritics stripper cleans Vietnamese and German text and exports txt', async ({ page }) => {
   await open(page, '/diacritics-stripper');
   await page.getByLabel('Text to clean').fill('Đà Nẵng & Straße');

@@ -26,6 +26,7 @@
     "oneMile": "1 英里",
     "targetPace": "目標配速",
     "errorRange": "距離需在 0.1–500 km 之間，目標時間需大於零（如 00:50:00），且每個分段單位至少為一秒。",
-    "raceSplits": "比賽分段表"
+    "raceSplits": "比賽分段表",
+    "printBand": "列印配速手環"
   }
 }

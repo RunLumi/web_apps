@@ -26,6 +26,7 @@
     "oneMile": "1 milha",
     "targetPace": "Ritmo pretendido",
     "errorRange": "Utilize de 0,1 a 500 km e um objetivo positivo, como 00:50:00, com pelo menos um segundo por unidade de parcial.",
-    "raceSplits": "Parciais da prova"
+    "raceSplits": "Parciais da prova",
+    "printBand": "Imprimir pulseira de ritmo"
   }
 }

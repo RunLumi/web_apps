@@ -26,6 +26,7 @@
     "oneMile": "1 英里",
     "targetPace": "目标配速",
     "errorRange": "距离需在 0.1–500 km 之间，目标时间需大于零（如 00:50:00），且每个分段单位至少为一秒。",
-    "raceSplits": "比赛分段表"
+    "raceSplits": "比赛分段表",
+    "printBand": "打印配速手环"
   }
 }

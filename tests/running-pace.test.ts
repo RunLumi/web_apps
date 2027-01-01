@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { csvRows, pace } from '../src/apps/running-pace/pace.ts';
+import { bandSummary, csvRows, pace } from '../src/apps/running-pace/pace.ts';
+import { readFileSync } from 'node:fs';
 import { formatNumber } from '../src/lib/i18n/format.ts';
 import { time } from '../src/lib/time.ts';
 
@@ -70,4 +71,22 @@ test('a miles plan ends its partial final split exactly on the goal', () => {
   assert.equal(plan.splits[0][0], '1');
   assert.equal(plan.splits[6][0], '6.213712');
   assert.equal(plan.splits[6][2], time(3000));
+});
+
+test('wrist band summary formats distance, goal, pace and unit consistently', () => {
+  assert.equal(bandSummary('10', '00:50:00', '05:00', 'km'), '10 km · 00:50:00 · 05:00 / km');
+  assert.equal(bandSummary('21,0975', '01:45:00', '08:00', 'mi'), '21,0975 km · 01:45:00 · 08:00 / mi');
+});
+
+test('all 15 running-pace locales provide printBand labels', () => {
+  const dir = new URL('../src/apps/running-pace/locales/', import.meta.url);
+  const en = JSON.parse(readFileSync(new URL('en.json', dir), 'utf8'));
+  const ids = [
+    'de', 'el', 'en', 'es-419', 'es-es', 'fr', 'it', 'ja', 'ko', 'nl', 'pt-br', 'pt-pt', 'vi', 'zh-hans', 'zh-hant',
+  ];
+  for (const id of ids) {
+    const loc = JSON.parse(readFileSync(new URL(`${id}.json`, dir), 'utf8'));
+    assert.ok(typeof loc.ui.printBand === 'string' && loc.ui.printBand.trim().length > 0, id);
+    if (id !== 'en') assert.notEqual(loc.ui.printBand, en.ui.printBand, id);
+  }
 });

@@ -26,6 +26,7 @@
     "oneMile": "1 Meile",
     "targetPace": "Zielpace",
     "errorRange": "Bitte 0,1–500 km und eine positive Zielzeit wie 00:50:00 verwenden, mit mindestens einer Sekunde pro Abschnittseinheit.",
-    "raceSplits": "Zwischenzeiten"
+    "raceSplits": "Zwischenzeiten",
+    "printBand": "Tempoband drucken"
   }
 }
