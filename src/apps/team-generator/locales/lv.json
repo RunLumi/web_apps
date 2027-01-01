@@ -1,0 +1,33 @@
+{
+  "name": "Nejaušas komandas",
+  "title": "Nejaušo komandu ģenerators klasēm un grupām",
+  "summary": "Sajauciet vārdu sarakstu un sadaliet to vienāda lieluma grupās.",
+  "description": "Ielīmējiet sarakstu un izvēlieties komandu skaitu. Jauciet lokāli, pārbaudiet izmērus un kopējiet, nesaglabājot vārdus.",
+  "keywords": "komandu ģenerators nejaušas grupas dalīšana komandās vārdu jaukšana klase skolēni sports",
+  "steps": [
+    "Ierakstiet pa vienai personai katrā rindā. Vienādiem vārdiem pievienojiet atšķirīgu pazīmi.",
+    "Izvēlieties no 2 līdz 50 komandām, nepārsniedzot dalībnieku skaitu.",
+    "Izveidojiet komandas un nokopējiet rezultātu pirms cilnes aizvēršanas."
+  ],
+  "example": "Ar 11 cilvēkiem un 3 komandām divās komandās ir četri dalībnieki un vienā — trīs. Katrs dalībnieks parādās vienu reizi.",
+  "faqs": [
+    {
+      "q": "Vai komandas tiek izlīdzinātas pēc prasmēm?",
+      "a": "Jaukšana izlīdzina tikai dalībnieku skaitu. Tā neņem vērā prasmes, lomas vai iepriekšējos pārus. Atkārtoti vārdi skaitās atsevišķi."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Komanda ",
+    "people": "Dalībnieki",
+    "clear": "Notīrīt",
+    "tryExample": "Izmēģināt piemēru",
+    "onePerLine": "Viens vārds rindā",
+    "repeatedNotice": "Atkārtoti vārdi tiek skaitīti atsevišķi.",
+    "numberOfTeams": "Komandu skaits",
+    "errorRange": "Izmantojiet 2–1 000 cilvēku un 2–50 komandu. Katrā komandā jābūt vismaz vienai personai.",
+    "shuffleAgain": "Jaukt vēlreiz",
+    "generateTeams": "Izveidot komandas",
+    "teamsHeading": "Komandas",
+    "emptyNote": "Ievadiet vārdus vai izmēģiniet piemēru. Aizverot cilni, nekas netiek saglabāts."
+  }
+}

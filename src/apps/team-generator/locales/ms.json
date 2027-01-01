@@ -1,0 +1,33 @@
+{
+  "name": "Pasukan rawak",
+  "title": "Penjana pasukan rawak untuk kelas dan kumpulan",
+  "summary": "Kocok senarai nama dan bahagikan kepada kumpulan yang seimbang.",
+  "description": "Tampal senarai peserta dan pilih bilangan pasukan. Kocok secara setempat, semak saiz kumpulan dan salin tanpa menyimpan nama.",
+  "keywords": "penjana pasukan rawak bahagi kumpulan kocok nama cabutan kelas pelajar sukan",
+  "steps": [
+    "Masukkan satu nama setiap baris. Beri label berbeza untuk nama yang sama.",
+    "Pilih antara 2 hingga 50 pasukan, tidak melebihi bilangan peserta.",
+    "Jana pasukan dan salin keputusan sebelum menutup tab ini."
+  ],
+  "example": "Dengan 11 orang dan 3 pasukan, dua pasukan mendapat empat ahli dan satu mendapat tiga. Setiap orang muncul sekali sahaja.",
+  "faqs": [
+    {
+      "q": "Adakah pasukan dipadankan mengikut kemahiran?",
+      "a": "Kocokan hanya mengimbangkan bilangan ahli. Ia tidak mengambil kira keupayaan, peranan atau gandingan lama. Nama berulang dikira berasingan."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Pasukan ",
+    "people": "Peserta",
+    "clear": "Kosongkan",
+    "tryExample": "Cuba contoh",
+    "onePerLine": "Satu nama setiap baris",
+    "repeatedNotice": "Nama berulang dikira secara berasingan.",
+    "numberOfTeams": "Bilangan pasukan",
+    "errorRange": "Gunakan 2–1,000 orang dan 2–50 pasukan. Setiap pasukan perlu sekurang-kurangnya seorang.",
+    "shuffleAgain": "Kocok semula",
+    "generateTeams": "Jana pasukan",
+    "teamsHeading": "Pasukan",
+    "emptyNote": "Masukkan nama atau cuba contoh. Tiada apa disimpan apabila tab ini ditutup."
+  }
+}

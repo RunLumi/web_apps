@@ -1,0 +1,43 @@
+{
+  "name": "Pretvarač znanstvenog zapisa i značajnih znamenki",
+  "title": "Znanstveni zapis, E-notacija i inženjerski zapis",
+  "summary": "Pretvarajte brojeve između decimalnog, znanstvenog, E-notacije i inženjerskog zapisa uz točno brojanje i zaokruživanje značajnih znamenki.",
+  "description": "Točno parsirajte decimale, E-notaciju i izraze × 10^, brojite značajne znamenke, zaokružite na 1–15 znamenki i kopirajte rezultat.",
+  "keywords": "znanstveni zapis pretvarač značajne znamenke e-notacija inženjerski zapis zaokruživanje red veličine",
+  "steps": [
+    "Unesite bilo koji broj kao decimalni (0.00450), E-notaciju (6.022e23) ili × 10^ (4.5 × 10^-3), ili odaberite brzi primjer.",
+    "Po želji uključite zaokruživanje na značajne znamenke i postavite klizač između 1 i 15.",
+    "Očitajte znanstveni, E-notaciju, inženjerski i decimalni zapis, broj značajnih znamenki i red veličine pa kopirajte rezultat."
+  ],
+  "example": "Broj 0.00450 ima 3 značajne znamenke (vodeće nule se zanemaruju, završna nula iza točke ostaje) i daje 4.50 × 10^-3, 4.50e-3 te inženjerski zapis 4.50 × 10^-3. Zaokruživanje 299792458 na 3 značajne znamenke daje 3.00 × 10^8 (3.00e8, inženjerski 300 × 10^6, decimalno 300000000).",
+  "faqs": [
+    {
+      "q": "Kako se nule broje kao značajne znamenke?",
+      "a": "Vodeće nule prije prve nenulte znamenke (0.0045) nisu značajne. Nule između nenultih znamenki (1005) i završne nule nakon decimalne točke (0.00450 ili 120.0) jesu značajne. Završne nule u cijelom broju bez točke (1200) ne broje se ako na kraju nije napisana točka (1200.)."
+    },
+    {
+      "q": "Koja je razlika između znanstvenog i inženjerskog zapisa?",
+      "a": "Znanstveni zapis normalizira mantisu između 1 i 10 (1.234 × 10^5), dok inženjerski ograničava eksponent na višekratnik od 3 tako da mantisa bude između 1 i 1000 (123.4 × 10^3), prateći SI prefikse kilo, mega, mili i mikro."
+    },
+    {
+      "q": "Kako zaokruživanje rješava prijenos kod 9.99 na 2 značajne znamenke?",
+      "a": "Zaokruživanje koristi točnu aritmetiku decimalnih nizova po pravilu polovice dalje od nule. Kada prijenos prijeđe prvu znamenku — kao kod 9.99 na 2 značajne znamenke — mantisa postaje 1.0, a eksponent raste za 1 na 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Broj ili znanstveni izraz",
+    "inputPlaceholder": "npr. 0.00450, 6.022e23 ili 4.5 × 10^-3",
+    "presetsLabel": "Brzi primjeri",
+    "roundToggle": "Zaokruži na značajne znamenke",
+    "targetSigFigsLabel": "Značajne znamenke",
+    "resultHeading": "Pretvoreni formati",
+    "scientificLabel": "Znanstveni zapis",
+    "eNotationLabel": "E-notacija",
+    "engineeringLabel": "Inženjerski zapis",
+    "decimalLabel": "Standardni decimalni",
+    "sigFigsLabel": "Značajne znamenke",
+    "orderOfMagnitudeLabel": "Red veličine",
+    "copyENotation": "Kopiraj E-notaciju",
+    "errorInvalidNumber": "Unesite valjan broj (decimalni, E-notaciju ili × 10^) s eksponentom unutar ±300."
+  }
+}

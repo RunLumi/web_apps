@@ -1,0 +1,33 @@
+{
+  "name": "Echipe aleatorii",
+  "title": "Generator de echipe aleatorii pentru clase și grupuri",
+  "summary": "Amestecă o listă de nume și împarte-o în grupuri de dimensiuni egale.",
+  "description": "Lipește lista și alege numărul de echipe. Amestecă local, verifică mărimile grupurilor și copiază fără să salvezi numele.",
+  "keywords": "generator echipe aleatorii împărțire grupuri amestecare nume tragere la sorți clasă elevi sport",
+  "steps": [
+    "Scrie câte o persoană pe linie. Folosește etichete distincte pentru numele identice.",
+    "Alege între 2 și 50 de echipe, cel mult numărul participanților.",
+    "Generează echipele și copiază rezultatul înainte de a închide fila."
+  ],
+  "example": "Cu 11 persoane și 3 echipe, două echipe primesc patru membri și una primește trei. Fiecare persoană apare o singură dată.",
+  "faqs": [
+    {
+      "q": "Sunt echipele echilibrate după nivelul de pregătire?",
+      "a": "Amestecarea echilibrează doar numărul de persoane. Ignoră abilitățile, rolurile și asocierile anterioare. Numele repetate se numără separat."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Echipa ",
+    "people": "Persoane",
+    "clear": "Șterge",
+    "tryExample": "Încearcă exemplul",
+    "onePerLine": "Un nume pe linie",
+    "repeatedNotice": "Numele repetate se numără separat.",
+    "numberOfTeams": "Număr de echipe",
+    "errorRange": "Folosește 2–1.000 de persoane și 2–50 de echipe. Fiecare echipă are nevoie de cel puțin o persoană.",
+    "shuffleAgain": "Amestecă din nou",
+    "generateTeams": "Generează echipe",
+    "teamsHeading": "Echipe",
+    "emptyNote": "Introdu nume sau încearcă exemplul. Nimic nu se salvează când închizi această filă."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Convertor notație științifică și cifre semnificative",
+  "title": "Convertor notație științifică, E-notation și inginerească",
+  "summary": "Convertește numere între format zecimal, științific, E-notation și inginereasc cu numărare și rotunjire exactă a cifrelor semnificative.",
+  "description": "Analizează exact zecimale, E-notation și expresii × 10^, numără cifrele semnificative, rotunjește la 1–15 cifre și copiază rezultatul.",
+  "keywords": "notație științifică convertor cifre semnificative e-notation notație inginerească rotunjire ordin de mărime",
+  "steps": [
+    "Introdu orice număr în format zecimal (0.00450), E-notation (6.022e23) sau × 10^ (4.5 × 10^-3), ori alege un exemplu rapid.",
+    "Opțional activează rotunjirea la cifre semnificative și mută cursorul între 1 și 15.",
+    "Citește notația științifică, E-notation, inginerească, zecimală, cifrele semnificative și ordinul de mărime, apoi copiază rezultatul."
+  ],
+  "example": "Numărul 0.00450 are 3 cifre semnificative (zerourile inițiale se ignoră, zeroul final după punct se păstrează) și oferă 4.50 × 10^-3, 4.50e-3 și notația inginerească 4.50 × 10^-3. Rotunjirea 299792458 la 3 cifre semnificative dă 3.00 × 10^8 (3.00e8, inginereasc 300 × 10^6, zecimal 300000000).",
+  "faqs": [
+    {
+      "q": "Cum sunt numărate zerourile ca cifre semnificative?",
+      "a": "Zerourile inițiale înainte de prima cifră nenulă (0.0045) nu sunt semnificative. Zerourile dintre cifre nenule (1005) și cele finale după punctul zecimal (0.00450 sau 120.0) sunt semnificative. Zerourile finale dintr-un întreg fără punct (1200) nu sunt semnificative fără punct final (1200.)."
+    },
+    {
+      "q": "Care este diferența dintre notația științifică și cea inginerească?",
+      "a": "Notația științifică normalizează mantisa între 1 și 10 (1.234 × 10^5), în timp ce notația inginerească restricționează exponentul la un multiplu de 3 pentru ca mantisa să fie între 1 și 1000 (123.4 × 10^3), potrivindu-se prefixelor SI kilo, mega, mili și micro."
+    },
+    {
+      "q": "Cum gestionează rotunjirea transportul, ca 9.99 la 2 cifre semnificative?",
+      "a": "Rotunjirea folosește aritmetică exactă pe șiruri zecimale cu regula jumătate-departe-de-zero. Când trece peste prima cifră — precum 9.99 la 2 cifre semnificative — mantisa devine 1.0, iar exponentul crește cu 1 la 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Număr sau expresie științifică",
+    "inputPlaceholder": "ex. 0.00450, 6.022e23 sau 4.5 × 10^-3",
+    "presetsLabel": "Exemple rapide",
+    "roundToggle": "Rotunjește la cifre semnificative",
+    "targetSigFigsLabel": "Cifre semnificative",
+    "resultHeading": "Formate convertite",
+    "scientificLabel": "Notație științifică",
+    "eNotationLabel": "E-notation",
+    "engineeringLabel": "Notație inginerească",
+    "decimalLabel": "Zecimal standard",
+    "sigFigsLabel": "Cifre semnificative",
+    "orderOfMagnitudeLabel": "Ordin de mărime",
+    "copyENotation": "Copiază E-notation",
+    "errorInvalidNumber": "Introdu un număr valid (zecimal, E-notation sau × 10^) cu exponent în intervalul ±300."
+  }
+}
