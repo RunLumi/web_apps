@@ -29,6 +29,7 @@
     "pourTo": "Toarnă până la ",
     "complete": "Rețeta este completă",
     "bloom": "Udă cafeaua măcinată (bloom)",
-    "pourStep": "Turnarea "
+    "pourStep": "Turnarea ",
+    "invalidLink": "Link de setări nevalid. Se afișează valorile implicite."
   }
 }

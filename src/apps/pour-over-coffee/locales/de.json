@@ -29,6 +29,7 @@
     "pourTo": "Gießen bis ",
     "complete": "Rezept abgeschlossen",
     "bloom": "Das Kaffeepulver aufblühen lassen",
-    "pourStep": "Guss "
+    "pourStep": "Guss ",
+    "invalidLink": "Ungültiger Einstellungslink. Die Standardwerte werden angezeigt."
   }
 }

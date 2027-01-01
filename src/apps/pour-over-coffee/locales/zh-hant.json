@@ -29,6 +29,7 @@
     "pourTo": "注水至 ",
     "complete": "配方完成",
     "bloom": "悶蒸咖啡粉",
-    "pourStep": "注水階段 "
+    "pourStep": "注水階段 ",
+    "invalidLink": "設定連結無效，目前顯示預設值。"
   }
 }

@@ -29,6 +29,7 @@
     "pourTo": "Vierte hasta ",
     "complete": "Receta completa",
     "bloom": "Humedece el café molido",
-    "pourStep": "Vertido "
+    "pourStep": "Vertido ",
+    "invalidLink": "Enlace de ajustes no válido. Se muestran los valores por defecto."
   }
 }

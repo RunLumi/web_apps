@@ -1,27 +1,54 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { AppProps } from '../../lib/model';
-import { ClockControls, Range } from '../../components/Controls';
+import { ClockControls, Copy, Range } from '../../components/Controls';
 import { useClock } from '../../lib/clock';
 import { formatNumber } from '../../lib/i18n/format';
 import { time } from '../../lib/time';
-import { recipe } from './recipe';
-
-const starts = [0, 45, 90, 135];
+import {
+  brewDurationMs,
+  DEFAULT_DOSE,
+  DEFAULT_RATIO,
+  DEFAULT_STARTS,
+  recipe,
+  serializeRecipe,
+  stateFromHash,
+  type PourTimings,
+} from './recipe';
 
 export default function App({ lang, ui, common }: AppProps) {
-  const [grams, setGrams] = useState('20');
-  const [ratio, setRatio] = useState(16);
+  const [grams, setGrams] = useState(String(DEFAULT_DOSE));
+  const [ratio, setRatio] = useState(DEFAULT_RATIO);
+  const [starts, setStarts] = useState<PourTimings>(DEFAULT_STARTS);
+  const [invalid, setInvalid] = useState(false);
   const errorId = useId();
-  const targets = recipe(Number(grams), ratio);
-  const clock = useClock(180000);
+  const parsedGrams = Number(grams);
+  const targets = recipe(parsedGrams, ratio);
+  const clock = useClock(brewDurationMs(starts));
   const index = starts.findLastIndex((s) => clock.elapsed >= s * 1000);
+  const shareHash = targets ? serializeRecipe(parsedGrams, ratio, starts) : '';
   // Weights and ratios follow the locale's separators, for example 16,5 in Italian or German.
   const weight = (n: number) => formatNumber(lang, n);
   const ratioText = (n: number) => formatNumber(lang, n, { maximumFractionDigits: 1 });
 
+  useEffect(() => {
+    // Empty fragment restores defaults; malformed fragments fall back and alert the user.
+    function load() {
+      const next = stateFromHash(location.hash.slice(1));
+      setInvalid(next.invalid);
+      setGrams(String(next.settings.grams));
+      setRatio(next.settings.ratio);
+      setStarts(next.settings.starts);
+      clock.reset();
+    }
+    load();
+    window.addEventListener('hashchange', load);
+    return () => window.removeEventListener('hashchange', load);
+  }, []);
+
   return (
     <div className="split">
       <div className="stack">
+        {invalid && <p role="alert">{ui.invalidLink}</p>}
         <label>
           {ui.groundCoffee}
           <input
@@ -33,6 +60,7 @@ export default function App({ lang, ui, common }: AppProps) {
             aria-describedby={targets ? undefined : errorId}
             value={grams}
             onChange={(e) => {
+              setInvalid(false);
               setGrams(e.target.value);
               clock.reset();
             }}
@@ -46,6 +74,7 @@ export default function App({ lang, ui, common }: AppProps) {
           step={0.5}
           format={ratioText}
           onChange={(n) => {
+            setInvalid(false);
             setRatio(n);
             clock.reset();
           }}
@@ -77,6 +106,9 @@ export default function App({ lang, ui, common }: AppProps) {
                 ))}
               </tbody>
             </table>
+            <div className="actions">
+              <Copy link text={shareHash} common={common} />
+            </div>
           </>
         ) : (
           <p id={errorId} role="alert">

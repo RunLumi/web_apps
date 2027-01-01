@@ -29,6 +29,7 @@
     "pourTo": "Despeje até ",
     "complete": "Receita concluída",
     "bloom": "Faça o café florescer",
-    "pourStep": "Despejo "
+    "pourStep": "Despejo ",
+    "invalidLink": "Link de configurações inválido. Exibindo os valores padrão."
   }
 }

@@ -29,6 +29,7 @@
     "pourTo": "Versa fino a ",
     "complete": "Ricetta completata",
     "bloom": "Bagna il caffè (bloom)",
-    "pourStep": "Versamento "
+    "pourStep": "Versamento ",
+    "invalidLink": "Link alle impostazioni non valido. Vengono mostrati i valori predefiniti."
   }
 }

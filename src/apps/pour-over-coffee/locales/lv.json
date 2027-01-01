@@ -29,6 +29,7 @@
     "pourTo": "Lejiet līdz ",
     "complete": "Recepte pabeigta",
     "bloom": "Samitriniet malto kafiju (bloom)",
-    "pourStep": "Lējiens "
+    "pourStep": "Lējiens ",
+    "invalidLink": "Nederīga iestatījumu saite. Tiek rādītas noklusējuma vērtības."
   }
 }

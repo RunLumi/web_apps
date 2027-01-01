@@ -29,6 +29,7 @@
     "pourTo": "Pour to ",
     "complete": "Recipe complete",
     "bloom": "Bloom the grounds",
-    "pourStep": "Pour "
+    "pourStep": "Pour ",
+    "invalidLink": "Invalid settings link. Showing defaults."
   }
 }

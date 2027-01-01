@@ -261,6 +261,28 @@ test('coffee scale targets and timed pours update together', async ({ page }) =>
   await page.getByRole('button', { name: 'Reset' }).click();
   await expect(page.getByRole('timer')).toHaveText('00:00');
 });
+test('coffee recipe share link restores dose, ratio and timings and rejects malformed links', async ({
+  page,
+  context,
+}) => {
+  await page.clock.install();
+  await open(page, '/pour-over-coffee#15,16.5,0,30,60,90');
+  await expect(page.getByLabel('Ground coffee')).toHaveValue('15');
+  await expect(page.locator('h2', { hasText: '1∶16.5' })).toBeVisible();
+  await expect(page.locator('tbody tr').nth(1).locator('td').first()).toHaveText('00:30');
+  await expect(page.locator('tbody tr').nth(3).locator('td').first()).toHaveText('01:30');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.clock.fastForward(31000);
+  await expect(page.locator('tbody tr').nth(1)).toHaveAttribute('aria-current', 'step');
+  await page.clock.fastForward(105000);
+  await expect(page.getByText('Recipe complete')).toBeVisible();
+
+  const second = await context.newPage();
+  await open(second, '/pour-over-coffee#999,16,0,45,90,135&secret=1');
+  await expect(second.getByRole('alert')).toHaveText('Invalid settings link. Showing defaults.');
+  await expect(second.getByLabel('Ground coffee')).toHaveValue('20');
+  await second.close();
+});
 test('teams are downloadable without roster storage', async ({ page }) => {
   await open(page, '/team-generator');
   await page.locator('textarea').fill('Lan\nHoa\nAva\nSam\nYin');

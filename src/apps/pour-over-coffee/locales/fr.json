@@ -29,6 +29,7 @@
     "pourTo": "Versez jusqu’à ",
     "complete": "Recette terminée",
     "bloom": "Faites fleurir la mouture",
-    "pourStep": "Versement "
+    "pourStep": "Versement ",
+    "invalidLink": "Lien de réglages non valide. Les valeurs par défaut sont affichées."
   }
 }
