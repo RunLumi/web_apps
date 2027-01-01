@@ -1,0 +1,53 @@
+{
+  "name": "Convertidor de pixel art",
+  "title": "Foto a pixel art: paletes Game Boy i PICO-8",
+  "summary": "Transforma qualsevol foto en pixel art de 8 bits nítid amb paletes retro.",
+  "description": "Converteix imatges JPEG, PNG o WebP a pixel art retro al navegador. Ajusta mida de píxel, paleta (Game Boy, PICO-8, grisos) i descarrega PNG.",
+  "keywords": "convertidor pixel art 8-bit retro foto pixelar gameboy pico8 paleta",
+  "steps": [
+    "Deixa anar o tria una imatge JPEG, PNG o WebP fins a 20 MB i 24 megapíxels.",
+    "Ajusta el control de mida de píxel, tria una paleta retro i activa la quadrícula si vols.",
+    "Revisa la previsualització nítida i el nombre de blocs, després descarrega el PNG."
+  ],
+  "example": "Una foto de 1600 × 1200 convertida amb mida de píxel 16 px i paleta Game Boy (4 colors) genera una quadrícula de 100 × 75 (7.500 blocs) en els quatre verds clàssics DMG i s'exporta com a PNG nítid de 1600 × 1200.",
+  "faqs": [
+    {
+      "q": "Per què el PNG descarregat conserva les dimensions originals?",
+      "a": "Cada bloc retro es dibuixa com un quadrat nítid de N × N píxels idèntics perquè la imatge es vegi nítida en pantalles modernes i xarxes socials sense ampliació borrosa."
+    },
+    {
+      "q": "Com funcionen les paletes de colors retro?",
+      "a": "Un cop calculada la mitjana de píxels visibles de cada bloc, el convertidor busca el color més proper de la paleta—4 colors Game Boy, 16 PICO-8, 4 grisos o 8 de posta de sol retro—amb distància euclidiana RGB."
+    },
+    {
+      "q": "Es pugen les meves fotos a algun servidor?",
+      "a": "No. La descodificació, reducció per blocs, quantització de paleta i codificació PNG es fan localment al canvas del navegador."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Deixa anar una foto aquí",
+    "chooseImage": "Tria imatge",
+    "replaceImage": "Substitueix imatge",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Mida de píxel",
+    "pxUnit": " px",
+    "palette": "Paleta",
+    "paletteFull": "Color complet",
+    "paletteGameboy": "Game Boy (4 colors)",
+    "palettePico8": "PICO-8 (16 colors)",
+    "paletteGrayscale4": "Escala de 4 grisos",
+    "paletteSunset8": "Posta de sol retro (8 colors)",
+    "showGrid": "Mostra quadrícula de píxels",
+    "gridHint": "Les línies de quadrícula apareixen a partir de 6 px.",
+    "preview": "Previsualització",
+    "outputAlt": "Previsualització de pixel art",
+    "blocksLabel": "blocs",
+    "downloadPng": "Descarrega PNG",
+    "clear": "Neteja",
+    "processing": "Processant…",
+    "emptyPrompt": "Tria una foto per començar",
+    "errorFormat": "Tria una imatge JPEG, PNG o WebP fins a 20 MB.",
+    "errorDimensions": "La imatge supera el límit de 24 megapíxels.",
+    "errorDecode": "No s'ha pogut descodificar o exportar aquesta imatge. Prova'n una altra."
+  }
+}

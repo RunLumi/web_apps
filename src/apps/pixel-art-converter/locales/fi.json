@@ -1,0 +1,53 @@
+{
+  "name": "Pikselitaidemuunnin",
+  "title": "Kuva pikselitaiteeksi: Game Boy- ja PICO-8-paletit",
+  "summary": "Muuta valokuva teräväksi 8-bittiseksi pikselitaiteeksi retropaleteilla ja ruudukolla.",
+  "description": "Muunna JPEG, PNG tai WebP retropikselitaiteeksi selaimessa. Valitse palakoko ja paletti (Game Boy, PICO-8, harmaasävy, auringonlasku) ja lataa PNG.",
+  "keywords": "pikselitaide muunnin 8-bit retro kuva pikselöi gameboy pico8 paletti",
+  "steps": [
+    "Pudota tai valitse JPEG-, PNG- tai WebP-kuva enintään 20 Mt ja 24 megapikseliä.",
+    "Säädä pikselikokoa, valitse retropaletti ja kytke pikseliruudukko päälle halutessasi.",
+    "Tarkastele terävää esikatselua ja ruudukkomäärää, ja lataa sitten valmis PNG."
+  ],
+  "example": "1600 × 1200 valokuva pikselikoolla 16 px ja Game Boy (4 väriä) -paletilla tuottaa 100 × 75 ruudukon (7 500 lohkoa) neljässä klassisessa DMG-vihreän sävyssä terävänä 1600 × 1200 PNG:nä.",
+  "faqs": [
+    {
+      "q": "Miksi ladattu PNG säilyttää alkuperäiset pikselimitat?",
+      "a": "Jokainen retrolohko piirretään terävänä N × N -neliönä samanvärisiä pikseleitä, joten kuva näyttää terävältä nykynäytöillä ja somessa ilman sumeaa skaalausta."
+    },
+    {
+      "q": "Miten retropaletit toimivat?",
+      "a": "Jokaisen lohkon keskivärin laskemisen jälkeen muunnin etsii lähimmän värin valitusta paletista—kuten 4-värinen Game Boy, 16-värinen PICO-8, 4-sävyinen harmaasävy tai 8-värinen retroauringonlasku—euklidisella RGB-etäisyydellä."
+    },
+    {
+      "q": "Lähetetäänkö kuvani palvelimelle?",
+      "a": "Ei. Purku, lohkoskaalaus, palettikvantisointi ja PNG-koodaus tapahtuvat kokonaan paikallisesti selaimen canvasissa."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Pudota kuva tähän",
+    "chooseImage": "Valitse kuva",
+    "replaceImage": "Vaihda kuva",
+    "formatsHint": "JPEG · PNG · WebP · 20 Mt · 24 MP",
+    "pixelSize": "Pikselikoko",
+    "pxUnit": " px",
+    "palette": "Paletti",
+    "paletteFull": "Täysväri",
+    "paletteGameboy": "Game Boy (4 väriä)",
+    "palettePico8": "PICO-8 (16 väriä)",
+    "paletteGrayscale4": "4-sävyinen harmaasävy",
+    "paletteSunset8": "Retroauringonlasku (8 väriä)",
+    "showGrid": "Näytä pikseliruudukko",
+    "gridHint": "Ruudukon viivat näkyvät pikselikoolla 6 px tai suuremmalla.",
+    "preview": "Esikatselu",
+    "outputAlt": "Pikselitaiteen esikatselu",
+    "blocksLabel": "lohkoa",
+    "downloadPng": "Lataa PNG",
+    "clear": "Tyhjennä",
+    "processing": "Käsitellään…",
+    "emptyPrompt": "Valitse kuva aloittaaksesi",
+    "errorFormat": "Valitse JPEG-, PNG- tai WebP-kuva enintään 20 Mt.",
+    "errorDimensions": "Kuva ylittää 24 megapikselin rajan.",
+    "errorDecode": "Kuvaa ei voi purkaa tai viedä. Kokeile toista kuvaa."
+  }
+}

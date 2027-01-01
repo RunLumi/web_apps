@@ -1,0 +1,53 @@
+{
+  "name": "Pixel art-konverter",
+  "title": "Foto til pixel art: Game Boy- og PICO-8-paletter",
+  "summary": "Gør ethvert foto til skarp 8-bit pixel art med retropaletter og gitter.",
+  "description": "Omdan JPEG, PNG eller WebP til retro pixel art i browseren. Vælg blokstørrelse og palet (Game Boy, PICO-8, gråtoner, solnedgang) og hent som PNG.",
+  "keywords": "pixel art konverter 8-bit retro foto pixeler gameboy pico8 palet",
+  "steps": [
+    "Slip eller vælg et JPEG-, PNG- eller WebP-billede op til 20 MB og 24 megapixel.",
+    "Justér pixelstørrelsen, vælg en retropalet og slå eventuelt pixelgitteret til.",
+    "Tjek den skarpe forhåndsvisning og blokantallet, og download derefter din PNG."
+  ],
+  "example": "Et foto på 1600 × 1200 konverteret med pixelstørrelse 16 px og paletten Game Boy (4 farver) giver et gitter på 100 × 75 (7.500 blokke) i fire klassiske DMG-grønne nuancer og eksporteres som skarp 1600 × 1200 PNG.",
+  "faqs": [
+    {
+      "q": "Hvorfor beholder den hentede PNG de oprindelige mål?",
+      "a": "Hver retroblok tegnes som et skarpt N × N-kvadrat af ens pixels, så billedet fremstår knivskarpt på moderne skærme og ved deling uden sløret opskalering."
+    },
+    {
+      "q": "Hvordan fungerer retropaletterne?",
+      "a": "Når hver bloks gennemsnitsfarve er beregnet, vælges den nærmeste farve i paletten—fx 4-farvers Game Boy-grøn, 16-farvers PICO-8, 4-nuancers gråskala eller 8-farvers retrosolnedgang—via euklidisk RGB-afstand."
+    },
+    {
+      "q": "Bliver mine fotos uploadet til en server?",
+      "a": "Nej. Afkodning, bloknedskalering, paletkvantisering og PNG-kodning sker lokalt i browserens canvas."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Slip et foto her",
+    "chooseImage": "Vælg billede",
+    "replaceImage": "Skift billede",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Pixelstørrelse",
+    "pxUnit": " px",
+    "palette": "Palet",
+    "paletteFull": "Fuld farve",
+    "paletteGameboy": "Game Boy (4 farver)",
+    "palettePico8": "PICO-8 (16 farver)",
+    "paletteGrayscale4": "4-nuancers gråskala",
+    "paletteSunset8": "Retrosolnedgang (8 farver)",
+    "showGrid": "Vis pixelgitter",
+    "gridHint": "Gitterlinjer vises ved pixelstørrelse 6 px eller større.",
+    "preview": "Forhåndsvisning",
+    "outputAlt": "Forhåndsvisning af pixel art",
+    "blocksLabel": "blokke",
+    "downloadPng": "Download PNG",
+    "clear": "Ryd",
+    "processing": "Behandler…",
+    "emptyPrompt": "Vælg et foto for at begynde",
+    "errorFormat": "Vælg et JPEG-, PNG- eller WebP-billede op til 20 MB.",
+    "errorDimensions": "Billedet overskrider grænsen på 24 megapixel.",
+    "errorDecode": "Kan ikke afkode eller eksportere dette billede. Prøv et andet."
+  }
+}
