@@ -25,6 +25,8 @@
     "errorRange": "Ganze Minuten von 1 bis 180 eingeben.",
     "note": "Lautloser Countdown. Diesen Tab offen lassen. Zum Ändern eines laufenden Intervalls zurücksetzen.",
     "switchToFocus": "Zu Fokus wechseln",
-    "switchToBreak": "Zu Pause wechseln"
+    "switchToBreak": "Zu Pause wechseln",
+    "fullscreen": "Vollbild",
+    "exitFullscreen": "Vollbild beenden"
   }
 }

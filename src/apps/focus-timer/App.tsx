@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { IconMaximize, IconMinimize } from '@tabler/icons-react';
 import { ClockControls } from '../../components/Controls';
 import type { AppProps } from '../../lib/model';
 import { useClock } from '../../lib/clock';
@@ -9,6 +10,12 @@ export default function App({ ui, common }: AppProps) {
   const [work, setWork] = useState('25');
   const [rest, setRest] = useState('5');
   const [pause, setPause] = useState(false);
+  const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
+  const [isOverlayFullscreen, setIsOverlayFullscreen] = useState(false);
+  const timerRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const restoreFocusRef = useRef(false);
+  const expanded = isNativeFullscreen || isOverlayFullscreen;
   // A field is usable when it holds a whole number of minutes from 1 to 180 (see isSessionMinutes).
   const badMinutes = (n: string) => !isSessionMinutes(n);
   const valid = !badMinutes(work) && !badMinutes(rest);
@@ -25,6 +32,74 @@ export default function App({ ui, common }: AppProps) {
       document.title = title;
     };
   }, [remaining, status, clock.running, clock.elapsed]);
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      const active = document.fullscreenElement === timerRef.current;
+      setIsNativeFullscreen(active);
+      if (!active && restoreFocusRef.current) {
+        restoreFocusRef.current = false;
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
+  }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const prevOverflow = isOverlayFullscreen ? document.body.style.overflow : '';
+    if (isOverlayFullscreen) document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (isNativeFullscreen && document.fullscreenElement === timerRef.current) {
+        restoreFocusRef.current = true;
+        void document.exitFullscreen().catch(() => {
+          restoreFocusRef.current = false;
+          setIsNativeFullscreen(false);
+        });
+        return;
+      }
+      if (isOverlayFullscreen) {
+        setIsOverlayFullscreen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      if (isOverlayFullscreen) document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [expanded, isNativeFullscreen, isOverlayFullscreen]);
+
+  const toggleFullscreen = async () => {
+    if (isNativeFullscreen) {
+      restoreFocusRef.current = true;
+      try {
+        await document.exitFullscreen();
+      } catch {
+        restoreFocusRef.current = false;
+        setIsNativeFullscreen(false);
+      }
+      return;
+    }
+    if (isOverlayFullscreen) {
+      setIsOverlayFullscreen(false);
+      toggleRef.current?.focus();
+      return;
+    }
+    const el = timerRef.current;
+    if (el && typeof el.requestFullscreen === 'function' && document.fullscreenEnabled !== false) {
+      try {
+        await el.requestFullscreen();
+        return;
+      } catch {
+        // Fall back to a fixed viewport overlay when native fullscreen is unavailable or blocked.
+      }
+    }
+    setIsOverlayFullscreen(true);
+    toggleRef.current?.focus();
+  };
 
   const locked = clock.running || (clock.elapsed > 0 && !clock.done);
 
@@ -81,7 +156,7 @@ export default function App({ ui, common }: AppProps) {
         )}
         <p>{ui.note}</p>
       </div>
-      <div className="panel timer">
+      <div ref={timerRef} className={'panel timer' + (expanded ? ' fullscreen' : '')}>
         <div className="dial">
           <svg viewBox="0 0 120 120" fill="none" strokeWidth="4" aria-hidden>
             <circle cx="60" cy="60" r="56" stroke="var(--border)" />
@@ -103,16 +178,23 @@ export default function App({ ui, common }: AppProps) {
           </div>
         </div>
         {valid && <ClockControls common={common} {...clock} />}
-        <button
-          className="plain"
-          disabled={locked}
-          onClick={() => {
-            clock.reset();
-            setPause(!pause);
-          }}
-        >
-          {pause ? ui.switchToFocus : ui.switchToBreak}
-        </button>
+        <div className="actions timer-links">
+          <button
+            className="plain"
+            type="button"
+            disabled={locked}
+            onClick={() => {
+              clock.reset();
+              setPause(!pause);
+            }}
+          >
+            {pause ? ui.switchToFocus : ui.switchToBreak}
+          </button>
+          <button ref={toggleRef} className="plain" type="button" onClick={toggleFullscreen}>
+            {expanded ? <IconMinimize size={18} aria-hidden /> : <IconMaximize size={18} aria-hidden />}
+            {expanded ? ui.exitFullscreen : ui.fullscreen}
+          </button>
+        </div>
       </div>
     </div>
   );

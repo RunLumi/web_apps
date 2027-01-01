@@ -25,6 +25,8 @@
     "errorRange": "Introdu un număr întreg de minute, între 1 și 180.",
     "note": "Numărătoare inversă silențioasă. Păstrează această filă deschisă. Resetează ca să schimbi un interval în curs.",
     "switchToFocus": "Treci la concentrare",
-    "switchToBreak": "Treci la pauză"
+    "switchToBreak": "Treci la pauză",
+    "fullscreen": "Ecran complet",
+    "exitFullscreen": "Ieși din ecran complet"
   }
 }

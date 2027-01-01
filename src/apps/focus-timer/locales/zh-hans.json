@@ -25,6 +25,8 @@
     "errorRange": "请输入 1 到 180 之间的整数分钟。",
     "note": "无声倒计时。请保持此标签页打开。若要更改正在进行的时段，请先重置。",
     "switchToFocus": "切换到专注",
-    "switchToBreak": "切换到休息"
+    "switchToBreak": "切换到休息",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏"
   }
 }

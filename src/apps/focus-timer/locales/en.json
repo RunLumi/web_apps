@@ -25,6 +25,8 @@
     "errorRange": "Use 1 to 180 whole minutes.",
     "note": "Silent countdown. Keep this tab open. Reset to change a running interval.",
     "switchToFocus": "Switch to focus",
-    "switchToBreak": "Switch to break"
+    "switchToBreak": "Switch to break",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen"
   }
 }

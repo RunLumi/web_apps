@@ -25,6 +25,8 @@
     "errorRange": "Ievadiet veselu minūšu skaitu no 1 līdz 180.",
     "note": "Kluss atpakaļskaitījums. Turiet šo cilni atvērtu. Lai mainītu notiekošo intervālu, atiestatiet to.",
     "switchToFocus": "Pārslēgties uz fokusu",
-    "switchToBreak": "Pārslēgties uz pauzi"
+    "switchToBreak": "Pārslēgties uz pauzi",
+    "fullscreen": "Pilnekrāna režīms",
+    "exitFullscreen": "Iziet no pilnekrāna režīma"
   }
 }

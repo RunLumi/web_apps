@@ -25,6 +25,8 @@
     "errorRange": "請輸入 1 到 180 之間的整數分鐘。",
     "note": "無聲倒數計時。請保持此分頁開啟。若要變更進行中的時段，請先重設。",
     "switchToFocus": "切換到專注",
-    "switchToBreak": "切換到休息"
+    "switchToBreak": "切換到休息",
+    "fullscreen": "全螢幕",
+    "exitFullscreen": "退出全螢幕"
   }
 }

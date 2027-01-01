@@ -62,3 +62,42 @@ test('fr puts a non-breaking space before ; : ? and !', () => {
   const text = JSON.stringify(load('fr'));
   assert.equal(text.match(/[^\u00a0\\"][;:?!]/g), null);
 });
+
+test('all 24 focus-timer locales provide fullscreen toggle labels', () => {
+  const ids = [
+    'bg',
+    'de',
+    'el',
+    'en',
+    'es-419',
+    'es-es',
+    'et',
+    'fil',
+    'fr',
+    'hi',
+    'hr',
+    'it',
+    'ja',
+    'ko',
+    'lv',
+    'ms',
+    'nl',
+    'pt-br',
+    'pt-pt',
+    'ro',
+    'uk',
+    'vi',
+    'zh-hans',
+    'zh-hant',
+  ];
+  for (const id of ids) {
+    const loc = load(id);
+    assert.ok(typeof loc.ui.fullscreen === 'string' && loc.ui.fullscreen.trim().length > 0, id);
+    assert.ok(typeof loc.ui.exitFullscreen === 'string' && loc.ui.exitFullscreen.trim().length > 0, id);
+    assert.notEqual(loc.ui.fullscreen, loc.ui.exitFullscreen, id);
+    if (id !== 'en') {
+      assert.notEqual(loc.ui.fullscreen, en.ui.fullscreen, id);
+      assert.notEqual(loc.ui.exitFullscreen, en.ui.exitFullscreen, id);
+    }
+  }
+});

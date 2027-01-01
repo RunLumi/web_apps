@@ -25,6 +25,8 @@
     "errorRange": "Nhập số phút nguyên từ 1 đến 180.",
     "note": "Đếm ngược im lặng. Giữ thẻ này mở. Đặt lại để đổi thời lượng đang chạy.",
     "switchToFocus": "Chuyển sang tập trung",
-    "switchToBreak": "Chuyển sang nghỉ"
+    "switchToBreak": "Chuyển sang nghỉ",
+    "fullscreen": "Toàn màn hình",
+    "exitFullscreen": "Thoát toàn màn hình"
   }
 }

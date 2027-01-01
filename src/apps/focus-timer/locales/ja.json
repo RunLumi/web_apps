@@ -25,6 +25,8 @@
     "errorRange": "1～180分の整数で入力してください。",
     "note": "音の出ないカウントダウンです。このタブは開いたままにしてください。進行中のインターバルを変更するには、リセットしてください。",
     "switchToFocus": "集中に切り替え",
-    "switchToBreak": "休憩に切り替え"
+    "switchToBreak": "休憩に切り替え",
+    "fullscreen": "全画面",
+    "exitFullscreen": "全画面を終了"
   }
 }

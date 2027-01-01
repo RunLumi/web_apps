@@ -25,6 +25,8 @@
     "errorRange": "1에서 180 사이의 정수 분을 입력하세요.",
     "note": "소리 없는 카운트다운입니다. 이 탭을 열어 두세요. 진행 중인 구간을 바꾸려면 초기화하세요.",
     "switchToFocus": "집중으로 전환",
-    "switchToBreak": "휴식으로 전환"
+    "switchToBreak": "휴식으로 전환",
+    "fullscreen": "전체 화면",
+    "exitFullscreen": "전체 화면 종료"
   }
 }

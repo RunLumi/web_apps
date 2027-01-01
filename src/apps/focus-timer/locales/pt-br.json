@@ -25,6 +25,8 @@
     "errorRange": "Use de 1 a 180 minutos inteiros.",
     "note": "Contagem silenciosa. Mantenha esta aba aberta. Reinicie para alterar um intervalo em andamento.",
     "switchToFocus": "Mudar para foco",
-    "switchToBreak": "Mudar para pausa"
+    "switchToBreak": "Mudar para pausa",
+    "fullscreen": "Tela cheia",
+    "exitFullscreen": "Sair da tela cheia"
   }
 }
