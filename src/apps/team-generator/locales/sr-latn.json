@@ -1,0 +1,33 @@
+{
+  "name": "Nasumični timovi",
+  "title": "Generator nasumičnih timova za časove i grupe",
+  "summary": "Izmešajte spisak imena i podelite ga u grupe jednake veličine.",
+  "description": "Nalepite spisak učesnika i izaberite broj timova. Izmešajte lokalno, proverite veličinu grupa i kopirajte rezultat bez čuvanja imena.",
+  "keywords": "generator timova nasumične grupe podela u timove mešanje imena odeljenje učenici sport",
+  "steps": [
+    "Unesite po jednu osobu u svakom redu. Dodajte oznaku za osobe istog imena.",
+    "Izaberite od 2 do 50 timova, najviše do broja učesnika.",
+    "Napravite timove i kopirajte rezultat pre zatvaranja kartice."
+  ],
+  "example": "Sa 11 osoba i 3 tima, dva tima dobijaju po četiri člana, a jedan tri. Svaka osoba se pojavljuje jednom.",
+  "faqs": [
+    {
+      "q": "Da li se timovi raspoređuju prema veštini?",
+      "a": "Mešanje izjednačava samo broj ljudi. Zanemaruje sposobnosti, uloge i ranija spajanja. Ponovljena imena računaju se kao posebni unosi."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Tim ",
+    "people": "Osobe",
+    "clear": "Obriši",
+    "tryExample": "Probaj primer",
+    "onePerLine": "Jedno ime po redu",
+    "repeatedNotice": "Ponovljena imena se broje odvojeno.",
+    "numberOfTeams": "Broj timova",
+    "errorRange": "Unesite 2–1.000 osoba i 2–50 timova. Svaki tim mora imati bar jednu osobu.",
+    "shuffleAgain": "Izmešaj ponovo",
+    "generateTeams": "Napravi timove",
+    "teamsHeading": "Timovi",
+    "emptyNote": "Unesite imena ili probajte primer. Ništa se ne čuva kada zatvorite karticu."
+  }
+}

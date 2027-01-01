@@ -1,0 +1,33 @@
+{
+  "name": "Atsitiktinės komandos",
+  "title": "Atsitiktinių komandų generatorius klasėms ir grupėms",
+  "summary": "Sumaišykite vardų sąrašą ir suskirstykite į vienodo dydžio grupes.",
+  "description": "Įklijuokite dalyvių sąrašą ir pasirinkite komandų skaičių. Maišykite lokaliai, patikrinkite grupių dydžius ir kopijuokite nieko nesaugodami.",
+  "keywords": "komandų generatorius atsitiktinės grupės skirstymas į komandas vardų maišymas klasė mokiniai sportas",
+  "steps": [
+    "Įrašykite po vieną žmogų eilutėje. Vienodiems vardams pridėkite skiriamąją žymę.",
+    "Pasirinkite nuo 2 iki 50 komandų, ne daugiau nei dalyvių skaičius.",
+    "Sukurkite komandas ir nukopijuokite rezultatą prieš uždarydami skirtuką."
+  ],
+  "example": "Esant 11 žmonių ir 3 komandoms, dvi komandos gauna po keturis narius, o viena — tris. Kiekvienas žmogus įtraukiamas kartą.",
+  "faqs": [
+    {
+      "q": "Ar komandos derinamos pagal įgūdžius?",
+      "a": "Maišymas išlygina tik narių skaičių. Jis neatsižvelgia į gebėjimus, roles ar ankstesnes poras. Pasikartojantys vardai skaičiuojami atskirai."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Komanda ",
+    "people": "Žmonės",
+    "clear": "Išvalyti",
+    "tryExample": "Išbandyti pavyzdį",
+    "onePerLine": "Vienas vardas eilutėje",
+    "repeatedNotice": "Pasikartojantys vardai skaičiuojami atskirai.",
+    "numberOfTeams": "Komandų skaičius",
+    "errorRange": "Įveskite 2–1 000 žmonių ir 2–50 komandų. Kiekvienoje komandoje turi būti bent vienas žmogus.",
+    "shuffleAgain": "Maišyti dar kartą",
+    "generateTeams": "Kurti komandas",
+    "teamsHeading": "Komandos",
+    "emptyNote": "Įveskite vardus arba išbandykite pavyzdį. Uždarius skirtuką niekas neišsaugoma."
+  }
+}

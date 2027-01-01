@@ -1,0 +1,43 @@
+{
+  "name": "Bilimsel Gösterim ve Anlamlı Basamak Dönüştürücü",
+  "title": "Bilimsel gösterim, E-notasyon ve mühendislik dönüştürücü",
+  "summary": "Sayıları ondalık, bilimsel, E-notasyon ve mühendislik biçimleri arasında tam anlamlı basamak sayımı ve yuvarlamayla dönüştürün.",
+  "description": "Ondalık, E-notasyon ve × 10^ ifadelerini hatasız ayrıştırın, anlamlı basamakları sayın, 1–15 basamağa yuvarlayın ve sonucu kopyalayın.",
+  "keywords": "bilimsel gösterim dönüştürücü anlamlı basamak e-notasyon mühendislik gösterimi yuvarlama büyüklük mertebesi",
+  "steps": [
+    "Ondalık (0.00450), E-notasyon (6.022e23) veya × 10^ biçiminde (4.5 × 10^-3) bir sayı girin ya da hızlı örnek seçin.",
+    "İsteğe bağlı olarak anlamlı basamağa yuvarlamayı açın ve kaydırıcıyı 1 ile 15 arasında ayarlayın.",
+    "Bilimsel gösterim, E-notasyon, mühendislik gösterimi, ondalık biçim, anlamlı basamak sayısı ve büyüklük mertebesini okuyup kopyalayın."
+  ],
+  "example": "0.00450 sayısı 3 anlamlı basamak içerir (baştaki sıfırlar sayılmaz, ondalık nokta sonrasındaki sondaki sıfır korunur) ve 4.50 × 10^-3, 4.50e-3 ile mühendislik 4.50 × 10^-3 verir. 299792458 sayısını 3 anlamlı basamağa yuvarlamak 3.00 × 10^8 (3.00e8, mühendislik 300 × 10^6, ondalık 300000000) sonucunu üretir.",
+  "faqs": [
+    {
+      "q": "Sıfırlar anlamlı basamak olarak nasıl sayılır?",
+      "a": "İlk sıfır olmayan rakamdan önceki sıfırlar (0.0045 gibi) anlamlı değildir. Sıfır olmayan rakamlar arasındaki sıfırlar (1005) ve ondalık noktadan sonraki sondaki sıfırlar (0.00450 veya 120.0) anlamlıdır. Noktasız tam sayıdaki sondaki sıfırlar (1200) sona nokta konulmadıkça (1200.) anlamlı sayılmaz."
+    },
+    {
+      "q": "Bilimsel gösterim ile mühendislik gösterimi arasındaki fark nedir?",
+      "a": "Bilimsel gösterim mantisi 1 ile 10 arasında tutar (örn. 1.234 × 10^5); mühendislik gösterimi ise üssü 3'ün katlarıyla sınırlandırarak mantisi 1 ile 1000 arasında tutar (123.4 × 10^3) ve kilo, mega, mili, mikro SI önekleriyle doğrudan örtüşür."
+    },
+    {
+      "q": "9.99 sayısının 2 anlamlı basamağa yuvarlanmasındaki elde nasıl işlenir?",
+      "a": "Yuvarlama, yarı-sıfırdan-uzağa kuralıyla tam ondalık metin aritmetiği kullanır. Yuvarlama ilk basamağı aştığında (ör. 9.99 sayısını 2 anlamlı basamağa yuvarlarken) mantis 1.0 olur ve üs 1 artarak 1.0 × 10^1 verir."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Sayı veya bilimsel ifade",
+    "inputPlaceholder": "örn. 0.00450, 6.022e23 veya 4.5 × 10^-3",
+    "presetsLabel": "Hızlı örnekler",
+    "roundToggle": "Anlamlı basamağa yuvarla",
+    "targetSigFigsLabel": "Anlamlı basamak",
+    "resultHeading": "Dönüştürülmüş biçimler",
+    "scientificLabel": "Bilimsel gösterim",
+    "eNotationLabel": "E-notasyon",
+    "engineeringLabel": "Mühendislik gösterimi",
+    "decimalLabel": "Standart ondalık",
+    "sigFigsLabel": "Anlamlı basamak",
+    "orderOfMagnitudeLabel": "Büyüklük mertebesi",
+    "copyENotation": "E-notasyon kopyala",
+    "errorInvalidNumber": "Üssü ±300 aralığında geçerli bir sayı (ondalık, E-notasyon veya × 10^) girin."
+  }
+}

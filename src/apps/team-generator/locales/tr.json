@@ -1,0 +1,33 @@
+{
+  "name": "Rastgele takımlar",
+  "title": "Sınıflar ve gruplar için rastgele takım oluşturucu",
+  "summary": "Bir isim listesini karıştırıp eşit büyüklükte gruplara ayırın.",
+  "description": "Katılımcı listesini yapıştırın ve takım sayısını seçin. Yerel olarak karıştırın, grup boyutlarını kontrol edip adları kaydetmeden kopyalayın.",
+  "keywords": "rastgele takım oluşturucu grup bölücü kura isim karıştırıcı sınıf öğrenciler spor",
+  "steps": [
+    "Her satıra bir kişi yazın. Aynı isimler için ayırt edici etiket ekleyin.",
+    "Katılımcı sayısını aşmayacak şekilde 2 ile 50 arasında takım seçin.",
+    "Takımları oluşturun ve bu sekmeyi kapatmadan sonucu kopyalayın."
+  ],
+  "example": "11 kişi ve 3 takımla iki takıma dört, bir takıma üç üye düşer. Her kişi listede bir kez yer alır.",
+  "faqs": [
+    {
+      "q": "Takımlar beceri düzeyine göre mi eşleştirilir?",
+      "a": "Karıştırma yalnızca kişi sayısını dengeler. Yetenek, rol ve önceki eşleşmeler dikkate alınmaz. Tekrarlanan adlar ayrı kayıt sayılır."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Takım ",
+    "people": "Kişiler",
+    "clear": "Temizle",
+    "tryExample": "Örneği dene",
+    "onePerLine": "Her satıra bir ad",
+    "repeatedNotice": "Tekrarlanan adlar ayrı sayılır.",
+    "numberOfTeams": "Takım sayısı",
+    "errorRange": "2–1.000 kişi ve 2–50 takım kullanın. Her takımda en az bir kişi olmalıdır.",
+    "shuffleAgain": "Yeniden karıştır",
+    "generateTeams": "Takımları oluştur",
+    "teamsHeading": "Takımlar",
+    "emptyNote": "Adları girin veya örneği deneyin. Sekmeyi kapattığınızda hiçbir şey kaydedilmez."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Tim acak",
+  "title": "Generator tim acak untuk kelas, diskusi, dan olahraga",
+  "summary": "Acak daftar nama lalu bagi menjadi kelompok berukuran seimbang.",
+  "description": "Tempel daftar peserta dan pilih jumlah tim. Acak secara lokal, cek ukuran kelompok, lalu salin hasilnya tanpa menyimpan nama.",
+  "keywords": "generator tim acak pembagi kelompok acak nama bagi tim kelas siswa olahraga",
+  "steps": [
+    "Masukkan satu nama per baris. Beri label pembeda jika ada nama yang sama.",
+    "Pilih 2 hingga 50 tim, maksimal sesuai jumlah peserta.",
+    "Buat tim lalu salin hasilnya sebelum menutup tab ini."
+  ],
+  "example": "Dengan 11 orang dan 3 tim, dua tim berisi empat anggota dan satu tim berisi tiga anggota. Setiap orang muncul satu kali.",
+  "faqs": [
+    {
+      "q": "Apakah tim disusun berdasarkan kemampuan?",
+      "a": "Pengacakan hanya menyeimbangkan jumlah anggota. Kemampuan, peran, dan susunan sebelumnya diabaikan. Nama ganda dihitung sebagai peserta terpisah."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Tim ",
+    "people": "Peserta",
+    "clear": "Bersihkan",
+    "tryExample": "Coba contoh",
+    "onePerLine": "Satu nama per baris",
+    "repeatedNotice": "Nama yang sama dihitung terpisah.",
+    "numberOfTeams": "Jumlah tim",
+    "errorRange": "Gunakan 2–1.000 peserta dan 2–50 tim. Setiap tim perlu minimal satu orang.",
+    "shuffleAgain": "Acak lagi",
+    "generateTeams": "Buat tim",
+    "teamsHeading": "Tim",
+    "emptyNote": "Masukkan nama atau coba contoh. Tidak ada data yang disimpan saat tab ditutup."
+  }
+}

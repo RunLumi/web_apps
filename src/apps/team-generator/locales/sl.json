@@ -1,0 +1,33 @@
+{
+  "name": "Naključne ekipe",
+  "title": "Generator naključnih ekip za razrede in skupine",
+  "summary": "Premešajte seznam imen in ga razdelite v enakomerno velike skupine.",
+  "description": "Prilepite seznam udeležencev in izberite število ekip. Premešajte lokalno, preverite velikost skupin in kopirajte rezultat brez shranjevanja.",
+  "keywords": "generator ekip naključne skupine delitev v ekipe mešanje imen razred učenci šport",
+  "steps": [
+    "V vsako vrstico vpišite eno osebo. Enaka imena ločite z dodatno oznako.",
+    "Izberite od 2 do 50 ekip, največ toliko kot je udeležencev.",
+    "Ustvarite ekipe in kopirajte rezultat, preden zaprete zavihek."
+  ],
+  "example": "Pri 11 ljudeh in 3 ekipah imata dve ekipi po štiri člane, ena pa tri. Vsaka oseba se pojavi enkrat.",
+  "faqs": [
+    {
+      "q": "Ali so ekipe uravnotežene po znanju?",
+      "a": "Mešanje izenači le število članov. Ne upošteva sposobnosti, vlog ali prejšnjih parov. Ponovljena imena štejejo kot ločeni vnosi."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Ekipa ",
+    "people": "Osebe",
+    "clear": "Počisti",
+    "tryExample": "Poskusi primer",
+    "onePerLine": "Eno ime na vrstico",
+    "repeatedNotice": "Ponovljena imena se štejejo ločeno.",
+    "numberOfTeams": "Število ekip",
+    "errorRange": "Uporabite 2–1.000 oseb in 2–50 ekip. Vsaka ekipa potrebuje vsaj eno osebo.",
+    "shuffleAgain": "Premešaj znova",
+    "generateTeams": "Ustvari ekipe",
+    "teamsHeading": "Ekipe",
+    "emptyNote": "Vnesite imena ali poskusite primer. Ob zaprtju zavihka se nič ne shrani."
+  }
+}
