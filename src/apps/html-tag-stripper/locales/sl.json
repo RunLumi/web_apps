@@ -1,0 +1,44 @@
+{
+  "name": "Odstranjevalec oznak HTML",
+  "title": "Odstranite oznake HTML in skripte v čisto besedilo",
+  "summary": "Pretvorite surov HTML v čisto besedilo z odstranitvijo oznak, komentarjev in skript ter dekodiranjem entitet HTML.",
+  "description": "Prilepite HTML za odstranitev oznak, komentarjev in blokov script/style/SVG, ohranite prelome vrstic in povezave ter dekodirajte entitete.",
+  "keywords": "odstrani html oznake html v besedilo dekodiranje html entitet čiščenje html",
+  "steps": [
+    "Prilepite HTML kodo do 1.000.000 znakov v vnosno polje.",
+    "Nastavite možnosti za prelome vrstic, komentarje, odstranitev script/style/SVG, dekodiranje entitet in URL-je povezav.",
+    "Preverite število oznak, besed in znakov ter kopirajte ali prenesite besedilno datoteko."
+  ],
+  "example": "Lepljenje \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" z vsemi vključenimi možnostmi odstrani 10 oznak (vključno s telesom skripte) in izpiše \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 besed, 47 znakov).",
+  "faqs": [
+    {
+      "q": "Kako orodje varno obravnava bloke script, style in SVG?",
+      "a": "Namesto izvajanja HTML v DOM brskalnika ali krhkih regex izrazov uporablja čist avtomat stanj. Ko je možnost vklopljena, se bloki script, style, noscript in svg zavržejo skupaj z vsebino."
+    },
+    {
+      "q": "Kateri URL-ji povezav se ohranijo?",
+      "a": "V oklepajih za besedilom povezave se dodajo samo varne povezave http://, https:// in mailto:. Nevarni protokoli, kot sta javascript: ali data:, se prezrejo."
+    },
+    {
+      "q": "Ali se entitete HTML dekodirajo brez dvojnega dekodiranja?",
+      "a": "Da. Imenovane entitete, kot so &amp;, &nbsp; in &mdash;, ter desetiške in šestnajstiške reference se dekodirajo v enem prehodu; neveljavne kodne točke ostanejo nespremenjene."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vnos HTML",
+    "clear": "Počisti",
+    "loadExample": "Naloži primer",
+    "placeholder": "Prilepite HTML kodo sem…",
+    "preserveLineBreaks": "Ohrani prelome vrstic in oznake seznama",
+    "removeComments": "Odstrani komentarje HTML",
+    "removeScriptsAndStyles": "Odstrani vsebino script, style, noscript in SVG",
+    "decodeEntities": "Dekodiraj entitete HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Ohrani URL-je za besedilom povezave",
+    "outputHeading": "Čisto besedilo",
+    "tagsRemoved": "oznak odstranjenih",
+    "words": "besed",
+    "chars": "znakov",
+    "emptyPrompt": "Prilepite HTML kodo za pridobitev čistega besedila.",
+    "errorLimit": "Vnos je predolg (največ 1.000.000 znakov)."
+  }
+}

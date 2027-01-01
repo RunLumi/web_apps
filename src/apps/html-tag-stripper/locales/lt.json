@@ -1,0 +1,44 @@
+{
+  "name": "HTML žymių šalintuvas",
+  "title": "Pašalinkite HTML žymes ir skriptus į gryną tekstą",
+  "summary": "Paverskite neapdorotą HTML švariu tekstu pašalindami žymes, komentarus ir skriptus bei dekoduodami HTML esybes.",
+  "description": "Įklijuokite HTML, kad pašalintumėte žymes, komentarus ir script/style/SVG blokus, išsaugotumėte eilutes ir nuorodas bei dekoduotumėte esybes.",
+  "keywords": "pašalinti html žymes html į tekstą html esybių dekodavimas html valymas",
+  "steps": [
+    "Įklijuokite į įvesties lauką iki 1 000 000 simbolių HTML kodo.",
+    "Pasirinkite eilučių lūžius, HTML komentarus, script/style/SVG šalinimą, esybių dekodavimą ir nuorodų URL.",
+    "Peržiūrėkite žymių, žodžių ir simbolių skaičių, tada nukopijuokite arba atsisiųskite tekstinį failą."
+  ],
+  "example": "Įklijavus \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" su visomis įjungtomis parinktimis pašalinama 10 žymių (įskaitant skripto turinį) ir išvedama \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 žodžiai, 47 simboliai).",
+  "faqs": [
+    {
+      "q": "Kaip įrankis saugiai apdoroja script, style ir SVG blokus?",
+      "a": "Užuot vykdęs HTML naršyklės DOM ar naudojęs trapius regex, jis skenuoja kodą grynu būsenų automatu. Įjungus, script, style, noscript ir svg blokai pašalinami kartu su turiniu."
+    },
+    {
+      "q": "Kurie nuorodų URL išsaugomi?",
+      "a": "Skliaustuose po nuorodos teksto pridedamos tik saugios http://, https:// ir mailto: nuorodos. Nesaugūs protokolai, tokie kaip javascript: ar data:, ignoruojami."
+    },
+    {
+      "q": "Ar HTML esybės dekoduojamos be dvigubo dekodavimo?",
+      "a": "Taip. Įvardytos esybės (&amp;, &nbsp;, &mdash;) ir dešimtainės bei šešioliktainės nuorodos dekoduojamos per vieną perėjimą, o negaliojantys kodai lieka nepakeisti."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML įvestis",
+    "clear": "Išvalyti",
+    "loadExample": "Įkelti pavyzdį",
+    "placeholder": "Įklijuokite HTML kodą čia…",
+    "preserveLineBreaks": "Išsaugoti eilučių lūžius ir sąrašo ženklelius",
+    "removeComments": "Pašalinti HTML komentarus",
+    "removeScriptsAndStyles": "Pašalinti script, style, noscript ir SVG turinį",
+    "decodeEntities": "Dekoduoti HTML esybes (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Išsaugoti nuorodų URL po nuorodos teksto",
+    "outputHeading": "Švarus tekstas",
+    "tagsRemoved": "žymių pašalinta",
+    "words": "žodžių",
+    "chars": "simbolių",
+    "emptyPrompt": "Įklijuokite HTML kodą, kad gautumėte švarų tekstą.",
+    "errorLimit": "Įvestis per ilga (daugiausia 1 000 000 simbolių)."
+  }
+}

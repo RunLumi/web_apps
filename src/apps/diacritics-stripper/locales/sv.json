@@ -1,0 +1,41 @@
+{
+  "name": "Diakritik-borttagare",
+  "title": "Ta bort accenter och diakritik, gör om till ASCII",
+  "summary": "Ta bort accenter från vietnamesisk, europeisk, kyrillisk och grekisk text eller skapa rena URL-sluggar.",
+  "description": "Rensa Unicode-diakritik, vik särskilda latinska tecken som đ och ł, expandera ß och æ eller skapa ASCII och URL-sluggar.",
+  "keywords": "ta bort accenter diakritik unicode normalisering ascii url slug vietnamesiska",
+  "steps": [
+    "Klistra in eller skriv flerspråkig text upp till 500 000 tecken.",
+    "Välj läge (Ren text, ASCII-romanisering eller URL-slug) och växla ligaturer, gemener eller mellanslag.",
+    "Kopiera den rensade texten eller ladda ned den som en ren textfil."
+  ],
+  "example": "Om du anger \"Đà Nẵng & Straße\" (16 tecken) i läget Ren text med expanderade ligaturer blir resultatet \"Da Nang & Strasse\" (4 ändrade tecken, 17 totalt), och i läget URL-slug blir det \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Varför tar inte vanlig Unicode NFD bort đ, ł eller ø?",
+      "a": "Unicode NFD separerar bara kombinerande diakritiska tecken från grundbokstäver. Överstrukna bokstäver som vietnamesiska đ, polska ł och nordiska ø är enskilda kodpunkter, så verktyget viker dem uttryckligen till d, l och o."
+    },
+    {
+      "q": "Vad är skillnaden mellan Ren text, ASCII och URL-slug?",
+      "a": "Ren text tar bort accenter men behåller skiljetecken, symboler och icke-latinska skriftsystem. ASCII romaniserar även kyrilliska och grekiska bokstäver och tar bort övriga icke-ASCII-tecken. URL-slug gör varje rad till gemena ord med bindestreck."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Text att rensa",
+    "clear": "Rensa",
+    "loadExample": "Ladda exempel",
+    "placeholder": "Klistra in flerspråkig text här…",
+    "modeLabel": "Utdataläge",
+    "modePlain": "Ta bort diakritik (behåll symboler)",
+    "modeAscii": "ASCII-romanisering (latin + kyrilliska/grekiska)",
+    "modeSlug": "URL-slug (gemener med bindestreck)",
+    "expandLigatures": "Expandera ligaturer (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Gör om till gemener",
+    "collapseSpaces": "Slå ihop extra mellanslag",
+    "outputHeading": "Rensad text",
+    "changedChars": "ändrade",
+    "characters": "tecken",
+    "emptyPrompt": "Klistra in text för att ta bort diakritiska tecken.",
+    "errorLimit": "Texten är för lång (max 500 000 tecken)."
+  }
+}

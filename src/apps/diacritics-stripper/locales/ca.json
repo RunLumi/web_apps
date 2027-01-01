@@ -1,0 +1,41 @@
+{
+  "name": "Eliminador de diacrítics",
+  "title": "Elimina accents i diacrítics i converteix a ASCII",
+  "summary": "Treu accents de text vietnamita, europeu, ciríl·lic i grec o crea slugs d’URL nets.",
+  "description": "Elimina diacrítics Unicode, converteix đ i ł, expandeix lligadures ß i æ o romanitza el ciríl·lic i el grec a ASCII o URL slug.",
+  "keywords": "eliminar accents diacrítics treure accents ascii url slug unicode",
+  "steps": [
+    "Enganxa o escriu text multilingüe de fins a 500.000 caràcters.",
+    "Tria un mode (Simple, romanització ASCII o slug d’URL) i activa lligadures, minúscules o espais.",
+    "Copia el text net o baixa’l com a fitxer de text pla."
+  ],
+  "example": "Introduir \"Đà Nẵng & Straße\" (16 caràcters) en mode Simple amb lligadures expandides genera \"Da Nang & Strasse\" (4 caràcters canviats, 17 en total), i en mode slug d’URL dona \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Per què el Unicode NFD estàndard no elimina đ, ł o ø?",
+      "a": "Unicode NFD només separa les marques combinables de les lletres base. Les lletres barrades com la đ vietnamita, la ł polonesa i la ø nòrdica són punts de codi propis, així que l’eina les converteix explícitament a d, l i o."
+    },
+    {
+      "q": "Quina diferència hi ha entre Simple, ASCII i slug d’URL?",
+      "a": "Simple treu els accents mantenint la puntuació, els símbols i altres escriptures. ASCII també romanitza el ciríl·lic i el grec i descarta la resta. Slug d’URL converteix cada línia en minúscules unides amb guions."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Text per netejar",
+    "clear": "Esborra",
+    "loadExample": "Carrega exemple",
+    "placeholder": "Enganxa text multilingüe aquí…",
+    "modeLabel": "Mode de sortida",
+    "modePlain": "Elimina diacrítics (conserva símbols)",
+    "modeAscii": "Romanització ASCII (llatí + ciríl·lic/grec)",
+    "modeSlug": "Slug d’URL (minúscules amb guions)",
+    "expandLigatures": "Expandeix lligadures (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Converteix a minúscules",
+    "collapseSpaces": "Redueix els espais sobrants",
+    "outputHeading": "Text net",
+    "changedChars": "canviats",
+    "characters": "caràcters",
+    "emptyPrompt": "Enganxa text per eliminar els diacrítics.",
+    "errorLimit": "El text és massa llarg (màxim 500.000 caràcters)."
+  }
+}

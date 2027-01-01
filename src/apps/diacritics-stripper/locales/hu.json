@@ -1,0 +1,41 @@
+{
+  "name": "Ékezeteltávolító",
+  "title": "Ékezetek eltávolítása és átírás ASCII formátumra",
+  "summary": "Távolítsd el az ékezeteket vietnámi, európai, cirill és görög szövegekből, vagy készíts tiszta URL slugokat.",
+  "description": "Töröld a Unicode ékezeteket, alakítsd át a đ és ł betűket, bontsd ki a ß és æ ligatúrákat, vagy írj át cirill és görög szöveget ASCII-ra.",
+  "keywords": "ékezet eltávolító ékezet nélküli szöveg ascii átírás url slug unicode",
+  "steps": [
+    "Illessz be vagy írj be legfeljebb 500 000 karakteres többnyelvű szöveget.",
+    "Válassz módot (Sima, ASCII átírás vagy URL slug), és állítsd be a ligatúrákat, kisbetűket és szóközöket.",
+    "Másold ki a megtisztított szöveget, vagy töltsd le sima szövegfájlként."
+  ],
+  "example": "A \"Đà Nẵng & Straße\" (16 karakter) bevitel sima módban, ligatúrabontással \"Da Nang & Strasse\" eredményt ad (4 módosított karakter, összesen 17), URL slug módban pedig \"da-nang-strasse\" lesz.",
+  "faqs": [
+    {
+      "q": "Miért nem távolítja el a szabványos Unicode NFD a đ, ł vagy ø betűt?",
+      "a": "A Unicode NFD csak a kombinálódó ékezetjeleket választja le az alapbetűkről. Az áthúzott betűk, mint a vietnámi đ, a lengyel ł és a skandináv ø önálló kódpontok, ezért az eszköz kifejezetten d, l és o betűre cseréli őket."
+    },
+    {
+      "q": "Mi a különbség a Sima, ASCII és URL slug mód között?",
+      "a": "A Sima mód eltávolítja az ékezeteket, de megtartja az írásjeleket, szimbólumokat és nem latin írásokat. Az ASCII a cirill és görög betűket is átírja. Az URL slug minden sort kisbetűs, kötőjellel elválasztott szavakká alakít."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Tisztítandó szöveg",
+    "clear": "Törlés",
+    "loadExample": "Példa betöltése",
+    "placeholder": "Illessz be többnyelvű szöveget ide…",
+    "modeLabel": "Kimeneti mód",
+    "modePlain": "Ékezetek eltávolítása (szimbólumok megtartása)",
+    "modeAscii": "ASCII átírás (latin + cirill/görög)",
+    "modeSlug": "URL slug (kisbetűs kötőjelekkel)",
+    "expandLigatures": "Ligatúrák kibontása (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Kisbetűssé alakítás",
+    "collapseSpaces": "Felesleges szóközök összevonása",
+    "outputHeading": "Tisztított szöveg",
+    "changedChars": "módosítva",
+    "characters": "karakter",
+    "emptyPrompt": "Illessz be szöveget az ékezetek eltávolításához.",
+    "errorLimit": "A szöveg túl hosszú (maximum 500 000 karakter)."
+  }
+}

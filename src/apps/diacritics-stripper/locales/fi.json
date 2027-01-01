@@ -1,0 +1,41 @@
+{
+  "name": "Tarkkeiden poistaja",
+  "title": "Poista aksentit ja tarkkeet, muunna teksti ASCII-muotoon",
+  "summary": "Poista tarkkeet vietnamilaisesta, eurooppalaisesta, kyrillisestä ja kreikkalaisesta tekstistä tai luo siistit URL-slugit.",
+  "description": "Poista Unicode-tarkkeet, muunna erikoiskirjaimet kuten đ ja ł, pura ligatuurit ß ja æ tai translitteroi ASCII- ja URL-slug-muotoon.",
+  "keywords": "poista aksentit tarkkeet diakriitit unicode normalisointi ascii url slug",
+  "steps": [
+    "Liitä tai kirjoita monikielistä tekstiä enintään 500 000 merkkiä.",
+    "Valitse tila (Pelkkä poisto, ASCII-translitterointi tai URL-slug) ja säädä ligatuurit, pienet kirjaimet ja välilyönnit.",
+    "Kopioi siistitty teksti tai lataa se tekstitiedostona."
+  ],
+  "example": "Syöte \"Đà Nẵng & Straße\" (16 merkkiä) Pelkkä poisto -tilassa ligatuurit purettuna tuottaa \"Da Nang & Strasse\" (4 muutettua merkkiä, yhteensä 17), ja URL-slug-tilassa \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Miksi tavallinen Unicode NFD ei poista kirjaimia đ, ł tai ø?",
+      "a": "Unicode NFD erottaa vain yhdistyvät tarkemerkit peruskirjaimista. Yliviivatut kirjaimet kuten vietnamin đ, puolan ł ja pohjoismainen ø ovat omia koodipisteitään, joten työkalu muuntaa ne erikseen muotoon d, l ja o."
+    },
+    {
+      "q": "Mitä eroa on tiloilla Pelkkä poisto, ASCII ja URL-slug?",
+      "a": "Pelkkä poisto poistaa tarkkeet ja säilyttää välimerkit, symbolit ja ei-latinalaiset kirjaimet. ASCII translitteroi myös kyrilliset ja kreikkalaiset kirjaimet. URL-slug muuttaa jokaisen rivin pieniksi yhdysviivoin erotetuiksi sanoiksi."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Siistittävä teksti",
+    "clear": "Tyhjennä",
+    "loadExample": "Lataa esimerkki",
+    "placeholder": "Liitä monikielinen teksti tähän…",
+    "modeLabel": "Tulostustila",
+    "modePlain": "Poista tarkkeet (säilytä symbolit)",
+    "modeAscii": "ASCII-translitterointi (latina + kyrillinen/kreikka)",
+    "modeSlug": "URL-slug (pienet kirjaimet yhdysviivalla)",
+    "expandLigatures": "Pura ligatuurit (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Muuta pieniksi kirjaimiksi",
+    "collapseSpaces": "Tiivistä ylimääräiset välilyönnit",
+    "outputHeading": "Siistitty teksti",
+    "changedChars": "muutettu",
+    "characters": "merkkiä",
+    "emptyPrompt": "Liitä teksti tarkkeiden poistamiseksi.",
+    "errorLimit": "Teksti on liian pitkä (enintään 500 000 merkkiä)."
+  }
+}
