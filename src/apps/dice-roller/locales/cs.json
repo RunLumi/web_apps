@@ -1,0 +1,52 @@
+{
+  "name": "RPG mnohostěnné kostky",
+  "title": "Online RPG kostky (d4–d100, modifikátory a historie)",
+  "summary": "Házejte kostkami d4–d100 s pravidly kh/kl, modifikátory, statistikami a historií.",
+  "description": "Házejte RPG kostkami od d4 do d100 nebo zadejte zápis jako 4d6kh3 či 2d20kh1+5. Uvidíte každou kostku, přesné min, max, průměr i historii hodů.",
+  "keywords": "kostky rpg dnd hod d4 d6 d8 d10 d12 d20 d100 výhoda nevýhoda 4d6kh3",
+  "steps": [
+    "Klikněte na rychlou kostku (d4–d100) pro okamžitý hod nebo zvolte předvolbu jako 4d6kh3 či 2d20kh1.",
+    "Napište vlastní zápis s modifikátory nebo pravidly kh/kl (např. 2d20kh1+5 nebo 1d20+1d4-2) a stiskněte Hodit kostkami.",
+    "Prohlédněte si součet, ponechané a vyřazené kostky, přesné min/max/průměr, zkopírujte souhrn nebo projděte až 20 posledních hodů."
+  ],
+  "example": "Hod 4d6kh3 může dát [6, 4, 2, 5]: nejnižší kostka (2) se vyřadí a zůstane 6 + 5 + 4 = 15 (min 3, max 18, průměr 12.245). 2d20kh1+5 s [14, 7] nechá 14 a přičte 5 = 19 (min 6, max 25, průměr 18.825).",
+  "faqs": [
+    {
+      "q": "Jak nástroj zaručuje férové a nezkreslené hody?",
+      "a": "Všechny hody využívají kryptograficky bezpečné Web Crypto API prohlížeče (crypto.getRandomValues) se zamítacím vzorkováním, takže každá stěna 1 až N má přesně stejnou pravděpodobnost bez zkreslení modulo a bez serveru."
+    },
+    {
+      "q": "Jaká syntaxe kostek je podporována?",
+      "a": "Kombinujte až 20 členů pomocí + nebo −: běžné kostky jako 2d6 nebo d100, nechat nejvyšší (kh) jako 4d6kh3 či 2d20kh1, nechat nejnižší (kl) jako 2d20kl1 a pevné modifikátory jako +5 nebo -2. Limity jsou 1–100 kostek na člen a 2–10 000 stěn."
+    },
+    {
+      "q": "Ukládá se nebo odesílá historie hodů někam?",
+      "a": "Ne. Až 20 posledních hodů zůstává pouze v paměti této karty a zmizí po obnovení stránky nebo vyčištění historie. Hody se nikdy neukládají do úložiště prohlížeče ani neposílají po síti."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Rychlý hod",
+    "expressionLabel": "Výraz kostek",
+    "expressionPlaceholder": "např. 2d20kh1+5",
+    "expressionHint": "Podporuje NdS, kh/kl (ponechat nejvyšší/nejnižší) a +/- modifikátory.",
+    "presetsLabel": "Předvolby",
+    "rollButton": "Hodit kostkami",
+    "clearHistoryButton": "Vymazat historii",
+    "resultHeading": "Výsledek hodu",
+    "totalLabel": "Celkem",
+    "breakdownLabel": "Rozpis kostek",
+    "keptDie": "ponecháno",
+    "droppedDie": "vyřazeno",
+    "minLabel": "Min",
+    "maxLabel": "Max",
+    "avgLabel": "Prům.",
+    "historyHeading": "Historie hodů",
+    "historyExpression": "Výraz",
+    "historyBreakdown": "Hody",
+    "historyTotal": "Celkem",
+    "historyEmpty": "Zatím žádné hody. Klikněte na Hodit kostkami nebo rychlou kostku.",
+    "errorInvalid": "Zadejte platný zápis kostek (1–100 kostek/člen, 2–10 000 stěn, max. 20 členů, kh/kl v rozsahu kostek).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, max {max}, prům. {avg}",
+    "readyToRoll": "Klikněte na Hodit kostkami pro zobrazení jednotlivých hodnot."
+  }
+}

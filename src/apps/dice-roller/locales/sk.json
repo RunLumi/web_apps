@@ -1,0 +1,52 @@
+{
+  "name": "RPG mnohostenné kocky",
+  "title": "Online RPG kocky (d4–d100, modifikátory a história)",
+  "summary": "Hádžte kockami d4–d100 s pravidlami kh/kl, modifikátormi a históriou.",
+  "description": "Hádžte RPG kockami od d4 do d100 alebo vlastným zápisom ako 4d6kh3 či 2d20kh1+5. Uvidíte každú kocku, presné min, max, priemer a históriu.",
+  "keywords": "kocky rpg dnd hod d4 d6 d8 d10 d12 d20 d100 výhoda nevýhoda 4d6kh3",
+  "steps": [
+    "Kliknite na rýchlu kocku (d4–d100) pre okamžitý hod alebo vyberte predvoľbu ako 4d6kh3 či 2d20kh1.",
+    "Napíšte vlastný zápis s modifikátormi alebo pravidlami kh/kl (napr. 2d20kh1+5 alebo 1d20+1d4-2) a stlačte Hodiť kockami.",
+    "Skontrolujte súčet, ponechané a vyradené kocky, presné min/max/priemer, skopírujte súhrn alebo prezrite až 20 posledných hodov."
+  ],
+  "example": "Hod 4d6kh3 môže dať [6, 4, 2, 5]: najnižšia kocka (2) sa vyradí a ostane 6 + 5 + 4 = 15 (min 3, max 18, priemer 12.245). 2d20kh1+5 s [14, 7] nechá 14 a pripočíta 5 = 19 (min 6, max 25, priemer 18.825).",
+  "faqs": [
+    {
+      "q": "Ako nástroj zaručuje férové a neskreslené hody?",
+      "a": "Všetky hody používajú kryptograficky bezpečné Web Crypto API prehliadača (crypto.getRandomValues) so zamietacím vzorkovaním, takže každá stena 1 až N má presne rovnakú pravdepodobnosť bez modulo skreslenia a bez servera."
+    },
+    {
+      "q": "Aká syntax zápisu kociek je podporovaná?",
+      "a": "Kombinujte až 20 členov cez + alebo −: bežné kocky ako 2d6 alebo d100, ponechať najvyššie (kh) ako 4d6kh3 či 2d20kh1, ponechať najnižšie (kl) ako 2d20kl1 a pevné modifikátory ako +5 či -2. Limity: 1–100 kociek/člen a 2–10 000 stien."
+    },
+    {
+      "q": "Ukladá sa alebo odosiela história mojich hodov niekam?",
+      "a": "Nie. Až 20 posledných hodov ostáva iba v pamäti tejto karty a zmizne po obnovení stránky alebo vymazaní histórie. Hody sa nikdy neukladajú do úložiska prehliadača ani neposielajú po sieti."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Rýchly hod",
+    "expressionLabel": "Výraz kociek",
+    "expressionPlaceholder": "napr. 2d20kh1+5",
+    "expressionHint": "Podporuje NdS, kh/kl (ponechať najvyššie/najnižšie) a +/- modifikátory.",
+    "presetsLabel": "Predvoľby",
+    "rollButton": "Hodiť kockami",
+    "clearHistoryButton": "Vymazať históriu",
+    "resultHeading": "Výsledok hodu",
+    "totalLabel": "Súčet",
+    "breakdownLabel": "Rozpis kociek",
+    "keptDie": "ponechaná",
+    "droppedDie": "vyradená",
+    "minLabel": "Min",
+    "maxLabel": "Max",
+    "avgLabel": "Priem.",
+    "historyHeading": "História hodov",
+    "historyExpression": "Výraz",
+    "historyBreakdown": "Hody",
+    "historyTotal": "Súčet",
+    "historyEmpty": "Zatiaľ žiadne hody. Kliknite na Hodiť kockami alebo na rýchlu kocku.",
+    "errorInvalid": "Zadajte platný zápis kociek (1–100 kociek/člen, 2–10 000 stien, max. 20 členov, kh/kl v rozsahu kociek).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, max {max}, priem. {avg}",
+    "readyToRoll": "Kliknite na Hodiť kockami pre zobrazenie jednotlivých hodnôt."
+  }
+}

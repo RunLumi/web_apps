@@ -1,0 +1,45 @@
+{
+  "name": "CSS senka teksta i neonski sjaj",
+  "title": "Generator za CSS text-shadow i neon efekat uživo",
+  "summary": "Složite višeslojne CSS senke teksta ili neon sjaj i kopirajte pravilo.",
+  "description": "Napravite višeslojne CSS text-shadow i neon efekte sa pregledom uživo. Podesite pomeraj, zamućenje, neprozirnost i boje pa kopirajte CSS.",
+  "keywords": "css text-shadow neon sjaj generator senka teksta tipografija",
+  "steps": [
+    "Izaberite šablon (Meko, Neonski sjaj, Oštar retro ili 3D ekstruzija) ili uredite tekst i boje.",
+    "Dodajte do 6 slojeva senke i podesite vodoravni/uspravni pomeraj, zamućenje, neprozirnost i boju.",
+    "Kopirajte generisano pravilo text-shadow CSS ili podelite podešavanja putem linka."
+  ],
+  "example": "Dva sloja bez pomeraja—6 px zamućenja u #ffffff (95%) i 18 px u #22d3ee (85%)—daju: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Kako radi neonski sjaj u CSS text-shadow?",
+      "a": "Neonski sjaj slaže više slojeva senke bez pomeraja (0px vodoravno, 0px uspravno) sa rastućim zamućenjem—svetlo jezgro okruženo širim zasićenim oreolima."
+    },
+    {
+      "q": "Koliko slojeva senke mogu da dodam i podelim?",
+      "a": "Možete kombinovati do 6 nezavisnih slojeva. Kopiranje linka kodira boju teksta, pozadinu i svaki sloj u URL fragment posle # bez slanja podataka na server."
+    }
+  ],
+  "ui": {
+    "presets": "Šabloni",
+    "presetSoft": "Meko",
+    "presetNeon": "Neonski sjaj",
+    "presetRetro": "Oštar retro",
+    "presetExtrude": "3D ekstruzija",
+    "previewText": "Tekst pregleda",
+    "defaultPreviewText": "NEONSKI SJAJ",
+    "textColor": "Boja teksta",
+    "bgColor": "Pozadina",
+    "layers": "Slojevi senke",
+    "layer": "Sloj",
+    "addLayer": "Dodaj sloj",
+    "removeLayer": "Ukloni sloj",
+    "x": "Vodoravni pomeraj",
+    "y": "Uspravni pomeraj",
+    "blur": "Radijus zamućenja",
+    "alpha": "Neprozirnost",
+    "layerColor": "Boja sloja",
+    "invalidLink": "Nevažeći link podešavanja. Prikazuju se podrazumevana.",
+    "copyCss": "Kopiraj CSS"
+  }
+}

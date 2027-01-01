@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow in neonski sij",
+  "title": "Generator CSS text-shadow in neonskega sija v živo",
+  "summary": "Sestavite večplastne sence besedila CSS ali neonski sij in kopirajte kodo.",
+  "description": "Ustvarite večplastne učinke CSS text-shadow in neona s predogledom v živo. Prilagodite odmik, zameglitev, motnost in barve ter kopirajte CSS.",
+  "keywords": "css text-shadow neonski sij generator senca besedila tipografija",
+  "steps": [
+    "Izberite prednastavitev (Mehko, Neonski sij, Trdi retro ali 3D iztis) ali uredite besedilo in barve.",
+    "Dodajte do 6 plasti sence in nastavite vodoravni/navpični odmik, zameglitev, motnost ter barvo.",
+    "Kopirajte ustvarjeno pravilo text-shadow CSS ali delite nastavitve s povezavo."
+  ],
+  "example": "Dve plasti brez odmika—6 px zameglitve #ffffff (95%) in 18 px #22d3ee (85%)—vrneta: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Kako deluje neonski sij v CSS text-shadow?",
+      "a": "Neonski sij nalaga več plasti sence brez odmika (0px vodoravno, 0px navpično) z naraščajočim polmerom zameglitve—svetlo jedro in širši nasičeni siji."
+    },
+    {
+      "q": "Koliko plasti sence lahko dodam in delim?",
+      "a": "Združite lahko do 6 neodvisnih plasti. Kopiranje povezave kodira barvo besedila, ozadje in vsako plast v del URL-ja za # brez pošiljanja na strežnik."
+    }
+  ],
+  "ui": {
+    "presets": "Prednastavitve",
+    "presetSoft": "Mehko",
+    "presetNeon": "Neonski sij",
+    "presetRetro": "Trdi retro",
+    "presetExtrude": "3D iztis",
+    "previewText": "Besedilo predogleda",
+    "defaultPreviewText": "NEONSKI SIJ",
+    "textColor": "Barva besedila",
+    "bgColor": "Ozadje",
+    "layers": "Plasti sence",
+    "layer": "Plast",
+    "addLayer": "Dodaj plast",
+    "removeLayer": "Odstrani plast",
+    "x": "Vodoravni odmik",
+    "y": "Navpični odmik",
+    "blur": "Polmer zameglitve",
+    "alpha": "Motnost",
+    "layerColor": "Barva plasti",
+    "invalidLink": "Neveljavna povezava nastavitev. Prikazane so privzete.",
+    "copyCss": "Kopiraj CSS"
+  }
+}

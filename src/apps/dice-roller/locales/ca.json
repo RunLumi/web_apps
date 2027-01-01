@@ -1,0 +1,52 @@
+{
+  "name": "Llançador de daus RPG",
+  "title": "Llançador de daus RPG (d4–d100, modificadors i historial)",
+  "summary": "Llença daus d4 a d100 amb regles kh/kl, modificadors, mitjanes i historial.",
+  "description": "Llença daus polièdrics RPG de d4 a d100 o expressions com 4d6kh3 i 2d20kh1+5. Consulta cada dau, mínim, màxim, mitjana i darreres tirades.",
+  "keywords": "llançador daus rpg dnd d4 d6 d8 d10 d12 d20 d100 avantatge 4d6kh3 aleatori",
+  "steps": [
+    "Fes clic en un dau ràpid (d4–d100) per a una tirada instantània o tria un preajust com 4d6kh3 o 2d20kh1.",
+    "Escriu una expressió amb modificadors o regles kh/kl (p. ex. 2d20kh1+5 o 1d20+1d4-2) i prem Llençar daus.",
+    "Revisa el total, els daus conservats i descartats, el mínim/màxim/mitjana, copia el resum o consulta fins a 20 tirades recents."
+  ],
+  "example": "Tirar 4d6kh3 pot donar [6, 4, 2, 5]: el dau més baix (2) es descarta i queda 6 + 5 + 4 = 15 (mín. 3, màx. 18, mitjana exacta 12.245). 2d20kh1+5 amb [14, 7] conserva el 14 i suma 5 = 19 (mín. 6, màx. 25, mitjana 18.825).",
+  "faqs": [
+    {
+      "q": "Com garanteix l'eina tirades justes i sense biaix?",
+      "a": "Totes les tirades utilitzen la Web Crypto API criptogràficament segura del navegador (crypto.getRandomValues) amb mostreig per rebuig, així cada cara d'1 a N té exactament la mateixa probabilitat sense biaix modulo ni crides a servidor."
+    },
+    {
+      "q": "Quina sintaxi d'expressions s'admet?",
+      "a": "Combina fins a 20 termes amb + o −: daus estàndard com 2d6 o d100, conservar els més alts (kh) com 4d6kh3 o 2d20kh1, conservar els més baixos (kl) com 2d20kl1 i modificadors fixos com +5 o -2. Límits: 1–100 daus/terme i 2–10.000 cares."
+    },
+    {
+      "q": "Es desa o s'envia el meu historial de tirades enlloc?",
+      "a": "No. Fins a 20 tirades recents es mantenen només a la memòria de la pestanya i desapareixen en recarregar la pàgina o buidar l'historial. No es desen a l'emmagatzematge del navegador ni s'envien per la xarxa."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Tirada ràpida",
+    "expressionLabel": "Expressió de daus",
+    "expressionPlaceholder": "p. ex. 2d20kh1+5",
+    "expressionHint": "Admet NdS, kh/kl (conservar més alts/baixos) i modificadors +/-.",
+    "presetsLabel": "Preajustos",
+    "rollButton": "Llençar daus",
+    "clearHistoryButton": "Buida l'historial",
+    "resultHeading": "Resultat de la tirada",
+    "totalLabel": "Total",
+    "breakdownLabel": "Desglossament de daus",
+    "keptDie": "conservat",
+    "droppedDie": "descartat",
+    "minLabel": "Mín.",
+    "maxLabel": "Màx.",
+    "avgLabel": "Mitj.",
+    "historyHeading": "Historial de tirades",
+    "historyExpression": "Expressió",
+    "historyBreakdown": "Tirades",
+    "historyTotal": "Total",
+    "historyEmpty": "Encara no hi ha tirades. Prem Llençar daus o un dau ràpid per començar.",
+    "errorInvalid": "Introdueix una notació vàlida (1–100 daus/terme, 2–10.000 cares, màx. 20 termes, kh/kl dins dels daus llençats).",
+    "copySummary": "{expr} = {total} ({breakdown}) | mín. {min}, màx. {max}, mitj. {avg}",
+    "readyToRoll": "Prem Llençar daus per veure els valors de cada dau."
+  }
+}

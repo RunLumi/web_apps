@@ -1,0 +1,52 @@
+{
+  "name": "RPG sokoldalú kockadobó",
+  "title": "RPG kockadobó (d4–d100, módosítók és előzmények)",
+  "summary": "Dobj d4–d100 kockákkal kh/kl szabályokkal, módosítókkal és előzményekkel.",
+  "description": "Dobj RPG kockákkal d4-től d100-ig vagy egyéni képlettel, mint 4d6kh3 és 2d20kh1+5. Lásd minden kockát, a pontos min, max, átlag és előző dobást.",
+  "keywords": "kockadobó rpg dnd d4 d6 d8 d10 d12 d20 d100 előny hátrány 4d6kh3 véletlen",
+  "steps": [
+    "Kattints egy gyors kockára (d4–d100) az azonnali dobáshoz, vagy válassz előbeállítást (pl. 4d6kh3 vagy 2d20kh1).",
+    "Írj be egyéni kockaképletet módosítókkal vagy kh/kl szabállyal (pl. 2d20kh1+5 vagy 1d20+1d4-2), majd nyomd meg a Dobás gombot.",
+    "Nézd meg az összeget, a megtartott és eldobott kockákat, a pontos min/max/átlagot, másold ki vagy tekintsd át a legutóbbi 20 dobást."
+  ],
+  "example": "A 4d6kh3 dobás adhat [6, 4, 2, 5]-öt: a legkisebb (2) kiesik, így 6 + 5 + 4 = 15 (min 3, max 18, pontos átlag 12.245). A 2d20kh1+5 [14, 7]-tel megtartja a 14-et és hozzáad 5-öt = 19 (min 6, max 25, átlag 18.825).",
+  "faqs": [
+    {
+      "q": "Hogyan garantálja az eszköz a pártatlan dobásokat?",
+      "a": "Minden dobás a böngésző kriptográfiailag biztonságos Web Crypto API-ját (crypto.getRandomValues) használja elutasításos mintavétellel, így 1-től N-ig minden oldal azonos eséllyel esik, modulo torzítás és szerverhívás nélkül."
+    },
+    {
+      "q": "Milyen kocka-jelölések támogatottak?",
+      "a": "Legfeljebb 20 tag kombinálható + vagy − jellel: normál kockák (2d6, d100), legnagyobb megtartása (kh: 4d6kh3, 2d20kh1), legkisebb megtartása (kl: 2d20kl1) és fix módosítók (+5, -2). Korlát: 1–100 kocka/tag, 2–10 000 oldal."
+    },
+    {
+      "q": "Mentésre vagy elküldésre kerül a dobáselőzményem?",
+      "a": "Nem. Legfeljebb 20 friss dobás csak a lap memóriájában marad, és frissítéskor vagy törléskor eltűnik. A dobások nem kerülnek böngészőtárba és nem mennek ki a hálózatra."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Gyors dobás",
+    "expressionLabel": "Kockaképlet",
+    "expressionPlaceholder": "pl. 2d20kh1+5",
+    "expressionHint": "Támogatja: NdS, kh/kl (legnagyobb/legkisebb megtartása) és +/- módosítók.",
+    "presetsLabel": "Előbeállítások",
+    "rollButton": "Dobás",
+    "clearHistoryButton": "Előzmények törlése",
+    "resultHeading": "Dobás eredménye",
+    "totalLabel": "Összeg",
+    "breakdownLabel": "Kockák bontása",
+    "keptDie": "megtartva",
+    "droppedDie": "eldobva",
+    "minLabel": "Min",
+    "maxLabel": "Max",
+    "avgLabel": "Átl.",
+    "historyHeading": "Dobáselőzmények",
+    "historyExpression": "Képlet",
+    "historyBreakdown": "Dobások",
+    "historyTotal": "Összeg",
+    "historyEmpty": "Még nincs dobás. Kattints a Dobás vagy egy gyors kocka gombra.",
+    "errorInvalid": "Adj meg érvényes jelölést (1–100 kocka/tag, 2–10 000 oldal, max. 20 tag, kh/kl a dobott kockákon belül).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, max {max}, átl. {avg}",
+    "readyToRoll": "Kattints a Dobás gombra az egyedi kockaértékekhez."
+  }
+}

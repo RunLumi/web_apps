@@ -1,0 +1,52 @@
+{
+  "name": "RPG-terningkaster",
+  "title": "RPG-terningkaster (d4–d100, modifikatorer og historikk)",
+  "summary": "Kast d4 til d100 med kh/kl-regler, modifikatorer, eksakte odds og historikk.",
+  "description": "Kast RPG-terninger fra d4 til d100 eller egne uttrykk som 4d6kh3 og 2d20kh1+5. Se hver terning, eksakt min, maks, snitt og nylige kast.",
+  "keywords": "terningkaster rpg dnd d4 d6 d8 d10 d12 d20 d100 fordel ulempe 4d6kh3",
+  "steps": [
+    "Klikk på en hurtigterning (d4–d100) for et direkte kast, eller velg en forhåndsinnstilling som 4d6kh3 eller 2d20kh1.",
+    "Skriv et eget terninguttrykk med modifikatorer eller kh/kl-regler (f.eks. 2d20kh1+5 eller 1d20+1d4-2) og trykk Kast terninger.",
+    "Se summen, beholdte og forkastede terninger, eksakt min/maks/snitt, kopier sammendraget eller sjekk opptil 20 nylige kast."
+  ],
+  "example": "4d6kh3 kan gi [6, 4, 2, 5]: laveste terning (2) forkastes og gir 6 + 5 + 4 = 15 (min 3, maks 18, eksakt snitt 12.245). 2d20kh1+5 med [14, 7] beholder 14 og legger til 5 for 19 (min 6, maks 25, eksakt snitt 18.825).",
+  "faqs": [
+    {
+      "q": "Hvordan sikrer verktøyet rettferdige og tilfeldige terningkast?",
+      "a": "Alle kast bruker nettleserens kryptografisk sikre Web Crypto API (crypto.getRandomValues) med avvisningssampling slik at hver side fra 1 til N får nøyaktig lik sannsynlighet uten modulo-skjevhet eller serverkall."
+    },
+    {
+      "q": "Hvilken terningnotasjon støttes?",
+      "a": "Kombiner opptil 20 ledd med + eller −: standardterninger som 2d6 eller d100, behold høyeste (kh) som 4d6kh3 eller 2d20kh1, behold laveste (kl) som 2d20kl1 og faste modifikatorer som +5 eller -2. Grenser: 1–100 terninger per ledd og 2–10 000 sider."
+    },
+    {
+      "q": "Lagres eller sendes kasthistorikken min noe sted?",
+      "a": "Nei. Opptil 20 nylige kast lagres kun i fanens minne og forsvinner når du laster siden på nytt eller tømmer historikken. Kast lagres aldri lokalt på disk eller sendes over nettverket."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Hurtigkast",
+    "expressionLabel": "Terninguttrykk",
+    "expressionPlaceholder": "f.eks. 2d20kh1+5",
+    "expressionHint": "Støtter NdS, kh/kl (behold høyeste/laveste) og +/- modifikatorer.",
+    "presetsLabel": "Forhåndsinnstillinger",
+    "rollButton": "Kast terninger",
+    "clearHistoryButton": "Tøm historikk",
+    "resultHeading": "Kastresultat",
+    "totalLabel": "Sum",
+    "breakdownLabel": "Terningfordeling",
+    "keptDie": "beholdt",
+    "droppedDie": "forkastet",
+    "minLabel": "Min",
+    "maxLabel": "Maks",
+    "avgLabel": "Snitt",
+    "historyHeading": "Kasthistorikk",
+    "historyExpression": "Uttrykk",
+    "historyBreakdown": "Kast",
+    "historyTotal": "Sum",
+    "historyEmpty": "Ingen kast ennå. Klikk Kast terninger eller en hurtigterning for å starte.",
+    "errorInvalid": "Skriv gyldig terningnotasjon (1–100 terninger per ledd, 2–10 000 sider, maks 20 ledd, kh/kl innenfor antall kastede terninger).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, maks {max}, snitt {avg}",
+    "readyToRoll": "Klikk Kast terninger for å se enkeltverdier."
+  }
+}

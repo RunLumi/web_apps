@@ -1,0 +1,52 @@
+{
+  "name": "RPG-tärningskastare",
+  "title": "RPG-tärningskastare (d4–d100, modifierare & historik)",
+  "summary": "Slå d4 till d100 med kh/kl-regler, modifierare, exakta odds och historik.",
+  "description": "Slå RPG-tärningar från d4 till d100 eller egna uttryck som 4d6kh3 och 2d20kh1+5. Se varje tärning, exakt min, max, snitt och senaste kast.",
+  "keywords": "tärningskastare rpg dnd d4 d6 d8 d10 d12 d20 d100 fördel nackdel 4d6kh3",
+  "steps": [
+    "Klicka på en snabbtärning (d4–d100) för ett direktkast, eller välj en förinställning som 4d6kh3 eller 2d20kh1.",
+    "Skriv ett eget tärningsuttryck med modifierare eller kh/kl-regler (t.ex. 2d20kh1+5 eller 1d20+1d4-2) och klicka Slå tärningar.",
+    "Granska summan, behållna och borttagna tärningar, exakt min/max/snitt, kopiera sammanfattningen eller se upp till 20 senaste kast."
+  ],
+  "example": "4d6kh3 kan ge [6, 4, 2, 5]: den lägsta tärningen (2) tas bort och ger 6 + 5 + 4 = 15 (min 3, max 18, exakt snitt 12.245). 2d20kh1+5 med [14, 7] behåller 14 och lägger till 5 för 19 (min 6, max 25, exakt snitt 18.825).",
+  "faqs": [
+    {
+      "q": "Hur garanterar verktyget rättvisa, opartiska tärningskast?",
+      "a": "Alla kast använder webbläsarens kryptografiskt säkra Web Crypto API (crypto.getRandomValues) med förkastningssampling så varje sida från 1 till N får exakt samma sannolikhet utan modulofel eller serveranrop."
+    },
+    {
+      "q": "Vilken syntax för tärningsuttryck stöds?",
+      "a": "Kombinera upp till 20 termer med + eller −: vanliga tärningar som 2d6 eller d100, behåll högsta (kh) som 4d6kh3 eller 2d20kh1, behåll lägsta (kl) som 2d20kl1 och fasta modifierare som +5 eller -2. Gränser: 1–100 tärningar per term och 2–10 000 sidor."
+    },
+    {
+      "q": "Sparas eller skickas min kasthistorik någonstans?",
+      "a": "Nej. Upp till 20 senaste kast hålls bara i flikens minne och försvinner när du laddar om sidan eller rensar historiken. Kast sparas aldrig i webbläsarlagring eller skickas över nätverket."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Snabbkast",
+    "expressionLabel": "Tärningsuttryck",
+    "expressionPlaceholder": "t.ex. 2d20kh1+5",
+    "expressionHint": "Stöder NdS, kh/kl (behåll högsta/lägsta) och +/- modifierare.",
+    "presetsLabel": "Förinställningar",
+    "rollButton": "Slå tärningar",
+    "clearHistoryButton": "Rensa historik",
+    "resultHeading": "Kastresultat",
+    "totalLabel": "Summa",
+    "breakdownLabel": "Tärningsfördelning",
+    "keptDie": "behållen",
+    "droppedDie": "borttagen",
+    "minLabel": "Min",
+    "maxLabel": "Max",
+    "avgLabel": "Snitt",
+    "historyHeading": "Kasthistorik",
+    "historyExpression": "Uttryck",
+    "historyBreakdown": "Kast",
+    "historyTotal": "Summa",
+    "historyEmpty": "Inga kast ännu. Klicka Slå tärningar eller en snabbtärning för att börja.",
+    "errorInvalid": "Ange giltig tärningsnotation (1–100 tärningar per term, 2–10 000 sidor, max 20 termer, kh/kl inom antal slagna tärningar).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, max {max}, snitt {avg}",
+    "readyToRoll": "Klicka Slå tärningar för att se enskilda tärningsvärden."
+  }
+}

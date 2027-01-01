@@ -1,0 +1,52 @@
+{
+  "name": "Wielościenne kostki RPG",
+  "title": "Symulator kostek RPG (d4–d100, modyfikatory i historia)",
+  "summary": "Rzucaj kostkami d4–d100 z regułami kh/kl, modyfikatorami, statystykami i historią.",
+  "description": "Rzucaj kostkami RPG od d4 do d100 lub własnym wzorem jak 4d6kh3 i 2d20kh1+5. Sprawdź każdą kostkę, dokładne min, maks, średnią i historię.",
+  "keywords": "kostki rpg dnd symulator rzut k4 k6 k8 k10 k12 k20 k100 4d6kh3 losowy",
+  "steps": [
+    "Kliknij przycisk szybkiej kostki (d4–d100) dla pojedynczego rzutu albo wybierz preset, np. 4d6kh3 lub 2d20kh1.",
+    "Wpisz własne wyrażenie z modyfikatorami lub regułami kh/kl (np. 2d20kh1+5 lub 1d20+1d4-2) i kliknij Rzuć kostkami.",
+    "Sprawdź sumę, zachowane i odrzucone kostki, dokładne min/maks/średnią, skopiuj wynik lub przejrzyj 20 ostatnich rzutów."
+  ],
+  "example": "Rzut 4d6kh3 daje np. [6, 4, 2, 5]: najniższa kostka (2) odpada, więc 6 + 5 + 4 = 15 (min 3, maks 18, średnia 12.245). 2d20kh1+5 z [14, 7] zachowuje 14 i dodaje 5 = 19 (min 6, maks 25, średnia 18.825).",
+  "faqs": [
+    {
+      "q": "Jak narzędzie zapewnia uczciwe i nieobciążone rzuty?",
+      "a": "Wszystkie rzuty korzystają z kryptograficznie bezpiecznego Web Crypto API przeglądarki (crypto.getRandomValues) z próbkowaniem z odrzucaniem, więc każda ścianka 1–N ma identyczne prawdopodobieństwo bez błędu modulo i zapytań do serwera."
+    },
+    {
+      "q": "Jaka składnia rzutów jest obsługiwana?",
+      "a": "Łącz do 20 członów znakami + lub −: zwykłe kostki jak 2d6 czy d100, zachowaj najwyższe (kh) jak 4d6kh3 lub 2d20kh1, zachowaj najniższe (kl) jak 2d20kl1 oraz stałe modyfikatory jak +5 lub -2. Limity: 1–100 kostek na człon i 2–10 000 ścianek."
+    },
+    {
+      "q": "Czy historia rzutów jest gdzieś zapisywana lub wysyłana?",
+      "a": "Nie. Do 20 ostatnich rzutów pozostaje wyłącznie w pamięci tej karty i znika po odświeżeniu strony lub kliknięciu Wyczyść historię. Wyniki nigdy nie trafiają do pamięci przeglądarki ani do sieci."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Szybki rzut",
+    "expressionLabel": "Wyrażenie kostkowe",
+    "expressionPlaceholder": "np. 2d20kh1+5",
+    "expressionHint": "Obsługuje NdS, kh/kl (zachowaj najwyższe/najniższe) i modyfikatory +/-.",
+    "presetsLabel": "Presety",
+    "rollButton": "Rzuć kostkami",
+    "clearHistoryButton": "Wyczyść historię",
+    "resultHeading": "Wynik rzutu",
+    "totalLabel": "Suma",
+    "breakdownLabel": "Rozkład kostek",
+    "keptDie": "zachowana",
+    "droppedDie": "odrzucona",
+    "minLabel": "Min",
+    "maxLabel": "Maks",
+    "avgLabel": "Śr.",
+    "historyHeading": "Historia rzutów",
+    "historyExpression": "Wyrażenie",
+    "historyBreakdown": "Rzuty",
+    "historyTotal": "Suma",
+    "historyEmpty": "Brak rzutów. Kliknij Rzuć kostkami lub szybką kostkę, aby zacząć.",
+    "errorInvalid": "Wpisz poprawną notację (1–100 kostek/człon, 2–10 000 ścianek, maks. 20 członów, kh/kl w granicach liczby kostek).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, maks {max}, śr. {avg}",
+    "readyToRoll": "Kliknij Rzuć kostkami, aby zobaczyć wyniki pojedynczych kości."
+  }
+}
