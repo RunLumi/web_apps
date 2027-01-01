@@ -1,0 +1,43 @@
+{
+  "name": "Konverter Notasi Ilmiah & Angka Penting",
+  "title": "Konverter notasi ilmiah, E-notation, dan teknik",
+  "summary": "Konversi angka antara format desimal, ilmiah, E-notation, dan teknik dengan hitungan serta pembulatan angka penting yang akurat.",
+  "description": "Urai desimal, E-notation, dan ekspresi × 10^ secara tepat, hitung angka penting, bulatkan ke 1–15 digit, lalu salin hasilnya.",
+  "keywords": "konverter notasi ilmiah angka penting e-notation notasi teknik pembulatan orde besaran",
+  "steps": [
+    "Masukkan angka dalam format desimal (0.00450), E-notation (6.022e23), atau × 10^ (4.5 × 10^-3), atau pilih contoh cepat.",
+    "Secara opsional aktifkan pembulatan angka penting dan geser pengatur antara 1 dan 15 digit.",
+    "Baca notasi ilmiah, E-notation, notasi teknik, desimal, jumlah angka penting, dan orde besaran lalu salin hasilnya."
+  ],
+  "example": "Mengonversi 0.00450 menghitung 3 angka penting (nol di depan diabaikan, nol di belakang titik desimal dihitung) dan menghasilkan 4.50 × 10^-3, 4.50e-3, serta notasi teknik 4.50 × 10^-3. Membulatkan 299792458 ke 3 angka penting memberi 3.00 × 10^8 (3.00e8, teknik 300 × 10^6, desimal 300000000).",
+  "faqs": [
+    {
+      "q": "Bagaimana angka nol dihitung sebagai angka penting?",
+      "a": "Nol di depan angka bukan nol pertama (seperti 0.0045) bukan angka penting. Nol di antara angka bukan nol (1005) dan nol di belakang titik desimal (0.00450 atau 120.0) adalah angka penting. Nol di akhir bilangan bulat tanpa titik (1200) tidak dihitung kecuali ditulis titik di akhir (1200.)."
+    },
+    {
+      "q": "Apa perbedaan notasi ilmiah dan notasi teknik?",
+      "a": "Notasi ilmiah menormalkan mantisa antara 1 dan 10 (misalnya 1.234 × 10^5), sedangkan notasi teknik membatasi eksponen ke kelipatan 3 agar mantisa berada antara 1 dan 1000 (123.4 × 10^3), sejalan dengan awalan SI kilo, mega, mili, dan mikro."
+    },
+    {
+      "q": "Bagaimana pembulatan menangani carry seperti 9.99 ke 2 angka penting?",
+      "a": "Pembulatan memakai aritmetika string desimal eksak dengan aturan setengah menjauhi nol. Saat pembulatan melewati digit pertama—seperti 9.99 ke 2 angka penting—mantisa berubah menjadi 1.0 dan eksponen bertambah 1 menjadi 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Angka atau ekspresi ilmiah",
+    "inputPlaceholder": "mis. 0.00450, 6.022e23, atau 4.5 × 10^-3",
+    "presetsLabel": "Contoh cepat",
+    "roundToggle": "Bulatkan ke angka penting",
+    "targetSigFigsLabel": "Angka penting",
+    "resultHeading": "Format hasil konversi",
+    "scientificLabel": "Notasi ilmiah",
+    "eNotationLabel": "E-notation",
+    "engineeringLabel": "Notasi teknik",
+    "decimalLabel": "Desimal standar",
+    "sigFigsLabel": "Angka penting",
+    "orderOfMagnitudeLabel": "Orde besaran",
+    "copyENotation": "Salin E-notation",
+    "errorInvalidNumber": "Masukkan angka valid (desimal, E-notation, atau × 10^) dengan eksponen dalam rentang ±300."
+  }
+}
