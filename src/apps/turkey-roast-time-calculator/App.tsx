@@ -41,6 +41,9 @@ import {
   type TimelineStepId,
   type UnitSystem,
 } from './roastMath';
+// A linked file, not <style>: it is cached and a stricter style-src can't block it.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 const CUT_LABEL_KEYS: Record<CutId, string> = {
   'whole-turkey': 'cutWholeTurkey',
@@ -468,17 +471,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div className="stack" dir={dir}>
-      <style>{`
-        @media print {
-          .no-print { display: none !important; }
-          .kitchen-print-card {
-            border: 1px solid #111827 !important;
-            box-shadow: none !important;
-            break-inside: avoid;
-          }
-          body { background: #ffffff !important; color: #111827 !important; }
-        }
-      `}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {/* Presets & unit toggle bar */}
       <section className="panel stack no-print">
@@ -782,7 +775,7 @@ export default function App({ lang, ui, common }: AppProps) {
         </div>
 
         {/* Right: Results, Timeline & Printable Cheat-Sheet */}
-        <div className="stack kitchen-print-card">
+        <div className="stack kitchen-print-card" data-print-area>
           {calc && (
             <>
               <section className="panel stack">

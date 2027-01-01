@@ -58,6 +58,10 @@ import {
   type SheetSide,
   type StarterDeckId,
 } from './flashcardSheet';
+import { usePrintPage } from '../../lib/print-page';
+// A linked file, not <style>: it is cached and a stricter style-src can't block it.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 const DECK_TITLE_KEYS: Record<StarterDeckId, string> = {
   spanish: 'deckSpanish',
@@ -860,7 +864,7 @@ export default function App({ lang, ui, common }: AppProps) {
     }
     return list;
   }, [totalPages]);
-  const paperDimCss = `${layout.widthMm}mm ${layout.heightMm}mm`;
+  usePrintPage(`${layout.widthMm}mm ${layout.heightMm}mm`, '0');
 
   const formatMm = (value: number): string =>
     `${formatNumber(lang, value, { minimumFractionDigits: value % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 })} ${ui.unitMm}`;
@@ -885,159 +889,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div dir={dir} className="fc-studio">
-      <style>{`
-        .fc-studio {
-          display: flex;
-          flex-direction: column;
-          gap: 1.25rem;
-        }
-        .fc-preview-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-          gap: 1rem;
-          align-items: start;
-        }
-        .fc-sheet-card {
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-          min-width: 0;
-        }
-        .fc-sheet-frame {
-          background: #ffffff;
-          border: 1px solid var(--border, #d4d4d8);
-          border-radius: 10px;
-          overflow: hidden;
-          box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-        }
-        .fc-card-list {
-          display: flex;
-          flex-direction: column;
-          gap: 0.55rem;
-          max-height: 360px;
-          overflow-y: auto;
-          padding-inline-end: 0.25rem;
-        }
-        .fc-card-row {
-          display: grid;
-          grid-template-columns: auto 1fr 1fr auto;
-          gap: 0.45rem;
-          align-items: center;
-          padding: 0.45rem;
-          border: 1px solid var(--border, #e4e4e7);
-          border-radius: 8px;
-          background: var(--surface, #fafafa);
-        }
-        .fc-card-row input {
-          min-width: 0;
-          width: 100%;
-        }
-        .fc-chip-group {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.45rem;
-        }
-        .fc-check-row {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          font-size: 0.92rem;
-          cursor: pointer;
-        }
-        .fc-check-row input[type="checkbox"] {
-          width: 1rem;
-          height: 1rem;
-          flex-shrink: 0;
-        }
-        .fc-pill {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.35rem;
-          padding: 0.2rem 0.6rem;
-          border-radius: 999px;
-          border: 1px solid var(--border, #d4d4d8);
-          font-size: 0.78rem;
-          font-weight: 600;
-          background: var(--surface, #f8fafc);
-          color: var(--ink, #18181b);
-        }
-        .fc-stats-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-          gap: 0.65rem;
-        }
-        .fc-alert {
-          padding: 0.65rem 0.85rem;
-          border-radius: 8px;
-          border: 1px solid #fca5a5;
-          background: #fef2f2;
-          color: #991b1b;
-          font-size: 0.9rem;
-        }
-        .fc-status {
-          padding: 0.6rem 0.85rem;
-          border-radius: 8px;
-          border: 1px solid #86efac;
-          background: #f0fdf4;
-          color: #166534;
-          font-size: 0.9rem;
-        }
-        .fc-warn-box {
-          padding: 0.6rem 0.8rem;
-          border-radius: 8px;
-          border: 1px solid #fcd34d;
-          background: #fffbeb;
-          color: #92400e;
-          font-size: 0.84rem;
-        }
-        .fc-warn-box ul {
-          margin: 0.35rem 0 0;
-          padding-inline-start: 1.15rem;
-        }
-        .fc-print-only {
-          display: none;
-        }
-        @media (max-width: 600px) {
-          .fc-card-row {
-            grid-template-columns: auto 1fr auto;
-          }
-          .fc-card-row .fc-card-back {
-            grid-column: 1 / -1;
-          }
-        }
-        @media print {
-          @page {
-            size: ${paperDimCss};
-            margin: 0;
-          }
-          body * {
-            visibility: hidden !important;
-          }
-          .fc-print-only,
-          .fc-print-only * {
-            visibility: visible !important;
-          }
-          .fc-print-only {
-            display: block !important;
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            background: #ffffff;
-            z-index: 99999;
-          }
-          .fc-print-sheet {
-            width: ${layout.widthMm}mm;
-            height: ${layout.heightMm}mm;
-            break-after: page;
-            page-break-after: always;
-            overflow: hidden;
-          }
-          .fc-print-sheet:last-child {
-            break-after: auto;
-            page-break-after: auto;
-          }
-        }
-      `}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       <div className="split">
         {/* LEFT COLUMN: Deck Editor, Sheet Geometry, Style & Overlays */}
@@ -1653,9 +1505,9 @@ export default function App({ lang, ui, common }: AppProps) {
       </div>
 
       {/* Dedicated print-only full-deck alternating sheets */}
-      <div className="fc-print-only" aria-hidden="true">
+      <div className="fc-print-only" data-print-area aria-hidden="true">
         {printSheets.map((item) => (
-          <div key={`print-${item.pageIndex}-${item.side}`} className="fc-print-sheet">
+          <div key={`print-${item.pageIndex}-${item.side}`} className="fc-print-sheet" style={{ width: `${layout.widthMm}mm`, height: `${layout.heightMm}mm` }}>
             <SheetSvgPreview
               cards={cards}
               pageIndex={item.pageIndex}

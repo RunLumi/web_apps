@@ -1,0 +1,12 @@
+@media print {
+  /* Also hides the form when invalid input leaves nothing in the print area. */
+  .rent-receipt-no-print {
+    display: none !important;
+  }
+  .rent-receipt-print-zone {
+    padding: 0.25in !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}

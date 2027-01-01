@@ -73,6 +73,9 @@ import {
   type SortMode,
   type TemplateId,
 } from './matrix';
+// A linked file, not <style>: it is cached and a stricter style-src can't block it.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 type QuickAddState = {
   title: string;
@@ -196,53 +199,6 @@ function initialQuickAdds(): Record<QuadrantId, QuickAddState> {
 function formatRatio(lang: AppProps['lang'], ratio: number): string {
   return formatPercent(lang, Number.isFinite(ratio) ? Math.max(0, Math.min(1, ratio)) : 0);
 }
-
-const SCOPED_CSS = `
-.epm-wrap { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
-.epm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
-.epm-chart-row { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: center; }
-@media (min-width: 680px) {
-  .epm-chart-row { grid-template-columns: 112px minmax(0, 1fr); }
-}
-.epm-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.5rem 0.75rem; margin-top: 0.65rem; }
-.epm-legend-item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.84rem; padding: 0.3rem 0.5rem; border-radius: 0.45rem; background: rgba(127, 140, 154, 0.08); }
-.epm-dot { width: 0.65rem; height: 0.65rem; border-radius: 999px; flex: 0 0 auto; }
-.epm-toolbar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; align-items: end; }
-.epm-axis-top { display: none; }
-.epm-board { display: grid; grid-template-columns: 1fr; gap: 1rem; min-width: 0; }
-@media (min-width: 780px) {
-  .epm-axis-top { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0 0.25rem; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; text-align: center; }
-  .epm-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.epm-quad { display: flex; flex-direction: column; gap: 0.7rem; padding: 0.9rem; border-radius: 0.75rem; border: 1px solid rgba(127, 140, 154, 0.26); min-width: 0; transition: box-shadow 140ms ease, border-color 140ms ease; }
-.epm-quad-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; flex-wrap: wrap; padding-bottom: 0.55rem; border-bottom: 1px solid rgba(127, 140, 154, 0.2); }
-.epm-code { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; height: 1.5rem; padding: 0 0.4rem; border-radius: 0.35rem; font-size: 0.75rem; font-weight: 700; color: #ffffff; }
-.epm-cards { display: flex; flex-direction: column; gap: 0.55rem; min-height: 2.5rem; }
-.epm-card { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.65rem 0.75rem; border-radius: 0.55rem; border: 1px solid rgba(127, 140, 154, 0.24); background: var(--surface, rgba(255, 255, 255, 0.6)); min-width: 0; cursor: grab; transition: transform 120ms ease, border-color 120ms ease; }
-.epm-card:active { cursor: grabbing; }
-.epm-card-done { opacity: 0.66; }
-.epm-card-top { display: flex; align-items: flex-start; gap: 0.55rem; min-width: 0; }
-.epm-check { flex: 0 0 auto; width: 1.4rem; height: 1.4rem; border-radius: 999px; border: 1.5px solid rgba(127, 140, 154, 0.55); background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; margin-top: 0.08rem; }
-.epm-card-title { flex: 1 1 auto; min-width: 0; font-size: 0.93rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-.epm-card-title-done { text-decoration: line-through; }
-.epm-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-size: 0.75rem; }
-.epm-chip { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.12rem 0.45rem; border-radius: 999px; background: rgba(127, 140, 154, 0.14); font-weight: 500; white-space: nowrap; }
-.epm-card-actions { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; padding-top: 0.25rem; border-top: 1px dashed rgba(127, 140, 154, 0.2); }
-.epm-move-group { display: inline-flex; gap: 0.25rem; flex-wrap: wrap; }
-.epm-move-btn { border: 1px solid rgba(127, 140, 154, 0.35); background: transparent; color: inherit; border-radius: 0.32rem; padding: 0.18rem 0.42rem; font-size: 0.73rem; font-weight: 700; cursor: pointer; min-width: 2rem; }
-.epm-move-btn:disabled { cursor: default; color: #ffffff; border-color: transparent; }
-.epm-icon-btn { border: 1px solid rgba(127, 140, 154, 0.28); background: transparent; color: inherit; border-radius: 0.32rem; padding: 0.22rem 0.36rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.epm-quick-add { display: flex; flex-direction: column; gap: 0.45rem; padding-top: 0.55rem; border-top: 1px solid rgba(127, 140, 154, 0.2); margin-top: auto; }
-.epm-quick-row { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: stretch; }
-.epm-quick-row input[type="text"] { flex: 1 1 140px; min-width: 0; }
-.epm-quick-row input[type="number"] { width: 4.5rem; }
-.epm-field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 0.5rem; }
-.epm-empty { font-size: 0.85rem; opacity: 0.7; padding: 0.65rem 0.4rem; text-align: center; border: 1px dashed rgba(127, 140, 154, 0.32); border-radius: 0.5rem; }
-.epm-alert { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.65rem 0.85rem; border-radius: 0.55rem; font-size: 0.88rem; line-height: 1.4; }
-.epm-preview { max-height: 280px; overflow: auto; margin: 0; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(127, 140, 154, 0.26); font-size: 0.82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.epm-mirror { transform: scaleX(-1); }
-.epm-btn-sm { padding: 0.35rem 0.65rem; font-size: 0.84rem; }
-`;
 
 export default function App({ lang, ui, common }: AppProps) {
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>('founder');
@@ -544,7 +500,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div className="epm-wrap">
-      <style>{SCOPED_CSS}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {/* Strategic Focus Overview Panel */}
       <section className="panel stack">

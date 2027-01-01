@@ -56,6 +56,10 @@ import {
   type ValidationErrorCode,
 } from './htmlDoc';
 import { generatePrintPdf } from './pdf';
+import { usePrintPage } from '../../lib/print-page';
+// A linked file, not <style>: it is cached and a stricter style-src can't block it.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 function fillTemplate(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) =>
@@ -485,43 +489,10 @@ export default function App({ lang, ui, common }: AppProps) {
   const orientationLabel =
     options.orientation === 'portrait' ? ui.orientationPortrait : ui.orientationLandscape;
 
-  const printCss = useMemo(() => {
-    const pageKeyword = options.paperSize === 'a4' ? 'A4' : 'letter';
-    const orientKeyword = options.orientation === 'landscape' ? 'landscape' : 'portrait';
-    return `@media print {
-  @page {
-    size: ${pageKeyword} ${orientKeyword};
-    margin: ${marginMm}mm;
-  }
-  body * {
-    visibility: hidden !important;
-  }
-  .html-pdf-print-sheet,
-  .html-pdf-print-sheet * {
-    visibility: visible !important;
-  }
-  .html-pdf-print-sheet {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    background: #ffffff !important;
-  }
-  .html-pdf-print-sheet thead {
-    display: table-header-group;
-  }
-  .html-pdf-print-sheet tr,
-  .html-pdf-print-sheet blockquote,
-  .html-pdf-print-sheet pre {
-    break-inside: avoid;
-  }
-}`;
-  }, [options.paperSize, options.orientation, marginMm]);
+  usePrintPage(
+    `${options.paperSize === 'a4' ? 'A4' : 'letter'} ${options.orientation}`,
+    `${marginMm}mm`,
+  );
 
   const updateOption = <K extends keyof PrintExportOptions>(
     key: K,
@@ -632,7 +603,7 @@ export default function App({ lang, ui, common }: AppProps) {
 
   return (
     <div dir={dir} className="stack" style={{ gap: '1.25rem' }}>
-      <style>{printCss}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {/* Top stats strip */}
       <div
@@ -1161,6 +1132,7 @@ export default function App({ lang, ui, common }: AppProps) {
           >
             <article
               className="html-pdf-print-sheet"
+              data-print-area
               style={{
                 backgroundColor: '#ffffff',
                 color: theme.inkHex,

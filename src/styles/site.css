@@ -26,7 +26,10 @@
 }
 /* Multi-script zero-weight system font stacks for CJK, RTL, and Indic locales */
 html[data-script='cjk'] {
-  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', 'PingFang SC', 'PingFang TC', 'Microsoft YaHei', 'Microsoft JhengHei', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK SC', system-ui, sans-serif;
+  font-family:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', 'PingFang SC', 'PingFang TC',
+    'Microsoft YaHei', 'Microsoft JhengHei', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK SC',
+    system-ui, sans-serif;
 }
 html[data-script='arabic'] {
   font-family: 'SF Arabic', 'Segoe UI', 'Geeza Pro', 'Tahoma', 'Noto Sans Arabic', system-ui, sans-serif;
@@ -55,7 +58,8 @@ html[data-script='ethiopic'] {
   font-family: system-ui, 'Segoe UI', 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans', sans-serif;
 }
 /* Prevent negative tracking from breaking ligatures and conjuncts in non-Latin scripts */
-html:not([data-script='latin']) :is(h1, h2, h3, .intro h1, .intro p, .card h2, .card p, .identity, .categories a) {
+html:not([data-script='latin'])
+  :is(h1, h2, h3, .intro h1, .intro p, .card h2, .card p, .identity, .categories a) {
   letter-spacing: 0;
 }
 [dir='rtl'] .rtl-flip {
@@ -1091,4 +1095,41 @@ dialog p {
   }
 }
 
-.landing-note{width:calc(100% - 2rem);box-sizing:border-box;max-width:72ch;margin:1.25rem auto 0;font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.landing-note {
+  width: calc(100% - 2rem);
+  box-sizing: border-box;
+  max-width: 72ch;
+  margin: 1.25rem auto 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Tools mark what should print with data-print-area. Everything else leaves the layout, so the
+   area starts on the first sheet, flows over as many as it needs and adds no blank ones. */
+@media print {
+  html:has([data-print-area]) {
+    background: #fff;
+  }
+  [data-print-area] .table-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  body:has([data-print-area]) *:not(:has([data-print-area]), [data-print-area], [data-print-area] *) {
+    display: none !important;
+  }
+  body:has([data-print-area]),
+  body:has([data-print-area]) *:has([data-print-area]) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+}

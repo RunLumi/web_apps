@@ -50,6 +50,9 @@ import {
   type QuizQuestion,
   type TableRange,
 } from './timesTable';
+// A linked file, not <style>: it is cached and a stricter style-src can't block it.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 type StudioTab = 'explorer' | 'quiz';
 
@@ -61,42 +64,6 @@ type FeedbackState = {
   userAnswer: number;
   streak: number;
 };
-
-const MTT_STYLES = `
-.mtt-root { --mtt-accent: #2563eb; --mtt-accent-soft: rgba(37, 99, 235, 0.14); --mtt-partner: #d97706; --mtt-partner-soft: rgba(217, 119, 6, 0.2); --mtt-square: #059669; --mtt-bad: #dc2626; --mtt-bad-soft: rgba(220, 38, 38, 0.12); --mtt-good: #16a34a; --mtt-good-soft: rgba(22, 163, 74, 0.13); }
-.mtt-grid-table { border-collapse: separate; border-spacing: 2px; width: max-content; min-width: 100%; direction: ltr; }
-.mtt-grid-table th, .mtt-grid-table td { padding: 0; text-align: center; vertical-align: middle; }
-.mtt-axis-head { min-width: 2rem; height: 2rem; font-size: 0.78rem; font-weight: 700; border-radius: 6px; padding: 0.15rem 0.3rem; font-variant-numeric: tabular-nums; transition: background-color 120ms ease, color 120ms ease; }
-.mtt-axis-active { background: var(--mtt-accent); color: #ffffff; }
-.mtt-cell-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-width: 2.05rem; height: 2.05rem; padding: 0 0.2rem; border: 1.5px solid transparent; border-radius: 6px; background: transparent; color: inherit; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: transform 90ms ease, border-color 120ms ease, opacity 120ms ease, background-color 120ms ease; }
-.mtt-cell-btn:hover { transform: scale(1.06); z-index: 2; border-color: var(--mtt-accent); }
-.mtt-cell-btn:focus-visible { outline: 2px solid var(--mtt-accent); outline-offset: 1px; z-index: 3; }
-.mtt-compact .mtt-cell-btn { min-width: 1.78rem; height: 1.78rem; font-size: 0.72rem; }
-.mtt-compact .mtt-axis-head { min-width: 1.78rem; height: 1.78rem; font-size: 0.7rem; }
-.mtt-badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.24rem 0.58rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1px solid rgba(125, 125, 125, 0.28); }
-.mtt-factor-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; padding: 0.2rem 0.45rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; font-variant-numeric: tabular-nums; border: 1px solid rgba(125, 125, 125, 0.25); background: rgba(37, 99, 235, 0.08); }
-.mtt-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 0.65rem; }
-.mtt-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
-.mtt-choice-btn { min-height: 3.35rem; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; direction: ltr; justify-content: center; }
-.mtt-progress-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(125, 125, 125, 0.2); overflow: hidden; }
-.mtt-progress-fill { height: 100%; border-radius: 999px; background: var(--mtt-accent); transition: width 180ms ease; }
-.mtt-print-header { display: none; }
-@media (max-width: 520px) {
-  .mtt-equation-xl { font-size: 1.95rem !important; }
-  .mtt-choice-btn { min-height: 3rem; font-size: 1.1rem; }
-}
-@media print {
-  body * { visibility: hidden !important; }
-  .mtt-print-area, .mtt-print-area * { visibility: visible !important; }
-  .mtt-print-area { position: fixed !important; inset: 0 !important; width: 100% !important; padding: 12mm !important; background: #ffffff !important; color: #000000 !important; border: none !important; box-shadow: none !important; z-index: 9999 !important; }
-  .mtt-no-print { display: none !important; }
-  .mtt-print-header { display: block !important; margin-bottom: 10px !important; }
-  .mtt-grid-table { border-collapse: collapse !important; width: 100% !important; }
-  .mtt-grid-table th, .mtt-grid-table td { border: 1px solid #222222 !important; }
-  .mtt-cell-btn { background: #ffffff !important; color: #000000 !important; border: none !important; border-radius: 0 !important; min-width: 0 !important; height: 1.85rem !important; opacity: 1 !important; }
-  .mtt-axis-head { background: #eeeeee !important; color: #000000 !important; border-radius: 0 !important; }
-}
-`;
 
 function DotArraySvg({
   a,
@@ -520,7 +487,7 @@ export default function App({ lang, ui, common }: AppProps<Record<string, string
 
   return (
     <div className="stack mtt-root" dir={dir}>
-      <style>{MTT_STYLES}</style>
+      <link rel="stylesheet" href={stylesheetUrl} />
 
       {/* Studio Mode Tabs + Range Selector */}
       <section className="panel stack mtt-no-print">
@@ -718,7 +685,7 @@ export default function App({ lang, ui, common }: AppProps<Record<string, string
           {/* Main Split: Heatmap Table + Dot-Array Inspector */}
           <div className="split" style={{ alignItems: 'start' }}>
             {/* Heatmap Grid */}
-            <section className="panel stack mtt-print-area" style={{ minWidth: 0 }}>
+            <section className="panel stack mtt-print-area" data-print-area style={{ minWidth: 0 }}>
               <div className="mtt-print-header">
                 <h2 style={{ margin: 0, fontSize: '1.25rem' }}>
                   {worksheetMode ? ui.printWorksheetTitle : ui.printChartTitle}{' '}

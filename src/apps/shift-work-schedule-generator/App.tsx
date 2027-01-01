@@ -46,6 +46,9 @@ import {
   type ShiftTimesMap,
   type WorkShiftCode,
 } from './shift';
+// A linked file, not <style>: it is cached and a stricter style-src can't block it.
+// ?url keeps these rules, including any print rules, off every other tool page.
+import stylesheetUrl from './App.css?url&no-inline';
 
 type ViewMode = 'calendar' | 'matrix';
 
@@ -199,145 +202,6 @@ function ShiftMixChart({
     </div>
   );
 }
-
-const STYLES = `
-.sws-root { width: 100%; }
-.sws-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.sws-chip {
-  border: 1px solid var(--line, #cbd5e1);
-  background: var(--surface, #fff);
-  color: inherit;
-  border-radius: 999px;
-  padding: 0.3rem 0.65rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.sws-chip:hover { border-color: var(--accent, #2563eb); }
-.sws-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  padding: 0.1rem 0.42rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  border: 1px solid transparent;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-.sws-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 0.6rem;
-}
-.sws-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.sws-banner.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-.sws-banner.gap { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-.sws-months {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 0.9rem;
-}
-.sws-month-card {
-  border: 1px solid var(--line, #cbd5e1);
-  border-radius: 10px;
-  padding: 0.7rem;
-  background: var(--surface, #fff);
-  min-width: 0;
-  break-inside: avoid;
-}
-.sws-month-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 0.45rem;
-}
-.sws-cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 3px;
-}
-.sws-dow {
-  text-align: center;
-  font-size: 0.7rem;
-  font-weight: 700;
-  opacity: 0.72;
-  padding-bottom: 0.2rem;
-}
-.sws-cell {
-  border-radius: 6px;
-  border: 1px solid var(--line, #e2e8f0);
-  min-height: 44px;
-  padding: 0.2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.72rem;
-  position: relative;
-}
-.sws-cell.empty { border-color: transparent; background: transparent; }
-.sws-cell.outside { opacity: 0.42; background: transparent; }
-.sws-cell.weekend { box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.14); }
-.sws-cell.has-gap { outline: 2px solid #dc2626; outline-offset: -2px; }
-.sws-day-num {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-}
-.sws-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.9rem;
-  font-size: 0.8rem;
-  align-items: center;
-}
-.sws-time-row {
-  display: grid;
-  grid-template-columns: minmax(72px, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
-  gap: 0.4rem;
-  align-items: center;
-}
-.sws-crew-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(72px, 0.7fr);
-  gap: 0.5rem;
-  align-items: center;
-}
-.sws-mix-wrap { width: 100%; }
-.sws-pattern-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8rem;
-}
-.sws-alert {
-  padding: 0.65rem 0.85rem;
-  border-radius: 8px;
-  background: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-@media print {
-  .sws-no-print { display: none !important; }
-  .sws-root .split { display: block !important; }
-  .sws-month-card { border-color: #94a3b8; page-break-inside: avoid; }
-  .sws-months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-`;
 
 export default function App({ lang, ui, common }: AppProps) {
   const initialPattern = getPattern('dupont-28');
@@ -574,8 +438,8 @@ export default function App({ lang, ui, common }: AppProps) {
       : getPattern(patternId).sequence.length;
 
   return (
-    <div className="sws-root" dir={dir}>
-      <style>{STYLES}</style>
+    <div className="sws-root" data-print-area dir={dir}>
+      <link rel="stylesheet" href={stylesheetUrl} />
       <div className="split">
         <div className="stack sws-no-print">
           <div className="panel stack">

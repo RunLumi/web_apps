@@ -1,0 +1,12 @@
+@media print {
+  /* Also hides the form when invalid input leaves nothing in the print area. */
+  .ts-no-print {
+    display: none !important;
+  }
+  .ts-print-zone {
+    padding: 0.25in !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
