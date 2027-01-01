@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow at neon glow",
+  "title": "Generator ng CSS text-shadow at neon glow na may preview",
+  "summary": "Magpatong ng mga shadow ng teksto sa CSS o neon glow at kopyahin ang rule.",
+  "description": "Gumawa ng multi-layer na CSS text-shadow at neon glow na may live preview. I-adjust ang offset, blur, opacity, at kulay, saka kopyahin ang CSS.",
+  "keywords": "css text-shadow neon glow generator anino ng teksto disenyo",
+  "steps": [
+    "Pumili ng preset (Malambot, Neon glow, Matigas na retro, o 3D extrude) o baguhin ang teksto at kulay.",
+    "Magdagdag ng hanggang 6 na layer ng shadow at ayusin ang X/Y offset, blur radius, opacity, at kulay.",
+    "Kopyahin ang nabuong text-shadow CSS rule o ibahagi ang iyong setup gamit ang link."
+  ],
+  "example": "Dalawang zero-offset layer—6 px blur sa #ffffff (95% opacity) at 18 px blur sa #22d3ee (85%)—ay naglalabas ng: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Paano gumagana ang neon glow sa CSS text-shadow?",
+      "a": "Pinagpapatong ng neon glow ang maraming shadow layer na walang offset (0px pahalang, 0px patayo) na may papalaking blur radius—maliwanag na gitna at malawak na halo."
+    },
+    {
+      "q": "Ilang shadow layer ang puwede kong idagdag at ibahagi?",
+      "a": "Puwede kang magsama ng hanggang 6 na hiwalay na layer. Ini-encode ng link ang kulay ng teksto, background, at bawat layer sa URL pagkatapos ng # nang walang server."
+    }
+  ],
+  "ui": {
+    "presets": "Mga preset",
+    "presetSoft": "Malambot",
+    "presetNeon": "Neon glow",
+    "presetRetro": "Matigas na retro",
+    "presetExtrude": "3D extrude",
+    "previewText": "Teksto ng preview",
+    "defaultPreviewText": "KISLAP NEON",
+    "textColor": "Kulay ng teksto",
+    "bgColor": "Background",
+    "layers": "Mga shadow layer",
+    "layer": "Layer",
+    "addLayer": "Magdagdag ng layer",
+    "removeLayer": "Alisin ang layer",
+    "x": "Pahalang na offset",
+    "y": "Patayong offset",
+    "blur": "Blur radius",
+    "alpha": "Opacity",
+    "layerColor": "Kulay ng layer",
+    "invalidLink": "Hindi wastong settings link. Ipinapakita ang defaults.",
+    "copyCss": "Kopyahin ang CSS"
+  }
+}

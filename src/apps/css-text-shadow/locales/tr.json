@@ -1,0 +1,45 @@
+{
+  "name": "CSS Metin Gölgesi ve Neon",
+  "title": "Canlı Önizlemeli CSS text-shadow ve Neon Oluşturucu",
+  "summary": "Çok katmanlı CSS metin gölgeleri veya neon parıltı yapın ve kodu kopyalayın.",
+  "description": "Canlı önizleme ile katmanlı CSS text-shadow ve neon efektleri tasarlayın. Kaydırma, bulanıklık, opaklık ve renkleri ayarlayıp CSS'i kopyalayın.",
+  "keywords": "css text-shadow neon parıltı oluşturucu metin gölgesi tipografi",
+  "steps": [
+    "Bir hazır ayar seçin (Yumuşak, Neon parıltı, Sert retro veya 3B kabartma) ya da metin ve renkleri düzenleyin.",
+    "6 gölge katmanına kadar ekleyin ve yatay/dikey kaydırma, bulanıklık yarıçapı, opaklık ve rengi ayarlayın.",
+    "Oluşturulan text-shadow CSS kuralını kopyalayın veya ayarları bağlantıyla paylaşın."
+  ],
+  "example": "Kaydırmasız iki katman—#ffffff renginde %95 opaklıkla 6 px bulanıklık ve #22d3ee renginde %85 opaklıkla 18 px bulanıklık—şu çıktıyı verir: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "CSS text-shadow ile neon parıltı nasıl çalışır?",
+      "a": "Neon efekti, kaydırmasız (0px yatay, 0px dikey) birden fazla gölge katmanını artan bulanıklık yarıçaplarıyla üst üste koyar—parlak bir çekirdek ve çevresinde geniş doygun haleler oluşur."
+    },
+    {
+      "q": "Kaç gölge katmanı ekleyip paylaşabilirim?",
+      "a": "En fazla 6 bağımsız katman birleştirebilirsiniz. Ayar bağlantısını kopyalamak metin rengini, arka planı ve tüm katmanları sunucuya veri göndermeden # sonrasındaki URL parçasına kodlar."
+    }
+  ],
+  "ui": {
+    "presets": "Hazır ayarlar",
+    "presetSoft": "Yumuşak",
+    "presetNeon": "Neon parıltı",
+    "presetRetro": "Sert retro",
+    "presetExtrude": "3B kabartma",
+    "previewText": "Önizleme metni",
+    "defaultPreviewText": "NEON PARILTI",
+    "textColor": "Metin rengi",
+    "bgColor": "Arka plan",
+    "layers": "Gölge katmanları",
+    "layer": "Katman",
+    "addLayer": "Katman ekle",
+    "removeLayer": "Katmanı sil",
+    "x": "Yatay kaydırma",
+    "y": "Dikey kaydırma",
+    "blur": "Bulanıklık yarıçapı",
+    "alpha": "Opaklık",
+    "layerColor": "Katman rengi",
+    "invalidLink": "Geçersiz ayar bağlantısı. Varsayılanlar gösteriliyor.",
+    "copyCss": "CSS kopyala"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow un neona mirdzums",
+  "title": "CSS text-shadow un neona mirdzuma ģenerators ar priekšskatu",
+  "summary": "Veido CSS teksta ēnas vai neona mirdzumu vairākos slāņos un kopē kodu.",
+  "description": "Izveido daudzslāņu CSS text-shadow un neona efektus ar tiešu priekšskatu. Pielāgo nobīdi, izplūdumu, necaurredzamību un krāsas un kopē CSS.",
+  "keywords": "css text-shadow neona mirdzums ģenerators teksta ēna tipogrāfija",
+  "steps": [
+    "Izvēlies sākotnējo iestatījumu (Maigs, Neona mirdzums, Ass retro vai 3D izvirzījums) vai rediģē tekstu un krāsas.",
+    "Pievieno līdz 6 ēnas slāņiem un pielāgo horizontālo/vertikālo nobīdi, izplūdumu, necaurredzamību un krāsu.",
+    "Nokopē ģenerēto text-shadow CSS noteikumu vai kopīgo iestatījumus ar saiti."
+  ],
+  "example": "Divi slāņi bez nobīdes—6 px izplūdums #ffffff (95%) un 18 px #22d3ee (85%)—izvada: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Kā darbojas neona mirdzums CSS text-shadow?",
+      "a": "Neona mirdzums sakārto vairākus ēnas slāņus bez nobīdes (0px horizontāli, 0px vertikāli) ar pieaugošu izplūduma rādiusu—spilgts kodols un platāki piesātināti oreoli."
+    },
+    {
+      "q": "Cik ēnas slāņus varu pievienot un kopīgot?",
+      "a": "Var kombinēt līdz 6 neatkarīgiem slāņiem. Saites kopēšana iekodē teksta krāsu, fonu un katru slāni URL fragmentā aiz # bez datu sūtīšanas uz serveri."
+    }
+  ],
+  "ui": {
+    "presets": "Sagataves",
+    "presetSoft": "Maigs",
+    "presetNeon": "Neona mirdzums",
+    "presetRetro": "Ass retro",
+    "presetExtrude": "3D izvirzījums",
+    "previewText": "Priekšskata teksts",
+    "defaultPreviewText": "NEONA GAISMA",
+    "textColor": "Teksta krāsa",
+    "bgColor": "Fons",
+    "layers": "Ēnas slāņi",
+    "layer": "Slānis",
+    "addLayer": "Pievienot slāni",
+    "removeLayer": "Noņemt slāni",
+    "x": "Horizontālā nobīde",
+    "y": "Vertikālā nobīde",
+    "blur": "Izplūduma rādiuss",
+    "alpha": "Necaurredzamība",
+    "layerColor": "Slāņa krāsa",
+    "invalidLink": "Nederīga iestatījumu saite. Tiek rādīti noklusējumi.",
+    "copyCss": "Kopēt CSS"
+  }
+}

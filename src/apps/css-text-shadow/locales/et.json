@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow ja neoonkuma",
+  "title": "CSS text-shadow ja neoonkuma generaator eelvaatega",
+  "summary": "Loo mitmekihilisi CSS tekstivarje või neoonkuma ja kopeeri reegel.",
+  "description": "Koosta mitmekihilisi CSS text-shadow ja neooniefekte reaalajas eelvaatega. Muuda nihet, hägusust, läbipaistmatust ja värve ning kopeeri CSS.",
+  "keywords": "css text-shadow neoonkuma generaator tekstivari tüpograafia",
+  "steps": [
+    "Vali eelseade (Pehme, Neoonkuma, Karm retro või 3D-ekstrusioon) või muuda teksti ja värve.",
+    "Lisa kuni 6 varjukihti ja seadista horisontaalne/vertikaalne nihe, hägusus, läbipaistmatus ning värv.",
+    "Kopeeri loodud text-shadow CSS reegel või jaga seadeid lingi abil."
+  ],
+  "example": "Kaks nihketa kihti—6 px hägusus #ffffff (95%) ja 18 px #22d3ee (85%)—annavad: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Kuidas töötab neoonkuma CSS text-shadow abil?",
+      "a": "Neoonkuma laob mitu nihketa varjukihti (0px horisontaalselt, 0px vertikaalselt) kasvava hägususraadiusega—ere tuum koos laiemate küllastunud kumadega."
+    },
+    {
+      "q": "Mitu varjukihti saan lisada ja jagada?",
+      "a": "Saad kombineerida kuni 6 sõltumatut kihti. Seadete lingi kopeerimine kodeerib teksti värvi, tausta ja iga kihi URL-i # järele ilma serverisse saatmata."
+    }
+  ],
+  "ui": {
+    "presets": "Eelseaded",
+    "presetSoft": "Pehme",
+    "presetNeon": "Neoonkuma",
+    "presetRetro": "Karm retro",
+    "presetExtrude": "3D-ekstrusioon",
+    "previewText": "Eelvaate tekst",
+    "defaultPreviewText": "NEOONKUMA",
+    "textColor": "Teksti värv",
+    "bgColor": "Taust",
+    "layers": "Varjukihid",
+    "layer": "Kiht",
+    "addLayer": "Lisa kiht",
+    "removeLayer": "Eemalda kiht",
+    "x": "Horisontaalne nihe",
+    "y": "Vertikaalne nihe",
+    "blur": "Hägususraadius",
+    "alpha": "Läbipaistmatus",
+    "layerColor": "Kihi värv",
+    "invalidLink": "Vigane seadete link. Kuvatakse vaikeväärtused.",
+    "copyCss": "Kopeeri CSS"
+  }
+}

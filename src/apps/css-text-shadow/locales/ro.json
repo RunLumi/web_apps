@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow și efect neon",
+  "title": "Generator CSS text-shadow și efect neon cu previzualizare",
+  "summary": "Combină umbre de text CSS sau efecte neon și copiază regula.",
+  "description": "Creează efecte multistrat CSS text-shadow și neon cu previzualizare live. Ajustează deplasarea, blur-ul, opacitatea și culorile și copiază CSS.",
+  "keywords": "css text-shadow efect neon generator umbre text tipografie design",
+  "steps": [
+    "Alege un preset (Fin, Strălucire neon, Retro dur sau Extrudare 3D) ori editează textul și culorile.",
+    "Adaugă până la 6 straturi de umbră și reglează deplasarea orizontală/verticală, blur-ul, opacitatea și culoarea.",
+    "Copiază regula CSS text-shadow generată sau distribuie configurația printr-un link de setări."
+  ],
+  "example": "Două straturi fără deplasare—blur 6 px în #ffffff la 95% opacitate și 18 px în #22d3ee la 85%—dau: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Cum funcționează strălucirea neon în CSS text-shadow?",
+      "a": "Efectul neon suprapune mai multe straturi de umbră fără deplasare (0px orizontal, 0px vertical) cu raze de blur crescătoare—un miez luminos înconjurat de halouri mai late și saturate."
+    },
+    {
+      "q": "Câte straturi de umbră pot adăuga și distribui?",
+      "a": "Poți combina până la 6 straturi independente. Copierea linkului codează culoarea textului, fundalul și fiecare strat în fragmentul URL după # fără a trimite date către un server."
+    }
+  ],
+  "ui": {
+    "presets": "Preseturi",
+    "presetSoft": "Fin",
+    "presetNeon": "Strălucire neon",
+    "presetRetro": "Retro dur",
+    "presetExtrude": "Extrudare 3D",
+    "previewText": "Text de previzualizare",
+    "defaultPreviewText": "LUMINĂ NEON",
+    "textColor": "Culoare text",
+    "bgColor": "Fundal",
+    "layers": "Straturi de umbră",
+    "layer": "Strat",
+    "addLayer": "Adaugă strat",
+    "removeLayer": "Elimină strat",
+    "x": "Deplasare orizontală",
+    "y": "Deplasare verticală",
+    "blur": "Rază de blur",
+    "alpha": "Opacitate",
+    "layerColor": "Culoare strat",
+    "invalidLink": "Link de setări nevalid. Se afișează valorile implicite.",
+    "copyCss": "Copiază CSS"
+  }
+}

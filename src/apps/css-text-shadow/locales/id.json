@@ -1,0 +1,45 @@
+{
+  "name": "Bayangan Teks CSS & Efek Neon",
+  "title": "Generator CSS text-shadow & Efek Neon Pratinjau Langsung",
+  "summary": "Susun lapisan bayangan teks CSS atau efek neon lalu salin kodenya.",
+  "description": "Buat efek CSS text-shadow dan neon berlapis dengan pratinjau langsung. Atur offset, blur, opasitas, dan warna, lalu salin CSS atau tautan.",
+  "keywords": "css text-shadow efek neon generator bayangan teks tipografi desain",
+  "steps": [
+    "Pilih preset (Lembut, Kilau neon, Retro tegas, atau Ekstrusi 3D) atau ubah teks dan warna pratinjau.",
+    "Tambahkan hingga 6 lapisan bayangan dan atur offset horizontal/vertikal, radius blur, opasitas, serta warna.",
+    "Salin aturan CSS text-shadow yang dihasilkan atau bagikan konfigurasi lewat tautan."
+  ],
+  "example": "Menumpuk dua lapisan tanpa offset—blur 6 px warna #ffffff (95% opasitas) dan 18 px warna #22d3ee (85%)—menghasilkan: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Bagaimana cara kerja efek neon di CSS text-shadow?",
+      "a": "Efek neon menumpuk beberapa lapisan bayangan tanpa offset (0px horizontal, 0px vertikal) dengan radius blur yang makin besar—inti terang yang dikelilingi halo jenuh lebih lebar."
+    },
+    {
+      "q": "Berapa banyak lapisan bayangan yang bisa ditambahkan dan dibagikan?",
+      "a": "Anda dapat menggabungkan hingga 6 lapisan terpisah. Menyalin tautan setelan menyandikan warna teks, latar belakang, dan tiap lapisan ke fragmen URL setelah # tanpa mengirim data ke server."
+    }
+  ],
+  "ui": {
+    "presets": "Preset",
+    "presetSoft": "Lembut",
+    "presetNeon": "Kilau neon",
+    "presetRetro": "Retro tegas",
+    "presetExtrude": "Ekstrusi 3D",
+    "previewText": "Teks pratinjau",
+    "defaultPreviewText": "KILAU NEON",
+    "textColor": "Warna teks",
+    "bgColor": "Latar belakang",
+    "layers": "Lapisan bayangan",
+    "layer": "Lapisan",
+    "addLayer": "Tambah lapisan",
+    "removeLayer": "Hapus lapisan",
+    "x": "Offset horizontal",
+    "y": "Offset vertikal",
+    "blur": "Radius blur",
+    "alpha": "Opasitas",
+    "layerColor": "Warna lapisan",
+    "invalidLink": "Tautan setelan tidak valid. Menampilkan bawaan.",
+    "copyCss": "Salin CSS"
+  }
+}
