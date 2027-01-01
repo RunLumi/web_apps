@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow és neonfény",
+  "title": "CSS text-shadow és neonfény generátor élő előnézettel",
+  "summary": "Rétegezz CSS szövegárnyékokat vagy neonfényt és másold a szabályt.",
+  "description": "Készíts többrétegű CSS text-shadow és neonfényt élő előnézettel. Állítsd be az eltolást, elmosást, átlátszóságot és színeket, majd másold a CSS-t.",
+  "keywords": "css text-shadow neonfény generátor szövegárnyék tipográfia rétegek",
+  "steps": [
+    "Válassz előbeállítást (Puha, Neonfény, Éles retró vagy 3D kiemelés), vagy írd át a szöveget és színeket.",
+    "Adj hozzá legfeljebb 6 árnyékréteget, és állítsd be a vízszintes/függőleges eltolást, elmosást, átlátszóságot és színt.",
+    "Másold ki a generált text-shadow CSS szabályt, vagy oszd meg a beállításokat linkkel."
+  ],
+  "example": "Két eltolás nélküli réteg—6 px elmosás #ffffff színnel 95% átlátszatlansággal és 18 px elmosás #22d3ee színnel 85% átlátszatlansággal—eredménye: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Hogyan működik a neonfény CSS text-shadow-val?",
+      "a": "A neonfény több eltolás nélküli árnyékréteget (0px vízszintesen, 0px függőlegesen) halmoz egymásra növekvő elmosási sugárral—fényes magot szélesebb telített udvarokkal."
+    },
+    {
+      "q": "Hány árnyékréteget adhatok hozzá és oszthatok meg?",
+      "a": "Legfeljebb 6 független réteget kombinálhatsz. A beállítási link másolása a szövegszínt, hátteret és minden réteget a # utáni URL-részbe kódol szerverre küldés nélkül."
+    }
+  ],
+  "ui": {
+    "presets": "Előbeállítások",
+    "presetSoft": "Puha",
+    "presetNeon": "Neonfény",
+    "presetRetro": "Éles retró",
+    "presetExtrude": "3D kiemelés",
+    "previewText": "Előnézeti szöveg",
+    "defaultPreviewText": "NEONFÉNY",
+    "textColor": "Szövegszín",
+    "bgColor": "Háttér",
+    "layers": "Árnyékrétegek",
+    "layer": "Réteg",
+    "addLayer": "Réteg hozzáadása",
+    "removeLayer": "Réteg törlése",
+    "x": "Vízszintes eltolás",
+    "y": "Függőleges eltolás",
+    "blur": "Elmosási sugár",
+    "alpha": "Átlátszatlanság",
+    "layerColor": "Réteg színe",
+    "invalidLink": "Érvénytelen beállítási link. Alapértelmezések láthatók.",
+    "copyCss": "CSS másolása"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow og neonglød",
+  "title": "CSS text-shadow- og neonglød-generator med livevisning",
+  "summary": "Sammensæt CSS-tekstskygger og neoneffekter i lag og kopiér reglen.",
+  "description": "Skab flerlags CSS text-shadow og neonglød med livevisning. Justér forskydning, sløring, opacitet og farver og kopiér CSS eller delingslink.",
+  "keywords": "css text-shadow neonglød typografi generator skyggelag design",
+  "steps": [
+    "Vælg en forudindstilling (Blød, Neonglød, Hård retro eller 3D-ekstrudering) eller redigér tekst og farver.",
+    "Tilføj op til 6 skyggelag og justér vandret/lodret forskydning, sløring, opacitet og farve.",
+    "Kopiér den genererede text-shadow CSS-regel eller del opsætningen med et indstillingslink."
+  ],
+  "example": "To lag uden forskydning—6 px sløring i #ffffff med 95% opacitet og 18 px sløring i #22d3ee med 85% opacitet—giver: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Hvordan fungerer neonglød i CSS text-shadow?",
+      "a": "Neonglød stabler flere skyggelag uden forskydning (0px vandret, 0px lodret) med stigende sløringsradius—en lys kerne omgivet af bredere mættede gløder."
+    },
+    {
+      "q": "Hvor mange skyggelag kan jeg tilføje og dele?",
+      "a": "Du kan kombinere op til 6 uafhængige lag. Kopiering af indstillingslinket gemmer tekstfarve, baggrundsfarve og alle lag i URL-fragmentet efter # uden at sende data til en server."
+    }
+  ],
+  "ui": {
+    "presets": "Forudindstillinger",
+    "presetSoft": "Blød",
+    "presetNeon": "Neonglød",
+    "presetRetro": "Hård retro",
+    "presetExtrude": "3D-ekstrudering",
+    "previewText": "Eksempeltekst",
+    "defaultPreviewText": "NEONGLØD",
+    "textColor": "Tekstfarve",
+    "bgColor": "Baggrund",
+    "layers": "Skyggelag",
+    "layer": "Lag",
+    "addLayer": "Tilføj lag",
+    "removeLayer": "Fjern lag",
+    "x": "Vandret forskydning",
+    "y": "Lodret forskydning",
+    "blur": "Sløringsradius",
+    "alpha": "Opacitet",
+    "layerColor": "Lagfarve",
+    "invalidLink": "Ugyldigt indstillingslink. Viser standardværdier.",
+    "copyCss": "Kopiér CSS"
+  }
+}

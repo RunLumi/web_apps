@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow a neónová žiara",
+  "title": "Generátor CSS text-shadow a neónovej žiary s ukážkou",
+  "summary": "Vrstvite CSS tiene textu alebo neónovú žiaru a skopírujte pravidlo.",
+  "description": "Vytvárajte viacvrstvové efekty CSS text-shadow a neónovej žiary v živom náhľade. Upravte posun, rozmazanie, krytie a farby a skopírujte CSS kód.",
+  "keywords": "css text-shadow neónová žiara generátor tieň textu typografia",
+  "steps": [
+    "Vyberte predvoľbu (Jemný, Neónová žiara, Ostré retro alebo 3D extrúzia) alebo zmeňte text a farby.",
+    "Pridajte až 6 vrstiev tieňa a nastavte vodorovný/zvislý posun, rozmazanie, krytie a farbu.",
+    "Skopírujte vygenerované pravidlo text-shadow CSS alebo zdieľajte nastavenia cez odkaz."
+  ],
+  "example": "Dve vrstvy bez posunu—6 px rozmazanie v #ffffff s 95% krytím a 18 px rozmazanie v #22d3ee s 85% krytím—vytvoria: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Ako funguje neónová žiara v CSS text-shadow?",
+      "a": "Neónová žiara vrství viacero tieňov bez posunu (0px vodorovne, 0px zvisle) so zväčšujúcim sa polomerom rozmazania—jasné jadro obklopené širšou sýtou žiarou."
+    },
+    {
+      "q": "Koľko vrstiev tieňa môžem pridať a zdieľať?",
+      "a": "Môžete kombinovať až 6 nezávislých vrstiev. Skopírovanie odkazu zakóduje farbu textu, pozadie a každú vrstvu do fragmentu URL za # bez odosielania dát na server."
+    }
+  ],
+  "ui": {
+    "presets": "Predvoľby",
+    "presetSoft": "Jemný",
+    "presetNeon": "Neónová žiara",
+    "presetRetro": "Ostré retro",
+    "presetExtrude": "3D extrúzia",
+    "previewText": "Text náhľadu",
+    "defaultPreviewText": "NEÓNOVÁ ŽIARA",
+    "textColor": "Farba textu",
+    "bgColor": "Pozadie",
+    "layers": "Vrstvy tieňa",
+    "layer": "Vrstva",
+    "addLayer": "Pridať vrstvu",
+    "removeLayer": "Odstrániť vrstvu",
+    "x": "Vodorovný posun",
+    "y": "Zvislý posun",
+    "blur": "Polomer rozmazania",
+    "alpha": "Krytie",
+    "layerColor": "Farba vrstvy",
+    "invalidLink": "Neplatný odkaz nastavení. Zobrazujú sa predvolené hodnoty.",
+    "copyCss": "Kopírovať CSS"
+  }
+}

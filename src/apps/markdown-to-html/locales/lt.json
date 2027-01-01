@@ -1,0 +1,45 @@
+{
+  "name": "Markdown į švarų HTML",
+  "title": "Konvertuokite Markdown į švarų, XSS saugų HTML",
+  "summary": "Saugiai peržiūrėkite Markdown ir eksportuokite švarų semantinį HTML.",
+  "description": "Rašykite ar įklijuokite Markdown antraštėms, užduočių sąrašams, kodo blokams ir GFM lentelėms peržiūrėti ir atsisiųskite saugų HTML.",
+  "keywords": "markdown į html konverteris peržiūra gfm lentelės užduotys eksportas",
+  "steps": [
+    "Įklijuokite arba parašykite iki 500 000 simbolių Markdown su antraštėmis, sąrašais, kodo blokais ir GFM lentelėmis.",
+    "Pasirinkite, ar pridėti slug id atributus prie antraščių ir ar įdėti išvestį į atskirą HTML5 dokumentą.",
+    "Patikrinkite peržiūrą arba HTML kodą, tada nukopijuokite žymėjimą arba atsisiųskite .html failą."
+  ],
+  "example": "Įvedus \"# Release Notes\" ir \"Ship **safe** [docs](https://runlumi.app).\" su įjungtais antraščių id gaunama <h1 id=\"release-notes\">Release Notes</h1> ir <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 antraštė, 5 žodžiai).",
+  "faqs": [
+    {
+      "q": "Kaip apdorojamos neapdorotos HTML žymės ir nesaugios nuorodos?",
+      "a": "Visi specialūs HTML simboliai (&, <, >, kabutės) paverčiami esybėmis, kad <script>, <iframe> ar onerror negalėtų vykdytis. Leidžiamos tik https://, http://, mailto:, # ir santykiniai keliai su /; javascript:, data: ir vbscript: pašalinami."
+    },
+    {
+      "q": "Kokios Markdown ir GFM funkcijos palaikomos?",
+      "a": "Antraštės (# iki ######) su pasirenkamais slug id, paryškintas, pasvirasis ir perbrauktas tekstas, įterptas kodas, kodo blokai, citatos, sąrašai, GFM užduočių sąrašai (- [x] ir - [ ]), lentelės su stulpelių lygiavimu ir horizontalios linijos."
+    },
+    {
+      "q": "Ar mano Markdown palieka šį naršyklės skirtuką?",
+      "a": "Ne. Analizė, saugi AST peržiūra ir HTML eksportas vyksta vietoje jūsų naršyklėje. Tekstas nesiunčiamas į serverį, nesaugomas ir nepridedamas prie puslapio adreso."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown šaltinis",
+    "clear": "Išvalyti",
+    "loadExample": "Įkelti pavyzdį",
+    "placeholder": "# Antraštė\n\nRašykite **Markdown** čia…",
+    "headingIds": "Pridėti id atributus antraštėms",
+    "fullDocument": "Įdėti į atskirą HTML5 dokumentą",
+    "outputHeading": "HTML išvestis",
+    "previewTab": "Peržiūra",
+    "htmlTab": "HTML kodas",
+    "headings": "antraštės",
+    "words": "žodžiai",
+    "bytes": "baitai",
+    "emptyPrompt": "Rašykite arba įklijuokite Markdown švariam HTML peržiūrėti ir eksportuoti.",
+    "errorLimit": "Įvestis viršija 500 000 simbolių limitą.",
+    "sample": "# Projekto santrauka\n\nRašykite **švarias** ir *aiškias* pastabas su [Lumi](https://runlumi.app).\n\n- [x] Apsaugoti neapdorotą HTML\n- [ ] Eksportuoti atskirą `.html`\n\n```ts\nconst safe = true;\n```\n\n| Funkcija | Būsena |\n| :--- | :---: |\n| Lentelės | Paruošta |\n| Nuorodos | Filtruota |"
+  }
+}

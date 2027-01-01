@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow i efecte neó",
+  "title": "Generador de CSS text-shadow i resplendor neó en viu",
+  "summary": "Combina ombres de text CSS o efectes de neó i copia la regla.",
+  "description": "Crea efectes multicapa de CSS text-shadow i neó amb previsualització en viu. Ajusta desplaçament, desenfocament, opacitat i colors i copia el CSS.",
+  "keywords": "css text-shadow neó resplendor generador ombres text tipografia",
+  "steps": [
+    "Tria un preajust (Suau, Resplendor neó, Retro dur o Extrusió 3D) o edita el text i els colors.",
+    "Afegeix fins a 6 capes d'ombra i ajusta el desplaçament horitzontal/vertical, desenfocament, opacitat i color.",
+    "Copia la regla CSS text-shadow generada o comparteix la configuració amb un enllaç."
+  ],
+  "example": "Dues capes sense desplaçament—6 px de desenfocament en #ffffff al 95% d'opacitat i 18 px en #22d3ee al 85%—generen: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Com funciona l'efecte neó amb CSS text-shadow?",
+      "a": "El neó apila diverses capes d'ombra sense desplaçament (0px horitzontal, 0px vertical) amb radis de desenfocament creixents—un nucli brillant envoltat d'halos més amples i saturats."
+    },
+    {
+      "q": "Quantes capes d'ombra puc afegir i compartir?",
+      "a": "Pots combinar fins a 6 capes independents. En copiar l'enllaç de configuració, el color del text, el fons i cada capa es codifiquen al fragment URL darrere # sense enviar dades a cap servidor."
+    }
+  ],
+  "ui": {
+    "presets": "Preajustos",
+    "presetSoft": "Suau",
+    "presetNeon": "Resplendor neó",
+    "presetRetro": "Retro dur",
+    "presetExtrude": "Extrusió 3D",
+    "previewText": "Text de previsualització",
+    "defaultPreviewText": "LLUM DE NEÓ",
+    "textColor": "Color del text",
+    "bgColor": "Fons",
+    "layers": "Capes d'ombra",
+    "layer": "Capa",
+    "addLayer": "Afegeix capa",
+    "removeLayer": "Elimina capa",
+    "x": "Desplaçament horitzontal",
+    "y": "Desplaçament vertical",
+    "blur": "Radi de desenfocament",
+    "alpha": "Opacitat",
+    "layerColor": "Color de la capa",
+    "invalidLink": "Enllaç de configuració no vàlid. Es mostren els valors per defecte.",
+    "copyCss": "Copia CSS"
+  }
+}
