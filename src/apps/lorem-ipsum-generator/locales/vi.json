@@ -2,7 +2,7 @@
   "name": "Trình tạo văn bản mẫu Lorem Ipsum & theo chủ đề",
   "title": "Tạo văn bản mẫu lorem ipsum theo chủ đề: HTML, Markdown",
   "summary": "Sinh văn bản giả có thể tái lập theo sáu chủ đề chọn lọc—Latin cổ điển, SaaS, cà phê & bánh, startup, tạp chí thiết kế và tiếng Việt—hỗ trợ xuất văn bản thuần, HTML và Markdown.",
-  "description": "Tạo lorem ipsum hoặc văn bản mẫu theo chủ đề thành đoạn, câu, từ hay danh sách. Lặp lại kết quả bằng seed và tải .txt, .html, .md ngoại tuyến.",
+  "description": "Tạo lorem ipsum hoặc văn bản mẫu theo chủ đề thành đoạn, câu, từ hay danh sách. Lặp lại kết quả bằng seed và tải .txt, .html, .md.",
   "keywords": "tao lorem ipsum van ban mau dummy text placeholder chu de tieng viet html markdown seed",
   "steps": [
     "Chọn chủ đề (Latin cổ điển, Sản phẩm SaaS, Cà phê & Tiệm bánh, Công nghệ & Startup, Tạp chí Thiết kế hoặc Tiếng Việt), chọn đơn vị (đoạn văn, câu, từ hoặc mục danh sách) và nhập số lượng cần tạo.",

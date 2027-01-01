@@ -772,13 +772,8 @@ function buildListItems(
       items.push(CLASSIC_OPENING_LIST_ITEM);
       continue;
     }
-    if (length === 'short') {
-      items.push(nextItem());
-    } else if (length === 'medium') {
-      items.push(theme === 'latin' ? nextItem() : nextSentence());
-    } else {
-      items.push(nextSentence());
-    }
+    // Short uses the curated bank; medium and long follow the sentence length preset.
+    items.push(length === 'short' ? nextItem() : nextSentence());
   }
 
   return items;

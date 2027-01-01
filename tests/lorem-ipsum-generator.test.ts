@@ -324,3 +324,23 @@ test('validation rejects out-of-bounds amounts, seeds, and invalid enum values',
   assert.deepEqual(parseSeedInput('12.3'), { ok: false });
   assert.deepEqual(parseSeedInput(String(MAX_SEED + 1)), { ok: false });
 });
+
+test('length presets change list items on every theme, Latin included', () => {
+  for (const theme of THEME_IDS) {
+    for (const amount of [UNIT_BOUNDS.list.min + 1, UNIT_BOUNDS.list.max]) {
+      const words = (['short', 'medium', 'long'] as const).map((length) => {
+        const res = generateLorem({ ...DEFAULT_OPTIONS, theme, unit: 'list', amount, length });
+        if (!res.ok) assert.fail(res.error);
+        return res.stats.words;
+      });
+      assert.ok(words[0] < words[1] && words[1] < words[2], `${theme}/${amount}: ${words.join(', ')}`);
+    }
+  }
+  const tooMany = generateLorem({
+    ...DEFAULT_OPTIONS,
+    unit: 'list',
+    amount: UNIT_BOUNDS.list.max + 1,
+    length: 'medium',
+  });
+  assert.deepEqual(tooMany, { ok: false, error: 'invalid-amount' });
+});

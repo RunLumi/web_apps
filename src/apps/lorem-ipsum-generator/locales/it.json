@@ -1,0 +1,70 @@
+{
+  "name": "Generatore di lorem ipsum e testo segnaposto a tema",
+  "title": "Generatore di lorem ipsum: testo segnaposto, HTML, Markdown",
+  "summary": "Crea testo fittizio riproducibile in sei temi curati (latino classico, SaaS, caffè e panetteria, startup, design editoriale e vietnamita) con esportazione in testo semplice, HTML e Markdown.",
+  "description": "Genera lorem ipsum o testo segnaposto a tema in paragrafi, frasi, parole o elenchi. Ripeti il risultato con un seed e scarica .txt, .html o .md.",
+  "keywords": "generatore lorem ipsum testo segnaposto testo fittizio testo di riempimento html markdown seed mulberry32 vietnamita",
+  "steps": [
+    "Scegli un tema (Latino classico, Prodotto moderno / SaaS, Caffè artigianale e panetteria, Tech e startup, Studio di design / editoriale o Testo editoriale vietnamita), l'unità (paragrafi, frasi, parole o voci di elenco) e la quantità desiderata.",
+    "Regola la lunghezza, il formato di output (Testo semplice, Tag HTML o Markdown) e le opzioni per la frase iniziale classica o i sottotitoli. Inserisci un seed numerico per riprodurre esattamente il risultato oppure fai clic su Rigenera per una nuova variante.",
+    "Controlla le statistiche in tempo reale di parole, caratteri, frasi e tempo di lettura a 200 parole al minuto, poi copia il testo formattato o scaricalo come file .txt, .html o .md."
+  ],
+  "example": "Generando 1 paragrafo breve di latino classico in testo semplice, con l'opzione per iniziare con \"Lorem ipsum…\" attiva, senza sottotitoli e con seed 42, si ottiene: \"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ex enim non voluptas laborum lorem sint adipisci. Id sit ullamco adipiscing aliqua nesciunt.\" Questo risultato contiene 33 parole, 216 caratteri, 3 frasi e un tempo di lettura stimato di 10 s a 200 parole al minuto.",
+  "faqs": [
+    {
+      "q": "Perché usare un seed numerico con Mulberry32 per generare testo segnaposto?",
+      "a": "Un generatore pseudocasuale Mulberry32 con seed rende il testo fittizio deterministico e ripetibile. Condividendo lo stesso seed e le stesse impostazioni con il team, mockup, revisioni di design e test di regressione visiva automatizzati ricevono ogni volta paragrafi identici, senza salvare nulla su un server."
+    },
+    {
+      "q": "I tag HTML o i simboli Markdown influiscono sul conteggio di parole e caratteri?",
+      "a": "No. Le statistiche sono calcolate sulla versione in testo semplice: tag come <p> e <li> e i prefissi ## non vengono contati, e i numeri restano uguali quando cambi formato. Il conteggio dei caratteri include le interruzioni di riga e il \"- \" davanti alle voci di elenco nel testo semplice."
+    },
+    {
+      "q": "Quando conviene scegliere un tema di nicchia invece del latino classico?",
+      "a": "Il latino classico tiene l'attenzione dei revisori solo sul layout. I temi di nicchia, come Prodotto moderno / SaaS, Caffè artigianale e panetteria, Tech e startup, Studio di design / editoriale e Testo editoriale vietnamita, mostrano invece a capo realistici, maiuscole e tono per dashboard, landing page e modelli editoriali. I temi SaaS, caffè, startup e design generano testo in inglese; il tema vietnamita genera testo in vietnamita, con i suoi accenti."
+    }
+  ],
+  "ui": {
+    "settingsHeading": "Opzioni del generatore",
+    "themeLabel": "Tema",
+    "themeLatin": "Latino classico",
+    "themeSaas": "Prodotto moderno / SaaS",
+    "themeCoffee": "Caffè artigianale e panetteria",
+    "themeStartup": "Tech e startup",
+    "themeEditorial": "Studio di design / editoriale",
+    "themeVietnamese": "Testo editoriale vietnamita",
+    "unitLabel": "Unità",
+    "unitParagraphs": "Paragrafi",
+    "unitSentences": "Frasi",
+    "unitWords": "Parole",
+    "unitList": "Voci di elenco",
+    "amountLabel": "Quantità",
+    "amountSliderLabel": "Regola la quantità",
+    "lengthLabel": "Lunghezza",
+    "lengthShort": "Breve",
+    "lengthMedium": "Media",
+    "lengthLong": "Lunga",
+    "formatLabel": "Formato di output",
+    "formatPlain": "Testo semplice",
+    "formatHtml": "Tag HTML",
+    "formatMarkdown": "Markdown",
+    "startWithClassic": "Inizia con \"Lorem ipsum dolor sit amet…\" (tema latino)",
+    "includeSubheadings": "Includi sottotitoli casuali",
+    "seedLabel": "Seed (risultato riproducibile)",
+    "seedPlaceholder": "es. 42",
+    "seedHint": "Usa lo stesso seed intero (0–4.294.967.295) per ricreare in qualsiasi momento un testo identico.",
+    "seedBadge": "Seed: {seed}",
+    "regenerateButton": "Rigenera",
+    "outputHeading": "Testo generato",
+    "statWords": "Parole",
+    "statCharacters": "Caratteri",
+    "statSentences": "Frasi",
+    "statReadingTime": "Tempo di lettura",
+    "readingSeconds": "{s} s",
+    "readingMinutes": "{m} min",
+    "readingMinutesSeconds": "{m} min {s} s",
+    "errorAmount": "Inserisci un numero intero compreso tra {min} e {max} per questa unità.",
+    "errorSeed": "Inserisci un seed intero compreso tra 0 e {max}.",
+    "errorGeneric": "Impossibile generare il testo con le impostazioni attuali."
+  }
+}

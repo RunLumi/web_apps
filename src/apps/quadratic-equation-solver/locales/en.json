@@ -2,7 +2,7 @@
   "name": "Quadratic Equation Solver",
   "title": "Quadratic equation solver with steps, roots & parabola graph",
   "summary": "Solve ax² + bx + c = 0 with quadratic formula steps, completing the square, discriminant, vertex form, and live SVG parabola plot.",
-  "description": "Find real or complex roots of any quadratic equation using a numerically stable formula, completing the square, Vieta's formulas, discriminant analysis, vertex coordinates, and an interactive parabola graph.",
+  "description": "Solve quadratic equations for real or complex roots, with formula steps, completing the square, discriminant, vertex form and a parabola graph.",
   "keywords": "quadratic equation solver quadratic formula completing the square discriminant parabola vertex form complex roots vieta algebra calculator",
   "steps": [
     "Enter coefficients a, b, and c for ax² + bx + c = 0, or pick a quick preset to test common root types.",
@@ -92,7 +92,8 @@
     "degenerateInfiniteNote": "Because 0 = 0 is always true, every real (and complex) number x satisfies this identity.",
     "degenerateLinearNote": "Since a = 0 and b ≠ 0, the equation simplifies to a linear equation with exactly one solution.",
     "errorInvalidNumber": "Enter valid finite numbers for coefficients a, b, and c.",
-    "errorOutOfBounds": "Each coefficient must be between -1,000,000,000 and 1,000,000,000.",
+    "errorOutOfBounds": "Each coefficient must be between -1,000,000,000 and 1,000,000,000.",
+    "errorTooSmall": "A coefficient other than 0 must be at least 1e-100 in absolute value.",
     "summaryTitle": "Quadratic Equation Solution",
     "copyButtonLabel": "Copy solution"
   }

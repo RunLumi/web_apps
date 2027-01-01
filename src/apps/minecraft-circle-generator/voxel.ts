@@ -103,6 +103,11 @@ export function effectiveThickness(mode: ShapeMode, thickness: ThicknessMode): T
   return thickness;
 }
 
+/** Blocks across the exact middle on each axis: 1 for an odd size, 2 for an even one. */
+export function centerFootprint(width: number, height: number): { x: 1 | 2; z: 1 | 2 } {
+  return { x: width % 2 === 1 ? 1 : 2, z: height % 2 === 1 ? 1 : 2 };
+}
+
 export function totalLayersFor(mode: ShapeMode, size: number): number {
   if (mode === 'sphere') return size;
   if (mode === 'dome') return Math.ceil(size / 2);

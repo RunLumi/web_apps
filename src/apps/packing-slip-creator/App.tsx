@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, type InputHTMLAttributes } from 'react';
 import {
   IconCopy,
   IconDownload,
@@ -22,6 +22,8 @@ import {
   MAX_ITEMS,
   MIN_ITEMS,
   PAPER_SIZES,
+  parseQuantityInput,
+  parseWeightInput,
   WEIGHT_UNITS,
   type AddressInfo,
   type CarrierPreset,
@@ -136,10 +138,39 @@ function mapError(error: PackingError, ui: Record<string, string>): string {
   }
 }
 
+// Keeps the typed text. A type="number" input reports "" for a half-typed or comma decimal, which
+// turned a weight into 0 and then rewrote the field under the user's cursor.
+function NumberField({
+  value,
+  parse,
+  onValue,
+  ...props
+}: Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'type'> & {
+  value: number;
+  parse: (raw: string) => number;
+  onValue: (value: number) => void;
+}) {
+  const [draft, setDraft] = useState(() => (Number.isNaN(value) ? '' : String(value)));
+  const stored = Number.isNaN(value) ? '' : String(value);
+  return (
+    <input
+      {...props}
+      type="text"
+      dir="ltr"
+      value={Object.is(parse(draft), value) ? draft : stored}
+      aria-invalid={Number.isNaN(value)}
+      onChange={(e) => {
+        setDraft(e.target.value);
+        onValue(parse(e.target.value));
+      }}
+    />
+  );
+}
+
 export default function App({ lang, ui, common }: AppProps) {
   const dir = getLocale(lang).dir;
   const nextIdRef = useRef(1);
-  const [data, setData] = useState<PackingInput>(() => createSamplePacking());
+  const [data, setData] = useState<PackingInput>(() => createSamplePacking(ui.packageNumberPlaceholder));
   const [generating, setGenerating] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
@@ -226,17 +257,12 @@ export default function App({ lang, ui, common }: AppProps) {
 
   const handleLoadSample = () => {
     clearFeedback();
-    setData(createSamplePacking());
+    setData(createSamplePacking(ui.packageNumberPlaceholder));
   };
 
   const handleReset = () => {
     clearFeedback();
-    setData(createDefaultPacking(getTodayIso()));
-  };
-
-  const parseNum = (raw: string): number => {
-    if (raw.trim() === '') return 0;
-    return Number(raw);
+    setData(createDefaultPacking(getTodayIso(), ui.packageNumberPlaceholder));
   };
 
   const textSummary = useMemo(() => {
@@ -592,28 +618,22 @@ export default function App({ lang, ui, common }: AppProps) {
                         />
                       </td>
                       <td>
-                        <input
-                          type="number"
+                        <NumberField
+                          inputMode="numeric"
                           aria-label={`${ui.itemOrderedLabel} ${rowNum}`}
-                          min={0}
-                          step={1}
                           value={item.qtyOrdered}
-                          onChange={(e) =>
-                            updateItem(item.id, { qtyOrdered: parseNum(e.target.value) })
-                          }
+                          parse={parseQuantityInput}
+                          onValue={(value) => updateItem(item.id, { qtyOrdered: value })}
                           style={{ width: '100%', minWidth: '3.8rem' }}
                         />
                       </td>
                       <td>
-                        <input
-                          type="number"
+                        <NumberField
+                          inputMode="numeric"
                           aria-label={`${ui.itemShippedLabel} ${rowNum}`}
-                          min={0}
-                          step={1}
                           value={item.qtyShipped}
-                          onChange={(e) =>
-                            updateItem(item.id, { qtyShipped: parseNum(e.target.value) })
-                          }
+                          parse={parseQuantityInput}
+                          onValue={(value) => updateItem(item.id, { qtyShipped: value })}
                           style={{ width: '100%', minWidth: '3.8rem' }}
                         />
                       </td>
@@ -623,15 +643,12 @@ export default function App({ lang, ui, common }: AppProps) {
                         </code>
                       </td>
                       <td>
-                        <input
-                          type="number"
+                        <NumberField
+                          inputMode="decimal"
                           aria-label={`${ui.itemUnitWeightLabel} ${rowNum}`}
-                          min={0}
-                          step="any"
                           value={item.unitWeight}
-                          onChange={(e) =>
-                            updateItem(item.id, { unitWeight: parseNum(e.target.value) })
-                          }
+                          parse={parseWeightInput}
+                          onValue={(value) => updateItem(item.id, { unitWeight: value })}
                           style={{ width: '100%', minWidth: '4.4rem' }}
                         />
                       </td>

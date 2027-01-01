@@ -1,8 +1,8 @@
 {
   "name": "Giải phương trình bậc hai",
-  "title": "Giải phương trình bậc hai từng bước, biệt thức & đồ thị parabol",
+  "title": "Giải phương trình bậc hai từng bước, Δ & đồ thị parabol",
   "summary": "Giải ax² + bx + c = 0 chi tiết theo công thức nghiệm, tách bình phương, biệt thức Δ, đỉnh parabol và đồ thị SVG.",
-  "description": "Tìm nghiệm thực hoặc nghiệm phức của phương trình bậc hai với thuật toán ổn định số, các bước biến đổi chi tiết, định lý Vi-ét, dạng đỉnh và đồ thị parabol trực quan.",
+  "description": "Giải phương trình bậc hai: nghiệm thực hoặc phức, từng bước theo công thức nghiệm, biệt thức Δ, đỉnh và đồ thị parabol.",
   "keywords": "giải phương trình bậc hai công thức nghiệm biệt thức delta đồ thị parabol đỉnh parabol định lý vi ét nghiệm phức toán đại số",
   "steps": [
     "Nhập các hệ số a, b, c của phương trình ax² + bx + c = 0 hoặc chọn nhanh một ví dụ mẫu.",
@@ -30,7 +30,7 @@
     "coeffALabel": "Hệ số a (đi với x²)",
     "coeffBLabel": "Hệ số b (đi với x)",
     "coeffCLabel": "Hệ số c (hệ số tự do)",
-    "coeffHint": "Số thực trong khoảng từ -1.000.000.000 đến 1.000.000.000",
+    "coeffHint": "Số thực trong khoảng từ -1000000000 đến 1000000000",
     "presetsLabel": "Ví dụ mẫu",
     "presetTwoReal": "Hai nghiệm thực (x² - 5x + 6)",
     "presetDouble": "Nghiệm kép (x² - 6x + 9)",
@@ -92,7 +92,8 @@
     "degenerateInfiniteNote": "Vì đẳng thức 0 = 0 luôn đúng nên mọi số thực (và số phức) x đều thỏa mãn phương trình.",
     "degenerateLinearNote": "Vì a = 0 và b ≠ 0 nên phương trình rút gọn thành phương trình bậc nhất có đúng một nghiệm.",
     "errorInvalidNumber": "Hãy nhập các số hữu hạn hợp lệ cho ba hệ số a, b và c.",
-    "errorOutOfBounds": "Mỗi hệ số phải nằm trong khoảng từ -1.000.000.000 đến 1.000.000.000.",
+    "errorOutOfBounds": "Mỗi hệ số phải nằm trong khoảng từ -1.000.000.000 đến 1.000.000.000.",
+    "errorTooSmall": "Hệ số khác 0 phải có giá trị tuyệt đối ít nhất là 1e-100.",
     "summaryTitle": "Lời giải phương trình bậc hai",
     "copyButtonLabel": "Sao chép lời giải"
   }

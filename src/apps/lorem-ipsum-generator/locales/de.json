@@ -2,7 +2,7 @@
   "name": "Lorem-Ipsum- und Platzhaltertext-Generator für Themen",
   "title": "Lorem-Ipsum- und Blindtextgenerator für HTML und Markdown",
   "summary": "Erzeuge reproduzierbaren Blindtext in sechs kuratierten Themen (klassisches Latein, SaaS, Kaffee und Bäckerei, Startup, Editorial-Design und Vietnamesisch) mit Export als Klartext, HTML und Markdown.",
-  "description": "Lorem Ipsum oder Themen-Blindtext als Absätze, Sätze, Wörter oder Listen erzeugen, per Seed wiederholen und offline als .txt, .html oder .md laden.",
+  "description": "Lorem Ipsum oder Themen-Blindtext als Absätze, Sätze, Wörter oder Listen erzeugen, per Seed wiederholen und als .txt, .html oder .md laden.",
   "keywords": "lorem ipsum generator blindtext platzhaltertext dummy text html markdown seed mulberry32 vietnamesisch fülltext",
   "steps": [
     "Wähle ein Thema (klassisches Latein, modernes SaaS-Produkt, Handwerkskaffee und Bäckerei, Tech-Startup, Design-Studio oder Vietnamesisch), die Einheit (Absätze, Sätze, Wörter oder Listenpunkte) und die gewünschte Menge.",

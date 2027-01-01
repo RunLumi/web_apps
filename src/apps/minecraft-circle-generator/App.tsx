@@ -4,6 +4,7 @@ import { formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildBlueprintSvg,
+  centerFootprint,
   DEFAULT_DIAMETER,
   generateShapePlan,
   is3dMode,
@@ -380,7 +381,13 @@ export default function App({ lang, ui, common }: AppProps) {
     setHover(null);
   };
 
-  const parityText = width % 2 === 1 ? ui.parityOdd : ui.parityEven;
+  const center = centerFootprint(width, mode === 'ellipse' ? height : width);
+  const parityText =
+    center.x !== center.z
+      ? ui.parityMixed.replace('{x}', String(center.x)).replace('{z}', String(center.z))
+      : center.x === 1
+        ? ui.parityOdd
+        : ui.parityEven;
 
   const hoverStatus = (() => {
     if (!hover || !result.ok) return null;

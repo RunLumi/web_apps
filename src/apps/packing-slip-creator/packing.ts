@@ -159,6 +159,21 @@ export function formatWeight(value: number, unit: WeightUnit): string {
   return `${safe.toFixed(2)} ${unit}`;
 }
 
+// A quantity is digits only, so "1.000" or "1,000" is an error and never read as 1.
+export function parseQuantityInput(raw: string): number {
+  const text = raw.trim();
+  return /^-?\d+$/.test(text) ? Number(text) : Number.NaN;
+}
+
+// A unit weight takes a decimal point or comma; blank means no weight. "1,250" is refused because
+// it can mean 1.25 or 1250.
+export function parseWeightInput(raw: string): number {
+  const text = raw.trim();
+  if (text === '') return 0;
+  if (/^-?[1-9]\d{0,2},\d{3}$/.test(text)) return Number.NaN;
+  return /^-?(\d+([.,]\d*)?|[.,]\d+)$/.test(text) ? Number(text.replace(',', '.')) : Number.NaN;
+}
+
 export function formatAddressLines(addr: AddressInfo): string[] {
   const lines = [
     addr.name.trim(),
@@ -359,7 +374,8 @@ export function computePacking(input: PackingInput): PackingResult {
     }
 
     const qtyBackordered = item.qtyOrdered - item.qtyShipped;
-    const lineWeight = roundTo(item.qtyShipped * item.unitWeight, 3);
+    // Same precision as the total, so a one-line slip never shows two different weights.
+    const lineWeight = roundTo(item.qtyShipped * item.unitWeight, 2);
 
     computedItems.push({
       id: item.id,
@@ -501,7 +517,7 @@ export function buildPackingTextSummary(
   return lines.join('\n');
 }
 
-export function createDefaultPacking(todayIso = '2026-12-20'): PackingInput {
+export function createDefaultPacking(todayIso = '2026-12-20', packageNumber = '1 of 1'): PackingInput {
   return {
     mode: 'both',
     paperSize: 'letter',
@@ -510,7 +526,7 @@ export function createDefaultPacking(todayIso = '2026-12-20'): PackingInput {
     trackingNumber: '',
     carrier: 'USPS',
     customCarrier: '',
-    packageNumber: '1 of 1',
+    packageNumber,
     weightUnit: 'kg',
     shipFrom: {
       name: '',
@@ -542,7 +558,7 @@ export function createDefaultPacking(todayIso = '2026-12-20'): PackingInput {
   };
 }
 
-export function createSamplePacking(): PackingInput {
+export function createSamplePacking(packageNumber = '1 of 1'): PackingInput {
   return {
     mode: 'both',
     paperSize: 'letter',
@@ -551,7 +567,7 @@ export function createSamplePacking(): PackingInput {
     trackingNumber: '1Z999AA10123456784',
     carrier: 'UPS',
     customCarrier: '',
-    packageNumber: '1 of 1',
+    packageNumber,
     weightUnit: 'kg',
     shipFrom: {
       name: 'Maya Lin',
