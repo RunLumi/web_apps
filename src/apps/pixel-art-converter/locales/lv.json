@@ -1,0 +1,53 @@
+{
+  "name": "Pixel art pārveidotājs",
+  "title": "Foto par pixel art: Game Boy un PICO-8 paletes",
+  "summary": "Pārvērt jebkuru foto par asu 8 bitu pixel art ar retro paletēm un režģi.",
+  "description": "Pārveido JPEG, PNG vai WebP attēlus par retro pixel art pārlūkprogrammā. Iestati pikseļu izmēru, paleti (Game Boy, PICO-8) un lejupielādē PNG.",
+  "keywords": "pixel art pārveidotājs 8-bit retro foto gameboy pico8 palete",
+  "steps": [
+    "Ievelc vai izvēlies JPEG, PNG vai WebP attēlu līdz 20 MB un 24 megapikseļiem.",
+    "Pielāgo pikseļu izmēra slīdni, izvēlies retro paleti un ieslēdz režģi, ja vēlies.",
+    "Apskati aso priekšskatījumu un bloku skaitu, tad lejupielādē PNG failu."
+  ],
+  "example": "1600 × 1200 foto ar pikseļu izmēru 16 px un Game Boy (4 krāsas) paleti veido 100 × 75 režģi (7500 bloku) četros klasiskajos DMG zaļajos toņos un saglabā asu 1600 × 1200 PNG.",
+  "faqs": [
+    {
+      "q": "Kāpēc lejupielādētais PNG saglabā sākotnējos izmērus?",
+      "a": "Katrs retro bloks tiek zīmēts kā ass N × N kvadrāts ar vienādiem pikseļiem, lai attēls būtu ass mūsdienu ekrānos un sociālajos tīklos bez izplūšanas."
+    },
+    {
+      "q": "Kā darbojas retro krāsu paletes?",
+      "a": "Pēc katra bloka vidējās krāsas aprēķināšanas rīks atrod tuvāko krāsu paletē—Game Boy (4), PICO-8 (16), pelēktoņi (4) vai retro saulriets (8)—pēc Eiklīda RGB attāluma."
+    },
+    {
+      "q": "Vai mani attēli tiek augšupielādēti serverī?",
+      "a": "Nē. Dekodēšana, bloku samazināšana, paletes kvantizācija un PNG kodēšana notiek lokāli pārlūkprogrammas canvas elementā."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Ievelc foto šeit",
+    "chooseImage": "Izvēlēties attēlu",
+    "replaceImage": "Nomainīt attēlu",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Pikseļa izmērs",
+    "pxUnit": " px",
+    "palette": "Palete",
+    "paletteFull": "Pilnkrāsu",
+    "paletteGameboy": "Game Boy (4 krāsas)",
+    "palettePico8": "PICO-8 (16 krāsas)",
+    "paletteGrayscale4": "4 pelēkie toņi",
+    "paletteSunset8": "Retro saulriets (8 krāsas)",
+    "showGrid": "Rādīt pikseļu režģi",
+    "gridHint": "Režģa līnijas parādās no 6 px pikseļa izmēra.",
+    "preview": "Priekšskatījums",
+    "outputAlt": "Pixel art priekšskatījums",
+    "blocksLabel": "bloki",
+    "downloadPng": "Lejupielādēt PNG",
+    "clear": "Notīrīt",
+    "processing": "Apstrādā…",
+    "emptyPrompt": "Izvēlies foto, lai sāktu",
+    "errorFormat": "Izvēlies JPEG, PNG vai WebP attēlu līdz 20 MB.",
+    "errorDimensions": "Attēls pārsniedz 24 megapikseļu ierobežojumu.",
+    "errorDecode": "Nevar dekodēt vai eksportēt šo attēlu. Mēģini citu."
+  }
+}

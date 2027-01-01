@@ -1,0 +1,53 @@
+{
+  "name": "Pikslikunsti teisendaja",
+  "title": "Foto pikslikunstiks: Game Boy ja PICO-8 paletid",
+  "summary": "Muuda iga foto teravaks 8-bitiseks pikslikunstiks retropalettide ja võrgustikuga.",
+  "description": "Teisenda JPEG, PNG või WebP brauseris retropikslikunstiks. Vali piksli suurus, palett (Game Boy, PICO-8, halltoonid) ja laadi alla PNG.",
+  "keywords": "pikslikunst teisendaja 8-bit retro foto gameboy pico8 palett",
+  "steps": [
+    "Lohista või vali kuni 20 MB ja 24 megapiksline JPEG-, PNG- või WebP-pilt.",
+    "Reguleeri piksli suurust, vali retropalett ja lülita soovi korral sisse võrgustik.",
+    "Vaata teravat eelvaadet ja plokkide arvu ning laadi alla oma PNG-fail."
+  ],
+  "example": "1600 × 1200 foto 16 px piksli suuruse ja Game Boy (4 värvi) paletiga loob 100 × 75 võrgustiku (7500 plokki) neljas klassikalises DMG rohelises toonis ning ekspordib terava 1600 × 1200 PNG.",
+  "faqs": [
+    {
+      "q": "Miks säilitab allalaaditud PNG algsed mõõtmed?",
+      "a": "Iga retroplokk joonistatakse terava N × N ruuduna ühesugustest pikslitest, nii et pilt jääb tänapäevastel ekraanidel ja sotsiaalmeedias terav ilma uduse suurenduseta."
+    },
+    {
+      "q": "Kuidas retropaletid töötavad?",
+      "a": "Pärast iga ploki keskmise värvi leidmist valib teisendaja lähima värvi paletist—Game Boy (4), PICO-8 (16), halltoonid (4) või retroloojang (8)—eukleidilise RGB-kaugusega."
+    },
+    {
+      "q": "Kas minu fotod laaditakse serverisse?",
+      "a": "Ei. Dekodeerimine, plokkideks jaotamine, paletikvantimine ja PNG kodeerimine toimuvad kohalikult brauseri canvas elemendis."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Lohista foto siia",
+    "chooseImage": "Vali pilt",
+    "replaceImage": "Asenda pilt",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Piksli suurus",
+    "pxUnit": " px",
+    "palette": "Palett",
+    "paletteFull": "Täisvärv",
+    "paletteGameboy": "Game Boy (4 värvi)",
+    "palettePico8": "PICO-8 (16 värvi)",
+    "paletteGrayscale4": "4 halltooni",
+    "paletteSunset8": "Retroloojang (8 värvi)",
+    "showGrid": "Näita pikslivõrgustikku",
+    "gridHint": "Võrgustiku jooned ilmuvad alates 6 px piksli suurusest.",
+    "preview": "Eelvaade",
+    "outputAlt": "Pikslikunsti eelvaade",
+    "blocksLabel": "plokki",
+    "downloadPng": "Laadi PNG alla",
+    "clear": "Tühjenda",
+    "processing": "Töötlemine…",
+    "emptyPrompt": "Vali alustamiseks foto",
+    "errorFormat": "Vali kuni 20 MB suurune JPEG-, PNG- või WebP-pilt.",
+    "errorDimensions": "Pilt ületab 24 megapiksli piiri.",
+    "errorDecode": "Seda pilti ei saa dekodeerida ega eksportida. Proovi teist fotot."
+  }
+}

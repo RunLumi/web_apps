@@ -1,0 +1,53 @@
+{
+  "name": "Penukar pixel art",
+  "title": "Gambar ke pixel art: palet Game Boy & PICO-8",
+  "summary": "Tukar sebarang gambar kepada pixel art 8-bit tajam dengan palet retro.",
+  "description": "Tukar imej JPEG, PNG atau WebP kepada pixel art retro dalam pelayar. Laras saiz piksel, pilih palet (Game Boy, PICO-8, kelabu) dan muat turun PNG.",
+  "keywords": "penukar pixel art 8-bit retro gambar piksel gameboy pico8 palet",
+  "steps": [
+    "Lepaskan atau pilih imej JPEG, PNG atau WebP sehingga 20 MB dan 24 megapiksel.",
+    "Laraskan peluncur saiz piksel, pilih palet retro dan hidupkan garisan grid jika mahu.",
+    "Semak pratonton tajam dan kiraan blok, kemudian muat turun fail PNG anda."
+  ],
+  "example": "Gambar 1600 × 1200 pada saiz piksel 16 px dengan palet Game Boy (4 warna) menghasilkan grid 100 × 75 (7,500 blok) dalam empat warna hijau DMG klasik dan dieksport sebagai PNG tajam 1600 × 1200.",
+  "faqs": [
+    {
+      "q": "Mengapakah PNG yang dimuat turun mengekalkan dimensi asal?",
+      "a": "Setiap blok retro dilukis sebagai segi empat sama N × N tajam bagi piksel serupa supaya karya kekal jelas pada skrin moden dan media sosial tanpa kabur."
+    },
+    {
+      "q": "Bagaimanakah palet warna retro berfungsi?",
+      "a": "Selepas mempuratakan piksel kelihatan bagi setiap blok, penukar memilih warna terdekat dalam palet—Game Boy (4), PICO-8 (16), kelabu (4), atau senja retro (8)—menggunakan jarak Euclidean RGB."
+    },
+    {
+      "q": "Adakah gambar saya dimuat naik ke pelayan?",
+      "a": "Tidak. Penyahkodan, pengecilan blok, kuantisasi palet dan pengekodan PNG semuanya berlaku secara setempat dalam canvas pelayar anda."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Lepaskan gambar di sini",
+    "chooseImage": "Pilih imej",
+    "replaceImage": "Ganti imej",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Saiz piksel",
+    "pxUnit": " px",
+    "palette": "Palet",
+    "paletteFull": "Warna penuh",
+    "paletteGameboy": "Game Boy (4 warna)",
+    "palettePico8": "PICO-8 (16 warna)",
+    "paletteGrayscale4": "4 nada skala kelabu",
+    "paletteSunset8": "Senja retro (8 warna)",
+    "showGrid": "Papar grid piksel",
+    "gridHint": "Garisan grid muncul pada saiz piksel 6 px atau lebih besar.",
+    "preview": "Pratonton",
+    "outputAlt": "Pratonton pixel art",
+    "blocksLabel": "blok",
+    "downloadPng": "Muat turun PNG",
+    "clear": "Kosongkan",
+    "processing": "Memproses…",
+    "emptyPrompt": "Pilih gambar untuk bermula",
+    "errorFormat": "Pilih imej JPEG, PNG atau WebP sehingga 20 MB.",
+    "errorDimensions": "Imej melebihi had 24 megapiksel.",
+    "errorDecode": "Tidak dapat menyahkod atau mengeksport imej ini. Cuba gambar lain."
+  }
+}

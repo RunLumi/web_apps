@@ -1,0 +1,53 @@
+{
+  "name": "Convertor pixel art",
+  "title": "Poză în pixel art: palete Game Boy și PICO-8",
+  "summary": "Transformă orice poză în pixel art clar de 8 biți cu palete retro și grilă.",
+  "description": "Transformă imagini JPEG, PNG sau WebP în pixel art retro în browser. Alege mărimea pixelului, paleta (Game Boy, PICO-8, gri) și descarcă PNG.",
+  "keywords": "convertor pixel art 8-bit retro poză pixelare gameboy pico8 paletă",
+  "steps": [
+    "Trage sau alege o imagine JPEG, PNG sau WebP până la 20 MB și 24 megapixeli.",
+    "Reglează glisorul dimensiunii pixelului, alege o paletă retro și activează grila dacă dorești.",
+    "Verifică previzualizarea clară și numărul de blocuri, apoi descarcă fișierul PNG."
+  ],
+  "example": "O poză de 1600 × 1200 convertită cu pixel de 16 px și paleta Game Boy (4 culori) produce o grilă de 100 × 75 (7.500 blocuri) în cele patru nuanțe verzi DMG și exportă un PNG clar 1600 × 1200.",
+  "faqs": [
+    {
+      "q": "De ce PNG-ul descărcat păstrează dimensiunile originale?",
+      "a": "Fiecare bloc retro este randat ca un pătrat clar N × N de pixeli identici, astfel încât imaginea rămâne clară pe ecrane moderne și rețele sociale fără mărire încețoșată."
+    },
+    {
+      "q": "Cum funcționează paletele retro de culori?",
+      "a": "După medierea pixelilor vizibili din fiecare bloc, convertorul alege cea mai apropiată culoare din paleta selectată—Game Boy (4), PICO-8 (16), gri (4) sau apus retro (8)—după distanța euclidiană RGB."
+    },
+    {
+      "q": "Sunt încărcate pozele mele pe un server?",
+      "a": "Nu. Decodarea, reducerea pe blocuri, cuantizarea paletei și codarea PNG au loc local în canvas-ul browserului."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Trage o poză aici",
+    "chooseImage": "Alege imaginea",
+    "replaceImage": "Înlocuiește imaginea",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Mărime pixel",
+    "pxUnit": " px",
+    "palette": "Paletă",
+    "paletteFull": "Culori complete",
+    "paletteGameboy": "Game Boy (4 culori)",
+    "palettePico8": "PICO-8 (16 culori)",
+    "paletteGrayscale4": "4 nuanțe de gri",
+    "paletteSunset8": "Apus retro (8 culori)",
+    "showGrid": "Afișează grila de pixeli",
+    "gridHint": "Liniile grilei apar la mărimea pixelului de 6 px sau mai mare.",
+    "preview": "Previzualizare",
+    "outputAlt": "Previzualizare pixel art",
+    "blocksLabel": "blocuri",
+    "downloadPng": "Descarcă PNG",
+    "clear": "Șterge",
+    "processing": "Se procesează…",
+    "emptyPrompt": "Alege o poză pentru a începe",
+    "errorFormat": "Alege o imagine JPEG, PNG sau WebP de cel mult 20 MB.",
+    "errorDimensions": "Imaginea depășește limita de 24 megapixeli.",
+    "errorDecode": "Imaginea nu poate fi decodată sau exportată. Încearcă alta."
+  }
+}

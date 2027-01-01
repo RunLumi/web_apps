@@ -1,0 +1,53 @@
+{
+  "name": "Piksel sanatı dönüştürücü",
+  "title": "Fotoğraftan piksel sanatına: Game Boy & PICO-8 paleti",
+  "summary": "Herhangi bir fotoğrafı retro palet ve ızgarayla net 8-bit piksel sanata çevirin.",
+  "description": "JPEG, PNG veya WebP görsellerini tarayıcıda retro piksel sanata dönüştürün. Piksel boyutunu ve paleti (Game Boy, PICO-8, gri) seçip PNG indirin.",
+  "keywords": "piksel sanatı dönüştürücü 8-bit retro fotoğraf gameboy pico8 palet",
+  "steps": [
+    "En fazla 20 MB ve 24 megapiksellik bir JPEG, PNG veya WebP görsel sürükleyin ya da seçin.",
+    "Piksel boyutu kaydırıcısını ayarlayın, bir retro palet seçin ve isterseniz ızgarayı açın.",
+    "Net önizlemeyi ve blok sayısını kontrol edin, ardından PNG dosyanızı indirin."
+  ],
+  "example": "1600 × 1200 bir fotoğraf, 16 px piksel boyutu ve Game Boy (4 renk) paletiyle 100 × 75 ızgara (7.500 blok) oluşturur ve dört klasik DMG yeşil tonunda net 1600 × 1200 PNG olarak dışa aktarılır.",
+  "faqs": [
+    {
+      "q": "İndirilen PNG neden orijinal piksel boyutlarını korur?",
+      "a": "Her retro blok, aynı piksellerden oluşan keskin bir N × N kare olarak çizilir; böylece çalışma modern ekranlarda ve sosyal paylaşımlarda bulanıklaşmadan net görünür."
+    },
+    {
+      "q": "Retro renk paletleri nasıl çalışır?",
+      "a": "Her bloktaki görünür piksellerin ortalaması alındıktan sonra Öklid RGB uzaklığıyla seçilen paletteki—4 renk Game Boy, 16 PICO-8, 4 gri ton veya 8 retro gün batımı—en yakın renk bulunur."
+    },
+    {
+      "q": "Fotoğraflarım bir sunucuya yükleniyor mu?",
+      "a": "Hayır. Kod çözme, blok küçültme, palet niceleme ve PNG kodlama işlemlerinin tamamı tarayıcınızın canvas alanında yerel olarak yapılır."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Buraya bir fotoğraf bırakın",
+    "chooseImage": "Görsel seç",
+    "replaceImage": "Görseli değiştir",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Piksel boyutu",
+    "pxUnit": " px",
+    "palette": "Palet",
+    "paletteFull": "Tam renk",
+    "paletteGameboy": "Game Boy (4 renk)",
+    "palettePico8": "PICO-8 (16 renk)",
+    "paletteGrayscale4": "4 ton gri skala",
+    "paletteSunset8": "Retro gün batımı (8 renk)",
+    "showGrid": "Piksel ızgarasını göster",
+    "gridHint": "Izgara çizgileri 6 px veya daha büyük piksel boyutunda görünür.",
+    "preview": "Önizleme",
+    "outputAlt": "Piksel sanatı önizlemesi",
+    "blocksLabel": "blok",
+    "downloadPng": "PNG indir",
+    "clear": "Temizle",
+    "processing": "İşleniyor…",
+    "emptyPrompt": "Başlamak için bir fotoğraf seçin",
+    "errorFormat": "En fazla 20 MB boyutunda JPEG, PNG veya WebP görsel seçin.",
+    "errorDimensions": "Görsel 24 megapiksel sınırını aşıyor.",
+    "errorDecode": "Bu görsel çözülemedi veya dışa aktarılamadı. Başka bir fotoğraf deneyin."
+  }
+}

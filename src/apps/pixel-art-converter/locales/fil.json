@@ -1,0 +1,53 @@
+{
+  "name": "Pixel art converter",
+  "title": "Litrato patungong pixel art: Game Boy at PICO-8",
+  "summary": "Gawing malinaw na 8-bit pixel art ang anumang litrato na may retro palette at grid.",
+  "description": "Gawing retro pixel art ang JPEG, PNG o WebP sa browser. Piliin ang pixel size at palette (Game Boy, PICO-8, grayscale) saka i-download ang PNG.",
+  "keywords": "pixel art converter 8-bit retro litrato pixelate gameboy pico8 palette",
+  "steps": [
+    "I-drop o pumili ng JPEG, PNG, o WebP na larawan hanggang 20 MB at 24 megapixels.",
+    "Ayusin ang pixel size slider, pumili ng retro palette, at i-on ang grid kung gusto mo.",
+    "Suriin ang malinaw na preview at bilang ng block, saka i-download ang PNG."
+  ],
+  "example": "Ang 1600 × 1200 na litrato na may 16 px pixel size at Game Boy (4 colors) palette ay gumagawa ng 100 × 75 grid (7,500 blocks) sa apat na DMG green shade at nag-e-export ng matalas na 1600 × 1200 PNG.",
+  "faqs": [
+    {
+      "q": "Bakit nananatili ang orihinal na sukat ng na-download na PNG?",
+      "a": "Bawat retro block ay iginuguhit bilang matalas na N × N parisukat ng magkaparehong pixel upang malinaw itong makita sa modernong screen nang walang malabong upscaling."
+    },
+    {
+      "q": "Paano gumagana ang mga retro color palette?",
+      "a": "Pagkatapos kunin ang average ng bawat block, hinahanap ang pinakamalapit na kulay sa napiling palette—Game Boy (4), PICO-8 (16), grayscale (4), o retro sunset (8)—gamit ang Euclidean RGB distance."
+    },
+    {
+      "q": "Ina-upload ba ang aking mga litrato sa server?",
+      "a": "Hindi. Ang decoding, block downsampling, palette quantization, at PNG encoding ay lokal na ginagawa sa canvas ng iyong browser."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Mag-drop ng litrato dito",
+    "chooseImage": "Pumili ng larawan",
+    "replaceImage": "Palitan ang larawan",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Laki ng pixel",
+    "pxUnit": " px",
+    "palette": "Palette",
+    "paletteFull": "Buong kulay",
+    "paletteGameboy": "Game Boy (4 kulay)",
+    "palettePico8": "PICO-8 (16 kulay)",
+    "paletteGrayscale4": "4-Shade Grayscale",
+    "paletteSunset8": "Retro Sunset (8 kulay)",
+    "showGrid": "Ipakita ang pixel grid",
+    "gridHint": "Lumalabas ang grid lines sa pixel size na 6 px o mas malaki.",
+    "preview": "Preview",
+    "outputAlt": "Preview ng pixel art",
+    "blocksLabel": "mga block",
+    "downloadPng": "I-download ang PNG",
+    "clear": "Burahin",
+    "processing": "Pinoproseso…",
+    "emptyPrompt": "Pumili ng litrato upang magsimula",
+    "errorFormat": "Pumili ng JPEG, PNG, o WebP na larawan hanggang 20 MB.",
+    "errorDimensions": "Lumampas ang larawan sa limitasyong 24 megapixel.",
+    "errorDecode": "Hindi ma-decode o ma-export ang larawang ito. Subukan ang iba."
+  }
+}
