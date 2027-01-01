@@ -1,0 +1,54 @@
+{
+  "name": "Transponiranje akordov",
+  "title": "Prestavite akorde pesmi gor ali dol po poltonih",
+  "summary": "V nekaj sekundah prenesite kitarske in klavirske akorde v katero koli tonaliteto.",
+  "description": "Transponirajte zapise akordov nad besedilom in ChordPro po poltonih, izberite višaje ali nižaje, ohranite poravnavo in prejmite predlog za kapodaster.",
+  "keywords": "transponiranje akordov kitara poltoni kapodaster chordpro višaji nižaji tonaliteta",
+  "steps": [
+    "V polje za vnos prilepite zapis akordov nad besedilom ali ChordPro pesem.",
+    "Z gumbi ali drsnikom poltonov (−11 do +11) nastavite zamik ter izberite samodejno, višaje ali nižaje.",
+    "Preverite predlog za kapodaster in seznam unikatnih akordov, nato zapis kopirajte ali prenesite."
+  ],
+  "example": "Transponiranje G, D/F#, Em7 in C za +2 poltona da A, E/G#, F#m7 in D. Spust za −2 poltona predlaga kapodaster na 2. prečki za ohranitev prvotne višine.",
+  "faqs": [
+    {
+      "q": "Kako deluje predlog za kapodaster?",
+      "a": "Če je pesem previsoka ali vsebuje zahtevne bare akorde, spustite prijeme za N poltonov in namestite kapodaster na N. prečko. Na primer −2 poltona pomeni kapodaster na 2. prečki za izvirno zvenenje."
+    },
+    {
+      "q": "Kdaj izbrati višaje (#) in kdaj nižaje (b)?",
+      "a": "Samodejni način pri spuščanju ali nižanih akordih ohrani nižaje, pri dvigovanju pa višaje. Ročno preklopite, kadar ciljna tonaliteta zahteva enoten zapis (npr. Bb namesto A#)."
+    },
+    {
+      "q": "Ali se ohranita besedilo in poravnava stolpcev?",
+      "a": "Da. Navadne vrstice besedila in naslovi odsekov, kot je [Verse 1], ostanejo nespremenjeni. Samostojne vrstice akordov samodejno prilagodijo presledke ob spremembi dolžine imena akorda."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vnos zapisa akordov",
+    "clear": "Počisti",
+    "loadExample": "Naloži primer",
+    "placeholder": "Prilepite akorde nad besedilom ali [G]ChordPro [D/F#]besedilo tukaj...",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Poltoni",
+    "semitonesUnit": "pt",
+    "stepAriaPrefix": "Zamik",
+    "resetShiftAria": "Ponastavi zamik na 0 poltonov",
+    "accidentalLabel": "Zapis predznakov",
+    "accidentalAuto": "Samodejno (glede na smer)",
+    "accidentalSharps": "Višaji (#)",
+    "accidentalFlats": "Nižaji (b)",
+    "outputHeading": "Transponiran zapis akordov",
+    "shiftSummaryLabel": "Zamik:",
+    "capoLabel": "Kapodaster prečka",
+    "capoNone": "Kapodaster ni potreben",
+    "chordsChangedLabel": "akordov transponiranih",
+    "uniqueChordsHeading": "Unikatni akordi",
+    "emptyPrompt": "Vnesite ali prilepite zapis akordov za transponiranje.",
+    "errorLimit": "Vnos presega omejitev 200.000 znakov."
+  }
+}

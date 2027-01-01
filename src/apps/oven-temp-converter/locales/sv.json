@@ -1,0 +1,54 @@
+{
+  "name": "Ugns- & airfryer-omvandlare",
+  "title": "Ugnstemperatur (°F, °C, Gas Mark) & airfryer-tid",
+  "summary": "Omvandla ugnstemperaturer mellan °F, °C och brittisk Gas Mark samt anpassa tider för varmluft och airfryer.",
+  "description": "Omvandla temperatur och tid för vanlig ugn, varmluftsugn, airfryer och Gas Mark 1/4–10 med regeln −20 °C (−25 °F) och 20 % kortare tid i airfryer.",
+  "keywords": "ugnstemperatur omvandlare f till c gas mark airfryer tid varmluft bakning",
+  "steps": [
+    "Välj källugn från receptet (vanlig ugn, varmluftsugn eller airfryer).",
+    "Ange temperaturen och välj °F eller °C, eller tryck på ett snabbval (325°F–425°F).",
+    "Ange tillagningstid i minuter (använd 0 för enbart temperatur) för att se airfryer-värde, varmluft och närmaste Gas Mark."
+  ],
+  "example": "Ett recept i vanlig ugn på 350°F (177°C) i 30 minuter motsvarar varmluftsugn på 163°C (325°F) i 30 minuter, airfryer på 163°C (325°F) i 24 minuter och brittisk Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Hur omvandlar man ett ugnsrecept till airfryer?",
+      "a": "Eftersom en airfryer cirkulerar het luft i en kompakt korg går tillagningen snabbare. Sänk temperaturen med 20 °C (25 °F) och korta tiden med 20 % (multiplicera med 0,80), och kontrollera maten några minuter tidigt."
+    },
+    {
+      "q": "Vad är skillnaden mellan vanlig ugn och varmluftsugn?",
+      "a": "En vanlig ugn värmer med över- och undervärme i stillastående luft, medan varmluftsugn sprider värmen jämnt med fläkt. För varmluft sänker du temperaturen med 20 °C (25 °F) med samma tid, eller behåller graderna och kortar tiden cirka 15 %."
+    },
+    {
+      "q": "Vad är brittisk Gas Mark-temperatur?",
+      "a": "Gas Mark är en temperaturskala på gasugnar i Storbritannien och Samväldet, från 1/4 (110°C / 225°F) till 10 (260°C / 500°F). Från Gas Mark 1 och uppåt ökar varje helsteg med 25°F (10–20°C), där Gas Mark 4 motsvarar 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Receptinställningar",
+    "sourceModeLabel": "Ursprunglig enhet",
+    "mode_conventional": "Vanlig ugn",
+    "mode_fan": "Varmluftsugn",
+    "mode_airFryer": "Airfryer",
+    "tempLabel": "Temperatur",
+    "unitLabel": "Temperaturenhet",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Snabbval i Fahrenheit",
+    "minutesLabel": "Tillagningstid (minuter)",
+    "minutesHint": "Ange 0 om du bara vill omvandla temperaturen.",
+    "errorTempRange": "Ange en giltig temperatur (100°F–600°F eller 40°C–315°C).",
+    "errorMinutesRange": "Ange en tillagningstid mellan 0 och 1 440 minuter.",
+    "airFryerTargetHeading": "Airfryer-inställning",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Varmluftsalternativ: behåll temperaturen för vanlig ugn och korta tiden med 15 % (× 0,85).",
+    "comparisonHeading": "Alla ugnsmotsvarigheter",
+    "colSetting": "Inställning",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Tid",
+    "minShort": "min",
+    "gasMarkTableHeading": "Snabbguide för Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

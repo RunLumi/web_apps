@@ -1,0 +1,54 @@
+{
+  "name": "Převodník trouby a airfryeru",
+  "title": "Teplota trouby (°F, °C, Gas Mark) a čas pro airfryer",
+  "summary": "Převádějte teploty pečení mezi °F, °C a britským Gas Mark i časy pro horkovzduch a horkovzdušnou fritézu.",
+  "description": "Převod teplot a časů pro klasickou troubu, horkovzduch, airfryer a Gas Mark 1/4–10 podle pravidla −20 °C (−25 °F) a o 20 % kratší doby pečení.",
+  "keywords": "teplota trouby převodník f na c gas mark airfryer horkovzdušná fritéza pečení",
+  "steps": [
+    "Vyberte výchozí spotřebič z receptu (klasická trouba, horkovzdušná trouba nebo airfryer).",
+    "Zadejte teplotu a zvolte °F či °C, nebo klepněte na předvolbu (325°F–425°F).",
+    "Zadejte dobu pečení v minutách (0 jen pro převod teploty) a zobrazí se hodnoty pro airfryer, horkovzduch i nejbližší Gas Mark."
+  ],
+  "example": "Recept pro klasickou troubu na 350°F (177°C) po dobu 30 minut odpovídá horkovzduchu na 163°C (325°F) 30 min, airfryeru na 163°C (325°F) 24 min a britskému Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Jak převést recept z trouby do airfryeru?",
+      "a": "Horkovzdušná fritéza rychle cirkuluje horký vzduch v malém koši, takže peče rychleji. Snižte teplotu o 20 °C (25 °F) a zkraťte čas o 20 % (vynásobte minuty 0,80), pak jídlo o pár minut dříve zkontrolujte."
+    },
+    {
+      "q": "Jaký je rozdíl mezi klasickou a horkovzdušnou troubou?",
+      "a": "Klasická trouba peče horním a dolním ohřevem v klidném vzduchu, zatímco horkovzdušná rozhání teplo ventilátorem. Při horkovzduchu snižte teplotu o 20 °C (25 °F) se stejným časem, nebo teplotu nechte a zkraťte čas zhruba o 15 %."
+    },
+    {
+      "q": "Co znamenají britské stupně Gas Mark?",
+      "a": "Gas Mark je teplotní stupnice plynových trub ve Spojeném království a Commonwealthu od 1/4 (110°C / 225°F) do 10 (260°C / 500°F). Od stupně 1 přidává každý celý stupeň 25°F (10–20°C); Gas Mark 4 je 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Nastavení receptu",
+    "sourceModeLabel": "Výchozí spotřebič",
+    "mode_conventional": "Klasická trouba",
+    "mode_fan": "Horkovzdušná trouba",
+    "mode_airFryer": "Airfryer",
+    "tempLabel": "Teplota",
+    "unitLabel": "Jednotka teploty",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Rychlé předvolby ve °F",
+    "minutesLabel": "Doba pečení (minuty)",
+    "minutesHint": "Zadejte 0, pokud potřebujete pouze převod teploty.",
+    "errorTempRange": "Zadejte platnou teplotu pečení (100°F–600°F nebo 40°C–315°C).",
+    "errorMinutesRange": "Zadejte dobu pečení od 0 do 1 440 minut.",
+    "airFryerTargetHeading": "Cíl pro airfryer",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternativa pro horkovzduch: ponechte klasickou teplotu a zkraťte čas o 15 % (× 0,85).",
+    "comparisonHeading": "Všechny ekvivalenty trouby",
+    "colSetting": "Nastavení",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Čas",
+    "minShort": "min",
+    "gasMarkTableHeading": "Rychlý přehled Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

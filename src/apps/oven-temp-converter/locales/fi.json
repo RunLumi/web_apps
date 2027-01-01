@@ -1,0 +1,54 @@
+{
+  "name": "Uuni- ja airfryer-muunnin",
+  "title": "Uunilämpötila (°F, °C, Gas Mark) ja airfryer-aika",
+  "summary": "Muunna paistolämpötilat °F, °C ja Gas Mark -asteiden välillä sekä säädä ajat kiertoilmalle ja airfryerille.",
+  "description": "Muunna tavallisen uunin, kiertoilmauunin, airfryerin ja Gas Mark 1/4–10 lämpötilat ja ajat (−20 °C / −25 °F ja 20 % lyhyempi airfryer-aika).",
+  "keywords": "uunilämpötila muunnin fahrenheit celsius gas mark airfryer aika kiertoilma leivonta",
+  "steps": [
+    "Valitse reseptin lähtölaite (tavallinen uuni, kiertoilmauuni tai airfryer).",
+    "Syötä lämpötila ja valitse °F tai °C, tai napauta pikavalintaa (325°F–425°F).",
+    "Syötä kypsennysaika minuutteina (0 vain lämpötilan muuntoon) nähdäksesi airfryer-arvon, kiertoilman ja lähimmän Gas Mark -asteen."
+  ],
+  "example": "Tavallisen uunin resepti 350°F (177°C) ja 30 minuuttia vastaa kiertoilmauunissa 163°C (325°F) 30 min, airfryerissa 163°C (325°F) 24 min ja brittiläistä Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Miten uuniresepti muunnetaan airfryerille?",
+      "a": "Airfryer kierrättää kuumaa ilmaa pienessä korissa ja kypsentää tavallista uunia nopeammin. Laske lämpötilaa 20 °C (25 °F) ja lyhennä aikaa 20 % (kerro minuutit 0,80:lla), ja tarkista ruoka hieman etuajassa."
+    },
+    {
+      "q": "Mitä eroa on tavallisella uunilla ja kiertoilmauunilla?",
+      "a": "Tavallinen uuni lämmittää ylä- ja alavastuksilla seisovassa ilmassa, kun taas kiertoilmauuni kierrättää lämmön tasaisesti puhaltimella. Laske lämpötilaa 20 °C (25 °F) samalle ajalle tai pidä asteet ja lyhennä aikaa noin 15 %."
+    },
+    {
+      "q": "Mitä ovat brittiläiset Gas Mark -lämpötilat?",
+      "a": "Gas Mark on kaasu-uuneissa käytetty asteikko Isossa-Britanniassa ja Kansainyhteisössä välillä 1/4 (110°C / 225°F) – 10 (260°C / 500°F). Asteesta 1 ylöspäin jokainen askel lisää 25°F (10–20°C), ja Gas Mark 4 on 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Reseptin asetukset",
+    "sourceModeLabel": "Lähtölaite",
+    "mode_conventional": "Tavallinen uuni",
+    "mode_fan": "Kiertoilmauuni",
+    "mode_airFryer": "Airfryer",
+    "tempLabel": "Lämpötila",
+    "unitLabel": "Lämpötilayksikkö",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Fahrenheit-pikavalinnat",
+    "minutesLabel": "Kypsennysaika (minuuttia)",
+    "minutesHint": "Käytä arvoa 0, jos tarvitset vain lämpötilamuunnoksen.",
+    "errorTempRange": "Anna kelvollinen lämpötila (100°F–600°F tai 40°C–315°C).",
+    "errorMinutesRange": "Anna kypsennysaika välillä 0–1 440 minuuttia.",
+    "airFryerTargetHeading": "Airfryer-suositus",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Kiertoilmavaihtoehto: pidä tavallisen uunin lämpötila ja lyhennä aikaa 15 % (× 0,85).",
+    "comparisonHeading": "Kaikki uunivastineet",
+    "colSetting": "Asetus",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Aika",
+    "minShort": "min",
+    "gasMarkTableHeading": "Gas Mark -pikataulukko",
+    "colGasMark": "Gas Mark"
+  }
+}

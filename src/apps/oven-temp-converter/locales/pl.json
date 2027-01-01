@@ -1,0 +1,54 @@
+{
+  "name": "Przelicznik piekarnika i airfryera",
+  "title": "Temperatura piekarnika (°F, °C, Gas Mark) i czas airfryer",
+  "summary": "Przeliczaj temperatury pieczenia między °F, °C i brytyjskim Gas Mark oraz czas dla termoobiegu i frytkownicy beztłuszczowej.",
+  "description": "Przelicz temperaturę i czas dla piekarnika góra-dół, termoobiegu, airfryera i Gas Mark 1/4–10 wg reguły −20 °C (−25 °F) i 20% krótszego czasu.",
+  "keywords": "przelicznik piekarnika temperatura f na c gas mark airfryer termoobieg czas pieczenia",
+  "steps": [
+    "Wybierz urządzenie z przepisu (piekarnik tradycyjny, z termoobiegiem lub airfryer).",
+    "Wpisz temperaturę i wybierz °F lub °C albo użyj szybkiego ustawienia (325°F–425°F).",
+    "Podaj czas pieczenia w minutach (wpisz 0 dla samej temperatury), aby zobaczyć ustawienia airfryera, termoobiegu i najbliższy Gas Mark."
+  ],
+  "example": "Przepis do tradycyjnego piekarnika na 350°F (177°C) przez 30 minut to termoobieg 163°C (325°F) przez 30 minut, airfryer 163°C (325°F) przez 24 minuty oraz brytyjski Gas Mark 4.",
+  "faqs": [
+    {
+      "q": "Jak przeliczyć przepis z piekarnika na airfryer?",
+      "a": "Frytkownica beztłuszczowa intensywnie krąży gorącym powietrzem w małym koszu, więc piecze szybciej. Obniż temperaturę o 20 °C (25 °F) i skróć czas o 20% (pomnóż minuty przez 0,80), sprawdzając potrawę kilka minut wcześniej."
+    },
+    {
+      "q": "Czym różni się piekarnik tradycyjny od termoobiegu?",
+      "a": "Tradycyjny grzeje od góry i dołu w nieruchomym powietrzu, a termoobieg równomiernie rozprowadza ciepło wentylatorem. Przy termoobiegu obniż temperaturę o 20 °C (25 °F) dla tego samego czasu lub skróć czas o ok. 15%."
+    },
+    {
+      "q": "Czym jest skala brytyjska Gas Mark?",
+      "a": "Gas Mark to skala temperatur w piekarnikach gazowych w Wielkiej Brytanii i krajach Wspólnoty, od 1/4 (110°C / 225°F) do 10 (260°C / 500°F). Od poziomu 1 każdy pełny stopień dodaje 25°F (10–20°C); Gas Mark 4 to 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ustawienia przepisu",
+    "sourceModeLabel": "Urządzenie źródłowe",
+    "mode_conventional": "Piekarnik tradycyjny",
+    "mode_fan": "Piekarnik z termoobiegiem",
+    "mode_airFryer": "Airfryer",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Jednostka temperatury",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Szybkie ustawienia w °F",
+    "minutesLabel": "Czas pieczenia (minuty)",
+    "minutesHint": "Wpisz 0, jeśli chcesz przeliczyć tylko temperaturę.",
+    "errorTempRange": "Podaj prawidłową temperaturę (100°F–600°F lub 40°C–315°C).",
+    "errorMinutesRange": "Podaj czas pieczenia od 0 do 1440 minut.",
+    "airFryerTargetHeading": "Ustawienie dla airfryera",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Alternatywa dla termoobiegu: zachowaj temperaturę tradycyjną i skróć czas o 15% (× 0,85).",
+    "comparisonHeading": "Wszystkie odpowiedniki piekarnika",
+    "colSetting": "Tryb",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Czas",
+    "minShort": "min",
+    "gasMarkTableHeading": "Skrócona tabela Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

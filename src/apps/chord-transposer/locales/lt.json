@@ -1,0 +1,54 @@
+{
+  "name": "Akordų transponuotuvas",
+  "title": "Transponuokite dainos akordus pustoniais aukštyn ar žemyn",
+  "summary": "Perkelkite gitaros ir pianino akordų lapus į bet kurią tonaciją per kelias sekundes.",
+  "description": "Transponuokite akordus virš teksto ir ChordPro skliaustus pustoniais, pasirinkite diezus arba bemolius, išlaikykite lygiavimą ir gaukite kapo pasiūlymą.",
+  "keywords": "akordų transponuotuvas gitaros akordai pustoniai kapo chordpro diezai bemoliai tonacija",
+  "steps": [
+    "Įklijuokite akordų virš teksto lentelę arba ChordPro dainos lapą į įvesties lauką.",
+    "Naudokite pustonių mygtukus ar slankiklį (−11 iki +11) ir pasirinkite automatinį režimą, diezus arba bemolius.",
+    "Peržiūrėkite kapo pasiūlymą bei unikalių akordų sąrašą, tada nukopijuokite arba atsisiųskite rezultatą."
+  ],
+  "example": "Perkėlus G, D/F#, Em7 ir C per +2 pustonius aukštyn gaunami A, E/G#, F#m7 ir D. Nuleidus per −2 pustonius siūloma uždėti kapo ant 2 skirsnio originaliam aukščiui išlaikyti.",
+  "faqs": [
+    {
+      "q": "Kaip veikia kapo skirsnio pasiūlymas?",
+      "a": "Jei daina per aukšta arba turi sudėtingų barė akordų, nuleiskite akordų formas per N pustonių ir uždėkite kapo ant N skirsnio. Pavyzdžiui, −2 pustoniai reiškia kapo ant 2 skirsnio originaliam garsui."
+    },
+    {
+      "q": "Kada rinktis diezus (#), o kada bemolius (b)?",
+      "a": "Automatinis režimas išlaiko bemolius transponuojant bemolinius akordus ar leidžiant žemyn, o diezus – keliant aukštyn. Perjunkite rankiniu būdu, jei tikslinei tonacijai tinka vienas žymėjimas (pvz., Bb vietoj A#)."
+    },
+    {
+      "q": "Ar išsaugomi dainos žodžiai ir stulpelių lygiavimas?",
+      "a": "Taip. Įprastos teksto eilutės ir dalių antraštės, tokios kaip [Verse 1], lieka nepakeistos. Atskiri akordų tarpai automatiškai perskaičiuojami pasikeitus akordų pavadinimų ilgiui."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Akordų lapo įvestis",
+    "clear": "Išvalyti",
+    "loadExample": "Įkelti pavyzdį",
+    "placeholder": "Įklijuokite akordus virš teksto arba [G]ChordPro [D/F#]žodžius čia...",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Pustoniai",
+    "semitonesUnit": "st",
+    "stepAriaPrefix": "Postūmis",
+    "resetShiftAria": "Atstatyti postūmį į 0 pustonių",
+    "accidentalLabel": "Alteracijos ženklai",
+    "accidentalAuto": "Auto (pagal kryptį)",
+    "accidentalSharps": "Diezai (#)",
+    "accidentalFlats": "Bemoliai (b)",
+    "outputHeading": "Transponuotas akordų lapas",
+    "shiftSummaryLabel": "Postūmis:",
+    "capoLabel": "Kapo skirsnis",
+    "capoNone": "Kapo nereikia",
+    "chordsChangedLabel": "akordų transponuota",
+    "uniqueChordsHeading": "Unikalūs akordai",
+    "emptyPrompt": "Įveskite arba įklijuokite akordų lapą transponavimui.",
+    "errorLimit": "Įvestis viršija 200 000 simbolių limitą."
+  }
+}
