@@ -1,0 +1,54 @@
+{
+  "name": "Sointujen transponointi",
+  "title": "Transponoi kappaleen soinnut puolisävelaskelin",
+  "summary": "Siirrä kitara- ja pianosointulaput mihin tahansa sävellajiin sekunneissa.",
+  "description": "Transponoi tekstin yläpuolisia sointuja ja ChordPro-hakasulkuja puolisävelaskelin, valitse ylennykset tai alennukset ja katso kapoehdotus heti.",
+  "keywords": "sointujen transponointi kitara soinnut puolisävelaskel kapo chordpro sävellaji",
+  "steps": [
+    "Liitä sointulappu sanoituksineen tai ChordPro-merkinnöin syöttökenttään.",
+    "Käytä puolisävelaskelpainikkeita tai liukusäädintä (−11 – +11) ja valitse auto, ylennykset tai alennukset.",
+    "Tarkista kapoehdotus ja yksittäiset soinnut, sitten kopioi tai lataa transponoitu lappu."
+  ],
+  "example": "Sointujen G, D/F#, Em7 ja C nostaminen +2 puolisävelaskelta tuottaa A, E/G#, F#m7 ja D. Laskeminen −2 puolisävelaskelta ehdottaa kapoa nauhalle 2 alkuperäisen sävelkorkeuden säilyttämiseksi.",
+  "faqs": [
+    {
+      "q": "Miten kapoehdotus toimii?",
+      "a": "Jos kappale on liian korkealta tai sisältää vaikeita barresointuja, transponoi otteet N puolisävelaskelta alas ja aseta kapo nauhalle N. Esimerkiksi −2 antaa kapo nauha 2 alkuperäiseen korkeuteen."
+    },
+    {
+      "q": "Milloin valita ristikorotus (#) tai alennus (b)?",
+      "a": "Automaattitila säilyttää alennukset alennetuissa soinnuissa tai alaspäin siirrettäessä ja ristikorotukset ylöspäin. Vaihda manuaalisesti, jos kohdesävellaji suosii tiettyä kirjoitustapaa (esim. Bb ei A#)."
+    },
+    {
+      "q": "Säilyvätkö sanat ja sarakkeiden tasaus?",
+      "a": "Kyllä. Tavalliset sanoitusrivit ja otsikot kuten [Verse 1] pysyvät koskemattomina. Sointurivit säätävät välilyöntejä automaattisesti, jotta soinnut pysyvät oikeiden tavujen päällä."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Sointulappu",
+    "clear": "Tyhjennä",
+    "loadExample": "Lataa esimerkki",
+    "placeholder": "Liitä sointurivit sanojen päälle tai [G]ChordPro [D/F#]sanoitukset tähän…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Puolisävelaskeleet",
+    "semitonesUnit": "psa",
+    "stepAriaPrefix": "Siirrä",
+    "resetShiftAria": "Palauta siirto arvoon 0",
+    "accidentalLabel": "Etumerkit",
+    "accidentalAuto": "Auto (suunnan mukaan)",
+    "accidentalSharps": "Ylennykset (#)",
+    "accidentalFlats": "Alennukset (b)",
+    "outputHeading": "Transponoitu sointulappu",
+    "shiftSummaryLabel": "Siirto:",
+    "capoLabel": "Kapo nauha",
+    "capoNone": "Kapoa ei tarvita",
+    "chordsChangedLabel": "sointua transponoitu",
+    "uniqueChordsHeading": "Käytetyt soinnut",
+    "emptyPrompt": "Kirjoita tai liitä sointulappu transponoitavaksi.",
+    "errorLimit": "Syöte ylittää 200 000 merkin rajan."
+  }
+}

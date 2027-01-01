@@ -1,0 +1,53 @@
+{
+  "name": "Pixel art keitiklis",
+  "title": "Nuotrauka į pixel art: Game Boy ir PICO-8 paletės",
+  "summary": "Paverskite bet kurią nuotrauką ryškiu 8 bitų pixel art su retro paletėmis.",
+  "description": "Konvertuokite JPEG, PNG ar WebP vaizdus į retro pixel art naršyklėje. Parinkite pikselio dydį, paletę (Game Boy, PICO-8) ir atsisiųskite PNG.",
+  "keywords": "pixel art keitiklis 8-bit retro nuotrauka gameboy pico8 paletė",
+  "steps": [
+    "Numeskite arba pasirinkite JPEG, PNG ar WebP vaizdą iki 20 MB ir 24 megapikselių.",
+    "Nustatykite pikselio dydį, pasirinkite retro paletę ir jei reikia įjunkite tinklelį.",
+    "Peržiūrėkite ryškų rezultatą bei blokų skaičių ir atsisiųskite PNG failą."
+  ],
+  "example": "1600 × 1200 nuotrauka su 16 px pikselio dydžiu ir Game Boy (4 spalvos) palete sukuria 100 × 75 tinklelį (7500 blokų) keturiais klasikiniais DMG žaliais atspalviais ir išsaugo ryškų 1600 × 1200 PNG.",
+  "faqs": [
+    {
+      "q": "Kodėl atsisiųstas PNG išlaiko pradinius matmenis?",
+      "a": "Kiekvienas retro blokas piešiamas kaip ryškus N × N vienodų pikselių kvadratas, kad kūrinys atrodytų aštriai šiuolaikiniuose ekranuose ir socialiniuose tinkluose be suliejimo."
+    },
+    {
+      "q": "Kaip veikia retro spalvų paletės?",
+      "a": "Apskaičiavus kiekvieno bloko vidutinę spalvą, pagal Euklido RGB atstumą parenkama artimiausia paletės spalva—Game Boy (4), PICO-8 (16), pilki atspalviai (4) ar retro saulėlydis (8)."
+    },
+    {
+      "q": "Ar mano nuotraukos įkeliamos į serverį?",
+      "a": "Ne. Dekodavimas, blokų sumažinimas, paletės kvantavimas ir PNG kodavimas vyksta vietoje jūsų naršyklės canvas elemente."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Numeskite nuotrauką čia",
+    "chooseImage": "Pasirinkti vaizdą",
+    "replaceImage": "Pakeisti vaizdą",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Pikselio dydis",
+    "pxUnit": " px",
+    "palette": "Paletė",
+    "paletteFull": "Pilna spalva",
+    "paletteGameboy": "Game Boy (4 spalvos)",
+    "palettePico8": "PICO-8 (16 spalvų)",
+    "paletteGrayscale4": "4 pilki atspalviai",
+    "paletteSunset8": "Retro saulėlydis (8 spalvos)",
+    "showGrid": "Rodyti pikselių tinklelį",
+    "gridHint": "Tinklelio linijos rodomos nuo 6 px pikselio dydžio.",
+    "preview": "Peržiūra",
+    "outputAlt": "Pixel art peržiūra",
+    "blocksLabel": "blokų",
+    "downloadPng": "Atsisiųsti PNG",
+    "clear": "Išvalyti",
+    "processing": "Apdorojama…",
+    "emptyPrompt": "Pasirinkite nuotrauką pradžiai",
+    "errorFormat": "Pasirinkite JPEG, PNG ar WebP vaizdą iki 20 MB.",
+    "errorDimensions": "Vaizdas viršija 24 megapikselių ribą.",
+    "errorDecode": "Nepavyko dekoduoti ar eksportuoti šio vaizdo. Bandykite kitą."
+  }
+}

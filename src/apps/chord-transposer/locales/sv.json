@@ -1,0 +1,54 @@
+{
+  "name": "Ackordtransponerare",
+  "title": "Transponera ackord upp eller ner i halvtoner",
+  "summary": "Flytta gitarr- och pianoackordblad till valfri tonart på sekunder.",
+  "description": "Transponera ackord över text och ChordPro-klamrar i halvtoner, välj kors- eller b-förtecken, behåll radavstånd och få kapoförslag direkt.",
+  "keywords": "ackordtransponerare transponera gitarrackord halvtoner kapo chordpro tonart",
+  "steps": [
+    "Klistra in ett ackordblad med text eller ChordPro-notation i inmatningsrutan.",
+    "Använd halvtonsknapparna eller reglaget (−11 till +11) och välj auto, kors (#) eller b (b).",
+    "Kontrollera kapoförslaget och listan med unika ackord, och kopiera eller ladda ner bladet."
+  ],
+  "example": "Att transponera G, D/F#, Em7 och C upp +2 halvtoner ger A, E/G#, F#m7 och D. Att sänka −2 halvtoner föreslår kapo på band 2 för att behålla originaltonhöjden.",
+  "faqs": [
+    {
+      "q": "Hur fungerar kapoförslaget?",
+      "a": "Om en låt ligger för högt eller har svåra barréackord kan du transponera ackordgreppen ner N halvtoner och sätta kapot på band N. −2 halvtoner ger t.ex. kapo band 2 så att greppen klingar i originaltonarten."
+    },
+    {
+      "q": "När bör jag välja kors (#) respektive b (b)?",
+      "a": "Autoläget behåller b-stavning när du transponerar b-ackord eller nedåt, och kors när du flyttar uppåt. Byt till Kors eller b om måltonarten föredrar en viss stavning (t.ex. Bb i stället för A#)."
+    },
+    {
+      "q": "Bevaras sångtexten och kolumnavstånden?",
+      "a": "Ja. Vanliga textrader och sektionsrubriker som [Verse 1] rörs inte. Fristående ackordrader justerar blanksteg automatiskt när ackordnamnen växer eller krymper så att de stannar ovanför rätt stavelser."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ackordblad",
+    "clear": "Rensa",
+    "loadExample": "Ladda exempel",
+    "placeholder": "Klistra in ackord över text eller [G]ChordPro [D/F#]text här…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Halvtoner",
+    "semitonesUnit": "ht",
+    "stepAriaPrefix": "Flytta",
+    "resetShiftAria": "Återställ till 0 halvtoner",
+    "accidentalLabel": "Förtecken",
+    "accidentalAuto": "Auto (följ riktning)",
+    "accidentalSharps": "Kors (#)",
+    "accidentalFlats": "b (b)",
+    "outputHeading": "Transponerat ackordblad",
+    "shiftSummaryLabel": "Förskjutning:",
+    "capoLabel": "Kapo band",
+    "capoNone": "Inget kapo behövs",
+    "chordsChangedLabel": "ackord transponerade",
+    "uniqueChordsHeading": "Unika ackord",
+    "emptyPrompt": "Skriv eller klistra in ett ackordblad för att transponera.",
+    "errorLimit": "Inmatningen överstiger gränsen på 200 000 tecken."
+  }
+}

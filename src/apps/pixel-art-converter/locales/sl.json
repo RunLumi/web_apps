@@ -1,0 +1,53 @@
+{
+  "name": "Pretvornik za pixel art",
+  "title": "Fotografija v pixel art: paleti Game Boy in PICO-8",
+  "summary": "Pretvorite fotografijo v oster 8-bitni pixel art z retro paletami in mrežo.",
+  "description": "Pretvorite slike JPEG, PNG ali WebP v retro pixel art v brskalniku. Nastavite velikost slikovne pike, paleto (Game Boy, PICO-8) in prenesite PNG.",
+  "keywords": "pretvornik pixel art 8-bit retro fotografija gameboy pico8 paleta",
+  "steps": [
+    "Spustite ali izberite sliko JPEG, PNG ali WebP do 20 MB in 24 megapikslov.",
+    "Nastavite drsnik velikosti slikovne pike, izberite retro paleto in po želji vklopite mrežo.",
+    "Preverite oster predogled in število blokov, nato prenesite datoteko PNG."
+  ],
+  "example": "Fotografija 1600 × 1200 pri velikosti 16 px in paleti Game Boy (4 barve) ustvari mrežo 100 × 75 (7.500 blokov) v štirih klasičnih DMG zelenih odtenkih in izvozi oster PNG 1600 × 1200.",
+  "faqs": [
+    {
+      "q": "Zakaj preneseni PNG ohrani izvirne dimenzije?",
+      "a": "Vsak retro blok je narisan kot oster kvadrat N × N enakih slikovnih pik, da slika ostane ostra na sodobnih zaslonih in družbenih omrežjih brez zameglitve."
+    },
+    {
+      "q": "Kako delujejo retro barvne palete?",
+      "a": "Po povprečenju vidnih slikovnih pik v vsakem bloku orodje izbere najbližjo barvo iz palete—Game Boy (4), PICO-8 (16), siva (4) ali retro sončni zahod (8)—z evklidsko RGB razdaljo."
+    },
+    {
+      "q": "Ali se moje fotografije naložijo na strežnik?",
+      "a": "Ne. Dekodiranje, zmanjševanje v bloke, kvantizacija palete in kodiranje PNG potekajo lokalno na elementu canvas v vašem brskalniku."
+    }
+  ],
+  "ui": {
+    "dropPrompt": "Spustite fotografijo sem",
+    "chooseImage": "Izberi sliko",
+    "replaceImage": "Zamenjaj sliko",
+    "formatsHint": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "pixelSize": "Velikost pike",
+    "pxUnit": " px",
+    "palette": "Paleta",
+    "paletteFull": "Polna barva",
+    "paletteGameboy": "Game Boy (4 barve)",
+    "palettePico8": "PICO-8 (16 barv)",
+    "paletteGrayscale4": "4 odtenki sive",
+    "paletteSunset8": "Retro zahod (8 barv)",
+    "showGrid": "Prikaži mrežo pik",
+    "gridHint": "Mrežne črte se prikažejo pri velikosti 6 px ali več.",
+    "preview": "Predogled",
+    "outputAlt": "Predogled pixel arta",
+    "blocksLabel": "blokov",
+    "downloadPng": "Prenesi PNG",
+    "clear": "Počisti",
+    "processing": "Obdelava…",
+    "emptyPrompt": "Izberite fotografijo za začetek",
+    "errorFormat": "Izberite sliko JPEG, PNG ali WebP do 20 MB.",
+    "errorDimensions": "Slika presega omejitev 24 megapikslov.",
+    "errorDecode": "Slike ni mogoče dekodirati ali izvoziti. Poskusite z drugo."
+  }
+}

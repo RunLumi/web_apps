@@ -1,0 +1,54 @@
+{
+  "name": "Akkordtransponerer",
+  "title": "Transponer akkorder opp eller ned i halvtoner",
+  "summary": "Flytt gitar- og pianoakkordark til hvilken som helst toneart på sekunder.",
+  "description": "Transponer akkorder over tekst og ChordPro-klammer i halvtoner, velg kryss eller b, behold mellomrom og få kapoforslag med en gang.",
+  "keywords": "akkordtransponerer transponer gitarakkorder halvtoner kapo chordpro toneart",
+  "steps": [
+    "Lim inn et akkordark med tekst eller ChordPro-notasjon i tekstfeltet.",
+    "Bruk halvtonsknappene eller glidebryteren (−11 til +11) og velg auto, kryss (#) eller b.",
+    "Sjekk kapoforslaget og listen over unike akkorder, og kopier eller last ned arket."
+  ],
+  "example": "Å transponere G, D/F#, Em7 og C opp +2 halvtoner gir A, E/G#, F#m7 og D. Å flytte ned −2 halvtoner foreslår kapo på bånd 2 for å beholde original tonehøyde.",
+  "faqs": [
+    {
+      "q": "Hvordan fungerer kapoforslaget?",
+      "a": "Hvis en sang er for høy eller har vanskelige barréakkorder, kan du transponere grepene ned N halvtoner og sette kapo på bånd N. −2 halvtoner gir for eksempel kapo bånd 2 slik at grepene klinger i originaltonearten."
+    },
+    {
+      "q": "Når bør jeg velge kryss (#) kontra b (b)?",
+      "a": "Automodus beholder b-notasjon ved b-akkorder eller flytting nedover, og kryss når du flytter oppover. Bytt til Kryss eller b hvis måltonearten foretrekker én skrivemåte (for eksempel Bb i stedet for A#)."
+    },
+    {
+      "q": "Bevares sangteksten og kolonneavstandene?",
+      "a": "Ja. Vanlige tekstlinjer og overskrifter som [Verse 1] forblir urørt. Rene akkordlinjer justerer mellomrom automatisk når akkordnavn endrer lengde, slik at akkordene holder seg over riktig stavelse."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Akkordark",
+    "clear": "Tøm",
+    "loadExample": "Last inn eksempel",
+    "placeholder": "Lim inn akkorder over tekst eller [G]ChordPro [D/F#]tekst her…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Halvtoner",
+    "semitonesUnit": "ht",
+    "stepAriaPrefix": "Flytt",
+    "resetShiftAria": "Tilbakestill til 0 halvtoner",
+    "accidentalLabel": "Fortegn",
+    "accidentalAuto": "Auto (følg retning)",
+    "accidentalSharps": "Kryss (#)",
+    "accidentalFlats": "b (b)",
+    "outputHeading": "Transponert akkordark",
+    "shiftSummaryLabel": "Forskyvning:",
+    "capoLabel": "Kapo bånd",
+    "capoNone": "Ingen kapo nødvendig",
+    "chordsChangedLabel": "akkorder transponert",
+    "uniqueChordsHeading": "Unike akkorder",
+    "emptyPrompt": "Skriv eller lim inn et akkordark for å transponere.",
+    "errorLimit": "Inndataene overstiger grensen på 200 000 tegn."
+  }
+}
