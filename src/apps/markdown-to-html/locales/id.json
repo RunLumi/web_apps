@@ -1,0 +1,45 @@
+{
+  "name": "Markdown ke HTML Bersih",
+  "title": "Konversi Markdown ke HTML Bersih & Aman dari XSS",
+  "summary": "Pratinjau Markdown dengan aman dan ekspor HTML semantik yang rapi.",
+  "description": "Tulis atau tempel Markdown untuk melihat pratinjau judul, daftar tugas, blok kode, dan tabel GFM lalu salin atau unduh HTML dengan skrip mentah di-escape.",
+  "keywords": "konverter markdown ke html pratinjau sanitasi tabel gfm daftar tugas ekspor",
+  "steps": [
+    "Tempel atau tulis Markdown hingga 500.000 karakter, termasuk judul, daftar, blok kode, dan tabel GFM.",
+    "Pilih apakah ingin menambahkan atribut id slug pada judul atau membungkus hasil dalam dokumen HTML5 mandiri.",
+    "Periksa pratinjau langsung atau kode sumber HTML, lalu salin markup atau unduh berkas .html."
+  ],
+  "example": "Memasukkan \"# Release Notes\" diikuti \"Ship **safe** [docs](https://runlumi.app).\" dengan id judul aktif menghasilkan <h1 id=\"release-notes\">Release Notes</h1> dan <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 judul, 5 kata).",
+  "faqs": [
+    {
+      "q": "Bagaimana tag HTML mentah dan tautan tidak aman ditangani?",
+      "a": "Semua karakter HTML mentah (&, <, >, tanda kutip) di-escape menjadi entitas sehingga <script>, <iframe>, atau onerror tidak bisa berjalan. Tautan dan gambar hanya mengizinkan https://, http://, mailto:, fragmen #, serta jalur relatif berawalan /; URL javascript:, data:, dan vbscript: dihapus."
+    },
+    {
+      "q": "Fitur Markdown dan GFM apa saja yang didukung?",
+      "a": "Judul (# hingga ######) dengan id slug opsional, tebal, miring, coret, kode sebaris, blok kode berpagar, kutipan, daftar berurutan dan tak berurutan, daftar tugas GFM (- [x] dan - [ ]), tabel dengan perataan kolom, serta garis pemisah horizontal."
+    },
+    {
+      "q": "Apakah teks Markdown saya keluar dari tab browser ini?",
+      "a": "Tidak. Pemrosesan, pratinjau AST yang aman, dan ekspor HTML berjalan secara lokal di browser Anda. Teks tidak dikirim ke server, tidak disimpan, dan tidak ditambahkan ke alamat halaman."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Sumber Markdown",
+    "clear": "Bersihkan",
+    "loadExample": "Muat contoh",
+    "placeholder": "# Judul\n\nTulis **Markdown** di sini…",
+    "headingIds": "Tambahkan atribut id pada judul",
+    "fullDocument": "Bungkus dalam dokumen HTML5 mandiri",
+    "outputHeading": "Output HTML",
+    "previewTab": "Pratinjau hasil",
+    "htmlTab": "Sumber HTML",
+    "headings": "judul",
+    "words": "kata",
+    "bytes": "bita",
+    "emptyPrompt": "Tulis atau tempel Markdown untuk pratinjau dan ekspor HTML bersih.",
+    "errorLimit": "Masukan melebihi batas 500.000 karakter.",
+    "sample": "# Ringkasan Proyek\n\nTulis catatan yang **rapi** dan *mudah dibaca* dengan [Lumi](https://runlumi.app).\n\n- [x] Escape HTML mentah\n- [ ] Ekspor `.html` mandiri\n\n```ts\nconst safe = true;\n```\n\n| Fitur | Status |\n| :--- | :---: |\n| Tabel | Siap |\n| Tautan | Tersaring |"
+  }
+}

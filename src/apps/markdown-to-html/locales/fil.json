@@ -1,0 +1,45 @@
+{
+  "name": "Markdown patungong Malinis na HTML",
+  "title": "I-convert ang Markdown sa Malinis at XSS-Safe na HTML",
+  "summary": "I-preview nang ligtas ang Markdown at mag-export ng malinis na semantic HTML.",
+  "description": "Magsulat o mag-paste ng Markdown para makita ang heading, task list, code block, at GFM table, saka kopyahin o i-download ang ligtas na HTML.",
+  "keywords": "markdown to html converter preview gfm table task list export ligtas",
+  "steps": [
+    "Mag-paste o magsulat ng Markdown hanggang 500,000 character, kasama ang mga heading, listahan, code block, at GFM table.",
+    "Piliin kung maglalagay ng slug id sa mga heading o ibabalot ang output sa standalone na HTML5 document.",
+    "Suriin ang live na preview o HTML source, saka kopyahin ang markup o mag-download ng .html file."
+  ],
+  "example": "Ang pag-input ng \"# Release Notes\" na sinusundan ng \"Ship **safe** [docs](https://runlumi.app).\" habang naka-on ang heading IDs ay naglalabas ng <h1 id=\"release-notes\">Release Notes</h1> at <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 heading, 5 salita).",
+  "faqs": [
+    {
+      "q": "Paano hinahawakan ang raw HTML tags at hindi ligtas na link?",
+      "a": "Lahat ng raw HTML character (&, <, >, panipi) ay ini-escape bilang entities para hindi gumana ang <script>, <iframe>, o onerror. Tanging https://, http://, mailto:, # fragment, at relative path na may / ang pinapayagan; tinatanggal ang javascript:, data:, at vbscript:."
+    },
+    {
+      "q": "Aling Markdown at GFM features ang sinusuportahan?",
+      "a": "Mga heading (# hanggang ######) na may opsyonal na slug id, bold, italic, strikethrough, inline code, fenced code block, blockquote, ordered at unordered list, GFM task list (- [x] at - [ ]), pipe table na may alignment, at horizontal rule."
+    },
+    {
+      "q": "Lumalabas ba sa browser tab na ito ang aking Markdown?",
+      "a": "Hindi. Lokal na tumatakbo sa iyong browser ang parsing, ligtas na AST preview, at HTML export. Hindi ipinapadala sa server, hindi iniimbak, at hindi idinadagdag sa URL ang iyong nilalaman."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Source ng Markdown",
+    "clear": "Burahin",
+    "loadExample": "Mag-load ng halimbawa",
+    "placeholder": "# Pamagat\n\nSumulat ng **Markdown** dito…",
+    "headingIds": "Magdagdag ng id attributes sa mga heading",
+    "fullDocument": "Ibalot sa standalone na HTML5 document",
+    "outputHeading": "HTML output",
+    "previewTab": "Naka-render na preview",
+    "htmlTab": "HTML source",
+    "headings": "mga heading",
+    "words": "salita",
+    "bytes": "bytes",
+    "emptyPrompt": "Magsulat o mag-paste ng Markdown para ma-preview at ma-export ang malinis na HTML.",
+    "errorLimit": "Lumampas ang input sa limitasyong 500,000 character.",
+    "sample": "# Buod ng Proyekto\n\nSumulat ng **malinis** at *madaling basahin* na tala gamit ang [Lumi](https://runlumi.app).\n\n- [x] I-escape ang raw HTML\n- [ ] I-export ang standalone na `.html`\n\n```ts\nconst safe = true;\n```\n\n| Tampok | Katayuan |\n| :--- | :---: |\n| Mga Table | Handa |\n| Mga Link | Nasala |"
+  }
+}

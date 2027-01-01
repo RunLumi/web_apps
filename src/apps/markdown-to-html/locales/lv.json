@@ -1,0 +1,45 @@
+{
+  "name": "Markdown par tīru HTML",
+  "title": "Pārveido Markdown par tīru, XSS drošu HTML",
+  "summary": "Droši priekšskati Markdown un eksportē tīru semantisko HTML.",
+  "description": "Raksti vai ielīmē Markdown, lai priekšskatītu virsrakstus, uzdevumu sarakstus, koda blokus un GFM tabulas, tad eksportē drošu HTML.",
+  "keywords": "markdown uz html pārveidotājs priekšskatījums gfm tabulas eksports",
+  "steps": [
+    "Ielīmē vai raksti Markdown līdz 500 000 rakstzīmēm, ieskaitot virsrakstus, sarakstus, koda blokus un GFM tabulas.",
+    "Izvēlies, vai virsrakstiem pievienot slug id atribūtus vai ietīt izvadi atsevišķā HTML5 dokumentā.",
+    "Pārbaudi tiešo priekšskatījumu vai HTML pirmkodu, tad nokopē iezīmēšanu vai lejupielādē .html failu."
+  ],
+  "example": "Ievadot \"# Release Notes\" un \"Ship **safe** [docs](https://runlumi.app).\" ar ieslēgtiem virsrakstu id, tiek izvadīts <h1 id=\"release-notes\">Release Notes</h1> un <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 virsraksts, 5 vārdi).",
+  "faqs": [
+    {
+      "q": "Kā tiek apstrādāti neapstrādāti HTML tagi un nedrošas saites?",
+      "a": "Visas neapstrādātās HTML rakstzīmes (&, <, >, pēdiņas) tiek pārveidotas entītijās, lai <script>, <iframe> vai onerror nevarētu izpildīties. Saites un attēli atļauj tikai https://, http://, mailto:, # un relatīvos ceļus ar /; javascript:, data: un vbscript: tiek noņemti."
+    },
+    {
+      "q": "Kādas Markdown un GFM funkcijas tiek atbalstītas?",
+      "a": "Virsraksti (# līdz ######) ar izvēles slug id, treknraksts, slīpraksts, pārsvītrojums, iekļautais kods, koda bloki, citāti, sakārtoti un nesakārtoti saraksti, GFM uzdevumu saraksti (- [x] un - [ ]), tabulas ar kolonnu izlīdzinājumu un horizontālas līnijas."
+    },
+    {
+      "q": "Vai mans Markdown atstāj šo pārlūkprogrammas cilni?",
+      "a": "Nē. Analīze, drošs AST priekšskatījums un HTML eksports notiek lokāli pārlūkprogrammā. Teksts netiek sūtīts uz serveri, netiek saglabāts un netiek pievienots lapas adresei."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown pirmkods",
+    "clear": "Notīrīt",
+    "loadExample": "Ielādēt piemēru",
+    "placeholder": "# Virsraksts\n\nRaksti **Markdown** šeit…",
+    "headingIds": "Pievienot id atribūtus virsrakstiem",
+    "fullDocument": "Ietīt atsevišķā HTML5 dokumentā",
+    "outputHeading": "HTML izvade",
+    "previewTab": "Priekšskatījums",
+    "htmlTab": "HTML pirmkods",
+    "headings": "virsraksti",
+    "words": "vārdi",
+    "bytes": "baiti",
+    "emptyPrompt": "Raksti vai ielīmē Markdown, lai priekšskatītu un eksportētu tīru HTML.",
+    "errorLimit": "Ievade pārsniedz 500 000 rakstzīmju ierobežojumu.",
+    "sample": "# Projekta kopsavilkums\n\nRaksti **tīras** un *pārskatāmas* piezīmes ar [Lumi](https://runlumi.app).\n\n- [x] Padarīt neapstrādātu HTML drošu\n- [ ] Eksportēt atsevišķu `.html`\n\n```ts\nconst safe = true;\n```\n\n| Funkcija | Statuss |\n| :--- | :---: |\n| Tabulas | Gatavs |\n| Saites | Filtrētas |"
+  }
+}

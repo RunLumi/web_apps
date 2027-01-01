@@ -1,0 +1,45 @@
+{
+  "name": "Markdown u čisti HTML",
+  "title": "Pretvorite Markdown u čisti, XSS-sigurni HTML",
+  "summary": "Sigurno pregledajte Markdown i izvezite čisti semantički HTML.",
+  "description": "Upišite ili zalijepite Markdown za pregled naslova, popisa zadataka, blokova koda i GFM tablica te kopirajte ili preuzmite sigurni HTML.",
+  "keywords": "markdown u html pretvarač pregled gfm tablice popis zadataka izvoz",
+  "steps": [
+    "Zalijepite ili upišite Markdown do 500.000 znakova, uključujući naslove, popise, blokove koda i GFM tablice.",
+    "Odaberite želite li dodati slug id atribute naslovima ili omotati izlaz u samostalni HTML5 dokument.",
+    "Provjerite pregled uživo ili izvorni HTML kod pa kopirajte kod ili preuzmite .html datoteku."
+  ],
+  "example": "Unos \"# Release Notes\" i \"Ship **safe** [docs](https://runlumi.app).\" s uključenim id naslova daje <h1 id=\"release-notes\">Release Notes</h1> i <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 naslov, 5 riječi).",
+  "faqs": [
+    {
+      "q": "Kako se obrađuju sirove HTML oznake i nesigurne poveznice?",
+      "a": "Svi sirovi HTML znakovi (&, <, >, navodnici) pretvaraju se u entitete kako se <script>, <iframe> ili onerror ne bi mogli izvršiti. Dopuštene su samo https://, http://, mailto:, # i relativne putanje s /; javascript:, data: i vbscript: se uklanjaju."
+    },
+    {
+      "q": "Koje su značajke Markdowna i GFM-a podržane?",
+      "a": "Naslovi (# do ######) s neobaveznim slug id-om, podebljani, kurziv i precrtani tekst, umetnuti kod, blokovi koda, citati, numerirani i nenumerirani popisi, GFM popisi zadataka (- [x] i - [ ]), tablice s poravnanjem stupaca i vodoravne crte."
+    },
+    {
+      "q": "Napušta li moj Markdown ovu karticu preglednika?",
+      "a": "Ne. Raščlamba, sigurni AST pregled i izvoz HTML-a izvode se lokalno u vašem pregledniku. Tekst se ne šalje na poslužitelj, ne pohranjuje se i ne dodaje u adresu stranice."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Izvor Markdowna",
+    "clear": "Očisti",
+    "loadExample": "Učitaj primjer",
+    "placeholder": "# Naslov\n\nOvdje napišite **Markdown**…",
+    "headingIds": "Dodaj id atribute naslovima",
+    "fullDocument": "Omotaj u samostalni HTML5 dokument",
+    "outputHeading": "HTML izlaz",
+    "previewTab": "Pregled prikaza",
+    "htmlTab": "HTML izvor",
+    "headings": "naslova",
+    "words": "riječi",
+    "bytes": "bajtova",
+    "emptyPrompt": "Napišite ili zalijepite Markdown za pregled i izvoz čistog HTML-a.",
+    "errorLimit": "Unos premašuje ograničenje od 500.000 znakova.",
+    "sample": "# Sažetak projekta\n\nPišite **čiste** i *čitljive* bilješke uz [Lumi](https://runlumi.app).\n\n- [x] Neutraliziraj sirovi HTML\n- [ ] Izvezi samostalni `.html`\n\n```ts\nconst safe = true;\n```\n\n| Značajka | Status |\n| :--- | :---: |\n| Tablice | Spremno |\n| Poveznice | Filtrirano |"
+  }
+}
