@@ -1,0 +1,75 @@
+{
+  "name": "Estrattore di indirizzi email",
+  "title": "Estrai indirizzi email da testo, HTML, CSV, log o intestazioni",
+  "summary": "Estrai, decodifica pattern offuscati, rimuovi duplicati, filtra per dominio o ruolo ed esporta liste pulite in TXT, CSV o JSON nel browser.",
+  "description": "Estrai indirizzi email validi da testo normale, intestazioni, HTML, CSV, JSON o log direttamente nel browser. Decodifica [at]/[dot], elimina duplicati, escludi caselle di ruolo o usa e getta, consulta le statistiche per dominio ed esporta con punto e virgola per Outlook, JSON o CSV.",
+  "keywords": "estrattore email estrarre email da testo rimuovere duplicati decodificare email offuscate esportare csv json",
+  "steps": [
+    "Incolla testo semplice, intestazioni email, HTML, CSV, JSON o log del server nel campo di testo, oppure carica un file locale .txt, .csv, .log o .html.",
+    "Configura le opzioni di pulizia: deduplicazione, minuscolo, decodifica [at]/[dot], filtro per indirizzi di ruolo o temporanei, domini inclusi/esclusi e ordinamento.",
+    "Scegli il formato di uscita (uno per riga, virgola, punto e virgola per Outlook, array JSON o CSV), controlla la ripartizione per dominio e copia o scarica la lista."
+  ],
+  "example": "Con l’esempio integrato di 7 righe (intestazioni, link mailto:, maiuscole miste, duplicati, indirizzi di ruolo e info [at] example [dot] org), le opzioni predefinite estraggono 7 email uniche su 10 occorrenze, rimuovendo 3 duplicati in 4 domini (example.com: 2 uniche / 4 occorrenze, acme.org: 2 / 3, devteam.io: 2 / 2, example.org: 1 / 1). Escludendo gli indirizzi di ruolo restano 4 contatti unici (6 occorrenze, 2 duplicati rimossi, 3 domini).",
+  "faqs": [
+    {
+      "q": "Quali formati email offuscati riconosce l’estrattore?",
+      "a": "Quando la decodifica è attiva, il parser riconosce token tra parentesi quadre, tonde o graffe come [at], (at), {at} e [dot], (dot), {dot}, oltre a simboli @ con spazi (ad esempio info [at] example [dot] org o team(at)mail.example(dot)org). Le parole normali senza parentesi vengono ignorate per evitare falsi positivi."
+    },
+    {
+      "q": "Come funzionano i filtri per indirizzi di ruolo e temporanei?",
+      "a": "Il rilevamento di ruolo segnala caselle condivise come noreply, no-reply, admin, support, info, postmaster, mailer-daemon e sales (incluse varianti con + come support+billing@). Il filtro usa e getta individua domini temporanei noti come mailinator.com e yopmail.com con relativi sottodomini. Entrambi sono etichettati nel CSV e si escludono con un clic."
+    },
+    {
+      "q": "Gli indirizzi estratti vengono caricati su un server o salvati?",
+      "a": "No. Analisi, lettura del file, rimozione duplicati, filtri ed esportazione avvengono localmente in questa scheda del browser, senza inviare né memorizzare le tue liste di contatti."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Testo di input",
+    "uploadFile": "Carica file",
+    "clear": "Cancella",
+    "loadSample": "Carica esempio",
+    "placeholder": "Incolla testo semplice, intestazioni, HTML, CSV, JSON o log contenenti indirizzi email…",
+    "fileErrorType": "Tipo di file non supportato. Carica un file .txt, .csv, .log, .html, .htm, .eml o .json.",
+    "fileErrorSize": "Il file supera il limite di 2 MB. Riducilo e riprova.",
+    "fileErrorRead": "Impossibile leggere il file selezionato. Prova a incollarne il contenuto.",
+    "optionsHeading": "Opzioni di estrazione e pulizia",
+    "sortLabel": "Ordinamento",
+    "sortOriginal": "Ordine di comparsa",
+    "sortAlpha": "Alfabetico (A → Z)",
+    "sortDomain": "Per dominio, poi parte locale",
+    "dedupe": "Rimuovi email duplicate",
+    "lowercase": "Normalizza in minuscolo",
+    "caseSensitiveLocal": "Distingui maiuscole nella parte locale (prima di @)",
+    "decodeObfuscated": "Decodifica [at] / (at) e [dot] / (dot) offuscati",
+    "excludeRole": "Escludi indirizzi di ruolo (noreply, admin, info…)",
+    "excludeDisposable": "Escludi domini usa e getta / temporanei",
+    "includeDomainsLabel": "Includi solo questi domini",
+    "includeDomainsPlaceholder": "es. example.com, acme.org",
+    "excludeDomainsLabel": "Escludi domini",
+    "excludeDomainsPlaceholder": "es. spam.test, mailinator.com",
+    "privacyNote": "Elaborazione locale nel browser: testo incollato e file caricati non vengono inviati né salvati.",
+    "outputHeading": "Email estratte",
+    "outputFormatLabel": "Formato di uscita",
+    "formatLines": "Una per riga",
+    "formatComma": "Virgola (, )",
+    "formatSemicolon": "Punto e virgola (; )",
+    "formatJson": "Array JSON",
+    "formatCsv": "CSV",
+    "statUnique": "email uniche",
+    "statTotal": "totale trovato",
+    "statDuplicates": "duplicati rimossi",
+    "statDomains": "domini unici",
+    "statExcluded": "filtrate dalle regole attive",
+    "emptyPrompt": "Incolla un testo con indirizzi email, carica un file oppure usa l’esempio per iniziare.",
+    "noEmailsFound": "Nessun indirizzo email trovato con i filtri attuali.",
+    "errorLimit": "L’input supera il limite di 500.000 caratteri. Riduci il testo e riprova.",
+    "typeStandard": "Standard",
+    "typeRole": "Ruolo",
+    "typeDisposable": "Usa e getta",
+    "domainTableHeading": "Ripartizione per dominio",
+    "colDomain": "Dominio",
+    "colUniqueEmails": "Email uniche",
+    "colOccurrences": "Occorrenze"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "Extracteur d’adresses e-mail",
+  "title": "Extraire les adresses e-mail depuis texte, HTML, CSV, journaux ou en-têtes",
+  "summary": "Extrayez, décodez les formats obfusqués, supprimez les doublons, filtrez par domaine ou rôle et exportez vos listes en TXT, CSV ou JSON dans votre navigateur.",
+  "description": "Récupérez les adresses e-mail valides depuis du texte brut, des en-têtes, HTML, CSV, JSON ou journaux directement dans votre navigateur. Décodez [at]/[dot], supprimez les doublons, excluez les adresses de rôle ou jetables, analysez les domaines et exportez au format point-virgule Outlook, JSON ou CSV.",
+  "keywords": "extracteur email extraire adresses mail texte supprimer doublons decoder mail obfusque export csv json",
+  "steps": [
+    "Collez du texte brut, des en-têtes d’e-mail, du HTML, du CSV, du JSON ou des journaux serveur dans la zone de saisie, ou importez un fichier local .txt, .csv, .log ou .html.",
+    "Réglez les options de nettoyage : dédoublonnage, passage en minuscules, décodage [at]/[dot], filtrage des comptes de rôle ou jetables, domaines inclus/exclus et tri.",
+    "Choisissez un format de sortie (une par ligne, virgule, point-virgule pour Outlook, tableau JSON ou CSV), consultez le détail par domaine puis copiez ou téléchargez la liste."
+  ],
+  "example": "Avec l’exemple intégré de 7 lignes (en-têtes, liens mailto:, casse mixte, doublons, adresses de rôle et info [at] example [dot] org), les réglages par défaut extraient 7 adresses uniques sur 10 occurrences, avec 3 doublons retirés sur 4 domaines (example.com : 2 uniques / 4 occurrences, acme.org : 2 / 3, devteam.io : 2 / 2, example.org : 1 / 1). En excluant les adresses de rôle, il reste 4 contacts uniques (6 occurrences, 2 doublons supprimés, 3 domaines).",
+  "faqs": [
+    {
+      "q": "Quels formats obfusqués l’extracteur peut-il décoder ?",
+      "a": "Lorsque l’option est activée, l’analyseur reconnaît les marqueurs entre crochets, parenthèses ou accolades tels que [at], (at), {at} et [dot], (dot), {dot}, ainsi que les @ entourés d’espaces (par exemple info [at] example [dot] org ou team(at)mail.example(dot)org). Les mots ordinaires sans délimiteurs sont ignorés pour limiter les faux positifs."
+    },
+    {
+      "q": "Comment fonctionnent les filtres de rôle et d’adresses jetables ?",
+      "a": "La détection de rôle repère les préfixes partagés comme noreply, no-reply, admin, support, info, postmaster, mailer-daemon et sales (y compris les variantes avec + telles que support+billing@). La détection jetable repère des domaines temporaires connus comme mailinator.com et yopmail.com ainsi que leurs sous-domaines. Les deux types sont étiquetés dans l’export CSV et filtrables en un clic."
+    },
+    {
+      "q": "Les adresses extraites sont-elles envoyées ou stockées sur un serveur ?",
+      "a": "Non. L’analyse, la lecture du fichier, le dédoublonnage, le filtrage et l’export s’exécutent localement dans cet onglet du navigateur, sans envoi ni stockage de vos listes."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texte d’entrée",
+    "uploadFile": "Importer un fichier",
+    "clear": "Effacer",
+    "loadSample": "Charger l’exemple",
+    "placeholder": "Collez du texte brut, des en-têtes, du HTML, du CSV, du JSON ou des journaux contenant des adresses e-mail…",
+    "fileErrorType": "Type de fichier non pris en charge. Importez un fichier .txt, .csv, .log, .html, .htm, .eml ou .json.",
+    "fileErrorSize": "Le fichier dépasse la limite de 2 Mo. Réduisez sa taille puis réessayez.",
+    "fileErrorRead": "Impossible de lire le fichier sélectionné. Essayez de coller son contenu.",
+    "optionsHeading": "Options d’extraction et de nettoyage",
+    "sortLabel": "Tri",
+    "sortOriginal": "Ordre d’apparition",
+    "sortAlpha": "Alphabétique (A → Z)",
+    "sortDomain": "Par domaine, puis partie locale",
+    "dedupe": "Supprimer les doublons",
+    "lowercase": "Normaliser en minuscules",
+    "caseSensitiveLocal": "Respecter la casse de la partie locale (avant @)",
+    "decodeObfuscated": "Décoder les formes obfusquées [at] / (at) et [dot] / (dot)",
+    "excludeRole": "Exclure les adresses de rôle (noreply, admin, info…)",
+    "excludeDisposable": "Exclure les domaines jetables ou temporaires",
+    "includeDomainsLabel": "Inclure uniquement ces domaines",
+    "includeDomainsPlaceholder": "ex. example.com, acme.org",
+    "excludeDomainsLabel": "Exclure ces domaines",
+    "excludeDomainsPlaceholder": "ex. spam.test, mailinator.com",
+    "privacyNote": "Traitement local dans le navigateur : le texte collé et les fichiers importés ne sont ni envoyés ni enregistrés.",
+    "outputHeading": "Adresses extraites",
+    "outputFormatLabel": "Format de sortie",
+    "formatLines": "Une par ligne",
+    "formatComma": "Virgule (, )",
+    "formatSemicolon": "Point-virgule (; )",
+    "formatJson": "Tableau JSON",
+    "formatCsv": "CSV",
+    "statUnique": "adresses uniques",
+    "statTotal": "total trouvé",
+    "statDuplicates": "doublons retirés",
+    "statDomains": "domaines uniques",
+    "statExcluded": "filtrées par les règles actives",
+    "emptyPrompt": "Collez un texte contenant des e-mails, importez un fichier ou chargez l’exemple pour commencer.",
+    "noEmailsFound": "Aucune adresse e-mail ne correspond aux filtres actuels.",
+    "errorLimit": "L’entrée dépasse la limite de 500 000 caractères. Raccourcissez le texte puis réessayez.",
+    "typeStandard": "Standard",
+    "typeRole": "Rôle",
+    "typeDisposable": "Jetable",
+    "domainTableHeading": "Répartition par domaine",
+    "colDomain": "Domaine",
+    "colUniqueEmails": "Adresses uniques",
+    "colOccurrences": "Occurrences"
+  }
+}

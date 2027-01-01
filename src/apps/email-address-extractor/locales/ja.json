@@ -1,0 +1,75 @@
+{
+  "name": "メールアドレス抽出ツール",
+  "title": "テキスト・HTML・CSV・ログからメールアドレスを一括抽出",
+  "summary": "難読化表記の復元、重複削除、ドメイン・役割別フィルタ、ドメイン集計、TXT/CSV/JSON 書き出しまでブラウザ上で完結するメール抽出ツールです。",
+  "description": "テキスト、メールヘッダー、HTML、CSV、JSON、サーバーログから有効なメールアドレスをブラウザ内で抽出。[at]/[dot] 表記の復元、重複排除、役割・使い捨てアドレス除外、ドメイン別件数の確認、Outlook 向けセミコロン区切りや CSV/JSON 出力に対応します。",
+  "keywords": "メールアドレス抽出 メールアドレス 一括抽出 重複削除 難読化解除 at dot CSV JSON 変換",
+  "steps": [
+    "テキスト、メールヘッダー、HTML、CSV、JSON、ログを入力欄に貼り付けるか、ローカルの .txt / .csv / .log / .html ファイルを読み込みます。",
+    "重複削除、小文字化、[at]/[dot] の復元、役割・使い捨てアドレスの除外、ドメイン指定、並び順などの整理オプションを設定します。",
+    "出力形式（改行・カンマ・Outlook 用セミコロン・JSON 配列・CSV）を選び、ドメイン別内訳を確認してコピーまたはダウンロードします。"
+  ],
+  "example": "内蔵の 7 行サンプル（メールヘッダー、mailto: リンク、大文字小文字混在、重複、役割アドレス、info [at] example [dot] org）では、既定設定で 10 件の出現から重複 3 件を除去し、4 ドメイン・7 件のユニークアドレスを抽出します（example.com: 2 件 / 4 回、acme.org: 2 / 3、devteam.io: 2 / 2、example.org: 1 / 1）。役割アドレスを除外すると、3 ドメイン・4 件（出現 6 回、重複削除 2 件）に絞られます。",
+  "faqs": [
+    {
+      "q": "どの難読化メール形式に対応していますか？",
+      "a": "復元オプションを有効にすると、[at]・(at)・{at} や [dot]・(dot)・{dot} のような括弧付きの表記、および空白入りの @（例: info [at] example [dot] org や team(at)mail.example(dot)org）を認識します。括弧のない通常の単語は無視して誤検出を防ぎます。"
+    },
+    {
+      "q": "役割アドレスと使い捨てアドレスの除外はどのように動きますか？",
+      "a": "役割判定では noreply、no-reply、admin、support、info、postmaster、mailer-daemon、sales などの共有宛先（support+billing@ のようなプラス付きを含む）を識別します。使い捨て判定では mailinator.com や yopmail.com とそのサブドメインを識別します。どちらも CSV に分類ラベルが付き、ワンクリックで除外できます。"
+    },
+    {
+      "q": "抽出したメールアドレスはサーバーへ送信・保存されますか？",
+      "a": "いいえ。解析、ファイル読み込み、重複排除、フィルタ、書き出しはすべてこのブラウザタブ内でローカルに処理され、連絡先リストは送信・保存されません。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "入力テキスト",
+    "uploadFile": "ファイルを選択",
+    "clear": "クリア",
+    "loadSample": "サンプルを読み込む",
+    "placeholder": "メールアドレスを含むテキスト、ヘッダー、HTML、CSV、JSON、ログを貼り付けてください…",
+    "fileErrorType": "未対応のファイル形式です。.txt、.csv、.log、.html、.htm、.eml、.json ファイルを指定してください。",
+    "fileErrorSize": "ファイルサイズが 2 MB の上限を超えています。内容を減らして再試行してください。",
+    "fileErrorRead": "選択したファイルを読み込めませんでした。内容を直接貼り付けてお試しください。",
+    "optionsHeading": "抽出・クリーニング設定",
+    "sortLabel": "並び順",
+    "sortOriginal": "出現順",
+    "sortAlpha": "アルファベット順 (A → Z)",
+    "sortDomain": "ドメイン順（次にローカル部）",
+    "dedupe": "重複メールアドレスを削除",
+    "lowercase": "小文字に正規化",
+    "caseSensitiveLocal": "ローカル部（@ より前）の大文字・小文字を区別",
+    "decodeObfuscated": "難読化された [at] / (at) と [dot] / (dot) を復元",
+    "excludeRole": "役割アドレスを除外（noreply、admin、info など）",
+    "excludeDisposable": "使い捨て・一時メールのドメインを除外",
+    "includeDomainsLabel": "指定ドメインのみ抽出",
+    "includeDomainsPlaceholder": "例: example.com, acme.org",
+    "excludeDomainsLabel": "除外するドメイン",
+    "excludeDomainsPlaceholder": "例: spam.test, mailinator.com",
+    "privacyNote": "ブラウザ内ローカル処理: 貼り付けたテキストや読み込んだファイルは外部へ送信・保存されません。",
+    "outputHeading": "抽出結果",
+    "outputFormatLabel": "出力形式",
+    "formatLines": "1 行に 1 件",
+    "formatComma": "カンマ区切り (, )",
+    "formatSemicolon": "セミコロン区切り (; )",
+    "formatJson": "JSON 配列",
+    "formatCsv": "CSV",
+    "statUnique": "ユニーク件数",
+    "statTotal": "合計出現数",
+    "statDuplicates": "削除した重複",
+    "statDomains": "ユニークドメイン",
+    "statExcluded": "ルールにより除外",
+    "emptyPrompt": "メールアドレスを含むテキストを貼り付けるか、ファイル選択またはサンプル読み込みで開始してください。",
+    "noEmailsFound": "現在のフィルタ条件に一致するメールアドレスは見つかりませんでした。",
+    "errorLimit": "入力が上限の 500,000 文字を超えています。テキストを短くして再試行してください。",
+    "typeStandard": "通常",
+    "typeRole": "役割",
+    "typeDisposable": "使い捨て",
+    "domainTableHeading": "ドメイン別内訳",
+    "colDomain": "ドメイン",
+    "colUniqueEmails": "ユニーク件数",
+    "colOccurrences": "出現数"
+  }
+}

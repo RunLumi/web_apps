@@ -1,0 +1,75 @@
+{
+  "name": "Extrator de e-mails",
+  "title": "Extrair endereços de e-mail de texto, HTML, CSV, logs ou cabeçalhos",
+  "summary": "Extraia, decodifique formatos ofuscados, remova duplicatas, filtre por domínio ou função e exporte listas limpas em TXT, CSV ou JSON no navegador.",
+  "description": "Extraia e-mails válidos de texto puro, cabeçalhos, HTML, CSV, JSON ou logs diretamente no seu navegador. Decodifique [at]/[dot], remova duplicatas, exclua contas de função ou descartáveis, analise domínios e exporte com ponto e vírgula para Outlook, JSON ou CSV.",
+  "keywords": "extrator de emails extrair email de texto limpar lista remover duplicatas decodificar email ofuscado exportar csv json",
+  "steps": [
+    "Cole texto puro, cabeçalhos de e-mail, HTML, CSV, JSON ou logs do servidor na área de entrada, ou envie um arquivo local .txt, .csv, .log ou .html.",
+    "Ajuste as opções de limpeza: deduplicação, minúsculas, decodificação de [at]/[dot], filtro de função ou descartáveis, inclusão/exclusão de domínios e ordenação.",
+    "Escolha o formato de saída (um por linha, vírgula, ponto e vírgula para Outlook, array JSON ou CSV), confira a tabela de domínios e copie ou baixe a lista."
+  ],
+  "example": "Com o exemplo interno de 7 linhas (cabeçalhos, links mailto:, maiúsculas e minúsculas misturadas, duplicatas, contas de função e info [at] example [dot] org), a configuração padrão extrai 7 e-mails únicos de 10 ocorrências, removendo 3 duplicatas em 4 domínios (example.com: 2 únicos / 4 ocorrências, acme.org: 2 / 3, devteam.io: 2 / 2, example.org: 1 / 1). Ao ativar Excluir endereços de função, a lista cai para 4 contatos únicos (6 ocorrências, 2 duplicatas removidas, 3 domínios).",
+  "faqs": [
+    {
+      "q": "Quais formatos ofuscados o extrator consegue decodificar?",
+      "a": "Com a decodificação ativa, o parser reconhece marcadores entre colchetes, parênteses ou chaves como [at], (at), {at} e [dot], (dot), {dot}, além de @ com espaços (por exemplo info [at] example [dot] org ou team(at)mail.example(dot)org). Palavras soltas sem delimitadores são ignoradas para evitar falsos positivos."
+    },
+    {
+      "q": "Como funcionam os filtros de contas de função e e-mails descartáveis?",
+      "a": "O filtro de função identifica prefixos compartilhados como noreply, no-reply, admin, support, info, postmaster, mailer-daemon e sales (incluindo variantes com + como support+billing@). O filtro descartável identifica domínios temporários conhecidos como mailinator.com e yopmail.com e seus subdomínios. Ambos aparecem rotulados no CSV e podem ser excluídos com um clique."
+    },
+    {
+      "q": "Os e-mails extraídos são enviados para algum servidor ou salvos?",
+      "a": "Não. A análise, leitura de arquivo, remoção de duplicatas, filtros e exportação rodam localmente nesta aba do navegador, sem envio nem armazenamento das suas listas."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto de entrada",
+    "uploadFile": "Enviar arquivo",
+    "clear": "Limpar",
+    "loadSample": "Carregar exemplo",
+    "placeholder": "Cole texto puro, cabeçalhos, HTML, CSV, JSON ou logs contendo endereços de e-mail…",
+    "fileErrorType": "Tipo de arquivo não suportado. Envie um arquivo .txt, .csv, .log, .html, .htm, .eml ou .json.",
+    "fileErrorSize": "O arquivo excede o limite de 2 MB. Reduza o arquivo e tente novamente.",
+    "fileErrorRead": "Não foi possível ler o arquivo selecionado. Tente colar o conteúdo.",
+    "optionsHeading": "Opções de extração e limpeza",
+    "sortLabel": "Ordenação",
+    "sortOriginal": "Ordem encontrada",
+    "sortAlpha": "Alfabética (A → Z)",
+    "sortDomain": "Por domínio e parte local",
+    "dedupe": "Remover e-mails duplicados",
+    "lowercase": "Normalizar para minúsculas",
+    "caseSensitiveLocal": "Diferenciar maiúsculas na parte local (antes de @)",
+    "decodeObfuscated": "Decodificar [at] / (at) e [dot] / (dot) ofuscados",
+    "excludeRole": "Excluir endereços de função (noreply, admin, info…)",
+    "excludeDisposable": "Excluir domínios descartáveis ou temporários",
+    "includeDomainsLabel": "Incluir apenas estes domínios",
+    "includeDomainsPlaceholder": "ex.: example.com, acme.org",
+    "excludeDomainsLabel": "Excluir domínios",
+    "excludeDomainsPlaceholder": "ex.: spam.test, mailinator.com",
+    "privacyNote": "Processamento local no navegador: o texto colado e os arquivos enviados não são transmitidos nem salvos.",
+    "outputHeading": "E-mails extraídos",
+    "outputFormatLabel": "Formato de saída",
+    "formatLines": "Um por linha",
+    "formatComma": "Vírgula (, )",
+    "formatSemicolon": "Ponto e vírgula (; )",
+    "formatJson": "Array JSON",
+    "formatCsv": "CSV",
+    "statUnique": "e-mails únicos",
+    "statTotal": "total encontrado",
+    "statDuplicates": "duplicatas removidas",
+    "statDomains": "domínios únicos",
+    "statExcluded": "filtrados pelas regras ativas",
+    "emptyPrompt": "Cole um texto com e-mails, envie um arquivo ou carregue o exemplo para começar.",
+    "noEmailsFound": "Nenhum e-mail encontrado com os filtros atuais.",
+    "errorLimit": "A entrada ultrapassa o limite de 500.000 caracteres. Reduza o texto e tente novamente.",
+    "typeStandard": "Padrão",
+    "typeRole": "Função",
+    "typeDisposable": "Descartável",
+    "domainTableHeading": "Resumo por domínio",
+    "colDomain": "Domínio",
+    "colUniqueEmails": "E-mails únicos",
+    "colOccurrences": "Ocorrências"
+  }
+}
