@@ -1,0 +1,54 @@
+{
+  "name": "Transpositor d'acords",
+  "title": "Transposa acords amunt o avall per semitons",
+  "summary": "Canvia fulls d'acords de guitarra i piano a qualsevol tonalitat en segons.",
+  "description": "Transposa acords sobre lletra i etiquetes ChordPro per semitons, tria sostinguts o bemolls, mantén els espais i rep suggeriments de celleta.",
+  "keywords": "transpositor acords guitarra semitons celleta capo chordpro tonalitat",
+  "steps": [
+    "Enganxa un full d'acords sobre lletra o en format ChordPro al quadre d'entrada.",
+    "Fes servir els botons o el control lliscant (−11 a +11) i tria auto, sostinguts o bemolls.",
+    "Revisa el suggeriment de celleta i la llista d'acords únics, i copia o baixa el resultat."
+  ],
+  "example": "Transposar G, D/F#, Em7 i C amunt +2 semitons dona A, E/G#, F#m7 i D. Baixar −2 semitons suggereix col·locar la celleta al trast 2 per conservar l'altura original.",
+  "faqs": [
+    {
+      "q": "Com funciona el suggeriment de celleta?",
+      "a": "Si una cançó és massa aguda o té acords de celleta difícils, transposa les posicions N semitons avall i posa la celleta al trast N. Per exemple, −2 dona celleta trast 2 amb el so original."
+    },
+    {
+      "q": "Quan convé triar sostinguts (#) o bemolls (b)?",
+      "a": "El mode automàtic manté els bemolls quan es baixa o amb acords bemoll, i els sostinguts quan es puja. Canvia-ho manualment si la tonalitat final prefereix una grafia (p. ex. Bb en lloc d'A#)."
+    },
+    {
+      "q": "Es conserven la lletra i l'alineació de columnes?",
+      "a": "Sí. Les línies de lletra i els encapçalaments com [Verse 1] no es modifiquen. Les línies d'acords ajusten espais automàticament perquè quedin sobre les síl·labes correctes."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Entrada d'acords",
+    "clear": "Neteja",
+    "loadExample": "Carrega exemple",
+    "placeholder": "Enganxa acords sobre lletra o [G]ChordPro [D/F#]aquí…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Semitons",
+    "semitonesUnit": "st",
+    "stepAriaPrefix": "Desplaça",
+    "resetShiftAria": "Restableix a 0 semitons",
+    "accidentalLabel": "Alteracions",
+    "accidentalAuto": "Auto (segons direcció)",
+    "accidentalSharps": "Sostinguts (#)",
+    "accidentalFlats": "Bemolls (b)",
+    "outputHeading": "Full transposat",
+    "shiftSummaryLabel": "Desplaçament:",
+    "capoLabel": "Celleta trast",
+    "capoNone": "No cal celleta",
+    "chordsChangedLabel": "acords transposats",
+    "uniqueChordsHeading": "Acords únics",
+    "emptyPrompt": "Escriu o enganxa un full d'acords per transposar.",
+    "errorLimit": "L'entrada supera el límit de 200.000 caràcters."
+  }
+}

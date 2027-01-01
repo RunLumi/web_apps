@@ -1,0 +1,54 @@
+{
+  "name": "Transpozice akordů",
+  "title": "Transponujte akordy nahoru nebo dolů po půltónech",
+  "summary": "Převeďte kytarové a klavírní akordy do jiné tóniny během sekund.",
+  "description": "Transponujte akordy nad textem a značky ChordPro po půltónech, zvolte křížky nebo béčka, zachovejte mezery a získejte návrh kapodastru.",
+  "keywords": "transpozice akordů kytara půltóny kapodastr chordpro změna tóniny",
+  "steps": [
+    "Vložte text s akordy nad řádkem nebo zápis ChordPro do vstupního pole.",
+    "Pomocí tlačítek či posuvníku (−11 až +11) nastavte půltóny a vyberte auto, křížky nebo béčka.",
+    "Zkontrolujte návrh kapodastru i seznam jedinečných akordů a výsledek zkopírujte nebo stáhněte."
+  ],
+  "example": "Transpozice G, D/F#, Em7 a C nahoru o +2 půltóny dá A, E/G#, F#m7 a D. Posun dolů o −2 půltóny doporučí kapodastr na 2. pražci pro zachování původní výšky.",
+  "faqs": [
+    {
+      "q": "Jak funguje doporučení kapodastru?",
+      "a": "Pokud je píseň vysoko nebo obsahuje složité barré akordy, transponujte tvary o N půltónů dolů a nasaďte kapodastr na N. pražec. Např. −2 dává kapodastr 2. pražec v původní tónině."
+    },
+    {
+      "q": "Kdy zvolit křížky (#) a kdy béčka (b)?",
+      "a": "Automatický režim drží béčka při posunu dolů nebo u akordů s béčkem a křížky směrem nahoru. Přepněte ručně, pokud cílová tónina vyžaduje jeden zápis (např. Bb místo A#)."
+    },
+    {
+      "q": "Zůstanou texty a zarovnání sloupců zachovány?",
+      "a": "Ano. Běžné řádky textu a nadpisy jako [Verse 1] zůstanou nedotčené. Samostatné řádky akordů upraví mezery automaticky, takže zůstanou nad správnými slabikami."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vstup akordů",
+    "clear": "Vymazat",
+    "loadExample": "Načíst příklad",
+    "placeholder": "Vložte akordy nad textem nebo [G]ChordPro [D/F#]text sem…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Půltóny",
+    "semitonesUnit": "půlt.",
+    "stepAriaPrefix": "Posun",
+    "resetShiftAria": "Obnovit posun na 0 půltónů",
+    "accidentalLabel": "Posuvky",
+    "accidentalAuto": "Auto (podle směru)",
+    "accidentalSharps": "Křížky (#)",
+    "accidentalFlats": "Béčka (b)",
+    "outputHeading": "Transponovaný zápis",
+    "shiftSummaryLabel": "Posun:",
+    "capoLabel": "Kapodastr pražec",
+    "capoNone": "Kapodastr není potřeba",
+    "chordsChangedLabel": "akordů změněno",
+    "uniqueChordsHeading": "Použité akordy",
+    "emptyPrompt": "Zadejte nebo vložte akordy k transpozici.",
+    "errorLimit": "Vstup překračuje limit 200 000 znaků."
+  }
+}

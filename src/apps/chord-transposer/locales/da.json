@@ -1,0 +1,54 @@
+{
+  "name": "Akkordtransponering",
+  "title": "Transponér akkorder op eller ned i halvtoner",
+  "summary": "Flyt guitar- og klaverakkordark til enhver toneart på få sekunder.",
+  "description": "Transponér akkorder over tekst og ChordPro-klammer i halvtoner, vælg kryds eller b, bevar mellemrum og få kapoforslag med det samme.",
+  "keywords": "akkordtransponering transponer guitarakkorder halvtoner capo chordpro toneart",
+  "steps": [
+    "Indsæt et akkordark med tekst eller ChordPro-notation i inputfeltet.",
+    "Brug halvtonsknapperne eller skyderen (−11 til +11), og vælg auto, kryds (#) eller b.",
+    "Se capoforslaget og listen over unikke akkorder, og kopiér eller download arket."
+  ],
+  "example": "At transponere G, D/F#, Em7 og C op +2 halvtoner giver A, E/G#, F#m7 og D. At sænke −2 halvtoner foreslår capo på 2. bånd for at beholde den oprindelige tonehøjde.",
+  "faqs": [
+    {
+      "q": "Hvordan fungerer capoforslaget?",
+      "a": "Hvis en sang er for høj eller har svære barréakkorder, kan du transponere grebene ned N halvtoner og sætte en capo på bånd N. −2 halvtoner giver fx capo bånd 2, så grebene lyder i originaltonearten."
+    },
+    {
+      "q": "Hvornår skal jeg vælge kryds (#) frem for b (b)?",
+      "a": "Autotilstand bevarer b-stavemåder ved b-akkorder eller nedtransponering og kryds ved optransponering. Skift til Kryds eller b, hvis måltonearten foretrækker én skrivemåde (fx Bb i stedet for A#)."
+    },
+    {
+      "q": "Bevares sangtekst og kolonneafstand?",
+      "a": "Ja. Almindelige tekstlinjer og sektioner som [Verse 1] forbliver urørte. Rene akkordlinjer justerer mellemrum automatisk, når akkordnavne ændrer længde, så de bliver over de rette stavelser."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Akkordark",
+    "clear": "Ryd",
+    "loadExample": "Indlæs eksempel",
+    "placeholder": "Indsæt akkorder over tekst eller [G]ChordPro [D/F#]tekst her…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Halvtoner",
+    "semitonesUnit": "ht",
+    "stepAriaPrefix": "Flyt",
+    "resetShiftAria": "Nulstil til 0 halvtoner",
+    "accidentalLabel": "Fortegn",
+    "accidentalAuto": "Auto (følg retning)",
+    "accidentalSharps": "Kryds (#)",
+    "accidentalFlats": "b (b)",
+    "outputHeading": "Transponeret akkordark",
+    "shiftSummaryLabel": "Forskydning:",
+    "capoLabel": "Capo bånd",
+    "capoNone": "Ingen capo nødvendig",
+    "chordsChangedLabel": "akkorder transponeret",
+    "uniqueChordsHeading": "Unikke akkorder",
+    "emptyPrompt": "Skriv eller indsæt et akkordark for at transponere.",
+    "errorLimit": "Inputtet overstiger grænsen på 200.000 tegn."
+  }
+}

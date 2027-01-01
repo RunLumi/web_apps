@@ -1,0 +1,54 @@
+{
+  "name": "Akkordtranszponáló",
+  "title": "Akkordok transzponálása fel vagy le félhangokkal",
+  "summary": "Válts gitár- és zongoraakkordokat bármilyen hangnemre másodpercek alatt.",
+  "description": "Transzponálj szöveg fölötti akkordokat és ChordPro jelölést félhangokkal, válassz keresztet vagy b-t, őrizd meg a térközt és kapj kápójavaslatot.",
+  "keywords": "akkordtranszponáló gitár akkord félhang kápó chordpro hangnemváltó",
+  "steps": [
+    "Illessz be szöveg fölötti akkordokat vagy ChordPro dalt a beviteli mezőbe.",
+    "Állítsd a félhang gombokat vagy csúszkát (−11-től +11-ig) és válassz auto, kereszt (#) vagy b jelölést.",
+    "Nézd meg a kápójavaslatot és az egyedi akkordlistát, majd másold vagy töltsd le a fájlt."
+  ],
+  "example": "A G, D/F#, Em7 és C +2 félhanggal feljebb tolása A, E/G#, F#m7 és D eredményt ad. A −2 félhangos lefelé tolás 2. érintős kápót javasol az eredeti hangmagassághoz.",
+  "faqs": [
+    {
+      "q": "Hogyan működik a kápójavaslat?",
+      "a": "Ha egy dal túl magas vagy nehéz barrés fogásokat tartalmaz, transzponáld le N félhanggal és tegyél kápót az N. érintőre. Például −2 esetén a 2. érintős kápó adja az eredeti hangnemet."
+    },
+    {
+      "q": "Mikor válasszak keresztet (#) és mikor b-t (b)?",
+      "a": "Az Auto mód megtartja a b írásmódot b-s akkordoknál vagy lefelé toláskor, és a keresztet felfelé toláskor. Válts kézzel, ha a célhangnem egy konkrét jelölést kíván (pl. Bb az A# helyett)."
+    },
+    {
+      "q": "Megmarad a dalszöveg és az oszlopok igazítása?",
+      "a": "Igen. A normál szövegsorok és a [Verse 1] jellegű címek érintetlenek maradnak. Az akkordsorok automatikusan igazítják a szóközöket, hogy a fogások a megfelelő szótag fölött maradjanak."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Akkordlap bemenet",
+    "clear": "Törlés",
+    "loadExample": "Példa betöltése",
+    "placeholder": "Illessz be akkordokat a szöveg fölé vagy [G]ChordPro [D/F#]sort ide…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Félhangok",
+    "semitonesUnit": "fh",
+    "stepAriaPrefix": "Eltolás",
+    "resetShiftAria": "Visszaállítás 0 félhangra",
+    "accidentalLabel": "Előjegyzés",
+    "accidentalAuto": "Auto (irány szerint)",
+    "accidentalSharps": "Keresztek (#)",
+    "accidentalFlats": "B-k (b)",
+    "outputHeading": "Transzponált akkordlap",
+    "shiftSummaryLabel": "Eltolás:",
+    "capoLabel": "Kápó érintő",
+    "capoNone": "Nem kell kápó",
+    "chordsChangedLabel": "akkord módosítva",
+    "uniqueChordsHeading": "Egyedi akkordok",
+    "emptyPrompt": "Írj be vagy illessz be egy akkordlapot a transzponáláshoz.",
+    "errorLimit": "A bemenet meghaladja a 200 000 karakteres korlátot."
+  }
+}

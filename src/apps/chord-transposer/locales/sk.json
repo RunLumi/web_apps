@@ -1,0 +1,54 @@
+{
+  "name": "Transponovanie akordov",
+  "title": "Transponujte akordy nahor alebo nadol po poltónoch",
+  "summary": "Preveďte gitarové a klavírne akordy do ľubovoľnej tóniny za pár sekúnd.",
+  "description": "Transponujte akordy nad textom a zápis ChordPro po poltónoch, vyberte krížiky alebo béčka, zachovajte medzery a získajte návrh kapodastra.",
+  "keywords": "transponovanie akordov gitara poltóny kapodaster chordpro zmena tóniny",
+  "steps": [
+    "Vložte text s akordami nad riadkom alebo zápis ChordPro do vstupného poľa.",
+    "Pomocou tlačidiel alebo posuvníka (−11 až +11) zmeňte poltóny a zvoľte auto, krížiky či béčka.",
+    "Skontrolujte návrh kapodastra aj zoznam unikátnych akordov, potom výsledok skopírujte alebo stiahnite."
+  ],
+  "example": "Transpozícia G, D/F#, Em7 a C nahor o +2 poltóny vytvorí A, E/G#, F#m7 a D. Posun nadol o −2 poltóny odporučí kapodaster na 2. pražci pre pôvodnú výšku tónov.",
+  "faqs": [
+    {
+      "q": "Ako funguje návrh kapodastra?",
+      "a": "Ak je skladba príliš vysoko alebo má zložité barré akordy, transponujte hmaty o N poltónov nižšie a dajte kapodaster na N. pražec. Napr. −2 dáva kapodaster na 2. pražci v pôvodnej tónine."
+    },
+    {
+      "q": "Kedy vybrať krížiky (#) a kedy béčka (b)?",
+      "a": "Automatický režim drží béčka pri posune nadol alebo pri akordoch s béčkom a krížiky smerom nahor. Prepnite ručne, ak cieľová tónina uprednostňuje jeden zápis (napr. Bb namiesto A#)."
+    },
+    {
+      "q": "Zachová sa text piesne a zarovnanie stĺpcov?",
+      "a": "Áno. Bežné riadky textu a nadpisy ako [Verse 1] ostanú nezmenené. Samostatné riadky akordov automaticky upravia medzery, aby ostali nad správnymi slabikami."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vstup akordov",
+    "clear": "Vymazať",
+    "loadExample": "Načítať príklad",
+    "placeholder": "Vložte akordy nad textom alebo [G]ChordPro [D/F#]text sem…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Poltóny",
+    "semitonesUnit": "polt.",
+    "stepAriaPrefix": "Posun",
+    "resetShiftAria": "Obnoviť posun na 0 poltónov",
+    "accidentalLabel": "Posuvky",
+    "accidentalAuto": "Auto (podľa smeru)",
+    "accidentalSharps": "Krížiky (#)",
+    "accidentalFlats": "Béčka (b)",
+    "outputHeading": "Transponovaný zápis",
+    "shiftSummaryLabel": "Posun:",
+    "capoLabel": "Kapodaster pražec",
+    "capoNone": "Kapodaster netreba",
+    "chordsChangedLabel": "akordov zmenených",
+    "uniqueChordsHeading": "Unikátne akordy",
+    "emptyPrompt": "Zadajte alebo vložte akordy na transponovanie.",
+    "errorLimit": "Vstup prekračuje limit 200 000 znakov."
+  }
+}

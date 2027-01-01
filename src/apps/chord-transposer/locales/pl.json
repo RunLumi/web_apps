@@ -1,0 +1,54 @@
+{
+  "name": "Transpozytor akordów",
+  "title": "Transponuj akordy w górę lub w dół o półtony",
+  "summary": "Przenieś chwyty gitarowe i pianinowe do dowolnej tonacji w kilka sekund.",
+  "description": "Transponuj teksty z akordami nad wierszem i format ChordPro o półtony, wybieraj krzyżyki lub bemole, zachowaj odstępy i sprawdź pozycję kapodastra.",
+  "keywords": "transpozytor akordów transpozycja gitarowe półtony kapodaster chordpro tonacja",
+  "steps": [
+    "Wklej tekst z akordami nad wierszem lub zapis ChordPro w polu wejściowym.",
+    "Użyj przycisków półtonów albo suwaka (−11 do +11) i wybierz tryb auto, krzyżyki (#) lub bemole (b).",
+    "Sprawdź sugestię kapodastra i listę unikalnych akordów, potem skopiuj lub pobierz arkusz."
+  ],
+  "example": "Transpozycja G, D/F#, Em7 i C w górę o +2 półtony daje A, E/G#, F#m7 i D. Przesunięcie w dół o −2 półtony sugeruje kapodaster na 2. progu dla zachowania oryginalnej wysokości.",
+  "faqs": [
+    {
+      "q": "Jak działa podpowiedź kapodastra?",
+      "a": "Gdy piosenka jest za wysoka lub ma trudne akordy barowe, transponuj kształty o N półtonów w dół i załóż kapodaster na próg N. Np. −2 daje kapodaster próg 2 w oryginalnym brzmieniu."
+    },
+    {
+      "q": "Kiedy wybrać krzyżyki (#), a kiedy bemole (b)?",
+      "a": "Tryb Auto zachowuje bemole przy akordach z bemolem lub przesunięciu w dół, a krzyżyki w górę. Przełącz ręcznie, gdy tonacja docelowa wymaga jednej pisowni (np. Bb zamiast A#)."
+    },
+    {
+      "q": "Czy tekst piosenki i wyrównanie kolumn są zachowywane?",
+      "a": "Tak. Zwykłe wersy tekstu i nagłówki jak [Verse 1] pozostają bez zmian. Samodzielne linie akordów automatycznie dopasowują spacje, aby chwyty zostały nad właściwymi sylabami."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Zapis akordów",
+    "clear": "Wyczyść",
+    "loadExample": "Wczytaj przykład",
+    "placeholder": "Wklej akordy nad tekstem lub zapis [G]ChordPro [D/F#]tutaj…",
+    "sampleLyric1": "Amazing grace, how sweet the sound",
+    "sampleLyric2": "I once was ",
+    "sampleLyric3": "lost, but ",
+    "sampleLyric4": "now I'm ",
+    "sampleLyric5": "found",
+    "semitonesLabel": "Półtony",
+    "semitonesUnit": "płt",
+    "stepAriaPrefix": "Przesuń",
+    "resetShiftAria": "Resetuj przesunięcie do 0 półtonów",
+    "accidentalLabel": "Znaki chromatyczne",
+    "accidentalAuto": "Auto (zgodnie z kierunkiem)",
+    "accidentalSharps": "Krzyżyki (#)",
+    "accidentalFlats": "Bemole (b)",
+    "outputHeading": "Transponowane akordy",
+    "shiftSummaryLabel": "Przesunięcie:",
+    "capoLabel": "Kapodaster próg",
+    "capoNone": "Kapodaster niepotrzebny",
+    "chordsChangedLabel": "akordów zmieniono",
+    "uniqueChordsHeading": "Unikalne akordy",
+    "emptyPrompt": "Wpisz lub wklej zapis akordów, aby go transponować.",
+    "errorLimit": "Dane wejściowe przekraczają limit 200 000 znaków."
+  }
+}
