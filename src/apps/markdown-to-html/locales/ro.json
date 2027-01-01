@@ -1,0 +1,45 @@
+{
+  "name": "Markdown în HTML curat",
+  "title": "Convertește Markdown în HTML curat și sigur contra XSS",
+  "summary": "Previzualizează Markdown în siguranță și exportă HTML semantic curat.",
+  "description": "Scrie sau lipește Markdown pentru a previzualiza titluri, liste de sarcini, blocuri de cod și tabele GFM și exportă HTML cu scripturi neutralizate.",
+  "keywords": "convertor markdown html previzualizare tabele gfm liste sarcini export",
+  "steps": [
+    "Lipește sau scrie Markdown până la 500.000 de caractere, inclusiv titluri, liste, blocuri de cod și tabele GFM.",
+    "Alege dacă adaugi atribute id slug la titluri sau dacă îmbraci rezultatul într-un document HTML5 complet.",
+    "Verifică previzualizarea randată sau sursa HTML, apoi copiază codul sau descarcă un fișier .html."
+  ],
+  "example": "Cu intrarea \"# Release Notes\" urmată de \"Ship **safe** [docs](https://runlumi.app).\" și id-uri activate pentru titluri, rezultă <h1 id=\"release-notes\">Release Notes</h1> și <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 titlu, 5 cuvinte).",
+  "faqs": [
+    {
+      "q": "Cum sunt gestionate etichetele HTML brute și linkurile nesigure?",
+      "a": "Toate caracterele HTML brute (&, <, >, ghilimele) sunt convertite în entități astfel încât <script>, <iframe> sau onerror să nu ruleze. Linkurile și imaginile permit doar https://, http://, mailto:, ancore # și căi relative cu /; URL-urile javascript:, data: și vbscript: sunt eliminate."
+    },
+    {
+      "q": "Ce funcții Markdown și GFM sunt acceptate?",
+      "a": "Titluri (# până la ######) cu id-uri slug opționale, text aldin, cursiv, tăiat, cod inline, blocuri de cod, citate, liste ordonate și neordonate, liste de sarcini GFM (- [x] și - [ ]), tabele cu alinierea coloanelor și linii orizontale."
+    },
+    {
+      "q": "Părăsește textul meu Markdown această filă a browserului?",
+      "a": "Nu. Analiza, previzualizarea AST sigură și exportul HTML rulează local în browser. Textul nu este trimis la un server, nu este stocat și nu este adăugat în adresa paginii."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Sursă Markdown",
+    "clear": "Șterge",
+    "loadExample": "Încarcă exemplul",
+    "placeholder": "# Titlu\n\nScrie **Markdown** aici…",
+    "headingIds": "Adaugă atribute id la titluri",
+    "fullDocument": "Include în document HTML5 autonom",
+    "outputHeading": "Ieșire HTML",
+    "previewTab": "Previzualizare randată",
+    "htmlTab": "Sursă HTML",
+    "headings": "titluri",
+    "words": "cuvinte",
+    "bytes": "octeți",
+    "emptyPrompt": "Scrie sau lipește Markdown pentru previzualizare și export HTML curat.",
+    "errorLimit": "Intrarea depășește limita de 500.000 de caractere.",
+    "sample": "# Prezentare proiect\n\nScrie notițe **curate** și *ușor de citit* cu [Lumi](https://runlumi.app).\n\n- [x] Neutralizează HTML brut\n- [ ] Exportă `.html` autonom\n\n```ts\nconst safe = true;\n```\n\n| Funcție | Stare |\n| :--- | :---: |\n| Tabele | Gata |\n| Linkuri | Filtrate |"
+  }
+}

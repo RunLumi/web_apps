@@ -1,0 +1,45 @@
+{
+  "name": "Markdown'dan Temiz HTML'e",
+  "title": "Markdown'ı Temiz ve XSS Güvenli HTML'e Dönüştürün",
+  "summary": "Markdown içeriğini güvenle önizleyin ve temiz semantik HTML dışa aktarın.",
+  "description": "Başlıkları, görev listelerini, kod bloklarını ve GFM tablolarını önizlemek için Markdown yazın ya da yapıştırın; güvenli HTML kopyalayın veya indirin.",
+  "keywords": "markdown html dönüştürücü önizleme gfm tablo görev listesi dışa aktar",
+  "steps": [
+    "Başlıklar, listeler, kod blokları ve GFM tabloları dâhil 500.000 karaktere kadar Markdown yapıştırın veya yazın.",
+    "Başlıklara slug id özelliği ekleyip eklemeyeceğinizi veya çıktıyı bağımsız bir HTML5 belgesiyle sarmayı seçin.",
+    "Canlı önizlemeyi ya da HTML kaynak kodunu inceleyin; ardından kodu kopyalayın veya .html dosyası indirin."
+  ],
+  "example": "Başlık kimlikleri açıkken \"# Release Notes\" ardından \"Ship **safe** [docs](https://runlumi.app).\" girildiğinde <h1 id=\"release-notes\">Release Notes</h1> ve <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> çıktısı üretilir (1 başlık, 5 kelime).",
+  "faqs": [
+    {
+      "q": "Ham HTML etiketleri ve güvensiz bağlantılar nasıl işlenir?",
+      "a": "Metin içindeki tüm ham HTML karakterleri (&, <, >, tırnak işaretleri) varlıklara dönüştürülür; böylece <script>, <iframe> veya onerror çalışamaz. Bağlantı ve görseller yalnızca https://, http://, mailto:, # çapaları ve / ile başlayan göreli yollara izin verir; javascript:, data: ve vbscript: kaldırılır."
+    },
+    {
+      "q": "Hangi Markdown ve GFM özellikleri destekleniyor?",
+      "a": "İsteğe bağlı slug id'li başlıklar (# - ######), kalın, italik, üstü çizili, satır içi kod, kod blokları, alıntılar, sıralı ve sırasız listeler, GFM görev listeleri (- [x] ve - [ ]), sütun hizalamalı tablolar ve yatay çizgiler."
+    },
+    {
+      "q": "Markdown metnim bu tarayıcı sekmesinden dışarı çıkıyor mu?",
+      "a": "Hayır. Ayrıştırma, güvenli AST önizlemesi ve HTML dışa aktarma tarayıcınızda yerel olarak çalışır. İçeriğiniz sunucuya gönderilmez, saklanmaz ve sayfa adresine eklenmez."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown kaynak kodu",
+    "clear": "Temizle",
+    "loadExample": "Örnek yükle",
+    "placeholder": "# Başlık\n\nBuraya **Markdown** yazın…",
+    "headingIds": "Başlıklara id özelliği ekle",
+    "fullDocument": "Bağımsız HTML5 belgesi içine sar",
+    "outputHeading": "HTML çıktısı",
+    "previewTab": "Canlı önizleme",
+    "htmlTab": "HTML kaynağı",
+    "headings": "başlık",
+    "words": "kelime",
+    "bytes": "bayt",
+    "emptyPrompt": "Temiz HTML önizlemek ve dışa aktarmak için Markdown yazın veya yapıştırın.",
+    "errorLimit": "Girdi 500.000 karakter sınırını aşıyor.",
+    "sample": "# Proje Özeti\n\n[Lumi](https://runlumi.app) ile **temiz** ve *okunabilir* notlar yazın.\n\n- [x] Ham HTML'i kaçır\n- [ ] Bağımsız `.html` dışa aktar\n\n```ts\nconst safe = true;\n```\n\n| Özellik | Durum |\n| :--- | :---: |\n| Tablolar | Hazır |\n| Bağlantılar | Filtrelendi |"
+  }
+}

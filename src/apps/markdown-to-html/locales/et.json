@@ -1,0 +1,45 @@
+{
+  "name": "Markdown puhtaks HTML-iks",
+  "title": "Teisenda Markdown puhtaks ja XSS-kindlaks HTML-iks",
+  "summary": "Vaata Markdowni eelvaadet turvaliselt ja ekspordi puhas semantiline HTML.",
+  "description": "Kirjuta või kleebi Markdown, et näha pealkirju, ülesannete loendeid, koodiplokke ja GFM-tabeleid, ning kopeeri või laadi alla turvaline HTML.",
+  "keywords": "markdown html teisendaja eelvaade gfm tabelid ülesanded eksport",
+  "steps": [
+    "Kleebi või kirjuta kuni 500 000 tähemärgi pikkune Markdown koos pealkirjade, loendite, koodiplokkide ja GFM-tabelitega.",
+    "Vali, kas lisada pealkirjadele slug id atribuudid või ümbritseda väljund eraldiseisva HTML5 dokumendiga.",
+    "Kontrolli eelvaadet või HTML-lähtekoodi ning kopeeri kood või laadi alla .html-fail."
+  ],
+  "example": "Sisestades \"# Release Notes\" ja \"Ship **safe** [docs](https://runlumi.app).\" sisselülitatud pealkirja ID-dega, on väljundiks <h1 id=\"release-notes\">Release Notes</h1> ja <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 pealkiri, 5 sõna).",
+  "faqs": [
+    {
+      "q": "Kuidas töödeldakse tooreid HTML-silte ja ohtlikke linke?",
+      "a": "Kõik toored HTML-märgid (&, <, >, jutumärgid) kodeeritakse olemiteks, nii et <script>, <iframe> või onerror ei saa käivituda. Lubatud on ainult https://, http://, mailto:, # ja /-algusega suhtelised teed; javascript:, data: ja vbscript: eemaldatakse."
+    },
+    {
+      "q": "Milliseid Markdowni ja GFM-i funktsioone toetatakse?",
+      "a": "Pealkirjad (# kuni ######) valikuliste slug id-dega, paks, kaldkiri ja läbikriipsutatud tekst, sisestatud kood, koodiplokid, tsitaadid, nummerdatud ja täpploendid, GFM ülesannete loendid (- [x] ja - [ ]), joondatavad tabelid ja horisontaaljooned."
+    },
+    {
+      "q": "Kas minu Markdown lahkub sellest brauseri vahekaardist?",
+      "a": "Ei. Parsimine, turvaline AST-eelvaade ja HTML-i eksport toimuvad kohalikult sinu brauseris. Teksti ei saadeta serverisse, ei salvestata ega lisata lehe aadressile."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdowni lähtekood",
+    "clear": "Tühjenda",
+    "loadExample": "Laadi näide",
+    "placeholder": "# Pealkiri\n\nKirjuta **Markdown** siia…",
+    "headingIds": "Lisa pealkirjadele id atribuudid",
+    "fullDocument": "Ümbritse eraldiseisva HTML5 dokumendiga",
+    "outputHeading": "HTML-väljund",
+    "previewTab": "Eelvaade",
+    "htmlTab": "HTML-lähtekood",
+    "headings": "pealkirja",
+    "words": "sõna",
+    "bytes": "baiti",
+    "emptyPrompt": "Kirjuta või kleebi Markdown, et vaadata ja eksportida puhast HTML-i.",
+    "errorLimit": "Sisend ületab 500 000 tähemärgi piirangu.",
+    "sample": "# Projekti lühikirjeldus\n\nKirjuta **puhtaid** ja *loetavaid* märkmeid [Lumi](https://runlumi.app) abil.\n\n- [x] Turva toores HTML\n- [ ] Ekspordi eraldiseisev `.html`\n\n```ts\nconst safe = true;\n```\n\n| Funktsioon | Olek |\n| :--- | :---: |\n| Tabelid | Valmis |\n| Lingid | Filtreeritud |"
+  }
+}

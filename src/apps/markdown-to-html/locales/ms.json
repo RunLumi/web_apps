@@ -1,0 +1,45 @@
+{
+  "name": "Markdown ke HTML Kemas",
+  "title": "Tukar Markdown ke HTML Kemas & Selamat daripada XSS",
+  "summary": "Pratonton Markdown dengan selamat dan eksport HTML semantik yang bersih.",
+  "description": "Tulis atau tampal Markdown untuk pratonton tajuk, senarai tugas, blok kod, dan jadual GFM kemudian salin atau muat turun HTML yang ditapis.",
+  "keywords": "penukar markdown ke html pratonton jadual gfm senarai tugas eksport",
+  "steps": [
+    "Tampal atau tulis Markdown sehingga 500,000 aksara termasuk tajuk, senarai, blok kod, dan jadual GFM.",
+    "Pilih sama ada untuk menambah id slug pada tajuk atau membalut output dalam dokumen HTML5 kendiri.",
+    "Semak pratonton langsung atau kod sumber HTML, kemudian salin markup atau muat turun fail .html."
+  ],
+  "example": "Memasukkan \"# Release Notes\" diikuti \"Ship **safe** [docs](https://runlumi.app).\" dengan id tajuk diaktifkan menghasilkan <h1 id=\"release-notes\">Release Notes</h1> dan <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 tajuk, 5 perkataan).",
+  "faqs": [
+    {
+      "q": "Bagaimanakah tag HTML mentah dan pautan tidak selamat dikendalikan?",
+      "a": "Semua aksara HTML mentah (&, <, >, tanda petik) ditukar kepada entiti supaya <script>, <iframe>, atau onerror tidak dapat dijalankan. Pautan dan imej hanya membenarkan https://, http://, mailto:, sauh # dan laluan relatif bermula /; URL javascript:, data: dan vbscript: dibuang."
+    },
+    {
+      "q": "Apakah ciri Markdown dan GFM yang disokong?",
+      "a": "Tajuk (# hingga ######) dengan id slug pilihan, tebal, condong, garis potong, kod sebaris, blok kod berpagar, petikan, senarai bernombor dan tidak bernombor, senarai tugas GFM (- [x] dan - [ ]), jadual dengan penjajaran lajur serta garis melintang."
+    },
+    {
+      "q": "Adakah teks Markdown saya meninggalkan tab pelayar ini?",
+      "a": "Tidak. Penghuraian, pratonton AST yang selamat, dan eksport HTML dijalankan secara setempat dalam pelayar anda. Teks tidak dihantar ke pelayan, tidak disimpan, dan tidak ditambah pada alamat halaman."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Sumber Markdown",
+    "clear": "Kosongkan",
+    "loadExample": "Muat contoh",
+    "placeholder": "# Tajuk\n\nTulis **Markdown** di sini…",
+    "headingIds": "Tambah atribut id pada tajuk",
+    "fullDocument": "Balut dalam dokumen HTML5 kendiri",
+    "outputHeading": "Output HTML",
+    "previewTab": "Pratonton terpapar",
+    "htmlTab": "Sumber HTML",
+    "headings": "tajuk",
+    "words": "perkataan",
+    "bytes": "bait",
+    "emptyPrompt": "Tulis atau tampal Markdown untuk pratonton dan eksport HTML bersih.",
+    "errorLimit": "Input melebihi had 500,000 aksara.",
+    "sample": "# Ringkasan Projek\n\nTulis nota yang **kemas** dan *mudah dibaca* dengan [Lumi](https://runlumi.app).\n\n- [x] Elak HTML mentah\n- [ ] Eksport `.html` kendiri\n\n```ts\nconst safe = true;\n```\n\n| Ciri | Status |\n| :--- | :---: |\n| Jadual | Sedia |\n| Pautan | Ditapis |"
+  }
+}
