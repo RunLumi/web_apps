@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { calculateBitwise, computeBitwiseOp } from '../src/apps/bitwise-operator-calculator/bitwise.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
 const dir = new URL('../src/apps/bitwise-operator-calculator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -73,6 +73,40 @@ const SHARED_BY_LANG: Record<string, string[]> = {
     '.ui.colOperation',
     '.ui.summaryHexLine',
   ],
+  fr: [
+    '.ui.byteRangeLabel',
+    '.ui.bitIndexFormat',
+    '.ui.colFormat',
+    '.ui.colAction',
+    '.ui.colHex',
+    '.ui.rowOctal',
+    '.ui.summaryOpLine',
+    '.ui.summaryHexLine',
+    '.ui.summaryOctLine',
+  ],
+  'pt-br': [
+    '.ui.bitIndexFormat',
+    '.ui.byteRangeLabel',
+    '.ui.colDecimal',
+    '.ui.colHex',
+    '.ui.rowHex',
+    '.ui.rowOctal',
+    '.ui.summaryDecLine',
+    '.ui.summaryHexLine',
+    '.ui.summaryOctLine',
+  ],
+  'pt-pt': [
+    '.ui.bitIndexFormat',
+    '.ui.byteRangeLabel',
+    '.ui.colDecimal',
+    '.ui.colHex',
+    '.ui.rowHex',
+    '.ui.rowOctal',
+    '.ui.summaryDecLine',
+    '.ui.summaryHexLine',
+    '.ui.summaryOctLine',
+  ],
+  it: ['.ui.noLabel', '.ui.bitIndexFormat', '.ui.colHex', '.ui.summaryHexLine'],
 };
 
 test('every pack matches en.json, is translated and fits the search result limits', () => {

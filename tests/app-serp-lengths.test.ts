@@ -109,6 +109,8 @@ const APPS = [
   'morse-code-translator',
   'ieee754-float-visualizer',
   'bitwise-operator-calculator',
+  'anagram-palindrome-checker',
+  'fuel-economy-trip-splitter',
 ] as const;
 
 for (const slug of APPS) {

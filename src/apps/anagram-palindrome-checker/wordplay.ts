@@ -154,6 +154,9 @@ export type BulkAnagramResult = {
 };
 
 const COMBINING_MARKS_RE = /\p{M}/gu;
+// Vowel signs and tone marks of these scripts spell the word; they are not accents.
+const LETTER_MARK_RE =
+  /[\p{sc=Devanagari}\p{sc=Bengali}\p{sc=Gurmukhi}\p{sc=Gujarati}\p{sc=Oriya}\p{sc=Tamil}\p{sc=Telugu}\p{sc=Kannada}\p{sc=Malayalam}\p{sc=Sinhala}\p{sc=Thai}\p{sc=Lao}\p{sc=Tibetan}\p{sc=Myanmar}\p{sc=Khmer}]/u;
 const WHITE_SPACE_RE = /\p{White_Space}/u;
 const PUNCT_OR_SYMBOL_RE = /[\p{P}\p{S}]/u;
 const ASCII_LETTER_RE = /[a-z]/;
@@ -171,25 +174,41 @@ function foldVietnameseStroke(text: string): string {
 export function normalizeChars(input: string, options: NormalizeOptions): string[] {
   let text = input.normalize('NFC');
   if (options.ignoreDiacritics) {
-    text = foldVietnameseStroke(text.normalize('NFD').replace(COMBINING_MARKS_RE, '')).normalize(
-      'NFC',
-    );
+    text = foldVietnameseStroke(
+      text
+        .normalize('NFD')
+        .replace(COMBINING_MARKS_RE, (mark) => (LETTER_MARK_RE.test(mark) ? mark : '')),
+    ).normalize('NFC');
   }
   if (options.caseInsensitive) {
     text = text.toLowerCase();
   }
 
   const chars: string[] = [];
-  for (const ch of text) {
-    if (options.ignoreSpaces && WHITE_SPACE_RE.test(ch)) {
+  const isIgnored = (ch: string) =>
+    (options.ignoreSpaces && WHITE_SPACE_RE.test(ch)) ||
+    (options.ignorePunctuation && PUNCT_OR_SYMBOL_RE.test(ch));
+  for (const cluster of splitGraphemes(text)) {
+    // An ignored emoji takes its joiners and variation selectors with it.
+    if (isIgnored(String.fromCodePoint(cluster.codePointAt(0)!))) {
       continue;
     }
-    if (options.ignorePunctuation && PUNCT_OR_SYMBOL_RE.test(ch)) {
-      continue;
+    for (const ch of cluster) {
+      if (!isIgnored(ch)) {
+        chars.push(ch);
+      }
     }
-    chars.push(ch);
   }
   return chars;
+}
+
+let segmenter: Intl.Segmenter | undefined;
+
+// A vowel sign or combining mark stays with its letter when text is reversed.
+export function splitGraphemes(text: string): string[] {
+  if (typeof Intl.Segmenter !== 'function') return Array.from(text);
+  segmenter ??= new Intl.Segmenter();
+  return Array.from(segmenter.segment(text), (part) => part.segment);
 }
 
 export function normalizeText(input: string, options: NormalizeOptions): string {
@@ -323,12 +342,12 @@ function buildPalindromeSuggestions(chars: readonly string[]): PalindromeSuggest
       mirror,
       append,
       deleted: singleDelete,
-      deletedCount: chars.length - Array.from(singleDelete).length,
+      deletedCount: chars.length - splitGraphemes(singleDelete).length,
     };
   }
   if (chars.length <= 80) {
     const lps = findLongestPalindromicSubsequence(chars);
-    const lpsLen = Array.from(lps).length;
+    const lpsLen = splitGraphemes(lps).length;
     return {
       mirror,
       append,
@@ -428,7 +447,7 @@ export function checkPalindrome(
     return { ok: false, error: 'INPUT_TOO_LONG' };
   }
 
-  const chars = normalizeChars(input, options);
+  const chars = splitGraphemes(normalizeText(input, options));
   const len = chars.length;
   const normalized = chars.join('');
   const reversed = [...chars].reverse().join('');

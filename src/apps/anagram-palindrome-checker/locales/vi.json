@@ -1,8 +1,8 @@
 {
   "name": "Kiểm tra Anagram & Palindrome",
-  "title": "Kiểm tra đảo chữ (anagram), chuỗi đối xứng (palindrome) và gom nhóm từ",
-  "summary": "So sánh hai cụm từ xem có phải anagram kèm bảng chênh lệch ký tự, kiểm tra palindrome có đánh dấu chỗ lệch & gợi ý sửa, hoặc gom nhóm danh sách từ offline.",
-  "description": "Phân tích đảo chữ (anagram) hỗ trợ Unicode với bảng đếm từng ký tự, kiểm tra chuỗi đối xứng (palindrome) kèm bản đảo ngược và gợi ý gần nhất, đồng thời gom nhóm hàng loạt từ ngay trên trình duyệt có xuất CSV.",
+  "title": "Kiểm tra anagram, palindrome và gom nhóm từ đảo chữ",
+  "summary": "So sánh hai cụm từ xem có phải anagram kèm bảng chênh lệch ký tự, kiểm tra palindrome có đánh dấu chỗ lệch & gợi ý sửa, hoặc gom nhóm danh sách từ ngay trong trình duyệt.",
+  "description": "Đếm ký tự Unicode để kiểm tra anagram, thử palindrome kèm gợi ý sửa, gom danh sách từ thành nhóm đảo chữ và xuất CSV.",
   "keywords": "kiem tra anagram kiem tra palindrome dao chu chuoi doi xung gom nhom tu anagram pangram isogram unicode tieng viet",
   "steps": [
     "Chọn chế độ: Kiểm tra Anagram để so sánh hai cụm từ, Kiểm tra Palindrome cho từ/ngày tháng/số đối xứng, hoặc Gom nhóm Anagram hàng loạt cho cả danh sách từ.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Dữ liệu cụm từ hay danh sách từ có được gửi lên máy chủ không?",
-      "a": "Không. Mọi bước chuẩn hóa, lập bảng chênh lệch ký tự, kiểm tra đối xứng và gom nhóm anagram đều xử lý hoàn toàn cục bộ trên trình duyệt, không phát sinh yêu cầu mạng."
+      "a": "Không. Mọi bước chuẩn hóa, lập bảng chênh lệch ký tự, kiểm tra đối xứng và gom nhóm anagram đều chạy trong trình duyệt của bạn; nội dung bạn nhập không được gửi lên máy chủ."
     }
   ],
   "ui": {

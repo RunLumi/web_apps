@@ -390,3 +390,18 @@ test('error details use the page labels, not English words', () => {
   const source = fs.readFileSync(new URL('App.tsx', app), 'utf8');
   assert.equal(source.split('localizeErrorDetail(ui, detail)').length - 1, 2);
 });
+
+test('an invalid character outside the BMP is quoted whole', () => {
+  const res = parseOperand('1\u{1F600}', 10, 8, 'unsigned');
+  assert.equal(res.ok, false);
+  if (!res.ok) assert.equal(res.detail, '\u{1F600} (base 10)');
+});
+
+test('each result bit has a role, so its aria-label is announced', () => {
+  const url = new URL('../src/apps/bitwise-operator-calculator/App.tsx', import.meta.url);
+  const source = fs.readFileSync(url, 'utf8');
+  const span = source
+    .split('<span')
+    .find((part) => part.split('</span>')[0].includes('ui.resultBitAria'));
+  assert.match(span ?? '', /\brole="img"/);
+});

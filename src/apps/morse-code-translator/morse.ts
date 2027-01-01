@@ -125,7 +125,9 @@ export const MAX_VOLUME_PCT = 100;
 export const DEFAULT_SAMPLE_RATE = 44100;
 export const DEFAULT_RAMP_MS = 5;
 export const MAX_TEXT_LENGTH = 500;
-export const MAX_MORSE_LENGTH = 3000;
+// Fits a MAX_TEXT_LENGTH message whose characters each give at most 7 symbols plus a space.
+// Uppercasing can expand a ligature such as ﬃ, and such a message can exceed this limit.
+export const MAX_MORSE_LENGTH = 4000;
 export const MAX_WAV_DURATION_SEC = 180;
 
 export const MORSE_PRESETS: readonly MorsePreset[] = [
@@ -318,9 +320,7 @@ export function encodeTextToMorse(
  * Normalizes common dot/dash glyphs pasted from documentation into ASCII `.` and `-`.
  */
 export function normalizeMorseInput(input: string): string {
-  return input
-    .replace(/[·•⋅]/g, '.')
-    .replace(/[−–—]/g, '-');
+  return input.replace(/[·•⋅]/g, '.').replace(/…/g, '...').replace(/[−–—]/g, '-');
 }
 
 /**

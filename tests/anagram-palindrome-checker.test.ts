@@ -306,3 +306,52 @@ describe('anagram-palindrome-checker: groupAnagrams & formatGroupsCsv', () => {
     }
   });
 });
+
+describe('anagram-palindrome-checker: grapheme clusters', () => {
+  it('keeps vowel signs on their consonant when reversing', () => {
+    const res = checkPalindrome('नवीन');
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(res.data.isPalindrome, true);
+    assert.equal(res.data.reversed, 'नवीन');
+    assert.equal(res.data.length, 3);
+  });
+
+  it('keeps combining marks on Latin letters', () => {
+    const strict = { ...DEFAULT_NORMALIZE_OPTIONS, ignoreDiacritics: false };
+    for (const word of ['e\u0301te\u0301', 'q\u0303aq\u0303']) {
+      const res = checkPalindrome(word, strict);
+      if (!res.ok) assert.fail(res.error);
+      assert.equal(res.data.isPalindrome, true, word);
+    }
+  });
+});
+
+describe('anagram-palindrome-checker: emoji and cluster suggestions', () => {
+  const strict = { ...DEFAULT_NORMALIZE_OPTIONS, ignoreDiacritics: false };
+  const isPalindrome = (text: string, options = DEFAULT_NORMALIZE_OPTIONS) => {
+    const res = checkPalindrome(text, options);
+    if (!res.ok) assert.fail(res.error);
+    return res.data.isPalindrome;
+  };
+
+  it('drops the joiners and variation selectors of ignored emoji', () => {
+    const family = '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}';
+    assert.equal(isPalindrome(`${family}a${family}`), true);
+    assert.equal(isPalindrome('a\u2764\uFE0Fa', strict), true);
+    // With symbols kept, the emoji is part of the text.
+    assert.equal(
+      isPalindrome('level \u{1F469}\u200D\u{1F4BB}', {
+        ...DEFAULT_NORMALIZE_OPTIONS,
+        ignorePunctuation: false,
+      }),
+      false,
+    );
+  });
+
+  it('builds suggestions from whole clusters', () => {
+    const res = checkPalindrome('aq\u0303', strict);
+    if (!res.ok) assert.fail(res.error);
+    assert.equal(res.data.suggestions?.mirror, 'aa');
+    assert.equal(res.data.suggestions?.append, 'aq\u0303a');
+  });
+});

@@ -1,8 +1,8 @@
 {
   "name": "Anagram & Palindrome Checker",
-  "title": "Unicode anagram checker, palindrome tester, and bulk anagram grouper",
-  "summary": "Compare two phrases for anagrams with a letter frequency diff table, test palindromes with mismatch highlights and suggestions, or group word lists offline.",
-  "description": "Verify Unicode anagrams side by side with exact letter counts, detect palindromes with mirrored previews and nearest fixes, and cluster large word lists into anagram families locally in your browser with CSV export.",
+  "title": "Anagram Checker, Palindrome Tester & Word Grouper",
+  "summary": "Compare two phrases for anagrams with a letter frequency diff table, test palindromes with mismatch highlights and suggestions, or group word lists in your browser.",
+  "description": "Check phrases for anagrams by Unicode letter counts, test palindromes with nearest fixes, or group word lists into anagram families with CSV export.",
   "keywords": "anagram checker palindrome checker anagram finder bulk anagram grouper letter frequency diff unicode wordplay pangram isogram",
   "steps": [
     "Choose a mode tab: Anagram Checker to compare two phrases, Palindrome Checker to test mirrored text or dates, or Bulk Anagram Grouper to cluster a word list.",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Are my phrases or word lists uploaded to a server?",
-      "a": "No. Every normalization pass, character frequency diff, palindrome check, and bulk anagram grouping runs entirely in memory inside your browser with zero network requests."
+      "a": "No. Every normalization pass, character frequency diff, palindrome check, and bulk anagram grouping runs in your browser; the text you type is not sent to a server."
     }
   ],
   "ui": {

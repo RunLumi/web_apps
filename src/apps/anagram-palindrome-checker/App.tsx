@@ -17,6 +17,7 @@ import {
   MAX_BULK_LENGTH,
   MAX_PHRASE_LENGTH,
   PALINDROME_PRESETS,
+  splitGraphemes,
   type NormalizeOptions,
   type WordplayErrorCode,
 } from './wordplay';
@@ -149,7 +150,7 @@ export default function App({ lang, ui, common }: AppProps) {
       if (palindromeData.firstMismatch) {
         const { leftIndex, rightIndex, leftChar, rightChar } = palindromeData.firstMismatch;
         lines.push(
-          `${ui.summaryMismatch}: ${formatNumber(lang, leftIndex + 1)} vs ${formatNumber(lang, rightIndex + 1)} (${leftChar} ${ui.mismatchVs} ${rightChar})`,
+          `${ui.summaryMismatch}: ${formatNumber(lang, leftIndex + 1)} ${ui.mismatchVs} ${formatNumber(lang, rightIndex + 1)} (${leftChar} ${ui.mismatchVs} ${rightChar})`,
         );
       }
       return lines.join('\n');
@@ -170,7 +171,8 @@ export default function App({ lang, ui, common }: AppProps) {
   }, [mode, anagramData, palindromeData, bulkData, phraseA, phraseB, palindromeInput, lang, ui]);
 
   const palindromeChars = useMemo(
-    () => (palindromeData && palindromeData.length <= 160 ? Array.from(palindromeData.normalized) : []),
+    () =>
+      palindromeData && palindromeData.length <= 160 ? splitGraphemes(palindromeData.normalized) : [],
     [palindromeData],
   );
 
