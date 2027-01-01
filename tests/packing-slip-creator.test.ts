@@ -340,6 +340,24 @@ test('a single line shows the same weight as the package total', () => {
   }
 });
 
+test('the package total equals the sum of the line weights the slip prints', () => {
+  const sample = createSamplePacking();
+  sample.items = [
+    { id: 'w1', sku: 'BOX-A', description: 'Parcel', qtyOrdered: 1, qtyShipped: 1, unitWeight: 0.125 },
+    { id: 'w2', sku: 'BOX-B', description: 'Parcel', qtyOrdered: 1, qtyShipped: 1, unitWeight: 0.125 },
+  ];
+  const res = computePacking(sample);
+  if (!res.ok) assert.fail(res.error.code);
+
+  assert.deepEqual(
+    res.value.items.map((item) => item.lineWeight),
+    [0.13, 0.13],
+  );
+  assert.equal(res.value.totalWeight, 0.26);
+  assert.equal(res.value.totalWeightKg, 0.26);
+  assert.equal(res.value.totalWeightLb, 0.57);
+});
+
 test('the prefilled package number takes the wording the page passes in', () => {
   assert.equal(createSamplePacking().packageNumber, '1 of 1');
   assert.equal(createDefaultPacking('2027-01-01').packageNumber, '1 of 1');

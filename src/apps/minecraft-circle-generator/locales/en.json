@@ -7,7 +7,7 @@
   "steps": [
     "Select a shape mode (Circle, Filled Disc, Ellipse, Dome, or Sphere) and choose Thin, Thick, or Filled thickness.",
     "Adjust the diameter, width, and height sliders (3–65 blocks). For Dome and Sphere modes, scrub through each Y layer and toggle the ghost previous-layer overlay to see where new blocks rest.",
-    "Hover any square to read its block coordinates, check total blocks and 64-block stacks, then download the SVG blueprint, copy the ASCII schematic, or export the CSV layer table."
+    "Hover any square to read its block coordinates, check total blocks and 64-block stacks, then download the SVG blueprint, copy the ASCII schematic, or, in dome and sphere modes, export the CSV layer table."
   ],
   "example": "A Thin Circle with diameter 17 uses exactly 48 blocks (0 stacks + 48) with a 5-block flat edge centered on each of the north, south, east, and west sides. Switching the same diameter 17 to a Filled Disc uses 225 blocks (3 stacks + 33), while a Thick Circle uses 64 blocks (1 stack + 0). Building a Thin Dome of diameter 17 produces 9 layers (Y = 1 base with 48 blocks up to Y = 9 cap with 25 blocks) for 369 blocks total (5 stacks + 49). A full Thin Sphere of diameter 17 spans 17 layers and requires 690 blocks (10 stacks + 50), matching 2 × 369 − 48.",
   "faqs": [

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import type { FloatFormatId } from '../src/apps/ieee754-float-visualizer/ieee754.ts';
 import {
   FORMATS,
   MAX_INPUT_LENGTH,
@@ -276,5 +277,30 @@ describe('ieee754-float-visualizer', () => {
     if (!zeroExp.ok) assert.fail(zeroExp.error);
     assert.equal(zeroExp.data.classification, 'zero');
     assert.equal(zeroExp.data.isNegativeZero, false);
+  });
+
+  it('keeps the value when a hex or binary input switches to decimal mode', () => {
+    // App.tsx switches a hex or binary input to decimal by reusing shortDecimal, so that text must
+    // decode back to the same bits in the same format.
+    const samples: readonly { id: FloatFormatId; bits: bigint }[] = [
+      { id: 'binary64', bits: 0x3fd3333333333334n }, // 0.30000000000000004
+      { id: 'binary64', bits: 0x400921fb54442d18n }, // Math.PI
+      { id: 'binary64', bits: 0x3fd5555555555555n }, // 1/3, nearest binary64
+      { id: 'binary64', bits: 0xc00921fb54442d18n }, // -Math.PI
+      { id: 'binary64', bits: 0x3fb999999999999an }, // 0.1
+      { id: 'binary32', bits: 0x3dcccccdn }, // 0.1
+      { id: 'binary32', bits: 0x40490fdbn }, // Math.fround(Math.PI)
+      { id: 'binary16', bits: 0x2e66n }, // 0.1
+    ];
+    for (const { id, bits } of samples) {
+      const decoded = decodeBits(id, bits);
+      const back = parseAndDecode(id, 'decimal', decoded.shortDecimal);
+      if (!back.ok) assert.fail(`${id} ${decoded.shortDecimal}: ${back.error}`);
+      assert.equal(
+        back.data.bits,
+        bits,
+        `${id} ${decoded.hexPrefixed} becomes ${decoded.shortDecimal} and then a different value`,
+      );
+    }
   });
 });

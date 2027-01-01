@@ -7,7 +7,7 @@ import {
   type ThicknessMode,
 } from '../src/apps/minecraft-circle-generator/voxel.ts';
 
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'ja', 'fr', 'pt-br', 'pt-pt'] as const;
 const dir = new URL('../src/apps/minecraft-circle-generator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -29,6 +29,7 @@ const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().joi
 // Words these languages share with English.
 const SHARED_BY_LANG: Record<string, string[]> = {
   de: ['Ellipse'],
+  fr: ['Ellipse'],
   vi: ['block', 'stack'],
 };
 

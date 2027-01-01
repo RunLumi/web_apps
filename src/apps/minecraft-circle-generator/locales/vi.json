@@ -7,7 +7,7 @@
   "steps": [
     "Chọn loại hình cần xây (Hình tròn, Đĩa đặc, Elip, Mái vòm hoặc Hình cầu) và chọn độ dày viền Mỏng, Dày hoặc Đặc.",
     "Kéo thanh đường kính, chiều rộng và chiều cao (3–65 block). Với Mái vòm và Hình cầu, kéo thanh lớp Y để soi từng tầng và bật lớp mờ Y − 1 nhằm căn chỉnh vị trí đặt block dễ hơn.",
-    "Rê chuột lên ô bất kỳ để xem tọa độ so với tâm, kiểm tra tổng block cùng số stack 64, sau đó tải bản vẽ SVG, sao chép sơ đồ ASCII hoặc xuất bảng CSV theo lớp."
+    "Rê chuột lên ô bất kỳ để xem tọa độ so với tâm, kiểm tra tổng block cùng số stack 64, sau đó tải bản vẽ SVG, sao chép sơ đồ ASCII hoặc, ở chế độ Mái vòm và Hình cầu, xuất bảng CSV theo lớp."
   ],
   "example": "Hình tròn viền Mỏng đường kính 17 cần đúng 48 block (0 stack + 48), với một cạnh phẳng 5 block nằm chính giữa mỗi phía bắc, nam, đông, tây. Chuyển cùng đường kính 17 sang Đĩa đặc sẽ tốn 225 block (3 stack + 33), còn viền Dày cần 64 block (1 stack + 0). Khi dựng Mái vòm viền Mỏng đường kính 17, công trình gồm 9 lớp (từ đáy Y = 1 với 48 block đến chóp Y = 9 với 25 block), tổng cộng 369 block (5 stack + 49). Hình cầu rỗng hoàn chỉnh đường kính 17 có 17 lớp với 690 block (10 stack + 50), khớp đúng công thức 2 × 369 − 48.",
   "faqs": [

@@ -274,3 +274,31 @@ test('small results keep five significant digits instead of six decimals', () =>
   if (!res.ok) assert.fail(res.error);
   assert.equal(res.data.root1Text, '0.0000037');
 });
+
+test('whole numbers up to 2^53 print in full so the discriminant steps add up', () => {
+  // Δ = 9999999996 and b² = 1e10 used to print as 1e+10, so the step read "1e+10 - 4 = 1e+10".
+  const res = solveQuadratic(1, 100000, 1);
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(res.data.discriminant, 9999999996);
+  assert.equal(res.data.discriminantCalculation, '10000000000 - 4 = 9999999996');
+  assert.equal(res.data.vertexForm, '(x + 50000)² - 2499999999');
+  assert.equal(formatNumberPlain(1e9), '1000000000');
+  assert.equal(formatNumberPlain(-2499999999), '-2499999999');
+  // Above 2^53 a double is not guaranteed to be the exact integer, so exponent form stays.
+  assert.equal(formatNumberPlain(1e16), '1e+16');
+});
+
+test('large integer coefficients keep the exact discriminant above 2^53', () => {
+  // b² and 4ac round to the same double here, so a double-only discriminant reports one double root.
+  const res = solveQuadratic(1e9, 999999998, 249999999);
+  if (!res.ok) assert.fail(res.error);
+  const s = res.data;
+
+  assert.equal(s.kind, 'two-real');
+  assert.equal(s.discriminant, 4);
+  assert.equal(s.discriminantCalculation, '999999996000000004 - 999999996000000000 = 4');
+  const roots = s.realRoots ?? [];
+  assert.equal(roots.length, 2);
+  assert.ok(Math.abs(roots[0] + 0.499999998) < 1e-12);
+  assert.ok(Math.abs(roots[1] + 0.5) < 1e-12);
+});

@@ -115,6 +115,8 @@ export function parseCoefficient(raw: string): number | null {
 export function formatNumberPlain(value: number, maxDecimals = 6): string {
   const cleaned = cleanZero(value);
   if (!Number.isFinite(cleaned)) return '0';
+  // Whole numbers below 2^53 are exact, so print every digit; exponent form would round them.
+  if (Number.isSafeInteger(cleaned)) return String(cleaned);
   const abs = Math.abs(cleaned);
   if (abs === 0) return '0';
   if (abs >= 1e9 || abs < 1e-6) {
@@ -142,6 +144,23 @@ function formatAxisLabel(value: number): string {
 function wrapNegative(value: number): string {
   const formatted = formatNumberPlain(value);
   return value < 0 ? `(${formatted})` : formatted;
+}
+
+// With integer coefficients the discriminant is exact: b² and 4ac can pass 2^53 (MAX_COEFFICIENT is 1e9),
+// where doubles round away the difference. Example: a = 1e9, b = 999999998, c = 249999999 has Δ = 4.
+function exactIntegerDiscriminant(
+  a: number,
+  b: number,
+  c: number,
+): { bSquared: bigint; fourAC: bigint; disc: bigint } | null {
+  if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b) || !Number.isSafeInteger(c)) return null;
+  const bSquared = BigInt(b) * BigInt(b);
+  const fourAC = 4n * BigInt(a) * BigInt(c);
+  return { bSquared, fourAC, disc: bSquared - fourAC };
+}
+
+function wrapBigNegative(value: bigint): string {
+  return value < 0n ? `(${value})` : `${value}`;
 }
 
 function formatLinearShift(variable: string, value: number): string {
@@ -349,16 +368,19 @@ export function solveQuadratic(aRaw: number, bRaw: number, cRaw: number): SolveR
   }
 
   // Standard quadratic case (a !== 0)
+  const exact = exactIntegerDiscriminant(a, b, c);
   const bSquared = cleanZero(b * b);
   const fourAC = cleanZero(4 * a * c);
-  const rawDiscriminant = bSquared - fourAC;
+  const rawDiscriminant = exact ? Number(exact.disc) : bSquared - fourAC;
   const scale = Math.max(bSquared, Math.abs(fourAC));
   const discTolerance = 64 * Number.EPSILON * scale;
-  const isZeroDisc = Math.abs(rawDiscriminant) <= discTolerance;
+  const isZeroDisc = exact ? exact.disc === 0n : Math.abs(rawDiscriminant) <= discTolerance;
   const discriminant = isZeroDisc ? 0 : cleanZero(rawDiscriminant);
 
   const discSub = `${wrapNegative(b)}² - 4 × ${wrapNegative(a)} × ${wrapNegative(c)}`;
-  const discCalc = `${formatNumberPlain(bSquared)} - ${wrapNegative(fourAC)} = ${formatNumberPlain(discriminant)}`;
+  const discCalc = exact
+    ? `${exact.bSquared} - ${wrapBigNegative(exact.fourAC)} = ${exact.disc}`
+    : `${formatNumberPlain(bSquared)} - ${wrapNegative(fourAC)} = ${formatNumberPlain(discriminant)}`;
 
   const h = cleanZero(-b / (2 * a));
   const k = cleanZero(discriminant === 0 ? 0 : -discriminant / (4 * a));

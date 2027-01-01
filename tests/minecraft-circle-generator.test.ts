@@ -339,6 +339,25 @@ test('center footprint follows each axis, so a mixed-parity ellipse is not calle
   assert.equal(plan.value.slice.centerZ, 2.5);
 });
 
+test('CSV export uses the requested delimiter and stays comma-separated by default', () => {
+  const comma = generateShapePlan({ mode: 'dome', thickness: 'thin', width: 17, height: 17 });
+  if (!comma.ok) assert.fail(comma.error);
+  assert.equal(comma.value.csv.split('\n')[0], 'Y,Blocks,CumulativeBlocks,Stacks,Remainder,SpanX,SpanZ');
+
+  const semi = generateShapePlan({
+    mode: 'dome',
+    thickness: 'thin',
+    width: 17,
+    height: 17,
+    csvDelimiter: ';',
+  });
+  if (!semi.ok) assert.fail(semi.error);
+  const lines = semi.value.csv.split('\n');
+  assert.equal(lines[0], 'Y;Blocks;CumulativeBlocks;Stacks;Remainder;SpanX;SpanZ');
+  assert.equal(lines[1], '1;48;48;0;48;17;17');
+  assert.equal(lines.length, 1 + 9);
+});
+
 test('worked example: diameter 17 circle has a centered 5-block flat edge on every side', () => {
   const plan = generateShapePlan({ mode: 'circle', thickness: 'thin', width: 17, height: 17 });
   if (!plan.ok) assert.fail(plan.error);

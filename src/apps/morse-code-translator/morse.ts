@@ -475,7 +475,7 @@ export function buildTimingSchedule(
   }
 
   const { params } = paramResult;
-  const playable = tokens.filter((t) => t.code.length > 0 && /^[.-]+$/.test(t.code));
+  const playable = tokens.filter((t) => !t.unknown && t.code.length > 0 && /^[.-]+$/.test(t.code));
   const events: TimingEvent[] = [];
   let cursorMs = 0;
   let ditCount = 0;
