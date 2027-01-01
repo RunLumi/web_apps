@@ -1,0 +1,41 @@
+{
+  "name": "Usuwanie znaków diakrytycznych",
+  "title": "Usuń polskie znaki, akcenty i zamień tekst na ASCII",
+  "summary": "Usuwaj znaki diakrytyczne z tekstu wietnamskiego, europejskiego, cyrylicy i greki lub twórz czyste slugi URL.",
+  "description": "Usuń diakrytykę Unicode, zamień đ i ł, rozwiń ligatury ß i æ lub zamień cyrylicę i grekę na czysty kod ASCII lub slug URL.",
+  "keywords": "usuń polskie znaki usuń akcenty znaki diakrytyczne ascii url slug unicode",
+  "steps": [
+    "Wklej lub wpisz wielojęzyczny tekst o długości do 500 000 znaków.",
+    "Wybierz tryb (Zwykły, romanizacja ASCII lub slug URL) oraz ustaw ligatury, małe litery i spacje.",
+    "Skopiuj oczyszczony tekst lub pobierz go jako zwykły plik tekstowy."
+  ],
+  "example": "Wpisanie \"Đà Nẵng & Straße\" (16 znaków) w trybie zwykłym z rozwinięciem ligatur daje \"Da Nang & Strasse\" (4 zmienione znaki, 17 łącznie), a w trybie slugu URL daje \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Dlaczego zwykła normalizacja Unicode NFD nie usuwa đ, ł ani ø?",
+      "a": "Unicode NFD oddziela jedynie łączące znaki akcentów od liter bazowych. Przekreślone litery takie jak wietnamskie đ, polskie ł i nordyckie ø to osobne punkty kodowe, dlatego narzędzie mapuje je jawnie na d, l oraz o."
+    },
+    {
+      "q": "Czym różnią się tryby Zwykły, ASCII i slug URL?",
+      "a": "Tryb zwykły usuwa akcenty, zachowując interpunkcję, symbole i inne alfabety. ASCII dodatkowo zamienia cyrylicę i grekę na litery łacińskie. Tryb slugu URL zamienia każdą linię na małe litery połączone myślnikami."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Tekst do oczyszczenia",
+    "clear": "Wyczyść",
+    "loadExample": "Wczytaj przykład",
+    "placeholder": "Wklej wielojęzyczny tekst tutaj…",
+    "modeLabel": "Tryb wyjściowy",
+    "modePlain": "Usuń diakrytykę (zachowaj symbole)",
+    "modeAscii": "Romanizacja ASCII (łaciński + cyrylica/greka)",
+    "modeSlug": "Slug URL (małe litery z myślnikami)",
+    "expandLigatures": "Rozwiń ligatury (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Zamień na małe litery",
+    "collapseSpaces": "Usuń podwójne spacje",
+    "outputHeading": "Oczyszczony tekst",
+    "changedChars": "zmienionych",
+    "characters": "znaków",
+    "emptyPrompt": "Wklej tekst, aby usunąć znaki diakrytyczne.",
+    "errorLimit": "Tekst jest za długi (maksymalnie 500 000 znaków)."
+  }
+}

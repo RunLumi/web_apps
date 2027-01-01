@@ -1,0 +1,41 @@
+{
+  "name": "Odstraňovač diakritiky",
+  "title": "Odstráňte diakritiku a preveďte text do ASCII",
+  "summary": "Odstráňte diakritiku z vietnamského, európskeho, azbukového a gréckeho textu alebo vytvorte čisté URL slugy.",
+  "description": "Odstráňte Unicode diakritiku, preveďte đ a ł, rozbaľte ligatúry ß a æ alebo prepíšte cyriliku a gréčtinu do ASCII či slugu.",
+  "keywords": "odstrániť diakritiku bez mäkčeňov a dĺžňov prevod do ascii url slug unicode",
+  "steps": [
+    "Vložte alebo napíšte viacjazyčný text do 500 000 znakov.",
+    "Vyberte režim (Čistý, ASCII prepis alebo URL slug) a prepnite ligatúry, malé písmená alebo medzery.",
+    "Skopírujte vyčistený výstup alebo ho stiahnite ako čistý textový súbor."
+  ],
+  "example": "Zadanie \"Đà Nẵng & Straße\" (16 znakov) v čistom režime s rozbalenými ligatúrami vytvorí \"Da Nang & Strasse\" (4 zmenené znaky, 17 spolu) a v režime URL slugu vráti \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Prečo bežné Unicode NFD neodstráni đ, ł alebo ø?",
+      "a": "Unicode NFD oddeľuje iba kombinačné znaky od základných písmen. Prečiarknuté písmená ako vietnamské đ, poľské ł a severské ø sú samostatné znaky, preto ich nástroj výslovne prevádza na d, l a o."
+    },
+    {
+      "q": "Aký je rozdiel medzi režimami Čistý, ASCII a URL slug?",
+      "a": "Čistý režim odstráni diakritiku a zachová interpunkciu, symboly aj nelatinkové písma. ASCII navyše prepíše cyriliku a gréčtinu. URL slug zmení každý riadok na malé písmená spojené pomlčkami."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Text na vyčistenie",
+    "clear": "Vymazať",
+    "loadExample": "Načítať príklad",
+    "placeholder": "Vložte viacjazyčný text sem…",
+    "modeLabel": "Režim výstupu",
+    "modePlain": "Odstrániť diakritiku (zachovať symboly)",
+    "modeAscii": "ASCII prepis (latinka + cyrilika/gréčtina)",
+    "modeSlug": "URL slug (malé písmená s pomlčkami)",
+    "expandLigatures": "Rozbaliť ligatúry (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Previesť na malé písmená",
+    "collapseSpaces": "Zlúčiť nadbytočné medzery",
+    "outputHeading": "Vyčistený text",
+    "changedChars": "zmenené",
+    "characters": "znakov",
+    "emptyPrompt": "Vložte text na odstránenie diakritiky.",
+    "errorLimit": "Text je príliš dlhý (maximum je 500 000 znakov)."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Diakritikkfjerner",
+  "title": "Fjern aksenter og diakritikk, gjør om til ASCII",
+  "summary": "Fjern aksenter fra vietnamesisk, europeisk, kyrillisk og gresk tekst eller lag rene URL-slugs.",
+  "description": "Fjern Unicode-diakritikk, konverter đ og ł, utvid ligaturer som ß og æ, eller romaniser kyrillisk og gresk til ASCII eller slug.",
+  "keywords": "fjern aksenter diakritikk unicode normalisering ascii url slug vietnamesisk",
+  "steps": [
+    "Lim inn eller skriv flerspråklig tekst opptil 500 000 tegn.",
+    "Velg modus (Ren tekst, ASCII-romanisering eller URL-slug) og slå på ligaturer, små bokstaver eller mellomrom.",
+    "Kopier det rensede resultatet eller last det ned som en ren tekstfil."
+  ],
+  "example": "Skriver du inn \"Đà Nẵng & Straße\" (16 tegn) i modusen Ren tekst med ligaturer utvidet, blir resultatet \"Da Nang & Strasse\" (4 endrede tegn, 17 totalt), og i modusen URL-slug blir det \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Hvorfor fjerner ikke vanlig Unicode NFD đ, ł eller ø?",
+      "a": "Unicode NFD skiller bare kombinerte aksenttegn fra grunnbokstaver. Gjennomstrekede bokstaver som vietnamesisk đ, polsk ł og nordisk ø er egne kodepunkter, så verktøyet gjør dem eksplisitt om til d, l og o."
+    },
+    {
+      "q": "Hva er forskjellen mellom Ren tekst, ASCII og URL-slug?",
+      "a": "Ren tekst fjerner aksenter og beholder tegnsetting, symboler og ikke-latinske alfabeter. ASCII romaniserer også kyrilliske og greske bokstaver og fjerner resten. URL-slug gjør hver linje om til små bokstaver adskilt med bindestrek."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Tekst som skal renses",
+    "clear": "Tøm",
+    "loadExample": "Last inn eksempel",
+    "placeholder": "Lim inn flerspråklig tekst her…",
+    "modeLabel": "Utdatamodus",
+    "modePlain": "Fjern diakritikk (behold symboler)",
+    "modeAscii": "ASCII-romanisering (latin + kyrillisk/gresk)",
+    "modeSlug": "URL-slug (små bokstaver med bindestrek)",
+    "expandLigatures": "Utvid ligaturer (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Gjør om til små bokstaver",
+    "collapseSpaces": "Slå sammen ekstra mellomrom",
+    "outputHeading": "Renset tekst",
+    "changedChars": "endret",
+    "characters": "tegn",
+    "emptyPrompt": "Lim inn tekst for å fjerne diakritiske tegn.",
+    "errorLimit": "Teksten er for lang (maks 500 000 tegn)."
+  }
+}

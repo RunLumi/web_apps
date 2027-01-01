@@ -1,0 +1,41 @@
+{
+  "name": "Diakritikfjerner",
+  "title": "Fjern accenter og diakritik, konvertér til ASCII",
+  "summary": "Fjern accenter fra vietnamesisk, europæisk, kyrillisk og græsk tekst eller opret rene URL-slugs.",
+  "description": "Fjern Unicode-diakritik, fold særlige bogstaver som đ og ł, udvid ß og æ, eller omskriv kyrillisk og græsk til ASCII eller slug.",
+  "keywords": "fjern accenter diakritik unicode normalisering ascii url slug vietnamesisk",
+  "steps": [
+    "Indsæt eller skriv flersproget tekst på op til 500.000 tegn.",
+    "Vælg tilstand (Ren tekst, ASCII-romanisering eller URL-slug) og skift ligaturer, små bogstaver eller mellemrum.",
+    "Kopiér den rensede tekst eller download den som en ren tekstfil."
+  ],
+  "example": "Indtaster du \"Đà Nẵng & Straße\" (16 tegn) i tilstanden Ren tekst med udvidede ligaturer, får du \"Da Nang & Strasse\" (4 ændrede tegn, 17 i alt), og i tilstanden URL-slug får du \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Hvorfor fjerner standard Unicode NFD ikke đ, ł eller ø?",
+      "a": "Unicode NFD adskiller kun kombinerende accenttegn fra grundbogstaver. Gennemstregede bogstaver som vietnamesisk đ, polsk ł og nordisk ø er selvstændige kodepunkter, så værktøjet konverterer dem direkte til d, l og o."
+    },
+    {
+      "q": "Hvad er forskellen på Ren tekst, ASCII og URL-slug?",
+      "a": "Ren tekst fjerner accenter og bevarer tegnsætning, symboler og ikke-latinske skrifttyper. ASCII romaniserer også kyrillisk og græsk og fjerner øvrige tegn. URL-slug laver hver linje til små bogstaver med bindestreger."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Tekst til rensning",
+    "clear": "Ryd",
+    "loadExample": "Indlæs eksempel",
+    "placeholder": "Indsæt flersproget tekst her…",
+    "modeLabel": "Outputtilstand",
+    "modePlain": "Fjern diakritik (bevar symboler)",
+    "modeAscii": "ASCII-romanisering (latin + kyrillisk/græsk)",
+    "modeSlug": "URL-slug (små bogstaver med bindestreg)",
+    "expandLigatures": "Udvid ligaturer (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Konvertér til små bogstaver",
+    "collapseSpaces": "Saml ekstra mellemrum",
+    "outputHeading": "Renset tekst",
+    "changedChars": "ændret",
+    "characters": "tegn",
+    "emptyPrompt": "Indsæt tekst for at fjerne diakritiske tegn.",
+    "errorLimit": "Teksten er for lang (maks. 500.000 tegn)."
+  }
+}
