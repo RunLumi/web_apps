@@ -1,0 +1,52 @@
+{
+  "name": "Aruncare zaruri RPG poliedrice",
+  "title": "Simulator zaruri RPG (d4–d100, modificatori și istoric)",
+  "summary": "Aruncă zaruri d4–d100 cu reguli kh/kl, modificatori, statistici și istoric.",
+  "description": "Aruncă zaruri RPG de la d4 la d100 sau expresii ca 4d6kh3 și 2d20kh1+5. Vezi fiecare zar, minimul, maximul, media exactă și istoricul recent.",
+  "keywords": "zaruri rpg dnd simulator d4 d6 d8 d10 d12 d20 d100 avantaj 4d6kh3 aleator",
+  "steps": [
+    "Apasă pe un zar rapid (d4–d100) pentru o aruncare instantanee sau alege un preset precum 4d6kh3 ori 2d20kh1.",
+    "Scrie o expresie personalizată cu modificatori sau reguli kh/kl (ex. 2d20kh1+5 sau 1d20+1d4-2) și apasă Aruncă zarurile.",
+    "Verifică totalul, zarurile păstrate și eliminate, minimul/maximul/media, copiază rezumatul sau consultă ultimele 20 de aruncări."
+  ],
+  "example": "O aruncare 4d6kh3 poate da [6, 4, 2, 5]: cel mai mic zar (2) se elimină, rezultând 6 + 5 + 4 = 15 (min 3, max 18, medie exactă 12.245). 2d20kh1+5 cu [14, 7] păstrează 14 și adaugă 5 = 19 (min 6, max 25, medie 18.825).",
+  "faqs": [
+    {
+      "q": "Cum garantează instrumentul aruncări corecte și nepărtinitoare?",
+      "a": "Toate aruncările folosesc API-ul criptografic sigur Web Crypto (crypto.getRandomValues) din browser cu eșantionare prin respingere, deci fiecare față de la 1 la N are aceeași probabilitate fără eroare modulo sau server."
+    },
+    {
+      "q": "Ce sintaxă de expresii este acceptată?",
+      "a": "Combină până la 20 de termeni cu + sau −: zaruri standard (2d6, d100), păstrează cele mai mari (kh: 4d6kh3, 2d20kh1), păstrează cele mai mici (kl: 2d20kl1) și modificatori (+5, -2). Limite: 1–100 zaruri/termen și 2–10.000 fețe."
+    },
+    {
+      "q": "Este salvat sau trimis istoricul aruncărilor mele?",
+      "a": "Nu. Până la 20 de aruncări recente rămân doar în memoria acestei file și dispar la reîncărcare sau ștergere. Rezultatele nu sunt stocate în browser și nu se trimit pe rețea."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Aruncare rapidă",
+    "expressionLabel": "Expresie zaruri",
+    "expressionPlaceholder": "ex. 2d20kh1+5",
+    "expressionHint": "Suportă NdS, kh/kl (păstrează cele mai mari/mici) și modificatori +/-.",
+    "presetsLabel": "Preseturi",
+    "rollButton": "Aruncă zarurile",
+    "clearHistoryButton": "Șterge istoricul",
+    "resultHeading": "Rezultatul aruncării",
+    "totalLabel": "Total",
+    "breakdownLabel": "Detalii zaruri",
+    "keptDie": "păstrat",
+    "droppedDie": "eliminat",
+    "minLabel": "Min",
+    "maxLabel": "Max",
+    "avgLabel": "Medie",
+    "historyHeading": "Istoric aruncări",
+    "historyExpression": "Expresie",
+    "historyBreakdown": "Zaruri",
+    "historyTotal": "Total",
+    "historyEmpty": "Nicio aruncare încă. Apasă Aruncă zarurile sau un zar rapid pentru a începe.",
+    "errorInvalid": "Introdu o notație validă (1–100 zaruri/termen, 2–10.000 fețe, max. 20 termeni, kh/kl în limita zarurilor).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, max {max}, medie {avg}",
+    "readyToRoll": "Apasă Aruncă zarurile pentru a vedea valorile individuale."
+  }
+}

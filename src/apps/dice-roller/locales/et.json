@@ -1,0 +1,52 @@
+{
+  "name": "RPG mitmetahulised täringud",
+  "title": "RPG täringuveeretaja (d4–d100, modifikaatorid & ajalugu)",
+  "summary": "Veereta täringuid d4–d100 kh/kl reeglite, modifikaatorite ja ajalooga.",
+  "description": "Veereta RPG täringuid d4 kuni d100 või avaldisi nagu 4d6kh3 ja 2d20kh1+5. Näe iga täringut, miinimumi, maksimumi, keskmist ja ajalugu.",
+  "keywords": "täringuveeretaja rpg dnd d4 d6 d8 d10 d12 d20 d100 4d6kh3 juhuslik",
+  "steps": [
+    "Kiirveeretuseks klõpsa kiirtäringul (d4–d100) või vali eelseade nagu 4d6kh3 või 2d20kh1.",
+    "Sisesta oma avaldis modifikaatorite või kh/kl reeglitega (nt 2d20kh1+5) ja vajuta Veereta täringuid.",
+    "Vaata summat, alles jäetud ja eemaldatud täringuid, min/max/keskmist, kopeeri kokkuvõte või sirvi kuni 20 viimast viset."
+  ],
+  "example": "4d6kh3 võib anda [6, 4, 2, 5]: madalaim (2) jäetakse välja ja alles jääb 6 + 5 + 4 = 15 (min 3, max 18, keskmine 12.245). 2d20kh1+5 väärtustega [14, 7] jätab 14 ja liidab 5 = 19 (min 6, max 25, keskmine 18.825).",
+  "faqs": [
+    {
+      "q": "Kuidas tagab tööriist ausad ja kallutamata visked?",
+      "a": "Kõik visked kasutavad brauseri krüptograafiliselt turvalist Web Crypto API-t (crypto.getRandomValues) tagasilükkamissamplimisega, nii et igal küljel 1 kuni N on täpselt sama tõenäosus ilma modulo nihke või serverita."
+    },
+    {
+      "q": "Milline täringute süntaks on toetatud?",
+      "a": "Ühenda kuni 20 liiget + või − abil: tavalised täringud (2d6, d100), hoia kõrgeimad (kh: 4d6kh3), hoia madalaimad (kl: 2d20kl1) ja modifikaatorid (+5, -2). Piirid: 1–100 täringut/liige ja 2–10 000 tahku."
+    },
+    {
+      "q": "Kas mu visete ajalugu salvestatakse või saadetakse kuhugi?",
+      "a": "Ei. Kuni 20 viimast viset hoitakse ainult selle vahekaardi mälus ja need kaovad lehe värskendamisel või tühjendamisel. Neid ei salvestata brauseri mällu ega saadeta võrku."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Kiirvise",
+    "expressionLabel": "Täringuavaldis",
+    "expressionPlaceholder": "nt 2d20kh1+5",
+    "expressionHint": "Toetab NdS, kh/kl (hoia kõrgeimad/madalaimad) ja +/- modifikaatoreid.",
+    "presetsLabel": "Eelseaded",
+    "rollButton": "Veereta täringuid",
+    "clearHistoryButton": "Tühjenda ajalugu",
+    "resultHeading": "Viske tulemus",
+    "totalLabel": "Kokku",
+    "breakdownLabel": "Täringute jaotus",
+    "keptDie": "alles jäetud",
+    "droppedDie": "eemaldatud",
+    "minLabel": "Min",
+    "maxLabel": "Max",
+    "avgLabel": "Keskm.",
+    "historyHeading": "Visete ajalugu",
+    "historyExpression": "Avaldis",
+    "historyBreakdown": "Visked",
+    "historyTotal": "Kokku",
+    "historyEmpty": "Viskeid veel pole. Alustamiseks vajuta Veereta täringuid või vali kiirtäring.",
+    "errorInvalid": "Sisesta kehtiv avaldis (1–100 täringut/liige, 2–10 000 tahku, kuni 20 liiget).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, max {max}, keskm. {avg}",
+    "readyToRoll": "Üksikute väärtuste nägemiseks vajuta Veereta täringuid."
+  }
+}
