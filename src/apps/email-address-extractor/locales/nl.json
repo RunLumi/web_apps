@@ -1,0 +1,75 @@
+{
+  "name": "E-mailadres-extractor",
+  "title": "E-mailadressen extraheren uit tekst, HTML, CSV, logs of headers",
+  "summary": "Extraheer e-mailadressen, decodeer versluierde notaties, verwijder duplicaten, filter op domein of rol en exporteer schone lijsten als TXT, CSV of JSON.",
+  "description": "Haal geldige e-mailadressen rechtstreeks in je browser uit platte tekst, e-mailheaders, HTML, CSV, JSON of logbestanden. Decodeer [at]/[dot], verwijder duplicaten, filter rol- en wegwerpadressen, bekijk domeinstatistieken en exporteer als Outlook-puntkommalijst, JSON of CSV.",
+  "keywords": "email adressen extraheren email extractor tekst duplicaten verwijderen versluierde email decoderen csv json export",
+  "steps": [
+    "Plak platte tekst, e-mailheaders, HTML, CSV, JSON of serverlogs in het invoervak of upload een lokaal .txt-, .csv-, .log- of .html-bestand.",
+    "Stel de opschoonopties in: duplicaten verwijderen, kleine letters, [at]/[dot]-decodering, rol- of wegwerpfilters, domeinen in-/uitsluiten en sortering.",
+    "Kies een uitvoerformaat (één per regel, komma, puntkomma voor Outlook, JSON-array of CSV), bekijk het domeinoverzicht en kopieer of download de lijst."
+  ],
+  "example": "Met het ingebouwde voorbeeld van 7 regels (headers, mailto:-links, gemengde hoofdletters, duplicaten, rol-adressen en info [at] example [dot] org) haalt de standaardinstelling 7 unieke e-mailadressen uit 10 treffers en verwijdert 3 duplicaten over 4 domeinen (example.com: 2 uniek / 4 treffers, acme.org: 2 / 3, devteam.io: 2 / 2, example.org: 1 / 1). Met het rolfilter actief blijven er 4 unieke contacten over (6 treffers, 2 duplicaten verwijderd, 3 domeinen).",
+  "faqs": [
+    {
+      "q": "Welke versluierde e-mailformaten kan de extractor decoderen?",
+      "a": "Met decodering ingeschakeld herkent de parser tokens tussen vierkante haken, ronde haken of accolades zoals [at], (at), {at} en [dot], (dot), {dot}, plus @-tekens met spaties (zoals info [at] example [dot] org of team(at)mail.example(dot)org). Losse woorden zonder haakjes worden genegeerd om valse treffers te voorkomen."
+    },
+    {
+      "q": "Hoe werken de filters voor rol- en wegwerpadressen?",
+      "a": "Roldetectie markeert gedeelde mailboxen zoals noreply, no-reply, admin, support, info, postmaster, mailer-daemon en sales (inclusief plus-varianten zoals support+billing@). Wegwerpdetectie herkent bekende tijdelijke domeinen zoals mailinator.com en yopmail.com en hun subdomeinen. Beide worden gelabeld in CSV en zijn met één klik uit te sluiten."
+    },
+    {
+      "q": "Worden geëxtraheerde e-mailadressen geüpload of opgeslagen?",
+      "a": "Nee. Het parseren, bestandslezen, ontdubbelen, filteren en exporteren gebeurt lokaal in dit browsertabblad, zonder dat je contactlijsten worden verzonden of opgeslagen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Invoertekst",
+    "uploadFile": "Bestand uploaden",
+    "clear": "Wissen",
+    "loadSample": "Voorbeeld laden",
+    "placeholder": "Plak platte tekst, headers, HTML, CSV, JSON of logs met e-mailadressen…",
+    "fileErrorType": "Niet-ondersteund bestandstype. Upload een .txt-, .csv-, .log-, .html-, .htm-, .eml- of .json-bestand.",
+    "fileErrorSize": "Het bestand overschrijdt de limiet van 2 MB. Maak het kleiner en probeer het opnieuw.",
+    "fileErrorRead": "Kan het geselecteerde bestand niet lezen. Plak de inhoud in plaats daarvan.",
+    "optionsHeading": "Extractie- & opschoonopties",
+    "sortLabel": "Sorteervolgorde",
+    "sortOriginal": "Gevonden volgorde",
+    "sortAlpha": "Alfabetisch (A → Z)",
+    "sortDomain": "Op domein, daarna lokaal deel",
+    "dedupe": "Dubbele e-mailadressen verwijderen",
+    "lowercase": "Normaliseren naar kleine letters",
+    "caseSensitiveLocal": "Hoofdlettergevoelig lokaal deel (vóór @)",
+    "decodeObfuscated": "Versluierde [at] / (at) en [dot] / (dot) decoderen",
+    "excludeRole": "Rol-adressen uitsluiten (noreply, admin, info…)",
+    "excludeDisposable": "Wegwerp- / tijdelijke e-maildomeinen uitsluiten",
+    "includeDomainsLabel": "Alleen deze domeinen opnemen",
+    "includeDomainsPlaceholder": "bijv. example.com, acme.org",
+    "excludeDomainsLabel": "Domeinen uitsluiten",
+    "excludeDomainsPlaceholder": "bijv. spam.test, mailinator.com",
+    "privacyNote": "Lokaal in je browser: geplakte tekst en geüploade bestanden worden niet verzonden of opgeslagen.",
+    "outputHeading": "Geëxtraheerde e-mails",
+    "outputFormatLabel": "Uitvoerformaat",
+    "formatLines": "Eén per regel",
+    "formatComma": "Komma (, )",
+    "formatSemicolon": "Puntkomma (; )",
+    "formatJson": "JSON-array",
+    "formatCsv": "CSV",
+    "statUnique": "unieke e-mails",
+    "statTotal": "totaal gevonden",
+    "statDuplicates": "duplicaten verwijderd",
+    "statDomains": "unieke domeinen",
+    "statExcluded": "gefilterd door actieve regels",
+    "emptyPrompt": "Plak tekst met e-mailadressen, upload een bestand of laad het voorbeeld om te beginnen.",
+    "noEmailsFound": "Geen overeenkomende e-mailadressen gevonden met de huidige filters.",
+    "errorLimit": "De invoer overschrijdt de limiet van 500.000 tekens. Kort de tekst in en probeer opnieuw.",
+    "typeStandard": "Standaard",
+    "typeRole": "Rol",
+    "typeDisposable": "Wegwerp",
+    "domainTableHeading": "Domeinoverzicht",
+    "colDomain": "Domein",
+    "colUniqueEmails": "Unieke e-mails",
+    "colOccurrences": "Aantal"
+  }
+}

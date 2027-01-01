@@ -1,0 +1,75 @@
+{
+  "name": "Extractor de direcciones de correo",
+  "title": "Extractor de emails desde texto, HTML, CSV, logs y cabeceras",
+  "summary": "Extrae, descodifica correos ofuscados, quita duplicados, filtra dominios o cuentas genéricas y exporta listas en TXT, CSV o JSON en tu navegador.",
+  "description": "Obtén direcciones de correo válidas a partir de texto sin formato, cabeceras, HTML, CSV, JSON o logs directamente en el navegador. Descodifica [at]/[dot], elimina duplicados, excluye cuentas de rol o temporales, consulta estadísticas por dominio y exporta con punto y coma para Outlook, JSON o CSV.",
+  "keywords": "extractor de direcciones de correo sacar emails de texto depurar lista de correos quitar duplicados correos ofuscados exportar csv json",
+  "steps": [
+    "Pega texto plano, cabeceras de correo, HTML, CSV, JSON o registros del servidor en el área de texto, o carga un fichero local .txt, .csv, .log o .html.",
+    "Ajusta las opciones de depuración: eliminar duplicados, pasar a minúsculas, descodificar [at]/[dot], filtrar cuentas de rol o temporales, incluir o excluir dominios y ordenar.",
+    "Elige el formato de salida (uno por línea, coma, punto y coma para Outlook, matriz JSON o CSV), revisa el desglose por dominio y copia o descarga la lista."
+  ],
+  "example": "Con la muestra integrada de 7 líneas (cabeceras, enlaces mailto:, mayúsculas variadas, duplicados, cuentas de rol e info [at] example [dot] org), los valores por defecto extraen 7 correos únicos de 10 apariciones, eliminando 3 duplicados en 4 dominios (example.com: 2 únicos / 4 apariciones, acme.org: 2 / 3, devteam.io: 2 / 2, example.org: 1 / 1). Si activas Excluir cuentas de rol, quedan 4 contactos únicos (6 apariciones, 2 duplicados eliminados y 3 dominios).",
+  "faqs": [
+    {
+      "q": "¿Qué patrones ofuscados reconoce la herramienta?",
+      "a": "Con la descodificación activada detecta tokens entre corchetes, paréntesis o llaves como [at], (at), {at} y [dot], (dot), {dot}, así como arrobas con espacios (por ejemplo info [at] example [dot] org o team(at)mail.example(dot)org). Las palabras sueltas sin delimitadores se ignoran para evitar falsos positivos."
+    },
+    {
+      "q": "¿Cómo actúan los filtros de rol y dominios temporales?",
+      "a": "El filtro de rol marca buzones compartidos como noreply, no-reply, admin, support, info, postmaster, mailer-daemon y sales (incluidas variantes con + como support+billing@). El filtro temporal detecta dominios desechables conocidos como mailinator.com y yopmail.com, junto con sus subdominios. Ambos se etiquetan en el CSV y se excluyen con una casilla."
+    },
+    {
+      "q": "¿Se suben o almacenan mis direcciones en algún servidor?",
+      "a": "No. El análisis, la lectura de ficheros, la eliminación de duplicados, el filtrado y la exportación ocurren localmente en esta pestaña del navegador, sin subir ni almacenar tus listas."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto de entrada",
+    "uploadFile": "Subir fichero",
+    "clear": "Borrar",
+    "loadSample": "Cargar muestra",
+    "placeholder": "Pega texto plano, cabeceras, HTML, CSV, JSON o logs con direcciones de correo…",
+    "fileErrorType": "Formato no admitido. Sube un fichero .txt, .csv, .log, .html, .htm, .eml o .json.",
+    "fileErrorSize": "El fichero supera el límite de 2 MB. Recórtalo y vuelve a intentarlo.",
+    "fileErrorRead": "No se ha podido leer el fichero seleccionado. Prueba a pegar su contenido.",
+    "optionsHeading": "Opciones de extracción y depuración",
+    "sortLabel": "Ordenación",
+    "sortOriginal": "Orden de aparición",
+    "sortAlpha": "Alfabético (A → Z)",
+    "sortDomain": "Por dominio y parte local",
+    "dedupe": "Eliminar correos duplicados",
+    "lowercase": "Normalizar a minúsculas",
+    "caseSensitiveLocal": "Distinguir mayúsculas en la parte local (antes de @)",
+    "decodeObfuscated": "Descodificar [at] / (at) y [dot] / (dot) ofuscados",
+    "excludeRole": "Excluir cuentas de rol (noreply, admin, info…)",
+    "excludeDisposable": "Excluir dominios desechables o temporales",
+    "includeDomainsLabel": "Incluir únicamente estos dominios",
+    "includeDomainsPlaceholder": "p. ej., example.com, acme.org",
+    "excludeDomainsLabel": "Excluir dominios",
+    "excludeDomainsPlaceholder": "p. ej., spam.test, mailinator.com",
+    "privacyNote": "Procesamiento local en el navegador: el texto pegado y los ficheros subidos no se envían ni se guardan.",
+    "outputHeading": "Correos extraídos",
+    "outputFormatLabel": "Formato de salida",
+    "formatLines": "Uno por línea",
+    "formatComma": "Coma (, )",
+    "formatSemicolon": "Punto y coma (; )",
+    "formatJson": "Matriz JSON",
+    "formatCsv": "CSV",
+    "statUnique": "correos únicos",
+    "statTotal": "total encontrado",
+    "statDuplicates": "duplicados eliminados",
+    "statDomains": "dominios únicos",
+    "statExcluded": "filtrados por las reglas activas",
+    "emptyPrompt": "Pega texto con direcciones de correo, sube un fichero o carga la muestra para comenzar.",
+    "noEmailsFound": "No se han encontrado correos que cumplan los filtros actuales.",
+    "errorLimit": "La entrada supera el límite de 500.000 caracteres. Acorta el texto e inténtalo de nuevo.",
+    "typeStandard": "Estándar",
+    "typeRole": "Rol",
+    "typeDisposable": "Temporal",
+    "domainTableHeading": "Desglose por dominio",
+    "colDomain": "Dominio",
+    "colUniqueEmails": "Correos únicos",
+    "colOccurrences": "Apariciones"
+  }
+}

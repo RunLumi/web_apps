@@ -1,0 +1,75 @@
+{
+  "name": "E-Mail-Adressen-Extraktor",
+  "title": "E-Mail-Adressen aus Text, HTML, CSV, Logs und Headern extrahieren",
+  "summary": "E-Mail-Adressen direkt im Browser extrahieren, verschleierte Muster dekodieren, Duplikate entfernen, nach Domain oder Rolle filtern und als TXT, CSV oder JSON exportieren.",
+  "description": "Ziehe gültige E-Mail-Adressen direkt im Browser aus Rohtext, E-Mail-Headern, HTML, CSV, JSON oder Logdateien. Dekodiere [at]/[dot], entferne Duplikate, filtere Rollen- und Wegwerfadressen, prüfe Domain-Statistiken und exportiere als Outlook-kompatible Semikolon-Liste, JSON oder CSV.",
+  "keywords": "e-mail adressen extrahieren email extractor text duplikate entfernen verschleierte mail dekodieren csv json export",
+  "steps": [
+    "Füge Rohtext, E-Mail-Header, HTML, CSV, JSON oder Server-Logs in das Eingabefeld ein oder lade eine lokale .txt-, .csv-, .log- oder .html-Datei hoch.",
+    "Wähle die Bereinigungsoptionen: Duplikate entfernen, Kleinschreibung, [at]/[dot]-Dekodierung, Rollen- oder Wegwerf-Filter, Domain-Ein-/Ausschluss und Sortierung.",
+    "Lege das Ausgabeformat fest (eine pro Zeile, Komma, Semikolon für Outlook, JSON-Array oder CSV), prüfe die Domain-Auswertung und kopiere oder lade die saubere Liste herunter."
+  ],
+  "example": "Mit dem integrierten 7-Zeilen-Beispiel (Header, mailto:-Links, gemischte Groß-/Kleinschreibung, Duplikate, Rollenadressen und info [at] example [dot] org) extrahiert die Standardeinstellung 7 eindeutige Adressen aus 10 Treffern und entfernt 3 Duplikate über 4 Domains (example.com: 2 eindeutig / 4 Treffer, acme.org: 2 / 3, devteam.io: 2 / 2, example.org: 1 / 1). Mit aktivem Rollen-Filter bleiben 4 eindeutige Kontakte (6 Treffer, 2 Duplikate entfernt, 3 Domains).",
+  "faqs": [
+    {
+      "q": "Welche verschleierten E-Mail-Formate werden erkannt?",
+      "a": "Bei aktivierter Dekodierung erkennt der Parser geklammerte und geschweifte Platzhalter wie [at], (at), {at} sowie [dot], (dot), {dot} und @-Zeichen mit Leerzeichen (etwa info [at] example [dot] org oder team(at)mail.example(dot)org). Normale Wörter ohne Klammern werden ignoriert, um Fehlalarme zu vermeiden."
+    },
+    {
+      "q": "Wie funktionieren die Filter für Rollen- und Wegwerfadressen?",
+      "a": "Die Rollenerkennung markiert gemeinsame Postfächer wie noreply, no-reply, admin, support, info, postmaster, mailer-daemon und sales (inklusive Plus-Adressierung wie support+billing@). Der Wegwerf-Filter erkennt bekannte Einmal-Domains wie mailinator.com und yopmail.com samt Subdomains. Beide Typen werden im CSV markiert und lassen sich per Klick ausschließen."
+    },
+    {
+      "q": "Werden extrahierte E-Mail-Adressen hochgeladen oder gespeichert?",
+      "a": "Nein. Auswertung, Dateieinlesen, Duplikatbereinigung, Filterung und Export laufen lokal in diesem Browser-Tab, ohne dass deine Kontaktlisten hochgeladen oder gespeichert werden."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Eingabetext",
+    "uploadFile": "Datei hochladen",
+    "clear": "Leeren",
+    "loadSample": "Beispiel laden",
+    "placeholder": "Rohtext, E-Mail-Header, HTML, CSV, JSON oder Logs mit E-Mail-Adressen einfügen…",
+    "fileErrorType": "Nicht unterstützter Dateityp. Lade eine .txt-, .csv-, .log-, .html-, .htm-, .eml- oder .json-Datei hoch.",
+    "fileErrorSize": "Die Datei überschreitet das Limit von 2 MB. Kürze die Datei und versuche es erneut.",
+    "fileErrorRead": "Die ausgewählte Datei konnte nicht gelesen werden. Füge den Inhalt stattdessen direkt ein.",
+    "optionsHeading": "Extraktions- & Bereinigungsoptionen",
+    "sortLabel": "Sortierung",
+    "sortOriginal": "Reihenfolge des Funds",
+    "sortAlpha": "Alphabetisch (A → Z)",
+    "sortDomain": "Nach Domain, dann lokalem Teil",
+    "dedupe": "Doppelte E-Mail-Adressen entfernen",
+    "lowercase": "In Kleinschreibung umwandeln",
+    "caseSensitiveLocal": "Groß-/Kleinschreibung im lokalen Teil (vor @) beachten",
+    "decodeObfuscated": "Verschleierte [at] / (at) und [dot] / (dot) dekodieren",
+    "excludeRole": "Rollenadressen ausschließen (noreply, admin, info…)",
+    "excludeDisposable": "Wegwerf- und Einmal-Domains ausschließen",
+    "includeDomainsLabel": "Nur diese Domains einschließen",
+    "includeDomainsPlaceholder": "z. B. example.com, acme.org",
+    "excludeDomainsLabel": "Domains ausschließen",
+    "excludeDomainsPlaceholder": "z. B. spam.test, mailinator.com",
+    "privacyNote": "Lokal im Browser: Eingefügter Text und hochgeladene Dateien werden nicht versendet oder gespeichert.",
+    "outputHeading": "Extrahierte E-Mails",
+    "outputFormatLabel": "Ausgabeformat",
+    "formatLines": "Eine pro Zeile",
+    "formatComma": "Komma (, )",
+    "formatSemicolon": "Semikolon (; )",
+    "formatJson": "JSON-Array",
+    "formatCsv": "CSV",
+    "statUnique": "eindeutige E-Mails",
+    "statTotal": "Treffer insgesamt",
+    "statDuplicates": "Duplikate entfernt",
+    "statDomains": "eindeutige Domains",
+    "statExcluded": "durch aktive Regeln gefiltert",
+    "emptyPrompt": "Füge Text mit E-Mail-Adressen ein, lade eine Datei hoch oder starte mit dem Beispiel.",
+    "noEmailsFound": "Mit den aktuellen Filtern wurden keine passenden E-Mail-Adressen gefunden.",
+    "errorLimit": "Die Eingabe überschreitet das Limit von 500.000 Zeichen. Kürze den Text und versuche es erneut.",
+    "typeStandard": "Standard",
+    "typeRole": "Rolle",
+    "typeDisposable": "Wegwerf",
+    "domainTableHeading": "Domain-Übersicht",
+    "colDomain": "Domain",
+    "colUniqueEmails": "Eindeutige E-Mails",
+    "colOccurrences": "Treffer"
+  }
+}

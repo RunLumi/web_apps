@@ -1,0 +1,75 @@
+{
+  "name": "電子郵件地址擷取器",
+  "title": "從文字、HTML、CSV、記錄檔或標頭批次擷取 Email",
+  "summary": "在瀏覽器中擷取電子郵件、還原混淆寫法、去重、依網域或角色篩選，並檢視網域統計與匯出 TXT、CSV 或 JSON。",
+  "description": "直接從純文字、郵件標頭、HTML、CSV、JSON 或記錄檔擷取有效電子郵件地址。支援還原 [at]/[dot] 混淆、去除重複、排除角色或免洗信箱、檢視網域統計，並匯出 Outlook 分號清單、JSON 或 CSV。",
+  "keywords": "電子郵件擷取器 批次擷取 Email 文字抓信箱 去除重複 還原混淆信箱 匯出 CSV JSON",
+  "steps": [
+    "將純文字、郵件標頭、HTML、CSV、JSON 或伺服器記錄檔貼到輸入框，或上傳本機 .txt、.csv、.log、.html 檔案。",
+    "設定清理選項：去除重複、統一小寫、還原 [at]/[dot]、排除角色或免洗信箱、指定包含／排除網域及排序方式。",
+    "選擇輸出格式（每行一個、逗號、Outlook 分號、JSON 陣列或 CSV），檢視網域分佈表並複製或下載清單。"
+  ],
+  "example": "使用內建的 7 行範例（含郵件標頭、mailto: 連結、大小寫混雜、重複項、角色信箱及 info [at] example [dot] org），預設設定從 10 次出現中移除 3 個重複，擷取 4 個網域的 7 個不重複信箱（example.com: 2 個 / 4 次，acme.org: 2 / 3，devteam.io: 2 / 2，example.org: 1 / 1）。勾選「排除角色信箱」後，結果精簡為 3 個網域的 4 個聯絡人（6 次出現，移除 2 個重複）。",
+  "faqs": [
+    {
+      "q": "擷取器能還原哪些混淆的 Email 格式？",
+      "a": "啟用還原功能後，可辨識方括號、圓括號與大括號標記如 [at]、(at)、{at} 與 [dot]、(dot)、{dot}，以及含空白的 @ 符號（例如 info [at] example [dot] org 或 team(at)mail.example(dot)org）。未加括號的一般單字會被忽略，以避免誤判。"
+    },
+    {
+      "q": "角色信箱與免洗信箱篩選如何運作？",
+      "a": "角色偵測會標記 noreply、no-reply、admin、support、info、postmaster、mailer-daemon、sales 等共用前綴（包含 support+billing@ 等加號別名）。免洗偵測會標記 mailinator.com、yopmail.com 及其子網域。兩類地址都會在 CSV 中標示，並可一鍵排除。"
+    },
+    {
+      "q": "擷取的電子郵件地址會上傳到伺服器或被儲存嗎？",
+      "a": "不會。解析、讀檔、去重、篩選與匯出皆在此瀏覽器分頁本機執行，您的聯絡人清單不會被上傳或儲存。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "輸入文字",
+    "uploadFile": "上傳檔案",
+    "clear": "清除",
+    "loadSample": "載入範例",
+    "placeholder": "貼上包含電子郵件地址的文字、郵件標頭、HTML、CSV、JSON 或記錄檔…",
+    "fileErrorType": "不支援的檔案類型。請上傳 .txt、.csv、.log、.html、.htm、.eml 或 .json 檔案。",
+    "fileErrorSize": "檔案超過 2 MB 大小上限，請精簡內容後重試。",
+    "fileErrorRead": "無法讀取所選檔案，請改為直接貼上內容。",
+    "optionsHeading": "擷取與清理選項",
+    "sortLabel": "排序方式",
+    "sortOriginal": "依出現順序",
+    "sortAlpha": "依字母順序 (A → Z)",
+    "sortDomain": "先依網域，再依帳號名稱",
+    "dedupe": "移除重複信箱",
+    "lowercase": "統一轉為小寫",
+    "caseSensitiveLocal": "本地部分（@ 前）區分大小寫",
+    "decodeObfuscated": "還原混淆的 [at] / (at) 與 [dot] / (dot)",
+    "excludeRole": "排除角色信箱（noreply、admin、info…）",
+    "excludeDisposable": "排除免洗／暫時性信箱網域",
+    "includeDomainsLabel": "僅包含以下網域",
+    "includeDomainsPlaceholder": "例如 example.com, acme.org",
+    "excludeDomainsLabel": "排除以下網域",
+    "excludeDomainsPlaceholder": "例如 spam.test, mailinator.com",
+    "privacyNote": "瀏覽器本機處理：貼上的文字與上傳的檔案不會傳送或儲存。",
+    "outputHeading": "擷取結果",
+    "outputFormatLabel": "輸出格式",
+    "formatLines": "每行一個",
+    "formatComma": "逗號分隔 (, )",
+    "formatSemicolon": "分號分隔 (; )",
+    "formatJson": "JSON 陣列",
+    "formatCsv": "CSV",
+    "statUnique": "不重複信箱",
+    "statTotal": "總出現次數",
+    "statDuplicates": "已移除重複",
+    "statDomains": "不重複網域",
+    "statExcluded": "已依規則篩除",
+    "emptyPrompt": "貼上包含電子郵件的文字、上傳檔案或載入範例即可開始。",
+    "noEmailsFound": "目前的篩選條件下找不到相符的電子郵件地址。",
+    "errorLimit": "輸入超過 500,000 字元上限，請精簡文字後重試。",
+    "typeStandard": "一般",
+    "typeRole": "角色",
+    "typeDisposable": "免洗",
+    "domainTableHeading": "網域分佈",
+    "colDomain": "網域",
+    "colUniqueEmails": "不重複信箱",
+    "colOccurrences": "出現次數"
+  }
+}

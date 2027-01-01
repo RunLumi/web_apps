@@ -1,0 +1,75 @@
+{
+  "name": "电子邮箱地址提取器",
+  "title": "从文本、HTML、CSV、日志或邮件头批量提取邮箱地址",
+  "summary": "在浏览器内提取邮箱地址、还原混淆格式、去重、按域名或角色过滤，并统计域名分布与导出 TXT、CSV 或 JSON。",
+  "description": "直接从纯文本、邮件头、HTML、CSV、JSON 或日志文件中提取有效电子邮箱。支持还原 [at]/[dot] 混淆、去重、过滤角色与临时邮箱、查看域名统计，以及导出 Outlook 分号格式、JSON 或 CSV。",
+  "keywords": "邮箱提取器 批量提取电子邮箱 文本提取邮箱 邮箱去重 还原混淆邮箱 导出 CSV JSON",
+  "steps": [
+    "将纯文本、邮件头、HTML、CSV、JSON 或服务器日志粘贴到输入框，或上传本地 .txt、.csv、.log、.html 文件。",
+    "设置清洗选项：去重、统一小写、还原 [at]/[dot]、过滤角色或临时邮箱、指定包含/排除域名及排序方式。",
+    "选择输出格式（每行一个、逗号、Outlook 分号、JSON 数组或 CSV），查看域名分布表并复制或下载列表。"
+  ],
+  "example": "使用内置的 7 行示例（含邮件头、mailto: 链接、大小写混杂、重复项、角色邮箱及 info [at] example [dot] org），默认设置从 10 次出现中去除 3 个重复，提取 4 个域名的 7 个唯一邮箱（example.com: 2 个 / 4 次，acme.org: 2 / 3，devteam.io: 2 / 2，example.org: 1 / 1）。勾选“排除角色邮箱”后，结果精简为 3 个域名的 4 个唯一联系人（6 次出现，去除 2 个重复）。",
+  "faqs": [
+    {
+      "q": "提取器能还原哪些混淆邮箱格式？",
+      "a": "启用混淆还原后，可识别方括号、圆括号和花括号标记如 [at]、(at)、{at} 和 [dot]、(dot)、{dot}，以及带空格的 @ 符号（例如 info [at] example [dot] org 或 team(at)mail.example(dot)org）。不带括号的普通单词会被忽略，以减少误判。"
+    },
+    {
+      "q": "角色邮箱和临时邮箱过滤器如何工作？",
+      "a": "角色检测会标记 noreply、no-reply、admin、support、info、postmaster、mailer-daemon、sales 等公共前缀（包括 support+billing@ 等带加号地址）。临时邮箱检测会标记 mailinator.com、yopmail.com 及其子域名。两类地址都会在 CSV 中标注，并可一键排除。"
+    },
+    {
+      "q": "提取的邮箱地址会被上传到服务器或保存吗？",
+      "a": "不会。解析、文件读取、去重、筛选和导出都在当前浏览器标签页本地完成，不会上传或存储您的联系人列表。"
+    }
+  ],
+  "ui": {
+    "inputHeading": "输入文本",
+    "uploadFile": "上传文件",
+    "clear": "清空",
+    "loadSample": "加载示例",
+    "placeholder": "粘贴包含电子邮箱地址的文本、邮件头、HTML、CSV、JSON 或日志…",
+    "fileErrorType": "不支持的文件类型。请上传 .txt、.csv、.log、.html、.htm、.eml 或 .json 文件。",
+    "fileErrorSize": "文件超过 2 MB 大小上限，请精简内容后重试。",
+    "fileErrorRead": "无法读取所选文件，请尝试直接粘贴内容。",
+    "optionsHeading": "提取与清洗选项",
+    "sortLabel": "排序方式",
+    "sortOriginal": "按出现顺序",
+    "sortAlpha": "按字母顺序 (A → Z)",
+    "sortDomain": "先按域名，再按用户名",
+    "dedupe": "去除重复邮箱",
+    "lowercase": "统一转换为小写",
+    "caseSensitiveLocal": "本地部分（@ 前）区分大小写",
+    "decodeObfuscated": "还原混淆的 [at] / (at) 和 [dot] / (dot)",
+    "excludeRole": "排除角色邮箱（noreply、admin、info…）",
+    "excludeDisposable": "排除临时 / 一次性邮箱域名",
+    "includeDomainsLabel": "仅包含以下域名",
+    "includeDomainsPlaceholder": "例如 example.com, acme.org",
+    "excludeDomainsLabel": "排除以下域名",
+    "excludeDomainsPlaceholder": "例如 spam.test, mailinator.com",
+    "privacyNote": "浏览器本地处理：粘贴的文本和上传的文件不会发送或保存。",
+    "outputHeading": "提取结果",
+    "outputFormatLabel": "输出格式",
+    "formatLines": "每行一个",
+    "formatComma": "逗号分隔 (, )",
+    "formatSemicolon": "分号分隔 (; )",
+    "formatJson": "JSON 数组",
+    "formatCsv": "CSV",
+    "statUnique": "唯一邮箱",
+    "statTotal": "总计出现",
+    "statDuplicates": "已去重",
+    "statDomains": "唯一域名",
+    "statExcluded": "已按规则过滤",
+    "emptyPrompt": "粘贴包含邮箱地址的文本、上传文件或加载示例即可开始。",
+    "noEmailsFound": "当前筛选条件下未找到匹配的邮箱地址。",
+    "errorLimit": "输入超过 500,000 字符上限，请精简文本后重试。",
+    "typeStandard": "常规",
+    "typeRole": "角色",
+    "typeDisposable": "临时",
+    "domainTableHeading": "域名分布",
+    "colDomain": "域名",
+    "colUniqueEmails": "唯一邮箱",
+    "colOccurrences": "出现次数"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "Extractor de correos electrónicos",
+  "title": "Extraer correos electrónicos de texto, HTML, CSV, registros o encabezados",
+  "summary": "Extrae, decodifica formatos ofuscados, elimina duplicados, filtra dominios o roles y exporta listas limpias en TXT, CSV o JSON desde tu navegador.",
+  "description": "Extrae direcciones de correo válidas desde texto plano, encabezados, HTML, CSV, JSON o registros directamente en tu navegador. Decodifica [at]/[dot], elimina duplicados, filtra cuentas genéricas o desechables, revisa estadísticas por dominio y exporta en punto y coma para Outlook, JSON o CSV.",
+  "keywords": "extractor de correos extraer emails de texto limpiar lista de correos eliminar duplicados decodificar correos ofuscados exportar csv json",
+  "steps": [
+    "Pega texto plano, encabezados de correo, HTML, CSV, JSON o registros del servidor en el cuadro, o sube un archivo local .txt, .csv, .log o .html.",
+    "Configura las opciones de limpieza: eliminar duplicados, convertir a minúsculas, decodificar [at]/[dot], filtrar cuentas de rol o desechables, incluir/excluir dominios y elegir el orden.",
+    "Selecciona el formato de salida (una por línea, coma, punto y coma para Outlook, arreglo JSON o CSV), revisa la tabla por dominio y copia o descarga la lista limpia."
+  ],
+  "example": "Con el ejemplo integrado de 7 líneas (encabezados de correo, enlaces mailto:, mayúsculas mezcladas, duplicados, direcciones de rol e info [at] example [dot] org), los ajustes predeterminados extraen 7 correos únicos de 10 apariciones totales, eliminando 3 duplicados en 4 dominios (example.com: 2 únicos / 4 apariciones, acme.org: 2 / 3, devteam.io: 2 / 2, example.org: 1 / 1). Al activar Excluir direcciones de rol, la lista se reduce a 4 contactos únicos (6 apariciones, 2 duplicados eliminados, 3 dominios).",
+  "faqs": [
+    {
+      "q": "¿Qué formatos de correo ofuscados puede decodificar el extractor?",
+      "a": "Al activar la decodificación, reconoce etiquetas entre corchetes, paréntesis o llaves como [at], (at), {at} y [dot], (dot), {dot}, además de símbolos @ con espacios (por ejemplo info [at] example [dot] org o team(at)mail.example(dot)org). Las palabras sueltas sin delimitadores se ignoran para evitar falsos positivos."
+    },
+    {
+      "q": "¿Cómo funcionan los filtros de cuentas de rol y correos desechables?",
+      "a": "La detección de rol marca prefijos compartidos como noreply, no-reply, admin, support, info, postmaster, mailer-daemon y sales (incluidas variantes con + como support+billing@). El filtro desechable detecta dominios temporales conocidos como mailinator.com y yopmail.com y sus subdominios. Ambos tipos se etiquetan en el CSV y pueden excluirse con un clic."
+    },
+    {
+      "q": "¿Los correos extraídos se suben a algún servidor o se guardan?",
+      "a": "No. El análisis, la lectura de archivos, la eliminación de duplicados, los filtros y la exportación se ejecutan localmente en esta pestaña del navegador sin subir ni almacenar tus listas de contactos."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Texto de entrada",
+    "uploadFile": "Subir archivo",
+    "clear": "Limpiar",
+    "loadSample": "Cargar ejemplo",
+    "placeholder": "Pega texto plano, encabezados, HTML, CSV, JSON o registros con direcciones de correo…",
+    "fileErrorType": "Tipo de archivo no compatible. Sube un archivo .txt, .csv, .log, .html, .htm, .eml o .json.",
+    "fileErrorSize": "El archivo supera el límite de 2 MB. Recórtalo e inténtalo de nuevo.",
+    "fileErrorRead": "No se pudo leer el archivo seleccionado. Prueba pegando su contenido.",
+    "optionsHeading": "Opciones de extracción y limpieza",
+    "sortLabel": "Orden",
+    "sortOriginal": "Orden en que aparecen",
+    "sortAlpha": "Alfabético (A → Z)",
+    "sortDomain": "Por dominio y luego parte local",
+    "dedupe": "Eliminar correos duplicados",
+    "lowercase": "Normalizar a minúsculas",
+    "caseSensitiveLocal": "Distinguir mayúsculas en la parte local (antes de @)",
+    "decodeObfuscated": "Decodificar [at] / (at) y [dot] / (dot) ofuscados",
+    "excludeRole": "Excluir cuentas de rol (noreply, admin, info…)",
+    "excludeDisposable": "Excluir dominios desechables o temporales",
+    "includeDomainsLabel": "Incluir solo estos dominios",
+    "includeDomainsPlaceholder": "p. ej., example.com, acme.org",
+    "excludeDomainsLabel": "Excluir dominios",
+    "excludeDomainsPlaceholder": "p. ej., spam.test, mailinator.com",
+    "privacyNote": "Procesamiento local en el navegador: el texto pegado y los archivos subidos no se envían ni se guardan.",
+    "outputHeading": "Correos extraídos",
+    "outputFormatLabel": "Formato de salida",
+    "formatLines": "Uno por línea",
+    "formatComma": "Coma (, )",
+    "formatSemicolon": "Punto y coma (; )",
+    "formatJson": "Arreglo JSON",
+    "formatCsv": "CSV",
+    "statUnique": "correos únicos",
+    "statTotal": "apariciones totales",
+    "statDuplicates": "duplicados eliminados",
+    "statDomains": "dominios únicos",
+    "statExcluded": "filtrados por las reglas activas",
+    "emptyPrompt": "Pega texto con direcciones de correo, sube un archivo o carga el ejemplo para empezar.",
+    "noEmailsFound": "No se encontraron correos que coincidan con los filtros actuales.",
+    "errorLimit": "La entrada supera el límite de 500.000 caracteres. Recorta el texto e inténtalo de nuevo.",
+    "typeStandard": "Estándar",
+    "typeRole": "Rol",
+    "typeDisposable": "Desechable",
+    "domainTableHeading": "Desglose por dominio",
+    "colDomain": "Dominio",
+    "colUniqueEmails": "Correos únicos",
+    "colOccurrences": "Apariciones"
+  }
+}
