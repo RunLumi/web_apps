@@ -1,0 +1,33 @@
+{
+  "name": "Tilfeldige lag",
+  "title": "Tilfeldig laggenerator for klasser, idrett og gruppearbeid",
+  "summary": "Bland en navneliste og del den inn i jevnt store grupper.",
+  "description": "Lim inn deltakerlisten og velg antall lag du trenger. Trekk lag lokalt i nettleseren, sjekk gruppestørrelsene og kopier resultatet uten å lagre navn.",
+  "keywords": "tilfeldige lag laggenerator gruppeinndeling blande navn trekke lag klasse elever idrett",
+  "steps": [
+    "Skriv én person per linje. Bruk tydelige kjennetegn for deltakere med likt navn.",
+    "Velg mellom 2 og 50 lag, opptil antall deltakere.",
+    "Opprett lagene og kopier resultatet før du lukker fanen."
+  ],
+  "example": "Med 11 personer og 3 lag får to lag fire medlemmer og ett lag tre. Alle deltakerne dukker opp én gang.",
+  "faqs": [
+    {
+      "q": "Blir lagene satt sammen etter ferdighetsnivå?",
+      "a": "Trekningen fordeler kun antall personer likt. Den ser bort fra nivå, rolle og tidligere grupperinger. Dupliserte navn teller som egne deltakere."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Lag ",
+    "people": "Personer",
+    "clear": "Tøm",
+    "tryExample": "Prøv eksempel",
+    "onePerLine": "Ett navn per linje",
+    "repeatedNotice": "Gjentatte navn telles hver for seg.",
+    "numberOfTeams": "Antall lag",
+    "errorRange": "Bruk 2–1 000 personer og 2–50 lag. Hvert lag må ha minst én person.",
+    "shuffleAgain": "Bland på nytt",
+    "generateTeams": "Opprett lag",
+    "teamsHeading": "Lag",
+    "emptyNote": "Skriv inn navn eller prøv eksempelet. Ingenting lagres når du lukker fanen."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Tilfældige hold",
+  "title": "Holdgenerator til klasser, foreninger og workshops",
+  "summary": "Bland en navneliste og fordel den i lige store hold.",
+  "description": "Indsæt en deltagerliste og vælg, hvor mange hold du skal bruge. Bland lokalt i browseren, tjek holdstørrelser og kopiér resultatet uden at gemme navne.",
+  "keywords": "holdgenerator tilfældige hold gruppeinddeling bland navne lodtrækning klasse elever sport",
+  "steps": [
+    "Skriv én person pr. linje. Tilføj et kendetegn til personer med samme navn.",
+    "Vælg mellem 2 og 50 hold, dog højst antallet af deltagere.",
+    "Dan holdene og kopiér resultatet, før du lukker fanen."
+  ],
+  "example": "Med 11 personer og 3 hold får to hold fire medlemmer og ét hold tre. Alle optræder præcis én gang.",
+  "faqs": [
+    {
+      "q": "Bliver holdene sammensat efter niveau?",
+      "a": "Blandingen udligner kun antallet af deltagere. Den tager ikke højde for evner, roller eller tidligere hold. Gentagne navne tæller som særskilte personer."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Hold ",
+    "people": "Personer",
+    "clear": "Ryd",
+    "tryExample": "Prøv eksempel",
+    "onePerLine": "Ét navn pr. linje",
+    "repeatedNotice": "Gentagne navne tælles særskilt.",
+    "numberOfTeams": "Antal hold",
+    "errorRange": "Brug 2–1.000 personer og 2–50 hold. Hvert hold skal have mindst én person.",
+    "shuffleAgain": "Bland igen",
+    "generateTeams": "Dan hold",
+    "teamsHeading": "Hold",
+    "emptyNote": "Indtast navne eller prøv eksemplet. Intet gemmes, når du lukker denne fane."
+  }
+}

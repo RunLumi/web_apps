@@ -1,0 +1,33 @@
+{
+  "name": "Slumpade lag",
+  "title": "Slumpa lag och grupper för klasser, träning och workshops",
+  "summary": "Blanda en namnlista och dela upp den i jämnt stora grupper.",
+  "description": "Klistra in en namnlista och välj antal lag. Slumpa lokalt, kontrollera gruppstorlekar och kopiera resultatet utan att spara namn.",
+  "keywords": "slumpa lag laggenerator dela in grupper blanda namn slumpgenerator klass elever sport",
+  "steps": [
+    "Skriv en person per rad. Lägg till särskiljande tillägg för personer med samma namn.",
+    "Välj mellan 2 och 50 lag, högst lika många som antalet deltagare.",
+    "Skapa lagen och kopiera resultatet innan du stänger fliken."
+  ],
+  "example": "Med 11 personer och 3 lag får två lag fyra medlemmar och ett lag tre. Varje person kommer med exakt en gång.",
+  "faqs": [
+    {
+      "q": "Matchas lagen efter skicklighet?",
+      "a": "Blandningen jämnar bara ut antalet personer. Den tar ingen hänsyn till förmåga, roll eller tidigare indelningar. Upprepade namn räknas som separata poster."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Lag ",
+    "people": "Personer",
+    "clear": "Rensa",
+    "tryExample": "Prova exempel",
+    "onePerLine": "Ett namn per rad",
+    "repeatedNotice": "Upprepade namn räknas separat.",
+    "numberOfTeams": "Antal lag",
+    "errorRange": "Använd 2–1 000 personer och 2–50 lag. Varje lag behöver minst en person.",
+    "shuffleAgain": "Blanda igen",
+    "generateTeams": "Skapa lag",
+    "teamsHeading": "Lag",
+    "emptyNote": "Ange namn eller prova exemplet. Inget sparas när du stänger fliken."
+  }
+}

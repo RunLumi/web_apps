@@ -1,0 +1,43 @@
+{
+  "name": "Omvandlare för grundpotensform och värdesiffror",
+  "title": "Omvandla grundpotensform, E-notation och teknisk notation",
+  "summary": "Omvandla tal mellan decimalform, grundpotensform, E-notation och teknisk notation med exakt räkning och avrundning av värdesiffror.",
+  "description": "Tolka decimaltal, E-notation och × 10^-uttryck exakt, räkna värdesiffror, avrunda till 1–15 gällande siffror och kopiera resultatet.",
+  "keywords": "grundpotensform omvandlare värdesiffror gällande siffror e-notation teknisk notation avrundning storleksordning",
+  "steps": [
+    "Skriv ett tal i vanlig decimalform (0.00450), E-notation (6.022e23) eller × 10^-form (4.5 × 10^-3), eller välj ett snabbexempel.",
+    "Slå valfritt på avrundning till värdesiffror och dra reglaget mellan 1 och 15 gällande siffror.",
+    "Läs av grundpotensform, E-notation, teknisk notation, decimalform, antal värdesiffror och storleksordning och kopiera resultatet."
+  ],
+  "example": "Talet 0.00450 har 3 värdesiffror (inledande nollor räknas inte, avslutande nolla efter decimalpunkten räknas) och ger 4.50 × 10^-3, 4.50e-3 samt teknisk notation 4.50 × 10^-3. Om 299792458 avrundas till 3 värdesiffror fås 3.00 × 10^8 (3.00e8, teknisk 300 × 10^6, decimal 300000000).",
+  "faqs": [
+    {
+      "q": "Hur räknas nollor som värdesiffror?",
+      "a": "Inledande nollor före första siffran som inte är noll (t.ex. 0.0045) är inte värdesiffror. Nollor mellan nollskilda siffror (1005) och avslutande nollor efter decimalpunkt (0.00450 eller 120.0) är värdesiffror. Avslutande nollor i ett heltal utan decimalpunkt (1200) räknas inte om inte en avslutande punkt anges (1200.)."
+    },
+    {
+      "q": "Vad är skillnaden mellan grundpotensform och teknisk notation?",
+      "a": "Grundpotensform normaliserar mantissan mellan 1 och 10 (t.ex. 1.234 × 10^5), medan teknisk notation begränsar exponenten till en multipel av 3 så att mantissan ligger mellan 1 och 1000 (123.4 × 10^3) i linje med SI-prefix som kilo, mega, milli och mikro."
+    },
+    {
+      "q": "Hur hanteras minnessiffra vid avrundning som 9.99 till 2 värdesiffror?",
+      "a": "Avrundningen använder exakt strängaritmetik med regeln hälften bort från noll. När avrundningen spiller över första siffran – som 9.99 till 2 värdesiffror – blir mantissan 1.0 och exponenten ökar med 1 till 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Tal eller vetenskapligt uttryck",
+    "inputPlaceholder": "t.ex. 0.00450, 6.022e23 eller 4.5 × 10^-3",
+    "presetsLabel": "Snabbexempel",
+    "roundToggle": "Avrunda till värdesiffror",
+    "targetSigFigsLabel": "Värdesiffror",
+    "resultHeading": "Omvandlade format",
+    "scientificLabel": "Grundpotensform",
+    "eNotationLabel": "E-notation",
+    "engineeringLabel": "Teknisk notation",
+    "decimalLabel": "Vanlig decimalform",
+    "sigFigsLabel": "Värdesiffror",
+    "orderOfMagnitudeLabel": "Storleksordning",
+    "copyENotation": "Kopiera E-notation",
+    "errorInvalidNumber": "Ange ett giltigt tal (decimalform, E-notation eller × 10^-notation) med exponent inom ±300."
+  }
+}

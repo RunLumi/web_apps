@@ -1,0 +1,33 @@
+{
+  "name": "Equips aleatoris",
+  "title": "Generador d’equips aleatoris per a classes i grups",
+  "summary": "Barreja una llista de noms i reparteix-la en grups de mida equilibrada.",
+  "description": "Enganxa noms, tria quants equips necessites i barreja localment. Comprova la mida dels grups i copia el resultat sense desar dades.",
+  "keywords": "generador equips grups aleatoris barrejar noms sorteig classe alumnes esport",
+  "steps": [
+    "Escriu una persona per línia. Afegeix una marca distintiva si hi ha noms repetits.",
+    "Tria entre 2 i 50 equips, fins al nombre total de participants.",
+    "Genera els equips i copia el resultat abans de tancar la pestanya."
+  ],
+  "example": "Amb 11 persones i 3 equips, dos equips tenen quatre membres i un en té tres. Tothom hi apareix una sola vegada.",
+  "faqs": [
+    {
+      "q": "Els equips s’equilibren segons el nivell?",
+      "a": "La barreja només equilibra el nombre de persones. No té en compte habilitats, rols ni agrupacions anteriors. Els noms repetits compten per separat."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Equip ",
+    "people": "Persones",
+    "clear": "Esborra",
+    "tryExample": "Prova l’exemple",
+    "onePerLine": "Un nom per línia",
+    "repeatedNotice": "Els noms repetits compten per separat.",
+    "numberOfTeams": "Nombre d’equips",
+    "errorRange": "Fes servir entre 2 i 1.000 persones i entre 2 i 50 equips. Cada equip necessita almenys una persona.",
+    "shuffleAgain": "Torna a barrejar",
+    "generateTeams": "Genera equips",
+    "teamsHeading": "Equips",
+    "emptyNote": "Introdueix noms o prova l’exemple. No es desa res quan tanques la pestanya."
+  }
+}

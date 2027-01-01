@@ -1,0 +1,43 @@
+{
+  "name": "Normálalak- és értékesjegy-átváltó",
+  "title": "Normálalak, E-jelölés és mérnöki alak átváltó",
+  "summary": "Válts számokat tizedes, normálalak, E-jelölés és mérnöki alak között pontos értékesjegy-számolással és kerekítéssel.",
+  "description": "Elemezd pontosan a tizedes, E-jelölésű és × 10^-es kifejezéseket, számold ki az értékes jegyeket, kerekíts 1–15 jegyre, és másold az eredményt.",
+  "keywords": "normálalak átváltó értékes jegyek e-jelölés mérnöki alak kerekítés nagyságrend",
+  "steps": [
+    "Írj be egy számot normál tizedes (0.00450), E-jelölés (6.022e23) vagy × 10^ formában (4.5 × 10^-3), vagy válassz gyors példát.",
+    "Igény szerint kapcsold be az értékes jegyekre kerekítést, és állítsd a csúszkát 1 és 15 közé.",
+    "Olvasd le a normálalakot, E-jelölést, mérnöki alakot, tizedes alakot, értékes jegyek számát és nagyságrendet, majd másold ki."
+  ],
+  "example": "A 0.00450 számban 3 értékes jegy van (a kezdő nullák nem számítanak, a tizedespont utáni záró nulla igen), így eredménye 4.50 × 10^-3, 4.50e-3 és mérnöki alakban 4.50 × 10^-3. A 299792458 érték 3 értékes jegyre kerekítve 3.00 × 10^8 (3.00e8, mérnöki 300 × 10^6, tizedes 300000000).",
+  "faqs": [
+    {
+      "q": "Hogyan számítanak a nullák értékes jegynek?",
+      "a": "Az első nem nulla számjegy előtti nullák (például 0.0045) nem értékesek. A nem nulla számjegyek közötti nullák (1005) és a tizedespont utáni záró nullák (0.00450 vagy 120.0) értékesek. A pont nélküli egész számok záró nullái (1200) csak akkor számítanak, ha a végére tizedespontot írsz (1200.)."
+    },
+    {
+      "q": "Mi a különbség a normálalak és a mérnöki alak között?",
+      "a": "A normálalak a mantisszát 1 és 10 közé normalizálja (pl. 1.234 × 10^5), míg a mérnöki alak a kitevőt 3 többszörösére korlátozza, így a mantissza 1 és 1000 között marad (123.4 × 10^3), közvetlenül illeszkedve a kilo, mega, milli és mikro SI-prefixumokhoz."
+    },
+    {
+      "q": "Hogyan kezeli a kerekítés az átvitelt, például 9.99-nél 2 értékes jegyre?",
+      "a": "A kerekítés pontos tizedes karakterlánc-aritmetikát használ a nullától távolodó felezési szabállyal. Ha a kerekítés átfordul az első számjegyen — mint a 9.99 két értékes jegyre —, a mantissza 1.0 lesz, a kitevő pedig eggyel nő 1.0 × 10^1 értékre."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Szám vagy tudományos kifejezés",
+    "inputPlaceholder": "pl. 0.00450, 6.022e23 vagy 4.5 × 10^-3",
+    "presetsLabel": "Gyors példák",
+    "roundToggle": "Kerekítés értékes jegyekre",
+    "targetSigFigsLabel": "Értékes jegyek",
+    "resultHeading": "Átváltott formátumok",
+    "scientificLabel": "Normálalak",
+    "eNotationLabel": "E-jelölés",
+    "engineeringLabel": "Mérnöki alak",
+    "decimalLabel": "Szokásos tizedesalak",
+    "sigFigsLabel": "Értékes jegyek",
+    "orderOfMagnitudeLabel": "Nagyságrend",
+    "copyENotation": "E-jelölés másolása",
+    "errorInvalidNumber": "Adj meg egy érvényes számot (tizedes, E-jelölés vagy × 10^), legfeljebb ±300 kitevővel."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Satunnaiset joukkueet",
+  "title": "Joukkuegeneraattori luokille ja ryhmäjakoon",
+  "summary": "Sekoita nimilista ja jaa osallistujat tasakokoisiin ryhmiin.",
+  "description": "Liitä osallistujalista ja valitse haluamasi joukkuemäärä. Arvo ryhmät paikallisesti selaimessa, tarkista koot ja kopioi tulos tallentamatta nimiä.",
+  "keywords": "joukkuegeneraattori ryhmäjako satunnaiset joukkueet sekoita nimet arvonta luokka oppilaat liikunta",
+  "steps": [
+    "Kirjoita yksi nimi per rivi. Erota samannimiset osallistujat selkeillä merkinnöillä.",
+    "Valitse 2–50 joukkuetta, enintään osallistujien määrän verran.",
+    "Luo joukkueet ja kopioi tulos ennen välilehden sulkemista."
+  ],
+  "example": "11 osallistujalla ja 3 joukkueella kahteen joukkueeseen tulee neljä jäsentä ja yhteen kolme. Jokainen nimi esiintyy kerran.",
+  "faqs": [
+    {
+      "q": "Tasataanko joukkueet taitotason mukaan?",
+      "a": "Arvonta tasaa vain osallistujamäärän. Se ei huomioi taitotasoa, rooleja tai aiempia pareja. Toistuvat nimet lasketaan erillisiksi henkilöiksi."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Joukkue ",
+    "people": "Henkilöt",
+    "clear": "Tyhjennä",
+    "tryExample": "Kokeile esimerkkiä",
+    "onePerLine": "Yksi nimi per rivi",
+    "repeatedNotice": "Toistuvat nimet lasketaan erikseen.",
+    "numberOfTeams": "Joukkueiden määrä",
+    "errorRange": "Käytä 2–1 000 henkilöä ja 2–50 joukkuetta. Jokaisessa joukkueessa on oltava vähintään yksi henkilö.",
+    "shuffleAgain": "Sekoita uudelleen",
+    "generateTeams": "Luo joukkueet",
+    "teamsHeading": "Joukkueet",
+    "emptyNote": "Syötä nimet tai kokeile esimerkkiä. Mitään ei tallenneta, kun suljet välilehden."
+  }
+}

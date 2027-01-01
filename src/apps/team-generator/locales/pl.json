@@ -1,0 +1,33 @@
+{
+  "name": "Losowe drużyny",
+  "title": "Generator losowych drużyn i grup dla klas oraz zespołów",
+  "summary": "Wymieszaj listę imion i podziel uczestników na równe grupy.",
+  "description": "Wklej listę uczestników i wybierz liczbę drużyn. Losuj lokalnie w przeglądarce, sprawdź liczebność grup i skopiuj wynik bez zapisywania imion.",
+  "keywords": "generator drużyn losowe grupy podział na zespoły mieszanie nazwisk losowanie klasa uczniowie sport",
+  "steps": [
+    "Wpisz jedną osobę w każdej linii. Wyróżnij osoby o takim samym imieniu.",
+    "Wybierz od 2 do 50 drużyn, nie więcej niż liczba uczestników.",
+    "Wygeneruj drużyny i skopiuj wynik przed zamknięciem tej karty."
+  ],
+  "example": "Dla 11 osób i 3 drużyn dwie drużyny otrzymują po czterech członków, a jedna trzech. Każda osoba pojawia się dokładnie raz.",
+  "faqs": [
+    {
+      "q": "Czy drużyny są dobierane według umiejętności?",
+      "a": "Losowanie wyrównuje wyłącznie liczbę osób. Pomija poziom umiejętności, role i wcześniejsze składy. Powtórzone imiona liczą się jako osobne wpisy."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Drużyna ",
+    "people": "Osoby",
+    "clear": "Wyczyść",
+    "tryExample": "Użyj przykładu",
+    "onePerLine": "Jedno imię w linii",
+    "repeatedNotice": "Powtórzone imiona liczą się osobno.",
+    "numberOfTeams": "Liczba drużyn",
+    "errorRange": "Użyj 2–1 000 osób i 2–50 drużyn. W każdej drużynie musi być co najmniej jedna osoba.",
+    "shuffleAgain": "Losuj ponownie",
+    "generateTeams": "Utwórz drużyny",
+    "teamsHeading": "Drużyny",
+    "emptyNote": "Wpisz imiona lub wypróbuj przykład. Po zamknięciu karty nic nie zostaje zapisane."
+  }
+}

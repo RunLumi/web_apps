@@ -1,0 +1,43 @@
+{
+  "name": "Convertidor de notació científica i xifres significatives",
+  "title": "Notació científica, E-notació i notació d’enginyeria",
+  "summary": "Converteix nombres entre format decimal, científic, E-notació i d’enginyeria amb recompte i arrodoniment exactes de xifres significatives.",
+  "description": "Analitza decimals, E-notació i expressions × 10^ amb precisió, compta xifres significatives, arrodoneix d’1 a 15 xifres i copia el resultat.",
+  "keywords": "notació científica convertidor xifres significatives e-notació notació enginyeria arrodoniment ordre de magnitud",
+  "steps": [
+    "Introdueix qualsevol nombre en format decimal (0.00450), E-notació (6.022e23) o × 10^ (4.5 × 10^-3), o tria un exemple ràpid.",
+    "Opcionalment activa l’arrodoniment a xifres significatives i ajusta el control entre 1 i 15 xifres.",
+    "Consulta la notació científica, l’E-notació, la notació d’enginyeria, el decimal, el nombre de xifres significatives i l’ordre de magnitud, i copia el resultat."
+  ],
+  "example": "El nombre 0.00450 té 3 xifres significatives (els zeros inicials s’ignoren i el zero final darrere el punt decimal es conserva) i dona 4.50 × 10^-3, 4.50e-3 i notació d’enginyeria 4.50 × 10^-3. Arrodonir 299792458 a 3 xifres significatives dona 3.00 × 10^8 (3.00e8, enginyeria 300 × 10^6, decimal 300000000).",
+  "faqs": [
+    {
+      "q": "Com es compten els zeros com a xifres significatives?",
+      "a": "Els zeros inicials abans de la primera xifra diferent de zero (com 0.0045) no són significatius. Els zeros entre xifres no nul·les (1005) i els zeros finals després del punt decimal (0.00450 o 120.0) sí que ho són. Els zeros finals d’un enter sense punt decimal (1200) no compten tret que s’hi escrigui un punt final (1200.)."
+    },
+    {
+      "q": "Quina diferència hi ha entre la notació científica i la d’enginyeria?",
+      "a": "La notació científica normalitza la mantissa entre 1 i 10 (com 1.234 × 10^5), mentre que la d’enginyeria limita l’exponent a un múltiple de 3 perquè la mantissa quedi entre 1 i 1000 (123.4 × 10^3), alineant-se directament amb els prefixos SI kilo, mega, mili i micro."
+    },
+    {
+      "q": "Com gestiona l’arrodoniment els casos amb decena que passa, com 9.99 a 2 xifres significatives?",
+      "a": "L’arrodoniment fa servir aritmètica exacta de cadenes decimals amb la regla de la meitat lluny de zero. Quan passa de la primera xifra — com 9.99 a 2 xifres significatives — la mantissa passa a 1.0 i l’exponent augmenta en 1 fins a 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Nombre o expressió científica",
+    "inputPlaceholder": "p. ex. 0.00450, 6.022e23 o 4.5 × 10^-3",
+    "presetsLabel": "Exemples ràpids",
+    "roundToggle": "Arrodoneix a xifres significatives",
+    "targetSigFigsLabel": "Xifres significatives",
+    "resultHeading": "Formats convertits",
+    "scientificLabel": "Notació científica",
+    "eNotationLabel": "E-notació",
+    "engineeringLabel": "Notació d’enginyeria",
+    "decimalLabel": "Decimal estàndard",
+    "sigFigsLabel": "Xifres significatives",
+    "orderOfMagnitudeLabel": "Ordre de magnitud",
+    "copyENotation": "Copia l’E-notació",
+    "errorInvalidNumber": "Introdueix un nombre vàlid (decimal, E-notació o × 10^) amb exponent dins de ±300."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Náhodné týmy",
+  "title": "Generátor náhodných týmů a skupin pro třídy i workshopy",
+  "summary": "Promíchejte seznam jmen a rozdělte jej do rovnoměrně velkých skupin.",
+  "description": "Vložte seznam účastníků a zvolte počet týmů. Rozlosujte je lokálně v prohlížeči, zkontrolujte velikosti skupin a zkopírujte výsledek bez ukládání jmen.",
+  "keywords": "generátor týmů náhodné skupiny rozdělení do týmů losování jmen třída žáci sport",
+  "steps": [
+    "Na každý řádek napište jednu osobu. U stejných jmen přidejte rozlišovací údaj.",
+    "Vyberte 2 až 50 týmů, nejvýše tolik, kolik je účastníků.",
+    "Vytvořte týmy a před zavřením karty výsledek zkopírujte."
+  ],
+  "example": "U 11 osob a 3 týmů mají dva týmy čtyři členy a jeden tři. Každý člověk se objeví jednou.",
+  "faqs": [
+    {
+      "q": "Skládají se týmy podle dovedností?",
+      "a": "Losování vyrovnává pouze počet členů. Neřeší schopnosti, role ani předchozí složení. Opakovaná jména se počítají jako samostatné osoby."
+    }
+  ],
+  "ui": {
+    "teamPrefix": "Tým ",
+    "people": "Osoby",
+    "clear": "Vymazat",
+    "tryExample": "Vyzkoušet příklad",
+    "onePerLine": "Jedno jméno na řádek",
+    "repeatedNotice": "Opakovaná jména se počítají zvlášť.",
+    "numberOfTeams": "Počet týmů",
+    "errorRange": "Zadejte 2–1 000 osob a 2–50 týmů. Každý tým musí mít alespoň jednoho člena.",
+    "shuffleAgain": "Zamíchat znovu",
+    "generateTeams": "Vytvořit týmy",
+    "teamsHeading": "Týmy",
+    "emptyNote": "Zadejte jména nebo vyzkoušejte příklad. Po zavření karty se nic neukládá."
+  }
+}
