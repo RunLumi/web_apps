@@ -1,0 +1,54 @@
+{
+  "name": "Preračun porcija recepta",
+  "title": "Preračun recepta po porcijama: razlomci i grami",
+  "summary": "Prilagodite količine sastojaka između porcija s jasnim kuhinjskim razlomcima i procjenom u gramima.",
+  "description": "Preračunajte bilo koji recept za novi broj porcija. Čita mješovite i Unicode razlomke, raspone i naslove te procjenjuje grame za šalice i žlice.",
+  "keywords": "preračun recepta kalkulator porcija udvostruči recept prepolovi recept razlomci grami",
+  "steps": [
+    "Unesite početni i željeni broj porcija ili dodirnite brzi množitelj (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Zalijepite popis sastojaka jedan po retku, uključujući mješovite i Unicode razlomke, raspone ili naslove.",
+    "Odaberite format (3/4, ¾ ili 0.75), uključite okvirne grame i kopirajte ili preuzmite .txt recept."
+  ],
+  "example": "Preračun recepta s 4 na 6 porcija (1,5×) pretvara 1 1/2 cups brašna u 2 1/4 cups (~270 g), 2 tbsp šećera u 3 tbsp (~38 g) i 1 1/4 cups mlijeka u 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Kako radi zaokruživanje na kuhinjske razlomke?",
+      "a": "Kada račun proizvede decimale poput 0,333 ili 0,75, način razlomaka poravnava ih na standardne mjere (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Vrlo male količine ostaju decimalne kako začini ne bi pali na nulu."
+    },
+    {
+      "q": "Zašto je vaganje u gramima preciznije od šalica?",
+      "a": "Obujam šalice znatno ovisi o tome kako se brašno ili šećer sabijaju i prosijavaju. Grami daju istu teksturu pri svakom udvostručenju ili prepolovljavanju. Procjene koriste US cup težine (120 g brašna, 200 g šećera, 227 g maslaca)."
+    },
+    {
+      "q": "Kako prilagoditi jaja i jake začine?",
+      "a": "Za razlomak poput 1 1/2 velikog jajeta, lagano umutite jedno jaje i dodajte oko polovice (~25 g). Kada udvostručujete ili utrostručujete recept, počnite s malo manje soli, čilija, češnjaka i praška za pecivo."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porcije i sastojci",
+    "originalServingsLabel": "Početne porcije",
+    "targetServingsLabel": "Željene porcije",
+    "quickMultipliersLabel": "Brzi množitelji",
+    "formatLabel": "Format količine",
+    "formatAscii": "Razlomci (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Decimale (0.75)",
+    "showApproxGramsLabel": "Prikaži okv. grame za cups/tbsp/tsp",
+    "recipeLabel": "Sastojci recepta",
+    "recipePlaceholder": "Jedan sastojak po retku, npr. 1 1/2 cups flour ili Glazura:",
+    "loadSampleButton": "Učitaj primjer",
+    "clearButton": "Očisti",
+    "errorServings": "Unesite valjan broj porcija između 0,1 i 1.000.",
+    "outputHeading": "Preračunati recept",
+    "multiplierLabel": "Faktor skale",
+    "parsedIngredientsLabel": "Preračunatih sastojaka",
+    "tableHeading": "Pregled sastojaka",
+    "colOriginal": "Izvorno",
+    "colScaled": "Novo",
+    "colApproxGrams": "Okv. grami",
+    "colIngredient": "Sastojak",
+    "gramsNote": "Okvirne težine u gramima temelje se na US cup standardu (1 cup = 16 tbsp = 48 tsp): 120 g brašna, 200 g šećera i 227 g maslaca. Stvarna težina ovisi o sabijanju i vlazi.",
+    "emptyState": "Zalijepite sastojke za izračun novih količina.",
+    "notAvailable": "—"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Penskala hidangan resipi",
+  "title": "Kalkulator skala resipi: pecahan dan gram",
+  "summary": "Laraskan sukatan bahan antara bilangan hidangan dengan pecahan dapur kemas dan anggaran gram pilihan.",
+  "description": "Skalakan sebarang resipi ke hidangan baharu. Membaca pecahan bercampur, Unicode, julat dan tajuk serta menganggar gram untuk cawan dan sudu.",
+  "keywords": "skala resipi kalkulator hidangan ganda resipi separuh resipi pecahan dapur gram",
+  "steps": [
+    "Masukkan bilangan hidangan asal dan sasaran, atau tekan pengganda pantas (0.5×, 1×, 1.5×, 2×, 3×).",
+    "Tampal senarai bahan satu setiap baris, termasuk pecahan bercampur, Unicode, julat atau tajuk bahagian.",
+    "Pilih format (3/4, ¾ atau 0.75), hidupkan anggaran gram, dan salin atau muat turun fail .txt."
+  ],
+  "example": "Menskala resipi 4 kepada 6 hidangan (1.5×) menukar 1 1/2 cups tepung kepada 2 1/4 cups (~270 g), 2 tbsp gula kepada 3 tbsp (~38 g), dan 1 1/4 cups susu kepada 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Bagaimanakah pembundaran pecahan dapur berfungsi?",
+      "a": "Apabila kiraan menghasilkan perpuluhan seperti 0.333 atau 0.75, mod pecahan memadankannya kepada langkah sukatan lazim (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Amaun kecil kekal perpuluhan agar perasa tidak menjadi sifar."
+    },
+    {
+      "q": "Mengapa menimbang dalam gram lebih tepat daripada cawan?",
+      "a": "Isipadu cawan berubah mengikut cara tepung atau gula dipadatkan atau diayak. Timbangan gram menjamin tekstur sama setiap kali mengganda atau membahagi resipi. Anggaran mengikut berat US cup (120 g tepung, 200 g gula, 227 g mentega)."
+    },
+    {
+      "q": "Bagaimana mengurus telur dan rempah kuat semasa menskala?",
+      "a": "Bagi pecahan seperti 1 1/2 biji telur besar, pukul ringan sebiji telur dan guna separuh (~25 g). Apabila mengganda atau menigakan resipi, mula sedikit kurang bagi garam, cili, bawang putih dan serbuk penaik."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Hidangan & bahan",
+    "originalServingsLabel": "Hidangan asal",
+    "targetServingsLabel": "Hidangan sasaran",
+    "quickMultipliersLabel": "Pengganda pantas",
+    "formatLabel": "Format sukatan",
+    "formatAscii": "Pecahan (3/4)",
+    "formatUnicode": "Simbol Unicode (¾)",
+    "formatDecimal": "Perpuluhan (0.75)",
+    "showApproxGramsLabel": "Papar anggaran gram untuk cups/tbsp/tsp",
+    "recipeLabel": "Bahan resipi",
+    "recipePlaceholder": "Satu bahan sebaris, cth. 1 1/2 cups flour atau Aising:",
+    "loadSampleButton": "Muat contoh",
+    "clearButton": "Kosongkan",
+    "errorServings": "Masukkan bilangan hidangan yang sah antara 0.1 hingga 1,000.",
+    "outputHeading": "Resipi berskala",
+    "multiplierLabel": "Faktor skala",
+    "parsedIngredientsLabel": "Bahan diskalakan",
+    "tableHeading": "Pecahan bahan",
+    "colOriginal": "Asal",
+    "colScaled": "Baharu",
+    "colApproxGrams": "Angg. gram",
+    "colIngredient": "Bahan",
+    "gramsNote": "Anggaran gram menggunakan berat standard US cup (1 cup = 16 tbsp = 48 tsp), seperti 120 g/cup tepung, 200 g/cup gula dan 227 g/cup mentega. Berat sebenar bergantung pada kepadatan dan kelembapan.",
+    "emptyState": "Tampal bahan untuk mengira sukatan berskala.",
+    "notAvailable": "—"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Ajustare porții rețetă",
+  "title": "Calculator porții rețetă: fracții și grame",
+  "summary": "Ajustează cantitățile ingredientelor între porții cu fracții de bucătărie clare și estimări opționale în grame.",
+  "description": "Scalează orice rețetă la un nou număr de porții. Citește fracții mixte și Unicode, intervale și titluri și estimează gramele pentru căni și linguri.",
+  "keywords": "ajustare rețetă calculator porții dublare rețetă înjumătățire rețetă fracții grame",
+  "steps": [
+    "Introdu numărul inițial și cel dorit de porții sau apasă un multiplicator rapid (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Lipește lista de ingrediente câte unul pe rând, inclusiv fracții mixte, Unicode, intervale sau titluri de secțiuni.",
+    "Alege formatul (3/4, ¾ sau 0.75), activează gramele aproximative și copiază sau descarcă fișierul .txt."
+  ],
+  "example": "Scalarea unei rețete de la 4 la 6 porții (1,5×) transformă 1 1/2 cups făină în 2 1/4 cups (~270 g), 2 tbsp zahăr în 3 tbsp (~38 g) și 1 1/4 cups lapte în 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Cum funcționează rotunjirea la fracții de bucătărie?",
+      "a": "Când calculul produce zecimale incomode precum 0,333 sau 0,75, modul fracții le aliniază la pași uzuali de măsurare (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Cantitățile foarte mici rămân zecimale ca condimentele să nu dispară."
+    },
+    {
+      "q": "De ce este mai precis să cântărești în grame?",
+      "a": "Volumul unei căni variază puternic după cum se tasează sau se cerne făina ori zahărul. Cântărirea în grame garantează aceeași textură la înjumătățire sau dublare. Estimările folosesc greutăți US cup (120 g făină, 200 g zahăr, 227 g unt)."
+    },
+    {
+      "q": "Cum gestionez ouăle și condimentele puternice?",
+      "a": "Pentru fracții precum 1 1/2 ou mare, bate ușor un ou și folosește aproximativ jumătate (~25 g). Când dublezi sau triplezi, începe cu ceva mai puțină sare, ardei iute, usturoi și praf de copt, apoi potrivește gustul."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porții și ingrediente",
+    "originalServingsLabel": "Porții inițiale",
+    "targetServingsLabel": "Porții dorite",
+    "quickMultipliersLabel": "Multiplicatori rapizi",
+    "formatLabel": "Format cantități",
+    "formatAscii": "Fracții (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Zecimale (0.75)",
+    "showApproxGramsLabel": "Arată grame aprox. pentru cups/tbsp/tsp",
+    "recipeLabel": "Ingredientele rețetei",
+    "recipePlaceholder": "Un ingredient pe rând, ex. 1 1/2 cups flour sau Glazură:",
+    "loadSampleButton": "Încarcă exemplu",
+    "clearButton": "Golește",
+    "errorServings": "Introdu porții valide între 0,1 și 1.000.",
+    "outputHeading": "Rețetă ajustată",
+    "multiplierLabel": "Factor de scară",
+    "parsedIngredientsLabel": "Ingrediente ajustate",
+    "tableHeading": "Detaliu ingrediente",
+    "colOriginal": "Inițial",
+    "colScaled": "Ajustat",
+    "colApproxGrams": "Grame aprox.",
+    "colIngredient": "Ingredient",
+    "gramsNote": "Estimările în grame folosesc căni americane standard (1 cup = 16 tbsp = 48 tsp), precum 120 g/cup făină, 200 g/cup zahăr și 227 g/cup unt. Greutatea reală depinde de tasare și umiditate.",
+    "emptyState": "Lipește ingredientele pentru a calcula noile cantități.",
+    "notAvailable": "—"
+  }
+}

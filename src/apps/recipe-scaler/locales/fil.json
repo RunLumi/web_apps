@@ -1,0 +1,54 @@
+{
+  "name": "Scaler ng serving ng recipe",
+  "title": "Scaler ng dami ng recipe: fractions at gramo",
+  "summary": "I-scale ang mga sangkap sa bagong dami ng serving gamit ang malinis na fractions at opsyonal na tantiyang gramo.",
+  "description": "Mag-scale ng anumang recipe sa bagong serving. Binabasa ang mixed at Unicode fractions, ranges, at headers at tinatantiya ang gramo ng cups at kutsara.",
+  "keywords": "recipe scaler calculator ng serving doblehin ang recipe hatiin ang recipe fractions gramo",
+  "steps": [
+    "Ilagay ang orihinal at target na serving, o pindutin ang mabilisang multiplier (0.5×, 1×, 1.5×, 2×, 3×).",
+    "I-paste ang mga sangkap na isa bawat linya, kasama ang mixed o Unicode fractions, ranges, o mga heading.",
+    "Piliin ang format (3/4, ¾, o 0.75), i-toggle ang tantiyang gramo, at kopyahin o i-download ang .txt file."
+  ],
+  "example": "Kapag ini-scale ang 4-serving recipe sa 6 serving (1.5×), ang 1 1/2 cups harina ay nagiging 2 1/4 cups (~270 g), 2 tbsp asukal → 3 tbsp (~38 g), at 1 1/4 cups gatas → 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Paano gumagana ang pag-snap sa kitchen fractions?",
+      "a": "Kapag ang resulta ay decimal gaya ng 0.333 o 0.75, itinatapat ito sa karaniwang sukat (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Ang napakaliit na dami ay nananatiling decimal upang hindi mawala ang pampalasa."
+    },
+    {
+      "q": "Bakit mas tumpak ang pagtimbang sa gramo kaysa cups?",
+      "a": "Nagbabago ang volume ng cup depende sa pagkakasiksik o pagsasala ng harina at asukal. Tinitiyak ng gramo ang parehong tekstura sa bawat pagdoble o paghati. Batay ang tantiya sa US cup (120 g harina, 200 g asukal, 227 g butter)."
+    },
+    {
+      "q": "Paano sukatin ang itlog at matatapang na pampalasa?",
+      "a": "Para sa 1 1/2 malaking itlog, batihin nang bahagya ang isang itlog at gamitin ang kalahati (~25 g). Kapag dinodoble o tinatriple ang recipe, magsimula nang mas kaunti sa asin, sili, bawang, at baking powder."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Serving at sangkap",
+    "originalServingsLabel": "Orihinal na serving",
+    "targetServingsLabel": "Target na serving",
+    "quickMultipliersLabel": "Mabilisang multiplier",
+    "formatLabel": "Format ng dami",
+    "formatAscii": "Mga fraction (3/4)",
+    "formatUnicode": "Simbolong Unicode (¾)",
+    "formatDecimal": "Mga decimal (0.75)",
+    "showApproxGramsLabel": "Ipakita ang tantiyang gramo sa cups/tbsp/tsp",
+    "recipeLabel": "Mga sangkap ng recipe",
+    "recipePlaceholder": "Isang sangkap bawat linya, hal. 1 1/2 cups flour o Frosting:",
+    "loadSampleButton": "Mag-load ng halimbawa",
+    "clearButton": "Burahin",
+    "errorServings": "Maglagay ng wastong serving sa pagitan ng 0.1 at 1,000.",
+    "outputHeading": "Ini-scale na recipe",
+    "multiplierLabel": "Factor ng scale",
+    "parsedIngredientsLabel": "Mga sangkap na na-scale",
+    "tableHeading": "Detalye ng mga sangkap",
+    "colOriginal": "Orihinal",
+    "colScaled": "Bagong dami",
+    "colApproxGrams": "Tantiyang gramo",
+    "colIngredient": "Sangkap",
+    "gramsNote": "Gumagamit ang tantiyang gramo ng karaniwang US cup (1 cup = 16 tbsp = 48 tsp), tulad ng 120 g/cup harina, 200 g/cup asukal, at 227 g/cup butter. Nag-iiba ang aktwal na timbang sa siksik at halumigmig.",
+    "emptyState": "I-paste ang mga sangkap upang makalkula ang bagong dami.",
+    "notAvailable": "—"
+  }
+}
