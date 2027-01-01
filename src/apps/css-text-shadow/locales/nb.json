@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow & neonglød",
+  "title": "CSS text-shadow og neonglød-generator med forhåndsvisning",
+  "summary": "Legg på CSS-tekstskygger eller neonglød i flere lag og kopier regelen.",
+  "description": "Lag flerlags CSS text-shadow og neonglød med direkte forhåndsvisning. Tilpass forskyvning, uskarphet, opasitet og farger, og kopier CSS-koden.",
+  "keywords": "css text-shadow neonglød typografi generator skyggelag design",
+  "steps": [
+    "Velg en forhåndsinnstilling (Myk, Neonglød, Hard retro eller 3D-ekstrudering) eller endre tekst og farger.",
+    "Legg til opptil 6 skyggelag og finjuster horisontal/vertikal forskyvning, uskarphet, opasitet og farge.",
+    "Kopier den genererte text-shadow CSS-regelen eller del oppsettet ditt med en innstillingslenke."
+  ],
+  "example": "To lag uten forskyvning—6 px uskarphet i #ffffff med 95% opasitet og 18 px uskarphet i #22d3ee med 85% opasitet—gir: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Hvordan fungerer neonglød med CSS text-shadow?",
+      "a": "Neonglød stabler flere skyggelag uten forskyvning (0px horisontalt, 0px vertikalt) med økende uskarphetsradius—en lys kjerne fulgt av bredere mettede gløderinger."
+    },
+    {
+      "q": "Hvor mange skyggelag kan jeg legge til og dele?",
+      "a": "Du kan kombinere opptil 6 uavhengige lag. Når du kopierer innstillingslenken kodes tekstfarge, bakgrunnsfarge og hvert lag i URL-fragmentet etter # uten å sende data til noen server."
+    }
+  ],
+  "ui": {
+    "presets": "Forhåndsinnstillinger",
+    "presetSoft": "Myk",
+    "presetNeon": "Neonglød",
+    "presetRetro": "Hard retro",
+    "presetExtrude": "3D-ekstrudering",
+    "previewText": "Forhåndsvisningstekst",
+    "defaultPreviewText": "NEONGLØD",
+    "textColor": "Tekstfarge",
+    "bgColor": "Bakgrunn",
+    "layers": "Skyggelag",
+    "layer": "Lag",
+    "addLayer": "Legg til lag",
+    "removeLayer": "Fjern lag",
+    "x": "Horisontal forskyvning",
+    "y": "Vertikal forskyvning",
+    "blur": "Uskarphetsradius",
+    "alpha": "Opasitet",
+    "layerColor": "Lagfarge",
+    "invalidLink": "Ugyldig innstillingslenke. Viser standardverdier.",
+    "copyCss": "Kopier CSS"
+  }
+}

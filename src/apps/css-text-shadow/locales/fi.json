@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow ja neonhehku",
+  "title": "CSS text-shadow- ja neonhehkugeneraattori esikatselulla",
+  "summary": "Kerrosta CSS-tekstivarjoja tai neonhehkua ja kopioi valmis sääntö.",
+  "description": "Luo monikerroksisia CSS text-shadow- ja neonhehkuefektejä reaaliaikaisella esikatselulla. Säädä siirtymä, sumennus, peittävyys ja värit ja kopioi CSS.",
+  "keywords": "css text-shadow neonhehku typografia generaattori varjokerrokset suunnittelu",
+  "steps": [
+    "Valitse esiasetus (Pehmeä, Neonhehku, Kova retro tai 3D-ekstruusio) tai muokkaa tekstiä ja värejä.",
+    "Lisää enintään 6 varjokerrosta ja säädä vaaka-/pystysiirtymä, sumennussäde, peittävyys ja väri.",
+    "Kopioi luotu text-shadow CSS-sääntö tai jaa täsmällinen kokoonpano asetuslinkillä."
+  ],
+  "example": "Kaksi kerrosta ilman siirtymää—6 px sumennus värillä #ffffff (95% peittävyys) ja 18 px sumennus värillä #22d3ee (85% peittävyys)—tuottaa: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Miten neonhehku toimii CSS text-shadow -ominaisuudella?",
+      "a": "Neonhehku pinoaa useita nollasiirtymäisiä varjokerroksia (0px vaaka, 0px pysty) kasvavilla sumennussäteillä—kirkkaan ytimen ympärille leveämpiä kylläisiä kehiä."
+    },
+    {
+      "q": "Kuinka monta varjokerrosta voin lisätä ja jakaa?",
+      "a": "Voit yhdistää enintään 6 erillistä kerrosta. Asetuslinkin kopiointi koodaa tekstin värin, taustavärin ja kaikki kerrokset URL-fragmenttiin #-merkin jälkeen ilman tietojen lähettämistä palvelimelle."
+    }
+  ],
+  "ui": {
+    "presets": "Esiasetukset",
+    "presetSoft": "Pehmeä",
+    "presetNeon": "Neonhehku",
+    "presetRetro": "Kova retro",
+    "presetExtrude": "3D-ekstruusio",
+    "previewText": "Esikatseluteksti",
+    "defaultPreviewText": "NEONHEHKU",
+    "textColor": "Tekstin väri",
+    "bgColor": "Tausta",
+    "layers": "Varjokerrokset",
+    "layer": "Kerros",
+    "addLayer": "Lisää kerros",
+    "removeLayer": "Poista kerros",
+    "x": "Vaakasiirtymä",
+    "y": "Pystysiirtymä",
+    "blur": "Sumennussäde",
+    "alpha": "Peittävyys",
+    "layerColor": "Kerroksen väri",
+    "invalidLink": "Virheellinen asetuslinkki. Näytetään oletukset.",
+    "copyCss": "Kopioi CSS"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Cień tekstu CSS i efekt neonu",
+  "title": "Generator CSS text-shadow i efektu neonu na żywo",
+  "summary": "Twórz wielowarstwowe cienie tekstu CSS i poświatę neonową oraz kopiuj kod.",
+  "description": "Projektuj wielowarstwowe cienie CSS text-shadow i efekt neonu z podglądem na żywo. Ustaw przesunięcie, rozmycie, krycie i kolory, a potem skopiuj CSS.",
+  "keywords": "css text-shadow neon poświata generator cienie tekstu typografia",
+  "steps": [
+    "Wybierz preset (Miękki, Neon, Retro lub Wytłoczenie 3D) albo zmień tekst i kolory podglądu.",
+    "Dodaj maksymalnie 6 warstw cienia i dostosuj przesunięcie poziome/pionowe, rozmycie, krycie oraz kolor.",
+    "Skopiuj wygenerowaną regułę text-shadow CSS lub udostępnij konfigurację przez link."
+  ],
+  "example": "Dwie warstwy bez przesunięcia—6 px rozmycia w #ffffff (95% krycia) i 18 px rozmycia w #22d3ee (85% krycia)—dają: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Jak działa efekt neonu w CSS text-shadow?",
+      "a": "Efekt neonu nakłada kilka warstw cienia bez przesunięcia (0px w poziomie, 0px w pionie) z rosnącym promieniem rozmycia—jasny rdzeń otoczony szerszą nasyconą poświatą."
+    },
+    {
+      "q": "Ile warstw cienia mogę dodać i udostępnić?",
+      "a": "Możesz połączyć do 6 niezależnych warstw. Kopiowanie linku zapisuje kolor tekstu, tło i wszystkie warstwy we fragmencie URL po znaku # bez wysyłania danych na serwer."
+    }
+  ],
+  "ui": {
+    "presets": "Presety",
+    "presetSoft": "Miękki",
+    "presetNeon": "Efekt neonu",
+    "presetRetro": "Ostre retro",
+    "presetExtrude": "Wytłoczenie 3D",
+    "previewText": "Tekst podglądu",
+    "defaultPreviewText": "NEON GLOW",
+    "textColor": "Kolor tekstu",
+    "bgColor": "Tło",
+    "layers": "Warstwy cienia",
+    "layer": "Warstwa",
+    "addLayer": "Dodaj warstwę",
+    "removeLayer": "Usuń warstwę",
+    "x": "Przesunięcie poziome",
+    "y": "Przesunięcie pionowe",
+    "blur": "Promień rozmycia",
+    "alpha": "Krycie",
+    "layerColor": "Kolor warstwy",
+    "invalidLink": "Nieprawidłowy link ustawień. Pokazuję domyślne.",
+    "copyCss": "Kopiuj CSS"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow & neonglöd",
+  "title": "CSS text-shadow & neonglöd-generator med förhandsvisning",
+  "summary": "Skapa CSS-textskuggor eller neonglöd i flera lager och kopiera regeln.",
+  "description": "Bygg flerlagers CSS text-shadow och neoneffekter med liveförhandsvisning. Justera förskjutning, oskärpa, opacitet och färger och kopiera CSS.",
+  "keywords": "css text-shadow neonglöd typografi generator skugglager design",
+  "steps": [
+    "Välj en förinställning (Mjuk, Neonglöd, Hård retro eller 3D-extrudering) eller ändra text och färger.",
+    "Lägg till upp till 6 skugglager och justera horisontell/vertikal förskjutning, oskärpa, opacitet och färg.",
+    "Kopiera den genererade text-shadow CSS-regeln eller dela dina inställningar med en länk."
+  ],
+  "example": "Två lager utan förskjutning—6 px oskärpa i #ffffff med 95% opacitet och 18 px oskärpa i #22d3ee med 85% opacitet—ger: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Hur fungerar neonglöd i CSS text-shadow?",
+      "a": "Neonglöd staplar flera skugglager utan förskjutning (0px horisontellt, 0px vertikalt) med ökande oskärpa—en ljus kärna följd av bredare mättade glorior."
+    },
+    {
+      "q": "Hur många skugglager kan jag lägga till och dela?",
+      "a": "Du kan kombinera upp till 6 oberoende lager. När du kopierar inställningslänken kodas textfärg, bakgrundsfärg och varje lager i URL-fragmentet efter # utan att data skickas till någon server."
+    }
+  ],
+  "ui": {
+    "presets": "Förinställningar",
+    "presetSoft": "Mjuk",
+    "presetNeon": "Neonglöd",
+    "presetRetro": "Hård retro",
+    "presetExtrude": "3D-extrudering",
+    "previewText": "Förhandsvisningstext",
+    "defaultPreviewText": "NEONGLÖD",
+    "textColor": "Textfärg",
+    "bgColor": "Bakgrund",
+    "layers": "Skugglager",
+    "layer": "Lager",
+    "addLayer": "Lägg till lager",
+    "removeLayer": "Ta bort lager",
+    "x": "Horisontell förskjutning",
+    "y": "Vertikal förskjutning",
+    "blur": "Oskärperadie",
+    "alpha": "Opacitet",
+    "layerColor": "Lagerfärg",
+    "invalidLink": "Ogiltig inställningslänk. Visar standardvärden.",
+    "copyCss": "Kopiera CSS"
+  }
+}

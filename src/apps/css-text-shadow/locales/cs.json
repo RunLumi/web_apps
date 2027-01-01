@@ -1,0 +1,45 @@
+{
+  "name": "CSS text-shadow a neonová záře",
+  "title": "Generátor CSS text-shadow a neonové záře s náhledem",
+  "summary": "Skládejte vrstvy stínů textu CSS nebo neonovou záři a zkopírujte pravidlo.",
+  "description": "Vytvářejte vícevrstvé efekty CSS text-shadow a neonové záře s živým náhledem. Upravte posun, rozmazání, krytí i barvy a zkopírujte CSS kód.",
+  "keywords": "css text-shadow neonová záře generátor stín textu typografie",
+  "steps": [
+    "Vyberte předvolbu (Jemný, Neonová záře, Ostré retro nebo 3D extruze) nebo upravte text a barvy.",
+    "Přidejte až 6 vrstev stínu a dolaďte vodorovný/svislý posun, poloměr rozmazání, krytí a barvu.",
+    "Zkopírujte vygenerované pravidlo text-shadow CSS nebo sdílejte nastavení pomocí odkazu."
+  ],
+  "example": "Dvě vrstvy bez posunu—6 px rozmazání v #ffffff s 95% krytím a 18 px rozmazání v #22d3ee s 85% krytím—vytvoří: text-shadow: 0px 0px 6px rgb(255 255 255 / 95%), 0px 0px 18px rgb(34 211 238 / 85%);",
+  "faqs": [
+    {
+      "q": "Jak funguje neonová záře v CSS text-shadow?",
+      "a": "Neonová záře vrství několik stínů bez posunu (0px vodorovně, 0px svisle) s rostoucím poloměrem rozmazání—jasné jádro obklopené širší nasycenou září."
+    },
+    {
+      "q": "Kolik vrstev stínu mohu přidat a sdílet?",
+      "a": "Kombinovat můžete až 6 nezávislých vrstev. Kopírování odkazu uloží barvu textu, pozadí a každou vrstvu do fragmentu URL za # bez odesílání dat na server."
+    }
+  ],
+  "ui": {
+    "presets": "Předvolby",
+    "presetSoft": "Jemný",
+    "presetNeon": "Neonová záře",
+    "presetRetro": "Ostré retro",
+    "presetExtrude": "3D extruze",
+    "previewText": "Text náhledu",
+    "defaultPreviewText": "NEONOVÁ ZÁŘE",
+    "textColor": "Barva textu",
+    "bgColor": "Pozadí",
+    "layers": "Vrstvy stínu",
+    "layer": "Vrstva",
+    "addLayer": "Přidat vrstvu",
+    "removeLayer": "Odebrat vrstvu",
+    "x": "Vodorovný posun",
+    "y": "Svislý posun",
+    "blur": "Poloměr rozmazání",
+    "alpha": "Krytí",
+    "layerColor": "Barva vrstvy",
+    "invalidLink": "Neplatný odkaz nastavení. Zobrazuji výchozí hodnoty.",
+    "copyCss": "Kopírovat CSS"
+  }
+}
