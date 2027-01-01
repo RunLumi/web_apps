@@ -25,6 +25,8 @@
     "errorRange": "Introduce de 1 a 180 minutos enteros.",
     "note": "Cuenta atrás silenciosa. Mantén esta pestaña abierta. Reinicia para cambiar un intervalo en curso.",
     "switchToFocus": "Cambiar a concentración",
-    "switchToBreak": "Cambiar a descanso"
+    "switchToBreak": "Cambiar a descanso",
+    "fullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa"
   }
 }

@@ -25,6 +25,8 @@
     "errorRange": "Kasuta 1 kuni 180 täisminutit.",
     "note": "Vaikne tagasiloendus. Hoia see vaheleht lahti. Käimasoleva lõigu muutmiseks lähtesta taimer.",
     "switchToFocus": "Lülitu keskendumisele",
-    "switchToBreak": "Lülitu pausile"
+    "switchToBreak": "Lülitu pausile",
+    "fullscreen": "Täisekraan",
+    "exitFullscreen": "Välju täisekraanilt"
   }
 }

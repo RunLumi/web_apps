@@ -25,6 +25,8 @@
     "errorRange": "Gebruik hele minuten van 1 tot 180.",
     "note": "Stille aftelling. Houd dit tabblad open. Reset om een lopend interval te wijzigen.",
     "switchToFocus": "Naar focus wisselen",
-    "switchToBreak": "Naar pauze wisselen"
+    "switchToBreak": "Naar pauze wisselen",
+    "fullscreen": "Volledig scherm",
+    "exitFullscreen": "Volledig scherm sluiten"
   }
 }

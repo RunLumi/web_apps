@@ -25,6 +25,8 @@
     "errorRange": "Upišite cijeli broj minuta od 1 do 180.",
     "note": "Tihi odbrojavač. Ostavite ovu karticu otvorenom. Ponovno postavite da biste promijenili interval koji je u tijeku.",
     "switchToFocus": "Prijeđi na fokus",
-    "switchToBreak": "Prijeđi na pauzu"
+    "switchToBreak": "Prijeđi na pauzu",
+    "fullscreen": "Cijeli zaslon",
+    "exitFullscreen": "Izađi iz cijelog zaslona"
   }
 }

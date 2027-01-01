@@ -25,6 +25,8 @@
     "errorRange": "Usa da 1 a 180 minuti interi.",
     "note": "Conto alla rovescia silenzioso. Tieni aperta questa scheda. Azzera per modificare un intervallo in corso.",
     "switchToFocus": "Passa a concentrazione",
-    "switchToBreak": "Passa a pausa"
+    "switchToBreak": "Passa a pausa",
+    "fullscreen": "Schermo intero",
+    "exitFullscreen": "Esci da schermo intero"
   }
 }

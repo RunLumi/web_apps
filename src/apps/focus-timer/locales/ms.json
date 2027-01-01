@@ -25,6 +25,8 @@
     "errorRange": "Gunakan 1 hingga 180 minit penuh.",
     "note": "Kiraan detik senyap. Biarkan tab ini terbuka. Tetapkan semula untuk menukar sesi yang sedang berjalan.",
     "switchToFocus": "Tukar kepada fokus",
-    "switchToBreak": "Tukar kepada rehat"
+    "switchToBreak": "Tukar kepada rehat",
+    "fullscreen": "Skrin penuh",
+    "exitFullscreen": "Keluar skrin penuh"
   }
 }

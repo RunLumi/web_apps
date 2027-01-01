@@ -250,6 +250,39 @@ test('focus timer uses elapsed time and supports pause and break', async ({ page
   await page.getByRole('button', { name: 'Switch to break' }).click();
   await expect(page.getByRole('timer')).toHaveText('05:00');
 });
+test('focus timer full-screen mode fills the viewport, enlarges the dial, and exits on Escape', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await open(page, '/focus-timer');
+  const toggle = page.getByRole('button', { name: 'Full screen' });
+  await toggle.click();
+  const panel = page.locator('.timer');
+  await expect(panel).toHaveClass(/\bfullscreen\b/);
+  const box = await panel.boundingBox();
+  expect(box && box.width >= 1279 && box.height >= 899).toBe(true);
+  const statSize = await page
+    .locator('.dial .stat')
+    .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(statSize).toBeGreaterThan(80);
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.clock.fastForward(2000);
+  await expect(page.getByRole('timer')).toHaveText(/24:5[78]/);
+  // Exit via Escape and verify focus returns to the toggle button.
+  await page.keyboard.press('Escape');
+  await expect(panel).not.toHaveClass(/\bfullscreen\b/);
+  await expect(page.getByRole('button', { name: 'Full screen' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Full screen' })).toBeFocused();
+  // Ensure narrow mobile viewport never overflows horizontally in full-screen mode.
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.getByRole('button', { name: 'Full screen' }).click();
+  await expect(panel).toHaveClass(/\bfullscreen\b/);
+  const overflow = await panel.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+  expect(overflow).toBe(false);
+  await page.getByRole('button', { name: 'Exit full screen' }).click();
+  await expect(panel).not.toHaveClass(/\bfullscreen\b/);
+});
 test('coffee scale targets and timed pours update together', async ({ page }) => {
   await page.clock.install();
   await open(page, '/pour-over-coffee');

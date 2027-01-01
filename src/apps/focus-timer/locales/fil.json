@@ -25,6 +25,8 @@
     "errorRange": "Gumamit ng buong minuto mula 1 hanggang 180.",
     "note": "Tahimik na countdown. Panatilihing bukas ang tab na ito. I-reset para baguhin ang tumatakbong interval.",
     "switchToFocus": "Lumipat sa pokus",
-    "switchToBreak": "Lumipat sa pahinga"
+    "switchToBreak": "Lumipat sa pahinga",
+    "fullscreen": "Buong screen",
+    "exitFullscreen": "Lumabas sa buong screen"
   }
 }
