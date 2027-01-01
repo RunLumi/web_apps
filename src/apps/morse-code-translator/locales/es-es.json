@@ -20,8 +20,8 @@
       "a": "Un punto dura 1 unidad, una raya 3 unidades, la pausa entre elementos de un mismo carácter 1 unidad, la pausa entre caracteres 3 unidades y la pausa entre palabras 7 unidades. En la salida de texto estándar, los caracteres se separan con un espacio y las palabras con una barra inclinada rodeada de espacios ( / )."
     },
     {
-      "q": "¿Cómo gestiona la herramienta los acentos vietnamitas y la exportación de audio WAV?",
-      "a": "Activa «Quitar tildes y diacríticos» para eliminar automáticamente las marcas diacríticas, como las tildes vietnamitas, y convertir đ/Đ en D, de modo que los mensajes se traduzcan limpiamente a código Morse internacional. Todo se ejecuta en tu navegador: lo que escribes nunca se envía a la herramienta ni se guarda en ella. Las descargas WAV son PCM mono de 16 bits sin comprimir, a 44.100 Hz, con una rampa suave de coseno alzado de 5 ms en cada tono para evitar clics."
+      "q": "¿Cómo gestiona la herramienta las letras con tilde y la exportación de audio WAV?",
+      "a": "Activa «Quitar tildes y diacríticos» para eliminar automáticamente las tildes y otras marcas diacríticas, incluidas las vietnamitas, y convertir đ/Đ en D, de modo que los mensajes se traduzcan limpiamente a código Morse internacional. Todo se ejecuta en tu navegador: lo que escribes nunca se envía a la herramienta ni se guarda en ella. Las descargas WAV son PCM mono de 16 bits sin comprimir, a 44.100 Hz, con una rampa suave de coseno alzado de 5 ms en cada tono para evitar clics."
     }
   ],
   "ui": {
@@ -39,7 +39,7 @@
     "inputTextPlaceholder": "Escribe letras, números o signos de puntuación (p. ej., SOS RUNLUMI)...",
     "inputMorseLabel": "Entrada de código Morse",
     "inputMorsePlaceholder": "Usa . y -, espacio entre letras y / entre palabras",
-    "stripDiacriticsLabel": "Quitar tildes y diacríticos (p. ej., đ → D) para un CW limpio",
+    "stripDiacriticsLabel": "Quitar tildes y diacríticos (p. ej., é → E, đ → D) para un CW limpio",
     "charWpmLabel": "Velocidad de caracteres (WPM)",
     "effectiveWpmLabel": "Velocidad Farnsworth (WPM)",
     "wpmUnit": "WPM",

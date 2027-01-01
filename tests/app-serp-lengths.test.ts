@@ -106,6 +106,9 @@ const APPS = [
   'quadratic-equation-solver',
   'minecraft-circle-generator',
   'packing-slip-creator',
+  'morse-code-translator',
+  'ieee754-float-visualizer',
+  'bitwise-operator-calculator',
 ] as const;
 
 for (const slug of APPS) {

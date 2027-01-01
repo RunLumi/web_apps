@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
   CHAR_TO_MORSE,
@@ -319,5 +320,16 @@ describe('morse-code-translator pure logic', () => {
     // S (300 ms) + word gap (420 ms) + O (660 ms) = 1380 ms
     assert.equal(acrossSched.schedule.totalDurationMs, 1380);
     assert.ok(acrossSched.schedule.events.every((ev) => ev.tokenIndex !== 1));
+  });
+
+  // Source-text check: node cannot render the TSX island.
+  it('announces only play and stop to screen readers, not every dit and dah', () => {
+    const app = new URL('../src/apps/morse-code-translator/App.tsx', import.meta.url);
+    const source = readFileSync(app, 'utf8');
+    const live = [...source.matchAll(/<(\w+)[^<>]*?(?:aria-live=|role="status")[^<>]*?>([^<]*)/g)];
+    assert.deepEqual(
+      live.map((match) => match[2].trim()),
+      ['{isPlaying ? ui.statusPlaying : ui.statusIdle}'],
+    );
   });
 });

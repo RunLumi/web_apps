@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Copy, Download, Range } from '../../components/Controls';
 import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
+import { getLocale } from '../../lib/i18n/locales';
 import type { AppProps } from '../../lib/model';
 import {
   buildBlueprintSvg,
@@ -10,7 +11,9 @@ import {
   is3dMode,
   MAX_SIZE,
   MIN_SIZE,
+  stackUnit,
   totalLayersFor,
+  viewLayerLabel,
   type ShapeMode,
   type ShapePlan,
   type ThicknessMode,
@@ -68,7 +71,7 @@ function formatStacks(
   lang: AppProps['lang'],
   ui: Record<string, string>,
 ): string {
-  const unit = stacks === 1 ? ui.stackOne : ui.stackMany;
+  const unit = stackUnit(getLocale(lang).code, stacks, ui.stackOne, ui.stackMany);
   return `${formatNumber(lang, stacks)} ${unit} + ${formatNumber(lang, remainder)}`;
 }
 
@@ -740,6 +743,11 @@ export default function App({ lang, ui, common }: AppProps) {
                               <button
                                 type="button"
                                 className={active ? 'btn primary' : 'btn'}
+                                aria-label={viewLayerLabel(
+                                  ui.viewLayer,
+                                  ui.colLayer,
+                                  formatNumber(lang, layer.y),
+                                )}
                                 onClick={() => setLayerY(layer.y)}
                               >
                                 {ui.viewLayer}

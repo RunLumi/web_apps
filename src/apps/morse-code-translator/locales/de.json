@@ -20,8 +20,8 @@
       "a": "Ein Punkt dauert 1 Einheit, ein Strich 3 Einheiten, die Pause zwischen Elementen innerhalb desselben Zeichens 1 Einheit, die Pause zwischen Zeichen 3 Einheiten und die Pause zwischen Wörtern 7 Einheiten. In der Standardausgabe sind Zeichen durch ein Leerzeichen getrennt und Wörter durch einen Schrägstrich mit Leerzeichen davor und danach ( / )."
     },
     {
-      "q": "Wie geht das Tool mit vietnamesischen Akzenten und WAV-Audioexporten um?",
-      "a": "Aktiviere „Diakritische Zeichen entfernen“, um diakritische Zeichen wie vietnamesische Akzente automatisch zu entfernen und đ/Đ in D umzuwandeln. So lassen sich Nachrichten sauber in internationalen Morsecode übersetzen. Alles läuft im Browser: Deine Eingabe wird nicht an das Tool gesendet und dort nicht gespeichert. WAV-Downloads sind unkomprimiertes 16-Bit-Mono-PCM mit 44.100 Hz und einer weichen Raised-Cosine-Rampe von 5 ms an jedem Ton, um Klickgeräusche zu vermeiden."
+      "q": "Wie geht das Tool mit Buchstaben mit Akzent und WAV-Audioexporten um?",
+      "a": "Aktiviere „Diakritische Zeichen entfernen“, um Akzente und andere diakritische Zeichen, auch vietnamesische, automatisch zu entfernen und đ/Đ in D umzuwandeln. So lassen sich Nachrichten sauber in internationalen Morsecode übersetzen. Alles läuft im Browser: Deine Eingabe wird nicht an das Tool gesendet und dort nicht gespeichert. WAV-Downloads sind unkomprimiertes 16-Bit-Mono-PCM mit 44.100 Hz und einer weichen Raised-Cosine-Rampe von 5 ms an jedem Ton, um Klickgeräusche zu vermeiden."
     }
   ],
   "ui": {
@@ -39,7 +39,7 @@
     "inputTextPlaceholder": "Buchstaben, Ziffern oder Satzzeichen eingeben (z. B. SOS RUNLUMI) ...",
     "inputMorseLabel": "Morsecode-Eingabe",
     "inputMorsePlaceholder": "Verwende . und -, Leerzeichen zwischen Buchstaben, / zwischen Wörtern",
-    "stripDiacriticsLabel": "Diakritische Zeichen entfernen (z. B. đ → D) für sauberes CW",
+    "stripDiacriticsLabel": "Diakritische Zeichen entfernen (z. B. é → E, đ → D) für sauberes CW",
     "charWpmLabel": "Zeichengeschwindigkeit (WPM)",
     "effectiveWpmLabel": "Farnsworth-Geschwindigkeit (WPM)",
     "wpmUnit": "WPM",

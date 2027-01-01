@@ -302,3 +302,22 @@ test('large integer coefficients keep the exact discriminant above 2^53', () => 
   assert.ok(Math.abs(roots[0] + 0.499999998) < 1e-12);
   assert.ok(Math.abs(roots[1] + 0.5) < 1e-12);
 });
+
+test('completing the square takes its right side from the discriminant, not a cancelling sum', () => {
+  // -c/a + (b/2a)² rounded to -2.7756e-17, so two real roots read "(x + 0.5)² < 0" and "±0".
+  const res = solveQuadratic(1e9, 999999998, 249999999);
+  if (!res.ok) assert.fail(res.error);
+  assert.equal(res.data.completingSquareSteps?.factoredSquare, '(x + 0.5)² = 1e-18');
+  assert.equal(res.data.completingSquareSteps?.takeRoot, 'x + 0.5 = ±1e-9');
+});
+
+test('a negative denominator is bracketed in the simplified formula step', () => {
+  const simplified = (a: number, b: number, c: number) => {
+    const res = solveQuadratic(a, b, c);
+    if (!res.ok) assert.fail(res.error);
+    return res.data.quadraticSteps?.simplified;
+  };
+  assert.equal(simplified(-2, 4, 6), 'x = (-4 ± 8) / (-4)');
+  assert.equal(simplified(-1, -2, -1), 'x = 2 / (-2)');
+  assert.equal(simplified(-1, 0, -4), 'x = (0 ± 4i) / (-2)');
+});

@@ -491,7 +491,8 @@ export function decodeBits(
       const quietMask = 1n << BigInt(format.mantBits - 1);
       isQuietNaN = (mantissaBits & quietMask) !== 0n;
       exactDecimal = 'NaN';
-      shortDecimal = 'NaN';
+      // The parser reads '-NaN', so switching to decimal mode keeps the sign bit.
+      shortDecimal = signBit === 1 ? '-NaN' : 'NaN';
       significandDisplay = 'NaN';
     }
   } else if (exponentBits === 0) {

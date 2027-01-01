@@ -1,8 +1,8 @@
 {
   "name": "Trực quan hóa số thực IEEE 754",
-  "title": "Trực quan hóa nhị phân số thực IEEE 754 — half, single & double precision",
+  "title": "IEEE 754: đổi số thực sang nhị phân và hex (float32, 64)",
   "summary": "Khám phá và bật/tắt từng bit dấu, số mũ, phần trị của số thực IEEE 754 Binary16, Binary32 và Binary64 kèm giá trị thập phân chính xác bằng BigInt, sai số làm tròn và ULP.",
-  "description": "Công cụ trực quan hóa dấu phẩy động IEEE 754 chạy hoàn toàn trên trình duyệt. Chuyển đổi qua lại giữa thập phân, hex và nhị phân cho float16, float32, float64; nhấp vào từng bit để đảo trực tiếp; xem giá trị thập phân lưu trữ chính xác (như lý do 0.1 được lưu thành 0.100000001490116119384765625), sai số làm tròn, ULP và công thức từng bước.",
+  "description": "Đổi qua lại thập phân, hex, nhị phân theo IEEE 754 (float16, 32, 64). Đảo từng bit, xem giá trị lưu chính xác, sai số làm tròn và ULP.",
   "keywords": "ieee 754 dấu phẩy động số thực nhị phân float32 float64 float16 binary16 binary32 binary64 mantissa exponent ulp sai số làm tròn 0.1",
   "steps": [
     "Chọn định dạng độ chính xác—Binary16 (nửa, 16-bit), Binary32 (đơn, 32-bit) hoặc Binary64 (kép, 64-bit)—rồi chọn kiểu nhập thập phân, thập lục phân (hex) hoặc nhị phân và nhập số hoặc chọn giá trị mẫu.",

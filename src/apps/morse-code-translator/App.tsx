@@ -432,14 +432,14 @@ export default function App({ lang, ui, common }: AppProps) {
     maximumFractionDigits: 2,
   });
 
-  const statusLine = useMemo(() => {
-    if (!isPlaying) return ui.statusIdle;
-    if (!activeEvent) return ui.statusPlaying;
+  // Changes with every dit and dah, so it stays outside the live region.
+  const statusDetail = useMemo(() => {
+    if (!isPlaying || !activeEvent) return '';
     if (activeEvent.on && activeToken) {
       const symLabel = activeEvent.symbol === '.' ? ui.ditShort : ui.dahShort;
-      return `${ui.statusPlaying} · ${activeToken.char} (${symLabel})`;
+      return ` · ${activeToken.char} (${symLabel})`;
     }
-    return `${ui.statusPlaying} · ${ui.statusGap}`;
+    return ` · ${ui.statusGap}`;
   }, [activeEvent, activeToken, isPlaying, ui]);
 
   const groupedReference = useMemo(() => {
@@ -653,7 +653,7 @@ export default function App({ lang, ui, common }: AppProps) {
           >
             <div className="row" style={{ gap: '0.85rem', alignItems: 'center' }}>
               <div
-                role="status"
+                role="img"
                 aria-label={ui.lampAria}
                 style={{
                   width: '2.75rem',
@@ -674,11 +674,12 @@ export default function App({ lang, ui, common }: AppProps) {
                 }}
               />
               <div className="stack" style={{ gap: '0.15rem' }}>
-                <strong aria-live="polite" style={{ letterSpacing: '0.04em' }}>
+                <strong style={{ letterSpacing: '0.04em' }}>
                   {isLampOn ? ui.lampOnLabel : ui.lampOffLabel}
                 </strong>
-                <span className="meta" aria-live="polite">
-                  {statusLine}
+                <span className="meta">
+                  <span role="status">{isPlaying ? ui.statusPlaying : ui.statusIdle}</span>
+                  {statusDetail}
                 </span>
               </div>
             </div>
