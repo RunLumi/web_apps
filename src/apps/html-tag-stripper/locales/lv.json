@@ -1,0 +1,44 @@
+{
+  "name": "HTML tagu noņēmējs",
+  "title": "Noņemiet HTML tagus un skriptus tīram tekstam",
+  "summary": "Pārveidojiet neapstrādātu HTML tīrā tekstā, noņemot tagus, komentārus un skriptus un atkodējot HTML entītijas.",
+  "description": "Ielīmējiet HTML, lai noņemtu tagus, komentārus un script/style/SVG blokus, saglabātu rindu pārtraukumus un saites un atkodētu entītijas.",
+  "keywords": "noņemt html tagus html uz tekstu atkodēt html entītijas tīrīt html",
+  "steps": [
+    "Ielīmējiet ievades laukā HTML marķējumu līdz 1 000 000 rakstzīmēm.",
+    "Pārslēdziet rindu pārtraukumus, HTML komentārus, script/style/SVG noņemšanu, entītiju atkodēšanu un saišu URL.",
+    "Pārbaudiet tagu, vārdu un rakstzīmju skaitu un kopējiet vai lejupielādējiet teksta failu."
+  ],
+  "example": "Ielīmējot \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" ar visām opcijām ieslēgtām, tiek noņemti 10 tagi (ieskaitot skripta saturu) un izvadīts \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 vārdi, 47 rakstzīmes).",
+  "faqs": [
+    {
+      "q": "Kā rīks droši apstrādā script, style un SVG blokus?",
+      "a": "Tā vietā, lai palaistu HTML pārlūka DOM vai izmantotu trauslas regulārās izteiksmes, tas skenē kodu ar tīru stāvokļu automātu. Kad opcija ir ieslēgta, script, style, noscript un svg bloki tiek atmesti kopā ar saturu."
+    },
+    {
+      "q": "Kuri saišu URL tiek saglabāti?",
+      "a": "Iekavās aiz saites teksta tiek pievienotas tikai drošas http://, https:// un mailto: saites. Nedroši protokoli, piemēram, javascript: vai data:, tiek ignorēti."
+    },
+    {
+      "q": "Vai HTML entītijas tiek atkodētas bez dubultas atkodēšanas?",
+      "a": "Jā. Nosauktās entītijas (&amp;, &nbsp;, &mdash;), kā arī decimālās un heksadecimālās atsauces tiek atkodētas vienā piegājienā, un nederīgi koda punkti paliek nemainīti."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML ievade",
+    "clear": "Notīrīt",
+    "loadExample": "Ielādēt piemēru",
+    "placeholder": "Ielīmējiet HTML marķējumu šeit…",
+    "preserveLineBreaks": "Saglabāt rindu pārtraukumus un saraksta aizzīmes",
+    "removeComments": "Noņemt HTML komentārus",
+    "removeScriptsAndStyles": "Noņemt script, style, noscript un SVG saturu",
+    "decodeEntities": "Atkodēt HTML entītijas (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Saglabāt saišu URL aiz saites teksta",
+    "outputHeading": "Tīrs teksts",
+    "tagsRemoved": "tagi noņemti",
+    "words": "vārdi",
+    "chars": "rakstzīmes",
+    "emptyPrompt": "Ielīmējiet HTML marķējumu, lai iegūtu tīru tekstu.",
+    "errorLimit": "Ievade ir pārāk gara (maksimums 1 000 000 rakstzīmes)."
+  }
+}

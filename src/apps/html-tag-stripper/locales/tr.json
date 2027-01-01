@@ -1,0 +1,44 @@
+{
+  "name": "HTML Etiket Temizleyici",
+  "title": "HTML etiketlerini ve scriptleri silip düz metin çıkar",
+  "summary": "Ham HTML kodunu etiketleri, yorumları ve scriptleri temizleyip HTML varlıklarını çözerek düz metne dönüştürün.",
+  "description": "HTML yapıştırın; etiketleri, yorumları ve script/style/SVG bloklarını silin, satır sonlarını ve güvenli bağlantıları koruyun.",
+  "keywords": "html etiket temizleyici html düz metin html entity çözme html temizleme",
+  "steps": [
+    "Giriş kutusuna en fazla 1.000.000 karakterlik HTML kodu yapıştırın.",
+    "Satır sonları, HTML yorumları, script/style/SVG silme, varlık çözme ve bağlantı URL'si seçeneklerini ayarlayın.",
+    "Silinen etiket, kelime ve karakter sayısını kontrol edip düz metni kopyalayın veya indirin."
+  ],
+  "example": "\"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" metni tüm seçenekler açıkken yapıştırıldığında 10 etiket (script içeriği dahil) silinir ve \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 kelime, 47 karakter) üretilir.",
+  "faqs": [
+    {
+      "q": "Araç script, style ve SVG bloklarını güvenle nasıl işler?",
+      "a": "HTML'i tarayıcı DOM'unda çalıştırmak veya kırılgan regex kullanmak yerine saf bir durum makinesi ayrıştırıcısıyla tarar. Seçenek açıkken script, style, noscript ve svg blokları içerikleriyle birlikte atılır."
+    },
+    {
+      "q": "Bağlantı URL'lerini koru açıkken hangi bağlantılar kalır?",
+      "a": "Yalnızca güvenli http://, https:// ve mailto: bağlantıları bağlantı metninden sonra parantez içinde eklenir. javascript: veya data: gibi güvensiz protokoller yok sayılır."
+    },
+    {
+      "q": "HTML varlıkları çift çözümleme olmadan güvenli çözülür mü?",
+      "a": "Evet. &amp;, &nbsp; ve &mdash; gibi adlı varlıklar ile ondalık ve onaltılık karakter referansları tek geçişte çözülür; geçersiz kod noktaları değiştirilmez."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML girişi",
+    "clear": "Temizle",
+    "loadExample": "Örnek yükle",
+    "placeholder": "HTML kodunu buraya yapıştırın…",
+    "preserveLineBreaks": "Satır sonlarını ve liste maddelerini koru",
+    "removeComments": "HTML yorumlarını sil",
+    "removeScriptsAndStyles": "script, style, noscript ve SVG içeriklerini sil",
+    "decodeEntities": "HTML varlıklarını çöz (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Bağlantı URL'lerini metinden sonra koru",
+    "outputHeading": "Temiz düz metin",
+    "tagsRemoved": "etiket silindi",
+    "words": "kelime",
+    "chars": "karakter",
+    "emptyPrompt": "Temiz düz metin çıkarmak için HTML yapıştırın.",
+    "errorLimit": "Giriş çok uzun (en fazla 1.000.000 karakter)."
+  }
+}

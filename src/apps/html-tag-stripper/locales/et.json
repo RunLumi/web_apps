@@ -1,0 +1,44 @@
+{
+  "name": "HTML-märgendite eemaldaja",
+  "title": "Eemalda HTML-märgendid ja skriptid puhtaks tekstiks",
+  "summary": "Teisenda toores HTML puhtaks tekstiks, eemaldades märgendid, kommentaarid ja skriptid ning dekodeerides HTML-olemid.",
+  "description": "Kleebi HTML märgendite, kommentaaride ja script/style/SVG plokkide eemaldamiseks, reavahetuste ja linkide säilitamiseks ning dekodeerimiseks.",
+  "keywords": "eemalda html märgendid html puhtaks tekstiks html olemite dekodeerimine puhasta html",
+  "steps": [
+    "Kleebi sisendkasti kuni 1 000 000 märgi pikkune HTML-kood.",
+    "Vali reavahetuste, HTML-kommentaaride, script/style/SVG eemaldamise, olemite dekodeerimise ja lingi URL-ide seaded.",
+    "Vaata märgendite, sõnade ja märkide arvu ning kopeeri või laadi alla tekstifail."
+  ],
+  "example": "Kleepides \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" kõigi valikutega sees, eemaldatakse 10 märgendit (kaasa arvatud skripti sisu) ja väljundiks on \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 sõna, 47 märki).",
+  "faqs": [
+    {
+      "q": "Kuidas tööriist script-, style- ja SVG-plokke ohutult käsitleb?",
+      "a": "HTML-i brauseri DOM-is käivitamise või habraste regulaaravaldiste asemel skannib see koodi puhta olekumasinaga. Valiku seesolekul eemaldatakse script-, style-, noscript- ja svg-plokid koos sisuga."
+    },
+    {
+      "q": "Millised lingi URL-id säilitatakse?",
+      "a": "Lingi teksti järele sulgudesse lisatakse ainult turvalised http://, https:// ja mailto: lingid. Ebaturvalised protokollid nagu javascript: või data: jäetakse välja."
+    },
+    {
+      "q": "Kas HTML-olemid dekodeeritakse ilma topeltdekodeerimiseta?",
+      "a": "Jah. Nimega olemid (&amp;, &nbsp;, &mdash;) ning kümnend- ja kuueteistkümnendviited dekodeeritakse ühe läbimisega ning vigased koodipunktid jäetakse muutmata."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML-sisend",
+    "clear": "Tühjenda",
+    "loadExample": "Laadi näide",
+    "placeholder": "Kleebi HTML-kood siia…",
+    "preserveLineBreaks": "Säilita reavahetused ja loendipunktid",
+    "removeComments": "Eemalda HTML-kommentaarid",
+    "removeScriptsAndStyles": "Eemalda script-, style-, noscript- ja SVG-sisu",
+    "decodeEntities": "Dekodeeri HTML-olemid (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Säilita lingi URL-id lingiteksti järel",
+    "outputHeading": "Puhas tekst",
+    "tagsRemoved": "märgendit eemaldatud",
+    "words": "sõna",
+    "chars": "märki",
+    "emptyPrompt": "Puhta teksti eraldamiseks kleebi HTML-kood.",
+    "errorLimit": "Sisend on liiga pikk (maksimaalselt 1 000 000 märki)."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Pantanggal ng HTML Tag",
+  "title": "Tanggalin ang HTML tags at scripts para sa plain text",
+  "summary": "Gawing malinis na plain text ang HTML markup sa pagtanggal ng tags, comments, scripts, at pag-decode ng entities.",
+  "description": "I-paste ang HTML upang tanggalin ang tags, comments, at script/style/SVG blocks, panatilihin ang line breaks at links, at mag-decode.",
+  "keywords": "tanggalin html tags html to plain text decode html entities linisin html",
+  "steps": [
+    "I-paste ang HTML markup na hanggang 1,000,000 character sa input box.",
+    "I-toggle ang line breaks, HTML comments, pagtanggal ng script/style/SVG, entity decoding, at link URLs.",
+    "Suriin ang bilang ng tags, salita, at character, saka kopyahin o i-download ang plain text file."
+  ],
+  "example": "Ang pag-paste ng \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" habang naka-on ang lahat ng opsyon ay nag-aalis ng 10 tags (kasama ang script body) at naglalabas ng \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 na salita, 47 character).",
+  "faqs": [
+    {
+      "q": "Paano ligtas na hinahawakan ang script, style, at SVG blocks?",
+      "a": "Sa halip na patakbuhin ang HTML sa DOM o gumamit ng mahinang regex, ini-scan ito gamit ang purong character state-machine parser. Kapag naka-on, inaalis ang script, style, noscript, at svg kasama ang laman nito."
+    },
+    {
+      "q": "Aling link URLs ang pinananatili kapag naka-on ito?",
+      "a": "Tanging ligtas na http://, https://, at mailto: links lamang ang idinadagdag sa panaklong pagkatapos ng link text. Hindi isinasama ang hindi ligtas na protocol tulad ng javascript: o data:."
+    },
+    {
+      "q": "Ligtas bang dine-decode ang HTML entities nang walang double-unescaping?",
+      "a": "Oo. Ang named entities tulad ng &amp;, &nbsp;, at &mdash; pati decimal at hex numeric references ay dine-decode sa iisang pass at hindi binabago ang invalid code points."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML input",
+    "clear": "Burahin",
+    "loadExample": "I-load ang halimbawa",
+    "placeholder": "I-paste ang HTML markup dito…",
+    "preserveLineBreaks": "Panatilihin ang line breaks at list bullets",
+    "removeComments": "Tanggalin ang HTML comments",
+    "removeScriptsAndStyles": "Tanggalin ang laman ng script, style, noscript, at SVG",
+    "decodeEntities": "I-decode ang HTML entities (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Panatilihin ang link URLs pagkatapos ng link text",
+    "outputHeading": "Malinis na plain text",
+    "tagsRemoved": "tag na natanggal",
+    "words": "salita",
+    "chars": "character",
+    "emptyPrompt": "I-paste ang HTML markup para makuha ang malinis na plain text.",
+    "errorLimit": "Masyadong mahaba ang input (maximum na 1,000,000 character)."
+  }
+}
