@@ -1,0 +1,45 @@
+{
+  "name": "Markdown do czystego HTML",
+  "title": "Konwertuj Markdown na czysty, bezpieczny kod HTML",
+  "summary": "Podglądaj Markdown bezpiecznie i eksportuj semantyczny kod HTML.",
+  "description": "Wpisz lub wklej Markdown, aby zobaczyć nagłówki, listy zadań, bloki kodu i tabele GFM oraz pobrać czysty HTML z ucieczką skryptów.",
+  "keywords": "markdown html konwerter podgląd sanityzacja gfm tabela lista zadań eksport",
+  "steps": [
+    "Wklej lub wpisz Markdown do 500 000 znaków, w tym nagłówki, listy, bloki kodu i tabele GFM.",
+    "Wybierz dodawanie atrybutów id do nagłówków lub opakowanie wyniku w samodzielny dokument HTML5.",
+    "Sprawdź podgląd lub źródło HTML, a następnie skopiuj kod lub pobierz plik .html."
+  ],
+  "example": "Wpisanie \"# Release Notes\" i \"Ship **safe** [docs](https://runlumi.app).\" z włączonymi identyfikatorami nagłówków daje <h1 id=\"release-notes\">Release Notes</h1> oraz <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 nagłówek, 5 słów).",
+  "faqs": [
+    {
+      "q": "Jak obsługiwane są surowe tagi HTML i niebezpieczne linki?",
+      "a": "Wszystkie znaki HTML (&, <, >, cudzysłowy) w tekście Markdown są zamieniane na encje, dzięki czemu <script>, <iframe> czy onerror nie mogą się wykonać. Linki i obrazy pozwalają tylko na https://, http://, mailto:, kotwice # i ścieżki zaczynające się od /."
+    },
+    {
+      "q": "Jakie funkcje Markdown i GFM są obsługiwane?",
+      "a": "Nagłówki (# do ######) z opcjonalnymi atrybutami id, pogrubienie, kursywa, przekreślenie, kod inline, bloki kodu, cytaty, listy, listy zadań GFM (- [x] i - [ ]), tabele z wyrównaniem oraz linie poziome."
+    },
+    {
+      "q": "Czy mój Markdown opuszcza tę kartę przeglądarki?",
+      "a": "Nie. Parsowanie, bezpieczny podgląd AST i eksport HTML działają lokalnie w przeglądarce. Tekst nie jest wysyłany na serwer, zapisywany ani dodawany do adresu strony."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Źródło Markdown",
+    "clear": "Wyczyść",
+    "loadExample": "Wczytaj przykład",
+    "placeholder": "# Nagłówek\n\nWpisz **Markdown** tutaj…",
+    "headingIds": "Dodaj atrybuty id do nagłówków",
+    "fullDocument": "Opakuj w samodzielny dokument HTML5",
+    "outputHeading": "Wynik HTML",
+    "previewTab": "Podgląd",
+    "htmlTab": "Źródło HTML",
+    "headings": "nagłówków",
+    "words": "słów",
+    "bytes": "bajtów",
+    "emptyPrompt": "Wpisz lub wklej Markdown, aby podejrzeć i wyeksportować czysty HTML.",
+    "errorLimit": "Dane wejściowe przekraczają limit 500 000 znaków.",
+    "sample": "# Opis projektu\n\nTwórz **czyste** i *czytelne* notatki z [Lumi](https://runlumi.app).\n\n- [x] Ucieczka surowego HTML\n- [ ] Eksport samodzielnego `.html`\n\n```ts\nconst safe = true;\n```\n\n| Funkcja | Status |\n| :--- | :---: |\n| Tabele | Gotowe |\n| Linki | Filtrowane |"
+  }
+}

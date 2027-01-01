@@ -1,0 +1,45 @@
+{
+  "name": "Markdown a HTML net",
+  "title": "Converteix Markdown a HTML net i segur contra XSS",
+  "summary": "Previsualitza Markdown amb seguretat i exporta HTML semàntic net.",
+  "description": "Escriu o enganxa Markdown per veure títols, llistes de tasques, blocs de codi i taules GFM, i baixa HTML net sense scripts executables.",
+  "keywords": "markdown html convertidor previsualització gfm taula llista tasques exportació",
+  "steps": [
+    "Enganxa o escriu Markdown de fins a 500.000 caràcters amb títols, llistes, blocs de codi i taules GFM.",
+    "Tria si vols afegir identificadors slug als títols o embolcallar la sortida en un document HTML5 independent.",
+    "Revisa la previsualització o el codi font HTML i copia el marcatge o baixa un fitxer .html."
+  ],
+  "example": "Introduir \"# Release Notes\" i \"Ship **safe** [docs](https://runlumi.app).\" amb els ID de títol activats genera <h1 id=\"release-notes\">Release Notes</h1> i <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 títol, 5 paraules).",
+  "faqs": [
+    {
+      "q": "Com es tracten les etiquetes HTML en brut i els enllaços insegurs?",
+      "a": "Tots els caràcters HTML (&, <, >, cometes) del text Markdown s’escapen en entitats perquè <script>, <iframe> o onerror no puguin executar-se. Els enllaços i imatges només permeten https://, http://, mailto:, àncores # i rutes relatives que comencin per /."
+    },
+    {
+      "q": "Quines funcions de Markdown i GFM són compatibles?",
+      "a": "Títols (# a ######) amb ID opcionals, negreta, cursiva, ratllat, codi en línia, blocs de codi, cites, llistes, llistes de tasques GFM (- [x] i - [ ]), taules amb alineació i línies horitzontals."
+    },
+    {
+      "q": "El meu Markdown surt d’aquesta pestanya del navegador?",
+      "a": "No. L’anàlisi, la previsualització segura d’AST i l’exportació HTML s’executen localment al navegador. No s’envia a cap servidor, no es desa ni s’afegeix a l’adreça."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Codi font Markdown",
+    "clear": "Esborra",
+    "loadExample": "Carrega exemple",
+    "placeholder": "# Títol\n\nEscriu **Markdown** aquí…",
+    "headingIds": "Afegeix atributs id als títols",
+    "fullDocument": "Embolcalla en un document HTML5 independent",
+    "outputHeading": "Sortida HTML",
+    "previewTab": "Previsualització",
+    "htmlTab": "Codi font HTML",
+    "headings": "títols",
+    "words": "paraules",
+    "bytes": "bytes",
+    "emptyPrompt": "Escriu o enganxa Markdown per previsualitzar i exportar HTML net.",
+    "errorLimit": "L’entrada supera el límit de 500.000 caràcters.",
+    "sample": "# Resum del projecte\n\nEscriu notes **netes** i *llegibles* amb [Lumi](https://runlumi.app).\n\n- [x] Escapa HTML en brut\n- [ ] Exporta `.html` independent\n\n```ts\nconst safe = true;\n```\n\n| Funció | Estat |\n| :--- | :---: |\n| Taules | Llest |\n| Enllaços | Filtrats |"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Markdown na čisté HTML",
+  "title": "Preveďte Markdown na čisté, XSS-bezpečné HTML",
+  "summary": "Zobrazte náhľad Markdownu bezpečne a exportujte čisté sémantické HTML.",
+  "description": "Napíšte alebo vložte Markdown pre náhľad nadpisov, zoznamov úloh, blokov kódu a tabuliek GFM a exportujte bezpečné HTML.",
+  "keywords": "markdown html prevodník náhľad sanitizácia gfm tabuľka zoznam úloh export",
+  "steps": [
+    "Vložte alebo napíšte Markdown do 500 000 znakov vrátane nadpisov, zoznamov, blokov kódu a tabuliek GFM.",
+    "Zvoľte, či pridať slug ID k nadpisom alebo zabaliť výstup do samostatného HTML5 dokumentu.",
+    "Skontrolujte živý náhľad alebo zdroj HTML a skopírujte kód či stiahnite súbor .html."
+  ],
+  "example": "Zadanie \"# Release Notes\" a \"Ship **safe** [docs](https://runlumi.app).\" so zapnutými ID nadpisov vytvorí <h1 id=\"release-notes\">Release Notes</h1> a <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 nadpis, 5 slov).",
+  "faqs": [
+    {
+      "q": "Ako sú ošetrené surové HTML značky a nebezpečné odkazy?",
+      "a": "Všetky znaky HTML (&, <, >, úvodzovky) v Markdowne sa escapujú na entity, aby sa <script>, <iframe> alebo onerror nemohli spustiť. Odkazy a obrázky povoľujú len https://, http://, mailto:, # kotvy a relatívne cesty začínajúce /."
+    },
+    {
+      "q": "Ktoré funkcie Markdownu a GFM sú podporované?",
+      "a": "Nadpisy (# až ######) s voliteľnými ID, tučné písmo, kurzíva, prečiarknutie, inline kód, bloky kódu, citácie, zoznamy, GFM zoznamy úloh (- [x] a - [ ]), tabuľky so zarovnaním a vodorovné čiary."
+    },
+    {
+      "q": "Opúšťa môj Markdown túto kartu prehliadača?",
+      "a": "Nie. Analýza, bezpečný AST náhľad aj export HTML bežia lokálne v prehliadači. Text sa neposiela na server, neukladá ani nepridáva do adresy stránky."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Zdroj Markdown",
+    "clear": "Vymazať",
+    "loadExample": "Načítať príklad",
+    "placeholder": "# Nadpis\n\nNapíšte **Markdown** sem…",
+    "headingIds": "Pridať nadpisom atribút id",
+    "fullDocument": "Zabaliť do samostatného HTML5 dokumentu",
+    "outputHeading": "Výstup HTML",
+    "previewTab": "Náhľad",
+    "htmlTab": "Zdroj HTML",
+    "headings": "nadpisov",
+    "words": "slov",
+    "bytes": "bajtov",
+    "emptyPrompt": "Napíšte alebo vložte Markdown pre náhľad a export čistého HTML.",
+    "errorLimit": "Vstup prekračuje limit 500 000 znakov.",
+    "sample": "# Prehľad projektu\n\nPíšte **čisté** a *čitateľné* poznámky s [Lumi](https://runlumi.app).\n\n- [x] Escapovať surové HTML\n- [ ] Exportovať samostatný `.html`\n\n```ts\nconst safe = true;\n```\n\n| Funkcia | Stav |\n| :--- | :---: |\n| Tabuľky | Pripravené |\n| Odkazy | Filtrované |"
+  }
+}

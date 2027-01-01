@@ -1,0 +1,45 @@
+{
+  "name": "Markdown tiszta HTML-re",
+  "title": "Markdown konvertálása tiszta, XSS-biztonságos HTML-re",
+  "summary": "Tekintsd meg biztonságosan a Markdown előnézetét, és exportálj tiszta szemantikus HTML-t.",
+  "description": "Írj vagy illessz be Markdownt a címsorok, feladatlisták, kódblokkok és GFM táblázatok előnézetéhez és biztonságos HTML exportjához.",
+  "keywords": "markdown html konverter előnézet gfm táblázat feladatlista export",
+  "steps": [
+    "Illessz be vagy írj legfeljebb 500 000 karakter Markdownt címsorokkal, listákkal, kódblokkokkal és GFM táblázatokkal.",
+    "Válaszd ki, hogy kerüljenek-e slug id-k a címsorokhoz, vagy önálló HTML5 dokumentumba csomagolja-e a kimenetet.",
+    "Ellenőrizd az élő előnézetet vagy a HTML forráskódot, majd másold vagy töltsd le a .html fájlt."
+  ],
+  "example": "A \"# Release Notes\" és \"Ship **safe** [docs](https://runlumi.app).\" bevitel címsor-azonosítókkal <h1 id=\"release-notes\">Release Notes</h1> és <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> kimenetet ad (1 címsor, 5 szó).",
+  "faqs": [
+    {
+      "q": "Hogyan kezeli a nyers HTML-címkéket és a nem biztonságos linkeket?",
+      "a": "Minden nyers HTML karakter (&, <, >, idézőjelek) entitássá alakul, így a <script>, <iframe> vagy onerror nem futhat le. Linkeknél és képeknél csak https://, http://, mailto:, # horgonyok és / kezdetű relatív útvonalak engedélyezettek."
+    },
+    {
+      "q": "Milyen Markdown és GFM funkciók támogatottak?",
+      "a": "Címsorok (#–######) opcionális id attribútummal, félkövér, dőlt, áthúzott, belső kód, kódblokkok, idézetek, listák, GFM feladatlisták (- [x] és - [ ]), igazított táblázatok és vízszintes elválasztók."
+    },
+    {
+      "q": "Elhagyja-e a Markdown szövegem ezt a böngészőlapot?",
+      "a": "Nem. Az elemzés, a biztonságos AST előnézet és a HTML export helyben fut a böngészőben. A szöveg nem kerül szerverre, nem mentődik el és nem kerül az URL-be."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown forráskód",
+    "clear": "Törlés",
+    "loadExample": "Példa betöltése",
+    "placeholder": "# Címsor\n\nÍrj **Markdownt** ide…",
+    "headingIds": "id attribútum hozzáadása címsorokhoz",
+    "fullDocument": "Csomagolás önálló HTML5 dokumentumba",
+    "outputHeading": "HTML kimenet",
+    "previewTab": "Előnézet",
+    "htmlTab": "HTML forrás",
+    "headings": "címsor",
+    "words": "szó",
+    "bytes": "bájt",
+    "emptyPrompt": "Írj vagy illessz be Markdownt a tiszta HTML előnézetéhez és exportjához.",
+    "errorLimit": "A bevitel meghaladja az 500 000 karakteres határt.",
+    "sample": "# Projektösszefoglaló\n\nÍrj **tiszta** és *olvasható* jegyzeteket a [Lumi](https://runlumi.app) segítségével.\n\n- [x] Nyers HTML escape-elése\n- [ ] Önálló `.html` export\n\n```ts\nconst safe = true;\n```\n\n| Funkció | Állapot |\n| :--- | :---: |\n| Táblázatok | Kész |\n| Linkek | Szűrve |"
+  }
+}

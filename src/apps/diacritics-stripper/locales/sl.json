@@ -1,0 +1,41 @@
+{
+  "name": "Odstranjevalec diakritike",
+  "title": "Odstranite šumnike in diakritiko v ASCII",
+  "summary": "Odstranite naglase iz vietnamskega, evropskega, cirilskega in grškega besedila ali ustvarite čiste URL sluge.",
+  "description": "Odstranite Unicode diakritiko, pretvorite đ in ł, razširite ß in æ ali romanizirajte cirilico in grščino v ASCII ali slug.",
+  "keywords": "odstrani diakritiko šumniki pretvorba v ascii url slug unicode",
+  "steps": [
+    "Prilepite ali vnesite večjezično besedilo do 500.000 znakov.",
+    "Izberite način (Navaden, ASCII romanizacija ali URL slug) in nastavite ligature, male črke ali presledke.",
+    "Kopirajte očiščeno besedilo ali ga prenesite kot besedilno datoteko."
+  ],
+  "example": "Vnos \"Đà Nẵng & Straße\" (16 znakov) v navadnem načinu z razširjenimi ligaturami da \"Da Nang & Strasse\" (4 spremenjeni znaki, skupaj 17), v načinu URL slug pa \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Zakaj običajen Unicode NFD ne odstrani đ, ł ali ø?",
+      "a": "Unicode NFD loči samo kombinirajoče naglasne znake od osnovnih črk. Prečrtane črke, kot so vietnamska đ, poljska ł in nordijska ø, so samostojne kodne točke, zato jih orodje izrecno pretvori v d, l in o."
+    },
+    {
+      "q": "Kakšna je razlika med Navadnim, ASCII in URL slug načinom?",
+      "a": "Navaden način odstrani naglase ob ohranitvi ločil, simbolov in nelatiničnih pisav. ASCII romanizira tudi cirilico in grščino. URL slug pretvori vsako vrstico v male črke z vezaji."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Besedilo za čiščenje",
+    "clear": "Počisti",
+    "loadExample": "Naloži primer",
+    "placeholder": "Prilepite večjezično besedilo sem…",
+    "modeLabel": "Izhodni način",
+    "modePlain": "Odstrani diakritiko (ohrani simbole)",
+    "modeAscii": "ASCII romanizacija (latinica + cirilica/grščina)",
+    "modeSlug": "URL slug (male črke z vezaji)",
+    "expandLigatures": "Razširi ligature (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Pretvori v male črke",
+    "collapseSpaces": "Združi odvečne presledke",
+    "outputHeading": "Očiščeno besedilo",
+    "changedChars": "spremenjeno",
+    "characters": "znakov",
+    "emptyPrompt": "Prilepite besedilo za odstranitev diakritičnih znakov.",
+    "errorLimit": "Besedilo je predolgo (največ 500.000 znakov)."
+  }
+}

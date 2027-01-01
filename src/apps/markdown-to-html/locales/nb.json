@@ -1,0 +1,45 @@
+{
+  "name": "Markdown til ren HTML",
+  "title": "Konverter Markdown til ren og XSS-sikker HTML",
+  "summary": "Forhåndsvis Markdown trygt og eksporter ren semantisk HTML.",
+  "description": "Skriv eller lim inn Markdown for å se overskrifter, oppgavelister, kodeblokker og GFM-tabeller, og eksporter ren HTML med eskapete skript.",
+  "keywords": "markdown html konverter forhåndsvisning gfm tabell oppgaveliste eksport",
+  "steps": [
+    "Lim inn eller skriv Markdown opptil 500 000 tegn, inkludert overskrifter, lister, kodeblokker og GFM-tabeller.",
+    "Velg om overskrifter skal få slug-ID-er eller om resultatet skal pakkes inn i et frittstående HTML5-dokument.",
+    "Se på forhåndsvisningen eller HTML-kildekoden, og kopier markeringen eller last ned en .html-fil."
+  ],
+  "example": "Hvis du skriver \"# Release Notes\" fulgt av \"Ship **safe** [docs](https://runlumi.app).\" med overskrift-ID på, får du <h1 id=\"release-notes\">Release Notes</h1> og <p>Ship <strong>safe</strong> <a href=\"https://runlumi.app\" rel=\"noopener noreferrer\">docs</a>.</p> (1 overskrift, 5 ord).",
+  "faqs": [
+    {
+      "q": "Hvordan håndteres rå HTML-tagger og usikre lenker?",
+      "a": "Alle rå HTML-tegn (&, <, >, anførselstegn) i Markdown-tekst gjøres om til entiteter slik at <script>, <iframe> eller onerror-attributter ikke kan kjøres. Lenker og bilder tillater kun https://, http://, mailto:, #-ankre og relative stier med innledende /."
+    },
+    {
+      "q": "Hvilke Markdown- og GFM-funksjoner støttes?",
+      "a": "Overskrifter (# til ######) med valgfrie slug-ID-er, fet, kursiv, gjennomstreking, innebygd kode, kodeblokker, sitater, ordnede og uordnede lister, GFM-oppgavelister (- [x] og - [ ]), tabeller med justering og vannrette linjer."
+    },
+    {
+      "q": "Forlater Markdown-teksten denne nettleserfanen?",
+      "a": "Nei. Tolkning, sikker AST-forhåndsvisning og HTML-eksport kjører lokalt i nettleseren. Teksten sendes aldri til en server, lagres ikke og legges ikke i nettadressen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Markdown",
+    "inputLabel": "Markdown-kildekode",
+    "clear": "Tøm",
+    "loadExample": "Last inn eksempel",
+    "placeholder": "# Overskrift\n\nSkriv **Markdown** her…",
+    "headingIds": "Legg til id-attributter på overskrifter",
+    "fullDocument": "Pakk inn i frittstående HTML5-dokument",
+    "outputHeading": "HTML-utdata",
+    "previewTab": "Forhåndsvisning",
+    "htmlTab": "HTML-kildekode",
+    "headings": "overskrifter",
+    "words": "ord",
+    "bytes": "byte",
+    "emptyPrompt": "Skriv eller lim inn Markdown for å forhåndsvise og eksportere ren HTML.",
+    "errorLimit": "Inndataene overstiger grensen på 500 000 tegn.",
+    "sample": "# Prosjektoversikt\n\nSkriv **rene** og *lesbare* notater med [Lumi](https://runlumi.app).\n\n- [x] Eskap rå HTML\n- [ ] Eksporter frittstående `.html`\n\n```ts\nconst safe = true;\n```\n\n| Funksjon | Status |\n| :--- | :---: |\n| Tabeller | Klar |\n| Lenker | Filtrert |"
+  }
+}
