@@ -2,7 +2,7 @@
   "name": "Náhodné tímy",
   "title": "Generátor náhodných tímov pre triedy, tréningy a skupiny",
   "summary": "Zamiešajte zoznam mien a rozdeľte ho do rovnomerne veľkých skupín.",
-  "description": "Vložte zoznam účastníkov a zvoľte počet tímov. Zamiešajte ich lokálne v prehliadači, skontrolujte počty v skupinách a skopírujte výsledok bez ukladania mien.",
+  "description": "Vložte zoznam mien, zvoľte počet tímov a zamiešajte ich lokálne. Skontrolujte počty v skupinách a skopírujte výsledok bez ukladania.",
   "keywords": "generátor tímov náhodné skupiny rozdelenie do tímov žrebovanie mien trieda žiaci šport",
   "steps": [
     "Na každý riadok napíšte jednu osobu. Pri rovnakých menách použite odlišujúce označenie.",

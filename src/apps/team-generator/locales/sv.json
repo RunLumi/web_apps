@@ -2,7 +2,7 @@
   "name": "Slumpade lag",
   "title": "Slumpa lag och grupper för klasser, träning och workshops",
   "summary": "Blanda en namnlista och dela upp den i jämnt stora grupper.",
-  "description": "Klistra in en deltagarlista och välj hur många lag du behöver. Slumpa lokalt i webbläsaren, kontrollera gruppstorlekar och kopiera resultatet utan att spara namn.",
+  "description": "Klistra in en namnlista och välj antal lag. Slumpa lokalt, kontrollera gruppstorlekar och kopiera resultatet utan att spara namn.",
   "keywords": "slumpa lag laggenerator dela in grupper blanda namn slumpgenerator klass elever sport",
   "steps": [
     "Skriv en person per rad. Lägg till särskiljande tillägg för personer med samma namn.",

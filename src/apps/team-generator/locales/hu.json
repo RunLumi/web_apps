@@ -2,7 +2,7 @@
   "name": "Véletlen csapatok",
   "title": "Véletlenszerű csapatgenerátor osztályoknak és csoportoknak",
   "summary": "Keverj meg egy névlistát, és oszd egyenlő méretű csapatokra.",
-  "description": "Illessz be egy résztvevőlistát, és válaszd ki a csapatok számát. Keverj helyben a böngészőben, ellenőrizd a létszámokat, majd másold az eredményt nevek mentése nélkül.",
+  "description": "Illessz be egy névlistát, válaszd ki a csapatok számát, és keverj helyben. Ellenőrizd a létszámokat, és másold ki az eredményt mentés nélkül.",
   "keywords": "csapatgenerátor véletlen csoportok csapatsorsolás névkeverő osztály diákok sport",
   "steps": [
     "Soronként egy személyt írj be. Azonos nevű résztvevőkhez adj megkülönböztető jelzést.",

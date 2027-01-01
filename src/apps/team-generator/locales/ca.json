@@ -2,7 +2,7 @@
   "name": "Equips aleatoris",
   "title": "Generador d’equips aleatoris per a classes i grups",
   "summary": "Barreja una llista de noms i reparteix-la en grups de mida equilibrada.",
-  "description": "Enganxa una llista de participants i tria quants equips necessites. Barreja localment al navegador, comprova la mida dels grups i copia el resultat sense desar noms.",
+  "description": "Enganxa noms, tria quants equips necessites i barreja localment. Comprova la mida dels grups i copia el resultat sense desar dades.",
   "keywords": "generador equips grups aleatoris barrejar noms sorteig classe alumnes esport",
   "steps": [
     "Escriu una persona per línia. Afegeix una marca distintiva si hi ha noms repetits.",
