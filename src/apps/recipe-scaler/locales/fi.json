@@ -1,0 +1,54 @@
+{
+  "name": "Reseptin skaalaaja",
+  "title": "Skaalaa reseptin annosmäärät murtoluvuilla ja grammoilla",
+  "summary": "Muuta reseptin raaka-aineiden määrät uusille annoksille siisteillä murtoluvuilla ja valinnaisilla gramma-arvioilla.",
+  "description": "Skaalaa mikä tahansa resepti uudelle annosmäärälle. Lukee seka- ja Unicode-murtoluvut, vaihteluvälit sekä otsikot ja arvioi grammat.",
+  "keywords": "reseptin skaalaus annoslaskuri puolita resepti kaksinkertaista resepti leivonta grammat",
+  "steps": [
+    "Syötä alkuperäinen ja tavoiteannosmäärä tai napauta pikakerrointa (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Liitä aineslista yksi aine per rivi, mukaan lukien seka- tai Unicode-murtoluvut, välit tai väliotsikot.",
+    "Valitse näyttömuoto (3/4, ¾ tai 0.75), ota arvioidut grammat käyttöön tilavuusmitoille ja kopioi tai lataa .txt-tiedosto."
+  ],
+  "example": "Kun 4 annoksen resepti skaalataan 6 annokseen (1,5×), 1 1/2 cups vehnäjauhoja muuttuu 2 1/4 cups (~270 g), 2 tbsp sokeria 3 tbsp (~38 g) ja 1 1/4 cups maitoa 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Miten keittiömurtolukujen pyöristys toimii?",
+      "a": "Kun skaalaus tuottaa desimaaleja kuten 0,333 tai 0,75, murtolukutila pyöristää ne yleisiin mittaportaisiin (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Hyvin pienet positiiviset määrät pysyvät desimaaleina, etteivät mausteet katoa."
+    },
+    {
+      "q": "Miksi leipominen grammoilla on tarkempaa kuin tilavuusmitoilla?",
+      "a": "Tilavuusmitat vaihtelevat sen mukaan, miten jauhot tai sokeri tiivistetään ja siivilöidään. Grammapunnitus varmistaa saman rakenteen joka kerta. Arviot perustuvat US-mittoihin (esim. 120 g/cup jauhoja, 200 g/cup sokeria, 227 g/cup voita)."
+    },
+    {
+      "q": "Miten kananmunat ja voimakkaat mausteet skaalataan?",
+      "a": "Puolikkaille munille (esim. 1 1/2 isoa munaa) vispaa yksi muna kevyesti ja ota noin puolet (~25 g). Kaksin- tai kolminkertaistaessa aloita hieman pienemmällä määrällä suolaa, chiliä, valkosipulia ja leivinjauhetta."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Annokset & ainekset",
+    "originalServingsLabel": "Alkuperäiset annokset",
+    "targetServingsLabel": "Tavoiteannokset",
+    "quickMultipliersLabel": "Pikakertoimet",
+    "formatLabel": "Määrän muoto",
+    "formatAscii": "Murtoluvut (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Desimaalit (0.75)",
+    "showApproxGramsLabel": "Näytä arvioidut grammat (cups/tbsp/tsp)",
+    "recipeLabel": "Reseptin ainekset",
+    "recipePlaceholder": "Yksi aines per rivi, esim. 1 1/2 cups flour tai Kuorrute:",
+    "loadSampleButton": "Lataa esimerkki",
+    "clearButton": "Tyhjennä",
+    "errorServings": "Syötä kelvollinen annosmäärä välillä 0,1–1 000.",
+    "outputHeading": "Skaalattu resepti",
+    "multiplierLabel": "Skaalauskerroin",
+    "parsedIngredientsLabel": "Skaalatut ainekset",
+    "tableHeading": "Aineserittely",
+    "colOriginal": "Alkuperäinen",
+    "colScaled": "Skaalattu",
+    "colApproxGrams": "Arv. grammat",
+    "colIngredient": "Ainesosa",
+    "gramsNote": "Gramma-arviot perustuvat US-tilavuusmittoihin (1 cup = 16 tbsp = 48 tsp), kuten 120 g/cup jauhoja, 200 g/cup sokeria ja 227 g/cup voita. Todellinen paino vaihtelee pakkaamisen ja kosteuden mukaan.",
+    "emptyState": "Liitä ainekset laskeaksesi skaalatut määrät.",
+    "notAvailable": "—"
+  }
+}

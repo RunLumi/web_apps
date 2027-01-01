@@ -1,0 +1,54 @@
+{
+  "name": "Przelicznik porcji przepisu",
+  "title": "Przelicznik przepisów na porcje: ułamki i gramy",
+  "summary": "Przeskaluj składniki między liczbą porcji z czytelnymi ułamkami kuchennymi i opcjonalnym przeliczeniem na gramy.",
+  "description": "Przelicz dowolny przepis na nową liczbę porcji. Czyta ułamki mieszane, Unicode, zakresy i nagłówki oraz szacuje gramy dla szklanek i łyżek.",
+  "keywords": "przelicznik przepisu porcje skalowanie przepisu podwojenie porcji ułamki kuchenne gramy",
+  "steps": [
+    "Wpisz oryginalną i docelową liczbę porcji albo kliknij szybki mnożnik (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Wklej listę składników po jednym w wierszu, z ułamkami mieszanymi, Unicode, zakresami lub nagłówkami sekcji.",
+    "Wybierz format zapisu (3/4, ¾ lub 0.75), włącz przybliżone gramy dla miar objętości i skopiuj lub pobierz plik .txt."
+  ],
+  "example": "Przeskalowanie przepisu z 4 do 6 porcji (1,5×) zmienia 1 1/2 cups mąki na 2 1/4 cups (~270 g), 2 tbsp cukru na 3 tbsp (~38 g) oraz 1 1/4 cups mleka na 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Jak działa zaokrąglanie do ułamków kuchennych?",
+      "a": "Gdy wynik daje niewygodne ułamki jak 0,333 czy 0,75, tryb ułamkowy dopasowuje je do typowych miarek (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Bardzo małe ilości zostają dziesiętne, aby przyprawy nie zniknęły."
+    },
+    {
+      "q": "Dlaczego ważenie w gramach jest dokładniejsze od szklanek?",
+      "a": "Objętość mąki lub cukru mocno zależy od nabierania, ubijania i przesiewania. Waga w gramach gwarantuje identyczną konsystencję przy każdym dzieleniu lub mnożeniu. Szacunki opierają się na miarach US (np. 120 g/cup mąki, 200 g/cup cukru, 227 g/cup masła)."
+    },
+    {
+      "q": "Jak przeliczać jajka i intensywne przyprawy?",
+      "a": "Przy ułamku typu 1 1/2 dużego jajka roztrzep jedno jajko i dodaj mniej więcej połowę (~25 g). Podwajając lub potrajając przepis, zacznij nieco poniżej wyliczonej ilości soli, chili, czosnku i proszku do pieczenia."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porcje i składniki",
+    "originalServingsLabel": "Oryginalne porcje",
+    "targetServingsLabel": "Docelowe porcje",
+    "quickMultipliersLabel": "Szybkie mnożniki",
+    "formatLabel": "Format ilości",
+    "formatAscii": "Ułamki (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Dziesiętne (0.75)",
+    "showApproxGramsLabel": "Pokaż ok. gramów dla cups/tbsp/tsp",
+    "recipeLabel": "Składniki przepisu",
+    "recipePlaceholder": "Jeden składnik w wierszu, np. 1 1/2 cups flour lub Polewa:",
+    "loadSampleButton": "Wczytaj przykład",
+    "clearButton": "Wyczyść",
+    "errorServings": "Podaj poprawną liczbę porcji od 0,1 do 1 000.",
+    "outputHeading": "Przeskalowany przepis",
+    "multiplierLabel": "Skala",
+    "parsedIngredientsLabel": "Przeskalowane składniki",
+    "tableHeading": "Zestawienie składników",
+    "colOriginal": "Oryginał",
+    "colScaled": "Po zmianie",
+    "colApproxGrams": "Ok. gramy",
+    "colIngredient": "Składnik",
+    "gramsNote": "Przybliżone gramy używają standardowych wag US cup (1 cup = 16 tbsp = 48 tsp), np. 120 g/cup mąki, 200 g/cup cukru i 227 g/cup masła. Rzeczywista waga zależy od ubicia i wilgotności.",
+    "emptyState": "Wklej składniki, aby obliczyć przeskalowane ilości.",
+    "notAvailable": "—"
+  }
+}

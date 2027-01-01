@@ -1,0 +1,54 @@
+{
+  "name": "Pretvornik pečice in cvrtnika",
+  "title": "Temperatura pečice (°F, °C, Gas Mark) in air fryer",
+  "summary": "Pretvorite temperature pečenja med °F, °C in britanskim Gas Markom s prilagoditvijo za ventilator in cvrtnik na vroč zrak.",
+  "description": "Pretvorite stopinje in minute za navadno pečico, ventilator, air fryer in Gas Mark 1/4–10 (−20 °C / −25 °F in 20 % krajši čas).",
+  "keywords": "temperatura pečice pretvornik f v c gas mark air fryer cvrtnik čas pečenja ventilator",
+  "steps": [
+    "Izberite napravo iz recepta (navadna pečica, ventilatorska pečica ali air fryer).",
+    "Vnesite temperaturo in izberite °F ali °C, ali pritisnite hitro prednastavitev (325°F–425°F).",
+    "Vpišite čas pečenja v minutah (0 samo za temperaturo) za prikaz nastavitev cvrtnika, ventilatorja in najbližjega Gas Marka."
+  ],
+  "example": "Recept za navadno pečico pri 350°F (177°C) za 30 minut ustreza ventilatorski pečici pri 163°C (325°F) 30 min, cvrtniku pri 163°C (325°F) 24 min in Gas Marku 4.",
+  "faqs": [
+    {
+      "q": "Kako prilagoditi recept iz pečice za air fryer?",
+      "a": "Cvrtnik na vroč zrak hitro kroži zrak v majhni košari in peče hitreje. Znižajte temperaturo za 20 °C (25 °F) in skrajšajte čas za 20 % (pomnožite minute z 0,80), nato hrano preverite nekaj minut prej."
+    },
+    {
+      "q": "Kakšna je razlika med navadno in ventilatorsko pečico?",
+      "a": "Navadna pečica greje zgoraj in spodaj v mirnem zraku, ventilatorska pa enakomerno širi toploto z ventilatorjem. Znižajte temperaturo za 20 °C (25 °F) za enak čas ali skrajšajte čas za približno 15 %."
+    },
+    {
+      "q": "Kaj so britanske stopnje Gas Mark?",
+      "a": "Gas Mark je lestvica plinskih pečic v Združenem kraljestvu in Commonwealthu od 1/4 (110°C / 225°F) do 10 (260°C / 500°F). Od 1 naprej vsak cel korak doda 25°F (10–20°C); Gas Mark 4 je 180°C (350°F)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Nastavitve recepta",
+    "sourceModeLabel": "Izvorna naprava",
+    "mode_conventional": "Navadna pečica",
+    "mode_fan": "Ventilatorska pečica",
+    "mode_airFryer": "Air fryer",
+    "tempLabel": "Temperatura",
+    "unitLabel": "Enota temperature",
+    "unitF": "°F",
+    "unitC": "°C",
+    "presetsLabel": "Hitre prednastavitve v °F",
+    "minutesLabel": "Čas pečenja (minute)",
+    "minutesHint": "Vnesite 0, če potrebujete le pretvorbo temperature.",
+    "errorTempRange": "Vnesite veljavno temperaturo (100°F–600°F ali 40°C–315°C).",
+    "errorMinutesRange": "Vnesite čas med 0 in 1.440 minutami.",
+    "airFryerTargetHeading": "Cilj za air fryer",
+    "gasMarkLabel": "Gas Mark",
+    "fanTip": "Možnost za ventilator: ohranite klasično temperaturo in skrajšajte čas za 15 % (× 0,85).",
+    "comparisonHeading": "Vse ustreznice pečice",
+    "colSetting": "Nastavitev",
+    "colCelsius": "°C",
+    "colFahrenheit": "°F",
+    "colTime": "Čas",
+    "minShort": "min",
+    "gasMarkTableHeading": "Hitri pregled Gas Mark",
+    "colGasMark": "Gas Mark"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Receptadag-átméretező",
+  "title": "Recept adagok átszámítása törtekkel és grammban",
+  "summary": "Méretezd át a recept hozzávalóit új adagszámra tiszta konyhai törtekkel és opcionális grammbecsléssel.",
+  "description": "Számolj át bármilyen receptet új adagszámra. Kezeli a vegyes és Unicode törteket, tartományokat, fejezetcímeket és a térfogat-gramm becslést.",
+  "keywords": "recept adag kalkulátor recept duplázás felezés konyhai törtek bögre gramm sütés",
+  "steps": [
+    "Add meg az eredeti és a kívánt adagszámot, vagy kattints egy gombra (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Illeszd be a hozzávalókat soronként egyet, akár vegyes vagy Unicode törtekkel, tartományokkal és szakaszfejlécekkel.",
+    "Válassz formátumot (3/4, ¾ vagy 0.75), kapcsold be a grammbecslést, majd másold vagy töltsd le a .txt receptet."
+  ],
+  "example": "Egy 4 adagos recept 6 adagra (1,5×) állítása 1 1/2 cups lisztből 2 1/4 cups (~270 g), 2 tbsp cukorból 3 tbsp (~38 g), 1 1/4 cups tejből 1 7/8 cups (~450 g) mennyiséget ad.",
+  "faqs": [
+    {
+      "q": "Hogyan működik a konyhai törtekre kerekítés?",
+      "a": "Ha a számítás olyan tizedeseket ad, mint 0,333 vagy 0,75, a tört mód szabványos mérőlépésekre kerekít (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). A nagyon kicsi pozitív mennyiségek tizedesek maradnak, nehogy a fűszer nullára essen."
+    },
+    {
+      "q": "Miért pontosabb grammra mérve sütni?",
+      "a": "A bögre térfogata erősen függ attól, hogyan merjük vagy szitáljuk a lisztet és cukrot. A grammos mérés azonos állagot ad felezésnél és duplázásnál is. A becslések US cup értékekre épülnek (pl. 120 g liszt, 200 g cukor, 227 g vaj)."
+    },
+    {
+      "q": "Hogyan számoljuk a tojást és az erős fűszereket?",
+      "a": "Tört tojásnál (pl. 1 1/2 nagy tojás) verj fel lazán egy tojást, és add hozzá a felét (~25 g). Duplázásnál vagy triplázásnál kezdd kissé kevesebb sóval, chilivel, fokhagymával és sütőporral, majd ízesíts utólag."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Adagok és hozzávalók",
+    "originalServingsLabel": "Eredeti adagszám",
+    "targetServingsLabel": "Cél adagszám",
+    "quickMultipliersLabel": "Gyors szorzók",
+    "formatLabel": "Mennyiség formátuma",
+    "formatAscii": "Törtek (3/4)",
+    "formatUnicode": "Unicode (¾)",
+    "formatDecimal": "Tizedesek (0.75)",
+    "showApproxGramsLabel": "Kb. gramm mutatása (cups/tbsp/tsp)",
+    "recipeLabel": "Recept hozzávalói",
+    "recipePlaceholder": "Soronként egy hozzávaló, pl. 1 1/2 cups flour vagy Máz:",
+    "loadSampleButton": "Példa betöltése",
+    "clearButton": "Törlés",
+    "errorServings": "Adj meg érvényes adagszámot 0,1 és 1 000 között.",
+    "outputHeading": "Átméretezett recept",
+    "multiplierLabel": "Szorzó",
+    "parsedIngredientsLabel": "Átszámolt tételek",
+    "tableHeading": "Hozzávalók bontása",
+    "colOriginal": "Eredeti",
+    "colScaled": "Új érték",
+    "colApproxGrams": "Kb. gramm",
+    "colIngredient": "Hozzávaló",
+    "gramsNote": "A becsült grammok szabványos US cup értékekből számolnak (1 cup = 16 tbsp = 48 tsp), például 120 g/cup liszt, 200 g/cup cukor és 227 g/cup vaj. A tényleges súly függ a tömörítéstől és a páratartalomtól.",
+    "emptyState": "Illeszd be a hozzávalókat az átszámított mennyiségekhez.",
+    "notAvailable": "—"
+  }
+}
