@@ -1,0 +1,44 @@
+{
+  "name": "Odstraňovač HTML značiek",
+  "title": "Odstráňte HTML značky a skripty a získajte čistý text",
+  "summary": "Preveďte surové HTML na čistý text odstránením značiek, komentárov a skriptov a dekódovaním entít HTML.",
+  "description": "Vložte HTML na odstránenie značiek, komentárov a blokov script/style/SVG, zachovajte riadky i odkazy a dekódujte entity.",
+  "keywords": "odstrániť html značky html na čistý text dekódovanie html entít vyčistenie html",
+  "steps": [
+    "Vložte do vstupného poľa HTML kód do 1 000 000 znakov.",
+    "Nastavte voľby pre zalomenia riadkov, HTML komentáre, odstránenie script/style/SVG, dekódovanie entít a URL odkazov.",
+    "Skontrolujte počet značiek, slov a znakov a výsledný text skopírujte alebo stiahnite."
+  ],
+  "example": "Vloženie \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" so všetkými zapnutými voľbami odstráni 10 značiek (vrátane tela skriptu) a vypíše \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 slov, 47 znakov).",
+  "faqs": [
+    {
+      "q": "Ako nástroj bezpečne spracúva bloky script, style a SVG?",
+      "a": "Namiesto spúšťania HTML v DOM prehliadača či krehkých regulárnych výrazov prehľadáva kód čistým stavovým automatom. Pri zapnutí sa bloky script, style, noscript a svg odstránia aj s vnútorným obsahom."
+    },
+    {
+      "q": "Ktoré adresy URL odkazov sa zachovajú?",
+      "a": "V zátvorkách za textom odkazu sa pridajú iba bezpečné odkazy http://, https:// a mailto:. Nebezpečné protokoly ako javascript: alebo data: sa ignorujú."
+    },
+    {
+      "q": "Dekódujú sa HTML entity bez dvojitého prevodu?",
+      "a": "Áno. Pomenované entity ako &amp;, &nbsp; a &mdash; aj desiatkové a šestnástkové číselné referencie sa dekódujú v jednom prechode a neplatné kódové body ostanú nezmenené."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vstup HTML",
+    "clear": "Vymazať",
+    "loadExample": "Načítať príklad",
+    "placeholder": "Vložte HTML kód sem…",
+    "preserveLineBreaks": "Zachovať zalomenia riadkov a odrážky",
+    "removeComments": "Odstrániť HTML komentáre",
+    "removeScriptsAndStyles": "Odstrániť obsah script, style, noscript a SVG",
+    "decodeEntities": "Dekódovať HTML entity (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Zachovať URL odkazy za textom odkazu",
+    "outputHeading": "Čistý text",
+    "tagsRemoved": "odstránených značiek",
+    "words": "slov",
+    "chars": "znakov",
+    "emptyPrompt": "Vložte HTML kód na získanie čistého textu.",
+    "errorLimit": "Vstup je príliš dlhý (maximum je 1 000 000 znakov)."
+  }
+}

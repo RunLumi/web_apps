@@ -1,0 +1,43 @@
+{
+  "name": "Pretvarač naučnog zapisa i značajnih cifara",
+  "title": "Naučni zapis, E-notacija i inženjerski zapis",
+  "summary": "Pretvarajte brojeve između decimalnog, naučnog, E-notacije i inženjerskog zapisa uz tačno brojanje i zaokruživanje značajnih cifara.",
+  "description": "Tačno obradite decimale, E-notaciju i izraze × 10^, izbrojite značajne cifre, zaokružite na 1–15 cifara i kopirajte rezultat.",
+  "keywords": "naučni zapis pretvarač značajne cifre e-notacija inženjerski zapis zaokruživanje red veličine",
+  "steps": [
+    "Unesite broj u decimalnom obliku (0.00450), E-notaciji (6.022e23) ili × 10^ (4.5 × 10^-3), ili izaberite brzi primer.",
+    "Po želji uključite zaokruživanje na značajne cifre i podesite klizač između 1 i 15.",
+    "Pročitajte naučni, E-notaciju, inženjerski i decimalni zapis, broj značajnih cifara i red veličine pa kopirajte rezultat."
+  ],
+  "example": "Broj 0.00450 ima 3 značajne cifre (vodeće nule se ignorišu, završna nula iza tačke se zadržava) i daje 4.50 × 10^-3, 4.50e-3 i inženjerski zapis 4.50 × 10^-3. Zaokruživanje 299792458 na 3 značajne cifre daje 3.00 × 10^8 (3.00e8, inženjerski 300 × 10^6, decimalno 300000000).",
+  "faqs": [
+    {
+      "q": "Kako se nule broje kao značajne cifre?",
+      "a": "Vodeće nule pre prve nenulte cifre (0.0045) nisu značajne. Nule između nenultih cifara (1005) i završne nule posle decimalne tačke (0.00450 ili 120.0) jesu značajne. Završne nule u celom broju bez tačke (1200) ne broje se osim ako na kraju stoji tačka (1200.)."
+    },
+    {
+      "q": "Koja je razlika između naučnog i inženjerskog zapisa?",
+      "a": "Naučni zapis normalizuje mantisu između 1 i 10 (1.234 × 10^5), dok inženjerski ograničava eksponent na umnožak broja 3 pa mantisa ostaje između 1 i 1000 (123.4 × 10^3), prateći SI prefikse kilo, mega, mili i mikro."
+    },
+    {
+      "q": "Kako zaokruživanje obrađuje prenos za 9.99 na 2 značajne cifre?",
+      "a": "Koristi se tačna aritmetika decimalnih stringova sa pravilom polovine dalje od nule. Kada prenos pređe prvu cifru — kao 9.99 na 2 značajne cifre — mantisa prelazi na 1.0, a eksponent raste za 1 na 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Broj ili naučni izraz",
+    "inputPlaceholder": "npr. 0.00450, 6.022e23 ili 4.5 × 10^-3",
+    "presetsLabel": "Brzi primeri",
+    "roundToggle": "Zaokruži na značajne cifre",
+    "targetSigFigsLabel": "Značajne cifre",
+    "resultHeading": "Pretvoreni formati",
+    "scientificLabel": "Naučni zapis",
+    "eNotationLabel": "E-notacija",
+    "engineeringLabel": "Inženjerski zapis",
+    "decimalLabel": "Standardni decimalni",
+    "sigFigsLabel": "Značajne cifre",
+    "orderOfMagnitudeLabel": "Red veličine",
+    "copyENotation": "Kopiraj E-notaciju",
+    "errorInvalidNumber": "Unesite važeći broj (decimalni, E-notaciju ili × 10^) sa eksponentom u rasponu ±300."
+  }
+}

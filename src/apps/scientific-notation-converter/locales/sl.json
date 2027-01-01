@@ -1,0 +1,43 @@
+{
+  "name": "Pretvornik znanstvenega zapisa in pomembnih števk",
+  "title": "Znanstveni zapis, E-notacija in inženirski zapis",
+  "summary": "Pretvarjajte števila med decimalnim, znanstvenim, E-notacijo in inženirskim zapisom z natančnim štetjem in zaokroževanjem pomembnih števk.",
+  "description": "Natančno obdelajte decimalke, E-notacijo in izraze × 10^, preštejte pomembne števke, zaokrožite na 1–15 števk in kopirajte rezultat.",
+  "keywords": "znanstveni zapis pretvornik pomembne števke e-notacija inženirski zapis zaokroževanje velikostni red",
+  "steps": [
+    "Vnesite število v decimalni obliki (0.00450), E-notaciji (6.022e23) ali × 10^ (4.5 × 10^-3), ali izberite hiter primer.",
+    "Po želji vklopite zaokroževanje na pomembne števke in premaknite drsnik med 1 in 15.",
+    "Oglejte si znanstveni, E-notacijo, inženirski in decimalni zapis, število pomembnih števk in velikostni red ter kopirajte rezultat."
+  ],
+  "example": "Število 0.00450 ima 3 pomembne števke (vodilne ničle se prezrejo, končna ničla za piko se ohrani) in daje 4.50 × 10^-3, 4.50e-3 ter inženirski zapis 4.50 × 10^-3. Zaokroževanje 299792458 na 3 pomembne števke da 3.00 × 10^8 (3.00e8, inženirski 300 × 10^6, decimalno 300000000).",
+  "faqs": [
+    {
+      "q": "Kako se ničle štejejo kot pomembne števke?",
+      "a": "Vodilne ničle pred prvo neničelno števko (0.0045) niso pomembne. Ničle med neničelnimi števkami (1005) in končne ničle za decimalno piko (0.00450 ali 120.0) so pomembne. Končne ničle pri celem številu brez pike (1200) ne štejejo, razen če na koncu zapišete piko (1200.)."
+    },
+    {
+      "q": "Kakšna je razlika med znanstvenim in inženirskim zapisom?",
+      "a": "Znanstveni zapis normalizira mantiso med 1 in 10 (1.234 × 10^5), inženirski pa omeji eksponent na večkratnik števila 3, tako da je mantisa med 1 in 1000 (123.4 × 10^3), skladno s predponami SI kilo, mega, mili in mikro."
+    },
+    {
+      "q": "Kako zaokroževanje obravnava prenos pri 9.99 na 2 pomembni števki?",
+      "a": "Uporablja natančno aritmetiko decimalnih nizov po pravilu polovice stran od nič. Ko prenos preseže prvo števko — kot 9.99 na 2 pomembni števki — mantisa postane 1.0, eksponent pa se poveča za 1 na 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Število ali znanstveni izraz",
+    "inputPlaceholder": "npr. 0.00450, 6.022e23 ali 4.5 × 10^-3",
+    "presetsLabel": "Hitri primeri",
+    "roundToggle": "Zaokroži na pomembne števke",
+    "targetSigFigsLabel": "Pomembne števke",
+    "resultHeading": "Pretvorjeni formati",
+    "scientificLabel": "Znanstveni zapis",
+    "eNotationLabel": "E-notacija",
+    "engineeringLabel": "Inženirski zapis",
+    "decimalLabel": "Običajno decimalno",
+    "sigFigsLabel": "Pomembne števke",
+    "orderOfMagnitudeLabel": "Velikostni red",
+    "copyENotation": "Kopiraj E-notacijo",
+    "errorInvalidNumber": "Vnesite veljavno število (decimalno, E-notacijo ali × 10^) z eksponentom v območju ±300."
+  }
+}

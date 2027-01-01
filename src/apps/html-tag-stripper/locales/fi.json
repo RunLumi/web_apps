@@ -1,0 +1,44 @@
+{
+  "name": "HTML-tagien poistaja",
+  "title": "Poista HTML-tagit ja skriptit selkeäksi tekstiksi",
+  "summary": "Muunna raaka HTML-koodi pelkäksi tekstiksi poistamalla tagit, kommentit ja skriptit sekä purkamalla entiteetit.",
+  "description": "Liitä HTML poistaaksesi tagit, kommentit ja script/style/SVG-lohkot, säilytä rivinvaihdot ja linkit ja pura entiteetit selaimessa.",
+  "keywords": "poista html tagit html pelkäksi tekstiksi pura html entiteetit siisti html",
+  "steps": [
+    "Liitä syötekenttään enintään 1 000 000 merkkiä HTML-koodia.",
+    "Valitse rivinvaihdot, HTML-kommentit, script/style/SVG-poisto, entiteettien purku ja linkkien osoitteet.",
+    "Tarkista tagien, sanojen ja merkkien määrä ja kopioi tai lataa tekstitiedosto."
+  ],
+  "example": "Kun liität \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" kaikki asetukset päällä, 10 tagia poistetaan (skriptin sisältö mukaan lukien) ja tulos on \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 sanaa, 47 merkkiä).",
+  "faqs": [
+    {
+      "q": "Miten script-, style- ja SVG-lohkot käsitellään turvallisesti?",
+      "a": "HTML-koodia ei suoriteta selaimen DOM:issa eikä luoteta hauraisiin regex-lausekkeisiin, vaan koodi käydään läpi puhtaalla tilakonejäsentimellä. Kun asetus on päällä, script-, style-, noscript- ja svg-lohkot poistetaan sisältöineen."
+    },
+    {
+      "q": "Mitkä linkkiosoitteet säilytetään, kun asetus on päällä?",
+      "a": "Vain turvalliset http://-, https://- ja mailto:-linkit lisätään sulkeisiin linkkitekstin perään. Turvattomat protokollat kuten javascript: ja data: ohitetaan."
+    },
+    {
+      "q": "Puretaanko HTML-entiteetit ilman kaksinkertaista purkua?",
+      "a": "Kyllä. Nimetyt entiteetit kuten &amp;, &nbsp; ja &mdash; sekä kymmen- ja heksadesimaaliset merkkiviittaukset puretaan yhdellä läpikäynnillä, ja virheelliset koodipisteet jätetään ennalleen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML-syöte",
+    "clear": "Tyhjennä",
+    "loadExample": "Lataa esimerkki",
+    "placeholder": "Liitä HTML-koodi tähän…",
+    "preserveLineBreaks": "Säilytä rivinvaihdot ja luettelomerkit",
+    "removeComments": "Poista HTML-kommentit",
+    "removeScriptsAndStyles": "Poista script-, style-, noscript- ja SVG-sisältö",
+    "decodeEntities": "Pura HTML-entiteetit (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Säilytä linkkiosoitteet linkkitekstin jälkeen",
+    "outputHeading": "Selkeä teksti",
+    "tagsRemoved": "tagia poistettu",
+    "words": "sanaa",
+    "chars": "merkkiä",
+    "emptyPrompt": "Liitä HTML-koodi pelkän tekstin poimimiseksi.",
+    "errorLimit": "Syöte on liian pitkä (enintään 1 000 000 merkkiä)."
+  }
+}

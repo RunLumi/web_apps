@@ -1,0 +1,43 @@
+{
+  "name": "Mokslinės išraiškos ir reikšminių skaitmenų keitiklis",
+  "title": "Mokslinė, E-notacija ir inžinerinė išraiška",
+  "summary": "Keiskite skaičius tarp dešimtainės, mokslinės, E-notacijos ir inžinerinės formų tiksliai skaičiuodami ir apvalindami reikšminius skaitmenis.",
+  "description": "Tiksliai analizuokite dešimtainius skaičius, E-notaciją ir × 10^, skaičiuokite reikšminius skaitmenis, apvalinkite iki 1–15 ir kopijuokite.",
+  "keywords": "mokslinė išraiška keitiklis reikšminiai skaitmenys e-notacija inžinerinė išraiška apvalinimas",
+  "steps": [
+    "Įveskite skaičių dešimtainiu formatu (0.00450), E-notacija (6.022e23) arba × 10^ (4.5 × 10^-3), arba pasirinkite pavyzdį.",
+    "Pasirinktinai įjunkite apvalinimą iki reikšminių skaitmenų ir nustatykite slankiklį nuo 1 iki 15.",
+    "Peržiūrėkite mokslinę, E-notacijos, inžinerinę ir dešimtainę formas, reikšminių skaitmenų skaičių bei eilę ir nukopijuokite rezultatą."
+  ],
+  "example": "Skaičius 0.00450 turi 3 reikšminius skaitmenis (pradiniai nuliai ignoruojami, galinis nulis po taško išsaugomas) ir duoda 4.50 × 10^-3, 4.50e-3 bei inžinerinę formą 4.50 × 10^-3. Suapvalinus 299792458 iki 3 reikšminių skaitmenų gaunama 3.00 × 10^8 (3.00e8, inžinerinė 300 × 10^6, dešimtainė 300000000).",
+  "faqs": [
+    {
+      "q": "Kaip nuliai skaičiuojami kaip reikšminiai skaitmenys?",
+      "a": "Pradiniai nuliai prieš pirmą nenulinį skaitmenį (0.0045) nėra reikšminiai. Nuliai tarp nenulinių skaitmenų (1005) ir galiniai nuliai po dešimtainio taško (0.00450 arba 120.0) yra reikšminiai. Sveikojo skaičiaus galiniai nuliai be taško (1200) neskaičiuojami, nebent gale parašytas taškas (1200.)."
+    },
+    {
+      "q": "Kuo skiriasi mokslinė ir inžinerinė išraiškos?",
+      "a": "Mokslinė išraiška normalizuoja mantisos reikšmę tarp 1 ir 10 (1.234 × 10^5), o inžinerinė riboja laipsnį skaičiaus 3 kartotiniais, tad mantisa būna tarp 1 ir 1000 (123.4 × 10^3) ir atitinka SI priešdėlius kilo, mega, mili ir mikro."
+    },
+    {
+      "q": "Kaip apvalinimas apdoroja pernešimą, pavyzdžiui, 9.99 iki 2 skaitmenų?",
+      "a": "Naudojama tiksli dešimtainių eilučių aritmetika su pusės apvalinimo nuo nulio taisykle. Kai pernešimas viršija pirmą skaitmenį — kaip 9.99 iki 2 reikšminių skaitmenų — mantisa tampa 1.0, o laipsnis padidėja 1 iki 1.0 × 10^1."
+    }
+  ],
+  "ui": {
+    "inputLabel": "Skaičius arba mokslinė išraiška",
+    "inputPlaceholder": "pvz., 0.00450, 6.022e23 arba 4.5 × 10^-3",
+    "presetsLabel": "Greiti pavyzdžiai",
+    "roundToggle": "Apvalinti iki reikšminių skaitmenų",
+    "targetSigFigsLabel": "Reikšminiai skaitmenys",
+    "resultHeading": "Pakeisti formatai",
+    "scientificLabel": "Mokslinė išraiška",
+    "eNotationLabel": "E-notacija",
+    "engineeringLabel": "Inžinerinė išraiška",
+    "decimalLabel": "Įprastas dešimtainis",
+    "sigFigsLabel": "Reikšminiai skaitmenys",
+    "orderOfMagnitudeLabel": "Dydžio eilė",
+    "copyENotation": "Kopijuoti E-notaciją",
+    "errorInvalidNumber": "Įveskite tinkamą skaičių (dešimtainį, E-notaciją arba × 10^) su laipsniu ±300 ribose."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "HTML-taggfjerner",
+  "title": "Fjern HTML-tagger og skript for å hente ren tekst",
+  "summary": "Gjør om rå HTML-kode til ren tekst ved å fjerne tagger, kommentarer og skript samt dekode HTML-entiteter.",
+  "description": "Lim inn HTML for å fjerne tagger, kommentarer og script/style/SVG-blokker, beholde linjeskift og lenker og dekode entiteter lokalt.",
+  "keywords": "fjern html tagger html til ren tekst dekode html entiteter rense html kode",
+  "steps": [
+    "Lim inn HTML-kode opptil 1 000 000 tegn i inndatafeltet.",
+    "Slå av eller på linjeskift, HTML-kommentarer, fjerning av script/style/SVG, entitetsdekoding og lenke-URL-er.",
+    "Se over antall tagger, ord og tegn, og kopier eller last ned tekstfilen."
+  ],
+  "example": "Hvis du limer inn \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" med alle valg aktivert, fjernes 10 tagger (inkludert skriptinnholdet), og resultatet blir \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 ord, 47 tegn).",
+  "faqs": [
+    {
+      "q": "Hvordan håndteres script-, style- og SVG-blokker trygt?",
+      "a": "I stedet for å kjøre HTML i nettleserens DOM eller bruke skjøre regex-uttrykk, skannes koden med en ren tilstandsmaskin. Når valget er slått på, fjernes script-, style-, noscript- og svg-blokker sammen med innholdet inni."
+    },
+    {
+      "q": "Hvilke lenke-URL-er beholdes når dette er aktivert?",
+      "a": "Bare trygge http://-, https://- og mailto:-lenker legges til i parentes etter lenketeksten. Utrygge eller ikke-navigerbare protokoller som javascript: eller data: ignoreres."
+    },
+    {
+      "q": "Dekodes HTML-entiteter uten dobbel dekoding?",
+      "a": "Ja. Navngitte entiteter som &amp;, &nbsp; og &mdash; samt desimale og heksadesimale tegnreferanser dekodes i én gjennomgang, mens ugyldige kodepunkter forblir uendret."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML-inndata",
+    "clear": "Tøm",
+    "loadExample": "Last inn eksempel",
+    "placeholder": "Lim inn HTML-kode her…",
+    "preserveLineBreaks": "Behold linjeskift og listepunkter",
+    "removeComments": "Fjern HTML-kommentarer",
+    "removeScriptsAndStyles": "Fjern innhold i script, style, noscript og SVG",
+    "decodeEntities": "Dekod HTML-entiteter (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Behold lenke-URL-er etter lenketeksten",
+    "outputHeading": "Ren tekst",
+    "tagsRemoved": "tagger fjernet",
+    "words": "ord",
+    "chars": "tegn",
+    "emptyPrompt": "Lim inn HTML-kode for å hente ut ren tekst.",
+    "errorLimit": "Inndataene er for lange (maks 1 000 000 tegn)."
+  }
+}

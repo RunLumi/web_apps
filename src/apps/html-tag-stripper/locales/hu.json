@@ -1,0 +1,44 @@
+{
+  "name": "HTML-címke-eltávolító",
+  "title": "HTML-címkék és szkriptek eltávolítása tiszta szöveggé",
+  "summary": "Alakítsd a nyers HTML-kódot tiszta szöveggé a címkék, megjegyzések és szkriptek törlésével és az entitások dekódolásával.",
+  "description": "Illessz be HTML-t címkék, megjegyzések és script/style/SVG blokkok törléséhez, sortörések és linkek megtartásához helyben.",
+  "keywords": "html címke eltávolító html sima szöveg html entitás dekódoló html tisztítás",
+  "steps": [
+    "Illessz be legfeljebb 1 000 000 karakter hosszú HTML-kódot a beviteli mezőbe.",
+    "Kapcsold be vagy ki a sortörések, megjegyzések, script/style/SVG törlését, az entitások dekódolását és a link-URL-eket.",
+    "Ellenőrizd a címkék, szavak és karakterek számát, majd másold ki vagy töltsd le a szövegfájlt."
+  ],
+  "example": "A \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" beillesztése minden bekapcsolt opcióval 10 címkét távolít el (a szkript tartalmával együtt), és a \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" eredményt adja (6 szó, 47 karakter).",
+  "faqs": [
+    {
+      "q": "Hogyan kezeli biztonságosan a script, style és SVG blokkokat?",
+      "a": "A HTML böngésző DOM-ban való futtatása vagy törékeny regexek helyett tiszta állapotgép-elemző vizsgálja a kódot. Bekapcsolva a script, style, noscript és svg blokkok a tartalmukkal együtt törlődnek."
+    },
+    {
+      "q": "Mely link-URL-ek maradnak meg?",
+      "a": "Csak a biztonságos http://, https:// és mailto: hivatkozások kerülnek zárójelben a hivatkozásszöveg mögé. A nem biztonságos protokollok, például a javascript: és a data: figyelmen kívül maradnak."
+    },
+    {
+      "q": "Dupla dekódolás nélkül történik a HTML-entitások feloldása?",
+      "a": "Igen. A nevesített entitások (&amp;, &nbsp;, &mdash;) valamint a tízes és tizenhatos karakterhivatkozások egyetlen menetben oldódnak fel, az érvénytelen kódpontok változatlanul maradnak."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML bevitel",
+    "clear": "Törlés",
+    "loadExample": "Példa betöltése",
+    "placeholder": "Illessz be HTML-kódot ide…",
+    "preserveLineBreaks": "Sortörések és felsorolásjelek megtartása",
+    "removeComments": "HTML-megjegyzések eltávolítása",
+    "removeScriptsAndStyles": "script, style, noscript és SVG tartalom törlése",
+    "decodeEntities": "HTML-entitások dekódolása (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Link-URL-ek megtartása a hivatkozás után",
+    "outputHeading": "Tiszta szöveg",
+    "tagsRemoved": "eltávolított címke",
+    "words": "szó",
+    "chars": "karakter",
+    "emptyPrompt": "Illessz be HTML-kódot a tiszta szöveg kinyeréséhez.",
+    "errorLimit": "A bevitel túl hosszú (maximum 1 000 000 karakter)."
+  }
+}
