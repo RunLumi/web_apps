@@ -1,0 +1,52 @@
+{
+  "name": "Bacanje poliedarskih RPG kockica",
+  "title": "RPG kockice online (d4–d100, modifikatori i povijest)",
+  "summary": "Bacajte kockice d4–d100 s kh/kl pravilima, modifikatorima i poviješću.",
+  "description": "Bacajte RPG kockice od d4 do d100 ili izraze poput 4d6kh3 i 2d20kh1+5. Pogledajte svaku kockicu, min, maks, prosjek i nedavna bacanja.",
+  "keywords": "kockice rpg dnd bacanje d4 d6 d8 d10 d12 d20 d100 4d6kh3 nasumično",
+  "steps": [
+    "Kliknite gumb brze kockice (d4–d100) za trenutačno bacanje ili odaberite predložak poput 4d6kh3 ili 2d20kh1.",
+    "Upišite izraz s modifikatorima ili kh/kl pravilima (npr. 2d20kh1+5 ili 1d20+1d4-2) i pritisnite Baci kockice.",
+    "Pregledajte zbroj, zadržane i odbačene kockice, min/maks/prosjek, kopirajte sažetak ili pogledajte zadnjih 20 bacanja."
+  ],
+  "example": "Bacanje 4d6kh3 može dati [6, 4, 2, 5]: najniža kockica (2) odbacuje se, ostaje 6 + 5 + 4 = 15 (min 3, maks 18, prosjek 12.245). 2d20kh1+5 s [14, 7] zadržava 14 i dodaje 5 = 19 (min 6, maks 25, prosjek 18.825).",
+  "faqs": [
+    {
+      "q": "Kako alat jamči poštena i nepristrana bacanja kockica?",
+      "a": "Sva bacanja koriste kriptografski siguran Web Crypto API preglednika (crypto.getRandomValues) s uzorkovanjem odbacivanjem pa svaka strana od 1 do N ima jednaku vjerojatnost bez modulo pristranosti i bez poslužitelja."
+    },
+    {
+      "q": "Koja je sintaksa zapisa kockica podržana?",
+      "a": "Kombinirajte do 20 članova s + ili −: standardne kockice (2d6, d100), zadrži najviše (kh: 4d6kh3), zadrži najniže (kl: 2d20kl1) i modifikatore (+5, -2). Ograničenja: 1–100 kockica po članu i 2–10.000 strana."
+    },
+    {
+      "q": "Sprema li se ili šalje negdje moja povijest bacanja?",
+      "a": "Ne. Do 20 nedavnih bacanja ostaje samo u memoriji ove kartice i nestaje pri osvježavanju ili čišćenju povijesti. Nikada se ne pohranjuju u preglednik niti šalju mrežom."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Brzo bacanje",
+    "expressionLabel": "Izraz za kockice",
+    "expressionPlaceholder": "npr. 2d20kh1+5",
+    "expressionHint": "Podržava NdS, kh/kl (zadrži najviše/najniže) i +/- modifikatore.",
+    "presetsLabel": "Predlošci",
+    "rollButton": "Baci kockice",
+    "clearHistoryButton": "Očisti povijest",
+    "resultHeading": "Rezultat bacanja",
+    "totalLabel": "Ukupno",
+    "breakdownLabel": "Prikaz kockica",
+    "keptDie": "zadržano",
+    "droppedDie": "odbačeno",
+    "minLabel": "Min",
+    "maxLabel": "Maks",
+    "avgLabel": "Prosj.",
+    "historyHeading": "Povijest bacanja",
+    "historyExpression": "Izraz",
+    "historyBreakdown": "Bacanja",
+    "historyTotal": "Ukupno",
+    "historyEmpty": "Još nema bacanja. Kliknite Baci kockice ili brzu kockicu za početak.",
+    "errorInvalid": "Unesite valjan zapis (1–100 kockica/član, 2–10.000 strana, do 20 članova, valjan kh/kl).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, maks {max}, prosj. {avg}",
+    "readyToRoll": "Kliknite Baci kockice za prikaz pojedinačnih vrijednosti."
+  }
+}

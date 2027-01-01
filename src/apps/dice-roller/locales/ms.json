@@ -1,0 +1,52 @@
+{
+  "name": "Penggelek Dadu Polihedral RPG",
+  "title": "Penggelek dadu RPG (d4–d100, pengubah & sejarah)",
+  "summary": "Baling dadu d4–d100 dengan peraturan kh/kl, pengubah, purata dan sejarah.",
+  "description": "Baling dadu RPG d4 hingga d100 atau ungkapan seperti 4d6kh3 dan 2d20kh1+5. Lihat setiap dadu, min, maks, purata tepat dan sejarah terkini.",
+  "keywords": "penggelek dadu rpg dnd d4 d6 d8 d10 d12 d20 d100 kelebihan 4d6kh3 rawak",
+  "steps": [
+    "Klik butang dadu pantas (d4–d100) untuk balingan segera, atau pilih praset seperti 4d6kh3 atau 2d20kh1.",
+    "Taip ungkapan dadu tersuai dengan pengubah atau peraturan kh/kl (cth. 2d20kh1+5 atau 1d20+1d4-2) dan tekan Baling dadu.",
+    "Semak jumlah, dadu yang disimpan dan digugurkan, min/maks/purata, salin ringkasan atau lihat sehingga 20 balingan terkini."
+  ],
+  "example": "Balingan 4d6kh3 boleh memberi [6, 4, 2, 5]: dadu terendah (2) digugurkan, tinggal 6 + 5 + 4 = 15 (min 3, maks 18, purata 12.245). 2d20kh1+5 dengan [14, 7] menyimpan 14 dan tambah 5 = 19 (min 6, maks 25, purata 18.825).",
+  "faqs": [
+    {
+      "q": "Bagaimanakah alat ini memastikan balingan adil dan saksama?",
+      "a": "Semua balingan menggunakan Web Crypto API selamat dalam pelayar (crypto.getRandomValues) dengan pensampelan penolakan supaya setiap muka 1 hingga N mempunyai kebarangkalian tepat sama tanpa berat sebelah modulo atau pelayan."
+    },
+    {
+      "q": "Apakah sintaks tatatanda dadu yang disokong?",
+      "a": "Gabungkan sehingga 20 sebutan dengan + atau −: dadu biasa seperti 2d6 atau d100, simpan tertinggi (kh) seperti 4d6kh3 atau 2d20kh1, simpan terendah (kl) seperti 2d20kl1 dan pengubah tetap (+5, -2). Had: 1–100 dadu/sebutan dan 2–10,000 muka."
+    },
+    {
+      "q": "Adakah sejarah balingan saya disimpan atau dihantar ke mana-mana?",
+      "a": "Tidak. Sehingga 20 balingan terkini hanya disimpan dalam memori tab ini dan hilang apabila halaman dimuat semula atau sejarah dipadam. Ia tidak disimpan dalam storan pelayar atau dihantar melalui rangkaian."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Balingan pantas",
+    "expressionLabel": "Ungkapan dadu",
+    "expressionPlaceholder": "cth. 2d20kh1+5",
+    "expressionHint": "Menyokong NdS, kh/kl (simpan tertinggi/terendah) dan pengubah +/-.",
+    "presetsLabel": "Praset",
+    "rollButton": "Baling dadu",
+    "clearHistoryButton": "Padam sejarah",
+    "resultHeading": "Keputusan balingan",
+    "totalLabel": "Jumlah",
+    "breakdownLabel": "Pecahan dadu",
+    "keptDie": "disimpan",
+    "droppedDie": "digugurkan",
+    "minLabel": "Min",
+    "maxLabel": "Maks",
+    "avgLabel": "Purata",
+    "historyHeading": "Sejarah balingan",
+    "historyExpression": "Ungkapan",
+    "historyBreakdown": "Balingan",
+    "historyTotal": "Jumlah",
+    "historyEmpty": "Belum ada balingan. Klik Baling dadu atau butang dadu pantas untuk bermula.",
+    "errorInvalid": "Masukkan tatatanda sah (1–100 dadu/sebutan, 2–10,000 muka, maks. 20 sebutan, kh/kl dalam had dadu).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, maks {max}, purata {avg}",
+    "readyToRoll": "Klik Baling dadu untuk melihat nilai setiap dadu."
+  }
+}

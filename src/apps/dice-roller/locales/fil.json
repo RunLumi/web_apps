@@ -1,0 +1,52 @@
+{
+  "name": "RPG Polyhedral Dice Roller",
+  "title": "RPG dice roller (d4–d100, modifiers at history)",
+  "summary": "Mag-roll ng d4 hanggang d100 dice na may kh/kl rules, modifiers, at history.",
+  "description": "Mag-roll ng RPG dice mula d4 hanggang d100 o custom na 4d6kh3 at 2d20kh1+5. Makita ang bawat die, eksaktong min, max, average, at history.",
+  "keywords": "dice roller rpg dnd d4 d6 d8 d10 d12 d20 d100 advantage 4d6kh3 random",
+  "steps": [
+    "I-click ang quick die button (d4–d100) para sa instant roll, o pumili ng preset tulad ng 4d6kh3 o 2d20kh1.",
+    "Mag-type ng custom dice expression na may modifiers o kh/kl rules (hal. 2d20kh1+5 o 1d20+1d4-2) at pindutin ang Mag-roll.",
+    "Tingnan ang total, itinira at tinanggal na dice, min/max/average, kopyahin ang buod, o suriin ang huling 20 roll."
+  ],
+  "example": "Ang 4d6kh3 ay puwedeng maglabas ng [6, 4, 2, 5]: tinatanggal ang pinakamababa (2), kaya 6 + 5 + 4 = 15 (min 3, max 18, average 12.245). Ang 2d20kh1+5 na may [14, 7] ay pinapanatili ang 14 + 5 = 19 (min 6, max 25, average 18.825).",
+  "faqs": [
+    {
+      "q": "Paano sinisiguro ang patas at walang bias na dice rolls?",
+      "a": "Ginagamit ng lahat ng roll ang ligtas na Web Crypto API ng browser (crypto.getRandomValues) na may rejection sampling upang pare-pareho ang tsansa ng bawat mukha mula 1 hanggang N nang walang modulo bias o server calls."
+    },
+    {
+      "q": "Anong dice notation syntax ang sinusuportahan?",
+      "a": "Pagsamahin ang hanggang 20 term gamit ang + o −: karaniwang dice tulad ng 2d6 o d100, keep-highest (kh) tulad ng 4d6kh3 o 2d20kh1, keep-lowest (kl) tulad ng 2d20kl1, at modifiers (+5, -2). Limitasyon: 1–100 dice/term at 2–10,000 sides."
+    },
+    {
+      "q": "Sine-save o ipinapadala ba kahit saan ang roll history ko?",
+      "a": "Hindi. Hanggang 20 kamakailang roll ay nasa memorya lang ng tab na ito at nawawala kapag ni-reload ang page o nilinis ang history. Hindi ito sine-save sa browser storage o ipinapadala sa network."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Mabilisang roll",
+    "expressionLabel": "Dice expression",
+    "expressionPlaceholder": "hal. 2d20kh1+5",
+    "expressionHint": "Sumusuporta sa NdS, kh/kl (pinakamataas/pinakamababa), at +/- modifiers.",
+    "presetsLabel": "Mga preset",
+    "rollButton": "Mag-roll ng dice",
+    "clearHistoryButton": "Burahin ang history",
+    "resultHeading": "Resulta ng roll",
+    "totalLabel": "Kabuuan",
+    "breakdownLabel": "Detalye ng dice",
+    "keptDie": "itinira",
+    "droppedDie": "tinanggal",
+    "minLabel": "Min",
+    "maxLabel": "Max",
+    "avgLabel": "Ave",
+    "historyHeading": "History ng roll",
+    "historyExpression": "Expression",
+    "historyBreakdown": "Mga roll",
+    "historyTotal": "Kabuuan",
+    "historyEmpty": "Wala pang roll. I-click ang Mag-roll o isang quick die para magsimula.",
+    "errorInvalid": "Maglagay ng wastong notation (1–100 dice/term, 2–10,000 sides, max 20 term, kh/kl sa loob ng dice).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, max {max}, ave {avg}",
+    "readyToRoll": "I-click ang Mag-roll ng dice para makita ang bawat die."
+  }
+}

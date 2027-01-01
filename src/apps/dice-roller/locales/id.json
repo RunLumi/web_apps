@@ -1,0 +1,52 @@
+{
+  "name": "Pengocok Dadu Polihedral RPG",
+  "title": "Pengocok dadu RPG (d4–d100, modifier & riwayat)",
+  "summary": "Lempar dadu d4–d100 dengan aturan kh/kl, modifier, peluang tepat, dan riwayat.",
+  "description": "Lempar dadu RPG d4 hingga d100 atau rumus seperti 4d6kh3 dan 2d20kh1+5. Lihat tiap dadu, min, maks, rata-rata tepat, serta riwayat lemparan.",
+  "keywords": "pengocok dadu rpg dnd d4 d6 d8 d10 d12 d20 d100 advantage 4d6kh3 acak",
+  "steps": [
+    "Klik tombol dadu cepat (d4–d100) untuk lemparan instan, atau pilih preset seperti 4d6kh3 atau 2d20kh1.",
+    "Ketik ekspresi dadu khusus dengan modifier atau aturan kh/kl (mis. 2d20kh1+5 atau 1d20+1d4-2) lalu klik Lempar dadu.",
+    "Periksa total, dadu yang dipakai dan dibuang, min/maks/rata-rata, salin ringkasan, atau lihat hingga 20 lemparan terakhir."
+  ],
+  "example": "Lemparan 4d6kh3 menghasilkan [6, 4, 2, 5]: dadu terendah (2) dibuang, tersisa 6 + 5 + 4 = 15 (min 3, maks 18, rata-rata 12.245). 2d20kh1+5 dengan [14, 7] menyimpan 14 dan menambah 5 = 19 (min 6, maks 25, rata-rata 18.825).",
+  "faqs": [
+    {
+      "q": "Bagaimana alat ini menjamin lemparan yang adil dan tanpa bias?",
+      "a": "Semua lemparan memakai Web Crypto API aman di browser (crypto.getRandomValues) dengan rejection sampling sehingga tiap sisi 1 sampai N memiliki peluang yang persis sama tanpa bias modulo atau panggilan server."
+    },
+    {
+      "q": "Sintaks notasi dadu apa saja yang didukung?",
+      "a": "Gabungkan hingga 20 suku dengan + atau −: dadu standar seperti 2d6 atau d100, ambil tertinggi (kh) seperti 4d6kh3 atau 2d20kh1, ambil terendah (kl) seperti 2d20kl1, dan modifier tetap seperti +5 atau -2. Batas: 1–100 dadu/suku dan 2–10.000 sisi."
+    },
+    {
+      "q": "Apakah riwayat lemparan disimpan atau dikirim ke mana pun?",
+      "a": "Tidak. Hingga 20 lemparan terakhir hanya disimpan di memori tab ini dan hilang saat halaman dimuat ulang atau riwayat dihapus. Data tidak disimpan di penyimpanan browser maupun dikirim ke jaringan."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Lempar cepat",
+    "expressionLabel": "Ekspresi dadu",
+    "expressionPlaceholder": "mis. 2d20kh1+5",
+    "expressionHint": "Mendukung NdS, kh/kl (simpan tertinggi/terendah), dan modifier +/-.",
+    "presetsLabel": "Preset",
+    "rollButton": "Lempar dadu",
+    "clearHistoryButton": "Hapus riwayat",
+    "resultHeading": "Hasil lemparan",
+    "totalLabel": "Total",
+    "breakdownLabel": "Rincian dadu",
+    "keptDie": "dipakai",
+    "droppedDie": "dibuang",
+    "minLabel": "Min",
+    "maxLabel": "Maks",
+    "avgLabel": "Rata-rata",
+    "historyHeading": "Riwayat lemparan",
+    "historyExpression": "Ekspresi",
+    "historyBreakdown": "Dadu",
+    "historyTotal": "Total",
+    "historyEmpty": "Belum ada lemparan. Klik Lempar dadu atau tombol dadu cepat untuk mulai.",
+    "errorInvalid": "Masukkan notasi dadu valid (1–100 dadu/suku, 2–10.000 sisi, maks. 20 suku, kh/kl sesuai jumlah dadu).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, maks {max}, rata-rata {avg}",
+    "readyToRoll": "Klik Lempar dadu untuk melihat nilai tiap dadu."
+  }
+}

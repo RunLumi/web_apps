@@ -1,0 +1,52 @@
+{
+  "name": "RPG Çok Yüzlü Zar Atıcı",
+  "title": "RPG zar atıcı (d4–d100, eklemeler ve geçmiş)",
+  "summary": "d4–d100 zarları kh/kl kuralları, eklemeler, kesin ortalama ve geçmişle atın.",
+  "description": "d4'ten d100'e RPG zarları veya 4d6kh3 ve 2d20kh1+5 gibi ifadeler atın. Her zarı, kesin min, maks, ortalama değeri ve son atışları görün.",
+  "keywords": "zar atıcı rpg dnd d4 d6 d8 d10 d12 d20 d100 avantaj 4d6kh3 rastgele",
+  "steps": [
+    "Hızlı tek atış için bir zar düğmesine (d4–d100) tıklayın ya da 4d6kh3 veya 2d20kh1 gibi bir hazır ayar seçin.",
+    "Eklemeli veya kh/kl kurallı özel bir ifade yazın (örn. 2d20kh1+5 veya 1d20+1d4-2) ve Zar at düğmesine basın.",
+    "Toplamı, tutulan ve elenen zarları, min/maks/ortalamayı inceleyin, özeti kopyalayın veya son 20 atışı görün."
+  ],
+  "example": "4d6kh3 atışı [6, 4, 2, 5] gelebilir: en düşük zar (2) elenir ve 6 + 5 + 4 = 15 kalır (min 3, maks 18, ortalama 12.245). [14, 7] ile 2d20kh1+5 atışı 14'ü tutar ve 5 ekler = 19 (min 6, maks 25, ortalama 18.825).",
+  "faqs": [
+    {
+      "q": "Bu araç adil ve tarafsız zar atışlarını nasıl sağlar?",
+      "a": "Tüm atışlar tarayıcınızın kriptografik olarak güvenli Web Crypto API'sini (crypto.getRandomValues) red örneklemesiyle kullanır; böylece 1'den N'ye her yüz modulo sapması veya sunucu çağrısı olmadan eşit olasılıkla gelir."
+    },
+    {
+      "q": "Hangi zar yazım kuralları desteklenir?",
+      "a": "+ veya − ile 20 terime kadar birleştirin: 2d6 veya d100 gibi standart zarlar, en yükseği tut (kh: 4d6kh3, 2d20kh1), en düşüğü tut (kl: 2d20kl1) ve sabit eklemeler (+5, -2). Sınır: terim başına 1–100 zar, 2–10.000 yüz."
+    },
+    {
+      "q": "Atış geçmişim kaydediliyor veya bir yere gönderiliyor mu?",
+      "a": "Hayır. Son 20 atış yalnızca bu sekmenin belleğinde tutulur ve sayfayı yenileyince ya da geçmişi temizleyince silinir. Atışlar tarayıcı deposuna kaydedilmez ve ağa gönderilmez."
+    }
+  ],
+  "ui": {
+    "quickDiceLabel": "Hızlı atış",
+    "expressionLabel": "Zar ifadesi",
+    "expressionPlaceholder": "örn. 2d20kh1+5",
+    "expressionHint": "NdS, kh/kl (en yüksek/düşük tut) ve +/- eklemeleri destekler.",
+    "presetsLabel": "Hazır ayarlar",
+    "rollButton": "Zar at",
+    "clearHistoryButton": "Geçmişi temizle",
+    "resultHeading": "Atış sonucu",
+    "totalLabel": "Toplam",
+    "breakdownLabel": "Zar dağılımı",
+    "keptDie": "tutuldu",
+    "droppedDie": "elendi",
+    "minLabel": "Min",
+    "maxLabel": "Maks",
+    "avgLabel": "Ort.",
+    "historyHeading": "Atış geçmişi",
+    "historyExpression": "İfade",
+    "historyBreakdown": "Atışlar",
+    "historyTotal": "Toplam",
+    "historyEmpty": "Henüz atış yok. Başlamak için Zar at veya hızlı bir zara tıklayın.",
+    "errorInvalid": "Geçerli bir zar ifadesi girin (terimde 1–100 zar, 2–10.000 yüz, en fazla 20 terim, geçerli kh/kl).",
+    "copySummary": "{expr} = {total} ({breakdown}) | min {min}, maks {max}, ort. {avg}",
+    "readyToRoll": "Tek tek zar değerlerini görmek için Zar at düğmesine tıklayın."
+  }
+}
