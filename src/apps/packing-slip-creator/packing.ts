@@ -374,7 +374,7 @@ export function computePacking(input: PackingInput): PackingResult {
     }
 
     const qtyBackordered = item.qtyOrdered - item.qtyShipped;
-    // Same precision as the total, so a one-line slip never shows two different weights.
+    // Rounded to 2 decimals. The total adds these same rounded lines, so it matches the slip.
     const lineWeight = roundTo(item.qtyShipped * item.unitWeight, 2);
 
     computedItems.push({
@@ -391,7 +391,7 @@ export function computePacking(input: PackingInput): PackingResult {
     totalOrdered += item.qtyOrdered;
     totalShipped += item.qtyShipped;
     totalBackordered += qtyBackordered;
-    rawTotalWeight += item.qtyShipped * item.unitWeight;
+    rawTotalWeight += lineWeight;
   }
 
   const totalWeight = roundTo(rawTotalWeight, 2);

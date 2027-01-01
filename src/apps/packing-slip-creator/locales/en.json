@@ -117,7 +117,7 @@
     "errorInvalidQtyShipped": "Row {row}: quantity shipped must be a whole number between {min} and {max}.",
     "errorShippedExceedsOrdered": "Row {row}: quantity shipped cannot exceed quantity ordered.",
     "errorInvalidUnitWeight": "Row {row}: unit weight must be between {min} and {max}.",
-    "errorFieldTooLong": "Keep text fields under {max} characters.",
+    "errorFieldTooLong": "Keep text fields to {max} characters or fewer.",
     "errorNotesTooLong": "Notes must be {max} characters or fewer.",
     "errorPdfFailed": "Could not generate the PDF file. Please review your entries and try again."
   }

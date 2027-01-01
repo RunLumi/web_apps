@@ -4,7 +4,7 @@ import test from 'node:test';
 import { sanitizeForWinAnsi } from '../src/apps/packing-slip-creator/packing.ts';
 
 // No CJK packs: the PDF uses pdf-lib standard fonts, which cannot draw CJK text.
-const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'fr'] as const;
+const LANGS = ['en', 'vi', 'es-419', 'es-es', 'de', 'fr', 'pt-br', 'pt-pt', 'it'] as const;
 const dir = new URL('../src/apps/packing-slip-creator/locales/', import.meta.url);
 const packs = new Map<string, Record<string, unknown>>(
   fs
@@ -81,7 +81,7 @@ test('worked examples print the weights and package number the app prints', () =
 });
 
 test('PDF labels keep their letters after the WinAnsi cleanup and uppercasing', () => {
-  for (const id of ['es-419', 'es-es', 'de', 'fr']) {
+  for (const id of ['es-419', 'es-es', 'de', 'fr', 'pt-br', 'pt-pt', 'it']) {
     for (const [key, text] of Object.entries(uiOf(id))) {
       if (!/^(slip|label|item|ship|order|tracking|package|carrier|notes)/.test(key)) continue;
       const printed = sanitizeForWinAnsi(text);

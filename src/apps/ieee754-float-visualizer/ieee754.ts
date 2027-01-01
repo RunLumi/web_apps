@@ -255,6 +255,12 @@ function formatScientific(dec: ExactDecimal, maxSigDigits = 10): string {
   return `${sign}${mantissa}e${finalExp >= 0 ? '+' : ''}${finalExp}`;
 }
 
+// Binary64 needs up to 17 significant digits to decode back to the same bits, so it uses JavaScript's
+// shortest round-trip text. Binary16 and Binary32 already round-trip at 10 significant digits.
+function shortDecimalText(format: FloatFormatSpec, dec: ExactDecimal, value: number): string {
+  return format.id === 'binary64' ? String(value) : formatScientific(dec, 10);
+}
+
 function subtractExactDecimals(a: ExactDecimal, b: ExactDecimal): ExactDecimal | null {
   if (a.digits === 0n && b.digits === 0n) {
     return { negative: false, digits: 0n, exp10: 0 };
@@ -508,7 +514,7 @@ export function decodeBits(
         format.minSubnormalExp2,
       );
       exactDecimal = formatScaledBigInt(exactDecObj.negative, exactDecObj.digits, exactDecObj.exp10);
-      shortDecimal = formatScientific(exactDecObj, 10);
+      shortDecimal = shortDecimalText(format, exactDecObj, jsNumber);
       significandDisplay = getSignificandFractionDisplay(false, mantissaBits, format.mantBits);
     }
   } else {
@@ -519,7 +525,7 @@ export function decodeBits(
     const significand = (1n << BigInt(format.mantBits)) | mantissaBits;
     exactDecObj = exactSignificandPow2(signBit === 1, significand, ulpExp2);
     exactDecimal = formatScaledBigInt(exactDecObj.negative, exactDecObj.digits, exactDecObj.exp10);
-    shortDecimal = formatScientific(exactDecObj, 10);
+    shortDecimal = shortDecimalText(format, exactDecObj, jsNumber);
     significandDisplay = getSignificandFractionDisplay(true, mantissaBits, format.mantBits);
   }
 

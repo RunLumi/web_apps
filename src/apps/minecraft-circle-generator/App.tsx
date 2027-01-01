@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Copy, Download, Range } from '../../components/Controls';
-import { formatNumber } from '../../lib/i18n/format';
+import { csvLayoutFor, formatNumber } from '../../lib/i18n/format';
 import type { AppProps } from '../../lib/model';
 import {
   buildBlueprintSvg,
@@ -321,6 +321,7 @@ export default function App({ lang, ui, common }: AppProps) {
   const maxLayer = totalLayersFor(mode, width);
   const clampedLayerY = is3d ? Math.min(Math.max(1, layerY), maxLayer) : 1;
 
+  const csvDelimiter = csvLayoutFor(lang).delimiter;
   const result = useMemo(
     () =>
       generateShapePlan({
@@ -329,8 +330,9 @@ export default function App({ lang, ui, common }: AppProps) {
         width,
         height: mode === 'ellipse' ? height : width,
         layerY: clampedLayerY,
+        csvDelimiter,
       }),
-    [mode, thickness, width, height, clampedLayerY],
+    [mode, thickness, width, height, clampedLayerY, csvDelimiter],
   );
 
   const svgExport = useMemo(() => {

@@ -23,6 +23,7 @@ export type PlanOptions = {
   width: number;
   height: number;
   layerY?: number;
+  csvDelimiter?: ',' | ';';
 };
 
 export type GridSlice = {
@@ -302,8 +303,8 @@ export function formatAsciiSchematic(
   return lines.join('\n');
 }
 
-export function formatLayerCsv(layers: LayerSummary[]): string {
-  const header = 'Y,Blocks,CumulativeBlocks,Stacks,Remainder,SpanX,SpanZ';
+export function formatLayerCsv(layers: LayerSummary[], delimiter: ',' | ';' = ','): string {
+  const header = ['Y', 'Blocks', 'CumulativeBlocks', 'Stacks', 'Remainder', 'SpanX', 'SpanZ'];
   const rows = layers.map((layer) =>
     [
       layer.y,
@@ -313,9 +314,9 @@ export function formatLayerCsv(layers: LayerSummary[]): string {
       layer.remainder,
       layer.spanX,
       layer.spanZ,
-    ].join(','),
+    ].join(delimiter),
   );
-  return [header, ...rows].join('\n');
+  return [header.join(delimiter), ...rows].join('\n');
 }
 
 export function generateShapePlan(options: PlanOptions): VoxelResult<ShapePlan> {
@@ -403,7 +404,7 @@ export function generateShapePlan(options: PlanOptions): VoxelResult<ShapePlan> 
 
   const totalStacks = computeStacks(cumulative);
   const ascii = formatAsciiSchematic(slice, options.mode, thickness);
-  const csv = formatLayerCsv(layers);
+  const csv = formatLayerCsv(layers, options.csvDelimiter);
 
   return {
     ok: true,

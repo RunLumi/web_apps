@@ -297,4 +297,27 @@ describe('morse-code-translator pure logic', () => {
     assert.equal(generateMorseWav(sched.schedule, 600, 1.5).ok, false);
     assert.equal(generateMorseWav(sched.schedule, 600, 0.5, 4000).ok, false);
   });
+
+  it('keeps unknown decoded sequences silent and untimed while keeping word gaps', () => {
+    // "........" decodes to "?" and must not be sounded: only S (3 dits) and O (3 dahs) are timed.
+    const inWord = decodeMorseToText('... ........ ---');
+    if (!inWord.ok) assert.fail(inWord.error);
+    assert.equal(inWord.text, 'S?O');
+    const inWordSched = buildTimingSchedule(inWord.tokens, 20, 20);
+    if (!inWordSched.ok) assert.fail(inWordSched.error);
+    // S (300 ms) + one character gap (180 ms) + O (660 ms) = 1140 ms
+    assert.equal(inWordSched.schedule.totalDurationMs, 1140);
+    assert.equal(inWordSched.schedule.ditCount, 3);
+    assert.equal(inWordSched.schedule.dahCount, 3);
+    assert.ok(inWordSched.schedule.events.every((ev) => ev.tokenIndex !== 1));
+
+    // When the unknown sequence is its own word, S and O are still separated by a word gap (420 ms).
+    const acrossWords = decodeMorseToText('... / ........ / ---');
+    if (!acrossWords.ok) assert.fail(acrossWords.error);
+    const acrossSched = buildTimingSchedule(acrossWords.tokens, 20, 20);
+    if (!acrossSched.ok) assert.fail(acrossSched.error);
+    // S (300 ms) + word gap (420 ms) + O (660 ms) = 1380 ms
+    assert.equal(acrossSched.schedule.totalDurationMs, 1380);
+    assert.ok(acrossSched.schedule.events.every((ev) => ev.tokenIndex !== 1));
+  });
 });
