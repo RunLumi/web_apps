@@ -28,6 +28,9 @@
     "shuffleAgain": "重新打乱",
     "generateTeams": "生成队伍",
     "teamsHeading": "队伍",
-    "emptyNote": "请输入姓名或试用示例。关闭此标签页后不会保存任何内容。"
+    "emptyNote": "请输入姓名或试用示例。关闭此标签页后不会保存任何内容。",
+    "rotatePartners": "轮换搭档",
+    "round": "轮次",
+    "repeatPairs": "重复搭档"
   }
 }

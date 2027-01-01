@@ -28,6 +28,9 @@
     "shuffleAgain": "Opnieuw schudden",
     "generateTeams": "Teams genereren",
     "teamsHeading": "Teams",
-    "emptyNote": "Voer namen in of probeer het voorbeeld. Er wordt niets opgeslagen wanneer je dit tabblad sluit."
+    "emptyNote": "Voer namen in of probeer het voorbeeld. Er wordt niets opgeslagen wanneer je dit tabblad sluit.",
+    "rotatePartners": "Partners wisselen",
+    "round": "Ronde",
+    "repeatPairs": "Herhaalde koppels"
   }
 }

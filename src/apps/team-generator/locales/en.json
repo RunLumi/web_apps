@@ -28,6 +28,9 @@
     "shuffleAgain": "Shuffle again",
     "generateTeams": "Generate teams",
     "teamsHeading": "Teams",
-    "emptyNote": "Enter names or try the example. Nothing is saved when you close this tab."
+    "emptyNote": "Enter names or try the example. Nothing is saved when you close this tab.",
+    "rotatePartners": "Rotate partners",
+    "round": "Round",
+    "repeatPairs": "Repeat pairs"
   }
 }

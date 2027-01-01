@@ -28,6 +28,9 @@
     "shuffleAgain": "Mélanger à nouveau",
     "generateTeams": "Générer les équipes",
     "teamsHeading": "Équipes",
-    "emptyNote": "Saisissez des noms ou essayez l’exemple. Rien n’est enregistré lorsque vous fermez cet onglet."
+    "emptyNote": "Saisissez des noms ou essayez l’exemple. Rien n’est enregistré lorsque vous fermez cet onglet.",
+    "rotatePartners": "Changer les binômes",
+    "round": "Tour",
+    "repeatPairs": "Paires répétées"
   }
 }

@@ -28,6 +28,9 @@
     "shuffleAgain": "Acak lagi",
     "generateTeams": "Buat tim",
     "teamsHeading": "Tim",
-    "emptyNote": "Masukkan nama atau coba contoh. Tidak ada data yang disimpan saat tab ditutup."
+    "emptyNote": "Masukkan nama atau coba contoh. Tidak ada data yang disimpan saat tab ditutup.",
+    "rotatePartners": "Ganti pasangan",
+    "round": "Putaran",
+    "repeatPairs": "Pasangan berulang"
   }
 }

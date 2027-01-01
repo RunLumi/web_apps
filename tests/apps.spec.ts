@@ -378,6 +378,24 @@ test('teams are downloadable without roster storage', async ({ page }) => {
   await expect(page.locator('textarea')).toHaveValue('');
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('Yin');
 });
+test('team generator rotates partners across classroom rounds and resets on edit', async ({ page }) => {
+  await open(page, '/team-generator');
+  const roster = Array.from({ length: 8 }, (_, i) => `Student ${i + 1}`).join('\n');
+  await page.locator('textarea').fill(roster);
+  await page.getByLabel('Number of teams').fill('4');
+  await page.getByRole('button', { name: 'Generate teams' }).click();
+  await expect(page.getByText('Round 1', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Rotate partners' }).click();
+  await expect(page.getByText('Round 2 · Repeat pairs: 0')).toBeVisible();
+  await page.getByRole('button', { name: 'Rotate partners' }).click();
+  await expect(page.getByText('Round 3 · Repeat pairs: 0')).toBeVisible();
+  await page.getByRole('button', { name: 'Shuffle again' }).click();
+  await expect(page.getByText('Round 1', { exact: true })).toBeVisible();
+  await page.getByLabel('Number of teams').fill('3');
+  await expect(page.getByRole('button', { name: 'Rotate partners' })).toBeHidden();
+  await expect(page.getByText('Round 1', { exact: true })).toBeHidden();
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('Student 1');
+});
 test('pace planner exports the last fractional mile', async ({ page }) => {
   await open(page, '/running-pace');
   await page.getByLabel('Split every').selectOption('mi');

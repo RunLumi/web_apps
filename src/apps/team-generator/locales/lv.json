@@ -28,6 +28,9 @@
     "shuffleAgain": "Jaukt vēlreiz",
     "generateTeams": "Izveidot komandas",
     "teamsHeading": "Komandas",
-    "emptyNote": "Ievadiet vārdus vai izmēģiniet piemēru. Aizverot cilni, nekas netiek saglabāts."
+    "emptyNote": "Ievadiet vārdus vai izmēģiniet piemēru. Aizverot cilni, nekas netiek saglabāts.",
+    "rotatePartners": "Mainīt pārus",
+    "round": "Kārta",
+    "repeatPairs": "Atkārtoti pāri"
   }
 }

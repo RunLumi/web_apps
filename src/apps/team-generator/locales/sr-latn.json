@@ -28,6 +28,9 @@
     "shuffleAgain": "Izmešaj ponovo",
     "generateTeams": "Napravi timove",
     "teamsHeading": "Timovi",
-    "emptyNote": "Unesite imena ili probajte primer. Ništa se ne čuva kada zatvorite karticu."
+    "emptyNote": "Unesite imena ili probajte primer. Ništa se ne čuva kada zatvorite karticu.",
+    "rotatePartners": "Zameni parove",
+    "round": "Runda",
+    "repeatPairs": "Ponovljeni parovi"
   }
 }

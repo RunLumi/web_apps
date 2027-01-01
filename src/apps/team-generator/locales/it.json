@@ -28,6 +28,9 @@
     "shuffleAgain": "Mescola di nuovo",
     "generateTeams": "Genera squadre",
     "teamsHeading": "Squadre",
-    "emptyNote": "Inserisci dei nomi o prova l'esempio. Quando chiudi questa scheda, nulla viene salvato."
+    "emptyNote": "Inserisci dei nomi o prova l'esempio. Quando chiudi questa scheda, nulla viene salvato.",
+    "rotatePartners": "Ruota le coppie",
+    "round": "Turno",
+    "repeatPairs": "Coppie ripetute"
   }
 }
