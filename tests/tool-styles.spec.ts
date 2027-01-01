@@ -16,7 +16,7 @@ async function open(page: Page, path: string) {
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
 }
 
-const PAGES_PER_TEST = 32;
+const PAGES_PER_TEST = 16;
 const TABS = 4;
 for (let start = 0; start < published.length; start += PAGES_PER_TEST) {
   const slugs = published.slice(start, start + PAGES_PER_TEST);
@@ -106,6 +106,10 @@ for (const [slug, sheets, size] of prints) {
   test(`${slug} prints ${sheets} sheet(s) of the chosen size`, async ({ page }) => {
     await open(page, slug);
     expect(await print(page)).toEqual({ sheets, size });
+    // A blank sheet would pass the count above.
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('[data-print-area]')).toBeVisible();
+    await expect(page.locator('h1')).toBeHidden();
   });
 }
 

@@ -41,7 +41,7 @@ import {
   type TimelineStepId,
   type UnitSystem,
 } from './roastMath';
-// A linked file, not <style>: the site's CSP blocks inline style elements.
+// A linked file, not <style>: it is cached and a stricter style-src can't block it.
 // ?url keeps these rules, including any print rules, off every other tool page.
 import stylesheetUrl from './App.css?url&no-inline';
 

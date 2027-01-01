@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
-// The site's CSP blocks inline <style> elements, so one in a component silently does nothing.
+// A style hash or nonce in the CSP makes an inline <style> element silently do nothing.
 // Exported HTML and SVG text may contain <style>; JSX puts an expression straight after the tag.
 test('no component renders an inline <style> element', () => {
   const offenders = readdirSync('src', { recursive: true, encoding: 'utf8' })
