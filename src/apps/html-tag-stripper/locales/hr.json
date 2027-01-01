@@ -1,0 +1,44 @@
+{
+  "name": "Uklanjanje HTML oznaka",
+  "title": "Uklonite HTML oznake i skripte u čisti tekst",
+  "summary": "Pretvorite sirovi HTML u čisti tekst uklanjanjem oznaka, komentara i skripti te dekodiranjem HTML entiteta.",
+  "description": "Zalijepite HTML za uklanjanje oznaka, komentara i blokova script/style/SVG, očuvanje prijeloma redaka i poveznica te dekodiranje entiteta.",
+  "keywords": "ukloni html oznake html u tekst dekodiranje html entiteta čišćenje html",
+  "steps": [
+    "Zalijepite HTML kod do 1.000.000 znakova u polje za unos.",
+    "Uključite ili isključite prijelome redaka, komentare, uklanjanje script/style/SVG, dekodiranje entiteta i URL-ove poveznica.",
+    "Provjerite broj oznaka, riječi i znakova pa kopirajte ili preuzmite tekstualnu datoteku."
+  ],
+  "example": "Lijepljenjem \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" sa svim uključenim opcijama uklanja se 10 oznaka (uključujući tijelo skripte) i dobiva \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 riječi, 47 znakova).",
+  "faqs": [
+    {
+      "q": "Kako alat sigurno obrađuje blokove script, style i SVG?",
+      "a": "Umjesto izvršavanja HTML-a u DOM-u preglednika ili nepouzdanih regex izraza, kod skenira čisti parser automata stanja. Kada je uključeno, blokovi script, style, noscript i svg odbacuju se sa sadržajem."
+    },
+    {
+      "q": "Koji URL-ovi poveznica ostaju sačuvani?",
+      "a": "Samo sigurne poveznice http://, https:// i mailto: dodaju se u zagradama nakon teksta poveznice. Nesigurni protokoli poput javascript: ili data: zanemaruju se."
+    },
+    {
+      "q": "Dekodiraju li se HTML entiteti bez dvostrukog pretvaranja?",
+      "a": "Da. Imenovani entiteti poput &amp;, &nbsp; i &mdash; te decimalne i heksadecimalne reference dekodiraju se u jednom prolazu, a nevažeće kodne točke ostaju nepromijenjene."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML unos",
+    "clear": "Očisti",
+    "loadExample": "Učitaj primjer",
+    "placeholder": "Zalijepite HTML kod ovdje…",
+    "preserveLineBreaks": "Sačuvaj prijelome redaka i grafičke oznake",
+    "removeComments": "Ukloni HTML komentare",
+    "removeScriptsAndStyles": "Ukloni sadržaj script, style, noscript i SVG",
+    "decodeEntities": "Dekodiraj HTML entitete (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Zadrži URL-ove nakon teksta poveznice",
+    "outputHeading": "Čisti tekst",
+    "tagsRemoved": "oznaka uklonjeno",
+    "words": "riječi",
+    "chars": "znakova",
+    "emptyPrompt": "Zalijepite HTML kod za izdvajanje čistog teksta.",
+    "errorLimit": "Unos je predugačak (najviše 1.000.000 znakova)."
+  }
+}

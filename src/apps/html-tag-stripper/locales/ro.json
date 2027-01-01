@@ -1,0 +1,44 @@
+{
+  "name": "Eliminator etichete HTML",
+  "title": "Elimină etichete HTML și scripturi pentru text simplu",
+  "summary": "Convertește HTML brut în text simplu eliminând etichete, comentarii și scripturi și decodând entitățile HTML.",
+  "description": "Lipește HTML pentru a șterge etichete, comentarii și blocuri script/style/SVG, păstrează rândurile noi și linkurile și decodează entitățile.",
+  "keywords": "elimină etichete html html în text simplu decodare entități html curățare cod html",
+  "steps": [
+    "Lipește cod HTML de până la 1.000.000 de caractere în câmpul de intrare.",
+    "Activează sau dezactivează păstrarea rândurilor noi, eliminarea comentariilor, script/style/SVG, decodarea entităților și URL-urile.",
+    "Verifică numărul de etichete, cuvinte și caractere, apoi copiază sau descarcă fișierul text."
+  ],
+  "example": "Lipind \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" cu toate opțiunile active, se elimină 10 etichete (inclusiv corpul scriptului) și rezultă \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 cuvinte, 47 caractere).",
+  "faqs": [
+    {
+      "q": "Cum gestionează în siguranță blocurile script, style și SVG?",
+      "a": "În loc să execute HTML în DOM sau să folosească regex-uri fragile, scanează codul cu un automat de stări pur. Când opțiunea este activă, blocurile script, style, noscript și svg sunt eliminate împreună cu conținutul lor."
+    },
+    {
+      "q": "Ce adrese URL de linkuri sunt păstrate?",
+      "a": "Doar linkurile sigure http://, https:// și mailto: sunt adăugate în paranteze după textul ancorei. Protocoalele nesigure precum javascript: sau data: sunt ignorate."
+    },
+    {
+      "q": "Sunt entitățile HTML decodate fără dublă decodare?",
+      "a": "Da. Entitățile numite ca &amp;, &nbsp; și &mdash;, precum și referințele numerice zecimale și hexazecimale, sunt decodate într-o singură trecere, iar punctele de cod invalide rămân neschimbate."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Intrare HTML",
+    "clear": "Șterge",
+    "loadExample": "Încarcă exemplul",
+    "placeholder": "Lipește cod HTML aici…",
+    "preserveLineBreaks": "Păstrează rândurile noi și marcajele de listă",
+    "removeComments": "Elimină comentariile HTML",
+    "removeScriptsAndStyles": "Elimină conținutul script, style, noscript și SVG",
+    "decodeEntities": "Decodează entitățile HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Păstrează URL-urile după textul linkului",
+    "outputHeading": "Text simplu curat",
+    "tagsRemoved": "etichete eliminate",
+    "words": "cuvinte",
+    "chars": "caractere",
+    "emptyPrompt": "Lipește cod HTML pentru a extrage text simplu curat.",
+    "errorLimit": "Intrarea este prea lungă (maxim 1.000.000 de caractere)."
+  }
+}

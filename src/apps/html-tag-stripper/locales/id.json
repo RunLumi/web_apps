@@ -1,0 +1,44 @@
+{
+  "name": "Penghapus Tag HTML",
+  "title": "Hapus tag HTML dan skrip untuk ekstrak teks polos",
+  "summary": "Ubah kode HTML mentah menjadi teks polos bersih dengan menghapus tag, komentar, skrip, dan mendekode entitas HTML.",
+  "description": "Tempel HTML untuk menghapus tag, komentar, dan blok script/style/SVG, menjaga jeda baris serta tautan, dan mendekode entitas lokal.",
+  "keywords": "hapus tag html html ke teks polos dekode entitas html bersihkan html",
+  "steps": [
+    "Tempel kode HTML hingga 1.000.000 karakter ke dalam kotak input.",
+    "Aktifkan opsi jeda baris, komentar HTML, hapus script/style/SVG, dekode entitas, dan URL tautan.",
+    "Periksa jumlah tag, kata, dan karakter, lalu salin atau unduh file teks polos."
+  ],
+  "example": "Menempel \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" dengan semua opsi aktif menghapus 10 tag (termasuk isi skrip) dan menghasilkan \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 kata, 47 karakter).",
+  "faqs": [
+    {
+      "q": "Bagaimana alat ini menangani blok script, style, dan SVG dengan aman?",
+      "a": "Alih-alih menjalankan HTML di DOM browser atau memakai regex rapuh, parser memindai kode dengan state machine karakter murni. Saat aktif, blok script, style, noscript, dan svg dibuang beserta isinya."
+    },
+    {
+      "q": "URL tautan mana yang dipertahankan saat opsi diaktifkan?",
+      "a": "Hanya tautan aman http://, https://, dan mailto: yang ditambahkan dalam tanda kurung setelah teks tautan. Protokol tidak aman seperti javascript: atau data: diabaikan."
+    },
+    {
+      "q": "Apakah entitas HTML didekode tanpa dekode ganda?",
+      "a": "Ya. Entitas bernama seperti &amp;, &nbsp;, dan &mdash; serta referensi karakter desimal dan heksadesimal didekode dalam satu lintasan, dan kode tidak valid dibiarkan tetap."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input HTML",
+    "clear": "Bersihkan",
+    "loadExample": "Muat contoh",
+    "placeholder": "Tempel kode HTML di sini…",
+    "preserveLineBreaks": "Pertahankan jeda baris dan poin daftar",
+    "removeComments": "Hapus komentar HTML",
+    "removeScriptsAndStyles": "Hapus isi script, style, noscript, dan SVG",
+    "decodeEntities": "Dekode entitas HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Simpan URL tautan setelah teks tautan",
+    "outputHeading": "Teks polos bersih",
+    "tagsRemoved": "tag dihapus",
+    "words": "kata",
+    "chars": "karakter",
+    "emptyPrompt": "Tempel kode HTML untuk mengekstrak teks polos bersih.",
+    "errorLimit": "Input terlalu panjang (maksimum 1.000.000 karakter)."
+  }
+}

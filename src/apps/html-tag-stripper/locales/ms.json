@@ -1,0 +1,44 @@
+{
+  "name": "Pembuang Tag HTML",
+  "title": "Buang tag HTML dan skrip untuk ekstrak teks biasa",
+  "summary": "Tukar kod HTML mentah kepada teks biasa bersih dengan membuang tag, komen, skrip dan menyahkod entiti HTML.",
+  "description": "Tampal HTML untuk membuang tag, komen dan blok script/style/SVG, kekalkan baris baharu serta pautan, dan nyahkod entiti setempat.",
+  "keywords": "buang tag html html ke teks biasa nyahkod entiti html bersihkan html",
+  "steps": [
+    "Tampal kod HTML sehingga 1,000,000 aksara ke dalam kotak input.",
+    "Togol pilihan baris baharu, komen HTML, pembuangan script/style/SVG, penyahkodan entiti dan URL pautan.",
+    "Semak kiraan tag, perkataan dan aksara, kemudian salin atau muat turun fail teks."
+  ],
+  "example": "Menampal \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" dengan semua pilihan aktif membuang 10 tag (termasuk kandungan skrip) dan menghasilkan \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 perkataan, 47 aksara).",
+  "faqs": [
+    {
+      "q": "Bagaimanakah alat ini mengendalikan blok script, style dan SVG dengan selamat?",
+      "a": "Daripada melaksanakan HTML dalam DOM pelayar atau bergantung pada regex rapuh, ia mengimbas menggunakan penghurai mesin keadaan aksara tulen. Apabila aktif, blok script, style, noscript dan svg dibuang bersama kandungannya."
+    },
+    {
+      "q": "URL pautan manakah yang dikekalkan apabila pilihan diaktifkan?",
+      "a": "Hanya pautan selamat http://, https:// dan mailto: ditambah dalam kurungan selepas teks pautan. Protokol tidak selamat seperti javascript: atau data: diabaikan."
+    },
+    {
+      "q": "Adakah entiti HTML dinyahkod tanpa penyahkodan berganda?",
+      "a": "Ya. Entiti bernama seperti &amp;, &nbsp; dan &mdash; serta rujukan berangka perpuluhan dan heksadesimal dinyahkod dalam satu laluan, dan titik kod tidak sah dibiarkan tidak berubah."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input HTML",
+    "clear": "Kosongkan",
+    "loadExample": "Muatkan contoh",
+    "placeholder": "Tampal kod HTML di sini…",
+    "preserveLineBreaks": "Kekalkan pemisah baris dan peluru senarai",
+    "removeComments": "Buang komen HTML",
+    "removeScriptsAndStyles": "Buang kandungan script, style, noscript dan SVG",
+    "decodeEntities": "Nyahkod entiti HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Kekalkan URL pautan selepas teks pautan",
+    "outputHeading": "Teks biasa bersih",
+    "tagsRemoved": "tag dibuang",
+    "words": "perkataan",
+    "chars": "aksara",
+    "emptyPrompt": "Tampal kod HTML untuk mengekstrak teks biasa bersih.",
+    "errorLimit": "Input terlalu panjang (maksimum 1,000,000 aksara)."
+  }
+}
