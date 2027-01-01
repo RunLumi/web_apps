@@ -1,0 +1,44 @@
+{
+  "name": "Usuwanie tagów HTML",
+  "title": "Usuń tagi HTML i skrypty oraz wyodrębnij czysty tekst",
+  "summary": "Przekształć surowy kod HTML w czysty tekst, usuwając tagi, komentarze i skrypty oraz dekodując encje HTML.",
+  "description": "Wklej HTML, aby usunąć tagi, komentarze i bloki script/style/SVG, zachować podziały wierszy oraz linki i zdekodować encje.",
+  "keywords": "usuń tagi html html na czysty tekst dekodowanie encji html czyszczenie kodu html",
+  "steps": [
+    "Wklej kod HTML do 1 000 000 znaków w polu wejściowym.",
+    "Włącz lub wyłącz podziały wierszy, komentarze HTML, usuwanie script/style/SVG, dekodowanie encji i adresy URL linków.",
+    "Sprawdź liczbę tagów, słów i znaków, a następnie skopiuj lub pobierz plik tekstowy."
+  ],
+  "example": "Wklejenie \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" przy wszystkich włączonych opcjach usuwa 10 tagów (razem z treścią skryptu) i daje \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 słów, 47 znaków).",
+  "faqs": [
+    {
+      "q": "Jak narzędzie bezpiecznie obsługuje bloki script, style i SVG?",
+      "a": "Zamiast wykonywać HTML w DOM przeglądarki lub polegać na zawodnych wyrażeniach regularnych, parser działa jako czysty automat stanowy. Po włączeniu opcji całe bloki script, style, noscript i svg są odrzucane wraz z zawartością."
+    },
+    {
+      "q": "Które adresy linków są zachowywane po włączeniu tej opcji?",
+      "a": "W nawiasach po tekście odnośnika dodawane są wyłącznie bezpieczne adresy http://, https:// oraz mailto:. Niebezpieczne protokoły, takie jak javascript: czy data:, są pomijane."
+    },
+    {
+      "q": "Czy encje HTML są dekodowane bez podwójnego odkodowania?",
+      "a": "Tak. Nazwane encje jak &amp;, &nbsp; i &mdash; oraz dziesiętne i szesnastkowe odwołania znakowe dekodowane są w jednym przebiegu, a nieprawidłowe punkty kodowe pozostają bez zmian."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Kod HTML",
+    "clear": "Wyczyść",
+    "loadExample": "Wczytaj przykład",
+    "placeholder": "Wklej kod HTML tutaj…",
+    "preserveLineBreaks": "Zachowaj podziały wierszy i punktory",
+    "removeComments": "Usuń komentarze HTML",
+    "removeScriptsAndStyles": "Usuń zawartość script, style, noscript i SVG",
+    "decodeEntities": "Dekoduj encje HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Zachowaj adresy URL po tekście linku",
+    "outputHeading": "Czysty tekst",
+    "tagsRemoved": "usuniętych tagów",
+    "words": "słów",
+    "chars": "znaków",
+    "emptyPrompt": "Wklej kod HTML, aby wyodrębnić czysty tekst.",
+    "errorLimit": "Dane wejściowe są za długie (maksymalnie 1 000 000 znaków)."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Eliminador d’etiquetes HTML",
+  "title": "Elimina etiquetes HTML i scripts per obtenir text pla",
+  "summary": "Converteix HTML brut en text net eliminant etiquetes, comentaris i scripts i descodificant entitats HTML.",
+  "description": "Enganxa HTML per eliminar etiquetes, comentaris i blocs script/style/SVG, conservar salts de línia i enllaços i descodificar entitats.",
+  "keywords": "eliminar etiquetes html html a text pla descodificar entitats html netejar html",
+  "steps": [
+    "Enganxa codi HTML de fins a 1.000.000 de caràcters al quadre d’entrada.",
+    "Activa o desactiva salts de línia, comentaris HTML, eliminació de script/style/SVG, descodificació d’entitats i URL d’enllaços.",
+    "Revisa el recompte d’etiquetes, paraules i caràcters i copia o baixa el fitxer de text."
+  ],
+  "example": "Enganxar \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" amb totes les opcions actives elimina 10 etiquetes (inclòs el contingut de l’script) i dona \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 paraules, 47 caràcters).",
+  "faqs": [
+    {
+      "q": "Com tracta de forma segura els blocs script, style i SVG?",
+      "a": "En lloc d’executar HTML al DOM del navegador o fer servir regex fràgils, escaneja el codi amb una màquina d’estats pura. Quan està activat, descarta els blocs script, style, noscript i svg amb tot el seu contingut."
+    },
+    {
+      "q": "Quines URL d’enllaços es conserven?",
+      "a": "Només els enllaços segurs http://, https:// i mailto: s’afegeixen entre parèntesis darrere el text de l’enllaç. Els protocols insegurs com javascript: o data: s’ignoren."
+    },
+    {
+      "q": "Les entitats HTML es descodifiquen sense doble descodificació?",
+      "a": "Sí. Les entitats amb nom com &amp;, &nbsp; i &mdash;, així com les referències decimals i hexadecimals, es descodifiquen en una sola passada i els punts de codi no vàlids es deixen intactes."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Entrada HTML",
+    "clear": "Esborra",
+    "loadExample": "Carrega exemple",
+    "placeholder": "Enganxa codi HTML aquí…",
+    "preserveLineBreaks": "Conserva salts de línia i vinyetes",
+    "removeComments": "Elimina els comentaris HTML",
+    "removeScriptsAndStyles": "Elimina el contingut de script, style, noscript i SVG",
+    "decodeEntities": "Descodifica entitats HTML (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Conserva les URL després del text de l’enllaç",
+    "outputHeading": "Text pla net",
+    "tagsRemoved": "etiquetes eliminades",
+    "words": "paraules",
+    "chars": "caràcters",
+    "emptyPrompt": "Enganxa codi HTML per extreure text pla net.",
+    "errorLimit": "L’entrada és massa llarga (màxim 1.000.000 de caràcters)."
+  }
+}

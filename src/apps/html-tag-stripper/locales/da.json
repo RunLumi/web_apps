@@ -1,0 +1,44 @@
+{
+  "name": "HTML-tagfjerner",
+  "title": "Fjern HTML-tags og scripts for at udtrække ren tekst",
+  "summary": "Konvertér rå HTML-kode til ren tekst ved at fjerne tags, kommentarer og scripts samt afkode HTML-entiteter.",
+  "description": "Indsæt HTML for at fjerne tags, kommentarer og script/style/SVG-blokke, bevare linjeskift og links samt afkode entiteter lokalt.",
+  "keywords": "fjern html tags html til ren tekst afkod html entiteter rens html kode",
+  "steps": [
+    "Indsæt HTML-kode på op til 1.000.000 tegn i inputfeltet.",
+    "Slå linjeskift, HTML-kommentarer, fjernelse af script/style/SVG, entitetsafkodning og link-URL'er til eller fra.",
+    "Tjek antal tags, ord og tegn, og kopiér eller download tekstfilen."
+  ],
+  "example": "Indsætter du \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" med alle indstillinger slået til, fjernes 10 tags (inklusive scriptindholdet), og resultatet bliver \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 ord, 47 tegn).",
+  "faqs": [
+    {
+      "q": "Hvordan håndteres script-, style- og SVG-blokke sikkert?",
+      "a": "I stedet for at køre HTML i browserens DOM eller bruge skrøbelige regex-mønstre gennemgås koden af en ren tilstandsmaskine. Når indstillingen er aktiv, kasseres script-, style-, noscript- og svg-blokke sammen med deres indhold."
+    },
+    {
+      "q": "Hvilke link-URL'er bevares, når det er slået til?",
+      "a": "Kun sikre http://-, https://- og mailto:-links tilføjes i parentes efter linkteksten. Usikre eller ikke-navigerbare protokoller som javascript: eller data: ignoreres."
+    },
+    {
+      "q": "Afkodes HTML-entiteter uden dobbelt afkodning?",
+      "a": "Ja. Navngivne entiteter som &amp;, &nbsp; og &mdash; samt decimale og hexadecimale tegnreferencer afkodes i ét gennemløb, og ugyldige kodepunkter forbliver uændrede."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML-input",
+    "clear": "Ryd",
+    "loadExample": "Indlæs eksempel",
+    "placeholder": "Indsæt HTML-kode her…",
+    "preserveLineBreaks": "Bevar linjeskift og listepunkter",
+    "removeComments": "Fjern HTML-kommentarer",
+    "removeScriptsAndStyles": "Fjern indhold i script, style, noscript og SVG",
+    "decodeEntities": "Afkod HTML-entiteter (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Bevar link-URL'er efter linkteksten",
+    "outputHeading": "Ren tekst",
+    "tagsRemoved": "tags fjernet",
+    "words": "ord",
+    "chars": "tegn",
+    "emptyPrompt": "Indsæt HTML-kode for at udtrække ren tekst.",
+    "errorLimit": "Inputtet er for langt (maks. 1.000.000 tegn)."
+  }
+}

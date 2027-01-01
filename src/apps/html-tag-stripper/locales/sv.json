@@ -1,0 +1,44 @@
+{
+  "name": "HTML-taggborttagare",
+  "title": "Ta bort HTML-taggar, skript och extrahera ren text",
+  "summary": "Omvandla rå HTML-kod till ren text genom att ta bort taggar, kommentarer och skript samt avkoda HTML-entiteter.",
+  "description": "Klistra in HTML för att rensa taggar, kommentarer och script/style/SVG-block, behålla radbrytningar och länkar samt avkoda entiteter.",
+  "keywords": "ta bort html taggar html till ren text avkoda html entiteter rensa html kod",
+  "steps": [
+    "Klistra in HTML-kod upp till 1 000 000 tecken i inmatningsfältet.",
+    "Slå på eller av radbrytningar, HTML-kommentarer, script/style/SVG-borttagning, entitetsavkodning och länk-URL:er.",
+    "Kontrollera antal taggar, ord och tecken och kopiera eller ladda ned textfilen."
+  ],
+  "example": "Om du klistrar in \"<article><h1>Hello</h1><script>alert(1)</script><p>Visit <a href=\\\"https://runlumi.app\\\">Lumi</a> &amp; enjoy.</p></article>\" med alla alternativ aktiverade tas 10 taggar bort (inklusive skriptinnehållet) och resultatet blir \"Hello\\nVisit Lumi (https://runlumi.app) & enjoy.\" (6 ord, 47 tecken).",
+  "faqs": [
+    {
+      "q": "Hur hanteras script-, style- och SVG-block säkert?",
+      "a": "I stället för att köra HTML i webbläsarens DOM eller använda bräckliga regex-mönster skannas koden med en ren teckenbaserad tillståndsmaskin. När alternativet är påslaget tas hela script-, style-, noscript- och svg-block bort inklusive sitt innehåll."
+    },
+    {
+      "q": "Vilka länk-URL:er behålls när alternativet är aktiverat?",
+      "a": "Endast säkra http://-, https://- och mailto:-länkar läggs till inom parentes efter länktexten. Osäkra eller icke-navigerbara protokoll som javascript: eller data: ignoreras."
+    },
+    {
+      "q": "Avkodas HTML-entiteter utan dubbel avkodning?",
+      "a": "Ja. Namngivna entiteter som &amp;, &nbsp; och &mdash; samt decimala och hexadecimala teckenreferenser avkodas i ett enda steg, och ogiltiga kodpunkter lämnas oförändrade."
+    }
+  ],
+  "ui": {
+    "inputHeading": "HTML-inmatning",
+    "clear": "Rensa",
+    "loadExample": "Ladda exempel",
+    "placeholder": "Klistra in HTML-kod här…",
+    "preserveLineBreaks": "Behåll radbrytningar och listpunkter",
+    "removeComments": "Ta bort HTML-kommentarer",
+    "removeScriptsAndStyles": "Ta bort innehåll i script, style, noscript och SVG",
+    "decodeEntities": "Avkoda HTML-entiteter (&amp;, &nbsp;, &#39;…)",
+    "keepLinkUrls": "Behåll länk-URL:er efter länktexten",
+    "outputHeading": "Ren text",
+    "tagsRemoved": "borttagna taggar",
+    "words": "ord",
+    "chars": "tecken",
+    "emptyPrompt": "Klistra in HTML-kod för att extrahera ren text.",
+    "errorLimit": "Inmatningen är för lång (max 1 000 000 tecken)."
+  }
+}
