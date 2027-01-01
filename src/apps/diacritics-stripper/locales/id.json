@@ -1,0 +1,41 @@
+{
+  "name": "Penghapus Diakritik",
+  "title": "Hapus aksen dan diakritik, ubah teks ke ASCII",
+  "summary": "Hapus aksen dari teks Vietnam, Eropa, Sirilik, dan Yunani atau buat slug URL yang bersih.",
+  "description": "Bersihkan diakritik Unicode, ubah đ dan ł, perluas ligatur ß dan æ, atau romanisasi Sirilik dan Yunani ke ASCII maupun slug URL.",
+  "keywords": "hapus aksen diakritik unicode normalisasi ascii url slug vietnam",
+  "steps": [
+    "Tempel atau ketik teks multibahasa hingga 500.000 karakter.",
+    "Pilih mode (Biasa, romanisasi ASCII, atau slug URL) dan atur ligatur, huruf kecil, atau spasi.",
+    "Salin hasil yang sudah dibersihkan atau unduh sebagai file teks polos."
+  ],
+  "example": "Memasukkan \"Đà Nẵng & Straße\" (16 karakter) di mode Biasa dengan ligatur diperluas menghasilkan \"Da Nang & Strasse\" (4 karakter berubah, total 17), dan di mode slug URL menghasilkan \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Mengapa Unicode NFD standar tidak menghapus đ, ł, atau ø?",
+      "a": "Unicode NFD hanya memisahkan tanda aksen gabungan dari huruf dasar. Huruf bergaris seperti đ Vietnam, ł Polandia, dan ø Nordik adalah code point tunggal, jadi alat ini memetakannya langsung ke d, l, dan o."
+    },
+    {
+      "q": "Apa perbedaan mode Biasa, ASCII, dan slug URL?",
+      "a": "Mode Biasa menghapus aksen sambil menjaga tanda baca, simbol, dan aksara non-Latin. ASCII juga meromanisasi Sirilik dan Yunani lalu membuang simbol non-ASCII lain. Slug URL mengubah tiap baris menjadi huruf kecil bertanda hubung."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Teks yang akan dibersihkan",
+    "clear": "Bersihkan",
+    "loadExample": "Muat contoh",
+    "placeholder": "Tempel teks multibahasa di sini…",
+    "modeLabel": "Mode output",
+    "modePlain": "Hapus diakritik (pertahankan simbol)",
+    "modeAscii": "Romanisasi ASCII (Latin + Sirilik/Yunani)",
+    "modeSlug": "Slug URL (huruf kecil dengan tanda hubung)",
+    "expandLigatures": "Perluas ligatur (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Ubah ke huruf kecil",
+    "collapseSpaces": "Ringkas spasi berlebih",
+    "outputHeading": "Teks bersih",
+    "changedChars": "diubah",
+    "characters": "karakter",
+    "emptyPrompt": "Tempel teks untuk menghapus tanda diakritik.",
+    "errorLimit": "Teks terlalu panjang (maksimum 500.000 karakter)."
+  }
+}

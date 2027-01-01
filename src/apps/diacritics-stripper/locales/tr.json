@@ -1,0 +1,41 @@
+{
+  "name": "Aksan ve Diakritik Temizleyici",
+  "title": "Aksan ve diakritikleri kaldır, metni ASCII'ye çevir",
+  "summary": "Vietnamca, Avrupa dilleri, Kiril ve Yunanca metinlerden aksanları temizleyin veya temiz URL slug'ları oluşturun.",
+  "description": "Unicode diakritikleri temizleyin, đ ve ł harflerini çevirin, ß ve æ bitişiklerini açın veya Kiril ve Yunancayı ASCII'ye çevirin.",
+  "keywords": "aksan kaldırma diakritik temizleme türkçe ascii url slug unicode",
+  "steps": [
+    "500.000 karaktere kadar çok dilli metin yapıştırın veya yazın.",
+    "Bir mod seçin (Düz, ASCII dönüştürme veya URL slug) ve bitişik harf, küçük harf veya boşluk seçeneklerini ayarlayın.",
+    "Temizlenmiş çıktıyı kopyalayın veya düz metin dosyası olarak indirin."
+  ],
+  "example": "\"Đà Nẵng & Straße\" (16 karakter) girdisi Düz modda bitişik harfler açıkken \"Da Nang & Strasse\" (4 değişen karakter, toplam 17) üretir; URL slug modunda ise \"da-nang-strasse\" çıktısını verir.",
+  "faqs": [
+    {
+      "q": "Standart Unicode NFD neden đ, ł veya ø harflerini kaldırmaz?",
+      "a": "Unicode NFD yalnızca birleşen aksan işaretlerini temel harflerden ayırır. Vietnamca đ, Lehçe ł ve İskandinav ø gibi çizgili harfler tek kod noktası olduğundan araç bunları açıkça d, l ve o olarak dönüştürür."
+    },
+    {
+      "q": "Düz, ASCII ve URL slug modları arasındaki fark nedir?",
+      "a": "Düz mod noktalama, sembol ve Latin dışı alfabeleri koruyarak aksanları kaldırır. ASCII ayrıca Kiril ve Yunancayı Latin harflerine çevirir. URL slug ise her satırı tireyle birleştirilmiş küçük harflere dönüştürür."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Temizlenecek metin",
+    "clear": "Temizle",
+    "loadExample": "Örnek yükle",
+    "placeholder": "Çok dilli metni buraya yapıştırın…",
+    "modeLabel": "Çıktı modu",
+    "modePlain": "Diakritikleri kaldır (sembolleri koru)",
+    "modeAscii": "ASCII dönüştürme (Latin + Kiril/Yunanca)",
+    "modeSlug": "URL slug (küçük harf ve tire)",
+    "expandLigatures": "Bitişik harfleri aç (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Küçük harfe çevir",
+    "collapseSpaces": "Fazla boşlukları birleştir",
+    "outputHeading": "Temizlenmiş metin",
+    "changedChars": "değişti",
+    "characters": "karakter",
+    "emptyPrompt": "Aksanları ve diakritikleri kaldırmak için metin yapıştırın.",
+    "errorLimit": "Metin çok uzun (en fazla 500.000 karakter)."
+  }
+}

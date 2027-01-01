@@ -1,0 +1,41 @@
+{
+  "name": "Diakritisko zīmju noņēmējs",
+  "title": "Noņemiet garumzīmes un diakritiku, pārvērtiet ASCII",
+  "summary": "Noņemiet akcentus no vjetnamiešu, eiropiešu, kirilicas un grieķu teksta vai veidojiet tīrus URL slugus.",
+  "description": "Noņemiet Unicode diakritiku, aizstājiet đ un ł, izvērsiet ß un æ vai romanizējiet kirilicu un grieķu tekstu ASCII vai URL slugā.",
+  "keywords": "noņemt diakritiku garumzīmes mīkstinājumi ascii url slug unicode",
+  "steps": [
+    "Ielīmējiet vai ierakstiet daudzvalodu tekstu līdz 500 000 rakstzīmēm.",
+    "Izvēlieties režīmu (Parasts, ASCII romanizācija vai URL slugs) un iestatiet ligatūras, mazos burtus vai atstarpes.",
+    "Kopējiet attīrīto rezultātu vai lejupielādējiet to kā teksta failu."
+  ],
+  "example": "Ievadot \"Đà Nẵng & Straße\" (16 rakstzīmes) parastajā režīmā ar izvērstām ligatūrām, iegūst \"Da Nang & Strasse\" (4 mainītas rakstzīmes, kopā 17), bet URL sluga režīmā — \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Kāpēc parastā Unicode NFD nenoņem đ, ł vai ø?",
+      "a": "Unicode NFD atdala tikai kombinējamās diakritiskās zīmes no pamatburtiem. Pārsvītrotie burti kā vjetnamiešu đ, poļu ł un ziemeļnieku ø ir atsevišķi kodu punkti, tāpēc rīks tos tieši aizstāj ar d, l un o."
+    },
+    {
+      "q": "Kāda ir atšķirība starp Parasto, ASCII un URL sluga režīmu?",
+      "a": "Parastais režīms noņem akcentus, saglabājot pieturzīmes, simbolus un nelatīņu rakstības. ASCII papildus romanizē kirilicu un grieķu burtus. URL slugs pārvērš katru rindu mazajos burtos ar defisēm."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Teksts tīrīšanai",
+    "clear": "Notīrīt",
+    "loadExample": "Ielādēt piemēru",
+    "placeholder": "Ielīmējiet daudzvalodu tekstu šeit…",
+    "modeLabel": "Izvades režīms",
+    "modePlain": "Noņemt diakritiku (saglabāt simbolus)",
+    "modeAscii": "ASCII romanizācija (latīņu + kirilica/grieķu)",
+    "modeSlug": "URL slugs (mazie burti ar defisēm)",
+    "expandLigatures": "Izvērst ligatūras (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Pārvērst mazajos burtos",
+    "collapseSpaces": "Savilkt liekās atstarpes",
+    "outputHeading": "Attīrītais teksts",
+    "changedChars": "mainīts",
+    "characters": "rakstzīmes",
+    "emptyPrompt": "Ielīmējiet tekstu, lai noņemtu diakritiskās zīmes.",
+    "errorLimit": "Teksts ir pārāk garš (maksimums 500 000 rakstzīmes)."
+  }
+}

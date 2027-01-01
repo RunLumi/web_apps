@@ -1,0 +1,41 @@
+{
+  "name": "Uklanjanje dijakritičkih znakova",
+  "title": "Uklonite dijakritiku i pretvorite tekst u ASCII",
+  "summary": "Uklonite naglaske iz vijetnamskog, europskog, ćiriličnog i grčkog teksta ili napravite čiste URL slugove.",
+  "description": "Uklonite Unicode dijakritiku, pretvorite đ i ł, proširite ligature ß i æ ili romanizirajte ćirilicu i grčki u ASCII ili URL slug.",
+  "keywords": "ukloni dijakritiku kvačice pretvaranje u ascii url slug unicode",
+  "steps": [
+    "Zalijepite ili upišite višejezični tekst do 500.000 znakova.",
+    "Odaberite način (Običan, ASCII romanizacija ili URL slug) i podesite ligature, mala slova ili razmake.",
+    "Kopirajte očišćeni tekst ili ga preuzmite kao običnu tekstualnu datoteku."
+  ],
+  "example": "Unos \"Đà Nẵng & Straße\" (16 znakova) u običnom načinu s proširenim ligaturama daje \"Da Nang & Strasse\" (4 promijenjena znaka, ukupno 17), a u načinu URL sluga \"da-nang-strasse\".",
+  "faqs": [
+    {
+      "q": "Zašto standardni Unicode NFD ne uklanja đ, ł ili ø?",
+      "a": "Unicode NFD odvaja samo kombinirajuće dijakritike od osnovnih slova. Precrtana slova poput vijetnamskog đ, poljskog ł i nordijskog ø zasebne su kodne točke, pa ih alat izričito pretvara u d, l i o."
+    },
+    {
+      "q": "Koja je razlika između Običnog, ASCII i URL slug načina?",
+      "a": "Običan način uklanja naglaske uz očuvanje interpunkcije, simbola i nelatiničnih pisama. ASCII romanizira i ćirilicu i grčki. URL slug pretvara svaki redak u mala slova spojena crticama."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Tekst za čišćenje",
+    "clear": "Očisti",
+    "loadExample": "Učitaj primjer",
+    "placeholder": "Zalijepite višejezični tekst ovdje…",
+    "modeLabel": "Način izlaza",
+    "modePlain": "Ukloni dijakritiku (zadrži simbole)",
+    "modeAscii": "ASCII romanizacija (latinica + ćirilica/grčki)",
+    "modeSlug": "URL slug (mala slova s crticama)",
+    "expandLigatures": "Proširi ligature (ß → ss, æ → ae, œ → oe)",
+    "lowercase": "Pretvori u mala slova",
+    "collapseSpaces": "Sažmi suvišne razmake",
+    "outputHeading": "Očišćeni tekst",
+    "changedChars": "promijenjeno",
+    "characters": "znakova",
+    "emptyPrompt": "Zalijepite tekst za uklanjanje dijakritičkih znakova.",
+    "errorLimit": "Tekst je predugačak (najviše 500.000 znakova)."
+  }
+}
