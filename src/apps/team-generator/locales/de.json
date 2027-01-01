@@ -28,6 +28,9 @@
     "shuffleAgain": "Neu mischen",
     "generateTeams": "Teams bilden",
     "teamsHeading": "Teams",
-    "emptyNote": "Geben Sie Namen ein oder testen Sie das Beispiel. Beim Schließen dieses Tabs wird nichts gespeichert."
+    "emptyNote": "Geben Sie Namen ein oder testen Sie das Beispiel. Beim Schließen dieses Tabs wird nichts gespeichert.",
+    "rotatePartners": "Partner wechseln",
+    "round": "Runde",
+    "repeatPairs": "Wiederholte Paare"
   }
 }

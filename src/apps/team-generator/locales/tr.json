@@ -28,6 +28,9 @@
     "shuffleAgain": "Yeniden karıştır",
     "generateTeams": "Takımları oluştur",
     "teamsHeading": "Takımlar",
-    "emptyNote": "Adları girin veya örneği deneyin. Sekmeyi kapattığınızda hiçbir şey kaydedilmez."
+    "emptyNote": "Adları girin veya örneği deneyin. Sekmeyi kapattığınızda hiçbir şey kaydedilmez.",
+    "rotatePartners": "Eşleri değiştir",
+    "round": "Tur",
+    "repeatPairs": "Tekrarlanan eşler"
   }
 }

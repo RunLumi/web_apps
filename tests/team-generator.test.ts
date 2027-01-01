@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import { teams } from '../src/apps/team-generator/teams.ts';
+import {
+  MAX_ROTATE_PEOPLE,
+  pairKey,
+  pairStats,
+  recordRound,
+  rotateRound,
+  teams,
+} from '../src/apps/team-generator/teams.ts';
 
 const people = (n: number) => Array.from({ length: n }, (_, i) => `Person ${i + 1}`);
 // With this value every Fisher-Yates swap picks the same index, so the order stays as entered.
@@ -75,5 +83,63 @@ describe('team-generator teams()', () => {
     const copy = [...roster];
     teams(roster, 2, seeded(42));
     assert.deepEqual(roster, copy);
+  });
+});
+
+describe('team-generator partner rotation across rounds', () => {
+  it('achieves zero repeat pairings on 12 people in 4 teams across 3 rounds', () => {
+    const roster = people(12);
+    const rng = seeded(20270102);
+    let history = new Map<string, number>();
+    for (let r = 0; r < 3; r++) {
+      const { groups, indexGroups } = rotateRound(roster, 4, history, rng);
+      assert.deepEqual(sizes(groups), [3, 3, 3, 3]);
+      assert.deepEqual([...groups.flat()].sort(), [...roster].sort());
+      history = recordRound(history, indexGroups);
+    }
+    assert.deepEqual(pairStats(history), { uniquePairs: 36, repeatedPairs: 0, maxPairCount: 1 });
+  });
+
+  it('achieves zero repeat pairings on 8 people in 4 pairs across 5 rounds', () => {
+    const roster = people(8);
+    const rng = seeded(42);
+    let history = new Map<string, number>();
+    for (let r = 0; r < 5; r++) {
+      const { groups, indexGroups } = rotateRound(roster, 4, history, rng);
+      assert.deepEqual(sizes(groups), [2, 2, 2, 2]);
+      history = recordRound(history, indexGroups);
+    }
+    assert.deepEqual(pairStats(history), { uniquePairs: 20, repeatedPairs: 0, maxPairCount: 1 });
+  });
+
+  it('tracks identical names distinctly by person index and enforces MAX_ROTATE_PEOPLE', () => {
+    const roster = ['Ana', 'Ana', 'Ben', 'Cam'];
+    assert.equal(pairKey(3, 1), '1:3');
+    const rng = seeded(7);
+    let history = new Map<string, number>();
+    for (let r = 0; r < 3; r++) {
+      const { indexGroups } = rotateRound(roster, 2, history, rng);
+      history = recordRound(history, indexGroups);
+    }
+    // 4 people in 2 pairs across 3 rounds cover all 6 possible distinct pairs once each.
+    assert.deepEqual(pairStats(history), { uniquePairs: 6, repeatedPairs: 0, maxPairCount: 1 });
+    assert.throws(() => rotateRound(people(MAX_ROTATE_PEOPLE + 1), 2, new Map()), {
+      name: 'RangeError',
+      message: 'rotate',
+    });
+  });
+
+  it('provides translated rotation UI labels across all 51 locales', () => {
+    const dir = new URL('../src/apps/team-generator/locales/', import.meta.url);
+    const en = JSON.parse(readFileSync(new URL('en.json', dir), 'utf8'));
+    const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+    assert.equal(files.length, 51);
+    for (const file of files) {
+      const loc = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+      for (const key of ['rotatePartners', 'round', 'repeatPairs']) {
+        assert.ok(typeof loc.ui[key] === 'string' && loc.ui[key].trim().length > 0, `${file}.${key}`);
+        if (file !== 'en.json') assert.notEqual(loc.ui[key], en.ui[key], `${file}.${key}`);
+      }
+    }
   });
 });

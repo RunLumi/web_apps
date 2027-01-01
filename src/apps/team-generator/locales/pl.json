@@ -28,6 +28,9 @@
     "shuffleAgain": "Losuj ponownie",
     "generateTeams": "Utwórz drużyny",
     "teamsHeading": "Drużyny",
-    "emptyNote": "Wpisz imiona lub wypróbuj przykład. Po zamknięciu karty nic nie zostaje zapisane."
+    "emptyNote": "Wpisz imiona lub wypróbuj przykład. Po zamknięciu karty nic nie zostaje zapisane.",
+    "rotatePartners": "Zmień pary",
+    "round": "Runda",
+    "repeatPairs": "Powtórzone pary"
   }
 }

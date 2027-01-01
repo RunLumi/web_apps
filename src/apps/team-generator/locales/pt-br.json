@@ -28,6 +28,9 @@
     "shuffleAgain": "Sortear novamente",
     "generateTeams": "Gerar times",
     "teamsHeading": "Times",
-    "emptyNote": "Digite nomes ou teste o exemplo. Nada é salvo quando você fecha esta aba."
+    "emptyNote": "Digite nomes ou teste o exemplo. Nada é salvo quando você fecha esta aba.",
+    "rotatePartners": "Rodiziar duplas",
+    "round": "Rodada",
+    "repeatPairs": "Duplas repetidas"
   }
 }

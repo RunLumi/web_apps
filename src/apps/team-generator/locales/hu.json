@@ -28,6 +28,9 @@
     "shuffleAgain": "Újrakeverés",
     "generateTeams": "Csapatok létrehozása",
     "teamsHeading": "Csapatok",
-    "emptyNote": "Írj be neveket, vagy próbáld ki a példát. A lap bezárásakor semmi nem marad mentve."
+    "emptyNote": "Írj be neveket, vagy próbáld ki a példát. A lap bezárásakor semmi nem marad mentve.",
+    "rotatePartners": "Párok cseréje",
+    "round": "Forduló",
+    "repeatPairs": "Ismétlődő párok"
   }
 }

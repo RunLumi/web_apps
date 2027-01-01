@@ -28,6 +28,9 @@
     "shuffleAgain": "Premešaj znova",
     "generateTeams": "Ustvari ekipe",
     "teamsHeading": "Ekipe",
-    "emptyNote": "Vnesite imena ali poskusite primer. Ob zaprtju zavihka se nič ne shrani."
+    "emptyNote": "Vnesite imena ali poskusite primer. Ob zaprtju zavihka se nič ne shrani.",
+    "rotatePartners": "Zamenjaj pare",
+    "round": "Krog",
+    "repeatPairs": "Ponovljeni pari"
   }
 }

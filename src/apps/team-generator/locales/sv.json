@@ -28,6 +28,9 @@
     "shuffleAgain": "Blanda igen",
     "generateTeams": "Skapa lag",
     "teamsHeading": "Lag",
-    "emptyNote": "Ange namn eller prova exemplet. Inget sparas när du stänger fliken."
+    "emptyNote": "Ange namn eller prova exemplet. Inget sparas när du stänger fliken.",
+    "rotatePartners": "Byt partner",
+    "round": "Runda",
+    "repeatPairs": "Upprepade par"
   }
 }

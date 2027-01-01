@@ -28,6 +28,9 @@
     "shuffleAgain": "Sega uuesti",
     "generateTeams": "Loo tiimid",
     "teamsHeading": "Tiimid",
-    "emptyNote": "Sisesta nimed või proovi näidet. Vahekaardi sulgemisel ei salvestata midagi."
+    "emptyNote": "Sisesta nimed või proovi näidet. Vahekaardi sulgemisel ei salvestata midagi.",
+    "rotatePartners": "Vaheta paarilisi",
+    "round": "Voor",
+    "repeatPairs": "Korduvad paarid"
   }
 }

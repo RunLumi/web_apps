@@ -28,6 +28,9 @@
     "shuffleAgain": "Zamíchat znovu",
     "generateTeams": "Vytvořit týmy",
     "teamsHeading": "Týmy",
-    "emptyNote": "Zadejte jména nebo vyzkoušejte příklad. Po zavření karty se nic neukládá."
+    "emptyNote": "Zadejte jména nebo vyzkoušejte příklad. Po zavření karty se nic neukládá.",
+    "rotatePartners": "Prostřídat dvojice",
+    "round": "Kolo",
+    "repeatPairs": "Opakované dvojice"
   }
 }

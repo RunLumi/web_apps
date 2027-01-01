@@ -28,6 +28,9 @@
     "shuffleAgain": "I-shuffle muli",
     "generateTeams": "Bumuo ng koponan",
     "teamsHeading": "Mga koponan",
-    "emptyNote": "Maglagay ng pangalan o subukan ang halimbawa. Walang sine-save pagkasara ng tab."
+    "emptyNote": "Maglagay ng pangalan o subukan ang halimbawa. Walang sine-save pagkasara ng tab.",
+    "rotatePartners": "Palitan ang kapareha",
+    "round": "Ikot",
+    "repeatPairs": "Naulit na pares"
   }
 }

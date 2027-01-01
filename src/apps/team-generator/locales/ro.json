@@ -28,6 +28,9 @@
     "shuffleAgain": "Amestecă din nou",
     "generateTeams": "Generează echipe",
     "teamsHeading": "Echipe",
-    "emptyNote": "Introdu nume sau încearcă exemplul. Nimic nu se salvează când închizi această filă."
+    "emptyNote": "Introdu nume sau încearcă exemplul. Nimic nu se salvează când închizi această filă.",
+    "rotatePartners": "Schimbă perechile",
+    "round": "Runda",
+    "repeatPairs": "Perechi repetate"
   }
 }

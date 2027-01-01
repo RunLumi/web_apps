@@ -28,6 +28,9 @@
     "shuffleAgain": "다시 섞기",
     "generateTeams": "팀 생성",
     "teamsHeading": "팀 목록",
-    "emptyNote": "이름을 입력하거나 예시를 사용해 보세요. 이 탭을 닫으면 아무것도 저장되지 않습니다."
+    "emptyNote": "이름을 입력하거나 예시를 사용해 보세요. 이 탭을 닫으면 아무것도 저장되지 않습니다.",
+    "rotatePartners": "짝 바꾸기",
+    "round": "라운드",
+    "repeatPairs": "중복 짝"
   }
 }

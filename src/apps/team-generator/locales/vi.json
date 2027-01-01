@@ -28,6 +28,9 @@
     "shuffleAgain": "Trộn lại",
     "generateTeams": "Chia đội",
     "teamsHeading": "Danh sách đội",
-    "emptyNote": "Nhập tên hoặc dùng ví dụ. Danh sách sẽ mất khi bạn đóng thẻ."
+    "emptyNote": "Nhập tên hoặc dùng ví dụ. Danh sách sẽ mất khi bạn đóng thẻ.",
+    "rotatePartners": "Xoay vòng cặp",
+    "round": "Lượt",
+    "repeatPairs": "Cặp trùng"
   }
 }

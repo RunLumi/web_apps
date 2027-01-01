@@ -28,6 +28,9 @@
     "shuffleAgain": "もう一度シャッフル",
     "generateTeams": "チームを作成",
     "teamsHeading": "チーム",
-    "emptyNote": "名前を入力するか、例を試してください。このタブを閉じると何も保存されません。"
+    "emptyNote": "名前を入力するか、例を試してください。このタブを閉じると何も保存されません。",
+    "rotatePartners": "ペアを交代",
+    "round": "ラウンド",
+    "repeatPairs": "重複ペア"
   }
 }

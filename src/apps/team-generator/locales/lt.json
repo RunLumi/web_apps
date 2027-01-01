@@ -28,6 +28,9 @@
     "shuffleAgain": "Maišyti dar kartą",
     "generateTeams": "Kurti komandas",
     "teamsHeading": "Komandos",
-    "emptyNote": "Įveskite vardus arba išbandykite pavyzdį. Uždarius skirtuką niekas neišsaugoma."
+    "emptyNote": "Įveskite vardus arba išbandykite pavyzdį. Uždarius skirtuką niekas neišsaugoma.",
+    "rotatePartners": "Keisti poras",
+    "round": "Ratas",
+    "repeatPairs": "Pasikartojančios poros"
   }
 }

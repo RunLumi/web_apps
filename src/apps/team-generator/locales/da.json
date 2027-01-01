@@ -28,6 +28,9 @@
     "shuffleAgain": "Bland igen",
     "generateTeams": "Dan hold",
     "teamsHeading": "Hold",
-    "emptyNote": "Indtast navne eller prøv eksemplet. Intet gemmes, når du lukker denne fane."
+    "emptyNote": "Indtast navne eller prøv eksemplet. Intet gemmes, når du lukker denne fane.",
+    "rotatePartners": "Roter partnere",
+    "round": "Runde",
+    "repeatPairs": "Gentagne par"
   }
 }

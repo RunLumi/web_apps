@@ -28,6 +28,9 @@
     "shuffleAgain": "Volver a barajar",
     "generateTeams": "Crear equipos",
     "teamsHeading": "Equipos",
-    "emptyNote": "Escribe los nombres o carga el ejemplo. Al cerrar esta pestaña no se guarda nada."
+    "emptyNote": "Escribe los nombres o carga el ejemplo. Al cerrar esta pestaña no se guarda nada.",
+    "rotatePartners": "Rotar parejas",
+    "round": "Ronda",
+    "repeatPairs": "Parejas repetidas"
   }
 }

@@ -28,6 +28,9 @@
     "shuffleAgain": "Baralhar novamente",
     "generateTeams": "Gerar equipas",
     "teamsHeading": "Equipas",
-    "emptyNote": "Introduza nomes ou experimente o exemplo. Nada é guardado quando fechar este separador."
+    "emptyNote": "Introduza nomes ou experimente o exemplo. Nada é guardado quando fechar este separador.",
+    "rotatePartners": "Rodar pares",
+    "round": "Ronda",
+    "repeatPairs": "Pares repetidos"
   }
 }

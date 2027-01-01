@@ -28,6 +28,9 @@
     "shuffleAgain": "Bland på nytt",
     "generateTeams": "Opprett lag",
     "teamsHeading": "Lag",
-    "emptyNote": "Skriv inn navn eller prøv eksempelet. Ingenting lagres når du lukker fanen."
+    "emptyNote": "Skriv inn navn eller prøv eksempelet. Ingenting lagres når du lukker fanen.",
+    "rotatePartners": "Bytt partnere",
+    "round": "Runde",
+    "repeatPairs": "Gjentatte par"
   }
 }

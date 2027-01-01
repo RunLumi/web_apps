@@ -28,6 +28,9 @@
     "shuffleAgain": "Torna a barrejar",
     "generateTeams": "Genera equips",
     "teamsHeading": "Equips",
-    "emptyNote": "Introdueix noms o prova l’exemple. No es desa res quan tanques la pestanya."
+    "emptyNote": "Introdueix noms o prova l’exemple. No es desa res quan tanques la pestanya.",
+    "rotatePartners": "Canvia parelles",
+    "round": "Ronda",
+    "repeatPairs": "Parelles repetides"
   }
 }
