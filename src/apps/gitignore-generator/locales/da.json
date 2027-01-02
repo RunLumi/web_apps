@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore-generator til din stack",
+  "title": ".gitignore-generator til Node.js, Python, Rust og Docker",
+  "summary": "Kombiner 30 udvalgte .gitignore-skabeloner med deduplikering, egne regler, søgning og direkte download.",
+  "description": "Opret en .gitignore i browseren fra 30 skabeloner: Node.js, Python, Rust, Docker, VS Code og .env. Fjern dubletter og tilføj dine egne regler.",
+  "keywords": "gitignore generator gitignore skabelon nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Vælg en hurtigkombination eller søg og slå vilkårlige af de 30 udvalgte skabeloner til for sprog, frameworks, IDE'er, operativsystemer og hemmeligheder.",
+    "Tilføj eventuelt projektspecifikke regler i feltet til egne mønstre, og behold deduplikering slået til for at fjerne overlappende linjer uden at miste sektionsoverskrifter.",
+    "Gennemgå forhåndsvisningen af din .gitignore og regeloptællingen, og kopier resultatet eller download filen direkte."
+  ],
+  "example": "Hurtigkombinationen Fullstack-monorepo (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows og .env / Secrets) samler 8 skabeloner og 101 rå regler. Med deduplikering slået til fjernes 10 overlappende poster (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log og *.pid), mens sektionsoverskrifterne bevares, så resultatet er 91 unikke regler fordelt på 106 linjer med !.env.example sporet lige efter .env.*.",
+  "faqs": [
+    {
+      "q": "En fil står i .gitignore, men Git sporer den stadig. Hvordan løser jeg det?",
+      "a": "Et mønster i .gitignore påvirker kun usporede filer. For at stoppe sporingen af en allerede committet fil og samtidig beholde den på disken kører du `git rm --cached path/to/file` (eller `git rm -r --cached path/to/dir` for en mappe) og committer ændringen. Fremtidige ændringer bliver derefter ignoreret."
+    },
+    {
+      "q": "Hvorfor skal jeg ignorere .env-filer, men committe .env.example?",
+      "a": "Rigtige .env-filer indeholder ofte API-nøgler, database-URL'er og private tokens, der aldrig bør ende i Git-historikken. Ved at committe en renset .env.example med pladsholdere dokumenterer du alle nødvendige variabler for teamet og CI-pipelines. Generatoren placerer !.env.example, !.env.sample og !.env.template lige efter .env.*, så eksempelfilerne forbliver sporet."
+    },
+    {
+      "q": "Hvad hører hjemme i en global .gitignore i forhold til projektets .gitignore?",
+      "a": "Læg projektspecifikke byggedata, afhængighedsmapper og delte framework-output (som node_modules/, dist/, __pycache__/ og target/) i repositoryets .gitignore, så alle bidragydere deler samme regler. Læg personlige editorfiler og OS-støj (som .DS_Store, Thumbs.db eller Vim-swapfiler) i en global fil konfigureret via `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Søg i stacks",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Hurtigkombinationer",
+    "presetJsTsWeb": "JS/TS-webapp",
+    "presetPythonDataApi": "Python data/API",
+    "presetRustCli": "Rust-CLI",
+    "presetFullstackMonorepo": "Fullstack-monorepo",
+    "templatesHeading": "Stackskabeloner",
+    "selectDefault": "Nulstil standard",
+    "clearAll": "Ryd alle",
+    "noSearchMatches": "Ingen skabeloner matcher din søgning.",
+    "groupLanguages": "Sprog og køretidsmiljøer",
+    "groupFrameworks": "Frameworks og byg",
+    "groupIdes": "IDE'er og editorer",
+    "groupOs": "OS og hemmeligheder",
+    "customRulesLabel": "Egne mønstre (ét pr. linje)",
+    "customRulesPlaceholder": "# Projektspecifikke udelukkelser\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Understøtter #-kommentarer, afsluttende / for mapper og ! til at medtage filer igen.",
+    "deduplicateLabel": "Fjern overlappende regler",
+    "outputHeading": "Genereret .gitignore",
+    "previewLabel": "Forhåndsvisning af .gitignore",
+    "statTemplates": "Skabeloner",
+    "statRules": "Regler",
+    "statDuplicates": "Dubletter fjernet",
+    "statLines": "Linjer",
+    "selectedHeading": "Valgte",
+    "noSelected": "Ingen",
+    "emptyState": "Vælg en eller flere stackskabeloner, eller tilføj egne mønstre for at generere din .gitignore-fil.",
+    "errorCustomTooLong": "Egne mønstre overskrider grænsen på 4.000 tegn.",
+    "errorTooManyTemplates": "Du kan vælge op til 30 skabeloner ad gangen."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "מחולל קובץ .gitignore",
+  "title": "מחולל ‎.gitignore‎ עבור Node.js, Python, Rust ו-Docker",
+  "summary": "שלבו 30 תבניות .gitignore נבחרות עם הסרת כפילויות, כללים מותאמים, חיפוש והורדה מיידית.",
+  "description": "צרו קובץ .gitignore בדפדפן מ-30 תבניות: Node.js, Python, Rust, Docker, VS Code ו-.env. הסירו כפילויות והוסיפו כללים משלכם.",
+  "keywords": "מחולל gitignore תבנית gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "בחרו ערכת הגדרה מהירה או חפשו והפעילו כל שילוב מתוך 30 התבניות לשפות, מסגרות עבודה, סביבות פיתוח, מערכות הפעלה וקבצי סודות.",
+    "הוסיפו כללים ייעודיים לפרויקט בתיבת הדפוסים המותאמים והשאירו את הסרת הכפילויות מופעלת כדי לנקות שורות חופפות תוך שמירה על כותרות מקטעים.",
+    "עברו על תצוגת ‎.gitignore‎ המקדימה וספירת הכללים, ולאחר מכן העתיקו את הפלט או הורידו את הקובץ ישירות."
+  ],
+  "example": "בחירה בערכת מונורפו Full-Stack (‎Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows‎ ו-‎.env / Secrets‎) משלבת 8 תבניות ו-101 כללים גולמיים. כשהסרת הכפילויות פעילה, 10 רשומות חופפות (‎dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log‎ ו-‎*.pid‎) מוסרות תוך שמירה על כותרות המקטעים — התוצאה היא 91 כללים ייחודיים ב-106 שורות ושמירת ‎!.env.example‎ במעקב מיד לאחר ‎.env.*‎.",
+  "faqs": [
+    {
+      "q": "קובץ מופיע ב-.gitignore אבל Git עדיין עוקב אחריו. איך מתקנים?",
+      "a": "כלל ב-‎.gitignore‎ משפיע רק על קבצים שאינם במעקב. כדי להפסיק לעקוב אחר קובץ שכבר בוצע לו commit בלי למחוק אותו מהדיסק, הריצו ‎`git rm --cached path/to/file`‎ (או ‎`git rm -r --cached path/to/dir`‎ עבור תיקייה), ולאחר מכן בצעו commit. שינויים עתידיים יזכו להתעלמות."
+    },
+    {
+      "q": "למה כדאי להתעלם מקבצי .env אבל לשמור את .env.example ב-Git?",
+      "a": "קבצי ‎.env‎ אמיתיים מכילים לרוב מפתחות API, כתובות מסדי נתונים וטוקנים פרטיים שאסור שייכנסו להיסטוריית Git. שמירת קובץ ‎.env.example‎ נקי עם ערכי דמה מתעדת את כל המשתנים הנדרשים לצוות ולתהליכי CI. המחולל מוסיף ‎!.env.example, !.env.sample, !.env.template‎ מיד אחרי ‎.env.*‎ כדי שקובצי הדוגמה יישארו במעקב."
+    },
+    {
+      "q": "מה נכנס ל-.gitignore גלובלי לעומת .gitignore של המאגר?",
+      "a": "תוצרי בנייה, תיקיות תלויות וקובצי פלט משותפים לפרויקט (כגון ‎node_modules/, dist/, __pycache__/‎ ו-‎target/‎) שייכים ל-‎.gitignore‎ של המאגר כך שכל המפתחים חולקים אותם כללים. קובצי עורך אישיים ורעש מערכת הפעלה (כגון ‎.DS_Store, Thumbs.db‎ או קובצי החלפה של Vim) שייכים לקובץ גלובלי המוגדר דרך ‎`git config --global core.excludesfile ~/.gitignore_global`‎."
+    }
+  ],
+  "ui": {
+    "searchLabel": "חיפוש טכנולוגיות",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "ערכות מהירות",
+    "presetJsTsWeb": "אפליקציית Web ב-JS/TS",
+    "presetPythonDataApi": "Python נתונים/API",
+    "presetRustCli": "כלי שורת פקודה ל-Rust",
+    "presetFullstackMonorepo": "מונורפו Full-Stack",
+    "templatesHeading": "תבניות טכנולוגיה",
+    "selectDefault": "איפוס לברירת מחדל",
+    "clearAll": "נקה הכול",
+    "noSearchMatches": "לא נמצאו תבניות התואמות לחיפוש.",
+    "groupLanguages": "שפות וסביבות ריצה",
+    "groupFrameworks": "מסגרות עבודה ובנייה",
+    "groupIdes": "סביבות פיתוח ועורכים",
+    "groupOs": "מערכת הפעלה וסודות",
+    "customRulesLabel": "כללים מותאמים (אחד בכל שורה)",
+    "customRulesPlaceholder": "# החרגות ייעודיות לפרויקט\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "תומך בהערות #, סיומת / לתיקיות וסימן ! לכלול קבצים מחדש.",
+    "deduplicateLabel": "הסרת כללים חופפים",
+    "outputHeading": "קובץ .gitignore שנוצר",
+    "previewLabel": "תצוגה מקדימה של .gitignore",
+    "statTemplates": "תבניות",
+    "statRules": "כללים",
+    "statDuplicates": "כפילויות שהוסרו",
+    "statLines": "שורות",
+    "selectedHeading": "נבחרו",
+    "noSelected": "ללא",
+    "emptyState": "בחרו תבנית אחת או יותר או הוסיפו דפוסים מותאמים כדי ליצור קובץ .gitignore.",
+    "errorCustomTooLong": "הכללים המותאמים חורגים ממגבלת 4,000 התווים.",
+    "errorTooManyTemplates": "ניתן לבחור עד 30 תבניות בו-זמנית."
+  }
+}

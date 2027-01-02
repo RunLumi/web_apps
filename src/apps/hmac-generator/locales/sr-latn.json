@@ -1,0 +1,59 @@
+{
+  "name": "Generator i provera HMAC potpisa",
+  "title": "Generator i provera HMAC potpisa (SHA-256, SHA-512)",
+  "summary": "Napravite i proverite HMAC potpise u Hex, Base64 ili Base64URL formatu lokalno u pregledaču pomoću Web Crypto API-ja.",
+  "description": "Generišite i proverite HMAC potpise (SHA-256, SHA-512, SHA-384, stari SHA-1) za webhook i API. Vaš ključ i poruka se ne šalju niti čuvaju.",
+  "keywords": "hmac generator provera hmac sha256 sha512 webhook potpis poređenje stalno vreme web crypto",
+  "steps": [
+    "Unesite ili nalepite poruku (do 1.000.000 UTF-8 bajtova) i tajni ključ (podrazumevano skriven i nikad se ne čuva).",
+    "Izaberite hash algoritam (SHA-256, SHA-512, SHA-384 ili stari SHA-1) i izlazno kodiranje (Hex, Base64 ili Base64URL).",
+    "Kopirajte izračunati HMAC potpis ili nalepite očekivani potpis za poređenje u stalnom vremenu."
+  ],
+  "example": "Standardni testni vektor \"The quick brown fox jumps over the lazy dog\" sa tajnim ključem \"key\", algoritmom SHA-256 i formatom Hex daje f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 heksadecimalna znaka).",
+  "faqs": [
+    {
+      "q": "Šta je HMAC i kako se koristi za proveru webhookova?",
+      "a": "HMAC (Hash-based Message Authentication Code) spaja kriptografsku hash funkciju kao što je SHA-256 sa deljenim tajnim ključem. API i webhook servisi potpisuju zahteve kako bi primalac mogao ponovo da izračuna potpis i potvrdi autentičnost i integritet."
+    },
+    {
+      "q": "Da li se moj tajni ključ i poruka negde čuvaju ili šalju?",
+      "a": "Ne. Potpisi se izračunavaju isključivo u memoriji pomoću ugrađenog Web Crypto API-ja pregledača (crypto.subtle). Ni ključ ni poruka se ne upisuju u URL, localStorage ili kolačiće niti se šalju mrežom."
+    },
+    {
+      "q": "Koji algoritam i format izabrati i zašto je SHA-1 označen kao stari?",
+      "a": "Koristite SHA-256 ili SHA-512 za moderne API-je i webhookove: Hex za X-Hub-Signature-256, Slack i Stripe, Base64 za Shopify i Base64URL za JWT. SHA-1 je uključen samo za stare sisteme i zastareo je za nove integracije."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Unos i podešavanja",
+    "clear": "Obriši",
+    "loadExample": "Učitaj primer",
+    "messageLabel": "Poruka / sadržaj",
+    "messagePlaceholder": "Nalepite webhook sadržaj, API nisku ili poruku…",
+    "secretLabel": "Tajni ključ",
+    "secretPlaceholder": "Unesite vaš tajni HMAC ključ…",
+    "showSecret": "Prikaži",
+    "hideSecret": "Sakrij",
+    "algorithmLabel": "Hash algoritam",
+    "algoSha256": "SHA-256 (preporučeno)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (stari / zastareo)",
+    "sha1Warning": "SHA-1 je zastareo za nove bezbednosne integracije; birajte SHA-256 ili SHA-512 osim pri proveri starih sistema.",
+    "formatLabel": "Izlazni format",
+    "formatHex": "Hex (mala slova)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (bez dopune)",
+    "verifyLabel": "Proveri prema potpisu (opciono)",
+    "verifyPlaceholder": "Nalepite očekivani potpis za poređenje…",
+    "outputHeading": "HMAC potpis",
+    "verifyMatch": "Potpis se poklapa (provereno u stalnom vremenu)",
+    "verifyMismatch": "Potpis se ne poklapa",
+    "errorEmptySecret": "Unesite tajni ključ za izračunavanje HMAC potpisa.",
+    "errorLimit": "Unos premašuje ograničenje (najviše 1.000.000 UTF-8 bajtova za poruku ili 65.536 bajtova za tajni ključ).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) nije dostupan u ovom kontekstu pregledača.",
+    "bitsUnit": "bita",
+    "charsUnit": "znakova",
+    "privacyNote": "Izračunato u pregledaču putem Web Crypto API-ja. Vaš ključ i poruka se nikad ne šalju mrežom, ne čuvaju niti dodaju u URL."
+  }
+}

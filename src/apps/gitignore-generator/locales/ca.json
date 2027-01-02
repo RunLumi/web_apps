@@ -1,0 +1,59 @@
+{
+  "name": "Generador de fitxer .gitignore",
+  "title": "Generador .gitignore per a Node.js, Python, Rust i Docker",
+  "summary": "Combina 30 plantilles .gitignore seleccionades amb deduplicació, regles pròpies, cerca i descàrrega directa.",
+  "description": "Crea un .gitignore al navegador amb 30 plantilles: Node.js, Python, Rust, Docker, VS Code i .env. Elimina duplicats i afegeix regles pròpies.",
+  "keywords": "generador gitignore plantilla gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Tria una combinació ràpida o cerca i activa qualsevol de les 30 plantilles per a llenguatges, frameworks, editors IDE, sistemes operatius i secrets.",
+    "Opcionalment afegeix regles pròpies del projecte i mantén activada la deduplicació per eliminar entrades solapades tot conservant les capçaleres de secció.",
+    "Revisa la previsualització del .gitignore generat i el recompte de regles, després copia el resultat o descarrega el fitxer directament."
+  ],
+  "example": "La combinació Monorepo full-stack (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows i .env / Secrets) combina 8 plantilles i 101 regles en brut. Amb la deduplicació activada, s'eliminen 10 entrades solapades (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log i *.pid) tot mantenint les capçaleres de secció, obtenint 91 regles úniques en 106 línies i conservant !.env.example seguit just després de .env.*.",
+  "faqs": [
+    {
+      "q": "Un fitxer és al .gitignore, però Git continua seguint-lo. Com ho arreglo?",
+      "a": "Afegir un patró a .gitignore només afecta els fitxers no seguits. Per deixar de seguir un fitxer ja confirmat sense esborrar-lo del disc, executa `git rm --cached path/to/file` (o `git rm -r --cached path/to/dir` per a una carpeta) i confirma el canvi. A partir d'aleshores s'ignoraran les modificacions."
+    },
+    {
+      "q": "Per què hauria d'ignorar els fitxers .env però confirmar .env.example?",
+      "a": "Els fitxers .env reals solen contenir claus API, URL de bases de dades i tokens privats que mai no han d'entrar a l'historial de Git. Confirmar un .env.example net amb valors de mostra documenta totes les variables necessàries per a l'equip i els fluxos de CI. Aquest generador col·loca !.env.example, !.env.sample i !.env.template just després de .env.* perquè els fitxers de mostra continuïn seguits."
+    },
+    {
+      "q": "Què va al .gitignore global i què al .gitignore del repositori?",
+      "a": "Posa els artefactes de compilació, carpetes de dependències i sortides compartides del projecte (com node_modules/, dist/, __pycache__/ i target/) al .gitignore del repositori perquè tothom comparteixi les mateixes regles. Posa els fitxers personals de l'editor i el soroll del sistema (com .DS_Store, Thumbs.db o fitxers d'intercanvi de Vim) al fitxer global configurat amb `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Cerca tecnologies",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Combinacions ràpides",
+    "presetJsTsWeb": "Aplicació web JS/TS",
+    "presetPythonDataApi": "Python dades/API",
+    "presetRustCli": "CLI de Rust",
+    "presetFullstackMonorepo": "Monorepo full-stack",
+    "templatesHeading": "Plantilles de tecnologies",
+    "selectDefault": "Restableix per defecte",
+    "clearAll": "Esborra-ho tot",
+    "noSearchMatches": "Cap plantilla coincideix amb la cerca.",
+    "groupLanguages": "Llenguatges i entorns",
+    "groupFrameworks": "Frameworks i compilació",
+    "groupIdes": "IDE i editors",
+    "groupOs": "SO i secrets",
+    "customRulesLabel": "Patrons personalitzats (un per línia)",
+    "customRulesPlaceholder": "# Regles específiques del projecte\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Admet comentaris #, / final per a carpetes i ! per tornar a incloure fitxers.",
+    "deduplicateLabel": "Elimina regles solapades",
+    "outputHeading": ".gitignore generat",
+    "previewLabel": "Previsualització de .gitignore",
+    "statTemplates": "Plantilles",
+    "statRules": "Regles",
+    "statDuplicates": "Duplicats eliminats",
+    "statLines": "Línies",
+    "selectedHeading": "Seleccionades",
+    "noSelected": "Cap",
+    "emptyState": "Selecciona una o més plantilles o afegeix patrons propis per generar el teu fitxer .gitignore.",
+    "errorCustomTooLong": "Els patrons personalitzats superen el límit de 4.000 caràcters.",
+    "errorTooManyTemplates": "Pots seleccionar fins a 30 plantilles alhora."
+  }
+}

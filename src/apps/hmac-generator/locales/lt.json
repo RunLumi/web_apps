@@ -1,0 +1,59 @@
+{
+  "name": "HMAC parašų generatorius ir tikrintojas",
+  "title": "HMAC parašų generatorius ir tikrintojas (SHA-256, SHA-512)",
+  "summary": "Kurkite ir tikrinkite HMAC parašus Hex, Base64 ar Base64URL formatu lokaliai naršyklėje su Web Crypto.",
+  "description": "Generuokite ir tikrinkite HMAC parašus (SHA-256, SHA-512, SHA-384, senas SHA-1) webhook ir API. Raktas ir žinutė niekur nesiunčiami ir nesaugomi.",
+  "keywords": "hmac generatorius hmac tikrintojas sha256 sha512 webhook parašas pastovaus laiko palyginimas web crypto",
+  "steps": [
+    "Įveskite arba įklijuokite žinutę (iki 1 000 000 UTF-8 baitų) ir slaptą raktą (pagal numatytuosius nustatymus paslėptas ir nesaugomas).",
+    "Pasirinkite maišos algoritmą (SHA-256, SHA-512, SHA-384 arba seną SHA-1) ir išvesties formatą (Hex, Base64 arba Base64URL).",
+    "Nukopijuokite apskaičiuotą HMAC parašą arba įklijuokite laukiamą parašą pastovaus laiko palyginimui."
+  ],
+  "example": "Standartinis testinis vektorius \"The quick brown fox jumps over the lazy dog\" su slaptu raktu \"key\", SHA-256 algoritmu ir Hex formatu duoda f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 šešioliktainius simbolius).",
+  "faqs": [
+    {
+      "q": "Kas yra HMAC ir kaip jis naudojamas webhook tikrinimui?",
+      "a": "HMAC (Hash-based Message Authentication Code) sujungia kriptografinę maišos funkciją, pvz., SHA-256, su bendru slaptu raktu. API ir webhook teikėjai pasirašo užklausas, kad gavėjas galėtų perskaičiuoti parašą ir patvirtinti autentiškumą bei vientisumą."
+    },
+    {
+      "q": "Ar mano slaptas raktas ir žinutė kur nors saugomi ar siunčiami?",
+      "a": "Ne. Parašai skaičiuojami tik atmintyje naudojant naršyklės Web Crypto API (crypto.subtle). Nei raktas, nei žinutė neįrašomi į URL, localStorage ar slapukus ir nesiunčiami tinklu."
+    },
+    {
+      "q": "Kurį algoritmą ir formatą pasirinkti ir kodėl SHA-1 pasenęs?",
+      "a": "Šiuolaikiniams API ir webhook rinkitės SHA-256 arba SHA-512: Hex su X-Hub-Signature-256, Slack ir Stripe, Base64 su Shopify ir Base64URL su JWT. SHA-1 skirtas tik senoms sistemoms ir naujoms integracijoms nerekomenduojamas."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Įvestis ir nustatymai",
+    "clear": "Išvalyti",
+    "loadExample": "Įkelti pavyzdį",
+    "messageLabel": "Žinutė / turinys",
+    "messagePlaceholder": "Įklijuokite webhook turinį, API eilutę arba žinutę…",
+    "secretLabel": "Slaptas raktas",
+    "secretPlaceholder": "Įveskite savo slaptą HMAC raktą…",
+    "showSecret": "Rodyti",
+    "hideSecret": "Slėpti",
+    "algorithmLabel": "Maišos algoritmas",
+    "algoSha256": "SHA-256 (rekomenduojama)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (senas / pasenęs)",
+    "sha1Warning": "SHA-1 yra pasenęs naujoms saugos integracijoms; rinkitės SHA-256 arba SHA-512, nebent tikrinate senas sistemas.",
+    "formatLabel": "Išvesties formatas",
+    "formatHex": "Hex (mažosios raidės)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (be užpildo)",
+    "verifyLabel": "Tikrinti pagal parašą (neprivaloma)",
+    "verifyPlaceholder": "Įklijuokite laukiamą parašą palyginimui…",
+    "outputHeading": "HMAC parašas",
+    "verifyMatch": "Parašas sutampa (patikrinta pastoviu laiku)",
+    "verifyMismatch": "Parašas nesutampa",
+    "errorEmptySecret": "Įveskite slaptą raktą HMAC parašui apskaičiuoti.",
+    "errorLimit": "Viršyta riba (iki 1 000 000 UTF-8 baitų žinutei arba 65 536 baitų slaptam raktui).",
+    "errorUnsupported": "Šiame naršyklės kontekste Web Crypto API (crypto.subtle) nepasiekiamas.",
+    "bitsUnit": "bitų",
+    "charsUnit": "simbolių",
+    "privacyNote": "Skaičiuojama naršyklėje per Web Crypto API. Jūsų raktas ir žinutė niekada nesiunčiami tinklu, nesaugomi ir nepridedami prie URL."
+  }
+}

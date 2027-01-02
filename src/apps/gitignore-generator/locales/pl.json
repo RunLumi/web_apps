@@ -1,0 +1,59 @@
+{
+  "name": "Generator pliku .gitignore",
+  "title": "Generator .gitignore dla Node.js, Python, Rust i Docker",
+  "summary": "Połącz 30 sprawdzonych szablonów .gitignore z usuwaniem duplikatów, własnymi regułami, wyszukiwarką i pobieraniem.",
+  "description": "Wygeneruj .gitignore w przeglądarce z 30 szablonów: Node.js, Python, Rust, Docker, VS Code i .env. Usuwaj duplikaty i dodaj własne reguły.",
+  "keywords": "generator gitignore szablon gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Wybierz gotowy zestaw lub wyszukaj i zaznacz dowolne z 30 szablonów dla języków, frameworków, edytorów IDE, systemów operacyjnych i sekretów.",
+    "Opcjonalnie dopisz reguły specyficzne dla projektu w polu własnych wzorców i zostaw włączoną deduplikację, aby usunąć powtarzające się wpisy z zachowaniem nagłówków sekcji.",
+    "Sprawdź podgląd wygenerowanego pliku .gitignore oraz statystyki reguł, po czym skopiuj wynik lub pobierz plik bezpośrednio."
+  ],
+  "example": "Wybór zestawu Monorepo full-stack (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows oraz .env / Secrets) łączy 8 szablonów i 101 surowych reguł. Przy włączonym usuwaniu duplikatów znika 10 pokrywających się wpisów (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log oraz *.pid) z zachowaniem nagłówków sekcji, co daje 91 unikalnych reguł w 106 liniach i utrzymuje śledzenie !.env.example zaraz po .env.*.",
+  "faqs": [
+    {
+      "q": "Plik jest w .gitignore, ale Git nadal go śledzi. Jak to naprawić?",
+      "a": "Reguła w .gitignore działa wyłącznie na pliki nieśledzone. Aby przestać śledzić już zatwierdzony plik i zostawić go na dysku, uruchom `git rm --cached path/to/file` (lub `git rm -r --cached path/to/dir` dla katalogu), a następnie wykonaj commit. Kolejne zmiany w tym pliku będą ignorowane."
+    },
+    {
+      "q": "Dlaczego warto ignorować pliki .env, a jednocześnie zatwierdzać .env.example?",
+      "a": "Prawdziwe pliki .env często zawierają klucze API, adresy baz danych i prywatne tokeny, które nie mogą trafić do historii Gita. Zatwierdzony plik .env.example z wartościami zastępczymi dokumentuje wymagane zmienne dla zespołu i potoków CI. Generator umieszcza !.env.example, !.env.sample oraz !.env.template tuż po .env.*, aby przykładowe pliki pozostały śledzone."
+    },
+    {
+      "q": "Co umieszczać w globalnym .gitignore, a co w pliku repozytorium?",
+      "a": "Artefakty budowania, katalogi zależności i wspólne pliki frameworków (np. node_modules/, dist/, __pycache__/ i target/) umieszczaj w .gitignore repozytorium, aby cały zespół miał spójne reguły. Osobiste pliki edytora i śmieci systemowe (np. .DS_Store, Thumbs.db czy pliki wymiany Vima) trzymaj w globalnym pliku skonfigurowanym przez `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Szukaj technologii",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Szybkie zestawy",
+    "presetJsTsWeb": "Aplikacja webowa JS/TS",
+    "presetPythonDataApi": "Python dane/API",
+    "presetRustCli": "CLI dla Rust",
+    "presetFullstackMonorepo": "Monorepo full-stack",
+    "templatesHeading": "Szablony stosów",
+    "selectDefault": "Przywróć domyślne",
+    "clearAll": "Wyczyść wszystko",
+    "noSearchMatches": "Żaden szablon nie pasuje do wyszukiwania.",
+    "groupLanguages": "Języki i środowiska",
+    "groupFrameworks": "Frameworki i budowanie",
+    "groupIdes": "IDE i edytory",
+    "groupOs": "Systemy i sekrety",
+    "customRulesLabel": "Własne wzorce (jeden na linię)",
+    "customRulesPlaceholder": "# Reguły specyficzne dla projektu\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Obsługuje komentarze #, końcowe / dla katalogów oraz ! do ponownego uwzględniania plików.",
+    "deduplicateLabel": "Usuwaj pokrywające się reguły",
+    "outputHeading": "Wygenerowany .gitignore",
+    "previewLabel": "Podgląd .gitignore",
+    "statTemplates": "Szablony",
+    "statRules": "Reguły",
+    "statDuplicates": "Usunięte duplikaty",
+    "statLines": "Linie",
+    "selectedHeading": "Wybrane",
+    "noSelected": "Brak",
+    "emptyState": "Wybierz co najmniej jeden szablon albo dodaj własne wzorce, aby wygenerować plik .gitignore.",
+    "errorCustomTooLong": "Własne wzorce przekraczają limit 4 000 znaków.",
+    "errorTooManyTemplates": "Możesz wybrać maksymalnie 30 szablonów naraz."
+  }
+}
