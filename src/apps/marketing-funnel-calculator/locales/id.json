@@ -1,0 +1,55 @@
+{
+  "name": "Kalkulator corong pemasaran",
+  "title": "Kalkulator CPM, CPC, CTR, CPA, ROAS & ROI iklan",
+  "summary": "Hitung CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, laba bersih, dan ROI di corong iklan Anda.",
+  "description": "Evaluasi performa iklan berbayar di browser. Hitung CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, laba, dan ROI lalu ekspor laporan CSV.",
+  "keywords": "kalkulator corong pemasaran cpm cpc ctr cvr cpa roas roi aov epc iklan",
+  "steps": [
+    "Masukkan total biaya iklan beserta tayangan, klik, konversi, dan pendapatan.",
+    "Tinjau ROAS dan laba bersih di ringkasan, lalu periksa tiap tahap dari CPM dan CTR hingga CPA dan ROI.",
+    "Salin atau unduh tabel metrik sebagai laporan CSV untuk evaluasi kampanye."
+  ],
+  "example": "Biaya $2.500 untuk 200.000 tayangan, 4.000 klik, 120 konversi, dan pendapatan $9.600 menghasilkan 12,50 CPM, 2,00% CTR, 0,625 CPC, 3,00% CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7.100,00 laba, dan 284,00% ROI.",
+  "faqs": [
+    {
+      "q": "Apa perbedaan antara ROAS dan ROI?",
+      "a": "ROAS membagi pendapatan kotor dengan biaya iklan ($9.600 / $2.500 = 3,84×). ROI mengurangi biaya terlebih dahulu lalu menampilkan laba bersih dalam persen: ($9.600 − $2.500) / $2.500 = 284,00%."
+    },
+    {
+      "q": "Bagaimana kaitan CPM, CPC, dan CPA?",
+      "a": "CPM adalah biaya per 1.000 tayangan, CPC biaya per klik, dan CPA biaya per konversi. Ketika CTR dan CVR membaik, CPC dan CPA ikut turun meski CPM tetap sama."
+    },
+    {
+      "q": "Bagaimana EPC dan AOV membantu analisis kampanye?",
+      "a": "Pendapatan per klik (EPC = pendapatan / klik) dapat langsung dibandingkan dengan CPC untuk profitabilitas klik. Nilai pesanan rata-rata (AOV) menunjukkan apakah keranjang lebih besar mampu menopang CPA lebih tinggi."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Input kampanye",
+    "summaryHeading": "Performa corong",
+    "tableHeading": "Semua metrik corong",
+    "spend": "Biaya iklan",
+    "impressions": "Tayangan",
+    "clicks": "Klik",
+    "conversions": "Konversi",
+    "revenue": "Pendapatan",
+    "resetDefaults": "Reset default",
+    "roasLabel": "Imbal hasil biaya iklan (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Metrik",
+    "value": "Nilai",
+    "cpm": "CPM (biaya per 1.000 tayangan)",
+    "ctr": "CTR (rasio klik)",
+    "cpc": "CPC (biaya per klik)",
+    "cvr": "CVR (rasio konversi)",
+    "cpa": "CPA (biaya per akuisisi)",
+    "aov": "AOV (nilai pesanan rata-rata)",
+    "epc": "EPC (pendapatan per klik)",
+    "roas": "ROAS (imbal hasil iklan)",
+    "profit": "Laba bersih",
+    "roi": "ROI (imbal hasil investasi)",
+    "notApplicable": "T/A",
+    "errorInvalid": "Masukkan angka non-negatif hingga 1.000.000.000.000, dengan bilangan bulat untuk tayangan, klik, dan konversi.",
+    "clicksWarning": "Klik lebih tinggi dari tayangan sehingga CTR melebihi 100%. Periksa input Anda."
+  }
+}
