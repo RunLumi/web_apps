@@ -1,0 +1,55 @@
+{
+  "name": "Mārketinga piltuves kalkulators",
+  "title": "CPM, CPC, CTR, CPA, ROAS un ROI kalkulators",
+  "summary": "Aprēķiniet CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, tīro peļņu un ROI savai reklāmas piltuvei.",
+  "description": "Novērtējiet maksas reklāmas veiktspēju pārlūkprogrammā. Aprēķiniet CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, peļņu un ROI ar CSV eksportu.",
+  "keywords": "mārketinga piltuves kalkulators cpm cpc ctr cvr cpa roas roi aov epc reklāma",
+  "steps": [
+    "Ievadiet kopējos reklāmas izdevumus kopā ar skatījumiem, klikšķiem, konversijām un ieņēmumiem.",
+    "Kopsavilkumā aplūkojiet ROAS un tīro peļņu, tad pārskatiet katru posmu no CPM līdz ROI.",
+    "Nokopējiet vai lejupielādējiet rādītāju tabulu kā CSV pārskatu."
+  ],
+  "example": "Izdevumi 2 500 $ par 200 000 skatījumiem, 4 000 klikšķiem, 120 konversijām un 9 600 $ ieņēmumiem dod 12,50 CPM, 2,00% CTR, 0,625 CPC, 3,00% CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7 100,00 peļņu un 284,00% ROI.",
+  "faqs": [
+    {
+      "q": "Kāda ir atšķirība starp ROAS un ROI?",
+      "a": "ROAS dala bruto ieņēmumus ar reklāmas izdevumiem (9 600 / 2 500 = 3,84×). ROI vispirms atņem izdevumus un parāda tīro peļņu procentos: (9 600 − 2 500) / 2 500 = 284,00%."
+    },
+    {
+      "q": "Kā saistīti CPM, CPC un CPA?",
+      "a": "CPM ir izmaksas par 1 000 skatījumiem, CPC par klikšķi un CPA par konversiju. Pieaugot CTR un CVR, CPC un CPA samazinās pat nemainīgā CPM."
+    },
+    {
+      "q": "Kā EPC un AOV palīdz kampaņu analīzē?",
+      "a": "Ieņēmumi par klikšķi (EPC = ieņēmumi / klikšķi) tiek tieši salīdzināti ar CPC. Vidējā pasūtījuma vērtība (AOV) parāda, vai lielāks grozs ļauj segt augstāku CPA."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Kampaņas dati",
+    "summaryHeading": "Piltuves veiktspēja",
+    "tableHeading": "Visi piltuves rādītāji",
+    "spend": "Reklāmas izdevumi",
+    "impressions": "Skatījumi",
+    "clicks": "Klikšķi",
+    "conversions": "Konversijas",
+    "revenue": "Ieņēmumi",
+    "resetDefaults": "Atiestatīt noklusējumu",
+    "roasLabel": "Reklāmas izdevumu atdeve (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Rādītājs",
+    "value": "Vērtība",
+    "cpm": "CPM (izmaksas par 1 000 skatījumiem)",
+    "ctr": "CTR (klikšķu īpatsvars)",
+    "cpc": "CPC (izmaksas par klikšķi)",
+    "cvr": "CVR (konversijas rādītājs)",
+    "cpa": "CPA (izmaksas par iegūšanu)",
+    "aov": "AOV (vidējais pasūtījums)",
+    "epc": "EPC (ieņēmumi par klikšķi)",
+    "roas": "ROAS (reklāmas atdeve)",
+    "profit": "Tīrā peļņa",
+    "roi": "ROI (ieguldījumu atdeve)",
+    "notApplicable": "Nav",
+    "errorInvalid": "Ievadiet nenegatīvus skaitļus līdz 1 000 000 000 000; skatījumiem, klikšķiem un konversijām jābūt veseliem skaitļiem.",
+    "clicksWarning": "Klikšķu ir vairāk nekā skatījumu, tāpēc CTR pārsniedz 100%. Pārbaudiet datus."
+  }
+}

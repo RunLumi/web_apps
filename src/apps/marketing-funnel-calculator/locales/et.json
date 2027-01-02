@@ -1,0 +1,55 @@
+{
+  "name": "Turunduslehtri kalkulaator",
+  "title": "Turunduslehtri CPM, CPC, CTR, CPA ja ROAS arvuti",
+  "summary": "Arvuta reklaamilehtri CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, puhaskasum ja ROI.",
+  "description": "Hinda tasulise reklaami tulemuslikkust brauseris. Arvuta CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, kasum ja ROI ning ekspordi CSV.",
+  "keywords": "turunduslehtri kalkulaator cpm cpc ctr cvr cpa roas roi aov epc reklaam",
+  "steps": [
+    "Sisesta kogu reklaamikulu koos näitamiste, klikkide, konversioonide ja tuluga.",
+    "Vaata kokkuvõttest ROAS ja puhaskasum ning kontrolli iga etappi CPM-ist kuni ROI-ni.",
+    "Kopeeri või laadi näitajate tabel alla CSV-aruandena."
+  ],
+  "example": "2 500 $ kulu 200 000 näitamise, 4 000 kliki, 120 konversiooni ja 9 600 $ tulu pealt annab 12,50 CPM, 2,00% CTR, 0,625 CPC, 3,00% CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7 100,00 kasumi ja 284,00% ROI.",
+  "faqs": [
+    {
+      "q": "Mis vahe on ROAS-il ja ROI-l?",
+      "a": "ROAS jagab brutotulu reklaamikuluga (9 600 / 2 500 = 3,84×). ROI lahutab kulu kõigepealt maha ja näitab puhaskasumit protsendina: (9 600 − 2 500) / 2 500 = 284,00%."
+    },
+    {
+      "q": "Kuidas CPM, CPC ja CPA omavahel seotud on?",
+      "a": "CPM on 1 000 näitamise kulu, CPC kliki kulu ja CPA konversiooni kulu. Kui CTR ja CVR paranevad, langevad CPC ja CPA ka muutumatu CPM-i korral."
+    },
+    {
+      "q": "Kuidas EPC ja AOV kampaaniat analüüsida aitavad?",
+      "a": "Tulu kliki kohta (EPC = tulu / klikid) on otse võrreldav CPC-ga. Keskmine tellimus (AOV) näitab, kas suurem ostukorv katab kõrgema CPA."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Kampaania sisendid",
+    "summaryHeading": "Lehtri tulemus",
+    "tableHeading": "Kõik lehtri näitajad",
+    "spend": "Reklaamikulu",
+    "impressions": "Näitamised",
+    "clicks": "Klikid",
+    "conversions": "Konversioonid",
+    "revenue": "Tulu",
+    "resetDefaults": "Taasta vaikeväärtused",
+    "roasLabel": "Reklaamikulu tasuvus (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Näitaja",
+    "value": "Väärtus",
+    "cpm": "CPM (kulu 1 000 näitamise kohta)",
+    "ctr": "CTR (klikimäär)",
+    "cpc": "CPC (kliki hind)",
+    "cvr": "CVR (konversioonimäär)",
+    "cpa": "CPA (värbamiskulu)",
+    "aov": "AOV (keskmine tellimus)",
+    "epc": "EPC (tulu kliki kohta)",
+    "roas": "ROAS (reklaami tasuvus)",
+    "profit": "Puhaskasum",
+    "roi": "ROI (investeeringu tasuvus)",
+    "notApplicable": "Puudub",
+    "errorInvalid": "Sisesta mittenegatiivsed arvud kuni 1 000 000 000 000; näitamised, klikid ja konversioonid peavad olema täisarvud.",
+    "clicksWarning": "Klikke on rohkem kui näitamisi, nii et CTR ületab 100%. Kontrolli andmeid."
+  }
+}

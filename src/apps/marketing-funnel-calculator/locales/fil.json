@@ -1,0 +1,55 @@
+{
+  "name": "Calculator ng marketing funnel",
+  "title": "Calculator ng CPM, CPC, CTR, CPA, ROAS at ROI",
+  "summary": "Kalkulahin ang CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, net profit, at ROI ng iyong ad funnel.",
+  "description": "Suriin ang performance ng paid ads sa browser. Kuwentahin ang CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, kita at ROI, at i-export ang CSV report.",
+  "keywords": "marketing funnel calculator cpm cpc ctr cvr cpa roas roi aov epc ads",
+  "steps": [
+    "Ilagay ang kabuuang ad spend kasama ang impressions, clicks, conversions, at revenue.",
+    "Tingnan ang ROAS at net profit sa buod, saka suriin ang bawat yugto mula CPM at CTR hanggang CPA at ROI.",
+    "Kopyahin o i-download ang talahanayan ng metrics bilang CSV report."
+  ],
+  "example": "Ang $2,500 spend sa 200,000 impressions, 4,000 clicks, 120 conversions, at $9,600 revenue ay nagbibigay ng 12.50 CPM, 2.00% CTR, 0.625 CPC, 3.00% CVR, 20.83 CPA, 80.00 AOV, 2.40 EPC, 3.84× ROAS, 7,100.00 net profit, at 284.00% ROI.",
+  "faqs": [
+    {
+      "q": "Ano ang kaibahan ng ROAS at ROI?",
+      "a": "Hinahati ng ROAS ang gross revenue sa ad spend ($9,600 / $2,500 = 3.84×). Ibinabawas muna ng ROI ang gastos at ipinapakita ang net profit bilang porsyento: ($9,600 − $2,500) / $2,500 = 284.00%."
+    },
+    {
+      "q": "Paano magkaugnay ang CPM, CPC, at CPA?",
+      "a": "Ang CPM ay gastos bawat 1,000 impressions, CPC bawat click, at CPA bawat conversion. Habang tumataas ang CTR at CVR, bumababa ang CPC at CPA kahit pareho ang CPM."
+    },
+    {
+      "q": "Paano nakakatulong ang EPC at AOV sa pagsusuri?",
+      "a": "Direktang ihinahambing ang kita bawat click (EPC = revenue / clicks) sa CPC. Ipinapakita ng average order value (AOV) kung kaya ng mas malaking cart ang mas mataas na CPA."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Mga input ng campaign",
+    "summaryHeading": "Resulta ng funnel",
+    "tableHeading": "Lahat ng funnel metrics",
+    "spend": "Gastos sa ads",
+    "impressions": "Impressions",
+    "clicks": "Mga click",
+    "conversions": "Mga conversion",
+    "revenue": "Kita",
+    "resetDefaults": "I-reset ang default",
+    "roasLabel": "Balik sa ad spend (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Sukatan",
+    "value": "Halaga",
+    "cpm": "CPM (gastos bawat 1,000 impressions)",
+    "ctr": "CTR (click-through rate)",
+    "cpc": "CPC (gastos bawat click)",
+    "cvr": "CVR (conversion rate)",
+    "cpa": "CPA (gastos bawat acquisition)",
+    "aov": "AOV (average order value)",
+    "epc": "EPC (kita bawat click)",
+    "roas": "ROAS (return on ad spend)",
+    "profit": "Netong kita",
+    "roi": "ROI (return on investment)",
+    "notApplicable": "Wala",
+    "errorInvalid": "Maglagay ng hindi negatibong numero hanggang 1,000,000,000,000, at buong bilang para sa impressions, clicks, at conversions.",
+    "clicksWarning": "Mas marami ang clicks kaysa impressions, kaya lampas 100% ang CTR. Suriin ang input."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Calculator pâlnie de marketing",
+  "title": "Calculator CPM, CPC, CTR, CPA, ROAS și ROI",
+  "summary": "Calculează CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, profit net și ROI pentru pâlnia ta de reclame.",
+  "description": "Evaluează performanța reclamelor plătite în browser. Calculează CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, profit și ROI cu export CSV.",
+  "keywords": "calculator marketing cpm cpc ctr cvr cpa roas roi aov epc publicitate",
+  "steps": [
+    "Introdu bugetul total de publicitate împreună cu afișările, clicurile, conversiile și veniturile.",
+    "Verifică ROAS și profitul net în sumar, apoi analizează fiecare etapă de la CPM și CTR până la CPA și ROI.",
+    "Copiază sau descarcă tabelul cu metrici ca raport CSV pentru analiza campaniilor."
+  ],
+  "example": "O cheltuială de 2.500 $ pentru 200.000 afișări, 4.000 clicuri, 120 conversii și 9.600 $ venituri generează 12,50 CPM, 2,00% CTR, 0,625 CPC, 3,00% CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7.100,00 profit și 284,00% ROI.",
+  "faqs": [
+    {
+      "q": "Care este diferența dintre ROAS și ROI?",
+      "a": "ROAS împarte veniturile brute la bugetul de reclamă (9.600 / 2.500 = 3,84×). ROI scade întâi cheltuiala și exprimă profitul net procentual: (9.600 − 2.500) / 2.500 = 284,00%."
+    },
+    {
+      "q": "Cum se leagă CPM, CPC și CPA?",
+      "a": "CPM este costul per 1.000 de afișări, CPC costul per clic și CPA costul per conversie. Când cresc CTR și CVR, CPC și CPA scad chiar și cu un CPM constant."
+    },
+    {
+      "q": "Cum ajută EPC și AOV în evaluarea campaniilor?",
+      "a": "Venitul per clic (EPC = venituri / clicuri) se compară direct cu CPC pentru rentabilitatea traficului. Valoarea medie a comenzii (AOV) arată dacă un coș mai mare suportă un CPA ridicat."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Date campanie",
+    "summaryHeading": "Performanța pâlniei",
+    "tableHeading": "Toate metricile pâlniei",
+    "spend": "Cheltuială reclame",
+    "impressions": "Afișări",
+    "clicks": "Clicuri",
+    "conversions": "Conversii",
+    "revenue": "Venituri",
+    "resetDefaults": "Resetează valorile",
+    "roasLabel": "Randament cheltuială reclame (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Metrică",
+    "value": "Valoare",
+    "cpm": "CPM (cost la 1.000 afișări)",
+    "ctr": "CTR (rată de clic)",
+    "cpc": "CPC (cost per clic)",
+    "cvr": "CVR (rată de conversie)",
+    "cpa": "CPA (cost per achiziție)",
+    "aov": "AOV (valoare medie comandă)",
+    "epc": "EPC (venit per clic)",
+    "roas": "ROAS (randament reclame)",
+    "profit": "Profit net",
+    "roi": "ROI (randament investiție)",
+    "notApplicable": "N/A",
+    "errorInvalid": "Introdu numere nenegative până la 1.000.000.000.000, cu întregi pentru afișări, clicuri și conversii.",
+    "clicksWarning": "Clicurile depășesc afișările, deci CTR trece de 100%. Verifică datele introduse."
+  }
+}

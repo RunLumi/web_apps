@@ -1,0 +1,55 @@
+{
+  "name": "Pazarlama hunisi hesaplayıcı",
+  "title": "CPM, CPC, CTR, CPA, ROAS ve ROI hesaplayıcı",
+  "summary": "Reklam huniniz için CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, net kâr ve ROI değerlerini hesaplayın.",
+  "description": "Ücretli reklam performansını tarayıcıda ölçün. CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, kâr ve ROI hesaplayıp CSV raporu indirin.",
+  "keywords": "pazarlama hunisi hesaplayıcı cpm cpc ctr cvr cpa roas roi aov epc reklam",
+  "steps": [
+    "Toplam reklam harcamasını gösterim, tıklama, dönüşüm ve gelirle birlikte girin.",
+    "Özette ROAS ve net kârı görün, ardından CPM ve CTR'den CPA ve ROI'ye her aşamayı inceleyin.",
+    "Metrik tablosunu kampanya değerlendirmeleri için CSV raporu olarak kopyalayın veya indirin."
+  ],
+  "example": "200.000 gösterim, 4.000 tıklama, 120 dönüşüm ve 9.600 $ gelir için 2.500 $ harcama; 12,50 CPM, %2,00 CTR, 0,625 CPC, %3,00 CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7.100,00 kâr ve %284,00 ROI verir.",
+  "faqs": [
+    {
+      "q": "ROAS ile ROI arasındaki fark nedir?",
+      "a": "ROAS brüt geliri reklam harcamasına böler (9.600 / 2.500 = 3,84×). ROI ise önce harcamayı düşer ve net kârı yüzde olarak gösterir: (9.600 − 2.500) / 2.500 = %284,00."
+    },
+    {
+      "q": "CPM, CPC ve CPA nasıl ilişkilidir?",
+      "a": "CPM 1.000 gösterim, CPC tıklama ve CPA dönüşüm maliyetidir. CTR ve CVR yükseldikçe, CPM sabit kalsa bile CPC ve CPA düşer."
+    },
+    {
+      "q": "EPC ve AOV kampanya analizinde nasıl kullanılır?",
+      "a": "Tıklama başına gelir (EPC = gelir / tıklama), kârlılığı görmek için doğrudan CPC ile kıyaslanır. Ortalama sipariş değeri (AOV), daha büyük sepetin yüksek CPA'yı kaldırıp kaldıramayacağını gösterir."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Kampanya verileri",
+    "summaryHeading": "Huni performansı",
+    "tableHeading": "Tüm huni metrikleri",
+    "spend": "Reklam harcaması",
+    "impressions": "Gösterim",
+    "clicks": "Tıklama",
+    "conversions": "Dönüşüm",
+    "revenue": "Gelir",
+    "resetDefaults": "Varsayılanları sıfırla",
+    "roasLabel": "Reklam harcaması getirisi (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Metrik",
+    "value": "Değer",
+    "cpm": "CPM (1.000 gösterim maliyeti)",
+    "ctr": "CTR (tıklama oranı)",
+    "cpc": "CPC (tıklama maliyeti)",
+    "cvr": "CVR (dönüşüm oranı)",
+    "cpa": "CPA (edinme maliyeti)",
+    "aov": "AOV (ort. sipariş değeri)",
+    "epc": "EPC (tıklama başına gelir)",
+    "roas": "ROAS (reklam getirisi)",
+    "profit": "Net kâr",
+    "roi": "ROI (yatırım getirisi)",
+    "notApplicable": "Yok",
+    "errorInvalid": "1.000.000.000.000 değerine kadar negatif olmayan sayılar ve gösterim, tıklama, dönüşüm için tam sayı girin.",
+    "clicksWarning": "Tıklama sayısı gösterimden yüksek olduğu için CTR %100'ü aşıyor. Verileri kontrol edin."
+  }
+}
