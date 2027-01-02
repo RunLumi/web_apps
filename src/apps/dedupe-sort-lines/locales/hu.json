@@ -1,0 +1,52 @@
+{
+  "name": "Ismétlődések törlése és rendezés",
+  "title": "Ismétlődő sorok törlése és lista rendezése ábécébe",
+  "summary": "Töröld a duplikátumokat és üres sorokat, vágd le a szóközöket, és rendezz ábécé, számérték vagy hossz szerint.",
+  "description": "Tisztítsd meg a szöveglistákat: ismétlődő és üres sorok törlése, szóközvágás, darabszámok megjelenítése, valamint ábécé-, szám- és hosszrendezés.",
+  "keywords": "ismétlődő sorok törlése lista rendezése ábécé egyedi sorok szövegtisztító",
+  "steps": [
+    "Illessz be vagy írj be egy listát soronként (legfeljebb 1 000 000 karakter vagy 100 000 sor).",
+    "Válassz rendezési sorrendet, és kapcsold be a duplikátumtörlést, kis-/nagybetű-érzékenységet, vágást vagy üres sorok törlését.",
+    "Nézd át a tisztított listát és az ismétlődések összegzését, majd másold vagy töltsd le szövegfájlként."
+  ],
+  "example": "6 sorból (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") vágással, üres sorok törlésével és kis-/nagybetűre nem érzékeny természetes A→Z rendezéssel 1 üres sor és 1 ismétlődés (\"apple\") törlődik, így 4 sor marad: \"2 items\", \"10 items\", \"Apple\" és \"banana\".",
+  "faqs": [
+    {
+      "q": "Melyik verzió marad meg, ha a kis- és nagybetű nem számít?",
+      "a": "Az eszköz mindig az első előfordulást őrzi meg. Ha az \"Apple\" az 1. sorban, az \"apple\" pedig a 3. sorban szerepel, az \"Apple\" marad meg."
+    },
+    {
+      "q": "Miben tér el a természetes A→Z és a numerikus rendezés?",
+      "a": "Az ábécérendezés nyelvi természetes sorrendet használ, így a \"2 items\" a \"10 items\" elé kerül, és az ékezetes betűk is jó helyre esnek. A numerikus rendezés a sor eleji szám alapján rangsorol (negatív és tizedes számokkal), a szöveges sorokat pedig a végére teszi."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Bemeneti sorok",
+    "clear": "Törlés",
+    "loadExample": "Példa betöltése",
+    "placeholder": "Soronként egy elem beillesztése…",
+    "sortLabel": "Rendezési sorrend",
+    "sortNone": "Eredeti sorrend megtartása",
+    "sortAsc": "Ábécé (A → Z)",
+    "sortDesc": "Fordított ábécé (Z → A)",
+    "sortLengthAsc": "Sorhossz (legrövidebb elöl)",
+    "sortLengthDesc": "Sorhossz (leghosszabb elöl)",
+    "sortNumericAsc": "Számérték (legkisebb elöl)",
+    "sortNumericDesc": "Számérték (legnagyobb elöl)",
+    "dedupe": "Ismétlődő sorok törlése",
+    "caseSensitive": "Kis- és nagybetű megkülönböztetése",
+    "trimLines": "Sor eleji és végi szóközök vágása",
+    "removeEmpty": "Üres sorok törlése",
+    "outputHeading": "Tisztított lista",
+    "inputLines": "bemeneti sor",
+    "outputLines": "kimeneti sor",
+    "removedDuplicates": "ismétlődés törölve",
+    "removedEmpty": "üres sor törölve",
+    "emptyPrompt": "Illessz be sorokat a tisztításhoz és rendezéshez.",
+    "errorLimit": "A bemenet túllépi a korlátot (legfeljebb 1 000 000 karakter vagy 100 000 sor).",
+    "topDuplicatesHeading": "Leggyakrabban ismétlődő sorok",
+    "duplicateLineCol": "Sor",
+    "duplicateCountCol": "Darab",
+    "emptyLineLabel": "(üres sor)"
+  }
+}

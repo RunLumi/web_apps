@@ -1,0 +1,55 @@
+{
+  "name": "Kalkulator marketinškega lijaka",
+  "title": "Kalkulator lijaka: CPM, CPC, CTR, CPA, ROAS, ROI",
+  "summary": "Izračunajte CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, čisti dobiček in ROI oglasnega lijaka.",
+  "description": "Ocenite uspešnost plačanih oglasov v brskalniku. Izračunajte CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, dobiček in ROI ter izvozite CSV poročilo.",
+  "keywords": "kalkulator marketinškega lijaka cpm cpc ctr cvr cpa roas roi aov epc oglasi",
+  "steps": [
+    "Vnesite skupni strošek oglasov ter prikaze, klike, konverzije in prihodke.",
+    "Preglejte ROAS in čisti dobiček v povzetku, nato vsako stopnjo od CPM do ROI.",
+    "Kopirajte ali prenesite tabelo kazalnikov kot CSV poročilo."
+  ],
+  "example": "Strošek 2.500 $ za 200.000 prikazov, 4.000 klikov, 120 konverzij in 9.600 $ prihodkov da 12,50 CPM, 2,00 % CTR, 0,625 CPC, 3,00 % CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7.100,00 dobička in 284,00 % ROI.",
+  "faqs": [
+    {
+      "q": "Kakšna je razlika med ROAS in ROI?",
+      "a": "ROAS deli bruto prihodke s stroškom oglasov (9.600 / 2.500 = 3,84×). ROI najprej odšteje strošek in izrazi čisti dobiček v odstotkih: (9.600 − 2.500) / 2.500 = 284,00 %."
+    },
+    {
+      "q": "Kako so povezani CPM, CPC in CPA?",
+      "a": "CPM je strošek za 1.000 prikazov, CPC na klik in CPA na konverzijo. Ko rasteta CTR in CVR, padata CPC in CPA tudi pri nespremenjenem CPM."
+    },
+    {
+      "q": "Kako EPC in AOV pomagata pri analizi?",
+      "a": "Prihodek na klik (EPC = prihodki / kliki) se neposredno primerja s CPC. Povprečna vrednost naročila (AOV) pokaže, ali večja košarica prenese višji CPA."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Podatki kampanje",
+    "summaryHeading": "Uspešnost lijaka",
+    "tableHeading": "Vsi kazalniki lijaka",
+    "spend": "Strošek oglasov",
+    "impressions": "Prikazi",
+    "clicks": "Kliki",
+    "conversions": "Konverzije",
+    "revenue": "Prihodki",
+    "resetDefaults": "Ponastavi privzeto",
+    "roasLabel": "Donosnost oglaševanja (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Kazalnik",
+    "value": "Vrednost",
+    "cpm": "CPM (strošek za 1.000 prikazov)",
+    "ctr": "CTR (stopnja klikov)",
+    "cpc": "CPC (strošek na klik)",
+    "cvr": "CVR (stopnja konverzije)",
+    "cpa": "CPA (strošek pridobitve)",
+    "aov": "AOV (povprečno naročilo)",
+    "epc": "EPC (prihodek na klik)",
+    "roas": "ROAS (donosnost stroška)",
+    "profit": "Čisti dobiček",
+    "roi": "ROI (donosnost naložbe)",
+    "notApplicable": "Ni podatka",
+    "errorInvalid": "Vnesite nenegativna števila do 1.000.000.000.000 ter cela števila za prikaze, klike in konverzije.",
+    "clicksWarning": "Klikov je več kot prikazov, zato CTR presega 100 %. Preverite vnos."
+  }
+}

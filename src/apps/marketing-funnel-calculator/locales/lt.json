@@ -1,0 +1,55 @@
+{
+  "name": "Rinkodaros piltuvėlio skaičiuoklė",
+  "title": "CPM, CPC, CTR, CPA, ROAS ir ROI skaičiuoklė",
+  "summary": "Apskaičiuokite CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, grynąjį pelną ir ROI savo reklamos piltuvėliui.",
+  "description": "Įvertinkite mokamos reklamos našumą naršyklėje. Skaičiuokite CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, pelną bei ROI ir eksportuokite CSV ataskaitą.",
+  "keywords": "rinkodaros piltuvėlio skaičiuoklė cpm cpc ctr cvr cpa roas roi aov epc reklama",
+  "steps": [
+    "Įveskite bendras reklamos išlaidas kartu su parodymais, paspaudimais, konversijomis ir pajamomis.",
+    "Suvestinėje peržiūrėkite ROAS ir grynąjį pelną, tada kiekvieną etapą nuo CPM iki ROI.",
+    "Nukopijuokite arba atsisiųskite rodiklių lentelę kaip CSV ataskaitą."
+  ],
+  "example": "2 500 $ išlaidos už 200 000 parodymų, 4 000 paspaudimų, 120 konversijų ir 9 600 $ pajamų duoda 12,50 CPM, 2,00 % CTR, 0,625 CPC, 3,00 % CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7 100,00 pelno ir 284,00 % ROI.",
+  "faqs": [
+    {
+      "q": "Kuo skiriasi ROAS nuo ROI?",
+      "a": "ROAS padalija bendrąsias pajamas iš reklamos išlaidų (9 600 / 2 500 = 3,84×). ROI pirmiausia atima išlaidas ir parodo grynąjį pelną procentais: (9 600 − 2 500) / 2 500 = 284,00 %."
+    },
+    {
+      "q": "Kaip susiję CPM, CPC ir CPA?",
+      "a": "CPM yra 1 000 parodymų kaina, CPC – paspaudimo, o CPA – konversijos kaina. Gerėjant CTR ir CVR, mažėja CPC ir CPA net esant tam pačiam CPM."
+    },
+    {
+      "q": "Kaip EPC ir AOV padeda analizuoti kampanijas?",
+      "a": "Pajamos už paspaudimą (EPC = pajamos / paspaudimai) tiesiogiai lyginamos su CPC. Vidutinė užsakymo vertė (AOV) parodo, ar didesnis krepšelis padengs aukštesnį CPA."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Kampanijos duomenys",
+    "summaryHeading": "Piltuvėlio rezultatai",
+    "tableHeading": "Visi piltuvėlio rodikliai",
+    "spend": "Reklamos išlaidos",
+    "impressions": "Parodymai",
+    "clicks": "Paspaudimai",
+    "conversions": "Konversijos",
+    "revenue": "Pajamos",
+    "resetDefaults": "Atstatyti numatytuosius",
+    "roasLabel": "Reklamos išlaidų grąža (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Rodiklis",
+    "value": "Reikšmė",
+    "cpm": "CPM (kaina už 1 000 parodymų)",
+    "ctr": "CTR (paspaudimų dažnis)",
+    "cpc": "CPC (paspaudimo kaina)",
+    "cvr": "CVR (konversijų dažnis)",
+    "cpa": "CPA (įsigijimo kaina)",
+    "aov": "AOV (vidutinis užsakymas)",
+    "epc": "EPC (pajamos už paspaudimą)",
+    "roas": "ROAS (reklamos grąža)",
+    "profit": "Grynasis pelnas",
+    "roi": "ROI (investicijų grąža)",
+    "notApplicable": "Netaikoma",
+    "errorInvalid": "Įveskite neneigiamus skaičius iki 1 000 000 000 000; parodymai, paspaudimai ir konversijos turi būti sveikieji skaičiai.",
+    "clicksWarning": "Paspaudimų daugiau nei parodymų, todėl CTR viršija 100 %. Patikrinkite duomenis."
+  }
+}

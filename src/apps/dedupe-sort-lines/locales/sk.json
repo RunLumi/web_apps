@@ -1,0 +1,52 @@
+{
+  "name": "Odstránenie duplicít a zoradenie",
+  "title": "Odstrániť duplicitné riadky a zoradiť zoznam",
+  "summary": "Odstráňte duplicity, orežte medzery, vynechajte prázdne riadky a zoraďte zoznam abecedne, číselne či podľa dĺžky.",
+  "description": "Vyčistite textové zoznamy: odstránenie duplicít aj prázdnych riadkov, orezanie medzier, prehľad opakovaní a triedenie abecedne, číselne či podľa dĺžky.",
+  "keywords": "odstrániť duplicity riadkov zoradiť zoznam abecedne jedinečné riadky čistenie textu",
+  "steps": [
+    "Vložte alebo napíšte zoznam riadkov (do 1 000 000 znakov alebo 100 000 riadkov).",
+    "Zvoľte poradie zoradenia a prepnite odstránenie duplicít, rozlišovanie veľkosti písmen, orezanie medzier alebo prázdnych riadkov.",
+    "Skontrolujte vyčistený zoznam a prehľad duplicít, potom výsledok skopírujte alebo stiahnite ako textový súbor."
+  ],
+  "example": "Pri 6 riadkoch (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") s orezaním, odstránením prázdnych riadkov a prirodzeným zoradením A→Z bez rozlišovania veľkosti písmen zmizne 1 prázdny riadok a 1 duplicita (\"apple\"), takže zostanú 4 riadky: \"2 items\", \"10 items\", \"Apple\" a \"banana\".",
+  "faqs": [
+    {
+      "q": "Ktorá verzia riadku zostane pri ignorovaní veľkosti písmen?",
+      "a": "Nástroj vždy zachová prvý výskyt. Ak je \"Apple\" na 1. riadku a \"apple\" na 3. riadku, zostane \"Apple\" a neskoršie \"apple\" sa odstráni."
+    },
+    {
+      "q": "Aký je rozdiel medzi prirodzeným zoradením A→Z a číselným?",
+      "a": "Abecedné triedenie používa prirodzené jazykové poradie, takže \"2 items\" ide pred \"10 items\" a slovenská diakritika sa zoradí správne. Číselné triedenie hodnotí úvodné číslo (vrátane záporných a desatinných) a textové riadky dá na koniec."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vstupné riadky",
+    "clear": "Vymazať",
+    "loadExample": "Načítať ukážku",
+    "placeholder": "Vložte jednu položku na riadok…",
+    "sortLabel": "Poradie zoradenia",
+    "sortNone": "Zachovať pôvodné poradie",
+    "sortAsc": "Abecedne (A → Z)",
+    "sortDesc": "Obrátene abecedne (Z → A)",
+    "sortLengthAsc": "Dĺžka riadku (najkratší prvý)",
+    "sortLengthDesc": "Dĺžka riadku (najdlhší prvý)",
+    "sortNumericAsc": "Číselná hodnota (najnižšia prvá)",
+    "sortNumericDesc": "Číselná hodnota (najvyššia prvá)",
+    "dedupe": "Odstrániť duplicitné riadky",
+    "caseSensitive": "Rozlišovať veľkosť písmen",
+    "trimLines": "Orezať úvodné a koncové medzery",
+    "removeEmpty": "Odstrániť prázdne riadky",
+    "outputHeading": "Vyčistený zoznam",
+    "inputLines": "vstupných riadkov",
+    "outputLines": "výstupných riadkov",
+    "removedDuplicates": "duplicít odstránených",
+    "removedEmpty": "prázdnych odstránených",
+    "emptyPrompt": "Vložte zoznam riadkov na vyčistenie a zoradenie.",
+    "errorLimit": "Vstup prekračuje limit (max. 1 000 000 znakov alebo 100 000 riadkov).",
+    "topDuplicatesHeading": "Najčastejšie opakované riadky",
+    "duplicateLineCol": "Riadok",
+    "duplicateCountCol": "Počet",
+    "emptyLineLabel": "(prázdny riadok)"
+  }
+}

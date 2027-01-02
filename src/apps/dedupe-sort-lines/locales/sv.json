@@ -1,0 +1,52 @@
+{
+  "name": "Ta bort dubbletter & sortera lista",
+  "title": "Ta bort dubbletter och sortera rader i alfabetisk ordning",
+  "summary": "Rensa dubbletter, trimma mellanslag, ta bort tomma rader och sortera listor alfabetiskt, numeriskt eller efter längd.",
+  "description": "Städa textlistor: ta bort dubbletter och tomma rader, trimma mellanslag, se antal upprepningar och sortera alfabetiskt, numeriskt eller efter längd.",
+  "keywords": "ta bort dubbletter sortera lista alfabetisk ordning textrensare unika rader numerisk sortering",
+  "steps": [
+    "Klistra in eller skriv en lista med rader (upp till 1 000 000 tecken eller 100 000 rader).",
+    "Välj sorteringsordning och slå på eller av dubblettborttagning, skiftlägeskänslighet, trimning eller borttagning av tomma rader.",
+    "Granska den rensade listan och dubblettöversikten, kopiera sedan resultatet eller ladda ner som textfil."
+  ],
+  "example": "Med 6 rader (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\"), trimning, borttagning av tomma rader och skiftlägesokänslig naturlig A→Ö-sortering tas 1 tom rad och 1 dubblett (\"apple\") bort och kvar blir: \"2 items\", \"10 items\", \"Apple\" och \"banana\".",
+  "faqs": [
+    {
+      "q": "Vilken version av en dubblettrad sparas vid skiftlägesokänslig rensning?",
+      "a": "Verktyget behåller alltid den första förekomsten. Om \"Apple\" finns på rad 1 och \"apple\" på rad 3 sparas \"Apple\" och den senare \"apple\" tas bort."
+    },
+    {
+      "q": "Vad är skillnaden mellan naturlig A→Z-sortering och numerisk sortering?",
+      "a": "Alfabetisk sortering använder språkanpassad naturlig ordning så \"2 items\" kommer före \"10 items\" och bokstäver som å, ä, ö sorteras rätt. Numerisk sortering ordnar efter inledande tal (inklusive minus och decimaler) och lägger icke-numeriska rader sist."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Indatarader",
+    "clear": "Rensa",
+    "loadExample": "Ladda exempel",
+    "placeholder": "Klistra in en post per rad…",
+    "sortLabel": "Sorteringsordning",
+    "sortNone": "Behåll ursprunglig ordning",
+    "sortAsc": "Alfabetisk (A → Ö)",
+    "sortDesc": "Omvänd alfabetisk (Ö → A)",
+    "sortLengthAsc": "Radlängd (kortast först)",
+    "sortLengthDesc": "Radlängd (längst först)",
+    "sortNumericAsc": "Numeriskt värde (lägst först)",
+    "sortNumericDesc": "Numeriskt värde (högst först)",
+    "dedupe": "Ta bort dubbletter",
+    "caseSensitive": "Skiftlägeskänslig matchning",
+    "trimLines": "Trimma inledande och avslutande mellanslag",
+    "removeEmpty": "Ta bort tomma rader",
+    "outputHeading": "Rensad lista",
+    "inputLines": "indatarader",
+    "outputLines": "utdatarader",
+    "removedDuplicates": "borttagna dubbletter",
+    "removedEmpty": "tomma borttagna",
+    "emptyPrompt": "Klistra in en lista med rader för att rensa och sortera.",
+    "errorLimit": "Indatan överskrider gränsen (max 1 000 000 tecken eller 100 000 rader).",
+    "topDuplicatesHeading": "Mest upprepade rader",
+    "duplicateLineCol": "Rad",
+    "duplicateCountCol": "Antal",
+    "emptyLineLabel": "(tom rad)"
+  }
+}

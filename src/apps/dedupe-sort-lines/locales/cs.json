@@ -1,0 +1,52 @@
+{
+  "name": "Odstranění duplicit a řazení",
+  "title": "Odstranit duplicitní řádky a seřadit textový seznam",
+  "summary": "Odstraňte duplicity, ořízněte mezery, vynechte prázdné řádky a seřaďte seznam abecedně, číselně nebo podle délky.",
+  "description": "Vyčistěte textové seznamy: odstraňte duplicity i prázdné řádky, ořízněte mezery, zobrazte počty opakování a seřaďte řádky abecedně, číselně či délkově.",
+  "keywords": "odstranit duplicity řádků seřadit seznam abecedně jedinečné řádky čištění textu",
+  "steps": [
+    "Vložte nebo napište seznam řádků (až 1 000 000 znaků nebo 100 000 řádků).",
+    "Zvolte pořadí řazení a přepněte odstranění duplicit, rozlišování velikosti písmen, ořezání mezer nebo vynechání prázdných řádků.",
+    "Zkontrolujte vyčištěný seznam a souhrn duplicit, poté výsledek zkopírujte nebo stáhněte jako textový soubor."
+  ],
+  "example": "U 6 řádků (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") s ořezáním, odstraněním prázdných řádků a přirozeným řazením A→Z bez rozlišení velikosti písmen zmizí 1 prázdný řádek a 1 duplicita (\"apple\"), takže zbudou 4 řádky: \"2 items\", \"10 items\", \"Apple\" a \"banana\".",
+  "faqs": [
+    {
+      "q": "Která verze řádku zůstane při vypnutém rozlišování velikosti písmen?",
+      "a": "Nástroj vždy ponechá první výskyt. Pokud je \"Apple\" na 1. řádku a \"apple\" na 3. řádku, zůstane \"Apple\" a pozdější \"apple\" se odstraní."
+    },
+    {
+      "q": "Jak se liší přirozené řazení A→Z a číselné řazení?",
+      "a": "Abecední řazení používá přirozené jazykové pořadí, takže \"2 items\" předchází \"10 items\" a česká diakritika se řadí správně. Číselné řazení řadí podle úvodního čísla (včetně záporných a desetinných) a nečíselné řádky přesouvá na konec."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vstupní řádky",
+    "clear": "Vymazat",
+    "loadExample": "Načíst ukázku",
+    "placeholder": "Vložte jednu položku na řádek…",
+    "sortLabel": "Pořadí řazení",
+    "sortNone": "Ponechat původní pořadí",
+    "sortAsc": "Abecedně (A → Z)",
+    "sortDesc": "Obráceně abecedně (Z → A)",
+    "sortLengthAsc": "Délka řádku (od nejkratšího)",
+    "sortLengthDesc": "Délka řádku (od nejdelšího)",
+    "sortNumericAsc": "Číselná hodnota (od nejnižší)",
+    "sortNumericDesc": "Číselná hodnota (od nejvyšší)",
+    "dedupe": "Odstranit duplicitní řádky",
+    "caseSensitive": "Rozlišovat velikost písmen",
+    "trimLines": "Oříznout úvodní a koncové mezery",
+    "removeEmpty": "Odstranit prázdné řádky",
+    "outputHeading": "Vyčištěný seznam",
+    "inputLines": "vstupních řádků",
+    "outputLines": "výstupních řádků",
+    "removedDuplicates": "duplicit odstraněno",
+    "removedEmpty": "prázdných odstraněno",
+    "emptyPrompt": "Vložte seznam řádků k vyčištění a seřazení.",
+    "errorLimit": "Vstup překračuje limit (max. 1 000 000 znaků nebo 100 000 řádků).",
+    "topDuplicatesHeading": "Nejčastěji opakované řádky",
+    "duplicateLineCol": "Řádek",
+    "duplicateCountCol": "Počet",
+    "emptyLineLabel": "(prázdný řádek)"
+  }
+}
