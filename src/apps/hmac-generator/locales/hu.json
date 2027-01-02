@@ -1,0 +1,59 @@
+{
+  "name": "HMAC-aláírás-generátor és ellenőrző",
+  "title": "HMAC-aláírás-generátor és ellenőrző (SHA-256, SHA-512)",
+  "summary": "Hozzon létre és ellenőrizzen HMAC-aláírásokat Hex, Base64 vagy Base64URL formátumban helyben a böngészőben a Web Crypto API segítségével.",
+  "description": "Generáljon és ellenőrizzen HMAC-aláírásokat (SHA-256, SHA-512, SHA-384, régi SHA-1) webhookokhoz és API-khoz. A kulcs és az üzenet sosem hagyja el a gépet.",
+  "keywords": "hmac generátor hmac ellenőrző sha256 sha512 webhook aláírás állandó idő web crypto",
+  "steps": [
+    "Írja be vagy illessze be az üzenetet (legfeljebb 1 000 000 UTF-8 bájt) és a titkos kulcsot (alapértelmezetten rejtett, sosem kerül mentésre).",
+    "Válasszon hash-algoritmust (SHA-256, SHA-512, SHA-384 vagy régi SHA-1) és kimeneti formátumot (Hex, Base64 vagy Base64URL).",
+    "Másolja ki a számított HMAC-aláírást, vagy illesszen be egy várt aláírást az állandó idejű összehasonlításhoz."
+  ],
+  "example": "A szabványos \"The quick brown fox jumps over the lazy dog\" tesztvektor a \"key\" titkos kulccsal, SHA-256 algoritmussal és Hex formátumban a f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 hexadecimális karakter) eredményt adja.",
+  "faqs": [
+    {
+      "q": "Mi az a HMAC, és hogyan használható webhook-ellenőrzéshez?",
+      "a": "A HMAC (Hash-based Message Authentication Code) egy kriptográfiai hash-függvényt (például SHA-256) kombinál egy megosztott titkos kulccsal. Az API-k és webhook-szolgáltatók ezzel írják alá a kéréseket, így a fogadó fél újraszámolhatja és ellenőrizheti a hitelességet és a sértetlenséget."
+    },
+    {
+      "q": "Elmenti vagy elküldi az eszköz a kulcsomat és az üzenetemet?",
+      "a": "Nem. Az aláírások kizárólag a memóriában, a böngésző beépített Web Crypto API-jával (crypto.subtle) készülnek. Sem a kulcs, sem az üzenet nem kerül URL-be, localStorage-ba, sütibe vagy a hálózatra."
+    },
+    {
+      "q": "Melyik algoritmust és formátumot válasszam, és miért elavult a SHA-1?",
+      "a": "Modern API-khoz és webhookokhoz SHA-256 vagy SHA-512 ajánlott: Hex az X-Hub-Signature-256, Slack és Stripe esetén, Base64 a Shopifyhoz és Base64URL a JWT-hez. A SHA-1 csak régi rendszerek ellenőrzéséhez maradt meg."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Bevitel és beállítások",
+    "clear": "Törlés",
+    "loadExample": "Példa betöltése",
+    "messageLabel": "Üzenet / tartalom",
+    "messagePlaceholder": "Illesszen be egy webhook-törzset, API-karakterláncot vagy üzenetet…",
+    "secretLabel": "Titkos kulcs",
+    "secretPlaceholder": "Adja meg a titkos HMAC-kulcsot…",
+    "showSecret": "Mutat",
+    "hideSecret": "Elrejt",
+    "algorithmLabel": "Hash-algoritmus",
+    "algoSha256": "SHA-256 (ajánlott)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (régi / elavult)",
+    "sha1Warning": "A SHA-1 elavult új biztonsági integrációkhoz; válasszon SHA-256 vagy SHA-512 algoritmust, hacsak nem régi rendszert ellenőriz.",
+    "formatLabel": "Kimeneti formátum",
+    "formatHex": "Hex (kisbetűs)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (kitöltés nélkül)",
+    "verifyLabel": "Ellenőrzés aláírás alapján (opcionális)",
+    "verifyPlaceholder": "Illesszen be egy várt aláírást az összehasonlításhoz…",
+    "outputHeading": "HMAC-aláírás",
+    "verifyMatch": "Az aláírás egyezik (állandó időben ellenőrizve)",
+    "verifyMismatch": "Az aláírás nem egyezik",
+    "errorEmptySecret": "Adjon meg titkos kulcsot a HMAC-aláírás kiszámításához.",
+    "errorLimit": "A bevitel meghaladja a korlátot (legfeljebb 1 000 000 UTF-8 bájt üzenethez vagy 65 536 bájt kulcshoz).",
+    "errorUnsupported": "A Web Crypto API (crypto.subtle) nem érhető el ebben a böngészőkörnyezetben.",
+    "bitsUnit": "bit",
+    "charsUnit": "karakter",
+    "privacyNote": "A böngészőben számítódik a Web Crypto API segítségével. A kulcs és az üzenet sosem kerül hálózatra, mentésre vagy az URL-be."
+  }
+}

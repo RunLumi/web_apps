@@ -1,0 +1,59 @@
+{
+  "name": "HMAC-signaturgenerator og verifiserer",
+  "title": "HMAC-signaturgenerator og verifiserer (SHA-256, SHA-512)",
+  "summary": "Lag og verifiser HMAC-signaturer i Hex, Base64 eller Base64URL lokalt i nettleseren med Web Crypto.",
+  "description": "Generer og verifiser HMAC-signaturer (SHA-256, SHA-512, SHA-384, eldre SHA-1) for webhooks og API-er. Nøkkel og melding sendes eller lagres aldri.",
+  "keywords": "hmac generator hmac verifiserer sha256 sha512 webhook signatur konstant tid web crypto",
+  "steps": [
+    "Skriv inn eller lim inn meldingen (opptil 1 000 000 UTF-8-byte) og den hemmelige nøkkelen (skjult som standard og lagres aldri).",
+    "Velg hashalgoritme (SHA-256, SHA-512, SHA-384 eller eldre SHA-1) og utdataformat (Hex, Base64 eller Base64URL).",
+    "Kopier den beregnede HMAC-signaturen, eller lim inn en forventet signatur for sammenligning i konstant tid."
+  ],
+  "example": "Standardvektoren \"The quick brown fox jumps over the lazy dog\" med hemmelig nøkkel \"key\", algoritme SHA-256 og format Hex gir f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 heksadesimaltegn).",
+  "faqs": [
+    {
+      "q": "Hva er HMAC og hvordan brukes det til webhook-verifisering?",
+      "a": "HMAC (Hash-based Message Authentication Code) kombinerer en kryptografisk hashfunksjon som SHA-256 med en delt hemmelig nøkkel. API-er og webhook-tjenester signerer forespørsler slik at mottakeren kan regne ut signaturen på nytt og bekrefte både ekthet og integritet."
+    },
+    {
+      "q": "Blir nøkkelen og nyttelasten min lagret eller sendt noe sted?",
+      "a": "Nei. Signaturer beregnes utelukkende i minnet via nettleserens innebygde Web Crypto API (crypto.subtle). Verken nøkkelen eller meldingen skrives til URL-en, localStorage eller informasjonskapsler, og sendes aldri over nettverket."
+    },
+    {
+      "q": "Hvilken algoritme og hvilket format bør jeg bruke, og hvorfor er SHA-1 merket som utdatert?",
+      "a": "Bruk SHA-256 eller SHA-512 for moderne API-er og webhooks: Hex for X-Hub-Signature-256, Slack og Stripe, Base64 for Shopify-webhooks og Base64URL for JWT. SHA-1 er bare tatt med for eldre systemer og frarådes i nye integrasjoner."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Inndata og oppsett",
+    "clear": "Tøm",
+    "loadExample": "Last eksempel",
+    "messageLabel": "Melding / payload",
+    "messagePlaceholder": "Lim inn en webhook-payload, API-streng eller melding…",
+    "secretLabel": "Hemmelig nøkkel",
+    "secretPlaceholder": "Skriv inn den hemmelige HMAC-nøkkelen…",
+    "showSecret": "Vis",
+    "hideSecret": "Skjul",
+    "algorithmLabel": "Hashalgoritme",
+    "algoSha256": "SHA-256 (anbefalt)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (eldre / utdatert)",
+    "sha1Warning": "SHA-1 er utdatert for nye sikkerhetsintegrasjoner; bruk SHA-256 eller SHA-512 med mindre du verifiserer eldre systemer.",
+    "formatLabel": "Utdataformat",
+    "formatHex": "Hex (små bokstaver)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (uten padding)",
+    "verifyLabel": "Verifiser mot signatur (valgfritt)",
+    "verifyPlaceholder": "Lim inn en forventet signatur for sammenligning…",
+    "outputHeading": "HMAC-signatur",
+    "verifyMatch": "Signaturen samsvarer (verifisert i konstant tid)",
+    "verifyMismatch": "Signaturen samsvarer ikke",
+    "errorEmptySecret": "Skriv inn en hemmelig nøkkel for å beregne HMAC-signaturen.",
+    "errorLimit": "Inndataene overstiger grensen (maks 1 000 000 UTF-8-byte for melding eller 65 536 byte for nøkkel).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) er ikke tilgjengelig i denne nettleserkonteksten.",
+    "bitsUnit": "bit",
+    "charsUnit": "tegn",
+    "privacyNote": "Beregnes i nettleseren via Web Crypto API. Nøkkelen og meldingen sendes aldri over nettverket, lagres ikke og legges ikke i URL-en."
+  }
+}

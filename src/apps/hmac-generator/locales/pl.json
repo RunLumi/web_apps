@@ -1,0 +1,59 @@
+{
+  "name": "Generator i weryfikator HMAC",
+  "title": "Generator i weryfikator podpisu HMAC (SHA-256, SHA-512)",
+  "summary": "Generuj i weryfikuj podpisy HMAC w formatach Hex, Base64 lub Base64URL lokalnie w przeglądarce przy użyciu Web Crypto.",
+  "description": "Twórz i sprawdzaj podpisy HMAC (SHA-256, SHA-512, SHA-384, starszy SHA-1) dla webhooków i API. Klucz i treść nigdy nie są wysyłane ani zapisywane.",
+  "keywords": "generator hmac weryfikator hmac sha256 sha512 podpis webhook stały czas web crypto",
+  "steps": [
+    "Wpisz lub wklej treść wiadomości (do 1 000 000 bajtów UTF-8) oraz tajny klucz (domyślnie ukryty i nigdy niezapisywany).",
+    "Wybierz algorytm skrótu (SHA-256, SHA-512, SHA-384 lub starszy SHA-1) oraz format wyjściowy (Hex, Base64 lub Base64URL).",
+    "Skopiuj obliczony podpis HMAC albo wklej oczekiwany podpis, aby wykonać porównanie w stałym czasie."
+  ],
+  "example": "Standardowy wektor testowy \"The quick brown fox jumps over the lazy dog\" z kluczem \"key\", algorytmem SHA-256 i formatem Hex daje f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 znaki szesnastkowe).",
+  "faqs": [
+    {
+      "q": "Czym jest HMAC i jak służy do weryfikacji webhooków?",
+      "a": "HMAC (Hash-based Message Authentication Code) łączy kryptograficzną funkcję skrótu, np. SHA-256, ze wspólnym tajnym kluczem. Dostawcy API i webhooków podpisują żądania kluczem, aby odbiorca mógł przeliczyć podpis i potwierdzić autentyczność oraz integralność danych."
+    },
+    {
+      "q": "Czy mój klucz i ładunek są gdzieś wysyłane lub zapisywane?",
+      "a": "Nie. Podpisy obliczane są wyłącznie w pamięci przez natywne Web Crypto API przeglądarki (crypto.subtle). Ani klucz, ani wiadomość nie trafiają do adresu URL, localStorage, plików cookie ani sieci."
+    },
+    {
+      "q": "Którego algorytmu i formatu użyć oraz dlaczego SHA-1 jest przestarzały?",
+      "a": "Dla nowoczesnych API i webhooków wybierz SHA-256 lub SHA-512: Hex dla X-Hub-Signature-256, Slack i Stripe, Base64 dla Shopify oraz Base64URL dla JWT. SHA-1 pozostał jedynie dla starszych systemów i nie jest zalecany w nowych wdrożeniach."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Dane i konfiguracja",
+    "clear": "Wyczyść",
+    "loadExample": "Wczytaj przykład",
+    "messageLabel": "Wiadomość / ładunek",
+    "messagePlaceholder": "Wklej ładunek webhooka, ciąg API lub wiadomość…",
+    "secretLabel": "Tajny klucz",
+    "secretPlaceholder": "Wpisz tajny klucz HMAC…",
+    "showSecret": "Pokaż",
+    "hideSecret": "Ukryj",
+    "algorithmLabel": "Algorytm skrótu",
+    "algoSha256": "SHA-256 (zalecany)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (starszy / wycofany)",
+    "sha1Warning": "SHA-1 jest wycofany z nowych integracji bezpieczeństwa; wybierz SHA-256 lub SHA-512, chyba że weryfikujesz starszy system.",
+    "formatLabel": "Format wyjścia",
+    "formatHex": "Hex (małe litery)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (bez dopełnienia)",
+    "verifyLabel": "Zweryfikuj z podpisem (opcjonalnie)",
+    "verifyPlaceholder": "Wklej oczekiwany podpis do porównania…",
+    "outputHeading": "Podpis HMAC",
+    "verifyMatch": "Podpis pasuje (zweryfikowano w stałym czasie)",
+    "verifyMismatch": "Podpis nie pasuje",
+    "errorEmptySecret": "Wpisz tajny klucz, aby obliczyć podpis HMAC.",
+    "errorLimit": "Dane przekraczają limit (maks. 1 000 000 bajtów UTF-8 dla wiadomości lub 65 536 bajtów dla klucza).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) jest niedostępne w tym środowisku przeglądarki.",
+    "bitsUnit": "bitów",
+    "charsUnit": "znaków",
+    "privacyNote": "Obliczane w przeglądarce przez Web Crypto API. Klucz i wiadomość nigdy nie są wysyłane przez sieć, zapisywane ani dodawane do adresu URL."
+  }
+}

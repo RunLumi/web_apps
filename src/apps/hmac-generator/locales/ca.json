@@ -1,0 +1,59 @@
+{
+  "name": "Generador i verificador HMAC",
+  "title": "Generador i verificador de signatures HMAC (SHA-256)",
+  "summary": "Genera i verifica signatures HMAC en Hex, Base64 o Base64URL localment al navegador amb Web Crypto.",
+  "description": "Crea i verifica signatures HMAC (SHA-256, SHA-512, SHA-384, SHA-1 antic) per a webhooks i API. La clau i el missatge mai s'envien ni es desen.",
+  "keywords": "generador hmac verificador hmac sha256 sha512 signatura webhook temps constant web crypto",
+  "steps": [
+    "Introdueix o enganxa el missatge (fins a 1.000.000 bytes UTF-8) i la clau secreta (oculta per defecte i mai desada).",
+    "Selecciona l'algorisme de resum (SHA-256, SHA-512, SHA-384 o SHA-1 antic) i el format de sortida (Hex, Base64 o Base64URL).",
+    "Copia la signatura HMAC calculada o enganxa una signatura esperada per comparar-la en temps constant."
+  ],
+  "example": "El vector de prova estàndard \"The quick brown fox jumps over the lazy dog\" amb la clau \"key\", algorisme SHA-256 i format Hex genera f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 caràcters hexadecimals).",
+  "faqs": [
+    {
+      "q": "Què és HMAC i com s'utilitza per verificar webhooks?",
+      "a": "HMAC (Hash-based Message Authentication Code) combina una funció hash criptogràfica com SHA-256 amb una clau secreta compartida. Les API i proveïdors de webhooks signen les peticions perquè el receptor pugui recalcular la signatura i confirmar autenticitat i integritat."
+    },
+    {
+      "q": "Es desa o s'envia enlloc la meva clau secreta o el missatge?",
+      "a": "No. Les signatures es calculen exclusivament en memòria amb la Web Crypto API nativa del navegador (crypto.subtle). Ni la clau ni el missatge s'escriuen a l'URL, localStorage o galetes ni s'envien per la xarxa."
+    },
+    {
+      "q": "Quin algorisme i format haig d'usar, i per què SHA-1 està obsolet?",
+      "a": "Usa SHA-256 o SHA-512 per a API i webhooks moderns: Hex per a X-Hub-Signature-256, Slack i Stripe, Base64 per a webhooks de Shopify i Base64URL per a JWT. SHA-1 només hi és per a sistemes antics i no es recomana en noves integracions."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Entrada i configuració",
+    "clear": "Neteja",
+    "loadExample": "Carrega exemple",
+    "messageLabel": "Missatge / càrrega",
+    "messagePlaceholder": "Enganxa una càrrega de webhook, cadena d'API o missatge…",
+    "secretLabel": "Clau secreta",
+    "secretPlaceholder": "Introdueix la clau secreta HMAC…",
+    "showSecret": "Mostra",
+    "hideSecret": "Amaga",
+    "algorithmLabel": "Algorisme hash",
+    "algoSha256": "SHA-256 (recomanat)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (antic / obsolet)",
+    "sha1Warning": "SHA-1 està obsolet per a noves integracions de seguretat; prefereix SHA-256 o SHA-512 llevat que verifiquis sistemes antics.",
+    "formatLabel": "Format de sortida",
+    "formatHex": "Hex (minúscules)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (sense farciment)",
+    "verifyLabel": "Verifica amb una signatura (opcional)",
+    "verifyPlaceholder": "Enganxa una signatura esperada per comparar…",
+    "outputHeading": "Signatura HMAC",
+    "verifyMatch": "La signatura coincideix (verificada en temps constant)",
+    "verifyMismatch": "La signatura no coincideix",
+    "errorEmptySecret": "Introdueix una clau secreta per calcular la signatura HMAC.",
+    "errorLimit": "L'entrada supera el límit (màx. 1.000.000 bytes UTF-8 per al missatge o 65.536 bytes per a la clau).",
+    "errorUnsupported": "La Web Crypto API (crypto.subtle) no està disponible en aquest navegador.",
+    "bitsUnit": "bits",
+    "charsUnit": "caràcters",
+    "privacyNote": "Calculat al navegador amb Web Crypto API. La clau i el missatge mai s'envien per la xarxa, es desen ni s'afegeixen a l'URL."
+  }
+}
