@@ -126,7 +126,8 @@ test('input too deep for the parser reports the limit instead of invalid JSON', 
 test('formula protection guards risky text and headers, only while it is on', () => {
   const cellOf = (value: string, safe = true) =>
     convert(JSON.stringify([{ v: value }]), ',', safe).csv.split('\r\n')[1];
-  // Triggers: = + - @, tab, carriage return and line feed, the same signs at full width, after optional spaces.
+  // Triggers: = + - @, tab, carriage return and line feed, the same signs at full width,
+  // after optional spaces, C0/DEL/C1 control characters, or a UTF-8 BOM.
   for (const value of [
     '=1+1',
     '+1',
@@ -136,6 +137,14 @@ test('formula protection guards risky text and headers, only while it is on', ()
     '\r=1',
     '\n=1',
     '  =1',
+    '\u0000=1',
+    '\u0008+1',
+    '\u001f-1',
+    '\u007f@SUM(A1)',
+    '\u0085=1',
+    '\u009b=1',
+    '\uFEFF=1',
+    ' \uFEFF\u0000＝1',
     '＝1',
     '＋1',
     '－1',
@@ -148,7 +157,9 @@ test('formula protection guards risky text and headers, only while it is on', ()
   assert.equal(convert('[{"v":-5}]').csv.split('\r\n')[1], '"-5"');
   // Column names are guarded too, and turning protection off writes the text unchanged.
   assert.equal(convert(JSON.stringify([{ '=A1': 1 }])).csv.split('\r\n')[0], `"'=A1"`);
+  assert.equal(convert(JSON.stringify([{ '\uFEFF=A1': 1 }])).csv.split('\r\n')[0], `"'\uFEFF=A1"`);
   assert.equal(cellOf('=1+1', false), '"=1+1"');
+  assert.equal(cellOf('\uFEFF=1+1', false), '"\uFEFF=1+1"');
 });
 
 test('the English worked example produces the two columns and the single list cell it describes', () => {
