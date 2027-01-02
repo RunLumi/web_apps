@@ -1,0 +1,57 @@
+{
+  "name": "Tagakuha ng URL & Domain",
+  "title": "Kumuha ng URL at Domain mula sa Teksto, HTML o Markdown",
+  "summary": "Kunin ang mga link na HTTP, HTTPS, FTP, at www. mula sa teksto, alisin ang bantas at tracking params, at i-export bilang text, Markdown, o CSV.",
+  "description": "Mag-paste ng teksto, log, HTML, o Markdown upang kunin ang mga link at domain, alisin ang duplikado at UTM tag, at mag-download ng CSV.",
+  "keywords": "kunin ang url sa teksto tagakuha ng domain parser ng link alisin ang utm url to csv markdown",
+  "steps": [
+    "Mag-paste ng raw text, server log, HTML snippet, o Markdown document (hanggang 500,000 karakter) sa input box.",
+    "Ayusin ang pag-alis ng duplikado, www. prefix, UTM/tracking parameters, at pagkakasunod-sunod upang linisin ang mga link.",
+    "Lumipat sa pagitan ng URL, Domain, Markdown, at CSV output mode, suriin ang talahanayan ng domain, at kopyahin o i-download ang resulta."
+  ],
+  "example": "Sa nakalagay na 4-line sample na may 5 URL (kabilang ang www.example.com, duplikado sa panaklong, bantas sa dulo, balanseng URL ng Wikipedia, at UTM params), nakukuha nito ang 4 na natatanging URL mula sa 3 domain (developer.mozilla.org, en.wikipedia.org, www.example.com). Kapag pinagana ang pag-alis ng UTM, pinagsasama ang dalawang MDN link sa 3 natatanging URL.",
+  "faqs": [
+    {
+      "q": "Paano hinahawakan ng tool ang bantas sa dulo at mga panaklong ng Wikipedia?",
+      "a": "Awtomatikong tinatanggal ang mga tuldok, kuwit, tuldok-kuwit, tutuldok, tandang padamdam, pananong, at panipi sa dulo ng URL. Ang pangsarang panaklong ay tinatanggal lamang kapag walang pares kaya nananatiling buo ang https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI). Humihinto rin ang link sa full-width na bantas gaya ng 。 、 at 」."
+    },
+    {
+      "q": "Aling mga UTM at tracking parameter ang inaalis kapag naka-on ang paglilinis?",
+      "a": "Inaalis ang lahat ng parameter na nagsisimula sa utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) at karaniwang ad click ID gaya ng fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid, at igshid. Pinananatili ang mahahalagang parameter tulad ng plan=pro o page=2."
+    },
+    {
+      "q": "Ina-upload ba ang mga log o URL ko o ginagawang puwedeng i-click?",
+      "a": "Hindi. Pinoproseso ang teksto sa iyong browser at walang input o output na ipinapadala, sine-save, o idinaragdag sa address ng page. Palaging ipinapakita bilang plain text ang mga nakuha na URL at hindi kailanman bilang clickable link."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Teksto ng input",
+    "clear": "Burahin",
+    "loadSample": "Mag-load ng sample",
+    "placeholder": "Mag-paste ng raw text, log, Markdown, o HTML na may URL…",
+    "sortLabel": "Pagkakasunod-sunod",
+    "sortOriginal": "Orihinal na paglitaw",
+    "sortAlpha": "Alpabetiko (A → Z)",
+    "sortDomain": "Igrupo ayon sa domain (A → Z)",
+    "dedupe": "Alisin ang paulit-ulit na URL",
+    "stripWww": "Alisin ang prefix na www.",
+    "stripTracking": "Alisin ang UTM / tracking params",
+    "safetyNote": "Ang mga nakuhang URL ay ipinapakita bilang plain text lamang (hindi maki-click). Hindi ipinapadala, sine-save, o inilalagay sa address ang input.",
+    "outputHeading": "Nakuhang output",
+    "outputModeLabel": "Format ng output",
+    "modeUrls": "Mga URL",
+    "modeDomains": "Mga domain",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "kabuuang nahanap",
+    "statUniqueUrls": "natatanging URL",
+    "statUniqueDomains": "natatanging domain",
+    "emptyPrompt": "Mag-paste ng tekstong may URL o mag-load ng sample upang kunin ang mga link at domain.",
+    "noUrlsFound": "Walang nahanap na wastong HTTP, HTTPS, FTP, o www. na URL sa input text.",
+    "errorLimit": "Lumampas ang input sa 500,000 karakter. Paikliin ang teksto at subukan muli.",
+    "domainTableHeading": "Detalye ng domain",
+    "colDomain": "Domain",
+    "colTotalLinks": "Kabuuang link",
+    "colUniqueUrls": "Natatanging URL"
+  }
+}

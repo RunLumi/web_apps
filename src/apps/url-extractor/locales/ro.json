@@ -1,0 +1,57 @@
+{
+  "name": "Extractor URL și domenii",
+  "title": "Extrage URL-uri și domenii din text, HTML sau Markdown",
+  "summary": "Extrage linkuri HTTP, HTTPS, FTP și www. din text, curăță semnele de punctuație și parametrii de urmărire și exportă ca text, Markdown sau CSV.",
+  "description": "Lipește text, loguri, HTML sau Markdown pentru a extrage linkuri și domenii, elimina duplicate și tag-uri UTM și exporta ca listă sau CSV.",
+  "keywords": "extrage url din text extractor domenii analiza linkuri elimina parametri utm url in csv markdown",
+  "steps": [
+    "Lipește text brut, loguri de server, fragment HTML sau document Markdown (până la 500.000 de caractere) în caseta de intrare.",
+    "Ajustează eliminarea duplicatelor, a prefixului www., a parametrilor UTM/de urmărire și ordinea de sortare.",
+    "Comută între modurile URL-uri, Domenii, Markdown și CSV, analizează tabelul de domenii și copiază sau descarcă rezultatul."
+  ],
+  "example": "Cu exemplul integrat de 4 linii și 5 apariții URL (inclusiv un link www.example.com, un duplicat între paranteze, punctuație finală, un URL Wikipedia echilibrat și parametri UTM), filtrul implicit extrage 4 URL-uri unice din 3 domenii (developer.mozilla.org, en.wikipedia.org, www.example.com). Eliminarea UTM unește cele două linkuri MDN în 3 URL-uri unice.",
+  "faqs": [
+    {
+      "q": "Cum tratează instrumentul punctuația finală și parantezele tip Wikipedia?",
+      "a": "Punctele, virgulele, punctul și virgula, două puncte, semnele de exclamare, întrebare și ghilimelele de la finalul unui URL sunt eliminate automat. Parantezele închise se scot doar dacă sunt neechilibrate, astfel încât https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) rămâne intact. Linkul se oprește și la semnele late precum 。 、 sau 」."
+    },
+    {
+      "q": "Ce parametri UTM și de urmărire sunt eliminați la curățare?",
+      "a": "Sunt eliminați toți parametrii care încep cu utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) și identificatorii comuni de clic precum fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid și igshid. Parametrii funcționali precum plan=pro sau page=2 rămân neatinși."
+    },
+    {
+      "q": "Sunt încărcate logurile sau URL-urile mele pe un server ori făcute clicabile?",
+      "a": "Nu. Textul este procesat în browserul tău, iar intrarea și ieșirea nu sunt trimise, salvate sau adăugate la adresa paginii. URL-urile extrase apar mereu ca text simplu, niciodată ca linkuri clicabile."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Text de intrare",
+    "clear": "Golește",
+    "loadSample": "Încarcă exemplu",
+    "placeholder": "Lipește text, loguri, Markdown sau HTML care conține URL-uri…",
+    "sortLabel": "Ordine de sortare",
+    "sortOriginal": "Ordinea inițială",
+    "sortAlpha": "Alfabetic (A → Z)",
+    "sortDomain": "Grupează după domeniu (A → Z)",
+    "dedupe": "Elimină URL-urile duplicate",
+    "stripWww": "Elimină prefixul www.",
+    "stripTracking": "Elimină parametrii UTM / urmărire",
+    "safetyNote": "URL-urile extrase sunt afișate strict ca text simplu (niciodată clicabile). Intrarea nu este trimisă, salvată sau pusă în adresă.",
+    "outputHeading": "Rezultat extras",
+    "outputModeLabel": "Format de ieșire",
+    "modeUrls": "URL-uri",
+    "modeDomains": "Domenii",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "găsite în total",
+    "statUniqueUrls": "URL-uri unice",
+    "statUniqueDomains": "domenii unice",
+    "emptyPrompt": "Lipește text cu URL-uri sau încarcă exemplul pentru a extrage linkuri și domenii.",
+    "noUrlsFound": "Nu s-au găsit URL-uri valide HTTP, HTTPS, FTP sau www. în text.",
+    "errorLimit": "Intrarea depășește limita de 500.000 de caractere. Scurtează textul și încearcă din nou.",
+    "domainTableHeading": "Distribuție pe domenii",
+    "colDomain": "Domeniu",
+    "colTotalLinks": "Total linkuri",
+    "colUniqueUrls": "URL-uri unice"
+  }
+}

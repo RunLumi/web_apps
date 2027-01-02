@@ -1,0 +1,57 @@
+{
+  "name": "URL ve Alan Adı Çıkarıcı",
+  "title": "Metin, HTML veya Markdown'dan URL ve Alan Adı Çıkarın",
+  "summary": "Yapıştırılan metinden HTTP, HTTPS, FTP ve www. bağlantılarını ayıklayın, noktalama işaretlerini ve izleme parametrelerini temizleyip metin, Markdown veya CSV olarak dışa aktarın.",
+  "description": "Metin, günlük, HTML veya Markdown yapıştırıp bağlantı ve alan adlarını çıkarın; yinelenenleri ve UTM etiketlerini silip CSV indirin.",
+  "keywords": "metinden url çıkar alan adı çıkarıcı bağlantı ayrıştırıcı utm temizleme url csv markdown",
+  "steps": [
+    "Ham metin, sunucu günlüğü, HTML parçası veya Markdown belgesini (en fazla 500.000 karakter) giriş kutusuna yapıştırın.",
+    "Bağlantıları temizlemek için yineleme silme, www. öneki kaldırma, UTM/izleme temizliği ve sıralama düzenini ayarlayın.",
+    "URL'ler, Alan Adları, Markdown ve CSV çıktıları arasında geçin, alan adı tablosunu inceleyin ve sonucu kopyalayın veya indirin."
+  ],
+  "example": "Yerleşik 4 satırlık örnekte 5 URL geçer (yalın www.example.com, parantez içi yineleme, son noktalama, dengeli Wikipedia URL'si ve UTM parametreleri). Varsayılan ayar 3 alan adından (developer.mozilla.org, en.wikipedia.org, www.example.com) 4 benzersiz URL çıkarır; UTM temizliği iki MDN bağlantısını 3 benzersiz URL'de birleştirir.",
+  "faqs": [
+    {
+      "q": "Araç sondaki noktalama işaretlerini ve Wikipedia parantezlerini nasıl işler?",
+      "a": "URL sonundaki nokta, virgül, noktalı virgül, iki nokta, ünlem, soru işareti ve tırnak işaretleri otomatik kırpılır. Kapanış parantezleri yalnızca dengesizse kaldırılır; bu yüzden https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) bozulmadan kalır. Bağlantılar 。 、 ve 」 gibi tam genişlikli işaretlerde de biter."
+    },
+    {
+      "q": "Temizleme açıldığında hangi UTM ve izleme parametreleri silinir?",
+      "a": "utm_ ile başlayan tüm parametreler (utm_source, utm_medium, utm_campaign, utm_term, utm_content) ile fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid ve igshid gibi yaygın reklam kimlikleri silinir. plan=pro veya page=2 gibi işlevsel parametreler korunur."
+    },
+    {
+      "q": "Yapıştırılan günlükler veya URL'ler yükleniyor mu ya da tıklanabilir oluyor mu?",
+      "a": "Hayır. Metin tarayıcınızda işlenir; girdi ve çıktı hiçbir zaman gönderilmez, kaydedilmez veya sayfa adresine eklenmez. Çıkarılan URL'ler yanlışlıkla tıklamayı önlemek için daima düz metin olarak gösterilir."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Giriş metni",
+    "clear": "Temizle",
+    "loadSample": "Örnek yükle",
+    "placeholder": "URL içeren ham metin, günlük, Markdown veya HTML yapıştırın…",
+    "sortLabel": "Sıralama düzeni",
+    "sortOriginal": "Orijinal görünüm sırası",
+    "sortAlpha": "Alfabetik (A → Z)",
+    "sortDomain": "Alan adına göre grupla (A → Z)",
+    "dedupe": "Yinelenen URL'leri kaldır",
+    "stripWww": "www. önekini kaldır",
+    "stripTracking": "UTM / izleme parametrelerini sil",
+    "safetyNote": "Çıkarılan URL'ler yalnızca düz metin olarak gösterilir (asla tıklanabilir değildir). Girdi gönderilmez, kaydedilmez veya adrese eklenmez.",
+    "outputHeading": "Çıkarılan sonuç",
+    "outputModeLabel": "Çıktı biçimi",
+    "modeUrls": "URL'ler",
+    "modeDomains": "Alan adları",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "toplam bulunan",
+    "statUniqueUrls": "benzersiz URL",
+    "statUniqueDomains": "benzersiz alan adı",
+    "emptyPrompt": "Bağlantıları ve alan adlarını çıkarmak için URL içeren metin yapıştırın veya örnek yükleyin.",
+    "noUrlsFound": "Giriş metninde geçerli HTTP, HTTPS, FTP veya www. URL'si bulunamadı.",
+    "errorLimit": "Girdi 500.000 karakter sınırını aşıyor. Metni kısaltıp tekrar deneyin.",
+    "domainTableHeading": "Alan adı dağılımı",
+    "colDomain": "Alan adı",
+    "colTotalLinks": "Toplam bağlantı",
+    "colUniqueUrls": "Benzersiz URL"
+  }
+}
