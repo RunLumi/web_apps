@@ -1,0 +1,56 @@
+{
+  "name": "JSON → Go és Rust struktúra",
+  "title": "JSON átalakítása Go struct és Rust Serde kódra",
+  "summary": "Hozzon létre idiomatikus Go vagy Rust Serde struktúrákat JSON-adatból okos mezőelnevezéssel és null-következtetéssel.",
+  "description": "Alakítsa a JSON-t Go structokra json címkékkel vagy Rust Serde structokra Option<T> és Vec<T> típusokkal. Kezeli a nullt és a Rust kulcsszavakat.",
+  "keywords": "json to go struct átalakító json to rust serde struct golang rust kódgeneráló omitempty option",
+  "steps": [
+    "Illesszen be egy legfeljebb 500 KB méretű JSON-adatot, vagy hagyja betöltve a beépített API felhasználói példát.",
+    "Váltson a Go struct és a Rust Serde fül között, adja meg a gyökérstruktúra nevét, és állítsa be az omitempty, inline beágyazás, any/interface{} vagy pub opciókat.",
+    "Tekintse át a kikövetkeztetett struktúrák statisztikáit, másolja a kódot, vagy töltse le .go vagy .rs fájlként."
+  ],
+  "example": "A {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} bemenet Account gyökérnévvel Go módban az Account (UserID int64, APIURL string, Type string, Posts []Post json omitempty címkékkel) és a Post (ID int64, Summary *string) struktúrát adja. Rust Serde módban pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) és pub struct Post (id: i64, summary: Option<String>) készül.",
+  "faqs": [
+    {
+      "q": "Hogyan kezeli a konvertáló a Go rövidítéseket és a Rust kulcsszavakat?",
+      "a": "A Go mezőnevek nagybetűssé teszik a szabványos rövidítéseket, például ID, URL, API, HTTP, JSON és UUID (api_url → APIURL, user_id → UserID). A Rust mezőnevek snake_case formát használnak, eltérő JSON-kulcsnál #[serde(rename = \"...\")] jelölést adnak, és a type, match, ref kulcsszavakat r#type, r#match, r#ref alakban menekítik. A String, Vec, Option, Self, Serialize vagy Deserialize nevekkel ütköző struktúrák szám utótagot kapnak."
+    },
+    {
+      "q": "Hogyan kezeli az eszköz a null értékeket és az eltérő tömbelemeket?",
+      "a": "Objektumtömb beolvasásakor minden kulcs egyetlen struktúrába kerül. A null értékű vagy valamely elemből hiányzó mezők Go-ban mutatóvá (*T, a slice és az any / interface{} változatlan marad), Rustban Option<T> típussá válnak. A kevert egész és tizedes számok float64 / f64 típusra bővülnek, az üres vagy összeférhetetlen tömbök pedig any / interface{} vagy serde_json::Value típusra esnek vissza."
+    },
+    {
+      "q": "Feltölti az eszköz a JSON-adataimat egy szerverre?",
+      "a": "Nem. A feldolgozás, a típuskövetkeztetés és a kódgenerálás a böngészőben fut. A beírt JSON-t az eszköz soha nem küldi el, nem menti és nem adja hozzá az oldal címéhez."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON bemenet",
+    "inputPlaceholder": "Illesszen be ide egy JSON objektumot vagy tömböt…",
+    "formatJson": "JSON formázása",
+    "loadSample": "Példa betöltése",
+    "clear": "Törlés",
+    "rootNameLabel": "Gyökérstruktúra neve",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Gyökérstruktúra neve",
+    "jsonInputAria": "JSON bemenet",
+    "targetLabel": "Kimeneti cél",
+    "targetGo": "Go struktúra",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Beállítások",
+    "omitEmptyToggle": "omitempty hozzáadása a json címkékhez (Go)",
+    "inlineToggle": "Beágyazott struktúrák inline módban (Go)",
+    "useAnyToggle": "any használata interface{} helyett (Go)",
+    "pubFieldsToggle": "pub láthatóság struktúrákhoz és mezőkhöz (Rust)",
+    "outputHeading": "Generált kód",
+    "emptyPrompt": "Illesszen be JSON-t vagy kattintson a Példa betöltése gombra struktúrák készítéséhez.",
+    "statStructs": "Struktúrák",
+    "statFields": "Mezők",
+    "statNullable": "Nullozható",
+    "statOptional": "Opcionális",
+    "errorTooLarge": "A JSON meghaladja az 500 KB-os korlátot. Rövidítse le az adatot, és próbálja újra.",
+    "errorMaxDepth": "A JSON beágyazási mélysége meghaladja a 32 szintet.",
+    "errorInvalidJson": "Érvénytelen JSON szintaxis.",
+    "errorLineColumn": "{line}. sor, {col}. oszlop"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "JSON til Go- og Rust-structs",
+  "title": "Konverter JSON til Go-struct og Rust Serde-struct",
+  "summary": "Generer idiomatiske Go-structs eller Rust Serde-structs fra JSON med smart feltnavngiving og automatisk null-håndtering.",
+  "description": "Gjør JSON om til Go-structs med json-tagger eller Rust Serde-structs med Option<T> og Vec<T>. Håndterer Go-akronymer, null og Rust-nøkkelord.",
+  "keywords": "json til go struct konverterer json til rust serde struct golang rust kodegenerering omitempty option",
+  "steps": [
+    "Lim inn en JSON-nyttelast (opptil 500 KB), eller behold det innebygde API-eksempelet.",
+    "Bytt mellom fanene Go-struct og Rust Serde, angi navnet på rot-structen og juster valg som omitempty, inline-nesting, any/interface{} eller pub-felt.",
+    "Se over statistikken for structene, kopier den genererte koden eller last den ned som en .go- eller .rs-fil."
+  ],
+  "example": "Inndata {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} med rotnavnet Account gir Go-structene Account (UserID int64, APIURL string, Type string, Posts []Post med json omitempty-tagger) og Post (ID int64, Summary *string). I Rust Serde-modus lages pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) og pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Hvordan håndteres Go-initialismer og reserverte nøkkelord i Rust?",
+      "a": "Go-feltnavn skriver vanlige initialismer som ID, URL, API, HTTP, JSON og UUID med store bokstaver (api_url blir APIURL og user_id blir UserID). Rust-feltnavn bruker snake_case, legger til #[serde(rename = \"...\")] når JSON-nøkkelen avviker og unnslipper nøkkelord som type, match og ref som r#type, r#match og r#ref. Structnavn i Rust som kolliderer med String, Vec, Option, Self, Serialize eller Deserialize får et tallsuffiks."
+    },
+    {
+      "q": "Hvordan håndterer verktøyet null-verdier og ulike array-elementer?",
+      "a": "Når en array med objekter leses, slås alle nøkler sammen til én struct. Felt som er null eller mangler i et element, blir pekere (*T) i Go (slices og any / interface{} forblir uendret) eller Option<T> i Rust. Blandede heltall og desimaltall utvides til float64 / f64, og tomme eller uforenlige arrayer faller tilbake på any / interface{} eller serde_json::Value."
+    },
+    {
+      "q": "Lastes JSON-dataene mine opp til en server?",
+      "a": "Nei. Parsing, typeslutning og kodegenerering kjører i nettleseren din. JSON-dataene du legger inn, blir aldri sendt, lagret eller lagt til i nettadressen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON-inndata",
+    "inputPlaceholder": "Lim inn et JSON-objekt eller en array her…",
+    "formatJson": "Formater JSON",
+    "loadSample": "Last eksempel",
+    "clear": "Tøm",
+    "rootNameLabel": "Navn på rot-struct",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Navn på rot-struct",
+    "jsonInputAria": "JSON-inndata",
+    "targetLabel": "Målformat",
+    "targetGo": "Go-struct",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Alternativer",
+    "omitEmptyToggle": "Legg til omitempty i json-tagger (Go)",
+    "inlineToggle": "Bygg inn nestede structs (Go)",
+    "useAnyToggle": "Bruk any i stedet for interface{} (Go)",
+    "pubFieldsToggle": "Legg til pub-synlighet på structs og felt (Rust)",
+    "outputHeading": "Generert kode",
+    "emptyPrompt": "Lim inn JSON eller klikk på Last eksempel for å generere structs.",
+    "statStructs": "Structer",
+    "statFields": "Felt",
+    "statNullable": "Nullbare",
+    "statOptional": "Valgfrie",
+    "errorTooLarge": "JSON-dataene overskrider grensen på 500 KB. Forkort nyttelasten og prøv igjen.",
+    "errorMaxDepth": "JSON-nestingen overskrider maksdybden på 32 nivåer.",
+    "errorInvalidJson": "Ugyldig JSON-syntaks.",
+    "errorLineColumn": "Linje {line}, kolonne {col}"
+  }
+}

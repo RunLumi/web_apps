@@ -1,0 +1,56 @@
+{
+  "name": "JSON a estructures Go i Rust",
+  "title": "Converteix JSON a Go struct i Rust Serde struct",
+  "summary": "Genera estructures idiomàtiques de Go o Rust Serde a partir de JSON amb noms de camp intel·ligents i detecció de valors null.",
+  "description": "Passa JSON a estructures Go amb etiquetes json o a Rust Serde amb Option<T> i Vec<T>. Gestiona sigles de Go, null i paraules clau de Rust.",
+  "keywords": "json a go struct convertidor json a rust serde struct golang rust generador codi omitempty option",
+  "steps": [
+    "Enganxa una càrrega JSON (fins a 500 KB) o mantén carregat l'exemple integrat d'usuari d'API.",
+    "Canvia entre les pestanyes Go struct i Rust Serde, defineix el nom de l'estructura arrel i ajusta opcions com omitempty, imbricació inline, any/interface{} o camps pub.",
+    "Revisa les estadístiques de les estructures inferides, copia el codi generat o baixa'l com a fitxer .go o .rs."
+  ],
+  "example": "L'entrada {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} amb el nom arrel Account genera a Go les estructures Account (UserID int64, APIURL string, Type string, Posts []Post amb etiquetes json omitempty) i Post (ID int64, Summary *string). En mode Rust Serde genera pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) i pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Com es gestionen les sigles de Go i les paraules reservades de Rust?",
+      "a": "Els noms de camp de Go posen en majúscules sigles habituals com ID, URL, API, HTTP, JSON i UUID (api_url esdevé APIURL i user_id esdevé UserID). Els camps de Rust fan servir snake_case, afegeixen #[serde(rename = \"...\")] quan la clau JSON difereix i escapen paraules clau com type, match i ref com a r#type, r#match i r#ref. Els noms que xoquen amb String, Vec, Option, Self, Serialize o Deserialize reben un sufix numèric."
+    },
+    {
+      "q": "Com tracta el convertidor els valors null i les matrius desiguals?",
+      "a": "Quan recorre una matriu d'objectes, fusiona totes les claus en una única estructura. Els camps que són null o falten en algun element passen a punters (*T) en Go (slices i any / interface{} es mantenen intactes) o a Option<T> en Rust. Els enters i decimals barrejats s'amplien a float64 / f64, i les matrius buides o incompatibles usen any / interface{} o serde_json::Value."
+    },
+    {
+      "q": "Aquesta eina puja el meu JSON a algun servidor?",
+      "a": "No. L'anàlisi, la inferència de tipus i la generació de codi s'executen al navegador. El JSON que introdueixes no s'envia, no es desa ni s'afegeix a l'adreça de la pàgina."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Entrada JSON",
+    "inputPlaceholder": "Enganxa aquí un objecte o una matriu JSON…",
+    "formatJson": "Formata JSON",
+    "loadSample": "Carrega mostra",
+    "clear": "Neteja",
+    "rootNameLabel": "Nom de l'estructura arrel",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Nom de l'estructura arrel",
+    "jsonInputAria": "Entrada JSON",
+    "targetLabel": "Destí de sortida",
+    "targetGo": "Estructura Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Opcions",
+    "omitEmptyToggle": "Afegeix omitempty a les etiquetes json (Go)",
+    "inlineToggle": "Imbrica les estructures en línia (Go)",
+    "useAnyToggle": "Usa any en lloc d'interface{} (Go)",
+    "pubFieldsToggle": "Afegeix visibilitat pub a estructures i camps (Rust)",
+    "outputHeading": "Codi generat",
+    "emptyPrompt": "Enganxa JSON o fes clic a Carrega mostra per generar estructures.",
+    "statStructs": "Estructures",
+    "statFields": "Camps",
+    "statNullable": "Admeten null",
+    "statOptional": "Opcionals",
+    "errorTooLarge": "El JSON supera el límit de 500 KB. Retalla les dades i torna-ho a provar.",
+    "errorMaxDepth": "La profunditat d'imbricació JSON supera el màxim de 32 nivells.",
+    "errorInvalidJson": "Sintaxi JSON no vàlida.",
+    "errorLineColumn": "Línia {line}, columna {col}"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "ממיר JSON למבני Go ו-Rust",
+  "title": "המרת JSON ל-Go struct ול-Rust Serde struct",
+  "summary": "צרו מבני Go או Rust Serde תקניים מתוך JSON עם שמות שדות חכמים וזיהוי אוטומטי של ערכי null.",
+  "description": "המירו JSON למבני Go עם תגיות json או למבני Rust Serde עם Option<T> ו-Vec<T>. מטפל בראשי תיבות של Go, ב-null ובמילות מפתח של Rust.",
+  "keywords": "ממיר json ל go struct המרת json ל rust serde struct golang rust יצירת קוד omitempty option",
+  "steps": [
+    "הדביקו קובץ JSON (עד ‎500 KB‎) או השאירו את הדוגמה המובנית של משתמש API.",
+    "עברו בין הלשוניות ‎Go struct‎ ו-‎Rust Serde‎, קבעו את שם המבנה הראשי וכוונו אפשרויות כמו ‎omitempty‎, קינון מוטבע, ‎any/interface{}‎ או שדות ‎pub‎.",
+    "עברו על סטטיסטיקת המבנים, העתיקו את הקוד שנוצר או הורידו אותו כקובץ ‎.go‎ או ‎.rs‎."
+  ],
+  "example": "הקלט ‎{\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]}‎ עם השם הראשי ‎Account‎ יוצר ב-Go את המבנים ‎Account‎ (‎UserID int64, APIURL string, Type string, Posts []Post‎ עם תגיות ‎json omitempty‎) ו-‎Post‎ (‎ID int64, Summary *string‎). במצב ‎Rust Serde‎ נוצרים ‎pub struct Account‎ (‎user_id: i64, api_url: String, r#type: String, posts: Vec<Post>‎) ו-‎pub struct Post‎ (‎id: i64, summary: Option<String>‎).",
+  "faqs": [
+    {
+      "q": "כיצד מטופלים ראשי תיבות ב-Go ומילות מפתח שמורות ב-Rust?",
+      "a": "שמות שדות ב-Go ממירים ראשי תיבות נפוצים כמו ‎ID, URL, API, HTTP, JSON, UUID‎ לאותיות גדולות (‎api_url‎ הופך ל-‎APIURL‎ ו-‎user_id‎ ל-‎UserID‎). שדות ב-Rust משתמשים ב-‎snake_case‎, מוסיפים ‎#[serde(rename = \"...\")]‎ כאשר מפתח ה-JSON שונה, ועוטפים מילות מפתח כמו ‎type, match, ref‎ כ-‎r#type, r#match, r#ref‎. שמות המתנגשים עם ‎String, Vec, Option, Self, Serialize, Deserialize‎ מקבלים סיומת מספרית."
+    },
+    {
+      "q": "כיצד הכלי מטפל בערכי null ובפריטי מערך לא אחידים?",
+      "a": "בסריקת מערך אובייקטים כל המפתחות מאוחדים למבנה אחד. שדות שהם ‎null‎ או חסרים באחד האיברים הופכים למצביעים (‎*T‎) ב-Go (למעט ‎slice‎ ו-‎any / interface{}‎) או ל-‎Option<T>‎ ב-Rust. שילוב של מספרים שלמים ועשרוניים מורחב ל-‎float64 / f64‎, ומערכים ריקים או לא תואמים נופלים חזרה ל-‎any / interface{}‎ או ‎serde_json::Value‎."
+    },
+    {
+      "q": "האם הכלי מעלה את נתוני ה-JSON שלי לשרת?",
+      "a": "לא. הניתוח, הסקת הטיפוסים ויצירת הקוד רצים בדפדפן שלכם. ה-JSON שהזנתם אינו נשלח, אינו נשמר ואינו מתווסף לכתובת הדף."
+    }
+  ],
+  "ui": {
+    "inputHeading": "קלט JSON",
+    "inputPlaceholder": "הדביקו כאן אובייקט או מערך JSON…",
+    "formatJson": "עצב JSON",
+    "loadSample": "טען דוגמה",
+    "clear": "נקה",
+    "rootNameLabel": "שם המבנה הראשי",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "שם המבנה הראשי",
+    "jsonInputAria": "קלט JSON",
+    "targetLabel": "יעד פלט",
+    "targetGo": "מבנה Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "אפשרויות",
+    "omitEmptyToggle": "הוסף omitempty לתגיות json ‏(Go)",
+    "inlineToggle": "הטמע מבנים מקוננים ‏(Go)",
+    "useAnyToggle": "השתמש ב-any במקום interface{} ‏(Go)",
+    "pubFieldsToggle": "הוסף נראות pub למבנים ולשדות ‏(Rust)",
+    "outputHeading": "קוד שנוצר",
+    "emptyPrompt": "הדביקו JSON או לחצו על טען דוגמה ליצירת מבנים.",
+    "statStructs": "מבנים",
+    "statFields": "שדות",
+    "statNullable": "תומכי null",
+    "statOptional": "אופציונליים",
+    "errorTooLarge": "ה-JSON חורג ממגבלת ‎500 KB‎. קצרו את הקלט ונסו שוב.",
+    "errorMaxDepth": "עומק הקינון של ה-JSON חורג מהמגבלה של 32 רמות.",
+    "errorInvalidJson": "תחביר JSON לא תקין.",
+    "errorLineColumn": "שורה {line}, עמודה {col}"
+  }
+}

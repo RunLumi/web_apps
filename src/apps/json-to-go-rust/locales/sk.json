@@ -1,0 +1,56 @@
+{
+  "name": "JSON na Go a Rust štruktúry",
+  "title": "Prevod JSON na Go struct a Rust Serde struct",
+  "summary": "Generujte idiomatické štruktúry Go alebo Rust Serde z JSON dát s inteligentným pomenovaním polí a odhadom hodnôt null.",
+  "description": "Premeňte JSON na štruktúry Go s json tagmi alebo Rust Serde štruktúry s Option<T> a Vec<T>. Zvláda skratky Go, null aj kľúčové slová Rust.",
+  "keywords": "json na go struct prevodník json na rust serde struct golang rust generovanie kódu omitempty option",
+  "steps": [
+    "Vložte JSON obsah (do 500 KB) alebo ponechajte načítanú ukážku používateľa API.",
+    "Prepínajte medzi kartami Go struct a Rust Serde, zadajte názov koreňovej štruktúry a upravte možnosti ako omitempty, inline vnorenie, any/interface{} či pub polia.",
+    "Skontrolujte štatistiky vytvorených štruktúr, skopírujte kód alebo ho stiahnite ako súbor .go či .rs."
+  ],
+  "example": "Vstup {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} s koreňovým názvom Account vytvorí Go štruktúry Account (UserID int64, APIURL string, Type string, Posts []Post s tagmi json omitempty) a Post (ID int64, Summary *string). V režime Rust Serde vznikne pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) a pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Ako sa spracúvajú skratky Go a vyhradené slová jazyka Rust?",
+      "a": "Názvy polí Go píšu bežné skratky ako ID, URL, API, HTTP, JSON a UUID veľkými písmenami (api_url → APIURL, user_id → UserID). Polia Rust používajú snake_case, pridávajú #[serde(rename = \"...\")] vždy pri odlišnom JSON kľúči a menia kľúčové slová type, match a ref na r#type, r#match a r#ref. Kolízie názvov so String, Vec, Option, Self, Serialize alebo Deserialize dostanú číselnú príponu."
+    },
+    {
+      "q": "Ako prevodník rieši hodnoty null a nezhodné položky polí?",
+      "a": "Pri analýze poľa objektov spojí všetky kľúče do jednej štruktúry. Polia s hodnotou null alebo chýbajúce v ktoromkoľvek prvku sa zmenia na ukazovatele (*T) v Go (slice a any / interface{} ostávajú nezmenené) alebo na Option<T> v Ruste. Zmiešané celé a desatinné čísla sa rozšíria na float64 / f64 a prázdne či nekompatibilné polia použijú any / interface{} alebo serde_json::Value."
+    },
+    {
+      "q": "Odosiela tento nástroj môj JSON na server?",
+      "a": "Nie. Analýza, odvodenie typov aj generovanie kódu prebiehajú vo vašom prehliadači. Zadaný JSON sa nikam neodosiela, neukladá ani nepridáva do adresy stránky."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vstupný JSON",
+    "inputPlaceholder": "Sem vložte objekt alebo pole JSON…",
+    "formatJson": "Formátovať JSON",
+    "loadSample": "Načítať ukážku",
+    "clear": "Vymazať",
+    "rootNameLabel": "Názov koreňovej štruktúry",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Názov koreňovej štruktúry",
+    "jsonInputAria": "Vstupný JSON",
+    "targetLabel": "Cieľový formát",
+    "targetGo": "Štruktúra Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Možnosti",
+    "omitEmptyToggle": "Pridať omitempty do json tagov (Go)",
+    "inlineToggle": "Vložiť vnorené štruktúry inline (Go)",
+    "useAnyToggle": "Použiť any namiesto interface{} (Go)",
+    "pubFieldsToggle": "Pridať viditeľnosť pub štruktúram a poliam (Rust)",
+    "outputHeading": "Vygenerovaný kód",
+    "emptyPrompt": "Vložte JSON alebo kliknite na Načítať ukážku na vygenerovanie štruktúr.",
+    "statStructs": "Štruktúry",
+    "statFields": "Polia",
+    "statNullable": "Povoľujúce null",
+    "statOptional": "Voliteľné",
+    "errorTooLarge": "JSON prekračuje limit 500 KB. Skráťte dáta a skúste to znova.",
+    "errorMaxDepth": "Vnorenie JSON presahuje maximálnu hĺbku 32 úrovní.",
+    "errorInvalidJson": "Neplatná syntax JSON.",
+    "errorLineColumn": "Riadok {line}, stĺpec {col}"
+  }
+}

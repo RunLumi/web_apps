@@ -1,0 +1,56 @@
+{
+  "name": "JSON Go- ja Rust-rakenteiksi",
+  "title": "Muunna JSON Go-struct- ja Rust Serde -koodiksi",
+  "summary": "Luo idiomaattisia Go- ja Rust Serde -tietueita JSON-datasta älykkäällä kenttien nimeämisellä ja null-arvojen päättelyllä.",
+  "description": "Muunna JSON Go-structeiksi json-tageilla tai Rust Serde -structeiksi Option<T>- ja Vec<T>-tyypeillä. Tukee lyhenteitä, null-arvoja ja avainsanoja.",
+  "keywords": "json go struct muunnin json rust serde struct golang rust koodigenerointi omitempty option",
+  "steps": [
+    "Liitä JSON-tietue (enintään 500 kt) tai käytä valmiiksi ladattua API-käyttäjäesimerkkiä.",
+    "Vaihda Go-struct- ja Rust Serde -välilehtien välillä, aseta juurirakenteen nimi ja säädä valintoja kuten omitempty, sisäinen sijoittelu, any/interface{} tai pub-kentät.",
+    "Tarkista johdettujen rakenteiden tilastot, kopioi koodi tai lataa se .go- tai .rs-tiedostona."
+  ],
+  "example": "Syöte {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} juurinimellä Account tuottaa Go-rakenteet Account (UserID int64, APIURL string, Type string, Posts []Post json omitempty -tageilla) ja Post (ID int64, Summary *string). Rust Serde -tilassa syntyvät pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) ja pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Miten Go-lyhenteet ja Rustin varatut avainsanat käsitellään?",
+      "a": "Go-kenttänimissä vakiolyhenteet kuten ID, URL, API, HTTP, JSON ja UUID kirjoitetaan suuraakkosin (api_url → APIURL, user_id → UserID). Rust-kentät käyttävät snake_case-muotoa, lisäävät #[serde(rename = \"...\")] aina kun JSON-avain eroaa ja suojaavat avainsanat kuten type, match ja ref muotoon r#type, r#match ja r#ref. Ristiriitaiset nimet kuten String, Vec, Option, Self, Serialize tai Deserialize saavat numeropäätteen."
+    },
+    {
+      "q": "Miten muunnin käsittelee null-arvoja ja eriäviä taulukon alkioita?",
+      "a": "Oliotaulukon kaikki avaimet yhdistetään yhteen rakenteeseen. Kentät, jotka ovat null tai puuttuvat jostakin alkiosta, muuttuvat Go-kielessä osoittimiksi (*T, kun taas viipaleet ja any / interface{} pysyvät ennallaan) ja Rustissa Option<T>-tyypiksi. Sekoitetut kokonais- ja liukuluvut levennetään tyyppiin float64 / f64, ja tyhjät tai yhteensopimattomat taulukot käyttävät tyyppiä any / interface{} tai serde_json::Value."
+    },
+    {
+      "q": "Ladataanko JSON-datani palvelimelle?",
+      "a": "Ei. Jäsennys, tyyppipäättely ja koodin generointi tapahtuvat selaimessasi. Syöttämääsi JSON-dataa ei koskaan lähetetä, tallenneta eikä lisätä sivun osoitteeseen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON-syöte",
+    "inputPlaceholder": "Liitä JSON-objekti tai -taulukko tähän…",
+    "formatJson": "Muotoile JSON",
+    "loadSample": "Lataa esimerkki",
+    "clear": "Tyhjennä",
+    "rootNameLabel": "Juurirakenteen nimi",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Juurirakenteen nimi",
+    "jsonInputAria": "JSON-syöte",
+    "targetLabel": "Kohdemuoto",
+    "targetGo": "Go-struct",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Asetukset",
+    "omitEmptyToggle": "Lisää omitempty json-tageihin (Go)",
+    "inlineToggle": "Upota sisäkkäiset rakenteet (Go)",
+    "useAnyToggle": "Käytä any-tyyppiä interface{}:n sijaan (Go)",
+    "pubFieldsToggle": "Lisää pub-näkyvyys rakenteisiin ja kenttiin (Rust)",
+    "outputHeading": "Luotu koodi",
+    "emptyPrompt": "Liitä JSON tai napsauta Lataa esimerkki luodaksesi rakenteet.",
+    "statStructs": "Rakenteet",
+    "statFields": "Kentät",
+    "statNullable": "Null-sallitut",
+    "statOptional": "Valinnaiset",
+    "errorTooLarge": "JSON ylittää 500 kt rajan. Lyhennä syötettä ja yritä uudelleen.",
+    "errorMaxDepth": "JSON-sisäkkäisyys ylittää 32 tason enimmäissyvyyden.",
+    "errorInvalidJson": "Virheellinen JSON-syntaksi.",
+    "errorLineColumn": "Rivi {line}, sarake {col}"
+  }
+}
