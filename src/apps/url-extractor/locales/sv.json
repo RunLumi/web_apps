@@ -1,0 +1,57 @@
+{
+  "name": "URL- & domänextraherare",
+  "title": "Extrahera URL:er och domäner ur text, HTML eller Markdown",
+  "summary": "Plocka fram HTTP-, HTTPS-, FTP- och www.-länkar ur inklistrad text, rensa skiljetecken, ta bort spårningsparametrar och exportera som text, Markdown eller CSV.",
+  "description": "Klistra in text, loggar, HTML eller Markdown för att hämta länkar och domäner, ta bort dubbletter och UTM-taggar och spara som lista eller CSV.",
+  "keywords": "extrahera url ur text domänextraherare länkparser ta bort utm parametrar url till csv markdown länkar",
+  "steps": [
+    "Klistra in råtext, serverloggar, HTML-kod eller Markdown (upp till 500 000 tecken) i inmatningsrutan.",
+    "Justera dubblettborttagning, borttagning av www., rensning av UTM-/spårningsparametrar och sorteringsordning för att städa länkarna.",
+    "Växla mellan utdatalägena URL:er, Domäner, Markdown och CSV, granska domäntabellen och kopiera eller ladda ner resultatet."
+  ],
+  "example": "Med det inbyggda 4-radersexemplet med 5 URL-förekomster (inklusive en bar www.example.com-länk, en dubblett inom parentes, avslutande skiljetecken, en balanserad Wikipedia-URL och UTM-parametrar) plockar standardläget fram 4 unika URL:er över 3 domäner (developer.mozilla.org, en.wikipedia.org, www.example.com). Aktiveras ”Ta bort UTM- / spårningsparametrar” slås de två MDN-länkarna ihop till 3 unika URL:er.",
+  "faqs": [
+    {
+      "q": "Hur hanterar verktyget avslutande skiljetecken och Wikipedia-parenteser?",
+      "a": "Meningsavslutande tecken som punkter, kommatecken, semikolon, kolon, utropstecken, frågetecken och citattecken i slutet av en URL tas bort automatiskt. Avslutande parenteser och klamrar tas bara bort när de är obalanserade, så länkar som https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) förblir intakta även i Markdown eller parenteser. Länkar bryts även vid breda skiljetecken som 。 、 och 」."
+    },
+    {
+      "q": "Vilka UTM- och spårningsparametrar tas bort när rensning är aktiverad?",
+      "a": "Verktyget tar bort alla parametrar som börjar med utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) samt vanliga klick-ID:n som fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid och igshid. Funktionella parametrar som plan=pro eller page=2 behålls."
+    },
+    {
+      "q": "Laddas mina inklistrade loggar eller URL:er upp, eller görs de klickbara?",
+      "a": "Nej. Texten bearbetas i webbläsaren och varken indata eller utdata skickas, sparas eller läggs i sidans adress. Extraherade URL:er visas alltid som ren oformaterad text (aldrig klickbara) för att undvika oavsiktliga klick på misstänkta länkar."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Indatatext",
+    "clear": "Rensa",
+    "loadSample": "Ladda exempel",
+    "placeholder": "Klistra in råtext, loggar, Markdown eller HTML med URL:er…",
+    "sortLabel": "Sorteringsordning",
+    "sortOriginal": "Ursprunglig ordning",
+    "sortAlpha": "Alfabetisk (A → Ö)",
+    "sortDomain": "Gruppera efter domän (A → Ö)",
+    "dedupe": "Ta bort dubblett-URL:er",
+    "stripWww": "Ta bort prefixet www.",
+    "stripTracking": "Ta bort UTM- / spårningsparametrar",
+    "safetyNote": "Extraherade URL:er visas strikt som ren text (aldrig klickbara). Indata skickas, sparas eller läggs aldrig i sidans adress.",
+    "outputHeading": "Extraherat resultat",
+    "outputModeLabel": "Utdataformat",
+    "modeUrls": "URL:er",
+    "modeDomains": "Domäner",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "funna totalt",
+    "statUniqueUrls": "unika URL:er",
+    "statUniqueDomains": "unika domäner",
+    "emptyPrompt": "Klistra in text med URL:er eller ladda exemplet för att extrahera länkar och domäner.",
+    "noUrlsFound": "Inga giltiga HTTP-, HTTPS-, FTP- eller www.-URL:er hittades i indatatexten.",
+    "errorLimit": "Indata överskrider gränsen på 500 000 tecken. Korta ner texten och försök igen.",
+    "domainTableHeading": "Domänfördelning",
+    "colDomain": "Domän",
+    "colTotalLinks": "Totalt länkar",
+    "colUniqueUrls": "Unika URL:er"
+  }
+}

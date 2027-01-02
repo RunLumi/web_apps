@@ -1,0 +1,57 @@
+{
+  "name": "URL- og domeneuttrekker",
+  "title": "Hent URL-er og domener fra tekst, HTML eller Markdown",
+  "summary": "Trekk ut HTTP-, HTTPS-, FTP- og www.-lenker fra innlimt tekst, fjern skilletegn og sporingsparametere, og eksporter som ren tekst, Markdown eller CSV.",
+  "description": "Lim inn tekst, logger, HTML eller Markdown for å hente ut lenker og domener, fjerne duplikater og UTM-tagger og laste ned som liste, Markdown eller CSV.",
+  "keywords": "hent ut url fra tekst domeneuttrekker lenkeparser fjern utm parametere url til csv markdown lenker",
+  "steps": [
+    "Lim inn råtekst, serverlogger, HTML-kode eller Markdown (opptil 500 000 tegn) i inndatafeltet.",
+    "Juster fjerning av duplikater, www.-prefiks, UTM-/sporingsparametere og sorteringsrekkefølge for å rydde opp lenkene.",
+    "Bytt mellom utdatamodusene URL-er, Domener, Markdown og CSV, se over domenetabellen og kopier eller last ned resultatet."
+  ],
+  "example": "Med det innebygde eksempelet på 4 linjer og 5 URL-forekomster (inkludert en ren www.example.com-lenke, et duplikat i parentes, avsluttende skilletegn, en balansert Wikipedia-URL og UTM-parametere) hentes det som standard ut 4 unike URL-er på 3 domener (developer.mozilla.org, en.wikipedia.org, www.example.com). Aktivering av «Fjern UTM- / sporingsparametere» slår de to MDN-lenkene sammen til 3 unike URL-er.",
+  "faqs": [
+    {
+      "q": "Hvordan håndterer verktøyet avsluttende skilletegn og Wikipedia-parenteser?",
+      "a": "Tegnsetting som punktum, komma, semikolon, kolon, utropstegn, spørsmålstegn og anførselstegn på slutten av en URL fjernes automatisk. Avsluttende parenteser og klammeparenteser fjernes bare når de er ubalanserte, slik at lenker som https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) forblir hele. Lenken stoppes også ved helbredde tegn som 。 、 og 」."
+    },
+    {
+      "q": "Hvilke UTM- og sporingsparametere fjernes når rensing er slått på?",
+      "a": "Verktøyet fjerner alle parametere som starter med utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) sammen med vanlige annonse-ID-er som fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid og igshid. Funksjonelle parametere som plan=pro eller page=2 beholdes."
+    },
+    {
+      "q": "Blir loggene eller URL-ene mine lastet opp eller gjort klikkbare?",
+      "a": "Nei. Teksten behandles i nettleseren din, og verken inndata eller utdata sendes, lagres eller legges i sidens adresse. Uttrekte URL-er vises alltid som ren tekst, aldri som klikkbare lenker, for å hindre utilsiktede klikk."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Inndatatekst",
+    "clear": "Tøm",
+    "loadSample": "Last eksempel",
+    "placeholder": "Lim inn råtekst, logger, Markdown eller HTML med URL-er…",
+    "sortLabel": "Sorteringsrekkefølge",
+    "sortOriginal": "Opprinnelig rekkefølge",
+    "sortAlpha": "Alfabetisk (A → Å)",
+    "sortDomain": "Grupper etter domene (A → Å)",
+    "dedupe": "Fjern duplikat-URL-er",
+    "stripWww": "Fjern www.-prefiks",
+    "stripTracking": "Fjern UTM- / sporingsparametere",
+    "safetyNote": "Uttrekte URL-er vises strengt som ren tekst (aldri klikkbare). Inndata sendes, lagres eller legges aldri i sidens adresse.",
+    "outputHeading": "Uttrekt resultat",
+    "outputModeLabel": "Utdataformat",
+    "modeUrls": "URL-er",
+    "modeDomains": "Domener",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "funnet totalt",
+    "statUniqueUrls": "unike URL-er",
+    "statUniqueDomains": "unike domener",
+    "emptyPrompt": "Lim inn tekst med URL-er eller last eksempelet for å hente ut lenker og domener.",
+    "noUrlsFound": "Ingen gyldige HTTP-, HTTPS-, FTP- eller www.-URL-er ble funnet i teksten.",
+    "errorLimit": "Inndataene overstiger grensen på 500 000 tegn. Forkort teksten og prøv igjen.",
+    "domainTableHeading": "Domenefordeling",
+    "colDomain": "Domene",
+    "colTotalLinks": "Totalt lenker",
+    "colUniqueUrls": "Unike URL-er"
+  }
+}

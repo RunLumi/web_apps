@@ -1,0 +1,57 @@
+{
+  "name": "URL- ja verkkotunnuspoimija",
+  "title": "Poimi URL-osoitteet ja verkkotunnukset tekstistä",
+  "summary": "Erota HTTP-, HTTPS-, FTP- ja www.-linkit liitetystä tekstistä, siivoa välimerkit ja seurantaparametrit sekä vie tekstinä, Markdownina tai CSV:nä.",
+  "description": "Liitä tekstiä, lokeja, HTML:ää tai Markdownia: poimi linkit ja verkkotunnukset, poista kaksoiskappaleet ja UTM-tunnisteet sekä vie CSV:nä.",
+  "keywords": "poimi url tekstistä verkkotunnuspoimija linkkien erotus utm poisto url csv markdown linkit",
+  "steps": [
+    "Liitä raakatekstiä, palvelinlokeja, HTML-koodia tai Markdown-dokumentti (enintään 500 000 merkkiä) syöttökenttään.",
+    "Säädä kaksoiskappaleiden poistoa, www.-etuliitteen riisumista, UTM-/seurantaparametrien poistoa ja lajittelujärjestystä.",
+    "Vaihda tulostemuodoksi URL-osoitteet, Verkkotunnukset, Markdown tai CSV, tarkista taulukko ja kopioi tai lataa tulos."
+  ],
+  "example": "Sisäänrakennettu 4 rivin näyte sisältää 5 URL-esiintymää (mukaan lukien pelkän www.example.com-linkin, kaksoiskappaleen suluissa, lopetusvälimerkkejä, tasapainotetun Wikipedia-URL:n ja UTM-parametreja). Oletuspoiminta tuottaa 4 yksilöllistä URL:ää 3 verkkotunnuksesta (developer.mozilla.org, en.wikipedia.org, www.example.com), ja UTM-poiston käyttö yhdistää MDN-linkit 3 yksilölliseksi osoitteeksi.",
+  "faqs": [
+    {
+      "q": "Miten työkalu käsittelee lopetusvälimerkkejä ja Wikipedia-sulkuja?",
+      "a": "Lauseen lopussa olevat pisteet, pilkut, puolipisteet, kaksoispisteet, huuto- ja kysymysmerkit sekä lainausmerkit poistetaan automaattisesti. Sulkevat kaari- ja hakasulut poistetaan vain parittomina, joten https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) säilyy ehjänä. Linkki katkeaa myös japanin ja kiinan täysleveisiin merkkeihin kuten 。 、 ja 」."
+    },
+    {
+      "q": "Mitkä UTM- ja seurantaparametrit poistetaan siivouksen ollessa päällä?",
+      "a": "Siivooja poistaa kaikki utm_-alkuiset parametrit (utm_source, utm_medium, utm_campaign, utm_term, utm_content) sekä yleiset mainostunnisteet kuten fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid ja igshid. Toiminnalliset parametrit kuten plan=pro tai page=2 säilytetään."
+    },
+    {
+      "q": "Lähetetäänkö lokit tai poimitut URL-osoitteet palvelimelle tai tehdäänkö niistä klikattavia?",
+      "a": "Ei. Teksti käsitellään selaimessasi, eikä syötettä tai tulosta lähetetä, tallenneta tai lisätä sivun osoitteeseen. Poimitut URL:t näytetään aina pelkkänä tekstinä, ei klikattavina linkkeinä."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Syöteteksti",
+    "clear": "Tyhjennä",
+    "loadSample": "Lataa näyte",
+    "placeholder": "Liitä URL-osoitteita sisältävää tekstiä, lokeja, Markdownia tai HTML:ää…",
+    "sortLabel": "Lajittelujärjestys",
+    "sortOriginal": "Alkuperäinen järjestys",
+    "sortAlpha": "Aakkosjärjestys (A → Ö)",
+    "sortDomain": "Ryhmittele verkkotunnuksittain (A → Ö)",
+    "dedupe": "Poista kaksoiskappale-URL:t",
+    "stripWww": "Poista www.-etuliite",
+    "stripTracking": "Poista UTM- ja seurantaparametrit",
+    "safetyNote": "Poimitut URL-osoitteet näytetään pelkkänä tekstinä (ei koskaan klikattavina). Syötettä ei lähetetä, tallenneta eikä lisätä osoitteeseen.",
+    "outputHeading": "Poimittu tulos",
+    "outputModeLabel": "Tulostemuoto",
+    "modeUrls": "URL-osoitteet",
+    "modeDomains": "Verkkotunnukset",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "löytyi yhteensä",
+    "statUniqueUrls": "yksilöllistä URL:ää",
+    "statUniqueDomains": "yksilöllistä verkkotunnusta",
+    "emptyPrompt": "Liitä URL-osoitteita sisältävää tekstiä tai lataa näyte linkkien poimimiseksi.",
+    "noUrlsFound": "Syötteestä ei löytynyt kelvollisia HTTP-, HTTPS-, FTP- tai www.-osoitteita.",
+    "errorLimit": "Syöte ylittää 500 000 merkin rajan. Lyhennä tekstiä ja yritä uudelleen.",
+    "domainTableHeading": "Verkkotunnusjakauma",
+    "colDomain": "Verkkotunnus",
+    "colTotalLinks": "Linkkejä yhteensä",
+    "colUniqueUrls": "Yksilölliset URL:t"
+  }
+}

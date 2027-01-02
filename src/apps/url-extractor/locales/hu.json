@@ -1,0 +1,57 @@
+{
+  "name": "URL- és domainkinyerő",
+  "title": "URL-ek és domainek kinyerése szövegből vagy HTML-ből",
+  "summary": "Gyűjtse ki a HTTP-, HTTPS-, FTP- és www.-linkeket a beillesztett szövegből, vágja le az írásjeleket és követési paramétereket, majd exportáljon szövegként, Markdownként vagy CSV-ként.",
+  "description": "Illesszen be szöveget, naplót, HTML-t vagy Markdownt linkek és domainek kinyeréséhez, duplikátumok és UTM-címkék törléséhez, Markdown vagy CSV exporttal.",
+  "keywords": "url kinyerése szövegből domain kinyerő link elemző utm paraméterek eltávolítása url csv markdown",
+  "steps": [
+    "Illesszen be bármilyen szöveget, szervernaplót, HTML-kódot vagy Markdown dokumentumot (legfeljebb 500 000 karakter) a beviteli mezőbe.",
+    "Állítsa be a duplikátumok, a www. előtag és az UTM-/követési paraméterek eltávolítását, valamint a rendezési sorrendet.",
+    "Váltson az URL-ek, Domainek, Markdown és CSV nézetek között, nézze át a domaintáblázatot, majd másolja vagy töltse le az eredményt."
+  ],
+  "example": "A beépített 4 soros minta 5 URL-előfordulást tartalmaz (köztük egy puszta www.example.com linket, egy zárójelben lévő ismétlést, mondatvégi írásjeleket, egy kiegyensúlyozott Wikipédia-URL-t és UTM-paramétereket). Alapértelmezetten 4 egyedi URL és 3 domain (developer.mozilla.org, en.wikipedia.org, www.example.com) jelenik meg; az UTM-szűréssel a két MDN-link 3 egyedi URL-be olvad össze.",
+  "faqs": [
+    {
+      "q": "Hogyan kezeli az eszköz a záró írásjeleket és a Wikipédia-zárójeleket?",
+      "a": "Az URL végén álló pontokat, vesszőket, pontosvesszőket, kettőspontokat, felkiáltó-, kérdő- és idézőjeleket automatikusan eltávolítja. A zárójeleket csak akkor vágja le, ha nincs párjuk, így a https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) ép marad. A link a teljes szélességű írásjeleknél (。 、 」) is véget ér."
+    },
+    {
+      "q": "Mely UTM- és követési paraméterek kerülnek eltávolításra?",
+      "a": "Minden utm_ kezdetű paraméter (utm_source, utm_medium, utm_campaign, utm_term, utm_content) és gyakori hirdetési azonosító törlődik: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid és igshid. A hasznos paraméterek (plan=pro, page=2) megmaradnak."
+    },
+    {
+      "q": "Feltölti a beillesztett naplókat vagy kattinthatóvá teszi a linkeket?",
+      "a": "Nem. A feldolgozás a böngészőben történik, sem a bevitel, sem az eredmény nem kerül elküldésre, mentésre vagy az oldal címébe. A kinyert URL-ek mindig sima szövegként jelennek meg, sosem kattintható hivatkozásként."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Bemeneti szöveg",
+    "clear": "Törlés",
+    "loadSample": "Minta betöltése",
+    "placeholder": "Illesszen be URL-eket tartalmazó szöveget, naplót, Markdownt vagy HTML-t…",
+    "sortLabel": "Rendezési sorrend",
+    "sortOriginal": "Eredeti sorrend",
+    "sortAlpha": "Betűrendes (A → Z)",
+    "sortDomain": "Csoportosítás domain szerint (A → Z)",
+    "dedupe": "Duplikált URL-ek eltávolítása",
+    "stripWww": "A www. előtag eltávolítása",
+    "stripTracking": "UTM / követési paraméterek törlése",
+    "safetyNote": "A kinyert URL-ek kizárólag sima szövegként jelennek meg (nem kattinthatók). A bevitel sosem kerül elküldésre, mentésre vagy a címsorba.",
+    "outputHeading": "Kinyert kimenet",
+    "outputModeLabel": "Kimeneti formátum",
+    "modeUrls": "URL-ek",
+    "modeDomains": "Domainek",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "összesen találva",
+    "statUniqueUrls": "egyedi URL",
+    "statUniqueDomains": "egyedi domain",
+    "emptyPrompt": "Illesszen be URL-eket tartalmazó szöveget vagy töltse be a mintát a kinyeréshez.",
+    "noUrlsFound": "Nem találhatók érvényes HTTP-, HTTPS-, FTP- vagy www.-címek a szövegben.",
+    "errorLimit": "A bevitel meghaladja az 500 000 karakteres korlátot. Rövidítse le a szöveget, és próbálja újra.",
+    "domainTableHeading": "Domain szerinti bontás",
+    "colDomain": "Domain",
+    "colTotalLinks": "Összes link",
+    "colUniqueUrls": "Egyedi URL-ek"
+  }
+}

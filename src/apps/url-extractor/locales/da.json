@@ -1,0 +1,57 @@
+{
+  "name": "URL- & domæneudtrækker",
+  "title": "Udtræk URL'er og domæner fra tekst, HTML eller Markdown",
+  "summary": "Udtræk HTTP-, HTTPS-, FTP- og www.-links fra indsat tekst, fjern tegnsætning og sporingsparametre, og eksportér som tekst, Markdown eller CSV.",
+  "description": "Indsæt tekst, logs, HTML eller Markdown for at udtrække links og domæner, fjerne dubletter og UTM-tags samt hente en liste, Markdown eller CSV.",
+  "keywords": "udtræk url fra tekst domæneudtrækker linkparser fjern utm parametre url til csv markdown links",
+  "steps": [
+    "Indsæt rå tekst, serverlogs, HTML-kode eller Markdown (op til 500.000 tegn) i inputfeltet.",
+    "Indstil fjernelse af dubletter, www.-præfiks, UTM-/sporingsparametre og sorteringsrækkefølge for at rydde op i links.",
+    "Skift mellem outputtilstandene URL'er, Domæner, Markdown og CSV, tjek domænetabellen, og kopiér eller download resultatet."
+  ],
+  "example": "Med det indbyggede eksempel på 4 linjer og 5 URL-forekomster (herunder et rent www.example.com-link, en dublet i parentes, afsluttende tegnsætning, en balanceret Wikipedia-URL og UTM-parametre) udtrækkes som standard 4 unikke URL'er på 3 domæner (developer.mozilla.org, en.wikipedia.org, www.example.com). Aktivering af »Fjern UTM- / sporingsparametre« samler de to MDN-links til 3 unikke URL'er.",
+  "faqs": [
+    {
+      "q": "Hvordan håndterer værktøjet afsluttende tegnsætning og Wikipedia-parenteser?",
+      "a": "Tegnsætning som punktummer, kommaer, semikolon, kolon, udråbstegn, spørgsmålstegn og anførselstegn sidst i en URL fjernes automatisk. Afsluttende parenteser fjernes kun, hvis de er ubalancerede, så links som https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) bevares intakte. Links afsluttes også ved fuldbreddetegn som 。 、 og 」."
+    },
+    {
+      "q": "Hvilke UTM- og sporingsparametre fjernes, når rensning er slået til?",
+      "a": "Renseværktøjet fjerner alle parametre, der begynder med utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content), samt typiske klik-ID'er som fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid og igshid. Funktionelle parametre som plan=pro eller page=2 bevares."
+    },
+    {
+      "q": "Bliver mine logs eller URL'er uploadet eller gjort klikbare?",
+      "a": "Nej. Teksten behandles i din browser, og hverken input eller output sendes, gemmes eller tilføjes til sidens adresse. Udtrukne URL'er vises altid som ren tekst og aldrig som klikbare links."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Inputtekst",
+    "clear": "Ryd",
+    "loadSample": "Indlæs eksempel",
+    "placeholder": "Indsæt rå tekst, logs, Markdown eller HTML med URL'er…",
+    "sortLabel": "Sorteringsrækkefølge",
+    "sortOriginal": "Oprindelig rækkefølge",
+    "sortAlpha": "Alfabetisk (A → Å)",
+    "sortDomain": "Gruppér efter domæne (A → Å)",
+    "dedupe": "Fjern dublerede URL'er",
+    "stripWww": "Fjern www.-præfiks",
+    "stripTracking": "Fjern UTM- / sporingsparametre",
+    "safetyNote": "Udtrukne URL'er vises udelukkende som ren tekst (aldrig klikbare). Input sendes, gemmes eller tilføjes aldrig til sidens adresse.",
+    "outputHeading": "Udtrukket output",
+    "outputModeLabel": "Outputformat",
+    "modeUrls": "URL'er",
+    "modeDomains": "Domæner",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "fundet i alt",
+    "statUniqueUrls": "unikke URL'er",
+    "statUniqueDomains": "unikke domæner",
+    "emptyPrompt": "Indsæt tekst med URL'er eller indlæs eksemplet for at udtrække links og domæner.",
+    "noUrlsFound": "Ingen gyldige HTTP-, HTTPS-, FTP- eller www.-URL'er blev fundet i inputteksten.",
+    "errorLimit": "Inputtet overskrider grænsen på 500.000 tegn. Forkort teksten og prøv igen.",
+    "domainTableHeading": "Domæneoversigt",
+    "colDomain": "Domæne",
+    "colTotalLinks": "Links i alt",
+    "colUniqueUrls": "Unikke URL'er"
+  }
+}

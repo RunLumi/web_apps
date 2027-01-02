@@ -1,0 +1,56 @@
+{
+  "name": "JSON į Go ir Rust struktūras",
+  "title": "JSON keitimas į Go struct ir Rust Serde",
+  "summary": "Generuokite idiomatines Go arba Rust Serde struktūras iš JSON su protingu laukų vardinimu ir null reikšmių nustatymu.",
+  "description": "Paverskite JSON į Go struktūras su json žymėmis arba Rust Serde su Option<T> ir Vec<T>. Palaiko Go santrumpas, null ir Rust raktažodžius.",
+  "keywords": "json i go struct keitiklis json i rust serde struct golang rust omitempty option",
+  "steps": [
+    "Įklijuokite JSON duomenis (iki 500 KB) arba palikite įkeltą integruotą API naudotojo pavyzdį.",
+    "Perjunkite Go struct ir Rust Serde skirtukus, nustatykite šakninės struktūros pavadinimą ir parinktis omitempty, inline įdėjimą, any/interface{} ar pub.",
+    "Peržiūrėkite sukurtų struktūrų statistiką, nukopijuokite kodą arba atsisiųskite jį kaip .go ar .rs failą."
+  ],
+  "example": "Įvestis {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} su šakniniu vardu Account sukuria Go struktūras Account (UserID int64, APIURL string, Type string, Posts []Post su json omitempty žymėmis) ir Post (ID int64, Summary *string). Rust Serde režime sugeneruojama pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) ir pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Kaip apdorojamos Go santrumpos ir Rust raktažodžiai?",
+      "a": "Go laukų pavadinimai įprastas santrumpas ID, URL, API, HTTP, JSON ir UUID rašo didžiosiomis raidėmis (api_url → APIURL, user_id → UserID). Rust laukai naudoja snake_case, prideda #[serde(rename = \"...\")] kai JSON raktas skiriasi ir pakeičia type, match, ref į r#type, r#match, r#ref. Konfliktai su String, Vec, Option, Self, Serialize ar Deserialize gauna skaitinę priesagą."
+    },
+    {
+      "q": "Kaip keitiklis tvarko null reikšmes ir skirtingus masyvo elementus?",
+      "a": "Tikrinant objektų masyvą visi raktai sujungiami į vieną struktūrą. Laukai, turintys null arba trūkstami kuriame nors elemente, Go kalboje tampa rodyklėmis (*T; slice ir any / interface{} nesikeičia) arba Option<T> Rust kalboje. Mišrūs sveikieji ir dešimtainiai skaičiai išplečiami iki float64 / f64, o tušti ar nesuderinami masyvai naudoja any / interface{} arba serde_json::Value."
+    },
+    {
+      "q": "Ar šis įrankis įkelia mano JSON į serverį?",
+      "a": "Ne. Analizė, tipų nustatymas ir kodo generavimas vyksta jūsų naršyklėje. Įvestas JSON niekada nesiunčiamas, nesaugomas ir nepridedamas prie puslapio adreso."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON įvestis",
+    "inputPlaceholder": "Čia įklijuokite JSON objektą arba masyvą…",
+    "formatJson": "Formatuoti JSON",
+    "loadSample": "Įkelti pavyzdį",
+    "clear": "Išvalyti",
+    "rootNameLabel": "Šakninės struktūros vardas",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Šakninės struktūros vardas",
+    "jsonInputAria": "JSON įvestis",
+    "targetLabel": "Išvesties formatas",
+    "targetGo": "Go struktūra",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Parinktys",
+    "omitEmptyToggle": "Pridėti omitempty prie json žymių (Go)",
+    "inlineToggle": "Įterpti įdėtąsias struktūras inline (Go)",
+    "useAnyToggle": "Naudoti any vietoj interface{} (Go)",
+    "pubFieldsToggle": "Pridėti pub matomumą struktūroms ir laukams (Rust)",
+    "outputHeading": "Sugeneruotas kodas",
+    "emptyPrompt": "Įklijuokite JSON arba spustelėkite Įkelti pavyzdį struktūroms sugeneruoti.",
+    "statStructs": "Struktūros",
+    "statFields": "Laukai",
+    "statNullable": "Gali būti null",
+    "statOptional": "Neprivalomi",
+    "errorTooLarge": "JSON viršija 500 KB ribą. Sutrumpinkite duomenis ir bandykite dar kartą.",
+    "errorMaxDepth": "JSON įdėjimo gylis viršija 32 lygių ribą.",
+    "errorInvalidJson": "Neteisinga JSON sintaksė.",
+    "errorLineColumn": "Eilutė {line}, stulpelis {col}"
+  }
+}
