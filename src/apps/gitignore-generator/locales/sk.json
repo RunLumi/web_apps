@@ -1,0 +1,59 @@
+{
+  "name": "Generátor súboru .gitignore",
+  "title": "Generátor .gitignore pre Node.js, Python, Rust a Docker",
+  "summary": "Skombinujte 30 vybraných šablón .gitignore s odstránením duplicít, vlastnými pravidlami, vyhľadávaním a stiahnutím.",
+  "description": "Vytvorte .gitignore v prehliadači z 30 šablón: Node.js, Python, Rust, Docker, VS Code a .env. Odstráňte duplicity a pridajte vlastné pravidlá.",
+  "keywords": "generátor gitignore šablóna gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Vyberte rýchlu predvoľbu alebo vyhľadajte a zapnite ľubovoľné z 30 pripravených šablón pre jazyky, frameworky, editory IDE, operačné systémy a tajné súbory.",
+    "Voliteľne pridajte vlastné projektové pravidlá a nechajte zapnutú deduplikáciu, aby sa odstránili prekrývajúce sa riadky pri zachovaní nadpisov sekcií.",
+    "Skontrolujte náhľad vygenerovaného súboru .gitignore aj počty pravidiel, potom výstup skopírujte alebo súbor priamo stiahnite."
+  ],
+  "example": "Predvoľba Full-stack monorepozitár (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows a .env / Secrets) spojí 8 šablón a 101 surových pravidiel. So zapnutým odstraňovaním duplicít zmizne 10 prekrývajúcich sa položiek (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log a *.pid) pri zachovaní nadpisov sekcií, čo dáva 91 jedinečných pravidiel na 106 riadkoch a drží !.env.example sledovaný hneď za .env.*.",
+  "faqs": [
+    {
+      "q": "Súbor je v .gitignore, ale Git ho ďalej sleduje. Ako to vyriešiť?",
+      "a": "Pravidlo v .gitignore platí len pre nesledované súbory. Ak chcete prestať sledovať už commitnutý súbor a nechať ho na disku, spustite `git rm --cached path/to/file` (pre priečinok `git rm -r --cached path/to/dir`) a zmenu commitnite. Ďalšie úpravy sa už budú ignorovať."
+    },
+    {
+      "q": "Prečo ignorovať súbory .env, ale .env.example commitovať?",
+      "a": "Skutočné súbory .env často obsahujú kľúče API, URL databáz a súkromné tokeny, ktoré nesmú skončiť v histórii Gitu. Vyčistený .env.example so zástupnými hodnotami dokumentuje potrebné premenné pre tím a CI pipeline. Generátor umiestni !.env.example, !.env.sample a !.env.template hneď za .env.*, takže vzorové súbory ostanú sledované."
+    },
+    {
+      "q": "Čo patrí do globálneho .gitignore oproti repozitárovému .gitignore?",
+      "a": "Projektové výstupy zostavenia, priečinky závislostí a spoločné výstupy frameworkov (ako node_modules/, dist/, __pycache__/ a target/) patria do .gitignore repozitára, aby mal celý tím rovnaké pravidlá. Osobné súbory editora a systémový balast (ako .DS_Store, Thumbs.db či swap súbory Vimu) patria do globálneho súboru nastaveného cez `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Hľadať technológie",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Rýchle predvoľby",
+    "presetJsTsWeb": "Webová aplikácia JS/TS",
+    "presetPythonDataApi": "Python dáta/API",
+    "presetRustCli": "CLI pre Rust",
+    "presetFullstackMonorepo": "Full-stack monorepozitár",
+    "templatesHeading": "Šablóny technológií",
+    "selectDefault": "Obnoviť predvolené",
+    "clearAll": "Vymazať všetko",
+    "noSearchMatches": "Žiadna šablóna nezodpovedá hľadaniu.",
+    "groupLanguages": "Jazyky a behové prostredia",
+    "groupFrameworks": "Frameworky a zostavenie",
+    "groupIdes": "IDE a editory",
+    "groupOs": "OS a tajné súbory",
+    "customRulesLabel": "Vlastné vzory (jeden na riadok)",
+    "customRulesPlaceholder": "# Pravidlá pre projekt\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Podporuje komentáre #, koncové / pre priečinky a ! pre opätovné zahrnutie súborov.",
+    "deduplicateLabel": "Odstrániť prekrývajúce sa pravidlá",
+    "outputHeading": "Vygenerovaný .gitignore",
+    "previewLabel": "Náhľad .gitignore",
+    "statTemplates": "Šablóny",
+    "statRules": "Pravidlá",
+    "statDuplicates": "Odstránené duplicity",
+    "statLines": "Riadky",
+    "selectedHeading": "Vybrané",
+    "noSelected": "Nič",
+    "emptyState": "Vyberte jednu alebo viac šablón či pridajte vlastné vzory pre vygenerovanie súboru .gitignore.",
+    "errorCustomTooLong": "Vlastné vzory prekračujú limit 4 000 znakov.",
+    "errorTooManyTemplates": "Naraz môžete vybrať najviac 30 šablón."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore fájlgenerátor",
+  "title": ".gitignore generátor Node.js, Python, Rust és Dockerhez",
+  "summary": "Kombinálj 30 válogatott .gitignore sablont duplikátum-eltávolítással, egyedi szabályokkal, kereséssel és letöltéssel.",
+  "description": "Készíts .gitignore fájlt a böngészőben 30 sablonból: Node.js, Python, Rust, Docker, VS Code és .env. Távolítsd el a duplikátumokat egy kattintással.",
+  "keywords": "gitignore generátor gitignore sablon nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Válassz gyors összeállítást, vagy keress és kapcsolj be bármelyiket a 30 válogatott sablon közül nyelvekhez, keretrendszerekhez, IDE-khez, operációs rendszerekhez és titkokhoz.",
+    "Igény szerint adj meg projektspecifikus szabályokat az egyedi minták mezőben, és hagyd bekapcsolva az ismétlődések kiszűrését a szakaszcímek megtartásával.",
+    "Ellenőrizd a létrehozott .gitignore előnézetét és a szabályszámokat, majd másold a kimenetet vagy töltsd le a fájlt közvetlenül."
+  ],
+  "example": "A Full-stack monorepo összeállítás (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows és .env / Secrets) 8 sablont és 101 nyers szabályt egyesít. Bekapcsolt duplikátum-szűréssel 10 átfedő bejegyzés (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log és *.pid) kerül ki a szakaszcímek megtartásával, ami 91 egyedi szabályt eredményez 106 sorban, és követettként tartja a !.env.example fájlt közvetlenül a .env.* után.",
+  "faqs": [
+    {
+      "q": "Egy fájl szerepel a .gitignore-ban, mégis követi a Git. Hogyan javítsam?",
+      "a": "A .gitignore mintái csak a még nem követett fájlokra hatnak. Ha egy már commitolt fájlt szeretnél leállítani a követésből úgy, hogy a lemezen megmaradjon, futtasd a `git rm --cached path/to/file` parancsot (mappánál `git rm -r --cached path/to/dir`), majd committold a módosítást. A további változásokat a Git figyelmen kívül hagyja."
+    },
+    {
+      "q": "Miért érdemes figyelmen kívül hagyni a .env fájlokat, de commitolni a .env.example fájlt?",
+      "a": "Az éles .env fájlok gyakran API-kulcsokat, adatbázis-URL-eket és privát tokeneket tartalmaznak, amelyek nem kerülhetnek a Git előzményekbe. Egy helyőrzőkkel feltöltött, megtisztított .env.example dokumentálja a szükséges változókat a csapat és a CI-folyamatok számára. A generátor a !.env.example, !.env.sample és !.env.template sorokat közvetlenül a .env.* után helyezi el, így a mintafájlok követettek maradnak."
+    },
+    {
+      "q": "Mi kerüljön a globális .gitignore-ba és mi a projekt .gitignore-jába?",
+      "a": "A projektspecifikus fordítási fájlok, függőségmappák és közös keretrendszer-kimenetek (például node_modules/, dist/, __pycache__/ és target/) a repó .gitignore fájljába valók, hogy minden fejlesztő ugyanazokat a szabályokat használja. A személyes szerkesztőfájlok és OS-fájlok (például .DS_Store, Thumbs.db vagy Vim swap fájlok) globális fájlba tartoznak a `git config --global core.excludesfile ~/.gitignore_global` beállítással."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Sablonok keresése",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Gyors összeállítások",
+    "presetJsTsWeb": "JS/TS webalkalmazás",
+    "presetPythonDataApi": "Python adat/API",
+    "presetRustCli": "Rust CLI eszköz",
+    "presetFullstackMonorepo": "Full-stack monorepo",
+    "templatesHeading": "Technológiai sablonok",
+    "selectDefault": "Alapértelmezés",
+    "clearAll": "Összes törlése",
+    "noSearchMatches": "Nincs a keresésnek megfelelő sablon.",
+    "groupLanguages": "Nyelvek és futtatókörnyezetek",
+    "groupFrameworks": "Keretrendszerek és build",
+    "groupIdes": "IDE-k és szerkesztők",
+    "groupOs": "OS és titkok",
+    "customRulesLabel": "Egyedi minták (soronként egy)",
+    "customRulesPlaceholder": "# Projektspecifikus kivételek\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Támogatja a # megjegyzéseket, a mappákhoz használt / záró perjelet és a ! visszavételt.",
+    "deduplicateLabel": "Átfedő szabályok eltávolítása",
+    "outputHeading": "Létrehozott .gitignore",
+    "previewLabel": ".gitignore előnézet",
+    "statTemplates": "Sablonok",
+    "statRules": "Szabályok",
+    "statDuplicates": "Eltávolított duplikátum",
+    "statLines": "Sorok",
+    "selectedHeading": "Kiválasztva",
+    "noSelected": "Nincs",
+    "emptyState": "Válassz legalább egy sablont, vagy adj meg egyedi mintákat a .gitignore létrehozásához.",
+    "errorCustomTooLong": "Az egyedi minták túllépik a 4 000 karakteres korlátot.",
+    "errorTooManyTemplates": "Egyszerre legfeljebb 30 sablon választható."
+  }
+}

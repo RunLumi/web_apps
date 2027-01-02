@@ -1,0 +1,59 @@
+{
+  "name": "Generátor souboru .gitignore",
+  "title": "Generátor .gitignore pro Node.js, Python, Rust a Docker",
+  "summary": "Zkombinujte 30 ověřených šablon .gitignore s odstraněním duplicit, vlastními pravidly, vyhledáváním a stažením.",
+  "description": "Vytvořte .gitignore v prohlížeči z 30 šablon: Node.js, Python, Rust, Docker, VS Code a .env. Odstraňte duplicity a přidejte vlastní pravidla.",
+  "keywords": "generátor gitignore šablona gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Vyberte rychlou předvolbu nebo vyhledejte a zapněte libovolné z 30 připravených šablon pro jazyky, frameworky, editory IDE, operační systémy a tajné soubory.",
+    "Volitelně přidejte projektová pravidla do pole vlastních vzorů a ponechte zapnutou deduplikaci pro odstranění překrývajících se řádků při zachování nadpisů sekcí.",
+    "Zkontrolujte náhled vygenerovaného souboru .gitignore i počty pravidel, pak výstup zkopírujte nebo si soubor rovnou stáhněte."
+  ],
+  "example": "Předvolba Full-stack monorepozitář (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows a .env / Secrets) spojí 8 šablon a 101 surových pravidel. Při zapnutém odstranění duplicit zmizí 10 překrývajících se položek (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log a *.pid) při zachování nadpisů sekcí, což dává 91 jedinečných pravidel na 106 řádcích a udržuje sledovaný soubor !.env.example hned za .env.*.",
+  "faqs": [
+    {
+      "q": "Soubor je v .gitignore, ale Git ho dál sleduje. Jak to opravit?",
+      "a": "Pravidlo v .gitignore platí jen pro nesledované soubory. Pokud chcete přestat sledovat už commitovaný soubor a nechat ho na disku, spusťte `git rm --cached path/to/file` (pro složku `git rm -r --cached path/to/dir`) a změnu commitněte. Další úpravy tohoto souboru už budou ignorovány."
+    },
+    {
+      "q": "Proč ignorovat soubory .env, ale .env.example commitovat?",
+      "a": "Skutečné soubory .env často obsahují klíče API, URL databází a soukromé tokeny, které nesmí do historie Gitu. Vyčištěný .env.example se zástupnými hodnotami dokumentuje potřebné proměnné pro tým i CI pipeline. Generátor umisťuje !.env.example, !.env.sample a !.env.template hned za .env.*, takže vzorové soubory zůstanou sledované."
+    },
+    {
+      "q": "Co patří do globálního .gitignore oproti repozitářovému .gitignore?",
+      "a": "Projektové výstupy sestavení, složky závislostí a společné soubory frameworků (jako node_modules/, dist/, __pycache__/ a target/) patří do .gitignore repozitáře, aby měl celý tým stejná pravidla. Osobní soubory editoru a systémový balast (jako .DS_Store, Thumbs.db nebo swap soubory Vimu) dejte do globálního souboru nastaveného pomocí `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Hledat technologie",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Rychlé předvolby",
+    "presetJsTsWeb": "Webová aplikace JS/TS",
+    "presetPythonDataApi": "Python data/API",
+    "presetRustCli": "CLI v Rustu",
+    "presetFullstackMonorepo": "Full-stack monorepozitář",
+    "templatesHeading": "Šablony technologií",
+    "selectDefault": "Obnovit výchozí",
+    "clearAll": "Vymazat vše",
+    "noSearchMatches": "Žádná šablona neodpovídá hledání.",
+    "groupLanguages": "Jazyky a běhová prostředí",
+    "groupFrameworks": "Frameworky a sestavení",
+    "groupIdes": "IDE a editory",
+    "groupOs": "OS a tajné soubory",
+    "customRulesLabel": "Vlastní vzory (jeden na řádek)",
+    "customRulesPlaceholder": "# Pravidla pro projekt\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Podporuje komentáře #, koncové / pro složky a ! pro opětovné zahrnutí souborů.",
+    "deduplicateLabel": "Odstranit překrývající se pravidla",
+    "outputHeading": "Vygenerovaný .gitignore",
+    "previewLabel": "Náhled .gitignore",
+    "statTemplates": "Šablony",
+    "statRules": "Pravidla",
+    "statDuplicates": "Odstraněné duplicity",
+    "statLines": "Řádky",
+    "selectedHeading": "Vybráno",
+    "noSelected": "Nic",
+    "emptyState": "Vyberte jednu nebo více šablon či přidejte vlastní vzory a vygenerujte soubor .gitignore.",
+    "errorCustomTooLong": "Vlastní vzory překračují limit 4 000 znaků.",
+    "errorTooManyTemplates": "Najednou můžete vybrat nejvýše 30 šablon."
+  }
+}

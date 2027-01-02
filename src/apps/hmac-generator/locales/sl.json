@@ -1,0 +1,59 @@
+{
+  "name": "Generator in preverjevalnik HMAC",
+  "title": "Generator in preverjevalnik HMAC (SHA-256, SHA-512)",
+  "summary": "Ustvarite in preverite podpise HMAC v obliki Hex, Base64 ali Base64URL lokalno v brskalniku z Web Crypto.",
+  "description": "Izračunajte in preverite podpise HMAC (SHA-256, SHA-512, SHA-384, stari SHA-1) za spletne kavlje in API. Ključ in sporočilo se ne pošiljata.",
+  "keywords": "hmac generator preverjanje hmac sha256 sha512 webhook podpis konstanten čas web crypto",
+  "steps": [
+    "Vnesite ali prilepite sporočilo (do 1.000.000 bajtov UTF-8) in skrivni ključ (privzeto skrit in se nikoli ne shrani).",
+    "Izberite algoritem zgoščevanja (SHA-256, SHA-512, SHA-384 ali zastareli SHA-1) in izhodni zapis (Hex, Base64 ali Base64URL).",
+    "Kopirajte izračunani podpis HMAC ali prilepite pričakovani podpis za primerjavo v konstantnem času."
+  ],
+  "example": "Standardni testni vektor \"The quick brown fox jumps over the lazy dog\" s skrivnim ključem \"key\", algoritmom SHA-256 in zapisom Hex ustvari f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 šestnajstiških znakov).",
+  "faqs": [
+    {
+      "q": "Kaj je HMAC in kako se uporablja za preverjanje spletnih kavljev?",
+      "a": "HMAC (Hash-based Message Authentication Code) združi kriptografsko zgoščevalno funkcijo, kot je SHA-256, s skupnim skrivnim ključem. Ponudniki API in webhookov podpišejo zahteve, da lahko prejemnik znova izračuna podpis in potrdi pristnost ter celovitost."
+    },
+    {
+      "q": "Ali se moj skrivni ključ in sporočilo kam pošljeta ali shranita?",
+      "a": "Ne. Podpisi se računajo izključno v pomnilniku z vgrajenim Web Crypto API brskalnika (crypto.subtle). Niti ključ niti sporočilo se ne zapišeta v URL, localStorage ali piškotke in se ne pošiljata po omrežju."
+    },
+    {
+      "q": "Kateri algoritem in zapis izbrati in zakaj je SHA-1 označen kot star?",
+      "a": "Za sodobne API-je in webhooke uporabite SHA-256 ali SHA-512: Hex za X-Hub-Signature-256, Slack in Stripe, Base64 za Shopify ter Base64URL za JWT. SHA-1 je vključen le za stare sisteme in je za nove integracije opuščen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vnos in nastavitve",
+    "clear": "Počisti",
+    "loadExample": "Naloži primer",
+    "messageLabel": "Sporočilo / vsebina",
+    "messagePlaceholder": "Prilepite vsebino webhooka, niz API ali sporočilo…",
+    "secretLabel": "Skrivni ključ",
+    "secretPlaceholder": "Vnesite svoj skrivni ključ HMAC…",
+    "showSecret": "Prikaži",
+    "hideSecret": "Skrij",
+    "algorithmLabel": "Algoritem zgoščevanja",
+    "algoSha256": "SHA-256 (priporočeno)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (star / opuščen)",
+    "sha1Warning": "SHA-1 je opuščen za nove varnostne integracije; izberite SHA-256 ali SHA-512, razen pri preverjanju starih sistemov.",
+    "formatLabel": "Izhodni zapis",
+    "formatHex": "Hex (male črke)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (brez dopolnjevanja)",
+    "verifyLabel": "Preveri glede na podpis (neobvezno)",
+    "verifyPlaceholder": "Prilepite pričakovani podpis za primerjavo…",
+    "outputHeading": "Podpis HMAC",
+    "verifyMatch": "Podpis se ujema (preverjeno v konstantnem času)",
+    "verifyMismatch": "Podpis se ne ujema",
+    "errorEmptySecret": "Vnesite skrivni ključ za izračun podpisa HMAC.",
+    "errorLimit": "Vnos presega omejitev (največ 1.000.000 bajtov UTF-8 za sporočilo ali 65.536 bajtov za ključ).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) v tem kontekstu brskalnika ni na voljo.",
+    "bitsUnit": "bitov",
+    "charsUnit": "znakov",
+    "privacyNote": "Izračunano v brskalniku prek Web Crypto API. Vaš ključ in sporočilo se nikoli ne pošiljata po omrežju, ne shranjujeta ali dodajata v URL."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore-generator för din stack",
+  "title": ".gitignore-generator för Node.js, Python, Rust och Docker",
+  "summary": "Kombinera 30 utvalda .gitignore-mallar med dubblettborttagning, egna regler, sökning och direktnedladdning.",
+  "description": "Skapa en .gitignore i webbläsaren från 30 mallar: Node.js, Python, Rust, Docker, VS Code och .env. Ta bort dubbletter och lägg till egna regler.",
+  "keywords": "gitignore generator gitignore mall nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Välj en snabbkombination eller sök och aktivera valfria av de 30 utvalda mallarna för språk, ramverk, IDE:er, operativsystem och hemligheter.",
+    "Lägg valfritt till projektspecifika regler i fältet för egna mönster och behåll dubblettborttagning aktiverad för att rensa överlappande rader utan att förlora sektionsrubriker.",
+    "Granska förhandsvisningen av den skapade .gitignore-filen och regelräkningen, kopiera sedan resultatet eller ladda ner filen direkt."
+  ],
+  "example": "Snabbkombinationen Fullstack-monorepo (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows och .env / Secrets) slår ihop 8 mallar och 101 råregler. Med dubblettborttagning aktiv tas 10 överlappande poster (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log och *.pid) bort samtidigt som sektionsrubrikerna bevaras, vilket ger 91 unika regler på 106 rader och håller !.env.example spårad direkt efter .env.*.",
+  "faqs": [
+    {
+      "q": "En fil finns i .gitignore, men Git spårar den fortfarande. Hur löser jag det?",
+      "a": "En regel i .gitignore påverkar bara ospårade filer. För att sluta spåra en fil som redan har committats men behålla den lokalt kör du `git rm --cached path/to/file` (eller `git rm -r --cached path/to/dir` för en mapp) och committar ändringen. Framtida ändringar i filen ignoreras sedan."
+    },
+    {
+      "q": "Varför ska jag ignorera .env-filer men ändå committa .env.example?",
+      "a": "Riktiga .env-filer innehåller ofta API-nycklar, databas-URL:er och privata token som aldrig får hamna i Git-historiken. En rensad .env.example med platshållare dokumenterar alla nödvändiga variabler för kollegor och CI-pipelines. Generatorn placerar !.env.example, !.env.sample och !.env.template direkt efter .env.* så att exempelfilerna förblir spårade."
+    },
+    {
+      "q": "Vad hör hemma i en global .gitignore jämfört med projektets .gitignore?",
+      "a": "Lägg projektspecifika byggartefakter, beroendemappar och delade ramverksutdata (som node_modules/, dist/, __pycache__/ och target/) i projektets .gitignore så att hela teamet delar samma regler. Lägg personliga editorfiler och OS-skräp (som .DS_Store, Thumbs.db eller Vim-swapfiler) i en global fil som konfigureras med `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Sök stackar",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Snabbkombinationer",
+    "presetJsTsWeb": "JS/TS-webbapp",
+    "presetPythonDataApi": "Python data/API",
+    "presetRustCli": "Rust-CLI",
+    "presetFullstackMonorepo": "Fullstack-monorepo",
+    "templatesHeading": "Stackmallar",
+    "selectDefault": "Återställ standard",
+    "clearAll": "Rensa alla",
+    "noSearchMatches": "Inga mallar matchar din sökning.",
+    "groupLanguages": "Språk & körtidsmiljöer",
+    "groupFrameworks": "Ramverk & bygge",
+    "groupIdes": "IDE:er & editorer",
+    "groupOs": "OS & hemligheter",
+    "customRulesLabel": "Egna mönster (ett per rad)",
+    "customRulesPlaceholder": "# Projektspecifika undantag\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Stöder #-kommentarer, avslutande / för mappar och ! för att återinkludera filer.",
+    "deduplicateLabel": "Ta bort överlappande regler",
+    "outputHeading": "Skapad .gitignore",
+    "previewLabel": "Förhandsvisning av .gitignore",
+    "statTemplates": "Mallar",
+    "statRules": "Regler",
+    "statDuplicates": "Borttagna dubbletter",
+    "statLines": "Rader",
+    "selectedHeading": "Valda",
+    "noSelected": "Inga",
+    "emptyState": "Välj en eller flera stackmallar eller lägg till egna mönster för att skapa din .gitignore-fil.",
+    "errorCustomTooLong": "Egna mönster överskrider gränsen på 4 000 tecken.",
+    "errorTooManyTemplates": "Du kan välja upp till 30 mallar åt gången."
+  }
+}

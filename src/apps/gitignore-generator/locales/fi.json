@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore-generaattori pinollesi",
+  "title": ".gitignore-generaattori: Node.js, Python, Rust, Docker",
+  "summary": "Yhdistä 30 valikoitua .gitignore-mallia päällekkäisyyksien poistolla, omilla säännöillä, haulla ja latauksella.",
+  "description": "Luo .gitignore selaimessa 30 valitusta mallista: Node.js, Python, Rust, Docker, VS Code ja .env. Poista päällekkäisyydet ja lisää omia sääntöjä.",
+  "keywords": "gitignore generaattori gitignore malli nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Valitse pikayhdistelmä tai etsi ja kytke päälle haluamasi 30 mallista kielille, kehyksille, editoreille, käyttöjärjestelmille ja salaisuuksille.",
+    "Lisää halutessasi projektikohtaisia sääntöjä omiin sääntöihin ja pidä kaksoiskappaleiden poisto päällä poistaaksesi päällekkäiset rivit otsikoita menettämättä.",
+    "Tarkista luodun .gitignore-tiedoston esikatselu ja sääntömäärät, kopioi tulos leikepöydälle tai lataa tiedosto suoraan."
+  ],
+  "example": "Full-stack-monorepo-pikayhdistelmä (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows ja .env / Secrets) yhdistää 8 mallia ja 101 raakasääntöä. Kaksoiskappaleiden poisto poistaa 10 päällekkäistä merkintää (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log ja *.pid) säilyttäen osaotsikot, jolloin tuloksena on 91 yksilöllistä sääntöä 106 rivillä ja !.env.example pysyy seurannassa heti .env.*-rivin jälkeen.",
+  "faqs": [
+    {
+      "q": "Tiedosto on .gitignore-tiedostossa, mutta Git seuraa sitä yhä. Miten korjaan tämän?",
+      "a": "Lisäämäsi .gitignore-sääntö vaikuttaa vain seuraamattomiin tiedostoihin. Jos haluat lopettaa jo commitoidun tiedoston seurannan säilyttäen sen levyllä, suorita `git rm --cached path/to/file` (tai hakemistolle `git rm -r --cached path/to/dir`) ja commitoi muutos. Tämän jälkeen tiedoston muutokset ohitetaan."
+    },
+    {
+      "q": "Miksi .env-tiedostot kannattaa ohittaa mutta .env.example commitoida?",
+      "a": "Oikeat .env-tiedostot sisältävät usein API-avaimia, tietokantaosoitteita ja yksityisiä tunnisteita, jotka eivät saa päätyä Git-historiaan. Paikkamerkeillä täytetyn .env.example-tiedoston commitointi dokumentoi tarvittavat muuttujat tiimille ja CI-putkille. Tämä työkalu sijoittaa rivit !.env.example, !.env.sample ja !.env.template heti .env.*-rivin jälkeen, jotta esimerkit pysyvät seurannassa."
+    },
+    {
+      "q": "Mitä kuuluu globaaliin .gitignoreen ja mitä projektin .gitignoreen?",
+      "a": "Laita projektikohtaiset käännöstulokset, riippuvuuskansiot ja yhteiset kehystulosteet (kuten node_modules/, dist/, __pycache__/ ja target/) projektin .gitignore-tiedostoon, jotta kaikki kehittäjät käyttävät samoja sääntöjä. Laita henkilökohtaiset editoritiedostot ja käyttöjärjestelmän aputiedostot (kuten .DS_Store, Thumbs.db tai Vim-swap-tiedostot) globaaliin tiedostoon komennolla `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Etsi teknologioita",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Pikayhdistelmät",
+    "presetJsTsWeb": "JS/TS-verkkosovellus",
+    "presetPythonDataApi": "Python data/API",
+    "presetRustCli": "Rust-komentorivityökalu",
+    "presetFullstackMonorepo": "Full-stack-monorepo",
+    "templatesHeading": "Pinomallit",
+    "selectDefault": "Palauta oletukset",
+    "clearAll": "Tyhjennä kaikki",
+    "noSearchMatches": "Yksikään malli ei vastaa hakuasi.",
+    "groupLanguages": "Kielet ja ajoympäristöt",
+    "groupFrameworks": "Kehyksistöt ja koonti",
+    "groupIdes": "IDE:t ja editorit",
+    "groupOs": "Käyttöjärjestelmät ja salaisuudet",
+    "customRulesLabel": "Omat säännöt (yksi per rivi)",
+    "customRulesPlaceholder": "# Projektikohtaiset ohitukset\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Tukee #-kommentteja, loppu-/-merkkiä kansioille ja !-merkkiä tiedostojen palauttamiseen.",
+    "deduplicateLabel": "Poista päällekkäiset säännöt",
+    "outputHeading": "Luotu .gitignore",
+    "previewLabel": ".gitignore-esikatselu",
+    "statTemplates": "Mallit",
+    "statRules": "Säännöt",
+    "statDuplicates": "Poistetut kaksoiskappaleet",
+    "statLines": "Rivit",
+    "selectedHeading": "Valittu",
+    "noSelected": "Ei yhtään",
+    "emptyState": "Valitse yksi tai useampi malli tai lisää omia sääntöjä luodaksesi .gitignore-tiedoston.",
+    "errorCustomTooLong": "Omat säännöt ylittävät 4 000 merkin rajan.",
+    "errorTooManyTemplates": "Voit valita enintään 30 mallia kerrallaan."
+  }
+}
