@@ -1,0 +1,55 @@
+{
+  "name": "Melnbaltais / duotona filtrs",
+  "title": "Melnbaltais un duotona foto filtrs pārlūkprogrammā",
+  "summary": "Pārvērtiet fotoattēlus monohromos vai divkrāsu duotona attēlos ar savām ēnu un gaišo toņu krāsām.",
+  "description": "Pārveidojiet JPEG, PNG vai WebP attēlus melnbaltos vai duotona lokāli ierīcē. Pielāgojiet ēnu un gaišās krāsas, kontrastu un intensitāti.",
+  "keywords": "melnbalts foto filtrs duotons sēpija cianotipija monohroms redaktors canvas",
+  "steps": [
+    "Ievelciet vai izvēlieties JPEG, PNG vai WebP attēlu līdz 20 MB un 24 megapikseļiem.",
+    "Izvēlieties sagatavi, piemēram, Melnbalts, Sēpija vai Cianotipija, vai savas ēnu un gaišo toņu krāsas.",
+    "Noregulējiet intensitāti un kontrastu, izvēlieties PNG vai JPEG un lejupielādējiet filtrēto attēlu."
+  ],
+  "example": "Ar Sēpija sagatavi (ēnas #2b1d0e, gaišie toņi #f6e7cb, kontrasts +10%, intensitāte 100%) pikseļa RGB(51, 153, 204) spilgtums ir 0,5294, koriģēts uz 0,5323, un kļūst par RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Kā tiek aprēķināts melnbaltais spilgtums?",
+      "a": "Filtrs izmanto Rec. 709 uztveres luminiscenci (0,2126 × R + 0,7152 × G + 0,0722 × B), lai zaļais izskatītos dabiski gaišāks par zilo, kā cilvēka redzē."
+    },
+    {
+      "q": "Vai PNG eksports saglabā caurspīdīgu fonu?",
+      "a": "Jā. Apstrāde nemaina katra pikseļa alfa kanālu. Izvēlieties PNG caurspīdīgumam vai JPEG mazākam failam ar baltu fonu."
+    },
+    {
+      "q": "Vai mani fotoattēli tiek augšupielādēti serverī?",
+      "a": "Nē. Dekodēšana, krāsu kartēšana un eksports darbojas lokāli jūsu pārlūkprogrammas Canvas API."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Izvēlieties JPEG, PNG vai WebP attēlu līdz 20 MB.",
+    "errorEncode": "Šo attēlu nevar apstrādāt. Mēģiniet citu fotoattēlu zem 24 megapikseļiem.",
+    "dropPrompt": "Nometiet fotoattēlu šeit",
+    "replaceImage": "Aizstāt attēlu",
+    "chooseImage": "Izvēlēties attēlu",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Sagataves",
+    "presetBw": "Melnbalts",
+    "presetSepia": "Sēpija",
+    "presetCyanotype": "Cianotipija",
+    "presetEmerald": "Smaragds",
+    "presetSunset": "Saulriets",
+    "presetPlum": "Plūme",
+    "shadowColor": "Ēnu krāsa",
+    "highlightColor": "Gaišo toņu krāsa",
+    "intensity": "Intensitāte",
+    "contrast": "Kontrasts",
+    "output": "Izvade",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Priekšskatījums",
+    "outputAlt": "Filtrēta fotoattēla priekšskatījums",
+    "downloadImage": "Lejupielādēt attēlu",
+    "clear": "Notīrīt",
+    "processing": "Apstrādā…",
+    "emptyPrompt": "Izvēlieties fotoattēlu, lai sāktu"
+  }
+}

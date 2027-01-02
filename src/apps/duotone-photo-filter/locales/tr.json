@@ -1,0 +1,55 @@
+{
+  "name": "Siyah beyaz / duotone filtresi",
+  "title": "Tarayıcıda siyah beyaz ve duotone fotoğraf filtresi",
+  "summary": "Fotoğrafları özel gölge ve açık ton renkleriyle monokrom veya iki tonlu duotone hâline getirin.",
+  "description": "JPEG, PNG veya WebP görselleri cihazınızda siyah beyaz ya da duotone sanata dönüştürün. Gölge, ışık, kontrast ve yoğunluğu ayarlayın.",
+  "keywords": "siyah beyaz fotoğraf filtresi duotone sepya siyanotip monokrom görsel düzenleyici canvas",
+  "steps": [
+    "En fazla 20 MB ve 24 megapiksel boyutunda JPEG, PNG veya WebP görsel bırakın ya da seçin.",
+    "Siyah beyaz, Sepya veya Siyanotip gibi bir hazır ayar seçin ya da kendi gölge ve açık ton renklerinizi belirleyin.",
+    "Yoğunluk ve kontrastı ayarlayın, PNG veya JPEG çıktısını seçin ve filtrelenmiş görseli indirin."
+  ],
+  "example": "Sepya ön ayarında (#2b1d0e gölge, #f6e7cb açık ton, +%10 kontrast, %100 yoğunluk), RGB(51, 153, 204) pikseli 0,5294 parlaklığa sahiptir, 0,5323'e uyarlanır ve RGB(151, 137, 115) olur.",
+  "faqs": [
+    {
+      "q": "Siyah beyaz parlaklık nasıl hesaplanır?",
+      "a": "Filtre, yeşilin maviye göre insan gözüne daha parlak görünmesini sağlamak için Rec. 709 algısal parlaklığını (0,2126 × R + 0,7152 × G + 0,0722 × B) kullanır."
+    },
+    {
+      "q": "PNG çıktısı saydam arka planı korur mu?",
+      "a": "Evet. Piksel işleyici her pikselin alfa kanalına dokunmaz. Saydamlığı korumak için PNG, beyaz arka planlı daha küçük dosya için JPEG seçin."
+    },
+    {
+      "q": "Fotoğraflarım sunucuya yükleniyor mu?",
+      "a": "Hayır. Çözümleme, piksel eşleme ve dışa aktarma işlemlerinin tamamı tarayıcınızın Canvas API'sinde yerel olarak çalışır."
+    }
+  ],
+  "ui": {
+    "errorFormat": "En fazla 20 MB olan bir JPEG, PNG veya WebP görseli seçin.",
+    "errorEncode": "Bu görsel işlenemiyor. 24 megapikselin altında başka bir fotoğraf deneyin.",
+    "dropPrompt": "Bir fotoğrafı buraya bırakın",
+    "replaceImage": "Görseli değiştir",
+    "chooseImage": "Görsel seç",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Hazır ayarlar",
+    "presetBw": "Siyah beyaz",
+    "presetSepia": "Sepya",
+    "presetCyanotype": "Siyanotip",
+    "presetEmerald": "Zümrüt",
+    "presetSunset": "Gün batımı",
+    "presetPlum": "Erik",
+    "shadowColor": "Gölge rengi",
+    "highlightColor": "Açık ton rengi",
+    "intensity": "Yoğunluk",
+    "contrast": "Kontrast",
+    "output": "Çıktı",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Önizleme",
+    "outputAlt": "Filtrelenmiş fotoğraf önizlemesi",
+    "downloadImage": "Görseli indir",
+    "clear": "Temizle",
+    "processing": "İşleniyor…",
+    "emptyPrompt": "Başlamak için bir fotoğraf seçin"
+  }
+}

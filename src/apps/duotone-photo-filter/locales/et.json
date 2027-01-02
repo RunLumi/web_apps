@@ -1,0 +1,55 @@
+{
+  "name": "Mustvalge / duotoonfilter",
+  "title": "Mustvalge ja duotoon fotofilter brauseris",
+  "summary": "Muuda fotod ühevärviliseks või kahetooniliseks duotooniks oma varju- ja helestusvärvidega.",
+  "description": "Muuda JPEG-, PNG- või WebP-fotod seadmes kohapeal mustvalgeks või duotooniks. Reguleeri varjude ja heledate alade värve, kontrasti ja tugevust.",
+  "keywords": "mustvalge fotofilter duotoon seepia tsüanotüüpia ühevärviline pildiredaktor canvas",
+  "steps": [
+    "Lohista või vali JPEG-, PNG- või WebP-pilt kuni 20 MB ja 24 megapikslit.",
+    "Vali eelseade nagu Mustvalge, Seepia või Tsüanotüüpia, või määra oma varju- ja helestusvärvid.",
+    "Reguleeri tugevust ja kontrasti, vali PNG või JPEG ning laadi töödeldud pilt alla."
+  ],
+  "example": "Seepia eelseadega (varjud #2b1d0e, heledad alad #f6e7cb, kontrastsus +10%, tugevus 100%) saab piksel RGB(51, 153, 204) heleduse 0,5294, kohandatult 0,5323, ja muutub RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Kuidas arvutatakse mustvalge heledus?",
+      "a": "Filter kasutab Rec. 709 tajutavat heledust (0,2126 × R + 0,7152 × G + 0,0722 × B), et roheline paistaks inimsilmale sinisest loomulikult heledam."
+    },
+    {
+      "q": "Kas PNG-eksport säilitab läbipaistva tausta?",
+      "a": "Jah. Pikslitöötlus jätab iga piksli alfakanali puutumata. Vali läbipaistvuse jaoks PNG või väiksema valge taustaga faili jaoks JPEG."
+    },
+    {
+      "q": "Kas mu fotod laaditakse serverisse?",
+      "a": "Ei. Dekodeerimine, värvikaardistus ja eksport toimuvad kohapeal sinu brauseri Canvas API-s."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Vali JPEG-, PNG- või WebP-pilt suurusega kuni 20 MB.",
+    "errorEncode": "Seda pilti ei saa töödelda. Proovi teist fotot alla 24 megapiksli.",
+    "dropPrompt": "Lohista foto siia",
+    "replaceImage": "Asenda pilt",
+    "chooseImage": "Vali pilt",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Eelseaded",
+    "presetBw": "Mustvalge",
+    "presetSepia": "Seepia",
+    "presetCyanotype": "Tsüanotüüpia",
+    "presetEmerald": "Smaragd",
+    "presetSunset": "Päikeseloojang",
+    "presetPlum": "Ploom",
+    "shadowColor": "Varjuvärv",
+    "highlightColor": "Helestusvärv",
+    "intensity": "Tugevus",
+    "contrast": "Kontrastsus",
+    "output": "Väljund",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Eelvaade",
+    "outputAlt": "Filtreeritud foto eelvaade",
+    "downloadImage": "Laadi pilt alla",
+    "clear": "Tühjenda",
+    "processing": "Töötlemine…",
+    "emptyPrompt": "Alustamiseks vali foto"
+  }
+}

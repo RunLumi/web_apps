@@ -1,0 +1,55 @@
+{
+  "name": "Filter hitam putih / duotone",
+  "title": "Filter foto hitam putih dan duotone di browser",
+  "summary": "Ubah foto menjadi monokrom atau duotone dua warna dengan pilihan warna bayangan dan sorotan.",
+  "description": "Sulap foto JPEG, PNG, atau WebP menjadi hitam putih atau duotone secara lokal di perangkat. Atur warna bayangan, sorotan, kontras, dan intensitas.",
+  "keywords": "filter foto hitam putih duotone sepia sianotipe editor gambar monokrom canvas",
+  "steps": [
+    "Seret atau pilih gambar JPEG, PNG, atau WebP hingga 20 MB dan 24 megapiksel.",
+    "Pilih preset seperti Hitam putih, Sepia, atau Sianotipe, atau atur warna bayangan dan sorotan sendiri.",
+    "Sesuaikan intensitas dan kontras, pilih keluaran PNG atau JPEG, lalu unduh gambar hasilnya."
+  ],
+  "example": "Dengan preset Sepia (bayangan #2b1d0e, sorotan #f6e7cb, kontras +10%, intensitas 100%), piksel RGB(51, 153, 204) memiliki luminans 0,5294, disesuaikan ke 0,5323, menjadi RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Bagaimana luminans hitam putih dihitung?",
+      "a": "Filter memakai luminans perseptual Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B) sehingga warna hijau tampak lebih terang daripada biru seperti penglihatan manusia."
+    },
+    {
+      "q": "Apakah ekspor PNG mempertahankan latar transparan?",
+      "a": "Ya. Pemrosesan piksel tidak mengubah kanal alfa setiap piksel. Pilih PNG untuk menjaga transparansi, atau JPEG untuk ukuran lebih kecil dengan latar putih."
+    },
+    {
+      "q": "Apakah foto saya diunggah ke server?",
+      "a": "Tidak. Dekode, pemetaan warna, dan ekspor berjalan lokal di Canvas API browser Anda."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Pilih gambar JPEG, PNG, atau WebP hingga 20 MB.",
+    "errorEncode": "Tidak dapat memproses gambar ini. Coba foto lain di bawah 24 megapiksel.",
+    "dropPrompt": "Lepas foto di sini",
+    "replaceImage": "Ganti gambar",
+    "chooseImage": "Pilih gambar",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Preset",
+    "presetBw": "Hitam putih",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Sianotipe",
+    "presetEmerald": "Zamrud",
+    "presetSunset": "Senja",
+    "presetPlum": "Plum",
+    "shadowColor": "Warna bayangan",
+    "highlightColor": "Warna sorotan",
+    "intensity": "Intensitas",
+    "contrast": "Kontras",
+    "output": "Keluaran",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Pratinjau",
+    "outputAlt": "Pratinjau foto berfilter",
+    "downloadImage": "Unduh gambar",
+    "clear": "Hapus",
+    "processing": "Memproses…",
+    "emptyPrompt": "Pilih foto untuk memulai"
+  }
+}
