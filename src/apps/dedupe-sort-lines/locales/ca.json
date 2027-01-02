@@ -1,0 +1,52 @@
+{
+  "name": "Elimina duplicats i ordena llistes",
+  "title": "Elimina línies duplicades i ordena llistes de text",
+  "summary": "Elimina duplicats, retalla espais, descarta línies buides i ordena alfabèticament, numèricament o per llargada.",
+  "description": "Neteja llistes de text: elimina duplicats i línies buides, retalla espais, mostra repeticions i ordena alfabèticament, numèricament o per llargada.",
+  "keywords": "eliminar duplicats ordenar llista alfabèticament neteja text línies úniques",
+  "steps": [
+    "Enganxa o escriu una llista de línies (fins a 1.000.000 de caràcters o 100.000 línies).",
+    "Tria l'ordre i activa l'eliminació de duplicats, majúscules/minúscules, retall d'espais o línies buides.",
+    "Revisa la llista neta i el resum de duplicats, i copia o descarrega el resultat com a fitxer de text."
+  ],
+  "example": "Amb 6 línies (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\"), retall d'espais, eliminació de línies buides i ordre natural A→Z sense distinció de majúscules, s'eliminen 1 línia buida i 1 duplicat (\"apple\"), deixant 4 línies: \"2 items\", \"10 items\", \"Apple\" i \"banana\".",
+  "faqs": [
+    {
+      "q": "Quina versió es conserva si no es distingeixen majúscules i minúscules?",
+      "a": "L'eina conserva sempre la primera aparició. Si \"Apple\" és a la línia 1 i \"apple\" a la línia 3, es manté \"Apple\" i s'elimina la repetició posterior."
+    },
+    {
+      "q": "En què es diferencien l'ordre natural A→Z i l'ordre numèric?",
+      "a": "L'ordre alfabètic usa ordenació natural per idioma perquè \"2 items\" vagi abans que \"10 items\" i els accents s'ordenin bé. L'ordre numèric classifica pel nombre inicial (incloent-hi negatius i decimals) i deixa les línies de text al final."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Línies d'entrada",
+    "clear": "Neteja",
+    "loadExample": "Carrega exemple",
+    "placeholder": "Enganxa un element per línia…",
+    "sortLabel": "Ordre",
+    "sortNone": "Mantén l'ordre original",
+    "sortAsc": "Alfabètic (A → Z)",
+    "sortDesc": "Alfabètic invers (Z → A)",
+    "sortLengthAsc": "Llargada de línia (més curta primer)",
+    "sortLengthDesc": "Llargada de línia (més llarga primer)",
+    "sortNumericAsc": "Valor numèric (menor primer)",
+    "sortNumericDesc": "Valor numèric (major primer)",
+    "dedupe": "Elimina línies duplicades",
+    "caseSensitive": "Distingeix majúscules i minúscules",
+    "trimLines": "Retalla espais inicials i finals",
+    "removeEmpty": "Elimina línies buides",
+    "outputHeading": "Llista neta",
+    "inputLines": "línies d'entrada",
+    "outputLines": "línies de sortida",
+    "removedDuplicates": "duplicats eliminats",
+    "removedEmpty": "buides eliminades",
+    "emptyPrompt": "Enganxa una llista de línies per netejar i ordenar.",
+    "errorLimit": "L'entrada supera el límit (màx. 1.000.000 de caràcters o 100.000 línies).",
+    "topDuplicatesHeading": "Línies més repetides",
+    "duplicateLineCol": "Línia",
+    "duplicateCountCol": "Recompte",
+    "emptyLineLabel": "(línia buida)"
+  }
+}

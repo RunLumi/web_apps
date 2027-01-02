@@ -1,0 +1,52 @@
+{
+  "name": "Poista kaksoiskappaleet ja lajittele",
+  "title": "Poista kaksoiskappaleet ja lajittele tekstilista",
+  "summary": "Poista toistuvat ja tyhjät rivit, siisti välilyönnit ja lajittele listat aakkos-, numero- tai pituusjärjestykseen.",
+  "description": "Siisti tekstilistoja: poista toistuvat ja tyhjät rivit, trimmaa välilyönnit, näe toistomäärät ja lajittele aakkosten, numeroiden tai pituuden mukaan.",
+  "keywords": "poista kaksoiskappaleet lajittele lista aakkosjärjestys rivien puhdistus uniikit rivit",
+  "steps": [
+    "Liitä tai kirjoita lista riveittäin (enintään 1 000 000 merkkiä tai 100 000 riviä).",
+    "Valitse lajittelujärjestys ja säädä kaksoiskappaleiden poisto, kirjainkoko, trimmaus ja tyhjien rivien poisto.",
+    "Tarkista siistitty lista ja toistojen määrä, kopioi tulos tai lataa se tekstitiedostona."
+  ],
+  "example": "Kun 6 riville (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") tehdään trimmaus, tyhjien poisto ja kirjainkoosta riippumaton luonnollinen A→Ö-lajittelu, poistetaan 1 tyhjä rivi ja 1 kaksoiskappale (\"apple\"), jolloin jäljelle jäävät \"2 items\", \"10 items\", \"Apple\" ja \"banana\".",
+  "faqs": [
+    {
+      "q": "Kumpi rivi säilytetään, kun kirjainkoko ei ole merkitsevä?",
+      "a": "Työkalu säilyttää aina ensimmäisen esiintymän. Jos \"Apple\" on rivillä 1 ja \"apple\" rivillä 3, \"Apple\" säilyy ja jälkimmäinen \"apple\" poistetaan."
+    },
+    {
+      "q": "Miten luonnollinen A→Ö- ja numeerinen lajittelu eroavat?",
+      "a": "Aakkosjärjestys käyttää kielen luonnollista järjestystä, joten \"2 items\" tulee ennen \"10 items\" ja å, ä, ö järjestyvät oikein. Numeerinen lajittelu järjestää alun luvun mukaan (myös negatiiviset ja desimaalit) ja siirtää tekstirivit loppuun."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Syöterivit",
+    "clear": "Tyhjennä",
+    "loadExample": "Lataa esimerkki",
+    "placeholder": "Liitä yksi kohde per rivi…",
+    "sortLabel": "Lajittelujärjestys",
+    "sortNone": "Säilytä alkuperäinen järjestys",
+    "sortAsc": "Aakkosjärjestys (A → Ö)",
+    "sortDesc": "Käänteinen aakkosjärjestys (Ö → A)",
+    "sortLengthAsc": "Rivin pituus (lyhin ensin)",
+    "sortLengthDesc": "Rivin pituus (pisin ensin)",
+    "sortNumericAsc": "Numeerinen arvo (pienin ensin)",
+    "sortNumericDesc": "Numeerinen arvo (suurin ensin)",
+    "dedupe": "Poista kaksoiskappaleet",
+    "caseSensitive": "Sama kirjainkoko vaaditaan",
+    "trimLines": "Poista alku- ja loppuvälilyönnit",
+    "removeEmpty": "Poista tyhjät rivit",
+    "outputHeading": "Siistitty lista",
+    "inputLines": "syöteriviä",
+    "outputLines": "tulosriviä",
+    "removedDuplicates": "kaksoiskappaletta poistettu",
+    "removedEmpty": "tyhjää poistettu",
+    "emptyPrompt": "Liitä rivit puhdistamista ja lajittelua varten.",
+    "errorLimit": "Syöte ylittää rajan (enintään 1 000 000 merkkiä tai 100 000 riviä).",
+    "topDuplicatesHeading": "Eniten toistuneet rivit",
+    "duplicateLineCol": "Rivi",
+    "duplicateCountCol": "Määrä",
+    "emptyLineLabel": "(tyhjä rivi)"
+  }
+}

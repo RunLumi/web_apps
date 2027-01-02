@@ -1,0 +1,52 @@
+{
+  "name": "Usuwanie duplikatów i sortowanie",
+  "title": "Usuń zduplikowane wiersze i posortuj listę alfabetycznie",
+  "summary": "Usuwaj duplikaty, przycinaj spacje, pomijaj puste wiersze i sortuj listy alfabetycznie, liczbowo lub po długości.",
+  "description": "Oczyszczaj listy tekstowe: usuwaj duplikaty i puste linie, przycinaj spacje, sprawdzaj powtórzenia i sortuj alfabetycznie, liczbowo lub po długości.",
+  "keywords": "usuń duplikaty wierszy sortowanie listy alfabetyczne unikalne linie czyszczenie tekstu",
+  "steps": [
+    "Wklej lub wpisz listę wierszy (maksymalnie 1 000 000 znaków lub 100 000 wierszy).",
+    "Wybierz kolejność sortowania i włącz usuwanie duplikatów, wielkość liter, przycinanie spacji lub usuwanie pustych linii.",
+    "Przejrzyj oczyszczoną listę i podsumowanie duplikatów, a następnie skopiuj wynik lub pobierz go jako plik tekstowy."
+  ],
+  "example": "Dla 6 wierszy (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") z przycinaniem, usuwaniem pustych linii i sortowaniem naturalnym A→Z bez rozróżniania wielkości liter usuwany jest 1 pusty wiersz i 1 duplikat (\"apple\"), zostawiając 4 wiersze: \"2 items\", \"10 items\", \"Apple\" i \"banana\".",
+  "faqs": [
+    {
+      "q": "Która wersja wiersza zostaje przy ignorowaniu wielkości liter?",
+      "a": "Narzędzie zawsze zachowuje pierwsze wystąpienie. Jeśli \"Apple\" jest w wierszu 1, a \"apple\" w wierszu 3, zachowane zostaje \"Apple\", a późniejsze \"apple\" jest usuwane."
+    },
+    {
+      "q": "Czym różni się sortowanie naturalne A→Z od liczbowego?",
+      "a": "Sortowanie alfabetyczne używa kolejności językowej, więc \"2 items\" jest przed \"10 items\", a polskie znaki sortują się poprawnie. Sortowanie liczbowe patrzy na początkową liczbę (z minusem i ułamkami) i umieszcza wiersze tekstowe na końcu."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Wiersze wejściowe",
+    "clear": "Wyczyść",
+    "loadExample": "Wczytaj przykład",
+    "placeholder": "Wklej po jednym elemencie w wierszu…",
+    "sortLabel": "Kolejność sortowania",
+    "sortNone": "Zachowaj pierwotną kolejność",
+    "sortAsc": "Alfabetycznie (A → Z)",
+    "sortDesc": "Odwrotnie alfabetycznie (Z → A)",
+    "sortLengthAsc": "Długość wiersza (od najkrótszego)",
+    "sortLengthDesc": "Długość wiersza (od najdłuższego)",
+    "sortNumericAsc": "Wartość liczbowa (rosnąco)",
+    "sortNumericDesc": "Wartość liczbowa (malejąco)",
+    "dedupe": "Usuń zduplikowane wiersze",
+    "caseSensitive": "Uwzględniaj wielkość liter",
+    "trimLines": "Usuń spacje na początku i końcu",
+    "removeEmpty": "Usuń puste wiersze",
+    "outputHeading": "Oczyszczona lista",
+    "inputLines": "wierszy wejściowych",
+    "outputLines": "wierszy wyjściowych",
+    "removedDuplicates": "duplikatów usunięto",
+    "removedEmpty": "pustych usunięto",
+    "emptyPrompt": "Wklej listę wierszy do oczyszczenia i sortowania.",
+    "errorLimit": "Dane przekraczają limit (maks. 1 000 000 znaków lub 100 000 wierszy).",
+    "topDuplicatesHeading": "Najczęściej powtarzane wiersze",
+    "duplicateLineCol": "Wiersz",
+    "duplicateCountCol": "Liczba",
+    "emptyLineLabel": "(pusty wiersz)"
+  }
+}

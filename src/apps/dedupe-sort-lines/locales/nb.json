@@ -1,0 +1,52 @@
+{
+  "name": "Fjern duplikater og sorter liste",
+  "title": "Fjern duplikate linjer og sorter tekstlister alfabetisk",
+  "summary": "Fjern duplikater, trim mellomrom, slett tomme linjer og sorter lister alfabetisk, numerisk eller etter lengde.",
+  "description": "Rydd opp i tekstlister: fjern duplikate linjer og tomme felt, trim mellomrom, vis antall gjentakelser og sorter alfabetisk, numerisk eller etter lengde.",
+  "keywords": "fjern duplikater sorter liste alfabetisk duplikate linjer tekstrenser unike linjer",
+  "steps": [
+    "Lim inn eller skriv en liste med linjer (opptil 1 000 000 tegn eller 100 000 linjer).",
+    "Velg sorteringsrekkefølge og slå på eller av duplikatfjerning, store/små bokstaver, trimming eller fjerning av tomme linjer.",
+    "Se over den ryddede listen og duplikatsammendraget, og kopier eller last ned resultatet som tekstfil."
+  ],
+  "example": "Med 6 linjer (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\"), trimming, fjerning av tomme linjer og skille-uavhengig naturlig A→Å-sortering fjernes 1 tom linje og 1 duplikat (\"apple\"), så 4 linjer står igjen: \"2 items\", \"10 items\", \"Apple\" og \"banana\".",
+  "faqs": [
+    {
+      "q": "Hvilken versjon beholdes når store og små bokstaver ignoreres?",
+      "a": "Verktøyet beholder alltid den første forekomsten. Hvis \"Apple\" står på linje 1 og \"apple\" på linje 3, beholdes \"Apple\" mens \"apple\" fjernes."
+    },
+    {
+      "q": "Hvordan skiller naturlig A→Å-sortering seg fra numerisk sortering?",
+      "a": "Alfabetisk sortering følger språkets naturlige orden så \"2 items\" kommer før \"10 items\" og æ, ø, å plasseres riktig. Numerisk sortering rangerer etter første tall (inkl. minus og desimaler) og legger tekstlinjer sist."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Inndatalinjer",
+    "clear": "Tøm",
+    "loadExample": "Last eksempel",
+    "placeholder": "Lim inn ett element per linje…",
+    "sortLabel": "Sorteringsrekkefølge",
+    "sortNone": "Behold opprinnelig rekkefølge",
+    "sortAsc": "Alfabetisk (A → Å)",
+    "sortDesc": "Omvendt alfabetisk (Å → A)",
+    "sortLengthAsc": "Linjelengde (kortest først)",
+    "sortLengthDesc": "Linjelengde (lengst først)",
+    "sortNumericAsc": "Numerisk verdi (lavest først)",
+    "sortNumericDesc": "Numerisk verdi (høyest først)",
+    "dedupe": "Fjern duplikate linjer",
+    "caseSensitive": "Skill mellom store og små bokstaver",
+    "trimLines": "Trim ledende og avsluttende mellomrom",
+    "removeEmpty": "Fjern tomme linjer",
+    "outputHeading": "Ryddet liste",
+    "inputLines": "inndatalinjer",
+    "outputLines": "utdatalinjer",
+    "removedDuplicates": "duplikater fjernet",
+    "removedEmpty": "tomme fjernet",
+    "emptyPrompt": "Lim inn en liste med linjer for å rydde og sortere.",
+    "errorLimit": "Inndata overskrider grensen (maks 1 000 000 tegn eller 100 000 linjer).",
+    "topDuplicatesHeading": "Mest gjentatte linjer",
+    "duplicateLineCol": "Linje",
+    "duplicateCountCol": "Antall",
+    "emptyLineLabel": "(tom linje)"
+  }
+}
