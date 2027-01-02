@@ -1,0 +1,56 @@
+{
+  "name": "JSON → Go & Rust Structs",
+  "title": "JSON-ஐ Go Struct, Rust Serde ஆக மாற்றுக",
+  "summary": "புத்திசாலித்தனமான புலப் பெயரிடல் மற்றும் null கணிப்புடன் JSON தரவிலிருந்து Go அல்லது Rust Serde கட்டமைப்புகளை உருவாக்குங்கள்.",
+  "description": "JSON-ஐ json குறியீடுகளுடன் Go struct ஆக அல்லது Option<T>, Vec<T> உடன் Rust Serde ஆக மாற்றவும். Go சுருக்கங்கள், null, Rust சொற்களை ஏற்கும்.",
+  "keywords": "json to go struct மாற்றி json to rust serde struct golang rust omitempty option",
+  "steps": [
+    "JSON தரவை (500 KB வரை) ஒட்டவும் அல்லது உள்ளமைக்கப்பட்ட API பயனர் மாதிரியைப் பயன்படுத்தவும்.",
+    "Go struct மற்றும் Rust Serde தாவல்களுக்கு இடையே மாறி, மூலக் கட்டமைப்பு பெயரை இட்டு omitempty, inline, any/interface{}, pub விருப்பங்களை அமைக்கவும்.",
+    "உருவாக்கப்பட்ட கட்டமைப்புப் புள்ளிவிவரங்களைச் சரிபார்த்து, குறியீட்டை நகலெடுக்கவும் அல்லது .go / .rs கோப்பாகப் பதிவிறக்கவும்."
+  ],
+  "example": "மூலப் பெயர் Account உடன் {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} உள்ளீடு Go-வில் Account (UserID int64, APIURL string, Type string, Posts []Post மற்றும் json omitempty) மற்றும் Post (ID int64, Summary *string) தரும். Rust Serde பயன்முறையில் pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>), pub struct Post (id: i64, summary: Option<String>) கிடைக்கும்.",
+  "faqs": [
+    {
+      "q": "Go சுருக்கெழுத்துகளும் Rust திறவுச்சொற்களும் எவ்வாறு கையாளப்படுகின்றன?",
+      "a": "Go புலப் பெயர்கள் ID, URL, API, HTTP, JSON, UUID போன்ற சுருக்கங்களைப் பெரிய எழுத்துகளில் வைக்கின்றன (api_url → APIURL, user_id → UserID). Rust புலங்கள் snake_case பயன்படுத்துகின்றன, விசை வேறுபட்டால் #[serde(rename = \"...\")] சேர்க்கின்றன, type, match, ref ஆகியவற்றை r#type, r#match, r#ref ஆக்குகின்றன. String, Vec, Option, Self, Serialize, Deserialize ஆகியவற்றுடன் முரண்படும் பெயர்கள் எண் பின்னொட்டைப் பெறும்."
+    },
+    {
+      "q": "null மதிப்புகள் மற்றும் மாறுபட்ட வரிசை உறுப்புகள் எவ்வாறு கையாளப்படுகின்றன?",
+      "a": "பொருள் வரிசையை ஆராயும்போது அனைத்து விசைகளும் ஒரே struct-இல் இணைக்கப்படுகின்றன. null ஆக உள்ள அல்லது சில உறுப்புகளில் இல்லாத புலங்கள் Go-வில் சுட்டிகளாகவும் (*T; slice மற்றும் any / interface{} மாறாது), Rust-இல் Option<T> ஆகவும் மாறும். கலந்த முழு எண்களும் தசமங்களும் float64 / f64 ஆகும்; காலி அல்லது பொருந்தாத வரிசைகள் any / interface{} அல்லது serde_json::Value பயன்படுத்தும்."
+    },
+    {
+      "q": "இந்தக் கருவி எனது JSON தரவைச் சேவையகத்தில் பதிவேற்றுமா?",
+      "a": "இல்லை. பகுப்பாய்வு, வகைக் கணிப்பு மற்றும் குறியீடு உருவாக்கம் ஆகியவை உங்கள் உலாவியிலேயே இயங்குகின்றன. உள்ளிடும் JSON எங்கும் அனுப்பப்படாது, சேமிக்கப்படாது, பக்க முகவரியிலும் சேர்க்கப்படாது."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON உள்ளீடு",
+    "inputPlaceholder": "இங்கே ஒரு JSON பொருள் அல்லது வரிசையை ஒட்டவும்…",
+    "formatJson": "JSON வடிவமைக்கவும்",
+    "loadSample": "மாதிரி ஏற்று",
+    "clear": "அழி",
+    "rootNameLabel": "மூல struct பெயர்",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "மூல struct பெயர்",
+    "jsonInputAria": "JSON உள்ளீடு",
+    "targetLabel": "வெளியீட்டு இலக்கு",
+    "targetGo": "Go கட்டமைப்பு",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "விருப்பங்கள்",
+    "omitEmptyToggle": "json குறிச்சொற்களில் omitempty சேர் (Go)",
+    "inlineToggle": "உள் கட்டமைப்புகளை inline சேர் (Go)",
+    "useAnyToggle": "interface{} பதிலாக any பயன்படுத்து (Go)",
+    "pubFieldsToggle": "struct மற்றும் புலங்களுக்கு pub சேர் (Rust)",
+    "outputHeading": "உருவாக்கப்பட்ட குறியீடு",
+    "emptyPrompt": "struct உருவாக்க JSON ஒட்டவும் அல்லது மாதிரி ஏற்று என்பதைக் கிளிக் செய்யவும்.",
+    "statStructs": "கட்டமைப்புகள்",
+    "statFields": "புலங்கள்",
+    "statNullable": "null அனுமதிப்பவை",
+    "statOptional": "விருப்பத்திற்குரியவை",
+    "errorTooLarge": "JSON 500 KB வரம்பை மீறியது. தரவைக் குறைத்து மீண்டும் முயற்சிக்கவும்.",
+    "errorMaxDepth": "JSON உள் அமைப்பு 32 நிலை வரம்பை மீறியது.",
+    "errorInvalidJson": "தவறான JSON தொடரியல்.",
+    "errorLineColumn": "வரி {line}, நெடுவரிசை {col}"
+  }
+}

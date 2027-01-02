@@ -1,0 +1,57 @@
+{
+  "name": "Extractor d'URL i dominis",
+  "title": "Extreu URL i dominis de text, HTML o Markdown",
+  "summary": "Treu enllaços HTTP, HTTPS, FTP i www. del text enganxat, neteja signes de puntuació i paràmetres de seguiment i exporta com a text, Markdown o CSV.",
+  "description": "Enganxa text, registres, HTML o Markdown per extreure enllaços i dominis, treure duplicats i etiquetes UTM i baixar la llista, Markdown o CSV.",
+  "keywords": "extreure url de text extractor de dominis analitzador enllaços treure parametres utm url a csv markdown",
+  "steps": [
+    "Enganxa qualsevol text, registre de servidor, fragment HTML o document Markdown (fins a 500.000 caràcters) al quadre d'entrada.",
+    "Ajusta l'eliminació de duplicats, el prefix www., els paràmetres UTM/de seguiment i l'ordre d'ordenació.",
+    "Canvia entre els modes URL, Dominis, Markdown i CSV, revisa la taula de dominis i copia o baixa el resultat."
+  ],
+  "example": "Amb la mostra integrada de 4 línies i 5 aparicions d'URL (incloent-hi un enllaç www.example.com, un duplicat entre parèntesis, puntuació final, una URL equilibrada de la Viquipèdia i paràmetres UTM), el filtre per defecte extreu 4 URL úniques de 3 dominis (developer.mozilla.org, en.wikipedia.org, www.example.com). Activar l'eliminació de paràmetres UTM fusiona els dos enllaços MDN en 3 URL úniques.",
+  "faqs": [
+    {
+      "q": "Com gestiona l'eina la puntuació final i els parèntesis tipus Viquipèdia?",
+      "a": "Els punts, comes, punt i coma, dos punts, signes d'exclamació i interrogació i cometes al final d'una URL s'eliminen automàticament. Els parèntesis de tancament només es treuen quan no estan equilibrats, de manera que https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) resta intacte. L'enllaç també s'atura en puntuació d'amplada completa com 。 、 i 」."
+    },
+    {
+      "q": "Quins paràmetres UTM i de seguiment s'eliminen quan s'activa la neteja?",
+      "a": "L'eina treu tots els paràmetres que comencen per utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) i identificadors habituals com fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid i igshid. Els paràmetres funcionals com plan=pro o page=2 es conserven."
+    },
+    {
+      "q": "Es pugen els meus registres o URL a cap servidor o es fan clicables?",
+      "a": "No. El text es processa al navegador i ni l'entrada ni la sortida s'envien, es desen ni s'afegeixen a l'adreça de la pàgina. Les URL extretes es mostren sempre com a text pla i mai com a enllaços clicables."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Text d'entrada",
+    "clear": "Neteja",
+    "loadSample": "Carrega mostra",
+    "placeholder": "Enganxa text, registres, Markdown o HTML amb URL…",
+    "sortLabel": "Ordre d'ordenació",
+    "sortOriginal": "Ordre original",
+    "sortAlpha": "Alfabètic (A → Z)",
+    "sortDomain": "Agrupa per domini (A → Z)",
+    "dedupe": "Elimina les URL duplicades",
+    "stripWww": "Elimina el prefix www.",
+    "stripTracking": "Elimina paràmetres UTM / seguiment",
+    "safetyNote": "Les URL extretes es mostren estrictament com a text pla (mai clicables). L'entrada no s'envia, no es desa ni s'afegeix a l'adreça.",
+    "outputHeading": "Sortida extreta",
+    "outputModeLabel": "Format de sortida",
+    "modeUrls": "URL",
+    "modeDomains": "Dominis",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "trobades en total",
+    "statUniqueUrls": "URL úniques",
+    "statUniqueDomains": "dominis únics",
+    "emptyPrompt": "Enganxa text amb URL o carrega la mostra per extreure enllaços i dominis.",
+    "noUrlsFound": "No s'ha trobat cap URL vàlida HTTP, HTTPS, FTP o www. al text d'entrada.",
+    "errorLimit": "L'entrada supera el límit de 500.000 caràcters. Escurça el text i torna-ho a provar.",
+    "domainTableHeading": "Desglossament per domini",
+    "colDomain": "Domini",
+    "colTotalLinks": "Total d'enllaços",
+    "colUniqueUrls": "URL úniques"
+  }
+}

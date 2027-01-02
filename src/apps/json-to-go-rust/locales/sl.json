@@ -1,0 +1,56 @@
+{
+  "name": "JSON v Go in Rust strukture",
+  "title": "Pretvorba JSON v Go struct in Rust Serde struct",
+  "summary": "Ustvarite idiomatične strukture Go ali Rust Serde iz podatkov JSON s pametnim poimenovanjem polj in prepoznavanjem vrednosti null.",
+  "description": "Pretvorite JSON v Go strukture z json oznakami ali Rust Serde z Option<T> in Vec<T>. Podpira kratice Go, null in ključne besede Rust.",
+  "keywords": "json v go struct pretvornik json v rust serde struct golang rust omitempty option",
+  "steps": [
+    "Prilepite podatke JSON (do 500 KB) ali pustite naložen vgrajeni primer uporabnika API.",
+    "Preklapljajte med zavihkoma Go struct in Rust Serde, določite ime korenske strukture ter prilagodite omitempty, inline gnezdenje, any/interface{} ali pub.",
+    "Preglejte statistiko ustvarjenih struktur, kopirajte kodo ali jo prenesite kot datoteko .go oziroma .rs."
+  ],
+  "example": "Vnos {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} s korenskim imenom Account ustvari Go strukturi Account (UserID int64, APIURL string, Type string, Posts []Post z oznakami json omitempty) in Post (ID int64, Summary *string). V načinu Rust Serde ustvari pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) in pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Kako se obravnavajo kratice Go in ključne besede Rust?",
+      "a": "Imena polj Go pišejo pogoste kratice ID, URL, API, HTTP, JSON in UUID z velikimi črkami (api_url → APIURL, user_id → UserID). Polja Rust uporabljajo snake_case, dodajo #[serde(rename = \"...\")] ob različnem ključu JSON ter zaščitijo besede type, match in ref kot r#type, r#match in r#ref. Imena, ki se ujemajo s String, Vec, Option, Self, Serialize ali Deserialize, dobijo številčno pripono."
+    },
+    {
+      "q": "Kako pretvornik obravnava vrednosti null in različne elemente polja?",
+      "a": "Pri pregledu polja objektov se vsi ključi združijo v eno strukturo. Polja z vrednostjo null ali manjkajoča v katerem koli elementu postanejo kazalci (*T) v Go (rezine in any / interface{} ostanejo enaki) ali Option<T> v Rustu. Mešana cela in decimalna števila se razširijo na float64 / f64, prazna ali nezdružljiva polja pa uporabijo any / interface{} ali serde_json::Value."
+    },
+    {
+      "q": "Ali to orodje naloži moj JSON na strežnik?",
+      "a": "Ne. Razčlenjevanje, sklepanje o tipih in ustvarjanje kode potekajo v vašem brskalniku. Vneseni JSON se nikoli ne pošlje, ne shrani in ne doda v naslov strani."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vhodni JSON",
+    "inputPlaceholder": "Sem prilepite objekt ali polje JSON…",
+    "formatJson": "Oblikuj JSON",
+    "loadSample": "Naloži primer",
+    "clear": "Počisti",
+    "rootNameLabel": "Ime korenske strukture",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Ime korenske strukture",
+    "jsonInputAria": "Vhodni JSON",
+    "targetLabel": "Ciljni zapis",
+    "targetGo": "Struktura Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Možnosti",
+    "omitEmptyToggle": "Dodaj omitempty v oznake json (Go)",
+    "inlineToggle": "Vgnezdi strukture kot inline (Go)",
+    "useAnyToggle": "Uporabi any namesto interface{} (Go)",
+    "pubFieldsToggle": "Dodaj vidnost pub strukturam in poljem (Rust)",
+    "outputHeading": "Ustvarjena koda",
+    "emptyPrompt": "Prilepite JSON ali kliknite Naloži primer za ustvarjanje struktur.",
+    "statStructs": "Strukture",
+    "statFields": "Polja",
+    "statNullable": "Dovoljujejo null",
+    "statOptional": "Izbirna",
+    "errorTooLarge": "JSON presega omejitev 500 KB. Skrajšajte podatke in poskusite znova.",
+    "errorMaxDepth": "Gnezdenje JSON presega največjo globino 32 ravni.",
+    "errorInvalidJson": "Neveljavna sintaksa JSON.",
+    "errorLineColumn": "Vrstica {line}, stolpec {col}"
+  }
+}

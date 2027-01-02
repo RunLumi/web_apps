@@ -1,0 +1,56 @@
+{
+  "name": "JSON → Go & Rust Structs",
+  "title": "JSON ను Go Struct, Rust Serde గా మార్చండి",
+  "summary": "స్మార్ట్ ఫీల్డ్ నామకరణం మరియు null అంచనాతో JSON నుండి స్పష్టమైన Go లేదా Rust Serde స్ట్రక్ట్‌లను రూపొందించండి.",
+  "description": "JSON ను json ట్యాగ్‌లతో Go struct గా లేదా Option<T>, Vec<T> తో Rust Serde గా మార్చండి. Go సంక్షిప్తాలు, null, Rust కీవర్డ్‌లను నిర్వహిస్తుంది.",
+  "keywords": "json to go struct కన్వర్టర్ json to rust serde struct golang rust omitempty option",
+  "steps": [
+    "JSON పేలోడ్ (గరిష్టంగా 500 KB) పేస్ట్ చేయండి లేదా అంతర్నిర్మిత API వినియోగదారు నమూనాను అలాగే ఉంచండి.",
+    "Go struct మరియు Rust Serde ట్యాబ్‌ల మధ్య మారి, రూట్ struct పేరు ఇచ్చి omitempty, ఇన్‌లైన్ నెస్టింగ్, any/interface{} లేదా pub ఎంపికలను సవరించండి.",
+    "రూపొందించిన స్ట్రక్ట్ గణాంకాలను చూసి, కోడ్‌ను కాపీ చేయండి లేదా .go / .rs ఫైల్‌గా డౌన్‌లోడ్ చేయండి."
+  ],
+  "example": "రూట్ పేరు Account తో {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} ఇస్తే Go లో Account (UserID int64, APIURL string, Type string, Posts []Post మరియు json omitempty ట్యాగ్‌లు), Post (ID int64, Summary *string) వస్తాయి. Rust Serde మోడ్‌లో pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>), pub struct Post (id: i64, summary: Option<String>) రూపొందుతాయి.",
+  "faqs": [
+    {
+      "q": "Go సంక్షిప్తాలు మరియు Rust కీవర్డ్‌లను ఎలా నిర్వహిస్తారు?",
+      "a": "Go ఫీల్డ్ పేర్లు ID, URL, API, HTTP, JSON, UUID వంటి సంక్షిప్తాలను పెద్ద అక్షరాల్లో ఉంచుతాయి (api_url → APIURL, user_id → UserID). Rust ఫీల్డ్‌లు snake_case వాడి, JSON కీ మారినప్పుడు #[serde(rename = \"...\")] చేరుస్తాయి మరియు type, match, ref వంటి కీవర్డ్‌లను r#type, r#match, r#ref గా మారుస్తాయి. String, Vec, Option, Self, Serialize, Deserialize తో పోటీపడే పేర్లకు సంఖ్య చేరుతుంది."
+    },
+    {
+      "q": "null విలువలు మరియు అసమాన అర్రే అంశాలను సాధనం ఎలా చూస్తుంది?",
+      "a": "ఆబ్జెక్ట్ అర్రేను స్కాన్ చేస్తున్నప్పుడు అన్ని కీలను ఒకే struct లో కలుపుతుంది. null గా ఉన్న లేదా ఏదైనా అంశంలో లేని ఫీల్డ్‌లు Go లో పాయింటర్లు (*T; slice మరియు any / interface{} మారవు) లేదా Rust లో Option<T> అవుతాయి. మిశ్రమ పూర్ణాంకాలు, దశాంశాలు float64 / f64 అవుతాయి; ఖాళీ లేదా సరిపోని అర్రేలు any / interface{} లేదా serde_json::Value వాడతాయి."
+    },
+    {
+      "q": "ఈ సాధనం నా JSON ను సర్వర్‌కు అప్‌లోడ్ చేస్తుందా?",
+      "a": "లేదు. పార్సింగ్, టైప్ అంచనా మరియు కోడ్ రూపకల్పన మీ బ్రౌజర్‌లోనే జరుగుతాయి. మీరు నమోదు చేసిన JSON ఎప్పుడూ పంపబడదు, సేవ్ చేయబడదు లేదా పేజీ చిరునామాకు చేర్చబడదు."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON ఇన్‌పుట్",
+    "inputPlaceholder": "ఇక్కడ JSON ఆబ్జెక్ట్ లేదా అర్రే పేస్ట్ చేయండి…",
+    "formatJson": "JSON ఫార్మాట్ చేయి",
+    "loadSample": "నమూనా లోడ్ చేయి",
+    "clear": "తొలగించు",
+    "rootNameLabel": "రూట్ struct పేరు",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "రూట్ struct పేరు",
+    "jsonInputAria": "JSON ఇన్‌పుట్",
+    "targetLabel": "అవుట్‌పుట్ లక్ష్యం",
+    "targetGo": "Go స్ట్రక్ట్",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "ఎంపికలు",
+    "omitEmptyToggle": "json ట్యాగ్‌లలో omitempty చేర్చు (Go)",
+    "inlineToggle": "నెస్టెడ్ స్ట్రక్ట్‌లను ఇన్‌లైన్ ఉంచు (Go)",
+    "useAnyToggle": "interface{} బదులు any వాడు (Go)",
+    "pubFieldsToggle": "స్ట్రక్ట్‌లు, ఫీల్డ్‌లకు pub చేర్చు (Rust)",
+    "outputHeading": "రూపొందించిన కోడ్",
+    "emptyPrompt": "struct రూపొందించడానికి JSON పేస్ట్ చేయండి లేదా నమూనా లోడ్ చేయి క్లిక్ చేయండి.",
+    "statStructs": "స్ట్రక్ట్‌లు",
+    "statFields": "ఫీల్డ్‌లు",
+    "statNullable": "null సాధ్యం",
+    "statOptional": "ఐచ్ఛికం",
+    "errorTooLarge": "JSON 500 KB పరిమితిని మించింది. డేటా తగ్గించి మళ్లీ ప్రయత్నించండి.",
+    "errorMaxDepth": "JSON నెస్టింగ్ గరిష్ట 32 స్థాయిలను దాటింది.",
+    "errorInvalidJson": "చెల్లని JSON సింటాక్స్.",
+    "errorLineColumn": "పంక్తి {line}, నిలువు వరుస {col}"
+  }
+}

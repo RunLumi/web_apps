@@ -1,0 +1,57 @@
+{
+  "name": "Extraktor URL a domén",
+  "title": "Extrahovat URL a domény z textu, HTML či Markdownu",
+  "summary": "Vytáhněte odkazy HTTP, HTTPS, FTP a www. z vloženého textu, očistěte interpunkci a sledovací parametry a exportujte jako text, Markdown nebo CSV.",
+  "description": "Vložte text, logy, HTML nebo Markdown pro extrakci odkazů a domén, odstranění duplicit a UTM tagů i stažení jako seznam, Markdown či CSV.",
+  "keywords": "extrahovat url z textu extraktor domén parser odkazů odstranit utm parametry url do csv markdown",
+  "steps": [
+    "Vložte do vstupního pole prostý text, serverové logy, HTML úryvek nebo dokument Markdown (až 500 000 znaků).",
+    "Upravte odstraňování duplicit, předpony www., UTM/sledovacích parametrů a řazení pro vyčištění odkazů.",
+    "Přepínejte mezi výstupními režimy URL, Domény, Markdown a CSV, projděte tabulku domén a zkopírujte nebo stáhněte výsledek."
+  ],
+  "example": "Vestavěná 4řádková ukázka s 5 výskyty URL (včetně holého odkazu www.example.com, duplikátu v závorce, koncové interpunkce, vyvážené URL z Wikipedie a UTM parametrů) standardně najde 4 jedinečné URL ze 3 domén (developer.mozilla.org, en.wikipedia.org, www.example.com). Zapnutí „Odstranit UTM / sledovací parametry“ sloučí oba odkazy MDN do 3 jedinečných URL.",
+  "faqs": [
+    {
+      "q": "Jak nástroj zpracovává koncovou interpunkci a závorky jako u Wikipedie?",
+      "a": "Interpunkce na konci adresy (tečky, čárky, středníky, dvojtečky, vykřičníky, otazníky a uvozovky) se odstraní automaticky. Uzavírací závorky se odebírají jen tehdy, jsou-li nevyvážené, takže odkazy jako https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) zůstanou celé. Odkaz končí také u znaků plné šířky jako 。 、 a 」."
+    },
+    {
+      "q": "Které UTM a sledovací parametry se při čištění odstraní?",
+      "a": "Nástroj odebere všechny parametry začínající na utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) a běžné reklamní identifikátory jako fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid a igshid. Funkční parametry jako plan=pro nebo page=2 zůstávají."
+    },
+    {
+      "q": "Nahrávají se moje logy nebo odkazy na server a jsou klikací?",
+      "a": "Ne. Text se zpracovává ve vašem prohlížeči a ani vstup, ani výstup se neodesílá, neukládá ani nepřidává do adresy stránky. Extrahované URL se vždy zobrazují jako prostý text, nikoli jako klikací odkazy."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vstupní text",
+    "clear": "Vymazat",
+    "loadSample": "Načíst ukázku",
+    "placeholder": "Vložte text, logy, Markdown nebo HTML obsahující URL…",
+    "sortLabel": "Pořadí řazení",
+    "sortOriginal": "Původní pořadí",
+    "sortAlpha": "Abecedně (A → Z)",
+    "sortDomain": "Seskupit podle domény (A → Z)",
+    "dedupe": "Odstranit duplicitní URL",
+    "stripWww": "Odstranit předponu www.",
+    "stripTracking": "Odstranit UTM / sledovací parametry",
+    "safetyNote": "Extrahované URL se zobrazují výhradně jako prostý text (nejsou klikací). Vstup se neodesílá, neukládá ani nepřidává do adresy stránky.",
+    "outputHeading": "Extrahovaný výstup",
+    "outputModeLabel": "Výstupní formát",
+    "modeUrls": "URL adresy",
+    "modeDomains": "Domény",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "nalezeno celkem",
+    "statUniqueUrls": "jedinečných URL",
+    "statUniqueDomains": "jedinečných domén",
+    "emptyPrompt": "Vložte text s adresami URL nebo načtěte ukázku pro vytažení odkazů a domén.",
+    "noUrlsFound": "Ve vstupním textu nebyly nalezeny žádné platné adresy HTTP, HTTPS, FTP ani www.",
+    "errorLimit": "Vstup překračuje limit 500 000 znaků. Zkraťte text a zkuste to znovu.",
+    "domainTableHeading": "Rozpis domén",
+    "colDomain": "Doména",
+    "colTotalLinks": "Celkem odkazů",
+    "colUniqueUrls": "Jedinečné URL"
+  }
+}

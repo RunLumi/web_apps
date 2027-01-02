@@ -1,0 +1,57 @@
+{
+  "name": "Ekstraktor URL i domen",
+  "title": "Wyodrębnij adresy URL i domeny z tekstu lub HTML",
+  "summary": "Wyciągaj linki HTTP, HTTPS, FTP i www. z wklejonego tekstu, przycinaj znaki przestankowe, usuwaj parametry śledzące i eksportuj jako tekst, Markdown lub CSV.",
+  "description": "Wklej tekst, logi, HTML lub Markdown, aby wyodrębnić linki i domeny, usunąć duplikaty oraz tagi UTM i pobrać listę, Markdown lub CSV.",
+  "keywords": "wyodrębnij url z tekstu ekstraktor domen parser linków usuń parametry utm url do csv markdown",
+  "steps": [
+    "Wklej dowolny tekst, logi serwera, fragment HTML lub dokument Markdown (do 500 000 znaków) w polu wejściowym.",
+    "Ustaw usuwanie duplikatów, przedrostka www., parametrów UTM/śledzących oraz kolejność sortowania.",
+    "Przełączaj między trybami Adresy URL, Domeny, Markdown i CSV, sprawdź tabelę domen i skopiuj lub pobierz wynik."
+  ],
+  "example": "Wbudowany 4-wierszowy przykład z 5 wystąpieniami URL (w tym goły link www.example.com, duplikat w nawiasie, końcowa interpunkcja, zrównoważony URL z Wikipedii i parametry UTM) domyślnie daje 4 unikalne adresy z 3 domen (developer.mozilla.org, en.wikipedia.org, www.example.com). Włączenie „Usuń parametry UTM / śledzące” łączy oba linki MDN w 3 unikalne adresy.",
+  "faqs": [
+    {
+      "q": "Jak narzędzie radzi sobie z interpunkcją końcową i nawiasami z Wikipedii?",
+      "a": "Końcowe kropki, przecinki, średniki, dwukropki, wykrzykniki, pytajniki i cudzysłowy są usuwane automatycznie. Nawiasy zamykające usuwa się wyłącznie wtedy, gdy nie mają pary, więc linki takie jak https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) pozostają nienaruszone. Link kończy się też na znakach pełnej szerokości jak 。 、 i 」."
+    },
+    {
+      "q": "Jakie parametry UTM i śledzące są usuwane po włączeniu czyszczenia?",
+      "a": "Usuwane są wszystkie parametry zaczynające się od utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) oraz popularne identyfikatory kliknięć reklam: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid i igshid. Funkcjonalne parametry jak plan=pro czy page=2 zostają."
+    },
+    {
+      "q": "Czy wklejone logi lub linki są wysyłane na serwer albo zamieniane w klikalne?",
+      "a": "Nie. Tekst jest przetwarzany w przeglądarce; ani wejście, ani wynik nie są wysyłane, zapisywane ani dodawane do adresu strony. Wyodrębnione adresy URL zawsze wyświetlane są jako zwykły tekst, nigdy jako klikalne linki."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Tekst źródłowy",
+    "clear": "Wyczyść",
+    "loadSample": "Wczytaj przykład",
+    "placeholder": "Wklej tekst, logi, Markdown lub HTML zawierający adresy URL…",
+    "sortLabel": "Kolejność sortowania",
+    "sortOriginal": "Pierwotna kolejność",
+    "sortAlpha": "Alfabetycznie (A → Z)",
+    "sortDomain": "Grupuj według domeny (A → Z)",
+    "dedupe": "Usuń zduplikowane URL",
+    "stripWww": "Usuń przedrostek www.",
+    "stripTracking": "Usuń parametry UTM / śledzące",
+    "safetyNote": "Wyodrębnione adresy URL są wyświetlane wyłącznie jako zwykły tekst (nieklikalne). Dane wejściowe nie są wysyłane, zapisywane ani dodawane do adresu.",
+    "outputHeading": "Wyodrębniony wynik",
+    "outputModeLabel": "Format wyjścia",
+    "modeUrls": "Adresy URL",
+    "modeDomains": "Domeny",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "znalezionych łącznie",
+    "statUniqueUrls": "unikalnych URL",
+    "statUniqueDomains": "unikalnych domen",
+    "emptyPrompt": "Wklej tekst z adresami URL lub wczytaj przykład, aby wyodrębnić linki i domeny.",
+    "noUrlsFound": "Nie znaleziono prawidłowych adresów HTTP, HTTPS, FTP ani www. w tekście wejściowym.",
+    "errorLimit": "Tekst przekracza limit 500 000 znaków. Skróć go i spróbuj ponownie.",
+    "domainTableHeading": "Podział domen",
+    "colDomain": "Domena",
+    "colTotalLinks": "Łącznie linków",
+    "colUniqueUrls": "Unikalne URL"
+  }
+}
