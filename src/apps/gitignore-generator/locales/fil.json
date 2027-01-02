@@ -1,0 +1,59 @@
+{
+  "name": "Tagagawa ng .gitignore File",
+  "title": "Tagagawa ng .gitignore: Node.js, Python, Rust at Docker",
+  "summary": "Pagsamahin ang 30 piling .gitignore template na may pag-alis ng duplicate, sariling patakaran, paghahanap, at pag-download.",
+  "description": "Gumawa ng .gitignore sa browser mula sa 30 template: Node.js, Python, Rust, Docker, VS Code, at .env. Alisin ang duplicate at magdagdag ng rules.",
+  "keywords": "gitignore generator template ng gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Pumili ng mabilis na preset o maghanap at i-toggle ang alinman sa 30 template para sa mga wika, framework, IDE, OS, at secrets.",
+    "Opsyonal na magdagdag ng sariling rules ng proyekto at panatilihing naka-on ang deduplication para maalis ang magkaparehong linya habang nananatili ang mga heading.",
+    "Suriin ang preview ng .gitignore at bilang ng rule, pagkatapos ay kopyahin ang output o i-download agad ang file."
+  ],
+  "example": "Pinagsasama ng preset na Full-stack monorepo (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows, at .env / Secrets) ang 8 template at 101 raw rules. Kapag naka-on ang deduplication, 10 magkaparehong entry (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log, at *.pid) ang inaalis habang nananatili ang section headers, na nagbibigay ng 91 natatanging rules sa 106 linya at pinapanatiling tracked ang !.env.example pagkatapos ng .env.*.",
+  "faqs": [
+    {
+      "q": "Nasa .gitignore na ang file pero tina-track pa rin ito ng Git. Paano ito ayusin?",
+      "a": "Gumagana lang ang .gitignore sa mga untracked file. Para ihinto ang pag-track sa naka-commit nang file nang hindi binubura sa disk, patakbuhin ang `git rm --cached path/to/file` (o `git rm -r --cached path/to/dir` para sa folder) at i-commit ang pagbabago. Hindi na susundan ang mga susunod na edit."
+    },
+    {
+      "q": "Bakit dapat i-ignore ang .env pero i-commit ang .env.example?",
+      "a": "Madalas naglalaman ang totoong .env ng API keys, database URLs, at pribadong tokens na hindi dapat pumasok sa Git history. Ang malinis na .env.example na may placeholder ay nagsisilbing gabay ng team at CI. Inilalagay ng tool na ito ang !.env.example, !.env.sample, at !.env.template pagkatapos ng .env.* para manatiling tracked ang sample files."
+    },
+    {
+      "q": "Ano ang dapat ilagay sa global .gitignore kumpara sa .gitignore ng repo?",
+      "a": "Ilagay ang build artifacts, dependency folders, at shared framework outputs (tulad ng node_modules/, dist/, __pycache__/, at target/) sa .gitignore ng repo para pare-pareho ang rules ng lahat. Ilagay ang personal editor files at OS clutter (tulad ng .DS_Store, Thumbs.db, o Vim swap files) sa global file gamit ang `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Maghanap ng stack",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Mabilis na preset",
+    "presetJsTsWeb": "JS/TS na web app",
+    "presetPythonDataApi": "Python data/API",
+    "presetRustCli": "Rust CLI tool",
+    "presetFullstackMonorepo": "Full-stack monorepo",
+    "templatesHeading": "Mga template ng stack",
+    "selectDefault": "Ibalik sa default",
+    "clearAll": "Burahin lahat",
+    "noSearchMatches": "Walang template na tugma sa hinahanap mo.",
+    "groupLanguages": "Mga wika at runtime",
+    "groupFrameworks": "Mga framework at build",
+    "groupIdes": "Mga IDE at editor",
+    "groupOs": "OS at secrets",
+    "customRulesLabel": "Sariling pattern (isa bawat linya)",
+    "customRulesPlaceholder": "# Mga patakaran ng proyekto\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Sumusuporta sa # komento, / sa dulo para sa folder, at ! para isama muli ang file.",
+    "deduplicateLabel": "Alisin ang magkaparehong rule",
+    "outputHeading": "Nabuong .gitignore",
+    "previewLabel": "Preview ng .gitignore",
+    "statTemplates": "Mga template",
+    "statRules": "Mga rule",
+    "statDuplicates": "Naalis na duplicate",
+    "statLines": "Mga linya",
+    "selectedHeading": "Napili",
+    "noSelected": "Wala",
+    "emptyState": "Pumili ng isa o higit pang template o magdagdag ng sariling pattern para mabuo ang .gitignore file.",
+    "errorCustomTooLong": "Lumampas ang sariling pattern sa limitasyong 4,000 karakter.",
+    "errorTooManyTemplates": "Hanggang 30 template lang ang puwedeng piliin nang sabay."
+  }
+}

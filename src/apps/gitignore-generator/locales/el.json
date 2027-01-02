@@ -1,0 +1,59 @@
+{
+  "name": "Γεννήτρια αρχείου .gitignore",
+  "title": "Γεννήτρια .gitignore για Node.js, Python, Rust & Docker",
+  "summary": "Συνδυάστε 30 επιλεγμένα πρότυπα .gitignore με αφαίρεση διπλοτύπων, προσαρμοσμένους κανόνες, αναζήτηση και λήψη.",
+  "description": "Δημιουργήστε .gitignore στον περιηγητή από 30 πρότυπα: Node.js, Python, Rust, Docker, VS Code και .env. Αφαιρέστε διπλότυπα και προσθέστε κανόνες.",
+  "keywords": "γεννήτρια gitignore πρότυπο gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Επιλέξτε έναν γρήγορο συνδυασμό ή αναζητήστε και ενεργοποιήστε όποια από τα 30 πρότυπα θέλετε για γλώσσες, frameworks, IDE, λειτουργικά συστήματα και μυστικά.",
+    "Προαιρετικά προσθέστε κανόνες του έργου σας στα προσαρμοσμένα μοτίβα και αφήστε ενεργή την αφαίρεση διπλοτύπων για καθαρές ενότητες με διατήρηση των επικεφαλίδων.",
+    "Ελέγξτε την προεπισκόπηση του .gitignore και τον αριθμό κανόνων, έπειτα αντιγράψτε την έξοδο ή κατεβάστε το αρχείο."
+  ],
+  "example": "Ο συνδυασμός Full-stack monorepo (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows και .env / Secrets) ενώνει 8 πρότυπα και 101 αρχικούς κανόνες. Με ενεργή την αφαίρεση διπλοτύπων, διαγράφονται 10 επικαλυπτόμενες καταχωρίσεις (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log και *.pid) διατηρώντας τις επικεφαλίδες, δίνοντας 91 μοναδικούς κανόνες σε 106 γραμμές και κρατώντας το !.env.example αμέσως μετά το .env.*.",
+  "faqs": [
+    {
+      "q": "Ένα αρχείο υπάρχει στο .gitignore, αλλά το Git το παρακολουθεί ακόμα. Πώς το διορθώνω;",
+      "a": "Οι κανόνες στο .gitignore επηρεάζουν μόνο μη παρακολουθούμενα αρχεία. Για να σταματήσετε την παρακολούθηση ενός ήδη δεσμευμένου αρχείου διατηρώντας το στον δίσκο, εκτελέστε `git rm --cached path/to/file` (ή `git rm -r --cached path/to/dir` για φάκελο) και κάντε commit την αλλαγή. Οι μελλοντικές αλλαγές θα αγνοούνται."
+    },
+    {
+      "q": "Γιατί να αγνοώ τα αρχεία .env αλλά να κάνω commit το .env.example;",
+      "a": "Τα πραγματικά αρχεία .env συχνά περιέχουν κλειδιά API, URL βάσεων δεδομένων και ιδιωτικά tokens που δεν πρέπει να μπουν στο ιστορικό του Git. Ένα καθαρό .env.example με ενδεικτικές τιμές τεκμηριώνει τις απαραίτητες μεταβλητές για την ομάδα και το CI. Η γεννήτρια τοποθετεί !.env.example, !.env.sample και !.env.template αμέσως μετά το .env.* ώστε τα παραδείγματα να παραμένουν υπό παρακολούθηση."
+    },
+    {
+      "q": "Τι μπαίνει στο καθολικό .gitignore και τι στο .gitignore του αποθετηρίου;",
+      "a": "Βάλτε τα αρχεία κατασκευής, φακέλους εξαρτήσεων και κοινές εξόδους frameworks (όπως node_modules/, dist/, __pycache__/ και target/) στο .gitignore του αποθετηρίου ώστε όλοι να μοιράζονται τους ίδιους κανόνες. Βάλτε προσωπικά αρχεία editor και λειτουργικού (όπως .DS_Store, Thumbs.db ή Vim swap) στο καθολικό αρχείο μέσω `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Αναζήτηση τεχνολογιών",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Γρήγοροι συνδυασμοί",
+    "presetJsTsWeb": "Εφαρμογή Web JS/TS",
+    "presetPythonDataApi": "Python δεδομένα/API",
+    "presetRustCli": "CLI σε Rust",
+    "presetFullstackMonorepo": "Full-stack monorepo",
+    "templatesHeading": "Πρότυπα τεχνολογιών",
+    "selectDefault": "Επαναφορά προεπιλογών",
+    "clearAll": "Εκκαθάριση όλων",
+    "noSearchMatches": "Κανένα πρότυπο δεν ταιριάζει στην αναζήτηση.",
+    "groupLanguages": "Γλώσσες & runtimes",
+    "groupFrameworks": "Frameworks & build",
+    "groupIdes": "IDE & editors",
+    "groupOs": "Λειτουργικά & μυστικά",
+    "customRulesLabel": "Προσαρμοσμένα μοτίβα (ένα ανά γραμμή)",
+    "customRulesPlaceholder": "# Εξαιρέσεις ειδικά για το έργο\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Υποστηρίζει σχόλια #, τελικό / για φακέλους και ! για επανένταξη αρχείων.",
+    "deduplicateLabel": "Αφαίρεση επικαλυπτόμενων κανόνων",
+    "outputHeading": "Δημιουργημένο .gitignore",
+    "previewLabel": "Προεπισκόπηση .gitignore",
+    "statTemplates": "Πρότυπα",
+    "statRules": "Κανόνες",
+    "statDuplicates": "Αφαιρεμένα διπλότυπα",
+    "statLines": "Γραμμές",
+    "selectedHeading": "Επιλεγμένα",
+    "noSelected": "Κανένα",
+    "emptyState": "Επιλέξτε ένα ή περισσότερα πρότυπα ή προσθέστε προσαρμοσμένα μοτίβα για να δημιουργήσετε το αρχείο .gitignore.",
+    "errorCustomTooLong": "Τα προσαρμοσμένα μοτίβα υπερβαίνουν το όριο των 4.000 χαρακτήρων.",
+    "errorTooManyTemplates": "Μπορείτε να επιλέξετε έως 30 πρότυπα ταυτόχρονα."
+  }
+}

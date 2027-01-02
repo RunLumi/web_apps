@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore faili generaator",
+  "title": ".gitignore generaator: Node.js, Python, Rust ja Docker",
+  "summary": "Ühenda 30 valitud .gitignore malli duplikaatide eemaldamise, oma reeglite, otsingu ja kohese allalaadimisega.",
+  "description": "Loo brauseris .gitignore 30 mallist: Node.js, Python, Rust, Docker, VS Code ja .env. Eemalda duplikaadid ja lisa oma reeglid.",
+  "keywords": "gitignore generaator gitignore mall nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Vali kiirkomplekt või otsi ja lülita sisse sobivad 30 mallist keelte, raamistike, IDE-de, operatsioonisüsteemide ja saladuste jaoks.",
+    "Soovi korral lisa projekti erireeglid kohandatud mustrite kasti ja hoia duplikaatide eemaldamine sees, et kattuvad read eemaldataks pealkirju säilitades.",
+    "Vaata loodud .gitignore eelvaadet ja reeglite arvu, seejärel kopeeri tulemus või laadi fail otse alla."
+  ],
+  "example": "Full-stack monorepo komplekt (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows ja .env / Secrets) ühendab 8 malli ja 101 toorreeglit. Duplikaatide eemaldamisega kustutatakse 10 kattuvat kirjet (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log ja *.pid), jättes alles jaotiste pealkirjad — tulemuseks on 91 unikaalset reeglit 106 real ja jälgitav !.env.example kohe pärast .env.*.",
+  "faqs": [
+    {
+      "q": "Fail on .gitignore-is, aga Git jälgib seda endiselt. Kuidas seda parandada?",
+      "a": "Muster failis .gitignore mõjutab ainult jälgimata faile. Juba commit'itud faili jälgimise lõpetamiseks ja kettale jätmiseks käivita `git rm --cached path/to/file` (kausta jaoks `git rm -r --cached path/to/dir`) ning tee commit. Edasisi muudatusi eiratakse."
+    },
+    {
+      "q": "Miks eirata .env faile, aga commit'ida .env.example?",
+      "a": "Päris .env failid sisaldavad sageli API-võtmeid, andmebaaside URL-e ja privaatseid tokeneid, mis ei tohi sattuda Giti ajalukku. Puhas .env.example näidisväärtustega dokumenteerib meeskonnale ja CI-le vajalikud muutujad. See generaator lisab !.env.example, !.env.sample ja !.env.template kohe pärast .env.*, et näidised jääksid jälgitavaks."
+    },
+    {
+      "q": "Mis käib globaalsesse .gitignore faili ja mis hoidla faili?",
+      "a": "Pane projekti ehitusfailid, sõltuvuste kaustad ja ühised raamistiku väljundid (nt node_modules/, dist/, __pycache__/ ja target/) hoidla .gitignore faili, et kõigil oleksid samad reeglid. Isiklikud redaktori- ja OS-failid (nt .DS_Store, Thumbs.db või Vim swap-failid) pane globaalsesse faili käsuga `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Otsi tehnoloogiaid",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Kiirkomplektid",
+    "presetJsTsWeb": "JS/TS veebirakendus",
+    "presetPythonDataApi": "Python andmed/API",
+    "presetRustCli": "Rusti CLI-tööriist",
+    "presetFullstackMonorepo": "Full-stack monorepo",
+    "templatesHeading": "Tehnoloogia mallid",
+    "selectDefault": "Taasta vaikimisi",
+    "clearAll": "Tühjenda kõik",
+    "noSearchMatches": "Ükski mall ei vasta otsingule.",
+    "groupLanguages": "Keeled ja käituskeskkonnad",
+    "groupFrameworks": "Raamistikud ja ehitamine",
+    "groupIdes": "IDE-d ja redaktorid",
+    "groupOs": "OS ja saladused",
+    "customRulesLabel": "Kohandatud mustrid (üks rea kohta)",
+    "customRulesPlaceholder": "# Projekti erireeglid\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Toetab #-kommentaare, lõpus olevat / kaustadele ja ! failide uuesti kaasamiseks.",
+    "deduplicateLabel": "Eemalda kattuvad reeglid",
+    "outputHeading": "Loodud .gitignore",
+    "previewLabel": ".gitignore eelvaade",
+    "statTemplates": "Mallid",
+    "statRules": "Reeglid",
+    "statDuplicates": "Eemaldatud duplikaadid",
+    "statLines": "Read",
+    "selectedHeading": "Valitud",
+    "noSelected": "Puudub",
+    "emptyState": "Vali vähemalt üks mall või lisa kohandatud mustrid, et luua fail .gitignore.",
+    "errorCustomTooLong": "Kohandatud mustrid ületavad 4 000 tähemärgi piiri.",
+    "errorTooManyTemplates": "Korraga saab valida kuni 30 malli."
+  }
+}

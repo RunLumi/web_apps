@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore faila ģenerators",
+  "title": ".gitignore ģenerators Node.js, Python, Rust un Docker",
+  "summary": "Apvienojiet 30 atlasītas .gitignore veidnes ar dublikātu noņemšanu, saviem noteikumiem, meklēšanu un lejupielādi.",
+  "description": "Izveidojiet .gitignore pārlūkā no 30 veidnēm: Node.js, Python, Rust, Docker, VS Code un .env. Noņemiet dublikātus un pievienojiet savus noteikumus.",
+  "keywords": "gitignore ģenerators gitignore veidne nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Izvēlieties ātro komplektu vai meklējiet un ieslēdziet jebkuru no 30 veidnēm valodām, ietvariem, IDE, operētājsistēmām un slepenajiem failiem.",
+    "Pēc izvēles pievienojiet projekta noteikumus pielāgoto šablonu laukā un atstājiet dublikātu noņemšanu ieslēgtu, lai noņemtu atkārtojumus, saglabājot virsrakstus.",
+    "Pārskatiet ģenerētā .gitignore priekšskatījumu un noteikumu skaitu, tad kopējiet rezultātu vai tieši lejupielādējiet failu."
+  ],
+  "example": "Komplekts Full-stack monorepozitorijs (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows un .env / Secrets) apvieno 8 veidnes un 101 sākotnējo noteikumu. Ieslēdzot dublikātu noņemšanu, tiek izdzēsti 10 pārklājošies ieraksti (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log un *.pid), saglabājot sadaļu virsrakstus un iegūstot 91 unikālu noteikumu 106 rindās ar !.env.example tieši aiz .env.*.",
+  "faqs": [
+    {
+      "q": "Fails ir .gitignore, bet Git to joprojām izseko. Kā to labot?",
+      "a": "Ieraksts .gitignore ietekmē tikai neizsekotus failus. Lai pārtrauktu izsekot jau iesniegtu failu, saglabājot to uz diska, izpildiet `git rm --cached path/to/file` (mapei `git rm -r --cached path/to/dir`) un apstipriniet izmaiņas. Turpmākās izmaiņas tiks ignorētas."
+    },
+    {
+      "q": "Kāpēc ignorēt .env failus, bet iesniegt .env.example?",
+      "a": "Īstie .env faili bieži satur API atslēgas, datubāzu adreses un privātus žetonus, kuri nedrīkst nonākt Git vēsturē. Tīrs .env.example ar parauga vērtībām dokumentē mainīgos komandai un CI. Ģenerators ievieto !.env.example, !.env.sample un !.env.template tieši aiz .env.*, lai paraugi paliktu izsekoti."
+    },
+    {
+      "q": "Ko likt globālajā .gitignore un ko repozitorija failā?",
+      "a": "Būvēšanas rezultātus, atkarību mapes un kopīgos ietvaru failus (piemēram, node_modules/, dist/, __pycache__/ un target/) lieciet repozitorija .gitignore, lai visiem būtu vienādi noteikumi. Personīgos redaktora un OS failus (piemēram, .DS_Store, Thumbs.db vai Vim swap) lieciet globālajā failā ar `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Meklēt tehnoloģijas",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Ātrie komplekti",
+    "presetJsTsWeb": "JS/TS tīmekļa lietotne",
+    "presetPythonDataApi": "Python dati/API",
+    "presetRustCli": "Rust CLI rīks",
+    "presetFullstackMonorepo": "Full-stack monorepozitorijs",
+    "templatesHeading": "Tehnoloģiju veidnes",
+    "selectDefault": "Atjaunot noklusējumu",
+    "clearAll": "Notīrīt visu",
+    "noSearchMatches": "Neviena veidne neatbilst meklējumam.",
+    "groupLanguages": "Valodas un vides",
+    "groupFrameworks": "Ietvari un būvēšana",
+    "groupIdes": "IDE un redaktori",
+    "groupOs": "OS un noslēpumi",
+    "customRulesLabel": "Pielāgoti šabloni (pa vienam rindā)",
+    "customRulesPlaceholder": "# Projekta izņēmumi\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Atbalsta # komentārus, beigu / mapēm un ! failu atkārtotai iekļaušanai.",
+    "deduplicateLabel": "Noņemt pārklājošos noteikumus",
+    "outputHeading": "Ģenerētais .gitignore",
+    "previewLabel": ".gitignore priekšskatījums",
+    "statTemplates": "Veidnes",
+    "statRules": "Noteikumi",
+    "statDuplicates": "Noņemtie dublikāti",
+    "statLines": "Rindas",
+    "selectedHeading": "Izvēlēts",
+    "noSelected": "Nav",
+    "emptyState": "Izvēlieties vismaz vienu veidni vai pievienojiet pielāgotus šablonus, lai izveidotu .gitignore failu.",
+    "errorCustomTooLong": "Pielāgotie šabloni pārsniedz 4 000 rakstzīmju ierobežojumu.",
+    "errorTooManyTemplates": "Vienlaikus var izvēlēties līdz 30 veidnēm."
+  }
+}

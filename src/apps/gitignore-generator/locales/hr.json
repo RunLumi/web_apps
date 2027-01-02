@@ -1,0 +1,59 @@
+{
+  "name": "Generator .gitignore datoteke",
+  "title": "Generator .gitignore za Node.js, Python, Rust i Docker",
+  "summary": "Kombinirajte 30 odabranih .gitignore predložaka uz uklanjanje duplikata, vlastita pravila, pretragu i preuzimanje.",
+  "description": "Izradite .gitignore u pregledniku iz 30 predložaka: Node.js, Python, Rust, Docker, VS Code i .env. Uklonite duplikate i dodajte vlastita pravila.",
+  "keywords": "generator gitignore predložak gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Odaberite brzu kombinaciju ili pretražite i uključite bilo koji od 30 predložaka za jezike, radne okvire, IDE alate, operativne sustave i tajne.",
+    "Po želji dodajte pravila specifična za projekt u polje vlastitih uzoraka i ostavite uključeno uklanjanje duplikata uz očuvanje naslova sekcija.",
+    "Pregledajte generirani .gitignore i broj pravila, zatim kopirajte izlaz ili izravno preuzmite datoteku."
+  ],
+  "example": "Odabir kombinacije Full-stack monorepo (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows i .env / Secrets) spaja 8 predložaka i 101 sirovo pravilo. Uz uključeno uklanjanje duplikata briše se 10 preklapajućih unosa (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log i *.pid) uz zadržavanje naslova sekcija, što daje 91 jedinstveno pravilo u 106 redaka i zadržava praćenje !.env.example odmah nakon .env.*.",
+  "faqs": [
+    {
+      "q": "Datoteka je u .gitignore, ali je Git i dalje prati. Kako to riješiti?",
+      "a": "Uzorak u .gitignore utječe samo na nepraćene datoteke. Da biste prestali pratiti već commitanu datoteku uz zadržavanje na disku, pokrenite `git rm --cached path/to/file` (za mapu `git rm -r --cached path/to/dir`) i commitajte promjenu. Buduće izmjene bit će zanemarene."
+    },
+    {
+      "q": "Zašto ignorirati .env datoteke, a commitati .env.example?",
+      "a": "Stvarne .env datoteke često sadrže API ključeve, adrese baza podataka i privatne tokene koji ne smiju u Git povijest. Čisti .env.example s oglednim vrijednostima dokumentira potrebne varijable za tim i CI. Generator postavlja !.env.example, !.env.sample i !.env.template odmah nakon .env.* kako bi primjeri ostali praćeni."
+    },
+    {
+      "q": "Što ide u globalni .gitignore, a što u .gitignore repozitorija?",
+      "a": "Artefakte izgradnje, mape ovisnosti i zajedničke izlaze radnih okvira (npr. node_modules/, dist/, __pycache__/ i target/) stavite u .gitignore repozitorija da cijeli tim dijeli ista pravila. Osobne datoteke uređivača i OS šum (npr. .DS_Store, Thumbs.db ili Vim swap datoteke) stavite u globalnu datoteku putem `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Pretraži tehnologije",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Brze kombinacije",
+    "presetJsTsWeb": "JS/TS web aplikacija",
+    "presetPythonDataApi": "Python podaci/API",
+    "presetRustCli": "CLI za Rust",
+    "presetFullstackMonorepo": "Full-stack monorepo",
+    "templatesHeading": "Predlošci tehnologija",
+    "selectDefault": "Vrati zadano",
+    "clearAll": "Očisti sve",
+    "noSearchMatches": "Nijedan predložak ne odgovara pretrazi.",
+    "groupLanguages": "Jezici i okruženja",
+    "groupFrameworks": "Okviri i izgradnja",
+    "groupIdes": "IDE i uređivači",
+    "groupOs": "OS i tajne",
+    "customRulesLabel": "Vlastiti uzorci (jedan po retku)",
+    "customRulesPlaceholder": "# Pravila za projekt\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Podržava komentare #, / na kraju za mape i ! za ponovno uključivanje datoteka.",
+    "deduplicateLabel": "Ukloni preklapajuća pravila",
+    "outputHeading": "Generirani .gitignore",
+    "previewLabel": "Pregled .gitignore",
+    "statTemplates": "Predlošci",
+    "statRules": "Pravila",
+    "statDuplicates": "Uklonjeni duplikati",
+    "statLines": "Redci",
+    "selectedHeading": "Odabrano",
+    "noSelected": "Ništa",
+    "emptyState": "Odaberite jedan ili više predložaka ili dodajte vlastite uzorke za izradu datoteke .gitignore.",
+    "errorCustomTooLong": "Vlastiti uzorci premašuju ograničenje od 4.000 znakova.",
+    "errorTooManyTemplates": "Možete odabrati najviše 30 predložaka odjednom."
+  }
+}

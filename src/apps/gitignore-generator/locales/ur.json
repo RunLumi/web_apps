@@ -1,0 +1,59 @@
+{
+  "name": "‎.gitignore‎ فائل جنریٹر",
+  "title": "Node.js، Python، Rust اور Docker ‎.gitignore‎ جنریٹر",
+  "summary": "ڈپلیکیٹ ہٹانے، کسٹم قواعد، تلاش اور فوری ڈاؤن لوڈ کے ساتھ 30 منتخب .gitignore ٹیمپلیٹس ملائیں۔",
+  "description": "براؤزر میں 30 ٹیمپلیٹس سے .gitignore بنائیں: Node.js، Python، Rust، Docker، VS Code اور .env۔ ڈپلیکیٹ ہٹائیں اور اپنے قواعد شامل کریں۔",
+  "keywords": "gitignore جنریٹر gitignore ٹیمپلیٹ nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "زبانوں، فریم ورکس، IDE، آپریٹنگ سسٹم اور خفیہ فائلوں کے لیے فوری پری سیٹ منتخب کریں یا 30 ٹیمپلیٹس میں سے تلاش کر کے فعال کریں۔",
+    "پروجیکٹ کے مخصوص قواعد کسٹم پیٹرنز باکس میں درج کریں اور سیکشن کے عنوانات محفوظ رکھتے ہوئے دہرائے گئے قواعد ہٹانے کے لیے ڈیڈپلیکیشن آن رکھیں۔",
+    "تیار شدہ ‎.gitignore‎ کا پیش نظارہ اور قواعد کی تعداد دیکھیں، پھر آؤٹ پٹ کاپی کریں یا فائل براہ راست ڈاؤن لوڈ کریں۔"
+  ],
+  "example": "‎Full-Stack Monorepo‎ پری سیٹ (‎Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows‎ اور ‎.env / Secrets‎) 8 ٹیمپلیٹس اور 101 خام قواعد کو جوڑتا ہے۔ ڈیڈپلیکیشن آن ہونے پر 10 دہرائی گئی انٹریز (‎dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log‎ اور ‎*.pid‎) سیکشن عنوانات محفوظ رکھتے ہوئے ہٹ جاتی ہیں، جس سے 106 سطروں میں 91 منفرد قواعد بنتے ہیں اور ‎!.env.example‎ ٹھیک ‎.env.*‎ کے بعد ٹریک رہتا ہے۔",
+  "faqs": [
+    {
+      "q": "فائل .gitignore میں موجود ہے لیکن Git پھر بھی اسے ٹریک کر رہا ہے، کیسے ٹھیک کریں؟",
+      "a": "‎.gitignore‎ قواعد صرف غیر ٹریک شدہ فائلوں پر اثر ڈالتے ہیں۔ پہلے سے کمٹ شدہ فائل کو ڈسک پر رکھتے ہوئے ٹریک سے ہٹانے کے لیے ‎`git rm --cached path/to/file`‎ (فولڈر کے لیے ‎`git rm -r --cached path/to/dir`‎) چلائیں اور کمٹ کریں۔ آئندہ تبدیلیاں نظرانداز ہو جائیں گی۔"
+    },
+    {
+      "q": ".env فائلیں نظرانداز کر کے .env.example کیوں کمٹ کریں؟",
+      "a": "اصل ‎.env‎ فائلوں میں عموماً API کلیدیں، ڈیٹا بیس URL اور نجی ٹوکن ہوتے ہیں جو Git تاریخ میں نہیں جانے چاہئیں۔ نمونہ قدروں والی ‎.env.example‎ ٹیم اور CI کے لیے ضروری متغیرات دستاویز کرتی ہے۔ یہ جنریٹر ‎!.env.example, !.env.sample, !.env.template‎ کو ٹھیک ‎.env.*‎ کے بعد رکھتا ہے۔"
+    },
+    {
+      "q": "گلوبل .gitignore اور ریپوزیٹری .gitignore میں کیا رکھیں؟",
+      "a": "بلڈ آؤٹ پٹ، ڈیپینڈنسی فولڈرز اور مشترکہ فریم ورک فائلیں (مثلاً ‎node_modules/, dist/, __pycache__/‎ اور ‎target/‎) ریپوزیٹری ‎.gitignore‎ میں رکھیں تاکہ سب کو ایک جیسے قواعد ملیں۔ ذاتی ایڈیٹر اور OS فائلیں (مثلاً ‎.DS_Store, Thumbs.db‎ یا Vim swap) ‎`git config --global core.excludesfile ~/.gitignore_global`‎ کے ذریعے گلوبل فائل میں رکھیں۔"
+    }
+  ],
+  "ui": {
+    "searchLabel": "ٹیمپلیٹس تلاش کریں",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "فوری پری سیٹس",
+    "presetJsTsWeb": "JS/TS ویب ایپ",
+    "presetPythonDataApi": "Python ڈیٹا/API",
+    "presetRustCli": "Rust CLI ٹول",
+    "presetFullstackMonorepo": "Full-stack مونوریپو",
+    "templatesHeading": "اسٹیک ٹیمپلیٹس",
+    "selectDefault": "طے شدہ پر واپس جائیں",
+    "clearAll": "سب صاف کریں",
+    "noSearchMatches": "آپ کی تلاش سے کوئی ٹیمپلیٹ نہیں ملا۔",
+    "groupLanguages": "زبانیں اور رن ٹائمز",
+    "groupFrameworks": "فریم ورکس اور بلڈ",
+    "groupIdes": "IDE اور ایڈیٹرز",
+    "groupOs": "OS اور خفیہ فائلیں",
+    "customRulesLabel": "کسٹم پیٹرنز (ایک فی سطر)",
+    "customRulesPlaceholder": "# پروجیکٹ کے مخصوص قواعد\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# تبصرے، فولڈر کے آخر میں / اور فائل دوبارہ شامل کرنے کے لیے ! کی حمایت کرتا ہے۔",
+    "deduplicateLabel": "دہرائے گئے قواعد ہٹائیں",
+    "outputHeading": "تیار شدہ .gitignore",
+    "previewLabel": ".gitignore پیش نظارہ",
+    "statTemplates": "ٹیمپلیٹس",
+    "statRules": "قواعد",
+    "statDuplicates": "ہٹائے گئے ڈپلیکیٹ",
+    "statLines": "سطریں",
+    "selectedHeading": "منتخب",
+    "noSelected": "کوئی نہیں",
+    "emptyState": "اپنی .gitignore فائل بنانے کے لیے کم از کم ایک ٹیمپلیٹ منتخب کریں یا کسٹم پیٹرنز شامل کریں۔",
+    "errorCustomTooLong": "کسٹم پیٹرنز 4,000 حروف کی حد سے تجاوز کر گئے ہیں۔",
+    "errorTooManyTemplates": "ایک بار میں زیادہ سے زیادہ 30 ٹیمپلیٹس منتخب کیے جا سکتے ہیں۔"
+  }
+}

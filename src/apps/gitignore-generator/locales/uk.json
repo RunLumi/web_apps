@@ -1,0 +1,59 @@
+{
+  "name": "Генератор файлу .gitignore",
+  "title": "Генератор .gitignore для Node.js, Python, Rust та Docker",
+  "summary": "Поєднуйте 30 перевірених шаблонів .gitignore з видаленням дублікатів, власними правилами, пошуком і завантаженням.",
+  "description": "Створіть .gitignore у браузері з 30 шаблонів: Node.js, Python, Rust, Docker, VS Code і .env. Видаляйте дублікати та додавайте власні правила.",
+  "keywords": "генератор gitignore шаблон gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Виберіть швидкий набір або знайдіть і ввімкніть потрібні з 30 шаблонів для мов, фреймворків, IDE, ОС і секретів.",
+    "За потреби додайте власні правила проєкту та залиште видалення дублікатів увімкненим, щоб прибрати повтори зі збереженням заголовків розділів.",
+    "Перегляньте результат .gitignore і кількість правил, потім скопіюйте вивід або завантажте файл напряму."
+  ],
+  "example": "Вибір набору Full-stack монорепозиторій (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows і .env / Secrets) поєднує 8 шаблонів і 101 вихідне правило. З увімкненим видаленням дублікатів прибираються 10 спільних записів (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log і *.pid) зі збереженням заголовків, даючи 91 унікальне правило на 106 рядках та залишаючи !.env.example під контролем одразу після .env.*.",
+  "faqs": [
+    {
+      "q": "Файл є в .gitignore, але Git досі його відстежує. Як виправити?",
+      "a": "Правило в .gitignore діє лише на невідстежувані файли. Щоб припинити відстеження вже закоміченого файлу та залишити його на диску, виконайте `git rm --cached path/to/file` (або `git rm -r --cached path/to/dir` для теки) і закомітьте зміну. Подальші правки ігноруватимуться."
+    },
+    {
+      "q": "Чому варто ігнорувати файли .env, але комітити .env.example?",
+      "a": "Робочі файли .env часто містять ключі API, адреси баз даних і приватні токени, яким не місце в історії Git. Очищений .env.example із прикладами значень документує потрібні змінні для команди та CI. Генератор додає !.env.example, !.env.sample і !.env.template одразу після .env.*, щоб приклади залишалися відстежуваними."
+    },
+    {
+      "q": "Що додати в глобальний .gitignore, а що у файл репозиторію?",
+      "a": "Артефакти збірки, теки залежностей і спільні файли фреймворків (наприклад, node_modules/, dist/, __pycache__/ і target/) кладіть у .gitignore репозиторію, щоб уся команда мала однакові правила. Особисті файли редактора та ОС (наприклад, .DS_Store, Thumbs.db чи swap-файли Vim) тримайте в глобальному файлі через `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Пошук стеків",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Швидкі набори",
+    "presetJsTsWeb": "Вебзастосунок JS/TS",
+    "presetPythonDataApi": "Python дані/API",
+    "presetRustCli": "CLI на Rust",
+    "presetFullstackMonorepo": "Full-stack монорепозиторій",
+    "templatesHeading": "Шаблони стеків",
+    "selectDefault": "Скинути до типових",
+    "clearAll": "Очистити все",
+    "noSearchMatches": "Жоден шаблон не відповідає запиту.",
+    "groupLanguages": "Мови та середовища",
+    "groupFrameworks": "Фреймворки та збірка",
+    "groupIdes": "IDE та редактори",
+    "groupOs": "ОС і секрети",
+    "customRulesLabel": "Власні шаблони (по одному на рядок)",
+    "customRulesPlaceholder": "# Правила для проєкту\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Підтримуються коментарі #, / у кінці для тек і ! для повторного включення файлів.",
+    "deduplicateLabel": "Видаляти дублікати правил",
+    "outputHeading": "Готовий .gitignore",
+    "previewLabel": "Попередній перегляд .gitignore",
+    "statTemplates": "Шаблони",
+    "statRules": "Правила",
+    "statDuplicates": "Видалено дублікатів",
+    "statLines": "Рядки",
+    "selectedHeading": "Вибрано",
+    "noSelected": "Немає",
+    "emptyState": "Виберіть один або кілька шаблонів чи додайте власні правила, щоб згенерувати файл .gitignore.",
+    "errorCustomTooLong": "Власні шаблони перевищують ліміт 4 000 символів.",
+    "errorTooManyTemplates": "За раз можна вибрати до 30 шаблонів."
+  }
+}
