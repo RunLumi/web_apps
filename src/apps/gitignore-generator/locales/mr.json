@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore फाइल जनरेटर",
+  "title": "Node.js, Python, Rust, Docker .gitignore जनरेटर",
+  "summary": "डुप्लिकेट काढणे, कस्टम नियम, शोध आणि त्वरित डाउनलोडसह 30 निवडक .gitignore टेम्पलेट एकत्र करा.",
+  "description": "ब्राउझरमध्ये 30 टेम्पलेटमधून .gitignore तयार करा: Node.js, Python, Rust, Docker, VS Code आणि .env. डुप्लिकेट काढून स्वतःचे नियम जोडा.",
+  "keywords": "gitignore जनरेटर gitignore टेम्पलेट nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "भाषा, फ्रेमवर्क, IDE, OS आणि सीक्रेट फाइल्ससाठी झटपट प्रीसेट निवडा किंवा 30 टेम्पलेटमधून शोधून सुरू करा.",
+    "प्रकल्पाचे खास नियम कस्टम पॅटर्न बॉक्समध्ये जोडा आणि विभाग शीर्षके टिकवून पुनरावृत्ती काढण्यासाठी डी-डुप्लिकेशन चालू ठेवा.",
+    "तयार झालेल्या .gitignore चे पूर्वावलोकन व नियमांची संख्या पहा, नंतर कॉपी करा किंवा फाइल थेट डाउनलोड करा."
+  ],
+  "example": "Full-stack मोनोरेपो प्रीसेट (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows आणि .env / Secrets) 8 टेम्पलेट व 101 मूळ नियम एकत्र करतो. डी-डुप्लिकेशन चालू असताना 10 पुनरावृत्त नोंदी (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log आणि *.pid) विभाग शीर्षके जपून काढल्या जातात; 106 ओळींत 91 अनोखे नियम तयार होऊन !.env.example बरोबर .env.* नंतर ट्रॅक राहते.",
+  "faqs": [
+    {
+      "q": "एक फाइल .gitignore मध्ये आहे, तरीही Git तिला ट्रॅक करतो आहे. कसे दुरुस्त करावे?",
+      "a": ".gitignore नियम फक्त अनट्रॅक फाइल्सना लागू होतात. आधीच कमिट केलेली फाइल डिस्कवर ठेवून ट्रॅकिंग थांबवण्यासाठी `git rm --cached path/to/file` (फोल्डरसाठी `git rm -r --cached path/to/dir`) चालवा आणि बदल कमिट करा. पुढील बदल दुर्लक्षित होतील."
+    },
+    {
+      "q": ".env फाइल्स दुर्लक्षित करून .env.example का कमिट करावी?",
+      "a": "खऱ्या .env फाइल्समध्ये अनेकदा API कीज, डेटाबेस URL आणि खाजगी टोकन असतात जे Git इतिहासात जाऊ नयेत. नमुना मूल्यांसह स्वच्छ .env.example टीम व CI साठी आवश्यक व्हेरिएबल्स स्पष्ट करते. हे टूल !.env.example, !.env.sample आणि !.env.template बरोबर .env.* नंतर ठेवते."
+    },
+    {
+      "q": "ग्लोबल .gitignore आणि रिपॉझिटरी .gitignore मध्ये काय ठेवावे?",
+      "a": "बिल्ड आउटपुट, डिपेन्डन्सी फोल्डर्स आणि सामायिक फ्रेमवर्क आउटपुट (उदा. node_modules/, dist/, __pycache__/ आणि target/) रिपॉझिटरी .gitignore मध्ये ठेवा. वैयक्तिक एडिटर व OS फाइल्स (उदा. .DS_Store, Thumbs.db किंवा Vim swap) `git config --global core.excludesfile ~/.gitignore_global` द्वारे ग्लोबल फाइलमध्ये ठेवा."
+    }
+  ],
+  "ui": {
+    "searchLabel": "टेम्पलेट शोधा",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "झटपट प्रीसेट",
+    "presetJsTsWeb": "JS/TS वेब अ‍ॅप",
+    "presetPythonDataApi": "Python डेटा/API",
+    "presetRustCli": "Rust CLI टूल",
+    "presetFullstackMonorepo": "Full-stack मोनोरेपो",
+    "templatesHeading": "स्टॅक टेम्पलेट",
+    "selectDefault": "डीफॉल्ट परत आणा",
+    "clearAll": "सर्व साफ करा",
+    "noSearchMatches": "तुमच्या शोधाशी जुळणारे टेम्पलेट नाही.",
+    "groupLanguages": "भाषा आणि रनटाइम",
+    "groupFrameworks": "फ्रेमवर्क आणि बिल्ड",
+    "groupIdes": "IDE आणि एडिटर",
+    "groupOs": "OS आणि सीक्रेट्स",
+    "customRulesLabel": "कस्टम पॅटर्न (ओळीला एक)",
+    "customRulesPlaceholder": "# प्रकल्पाचे खास नियम\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# टिप्पण्या, फोल्डरसाठी शेवटी / आणि फाइल पुन्हा समाविष्ट करण्यासाठी ! चे समर्थन करते.",
+    "deduplicateLabel": "पुनरावृत्त नियम काढा",
+    "outputHeading": "तयार .gitignore",
+    "previewLabel": ".gitignore पूर्वावलोकन",
+    "statTemplates": "टेम्पलेट",
+    "statRules": "नियम",
+    "statDuplicates": "काढलेले डुप्लिकेट",
+    "statLines": "ओळी",
+    "selectedHeading": "निवडलेले",
+    "noSelected": "काही नाही",
+    "emptyState": ".gitignore फाइल तयार करण्यासाठी किमान एक टेम्पलेट निवडा किंवा कस्टम पॅटर्न जोडा.",
+    "errorCustomTooLong": "कस्टम पॅटर्न 4,000 अक्षरांच्या मर्यादेपेक्षा जास्त आहेत.",
+    "errorTooManyTemplates": "एका वेळी कमाल 30 टेम्पलेट निवडता येतात."
+  }
+}

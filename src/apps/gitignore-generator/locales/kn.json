@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore ಫೈಲ್ ಜನರೇಟರ್",
+  "title": "Node.js, Python, Rust, Docker .gitignore ಜನರೇಟರ್",
+  "summary": "ನಕಲಿ ತೆಗೆಯುವಿಕೆ, ಕಸ್ಟಮ್ ನಿಯಮಗಳು, ಹುಡುಕಾಟ ಮತ್ತು ಡೌನ್‌ಲೋಡ್‌ನೊಂದಿಗೆ 30 .gitignore ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ.",
+  "description": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ 30 ಟೆಂಪ್ಲೇಟ್‌ಗಳಿಂದ .gitignore ರಚಿಸಿ: Node.js, Python, Rust, Docker, VS Code, .env. ನಕಲಿಗಳನ್ನು ತೆಗೆದು ಸ್ವಂತ ನಿಯಮ ಸೇರಿಸಿ.",
+  "keywords": "gitignore ಜನರೇಟರ್ gitignore ಟೆಂಪ್ಲೇಟ್ nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "ಭಾಷೆಗಳು, ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳು, IDE, OS ಮತ್ತು ರಹಸ್ಯ ಫೈಲ್‌ಗಳಿಗಾಗಿ ತ್ವರಿತ ಪ್ರೀಸೆಟ್ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ 30 ಟೆಂಪ್ಲೇಟ್‌ಗಳಲ್ಲಿ ಹುಡುಕಿ.",
+    "ಪ್ರಾಜೆಕ್ಟ್ ವಿಶೇಷ ನಿಯಮಗಳನ್ನು ಕಸ್ಟಮ್ ಪ್ಯಾಟರ್ನ್ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಸೇರಿಸಿ ಮತ್ತು ವಿಭಾಗ ಶೀರ್ಷಿಕೆಗಳನ್ನು ಉಳಿಸಿ ನಕಲಿಗಳನ್ನು ತೆಗೆಯಲು ಡೀಡೂಪ್ಲಿಕೇಶನ್ ಆನ್ ಇರಿಸಿ.",
+    "ರಚಿಸಿದ .gitignore ಪೂರ್ವವೀಕ್ಷಣೆ ಮತ್ತು ನಿಯಮಗಳ ಸಂಖ್ಯೆ ನೋಡಿ, ನಂತರ ಕಾಪಿ ಮಾಡಿ ಅಥವಾ ಫೈಲ್ ನೇರವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ."
+  ],
+  "example": "Full-stack ಮೊನೊರೆಪೊ ಪ್ರೀಸೆಟ್ (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows, .env / Secrets) 8 ಟೆಂಪ್ಲೇಟ್ ಮತ್ತು 101 ಮೂಲ ನಿಯಮಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ. ಡೀಡೂಪ್ಲಿಕೇಶನ್ ಆನ್ ಇರುವಾಗ 10 ನಕಲಿ ನಮೂದುಗಳು (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log, *.pid) ಶೀರ್ಷಿಕೆಗಳನ್ನು ಉಳಿಸಿ ತೆಗೆಯಲ್ಪಡುತ್ತವೆ; 106 ಸಾಲುಗಳಲ್ಲಿ 91 ಅನನ್ಯ ನಿಯಮಗಳಿದ್ದು !.env.example ನೇರವಾಗಿ .env.* ನಂತರ ಟ್ರ್ಯಾಕ್ ಆಗುತ್ತದೆ.",
+  "faqs": [
+    {
+      "q": "ಒಂದು ಫೈಲ್ .gitignore ನಲ್ಲಿದೆ, ಆದರೂ Git ಇನ್ನೂ ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತಿದೆ. ಹೇಗೆ ಸರಿಪಡಿಸುವುದು?",
+      "a": ".gitignore ನಿಯಮಗಳು ಅನ್‌ಟ್ರ್ಯಾಕ್ ಫೈಲ್‌ಗಳಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತವೆ. ಈಗಾಗಲೇ ಕಮಿಟ್ ಆದ ಫೈಲ್ ಅನ್ನು ಡಿಸ್ಕ್‌ನಲ್ಲಿಟ್ಟು ಟ್ರ್ಯಾಕ್ ನಿಲ್ಲಿಸಲು `git rm --cached path/to/file` (ಫೋಲ್ಡರ್‌ಗೆ `git rm -r --cached path/to/dir`) ಚಲಾಯಿಸಿ ಕಮಿಟ್ ಮಾಡಿ. ಮುಂದಿನ ಬದಲಾವಣೆಗಳು ನಿರ್ಲಕ್ಷಿಸಲ್ಪಡುತ್ತವೆ."
+    },
+    {
+      "q": ".env ಫೈಲ್‌ಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ .env.example ಏಕೆ ಕಮಿಟ್ ಮಾಡಬೇಕು?",
+      "a": "ನಿಜವಾದ .env ಫೈಲ್‌ಗಳಲ್ಲಿ API ಕೀಗಳು, ಡೇಟಾಬೇಸ್ URL ಮತ್ತು ಖಾಸಗಿ ಟೋಕನ್ ಇರುತ್ತವೆ; ಅವು Git ಇತಿಹಾಸಕ್ಕೆ ಹೋಗಬಾರದು. ಮಾದರಿ ಮೌಲ್ಯಗಳಿರುವ .env.example ತಂಡ ಮತ್ತು CI ಗೆ ಅಗತ್ಯ ವೇರಿಯೇಬಲ್‌ಗಳನ್ನು ತಿಳಿಸುತ್ತದೆ. ಈ ಟೂಲ್ !.env.example, !.env.sample, !.env.template ಅನ್ನು .env.* ನಂತರ ಇರಿಸುತ್ತದೆ."
+    },
+    {
+      "q": "ಗ್ಲೋಬಲ್ .gitignore ಮತ್ತು ರೆಪೊಸಿಟರಿ .gitignore ನಲ್ಲಿ ಏನಿಡಬೇಕು?",
+      "a": "ಬಿಲ್ಡ್ ಔಟ್‌ಪುಟ್, ಡಿಪೆಂಡೆನ್ಸಿ ಫೋಲ್ಡರ್ ಮತ್ತು ಸಾಮಾನ್ಯ ಫ್ರೇಮ್‌ವರ್ಕ್ ಔಟ್‌ಪುಟ್‌ಗಳನ್ನು (node_modules/, dist/, __pycache__/, target/) ರೆಪೊಸಿಟರಿ .gitignore ನಲ್ಲಿ ಇಡಿ. ವೈಯಕ್ತಿಕ ಎಡಿಟರ್ ಮತ್ತು OS ಫೈಲ್‌ಗಳನ್ನು (.DS_Store, Thumbs.db, Vim swap) `git config --global core.excludesfile ~/.gitignore_global` ಮೂಲಕ ಗ್ಲೋಬಲ್ ಫೈಲ್‌ನಲ್ಲಿ ಇಡಿ."
+    }
+  ],
+  "ui": {
+    "searchLabel": "ಟೆಂಪ್ಲೇಟ್ ಹುಡುಕಿ",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "ತ್ವರಿತ ಪ್ರೀಸೆಟ್‌ಗಳು",
+    "presetJsTsWeb": "JS/TS ವೆಬ್ ಆಪ್",
+    "presetPythonDataApi": "Python ಡೇಟಾ/API",
+    "presetRustCli": "Rust CLI ಸಾಧನ",
+    "presetFullstackMonorepo": "Full-stack ಮೊನೊರೆಪೊ",
+    "templatesHeading": "ಸ್ಟ್ಯಾಕ್ ಟೆಂಪ್ಲೇಟ್‌ಗಳು",
+    "selectDefault": "ಡೀಫಾಲ್ಟ್ ಮರುಸ್ಥಾಪಿಸಿ",
+    "clearAll": "ಎಲ್ಲಾ ಅಳಿಸಿ",
+    "noSearchMatches": "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಹೊಂದುವ ಟೆಂಪ್ಲೇಟ್ ಇಲ್ಲ.",
+    "groupLanguages": "ಭಾಷೆಗಳು & ರನ್‌ಟೈಮ್",
+    "groupFrameworks": "ಫ್ರೇಮ್‌ವರ್ಕ್ & ಬಿಲ್ಡ್",
+    "groupIdes": "IDE & ಎಡಿಟರ್‌ಗಳು",
+    "groupOs": "OS & ರಹಸ್ಯಗಳು",
+    "customRulesLabel": "ಕಸ್ಟಮ್ ಪ್ಯಾಟರ್ನ್ (ಸಾಲಿಗೆ ಒಂದು)",
+    "customRulesPlaceholder": "# ಪ್ರಾಜೆಕ್ಟ್ ವಿನಾಯಿತಿಗಳು\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# ಟಿಪ್ಪಣಿ, ಫೋಲ್ಡರ್ ಕೊನೆಗೆ /, ಫೈಲ್ ಮರುಸೇರಿಸಲು ! ಬೆಂಬಲಿಸುತ್ತದೆ.",
+    "deduplicateLabel": "ನಕಲಿ ನಿಯಮಗಳನ್ನು ತೆಗೆಯಿರಿ",
+    "outputHeading": "ರಚಿಸಿದ .gitignore",
+    "previewLabel": ".gitignore ಪೂರ್ವವೀಕ್ಷಣೆ",
+    "statTemplates": "ಟೆಂಪ್ಲೇಟ್‌ಗಳು",
+    "statRules": "ನಿಯಮಗಳು",
+    "statDuplicates": "ತೆಗೆದ ನಕಲಿಗಳು",
+    "statLines": "ಸಾಲುಗಳು",
+    "selectedHeading": "ಆಯ್ಕೆಮಾಡಿದವು",
+    "noSelected": "ಯಾವುದೂ ಇಲ್ಲ",
+    "emptyState": ".gitignore ಫೈಲ್ ರಚಿಸಲು ಒಂದು ಅಥವಾ ಹೆಚ್ಚು ಟೆಂಪ್ಲೇಟ್ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಕಸ್ಟಮ್ ಪ್ಯಾಟರ್ನ್ ಸೇರಿಸಿ.",
+    "errorCustomTooLong": "ಕಸ್ಟಮ್ ಪ್ಯಾಟರ್ನ್ 4,000 ಅಕ್ಷರ ಮಿತಿಯನ್ನು ಮೀರಿದೆ.",
+    "errorTooManyTemplates": "ಒಮ್ಮೆಗೆ ಗರಿಷ್ಠ 30 ಟೆಂಪ್ಲೇಟ್ ಆಯ್ಕೆಮಾಡಬಹುದು."
+  }
+}

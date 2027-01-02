@@ -1,0 +1,60 @@
+{
+  "name": "Korkeussävyt ja varjot",
+  "title": "Material-, iOS- & Tailwind v4 -varjojen referenssi",
+  "summary": "Vertaa Material-, iOS-, Tailwind v4- ja SaaS-varjoasteikkoja, säädä sävyä ja läpinäkyvyyttä sekä vie tokenit.",
+  "description": "Vertaa Material-, iOS-, Tailwind v4- ja SaaS-box-shadow-asteikkoja vaalealla ja tummalla pinnalla. Säädä sävyä ja vie CSS tai tokenit.",
+  "keywords": "korkeussävyt varjot elevation shadows material design ios macos tailwind css v4 design tokenit tumma tila box-shadow",
+  "steps": [
+    "Valitse design-järjestelmän asteikko (Material, iOS / macOS, Tailwind tai Minimal SaaS) ja vaihda vaalean sekä tumman esikatselupinnan välillä.",
+    "Säädä varjon sävyä, peittävyyskerrointa (0,5× – 2,0×) ja halutessasi tumman tilan sisäreunan korostusta.",
+    "Valitse kohotettu kortti ja paina ”Kopioi box-shadow” kopioidaksesi tarkan säännön, tai vie koko asteikko CSS-muuttujina, Tailwind v4 @theme -tokeneina tai JSON-muodossa."
+  ],
+  "example": "Kun valitset Material-tason 4, sävyn Viileä liuskekivi (#0f172a) ja peittävyyden 1,5×, syntyy: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Miksi korkeusjärjestelmät kerrostavat pää- ja ympäristövarjoja?",
+      "a": "Yksi varjo näyttää usein lattealta tai suttuiselta. Yhdistämällä tiiviimpi, tummempi päävarjo (suunnattu valo) pehmeämpään ja leveämpään ympäristövarjoon (hajavalo) jäljitellään todellisia pintoja ja syvyys pysyy selkeänä kaikilla tasoilla."
+    },
+    {
+      "q": "Miten varjot kannattaa toteuttaa tummassa tilassa?",
+      "a": "Tummat varjot sulautuvat lähes mustiin taustoihin ja menettävät erottuvuuden. Tumman tilan reunakorostus lisää säännön inset 0 0 0 1px rgba(255, 255, 255, 0.08), joka antaa korteille terävän läpikuultavan reunan hieman vaaleamman pintavärin rinnalle."
+    },
+    {
+      "q": "Miten Tailwind v4 @theme -varjotokenit toimivat?",
+      "a": "Tailwind CSS v4:ssä @theme-lohkon --shadow-*-muuttujat luovat automaattisesti vastaavat shadow-*-apuluokat. Vie asteikko Tailwind v4 -muodossa ja liitä se päätyylitiedostoosi, jotta voit käyttää tokeneita kuten shadow-md tai shadow-material-4."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Design-järjestelmä",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Varjon sävy",
+    "tintBlack": "Puhdas musta",
+    "tintSlate": "Viileä liuskekivi",
+    "tintIndigo": "Syvä indigo",
+    "tintMidnight": "Keskiyönsininen",
+    "tintHexLabel": "Oma hex-väri",
+    "invalidTint": "Anna kelvollinen 3- tai 6-merkkinen hex-väri (esimerkiksi #0f172a).",
+    "opacityLabel": "Peittävyyskerroin",
+    "surfaceLabel": "Esikatselupinta",
+    "surfaceLight": "Vaalea",
+    "surfaceDark": "Tumma",
+    "darkHighlight": "Tumman tilan reunakorostus",
+    "darkHighlightHint": "Lisää hienovaraisen sisäreunan, jotta kortit erottuvat terävästi tummalla taustalla:",
+    "galleryTitle": "Korkeusgalleria",
+    "galleryHint": "Valitse kortti tarkastellaksesi ja kopioidaksesi sen tarkan box-shadow-säännön.",
+    "layerSingular": "kerros",
+    "layerPlural": "kerrosta",
+    "layerNone": "tasainen",
+    "inspectorTitle": "Valittu korkeustaso",
+    "levelLabel": "Taso",
+    "copyRule": "Kopioi box-shadow",
+    "exportTitle": "Vie koko asteikko",
+    "formatCss": "CSS-muuttujat",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Kopioi asteikko"
+  }
+}

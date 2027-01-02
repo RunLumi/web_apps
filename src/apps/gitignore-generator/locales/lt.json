@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore failo generatorius",
+  "title": ".gitignore generatorius: Node.js, Python, Rust, Docker",
+  "summary": "Sujunkite 30 atrinktų .gitignore šablonų su dublikatų šalinimu, savomis taisyklėmis, paieška ir atsisiuntimu.",
+  "description": "Sukurkite .gitignore naršyklėje iš 30 šablonų: Node.js, Python, Rust, Docker, VS Code ir .env. Pašalinkite dublikatus ir pridėkite savas taisykles.",
+  "keywords": "gitignore generatorius gitignore šablonas nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Pasirinkite greitą derinį arba raskite ir įjunkite bet kuriuos iš 30 šablonų kalboms, karkasams, IDE, OS ir slaptiems failams.",
+    "Jei reikia, pridėkite projekto taisyklių savų šablonų lauke ir palikite įjungtą dublikatų šalinimą, kad būtų išsaugotos sekcijų antraštės.",
+    "Peržiūrėkite sugeneruoto .gitignore peržiūrą ir taisyklių skaičių, tada nukopijuokite išvestį arba tiesiogiai atsisiųskite failą."
+  ],
+  "example": "Derinys Full-stack monorepozitorija (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows ir .env / Secrets) sujungia 8 šablonus ir 101 pradinę taisyklę. Įjungus dublikatų šalinimą, pašalinama 10 besikartojančių įrašų (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log ir *.pid), išsaugant antraštes ir gaunant 91 unikalią taisyklę 106 eilutėse su !.env.example iškart po .env.*.",
+  "faqs": [
+    {
+      "q": "Failas yra .gitignore, bet Git jį vis tiek seka. Kaip tai ištaisyti?",
+      "a": "Šablonas faile .gitignore veikia tik nesekamus failus. Norėdami nustoti sekti jau įkeltą failą, bet palikti jį diske, paleiskite `git rm --cached path/to/file` (aplankui `git rm -r --cached path/to/dir`) ir patvirtinkite pakeitimą. Vėlesni pakeitimai bus ignoruojami."
+    },
+    {
+      "q": "Kodėl ignoruoti .env failus, bet įkelti .env.example?",
+      "a": "Tikruose .env failuose dažnai yra API raktai, duomenų bazių URL ir privatūs žetonai, kuriems ne vieta Git istorijoje. Švarus .env.example su pavyzdinėmis reikšmėmis aprašo kintamuosius komandai ir CI. Generatorius įterpia !.env.example, !.env.sample ir !.env.template iškart po .env.*, kad pavyzdžiai liktų sekami."
+    },
+    {
+      "q": "Ką dėti į visuotinį .gitignore, o ką į saugyklos failą?",
+      "a": "Kūrimo artefaktus, priklausomybių aplankus ir bendrus karkasų išvesties failus (pvz., node_modules/, dist/, __pycache__/ ir target/) dėkite į saugyklos .gitignore, kad visi naudotų tas pačias taisykles. Asmeninius redaktoriaus ir OS failus (pvz., .DS_Store, Thumbs.db ar Vim swap) dėkite į visuotinį failą per `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Ieškoti technologijų",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Greiti deriniai",
+    "presetJsTsWeb": "JS/TS žiniatinklio programa",
+    "presetPythonDataApi": "Python duomenys/API",
+    "presetRustCli": "Rust CLI įrankis",
+    "presetFullstackMonorepo": "Full-stack monorepozitorija",
+    "templatesHeading": "Technologijų šablonai",
+    "selectDefault": "Atstatyti numatytuosius",
+    "clearAll": "Išvalyti viską",
+    "noSearchMatches": "Nė vienas šablonas neatitinka paieškos.",
+    "groupLanguages": "Kalbos ir aplinkos",
+    "groupFrameworks": "Karkasai ir kūrimas",
+    "groupIdes": "IDE ir redaktoriai",
+    "groupOs": "OS ir paslaptys",
+    "customRulesLabel": "Savi šablonai (po vieną eilutėje)",
+    "customRulesPlaceholder": "# Projekto išimtys\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Palaiko # komentarus, / pabaigoje aplankams ir ! failų grąžinimui.",
+    "deduplicateLabel": "Pašalinti besikartojančias taisykles",
+    "outputHeading": "Sugeneruotas .gitignore",
+    "previewLabel": ".gitignore peržiūra",
+    "statTemplates": "Šablonai",
+    "statRules": "Taisyklės",
+    "statDuplicates": "Pašalinti dublikatai",
+    "statLines": "Eilutės",
+    "selectedHeading": "Pasirinkta",
+    "noSelected": "Nėra",
+    "emptyState": "Pasirinkite bent vieną šabloną arba pridėkite savų šablonų, kad sukurtumėte .gitignore failą.",
+    "errorCustomTooLong": "Savi šablonai viršija 4 000 simbolių ribą.",
+    "errorTooManyTemplates": "Vienu metu galima pasirinkti iki 30 šablonų."
+  }
+}

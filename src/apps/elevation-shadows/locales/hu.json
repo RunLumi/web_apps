@@ -1,0 +1,60 @@
+{
+  "name": "Elevation árnyékok",
+  "title": "Material, iOS és Tailwind v4 árnyékskála-referencia",
+  "summary": "Hasonlítsd össze a Material, iOS, Tailwind v4 és SaaS árnyékskálákat, állíts színtónust és átlátszóságot, és exportálj tokeneket.",
+  "description": "Hasonlítsd össze a Material, iOS, Tailwind v4 és SaaS box-shadow skálákat világos és sötét felületen; másold a CSS-t vagy exportálj tokeneket.",
+  "keywords": "elevation árnyékok material design ios macos tailwind css v4 design tokenek sötét mód box-shadow",
+  "steps": [
+    "Válassz designrendszer-skálát (Material, iOS / macOS, Tailwind vagy Minimal SaaS), és válts világos és sötét előnézeti felület között.",
+    "Állítsd be az árnyék színárnyalatát, az átlátszósági szorzót (0,5× – 2,0×) és opcionálisan a sötét mód belső szegélykiemelését.",
+    "Jelölj ki egy kártyát, majd nyomd meg a „box-shadow másolása” gombot a pontos szabályhoz, vagy exportáld a teljes skálát CSS változókként, Tailwind v4 @theme tokenként vagy JSON-ként."
+  ],
+  "example": "A Material 4. szint kiválasztása Hűvös pala (#0f172a) árnyalattal és 1,5× szorzóval ezt adja: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Miért rétegeznek az elevation rendszerek kulcs- és környezeti árnyékot?",
+      "a": "Egyetlen vetett árnyék gyakran lapos vagy maszatolt hatású. Egy feszesebb, sötétebb főárnyék (irányított fény) és egy lágyabb, szélesebb környezeti árnyék (szórt szobafény) kombinációja a valódi felületeket utánozza, és minden szinten jól olvasható mélységet ad."
+    },
+    {
+      "q": "Hogyan érdemes kezelni az árnyékokat sötét módban?",
+      "a": "A sötét árnyékok beleolvadnak a majdnem fekete hátterekbe. A sötét mód szegélykiemelése hozzáfűzi az inset 0 0 0 1px rgba(255, 255, 255, 0.08) értéket, így a kártyák éles, áttetsző peremet kapnak kissé világosabb háttér mellett."
+    },
+    {
+      "q": "Hogyan működnek a Tailwind v4 @theme árnyéktokenek?",
+      "a": "A Tailwind CSS v4-ben az @theme blokkban megadott --shadow-* változók automatikusan létrehozzák a megfelelő shadow-* osztályokat. Exportáld a Tailwind v4 skálát, és illeszd be a fő stíluslapba a shadow-md vagy shadow-material-4 tokenek közvetlen használatához."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Designrendszer",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Árnyék tónusa",
+    "tintBlack": "Tiszta fekete",
+    "tintSlate": "Hűvös pala",
+    "tintIndigo": "Mély indigó",
+    "tintMidnight": "Éjkék",
+    "tintHexLabel": "Egyedi hex szín",
+    "invalidTint": "Adj meg egy érvényes 3 vagy 6 jegyű hex színt (például #0f172a).",
+    "opacityLabel": "Átlátszósági szorzó",
+    "surfaceLabel": "Előnézeti felület",
+    "surfaceLight": "Világos",
+    "surfaceDark": "Sötét",
+    "darkHighlight": "Sötét mód szegélykiemelés",
+    "darkHighlightHint": "Finom belső szegélyt ad hozzá, hogy a kártyák élesek maradjanak sötét háttéren:",
+    "galleryTitle": "Elevation galéria",
+    "galleryHint": "Válassz ki egy kártyát a pontos box-shadow szabály ellenőrzéséhez és másolásához.",
+    "layerSingular": "réteg",
+    "layerPlural": "réteg",
+    "layerNone": "lapos",
+    "inspectorTitle": "Kiválasztott szint",
+    "levelLabel": "Szint",
+    "copyRule": "box-shadow másolása",
+    "exportTitle": "Teljes skála exportálása",
+    "formatCss": "CSS változók",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Skála másolása"
+  }
+}

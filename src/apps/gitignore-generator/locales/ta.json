@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore கோப்பு உருவாக்கி",
+  "title": "Node.js, Python, Rust, Docker .gitignore உருவாக்கி",
+  "summary": "நகல்களை நீக்குதல், தனிப்பயன் விதிகள், தேடல் மற்றும் பதிவிறக்கத்துடன் 30 .gitignore வார்ப்புருக்களை இணைக்கவும்.",
+  "description": "உலாவியில் 30 வார்ப்புருக்களில் இருந்து .gitignore உருவாக்குங்கள்: Node.js, Python, Rust, Docker, VS Code, .env. நகல் விதிகளை நீக்கவும்.",
+  "keywords": "gitignore உருவாக்கி gitignore வார்ப்புரு nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "மொழிகள், கட்டமைப்புகள், IDE, OS மற்றும் ரகசியக் கோப்புகளுக்கான விரைவுத் தொகுப்பைத் தேர்ந்தெடுக்கவும் அல்லது 30 வார்ப்புருக்களில் தேடி இயக்கவும்.",
+    "திட்டத்திற்கான தனிப்பயன் விதிகளைச் சேர்த்து, பகுதித் தலைப்புகளைக் காத்து நகல் வரிகளை நீக்க நகல் நீக்கத்தை இயக்கவும்.",
+    "உருவாக்கப்பட்ட .gitignore முன்னோட்டத்தையும் விதி எண்ணிக்கையையும் பார்த்து, நகலெடுக்கவும் அல்லது கோப்பைப் பதிவிறக்கவும்."
+  ],
+  "example": "Full-stack மோனோரெப்போ தொகுப்பு (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows மற்றும் .env / Secrets) 8 வார்ப்புருக்களையும் 101 மூல விதிகளையும் இணைக்கிறது. நகல் நீக்கம் இயக்கப்படும்போது 10 ஒத்த உள்ளீடுகள் (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log, *.pid) தலைப்புகளைக் காத்தபடி நீக்கப்பட்டு, 106 வரிகளில் 91 தனித்த விதிகள் உருவாகி !.env.example ஆனது .env.*-க்குப் பின் தொடரப்படும்.",
+  "faqs": [
+    {
+      "q": "ஒரு கோப்பு .gitignore-இல் இருந்தும் Git அதைத் தொடர்கிறது. எப்படிச் சரிசெய்வது?",
+      "a": ".gitignore விதி தொடரப்படாத கோப்புகளுக்கு மட்டுமே பொருந்தும். ஏற்கனவே கமிட் செய்யப்பட்ட கோப்பை வட்டில் வைத்துக் கண்காணிப்பை நிறுத்த `git rm --cached path/to/file` (கோப்புறைக்கு `git rm -r --cached path/to/dir`) இயக்கி கமிட் செய்யவும். இனி வரும் மாற்றங்கள் தவிர்க்கப்படும்."
+    },
+    {
+      "q": ".env கோப்புகளைத் தவிர்த்து .env.example-ஐ கமிட் செய்வது ஏன்?",
+      "a": "உண்மையான .env கோப்புகளில் API விசைகள், தரவுத்தள முகவரிகள் மற்றும் ரகசிய டோக்கன்கள் இருக்கும்; அவை Git வரலாற்றில் சேரக்கூடாது. மாதிரி மதிப்புகளுடன் கூடிய .env.example குழுவிற்கும் CI-க்கும் தேவையான மாறிகளை விளக்கும். இக்கருவி !.env.example, !.env.sample, !.env.template ஆகியவற்றை .env.*-க்குப் பின் சேர்க்கிறது."
+    },
+    {
+      "q": "உலகளாவிய .gitignore மற்றும் களஞ்சிய .gitignore-இல் என்ன இருக்க வேண்டும்?",
+      "a": "உருவாக்கக் கோப்புகள், சார்பு கோப்புறைகள் மற்றும் பகிர்ந்த கட்டமைப்பு வெளியீடுகளை (node_modules/, dist/, __pycache__/, target/) களஞ்சிய .gitignore-இல் வைக்கவும். தனிப்பட்ட திருத்தி மற்றும் OS கோப்புகளை (.DS_Store, Thumbs.db, Vim swap) `git config --global core.excludesfile ~/.gitignore_global` மூலம் உலகளாவிய கோப்பில் வைக்கவும்."
+    }
+  ],
+  "ui": {
+    "searchLabel": "வார்ப்புருக்கள் தேடு",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "விரைவுத் தொகுப்புகள்",
+    "presetJsTsWeb": "JS/TS வலை செயலி",
+    "presetPythonDataApi": "Python தரவு/API",
+    "presetRustCli": "Rust CLI கருவி",
+    "presetFullstackMonorepo": "Full-stack மோனோரெப்போ",
+    "templatesHeading": "தொழில்நுட்ப வார்ப்புருக்கள்",
+    "selectDefault": "இயல்புநிலைக்கு மாற்று",
+    "clearAll": "அனைத்தையும் அழி",
+    "noSearchMatches": "உங்கள் தேடலுக்குப் பொருந்தும் வார்ப்புரு இல்லை.",
+    "groupLanguages": "மொழிகள் & இயக்கச் சூழல்கள்",
+    "groupFrameworks": "கட்டமைப்புகள் & உருவாக்கம்",
+    "groupIdes": "IDE & திருத்திகள்",
+    "groupOs": "OS & ரகசியங்கள்",
+    "customRulesLabel": "தனிப்பயன் வடிவங்கள் (வரிக்கு ஒன்று)",
+    "customRulesPlaceholder": "# திட்டத்திற்கான விலக்குகள்\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# கருத்துகள், கோப்புறைக்கு இறுதி /, கோப்பை மீண்டும் சேர்க்க ! ஆகியவற்றை ஆதரிக்கிறது.",
+    "deduplicateLabel": "ஒத்த விதிகளை நீக்கு",
+    "outputHeading": "உருவாக்கப்பட்ட .gitignore",
+    "previewLabel": ".gitignore முன்னோட்டம்",
+    "statTemplates": "வார்ப்புருக்கள்",
+    "statRules": "விதிகள்",
+    "statDuplicates": "நீக்கப்பட்ட நகல்கள்",
+    "statLines": "வரிகள்",
+    "selectedHeading": "தேர்ந்தெடுக்கப்பட்டது",
+    "noSelected": "எதுவுமில்லை",
+    "emptyState": ".gitignore கோப்பை உருவாக்க ஒன்று அல்லது மேற்பட்ட வார்ப்புருக்களைத் தேர்ந்தெடுக்கவும் அல்லது தனிப்பயன் வடிவங்களைச் சேர்க்கவும்.",
+    "errorCustomTooLong": "தனிப்பயன் வடிவங்கள் 4,000 எழுத்து வரம்பை மீறியுள்ளன.",
+    "errorTooManyTemplates": "ஒரே நேரத்தில் அதிகபட்சம் 30 வார்ப்புருக்களைத் தேர்ந்தெடுக்கலாம்."
+  }
+}

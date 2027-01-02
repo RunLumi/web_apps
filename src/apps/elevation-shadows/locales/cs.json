@@ -1,0 +1,60 @@
+{
+  "name": "Stíny elevace",
+  "title": "Škály stínů Material, iOS a Tailwind v4",
+  "summary": "Porovnejte škály stínů Material, iOS, Tailwind v4 a SaaS, upravte odstín i krytí a exportujte tokeny.",
+  "description": "Porovnejte box-shadow škály Material, iOS, Tailwind v4 a SaaS na světlém i tmavém povrchu. Upravte odstín a krytí, kopírujte CSS a exportujte tokeny.",
+  "keywords": "stíny elevace elevation shadows material design ios macos tailwind css v4 tokeny tmavý režim box-shadow",
+  "steps": [
+    "Vyberte škálu designového systému (Material, iOS / macOS, Tailwind nebo Minimal SaaS) a přepínejte mezi světlým a tmavým povrchem náhledu.",
+    "Upravte odstín stínu, násobitel krytí (0,5× až 2,0×) a volitelné zvýraznění okraje pro tmavý režim.",
+    "Vyberte kartu a klikněte na „Kopírovat box-shadow“ pro zkopírování přesného zápisu, nebo exportujte celou škálu jako CSS proměnné, tokeny Tailwind v4 @theme či JSON."
+  ],
+  "example": "Volba úrovně 4 v Material s odstínem Chladná břidlice (#0f172a) při krytí 1,5× vytvoří: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Proč systémy elevace vrství hlavní a ambientní stín?",
+      "a": "Jediný stín často působí ploše nebo zabláceně. Spojení těsnějšího, tmavšího hlavního stínu (směrové světlo) s měkčím a širším ambientním stínem (rozptýlené světlo místnosti) napodobuje reálné povrchy a drží hloubku čitelnou na všech úrovních."
+    },
+    {
+      "q": "Jak pracovat s elevací v tmavém režimu?",
+      "a": "Tmavé stíny splývají s téměř černým pozadím a ztrácejí oddělení. Zvýraznění okraje pro tmavý režim přidá inset 0 0 0 1px rgba(255, 255, 255, 0.08), takže karty získají ostrou poloprůhlednou hranu vedle mírně světlejší plochy."
+    },
+    {
+      "q": "Jak fungují tokeny stínů @theme v Tailwind v4?",
+      "a": "V Tailwind CSS v4 definice proměnných --shadow-* v bloku @theme automaticky vygeneruje odpovídající třídy shadow-*. Exportujte škálu Tailwind v4 a vložte ji do hlavního stylu pro přímé použití tříd jako shadow-md nebo shadow-material-4."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Designový systém",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Odstín stínu",
+    "tintBlack": "Čistá černá",
+    "tintSlate": "Chladná břidlice",
+    "tintIndigo": "Hluboké indigo",
+    "tintMidnight": "Půlnoční modrá",
+    "tintHexLabel": "Vlastní hex barva",
+    "invalidTint": "Zadejte platnou 3- nebo 6místnou hex barvu (například #0f172a).",
+    "opacityLabel": "Násobitel krytí",
+    "surfaceLabel": "Povrch náhledu",
+    "surfaceLight": "Světlý",
+    "surfaceDark": "Tmavý",
+    "darkHighlight": "Zvýraznění okraje pro tmavý režim",
+    "darkHighlightHint": "Přidá jemný vnitřní okraj, aby vyvýšené karty zůstaly ostré na tmavém pozadí:",
+    "galleryTitle": "Galerie elevace",
+    "galleryHint": "Vyberte kartu pro zobrazení a zkopírování jejího přesného pravidla box-shadow.",
+    "layerSingular": "vrstva",
+    "layerPlural": "vrstvy",
+    "layerNone": "plochá",
+    "inspectorTitle": "Vybraná elevace",
+    "levelLabel": "Úroveň",
+    "copyRule": "Kopírovat box-shadow",
+    "exportTitle": "Exportovat celou škálu",
+    "formatCss": "CSS proměnné",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Kopírovat škálu"
+  }
+}

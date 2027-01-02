@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore ఫైల్ జనరేటర్",
+  "title": "Node.js, Python, Rust, Docker .gitignore జనరేటర్",
+  "summary": "నకిలీల తొలగింపు, కస్టమ్ నియమాలు, శోధన మరియు తక్షణ డౌన్‌లోడ్‌తో 30 .gitignore టెంప్లేట్లను కలపండి.",
+  "description": "బ్రౌజర్‌లో 30 టెంప్లేట్లతో .gitignore రూపొందించండి: Node.js, Python, Rust, Docker, VS Code, .env. నకిలీలు తొలగించి సొంత నియమాలు జోడించండి.",
+  "keywords": "gitignore జనరేటర్ gitignore టెంప్లేట్ nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "భాషలు, ఫ్రేమ్‌వర్క్‌లు, IDE, OS మరియు సీక్రెట్ ఫైళ్ల కోసం త్వరిత ప్రీసెట్‌ను ఎంచుకోండి లేదా 30 టెంప్లేట్లలో శోధించి ఎంచుకోండి.",
+    "ప్రాజెక్ట్ ప్రత్యేక నియమాలను కస్టమ్ ప్యాటర్న్ పెట్టెలో చేర్చి, విభాగ శీర్షికలను ఉంచుతూ నకిలీలను తీసివేయడానికి డీడూప్లికేషన్ ఆన్ ఉంచండి.",
+    "రూపొందిన .gitignore ప్రివ్యూ మరియు నియమాల సంఖ్యను చూసి, అవుట్‌పుట్ కాపీ చేయండి లేదా ఫైల్‌ను నేరుగా డౌన్‌లోడ్ చేయండి."
+  ],
+  "example": "Full-stack మోనోరెపో ప్రీసెట్ (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows, .env / Secrets) 8 టెంప్లేట్లు మరియు 101 మూల నియమాలను కలుపుతుంది. డీడూప్లికేషన్ ఆన్‌లో ఉన్నప్పుడు 10 నకిలీ ఎంట్రీలు (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log, *.pid) విభాగ శీర్షికలను కాపాడుతూ తొలగింపబడతాయి; 106 లైన్లలో 91 ప్రత్యేక నియమాలు వచ్చి !.env.example ఫైల్ .env.* వెంటనే ట్రాక్ అవుతుంది.",
+  "faqs": [
+    {
+      "q": "ఒక ఫైల్ .gitignore లో ఉంది, అయినా Git ఇంకా ట్రాక్ చేస్తోంది. ఎలా సరిచేయాలి?",
+      "a": ".gitignore నియమాలు అన్‌ట్రాక్ చేయబడిన ఫైళ్లకు మాత్రమే పనిచేస్తాయి. ఇప్పటికే కమిట్ అయిన ఫైల్‌ను డిస్క్‌లో ఉంచుతూ ట్రాకింగ్ ఆపడానికి `git rm --cached path/to/file` (ఫోల్డర్‌కు `git rm -r --cached path/to/dir`) రన్ చేసి కమిట్ చేయండి. తర్వాతి మార్పులు విస్మరించబడతాయి."
+    },
+    {
+      "q": ".env ఫైళ్లను విస్మరించి .env.example ను ఎందుకు కమిట్ చేయాలి?",
+      "a": "నిజమైన .env ఫైళ్లలో API కీలు, డేటాబేస్ URLలు మరియు ప్రైవేట్ టోకెన్లు ఉంటాయి; అవి Git చరిత్రలోకి వెళ్లకూడదు. నమూనా విలువలతో ఉన్న .env.example బృందానికి మరియు CI కి అవసరమైన వేరియబుల్స్‌ను తెలియజేస్తుంది. ఈ టూల్ !.env.example, !.env.sample, !.env.template లను .env.* తర్వాత చేర్చుతుంది."
+    },
+    {
+      "q": "గ్లోబల్ .gitignore లో మరియు రిపోజిటరీ .gitignore లో ఏవి ఉంచాలి?",
+      "a": "బిల్డ్ ఫైళ్లు, డిపెండెన్సీ ఫోల్డర్లు మరియు ఉమ్మడి ఫ్రేమ్‌వర్క్ అవుట్‌పుట్లను (node_modules/, dist/, __pycache__/, target/) రిపోజిటరీ .gitignore లో ఉంచండి. వ్యక్తిగత ఎడిటర్ మరియు OS ఫైళ్లను (.DS_Store, Thumbs.db, Vim swap) `git config --global core.excludesfile ~/.gitignore_global` ద్వారా గ్లోబల్ ఫైల్‌లో ఉంచండి."
+    }
+  ],
+  "ui": {
+    "searchLabel": "టెంప్లేట్లను శోధించండి",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "త్వరిత ప్రీసెట్‌లు",
+    "presetJsTsWeb": "JS/TS వెబ్ యాప్",
+    "presetPythonDataApi": "Python డేటా/API",
+    "presetRustCli": "Rust CLI సాధనం",
+    "presetFullstackMonorepo": "Full-stack మోనోరెపో",
+    "templatesHeading": "స్టాక్ టెంప్లేట్లు",
+    "selectDefault": "డిఫాల్ట్ పునరుద్ధరించు",
+    "clearAll": "అన్నీ తొలగించు",
+    "noSearchMatches": "మీ శోధనకు సరిపోయే టెంప్లేట్ లేదు.",
+    "groupLanguages": "భాషలు & రన్‌టైమ్‌లు",
+    "groupFrameworks": "ఫ్రేమ్‌వర్క్‌లు & బిల్డ్",
+    "groupIdes": "IDE & ఎడిటర్లు",
+    "groupOs": "OS & సీక్రెట్లు",
+    "customRulesLabel": "కస్టమ్ ప్యాటర్న్లు (లైన్‌కు ఒకటి)",
+    "customRulesPlaceholder": "# ప్రాజెక్ట్ మినహాయింపులు\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# వ్యాఖ్యలు, ఫోల్డర్ చివర /, ఫైల్‌ను మళ్ళీ చేర్చడానికి ! ను సమర్థిస్తుంది.",
+    "deduplicateLabel": "నకిలీ నియమాలను తొలగించు",
+    "outputHeading": "రూపొందిన .gitignore",
+    "previewLabel": ".gitignore ప్రివ్యూ",
+    "statTemplates": "టెంప్లేట్లు",
+    "statRules": "నియమాలు",
+    "statDuplicates": "తొలగించిన నకిలీలు",
+    "statLines": "లైన్లు",
+    "selectedHeading": "ఎంచుకున్నవి",
+    "noSelected": "ఏదీ లేదు",
+    "emptyState": ".gitignore ఫైల్ రూపొందించడానికి కనీసం ఒక టెంప్లేట్ ఎంచుకోండి లేదా కస్టమ్ ప్యాటర్న్లు జోడించండి.",
+    "errorCustomTooLong": "కస్టమ్ ప్యాటర్న్లు 4,000 అక్షరాల పరిమితిని మించాయి.",
+    "errorTooManyTemplates": "ఒకేసారి గరిష్టంగా 30 టెంప్లేట్లు ఎంచుకోవచ్చు."
+  }
+}

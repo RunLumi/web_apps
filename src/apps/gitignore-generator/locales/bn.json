@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore ফাইল জেনারেটর",
+  "title": "Node.js, Python, Rust ও Docker .gitignore জেনারেটর",
+  "summary": "ডুপ্লিকেট বাদ দেওয়া, কাস্টম নিয়ম, অনুসন্ধান ও তাৎক্ষণিক ডাউনলোডসহ ৩০টি বাছাইকৃত .gitignore টেমপ্লেট একত্র করুন।",
+  "description": "ব্রাউজারে ৩০টি টেমপ্লেট থেকে .gitignore তৈরি করুন: Node.js, Python, Rust, Docker, VS Code ও .env। ডুপ্লিকেট বাদ দিন ও নিজের নিয়ম যোগ করুন।",
+  "keywords": "gitignore জেনারেটর gitignore টেমপ্লেট nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "ভাষা, ফ্রেমওয়ার্ক, IDE, অপারেটিং সিস্টেম ও সিক্রেট ফাইলের জন্য একটি দ্রুত প্রিসেট বেছে নিন অথবা 30টি টেমপ্লেট খুঁজে চালু করুন।",
+    "প্রয়োজনে কাস্টম প্যাটার্ন বক্সে প্রজেক্টের নিজস্ব নিয়ম যোগ করুন এবং শিরোনাম ঠিক রেখে পুনরাবৃত্তি বাদ দিতে ডিডুপ্লিকেশন চালু রাখুন।",
+    "তৈরি হওয়া .gitignore-এর প্রিভিউ ও নিয়মের সংখ্যা দেখুন, তারপর আউটপুট কপি করুন বা ফাইলটি সরাসরি ডাউনলোড করুন।"
+  ],
+  "example": "Full-stack মনোরেপো প্রিসেট (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows ও .env / Secrets) 8টি টেমপ্লেট ও 101টি মূল নিয়ম যুক্ত করে। ডিডুপ্লিকেশন চালু থাকলে 10টি পুনরাবৃত্ত এন্ট্রি (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log ও *.pid) শিরোনাম অক্ষুণ্ণ রেখে বাদ পড়ে, ফলে 106 লাইনে 91টি স্বতন্ত্র নিয়ম থাকে এবং !.env.example ঠিক .env.*-এর পরে ট্র্যাক করা থাকে।",
+  "faqs": [
+    {
+      "q": "একটি ফাইল .gitignore-এ আছে, তবুও Git সেটি ট্র্যাক করছে। কীভাবে ঠিক করব?",
+      "a": ".gitignore নিয়ম কেবল আনট্র্যাক করা ফাইলের ওপর কাজ করে। আগে কমিট করা ফাইল ডিস্কে রেখে ট্র্যাকিং বন্ধ করতে `git rm --cached path/to/file` (ফোল্ডারের জন্য `git rm -r --cached path/to/dir`) চালিয়ে কমিট করুন। পরবর্তী পরিবর্তনগুলো উপেক্ষা করা হবে।"
+    },
+    {
+      "q": ".env ফাইল উপেক্ষা করে .env.example কেন কমিট করা উচিত?",
+      "a": "আসল .env ফাইলে প্রায়ই API কী, ডাটাবেজ URL ও গোপন টোকেন থাকে যা Git ইতিহাসে যাওয়া উচিত নয়। প্লেসহোল্ডার মানসহ পরিষ্কার .env.example টিম ও CI-এর জন্য প্রয়োজনীয় ভেরিয়েবল নথিভুক্ত করে। এই জেনারেটর নমুনা ফাইল ট্র্যাক রাখতে !.env.example, !.env.sample ও !.env.template ঠিক .env.*-এর পরে রাখে।"
+    },
+    {
+      "q": "গ্লোবাল .gitignore ও রিপোজিটরি .gitignore-এ কী রাখা উচিত?",
+      "a": "বিল্ড আউটপুট, ডিপেন্ডেন্সি ফোল্ডার ও শেয়ার করা ফ্রেমওয়ার্ক আউটপুট (যেমন node_modules/, dist/, __pycache__/ ও target/) রিপোজিটরির .gitignore-এ রাখুন যাতে সবার একই নিয়ম থাকে। ব্যক্তিগত এডিটর ও OS ফাইল (যেমন .DS_Store, Thumbs.db বা Vim swap) `git config --global core.excludesfile ~/.gitignore_global` দিয়ে গ্লোবাল ফাইলে রাখুন।"
+    }
+  ],
+  "ui": {
+    "searchLabel": "টেমপ্লেট খুঁজুন",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "দ্রুত প্রিসেট",
+    "presetJsTsWeb": "JS/TS ওয়েব অ্যাপ",
+    "presetPythonDataApi": "Python ডেটা/API",
+    "presetRustCli": "Rust CLI টুল",
+    "presetFullstackMonorepo": "Full-stack মনোরেপো",
+    "templatesHeading": "স্ট্যাক টেমপ্লেট",
+    "selectDefault": "ডিফল্ট ফিরিয়ে আনুন",
+    "clearAll": "সব মুছুন",
+    "noSearchMatches": "আপনার অনুসন্ধানের সাথে কোনো টেমপ্লেট মেলেনি।",
+    "groupLanguages": "ভাষা ও রানটাইম",
+    "groupFrameworks": "ফ্রেমওয়ার্ক ও বিল্ড",
+    "groupIdes": "IDE ও এডিটর",
+    "groupOs": "OS ও সিক্রেটস",
+    "customRulesLabel": "কাস্টম প্যাটার্ন (প্রতি লাইনে একটি)",
+    "customRulesPlaceholder": "# প্রজেক্টের নিজস্ব নিয়ম\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# মন্তব্য, ফোল্ডারের শেষে / এবং ফাইল পুনরায় অন্তর্ভুক্ত করতে ! সমর্থন করে।",
+    "deduplicateLabel": "পুনরাবৃত্ত নিয়ম বাদ দিন",
+    "outputHeading": "তৈরি .gitignore",
+    "previewLabel": ".gitignore প্রিভিউ",
+    "statTemplates": "টেমপ্লেট",
+    "statRules": "নিয়ম",
+    "statDuplicates": "বাদ দেওয়া ডুপ্লিকেট",
+    "statLines": "লাইন",
+    "selectedHeading": "নির্বাচিত",
+    "noSelected": "কিছু নেই",
+    "emptyState": ".gitignore ফাইল তৈরি করতে এক বা একাধিক টেমপ্লেট বেছে নিন অথবা কাস্টম প্যাটার্ন যোগ করুন।",
+    "errorCustomTooLong": "কাস্টম প্যাটার্ন 4,000 অক্ষরের সীমা ছাড়িয়ে গেছে।",
+    "errorTooManyTemplates": "একবারে সর্বোচ্চ 30টি টেমপ্লেট নির্বাচন করা যাবে।"
+  }
+}
