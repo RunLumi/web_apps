@@ -1,0 +1,56 @@
+{
+  "name": "Tagapagpalit ng Panipi",
+  "title": "Ipalit ang pakurbang panipi sa tuwid na ASCII na panipi",
+  "summary": "Ituwid ang pakurbang panipi, gitling, elipsis, at non-breaking space — o gawing estilong Ingles, Pranses, o Aleman ang mga paniping ASCII.",
+  "description": "Palitan ang pakurbang panipi (“ ” ‘ ’ „ « ») ng tuwid (\" '), o gawing estilong Ingles, Pranses, o Aleman na may bilang ng pagpapalit.",
+  "keywords": "panipi tagapagpalit pakurbang panipi tuwid na panipi ascii kudlit gitling elipsis",
+  "steps": [
+    "Mag-paste ng hanggang 500 KB ng teksto sa kahon, o i-click ang Mag-load ng halimbawa upang subukan ang sample na bantas.",
+    "Piliin ang Pakurba → Tuwid para sa code at data, o Tuwid → Pakurba at pumili ng estilong Ingles, Pranses, o Aleman.",
+    "I-toggle ang mga opsyon para sa gitling, elipsis, at espasyo, suriin ang bilang ng pinalitan, at kopyahin o i-download ang .txt file."
+  ],
+  "example": "Ang pagpapalit ng “Hello, world!” — it’s a ‘test’… (may non-breaking space sa pagitan ng “Hello,” at “world!”) sa mode na Pakurba → Tuwid na naka-on ang lahat ng opsyon ay nagbibigay ng \"Hello, world!\" -- it's a 'test'... na may 8 kabuuang pagpapalit: 2 dobleng panipi, 3 solong panipi, 1 gitling, 1 elipsis, at 1 espasyo.",
+  "faqs": [
+    {
+      "q": "Bakit sinisira ng pakurbang panipi ang code, JSON, at CSV?",
+      "a": "Kinakailangan ng mga programming language, JSON parser, SQL query, at CSV tool ang tuwid na ASCII na panipi (\" at ') bilang delimiter. Ang pakurbang panipi mula sa word processor o email ay itinuturing na hindi inaasahang Unicode at nagdudulot ng syntax error."
+    },
+    {
+      "q": "Paano hinahawakan ng Tuwid → Pakurba ang mga pinaikling salita tulad ng ’90s?",
+      "a": "Ang mga kudlit sa loob ng salita (don't, it's, O'Brien) at karaniwang elisyon sa Ingles sa unahan ('90s, '00s, 'tis, 'em, 'n') ay nagiging pansarang kudlit (’) sa halip na pambukas na panipi (‘). Ang mga panipi pagkatapos ng espasyo, simula ng linya, o pambukas na panaklong ay nagiging pambukas."
+    },
+    {
+      "q": "Aling mga estilo ng panipi ang sinusuportahan ng Tuwid → Pakurba?",
+      "a": "Gumagamit ang Ingles ng “ ” at ‘ ’, ang Pranses ng guillemets na may non-breaking space («\u00A0…\u00A0» at ‹\u00A0…\u00A0›), at ang Aleman ng mababa-mataas na panipi („…“ at ‚…‘). Nananatiling (’) ang kudlit sa loob ng salita sa tatlong estilo."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Pinagmulang teksto",
+    "clear": "Burahin",
+    "loadExample": "Mag-load ng halimbawa",
+    "placeholder": "Mag-paste dito ng tekstong may pakurbang o tuwid na panipi…",
+    "modeLabel": "Direksyon ng pagpapalit",
+    "modeStraighten": "Pakurba → Tuwid",
+    "modeSmarten": "Tuwid → Pakurba",
+    "styleLabel": "Tipograpikong estilo ng panipi",
+    "styleEnglish": "Ingles (“ ” / ‘ ’)",
+    "styleFrench": "Pranses («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Aleman („…“ / ‚…‘)",
+    "convertDashesStraighten": "Palitan ang mahahabang gitling (– → -, — → --)",
+    "convertDashesSmarten": "Palitan ang mga gitling (-- / --- → —)",
+    "convertEllipsisStraighten": "Palitan ang elipsis (… → ...)",
+    "convertEllipsisSmarten": "Palitan ang elipsis (... → …)",
+    "convertSpaces": "Gawing normal ang NBSP at maninipis na espasyo",
+    "outputHeading": "Naipalit na teksto",
+    "totalLabel": "Kabuuang pagpapalit",
+    "categoryHeading": "Kategorya",
+    "countHeading": "Pinalitan",
+    "countDoubleQuotes": "Dobleng panipi",
+    "countSingleQuotes": "Solong panipi / kudlit",
+    "countDashes": "Mga gitling",
+    "countEllipses": "Mga elipsis",
+    "countSpaces": "Espesyal na espasyo",
+    "emptyPrompt": "Mag-paste ng teksto upang palitan ang mga panipi at makita ang bilang ng pinalitan.",
+    "errorLimit": "Lumampas ang input sa 500 KB na limitasyon. Paikliin ang teksto at subukan muli."
+  }
+}

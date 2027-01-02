@@ -1,0 +1,56 @@
+{
+  "name": "Pēdiņu pārveidotājs",
+  "title": "Pārveido liektās pēdiņas par taisnām ASCII zīmēm",
+  "summary": "Iztaisnojiet liektās pēdiņas, domuzīmes, daudzpunkti un nedalāmās atstarpes vai pārvērtiet ASCII pēdiņas angļu, franču vai vācu stilā.",
+  "description": "Pārveidojiet tipogrāfiskās pēdiņas (“ ” ‘ ’ „ « ») par taisnām (\" ') vai angļu, franču un vācu stilā ar precīzu aizstājumu skaitu.",
+  "keywords": "pēdiņu pārveidotājs tipogrāfiskās pēdiņas taisnās pēdiņas ascii apostrofs domuzīme daudzpunkte",
+  "steps": [
+    "Ielīmējiet līdz 500 KB teksta ievades laukā vai noklikšķiniet uz Ielādēt piemēru, lai izmēģinātu parauga pieturzīmes.",
+    "Izvēlieties Tipogrāfiskās → Taisnās kodam un datiem vai Taisnās → Tipogrāfiskās un norādiet angļu, franču vai vācu stilu.",
+    "Pielāgojiet domuzīmju, daudzpunktes un atstarpju opcijas, pārskatiet aizstājumu skaitu un kopējiet vai lejupielādējiet .txt failu."
+  ],
+  "example": "Pārveidojot “Hello, world!” — it’s a ‘test’… (ar nedalāmo atstarpi starp “Hello,” un “world!”) režīmā Tipogrāfiskās → Taisnās ar visām opcijām tiek iegūts \"Hello, world!\" -- it's a 'test'... un kopā 8 aizstājumi: 2 dubultās pēdiņas, 3 vienkāršās pēdiņas, 1 domuzīme, 1 daudzpunkte un 1 atstarpe.",
+  "faqs": [
+    {
+      "q": "Kāpēc liektās pēdiņas bojā kodu, JSON un CSV failus?",
+      "a": "Programmēšanas valodas, JSON parsētāji, SQL vaicājumi un CSV rīki prasa taisnās ASCII pēdiņas (\" un ') kā atdalītājus. No teksta redaktoriem vai e-pastiem iekopētās liektās zīmes tiek uztvertas kā negaidīti Unicode simboli un izraisa sintakses kļūdas."
+    },
+    {
+      "q": "Kā režīms Taisnās → Tipogrāfiskās apstrādā saīsinājumus kā ’90s?",
+      "a": "Apostrofi vārdu iekšienē (don't, it's, O'Brien) un bieži angļu izlaidumi vārda sākumā ('90s, '00s, 'tis, 'em, 'n') kļūst par noslēdzošo apostrofu (’), nevis atverošo pēdiņu (‘). Zīmes pēc atstarpes, rindas sākuma vai atverošās iekavas kļūst par atverošām."
+    },
+    {
+      "q": "Kādi pēdiņu stili tiek atbalstīti režīmā Taisnās → Tipogrāfiskās?",
+      "a": "Angļu stils lieto “ ” un ‘ ’, franču — bultveida pēdiņas ar nedalāmām atstarpēm («\u00A0…\u00A0» un ‹\u00A0…\u00A0›), bet vācu — apakšējās un augšējās pēdiņas („…“ un ‚…‘). Apostrofs vārda iekšienē visos trīs stilos paliek (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Avota teksts",
+    "clear": "Notīrīt",
+    "loadExample": "Ielādēt piemēru",
+    "placeholder": "Ielīmējiet tekstu ar tipogrāfiskām vai taisnām pēdiņām…",
+    "modeLabel": "Pārveidošanas virziens",
+    "modeStraighten": "Tipogrāfiskās → Taisnās",
+    "modeSmarten": "Taisnās → Tipogrāfiskās",
+    "styleLabel": "Tipogrāfiskais pēdiņu stils",
+    "styleEnglish": "Angļu (“ ” / ‘ ’)",
+    "styleFrench": "Franču («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Vācu („…“ / ‚…‘)",
+    "convertDashesStraighten": "Pārveidot domuzīmes (– → -, — → --)",
+    "convertDashesSmarten": "Pārveidot defises (-- / --- → —)",
+    "convertEllipsisStraighten": "Pārveidot daudzpunkti (… → ...)",
+    "convertEllipsisSmarten": "Pārveidot daudzpunkti (... → …)",
+    "convertSpaces": "Normalizēt nedalāmās un šaurās atstarpes",
+    "outputHeading": "Pārveidotais teksts",
+    "totalLabel": "Kopā aizstāts",
+    "categoryHeading": "Kategorija",
+    "countHeading": "Aizstāti",
+    "countDoubleQuotes": "Dubultās pēdiņas",
+    "countSingleQuotes": "Vienkāršās pēdiņas / apostrofi",
+    "countDashes": "Domuzīmes",
+    "countEllipses": "Daudzpunktes",
+    "countSpaces": "Īpašās atstarpes",
+    "emptyPrompt": "Ielīmējiet tekstu, lai pārveidotu pēdiņas un redzētu aizstājumu skaitu.",
+    "errorLimit": "Ievade pārsniedz 500 KB ierobežojumu. Saīsiniet tekstu un mēģiniet vēlreiz."
+  }
+}

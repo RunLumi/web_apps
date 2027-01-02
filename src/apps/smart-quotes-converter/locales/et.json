@@ -1,0 +1,56 @@
+{
+  "name": "Jutumärkide teisendaja",
+  "title": "Teisenda kõverad jutumärgid sirgeteks ASCII-märkideks",
+  "summary": "Sirgenda kaarduvad jutumärgid, mõttekriipsud, kolm punkti ja sisetühikud või muuda ASCII-märgid inglise, prantsuse või saksa stiiliks.",
+  "description": "Teisenda tüpograafilised jutumärgid (“ ” ‘ ’ „ « ») sirgeteks (\" ') või inglise, prantsuse ja saksa stiili koos asenduste loenduriga.",
+  "keywords": "jutumärkide teisendaja tüpograafilised jutumärgid sirged jutumärgid ascii ülakoma mõttekriips",
+  "steps": [
+    "Kleebi sisestuskasti kuni 500 KB teksti või klõpsa Laadi näide, et proovida näidiskirjavahemärke.",
+    "Vali koodi ja andmete jaoks Tüpograafilised → Sirged või Sirged → Tüpograafilised ja määra inglise, prantsuse või saksa stiil.",
+    "Lülita mõttekriipsude, kolme punkti ja tühikute valikud sisse või välja, kontrolli asenduste arvu ning kopeeri või laadi alla .txt-fail."
+  ],
+  "example": "Teksti “Hello, world!” — it’s a ‘test’… (koos sisetühikuga sõnade “Hello,” ja “world!” vahel) teisendamisel režiimis Tüpograafilised → Sirged kõigi valikutega saadakse \"Hello, world!\" -- it's a 'test'... kokku 8 asendusega: 2 topeltjutumärki, 3 ühekordset jutumärki, 1 mõttekriips, 1 kolm punkti ja 1 tühik.",
+  "faqs": [
+    {
+      "q": "Miks rikuvad kaarduvad jutumärgid koodi, JSON-i ja CSV-faile?",
+      "a": "Programmeerimiskeeled, JSON-i parserid, SQL-päringud ja CSV-tööriistad vajavad eraldajatena sirgeid ASCII jutumärke (\" ja '). Tekstiredaktoritest või meilidest kopeeritud kaarduvad märgid loetakse ootamatuteks Unicode-märkideks ja tekitavad süntaksivigu."
+    },
+    {
+      "q": "Kuidas käsitleb režiim Sirged → Tüpograafilised lühendeid nagu ’90s?",
+      "a": "Sõnasisesed ülakomad (don't, it's, O'Brien) ja tavalised ingliskeelsed sõnaalguse kärped ('90s, '00s, 'tis, 'em, 'n') muudetakse sulgevaks ülakomaks (’) avava jutumärgi (‘) asemel. Tühiku, rea alguse või avava sulu järel olevad märgid muutuvad avavateks."
+    },
+    {
+      "q": "Milliseid jutumärgistiile toetab režiim Sirged → Tüpograafilised?",
+      "a": "Inglise stiil kasutab märke “ ” ja ‘ ’, prantsuse stiil sisetühikutega nooljutumärke («\u00A0…\u00A0» ja ‹\u00A0…\u00A0›) ning saksa stiil alumisi ja ülemisi jutumärke („…“ ja ‚…‘). Sõnasisene ülakoma jääb kõigis kolmes stiilis kujule (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Lähtetekst",
+    "clear": "Tühjenda",
+    "loadExample": "Laadi näide",
+    "placeholder": "Kleebi siia tüpograafiliste või sirgete jutumärkidega tekst…",
+    "modeLabel": "Teisendamise suund",
+    "modeStraighten": "Tüpograafilised → Sirged",
+    "modeSmarten": "Sirged → Tüpograafilised",
+    "styleLabel": "Tüpograafiline jutumärgistiil",
+    "styleEnglish": "Inglise (“ ” / ‘ ’)",
+    "styleFrench": "Prantsuse («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Saksa („…“ / ‚…‘)",
+    "convertDashesStraighten": "Teisenda mõttekriipsud (– → -, — → --)",
+    "convertDashesSmarten": "Teisenda sidekriipsud (-- / --- → —)",
+    "convertEllipsisStraighten": "Teisenda kolm punkti (… → ...)",
+    "convertEllipsisSmarten": "Teisenda kolm punkti (... → …)",
+    "convertSpaces": "Normaliseeri sisetühikud ja kitsad tühikud",
+    "outputHeading": "Teisendatud tekst",
+    "totalLabel": "Asendusi kokku",
+    "categoryHeading": "Kategooria",
+    "countHeading": "Asendatud",
+    "countDoubleQuotes": "Topeltjutumärgid",
+    "countSingleQuotes": "Ühekordsed jutumärgid / ülakomad",
+    "countDashes": "Mõttekriipsud",
+    "countEllipses": "Kolm punkti",
+    "countSpaces": "Eritühikud",
+    "emptyPrompt": "Kleebi tekst, et jutumärgid teisendada ja asenduste arvu näha.",
+    "errorLimit": "Sisend ületab 500 KB piiri. Lühenda teksti ja proovi uuesti."
+  }
+}

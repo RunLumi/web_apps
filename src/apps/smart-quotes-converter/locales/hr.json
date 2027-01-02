@@ -1,0 +1,56 @@
+{
+  "name": "Pretvarač navodnika",
+  "title": "Pretvorite tipografske navodnike u ravne ASCII znakove",
+  "summary": "Izravnajte zakrivljene navodnike, crtice, trotočje i nelomljive razmake ili pretvorite ASCII znakove u engleski, francuski ili njemački stil.",
+  "description": "Pretvorite tipografske navodnike (“ ” ‘ ’ „ « ») u ravne (\" ') ili u engleski, francuski i njemački stil uz precizan broj zamjena.",
+  "keywords": "pretvarač navodnika tipografski navodnici ravni navodnici ascii apostrof crtica trotočje",
+  "steps": [
+    "Zalijepite do 500 KB teksta u polje za unos ili kliknite Učitaj primjer za isprobavanje uzorka interpunkcije.",
+    "Odaberite Tipografski → Ravni za kôd i podatke ili Ravni → Tipografski te izaberite engleski, francuski ili njemački stil.",
+    "Uključite ili isključite opcije za crtice, trotočje i razmake, provjerite broj zamjena i kopirajte ili preuzmite .txt datoteku."
+  ],
+  "example": "Pretvorba “Hello, world!” — it’s a ‘test’… (s nelomljivim razmakom između “Hello,” i “world!”) u načinu Tipografski → Ravni sa svim opcijama daje \"Hello, world!\" -- it's a 'test'... uz ukupno 8 zamjena: 2 dvostruka navodnika, 3 jednostruka navodnika, 1 crticu, 1 trotočje i 1 razmak.",
+  "faqs": [
+    {
+      "q": "Zašto zakrivljeni navodnici kvare kôd, JSON i CSV datoteke?",
+      "a": "Programski jezici, JSON parseri, SQL upiti i CSV alati zahtijevaju ravne ASCII navodnike (\" i ') kao graničnike. Zakrivljeni znakovi iz uređivača teksta ili e-pošte smatraju se neočekivanim Unicode znakovima i uzrokuju sintaksne pogreške."
+    },
+    {
+      "q": "Kako način Ravni → Tipografski obrađuje skraćenice poput ’90s?",
+      "a": "Apostrofi unutar riječi (don't, it's, O'Brien) i uobičajena engleska izostavljanja na početku ('90s, '00s, 'tis, 'em, 'n') postaju završni apostrof (’) umjesto početnog navodnika (‘). Znakovi nakon razmaka, početka retka ili otvorene zagrade postaju početni."
+    },
+    {
+      "q": "Koji su stilovi navodnika podržani u načinu Ravni → Tipografski?",
+      "a": "Engleski stil koristi “ ” i ‘ ’, francuski šiljaste navodnike s nelomljivim razmacima («\u00A0…\u00A0» i ‹\u00A0…\u00A0›), a njemački donje i gornje navodnike („…“ i ‚…‘). Apostrof unutar riječi ostaje (’) u sva tri stila."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Izvorni tekst",
+    "clear": "Očisti",
+    "loadExample": "Učitaj primjer",
+    "placeholder": "Zalijepite tekst s tipografskim ili ravnim navodnicima…",
+    "modeLabel": "Smjer pretvorbe",
+    "modeStraighten": "Tipografski → Ravni",
+    "modeSmarten": "Ravni → Tipografski",
+    "styleLabel": "Tipografski stil navodnika",
+    "styleEnglish": "Engleski (“ ” / ‘ ’)",
+    "styleFrench": "Francuski («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Njemački („…“ / ‚…‘)",
+    "convertDashesStraighten": "Pretvori crtice (– → -, — → --)",
+    "convertDashesSmarten": "Pretvori spojnice (-- / --- → —)",
+    "convertEllipsisStraighten": "Pretvori trotočje (… → ...)",
+    "convertEllipsisSmarten": "Pretvori trotočje (... → …)",
+    "convertSpaces": "Normaliziraj nelomljive i tanke razmake",
+    "outputHeading": "Pretvoreni tekst",
+    "totalLabel": "Ukupno zamjena",
+    "categoryHeading": "Kategorija",
+    "countHeading": "Zamijenjeno",
+    "countDoubleQuotes": "Dvostruki navodnici",
+    "countSingleQuotes": "Jednostruki navodnici / apostrofi",
+    "countDashes": "Crtice",
+    "countEllipses": "Trotočja",
+    "countSpaces": "Posebni razmaci",
+    "emptyPrompt": "Zalijepite tekst kako biste pretvorili navodnike i vidjeli broj zamjena.",
+    "errorLimit": "Unos premašuje ograničenje od 500 KB. Skratite tekst i pokušajte ponovno."
+  }
+}
