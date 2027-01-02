@@ -1,0 +1,59 @@
+{
+  "name": "ตัวสร้างไฟล์ .gitignore",
+  "title": "ตัวสร้าง .gitignore สำหรับ Node.js, Python, Rust และ Docker",
+  "summary": "รวมเทมเพลต .gitignore ที่คัดสรร 30 แบบ พร้อมลบรายการซ้ำ เพิ่มกฎเอง ค้นหา และดาวน์โหลดทันที",
+  "description": "สร้างไฟล์ .gitignore ในเบราว์เซอร์จาก 30 เทมเพลต: Node.js, Python, Rust, Docker, VS Code และ .env ลบกฎที่ซ้ำและเพิ่มกฎของคุณเองได้",
+  "keywords": "ตัวสร้าง gitignore เทมเพลต gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "เลือกชุดค่าสำเร็จรูป หรือค้นหาและเปิดเทมเพลตจาก 30 รายการสำหรับภาษา เฟรมเวิร์ก IDE ระบบปฏิบัติการ และไฟล์ความลับ",
+    "เพิ่มกฎเฉพาะโปรเจกต์ได้ในช่องรูปแบบกำหนดเอง และเปิดการลบรายการซ้ำไว้เพื่อตัดบรรทัดที่ซ้อนทับโดยยังคงหัวข้อหมวดไว้",
+    "ตรวจสอบตัวอย่าง .gitignore และจำนวนกฎ จากนั้นคัดลอกผลลัพธ์หรือดาวน์โหลดไฟล์ .gitignore โดยตรง"
+  ],
+  "example": "การเลือกชุด Full-stack monorepo (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows และ .env / Secrets) จะรวม 8 เทมเพลตและ 101 กฎดิบ เมื่อเปิดการลบรายการซ้ำ ระบบจะตัด 10 รายการที่ซ้อนทับ (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log และ *.pid) โดยคงหัวข้อหมวดไว้ ได้ผลลัพธ์ 91 กฎที่ไม่ซ้ำใน 106 บรรทัด และยังคงติดตาม !.env.example ต่อจาก .env.*",
+  "faqs": [
+    {
+      "q": "มีไฟล์อยู่ใน .gitignore แล้ว แต่ Git ยังติดตามอยู่ ต้องแก้อย่างไร?",
+      "a": "รูปแบบใน .gitignore มีผลเฉพาะกับไฟล์ที่ยังไม่ถูกติดตามเท่านั้น หากต้องการหยุดติดตามไฟล์ที่ commit ไปแล้วโดยยังเก็บไว้ในเครื่อง ให้รัน `git rm --cached path/to/file` (หรือ `git rm -r --cached path/to/dir` สำหรับโฟลเดอร์) แล้ว commit การเปลี่ยนแปลง จากนั้นการแก้ไขถัดไปจะถูกข้าม"
+    },
+    {
+      "q": "ทำไมควรละเว้นไฟล์ .env แต่ยัง commit ไฟล์ .env.example?",
+      "a": "ไฟล์ .env จริงมักเก็บคีย์ API, URL ฐานข้อมูล และโทเค็นส่วนตัวที่ไม่ควรอยู่ในประวัติ Git การ commit ไฟล์ .env.example ที่ใส่ค่าตัวอย่างจะช่วยอธิบายตัวแปรที่จำเป็นให้ทีมและ CI เครื่องมือนี้วาง !.env.example, !.env.sample และ !.env.template ไว้หลัง .env.* เพื่อให้ไฟล์ตัวอย่างถูกติดตามเสมอ"
+    },
+    {
+      "q": "อะไรควรอยู่ใน .gitignore แบบ global เทียบกับ .gitignore ของโปรเจกต์?",
+      "a": "ใส่ไฟล์ผลลัพธ์จากการ build โฟลเดอร์ไลบรารี และไฟล์เฟรมเวิร์กที่ใช้ร่วมกัน (เช่น node_modules/, dist/, __pycache__/ และ target/) ใน .gitignore ของรีโพเพื่อให้ทุกคนใช้กฎเดียวกัน ส่วนไฟล์เฉพาะตัวแก้ไขหรือระบบปฏิบัติการ (เช่น .DS_Store, Thumbs.db หรือไฟล์ swap ของ Vim) ให้ตั้งค่าแบบ global ด้วย `git config --global core.excludesfile ~/.gitignore_global`"
+    }
+  ],
+  "ui": {
+    "searchLabel": "ค้นหาเทคโนโลยี",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "ชุดค่าสำเร็จรูป",
+    "presetJsTsWeb": "เว็บแอป JS/TS",
+    "presetPythonDataApi": "Python ข้อมูล/API",
+    "presetRustCli": "เครื่องมือ CLI ของ Rust",
+    "presetFullstackMonorepo": "Full-stack monorepo",
+    "templatesHeading": "เทมเพลตเทคโนโลยี",
+    "selectDefault": "คืนค่าเริ่มต้น",
+    "clearAll": "ล้างทั้งหมด",
+    "noSearchMatches": "ไม่พบเทมเพลตที่ตรงกับคำค้นหา",
+    "groupLanguages": "ภาษาและรันไทม์",
+    "groupFrameworks": "เฟรมเวิร์กและบิลด์",
+    "groupIdes": "IDE และตัวแก้ไข",
+    "groupOs": "ระบบปฏิบัติการและความลับ",
+    "customRulesLabel": "รูปแบบกำหนดเอง (บรรทัดละหนึ่งกฎ)",
+    "customRulesPlaceholder": "# กฎยกเว้นเฉพาะโปรเจกต์\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "รองรับคอมเมนต์ #, เครื่องหมาย / ท้ายโฟลเดอร์ และ ! เพื่อกลับมารวมไฟล์อีกครั้ง",
+    "deduplicateLabel": "ลบกฎที่ซ้อนทับกัน",
+    "outputHeading": "ไฟล์ .gitignore ที่สร้าง",
+    "previewLabel": "ตัวอย่าง .gitignore",
+    "statTemplates": "เทมเพลต",
+    "statRules": "กฎ",
+    "statDuplicates": "รายการซ้ำที่ลบ",
+    "statLines": "บรรทัด",
+    "selectedHeading": "ที่เลือก",
+    "noSelected": "ไม่มี",
+    "emptyState": "เลือกอย่างน้อยหนึ่งเทมเพลตหรือเพิ่มรูปแบบกำหนดเองเพื่อสร้างไฟล์ .gitignore ของคุณ",
+    "errorCustomTooLong": "รูปแบบกำหนดเองเกินขีดจำกัด 4,000 อักขระ",
+    "errorTooManyTemplates": "เลือกได้สูงสุด 30 เทมเพลตพร้อมกัน"
+  }
+}

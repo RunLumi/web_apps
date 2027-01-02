@@ -1,0 +1,59 @@
+{
+  "name": "مولّد ملف ‎.gitignore‎",
+  "title": "مولّد ‎.gitignore‎ لـ Node.js وPython وRust وDocker",
+  "summary": "ادمج 30 قالب .gitignore منتقى مع إزالة التكرار والقواعد المخصصة والبحث والتنزيل الفوري.",
+  "description": "أنشئ ملف .gitignore في متصفحك من 30 قالبًا: Node.js وPython وRust وDocker وVS Code و.env. أزل القواعد المكررة وأضف قواعدك الخاصة.",
+  "keywords": "مولد gitignore قالب gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "اختر تجميعة سريعة أو ابحث وفعّل أيًا من القوالب الـ 30 للغات وأطر العمل ومحررات الكود وأنظمة التشغيل والملفات السرية.",
+    "أضف قواعد خاصة بمشروعك اختياريًا في مربع الأنماط المخصصة وأبقِ إزالة التكرار مفعّلة لحذف الأسطر المتداخلة مع حفظ عناوين الأقسام.",
+    "راجع معاينة ملف ‎.gitignore‎ وإحصاءات القواعد، ثم انسخ المخرجات أو نزّل الملف مباشرة."
+  ],
+  "example": "تجميعة ‎Full-Stack Monorepo‎ ‏(‎Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows‎ و‎.env / Secrets‎) تدمج 8 قوالب و101 قاعدة خام. عند تفعيل إزالة التكرار تُحذف 10 إدخالات متداخلة (‎dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log‎ و‎*.pid‎) مع بقاء عناوين الأقسام، لينتج 91 قاعدة فريدة ضمن 106 أسطر مع إبقاء ‎!.env.example‎ متتبعًا مباشرة بعد ‎.env.*‎.",
+  "faqs": [
+    {
+      "q": "الملف مدرج في .gitignore لكن Git ما زال يتتبعه، كيف أحل ذلك؟",
+      "a": "تؤثر أنماط ‎.gitignore‎ فقط في الملفات غير المتتبعة. لإيقاف تتبع ملف مسجّل مسبقًا مع إبقائه على القرص نفّذ ‎`git rm --cached path/to/file`‎ (أو ‎`git rm -r --cached path/to/dir`‎ لمجلد) ثم سجّل التغيير بـ commit. سيتم تجاهل التعديلات القادمة."
+    },
+    {
+      "q": "لماذا أتجاهل ملفات .env وأحتفظ بـ .env.example في Git؟",
+      "a": "تحتوي ملفات ‎.env‎ الحقيقية غالبًا على مفاتيح API وعناوين قواعد بيانات ورموز سرية يجب ألا تدخل سجل Git. حفظ ‎.env.example‎ نظيف بقيم توضيحية يوثّق المتغيرات المطلوبة للفريق وخطوط CI. يضع هذا المولّد ‎!.env.example, !.env.sample, !.env.template‎ مباشرة بعد ‎.env.*‎ لإبقاء ملفات الأمثلة متتبعة."
+    },
+    {
+      "q": "ما الذي يوضع في .gitignore العام مقابل ملف المستودع؟",
+      "a": "ضع مخرجات البناء ومجلدات الحزم وملفات الأطر المشتركة (مثل ‎node_modules/, dist/, __pycache__/‎ و‎target/‎) في ‎.gitignore‎ المستودع ليشترك الجميع في نفس القواعد. وضع ملفات المحرر الشخصية وضوضاء النظام (مثل ‎.DS_Store, Thumbs.db‎ أو ملفات Vim المؤقتة) في ملف عام يُضبط بالأمر ‎`git config --global core.excludesfile ~/.gitignore_global`‎."
+    }
+  ],
+  "ui": {
+    "searchLabel": "البحث في القوالب",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "تجميعات سريعة",
+    "presetJsTsWeb": "تطبيق ويب JS/TS",
+    "presetPythonDataApi": "Python بيانات/API",
+    "presetRustCli": "أداة سطر أوامر Rust",
+    "presetFullstackMonorepo": "مونوريبو Full-Stack",
+    "templatesHeading": "قوالب التقنيات",
+    "selectDefault": "إعادة للافتراضي",
+    "clearAll": "مسح الكل",
+    "noSearchMatches": "لا توجد قوالب تطابق بحثك.",
+    "groupLanguages": "اللغات وبيئات التشغيل",
+    "groupFrameworks": "الأطر والبناء",
+    "groupIdes": "بيئات التطوير والمحررات",
+    "groupOs": "الأنظمة والأسرار",
+    "customRulesLabel": "أنماط مخصصة (نمط لكل سطر)",
+    "customRulesPlaceholder": "# استثناءات خاصة بالمشروع\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "يدعم تعليقات #، والشرطة / للمجلدات، وعلامة ! لإعادة تضمين الملفات.",
+    "deduplicateLabel": "إزالة القواعد المتداخلة",
+    "outputHeading": "ملف .gitignore الناتج",
+    "previewLabel": "معاينة .gitignore",
+    "statTemplates": "القوالب",
+    "statRules": "القواعد",
+    "statDuplicates": "التكرارات المحذوفة",
+    "statLines": "الأسطر",
+    "selectedHeading": "المحددة",
+    "noSelected": "لا شيء",
+    "emptyState": "اختر قالبًا أو أكثر أو أضف أنماطًا مخصصة لإنشاء ملف .gitignore.",
+    "errorCustomTooLong": "تتجاوز الأنماط المخصصة حد 4,000 حرف.",
+    "errorTooManyTemplates": "يمكنك تحديد ما يصل إلى 30 قالبًا في المرة الواحدة."
+  }
+}

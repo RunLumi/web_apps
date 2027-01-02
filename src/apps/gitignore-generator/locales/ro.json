@@ -1,0 +1,59 @@
+{
+  "name": "Generator de fișier .gitignore",
+  "title": "Generator .gitignore pentru Node.js, Python, Rust și Docker",
+  "summary": "Combină 30 de șabloane .gitignore cu eliminarea duplicatelor, reguli proprii, căutare și descărcare imediată.",
+  "description": "Creează un .gitignore în browser din 30 de șabloane: Node.js, Python, Rust, Docker, VS Code și .env. Elimină duplicatele și adaugă reguli proprii.",
+  "keywords": "generator gitignore șablon gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Alege o combinație rapidă sau caută și activează oricare dintre cele 30 de șabloane pentru limbaje, framework-uri, IDE-uri, sisteme de operare și secrete.",
+    "Opțional adaugă reguli specifice proiectului în caseta de tipare proprii și păstrează deduplicarea activată pentru a elimina liniile duplicate fără a pierde titlurile de secțiune.",
+    "Verifică previzualizarea fișierului .gitignore și numărul de reguli, apoi copiază rezultatul sau descarcă fișierul direct."
+  ],
+  "example": "Combinația Monorepo full-stack (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows și .env / Secrets) unește 8 șabloane și 101 reguli brute. Cu deduplicarea activă, 10 intrări suprapuse (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log și *.pid) sunt eliminate păstrând titlurile de secțiune, rezultând 91 de reguli unice în 106 linii și menținând !.env.example urmărit imediat după .env.*.",
+  "faqs": [
+    {
+      "q": "Un fișier este în .gitignore, dar Git încă îl urmărește. Cum rezolv asta?",
+      "a": "Un tipar din .gitignore afectează doar fișierele neurmărite. Pentru a opri urmărirea unui fișier deja confirmat păstrându-l pe disc, rulează `git rm --cached path/to/file` (sau `git rm -r --cached path/to/dir` pentru un folder), apoi fă commit. Modificările viitoare vor fi ignorate."
+    },
+    {
+      "q": "De ce să ignor fișierele .env, dar să confirm .env.example?",
+      "a": "Fișierele .env reale conțin adesea chei API, URL-uri de baze de date și token-uri private care nu trebuie să intre în istoricul Git. Un fișier .env.example curat cu valori de exemplu documentează variabilele necesare pentru echipă și CI. Generatorul adaugă !.env.example, !.env.sample și !.env.template imediat după .env.* ca exemplele să rămână urmărite."
+    },
+    {
+      "q": "Ce intră în .gitignore global față de .gitignore al depozitului?",
+      "a": "Pune artefactele de build, folderele de dependențe și ieșirile comune ale framework-urilor (cum ar fi node_modules/, dist/, __pycache__/ și target/) în .gitignore al depozitului ca toată echipa să împartă aceleași reguli. Pune fișierele personale de editor și zgomotul OS (cum ar fi .DS_Store, Thumbs.db sau fișierele swap Vim) într-un fișier global setat prin `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Caută tehnologii",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Combinații rapide",
+    "presetJsTsWeb": "Aplicație web JS/TS",
+    "presetPythonDataApi": "Python date/API",
+    "presetRustCli": "CLI pentru Rust",
+    "presetFullstackMonorepo": "Monorepo full-stack",
+    "templatesHeading": "Șabloane de tehnologii",
+    "selectDefault": "Resetează implicit",
+    "clearAll": "Golește tot",
+    "noSearchMatches": "Niciun șablon nu corespunde căutării.",
+    "groupLanguages": "Limbaje și medii",
+    "groupFrameworks": "Framework-uri și build",
+    "groupIdes": "IDE-uri și editoare",
+    "groupOs": "OS și secrete",
+    "customRulesLabel": "Tipare proprii (unul pe linie)",
+    "customRulesPlaceholder": "# Reguli specifice proiectului\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Acceptă comentarii #, / la final pentru foldere și ! pentru a reinclude fișiere.",
+    "deduplicateLabel": "Elimină regulile duplicate",
+    "outputHeading": ".gitignore generat",
+    "previewLabel": "Previzualizare .gitignore",
+    "statTemplates": "Șabloane",
+    "statRules": "Reguli",
+    "statDuplicates": "Duplicate eliminate",
+    "statLines": "Linii",
+    "selectedHeading": "Selectate",
+    "noSelected": "Niciunul",
+    "emptyState": "Selectează unul sau mai multe șabloane sau adaugă tipare proprii pentru a genera fișierul .gitignore.",
+    "errorCustomTooLong": "Tiparele proprii depășesc limita de 4.000 de caractere.",
+    "errorTooManyTemplates": "Poți selecta cel mult 30 de șabloane odată."
+  }
+}

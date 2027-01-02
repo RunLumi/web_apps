@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore Dosya Üretici",
+  "title": "Node.js, Python, Rust ve Docker .gitignore Üretici",
+  "summary": "Yinelenenleri temizleme, özel kurallar, arama ve anında indirmeyle 30 seçkin .gitignore şablonunu birleştirin.",
+  "description": "Tarayıcıda 30 şablondan .gitignore oluşturun: Node.js, Python, Rust, Docker, VS Code ve .env. Yinelenenleri silin, kendi kurallarınızı ekleyin.",
+  "keywords": "gitignore üretici gitignore şablon nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Hızlı bir ön ayar seçin veya diller, çatılar, IDE'ler, işletim sistemleri ve gizli dosyalar için 30 şablondan dilediğinizi arayıp açın.",
+    "İsterseniz özel kalıplar kutusuna projeye özgü kurallar ekleyin ve bölüm başlıklarını korurken çakışan satırları temizlemek için tekilleştirmeyi açık tutun.",
+    "Oluşturulan .gitignore önizlemesini ve kural sayılarını inceleyin, ardından çıktıyı kopyalayın veya dosyayı doğrudan indirin."
+  ],
+  "example": "Full-stack monorepo ön ayarı (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows ve .env / Secrets) 8 şablonu ve 101 ham kuralı birleştirir. Tekilleştirme açıkken 10 çakışan girdi (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log ve *.pid) bölüm başlıkları korunarak kaldırılır; 106 satırda 91 benzersiz kural üretilir ve !.env.example dosyası .env.* satırından hemen sonra izlenmeye devam eder.",
+  "faqs": [
+    {
+      "q": "Bir dosya .gitignore içinde ama Git hâlâ onu takip ediyor. Nasıl düzeltirim?",
+      "a": ".gitignore içindeki bir kalıp yalnızca takip edilmeyen dosyaları etkiler. Daha önce commit edilmiş bir dosyayı diskte tutarak takipten çıkarmak için `git rm --cached path/to/file` (klasör için `git rm -r --cached path/to/dir`) komutunu çalıştırıp değişikliği commit edin. Sonraki değişiklikler yoksayılacaktır."
+    },
+    {
+      "q": "Neden .env dosyalarını yoksayıp .env.example dosyasını commit etmeliyim?",
+      "a": "Gerçek .env dosyaları genellikle Git geçmişine girmemesi gereken API anahtarları, veritabanı adresleri ve gizli token'lar barındırır. Örnek değerler içeren temiz bir .env.example, ekip ve CI hatları için gereken değişkenleri belgeler. Bu üretici !.env.example, !.env.sample ve !.env.template satırlarını .env.* satırının hemen altına ekler."
+    },
+    {
+      "q": "Global .gitignore ile depo .gitignore dosyasına neler konmalı?",
+      "a": "Projeye özgü derleme çıktıları, bağımlılık klasörleri ve ortak çatı çıktıları (node_modules/, dist/, __pycache__/ ve target/ gibi) tüm ekibin aynı kuralları paylaşması için depo .gitignore dosyasına konmalıdır. Kişisel editör dosyaları ve işletim sistemi artıkları (.DS_Store, Thumbs.db veya Vim swap dosyaları gibi) `git config --global core.excludesfile ~/.gitignore_global` ile ayarlanan global dosyada tutulmalıdır."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Teknoloji ara",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Hızlı ön ayarlar",
+    "presetJsTsWeb": "JS/TS Web uygulaması",
+    "presetPythonDataApi": "Python veri/API",
+    "presetRustCli": "Rust CLI aracı",
+    "presetFullstackMonorepo": "Full-stack monorepo",
+    "templatesHeading": "Teknoloji şablonları",
+    "selectDefault": "Varsayılana dön",
+    "clearAll": "Tümünü temizle",
+    "noSearchMatches": "Aramanızla eşleşen şablon yok.",
+    "groupLanguages": "Diller ve çalışma zamanları",
+    "groupFrameworks": "Çatılar ve derleme",
+    "groupIdes": "IDE ve editörler",
+    "groupOs": "İşletim sistemi ve gizliler",
+    "customRulesLabel": "Özel kalıplar (satır başına bir)",
+    "customRulesPlaceholder": "# Projeye özgü dışlamalar\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# yorumlarını, klasörler için sondaki / işaretini ve dosyaları geri dahil etmek için ! işaretini destekler.",
+    "deduplicateLabel": "Çakışan kuralları tekilleştir",
+    "outputHeading": "Oluşturulan .gitignore",
+    "previewLabel": ".gitignore önizlemesi",
+    "statTemplates": "Şablon",
+    "statRules": "Kural",
+    "statDuplicates": "Kaldırılan yineleme",
+    "statLines": "Satır",
+    "selectedHeading": "Seçili",
+    "noSelected": "Yok",
+    "emptyState": ".gitignore dosyanızı oluşturmak için en az bir şablon seçin veya özel kalıp ekleyin.",
+    "errorCustomTooLong": "Özel kalıplar 4.000 karakter sınırını aşıyor.",
+    "errorTooManyTemplates": "Aynı anda en fazla 30 şablon seçebilirsiniz."
+  }
+}

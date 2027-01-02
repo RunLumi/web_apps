@@ -1,0 +1,59 @@
+{
+  "name": "Generator File .gitignore",
+  "title": "Generator .gitignore Node.js, Python, Rust & Docker",
+  "summary": "Gabungkan 30 template .gitignore pilihan dengan hapus duplikat, aturan kustom, pencarian, dan unduhan instan.",
+  "description": "Buat file .gitignore di peramban dari 30 template: Node.js, Python, Rust, Docker, VS Code, dan .env. Hapus duplikat dan tambah aturan sendiri.",
+  "keywords": "generator gitignore template gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Pilih preset cepat atau cari dan aktifkan template dari 30 pilihan bahasa, framework, IDE, sistem operasi, dan file rahasia.",
+    "Opsional, tambahkan aturan khusus proyek di kolom pola kustom dan biarkan deduplikasi aktif untuk membuang baris tumpang tindih sambil menjaga judul bagian.",
+    "Tinjau pratinjau .gitignore dan jumlah aturan, lalu salin hasilnya atau unduh file .gitignore secara langsung."
+  ],
+  "example": "Memilih preset Monorepo full-stack (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows, dan .env / Secrets) menggabungkan 8 template dan 101 aturan mentah. Saat deduplikasi aktif, 10 entri tumpang tindih (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log, dan *.pid) dihapus sembari mempertahankan judul bagian, menghasilkan 91 aturan unik dalam 106 baris serta menjaga !.env.example tetap dilacak tepat setelah .env.*.",
+  "faqs": [
+    {
+      "q": "File sudah ada di .gitignore, tetapi Git masih melacaknya. Bagaimana cara mengatasinya?",
+      "a": "Pola di .gitignore hanya berlaku untuk file yang belum dilacak. Untuk menghentikan pelacakan file yang sudah di-commit tanpa menghapusnya dari disk, jalankan `git rm --cached path/to/file` (atau `git rm -r --cached path/to/dir` untuk folder), lalu commit perubahannya. Perubahan selanjutnya akan diabaikan."
+    },
+    {
+      "q": "Mengapa file .env harus diabaikan tetapi .env.example tetap di-commit?",
+      "a": "File .env asli sering menyimpan kunci API, URL basis data, dan token privat yang tidak boleh masuk riwayat Git. Meng-commit .env.example bersih berisi nilai contoh mendokumentasikan variabel yang dibutuhkan tim dan CI. Generator ini menempatkan !.env.example, !.env.sample, dan !.env.template tepat setelah .env.* agar file contoh tetap dilacak."
+    },
+    {
+      "q": "Apa yang masuk ke .gitignore global dibandingkan .gitignore repositori?",
+      "a": "Masukkan artefak build, folder dependensi, dan keluaran framework bersama (seperti node_modules/, dist/, __pycache__/, dan target/) ke .gitignore repositori agar semua kontributor memakai aturan yang sama. Masukkan file editor pribadi atau bawaan OS (seperti .DS_Store, Thumbs.db, atau file swap Vim) ke file global via `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Cari stack",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Preset cepat",
+    "presetJsTsWeb": "Aplikasi web JS/TS",
+    "presetPythonDataApi": "Python data/API",
+    "presetRustCli": "CLI Rust",
+    "presetFullstackMonorepo": "Monorepo full-stack",
+    "templatesHeading": "Template stack",
+    "selectDefault": "Atur ulang bawaan",
+    "clearAll": "Hapus semua",
+    "noSearchMatches": "Tidak ada template yang cocok dengan pencarian Anda.",
+    "groupLanguages": "Bahasa & runtime",
+    "groupFrameworks": "Framework & build",
+    "groupIdes": "IDE & editor",
+    "groupOs": "OS & rahasia",
+    "customRulesLabel": "Pola kustom (satu per baris)",
+    "customRulesPlaceholder": "# Pengecualian khusus proyek\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Mendukung komentar #, akhiran / untuk direktori, dan ! untuk menyertakan ulang file.",
+    "deduplicateLabel": "Hapus aturan tumpang tindih",
+    "outputHeading": ".gitignore yang dihasilkan",
+    "previewLabel": "Pratinjau .gitignore",
+    "statTemplates": "Template",
+    "statRules": "Aturan",
+    "statDuplicates": "Duplikat dihapus",
+    "statLines": "Baris",
+    "selectedHeading": "Dipilih",
+    "noSelected": "Tidak ada",
+    "emptyState": "Pilih satu atau beberapa template stack atau tambahkan pola kustom untuk membuat file .gitignore Anda.",
+    "errorCustomTooLong": "Pola kustom melebihi batas 4.000 karakter.",
+    "errorTooManyTemplates": "Anda dapat memilih maksimal 30 template sekaligus."
+  }
+}

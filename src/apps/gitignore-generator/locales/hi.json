@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore फ़ाइल जनरेटर",
+  "title": "Node.js, Python, Rust और Docker .gitignore जनरेटर",
+  "summary": "डुप्लीकेट हटाने, कस्टम नियमों, खोज और त्वरित डाउनलोड के साथ 30 चुनिंदा .gitignore टेम्पलेट जोड़ें।",
+  "description": "ब्राउज़र में 30 टेम्पलेट से .gitignore बनाएं: Node.js, Python, Rust, Docker, VS Code और .env। डुप्लीकेट नियम हटाएं और अपने नियम जोड़ें।",
+  "keywords": "gitignore जनरेटर gitignore टेम्पलेट nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "भाषाओं, फ्रेमवर्क, IDE, ऑपरेटिंग सिस्टम और सीक्रेट फ़ाइलों के लिए कोई त्वरित प्रीसेट चुनें या 30 चुनिंदा टेम्पलेट खोजकर चालू करें।",
+    "वैकल्पिक रूप से कस्टम पैटर्न बॉक्स में प्रोजेक्ट-विशेष नियम जोड़ें और अनुभाग शीर्षक बनाए रखते हुए दोहराई गई पंक्तियां हटाने के लिए डुप्लीकेट हटाना चालू रखें।",
+    "बने हुए .gitignore का पूर्वावलोकन और नियमों की गिनती देखें, फिर आउटपुट कॉपी करें या फ़ाइल सीधे डाउनलोड करें।"
+  ],
+  "example": "Full-stack मोनोरेपो प्रीसेट (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows और .env / Secrets) 8 टेम्पलेट और 101 कच्चे नियम जोड़ता है। डुप्लीकेट हटाना चालू होने पर 10 दोहराई गई प्रविष्टियां (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log और *.pid) अनुभाग शीर्षकों को रखते हुए हट जाती हैं, जिससे 106 पंक्तियों में 91 अनूठे नियम बनते हैं और !.env.example ठीक .env.* के बाद ट्रैक रहता है।",
+  "faqs": [
+    {
+      "q": "एक फ़ाइल .gitignore में है, फिर भी Git उसे ट्रैक कर रहा है। इसे कैसे ठीक करें?",
+      "a": ".gitignore पैटर्न केवल अनट्रैक की गई फ़ाइलों पर लागू होते हैं। पहले से कमिट हो चुकी फ़ाइल को डिस्क पर रखते हुए ट्रैक से हटाने के लिए `git rm --cached path/to/file` (फ़ोल्डर के लिए `git rm -r --cached path/to/dir`) चलाएं और बदलाव कमिट करें। इसके बाद आगे के बदलाव नजरअंदाज हो जाएंगे।"
+    },
+    {
+      "q": "मुझे .env फ़ाइलों को इग्नोर करके .env.example कमिट क्यों करना चाहिए?",
+      "a": "असली .env फ़ाइलों में अक्सर API कुंजियां, डेटाबेस URL और निजी टोकन होते हैं जिन्हें Git इतिहास में कभी नहीं जाना चाहिए। प्लेसहोल्डर मानों वाली साफ .env.example टीम और CI पाइपलाइन के लिए जरूरी वेरिएबल दर्शाती है। यह जनरेटर !.env.example, !.env.sample और !.env.template को ठीक .env.* के बाद रखता है ताकि नमूना फ़ाइलें ट्रैक रहें।"
+    },
+    {
+      "q": "ग्लोबल .gitignore और रिपॉजिटरी .gitignore में क्या रखा जाए?",
+      "a": "प्रोजेक्ट के बिल्ड आउटपुट, डिपेंडेंसी फ़ोल्डर और साझा फ्रेमवर्क आउटपुट (जैसे node_modules/, dist/, __pycache__/ और target/) रिपॉजिटरी के .gitignore में रखें ताकि पूरी टीम को एक जैसे नियम मिलें। निजी एडिटर फ़ाइलें और OS कचरा (जैसे .DS_Store, Thumbs.db या Vim swap फ़ाइलें) `git config --global core.excludesfile ~/.gitignore_global` वाली ग्लोबल फ़ाइल में रखें।"
+    }
+  ],
+  "ui": {
+    "searchLabel": "टेम्पलेट खोजें",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "त्वरित प्रीसेट",
+    "presetJsTsWeb": "JS/TS वेब ऐप",
+    "presetPythonDataApi": "Python डेटा/API",
+    "presetRustCli": "Rust CLI टूल",
+    "presetFullstackMonorepo": "Full-stack मोनोरेपो",
+    "templatesHeading": "स्टैक टेम्पलेट",
+    "selectDefault": "डिफ़ॉल्ट पर रीसेट करें",
+    "clearAll": "सभी साफ करें",
+    "noSearchMatches": "आपकी खोज से कोई टेम्पलेट मेल नहीं खाया।",
+    "groupLanguages": "भाषाएं और रनटाइम",
+    "groupFrameworks": "फ्रेमवर्क और बिल्ड",
+    "groupIdes": "IDE और एडिटर",
+    "groupOs": "OS और सीक्रेट्स",
+    "customRulesLabel": "कस्टम पैटर्न (प्रति पंक्ति एक)",
+    "customRulesPlaceholder": "# प्रोजेक्ट-विशेष नियम\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# टिप्पणी, फ़ोल्डर के अंत में / और फ़ाइल वापस शामिल करने के लिए ! का समर्थन करता है।",
+    "deduplicateLabel": "दोहराए गए नियम हटाएं",
+    "outputHeading": "तैयार .gitignore",
+    "previewLabel": ".gitignore पूर्वावलोकन",
+    "statTemplates": "टेम्पलेट",
+    "statRules": "नियम",
+    "statDuplicates": "हटाए गए डुप्लीकेट",
+    "statLines": "पंक्तियां",
+    "selectedHeading": "चयनित",
+    "noSelected": "कोई नहीं",
+    "emptyState": "अपनी .gitignore फ़ाइल बनाने के लिए एक या अधिक टेम्पलेट चुनें या कस्टम पैटर्न जोड़ें।",
+    "errorCustomTooLong": "कस्टम पैटर्न 4,000 अक्षरों की सीमा से अधिक हैं।",
+    "errorTooManyTemplates": "एक बार में अधिकतम 30 टेम्पलेट चुने जा सकते हैं।"
+  }
+}

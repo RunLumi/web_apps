@@ -1,0 +1,59 @@
+{
+  "name": "Penjana Fail .gitignore",
+  "title": "Penjana .gitignore: Node.js, Python, Rust & Docker",
+  "summary": "Gabungkan 30 templat .gitignore pilihan dengan buang pendua, peraturan tersuai, carian dan muat turun segera.",
+  "description": "Cipta fail .gitignore dalam pelayar daripada 30 templat: Node.js, Python, Rust, Docker, VS Code dan .env. Buang pendua dan tambah peraturan sendiri.",
+  "keywords": "penjana gitignore templat gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Pilih pratetap pantas atau cari dan aktifkan mana-mana daripada 30 templat bagi bahasa, rangka kerja, IDE, sistem pengendalian dan fail rahsia.",
+    "Secara pilihan tambah peraturan khusus projek dalam kotak corak tersuai dan biarkan pembuangan pendua aktif untuk memadam baris bertindih sambil mengekalkan tajuk bahagian.",
+    "Semak pratonton .gitignore dan kiraan peraturan, kemudian salin output atau muat turun fail .gitignore terus."
+  ],
+  "example": "Memilih pratetap Monorepo full-stack (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows dan .env / Secrets) menggabungkan 8 templat dan 101 peraturan mentah. Apabila pembuangan pendua diaktifkan, 10 entri bertindih (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log dan *.pid) dibuang sambil mengekalkan tajuk bahagian, menghasilkan 91 peraturan unik dalam 106 baris dan memastikan !.env.example kekal dijejak selepas .env.*.",
+  "faqs": [
+    {
+      "q": "Satu fail sudah ada dalam .gitignore tetapi Git masih menjejaknya. Bagaimana membetulkannya?",
+      "a": "Corak dalam .gitignore hanya memberi kesan kepada fail yang belum dijejak. Untuk berhenti menjejak fail yang sudah di-commit sambil menyimpannya pada cakera, jalankan `git rm --cached path/to/file` (atau `git rm -r --cached path/to/dir` untuk folder), kemudian commit perubahan. Suntingan seterusnya akan diabaikan."
+    },
+    {
+      "q": "Mengapa perlu abaikan fail .env tetapi commit .env.example?",
+      "a": "Fail .env sebenar kerap menyimpan kunci API, URL pangkalan data dan token peribadi yang tidak boleh masuk ke sejarah Git. Commit fail .env.example yang bersih dengan nilai pemegang tempat mendokumenkan semua pemboleh ubah untuk pasukan dan saluran CI. Penjana ini meletakkan !.env.example, !.env.sample dan !.env.template tepat selepas .env.* supaya fail contoh kekal dijejak."
+    },
+    {
+      "q": "Apakah yang patut diletakkan dalam .gitignore global berbanding repositori?",
+      "a": "Masukkan artifak binaan, folder kebergantungan dan output rangka kerja kongsi (seperti node_modules/, dist/, __pycache__/ dan target/) dalam .gitignore repositori supaya semua penyumbang berkongsi peraturan yang sama. Masukkan fail editor peribadi atau bunyi OS (seperti .DS_Store, Thumbs.db atau fail swap Vim) dalam fail global melalui `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Cari teknologi",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Pratetap pantas",
+    "presetJsTsWeb": "Aplikasi web JS/TS",
+    "presetPythonDataApi": "Python data/API",
+    "presetRustCli": "CLI Rust",
+    "presetFullstackMonorepo": "Monorepo full-stack",
+    "templatesHeading": "Templat teknologi",
+    "selectDefault": "Tetapkan semula lalai",
+    "clearAll": "Kosongkan semua",
+    "noSearchMatches": "Tiada templat sepadan dengan carian anda.",
+    "groupLanguages": "Bahasa & masa jalan",
+    "groupFrameworks": "Rangka kerja & binaan",
+    "groupIdes": "IDE & penyunting",
+    "groupOs": "OS & rahsia",
+    "customRulesLabel": "Corak tersuai (satu setiap baris)",
+    "customRulesPlaceholder": "# Pengecualian khusus projek\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Menyokong komen #, tanda / di hujung untuk folder dan ! untuk memasukkan semula fail.",
+    "deduplicateLabel": "Buang peraturan bertindih",
+    "outputHeading": "Fail .gitignore terjana",
+    "previewLabel": "Pratonton .gitignore",
+    "statTemplates": "Templat",
+    "statRules": "Peraturan",
+    "statDuplicates": "Pendua dibuang",
+    "statLines": "Baris",
+    "selectedHeading": "Dipilih",
+    "noSelected": "Tiada",
+    "emptyState": "Pilih satu atau lebih templat atau tambah corak tersuai untuk menjana fail .gitignore anda.",
+    "errorCustomTooLong": "Corak tersuai melebihi had 4,000 aksara.",
+    "errorTooManyTemplates": "Anda boleh memilih sehingga 30 templat serentak."
+  }
+}
