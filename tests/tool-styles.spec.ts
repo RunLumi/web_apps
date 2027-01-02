@@ -97,6 +97,22 @@ const prints: [slug: string, sheets: number, size: number[]][] = [
   // Two sheets of cards, front and back.
   ['printable-flashcard-sheet-maker', 4, LETTER],
 ];
+const adoptedPageSizes: Record<string, RegExp> = {
+  'html-to-print-pdf-converter': /size:\s*a4\b/i,
+  'printable-flashcard-sheet-maker': /size:\s*215\.9mm\s+279\.4mm/i,
+};
+async function waitForPageRule(page: Page, pattern: RegExp) {
+  await expect
+    .poll(() =>
+      page.evaluate((src) => {
+        const re = new RegExp(src, 'i');
+        return document.adoptedStyleSheets.some((sheet) =>
+          Array.from(sheet.cssRules).some((rule) => re.test(rule.cssText)),
+        );
+      }, pattern.source),
+    )
+    .toBe(true);
+}
 async function print(page: Page) {
   const pdf = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true }));
   const { width, height } = pdf.getPage(0).getSize();
@@ -105,6 +121,7 @@ async function print(page: Page) {
 for (const [slug, sheets, size] of prints) {
   test(`${slug} prints ${sheets} sheet(s) of the chosen size`, async ({ page }) => {
     await open(page, slug);
+    if (adoptedPageSizes[slug]) await waitForPageRule(page, adoptedPageSizes[slug]);
     expect(await print(page)).toEqual({ sheets, size });
     // A blank sheet would pass the count above.
     await page.emulateMedia({ media: 'print' });
@@ -117,6 +134,7 @@ test('flashcards print on the paper chosen in the form', async ({ page }) => {
   await open(page, 'printable-flashcard-sheet-maker');
   await page.getByLabel('Paper Size').selectOption('a4');
   await page.getByLabel('Orientation').selectOption('landscape');
+  await waitForPageRule(page, /size:\s*297mm\s+210mm/i);
   expect((await print(page)).size).toEqual([842, 595]);
 });
 
