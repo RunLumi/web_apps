@@ -1,0 +1,52 @@
+{
+  "name": "Uklanjanje duplih redaka i sortiranje",
+  "title": "Uklanjanje duplih redaka i sortiranje popisa po abecedi",
+  "summary": "Uklonite duplikate, skratite razmake, izbacite prazne retke i sortirajte popise abecedno, brojčano ili po duljini.",
+  "description": "Očistite tekstne popise: uklonite duple i prazne retke, skratite razmake, prikažite broj ponavljanja i sortirajte abecedno, brojčano ili po duljini.",
+  "keywords": "uklanjanje duplih redaka sortiranje popisa abecedno čišćenje teksta jedinstveni retci brojčano sortiranje",
+  "steps": [
+    "Zalijepite ili upišite popis redaka (do 1.000.000 znakova ili 100.000 redaka).",
+    "Odaberite redoslijed sortiranja i uključite uklanjanje duplikata, osjetljivost na veličinu slova, skraćivanje razmaka ili uklanjanje praznih redaka.",
+    "Pregledajte očišćeni popis i sažetak ponavljanja, zatim kopirajte ili preuzmite rezultat kao tekstnu datoteku."
+  ],
+  "example": "Iz 6 redaka (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") uz skraćivanje razmaka, uklanjanje praznih redaka i prirodno A→Ž sortiranje bez obzira na veličinu slova uklanjaju se 1 prazan redak i 1 duplikat (\"apple\"), pa ostaju 4 retka: \"2 items\", \"10 items\", \"Apple\" i \"banana\".",
+  "faqs": [
+    {
+      "q": "Koja se inačica duplog retka čuva kad je uključeno neosjetljivo podudaranje slova?",
+      "a": "Alat uvijek zadržava prvo pojavljivanje. Primjerice, ako se \"Apple\" pojavljuje u 1. retku, a \"apple\" u 3. retku, zadržat će se \"Apple\", a kasniji \"apple\" bit će uklonjen."
+    },
+    {
+      "q": "Koja je razlika između prirodnog A→Ž i brojčanog sortiranja?",
+      "a": "Abecedno sortiranje koristi prirodan poredak jezika pa \"2 items\" dolazi prije \"10 items\", a hrvatska slova (č, ć, dž, đ, lj, nj, š, ž) slažu se točno. Brojčano sortiranje redoslijed određuje isključivo prema početnom broju (uključujući negativne i decimalne brojeve) i retke bez broja stavlja na kraj."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ulazni retci",
+    "clear": "Očisti",
+    "loadExample": "Učitaj primjer",
+    "placeholder": "Zalijepite po jednu stavku u redak…",
+    "sortLabel": "Redoslijed sortiranja",
+    "sortNone": "Zadrži izvorni redoslijed",
+    "sortAsc": "Abecedno (A → Ž)",
+    "sortDesc": "Obrnuto abecedno (Ž → A)",
+    "sortLengthAsc": "Duljina retka (kraći prvi)",
+    "sortLengthDesc": "Duljina retka (dulji prvi)",
+    "sortNumericAsc": "Brojčana vrijednost (najmanja prva)",
+    "sortNumericDesc": "Brojčana vrijednost (najveća prva)",
+    "dedupe": "Ukloni duple retke",
+    "caseSensitive": "Razlikuj velika i mala slova",
+    "trimLines": "Skrati vodeće i završne razmake",
+    "removeEmpty": "Ukloni prazne retke",
+    "outputHeading": "Očišćeni popis",
+    "inputLines": "ulaznih redaka",
+    "outputLines": "izlaznih redaka",
+    "removedDuplicates": "uklonjenih duplikata",
+    "removedEmpty": "uklonjenih praznih",
+    "emptyPrompt": "Zalijepite popis redaka za čišćenje i sortiranje.",
+    "errorLimit": "Unos premašuje ograničenje (najviše 1.000.000 znakova ili 100.000 redaka).",
+    "topDuplicatesHeading": "Najčešće ponavljani retci",
+    "duplicateLineCol": "Redak",
+    "duplicateCountCol": "Broj",
+    "emptyLineLabel": "(prazan redak)"
+  }
+}

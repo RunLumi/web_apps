@@ -1,0 +1,52 @@
+{
+  "name": "Eemalda korduvad read ja sorteeri",
+  "title": "Eemalda korduvad read ja sorteeri loend tähestiku järgi",
+  "summary": "Eemalda kordused, kärbi liigsed tühikud, kustuta tühjad read ja sorteeri loendeid tähestiku, arvu või pikkuse järgi.",
+  "description": "Puhasta tekstiloendeid: eemalda korduvad ja tühjad read, kärbi tühikuid, vaata korduste arvu ning sorteeri tähestiku, arvu või pikkuse järgi.",
+  "keywords": "eemalda korduvad read sorteeri loend tähestiku järgi tekstipuhastaja unikaalsed read arvuline sorteerimine",
+  "steps": [
+    "Kleebi või sisesta ridade loend (kuni 1 000 000 märki või 100 000 rida).",
+    "Vali sorteerimisjärjekord ning lülita sisse või välja korduste eemaldamine, tõstutundlikkus, tühikute kärpimine või tühjade ridade kustutamine.",
+    "Vaata puhastatud loendit ja korduste kokkuvõtet, seejärel kopeeri tulemus või laadi see alla tekstifailina."
+  ],
+  "example": "6 rea (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") puhul koos tühikute kärpimise, tühjade ridade eemaldamise ja tõstutundetu loomuliku A→Z sorteerimisega eemaldatakse 1 tühi rida ja 1 kordus (\"apple\") ning alles jääb 4 rida: \"2 items\", \"10 items\", \"Apple\" ja \"banana\".",
+  "faqs": [
+    {
+      "q": "Milline korduva rea kuju jääb alles, kui suur- ja väiketähti ei eristata?",
+      "a": "Tööriist säilitab alati esimese esinemiskorra. Näiteks kui \"Apple\" on 1. real ja \"apple\" 3. real, jäetakse alles \"Apple\" ning hilisem \"apple\" eemaldatakse."
+    },
+    {
+      "q": "Kuidas erinevad loomulik A→Z sorteerimine ja arvuline sorteerimine?",
+      "a": "Tähestikuline sorteerimine kasutab keelekohast loomulikku järjekorda, nii et \"2 items\" tuleb enne rida \"10 items\" ja täpitähed (õ, ä, ö, ü) paigutuvad õigesse kohta. Arvuline sorteerimine järjestab read ainult rea alguses oleva arvu järgi (sh negatiivsed ja kümnendarvud) ning paneb arvuta read lõppu."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Sisendread",
+    "clear": "Tühjenda",
+    "loadExample": "Laadi näide",
+    "placeholder": "Kleebi üks kirje rea kohta…",
+    "sortLabel": "Sorteerimisjärjekord",
+    "sortNone": "Säilita algne järjekord",
+    "sortAsc": "Tähestiku järgi (A → Z)",
+    "sortDesc": "Vastupidine tähestik (Z → A)",
+    "sortLengthAsc": "Rea pikkus (lühemad eespool)",
+    "sortLengthDesc": "Rea pikkus (pikemad eespool)",
+    "sortNumericAsc": "Arvuline väärtus (väiksemad eespool)",
+    "sortNumericDesc": "Arvuline väärtus (suuremad eespool)",
+    "dedupe": "Eemalda korduvad read",
+    "caseSensitive": "Erista suur- ja väiketähti",
+    "trimLines": "Kärbi alguse ja lõpu tühikud",
+    "removeEmpty": "Eemalda tühjad read",
+    "outputHeading": "Puhastatud loend",
+    "inputLines": "sisendrida",
+    "outputLines": "väljundrida",
+    "removedDuplicates": "kordust eemaldatud",
+    "removedEmpty": "tühja eemaldatud",
+    "emptyPrompt": "Kleebi ridade loend, et seda puhastada ja sorteerida.",
+    "errorLimit": "Sisend ületab piirmäära (maksimaalselt 1 000 000 märki või 100 000 rida).",
+    "topDuplicatesHeading": "Enim kordunud read",
+    "duplicateLineCol": "Rida",
+    "duplicateCountCol": "Arv",
+    "emptyLineLabel": "(tühi rida)"
+  }
+}

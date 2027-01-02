@@ -1,0 +1,52 @@
+{
+  "name": "Noņemt dublētas rindas un kārtot",
+  "title": "Noņemt dublētas rindas un kārtot sarakstu alfabēta secībā",
+  "summary": "Noņemiet dublikātus, apgrieziet liekās atstarpes, izdzēsiet tukšās rindas un kārtojiet sarakstu alfabētiski, skaitliski vai pēc garuma.",
+  "description": "Sakopiet sarakstus: dzēsiet dublētas un tukšas rindas, noņemiet atstarpes, skaitiet atkārtojumus un kārtojiet pēc alfabēta, skaitļiem vai garuma.",
+  "keywords": "noņemt dublētas rindas kārtot sarakstu alfabēta secība teksta tīrītājs unikālas rindas skaitliskā kārtošana",
+  "steps": [
+    "Ielīmējiet vai ierakstiet rindu sarakstu (līdz 1 000 000 rakstzīmēm vai 100 000 rindām).",
+    "Izvēlieties kārtošanas secību un ieslēdziet dublikātu noņemšanu, reģistrjutību, atstarpju apgriešanu vai tukšo rindu dzēšanu.",
+    "Pārskatiet sakopto sarakstu un atkārtojumu kopsavilkumu, tad nokopējiet vai lejupielādējiet rezultātu kā teksta failu."
+  ],
+  "example": "No 6 rindām (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") ar atstarpju apgriešanu, tukšo rindu noņemšanu un reģistrnejutīgu dabisko A→Ž kārtošanu tiek izdzēsta 1 tukša rinda un 1 dublikāts (\"apple\"), atstājot 4 rindas: \"2 items\", \"10 items\", \"Apple\" un \"banana\".",
+  "faqs": [
+    {
+      "q": "Kura dublētās rindas versija tiek saglabāta, ja netiek ievērots burtu reģistrs?",
+      "a": "Rīks vienmēr saglabā pirmo sastapto variantu. Piemēram, ja \"Apple\" ir 1. rindā un \"apple\" 3. rindā, tiks saglabāta \"Apple\", bet vēlākā \"apple\" tiks noņemta."
+    },
+    {
+      "q": "Kā dabiskā alfabētiskā kārtošana atšķiras no skaitliskās kārtošanas?",
+      "a": "Alfabētiskā kārtošana izmanto valodai atbilstošu dabisko secību, tāpēc \"2 items\" nonāk pirms \"10 items\", un latviešu garumzīmes un mīkstinājumi tiek kārtoti pareizi. Skaitliskā kārtošana sakārto rindas tikai pēc sākuma skaitļa (ieskaitot negatīvus un decimālskaitļus) un rindas bez skaitļa novieto beigās."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ievades rindas",
+    "clear": "Notīrīt",
+    "loadExample": "Ielādēt piemēru",
+    "placeholder": "Ielīmējiet pa vienam vienumam rindā…",
+    "sortLabel": "Kārtošanas secība",
+    "sortNone": "Saglabāt sākotnējo secību",
+    "sortAsc": "Alfabētiski (A → Ž)",
+    "sortDesc": "Pretēji alfabētiski (Ž → A)",
+    "sortLengthAsc": "Rindas garums (īsākās vispirms)",
+    "sortLengthDesc": "Rindas garums (garākās vispirms)",
+    "sortNumericAsc": "Skaitliskā vērtība (mazākā vispirms)",
+    "sortNumericDesc": "Skaitliskā vērtība (lielākā vispirms)",
+    "dedupe": "Noņemt dublētās rindas",
+    "caseSensitive": "Ievērot lielo un mazo burtu reģistru",
+    "trimLines": "Apgriezt sākuma un beigu atstarpes",
+    "removeEmpty": "Noņemt tukšās rindas",
+    "outputHeading": "Sakoptais saraksts",
+    "inputLines": "ievades rindas",
+    "outputLines": "izvades rindas",
+    "removedDuplicates": "dublikāti noņemti",
+    "removedEmpty": "tukšās noņemtas",
+    "emptyPrompt": "Ielīmējiet rindu sarakstu, lai to sakoptu un sakārtotu.",
+    "errorLimit": "Ievade pārsniedz ierobežojumu (maksimums 1 000 000 rakstzīmju vai 100 000 rindu).",
+    "topDuplicatesHeading": "Visbiežāk atkārtotās rindas",
+    "duplicateLineCol": "Rinda",
+    "duplicateCountCol": "Skaits",
+    "emptyLineLabel": "(tukša rinda)"
+  }
+}
