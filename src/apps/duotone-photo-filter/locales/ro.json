@@ -1,0 +1,55 @@
+{
+  "name": "Filtru alb-negru / duotone",
+  "title": "Filtru foto alb-negru și duotone în browser",
+  "summary": "Transformă fotografiile în monocrom sau duotone în două tonuri cu culori proprii pentru umbre și lumini.",
+  "description": "Convertește imagini JPEG, PNG sau WebP în alb-negru ori duotone local pe dispozitiv. Ajustează umbrele, luminile, contrastul și intensitatea.",
+  "keywords": "filtru alb negru foto duotone sepia cianotipie editor imagine monocrom canvas",
+  "steps": [
+    "Trage sau alege o imagine JPEG, PNG sau WebP de până la 20 MB și 24 megapixeli.",
+    "Alege o presetare precum Alb-negru, Sepia sau Cianotipie, ori culori proprii pentru umbre și lumini.",
+    "Reglează intensitatea și contrastul, alege PNG sau JPEG și descarcă imaginea filtrată."
+  ],
+  "example": "Cu presetarea Sepia (#2b1d0e umbre, #f6e7cb lumini, +10% contrast, 100% intensitate), pixelul RGB(51, 153, 204) are luminanța 0,5294, ajustată la 0,5323, și devine RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Cum se calculează luminanța alb-negru?",
+      "a": "Filtrul folosește luminanța perceptivă Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B), astfel încât verdele pare mai luminos decât albastrul, ca în vederea umană."
+    },
+    {
+      "q": "Exportul PNG păstrează fundalul transparent?",
+      "a": "Da. Procesarea lasă neatins canalul alfa al fiecărui pixel. Alege PNG pentru transparență sau JPEG pentru un fișier mai mic cu fundal alb."
+    },
+    {
+      "q": "Sunt fotografiile mele încărcate pe un server?",
+      "a": "Nu. Decodarea, maparea culorilor și exportul rulează local în Canvas API din browser."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Alege o imagine JPEG, PNG sau WebP de până la 20 MB.",
+    "errorEncode": "Imaginea nu poate fi procesată. Încearcă alta sub 24 megapixeli.",
+    "dropPrompt": "Plasează o fotografie aici",
+    "replaceImage": "Înlocuiește imaginea",
+    "chooseImage": "Alege imaginea",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Presetări",
+    "presetBw": "Alb-negru",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Cianotipie",
+    "presetEmerald": "Smarald",
+    "presetSunset": "Apus",
+    "presetPlum": "Prună",
+    "shadowColor": "Culoare umbre",
+    "highlightColor": "Culoare lumini",
+    "intensity": "Intensitate",
+    "contrast": "Contrast",
+    "output": "Ieșire",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Previzualizare",
+    "outputAlt": "Previzualizare fotografie filtrată",
+    "downloadImage": "Descarcă imaginea",
+    "clear": "Golește",
+    "processing": "Se procesează…",
+    "emptyPrompt": "Alege o fotografie pentru a începe"
+  }
+}

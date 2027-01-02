@@ -1,0 +1,55 @@
+{
+  "name": "Filter na black & white / duotone",
+  "title": "Black & white at duotone na photo filter sa browser",
+  "summary": "Gawing monochrome o dalawang-kulay na duotone ang mga larawan gamit ang sariling kulay ng shadow at highlight.",
+  "description": "I-convert ang JPEG, PNG, o WebP sa black-and-white o duotone nang lokal sa device. Ayusin ang shadow, highlight, contrast, at lakas ng filter.",
+  "keywords": "black and white photo filter duotone sepia cyanotype editor ng larawan canvas",
+  "steps": [
+    "I-drop o pumili ng JPEG, PNG, o WebP na larawan hanggang 20 MB at 24 megapixels.",
+    "Pumili ng preset gaya ng Black & white, Sepia, o Cyanotype, o magtakda ng sariling shadow at highlight na kulay.",
+    "Ayusin ang intensity at contrast, pumili ng PNG o JPEG, at i-download ang larawan."
+  ],
+  "example": "Sa preset na Sepia (#2b1d0e shadows, #f6e7cb highlights, +10% contrast, 100% intensity), ang pixel na RGB(51, 153, 204) ay may luminance na 0.5294, na inaayos sa 0.5323 at nagiging RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Paano kinakalkula ang black-and-white luminance?",
+      "a": "Gumagamit ang filter ng Rec. 709 perceptual luminance (0.2126 × R + 0.7152 × G + 0.0722 × B) upang mas maliwanag tingnan ang berde kaysa asul, gaya ng mata ng tao."
+    },
+    {
+      "q": "Pinananatili ba ng PNG ang transparent na background?",
+      "a": "Oo. Hindi binabago ng proseso ang alpha channel ng bawat pixel. Pumili ng PNG para sa transparency o JPEG para sa mas maliit na file na may puting background."
+    },
+    {
+      "q": "Ina-upload ba ang mga larawan ko sa server?",
+      "a": "Hindi. Ang decoding, pagkulay ng pixel, at pag-export ay tumatakbo nang lokal sa Canvas API ng iyong browser."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Pumili ng JPEG, PNG, o WebP na larawan hanggang 20 MB.",
+    "errorEncode": "Hindi maproseso ang larawang ito. Subukan ang ibang larawan na mas mababa sa 24 megapixels.",
+    "dropPrompt": "Mag-drop ng larawan dito",
+    "replaceImage": "Palitan ang larawan",
+    "chooseImage": "Pumili ng larawan",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Mga preset",
+    "presetBw": "Black & white",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Cyanotype",
+    "presetEmerald": "Esmeralda",
+    "presetSunset": "Paglubog ng araw",
+    "presetPlum": "Plum",
+    "shadowColor": "Kulay ng shadow",
+    "highlightColor": "Kulay ng highlight",
+    "intensity": "Intensity",
+    "contrast": "Contrast",
+    "output": "Output",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Preview",
+    "outputAlt": "Preview ng na-filter na larawan",
+    "downloadImage": "I-download ang larawan",
+    "clear": "Burahin",
+    "processing": "Pinoproseso…",
+    "emptyPrompt": "Pumili ng larawan para magsimula"
+  }
+}

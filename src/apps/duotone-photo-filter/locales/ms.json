@@ -1,0 +1,55 @@
+{
+  "name": "Penapis hitam putih / duotone",
+  "title": "Penapis foto hitam putih dan duotone dalam pelayar",
+  "summary": "Tukar foto kepada monokrom atau duotone dua warna dengan pilihan warna bayang dan sorotan.",
+  "description": "Tukar imej JPEG, PNG atau WebP kepada hitam putih atau duotone terus pada peranti anda. Laras warna bayang, sorotan, kontras dan keamatan.",
+  "keywords": "penapis foto hitam putih duotone sepia sianotip penyunting imej monokrom canvas",
+  "steps": [
+    "Lepas atau pilih imej JPEG, PNG atau WebP sehingga 20 MB dan 24 megapiksel.",
+    "Pilih pratetap seperti Hitam putih, Sepia atau Sianotip, atau pilih warna bayang dan sorotan sendiri.",
+    "Halusi keamatan dan kontras, pilih format PNG atau JPEG dan muat turun imej hasil."
+  ],
+  "example": "Dengan pratetap Sepia (bayang #2b1d0e, sorotan #f6e7cb, kontras +10%, keamatan 100%), piksel RGB(51, 153, 204) mempunyai luminans 0.5294, dilaras kepada 0.5323, dan menjadi RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Bagaimanakah luminans hitam putih dikira?",
+      "a": "Penapis menggunakan luminans persepsi Rec. 709 (0.2126 × R + 0.7152 × G + 0.0722 × B) supaya warna hijau kelihatan lebih cerah daripada biru mengikut penglihatan manusia."
+    },
+    {
+      "q": "Adakah eksport PNG mengekalkan latar lutsinar?",
+      "a": "Ya. Pemproses piksel tidak mengubah saluran alfa setiap piksel. Pilih PNG untuk lutsinar atau JPEG bagi fail lebih kecil dengan latar putih."
+    },
+    {
+      "q": "Adakah foto saya dimuat naik ke pelayan?",
+      "a": "Tidak. Penyahkodan, pemetaan warna dan eksport semuanya dijalankan secara tempatan dalam Canvas API pelayar anda."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Pilih imej JPEG, PNG atau WebP sehingga 20 MB.",
+    "errorEncode": "Imej ini tidak dapat diproses. Cuba foto lain di bawah 24 megapiksel.",
+    "dropPrompt": "Lepaskan foto di sini",
+    "replaceImage": "Ganti imej",
+    "chooseImage": "Pilih imej",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Pratetap",
+    "presetBw": "Hitam putih",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Sianotip",
+    "presetEmerald": "Zamrud",
+    "presetSunset": "Senja",
+    "presetPlum": "Plum",
+    "shadowColor": "Warna bayang",
+    "highlightColor": "Warna sorotan",
+    "intensity": "Keamatan",
+    "contrast": "Kontras",
+    "output": "Output",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Pratonton",
+    "outputAlt": "Pratonton foto bertapis",
+    "downloadImage": "Muat turun imej",
+    "clear": "Kosongkan",
+    "processing": "Memproses…",
+    "emptyPrompt": "Pilih foto untuk bermula"
+  }
+}
