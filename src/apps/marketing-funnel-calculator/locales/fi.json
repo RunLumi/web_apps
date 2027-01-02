@@ -1,0 +1,55 @@
+{
+  "name": "Markkinointisuppilolaskuri",
+  "title": "CPM-, CPC-, CTR-, CPA- ja ROAS-laskuri mainontaan",
+  "summary": "Laske CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, nettovoitto ja ROI mainossuppilostasi.",
+  "description": "Arvioi maksetun mainonnan tehokkuutta selaimessa. Laske CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, voitto ja ROI sekä vie CSV-raportti.",
+  "keywords": "markkinointisuppilo laskuri cpm cpc ctr cvr cpa roas roi aov epc mainonta",
+  "steps": [
+    "Syötä mainoskulut, näyttökerrat, klikkaukset, konversiot ja mainontaan kohdistettu liikevaihto.",
+    "Tarkista ROAS ja nettovoitto yhteenvedosta ja käy läpi vaiheet CPM:stä ja CTR:stä CPA:han ja ROI:hin.",
+    "Kopioi tai lataa mittaritaulukko CSV-raporttina kampanjan tarkastelua varten."
+  ],
+  "example": "2 500 $ kulutus, 200 000 näyttöä, 4 000 klikkausta, 120 konversiota ja 9 600 $ tuotto antaa 12,50 CPM, 2,00 % CTR, 0,625 CPC, 3,00 % CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7 100,00 voiton ja 284,00 % ROI:n.",
+  "faqs": [
+    {
+      "q": "Mitä eroa on ROAS:lla ja ROI:lla?",
+      "a": "ROAS jakaa bruttoliikevaihdon mainoskululla (esim. 9 600 / 2 500 = 3,84×). ROI vähentää kulun ensin ja ilmaisee nettovoiton prosentteina sijoituksesta: (9 600 − 2 500) / 2 500 = 284,00 %."
+    },
+    {
+      "q": "Miten CPM, CPC ja CPA liittyvät toisiinsa?",
+      "a": "CPM on tuhannen näytön hinta, CPC klikkihinta ja CPA konversiohinta. Kun klikkausprosentti (CTR) ja konversioprosentti (CVR) paranevat, CPC ja CPA laskevat samallakin CPM:llä."
+    },
+    {
+      "q": "Miten EPC ja AOV auttavat kampanja-analyysissa?",
+      "a": "Klikkikohtainen tuotto (EPC = liikevaihto / klikkaukset) vertautuu suoraan CPC:hen kannattavuuden tarkistamiseksi. Keskiostos (AOV) kertoo, kestääkö ostoskorin koko korkeamman CPA:n."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Kampanjan tiedot",
+    "summaryHeading": "Suppilon tulos",
+    "tableHeading": "Kaikki suppilomittarit",
+    "spend": "Mainoskulut",
+    "impressions": "Näyttökerrat",
+    "clicks": "Klikkaukset",
+    "conversions": "Konversiot",
+    "revenue": "Liikevaihto",
+    "resetDefaults": "Palauta oletukset",
+    "roasLabel": "Mainonnan tuottosuhde (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Mittari",
+    "value": "Arvo",
+    "cpm": "CPM (hinta / 1 000 näyttöä)",
+    "ctr": "CTR (klikkausprosentti)",
+    "cpc": "CPC (klikkihinta)",
+    "cvr": "CVR (konversioprosentti)",
+    "cpa": "CPA (konversiohinta)",
+    "aov": "AOV (keskiostos)",
+    "epc": "EPC (tuotto per klikkaus)",
+    "roas": "ROAS (mainonnan tuotto)",
+    "profit": "Nettovoitto",
+    "roi": "ROI (sijoitetun pääoman tuotto)",
+    "notApplicable": "Ei saatavilla",
+    "errorInvalid": "Syötä ei-negatiivisia lukuja enintään 1 000 000 000 000, kokonaislukuina näytöille, klikkauksille ja konversioille.",
+    "clicksWarning": "Klikkauksia on enemmän kuin näyttöjä, joten CTR ylittää 100 %. Tarkista luvut."
+  }
+}

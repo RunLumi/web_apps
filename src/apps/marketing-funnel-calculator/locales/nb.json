@@ -1,0 +1,55 @@
+{
+  "name": "Markedsføringstrakt-kalkulator",
+  "title": "Markedsføringstrakt: beregn CPM, CPC, CTR, CPA og ROAS",
+  "summary": "Beregn CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, nettofortjeneste og ROI i annonsetrakten din.",
+  "description": "Evaluer betalt annonsering i nettleseren. Regn ut CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, profitt og ROI og eksporter CSV-rapport.",
+  "keywords": "markedsføringstrakt kalkulator cpm cpc ctr cvr cpa roas roi aov epc annonsering",
+  "steps": [
+    "Skriv inn total annonsekostnad sammen med visninger, klikk, konverteringer og tilskrevet omsetning.",
+    "Se ROAS og nettofortjeneste i sammendraget, og utforsk hvert trinn fra CPM og CTR til CPA og ROI.",
+    "Kopier eller last ned måletabellen som en CSV-rapport til kampanjegjennomgang."
+  ],
+  "example": "2 500 $ i forbruk på 200 000 visninger, 4 000 klikk, 120 konverteringer og 9 600 $ i omsetning gir 12,50 CPM, 2,00 % CTR, 0,625 CPC, 3,00 % CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7 100,00 fortjeneste og 284,00 % ROI.",
+  "faqs": [
+    {
+      "q": "Hva er forskjellen mellom ROAS og ROI?",
+      "a": "ROAS deler brutto omsetning på annonseforbruk (9 600 / 2 500 = 3,84×). ROI trekker fra kostnaden først og viser nettofortjeneste i prosent av forbruket: (9 600 − 2 500) / 2 500 = 284,00 %."
+    },
+    {
+      "q": "Hvordan henger CPM, CPC og CPA sammen?",
+      "a": "CPM er kostnad per 1 000 visninger, CPC kostnad per klikk og CPA kostnad per konvertering. Bedre CTR og konverteringsrate (CVR) senker både CPC og CPA selv om CPM er lik."
+    },
+    {
+      "q": "Hvordan hjelper EPC og AOV med å vurdere kampanjer?",
+      "a": "Omsetning per klikk (EPC = omsetning / klikk) kan sammenlignes direkte med CPC for lønnsomhet per besøk. Gjennomsnittlig ordreverdi (AOV = omsetning / konverteringer) viser hvor høy CPA handlekurven tåler."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Kampanjedata",
+    "summaryHeading": "Traktresultater",
+    "tableHeading": "Alle traktmålinger",
+    "spend": "Annonsekostnad",
+    "impressions": "Visninger",
+    "clicks": "Klikk",
+    "conversions": "Konverteringer",
+    "revenue": "Omsetning",
+    "resetDefaults": "Tilbakestill standard",
+    "roasLabel": "Avkastning på annonseforbruk (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Måltall",
+    "value": "Verdi",
+    "cpm": "CPM (kostnad per 1 000 visninger)",
+    "ctr": "CTR (klikkrate)",
+    "cpc": "CPC (kostnad per klikk)",
+    "cvr": "CVR (konverteringsrate)",
+    "cpa": "CPA (kostnad per konvertering)",
+    "aov": "AOV (gjennomsnittlig ordreverdi)",
+    "epc": "EPC (omsetning per klikk)",
+    "roas": "ROAS (avkastning på annonseforbruk)",
+    "profit": "Nettofortjeneste",
+    "roi": "ROI (avkastning på investering)",
+    "notApplicable": "I/T",
+    "errorInvalid": "Oppgi ikke-negative tall opptil 1 000 000 000 000, med heltall for visninger, klikk og konverteringer.",
+    "clicksWarning": "Klikk er høyere enn visninger, så CTR er over 100 %. Sjekk tallene."
+  }
+}

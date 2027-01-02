@@ -1,0 +1,55 @@
+{
+  "name": "Marketingtölcsér-kalkulátor",
+  "title": "CPM, CPC, CTR, CPA és ROAS marketingtölcsér-kalkulátor",
+  "summary": "Számítsd ki a CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, nettó profit és ROI értékeit.",
+  "description": "Értékeld a fizetett hirdetések teljesítményét böngészőben. Számíts CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, profit és ROI értékeket CSV-exporttal.",
+  "keywords": "marketingtölcsér kalkulátor cpm cpc ctr cvr cpa roas roi aov epc hirdetés",
+  "steps": [
+    "Add meg a hirdetési költést, valamint a megjelenéseket, kattintásokat, konverziókat és bevételt.",
+    "Nézd meg a ROAS és a nettó profit összegzését, majd vizsgáld meg az összes lépést CPM-től ROI-ig.",
+    "Másold vagy töltsd le a mutatótáblát CSV-jelentésként kampányértékeléshez."
+  ],
+  "example": "2 500 $ költés 200 000 megjelenésre, 4 000 kattintásra, 120 konverzióra és 9 600 $ bevételre: 12,50 CPM, 2,00% CTR, 0,625 CPC, 3,00% CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7 100,00 profit és 284,00% ROI.",
+  "faqs": [
+    {
+      "q": "Mi a különbség a ROAS és a ROI között?",
+      "a": "A ROAS a bruttó bevételt osztja a hirdetési költéssel (pl. 9 600 / 2 500 = 3,84×). A ROI előbb levonja a költést, és a nettó profitot mutatja százalékban: (9 600 − 2 500) / 2 500 = 284,00%."
+    },
+    {
+      "q": "Hogyan függ össze a CPM, a CPC és a CPA?",
+      "a": "A CPM 1 000 megjelenés költsége, a CPC egy kattintásé, a CPA pedig egy konverzióé. Javuló CTR és CVR mellett a CPC és a CPA akkor is csökken, ha a CPM változatlan."
+    },
+    {
+      "q": "Hogyan segít az EPC és az AOV a kampány elemzésében?",
+      "a": "A kattintásonkénti bevétel (EPC = bevétel / kattintás) közvetlenül összemérhető a CPC-vel. Az átlagos kosárérték (AOV) megmutatja, elbír-e a kosár magasabb CPA-t."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Kampányadatok",
+    "summaryHeading": "Tölcsérteljesítmény",
+    "tableHeading": "Teljes tölcsérmutatók",
+    "spend": "Hirdetési költés",
+    "impressions": "Megjelenések",
+    "clicks": "Kattintások",
+    "conversions": "Konverziók",
+    "revenue": "Bevétel",
+    "resetDefaults": "Alapértékek visszaállítása",
+    "roasLabel": "Hirdetési megtérülés (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Mutató",
+    "value": "Érték",
+    "cpm": "CPM (költség / 1 000 megjelenés)",
+    "ctr": "CTR (átkattintási arány)",
+    "cpc": "CPC (kattintási költség)",
+    "cvr": "CVR (konverziós arány)",
+    "cpa": "CPA (konverziós költség)",
+    "aov": "AOV (átlagos rendelésérték)",
+    "epc": "EPC (bevétel / kattintás)",
+    "roas": "ROAS (hirdetési megtérülés)",
+    "profit": "Nettó profit",
+    "roi": "ROI (befektetésarányos megtérülés)",
+    "notApplicable": "N/A",
+    "errorInvalid": "Adj meg nemnegatív számokat 1 000 000 000 000-ig; a megjelenés, kattintás és konverzió egész szám legyen.",
+    "clicksWarning": "Több a kattintás, mint a megjelenés, ezért a CTR meghaladja a 100%-ot. Ellenőrizd az adatokat."
+  }
+}

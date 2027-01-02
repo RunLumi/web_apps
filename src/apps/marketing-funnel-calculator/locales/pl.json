@@ -1,0 +1,55 @@
+{
+  "name": "Kalkulator lejka marketingowego",
+  "title": "Kalkulator lejka: CPM, CPC, CTR, CPA, ROAS i ROI",
+  "summary": "Oblicz CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, zysk netto oraz ROI w swoim lejku reklamowym.",
+  "description": "Oceń skuteczność płatnych kampanii w przeglądarce. Wylicz CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, zysk i ROI oraz pobierz raport CSV.",
+  "keywords": "kalkulator lejka marketingowego cpm cpc ctr cvr cpa roas roi aov epc reklama",
+  "steps": [
+    "Wpisz wydatki na reklamę oraz liczbę wyświetleń, kliknięć, konwersji i przypisany przychód.",
+    "Sprawdź ROAS i zysk netto w podsumowaniu, a potem przeanalizuj każdy etap od CPM i CTR po CPA i ROI.",
+    "Skopiuj lub pobierz tabelę wskaźników jako raport CSV do przeglądu kampanii."
+  ],
+  "example": "Wydatek 2 500 $ na 200 000 wyświetleń, 4 000 kliknięć, 120 konwersji i 9 600 $ przychodu daje 12,50 CPM, 2,00% CTR, 0,625 CPC, 3,00% CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7 100,00 zysku i 284,00% ROI.",
+  "faqs": [
+    {
+      "q": "Czym różni się ROAS od ROI?",
+      "a": "ROAS dzieli przychód brutto przez wydatki reklamowe (np. 9 600 / 2 500 = 3,84×). ROI najpierw odejmuje wydatek i wyraża zysk netto jako procent inwestycji: (9 600 − 2 500) / 2 500 = 284,00%."
+    },
+    {
+      "q": "Jak wiążą się CPM, CPC i CPA?",
+      "a": "CPM to koszt 1 000 wyświetleń, CPC koszt kliknięcia, a CPA koszt konwersji. Gdy CTR i CVR rosną, CPC i CPA spadają nawet przy stałym CPM."
+    },
+    {
+      "q": "Jak EPC i AOV pomagają ocenić kampanię?",
+      "a": "Przychód na kliknięcie (EPC = przychód / kliknięcia) można wprost porównać z CPC. Średnia wartość zamówienia (AOV) pokazuje, czy większy koszyk pokryje wyższy CPA."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Dane kampanii",
+    "summaryHeading": "Wynik lejka",
+    "tableHeading": "Pełne metryki lejka",
+    "spend": "Wydatki na reklamę",
+    "impressions": "Wyświetlenia",
+    "clicks": "Kliknięcia",
+    "conversions": "Konwersje",
+    "revenue": "Przychód",
+    "resetDefaults": "Przywróć domyślne",
+    "roasLabel": "Zwrot z wydatków na reklamę (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Wskaźnik",
+    "value": "Wartość",
+    "cpm": "CPM (koszt 1 000 wyświetleń)",
+    "ctr": "CTR (współczynnik klikalności)",
+    "cpc": "CPC (koszt kliknięcia)",
+    "cvr": "CVR (współczynnik konwersji)",
+    "cpa": "CPA (koszt pozyskania)",
+    "aov": "AOV (średnia wartość zamówienia)",
+    "epc": "EPC (przychód na kliknięcie)",
+    "roas": "ROAS (zwrot z wydatków)",
+    "profit": "Zysk netto",
+    "roi": "ROI (zwrot z inwestycji)",
+    "notApplicable": "nd.",
+    "errorInvalid": "Wpisz liczby nieujemne do 1 000 000 000 000; wyświetlenia, kliknięcia i konwersje muszą być całkowite.",
+    "clicksWarning": "Kliknięć jest więcej niż wyświetleń, więc CTR przekracza 100%. Sprawdź dane."
+  }
+}
