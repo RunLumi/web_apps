@@ -1,0 +1,55 @@
+{
+  "name": "Mustavalko- ja duotone-suodin",
+  "title": "Mustavalko- ja duotone-kuvasuodin selaimessa",
+  "summary": "Muunna valokuvat yksivärisiksi tai kaksisävyiseksi duotoneksi omilla varjo- ja vaaleaväreillä.",
+  "description": "Muunna JPEG-, PNG- tai WebP-kuvat mustavalkoisiksi tai duotone-taiteeksi suoraan laitteellasi. Säädä sävyt, kontrasti ja voimakkuus.",
+  "keywords": "mustavalkoinen kuvasuodin duotone sepia syanotypia kuvankäsittely canvas",
+  "steps": [
+    "Pudota tai valitse JPEG-, PNG- tai WebP-kuva (enintään 20 MB ja 24 megapikseliä).",
+    "Valitse esiasetus kuten Mustavalkoinen, Sepia tai Syanotypia, tai määritä omat varjo- ja vaaleavärit.",
+    "Hienosäädä voimakkuutta ja kontrastia, valitse PNG tai JPEG ja lataa suodatettu kuva."
+  ],
+  "example": "Sepia-esiasetuksella (#2b1d0e varjot, #f6e7cb vaaleat, +10 % kontrasti, 100 % voimakkuus) pikseli RGB(51, 153, 204) saa luminanssin 0,5294, säädetään arvoon 0,5323 ja muuttuu väriksi RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Miten mustavalkoisen luminanssi lasketaan?",
+      "a": "Suodin käyttää Rec. 709 havaintoluminanssia (0,2126 × R + 0,7152 × G + 0,0722 × B), jotta vihreä näyttää ihmissilmän tapaan sinistä kirkkaammalta."
+    },
+    {
+      "q": "Säilyttääkö PNG läpinäkyvän taustan?",
+      "a": "Kyllä. Pikselikäsittely ei koske alfakanavaan. Valitse PNG läpinäkyvyyden säilyttämiseksi tai JPEG pienempää tiedostoa ja valkoista taustaa varten."
+    },
+    {
+      "q": "Ladataanko kuviani palvelimelle?",
+      "a": "Ei. Kuvan purku, värimuunnos ja tallennus toimivat paikallisesti selaimen Canvas-rajapinnassa."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Valitse JPEG-, PNG- tai WebP-kuva, joka on enintään 20 MB.",
+    "errorEncode": "Kuvaa ei voitu käsitellä. Kokeile toista alle 24 megapikselin kuvaa.",
+    "dropPrompt": "Pudota kuva tähän",
+    "replaceImage": "Vaihda kuva",
+    "chooseImage": "Valitse kuva",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Esiasetukset",
+    "presetBw": "Mustavalkoinen",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Syanotypia",
+    "presetEmerald": "Smaragdi",
+    "presetSunset": "Auringonlasku",
+    "presetPlum": "Luumu",
+    "shadowColor": "Varjoväri",
+    "highlightColor": "Vaaleaväri",
+    "intensity": "Voimakkuus",
+    "contrast": "Kontrasti",
+    "output": "Muoto",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Esikatselu",
+    "outputAlt": "Suodatetun kuvan esikatselu",
+    "downloadImage": "Lataa kuva",
+    "clear": "Tyhjennä",
+    "processing": "Käsitellään…",
+    "emptyPrompt": "Aloita valitsemalla kuva"
+  }
+}

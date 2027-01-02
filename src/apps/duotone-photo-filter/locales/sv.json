@@ -1,0 +1,55 @@
+{
+  "name": "Svartvitt- & duotonfilter",
+  "title": "Svartvitt och duoton-fotofilter i webbläsaren",
+  "summary": "Gör om foton till svartvitt eller tvåtonig duoton med egna skugg- och högdagerfärger.",
+  "description": "Omvandla JPEG-, PNG- eller WebP-bilder till svartvitt eller duoton lokalt på din enhet. Justera skugg- och högdagerfärger, kontrast och styrka.",
+  "keywords": "svartvitt fotofilter duoton monokrom sepia cyanotyp tonfilter bildredigering canvas",
+  "steps": [
+    "Släpp eller välj en JPEG-, PNG- eller WebP-bild upp till 20 MB och 24 megapixlar.",
+    "Välj en förinställning som Svartvitt, Sepia eller Cyanotyp, eller ange egna färger för skuggor och högdagrar.",
+    "Finjustera intensitet och kontrast, välj PNG eller JPEG och ladda ner den filtrerade bilden."
+  ],
+  "example": "Med Sepia (#2b1d0e skuggor, #f6e7cb högdagrar, +10 % kontrast, 100 % styrka) får pixeln RGB(51, 153, 204) luminansen 0,5294, justeras till 0,5323 och blir RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Hur beräknas luminansen för svartvitt?",
+      "a": "Filtret använder Rec. 709 perceptuell luminans (0,2126 × R + 0,7152 × G + 0,0722 × B) så grönt upplevs naturligt ljusare än blått, precis som mänsklig syn."
+    },
+    {
+      "q": "Behåller PNG-export genomskinlig bakgrund?",
+      "a": "Ja. Pixelbehandlingen lämnar varje pixels alfakanal orörd. Välj PNG för att bevara transparens, eller JPEG för mindre filstorlek med vit bakgrund."
+    },
+    {
+      "q": "Laddas mina foton upp till en server?",
+      "a": "Nej. Avkodning, färgmappning och export körs helt lokalt i webbläsarens Canvas API."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Välj en JPEG-, PNG- eller WebP-bild upp till 20 MB.",
+    "errorEncode": "Bilden kan inte bearbetas. Prova en annan bild under 24 megapixlar.",
+    "dropPrompt": "Släpp ett foto här",
+    "replaceImage": "Byt bild",
+    "chooseImage": "Välj bild",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Förinställningar",
+    "presetBw": "Svartvitt",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Cyanotyp",
+    "presetEmerald": "Smaragd",
+    "presetSunset": "Solnedgång",
+    "presetPlum": "Plommon",
+    "shadowColor": "Skuggfärg",
+    "highlightColor": "Högdagerfärg",
+    "intensity": "Intensitet",
+    "contrast": "Kontrast",
+    "output": "Utdata",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Förhandsvisning",
+    "outputAlt": "Filtrerad fotoförhandsvisning",
+    "downloadImage": "Ladda ner bild",
+    "clear": "Rensa",
+    "processing": "Bearbetar…",
+    "emptyPrompt": "Välj ett foto för att börja"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Čiernobiely a duotone filter",
+  "title": "Čiernobiely a duotone filter na fotografie",
+  "summary": "Premeňte fotky na čiernobiele zábery alebo dvojfarebný duotone s vlastnými farbami tieňov a svetiel.",
+  "description": "Preveďte fotografie JPEG, PNG alebo WebP na čiernobiele či duotone lokálne v zariadení. Nastavte farby tieňov, svetiel, kontrast a intenzitu.",
+  "keywords": "čiernobiely filter fotiek duotone sépia kyanotypia úprava fotiek canvas",
+  "steps": [
+    "Presuňte alebo vyberte obrázok JPEG, PNG či WebP do veľkosti 20 MB a 24 megapixelov.",
+    "Vyberte predvoľbu ako Čiernobiely, Sépia alebo Kyanotypia, alebo vlastné farby tieňov a svetiel.",
+    "Dolaďte intenzitu a kontrast, vyberte PNG alebo JPEG a stiahnite upravený obrázok."
+  ],
+  "example": "Pri predvoľbe Sépia (#2b1d0e tiene, #f6e7cb svetlá, kontrast +10 %, intenzita 100 %) má pixel RGB(51, 153, 204) jas 0,5294, upravený na 0,5323, čo dáva RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Ako sa počíta čiernobiely jas?",
+      "a": "Filter využíva percepčnú luminanciu Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B), takže zelená pôsobí jasnejšie než modrá, rovnako ako pre ľudské oko."
+    },
+    {
+      "q": "Zachová export PNG priehľadné pozadie?",
+      "a": "Áno. Spracovanie necháva alfa kanál každého pixelu nedotknutý. Zvoľte PNG pre priehľadnosť alebo JPEG pre menší súbor s bielym pozadím."
+    },
+    {
+      "q": "Nahrávajú sa moje fotky na server?",
+      "a": "Nie. Dekódovanie, mapovanie farieb a export bežia lokálne v prehliadači cez Canvas API."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Vyberte obrázok JPEG, PNG alebo WebP do 20 MB.",
+    "errorEncode": "Tento obrázok nemožno spracovať. Skúste inú fotografiu do 24 megapixelov.",
+    "dropPrompt": "Sem presuňte fotku",
+    "replaceImage": "Nahradiť obrázok",
+    "chooseImage": "Vybrať obrázok",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Predvoľby",
+    "presetBw": "Čiernobiely",
+    "presetSepia": "Sépia",
+    "presetCyanotype": "Kyanotypia",
+    "presetEmerald": "Smaragd",
+    "presetSunset": "Západ slnka",
+    "presetPlum": "Slivka",
+    "shadowColor": "Farba tieňov",
+    "highlightColor": "Farba svetiel",
+    "intensity": "Intenzita",
+    "contrast": "Kontrast",
+    "output": "Výstup",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Náhľad",
+    "outputAlt": "Náhľad upravenej fotografie",
+    "downloadImage": "Stiahnuť obrázok",
+    "clear": "Vymazať",
+    "processing": "Spracúva sa…",
+    "emptyPrompt": "Začnite výberom fotografie"
+  }
+}
