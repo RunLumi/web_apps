@@ -1,0 +1,59 @@
+{
+  "name": "מחולל ומאמת חתימות HMAC",
+  "title": "מחולל ומאמת חתימת HMAC ‏(SHA-256, SHA-512)",
+  "summary": "צרו ואמתו חתימות HMAC בפורמט Hex, Base64 או Base64URL באופן מקומי בדפדפן בעזרת Web Crypto.",
+  "description": "הפיקו ואמתו חתימות HMAC ‏(SHA-256, SHA-512, SHA-384 ו-SHA-1 ישן) ל-webhooks ול-API. המפתח וההודעה לא נשלחים ולא נשמרים.",
+  "keywords": "מחולל hmac מאמת hmac sha256 sha512 חתימת webhook השוואה בזמן קבוע web crypto",
+  "steps": [
+    "הזינו או הדביקו את ההודעה (עד 1,000,000 בתים ב-‎UTF-8‎) ואת המפתח הסודי (מוסתר כברירת מחדל ואינו נשמר לעולם).",
+    "בחרו אלגוריתם גיבוב (‎SHA-256, SHA-512, SHA-384‎ או ‎SHA-1‎ ישן) ופורמט פלט (‎Hex, Base64, Base64URL‎).",
+    "העתיקו את חתימת ה-‎HMAC‎ המחושבת או הדביקו חתימה צפויה להשוואה בזמן קבוע."
+  ],
+  "example": "שימוש בוקטור הבדיקה התקני ‎\"The quick brown fox jumps over the lazy dog\"‎ עם המפתח הסודי ‎\"key\"‎, האלגוריתם ‎SHA-256‎ והפורמט ‎Hex‎ מפיק ‎f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8‎ (64 תווי הקסה).",
+  "faqs": [
+    {
+      "q": "מה זה HMAC ואיך משתמשים בו לאימות webhooks?",
+      "a": "‎HMAC (Hash-based Message Authentication Code)‎ משלב פונקציית גיבוב קריפטוגרפית כמו ‎SHA-256‎ עם מפתח סודי משותף. ממשקי API וספקי webhooks חותמים על בקשות כדי שהמקבל יוכל לחשב מחדש את החתימה ולוודא אמינות ושלמות."
+    },
+    {
+      "q": "האם המפתח הסודי או ההודעה שלי נשמרים או נשלחים לאנשהו?",
+      "a": "לא. החתימות מחושבות בזיכרון בלבד בעזרת ‎Web Crypto API (crypto.subtle)‎ המובנה בדפדפן. המפתח וההודעה אינם נכתבים לכתובת הדף, ל-‎localStorage‎ או לעוגיות ואינם נשלחים ברשת."
+    },
+    {
+      "q": "באיזה אלגוריתם ופורמט לבחור, ולמה SHA-1 מסומן כישן?",
+      "a": "השתמשו ב-‎SHA-256‎ או ב-‎SHA-512‎ עבור API ו-webhooks מודרניים: ‎Hex‎ עבור ‎X-Hub-Signature-256, Slack, Stripe‎, פורמט ‎Base64‎ עבור ‎Shopify‎ ו-‎Base64URL‎ עבור ‎JWT‎. האלגוריתם ‎SHA-1‎ מיועד למערכות ישנות בלבד ואינו מומלץ לאינטגרציות חדשות."
+    }
+  ],
+  "ui": {
+    "inputHeading": "קלט והגדרות",
+    "clear": "נקה",
+    "loadExample": "טען דוגמה",
+    "messageLabel": "הודעה / מטען",
+    "messagePlaceholder": "הדביקו מטען webhook, מחרוזת API או הודעה…",
+    "secretLabel": "מפתח סודי",
+    "secretPlaceholder": "הזינו את מפתח ה-HMAC הסודי…",
+    "showSecret": "הצג",
+    "hideSecret": "הסתר",
+    "algorithmLabel": "אלגוריתם גיבוב",
+    "algoSha256": "SHA-256 (מומלץ)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (ישן / הוצא משימוש)",
+    "sha1Warning": "SHA-1 הוצא משימוש עבור אינטגרציות אבטחה חדשות; העדיפו SHA-256 או SHA-512 אלא אם אתם מאמתים מערכת ישנה.",
+    "formatLabel": "פורמט פלט",
+    "formatHex": "Hex (אותיות קטנות)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (ללא ריפוד)",
+    "verifyLabel": "אימות מול חתימה (אופציונלי)",
+    "verifyPlaceholder": "הדביקו חתימה צפויה להשוואה…",
+    "outputHeading": "חתימת HMAC",
+    "verifyMatch": "החתימה תואמת (אומת בזמן קבוע)",
+    "verifyMismatch": "החתימה אינה תואמת",
+    "errorEmptySecret": "הזינו מפתח סודי כדי לחשב את חתימת ה-HMAC.",
+    "errorLimit": "הקלט חורג מהמגבלה (עד 1,000,000 בתים ב-UTF-8 להודעה או 65,536 בתים למפתח).",
+    "errorUnsupported": "ממשק Web Crypto API (crypto.subtle) אינו זמין בסביבת דפדפן זו.",
+    "bitsUnit": "סיביות",
+    "charsUnit": "תווים",
+    "privacyNote": "מחושב בדפדפן באמצעות Web Crypto API. המפתח וההודעה אינם נשלחים ברשת, אינם נשמרים ואינם מתווספים ל-URL."
+  }
+}

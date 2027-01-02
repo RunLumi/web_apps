@@ -1,0 +1,57 @@
+{
+  "name": "Izločevalnik URL-jev in domen",
+  "title": "Izločite URL-je in domene iz besedila ali HTML-ja",
+  "summary": "Pridobite povezave HTTP, HTTPS, FTP in www. iz prilepljenega besedila, odstranite ločila in sledilne parametre ter izvozite kot besedilo, Markdown ali CSV.",
+  "description": "Prilepite besedilo, dnevnike, HTML ali Markdown za izločanje povezav in domen, brisanje dvojnikov in UTM ter prenos seznama ali CSV.",
+  "keywords": "izloči url iz besedila izločevalnik domen analiza povezav odstrani utm url v csv markdown",
+  "steps": [
+    "Prilepite golo besedilo, strežniške dnevnike, kodo HTML ali dokument Markdown (do 500.000 znakov) v vnosno polje.",
+    "Nastavite odstranjevanje dvojnikov, predpone www., parametrov UTM/sledenja in vrstni red razvrščanja.",
+    "Preklapljajte med načini URL-ji, Domene, Markdown in CSV, preglejte tabelo domen ter kopirajte ali prenesite rezultat."
+  ],
+  "example": "Vgrajeni 4-vrstični primer s 5 pojavitvami URL-jev (vključno z www.example.com, dvojnikom v oklepajih, končnimi ločili, uravnoteženim URL-jem Wikipedije in UTM parametri) privzeto izloči 4 edinstvene URL-je iz 3 domen (developer.mozilla.org, en.wikipedia.org, www.example.com). Odstranjevanje UTM združi obe MDN povezavi v 3 edinstvene URL-je.",
+  "faqs": [
+    {
+      "q": "Kako orodje obravnava končna ločila in oklepaje Wikipedije?",
+      "a": "Pike, vejice, podpičja, dvopičja, klicaji, vprašaji in narekovaji na koncu URL-ja se odstranijo samodejno. Oklepaji se odstranijo le, če nimajo para, zato https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) ostane cel. Povezava se konča tudi pri znakih polne širine 。 、 in 」."
+    },
+    {
+      "q": "Kateri UTM in sledilni parametri se odstranijo ob čiščenju?",
+      "a": "Odstranijo se vsi parametri na utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) ter pogosti oglasni identifikatorji: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid in igshid. Funkcionalni parametri, kot sta plan=pro ali page=2, ostanejo."
+    },
+    {
+      "q": "Ali se moji dnevniki ali URL-ji pošljejo na strežnik in ali so klikljivi?",
+      "a": "Ne. Besedilo se obdela v vašem brskalniku; vnos in rezultat se ne pošljeta, ne shranita in ne dodata v naslov strani. Izločeni URL-ji so vedno prikazani kot navadno besedilo, nikoli kot aktivne povezave."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vhodno besedilo",
+    "clear": "Počisti",
+    "loadSample": "Naloži primer",
+    "placeholder": "Prilepite besedilo, dnevnike, Markdown ali HTML z URL-ji…",
+    "sortLabel": "Vrstni red razvrščanja",
+    "sortOriginal": "Prvotni vrstni red",
+    "sortAlpha": "Po abecedi (A → Ž)",
+    "sortDomain": "Združi po domeni (A → Ž)",
+    "dedupe": "Odstrani podvojene URL-je",
+    "stripWww": "Odstrani predpono www.",
+    "stripTracking": "Odstrani UTM / sledilne parametre",
+    "safetyNote": "Izločeni URL-ji so prikazani strogo kot navadno besedilo (nikoli klikljivi). Vnos se ne pošilja, shranjuje ali dodaja v naslov.",
+    "outputHeading": "Izločen rezultat",
+    "outputModeLabel": "Oblika izhoda",
+    "modeUrls": "URL-ji",
+    "modeDomains": "Domene",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "najdenih skupaj",
+    "statUniqueUrls": "edinstvenih URL-jev",
+    "statUniqueDomains": "edinstvenih domen",
+    "emptyPrompt": "Prilepite besedilo z URL-ji ali naložite primer za izločanje povezav in domen.",
+    "noUrlsFound": "V vhodnem besedilu ni bilo veljavnih naslovov HTTP, HTTPS, FTP ali www.",
+    "errorLimit": "Vnos presega omejitev 500.000 znakov. Skrajšajte besedilo in poskusite znova.",
+    "domainTableHeading": "Pregled domen",
+    "colDomain": "Domena",
+    "colTotalLinks": "Skupaj povezav",
+    "colUniqueUrls": "Edinstveni URL-ji"
+  }
+}

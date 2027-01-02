@@ -1,0 +1,57 @@
+{
+  "name": "Izvlačenje URL-ova i domena",
+  "title": "Izvucite URL-ove i domene iz teksta ili HTML-a",
+  "summary": "Izdvojite HTTP, HTTPS, FTP i www. linkove iz teksta, uklonite interpunkciju i parametre za praćenje i izvezite kao tekst, Markdown ili CSV.",
+  "description": "Nalepite tekst, logove, HTML ili Markdown da izvučete linkove i domene, obrišete duplikate i UTM oznake i preuzmete listu ili CSV.",
+  "keywords": "izvlačenje url iz teksta izvlačenje domena parser linkova ukloni utm url u csv markdown",
+  "steps": [
+    "Nalepite sirov tekst, logove servera, HTML isečak ili Markdown dokument (do 500.000 karaktera) u polje za unos.",
+    "Podesite uklanjanje duplikata, prefiksa www., UTM/parametara za praćenje i redosled sortiranja.",
+    "Prebacujte se između prikaza URL-ovi, Domeni, Markdown i CSV, pregledajte tabelu domena i kopirajte ili preuzmite rezultat."
+  ],
+  "example": "Ugrađeni primer od 4 reda sa 5 pojavljivanja URL-ova (uključujući www.example.com, duplikat u zagradama, završnu interpunkciju, uravnotežen URL sa Vikipedije i UTM parametre) podrazumevano izdvaja 4 jedinstvena URL-a iz 3 domena (developer.mozilla.org, en.wikipedia.org, www.example.com). Uklanjanje UTM spaja dva MDN linka u 3 jedinstvena URL-a.",
+  "faqs": [
+    {
+      "q": "Kako alatka obrađuje završnu interpunkciju i zagrade kao na Vikipediji?",
+      "a": "Tačke, zapete, tačka-zapete, dvotačke, uzvičnici, upitnici i navodnici na kraju URL-a skidaju se automatski. Zatvarajuće zagrade brišu se samo kada nemaju par, pa https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) ostaje ceo. Link staje i kod punoširokih znakova kao 。 、 i 」."
+    },
+    {
+      "q": "Koji UTM i parametri za praćenje se uklanjaju kada je čišćenje uključeno?",
+      "a": "Brišu se svi parametri koji počinju sa utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) i česti reklamni ID-jevi: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid i igshid. Funkcionalni parametri poput plan=pro ili page=2 ostaju netaknuti."
+    },
+    {
+      "q": "Da li se moji logovi ili URL-ovi šalju na server i da li su klikabilni?",
+      "a": "Ne. Tekst se obrađuje u vašem pregledaču, a unos i rezultat se nikada ne šalju, ne čuvaju niti dodaju u adresu stranice. Izvučeni URL-ovi uvek se prikazuju kao običan tekst, nikada kao aktivni linkovi."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ulazni tekst",
+    "clear": "Obriši",
+    "loadSample": "Učitaj primer",
+    "placeholder": "Nalepite tekst, logove, Markdown ili HTML sa URL-ovima…",
+    "sortLabel": "Redosled sortiranja",
+    "sortOriginal": "Izvorni redosled",
+    "sortAlpha": "Abecedno (A → Ž)",
+    "sortDomain": "Grupiši po domenu (A → Ž)",
+    "dedupe": "Ukloni duple URL-ove",
+    "stripWww": "Ukloni prefiks www.",
+    "stripTracking": "Ukloni UTM / parametre praćenja",
+    "safetyNote": "Izvučeni URL-ovi prikazuju se isključivo kao običan tekst (nisu klikabilni). Unos se ne šalje, ne čuva niti dodaje u adresu.",
+    "outputHeading": "Izvučeni rezultat",
+    "outputModeLabel": "Format izlaza",
+    "modeUrls": "URL adrese",
+    "modeDomains": "Domeni",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "ukupno pronađeno",
+    "statUniqueUrls": "jedinstvenih URL-ova",
+    "statUniqueDomains": "jedinstvenih domena",
+    "emptyPrompt": "Nalepite tekst sa URL-ovima ili učitajte primer za izvlačenje linkova i domena.",
+    "noUrlsFound": "U ulaznom tekstu nisu pronađeni važeći HTTP, HTTPS, FTP ili www. URL-ovi.",
+    "errorLimit": "Unos premašuje ograničenje od 500.000 karaktera. Skratite tekst i pokušajte ponovo.",
+    "domainTableHeading": "Pregled domena",
+    "colDomain": "Domen",
+    "colTotalLinks": "Ukupno linkova",
+    "colUniqueUrls": "Jedinstveni URL-ovi"
+  }
+}

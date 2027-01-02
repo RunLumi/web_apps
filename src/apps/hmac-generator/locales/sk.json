@@ -1,0 +1,59 @@
+{
+  "name": "Generátor a overovač HMAC",
+  "title": "Generátor a overovač podpisu HMAC (SHA-256, SHA-512)",
+  "summary": "Vytvárajte a overujte podpisy HMAC vo formáte Hex, Base64 alebo Base64URL lokálne v prehliadači cez Web Crypto.",
+  "description": "Generujte a overujte podpisy HMAC (SHA-256, SHA-512, SHA-384, starší SHA-1) pre webhooky a API. Kľúč ani správa sa nikam neposielajú ani neukladajú.",
+  "keywords": "hmac generátor hmac overenie sha256 sha512 podpis webhooku konštantný čas web crypto",
+  "steps": [
+    "Zadajte alebo vložte správu (do 1 000 000 bajtov UTF-8) a tajný kľúč (predvolene skrytý a nikdy neukladaný).",
+    "Vyberte hašovací algoritmus (SHA-256, SHA-512, SHA-384 alebo starší SHA-1) a výstupný formát (Hex, Base64 alebo Base64URL).",
+    "Skopírujte vypočítaný podpis HMAC alebo vložte očakávaný podpis na porovnanie v konštantnom čase."
+  ],
+  "example": "Štandardný testovací vektor \"The quick brown fox jumps over the lazy dog\" s kľúčom \"key\", algoritmom SHA-256 a formátom Hex vráti f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 hexadecimálnych znakov).",
+  "faqs": [
+    {
+      "q": "Čo je HMAC a ako sa používa na overovanie webhookov?",
+      "a": "HMAC (Hash-based Message Authentication Code) kombinuje kryptografickú hašovaciu funkciu ako SHA-256 so zdieľaným tajným kľúčom. API a poskytovatelia webhookov podpisujú požiadavky, aby príjemca mohol podpis prepočítať a potvrdiť pravosť aj integritu."
+    },
+    {
+      "q": "Ukladá alebo odosiela sa môj tajný kľúč či správa?",
+      "a": "Nie. Podpisy sa počítajú výhradne v pamäti pomocou natívneho Web Crypto API prehliadača (crypto.subtle). Kľúč ani správa sa nezapisujú do URL, localStorage ani cookies a neposielajú sa cez sieť."
+    },
+    {
+      "q": "Ktorý algoritmus a formát zvoliť a prečo je SHA-1 zastaraný?",
+      "a": "Pre moderné API a webhooky použite SHA-256 alebo SHA-512: Hex pre X-Hub-Signature-256, Slack a Stripe, Base64 pre webhooky Shopify a Base64URL pre JWT. SHA-1 zostal len pre staršie systémy a pri nových integráciách sa neodporúča."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vstup a nastavenia",
+    "clear": "Vymazať",
+    "loadExample": "Načítať príklad",
+    "messageLabel": "Správa / obsah",
+    "messagePlaceholder": "Vložte obsah webhooku, API reťazec alebo správu…",
+    "secretLabel": "Tajný kľúč",
+    "secretPlaceholder": "Zadajte svoj tajný HMAC kľúč…",
+    "showSecret": "Zobraziť",
+    "hideSecret": "Skryť",
+    "algorithmLabel": "Hašovací algoritmus",
+    "algoSha256": "SHA-256 (odporúčaný)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (starší / zastaraný)",
+    "sha1Warning": "SHA-1 je pre nové bezpečnostné integrácie zastaraný; ak neoverujete starší systém, uprednostnite SHA-256 alebo SHA-512.",
+    "formatLabel": "Formát výstupu",
+    "formatHex": "Hex (malé písmená)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (bez doplnenia)",
+    "verifyLabel": "Overiť proti podpisu (voliteľné)",
+    "verifyPlaceholder": "Vložte očakávaný podpis na porovnanie…",
+    "outputHeading": "HMAC podpis",
+    "verifyMatch": "Podpis sa zhoduje (overené v konštantnom čase)",
+    "verifyMismatch": "Podpis sa nezhoduje",
+    "errorEmptySecret": "Zadajte tajný kľúč na výpočet HMAC podpisu.",
+    "errorLimit": "Vstup prekračuje limit (max. 1 000 000 bajtov UTF-8 pre správu alebo 65 536 bajtov pre kľúč).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) nie je v tomto prehliadači dostupné.",
+    "bitsUnit": "bitov",
+    "charsUnit": "znakov",
+    "privacyNote": "Počíta sa v prehliadači cez Web Crypto API. Kľúč ani správa sa nikdy neposielajú po sieti, neukladajú ani nepridávajú do URL."
+  }
+}

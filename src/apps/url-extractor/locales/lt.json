@@ -1,0 +1,57 @@
+{
+  "name": "URL ir domenų ištraukiklis",
+  "title": "Ištraukite URL ir domenus iš teksto, HTML ar MD",
+  "summary": "Išrinkite HTTP, HTTPS, FTP ir www. nuorodas iš teksto, nuimkite skyrybos ženklus bei sekimo parametrus ir eksportuokite kaip tekstą, Markdown ar CSV.",
+  "description": "Įklijuokite tekstą, žurnalus, HTML ar Markdown, kad ištrauktumėte nuorodas ir domenus, pašalintumėte dublikatus bei UTM ir gautumėte CSV.",
+  "keywords": "ištraukti url iš teksto domenų ištraukiklis nuorodų analizė pašalinti utm url į csv markdown",
+  "steps": [
+    "Įklijuokite paprastą tekstą, serverio žurnalą, HTML kodą arba Markdown dokumentą (iki 500 000 simbolių).",
+    "Nustatykite dublikatų šalinimą, priešdėlio www. nuėmimą, UTM/sekimo parametrų šalinimą ir rūšiavimo tvarką.",
+    "Perjunkite URL, Domenų, Markdown ir CSV režimus, peržiūrėkite domenų lentelę ir nukopijuokite arba atsisiųskite rezultatą."
+  ],
+  "example": "Integruotame 4 eilučių pavyzdyje yra 5 URL (įskaitant www.example.com, dublikatą skliaustuose, skyrybą gale, subalansuotą Vikipedijos URL ir UTM parametrus). Numatytasis filtras ištraukia 4 unikalius URL iš 3 domenų (developer.mozilla.org, en.wikipedia.org, www.example.com). Pašalinus UTM, dvi MDN nuorodos susilieja į 3 unikalius URL.",
+  "faqs": [
+    {
+      "q": "Kaip įrankis apdoroja skyrybos ženklus gale ir Vikipedijos skliaustus?",
+      "a": "Taškai, kableliai, kabliataškiai, dvitaškiai, šauktukai, klaustukai ir kabutės URL pabaigoje pašalinami automatiškai. Uždarymo skliaustai nuimami tik tada, jei neturi poros, todėl https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) lieka nepažeistas. Nuoroda taip pat baigiasi ties viso pločio ženklais 。 、 ir 」."
+    },
+    {
+      "q": "Kokie UTM ir sekimo parametrai pašalinami valymo metu?",
+      "a": "Šalinami visi parametrai, prasidedantys utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content), ir įprasti reklamos ID: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid bei igshid. Naudingi parametrai kaip plan=pro ar page=2 paliekami."
+    },
+    {
+      "q": "Ar mano žurnalai ir nuorodos įkeliami į serverį arba tampa spaudžiami?",
+      "a": "Ne. Tekstas apdorojamas jūsų naršyklėje, o įvestis ir išvestis nesiunčiamos, nesaugomos ir nepridedamos prie puslapio adreso. Ištraukti URL visada rodomi kaip paprastas tekstas, niekada kaip aktyvios nuorodos."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Įvesties tekstas",
+    "clear": "Išvalyti",
+    "loadSample": "Įkelti pavyzdį",
+    "placeholder": "Įklijuokite tekstą, žurnalus, Markdown arba HTML su URL…",
+    "sortLabel": "Rūšiavimo tvarka",
+    "sortOriginal": "Pradinė tvarka",
+    "sortAlpha": "Pagal abėcėlę (A → Ž)",
+    "sortDomain": "Grupuoti pagal domeną (A → Ž)",
+    "dedupe": "Pašalinti pasikartojančius URL",
+    "stripWww": "Pašalinti www. priešdėlį",
+    "stripTracking": "Pašalinti UTM / sekimo parametrus",
+    "safetyNote": "Ištraukti URL rodomi tik kaip paprastas tekstas (negalima spausti). Įvestis nesiunčiama, nesaugoma ir nepridedama prie adreso.",
+    "outputHeading": "Ištrauktas rezultatas",
+    "outputModeLabel": "Išvesties formatas",
+    "modeUrls": "URL sąrašas",
+    "modeDomains": "Domenai",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "iš viso rasta",
+    "statUniqueUrls": "unikalūs URL",
+    "statUniqueDomains": "unikalūs domenai",
+    "emptyPrompt": "Įklijuokite tekstą su URL arba įkelkite pavyzdį nuorodoms ir domenams ištraukti.",
+    "noUrlsFound": "Įvesties tekste nerasta tinkamų HTTP, HTTPS, FTP arba www. nuorodų.",
+    "errorLimit": "Įvestis viršija 500 000 simbolių ribą. Sutrumpinkite tekstą ir bandykite dar kartą.",
+    "domainTableHeading": "Domenų suvestinė",
+    "colDomain": "Domenas",
+    "colTotalLinks": "Iš viso nuorodų",
+    "colUniqueUrls": "Unikalūs URL"
+  }
+}

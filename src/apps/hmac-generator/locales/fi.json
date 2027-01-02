@@ -1,0 +1,59 @@
+{
+  "name": "HMAC-allekirjoitusgeneraattori",
+  "title": "HMAC-allekirjoitustyökalu ja tarkistin (SHA-256, SHA-512)",
+  "summary": "Luo ja tarkista HMAC-allekirjoituksia Hex-, Base64- tai Base64URL-muodossa paikallisesti selaimessa Web Crypton avulla.",
+  "description": "Luo ja tarkista HMAC-allekirjoitukset (SHA-256, SHA-512, SHA-384, vanha SHA-1) webhookeille ja API:lle. Avainta tai viestiä ei lähetetä tai tallenneta.",
+  "keywords": "hmac generaattori hmac tarkistin sha256 sha512 webhook allekirjoitus web crypto",
+  "steps": [
+    "Kirjoita tai liitä viesti (enintään 1 000 000 UTF-8-tavua) ja salainen avain (piilotettu oletuksena eikä koskaan tallenneta).",
+    "Valitse tiivistealgoritmi (SHA-256, SHA-512, SHA-384 tai vanha SHA-1) ja tulostemuoto (Hex, Base64 tai Base64URL).",
+    "Kopioi laskettu HMAC-allekirjoitus tai liitä odotettu allekirjoitus vakioaikaista vertailua varten."
+  ],
+  "example": "Testivektori \"The quick brown fox jumps over the lazy dog\", salainen avain \"key\", algoritmi SHA-256 ja muoto Hex tuottavat arvon f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 heksadesimaalimerkkiä).",
+  "faqs": [
+    {
+      "q": "Mikä on HMAC ja miten sitä käytetään webhookien tarkistukseen?",
+      "a": "HMAC (Hash-based Message Authentication Code) yhdistää kryptografisen tiivistefunktion kuten SHA-256:n ja jaetun salaisen avaimen. API:t ja webhook-palvelut allekirjoittavat pyynnöt, jotta vastaanottaja voi laskea allekirjoituksen uudelleen ja varmistaa aitouden ja eheyden."
+    },
+    {
+      "q": "Lähetetäänkö tai tallennetaanko avaimeni ja viestini jonnekin?",
+      "a": "Ei. Allekirjoitukset lasketaan pelkästään muistissa selaimen Web Crypto API:n (crypto.subtle) avulla. Avainta tai viestiä ei koskaan kirjoiteta osoitteeseen, localStorageen tai evästeisiin eikä lähetetä verkon yli."
+    },
+    {
+      "q": "Mitä algoritmia ja muotoa kannattaa käyttää, ja miksi SHA-1 on vanhentunut?",
+      "a": "Käytä nykyaikaisiin API:ihin ja webhookeihin SHA-256:ta tai SHA-512:ta: Hex X-Hub-Signature-256-, Slack- ja Stripe-allekirjoituksille, Base64 Shopify-webhookeille ja Base64URL JWT:lle. SHA-1 on mukana vain vanhojen järjestelmien tarkistamiseen."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Syöte ja asetukset",
+    "clear": "Tyhjennä",
+    "loadExample": "Lataa esimerkki",
+    "messageLabel": "Viesti / sisältö",
+    "messagePlaceholder": "Liitä webhook-sisältö, API-merkkijono tai viesti…",
+    "secretLabel": "Salainen avain",
+    "secretPlaceholder": "Anna salainen HMAC-avaimesi…",
+    "showSecret": "Näytä",
+    "hideSecret": "Piilota",
+    "algorithmLabel": "Tiivistealgoritmi",
+    "algoSha256": "SHA-256 (suositeltu)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (vanha / poistumassa)",
+    "sha1Warning": "SHA-1 on vanhentunut uusiin tietoturvaintegraatioihin; suosi SHA-256:ta tai SHA-512:ta, ellei kyseessä ole vanha järjestelmä.",
+    "formatLabel": "Tulostemuoto",
+    "formatHex": "Hex (pienet kirjaimet)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (ilman täytettä)",
+    "verifyLabel": "Tarkista allekirjoitusta vasten (valinnainen)",
+    "verifyPlaceholder": "Liitä odotettu allekirjoitus vertailua varten…",
+    "outputHeading": "HMAC-allekirjoitus",
+    "verifyMatch": "Allekirjoitus täsmää (vakioaikainen tarkistus)",
+    "verifyMismatch": "Allekirjoitus ei täsmää",
+    "errorEmptySecret": "Anna salainen avain HMAC-allekirjoituksen laskemiseksi.",
+    "errorLimit": "Syöte ylittää rajan (enintään 1 000 000 UTF-8-tavua viestille tai 65 536 tavua avaimelle).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) ei ole käytettävissä tässä selainympäristössä.",
+    "bitsUnit": "bittiä",
+    "charsUnit": "merkkiä",
+    "privacyNote": "Lasketaan selaimessa Web Crypto API:lla. Avainta ja viestiä ei lähetetä verkon yli, tallenneta tai lisätä osoitteeseen."
+  }
+}
