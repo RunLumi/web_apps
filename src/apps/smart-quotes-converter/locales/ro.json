@@ -1,0 +1,56 @@
+{
+  "name": "Convertor de ghilimele",
+  "title": "Convertește ghilimele tipografice în ASCII drepte",
+  "summary": "Îndreaptă ghilimelele curbe, liniile de pauză, punctele de suspensie și spațiile indivizibile, sau transformă ghilimelele ASCII în stil englez, francez ori german.",
+  "description": "Transformă ghilimelele tipografice (“ ” ‘ ’ „ « ») în drepte (\" ') sau în stil englez, francez ori german, cu numărarea exactă a înlocuirilor.",
+  "keywords": "convertor ghilimele ghilimele tipografice ghilimele drepte ascii apostrof linie de pauza",
+  "steps": [
+    "Lipește până la 500 KB de text în câmpul de intrare sau apasă Încarcă exemplul pentru a testa punctuația demonstrativă.",
+    "Alege Tipografice → Drepte pentru cod și date, sau Drepte → Tipografice și selectează stilul englez, francez ori german.",
+    "Activează sau dezactivează opțiunile pentru linii, puncte de suspensie și spații, verifică numărul de înlocuiri și copiază sau descarcă fișierul .txt."
+  ],
+  "example": "Conversia textului “Hello, world!” — it’s a ‘test’… (cu spațiu indivizibil între “Hello,” și “world!”) în modul Tipografice → Drepte cu toate opțiunile active produce \"Hello, world!\" -- it's a 'test'... cu 8 înlocuiri în total: 2 ghilimele duble, 3 ghilimele simple, 1 linie de pauză, 1 semn de suspensie și 1 spațiu.",
+  "faqs": [
+    {
+      "q": "De ce strică ghilimelele tipografice codul, JSON și fișierele CSV?",
+      "a": "Limbajele de programare, analizatoarele JSON, interogările SQL și instrumentele CSV cer ghilimele drepte ASCII (\" și ') ca delimitatori. Ghilimelele curbe copiate din editoare text sau e-mailuri sunt interpretate drept caractere Unicode neașteptate și produc erori de sintaxă."
+    },
+    {
+      "q": "Cum gestionează modul Drepte → Tipografice abrevieri precum ’90s?",
+      "a": "Apostrofurile din interiorul cuvintelor (don't, it's, O'Brien) și eliziunile englezești uzuale de la început ('90s, '00s, 'tis, 'em, 'n') devin apostrof tipografic de închidere (’) în loc de ghilimea simplă de deschidere (‘). Semnele după spațiu, început de rând sau paranteză deschisă devin semne de deschidere."
+    },
+    {
+      "q": "Ce stiluri regionale sunt acceptate în modul Drepte → Tipografice?",
+      "a": "Stilul englez folosește “ ” și ‘ ’, cel francez ghilimele unghiulare cu spații indivizibile («\u00A0…\u00A0» și ‹\u00A0…\u00A0›), iar cel german ghilimele jos-sus („…“ și ‚…‘). În toate cele trei stiluri, apostroful interior rămâne (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Text sursă",
+    "clear": "Golește",
+    "loadExample": "Încarcă exemplul",
+    "placeholder": "Lipește aici text cu ghilimele tipografice sau drepte…",
+    "modeLabel": "Direcția conversiei",
+    "modeStraighten": "Tipografice → Drepte",
+    "modeSmarten": "Drepte → Tipografice",
+    "styleLabel": "Stil tipografic de ghilimele",
+    "styleEnglish": "Englez (“ ” / ‘ ’)",
+    "styleFrench": "Francez («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "German („…“ / ‚…‘)",
+    "convertDashesStraighten": "Convertește liniile (– → -, — → --)",
+    "convertDashesSmarten": "Convertește cratimele (-- / --- → —)",
+    "convertEllipsisStraighten": "Convertește suspensia (… → ...)",
+    "convertEllipsisSmarten": "Convertește suspensia (... → …)",
+    "convertSpaces": "Normalizează spațiile indivizibile și subțiri",
+    "outputHeading": "Text convertit",
+    "totalLabel": "Total înlocuiri",
+    "categoryHeading": "Categorie",
+    "countHeading": "Înlocuite",
+    "countDoubleQuotes": "Ghilimele duble",
+    "countSingleQuotes": "Ghilimele simple / apostrofuri",
+    "countDashes": "Linii de pauză",
+    "countEllipses": "Puncte de suspensie",
+    "countSpaces": "Spații speciale",
+    "emptyPrompt": "Lipește text pentru a converti ghilimelele și a vedea numărul de înlocuiri.",
+    "errorLimit": "Datele depășesc limita de 500 KB. Scurtează textul și încearcă din nou."
+  }
+}

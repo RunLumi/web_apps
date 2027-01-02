@@ -1,0 +1,56 @@
+{
+  "name": "Pengubah Tanda Kutip",
+  "title": "Ubah tanda kutip melengkung ke tanda kutip ASCII lurus",
+  "summary": "Luruskan tanda kutip melengkung, tanda pisah, elipsis, dan spasi tak terputus — atau ubah kutip ASCII ke gaya Inggris, Prancis, atau Jerman.",
+  "description": "Ubah tanda kutip pintar (“ ” ‘ ’ „ « ») menjadi lurus (\" '), atau terapkan gaya Inggris, Prancis, dan Jerman lengkap dengan jumlah penggantian.",
+  "keywords": "ubah tanda kutip konverter kutip melengkung kutip lurus ascii apostrof elipsis",
+  "steps": [
+    "Tempel teks hingga 500 KB ke kotak input, atau klik Muat contoh untuk mencoba tanda baca sampel.",
+    "Pilih Pintar → Lurus untuk kode dan data, atau Lurus → Pintar lalu tentukan gaya Inggris, Prancis, atau Jerman.",
+    "Atur opsi tanda pisah, elipsis, dan spasi, periksa jumlah penggantian, lalu salin atau unduh berkas .txt."
+  ],
+  "example": "Mengubah “Hello, world!” — it’s a ‘test’… (dengan spasi tak terputus antara “Hello,” dan “world!”) pada mode Pintar → Lurus dengan semua opsi aktif menghasilkan \"Hello, world!\" -- it's a 'test'... dengan total 8 penggantian: 2 kutip ganda, 3 kutip tunggal, 1 tanda pisah, 1 elipsis, dan 1 spasi.",
+  "faqs": [
+    {
+      "q": "Mengapa tanda kutip melengkung merusak kode, JSON, dan berkas CSV?",
+      "a": "Bahasa pemrograman, parser JSON, kueri SQL, dan alat CSV mewajibkan tanda kutip ASCII lurus (\" dan ') sebagai pembatas sintaksis. Tanda kutip melengkung dari pengolah kata atau email dianggap karakter Unicode tak terduga sehingga memicu galat."
+    },
+    {
+      "q": "Bagaimana mode Lurus → Pintar menangani singkatan seperti ’90s?",
+      "a": "Apostrof di tengah kata (don't, it's, O'Brien) dan elisi bahasa Inggris di awal kata ('90s, '00s, 'tis, 'em, 'n') diubah menjadi apostrof penutup (’), bukan kutip pembuka (‘). Tanda setelah spasi, awal baris, atau kurung buka menjadi kutip pembuka."
+    },
+    {
+      "q": "Gaya tanda kutip mana saja yang didukung pada mode Lurus → Pintar?",
+      "a": "Gaya Inggris memakai “ ” dan ‘ ’, gaya Prancis memakai guillemet dengan spasi tak terputus («\u00A0…\u00A0» dan ‹\u00A0…\u00A0›), dan gaya Jerman memakai kutip bawah-atas („…“ dan ‚…‘). Apostrof di tengah kata tetap (’) pada ketiga gaya."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Teks sumber",
+    "clear": "Bersihkan",
+    "loadExample": "Muat contoh",
+    "placeholder": "Tempel teks dengan tanda kutip melengkung atau lurus di sini…",
+    "modeLabel": "Arah konversi",
+    "modeStraighten": "Pintar → Lurus",
+    "modeSmarten": "Lurus → Pintar",
+    "styleLabel": "Gaya tipografi tanda kutip",
+    "styleEnglish": "Inggris (“ ” / ‘ ’)",
+    "styleFrench": "Prancis («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Jerman („…“ / ‚…‘)",
+    "convertDashesStraighten": "Ubah tanda pisah (– → -, — → --)",
+    "convertDashesSmarten": "Ubah tanda hubung (-- / --- → —)",
+    "convertEllipsisStraighten": "Ubah elipsis (… → ...)",
+    "convertEllipsisSmarten": "Ubah elipsis (... → …)",
+    "convertSpaces": "Normalisasi spasi tak terputus dan tipis",
+    "outputHeading": "Teks hasil",
+    "totalLabel": "Total penggantian",
+    "categoryHeading": "Kategori",
+    "countHeading": "Diganti",
+    "countDoubleQuotes": "Tanda kutip ganda",
+    "countSingleQuotes": "Kutip tunggal / apostrof",
+    "countDashes": "Tanda pisah",
+    "countEllipses": "Elipsis",
+    "countSpaces": "Spasi khusus",
+    "emptyPrompt": "Tempel teks untuk mengubah tanda kutip dan melihat jumlah penggantian.",
+    "errorLimit": "Input melebihi batas 500 KB. Pendekkan teks lalu coba lagi."
+  }
+}

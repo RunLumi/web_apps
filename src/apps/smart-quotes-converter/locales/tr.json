@@ -1,0 +1,56 @@
+{
+  "name": "Tırnak İşareti Dönüştürücü",
+  "title": "Akıllı kıvrımlı tırnakları düz ASCII tırnağa çevirin",
+  "summary": "Kıvrımlı tırnakları, tireleri, üç noktayı ve bölünemez boşlukları düzleştirin veya ASCII tırnakları İngilizce, Fransızca ya da Almanca stile çevirin.",
+  "description": "Akıllı tırnakları (“ ” ‘ ’ „ « ») düz ASCII tırnağa (\" ') çevirin ya da İngilizce, Fransızca veya Almanca stile dönüştürüp değişim sayısını görün.",
+  "keywords": "tırnak işareti dönüştürücü kıvrımlı tırnak düz tırnak ascii kesme işareti üç nokta",
+  "steps": [
+    "Giriş kutusuna en fazla 500 KB metin yapıştırın veya örnek noktalama ile denemek için Örnek yükle düğmesine tıklayın.",
+    "Kod ve veri temizliği için Akıllı → Düz seçeneğini, ya da Düz → Akıllı seçip İngilizce, Fransızca veya Almanca tırnak stilini belirleyin.",
+    "Tire, üç nokta ve boşluk seçeneklerini değiştirin, toplam değişim sayılarını inceleyin ve .txt dosyasını kopyalayın veya indirin."
+  ],
+  "example": "“Hello, world!” — it’s a ‘test’… metnini (“Hello,” ve “world!” arasında bölünemez boşlukla) Akıllı → Düz modunda tüm seçenekler açıkken dönüştürmek \"Hello, world!\" -- it's a 'test'... çıktısını verir; toplam 8 değişim: 2 çift tırnak, 3 tek tırnak, 1 tire, 1 üç nokta ve 1 boşluk.",
+  "faqs": [
+    {
+      "q": "Kıvrımlı tırnaklar kod, JSON ve CSV dosyalarını neden bozar?",
+      "a": "Programlama dilleri, JSON ayrıştırıcılar, SQL sorguları ve CSV araçları sözdizimi ayırıcısı olarak düz ASCII tırnakları (\" ve ') bekler. Kelime işlemcilerden veya e-postalardan kopyalanan kıvrımlı tırnaklar beklenmeyen Unicode karakteri sayılır ve hata üretir."
+    },
+    {
+      "q": "Düz → Akıllı modu ’90s gibi kısaltmaları nasıl işler?",
+      "a": "Sözcük içindeki kesme işaretleri (don't, it's, O'Brien) ve baştaki yaygın İngilizce düşmeler ('90s, '00s, 'tis, 'em, 'n') açılış tırnağı (‘) yerine kapanış tipografik kesme işareti (’) olur. Boşluk, satır başı veya açılış parantezinden sonrakiler açılış tırnağına döner."
+    },
+    {
+      "q": "Düz → Akıllı modunda hangi tırnak stilleri desteklenir?",
+      "a": "İngilizce stil “ ” ve ‘ ’, Fransızca stil bölünemez boşluklu açılı tırnak («\u00A0…\u00A0» ve ‹\u00A0…\u00A0›), Almanca stil ise alt-üst tırnak („…“ ve ‚…‘) kullanır. Her üç stilde de sözcük içi kesme işareti (’) olarak kalır."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Kaynak metin",
+    "clear": "Temizle",
+    "loadExample": "Örnek yükle",
+    "placeholder": "Kıvrımlı veya düz tırnak içeren metni buraya yapıştırın…",
+    "modeLabel": "Dönüştürme yönü",
+    "modeStraighten": "Akıllı → Düz",
+    "modeSmarten": "Düz → Akıllı",
+    "styleLabel": "Tipografik tırnak stili",
+    "styleEnglish": "İngilizce (“ ” / ‘ ’)",
+    "styleFrench": "Fransızca («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Almanca („…“ / ‚…‘)",
+    "convertDashesStraighten": "Tireleri dönüştür (– → -, — → --)",
+    "convertDashesSmarten": "Kısa tireleri dönüştür (-- / --- → —)",
+    "convertEllipsisStraighten": "Üç noktayı dönüştür (… → ...)",
+    "convertEllipsisSmarten": "Üç noktayı dönüştür (... → …)",
+    "convertSpaces": "Bölünemez ve ince boşlukları düzelt",
+    "outputHeading": "Dönüştürülmüş metin",
+    "totalLabel": "Toplam değişim",
+    "categoryHeading": "Kategori",
+    "countHeading": "Değiştirilen",
+    "countDoubleQuotes": "Çift tırnaklar",
+    "countSingleQuotes": "Tek tırnak / kesme işaretleri",
+    "countDashes": "Tireler",
+    "countEllipses": "Üç nokta",
+    "countSpaces": "Özel boşluklar",
+    "emptyPrompt": "Tırnakları dönüştürmek ve değişim sayılarını görmek için metin yapıştırın.",
+    "errorLimit": "Girdi 500 KB sınırını aşıyor. Metni kısaltıp tekrar deneyin."
+  }
+}

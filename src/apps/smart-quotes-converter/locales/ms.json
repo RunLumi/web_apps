@@ -1,0 +1,56 @@
+{
+  "name": "Penukar Tanda Petik",
+  "title": "Tukar tanda petik lengkung kepada tanda petik ASCII lurus",
+  "summary": "Luruskan tanda petik lengkung, sengkang panjang, elipsis dan ruang tak terputus — atau tukar tanda petik ASCII kepada gaya Inggeris, Perancis atau Jerman.",
+  "description": "Tukar tanda petik pintar (“ ” ‘ ’ „ « ») kepada lurus (\" ') atau gunakan gaya Inggeris, Perancis atau Jerman beserta kiraan gantian.",
+  "keywords": "penukar tanda petik tanda petik pintar tanda petik lurus ascii koma atas elipsis",
+  "steps": [
+    "Tampal teks sehingga 500 KB ke dalam kotak input, atau klik Muat contoh untuk mencuba tanda baca sampel.",
+    "Pilih Pintar → Lurus bagi kod dan data, atau Lurus → Pintar kemudian tentukan gaya Inggeris, Perancis atau Jerman.",
+    "Ubah pilihan sengkang, elipsis dan ruang, semak kiraan gantian tepat, lalu salin atau muat turun fail .txt."
+  ],
+  "example": "Menukar “Hello, world!” — it’s a ‘test’… (dengan ruang tak terputus di antara “Hello,” dan “world!”) dalam mod Pintar → Lurus dengan semua pilihan diaktifkan menghasilkan \"Hello, world!\" -- it's a 'test'... dengan 8 gantian keseluruhan: 2 petikan berganda, 3 petikan tunggal, 1 sengkang panjang, 1 elipsis dan 1 ruang.",
+  "faqs": [
+    {
+      "q": "Mengapa tanda petik lengkung merosakkan kod, JSON dan fail CSV?",
+      "a": "Bahasa pengaturcaraan, penghurai JSON, pertanyaan SQL dan alat CSV memerlukan tanda petik ASCII lurus (\" dan ') sebagai pemisah sintaksis. Tanda petik lengkung daripada pemproses kata atau e-mel dianggap aksara Unicode tidak dijangka dan mencetuskan ralat."
+    },
+    {
+      "q": "Bagaimanakah mod Lurus → Pintar mengendalikan singkatan seperti ’90s?",
+      "a": "Koma atas di tengah perkataan (don't, it's, O'Brien) dan elisi bahasa Inggeris di awal perkataan ('90s, '00s, 'tis, 'em, 'n') bertukar kepada koma atas penutup (’), bukan petikan pembuka (‘). Tanda selepas ruang, awal baris atau kurungan pembuka menjadi petikan pembuka."
+    },
+    {
+      "q": "Apakah gaya tanda petik yang disokong dalam mod Lurus → Pintar?",
+      "a": "Gaya Inggeris menggunakan “ ” dan ‘ ’, gaya Perancis menggunakan guillemet dengan ruang tak terputus («\u00A0…\u00A0» dan ‹\u00A0…\u00A0›), dan gaya Jerman menggunakan tanda bawah-atas („…“ dan ‚…‘). Koma atas di tengah perkataan kekal sebagai (’) bagi ketiga-tiga gaya."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Teks sumber",
+    "clear": "Kosongkan",
+    "loadExample": "Muat contoh",
+    "placeholder": "Tampal teks dengan tanda petik lengkung atau lurus di sini…",
+    "modeLabel": "Arah penukaran",
+    "modeStraighten": "Pintar → Lurus",
+    "modeSmarten": "Lurus → Pintar",
+    "styleLabel": "Gaya tipografi tanda petik",
+    "styleEnglish": "Inggeris (“ ” / ‘ ’)",
+    "styleFrench": "Perancis («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Jerman („…“ / ‚…‘)",
+    "convertDashesStraighten": "Tukar sengkang panjang (– → -, — → --)",
+    "convertDashesSmarten": "Tukar tanda sempang (-- / --- → —)",
+    "convertEllipsisStraighten": "Tukar elipsis (… → ...)",
+    "convertEllipsisSmarten": "Tukar elipsis (... → …)",
+    "convertSpaces": "Selaraskan ruang tak terputus dan halus",
+    "outputHeading": "Teks ditukar",
+    "totalLabel": "Jumlah gantian",
+    "categoryHeading": "Kategori",
+    "countHeading": "Diganti",
+    "countDoubleQuotes": "Tanda petik berganda",
+    "countSingleQuotes": "Petikan tunggal / koma atas",
+    "countDashes": "Sengkang panjang",
+    "countEllipses": "Elipsis",
+    "countSpaces": "Ruang khas",
+    "emptyPrompt": "Tampal teks untuk menukar tanda petik dan menyemak kiraan gantian.",
+    "errorLimit": "Input melebihi had 500 KB. Pendekkan teks dan cuba semula."
+  }
+}
