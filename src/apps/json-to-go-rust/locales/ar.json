@@ -1,0 +1,56 @@
+{
+  "name": "تحويل JSON إلى بنيات Go وRust",
+  "title": "تحويل JSON إلى Go struct وRust Serde struct",
+  "summary": "ولّد بنيات Go أو Rust Serde سليمة من بيانات JSON مع تسمية ذكية للحقول واستنتاج القيم الفارغة (null).",
+  "description": "حوّل JSON إلى بنيات Go مع وسوم json أو Rust Serde مع Option<T> وVec<T>. يدعم اختصارات Go والقيم الفارغة والكلمات المحجوزة في Rust.",
+  "keywords": "تحويل json إلى go struct تحويل json إلى rust serde struct golang rust omitempty option",
+  "steps": [
+    "الصق حمولة JSON (حتى ‎500 KB‎) أو احتفظ بمثال مستخدم API المدمج.",
+    "بدّل بين تبويبَي ‎Go struct‎ و‎Rust Serde‎، وحدد اسم البنية الجذرية واضبط خيارات مثل ‎omitempty‎ أو التضمين الداخلي أو ‎any/interface{}‎ أو حقول ‎pub‎.",
+    "راجع إحصاءات البنيات المستنتجة، ثم انسخ الشفرة المولّدة أو نزّلها كملف ‎.go‎ أو ‎.rs‎."
+  ],
+  "example": "المدخل ‎{\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]}‎ مع الاسم الجذري ‎Account‎ ينتج في Go البنيتين ‎Account‎ (‎UserID int64, APIURL string, Type string, Posts []Post‎ مع وسوم ‎json omitempty‎) و‎Post‎ (‎ID int64, Summary *string‎). وفي وضع ‎Rust Serde‎ يولّد ‎pub struct Account‎ (‎user_id: i64, api_url: String, r#type: String, posts: Vec<Post>‎) و‎pub struct Post‎ (‎id: i64, summary: Option<String>‎).",
+  "faqs": [
+    {
+      "q": "كيف تُعالَج اختصارات Go والكلمات المحجوزة في Rust؟",
+      "a": "تحوّل أسماء حقول Go الاختصارات الشائعة مثل ‎ID, URL, API, HTTP, JSON, UUID‎ إلى أحرف كبيرة (‎api_url‎ تصبح ‎APIURL‎ و‎user_id‎ تصبح ‎UserID‎). أما حقول Rust فتستخدم ‎snake_case‎ وتضيف ‎#[serde(rename = \"...\")]‎ عند اختلاف مفتاح JSON، وتُهرّب كلمات مثل ‎type, match, ref‎ إلى ‎r#type, r#match, r#ref‎. وتحصل الأسماء المتعارضة مع ‎String, Vec, Option, Self, Serialize, Deserialize‎ على لاحقة رقمية."
+    },
+    {
+      "q": "كيف يتعامل المحوّل مع قيم null وعناصر المصفوفة غير المتطابقة؟",
+      "a": "عند فحص مصفوفة كائنات تُدمج جميع المفاتيح في بنية واحدة. تتحول الحقول التي تحمل ‎null‎ أو تغيب عن أي عنصر إلى مؤشرات (‎*T‎) في Go (وتبقى الشرائح و‎any / interface{}‎ كما هي) أو إلى ‎Option<T>‎ في Rust. تُوسَّع الأعداد الصحيحة والعشرية المختلطة إلى ‎float64 / f64‎، وتعود المصفوفات الفارغة أو غير المتوافقة إلى ‎any / interface{}‎ أو ‎serde_json::Value‎."
+    },
+    {
+      "q": "هل ترفع هذه الأداة بيانات JSON إلى أي خادم؟",
+      "a": "لا. تجري عملية التحليل واستنتاج الأنواع وتوليد الشفرة داخل متصفحك. ولا يُرسَل نص JSON الذي تدخله أو يُحفظ أو يُضاف إلى عنوان الصفحة."
+    }
+  ],
+  "ui": {
+    "inputHeading": "مدخل JSON",
+    "inputPlaceholder": "الصق كائن JSON أو مصفوفة هنا…",
+    "formatJson": "تنسيق JSON",
+    "loadSample": "تحميل مثال",
+    "clear": "مسح",
+    "rootNameLabel": "اسم البنية الجذرية",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "اسم البنية الجذرية",
+    "jsonInputAria": "مدخل JSON",
+    "targetLabel": "صيغة الخرج",
+    "targetGo": "بنية Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "الخيارات",
+    "omitEmptyToggle": "إضافة omitempty إلى وسوم json ‏(Go)",
+    "inlineToggle": "تضمين البنيات المتداخلة داخليًا ‏(Go)",
+    "useAnyToggle": "استخدام any بدلًا من interface{} ‏(Go)",
+    "pubFieldsToggle": "إضافة ظهور pub للبنيات والحقول ‏(Rust)",
+    "outputHeading": "الشفرة المولّدة",
+    "emptyPrompt": "الصق JSON أو انقر على تحميل مثال لتوليد البنيات.",
+    "statStructs": "البنيات",
+    "statFields": "الحقول",
+    "statNullable": "تقبل null",
+    "statOptional": "اختيارية",
+    "errorTooLarge": "يتجاوز JSON حد ‎500 KB‎. قلّص البيانات وحاول مجددًا.",
+    "errorMaxDepth": "يتجاوز تداخل JSON الحد الأقصى البالغ 32 مستوى.",
+    "errorInvalidJson": "صياغة JSON غير صالحة.",
+    "errorLineColumn": "السطر {line}، العمود {col}"
+  }
+}

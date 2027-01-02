@@ -1,0 +1,56 @@
+{
+  "name": "JSON la structuri Go și Rust",
+  "title": "Convertește JSON în Go struct și Rust Serde struct",
+  "summary": "Generează structuri idiomatice Go sau Rust Serde din JSON cu denumire inteligentă a câmpurilor și detectarea valorilor null.",
+  "description": "Transformă JSON în structuri Go cu tag-uri json sau Rust Serde cu Option<T> și Vec<T>. Gestionează acronime Go, null și cuvinte cheie Rust.",
+  "keywords": "json in go struct convertor json in rust serde struct golang rust generare cod omitempty option",
+  "steps": [
+    "Lipește o încărcătură JSON (până la 500 KB) sau păstrează exemplul integrat de utilizator API.",
+    "Comută între filele Go struct și Rust Serde, setează numele structurii rădăcină și ajustează opțiuni precum omitempty, imbricare inline, any/interface{} sau câmpuri pub.",
+    "Verifică statisticile structurilor deduse, copiază codul sau descarcă-l ca fișier .go ori .rs."
+  ],
+  "example": "Intrarea {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} cu numele rădăcină Account generează în Go structurile Account (UserID int64, APIURL string, Type string, Posts []Post cu tag-uri json omitempty) și Post (ID int64, Summary *string). În modul Rust Serde produce pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) și pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Cum sunt tratate acronimele Go și cuvintele cheie din Rust?",
+      "a": "Numele de câmp Go scriu cu majuscule acronime uzuale precum ID, URL, API, HTTP, JSON și UUID (api_url devine APIURL, iar user_id devine UserID). Câmpurile Rust folosesc snake_case, adaugă #[serde(rename = \"...\")] când cheia JSON diferă și protejează cuvintele cheie type, match și ref ca r#type, r#match și r#ref. Numele care intră în conflict cu String, Vec, Option, Self, Serialize sau Deserialize primesc un sufix numeric."
+    },
+    {
+      "q": "Cum tratează convertorul valorile null și elementele inegale din matrice?",
+      "a": "La scanarea unei matrice de obiecte, toate cheile sunt reunite într-o singură structură. Câmpurile null sau absente dintr-un element devin pointeri (*T) în Go (slice-urile și any / interface{} rămân neschimbate) sau Option<T> în Rust. Întregii și zecimalele amestecate se lărgesc la float64 / f64, iar matricele goale sau incompatibile folosesc any / interface{} ori serde_json::Value."
+    },
+    {
+      "q": "Încarcă acest instrument datele mele JSON pe un server?",
+      "a": "Nu. Analiza, inferența tipurilor și generarea codului rulează în browserul tău. Datele JSON introduse nu sunt trimise, salvate sau adăugate în adresa paginii."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Intrare JSON",
+    "inputPlaceholder": "Lipește aici un obiect sau o matrice JSON…",
+    "formatJson": "Formatează JSON",
+    "loadSample": "Încarcă exemplu",
+    "clear": "Golește",
+    "rootNameLabel": "Numele structurii rădăcină",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Numele structurii rădăcină",
+    "jsonInputAria": "Intrare JSON",
+    "targetLabel": "Format de ieșire",
+    "targetGo": "Structură Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Opțiuni",
+    "omitEmptyToggle": "Adaugă omitempty la tag-urile json (Go)",
+    "inlineToggle": "Integrează structurile imbricate inline (Go)",
+    "useAnyToggle": "Folosește any în loc de interface{} (Go)",
+    "pubFieldsToggle": "Adaugă vizibilitate pub la structuri și câmpuri (Rust)",
+    "outputHeading": "Cod generat",
+    "emptyPrompt": "Lipește JSON sau apasă Încarcă exemplu pentru a genera structuri.",
+    "statStructs": "Structuri",
+    "statFields": "Câmpuri",
+    "statNullable": "Admit null",
+    "statOptional": "Opționale",
+    "errorTooLarge": "JSON depășește limita de 500 KB. Scurtează datele și încearcă din nou.",
+    "errorMaxDepth": "Imbricarea JSON depășește adâncimea maximă de 32 de niveluri.",
+    "errorInvalidJson": "Sintaxă JSON invalidă.",
+    "errorLineColumn": "Linia {line}, coloana {col}"
+  }
+}

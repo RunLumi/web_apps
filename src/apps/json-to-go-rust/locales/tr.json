@@ -1,0 +1,56 @@
+{
+  "name": "JSON → Go ve Rust Struct",
+  "title": "JSON'dan Go Struct ve Rust Serde Struct Dönüştürücü",
+  "summary": "JSON verilerinden akıllı alan adlandırma ve null çıkarımıyla deyimsel Go veya Rust Serde struct kodları oluşturun.",
+  "description": "JSON'ı json etiketli Go struct veya Option<T> ve Vec<T> içeren Rust Serde struct'a çevirin. Go kısaltmalarını, null ve Rust anahtar sözcüklerini destekler.",
+  "keywords": "json to go struct dönüştürücü json to rust serde struct golang rust kod üretici omitempty option",
+  "steps": [
+    "Bir JSON verisi yapıştırın (en fazla 500 KB) veya yerleşik API kullanıcı örneğini açık bırakın.",
+    "Go struct ve Rust Serde sekmeleri arasında geçin, kök struct adını belirleyin ve omitempty, satır içi yuvalama, any/interface{} ya da pub seçeneklerini ayarlayın.",
+    "Oluşturulan struct istatistiklerini inceleyin, kodu kopyalayın veya .go ya da .rs dosyası olarak indirin."
+  ],
+  "example": "Account kök adıyla {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} girdisi Go'da Account (UserID int64, APIURL string, Type string, Posts []Post ve json omitempty etiketleri) ile Post (ID int64, Summary *string) struct'larını üretir. Rust Serde modunda pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) ve pub struct Post (id: i64, summary: Option<String>) çıkar.",
+  "faqs": [
+    {
+      "q": "Go kısaltmaları ve Rust anahtar sözcükleri nasıl işlenir?",
+      "a": "Go alan adları ID, URL, API, HTTP, JSON ve UUID gibi standart kısaltmaları büyük harfle yazar (api_url → APIURL, user_id → UserID). Rust alanları snake_case kullanır, JSON anahtarı farklı olduğunda #[serde(rename = \"...\")] ekler ve type, match, ref gibi anahtar sözcükleri r#type, r#match, r#ref biçiminde kaçırır. String, Vec, Option, Self, Serialize veya Deserialize ile çakışan adlar sayısal sonek alır."
+    },
+    {
+      "q": "Dönüştürücü null değerleri ve uyumsuz dizi öğelerini nasıl yönetir?",
+      "a": "Nesne dizisi taranırken tüm anahtarlar tek bir struct içinde birleştirilir. Herhangi bir öğede null olan veya eksik kalan alanlar Go'da işaretçiye (*T; slice ve any / interface{} değişmez), Rust'ta Option<T> türüne döner. Karışık tam ve ondalık sayılar float64 / f64 olur; boş veya uyumsuz diziler any / interface{} ya da serde_json::Value kullanır."
+    },
+    {
+      "q": "Bu araç JSON verimi bir sunucuya yükler mi?",
+      "a": "Hayır. Ayrıştırma, tür çıkarımı ve kod üretimi tarayıcınızda çalışır. Girdiğiniz JSON hiçbir zaman gönderilmez, kaydedilmez veya sayfa adresine eklenmez."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON girdisi",
+    "inputPlaceholder": "Buraya bir JSON nesnesi veya dizisi yapıştırın…",
+    "formatJson": "JSON biçimlendir",
+    "loadSample": "Örnek yükle",
+    "clear": "Temizle",
+    "rootNameLabel": "Kök struct adı",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Kök struct adı",
+    "jsonInputAria": "JSON girdisi",
+    "targetLabel": "Çıktı hedefi",
+    "targetGo": "Go yapısı",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Seçenekler",
+    "omitEmptyToggle": "json etiketlerine omitempty ekle (Go)",
+    "inlineToggle": "İç içe yapıları satır içi yerleştir (Go)",
+    "useAnyToggle": "interface{} yerine any kullan (Go)",
+    "pubFieldsToggle": "Yapılara ve alanlara pub görünürlüğü ekle (Rust)",
+    "outputHeading": "Üretilen kod",
+    "emptyPrompt": "Yapı oluşturmak için JSON yapıştırın veya Örnek yükle düğmesine tıklayın.",
+    "statStructs": "Yapılar",
+    "statFields": "Alanlar",
+    "statNullable": "Null olabilir",
+    "statOptional": "İsteğe bağlı",
+    "errorTooLarge": "JSON 500 KB sınırını aşıyor. Veriyi kısaltıp tekrar deneyin.",
+    "errorMaxDepth": "JSON iç içe derinliği en fazla 32 düzeyi aşıyor.",
+    "errorInvalidJson": "Geçersiz JSON sözdizimi.",
+    "errorLineColumn": "Satır {line}, sütun {col}"
+  }
+}

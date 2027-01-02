@@ -1,0 +1,56 @@
+{
+  "name": "JSON سے Go اور Rust ڈھانچے",
+  "title": "JSON کو Go Struct اور Rust Serde میں تبدیل کریں",
+  "summary": "ذہین فیلڈ ناموں اور null کی شناخت کے ساتھ JSON سے معیاری Go یا Rust Serde ڈھانچے تیار کریں۔",
+  "description": "JSON کو json ٹیگز والے Go struct یا Option<T> اور Vec<T> والے Rust Serde struct میں بدلیں۔ Go اختصارات، null اور Rust کلیدی الفاظ سنبھالتا ہے۔",
+  "keywords": "json to go struct کنورٹر json to rust serde struct golang rust omitempty option",
+  "steps": [
+    "ایک JSON ڈیٹا (زیادہ سے زیادہ ‎500 KB‎) پیسٹ کریں یا پہلے سے لوڈ شدہ API صارف کی مثال رکھیں۔",
+    "‎Go struct‎ اور ‎Rust Serde‎ ٹیبز کے درمیان سوئچ کریں، بنیادی struct کا نام لکھیں اور ‎omitempty‎، ان لائن نیسٹنگ، ‎any/interface{}‎ یا ‎pub‎ اختیارات منتخب کریں۔",
+    "تیار شدہ ڈھانچوں کے اعداد و شمار دیکھیں، کوڈ کاپی کریں یا ‎.go‎ یا ‎.rs‎ فائل کے طور پر ڈاؤن لوڈ کریں۔"
+  ],
+  "example": "بنیادی نام ‎Account‎ کے ساتھ ‎{\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]}‎ دینے پر Go میں ‎Account‎ (‎UserID int64, APIURL string, Type string, Posts []Post‎ مع ‎json omitempty‎ ٹیگز) اور ‎Post‎ (‎ID int64, Summary *string‎) بنتے ہیں۔ ‎Rust Serde‎ موڈ میں ‎pub struct Account‎ (‎user_id: i64, api_url: String, r#type: String, posts: Vec<Post>‎) اور ‎pub struct Post‎ (‎id: i64, summary: Option<String>‎) نکلتے ہیں۔",
+  "faqs": [
+    {
+      "q": "Go کے اختصارات اور Rust کے کلیدی الفاظ کیسے سنبھالے جاتے ہیں؟",
+      "a": "Go فیلڈ نام ‎ID, URL, API, HTTP, JSON, UUID‎ جیسے معیاری اختصارات کو بڑے حروف میں لکھتے ہیں (‎api_url‎ → ‎APIURL‎، ‎user_id‎ → ‎UserID‎)۔ Rust فیلڈ ‎snake_case‎ استعمال کرتے ہیں، مختلف JSON کلید پر ‎#[serde(rename = \"...\")]‎ لگاتے ہیں اور ‎type, match, ref‎ جیسے الفاظ کو ‎r#type, r#match, r#ref‎ بناتے ہیں۔ ‎String, Vec, Option, Self, Serialize, Deserialize‎ سے ٹکراؤ ہونے پر عددی لاحقہ لگتا ہے۔"
+    },
+    {
+      "q": "کنورٹر null اقدار اور غیر یکساں ارے آئٹمز کو کیسے سنبھالتا ہے؟",
+      "a": "آبجیکٹ ارے اسکین کرتے وقت تمام کلیدیں ایک ہی struct میں ضم کی جاتی ہیں۔ جو فیلڈ ‎null‎ ہوں یا کسی رکن میں غائب ہوں وہ Go میں پوائنٹر (‎*T‎؛ سلائس اور ‎any / interface{}‎ نہیں بدلتے) یا Rust میں ‎Option<T>‎ بن جاتے ہیں۔ ملے جلے صحیح اور اعشاریہ اعداد ‎float64 / f64‎ بنتے ہیں، جبکہ خالی یا ناموزوں ارے ‎any / interface{}‎ یا ‎serde_json::Value‎ استعمال کرتے ہیں۔"
+    },
+    {
+      "q": "کیا یہ ٹول میرا JSON کسی سرور پر اپ لوڈ کرتا ہے؟",
+      "a": "نہیں۔ تجزیہ، قسم کا تعین اور کوڈ کی تیاری آپ کے براؤزر میں چلتی ہے۔ آپ کا JSON کبھی بھیجا، محفوظ یا صفحے کے پتے میں شامل نہیں کیا جاتا۔"
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON ان پٹ",
+    "inputPlaceholder": "یہاں JSON آبجیکٹ یا ارے پیسٹ کریں…",
+    "formatJson": "JSON فارمیٹ کریں",
+    "loadSample": "مثال لوڈ کریں",
+    "clear": "صاف کریں",
+    "rootNameLabel": "بنیادی struct کا نام",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "بنیادی struct کا نام",
+    "jsonInputAria": "JSON ان پٹ",
+    "targetLabel": "آؤٹ پٹ ہدف",
+    "targetGo": "Go ڈھانچہ",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "اختیارات",
+    "omitEmptyToggle": "json ٹیگز میں omitempty شامل کریں ‏(Go)",
+    "inlineToggle": "اندرونی struct کو ان لائن رکھیں ‏(Go)",
+    "useAnyToggle": "interface{} کی جگہ any استعمال کریں ‏(Go)",
+    "pubFieldsToggle": "struct اور فیلڈز پر pub شامل کریں ‏(Rust)",
+    "outputHeading": "تیار شدہ کوڈ",
+    "emptyPrompt": "struct بنانے کے لیے JSON پیسٹ کریں یا مثال لوڈ کریں پر کلک کریں۔",
+    "statStructs": "ڈھانچے",
+    "statFields": "فیلڈز",
+    "statNullable": "null قابل",
+    "statOptional": "اختیاری",
+    "errorTooLarge": "JSON کی حد ‎500 KB‎ سے زیادہ ہے۔ ڈیٹا مختصر کر کے دوبارہ کوشش کریں۔",
+    "errorMaxDepth": "JSON کی گہرائی 32 سطحوں کی حد سے زیادہ ہے۔",
+    "errorInvalidJson": "غلط JSON نحو۔",
+    "errorLineColumn": "سطر {line}، کالم {col}"
+  }
+}

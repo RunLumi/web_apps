@@ -1,0 +1,56 @@
+{
+  "name": "แปลง JSON เป็น Go & Rust Struct",
+  "title": "แปลง JSON เป็น Go Struct และ Rust Serde Struct",
+  "summary": "สร้าง Go struct หรือ Rust Serde struct ที่อ่านง่ายจาก JSON พร้อมตั้งชื่อฟิลด์อัจฉริยะและตรวจจับค่า null",
+  "description": "แปลง JSON เป็น Go struct พร้อมแท็ก json หรือ Rust Serde struct ที่มี Option<T> และ Vec<T> รองรับตัวย่อ Go ค่า null และคีย์เวิร์ด Rust",
+  "keywords": "แปลง json เป็น go struct แปลง json เป็น rust serde struct golang rust omitempty option",
+  "steps": [
+    "วางข้อมูล JSON (สูงสุด 500 KB) หรือใช้ตัวอย่างผู้ใช้ API ที่โหลดไว้แล้ว",
+    "สลับแท็บระหว่าง Go struct และ Rust Serde ตั้งชื่อ struct หลัก และปรับตัวเลือกอย่าง omitempty, inline nesting, any/interface{} หรือฟิลด์ pub",
+    "ตรวจสอบสถิติของ struct ที่สร้างขึ้น คัดลอกโค้ด หรือดาวน์โหลดเป็นไฟล์ .go หรือ .rs"
+  ],
+  "example": "อินพุต {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} ด้วยชื่อหลัก Account จะสร้าง Go struct ได้แก่ Account (UserID int64, APIURL string, Type string, Posts []Post พร้อมแท็ก json omitempty) และ Post (ID int64, Summary *string) ส่วนโหมด Rust Serde จะได้ pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) และ pub struct Post (id: i64, summary: Option<String>)",
+  "faqs": [
+    {
+      "q": "เครื่องมือจัดการตัวย่อ Go และคีย์เวิร์ดของ Rust อย่างไร?",
+      "a": "ชื่อฟิลด์ Go จะทำตัวย่อมาตรฐานอย่าง ID, URL, API, HTTP, JSON และ UUID เป็นตัวพิมพ์ใหญ่ (api_url → APIURL, user_id → UserID) ส่วน Rust ใช้ snake_case พร้อมเพิ่ม #[serde(rename = \"...\")] เมื่อคีย์ JSON ต่างออกไป และหลีกเลี่ยงคีย์เวิร์ดอย่าง type, match, ref เป็น r#type, r#match, r#ref หากชื่อ struct ชนกับ String, Vec, Option, Self, Serialize หรือ Deserialize จะต่อท้ายด้วยตัวเลข"
+    },
+    {
+      "q": "เครื่องมือจัดการค่า null และอาร์เรย์ที่มีฟิลด์ไม่เท่ากันอย่างไร?",
+      "a": "เมื่อสแกนอาร์เรย์ของอ็อบเจ็กต์ คีย์ทั้งหมดจะถูกรวมเป็น struct เดียว ฟิลด์ที่เป็น null หรือหายไปในบางรายการจะกลายเป็นพอยน์เตอร์ (*T) ใน Go (slice และ any / interface{} คงเดิม) หรือ Option<T> ใน Rust ตัวเลขจำนวนเต็มและทศนิยมปนกันจะขยายเป็น float64 / f64 ส่วนอาร์เรย์ว่างหรือเข้ากันไม่ได้จะใช้ any / interface{} หรือ serde_json::Value"
+    },
+    {
+      "q": "เครื่องมือนี้ส่งข้อมูล JSON ของฉันขึ้นเซิร์ฟเวอร์หรือไม่?",
+      "a": "ไม่ การแยกวิเคราะห์ การอนุมานชนิดข้อมูล และการสร้างโค้ดทั้งหมดทำงานในเบราว์เซอร์ของคุณ ข้อมูล JSON ที่ป้อนไม่ถูกส่ง บันทึก หรือเพิ่มในที่อยู่หน้าเว็บ"
+    }
+  ],
+  "ui": {
+    "inputHeading": "ข้อมูลเข้า JSON",
+    "inputPlaceholder": "วาง JSON object หรือ array ที่นี่…",
+    "formatJson": "จัดรูปแบบ JSON",
+    "loadSample": "โหลดตัวอย่าง",
+    "clear": "ล้าง",
+    "rootNameLabel": "ชื่อ struct หลัก",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "ชื่อ struct หลัก",
+    "jsonInputAria": "ข้อมูลเข้า JSON",
+    "targetLabel": "ภาษาปลายทาง",
+    "targetGo": "โครงสร้าง Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "ตัวเลือก",
+    "omitEmptyToggle": "เพิ่ม omitempty ในแท็ก json (Go)",
+    "inlineToggle": "ฝัง struct ซ้อนแบบ inline (Go)",
+    "useAnyToggle": "ใช้ any แทน interface{} (Go)",
+    "pubFieldsToggle": "เพิ่มการมองเห็น pub ให้ struct และฟิลด์ (Rust)",
+    "outputHeading": "โค้ดที่สร้าง",
+    "emptyPrompt": "วาง JSON หรือคลิก โหลดตัวอย่าง เพื่อสร้าง struct",
+    "statStructs": "Struct ทั้งหมด",
+    "statFields": "ฟิลด์",
+    "statNullable": "เป็น null ได้",
+    "statOptional": "ไม่บังคับ",
+    "errorTooLarge": "JSON เกินขีดจำกัด 500 KB โปรดตัดทอนข้อมูลแล้วลองอีกครั้ง",
+    "errorMaxDepth": "ระดับการซ้อน JSON เกินขีดจำกัดสูงสุด 32 ระดับ",
+    "errorInvalidJson": "ไวยากรณ์ JSON ไม่ถูกต้อง",
+    "errorLineColumn": "บรรทัด {line}, คอลัมน์ {col}"
+  }
+}

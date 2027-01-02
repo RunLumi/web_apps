@@ -1,0 +1,56 @@
+{
+  "name": "JSON ke Struct Go & Rust",
+  "title": "Tukar JSON kepada Go Struct & Rust Serde Struct",
+  "summary": "Jana struct Go atau Rust Serde yang idiomatik daripada muatan JSON dengan penamaan medan pintar dan pengesanan nilai null.",
+  "description": "Tukar JSON kepada struct Go dengan tag json atau Rust Serde dengan Option<T> dan Vec<T>. Mengendalikan akronim Go, null dan kata kunci Rust.",
+  "keywords": "json ke go struct penukar json ke rust serde struct golang rust penjana kod omitempty option",
+  "steps": [
+    "Tampal muatan JSON (sehingga 500 KB) atau kekalkan contoh pengguna API terbina dalam.",
+    "Tukar antara tab Go struct dan Rust Serde, tetapkan nama struct akar, dan laraskan pilihan seperti omitempty, inline nesting, any/interface{} atau medan pub.",
+    "Semak statistik struct yang dijana, salin kod atau muat turun sebagai fail .go atau .rs."
+  ],
+  "example": "Input {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} dengan nama akar Account menjana struct Go Account (UserID int64, APIURL string, Type string, Posts []Post dengan tag json omitempty) dan Post (ID int64, Summary *string). Dalam mod Rust Serde, ia menghasilkan pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) dan pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Bagaimanakah akronim Go dan kata kunci Rust dikendalikan?",
+      "a": "Nama medan Go menghurufbesarkan akronim lazim seperti ID, URL, API, HTTP, JSON dan UUID (api_url menjadi APIURL dan user_id menjadi UserID). Medan Rust menggunakan snake_case, menambah #[serde(rename = \"...\")] apabila kunci JSON berbeza, dan menukar kata kunci seperti type, match dan ref kepada r#type, r#match dan r#ref. Nama struct Rust yang bertembung dengan String, Vec, Option, Self, Serialize atau Deserialize diberi akhiran angka."
+    },
+    {
+      "q": "Bagaimanakah penukar ini menangani nilai null dan item tatasusunan yang tidak sepadan?",
+      "a": "Semasa mengimbas tatasusunan objek, semua kunci digabung ke dalam satu struct. Medan bernilai null atau tiada dalam mana-mana elemen menjadi penunjuk (*T) dalam Go (slice dan any / interface{} kekal) atau Option<T> dalam Rust. Integer dan perpuluhan bercampur diperluas kepada float64 / f64, manakala tatasusunan kosong atau tidak serasi menggunakan any / interface{} atau serde_json::Value."
+    },
+    {
+      "q": "Adakah alat ini memuat naik muatan JSON saya ke pelayan?",
+      "a": "Tidak. Penghuraian, inferens jenis dan penjanaan kod berjalan dalam pelayar web anda. JSON yang dimasukkan tidak pernah dihantar, disimpan atau ditambah pada alamat halaman."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input JSON",
+    "inputPlaceholder": "Tampal objek atau tatasusunan JSON di sini…",
+    "formatJson": "Format JSON",
+    "loadSample": "Muat contoh",
+    "clear": "Kosongkan",
+    "rootNameLabel": "Nama struct akar",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Nama struct akar",
+    "jsonInputAria": "Input JSON",
+    "targetLabel": "Sasaran output",
+    "targetGo": "Struktur Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Pilihan",
+    "omitEmptyToggle": "Tambah omitempty pada tag json (Go)",
+    "inlineToggle": "Benamkan struct bersarang secara inline (Go)",
+    "useAnyToggle": "Guna any menggantikan interface{} (Go)",
+    "pubFieldsToggle": "Tambah keterlihatan pub pada struct & medan (Rust)",
+    "outputHeading": "Kod dijana",
+    "emptyPrompt": "Tampal JSON atau klik Muat contoh untuk menjana struct.",
+    "statStructs": "Struktur",
+    "statFields": "Medan",
+    "statNullable": "Boleh null",
+    "statOptional": "Pilihan",
+    "errorTooLarge": "JSON melebihi had 500 KB. Pendekkan muatan dan cuba semula.",
+    "errorMaxDepth": "Kedalaman sarang JSON melebihi had maksimum 32 aras.",
+    "errorInvalidJson": "Sintaks JSON tidak sah.",
+    "errorLineColumn": "Baris {line}, lajur {col}"
+  }
+}

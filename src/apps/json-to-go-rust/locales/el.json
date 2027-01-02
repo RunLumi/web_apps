@@ -1,0 +1,56 @@
+{
+  "name": "JSON σε Go & Rust Structs",
+  "title": "Μετατροπή JSON σε Go Struct & Rust Serde Struct",
+  "summary": "Δημιουργήστε ιδιωματικά Go structs ή Rust Serde structs από JSON με έξυπνη ονοματοδοσία πεδίων και ανίχνευση null τιμών.",
+  "description": "Μετατρέψτε JSON σε Go structs με json tags ή Rust Serde structs με Option<T> και Vec<T>. Υποστηρίζει αρκτικόλεξα Go, null και λέξεις-κλειδιά Rust.",
+  "keywords": "json σε go struct μετατροπέας json σε rust serde struct golang rust omitempty option serde rename",
+  "steps": [
+    "Επικολλήστε δεδομένα JSON (έως 500 KB) ή κρατήστε φορτωμένο το ενσωματωμένο παράδειγμα χρήστη API.",
+    "Εναλλαχθείτε μεταξύ Go struct και Rust Serde, ορίστε το όνομα της ριζικής δομής και ρυθμίστε επιλογές όπως omitempty, inline ένθεση, any/interface{} ή πεδία pub.",
+    "Ελέγξτε τα στατιστικά των δομών, αντιγράψτε τον κώδικα ή κατεβάστε τον ως αρχείο .go ή .rs."
+  ],
+  "example": "Η είσοδος {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} με ριζικό όνομα Account παράγει σε Go τις δομές Account (UserID int64, APIURL string, Type string, Posts []Post με json omitempty tags) και Post (ID int64, Summary *string). Σε λειτουργία Rust Serde παράγει pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) και pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Πώς χειρίζεται το εργαλείο τα αρκτικόλεξα Go και τις λέξεις-κλειδιά Rust;",
+      "a": "Τα πεδία Go γράφουν με κεφαλαία κοινά αρκτικόλεξα όπως ID, URL, API, HTTP, JSON και UUID (το api_url γίνεται APIURL και το user_id γίνεται UserID). Τα πεδία Rust χρησιμοποιούν snake_case, προσθέτουν #[serde(rename = \"...\")] όταν το κλειδί JSON διαφέρει και προστατεύουν λέξεις-κλειδιά όπως type, match, ref ως r#type, r#match, r#ref. Συγκρούσεις ονομάτων με String, Vec, Option, Self, Serialize ή Deserialize παίρνουν αριθμητικό επίθημα."
+    },
+    {
+      "q": "Πώς διαχειρίζεται τις τιμές null και τα ανομοιογενή στοιχεία πίνακα;",
+      "a": "Κατά τη σάρωση πίνακα αντικειμένων, όλα τα κλειδιά συγχωνεύονται σε μία δομή. Πεδία που είναι null ή λείπουν από κάποιο στοιχείο γίνονται δείκτες (*T) στη Go (slices και any / interface{} παραμένουν ως έχουν) ή Option<T> στη Rust. Ανάμεικτοι ακέραιοι και δεκαδικοί διευρύνονται σε float64 / f64, ενώ κενοί ή ασύμβατοι πίνακες χρησιμοποιούν any / interface{} ή serde_json::Value."
+    },
+    {
+      "q": "Ανεβάζει το εργαλείο τα δεδομένα JSON μου σε κάποιον διακομιστή;",
+      "a": "Όχι. Η ανάλυση, η εξαγωγή τύπων και η παραγωγή κώδικα εκτελούνται στον περιηγητή σας. Το JSON που εισάγετε δεν αποστέλλεται, δεν αποθηκεύεται και δεν προστίθεται στη διεύθυνση της σελίδας."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Είσοδος JSON",
+    "inputPlaceholder": "Επικολλήστε εδώ ένα αντικείμενο ή πίνακα JSON…",
+    "formatJson": "Μορφοποίηση JSON",
+    "loadSample": "Φόρτωση δείγματος",
+    "clear": "Εκκαθάριση",
+    "rootNameLabel": "Όνομα ριζικής δομής",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Όνομα ριζικής δομής",
+    "jsonInputAria": "Είσοδος JSON",
+    "targetLabel": "Μορφή εξόδου",
+    "targetGo": "Δομή Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Επιλογές",
+    "omitEmptyToggle": "Προσθήκη omitempty στα json tags (Go)",
+    "inlineToggle": "Ενσωμάτωση ένθετων δομών inline (Go)",
+    "useAnyToggle": "Χρήση any αντί interface{} (Go)",
+    "pubFieldsToggle": "Προσθήκη ορατότητας pub σε δομές και πεδία (Rust)",
+    "outputHeading": "Παραγόμενος κώδικας",
+    "emptyPrompt": "Επικολλήστε JSON ή πατήστε Φόρτωση δείγματος για παραγωγή δομών.",
+    "statStructs": "Δομές",
+    "statFields": "Πεδία",
+    "statNullable": "Επιδεκτικά null",
+    "statOptional": "Προαιρετικά",
+    "errorTooLarge": "Το JSON υπερβαίνει το όριο των 500 KB. Μειώστε τα δεδομένα και δοκιμάστε ξανά.",
+    "errorMaxDepth": "Η ένθεση JSON υπερβαίνει το μέγιστο βάθος των 32 επιπέδων.",
+    "errorInvalidJson": "Μη έγκυρη σύνταξη JSON.",
+    "errorLineColumn": "Γραμμή {line}, στήλη {col}"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "JSON в структуры Go и Rust",
+  "title": "Конвертер JSON в Go struct и Rust Serde struct",
+  "summary": "Генерируйте идиоматичные структуры Go или Rust Serde из JSON с правильным именованием полей и выводом nullable-типов.",
+  "description": "Преобразуйте JSON в структуры Go с json-тегами или Rust Serde с Option<T> и Vec<T>. Учитывает аббревиатуры Go, null и ключевые слова Rust.",
+  "keywords": "json в go struct конвертер json в rust serde struct golang rust генератор кода omitempty option",
+  "steps": [
+    "Вставьте JSON (до 500 КБ) или оставьте загруженный встроенный пример пользователя API.",
+    "Переключайтесь между вкладками Go struct и Rust Serde, задайте имя корневой структуры и выберите опции omitempty, inline-вложенность, any/interface{} или pub.",
+    "Проверьте статистику полученных структур, скопируйте код или скачайте его в виде файла .go или .rs."
+  ],
+  "example": "Вход {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} с корневым именем Account создаёт структуры Go Account (UserID int64, APIURL string, Type string, Posts []Post с тегами json omitempty) и Post (ID int64, Summary *string). В режиме Rust Serde формируются pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) и pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Как обрабатываются аббревиатуры Go и ключевые слова Rust?",
+      "a": "Имена полей Go переводят стандартные аббревиатуры вроде ID, URL, API, HTTP, JSON и UUID в верхний регистр (api_url → APIURL, user_id → UserID). Поля Rust используют snake_case, добавляют #[serde(rename = \"...\")] при отличии ключа JSON и экранируют ключевые слова type, match, ref как r#type, r#match, r#ref. При конфликте с String, Vec, Option, Self, Serialize или Deserialize добавляется числовой суффикс."
+    },
+    {
+      "q": "Как конвертер работает с null и неоднородными массивами?",
+      "a": "При обходе массива объектов все ключи объединяются в одну структуру. Поля со значением null или отсутствующие в части элементов становятся указателями (*T) в Go (слайсы и any / interface{} остаются без изменений) или Option<T> в Rust. Смешанные целые и дробные числа расширяются до float64 / f64, а пустые или несовместимые массивы используют any / interface{} либо serde_json::Value."
+    },
+    {
+      "q": "Отправляется ли мой JSON на сервер?",
+      "a": "Нет. Разбор, вывод типов и генерация кода выполняются в браузере. Введённый JSON не отправляется, не сохраняется и не добавляется в адрес страницы."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Входной JSON",
+    "inputPlaceholder": "Вставьте объект или массив JSON сюда…",
+    "formatJson": "Форматировать JSON",
+    "loadSample": "Загрузить пример",
+    "clear": "Очистить",
+    "rootNameLabel": "Имя корневой структуры",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Имя корневой структуры",
+    "jsonInputAria": "Входной JSON",
+    "targetLabel": "Целевой формат",
+    "targetGo": "Структура Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Параметры",
+    "omitEmptyToggle": "Добавлять omitempty в теги json (Go)",
+    "inlineToggle": "Встраивать вложенные структуры inline (Go)",
+    "useAnyToggle": "Использовать any вместо interface{} (Go)",
+    "pubFieldsToggle": "Добавлять видимость pub структурам и полям (Rust)",
+    "outputHeading": "Сгенерированный код",
+    "emptyPrompt": "Вставьте JSON или нажмите Загрузить пример для генерации структур.",
+    "statStructs": "Структуры",
+    "statFields": "Поля",
+    "statNullable": "Nullable-поля",
+    "statOptional": "Необязательные",
+    "errorTooLarge": "JSON превышает лимит 500 КБ. Сократите данные и повторите попытку.",
+    "errorMaxDepth": "Вложенность JSON превышает максимум 32 уровня.",
+    "errorInvalidJson": "Некорректный синтаксис JSON.",
+    "errorLineColumn": "Строка {line}, столбец {col}"
+  }
+}
