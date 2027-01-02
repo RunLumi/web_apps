@@ -1,0 +1,52 @@
+{
+  "name": "Pasikartojančių eilučių šalinimas",
+  "title": "Pašalinkite pasikartojančias eilutes ir surūšiuokite",
+  "summary": "Pašalinkite dublikatus, nukirpkite tarpus, ištrinkite tuščias eilutes ir rūšiuokite sąrašus pagal abėcėlę, skaičius ar ilgį.",
+  "description": "Sutvarkykite tekstinius sąrašus: pašalinkite pasikartojančias ir tuščias eilutes, nukirpkite tarpus ir rūšiuokite pagal abėcėlę, skaičius ar ilgį.",
+  "keywords": "pašalinti pasikartojančias eilutes rūšiuoti sąrašą abėcėlės tvarka teksto valymas unikalios eilutės skaitinis rūšiavimas",
+  "steps": [
+    "Įklijuokite arba įveskite eilučių sąrašą (iki 1 000 000 simbolių arba 100 000 eilučių).",
+    "Pasirinkite rūšiavimo tvarką ir įjunkite dublikatų šalinimą, didžiųjų ir mažųjų raidžių skyrimą, tarpų karpymą arba tuščių eilučių šalinimą.",
+    "Peržiūrėkite sutvarkytą sąrašą bei dublikatų suvestinę, tada nukopijuokite rezultatą arba atsisiųskite jį kaip tekstinį failą."
+  ],
+  "example": "Iš 6 eilučių (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\"), nukerpant tarpus, pašalinant tuščias eilutes ir rūšiuojant natūralia A→Ž tvarka be raidžių dydžio skyrimo, pašalinama 1 tuščia eilutė ir 1 dublikatas (\"apple\"), todėl lieka 4 eilutės: \"2 items\", \"10 items\", \"Apple\" ir \"banana\".",
+  "faqs": [
+    {
+      "q": "Kuri dublikato versija išsaugoma, kai raidžių dydis nėra svarbus?",
+      "a": "Įrankis visada palieka pirmą pasitaikiusį variantą. Pavyzdžiui, jei 1-oje eilutėje yra \"Apple\", o 3-ioje – \"apple\", išlieka \"Apple\", o vėlesnė \"apple\" pašalinama."
+    },
+    {
+      "q": "Kuo skiriasi natūralus A→Ž ir skaitinis rūšiavimas?",
+      "a": "Abėcėlinis rūšiavimas remiasi natūralia kalbos tvarka, todėl \"2 items\" eina prieš \"10 items\", o lietuviškos raidės išrikiuojamos teisingai. Skaitinis rūšiavimas rikiuoja tik pagal pradinį eilutės skaičių (įskaitant neigiamus ir dešimtainius), o eilutes be skaičių nukelia į pabaigą."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Įvesties eilutės",
+    "clear": "Išvalyti",
+    "loadExample": "Įkelti pavyzdį",
+    "placeholder": "Įklijuokite po vieną elementą eilutėje…",
+    "sortLabel": "Rūšiavimo tvarka",
+    "sortNone": "Išsaugoti pradinę tvarką",
+    "sortAsc": "Pagal abėcėlę (A → Ž)",
+    "sortDesc": "Atvirkštinė abėcėlė (Ž → A)",
+    "sortLengthAsc": "Eilutės ilgis (trumpiausios pirmiau)",
+    "sortLengthDesc": "Eilutės ilgis (ilgiausios pirmiau)",
+    "sortNumericAsc": "Skaitinė reikšmė (mažiausia pirmiau)",
+    "sortNumericDesc": "Skaitinė reikšmė (didžiausia pirmiau)",
+    "dedupe": "Pašalinti pasikartojančias eilutes",
+    "caseSensitive": "Skirti didžiąsias ir mažąsias raides",
+    "trimLines": "Nukirpti pradžios ir pabaigos tarpus",
+    "removeEmpty": "Pašalinti tuščias eilutes",
+    "outputHeading": "Sutvarkytas sąrašas",
+    "inputLines": "įvesties eilutės",
+    "outputLines": "išvesties eilutės",
+    "removedDuplicates": "pašalinta dublikatų",
+    "removedEmpty": "pašalinta tuščių",
+    "emptyPrompt": "Įklijuokite eilučių sąrašą, kad jį sutvarkytumėte ir surūšiuotumėte.",
+    "errorLimit": "Įvestis viršija ribą (daugiausia 1 000 000 simbolių arba 100 000 eilučių).",
+    "topDuplicatesHeading": "Dažniausiai pasikartojančios eilutės",
+    "duplicateLineCol": "Eilutė",
+    "duplicateCountCol": "Kiekis",
+    "emptyLineLabel": "(tuščia eilutė)"
+  }
+}

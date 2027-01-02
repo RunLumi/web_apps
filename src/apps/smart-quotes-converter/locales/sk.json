@@ -1,0 +1,56 @@
+{
+  "name": "Prevodník úvodzoviek",
+  "title": "Prevod typografických úvodzoviek na rovné ASCII znaky",
+  "summary": "Narovnajte oblé úvodzovky, pomlčky, tri bodky a pevné medzery alebo zmeňte ASCII znaky na anglický, francúzsky či nemecký štýl.",
+  "description": "Premeňte typografické úvodzovky (“ ” ‘ ’ „ « ») na rovné (\" ') alebo naopak v anglickom, francúzskom či nemeckom štýle s počtom zmien.",
+  "keywords": "prevod úvodzoviek typografické úvodzovky rovné úvodzovky ascii apostrof pomlčka tri bodky",
+  "steps": [
+    "Vložte najviac 500 KB textu do vstupného poľa alebo kliknite na Načítať príklad na otestovanie ukážkovej interpunkcie.",
+    "Vyberte Typografické → Rovné pre kód a dáta alebo Rovné → Typografické a zvoľte anglický, francúzsky či nemecký štýl.",
+    "Prepnite voľby pomlčiek, troch bodiek a medzier, skontrolujte presné počty nahradení a skopírujte alebo stiahnite súbor .txt."
+  ],
+  "example": "Prevod “Hello, world!” — it’s a ‘test’… (s pevnou medzerou medzi “Hello,” a “world!”) v režime Typografické → Rovné so všetkými voľbami vráti \"Hello, world!\" -- it's a 'test'... a spolu 8 nahradení: 2 dvojité úvodzovky, 3 jednoduché úvodzovky, 1 pomlčka, 1 znak troch bodiek a 1 medzera.",
+  "faqs": [
+    {
+      "q": "Prečo typografické úvodzovky spôsobujú chyby v kóde, JSON a CSV?",
+      "a": "Programovacie jazyky, JSON parsery, SQL dopyty a CSV nástroje vyžadujú rovné ASCII úvodzovky (\" a ') ako oddeľovače. Oblé znaky skopírované z textových editorov, e-mailov alebo prezentácií sa vyhodnotia ako nečakané znaky Unicode a vyvolajú chyby syntaxe."
+    },
+    {
+      "q": "Ako režim Rovné → Typografické spracuje tvary ako ’90s?",
+      "a": "Apostrofy vnútri slov (don't, it's, O'Brien) a bežné anglické elízie na začiatku slova ('90s, '00s, 'tis, 'em, 'n') sa zmenia na typografický apostrof (’) namiesto otváracej úvodzovky (‘). Znaky po medzere, na začiatku riadka alebo po otváracej zátvorke sa stanú otváracími."
+    },
+    {
+      "q": "Aké štýly úvodzoviek podporuje režim Rovné → Typografické?",
+      "a": "Anglický štýl používa “ ” a ‘ ’, francúzsky uhlové úvodzovky s pevnými medzerami («\u00A0…\u00A0» a ‹\u00A0…\u00A0›) a nemecký dolno-horné úvodzovky („…“ a ‚…‘). Vo všetkých troch štýloch zostáva apostrof v strede slova ako (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Zdrojový text",
+    "clear": "Vymazať",
+    "loadExample": "Načítať príklad",
+    "placeholder": "Vložte text s typografickými alebo rovnými úvodzovkami…",
+    "modeLabel": "Smer prevodu",
+    "modeStraighten": "Typografické → Rovné",
+    "modeSmarten": "Rovné → Typografické",
+    "styleLabel": "Typografický štýl úvodzoviek",
+    "styleEnglish": "Anglický (“ ” / ‘ ’)",
+    "styleFrench": "Francúzsky («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Nemecký („…“ / ‚…‘)",
+    "convertDashesStraighten": "Previesť pomlčky (– → -, — → --)",
+    "convertDashesSmarten": "Previesť spojovníky (-- / --- → —)",
+    "convertEllipsisStraighten": "Previesť tri bodky (… → ...)",
+    "convertEllipsisSmarten": "Previesť tri bodky (... → …)",
+    "convertSpaces": "Normalizovať pevné a tenké medzery",
+    "outputHeading": "Prevedený text",
+    "totalLabel": "Celkom nahradených",
+    "categoryHeading": "Kategória",
+    "countHeading": "Nahradené",
+    "countDoubleQuotes": "Dvojité úvodzovky",
+    "countSingleQuotes": "Jednoduché úvodzovky / apostrofy",
+    "countDashes": "Pomlčky",
+    "countEllipses": "Tri bodky",
+    "countSpaces": "Špeciálne medzery",
+    "emptyPrompt": "Vložte text na prevod úvodzoviek a zobrazenie počtu nahradení.",
+    "errorLimit": "Vstup prekračuje limit 500 KB. Skráťte text a skúste znova."
+  }
+}

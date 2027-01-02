@@ -1,0 +1,56 @@
+{
+  "name": "Převodník uvozovek",
+  "title": "Převod typografických uvozovek na rovné znaky ASCII",
+  "summary": "Narovnejte typografické uvozovky, pomlčky, trojtečku a pevné mezery, nebo převeďte ASCII uvozovky do anglického, francouzského či německého stylu.",
+  "description": "Převeďte typografické uvozovky (“ ” ‘ ’ „ « ») na rovné (\" '), nebo naopak do anglického, francouzského či německého stylu s počítadlem změn.",
+  "keywords": "převod uvozovek typografické uvozovky rovné uvozovky ascii apostrof pomlčka trojtečka",
+  "steps": [
+    "Vložte až 500 KB textu do vstupního pole, nebo klikněte na Načíst příklad a vyzkoušejte ukázkovou interpunkci.",
+    "Zvolte Typografické → Rovné pro kód a data, nebo Rovné → Typografické a vyberte anglický, francouzský či německý styl.",
+    "Přepněte volby pomlček, trojtečky a mezer, zkontrolujte přesné počty náhrad a zkopírujte nebo stáhněte soubor .txt."
+  ],
+  "example": "Při převodu “Hello, world!” — it’s a ‘test’… (s pevnou mezerou mezi “Hello,” a “world!”) v režimu Typografické → Rovné se všemi volbami dostanete \"Hello, world!\" -- it's a 'test'... a celkem 8 náhrad: 2 dvojité uvozovky, 3 jednoduché uvozovky, 1 pomlčka, 1 trojtečka a 1 mezera.",
+  "faqs": [
+    {
+      "q": "Proč typografické uvozovky rozbíjejí kód, JSON a soubory CSV?",
+      "a": "Programovací jazyky, JSON parsery, SQL dotazy i nástroje CSV vyžadují rovné ASCII uvozovky (\" a ') jako oddělovače. Typografické znaky z textových editorů, e-mailů nebo prezentací jsou brány jako neočekávané znaky Unicode a vyvolávají syntaktické chyby."
+    },
+    {
+      "q": "Jak režim Rovné → Typografické zpracovává tvary jako ’90s?",
+      "a": "Apostrofy uvnitř slov (don't, it's, O'Brien) a běžné anglické výpustky na začátku slova ('90s, '00s, 'tis, 'em, 'n') se mění na typografický apostrof (’) namísto otevírací uvozovky (‘). Znaky po mezeře, na začátku řádku nebo po otevírací závorce se stanou otevíracími."
+    },
+    {
+      "q": "Které styly uvozovek podporuje režim Rovné → Typografické?",
+      "a": "Anglický styl používá “ ” a ‘ ’, francouzský francouzské uvozovky s pevnými mezerami («\u00A0…\u00A0» a ‹\u00A0…\u00A0›) a německý dolní a horní uvozovky („…“ a ‚…‘). Ve všech třech stylech zůstávají apostrofy uvnitř slov jako (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Zdrojový text",
+    "clear": "Vymazat",
+    "loadExample": "Načíst příklad",
+    "placeholder": "Vložte text s typografickými nebo rovnými uvozovkami…",
+    "modeLabel": "Směr převodu",
+    "modeStraighten": "Typografické → Rovné",
+    "modeSmarten": "Rovné → Typografické",
+    "styleLabel": "Typografický styl uvozovek",
+    "styleEnglish": "Anglický (“ ” / ‘ ’)",
+    "styleFrench": "Francouzský («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Německý („…“ / ‚…‘)",
+    "convertDashesStraighten": "Převést pomlčky (– → -, — → --)",
+    "convertDashesSmarten": "Převést spojovníky (-- / --- → —)",
+    "convertEllipsisStraighten": "Převést trojtečku (… → ...)",
+    "convertEllipsisSmarten": "Převést trojtečku (... → …)",
+    "convertSpaces": "Normalizovat pevné a tenké mezery",
+    "outputHeading": "Převedený text",
+    "totalLabel": "Celkem nahrazeno",
+    "categoryHeading": "Kategorie",
+    "countHeading": "Nahrazeno",
+    "countDoubleQuotes": "Dvojité uvozovky",
+    "countSingleQuotes": "Jednoduché uvozovky / apostrofy",
+    "countDashes": "Pomlčky",
+    "countEllipses": "Trojtečky",
+    "countSpaces": "Zvláštní mezery",
+    "emptyPrompt": "Vložte text pro převod uvozovek a přehled počtu náhrad.",
+    "errorLimit": "Vstup překračuje limit 500 KB. Zkraťte text a zkuste to znovu."
+  }
+}

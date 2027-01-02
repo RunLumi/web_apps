@@ -1,0 +1,56 @@
+{
+  "name": "Lainausmerkkimuunnin",
+  "title": "Muunna kaartuvat lainausmerkit suoriksi ASCII-merkeiksi",
+  "summary": "Suorista typografiset lainausmerkit, ajatusviivat, kolme pistettä ja sitovat välilyönnit — tai muunna ASCII-merkit englannin, ranskan tai saksan tyyliin.",
+  "description": "Muunna typografiset lainausmerkit (“ ” ‘ ’ „ « ») suoriksi (\" ') tai englannin, ranskan ja saksan tyyliin sekä näe korvausten määrä.",
+  "keywords": "lainausmerkit muunnin typografiset lainausmerkit suorat lainausmerkit heittomerkki ajatusviiva ascii",
+  "steps": [
+    "Liitä enintään 500 kt tekstiä syöttökenttään tai napsauta Lataa esimerkki kokeillaksesi esimerkkimerkeillä.",
+    "Valitse Typografiset → Suorat koodia ja dataa varten tai Suorat → Typografiset ja valitse englannin, ranskan tai saksan tyyli.",
+    "Säädä ajatusviivojen, kolmen pisteen ja välilyöntien valintoja, tarkista korvausten määrä ja kopioi tai lataa .txt-tiedosto."
+  ],
+  "example": "Kun “Hello, world!” — it’s a ‘test’… (sitovalla välilyönnillä sanojen “Hello,” ja “world!” välissä) muunnetaan tilassa Typografiset → Suorat kaikki asetukset päällä, tulos on \"Hello, world!\" -- it's a 'test'... ja yhteensä 8 korvausta: 2 kaksoislainausmerkkiä, 3 yksinkertaista lainausmerkkiä, 1 ajatusviiva, 1 ajatuspiste-merkki ja 1 välilyönti.",
+  "faqs": [
+    {
+      "q": "Miksi kaartuvat lainausmerkit rikkovat koodin, JSON- ja CSV-tiedostot?",
+      "a": "Ohjelmointikielet, JSON-jäsentimet, SQL-kyselyt ja CSV-työkalut vaativat suorat ASCII-lainausmerkit (\" ja ') erottimiksi. Tekstinkäsittelyohjelmista tai sähköposteista kopioidut kaartuvat merkit tulkitaan odottamattomiksi Unicode-merkeiksi ja aiheuttavat syntaksivirheitä."
+    },
+    {
+      "q": "Miten Suorat → Typografiset käsittelee lyhenteitä kuten ’90s?",
+      "a": "Sanan sisäiset heittomerkit (don't, it's, O'Brien) ja yleiset englanninkieliset sananalkuiset poisjätöt ('90s, '00s, 'tis, 'em, 'n') muuttuvat sulkeviksi heittomerkeiksi (’) avaavan merkin (‘) sijaan. Välilyönnin, rivinalun tai avaavan sulun jälkeiset merkit muuttuvat avaaviksi."
+    },
+    {
+      "q": "Mitkä lainausmerkkityylit ovat tuettuja tilassa Suorat → Typografiset?",
+      "a": "Englannin tyyli käyttää merkkejä “ ” ja ‘ ’, ranskan tyyli kulmalainausmerkkejä sitovilla välilyönneillä («\u00A0…\u00A0» ja ‹\u00A0…\u00A0›) ja saksan tyyli merkkejä „…“ ja ‚…‘. Kaikissa tyyleissä sanan sisäiset heittomerkit pysyvät muodossa (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Lähdeteksti",
+    "clear": "Tyhjennä",
+    "loadExample": "Lataa esimerkki",
+    "placeholder": "Liitä tekstiä, jossa on kaartuvia tai suoria lainausmerkkejä…",
+    "modeLabel": "Muunnossuunta",
+    "modeStraighten": "Typografiset → Suorat",
+    "modeSmarten": "Suorat → Typografiset",
+    "styleLabel": "Typografinen lainausmerkkityyli",
+    "styleEnglish": "Englanti (“ ” / ‘ ’)",
+    "styleFrench": "Ranska («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Saksa („…“ / ‚…‘)",
+    "convertDashesStraighten": "Muunna ajatusviivat (– → -, — → --)",
+    "convertDashesSmarten": "Muunna yhdysmerkit (-- / --- → —)",
+    "convertEllipsisStraighten": "Muunna kolme pistettä (… → ...)",
+    "convertEllipsisSmarten": "Muunna kolme pistettä (... → …)",
+    "convertSpaces": "Normalisoi sitovat ja kapeat välilyönnit",
+    "outputHeading": "Muunnettu teksti",
+    "totalLabel": "Korvauksia yhteensä",
+    "categoryHeading": "Luokka",
+    "countHeading": "Korvattu",
+    "countDoubleQuotes": "Kaksoislainausmerkit",
+    "countSingleQuotes": "Yksinkertaiset lainausmerkit / heittomerkit",
+    "countDashes": "Ajatusviivat",
+    "countEllipses": "Kolme pistettä",
+    "countSpaces": "Erikoisvälilyönnit",
+    "emptyPrompt": "Liitä teksti muuntaaksesi lainausmerkit ja nähdäksesi korvausten määrän.",
+    "errorLimit": "Syöte ylittää 500 kt rajan. Lyhennä tekstiä ja yritä uudelleen."
+  }
+}

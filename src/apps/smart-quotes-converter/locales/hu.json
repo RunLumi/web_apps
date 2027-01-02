@@ -1,0 +1,56 @@
+{
+  "name": "Idézőjel-átalakító",
+  "title": "Tipográfiai idézőjelek átalakítása egyenes ASCII-jelekre",
+  "summary": "Egyenesítse ki a görbe idézőjeleket, gondolatjeleket, három pontot és nem törhető szóközöket, vagy alakítsa az ASCII-jeleket angol, francia vagy német stílusúra.",
+  "description": "Alakítsa át a tipográfiai idézőjeleket (“ ” ‘ ’ „ « ») egyenesre (\" '), vagy készítsen angol, francia és német idézőjeleket csereszámlálóval.",
+  "keywords": "idézőjel átalakító tipográfiai idézőjelek egyenes idézőjelek ascii aposztróf gondolatjel",
+  "steps": [
+    "Illesszen be legfeljebb 500 KB szöveget a beviteli mezőbe, vagy kattintson a Példa betöltése gombra.",
+    "Válassza a Tipográfiai → Egyenes módot kódhoz és adatokhoz, vagy az Egyenes → Tipográfiai módot angol, francia vagy német stílussal.",
+    "Kapcsolja be vagy ki a gondolatjel, három pont és szóköz beállításokat, nézze meg a cserék számát, majd másolja vagy töltse le a .txt fájlt."
+  ],
+  "example": "A “Hello, world!” — it’s a ‘test’… szöveg (nem törhető szóközzel a “Hello,” és a “world!” között) Tipográfiai → Egyenes módban minden kapcsolóval \"Hello, world!\" -- it's a 'test'... kimenetet ad, összesen 8 cserével: 2 dupla idézőjel, 3 szimpla idézőjel, 1 gondolatjel, 1 három pont és 1 szóköz.",
+  "faqs": [
+    {
+      "q": "Miért okoznak hibát a görbe idézőjelek kódban, JSON-ban és CSV-ben?",
+      "a": "A programozási nyelvek, JSON-értelmezők, SQL-lekérdezések és CSV-eszközök egyenes ASCII-idézőjeleket (\" és ') várnak határolójelként. A szövegszerkesztőkből vagy levelekből bemásolt görbe jelek váratlan Unicode-karakternek számítanak, és szintaktikai hibát okoznak."
+    },
+    {
+      "q": "Hogyan kezeli az Egyenes → Tipográfiai mód a ’90s típusú rövidítéseket?",
+      "a": "A szó belsejében lévő aposztrófok (don't, it's, O'Brien) és a gyakori angol szókezdő kihagyások ('90s, '00s, 'tis, 'em, 'n') záró tipográfiai aposztróffá (’) válnak nyitó idézőjel (‘) helyett. Szóköz, soreleje vagy nyitó zárójel után nyitó idézőjel kerül."
+    },
+    {
+      "q": "Mely idézőjel-stílusok érhetők el Egyenes → Tipográfiai módban?",
+      "a": "Az angol stílus a “ ” és ‘ ’ jeleket, a francia a nem törhető szóközös lúdláb idézőjeleket («\u00A0…\u00A0» és ‹\u00A0…\u00A0›), a német pedig a lent-fent idézőjeleket („…“ és ‚…‘) használja. A szó belseji aposztróf mindhárom stílusban (’) marad."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Forrásszöveg",
+    "clear": "Törlés",
+    "loadExample": "Példa betöltése",
+    "placeholder": "Illesszen be görbe vagy egyenes idézőjeleket tartalmazó szöveget…",
+    "modeLabel": "Átalakítás iránya",
+    "modeStraighten": "Tipográfiai → Egyenes",
+    "modeSmarten": "Egyenes → Tipográfiai",
+    "styleLabel": "Tipográfiai idézőjel-stílus",
+    "styleEnglish": "Angol (“ ” / ‘ ’)",
+    "styleFrench": "Francia («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Német („…“ / ‚…‘)",
+    "convertDashesStraighten": "Gondolatjelek átalakítása (– → -, — → --)",
+    "convertDashesSmarten": "Kötőjelek átalakítása (-- / --- → —)",
+    "convertEllipsisStraighten": "Három pont átalakítása (… → ...)",
+    "convertEllipsisSmarten": "Három pont átalakítása (... → …)",
+    "convertSpaces": "Nem törhető és vékony szóközök normalizálása",
+    "outputHeading": "Átalakított szöveg",
+    "totalLabel": "Összes csere",
+    "categoryHeading": "Kategória",
+    "countHeading": "Cserélve",
+    "countDoubleQuotes": "Dupla idézőjelek",
+    "countSingleQuotes": "Szimpla idézőjelek / aposztrófok",
+    "countDashes": "Gondolatjelek",
+    "countEllipses": "Három pont jelek",
+    "countSpaces": "Különleges szóközök",
+    "emptyPrompt": "Illesszen be szöveget az idézőjelek átalakításához és a csereszámok megtekintéséhez.",
+    "errorLimit": "A bevitel meghaladja az 500 KB-os korlátot. Rövidítse le a szöveget, és próbálja újra."
+  }
+}
