@@ -176,7 +176,7 @@ const ISO_DATE_RE =
   /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,6}))?)?(Z|[+-]\d{2}:\d{2})?)?$/;
 const CLEAN_NUMBER_RE = /^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/;
 const SIMPLE_NUMERIC_LITERAL_RE = /^[+-]?\d+(?:\.\d+)?$/;
-const FORMULA_PREFIX_RE = /^[=+\-@\t\r]/;
+const FORMULA_PREFIX_RE = /^(?:[\s\u0000-\u001f\u007f-\u009f\uFEFF]*[=+\-@＝＋－＠]|[\t\r\n])/u;
 const COMPOSITE_KEY_SEP = '\u001f';
 
 export function detectDelimiter(text: string): DetectedDelimiter {
@@ -927,7 +927,7 @@ export function runPipeline(table: ParsedTable, options: PipelineOptions): Pipel
 
 export function neutralizeFormulaCell(cell: string): string {
   if (!cell) return cell;
-  if (SIMPLE_NUMERIC_LITERAL_RE.test(cell.trim())) return cell;
+  if (SIMPLE_NUMERIC_LITERAL_RE.test(cell)) return cell;
   if (FORMULA_PREFIX_RE.test(cell)) {
     return `'${cell}`;
   }
