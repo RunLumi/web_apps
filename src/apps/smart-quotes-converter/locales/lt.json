@@ -1,0 +1,56 @@
+{
+  "name": "Kabučių keitiklis",
+  "title": "Tipografinių kabučių keitimas į tiesias ASCII kabutes",
+  "summary": "Ištiesinkite lenktas kabutes, brūkšnius, daugtaškį ir nekeliamuosius tarpus arba paverskite ASCII ženklus anglų, prancūzų ar vokiečių stiliumi.",
+  "description": "Paverskite tipografines kabutes (“ ” ‘ ’ „ « ») tiesiomis (\" ') arba anglų, prancūzų ir vokiečių stiliumi su keitimų skaičiuokle.",
+  "keywords": "kabučių keitiklis tipografinės kabutės tiesios kabutės ascii apostrofas brūkšnys daugtaškis",
+  "steps": [
+    "Įklijuokite iki 500 KB teksto į įvesties lauką arba spustelėkite Įkelti pavyzdį ir išbandykite pavyzdinius skyrybos ženklus.",
+    "Pasirinkite Tipografinės → Tiesios kodui ir duomenims arba Tiesios → Tipografinės ir nustatykite anglų, prancūzų ar vokiečių stilių.",
+    "Įjunkite arba išjunkite brūkšnių, daugtaškio ir tarpų parinktis, peržiūrėkite pakeitimų skaičių ir nukopijuokite arba atsisiųskite .txt failą."
+  ],
+  "example": "Keičiant “Hello, world!” — it’s a ‘test’… (su nekeliamuoju tarpu tarp “Hello,” ir “world!”) režimu Tipografinės → Tiesios su visomis parinktimis gaunama \"Hello, world!\" -- it's a 'test'... ir iš viso 8 pakeitimai: 2 dvigubos kabutės, 3 viengubos kabutės, 1 brūkšnys, 1 daugtaškis ir 1 tarpas.",
+  "faqs": [
+    {
+      "q": "Kodėl lenktos kabutės sugadina kodą, JSON ir CSV failus?",
+      "a": "Programavimo kalbos, JSON analizatoriai, SQL užklausos ir CSV įrankiai reikalauja tiesių ASCII kabučių (\" ir ') kaip skirtukų. Iš teksto redaktorių ar laiškų nukopijuoti lenkti ženklai laikomi netikėtais Unicode simboliais ir sukelia sintaksės klaidas."
+    },
+    {
+      "q": "Kaip režimas Tiesios → Tipografinės apdoroja sutrumpinimus, tokius kaip ’90s?",
+      "a": "Apostrofai žodžių viduje (don't, it's, O'Brien) ir dažni angliški praleidimai žodžio pradžioje ('90s, '00s, 'tis, 'em, 'n') tampa uždaromuoju apostrofu (’), o ne atidaromąja kabute (‘). Ženklai po tarpo, eilutės pradžioje arba po atidaromojo skliausto tampa atidaromaisiais."
+    },
+    {
+      "q": "Kokie kabučių stiliai palaikomi režimu Tiesios → Tipografinės?",
+      "a": "Anglų stilius naudoja “ ” ir ‘ ’, prancūzų – kampines kabutes su nekeliamaisiais tarpais («\u00A0…\u00A0» ir ‹\u00A0…\u00A0›), o vokiečių – apatines ir viršutines kabutes („…“ ir ‚…‘). Visuose trijuose stiliuose apostrofas žodžio viduje lieka (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Pradinis tekstas",
+    "clear": "Išvalyti",
+    "loadExample": "Įkelti pavyzdį",
+    "placeholder": "Įklijuokite tekstą su tipografinėmis arba tiesiomis kabutėmis…",
+    "modeLabel": "Keitimo kryptis",
+    "modeStraighten": "Tipografinės → Tiesios",
+    "modeSmarten": "Tiesios → Tipografinės",
+    "styleLabel": "Tipografinis kabučių stilius",
+    "styleEnglish": "Anglų (“ ” / ‘ ’)",
+    "styleFrench": "Prancūzų («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Vokiečių („…“ / ‚…‘)",
+    "convertDashesStraighten": "Keisti brūkšnius (– → -, — → --)",
+    "convertDashesSmarten": "Keisti brūkšnelius (-- / --- → —)",
+    "convertEllipsisStraighten": "Keisti daugtaškį (… → ...)",
+    "convertEllipsisSmarten": "Keisti daugtaškį (... → …)",
+    "convertSpaces": "Normalizuoti nekeliamuosius ir siauruosius tarpus",
+    "outputHeading": "Pakeistas tekstas",
+    "totalLabel": "Iš viso pakeitimų",
+    "categoryHeading": "Kategorija",
+    "countHeading": "Pakeista",
+    "countDoubleQuotes": "Dvigubos kabutės",
+    "countSingleQuotes": "Viengubos kabutės / apostrofai",
+    "countDashes": "Brūkšniai",
+    "countEllipses": "Daugtaškiai",
+    "countSpaces": "Specialūs tarpai",
+    "emptyPrompt": "Įklijuokite tekstą, kad pakeistumėte kabutes ir pamatytumėte keitimų skaičių.",
+    "errorLimit": "Įvestis viršija 500 KB ribą. Sutrumpinkite tekstą ir bandykite dar kartą."
+  }
+}

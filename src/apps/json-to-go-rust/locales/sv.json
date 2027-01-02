@@ -1,0 +1,56 @@
+{
+  "name": "JSON till Go- & Rust-structs",
+  "title": "Konvertera JSON till Go-struct & Rust Serde-struct",
+  "summary": "Skapa idiomatiska Go-structs eller Rust Serde-structs från JSON med smart fältnamngivning och automatisk hantering av null-värden.",
+  "description": "Omvandla JSON till Go-structs med json-taggar eller Rust Serde-structs med Option<T> och Vec<T>. Hanterar Go-akronymer, null och Rust-nyckelord.",
+  "keywords": "json till go struct konverterare json till rust serde struct golang rust kodgenerering omitempty option",
+  "steps": [
+    "Klistra in en JSON-nyttolast (upp till 500 KB) eller behåll det inbyggda API-användarexemplet.",
+    "Växla mellan flikarna Go-struct och Rust Serde, ange namn på rot-structen och välj alternativ som omitempty, inline-nästling, any/interface{} eller pub-fält.",
+    "Granska statistiken över skapade structs, kopiera koden eller ladda ner den som en .go- eller .rs-fil."
+  ],
+  "example": "Indata {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} med rotnamnet Account ger Go-structsen Account (UserID int64, APIURL string, Type string, Posts []Post med json omitempty-taggar) och Post (ID int64, Summary *string). I Rust Serde-läget skapas pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) och pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Hur hanteras Go-initialismer och reserverade nyckelord i Rust?",
+      "a": "Go-fältnamn versaliserar vanliga initialismer som ID, URL, API, HTTP, JSON och UUID (api_url blir APIURL och user_id blir UserID). Rust-fältnamn använder snake_case, lägger till #[serde(rename = \"...\")] när JSON-nyckeln skiljer sig och kapslar in nyckelord som type, match och ref som r#type, r#match och r#ref. Ett Rust-structnamn som krockar med String, Vec, Option, Self, Serialize eller Deserialize får ett siffersuffix."
+    },
+    {
+      "q": "Hur hanterar verktyget null-värden och ojämna arrayelement?",
+      "a": "När en array med objekt analyseras slås alla nycklar samman till en enda struct. Fält som är null eller saknas i något element blir pekare (*T) i Go (slices och any / interface{} lämnas oförändrade) eller Option<T> i Rust. Blandade heltal och decimaltal breddas till float64 / f64, och tomma eller inkompatibla arrayer faller tillbaka på any / interface{} eller serde_json::Value."
+    },
+    {
+      "q": "Laddas min JSON-payload upp till en server?",
+      "a": "Nej. Tolkning, typhärledning och kodgenerering sker direkt i webbläsaren. Den JSON du klistrar in skickas aldrig vidare, sparas inte och läggs inte i sidans adress."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON-indata",
+    "inputPlaceholder": "Klistra in ett JSON-objekt eller en array här…",
+    "formatJson": "Formatera JSON",
+    "loadSample": "Ladda exempel",
+    "clear": "Rensa",
+    "rootNameLabel": "Rot-structens namn",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Rot-structens namn",
+    "jsonInputAria": "JSON-indata",
+    "targetLabel": "Utdataformat",
+    "targetGo": "Go-struct",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Alternativ",
+    "omitEmptyToggle": "Lägg till omitempty i json-taggar (Go)",
+    "inlineToggle": "Bädda in nästlade structs (Go)",
+    "useAnyToggle": "Använd any i stället för interface{} (Go)",
+    "pubFieldsToggle": "Lägg till pub-synlighet på structs och fält (Rust)",
+    "outputHeading": "Genererad kod",
+    "emptyPrompt": "Klistra in JSON eller klicka på Ladda exempel för att generera structs.",
+    "statStructs": "Strukturer",
+    "statFields": "Fält",
+    "statNullable": "Nullbara",
+    "statOptional": "Valfria",
+    "errorTooLarge": "JSON-datan överskrider gränsen på 500 KB. Korta ner nyttolasten och försök igen.",
+    "errorMaxDepth": "JSON-nästlingen överskrider maxdjupet på 32 nivåer.",
+    "errorInvalidJson": "Ogiltig JSON-syntax.",
+    "errorLineColumn": "Rad {line}, kolumn {col}"
+  }
+}

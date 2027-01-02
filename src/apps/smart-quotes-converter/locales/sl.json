@@ -1,0 +1,56 @@
+{
+  "name": "Pretvornik narekovajev",
+  "title": "Pretvorite tipografske narekovaje v ravne ASCII znake",
+  "summary": "Zravnajte zavite narekovaje, pomišljaje, tripičje in nedeljive presledke ali pretvorite ASCII znake v angleški, francoski ali nemški slog.",
+  "description": "Pretvorite zavite narekovaje (“ ” ‘ ’ „ « ») v ravne (\" ') ali v angleški, francoski in nemški slog s števcem zamenjav.",
+  "keywords": "pretvornik narekovajev tipografski narekovaji ravni narekovaji ascii opuščaj pomišljaj tripičje",
+  "steps": [
+    "Prilepite do 500 KB besedila v vnosno polje ali kliknite Naloži primer za preizkus z vzorčnimi ločili.",
+    "Izberite Tipografski → Ravni za kodo in podatke ali Ravni → Tipografski in nastavite angleški, francoski ali nemški slog.",
+    "Preklopite možnosti za pomišljaje, tripičje in presledke, preverite število zamenjav ter kopirajte ali prenesite datoteko .txt."
+  ],
+  "example": "Pretvorba “Hello, world!” — it’s a ‘test’… (z nedeljivim presledkom med “Hello,” in “world!”) v načinu Tipografski → Ravni z vsemi možnostmi vrne \"Hello, world!\" -- it's a 'test'... in skupaj 8 zamenjav: 2 dvojna narekovaja, 3 enojni narekovaji, 1 pomišljaj, 1 tripičje in 1 presledek.",
+  "faqs": [
+    {
+      "q": "Zakaj zaviti narekovaji pokvarijo kodo, JSON in datoteke CSV?",
+      "a": "Programski jeziki, razčlenjevalniki JSON, poizvedbe SQL in orodja CSV zahtevajo ravne narekovaje ASCII (\" in ') kot ločila. Zaviti znaki iz urejevalnikov besedil ali e-pošte veljajo za nepričakovane znake Unicode in povzročijo sintaksne napake."
+    },
+    {
+      "q": "Kako način Ravni → Tipografski obravnava okrajšave, kot je ’90s?",
+      "a": "Opuščaji znotraj besed (don't, it's, O'Brien) in pogoste angleške elizije na začetku ('90s, '00s, 'tis, 'em, 'n') se spremenijo v zaklepni opuščaj (’) namesto uklepnega narekovaja (‘). Znaki po presledku, na začetku vrstice ali po oklepaju postanejo uklepni."
+    },
+    {
+      "q": "Kateri slogi narekovajev so podprti v načinu Ravni → Tipografski?",
+      "a": "Angleški slog uporablja “ ” in ‘ ’, francoski dvojne puščice z nedeljivimi presledki («\u00A0…\u00A0» in ‹\u00A0…\u00A0›), nemški pa spodnje in zgornje narekovaje („…“ in ‚…‘). Opuščaj znotraj besed ostane (’) v vseh treh slogih."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Izvorno besedilo",
+    "clear": "Počisti",
+    "loadExample": "Naloži primer",
+    "placeholder": "Prilepite besedilo z zavitimi ali ravnimi narekovaji…",
+    "modeLabel": "Smer pretvorbe",
+    "modeStraighten": "Tipografski → Ravni",
+    "modeSmarten": "Ravni → Tipografski",
+    "styleLabel": "Tipografski slog narekovajev",
+    "styleEnglish": "Angleški (“ ” / ‘ ’)",
+    "styleFrench": "Francoski («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Nemški („…“ / ‚…‘)",
+    "convertDashesStraighten": "Pretvori pomišljaje (– → -, — → --)",
+    "convertDashesSmarten": "Pretvori vezaje (-- / --- → —)",
+    "convertEllipsisStraighten": "Pretvori tripičje (… → ...)",
+    "convertEllipsisSmarten": "Pretvori tripičje (... → …)",
+    "convertSpaces": "Normaliziraj nedeljive in ozke presledke",
+    "outputHeading": "Pretvorjeno besedilo",
+    "totalLabel": "Skupaj zamenjav",
+    "categoryHeading": "Kategorija",
+    "countHeading": "Zamenjano",
+    "countDoubleQuotes": "Dvojni narekovaji",
+    "countSingleQuotes": "Enojni narekovaji / opuščaji",
+    "countDashes": "Pomišljaji",
+    "countEllipses": "Tripičja",
+    "countSpaces": "Posebni presledki",
+    "emptyPrompt": "Prilepite besedilo za pretvorbo narekovajev in prikaz števila zamenjav.",
+    "errorLimit": "Vnos presega omejitev 500 KB. Skrajšajte besedilo in poskusite znova."
+  }
+}

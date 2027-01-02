@@ -1,0 +1,56 @@
+{
+  "name": "Pretvarač navodnika",
+  "title": "Prebacite pametne navodnike u ravne ASCII navodnike",
+  "summary": "Ispravite zaobljene navodnike, crte, tri tačke i neprekidive razmake ili pretvorite ASCII znake u engleski, francuski ili nemački stil.",
+  "description": "Prebacite zaobljene navodnike (“ ” ‘ ’ „ « ») u ravne (\" ') ili u engleski, francuski i nemački stil sa brojačem izmena.",
+  "keywords": "prebacivanje navodnika zaobljeni navodnici ravni navodnici ascii apostrof crta tri tačke",
+  "steps": [
+    "Nalepite do 500 KB teksta u polje za unos ili kliknite Učitaj primer da isprobate uzorak interpunkcije.",
+    "Izaberite Pametni → Ravni za kôd i podatke, ili Ravni → Pametni i odaberite engleski, francuski ili nemački stil.",
+    "Podesite opcije za crte, tri tačke i razmake, proverite tačan broj zamena i kopirajte ili preuzmite .txt datoteku."
+  ],
+  "example": "Pretvaranje “Hello, world!” — it’s a ‘test’… (sa neprekidivim razmakom između “Hello,” i “world!”) u režimu Pametni → Ravni sa svim opcijama daje \"Hello, world!\" -- it's a 'test'... uz ukupno 8 zamena: 2 dvostruka navodnika, 3 jednostruka navodnika, 1 crtu, 1 znak za tri tačke i 1 razmak.",
+  "faqs": [
+    {
+      "q": "Zašto zaobljeni navodnici kvare kôd, JSON i CSV datoteke?",
+      "a": "Programski jezici, JSON parseri, SQL upiti i CSV alatke traže ravne ASCII navodnike (\" i ') kao graničnike. Zaobljeni znaci iz programa za obradu teksta ili imejla tretiraju se kao neočekivani Unicode znaci i izazivaju sintaksne greške."
+    },
+    {
+      "q": "Kako režim Ravni → Pametni obrađuje skraćenice kao ’90s?",
+      "a": "Apostrofi unutar reči (don't, it's, O'Brien) i uobičajena engleska skraćivanja na početku ('90s, '00s, 'tis, 'em, 'n') postaju završni apostrof (’) umesto početnog navodnika (‘). Znaci posle razmaka, početka reda ili otvorene zagrade postaju početni."
+    },
+    {
+      "q": "Koji stilovi navodnika su podržani u režimu Ravni → Pametni?",
+      "a": "Engleski stil koristi “ ” i ‘ ’, francuski dvostruke uglaste navodnike sa neprekidivim razmacima («\u00A0…\u00A0» i ‹\u00A0…\u00A0›), a nemački donje i gornje navodnike („…“ i ‚…‘). Apostrof unutar reči ostaje (’) u sva tri stila."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Izvorni tekst",
+    "clear": "Obriši",
+    "loadExample": "Učitaj primer",
+    "placeholder": "Nalepite tekst sa zaobljenim ili ravnim navodnicima…",
+    "modeLabel": "Smer pretvaranja",
+    "modeStraighten": "Pametni → Ravni",
+    "modeSmarten": "Ravni → Pametni",
+    "styleLabel": "Tipografski stil navodnika",
+    "styleEnglish": "Engleski (“ ” / ‘ ’)",
+    "styleFrench": "Francuski («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Nemački („…“ / ‚…‘)",
+    "convertDashesStraighten": "Pretvori crte (– → -, — → --)",
+    "convertDashesSmarten": "Pretvori crtice (-- / --- → —)",
+    "convertEllipsisStraighten": "Pretvori tri tačke (… → ...)",
+    "convertEllipsisSmarten": "Pretvori tri tačke (... → …)",
+    "convertSpaces": "Normalizuj neprekidive i tanke razmake",
+    "outputHeading": "Pretvoreni tekst",
+    "totalLabel": "Ukupno zamena",
+    "categoryHeading": "Kategorija",
+    "countHeading": "Zamenjeno",
+    "countDoubleQuotes": "Dvostruki navodnici",
+    "countSingleQuotes": "Jednostruki navodnici / apostrofi",
+    "countDashes": "Crte",
+    "countEllipses": "Tri tačke",
+    "countSpaces": "Posebni razmaci",
+    "emptyPrompt": "Nalepite tekst da pretvorite navodnike i vidite broj zamena.",
+    "errorLimit": "Unos premašuje ograničenje od 500 KB. Skratite tekst i pokušajte ponovo."
+  }
+}
