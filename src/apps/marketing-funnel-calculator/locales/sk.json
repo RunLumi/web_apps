@@ -1,0 +1,55 @@
+{
+  "name": "Kalkulačka marketingového lievika",
+  "title": "Výpočet CPM, CPC, CTR, CPA, ROAS a ROI pre reklamy",
+  "summary": "Vypočítajte CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, čistý zisk a ROI reklamného lievika.",
+  "description": "Vyhodnoťte výkon platených kampaní v prehliadači. Vypočítajte CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, zisk i ROI a exportujte CSV report.",
+  "keywords": "kalkulačka marketingového lievika cpm cpc ctr cvr cpa roas roi aov epc reklama",
+  "steps": [
+    "Zadajte celkové výdavky na reklamu spolu so zobrazeniami, kliknutiami, konverziami a tržbami.",
+    "Pozrite si ROAS a čistý zisk v prehľade a prejdite každý krok od CPM a CTR po CPA a ROI.",
+    "Skopírujte alebo stiahnite tabuľku metrík ako CSV report na vyhodnotenie kampane."
+  ],
+  "example": "Výdavok 2 500 $ za 200 000 zobrazení, 4 000 kliknutí, 120 konverzií a tržby 9 600 $ dáva 12,50 CPM, 2,00 % CTR, 0,625 CPC, 3,00 % CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7 100,00 zisk a 284,00 % ROI.",
+  "faqs": [
+    {
+      "q": "Aký je rozdiel medzi ROAS a ROI?",
+      "a": "ROAS delí hrubé tržby výdavkami na reklamu (napr. 9 600 / 2 500 = 3,84×). ROI najprv odpočíta výdavok a vyjadrí čistý zisk v percentách: (9 600 − 2 500) / 2 500 = 284,00 %."
+    },
+    {
+      "q": "Ako spolu súvisia CPM, CPC a CPA?",
+      "a": "CPM je cena za 1 000 zobrazení, CPC cena za kliknutie a CPA cena za konverziu. Pri vyššom CTR a CVR klesajú CPC aj CPA aj pri nezmenenom CPM."
+    },
+    {
+      "q": "Ako pomáhajú EPC a AOV pri analýze kampane?",
+      "a": "Výnos na kliknutie (EPC = tržby / kliknutia) porovnáte priamo s CPC. Priemerná hodnota objednávky (AOV) ukáže, či väčší košík znesie vyššie CPA."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Vstupy kampane",
+    "summaryHeading": "Výkon lievika",
+    "tableHeading": "Všetky metriky lievika",
+    "spend": "Výdavky na reklamu",
+    "impressions": "Zobrazenia",
+    "clicks": "Kliknutia",
+    "conversions": "Konverzie",
+    "revenue": "Tržby",
+    "resetDefaults": "Obnoviť predvolené",
+    "roasLabel": "Návratnosť výdavkov na reklamu (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Metrika",
+    "value": "Hodnota",
+    "cpm": "CPM (cena za 1 000 zobrazení)",
+    "ctr": "CTR (miera prekliku)",
+    "cpc": "CPC (cena za kliknutie)",
+    "cvr": "CVR (konverzný pomer)",
+    "cpa": "CPA (cena za konverziu)",
+    "aov": "AOV (priemerná objednávka)",
+    "epc": "EPC (tržby na kliknutie)",
+    "roas": "ROAS (návratnosť výdavkov)",
+    "profit": "Čistý zisk",
+    "roi": "ROI (návratnosť investície)",
+    "notApplicable": "Nedostupné",
+    "errorInvalid": "Zadajte nezáporné čísla do 1 000 000 000 000; zobrazenia, kliknutia a konverzie musia byť celé čísla.",
+    "clicksWarning": "Kliknutia prevyšujú zobrazenia, takže CTR presahuje 100 %. Skontrolujte vstupy."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Crno-beli / duoton filter",
+  "title": "Pretvorite fotografije u crno-bele ili duoton u pregledaču",
+  "summary": "Pretvorite fotografije u monohrom ili dvobojni duoton sa sopstvenim bojama senki i svetlih tonova.",
+  "description": "Pretvorite JPEG, PNG ili WebP slike u crno-bele ili duoton lokalno na uređaju. Podesite boje senki i svetla, kontrast i intenzitet.",
+  "keywords": "crno beli filter fotografije duoton sepija cijanotipija monohrom canvas",
+  "steps": [
+    "Prevucite ili izaberite JPEG, PNG ili WebP sliku do 20 MB i 24 megapiksela.",
+    "Izaberite šablon poput Crno-belo, Sepija ili Cijanotipija, ili sopstvene boje senki i svetla.",
+    "Podesite intenzitet i kontrast, izaberite PNG ili JPEG i preuzmite obrađenu sliku."
+  ],
+  "example": "Sa šablonom Sepija (senke #2b1d0e, svetla #f6e7cb, kontrast +10%, intenzitet 100%), piksel RGB(51, 153, 204) ima luminanciju 0,5294, prilagođenu na 0,5323, i postaje RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Kako se računa crno-bela osvetljenost?",
+      "a": "Filter koristi perceptivnu luminanciju Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B) da bi zelena delovala prirodno svetlije od plave, kao ljudskom oku."
+    },
+    {
+      "q": "Da li PNG izvoz čuva prozirnu pozadinu?",
+      "a": "Da. Obrada piksela ne menja alfa kanal. Izaberite PNG za prozirnost ili JPEG za manju datoteku sa belom pozadinom."
+    },
+    {
+      "q": "Da li se moje fotografije šalju na server?",
+      "a": "Ne. Dekodiranje, mapiranje boja i izvoz odvijaju se lokalno u Canvas API-ju vašeg pregledača."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Izaberite JPEG, PNG ili WebP sliku do 20 MB.",
+    "errorEncode": "Slika ne može da se obradi. Probajte drugu fotografiju ispod 24 megapiksela.",
+    "dropPrompt": "Prevucite fotografiju ovde",
+    "replaceImage": "Zameni sliku",
+    "chooseImage": "Izaberi sliku",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Šabloni",
+    "presetBw": "Crno-belo",
+    "presetSepia": "Sepija",
+    "presetCyanotype": "Cijanotipija",
+    "presetEmerald": "Smaragd",
+    "presetSunset": "Zalazak sunca",
+    "presetPlum": "Šljiva",
+    "shadowColor": "Boja senki",
+    "highlightColor": "Boja svetla",
+    "intensity": "Intenzitet",
+    "contrast": "Kontrast",
+    "output": "Izlaz",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Pregled",
+    "outputAlt": "Pregled filtrirane fotografije",
+    "downloadImage": "Preuzmi sliku",
+    "clear": "Obriši",
+    "processing": "Obrada…",
+    "emptyPrompt": "Izaberite fotografiju za početak"
+  }
+}

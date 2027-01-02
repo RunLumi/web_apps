@@ -1,0 +1,55 @@
+{
+  "name": "Calculadora d'embut de màrqueting",
+  "title": "Calculadora d'embut: CPM, CPC, CTR, CPA i ROAS",
+  "summary": "Calcula CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, benefici net i ROI al teu embut publicitari.",
+  "description": "Avalua campanyes de pagament al navegador. Calcula CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, benefici i ROI, i exporta un informe CSV.",
+  "keywords": "calculadora embut màrqueting cpm cpc ctr cvr cpa roas roi aov epc publicitat",
+  "steps": [
+    "Introdueix la inversió publicitària total juntament amb impressions, clics, conversions i ingressos atribuïts.",
+    "Revisa el ROAS i el benefici net al resum, i analitza cada etapa des de CPM i CTR fins a CPA i ROI.",
+    "Copia o descarrega la taula de mètriques com a informe CSV per revisar campanyes."
+  ],
+  "example": "Invertir 2.500 $ en 200.000 impressions, 4.000 clics, 120 conversions i 9.600 $ d'ingressos dona 12,50 CPM, 2,00% CTR, 0,625 CPC, 3,00% CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7.100,00 benefici i 284,00% ROI.",
+  "faqs": [
+    {
+      "q": "Quina diferència hi ha entre ROAS i ROI?",
+      "a": "El ROAS divideix els ingressos bruts per la despesa publicitària (9.600 / 2.500 = 3,84×). El ROI resta primer la despesa i expressa el benefici net en percentatge: (9.600 − 2.500) / 2.500 = 284,00%."
+    },
+    {
+      "q": "Com es relacionen CPM, CPC i CPA?",
+      "a": "CPM és el cost per 1.000 impressions, CPC el cost per clic i CPA el cost per conversió. Quan milloren el CTR i el CVR, el CPC i el CPA baixen encara que el CPM es mantingui."
+    },
+    {
+      "q": "Com ajuden EPC i AOV a analitzar campanyes?",
+      "a": "Els ingressos per clic (EPC = ingressos / clics) es comparen directament amb el CPC per mesurar rendibilitat. El tiquet mitjà (AOV) indica si una cistella més gran pot assumir un CPA més alt."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Dades de la campanya",
+    "summaryHeading": "Rendiment de l'embut",
+    "tableHeading": "Totes les mètriques",
+    "spend": "Despesa publicitària",
+    "impressions": "Impressions",
+    "clicks": "Clics",
+    "conversions": "Conversions",
+    "revenue": "Ingressos",
+    "resetDefaults": "Restableix valors",
+    "roasLabel": "Retorn de la despesa publicitària (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Mètrica",
+    "value": "Valor",
+    "cpm": "CPM (cost per 1.000 impressions)",
+    "ctr": "CTR (percentatge de clics)",
+    "cpc": "CPC (cost per clic)",
+    "cvr": "CVR (taxa de conversió)",
+    "cpa": "CPA (cost per adquisició)",
+    "aov": "AOV (tiquet mitjà)",
+    "epc": "EPC (ingressos per clic)",
+    "roas": "ROAS (retorn publicitari)",
+    "profit": "Benefici net",
+    "roi": "ROI (retorn de la inversió)",
+    "notApplicable": "N/D",
+    "errorInvalid": "Introdueix nombres no negatius fins a 1.000.000.000.000, amb enters per a impressions, clics i conversions.",
+    "clicksWarning": "Hi ha més clics que impressions, així que el CTR supera el 100%. Revisa les dades."
+  }
+}

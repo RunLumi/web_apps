@@ -1,0 +1,55 @@
+{
+  "name": "Marknadsföringstratt-kalkylator",
+  "title": "Kalkylator för CPM, CPC, CTR, CPA och ROAS",
+  "summary": "Beräkna CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, nettovinst och ROI för din annonsering.",
+  "description": "Utvärdera betald annonsering i webbläsaren. Räkna ut CPM, CTR, CPC, CVR, CPA, AOV, EPC, ROAS, vinst och ROI samt exportera en CSV-rapport.",
+  "keywords": "marknadsföringstratt kalkylator cpm cpc ctr cvr cpa roas roi aov epc annonsering",
+  "steps": [
+    "Ange total annonskostnad tillsammans med visningar, klick, konverteringar och tillskriven intäkt.",
+    "Granska ROAS och nettovinst i sammanfattningen och kontrollera varje steg från CPM och CTR till CPA och ROI.",
+    "Kopiera eller ladda ner tabellen med trattmått som CSV-rapport för kampanjgenomgångar."
+  ],
+  "example": "En budget på 2 500 $ för 200 000 visningar, 4 000 klick, 120 konverteringar och 9 600 $ i intäkt ger 12,50 CPM, 2,00 % CTR, 0,625 CPC, 3,00 % CVR, 20,83 CPA, 80,00 AOV, 2,40 EPC, 3,84× ROAS, 7 100,00 nettovinst och 284,00 % ROI.",
+  "faqs": [
+    {
+      "q": "Vad är skillnaden mellan ROAS och ROI?",
+      "a": "ROAS (Return on Ad Spend) delar bruttointäkten med annonskostnaden (t.ex. 9 600 / 2 500 = 3,84×). ROI drar bort kostnaden först och visar nettovinsten i procent av investeringen: (9 600 − 2 500) / 2 500 = 284,00 %."
+    },
+    {
+      "q": "Hur hänger CPM, CPC och CPA ihop?",
+      "a": "CPM är kostnad per 1 000 visningar, CPC kostnad per klick och CPA kostnad per konvertering. När klickfrekvens (CTR) och konverteringsgrad (CVR) ökar sjunker CPC och CPA även vid oförändrad CPM."
+    },
+    {
+      "q": "Hur hjälper EPC och AOV vid kampanjanalys?",
+      "a": "Intäkt per klick (EPC = intäkt / klick) jämförs direkt med CPC för att se klicklönsamhet. Genomsnittligt ordervärde (AOV = intäkt / konverteringar) visar om större kundvagnar klarar en högre CPA."
+    }
+  ],
+  "ui": {
+    "inputsHeading": "Kampanjindata",
+    "summaryHeading": "Trattresultat",
+    "tableHeading": "Alla trattmått",
+    "spend": "Annonskostnad",
+    "impressions": "Visningar",
+    "clicks": "Klick",
+    "conversions": "Konverteringar",
+    "revenue": "Intäkt",
+    "resetDefaults": "Återställ standard",
+    "roasLabel": "Avkastning på annonskostnad (ROAS)",
+    "roasSuffix": "×",
+    "metric": "Mått",
+    "value": "Värde",
+    "cpm": "CPM (kostnad per 1 000 visningar)",
+    "ctr": "CTR (klickfrekvens)",
+    "cpc": "CPC (kostnad per klick)",
+    "cvr": "CVR (konverteringsgrad)",
+    "cpa": "CPA (kostnad per konvertering)",
+    "aov": "AOV (genomsnittligt ordervärde)",
+    "epc": "EPC (intäkt per klick)",
+    "roas": "ROAS (avkastning på annonskostnad)",
+    "profit": "Nettovinst",
+    "roi": "ROI (avkastning på investering)",
+    "notApplicable": "Ej tillämplig",
+    "errorInvalid": "Ange icke-negativa tal upp till 1 000 000 000 000, med heltal för visningar, klick och konverteringar.",
+    "clicksWarning": "Antalet klick är högre än visningarna, så CTR överstiger 100 %. Kontrollera värdena."
+  }
+}

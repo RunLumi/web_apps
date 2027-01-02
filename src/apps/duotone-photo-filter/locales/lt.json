@@ -1,0 +1,55 @@
+{
+  "name": "Nespalvotas / dviejų tonų filtras",
+  "title": "Nespalvotas ir duotono nuotraukų filtras naršyklėje",
+  "summary": "Paverskite nuotraukas monochrominėmis arba dviejų tonų su pasirinktomis šešėlių ir šviesių vietų spalvomis.",
+  "description": "Konvertuokite JPEG, PNG arba WebP į nespalvotas ar dviejų tonų nuotraukas tiesiai įrenginyje. Derinkite šešėlius, šviesas, kontrastą ir stiprumą.",
+  "keywords": "nespalvotas nuotraukų filtras duotonas sepija cianotipija monochromas canvas",
+  "steps": [
+    "Nutempkite arba pasirinkite JPEG, PNG ar WebP vaizdą iki 20 MB ir 24 megapikselių.",
+    "Pasirinkite paruoštą stilių (Nespalvotas, Sepija, Cianotipija) arba savas šešėlių ir šviesų spalvas.",
+    "Sureguliuokite stiprumą ir kontrastą, pasirinkite PNG ar JPEG ir atsisiųskite nuotrauką."
+  ],
+  "example": "Su Sepijos stiliumi (šešėliai #2b1d0e, šviesos #f6e7cb, kontrastas +10 %, stiprumas 100 %) pikselio RGB(51, 153, 204) skaistis yra 0,5294, pakoreguotas iki 0,5323, ir virsta RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Kaip skaičiuojamas nespalvotas skaistis?",
+      "a": "Filtras naudoja Rec. 709 suvokiamą skaistį (0,2126 × R + 0,7152 × G + 0,0722 × B), todėl žalia atrodo šviesesnė už mėlyną, kaip ir žmogaus akiai."
+    },
+    {
+      "q": "Ar PNG eksportas išlaiko skaidrų foną?",
+      "a": "Taip. Apdorojimas nepakeičia pikselių alfa kanalo. Rinkitės PNG skaidrumui arba JPEG mažesniam failui su baltu fonu."
+    },
+    {
+      "q": "Ar mano nuotraukos siunčiamos į serverį?",
+      "a": "Ne. Dekodavimas, spalvų priskyrimas ir eksportas vyksta lokaliai naršyklės Canvas API."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Pasirinkite JPEG, PNG arba WebP vaizdą iki 20 MB.",
+    "errorEncode": "Šio vaizdo apdoroti nepavyko. Išbandykite kitą nuotrauką iki 24 megapikselių.",
+    "dropPrompt": "Numeskite nuotrauką čia",
+    "replaceImage": "Pakeisti vaizdą",
+    "chooseImage": "Pasirinkti vaizdą",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Stiliai",
+    "presetBw": "Nespalvotas",
+    "presetSepia": "Sepija",
+    "presetCyanotype": "Cianotipija",
+    "presetEmerald": "Smaragdas",
+    "presetSunset": "Saulėlydis",
+    "presetPlum": "Slyva",
+    "shadowColor": "Šešėlių spalva",
+    "highlightColor": "Šviesų spalva",
+    "intensity": "Stiprumas",
+    "contrast": "Kontrastas",
+    "output": "Išvestis",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Peržiūra",
+    "outputAlt": "Filtruotos nuotraukos peržiūra",
+    "downloadImage": "Atsisiųsti vaizdą",
+    "clear": "Išvalyti",
+    "processing": "Apdorojama…",
+    "emptyPrompt": "Norėdami pradėti, pasirinkite nuotrauką"
+  }
+}
