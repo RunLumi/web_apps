@@ -361,7 +361,39 @@ describe('formula neutralization & exporters', () => {
     assert.equal(neutralizeFormulaCell('-1+1'), "'-1+1");
     assert.equal(neutralizeFormulaCell('@SUM(1)'), "'@SUM(1)");
     assert.equal(neutralizeFormulaCell('-15.50'), '-15.50');
+    assert.equal(neutralizeFormulaCell('+42'), '+42');
     assert.equal(neutralizeFormulaCell('normal text'), 'normal text');
+  });
+
+  it('neutralizes triggers after whitespace, control chars, BOM, newline, and full-width chars', () => {
+    const payloads = [
+      '   =SUM(A1:A2)',
+      '\u0000=1+1',
+      '\u000b=1+1',
+      '\u007f=1+1',
+      '\u0085=1+1',
+      '\u009f+1+1',
+      '\uFEFF=1+1',
+      '\u00A0@SUM(1)',
+      '＝SUM(A1:A2)',
+      '＋cmd',
+      '－1+1',
+      '＠SUM(1)',
+      '\uFEFF＝1+1',
+      '\t-15.50',
+      '\r-15.50',
+      '\n-15.50',
+      '\uFEFF-15.50',
+      ' -15.50',
+      '\nfoo',
+    ];
+    for (const payload of payloads) {
+      assert.equal(neutralizeFormulaCell(payload), `'${payload}`, `failed for ${JSON.stringify(payload)}`);
+    }
+    const csv = exportTable(['hdr'], [['\uFEFF=1+1', '＝2+2', '\nbar']], 'csv', { formulaSafe: true });
+    assert.equal(csv.content, 'hdr\n\'\uFEFF=1+1,\'＝2+2,"\'\nbar"');
+    const unsafe = exportTable(['hdr'], [['\uFEFF=1+1']], 'csv', { formulaSafe: false });
+    assert.equal(unsafe.content, 'hdr\n\uFEFF=1+1');
   });
 
   it('exports CSV, TSV, and JSON safely', () => {
