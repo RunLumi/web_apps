@@ -1,0 +1,59 @@
+{
+  "name": "Generator datoteke .gitignore",
+  "title": "Generator .gitignore: Node.js, Python, Rust in Docker",
+  "summary": "Združite 30 izbranih predlog .gitignore z odstranjevanjem podvojitev, lastnimi pravili, iskanjem in prenosom.",
+  "description": "Ustvarite .gitignore v brskalniku iz 30 predlog: Node.js, Python, Rust, Docker, VS Code in .env. Odstranite podvojitve in dodajte svoja pravila.",
+  "keywords": "generator gitignore predloga gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Izberite hitri komplet ali poiščite in vključite katere koli od 30 predlog za jezike, ogrodja, urejevalnike IDE, operacijske sisteme in skrivnosti.",
+    "Po želji dodajte projektna pravila v polje lastnih vzorcev in pustite odstranjevanje podvojitev vključeno, da se ohranijo naslovi razdelkov.",
+    "Preglejte predogled datoteke .gitignore in število pravil, nato kopirajte izpis ali neposredno prenesite datoteko."
+  ],
+  "example": "Komplet Full-stack monorepo (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows in .env / Secrets) združi 8 predlog in 101 surovo pravilo. Z odstranjevanjem podvojitev se izbriše 10 podvojenih vnosov (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log in *.pid) ob ohranitvi naslovov razdelkov, kar da 91 edinstvenih pravil v 106 vrsticah in ohrani !.env.example sleden takoj za .env.*.",
+  "faqs": [
+    {
+      "q": "Datoteka je v .gitignore, a jo Git še vedno sledi. Kako to odpravim?",
+      "a": "Vzorec v .gitignore vpliva samo na nesledene datoteke. Če želite prenehati slediti že uveljavljeni datoteki in jo ohraniti na disku, zaženite `git rm --cached path/to/file` (za mapo `git rm -r --cached path/to/dir`) in spremembo uveljavite. Nadaljnje spremembe bodo prezrte."
+    },
+    {
+      "q": "Zakaj prezreti datoteke .env, vendar uveljaviti .env.example?",
+      "a": "Prave datoteke .env pogosto vsebujejo ključe API, naslove podatkovnih baz in zasebne žetone, ki ne sodijo v zgodovino Git. Čist .env.example z vzorčnimi vrednostmi dokumentira spremenljivke za ekipo in CI. Generator postavi !.env.example, !.env.sample in !.env.template takoj za .env.*, da ostanejo primeri sledeni."
+    },
+    {
+      "q": "Kaj sodi v globalni .gitignore in kaj v datoteko repozitorija?",
+      "a": "Izdelke gradnje, mape odvisnosti in skupne izhode ogrodij (npr. node_modules/, dist/, __pycache__/ in target/) dajte v .gitignore repozitorija, da imajo vsi enaka pravila. Osebne datoteke urejevalnika in OS (npr. .DS_Store, Thumbs.db ali Vim swap) dajte v globalno datoteko z `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Išči tehnologije",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Hitri kompleti",
+    "presetJsTsWeb": "Spletna aplikacija JS/TS",
+    "presetPythonDataApi": "Python podatki/API",
+    "presetRustCli": "CLI za Rust",
+    "presetFullstackMonorepo": "Full-stack monorepo",
+    "templatesHeading": "Predloge tehnologij",
+    "selectDefault": "Ponastavi privzeto",
+    "clearAll": "Počisti vse",
+    "noSearchMatches": "Nobena predloga ne ustreza iskanju.",
+    "groupLanguages": "Jeziki in okolja",
+    "groupFrameworks": "Ogrodja in gradnja",
+    "groupIdes": "IDE in urejevalniki",
+    "groupOs": "OS in skrivnosti",
+    "customRulesLabel": "Lastni vzorci (eden na vrstico)",
+    "customRulesPlaceholder": "# Pravila za projekt\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Podpira komentarje #, / na koncu za mape in ! za ponovno vključitev datotek.",
+    "deduplicateLabel": "Odstrani podvojena pravila",
+    "outputHeading": "Ustvarjen .gitignore",
+    "previewLabel": "Predogled .gitignore",
+    "statTemplates": "Predloge",
+    "statRules": "Pravila",
+    "statDuplicates": "Odstranjene podvojitve",
+    "statLines": "Vrstice",
+    "selectedHeading": "Izbrano",
+    "noSelected": "Nič",
+    "emptyState": "Izberite eno ali več predlog ali dodajte lastne vzorce za ustvarjanje datoteke .gitignore.",
+    "errorCustomTooLong": "Lastni vzorci presegajo omejitev 4.000 znakov.",
+    "errorTooManyTemplates": "Hkrati lahko izberete do 30 predlog."
+  }
+}

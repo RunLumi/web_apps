@@ -1,0 +1,59 @@
+{
+  "name": "Generator .gitignore datoteke",
+  "title": "Generator .gitignore: Node.js, Python, Rust i Docker",
+  "summary": "Kombinujte 30 odabranih .gitignore šablona uz uklanjanje duplikata, sopstvena pravila, pretragu i preuzimanje.",
+  "description": "Napravite .gitignore u pregledaču od 30 šablona: Node.js, Python, Rust, Docker, VS Code i .env. Uklonite duplikate i dodajte sopstvena pravila.",
+  "keywords": "generator gitignore šablon gitignore nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "Izaberite brzi skup ili pretražite i uključite bilo koji od 30 šablona za jezike, radne okvire, IDE alate, operativne sisteme i tajne.",
+    "Po želji dodajte pravila projekta u polje prilagođenih obrazaca i ostavite uključeno uklanjanje duplikata uz očuvanje naslova sekcija.",
+    "Pregledajte generisani .gitignore i broj pravila, zatim kopirajte izlaz ili direktno preuzmite datoteku."
+  ],
+  "example": "Izbor skupa Full-stack monorepo (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows i .env / Secrets) spaja 8 šablona i 101 sirovo pravilo. Uz uključeno uklanjanje duplikata briše se 10 ponovljenih unosa (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log i *.pid) uz čuvanje naslova sekcija, što daje 91 jedinstveno pravilo u 106 redova i zadržava praćenje !.env.example odmah posle .env.*.",
+  "faqs": [
+    {
+      "q": "Datoteka je u .gitignore, ali je Git i dalje prati. Kako da to rešim?",
+      "a": "Obrazac u .gitignore utiče samo na nepraćene datoteke. Da prestanete da pratite već komitovanu datoteku dok ostaje na disku, pokrenite `git rm --cached path/to/file` (za direktorijum `git rm -r --cached path/to/dir`) i komitujte izmenu. Buduće izmene biće ignorisane."
+    },
+    {
+      "q": "Zašto ignorisati .env datoteke, a komitovati .env.example?",
+      "a": "Prave .env datoteke često sadrže API ključeve, adrese baza podataka i privatne tokene koji ne smeju u Git istoriju. Čisti .env.example sa primerima vrednosti dokumentuje promenljive za tim i CI. Generator postavlja !.env.example, !.env.sample i !.env.template odmah posle .env.* da bi primeri ostali praćeni."
+    },
+    {
+      "q": "Šta ide u globalni .gitignore, a šta u .gitignore repozitorijuma?",
+      "a": "Artifakte gradnje, direktorijume zavisnosti i zajedničke izlaze okvira (npr. node_modules/, dist/, __pycache__/ i target/) stavite u .gitignore repozitorijuma da ceo tim deli ista pravila. Lične datoteke uređivača i OS šum (npr. .DS_Store, Thumbs.db ili Vim swap datoteke) stavite u globalnu datoteku preko `git config --global core.excludesfile ~/.gitignore_global`."
+    }
+  ],
+  "ui": {
+    "searchLabel": "Pretraži tehnologije",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "Brzi skupovi",
+    "presetJsTsWeb": "JS/TS veb aplikacija",
+    "presetPythonDataApi": "Python podaci/API",
+    "presetRustCli": "CLI za Rust",
+    "presetFullstackMonorepo": "Full-stack monorepo",
+    "templatesHeading": "Šabloni tehnologija",
+    "selectDefault": "Vrati podrazumevano",
+    "clearAll": "Obriši sve",
+    "noSearchMatches": "Nijedan šablon ne odgovara pretrazi.",
+    "groupLanguages": "Jezici i okruženja",
+    "groupFrameworks": "Okviri i gradnja",
+    "groupIdes": "IDE i uređivači",
+    "groupOs": "OS i tajne",
+    "customRulesLabel": "Prilagođeni obrasci (jedan po redu)",
+    "customRulesPlaceholder": "# Pravila za projekat\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "Podržava komentare #, / na kraju za direktorijume i ! za ponovno uključivanje datoteka.",
+    "deduplicateLabel": "Ukloni preklapajuća pravila",
+    "outputHeading": "Generisani .gitignore",
+    "previewLabel": "Pregled .gitignore",
+    "statTemplates": "Šabloni",
+    "statRules": "Pravila",
+    "statDuplicates": "Uklonjeni duplikati",
+    "statLines": "Redovi",
+    "selectedHeading": "Izabrano",
+    "noSelected": "Ništa",
+    "emptyState": "Izaberite jedan ili više šablona ili dodajte prilagođene obrasce za izradu datoteke .gitignore.",
+    "errorCustomTooLong": "Prilagođeni obrasci premašuju ograničenje od 4.000 znakova.",
+    "errorTooManyTemplates": "Možete izabrati najviše 30 šablona odjednom."
+  }
+}

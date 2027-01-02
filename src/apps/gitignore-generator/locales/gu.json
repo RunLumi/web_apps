@@ -1,0 +1,59 @@
+{
+  "name": ".gitignore ફાઇલ જનરેટર",
+  "title": "Node.js, Python, Rust, Docker .gitignore જનરેટર",
+  "summary": "ડુપ્લિકેટ હટાવવા, કસ્ટમ નિયમો, શોધ અને ડાઉનલોડ સાથે 30 પસંદ કરેલા .gitignore ટેમ્પ્લેટ જોડો.",
+  "description": "બ્રાઉઝરમાં 30 ટેમ્પ્લેટમાંથી .gitignore બનાવો: Node.js, Python, Rust, Docker, VS Code અને .env. ડુપ્લિકેટ હટાવી પોતાના નિયમો ઉમેરો.",
+  "keywords": "gitignore જનરેટર gitignore ટેમ્પ્લેટ nodejs python rust docker terraform vscode env secrets git",
+  "steps": [
+    "ભાષાઓ, ફ્રેમવર્ક, IDE, OS અને સિક્રેટ ફાઇલો માટે ઝડપી પ્રીસેટ પસંદ કરો અથવા 30 ટેમ્પ્લેટમાંથી શોધીને ચાલુ કરો.",
+    "પ્રોજેક્ટના ખાસ નિયમો કસ્ટમ પેટર્ન બોક્સમાં ઉમેરો અને વિભાગ શીર્ષકો સાચવી પુનરાવર્તન હટાવવા ડીડુપ્લિકેશન ચાલુ રાખો.",
+    "બનેલા .gitignore નું પૂર્વાવલોકન અને નિયમોની ગણતરી જુઓ, પછી કોપી કરો અથવા ફાઇલ સીધી ડાઉનલોડ કરો."
+  ],
+  "example": "Full-stack મોનોરેપો પ્રીસેટ (Node.js, TypeScript, Next.js, Docker, VS Code, macOS, Windows અને .env / Secrets) 8 ટેમ્પ્લેટ અને 101 મૂળ નિયમો જોડે છે. ડીડુપ્લિકેશન ચાલુ હોય ત્યારે 10 પુનરાવર્તિત એન્ટ્રી (dist/, build/, out/, coverage/, *.tsbuildinfo, node_modules/, *.log અને *.pid) શીર્ષકો સાચવીને હટાવાય છે, જેથી 106 લીટીઓમાં 91 અનન્ય નિયમો બને છે અને !.env.example બરાબર .env.* પછી ટ્રેક રહે છે.",
+  "faqs": [
+    {
+      "q": "એક ફાઇલ .gitignore માં છે, છતાં Git તેને ટ્રેક કરે છે. કેવી રીતે સુધારવું?",
+      "a": ".gitignore નિયમો ફક્ત અનટ્રેક ફાઇલો પર લાગુ પડે છે. પહેલેથી કમિટ કરેલી ફાઇલ ડિસ્ક પર રાખીને ટ્રેકિંગ બંધ કરવા `git rm --cached path/to/file` (ફોલ્ડર માટે `git rm -r --cached path/to/dir`) ચલાવી કમિટ કરો. આગળના ફેરફારો અવગણાશે."
+    },
+    {
+      "q": ".env ફાઇલો અવગણીને .env.example કેમ કમિટ કરવી જોઈએ?",
+      "a": "સાચી .env ફાઇલોમાં API કી, ડેટાબેઝ URL અને ખાનગી ટોકન હોય છે જે Git ઇતિહાસમાં ન જવા જોઈએ. નમૂના મૂલ્યો સાથેની .env.example ટીમ અને CI માટે જરૂરી વેરિયેબલ દર્શાવે છે. આ ટૂલ !.env.example, !.env.sample અને !.env.template બરાબર .env.* પછી મૂકે છે."
+    },
+    {
+      "q": "ગ્લોબલ .gitignore અને રિપોઝિટરી .gitignore માં શું રાખવું?",
+      "a": "બિલ્ડ આઉટપુટ, ડિપેન્ડન્સી ફોલ્ડર અને સહિયારા ફ્રેમવર્ક આઉટપુટ (જેમ કે node_modules/, dist/, __pycache__/ અને target/) રિપોઝિટરી .gitignore માં રાખો. અંગત એડિટર અને OS ફાઇલો (જેમ કે .DS_Store, Thumbs.db કે Vim swap) `git config --global core.excludesfile ~/.gitignore_global` દ્વારા ગ્લોબલ ફાઇલમાં રાખો."
+    }
+  ],
+  "ui": {
+    "searchLabel": "ટેમ્પ્લેટ શોધો",
+    "searchPlaceholder": "Node, Python, VS Code, Docker…",
+    "presetsHeading": "ઝડપી પ્રીસેટ",
+    "presetJsTsWeb": "JS/TS વેબ એપ",
+    "presetPythonDataApi": "Python ડેટા/API",
+    "presetRustCli": "Rust CLI ટૂલ",
+    "presetFullstackMonorepo": "Full-stack મોનોરેપો",
+    "templatesHeading": "સ્ટેક ટેમ્પ્લેટ",
+    "selectDefault": "ડિફોલ્ટ પર પાછા જાઓ",
+    "clearAll": "બધું સાફ કરો",
+    "noSearchMatches": "તમારી શોધ સાથે કોઈ ટેમ્પ્લેટ મેળ ખાતું નથી.",
+    "groupLanguages": "ભાષાઓ અને રનટાઇમ",
+    "groupFrameworks": "ફ્રેમવર્ક અને બિલ્ડ",
+    "groupIdes": "IDE અને એડિટર",
+    "groupOs": "OS અને સિક્રેટ્સ",
+    "customRulesLabel": "કસ્ટમ પેટર્ન (લીટી દીઠ એક)",
+    "customRulesPlaceholder": "# પ્રોજેક્ટના ખાસ નિયમો\n*.local.json\n/tmp/uploads/",
+    "customRulesHelp": "# ટિપ્પણીઓ, ફોલ્ડર માટે અંતે / અને ફાઇલ ફરી ઉમેરવા ! ને સમર્થન આપે છે.",
+    "deduplicateLabel": "પુનરાવર્તિત નિયમો હટાવો",
+    "outputHeading": "બનેલું .gitignore",
+    "previewLabel": ".gitignore પૂર્વાવલોકન",
+    "statTemplates": "ટેમ્પ્લેટ",
+    "statRules": "નિયમો",
+    "statDuplicates": "હટાવેલા ડુપ્લિકેટ",
+    "statLines": "લીટીઓ",
+    "selectedHeading": "પસંદ કરેલ",
+    "noSelected": "કોઈ નહીં",
+    "emptyState": ".gitignore ફાઇલ બનાવવા એક અથવા વધુ ટેમ્પ્લેટ પસંદ કરો અથવા કસ્ટમ પેટર્ન ઉમેરો.",
+    "errorCustomTooLong": "કસ્ટમ પેટર્ન 4,000 અક્ષરોની મર્યાદાથી વધુ છે.",
+    "errorTooManyTemplates": "એક સમયે વધુમાં વધુ 30 ટેમ્પ્લેટ પસંદ કરી શકાય છે."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "צללי הגבהה (Elevation)",
+  "title": "מדריך צללים ל-Material, iOS ו-Tailwind v4",
+  "summary": "השוו סולמות צללים של Material, iOS, Tailwind v4 ו-SaaS, כווננו גוון ושקיפות וייצאו טוקנים.",
+  "description": "השוו סולמות box-shadow של Material, iOS, Tailwind v4 ו-SaaS על משטח בהיר או כהה. התאימו גוון ושקיפות והעתיקו CSS או טוקנים.",
+  "keywords": "צללי הגבהה elevation shadows material design ios macos tailwind css v4 טוקנים מצב כהה box-shadow",
+  "steps": [
+    "בחרו סולם של מערכת עיצוב (‎Material, iOS / macOS, Tailwind‎ או ‎Minimal SaaS‎) ועברו בין משטח תצוגה בהיר לכהה.",
+    "כווננו את גוון הצל, מכפיל השקיפות (‎0.5×‎ עד ‎2.0×‎) והדגשת מסגרת פנימית אופציונלית למצב כהה.",
+    "בחרו כרטיס מוגבה ולחצו על \"העתקת box-shadow\" כדי להעתיק את ההכרזה המדויקת, או ייצאו את כל הסולם כמשתני CSS, טוקנים של ‎Tailwind v4 @theme‎ או ‎JSON‎."
+  ],
+  "example": "בחירה ברמה 4 של Material בגוון צפחה קריר (‎#0f172a‎) במכפיל שקיפות 1.5× מפיקה: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "למה מערכות הגבהה משלבות שכבות של צל ראשי וצל סביבתי?",
+      "a": "צל בודד נראה לעיתים שטוח או עכור. שילוב של צל ראשי הדוק וכהה (אור מכוון) עם צל סביבתי רך ורחב (אור חדר מפוזר) מדמה משטחים פיזיים ושומר על עומק ברור ברמות נמוכות וגבוהות."
+    },
+    {
+      "q": "כיצד כדאי לטפל בהגבהה במצב כהה?",
+      "a": "צללים כהים נבלעים ברקע כמעט שחור ומאבדים הפרדה חזותית. הפעלת הדגשת המסגרת במצב כהה מוסיפה ‎inset 0 0 0 1px rgba(255, 255, 255, 0.08)‎ ומעניקה לכרטיסים קצה שקוף למחצה וחד לצד רקע מעט בהיר יותר."
+    },
+    {
+      "q": "איך עובדים טוקני צללים של @theme ב-Tailwind v4?",
+      "a": "ב-‎Tailwind CSS v4‎, הגדרת משתני ‎--shadow-*‎ בתוך בלוק ‎@theme‎ יוצרת אוטומטית מחלקות ‎shadow-*‎ תואמות. ייצאו את סולם ‎Tailwind v4‎ והדביקו אותו בקובץ הסגנון הראשי כדי להשתמש בטוקנים כמו ‎shadow-md‎ או ‎shadow-material-4‎."
+    }
+  ],
+  "ui": {
+    "systemLabel": "מערכת עיצוב",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "גוון הצל",
+    "tintBlack": "שחור טהור",
+    "tintSlate": "צפחה קריר",
+    "tintIndigo": "אינדיגו עמוק",
+    "tintMidnight": "כחול חצות",
+    "tintHexLabel": "צבע Hex מותאם אישית",
+    "invalidTint": "הזינו צבע Hex תקין בן 3 או 6 ספרות (לדוגמה #0f172a).",
+    "opacityLabel": "מכפיל שקיפות",
+    "surfaceLabel": "משטח תצוגה",
+    "surfaceLight": "בהיר",
+    "surfaceDark": "כהה",
+    "darkHighlight": "הדגשת מסגרת במצב כהה",
+    "darkHighlightHint": "מוסיף מסגרת פנימית עדינה כדי שהכרטיסים יישארו חדים על רקע כהה:",
+    "galleryTitle": "גלריית הגבהה",
+    "galleryHint": "בחרו כרטיס כדי לבדוק ולהעתיק את כלל ה-box-shadow המדויק שלו.",
+    "layerSingular": "שכבה",
+    "layerPlural": "שכבות",
+    "layerNone": "שטוח",
+    "inspectorTitle": "רמת הגבהה שנבחרה",
+    "levelLabel": "רמה",
+    "copyRule": "העתקת box-shadow",
+    "exportTitle": "ייצוא הסולם המלא",
+    "formatCss": "משתני CSS",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "העתקת סולם"
+  }
+}

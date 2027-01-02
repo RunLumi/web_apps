@@ -1,0 +1,60 @@
+{
+  "name": "Cienie elewacji",
+  "title": "Skale cieni Material, iOS i Tailwind v4",
+  "summary": "Porównuj skale cieni Material, iOS, Tailwind v4 i SaaS, dopasuj odcień i krycie oraz eksportuj tokeny.",
+  "description": "Porównuj skale box-shadow Material, iOS, Tailwind v4 i SaaS na jasnym i ciemnym tle. Dostosuj odcień oraz krycie, kopiuj CSS i eksportuj tokeny.",
+  "keywords": "cienie elewacji elevation shadows material design ios macos tailwind css v4 tokeny dark mode box-shadow",
+  "steps": [
+    "Wybierz skalę systemu projektowego (Material, iOS / macOS, Tailwind lub Minimal SaaS) i przełączaj między jasną a ciemną powierzchnią podglądu.",
+    "Dostosuj odcień cienia, mnożnik krycia (0,5× do 2,0×) oraz opcjonalne podświetlenie krawędzi dla trybu ciemnego.",
+    "Zaznacz dowolną kartę i kliknij „Kopiuj box-shadow”, aby skopiować dokładną regułę, albo wyeksportuj całą skalę jako zmienne CSS, tokeny @theme Tailwind v4 lub JSON."
+  ],
+  "example": "Wybór poziomu 4 w Material z odcieniem Chłodny łupek (#0f172a) i kryciem 1,5× daje: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Dlaczego systemy elewacji łączą cień główny i rozproszony?",
+      "a": "Pojedynczy cień często wygląda płasko lub ciężko. Połączenie ostrzejszego, ciemniejszego cienia głównego (światło kierunkowe) z miękkim, szerszym cieniem rozproszonym (światło otoczenia) naśladuje fizyczne powierzchnie i zachowuje czytelną głębię na niskich i wysokich poziomach."
+    },
+    {
+      "q": "Jak stosować cienie elewacji w trybie ciemnym?",
+      "a": "Ciemne cienie zlewają się z prawie czarnym tłem i tracą separację. Włączenie podświetlenia krawędzi dodaje inset 0 0 0 1px rgba(255, 255, 255, 0.08), dając uniesionym kartom wyraźną półprzezroczystą krawędź obok nieco jaśniejszego wypełnienia."
+    },
+    {
+      "q": "Jak działają tokeny cieni @theme w Tailwind v4?",
+      "a": "W Tailwind CSS v4 zdefiniowanie zmiennych --shadow-* wewnątrz bloku @theme automatycznie tworzy klasy narzędziowe shadow-*. Wyeksportuj skalę Tailwind v4 i wklej ją do głównego arkusza stylów, by używać klas takich jak shadow-md lub shadow-material-4."
+    }
+  ],
+  "ui": {
+    "systemLabel": "System projektowy",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Odcień cienia",
+    "tintBlack": "Czysta czerń",
+    "tintSlate": "Chłodny łupek",
+    "tintIndigo": "Głębokie indygo",
+    "tintMidnight": "Granat nocy",
+    "tintHexLabel": "Własny kolor hex",
+    "invalidTint": "Wpisz poprawny 3- lub 6-znakowy kolor hex (na przykład #0f172a).",
+    "opacityLabel": "Mnożnik krycia",
+    "surfaceLabel": "Powierzchnia podglądu",
+    "surfaceLight": "Jasna",
+    "surfaceDark": "Ciemna",
+    "darkHighlight": "Krawędź w trybie ciemnym",
+    "darkHighlightHint": "Dodaje subtelną krawędź wewnętrzną, by karty pozostały wyraźne na ciemnym tle:",
+    "galleryTitle": "Galeria elewacji",
+    "galleryHint": "Wybierz kartę, aby podejrzeć i skopiować jej dokładną regułę box-shadow.",
+    "layerSingular": "warstwa",
+    "layerPlural": "warstwy",
+    "layerNone": "płaska",
+    "inspectorTitle": "Wybrana elewacja",
+    "levelLabel": "Poziom",
+    "copyRule": "Kopiuj box-shadow",
+    "exportTitle": "Eksportuj całą skalę",
+    "formatCss": "Zmienne CSS",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Kopiuj skalę"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Ombres d'elevació",
+  "title": "Referència d'ombres Material, iOS i Tailwind v4",
+  "summary": "Compara escales d'ombres Material, iOS, Tailwind v4 i SaaS, ajusta matís i opacitat i exporta tokens.",
+  "description": "Compara escales box-shadow de Material, iOS, Tailwind v4 i SaaS en superfície clara o fosca. Ajusta matís i opacitat, copia CSS o exporta tokens.",
+  "keywords": "ombres elevació elevation shadows material design ios macos tailwind css v4 tokens mode fosc box-shadow",
+  "steps": [
+    "Tria l'escala d'un sistema de disseny (Material, iOS / macOS, Tailwind o Minimal SaaS) i alterna entre superfície clara i fosca.",
+    "Ajusta el matís de l'ombra, el multiplicador d'opacitat (de 0,5× a 2,0×) i el ressaltat interior opcional per al mode fosc.",
+    "Selecciona qualsevol targeta i prem «Copia box-shadow» per copiar la declaració exacta, o exporta tota l'escala com a variables CSS, tokens @theme de Tailwind v4 o JSON."
+  ],
+  "example": "Seleccionant Material nivell 4 amb el matís Pissarra freda (#0f172a) i opacitat 1,5× s'obté: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Per què els sistemes d'elevació combinen ombra principal i ambiental?",
+      "a": "Una sola ombra sovint sembla plana o bruta. Combinar una ombra principal més ajustada i fosca (llum direccional) amb una ombra ambiental més suau i ampla (llum difusa) imita les superfícies físiques i manté clara la profunditat a cada nivell."
+    },
+    {
+      "q": "Com haig de gestionar l'elevació en mode fosc?",
+      "a": "Les ombres fosques es fonen amb fons gairebé negres i perden separació visual. Activar el ressaltat de vora afegeix inset 0 0 0 1px rgba(255, 255, 255, 0.08), donant a les targetes un contorn translúcid nítid juntament amb fons lleugerament més clars."
+    },
+    {
+      "q": "Com funcionen els tokens d'ombres @theme a Tailwind v4?",
+      "a": "A Tailwind CSS v4, definir variables --shadow-* dins d'un bloc @theme genera automàticament les classes shadow-* corresponents. Exporta l'escala Tailwind v4 i enganxa-la al full d'estils principal per fer servir tokens com shadow-md o shadow-material-4."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Sistema de disseny",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Matís de l'ombra",
+    "tintBlack": "Negre pur",
+    "tintSlate": "Pissarra freda",
+    "tintIndigo": "Indi profund",
+    "tintMidnight": "Blau mitjanit",
+    "tintHexLabel": "Color hex personalitzat",
+    "invalidTint": "Introdueix un color hex vàlid de 3 o 6 dígits (per exemple #0f172a).",
+    "opacityLabel": "Multiplicador d'opacitat",
+    "surfaceLabel": "Superfície de previsualització",
+    "surfaceLight": "Clara",
+    "surfaceDark": "Fosca",
+    "darkHighlight": "Ressaltat de vora en mode fosc",
+    "darkHighlightHint": "Afegeix una vora interior subtil perquè les targetes es vegin nítides sobre fons fosc:",
+    "galleryTitle": "Galeria d'elevació",
+    "galleryHint": "Selecciona una targeta per inspeccionar i copiar la seva regla box-shadow exacta.",
+    "layerSingular": "capa",
+    "layerPlural": "capes",
+    "layerNone": "plana",
+    "inspectorTitle": "Elevació seleccionada",
+    "levelLabel": "Nivell",
+    "copyRule": "Copia box-shadow",
+    "exportTitle": "Exporta tota l'escala",
+    "formatCss": "Variables CSS",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Copia escala"
+  }
+}

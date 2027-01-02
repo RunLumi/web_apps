@@ -1,0 +1,60 @@
+{
+  "name": "Höjdskuggor",
+  "title": "Skuggreferens för Material, iOS & Tailwind v4",
+  "summary": "Jämför skuggskalor från Material, iOS, Tailwind v4 och SaaS, justera ton och opacitet och exportera tokens.",
+  "description": "Jämför box-shadow-skalor för Material, iOS, Tailwind v4 och SaaS på ljus eller mörk yta. Justera ton och opacitet, kopiera CSS eller exportera tokens.",
+  "keywords": "höjdskuggor elevation shadows material design ios macos tailwind css v4 design tokens mörkt läge box-shadow",
+  "steps": [
+    "Välj en designsystemsskala (Material, iOS / macOS, Tailwind eller Minimal SaaS) och växla mellan ljus och mörk förhandsvisningsyta.",
+    "Justera skuggans färgton, opacitetsmultiplikator (0,5× till 2,0×) och valfri inre kantlinje för mörkt läge.",
+    "Markera ett kort och klicka på ”Kopiera box-shadow” för att kopiera exakt deklaration, eller exportera hela skalan som CSS-variabler, Tailwind v4 @theme-tokens eller JSON."
+  ],
+  "example": "Om du väljer Material nivå 4 med tonen Kall skiffer (#0f172a) och opacitet 1,5× blir resultatet: box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.3), 0 4px 5px 0 rgba(15, 23, 42, 0.21), 0 1px 10px 0 rgba(15, 23, 42, 0.18);",
+  "faqs": [
+    {
+      "q": "Varför kombinerar höjdsystem huvudskugga och omgivningsskugga?",
+      "a": "En enskild skugga ser ofta platt eller smutsig ut. Genom att kombinera en stramare, mörkare huvudskugga (riktat ljus) med en mjukare, bredare omgivningsskugga (diffust rumsljus) efterliknas verkliga ytor och djupet förblir tydligt på både låga och höga nivåer."
+    },
+    {
+      "q": "Hur hanterar jag skuggor i mörkt läge?",
+      "a": "Mörka skuggor smälter ihop med nästan svarta bakgrunder och tappar separation. Om du aktiverar kantlinjen för mörkt läge läggs inset 0 0 0 1px rgba(255, 255, 255, 0.08) till, vilket ger korten en skarp halvtransparent kant ihop med något ljusare ytfärger."
+    },
+    {
+      "q": "Hur fungerar @theme-skuggtokens i Tailwind v4?",
+      "a": "I Tailwind CSS v4 skapar --shadow-*-variabler inuti ett @theme-block automatiskt motsvarande shadow-*-verktygsklasser. Exportera skalan i Tailwind v4-format och klistra in den i din huvudstilmall för att använda tokens som shadow-md eller shadow-material-4 direkt i din markup."
+    }
+  ],
+  "ui": {
+    "systemLabel": "Designsystem",
+    "systemMaterial": "Material",
+    "systemIos": "iOS / macOS",
+    "systemTailwind": "Tailwind",
+    "systemMinimal": "Minimal SaaS",
+    "tintLabel": "Skuggton",
+    "tintBlack": "Ren svart",
+    "tintSlate": "Kall skiffer",
+    "tintIndigo": "Djup indigo",
+    "tintMidnight": "Midnattsblå",
+    "tintHexLabel": "Egen hex-färg",
+    "invalidTint": "Ange en giltig 3- eller 6-siffrig hex-färg (till exempel #0f172a).",
+    "opacityLabel": "Opacitetsmultiplikator",
+    "surfaceLabel": "Förhandsvisningsyta",
+    "surfaceLight": "Ljus",
+    "surfaceDark": "Mörk",
+    "darkHighlight": "Kantlinje för mörkt läge",
+    "darkHighlightHint": "Lägger till en diskret innerkant så att kort förblir skarpa på mörk bakgrund:",
+    "galleryTitle": "Höjdgalleri",
+    "galleryHint": "Välj ett kort för att granska och kopiera dess exakta box-shadow-regel.",
+    "layerSingular": "lager",
+    "layerPlural": "lager",
+    "layerNone": "platt",
+    "inspectorTitle": "Vald höjdnivå",
+    "levelLabel": "Nivå",
+    "copyRule": "Kopiera box-shadow",
+    "exportTitle": "Exportera hela skalan",
+    "formatCss": "CSS-variabler",
+    "formatTailwind": "Tailwind v4",
+    "formatJson": "JSON",
+    "copyScale": "Kopiera skala"
+  }
+}
