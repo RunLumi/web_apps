@@ -1,0 +1,55 @@
+{
+  "name": "Fekete-fehér / duotone szűrő",
+  "title": "Fekete-fehér és duotone fotószűrő böngészőben",
+  "summary": "Alakítsd át fotóidat monokróm vagy kétszínű duotone képpé egyedi árnyék- és csúcsfényszínekkel.",
+  "description": "Készíts JPEG, PNG vagy WebP fotókból fekete-fehér vagy duotone képet helyben az eszközödön. Állítsd a színeket, a kontrasztot és az intenzitást.",
+  "keywords": "fekete-fehér fotószűrő duotone szépia cianotípia képszerkesztő canvas",
+  "steps": [
+    "Húzz be vagy válassz ki egy legfeljebb 20 MB-os és 24 megapixeles JPEG, PNG vagy WebP képet.",
+    "Válassz egy kész stílust (pl. Fekete-fehér, Szépia, Cianotípia), vagy adj meg egyedi árnyék- és fényszínt.",
+    "Finomítsd az intenzitást és a kontrasztot, válassz PNG vagy JPEG formátumot, és töltsd le a képet."
+  ],
+  "example": "Szépia stílusnál (#2b1d0e árnyék, #f6e7cb csúcsfény, +10% kontraszt, 100% erősség) az RGB(51, 153, 204) pixel fényessége 0,5294, módosítva 0,5323, és RGB(151, 137, 115) lesz.",
+  "faqs": [
+    {
+      "q": "Hogyan számítódik a fekete-fehér fényesség?",
+      "a": "A szűrő a Rec. 709 észlelési fényességet használja (0,2126 × R + 0,7152 × G + 0,0722 × B), így a zöld természetes módon világosabbnak hat a kéknél."
+    },
+    {
+      "q": "Megőrzi a PNG export az átlátszó hátteret?",
+      "a": "Igen. A képfeldolgozás érintetlenül hagyja minden pixel alfa-csatornáját. Válassz PNG-t az átlátszósághoz, vagy JPEG-et kisebb fájlhoz fehér háttérrel."
+    },
+    {
+      "q": "Feltöltődnek a képeim egy szerverre?",
+      "a": "Nem. A dekódolás, a színleképezés és az export helyben, a böngésződ Canvas API-jában fut."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Válassz egy legfeljebb 20 MB-os JPEG, PNG vagy WebP képet.",
+    "errorEncode": "A kép nem dolgozható fel. Próbálj meg egy másik, 24 megapixel alatti fotót.",
+    "dropPrompt": "Húzz ide egy fotót",
+    "replaceImage": "Kép cseréje",
+    "chooseImage": "Kép kiválasztása",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Előbeállítások",
+    "presetBw": "Fekete-fehér",
+    "presetSepia": "Szépia",
+    "presetCyanotype": "Cianotípia",
+    "presetEmerald": "Smaragd",
+    "presetSunset": "Naplemente",
+    "presetPlum": "Szilva",
+    "shadowColor": "Árnyékszín",
+    "highlightColor": "Csúcsfényszín",
+    "intensity": "Intenzitás",
+    "contrast": "Kontraszt",
+    "output": "Kimenet",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Előnézet",
+    "outputAlt": "Szűrt fotó előnézete",
+    "downloadImage": "Kép letöltése",
+    "clear": "Törlés",
+    "processing": "Feldolgozás…",
+    "emptyPrompt": "Kezdéshez válassz egy fotót"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Sort-hvid- og duotonefilter",
+  "title": "Sort-hvid og duotone billedfilter i browseren",
+  "summary": "Omdan billeder til monokrom eller tofarvet duotone med egne skygge- og højlysfarver.",
+  "description": "Lav JPEG-, PNG- eller WebP-fotos om til sort-hvid eller duotone lokalt på din enhed. Juster skygge- og højlysfarver, kontrast og styrke.",
+  "keywords": "sort-hvid fotofilter duotone monokrom sepia cyanotypi billedredigering canvas",
+  "steps": [
+    "Træk eller vælg et JPEG-, PNG- eller WebP-billede på op til 20 MB og 24 megapixels.",
+    "Vælg en forudindstilling som Sort-hvid, Sepia eller Cyanotypi, eller vælg egne skygge- og højlysfarver.",
+    "Finjuster styrke og kontrast, vælg PNG eller JPEG og download det filtrerede billede."
+  ],
+  "example": "Med Sepia (#2b1d0e skygger, #f6e7cb højlys, +10 % kontrast, 100 % styrke) får pixel RGB(51, 153, 204) luminansen 0,5294, justeres til 0,5323 og bliver RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Hvordan beregnes sort-hvid luminans?",
+      "a": "Filteret bruger Rec. 709 perceptuel luminans (0,2126 × R + 0,7152 × G + 0,0722 × B), så grønne toner virker lysere end blå, ligesom menneskets syn."
+    },
+    {
+      "q": "Bevarer PNG-eksport gennemsigtig baggrund?",
+      "a": "Ja. Pixelbehandlingen rører ikke alfakanalen. Vælg PNG for at bevare gennemsigtighed, eller JPEG for en mindre fil med hvid baggrund."
+    },
+    {
+      "q": "Bliver mine fotos sendt til en server?",
+      "a": "Nej. Afkodning, farvemapping og eksport kører helt lokalt i browserens Canvas API."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Vælg et JPEG-, PNG- eller WebP-billede på op til 20 MB.",
+    "errorEncode": "Billedet kan ikke behandles. Prøv et andet billede under 24 megapixels.",
+    "dropPrompt": "Slip et foto her",
+    "replaceImage": "Udskift billede",
+    "chooseImage": "Vælg billede",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Forudindstillinger",
+    "presetBw": "Sort-hvid",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Cyanotypi",
+    "presetEmerald": "Smaragd",
+    "presetSunset": "Solnedgang",
+    "presetPlum": "Blomme",
+    "shadowColor": "Skyggefarve",
+    "highlightColor": "Højlysfarve",
+    "intensity": "Styrke",
+    "contrast": "Kontrast",
+    "output": "Output",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Forhåndsvisning",
+    "outputAlt": "Filtreret billedforhåndsvisning",
+    "downloadImage": "Download billede",
+    "clear": "Ryd",
+    "processing": "Behandler…",
+    "emptyPrompt": "Vælg et foto for at starte"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Preračun porcij recepta",
+  "title": "Preračun recepta po porcijah: ulomki in grami",
+  "summary": "Prilagodite količine sestavin med porcijami z jasnimi kuhinjskimi ulomki in oceno v gramih.",
+  "description": "Preračunajte kateri koli recept za novo število porcij. Bere mešane in Unicode ulomke, razpone in naslove ter oceni grame za skodelice in žlice.",
+  "keywords": "preračun recepta kalkulator porcij podvoji recept prepolovi recept ulomki grami",
+  "steps": [
+    "Vnesite začetno in želeno število porcij ali pritisnite hitri množitelj (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Prilepite seznam sestavin eno na vrstico, vključno z mešanimi in Unicode ulomki, razponi ali naslovi.",
+    "Izberite obliko (3/4, ¾ ali 0.75), vklopite približne grame in kopirajte ali prenesite .txt recept."
+  ],
+  "example": "Preračun recepta s 4 na 6 porcij (1,5×) spremeni 1 1/2 cups moke v 2 1/4 cups (~270 g), 2 tbsp sladkorja v 3 tbsp (~38 g) in 1 1/4 cups mleka v 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Kako deluje zaokroževanje na kuhinjske ulomke?",
+      "a": "Ko izračun vrne decimalke, kot sta 0,333 ali 0,75, jih način ulomkov poravna na običajne merice (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Zelo majhne količine ostanejo decimalne, da začimbe ne izginejo."
+    },
+    {
+      "q": "Zakaj je tehtanje v gramih natančnejše od skodelic?",
+      "a": "Prostornina skodelice je močno odvisna od tega, kako stisnemo ali presejemo moko in sladkor. Grami zagotavljajo enako teksturo ob vsakem podvajanju ali deljenju. Ocene uporabljajo US cup teže (120 g moke, 200 g sladkorja, 227 g masla)."
+    },
+    {
+      "q": "Kako ravnati z jajci in močnimi začimbami?",
+      "a": "Pri ulomku, kot je 1 1/2 velikega jajca, eno jajce rahlo stepite in uporabite približno polovico (~25 g). Pri podvajanju ali potrojovanju začnite z nekoliko manj soli, čilija, česna in pecilnega praška."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porcije in sestavine",
+    "originalServingsLabel": "Začetne porcije",
+    "targetServingsLabel": "Ciljne porcije",
+    "quickMultipliersLabel": "Hitri množitelji",
+    "formatLabel": "Oblika količine",
+    "formatAscii": "Ulomki (3/4)",
+    "formatUnicode": "Unikod (¾)",
+    "formatDecimal": "Decimalke (0.75)",
+    "showApproxGramsLabel": "Prikaži pribl. grame za cups/tbsp/tsp",
+    "recipeLabel": "Sestavine recepta",
+    "recipePlaceholder": "Ena sestavina na vrstico, npr. 1 1/2 cups flour ali Glazura:",
+    "loadSampleButton": "Naloži primer",
+    "clearButton": "Počisti",
+    "errorServings": "Vnesite veljavno število porcij med 0,1 in 1.000.",
+    "outputHeading": "Preračunan recept",
+    "multiplierLabel": "Faktor merila",
+    "parsedIngredientsLabel": "Preračunanih sestavin",
+    "tableHeading": "Razčlenitev sestavin",
+    "colOriginal": "Začetno",
+    "colScaled": "Novo",
+    "colApproxGrams": "Pribl. grami",
+    "colIngredient": "Sestavina",
+    "gramsNote": "Približni grami temeljijo na standardnih US cup težah (1 cup = 16 tbsp = 48 tsp): 120 g moke, 200 g sladkorja in 227 g masla. Dejanska teža je odvisna od zbitosti in vlage.",
+    "emptyState": "Prilepite sestavine za izračun novih količin.",
+    "notAvailable": "—"
+  }
+}

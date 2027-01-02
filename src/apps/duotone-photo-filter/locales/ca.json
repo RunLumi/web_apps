@@ -1,0 +1,55 @@
+{
+  "name": "Filtre blanc i negre / duotò",
+  "title": "Filtre fotogràfic blanc i negre i duotò al navegador",
+  "summary": "Converteix fotos a monocrom o duotò de dos colors amb ombres i llums personalitzades.",
+  "description": "Transforma imatges JPEG, PNG o WebP en blanc i negre o duotò localment al dispositiu. Ajusta colors d'ombra i llum, contrast i intensitat.",
+  "keywords": "filtre blanc i negre duoto sepia cianotipia editor fotos monocrom canvas",
+  "steps": [
+    "Arrossega o selecciona una imatge JPEG, PNG o WebP de fins a 20 MB i 24 megapíxels.",
+    "Tria un estil com Blanc i negre, Sèpia o Cianotípia, o escull colors propis d'ombres i llums.",
+    "Ajusta la intensitat i el contrast, tria PNG o JPEG i descarrega la imatge filtrada."
+  ],
+  "example": "Amb Sèpia (#2b1d0e ombres, #f6e7cb llums, +10% contrast, 100% intensitat), el píxel RGB(51, 153, 204) té luminància 0,5294, ajustada a 0,5323, i dona RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Com es calcula la luminància en blanc i negre?",
+      "a": "El filtre utilitza la luminància perceptual Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B) perquè els verds semblin més brillants que els blaus, com a la visió humana."
+    },
+    {
+      "q": "L'exportació PNG manté el fons transparent?",
+      "a": "Sí. El processament deixa intacte el canal alfa de cada píxel. Tria PNG per conservar la transparència o JPEG per a un fitxer més lleuger amb fons blanc."
+    },
+    {
+      "q": "Es pugen les meves fotos a algun servidor?",
+      "a": "No. La descodificació, el mapatge de color i l'exportació s'executen localment amb la Canvas API del navegador."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Tria una imatge JPEG, PNG o WebP de fins a 20 MB.",
+    "errorEncode": "No es pot processar aquesta imatge. Prova una altra foto de menys de 24 megapíxels.",
+    "dropPrompt": "Deixa anar una foto aquí",
+    "replaceImage": "Substitueix imatge",
+    "chooseImage": "Tria imatge",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Estils",
+    "presetBw": "Blanc i negre",
+    "presetSepia": "Sèpia",
+    "presetCyanotype": "Cianotípia",
+    "presetEmerald": "Maragda",
+    "presetSunset": "Posta de sol",
+    "presetPlum": "Pruna",
+    "shadowColor": "Color d'ombres",
+    "highlightColor": "Color de llums",
+    "intensity": "Intensitat",
+    "contrast": "Contrast",
+    "output": "Sortida",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Previsualització",
+    "outputAlt": "Previsualització de la foto filtrada",
+    "downloadImage": "Descarrega imatge",
+    "clear": "Neteja",
+    "processing": "Processant…",
+    "emptyPrompt": "Tria una foto per començar"
+  }
+}

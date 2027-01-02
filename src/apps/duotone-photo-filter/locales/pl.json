@@ -1,0 +1,55 @@
+{
+  "name": "Filtr czarno-biały / duotone",
+  "title": "Filtr czarno-biały i duotone do zdjęć w przeglądarce",
+  "summary": "Zmień zdjęcia w monochromatyczne lub dwubarwne duotone z własnymi kolorami cieni i świateł.",
+  "description": "Przekształć obrazy JPEG, PNG lub WebP w czerń i biel albo duotone lokalnie na urządzeniu. Reguluj cienie, światła, kontrast i intensywność.",
+  "keywords": "filtr czarno-biały duotone sepia cyjanotypia edytor zdjęć monochromatyczny canvas",
+  "steps": [
+    "Upuść lub wybierz obraz JPEG, PNG albo WebP do 20 MB i 24 megapikseli.",
+    "Wybierz gotowy profil, np. Czarno-biały, Sepia lub Cyjanotypia, albo ustaw własne kolory cieni i świateł.",
+    "Dopasuj intensywność i kontrast, wybierz format PNG lub JPEG i pobierz gotowe zdjęcie."
+  ],
+  "example": "Przy profilu Sepia (#2b1d0e cienie, #f6e7cb światła, kontrast +10%, intensywność 100%) piksel RGB(51, 153, 204) ma luminancję 0,5294, skorygowaną do 0,5323, i daje RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Jak obliczana jest jasność czarno-biała?",
+      "a": "Filtr stosuje percepcyjną luminancję Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B), dzięki czemu zieleń wygląda jaśniej od błękitu, zgodnie z ludzkim wzrokiem."
+    },
+    {
+      "q": "Czy eksport PNG zachowuje przezroczystość?",
+      "a": "Tak. Przetwarzanie pikseli nie zmienia kanału alfa. Wybierz PNG dla przezroczystego tła lub JPEG, aby uzyskać mniejszy plik na białym tle."
+    },
+    {
+      "q": "Czy moje zdjęcia są wysyłane na serwer?",
+      "a": "Nie. Dekodowanie, mapowanie kolorów i eksport działają lokalnie w przeglądarce przez Canvas API."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Wybierz obraz JPEG, PNG lub WebP do 20 MB.",
+    "errorEncode": "Nie można przetworzyć tego obrazu. Spróbuj innego pliku poniżej 24 megapikseli.",
+    "dropPrompt": "Upuść zdjęcie tutaj",
+    "replaceImage": "Zamień obraz",
+    "chooseImage": "Wybierz obraz",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Gotowe style",
+    "presetBw": "Czarno-biały",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Cyjanotypia",
+    "presetEmerald": "Szmaragd",
+    "presetSunset": "Zachód słońca",
+    "presetPlum": "Śliwka",
+    "shadowColor": "Kolor cieni",
+    "highlightColor": "Kolor świateł",
+    "intensity": "Intensywność",
+    "contrast": "Kontrast",
+    "output": "Format wyjścia",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Podgląd",
+    "outputAlt": "Podgląd przefiltrowanego zdjęcia",
+    "downloadImage": "Pobierz obraz",
+    "clear": "Wyczyść",
+    "processing": "Przetwarzanie…",
+    "emptyPrompt": "Wybierz zdjęcie, aby rozpocząć"
+  }
+}

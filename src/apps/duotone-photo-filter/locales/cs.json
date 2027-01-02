@@ -1,0 +1,55 @@
+{
+  "name": "Černobílý a duotone filtr",
+  "title": "Černobílý a duotone filtr na fotky v prohlížeči",
+  "summary": "Převeďte fotografie na monochromatický nebo dvoubarevný duotone s vlastními barvami stínů a světel.",
+  "description": "Změňte soubory JPEG, PNG nebo WebP na černobílé či duotone přímo na zařízení. Upravte barvy stínů a světel, kontrast i intenzitu.",
+  "keywords": "černobílý filtr fotky duotone sépie kyanotypie úprava fotek canvas",
+  "steps": [
+    "Přetáhněte nebo vyberte obrázek JPEG, PNG či WebP do 20 MB a 24 megapixelů.",
+    "Zvolte předvolbu jako Černobílý, Sépie nebo Kyanotypie, případně vlastní barvy stínů a světel.",
+    "Dolaďte intenzitu a kontrast, vyberte PNG nebo JPEG a stáhněte upravený obrázek."
+  ],
+  "example": "Při předvolbě Sépie (#2b1d0e stíny, #f6e7cb světla, kontrast +10 %, intenzita 100 %) má pixel RGB(51, 153, 204) jas 0,5294, po úpravě 0,5323 a výsledek RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Jak se počítá černobílý jas pixelů?",
+      "a": "Filtr používá percepční luminanci Rec. 709 (0,2126 × R + 0,7152 × G + 0,0722 × B), aby zelená působila přirozeně jasněji než modrá, stejně jako ji vnímá lidské oko."
+    },
+    {
+      "q": "Zachová export PNG průhledné pozadí?",
+      "a": "Ano. Zpracování ponechává alfa kanál každého pixelu beze změny. Zvolte PNG pro průhlednost, nebo JPEG pro menší soubor s bílým pozadím."
+    },
+    {
+      "q": "Nahrávají se mé fotky na server?",
+      "a": "Ne. Dekódování, mapování barev i export probíhají lokálně v prohlížeči přes Canvas API."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Vyberte obrázek JPEG, PNG nebo WebP do 20 MB.",
+    "errorEncode": "Tento obrázek nelze zpracovat. Zkuste jiný soubor do 24 megapixelů.",
+    "dropPrompt": "Přetáhněte fotku sem",
+    "replaceImage": "Nahradit obrázek",
+    "chooseImage": "Vybrat obrázek",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Předvolby",
+    "presetBw": "Černobílý",
+    "presetSepia": "Sépie",
+    "presetCyanotype": "Kyanotypie",
+    "presetEmerald": "Smaragd",
+    "presetSunset": "Západ slunce",
+    "presetPlum": "Švestka",
+    "shadowColor": "Barva stínů",
+    "highlightColor": "Barva světel",
+    "intensity": "Intenzita",
+    "contrast": "Kontrast",
+    "output": "Výstup",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Náhled",
+    "outputAlt": "Náhled upravené fotografie",
+    "downloadImage": "Stáhnout obrázek",
+    "clear": "Vymazat",
+    "processing": "Zpracování…",
+    "emptyPrompt": "Začněte výběrem fotografie"
+  }
+}

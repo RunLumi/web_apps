@@ -1,0 +1,54 @@
+{
+  "name": "Recepto porcijų skaičiuoklė",
+  "title": "Recepto perskaičiavimas porcijoms: trupmenos ir gramai",
+  "summary": "Pritaikykite ingredientų kiekius naujam porcijų skaičiui su aiškiomis trupmenomis ir gramų įverčiu.",
+  "description": "Perskaičiuokite bet kurį receptą naujoms porcijoms. Skaito mišrias ir Unicode trupmenas, intervalus bei antraštes ir įvertina puodelių bei šaukštų gramus.",
+  "keywords": "recepto skaičiuoklė porcijų keitimas padvigubinti receptą trupmenos gramai",
+  "steps": [
+    "Įveskite pradinį ir norimą porcijų skaičių arba paspauskite greitą daugiklį (0,5×, 1×, 1,5×, 2×, 3×).",
+    "Įklijuokite ingredientų sąrašą po vieną eilutėje, įskaitant mišrias ir Unicode trupmenas, intervalus ar antraštes.",
+    "Pasirinkite formatą (3/4, ¾ arba 0.75), įjunkite apytikslius gramus ir nukopijuokite arba atsisiųskite .txt failą."
+  ],
+  "example": "Perskaičiavus receptą iš 4 į 6 porcijas (1,5×), 1 1/2 cups miltų virsta 2 1/4 cups (~270 g), 2 tbsp cukraus – 3 tbsp (~38 g), o 1 1/4 cups pieno – 1 7/8 cups (~450 g).",
+  "faqs": [
+    {
+      "q": "Kaip veikia apvalinimas iki virtuvinių trupmenų?",
+      "a": "Kai gaunamos dešimtainės reikšmės, tokios kaip 0,333 ar 0,75, trupmenų režimas jas priderina prie įprastų matų (1/8, 1/4, 1/3, 3/8, 1/2, 5/8, 2/3, 3/4, 7/8). Labai maži kiekiai lieka dešimtainiai, kad prieskoniai nedingtų."
+    },
+    {
+      "q": "Kodėl sverti gramais tiksliau nei matuoti puodeliais?",
+      "a": "Puodelio tūris smarkiai kinta priklausomai nuo to, kaip miltai ar cukrus suspaudžiami ir sijojami. Gramai užtikrina vienodą tekstūrą kaskart. Įverčiai pagrįsti US cup svoriais (120 g miltų, 200 g cukraus, 227 g sviesto)."
+    },
+    {
+      "q": "Kaip pritaikyti kiaušinius ir ryškius prieskonius?",
+      "a": "Trupmeniniam kiekiui, pvz., 1 1/2 didelio kiaušinio, lengvai išplakite vieną kiaušinį ir pridėkite apie pusę (~25 g). Dvigubinant ar trigubinant receptą pradėkite nuo šiek tiek mažiau druskos, čili, česnako ir kepimo miltelių."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Porcijos ir ingredientai",
+    "originalServingsLabel": "Pradinės porcijos",
+    "targetServingsLabel": "Tikslinės porcijos",
+    "quickMultipliersLabel": "Greiti daugikliai",
+    "formatLabel": "Kiekio formatas",
+    "formatAscii": "Trupmenos (3/4)",
+    "formatUnicode": "Unikodas (¾)",
+    "formatDecimal": "Dešimtainiai (0.75)",
+    "showApproxGramsLabel": "Rodyti apyt. gramus cups/tbsp/tsp",
+    "recipeLabel": "Recepto ingredientai",
+    "recipePlaceholder": "Po vieną ingredientą eilutėje, pvz. 1 1/2 cups flour arba Glajus:",
+    "loadSampleButton": "Įkelti pavyzdį",
+    "clearButton": "Išvalyti",
+    "errorServings": "Įveskite galiojantį porcijų skaičių nuo 0,1 iki 1 000.",
+    "outputHeading": "Perskaičiuotas receptas",
+    "multiplierLabel": "Mastelio koeficientas",
+    "parsedIngredientsLabel": "Perskaičiuota ingredientų",
+    "tableHeading": "Ingredientų išklotinė",
+    "colOriginal": "Pradinis",
+    "colScaled": "Naujas",
+    "colApproxGrams": "Apyt. gramai",
+    "colIngredient": "Ingredientas",
+    "gramsNote": "Apytiksliai gramai naudoja standartinį US cup svorį (1 cup = 16 tbsp = 48 tsp): 120 g miltų, 200 g cukraus ir 227 g sviesto. Tikrasis svoris priklauso nuo suspaudimo ir drėgmės.",
+    "emptyState": "Įklijuokite ingredientus naujiems kiekiams apskaičiuoti.",
+    "notAvailable": "—"
+  }
+}

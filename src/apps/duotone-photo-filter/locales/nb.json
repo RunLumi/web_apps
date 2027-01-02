@@ -1,0 +1,55 @@
+{
+  "name": "Svart-hvitt- og duotonefilter",
+  "title": "Svart-hvitt og duotone fotofilter i nettleseren",
+  "summary": "Gjør om bilder til monokrom eller tofarget duotone med egne skygge- og høylysfarger.",
+  "description": "Gjør JPEG-, PNG- eller WebP-bilder om til svart-hvitt eller duotone lokalt på enheten. Juster skygge- og høylysfarge, kontrast og styrke.",
+  "keywords": "svart-hvitt fotofilter duotone monokrom sepia cyanotypi bilderedigering canvas",
+  "steps": [
+    "Slipp eller velg et JPEG-, PNG- eller WebP-bilde på opptil 20 MB og 24 megapiksler.",
+    "Velg en forhåndsinnstilling som Svart-hvitt, Sepia eller Cyanotypi, eller velg egne skygge- og høylysfarger.",
+    "Finjuster styrke og kontrast, velg PNG eller JPEG og last ned det filtrerte bildet."
+  ],
+  "example": "Med Sepia (#2b1d0e skygger, #f6e7cb høylys, +10 % kontrast, 100 % styrke) får piksel RGB(51, 153, 204) luminans 0,5294, justeres til 0,5323 og blir RGB(151, 137, 115).",
+  "faqs": [
+    {
+      "q": "Hvordan beregnes luminansen i svart-hvitt?",
+      "a": "Filteret bruker Rec. 709 perseptuell luminans (0,2126 × R + 0,7152 × G + 0,0722 × B) slik at grønt virker naturlig lysere enn blått, som for det menneskelige øyet."
+    },
+    {
+      "q": "Beholder PNG-eksport gjennomsiktig bakgrunn?",
+      "a": "Ja. Pikselbehandlingen lar alfakanalen være urørt. Velg PNG for gjennomsiktighet, eller JPEG for mindre fil med hvit bakgrunn."
+    },
+    {
+      "q": "Blir bildene mine lastet opp til en server?",
+      "a": "Nei. Dekoding, fargekartlegging og eksport skjer helt lokalt i nettleserens Canvas API."
+    }
+  ],
+  "ui": {
+    "errorFormat": "Velg et JPEG-, PNG- eller WebP-bilde på opptil 20 MB.",
+    "errorEncode": "Kan ikke behandle dette bildet. Prøv et annet bilde under 24 megapiksler.",
+    "dropPrompt": "Slipp et bilde her",
+    "replaceImage": "Bytt bilde",
+    "chooseImage": "Velg bilde",
+    "fileLimit": "JPEG · PNG · WebP · 20 MB · 24 MP",
+    "presets": "Forhåndsinnstillinger",
+    "presetBw": "Svart-hvitt",
+    "presetSepia": "Sepia",
+    "presetCyanotype": "Cyanotypi",
+    "presetEmerald": "Smaragd",
+    "presetSunset": "Solnedgang",
+    "presetPlum": "Plomme",
+    "shadowColor": "Skyggefarge",
+    "highlightColor": "Høylysfarge",
+    "intensity": "Styrke",
+    "contrast": "Kontrast",
+    "output": "Utdata",
+    "formatPng": "PNG",
+    "formatJpeg": "JPEG",
+    "preview": "Forhåndsvisning",
+    "outputAlt": "Filtrert forhåndsvisning",
+    "downloadImage": "Last ned bilde",
+    "clear": "Tøm",
+    "processing": "Behandler…",
+    "emptyPrompt": "Velg et bilde for å begynne"
+  }
+}
