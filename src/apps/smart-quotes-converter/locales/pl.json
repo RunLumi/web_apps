@@ -1,0 +1,56 @@
+{
+  "name": "Konwerter cudzysłowów",
+  "title": "Zamień cudzysłowy typograficzne na proste znaki ASCII",
+  "summary": "Prostuj cudzysłowy drukarskie, pauzy, wielokropki i twarde spacje albo zamieniaj znaki ASCII na styl angielski, francuski lub niemiecki.",
+  "description": "Zamieniaj cudzysłowy typograficzne (“ ” ‘ ’ „ « ») na proste (\" ') lub odwrotnie w stylu angielskim, francuskim i niemieckim wraz z licznikiem zmian.",
+  "keywords": "cudzysłowy typograficzne konwerter proste cudzysłowy ascii apostrof pauza wielokropek",
+  "steps": [
+    "Wklej do 500 KB tekstu do pola wejściowego lub kliknij Wczytaj przykład, aby przetestować przykładową interpunkcję.",
+    "Wybierz Typograficzne → Proste dla kodu i danych albo Proste → Typograficzne i wskaż styl angielski, francuski lub niemiecki.",
+    "Przełącz opcje pauz, wielokropka i spacji, sprawdź dokładną liczbę zamian, a następnie skopiuj lub pobierz plik .txt."
+  ],
+  "example": "Przekształcenie “Hello, world!” — it’s a ‘test’… (z twardą spacją między “Hello,” i “world!”) w trybie Typograficzne → Proste ze wszystkimi opcjami daje \"Hello, world!\" -- it's a 'test'... oraz 8 zmian łącznie: 2 cudzysłowy podwójne, 3 pojedyncze, 1 pauza, 1 wielokropek i 1 spacja.",
+  "faqs": [
+    {
+      "q": "Dlaczego cudzysłowy typograficzne psują kod, JSON i pliki CSV?",
+      "a": "Języki programowania, parsery JSON, zapytania SQL i narzędzia CSV wymagają prostych cudzysłowów ASCII (\" i ') jako ograniczników. Znaki drukarskie wklejone z edytora tekstu, poczty lub slajdów są traktowane jako nieoczekiwane znaki Unicode i powodują błędy składni."
+    },
+    {
+      "q": "Jak tryb Proste → Typograficzne obsługuje skróty w stylu ’90s?",
+      "a": "Apostrofy wewnątrz słów (don't, it's, O'Brien) oraz popularne angielskie skróty początkowe ('90s, '00s, 'tis, 'em, 'n') zamieniają się w typograficzny apostrof (’), a nie cudzysłów otwierający (‘). Znaki po spacji, na początku wiersza lub po nawiasie otwierającym stają się znakami otwierającymi."
+    },
+    {
+      "q": "Jakie style cudzysłowów obsługuje tryb Proste → Typograficzne?",
+      "a": "Styl angielski stosuje znaki “ ” i ‘ ’, francuski używa cudzysłowów szewronowych z twardymi spacjami («\u00A0…\u00A0» i ‹\u00A0…\u00A0›), a niemiecki stosuje znaki dolno-górne („…“ i ‚…‘). W każdym stylu apostrofy w środku słów pozostają znakiem (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Tekst źródłowy",
+    "clear": "Wyczyść",
+    "loadExample": "Wczytaj przykład",
+    "placeholder": "Wklej tekst z cudzysłowami typograficznymi lub prostymi…",
+    "modeLabel": "Kierunek konwersji",
+    "modeStraighten": "Typograficzne → Proste",
+    "modeSmarten": "Proste → Typograficzne",
+    "styleLabel": "Styl typograficzny cudzysłowów",
+    "styleEnglish": "Angielski (“ ” / ‘ ’)",
+    "styleFrench": "Francuski («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Niemiecki („…“ / ‚…‘)",
+    "convertDashesStraighten": "Zamień pauzy (– → -, — → --)",
+    "convertDashesSmarten": "Zamień łączniki (-- / --- → —)",
+    "convertEllipsisStraighten": "Zamień wielokropek (… → ...)",
+    "convertEllipsisSmarten": "Zamień wielokropek (... → …)",
+    "convertSpaces": "Normalizuj spacje nierozdzielające i cienkie",
+    "outputHeading": "Przekształcony tekst",
+    "totalLabel": "Łącznie zamian",
+    "categoryHeading": "Kategoria",
+    "countHeading": "Zamieniono",
+    "countDoubleQuotes": "Cudzysłowy podwójne",
+    "countSingleQuotes": "Cudzysłowy pojedyncze / apostrofy",
+    "countDashes": "Pauzy",
+    "countEllipses": "Wielokropki",
+    "countSpaces": "Spacje specjalne",
+    "emptyPrompt": "Wklej tekst, aby zamienić cudzysłowy i sprawdzić liczbę zmian.",
+    "errorLimit": "Tekst przekracza limit 500 KB. Skróć go i spróbuj ponownie."
+  }
+}

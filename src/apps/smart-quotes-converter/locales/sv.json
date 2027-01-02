@@ -1,0 +1,56 @@
+{
+  "name": "Citatteckenskonverterare",
+  "title": "Byt typografiska citattecken mot raka ASCII-tecken",
+  "summary": "Gör typografiska citattecken, tankstreck, tre punkter och fasta mellanslag raka — eller omvandla raka tecken till engelsk, fransk eller tysk stil.",
+  "description": "Omvandla typografiska citattecken (“ ” ‘ ’ „ « ») till raka (\" ') eller byt raka tecken till engelsk, fransk eller tysk stil med räkneverk.",
+  "keywords": "citattecken konvertera typografiska citattecken raka citattecken apostrof tankstreck ascii",
+  "steps": [
+    "Klistra in upp till 500 KB text i inmatningsrutan eller klicka på Ladda exempel för att testa med exempeltext.",
+    "Välj Typografiska → Raka för kod och data, eller Raka → Typografiska och välj engelsk, fransk eller tysk stil.",
+    "Slå på eller av alternativen för tankstreck, utelämningstecken och mellanslag, granska antalet ändringar och kopiera eller ladda ner .txt-filen."
+  ],
+  "example": "Om “Hello, world!” — it’s a ‘test’… (med ett fast mellanslag mellan “Hello,” och “world!”) konverteras i läget Typografiska → Raka med alla alternativ aktiverade blir resultatet \"Hello, world!\" -- it's a 'test'... med totalt 8 ändringar: 2 dubbla citattecken, 3 enkla citattecken, 1 tankstreck, 1 utelämningstecken och 1 mellanslag.",
+  "faqs": [
+    {
+      "q": "Varför orsakar typografiska citattecken fel i kod, JSON och CSV?",
+      "a": "Programspråk, JSON-tolkar, SQL-frågor och CSV-verktyg kräver raka ASCII-tecken (\" och ') som avgränsare. Böjda citattecken från ordbehandlare, e-post eller presentationer tolkas som oväntade Unicode-tecken och ger syntaxfel eller trasiga strängar."
+    },
+    {
+      "q": "Hur hanterar läget Raka → Typografiska sammandragningar som ’90s?",
+      "a": "Apostrofer inuti ord (don't, it's, O'Brien) och vanliga engelska förkortningar i början av ord ('90s, '00s, 'tis, 'em, 'n') blir typografisk apostrof (’) i stället för inledande enkelt citattecken (‘). Tecken efter mellanslag, radstart eller öppnande parentes blir inledande."
+    },
+    {
+      "q": "Vilka stilar stöds i läget Raka → Typografiska?",
+      "a": "Engelsk stil använder dubbla och enkla citattecken (“ ” och ‘ ’), fransk använder guillemets med fasta mellanslag («\u00A0…\u00A0» och ‹\u00A0…\u00A0›) och tysk använder låga och höga tecken („…“ och ‚…‘). I alla tre stilarna förblir apostrofer inuti ord vanliga typografiska apostrofer (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Källtext",
+    "clear": "Rensa",
+    "loadExample": "Ladda exempel",
+    "placeholder": "Klistra in text med typografiska eller raka citattecken här…",
+    "modeLabel": "Konverteringsriktning",
+    "modeStraighten": "Typografiska → Raka",
+    "modeSmarten": "Raka → Typografiska",
+    "styleLabel": "Typografisk citatstil",
+    "styleEnglish": "Engelsk (“ ” / ‘ ’)",
+    "styleFrench": "Fransk («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Tysk („…“ / ‚…‘)",
+    "convertDashesStraighten": "Omvandla tankstreck (– → -, — → --)",
+    "convertDashesSmarten": "Omvandla bindestreck (-- / --- → —)",
+    "convertEllipsisStraighten": "Omvandla tre punkter (… → ...)",
+    "convertEllipsisSmarten": "Omvandla tre punkter (... → …)",
+    "convertSpaces": "Normalisera fasta och smala mellanslag",
+    "outputHeading": "Konverterad text",
+    "totalLabel": "Totalt antal ändringar",
+    "categoryHeading": "Kategori",
+    "countHeading": "Ersatta",
+    "countDoubleQuotes": "Dubbla citattecken",
+    "countSingleQuotes": "Enkla citattecken / apostrofer",
+    "countDashes": "Tankstreck",
+    "countEllipses": "Utelämningstecken",
+    "countSpaces": "Specialmellanslag",
+    "emptyPrompt": "Klistra in text för att konvertera citattecken och se antalet ändringar.",
+    "errorLimit": "Inmatningen överskrider gränsen på 500 KB. Korta ner texten och försök igen."
+  }
+}

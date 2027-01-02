@@ -1,0 +1,52 @@
+{
+  "name": "Odstranjevanje podvojenih vrstic",
+  "title": "Odstranite podvojene vrstice in razvrstite seznam",
+  "summary": "Odstranite dvojnike, obrežite presledke, izbrišite prazne vrstice in razvrstite seznam po abecedi, številkah ali dolžini.",
+  "description": "Očistite besedilne sezname: odstranite podvojene in prazne vrstice, obrežite presledke, preštejte ponovitve ter razvrstite po abecedi, številu ali dolžini.",
+  "keywords": "odstrani podvojene vrstice razvrsti seznam abecedni vrstni red čiščenje besedila edinstvene vrstice številsko razvrščanje",
+  "steps": [
+    "Prilepite ali vnesite seznam vrstic (do 1.000.000 znakov ali 100.000 vrstic).",
+    "Izberite vrstni red razvrščanja in nastavite odstranjevanje dvojnikov, razlikovanje velikih in malih črk, obrezovanje presledkov ali brisanje praznih vrstic.",
+    "Preglejte očiščen seznam in povzetek ponovitev, nato rezultat kopirajte ali prenesite kot besedilno datoteko."
+  ],
+  "example": "Iz 6 vrstic (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") z obrezovanjem presledkov, brisanjem praznih vrstic in naravnim razvrščanjem A→Ž brez razlikovanja velikosti črk se odstranita 1 prazna vrstica in 1 dvojnik (\"apple\"), ostanejo pa 4 vrstice: \"2 items\", \"10 items\", \"Apple\" in \"banana\".",
+  "faqs": [
+    {
+      "q": "Katera različica podvojene vrstice se ohrani, če velikost črk ni pomembna?",
+      "a": "Orodje vedno ohrani prvo pojavitev. Če je na primer \"Apple\" v 1. vrstici in \"apple\" v 3. vrstici, ostane \"Apple\", poznejša vrstica \"apple\" pa se odstrani."
+    },
+    {
+      "q": "Kakšna je razlika med naravnim abecednim in številskim razvrščanjem?",
+      "a": "Abecedno razvrščanje uporablja naravni vrstni red jezika, zato \"2 items\" pride pred \"10 items\", šumniki (č, š, ž) pa se razvrstijo pravilno. Številsko razvrščanje razvršča izključno po začetnem številu v vrstici (vključno z negativnimi in decimalnimi) ter vrstice brez števila postavi na konec."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Vhodne vrstice",
+    "clear": "Počisti",
+    "loadExample": "Naloži primer",
+    "placeholder": "Prilepite en element na vrstico…",
+    "sortLabel": "Vrstni red razvrščanja",
+    "sortNone": "Ohrani prvotni vrstni red",
+    "sortAsc": "Po abecedi (A → Ž)",
+    "sortDesc": "Obratno po abecedi (Ž → A)",
+    "sortLengthAsc": "Dolžina vrstice (najkrajše najprej)",
+    "sortLengthDesc": "Dolžina vrstice (najdaljše najprej)",
+    "sortNumericAsc": "Številska vrednost (najmanjša najprej)",
+    "sortNumericDesc": "Številska vrednost (največja najprej)",
+    "dedupe": "Odstrani podvojene vrstice",
+    "caseSensitive": "Razlikuj velike in male črke",
+    "trimLines": "Obreži začetne in končne presledke",
+    "removeEmpty": "Odstrani prazne vrstice",
+    "outputHeading": "Očiščen seznam",
+    "inputLines": "vhodnih vrstic",
+    "outputLines": "izhodnih vrstic",
+    "removedDuplicates": "odstranjenih dvojnikov",
+    "removedEmpty": "odstranjenih praznih",
+    "emptyPrompt": "Prilepite seznam vrstic za čiščenje in razvrščanje.",
+    "errorLimit": "Vnos presega omejitev (največ 1.000.000 znakov ali 100.000 vrstic).",
+    "topDuplicatesHeading": "Najpogosteje ponovljene vrstice",
+    "duplicateLineCol": "Vrstica",
+    "duplicateCountCol": "Število",
+    "emptyLineLabel": "(prazna vrstica)"
+  }
+}

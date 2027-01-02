@@ -1,0 +1,56 @@
+{
+  "name": "Anførselstegn-konverterer",
+  "title": "Konverter typografiske anførselstegn til rette ASCII-tegn",
+  "summary": "Gjør krøllete anførselstegn, tankestreker, ellipse og harde mellomrom rette — eller gjør ASCII-tegn om til engelsk, fransk eller tysk stil.",
+  "description": "Gjør typografiske anførselstegn (“ ” ‘ ’ „ « ») rette (\" '), eller bruk engelsk, fransk eller tysk stil, med nøyaktig telling av endringer.",
+  "keywords": "anførselstegn konverter typografiske anførselstegn rette anførselstegn apostrof tankestrek ascii",
+  "steps": [
+    "Lim inn opptil 500 KB tekst i inndatafeltet, eller klikk på Last eksempel for å teste med ferdige tegn.",
+    "Velg Typografiske → Rette for kode og data, eller Rette → Typografiske og velg engelsk, fransk eller tysk stil.",
+    "Slå av eller på alternativer for tankestreker, ellipse og mellomrom, sjekk antall erstatninger, og kopier eller last ned .txt-filen."
+  ],
+  "example": "Hvis “Hello, world!” — it’s a ‘test’… (med et hardt mellomrom mellom “Hello,” og “world!”) kjøres i modusen Typografiske → Rette med alle valg på, blir resultatet \"Hello, world!\" -- it's a 'test'... med totalt 8 erstatninger: 2 doble anførselstegn, 3 enkle anførselstegn, 1 tankestrek, 1 ellipse og 1 mellomrom.",
+  "faqs": [
+    {
+      "q": "Hvorfor ødelegger krøllete anførselstegn kode, JSON og CSV-filer?",
+      "a": "Programmeringsspråk, JSON-parsere, SQL-spørringer og CSV-verktøy krever rette ASCII-tegn (\" og ') som skilletegn. Krøllete tegn fra tekstbehandlere, e-post eller lysbilder tolkes som uventede Unicode-tegn og gir syntaksfeil."
+    },
+    {
+      "q": "Hvordan håndterer Rette → Typografiske sammentrekninger som ’90s?",
+      "a": "Apostrofer inni ord (don't, it's, O'Brien) og vanlige engelske utelatelser foran ord ('90s, '00s, 'tis, 'em, 'n') blir til avsluttende apostrof (’) i stedet for åpningstegn (‘). Tegn etter mellomrom, linjestart eller åpningsparentes blir åpningstegn."
+    },
+    {
+      "q": "Hvilke stiler støttes i modusen Rette → Typografiske?",
+      "a": "Engelsk stil bruker doble og enkle krøllete tegn (“ ” og ‘ ’), fransk bruker vinkeltegn med harde mellomrom («\u00A0…\u00A0» og ‹\u00A0…\u00A0›), og tysk bruker lave og høye tegn („…“ og ‚…‘). I alle tre stilene beholder apostrofer inni ord formen (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Kildetekst",
+    "clear": "Tøm",
+    "loadExample": "Last eksempel",
+    "placeholder": "Lim inn tekst med typografiske eller rette anførselstegn her…",
+    "modeLabel": "Konverteringsretning",
+    "modeStraighten": "Typografiske → Rette",
+    "modeSmarten": "Rette → Typografiske",
+    "styleLabel": "Typografisk stil",
+    "styleEnglish": "Engelsk (“ ” / ‘ ’)",
+    "styleFrench": "Fransk («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Tysk („…“ / ‚…‘)",
+    "convertDashesStraighten": "Konverter tankestreker (– → -, — → --)",
+    "convertDashesSmarten": "Konverter bindestreker (-- / --- → —)",
+    "convertEllipsisStraighten": "Konverter ellipse (… → ...)",
+    "convertEllipsisSmarten": "Konverter ellipse (... → …)",
+    "convertSpaces": "Normaliser harde og smale mellomrom",
+    "outputHeading": "Konvertert tekst",
+    "totalLabel": "Totalt antall erstatninger",
+    "categoryHeading": "Kategori",
+    "countHeading": "Erstattet",
+    "countDoubleQuotes": "Doble anførselstegn",
+    "countSingleQuotes": "Enkle anførselstegn / apostrofer",
+    "countDashes": "Tankestreker",
+    "countEllipses": "Ellipser",
+    "countSpaces": "Spesialmellomrom",
+    "emptyPrompt": "Lim inn tekst for å konvertere anførselstegn og se antall erstatninger.",
+    "errorLimit": "Inndataene overstiger grensen på 500 KB. Forkort teksten og prøv igjen."
+  }
+}

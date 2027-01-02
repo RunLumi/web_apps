@@ -1,0 +1,56 @@
+{
+  "name": "Convertidor de cometes",
+  "title": "Converteix cometes tipogràfiques a cometes rectes ASCII",
+  "summary": "Adreça cometes corbes, guions, punts suspensius i espais inseparables, o passa cometes ASCII a estil anglès, francès o alemany.",
+  "description": "Converteix cometes tipogràfiques (“ ” ‘ ’ „ « ») a rectes (\" '), o a estil anglès, francès o alemany, amb recompte exacte de substitucions.",
+  "keywords": "cometes tipogràfiques convertidor cometes rectes ascii apòstrof guió punts suspensius",
+  "steps": [
+    "Enganxa fins a 500 KB de text al quadre d'entrada o fes clic a Carrega un exemple per provar la puntuació de mostra.",
+    "Tria Tipogràfiques → Rectes per a codi i dades, o Rectes → Tipogràfiques i selecciona l'estil anglès, francès o alemany.",
+    "Activa o desactiva les opcions de guions, punts suspensius i espais, revisa el recompte exacte i copia o baixa el fitxer .txt."
+  ],
+  "example": "En convertir “Hello, world!” — it’s a ‘test’… (amb un espai inseparable entre “Hello,” i “world!”) en mode Tipogràfiques → Rectes amb totes les opcions actives, el resultat és \"Hello, world!\" -- it's a 'test'... amb 8 substitucions en total: 2 cometes dobles, 3 cometes simples, 1 guió, 1 el·lipse i 1 espai.",
+  "faqs": [
+    {
+      "q": "Per què les cometes tipogràfiques trenquen el codi, el JSON i els fitxers CSV?",
+      "a": "Els llenguatges de programació, els analitzadors JSON, les consultes SQL i les eines CSV exigeixen cometes rectes ASCII (\" i ') com a delimitadors. Les cometes corbes copiades de processadors de text o correus es consideren caràcters Unicode inesperats i provoquen errors de sintaxi."
+    },
+    {
+      "q": "Com gestiona Rectes → Tipogràfiques les contraccions com ’90s?",
+      "a": "Els apòstrofs dins de paraules (don't, it's, O'Brien) i les elisions angleses inicials habituals ('90s, '00s, 'tis, 'em, 'n') es converteixen en apòstrof tipogràfic de tancament (’) en lloc de cometa d'obertura (‘). Després d'espai, inici de línia o parèntesi d'obertura s'usen cometes d'obertura."
+    },
+    {
+      "q": "Quins estils de cometes admet el mode Rectes → Tipogràfiques?",
+      "a": "L'estil anglès fa servir “ ” i ‘ ’, el francès usa cometes llatines amb espais inseparables («\u00A0…\u00A0» i ‹\u00A0…\u00A0›) i l'alemany empra cometes baixes i altes („…“ i ‚…‘). En tots tres estils, l'apòstrof interior es manté com (’)."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Text d'origen",
+    "clear": "Neteja",
+    "loadExample": "Carrega un exemple",
+    "placeholder": "Enganxa aquí text amb cometes tipogràfiques o rectes…",
+    "modeLabel": "Direcció de conversió",
+    "modeStraighten": "Tipogràfiques → Rectes",
+    "modeSmarten": "Rectes → Tipogràfiques",
+    "styleLabel": "Estil tipogràfic de cometes",
+    "styleEnglish": "Anglès (“ ” / ‘ ’)",
+    "styleFrench": "Francès («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Alemany („…“ / ‚…‘)",
+    "convertDashesStraighten": "Converteix guions (– → -, — → --)",
+    "convertDashesSmarten": "Converteix guionets (-- / --- → —)",
+    "convertEllipsisStraighten": "Converteix punts suspensius (… → ...)",
+    "convertEllipsisSmarten": "Converteix punts suspensius (... → …)",
+    "convertSpaces": "Normalitza espais inseparables i fins",
+    "outputHeading": "Text convertit",
+    "totalLabel": "Substitucions totals",
+    "categoryHeading": "Categoria",
+    "countHeading": "Substituït",
+    "countDoubleQuotes": "Cometes dobles",
+    "countSingleQuotes": "Cometes simples / apòstrofs",
+    "countDashes": "Guions",
+    "countEllipses": "Punts suspensius",
+    "countSpaces": "Espais especials",
+    "emptyPrompt": "Enganxa text per convertir les cometes i veure el recompte de canvis.",
+    "errorLimit": "L'entrada supera el límit de 500 KB. Escurça el text i torna-ho a provar."
+  }
+}

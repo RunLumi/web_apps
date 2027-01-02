@@ -1,0 +1,56 @@
+{
+  "name": "Anførselstegn-omformer",
+  "title": "Lav typografiske anførselstegn om til lige ASCII-tegn",
+  "summary": "Ret krøllede anførselstegn, tankestreger, prikker og faste mellemrum ud — eller omform lige tegn til engelsk, fransk eller tysk typografi.",
+  "description": "Omform krøllede anførselstegn (“ ” ‘ ’ „ « ») til lige (\" ') eller omvendt i engelsk, fransk eller tysk stil med optælling af erstatninger.",
+  "keywords": "anførselstegn omformer typografiske anførselstegn lige anførselstegn apostrof tankestreg ascii",
+  "steps": [
+    "Indsæt op til 500 KB tekst i tekstfeltet, eller klik på Indlæs eksempel for at afprøve med eksempelsætningen.",
+    "Vælg Typografiske → Lige til kode og data, eller Lige → Typografiske og vælg engelsk, fransk eller tysk stil.",
+    "Slå indstillinger for tankestreger, ellipse og mellemrum til eller fra, gennemgå antallet af rettelser, og kopiér eller download .txt-filen."
+  ],
+  "example": "Når “Hello, world!” — it’s a ‘test’… (med et fast mellemrum mellem “Hello,” og “world!”) konverteres i tilstanden Typografiske → Lige med alle valg slået til, bliver output \"Hello, world!\" -- it's a 'test'... med 8 erstatninger i alt: 2 dobbelte anførselstegn, 3 enkelte anførselstegn, 1 tankestreg, 1 ellipse og 1 mellemrum.",
+  "faqs": [
+    {
+      "q": "Hvorfor ødelægger krøllede anførselstegn kode, JSON og CSV?",
+      "a": "Programmeringssprog, JSON-fortolkere, SQL-forespørgsler og CSV-værktøjer kræver lige ASCII-tegn (\" og ') som afgrænsere. Krøllede tegn fra tekstbehandling, e-mails eller slides opfattes som uventede Unicode-tegn og udløser syntaksfejl."
+    },
+    {
+      "q": "Hvordan håndterer Lige → Typografiske sammentrækninger som ’90s?",
+      "a": "Apostroffer inde i ord (don't, it's, O'Brien) og almindelige engelske forkortelser i starten ('90s, '00s, 'tis, 'em, 'n') bliver til en lukkende typografisk apostrof (’) i stedet for et åbnende tegn (‘). Tegn efter mellemrum, linjestart eller åbnende parentes bliver åbnende."
+    },
+    {
+      "q": "Hvilke regionale stilarter understøttes i Lige → Typografiske?",
+      "a": "Engelsk stil bruger dobbelte og enkelte krøllede tegn (“ ” og ‘ ’), fransk bruger guillemets med faste mellemrum («\u00A0…\u00A0» og ‹\u00A0…\u00A0›), og tysk bruger lave og høje tegn („…“ og ‚…‘). Apostroffer inde i ord forbliver (’) i alle tre stilarter."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Kildetekst",
+    "clear": "Ryd",
+    "loadExample": "Indlæs eksempel",
+    "placeholder": "Indsæt tekst med typografiske eller lige anførselstegn her…",
+    "modeLabel": "Konverteringsretning",
+    "modeStraighten": "Typografiske → Lige",
+    "modeSmarten": "Lige → Typografiske",
+    "styleLabel": "Typografisk tegnstil",
+    "styleEnglish": "Engelsk (“ ” / ‘ ’)",
+    "styleFrench": "Fransk («\u00A0…\u00A0» / ‹\u00A0…\u00A0›)",
+    "styleGerman": "Tysk („…“ / ‚…‘)",
+    "convertDashesStraighten": "Omform tankestreger (– → -, — → --)",
+    "convertDashesSmarten": "Omform bindestreger (-- / --- → —)",
+    "convertEllipsisStraighten": "Omform ellipse (… → ...)",
+    "convertEllipsisSmarten": "Omform ellipse (... → …)",
+    "convertSpaces": "Normalisér faste og smalle mellemrum",
+    "outputHeading": "Omformet tekst",
+    "totalLabel": "Erstatninger i alt",
+    "categoryHeading": "Kategori",
+    "countHeading": "Erstattet",
+    "countDoubleQuotes": "Dobbelte anførselstegn",
+    "countSingleQuotes": "Enkelte anførselstegn / apostroffer",
+    "countDashes": "Tankestreger",
+    "countEllipses": "Ellipser",
+    "countSpaces": "Særlige mellemrum",
+    "emptyPrompt": "Indsæt tekst for at omforme anførselstegn og se optællingen.",
+    "errorLimit": "Teksten overskrider grænsen på 500 KB. Forkort den og prøv igen."
+  }
+}

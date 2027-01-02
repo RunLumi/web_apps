@@ -1,0 +1,52 @@
+{
+  "name": "Brisanje duplih redova i sortiranje",
+  "title": "Obrišite duple redove i sortirajte spisak po abecedi",
+  "summary": "Uklonite duplikate, skratite razmake, izbacite prazne redove i sortirajte spiskove abecedno, brojčano ili po dužini.",
+  "description": "Sredite tekstualne spiskove: obrišite duple i prazne redove, skratite razmake, izbrojte ponavljanja i sortirajte po abecedi, brojevima ili dužini.",
+  "keywords": "brisanje duplih redova sortiranje spiska abeceda čišćenje teksta jedinstveni redovi brojčano sortiranje",
+  "steps": [
+    "Nalepite ili upišite spisak redova (do 1.000.000 karaktera ili 100.000 redova).",
+    "Izaberite poredak sortiranja i podesite uklanjanje duplikata, osetljivost na veličinu slova, skraćivanje razmaka ili brisanje praznih redova.",
+    "Pregledajte sređeni spisak i pregled duplikata, pa kopirajte rezultat ili ga preuzmite kao tekstualnu datoteku."
+  ],
+  "example": "Iz 6 redova (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") uz skraćivanje razmaka, brisanje praznih redova i prirodno A→Ž sortiranje bez obzira na veličinu slova uklanjaju se 1 prazan red i 1 duplikat (\"apple\"), pa ostaju 4 reda: \"2 items\", \"10 items\", \"Apple\" i \"banana\".",
+  "faqs": [
+    {
+      "q": "Koja varijanta duplog reda ostaje kada veličina slova nije bitna?",
+      "a": "Alatka uvek zadržava prvu pojavu. Na primer, ako je \"Apple\" u 1. redu, a \"apple\" u 3. redu, ostaje \"Apple\", dok se kasniji \"apple\" briše."
+    },
+    {
+      "q": "U čemu je razlika između prirodnog A→Ž i brojčanog sortiranja?",
+      "a": "Abecedno sortiranje koristi prirodan jezički poredak pa \"2 items\" ide pre \"10 items\", a slova č, ć, dž, đ, lj, nj, š, ž slažu se ispravno. Brojčano sortiranje gleda samo početni broj u redu (uključujući negativne i decimalne) i redove bez broja stavlja na kraj."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ulazni redovi",
+    "clear": "Obriši",
+    "loadExample": "Učitaj primer",
+    "placeholder": "Nalepite po jednu stavku u red…",
+    "sortLabel": "Poredak sortiranja",
+    "sortNone": "Zadrži izvorni poredak",
+    "sortAsc": "Abecedno (A → Ž)",
+    "sortDesc": "Obrnuto abecedno (Ž → A)",
+    "sortLengthAsc": "Dužina reda (kraći prvi)",
+    "sortLengthDesc": "Dužina reda (duži prvi)",
+    "sortNumericAsc": "Brojčana vrednost (manja prva)",
+    "sortNumericDesc": "Brojčana vrednost (veća prva)",
+    "dedupe": "Ukloni duple redove",
+    "caseSensitive": "Razlikuj velika i mala slova",
+    "trimLines": "Skrati razmake na početku i kraju",
+    "removeEmpty": "Ukloni prazne redove",
+    "outputHeading": "Sređeni spisak",
+    "inputLines": "ulaznih redova",
+    "outputLines": "izlaznih redova",
+    "removedDuplicates": "obrisanih duplikata",
+    "removedEmpty": "obrisanih praznih",
+    "emptyPrompt": "Nalepite spisak redova za čišćenje i sortiranje.",
+    "errorLimit": "Unos premašuje ograničenje (najviše 1.000.000 karaktera ili 100.000 redova).",
+    "topDuplicatesHeading": "Najčešći ponovljeni redovi",
+    "duplicateLineCol": "Red",
+    "duplicateCountCol": "Broj",
+    "emptyLineLabel": "(prazan red)"
+  }
+}
