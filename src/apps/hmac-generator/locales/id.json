@@ -1,0 +1,59 @@
+{
+  "name": "Generator & Verifikator HMAC",
+  "title": "Generator & Verifikator Tanda Tangan HMAC (SHA-256)",
+  "summary": "Buat dan verifikasi tanda tangan HMAC dalam format Hex, Base64, atau Base64URL langsung di peramban menggunakan Web Crypto.",
+  "description": "Hasilkan dan verifikasi tanda tangan HMAC (SHA-256, SHA-512, SHA-384, SHA-1 lawas) untuk webhook dan API. Kunci tidak pernah dikirim.",
+  "keywords": "generator hmac verifikator hmac sha256 sha512 tanda tangan webhook web crypto",
+  "steps": [
+    "Masukkan atau tempel pesan Anda (hingga 1.000.000 byte UTF-8) dan kunci rahasia (disembunyikan secara bawaan dan tidak pernah disimpan).",
+    "Pilih algoritma hash (SHA-256, SHA-512, SHA-384, atau SHA-1 lawas) dan format output (Hex, Base64, atau Base64URL).",
+    "Salin tanda tangan HMAC yang dihitung atau tempel tanda tangan yang diharapkan untuk pemeriksaan waktu konstan."
+  ],
+  "example": "Vektor uji standar \"The quick brown fox jumps over the lazy dog\" dengan kunci rahasia \"key\", algoritma SHA-256, dan format Hex menghasilkan f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 karakter heksa).",
+  "faqs": [
+    {
+      "q": "Apa itu HMAC dan bagaimana cara memverifikasi webhook?",
+      "a": "HMAC (Hash-based Message Authentication Code) menggabungkan fungsi hash kriptografi seperti SHA-256 dengan kunci rahasia bersama. API dan penyedia webhook menandatangani permintaan agar penerima dapat menghitung ulang tanda tangan untuk memastikan keaslian dan integritas."
+    },
+    {
+      "q": "Apakah kunci rahasia dan pesan saya disimpan atau dikirim?",
+      "a": "Tidak. Tanda tangan dihitung hanya di memori menggunakan Web Crypto API bawaan peramban (crypto.subtle). Kunci maupun pesan tidak pernah ditulis ke URL, localStorage, cookie, atau dikirim lewat jaringan."
+    },
+    {
+      "q": "Algoritma dan format mana yang sebaiknya dipakai, dan mengapa SHA-1 lawas?",
+      "a": "Gunakan SHA-256 atau SHA-512 untuk API dan webhook modern: Hex untuk X-Hub-Signature-256, Slack, dan Stripe; Base64 untuk Shopify; dan Base64URL untuk JWT. SHA-1 hanya tersedia bagi sistem lama dan tidak disarankan untuk integrasi baru."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input & konfigurasi",
+    "clear": "Bersihkan",
+    "loadExample": "Muat contoh",
+    "messageLabel": "Pesan / payload",
+    "messagePlaceholder": "Tempel payload webhook, string API, atau pesan…",
+    "secretLabel": "Kunci rahasia",
+    "secretPlaceholder": "Masukkan kunci rahasia HMAC Anda…",
+    "showSecret": "Tampilkan",
+    "hideSecret": "Sembunyikan",
+    "algorithmLabel": "Algoritma hash",
+    "algoSha256": "SHA-256 (disarankan)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (lawas / usang)",
+    "sha1Warning": "SHA-1 sudah usang untuk integrasi keamanan baru; gunakan SHA-256 atau SHA-512 kecuali memverifikasi sistem lama.",
+    "formatLabel": "Format output",
+    "formatHex": "Hex (huruf kecil)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (tanpa padding)",
+    "verifyLabel": "Verifikasi terhadap tanda tangan (opsional)",
+    "verifyPlaceholder": "Tempel tanda tangan yang diharapkan untuk dibandingkan…",
+    "outputHeading": "Tanda tangan HMAC",
+    "verifyMatch": "Tanda tangan cocok (terverifikasi waktu konstan)",
+    "verifyMismatch": "Tanda tangan tidak cocok",
+    "errorEmptySecret": "Masukkan kunci rahasia untuk menghitung tanda tangan HMAC.",
+    "errorLimit": "Input melebihi batas (maks. 1.000.000 byte UTF-8 untuk pesan atau 65.536 byte untuk kunci).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) tidak tersedia di konteks peramban ini.",
+    "bitsUnit": "bit",
+    "charsUnit": "karakter",
+    "privacyNote": "Dihitung di peramban melalui Web Crypto API. Kunci dan pesan tidak pernah dikirim lewat jaringan, disimpan, atau masuk ke URL."
+  }
+}

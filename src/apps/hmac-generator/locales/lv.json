@@ -1,0 +1,59 @@
+{
+  "name": "HMAC parakstu ģenerators un pārbaudītājs",
+  "title": "HMAC parakstu ģenerators un pārbaudītājs (SHA-256, SHA-512)",
+  "summary": "Ģenerējiet un pārbaudiet HMAC parakstus Hex, Base64 vai Base64URL formātā lokāli pārlūkā ar Web Crypto.",
+  "description": "Ģenerējiet un pārbaudiet HMAC parakstus (SHA-256, SHA-512, SHA-384, vecais SHA-1) webhook un API. Atslēga un ziņojums netiek sūtīti vai saglabāti.",
+  "keywords": "hmac ģenerators hmac pārbaudītājs sha256 sha512 webhook paraksts nemainīga laika salīdzinājums web crypto",
+  "steps": [
+    "Ievadiet vai ielīmējiet ziņojumu (līdz 1,000,000 UTF-8 baitiem) un slepeno atslēgu (pēc noklusējuma paslēpta un nekad netiek saglabāta).",
+    "Izvēlieties jaucējalgoritmu (SHA-256, SHA-512, SHA-384 vai veco SHA-1) un izvades kodējumu (Hex, Base64 vai Base64URL).",
+    "Kopējiet aprēķināto HMAC parakstu vai ielīmējiet paredzamo parakstu nemainīga laika salīdzinājumam."
+  ],
+  "example": "Standarta testa vektors \"The quick brown fox jumps over the lazy dog\" ar slepeno atslēgu \"key\", algoritmu SHA-256 un formātu Hex dod f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 heksadecimālās rakstzīmes).",
+  "faqs": [
+    {
+      "q": "Kas ir HMAC un kā to izmanto webhook pārbaudei?",
+      "a": "HMAC (Hash-based Message Authentication Code) apvieno kriptogrāfisku jaucējfunkciju, piemēram, SHA-256, ar koplietotu slepeno atslēgu. API un webhook sniedzēji paraksta pieprasījumus, lai saņēmējs varētu pārrēķināt parakstu un apstiprināt autentiskumu un integritāti."
+    },
+    {
+      "q": "Vai mana slepenā atslēga un ziņojums tiek saglabāti vai nosūtīti?",
+      "a": "Nē. Paraksti tiek aprēķināti tikai atmiņā, izmantojot pārlūka iebūvēto Web Crypto API (crypto.subtle). Ne atslēga, ne ziņojums netiek rakstīti URL, localStorage vai sīkdatnēs un netiek sūtīti pa tīklu."
+    },
+    {
+      "q": "Kuru algoritmu un formātu izvēlēties, un kāpēc SHA-1 ir novecojis?",
+      "a": "Mūsdienu API un webhook izmantojiet SHA-256 vai SHA-512: Hex formātu X-Hub-Signature-256, Slack un Stripe, Base64 formātu Shopify un Base64URL formātu JWT. SHA-1 ir iekļauts tikai vecākām sistēmām un jaunām integrācijām nav ieteicams."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ievade un iestatījumi",
+    "clear": "Notīrīt",
+    "loadExample": "Ielādēt piemēru",
+    "messageLabel": "Ziņojums / dati",
+    "messagePlaceholder": "Ielīmējiet webhook datus, API virkni vai ziņojumu…",
+    "secretLabel": "Slepenā atslēga",
+    "secretPlaceholder": "Ievadiet savu slepeno HMAC atslēgu…",
+    "showSecret": "Rādīt",
+    "hideSecret": "Slēpt",
+    "algorithmLabel": "Jaucējalgoritms",
+    "algoSha256": "SHA-256 (ieteicams)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (vecais / novecojis)",
+    "sha1Warning": "SHA-1 ir novecojis jaunām drošības integrācijām; izvēlieties SHA-256 vai SHA-512, ja vien nepārbaudāt vecas sistēmas.",
+    "formatLabel": "Izvades formāts",
+    "formatHex": "Hex (mazie burti)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (bez papildinājuma)",
+    "verifyLabel": "Pārbaudīt pēc paraksta (neobligāti)",
+    "verifyPlaceholder": "Ielīmējiet paredzamo parakstu salīdzināšanai…",
+    "outputHeading": "HMAC paraksts",
+    "verifyMatch": "Paraksts sakrīt (pārbaudīts nemainīgā laikā)",
+    "verifyMismatch": "Paraksts nesakrīt",
+    "errorEmptySecret": "Ievadiet slepeno atslēgu, lai aprēķinātu HMAC parakstu.",
+    "errorLimit": "Ievade pārsniedz limitu (maksimums 1,000,000 UTF-8 baitu ziņojumam vai 65,536 baitu slepenajai atslēgai).",
+    "errorUnsupported": "Šajā pārlūka kontekstā Web Crypto API (crypto.subtle) nav pieejams.",
+    "bitsUnit": "biti",
+    "charsUnit": "rakstzīmes",
+    "privacyNote": "Aprēķināts pārlūkā ar Web Crypto API. Jūsu atslēga un ziņojums nekad netiek sūtīti pa tīklu, saglabāti vai pievienoti URL."
+  }
+}

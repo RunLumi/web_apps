@@ -1,0 +1,59 @@
+{
+  "name": "Generator & verificator HMAC",
+  "title": "Generator și verificator HMAC (SHA-256, SHA-512)",
+  "summary": "Generează și verifică semnături HMAC în Hex, Base64 sau Base64URL local în browser folosind Web Crypto.",
+  "description": "Creează și verifică semnături HMAC (SHA-256, SHA-512, SHA-384, SHA-1 vechi) pentru webhook-uri și API-uri. Cheia și mesajul nu pleacă din browser.",
+  "keywords": "generator hmac verificator hmac sha256 sha512 semnatura webhook timp constant web crypto",
+  "steps": [
+    "Introdu sau lipește mesajul (până la 1.000.000 octeți UTF-8) și cheia secretă (mascată implicit și nesalvată niciodată).",
+    "Alege algoritmul hash (SHA-256, SHA-512, SHA-384 sau SHA-1 vechi) și formatul de ieșire (Hex, Base64 sau Base64URL).",
+    "Copiază semnătura HMAC calculată sau lipește o semnătură așteptată pentru verificare în timp constant."
+  ],
+  "example": "Vectorul standard \"The quick brown fox jumps over the lazy dog\" cu cheia \"key\", algoritmul SHA-256 și formatul Hex produce f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 caractere hex).",
+  "faqs": [
+    {
+      "q": "Ce este HMAC și cum se folosește la verificarea webhook-urilor?",
+      "a": "HMAC (Hash-based Message Authentication Code) combină o funcție hash criptografică precum SHA-256 cu o cheie secretă partajată. API-urile și furnizorii de webhook-uri semnează cererile pentru ca destinatarul să recalculeze semnătura și să confirme autenticitatea și integritatea."
+    },
+    {
+      "q": "Sunt cheia mea secretă și mesajul salvate sau trimise undeva?",
+      "a": "Nu. Semnăturile sunt calculate strict în memorie cu Web Crypto API nativ al browserului (crypto.subtle). Nici cheia, nici mesajul nu sunt scrise în URL, localStorage sau cookie-uri și nu sunt transmise prin rețea."
+    },
+    {
+      "q": "Ce algoritm și format să aleg și de ce SHA-1 este învechit?",
+      "a": "Folosește SHA-256 sau SHA-512 pentru API-uri și webhook-uri moderne: Hex pentru X-Hub-Signature-256, Slack și Stripe, Base64 pentru Shopify și Base64URL pentru JWT. SHA-1 este inclus doar pentru sisteme vechi și nu este recomandat pentru integrări noi."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Intrare și configurare",
+    "clear": "Golește",
+    "loadExample": "Încarcă exemplul",
+    "messageLabel": "Mesaj / payload",
+    "messagePlaceholder": "Lipește un payload webhook, un șir API sau un mesaj…",
+    "secretLabel": "Cheie secretă",
+    "secretPlaceholder": "Introdu cheia secretă HMAC…",
+    "showSecret": "Arată",
+    "hideSecret": "Ascunde",
+    "algorithmLabel": "Algoritm hash",
+    "algoSha256": "SHA-256 (recomandat)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (vechi / depreciat)",
+    "sha1Warning": "SHA-1 este depreciat pentru integrări de securitate noi; preferă SHA-256 sau SHA-512 dacă nu verifici sisteme vechi.",
+    "formatLabel": "Format de ieșire",
+    "formatHex": "Hex (minuscule)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (fără completare)",
+    "verifyLabel": "Verifică cu o semnătură (opțional)",
+    "verifyPlaceholder": "Lipește o semnătură așteptată pentru comparare…",
+    "outputHeading": "Semnătură HMAC",
+    "verifyMatch": "Semnătura corespunde (verificată în timp constant)",
+    "verifyMismatch": "Semnătura nu corespunde",
+    "errorEmptySecret": "Introdu o cheie secretă pentru a calcula semnătura HMAC.",
+    "errorLimit": "Intrarea depășește limita (maxim 1.000.000 octeți UTF-8 pentru mesaj sau 65.536 octeți pentru cheie).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) nu este disponibil în acest context de browser.",
+    "bitsUnit": "biți",
+    "charsUnit": "caractere",
+    "privacyNote": "Calculat în browser prin Web Crypto API. Cheia și mesajul nu sunt trimise în rețea, salvate sau adăugate în URL."
+  }
+}
