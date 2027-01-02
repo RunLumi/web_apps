@@ -1,0 +1,52 @@
+{
+  "name": "Hapus Baris Duplikat & Urutkan",
+  "title": "Hapus Baris Duplikat & Urutkan Daftar Teks Secara Alfabetis",
+  "summary": "Hapus duplikat, pangkas spasi berlebih, buang baris kosong, dan urutkan daftar secara alfabetis, numerik, atau panjang.",
+  "description": "Bersihkan daftar teks: hapus baris duplikat dan kosong, pangkas spasi, lihat jumlah pengulangan, lalu urutkan secara alfabetis, numerik, atau panjang.",
+  "keywords": "hapus baris duplikat urutkan daftar alfabetis pembersih teks baris unik urutan numerik",
+  "steps": [
+    "Tempel atau ketik daftar baris (maksimal 1.000.000 karakter atau 100.000 baris).",
+    "Pilih urutan pengurutan dan atur opsi hapus duplikat, kepekaan huruf besar-kecil, pangkas spasi, atau buang baris kosong.",
+    "Periksa daftar yang sudah bersih beserta ringkasan duplikat, lalu salin atau unduh hasilnya sebagai berkas teks."
+  ],
+  "example": "Dari 6 baris (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") dengan pemangkasan spasi, penghapusan baris kosong, dan urutan alami A→Z tanpa membedakan huruf besar-kecil, 1 baris kosong dan 1 duplikat (\"apple\") dihapus sehingga tersisa 4 baris: \"2 items\", \"10 items\", \"Apple\", dan \"banana\".",
+  "faqs": [
+    {
+      "q": "Versi baris duplikat mana yang dipertahankan saat pencocokan mengabaikan huruf besar-kecil?",
+      "a": "Alat ini selalu mempertahankan kemunculan pertama. Misalnya, jika \"Apple\" ada di baris 1 dan \"apple\" di baris 3, \"Apple\" dipertahankan dan \"apple\" berikutnya dihapus."
+    },
+    {
+      "q": "Apa perbedaan urutan alami A→Z dan urutan numerik?",
+      "a": "Urutan alfabetis menggunakan penyortiran alami sesuai bahasa sehingga \"2 items\" tampil sebelum \"10 items\" dan huruf beraksen diurutkan dengan tepat. Urutan numerik mengurutkan baris hanya berdasarkan angka di awal baris (termasuk negatif dan desimal) serta menempatkan baris non-numerik di bagian akhir."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Baris input",
+    "clear": "Bersihkan",
+    "loadExample": "Muat contoh",
+    "placeholder": "Tempel satu item per baris…",
+    "sortLabel": "Urutan sortir",
+    "sortNone": "Pertahankan urutan asli",
+    "sortAsc": "Alfabetis (A → Z)",
+    "sortDesc": "Alfabetis terbalik (Z → A)",
+    "sortLengthAsc": "Panjang baris (terpendek dulu)",
+    "sortLengthDesc": "Panjang baris (terpanjang dulu)",
+    "sortNumericAsc": "Nilai numerik (terkecil dulu)",
+    "sortNumericDesc": "Nilai numerik (terbesar dulu)",
+    "dedupe": "Hapus baris duplikat",
+    "caseSensitive": "Bedakan huruf besar dan kecil",
+    "trimLines": "Pangkas spasi di awal dan akhir baris",
+    "removeEmpty": "Hapus baris kosong",
+    "outputHeading": "Daftar bersih",
+    "inputLines": "baris input",
+    "outputLines": "baris output",
+    "removedDuplicates": "duplikat dihapus",
+    "removedEmpty": "kosong dihapus",
+    "emptyPrompt": "Tempel daftar baris untuk dibersihkan dan diurutkan.",
+    "errorLimit": "Input melebihi batas (maksimal 1.000.000 karakter atau 100.000 baris).",
+    "topDuplicatesHeading": "Baris paling sering berulang",
+    "duplicateLineCol": "Baris",
+    "duplicateCountCol": "Jumlah",
+    "emptyLineLabel": "(baris kosong)"
+  }
+}

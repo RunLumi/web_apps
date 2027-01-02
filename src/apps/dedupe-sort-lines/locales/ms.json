@@ -1,0 +1,52 @@
+{
+  "name": "Buang Baris Berulang & Susun Senarai",
+  "title": "Buang Baris Berulang & Susun Senarai Teks Mengikut Abjad",
+  "summary": "Buang ulangan, pangkas ruang berlebihan, singkirkan baris kosong dan susun senarai mengikut abjad, nombor atau panjang.",
+  "description": "Bersihkan senarai teks: buang baris berulang dan kosong, pangkas ruang, lihat kiraan ulangan, dan susun mengikut abjad, nombor, atau panjang baris.",
+  "keywords": "buang baris berulang susun senarai mengikut abjad pembersih teks baris unik susunan nombor",
+  "steps": [
+    "Tampal atau taip senarai baris (sehingga 1,000,000 aksara atau 100,000 baris).",
+    "Pilih tertib susunan dan tetapkan pilihan buang ulangan, peka huruf besar-kecil, pangkas ruang atau buang baris kosong.",
+    "Semak senarai yang telah dibersihkan serta ringkasan ulangan, kemudian salin atau muat turun sebagai fail teks."
+  ],
+  "example": "Daripada 6 baris (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") dengan pemangkasan ruang, pembuangan baris kosong dan susunan semula jadi A→Z tanpa mengira huruf besar-kecil, 1 baris kosong dan 1 ulangan (\"apple\") dibuang, meninggalkan 4 baris: \"2 items\", \"10 items\", \"Apple\" dan \"banana\".",
+  "faqs": [
+    {
+      "q": "Versi baris berulang manakah yang dikekalkan apabila huruf besar-kecil diabaikan?",
+      "a": "Alat ini sentiasa mengekalkan kemunculan pertama. Sebagai contoh, jika \"Apple\" berada pada baris 1 dan \"apple\" pada baris 3, \"Apple\" akan dikekalkan dan \"apple\" seterusnya dibuang."
+    },
+    {
+      "q": "Apakah perbezaan antara susunan semula jadi A→Z dengan susunan nombor?",
+      "a": "Susunan abjad menggunakan tertib semula jadi mengikut bahasa supaya \"2 items\" mendahului \"10 items\". Susunan nombor pula menyusun baris semata-mata mengikut nombor pada awal baris (termasuk negatif dan perpuluhan) serta meletakkan baris tanpa nombor di bahagian akhir."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Baris input",
+    "clear": "Kosongkan",
+    "loadExample": "Muat contoh",
+    "placeholder": "Tampal satu item setiap baris…",
+    "sortLabel": "Tertib susunan",
+    "sortNone": "Kekalkan tertib asal",
+    "sortAsc": "Mengikut abjad (A → Z)",
+    "sortDesc": "Abjad terbalik (Z → A)",
+    "sortLengthAsc": "Panjang baris (terpendek dahulu)",
+    "sortLengthDesc": "Panjang baris (terpanjang dahulu)",
+    "sortNumericAsc": "Nilai nombor (terendah dahulu)",
+    "sortNumericDesc": "Nilai nombor (tertinggi dahulu)",
+    "dedupe": "Buang baris berulang",
+    "caseSensitive": "Padanan peka huruf besar-kecil",
+    "trimLines": "Pangkas ruang di awal dan akhir baris",
+    "removeEmpty": "Buang baris kosong",
+    "outputHeading": "Senarai bersih",
+    "inputLines": "baris input",
+    "outputLines": "baris output",
+    "removedDuplicates": "ulangan dibuang",
+    "removedEmpty": "kosong dibuang",
+    "emptyPrompt": "Tampal senarai baris untuk dibersihkan dan disusun.",
+    "errorLimit": "Input melebihi had (maksimum 1,000,000 aksara atau 100,000 baris).",
+    "topDuplicatesHeading": "Baris paling kerap berulang",
+    "duplicateLineCol": "Baris",
+    "duplicateCountCol": "Kiraan",
+    "emptyLineLabel": "(baris kosong)"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Alisin ang Paulit-ulit na Linya",
+  "title": "Alisin ang Paulit-ulit na Linya at Ayusin ang Listahan",
+  "summary": "Alisin ang duplikado, putulin ang sobrang espasyo, tanggalin ang walang lamang linya, at ayusin ayon sa titik, numero, o haba.",
+  "description": "Linisin ang listahan ng teksto: alisin ang paulit-ulit at walang lamang linya, putulin ang sobrang espasyo, at ayusin ayon sa titik, numero, o haba.",
+  "keywords": "alisin paulit-ulit na linya ayusin listahan alpabetiko linisin teksto natatanging linya pag-ayos ng numero",
+  "steps": [
+    "I-paste o i-type ang listahan ng mga linya (hanggang 1,000,000 karakter o 100,000 linya).",
+    "Pumili ng pagkakasunod-sunod at i-toggle ang pag-alis ng duplikado, case sensitivity, pagputol ng espasyo, o pagtanggal ng walang lamang linya.",
+    "Suriin ang nalinis na listahan at buod ng mga naulit, pagkatapos ay kopyahin o i-download bilang text file."
+  ],
+  "example": "Sa 6 na linya (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") kung saan naka-on ang pagputol ng espasyo, pagtanggal ng walang lamang linya, at natural na pag-ayos A→Z na hindi sensitibo sa malaki o maliit na titik, 1 walang lamang linya at 1 duplikado (\"apple\") ang tatanggalin, at matitira ang 4 na linya: \"2 items\", \"10 items\", \"Apple\", at \"banana\".",
+  "faqs": [
+    {
+      "q": "Aling anyo ng paulit-ulit na linya ang pinananatili kapag hindi tinitingnan ang laki ng titik?",
+      "a": "Laging pinananatili ng tool ang unang paglabas. Halimbawa, kung nasa linya 1 ang \"Apple\" at nasa linya 3 ang \"apple\", ititira ang \"Apple\" at aalisin ang kasunod na \"apple\"."
+    },
+    {
+      "q": "Ano ang kaibahan ng natural na pag-ayos A→Z sa pag-ayos ayon sa numero?",
+      "a": "Ang alpabetikong pag-ayos ay gumagamit ng natural na paghahanay ayon sa wika kaya nauuna ang \"2 items\" kaysa \"10 items\". Ang pag-ayos ayon sa numero ay bumabase lamang sa unang bilang sa linya (kasama ang negatibo at desimal) at inilalagay sa dulo ang mga linyang walang numero."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Mga linya ng input",
+    "clear": "Burahin",
+    "loadExample": "Mag-load ng halimbawa",
+    "placeholder": "Mag-paste ng isang item bawat linya…",
+    "sortLabel": "Pagkakasunod-sunod",
+    "sortNone": "Panatilihin ang orihinal na ayos",
+    "sortAsc": "Alpabetiko (A → Z)",
+    "sortDesc": "Pabaliktad na alpabetiko (Z → A)",
+    "sortLengthAsc": "Haba ng linya (maikli muna)",
+    "sortLengthDesc": "Haba ng linya (mahaba muna)",
+    "sortNumericAsc": "Halagang numero (pinakamababa muna)",
+    "sortNumericDesc": "Halagang numero (pinakamataas muna)",
+    "dedupe": "Alisin ang paulit-ulit na linya",
+    "caseSensitive": "Itugma ang malaki at maliit na titik",
+    "trimLines": "Putulin ang espasyo sa unahan at dulo",
+    "removeEmpty": "Alisin ang walang lamang linya",
+    "outputHeading": "Nalinis na listahan",
+    "inputLines": "linya ng input",
+    "outputLines": "linya ng output",
+    "removedDuplicates": "duplikadong naalis",
+    "removedEmpty": "walang lamang naalis",
+    "emptyPrompt": "Mag-paste ng listahan ng mga linya upang linisin at ayusin.",
+    "errorLimit": "Lumampas ang input sa limitasyon (hanggang 1,000,000 karakter o 100,000 linya).",
+    "topDuplicatesHeading": "Pinakamadalas maulit na linya",
+    "duplicateLineCol": "Linya",
+    "duplicateCountCol": "Bilang",
+    "emptyLineLabel": "(walang lamang linya)"
+  }
+}

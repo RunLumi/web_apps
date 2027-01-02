@@ -1,0 +1,52 @@
+{
+  "name": "Yinelenen Satırları Sil & Sırala",
+  "title": "Yinelenen Satırları Silme ve Listeyi Alfabetik Sıralama",
+  "summary": "Yinelenen satırları kaldırın, boşlukları kırpın, boş satırları atın ve listeyi alfabetik, sayısal veya uzunluğa göre sıralayın.",
+  "description": "Metin listelerini temizleyin: yinelenen ve boş satırları silin, boşlukları kırpın, tekrarları sayın; alfabetik, sayısal ya da uzunluğa göre sıralayın.",
+  "keywords": "yinelenen satırları silme liste sıralama alfabetik sıralama metin temizleyici benzersiz satırlar sayısal sıralama",
+  "steps": [
+    "Satırlardan oluşan bir liste yapıştırın veya yazın (en fazla 1.000.000 karakter veya 100.000 satır).",
+    "Sıralama düzenini seçin ve yineleme silme, büyük/küçük harf duyarlılığı, boşluk kırpma veya boş satır temizleme ayarlarını değiştirin.",
+    "Temizlenen listeyi ve yineleme özetini inceleyin, ardından sonucu kopyalayın veya metin dosyası olarak indirin."
+  ],
+  "example": "6 satır (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") için boşluk kırpma, boş satır silme ve büyük/küçük harf duyarsız doğal A→Z sıralama açıkken 1 boş satır ve 1 yineleme (\"apple\") kaldırılır; geriye 4 satır kalır: \"2 items\", \"10 items\", \"Apple\" ve \"banana\".",
+  "faqs": [
+    {
+      "q": "Büyük/küçük harf duyarsız temizlemede hangi satır korunur ve Türkçe I/ı nasıl işlenir?",
+      "a": "Araç her zaman ilk karşılaştığı satırı korur; örneğin \"Apple\" 1. satırda ve \"apple\" 3. satırdaysa \"Apple\" kalır, sonraki silinir. Türkçe dilinde I ve ı aynı harf olarak eşleştirilir."
+    },
+    {
+      "q": "Doğal A→Z sıralama ile sayısal sıralama arasındaki fark nedir?",
+      "a": "Alfabetik sıralama dile duyarlı doğal düzen kullandığından \"2 items\" satırı \"10 items\" satırından önce gelir ve Türkçe karakterler doğru sıraya yerleşir. Sayısal sıralama ise satır başındaki sayıya göre (negatif ve ondalıklı sayılar dâhil) sıralar, sayı içermeyen satırları sona koyar."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Girdi satırları",
+    "clear": "Temizle",
+    "loadExample": "Örnek yükle",
+    "placeholder": "Her satıra bir öğe yapıştırın…",
+    "sortLabel": "Sıralama düzeni",
+    "sortNone": "Orijinal sırayı koru",
+    "sortAsc": "Alfabetik (A → Z)",
+    "sortDesc": "Ters alfabetik (Z → A)",
+    "sortLengthAsc": "Satır uzunluğu (kısadan uzuna)",
+    "sortLengthDesc": "Satır uzunluğu (uzundan kısaya)",
+    "sortNumericAsc": "Sayısal değer (küçükten büyüğe)",
+    "sortNumericDesc": "Sayısal değer (büyükten küçüğe)",
+    "dedupe": "Yinelenen satırları kaldır",
+    "caseSensitive": "Büyük/küçük harf duyarlı eşleştirme",
+    "trimLines": "Baştaki ve sondaki boşlukları kırp",
+    "removeEmpty": "Boş satırları kaldır",
+    "outputHeading": "Temizlenmiş liste",
+    "inputLines": "girdi satırı",
+    "outputLines": "çıktı satırı",
+    "removedDuplicates": "yinelenen silindi",
+    "removedEmpty": "boş satır silindi",
+    "emptyPrompt": "Temizlemek ve sıralamak için bir satır listesi yapıştırın.",
+    "errorLimit": "Girdi sınırı aşıyor (en fazla 1.000.000 karakter veya 100.000 satır).",
+    "topDuplicatesHeading": "En çok tekrar eden satırlar",
+    "duplicateLineCol": "Satır",
+    "duplicateCountCol": "Adet",
+    "emptyLineLabel": "(boş satır)"
+  }
+}

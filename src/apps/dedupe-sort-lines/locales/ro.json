@@ -1,0 +1,52 @@
+{
+  "name": "Elimină linii duplicate & sortează lista",
+  "title": "Elimină linii duplicate și sortează liste alfabetic",
+  "summary": "Elimină duplicatele, taie spațiile în plus, șterge liniile goale și sortează liste alfabetic, numeric sau după lungime.",
+  "description": "Curăță liste de text: elimină liniile duplicate și goale, taie spațiile, numără repetările și sortează alfabetic, numeric sau după lungime.",
+  "keywords": "eliminare linii duplicate sortare lista alfabetic curatare text linii unice sortare numerica",
+  "steps": [
+    "Lipește sau scrie o listă de linii (până la 1.000.000 de caractere sau 100.000 de linii).",
+    "Alege ordinea de sortare și activează eliminarea duplicatelor, sensibilitatea la majuscule, tăierea spațiilor sau eliminarea liniilor goale.",
+    "Verifică lista curățată și rezumatul duplicatelor, apoi copiază rezultatul sau descarcă-l ca fișier text."
+  ],
+  "example": "La 6 linii (\"  Apple \", \"banana\", \"apple\", \"\", \"10 items\", \"2 items\") cu tăierea spațiilor, eliminarea liniilor goale și sortare naturală A→Z insensibilă la majuscule, sunt eliminate 1 linie goală și 1 duplicat (\"apple\"), rămânând 4 linii: \"2 items\", \"10 items\", \"Apple\" și \"banana\".",
+  "faqs": [
+    {
+      "q": "Ce variantă a unei linii duplicate se păstrează când ignorăm majusculele?",
+      "a": "Instrumentul păstrează mereu prima apariție întâlnită. De exemplu, dacă \"Apple\" apare pe linia 1 și \"apple\" pe linia 3, se păstrează \"Apple\", iar \"apple\" este eliminată."
+    },
+    {
+      "q": "Care este diferența dintre sortarea naturală A→Z și sortarea numerică?",
+      "a": "Sortarea alfabetică folosește ordinea naturală a limbii, astfel încât \"2 items\" apare înainte de \"10 items\", iar diacriticele (ă, â, î, ș, ț) sunt ordonate corect. Sortarea numerică ordonează strict după numărul de la începutul liniei (inclusiv negative și zecimale) și mută liniile fără număr la final."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Linii de intrare",
+    "clear": "Golește",
+    "loadExample": "Încarcă exemplul",
+    "placeholder": "Lipește câte un element pe linie…",
+    "sortLabel": "Ordine de sortare",
+    "sortNone": "Păstrează ordinea inițială",
+    "sortAsc": "Alfabetic (A → Z)",
+    "sortDesc": "Alfabetic invers (Z → A)",
+    "sortLengthAsc": "Lungimea liniei (scurte primele)",
+    "sortLengthDesc": "Lungimea liniei (lungi primele)",
+    "sortNumericAsc": "Valoare numerică (crescător)",
+    "sortNumericDesc": "Valoare numerică (descrescător)",
+    "dedupe": "Elimină liniile duplicate",
+    "caseSensitive": "Potrivire sensibilă la majuscule",
+    "trimLines": "Taie spațiile de la început și sfârșit",
+    "removeEmpty": "Elimină liniile goale",
+    "outputHeading": "Listă curățată",
+    "inputLines": "linii de intrare",
+    "outputLines": "linii de ieșire",
+    "removedDuplicates": "duplicate eliminate",
+    "removedEmpty": "goale eliminate",
+    "emptyPrompt": "Lipește o listă de linii pentru curățare și sortare.",
+    "errorLimit": "Datele depășesc limita (maximum 1.000.000 de caractere sau 100.000 de linii).",
+    "topDuplicatesHeading": "Cele mai repetate linii",
+    "duplicateLineCol": "Linie",
+    "duplicateCountCol": "Număr",
+    "emptyLineLabel": "(linie goală)"
+  }
+}
