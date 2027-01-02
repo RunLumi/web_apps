@@ -1,0 +1,59 @@
+{
+  "name": "Penjana & Pengesah Tandatangan HMAC",
+  "title": "Penjana & pengesah tandatangan HMAC (SHA-256, SHA-512)",
+  "summary": "Cipta dan sahkan tandatangan HMAC dalam Hex, Base64 atau Base64URL secara setempat dalam pelayar anda dengan Web Crypto.",
+  "description": "Cipta dan sahkan tandatangan HMAC (SHA-256, SHA-512, SHA-384, SHA-1 lapuk) untuk webhook dan API. Kunci dan mesej anda tidak dihantar atau disimpan.",
+  "keywords": "penjana hmac pengesah hmac sha256 sha512 tandatangan webhook perbandingan masa tetap web crypto",
+  "steps": [
+    "Masukkan atau tampal muatan mesej anda (sehingga 1,000,000 bait UTF-8) dan kunci rahsia (disembunyikan secara lalai dan tidak pernah disimpan).",
+    "Pilih algoritma cincangan (SHA-256, SHA-512, SHA-384 atau SHA-1 lapuk) dan pengekodan output (Hex, Base64 atau Base64URL).",
+    "Salin tandatangan HMAC yang dikira atau tampal tandatangan jangkaan untuk menjalankan semakan padanan masa tetap."
+  ],
+  "example": "Menggunakan mesej vektor ujian piawai \"The quick brown fox jumps over the lazy dog\" dengan kunci rahsia \"key\", algoritma SHA-256 dan format Hex menghasilkan f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 aksara heksadesimal).",
+  "faqs": [
+    {
+      "q": "Apakah itu HMAC dan bagaimanakah ia digunakan untuk pengesahan webhook?",
+      "a": "HMAC (Hash-based Message Authentication Code) menggabungkan fungsi cincangan kriptografi seperti SHA-256 dengan kunci rahsia kongsi. API dan penyedia webhook menandatangani muatan permintaan supaya penerima boleh mengira semula tandatangan bagi mengesahkan ketulenan serta integriti data."
+    },
+    {
+      "q": "Adakah kunci rahsia dan muatan saya disimpan atau dihantar ke mana-mana?",
+      "a": "Tidak. Tandatangan dikira sepenuhnya dalam memori menggunakan Web Crypto API asli pelayar (crypto.subtle). Kunci rahsia mahupun mesej tidak ditulis ke URL, localStorage, kuki atau dihantar melalui rangkaian."
+    },
+    {
+      "q": "Algoritma dan format manakah yang patut digunakan, dan mengapa SHA-1 dianggap lapuk?",
+      "a": "Gunakan SHA-256 atau SHA-512 untuk API dan webhook moden: Hex untuk X-Hub-Signature-256, Slack dan Stripe; Base64 untuk webhook Shopify; serta Base64URL untuk JWT. SHA-1 disertakan hanya untuk mengesahkan sistem lama dan tidak lagi disyorkan bagi integrasi baharu."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input & konfigurasi",
+    "clear": "Kosongkan",
+    "loadExample": "Muat contoh",
+    "messageLabel": "Mesej / muatan",
+    "messagePlaceholder": "Tampal muatan webhook, rentetan API atau mesej…",
+    "secretLabel": "Kunci rahsia",
+    "secretPlaceholder": "Masukkan kunci rahsia HMAC anda…",
+    "showSecret": "Tunjuk",
+    "hideSecret": "Sorok",
+    "algorithmLabel": "Algoritma cincangan",
+    "algoSha256": "SHA-256 (disyorkan)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (lama / lapuk)",
+    "sha1Warning": "SHA-1 sudah lapuk untuk integrasi keselamatan baharu; utamakan SHA-256 atau SHA-512 kecuali untuk mengesahkan sistem lama.",
+    "formatLabel": "Format output",
+    "formatHex": "Hex (huruf kecil)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (tanpa pelapik)",
+    "verifyLabel": "Sahkan dengan tandatangan (pilihan)",
+    "verifyPlaceholder": "Tampal tandatangan jangkaan untuk dibandingkan…",
+    "outputHeading": "Tandatangan HMAC",
+    "verifyMatch": "Tandatangan sepadan (disahkan masa tetap)",
+    "verifyMismatch": "Tandatangan tidak sepadan",
+    "errorEmptySecret": "Masukkan kunci rahsia untuk mengira tandatangan HMAC.",
+    "errorLimit": "Input melebihi had (maksimum 1,000,000 bait UTF-8 untuk mesej atau 65,536 bait untuk kunci rahsia).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) tidak tersedia dalam konteks pelayar ini.",
+    "bitsUnit": "bit",
+    "charsUnit": "aksara",
+    "privacyNote": "Dikira dalam pelayar anda melalui Web Crypto API. Kunci dan mesej anda tidak pernah dihantar melalui rangkaian, disimpan atau ditambah pada URL."
+  }
+}

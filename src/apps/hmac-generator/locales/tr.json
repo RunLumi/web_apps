@@ -1,0 +1,59 @@
+{
+  "name": "HMAC İmza Üretici ve Doğrulayıcı",
+  "title": "HMAC İmza Üretici ve Doğrulayıcı (SHA-256, SHA-512)",
+  "summary": "Web Crypto kullanarak tarayıcınızda yerel olarak Hex, Base64 veya Base64URL biçiminde HMAC imzaları oluşturun ve doğrulayın.",
+  "description": "Webhook ve API'ler için HMAC imzaları (SHA-256, SHA-512, SHA-384, eski SHA-1) üretin ve doğrulayın. Anahtar ve ileti asla gönderilmez.",
+  "keywords": "hmac üretici hmac doğrulayıcı sha256 sha512 webhook imzası sabit zaman web crypto",
+  "steps": [
+    "İletinizi (en fazla 1.000.000 UTF-8 bayt) ve gizli anahtarınızı (varsayılan olarak gizlenir ve asla kaydedilmez) girin veya yapıştırın.",
+    "Özet algoritmasını (SHA-256, SHA-512, SHA-384 veya eski SHA-1) ve çıktı biçimini (Hex, Base64 veya Base64URL) seçin.",
+    "Hesaplanan HMAC imzasını kopyalayın veya sabit zamanlı eşleşme kontrolü için beklenen imzayı yapıştırın."
+  ],
+  "example": "Standart test vektörü \"The quick brown fox jumps over the lazy dog\" ile \"key\" gizli anahtarı, SHA-256 ve Hex biçimi kullanıldığında f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 onaltılık karakter) üretilir.",
+  "faqs": [
+    {
+      "q": "HMAC nedir ve webhook doğrulamada nasıl kullanılır?",
+      "a": "HMAC (Hash-based Message Authentication Code), SHA-256 gibi bir kriptografik özet işlevini paylaşılan gizli anahtarla birleştirir. API'ler ve webhook sağlayıcıları istekleri bu anahtarla imzalayarak alıcının hem özgünlüğü hem bütünlüğü doğrulamasını sağlar."
+    },
+    {
+      "q": "Gizli anahtarım ve iletim bir yere kaydediliyor veya gönderiliyor mu?",
+      "a": "Hayır. İmzalar yalnızca bellekte, tarayıcının yerel Web Crypto API'si (crypto.subtle) ile hesaplanır. Anahtar veya ileti hiçbir zaman URL'ye, localStorage'a ya da çerezlere yazılmaz ve ağ üzerinden aktarılmaz."
+    },
+    {
+      "q": "Hangi algoritma ve biçimi seçmeliyim; SHA-1 neden eski olarak işaretli?",
+      "a": "Modern API ve webhook'lar için SHA-256 veya SHA-512 kullanın: X-Hub-Signature-256, Slack ve Stripe için Hex, Shopify için Base64, JWT için Base64URL uygundur. SHA-1 yalnızca eski sistemler içindir ve yeni entegrasyonlarda önerilmez."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Girdi ve yapılandırma",
+    "clear": "Temizle",
+    "loadExample": "Örnek yükle",
+    "messageLabel": "İleti / içerik",
+    "messagePlaceholder": "Bir webhook içeriği, API dizesi veya ileti yapıştırın…",
+    "secretLabel": "Gizli anahtar",
+    "secretPlaceholder": "HMAC gizli anahtarınızı girin…",
+    "showSecret": "Göster",
+    "hideSecret": "Gizle",
+    "algorithmLabel": "Özet algoritması",
+    "algoSha256": "SHA-256 (önerilen)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (eski / kullanımdan kalktı)",
+    "sha1Warning": "SHA-1 yeni güvenlik entegrasyonları için kullanımdan kalkmıştır; eski sistem doğrulamıyorsanız SHA-256 veya SHA-512 seçin.",
+    "formatLabel": "Çıktı biçimi",
+    "formatHex": "Hex (küçük harf)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (dolgusuz)",
+    "verifyLabel": "İmzayla doğrula (isteğe bağlı)",
+    "verifyPlaceholder": "Karşılaştırmak için beklenen imzayı yapıştırın…",
+    "outputHeading": "HMAC imzası",
+    "verifyMatch": "İmza eşleşiyor (sabit zamanda doğrulandı)",
+    "verifyMismatch": "İmza eşleşmiyor",
+    "errorEmptySecret": "HMAC imzasını hesaplamak için bir gizli anahtar girin.",
+    "errorLimit": "Girdi sınırı aşıyor (ileti için maks. 1.000.000 UTF-8 bayt veya anahtar için 65.536 bayt).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) bu tarayıcı bağlamında kullanılamıyor.",
+    "bitsUnit": "bit",
+    "charsUnit": "karakter",
+    "privacyNote": "Web Crypto API ile tarayıcınızda hesaplanır. Anahtar ve ileti asla ağa gönderilmez, kaydedilmez veya URL'ye eklenmez."
+  }
+}

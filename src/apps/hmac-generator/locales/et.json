@@ -1,0 +1,59 @@
+{
+  "name": "HMAC-allkirja generaator ja kontrollija",
+  "title": "HMAC-allkirja generaator ja kontrollija (SHA-256, SHA-512)",
+  "summary": "Loo ja kontrolli HMAC-allkirju Hex-, Base64- või Base64URL-vormingus kohalikult brauseris Web Crypto abil.",
+  "description": "Loo ja kontrolli HMAC-allkirju (SHA-256, SHA-512, SHA-384, aegunud SHA-1) webhook'ide ja API jaoks. Võtit ega sõnumit ei saadeta ega salvestata.",
+  "keywords": "hmac generaator hmac kontrollija sha256 sha512 webhook allkiri konstantse aja võrdlus web crypto",
+  "steps": [
+    "Sisesta või kleebi sõnumi sisu (kuni 1,000,000 UTF-8 baiti) ja salajane võti (vaikimisi peidetud ja seda ei salvestata kunagi).",
+    "Vali räsialgoritm (SHA-256, SHA-512, SHA-384 või aegunud SHA-1) ja väljundvorming (Hex, Base64 või Base64URL).",
+    "Kopeeri arvutatud HMAC-allkiri või kleebi oodatav allkiri konstantse ajaga võrdlemiseks."
+  ],
+  "example": "Standardne testvektor \"The quick brown fox jumps over the lazy dog\" salajase võtmega \"key\", algoritmiga SHA-256 ja vorminguga Hex annab f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 kuueteistkümnendsüsteemi märki).",
+  "faqs": [
+    {
+      "q": "Mis on HMAC ja kuidas seda kasutatakse webhook'i kontrollimiseks?",
+      "a": "HMAC (Hash-based Message Authentication Code) ühendab krüptograafilise räsifunktsiooni, näiteks SHA-256, jagatud salajase võtmega. API-d ja webhook'i pakkujad allkirjastavad päringu sisu, et vastuvõtja saaks allkirja uuesti arvutada ning kinnitada ehtsuse ja tervikluse."
+    },
+    {
+      "q": "Kas minu salajast võtit ja sõnumit saadetakse või salvestatakse kuskile?",
+      "a": "Ei. Allkirjad arvutatakse ainult mälus brauseri sisseehitatud Web Crypto API (crypto.subtle) abil. Ei võtit ega sõnumit kirjutata URL-i, localStorage'isse või küpsistesse ega saadeta üle võrgu."
+    },
+    {
+      "q": "Millist algoritmi ja vormingut valida ning miks on SHA-1 aegunud?",
+      "a": "Kasuta moodsate API-de ja webhook'ide jaoks SHA-256 või SHA-512: Hex vormingut X-Hub-Signature-256, Slacki ja Stripe'i jaoks, Base64 vormingut Shopify jaoks ja Base64URL vormingut JWT-de jaoks. SHA-1 on mõeldud ainult vanade süsteemide kontrolliks."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Sisend ja seaded",
+    "clear": "Tühjenda",
+    "loadExample": "Laadi näide",
+    "messageLabel": "Sõnum / sisu",
+    "messagePlaceholder": "Kleebi webhook'i sisu, API string või sõnum…",
+    "secretLabel": "Salajane võti",
+    "secretPlaceholder": "Sisesta oma HMAC salajane võti…",
+    "showSecret": "Näita",
+    "hideSecret": "Peida",
+    "algorithmLabel": "Räsialgoritm",
+    "algoSha256": "SHA-256 (soovitatav)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (vana / aegunud)",
+    "sha1Warning": "SHA-1 on uute turvalahenduste jaoks aegunud; eelista SHA-256 või SHA-512, kui sa ei kontrolli vanu süsteeme.",
+    "formatLabel": "Väljundvorming",
+    "formatHex": "Hex (väiketähed)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (täidiseta)",
+    "verifyLabel": "Kontrolli allkirja vastu (valikuline)",
+    "verifyPlaceholder": "Kleebi võrdlemiseks oodatav allkiri…",
+    "outputHeading": "HMAC-allkiri",
+    "verifyMatch": "Allkiri klapib (konstantse ajaga kontrollitud)",
+    "verifyMismatch": "Allkiri ei klapi",
+    "errorEmptySecret": "HMAC-allkirja arvutamiseks sisesta salajane võti.",
+    "errorLimit": "Sisend ületab piiri (kuni 1,000,000 UTF-8 baiti sõnumile või 65,536 baiti salajasele võtmele).",
+    "errorUnsupported": "Web Crypto API (crypto.subtle) pole selles brauseri kontekstis saadaval.",
+    "bitsUnit": "bitti",
+    "charsUnit": "märki",
+    "privacyNote": "Arvutatud brauseris Web Crypto API abil. Sinu võtit ja sõnumit ei saadeta kunagi üle võrgu, ei salvestata ega lisata URL-i."
+  }
+}

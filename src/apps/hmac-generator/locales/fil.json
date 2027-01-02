@@ -1,0 +1,59 @@
+{
+  "name": "Tagagawa at Tagasuri ng HMAC",
+  "title": "Tagagawa at Tagasuri ng HMAC (SHA-256, SHA-512)",
+  "summary": "Gumawa at magsuri ng mga lagdang HMAC sa Hex, Base64, o Base64URL nang lokal sa iyong browser gamit ang Web Crypto.",
+  "description": "Gumawa at magsuri ng HMAC signature (SHA-256, SHA-512, SHA-384, lumang SHA-1) para sa webhooks at API. Hindi ipinapadala ang susi.",
+  "keywords": "hmac generator hmac verifier sha256 sha512 webhook signature constant time web crypto",
+  "steps": [
+    "Ilagay o i-paste ang iyong mensahe (hanggang 1,000,000 UTF-8 bytes) at secret key (nakatago bilang default at hindi kailanman sine-save).",
+    "Pumili ng hash algorithm (SHA-256, SHA-512, SHA-384, o lumang SHA-1) at format ng output (Hex, Base64, o Base64URL).",
+    "Kopyahin ang nabuong HMAC signature o mag-paste ng inaasahang lagda upang magsagawa ng constant-time comparison."
+  ],
+  "example": "Gamit ang karaniwang test vector na \"The quick brown fox jumps over the lazy dog\", secret key na \"key\", algorithm na SHA-256, at format na Hex ay nagbibigay ng f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 (64 na hex character).",
+  "faqs": [
+    {
+      "q": "Ano ang HMAC at paano ito ginagamit sa pag-verify ng webhook?",
+      "a": "Pinagsasama ng HMAC (Hash-based Message Authentication Code) ang hash function gaya ng SHA-256 at shared secret key. Nilalagdaan ng mga API at webhook ang mga request upang makalkula muli ng tumatanggap ang lagda at matiyak ang pagiging tunay at buo."
+    },
+    {
+      "q": "Sine-save o ipinapadala ba ang aking secret key at mensahe?",
+      "a": "Hindi. Kinakalkula lamang ang mga lagda sa memorya gamit ang Web Crypto API ng browser (crypto.subtle). Hindi isinusulat sa URL, localStorage, o cookies ang susi o mensahe at hindi ipinapadala sa network."
+    },
+    {
+      "q": "Aling algorithm at format ang dapat gamitin at bakit luma ang SHA-1?",
+      "a": "Gumamit ng SHA-256 o SHA-512 para sa modernong API at webhook: Hex para sa X-Hub-Signature-256, Slack, at Stripe; Base64 para sa Shopify; at Base64URL para sa JWT. Ang SHA-1 ay para lamang sa mga lumang sistema."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input at setting",
+    "clear": "Burahin",
+    "loadExample": "Mag-load ng halimbawa",
+    "messageLabel": "Mensahe / payload",
+    "messagePlaceholder": "Mag-paste ng webhook payload, API string, o mensahe…",
+    "secretLabel": "Secret key",
+    "secretPlaceholder": "Ilagay ang iyong HMAC secret key…",
+    "showSecret": "Ipakita",
+    "hideSecret": "Itago",
+    "algorithmLabel": "Hash algorithm",
+    "algoSha256": "SHA-256 (inirerekomenda)",
+    "algoSha512": "SHA-512",
+    "algoSha384": "SHA-384",
+    "algoSha1": "SHA-1 (luma / deprecated)",
+    "sha1Warning": "Deprecated na ang SHA-1 para sa bagong integrasyong pangseguridad; piliin ang SHA-256 o SHA-512 maliban kung sumusuri ng lumang sistema.",
+    "formatLabel": "Format ng output",
+    "formatHex": "Hex (maliit na titik)",
+    "formatBase64": "Base64",
+    "formatBase64Url": "Base64URL (walang padding)",
+    "verifyLabel": "Suriin laban sa lagda (opsyonal)",
+    "verifyPlaceholder": "Mag-paste ng inaasahang lagda upang ikumpara…",
+    "outputHeading": "HMAC signature",
+    "verifyMatch": "Tumugma ang lagda (constant-time verified)",
+    "verifyMismatch": "Hindi tumugma ang lagda",
+    "errorEmptySecret": "Maglagay ng secret key upang makalkula ang HMAC signature.",
+    "errorLimit": "Lumampas ang input sa limitasyon (hanggang 1,000,000 UTF-8 bytes para sa mensahe o 65,536 bytes para sa susi).",
+    "errorUnsupported": "Hindi available ang Web Crypto API (crypto.subtle) sa kontekstong ito ng browser.",
+    "bitsUnit": "bits",
+    "charsUnit": "karakter",
+    "privacyNote": "Kinakalkula sa iyong browser gamit ang Web Crypto API. Hindi ipinapadala sa network, sine-save, o idinaragdag sa URL ang susi at mensahe."
+  }
+}
