@@ -1,0 +1,56 @@
+{
+  "name": "JSON → Go ja Rust struktuurid",
+  "title": "Teisenda JSON Go struct ja Rust Serde koodiks",
+  "summary": "Loo JSON-andmetest idiomaatilisi Go või Rust Serde struktuure nutika väljade nimetamise ja null-tüüpide tuvastusega.",
+  "description": "Teisenda JSON Go struktuurideks json-siltidega või Rust Serde struktuurideks Option<T> ja Vec<T> tüüpidega. Toetab Go lühendeid, nulli ja Rusti võtmesõnu.",
+  "keywords": "json go struct teisendaja json rust serde struct golang rust koodigeneraator omitempty option",
+  "steps": [
+    "Kleebi JSON-andmed (kuni 500 KB) või jäta sisseehitatud API kasutaja näidis laadituks.",
+    "Lülitu Go struct ja Rust Serde vahekaartide vahel, määra juurstruktuuri nimi ja kohanda valikuid nagu omitempty, inline pesastamine, any/interface{} või pub.",
+    "Vaata loodud struktuuride statistikat, kopeeri kood või laadi see alla .go- või .rs-failina."
+  ],
+  "example": "Sisend {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} juurnimega Account loob Go struktuurid Account (UserID int64, APIURL string, Type string, Posts []Post json omitempty siltidega) ja Post (ID int64, Summary *string). Rust Serde režiimis tekivad pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) ja pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Kuidas käsitletakse Go lühendeid ja Rusti võtmesõnu?",
+      "a": "Go väljanimed kirjutavad levinud lühendid nagu ID, URL, API, HTTP, JSON ja UUID suurtähtedega (api_url → APIURL, user_id → UserID). Rusti väljad kasutavad snake_case-kuju, lisavad #[serde(rename = \"...\")], kui JSON-võti erineb, ja kaitsevad võtmesõnu type, match ja ref kujul r#type, r#match ja r#ref. Konfliktid tüüpidega String, Vec, Option, Self, Serialize või Deserialize saavad numbrilise järelliite."
+    },
+    {
+      "q": "Kuidas teisendaja käsitleb null-väärtusi ja erinevaid massiivi elemente?",
+      "a": "Objektide massiivi skannimisel liidetakse kõik võtmed ühte struktuuri. Väljad, mis on null või mõnest elemendist puudu, muutuvad Go-s viitadeks (*T; slice ja any / interface{} jäävad muutmata) või Rustis Option<T> tüübiks. Segatud täis- ja komaarvud laiendatakse float64 / f64 tüübile ning tühjad või sobimatud massiivid kasutavad any / interface{} või serde_json::Value tüüpi."
+    },
+    {
+      "q": "Kas see tööriist laadib minu JSON-i serverisse?",
+      "a": "Ei. Parsimine, tüüpide järeldamine ja koodi loomine toimub sinu brauseris. Sisestatud JSON-i ei saadeta kunagi ära, ei salvestata ega lisata lehe aadressile."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON-sisend",
+    "inputPlaceholder": "Kleebi siia JSON-objekt või -massiiv…",
+    "formatJson": "Vorminda JSON",
+    "loadSample": "Laadi näidis",
+    "clear": "Tühjenda",
+    "rootNameLabel": "Juurstruktuuri nimi",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Juurstruktuuri nimi",
+    "jsonInputAria": "JSON-sisend",
+    "targetLabel": "Väljundvorming",
+    "targetGo": "Go struktuur",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Valikud",
+    "omitEmptyToggle": "Lisa omitempty json-siltidele (Go)",
+    "inlineToggle": "Pesasta struktuurid inline-kujul (Go)",
+    "useAnyToggle": "Kasuta interface{} asemel any (Go)",
+    "pubFieldsToggle": "Lisa struktuuridele ja väljadele pub (Rust)",
+    "outputHeading": "Loodud kood",
+    "emptyPrompt": "Kleebi JSON või klõpsa Laadi näidis struktuuride loomiseks.",
+    "statStructs": "Struktuurid",
+    "statFields": "Väljad",
+    "statNullable": "Null-lubavad",
+    "statOptional": "Valikulised",
+    "errorTooLarge": "JSON ületab 500 KB piiri. Lühenda andmeid ja proovi uuesti.",
+    "errorMaxDepth": "JSON-i pesastuse sügavus ületab 32 taseme piiri.",
+    "errorInvalidJson": "Vigane JSON-süntaks.",
+    "errorLineColumn": "Rida {line}, veerg {col}"
+  }
+}

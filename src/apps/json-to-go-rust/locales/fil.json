@@ -1,0 +1,56 @@
+{
+  "name": "JSON sa Go & Rust Structs",
+  "title": "I-convert ang JSON sa Go Struct at Rust Serde",
+  "summary": "Gumawa ng idiomatikong Go structs o Rust Serde structs mula sa JSON na may maayos na pangalan ng field at nullable inference.",
+  "description": "I-convert ang JSON sa Go structs na may json tags o Rust Serde structs na may Option<T> at Vec<T>. Kaya ang Go initialisms, nulls, at Rust keywords.",
+  "keywords": "json to go struct converter json to rust serde struct golang rust codegen omitempty option",
+  "steps": [
+    "Mag-paste ng JSON payload (hanggang 500 KB) o panatilihin ang nakalagay na sample ng API user.",
+    "Lumipat sa pagitan ng Go struct at Rust Serde tabs, ilagay ang root struct name, at i-adjust ang omitempty, inline nesting, any/interface{}, o pub fields.",
+    "Suriin ang istatistika ng nabuong struct, kopyahin ang code, o i-download bilang .go o .rs file."
+  ],
+  "example": "Ang input na {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} na may root name na Account ay bumubuo ng Go structs na Account (UserID int64, APIURL string, Type string, Posts []Post na may json omitempty tags) at Post (ID int64, Summary *string). Sa Rust Serde mode, naglalabas ito ng pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) at pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Paano hinahawakan ang mga initialism sa Go at keyword sa Rust?",
+      "a": "Ginagawang malalaking titik ng Go field names ang mga karaniwang initialism tulad ng ID, URL, API, HTTP, JSON, at UUID (ang api_url ay nagiging APIURL at ang user_id ay UserID). Gumagamit ng snake_case ang Rust fields, nagdadagdag ng #[serde(rename = \"...\")] kapag iba ang JSON key, at ginagawang r#type, r#match, at r#ref ang keywords tulad ng type, match, at ref. Nilalagyan ng numero ang pangalang babangga sa String, Vec, Option, Self, Serialize, o Deserialize."
+    },
+    {
+      "q": "Paano pinoproseso ang mga null value at magkakaibang item sa array?",
+      "a": "Kapag sinusuri ang array ng mga object, pinagsasama ang lahat ng key sa iisang struct. Ang mga field na null o kulang sa anumang item ay nagiging pointer (*T) sa Go (nananatili ang slices at any / interface{}) o Option<T> sa Rust. Ang pinaghalong integer at decimal ay nagiging float64 / f64, at ang walang laman o hindi tugmang array ay nagiging any / interface{} o serde_json::Value."
+    },
+    {
+      "q": "Ina-upload ba ng tool na ito ang aking JSON sa server?",
+      "a": "Hindi. Tumatakbo sa iyong browser ang parsing, type inference, at code generation. Hindi ipinapadala, sine-save, o idinaragdag sa address ng page ang JSON na inilalagay mo."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Input na JSON",
+    "inputPlaceholder": "Mag-paste ng JSON object o array dito…",
+    "formatJson": "I-format ang JSON",
+    "loadSample": "Mag-load ng sample",
+    "clear": "Burahin",
+    "rootNameLabel": "Pangalan ng root struct",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Pangalan ng root struct",
+    "jsonInputAria": "Input na JSON",
+    "targetLabel": "Target na output",
+    "targetGo": "Struct ng Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Mga opsyon",
+    "omitEmptyToggle": "Magdagdag ng omitempty sa json tags (Go)",
+    "inlineToggle": "I-inline ang nested structs (Go)",
+    "useAnyToggle": "Gumamit ng any sa halip na interface{} (Go)",
+    "pubFieldsToggle": "Magdagdag ng pub visibility sa structs at fields (Rust)",
+    "outputHeading": "Nabuong code",
+    "emptyPrompt": "Mag-paste ng JSON o i-click ang Mag-load ng sample upang bumuo ng structs.",
+    "statStructs": "Mga struct",
+    "statFields": "Mga field",
+    "statNullable": "Maaaring null",
+    "statOptional": "Opsyonal",
+    "errorTooLarge": "Lumampas ang JSON sa 500 KB limit. Paikliin ang payload at subukan muli.",
+    "errorMaxDepth": "Lumampas ang nesting ng JSON sa maximum na 32 antas.",
+    "errorInvalidJson": "Hindi wastong syntax ng JSON.",
+    "errorLineColumn": "Linya {line}, kolum {col}"
+  }
+}

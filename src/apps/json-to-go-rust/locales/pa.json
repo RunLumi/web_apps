@@ -1,0 +1,56 @@
+{
+  "name": "JSON ਤੋਂ Go ਤੇ Rust Struct",
+  "title": "JSON ਨੂੰ Go Struct ਅਤੇ Rust Serde ਵਿੱਚ ਬਦਲੋ",
+  "summary": "ਸਮਾਰਟ ਫ਼ੀਲਡ ਨਾਮਕਰਨ ਅਤੇ null ਪਛਾਣ ਨਾਲ JSON ਡਾਟਾ ਤੋਂ ਸਟੀਕ Go struct ਜਾਂ Rust Serde struct ਬਣਾਓ।",
+  "description": "JSON ਨੂੰ json ਟੈਗ ਵਾਲੇ Go struct ਜਾਂ Option<T> ਤੇ Vec<T> ਵਾਲੇ Rust Serde struct ਵਿੱਚ ਬਦਲੋ। Go ਸੰਖੇਪ, null ਅਤੇ Rust ਕੀਵਰਡ ਸੰਭਾਲਦਾ ਹੈ।",
+  "keywords": "json to go struct ਕਨਵਰਟਰ json to rust serde struct golang rust ਕੋਡ ਜਨਰੇਟਰ omitempty option",
+  "steps": [
+    "JSON ਡਾਟਾ (500 KB ਤੱਕ) ਪੇਸਟ ਕਰੋ ਜਾਂ ਅੰਦਰੂਨੀ API ਵਰਤੋਂਕਾਰ ਉਦਾਹਰਨ ਲੋਡ ਰਹਿਣ ਦਿਓ।",
+    "Go struct ਤੇ Rust Serde ਟੈਬਾਂ ਵਿਚਕਾਰ ਬਦਲੋ, ਰੂਟ struct ਦਾ ਨਾਮ ਲਿਖੋ ਤੇ omitempty, ਇਨਲਾਈਨ ਨੈਸਟਿੰਗ, any/interface{} ਜਾਂ pub ਚੋਣਾਂ ਬਦਲੋ।",
+    "ਬਣੇ struct ਦੇ ਅੰਕੜੇ ਵੇਖੋ, ਕੋਡ ਕਾਪੀ ਕਰੋ ਜਾਂ .go ਜਾਂ .rs ਫ਼ਾਈਲ ਵਜੋਂ ਡਾਊਨਲੋਡ ਕਰੋ।"
+  ],
+  "example": "ਰੂਟ ਨਾਮ Account ਨਾਲ {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} ਦੇਣ ਉੱਤੇ Go ਵਿੱਚ Account (UserID int64, APIURL string, Type string, Posts []Post ਅਤੇ json omitempty ਟੈਗ) ਤੇ Post (ID int64, Summary *string) ਬਣਦੇ ਹਨ। Rust Serde ਮੋਡ ਵਿੱਚ pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) ਤੇ pub struct Post (id: i64, summary: Option<String>) ਬਣਦੇ ਹਨ।",
+  "faqs": [
+    {
+      "q": "Go ਦੇ ਸੰਖੇਪ ਅੱਖਰ ਅਤੇ Rust ਦੇ ਕੀਵਰਡ ਕਿਵੇਂ ਸੰਭਾਲੇ ਜਾਂਦੇ ਹਨ?",
+      "a": "Go ਫ਼ੀਲਡ ਨਾਮ ID, URL, API, HTTP, JSON ਅਤੇ UUID ਵਰਗੇ ਸੰਖੇਪਾਂ ਨੂੰ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ ਰੱਖਦੇ ਹਨ (api_url → APIURL, user_id → UserID)। Rust ਫ਼ੀਲਡ snake_case ਵਰਤਦੇ ਹਨ, ਕੁੰਜੀ ਵੱਖਰੀ ਹੋਣ ਉੱਤੇ #[serde(rename = \"...\")] ਜੋੜਦੇ ਹਨ ਤੇ type, match, ref ਨੂੰ r#type, r#match, r#ref ਬਣਾਉਂਦੇ ਹਨ। String, Vec, Option, Self, Serialize ਜਾਂ Deserialize ਨਾਲ ਟਕਰਾਅ ਹੋਣ ਉੱਤੇ ਅੰਕ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ।"
+    },
+    {
+      "q": "ਕਨਵਰਟਰ null ਮੁੱਲਾਂ ਅਤੇ ਵੱਖੋ-ਵੱਖਰੀਆਂ ਐਰੇ ਆਈਟਮਾਂ ਨੂੰ ਕਿਵੇਂ ਸੰਭਾਲਦਾ ਹੈ?",
+      "a": "ਆਬਜੈਕਟ ਐਰੇ ਸਕੈਨ ਕਰਨ ਵੇਲੇ ਸਾਰੀਆਂ ਕੁੰਜੀਆਂ ਇੱਕੋ struct ਵਿੱਚ ਜੁੜਦੀਆਂ ਹਨ। null ਜਾਂ ਕਿਸੇ ਆਈਟਮ ਵਿੱਚ ਗ਼ੈਰ-ਹਾਜ਼ਰ ਫ਼ੀਲਡ Go ਵਿੱਚ ਪੁਆਇੰਟਰ (*T; slice ਤੇ any / interface{} ਬਦਲੇ ਬਿਨਾਂ) ਜਾਂ Rust ਵਿੱਚ Option<T> ਬਣਦੇ ਹਨ। ਰਲਵੇਂ ਪੂਰਨ ਤੇ ਦਸ਼ਮਲਵ ਅੰਕ float64 / f64 ਬਣ ਜਾਂਦੇ ਹਨ ਅਤੇ ਖਾਲੀ ਜਾਂ ਅਸੰਗਤ ਐਰੇ any / interface{} ਜਾਂ serde_json::Value ਵਰਤਦੇ ਹਨ।"
+    },
+    {
+      "q": "ਕੀ ਇਹ ਟੂਲ ਮੇਰਾ JSON ਕਿਸੇ ਸਰਵਰ ਉੱਤੇ ਅਪਲੋਡ ਕਰਦਾ ਹੈ?",
+      "a": "ਨਹੀਂ। ਪਾਰਸਿੰਗ, ਟਾਈਪ ਪਛਾਣ ਤੇ ਕੋਡ ਤਿਆਰੀ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਦੀ ਹੈ। ਤੁਹਾਡਾ JSON ਕਦੇ ਵੀ ਭੇਜਿਆ, ਸਾਂਭਿਆ ਜਾਂ ਪੇਜ ਪਤੇ ਵਿੱਚ ਨਹੀਂ ਜੋੜਿਆ ਜਾਂਦਾ।"
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON ਇਨਪੁੱਟ",
+    "inputPlaceholder": "ਇੱਥੇ JSON ਆਬਜੈਕਟ ਜਾਂ ਐਰੇ ਪੇਸਟ ਕਰੋ…",
+    "formatJson": "JSON ਫ਼ਾਰਮੈਟ ਕਰੋ",
+    "loadSample": "ਉਦਾਹਰਨ ਲੋਡ ਕਰੋ",
+    "clear": "ਸਾਫ਼ ਕਰੋ",
+    "rootNameLabel": "ਰੂਟ struct ਨਾਮ",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "ਰੂਟ struct ਨਾਮ",
+    "jsonInputAria": "JSON ਇਨਪੁੱਟ",
+    "targetLabel": "ਆਊਟਪੁੱਟ ਟੀਚਾ",
+    "targetGo": "Go ਢਾਂਚਾ",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "ਵਿਕਲਪ",
+    "omitEmptyToggle": "json ਟੈਗਾਂ ਵਿੱਚ omitempty ਜੋੜੋ (Go)",
+    "inlineToggle": "ਨੈਸਟਡ struct ਇਨਲਾਈਨ ਰੱਖੋ (Go)",
+    "useAnyToggle": "interface{} ਦੀ ਥਾਂ any ਵਰਤੋ (Go)",
+    "pubFieldsToggle": "struct ਅਤੇ ਫ਼ੀਲਡਾਂ ਲਈ pub ਜੋੜੋ (Rust)",
+    "outputHeading": "ਤਿਆਰ ਕੋਡ",
+    "emptyPrompt": "struct ਬਣਾਉਣ ਲਈ JSON ਪੇਸਟ ਕਰੋ ਜਾਂ ਉਦਾਹਰਨ ਲੋਡ ਕਰੋ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।",
+    "statStructs": "ਢਾਂਚੇ",
+    "statFields": "ਫ਼ੀਲਡ",
+    "statNullable": "null ਯੋਗ",
+    "statOptional": "ਵਿਕਲਪਿਕ",
+    "errorTooLarge": "JSON 500 KB ਸੀਮਾ ਤੋਂ ਵੱਧ ਹੈ। ਡਾਟਾ ਛੋਟਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "errorMaxDepth": "JSON ਨੈਸਟਿੰਗ ਵੱਧ ਤੋਂ ਵੱਧ 32 ਪੱਧਰਾਂ ਤੋਂ ਉੱਪਰ ਹੈ।",
+    "errorInvalidJson": "ਅਵੈਧ JSON ਸਿੰਟੈਕਸ।",
+    "errorLineColumn": "ਲਾਈਨ {line}, ਕਾਲਮ {col}"
+  }
+}

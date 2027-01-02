@@ -1,0 +1,56 @@
+{
+  "name": "JSON у структури Go та Rust",
+  "title": "Конвертер JSON у Go struct і Rust Serde struct",
+  "summary": "Створюйте ідіоматичні структури Go або Rust Serde з JSON з розумним іменуванням полів і виведенням типів null.",
+  "description": "Перетворюйте JSON на структури Go з json-тегами або Rust Serde з Option<T> і Vec<T>. Обробляє абревіатури Go, null і ключові слова Rust.",
+  "keywords": "json у go struct конвертер json у rust serde struct golang rust генератор коду omitempty option",
+  "steps": [
+    "Вставте JSON-дані (до 500 КБ) або залиште вбудований приклад користувача API.",
+    "Перемикайтеся між вкладками Go struct і Rust Serde, задайте назву кореневої структури та налаштуйте omitempty, inline-вкладеність, any/interface{} або pub.",
+    "Перегляньте статистику створених структур, скопіюйте код або завантажте його як файл .go чи .rs."
+  ],
+  "example": "Вхід {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} із кореневою назвою Account створює структури Go Account (UserID int64, APIURL string, Type string, Posts []Post із тегами json omitempty) і Post (ID int64, Summary *string). У режимі Rust Serde генеруються pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) і pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Як обробляються абревіатури Go та ключові слова Rust?",
+      "a": "Імена полів Go записують стандартні абревіатури ID, URL, API, HTTP, JSON і UUID великими літерами (api_url → APIURL, user_id → UserID). Поля Rust використовують snake_case, додають #[serde(rename = \"...\")] у разі відмінності JSON-ключа та екранують ключові слова type, match, ref як r#type, r#match, r#ref. Конфлікти з String, Vec, Option, Self, Serialize чи Deserialize отримують числовий суфікс."
+    },
+    {
+      "q": "Як інструмент обробляє null і неоднорідні елементи масиву?",
+      "a": "Під час сканування масиву об’єктів усі ключі об’єднуються в одну структуру. Поля зі значенням null або відсутні в частині елементів стають вказівниками (*T) у Go (зрізи та any / interface{} не змінюються) або Option<T> у Rust. Змішані цілі й дробові числа розширюються до float64 / f64, а порожні чи несумісні масиви використовують any / interface{} або serde_json::Value."
+    },
+    {
+      "q": "Чи завантажує інструмент мій JSON на сервер?",
+      "a": "Ні. Розбір, виведення типів і генерація коду виконуються у вашому браузері. Введений JSON не надсилається, не зберігається й не додається до адреси сторінки."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Вхідний JSON",
+    "inputPlaceholder": "Вставте об’єкт або масив JSON сюди…",
+    "formatJson": "Форматувати JSON",
+    "loadSample": "Завантажити приклад",
+    "clear": "Очистити",
+    "rootNameLabel": "Назва кореневої структури",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Назва кореневої структури",
+    "jsonInputAria": "Вхідний JSON",
+    "targetLabel": "Цільовий формат",
+    "targetGo": "Структура Go",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Параметри",
+    "omitEmptyToggle": "Додавати omitempty до тегів json (Go)",
+    "inlineToggle": "Вбудовувати вкладені структури inline (Go)",
+    "useAnyToggle": "Використовувати any замість interface{} (Go)",
+    "pubFieldsToggle": "Додавати видимість pub структурам і полям (Rust)",
+    "outputHeading": "Згенерований код",
+    "emptyPrompt": "Вставте JSON або натисніть Завантажити приклад для створення структур.",
+    "statStructs": "Структури",
+    "statFields": "Поля",
+    "statNullable": "Можуть бути null",
+    "statOptional": "Необов’язкові",
+    "errorTooLarge": "JSON перевищує ліміт 500 КБ. Скоротіть дані та спробуйте ще раз.",
+    "errorMaxDepth": "Вкладеність JSON перевищує максимум 32 рівні.",
+    "errorInvalidJson": "Неправильний синтаксис JSON.",
+    "errorLineColumn": "Рядок {line}, стовпець {col}"
+  }
+}

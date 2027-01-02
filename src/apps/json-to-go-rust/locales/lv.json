@@ -1,0 +1,56 @@
+{
+  "name": "JSON uz Go un Rust struktūrām",
+  "title": "Pārveido JSON par Go struct un Rust Serde",
+  "summary": "Ģenerējiet idiomātiskas Go vai Rust Serde struktūras no JSON ar gudru lauku nosaukšanu un null vērtību noteikšanu.",
+  "description": "Pārveidojiet JSON par Go struktūrām ar json tagiem vai Rust Serde ar Option<T> un Vec<T>. Atbalsta Go saīsinājumus, null un Rust atslēgvārdus.",
+  "keywords": "json uz go struct pārveidotājs json uz rust serde struct golang rust omitempty option",
+  "steps": [
+    "Ielīmējiet JSON datus (līdz 500 KB) vai atstājiet iebūvēto API lietotāja piemēru.",
+    "Pārslēdzieties starp cilnēm Go struct un Rust Serde, norādiet saknes struktūras nosaukumu un pielāgojiet omitempty, inline ligzdošanu, any/interface{} vai pub.",
+    "Pārskatiet struktūru statistiku, kopējiet kodu vai lejupielādējiet to kā .go vai .rs failu."
+  ],
+  "example": "Ievade {\"user_id\":1,\"api_url\":\"https://example.com\",\"type\":\"admin\",\"posts\":[{\"id\":1,\"summary\":\"Hi\"},{\"id\":2,\"summary\":null}]} ar saknes nosaukumu Account izveido Go struktūras Account (UserID int64, APIURL string, Type string, Posts []Post ar json omitempty tagiem) un Post (ID int64, Summary *string). Rust Serde režīmā top pub struct Account (user_id: i64, api_url: String, r#type: String, posts: Vec<Post>) un pub struct Post (id: i64, summary: Option<String>).",
+  "faqs": [
+    {
+      "q": "Kā tiek apstrādāti Go saīsinājumi un Rust atslēgvārdi?",
+      "a": "Go lauku nosaukumos bieži saīsinājumi kā ID, URL, API, HTTP, JSON un UUID tiek rakstīti ar lielajiem burtiem (api_url → APIURL, user_id → UserID). Rust lauki izmanto snake_case, pievieno #[serde(rename = \"...\")], ja JSON atslēga atšķiras, un aizsargā atslēgvārdus type, match, ref kā r#type, r#match, r#ref. Konflikti ar String, Vec, Option, Self, Serialize vai Deserialize saņem skaitlisku piedēkli."
+    },
+    {
+      "q": "Kā rīks apstrādā null vērtības un nevienādus masīva elementus?",
+      "a": "Skenējot objektu masīvu, visas atslēgas tiek apvienotas vienā struktūrā. Lauki ar vērtību null vai trūkstoši kādā elementā kļūst par rādītājiem (*T) Go valodā (slices un any / interface{} nemainās) vai Option<T> Rust valodā. Jaukti veselie un decimālskaitļi paplašinās līdz float64 / f64, bet tukši vai nesaderīgi masīvi izmanto any / interface{} vai serde_json::Value."
+    },
+    {
+      "q": "Vai šis rīks augšupielādē manu JSON uz serveri?",
+      "a": "Nē. Analīze, tipu noteikšana un koda ģenerēšana notiek jūsu pārlūkprogrammā. Ievadītais JSON nekad netiek nosūtīts, saglabāts vai pievienots lapas adresei."
+    }
+  ],
+  "ui": {
+    "inputHeading": "JSON ievade",
+    "inputPlaceholder": "Ielīmējiet JSON objektu vai masīvu šeit…",
+    "formatJson": "Formatēt JSON",
+    "loadSample": "Ielādēt piemēru",
+    "clear": "Notīrīt",
+    "rootNameLabel": "Saknes struktūras nosaukums",
+    "rootNamePlaceholder": "UserResponse",
+    "rootNameAria": "Saknes struktūras nosaukums",
+    "jsonInputAria": "JSON ievade",
+    "targetLabel": "Izvades mērķis",
+    "targetGo": "Go struktūra",
+    "targetRust": "Rust Serde",
+    "optionsHeading": "Opcijas",
+    "omitEmptyToggle": "Pievienot omitempty json tagiem (Go)",
+    "inlineToggle": "Iekļaut ligzdotās struktūras inline (Go)",
+    "useAnyToggle": "Izmantot any interface{} vietā (Go)",
+    "pubFieldsToggle": "Pievienot pub redzamību struktūrām un laukiem (Rust)",
+    "outputHeading": "Ģenerētais kods",
+    "emptyPrompt": "Ielīmējiet JSON vai noklikšķiniet Ielādēt piemēru, lai izveidotu struktūras.",
+    "statStructs": "Struktūras",
+    "statFields": "Lauki",
+    "statNullable": "Var būt null",
+    "statOptional": "Neobligāti",
+    "errorTooLarge": "JSON pārsniedz 500 KB limitu. Saīsiniet datus un mēģiniet vēlreiz.",
+    "errorMaxDepth": "JSON ligzdošanas dziļums pārsniedz 32 līmeņus.",
+    "errorInvalidJson": "Nederīga JSON sintakse.",
+    "errorLineColumn": "Rinda {line}, kolonna {col}"
+  }
+}
