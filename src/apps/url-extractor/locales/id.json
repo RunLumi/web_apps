@@ -1,0 +1,57 @@
+{
+  "name": "Ekstraktor URL & Domain",
+  "title": "Ekstrak URL dan Domain dari Teks, HTML, atau Markdown",
+  "summary": "Ambil tautan HTTP, HTTPS, FTP, dan www. dari teks tempelan, bersihkan tanda baca dan parameter pelacakan, lalu ekspor sebagai teks, Markdown, atau CSV.",
+  "description": "Tempel teks, log, HTML, atau Markdown untuk mengekstrak tautan dan domain, menghapus duplikat serta tag UTM, lalu unduh daftar atau CSV.",
+  "keywords": "ekstrak url dari teks ekstraktor domain parser tautan hapus parameter utm url ke csv markdown",
+  "steps": [
+    "Tempel teks mentah, log server, potongan HTML, atau dokumen Markdown (hingga 500.000 karakter) ke kotak input.",
+    "Atur penghapusan duplikat, awalan www., parameter UTM/pelacakan, dan urutan pengurutan untuk membersihkan tautan.",
+    "Beralih antara mode URL, Domain, Markdown, dan CSV, tinjau tabel domain, lalu salin atau unduh hasilnya."
+  ],
+  "example": "Dengan contoh bawaan 4 baris berisi 5 kemunculan URL (termasuk tautan www.example.com, duplikat dalam tanda kurung, tanda baca akhir, URL Wikipedia seimbang, dan parameter UTM), deduplikasi bawaan menghasilkan 4 URL unik dari 3 domain (developer.mozilla.org, en.wikipedia.org, www.example.com). Mengaktifkan hapus UTM menyatukan dua tautan MDN menjadi 3 URL unik.",
+  "faqs": [
+    {
+      "q": "Bagaimana alat ini menangani tanda baca akhir dan tanda kurung Wikipedia?",
+      "a": "Titik, koma, titik koma, titik dua, tanda seru, tanda tanya, dan tanda kutip di akhir URL dihapus otomatis. Tanda kurung tutup hanya dihapus jika tidak berpasangan sehingga https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) tetap utuh. Tautan juga berhenti pada tanda baca lebar seperti 。 、 dan 」."
+    },
+    {
+      "q": "Parameter UTM dan pelacakan mana saja yang dihapus saat pembersihan aktif?",
+      "a": "Alat menghapus semua parameter berawalan utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) serta ID klik iklan umum seperti fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid, dan igshid. Parameter fungsional seperti plan=pro atau page=2 tetap dipertahankan."
+    },
+    {
+      "q": "Apakah log atau URL yang saya tempel diunggah atau dibuat dapat diklik?",
+      "a": "Tidak. Teks diproses di peramban Anda dan tidak ada input maupun output yang dikirim, disimpan, atau dimasukkan ke alamat halaman. URL hasil ekstraksi selalu tampil sebagai teks biasa, bukan tautan aktif."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Teks input",
+    "clear": "Bersihkan",
+    "loadSample": "Muat contoh",
+    "placeholder": "Tempel teks, log, Markdown, atau HTML yang berisi URL…",
+    "sortLabel": "Urutan sortir",
+    "sortOriginal": "Urutan kemunculan asli",
+    "sortAlpha": "Alfabetis (A → Z)",
+    "sortDomain": "Kelompokkan per domain (A → Z)",
+    "dedupe": "Hapus URL duplikat",
+    "stripWww": "Hapus awalan www.",
+    "stripTracking": "Hapus parameter UTM / pelacakan",
+    "safetyNote": "URL hasil ekstraksi ditampilkan murni sebagai teks biasa (tidak dapat diklik). Input tidak dikirim, disimpan, atau masuk ke alamat halaman.",
+    "outputHeading": "Hasil ekstraksi",
+    "outputModeLabel": "Format output",
+    "modeUrls": "Daftar URL",
+    "modeDomains": "Domain",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "total ditemukan",
+    "statUniqueUrls": "URL unik",
+    "statUniqueDomains": "domain unik",
+    "emptyPrompt": "Tempel teks berisi URL atau muat contoh untuk mengekstrak tautan dan domain.",
+    "noUrlsFound": "Tidak ditemukan URL HTTP, HTTPS, FTP, atau www. yang valid pada teks input.",
+    "errorLimit": "Input melebihi batas 500.000 karakter. Pendekkan teks lalu coba lagi.",
+    "domainTableHeading": "Rincian domain",
+    "colDomain": "Domain",
+    "colTotalLinks": "Total tautan",
+    "colUniqueUrls": "URL unik"
+  }
+}

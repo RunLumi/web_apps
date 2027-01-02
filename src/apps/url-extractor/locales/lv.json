@@ -1,0 +1,57 @@
+{
+  "name": "URL un domēnu izvilcējs",
+  "title": "Izvelciet URL un domēnus no teksta, HTML vai Markdown",
+  "summary": "Atrodiet HTTP, HTTPS, FTP un www. saites ielīmētajā tekstā, noņemiet pieturzīmes un izsekošanas parametrus un eksportējiet tekstā, Markdown vai CSV.",
+  "description": "Ielīmējiet tekstu, žurnālus, HTML vai Markdown, lai izvilktu saites un domēnus, noņemtu dublikātus un UTM tagus un lejupielādētu CSV.",
+  "keywords": "izvilkt url no teksta domēnu izvilcējs saišu analizators noņemt utm url uz csv markdown",
+  "steps": [
+    "Ielīmējiet neapstrādātu tekstu, servera žurnālu, HTML fragmentu vai Markdown dokumentu (līdz 500 000 rakstzīmēm).",
+    "Pielāgojiet dublikātu noņemšanu, www. prefiksa noņemšanu, UTM/izsekošanas parametru dzēšanu un kārtošanas secību.",
+    "Pārslēdzieties starp režīmiem URL, Domēni, Markdown un CSV, pārskatiet domēnu tabulu un nokopējiet vai lejupielādējiet rezultātu."
+  ],
+  "example": "Iebūvētajā 4 rindu piemērā ir 5 URL (tostarp www.example.com, dublikāts iekavās, beigu pieturzīmes, līdzsvarots Wikipedia URL un UTM parametri). Pēc noklusējuma tiek izvilkti 4 unikāli URL no 3 domēniem (developer.mozilla.org, en.wikipedia.org, www.example.com). Noņemot UTM, abas MDN saites saplūst 3 unikālos URL.",
+  "faqs": [
+    {
+      "q": "Kā rīks apstrādā beigu pieturzīmes un Wikipedia stila iekavas?",
+      "a": "Punkti, komati, semikoli, koli, izsaukuma, jautājuma un pēdiņu zīmes URL beigās tiek noņemtas automātiski. Aizverošās iekavas tiek dzēstas tikai tad, ja tām nav pāra, tāpēc https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) paliek vesels. Saite beidzas arī pie pilnplatuma zīmēm 。 、 un 」."
+    },
+    {
+      "q": "Kādi UTM un izsekošanas parametri tiek noņemti, kad ieslēgta tīrīšana?",
+      "a": "Tiek noņemti visi parametri, kas sākas ar utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content), kā arī bieži reklāmu ID: fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid un igshid. Funkcionālie parametri kā plan=pro vai page=2 tiek saglabāti."
+    },
+    {
+      "q": "Vai mani žurnāli vai saites tiek augšupielādētas serverī vai padarītas klikšķināmas?",
+      "a": "Nē. Teksts tiek apstrādāts jūsu pārlūkprogrammā, un ne ievade, ne rezultāts netiek nosūtīts, saglabāts vai pievienots lapas adresei. Izvilktie URL vienmēr tiek rādīti kā vienkāršs teksts, nevis klikšķināmas saites."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Ievades teksts",
+    "clear": "Notīrīt",
+    "loadSample": "Ielādēt piemēru",
+    "placeholder": "Ielīmējiet tekstu, žurnālus, Markdown vai HTML ar URL…",
+    "sortLabel": "Kārtošanas secība",
+    "sortOriginal": "Sākotnējā secība",
+    "sortAlpha": "Alfabētiski (A → Ž)",
+    "sortDomain": "Grupēt pēc domēna (A → Ž)",
+    "dedupe": "Noņemt dublētos URL",
+    "stripWww": "Noņemt www. prefiksu",
+    "stripTracking": "Noņemt UTM / izsekošanas parametrus",
+    "safetyNote": "Izvilktie URL tiek rādīti tikai kā vienkāršs teksts (nekad klikšķināmi). Ievade netiek nosūtīta, saglabāta vai iekļauta adresē.",
+    "outputHeading": "Izvilktais rezultāts",
+    "outputModeLabel": "Izvades formāts",
+    "modeUrls": "URL adreses",
+    "modeDomains": "Domēni",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "kopā atrasti",
+    "statUniqueUrls": "unikāli URL",
+    "statUniqueDomains": "unikāli domēni",
+    "emptyPrompt": "Ielīmējiet tekstu ar URL vai ielādējiet piemēru, lai izvilktu saites un domēnus.",
+    "noUrlsFound": "Ievades tekstā netika atrasti derīgi HTTP, HTTPS, FTP vai www. URL.",
+    "errorLimit": "Ievade pārsniedz 500 000 rakstzīmju limitu. Saīsiniet tekstu un mēģiniet vēlreiz.",
+    "domainTableHeading": "Domēnu sadalījums",
+    "colDomain": "Domēns",
+    "colTotalLinks": "Kopā saišu",
+    "colUniqueUrls": "Unikāli URL"
+  }
+}

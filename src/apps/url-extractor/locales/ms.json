@@ -1,0 +1,57 @@
+{
+  "name": "Pengekstrak URL & Domain",
+  "title": "Ekstrak URL dan Domain daripada Teks, HTML atau Markdown",
+  "summary": "Keluarkan pautan HTTP, HTTPS, FTP dan www. daripada teks, potong tanda baca dan parameter penjejakan, lalu eksport sebagai teks, Markdown atau CSV.",
+  "description": "Tampal teks, log, HTML atau Markdown untuk mengekstrak pautan dan domain, membuang ulangan serta tag UTM dan memuat turun senarai atau CSV.",
+  "keywords": "ekstrak url daripada teks pengekstrak domain penghurai pautan buang utm url ke csv markdown",
+  "steps": [
+    "Tampal teks mentah, log pelayan, cebisan HTML atau dokumen Markdown (sehingga 500,000 aksara) ke dalam kotak input.",
+    "Laraskan pembuangan ulangan, awalan www., parameter UTM/penjejakan dan tertib susunan untuk membersihkan pautan.",
+    "Tukar antara mod URL, Domain, Markdown dan CSV, semak jadual domain, kemudian salin atau muat turun hasilnya."
+  ],
+  "example": "Dengan contoh terbina 4 baris yang mengandungi 5 URL (termasuk www.example.com, ulangan dalam kurungan, tanda baca akhir, URL Wikipedia seimbang dan parameter UTM), mod lalai mengekstrak 4 URL unik daripada 3 domain (developer.mozilla.org, en.wikipedia.org, www.example.com). Mengaktifkan buang UTM menggabungkan dua pautan MDN menjadi 3 URL unik.",
+  "faqs": [
+    {
+      "q": "Bagaimanakah alat ini mengendalikan tanda baca akhir dan kurungan Wikipedia?",
+      "a": "Titik, koma, koma bertitik, titik bertindih, tanda seru, tanda soal dan tanda petik di hujung URL dibuang secara automatik. Kurungan penutup hanya dibuang jika tiada pasangan supaya https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) kekal utuh. Pautan turut berhenti pada tanda baca lebar penuh seperti 。 、 dan 」."
+    },
+    {
+      "q": "Apakah parameter UTM dan penjejakan yang dibuang apabila pembersihan diaktifkan?",
+      "a": "Semua parameter bermula dengan utm_ (utm_source, utm_medium, utm_campaign, utm_term, utm_content) serta ID klik iklan lazim seperti fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid dan igshid dibuang. Parameter fungsian seperti plan=pro atau page=2 dikekalkan."
+    },
+    {
+      "q": "Adakah log atau URL saya dimuat naik ke pelayan atau boleh diklik?",
+      "a": "Tidak. Teks diproses dalam pelayar web anda, dan input serta output tidak dihantar, disimpan atau ditambah pada alamat halaman. URL yang diekstrak sentiasa dipaparkan sebagai teks biasa tanpa boleh diklik."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Teks input",
+    "clear": "Kosongkan",
+    "loadSample": "Muat contoh",
+    "placeholder": "Tampal teks mentah, log, Markdown atau HTML yang mengandungi URL…",
+    "sortLabel": "Tertib susunan",
+    "sortOriginal": "Susunan kemunculan asal",
+    "sortAlpha": "Mengikut abjad (A → Z)",
+    "sortDomain": "Kumpul ikut domain (A → Z)",
+    "dedupe": "Buang URL berulang",
+    "stripWww": "Buang awalan www.",
+    "stripTracking": "Buang parameter UTM / penjejakan",
+    "safetyNote": "URL yang diekstrak dipaparkan semata-mata sebagai teks biasa (tidak boleh diklik). Input tidak dihantar, disimpan atau dimasukkan ke alamat.",
+    "outputHeading": "Hasil diekstrak",
+    "outputModeLabel": "Format output",
+    "modeUrls": "Senarai URL",
+    "modeDomains": "Domain",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "jumlah ditemui",
+    "statUniqueUrls": "URL unik",
+    "statUniqueDomains": "domain unik",
+    "emptyPrompt": "Tampal teks mengandungi URL atau muat contoh untuk mengekstrak pautan dan domain.",
+    "noUrlsFound": "Tiada URL HTTP, HTTPS, FTP atau www. yang sah ditemui dalam teks input.",
+    "errorLimit": "Input melebihi had 500,000 aksara. Pendekkan teks dan cuba semula.",
+    "domainTableHeading": "Pecahan domain",
+    "colDomain": "Domain",
+    "colTotalLinks": "Jumlah pautan",
+    "colUniqueUrls": "URL unik"
+  }
+}

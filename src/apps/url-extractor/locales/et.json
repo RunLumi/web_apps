@@ -1,0 +1,57 @@
+{
+  "name": "URL-i ja domeenide eraldaja",
+  "title": "Eralda URL-id ja domeenid tekstist, HTML-ist või MD-st",
+  "summary": "Tõmba HTTP-, HTTPS-, FTP- ja www.-lingid kleebitud tekstist välja, eemalda kirjavahemärgid ja jälgimisparameetrid ning ekspordi teksti, Markdowni või CSV-na.",
+  "description": "Kleebi tekst, logid, HTML või Markdown, et eraldada lingid ja domeenid, eemaldada kordused ja UTM-sildid ning laadida alla CSV.",
+  "keywords": "eralda url tekstist domeenide eraldaja linkide parser eemalda utm url csv markdown",
+  "steps": [
+    "Kleebi sisestuskasti lihttekst, serverilogid, HTML-kood või Markdowni dokument (kuni 500 000 märki).",
+    "Seadista korduste eemaldamine, www.-eesliite kärpimine, UTM-/jälgimisparameetrite eemaldamine ja sorteerimisjärjekord.",
+    "Lülitu režiimide URL-id, Domeenid, Markdown ja CSV vahel, vaata domeenitabelit ning kopeeri või laadi tulemus alla."
+  ],
+  "example": "Sisseehitatud 4-realine näide sisaldab 5 URL-i (sh www.example.com, kordus sulgudes, lõpukirjavahemärgid, tasakaalustatud Wikipedia URL ja UTM-parameetrid). Vaikimisi eraldatakse 4 unikaalset URL-i 3 domeenist (developer.mozilla.org, en.wikipedia.org, www.example.com). UTM-i eemaldamine ühendab kaks MDN-i linki 3 unikaalseks URL-iks.",
+  "faqs": [
+    {
+      "q": "Kuidas tööriist käsitleb lõpukirjavahemärke ja Wikipedia-laadseid sulge?",
+      "a": "URL-i lõpus olevad punktid, komad, semikoolonid, koolonid, hüüu-, küsi- ja jutumärgid eemaldatakse automaatselt. Sulud võetakse ära ainult siis, kui need on paaritud, seega jääb https://en.wikipedia.org/wiki/Uniform_Resource_Locator_(URI) terveks. Link lõpeb ka täislaiuses märkide juures nagu 。 、 ja 」."
+    },
+    {
+      "q": "Millised UTM- ja jälgimisparameetrid eemaldatakse?",
+      "a": "Eemaldatakse kõik utm_-algusega parameetrid (utm_source, utm_medium, utm_campaign, utm_term, utm_content) ning levinud reklaami-ID-d nagu fbclid, gclid, gclsrc, dclid, msclkid, yclid, mc_cid, mc_eid ja igshid. Kasulikud parameetrid nagu plan=pro või page=2 säilitatakse."
+    },
+    {
+      "q": "Kas minu logid või URL-id laaditakse üles või tehakse klõpsatavaks?",
+      "a": "Ei. Teksti töödeldakse sinu brauseris ning sisendit ega väljundit ei saadeta, ei salvestata ega lisata lehe aadressile. Eraldatud URL-id kuvatakse alati lihttekstina, mitte klõpsatavate linkidena."
+    }
+  ],
+  "ui": {
+    "inputHeading": "Sisendtekst",
+    "clear": "Tühjenda",
+    "loadSample": "Laadi näide",
+    "placeholder": "Kleebi URL-e sisaldav tekst, logid, Markdown või HTML…",
+    "sortLabel": "Sorteerimisjärjekord",
+    "sortOriginal": "Algne järjekord",
+    "sortAlpha": "Tähestiku järgi (A → Z)",
+    "sortDomain": "Rühmita domeeni järgi (A → Z)",
+    "dedupe": "Eemalda korduvad URL-id",
+    "stripWww": "Eemalda www.-eesliide",
+    "stripTracking": "Eemalda UTM- / jälgimisparameetrid",
+    "safetyNote": "Eraldatud URL-id kuvatakse ainult lihttekstina (kunagi mitte klõpsatavana). Sisendit ei saadeta, salvestata ega lisata aadressile.",
+    "outputHeading": "Eraldatud väljund",
+    "outputModeLabel": "Väljundvorming",
+    "modeUrls": "URL-id",
+    "modeDomains": "Domeenid",
+    "modeMarkdown": "Markdown",
+    "modeCsv": "CSV",
+    "statTotal": "kokku leitud",
+    "statUniqueUrls": "unikaalset URL-i",
+    "statUniqueDomains": "unikaalset domeeni",
+    "emptyPrompt": "Kleebi URL-idega tekst või laadi näide linkide ja domeenide eraldamiseks.",
+    "noUrlsFound": "Sisendtekstist ei leitud kehtivaid HTTP-, HTTPS-, FTP- ega www.-URL-e.",
+    "errorLimit": "Sisend ületab 500 000 märgi piiri. Lühenda teksti ja proovi uuesti.",
+    "domainTableHeading": "Domeenide jaotus",
+    "colDomain": "Domeen",
+    "colTotalLinks": "Linke kokku",
+    "colUniqueUrls": "Unikaalsed URL-id"
+  }
+}
